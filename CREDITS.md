@@ -10,7 +10,7 @@ The film follows the Blender camera path. Its final rendering uses the [Metal so
 
 ## The landscape and town
 
-The animated scene, film, setting mesh and draft town study include interpretations of the sources below. The original data layers are distributed separately under their own terms. See the [layer guide](data/island/README.md#sources-and-terms) for dates, licences, transformations and attribution requirements.
+The [harbour and street maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) use OpenStreetMap coast and road data. The street map also uses Microsoft building footprints. The animated scene, film, setting mesh and draft town study include interpretations of the sources below. The original data layers are distributed separately under their own terms. See the [layer guide](data/island/README.md#sources-and-terms) for dates, licences, transformations and attribution requirements.
 
 - Coastline, roads and selected buildings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). OpenStreetMap building references in the town include ways [504797931](https://www.openstreetmap.org/way/504797931) and [790415633](https://www.openstreetmap.org/way/790415633).
 - [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), Greece, [CDLA Permissive 2.0](data/island/microsoft/CDLA-Permissive-2.0.txt).

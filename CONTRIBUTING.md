@@ -16,6 +16,12 @@ Separate what you observed from what you inferred. A modern shop front can diffe
 4. Run `python3 scripts/check.py` from the repository root. For geometry or camera edits also run the appropriate [Blender tests](pipeline/). State which checks ran, including any you could not run.
 5. Open a pull request against `main`. Include a source and a short summary of the change. For a visible change, include a before and after view from the same position. Avoid render caches, backup files and full-resolution video in Git.
 
+## Edit the public study
+
+The [public site](https://confrantzeskos.github.io/Portolago-Leros/) is served from `docs/` on the main branch. Preview it from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local site](http://127.0.0.1:8000/). No build step is needed.
+
+When adding a source, link it next to the claim and include a matching entry in [the catalogue](docs/sources.html) and [CSV](docs/bibliography.csv). Identify individual plates by page number. Keep the original model bibliography in `data/market/` as a record of that version. Run `python3 scripts/check_site.py` to check the links, languages, sitemap, bibliography and film timings. The check runs offline. Open new external links yourself to confirm that they support the claim.
+
 ## Reuse terms
 
 By submitting work you agree to share your contribution under the [applicable project licence](LICENSE.md). Original code uses MIT. Original models, animation, music, research data and documentation use CC BY-SA 4.0. Keep third-party data and credits separate. Identify any additional terms clearly before submitting a new asset.

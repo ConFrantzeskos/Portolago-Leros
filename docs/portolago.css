@@ -41,6 +41,11 @@ h3{font-size:clamp(1.6rem,2.4vw,2.45rem)}
 p+p,.essay p+div,.article p+div{margin-top:1.25rem}
 .film{background:var(--ink);color:var(--white);padding-block:clamp(3rem,5.6vw,6.5rem)}
 .filmhead{justify-content:space-between;align-items:end;margin-bottom:2.1rem;flex-wrap:wrap}
+.watch{padding-top:clamp(1.6rem,3vw,3rem)}
+.watch .container{max-width:68rem}
+.watch h1{font-size:clamp(2.35rem,4.2vw,4rem)}
+.watch .filmhead{margin-bottom:1.35rem}
+.watch video{max-height:72vh;object-fit:contain}
 .film .tag,.film a{color:#ffd5b8}
 .film video{background:#0b1c1d;aspect-ratio:16/9}
 .film .credit{margin:1.1rem 0 1.8rem;justify-content:space-between;align-items:start;color:#e0e6de}
@@ -106,9 +111,12 @@ footer .credit a{text-decoration:underline}
 }
 @media(max-width:640px){
  .brand{font-size:1.44rem}
+ h1{overflow-wrap:anywhere}
  header{padding-block:1.1rem}
  .languages{gap:.65rem}
- nav{gap:.7rem 1.05rem;justify-content:flex-start;font-size:.915rem}
+ nav{gap:.8rem .75rem;justify-content:space-between;font-size:.875rem}
+ nav a{white-space:nowrap}
+ html:lang(el) nav,html:lang(it) nav{justify-content:flex-start;gap:.8rem 1.1rem}
  .cover{min-height:33rem}
  .cover .container{padding-block:3rem}
  .cover img{object-position:57% center}
@@ -127,7 +135,7 @@ footer .credit a{text-decoration:underline}
  .end{gap:1rem}
 }
 @media(max-width:370px){
- nav{font-size:.9rem;gap:.5rem .8rem}
+ nav{font-size:.9rem;gap:.9rem 1.1rem;justify-content:flex-start}
  header{row-gap:.85rem}
  .languages{gap:.55rem}
 }

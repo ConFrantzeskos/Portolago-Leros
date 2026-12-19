@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/</loc></url>
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/architecture.html</loc></url>
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html</loc></url>
@@ -7,4 +8,15 @@
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/sources.html</loc></url>
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/el.html</loc></url>
   <url><loc>https://confrantzeskos.github.io/Portolago-Leros/it.html</loc></url>
+  <url>
+    <loc>https://confrantzeskos.github.io/Portolago-Leros/film.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://confrantzeskos.github.io/Portolago-Leros/overhead.jpg</video:thumbnail_loc>
+      <video:title>Mercato di Portolago · Municipal Market of Lakki</video:title>
+      <video:description>A two-minute architectural reconstruction of the market on Leros, from the brick arcade to the circular roof. Original score by the Portolago project.</video:description>
+      <video:content_loc>https://confrantzeskos.github.io/Portolago-Leros/mercato-di-portolago.mp4</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2026-12-19T12:23:33Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
