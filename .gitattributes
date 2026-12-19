@@ -6,3 +6,6 @@
 *.geojson -text
 data/market/path.json -text
 *.csv -text
+*.npz binary
+*.bin binary
+*.sh text eol=lf

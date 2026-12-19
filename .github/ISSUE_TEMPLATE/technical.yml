@@ -1,0 +1,17 @@
+name: Blender, film or tooling problem
+description: Report a problem opening a scene, playing a film or running the scripts.
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File and version
+      placeholder: Market.blend, v1.0.0, Blender 4.5 LTS
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps, expected result and actual result
+      description: Include the frame number or command where relevant. Remove personal paths and private information from logs.
+    validations:
+      required: true

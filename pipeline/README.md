@@ -1,6 +1,6 @@
 # Editing the market film
 
-Open [the animated scene](../blender/Mercato_di_Portolago.blend) to see the complete 120-second camera move and packed soundtrack. For architecture work alone, use [the market model](../blender/Market.blend). The scripts here work with those existing scenes. The finished film uses separate rendering and shading, so Blender previews will look different.
+Run `python3 scripts/download.py animation` from the repository root, then open `blender/Mercato_di_Portolago.blend` to see the complete 120-second camera move and packed soundtrack. For architecture work alone, use [the market model](../blender/Market.blend). The scripts here work with those existing scenes. The finished film uses the [Metal renderer](metal/) with separate shading, so Blender previews will look different.
 
 Run these examples from the repository root with Blender 4.5 LTS on your PATH. The Blender scripts use its bundled Python. For the two standalone generators use Python 3.11 or later with NumPy 2.x, for example in a virtual environment with `python3 -m pip install 'numpy>=2,<3'`. Generated files go into `pipeline/` and may be replaced on each run. The camera updater requires a new destination.
 
