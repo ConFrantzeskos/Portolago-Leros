@@ -86,6 +86,10 @@ figcaption a{color:inherit}
 .left span,.right span{top:50%;bottom:auto;left:auto;right:calc(100% + .4rem);transform:translateY(-50%)}
 .right span{left:calc(100% + .4rem);right:auto}
 .compass{position:absolute;top:4%;left:3%;color:var(--ink);font-size:.9rem;font-weight:700}
+.market-pin,.tower-pin{width:0;height:0;border:0;box-shadow:none;background:none}
+.market-pin span{bottom:min(5vw,4.8rem)}
+.tower-pin span{right:min(1.4vw,1.6rem)}
+@media(max-width:740px){.map .tower-pin{display:none}}
 .mapcaption{max-width:none}
 .label{font:600 .95rem/1.45 var(--sans);color:var(--brick)}
 .refs{padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:2.8rem}
@@ -128,7 +132,7 @@ footer .credit a{text-decoration:underline}
  .pair figure+figure{margin-top:1.5rem}
  .chapters{columns:1}
  .photo img{aspect-ratio:1.25}
- .pin{width:.72rem}
+ .pin:not(.market-pin){width:.72rem}
  .pin span{font-size:.8rem;padding:.17rem .32rem}
  .map .compass{font-size:.81rem}
  .map .down span{transform:translateX(-68%)}

@@ -22,7 +22,7 @@ The [market was built between 1934 and 1936](https://lerosisland.gr/en/listings/
 
 ## The Battle of Leros and the Dodecanese campaign, 1943
 
-The Italian armistice of September 1943 changed the course of the Second World War in the Aegean. British troops joined the Italian defenders of Leros under [Luigi Mascherpa](https://www.marina.difesa.it/cosa-facciamo/storia/la-nostra-storia/medaglie/Pagine/MascherpaLuigi.aspx). On **26 September 1943**, a German air raid sank the Greek destroyer [*Vasilissa Olga* (Βασίλισσα Όλγα)](https://hellenicnavy.gr/en/historical-paintings/destroyer-vasilissa-olga/) in Lakki Bay. The [Admiralty war diary](https://www.naval-history.net/xDKWD-Levant1943d.htm) records two hits on HMS *Intrepid* that day. The British destroyer capsized early the next morning.
+The Italian armistice of September 1943 changed the course of the Second World War in the Aegean. British troops joined the Italian defenders of Leros under [Luigi Mascherpa](https://www.istitutostoricoparma.it/storia-digitale/lettere-dei-condannati-a-morte/luigi-mascherpa). On **26 September 1943**, a German air raid sank the Greek destroyer [*Vasilissa Olga* (Βασίλισσα Όλγα)](https://hellenicnavy.gr/en/historical-paintings/destroyer-vasilissa-olga/) in Lakki Bay. The [Admiralty war diary](https://www.naval-history.net/xDKWD-Levant1943d.htm) records two hits on HMS *Intrepid* that day. The British destroyer capsized early the next morning.
 
 The German assault by sea and air, **Operation Taifun**, began on **12 November**. The garrison surrendered on **16 November**. Men of the [Royal Irish Fusiliers](https://www.nam.ac.uk/explore/royal-irish-fusiliers-princess-victorias) were among those taken prisoner.
 
