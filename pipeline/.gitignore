@@ -1,0 +1,7 @@
+__pycache__/
+*.json
+*.bin
+*.png
+*.wav
+*.blend
+*.blend[0-9]*

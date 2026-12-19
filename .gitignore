@@ -1,0 +1,24 @@
+# Blender caches and working copies
+*.blend[0-9]*
+*.blend@
+*.blend
+!blender/Market.blend
+*.exr
+*.wav
+*.mp4
+!film/Mercato_di_Portolago_720p.mp4
+*.mov
+*.avi
+renders/
+work/
+private/
+references/
+*.photoslibrary/
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.part

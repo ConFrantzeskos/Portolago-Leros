@@ -1,0 +1,51 @@
+;FFMETADATA1
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=11000
+title=0   The west square
+[CHAPTER]
+TIMEBASE=1/1000
+START=11000
+END=25000
+title=1   Above the market
+[CHAPTER]
+TIMEBASE=1/1000
+START=25000
+END=34000
+title=2   The circular roof
+[CHAPTER]
+TIMEBASE=1/1000
+START=34000
+END=41000
+title=3   The south street
+[CHAPTER]
+TIMEBASE=1/1000
+START=41000
+END=48000
+title=4   The full tower
+[CHAPTER]
+TIMEBASE=1/1000
+START=48000
+END=54000
+title=5   The stair canopy
+[CHAPTER]
+TIMEBASE=1/1000
+START=54000
+END=65000
+title=6   Through the arches
+[CHAPTER]
+TIMEBASE=1/1000
+START=65000
+END=76000
+title=7   A glance back
+[CHAPTER]
+TIMEBASE=1/1000
+START=76000
+END=100000
+title=8   The ring of stalls
+[CHAPTER]
+TIMEBASE=1/1000
+START=100000
+END=120000
+title=9   Through the oculus

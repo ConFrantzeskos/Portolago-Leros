@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "movie_fps": 30,
+  "frame_count": 3600,
+  "sha256": "ae0c468ccf79f91e4595207fa144154163dd69e264f3823de845db83918d9204",
+  "input": "fe190d22df6822c3a9e8607adb168bc36e50a2c47802a81fed6d3a03bf882b72",
+  "track": "35d2c356a725505ea4d51ff1dda5eb5c455d327f9a168b747e218f11a580c167",
+  "error_max_per_channel": [
+    [
+      "location",
+      0,
+      1.9049820565442133e-06
+    ],
+    [
+      "location",
+      1,
+      1.8914790516078028e-06
+    ],
+    [
+      "location",
+      2,
+      1.904398914120975e-06
+    ],
+    [
+      "rotation_quaternion",
+      0,
+      2.977463697817484e-08
+    ],
+    [
+      "rotation_quaternion",
+      1,
+      2.9775625853822874e-08
+    ],
+    [
+      "rotation_quaternion",
+      2,
+      2.979874302866392e-08
+    ],
+    [
+      "rotation_quaternion",
+      3,
+      2.979126612068228e-08
+    ],
+    [
+      "lens",
+      0,
+      9.536185743286296e-07
+    ],
+    [
+      "view_settings.exposure",
+      0,
+      1.489864381865047e-08
+    ]
+  ],
+  "film_basis_max_error": 1.7881393432617188e-07,
+  "scene_checks": [
+    1,
+    201,
+    511,
+    900,
+    1250,
+    1290,
+    1321,
+    1360,
+    1713,
+    1962,
+    2232,
+    2423,
+    2788,
+    3021,
+    3162,
+    3350,
+    3522,
+    3600
+  ],
+  "sound_sha256": "89f374e26e061b3f03790fe3b9c87f02b759d1215b52b2cb0af41ef4f1c63769",
+  "sound_frames": 3600,
+  "markers": [
+    [
+      1,
+      "0   The west square"
+    ],
+    [
+      331,
+      "1   Above the market"
+    ],
+    [
+      751,
+      "2   The circular roof"
+    ],
+    [
+      1021,
+      "3   The south street"
+    ],
+    [
+      1231,
+      "4   The full tower"
+    ],
+    [
+      1441,
+      "5   The stair canopy"
+    ],
+    [
+      1621,
+      "6   Through the arches"
+    ],
+    [
+      1951,
+      "7   A glance back"
+    ],
+    [
+      2281,
+      "8   The ring of stalls"
+    ],
+    [
+      3001,
+      "9   Through the oculus"
+    ]
+  ],
+  "external_dependencies": [],
+  "sequencer_references": [
+    "//music/score.wav"
+  ]
+}

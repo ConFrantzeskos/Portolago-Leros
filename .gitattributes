@@ -1,0 +1,8 @@
+* text=auto
+*.blend binary
+*.jpg binary
+*.tif binary
+*.mp4 binary
+*.geojson -text
+data/market/path.json -text
+*.csv -text

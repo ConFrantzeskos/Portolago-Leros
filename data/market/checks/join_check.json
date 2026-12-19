@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "sha256": "fe190d22df6822c3a9e8607adb168bc36e50a2c47802a81fed6d3a03bf882b72",
+  "post_axis_xy_m": [
+    -11.781000137329102,
+    -10.654000282287598
+  ],
+  "post_radius_m": 0.11300000238414365,
+  "outer_slab": {
+    "radius_m": 1.5990000215451272,
+    "centre_xy_m": [
+      -11.781000028328219,
+      -10.653999962524805
+    ],
+    "axis_shift_m": 3.37830483816791e-07,
+    "exposed_edge_start_xy_m": [
+      -11.86503791809082,
+      -9.057209968566895
+    ],
+    "exposed_edge_end_xy_m": [
+      -12.814483642578125,
+      -1.3965665102005005
+    ],
+    "exposed_edge_length_m": 7.7192554938905245,
+    "signed_line_offset_from_post_axis_m": 0.11300082780099056,
+    "soffit_z_m": 7.71999979019165,
+    "top_z_m": 8.0,
+    "single_soffit_face": true,
+    "manifold": true,
+    "junction_probes": 505
+  },
+  "soffit": {
+    "radius_m": 1.3410000147390886,
+    "centre_xy_m": [
+      -11.78100001715826,
+      -10.654000010923786
+    ],
+    "axis_shift_m": 2.9678165282939274e-07,
+    "exposed_edge_start_xy_m": [
+      -12.032915115356445,
+      -9.336874008178711
+    ],
+    "exposed_edge_end_xy_m": [
+      -13.013957977294922,
+      -1.4212889671325684
+    ],
+    "exposed_edge_length_m": 7.976147669081478,
+    "signed_line_offset_from_post_axis_m": -0.08799951196031386,
+    "soffit_z_m": 7.703999996185303,
+    "top_z_m": 7.723999977111816,
+    "single_soffit_face": true,
+    "manifold": true,
+    "junction_probes": 505
+  },
+  "offset_minus_post_radius_m": 8.254168469140621e-07,
+  "soffit_overlap_m": 0.004000186920166016,
+  "scope": "Plan tangent checks the supporting line of the exposed straight edge. Its physical endpoint is on the round perimeter. Measured on saved model geometry only."
+}

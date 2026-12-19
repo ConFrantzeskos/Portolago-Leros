@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "sha256": "fe190d22df6822c3a9e8607adb168bc36e50a2c47802a81fed6d3a03bf882b72",
+  "ray_stations": 1440,
+  "vertical_rays": 25920,
+  "radial_rows": [
+    {
+      "name": "circular_riser_middle",
+      "height": 6.53,
+      "nominal_radius_m": 8.92,
+      "ray_count": 1440,
+      "min_m": 8.919891357421875,
+      "max_m": 8.919988632202148
+    },
+    {
+      "name": "circular_roof_middle",
+      "height": 7.19,
+      "nominal_radius_m": 7.12,
+      "ray_count": 1440,
+      "min_m": 7.119913101196289,
+      "max_m": 7.119991302490234
+    },
+    {
+      "name": "circular_riser_upper",
+      "height": 7.44,
+      "nominal_radius_m": 7.12,
+      "ray_count": 1440,
+      "min_m": 7.119913101196289,
+      "max_m": 7.119991302490234
+    },
+    {
+      "name": "circular_roof_upper",
+      "height": 7.72,
+      "nominal_radius_m": 6,
+      "ray_count": 1440,
+      "min_m": 5.999926567077637,
+      "max_m": 5.999992370605469
+    },
+    {
+      "name": "circular_riser_inner",
+      "height": 7.91,
+      "nominal_radius_m": 6,
+      "ray_count": 1440,
+      "min_m": 5.999926567077637,
+      "max_m": 5.999992847442627
+    },
+    {
+      "name": "central_open_court_edge",
+      "height": 8.118,
+      "nominal_radius_m": 6,
+      "ray_count": 1440,
+      "min_m": 5.999926567077637,
+      "max_m": 5.999992847442627
+    },
+    {
+      "name": "Court \u2022 oculus cap",
+      "height": 8.226,
+      "nominal_radius_m": 6,
+      "ray_count": 1440,
+      "min_m": 5.999927043914795,
+      "max_m": 5.999992370605469
+    },
+    {
+      "name": "Court \u2022 plaster bead \u2022 lower",
+      "height": 5.772,
+      "nominal_radius_m": 8.882,
+      "ray_count": 1440,
+      "min_m": 8.88204574584961,
+      "max_m": 8.882143020629883
+    },
+    {
+      "name": "Court \u2022 red rounded drip \u2022 middle",
+      "height": 7.205,
+      "nominal_radius_m": 9.116,
+      "ray_count": 1440,
+      "min_m": 9.115889549255371,
+      "max_m": 9.115988731384277
+    }
+  ],
+  "scope": "Mesh continuity and nominal radii on the built model. Dimensions are interpretations of drawings and photographs."
+}
