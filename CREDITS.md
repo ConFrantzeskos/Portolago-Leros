@@ -6,7 +6,7 @@
 
 *Mercato di Portolago* (Δημοτική Αγορά Λακκιού) is an architectural interpretation based on historic drawings, published research and photographic observations. The [bibliography](data/market/sources.csv) includes the ground plan and elevations reproduced in Simona Martinoli and Eliana Perotti, *Architettura coloniale italiana nel Dodecaneso 1912–1943* (1999), pp. 258–259. See the [research notes](data/market/) for the treatment of uncertain details. Private source photographs and scans are excluded.
 
-The film follows the Blender camera path. Its final rendering uses the [Metal source and scene data](pipeline/metal/) supplied here. The stills in `docs/` come from the film at 1.5, 19.9 and 104.6 seconds. *Arc of Light* is an original synthesised score for piano, harp, strings and bells. The [synthesis code](pipeline/score.py) is available separately from the recording.
+The film follows the Blender camera path. Its final rendering uses the [Metal source and scene data](pipeline/metal/) supplied here. The stills in `docs/` come from the film at 1.5, 19.9, 42.7, 66.8, 86.6 and 104.6 seconds. *Arc of Light* is an original synthesised score for piano, harp, strings and bells. The [synthesis code](pipeline/score.py) is available separately from the recording.
 
 ## The landscape and town
 

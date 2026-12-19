@@ -1,12 +1,40 @@
-# Portolago · Leros
+# Portolago, Leros · Architecture and history of Lakki, Greece
 
-An open reconstruction of Lakki (Λακκί), the harbour town on Leros once called Portolago. The first detailed study follows the municipal market from the clock tower through the brick arcade and into the circular courtyard.
+An open architectural and historical study of **Lakki (Λακκί), on the Greek island of Leros (Λέρος)**. Known in Italian as **Portolago** or **Porto Lago**, the town grew around a naval base in the Dodecanese. Its streets connect two histories that are often told separately, the Italian modernist experiment of the 1930s and the **Battle of Leros in 1943**.
 
-[![The clock tower and circular market roof seen from above in the reconstruction](docs/overhead.jpg)](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/film/Mercato_di_Portolago_720p.mp4)
+[![The Mercato di Portolago in Lakki, seen from above in the Blender reconstruction. The clock tower overlooks the courtyard and its circular roof.](docs/overhead.jpg)](https://confrantzeskos.github.io/Portolago-Leros/#film)
 
-**[Watch the two-minute film](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/film/Mercato_di_Portolago_720p.mp4)** · [All downloads](https://github.com/ConFrantzeskos/Portolago-Leros/releases/tag/v1.0.0) · [Island data](data/island/) · [Suggest a correction](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose)
+**[Watch the two-minute film](https://confrantzeskos.github.io/Portolago-Leros/#film)** · [Architecture](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) · [Battle of Leros](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) · [Maps and sources](https://confrantzeskos.github.io/Portolago-Leros/maps.html) · [Blender downloads](https://github.com/ConFrantzeskos/Portolago-Leros/releases/latest)
 
-## Choose a starting point
+[Ελληνικά · Λακκί Λέρου](https://confrantzeskos.github.io/Portolago-Leros/el.html) · [Italiano · Portolago, Lero](https://confrantzeskos.github.io/Portolago-Leros/it.html)
+
+## Why was Portolago built?
+
+Look across the bay from Lakki towards Lepida. The Italian administration established a seaplane base on the far shore. Officers, workers and their families needed housing, schools, shops and places to meet. In the 1930s, **Rodolfo Petracco** and **Armando Bernabiti** helped turn the opposite shore into a planned town. The name honoured Governor Mario Lago. [Greek News Agenda traces the development of Porto Lago](https://www.greeknewsagenda.gr/porto-lago-lakki-a-1930s-model-town-in-the-aegean/).
+
+This was a colonial project under Fascist Italy. Land was expropriated and the town plan separated officers’ housing from workers’ quarters. Studying the market alongside the barracks and villas shows how military rank shaped everyday life. See the [island’s account of land acquisition](https://lerosisland.gr/en/listings/istorikos-tourismos/) and [Beth Hughes and Platon Issaias on the architecture of Leros](https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf#page=11).
+
+## Italian Rationalism and the municipal market
+
+From the waterfront, the **Cinema Teatro** and **Albergo Roma** form one long block. A short walk inland brings you to the clock tower of the **Mercato di Portolago (Δημοτική Αγορά Λακκιού)**. The church of San Francesco, now Agios Nikolaos, and the school are nearby. The [architecture guide](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) explores Italian Rationalism (*razionalismo italiano*), Mediterranean modernism and the Art Deco details of these streets.
+
+The [market was built between 1934 and 1936](https://lerosisland.gr/en/listings/%CE%BA%CF%84%CE%AE%CF%81%CE%B9%CE%BF-%CE%B4%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%B1%CE%B3%CE%BF%CF%81%CE%AC%CF%82-mercato-di-portolago/). Its most surprising space is hidden from the street. Four passages lead into a circular court. In the film, pause at [00:20](https://confrantzeskos.github.io/Portolago-Leros/?t=20#film) to see the concentric roofs, then at [01:45](https://confrantzeskos.github.io/Portolago-Leros/?t=105#film) to look back through the opening from below. The [1934 plan](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=285) gives the column circle an 18 m diameter and the inner circle 12 m.
+
+## The Battle of Leros and the Dodecanese campaign, 1943
+
+After the Italian armistice in September, British forces joined Italian troops defending Leros against Germany. On **26 September 1943**, a German air raid sank the Greek destroyer [*Vasilissa Olga* (Βασίλισσα Όλγα)](https://hellenicnavy.gr/en/historical-paintings/destroyer-vasilissa-olga/) in Lakki Bay. The German assault by sea and air, **Operation Taifun**, began on **12 November**. The garrison surrendered on **16 November**. The [RAF campaign history](https://www.raf.mod.uk/what-we-do/our-history/air-historical-branch/second-world-war-campaign-narratives/raf-in-maritime-war-vol-vii-part-i-mediterranean-reconquest-and-the-submarine-war-may-1943-may-1944/#page=267) and [British parliamentary account](https://hansard.parliament.uk/Commons/1943-11-24/debates/52544737-5e32-4661-9166-8fca9846b865/CommonsChamber) help distinguish the harbour attack from the final ground battle.
+
+Local tradition links a stopped market clock to the bombing. What can a clock face actually tell us about the raid? The [wartime study](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) compares the story with naval records and testimony, and locates the [Merikia Tunnel War Museum](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/merikia-tunnel) in the island’s history. The animation depicts the architecture. The historical account is documented separately.
+
+## After the war
+
+The [1947 Treaty of Paris](https://foundation.parliament.gr/en/diplomatic-front-1946-1947) transferred the Dodecanese to Greece. Union was celebrated in 1948. The town became widely known as Lakki. Former military buildings on Leros later served as hospital wards and places of detention. The Royal College of Art’s [*Islands of Exile*](https://researchonline.rca.ac.uk/3578/) follows the changing uses of this architecture.
+
+## What the project documents
+
+The detailed reconstruction centres on the market. A separate draft tour takes in the wider town. Explore the [15 camera stops](blender/), [21 readings from the plan](data/market/dimensions.csv), [searchable bibliography](https://confrantzeskos.github.io/Portolago-Leros/sources.html) and [Leros geographic data](data/island/). The study keeps observed features, interpretations and local testimony distinct. A dated photograph, drawing or correction is welcome through [GitHub Issues](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
+
+## Download the Blender models, film and score
 
 | Download | What you can do |
 | --- | --- |
