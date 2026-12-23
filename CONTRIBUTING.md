@@ -1,26 +1,28 @@
 # Contributing to Portolago-Leros
 
-You can help with a single observation. A photograph with a date and a viewpoint, a correction to a Greek place name or the page number of a drawing can settle a modelling question.
+One dated photograph can settle a question about a doorway. The spelling of a Greek place name or the page number of a drawing can help just as much.
 
 ## Suggest a correction
 
-[Open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose) and name the place. Greek, Italian and English place names are useful. Include the date or period, the viewpoint and the source. For a film correction give the chapter or timestamp. For a map correction give the layer and the `osm_way` or `source_line` identifier where possible.
+[Open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose) and name the place in Greek, Italian or English. Give the date or period, the viewpoint and your source. For a building, give the [plate number](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) and the direction of view. For the film, include the chapter or timestamp. For a map, name the layer and, if you can, give the `osm_way` or `source_line` identifier.
 
-Separate what you observed from what you inferred. A modern shop front can differ from a historic one. If two sources disagree, please include both. You can link to a source without uploading the original. Share only files you have the right to publish and remove personal details and unnecessary location metadata.
+Tell us what you saw and what you deduced. A shopfront may have changed since the photograph was taken. If two sources disagree, include both. A link to the original is enough. Only upload files you have the right to publish. Remove personal details and unnecessary location metadata first.
 
 ## Change a file
 
-1. Fork the repository and create a branch for one change. Explain the problem in an issue first if it involves replacing a large Blender file.
-2. For architecture, open [Market.blend](blender/Market.blend) in Blender 4.5 LTS. Keep the local origin and metre scale. Save experiments in `work/` and compare the same camera before and after. Coordinate binary edits to the same scene with other contributors.
-3. For data, retain the original identifier, units, source, licence and date. Describe any projection, offset or adjustment. See the [island notes](data/island/) and [market notes](data/market/).
-4. Run `python3 scripts/check.py` from the repository root. For geometry or camera edits also run the appropriate [Blender tests](pipeline/). State which checks ran, including any you could not run.
-5. Open a pull request against `main`. Include a source and a short summary of the change. For a visible change, include a before and after view from the same position. Avoid render caches, backup files and full-resolution video in Git.
+1. Fork the repository and create a branch for a single change. If you plan to replace a large Blender file, describe the problem in an issue first.
+2. For the [building atlas](pipeline/atlas/), edit the source and rebuild the affected view. For the standalone market, open [Market.blend](blender/Market.blend) in Blender 4.5 LTS. Keep the local origin and metre scale. Save experiments in `work/`. Compare the same camera view before and after each edit. Coordinate edits to the same binary scene file with other contributors.
+3. For data, retain the original identifier, units, source, licence and date. Document any projection, offset or adjustment. See the [island notes](data/island/) and [market notes](data/market/).
+4. From the repository root, run `python3 scripts/check.py`. For geometry or camera edits, also run the relevant [Blender tests](pipeline/). Run `python3 scripts/check_atlas.py` for the atlas, register and illustrated plates. Report which checks you ran and which you could not run.
+5. Open a pull request against `main`. Summarise the change and cite your source. For visible changes, show both versions from the same viewpoint. Keep render caches, backup files and full-resolution video out of Git.
 
 ## Edit the public study
 
-The [public site](https://confrantzeskos.github.io/Portolago-Leros/) is served from `docs/` on the main branch. Preview it from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local site](http://127.0.0.1:8000/). No build step is needed.
+The [public site](https://confrantzeskos.github.io/Portolago-Leros/) runs directly from `docs/` on the main branch. To preview it without a build step, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root and open [the local site](http://127.0.0.1:8000/).
 
-When adding a source, link it next to the claim and include a matching entry in [the catalogue](docs/sources.html) and [CSV](docs/bibliography.csv). Identify individual plates by page number. Keep the original model bibliography in `data/market/` as a record of that version. Run `python3 scripts/check_site.py` to check the links, languages, sitemap, bibliography and film timings. The check runs offline. Open new external links yourself to confirm that they support the claim.
+Link each new source beside the claim it supports. Add matching entries to [the catalogue](docs/sources.html) and [the CSV](docs/bibliography.csv). Give a page number for each plate. Leave the original model bibliography in `data/market/` as a record of that version.
+
+Run `python3 scripts/check_site.py` to check local links, languages, the sitemap, the bibliography and film timings. The check runs offline. Open each new external link and confirm that it supports the claim.
 
 ## Reuse terms
 

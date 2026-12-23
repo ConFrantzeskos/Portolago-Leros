@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:2.3rem 0 3.5rem}
 .end{justify-content:space-between;flex-wrap:wrap}
 footer .credit{font-size:.875rem;color:var(--dim);margin-top:1.45rem;display:block}
 footer .credit a{text-decoration:underline}
-@media(max-width:920px){
+@media(max-width:1060px){
  header{flex-wrap:wrap;row-gap:1.2rem}
  nav{width:100%;order:3;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
  .features{grid-template-columns:1fr 1fr;row-gap:2.8rem}

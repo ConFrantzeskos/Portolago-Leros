@@ -24,3 +24,4 @@ __pycache__/
 *.part
 Frames/
 !docs/mercato-di-portolago.mp4
+!blender/Portolago_Atlas.blend

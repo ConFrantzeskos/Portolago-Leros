@@ -1,16 +1,26 @@
 # Credits and provenance
 
-*Portolago · Leros* is maintained by [ConFrantzeskos](https://github.com/ConFrantzeskos). Please retain the attribution in [the project licence](LICENSE.md) and the credits for the sources you use.
+[ConFrantzeskos](https://github.com/ConFrantzeskos) maintains *Portolago · Leros*. Please retain the attribution in [the project licence](LICENSE.md) and the credits for each source you use.
 
 ## The municipal market
 
-*Mercato di Portolago* (Δημοτική Αγορά Λακκιού) is an architectural interpretation based on historic drawings, published research and photographic observations. The [bibliography](data/market/sources.csv) includes the ground plan and elevations reproduced in Simona Martinoli and Eliana Perotti, *Architettura coloniale italiana nel Dodecaneso 1912–1943* (1999), pp. 258–259. See the [research notes](data/market/) for the treatment of uncertain details. Private source photographs and scans are excluded.
+We reconstructed *Mercato di Portolago* (Δημοτική Αγορά Λακκιού) from historic drawings, published research and photographs. The [bibliography](data/market/sources.csv) includes the ground plan and elevations reproduced in Simona Martinoli and Eliana Perotti, *Architettura coloniale italiana nel Dodecaneso 1912–1943* (1999), pp. 258–259. The [research notes](data/market/) explain how we treated uncertain details. The project excludes private photographs and scans.
 
-The film follows the Blender camera path. Its final rendering uses the [Metal source and scene data](pipeline/metal/) supplied here. The stills in `docs/` come from the film at 1.5, 19.9, 42.7, 66.8, 86.6 and 104.6 seconds. *Arc of Light* is an original synthesised score for piano, harp, strings and bells. The [synthesis code](pipeline/score.py) is available separately from the recording.
+The film follows the Blender camera path. The [Metal source and scene data](pipeline/metal/) supplied here produced the final render. The six market film stills in `docs/` come from the film at 1.5, 19.9, 42.7, 66.8, 86.6 and 104.6 seconds.
+
+*Arc of Light* is an original synthesised score for piano, harp, strings and bells. The [synthesis code](pipeline/score.py) is available separately from the recording.
+
+## The building atlas
+
+The [28 plates](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) are new Cycles renders from [Portolago_Atlas.blend](blender/Portolago_Atlas.blend). The [study notes](data/atlas/) give the printed and digital page references for Martinoli and Perotti, with a separate account of the [lost officers’ club](pipeline/atlas/club.py). The [Regina photographic record](https://atheatileros.com/stratonas-caserma-regina) helps locate the main entrance. The models combine historical designs, observations from photographs and inferred geometry. Photographs and scans are excluded from the mesh library.
+
+The plan, site register and atlas scene use the OpenStreetMap and Microsoft sources credited below. The numbers prefixed MS are source lines in the Greek Microsoft release listed in [sites.csv](docs/sites.csv). The coloured associations are our interpretations.
 
 ## The landscape and town
 
-The [harbour and street maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) use OpenStreetMap coast and road data. The street map uses Microsoft building footprints around the market. A separately drawn interpretation of the 1934 plan replaces the partial market detection, including the tower and two concentric circles. The animated scene, film, setting mesh and draft town study include interpretations of the sources below. The original data layers are distributed separately under their own terms. See the [layer guide](data/island/README.md#sources-and-terms) for dates, licences, transformations and attribution requirements.
+The [harbour and street maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) use OpenStreetMap coastline and road data. The street map uses Microsoft building footprints around the market. We replaced the incomplete market footprint with our reading of the 1934 plan, including the tower and two concentric circles.
+
+The animated scene, film, setting mesh and draft town study interpret the sources below. We distribute the original layers separately under their own terms. The [layer guide](data/island/README.md#sources-and-terms) lists dates, licences, transformations and attribution requirements.
 
 - Coastline, roads and selected buildings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). OpenStreetMap building references in the town include ways [504797931](https://www.openstreetmap.org/way/504797931) and [790415633](https://www.openstreetmap.org/way/790415633).
 - [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), Greece, [CDLA Permissive 2.0](data/island/microsoft/CDLA-Permissive-2.0.txt).

@@ -1,0 +1,736 @@
+{
+  "crs": "EPSG:32635, local easting and northing in grid metres",
+  "origin": [
+    484248.95010324265,
+    4113389.371344496
+  ],
+  "method": "Manual picks from Martinoli and Perotti, one similarity per separate site sheet. xy = A @ pixel_xy + offset_xy. Road junctions only. Nearest current candidate by centroid among 329 records. Source traces and present fabric are not interchangeable.",
+  "limits": "Approximate site associations, no identification of original structures with surviving fabric, no survey marks. Angles estimated from sketch. plan_outward_xy points from plan symbol toward street edge, does not establish entrance. Distances are comparison residuals.",
+  "sources": [
+    "Martinoli and Perotti (1999), PDF 251, 259, 260, 262",
+    "© OpenStreetMap contributors, ODbL 1.0. See ../island/osm/roads.geojson",
+    "Microsoft Global ML building footprints / CDLA Permissive 2.0. Positive source_line numbers match the negatives of the source IDs."
+  ],
+  "nco": {
+    "street": {
+      "direction": "church towards stadium, along OSM 569134451",
+      "start": [
+        2898.69,
+        -3726.85
+      ],
+      "end": [
+        2919.09,
+        -3636.14
+      ],
+      "midpoint": [
+        2908.89,
+        -3681.49
+      ],
+      "unit_xy": [
+        0.21941,
+        0.97563
+      ],
+      "bearing_from_N_deg": 12.67,
+      "ccw_from_E_deg": 77.33
+    },
+    "transform": {
+      "scale_m_px": 0.15648650707712428,
+      "A": [
+        [
+          -0.03715527488572695,
+          -0.15201155365749322
+        ],
+        [
+          -0.15201155365749322,
+          0.03715527488572695
+        ]
+      ],
+      "offset_xy": [
+        3006.5992154894666,
+        -3619.513795533204
+      ],
+      "road_controls": [
+        {
+          "px": [
+            236,
+            518
+          ],
+          "OSM_local_xy": [
+            2919.09,
+            -3636.14
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "px": [
+            830,
+            507
+          ],
+          "OSM_local_xy": [
+            2898.69,
+            -3726.85
+          ],
+          "residual_m": 0.0
+        }
+      ]
+    },
+    "sites": [
+      {
+        "sheet_position": "top left",
+        "source_px": [
+          351,
+          414
+        ],
+        "mapped_xy": [
+          2930.62,
+          -3657.49
+        ],
+        "nearest_source_id": -14498,
+        "current_centroid_xy": [
+          2932.54,
+          -3649.6
+        ],
+        "offset_m": 8.12,
+        "current_area_m2": 188.5,
+        "plan_outward_xy": [
+          -0.97596,
+          0.21796
+        ],
+        "plan_long_axis_deg_ccw_from_E": 77.41,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2916.65,
+          -3645.42
+        ],
+        "from_street_toward_centroid_xy": [
+          0.96713,
+          -0.25429
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "top middle",
+        "source_px": [
+          514,
+          406
+        ],
+        "mapped_xy": [
+          2925.78,
+          -3682.56
+        ],
+        "nearest_source_id": -16678,
+        "current_centroid_xy": [
+          2926.13,
+          -3675.1
+        ],
+        "offset_m": 7.47,
+        "current_area_m2": 165.8,
+        "plan_outward_xy": [
+          -0.97596,
+          0.21796
+        ],
+        "plan_long_axis_deg_ccw_from_E": 77.41,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2910.0,
+          -3671.79
+        ],
+        "from_street_toward_centroid_xy": [
+          0.97956,
+          -0.20115
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "top third",
+        "source_px": [
+          673,
+          401
+        ],
+        "mapped_xy": [
+          2920.64,
+          -3706.92
+        ],
+        "nearest_source_id": -4933,
+        "current_centroid_xy": [
+          2922.34,
+          -3701.29
+        ],
+        "offset_m": 5.88,
+        "current_area_m2": 194.2,
+        "plan_outward_xy": [
+          -0.97596,
+          0.21796
+        ],
+        "plan_long_axis_deg_ccw_from_E": 77.41,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2904.68,
+          -3697.67
+        ],
+        "from_street_toward_centroid_xy": [
+          0.97956,
+          -0.20115
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "top angled",
+        "source_px": [
+          926,
+          362
+        ],
+        "mapped_xy": [
+          2917.17,
+          -3746.83
+        ],
+        "nearest_source_id": -28176,
+        "current_centroid_xy": [
+          2919.16,
+          -3745.24
+        ],
+        "offset_m": 2.55,
+        "current_area_m2": 198.0,
+        "plan_outward_xy": [
+          -0.96558,
+          -0.26009
+        ],
+        "plan_long_axis_deg_ccw_from_E": 105.08,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2895.72,
+          -3739.9
+        ],
+        "from_street_toward_centroid_xy": [
+          0.97499,
+          -0.22225
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "bottom angled",
+        "source_px": [
+          315,
+          668
+        ],
+        "mapped_xy": [
+          2893.35,
+          -3642.58
+        ],
+        "nearest_source_id": -28174,
+        "current_centroid_xy": [
+          2892.17,
+          -3645.51
+        ],
+        "offset_m": 3.16,
+        "current_area_m2": 226.2,
+        "plan_outward_xy": [
+          0.94618,
+          0.32365
+        ],
+        "plan_long_axis_deg_ccw_from_E": 108.88,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2915.04,
+          -3651.52
+        ],
+        "from_street_toward_centroid_xy": [
+          -0.96713,
+          0.25429
+        ],
+        "caution": "Location only. Outline orientation disagrees with oblique block. Present continuity unresolved."
+      },
+      {
+        "sheet_position": "bottom straight",
+        "source_px": [
+          759,
+          612
+        ],
+        "mapped_xy": [
+          2885.37,
+          -3712.15
+        ],
+        "nearest_source_id": -14974,
+        "current_centroid_xy": [
+          2885.36,
+          -3708.22
+        ],
+        "offset_m": 3.93,
+        "current_area_m2": 150.2,
+        "plan_outward_xy": [
+          0.97596,
+          -0.21796
+        ],
+        "plan_long_axis_deg_ccw_from_E": 77.41,
+        "street_osm_way": 569134451,
+        "street_closest_xy": [
+          2901.82,
+          -3711.6
+        ],
+        "from_street_toward_centroid_xy": [
+          -0.97956,
+          0.20115
+        ],
+        "caution": "Spatial candidate only"
+      }
+    ],
+    "mean_of_mapped_centres_xy": [
+      2912.16,
+      -3691.42
+    ],
+    "source": "PDF 262, printed 236, sheet 29. Four on right and two on left looking towards stadium. Native x increases approximately southward.",
+    "holdout": {
+      "px": [
+        380,
+        515
+      ],
+      "OSM_local_xy": [
+        2910.99,
+        -3666.93
+      ],
+      "predicted_xy": [
+        2914.19,
+        -3658.14
+      ],
+      "offset_m": 9.35
+    }
+  },
+  "workers": {
+    "street": {
+      "direction": "west to east across upper boundary, OSM 303513038",
+      "start": [
+        2431.78,
+        -3905.3
+      ],
+      "end": [
+        2539.74,
+        -3861.2
+      ],
+      "midpoint": [
+        2485.76,
+        -3883.25
+      ],
+      "unit_xy": [
+        0.92573,
+        0.37818
+      ],
+      "bearing_from_N_deg": 67.78,
+      "ccw_from_E_deg": 22.22
+    },
+    "transform": {
+      "scale_m_px": 0.8916218304916563,
+      "A": [
+        [
+          0.8914618562314003,
+          0.016889271557947838
+        ],
+        [
+          0.016889271557947838,
+          -0.8914618562314003
+        ]
+      ],
+      "offset_xy": [
+        2286.756375748169,
+        -3734.0672927654127
+      ],
+      "road_controls": [
+        {
+          "px": [
+            158,
+            193
+          ],
+          "OSM_local_xy": [
+            2431.78,
+            -3905.3
+          ],
+          "residual_m": 2.07
+        },
+        {
+          "px": [
+            278,
+            148
+          ],
+          "OSM_local_xy": [
+            2539.74,
+            -3861.2
+          ],
+          "residual_m": 2.66
+        },
+        {
+          "px": [
+            297,
+            202
+          ],
+          "OSM_local_xy": [
+            2552.0,
+            -3904.24
+          ],
+          "residual_m": 5.7
+        },
+        {
+          "px": [
+            317,
+            266
+          ],
+          "OSM_local_xy": [
+            2573.2,
+            -3968.98
+          ],
+          "residual_m": 3.21
+        }
+      ]
+    },
+    "sites": [
+      {
+        "sheet_position": "upper right",
+        "source_px": [
+          250,
+          178
+        ],
+        "mapped_xy": [
+          2512.63,
+          -3888.53
+        ],
+        "nearest_source_id": -1761,
+        "current_centroid_xy": [
+          2511.03,
+          -3888.71
+        ],
+        "offset_m": 1.61,
+        "current_area_m2": 211.9,
+        "plan_outward_xy": [
+          -0.35648,
+          0.9343
+        ],
+        "plan_long_axis_deg_ccw_from_E": 20.88,
+        "street_osm_way": 303513038,
+        "street_closest_xy": [
+          2505.23,
+          -3872.74
+        ],
+        "from_street_toward_centroid_xy": [
+          0.34142,
+          -0.93991
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "upper left",
+        "source_px": [
+          215,
+          191
+        ],
+        "mapped_xy": [
+          2481.65,
+          -3900.71
+        ],
+        "nearest_source_id": -32694,
+        "current_centroid_xy": [
+          2475.66,
+          -3902.97
+        ],
+        "offset_m": 6.4,
+        "current_area_m2": 172.4,
+        "plan_outward_xy": [
+          -0.35648,
+          0.9343
+        ],
+        "plan_long_axis_deg_ccw_from_E": 20.88,
+        "street_osm_way": 303513038,
+        "street_closest_xy": [
+          2468.99,
+          -3888.35
+        ],
+        "from_street_toward_centroid_xy": [
+          0.41464,
+          -0.90999
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "west curve",
+        "source_px": [
+          202,
+          230
+        ],
+        "mapped_xy": [
+          2470.72,
+          -3935.69
+        ],
+        "nearest_source_id": -12163,
+        "current_centroid_xy": [
+          2467.96,
+          -3930.76
+        ],
+        "offset_m": 5.65,
+        "current_area_m2": 244.1,
+        "plan_outward_xy": [
+          -0.85537,
+          -0.51801
+        ],
+        "plan_long_axis_deg_ccw_from_E": 121.2,
+        "street_osm_way": 303513037,
+        "street_closest_xy": [
+          2453.68,
+          -3939.82
+        ],
+        "from_street_toward_centroid_xy": [
+          0.8444,
+          0.53572
+        ],
+        "caution": "Spatial candidate only"
+      },
+      {
+        "sheet_position": "southwest curve",
+        "source_px": [
+          226,
+          264
+        ],
+        "mapped_xy": [
+          2492.69,
+          -3965.6
+        ],
+        "nearest_source_id": -6332,
+        "current_centroid_xy": [
+          2489.91,
+          -3960.88
+        ],
+        "offset_m": 5.48,
+        "current_area_m2": 315.2,
+        "plan_outward_xy": [
+          -0.7689,
+          -0.63937
+        ],
+        "plan_long_axis_deg_ccw_from_E": 129.75,
+        "street_osm_way": 303513037,
+        "street_closest_xy": [
+          2477.16,
+          -3973.98
+        ],
+        "from_street_toward_centroid_xy": [
+          0.6973,
+          0.71678
+        ],
+        "caution": "Larger irregular present outline. Site association only."
+      },
+      {
+        "sheet_position": "waterfront",
+        "source_px": [
+          274,
+          279
+        ],
+        "mapped_xy": [
+          2535.73,
+          -3978.16
+        ],
+        "nearest_source_id": -43265,
+        "current_centroid_xy": [
+          2529.84,
+          -3973.63
+        ],
+        "offset_m": 7.42,
+        "current_area_m2": 239.4,
+        "plan_outward_xy": [
+          0.26087,
+          -0.96537
+        ],
+        "plan_long_axis_deg_ccw_from_E": 15.12,
+        "street_osm_way": 619555362,
+        "street_closest_xy": [
+          2536.11,
+          -3991.85
+        ],
+        "from_street_toward_centroid_xy": [
+          -0.3255,
+          0.94554
+        ],
+        "caution": "Small-scale seafront symbol, present orientation uncertain."
+      }
+    ],
+    "mean_of_mapped_centres_xy": [
+      2498.68,
+      -3933.74
+    ],
+    "source": "PDF 259, printed 233, catalogue 60. Four-junction least-squares similarity. No single axis follows the whole crescent.",
+    "curve_first_segment": {
+      "direction": "south-east on OSM 303513037 towards waterfront",
+      "start": [
+        2431.78,
+        -3905.3
+      ],
+      "end": [
+        2472.4,
+        -3969.4
+      ],
+      "midpoint": [
+        2452.09,
+        -3937.35
+      ],
+      "unit_xy": [
+        0.53531,
+        -0.84466
+      ],
+      "bearing_from_N_deg": 147.64,
+      "ccw_from_E_deg": 302.36
+    },
+    "east_boundary": {
+      "direction": "south towards seafront on OSM 303513042",
+      "start": [
+        2539.74,
+        -3861.2
+      ],
+      "end": [
+        2573.2,
+        -3968.98
+      ],
+      "midpoint": [
+        2556.47,
+        -3915.09
+      ],
+      "unit_xy": [
+        0.29648,
+        -0.95504
+      ],
+      "bearing_from_N_deg": 162.75,
+      "ccw_from_E_deg": 287.25
+    }
+  },
+  "officers": {
+    "transform": {
+      "formula": "local = A @ (pixel - source_origin) + local_origin",
+      "source_origin_px": [
+        774.0,
+        466.0
+      ],
+      "local_origin_m": [
+        2666.783,
+        -3770.087
+      ],
+      "A": [
+        [
+          0.04307017543859654,
+          -0.1778567251461995
+        ],
+        [
+          -0.1778567251461995,
+          -0.04307017543859654
+        ]
+      ],
+      "uniform_grid_m_per_pixel": 0.18299741717314547,
+      "controls": [
+        {
+          "native_px": [
+            774.0,
+            466.0
+          ],
+          "modern_junction_id": "J11",
+          "osm_way_ids": [
+            569134401,
+            303513052
+          ],
+          "local_m": [
+            2666.783,
+            -3770.087
+          ],
+          "prediction_m": [
+            2666.783,
+            -3770.087
+          ],
+          "residual_prediction_minus_observation_m": [
+            0.0,
+            0.0
+          ],
+          "residual_norm_m": 0.0
+        },
+        {
+          "native_px": [
+            1116.0,
+            466.0
+          ],
+          "modern_junction_id": "J4",
+          "osm_way_ids": [
+            569134401,
+            303513038
+          ],
+          "local_m": [
+            2681.513,
+            -3830.914
+          ],
+          "prediction_m": [
+            2681.513,
+            -3830.914
+          ],
+          "residual_prediction_minus_observation_m": [
+            0.0,
+            0.0
+          ],
+          "residual_norm_m": 0.0
+        }
+      ],
+      "control_baseline_m": 62.58511667321575,
+      "control_baseline_px": 342,
+      "source_x_positive_grid_bearing_deg": 166.3871866561696,
+      "scale_not_read_from_printed_1_200": true,
+      "fit_dof": "Two junction correspondences determine one uniform scale and rotation after converting native y-down pixels to north-up coordinates. Negative matrix determinant is this axis convention, not a mirrored physical site. Zero control residual is algebraic, not accuracy evidence. Four house anchors are held out; not used to determine scale/rotation."
+    },
+    "sites": [
+      {
+        "type": "A.1",
+        "pixel": [
+          418,
+          335
+        ],
+        "mapped_xy": [
+          2674.7492485380117,
+          -3701.1278128654967
+        ],
+        "candidates": [
+          -23755
+        ]
+      },
+      {
+        "type": "B",
+        "pixel": [
+          631,
+          369
+        ],
+        "mapped_xy": [
+          2677.876067251462,
+          -3740.4756812865494
+        ],
+        "candidates": [
+          -38569,
+          -41793
+        ]
+      },
+      {
+        "type": "A",
+        "pixel": [
+          642,
+          592
+        ],
+        "mapped_xy": [
+          2638.687789473684,
+          -3752.0367543859647
+        ],
+        "candidates": [
+          -31265
+        ]
+      },
+      {
+        "type": "B.1",
+        "pixel": [
+          942,
+          374
+        ],
+        "mapped_xy": [
+          2690.3816081871346,
+          -3796.0044736842106
+        ],
+        "candidates": [
+          -31730
+        ]
+      }
+    ]
+  }
+}
