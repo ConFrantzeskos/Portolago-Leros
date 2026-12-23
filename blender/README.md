@@ -20,6 +20,22 @@ Open [Portolago_Atlas.blend](Portolago_Atlas.blend) in Blender 4.5 LTS. Press Sp
 
 Choose the corresponding collection in the Outliner to inspect the drawing references and evidence. The origin is the same as the town model described below. The atlas uses a level surface and contains no terrain heights. [Model decisions](../data/atlas/) · [Build and test](../pipeline/atlas/)
 
+## The drawings and the lost sites
+
+[Portolago_Drawings.blend](Portolago_Drawings.blend) takes 36 seconds to show seven studies. D1 and D2 walk round the proposed secondary school. D3 and D9 show opposite sides of the Casa del Balilla. D4–D5 are early Lepida projects, D6–D7 the Temenia gate and chapel and D8 a single apartment façade. The models stand apart so you can examine them. Their spacing has no geographical meaning.
+
+[Portolago_Lost_Sites.blend](Portolago_Lost_Sites.blend) brings the club and the Casa del Balilla into the atlas grid and adds a trial reconstruction of the seaward wing of the Municipio. Open the Outliner to hide the modern outlines or roads. The dashed rings mark places to investigate. At the tobacco warehouse the ring is all the evidence warrants.
+
+| Frame | View | What to compare |
+| ---: | --- | --- |
+| 1 | Harbour overview | Four possible sites on a modern plan |
+| 97 | X4 · Villa Apostolidi | Club and circular landing |
+| 193 | 22W · Municipio | Lost wing beside the surviving corner |
+| 289 | T · T.E.M.I. | Search area opposite the market |
+| 385 | D3 · Casa del Balilla | Rear elevation beside the old customs house |
+
+Both scenes cut every four seconds at 24 fps. The site sequence lasts 20 seconds. For the change of scale between the two versions of D3 see the [evidence and limitations](../data/atlas/drawings.md). [Rebuild both scenes](../pipeline/atlas/#rebuild-the-companion-scenes).
+
 ## The Lakki study
 
 [Download Lakki_Town.blend](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) or run `python3 scripts/download.py town` from the repository root. The scene has 21 collections, 14,323 editable meshes and an animated camera. It uses Workbench with solid material colours. The tour runs at 24 fps. Enter a frame number in the timeline to go straight to a view.
@@ -44,3 +60,20 @@ The town uses local metres, with X east, Y north and Z up. To recover approximat
 Source elevations are orthometric metres above EGM2008. The model adjusts some surfaces and uses an illustrative sea level.
 
 The standalone market has its own local coordinates. The [film setting transform](../data/market/setting.json) maps town coordinates into the market scene as rendered. Check control points before using it to place an updated building. Object counts differ from the source layers because the tour selects, combines and simplifies objects.
+
+## Eight views from photographs
+
+Open [Portolago_Field.blend](Portolago_Field.blend) in Blender 4.5 LTS. Press Space to see the eight camera cuts over 32 seconds at 24 fps. The models stand apart for inspection. Their spacing has no meaning on the island. Select a collection in the Outliner to read its evidence note. The corridor and terrazzo have no confirmed address.
+
+| Frame | Study |
+| --- | --- |
+| 1 | F1 · Former customs house at Agia Marina |
+| 97 | F2 · Rossetti seaplane station headquarters at Lepida |
+| 193 | F3 · Merikia Tunnel War Museum |
+| 289 | F4 · Patella listening wall |
+| 385 | F5 · School and nursery at Lakki |
+| 481 | F6 · Poseidonio from the bay |
+| 577 | F7 · Gallery in section |
+| 673 | F8 · Terrazzo specimens |
+
+[Compare the plates](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#field) · [Read the assumptions](../data/atlas/field.md)

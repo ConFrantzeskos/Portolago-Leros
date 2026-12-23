@@ -1,0 +1,101 @@
+{
+  "D1": {
+    "study": "D1  Ginnasio, Portolago",
+    "frame": 1,
+    "parts": 29,
+    "size": [
+      32.2565,
+      15.848,
+      13.81
+    ],
+    "margin": 0.06522
+  },
+  "D2": {
+    "study": "D1  Ginnasio, Portolago",
+    "frame": 97,
+    "parts": 29,
+    "size": [
+      32.2565,
+      15.848,
+      13.81
+    ],
+    "margin": 0.06522
+  },
+  "D3": {
+    "study": "D3  Casa del Balilla",
+    "frame": 193,
+    "parts": 50,
+    "size": [
+      33.362,
+      29.43,
+      10.4
+    ],
+    "margin": 0.06522
+  },
+  "D4": {
+    "study": "D4  Lepida • Casa per ufficiali",
+    "frame": 289,
+    "parts": 59,
+    "size": [
+      19.2,
+      13.725,
+      7.914
+    ],
+    "margin": 0.06521
+  },
+  "D5": {
+    "study": "D5  Lepida • Palazzina del comando",
+    "frame": 385,
+    "parts": 64,
+    "size": [
+      19.0,
+      17.775,
+      10.914
+    ],
+    "margin": 0.06522
+  },
+  "D6": {
+    "study": "D6  Temenia • Portale",
+    "frame": 481,
+    "parts": 33,
+    "size": [
+      27.7,
+      6.1742,
+      7.5
+    ],
+    "margin": 0.06521
+  },
+  "D7": {
+    "study": "D7  Temenia • Cappella",
+    "frame": 577,
+    "parts": 31,
+    "size": [
+      7.5,
+      6.026,
+      7.68
+    ],
+    "margin": 0.06522
+  },
+  "D8": {
+    "study": "D8  Lakki • Palazzina",
+    "frame": 673,
+    "parts": 16,
+    "size": [
+      11.8799,
+      2.12,
+      8.73
+    ],
+    "margin": 0.06522
+  },
+  "D9": {
+    "study": "D3  Casa del Balilla",
+    "frame": 769,
+    "parts": 50,
+    "size": [
+      33.362,
+      29.43,
+      10.4
+    ],
+    "margin": 0.06522
+  }
+}

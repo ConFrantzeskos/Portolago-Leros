@@ -1,0 +1,312 @@
+{
+  "aerial": {
+    "fit_rmse_m": 2.78,
+    "observations": {
+      "Casa approximate ground centre": [
+        2877.0,
+        -3906.65
+      ],
+      "Casa southern rear foot": [
+        2882.13,
+        -3917.7
+      ],
+      "Casa northern rear foot": [
+        2886.15,
+        -3898.27
+      ],
+      "Municipio waterfront end": [
+        2668.67,
+        -3918.3
+      ]
+    },
+    "errors_m": {
+      "Customs, SE foot · MS36514": 0.62,
+      "Customs, NE foot · MS36514": 1.08,
+      "Side street centre east of Balilla": 1.74,
+      "Shopping street, east": 0.86,
+      "East of market": 4.97,
+      "North of market, east": 2.54,
+      "Centre block, SE foot · MS15697": 3.76,
+      "Southern block, NE foot · MS9712": 2.38,
+      "Foot of cinema curve · MS19266": 2.13
+    },
+    "leave_one_fit_out_m": [
+      14.23,
+      8.24,
+      1.12,
+      7.88,
+      12.78,
+      4.76,
+      14.38
+    ]
+  },
+  "plan": {
+    "fit_rmse_m": 4.4,
+    "observations": {
+      "Casa symbol 59": [
+        2876.94,
+        -3905.37
+      ],
+      "Customs symbol 71": [
+        2871.74,
+        -3939.48
+      ],
+      "Municipio seaward wing": [
+        2666.04,
+        -3912.25
+      ],
+      "Municipio south edge": [
+        2667.92,
+        -3926.12
+      ]
+    },
+    "errors_m": {
+      "North of market, west": 2.27,
+      "North of market, east": 4.21,
+      "West of market": 5.02,
+      "East of market": 3.08,
+      "Shopping street, west": 4.02,
+      "Quayside by cinema": 8.05,
+      "Shopping street, east": 1.44,
+      "Road north of curved shop front": 4.75,
+      "Junction by triangular island": 3.79
+    },
+    "leave_one_fit_out_m": [
+      3.44,
+      5.23,
+      6.69,
+      3.55,
+      4.69,
+      10.62,
+      2.17,
+      5.95
+    ]
+  },
+  "later": {
+    "fit_rmse_m": 3.62,
+    "observations": {},
+    "errors_m": {
+      "North of market, west": 3.38,
+      "North of market, east": 1.87,
+      "West of market": 2.74,
+      "East of market": 2.21,
+      "Shopping street, west": 5.73,
+      "Quayside by cinema": 3.28,
+      "Shopping street, east": 2.51,
+      "Road north of curved shop front": 1.64,
+      "Junction by triangular island": 5.26
+    },
+    "leave_one_fit_out_m": [
+      5.12,
+      2.34,
+      3.74,
+      2.54,
+      6.77,
+      4.27,
+      3.77,
+      8.04
+    ],
+    "housing": [
+      {
+        "plate": "01",
+        "plan_label": "69",
+        "reading": [
+          2678.59,
+          -3686.39
+        ],
+        "model": [
+          2674.53,
+          -3701.43
+        ],
+        "offset_m": 15.58
+      },
+      {
+        "plate": "02",
+        "plan_label": "70/71",
+        "reading": [
+          2685.02,
+          -3733.98
+        ],
+        "model": [
+          2677.78,
+          -3740.5
+        ],
+        "offset_m": 9.74
+      },
+      {
+        "plate": "03",
+        "plan_label": "100",
+        "reading": [
+          2647.79,
+          -3749.92
+        ],
+        "model": [
+          2638.55,
+          -3752.0
+        ],
+        "offset_m": 9.47
+      },
+      {
+        "plate": "04",
+        "plan_label": "62",
+        "reading": [
+          2694.38,
+          -3794.4
+        ],
+        "model": [
+          2690.39,
+          -3796.0
+        ],
+        "offset_m": 4.3
+      },
+      {
+        "plate": "05",
+        "plan_label": "12",
+        "reading": [
+          2934.44,
+          -3649.76
+        ],
+        "model": [
+          2930.51,
+          -3657.2
+        ],
+        "offset_m": 8.41
+      },
+      {
+        "plate": "06",
+        "plan_label": "11",
+        "reading": [
+          2932.9,
+          -3678.74
+        ],
+        "model": [
+          2926.43,
+          -3682.7
+        ],
+        "offset_m": 7.59
+      },
+      {
+        "plate": "07",
+        "plan_label": "10",
+        "reading": [
+          2922.94,
+          -3709.21
+        ],
+        "model": [
+          2920.53,
+          -3706.63
+        ],
+        "offset_m": 3.53
+      },
+      {
+        "plate": "08",
+        "plan_label": "9",
+        "reading": [
+          2922.09,
+          -3753.42
+        ],
+        "model": [
+          2917.82,
+          -3746.67
+        ],
+        "offset_m": 7.99
+      },
+      {
+        "plate": "09",
+        "plan_label": "37",
+        "reading": [
+          2896.06,
+          -3647.88
+        ],
+        "model": [
+          2893.52,
+          -3642.15
+        ],
+        "offset_m": 6.27
+      },
+      {
+        "plate": "10",
+        "plan_label": "33",
+        "reading": [
+          2885.97,
+          -3707.74
+        ],
+        "model": [
+          2885.48,
+          -3712.44
+        ],
+        "offset_m": 4.73
+      },
+      {
+        "plate": "11",
+        "plan_label": "111",
+        "reading": [
+          2519.32,
+          -3880.14
+        ],
+        "model": [
+          2512.04,
+          -3888.21
+        ],
+        "offset_m": 10.87
+      },
+      {
+        "plate": "12",
+        "plan_label": "112",
+        "reading": [
+          2477.97,
+          -3895.47
+        ],
+        "model": [
+          2481.06,
+          -3900.39
+        ],
+        "offset_m": 5.81
+      },
+      {
+        "plate": "13",
+        "plan_label": "113",
+        "reading": [
+          2465.58,
+          -3919.69
+        ],
+        "model": [
+          2470.32,
+          -3936.25
+        ],
+        "offset_m": 17.23
+      },
+      {
+        "plate": "14",
+        "plan_label": "114",
+        "reading": [
+          2489.05,
+          -3954.25
+        ],
+        "model": [
+          2492.23,
+          -3966.12
+        ],
+        "offset_m": 12.29
+      },
+      {
+        "plate": "15",
+        "plan_label": "115",
+        "reading": [
+          2531.36,
+          -3970.79
+        ],
+        "model": [
+          2536.33,
+          -3978.43
+        ],
+        "offset_m": 9.11
+      }
+    ]
+  },
+  "comparison": {
+    "D3_centre_difference_m": 1.28,
+    "D3_rear_chord_m": 19.84,
+    "municipio_end_difference_m": 7.86
+  }
+}

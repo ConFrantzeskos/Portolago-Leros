@@ -30,3 +30,9 @@ The animated scene, film, setting mesh and draft town study interpret the source
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
 
 > The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+## Photographs, drawing studies and lost sites
+
+The [catalogue](https://confrantzeskos.github.io/Portolago-Leros/sources.html#details), [photo index](docs/photographs.csv), [drawing notes](data/atlas/drawings.md) and [eight field studies](data/atlas/field.md) identify the evidence behind the new models. The photographic map uses OpenStreetMap streets and coast and the Microsoft footprint layer credited above. The directional links open Google Street View. The catalogue also points to Flickr, Wikimedia Commons, local archives, satellite views and published drawings. Each source retains its own terms. No permission to republish a linked photograph is implied.
+
+The D and F plates and lost-site views are new Blender renders. Contributed photographs informed the architectural observations. The original photographs, private location records and third-party panoramas are outside the distribution.

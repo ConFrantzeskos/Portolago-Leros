@@ -1,0 +1,457 @@
+{
+  "units": "Grid metres east and north of E484248.950103 N4113389.371344 · WGS84 UTM 35N. Pixels right and down from top left. See drawings.md for picks, uncertainties and excluded alternatives.",
+  "aerial": {
+    "source": "Aslanidi, fig. 6.6 p.74, embedded 743 × 500 JPEG",
+    "controls": [
+      {
+        "label": "Customs, SE foot · MS36514",
+        "pixel": [
+          24,
+          481
+        ],
+        "xy": [
+          2882.1,
+          -3947.1
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Customs, NE foot · MS36514",
+        "pixel": [
+          120,
+          485
+        ],
+        "xy": [
+          2885.5,
+          -3930.6
+        ],
+        "role": "check"
+      },
+      {
+        "label": "Side street centre east of Balilla",
+        "pixel": [
+          404,
+          382
+        ],
+        "xy": [
+          2865,
+          -3881.3
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Shopping street, east",
+        "pixel": [
+          284,
+          379
+        ],
+        "xy": [
+          2860.2,
+          -3901.4
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "East of market",
+        "pixel": [
+          391,
+          149
+        ],
+        "xy": [
+          2759.1,
+          -3861.6
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "North of market, east",
+        "pixel": [
+          516,
+          126
+        ],
+        "xy": [
+          2747.1,
+          -3818.9
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Centre block, SE foot · MS15697",
+        "pixel": [
+          315,
+          356
+        ],
+        "xy": [
+          2857.4,
+          -3892.1
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Southern block, NE foot · MS9712",
+        "pixel": [
+          260,
+          353
+        ],
+        "xy": [
+          2849.4,
+          -3902.7
+        ],
+        "role": "check"
+      },
+      {
+        "label": "Foot of cinema curve · MS19266",
+        "pixel": [
+          158,
+          180
+        ],
+        "xy": [
+          2761,
+          -3917
+        ],
+        "role": "fit"
+      }
+    ],
+    "observations": {
+      "Casa approximate ground centre": [
+        266,
+        433
+      ],
+      "Casa southern rear foot": [
+        203,
+        459
+      ],
+      "Casa northern rear foot": [
+        325,
+        459
+      ],
+      "Municipio waterfront end": [
+        143,
+        69
+      ]
+    }
+  },
+  "plan": {
+    "source": "Martinoli and Perotti, PDF p.251, 2380 px full page height, crop at 920,930",
+    "controls": [
+      {
+        "label": "North of market, west",
+        "pixel": [
+          230,
+          254
+        ],
+        "xy": [
+          2681.5,
+          -3830.9
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "North of market, east",
+        "pixel": [
+          370,
+          228
+        ],
+        "xy": [
+          2747.1,
+          -3818.9
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "West of market",
+        "pixel": [
+          260,
+          323
+        ],
+        "xy": [
+          2691.3,
+          -3869
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "East of market",
+        "pixel": [
+          382,
+          307
+        ],
+        "xy": [
+          2759.1,
+          -3861.6
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Shopping street, west",
+        "pixel": [
+          405,
+          388
+        ],
+        "xy": [
+          2770.4,
+          -3903
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Quayside by cinema",
+        "pixel": [
+          417,
+          477
+        ],
+        "xy": [
+          2777.5,
+          -3937.4
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Shopping street, east",
+        "pixel": [
+          594,
+          387
+        ],
+        "xy": [
+          2860.2,
+          -3901.4
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Road north of curved shop front",
+        "pixel": [
+          597,
+          357
+        ],
+        "xy": [
+          2865,
+          -3881.3
+        ],
+        "role": "check"
+      },
+      {
+        "label": "Junction by triangular island",
+        "pixel": [
+          611,
+          298
+        ],
+        "xy": [
+          2869.6,
+          -3860.1
+        ],
+        "role": "fit"
+      }
+    ],
+    "observations": {
+      "Casa symbol 59": [
+        626,
+        397
+      ],
+      "Customs symbol 71": [
+        616,
+        466
+      ],
+      "Municipio seaward wing": [
+        200,
+        414
+      ],
+      "Municipio south edge": [
+        204,
+        442
+      ]
+    }
+  },
+  "later": {
+    "source": "Aslanidi p.75, fig. 6.2, October 1997. 2360 px full page height, crop at 200,185",
+    "controls": [
+      {
+        "label": "North of market, west",
+        "pixel": [
+          620,
+          405
+        ],
+        "xy": [
+          2681.5,
+          -3830.9
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "North of market, east",
+        "pixel": [
+          720,
+          409
+        ],
+        "xy": [
+          2747.1,
+          -3818.9
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "West of market",
+        "pixel": [
+          622,
+          464
+        ],
+        "xy": [
+          2691.3,
+          -3869
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "East of market",
+        "pixel": [
+          723,
+          478
+        ],
+        "xy": [
+          2759.1,
+          -3861.6
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Shopping street, west",
+        "pixel": [
+          727,
+          548
+        ],
+        "xy": [
+          2770.4,
+          -3903
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Quayside by cinema",
+        "pixel": [
+          730,
+          598
+        ],
+        "xy": [
+          2777.5,
+          -3937.4
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Shopping street, east",
+        "pixel": [
+          867,
+          558
+        ],
+        "xy": [
+          2860.2,
+          -3901.4
+        ],
+        "role": "fit"
+      },
+      {
+        "label": "Road north of curved shop front",
+        "pixel": [
+          877,
+          530
+        ],
+        "xy": [
+          2865,
+          -3881.3
+        ],
+        "role": "check"
+      },
+      {
+        "label": "Junction by triangular island",
+        "pixel": [
+          886,
+          495
+        ],
+        "xy": [
+          2869.6,
+          -3860.1
+        ],
+        "role": "fit"
+      }
+    ],
+    "housing": [
+      [
+        650,
+        191
+      ],
+      [
+        647,
+        264
+      ],
+      [
+        587,
+        278
+      ],
+      [
+        645,
+        357
+      ],
+      [
+        1043,
+        204
+      ],
+      [
+        1033,
+        247
+      ],
+      [
+        1010,
+        290
+      ],
+      [
+        997,
+        356
+      ],
+      [
+        986,
+        191
+      ],
+      [
+        955,
+        278
+      ],
+      [
+        360,
+        439
+      ],
+      [
+        294,
+        451
+      ],
+      [
+        269,
+        484
+      ],
+      [
+        295,
+        542
+      ],
+      [
+        354,
+        578
+      ]
+    ],
+    "labels": [
+      "69",
+      "70/71",
+      "100",
+      "62",
+      "12",
+      "11",
+      "10",
+      "9",
+      "37",
+      "33",
+      "111",
+      "112",
+      "113",
+      "114",
+      "115"
+    ]
+  }
+}

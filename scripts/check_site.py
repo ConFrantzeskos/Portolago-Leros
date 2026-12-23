@@ -33,6 +33,7 @@ class Page(HTMLParser):
         self.alternates = {}
         self.meta = {}
         self.tags = Counter()
+        self.svg_depth = 0
         self.lang = self.canonical = ""
         self.text = path.read_text(encoding="utf-8")
         self.feed(self.text)
@@ -42,7 +43,11 @@ class Page(HTMLParser):
         self.graph = json.loads(data[1])["@graph"]
 
     def handle_starttag(self, tag, attrs):
-        self.tags[tag] += 1
+        # The titles of individual map symbols are SVG tooltips.
+        if tag == "svg":
+            self.svg_depth += 1
+        if tag != "title" or not self.svg_depth:
+            self.tags[tag] += 1
         a = dict(attrs)
         if tag == "html":
             self.lang = a["lang"]
@@ -61,7 +66,12 @@ class Page(HTMLParser):
             if attr in a:
                 self.links.append(urljoin(self.url, a[attr]))
 
+    def handle_endtag(self, tag):
+        if tag == "svg":
+            self.svg_depth -= 1
+
     def check(self, pages):
+        require(self.svg_depth == 0, f"Unclosed SVG in {self.path}")
         lang = self.path.stem if self.path.stem in ("el", "it") else "en"
         node = next(item for item in self.graph if item.get("url") == self.url and
                     item["@type"] in ("WebPage", "CollectionPage", "Article"))

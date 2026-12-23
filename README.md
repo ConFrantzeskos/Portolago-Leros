@@ -12,7 +12,7 @@ This is an open study of **Portolago**, the name the Italians gave the town they
 
 ## Why was Portolago built?
 
-The answer is on the opposite shore. At Lepida the Italians had built a seaplane station. The naval base needed men, the men had families, and the families were entitled to wonder where they were going to live. In the 1930s **Rodolfo Petracco** and **Armando Bernabiti** helped design a town for them. The bay was so like a lake that [Porto Lago](https://www.greeknewsagenda.gr/porto-lago-lakki-a-1930s-model-town-in-the-aegean/) would have been an apt name for the place even had the governor’s name been something other than Mario Lago.
+The answer is on the opposite shore. At Lepida the Italians had built a seaplane station. The naval base needed men, the men had families, and the families were entitled to wonder where they were going to live. In the 1930s **Rodolfo Petracco** and **Armando Bernabiti** helped design a town for them. The bay was so like a lake that [Porto Lago](https://www.greeknewsagenda.gr/porto-lago-lakki-a-1930s-model-town-in-the-aegean/) would have been an apt name for the place even had the governor’s name been something other than Mario Lago. The [local anniversary guide](https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3.pdf#page=10) awards the honour to the bay.
 
 The Fascist administration [expropriated the land](https://lerosisland.gr/en/listings/istorikos-tourismos/). On the street plan reproduced by [Beth Hughes and Platon Issaias](https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf#page=11) the officers live in one part of town and the workers in another. You could have made a fair guess at a man’s rank from his address.
 
@@ -46,15 +46,26 @@ The [building atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.
 
 You can [look up any of 329 modern footprints](https://confrantzeskos.github.io/Portolago-Leros/buildings.html#atlas). Twenty-seven of them correspond approximately to the 24 sites we have modelled. The remaining 302 carry no historical identification here. The [notes on the drawings](data/atlas/) record where we had an elevation to work from and where we had to imagine the far side of a building.
 
+## Leros in photographs and plans
+
+The easiest way to lose a building is to change its name. The surest way to acquire an extra one is to mistake a drawing for a photograph. At Lepida, across the water from Lakki, the command building the architect first proposed and the one the navy actually got make an instructive [pair](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#lepida).
+
+[![The former headquarters of the Rossetti seaplane station, with a double staircase and a balcony above the front door.](docs/study-F2.jpg)](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#view-F2)
+
+The [photographic map](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#survey) brings together 57 observations of 24 subjects, including street panoramas, visitors’ albums, plans and aerial photographs. Four search areas mark buildings that disappeared. Compare the [fifteen housing sites](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#housing) with the 1997 plan, then try the [eight studies from photographs](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#field). They range from the acoustic mirror on Monte Patella and the tunnel museum at Merikia to a strip of terrazzo about the width of a shoe.
+
 ## Choosing a model
 
-For the shape of the harbour and the lie of the streets, start with the town tour and its [15 camera stops](blender/). For the market, use the separate, more detailed model. For the housing and public buildings, open the [new atlas](blender/Portolago_Atlas.blend). All three invite correction. You can check the [21 readings from the plan](data/market/dimensions.csv), look up a photograph in the [searchable bibliography](https://confrantzeskos.github.io/Portolago-Leros/sources.html), or open the [geographic data for Leros](data/island/). If you have a better date for a shopfront, or a name to go above a door, please let us know through [GitHub Issues](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
+For the shape of the harbour and the lie of the streets, start with the town tour and its [15 camera stops](blender/). For the market, use the separate, more detailed model. For the housing and public buildings, open the [new atlas](blender/Portolago_Atlas.blend). The [companion studies](data/atlas/drawings.md) follow projects, demolished buildings and later alterations. You can check the [21 readings from the plan](data/market/dimensions.csv), look up a photograph in the [searchable bibliography](https://confrantzeskos.github.io/Portolago-Leros/sources.html), or open the [geographic data for Leros](data/island/). If you have a better date for a shopfront, or a name to go above a door, please let us know through [GitHub Issues](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
 
 ## Download the Blender models, film and score
 
 | Download | What you can do |
 | --- | --- |
 | [Building atlas · 51 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Atlas.blend) | Explore 28 editable studies with one camera per plate. [Rebuild the atlas](pipeline/atlas/). |
+| [Drawing studies · 0.7 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Drawings.blend) | Compare seven models in nine views, including unbuilt work at Lepida and the lost Casa del Balilla. |
+| [Lost sites · 48 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Lost_Sites.blend) | Examine three possible placements and the search area for the tobacco warehouse. [Check the fit](data/atlas/alignment.json). |
+| [Island details · 2.8 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Field.blend) | Follow eight views from the Agia Marina customs house to the school at Lakki and the patterns in a floor. [See the evidence](data/atlas/field.md). |
 | [Market model · 16 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Market.blend) | Edit the architecture or compare a detail from one of 14 study cameras. |
 | [Animated market · 139 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) | Play all 3,600 frames at 30 fps in Blender with the original music packed into the scene. |
 | [Lakki town study · 97 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) | Explore the harbour, school, church, cinema and streets on a nine-minute draft tour. [15 stops and coordinates](blender/). |
@@ -71,7 +82,7 @@ The scenes were checked in **Blender 4.5 LTS**. The town study has simplified ma
 
 ## Cite the study
 
-The [bibliography](docs/bibliography.csv) lists 61 entries, including individual drawings, testimony, military records and conservation studies. Cite the original source when using its evidence. For the reconstruction, include the model name and release or commit alongside the [project citation](CITATION.cff).
+The [bibliography](docs/bibliography.csv) lists 110 entries, including individual drawings, testimony, military records and conservation studies. Cite the original source when using its evidence. For the reconstruction, include the model name and release or commit alongside the [project citation](CITATION.cff).
 
 ## Work locally
 
@@ -81,9 +92,11 @@ cd Portolago-Leros
 python3 scripts/check.py
 python3 scripts/check_site.py
 python3 scripts/check_atlas.py
+python3 scripts/check_history.py
+python3 pipeline/atlas/photographs.py --check
 ```
 
-The clone includes [Portolago_Atlas.blend](blender/Portolago_Atlas.blend), [Market.blend](blender/Market.blend), the [720p film](film/Mercato_di_Portolago_720p.mp4), data and source code. The following optional command downloads the two larger Blender files and checks their [SHA-256 digests](SHA256SUMS).
+The clone includes [the atlas and all three companion scenes](blender/), [Market.blend](blender/Market.blend), the [720p film](film/Mercato_di_Portolago_720p.mp4), data and source code. The following optional command downloads the two larger Blender files and checks their [SHA-256 digests](SHA256SUMS).
 
 ```sh
 python3 scripts/download.py animation town

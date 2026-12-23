@@ -23,6 +23,60 @@ The final command reopens the file, tests the scene and writes `views.json` and 
 - [grid.py](grid.py) places the shoreline, streets and comparative outlines on the local grid. [registration.json](../../data/atlas/registration.json) records the independent alignment of each residential plan.
 - [review.py](review.py) checks the camera margins, mesh bounds, scene dependencies and both round columns at the cinema. Each plate uses the same sun direction relative to the viewer. These are comparative illustrations, unsuitable for a study of actual sun angles.
 
+## Rebuild the companion scenes
+
+Use Blender 4.5 LTS and Python 3.10 or later from the repository root. Start with the committed scenes in `blender/`. The review commands can also run against those files directly. The [plate and site notes](../../data/atlas/drawings.md) explain where the evidence changes from measurement to inference.
+
+```sh
+python3 scripts/check_history.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipeline/atlas/drawings.py -- build work/drawings.blend
+blender -b --factory-startup --disable-autoexec work/drawings.blend --python-exit-code 1 -P pipeline/atlas/drawings.py -- review work/drawings 100
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipeline/atlas/history.py -- build work/sites.blend
+blender -b --factory-startup --disable-autoexec work/sites.blend --python-exit-code 1 -P pipeline/atlas/history.py -- check work/sites
+```
+
+[drawings.py](drawings.py) collects the seven studies from [ginnasio.py](ginnasio.py), [balilla.py](balilla.py), [lepida.py](lepida.py) and [temenia.py](temenia.py). The review writes nine Cycles plates and `drawings.json`. Substitute `40` for `100` to render smaller previews. Keep just `-- review` at the end of the command to test the saved scene without rendering.
+
+[history.py](history.py) reads **blender/Portolago_Atlas.blend** and **blender/Portolago_Drawings.blend**. A rebuild in `work/` has no effect on these inputs. To test revised geometry together, put the reviewed inputs under those names in a working copy. The builder copies five atlas collections and D3 into the local grid, adds 22W and draws four rings. The check reopens the result, compares the registration to the saved report, checks the meshes and anchors and tests the five camera changes. Omit the final folder after `-- check` to skip the preview images.
+
+### Rebuild the eight photographic studies
+
+The [field builder](field.py) shares the camera and material setup in [drawings.py](drawings.py). The gallery is independent of the geographical scene. Read [the assumptions](../../data/atlas/field.md) before changing a dimension.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P pipeline/atlas/field.py -- build work/field.blend
+blender -b --factory-startup --disable-autoexec work/field.blend --python-exit-code 1 -P pipeline/atlas/field.py -- review work/field 100
+python3 pipeline/atlas/photographs.py --check
+```
+
+The review produces eight JPEGs and a camera report. Compare them with the F plates under `docs/` and [field.json](../../data/atlas/field.json). To update the interactive map, edit [photographs.csv](../../docs/photographs.csv), then run `python3 pipeline/atlas/photographs.py`. This regenerates the SVG, menu, source panels and housing table in [drawings.html](../../docs/drawings.html). Add new pin offsets to `SHIFTS` as needed. Test for overlaps at phone width. Publish only links and observations for third-party imagery.
+
+### Recheck the site readings
+
+[controls.json](../../data/atlas/controls.json) records hand-picked points. The `compare()` function in [align.py](align.py) fits each image separately. The `sites()` function records the resulting editorial choices. Changing an observation leaves the chosen anchors untouched until someone reviews the new evidence. To regenerate `data/atlas/alignment.json` and `data/atlas/lost-sites.geojson`, run `python3 pipeline/atlas/align.py`. Review the diff and rerun the checks. Use this additional test to see how far a *target* moves when you omit each control in turn.
+
+```sh
+python3 - <<'PY'
+import json
+import math
+import sys
+sys.path.insert(0, "pipeline/atlas")
+import align
+
+picks = json.loads((align.DATA / "controls.json").read_text())
+for key, solve in (("aerial", align.projective), ("plan", align.similarity)):
+    group = picks[key]
+    rows = [r["pixel"] + r["xy"] for r in group["controls"] if r["role"] == "fit"]
+    full = solve(rows)
+    trials = [solve(rows[:i] + rows[i+1:]) for i in range(len(rows))]
+    for label, pixel in group["observations"].items():
+        shifts = [math.dist(full(*pixel), trial(*pixel)) for trial in trials]
+        print(key, label, round(max(shifts), 2), "m maximum shift")
+PY
+```
+
+After review, keep the drawings report in `data/atlas/drawings.json` and the nine images in `docs/study-D1.jpg` through `docs/study-D9.jpg`. If you change the locations, check the site map, captions and rings against the revised coordinates. Run `python3 scripts/check_history.py` again after updating the public files.
+
 ## Update the public copy
 
 Compare the old and new views. Put the reviewed scene in `blender/Portolago_Atlas.blend`, the report in `data/atlas/views.json` and each revised image in `docs/` with the prefix `plate-`, for example `docs/plate-17.jpg`. Record the source and the remaining doubts in the study notes.
@@ -32,7 +86,8 @@ To revise the map, update [the register generator](../../scripts/maptool.py) and
 ```sh
 python3 scripts/check.py
 python3 scripts/check_atlas.py
+python3 scripts/check_history.py
 python3 scripts/check_site.py
 ```
 
-The offline checks compare the two maps, register, source geometry, view report, images, internal links and catalogue. Only the Blender check reads the scene itself. None of these tests establishes a historical attribution.
+The offline checks compare the maps, register, source geometry, view reports, images, internal links and catalogue. Python 3.14 can also inspect the compressed scene blocks. Use Blender to evaluate the cameras, mesh bounds and placements. None of these tests establishes a historical attribution.

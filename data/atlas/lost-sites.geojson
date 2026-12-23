@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "name": "Portolago · possible sites of lost buildings",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "X4",
+      "properties": {
+        "key": "X4",
+        "title": "Villa Apostolidi",
+        "event": "wartime loss",
+        "radius_m": 30,
+        "angle": 128,
+        "scale": 1,
+        "evidence": "Vasilissa Olga memorial and round landing. Heading inferred.",
+        "source": "https://atheatileros.com/italike-leskhe-axiomatikon",
+        "east_m": 2476,
+        "north_m": -4029,
+        "status": "hypothesis",
+        "notes": "Search radius for comparison only. No historic boundaries.",
+        "study": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-X4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8505462,
+          37.1305054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "22W",
+      "properties": {
+        "key": "22W",
+        "title": "Municipio · seaward wing",
+        "event": "wartime loss",
+        "radius_m": 17,
+        "angle": 11,
+        "scale": 1,
+        "evidence": "Piazza arcade and two storeys. Indicative mass and bays.",
+        "source": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=287",
+        "east_m": 2669,
+        "north_m": -3915,
+        "status": "hypothesis",
+        "notes": "Search radius for comparison only. No historic boundaries.",
+        "study": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-22W"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8527171,
+          37.1315358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "T",
+      "properties": {
+        "key": "T",
+        "title": "TEMI · tobacco warehouse",
+        "event": "bombed then demolished",
+        "radius_m": 25,
+        "angle": null,
+        "scale": null,
+        "evidence": "Opposite the market, around the National Bank. Area only.",
+        "source": "https://lerosisland.gr/en/listings/istorikos-tourismos/",
+        "east_m": 2782,
+        "north_m": -3846,
+        "status": "hypothesis",
+        "notes": "Search radius for comparison only. No historic boundaries.",
+        "study": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-T"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8539881,
+          37.1321593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D3",
+      "properties": {
+        "key": "D3",
+        "title": "Casa del Balilla",
+        "event": "postwar demolition",
+        "radius_m": 18,
+        "angle": -101.5,
+        "scale": 0.65,
+        "evidence": "Two rear bays, west arcade and plan symbol 59. Size inferred.",
+        "source": "https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/7998/aslanidid_purgospita.pdf?sequence=1#page=74",
+        "east_m": 2877,
+        "north_m": -3905,
+        "status": "hypothesis",
+        "notes": "Search radius for comparison only. No historic boundaries.",
+        "study": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-D3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8550587,
+          37.1316288
+        ]
+      }
+    }
+  ]
+}
