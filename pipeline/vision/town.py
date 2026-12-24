@@ -364,8 +364,64 @@ def signs():
         o.matrix_world = Matrix(moves.PLACES["market"]) @ Matrix.Translation(p) @ turn
 
 
+def lines():
+    """Clock hands, balcony rails and rolled copings. They are curves in the market's own file, and the island file kept only meshes.
+
+    The hands are set to ten past ten."""
+    with bpy.data.libraries.load(str((ROOT / "blender" / "Market.blend").resolve())) as (src, dst):
+        dst.objects = [n for n in src.objects if "applied hour batons" in n or any(k in n for k in CURVES)]
+    group = next(c for c in bpy.data.collections if c.name.startswith("16  "))
+    found = [o for o in dst.objects if o]
+    for o in found:
+        group.objects.link(o)
+    bpy.context.view_layer.update()
+    seen = bpy.context.evaluated_depsgraph_get()
+
+    def points(o, mesh=None):
+        me = mesh or o.data
+        v = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", v)
+        return v.reshape(-1, 3).astype(float) @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
+
+    # The same hour marks stand in both files, and give the place and turn of one in the other.
+    dials = {o.name.split(" ")[0]: points(o, bpy.data.meshes.new_from_object(o.evaluated_get(seen))) for o in found if "hour batons" in o.name}
+    island = {o.name.split(" ")[2]: points(o) for o in group.objects if o.name.startswith("16 • ") and "hour batons" in o.name}
+    a, b = (np.concatenate([d[k] for k in sorted(dials)]) for d in (dials, island))
+    u, _, v = np.linalg.svd((a - a.mean(0)).T @ (b - b.mean(0)))
+    turn = v.T @ np.diag([1, 1, np.sign(np.linalg.det(v.T @ u.T))]) @ u.T
+    move = b.mean(0) - turn @ a.mean(0)
+    print("MARKET LINES fit", float(np.abs(a @ turn.T + move - b).max()), "m", flush=True)
+    for o in found:
+        if o.type != "MESH":
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(seen))
+            p = points(o, me)
+            if "openwork hand" in o.name:
+                marks = dials[o.name.split(" ")[0]]
+                hub = (marks.min(0) + marks.max(0)) / 2
+                _, _, w = np.linalg.svd(marks - marks.mean(0), full_matrices=False)
+                out = w[2] * np.sign(w[2] @ (p.mean(0) - np.array([-17.0, -6.6, p[:, 2].mean()])))
+                right = np.cross(-out, [0, 0, 1.0])
+                q = p - hub
+                x, y = q @ right, q[:, 2]
+                tip = np.argmax(np.hypot(x, y))
+                aim = radians(60 if "hand 1" in o.name else 305)
+                k = aim - atan2(x[tip], y[tip])
+                p = hub + np.outer(x * cos(k) + y * sin(k), right) + np.outer(y * cos(k) - x * sin(k), [0, 0, 1.0]) + np.outer(q @ out, out)
+            me.vertices.foreach_set("co", (p @ turn.T + move).astype(np.float32).ravel())
+            me.update()
+            for i, m in enumerate(me.materials):
+                name = f"Market • {m.name.split('.0')[0].split(' • ')[-1]}"
+                me.materials[i] = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+            group.objects.link(bpy.data.objects.new("16 • Line • " + o.name, me))
+        bpy.data.objects.remove(o, do_unlink=True)
+
+
+CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
+
+
 def market():
     """The market and its neighbours came from an earlier study with flat colours. Give each one a real surface."""
+    lines()
     old = {m.name: m for m in bpy.data.materials if m.name.startswith(("Market • ", "Portolago • ", "Island • ground"))}
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
