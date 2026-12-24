@@ -471,6 +471,36 @@ def shine(name, x, y, z, watts, size, group):
     group.objects.link(o)
 
 
+SCREEN = 5.40, 3.94
+
+
+def gate(lamp, wide, high):
+    """The film gate: the beam is the shape of the picture, not of the lens."""
+    lamp.data.use_nodes = True
+    n, l = lamp.data.node_tree.nodes, lamp.data.node_tree.links
+    light = next(x for x in n if x.type == "EMISSION")
+    at, part = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeSeparateXYZ")
+    l.new(at.outputs["Normal"], part.inputs[0])
+    last = None
+    for axis, edge in (("X", wide), ("Y", high)):
+        ratio, size, inside = (n.new("ShaderNodeMath") for _ in range(3))
+        ratio.operation, size.operation, inside.operation = "DIVIDE", "ABSOLUTE", "LESS_THAN"
+        l.new(part.outputs[axis], ratio.inputs[0])
+        l.new(part.outputs["Z"], ratio.inputs[1])
+        l.new(ratio.outputs[0], size.inputs[0])
+        l.new(size.outputs[0], inside.inputs[0])
+        inside.inputs[1].default_value = edge
+        if last:
+            both = n.new("ShaderNodeMath")
+            both.operation = "MULTIPLY"
+            l.new(last.outputs[0], both.inputs[0])
+            l.new(inside.outputs[0], both.inputs[1])
+            last = both
+        else:
+            last = inside
+    l.new(last.outputs[0], light.inputs["Strength"])
+
+
 def evening(sites, group, posts):
     """Everything that is switched on after sunset. shoot.py decides how brightly."""
     for x, y in posts:
@@ -497,23 +527,40 @@ def evening(sites, group, posts):
         o = bpy.data.objects.new("Projector", bpy.data.lights.new("Projector", "SPOT"))
         o.location, o.rotation_euler = a, (b - a).to_track_quat("-Z", "Y").to_euler()
         o.data.spot_size, o.data.spot_blend, o.data.shadow_soft_size, o.data.color, o["glow"] = radians(17), 0.05, 0.03, (0.93, 0.97, 1.0), 9000.0
+        gate(o, SCREEN[0] / 2 / (b - a).length, SCREEN[1] / 2 / (b - a).length)
         beam = bpy.data.collections.new("Projector")
         beam["only"] = "film-16"
         bpy.context.scene.collection.children.link(beam)
         beam.objects.link(o)
-    # One row of small white lights at Lepida, for the last hour of the film.
-    camp = bpy.data.collections.new("Lights across the bay")
-    camp["only"] = "film-37"
-    bpy.context.scene.collection.children.link(camp)
+    camp()
+
+
+def camp(count=30):
+    """One row of small white lights at Lepida, for the last hour of the film, standing wherever the bay camera can see the shore."""
+    group = bpy.data.collections.get("Lights across the bay") or bpy.data.collections.new("Lights across the bay")
+    group["only"] = "film-37"
+    if group.name not in bpy.context.scene.collection.children:
+        bpy.context.scene.collection.children.link(group)
+    for o in list(group.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
     t = M.Tree("White lamp")
     s = t.shader((0.8, 0.8, 0.8, 1), 0.5)
-    s.inputs["Emission Color"].default_value, s.inputs["Emission Strength"].default_value = (0.92, 0.97, 1.0, 1), 22.0
-    b = Body("Lights across the bay", camp, 0)
-    rnd = random.Random(5)
-    for k in range(26):
-        x, y = 3052 + 7.6 * k + rnd.uniform(-1.6, 1.6), -5334 - 1.2 * k + rnd.uniform(-3, 3)
-        b.turned(x, y, [(0, 12.0)] + [(0.34 * sin(pi * i / 6), 12.34 - 0.34 * cos(pi * i / 6)) for i in range(1, 6)] + [(0, 12.68)], "white", 8)
+    s.inputs["Emission Color"].default_value, s.inputs["Emission Strength"].default_value = (0.92, 0.97, 1.0, 1), 60.0
+    b, rnd, made = Body("Lights across the bay", group, 0), random.Random(5), 0
+    shore = tree_of([o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects])
+    eye = Vector(moves.BAY[0][1])
+    for k in range(count):
+        w = radians(158.0 + 0.32 * k + rnd.uniform(-0.05, 0.05))
+        for rise in (0.0052, 0.0060, 0.0070, 0.0085, 0.0100):
+            way = Vector((sin(w), cos(w), rise + rnd.uniform(-0.0002, 0.0002))).normalized()
+            hit, _, _, far = shore.ray_cast(eye + way * 30, way)
+            if hit and far > 700:
+                p, z = hit - way * 2.0, hit.z + 1.2
+                b.turned(p.x, p.y, [(0, z - 0.42)] + [(0.42 * sin(pi * i / 6), z - 0.42 * cos(pi * i / 6)) for i in range(1, 6)] + [(0, z + 0.42)], "white", 8)
+                made += 1
+                break
     b.make(dict(white=t.mat))
+    print("LIGHTS ACROSS THE BAY", made, flush=True)
 
 
 # Planting -------------------------------------------------------------------

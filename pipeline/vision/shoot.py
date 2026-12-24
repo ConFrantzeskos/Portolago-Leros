@@ -45,7 +45,10 @@ def device(scene):
 
 def quality(scene, width, samples, high=None):
     r, c = scene.render, scene.cycles
-    r.engine, r.fps = "CYCLES", 24
+    # Setting the engine, even to what it already is, makes Blender rebuild the whole scene.
+    if r.engine != "CYCLES":
+        r.engine = "CYCLES"
+    r.fps = 24
     r.resolution_x, r.resolution_y, r.resolution_percentage = width, high or width * 9 // 16, 100
     r.use_persistent_data, r.use_motion_blur = True, False
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01
@@ -61,15 +64,20 @@ def quality(scene, width, samples, high=None):
 
 
 def read(path):
-    """Load a linear picture, top row first."""
-    im = bpy.data.images.load(str(path))
-    im.colorspace_settings.name = "Linear Rec.709"
+    """Load a linear picture, top row first. One picture slot is used again and again,
+    because adding or removing one makes Blender rebuild the whole scene before the next render."""
+    im = bpy.data.images.get("Reader")
+    if im is None:
+        im = bpy.data.images.load(str(path))
+        im.name, im.use_fake_user = "Reader", True
+        im.colorspace_settings.name = "Linear Rec.709"
+    else:
+        im.filepath = str(path)
+        im.reload()
     w, h = im.size
     a = np.empty(w * h * im.channels, np.float32)
     im.pixels.foreach_get(a)
-    a = a.reshape(h, w, -1)[::-1, :, :3].copy()
-    bpy.data.images.remove(im)
-    return a
+    return a.reshape(h, w, -1)[::-1, :, :3].copy()
 
 
 def camera(scene):
@@ -78,7 +86,9 @@ def camera(scene):
         o = bpy.data.objects.new("Eye", bpy.data.cameras.new("Eye"))
         scene.collection.objects.link(o)
         o.data.sensor_width, o.data.clip_start, o.data.clip_end = 36, 0.03, 60000
-    scene.camera = o
+    # Choosing the camera again, even the same one, makes Blender rebuild the whole scene.
+    if scene.camera != o:
+        scene.camera = o
     return o
 
 
@@ -134,18 +144,42 @@ def still(scene, sites, line, out):
 def lamps(scene, on):
     """Switch every lamp whose object carries a "glow" value, in watts."""
     for o in scene.objects:
-        if o.type == "LIGHT" and "glow" in o:
+        if o.type == "LIGHT" and "glow" in o and o.data.energy != o["glow"] * on:
             o.data.energy = o["glow"] * on
     for m in bpy.data.materials:
         if "glow" in m:
-            next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = m["glow"] * on
+            strength = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"]
+            if abs(strength.default_value - m["glow"] * on) > 1e-6:
+                strength.default_value = m["glow"] * on
 
 
 def show(*names):
     """Some buildings and lights belong to one shot or one site alone. Hide them everywhere else."""
     for c in bpy.data.collections:
         if "only" in c:
-            c.hide_render = not set(c["only"].split()) & set(names)
+            hide = not set(c["only"].split()) & set(names)
+            if c.hide_render != hide:
+                c.hide_render = hide
+
+
+def passes(scene, folder):
+    """Save the distance of each pixel beside every picture. Nothing in this set-up changes between renders,
+    because any change to it makes Blender rebuild the whole scene. Returns the file that is written."""
+    layer = scene.view_layers[0]
+    # Panes of glass count as surfaces, so reflections stay on the glass.
+    if not layer.use_pass_z:
+        layer.use_pass_z, layer.pass_alpha_threshold = True, 0.02
+    if not (scene.use_nodes and scene.node_tree and "Distance" in scene.node_tree.nodes):
+        scene.use_nodes = True
+        tree = scene.node_tree
+        tree.nodes.clear()
+        src, end, far = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("CompositorNodeComposite"), tree.nodes.new("CompositorNodeOutputFile")
+        far.name, far.base_path = "Distance", str(folder)
+        far.format.file_format, far.format.color_mode, far.format.color_depth, far.format.exr_codec = "OPEN_EXR", "RGB", "32", "ZIP"
+        far.file_slots[0].path = "distance"
+        tree.links.new(src.outputs["Image"], end.inputs[0])
+        tree.links.new(src.outputs["Depth"], far.inputs[0])
+    return lambda: max(Path(scene.node_tree.nodes["Distance"].base_path).glob("distance*.exr"), key=lambda f: f.stat().st_mtime)
 
 
 def moving(scene, sites, name, spec, out):
@@ -172,15 +206,7 @@ def moving_one(scene, sites, name, spec, out):
     wide = 1.05
     for c in cams:
         c[12], c[13] = c[12] / wide, c[13] / wide
-    layer = scene.view_layers[0]
-    layer.use_pass_z = True
-    # Panes of glass count as surfaces, so reflections stay on the glass.
-    layer.pass_alpha_threshold = 0.02
-    scene.use_nodes = True
-    tree = scene.node_tree
-    tree.nodes.clear()
-    src, end = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("CompositorNodeComposite")
-    tree.links.new(src.outputs["Depth"], end.inputs[0])
+    distance = passes(scene, out)
     r, cy = scene.render, scene.cycles
     t0 = time.time()
     for i, (t, c) in enumerate(zip(times, cams)):
@@ -192,21 +218,21 @@ def moving_one(scene, sites, name, spec, out):
         scene.frame_set(1 + round(t * 24))
         light_file, deep_file = folder / f"c{i:02d}.exr", folder / f"z{i:02d}.exr"
         quality(scene, round(width * wide / 2) * 2, spec.get("samples", 64), round(high * wide / 2) * 2)
-        scene.use_nodes, r.filter_size, r.filepath = False, 1.5, str(light_file)
+        r.filter_size, r.filepath = 1.5, str(light_file)
         bpy.ops.render.render(write_still=True)
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
-        scene.use_nodes, r.resolution_percentage, r.filepath = True, 200, str(deep_file)
+        r.resolution_percentage, r.filepath = 200, str(deep_file)
         cy.samples, cy.use_denoising, cy.max_bounces, cy.filter_width, r.image_settings.color_depth = 1, False, 0, 0.01, "32"
         bpy.ops.render.render(write_still=True)
         cy.filter_width = 1.5
-        np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(read(deep_file)[..., 0], 60000).astype(np.float16))
+        far = distance()
+        np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(read(far)[..., 0], 60000).astype(np.float16))
         os.replace(folder / f"{i:02d}.part.npz", done)
         light_file.unlink()
         deep_file.unlink()
-        scene.use_nodes = False
+        far.unlink()
         if not all((folder / f"{k:02d}.npz").exists() for k in range(n)):
             return False
-    scene.use_nodes = False
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")
     way = o.matrix_world.to_3x3() @ Vector((0, 0, 1))
     note = dict(name=name, times=times, cams=[list(map(float, c)) for c in cams], size=[width, high],

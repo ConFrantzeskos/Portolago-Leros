@@ -468,6 +468,7 @@ def segment(job):
     total = max(1, round(shot["seconds"] * FPS) - 1)
     height = width * shot["size"][1] // shot["size"][0]
     pipe = subprocess.Popen([FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
+                             "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-threads", "2",
                              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)], stdin=subprocess.PIPE)
     still = None
