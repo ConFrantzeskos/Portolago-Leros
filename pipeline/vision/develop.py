@@ -14,6 +14,8 @@ except ImportError:
     njit = None
 
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
+TOE = 0.05      # how gently the darkest tones reach black
+GRAIN = 0.0026  # how strong the grain is; its size and mixture are in specks()
 
 
 def blur(a, sigma):
@@ -131,14 +133,14 @@ def encode(a):
     return np.where(a <= 0.0031308, 12.92 * a, 1.055 * np.maximum(a, 1e-9) ** (1 / 2.4) - 0.055)
 
 
-def grain(v, seed, amount=0.0062):
-    """Fine, slightly soft grain, strongest in the lower mid-tones."""
+def grain(v, seed, amount=GRAIN):
+    """Soft, faint grain, strongest in the lower mid-tones. Its size and strength were matched to 114 photographs."""
     rnd = np.random.default_rng(seed)
     h, w = v.shape[:2]
-    size = 0.42 * w / 1920 + 0.10
+    size = 1.6 * w / 1920 + 0.10
     one = blur(rnd.standard_normal((h, w, 1), np.float32), size)
     each = blur(rnd.standard_normal((h, w, 3), np.float32), size)
-    n = 0.8 * one / one.std() + 0.45 * each / each.std()
+    n = 0.8 * one / one.std() + 0.38 * each / each.std()
     y = (v @ LUM)[..., None]
     return v + n * amount * (0.35 + 1.5 * np.sqrt(np.clip(y, 0, 1)) * np.clip(1 - y, 0, 1))
 
@@ -166,11 +168,11 @@ def maps(h, w, bend=-0.012, fringe=0.00035, fall=0.32):
 def specks(h, w):
     """A sheet of grain larger than the frame. Each frame takes its own piece of it, turned its own way."""
     if (h, w) not in NOISE:
-        rnd, size = np.random.default_rng(1), 0.42 * w / 1920 + 0.10
+        rnd, size = np.random.default_rng(1), 1.6 * w / 1920 + 0.10
         big = (h + h // 2, w + w // 3)
         one, each = (blur(rnd.standard_normal((*big, k), np.float32), size) for k in (1, 3))
         NOISE.clear()
-        NOISE[h, w] = (0.8 * one / one.std() + 0.45 * each / each.std()).astype(np.float32)
+        NOISE[h, w] = (0.8 * one / one.std() + 0.38 * each / each.std()).astype(np.float32)
     return NOISE[h, w]
 
 
@@ -249,7 +251,8 @@ if njit:
                 for c in range(3):
                     s = (r if c == 0 else e if c == 1 else b) * (1 - soft[c, 3]) + soft[c, 0] * r + soft[c, 1] * e + soft[c, 2] * b
                     s = table(screen, min(max(s, 0.0), 0.9999), 4096)
-                    out[y, x, c] = s - np.float32(0.10) * (1 - s) ** 2
+                    s = s - np.float32(0.10) * (1 - s) ** 2
+                    out[y, x, c] = np.float32(0.5) * (s + np.sqrt(s * s + np.float32(TOE * TOE)))
         return out
 
     @njit(cache=True, fastmath=True)
@@ -300,7 +303,7 @@ if njit:
         return out
 
 
-def quick(a, exposure, warmth, seed, contrast, colour, amount=0.0062, glare=0.012, bleed=0.006):
+def quick(a, exposure, warmth, seed, contrast, colour, amount=GRAIN, glare=0.012, bleed=0.006):
     """All the steps of develop() in three passes, for moving pictures."""
     h, w = a.shape[:2]
     at, dim = maps(h, w)
@@ -336,6 +339,7 @@ def develop(a, exposure=None, warmth=0.0, seed=0, contrast=1.12, colour=0.95, tr
     v = encode(tone(lens(a, **glass), contrast, colour)).astype(np.float32)
     # Set against 114 photographs of sunlit buildings: deeper blacks, and the edge a camera puts on fine detail.
     v = v - 0.10 * (1 - v) ** 2
+    v = 0.5 * (v + np.sqrt(v * v + TOE * TOE))
     unit = v.shape[1] / 960
     v = v + 0.55 * np.clip(v - blur(v, 0.7 * max(1.0, 0.8 * unit)), -0.09, 0.09)
     return (np.clip(grain(v, seed), 0, 1) * 255 + 0.5).astype(np.uint8)
