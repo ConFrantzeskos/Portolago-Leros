@@ -1,0 +1,351 @@
+"""Surface materials for the buildings as designed: clean, new and physically plausible."""
+
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+ASSETS = Path(__file__).resolve().parents[2] / "work" / "vision" / "assets"
+SIZE = dict(white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
+            sandstone_blocks_08=3.0, white_sandstone_blocks_02=2.0, marble_01=1.5, granite_tile=2.25, wood_table_001=1.5,
+            plastered_wall_04=3.2, clean_pebbles=2.0, coast_sand_rocks_02=15.0, aerial_grass_rock=15.0, rocky_gravel=1.81,
+            precast_stone_paving=2.2)
+MEAN = {}
+
+
+def srgb(text):
+    c = [int(text[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c) + (1.0,)
+
+
+class Tree:
+    def __init__(self, name):
+        self.mat = bpy.data.materials.new(name)
+        self.mat.use_nodes = True
+        self.nodes, self.links = self.mat.node_tree.nodes, self.mat.node_tree.links
+        self.nodes.clear()
+        self.out = self.add("ShaderNodeOutputMaterial")
+
+    def add(self, kind, **values):
+        n = self.nodes.new(kind)
+        for k, v in values.items():
+            if hasattr(n, k):
+                setattr(n, k, v)
+            else:
+                n.inputs[k.replace("_", " ")].default_value = v
+        return n
+
+    def link(self, a, b, out=0):
+        self.links.new(a.outputs[out], b)
+
+    def shader(self, colour, rough=0.6, **values):
+        b = self.add("ShaderNodeBsdfPrincipled", **values)
+        b.inputs["Roughness"].default_value = rough
+        if colour is not None:
+            b.inputs["Base Color"].default_value = colour
+        self.link(b, self.out.inputs[0])
+        return b
+
+    def place(self, scale=1.0):
+        """Building metres: every building is modelled in the coordinates of its own sheets."""
+        g = self.add("ShaderNodeTexCoord")
+        m = self.add("ShaderNodeVectorMath", operation="SCALE")
+        m.inputs["Scale"].default_value = scale
+        self.link(g, m.inputs[0], "Object")
+        return m
+
+    def scan(self, name, size=None, turn=0.0, shift=(0, 0, 0), blend=0.18):
+        """Lay a scanned surface on every face at its true size. Returns colour, roughness and height sockets."""
+        size = size or SIZE[name]
+        at = self.add("ShaderNodeTexCoord")
+        m = self.add("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = (1 / size,) * 3
+        m.inputs["Rotation"].default_value = (turn, turn, turn)
+        m.inputs["Location"].default_value = shift
+        self.link(at, m.inputs[0], "Object")
+        out = []
+        for key in ("diff", "rough", "disp"):
+            f = next((ASSETS / name).glob(key + ".*"))
+            im = bpy.data.images.load(str(f), check_existing=True)
+            im.colorspace_settings.name = "sRGB" if key == "diff" else "Non-Color"
+            t = self.add("ShaderNodeTexImage", projection="BOX", projection_blend=blend, interpolation="Cubic")
+            t.image = im
+            self.link(m, t.inputs[0])
+            out.append(t.outputs[0])
+        return out
+
+    def tinted(self, name, colour, keep, socket):
+        """Give a scan a new average colour, keeping its own variation to a set degree."""
+        if name not in MEAN:
+            im = bpy.data.images.load(str(next((ASSETS / name).glob("diff.*"))))
+            im.scale(64, 64)
+            c = np.array(im.pixels[:]).reshape(-1, 4)[:, :3]
+            MEAN[name] = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4).mean(0)
+            bpy.data.images.remove(im)
+        d = self.add("ShaderNodeVectorMath", operation="DIVIDE")
+        d.inputs[1].default_value = tuple(MEAN[name])
+        self.links.new(socket, d.inputs[0])
+        return self.mix(colour, self.mix((1, 1, 1, 1), d.outputs[0], keep), 1.0, "MULTIPLY")
+
+    def noise(self, where, scale, detail=4, rough=0.55):
+        n = self.add("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
+        n.inputs["Roughness"].default_value = rough
+        self.link(where, n.inputs["Vector"])
+        return n
+
+    def mix(self, a, b, fac, blend="MIX"):
+        """Mix two colours or sockets by a number or a socket."""
+        m = self.add("ShaderNodeMix", data_type="RGBA", blend_type=blend)
+        for value, socket in ((fac, m.inputs[0]), (a, m.inputs[6]), (b, m.inputs[7])):
+            if hasattr(value, "is_output"):
+                self.links.new(value, socket)
+            else:
+                socket.default_value = value
+        return m.outputs[2]
+
+    def ramp(self, socket, lo, hi):
+        r = self.add("ShaderNodeMapRange")
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = lo, hi
+        self.links.new(socket, r.inputs[0])
+        return r.outputs[0]
+
+    def bump(self, height, strength, distance, base=None):
+        b = self.add("ShaderNodeBump")
+        b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = strength, distance
+        self.links.new(height, b.inputs["Height"])
+        if base:
+            self.link(base, b.inputs["Normal"], "Normal")
+        return b
+
+
+def shade(c, k):
+    return (c[0] * k, c[1] * k, c[2] * k, 1.0)
+
+
+def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
+    """Fresh lime render: scanned relief, a trowelled hand and a little dust near the ground."""
+    t = Tree(name)
+    c, at = srgb(hexa), t.place()
+    diff, _, disp = t.scan("white_stucco_02")
+    colour = t.tinted("white_stucco_02", c, 0.42, diff)
+    wide, trowel = t.noise(at, 0.45, 5), t.noise(at, 5.5, 5, 0.6)
+    colour = t.mix(colour, t.mix((0.9, 0.89, 0.87, 1), (1.05, 1.05, 1.045, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    if dust:
+        part = t.add("ShaderNodeSeparateXYZ")
+        t.link(at, part.inputs[0])
+        k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        k.inputs[1].default_value, k.inputs[2].default_value = 0.55, 0.0
+        t.links.new(trowel.outputs[0], k.inputs[0])
+        low = t.add("ShaderNodeMath", operation="ADD")
+        t.link(part, low.inputs[0], "Z")
+        t.link(k, low.inputs[1])
+        near = t.ramp(low.outputs[0], 1.75, 0.75)
+        m = t.add("ShaderNodeMath", operation="MULTIPLY")
+        t.links.new(near, m.inputs[0])
+        m.inputs[1].default_value = dust * 0.5
+        colour = t.mix(colour, srgb("c2ad88"), m.outputs[0])
+        # Faint runs where rain follows the wall.
+        s = t.add("ShaderNodeMapping")
+        s.inputs["Scale"].default_value = (5.0, 5.0, 0.16)
+        t.link(at, s.inputs[0])
+        run = t.noise(s, 1.0, 4, 0.6)
+        colour = t.mix(colour, (0.84, 0.82, 0.78, 1), t.ramp(run.outputs[0], 0.60, 1.35), "MULTIPLY")
+    s = t.shader(None, rough)
+    t.links.new(colour, s.inputs["Base Color"])
+    a = t.bump(trowel.outputs[0], 0.28 * grain, 0.010)
+    t.link(t.bump(disp, 0.55 * grain, 0.006, a), s.inputs["Normal"])
+    return t.mat
+
+
+def surface(name, scan, hexa=None, keep=0.8, relief=0.8, height=0.008, size=None, dust=None, rough=None, turn=0.0):
+    """A scanned ground or paving surface. A second copy at another angle hides the repeat."""
+    t = Tree(name)
+    at = t.place()
+    one, two = t.scan(scan, size, turn), t.scan(scan, (size or SIZE[scan]) * 1.37, turn + 0.9, (0.37, 0.61, 0.2))
+    pick = t.ramp(t.noise(at, 0.35, 4, 0.6).outputs[0], 0.44, 0.56)
+    if turn is None or scan in ("marble_01", "granite_tile", "sandstone_blocks_08", "precast_stone_paving", "wood_table_001"):
+        diff, ro, disp = one
+    else:
+        diff, ro, disp = (t.mix(a, b, pick) for a, b in zip(one, two))
+    colour = t.tinted(scan, srgb(hexa), keep, diff) if hexa else diff
+    if dust:
+        n = t.noise(at, 0.5, 6, 0.65)
+        colour = t.mix(colour, srgb(dust), t.ramp(n.outputs[0], 0.45, 1.0))
+    wide = t.noise(at, 0.12, 5, 0.6)
+    colour = t.mix(colour, t.mix((0.86, 0.85, 0.83, 1), (1.08, 1.08, 1.08, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    s = t.shader(None, rough or 0.9)
+    t.links.new(colour, s.inputs["Base Color"])
+    if rough is None:
+        t.links.new(ro, s.inputs["Roughness"])
+    t.link(t.bump(disp, relief, height), s.inputs["Normal"])
+    return t.mat
+
+
+def paint(name, hexa, rough=0.38, metal=0.0):
+    t = Tree(name)
+    c, at = srgb(hexa), t.place()
+    s = t.shader(c, rough, Metallic=metal)
+    n = t.noise(at, 45, 3)
+    t.links.new(t.mix(shade(c, 0.93), shade(c, 1.05), n.outputs[0]), s.inputs["Base Color"])
+    t.link(t.bump(n.outputs[0], 0.08, 0.001), s.inputs["Normal"])
+    return t.mat
+
+
+def stone(name, hexa, dark, rough=0.86, scale=1.0):
+    """Limestone, with each separate block in a slightly different tone."""
+    t = Tree(name)
+    a, b, at = srgb(hexa), srgb(dark), t.place(scale)
+    g = t.add("ShaderNodeNewGeometry")
+    n, f = t.noise(at, 5, 8, 0.65), t.noise(at, 70, 6, 0.7)
+    s = t.shader(None, rough)
+    tone = t.mix(a, b, t.ramp(g.outputs["Random Per Island"], -0.2, 1.5))
+    tone = t.mix(tone, shade(b, 0.75), t.ramp(n.outputs[0], 0.52, 0.86))
+    t.links.new(tone, s.inputs["Base Color"])
+    t.link(t.bump(f.outputs[0], 0.5, 0.004, t.bump(n.outputs[0], 0.6, 0.02)), s.inputs["Normal"])
+    return t.mat
+
+
+def tiles(name, one, two, size=0.20, rough=0.32, grout="8d867a", plain=False, turn=0.0):
+    """Square cement tiles, laid in two colours, with grout joints."""
+    t = Tree(name)
+    at = t.place()
+    if turn:
+        r = t.add("ShaderNodeVectorRotate")
+        r.inputs["Angle"].default_value = turn
+        t.link(at, r.inputs[0])
+        at = r
+    k = t.add("ShaderNodeTexChecker")
+    k.inputs["Scale"].default_value = 1 / size
+    k.inputs["Color1"].default_value, k.inputs["Color2"].default_value = srgb(one), srgb(one if plain else two)
+    flat = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    flat.inputs[1].default_value, flat.inputs[2].default_value = (1, 1, 0), (0.0001, 0.0001, 0.05)
+    t.link(at, flat.inputs[0])
+    t.link(flat, k.inputs["Vector"])
+    b = t.add("ShaderNodeTexBrick", offset=0.0, squash=1.0)
+    for key, v in (("Scale", 1.0), ("Mortar Size", 0.0016), ("Mortar Smooth", 0.3), ("Brick Width", size), ("Row Height", size)):
+        b.inputs[key].default_value = v
+    b.inputs["Color1"].default_value = (0.86, 0.86, 0.86, 1)
+    b.inputs["Color2"].default_value = (1.04, 1.04, 1.04, 1)
+    b.inputs["Mortar"].default_value = (1, 1, 1, 1)
+    t.link(at, b.inputs["Vector"])
+    fleck = t.noise(at, 130, 2)
+    s = t.shader(None, rough)
+    c = t.mix(k.outputs[0], b.outputs[0], 1.0, "MULTIPLY")
+    c = t.mix(c, shade(srgb(one), 0.72), t.ramp(fleck.outputs[0], 0.62, 1.3))
+    t.links.new(t.mix(c, srgb(grout), b.outputs["Fac"]), s.inputs["Base Color"])
+    inv = t.add("ShaderNodeMath", operation="SUBTRACT")
+    inv.inputs[0].default_value = 1
+    t.links.new(b.outputs["Fac"], inv.inputs[1])
+    t.link(t.bump(inv.outputs[0], 0.5, 0.0015), s.inputs["Normal"])
+    return t.mat
+
+
+def terrazzo(name, base, chips, rough=0.16, scale=95):
+    t = Tree(name)
+    at = t.place()
+    v = t.add("ShaderNodeTexVoronoi")
+    v.inputs["Scale"].default_value = scale
+    t.link(at, v.inputs["Vector"])
+    r = t.add("ShaderNodeValToRGB")
+    r.color_ramp.interpolation = "CONSTANT"
+    r.color_ramp.elements[0].color = srgb(base)
+    r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = 0.99, srgb(base)
+    for i, c in enumerate(chips):
+        e = r.color_ramp.elements.new(0.45 + 0.5 * i / len(chips))
+        e.color = srgb(c)
+    t.link(v, r.inputs[0], "Color")
+    s = t.shader(None, rough)
+    t.links.new(t.mix(r.outputs[0], srgb(base), t.ramp(v.outputs["Distance"], 0.42, 0.5)), s.inputs["Base Color"])
+    return t.mat
+
+
+def pebbles(name, light, dark, scale=30, share=0.5):
+    """Sea pebbles set on edge in mortar. Share is the proportion of dark stones."""
+    t = Tree(name)
+    at = t.place()
+    wobble = t.noise(at, 22, 2)
+    bend = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    bend.inputs[1].default_value = (0.012,) * 3
+    t.links.new(wobble.outputs["Color"], bend.inputs[0])
+    t.link(at, bend.inputs[2])
+    flat = t.add("ShaderNodeVectorMath", operation="MULTIPLY")
+    flat.inputs[1].default_value = (1, 1, 0)
+    t.link(bend, flat.inputs[0])
+    v = t.add("ShaderNodeTexVoronoi", feature="F1")
+    e = t.add("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+    for q in (v, e):
+        q.inputs["Scale"].default_value = scale
+        q.inputs["Randomness"].default_value = 0.82
+        t.link(flat, q.inputs["Vector"])
+    pick = t.add("ShaderNodeSeparateColor")
+    t.link(v, pick.inputs[0], "Color")
+    step = t.add("ShaderNodeMath", operation="LESS_THAN")
+    step.inputs[1].default_value = share
+    t.link(pick, step.inputs[0])
+    tone = t.mix(srgb(light), srgb(dark), step.outputs[0])
+    tone = t.mix(tone, t.mix((0.62, 0.6, 0.57, 1), (1.18, 1.16, 1.12, 1), pick.outputs[1]), 1.0, "MULTIPLY")
+    vein = t.noise(at, 160, 4, 0.7)
+    tone = t.mix(tone, t.mix((0.85, 0.85, 0.85, 1), (1.1, 1.1, 1.1, 1), vein.outputs[0]), 1.0, "MULTIPLY")
+    gap = t.ramp(e.outputs["Distance"], 0.11, 0.035)
+    s = t.shader(None, 0.5)
+    t.links.new(t.mix(tone, srgb("7d7464"), gap), s.inputs["Base Color"])
+    ro = t.mix((0.42,) * 3 + (1,), (0.95,) * 3 + (1,), gap)
+    t.links.new(ro, s.inputs["Roughness"])
+    dome = t.add("ShaderNodeMath", operation="POWER")
+    dome.inputs[1].default_value = 0.45
+    t.links.new(e.outputs["Distance"], dome.inputs[0])
+    t.link(t.bump(vein.outputs[0], 0.1, 0.002, t.bump(dome.outputs[0], 1.0, 0.016)), s.inputs["Normal"])
+    return t.mat
+
+
+def ground(name, light, dark, scale=60, wide=0.35, height=0.006, rough=0.95):
+    t = Tree(name)
+    at = t.place()
+    n, f = t.noise(at, wide, 7, 0.6), t.noise(at, scale, 6, 0.75)
+    s = t.shader(None, rough)
+    c = t.mix(srgb(light), srgb(dark), t.ramp(n.outputs[0], 0.35, 0.68))
+    t.links.new(t.mix(c, shade(srgb(dark), 0.7), t.ramp(f.outputs[0], 0.5, 1.0)), s.inputs["Base Color"])
+    t.link(t.bump(f.outputs[0], 0.8, height), s.inputs["Normal"])
+    return t.mat
+
+
+def glass(name="Glass", tint="f4f8f6"):
+    """Thin window glass: clear when faced, reflective at an angle, and no slow caustics."""
+    t = Tree(name)
+    clear = t.add("ShaderNodeBsdfTransparent")
+    clear.inputs[0].default_value = srgb(tint)
+    mirror = t.add("ShaderNodeBsdfGlossy")
+    mirror.inputs["Roughness"].default_value = 0.015
+    f = t.add("ShaderNodeFresnel")
+    f.inputs["IOR"].default_value = 1.5
+    m = t.add("ShaderNodeMixShader")
+    k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    k.inputs[1].default_value, k.inputs[2].default_value = 1.6, 0.02
+    t.link(f, k.inputs[0])
+    t.link(k, m.inputs[0])
+    t.link(clear, m.inputs[1])
+    t.link(mirror, m.inputs[2])
+    t.link(m, t.out.inputs[0])
+    n = t.noise(t.place(), 0.9, 2)
+    t.link(t.bump(n.outputs[0], 0.06, 0.02), mirror.inputs["Normal"])
+    return t.mat
+
+
+def cathedral(name, hexa):
+    """Rough coloured church glass, which the 1934 sheet calls vetro cattedrale."""
+    t = Tree(name)
+    s = t.shader(srgb(hexa), 0.12, IOR=1.5)
+    s.inputs["Transmission Weight"].default_value = 0.92
+    n = t.noise(t.place(), 60, 3)
+    t.link(t.bump(n.outputs[0], 0.5, 0.004), s.inputs["Normal"])
+    return t.mat
+
+
+def water(name="Sea"):
+    t = Tree(name)
+    s = t.shader(srgb("0b2f3c"), 0.06, IOR=1.33)
+    at = t.place()
+    a, b = t.noise(at, 0.55, 6, 0.6), t.noise(at, 3.2, 5, 0.6)
+    t.link(t.bump(b.outputs[0], 0.35, 0.03, t.bump(a.outputs[0], 0.5, 0.16)), s.inputs["Normal"])
+    return t.mat

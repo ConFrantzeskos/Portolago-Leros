@@ -1,0 +1,436 @@
+"""Scuola-asilo di Portolago, from the sheets of November 1934 (Rodi, XI 1934 XIII).
+
+Sheet coordinates: x runs along the 62.75 m side towards the sea, y along the
+34.80 m side away from the street. Heights are above the forecourt.
+Tav. 1 gives the ground floor, Tav. 2 the first floor, Tav. 6 the front to the
+sea, and an unnumbered sheet the street front at 1:20. Values marked (inferred)
+are read from photographs or fill a gap between those sheets.
+"""
+
+from math import cos, pi, radians, sin
+
+import bpy
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+
+import kit
+from kit import Body, Path, arch, ashlar, casement, coping, disc, grille, ledge, rect, roller, rosette
+import materials as M
+
+PT, PO, IP = 0.75, 0.65, 5.50            # ground floor, portico floor, first floor
+LOW, WC, TERRACE, MID, HIGH = 6.30, 4.50, 5.65, 10.00, 11.00
+CAP = 0.14
+BAYS = [6.49 + 2.48 * k for k in range(5)]
+OPEN, SPRING = 1.58, 7.95
+C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring court
+
+
+def palette():
+    return dict(
+        wall=M.plaster("Wall white", "ece4d3"),
+        inside=M.plaster("Interior white", "efeadf", grain=0.5, dust=0),
+        ochre=M.plaster("Ochre reveal", "deb878", dust=0.3),
+        trim=M.plaster("Oxide red coping", "8a3d2c", rough=0.75, dust=0),
+        stone=M.stone("Plinth limestone", "c9b795", "96866b"),
+        kerb=M.stone("Dressed stone", "d0c6b0", "b3a68c", rough=0.7),
+        mortar=M.ground("Mortar", "a89c86", "8d816c", height=0.002),
+        joinery=M.paint("Blue joinery", "2f5a84"),
+        door=M.paint("White door", "e6e2d4", 0.34),
+        iron=M.paint("Wrought iron", "1d2022", 0.45, 0.4),
+        blind=M.paint("Roller blind", "c3ae84", 0.5),
+        glass=M.glass(),
+        yellow=M.cathedral("Yellow church glass", "e0a526"),
+        roof=M.surface("Roof screed", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
+        terrace=M.tiles("Terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763"),
+        portico=M.tiles("Portico tile", "ddd0b6", "a8695a", 0.20, 0.33),
+        hall=M.terrazzo("Hall terrazzo", "d3c9b6", ["8d8475", "ece7dc", "ad6643", "5b5a55"]),
+        court=M.pebbles("Court pebbles", "b3ad9e", "45484a", 30, 0.62),
+        white_pebble=M.pebbles("White sea pebbles", "e4dfd2", "c9c1b0", 32, 0.35),
+        black_pebble=M.pebbles("Black sea pebbles", "3a3d40", "26282b", 34, 0.6),
+        brick=M.stone("Hard brick", "8f4e38", "6b3a2a", rough=0.7, scale=2.0),
+        pave=M.surface("Pavement stone", "marble_01", "cbbfa6", 0.7, 0.5, 0.004),
+        altar=M.terrazzo("White marble terrazzo", "f0eee8", ["ffffff", "dcdad2", "c9c8c2"], 0.09, 150),
+    )
+
+
+def entrance(b):
+    """The pebble steps in the corner by the ring court, from the 1:100 detail on the altar sheet.
+
+    Two ramped treads in quarter circles, white pebbles bordered in black, each
+    held by a kerb of hard bricks set on edge in rich cement mortar.
+    """
+    corner = (52.90, 17.90)
+    ringed = Polygon([(43.65, 18.10)] + [(C[0] + R * cos(radians(w)), C[1] + R * sin(radians(w))) for w in range(-90, 91, 2)] + [(43.65, 34.80)])
+    front = box(52.90, 12.0, 60.0, 21.0).difference(ringed)
+    sector = lambda a, c: Point(corner).buffer(c, 64).intersection(front).difference(Point(corner).buffer(a, 64) if a else Polygon())
+    brick, border = 0.25, 0.33
+    for near, far, top, foot in ((0.0, 2.65, 0.565, 0.51), (2.65, 4.66, 0.395, 0.28)):
+        tread = sector(near, far - brick)
+        level = lambda r, n=near, f=far - brick, t=top, q=foot: t + (q - t) * max(0, min(1, (r - n) / (f - n)))
+        field = tread.buffer(-border, join_style=2)
+        b.fan(field, corner, level, "white_pebble")
+        b.fan(tread.difference(field), corner, level, "black_pebble")
+        r0, r1 = far - brick, far
+        count = int(pi * far / 0.068)
+        for k in range(count):
+            w = -pi / 2 + pi * (k + 0.5) / count
+            half = 0.0275
+            pts = [(corner[0] + r * cos(w) - o * sin(w), corner[1] + r * sin(w) + o * cos(w)) for r, o in ((r0, -half), (r1, -half), (r1, half), (r0, half))]
+            if front.contains(Polygon(pts)):
+                b.slab(Polygon(pts), 0.05, foot + 0.006, "brick")
+        b.slab(sector(r0 + 0.012, r1 - 0.012), 0.05, foot - 0.006, "mortar")
+    return Point(corner).buffer(4.66, 64).intersection(front)
+
+
+def windows():
+    """Every opening, as (path name, s, z, w, h, kind)."""
+    rooms, x = [], 2.60
+    for part in (0.10, 0.40, 0.15, 0.40, 0):
+        rooms.append(x + 3.5)
+        x += 7.0 + part
+    return rooms
+
+
+def furnish(b, mats):
+    """Classrooms fitted out for their stated use. The furniture itself is inferred."""
+    mats.update(oak=M.paint("Oak", "9a6b3f", 0.45), board=M.paint("Blackboard", "1c2422", 0.75),
+                milk=M.paint("Opal lamp", "f4f0e4", 0.2), brass=M.paint("Brass", "a88746", 0.3, 0.9))
+    z = PT
+
+    def bench(x, y, wide=1.15):
+        for k in (0.05, wide - 0.05):
+            b.slab(Polygon([(x, y + k - 0.02), (x + 0.78, y + k - 0.02), (x + 0.78, y + k + 0.02), (x, y + k + 0.02)]), z, z + 0.05, "oak")
+            for at, top in ((0.08, 0.66), (0.46, 0.40), (0.74, 0.76)):
+                b.cube(x + at - 0.025, y + k - 0.02, z + 0.05, x + at + 0.025, y + k + 0.02, z + top, "oak")
+        b.cube(x - 0.02, y, z + 0.66, x + 0.36, y + wide, z + 0.69, "oak")
+        b.cube(x + 0.04, y + 0.03, z + 0.52, x + 0.32, y + wide - 0.03, z + 0.54, "oak")
+        b.cube(x + 0.40, y, z + 0.40, x + 0.70, y + wide, z + 0.43, "oak")
+        b.cube(x + 0.725, y, z + 0.52, x + 0.755, y + wide, z + 0.78, "oak")
+
+    x = 2.60
+    for part in (0.10, 0.40, 0.15, 0.40, 0):
+        for i in range(4):
+            for j in range(3):
+                bench(x + 2.05 + 1.12 * i, 5.55 + 1.52 * j)
+        b.cube(x + 0.012, 6.15, z + 0.85, x + 0.04, 9.35, z + 2.05, "board")
+        for e in ((6.10, z + 0.80, 9.40, z + 0.85), (6.10, z + 2.05, 9.40, z + 2.10)):
+            b.cube(x + 0.012, e[0], e[1], x + 0.07, e[2], e[3], "oak")
+        b.cube(x + 0.75, 7.0, z + 0.72, x + 1.40, 8.4, z + 0.76, "oak")
+        b.cube(x + 0.80, 7.06, z, x + 1.30, 7.42, z + 0.72, "oak")
+        b.cube(x + 0.80, 7.98, z, x + 1.30, 8.34, z + 0.72, "oak")
+        for u in (2.2, 4.9):
+            b.tube([(x + u, 7.75, 5.25), (x + u, 7.75, 4.30)], 0.008, "brass", 6)
+            b.turned(x + u, 7.75, [(0, 3.97)] + [(0.17 * sin(pi * k / 12), 4.14 - 0.17 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.05, 4.32), (0, 4.32)], "milk", 24)
+        x += 7.0 + part
+
+
+def build():
+    scene = bpy.context.scene
+    group = bpy.data.collections.new("Scuola asilo")
+    scene.collection.children.link(group)
+    mats = palette()
+    walls = Body("Walls", group, 0.012)
+    trims = Body("Copings, sills and hoods", group, 0.006)
+    plinth = Body("Plinth", group, 0.010)
+    wood = Body("Joinery", group, 0.004)
+    panes = Body("Glazing", group)
+    iron = Body("Ironwork", group)
+    floors = Body("Floors and roofs", group)
+    inner = Body("Interior", group, 0.006)
+
+    def window(path, s, z, w, h, leaves=2, rows=3, sill=True, hood=0.0, blind=0.0, head=None, d=-0.14, bars=1):
+        casement(wood, panes, path, s, z, w, h, leaves, rows, d, head=head, bars=bars)
+        if sill:
+            ledge(trims, path, s - w / 2 - 0.12, s + w / 2 + 0.12, z - 0.11, 0.13, 0.12, "ochre", into=0.14)
+        if hood:
+            ledge(trims, path, s - w / 2 - 0.18, s + w / 2 + 0.18, z + h + 0.0, hood, 0.17, "wall")
+        if blind:
+            roller(wood, path, s, z, w, h, blind)
+
+    # Classroom range. Two 2.50 m lights and a 1.07 m pier to each 7.00 m room.
+    street = Path.poly([(2.20, 13.10), (2.20, 4.80), (38.65, 4.80)])
+    row = [8.30 + r - 2.20 for r in windows()]
+    lights = [c + k * 1.785 for c in row for k in (-1, 1)]
+    walls.wall(street, 0.45, 0, LOW - CAP, [rect(s, 2.25, 2.50, 1.40) for s in lights], reveal="ochre", back="inside")
+    drops = [0.0, 0.0, 0.35, 0.35, 0.0, 0.62, 0.0, 0.0, 0.35, 0.35]
+    for s, drop in zip(lights, drops):
+        window(street, s, 2.25, 2.50, 1.40, 4, 3, sill=False, blind=drop)
+    for c in row:
+        ledge(trims, street, c - 3.35, c + 3.35, 3.65, 0.50, 0.20, "wall")
+        ledge(trims, street, c - 3.25, c + 3.25, 2.09, 0.16, 0.16, "wall", into=0.16)
+    coping(trims, street, 0.45, LOW - CAP, "trim")
+    ashlar(plinth, street, 0, PT - 0.06, "stone", 3)
+    trims.block(street, 0, street.length, PT - 0.06, PT, 0.06, 0, "kerb")
+
+    yard = Path.poly([(37.75, 13.10), (8.30, 13.10)])
+    lights = [37.75 - (11.9 + 4.45 * k) for k in range(6)]
+    walls.wall(yard, 0.40, 0, LOW - CAP, [rect(s, 2.35, 2.80, 1.30) for s in lights], reveal="ochre", back="inside")
+    for s in lights:
+        window(yard, s, 2.35, 2.80, 1.30, 4, 3, hood=0.35)
+    coping(trims, yard, 0.40, LOW - CAP, "trim")
+    ashlar(plinth, yard, 0, PT - 0.06, "stone", 4)
+
+    lav = Path(("line", (8.30, 13.10), (8.30, 14.85)), ("line", (8.30, 14.85), (2.075, 14.85)),
+               ("arc", (2.075, 12.775), 2.075, 90, 270))
+    small = [1.75 + 1.2 + 1.35 * k for k in range(4)] + [1.75 + 6.225 + 2.075 * radians(a) for a in (35, 90, 145)]
+    walls.wall(lav, 0.40, 0, WC - CAP, [rect(s, 2.80, 0.95, 0.60) for s in small], reveal="ochre", back="inside")
+    for s in small:
+        window(lav, s, 2.80, 0.95, 0.60, 2, 2)
+    coping(trims, lav, 0.40, WC - CAP, "trim")
+    ashlar(plinth, lav, 0, PT - 0.06, "stone", 5)
+
+    # Central block: work room below, oratory above, and the head's office.
+    front = Path(("line", (38.65, 13.10), (38.65, 3.30)), ("line", (38.65, 3.30), (39.65, 3.30)),
+                 ("line", (39.65, 3.30), (39.65, 2.45)), ("arc", (42.10, 2.45), 2.45, 180, 360),
+                 ("line", (44.55, 2.45), (44.55, 3.30)), ("line", (44.55, 3.30), (45.55, 3.30)),
+                 ("line", (45.55, 3.30), (45.55, 4.80)), ("line", (45.55, 4.80), (50.00, 4.80)),
+                 ("line", (50.00, 4.80), (50.00, 18.10)))
+    a = front.at
+    turn = lambda w: a[3] + radians(w - 180) * 2.45
+    apse = [turn(w) for w in (232, 270, 308)]
+    office = a[7] + 2.2
+    back = lambda y: a[8] + y - 4.80
+    holes = [rect(s, 2.05, 1.10, 1.40) for s in apse] + [rect(office, 2.25, 2.60, 1.20)]
+    holes += [rect(a[0] + 9.80 - 0.75, 2.05, 0.70, 1.70), rect(a[6] + 0.75, 2.05, 0.70, 1.70)]
+    holes += [rect(back(y), 1.95, 1.30, 1.90) for y in BAYS[:3]] + [rect(back(y), PO, 1.30, 3.20) for y in BAYS[3:]]
+    holes += [arch(back(y), 6.60, 1.30, 1.40) for y in BAYS]
+    holes += [disc(turn(270), 8.45, 0.72)]
+    walls.wall(front, 0.45, 0, MID - CAP, holes, reveal="ochre", back="inside")
+    for s in apse:
+        window(front, s, 2.05, 1.10, 1.40, 2, 3)
+    window(front, office, 2.25, 2.60, 1.20, 4, 3)
+    window(front, a[0] + 9.05, 2.05, 0.70, 1.70, 1, 4)
+    window(front, a[6] + 0.75, 2.05, 0.70, 1.70, 1, 4)
+    for y in BAYS[:3]:
+        window(front, back(y), 1.95, 1.30, 1.90, 2, 4)
+    for y in BAYS:
+        window(front, back(y), 6.60, 1.30, 1.40, 2, 4, head="arch", bars=2)
+    ashlar(plinth, Path(*[p for p, _ in front.parts[1:8]]), 0, PT - 0.06, "stone", 6)
+    trims.block(front, a[1], a[8], PT - 0.06, PT, 0.06, 0, "kerb")
+
+    # A cross seen from both sides, with yellow glass between: "traforo croce visibile interno ed esterno".
+    s, z, r = turn(270), 8.45, 0.72
+    cross = unary_union([box(s - 0.09, z - r, s + 0.09, z + r), box(s - r, z - 0.09, s + r, z + 0.09)])
+    ringed = disc(s, z, r).difference(disc(s, z, r - 0.09))
+    walls.panel(front, unary_union([cross.intersection(disc(s, z, r)), ringed]), -0.02, -0.40, "ochre", "ochre", "ochre", "ochre")
+    panes.panel(front, disc(s, z, r - 0.05), -0.20, -0.215, "yellow", "yellow", "yellow", "yellow")
+
+    # Glazed doors with the iron grilles of the 1:10 sheet.
+    def portal(path, s, z, w, h, leaf=2.30, d=-0.16):
+        casement(wood, panes, path, s, z + leaf + 0.06, w, h - leaf - 0.06, 2, 2, d, mat="door")
+        each = w / 2
+        for k in (-1, 1):
+            c = s + k * each / 2
+            outer = rect(c, z + 0.01, each - 0.012, leaf)
+            light = rect(c, z + 0.62, each - 0.17, leaf - 0.62 - 0.12)
+            low = rect(c, z + 0.16, each - 0.17, 0.32)
+            wood.panel(path, outer.difference(light).difference(low), d + 0.028, d - 0.028, "door", "door", "door", "door")
+            wood.panel(path, low, d + 0.012, d - 0.012, "door", "door", "door", "door")
+            panes.panel(path, light, d - 0.008, d - 0.012, "glass", "glass", "glass", "glass")
+            grille(iron, path, c, z + 0.63, each - 0.19, leaf - 0.76, d + 0.022, bays=5)
+        wood.block(path, s - w / 2, s + w / 2, z + leaf, z + leaf + 0.07, d + 0.04, d - 0.04, "door")
+
+    for y in BAYS[3:]:
+        portal(front, back(y), PO, 1.30, 3.20)
+
+    # Upper parts that stand on the ring court.
+    upper = Path.poly([(50.00, 18.10), (48.55, 18.10), (48.55, 22.00), (43.65, 22.00)])
+    walls.wall(upper, 0.40, 4.70, MID - CAP, [rect(3.3, IP, 0.90, 2.30), rect(7.2, 6.70, 1.40, 1.20)], reveal="ochre", back="inside", ends=(0.45, 0))
+    window(upper, 7.2, 6.70, 1.40, 1.20, 2, 3)
+    casement(wood, panes, upper, 3.3, IP, 0.90, 2.30, 1, 5, mat="door")
+    brow = Path(*[p for p, _ in front.parts], ("line", (50.00, 18.10), (48.55, 18.10)),
+                ("line", (48.55, 18.10), (48.55, 22.00)), ("line", (48.55, 22.00), (43.65, 22.00)))
+    coping(trims, brow, 0.45, MID - CAP, "trim")
+
+    # North range, two storeys, with the rounded washroom tower.
+    west = Path.poly([(37.75, 30.30), (37.75, 13.10)])
+    at = lambda y: 30.30 - y
+    ground = [(28.1, 2.40), (24.45, 3.80), (20.9, 2.40)]
+    first = [(28.1, 2.40), (24.45, 3.80), (21.1, 1.40), (16.2, 2.80)]
+    holes = [rect(at(y), 2.25, w, 1.40) for y, w in ground] + [rect(at(y), 7.00, w, 1.20) for y, w in first]
+    holes += [rect(at(15.8), PT, 1.70, 3.20)]
+    walls.wall(west, 0.45, 0, HIGH - CAP, holes, reveal="ochre", back="inside")
+    for y, w in ground:
+        window(west, at(y), 2.25, w, 1.40, 4 if w > 2 else 2, 3, blind=0.35 if w > 3 else 0)
+    for y, w in first:
+        window(west, at(y), 7.00, w, 1.20, 4 if w > 2 else 2, 3, hood=0.40)
+    portal(west, at(15.8), PT, 1.70, 3.20)
+    ashlar(plinth, west, 0, PT - 0.06, "stone", 7, holes=[rect(at(15.8), 0, 2.6, 0.8)])
+    tower = Path(("line", (37.75, 34.80), (36.10, 34.80)), ("arc", (36.10, 32.55), 2.25, 90, 270),
+                 ("line", (36.10, 30.30), (37.75, 30.30)))
+    bend = lambda w: 1.65 + radians(w - 90) * 2.25
+    holes = [rect(bend(w), z, 1.10, h) for w in (125, 215) for z, h in ((2.55, 0.90), (7.30, 0.90))]
+    walls.wall(tower, 0.40, 0, HIGH - CAP, holes, reveal="ochre", back="inside")
+    for w in (125, 215):
+        window(tower, bend(w), 2.55, 1.10, 0.90, 2, 2)
+        window(tower, bend(w), 7.30, 1.10, 0.90, 2, 2)
+    ashlar(plinth, tower, 0, PT - 0.06, "stone", 8)
+    north = Path.poly([(43.65, 34.80), (37.75, 34.80)])
+    walls.wall(north, 0.45, 0, HIGH - CAP, [rect(3.1, 2.25, 4.00, 1.30), rect(3.1, 7.00, 2.40, 1.20)], reveal="ochre", back="inside", ends=(0.45, 0))
+    window(north, 3.1, 2.25, 4.00, 1.30, 5, 3, hood=0.35)
+    window(north, 3.1, 7.00, 2.40, 1.20, 3, 3)
+    sea = Path.poly([(43.65, 13.10), (43.65, 34.80)])
+    y0 = lambda y: y - 13.10
+    walls.wall(sea, 0.45, 9.40, HIGH - CAP, back="inside")
+    lower = Path.poly([(43.65, 22.00), (43.65, 34.80)])
+    y1 = lambda y: y - 22.00
+    walls.wall(lower, 0.45, 4.70, 9.40, [rect(y1(28.2), 7.00, 6.40, 1.35), rect(y1(33.1), IP, 0.90, 2.30)], reveal="ochre", back="inside")
+    window(lower, y1(28.2), 7.00, 6.40, 1.35, 9, 2, hood=0.45)
+    casement(wood, panes, lower, y1(33.1), IP, 0.90, 2.30, 1, 5, mat="door")
+    step = Path.poly([(37.75, 13.10), (43.65, 13.10)])
+    walls.wall(step, 0.45, 9.40, HIGH - CAP, back="inside", ends=(0.45, 0.45))
+    crown = Path(("line", (37.75, 30.30), (37.75, 13.10)), ("line", (37.75, 13.10), (43.65, 13.10)),
+                 ("line", (43.65, 13.10), (43.65, 34.80)), ("line", (43.65, 34.80), (36.10, 34.80)),
+                 ("arc", (36.10, 32.55), 2.25, 90, 270), ("line", (36.10, 30.30), (37.75, 30.30)), closed=True)
+    coping(trims, crown, 0.45, HIGH - CAP, "trim")
+
+    # The five-arched portico. Its vaults show on the outside.
+    pier = Path.poly([(52.90, 4.80), (52.90, 18.10)])
+    crest = []
+    for k, y in enumerate(BAYS):
+        for i in range(25):
+            u = pi - pi * i / 24
+            wide = 1.69 if (k == 0 and u > pi / 2) or (k == 4 and u < pi / 2) else 1.24
+            crest.append((y - 4.80 + wide * cos(u), SPRING + 1.24 * sin(u)))
+    outline = Polygon([(0, 0)] + crest + [(13.30, 0)]).buffer(0)
+    opening = [arch(y - 4.80, PO, OPEN, SPRING - PO) for y in BAYS]
+    walls.panel(pier, outline.difference(unary_union(opening)), 0, -0.90, "wall", "ochre", "ochre", "wall")
+    above = outline.intersection(box(0, 6.20, 14, 12))
+    walls.panel(pier, above.difference(unary_union(opening)), -0.90, -2.90, "wall", "ochre", "ochre", "wall")
+    skin = LineString(crest).buffer(0.035, cap_style=2).intersection(box(-0.04, SPRING - 0.02, 13.34, 12))
+    trims.panel(pier, skin, 0.05, -2.90, "trim", "trim", "trim", "trim")
+    for y in [b + 1.24 for b in BAYS[:4]]:
+        fin = Path.poly([(50.00, y - 0.45), (52.00, y - 0.45)])
+        walls.wall(fin, 0.90, PO, 6.20, [arch(1.0, PO, 1.76, 4.50)], face="ochre", reveal="ochre")
+    ends = Path.poly([(50.00, 4.80), (52.00, 4.80)])
+    walls.wall(ends, 0.90, 0, 6.20, [arch(1.0, PO, 1.90, 4.45)], back="ochre", reveal="ochre")
+    far = Path.poly([(50.00, 17.20), (52.00, 17.20)])
+    walls.wall(far, 0.90, PO, 6.20, [rect(1.0, PO, 1.30, 3.20)], face="ochre", back="inside", reveal="ochre")
+    portal(far, 1.0, PO, 1.30, 3.20)
+    ashlar(plinth, pier, 0, PO - 0.05, "stone", 9)
+    trims.block(pier, 0, 13.30, PO - 0.05, PO, 0.05, 0, "kerb")
+    for y in BAYS[:3]:
+        s = y - 4.80
+        for z in (0.72, 1.62):
+            iron.tube([pier.map(s - OPEN / 2, z, -0.30), pier.map(s + OPEN / 2, z, -0.30)], 0.014, "iron")
+        for k in range(11):
+            u = s - OPEN / 2 + OPEN * (k + 0.5) / 11
+            iron.tube([pier.map(u, 0.72, -0.30), pier.map(u, 1.62, -0.30)], 0.007, "iron", 6)
+
+    # Ring court.
+    c, r = C, R
+    ringwall = Path(("line", (52.00, 18.10), (54.40, 18.10)), ("arc", c, r, -90, 90), ("line", (54.40, 34.80), (43.65, 34.80)))
+    q = lambda w: 2.40 + radians(w + 90) * r
+    eyes = [q(w) for w in (-60, -19, 19, 60)] + [2.40 + pi * r + t for t in (2.4, 5.6)]
+    walls.wall(ringwall, 0.45, 0, TERRACE - CAP, [disc(s, 4.00, 0.45) for s in eyes], reveal="wall", back="inside")
+    for s in eyes:
+        rosette(iron, ringwall, s, 4.00, 0.43, -0.10)
+        panes.panel(ringwall, disc(s, 4.00, 0.44), -0.20, -0.204, "glass", "glass", "glass", "glass")
+        trims.panel(ringwall, disc(s, 4.00, 0.53).difference(disc(s, 4.00, 0.45)), 0.03, -0.02, "wall", "wall", "wall", "wall")
+    coping(trims, ringwall, 0.45, TERRACE - CAP, "trim")
+    ashlar(plinth, ringwall, 0, PO - 0.05, "stone", 10)
+    trims.block(ringwall, 0, ringwall.length, PO - 0.05, PO, 0.05, 0, "kerb")
+    inner.block(ringwall, 0.1, ringwall.length, PO, PO + 0.24, -0.45, -0.48, "kerb")
+
+    court = Path(("line", (48.95, 30.95), (54.40, 30.95)), ("arc", c, 4.50, 90, -90),
+                 ("line", (54.40, 21.95), (48.95, 21.95)), ("line", (48.95, 21.95), (48.95, 30.95)), closed=True)
+    bow = lambda w: 5.45 + radians(90 - w) * 4.50
+    gaps = [(0.40, 2.50), (3.50, bow(86.5)), (bow(73.5), bow(46.5)), (bow(33.5), bow(6.5))]
+    whole = 5.45 * 2 + pi * 4.50
+    gaps += [(whole - b, whole - a) for a, b in gaps]
+    gaps += [(whole + 1.0, whole + 8.0)]
+    walls.wall(court, 0.40, 0.45, TERRACE - CAP, [box(a, PO, b, 3.75) for a, b in gaps], face="wall", back="inside", reveal="ochre")
+    coping(trims, court, 0.40, TERRACE - CAP, "trim", out=0.03)
+    trims.block(court, 0, court.length, 0.50, PO, 0.30, 0, "kerb")
+    well = Polygon([(48.95, 21.95)] + [(c[0] + 4.5 * cos(radians(w)), c[1] + 4.5 * sin(radians(w))) for w in range(-90, 91, 4)] + [(48.95, 30.95)])
+    outside = Polygon([(43.65, 18.10)] + [(c[0] + r * cos(radians(w)), c[1] + r * sin(radians(w))) for w in range(-90, 91, 3)] + [(43.65, 34.80)])
+    floors.slab(well.buffer(0.02), 0.30, 0.52, "court")
+    ringroof = outside.buffer(-0.2).difference(well.buffer(0.2))
+    floors.slab(outside.buffer(-0.2).difference(well), 0.45, PO + 0.004, "portico")
+    floors.slab(ringroof, 4.65, 4.90, "terrace", under="inside")
+    raised = box(43.65, 22.00, 48.95, 31.30)
+    floors.slab(raised.buffer(-0.02), 4.90, 5.55, "wall")
+    lift = Path.poly([(48.95, 22.00), (48.95, 31.30), (43.65, 31.30)])
+    walls.wall(lift, 0.30, 5.40, 6.65 - CAP)
+    coping(trims, lift, 0.30, 6.65 - CAP, "trim")
+    floors.slab(raised, 6.30, 6.45, "roof")
+    hall = Path.poly([(43.65, 18.10), (43.65, 34.80)])
+    walls.wall(hall, 0.45, PO, 4.65, [rect(2.3, PO, 1.20, 2.40), rect(14.4, PO, 1.20, 2.40)], face="inside", reveal="inside")
+    south = Path.poly([(50.00, 18.10), (43.65, 18.10)])
+    walls.wall(south, 0.45, PO, 4.65, [rect(1.7, PT, 1.30, 3.20), rect(4.6, PT, 1.30, 3.20)], face="inside", reveal="inside", ends=(0.45, 0))
+    portal(south, 1.7, PT, 1.30, 3.20)
+    portal(south, 4.6, PT, 1.30, 3.20)
+    for s in (2.3, 14.4):
+        for k in (-1, 1):
+            leaf = rect(s + k * 0.30, PO + 0.01, 0.59, 2.38)
+            cut = [rect(s + k * 0.30, PO + 0.30 + 0.41 * i, 0.40, 0.29) for i in range(5)]
+            wood.panel(hall, leaf.difference(unary_union(cut)), -0.08, -0.125, "door", "door", "door", "door")
+            wood.panel(hall, leaf, -0.095, -0.115, "door", "door", "door", "door")
+
+    # Floors, ceilings and flat roofs.
+    ranges = [(box(2.40, 5.00, 38.90, 12.95), 5.25, LOW - 0.75), (box(0.6, 11.0, 8.1, 14.6).buffer(-0.2), 3.75, WC - 0.45)]
+    for shape, ceiling, top in ranges:
+        floors.slab(shape, 0.50, PT, "hall")
+        floors.slab(shape, ceiling, top, "roof", under="inside")
+    middle = unary_union([box(38.90, 3.50, 45.30, 18.00), box(45.30, 5.00, 49.80, 18.00), Point(42.10, 2.45).buffer(2.25), box(39.9, 2.4, 44.3, 3.6)])
+    floors.slab(middle, 0.50, PT, "hall")
+    floors.slab(middle, 5.25, IP, "hall", under="inside")
+    floors.slab(middle.union(box(43.4, 17.9, 48.3, 21.8)), 9.10, 9.40, "roof", under="inside")
+    northrange = unary_union([box(38.0, 13.3, 43.4, 34.6), box(36.1, 30.5, 38.1, 34.6), Point(36.10, 32.55).buffer(2.0)])
+    floors.slab(northrange.difference(middle), 0.50, PT, "hall")
+    floors.slab(northrange.difference(middle), 5.25, IP, "hall", under="inside")
+    floors.slab(northrange, 10.00, 10.25, "roof", under="inside")
+    floors.slab(box(49.9, 4.83, 52.87, 17.9), 0.45, PO + 0.004, "portico")
+
+    # Interior walls, from Tav. 1.
+    for y0_, y1_, x0, x1, holes in (
+            (10.65, 10.25, 2.60, 38.65, [rect(windows()[k] + 2.3 - 2.60, PT, 1.0, 2.70) for k in range(5)]),):
+        mid = Path.poly([(x1, y0_), (x0, y0_)])
+        width = x1 - x0
+        cut = [box(width - h.bounds[2], h.bounds[1], width - h.bounds[0], h.bounds[3]) for h in holes]
+        inner.wall(mid, y0_ - y1_, PT, 5.25, cut, face="inside", reveal="inside")
+    x = 2.60
+    for part in (0.10, 0.40, 0.15, 0.40):
+        x += 7.0 + part
+        inner.cube(x - part, 5.25, PT, x, 10.25, 5.25, "inside")
+    inner.cube(38.65, 13.10, PT, 39.05, 13.50, 5.25, "inside")
+    inner.cube(45.10, 5.2, PT, 45.55, 13.35, 5.25, "inside")
+    for x in (40.6, 42.6):
+        inner.turned(x, 13.30, [(0, PT), (0.21, PT), (0.21, PT + 0.10), (0.17, PT + 0.12), (0.17, 5.10), (0.22, 5.18), (0.22, 5.25)], "hall")
+    for k in range(14):
+        inner.cube(43.6, 13.3 - 0.28 * k - 0.30, PT + 0.16 * k, 45.1, 13.3 - 0.28 * k, PT + 0.16 * (k + 1), "hall")
+
+    # Steps: at the street end of the portico, under the last two arches, and at the yard door.
+    walk = 0.12
+    kit.steps(floors, 50.02, 4.80, 51.98, 4.90, "y0", (PO - walk) / 4, 0.33, 3, "kerb", base=walk)
+    kit.steps(floors, 37.75, 14.75, 37.80, 16.85, "x0", (PT - walk) / 4, 0.33, 3, "kerb", base=walk)
+    fan = entrance(floors)
+    outline = unary_union([box(2.20, 4.80, 38.70, 13.10), Polygon([(8.30, 13.0), (8.30, 14.85), (2.075, 14.85)] + kit.arc_points((2.075, 12.775), 2.075, 90, 270) + [(2.3, 10.7)]).buffer(0),
+                           box(38.65, 3.30, 45.55, 13.2), Point(42.10, 2.45).buffer(2.45, 32), box(39.65, 2.4, 44.55, 3.4), box(45.4, 4.80, 52.90, 18.2),
+                           box(37.75, 13.0, 43.8, 34.80), box(36.10, 30.30, 38, 34.80), Point(36.10, 32.55).buffer(2.25, 32), outside])
+    kerbed = unary_union([outline.buffer(1.10, join_style=1), fan.buffer(1.10, join_style=1), box(49.0, 3.2, 53.0, 4.8)]).difference(outline).difference(fan)
+    edge = kerbed.difference(unary_union([outline, fan, box(49.0, 3.2, 53.0, 4.8)]).buffer(0.97, join_style=1))
+    floors.slab(kerbed.difference(edge), -0.05, walk, "pave")
+    floors.slab(edge, -0.05, walk + 0.004, "kerb")
+    for x in (49.72, 52.0):
+        cheek = unary_union([box(x, 3.62, x + 0.28 + (0.3 if x > 50 else 0), 4.80), Point(x + (0.14 if x < 50 else 0.29), 3.62).buffer(0.14 if x < 50 else 0.29)])
+        floors.slab(cheek, 0, PO, "kerb")
+
+    furnish(inner, mats)
+
+    # Flagstaff over the entrance.
+    iron.tube([(50.4, 11.45, 9.2), (50.4, 11.45, 15.4)], 0.035, "door", 10)
+    iron.turned(50.4, 11.45, [(0, 15.36), (0.07, 15.42), (0, 15.52)], "iron", 16)
+
+    # The altar, "in white cement with white marble chips, smoothed and polished", 1:20 sheet.
+    f = IP
+    inner.slab(unary_union([box(40.10, 1.6, 44.10, 3.4), Point(42.10, 2.45).buffer(2.0)]), f, f + 0.15, "altar")
+    inner.cube(41.40, 1.0, f + 0.15, 42.80, 1.75, f + 1.10, "altar")
+    inner.cube(41.20, 0.90, f + 1.10, 43.00, 1.90, f + 1.25, "altar")
+
+    objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
+    return group, mats, objects
+
+
+if __name__ == "__main__":
+    build()
