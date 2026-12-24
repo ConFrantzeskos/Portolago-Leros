@@ -333,13 +333,30 @@ def glass(name="Glass", tint="f4f8f6"):
 
 
 def cathedral(name, hexa):
-    """Rough coloured church glass, which the 1934 sheet calls vetro cattedrale."""
+    """Rough coloured church glass, which the 1934 sheet calls vetro cattedrale.
+
+    Sunlight passes through it as coloured light."""
     t = Tree(name)
-    s = t.shader(srgb(hexa), 0.12, IOR=1.5)
-    s.inputs["Transmission Weight"].default_value = 0.92
+    clear = t.add("ShaderNodeBsdfTransparent")
+    clear.inputs[0].default_value = srgb(hexa)
+    soft = t.add("ShaderNodeBsdfTranslucent")
+    soft.inputs[0].default_value = srgb(hexa)
+    face = t.add("ShaderNodeBsdfGlossy")
+    face.inputs["Roughness"].default_value = 0.12
+    a, b = t.add("ShaderNodeMixShader"), t.add("ShaderNodeMixShader")
+    a.inputs[0].default_value, b.inputs[0].default_value = 0.35, 0.06
+    t.link(clear, a.inputs[1])
+    t.link(soft, a.inputs[2])
+    t.link(a, b.inputs[1])
+    t.link(face, b.inputs[2])
     n = t.noise(t.place(), 60, 3)
-    t.link(t.bump(n.outputs[0], 0.5, 0.004), s.inputs["Normal"])
+    t.link(t.bump(n.outputs[0], 0.5, 0.004), face.inputs["Normal"])
+    t.link(b, t.out.inputs[0])
     return t.mat
+
+
+def boards(name, scan="wood_table_001", hexa="7a5232", rough=0.42):
+    return surface(name, scan, hexa, 0.7, 0.3, 0.001, rough=rough)
 
 
 def water(name="Sea"):

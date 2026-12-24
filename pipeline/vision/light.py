@@ -1,12 +1,30 @@
-"""Sun, sky and air over Lakki. Needs only Blender."""
+"""Sun, sky and air over Lakki. Needs only Blender.
 
+Skies are photographs (CC0, Poly Haven) whose brightness was recorded in full.
+Each one is used only when Lakki's sun stands close to the height it had when the
+sky was photographed. prepare() measures the sun in the photograph and takes it
+out. A lamp gives that light back, never stronger than clear_sun() allows, since
+some of the photographs overstate it. Sunlight and shade then keep a true balance.
+"""
+
+import json
 from datetime import date
-from math import acos, asin, cos, degrees, radians, sin
+from math import acos, asin, cos, degrees, exp, pi, radians, sin, sqrt
+from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 LAT = 37.13
+LUM = np.array([0.2126, 0.7152, 0.0722])
+DAY = "1939-03-28"
+SKIES = {
+    "clear low": "mpumalanga_veld_puresky", "clear": "syferfontein_18d_clear_puresky", "blue": "rustig_koppie_puresky",
+    "blue soft": "qwantani_puresky", "high": "drakensberg_solitary_mountain_puresky", "cirrus": "rocky_ridge_puresky",
+    "cloud low": "table_mountain_1_puresky", "cloud": "kloofendal_48d_partly_cloudy_puresky",
+    "first": "syferfontein_6d_clear_puresky", "sunset": "qwantani_sunset_puresky", "dusk": "qwantani_dusk_2_puresky",
+}
 
 
 def sun_at(day, hour):
@@ -20,79 +38,128 @@ def sun_at(day, hour):
     return degrees(up), az if hour < 12 else 360 - az
 
 
-def setup(scene):
-    """Make one sky and one sun, which light() then moves."""
+def clear_sun(up):
+    """Sunlight against skylight on level ground under a clear sky, and the sun's colour.
+
+    The ratio is the IES clear-sky illuminance model. The colour is sunlight after
+    Rayleigh scattering, a light sea haze and ozone, balanced for noon daylight."""
+    s = sin(radians(max(up, 0.5)))
+    ratio = 127.5 * exp(-0.21 / s) * s / (0.8 + 15.5 * sqrt(s))
+    mass = 1 / (s + 0.50572 * (max(up, 0.5) + 6.07995) ** -1.6364)
+    c = np.array([1.06, 1.0, 0.95]) * np.exp(-np.array([0.153, 0.215, 0.323]) * (mass - 1.05))
+    return ratio, c / (c @ LUM)
+
+
+def write_hdr(path, rgb):
+    """Save linear light, bottom row first, as a plain Radiance picture.
+
+    Blender's own save applies the screen curve to a new picture, which would
+    lift every shadow in the scene."""
+    top = np.maximum(rgb.max(2), 1e-32)
+    m, e = np.frexp(top)
+    out = np.empty(rgb.shape[:2] + (4,), np.uint8)
+    out[..., :3] = np.clip(rgb * (m * 256 / top)[..., None], 0, 255)
+    out[..., 3] = np.clip(e + 128, 0, 255)
+    h, w = rgb.shape[:2]
+    path.write_bytes(f"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y {h} +X {w}\n".encode() + out[::-1].tobytes())
+
+
+def prepare(name, folder):
+    """Split a photographed sky into a sky without its sun and the sunlight itself."""
+    folder = Path(folder)
+    note, clean = folder / f"{name}.json", folder / f"{name}_nosun.hdr"
+    if note.exists() and clean.exists():
+        return json.loads(note.read_text()), clean
+    im = bpy.data.images.load(str(folder / f"{name}.hdr"))
+    w, h = im.size
+    a = np.empty(w * h * 4, np.float32)
+    im.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)
+    rgb = a[..., :3]
+    y = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    lat = (np.arange(h) + 0.5) / h * pi - pi / 2
+    lon = (np.arange(w) + 0.5) / w * 2 * pi
+    j, i = np.unravel_index(np.argmax(y), y.shape)
+    far = lambda up, az: np.arccos(np.clip(np.sin(lat)[:, None] * sin(up) + np.cos(lat)[:, None] * cos(up) * np.cos(lon[None] - az), -1, 1))
+    # Settle on the centre of the brightest degree, then of the sun itself.
+    up, az = lat[j], lon[i]
+    solid = (2 * pi / w) * (pi / h) * np.cos(lat)[:, None]
+    for reach in (0.03, 0.015):
+        near = (far(up, az) < reach) * y * solid
+        up = float((near.sum(1) * lat).sum() / near.sum())
+        az = float(az + (near.sum(0) * np.angle(np.exp(1j * (lon - az)))).sum() / near.sum())
+    d = far(up, az)
+    r0, r1 = radians(1.6), radians(2.6)
+    ring = rgb[(d > r0) & (d < r1)].mean(0)
+    sun = ((rgb - ring) * (d < r0)[..., None] * solid[..., None]).sum((0, 1)).clip(0)
+    low = np.sin(lat)[:, None].clip(0)
+    k = np.clip((r1 - d) / (r1 - r0), 0, 1)[..., None]
+    rgb[:] = rgb * (1 - k) + ring * k
+    sky = (rgb * (low * solid)[..., None]).sum((0, 1))
+    half = rgb[int(h * 0.5) + 1:int(h * 0.53)].reshape(-1, 3)
+    write_hdr(clean, rgb)
+    info = dict(up=degrees(up), az=degrees(az), sun=[float(x) for x in sun], sky=[float(x) for x in sky], horizon=[float(x) for x in np.median(half, 0)])
+    note.write_text(json.dumps(info))
+    bpy.data.images.remove(im)
+    return info, clean
+
+
+def setup(scene, folder=None):
+    """Make one photographed sky and one sun, which light() then sets."""
     w = bpy.data.worlds.new("Aegean sky")
     w.use_nodes = True
     n, l = w.node_tree.nodes, w.node_tree.links
-    sky = n.new("ShaderNodeTexSky")
-    sky.name, sky.sky_type, sky.sun_disc = "Sky", "NISHITA", False
-    sky.altitude, sky.air_density, sky.ozone_density = 5, 1.0, 1.3
-    # Thin high cloud, drawn on a flat layer overhead.
     at = n.new("ShaderNodeTexCoord")
-    part = n.new("ShaderNodeSeparateXYZ")
-    l.new(at.outputs["Generated"], part.inputs[0])
-    lift = n.new("ShaderNodeMath")
-    lift.operation, lift.inputs[1].default_value = "ADD", 0.10
-    l.new(part.outputs["Z"], lift.inputs[0])
-    flat = n.new("ShaderNodeCombineXYZ")
-    for i, k in enumerate((0.55, 1.5)):
-        q = n.new("ShaderNodeMath")
-        q.operation = "DIVIDE"
-        l.new(part.outputs[i], q.inputs[0])
-        l.new(lift.outputs[0], q.inputs[1])
-        m = n.new("ShaderNodeMath")
-        m.operation, m.inputs[1].default_value = "MULTIPLY", k
-        l.new(q.outputs[0], m.inputs[0])
-        l.new(m.outputs[0], flat.inputs[i])
-    cloud = n.new("ShaderNodeTexNoise")
-    cloud.name = "Cloud"
-    cloud.noise_dimensions = "4D"
-    for k, v in (("Scale", 1.15), ("Detail", 9.0), ("Roughness", 0.62), ("Distortion", 0.55)):
-        cloud.inputs[k].default_value = v
-    l.new(flat.outputs[0], cloud.inputs["Vector"])
-    band = n.new("ShaderNodeMapRange")
-    band.name, band.interpolation_type = "Cloud cover", "SMOOTHSTEP"
-    band.inputs["From Min"].default_value, band.inputs["From Max"].default_value = 0.50, 0.82
-    band.inputs["To Max"].default_value = 0.62
-    l.new(cloud.outputs[0], band.inputs[0])
-    fade = n.new("ShaderNodeMapRange")
-    fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = 0.02, 0.22
-    l.new(part.outputs["Z"], fade.inputs[0])
-    share = n.new("ShaderNodeMath")
-    share.operation = "MULTIPLY"
-    l.new(band.outputs[0], share.inputs[0])
-    l.new(fade.outputs[0], share.inputs[1])
-    mix = n.new("ShaderNodeMix")
-    mix.name, mix.data_type = "Cloud mix", "RGBA"
-    l.new(share.outputs[0], mix.inputs[0])
-    l.new(sky.outputs[0], mix.inputs[6])
-    l.new(mix.outputs[2], n["Background"].inputs[0])
+    turn = n.new("ShaderNodeMapping")
+    turn.name = "Turn"
+    tex = n.new("ShaderNodeTexEnvironment")
+    tex.name, tex.interpolation = "Sky", "Cubic"
+    tint = n.new("ShaderNodeMix")
+    tint.name, tint.data_type, tint.blend_type = "Tint", "RGBA", "MULTIPLY"
+    tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1, 1, 1, 1)
+    l.new(at.outputs["Generated"], turn.inputs[0])
+    l.new(turn.outputs[0], tex.inputs[0])
+    l.new(tex.outputs[0], tint.inputs[6])
+    l.new(tint.outputs[2], n["Background"].inputs[0])
+    w["folder"] = str(folder or Path(__file__).resolve().parents[2] / "work" / "vision" / "assets" / "skies")
     scene.world = w
+    w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 1024
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
     sun.data.angle = radians(0.53)
     scene.collection.objects.link(sun)
-    v = scene.view_settings
-    v.view_transform, v.look = "AgX", "AgX - Medium High Contrast"
 
 
-def light(scene, day="1938-04-21", hour=15.5, haze=0.7, exposure=-0.75, sky=0.20, sun=5.4, turn=0.0):
-    """Set the time of day. The sun reddens and weakens as it drops.
+def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0):
+    """Set the day and hour, using the named photographed sky.
 
+    Brightness is scaled so that a level white card in the open reads 1.0, which is
+    how an incident light meter would set the camera. Exposure is then in stops.
     turn is the angle in degrees from the scene's x axis to its true east."""
     up, bearing = sun_at(day, hour)
-    bearing += turn
+    name = SKIES.get(sky, sky)
+    info, clean = prepare(name, scene.world["folder"])
+    if up > 3 and abs(up - info["up"]) > 14:
+        print(f"SKY {name} was photographed with the sun at {info['up']:.0f} degrees, not {up:.0f}")
     n = scene.world.node_tree.nodes
-    n["Sky"].sun_elevation, n["Sky"].sun_rotation = radians(max(up, -4)), radians(bearing)
-    n["Sky"].dust_density = haze
-    n["Background"].inputs[1].default_value = sky
-    low = max(0.0, min(1.0, 1 - up / 28)) ** 1.6
-    glow = (7.6 * (1 - 0.25 * low), 7.2 * (1 - 0.55 * low), 6.9 * (1 - 0.72 * low), 1)
-    n["Cloud mix"].inputs[7].default_value = glow
+    im = n["Sky"].image
+    if not im or im.filepath != str(clean):
+        n["Sky"].image = bpy.data.images.load(str(clean), check_existing=True)
+        n["Sky"].image.colorspace_settings.name = "Linear Rec.709"
+    b = bearing + turn
+    # Longitude in the picture runs clockwise, starting from -x.
+    here = degrees(np.arctan2(cos(radians(b)), sin(radians(b))))
+    n["Turn"].inputs["Rotation"].default_value[2] = radians(180 - info["az"] - here)
+    e_sky = float(np.array(info["sky"]) @ LUM)
+    seen = float(np.array(info["sun"]) @ LUM) * sin(radians(max(info["up"], 1))) / e_sky
+    clear, colour = clear_sun(up)
+    ratio = min(seen, clear) * sun if up > 0 else 0.0
+    k = pi / (e_sky * (1 + ratio))
+    n["Background"].inputs[1].default_value = k
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")
-    a, b = radians(max(up, 0.3)), radians(bearing)
-    o.rotation_euler = Vector((sin(b) * cos(a), cos(b) * cos(a), sin(a))).to_track_quat("Z", "Y").to_euler()
-    o.data.energy = sun * max(0.0, min(1.0, (up + 0.5) / 14)) ** 0.7
-    o.data.color = (1, 0.93 - 0.42 * low, 0.83 - 0.66 * low)
-    scene.view_settings.exposure = exposure
+    a, r = radians(max(up, 0.2)), radians(b)
+    o.rotation_euler = Vector((sin(r) * cos(a), cos(r) * cos(a), sin(a))).to_track_quat("Z", "Y").to_euler()
+    o.data.color = tuple(colour / colour.max())
+    o.data.energy = float(k * ratio * e_sky / sin(a) * colour.max())
+    v = scene.view_settings
+    v.view_transform, v.look, v.exposure = "AgX", "AgX - Medium High Contrast", exposure
     return up, bearing

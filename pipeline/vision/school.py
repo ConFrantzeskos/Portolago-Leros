@@ -10,6 +10,7 @@ are read from photographs or fill a gap between those sheets.
 from math import cos, pi, radians, sin
 
 import bpy
+from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -39,7 +40,7 @@ def palette():
         iron=M.paint("Wrought iron", "1d2022", 0.45, 0.4),
         blind=M.paint("Roller blind", "c3ae84", 0.5),
         glass=M.glass(),
-        yellow=M.cathedral("Yellow church glass", "e0a526"),
+        yellow=M.cathedral("Yellow church glass", "f0cd6a"),
         roof=M.surface("Roof screed", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
         terrace=M.tiles("Terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763"),
         portico=M.tiles("Portico tile", "ddd0b6", "a8695a", 0.20, 0.33),
@@ -124,6 +125,155 @@ def furnish(b, mats):
         x += 7.0 + part
 
 
+def panelled(b, path, s, z, w, h, d=-0.08, rows=4):
+    """The two-leaf internal door of the 1:10 sheet, shut, with its light above when there is room."""
+    leaf = min(h, 2.20)
+    for k in (-1, 1):
+        c = s + k * w / 4
+        whole = rect(c, z + 0.01, w / 2 - 0.006, leaf - 0.02)
+        cut = [rect(c, z + 0.20 + 0.50 * i, w / 2 - 0.22, 0.36) for i in range(rows)]
+        b.panel(path, whole.difference(unary_union(cut)), d + 0.021, d - 0.021, "door", "door", "door", "door")
+        b.panel(path, whole, d + 0.009, d - 0.009, "door", "door", "door", "door")
+    if h > leaf + 0.1:
+        frame = rect(s, z + leaf, w, h - leaf)
+        b.panel(path, frame.difference(unary_union([rect(s + k * w / 4, z + leaf + 0.08, w / 2 - 0.1, h - leaf - 0.14) for k in (-1, 1)])), d + 0.02, d - 0.02, "door", "door", "door", "door")
+
+
+def hallway(b, iron, wood, floors):
+    """The atrium, its two round columns and the stair, from Tav. 1 and Tav. 2."""
+    line = Path.poly([(39.05, 13.10), (49.55, 13.10)])
+    b.wall(line, -0.45, PT, 5.25, [box(0.45, PT, 6.0, 4.85), rect(7.4, PT, 1.20, 2.70)], face="inside", reveal="inside")
+    panelled(wood, line, 7.4, PT, 1.20, 2.70, 0.10)
+    b.wall(Path.poly([(45.10, 5.20), (45.10, 12.65)]), -0.45, PT, 5.25, [rect(4.1, PT, 1.20, 2.20)], face="inside", reveal="inside")
+    room = Path.poly([(39.05, 7.90), (45.10, 7.90)])
+    b.wall(room, 0.15, PT, 5.25, [rect(0.72, PT, 1.20, 2.20)], face="inside", reveal="inside")
+    for x in (41.2, 43.2):
+        b.turned(x, 12.875, [(0, PT), (0.24, PT), (0.24, PT + 0.10), (0.20, PT + 0.13), (0.195, 4.62), (0.21, 4.66), (0.26, 4.76), (0.27, 4.85), (0, 4.85)], "hall", 48)
+    # Petracco draws two inlaid lines round the atrium floor.
+    whole = box(38.20, 13.10, 49.55, 18.10)
+    for far, near, mat in ((0.42, 0.60, "band"), (0.95, 1.02, "band")):
+        floors.slab(whole.buffer(-far, join_style=2).difference(whole.buffer(-near, join_style=2)), PT, PT + 0.0012, mat)
+    # Thirty risers of 15.8 cm in three flights, noted "28 x 16" on the sheet.
+    rise, go, z, wide = 4.75 / 30, 0.28, PT, 1.46
+    def tread(x0, y0, x1, y1, top):
+        b.slab(box(x0, y0, x1, y1), top - 0.045, top, "hall")
+        b.slab(box(x0 + 0.012, y0 + 0.012, x1 - 0.012, y1 - 0.012), top - rise - 0.16, top - 0.045, "inside")
+    y = 12.62
+    for k in range(10):
+        z += rise
+        tread(45.10 - wide, y - go * (k + 1) - 0.02, 45.10, y - go * k, z)
+    z += rise
+    floors.slab(box(43.62, 7.90, 45.10, y - 2.78), z - 0.18, z, "hall", under="inside")
+    for k in range(11):
+        z += rise
+        tread(43.62 - go * (k + 1), 7.90, 43.62 - go * k + 0.02, 7.90 + wide, z)
+    z += rise
+    floors.slab(box(39.05, 7.90, 40.56, 9.40), z - 0.18, z, "hall", under="inside")
+    for k in range(6):
+        z += rise
+        tread(39.05, 9.40 + go * k - 0.02, 40.51, 9.40 + go * (k + 1), z)
+    level = IP
+    rail = [(43.60, 12.55, PT + 0.9 + rise), (43.60, 9.84, PT + 0.9 + 11 * rise), (43.60, 9.42, PT + 0.9 + 11.6 * rise),
+            (43.50, 9.40, PT + 0.9 + 12 * rise), (40.60, 9.40, PT + 0.9 + 23 * rise), (40.56, 9.50, PT + 0.9 + 23.6 * rise), (40.56, 11.10, level + 0.9)]
+    iron.tube(rail, 0.021, "rail", 12)
+    for a, c, n in ((rail[0], rail[1], 11), (rail[3], rail[4], 12), (rail[5], rail[6], 7)):
+        for k in range(n):
+            u = (k + 0.5) / n
+            q = [a[i] + (c[i] - a[i]) * u for i in range(3)]
+            iron.tube([(q[0], q[1], q[2] - 0.88), tuple(q)], 0.007, "iron", 6)
+    guard = [(40.56, 11.43, level + 0.95), (40.56, 9.75, level + 0.95), (45.08, 9.75, level + 0.95)]
+    iron.tube(guard, 0.021, "rail", 12)
+    iron.tube([(x, y, level + 0.12) for x, y, _ in guard], 0.011, "iron", 8)
+    for a, c, n in ((guard[0], guard[1], 13), (guard[1], guard[2], 36)):
+        for k in range(n + 1):
+            x, y = a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n
+            iron.tube([(x, y, level + (0 if k % 6 == 0 else 0.12)), (x, y, level + 0.95)], 0.012 if k % 6 == 0 else 0.007, "iron", 6)
+    b.turned(43.9, 15.6, [(0, 4.05)] + [(0.24 * sin(pi * k / 14), 4.29 - 0.24 * cos(pi * k / 14)) for k in range(1, 14)] + [(0.06, 4.54), (0, 4.55)], "milk", 32)
+    b.tube([(43.9, 15.6, 5.25), (43.9, 15.6, 4.54)], 0.009, "brass", 8)
+
+
+def upstairs(b, wood, mats):
+    """First-floor walls from Tav. 2, and the oratory fitted out from the 1:20 altar sheet."""
+    mats.update(floorboard=M.boards("Predella boards"), walnut=M.boards("Walnut", hexa="6b4527", rough=0.34),
+                silver=M.paint("White metal", "c9c8c4", 0.22, 1.0), icaro=M.paint("Icaro tile glaze", "2d5f86", 0.12),
+                icarus=M.paint("Icaro tile ground", "efe9da", 0.12), linen=M.plaster("Altar linen", "f3efe6", 0.95, 0.25, 0),
+                wax=M.paint("Candle wax", "f1e8cf", 0.4), brass=M.paint("Brass", "a88746", 0.3, 0.9))
+    top, f = 9.10, IP
+    north = Path.poly([(39.05, 13.10), (49.55, 13.10)])
+    b.wall(north, -0.45, f, top, [rect(3.4, f, 1.40, 2.70), rect(8.8, f, 1.40, 2.70)], face="inside", reveal="inside")
+    for c in (3.4, 8.8):
+        panelled(wood, north, c, f, 1.40, 2.70, 0.10)
+    east = Path.poly([(45.10, 5.20), (45.10, 12.65)])
+    b.wall(east, -0.45, f, top, [rect(6.7, f, 1.40, 2.70)], face="inside", reveal="inside")
+    panelled(wood, east, 6.7, f, 1.40, 2.70, 0.10)
+    door = Path.poly([(39.05, 7.90), (45.10, 7.90)])
+    b.wall(door, 0.20, f, top, [rect(0.72, f, 1.20, 2.70)], face="inside", reveal="inside")
+    b.wall(Path.poly([(41.35, 13.10), (41.35, 18.10)]), 0.40, f, top, [rect(2.5, f, 1.40, 2.40)], face="inside", reveal="inside")
+    for k in (-1, 1):
+        # Two panelled leaves, standing open into the oratory.
+        hinge = 39.77 + k * 0.60
+        leaf = Path.poly([(hinge, 7.88), (hinge + 0.03 * k, 7.29)])
+        shape = box(0, f + 0.01, leaf.length, f + 2.20)
+        cut = [rect(leaf.length / 2, f + 0.20 + 0.50 * i, 0.34, 0.36) for i in range(4)]
+        wood.panel(leaf, shape.difference(unary_union(cut)), 0.02, -0.02, "door", "door", "door", "door")
+        wood.panel(leaf, shape, 0.008, -0.008, "door", "door", "door", "door")
+
+    # Altar, tabernacle and shelves "in white cement with white marble chips, smoothed and polished".
+    c = 42.10
+    apse = Point(c, 2.45).buffer(2.02, 48).intersection(box(39, 0, 46, 2.62)).union(box(40.08, 2.4, 44.12, 2.62))
+    b.slab(apse, f, f + 0.15, "altar")
+    b.slab(box(c - 1.0, 0.52, c + 1.0, 2.36).intersection(apse), f + 0.15, f + 0.30, "altar")
+    b.slab(box(c - 0.72, 1.47, c + 0.72, 2.28), f + 0.30, f + 0.312, "floorboard")
+    b.slab(box(c - 0.78, 0.66, c + 0.78, 1.38), f + 0.30, f + 0.36, "altar")
+    b.slab(box(c - 0.70, 0.70, c + 0.70, 1.32), f + 0.36, f + 1.13, "altar")
+    b.slab(box(c - 0.90, 0.62, c + 0.90, 1.45), f + 1.17, f + 1.25, "altar")
+    b.slab(box(c - 0.80, 0.66, c + 0.80, 1.38), f + 1.13, f + 1.17, "altar")
+    for k, (wide, near) in enumerate(((1.0, 0.90), (0.96, 0.75))):
+        b.slab(box(c - wide, 0.55, c + wide, near).intersection(apse), f + 1.25 + 0.15 * k, f + 1.40 + 0.15 * k, "altar")
+    face = Path.poly([(c + 1.5, 0.92), (c - 1.5, 0.92)])
+    niche = arch(1.5, f + 1.25, 0.60, 0.70, 32).difference(arch(1.5, f + 1.25, 0.46, 0.70, 32))
+    b.panel(face, niche, 0.0, -0.34, "altar", "altar", "altar", "altar")
+    b.panel(face, arch(1.5, f + 1.25, 0.50, 0.70, 32), -0.20, -0.34, "altar", "altar", "altar", "altar")
+    b.slab(box(c - 0.17, 0.74, c + 0.17, 0.98), f + 1.25, f + 1.66, "silver")
+    b.slab(box(c - 0.20, 0.72, c + 0.20, 1.0), f + 1.66, f + 1.69, "silver")
+    b.slab(box(c - 0.012, 0.86, c + 0.012, 0.88), f + 1.69, f + 1.98, "silver")
+    b.slab(box(c - 0.075, 0.86, c + 0.075, 0.88), f + 1.86, f + 1.884, "silver")
+    for k in range(24):
+        w = 2 * pi * k / 24
+        r = 0.16 if k % 2 else 0.12
+        b.tube([(c + 0.05 * cos(w), 0.735, f + 2.03 + 0.05 * sin(w)), (c + r * cos(w), 0.735, f + 2.03 + r * sin(w))], 0.004, "brass", 5)
+    front = Path.poly([(c + 1, 1.32), (c - 1, 1.32)])
+    b.panel(front, rect(1.0, f + 0.62, 0.22, 0.22), 0.008, -0.01, "icarus", "icarus", "icarus", "icarus")
+    b.panel(front, unary_union([rect(1.0, f + 0.64, 0.045, 0.18), rect(1.0, f + 0.7075, 0.18, 0.045)]), 0.010, 0.0, "icaro", "icaro", "icaro", "icaro")
+    b.slab(box(c - 0.905, 0.95, c + 0.905, 1.452), f + 1.25, f + 1.254, "linen")
+    b.cube(c - 0.905, 1.451, f + 1.08, c + 0.905, 1.455, f + 1.254, "linen")
+    for k in (-0.78, -0.56, 0.56, 0.78):
+        b.turned(c + k, 0.82, [(0, f + 1.40), (0.05, f + 1.40), (0.045, f + 1.43), (0.014, f + 1.46), (0.02, f + 1.55), (0.012, f + 1.62), (0.034, f + 1.66), (0, f + 1.665)], "brass", 20)
+        b.turned(c + k, 0.82, [(0, f + 1.66), (0.013, f + 1.66), (0.012, f + 1.94), (0, f + 1.945)], "wax", 12)
+
+    # The chapel chair of the measured sketch: 72 cm deep, seat at 40, kneeler behind the back.
+    side = [(0.10, 0.0), (0.82, 0.0), (0.82, 0.04), (0.77, 0.05), (0.80, 0.10), (0.745, 0.13), (0.79, 0.20), (0.60, 0.23), (0.555, 0.20),
+            (0.52, 0.30), (0.485, 0.39), (0.565, 0.84), (0.39, 0.865), (0.32, 0.41), (0.02, 0.41), (0.02, 0.375), (0.07, 0.36), (0.05, 0.31), (0.11, 0.28),
+            (0.10, 0.23), (0.15, 0.19), (0.13, 0.13), (0.17, 0.10), (0.15, 0.05), (0.10, 0.04)]
+    flower = unary_union([Point(0.36 + 0.028 * cos(w), 0.24 + 0.028 * sin(w)).buffer(0.026, 8) for w in (0, pi / 2, pi, 3 * pi / 2)])
+    panel = Polygon(side).buffer(0).difference(flower)
+    for row in range(3):
+        for x0 in (40.02, 42.55):
+            y0, wide = 7.02 - 0.98 * row, 1.95
+            for x in (x0, x0 + wide):
+                run = Path.poly([(x, y0 + 0.02), (x, y0 - 0.98)])
+                b.panel(run, affinity.translate(panel, 0, f), 0.016, -0.016, "walnut", "walnut", "walnut", "walnut")
+            b.cube(x0, y0 - 0.36, f + 0.41, x0 + wide, y0 + 0.02, f + 0.435, "walnut")
+            b.slab(box(x0, y0 - 0.79, x0 + wide, y0 - 0.595), f + 0.205, f + 0.232, "walnut")
+            seat = Path.poly([(x0, y0), (x0 + wide, y0)])
+            for lo, hi in ((0.50, 0.60), (0.66, 0.78)):
+                d = -(0.355 + 0.075 * (lo - 0.41) / 0.45)
+                b.profile(seat, [(-d * -1 - 0.0, f + lo), (d - 0.0, f + lo), (d - 0.02, f + hi), (d - 0.04, f + hi), (d - 0.022, f + lo)][1:], "walnut")
+            b.cube(x0 - 0.02, y0 - 0.565, f + 0.85, x0 + wide + 0.02, y0 - 0.38, f + 0.872, "walnut")
+    b.tube([(c, 5.9, top), (c, 5.9, f + 2.75)], 0.006, "brass", 6)
+    b.turned(c, 5.9, [(0, f + 2.4)] + [(0.16 * sin(pi * k / 12), f + 2.56 - 0.16 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.05, f + 2.73), (0, f + 2.74)], "milk", 28)
+
+
 def build():
     scene = bpy.context.scene
     group = bpy.data.collections.new("Scuola asilo")
@@ -193,18 +343,24 @@ def build():
     holes = [rect(s, 2.05, 1.10, 1.40) for s in apse] + [rect(office, 2.25, 2.60, 1.20)]
     holes += [rect(a[0] + 9.80 - 0.75, 2.05, 0.70, 1.70), rect(a[6] + 0.75, 2.05, 0.70, 1.70)]
     holes += [rect(back(y), 1.95, 1.30, 1.90) for y in BAYS[:3]] + [rect(back(y), PO, 1.30, 3.20) for y in BAYS[3:]]
-    holes += [arch(back(y), 6.60, 1.30, 1.40) for y in BAYS]
+    holes += [arch(back(y), 6.60, 1.30, 1.30) for y in BAYS]
     holes += [disc(turn(270), 8.45, 0.72)]
+    side = a[0] + 13.10 - 5.95
+    holes += [rect(side, 7.20, 2.80, 1.10)]
     walls.wall(front, 0.45, 0, MID - CAP, holes, reveal="ochre", back="inside")
     for s in apse:
         window(front, s, 2.05, 1.10, 1.40, 2, 3)
     window(front, office, 2.25, 2.60, 1.20, 4, 3)
+    before = len(panes.m)
+    casement(wood, panes, front, side, 7.20, 2.80, 1.10, 4, 2, -0.16)
+    panes.m[before:] = [panes.slot("yellow")] * (len(panes.m) - before)
+    ledge(trims, front, side - 1.52, side + 1.52, 7.09, 0.13, 0.12, "ochre", into=0.14)
     window(front, a[0] + 9.05, 2.05, 0.70, 1.70, 1, 4)
     window(front, a[6] + 0.75, 2.05, 0.70, 1.70, 1, 4)
     for y in BAYS[:3]:
         window(front, back(y), 1.95, 1.30, 1.90, 2, 4)
     for y in BAYS:
-        window(front, back(y), 6.60, 1.30, 1.40, 2, 4, head="arch", bars=2)
+        window(front, back(y), 6.60, 1.30, 1.30, 2, 4, head="arch", bars=2)
     ashlar(plinth, Path(*[p for p, _ in front.parts[1:8]]), 0, PT - 0.06, "stone", 6)
     trims.block(front, a[1], a[8], PT - 0.06, PT, 0.06, 0, "kerb")
 
@@ -248,14 +404,14 @@ def build():
     ground = [(28.1, 2.40), (24.45, 3.80), (20.9, 2.40)]
     first = [(28.1, 2.40), (24.45, 3.80), (21.1, 1.40), (16.2, 2.80)]
     holes = [rect(at(y), 2.25, w, 1.40) for y, w in ground] + [rect(at(y), 7.00, w, 1.20) for y, w in first]
-    holes += [rect(at(15.8), PT, 1.70, 3.20)]
+    holes += [rect(at(15.2), PT, 1.70, 3.20)]
     walls.wall(west, 0.45, 0, HIGH - CAP, holes, reveal="ochre", back="inside")
     for y, w in ground:
         window(west, at(y), 2.25, w, 1.40, 4 if w > 2 else 2, 3, blind=0.35 if w > 3 else 0)
     for y, w in first:
         window(west, at(y), 7.00, w, 1.20, 4 if w > 2 else 2, 3, hood=0.40)
-    portal(west, at(15.8), PT, 1.70, 3.20)
-    ashlar(plinth, west, 0, PT - 0.06, "stone", 7, holes=[rect(at(15.8), 0, 2.6, 0.8)])
+    portal(west, at(15.2), PT, 1.70, 3.20)
+    ashlar(plinth, west, 0, PT - 0.06, "stone", 7, holes=[rect(at(15.2), 0, 2.6, 0.8)])
     tower = Path(("line", (37.75, 34.80), (36.10, 34.80)), ("arc", (36.10, 32.55), 2.25, 90, 270),
                  ("line", (36.10, 30.30), (37.75, 30.30)))
     bend = lambda w: 1.65 + radians(w - 90) * 2.25
@@ -356,10 +512,10 @@ def build():
     floors.slab(raised, 6.30, 6.45, "roof")
     hall = Path.poly([(43.65, 18.10), (43.65, 34.80)])
     walls.wall(hall, 0.45, PO, 4.65, [rect(2.3, PO, 1.20, 2.40), rect(14.4, PO, 1.20, 2.40)], face="inside", reveal="inside")
-    south = Path.poly([(50.00, 18.10), (43.65, 18.10)])
-    walls.wall(south, 0.45, PO, 4.65, [rect(1.7, PT, 1.30, 3.20), rect(4.6, PT, 1.30, 3.20)], face="inside", reveal="inside", ends=(0.45, 0))
-    portal(south, 1.7, PT, 1.30, 3.20)
-    portal(south, 4.6, PT, 1.30, 3.20)
+    south = Path.poly([(50.00, 18.55), (43.65, 18.55)])
+    walls.wall(south, 0.45, PO, 4.65, [rect(1.9, PT, 1.30, 3.20), rect(3.9, PT, 1.30, 3.20)], face="inside", reveal="inside", ends=(0.45, 0))
+    portal(south, 1.9, PT, 1.30, 3.20)
+    portal(south, 3.9, PT, 1.30, 3.20)
     for s in (2.3, 14.4):
         for k in (-1, 1):
             leaf = rect(s + k * 0.30, PO + 0.01, 0.59, 2.38)
@@ -374,7 +530,8 @@ def build():
         floors.slab(shape, ceiling, top, "roof", under="inside")
     middle = unary_union([box(38.90, 3.50, 45.30, 18.00), box(45.30, 5.00, 49.80, 18.00), Point(42.10, 2.45).buffer(2.25), box(39.9, 2.4, 44.3, 3.6)])
     floors.slab(middle, 0.50, PT, "hall")
-    floors.slab(middle, 5.25, IP, "hall", under="inside")
+    well_ = unary_union([box(39.10, 7.60, 40.56, 11.43), box(40.56, 7.90, 45.10, 9.75)])
+    floors.slab(middle.difference(well_), 5.25, IP, "hall", under="inside")
     floors.slab(middle.union(box(43.4, 17.9, 48.3, 21.8)), 9.10, 9.40, "roof", under="inside")
     northrange = unary_union([box(38.0, 13.3, 43.4, 34.6), box(36.1, 30.5, 38.1, 34.6), Point(36.10, 32.55).buffer(2.0)])
     floors.slab(northrange.difference(middle), 0.50, PT, "hall")
@@ -393,17 +550,12 @@ def build():
     for part in (0.10, 0.40, 0.15, 0.40):
         x += 7.0 + part
         inner.cube(x - part, 5.25, PT, x, 10.25, 5.25, "inside")
-    inner.cube(38.65, 13.10, PT, 39.05, 13.50, 5.25, "inside")
-    inner.cube(45.10, 5.2, PT, 45.55, 13.35, 5.25, "inside")
-    for x in (40.6, 42.6):
-        inner.turned(x, 13.30, [(0, PT), (0.21, PT), (0.21, PT + 0.10), (0.17, PT + 0.12), (0.17, 5.10), (0.22, 5.18), (0.22, 5.25)], "hall")
-    for k in range(14):
-        inner.cube(43.6, 13.3 - 0.28 * k - 0.30, PT + 0.16 * k, 45.1, 13.3 - 0.28 * k, PT + 0.16 * (k + 1), "hall")
+    hallway(inner, iron, wood, floors)
 
     # Steps: at the street end of the portico, under the last two arches, and at the yard door.
     walk = 0.12
     kit.steps(floors, 50.02, 4.80, 51.98, 4.90, "y0", (PO - walk) / 4, 0.33, 3, "kerb", base=walk)
-    kit.steps(floors, 37.75, 14.75, 37.80, 16.85, "x0", (PT - walk) / 4, 0.33, 3, "kerb", base=walk)
+    kit.steps(floors, 37.75, 14.15, 37.80, 16.25, "x0", (PT - walk) / 4, 0.33, 3, "kerb", base=walk)
     fan = entrance(floors)
     outline = unary_union([box(2.20, 4.80, 38.70, 13.10), Polygon([(8.30, 13.0), (8.30, 14.85), (2.075, 14.85)] + kit.arc_points((2.075, 12.775), 2.075, 90, 270) + [(2.3, 10.7)]).buffer(0),
                            box(38.65, 3.30, 45.55, 13.2), Point(42.10, 2.45).buffer(2.45, 32), box(39.65, 2.4, 44.55, 3.4), box(45.4, 4.80, 52.90, 18.2),
@@ -422,11 +574,8 @@ def build():
     iron.tube([(50.4, 11.45, 9.2), (50.4, 11.45, 15.4)], 0.035, "door", 10)
     iron.turned(50.4, 11.45, [(0, 15.36), (0.07, 15.42), (0, 15.52)], "iron", 16)
 
-    # The altar, "in white cement with white marble chips, smoothed and polished", 1:20 sheet.
-    f = IP
-    inner.slab(unary_union([box(40.10, 1.6, 44.10, 3.4), Point(42.10, 2.45).buffer(2.0)]), f, f + 0.15, "altar")
-    inner.cube(41.40, 1.0, f + 0.15, 42.80, 1.75, f + 1.10, "altar")
-    inner.cube(41.20, 0.90, f + 1.10, 43.00, 1.90, f + 1.25, "altar")
+    upstairs(inner, wood, mats)
+    mats.update(band=M.terrazzo("Dark terrazzo", "4d4238", ["2f2a26", "8d8475", "6b4a3a"]), rail=M.paint("Stair rail", "5b3a26", 0.3))
 
     objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
     return group, mats, objects

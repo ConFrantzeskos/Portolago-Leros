@@ -138,13 +138,17 @@ class Body:
         self.name, self.collection, self.bevel = name, collection, bevel
         self.v, self.f, self.m, self.slots = [], [], [], []
 
-    def face(self, pts, mat):
+    def slot(self, mat):
         if mat not in self.slots:
             self.slots.append(mat)
+        return self.slots.index(mat)
+
+    def face(self, pts, mat):
+        mat = self.slot(mat)
         n = len(self.v)
         self.v += [tuple(p) for p in pts]
         self.f.append(tuple(range(n, n + len(pts))))
-        self.m.append(self.slots.index(mat))
+        self.m.append(mat)
 
     def wall(self, path, t, z0, z1, holes=(), face="wall", back=None, reveal=None, cap=None, step=2.5, ends=(0, 0)):
         """Raise a wall. z1 may be a height or a list of (s, z) points along the top.
