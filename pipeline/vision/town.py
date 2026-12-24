@@ -24,11 +24,12 @@ from shapely.ops import unary_union
 
 import light
 import materials as M
+import moves
 from kit import Body
 
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "work" / "vision" / "assets"
-ALL = ["school", "townhall", "cinema", "hotel", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia"]
+ALL = ["school", "townhall", "cinema", "hotel", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia", "unbuilt"]
 # Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
 LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |G \| ")
 X0, Y0, X1, Y1, STEP = 2170.0, -4150.0, 3020.0, -3550.0, 1.25
@@ -161,7 +162,13 @@ class Field:
         bare = np.clip(soft((self.kind["plot"] | self.kind["walk"]).astype(float), 2), 0, 1)
         road = np.clip(soft(self.kind["road"].astype(float), 1), 0, 1)
         near = np.clip(soft(grow(self.kind["built"] | self.kind["road"] | self.kind["plot"], 2).astype(float), 5), 0, 1)
-        for name, v in (("bare", bare), ("road", road), ("near", near)):
+        # Where nobody walks, gravel greens over from the edges in uneven drifts.
+        r = np.random.default_rng(11)
+        drift = soft(r.normal(0, 1, self.z.shape), 5)
+        drift = drift / drift.std() + 0.8 * (lambda q: q / q.std())(soft(r.normal(0, 1, self.z.shape), 40))
+        rim = soft((~(self.kind["plot"] | self.kind["walk"]) | self.kind["built"]).astype(float), 6)
+        self.moss = np.clip((drift + 2.2 * rim - 1.0) * 0.9, 0, 1) * ~self.kind["road"] * ~self.kind["built"]
+        for name, v in (("bare", bare), ("road", road), ("near", near), ("moss", self.moss)):
             mesh.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", v.ravel().astype(np.float32))
         mesh.materials.append(mat)
         o = bpy.data.objects.new("Town ground", mesh)
@@ -271,6 +278,9 @@ def town_earth():
     beaten = times(t, beaten, t.ramp(mid.outputs[0], 0.72, 0.50))
     c, h = t.mix(turf, earth, beaten), t.mix(h0, h1, beaten)
     c, h = t.mix(c, gravel, raked), t.mix(h, h3, raked)
+    sward = edge("moss", 0.45, 0.80, 0.9)
+    young = t.mix(M.srgb("6f7a45"), M.srgb("8f9160"), t.ramp(spot.outputs[0], 0.35, 0.65))
+    c = t.mix(c, t.mix(young, c, 0.35), times(t, sward, 0.75))
     # Paths worn by feet and wheels are paler. Damp hollows are darker.
     c = t.mix(c, t.mix((0.80, 0.79, 0.77, 1), (1.12, 1.11, 1.08, 1), t.ramp(mid.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
     s = t.shader(None, 0.95)
@@ -347,13 +357,71 @@ def quay(mats, group):
         if k % 2 == 0:
             lamp(b, *a)
     b.make(mats)
-    return [q for k, pair in enumerate(spots) for q in ([pair[1]] if k % 2 == 0 else pair)], land(side * SIDE)
+    posts = [a for k, (a, _) in enumerate(spots) if k % 2 == 0]
+    return [q for k, pair in enumerate(spots) for q in ([pair[1]] if k % 2 == 0 else pair)], land(side * SIDE), posts
 
 
 def lamp(b, x, y, z=QUAY):
     b.turned(x, y, [(0, z), (0.17, z), (0.17, z + 0.12), (0.12, z + 0.2), (0.10, z + 0.75), (0.07, z + 0.85),
                     (0.05, z + 3.7), (0.09, z + 3.75), (0.09, z + 3.85), (0, z + 3.85)], "post", 16)
     b.turned(x, y, [(0, z + 3.84)] + [(0.2 * sin(pi * k / 12), z + 4.04 - 0.2 * cos(pi * k / 12)) for k in range(1, 12)] + [(0, z + 4.24)], "lamp", 20)
+
+
+# Rooms and lamps that are lit after sunset: place, watts, size. Points are on each building's sheet.
+LIGHTS = dict(
+    school=[(14.0, 3.6, 3.5, 260, 0.12), (20.5, 3.6, 3.5, 260, 0.12), (51.0, 8.0, 5.2, 160, 0.15)],
+    cinema=[(-7.0, 33.4, 4.2, 420, 0.2), (-10.8, 33.0, 4.2, 300, 0.2), (-7.9, 37.6, 4.6, 260, 0.2), (2.1, 30.0, 3.4, 130, 0.15), (2.0, 20.0, 3.4, 130, 0.15)],
+    hotel=[(39.5, 2.4, 8.7, 320, 0.2), (33.0, -3.2, 3.3, 300, 0.2), (21.0, -4.0, 3.3, 420, 0.2), (39.6, 2.6, 3.2, 180, 0.15), (28.0, 3.0, 3.1, 120, 0.15), (17.0, 3.0, 3.1, 120, 0.15), (40.0, -11.0, 7.6, 160, 0.12), (24.0, -3.0, 7.4, 150, 0.12)],
+    townhall=[(36.6, 26.0, 3.3, 260, 0.2), (31.0, 25.5, 7.6, 220, 0.2)],
+    market=[(-20.5, -9.2, 3.7, 220, 0.12), (-14.4, -11.4, 3.7, 180, 0.12), (-17.4, -4.7, 13.4, 240, 0.12)],
+)
+
+
+def shine(name, x, y, z, watts, size, group):
+    o = bpy.data.objects.new(name, bpy.data.lights.new(name, "POINT"))
+    o.data.color, o.data.energy, o.data.shadow_soft_size = (1.0, 0.70, 0.40), 0.0, size
+    o.location, o["glow"] = (x, y, z), float(watts)
+    group.objects.link(o)
+
+
+def evening(sites, group, posts):
+    """Everything that is switched on after sunset. shoot.py decides how brightly."""
+    for x, y in posts:
+        # A little larger than the globe, so that the globe does not shade it.
+        shine("Quay lamp", x, y, QUAY + 4.04, 210, 0.26, group)
+    globe = next(m for m in bpy.data.materials if m.name.startswith("Lamp globe"))
+    globe["glow"] = 9.0
+    next(n for n in globe.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Color"].default_value = (1.0, 0.74, 0.45, 1)
+    for key, rows in LIGHTS.items():
+        m = moves.PLACES.get(key) or (sites.get(key) or {}).get("matrix")
+        if m:
+            for x, y, z, watts, size in rows:
+                p = Matrix(m) @ Vector((x, y, z))
+                shine(f"Room {key}", p.x, p.y, p.z, watts, size, group)
+    # The beam in the cinema, from the window behind the balcony to the screen.
+    if "cinema" in sites:
+        m = Matrix(sites["cinema"]["matrix"])
+        a, b = m @ Vector((-7.94, 29.2, 7.2)), m @ Vector((-7.94, 9.6, 3.9))
+        o = bpy.data.objects.new("Projector", bpy.data.lights.new("Projector", "SPOT"))
+        o.location, o.rotation_euler = a, (b - a).to_track_quat("-Z", "Y").to_euler()
+        o.data.spot_size, o.data.spot_blend, o.data.shadow_soft_size, o.data.color, o["glow"] = radians(17), 0.05, 0.03, (0.93, 0.97, 1.0), 9000.0
+        beam = bpy.data.collections.new("Projector")
+        beam["only"] = "film-16"
+        bpy.context.scene.collection.children.link(beam)
+        beam.objects.link(o)
+    # One row of small white lights at Lepida, for the last hour of the film.
+    camp = bpy.data.collections.new("Lights across the bay")
+    camp["only"] = "film-37"
+    bpy.context.scene.collection.children.link(camp)
+    t = M.Tree("White lamp")
+    s = t.shader((0.8, 0.8, 0.8, 1), 0.5)
+    s.inputs["Emission Color"].default_value, s.inputs["Emission Strength"].default_value = (0.92, 0.97, 1.0, 1), 22.0
+    b = Body("Lights across the bay", camp, 0)
+    rnd = random.Random(5)
+    for k in range(26):
+        x, y = 3052 + 7.6 * k + rnd.uniform(-1.6, 1.6), -5334 - 1.2 * k + rnd.uniform(-3, 3)
+        b.turned(x, y, [(0, 12.0)] + [(0.34 * sin(pi * i / 6), 12.34 - 0.34 * cos(pi * i / 6)) for i in range(1, 6)] + [(0, 12.68)], "white", 8)
+    b.make(dict(white=t.mat))
 
 
 # Planting -------------------------------------------------------------------
@@ -519,9 +587,9 @@ def plant_town(garden, front):
     bare = near & (plot | f.kind["walk"]) & ~built & ~road
     size = near.sum() * STEP ** 2
     count["near pebbles"] = g.spread("Near pebbles", "stone", int(min(260000, 7 * bare.sum() * STEP ** 2)), g.cells(bare), (0.025, 0.10), 0.4, sink=0.02)
-    tufts = bare & (soft(np.random.default_rng(5).normal(0, 1, built.shape), 3) > 0.13)
-    for key, n, s in (("grass", 6, (0.25, 0.7)), ("dandelion", 1.2, (0.4, 0.8)), ("dock", 0.5, (0.4, 0.8))):
-        count["near weeds " + key] = g.spread("Near weeds", key, int(min(40000, n * tufts.sum() * STEP ** 2)), g.cells(tufts), s, 0.1)
+    tufts = bare & (f.moss > 0.42)
+    for key, n, s in (("grass", 26, (0.18, 0.62)), ("dandelion", 2.2, (0.35, 0.8)), ("dock", 0.7, (0.4, 0.8)), ("flower", 0.5, (0.5, 0.9))):
+        count["near weeds " + key] = g.spread("Near weeds", key, int(min(160000, n * tufts.sum() * STEP ** 2)), g.cells(tufts), s, 0.1)
     wild = near & open_ground
     for key, n, s in (("grass", 9, (0.5, 1.3)), ("flower", 0.35, (0.6, 1.1)), ("dandelion", 0.6, (0.6, 1.2)), ("stem", 0.25, (0.6, 1.2)), ("stone", 2.5, (0.06, 0.5)), ("heath", 0.10, (0.6, 1.2))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(220000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
@@ -554,7 +622,7 @@ def build(names):
     mats = finish()
     hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
     field = Field(hills)
-    trees, front = quay(mats, group)
+    trees, front, posts = quay(mats, group)
     field.level(field.cells(front), QUAY - 0.45)
     field.kind["walk"] |= field.cells(front)
 
@@ -579,6 +647,9 @@ def build(names):
             before = set(bpy.data.objects)
             made, _, objects = model.build(key)
             made.name = f"{p['site']} as designed • {key}"
+            if key in ("ginnasio", "airmen"):
+                # Drawn and never built, with no known site: seen in their own shots alone.
+                made["only"] = key
             m = matrix(p)
             for o in set(bpy.data.objects) - before:
                 if o.parent is None:
@@ -615,9 +686,9 @@ def build(names):
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 field.kind["bed"] |= field.cells(on(bed.exterior.coords if hasattr(bed, "exterior") else bed))
             views = {k: v for k, v in model.VIEWS.items() if v.get("site", key) == key}
-            moves = [s for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
-            sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=moves)
-            for a, b in [(v["at"], v["to"]) for v in views.values()] + [(k[1], k[2]) for s in moves for k in s["keys"]]:
+            own = [s for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
+            sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)
+            for a, b in [(v["at"], v["to"]) for v in views.values()] + [(k[1], k[2]) for s in own for k in s["keys"]]:
                 low = a[2] < 6
                 a, b = (m @ Vector(a)).to_2d(), (m @ Vector(b)).to_2d()
                 if low:
@@ -626,7 +697,15 @@ def build(names):
                 w = Vector((-n.y, n.x))
                 side = 3 + 0.27 * (b - a).length
                 sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
-            print("PLACED", key, int(filled.sum() * STEP ** 2), "m2 at", p["level"], flush=True)
+            print("PLACED", key, int(filled.sum() * STEP ** 2), "m2 at", p["level"], sum(len(o.data.polygons) for o in objects), "faces", flush=True)
+    for a, b in moves.eyes():
+        if a[2] < 14 and X0 < a[0] < X1 and Y0 < a[1] < Y1:
+            a, b = Vector(a).to_2d(), Vector(b).to_2d()
+            eyes.append((a.x, a.y))
+            n = (b - a).normalized() if (b - a).length > 0.1 else Vector((1, 0))
+            w = Vector((-n.y, n.x))
+            side = 3 + 0.27 * (b - a).length
+            sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
     field.kind["plot"] &= ~field.kind["bed"]
     field.settle()
     # The surveyed ground sinks out of sight under the finer grid.
@@ -645,13 +724,16 @@ def build(names):
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden, trees)
     light.setup(scene)
+    evening(sites, group, posts)
     scene["sites"] = json.dumps(sites)
     return sites
 
 
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    build(a[1:] or ALL)
+    sites = build(a[1:] or ALL)
+    File(a[0]).with_suffix(".sites.json").write_text(json.dumps(sites))
+    File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
     print("SAVED", len(bpy.data.objects), "objects")

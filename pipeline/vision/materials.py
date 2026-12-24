@@ -141,7 +141,7 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
     diff, _, disp = t.scan("white_stucco_02")
     colour = t.tinted("white_stucco_02", c, 0.42, diff)
     wide, trowel = t.noise(at, 0.45, 5), t.noise(at, 5.5, 5, 0.6)
-    colour = t.mix(colour, t.mix((0.9, 0.89, 0.87, 1), (1.05, 1.05, 1.045, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.83, 0.815, 0.785, 1), (1.07, 1.07, 1.065, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
     if dust:
         part = t.add("ShaderNodeSeparateXYZ")
         t.link(at, part.inputs[0])
@@ -161,13 +161,16 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
         s.inputs["Scale"].default_value = (5.0, 5.0, 0.16)
         t.link(at, s.inputs[0])
         run = t.noise(s, 1.0, 4, 0.6)
-        colour = t.mix(colour, (0.84, 0.82, 0.78, 1), t.ramp(run.outputs[0], 0.60, 1.35), "MULTIPLY")
+        colour = t.mix(colour, (0.72, 0.69, 0.63, 1), t.ramp(run.outputs[0], 0.58, 1.20), "MULTIPLY")
         # Dust washed down by rain, in narrow streaks of different lengths.
         s = t.add("ShaderNodeMapping")
         s.inputs["Scale"].default_value = (17.0, 17.0, 0.35)
         t.link(at, s.inputs[0])
         thin = t.noise(s, 1.0, 5, 0.65)
-        colour = t.mix(colour, (0.80, 0.775, 0.72, 1), t.ramp(thin.outputs[0], 0.58, 1.05), "MULTIPLY")
+        colour = t.mix(colour, (0.66, 0.63, 0.57, 1), t.ramp(thin.outputs[0], 0.57, 0.98), "MULTIPLY")
+        # Lime wash dries unevenly: each day's work ends in a faint tide line, and hands and rain mottle it.
+        blot = t.noise(at, 1.9, 6, 0.68)
+        colour = t.mix(colour, (0.86, 0.845, 0.81, 1), t.ramp(blot.outputs[0], 0.50, 0.78), "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
     # No wall built by hand is flat: a slow wave, the float marks, then the sand itself.

@@ -1,0 +1,510 @@
+"""Make moving pictures from a few fully rendered ones.
+
+python reel.py shots.json folder [name ...] [size=1920] [part=a/b] [jobs=6]
+
+shoot.py renders a handful of key pictures along each camera move and records how far
+away every pixel is. Here every frame between two keys is rebuilt from those pictures: each
+pixel is carried to its true place in the new view, hidden surfaces stay hidden, and gaps are
+filled from the other key. Light is never invented and nothing flickers, because all
+frames share the same renders. Runs without Blender. Needs numpy, numba and ffmpeg.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+from numba import njit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from develop import develop, meter
+
+FPS = 24
+FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+
+
+def hermite(times, values, t):
+    """Smooth curve through the keys. Two keys give an even glide."""
+    times, v = np.asarray(times, float), np.asarray(values, float)
+    if len(times) == 1:
+        return v[0]
+    t = float(np.clip(t, times[0], times[-1]))
+    i = min(int(np.searchsorted(times, t, "right")) - 1, len(times) - 2)
+    h = times[i + 1] - times[i]
+    slope = np.diff(v, axis=0) / np.diff(times)[:, None]
+    m = lambda k: slope[0] if k == 0 else slope[-1] if k == len(times) - 1 else (slope[k - 1] + slope[k]) / 2
+    u = (t - times[i]) / h
+    return (2 * u ** 3 - 3 * u ** 2 + 1) * v[i] + (u ** 3 - 2 * u ** 2 + u) * h * m(i) + (-2 * u ** 3 + 3 * u ** 2) * v[i + 1] + (u ** 3 - u ** 2) * h * m(i + 1)
+
+
+def view_at(shot, t):
+    """Camera position, target and lens at a time in seconds, in the shot's own coordinates."""
+    k = shot["keys"]
+    v = hermite([x[0] for x in k], [[*x[1], *x[2], x[3]] for x in k], t)
+    return v[:3], v[3:6], float(v[6])
+
+
+def camera(shot, t):
+    """World matrix as rows (right, up, back), position, lens over sensor width and vertical shift."""
+    at, to, lens = view_at(shot, t)
+    m = np.array(shot["matrix"])
+    a, b = m[:3, :3] @ at + m[:3, 3], m[:3, :3] @ to + m[:3, 3]
+    d, shift = b - a, 0.0
+    if shot["level"]:
+        flat = float(np.hypot(d[0], d[1]))
+        shift = float(np.clip(d[2] / flat * lens / 36, -0.5, 0.5))
+        d = np.array([d[0], d[1], 0.0])
+    back = -d / np.linalg.norm(d)
+    right = np.cross([0, 0, 1.0], back)
+    right /= np.linalg.norm(right)
+    return np.array([*right, *np.cross(back, right), *back, *a, lens / 36, shift])
+
+
+@njit(cache=True, fastmath=True)
+def point(c, w, h, x, y, z):
+    """World position of pixel (x, y) at depth z."""
+    f = c[12] * w
+    u, v = (x + 0.5 - w / 2) / f * z, (h / 2 + c[13] * w - (y + 0.5)) / f * z
+    return (c[9] + c[0] * u + c[3] * v - c[6] * z, c[10] + c[1] * u + c[4] * v - c[7] * z, c[11] + c[2] * u + c[5] * v - c[8] * z)
+
+
+@njit(cache=True, fastmath=True)
+def pixel(c, w, h, px, py, pz):
+    f = c[12] * w
+    a, b, d = px - c[9], py - c[10], pz - c[11]
+    z = -(c[6] * a + c[7] * b + c[8] * d)
+    if z < 1e-3:
+        return -1e6, -1e6, -1.0
+    return f * (c[0] * a + c[1] * b + c[2] * d) / z + w / 2 - 0.5, h / 2 + c[13] * w - f * (c[3] * a + c[4] * b + c[5] * d) / z - 0.5, z
+
+
+@njit(cache=True, fastmath=True)
+def spread(depth, ck, ct, out):
+    """Carry a key's surfaces into the new view as small triangles, keeping the nearest."""
+    h, w = depth.shape
+    H, W = out.shape
+    X, Y, Z = np.empty((2, w)), np.empty((2, w)), np.empty((2, w))
+    for y in range(h):
+        r = y & 1
+        for x in range(w):
+            p = point(ck, w, h, x, y, depth[y, x])
+            X[r, x], Y[r, x], Z[r, x] = pixel(ct, W, H, p[0], p[1], p[2])
+        if y == 0:
+            continue
+        q = 1 - r
+        for x in range(w - 1):
+            for t in range(2):
+                if t == 0:
+                    i0, i1, i2, d0, d1, d2 = (q, x), (q, x + 1), (r, x), depth[y - 1, x], depth[y - 1, x + 1], depth[y, x]
+                else:
+                    i0, i1, i2, d0, d1, d2 = (r, x + 1), (r, x), (q, x + 1), depth[y, x + 1], depth[y, x], depth[y - 1, x + 1]
+                lo, hi = min(d0, d1, d2), max(d0, d1, d2)
+                if hi > lo * 1.035 + 0.015:
+                    continue
+                z0, z1, z2 = Z[i0], Z[i1], Z[i2]
+                if z0 <= 0 or z1 <= 0 or z2 <= 0:
+                    continue
+                x0, x1, x2, y0, y1, y2 = X[i0], X[i1], X[i2], Y[i0], Y[i1], Y[i2]
+                a = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+                if a <= 1e-9:
+                    continue
+                xa, xb = max(0, int(np.ceil(min(x0, x1, x2) - 0.01))), min(W - 1, int(np.floor(max(x0, x1, x2) + 0.01)))
+                ya, yb = max(0, int(np.ceil(min(y0, y1, y2) - 0.01))), min(H - 1, int(np.floor(max(y0, y1, y2) + 0.01)))
+                if xb - xa > 60 or yb - ya > 60:
+                    continue
+                for j in range(ya, yb + 1):
+                    for i in range(xa, xb + 1):
+                        w1 = ((i - x0) * (y2 - y0) - (x2 - x0) * (j - y0)) / a
+                        w2 = ((x1 - x0) * (j - y0) - (i - x0) * (y1 - y0)) / a
+                        w0 = 1 - w1 - w2
+                        if w0 >= -0.02 and w1 >= -0.02 and w2 >= -0.02:
+                            z = 1 / (w0 / z0 + w1 / z1 + w2 / z2)
+                            if z < out[j, i]:
+                                out[j, i] = z
+
+
+@njit(cache=True, fastmath=True)
+def fill(z):
+    """Close gaps with the farther of the surfaces on either side, first along rows and then down columns."""
+    h, w = z.shape
+    for y in range(h):
+        x = 0
+        while x < w:
+            if z[y, x] < 1e29:
+                x += 1
+                continue
+            e = x
+            while e < w and z[y, e] >= 1e29:
+                e += 1
+            a = z[y, x - 1] if x > 0 else 0.0
+            b = z[y, e] if e < w else 0.0
+            v = max(a, b)
+            if v > 0:
+                for i in range(x, e):
+                    z[y, i] = v
+            x = e
+    for x in range(w):
+        last = 0.0
+        for y in range(h):
+            if z[y, x] < 1e29:
+                last = z[y, x]
+            elif last > 0:
+                z[y, x] = last
+
+
+@njit(cache=True, fastmath=True)
+def cubic(t):
+    return -0.5 * t ** 3 + t ** 2 - 0.5 * t, 1.5 * t ** 3 - 2.5 * t ** 2 + 1, -1.5 * t ** 3 + 2 * t ** 2 + 0.5 * t, 0.5 * t ** 3 - 0.5 * t ** 2
+
+
+@njit(cache=True, fastmath=True)
+def unmixed(fine):
+    """Halve the depth and mark pixels well inside one surface. Those on an outline hold a mixture of two surfaces' colours."""
+    h, w = fine.shape[0] // 2, fine.shape[1] // 2
+    out, depth = np.zeros((h, w), np.uint8), np.empty((h, w), np.float32)
+    for y in range(h):
+        for x in range(w):
+            lo, hi = 1e30, 0.0
+            for j in range(max(2 * y - 1, 0), min(2 * y + 3, 2 * h)):
+                for i in range(max(2 * x - 1, 0), min(2 * x + 3, 2 * w)):
+                    lo, hi = min(lo, fine[j, i]), max(hi, fine[j, i])
+            out[y, x] = 1 if hi - lo < 0.02 * lo + 0.02 else 0
+            depth[y, x] = (fine[2 * y, 2 * x] + fine[2 * y + 1, 2 * x] + fine[2 * y, 2 * x + 1] + fine[2 * y + 1, 2 * x + 1]) / 4
+    # A pixel on a steep but smooth slope is not an outline: its depth lies midway between its neighbours.
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            if out[y, x] == 0:
+                d = depth[y, x]
+                if abs(depth[y - 1, x] + depth[y + 1, x] - 2 * d) < 0.004 * d and abs(depth[y, x - 1] + depth[y, x + 1] - 2 * d) < 0.004 * d:
+                    out[y, x] = 1
+    return depth, out
+
+
+@njit(cache=True, fastmath=True)
+def gather(z, ct, rgb, depth, whole, cams, share, step, out):
+    """Colour the new view from the keys that can see each point. step is the oversampling."""
+    H, W = z.shape
+    n, h, w = depth.shape
+    oh, ow = H // step, W // step
+    for oy in range(oh):
+        for ox in range(ow):
+            s0 = s1 = s2 = 0.0
+            for sy in range(step):
+                for sx in range(step):
+                    Y, X = oy * step + sy, ox * step + sx
+                    p = point(ct, W, H, X, Y, z[Y, X])
+                    r = g = b = total = 0.0
+                    for k in range(n):
+                        if share[k] <= 0:
+                            continue
+                        x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
+                        if d <= 0 or x < 0 or y < 0 or x > w - 1 or y > h - 1:
+                            edge = 1e-7
+                            x, y = min(max(x, 0.0), w - 1.001), min(max(y, 0.0), h - 1.001)
+                        else:
+                            edge = min(1.0, 0.02 + min(x, y, w - 1 - x, h - 1 - y) / 24)
+                        i, j = int(x), int(y)
+                        near, clean = 1e9, True
+                        for jj in range(j, min(j + 2, h)):
+                            for ii in range(i, min(i + 2, w)):
+                                near = min(near, abs(depth[k, jj, ii] - d) / max(d, 1e-3))
+                                clean = clean and whole[k, jj, ii] == 1
+                        seen = 1.0 if near < 0.012 else max(1e-5, 1 - (near - 0.012) / 0.02) if near < 0.032 else 1e-5
+                        q = share[k] * edge * seen
+                        if not clean:
+                            # Beside an outline, take the colour from this surface alone, a pixel or two further in.
+                            v0 = v1 = v2 = got = 0.0
+                            for jj in range(max(j - 2, 0), min(j + 4, h)):
+                                for ii in range(max(i - 2, 0), min(i + 4, w)):
+                                    if whole[k, jj, ii] == 1 and abs(depth[k, jj, ii] - d) < 0.025 * d + 0.02:
+                                        f = np.exp(-1.1 * ((ii - x) ** 2 + (jj - y) ** 2))
+                                        v0 += f * rgb[k, jj, ii, 0]
+                                        v1 += f * rgb[k, jj, ii, 1]
+                                        v2 += f * rgb[k, jj, ii, 2]
+                                        got += f
+                            if got > 1e-9:
+                                q *= 0.35
+                                r += q * v0 / got
+                                g += q * v1 / got
+                                b += q * v2 / got
+                                total += q
+                                continue
+                            q *= 0.12
+                        a, c = cubic(x - i), cubic(y - j)
+                        v0 = v1 = v2 = 0.0
+                        for jj in range(4):
+                            yy = min(max(j + jj - 1, 0), h - 1)
+                            for ii in range(4):
+                                xx = min(max(i + ii - 1, 0), w - 1)
+                                f = c[jj] * a[ii]
+                                v0 += f * rgb[k, yy, xx, 0]
+                                v1 += f * rgb[k, yy, xx, 1]
+                                v2 += f * rgb[k, yy, xx, 2]
+                        r += q * v0
+                        g += q * v1
+                        b += q * v2
+                        total += q
+                    s0 += r / total
+                    s1 += g / total
+                    s2 += b / total
+            m = step * step
+            out[oy, ox, 0], out[oy, ox, 1], out[oy, ox, 2] = max(s0 / m, 0), max(s1 / m, 0), max(s2 / m, 0)
+
+
+def ripples(mss, seed=3, n=44):
+    """Waves on a light breeze: direction and wavenumber, steepness and speed of each. mss is the mean square slope of them all."""
+    rnd = np.random.default_rng(seed)
+    long = np.exp(np.linspace(np.log(0.09), np.log(7.0), n)) * rnd.uniform(0.93, 1.07, n)
+    k = 2 * np.pi / long
+    # The breeze comes from the north-west and the waves fan out either side of it.
+    way = np.radians(-45 + 38 * rnd.standard_normal(n).clip(-2, 2))
+    weight = np.where(long > 2.5, (2.5 / long) ** 1.5, 1.0) * np.where(long < 0.2, 0.7, 1.0)
+    steep = np.sqrt(2 * mss * weight / weight.sum())
+    speed = np.sqrt(9.81 * k + 7.3e-5 * k ** 3)
+    return np.stack([k * np.cos(way), k * np.sin(way), steep, speed, rnd.uniform(0, 2 * np.pi, n), np.cos(way), np.sin(way)], 1)
+
+
+@njit(cache=True, fastmath=True)
+def water(z, ct, t, step, waves, sky, sdepth, cs, high, sun, out):
+    """Redraw the sea so that it moves. Each patch of water mirrors what the picture shows in the direction its slope sends the eye.
+
+    Waves too small to see at that distance only blur the mirror. sky is a key picture and high its colour by height, for directions
+    the picture does not hold or that something near is hiding."""
+    H, W = z.shape
+    oh, ow = out.shape[:2]
+    sh, sw = sdepth.shape
+    rows = high.shape[0]
+    f = ct[12] * W
+    node, load = (-2.857, -1.3556, 0.0, 1.3556, 2.857), (0.0113, 0.2221, 0.5333, 0.2221, 0.0113)
+    for oy in range(oh):
+        for ox in range(ow):
+            c0 = c1 = c2 = 0.0
+            wet = 0
+            for sy in range(step):
+                for sx in range(step):
+                    Y, X = oy * step + sy, ox * step + sx
+                    d = z[Y, X]
+                    if d > 25000:
+                        continue
+                    p = point(ct, W, H, X, Y, d)
+                    if abs(p[2]) > 0.05 + 0.0012 * d or p[2] > 0.35:
+                        continue
+                    wet += 1
+                    ex, ey, ez = p[0] - ct[9], p[1] - ct[10], p[2] - ct[11]
+                    far = np.sqrt(ex * ex + ey * ey + ez * ez)
+                    ex, ey, ez = ex / far, ey / far, min(ez / far, -1e-4)
+                    flat = max(np.sqrt(ex * ex + ey * ey), 1e-6)
+                    ax, ay = ex / flat, ey / flat
+                    across = far / f * 0.6
+                    along = across / max(-ez, 0.002)
+                    gx = gy = rough = 0.0
+                    for w in range(waves.shape[0]):
+                        kx, ky, s = waves[w, 0], waves[w, 1], waves[w, 2]
+                        u, v = (kx * ax + ky * ay) * along, (kx * ay - ky * ax) * across
+                        q = 0.5 * (u * u + v * v)
+                        a = np.exp(-q) if q < 12 else 0.0
+                        lie = waves[w, 5] * ax + waves[w, 6] * ay
+                        rough += 0.5 * s * s * (1 - a * a) * (0.25 + 0.75 * lie * lie)
+                        if a > 0.004:
+                            h = a * s * np.cos(kx * p[0] + ky * p[1] - waves[w, 3] * t + waves[w, 4])
+                            gx += h * waves[w, 5]
+                            gy += h * waves[w, 6]
+                    rough = np.sqrt(rough + 2e-6)
+                    r = g = b = total = 0.0
+                    for m in range(5):
+                        nx, ny = -(gx + node[m] * rough * ax), -(gy + node[m] * rough * ay)
+                        size = 1 / np.sqrt(nx * nx + ny * ny + 1)
+                        nx, ny, nz = nx * size, ny * size, size
+                        face = -(ex * nx + ey * ny + ez * nz)
+                        if face <= 0.002:
+                            continue
+                        rx, ry, rz = ex + 2 * face * nx, ey + 2 * face * ny, ez + 2 * face * nz
+                        rz = abs(rz) + 0.0008
+                        mirror = 0.02 + 0.98 * (1 - face) ** 5
+                        x, y, dd = pixel(cs, sw, sh, cs[9] + rx * 1e5, cs[10] + ry * 1e5, cs[11] + rz * 1e5)
+                        up = min(max(rz, 0.0), 0.999) * (rows - 1)
+                        i = int(up)
+                        fr = up - i
+                        s0 = high[i, 0] * (1 - fr) + high[min(i + 1, rows - 1), 0] * fr
+                        s1 = high[i, 1] * (1 - fr) + high[min(i + 1, rows - 1), 1] * fr
+                        s2 = high[i, 2] * (1 - fr) + high[min(i + 1, rows - 1), 2] * fr
+                        if dd > 0 and x > 1 and y > 1 and x < sw - 2 and y < sh - 2:
+                            i, j = int(x), int(y)
+                            if sdepth[j, i] > 90:
+                                fx, fy = x - i, y - j
+                                keep = min(1.0, min(x, sw - 1 - x) / 60, y / 40)
+                                v0 = (sky[j, i, 0] * (1 - fx) + sky[j, i + 1, 0] * fx) * (1 - fy) + (sky[j + 1, i, 0] * (1 - fx) + sky[j + 1, i + 1, 0] * fx) * fy
+                                v1 = (sky[j, i, 1] * (1 - fx) + sky[j, i + 1, 1] * fx) * (1 - fy) + (sky[j + 1, i, 1] * (1 - fx) + sky[j + 1, i + 1, 1] * fx) * fy
+                                v2 = (sky[j, i, 2] * (1 - fx) + sky[j, i + 1, 2] * fx) * (1 - fy) + (sky[j + 1, i, 2] * (1 - fx) + sky[j + 1, i + 1, 2] * fx) * fy
+                                s0 += (v0 * v0 - s0) * keep
+                                s1 += (v1 * v1 - s1) * keep
+                                s2 += (v2 * v2 - s2) * keep
+                        q = load[m] * face
+                        r += q * (s0 * mirror + sun[6] * (1 - mirror))
+                        g += q * (s1 * mirror + sun[7] * (1 - mirror))
+                        b += q * (s2 * mirror + sun[8] * (1 - mirror))
+                        total += q
+                    if total > 0:
+                        c0 += r / total
+                        c1 += g / total
+                        c2 += b / total
+                    # Sunlight glancing off the slopes that happen to face it.
+                    if sun[2] > 0.02:
+                        hx, hy, hz = sun[0] - ex, sun[1] - ey, sun[2] - ez
+                        size = np.sqrt(hx * hx + hy * hy + hz * hz)
+                        hx, hy, hz = hx / size, hy / size, hz / size
+                        qx, qy = -hx / hz - gx, -hy / hz - gy
+                        var = 0.5 * rough * rough + 0.0011
+                        q = (qx * qx + qy * qy) / (2 * var)
+                        if q < 14:
+                            face = max(sun[0] * hx + sun[1] * hy + sun[2] * hz, 0.0)
+                            glow = (0.02 + 0.98 * (1 - face) ** 5) * np.exp(-q) / (2 * np.pi * var) / (4 * max(-ez, 0.03) * hz ** 4)
+                            glow = min(glow, 60.0)
+                            c0 += glow * sun[3]
+                            c1 += glow * sun[4]
+                            c2 += glow * sun[5]
+            if wet:
+                q = wet / (step * step)
+                out[oy, ox, 0] = out[oy, ox, 0] * (1 - q) + c0 / wet * q
+                out[oy, ox, 1] = out[oy, ox, 1] * (1 - q) + c1 / wet * q
+                out[oy, ox, 2] = out[oy, ox, 2] * (1 - q) + c2 / wet * q
+
+
+def heights(rgb, depth, c):
+    """The colour of the far view by height above the horizon, for the water to mirror. rgb holds square roots."""
+    h, w = depth.shape
+    rows = 90
+    y, x = np.mgrid[0:h:3, 0:w:3]
+    f = c[12] * w
+    u, v = (x + 0.5 - w / 2) / f, (h / 2 + c[13] * w - (y + 0.5)) / f
+    dz = c[2] * u + c[5] * v - c[8]
+    up = dz / np.sqrt(u * u + v * v + 1)
+    ok = (depth[::3, ::3] > 20000) & (up > 0)
+    out = np.zeros((rows, 3), np.float32)
+    i = (up * (rows - 1) + 0.5).astype(int).clip(0, rows - 1)
+    n = np.bincount(i[ok], minlength=rows)
+    if not ok.any():
+        return np.full((rows, 3), 0.35, np.float32)
+    for k in range(3):
+        total = np.bincount(i[ok], rgb[::3, ::3, k][ok] ** 2, minlength=rows)
+        have = np.flatnonzero(n > 8) if (n > 8).any() else np.flatnonzero(n)
+        out[:, k] = np.interp(np.arange(rows), have, total[have] / n[have])
+    return out
+
+
+STORE = {}
+
+
+def key(folder, name, i):
+    """Load a key picture. Light is stored as a square root so that resampling does not ring at bright edges."""
+    if (name, i) not in STORE:
+        while len(STORE) > 3:
+            STORE.pop(next(iter(STORE)))
+        a = np.load(Path(folder) / name / f"{i:02d}.npz")
+        fine = np.clip(a["z"].astype(np.float32), 0.02, 30000)
+        STORE[name, i] = np.sqrt(np.maximum(a["rgb"].astype(np.float32), 0)), *unmixed(fine), fine
+    return STORE[name, i]
+
+
+def rebuild(folder, shot, t, width, step=2):
+    """The linear picture at time t."""
+    times, name = shot["times"], shot["name"]
+    i = int(np.clip(np.searchsorted(times, t, "right") - 1, 0, max(0, len(times) - 2)))
+    pair = [i, i + 1] if len(times) > 1 else [0]
+    u = float(np.clip((t - times[i]) / (times[i + 1] - times[i]), 0, 1)) if len(pair) > 1 else 0.0
+    u = u * u * (3 - 2 * u)
+    share = np.array([1 - u, u][:len(pair)]) + 1e-4
+    height = width * shot["size"][1] // shot["size"][0]
+    loaded = [key(folder, name, k) for k in pair]
+    cams = np.array([shot["cams"][k] for k in pair])
+    ct = camera(shot, t)
+    z = np.full((height * step, width * step), 1e30)
+    for k in range(len(pair)):
+        spread(loaded[k][3], cams[k], ct, z)
+    fill(z)
+    out = np.empty((height, width, 3), np.float32)
+    gather(z, ct, np.stack([k[0] for k in loaded]), np.stack([k[1] for k in loaded]), np.stack([k[2] for k in loaded]), cams, share, step, out)
+    out = out * out
+    if shot.get("sea", 0.010) > 0:
+        best = int(np.argmax(share))
+        rgb, far = loaded[best][:2]
+        # The sun's direction and strength, then the light coming up out of the water itself.
+        sun = np.array([*shot.get("sun_way", [0, 0, -1]), *shot.get("sun_light", [0, 0, 0]), *(np.array([0.006, 0.026, 0.034]) * shot.get("daylight", 1.0))], np.float64)
+        water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], heights(rgb, far, cams[best]), sun, out)
+    return out
+
+
+def expose(folder, shot):
+    """One exposure for the whole shot, or a slow change if trim gives two values."""
+    if shot.get("stops") is not None:
+        s = [shot["stops"]] * 2
+    else:
+        n = len(shot["times"])
+        m = [meter(key(folder, shot["name"], k)[0] ** 2) for k in sorted({0, n // 2, n - 1})]
+        s = [float(np.mean(m))] * 2
+    trim = shot.get("trim", 0.0)
+    trim = trim if isinstance(trim, list) else [trim, trim]
+    return s[0] + trim[0], s[1] + trim[1]
+
+
+def load(path, folder, name):
+    shot = json.loads(Path(path).read_text())[name]
+    note = json.loads((Path(folder) / name / "keys.json").read_text())
+    return shot | note
+
+
+def segment(job):
+    """Rebuild, develop and encode one run of frames."""
+    path, folder, name, first, last, width, out = job
+    shot = load(path, folder, name)
+    a, b = expose(folder, shot)
+    total = max(1, round(shot["seconds"] * FPS) - 1)
+    height = width * shot["size"][1] // shot["size"][0]
+    pipe = subprocess.Popen([FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-threads", "2",
+                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)], stdin=subprocess.PIPE)
+    still = None
+    for f in range(first, last):
+        t = shot["seconds"] * f / total
+        lin = still if still is not None else rebuild(folder, shot, t, width)
+        if len(shot["times"]) == 1 and len(shot["keys"]) == 1 and shot.get("sea", 0.010) <= 0:
+            still = lin
+        pipe.stdin.write(develop(lin, a + (b - a) * f / total, shot.get("warmth", 0.0), seed=f, colour=shot.get("colour", 0.95)).tobytes())
+    pipe.stdin.close()
+    if pipe.wait():
+        raise RuntimeError(f"encoding failed for {out}")
+    return str(out)
+
+
+def main():
+    words = [a for a in sys.argv[1:] if "=" not in a]
+    opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+    path, folder, names = words[0], Path(words[1]), words[2:]
+    width, jobs = int(opts.get("size", 1920)), int(opts.get("jobs", 6))
+    shots = json.loads(Path(path).read_text())
+    done = folder / "clips"
+    done.mkdir(parents=True, exist_ok=True)
+    for name in names or list(shots):
+        if (done / f"{name}.mp4").exists() or not (folder / name / "keys.json").exists():
+            continue
+        n = round(shots[name]["seconds"] * FPS)
+        cuts = np.linspace(0, n, min(jobs, max(1, n // 24)) + 1).astype(int)
+        parts = [done / f"{name}.{i:02d}.part.mp4" for i in range(len(cuts) - 1)]
+        with Pool(len(parts)) as pool:
+            pool.map(segment, [(path, folder, name, int(a), int(b), width, p) for a, b, p in zip(cuts, cuts[1:], parts)], chunksize=1)
+        listing = done / f"{name}.txt"
+        listing.write_text("".join(f"file '{p.name}'\n" for p in parts))
+        temp = done / f"{name}.whole.mp4"
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(temp)], check=True)
+        os.replace(temp, done / f"{name}.mp4")
+        for p in parts + [listing]:
+            p.unlink()
+        print("CLIP", name, n, "frames", flush=True)
+
+
+if __name__ == "__main__":
+    main()

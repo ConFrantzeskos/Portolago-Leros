@@ -1,0 +1,46 @@
+# The Portolago page
+
+Double-click `index.html` to see it. It needs no build step and loads nothing from other sites.
+
+## Put it on WordPress
+
+1. Add the pictures and films to `media/` (names below).
+2. Copy this whole folder to `wp-content/uploads/portolago/` with SFTP or the host's file manager. The Media Library does not accept HTML or JavaScript.
+3. Open `https://thefrant.com/wp-content/uploads/portolago/index.html` and look through it. Add `?check` to the address for a list of missing files.
+4. Edit the page `thefrant.com/ai-lab/portolago/`. In its HTML block, find the iframe with the id `portolago-collection` and change `src` to `https://thefrant.com/wp-content/uploads/portolago/index.html?v=1`. Leave everything else in that block as it is. To go back, restore the old address.
+5. Clear the site's cache.
+
+After any later change, raise the `v` number in the iframe, and in the `style.css` and `site.js` links near the top of `index.html` if those files changed.
+
+## Media files
+
+A film or picture appears when its file exists. Until then the page shows a map or "coming soon". All names are lower case.
+
+| File | Size |
+| --- | --- |
+| `media/film/portolago-film.mp4` | 1920 × 1080, 5:54, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
+| `media/film/portolago-film.jpg` | 1920 × 1080. Also fills the opening screen, with the title at lower left |
+| `media/walks/<key>.mp4` | 1920 × 1080, as above |
+| `media/walks/<key>.jpg` | 1920 × 1080 |
+| `media/stills/<key>-<view>.jpg` | 2560 × 1440 |
+| `media/stills/<key>-<view>-800.jpg` | 800 × 450 |
+| `media/compare/<key>-drawing.jpg` | Any shape, about 2400 wide |
+| `media/compare/<key>-model.jpg` | Same size and framing as the drawing |
+
+Keys: `market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers balilla club ginnasio airmen`
+
+The views of each building are listed under `stills` in `places.json`, best first. The first one found is used on the building's card. They follow the view names in `pipeline/vision`. For groups the page uses the group key and not the site number, so `villa-03-a-corner` becomes `villas-a-corner`, and `warehouse-25-store` becomes `gonia-store`. The views of `market`, `ginnasio`, `balilla` and `airmen` are proposals, because no cameras had been set when this was written. Change them freely, and rewrite the picture's `alt` text to match.
+
+The drawing and reconstruction slider stays hidden until both of its files exist. Most of the original drawings belong to archives or come from printed books. Get permission before you add one.
+
+## Change the words
+
+Building texts are in `places.json`. After editing it, copy the whole file into `index.html`, between the lines `BEGIN places.json` and `END places.json`. The page reads that copy, which is what lets it open from a folder. The introduction, history and credits are written directly in `index.html`.
+
+## Captions
+
+`captions/portolago-film.en.vtt` holds the English titles of the film, from `film/short/titles.json`. They are off until the viewer turns them on, because the same words are already in the picture. If the published version has a spoken voice, add its lines from `film/short/script.md`, and make the same change in the copy near the end of `index.html`.
+
+## Licences
+
+The typeface in `fonts/` is Baskervville, under the SIL Open Font License (`fonts/OFL.txt`). Map data is from OpenStreetMap contributors (ODbL) and Microsoft building footprints (CDLA Permissive 2.0). Both are credited on the page and need to stay there.

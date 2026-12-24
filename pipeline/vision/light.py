@@ -131,7 +131,7 @@ def setup(scene, folder=None):
     l.new(plain.outputs[0], see.inputs[6])
     # A photographed blue sky is paler than it measures, because the lens and the air between add light.
     pale = n.new("ShaderNodeHueSaturation")
-    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", 0.80, 1.12
+    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", 0.72, 1.70
     l.new(tint.outputs[2], pale.inputs["Color"])
     l.new(pale.outputs[0], see.inputs[7])
     l.new(see.outputs[2], n["Background"].inputs[0])

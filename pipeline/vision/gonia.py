@@ -1,0 +1,892 @@
+"""The naval base at Gonià: store, customs office, Casa Rossa, ice works and the Mattantou house (register 25 to 29).
+
+Sheet axes: x runs along the main front from its middle, y runs away from it into the building. z = 0 is the ground at the front.
+
+warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
+  the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
+  windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
+  (inferred) All heights. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
+gonia-26, western customs office. Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
+  shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
+  The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
+  shutters follow the house as it stands. (inferred) Heights, colours, sides and back.
+casarossa-27, officers' guest house, an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
+  a paired arch on to the terrace, a dark base, corner strips, a low hipped roof and a square roof lantern with arches. Four porch arches
+  and the plan come from later photographs and the mapped roof. (inferred) Red walls, from the name alone. Heights, roof tiles and back.
+iceworks-28, the ice works. A single storey when built: two floors were added in 1978 (atheatileros.com). Plan size and the 3.56 m bay come from
+  the present building. (inferred) Everything else: a plain rendered plant with steel windows, a loading platform and a flat canopy.
+mattantou-29. Plan size from the mapped roof. Front, many-sided stair tower with three doorways, shuttered windows, ribbed corner strips and
+  blue bands from the later photographs and study by G. Dellas (fig. 10). (inferred) Heights, sides, back wing and colours.
+No source shows any interior here, so each window has a plain room behind it.
+"""
+
+import random
+from math import atan2, cos, degrees, hypot, pi, radians, sin
+
+import bpy
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import unary_union
+
+from hospital import Works, common
+from kit import Body, Path, arch, casement, disc, ledge, rect, steps
+import materials as M
+
+SITES = {
+    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=3.61,
+                         plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
+    "gonia-26": dict(site="26", sheet=(0, 0), grid=(2272.659, -4068.959), turn=23.73, level=1.592,
+                     plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
+    "casarossa-27": dict(site="27", sheet=(0, 0), grid=(2218.985, -4105.149), turn=39.45, level=4.172,
+                         plot=[(-16, -19), (18, -19), (18, 15), (-16, 15)]),
+    "iceworks-28": dict(site="28", sheet=(0, 0), grid=(2408.932, -3959.155), turn=8.11, level=2.812,
+                        plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
+    "mattantou-29": dict(site="29", sheet=(0, 0), grid=(2410.583, -3928.769), turn=156.813, level=4.442,
+                         plot=[(-10, -12), (10, -12), (10, 12), (-10, 12)])}
+AM = dict(day="1939-03-21", hour=8.5, sky="blue")
+MID = dict(day="1939-03-21", hour=9.5, sky="high")
+VIEWS = {
+    "store": dict(site="warehouse-25", at=(13.5, -17.0, 1.65), to=(0.5, 2, 3.9), lens=28, **AM),
+    "gate": dict(site="warehouse-25", at=(-1.0, -21.0, 1.65), to=(0, 0, 4.2), lens=33, **AM),
+    "corbel": dict(site="warehouse-25", at=(-0.6, -7.0, 1.65), to=(3.6, 0, 5.4), lens=50, **AM),
+    "flank": dict(site="warehouse-25", at=(14.6, -3.0, 1.65), to=(8.4, 16, 3.6), lens=32, **AM),
+    "nave": dict(site="warehouse-25", at=(1.4, 3.2, 1.65), to=(-0.3, 40, 3.6), lens=24, stops=2.2, **AM),
+    "customs": dict(site="gonia-26", at=(9.5, -18.0, 1.65), to=(0.2, -5, 3.5), lens=33, **AM),
+    "balcony": dict(site="gonia-26", at=(4.4, -12.6, 1.65), to=(-0.2, -6.4, 4.1), lens=42, **AM),
+    "shutter": dict(site="gonia-26", at=(5.4, -10.8, 1.65), to=(3.6, -6.4, 2.0), lens=55, **AM),
+    "mansion": dict(site="casarossa-27", at=(17.0, -29.0, 1.65), to=(0.6, -8, 4.3), lens=30, **AM),
+    "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -9, 4.8), lens=32, **AM),
+    "porch": dict(site="casarossa-27", at=(12.6, -17.6, 1.65), to=(4.0, -10.5, 2.6), lens=36, **AM),
+    "arcade": dict(site="casarossa-27", at=(7.6, -10.6, 1.95), to=(-6.0, -11.0, 2.0), lens=26, stops=0.2, **AM),
+    "ice": dict(site="iceworks-28", at=(20.0, -27.0, 1.65), to=(1.0, -9, 2.0), lens=30, **MID),
+    "ice-dock": dict(site="iceworks-28", at=(9.4, -21.6, 1.65), to=(1.6, -14.2, 1.9), lens=36, **MID),
+    "house": dict(site="mattantou-29", at=(11.5, -21.0, 1.65), to=(0, -6, 4.1), lens=32, day="1939-05-21", hour=6.75, sky="clear"),
+    "tower": dict(site="mattantou-29", at=(-4.8, -16.0, 1.65), to=(0, -7.6, 3.6), lens=36, day="1939-05-21", hour=6.75, sky="clear"),
+}
+SHOTS = [
+    dict(shot="store-1-gate", site="warehouse-25", light=dict(AM), keys=[
+        (0, (7.5, -19.0, 1.7), (0.6, 0, 4.2), 28), (4, (5.0, -16.2, 1.7), (0.3, 0, 4.3), 29), (8, (2.8, -13.6, 1.7), (0.0, 0, 4.3), 30)]),
+    dict(shot="store-2-inside", site="warehouse-25", light=dict(AM, exposure=2.0), keys=[
+        (0, (1.0, 3.0, 1.7), (0, 40, 3.4), 24), (8, (0.6, 9.0, 1.7), (0, 46, 3.9), 24)]),
+    dict(shot="casarossa-1-front", site="casarossa-27", light=dict(AM), keys=[
+        (0, (14.0, -29.0, 1.7), (1.0, -9, 4.5), 30), (4.5, (9.6, -26.6, 1.7), (1.0, -9, 4.5), 30), (9, (5.0, -24.6, 1.7), (1.0, -9, 4.4), 31)]),
+    dict(shot="casarossa-2-porch", site="casarossa-27", light=dict(AM), keys=[
+        (0, (7.4, -10.7, 1.95), (-6, -11.0, 2.1), 26), (7, (3.4, -10.75, 1.95), (-6, -11.0, 2.0), 26)]),
+    dict(shot="gonia-1-customs", site="gonia-26", light=dict(AM), keys=[
+        (0, (8.5, -17.0, 1.7), (0.4, -6, 3.5), 32), (7, (5.2, -14.0, 1.7), (0, -6, 3.7), 32)]),
+    dict(shot="iceworks-1", site="iceworks-28", light=dict(MID), keys=[
+        (0, (15.0, -24.5, 1.7), (1.0, -12, 2.0), 32), (7, (10.8, -20.8, 1.7), (1.4, -14, 1.9), 33)]),
+    dict(shot="mattantou-1", site="mattantou-29", light=dict(day="1939-05-21", hour=6.75, sky="clear"), keys=[
+        (0, (9.8, -19.0, 1.7), (0, -7, 4.0), 32), (7, (5.8, -17.2, 1.7), (0, -7, 4.0), 32)]),
+]
+
+
+# Shared parts ----------------------------------------------------------------
+
+def shutters(o, path, s, z, w, h, opened=(165, 165), mat="blue", d=0.03, gap=0.045):
+    """A pair of louvred leaves on their hinges. opened gives each leaf's angle from closed."""
+    each = w / 2 - 0.004
+    for k, turn in zip((-1, 1), opened):
+        a = path.map(s + k * w / 2, 0, d)
+        along = path.map(s, 0, d) - a
+        along.normalize()
+        out = path.map(s + k * w / 2, 0, d + 1) - a
+        t = radians(turn)
+        u = along * cos(t) + out * sin(t)
+        leaf = Path.poly([tuple(a)[:2], tuple(a + u * each)[:2]] if k < 0 else [tuple(a + u * each)[:2], tuple(a)[:2]])
+        L, y0, y1 = leaf.length, z + 0.012, z + h - 0.012
+        mid = y0 + (y1 - y0) * 0.46
+        whole = box(0, y0, L, y1)
+        holes = [box(0.07, y0 + 0.10, L - 0.07, mid - 0.035), box(0.07, mid + 0.035, L - 0.07, y1 - 0.075)]
+        o.shut.panel(leaf, whole.difference(unary_union(holes)), 0.019, -0.019, mat, mat, mat, mat)
+        for q in holes:
+            x0, v0, x1, v1 = q.bounds
+            n = int((v1 - v0) / gap)
+            for i in range(n):
+                v = v0 + (v1 - v0) * (i + 0.5) / n
+                o.shut.profile(leaf, [(-0.017, v + 0.022), (-0.013, v + 0.026), (0.017, v - 0.018), (0.013, v - 0.022)][::-1], mat, x0 - 0.002, x1 + 0.002)
+        for v in (y0 + 0.22, y1 - 0.2):
+            c = leaf.map(0 if k < 0 else L, v, 0)
+            o.iron.tube([(c.x, c.y, v - 0.05), (c.x, c.y, v + 0.05)], 0.012, "iron", 8)
+
+
+def architrave(o, path, s, z, w, h, wide=0.17, out=0.06, mat="trim", hood=None, sill=True, head=None):
+    """A raised frame with an outer fillet, a sill and a hood on a small frieze."""
+    hole = arch(s, z, w, h) if head else rect(s, z, w, h)
+    if head:
+        ring = arch(s, z, w + 2 * wide, h, 28).difference(arch(s, z - 1, w - 0.008, h + 1, 28))
+        lip = arch(s, z, w + 2 * wide + 0.05, h, 28).difference(arch(s, z - 1, w + 2 * wide - 0.06, h + 1, 28))
+    else:
+        ring = box(s - w / 2 - wide, z, s + w / 2 + wide, z + h + wide).difference(rect(s, z - 1, w - 0.008, h + 0.996))
+        lip = box(s - w / 2 - wide - 0.025, z, s + w / 2 + wide + 0.025, z + h + wide + 0.025).difference(box(s - w / 2 - wide + 0.03, z - 1, s + w / 2 + wide - 0.03, z + h + wide - 0.03))
+    o.trims.panel(path, ring, out, -0.01, mat, mat, mat, mat)
+    o.trims.panel(path, lip, out + 0.022, 0.0, mat, mat, mat, mat)
+    if sill:
+        ledge(o.trims, path, s - w / 2 - wide - 0.07, s + w / 2 + wide + 0.07, z - 0.10, 0.17, 0.10, "stone", into=0.16)
+    if hood:
+        top = z + h + wide + 0.025
+        o.trims.block(path, s - w / 2 - wide, s + w / 2 + wide, top, top + 0.08, out - 0.01, -0.01, mat)
+        o.trims.profile(path, [(-0.01, top + 0.08), (0.09, top + 0.08), (0.12, top + 0.11), (0.19, top + 0.12), (0.20, top + 0.17), (-0.01, top + 0.20)], hood, s - w / 2 - wide - 0.10, s + w / 2 + wide + 0.10)
+    return hole
+
+
+def course(o, path, z, out, high, mat, s0=0.0, s1=None):
+    """A moulded string course with a hollow under its lip."""
+    o.trims.profile(path, [(-0.02, z), (out * 0.35, z), (out * 0.45, z + high * 0.3), (out * 0.8, z + high * 0.55), (out, z + high * 0.6), (out, z + high * 0.92), (-0.02, z + high)], mat, s0, s1)
+
+
+def hip(o, x0, y0, x1, y1, z, rise=0.36, over=0.45, seed=1, boards=True):
+    """A hipped roof of round tiles laid over boards, with ridge and hip tiles."""
+    rnd = random.Random(seed)
+    x0, y0, x1, y1 = x0 - over, y0 - over, x1 + over, y1 + over
+    a, b = x1 - x0, y1 - y0
+    half = min(a, b) / 2
+    top = z + half * rise
+    if a >= b:
+        r0, r1 = (x0 + half, y0 + half, top), (x1 - half, y0 + half, top)
+    else:
+        r0, r1 = (x0 + half, y0 + half, top), (x0 + half, y1 - half, top)
+    c = [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]
+    faces = [[c[0], c[1], r1, r0], [c[1], c[2], r1], [c[2], c[3], r0, r1], [c[3], c[0], r0]] if a >= b else \
+            [[c[0], c[1], r0], [c[1], c[2], r1, r0], [c[2], c[3], r1], [c[3], c[0], r0, r1]]
+    t = o.tiles
+    for f in faces:
+        t.face(f, "clay1")
+        t.face([(p[0], p[1], p[2] - 0.05) for p in reversed(f)], "eaves")
+    rim = Path.poly([p[:2] for p in c], closed=True)
+    t.block(rim, 0, rim.length, z - 0.05, z + 0.0, 0.0, -0.05, "eaves")
+    k = (1 + rise ** 2) ** 0.5
+    pitch, long = 0.215, 0.40
+    for i in range(4):
+        p, q = c[i], c[(i + 1) % 4]
+        L = hypot(q[0] - p[0], q[1] - p[1])
+        ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+        nx, ny = -uy, ux
+        n = int(L / pitch)
+        for j in range(n):
+            u = L * (j + 0.5) / n
+            run = min(u, L - u, half)
+            m = max(1, int(run * k / (long * 0.88)))
+            for e in range(m):
+                v0, v1 = run * e / m, run * min(e + 1.12, m) / m
+                if e == 0:
+                    v0 = -0.06
+                w0, w1, up = 0.088, 0.070, 0.022
+                sec = []
+                for v, w, h in ((v0, w0, up), (v1, w1, 0.0)):
+                    x, y, zz = p[0] + ux * u + nx * v, p[1] + uy * u + ny * v, z + rise * v + h
+                    sec.append([(x + ux * w * cos(g), y + uy * w * cos(g), zz + w * 0.85 * sin(g)) for g in (0, 0.27 * pi, 0.5 * pi, 0.73 * pi, pi)])
+                mat = ("clay1", "clay2", "clay3")[rnd.choice((0, 0, 1, 1, 2))]
+                for g in range(4):
+                    t.face([sec[0][g], sec[1][g], sec[1][g + 1], sec[0][g + 1]], mat)
+                t.face([sec[0][0], sec[0][1], sec[0][2], sec[0][3], sec[0][4]], mat)
+    lines = [(r0, r1)] + ([(c[0], r0), (c[3], r0), (c[1], r1), (c[2], r1)] if a >= b else [(c[0], r0), (c[1], r0), (c[2], r1), (c[3], r1)])
+    for p, q in lines:
+        L = hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])
+        if L < 0.1:
+            continue
+        m = max(1, int(L / 0.38))
+        for e in range(m):
+            f0, f1 = e / m, min(1, (e + 1.1) / m)
+            at = lambda f, h: tuple(p[i] + (q[i] - p[i]) * f for i in range(2)) + (p[2] + (q[2] - p[2]) * f + h,)
+            t.tube([at(f0, 0.075), at(f1, 0.055)], 0.105, rnd.choice(("clay1", "clay2")), 10)
+    if boards:
+        for i in range(4):
+            p, q = c[i], c[(i + 1) % 4]
+            L = hypot(q[0] - p[0], q[1] - p[1])
+            ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+            for j in range(int(L / 0.62)):
+                u = 0.35 + (L - 0.7) * j / max(1, int(L / 0.62) - 1)
+                x, y = p[0] + ux * u, p[1] + uy * u
+                a0, a1 = (x - uy * 0.05, y + ux * 0.05), (x - uy * (over + 0.05), y + ux * (over + 0.05))
+                g = Path.poly([a0, a1])
+                t.block(g, 0, g.length, z - 0.15, z - 0.052, 0.035, -0.035, "eaves")
+    return top
+
+
+def gutter(o, path, z, d=0.52, s0=0.0, s1=None):
+    pts = [(d + 0.062 * cos(radians(w)), z + 0.062 * sin(radians(w))) for w in range(180, 361, 20)]
+    inner = [(d + 0.054 * cos(radians(w)), z + 0.054 * sin(radians(w))) for w in range(360, 179, -20)]
+    o.iron.profile(path, pts + inner, "zinc", s0, s1)
+
+
+def begin(title, **more):
+    mats = common()
+    mats.update(clay1=M.plaster("Roof tile", "b9694a", 0.85, 0.8, 0.25), clay2=M.plaster("Pale roof tile", "c98663", 0.85, 0.8, 0.25), clay3=M.plaster("Dark roof tile", "9b5139", 0.85, 0.8, 0.2),
+                eaves=M.paint("Eaves boards", "8a7a62", 0.6), blue=M.paint("Blue-green shutters", "5d7f86", 0.48), planks=M.boards("Floor boards", "wood_table_001", "8a6642", 0.45), **more)
+    o = Works(title, mats)
+    o.shut = Body("Shutters", o.group, 0.0015)
+    o.tiles = Body("Tiled roof", o.group)
+    return o
+
+
+def end(o):
+    return o.group, o.mats, o.make() + [b.make(o.mats) for b in (o.shut, o.tiles) if b.f]
+
+
+def rooms(o, plan, levels, cross=(), ceiling="inside"):
+    """Floors, ceilings and cross walls. levels lists (floor, ceiling) heights."""
+    clear = plan.buffer(-0.05, join_style=2)
+    for k, (a, b) in enumerate(levels):
+        o.floors.slab(clear, a - 0.2, a + 0.003, "planks" if k else "hall", under=ceiling)
+        o.floors.slab(clear, b, b + 0.07, ceiling)
+        for p, q in cross:
+            o.inner.wall(Path.poly([p, q]), 0.12, a, b, face="inside", back="inside")
+
+
+# Western customs office ------------------------------------------------------
+
+def customs():
+    o = begin("Western customs office", )
+    o.mats.update(wall=M.plaster("Pale cream render", "ead9b4"), trim=M.plaster("White dressings", "efe6d3", grain=0.6, dust=0.25), ochre=M.plaster("Ochre dressings", "cf9f5a", grain=0.7, dust=0.25))
+    a, b = 6.147, 6.402
+    path = Path.poly([(-a, -b), (a, -b), (a, b), (-a, b)], closed=True)
+    F, G, T = 0.38, 3.86, 7.10
+    fr = path.at[0] + a
+    holes = []
+    rnd = random.Random(26)
+    windows = [(fr - 3.78, 0), (fr + 3.78, 0)] + [(path.at[1] + u, 1) for u in (2.35, 6.40, 10.45)] + [(path.at[2] + u, 2) for u in (2.35, 6.15, 9.95)] + [(path.at[3] + u, 3) for u in (2.35, 6.40, 10.45)]
+    for n, (s, side) in enumerate(windows):
+        for z, h in ((1.18, 1.82), (4.62, 1.72)):
+            holes.append(rect(s, z, 1.18, h))
+            o.window(path, s, z, 1.18, h, 2, 3, d=-0.20, sill=None, curtain=0.45 if rnd.random() < 0.6 else None)
+            architrave(o, path, s, z, 1.18, h, 0.15, 0.05, "ochre", hood="trim")
+            pair = rnd.choice(((172, 172), (172, 172), (150, 172), (0, 0), (172, 28)))
+            shutters(o, path, s, z, 1.18, h, pair, "blue", 0.085)
+    holes += [rect(fr, F, 1.46, 2.72), rect(fr, G, 1.36, 2.56)]
+    o.door(path, fr, F, 1.46, 2.72, 2.12, d=-0.22, mat="blue", glazed=False, rows=2)
+    architrave(o, path, fr, F, 1.46, 2.72, 0.17, 0.06, "ochre", sill=False)
+    o.door(path, fr, G, 1.36, 2.56, 2.10, d=-0.20, mat="blue")
+    architrave(o, path, fr, G, 1.36, 2.56, 0.15, 0.05, "ochre", hood="trim", sill=False)
+    shutters(o, path, fr, G + 0.02, 1.36, 2.5, (172, 172), "blue", 0.085)
+    o.walls.wall(path, 0.45, -0.2, T, holes, back="inside")
+    o.foot(path, 0.55, "stone", 0.05, gaps=[(fr - 0.92, fr + 0.92)])
+    course(o, path, 0.55, 0.07, 0.07, "trim", fr + 0.92, path.length)
+    course(o, path, 0.55, 0.07, 0.07, "trim", 0, fr - 0.92)
+    course(o, path, 3.52, 0.10, 0.12, "ochre")
+    course(o, path, 3.64, 0.15, 0.09, "trim")
+    course(o, path, 6.70, 0.10, 0.16, "ochre")
+    course(o, path, 6.86, 0.22, 0.20, "trim")
+    for c in range(4):
+        for k in (-1, 1):
+            s = path.at[c] + (0.21 if k > 0 else 0) if k > 0 else (path.at[c] if c else path.length) - 0.21
+            o.trims.block(path, s - 0.21, s + 0.21, 0.63, 6.70, 0.035, -0.01, "trim")
+    steps(o.plinth, -1.25, -b, 1.25, -b, "y0", F / 2, 0.34, 2, "stone")
+    # Balcony on two pairs of scrolled brackets.
+    out = 1.16
+    o.trims.slab(box(-1.72, -b - out, 1.72, -b + 0.02), G - 0.15, G - 0.03, "stone")
+    o.trims.slab(box(-1.66, -b - out + 0.06, 1.66, -b + 0.02), G - 0.21, G - 0.15, "trim")
+    for x in (-1.22, 1.22):
+        side = Path.poly([(x, -b + 0.02), (x, -b - 1.05)])
+        curve = [(0, G - 0.21), (1.00, G - 0.21), (1.00, G - 0.33)] + [(0.10 + 0.90 * cos(radians(w)) ** 1.5, G - 0.33 - 0.62 * sin(radians(w))) for w in range(15, 90, 15)] + [(0.10, G - 0.97), (0.0, G - 1.05)]
+        o.trims.panel(side, Polygon(curve).buffer(0), 0.10, -0.10, "ochre", "ochre", "ochre", "ochre")
+    rail = [(-1.64, -b - 0.01), (-1.64, -b - 1.08), (1.64, -b - 1.08), (1.64, -b - 0.01)]
+    for z, r in ((G + 0.06, 0.012), (G + 0.80, 0.010), (G + 0.93, 0.018)):
+        o.iron.tube([(x, y, z) for x, y in rail], r, "blue", 8)
+    q = Path.poly(rail)
+    for i in range(int(q.length / 0.115) + 1):
+        c = q.map(min(q.length, i * 0.115), 0, 0)
+        if abs(c.x) < 1.17 and c.y < -b - 1.0:
+            continue
+        o.iron.tube([(c.x, c.y, G + 0.06), (c.x, c.y, G + 0.93)], 0.007, "blue", 6)
+    for h in (0, 0.10):
+        o.iron.tube([((1.16 - h) * cos(radians(w)), -b - 1.08, G + 0.07 + (0.70 - h * 0.7) * sin(radians(w))) for w in range(0, 181, 9)], 0.009, "blue", 6)
+    for x in (-0.58, 0, 0.58):
+        o.iron.tube([(x, -b - 1.08, G + 0.06), (x, -b - 1.08, G + 0.07 + 0.70 * (1 - (x / 1.16) ** 2) ** 0.5)], 0.007, "blue", 6)
+    lamp(o, 0.0, -b - 0.42, G - 0.22)
+    plan = box(-a, -b, a, b)
+    rooms(o, plan.buffer(-0.02), [(F, 3.45), (G, 6.75)], [((-1.6, -b + 0.46), (-1.6, b - 0.46)), ((1.6, b - 0.46), (1.6, -b + 0.46)), ((-a + 0.46, 0.3), (-1.62, 0.3)), ((1.72, 0.3), (a - 0.46, 0.3))])
+    top = hip(o, -a, -b, a, b, T - 0.03, 0.34, 0.55, 26)
+    ring = Path.poly([(-a, -b), (a, -b), (a, b), (-a, b)], closed=True)
+    gutter(o, ring, T - 0.02, 0.62)
+    for s in (path.at[1] + 0.35, path.at[3] - 0.35):
+        o.pipe(path, s, 0, T + 0.05)
+    chimney(o, 2.4, 1.6, T + 0.6, top + 0.75)
+    return end(o)
+
+
+def lamp(o, x, y, z):
+    """A small enamelled lamp under a slab."""
+    o.iron.tube([(x, y, z), (x, y, z - 0.22)], 0.009, "iron", 8)
+    o.iron.turned(x, y, [(0, z - 0.20), (0.035, z - 0.20), (0.05, z - 0.26), (0.15, z - 0.31), (0.152, z - 0.318), (0, z - 0.29)], "iron", 24)
+    o.soft.turned(x, y, [(0, z - 0.42)] + [(0.055 * sin(pi * k / 8), z - 0.355 - 0.062 * cos(pi * k / 8)) for k in range(1, 8)] + [(0, z - 0.29)], "milk", 16)
+
+
+def chimney(o, x, y, z0, z1):
+    o.trims.slab(box(x - 0.30, y - 0.24, x + 0.30, y + 0.24), z0, z1, "wall")
+    o.trims.slab(box(x - 0.37, y - 0.31, x + 0.37, y + 0.31), z1, z1 + 0.07, "trim")
+    for k in (-1, 1):
+        o.trims.slab(box(x + k * 0.25 - 0.05, y - 0.22, x + k * 0.25 + 0.05, y + 0.22), z1 + 0.07, z1 + 0.29, "wall")
+    o.trims.slab(box(x - 0.36, y - 0.30, x + 0.36, y + 0.30), z1 + 0.29, z1 + 0.36, "clay2")
+
+
+# Casa Rossa ------------------------------------------------------------------
+
+def casa_rossa():
+    o = begin("Casa Rossa")
+    o.mats.update(wall=M.plaster("Red limewash", "b4614c", dust=0.35), trim=M.plaster("White dressings", "efe6d6", grain=0.6, dust=0.25), dark=M.plaster("Dark base render", "7d4438", dust=0.7))
+    pts = [(-9.83, 12.54), (-9.83, 4.68), (-12.57, 4.68), (-12.57, -5.05), (-6.315, -5.05), (-6.315, -9.365), (8.365, -9.365), (8.365, -4.92), (14.405, -4.92), (14.405, 4.98), (5.95, 4.98), (5.95, 12.54)]
+    path = Path.poly(pts, closed=True)
+    F, G, T, mid = 0.42, 3.98, 7.25, 1.025
+    rnd, holes = random.Random(27), []
+
+    def light(e, u, pair=None):
+        s = path.at[e] + u
+        for z, h in ((1.22, 1.28), (4.72, 1.22)):
+            holes.append(arch(s, z, 1.06, h, 24))
+            o.window(path, s, z, 1.06, h, 2, 4, d=-0.20, sill=None, head="arch", curtain=0.5 if rnd.random() < 0.6 else None)
+            architrave(o, path, s, z, 1.06, h, 0.15, 0.05, "trim", head=True)
+            if z > 3 or e != 5:
+                blind = rnd.choice(((172, 172), (172, 172), (165, 172), (172, 60)))
+                shutters(o, path, s, z, 1.06, h, blind, "blue", 0.085)
+    for e, spots in ((3, (1.75, 4.45)), (7, (1.60, 4.35)), (2, (2.2, 5.0, 7.7)), (8, (2.2, 5.0, 7.7)), (0, (2.2, 5.6)), (10, (2.0, 5.4)), (11, (2.4, 6.4, 10.6, 13.6))):
+        for u in spots:
+            light(e, u)
+    # Centre: three tall arched doors under the porch, and windows either side of a paired arch on the terrace.
+    c = path.at[5] + mid + 6.315
+    for x in (-4.70, -1.57, 1.57, 4.70):
+        holes.append(arch(c + x, F, 1.30, 2.02, 24))
+        door_arch(o, path, c + x, F, 1.30, 2.02)
+        architrave(o, path, c + x, F, 1.30, 2.02, 0.15, 0.05, "trim", head=True, sill=False)
+    for x in (-4.70, 4.70):
+        holes.append(arch(c + x, 4.72, 1.06, 1.22, 24))
+        o.window(path, c + x, 4.72, 1.06, 1.22, 2, 4, d=-0.20, sill=None, head="arch", curtain=0.5)
+        architrave(o, path, c + x, 4.72, 1.06, 1.22, 0.15, 0.05, "trim", head=True)
+        shutters(o, path, c + x, 4.72, 1.06, 1.22, (172, 172), "blue", 0.085)
+    for x in (-0.68, 0.68):
+        holes.append(arch(c + x, G, 1.08, 2.04, 24))
+        door_arch(o, path, c + x, G, 1.08, 2.04)
+    frame = unary_union([arch(c + x, G, 1.08 + 0.28, 2.04, 28) for x in (-0.68, 0.68)] + [box(c - 0.3, G, c + 0.3, G + 2.04)]).difference(unary_union([arch(c + x, G - 1, 1.072, 3.04, 28) for x in (-0.68, 0.68)]))
+    o.trims.panel(path, frame, 0.06, -0.01, "trim", "trim", "trim", "trim")
+    o.walls.wall(path, 0.45, -0.2, T, holes, back="inside")
+    o.foot(path, 0.72, "dark", 0.055, gaps=[(path.at[5] + 0.3, path.at[6] - 0.3)])
+    course(o, path, 3.72, 0.10, 0.16, "trim")
+    course(o, path, 6.78, 0.08, 0.14, "trim")
+    course(o, path, 6.98, 0.26, 0.24, "trim")
+    for i in range(12):
+        a, b = path.at[i], path.at[i + 1]
+        for s in (a + 0.24, b - 0.24):
+            if i == 5 or b - a < 3:
+                continue
+            for z0, z1 in ((0.72, 3.72), (3.88, 6.78)):
+                o.trims.block(path, s - 0.235, s + 0.235, z0, z1, 0.04, -0.01, "trim")
+    # Porch of four arches with an open arch at each end.
+    y0, y1, half = -12.225, -9.365, 7.34
+    porch = Path.poly([(mid - half, y1 + 0.02), (mid - half, y0), (mid + half, y0), (mid + half, y1 + 0.02)])
+    bay = (2 * half - 0.62) / 4
+    cut, front = [], porch.at[1] + half
+    for k in range(4):
+        cut.append(arch(front + (k - 1.5) * bay, 0.20, bay - 0.62, 1.72, 32))
+    for k in (0, 2):
+        cut.append(arch(porch.at[k] + 1.44, 0.20, 1.72, 2.02, 28))
+    cut = [q.intersection(box(-9, -9, 99, 3.36)) for q in cut]
+    o.walls.wall(porch, 0.46, 0.28, 3.80, cut, back="wall")
+    for k in range(4):
+        s = front + (k - 1.5) * bay
+        r = (bay - 0.62) / 2
+        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 36).difference(arch(s, 1.0, 2 * r, 0.92, 36)).intersection(box(-9, 1.92, 99, 9))
+        o.trims.panel(porch, ring, 0.035, -0.01, "trim", "trim", "trim", "trim")
+    for k in range(5):
+        s = front + (k - 2) * bay
+        lo, hi = max(porch.at[1] + 0.001, s - 0.31), min(porch.at[2] - 0.001, s + 0.31)
+        for z, h, d in ((0.30, 0.22, 0.05), (1.84, 0.10, 0.055)):
+            o.trims.block(porch, lo - (0.05 if k else -0.001), hi + (0.05 if k < 4 else -0.001), z, z + h, d, -0.02 if k in (0, 4) else -0.51, "trim")
+    o.plinth.slab(box(mid - half - 0.06, y0 - 0.06, mid + half + 0.06, y1 + 0.02), -0.2, 0.30, "stone")
+    for k in range(2):
+        o.plinth.slab(box(mid - 2.9 + 0.3 * k, y0 - 0.72 + 0.33 * k, mid + 2.9 - 0.3 * k, y0 - 0.05), -0.2, 0.145 * (k + 1) - 0.003, "stone")
+    o.paving(box(mid - half + 0.47, y0 + 0.47, mid + half - 0.47, y1 - 0.001), 0.312, 0.30, "cream")
+    o.floors.slab(box(mid - half + 0.45, y0 + 0.45, mid + half - 0.45, y1 + 0.01), 3.52, 3.79, "hall", under="inside")
+    course(o, porch, 3.58, 0.13, 0.21, "trim")
+    for x in (-3.1, 3.1):
+        o.globe(mid + x, (y0 + y1) / 2 + 0.2, 3.52, 0.55, 0.13)
+    # Balustrade round the terrace.
+    base = Path.poly([(mid - half + 0.15, y1), (mid - half + 0.15, y0 + 0.15), (mid + half - 0.15, y0 + 0.15), (mid + half - 0.15, y1)])
+    for z, h, d in ((3.80, 0.12, 0.13), (4.58, 0.10, 0.14)):
+        o.trims.profile(base, [(-d, z), (d, z), (d, z + h * 0.6), (d - 0.025, z + h), (-d + 0.025, z + h), (-d, z + h * 0.6)], "trim")
+    turned = [(0.052, 3.92), (0.052, 3.95), (0.034, 3.97), (0.062, 4.09), (0.064, 4.14), (0.032, 4.33), (0.030, 4.44), (0.050, 4.50), (0.050, 4.58)]
+    posts = [base.at[1], base.at[2]] + [base.at[1] + (base.at[2] - base.at[1]) * k / 4 for k in (1, 2, 3)] + [0.12, base.length - 0.12]
+    for s in posts:
+        p = base.map(s, 0, 0)
+        o.trims.slab(box(p.x - 0.13, p.y - 0.13, p.x + 0.13, p.y + 0.13), 3.90, 4.72, "trim")
+        o.trims.slab(box(p.x - 0.17, p.y - 0.17, p.x + 0.17, p.y + 0.17), 4.72, 4.79, "trim")
+    ps = sorted(posts)
+    for a, b in zip(ps, ps[1:]):
+        n = int((b - a - 0.3) / 0.185)
+        for i in range(n):
+            p = base.map(a + 0.15 + (b - a - 0.3) * (i + 0.5) / n, 0, 0)
+            o.trims.turned(p.x, p.y, turned, "trim", 14)
+    # Rooms, roofs and the lantern.
+    plan = Polygon(pts)
+    rooms(o, plan, [(F, 3.62), (G, 6.85)], [((-6.1, -4.6), (-6.1, 4.6)), ((8.2, 4.6), (8.2, -4.6)), ((-6.0, -3.6), (8.1, -3.6)), ((-9.4, 4.8), (5.5, 4.8))])
+    hip(o, -12.57, -5.05, 14.405, 4.83, T - 0.02, 0.24, 0.42, 1)
+    hip(o, -6.315, -9.365, 8.365, 3.0, T - 0.012, 0.24, 0.42, 2)
+    hip(o, -9.83, 0.0, 5.95, 12.54, T - 0.008, 0.24, 0.42, 3)
+    cx, cy, w, d = mid, -1.6, 2.35, 2.0
+    box_ = Path.poly([(cx - w, cy - d), (cx + w, cy - d), (cx + w, cy + d), (cx - w, cy + d)], closed=True)
+    ups = [arch(box_.at[i] + (box_.at[i + 1] - box_.at[i]) * (0.5 + 0.3 * k), 8.62, 0.92 if i % 2 == 0 else 0.78, 1.15, 20) for i in range(4) for k in (-1, 0, 1)]
+    o.walls.wall(box_, 0.28, 7.3, 10.35, ups, back="inside")
+    for q in ups:
+        a, z0, b, z1 = q.bounds
+        o.window(box_, (a + b) / 2, z0, b - a, 1.15, 2, 4, d=-0.14, sill=None, head="arch")
+        architrave(o, box_, (a + b) / 2, z0, b - a, 1.15, 0.09, 0.03, "trim", head=True, sill=False)
+    course(o, box_, 8.42, 0.08, 0.14, "trim")
+    course(o, box_, 10.13, 0.12, 0.20, "trim")
+    o.floors.slab(box(cx - w + 0.2, cy - d + 0.2, cx + w - 0.2, cy + d - 0.2), 7.9, 8.0, "planks")
+    o.floors.slab(box(cx - w + 0.2, cy - d + 0.2, cx + w - 0.2, cy + d - 0.2), 10.12, 10.2, "inside")
+    hip(o, cx - w, cy - d, cx + w, cy + d, 10.34, 0.22, 0.60, 4)
+    for x, y in ((-10.6, 0.8), (12.2, 0.6)):
+        chimney(o, x, y, T + 0.3, 9.1)
+    for s in (path.at[3] + 0.6, path.at[8] - 0.6):
+        o.pipe(path, s, 0, T - 0.12, 0.12)
+    return end(o)
+
+
+def door_arch(o, path, s, z, w, spring):
+    """Two glazed leaves with a shared half-round light above."""
+    m = "joinery"
+    d, high = -0.20, spring
+    whole = arch(s, z, w, spring, 28)
+    o.wood.panel(path, whole.difference(arch(s, z - 1, w - 0.11, spring + 1, 28)), d + 0.045, d - 0.045, m, m, m, m)
+    inner = arch(s, z, w - 0.11, spring, 28)
+    r = (w - 0.11) / 2
+    o.wood.block(path, s - r, s + r, z + high - 0.03, z + high + 0.03, d + 0.04, d - 0.04, m)
+    fan = inner.intersection(box(s - r, z + high + 0.03, s + r, z + 9)).buffer(-0.035, join_style=2)
+    bars = unary_union([Polygon([(s - 0.011, z + high), (s + 0.011, z + high), (s + r * cos(radians(w_)) + 0.011, z + high + r * sin(radians(w_))), (s + r * cos(radians(w_)) - 0.011, z + high + r * sin(radians(w_)))]).buffer(0.004) for w_ in (45, 90, 135)])
+    o.wood.panel(path, inner.intersection(box(s - r, z + high + 0.03, s + r, z + 9)).difference(fan.difference(bars)), d + 0.02, d - 0.02, m, m, m, m)
+    o.panes.panel(path, fan, d + 0.002, d - 0.002, "glass", "glass", "glass", "glass")
+    each = r
+    for k in (-1, 1):
+        c = s + k * r / 2
+        leaf = rect(c, z + 0.008, each - 0.008, high - 0.045)
+        low = rect(c, z + 0.16, each - 0.17, 0.50)
+        lights = [rect(c, z + 0.78 + (high - 0.92) * i / 3, each - 0.17, (high - 0.92) / 3 - 0.028) for i in range(3)]
+        o.wood.panel(path, leaf.difference(unary_union([low] + lights)), d + 0.022, d - 0.022, m, m, m, m)
+        o.wood.panel(path, low, d + 0.008, d - 0.008, m, m, m, m)
+        for q in lights:
+            o.panes.panel(path, q, d + 0.002, d - 0.002, "glass", "glass", "glass", "glass")
+        o.iron.tube([path.map(s + k * 0.05, z + 1.02, d + 0.022), path.map(s + k * 0.05, z + 1.02, d + 0.06), path.map(s + k * 0.15, z + 1.02, d + 0.06)], 0.008, "brass", 8)
+        o.curtain(path, c, z + 0.15, each * 0.7, high - 0.25, d - 0.12)
+
+
+# Great store -----------------------------------------------------------------
+
+def warehouse():
+    o = begin("Il Grande Magazzino", metal=M.paint("Grey steelwork", "5b6466", 0.5, 0.5), sheet=M.paint("Zinc roof sheet", "a3a59f", 0.5, 0.75), timber=M.boards("Gate boards", "wood_table_001", "5f6f66", 0.55),
+              crate=M.boards("Crate boards", "wood_table_001", "a98a5e", 0.7), cement=M.surface("Cement floor", "plastered_wall_04", "a9a292", 0.6, 0.3, 0.003))
+    o.mats.update(wall=M.plaster("Store render", "e9e1cf"), trim=M.plaster("Store dressings", "ddd0b4", grain=0.6, dust=0.35), base=M.plaster("Store dado", "cdbd9b", dust=0.7), ochre=M.plaster("Ochre lintel", "d9bf8c", grain=0.6, dust=0.3))
+    W, L, E, R = 8.0, 75.0, 7.10, 8.75
+    front = Path.poly([(-W, 0), (W, 0)])
+    at = lambda x: x + W
+    crown = [(-W, 7.86), (-6.84, 7.86), (-6.84, 8.12), (-4.25, 9.04), (-4.25, 9.32), (4.25, 9.32), (4.25, 9.04), (6.84, 8.12), (6.84, 7.86), (W, 7.86)]
+    head, sill = 6.04, 1.48
+    gate = rect(at(0), -0.02, 4.56, head + 0.02)
+    lights = [rect(at(x), sill, 2.23, head - sill) for x in (-5.265, 5.265)]
+    o.walls.wall(front, 0.50, -0.2, [(at(x), z) for x, z in crown], [gate] + lights, back="inside")
+    # Moulded coping stepping over the gable.
+    for (x0, z0), (x1, z1) in zip(crown, crown[1:]):
+        if x1 - x0 < 0.05:
+            continue
+        a, b = at(x0) - (0.10 if x0 <= -W + 0.01 else 0.10), at(x1) + 0.10
+        slope = (z1 - z0) / (x1 - x0)
+        for lo, hi, d in ((0.0, 0.07, 0.07), (0.07, 0.11, 0.12), (0.11, 0.21, 0.19)):
+            q = Polygon([(a, z0 + lo - slope * 0.10), (b, z1 + lo + slope * 0.10), (b, z1 + hi + slope * 0.10), (a, z0 + hi - slope * 0.10)])
+            long = Path.poly([(-W - 0.3, 0), (W + 0.3, 0)])
+            q = Polygon([(s + 0.3, z) for s, z in q.exterior.coords])
+            o.trims.panel(long, q, d, -0.55 - d * 0.6, "trim", "trim", "trim", "trim")
+    # Corner strips, dado, lintel, long moulding and corbels.
+    for x in (-W + 0.17, W - 0.17):
+        o.trims.block(front, at(x) - 0.17, at(x) + 0.17, 1.30, 7.86, 0.05, -0.01, "trim")
+    for a, b in ((-W, -2.28), (2.28, W)):
+        o.plinth.profile(front, [(-0.01, -0.2), (0.045, -0.2), (0.045, 1.26), (0.02, 1.30), (-0.01, 1.30)], "base", at(a), at(b))
+    for a, b, z in ((-W + 0.36, -3.46, head), (3.46, W - 0.36, head), (-3.46, 3.46, head + 0.13)):
+        o.trims.profile(front, [(-0.02, z), (0.22, z), (0.22, z + 0.05), (0.30, z + 0.10), (0.30, z + 0.22), (0.36, z + 0.27), (0.36, z + 0.33), (-0.02, z + 0.39)], "ochre", at(a), at(b))
+    o.trims.profile(front, [(-0.02, 7.02), (0.05, 7.02), (0.12, 7.08), (0.12, 7.13), (-0.02, 7.17)], "trim", at(-2.7), at(2.7))
+    for x in (-2.99, 2.99):
+        rows = [(0.02, 5.10), (0.05, 5.12), (0.09, 5.19), (0.10, 5.24), (0.20, 5.27), (0.22, 5.32), (0.27, 5.60), (0.31, 5.94), (0.35, 5.98), (0.37, 6.06), (0.37, 6.17)]
+        for (r0, z0), (r1, z1) in zip(rows, rows[1:]):
+            for k in range(16):
+                g0, g1 = pi + pi * k / 16, pi + pi * (k + 1) / 16
+                o.trims.face([(x + r0 * cos(g0), r0 * sin(g0) * 0.95, z0), (x + r0 * cos(g1), r0 * sin(g1) * 0.95, z0), (x + r1 * cos(g1), r1 * sin(g1) * 0.95, z1), (x + r1 * cos(g0), r1 * sin(g0) * 0.95, z1)], "trim")
+    for q in lights:
+        s = (q.bounds[0] + q.bounds[2]) / 2
+        steel(o, front, s, sill, 2.23, head - sill, 4, 8, -0.22)
+        ledge(o.trims, front, s - 1.42, s + 1.42, sill - 0.13, 0.17, 0.13, "trim", into=0.18)
+        band = rect(s, sill, 2.23, head - sill).buffer(0.13, join_style=2).intersection(box(0, sill, 99, head - 0.001)).difference(rect(s, sill - 1, 2.222, head - sill + 2))
+        o.trims.panel(front, band, 0.035, -0.01, "trim", "trim", "trim", "trim")
+    # Full-height gate: two boarded leaves in steel frames, one standing open.
+    for k, turn in ((-1, 0), (1, 78)):
+        hinge = (k * 2.24, 0.34)
+        t = radians(turn)
+        ux, uy = -k * cos(t), sin(t)
+        L2 = 2.22
+        leaf = Path.poly([hinge, (hinge[0] + ux * L2, hinge[1] + uy * L2)] if k < 0 else [(hinge[0] + ux * L2, hinge[1] + uy * L2), hinge])
+        z1 = head - 0.03
+        wicket = box(0.62, 0.16, 1.48, 2.12) if k < 0 else Polygon()
+        n = 15
+        for i in range(n):
+            a, b = L2 * i / n, L2 * (i + 1) / n
+            for q in getattr(box(a + 0.002, 0.06, b - 0.002, z1).difference(wicket), "geoms", [box(a + 0.002, 0.06, b - 0.002, z1).difference(wicket)]):
+                if not q.is_empty:
+                    o.wood.panel(leaf, q, 0.016, -0.016, "timber", "timber", "timber", "timber")
+        if k < 0:
+            for i in range(6):
+                a = 0.625 + 0.85 * i / 6
+                o.wood.panel(leaf, box(a, 0.17, a + 0.137, 2.11), 0.022, -0.016, "timber", "timber", "timber", "timber")
+            o.iron.panel(leaf, box(0.60, 0.14, 1.50, 2.14).difference(box(0.64, 0.18, 1.46, 2.10)), 0.026, -0.022, "metal", "metal", "metal", "metal")
+            o.iron.tube([leaf.map(1.38, 1.05, 0.02), leaf.map(1.38, 1.05, 0.07), leaf.map(1.38, 1.22, 0.07), leaf.map(1.38, 1.22, 0.02)], 0.009, "iron", 8)
+        for z in (0.10, 1.9 + 0.35, 3.95, z1 - 0.09):
+            for lo, hi in ((0, L2),):
+                o.iron.block(leaf, lo, hi, z, z + 0.09, 0.032, 0.0165, "metal")
+        for s in (0.045, L2 - 0.045):
+            o.iron.block(leaf, s - 0.045, s + 0.045, 0.06, z1, 0.034, 0.0165, "metal")
+        for z in (0.5, 3.0, 5.6):
+            c = leaf.map(0 if k < 0 else L2, z, 0)
+            o.iron.tube([(c.x, c.y, z - 0.09), (c.x, c.y, z + 0.09)], 0.028, "iron", 10)
+    # Long sides with wedge-shaped buttresses and high lights in every second bay.
+    bay = (L - 4.6) / 21
+    for side in (1, -1):
+        path = Path.poly([(W, 0.0), (W, L)] if side > 0 else [(-W, L), (-W, 0.0)])
+        u = (lambda y: y) if side > 0 else (lambda y: L - y)
+        holes = [rect(u(4.6 + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(1, 21, 2)]
+        door = rect(u(5.9), 0.02, 1.25, 2.35)
+        o.walls.wall(path, 0.40, -0.2, E, holes + ([door] if side > 0 else []), back="inside", ends=(0.5, 0.4) if side > 0 else (0.4, 0.5))
+        o.walls.wall(Path.poly([(W, 0.5), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
+        cap = Path.poly([(W, 0.55), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.55)])
+        o.trims.profile(cap, [(-0.50, 7.86), (0.07, 7.86), (0.12, 7.93), (0.19, 7.97), (0.19, 8.07), (-0.50, 8.07)], "trim")
+        o.foot(path, 1.30, "base", 0.03, gaps=[(u(5.9) - 0.63, u(5.9) + 0.63)] if side > 0 else ())
+        for q in holes:
+            s = (q.bounds[0] + q.bounds[2]) / 2
+            steel(o, path, s, 3.95, 2.05, 1.95, 4, 4, -0.2)
+            ledge(o.trims, path, s - 1.12, s + 1.12, 3.86, 0.08, 0.09, "trim", into=0.16)
+        if side > 0:
+            o.door(path, u(5.9), 0.02, 1.25, 2.35, 2.3, 1, d=-0.18, mat="timber", glazed=False, rows=2)
+        for i in range(22):
+            y = 4.6 + bay * i
+            for lo, hi in ((y - 0.17, y + 0.17),):
+                pts = [(W - 0.01, -0.2), (W + 0.86, -0.2), (W + 0.84, 0.0), (W + 0.12, 6.35), (W + 0.05, 6.55), (W - 0.01, 6.55)]
+                v0, v1 = [(side * x, lo, z) for x, z in pts], [(side * x, hi, z) for x, z in pts]
+                n = len(pts)
+                order = (lambda f: f) if side > 0 else (lambda f: f[::-1])
+                o.walls.face(order(v0), "wall")
+                o.walls.face(order(v1[::-1]), "wall")
+                for a in range(n):
+                    b = (a + 1) % n
+                    o.walls.face(order([v0[b], v0[a], v1[a], v1[b]]), "wall")
+    rear = Path.poly([(W, L), (-W, L)])
+    o.walls.wall(rear, 0.4, -0.2, [(0, E), (W, R), (2 * W, E)], [rect(W, -0.02, 3.4, 3.6)], back="inside")
+    o.wood.panel(rear, rect(W, 0, 3.4, 3.58), -0.15, -0.20, "timber", "timber", "timber", "timber")
+    # Roof: ribbed zinc sheets on steel trusses and timber purlins, with a ventilating ridge.
+    k = (R - E) / W
+    over = 0.95
+    z_at = lambda x: R + 0.16 - abs(x) * k
+    for s in (-1, 1):
+        n = int((L - 4.3) / 0.19)
+        y0, step = 4.25, (L + 0.25 - 4.25) / n
+        prof = [(0, 0), (0.28, 0.0), (0.42, 0.035), (0.86, 0.035)]
+        ys = [(y0 + step * (i + f), h) for i in range(n) for f, h in prof]
+        for (a, ha), (b, hb) in zip(ys, ys[1:]):
+            q = [(s * 0.02, a, z_at(0) + ha), (s * (W + over), a, z_at(W + over) + ha), (s * (W + over), b, z_at(W + over) + hb), (s * 0.02, b, z_at(0) + hb)]
+            o.tiles.face(q if s > 0 else q[::-1], "sheet")
+        q = [(s * 0.02, 0.45, z_at(0) - 0.01), (s * W, 0.45, z_at(W) - 0.01), (s * W, L, z_at(W) - 0.01), (s * 0.02, L, z_at(0) - 0.01)]
+        o.tiles.face(q[::-1] if s > 0 else q, "eaves")
+        q = [(s * (W - 0.05), 4.25, z_at(W) - 0.012), (s * (W + over), 4.25, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
+        o.tiles.face(q[::-1] if s > 0 else q, "eaves")
+        for i in range(7):
+            x = s * (0.35 + (W - 0.5) * i / 6)
+            o.inner.slab(box(min(x - 0.05, x + 0.05), 0.5, max(x - 0.05, x + 0.05), L - 0.4), z_at(x) - 0.15, z_at(x) - 0.014, "crate")
+        for i in range(22):
+            y = 4.6 + bay * i
+            g = Path.poly([(s * (W - 0.1), y), (s * (W + over - 0.05), y)])
+            o.tiles.panel(g, Polygon([(0, z_at(W) - 0.20), (0, z_at(W) - 0.02), (g.length, z_at(W + over) - 0.02), (g.length, z_at(W + over) - 0.10)]), 0.035, -0.035, "eaves", "eaves", "eaves", "eaves")
+        fl = Path.poly([(W + over, 4.25), (W + over, L + 0.25)] if s > 0 else [(-W - over, L + 0.25), (-W - over, 4.25)])
+        gutter(o, fl, z_at(W + over) - 0.03, 0.05)
+    o.tiles.slab(box(-0.30, 4.25, 0.30, L + 0.25), R + 0.16, R + 0.25, "sheet")
+    for i in range(22):
+        y = 4.6 + bay * i
+        bar = lambda p, q, w=0.05: o.inner.tube([(p[0], y, p[1]), (q[0], y, q[1])], w, "metal", 4)
+        bar((-W + 0.3, E - 0.35), (W - 0.3, E - 0.35), 0.055)
+        for s in (-1, 1):
+            bar((s * 0.02, R - 0.06), (s * (W - 0.3), E - 0.03), 0.06)
+            for j in range(1, 6):
+                x, xi = s * (W - 0.3) * j / 6, s * (W - 0.3) * (j - 1) / 6
+                bar((x, E - 0.35), (x, z_at(x) - 0.22), 0.032)
+                bar((x, E - 0.35), (xi, z_at(xi) - 0.22), 0.032)
+        if i % 2 == 0:
+            o.iron.tube([(0, y, E - 0.4), (0, y, E - 1.25)], 0.008, "iron", 6)
+            o.iron.turned(0, y, [(0, E - 1.22), (0.05, E - 1.22), (0.06, E - 1.30), (0.24, E - 1.40), (0.243, E - 1.41), (0, E - 1.36)], "door", 24)
+            o.soft.turned(0, y, [(0, E - 1.53)] + [(0.06 * sin(pi * q / 8), E - 1.46 - 0.07 * cos(pi * q / 8)) for q in range(1, 8)] + [(0, E - 1.38)], "milk", 14)
+    o.floors.slab(box(-W + 0.02, 0.02, W - 0.02, L - 0.02), -0.2, 0.012, "cement")
+    # Plain stored goods along both sides.
+    rnd = random.Random(1939)
+    for s in (-1, 1):
+        y = 9.0
+        while y < L - 5:
+            w, d, h = rnd.uniform(1.0, 1.5), rnd.uniform(0.8, 1.2), rnd.uniform(0.6, 0.9)
+            for t in range(rnd.choice((1, 2, 2, 3))):
+                crate(o, s * (W - 1.6) + rnd.uniform(-0.12, 0.12), y + rnd.uniform(-0.04, 0.04), 0.013 + t * (h + 0.004), w, d, h)
+            y += d + (rnd.uniform(0.15, 0.5) if rnd.random() < 0.7 else rnd.uniform(1.8, 3.5))
+    # Paved apron towards the quay.
+    o.plinth.slab(box(-W - 1.0, -2.2, W + 1.0, -0.05), -0.2, 0.0, "stone")
+    return end(o)
+
+
+def crate(o, x, y, z, w, d, h):
+    """A boarded crate with corner battens."""
+    b = o.inner
+    b.cube(x - w / 2 + 0.02, y - d / 2 + 0.02, z + 0.03, x + w / 2 - 0.02, y + d / 2 - 0.02, z + h - 0.025, "eaves")
+    n = max(3, int(h / 0.16))
+    for i in range(n):
+        a, c = z + 0.03 + (h - 0.055) * i / n + 0.005, z + 0.03 + (h - 0.055) * (i + 1) / n - 0.005
+        b.cube(x - w / 2, y - d / 2, a, x + w / 2, y - d / 2 + 0.019, c, "crate")
+        b.cube(x - w / 2, y + d / 2 - 0.019, a, x + w / 2, y + d / 2, c, "crate")
+        b.cube(x - w / 2, y - d / 2 + 0.02, a, x - w / 2 + 0.019, y + d / 2 - 0.02, c, "crate")
+        b.cube(x + w / 2 - 0.019, y - d / 2 + 0.02, a, x + w / 2, y + d / 2 - 0.02, c, "crate")
+    m = max(4, int(d / 0.17))
+    for i in range(m):
+        b.cube(x - w / 2, y - d / 2 + d * i / m + 0.004, z + h - 0.024, x + w / 2, y - d / 2 + d * (i + 1) / m - 0.004, z + h, "crate")
+    for i in (-1, 1):
+        for j in (-1, 1):
+            cx, cy = x + i * (w / 2 - 0.05), y + j * (d / 2 + 0.011)
+            b.cube(cx - 0.045, cy - 0.010, z, cx + 0.045, cy + 0.010, z + h - 0.03, "crate")
+
+
+def steel(o, path, s, z, w, h, cols, rows, d=-0.2, mat="steelbar"):
+    """A fixed steel window of small panes with one pivoting row."""
+    o.mats.setdefault("steelbar", M.paint("Steel window paint", "4b5a55", 0.45, 0.2))
+    out = rect(s, z, w, h)
+    o.wood.panel(path, out.difference(rect(s, z + 0.04, w - 0.08, h - 0.08)), d + 0.022, d - 0.022, mat, mat, mat, mat)
+    x0, z0, x1, z1 = s - w / 2 + 0.04, z + 0.04, s + w / 2 - 0.04, z + h - 0.04
+    for i in range(1, cols):
+        x = x0 + (x1 - x0) * i / cols
+        t = 0.020 if cols % 2 == 0 and i == cols // 2 else 0.011
+        o.wood.block(path, x - t, x + t, z0, z1, d + 0.018, d - 0.018, mat)
+    for j in range(1, rows):
+        y = z0 + (z1 - z0) * j / rows
+        o.wood.block(path, x0, x1, y - 0.011, y + 0.011, d + 0.016, d - 0.016, mat)
+    o.panes.panel(path, rect(s, z + 0.03, w - 0.06, h - 0.06), d + 0.002, d - 0.002, "glass", "glass", "glass", "glass")
+
+
+# Ice works -------------------------------------------------------------------
+
+def ice_works():
+    o = begin("Ice works")
+    o.mats.update(wall=M.plaster("Ice works render", "e8e2d2"), trim=M.plaster("Ice works dressings", "d6ccb6", grain=0.6, dust=0.35), base=M.plaster("Ice works base", "a9a595", dust=0.6))
+    x0, x1, y0, y1 = -7.68, 8.78, -13.96, 14.96
+    path = Path.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], closed=True)
+    F, T = 0.95, 5.05
+    holes = []
+    bay = (y1 - y0) / 8
+    for e, edge in ((1, 1), (3, 3)):
+        for i in range(8):
+            s = path.at[e] + bay * (i + 0.5)
+            holes.append(rect(s, 2.05, 2.30, 1.75))
+            steel(o, path, s, 2.05, 2.30, 1.75, 4, 4, -0.18)
+            ledge(o.trims, path, s - 1.24, s + 1.24, 1.96, 0.09, 0.09, "trim", into=0.15)
+        for i in range(9):
+            s = path.at[e] + bay * i
+            a, b = max(path.at[e] + 0.001, s - 0.20), min(path.at[e + 1] - 0.001, s + 0.20)
+            o.walls.block(path, a, b, 0.6, T - 0.30, 0.09, -0.01, "wall")
+    f = path.at[0]
+    # South front: a wide sliding door on the platform, a side door and two windows.
+    holes += [rect(f + 5.4, F, 2.60, 2.70), rect(f + 9.5, F, 1.05, 2.70), rect(f + 13.2, 2.05, 2.30, 1.75), rect(f + 1.9, 2.05, 1.60, 1.75)]
+    steel(o, path, f + 13.2, 2.05, 2.30, 1.75, 4, 4, -0.18)
+    steel(o, path, f + 1.9, 2.05, 1.60, 1.75, 3, 4, -0.18)
+    for s, w in ((f + 13.2, 2.3), (f + 1.9, 1.6)):
+        ledge(o.trims, path, s - w / 2 - 0.09, s + w / 2 + 0.09, 1.96, 0.09, 0.09, "trim", into=0.15)
+    o.door(path, f + 9.5, F, 1.05, 2.70, 2.12, 1, d=-0.18, mat="door")
+    slide(o, path, f + 5.4, F, 2.60, 2.70)
+    for u in (4.0, 8.4, 12.6):
+        s = path.at[2] + u
+        holes.append(rect(s, 2.05, 2.30, 1.75))
+        steel(o, path, s, 2.05, 2.30, 1.75, 4, 4, -0.18)
+    o.walls.wall(path, 0.38, -0.2, T, holes, back="inside")
+    o.foot(path, 0.62, "base", 0.045)
+    course(o, path, 4.36, 0.07, 0.10, "trim")
+    o.trims.profile(path, [(-0.42, T), (0.07, T), (0.07, T + 0.012), (0.10, T), (0.10, T + 0.10), (-0.42, T + 0.13)], "trim")
+    # Loading platform, steps and canopy.
+    px0, px1 = x0 + 2.9, x0 + 11.3
+    o.plinth.slab(box(px0, y0 - 1.75, px1, y0 + 0.02), -0.2, F - 0.10, "base")
+    o.plinth.slab(box(px0 - 0.05, y0 - 1.80, px1 + 0.05, y0 + 0.02), F - 0.10, F, "stone")
+    steps(o.plinth, px1 + 0.05, y0 - 1.50, px1 + 0.05, y0 - 0.25, "x1", F / 6, 0.30, 6, "stone")
+    for i in range(3):
+        x = px0 + 1.2 + 3.0 * i
+        o.wood.cube(x - 0.09, y0 - 1.93, 0.42, x + 0.09, y0 - 1.752, F - 0.04, "eaves")
+    o.trims.slab(box(px0 - 0.25, y0 - 2.25, px1 + 0.25, y0 + 0.02), 3.92, 4.06, "trim")
+    o.trims.slab(box(px0 - 0.20, y0 - 2.20, px1 + 0.20, y0 + 0.02), 4.06, 4.10, "roof")
+    for x in (px0 + 1.6, px1 - 1.6):
+        side = Path.poly([(x, y0 + 0.02), (x, y0 - 1.5)])
+        o.trims.panel(side, Polygon([(0, 3.93), (1.5, 3.93), (1.5, 3.85), (0.02, 3.35), (0, 3.35)]), 0.09, -0.09, "trim", "trim", "trim", "trim")
+    for x in (px0 + 2.6, px1 - 2.6):
+        lamp(o, x, y0 - 1.1, 3.92)
+    o.iron.tube([(px1 + 0.05, y0 - 1.56, F + 0.92), (px1 + 1.85, y0 - 1.56, 0.92)], 0.020, "iron", 10)
+    for k in range(3):
+        o.iron.tube([(px1 + 0.08 + 0.86 * k, y0 - 1.56, F - (F / 1.8) * 0.86 * k * 0.98 - 0.05), (px1 + 0.08 + 0.86 * k, y0 - 1.56, F + 0.92 - (F / 1.8) * 0.86 * k)], 0.015, "iron", 8)
+    # A raised strip of roof lights over the long middle of the hall.
+    plan = box(x0, y0, x1, y1).buffer(-0.05)
+    o.floors.slab(plan, F - 0.2, F - 0.004, "hall", under="inside")
+    hall = box(x0 + 0.4, y0 + 0.4, x1 - 0.4, y1 - 0.4)
+    cx = (x0 + x1) / 2
+    well = box(cx - 2.2, y0 + 4.2, cx + 2.2, y1 - 4.2)
+    o.floors.slab(plan.difference(well), 4.52, 4.72, "roof", under="inside")
+    top = Path.poly([(cx - 2.2, y0 + 4.2), (cx + 2.2, y0 + 4.2), (cx + 2.2, y1 - 4.2), (cx - 2.2, y1 - 4.2)], closed=True)
+    rows = [rect(top.at[e] + (top.at[e + 1] - top.at[e]) * (i + 0.5) / 6, 5.35, 2.6, 0.75) for e in (1, 3) for i in range(6)]
+    o.walls.wall(top, 0.22, 4.52, 6.35, rows, back="inside")
+    for q in rows:
+        steel(o, top, (q.bounds[0] + q.bounds[2]) / 2, 5.35, 2.6, 0.75, 4, 1, -0.10)
+    o.trims.slab(well.buffer(0.18, join_style=2), 6.35, 6.47, "trim")
+    o.floors.slab(well.buffer(-0.02), 6.2, 6.34, "inside")
+    o.floors.slab(well.buffer(0.10, join_style=2), 6.47, 6.50, "roof")
+    for y in (-6.5, 0.5, 7.5):
+        for x in (-4.6, 5.7):
+            o.globe(x, y, 4.52, 0.7, 0.16)
+    o.inner.wall(Path.poly([(x0 + 0.39, y0 + 5.2), (x1 - 0.39, y0 + 5.2)]), 0.14, F, 4.52, [rect(5.0, F, 2.0, 2.4)], face="inside", back="inside")
+    for e, u in ((0, 0.45), (0, x1 - x0 - 0.45), (1, 14.46), (3, 14.46)):
+        o.pipe(path, path.at[e] + u, 0, T - 0.15, 0.17 if e in (1, 3) else 0.075)
+    return end(o)
+
+
+def slide(o, path, s, z, w, h):
+    """An insulated loading door hung on a rail and pushed partly aside."""
+    shift = 1.55
+    leaf = rect(s + shift - 0.05, z + 0.03, w + 0.16, h - 0.02)
+    a, y0, b, y1 = leaf.bounds
+    n = 11
+    for i in range(n):
+        p, q = a + (b - a) * i / n, a + (b - a) * (i + 1) / n
+        o.wood.panel(path, box(p + 0.002, y0, q - 0.002, y1), 0.085, 0.03, "door", "door", "door", "door")
+    for v in (y0 + 0.06, (y0 + y1) / 2, y1 - 0.18):
+        o.iron.block(path, a + 0.03, b - 0.03, v, v + 0.10, 0.10, 0.0855, "iron")
+    o.iron.block(path, s - w / 2 - 0.1, s + shift + w / 2 + 0.35, z + h + 0.10, z + h + 0.17, 0.10, 0.075, "iron")
+    for u in (a + 0.35, b - 0.35):
+        o.iron.block(path, u - 0.03, u + 0.03, y1 - 0.1, z + h + 0.17, 0.115, 0.1005, "iron")
+        o.iron.panel(path, disc(u, z + h + 0.19, 0.06, 24), 0.112, 0.082, "iron", "iron", "iron", "iron")
+    for k in range(4):
+        u = s - w / 2 + (w + shift) * k / 3
+        o.iron.block(path, u - 0.03, u + 0.03, z + h + 0.09, z + h + 0.20, 0.0745, -0.01, "iron")
+    o.iron.tube([path.map(a + 0.14, z + 1.0, 0.085), path.map(a + 0.14, z + 1.0, 0.15), path.map(a + 0.14, z + 1.32, 0.15), path.map(a + 0.14, z + 1.32, 0.085)], 0.011, "iron", 8)
+
+
+# Mattantou house -------------------------------------------------------------
+
+def mattantou():
+    o = begin("Mattantou house")
+    o.mats.update(wall=M.plaster("Warm cream render", "ecdcb8"), trim=M.plaster("White dressings", "f0e8d8", grain=0.6, dust=0.25), band=M.plaster("Blue bands", "7f9fb4", grain=0.6, dust=0.15), wood=M.paint("Brown shutters", "6d4a30", 0.45))
+    a, b = 7.332, 5.674
+    path = Path.poly([(-a, -b), (a, -b), (a, b), (-a, b)], closed=True)
+    F, G, T = 1.08, 4.42, 8.00
+    rnd, holes = random.Random(29), []
+    low = Path.poly([(-2.90, -b), (2.90, -b)])
+    for e in range(4):
+        n = path.at[e + 1] - path.at[e]
+        for k in (-1, 0, 1):
+            if e == 0 and k == 0:
+                continue
+            s = path.at[e] + n / 2 + k * n * 0.312
+            wing_here = e == 2 and (s - path.at[2]) > a - 7.35 and (s - path.at[2]) < a + 2.7
+            for z in (1.84, 5.11):
+                if wing_here and z < 3:
+                    continue
+                holes.append(rect(s, z, 1.24, 1.90))
+                o.window(path, s, z, 1.24, 1.90, 2, 3, d=-0.20, sill=None, curtain=0.45 if rnd.random() < 0.6 else None)
+                architrave(o, path, s, z, 1.24, 1.90, 0.15, 0.055, "trim", hood="trim")
+                shutters(o, path, s, z, 1.24, 1.90, rnd.choice(((172, 172), (172, 172), (172, 140), (0, 0), (30, 172))), "wood", 0.09)
+            if not wing_here:
+                holes.append(rect(s, 0.36, 0.95, 0.40))
+                casement(o.wood, o.panes, path, s, 0.36, 0.95, 0.40, 3, 1, -0.16, "wood", muntin=0.02, frame=0.035, stile=0.03)
+                for q in range(6):
+                    o.iron.tube([path.map(s - 0.40 + 0.16 * q, 0.36, -0.06), path.map(s - 0.40 + 0.16 * q, 0.76, -0.06)], 0.008, "iron", 6)
+    holes += [rect(path.at[0] + a, F, 2.6, 2.7), rect(path.at[0] + a, G, 1.8, 2.5)]
+    o.walls.wall(path, 0.45, -0.2, T + 0.36, holes, back="inside")
+    vents = unary_union([q for q in holes if q.bounds[1] < 0.5] + [box(path.at[0] + a - 2.5, -1, path.at[0] + a + 2.5, 2)])
+    o.plinth.panel(path, box(0, -0.2, path.length, 1.02).difference(vents), 0.055, -0.01, "stone", "stone", "stone", "stone")
+    for s, n in ((0, path.at[0] + a - 2.70), (path.at[0] + a + 2.70, path.length)):
+        course(o, path, 1.02, 0.12, 0.13, "trim", s, n)
+        course(o, path, 4.05, 0.10, 0.10, "trim", s, n)
+        o.trims.block(path, s, n, 4.15, 4.30, 0.075, -0.01, "band")
+        course(o, path, 4.30, 0.17, 0.09, "trim", s, n)
+    course(o, path, 7.55, 0.10, 0.11, "trim")
+    o.trims.block(path, 0, path.length, 7.66, 7.80, 0.075, -0.01, "band")
+    course(o, path, 7.80, 0.26, 0.20, "trim")
+    o.trims.profile(path, [(-0.50, T + 0.36), (0.05, T + 0.36), (0.08, T + 0.40), (0.08, T + 0.46), (-0.50, T + 0.48)], "trim")
+    # Ribbed corner strips with a blue margin.
+    for e in range(4):
+        p, q = path.at[e], path.at[e + 1]
+        for s0, k in ((p, 1), (q, -1)):
+            c = s0 + k * 0.32
+            for z0, z1 in ((1.15, 4.05), (4.39, 7.55)):
+                o.trims.block(path, c - 0.319, c + 0.319, z0, z1, 0.045, -0.01, "trim")
+                m = s0 + k * 0.075
+                o.trims.block(path, m - 0.045, m + 0.045, z0 + 0.16, z1 - 0.16, 0.054, 0.04, "band")
+                for i in range(4):
+                    u = s0 + k * (0.20 + 0.10 * i)
+                    o.trims.block(path, u - 0.027, u + 0.027, z0 + 0.16, z1 - 0.16, 0.075, 0.04, "trim")
+                for z in (z0, z1 - 0.12):
+                    o.trims.block(path, c - 0.36 if k < 0 else s0, c + 0.36 if k > 0 else s0, z, z + 0.12, 0.10, -0.01, "trim")
+    stair(o, -b)
+    # Low wing at the back.
+    r = Path.poly([(-2.692, b), (7.332, b), (7.332, b + 4.02), (-2.692, b + 4.02)])
+    r = Path.poly([(7.332, b), (7.332, b + 4.02), (-2.692, b + 4.02), (-2.692, b)])
+    gaps = [rect(r.at[1] + 1.9 + 3.1 * k, 1.75, 1.1, 1.45) for k in range(3)]
+    o.walls.wall(r, 0.35, -0.2, 4.02, gaps, back="inside")
+    for q in gaps:
+        s = (q.bounds[0] + q.bounds[2]) / 2
+        o.window(r, s, 1.75, 1.1, 1.45, 2, 3, sill="trim")
+    o.foot(r, 1.02, "stone", 0.055, z0=-0.2)
+    course(o, r, 4.02, 0.10, 0.12, "trim")
+    o.floors.slab(box(-2.65, b - 0.02, 7.29, b + 3.98), 3.75, 3.95, "roof", under="inside")
+    o.floors.slab(box(-2.65, b - 0.02, 7.29, b + 3.98), F - 0.2, F, "hall", under="inside")
+    plan = box(-a, -b, a, b)
+    rooms(o, plan, [(F, 4.12), (G, 7.55)], [((-2.2, -b + 0.46), (-2.2, b - 0.46)), ((2.2, b - 0.46), (2.2, -b + 0.46)), ((-a + 0.46, 0.4), (-2.21, 0.4)), ((2.33, 0.4), (a - 0.46, 0.4))])
+    o.floors.slab(plan.buffer(-0.43, join_style=2), T - 0.12, T + 0.02, "roof")
+    for s in (path.at[1] + 0.95, path.at[3] + 0.95):
+        o.pipe(path, s, 0, T - 0.45, 0.13)
+    chimney(o, -4.4, 1.6, T, 9.2)
+    chimney(o, 4.4, 1.6, T, 9.2)
+    return end(o)
+
+
+def stair(o, y):
+    """The many-sided entrance and stair tower: three glazed doorways below, tall lights above."""
+    for upper, half, nose, depth, z0, z1 in ((False, 2.63, 0.96, 2.54, -0.2, 4.56), (True, 1.85, 0.76, 1.85, 4.56, 8.30)):
+        pts = [(-half, y + 0.02), (-half, y - depth * 0.45), (-nose, y - depth), (nose, y - depth), (half, y - depth * 0.45), (half, y + 0.02)]
+        path = Path.poly(pts)
+        holes = []
+        for i in (1, 2, 3):
+            s = (path.at[i] + path.at[i + 1]) / 2
+            wide = min(1.30, path.at[i + 1] - path.at[i] - 0.42)
+            if upper:
+                w = 0.74
+                holes.append(rect(s, 5.02, w, 2.50))
+                o.window(path, s, 5.02, w, 2.50, 1, 6, d=-0.14, sill="trim", mat="wood")
+                band = rect(s, 5.02, w, 2.50).buffer(0.10, join_style=2).difference(rect(s, 4.0, w - 0.008, 3.516)).intersection(box(-9, 5.02, 99, 9))
+                o.trims.panel(path, band, 0.04, -0.01, "trim", "trim", "trim", "trim")
+                continue
+            holes.append(rect(s, 0.32, wide, 3.40))
+            o.door(path, s, 0.32, wide, 3.40, 2.32, 2 if wide > 1.2 else 1, d=-0.18, mat="wood", rows=3)
+            band = box(s - wide / 2 - 0.13, 0.32, s + wide / 2 + 0.13, 3.86).difference(rect(s, 0, wide - 0.008, 3.716))
+            o.trims.panel(path, band, 0.045, -0.01, "trim", "trim", "trim", "trim")
+        o.walls.wall(path, 0.28, z0, z1, holes, back="inside")
+        plan = Polygon(pts)
+        if not upper:
+            for k in range(2):
+                tread = []
+                for i in (1, 2, 3):
+                    s, half_step = (path.at[i] + path.at[i + 1]) / 2, min(1.30, path.at[i + 1] - path.at[i] - 0.42) / 2 + 0.30
+                    tread.append(Polygon([tuple(path.map(s + u * half_step, 0, 0))[:2] if v < 0 else tuple(path.map(s + u * half_step, 0, 0.68 - 0.33 * k))[:2] for u, v in ((-1, -1), (-1, 1), (1, 1), (1, -1))]).buffer(0))
+                o.plinth.slab(unary_union(tread).difference(plan.buffer(-0.02)), 0.156 * k - 0.2 * (1 - k), 0.16 * (k + 1) - 0.004, "stone")
+            o.floors.slab(plan.buffer(-0.02), 0.1, 0.32, "hall", under="inside")
+            o.floors.slab(plan.buffer(-0.02), 4.30, 4.50, "roof", under="inside")
+            cuts = [((path.at[i] + path.at[i + 1]) / 2 - min(1.30, path.at[i + 1] - path.at[i] - 0.42) / 2 - 0.13, (path.at[i] + path.at[i + 1]) / 2 + min(1.30, path.at[i + 1] - path.at[i] - 0.42) / 2 + 0.13) for i in (1, 2, 3)]
+            o.foot(path, 0.92, "stone", 0.05, gaps=cuts, z0=-0.2)
+            o.globe(0, y - 1.1, 4.30, 0.7, 0.15)
+        else:
+            o.floors.slab(plan.buffer(-0.02), 7.95, 8.15, "roof", under="inside")
+        course(o, path, z1 - 0.34, 0.09, 0.14, "band" if upper else "trim")
+        course(o, path, z1 - 0.16, 0.22, 0.20, "trim")
+        o.trims.slab(plan.buffer(0.04, join_style=2).difference(box(-9, y, 9, y + 9)), z1 + 0.005, z1 + 0.05, "trim")
+
+
+BUILD = {"warehouse-25": warehouse, "gonia-26": customs, "casarossa-27": casa_rossa, "iceworks-28": ice_works, "mattantou-29": mattantou}
+
+
+def build(key="warehouse-25"):
+    return BUILD[key]()

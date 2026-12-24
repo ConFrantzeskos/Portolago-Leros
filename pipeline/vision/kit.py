@@ -171,9 +171,9 @@ class Body:
                 for tri in triangles(q):
                     self.face([path.map(s, z, d0) for s, z in tri], face)
                     self.face([path.map(s, z, d1) for s, z in reversed(tri)], back)
-                for r in [q.exterior] + list(q.interiors):
+                for i, r in enumerate([q.exterior, *q.interiors]):
                     pts = ring(r)
-                    if Polygon(pts).exterior.is_ccw != (r is q.exterior):
+                    if Polygon(pts).exterior.is_ccw != (i == 0):
                         pts.reverse()
                     for (s0, y0, *_), (s1, y1, *_) in zip(pts, pts[1:] + pts[:1]):
                         seam = abs(s0 - s1) < EPS and (abs(s0 - a) < EPS or abs(s0 - b) < EPS)
@@ -222,9 +222,9 @@ class Body:
             for tri in triangles(q):
                 self.face([(x, y, z1) for x, y in tri], top)
                 self.face([(x, y, z0) for x, y in reversed(tri)], under or top)
-            for r in [q.exterior] + list(q.interiors):
+            for i, r in enumerate([q.exterior, *q.interiors]):
                 pts = ring(r)
-                if r.is_ccw != (r is q.exterior):
+                if r.is_ccw != (i == 0):
                     pts.reverse()
                 for (ax, ay, *_), (bx, by, *_) in zip(pts, pts[1:] + pts[:1]):
                     self.face([(ax, ay, z0), (bx, by, z0), (bx, by, z1), (ax, ay, z1)], side or top)
