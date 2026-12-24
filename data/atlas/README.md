@@ -29,3 +29,7 @@ The mesh archive in this folder contains coordinates, faces and material labels 
 ## The photographic record
 
 [Eight later views](field.md) include a second look at the school and sailors’ barracks. The [photo index](../../docs/photographs.csv) records 57 observations of 24 subjects. Use [the map](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#survey) to compare camera directions and disputed sites.
+
+## Beyond the market
+
+A [survey of the warehouse and barracks](harbour.md) changes two dimensions on the waterfront. The [Platanos and Agia Marina register](platanos.md) follows the library and town hall up to the square and distinguishes the old school from its successor.
