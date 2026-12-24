@@ -36,7 +36,7 @@
     H:[.67,.14], P:[.67,.38], S:[.72,.57], T:[.81,.49],
     D3:[.88,.63], X4:[.36,.86], '22W':[.55,.73]
   };
-  let all, list, current, extent;
+  let all, list, current, extent, model;
   function details() {
     const p = current;
     by('site-id').textContent = p.key + ' · ' + (statuses[p.status] || p.status);
@@ -80,6 +80,7 @@
       link.append(img);
       preview.append(link,caption);
     }
+    if (p.key!=='F3') link('See it in 3D', '#model');
     link('OpenStreetMap', 'https://www.openstreetmap.org/?mlat=' + p.lat + '&mlon=' + p.lon + '#map=18/' + p.lat + '/' + p.lon);
   }
 
@@ -162,6 +163,7 @@
     for (const b of extents.children) b.setAttribute('aria-pressed',String(b.dataset.view===extent));
     details();
     draw();
+    if (model) showInModel(p);
     if (updateURL && location.protocol!=='file:') {
       const u=new URL(location.href);
       u.searchParams.set('place',p.key);
@@ -203,6 +205,55 @@
     }
     const observer=new ResizeObserver(draw);
     maps.forEach(map=>observer.observe(map));
+    prepareModel();
+  }
+  // The 3D code and geometry are fetched only when a visitor asks for them.
+  function showInModel(p, instant) {
+    model.show(p.key, instant);
+    by('model-place').textContent=label(p);
+  }
+  function prepareModel() {
+    const button=by('model-open'), stage=by('stage'), size=by('model-size'), help=by('model-help');
+    const canvas=document.createElement('canvas');
+    if (location.protocol==='file:' || !canvas.getContext('webgl2')) return;
+    button.hidden=false;
+    async function open() {
+      if (button.disabled) return;
+      button.disabled=true;
+      button.firstChild.textContent='Loading ';
+      size.textContent='';
+      try {
+        const viewer=await import('./leros-3d.js');
+        model=await viewer.open({stage, places:all,
+          onProgress:n=>{size.textContent=(n/1e6).toFixed(1)+' MB';},
+          onPick:key=>{cameras.checked=false;refresh(all.find(p=>p.key===key));}});
+      } catch (error) {
+        console.error(error);
+        button.disabled=false;
+        button.firstChild.textContent='The model did not load. Try again ';
+        return;
+      }
+      button.hidden=true;
+      for (const id of ['model-views','model-bar','lost-toggle']) by(id).hidden=false;
+      help.textContent='Drag to move and scroll or pinch to zoom. Turn with the right mouse button or two fingers. Choose a building to read about it below.';
+      const lost=by('lost');
+      lost.checked=false;
+      lost.addEventListener('change',()=>model.lost(lost.checked));
+      stage.addEventListener('lostchange',event=>{lost.checked=event.detail;});
+      for (const b of document.querySelectorAll('[data-model]')) b.addEventListener('click',()=>{
+        model.view(b.dataset.model);
+        by('model-place').textContent=b.textContent;
+      });
+      const moves={left:()=>model.orbit(-.35),right:()=>model.orbit(.35),in:()=>model.zoom(.7),out:()=>model.zoom(1.4)};
+      for (const b of document.querySelectorAll('[data-move]')) b.addEventListener('click',moves[b.dataset.move]);
+      const full=by('model-full'), box=by('model-frame');
+      full.hidden=!box.requestFullscreen;
+      full.addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():box.requestFullscreen());
+      showInModel(current,true);
+      stage.querySelector('canvas').focus({preventScroll:true});
+      window.lerosModel=model;
+    }
+    button.addEventListener('click',open);
   }
   async function load() {
     if (location.protocol!=='file:') {

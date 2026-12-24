@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from align import coordinates, sites, ROOT, DATA
 from grid import utm
+from terrain import fill
 import forms as f
 import door, rossetti, mirror, poseidonio, temenia, platanos, warehouse, gonia, shops, mansion, colonnade
 
@@ -203,6 +204,8 @@ def hull(c):
 
 
 terrain = D.objects["Terrain display 00001"]
+# The town scene has no ground in a patch north of Gourna.
+assert fill(terrain), "Expected the known gap in the released terrain"
 base = BVHTree.FromObject(terrain, bpy.context.evaluated_depsgraph_get())
 
 

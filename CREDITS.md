@@ -36,3 +36,7 @@ The animated scene, film, setting mesh and draft town study interpret the source
 The [catalogue](https://confrantzeskos.github.io/Portolago-Leros/sources.html#details), [photo index](docs/photographs.csv), [drawing notes](data/atlas/drawings.md) and [eight field studies](data/atlas/field.md) identify the evidence behind the new models. The photographic map uses OpenStreetMap streets and coast and the Microsoft footprint layer credited above. The directional links open Google Street View. The catalogue also points to Flickr, Wikimedia Commons, local archives, satellite views and published drawings. Each source retains its own terms. No permission to republish a linked photograph is implied.
 
 The D and F plates and lost-site views are new Blender renders. Contributed photographs informed the architectural observations. The original photographs, private location records and third-party panoramas are outside the distribution.
+
+## The browser model
+
+The 3D view on the island page uses [three.js](https://threejs.org) 0.187 and its meshopt decoder, both under the MIT licence. The compressed models were made with [gltfpack](https://github.com/zeux/meshoptimizer) 1.3, also MIT. The licence text stays with the code in [leros-3d.js](docs/leros-3d.js). The model files carry the map and terrain credits given above.
