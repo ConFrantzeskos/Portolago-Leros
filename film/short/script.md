@@ -186,7 +186,7 @@ Facts: F29
 
 **School: the ring court, tilting up to the sky (school-3-court)**  
 Light: High sun. The column shadows are short and lie inside the ring.  
-Camera: As already keyed in shots.py: forward and up in 9 s, 20 to 18 mm.  
+Camera: As keyed in moves.py: forward and up in 9 s, 20 to 18 mm.  
 Sound: Swifts. One pair of footsteps crosses the tiles and stops.  
 Voice, 2:29.8: *An Orthodox chapel, Our Lady of the Lake, had stood where this court was made.*  
 Facts: F30
@@ -352,7 +352,7 @@ Facts: F60, F61
 
 **School, rising and pulling back (school-6-dusk)**  
 Light: Last sun on the arches, warm. Two classroom windows are lit.  
-Camera: As already keyed in shots.py: back and up in 11 s, 28 to 30 mm.  
+Camera: As keyed in moves.py: back and up in 11 s, 28 to 30 mm.  
 Sound: Small running feet on cement tiles, in and out of time. No voices.  
 Voice, 4:56.2: *The school is still a school. The children learn Greek dances in the court.*  
 Facts: F62

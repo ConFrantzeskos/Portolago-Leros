@@ -1,0 +1,39 @@
+# How the pictures are made
+
+Each Italian building of Portolago has its own file here. It is written in Python and builds the building in Blender from the drawings, plans and photographs named at its head. What rests on a drawing and what is inferred is stated in the same place.
+
+| File | What it does |
+| --- | --- |
+| `school.py`, `cinema.py`, `hotel.py`, `townhall.py`, `church.py`, `customs.py`, `barracks.py`, `hospital.py`, `regina.py`, `gonia.py`, `villas.py`, `palazzine.py`, `workers.py` | The buildings, each as it was designed |
+| `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
+| `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
+| `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |
+| `town.py` | Puts the buildings, the market, the quay, streets, hills and planting in their surveyed places |
+| `light.py` | The sun and sky for any day and hour at 37.13° N |
+| `moves.py` | Every camera move, with its hour, sky and exposure |
+| `shoot.py` | Renders stills, or a few key pictures along a move with the distance of each pixel |
+| `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
+| `develop.py` | Meters and prints the picture as a photographer would |
+| `REALISM.md` | The standard a picture must meet, how it is tested and how each one did |
+
+## From nothing to a film
+
+```bash
+python pipeline/vision/fetch.py work/vision/assets
+```
+
+```bash
+"$BLENDER" -b --python-exit-code 1 -P pipeline/vision/town.py -- town.blend
+```
+
+```bash
+"$BLENDER" -b town.blend --python-exit-code 1 -P pipeline/vision/shoot.py -- jobs.txt out
+```
+
+```bash
+python pipeline/vision/reel.py out/shots.json out
+```
+
+`film/short` cuts the clips together with their titles and sound, and `film/site` holds the page.
+
+The town needs about 13 GB of memory to render. A key picture takes two minutes on four processor cores, or half a minute on the graphics chip of an M1 Pro.
