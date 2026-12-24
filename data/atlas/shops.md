@@ -1,0 +1,28 @@
+# Two corners opposite the market
+
+[Builder](../../pipeline/atlas/shops.py). All grid points use `pipeline/atlas/grid.py`, metres east and north. Longitudes precede latitudes. Street views and commercial listings identify present uses. Neither frontage has a secure interwar date. Photographs 34 and 36 repeat the same exposure. The distributed study should contain no private photographs or camera metadata.
+
+## Piperis, Πιπέρης
+
+The [shop directory](https://the-leros-way.com/while_in_leros/f-piperis-hardware-marine-supplies/) identifies the business. [OSM 4307305892](https://www.openstreetmap.org/node/4307305892) is the explicit hardware-shop key, named Piperis. At (2752.92, −3820.86) it falls beyond the corner towards the pavement, 5.37 m from the model door. The P marker in the photograph index, (2763, −3826), is within 0.3 m of the estimated shop centre. Retain P as the landmark location. If directing a visitor, link to the named OSM node. [E01, looking southwest](https://www.google.com/maps/@?api=1&map_action=pano&pano=Zp97EMofgCPsrIv5fH9JTA&heading=220) and [E02 looking west along the row](https://www.google.com/maps/@?api=1&map_action=pano&pano=6GAduXzfpmCOS2zj_94xeg&heading=245) help distinguish the corner from the adjoining display windows.
+
+Photo 33 faces the northwest corner. Left to right, the model has an inferred north shopfront, a curved canopy with recessed lights, columns, two circular lights set through angled porch walls, double doors with two fanlights, then two broad display windows on the west-facing return. The name above the entrance is shortened. The main front is oblique to both streets. The window wall lies at −76.7° from grid east. The door normal faces bearing 301.7°.
+
+MS8469 is a 113 m² U-shape with only a thin piece along the west wall and a broader eastern component. It misses most of the visible roof. Its eastern leg appears to include a second shop. [Aerial context](https://maps.apple.com/frame?z=19&map=satellite&center=37.13232%2C26.85384&span=0.0011%2C0.0016) shows the corner continuing from the north row to the west pavement. The near-square corner block, angled return and shared shop line are estimates. The visual comparison used [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) for orientation and context only. No imagery is supplied with the geometry.
+
+## Supermarket, Πυροβολικός, and National Bank
+
+[The island shopping guide](https://lerosisland.com/shops.html) explicitly places Pyrvolikos by the National Bank. [OSM 4307308990](https://www.openstreetmap.org/node/4307308990) labels a supermarket at (2768.55, −3847.71), 1.2 m from the model’s nominal shop centre. Its map name is Delicatessen. The curved sign in photo 35 supplies the Greek name. [OSM 4307338189](https://www.openstreetmap.org/node/4307338189) locates the bank 20.8 m to the east. [E22, looking west](https://www.google.com/maps/@?api=1&map_action=pano&pano=iRp5lUgC82mROAR-rX7UVA&heading=281) shows the bank row. [The historical guide](https://lerosisland.gr/en/listings/istorikos-tourismos/) identifies the tobacco warehouse site through reference to the bank. This cannot set the former warehouse boundary. Keep T for the historic search area.
+
+Photo 32 puts the yellow corner across the street from a red fascia and awning. In 34 and 36 the clock tower closes the westward view. On the right side the supermarket’s four recessed windows meet the white bank frontage. Photo 35 shows three red columns, two low steps, a glazed entrance inset behind the curved fascia and two further openings on the side towards the market. These views establish one continuous south frontage, aligned to the 1.865° bank edge. The southwest corner faces grid bearing 223.1°. The lettering, reduced glazing pattern, bank window widths and side return are interpretations. The party line at 15.21 m is inferred from the western end of the bank roof edge. MS39240 covers the bank and part of the supermarket. Its southwestern notch cuts across the observed supermarket. The replacement fills that gap with a one-storey volume. MS43513 is a different supermarket hundreds of metres west.
+
+## Integration and checks
+
+| Function | Suppress MS | Nominal shop centre | Estimated door | Centre WGS 84 | Parts / faces |
+| --- | --- | --- | --- | --- | --- |
+| `shops.piperis()` | 8469 | 2763.238, −3825.831 | 2757.270, −3824.015 | 26.85377651, 37.13234085 | 42 / 3077 |
+| `shops.supermarket()` | 39240 | 2768.968, −3846.576 | 2763.210, −3851.016 | 26.85384138, 37.13215393 | 62 / 3968 |
+
+Each builder appends to `forms.parts` in absolute XY at grade 0. The x and y delivered to the builder’s local drawing represent front and depth. The centres exclude adjoining tenants. The reconstructed corner radii are 4.10 m and 4.35 m. Treat openings and placement as several-metre estimates. Wall thicknesses, roof details and interior partitions are unsurveyed. No claim to ownership boundaries is implied.
+
+Each solid passed checks for non-zero face area, polygon validity and equal counts of directed edges in opposite directions. Orthographic depth checks included a street view and a higher three-quarter view. The convex hulls of all emitted XY vertices contain the respective detections and intersect no unrelated MS polygon. Clearances to the next unrelated detections are 1.83 m and 0.31 m. Nearest mapped road centrelines are 3.34 m and 4.85 m from the hulls. No road width is derived from these distances. All source lines refer to the repository Microsoft layer. Point and street map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

@@ -33,3 +33,8 @@ The mesh archive in this folder contains coordinates, faces and material labels 
 ## Beyond the market
 
 A [survey of the warehouse and barracks](harbour.md) changes two dimensions on the waterfront. The [Platanos and Agia Marina register](platanos.md) follows the library and town hall up to the square and distinguishes the old school from its successor.
+
+* [Five buildings at Gonia](townnames.md) include a former ice factory, an officers’ guesthouse and a customs office.
+* [Two corners at the market](shops.md) follow the line of shops from Piperis to the bank.
+* [Three field checks](outliers.md) locate the customs house at Agia Marina, test the position of the seaplane headquarters at Lepida and explain the two pins at Merikia.
+* [The cemetery at Temenia](temenia.md) has a known enclosure and a largely hidden chapel.
