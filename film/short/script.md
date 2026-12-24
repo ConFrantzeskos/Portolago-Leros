@@ -205,8 +205,8 @@ Facts: F31
 
 ### 19 · 2:46–2:58 · 12 s, 13.42
 
-**The same flat: the room beside the door, a curtain, a chair, the wall**  
-Light: One blade of sun between the shutters, on the floor.  
+**A workers' kitchen: the table laid, a chair, the wall**  
+Light: Daylight from one window.  
 Camera: Push toward the bare wall, 0.7 m in 12 s, 40 mm.  
 Sound: Orthodox chant, one voice over a held note, through the wall. At 10.5 s a siren begins to climb. Chant and tick stop on the cut.  
 Title, 2:46: Sunday 26 September 1943  
@@ -291,8 +291,8 @@ Facts: F45
 Light: Eight equal patches of sun on the floor, stretching toward the far wall.  
 Camera: Locked, 1.5 m high, 24 mm.  
 Sound: A ship's engine idling in the bay, through glass. No voices.  
-Title (silent version only), 4:05: 1958 / Three hundred psychiatric patients arrive by sea  
-Voice, 4:05.0: *Early in 1958 three hundred psychiatric patients came by sea, the first of thousands.*  
+Title (silent version only), 4:05: 1958 / The first psychiatric patients arrive by sea  
+Voice, 4:05.0: *In 1958 psychiatric patients came by sea, the first of thousands.*  
 Facts: F47, F48
 
 ### 28 · 4:13–4:23 · 10 s, 16.36
@@ -307,7 +307,7 @@ Facts: F50, F51
 
 ### 29 · 4:23–4:34 · 11 s, 16.54
 
-**A corridor in the naval hospital, doors open along one side**  
+**A corridor in the sailors' barracks, doors open along one side**  
 Light: Each door gives a bar of low sun. The end of the corridor is dark.  
 Camera: Walk, 5 m in 11 s, 1.6 m high, 24 mm. The light at the last door is not reached.  
 Sound: Footsteps on cement tiles. They stop two seconds before the shot does. Bowed metal.  

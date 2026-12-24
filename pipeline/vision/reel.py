@@ -83,54 +83,106 @@ def pixel(c, w, h, px, py, pz):
 
 
 @njit(cache=True, fastmath=True)
+def triangle(x0, y0, z0, x1, y1, z1, x2, y2, z2, most, out):
+    """Draw one triangle into the new view, keeping the nearest surface. out holds one over the distance."""
+    H, W = out.shape
+    a = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+    if a <= 1e-9:
+        return
+    xa, xb = max(0, int(np.ceil(min(x0, x1, x2) - 0.01))), min(W - 1, int(np.floor(max(x0, x1, x2) + 0.01)))
+    ya, yb = max(0, int(np.ceil(min(y0, y1, y2) - 0.01))), min(H - 1, int(np.floor(max(y0, y1, y2) + 0.01)))
+    if xb - xa > most or yb - ya > most:
+        return
+    a, r0, r1, r2 = 1 / a, 1 / z0, 1 / z1, 1 / z2
+    # The shares of the three corners change evenly along a row, so each row has one run of pixels inside.
+    s1, s2 = (y2 - y0) * a, -(y1 - y0) * a
+    s0 = -s1 - s2
+    rise = np.float32(s0 * r0 + s1 * r1 + s2 * r2)
+    for j in range(ya, yb + 1):
+        w1 = ((xa - x0) * (y2 - y0) - (x2 - x0) * (j - y0)) * a
+        w2 = ((x1 - x0) * (j - y0) - (xa - x0) * (y1 - y0)) * a
+        w0 = 1 - w1 - w2
+        lo, hi = 0.0, float(xb - xa)
+        for w, s in ((w0, s0), (w1, s1), (w2, s2)):
+            if s > 1e-12:
+                lo = max(lo, (-0.02 - w) / s)
+            elif s < -1e-12:
+                hi = min(hi, (-0.02 - w) / s)
+            elif w < -0.02:
+                hi = -1.0
+        if hi < lo:
+            continue
+        first, last = xa + int(np.ceil(lo)), xa + int(np.floor(hi))
+        r = np.float32(w0 * r0 + w1 * r1 + w2 * r2) - rise * np.float32(xa)
+        row = out[j]
+        for i in range(first, last + 1):
+            v = r + rise * np.float32(i)
+            row[i] = v if v > row[i] else row[i]
+
+
+@njit(cache=True, fastmath=True)
 def spread(depth, ck, ct, out):
-    """Carry a key's surfaces into the new view as small triangles, keeping the nearest."""
+    """Carry a key's surfaces into the new view as triangles, keeping the nearest.
+
+    Where a patch four pixels across is flat, two triangles do for all of it. Elsewhere every pixel has its own."""
     h, w = depth.shape
     H, W = out.shape
-    X, Y, Z = np.empty((2, w)), np.empty((2, w)), np.empty((2, w))
-    for y in range(h):
-        r = y & 1
-        for x in range(w):
-            p = point(ck, w, h, x, y, depth[y, x])
-            X[r, x], Y[r, x], Z[r, x] = pixel(ct, W, H, p[0], p[1], p[2])
-        if y == 0:
-            continue
-        q = 1 - r
-        for x in range(w - 1):
-            for t in range(2):
-                if t == 0:
-                    i0, i1, i2, d0, d1, d2 = (q, x), (q, x + 1), (r, x), depth[y - 1, x], depth[y - 1, x + 1], depth[y, x]
-                else:
-                    i0, i1, i2, d0, d1, d2 = (r, x + 1), (r, x), (q, x + 1), depth[y, x + 1], depth[y, x], depth[y - 1, x + 1]
-                lo, hi = min(d0, d1, d2), max(d0, d1, d2)
-                if hi > lo * 1.035 + 0.015:
-                    continue
-                z0, z1, z2 = Z[i0], Z[i1], Z[i2]
-                if z0 <= 0 or z1 <= 0 or z2 <= 0:
-                    continue
-                x0, x1, x2, y0, y1, y2 = X[i0], X[i1], X[i2], Y[i0], Y[i1], Y[i2]
-                a = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
-                if a <= 1e-9:
-                    continue
-                xa, xb = max(0, int(np.ceil(min(x0, x1, x2) - 0.01))), min(W - 1, int(np.floor(max(x0, x1, x2) + 0.01)))
-                ya, yb = max(0, int(np.ceil(min(y0, y1, y2) - 0.01))), min(H - 1, int(np.floor(max(y0, y1, y2) + 0.01)))
-                if xb - xa > 60 or yb - ya > 60:
-                    continue
-                for j in range(ya, yb + 1):
-                    for i in range(xa, xb + 1):
-                        w1 = ((i - x0) * (y2 - y0) - (x2 - x0) * (j - y0)) / a
-                        w2 = ((x1 - x0) * (j - y0) - (i - x0) * (y1 - y0)) / a
-                        w0 = 1 - w1 - w2
-                        if w0 >= -0.02 and w1 >= -0.02 and w2 >= -0.02:
-                            z = 1 / (w0 / z0 + w1 / z1 + w2 / z2)
-                            if z < out[j, i]:
-                                out[j, i] = z
+    n = 4
+    X, Y, Z = np.empty((n + 1, w)), np.empty((n + 1, w)), np.empty((n + 1, w))
+    ready = np.zeros((n + 1, w), np.uint8)
+    for top in range(0, h - 1, n):
+        high = min(n, h - 1 - top)
+        ready[:] = 0
+        for left in range(0, w - 1, n):
+            wide = min(n, w - 1 - left)
+            d00, d01, d10, d11 = depth[top, left], depth[top, left + wide], depth[top + high, left], depth[top + high, left + wide]
+            lo, hi = min(d00, d01, d10, d11), max(d00, d01, d10, d11)
+            flat = hi < lo * 1.035 + 0.015
+            if flat:
+                r00, r01, r10, r11 = 1 / d00, 1 / d01, 1 / d10, 1 / d11
+                if abs(r00 + r11 - r01 - r10) > 2.4e-3 * r00:
+                    flat = False
+                for j in range(high + 1):
+                    if not flat:
+                        break
+                    v = j / high
+                    for i in range(wide + 1):
+                        u = i / wide
+                        r = (r00 * (1 - u) + r01 * u) * (1 - v) + (r10 * (1 - u) + r11 * u) * v
+                        if abs(depth[top + j, left + i] * r - 1) > 1.1e-3:
+                            flat = False
+                            break
+            for j in range(0, high + 1, high if flat else 1):
+                for i in range(left, left + wide + 1, wide if flat else 1):
+                    if not ready[j, i]:
+                        p = point(ck, w, h, i, top + j, depth[top + j, i])
+                        X[j, i], Y[j, i], Z[j, i] = pixel(ct, W, H, p[0], p[1], p[2])
+                        ready[j, i] = 1
+            if flat:
+                a, b, c, d = (0, left), (0, left + wide), (high, left), (high, left + wide)
+                if Z[a] > 0 and Z[b] > 0 and Z[c] > 0 and Z[d] > 0:
+                    triangle(X[a], Y[a], Z[a], X[b], Y[b], Z[b], X[c], Y[c], Z[c], 240, out)
+                    triangle(X[d], Y[d], Z[d], X[c], Y[c], Z[c], X[b], Y[b], Z[b], 240, out)
+                continue
+            for j in range(high):
+                for x in range(left, left + wide):
+                    a, b, c, d = (j, x), (j, x + 1), (j + 1, x), (j + 1, x + 1)
+                    da, db, dc, dd = depth[top + j, x], depth[top + j, x + 1], depth[top + j + 1, x], depth[top + j + 1, x + 1]
+                    if Z[a] > 0 and Z[b] > 0 and Z[c] > 0 and max(da, db, dc) <= min(da, db, dc) * 1.035 + 0.015:
+                        triangle(X[a], Y[a], Z[a], X[b], Y[b], Z[b], X[c], Y[c], Z[c], 60, out)
+                    if Z[d] > 0 and Z[b] > 0 and Z[c] > 0 and max(dd, db, dc) <= min(dd, db, dc) * 1.035 + 0.015:
+                        triangle(X[d], Y[d], Z[d], X[c], Y[c], Z[c], X[b], Y[b], Z[b], 60, out)
 
 
 @njit(cache=True, fastmath=True)
 def fill(z):
-    """Close gaps with the farther of the surfaces on either side, first along rows and then down columns."""
+    """Close gaps with the farther of the surfaces on either side, first along rows and then down columns.
+
+    It comes in as one over the distance and leaves as the distance."""
     h, w = z.shape
+    for y in range(h):
+        for x in range(w):
+            z[y, x] = 1 / z[y, x] if z[y, x] > 0 else np.float32(1e30)
     for y in range(h):
         x = 0
         while x < w:
@@ -420,7 +472,7 @@ def heights(rgb, depth, c):
     return out
 
 
-STORE, STILL, HIGH = {}, {}, {}
+STORE, STILL, HIGH, PAIR = {}, {}, {}, {}
 
 
 def key(folder, name, i):
@@ -451,13 +503,15 @@ def rebuild(folder, shot, t, width, step=2):
     if same and same in STILL:
         z, out = STILL[same]
     else:
-        z = np.full((height * step, width * step), 1e30)
+        z = np.zeros((height * step, width * step), np.float32)
         for k in range(len(pair)):
             spread(loaded[k][3], cams[k], ct, z)
         fill(z)
         out = np.empty((height, width, 3), np.float32)
-        light, far, whole = (loaded[0][j][None] if len(pair) == 1 else np.stack([k[j] for k in loaded]) for j in range(3))
-        gather(z, ct, light, far, whole, cams, share, step, out)
+        if (name, *pair) not in PAIR:
+            PAIR.clear()
+            PAIR[(name, *pair)] = [np.stack([k[j] for k in loaded]) for j in range(3)]
+        gather(z, ct, *PAIR[(name, *pair)], cams, share, step, out)
         out = out * out
         if same:
             STILL.clear()
