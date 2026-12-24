@@ -12,6 +12,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
+from shapely import GEOSException, constrained_delaunay_triangles
 from shapely.geometry import MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -128,7 +129,19 @@ def triangles(poly):
         k = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
         if abs(k) > 1e-10:
             out.append([flat[i][:2] for i in ((a, b, c) if k > 0 else (a, c, b))])
+    # Blender's routine now and then loses a triangle where many openings line up. Then use one that never does.
+    if abs(sum(area(t) for t in out) - poly.area) > 1e-7 + 1e-6 * poly.area:
+        try:
+            out = [t if area(t) > 0 else t[::-1] for t in ([c[:2] for c in t.exterior.coords[:3]] for t in constrained_delaunay_triangles(poly.buffer(0)).geoms)]
+        except GEOSException:
+            pass   # an outline that touches itself: the first answer is the better one
     return out
+
+
+def area(t):
+    """Signed area of a triangle, positive when it runs anticlockwise."""
+    (ax, ay), (bx, by), (cx, cy) = t
+    return ((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) / 2
 
 
 class Body:

@@ -22,7 +22,7 @@ A film or picture appears when its file exists. Until then the page shows a map 
 | `media/film/portolago-film.jpg` | 1920 × 1080. Also fills the opening screen, with the title at lower left |
 | `media/walks/<key>.mp4` | 1920 × 1080, as above |
 | `media/walks/<key>.jpg` | 1920 × 1080 |
-| `media/stills/<key>-<view>.jpg` | 2560 × 1440 |
+| `media/stills/<key>-<view>.jpg` | 1920 × 1080 |
 | `media/stills/<key>-<view>-800.jpg` | 800 × 450 |
 | `media/compare/<key>-drawing.jpg` | Any shape, about 2400 wide |
 | `media/compare/<key>-model.jpg` | Same size and framing as the drawing |

@@ -28,6 +28,7 @@ import light
 import materials as M
 import moves
 import gum
+from hospital import settle
 from kit import Body
 
 ROOT = HERE.parents[1]
@@ -819,6 +820,7 @@ def build(names):
                 drop(old)
             before = set(bpy.data.objects)
             made, _, objects = model.build(key)
+            objects = [settle(o) if o.type == "MESH" else o for o in objects]   # bevels can bend the shading of large walls
             made.name = f"{p['site']} as designed • {key}"
             if key in ("ginnasio", "airmen"):
                 # Drawn and never built, with no known site: seen in their own shots alone.

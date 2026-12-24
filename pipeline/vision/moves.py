@@ -62,7 +62,7 @@ FILM = [
     shot("film-09", "palazzina-06", 6, [(0, (26.5, -3.8, 1.5), (21.0, 5.6, 3.2), 32), (6, (26.3, -3.4, 2.7), (21.0, 5.6, 3.9), 32)], 16.1, sky="clear"),
     shot("film-10", "grid", 8, [(0, (2655, -3692, 23.5), (2682, -3730, 5), 35), (8, (2659.4, -3696, 23.5), (2686, -3734, 5), 35)], 8.3, sky="blue"),
     shot("film-11", "regina", 7, drift((1.5, -17.5, 1.1), (0.0, -3.0, 2.3), 34, (0, 0.10, 0), 7), 8.6, sky="blue"),
-    shot("film-12", "market", 13, [(0, (-20.6, 22.6, 1.6), (-16.6, 16.6, 2.45), 32), (13, (-10.0, 21.2, 1.6), (-6.0, 15.2, 2.45), 32)], 17.0, sky="clear"),
+    shot("film-12", "market", 13, [(0, (-20.6, 22.6, 1.6), (-16.6, 16.6, 2.45), 32), (13, (-10.0, 21.2, 1.6), (-6.0, 15.2, 2.45), 32)], 17.0, sky="clear", trim=-0.4, times=[0, 4.333, 6.5, 8.667, 13]),
     shot("film-13", "market", 7, [(0, (-9.0, -34.0, 1.6), (-18.0, -8.0, 4.4), 30), (7, (-9.0, -33.7, 1.6), (-17.6, -6.0, 13.6), 32)], 10.2, sky="high"),
     shot("film-14", "market", 10, ring(8.7, 200, 246, 176), 11.3, sky="high", trim=0.2),
     shot("film-15", "hotel", 14, [(0, (34.4, 3.1, 1.6), (20.0, 2.6, 2.1), 30), (14, (27.2, 3.1, 1.6), (12.0, 2.5, 1.9), 30)], 11.8, sky="high"),
@@ -84,7 +84,7 @@ FILM = [
     shot("film-31", "airmen", 5, drift((21.95, -49.0, 1.95), (21.95, 0.0, 5.4), 38, (0, 0.12, 0), 5), 17.3, sky="clear low"),
     shot("film-32", "club", 8, [(0, (6.6, 24.8, 1.6), (-7.2, 3.6, 4.9), 32), (4, (4.4, 23.8, 1.6), (-8.0, 3.4, 4.9), 32), (8, (2.1, 22.7, 1.6), (-9.0, 3.2, 4.8), 32)], 17.5, sky="clear low"),
     shot("film-33", "school", 11, [(0, (72, -14, 4.0), (49, 14, 5.0), 28), (6, (80, -21, 9), (48, 15, 4.4), 28), (11, (90, -29, 17), (44, 16, 3.4), 29)], 17.9, sky="first", lamps=1.0),
-    shot("film-34", "hotel", 8, drift((66.0, 19.0, 1.65), (39.0, -0.4, 6.6), 30, (-0.10, 0.03, 0)), 18.45, sky="dusk", lamps=1.0, trim=-0.5),
+    shot("film-34", "hotel", 8, drift((66.0, 19.0, 1.65), (39.0, -0.4, 6.6), 30, (-0.10, 0.03, 0)), 18.45, sky="dusk", lamps=1.0, trim=-0.2, warmth=-0.6),
     shot("film-35", "market", 9, [(0, (-30.0, -20.0, 1.6), (-20.0, -9.0, 2.6), 30), (9, (-30.0, -20.0, 1.6), (-19.0, -6.0, 13.0), 32)], 18.55, sky="dusk", lamps=1.0, trim=-0.6),
     shot("film-36", "cinema", 5, drift((-17.6, 58.6, 1.5), (-7.9, 37.0, 5.0), 29, (0.06, -0.08, 0), 5), 18.75, sky="dusk", lamps=1.0, trim=0.2),
     shot("film-37", "grid", 9, BAY, 19.1, sky="dusk", trim=-1.6, sea=0.006, lamps=1.0, warmth=-0.6),
@@ -154,7 +154,7 @@ def table(sites):
         way = sum(hypot(*(b - a for a, b in zip(p[1], q[1]))) + 0.12 * hypot(*(b - a for a, b in zip(p[2], q[2]))) for p, q in zip(s["keys"], s["keys"][1:]))
         rise = max(abs(k[2][2] - k[1][2]) / max(0.1, hypot(k[2][0] - k[1][0], k[2][1] - k[1][1])) for k in s["keys"])
         level = s.get("level", rise < 0.36)
-        count = s.get("count") or (1 if way < 0.4 else max(3, min(6, round(way / 1.7) + 1)))
+        count = len(s["times"]) if s.get("times") else s.get("count") or (1 if way < 0.4 else max(3, min(6, round(way / 1.7) + 1)))
         out[s["shot"]] = dict({k: v for k, v in s.items() if k not in ("shot", "site")}, name=s["shot"], place=s["site"], matrix=place, level=level, count=count)
     return out
 

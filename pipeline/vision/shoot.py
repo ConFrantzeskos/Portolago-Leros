@@ -199,8 +199,8 @@ def moving_one(scene, sites, name, spec, out):
     show(name, spec.get("place", ""))
     light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
     lamps(scene, spec.get("lamps", 0.0))
-    n = spec.get("count", 5)
-    times = [spec["seconds"] * i / (n - 1) for i in range(n)] if n > 1 else [0.0]
+    n = len(spec["times"]) if spec.get("times") else spec.get("count", 5)
+    times = spec.get("times") or ([spec["seconds"] * i / (n - 1) for i in range(n)] if n > 1 else [0.0])
     cams, o = [camera_row(spec, t) for t in times], camera(scene)
     # Each key reaches a little past the frame, so that nothing is missing at the edges between keys.
     wide = 1.05
@@ -223,8 +223,10 @@ def moving_one(scene, sites, name, spec, out):
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
         r.resolution_percentage, r.filepath = 200, str(deep_file)
         cy.samples, cy.use_denoising, cy.max_bounces, cy.filter_width, r.image_settings.color_depth = 1, False, 0, 0.01, "32"
+        # Only the distance matters here, so no ray need look for a light.
+        how, cy.direct_light_sampling_type = cy.direct_light_sampling_type, "FORWARD_PATH_TRACING"
         bpy.ops.render.render(write_still=True)
-        cy.filter_width = 1.5
+        cy.filter_width, cy.direct_light_sampling_type = 1.5, how
         far = distance()
         np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(read(far)[..., 0], 60000).astype(np.float16))
         os.replace(folder / f"{i:02d}.part.npz", done)

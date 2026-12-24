@@ -169,9 +169,9 @@ def spread(depth, ck, ct, out):
                     a, b, c, d = (j, x), (j, x + 1), (j + 1, x), (j + 1, x + 1)
                     da, db, dc, dd = depth[top + j, x], depth[top + j, x + 1], depth[top + j + 1, x], depth[top + j + 1, x + 1]
                     if Z[a] > 0 and Z[b] > 0 and Z[c] > 0 and max(da, db, dc) <= min(da, db, dc) * 1.035 + 0.015:
-                        triangle(X[a], Y[a], Z[a], X[b], Y[b], Z[b], X[c], Y[c], Z[c], 60, out)
+                        triangle(X[a], Y[a], Z[a], X[b], Y[b], Z[b], X[c], Y[c], Z[c], 9, out)
                     if Z[d] > 0 and Z[b] > 0 and Z[c] > 0 and max(dd, db, dc) <= min(dd, db, dc) * 1.035 + 0.015:
-                        triangle(X[d], Y[d], Z[d], X[c], Y[c], Z[c], X[b], Y[b], Z[b], 60, out)
+                        triangle(X[d], Y[d], Z[d], X[c], Y[c], Z[c], X[b], Y[b], Z[b], 9, out)
 
 
 @njit(cache=True, fastmath=True)
@@ -247,10 +247,81 @@ def unmixed(fine):
 
 
 @njit(cache=True, fastmath=True)
+def look(k, p, rgb, depth, whole, cams):
+    """What key k shows at a point: its colour, how well it sees the point, and how clean the sample is."""
+    h, w = depth.shape[1:]
+    x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
+    if d <= 0 or x < 0 or y < 0 or x > w - 1 or y > h - 1:
+        edge = 1e-7
+        x, y = min(max(x, 0.0), w - 1.001), min(max(y, 0.0), h - 1.001)
+    else:
+        edge = min(1.0, 0.02 + min(x, y, w - 1 - x, h - 1 - y) / 24)
+    i, j = int(x), int(y)
+    near, clean = 1e9, True
+    for jj in range(j, min(j + 2, h)):
+        for ii in range(i, min(i + 2, w)):
+            near = min(near, abs(depth[k, jj, ii] - d) / max(d, 1e-3))
+            clean = clean and whole[k, jj, ii] == 1
+    seen = edge * (1.0 if near < 0.012 else max(1e-5, 1 - (near - 0.012) / 0.02) if near < 0.032 else 1e-5)
+    v0 = v1 = v2 = 0.0
+    if not clean:
+        # Beside an outline, take the colour from this surface alone, a pixel or two further in.
+        got = 0.0
+        for jj in range(max(j - 2, 0), min(j + 4, h)):
+            for ii in range(max(i - 2, 0), min(i + 4, w)):
+                if whole[k, jj, ii] == 1 and abs(depth[k, jj, ii] - d) < 0.025 * d + 0.02:
+                    f = np.exp(-1.1 * ((ii - x) ** 2 + (jj - y) ** 2))
+                    v0 += f * rgb[k, jj, ii, 0]
+                    v1 += f * rgb[k, jj, ii, 1]
+                    v2 += f * rgb[k, jj, ii, 2]
+                    got += f
+        if got > 1e-9:
+            return v0 / got, v1 / got, v2 / got, seen, 0.35
+        v0 = v1 = v2 = 0.0
+    a, c = cubic(x - i), cubic(y - j)
+    for jj in range(4):
+        yy = min(max(j + jj - 1, 0), h - 1)
+        for ii in range(4):
+            xx = min(max(i + ii - 1, 0), w - 1)
+            f = c[jj] * a[ii]
+            v0 += f * rgb[k, yy, xx, 0]
+            v1 += f * rgb[k, yy, xx, 1]
+            v2 += f * rgb[k, yy, xx, 2]
+    return v0, v1, v2, seen, 1.0 if clean else 0.12
+
+
+@njit(cache=True, fastmath=True)
+def behind(k, p, rgb, depth, whole, cams):
+    """Nobody sees this point because something near stands in front of it. Carry on what shows on either side of that thing."""
+    h, w = depth.shape[1:]
+    x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
+    if d <= 0:
+        return 0.0, 0.0, 0.0, 0.0
+    i, j = int(min(max(x, 0.0), w - 1.0)), int(min(max(y, 0.0), h - 1.0))
+    v0 = v1 = v2 = total = 0.0
+    for way in (-1, 1):
+        for n in range(1, 420):
+            ii = i + way * n
+            if ii < 0 or ii >= w:
+                break
+            if whole[k, j, ii] == 1 and depth[k, j, ii] > 0.96 * d:
+                f = 1.0 / n
+                v0 += f * rgb[k, j, ii, 0]
+                v1 += f * rgb[k, j, ii, 1]
+                v2 += f * rgb[k, j, ii, 2]
+                total += f
+                break
+    return v0, v1, v2, total
+
+
+@njit(cache=True, fastmath=True)
 def gather(z, ct, rgb, depth, whole, cams, share, step, out):
-    """Colour the new view from the keys that can see each point. step is the oversampling."""
+    """Colour the new view from the keys that can see each point. step is the oversampling.
+
+    The first keys are those either side in time. The rest are asked only about points that neither of them can see."""
     H, W = z.shape
-    n, h, w = depth.shape
+    n = depth.shape[0]
+    pair = min(n, 2)
     oh, ow = H // step, W // step
     for oy in range(oh):
         for ox in range(ow):
@@ -270,57 +341,26 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
                         Y, X = float(oy * step + sy), float(ox * step + sx)
                         d = z[oy * step + sy, ox * step + sx]
                     p = point(ct, W, H, X, Y, d)
-                    r = g = b = total = 0.0
-                    for k in range(n):
-                        if share[k] <= 0:
-                            continue
-                        x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
-                        if d <= 0 or x < 0 or y < 0 or x > w - 1 or y > h - 1:
-                            edge = 1e-7
-                            x, y = min(max(x, 0.0), w - 1.001), min(max(y, 0.0), h - 1.001)
-                        else:
-                            edge = min(1.0, 0.02 + min(x, y, w - 1 - x, h - 1 - y) / 24)
-                        i, j = int(x), int(y)
-                        near, clean = 1e9, True
-                        for jj in range(j, min(j + 2, h)):
-                            for ii in range(i, min(i + 2, w)):
-                                near = min(near, abs(depth[k, jj, ii] - d) / max(d, 1e-3))
-                                clean = clean and whole[k, jj, ii] == 1
-                        seen = 1.0 if near < 0.012 else max(1e-5, 1 - (near - 0.012) / 0.02) if near < 0.032 else 1e-5
-                        q = share[k] * edge * seen
-                        if not clean:
-                            # Beside an outline, take the colour from this surface alone, a pixel or two further in.
-                            v0 = v1 = v2 = got = 0.0
-                            for jj in range(max(j - 2, 0), min(j + 4, h)):
-                                for ii in range(max(i - 2, 0), min(i + 4, w)):
-                                    if whole[k, jj, ii] == 1 and abs(depth[k, jj, ii] - d) < 0.025 * d + 0.02:
-                                        f = np.exp(-1.1 * ((ii - x) ** 2 + (jj - y) ** 2))
-                                        v0 += f * rgb[k, jj, ii, 0]
-                                        v1 += f * rgb[k, jj, ii, 1]
-                                        v2 += f * rgb[k, jj, ii, 2]
-                                        got += f
-                            if got > 1e-9:
-                                q *= 0.35
-                                r += q * v0 / got
-                                g += q * v1 / got
-                                b += q * v2 / got
-                                total += q
-                                continue
-                            q *= 0.12
-                        a, c = cubic(x - i), cubic(y - j)
-                        v0 = v1 = v2 = 0.0
-                        for jj in range(4):
-                            yy = min(max(j + jj - 1, 0), h - 1)
-                            for ii in range(4):
-                                xx = min(max(i + ii - 1, 0), w - 1)
-                                f = c[jj] * a[ii]
-                                v0 += f * rgb[k, yy, xx, 0]
-                                v1 += f * rgb[k, yy, xx, 1]
-                                v2 += f * rgb[k, yy, xx, 2]
-                        r += q * v0
-                        g += q * v1
-                        b += q * v2
-                        total += q
+                    r = g = b = total = best = 0.0
+                    for k in range(pair):
+                        v0, v1, v2, seen, trust = look(k, p, rgb, depth, whole, cams)
+                        q = share[k] * seen * trust
+                        best = max(best, seen)
+                        r, g, b, total = r + q * v0, g + q * v1, b + q * v2, total + q
+                    if best < 1e-3:
+                        t0 = t1 = t2 = more = 0.0
+                        for k in range(pair, n):
+                            v0, v1, v2, seen, trust = look(k, p, rgb, depth, whole, cams)
+                            if seen > 1e-3 and trust > 0.2:
+                                q = share[k] * seen * trust
+                                t0, t1, t2, more = t0 + q * v0, t1 + q * v1, t2 + q * v2, more + q
+                        if more <= 0:
+                            for k in range(pair):
+                                v0, v1, v2, q = behind(k, p, rgb, depth, whole, cams)
+                                f = share[k] + 0.02
+                                t0, t1, t2, more = t0 + f * v0, t1 + f * v1, t2 + f * v2, more + f * q
+                        if more > 0:
+                            r, g, b, total = t0, t1, t2, more
                     s0 += r / total
                     s1 += g / total
                     s2 += b / total
@@ -478,7 +518,7 @@ STORE, STILL, HIGH, PAIR = {}, {}, {}, {}
 def key(folder, name, i):
     """Load a key picture. Light is stored as a square root so that resampling does not ring at bright edges."""
     if (name, i) not in STORE:
-        while len(STORE) > 3:
+        while len(STORE) > 5:
             STORE.pop(next(iter(STORE)))
         a = np.load(Path(folder) / name / f"{i:02d}.npz")
         fine = np.clip(a["z"].astype(np.float32), 0.02, 30000)
@@ -494,9 +534,10 @@ def rebuild(folder, shot, t, width, step=2):
     u = float(np.clip((t - times[i]) / (times[i + 1] - times[i]), 0, 1)) if len(pair) > 1 else 0.0
     u = u * u * (3 - 2 * u)
     share = np.array([1 - u, u][:len(pair)]) + 1e-4
+    others = sorted((k for k in range(len(times)) if k not in pair), key=lambda k: abs(2 * times[k] - times[pair[0]] - times[pair[-1]]))[:3]
     height = width * shot["size"][1] // shot["size"][0]
     loaded = [key(folder, name, k) for k in pair]
-    cams = np.array([shot["cams"][k] for k in pair])
+    cams = np.array([shot["cams"][k] for k in pair + others])
     ct = camera(shot, t)
     # A camera that never moves sees the same thing in every frame, apart from the sea.
     same = (name, width) if len(shot["times"]) == 1 and len(shot["keys"]) == 1 else None
@@ -510,7 +551,8 @@ def rebuild(folder, shot, t, width, step=2):
         out = np.empty((height, width, 3), np.float32)
         if (name, *pair) not in PAIR:
             PAIR.clear()
-            PAIR[(name, *pair)] = [np.stack([k[j] for k in loaded]) for j in range(3)]
+            PAIR[(name, *pair)] = [np.stack([k[j] for k in loaded + [key(folder, name, o) for o in others]]) for j in range(3)]
+        share = np.concatenate([share, [1 / (0.5 + abs(times[k] - t)) for k in others]])
         gather(z, ct, *PAIR[(name, *pair)], cams, share, step, out)
         out = out * out
         if same:
@@ -519,7 +561,7 @@ def rebuild(folder, shot, t, width, step=2):
     if same:
         out = out.copy()
     if shot.get("sea", 0.010) > 0:
-        best = int(np.argmax(share))
+        best = int(np.argmax(share[:len(pair)]))
         rgb, far = loaded[best][:2]
         # The sun's direction and strength, then the light coming up out of the water itself.
         sun = np.array([*shot.get("sun_way", [0, 0, -1]), *shot.get("sun_light", [0, 0, 0]), *(np.array([0.006, 0.026, 0.034]) * shot.get("daylight", 1.0))], np.float64)
@@ -563,8 +605,8 @@ def segment(job):
     for f in range(first, last):
         t = shot["seconds"] * f / total
         lin = still if still is not None else rebuild(folder, shot, t, width)
-        if len(shot["times"]) == 1 and len(shot["keys"]) == 1 and shot.get("sea", 0.010) <= 0:
-            still = lin
+        if f == first and len(shot["times"]) == 1 and len(shot["keys"]) == 1 and np.array_equal(lin, rebuild(folder, shot, t + 0.7, width)):
+            still = lin   # a camera on its tripod with no water in view: only the grain moves
         pipe.stdin.write(develop(lin, a + (b - a) * f / total, shot.get("warmth", 0.0), seed=f, colour=shot.get("colour", 0.95)).tobytes())
     pipe.stdin.close()
     if pipe.wait():
