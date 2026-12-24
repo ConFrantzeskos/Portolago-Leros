@@ -371,8 +371,8 @@ def coping(b, path, t, z, mat, out=0.05, high=0.14):
                      (out + 0.03, z + high), (-t - out, z + high)], mat)
 
 
-def stone(b, path, s0, s1, z0, z1, d, mat, rnd):
-    """One hand-squared stone: uneven edges and a face that is never quite flat."""
+def stone(b, path, s0, s1, z0, z1, d, mat, rnd, swell=0.006):
+    """One hand-squared stone: uneven edges and a face that is never quite flat. swell sets how rough the face is."""
     nx, nz = max(2, round((s1 - s0) / 0.09)), max(2, round((z1 - z0) / 0.07))
     jog = lambda k: rnd.uniform(-k, k)
     grid = []
@@ -382,7 +382,7 @@ def stone(b, path, s0, s1, z0, z1, d, mat, rnd):
             rim = i in (0, nx) or j in (0, nz)
             s = s0 + (s1 - s0) * i / nx + (jog(0.003) if 0 < i < nx else jog(0.0025))
             z = z0 + (z1 - z0) * j / nz + jog(0.003)
-            row.append((s, z, d - (0.010 + abs(jog(0.004)) if rim else -abs(jog(0.006)))))
+            row.append((s, z, d - (0.010 + abs(jog(0.004)) if rim else -(rnd.uniform(0.2, 1) * swell if swell > 0.008 else abs(jog(0.006))))))
         grid.append(row)
     p = [[path.map(max(0, min(path.length, s)), z, e) for s, z, e in row] for row in grid]
     for i in range(nx):
@@ -394,7 +394,7 @@ def stone(b, path, s0, s1, z0, z1, d, mat, rnd):
         b.face([p[a[0]][a[1]], back(a), back(c), p[c[0]][c[1]]], mat)
 
 
-def ashlar(b, path, z0, z1, mat, seed=1, out=0.045, joint=0.014, holes=()):
+def ashlar(b, path, z0, z1, mat, seed=1, out=0.045, joint=0.014, holes=(), swell=0.006):
     """Squared rubble in uneven courses, laid stone by stone in front of the wall face."""
     rnd = random.Random(seed)
     b.panel(path, box(0, z0, path.length, z1).difference(unary_union(list(holes)) if holes else Polygon()), out * 0.55, -0.02, "mortar", "mortar", "mortar", "mortar", step=4)
@@ -414,7 +414,7 @@ def ashlar(b, path, z0, z1, mat, seed=1, out=0.045, joint=0.014, holes=()):
             proud = out + rnd.uniform(-0.012, 0.012)
             split = rnd.random() < 0.18 and high > 0.2
             for lo, hi in ([(z, z + high / 2), (z + high / 2, z + high)] if split else [(z, z + high)]):
-                stone(b, path, a, c, lo + joint / 2, hi - joint / 2, proud, mat, rnd)
+                stone(b, path, a, c, lo + joint / 2, hi - joint / 2, proud, mat, rnd, swell)
         z += high
 
 

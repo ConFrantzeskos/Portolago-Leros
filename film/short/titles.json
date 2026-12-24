@@ -1,0 +1,303 @@
+{
+ "film": "Pleasant and Smiling",
+ "seconds": 354,
+ "fps": 24,
+ "frames": 8496,
+ "use": "both: shown in every version. silent: added only when there is no voice. In the voiced version no title repeats the narration.",
+ "style": "One size, one weight, lower left, white at 90%. The date takes its own line. Fade in 0.6 s, out 0.8 s, inside the times given. No animation, no box.",
+ "native_check": "No Greek or Italian line has been read by a native speaker. Lines with real doubt name the language in native_check and say what to ask in check_note. The rest are dates and plain phrases, and want a quick reading too.",
+ "titles": [
+  {
+   "id": "T01",
+   "shot": 3,
+   "start": 23.0,
+   "end": 28.5,
+   "use": "both",
+   "en": "Pleasant and Smiling",
+   "it": "Gradevole e ridente",
+   "el": "Ευχάριστη και γελαστή",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Is γελαστή natural for a town, or would χαμογελαστή or φαιδρή serve better? The Italian is Lago's own wording."
+  },
+  {
+   "id": "T02",
+   "shot": 4,
+   "start": 31.0,
+   "end": 35.5,
+   "use": "silent",
+   "en": "1923\nA seaplane base at Lepida",
+   "it": "1923\nUn idroscalo a Lepida",
+   "el": "1923\nΒάση υδροπλάνων στα Λέπιδα",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Local usage: στα Λέπιδα or στη Λέπιδα."
+  },
+  {
+   "id": "T03",
+   "shot": 5,
+   "start": 42.0,
+   "end": 47.0,
+   "use": "silent",
+   "en": "The land is taken by decree",
+   "it": "La terra è tolta per decreto",
+   "el": "Η γη αφαιρείται με διάταγμα",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Legal register: tolta or espropriata; αφαιρείται or απαλλοτριώνεται."
+  },
+  {
+   "id": "T04",
+   "shot": 6,
+   "start": 55.2,
+   "end": 61.6,
+   "use": "both",
+   "en": "“A small town, military in character\nbut pleasant and smiling.”\nMario Lago, governor, to Mussolini, 1932",
+   "it": "«Una piccola città a carattere militare\nma gradevole e ridente»\nMario Lago, governatore, a Mussolini, 1932",
+   "el": "«Μια μικρή πόλη με στρατιωτικό χαρακτήρα,\nαλλά ευχάριστη και γελαστή»\nΜάριο Λάγκο, κυβερνήτης, προς τον Μουσολίνι, 1932",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Translated from the Italian. The Italian quotation is from the source and must not be altered."
+  },
+  {
+   "id": "T05",
+   "shot": 11,
+   "start": 91.5,
+   "end": 96.0,
+   "use": "silent",
+   "en": "The Unknown Soldier, in bronze",
+   "it": "Il Milite Ignoto, in bronzo",
+   "el": "Ο Άγνωστος Στρατιώτης, σε μπρούντζο",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Μπρούντζο or χαλκό for a bronze figure."
+  },
+  {
+   "id": "T06",
+   "shot": 13,
+   "start": 111.5,
+   "end": 116.0,
+   "use": "silent",
+   "en": "Rodolfo Petracco and Armando Bernabiti,\narchitects",
+   "it": "Rodolfo Petracco e Armando Bernabiti,\narchitetti",
+   "el": "Ροντόλφο Πετράκο και Αρμάντο Μπερναμπίτι,\nαρχιτέκτονες",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Usual Greek spelling of the architects' names: Πετράκο, Πετράκκο; Μπερναμπίτι."
+  },
+  {
+   "id": "T07",
+   "shot": 15,
+   "start": 128.0,
+   "end": 133.0,
+   "use": "both",
+   "en": "21 April 1938\nThe Albergo Roma opens",
+   "it": "21 aprile 1938\nApre l’Albergo Roma",
+   "el": "21 Απριλίου 1938\nΑνοίγει το Albergo Roma",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Article before the foreign name: το Albergo Roma."
+  },
+  {
+   "id": "T08",
+   "shot": 19,
+   "start": 166.6,
+   "end": 170.6,
+   "use": "both",
+   "en": "Sunday 26 September 1943",
+   "it": "Domenica 26 settembre 1943",
+   "el": "Κυριακή 26 Σεπτεμβρίου 1943",
+   "native_check": []
+  },
+  {
+   "id": "T09",
+   "shot": 19,
+   "start": 171.2,
+   "end": 176.0,
+   "use": "silent",
+   "en": "The liturgy from Athens, on a ship’s wireless",
+   "it": "La liturgia da Atene, alla radio di una nave",
+   "el": "Η λειτουργία από την Αθήνα, στον ασύρματο ενός πλοίου",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Wireless: radio or radiotelegrafo; ασύρματο or ραδιόφωνο."
+  },
+  {
+   "id": "T10",
+   "shot": 20,
+   "start": 182.5,
+   "end": 186.5,
+   "use": "silent",
+   "en": "The destroyer Vasilissa Olga\nwas sunk in this bay",
+   "it": "Il cacciatorpediniere Vasilissa Olga\nfu affondato in questa baia",
+   "el": "Το αντιτορπιλικό «Βασίλισσα Όλγα»\nβυθίστηκε σε αυτόν τον όρμο",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Navy usage for a ship's name after cacciatorpediniere and αντιτορπιλικό."
+  },
+  {
+   "id": "T11",
+   "shot": 22,
+   "start": 195.8,
+   "end": 200.0,
+   "use": "both",
+   "en": "16 November 1943\nThe garrison surrenders",
+   "it": "16 novembre 1943\nLa guarnigione si arrende",
+   "el": "16 Νοεμβρίου 1943\nΗ φρουρά παραδίδεται",
+   "native_check": []
+  },
+  {
+   "id": "T12",
+   "shot": 24,
+   "start": 215.6,
+   "end": 221.4,
+   "use": "both",
+   "en": "7 March 1948\nLeros joins Greece. The town is called Lakki.",
+   "it": "7 marzo 1948\nLero si unisce alla Grecia. La città si chiama Lakki.",
+   "el": "7 Μαρτίου 1948\nΗ Λέρος ενώνεται με την Ελλάδα. Η πόλη λέγεται Λακκί.",
+   "native_check": [
+    "el"
+   ],
+   "check_note": "Is πόλη right for Lakki, or οικισμός?"
+  },
+  {
+   "id": "T13",
+   "shot": 25,
+   "start": 224.0,
+   "end": 229.0,
+   "use": "silent",
+   "en": "They say the soldier was melted down\nto make a bell",
+   "it": "Si dice che il soldato sia stato fuso\nper farne una campana",
+   "el": "Λένε πως ο στρατιώτης λιώθηκε\nγια να γίνει καμπάνα",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "The hedge must stay: it is hearsay."
+  },
+  {
+   "id": "T14",
+   "shot": 26,
+   "start": 236.0,
+   "end": 241.0,
+   "use": "silent",
+   "en": "1949\nA technical school for boys, run by the army",
+   "it": "1949\nUna scuola tecnica per ragazzi, affidata all’esercito",
+   "el": "1949\nΤεχνική σχολή για αγόρια, υπό στρατιωτική διοίκηση",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Affidata all'esercito and υπό στρατιωτική διοίκηση: check that neither implies a military academy."
+  },
+  {
+   "id": "T15",
+   "shot": 27,
+   "start": 245.5,
+   "end": 250.5,
+   "use": "silent",
+   "en": "1958\nThree hundred psychiatric patients arrive by sea",
+   "it": "1958\nTrecento pazienti psichiatrici arrivano per mare",
+   "el": "1958\nΤριακόσιοι ψυχικά ασθενείς φτάνουν από τη θάλασσα",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Respectful present-day wording for the patients."
+  },
+  {
+   "id": "T16",
+   "shot": 28,
+   "start": 254.5,
+   "end": 259.0,
+   "use": "silent",
+   "en": "1967\nPolitical prisoners",
+   "it": "1967\nPrigionieri politici",
+   "el": "1967\nΠολιτικοί κρατούμενοι",
+   "native_check": []
+  },
+  {
+   "id": "T17",
+   "shot": 30,
+   "start": 275.0,
+   "end": 280.0,
+   "use": "both",
+   "en": "Drawn, and never built",
+   "it": "Disegnati, mai costruiti",
+   "el": "Σχεδιάστηκαν, δεν χτίστηκαν ποτέ",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Drawn in the sense of designed by an architect."
+  },
+  {
+   "id": "T18",
+   "shot": 34,
+   "start": 307.5,
+   "end": 312.0,
+   "use": "silent",
+   "en": "2026\nThe hotel is reported restored",
+   "it": "2026\nL’albergo risulta restaurato",
+   "el": "2026\nΤο ξενοδοχείο αναφέρεται ως αποκατεστημένο",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "The hedge must stay: newspapers report it restored. Risulta and αναφέρεται ως αποκατεστημένο may sound official; ask for a plainer wording."
+  },
+  {
+   "id": "T19",
+   "shot": 37,
+   "start": 330.5,
+   "end": 335.5,
+   "use": "silent",
+   "en": "Lepida, across the bay\nA camp for asylum seekers",
+   "it": "Lepida, oltre la baia\nUn campo per richiedenti asilo",
+   "el": "Λέπιδα, απέναντι\nΔομή για αιτούντες άσυλο",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "Campo and δομή carry different political weight from the English camp."
+  },
+  {
+   "id": "T20",
+   "shot": 38,
+   "start": 338.0,
+   "end": 343.5,
+   "use": "silent",
+   "en": "Planned for 1,200\n2,093 at the census of 2021",
+   "it": "Prevista per 1.200\n2.093 al censimento del 2021",
+   "el": "Σχεδιάστηκε για 1.200\n2.093 στην απογραφή του 2021",
+   "native_check": []
+  },
+  {
+   "id": "T21",
+   "shot": 38,
+   "start": 344.8,
+   "end": 350.2,
+   "use": "both",
+   "en": "The buildings are shown as they were designed.\nSome were finished later. Some were never built.",
+   "it": "Gli edifici appaiono come furono progettati.\nAlcuni furono finiti dopo. Altri non furono mai costruiti.",
+   "el": "Τα κτίρια εμφανίζονται όπως σχεδιάστηκαν.\nΚάποια ολοκληρώθηκαν αργότερα. Κάποια δεν χτίστηκαν ποτέ.",
+   "native_check": [
+    "it",
+    "el"
+   ],
+   "check_note": "End card. Read aloud for rhythm."
+  }
+ ]
+}

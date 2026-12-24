@@ -85,7 +85,18 @@ class Tree:
         d = self.add("ShaderNodeVectorMath", operation="DIVIDE")
         d.inputs[1].default_value = tuple(MEAN[name])
         self.links.new(socket, d.inputs[0])
-        return self.mix(colour, self.mix((1, 1, 1, 1), d.outputs[0], keep), 1.0, "MULTIPLY")
+        out = d.outputs[0]
+        if keep > 1:
+            # Above 1 the scan's own light and dark are pushed further apart.
+            grey, g = self.add("ShaderNodeRGBToBW"), self.add("ShaderNodeMath", operation="POWER")
+            g.inputs[1].default_value, keep = keep, 0.85
+            self.links.new(out, grey.inputs[0])
+            self.link(grey, g.inputs[0])
+            lift = self.add("ShaderNodeMath", operation="MINIMUM")
+            lift.inputs[1].default_value = 1.7
+            self.link(g, lift.inputs[0])
+            out = lift.outputs[0]
+        return self.mix(colour, self.mix((1, 1, 1, 1), out, keep), 1.0, "MULTIPLY")
 
     def noise(self, where, scale, detail=4, rough=0.55):
         n = self.add("ShaderNodeTexNoise")
@@ -151,9 +162,17 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
         t.link(at, s.inputs[0])
         run = t.noise(s, 1.0, 4, 0.6)
         colour = t.mix(colour, (0.84, 0.82, 0.78, 1), t.ramp(run.outputs[0], 0.60, 1.35), "MULTIPLY")
+        # Dust washed down by rain, in narrow streaks of different lengths.
+        s = t.add("ShaderNodeMapping")
+        s.inputs["Scale"].default_value = (17.0, 17.0, 0.35)
+        t.link(at, s.inputs[0])
+        thin = t.noise(s, 1.0, 5, 0.65)
+        colour = t.mix(colour, (0.80, 0.775, 0.72, 1), t.ramp(thin.outputs[0], 0.58, 1.05), "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
-    a = t.bump(trowel.outputs[0], 0.28 * grain, 0.010)
+    # No wall built by hand is flat: a slow wave, the float marks, then the sand itself.
+    wave = t.noise(at, 0.9, 3, 0.5)
+    a = t.bump(trowel.outputs[0], 0.28 * grain, 0.010, t.bump(wave.outputs[0], 0.55 * grain, 0.035))
     t.link(t.bump(disp, 0.55 * grain, 0.006, a), s.inputs["Normal"])
     return t.mat
 

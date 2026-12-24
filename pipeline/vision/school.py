@@ -25,19 +25,42 @@ BAYS = [6.49 + 2.48 * k for k in range(5)]
 OPEN, SPRING = 1.58, 7.95
 C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring court
 
+# Where the sheets sit on the island: a sheet point, the same point on the island grid,
+# the turn in degrees from sheet x to grid east, and the ground level. The model matches the
+# surveyed outline at the ring court, both ends of the portico and the far classrooms.
+SITES = {"school": dict(site="18", sheet=(54.40, 26.45), grid=(2939.15, -3984.9), turn=-102.67, level=2.04,
+                        plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 42), (-7, 42)], street=[(-60, -13.5), (74, -13.5), (74, -4.5), (-60, -4.5)])}
+VIEWS = dict(
+    sea=dict(at=(84, 1, 1.75), to=(52, 15.5, 4.6), lens=28, day="1939-03-21", hour=16.5),
+    street=dict(at=(66, -17, 1.75), to=(43, 10, 4.4), lens=28, day="1939-03-21", hour=16.5),
+    portico=dict(at=(51.0, -0.4, 1.7), to=(51.0, 12, 2.9), lens=26, hour=16.25),
+    close=dict(at=(50.6, 1.2, 1.6), to=(47.6, 5.2, 2.6), lens=45, hour=16.25),
+    fan=dict(at=(58.6, 9.6, 1.65), to=(53.3, 17.2, 0.7), lens=28, hour=16.25),
+    court=dict(at=(49.9, 26.45, 2.3), to=(58, 26.45, 2.7), lens=20, hour=14.0),
+    ring=dict(at=(60.3, 21.2, 2.3), to=(60.2, 30.5, 2.1), lens=22, hour=15.5),
+    row=dict(at=(8, -9, 1.7), to=(30, 6, 3.4), lens=26, day="1939-03-21", hour=16.5),
+    air=dict(at=(92, -28, 34), to=(42, 16, 2), lens=32, hour=16.0),
+    oratory=dict(at=(42.10, 7.75, 7.05), to=(42.10, 1.0, 7.30), lens=20, hour=17.3, stops=4.6, sky="clear low"),
+    chairs=dict(at=(44.8, 7.6, 7.1), to=(40.6, 2.6, 6.6), lens=20, hour=17.3, stops=4.6, sky="clear low"),
+    hall=dict(at=(48.9, 17.3, 2.35), to=(41.6, 11.0, 2.3), lens=20, stops=2.0),
+    stair=dict(at=(42.6, 14.9, 2.35), to=(43.6, 9.0, 3.3), lens=20, stops=2.0),
+    door=dict(at=(40.0, 11.9, 7.1), to=(40.6, 2.0, 7.0), lens=24, stops=2.0))
+
+
 
 def palette():
     return dict(
         wall=M.plaster("Wall white", "ece4d3"),
         inside=M.plaster("Interior white", "efeadf", grain=0.5, dust=0),
         ochre=M.plaster("Ochre reveal", "deb878", dust=0.3),
-        trim=M.plaster("Oxide red coping", "8a3d2c", rough=0.75, dust=0),
+        trim=M.plaster("Oxide red coping", "7f3d2e", rough=0.75, dust=0),
         stone=M.stone("Plinth limestone", "c9b795", "96866b"),
         kerb=M.stone("Dressed stone", "d0c6b0", "b3a68c", rough=0.7),
         mortar=M.ground("Mortar", "a89c86", "8d816c", height=0.002),
         joinery=M.paint("Blue joinery", "2f5a84"),
         door=M.paint("White door", "e6e2d4", 0.34),
         iron=M.paint("Wrought iron", "1d2022", 0.45, 0.4),
+        zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
         blind=M.paint("Roller blind", "c3ae84", 0.5),
         glass=M.glass(),
         yellow=M.cathedral("Yellow church glass", "f0cd6a"),
@@ -274,7 +297,7 @@ def upstairs(b, wood, mats):
     b.turned(c, 5.9, [(0, f + 2.4)] + [(0.16 * sin(pi * k / 12), f + 2.56 - 0.16 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.05, f + 2.73), (0, f + 2.74)], "milk", 28)
 
 
-def build():
+def build(key="school"):
     scene = bpy.context.scene
     group = bpy.data.collections.new("Scuola asilo")
     scene.collection.children.link(group)
@@ -309,7 +332,7 @@ def build():
         ledge(trims, street, c - 3.35, c + 3.35, 3.65, 0.50, 0.20, "wall")
         ledge(trims, street, c - 3.25, c + 3.25, 2.09, 0.16, 0.16, "wall", into=0.16)
     coping(trims, street, 0.45, LOW - CAP, "trim")
-    ashlar(plinth, street, 0, PT - 0.06, "stone", 3)
+    ashlar(plinth, street, 0, PT - 0.06, "stone", 3, swell=0.022)
     trims.block(street, 0, street.length, PT - 0.06, PT, 0.06, 0, "kerb")
 
     yard = Path.poly([(37.75, 13.10), (8.30, 13.10)])
@@ -318,7 +341,7 @@ def build():
     for s in lights:
         window(yard, s, 2.35, 2.80, 1.30, 4, 3, hood=0.35)
     coping(trims, yard, 0.40, LOW - CAP, "trim")
-    ashlar(plinth, yard, 0, PT - 0.06, "stone", 4)
+    ashlar(plinth, yard, 0, PT - 0.06, "stone", 4, swell=0.022)
 
     lav = Path(("line", (8.30, 13.10), (8.30, 14.85)), ("line", (8.30, 14.85), (2.075, 14.85)),
                ("arc", (2.075, 12.775), 2.075, 90, 270))
@@ -327,7 +350,7 @@ def build():
     for s in small:
         window(lav, s, 2.80, 0.95, 0.60, 2, 2)
     coping(trims, lav, 0.40, WC - CAP, "trim")
-    ashlar(plinth, lav, 0, PT - 0.06, "stone", 5)
+    ashlar(plinth, lav, 0, PT - 0.06, "stone", 5, swell=0.022)
 
     # Central block: work room below, oratory above, and the head's office.
     front = Path(("line", (38.65, 13.10), (38.65, 3.30)), ("line", (38.65, 3.30), (39.65, 3.30)),
@@ -361,7 +384,7 @@ def build():
         window(front, back(y), 1.95, 1.30, 1.90, 2, 4)
     for y in BAYS:
         window(front, back(y), 6.60, 1.30, 1.30, 2, 4, head="arch", bars=2)
-    ashlar(plinth, Path(*[p for p, _ in front.parts[1:8]]), 0, PT - 0.06, "stone", 6)
+    ashlar(plinth, Path(*[p for p, _ in front.parts[1:8]]), 0, PT - 0.06, "stone", 6, swell=0.022)
     trims.block(front, a[1], a[8], PT - 0.06, PT, 0.06, 0, "kerb")
 
     # A cross seen from both sides, with yellow glass between: "traforo croce visibile interno ed esterno".
@@ -411,7 +434,7 @@ def build():
     for y, w in first:
         window(west, at(y), 7.00, w, 1.20, 4 if w > 2 else 2, 3, hood=0.40)
     portal(west, at(15.2), PT, 1.70, 3.20)
-    ashlar(plinth, west, 0, PT - 0.06, "stone", 7, holes=[rect(at(15.2), 0, 2.6, 0.8)])
+    ashlar(plinth, west, 0, PT - 0.06, "stone", 7, holes=[rect(at(15.2), 0, 2.6, 0.8)], swell=0.022)
     tower = Path(("line", (37.75, 34.80), (36.10, 34.80)), ("arc", (36.10, 32.55), 2.25, 90, 270),
                  ("line", (36.10, 30.30), (37.75, 30.30)))
     bend = lambda w: 1.65 + radians(w - 90) * 2.25
@@ -420,7 +443,7 @@ def build():
     for w in (125, 215):
         window(tower, bend(w), 2.55, 1.10, 0.90, 2, 2)
         window(tower, bend(w), 7.30, 1.10, 0.90, 2, 2)
-    ashlar(plinth, tower, 0, PT - 0.06, "stone", 8)
+    ashlar(plinth, tower, 0, PT - 0.06, "stone", 8, swell=0.022)
     north = Path.poly([(43.65, 34.80), (37.75, 34.80)])
     walls.wall(north, 0.45, 0, HIGH - CAP, [rect(3.1, 2.25, 4.00, 1.30), rect(3.1, 7.00, 2.40, 1.20)], reveal="ochre", back="inside", ends=(0.45, 0))
     window(north, 3.1, 2.25, 4.00, 1.30, 5, 3, hood=0.35)
@@ -453,8 +476,15 @@ def build():
     walls.panel(pier, outline.difference(unary_union(opening)), 0, -0.90, "wall", "ochre", "ochre", "wall")
     above = outline.intersection(box(0, 6.20, 14, 12))
     walls.panel(pier, above.difference(unary_union(opening)), -0.90, -2.90, "wall", "ochre", "ochre", "wall")
-    skin = LineString(crest).buffer(0.035, cap_style=2).intersection(box(-0.04, SPRING - 0.02, 13.34, 12))
-    trims.panel(pier, skin, 0.05, -2.90, "trim", "trim", "trim", "trim")
+    # Photographs of the 1930s show the rims in the wall colour under a thin dark coping,
+    # with a short rainwater spout in each valley.
+    line, clear = LineString(crest), box(-0.05, SPRING - 0.02, 13.35, 12)
+    rim = line.buffer(0.05, cap_style=2).intersection(clear)
+    trims.panel(pier, rim, 0.045, -2.90, "wall", "wall", "wall", "wall")
+    trims.panel(pier, line.buffer(0.078, cap_style=2).difference(outline.buffer(0.048)).intersection(clear), 0.062, -0.22, "trim", "trim", "trim", "trim")
+    for y in [b + 1.24 for b in BAYS[:4]]:
+        s = y - 4.80
+        iron.tube([pier.map(s, SPRING + 0.09, -0.35), pier.map(s, SPRING + 0.05, 0.02), pier.map(s, SPRING + 0.03, 0.24)], 0.042, "zinc", 14)
     for y in [b + 1.24 for b in BAYS[:4]]:
         fin = Path.poly([(50.00, y - 0.45), (52.00, y - 0.45)])
         walls.wall(fin, 0.90, PO, 6.20, [arch(1.0, PO, 1.76, 4.50)], face="ochre", reveal="ochre")
@@ -463,7 +493,7 @@ def build():
     far = Path.poly([(50.00, 17.20), (52.00, 17.20)])
     walls.wall(far, 0.90, PO, 6.20, [rect(1.0, PO, 1.30, 3.20)], face="ochre", back="inside", reveal="ochre")
     portal(far, 1.0, PO, 1.30, 3.20)
-    ashlar(plinth, pier, 0, PO - 0.05, "stone", 9)
+    ashlar(plinth, pier, 0, PO - 0.05, "stone", 9, swell=0.022)
     trims.block(pier, 0, 13.30, PO - 0.05, PO, 0.05, 0, "kerb")
     for y in BAYS[:3]:
         s = y - 4.80
@@ -484,7 +514,7 @@ def build():
         panes.panel(ringwall, disc(s, 4.00, 0.44), -0.20, -0.204, "glass", "glass", "glass", "glass")
         trims.panel(ringwall, disc(s, 4.00, 0.53).difference(disc(s, 4.00, 0.45)), 0.03, -0.02, "wall", "wall", "wall", "wall")
     coping(trims, ringwall, 0.45, TERRACE - CAP, "trim")
-    ashlar(plinth, ringwall, 0, PO - 0.05, "stone", 10)
+    ashlar(plinth, ringwall, 0, PO - 0.05, "stone", 10, swell=0.022)
     trims.block(ringwall, 0, ringwall.length, PO - 0.05, PO, 0.05, 0, "kerb")
     inner.block(ringwall, 0.1, ringwall.length, PO, PO + 0.24, -0.45, -0.48, "kerb")
 

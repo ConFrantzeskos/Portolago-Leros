@@ -70,7 +70,7 @@ def lens(a, bend=-0.012, fringe=0.00035, fall=0.32, glare=0.012, bleed=0.006):
     return out * (1 - fall * r2[..., None] * (1 - 0.35 * r2[..., None]))
 
 
-def tone(a, contrast=1.0, colour=1.08, black=0.0015):
+def tone(a, contrast=1.12, colour=1.0, black=0.0008):
     """A film curve: a gentle toe, a straight middle and a long shoulder."""
     y = (a @ LUM)[..., None]
     # Very bright colours lose their colour, as they do on film and to the eye.
@@ -90,15 +90,27 @@ def tone(a, contrast=1.0, colour=1.08, black=0.0015):
     return np.clip(out * (1 - soft) + (out @ back.T) * soft, 0, 1)
 
 
+def meter(a, bright=0.71, contrast=1.12, share=0.97):
+    """Exposure in stops that puts the brightest broad surface just below white, as a photographer would.
+
+    Tiny highlights are ignored. The answer is held to a sensible range, so a dark room stays a dark room."""
+    y = np.sort((a[::4, ::4, :3] @ LUM).ravel())
+    top = float(y[int(share * (len(y) - 1))])
+    g, mid = 1.34 * contrast, 0.18 ** (1.34 * contrast)
+    s = mid * (1 / 0.18 - 1 / 1.04)
+    x = (bright * s * 1.04 / (1.04 - bright)) ** (1 / g)
+    return float(np.clip(np.log2(x / max(top, 1e-6)), -3.0, 5.0))
+
+
 def encode(a):
     return np.where(a <= 0.0031308, 12.92 * a, 1.055 * np.maximum(a, 1e-9) ** (1 / 2.4) - 0.055)
 
 
-def grain(v, seed, amount=0.0105):
+def grain(v, seed, amount=0.0062):
     """Fine, slightly soft grain, strongest in the lower mid-tones."""
     rnd = np.random.default_rng(seed)
     h, w = v.shape[:2]
-    size = 0.62 * w / 1920 + 0.12
+    size = 0.42 * w / 1920 + 0.10
     one = blur(rnd.standard_normal((h, w, 1), np.float32), size)
     each = blur(rnd.standard_normal((h, w, 3), np.float32), size)
     n = 0.8 * one / one.std() + 0.45 * each / each.std()
@@ -106,9 +118,12 @@ def grain(v, seed, amount=0.0105):
     return v + n * amount * (0.35 + 1.5 * np.sqrt(np.clip(y, 0, 1)) * np.clip(1 - y, 0, 1))
 
 
-def develop(a, exposure=0.0, warmth=0.0, seed=0, contrast=1.0, colour=1.08, **glass):
-    """Take a linear picture, top row first, to 8-bit sRGB."""
-    a = np.maximum(a[..., :3].astype(np.float32), 0) * 2.0 ** exposure
+def develop(a, exposure=None, warmth=0.0, seed=0, contrast=1.12, colour=1.0, trim=0.0, **glass):
+    """Take a linear picture, top row first, to 8-bit sRGB. With no exposure given, meter the picture itself."""
+    a = np.maximum(a[..., :3].astype(np.float32), 0)
+    if exposure is None:
+        exposure = meter(a, contrast=contrast) + trim
+    a = a * 2.0 ** exposure
     if warmth:
         a = a * np.array([1 + 0.06 * warmth, 1.0, 1 - 0.10 * warmth], np.float32)
     v = encode(tone(lens(a, **glass), contrast, colour))

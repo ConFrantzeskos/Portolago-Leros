@@ -1,4 +1,4 @@
-"""Download the scanned surfaces and plants used by the scenes. All are CC0 from Poly Haven.
+"""Download the skies, scanned surfaces and plants used by the scenes. All are CC0 from Poly Haven.
 
 python fetch.py work/vision/assets
 Every file is checked against the publisher's MD5, and files already present are kept.
@@ -17,7 +17,12 @@ SURFACES = {
     "granite_tile": "2k", "wood_table_001": "2k", "plastered_wall_04": "4k", "clean_pebbles": "4k",
     "coast_sand_rocks_02": "4k", "aerial_grass_rock": "4k", "rocky_gravel": "2k", "precast_stone_paving": "4k",
 }
-PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", "searsia_lucida": "1k", "searsia_burchellii": "1k", "grass_medium_01": "1k"}
+PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", "searsia_lucida": "1k", "searsia_burchellii": "1k", **dict.fromkeys((
+    "grass_medium_01", "grass_medium_02", "grass_bermuda_01", "shrub_01", "shrub_02", "shrub_03", "shrub_04", "wild_rooibos_bush",
+    "weed_plant_02", "dandelion_01", "nettle_plant", "flower_heliophila", "dry_branches_medium_01", "bark_debris_01", "rock_moss_set_01",
+    "namaqualand_stones_01", "namaqualand_rocks_01", "namaqualand_boulders_01"), "1k")}
+SKIES = {"rustig_koppie": "4k", "syferfontein_18d_clear": "4k", "qwantani": "4k", "mpumalanga_veld": "4k", "rocky_ridge": "8k", "table_mountain_1": "8k",
+         "kloofendal_48d_partly_cloudy": "8k", "qwantani_sunset": "4k", "qwantani_dusk_2": "4k", "drakensberg_solitary_mountain": "4k", "syferfontein_6d_clear": "4k"}
 MAPS = (("Diffuse", "diff"), ("Rough", "rough"), ("Displacement", "disp"))
 
 
@@ -41,7 +46,7 @@ def save(target, item, root):
 
 def main():
     root = Path(sys.argv[1]).resolve()
-    names = {**SURFACES, **PLANTS}
+    names = [*SURFACES, *PLANTS, *(n + "_puresky" for n in SKIES)]
     with ThreadPoolExecutor(8) as pool:
         lists = dict(zip(names, pool.map(lambda n: json.loads(get(f"https://api.polyhaven.com/files/{n}")), names)))
         jobs = []
@@ -53,6 +58,7 @@ def main():
         for n, size in PLANTS.items():
             b = lists[n]["blend"][size]["blend"]
             jobs += [(root / n / f"{n}.blend", b)] + [(root / n / k, v) for k, v in b.get("include", {}).items()]
+        jobs += [(root / "skies" / f"{n}_puresky.hdr", lists[n + "_puresky"]["hdri"][size]["hdr"]) for n, size in SKIES.items()]
         list(pool.map(lambda j: save(*j, root), jobs))
     print(f"{len(jobs)} files, {sum(j[1]['size'] for j in jobs) / 2**20:.0f} MB")
 

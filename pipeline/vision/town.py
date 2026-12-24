@@ -1,0 +1,657 @@
+"""Portolago in the spring of 1939: ground, streets, quay, planting and hills, with the finished buildings in place.
+
+"$BLENDER" -b --python-exit-code 1 -P town.py -- out.blend [module ...]
+The shore, hills and street lines are surveyed. Paving, planting and street
+furniture are inferred from period photographs. Buildings without a finished
+module keep their earlier study.
+"""
+
+import json
+import random
+import re
+import sys
+from math import atan2, cos, pi, radians, sin
+from pathlib import Path as File
+
+HERE = File(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+
+import light
+import materials as M
+from kit import Body
+
+ROOT = HERE.parents[1]
+ASSETS = ROOT / "work" / "vision" / "assets"
+ALL = ["school", "townhall", "cinema", "hotel", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia"]
+# Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
+LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |G \| ")
+X0, Y0, X1, Y1, STEP = 2170.0, -4150.0, 3020.0, -3550.0, 1.25
+# The shore from the cinema round to the point south of the school.
+SHORE = [(2822.0, -3958.2), (2857.0, -3971.2), (2900.3, -3997.5), (2914.5, -4014.5), (2918.8, -4027.0), (2921.5, -4045.0), (2921.0, -4062.0)]
+WALK, ROAD, SIDE, QUAY = 5.0, 12.5, 15.0, 1.30   # pavement, carriageway and far pavement from the quay edge, and its level
+
+
+def matrix(p):
+    turn = Matrix.Rotation(radians(p["turn"]), 4, "Z")
+    s = turn @ Vector((*p["sheet"], 0))
+    return Matrix.Translation(Vector((*p["grid"], p["level"])) - Vector((s.x, s.y, 0))) @ turn
+
+
+def drop(collection):
+    for o in list(collection.all_objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    for c in list(collection.children_recursive) + [collection]:
+        bpy.data.collections.remove(c)
+
+
+def study(key):
+    return next((c for c in bpy.data.collections if c.name.startswith(key + "  ")), None)
+
+
+# Ground ---------------------------------------------------------------------
+
+def tree_of(objects):
+    v, f = [], []
+    for o in objects:
+        n, m = len(v), o.matrix_world
+        v += [m @ p.co for p in o.data.vertices]
+        f += [tuple(i + n for i in p.vertices) for p in o.data.polygons]
+    return BVHTree.FromPolygons(v, f) if f else None
+
+
+def soft(a, times=1):
+    for _ in range(times):
+        p = np.pad(a, 1, "edge")
+        a = (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:] + 2 * p[1:-1, 1:-1]) / 6
+    return a
+
+
+def grow(mask, times=1):
+    for _ in range(times):
+        p = np.pad(mask, 1)
+        mask = p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:] | p[1:-1, 1:-1]
+    return mask
+
+
+class Field:
+    """The town's ground as a fine grid that plots, streets and planting can write on."""
+
+    def __init__(self, objects):
+        self.nx, self.ny = int((X1 - X0) / STEP) + 1, int((Y1 - Y0) / STEP) + 1
+        self.x, self.y = X0 + STEP * np.arange(self.nx), Y0 + STEP * np.arange(self.ny)
+        tree, down = tree_of(objects), Vector((0, 0, -1))
+        z = np.zeros((self.ny, self.nx))
+        for j, y in enumerate(self.y):
+            for i, x in enumerate(self.x):
+                hit = tree.ray_cast(Vector((x, y, 900)), down)[0]
+                z[j, i] = hit.z if hit else -3
+        self.dry = z > 0.12
+        self.natural = np.where(self.dry, soft(z, 4), z)
+        self.fixed, self.target = np.zeros_like(self.dry), np.zeros_like(z)
+        self.kind = {k: np.zeros_like(self.dry) for k in ("plot", "road", "built", "walk", "bed")}
+
+    def cells(self, shape):
+        """Return the grid cells whose centres lie inside a plan shape."""
+        out = np.zeros_like(self.dry)
+        for q in getattr(shape, "geoms", [shape]):
+            if q.is_empty:
+                continue
+            x0, y0, x1, y1 = q.bounds
+            i0, i1 = max(0, int((x0 - X0) / STEP)), min(self.nx, int((x1 - X0) / STEP) + 2)
+            j0, j1 = max(0, int((y0 - Y0) / STEP)), min(self.ny, int((y1 - Y0) / STEP) + 2)
+            if i1 <= i0 or j1 <= j0:
+                continue
+            gx, gy = np.meshgrid(self.x[i0:i1], self.y[j0:j1])
+            inside = np.zeros(gx.shape, bool)
+            for r in [q.exterior] + list(q.interiors):
+                p = np.array(r.coords)
+                for (ax, ay, *_), (bx, by, *_) in zip(p, p[1:]):
+                    if ay != by:
+                        inside ^= ((ay > gy) != (by > gy)) & (gx < (bx - ax) * (gy - ay) / (by - ay) + ax)
+            out[j0:j1, i0:i1] |= inside
+        return out
+
+    def level(self, mask, z):
+        self.target = np.where(mask, z, self.target)
+        self.fixed |= mask
+
+    def settle(self, turns=90, hold=0.965):
+        """Ease the open ground into every level that has been fixed."""
+        rise = np.where(self.fixed, self.target - self.natural, 0.0)
+        for _ in range(turns):
+            rise = np.where(self.fixed, self.target - self.natural, soft(rise) * hold)
+        edge = np.ones_like(rise)
+        ramp = np.minimum.reduce([np.arange(self.nx)[None] * np.ones((self.ny, 1)), np.arange(self.nx)[::-1][None] * np.ones((self.ny, 1)),
+                                  np.arange(self.ny)[:, None] * np.ones((1, self.nx)), np.arange(self.ny)[::-1][:, None] * np.ones((1, self.nx))])
+        self.z = self.natural + rise * np.clip(ramp / 12, 0, 1) * edge + 0.03
+        self.ramp = ramp
+
+    def at(self, x, y):
+        u, v = (x - X0) / STEP, (y - Y0) / STEP
+        i, j = int(u), int(v)
+        if not (0 <= i < self.nx - 1 and 0 <= j < self.ny - 1):
+            return None
+        f, g, z = u - i, v - j, self.z
+        return (z[j, i] * (1 - f) + z[j, i + 1] * f) * (1 - g) + (z[j + 1, i] * (1 - f) + z[j + 1, i + 1] * f) * g
+
+    def cell(self, x, y):
+        i, j = int((x - X0) / STEP + 0.5), int((y - Y0) / STEP + 0.5)
+        return (j, i) if 0 <= i < self.nx and 0 <= j < self.ny else None
+
+    def mesh(self, group, mat):
+        gx, gy = np.meshgrid(self.x, self.y)
+        rough = np.random.default_rng(3).normal(0, 1, self.z.shape)
+        lump = soft(rough, 2) * 0.035 + soft(rough[::-1], 14) * 0.25
+        quiet = soft((self.kind["plot"] | self.kind["road"] | self.kind["built"]).astype(float), 3)
+        z = self.z + lump * (1 - 0.85 * np.clip(quiet, 0, 1))
+        keep = grow(self.dry, 1) | self.fixed
+        idx = np.arange(self.nx * self.ny).reshape(self.ny, self.nx)
+        q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
+        ok = (keep[:-1, :-1] & keep[:-1, 1:] & keep[1:, 1:] & keep[1:, :-1]).ravel()
+        q = q[ok]
+        mesh = bpy.data.meshes.new("Town ground")
+        mesh.from_pydata(np.stack([gx, gy, z], -1).reshape(-1, 3).tolist(), [], q.tolist())
+        mesh.polygons.foreach_set("use_smooth", np.ones(len(q), bool))
+        bare = np.clip(soft((self.kind["plot"] | self.kind["walk"]).astype(float), 2), 0, 1)
+        road = np.clip(soft(self.kind["road"].astype(float), 1), 0, 1)
+        near = np.clip(soft(grow(self.kind["built"] | self.kind["road"] | self.kind["plot"], 2).astype(float), 5), 0, 1)
+        for name, v in (("bare", bare), ("road", road), ("near", near)):
+            mesh.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", v.ravel().astype(np.float32))
+        mesh.materials.append(mat)
+        o = bpy.data.objects.new("Town ground", mesh)
+        group.objects.link(o)
+        return o
+
+
+# Surfaces -------------------------------------------------------------------
+
+def air(t, colour, far=11000):
+    """Fade distant ground towards the horizon colour."""
+    d = t.add("ShaderNodeCameraData")
+    k = t.add("ShaderNodeMath", operation="MULTIPLY")
+    k.inputs[1].default_value = -1 / far
+    t.link(d, k.inputs[0], "View Distance")
+    e = t.add("ShaderNodeMath", operation="EXPONENT")
+    t.link(k, e.inputs[0])
+    f = t.add("ShaderNodeMath", operation="SUBTRACT")
+    f.inputs[0].default_value = 1
+    t.link(e, f.inputs[1])
+    return t.mix(colour, M.srgb("a9bccb"), f.outputs[0])
+
+
+def attribute(t, name):
+    a = t.add("ShaderNodeAttribute", attribute_name=name)
+    return a.outputs["Fac"]
+
+
+def times(t, a, b):
+    m = t.add("ShaderNodeMath", operation="MULTIPLY", use_clamp=True)
+    for v, s in ((a, m.inputs[0]), (b, m.inputs[1])):
+        if hasattr(v, "is_output"):
+            t.links.new(v, s)
+        else:
+            s.default_value = v
+    return m.outputs[0]
+
+
+def meadow(t, at, wide):
+    """Spring turf over stony earth, from aerial scans at two scales."""
+    fine, _, h1 = t.scan("aerial_grass_rock")
+    broad, _, h2 = t.scan("aerial_grass_rock", 47, 0.0, (0.31, 0.12, 0.4))
+    c = t.mix(fine, broad, 0.45)
+    # The scan was made in autumn. Take out its red and grow it green again.
+    grey = t.add("ShaderNodeHueSaturation")
+    grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.30, 1.25
+    t.links.new(c, grey.inputs["Color"])
+    tint = t.mix(M.srgb("8a9a58"), M.srgb("b3ab78"), t.ramp(wide.outputs[0], 0.40, 0.66))
+    c = t.mix(grey.outputs[0], t.mix(tint, grey.outputs[0], 1.0, "OVERLAY"), 0.80)
+    return c, t.mix(h1, h2, 0.4)
+
+
+def hillside():
+    """Leros in spring: thin green over pale rock, with stone showing on the steeper ground."""
+    t = M.Tree("Hillside")
+    at = t.place()
+    wide, patch, scrub = t.noise(at, 0.0045, 6, 0.6), t.noise(at, 0.022, 7, 0.62), t.noise(at, 0.14, 7, 0.7)
+    turf, h = meadow(t, at, wide)
+    rock, _, h3 = t.scan("coast_sand_rocks_02", 19)
+    rock = t.mix(rock, M.srgb("a39a88"), 0.45)
+    face = t.add("ShaderNodeSeparateXYZ")
+    t.link(t.add("ShaderNodeNewGeometry"), face.inputs[0], "Normal")
+    k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    k.inputs[1].default_value, k.inputs[2].default_value = 0.42, -0.21
+    t.links.new(patch.outputs[0], k.inputs[0])
+    s = t.add("ShaderNodeMath", operation="ADD")
+    t.link(face, s.inputs[0], "Z")
+    t.link(k, s.inputs[1])
+    stony = t.ramp(s.outputs[0], 0.97, 0.86)
+    c = t.mix(turf, rock, stony)
+    # Low scrub too distant to plant one by one.
+    c = t.mix(c, t.mix(M.srgb("4b5434"), M.srgb("6a6b45"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
+    s = t.shader(None, 0.95)
+    t.links.new(air(t, c), s.inputs["Base Color"])
+    t.link(t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35)), s.inputs["Normal"])
+    return t.mat
+
+
+def town_earth():
+    """Raked gravel by the buildings, beaten earth between them, rough turf beyond."""
+    t = M.Tree("Town ground")
+    at = t.place()
+    wide, mid, spot = t.noise(at, 0.03, 6, 0.6), t.noise(at, 0.35, 6, 0.65), t.noise(at, 2.6, 6, 0.7)
+    turf, h0 = meadow(t, at, wide)
+    earth, _, h1 = t.scan("sandy_gravel", 2.3)
+    earth2, _, h2 = t.scan("rocky_gravel", 3.1, 0.7)
+    pick = t.ramp(mid.outputs[0], 0.42, 0.58)
+    earth, h1 = t.mix(earth, earth2, pick), t.mix(h1, h2, pick)
+    earth = t.mix(earth, t.tinted("rocky_gravel", M.srgb("a8977a"), 1.25, earth2), 0.6)
+    gravel, _, h3 = t.scan("stadium_limestone_gravel_floor", 2.0, 0.3)
+    gravel = t.tinted("stadium_limestone_gravel_floor", M.srgb("b9ac93"), 1.7, gravel)
+    # Rain and feet leave gravel uneven: thin places show the earth beneath.
+    gravel = t.mix(gravel, t.tinted("rocky_gravel", M.srgb("a3937a"), 1.3, earth2), t.ramp(mid.outputs[0], 0.50, 0.66))
+
+    def edge(name, lo, hi, amount=0.55):
+        """Break up the border between two kinds of ground."""
+        n = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        n.inputs[1].default_value, n.inputs[2].default_value = amount, -amount / 2
+        t.links.new(spot.outputs[0], n.inputs[0])
+        a = t.add("ShaderNodeMath", operation="ADD")
+        t.links.new(attribute(t, name), a.inputs[0])
+        t.link(n, a.inputs[1])
+        return t.ramp(a.outputs[0], lo, hi)
+
+    beaten, raked = edge("near", 0.35, 0.72), edge("bare", 0.45, 0.62, 0.35)
+    # Grass creeps back over the earth in patches.
+    beaten = times(t, beaten, t.ramp(mid.outputs[0], 0.72, 0.50))
+    c, h = t.mix(turf, earth, beaten), t.mix(h0, h1, beaten)
+    c, h = t.mix(c, gravel, raked), t.mix(h, h3, raked)
+    # Paths worn by feet and wheels are paler. Damp hollows are darker.
+    c = t.mix(c, t.mix((0.80, 0.79, 0.77, 1), (1.12, 1.11, 1.08, 1), t.ramp(mid.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.95)
+    t.links.new(c, s.inputs["Base Color"])
+    t.link(t.bump(h, 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03)), s.inputs["Normal"])
+    return t.mat
+
+
+def sea():
+    """The bay on a light breeze, moving slowly."""
+    t = M.Tree("Sea")
+    s = t.shader(M.srgb("0a2b36"), 0.05, IOR=1.33)
+    at = t.place()
+    last = None
+    for scale, depth, detail, speed in ((0.22, 0.30, 5, 0.10), (0.9, 0.10, 6, 0.24), (4.5, 0.022, 5, 0.5)):
+        n = t.noise(at, scale, detail, 0.62)
+        n.noise_dimensions = "4D"
+        w = n.inputs["W"]
+        for frame, v in ((0, 0.0), (24, speed)):
+            w.default_value = v
+            w.keyframe_insert("default_value", frame=frame)
+        last = t.bump(n.outputs[0], 0.55, depth, last)
+    t.link(last, s.inputs["Normal"])
+    for f in t.mat.node_tree.animation_data.action.fcurves:
+        f.extrapolation = "LINEAR"
+        for p in f.keyframe_points:
+            p.interpolation = "LINEAR"
+    return t.mat
+
+
+def finish():
+    land = hillside()
+    road = M.surface("Macadam", "tarred_gravel", "8d8371", 0.75, 0.8, 0.006, dust="a8997c")
+    pave = M.surface("Seafront paving", "marble_01", "c6baa1", 0.75, 0.6, 0.005)
+    kerb = M.stone("Quay coping", "d2c9b6", "b7ac95", 0.78)
+    water = sea()
+    swap = {"01 Water": water, "02 Shoreline": land, "03 Southern terrain": land, "04 Terrain display": land}
+    for name, mat in swap.items():
+        for o in bpy.data.collections[name].all_objects:
+            o.data.materials.clear()
+            o.data.materials.append(mat)
+    for name in ("11 South roads", "13 Town streets"):
+        for o in bpy.data.collections[name].all_objects:
+            last = o.name.split(" | ")[0][-1]
+            o.data.materials.clear()
+            o.data.materials.append({"2": kerb, "3": pave}.get(last, road) if name[:2] == "13" else road)
+    return dict(sea=water, road=road, pave=pave, kerb=kerb, quay=M.stone("Quay stone", "c0b397", "94876f"),
+                post=M.paint("Lamp green", "2c3b34", 0.4, 0.5), lamp=M.paint("Lamp globe", "f6f1e2", 0.15))
+
+
+# Seafront -------------------------------------------------------------------
+
+def quay(mats, group):
+    """The seafront from the cinema to the school: quay wall, pavement, road, pavement."""
+    line = LineString(SHORE)
+    land = lambda d: line.buffer(d, single_sided=True, join_style=1)
+    side = 1 if land(5).contains(Point(2880, -3978)) else -1
+    strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
+    b = Body("Seafront • inferred section", group, 0.012)
+    b.slab(strip(0.6, WALK), 0.2, QUAY, "pave")
+    b.slab(strip(WALK, WALK + 0.18), 0.2, QUAY + 0.003, "kerb")
+    b.slab(strip(WALK + 0.18, ROAD), 0.2, QUAY - 0.13, "road")
+    b.slab(strip(ROAD, ROAD + 0.18), 0.2, QUAY + 0.003, "kerb")
+    b.slab(strip(ROAD + 0.18, SIDE), 0.2, QUAY, "pave")
+    b.slab(line.buffer(0.6, cap_style=2, join_style=1), -3.0, QUAY - 0.22, "quay")
+    b.slab(line.buffer(0.68, cap_style=2, join_style=1), QUAY - 0.2199, QUAY + 0.02, "kerb")
+    spots, s = [], 8.0
+    while s < line.length - 6:
+        p, q = line.interpolate(s), line.interpolate(s + 0.5)
+        n = (-(q.y - p.y) * 2 * side, (q.x - p.x) * 2 * side)
+        spots.append(((p.x + n[0] * 4.2, p.y + n[1] * 4.2), (p.x + n[0] * 13.6, p.y + n[1] * 13.6)))
+        s += 11.0
+    for k, (a, c) in enumerate(spots):
+        if k % 2 == 0:
+            lamp(b, *a)
+    b.make(mats)
+    return [q for k, pair in enumerate(spots) for q in ([pair[1]] if k % 2 == 0 else pair)], land(side * SIDE)
+
+
+def lamp(b, x, y, z=QUAY):
+    b.turned(x, y, [(0, z), (0.17, z), (0.17, z + 0.12), (0.12, z + 0.2), (0.10, z + 0.75), (0.07, z + 0.85),
+                    (0.05, z + 3.7), (0.09, z + 3.75), (0.09, z + 3.85), (0, z + 3.85)], "post", 16)
+    b.turned(x, y, [(0, z + 3.84)] + [(0.2 * sin(pi * k / 12), z + 4.04 - 0.2 * cos(pi * k / 12)) for k in range(1, 12)] + [(0, z + 4.24)], "lamp", 20)
+
+
+# Planting -------------------------------------------------------------------
+
+PLANTS = dict(
+    olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), lentisk=("searsia_burchellii", r"(small|medium|large)_LOD2$"),
+    spurge=("searsia_lucida", r"_[ace]_LOD2$"), bush=("shrub_02", r"_LOD1$"), heath=("wild_rooibos_bush", r"_LOD3$"),
+    grass=("grass_medium_02", r"_[a-e]$"), stem=("shrub_03", r"_LOD2$"), broad=("shrub_04", r"_LOD2$"), dock=("weed_plant_02", r"_LOD1$"),
+    dandelion=("dandelion_01", r"_LOD1$"), nettle=("nettle_plant", r"_LOD1$"), flower=("flower_heliophila", r"(small|medium)_LOD3$"),
+    stone=("namaqualand_stones_01", r"_LOD3$"), rock=("namaqualand_rocks_01", r"_LOD3$"), boulder=("namaqualand_boulders_01", r"_LOD3$"),
+    twig=("dry_branches_medium_01", r"_[a-c]$"))
+
+
+def plants():
+    """Load Poly Haven plants and stones (CC0)."""
+    out = {}
+    for key, (name, want) in PLANTS.items():
+        with bpy.data.libraries.load(str(ASSETS / name / f"{name}.blend")) as (src, dst):
+            dst.objects = [o for o in src.objects if re.search(want, o)]
+        out[key] = [o for o in dst.objects if o and o.type == "MESH"]
+        if key in ("stone", "rock", "boulder"):
+            for m in {s.material for o in out[key] for s in o.material_slots if s.material}:
+                limestone(m)
+        for o in out[key]:
+            o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
+    return out
+
+
+def limestone(m):
+    """The scanned stones are red desert quartz. Leros is grey limestone."""
+    n, l = m.node_tree.nodes, m.node_tree.links
+    for b in [x for x in n if x.type == "BSDF_PRINCIPLED"]:
+        into = b.inputs["Base Color"]
+        if into.is_linked:
+            grey, tint = n.new("ShaderNodeHueSaturation"), n.new("ShaderNodeMix")
+            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.16, 1.05
+            tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
+            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1.0, 0.95, 0.86, 1)
+            l.new(into.links[0].from_socket, grey.inputs["Color"])
+            l.new(grey.outputs[0], tint.inputs[6])
+            l.new(tint.outputs[2], into)
+
+
+def sow(name, plant, places, group):
+    """Repeat a plant at (x, y, z, turn, scale, lean) with a mesh of small faces."""
+    if not places:
+        return
+    v, f = [], []
+    for x, y, z, w, k, *lean in places:
+        n = len(v)
+        m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(lean[0] if lean else 0, 4, (cos(3 * w), sin(3 * w), 0)) @ Matrix.Rotation(w, 4, "Z")
+        for a in (0.25, 0.75, 1.25, 1.75):
+            v.append(tuple(m @ Vector((k * cos(a * pi) / 2 ** 0.5, k * sin(a * pi) / 2 ** 0.5, 0))))
+        f.append((n, n + 1, n + 2, n + 3))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(v, [], f)
+    o = bpy.data.objects.new(name, mesh)
+    group.objects.link(o)
+    o.instance_type, o.use_instance_faces_scale = "FACES", True
+    o.show_instancer_for_render = o.show_instancer_for_viewport = False
+    c = bpy.data.objects.new(plant.name + " • " + name, plant.data)
+    group.objects.link(c)
+    c.parent = o
+
+
+class Garden:
+    def __init__(self, field, hills, group, sight, eyes):
+        self.f, self.hills, self.group, self.sight, self.eyes = field, hills, group, sight, eyes
+        self.p, self.rnd = plants(), random.Random(1938)
+        self.busy = field.kind["built"] | field.kind["road"] | field.kind["walk"]
+
+    def height(self, x, y):
+        z = self.f.at(x, y)
+        if z is None:
+            hit = self.hills.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))[0]
+            z = hit.z if hit else -1
+        return z
+
+    def spread(self, name, key, count, where, size, lean=0.0, sink=0.03, low=1.0, high=260):
+        """Scatter one kind of plant. where() gives a trial point, or None."""
+        r, kinds = self.rnd, self.p[key]
+        out = [[] for _ in kinds]
+        for _ in range(count):
+            q = where()
+            if not q:
+                continue
+            z = self.height(*q)
+            if low < z < high:
+                k = r.uniform(*size)
+                out[r.randrange(len(kinds))].append((*q, z - sink * k, r.uniform(0, 2 * pi), k, r.gauss(0, lean)))
+        for plant, places in zip(kinds, out):
+            sow(f"{name} {plant.name[-6:]}", plant, places, self.group)
+        return sum(map(len, out))
+
+    def cells(self, mask):
+        """Pick points at random within a mask of grid cells."""
+        j, i = np.nonzero(mask)
+        r = self.rnd
+        if not len(i):
+            return lambda: None
+
+        def pick():
+            n = r.randrange(len(i))
+            return X0 + STEP * (i[n] + r.uniform(-0.5, 0.5)), Y0 + STEP * (j[n] + r.uniform(-0.5, 0.5))
+        return pick
+
+    def slopes(self, near, far, centre=(2650, -3850)):
+        """Points on open hillside, thinning with distance and gathering in drifts."""
+        r = self.rnd
+        drift = lambda x, y: 0.5 + 0.5 * sin(x / 41 + 1.3 * sin(y / 57)) * cos(y / 37 + sin(x / 90))
+
+        def pick():
+            d, w = near + (far - near) * r.random() ** 1.25, r.uniform(0, 2 * pi)
+            x, y = centre[0] + d * cos(w), centre[1] + d * sin(w)
+            c = self.f.cell(x, y)
+            if c and (self.busy[c] or self.f.kind["plot"][c] or not self.f.dry[c]):
+                return None
+            return (x, y) if r.random() < 0.15 + 0.85 * drift(x, y) ** 1.5 else None
+        return pick
+
+    def trees(self, name, key, spots, size, gap):
+        """Trees at chosen spots, kept out of the main views and apart from each other."""
+        r, out = self.rnd, []
+        for x, y in spots:
+            c = self.f.cell(x, y)
+            if c is None or self.f.kind["road"][c] or self.clear[c] or any((x - a) ** 2 + (y - b) ** 2 < gap ** 2 for a, b, *_ in out):
+                continue
+            if any(s.contains(Point(x, y)) for s in self.sight):
+                continue
+            out.append((x, y, self.height(x, y) - 0.03, r.uniform(0, 6.28), r.uniform(*size), r.gauss(0, 0.03)))
+        for k, plant in enumerate(self.p[key]):
+            sow(f"{name} {k}", plant, out[k::len(self.p[key])], self.group)
+        return len(out)
+
+
+def plant_town(garden, front):
+    f, g = garden.f, garden
+    built, road, plot = f.kind["built"], f.kind["road"], f.kind["plot"]
+    g.clear = grow(built, 3)
+    open_ground = f.dry & ~g.busy & ~plot & ~grow(built, 1)
+    r = g.rnd
+    count = {}
+    verge = grow(road, 3) & ~grow(road, 1) & open_ground
+    pick = g.cells(verge)
+    count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 8.5)
+    count["quay trees"] = g.trees("Seafront trees", "young", front, (0.8, 1.0), 5)
+    pick = g.cells(open_ground & ~grow(road, 4))
+    count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(700)) if q], (0.7, 1.25), 11)
+    # Growth at the foot of walls and along kerbs, where nobody sweeps.
+    foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road
+    for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
+        count["foot " + key] = g.spread("Wall foot", key, n, g.cells(foot), size, 0.12)
+    rough = open_ground
+    for key, n, size in (("grass", 120000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
+                         ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 2500, (0.6, 1.3)), ("bush", 700, (0.4, 0.95)), ("stone", 14000, (0.3, 1.3)),
+                         ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
+        count["rough " + key] = g.spread("Rough ground", key, n, g.cells(rough), size, 0.10)
+    count["litter"] = g.spread("Forecourt stones", "stone", 9000, g.cells(plot & ~built), (0.05, 0.22), 0.3)
+    # The ground a viewer stands on needs every stone and blade.
+    near = np.zeros_like(built)
+    for x, y in g.eyes:
+        near |= f.cells(Point(x, y).buffer(34, 12))
+    bare = near & (plot | f.kind["walk"]) & ~built & ~road
+    size = near.sum() * STEP ** 2
+    count["near pebbles"] = g.spread("Near pebbles", "stone", int(min(260000, 7 * bare.sum() * STEP ** 2)), g.cells(bare), (0.025, 0.10), 0.4, sink=0.02)
+    tufts = bare & (soft(np.random.default_rng(5).normal(0, 1, built.shape), 3) > 0.13)
+    for key, n, s in (("grass", 6, (0.25, 0.7)), ("dandelion", 1.2, (0.4, 0.8)), ("dock", 0.5, (0.4, 0.8))):
+        count["near weeds " + key] = g.spread("Near weeds", key, int(min(40000, n * tufts.sum() * STEP ** 2)), g.cells(tufts), s, 0.1)
+    wild = near & open_ground
+    for key, n, s in (("grass", 9, (0.5, 1.3)), ("flower", 0.35, (0.6, 1.1)), ("dandelion", 0.6, (0.6, 1.2)), ("stem", 0.25, (0.6, 1.2)), ("stone", 2.5, (0.06, 0.5)), ("heath", 0.10, (0.6, 1.2))):
+        count["near wild " + key] = g.spread("Near wild", key, int(min(220000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
+    for key, n, near, far, size in (("lentisk", 60000, 250, 1500, (0.55, 1.4)), ("spurge", 60000, 220, 900, (0.6, 1.4)), ("bush", 50000, 220, 1700, (0.6, 1.4)),
+                                    ("heath", 26000, 220, 1100, (0.9, 2.2)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
+        count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
+    print("PLANTED", count, flush=True)
+
+
+# The scene ------------------------------------------------------------------
+
+def modules(names):
+    for n in names:
+        if (HERE / f"{n}.py").exists():
+            yield n, __import__(n)
+
+
+def build(names):
+    bpy.ops.wm.open_mainfile(filepath=str((ROOT / "blender" / "Leros.blend").resolve()))
+    for name in [c.name for c in bpy.data.collections if LATER.match(c.name)]:
+        c = bpy.data.collections.get(name)
+        if c:
+            drop(c)
+    scene = bpy.context.scene
+    scene.timeline_markers.clear()
+    for o in [o for o in scene.objects if o.type in ("CAMERA", "LIGHT")]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    group = bpy.data.collections.new("Setting")
+    scene.collection.children.link(group)
+    mats = finish()
+    hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
+    field = Field(hills)
+    trees, front = quay(mats, group)
+    field.level(field.cells(front), QUAY - 0.45)
+    field.kind["walk"] |= field.cells(front)
+
+    streets = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
+    down = Vector((0, 0, -1))
+    seen, z = np.zeros_like(field.dry), np.zeros_like(field.z if hasattr(field, "z") else field.natural)
+    for j, y in enumerate(field.y):
+        for i, x in enumerate(field.x):
+            hit = streets.ray_cast(Vector((x, y, 900)), down)[0]
+            if hit:
+                seen[j, i], z[j, i] = True, hit.z
+    field.target = np.where(seen, z - 0.10, field.target)
+    field.fixed |= seen
+    field.kind["road"] |= seen
+
+    sites, sight, eyes = {}, [], []
+    for name, model in modules(names):
+        for key, p in model.SITES.items():
+            old = study(p["site"])
+            if old:
+                drop(old)
+            before = set(bpy.data.objects)
+            made, _, objects = model.build(key)
+            made.name = f"{p['site']} as designed • {key}"
+            m = matrix(p)
+            for o in set(bpy.data.objects) - before:
+                if o.parent is None:
+                    o.matrix_world = m @ o.matrix_world
+            bpy.context.view_layer.update()
+            foot = np.zeros_like(field.dry)
+            for o in objects:
+                v = np.empty(len(o.data.vertices) * 3, np.float32)
+                o.data.vertices.foreach_get("co", v)
+                v = v.reshape(-1, 3) @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
+                v = v[v[:, 2] < p["level"] + 2.2]
+                i, j = ((v[:, 0] - X0) / STEP + 0.5).astype(int), ((v[:, 1] - Y0) / STEP + 0.5).astype(int)
+                ok = (i >= 0) & (i < field.nx) & (j >= 0) & (j < field.ny)
+                foot[j[ok], i[ok]] = True
+            # Close the outline, then fill what lies inside it.
+            wall = grow(foot, 1)
+            outside = np.zeros_like(wall)
+            outside[0], outside[-1], outside[:, 0], outside[:, -1] = True, True, True, True
+            for _ in range(2000):
+                more = grow(outside, 1) & ~wall
+                if (more == outside).all():
+                    break
+                outside = more
+            filled = ~outside & (foot | ~wall)
+            field.kind["built"] |= filled
+            field.level(grow(filled, 3), p["level"] - 0.02)
+            on = lambda pts: Polygon([(m @ Vector((x, y, 0))).to_2d() for x, y in pts])
+            if p.get("plot"):
+                c = field.cells(on(p["plot"]))
+                field.level(c & ~seen, p["level"] - 0.02)
+                field.kind["plot"] |= c & ~seen
+            if p.get("street"):
+                field.kind["walk"] |= field.cells(on(p["street"])) & ~seen
+            for bed in getattr(model, "GARDENS", {}).get(key, []):
+                field.kind["bed"] |= field.cells(on(bed.exterior.coords if hasattr(bed, "exterior") else bed))
+            views = {k: v for k, v in model.VIEWS.items() if v.get("site", key) == key}
+            moves = [s for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
+            sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=moves)
+            for a, b in [(v["at"], v["to"]) for v in views.values()] + [(k[1], k[2]) for s in moves for k in s["keys"]]:
+                low = a[2] < 6
+                a, b = (m @ Vector(a)).to_2d(), (m @ Vector(b)).to_2d()
+                if low:
+                    eyes.append((a.x, a.y))
+                n = (b - a).normalized() if (b - a).length > 0.1 else Vector((1, 0))
+                w = Vector((-n.y, n.x))
+                side = 3 + 0.27 * (b - a).length
+                sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
+            print("PLACED", key, int(filled.sum() * STEP ** 2), "m2 at", p["level"], flush=True)
+    field.kind["plot"] &= ~field.kind["bed"]
+    field.settle()
+    # The surveyed ground sinks out of sight under the finer grid.
+    for o in hills:
+        n = len(o.data.vertices)
+        v = np.empty(n * 3, np.float32)
+        o.data.vertices.foreach_get("co", v)
+        v = v.reshape(-1, 3)
+        r, t = np.array(o.matrix_world.to_3x3()), np.array(o.matrix_world.translation)
+        w = v @ r.T + t
+        inside = (w[:, 0] > X0 + 22) & (w[:, 0] < X1 - 22) & (w[:, 1] > Y0 + 22) & (w[:, 1] < Y1 - 22)
+        w[inside, 2] -= 4.0
+        o.data.vertices.foreach_set("co", ((w - t) @ np.linalg.inv(r).T).astype(np.float32).ravel())
+        o.data.update()
+    field.mesh(group, town_earth())
+    garden = Garden(field, tree_of(hills), group, sight, eyes)
+    plant_town(garden, trees)
+    light.setup(scene)
+    scene["sites"] = json.dumps(sites)
+    return sites
+
+
+if __name__ == "__main__":
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    build(a[1:] or ALL)
+    bpy.ops.outliner.orphans_purge(do_recursive=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
+    print("SAVED", len(bpy.data.objects), "objects")

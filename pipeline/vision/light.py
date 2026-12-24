@@ -120,7 +120,21 @@ def setup(scene, folder=None):
     l.new(at.outputs["Generated"], turn.inputs[0])
     l.new(turn.outputs[0], tex.inputs[0])
     l.new(tex.outputs[0], tint.inputs[6])
-    l.new(tint.outputs[2], n["Background"].inputs[0])
+    # The camera sees the sky as photographed. Its light on the ground is a little less blue,
+    # because a camera set for daylight does not record open shade as blue as it measures.
+    ray, plain = n.new("ShaderNodeLightPath"), n.new("ShaderNodeHueSaturation")
+    plain.name, plain.inputs["Saturation"].default_value = "Shade", 0.68
+    see = n.new("ShaderNodeMix")
+    see.data_type = "RGBA"
+    l.new(tint.outputs[2], plain.inputs["Color"])
+    l.new(ray.outputs["Is Camera Ray"], see.inputs[0])
+    l.new(plain.outputs[0], see.inputs[6])
+    # A photographed blue sky is paler than it measures, because the lens and the air between add light.
+    pale = n.new("ShaderNodeHueSaturation")
+    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", 0.80, 1.12
+    l.new(tint.outputs[2], pale.inputs["Color"])
+    l.new(pale.outputs[0], see.inputs[7])
+    l.new(see.outputs[2], n["Background"].inputs[0])
     w["folder"] = str(folder or Path(__file__).resolve().parents[2] / "work" / "vision" / "assets" / "skies")
     scene.world = w
     w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 1024
