@@ -91,3 +91,17 @@ python3 scripts/check_site.py
 ```
 
 The offline checks compare the maps, register, source geometry, view reports, images, internal links and catalogue. Python 3.14 can also inspect the compressed scene blocks. Use Blender to evaluate the cameras, mesh bounds and placements. None of these tests establishes a historical attribution.
+
+## Regenerate the island maps
+
+The [island page](../../docs/island.html) reads [island.geojson](../../docs/island.geojson) when served over HTTP. It uses an inline copy of the displayed fields if the request fails or the page opens directly from disk. After replacing the register with the one exported alongside `Leros.blend`, run these commands from the repository root in a Python 3.10 or later environment.
+
+```sh
+python3 -m pip install contourpy numpy rasterio scipy shapely
+python3 pipeline/atlas/island_map.py
+python3 pipeline/atlas/island_map.py --check
+```
+
+The [generator](island_map.py) projects the coastline, streets, building outlines and surface elevations in [data/island](../../data/island/) into the local metre grid. It simplifies the outlines, clips the street view to Lakki and draws five elevation bands on the island. The SVGs and offline register are updated together. If only the register changed, `python3 pipeline/atlas/island_map.py --register-only` uses the standard library. Add `--check` to either mode to check for changes without writing.
+
+A place with a camera frame uses a 16:9 render in `docs/leros-{key}.jpg`. Keep leading zeroes in the numbered keys. F2 uses `leros-lepida.jpg` and P1 uses `leros-square.jpg`. The overview images are `leros-gonia.jpg` and `leros-centre.jpg`. The callout positions in [island.js](../../docs/island.js) keep labels clear of nearby buildings. Check the two maps at phone and desktop widths after adding a site.

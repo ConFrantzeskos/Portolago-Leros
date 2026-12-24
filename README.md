@@ -82,7 +82,7 @@ The scenes were checked in **Blender 4.5 LTS**. The town study has simplified ma
 
 ## Cite the study
 
-The [bibliography](docs/bibliography.csv) lists 110 entries, including individual drawings, testimony, military records and conservation studies. Cite the original source when using its evidence. For the reconstruction, include the model name and release or commit alongside the [project citation](CITATION.cff).
+The [bibliography](docs/bibliography.csv) lists 130 entries, including individual drawings, testimony, military records and conservation studies. Cite the original source when using its evidence. For the reconstruction, include the model name and release or commit alongside the [project citation](CITATION.cff).
 
 ## Work locally
 

@@ -9,8 +9,9 @@ import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/"
+BASE = "https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/{version}/"
 ASSETS = {
+    "island": ("Leros.blend", "blender/Leros.blend"),
     "animation": ("Mercato_di_Portolago.blend", "blender/Mercato_di_Portolago.blend"),
     "town": ("Lakki_Town.blend", "blender/Lakki_Town.blend"),
     "film": ("Mercato_di_Portolago.mp4", "film/Mercato_di_Portolago.mp4"),
@@ -38,7 +39,8 @@ def install(name, expected, local=None):
     print("Getting", asset, flush=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as directory:
         tmp = Path(directory) / asset
-        source = (local / asset).open("rb") if local else urlopen(BASE + asset, timeout=120)
+        base = BASE.format(version="v1.1.0" if name == "island" else "v1.0.0")
+        source = (local / asset).open("rb") if local else urlopen(base + asset, timeout=120)
         with source, tmp.open("xb") as output:
             shutil.copyfileobj(source, output, length=1024 * 1024)
         if digest(tmp) != expected[asset]:

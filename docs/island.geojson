@@ -1,0 +1,1988 @@
+{
+  "type": "FeatureCollection",
+  "name": "Leros • island register",
+  "attribution": "Portolago Leros CC BY-SA 4.0 • © OpenStreetMap contributors ODbL 1.0 • Microsoft Global ML Building Footprints CDLA Permissive 2.0",
+  "sources": "https://github.com/ConFrantzeskos/Portolago-Leros/tree/main/data/island",
+  "terms": "https://www.openstreetmap.org/copyright • https://cdla.dev/permissive-2-0/ • https://creativecommons.org/licenses/by-sa/4.0/",
+  "grid": "Metres east and north from EPSG:32635 E484248.950103 N4113389.371344. Z is model grade only.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8527781,
+          37.1334637
+        ]
+      },
+      "properties": {
+        "key": "01",
+        "name": "Villa A.1",
+        "x": 2674.7492,
+        "y": -3701.1278,
+        "z": 5.4055,
+        "angle": -76.387,
+        "sources": [
+          23755
+        ],
+        "status": "estimated",
+        "evidence": "Site plan and inferred elevations",
+        "note": "README.md",
+        "frame": 13001,
+        "grade": 5.4055,
+        "terrain_range": [
+          5.228,
+          5.883
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 18,
+        "bounds": [
+          [
+            2660.2898,
+            -3715.2678,
+            5.4055
+          ],
+          [
+            2688.7712,
+            -3687.5916,
+            10.4105
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.852814,
+          37.1331091
+        ]
+      },
+      "properties": {
+        "key": "02",
+        "name": "Villa B",
+        "x": 2677.8761,
+        "y": -3740.4757,
+        "z": 6.14,
+        "angle": -76.387,
+        "sources": [
+          38569,
+          41793
+        ],
+        "status": "estimated",
+        "evidence": "Site plan and inferred elevations",
+        "note": "README.md",
+        "frame": 13073,
+        "grade": 6.14,
+        "terrain_range": [
+          5.662,
+          7.11
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 17,
+        "bounds": [
+          [
+            2668.2449,
+            -3758.0613,
+            6.14
+          ],
+          [
+            2687.3125,
+            -3722.937,
+            10.705
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.852373,
+          37.1330043
+        ]
+      },
+      "properties": {
+        "key": "03",
+        "name": "Villa A",
+        "x": 2638.6878,
+        "y": -3752.0368,
+        "z": 5.3472,
+        "angle": 103.613,
+        "sources": [
+          31265
+        ],
+        "status": "estimated",
+        "evidence": "Type A architectural plan and elevations",
+        "note": "README.md",
+        "frame": 13145,
+        "grade": 5.3472,
+        "terrain_range": [
+          5.06,
+          5.607
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 476,
+        "bounds": [
+          [
+            2625.3381,
+            -3767.1123,
+            5.3472
+          ],
+          [
+            2651.7556,
+            -3736.895,
+            10.9472
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8529557,
+          37.1326087
+        ]
+      },
+      "properties": {
+        "key": "04",
+        "name": "Villa B.1",
+        "x": 2690.3816,
+        "y": -3796.0045,
+        "z": 4.4198,
+        "angle": -76.387,
+        "sources": [
+          31730
+        ],
+        "status": "estimated",
+        "evidence": "Site plan and inferred elevations",
+        "note": "README.md",
+        "frame": 13217,
+        "grade": 4.4198,
+        "terrain_range": [
+          4.3,
+          4.655
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 17,
+        "bounds": [
+          [
+            2681.7283,
+            -3812.5757,
+            4.4198
+          ],
+          [
+            2699.0544,
+            -3779.4285,
+            9.1648
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8556581,
+          37.1338606
+        ]
+      },
+      "properties": {
+        "key": "05",
+        "name": "Palazzina 1 • top left",
+        "x": 2930.62,
+        "y": -3657.49,
+        "z": 5.323,
+        "angle": -102.5892,
+        "sources": [
+          14498
+        ],
+        "status": "estimated",
+        "evidence": "Site plan, family interpretation from Types 1.3 and 3",
+        "note": "README.md",
+        "frame": 13289,
+        "grade": 5.323,
+        "terrain_range": [
+          5.19,
+          5.709
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2923.4951,
+            -3667.6099,
+            5.323
+          ],
+          [
+            2937.5298,
+            -3646.7947,
+            12.928
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.855604,
+          37.1336346
+        ]
+      },
+      "properties": {
+        "key": "06",
+        "name": "Palazzina 3 • top middle",
+        "x": 2925.78,
+        "y": -3682.56,
+        "z": 5.2769,
+        "angle": -102.5892,
+        "sources": [
+          16678
+        ],
+        "status": "estimated",
+        "evidence": "Site plan, family interpretation from Types 1.3 and 3",
+        "note": "README.md",
+        "frame": 13361,
+        "grade": 5.2769,
+        "terrain_range": [
+          5.007,
+          5.443
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2918.886,
+            -3695.1917,
+            5.2769
+          ],
+          [
+            2933.9827,
+            -3670.2009,
+            12.8819
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8555466,
+          37.1334149
+        ]
+      },
+      "properties": {
+        "key": "07",
+        "name": "Palazzina 1.3 • top third",
+        "x": 2920.64,
+        "y": -3706.92,
+        "z": 5.5311,
+        "angle": -102.5892,
+        "sources": [
+          4933
+        ],
+        "status": "estimated",
+        "evidence": "Site plan, family interpretation from Types 1.3 and 3",
+        "note": "README.md",
+        "frame": 13433,
+        "grade": 5.5311,
+        "terrain_range": [
+          5.29,
+          5.749
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2913.5149,
+            -3717.0398,
+            5.5311
+          ],
+          [
+            2927.5496,
+            -3696.2246,
+            13.1361
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8555082,
+          37.1330551
+        ]
+      },
+      "properties": {
+        "key": "08",
+        "name": "Palazzina 3 • top angled",
+        "x": 2917.17,
+        "y": -3746.83,
+        "z": 5.7369,
+        "angle": -74.9245,
+        "sources": [
+          28176
+        ],
+        "status": "estimated",
+        "evidence": "Site plan, family interpretation from Types 1.3 and 3",
+        "note": "README.md",
+        "frame": 13505,
+        "grade": 5.7369,
+        "terrain_range": [
+          5.25,
+          6.04
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2909.8306,
+            -3759.2561,
+            5.7369
+          ],
+          [
+            2925.8025,
+            -3734.0791,
+            13.3419
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8552382,
+          37.1339945
+        ]
+      },
+      "properties": {
+        "key": "09",
+        "name": "Palazzina 1 • bottom angled",
+        "x": 2893.35,
+        "y": -3642.58,
+        "z": 6.0385,
+        "angle": 108.8837,
+        "sources": [
+          28174
+        ],
+        "status": "disputed",
+        "evidence": "The street corner is identifiable. The entrance direction remains disputed.",
+        "note": "README.md",
+        "frame": 13577,
+        "grade": 6.0385,
+        "terrain_range": [
+          5.899,
+          6.167
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2885.6714,
+            -3652.6685,
+            6.0385
+          ],
+          [
+            2901.3608,
+            -3631.6372,
+            13.6435
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8551496,
+          37.1333673
+        ]
+      },
+      "properties": {
+        "key": "10",
+        "name": "Palazzina 1 • bottom straight",
+        "x": 2885.37,
+        "y": -3712.15,
+        "z": 5.9962,
+        "angle": 77.4108,
+        "sources": [
+          14974
+        ],
+        "status": "estimated",
+        "evidence": "Site plan, family interpretation from Types 1.3 and 3",
+        "note": "README.md",
+        "frame": 13649,
+        "grade": 5.9962,
+        "terrain_range": [
+          5.981,
+          6.024
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 22,
+        "bounds": [
+          [
+            2878.4604,
+            -3722.8452,
+            5.9962
+          ],
+          [
+            2892.4951,
+            -3702.03,
+            13.6012
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8509562,
+          37.1317722
+        ]
+      },
+      "properties": {
+        "key": "11",
+        "name": "Case operaie • upper right",
+        "x": 2512.63,
+        "y": -3888.53,
+        "z": 4.6456,
+        "angle": -159.1158,
+        "sources": [
+          1761
+        ],
+        "status": "estimated",
+        "evidence": "Possible 1940 apartment block on Navarchou Ioannidi. Attribution provisional.",
+        "note": "flats.md",
+        "frame": 13721,
+        "grade": 4.6456,
+        "terrain_range": [
+          4.5,
+          4.76
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2500.5784,
+            -3896.9443,
+            4.6456
+          ],
+          [
+            2523.5,
+            -3879.4746,
+            12.1906
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8506076,
+          37.1316619
+        ]
+      },
+      "properties": {
+        "key": "12",
+        "name": "Case operaie • upper left",
+        "x": 2481.65,
+        "y": -3900.71,
+        "z": 5.1445,
+        "angle": -159.1158,
+        "sources": [
+          32694
+        ],
+        "status": "estimated",
+        "evidence": "Pre-damage reconstruction. A likely match for the bombed block. Extent and orientation provisional.",
+        "note": "flats.md",
+        "frame": 13793,
+        "grade": 5.1445,
+        "terrain_range": [
+          4.991,
+          5.914
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2470.8364,
+            -3909.3943,
+            5.1445
+          ],
+          [
+            2491.2817,
+            -3891.3845,
+            12.6895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8504851,
+          37.1313465
+        ]
+      },
+      "properties": {
+        "key": "13",
+        "name": "Case operaie • west curve",
+        "x": 2470.72,
+        "y": -3935.69,
+        "z": 3.987,
+        "angle": -58.801,
+        "sources": [
+          12163
+        ],
+        "status": "estimated",
+        "evidence": "Site plan and side photograph. Variant distribution inferred.",
+        "note": "README.md",
+        "frame": 13865,
+        "grade": 3.987,
+        "terrain_range": [
+          3.688,
+          4.509
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2460.3704,
+            -3947.7778,
+            3.987
+          ],
+          [
+            2480.2622,
+            -3924.7139,
+            11.532
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.850733,
+          37.1310772
+        ]
+      },
+      "properties": {
+        "key": "14",
+        "name": "Case operaie • southwest curve",
+        "x": 2492.69,
+        "y": -3965.6,
+        "z": 3.3696,
+        "angle": -50.2552,
+        "sources": [
+          6332
+        ],
+        "status": "estimated",
+        "evidence": "Site plan and side photograph. Variant distribution inferred.",
+        "note": "README.md",
+        "frame": 13937,
+        "grade": 3.3696,
+        "terrain_range": [
+          2.968,
+          3.888
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2480.8284,
+            -3978.1123,
+            3.3696
+          ],
+          [
+            2503.626,
+            -3954.1304,
+            10.9146
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8512178,
+          37.1309645
+        ]
+      },
+      "properties": {
+        "key": "15",
+        "name": "Case operaie • waterfront",
+        "x": 2535.73,
+        "y": -3978.16,
+        "z": 2.3334,
+        "angle": 15.1218,
+        "sources": [
+          43265
+        ],
+        "status": "estimated",
+        "evidence": "Seaward Type A position. The variant and later alterations remain approximate.",
+        "note": "flats.md",
+        "frame": 14009,
+        "grade": 2.3334,
+        "terrain_range": [
+          1.96,
+          2.845
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2524.5239,
+            -3987.0024,
+            2.3334
+          ],
+          [
+            2548.1428,
+            -3969.8564,
+            9.8784
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8534412,
+          37.1321871
+        ]
+      },
+      "properties": {
+        "key": "16",
+        "name": "Mercato di Portolago",
+        "x": 2733.4266,
+        "y": -3842.8369,
+        "z": 4.4163,
+        "angle": 10.54,
+        "sources": [
+          3222
+        ],
+        "status": "matched",
+        "evidence": "Separate market study, mixed periods",
+        "note": "README.md",
+        "frame": 14081,
+        "grade": 4.2363,
+        "terrain_range": [
+          4.098,
+          4.836
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 416,
+        "bounds": [
+          [
+            2706.9275,
+            -3863.7275,
+            4.1073
+          ],
+          [
+            2753.1624,
+            -3824.1267,
+            24.7143
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8536062,
+          37.1317081
+        ]
+      },
+      "properties": {
+        "key": "17",
+        "name": "Cinema Teatro • Albergo Roma",
+        "x": 2748.0,
+        "y": -3896.0,
+        "z": 2.6467,
+        "angle": 191.8,
+        "sources": [
+          19266
+        ],
+        "status": "matched",
+        "evidence": "Original plan and elevations, provisional scaling",
+        "note": "README.md",
+        "frame": 14153,
+        "grade": 2.6467,
+        "terrain_range": [
+          1.727,
+          4.468
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 245,
+        "bounds": [
+          [
+            2701.7976,
+            -3937.3538,
+            2.6467
+          ],
+          [
+            2771.8481,
+            -3872.249,
+            17.2467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8556789,
+          37.1311067
+        ]
+      },
+      "properties": {
+        "key": "18",
+        "name": "Scuola elementare",
+        "x": 2932.0,
+        "y": -3963.0,
+        "z": 1.577,
+        "angle": 0,
+        "sources": [
+          42540
+        ],
+        "status": "matched",
+        "evidence": "Elevation, photographs and provisional court",
+        "note": "README.md",
+        "frame": 14225,
+        "grade": 1.577,
+        "terrain_range": [
+          1.53,
+          3.329
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 73,
+        "bounds": [
+          [
+            2916.6609,
+            -3993.228,
+            1.577
+          ],
+          [
+            2949.7922,
+            -3929.3835,
+            12.477
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8547938,
+          37.1327428
+        ]
+      },
+      "properties": {
+        "key": "19",
+        "name": "San Francesco • Agios Nikolaos",
+        "x": 2853.6615,
+        "y": -3781.3831,
+        "z": 5.0502,
+        "angle": 30.067,
+        "sources": [
+          3712,
+          32462,
+          38572
+        ],
+        "status": "matched",
+        "evidence": "Original plan and elevations, provisional annex",
+        "note": "README.md",
+        "frame": 14297,
+        "grade": 5.0502,
+        "terrain_range": [
+          4.667,
+          5.278
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 53,
+        "bounds": [
+          [
+            2839.0439,
+            -3787.054,
+            5.0502
+          ],
+          [
+            2872.623,
+            -3746.8733,
+            22.8217
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8476908,
+          37.1332903
+        ]
+      },
+      "properties": {
+        "key": "20",
+        "name": "Ospedale della Marina",
+        "x": 2222.865,
+        "y": -3719.658,
+        "z": 12.742,
+        "angle": 28.4,
+        "sources": [
+          24493
+        ],
+        "status": "matched",
+        "evidence": "Court interpretation with postwar evidence",
+        "note": "README.md",
+        "frame": 14369,
+        "grade": 12.742,
+        "terrain_range": [
+          11.027,
+          16.939
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 161,
+        "bounds": [
+          [
+            2180.4265,
+            -3764.5083,
+            12.742
+          ],
+          [
+            2265.9873,
+            -3676.3916,
+            21.152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8492764,
+          37.1304345
+        ]
+      },
+      "properties": {
+        "key": "21",
+        "name": "Caserma Marinai • Poseidonio",
+        "x": 2363.1941,
+        "y": -4036.6919,
+        "z": 2.5307,
+        "angle": 6.4641,
+        "sources": [
+          25003
+        ],
+        "status": "survey",
+        "evidence": "Survey points 5–8. Wings and central roof follow the harbour photographs. Height estimated.",
+        "note": "townnames.md",
+        "frame": 14441,
+        "grade": 2.5307,
+        "terrain_range": [
+          1.956,
+          3.691
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 36,
+        "bounds": [
+          [
+            2331.1106,
+            -4047.803,
+            2.5307
+          ],
+          [
+            2395.2773,
+            -4025.6113,
+            14.9797
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8527844,
+          37.131681
+        ]
+      },
+      "properties": {
+        "key": "22",
+        "name": "Municipio • Civic corner",
+        "x": 2675.0,
+        "y": -3898.9,
+        "z": 4.1766,
+        "angle": 0,
+        "sources": [
+          31266
+        ],
+        "status": "matched",
+        "evidence": "Surviving component without the lost wing",
+        "note": "README.md",
+        "frame": 14513,
+        "grade": 4.1766,
+        "terrain_range": [
+          3.503,
+          4.734
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 12,
+        "bounds": [
+          [
+            2660.2065,
+            -3906.8284,
+            4.1766
+          ],
+          [
+            2688.7246,
+            -3887.55,
+            11.9166
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "22W",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8527171,
+          37.1315358
+        ]
+      },
+      "properties": {
+        "key": "22W",
+        "name": "Municipio · seaward wing",
+        "x": 2669,
+        "y": -3915,
+        "z": 2.7394,
+        "angle": 11,
+        "sources": [],
+        "status": "lost",
+        "evidence": "Piazza arcade and two storeys. Indicative mass and bays.",
+        "note": "drawings.md",
+        "frame": null,
+        "radius_m": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "23",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8550153,
+          37.131343
+        ]
+      },
+      "properties": {
+        "key": "23",
+        "name": "Dogana • Capitaneria di porto",
+        "x": 2873.1,
+        "y": -3936.7,
+        "z": 2.4473,
+        "angle": -11.45,
+        "sources": [
+          36514
+        ],
+        "status": "matched",
+        "evidence": "Developed elevation. Rear, depth and corner angle inferred.",
+        "note": "README.md",
+        "frame": 14585,
+        "grade": 2.4473,
+        "terrain_range": [
+          2.013,
+          3.081
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 20,
+        "bounds": [
+          [
+            2857.5815,
+            -3947.3191,
+            2.4473
+          ],
+          [
+            2885.7515,
+            -3926.0808,
+            10.5573
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.851667,
+          37.1343178
+        ]
+      },
+      "properties": {
+        "key": "24",
+        "name": "Caserma Regina",
+        "x": 2576.214,
+        "y": -3606.221,
+        "z": 8.7357,
+        "angle": 101.8408,
+        "sources": [
+          47294
+        ],
+        "status": "matched",
+        "evidence": "Principal range only, elevation study",
+        "note": "README.md",
+        "frame": 14657,
+        "grade": 8.7357,
+        "terrain_range": [
+          7.57,
+          10.211
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 106,
+        "bounds": [
+          [
+            2563.0044,
+            -3640.6638,
+            8.7357
+          ],
+          [
+            2588.4673,
+            -3571.9873,
+            22.1257
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8485988,
+          37.1307683
+        ]
+      },
+      "properties": {
+        "key": "25",
+        "name": "Grande Magazino",
+        "x": 2303.0626,
+        "y": -3999.5632,
+        "z": 3.6215,
+        "angle": 9.55,
+        "sources": [
+          30777
+        ],
+        "status": "survey",
+        "evidence": "Survey points 1–4. The roof covers only the seaward part. The truss spacing is estimated.",
+        "note": "townnames.md",
+        "frame": 14729,
+        "grade": 3.6215,
+        "terrain_range": [
+          1.838,
+          4.779
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 39,
+        "bounds": [
+          [
+            2288.5808,
+            -4038.606,
+            3.6215
+          ],
+          [
+            2317.3105,
+            -3961.1614,
+            13.3115
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8482577,
+          37.1301423
+        ]
+      },
+      "properties": {
+        "key": "26",
+        "name": "Gonia • western customs office",
+        "x": 2272.659,
+        "y": -4068.959,
+        "z": 1.6042,
+        "angle": 23.73,
+        "sources": [
+          34099
+        ],
+        "status": "matched",
+        "evidence": "Three bays and a bracketed balcony. Probable earlier officers’ lodgings.",
+        "note": "townnames.md",
+        "frame": 14801,
+        "grade": 1.6042,
+        "terrain_range": [
+          1.175,
+          1.824
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 34,
+        "bounds": [
+          [
+            2264.1338,
+            -4077.615,
+            1.6042
+          ],
+          [
+            2281.1841,
+            -4060.303,
+            8.9442
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8476541,
+          37.1298153
+        ]
+      },
+      "properties": {
+        "key": "27",
+        "name": "Casa Rossa • officers’ guesthouse",
+        "x": 2218.985,
+        "y": -4105.149,
+        "z": 4.1838,
+        "angle": 39.45,
+        "sources": [
+          5617
+        ],
+        "status": "matched",
+        "evidence": "Four arches and a return loggia, with the rear inferred.",
+        "note": "townnames.md",
+        "frame": 14873,
+        "grade": 4.1838,
+        "terrain_range": [
+          3.268,
+          4.697
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 23,
+        "bounds": [
+          [
+            2203.3223,
+            -4118.6826,
+            4.1838
+          ],
+          [
+            2233.3386,
+            -4091.5811,
+            11.7398
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8497899,
+          37.1311341
+        ]
+      },
+      "properties": {
+        "key": "28",
+        "name": "Isidoreio • former ice works",
+        "x": 2408.932,
+        "y": -3959.155,
+        "z": 2.8238,
+        "angle": 8.11,
+        "sources": [
+          32897
+        ],
+        "status": "matched",
+        "evidence": "The later home incorporates the former ice works at ground level. Upper floors date from the conversion.",
+        "note": "townnames.md",
+        "frame": 14945,
+        "grade": 2.8238,
+        "terrain_range": [
+          2.355,
+          3.699
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 18,
+        "bounds": [
+          [
+            2397.7559,
+            -3975.7527,
+            2.8238
+          ],
+          [
+            2419.5935,
+            -3942.6382,
+            12.7188
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.849808,
+          37.131408
+        ]
+      },
+      "properties": {
+        "key": "29",
+        "name": "Mattantou house • port authority",
+        "x": 2410.583,
+        "y": -3928.769,
+        "z": 4.4541,
+        "angle": -23.187,
+        "sources": [
+          45855
+        ],
+        "status": "matched",
+        "evidence": "The stepped, five-sided stair marks the northern entrance. Height and rear wing inferred.",
+        "note": "flats.md",
+        "frame": 15017,
+        "grade": 4.4541,
+        "terrain_range": [
+          3.97,
+          4.921
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 38,
+        "bounds": [
+          [
+            2399.9121,
+            -3938.7971,
+            4.4541
+          ],
+          [
+            2419.8325,
+            -3920.3906,
+            12.9541
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8536806,
+          37.1553394
+        ]
+      },
+      "properties": {
+        "key": "A1",
+        "name": "Archaeological Museum • old school",
+        "x": 2758.6574,
+        "y": -1274.4468,
+        "z": 12.3936,
+        "angle": null,
+        "sources": [
+          981
+        ],
+        "status": "context",
+        "evidence": "The museum and former school occupy the same building.",
+        "note": "platanos.md",
+        "frame": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8538592,
+          37.1557306
+        ]
+      },
+      "properties": {
+        "key": "A2",
+        "name": "Agia Marina • primary school",
+        "x": 2774.5791,
+        "y": -1231.0708,
+        "z": 9.7614,
+        "angle": null,
+        "sources": [
+          34374
+        ],
+        "status": "context",
+        "evidence": "School grounds confirmed. The wing dates have not been established.",
+        "note": "platanos.md",
+        "frame": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8550587,
+          37.1316288
+        ]
+      },
+      "properties": {
+        "key": "D3",
+        "name": "Casa del Balilla",
+        "x": 2877,
+        "y": -3905,
+        "z": 3.5014,
+        "angle": -101.5,
+        "sources": [],
+        "status": "lost",
+        "evidence": "Two rear bays, west arcade and plan symbol 59. Size inferred.",
+        "note": "drawings.md",
+        "frame": null,
+        "radius_m": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8611112,
+          37.1321434
+        ]
+      },
+      "properties": {
+        "key": "D6",
+        "name": "Temenia • cemetery gate",
+        "x": 3414.686,
+        "y": -3848.716,
+        "z": 10.3755,
+        "angle": -19.086,
+        "sources": [],
+        "status": "estimated",
+        "evidence": "Estimated on the centreline of the earlier enclosure. The approach is offset.",
+        "note": "temenia.md",
+        "frame": 15089,
+        "grade": 10.3755,
+        "terrain_range": [
+          9.985,
+          10.866
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 33,
+        "bounds": [
+          [
+            3401.0867,
+            -3854.7209,
+            10.3755
+          ],
+          [
+            3427.4353,
+            -3842.2925,
+            17.8755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8612963,
+          37.1325738
+        ]
+      },
+      "properties": {
+        "key": "D7",
+        "name": "Temenia • cemetery chapel",
+        "x": 3431.198,
+        "y": -3800.992,
+        "z": 11.9195,
+        "angle": -19.086,
+        "sources": [],
+        "status": "estimated",
+        "evidence": "Illustrative position along the same axis. The chapel has been altered.",
+        "note": "temenia.md",
+        "frame": 15161,
+        "grade": 11.9195,
+        "terrain_range": [
+          11.479,
+          12.42
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 31,
+        "bounds": [
+          [
+            3427.6541,
+            -3803.4143,
+            11.9195
+          ],
+          [
+            3436.2134,
+            -3795.5132,
+            19.5995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8530313,
+          37.157504
+        ]
+      },
+      "properties": {
+        "key": "F1",
+        "name": "Agia Marina • Regia Dogana",
+        "x": 2701.3723,
+        "y": -1034.2274,
+        "z": 2.2118,
+        "angle": 239.9593,
+        "sources": [
+          32698
+        ],
+        "status": "matched",
+        "evidence": "Doorway only. About five metres from the stair side, with a plain backing volume.",
+        "note": "outliers.md",
+        "frame": 15233,
+        "grade": 2.2118,
+        "terrain_range": [
+          1.55,
+          2.59
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 41,
+        "bounds": [
+          [
+            2699.071,
+            -1037.3837,
+            2.2118
+          ],
+          [
+            2703.2234,
+            -1030.8108,
+            8.2098
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8582967,
+          37.1185444
+        ]
+      },
+      "properties": {
+        "key": "F2",
+        "name": "Lepida • Rossetti headquarters",
+        "x": 3162.446,
+        "y": -5356.955,
+        "z": 10.6353,
+        "angle": 166.167,
+        "sources": [
+          45866,
+          22338
+        ],
+        "status": "matched",
+        "evidence": "Photo elevation at the combined roof centre. Independent plan check within 1.23 m.",
+        "note": "outliers.md",
+        "frame": 15305,
+        "grade": 10.6353,
+        "terrain_range": [
+          10.371,
+          15.202
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 64,
+        "bounds": [
+          [
+            3148.1401,
+            -5365.1567,
+            10.6353
+          ],
+          [
+            3177.1248,
+            -5343.5225,
+            24.6753
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8396302,
+          37.1273443
+        ]
+      },
+      "properties": {
+        "key": "F3",
+        "name": "Merikia • Tunnel War Museum",
+        "x": 1505.802,
+        "y": -4378.098,
+        "z": 17.5284,
+        "angle": null,
+        "sources": [],
+        "status": "area",
+        "evidence": "Marker on museum grounds. Neither public pin locates the portal.",
+        "note": "outliers.md",
+        "frame": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8197083,
+          37.1260947
+        ]
+      },
+      "properties": {
+        "key": "F4",
+        "name": "Monte Patella • acoustic mirror",
+        "x": -264.071,
+        "y": -4513.553,
+        "z": 241.6963,
+        "angle": 0,
+        "sources": [
+          31967
+        ],
+        "status": "matched",
+        "evidence": "Three sectors, approximately 18 m across. Approximate image centre and nominal north.",
+        "note": "outliers.md",
+        "frame": 15377,
+        "grade": 241.6963,
+        "terrain_range": [
+          242.692,
+          243.5
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 18,
+        "bounds": [
+          [
+            -272.9911,
+            -4522.0479,
+            241.6963
+          ],
+          [
+            -255.1509,
+            -4504.9878,
+            245.3563
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "H",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8533533,
+          37.1330716
+        ]
+      },
+      "properties": {
+        "key": "H",
+        "name": "Hotel Artemis",
+        "x": 2725.774,
+        "y": -3744.706,
+        "z": 6.4326,
+        "angle": null,
+        "sources": [
+          23757
+        ],
+        "status": "context",
+        "evidence": "The name on the balcony identifies this frontage in a recent view.",
+        "note": "field.md",
+        "frame": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "P",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8537765,
+          37.1323409
+        ]
+      },
+      "properties": {
+        "key": "P",
+        "name": "Piperis • marine supplies",
+        "x": 2763.2379,
+        "y": -3825.8311,
+        "z": 4.0388,
+        "angle": -76.7,
+        "sources": [
+          8469
+        ],
+        "status": "matched",
+        "evidence": "Recessed corner with two portholes. Shop divisions and canopy radius inferred.",
+        "note": "shops.md",
+        "frame": 15449,
+        "grade": 4.0388,
+        "terrain_range": [
+          3.949,
+          4.371
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 42,
+        "bounds": [
+          [
+            2754.3638,
+            -3833.1472,
+            4.0388
+          ],
+          [
+            2777.4197,
+            -3817.5615,
+            8.6458
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "P1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8566596,
+          37.1532933
+        ]
+      },
+      "properties": {
+        "key": "P1",
+        "name": "Platanos • town hall and library",
+        "x": 3022.829,
+        "y": -1501.84,
+        "z": 40.4396,
+        "angle": 148.7474,
+        "sources": [
+          44918
+        ],
+        "status": "matched",
+        "evidence": "Two fronts on one short edge of the square. Party wall and depth estimated.",
+        "note": "platanos.md",
+        "frame": 15521,
+        "grade": 40.4396,
+        "terrain_range": [
+          39.187,
+          41.557
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 64,
+        "bounds": [
+          [
+            3008.4993,
+            -1517.8116,
+            40.4396
+          ],
+          [
+            3030.25,
+            -1496.8225,
+            53.7896
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8538414,
+          37.1321539
+        ]
+      },
+      "properties": {
+        "key": "S",
+        "name": "Pyrovolikos • National Bank",
+        "x": 2768.9682,
+        "y": -3846.5764,
+        "z": 3.9929,
+        "angle": 1.865,
+        "sources": [
+          39240
+        ],
+        "status": "matched",
+        "evidence": "Three columns at the curved entrance. The two businesses share one detection.",
+        "note": "shops.md",
+        "frame": 15593,
+        "grade": 3.9929,
+        "terrain_range": [
+          3.891,
+          4.879
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 62,
+        "bounds": [
+          [
+            2760.9187,
+            -3854.22,
+            3.9929
+          ],
+          [
+            2798.1006,
+            -3836.3113,
+            8.5524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "T",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8539881,
+          37.1321593
+        ]
+      },
+      "properties": {
+        "key": "T",
+        "name": "TEMI · tobacco warehouse",
+        "x": 2782,
+        "y": -3846,
+        "z": 3.9764,
+        "angle": null,
+        "sources": [],
+        "status": "lost",
+        "evidence": "Opposite the market, around the National Bank. Area only.",
+        "note": "drawings.md",
+        "frame": null,
+        "radius_m": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "X4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8505462,
+          37.1305054
+        ]
+      },
+      "properties": {
+        "key": "X4",
+        "name": "Villa Apostolidi",
+        "x": 2476,
+        "y": -4029,
+        "z": 2.4706,
+        "angle": 128,
+        "sources": [],
+        "status": "lost",
+        "evidence": "Vasilissa Olga memorial and round landing. Heading inferred.",
+        "note": "drawings.md",
+        "frame": null,
+        "radius_m": 30
+      }
+    }
+  ]
+}
