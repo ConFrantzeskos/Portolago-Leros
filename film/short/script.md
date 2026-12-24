@@ -18,7 +18,7 @@ The title belongs to Governor Lago, who promised Mussolini a town "military in c
 
 ## How to read the script
 
-* **Hours** are local solar time on 21 April. For the buildings in the project's light table, each face named as lit does get the sun then. Lepida, the field in shot 5, the shops in shot 12 and the unbuilt designs are not in the table and need a test frame.
+* **Hours** are local solar time on 21 April. For the buildings in the project's light table, each face named as lit does get the sun then. Shots 7, 9, 12 and 26 leave the order of the day: their fronts have no sun at the hour they are shown, so each is filmed when it reaches them.
 * **The voice** speaks 476 words. Older woman or man, close to the microphone, unhurried, no performance. Names keep their own pronunciation.
 * **Two versions.** With the voice, 8 titles appear. Without it, all 21 do. The pictures and the sound are the same in both.
 * **Facts** are numbered as in `facts.csv`. Titles are timed in `titles.json`, music and sound in `sound.md`.
@@ -29,16 +29,16 @@ The title belongs to Governor Lago, who promised Mussolini a town "military in c
 
 **The bay of Lakki, from the quay in front of the school, looking south to Lepida**  
 Light: Night going grey. Three seconds of black, then the hills separate from the sky. No lamp is lit.  
-Camera: Locked, 1.5 m above the quay, 35 mm. Only the water moves.  
+Camera: Locked, 1.5 m above the quay, a little to the east of the lamps, 35 mm. Only the water moves.  
 Sound: Surf slapping the quay from the first frame. Tower clock, far off, one tick every two seconds.  
 Voice, 0:06.5: *From the water, the bay of Lakki looks like a lake.*  
 Facts: F01
 
 ### 2 · 0:12–0:21 · 9 s, 5.06
 
-**Eucalyptus trunks behind the shore, looking up to the leaves**  
+**A young eucalyptus grove behind the shore, looking up to the leaves**  
 Light: First grey in the east. Bark pale, leaves black.  
-Camera: Slow tilt from the roots to the crown, 50 mm.  
+Camera: Slow tilt from the roots to the crown, 40 mm.  
 Sound: Wind enters in the leaves: a dry rattle, with the hiss of pines behind it. Surf fades back.  
 Voice, 0:12.8: *In winter the low ground stood under water. The Italians planted eucalyptus to dry it.*  
 Facts: F02, F03
@@ -70,7 +70,7 @@ Facts: F05, F06
 
 **The edge of the new town: a finished kerb and one lamp standard, with a stony field behind**  
 Light: Low sun along the ground. Every stone in the field has a shadow longer than itself.  
-Camera: Locked, 1.2 m high, 35 mm. The kerb runs out of the frame.  
+Camera: Locked, 1.2 m high, 35 mm. The town stands behind.  
 Sound: Wind in dry grass. Hammer and saw, very far away, start here and run to shot 12.  
 Title (silent version only), 0:42: The land is taken by decree  
 Voice, 0:40.6: *A decree of 1924 forbade Greek owners to sow their land. Another gave the state any land left fallow for over three years.*  
@@ -86,10 +86,10 @@ Title, 0:55: “A small town, military in character / but pleasant and smiling.�
 Voice: none  
 Facts: F10, F11
 
-### 7 · 1:02–1:11 · 9 s, 7.12
+### 7 · 1:02–1:11 · 9 s, 16.42
 
 **Customs house corner with its red canopy, the Casa del Balilla behind**  
-Light: East face in full sun. The Balilla hall is half in the shade of its neighbour.  
+Light: Afternoon sun on the cut corner and the brick.  
 Camera: Walk forward, 5 m in 9 s, 1.6 m high, 32 mm.  
 Sound: Halyard on the customs flagpole. No flag. Hammering continues.  
 Voice, 1:02.8: *First came a customs house, and a hall for the Fascist youth.*  
@@ -104,10 +104,10 @@ Sound: A shutter opens on an upper floor. No one is seen.
 Voice, 1:11.8: *Officers had villas on the Viale del Re.*  
 Facts: F16
 
-### 9 · 1:16–1:22 · 6 s, 7.54
+### 9 · 1:16–1:22 · 6 s, 16.06
 
 **Twin outside stairs of a block on Viale Impero**  
-Light: Sun square on the east wall. Stair shadows are sharp.  
+Light: Afternoon sun on the stair front. Shadows are sharp.  
 Camera: Rise 1.2 m in 6 s along the stair, 35 mm.  
 Sound: Four doors close, one after another, on different floors.  
 Voice, 1:16.3: *Non-commissioned officers lived four families to a block.*  
@@ -132,10 +132,10 @@ Title (silent version only), 1:31: The Unknown Soldier, in bronze
 Voice, 1:30.8: *A bronze Unknown Soldier stood in front of the infantry barracks.*  
 Facts: F18, F19
 
-### 12 · 1:37–1:50 · 13 s, 9.18
+### 12 · 1:37–1:50 · 13 s, 17.00
 
 **Shops on Via Querini Stampalia, sign by sign**  
-Light: Sun reaches half way down the shopfronts. Lettering in light, doors in shade.  
+Light: Low sun along the shopfronts. Lettering in light, doors in shade.  
 Camera: Sideways walk, 13 m in 13 s, 1.6 m high, 35 mm. Ends on the last closed door.  
 Sound: Roller shutters go up one at a time, each a little further away. Footsteps on cement tiles. The voice reads each sign as it passes, one every 1.2 s.  
 Voice, 1:37.6: *Mescita. Latteria. Calzolaio. Drogheria. Acqua e ghiaccio. Barbiere. Modista. Sartoria. Tabacchi e sali. Panificio.*  
@@ -275,7 +275,7 @@ Title (silent version only), 3:44: They say the soldier was melted down / to mak
 Voice, 3:42.4: *It is said that the bronze soldier went to the foundry and came back as a bell.*  
 Facts: F19, F44
 
-### 26 · 3:53–4:04 · 11 s, 15.42
+### 26 · 3:53–4:04 · 11 s, 14.36
 
 **Sailors' barracks, the long sea front**  
 Light: Sun rakes along the wall from the west and picks out each window hood.  

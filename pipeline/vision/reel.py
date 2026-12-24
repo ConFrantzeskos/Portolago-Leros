@@ -179,9 +179,19 @@ def unmixed(fine):
         for x in range(1, w - 1):
             if out[y, x] == 0:
                 d = depth[y, x]
-                if abs(depth[y - 1, x] + depth[y + 1, x] - 2 * d) < 0.004 * d and abs(depth[y, x - 1] + depth[y, x + 1] - 2 * d) < 0.004 * d:
+                lo, hi = min(depth[y - 1, x], depth[y + 1, x], depth[y, x - 1], depth[y, x + 1]), max(depth[y - 1, x], depth[y + 1, x], depth[y, x - 1], depth[y, x + 1])
+                # A pixel half on a wall and half on the sky also lies midway, but between two very different distances.
+                if hi < 1.2 * lo and abs(depth[y - 1, x] + depth[y + 1, x] - 2 * d) < 0.004 * d and abs(depth[y, x - 1] + depth[y, x + 1] - 2 * d) < 0.004 * d:
                     out[y, x] = 1
-    return depth, out
+    # The renderer's filter and its noise removal carry a trace of the other surface one pixel further.
+    safe = out.copy()
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            if out[y, x] == 0:
+                for j, i in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                    if abs(depth[j, i] - depth[y, x]) > 0.03 * depth[y, x] or depth[j, i] > 20000:
+                        safe[j, i] = 0
+    return depth, safe
 
 
 @njit(cache=True, fastmath=True)
@@ -193,10 +203,21 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
     for oy in range(oh):
         for ox in range(ow):
             s0 = s1 = s2 = 0.0
+            # Inside one smooth surface a single sample is enough. Outlines keep them all.
+            lo, hi, mean = 1e30, 0.0, 0.0
             for sy in range(step):
                 for sx in range(step):
-                    Y, X = oy * step + sy, ox * step + sx
-                    p = point(ct, W, H, X, Y, z[Y, X])
+                    d = z[oy * step + sy, ox * step + sx]
+                    lo, hi, mean = min(lo, d), max(hi, d), mean + d / (step * step)
+            m = 1 if hi - lo < 0.01 * lo else step
+            for sy in range(m):
+                for sx in range(m):
+                    if m == 1:
+                        Y, X, d = oy * step + (step - 1) / 2, ox * step + (step - 1) / 2, mean
+                    else:
+                        Y, X = float(oy * step + sy), float(ox * step + sx)
+                        d = z[oy * step + sy, ox * step + sx]
+                    p = point(ct, W, H, X, Y, d)
                     r = g = b = total = 0.0
                     for k in range(n):
                         if share[k] <= 0:
@@ -251,7 +272,7 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
                     s0 += r / total
                     s1 += g / total
                     s2 += b / total
-            m = step * step
+            m = m * m
             out[oy, ox, 0], out[oy, ox, 1], out[oy, ox, 2] = max(s0 / m, 0), max(s1 / m, 0), max(s2 / m, 0)
 
 
@@ -399,7 +420,7 @@ def heights(rgb, depth, c):
     return out
 
 
-STORE = {}
+STORE, STILL, HIGH = {}, {}, {}
 
 
 def key(folder, name, i):
@@ -425,19 +446,32 @@ def rebuild(folder, shot, t, width, step=2):
     loaded = [key(folder, name, k) for k in pair]
     cams = np.array([shot["cams"][k] for k in pair])
     ct = camera(shot, t)
-    z = np.full((height * step, width * step), 1e30)
-    for k in range(len(pair)):
-        spread(loaded[k][3], cams[k], ct, z)
-    fill(z)
-    out = np.empty((height, width, 3), np.float32)
-    gather(z, ct, np.stack([k[0] for k in loaded]), np.stack([k[1] for k in loaded]), np.stack([k[2] for k in loaded]), cams, share, step, out)
-    out = out * out
+    # A camera that never moves sees the same thing in every frame, apart from the sea.
+    same = (name, width) if len(shot["times"]) == 1 and len(shot["keys"]) == 1 else None
+    if same and same in STILL:
+        z, out = STILL[same]
+    else:
+        z = np.full((height * step, width * step), 1e30)
+        for k in range(len(pair)):
+            spread(loaded[k][3], cams[k], ct, z)
+        fill(z)
+        out = np.empty((height, width, 3), np.float32)
+        light, far, whole = (loaded[0][j][None] if len(pair) == 1 else np.stack([k[j] for k in loaded]) for j in range(3))
+        gather(z, ct, light, far, whole, cams, share, step, out)
+        out = out * out
+        if same:
+            STILL.clear()
+            STILL[same] = z, out
+    if same:
+        out = out.copy()
     if shot.get("sea", 0.010) > 0:
         best = int(np.argmax(share))
         rgb, far = loaded[best][:2]
         # The sun's direction and strength, then the light coming up out of the water itself.
         sun = np.array([*shot.get("sun_way", [0, 0, -1]), *shot.get("sun_light", [0, 0, 0]), *(np.array([0.006, 0.026, 0.034]) * shot.get("daylight", 1.0))], np.float64)
-        water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], heights(rgb, far, cams[best]), sun, out)
+        if (name, pair[best]) not in HIGH:
+            HIGH[name, pair[best]] = heights(rgb, far, cams[best])
+        water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], HIGH[name, pair[best]], sun, out)
     return out
 
 

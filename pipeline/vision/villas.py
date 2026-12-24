@@ -1481,6 +1481,9 @@ def type_b(h):
     main = unary_union([main, affinity.scale(main, -1, 1, origin=(17.0, 0))])
     h.floors.slab(main.buffer(0.10, join_style=2), plate, plate + 0.16, "roof", side="coping", under="wall")
     h.trim.slab(main.buffer(0.125, join_style=2).difference(main.buffer(-0.12, join_style=2)), plate + 0.16, plate + 0.215, "coping")
+    for q in sides:
+        # The edge beside each curve is one long narrow face, and Cycles loses part of it. A thin facing covers it.
+        h.trim.slab(q.box(5.90, 0.0185, 9.515, 0.10), plate + 0.001, plate + 0.159, "coping")
     inner = whole.buffer(-0.2, join_style=2)
     strips = unary_union([q.box(4.25, 7.55, 10.3, 11.5) for q in sides])
     h.floors.slab(inner.difference(strips), ceiling, ceiling + 0.12, "inside")

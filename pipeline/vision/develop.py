@@ -143,11 +143,193 @@ def grain(v, seed, amount=0.0062):
     return v + n * amount * (0.35 + 1.5 * np.sqrt(np.clip(y, 0, 1)) * np.clip(1 - y, 0, 1))
 
 
+MAPS, NOISE = {}, {}
+
+
+def maps(h, w, bend=-0.012, fringe=0.00035, fall=0.32):
+    """Where each colour of each pixel comes from in the picture behind the lens, and how much light the corner loses."""
+    if (h, w, bend, fringe, fall) not in MAPS:
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        cx, cy, half = (w - 1) / 2, (h - 1) / 2, np.hypot(w, h) / 2
+        r2 = ((x - cx) / half) ** 2 + ((y - cy) / half) ** 2
+        at = np.empty((h, w, 6), np.float32)
+        for c, k in enumerate((1 + fringe, 1.0, 1 - fringe)):
+            s = (1 + bend * (r2 - 1)) * (1 + (k - 1) * r2)
+            s = s / max(1.0, float(s[0, 0]))
+            at[..., 2 * c] = np.clip(cx + (x - cx) * s, 0, w - 1.001)
+            at[..., 2 * c + 1] = np.clip(cy + (y - cy) * s, 0, h - 1.001)
+        MAPS.clear()
+        MAPS[h, w, bend, fringe, fall] = at, (1 - fall * r2 * (1 - 0.35 * r2)).astype(np.float32)
+    return MAPS[h, w, bend, fringe, fall]
+
+
+def specks(h, w):
+    """A sheet of grain larger than the frame. Each frame takes its own piece of it, turned its own way."""
+    if (h, w) not in NOISE:
+        rnd, size = np.random.default_rng(1), 0.42 * w / 1920 + 0.10
+        big = (h + h // 2, w + w // 3)
+        one, each = (blur(rnd.standard_normal((*big, k), np.float32), size) for k in (1, 3))
+        NOISE.clear()
+        NOISE[h, w] = (0.8 * one / one.std() + 0.45 * each / each.std()).astype(np.float32)
+    return NOISE[h, w]
+
+
+def curves(contrast, black=0.0008):
+    """The film curve and the screen curve as tables, read by square root so that the dark end is fine enough."""
+    x = (np.linspace(0, 12, 12001) ** 2) ** (1.34 * contrast)
+    mid = 0.18 ** (1.34 * contrast)
+    s = mid * (1 / 0.18 - 1 / 1.04)
+    film = 1.04 * x / (x + s * 1.04) * (1 - black) + black
+    return film.astype(np.float32), encode(np.linspace(0, 1, 4097) ** 2).astype(np.float32)
+
+
+if njit:
+    @njit(cache=True, fastmath=True)
+    def glass_pass(a, at, gain, k):
+        """Bend and tint through the lens. Also a small copy, and a small copy of the light that is too bright for the film."""
+        h, w = a.shape[:2]
+        out = np.empty((h, w, 3), np.float32)
+        sh, sw = (h + k - 1) // k, (w + k - 1) // k
+        small, hot, n = np.zeros((sh, sw, 3), np.float32), np.zeros((sh, sw, 3), np.float32), np.zeros((sh, sw, 1), np.float32)
+        for y in range(h):
+            for x in range(w):
+                n[y // k, x // k, 0] += 1
+                for c in range(3):
+                    u, v = at[y, x, 2 * c], at[y, x, 2 * c + 1]
+                    i, j = int(u), int(v)
+                    f, g = u - i, v - j
+                    q = ((a[j, i, c] * (1 - f) + a[j, i + 1, c] * f) * (1 - g) + (a[j + 1, i, c] * (1 - f) + a[j + 1, i + 1, c] * f) * g) * gain[c]
+                    q = max(q, np.float32(0))
+                    out[y, x, c] = q
+                    small[y // k, x // k, c] += q
+                    hot[y // k, x // k, c] += min(max(q - np.float32(1.6), np.float32(0)), np.float32(12))
+        return out, small / n, hot / n
+
+    @njit(cache=True, fastmath=True)
+    def soften(low, j, jj, i, ii, f, g, c):
+        return (low[j, i, c] * (1 - f) + low[j, ii, c] * f) * (1 - g) + (low[jj, i, c] * (1 - f) + low[jj, ii, c] * f) * g
+
+    @njit(cache=True, fastmath=True)
+    def table(values, x, scale):
+        t = np.sqrt(np.float32(x)) * np.float32(scale)
+        p = int(t)
+        return values[p] + (values[p + 1] - values[p]) * (t - np.float32(p))
+
+    @njit(cache=True, fastmath=True)
+    def edge(v, soft):
+        return v + np.float32(0.55) * min(max(v - soft, np.float32(-0.09)), np.float32(0.09))
+
+    @njit(cache=True, fastmath=True)
+    def print_pass(a, low, k, dim, keep, film, screen, colour, soft):
+        """Add the scattered light, darken the corners, then the film curve and the screen curve."""
+        h, w = a.shape[:2]
+        sh, sw = low.shape[:2]
+        out = np.empty((h, w, 3), np.float32)
+        for y in range(h):
+            v = min(max((y + 0.5) / k - 0.5, 0.0), sh - 1.0)
+            j = min(int(v), max(sh - 2, 0))
+            g = np.float32(v - j)
+            jj = min(j + 1, sh - 1)
+            for x in range(w):
+                u = min(max((x + 0.5) / k - 0.5, 0.0), sw - 1.0)
+                i = min(int(u), max(sw - 2, 0))
+                f = np.float32(u - i)
+                ii = min(i + 1, sw - 1)
+                m = dim[y, x]
+                r = (soften(low, j, jj, i, ii, f, g, 0) + a[y, x, 0] * keep) * m
+                e = (soften(low, j, jj, i, ii, f, g, 1) + a[y, x, 1] * keep) * m
+                b = (soften(low, j, jj, i, ii, f, g, 2) + a[y, x, 2] * keep) * m
+                l = np.float32(0.2126) * r + np.float32(0.7152) * e + np.float32(0.0722) * b
+                q = colour
+                if l > 1.1:
+                    q = colour * (1 - np.float32(0.75) * min(np.log2(l / 1.1) / 5, 1.0) ** 1.2)
+                r, e, b = max(l + (r - l) * q, 0), max(l + (e - l) * q, 0), max(l + (b - l) * q, 0)
+                r, e, b = 0.93 * r + 0.05 * e + 0.02 * b, 0.03 * r + 0.94 * e + 0.03 * b, 0.02 * r + 0.07 * e + 0.91 * b
+                r, e, b = table(film, min(r, 143.9), 1000), table(film, min(e, 143.9), 1000), table(film, min(b, 143.9), 1000)
+                for c in range(3):
+                    s = (r if c == 0 else e if c == 1 else b) * (1 - soft[c, 3]) + soft[c, 0] * r + soft[c, 1] * e + soft[c, 2] * b
+                    s = table(screen, min(max(s, 0.0), 0.9999), 4096)
+                    out[y, x, c] = s - np.float32(0.10) * (1 - s) ** 2
+        return out
+
+    @njit(cache=True, fastmath=True)
+    def across(v, y, g, pad, ring):
+        w, n = v.shape[1], len(g) // 2
+        for x in range(-n, w + n):
+            q = -x if x < 0 else 2 * w - 2 - x if x >= w else x
+            for c in range(3):
+                pad[x + n, c] = v[y, q, c]
+        row = ring[y % (2 * n + 1)]
+        row[:] = 0
+        for i in range(2 * n + 1):
+            for x in range(w):
+                for c in range(3):
+                    row[x, c] += g[i] * pad[x + i, c]
+
+    @njit(cache=True, fastmath=True)
+    def finish_pass(v, g, noise, oy, ox, flip, turn, amount):
+        """The edge a camera puts on fine detail, then grain, then 8 bits."""
+        h, w = v.shape[:2]
+        n = len(g) // 2
+        out = np.empty((h, w, 3), np.uint8)
+        ring = np.empty((2 * n + 1, w, 3), np.float32)
+        line, pad = np.empty((w, 3), np.float32), np.empty((w + 2 * n, 3), np.float32)
+
+        for y in range(min(n + 1, h)):
+            across(v, y, g, pad, ring)
+        for y in range(h):
+            if y > 0 and y + n < h:
+                across(v, y + n, g, pad, ring)
+            line[:] = 0
+            for i in range(2 * n + 1):
+                q = y + i - n
+                q = -q if q < 0 else 2 * h - 2 - q if q >= h else q
+                row = ring[q % (2 * n + 1)]
+                for x in range(w):
+                    for c in range(3):
+                        line[x, c] += g[i] * row[x, c]
+            sy = oy + (h - 1 - y if flip else y)
+            for x in range(w):
+                sx = ox + (w - 1 - x if turn else x)
+                r, e, b = edge(v[y, x, 0], line[x, 0]), edge(v[y, x, 1], line[x, 1]), edge(v[y, x, 2], line[x, 2])
+                l = min(max(np.float32(0.2126) * r + np.float32(0.7152) * e + np.float32(0.0722) * b, np.float32(0)), np.float32(1))
+                k = amount * (np.float32(0.35) + np.float32(1.5) * np.sqrt(l) * (1 - l))
+                out[y, x, 0] = int(min(max(r + noise[sy, sx, 0] * k, 0.0), 1.0) * 255 + 0.5)
+                out[y, x, 1] = int(min(max(e + noise[sy, sx, 1] * k, 0.0), 1.0) * 255 + 0.5)
+                out[y, x, 2] = int(min(max(b + noise[sy, sx, 2] * k, 0.0), 1.0) * 255 + 0.5)
+        return out
+
+
+def quick(a, exposure, warmth, seed, contrast, colour, amount=0.0062, glare=0.012, bleed=0.006):
+    """All the steps of develop() in three passes, for moving pictures."""
+    h, w = a.shape[:2]
+    at, dim = maps(h, w)
+    unit = w / 1920
+    k = max(1, round(3 * unit))
+    gain = np.float32(2.0 ** exposure) * np.array([1 + 0.06 * warmth, 1.0, 1 - 0.10 * warmth], np.float32)
+    a, small, hot = glass_pass(np.ascontiguousarray(a[..., :3], np.float32), at, gain, k)
+    wide = 0.5 * blur(small, 9 * unit / k) + 0.3 * blur(small, 40 * unit / k) + 0.2 * blur(small, 160 * unit / k)
+    low = wide * glare + blur(hot, 5.5 * unit / k) * np.array([1.0, 0.32, 0.08], np.float32) * bleed * 10
+    film, screen = curves(contrast)
+    mix = np.array([[0.93, 0.05, 0.02], [0.03, 0.94, 0.03], [0.02, 0.07, 0.91]])
+    part = 0.72
+    soft = np.concatenate([part * np.linalg.inv(mix), np.full((3, 1), part)], 1).astype(np.float32)
+    v = print_pass(a, low.astype(np.float32), k, dim, np.float32(1 - glare), film, screen, np.float32(colour), soft)
+    sigma = 0.7 * max(1.0, 0.8 * w / 960)
+    n = int(3 * sigma + 1)
+    g = np.exp(-0.5 * (np.arange(-n, n + 1) / sigma) ** 2)
+    noise, rnd = specks(h, w), np.random.default_rng(seed + 7)
+    oy, ox = int(rnd.integers(noise.shape[0] - h)), int(rnd.integers(noise.shape[1] - w))
+    return finish_pass(v, (g / g.sum()).astype(np.float32), noise, oy, ox, bool(rnd.integers(2)), bool(rnd.integers(2)), np.float32(amount))
+
+
 def develop(a, exposure=None, warmth=0.0, seed=0, contrast=1.12, colour=0.95, trim=0.0, **glass):
     """Take a linear picture, top row first, to 8-bit sRGB. With no exposure given, meter the picture itself."""
     a = np.maximum(a[..., :3].astype(np.float32), 0)
     if exposure is None:
         exposure = meter(a, contrast=contrast) + trim
+    if njit and not glass:
+        return quick(a, exposure, warmth, seed, contrast, colour)
     a = a * 2.0 ** exposure
     if warmth:
         a = a * np.array([1 + 0.06 * warmth, 1.0, 1 - 0.10 * warmth], np.float32)
