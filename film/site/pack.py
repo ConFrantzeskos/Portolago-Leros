@@ -30,10 +30,19 @@ FILM = {
     "gonia-flank": ("film-28", 5.0), "barracks-corridor": ("film-29", 1.0), "ginnasio-prow": ("film-30", 0.5), "airmen-front": ("film-31", 2.5),
     "club-evening": ("film-32", 4.0), "school-dusk": ("film-33", 10.0), "hotel-dusk": ("film-34", 4.0), "market-arches": ("film-35", 4.0), "cinema-front": ("film-36", 2.5),
 }
+NAMES = {"balilla-facade": "balilla-front"}
 GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia"}
 
 
+# Parts of a picture to keep, as shares of its width and height: left, top, right, bottom.
+CROP = {"gonia-mansion": (0.10, 0.0, 0.96, 0.86)}
+
+
 def save(im, folder, name):
+    if name in CROP:
+        w, h = im.size
+        a, b, c, d = CROP[name]
+        im = im.crop((round(a * w), round(b * h), round(c * w), round(d * h)))
     im.save(folder / f"{name}.jpg", quality=92, subsampling=0, optimize=True, progressive=True)
     im.resize((800, 450), Image.LANCZOS).save(folder / f"{name}-800.jpg", quality=86, optimize=True, progressive=True)
     print("PICTURE", name, flush=True)
@@ -63,9 +72,9 @@ def main():
         site = next(k for k in GROUP if p.stem.startswith(k)) if any(p.stem.startswith(k) for k in GROUP) else None
         if site:
             head, view = p.stem.split("-", 2)[0], p.stem.split("-", 2)[2]
-            name = f"{GROUP[head]}-{view}"
+            name = NAMES.get(f"{GROUP[head]}-{view}", f"{GROUP[head]}-{view}")
         else:
-            name = p.stem
+            name = NAMES.get(p.stem, p.stem)
         if note.exists() and fresh(p, stills / f"{name}.jpg"):
             a = np.load(p)["rgb"].astype(np.float32)
             trim = json.loads(note.read_text())["trim"]

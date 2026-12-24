@@ -858,6 +858,11 @@ def build(names):
                 field.kind["plot"] |= c & ~seen & ~paved
             if p.get("street"):
                 field.kind["walk"] |= field.cells(on(p["street"])) & ~seen
+            if p.get("court"):
+                # Clay with nothing growing on it, and the ground kept below its base.
+                c = field.cells(on([(x, y) for x, y in box(*p["court"]).buffer(0.6).exterior.coords]))
+                field.level(c, p["level"] - 0.12)
+                field.kind["built"] |= c
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 field.kind["bed"] |= field.cells(on(bed.exterior.coords if hasattr(bed, "exterior") else bed))
             views = {k: v for k, v in model.VIEWS.items() if v.get("site", key) == key}

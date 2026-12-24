@@ -257,11 +257,10 @@ def look(k, p, rgb, depth, whole, cams):
     else:
         edge = min(1.0, 0.02 + min(x, y, w - 1 - x, h - 1 - y) / 24)
     i, j = int(x), int(y)
-    near, clean = 1e9, True
-    for jj in range(j, min(j + 2, h)):
-        for ii in range(i, min(i + 2, w)):
-            near = min(near, abs(depth[k, jj, ii] - d) / max(d, 1e-3))
-            clean = clean and whole[k, jj, ii] == 1
+    j1, i1 = min(j + 1, h - 1), min(i + 1, w - 1)
+    up, low = depth[k, j], depth[k, j1]
+    near = min(abs(up[i] - d), abs(up[i1] - d), abs(low[i] - d), abs(low[i1] - d)) / max(d, 1e-3)
+    clean = whole[k, j, i] + whole[k, j, i1] + whole[k, j1, i] + whole[k, j1, i1] == 4
     seen = edge * (1.0 if near < 0.012 else max(1e-5, 1 - (near - 0.012) / 0.02) if near < 0.032 else 1e-5)
     v0 = v1 = v2 = 0.0
     if not clean:
@@ -278,15 +277,13 @@ def look(k, p, rgb, depth, whole, cams):
         if got > 1e-9:
             return v0 / got, v1 / got, v2 / got, seen, 0.35
         v0 = v1 = v2 = 0.0
-    a, c = cubic(x - i), cubic(y - j)
+    (a0, a1, a2, a3), c = cubic(np.float32(x - i)), cubic(np.float32(y - j))
+    i0, i2, i3 = max(i - 1, 0), min(i + 1, w - 1), min(i + 2, w - 1)
     for jj in range(4):
-        yy = min(max(j + jj - 1, 0), h - 1)
-        for ii in range(4):
-            xx = min(max(i + ii - 1, 0), w - 1)
-            f = c[jj] * a[ii]
-            v0 += f * rgb[k, yy, xx, 0]
-            v1 += f * rgb[k, yy, xx, 1]
-            v2 += f * rgb[k, yy, xx, 2]
+        row, f = rgb[k, min(max(j + jj - 1, 0), h - 1)], c[jj]
+        v0 += f * (a0 * row[i0, 0] + a1 * row[i, 0] + a2 * row[i2, 0] + a3 * row[i3, 0])
+        v1 += f * (a0 * row[i0, 1] + a1 * row[i, 1] + a2 * row[i2, 1] + a3 * row[i3, 1])
+        v2 += f * (a0 * row[i0, 2] + a1 * row[i, 2] + a2 * row[i2, 2] + a3 * row[i3, 2])
     return v0, v1, v2, seen, 1.0 if clean else 0.12
 
 
@@ -342,7 +339,10 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
                         d = z[oy * step + sy, ox * step + sx]
                     p = point(ct, W, H, X, Y, d)
                     r = g = b = total = best = 0.0
-                    for k in range(pair):
+                    for n0 in range(pair):
+                        k = n0 if share[0] >= share[pair - 1] else pair - 1 - n0
+                        if n0 and best > 0.9 and share[k] < 0.02:
+                            break
                         v0, v1, v2, seen, trust = look(k, p, rgb, depth, whole, cams)
                         q = share[k] * seen * trust
                         best = max(best, seen)
@@ -628,8 +628,13 @@ def main():
         n = round(shots[name]["seconds"] * FPS)
         cuts = np.linspace(0, n, min(jobs, max(1, n // 24)) + 1).astype(int)
         parts = [done / f"{name}.{i:02d}.part.mp4" for i in range(len(cuts) - 1)]
-        with Pool(len(parts)) as pool:
-            pool.map(segment, [(path, folder, name, int(a), int(b), width, p) for a, b, p in zip(cuts, cuts[1:], parts)], chunksize=1)
+        work = [(path, folder, name, int(a), int(b), width, p) for a, b, p in zip(cuts, cuts[1:], parts)]
+        # A pool waits for ever if one of its workers is killed, so a single run of frames is done here.
+        if len(work) == 1:
+            segment(work[0])
+        else:
+            with Pool(len(work)) as pool:
+                pool.map(segment, work, chunksize=1)
         listing = done / f"{name}.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts))
         temp = done / f"{name}.whole.mp4"

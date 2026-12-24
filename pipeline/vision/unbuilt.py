@@ -1289,7 +1289,7 @@ _eve = dict(day="1939-04-21", hour=17.25, sky="clear")
 _pm = dict(day="1939-03-21", hour=16.25, sky="blue")
 _am = dict(day="1939-03-21", hour=8.25, sky="clear")
 SITES = {
-    "club": dict(site="X4", sheet=(0, 0), grid=(2476.0, -4029.0), turn=128.0, level=1.80,
+    "club": dict(site="X4", sheet=(0, 0), grid=(2476.0, -4029.0), turn=128.0, level=1.80, court=COURT,
                  plot=[(-15, 29), (19, 29), (19, -20), (-22, -20), (-30, -14), (-30, 2), (-22, 14)]),
     "ginnasio": dict(site="U1", sheet=(16.0, 7.0), grid=(2490.0, -3788.0), turn=-100.0, level=5.15),
     "balilla": dict(site="D3", sheet=(10.2, 6.7), grid=(2877.0, -3905.0), turn=-101.5, level=3.55, plot=[(-3, -8.5), (22.6, -8.5), (22.6, 19.0), (-3, 19.0)]),
