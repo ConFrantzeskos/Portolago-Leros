@@ -13,6 +13,7 @@ What governs each part
   panel below them, the end of the loading platform, and two ship's boats drawn up behind.
 * The maiolica panel photographed on p. 253: 3 by 4 tiles, crown, shield with the Savoy cross, collar, ribbon with
   the motto FERT and the words REGIA DOGANA. The photograph also shows a pair of fasces beside the shield. They are left out here.
+  The sheet draws a flag on the staff. The staff is left bare.
 
 Inferred: the corner angle (45 degrees), terrace and canopy depth, everything on the north side, colours, the vestibule,
 the plan of the rooms, the stair and all furniture. A later account says the balcony columns were altered after
@@ -94,10 +95,10 @@ SHOTS = [
 
 def palette():
     return dict(
-        wall=M.plaster("Customs white", "ece5d5"),
+        wall=M.plaster("Customs white", "efeadf"),
         inside=M.plaster("Customs interior", "efe9dc", grain=0.5, dust=0),
         dado=M.paint("Customs dado", "7f9486", 0.42),
-        trim=M.plaster("Customs string courses", "e6dcc6", rough=0.8, dust=0),
+        trim=M.plaster("Customs string courses", "eae2d1", rough=0.8, dust=0),
         brick=M.stone("Customs brick", "98594a", "653a33", rough=0.85, scale=1.6),
         joint=M.ground("Brick mortar", "c3b59c", "a99a82", height=0.002),
         kerb=M.stone("Customs dressed stone", "d0c6b0", "b3a68c", rough=0.7),
@@ -679,7 +680,7 @@ def build(key="customs"):
         trims.profile(path, [(-0.02, z), (out - 0.025, z), (out - 0.02, z + 0.02), (out, z + 0.035), (out, z + high - 0.02), (-0.02, z + high)], "trim", s0, s1)
 
     gaps = lambda s0, s1, blocks: [(a, c) for a, c in zip([s0] + [q for _, q in blocks], [p for p, _ in blocks] + [s1]) if c - a > 0.02]
-    for z, blocks in ((LOW[0] - 0.12, [(d - w / 2 - 0.12, d + w / 2 + 0.12) for d, w in doors] + [(MID - 1.55, MID + 1.55)]), (LOW[1], [])):
+    for z, blocks in ((LOW[0] - 0.12, [(d - w / 2 - 0.12, d + w / 2 + 0.12) for d, w in doors] + [(MID - 1.556, MID + 1.556)]), (LOW[1], [])):
         for a, c in gaps(0, 29.6, sorted(blocks)):
             string(around, a, c, z)
     string(around, 0, MID - 2.0, UP[0] - 0.12)
@@ -720,7 +721,7 @@ def build(key="customs"):
     walls.wall(edge, 0.16, LOW[1] + 0.12, UP[0] - 0.12, ends=(0.0, 0.0))
     walls.block(edge, 0, edge.length, LOW[1] - 0.02, LOW[1] + 0.12, 0.0, -0.24, "wall")
     string(edge, 0.0, edge.length, LOW[1])
-    trims.profile(edge, [(-0.20, UP[0] - 0.12), (0.045, UP[0] - 0.12), (0.05, UP[0] - 0.10), (0.07, UP[0] - 0.085), (0.07, UP[0]), (-0.20, UP[0] + 0.012)], "trim")
+    trims.profile(edge, [(-0.20, UP[0] - 0.122), (0.045, UP[0] - 0.122), (0.05, UP[0] - 0.10), (0.072, UP[0] - 0.085), (0.072, UP[0] + 0.002), (-0.20, UP[0] + 0.012)], "trim")
     floors.slab(deck.buffer(-0.15, join_style=2).difference(OUT.buffer(0.001)), 3.42, 3.72, "terrace", under="wall")
     for k in (-1, 1):
         pier = uvbox(k * 3.02 - 0.52, -FRONT + 0.02, k * 3.02 + 0.52, -FRONT + 0.66)
@@ -743,7 +744,7 @@ def build(key="customs"):
         window(wood, panes, around, s, z, w, h, opened=tilt.get((i, level), (0, 0)) if w > 1 else (0, 0), cols=2 if w > 1 else 1)
         ledge(trims, around, s - w / 2 - 0.02, s + w / 2 + 0.02, z - 0.03, 0.095, 0.05, "trim", into=0.13)
         floor = GF if level == 0 else FF
-        wood.block(around, s - w / 2 - 0.06, s + w / 2 + 0.06, z - 0.035, z, -T + 0.12, -T - 0.05, "joinery")
+        wood.block(around, s - w / 2 - 0.06, s + w / 2 + 0.06, z - 0.035, z + 0.007, -T + 0.12, -T - 0.05, "joinery")
         if level or i % 2:
             wide = rnd.uniform(0.30, 0.44) * w
             curtain(inner, around, s - w / 2 - 0.04, s - w / 2 + wide, z - 0.25, z + h + 0.10, -T - 0.09, folds=4, seed=i)
@@ -791,7 +792,7 @@ def build(key="customs"):
         x, y = around.map(c, 0, 0.0)[:2]
         trims.turned(x, y, [(0.075, z0), (0.075, z1 + 0.06)], "trim", 28)
         flat(trims, around, box(min(c, c + k * 0.22), z0, max(c, c + k * 0.22), z1 + 0.06), 0.03, -0.02, "trim")
-    trims.block(around, s - w / 2 - 0.30, s + w / 2 + 0.30, z1, z1 + 0.14, 0.11, -0.02, "trim")
+    trims.block(around, s - w / 2 - 0.30, s + w / 2 + 0.30, z1 - 0.004, z1 + 0.14, 0.11, -0.02, "trim")
     for k in range(6):
         wood.profile(around, [(-0.18, z1 - 0.045 - 0.045 * k), (-0.10, z1 - 0.075 - 0.045 * k), (-0.10, z1 - 0.065 - 0.045 * k), (-0.18, z1 - 0.033 - 0.045 * k)], "door", s - w / 2 + 0.05, s + w / 2 - 0.05)
     flat(wood, around, rect(s, z0, w, z1 - z0).difference(unary_union([rect(s, z0, w - 0.10, z1 - z0 - 0.36), rect(s, z1 - 0.32, w - 0.10, 0.29)])), -0.09, -0.19, "door")
@@ -850,7 +851,7 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
         floors.slab(q, GF - 0.004, GF, mat)
     floors.slab(IN.buffer(0.001).difference(well.buffer(0.02, join_style=2)).union(uvbox(-2.75, 5.0, 2.75, 5.35)), 3.65, FF - 0.004, "inside", under="inside")
     floors.slab(IN.difference(lobby.buffer(0.02, join_style=2)), FF - 0.004, FF, "boards")
-    floors.slab(lobby.difference(well).union(uvbox(-2.0, 0.0, 2.0, T)), FF - 0.004, FF, "hall")
+    floors.slab(uvbox(-2.75, T - 0.001, 2.75, 5.35).union(uvbox(-2.0, 0.0, 2.0, T)), FF - 0.004, FF, "hall")
 
     # Stair: 6 + 10 + 6 risers round an open well.
     rise, go, wide = (FF - GF) / 22, 0.30, 1.20

@@ -23,6 +23,7 @@ from math import cos, hypot, pi, radians, sin
 import random
 
 import bpy
+import numpy as np
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -95,6 +96,45 @@ def common():
     )
 
 
+def settle(ob):
+    """Apply the bevel and shade flat the faces whose normals it bent.
+
+    Where many openings stand in line, a bevel can fold the hair-thin triangles between their corners. The averaged
+    normals of the large faces beside them then point away and those faces come out black. Objects without the fault
+    keep their modifier."""
+    if not any(m.type == "BEVEL" for m in ob.modifiers):
+        return ob
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    n, loops = len(me.polygons), len(me.loops)
+
+    def read(source, name, size, kind=float):
+        out = np.empty(size, kind)
+        source.foreach_get(name, out)
+        return out
+    area, total = read(me.polygons, "area", n), read(me.polygons, "loop_total", n, int)
+    face, smooth = read(me.polygons, "normal", n * 3).reshape(-1, 3), read(me.polygons, "use_smooth", n, bool)
+    co, ends = read(me.vertices, "co", len(me.vertices) * 3).reshape(-1, 3), read(me.edges, "vertices", len(me.edges) * 2, int).reshape(-1, 2)
+    owner = np.repeat(np.arange(n), total)
+    around = np.bincount(owner, np.linalg.norm(co[ends[:, 0]] - co[ends[:, 1]], axis=1)[read(me.loops, "edge_index", loops, int)], n)
+    wide = 2 * area / np.maximum(around, 1e-9) > 0.012              # leaves out the narrow strips of the bevel itself
+    changed = False
+    for _ in range(3):
+        corner = read(me.corner_normals, "vector", loops * 3).reshape(-1, 3)
+        bent = wide & smooth & (np.bincount(owner, (corner * face[owner]).sum(1) < 0.94, n) > 0)
+        if not bent.any():
+            break
+        smooth[bent], changed = False, True
+        me.polygons.foreach_set("use_smooth", smooth)
+        me.update()
+    if changed:
+        ob.modifiers.clear()
+        ob.data = me
+    else:
+        bpy.data.meshes.remove(me)
+    return ob
+
+
 class Works:
     """The objects of one building and the parts that repeat on it."""
 
@@ -115,8 +155,8 @@ class Works:
         self.rnd = random.Random(1936)
 
     def make(self):
-        return [b.make(self.mats) for b in (self.walls, self.trims, self.plinth, self.wood, self.panes, self.iron,
-                                           self.floors, self.inner, self.soft, self.green) if b.f]
+        return [settle(b.make(self.mats)) for b in (self.walls, self.trims, self.plinth, self.wood, self.panes, self.iron,
+                                                   self.floors, self.inner, self.soft, self.green) if b.f]
 
     def curtain(self, path, s, z, w, h, d=-0.42, fold=0.11):
         """A gathered linen curtain hanging behind a window."""
@@ -136,6 +176,7 @@ class Works:
         """A window in its frame, with a sill, a blind box, a blind or a curtain, and a handle."""
         slim = dict(frame=0.036, stile=0.032, depth=0.045) if thin else {}
         casement(self.wood, self.panes, path, s, z, w, h, leaves, rows, d, mat, head, 0.018 if thin else muntin, bars=bars, **slim)
+        self.beads(path, s, z, w, h, leaves, d, mat, slim.get("frame", 0.055), slim.get("depth", 0.06))
         if leaves > 1:
             self.iron.tube([path.map(s + 0.02, z + h * 0.42, d + 0.045), path.map(s + 0.02, z + h * 0.42 + 0.11, d + 0.06)], 0.007, "brass", 6)
         if sill:
@@ -151,6 +192,12 @@ class Works:
             for k in (-1, 1):
                 self.curtain(path, s + k * (w / 2 - half / 2 + 0.03), z - 0.2, half, h + 0.25, d - 0.24)
             self.iron.tube([path.map(s - w / 2 - 0.1, z + h + 0.06, d - 0.24), path.map(s + w / 2 + 0.1, z + h + 0.06, d - 0.24)], 0.011, "brass", 8)
+
+    def beads(self, path, s, z, w, h, leaves, d, mat, frame=0.055, depth=0.06, wide=0.013):
+        """Cover beads where the leaves of a window meet, so that no daylight shows between them."""
+        for k in range(1, leaves):
+            u = s - w / 2 + frame + k * (w - 2 * frame) / leaves
+            self.wood.block(path, u - wide, u + wide, z + frame + 0.004, z + h - frame - 0.004, d + depth / 2 - 0.004, d + depth / 2 - 0.022, mat)
 
     def door(self, path, s, z, w, h, leaf=2.2, leaves=2, d=-0.17, mat="door", glazed=True, rows=3):
         """A pair of framed leaves with glass or panels, a kick plate, a pull and a light above."""
@@ -171,6 +218,8 @@ class Works:
             self.iron.panel(path, rect(c, z + 0.03, each - 0.06, 0.16), d + 0.0275, d + 0.0245, "brass", "brass", "brass", "brass")
             e = c + (0.5 * each - 0.055) * (1 if k < leaves / 2 else -1)
             self.iron.tube([path.map(e, z + 0.95, d + 0.026), path.map(e, z + 0.95, d + 0.075), path.map(e, z + 1.28, d + 0.075), path.map(e, z + 1.28, d + 0.026)], 0.009, "brass", 8)
+        if leaves == 2:
+            o.block(path, s - 0.014, s + 0.014, z + 0.012, z + leaf - 0.008, d + 0.033, d + 0.012, mat)
         if h > leaf + 0.15:
             o.block(path, s - inner / 2, s + inner / 2, z + leaf, z + leaf + 0.06, d + 0.04, d - 0.04, mat)
             casement(o, self.panes, path, s, z + leaf + 0.06, inner, h - leaf - 0.12, leaves, 2 if h - leaf > 0.9 else 1, d, mat, muntin=0.024, frame=0.02)
@@ -309,7 +358,7 @@ class Works:
 
     def paving(self, shape, z, size=0.333, mat="hall", joint=0.004):
         """Square terrazzo tiles with fine joints, laid over a slab."""
-        self.floors.slab(shape, z - 0.02, z - 0.0015, "joint")
+        self.floors.slab(shape.buffer(-0.004, join_style=2), z - 0.02, z - 0.0015, "joint")
         x0, y0, x1, y1 = shape.bounds
         for i in range(int((x1 - x0) / size) + 2):
             for j in range(int((y1 - y0) / size) + 2):
@@ -367,10 +416,12 @@ def entrance(o):
     """Porch, glazed storey, stair hall and the bay to the court."""
     front, back = -26.80, -14.0
     # Glazed storey over the porch.
-    path = Path.poly([(-HALL, -21.0), (-HALL, front), (HALL, front), (HALL, -21.0)])
+    path = Path.poly([(-HALL, back - 0.2), (-HALL, front), (HALL, front), (HALL, back - 0.2)])
     mid = path.at[1] + HALL
     lights = [(mid - 3.66, 1.88, 2), (mid, 4.16, 4), (mid + 3.66, 1.88, 2)]
-    o.walls.wall(path, 0.30, G - 0.38, 8.06, [rect(s, 5.20, w, 2.18) for s, w, _ in lights], back="inside")
+    # One wall in one piece: down to the ground along the hall, and only from the lintel up over the porch.
+    whole = box(0, F - 0.3, path.length, 8.06).difference(box(path.at[1] - 2.595, -9, path.at[2] + 2.595, G - 0.38))
+    o.walls.panel(path, whole.difference(unary_union([rect(s, 5.20, w, 2.18) for s, w, _ in lights])), 0.0, -0.30, "wall", "inside", "wall", "wall", 2.5, whole)
     o.edge(path, 0.30, 8.06)
     for s, w, n in lights:
         o.window(path, s, 5.20, w, 2.18, n, 3, sill=None, d=-0.13, bars=0, thin=True)
@@ -383,14 +434,14 @@ def entrance(o):
     o.trims.block(path, path.at[1], path.at[2], G - 0.40, G - 0.20, 0.025, -0.31, "ochre")
     o.floors.slab(box(-HALL + 0.31, front + 0.31, HALL - 0.31, -24.55), G - 0.32, G - 0.26, "inside")
     o.floors.slab(box(-HALL + 0.02, front + 0.29, HALL - 0.02, -22.10), G - 0.26, G - 0.02, "inside")
-    o.paving(box(-HALL + 0.30, front + 0.30, HALL - 0.30, -22.12), G)
+    o.paving(box(-HALL + 0.30, front + 0.30, HALL - 0.30, -22.105), G)
     for pts in ([(HALL, -24.33), (HALL, -25.75)], [(-HALL, -26.7), (-HALL, -24.33)]):
         o.walls.wall(Path.poly(pts), 0.30, -0.2, G - 0.02, back="inside")
     # Porch: four round columns, floor, steps and the glazed screen.
     for x in (-5.02, -2.62, 2.62, 5.02):
         o.trims.turned(x, front + 0.27, [(0.245, F), (0.245, F + 0.12), (0.225, F + 0.125), (0.225, G - 0.40)], "ochre", 40)
-    o.plinth.slab(box(-HALL, front - 0.35, HALL, -24.0), -0.2, F - 0.045, "base")
-    o.plinth.slab(box(-HALL - 0.0, front - 0.38, HALL + 0.0, front - 0.05), F - 0.045, F + 0.001, "stone")
+    o.plinth.slab(box(-HALL + 0.004, front - 0.35, HALL - 0.004, -24.0), -0.2, F - 0.045, "base")
+    o.plinth.slab(box(-HALL + 0.002, front - 0.38, HALL - 0.002, front - 0.05), F - 0.045, F + 0.001, "stone")
     o.paving(box(-HALL + 0.01, front - 0.05, HALL - 0.01, -24.46), F + 0.001)
     steps(o.plinth, -3.0, front - 0.35, 3.0, front - 0.35, "y0", F / 3, 0.34, 3, "stone", base=-F / 3)
     for x in (-3.22, 3.22):
@@ -404,6 +455,7 @@ def entrance(o):
     o.door(screen, HALL, F, 2.0, 3.0, 2.35, 2, d=-0.11, mat="door")
     for k in (-1, 1):
         casement(o.wood, o.panes, screen, HALL + k * 1.60, F, 1.20, 3.0, 2, 5, -0.11, "iron", muntin=0.018, frame=0.04, stile=0.03, bars=0)
+        o.beads(screen, HALL + k * 1.60, F, 1.20, 3.0, 2, -0.11, "iron", 0.04)
     for x in (-3.7, 0, 3.7):
         o.globe(x, -25.55, G - 0.32, 0.42, 0.15)
     # Stair hall between the two flights. Twenty risers of 17.4 cm (inferred).
@@ -411,7 +463,7 @@ def entrance(o):
     rise = (G - F) / risers
     for k in (-1, 1):
         a, b = sorted((k * 3.12, k * 5.05))
-        for i in range(1, risers):
+        for i in range(1, risers):          # the landing itself is the twentieth riser
             y = near + go * (risers - 1 - i)
             o.inner.slab(box(a, y - 0.0, b, y + go + 0.022), F + rise * i - 0.045, F + rise * i, "dark")
             o.inner.slab(box(a, y + 0.0, b, y + go), F + rise * (i - 1) - 0.001, F + rise * i - 0.045, "dark")
@@ -455,10 +507,7 @@ def entrance(o):
         o.iron.tube([(-0.5, front + 0.49, z), (0.5, front + 0.49, z)], 0.03, "joinery", 10)
     dado = Path.poly([(HALL - 0.31, front + 0.302), (-HALL + 0.31, front + 0.302)])
     o.inner.panel(dado, box(0, G, dado.length, G + 1.10), 0.010, -0.004, "dado", "dado", "dado", "dado")
-    # Side walls, the opening to the corridor, floor and beamed ceiling.
-    for x in (-HALL, HALL):
-        for y0, y1, top in ((-24.205, -21.0, G - 0.385), (-21.0, back - 0.2, 8.06)):
-            o.walls.wall(Path.poly([(x, y1), (x, y0)] if x < 0 else [(x, y0), (x, y1)]), 0.29, F - 0.3, top, face="wall", back="inside")
+    # The opening to the corridor, floor and beamed ceiling.
     deep = Path.poly([(-HALL, back - 0.2), (HALL, back - 0.2)])
     o.walls.wall(deep, 0.35, F, 7.30, [rect(HALL, F, 3.4, 2.75), rect(HALL, G + 0.1, 5.6, 2.3)], face="inside", back="inside", reveal="ochre")
     floor = box(-5.05, -24.20, 5.05, back - 0.2)
@@ -594,7 +643,7 @@ def garden(o):
                     for x, y in list(c)[:-1]:
                         if abs(x) > 12 or (hypot(x, y - cy) < 7.6 and abs(x) < 3.0):
                             o.ball(x, y, 0.62, 0.95, 0.05)
-    o.floors.slab(box(-16.9, -13.9, 16.9, 13.9).difference(unary_union(soil)).difference(box(-4.7, -14, 4.7, -8.2)), -0.14, 0.0, "path")
+    o.floors.slab(box(-16.9, -13.9, 16.9, 13.9).difference(unary_union(soil)).difference(Polygon([(4.55, -14.1), (4.55, -10.08), (2.83, -8.40), (-2.83, -8.40), (-4.55, -10.08), (-4.55, -14.1)])), -0.14, 0.0, "path")
 
 
 def fronts(o):
@@ -606,6 +655,8 @@ def fronts(o):
     s = at(0, 6.25)
     casement(o.wood, o.panes, path, s, 0.98, 2.50, 2.62, 4, 3, -0.17)
     casement(o.wood, o.panes, path, s, 3.60, 2.50, 1.23, 4, 2, -0.17)
+    o.beads(path, s, 0.98, 2.50, 2.62, 4, -0.17, "joinery")
+    o.beads(path, s, 3.60, 2.50, 1.23, 4, -0.17, "joinery")
     band = rect(s, 0.98, 2.50, 3.85).buffer(0.19, join_style=2).difference(rect(s, 0.984, 2.492, 3.842))
     o.trims.panel(path, band, 0.04, -0.01, "ochre", "ochre", "ochre", "ochre")
     ledge(o.trims, path, s - 1.62, s + 1.62, 0.70, 0.24, 0.12, "ochre", into=0.02)

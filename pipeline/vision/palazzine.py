@@ -302,7 +302,7 @@ def type_3(h, seed=0):
                 h.window(r, A(5.18, 8.90), sill, 0.95, 1.36, leaves=2, rows=4, trim=None, blind=(0.0, 0.3)[k], curtain="none", ajar=[((0, 72), (0, 0))[k]])
             h.oculus(r, A(6.76, 8.90), z + 1.80, 0.30, 2, 2, wide=0.12)
             h.window(r, A(8.81, 7.40), sill, 0.90, 1.36, leaves=2, rows=4, trim=None, blind=(0.0, 0.25, 0.0, 0.5)[n % 4])
-            for lo, hi in ((sill - 0.09, sill), (sill + 1.36, sill + 1.45)):
+            for lo, hi in ((sill - 0.09, sill - 0.0015), (sill + 1.3615, sill + 1.45)):
                 for x0, x1, y in ((2.30, 5.76, 8.90), (8.07, c, 7.40)):
                     s0, s1 = sorted((A(x0, y), A(x1, y)))
                     if s1 - s0 < 6:

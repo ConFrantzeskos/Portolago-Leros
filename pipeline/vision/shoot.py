@@ -149,10 +149,16 @@ def show(*names):
 
 
 def moving(scene, sites, name, spec, out):
-    """Render a shot's key pictures and record how far away each pixel is."""
+    """Render all of a shot's key pictures."""
+    while not moving_one(scene, sites, name, spec, out):
+        pass
+
+
+def moving_one(scene, sites, name, spec, out):
+    """Render the next of a shot's key pictures and record how far away each pixel is. True once all are done."""
     folder = out / name
     if (folder / "keys.json").exists():
-        return
+        return True
     folder.mkdir(parents=True, exist_ok=True)
     width, high = spec.get("size", [1920, 1080])
     quality(scene, width, spec.get("samples", 64), high)
@@ -197,6 +203,9 @@ def moving(scene, sites, name, spec, out):
         os.replace(folder / f"{i:02d}.part.npz", done)
         light_file.unlink()
         deep_file.unlink()
+        scene.use_nodes = False
+        if not all((folder / f"{k:02d}.npz").exists() for k in range(n)):
+            return False
     scene.use_nodes = False
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")
     way = o.matrix_world.to_3x3() @ Vector((0, 0, 1))
@@ -205,6 +214,7 @@ def moving(scene, sites, name, spec, out):
     (folder / "keys.json").write_text(json.dumps(note))
     Image.fromarray(develop(np.load(folder / f"{n // 2:02d}.npz")["rgb"], spec.get("stops"), spec.get("warmth", 0.0), trim=spec["trim"] if isinstance(spec.get("trim"), float) else 0.0)).save(out / f"{name}.jpg", quality=93)
     print(f"DONE {name} {n} keys {time.time() - t0:.0f} s", flush=True)
+    return True
 
 
 def camera_row(spec, t):

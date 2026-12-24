@@ -12,9 +12,9 @@ PDF pp. 36-37):
      between floors and "+0.15 dal marciapiede" for the shop floor;
   D  elevations "Municipio / Posta" and "Fronte sul mare", lettered CASA LITTORIA.
 A 1930s photograph (thesis fig. in PDF p. 35) confirms the corner, the strip windows, the dark string and coping,
-the tower windows and the flagstaff, and shows neither balconies nor the
-lettering and bundle that sheet C draws over the piazza window, so these are left off (DRAWN_SIGN). Two later photographs of the same corner were used to
-place the drum (radius 4.1 m) and to correct the small arched windows beside it, which were built taller than drawn.
+the tower windows and the flagstaff. It shows neither balconies nor the lettering and bundle that sheet C draws over
+the piazza window, so these are left off (DRAWN_SIGN). Two later photographs of the same corner were used to place the
+drum (radius 4.1 m) and to correct the small arched windows beside it, which were built taller than drawn.
 The tower is 13.0 m high (thesis p. 70; the two photographs give about 12.6 m).
 
 The lost seaward wing is drawn only in part. Its east front is cropped after one bay, but the drawn window axis,
@@ -265,6 +265,12 @@ def doors(o, path, s, z, w, h, leaves=2, leafh=2.25, d=-0.20, kind="glass", mat=
         for q in (0.25, leafh / 2, leafh - 0.25):
             c = p.map(x0 if side < 0 else x1, z + q, dd + 0.028)
             wood.tube([c - Vector((0, 0, 0.05)), c + Vector((0, 0, 0.05))], 0.009, "brass", 8)
+
+
+def inside_door(o, path, s, z, w, leaves):
+    """A panelled room door in a walnut architrave, shut, on the face of a wall."""
+    doors(o, path, s, z + 0.005, w, 2.20, leaves, 2.13, 0.0, "panel", "door", plate=False)
+    around(o["inner"], path, s, z, w, 2.20, 0.09, 0.052, "walnut", foot=True, d=-0.005)
 
 
 def globe(b, x, y, top, drop, r=0.16):
@@ -747,6 +753,7 @@ def main(o, mats):
 
     # Floors and roofs.
     well = Polygon(arcline(BAY[:2], 2.05, 2.05, 0, 180, 24) + [(BAY[0] - 2.05, BAY[1] - 8 * 0.285), (BAY[0] + 2.05, BAY[1] - 8 * 0.285)])
+    well = well.union(box(BAY[0] - 2.08, BAY[1] - 8 * 0.285, BAY[0] + 2.08, BAY[1]))             # slab edges end inside the walls
     floors.slab(lower.buffer(-0.30), -0.3, FL - 0.004, "terrazzo", side="kerb")
     floors.slab(lower.buffer(-0.30).difference(well.union(Point(BAY[:2]).buffer(2.3, 32).intersection(box(0, BAY[1], 60, 60)))), CEIL, UP, "band", under="inside")
     floors.slab(upper.buffer(-0.30), TOPC, ROOF, "roof", under="inside")
@@ -831,9 +838,11 @@ def rooms(o, mats, lower, upper):
     def cross(x0, y0, x1, y1, z0, z1):
         b.cube(x0, y0, z0 - 0.02, x1, y1, z1 + 0.02, t)
     # Ground floor of the piazza range (sheet B), then the post office and the north range (sheet A).
-    cross(15.8, 25.0, 16.2, 30.0, FL, CEIL)
+    cross(15.8, 25.0, 16.2, 30.0, FL, TOPC)
     cross(18.0, 25.0, 18.12, 27.75, FL, CEIL)
-    cross(20.1, 25.0, 20.6, 29.65, FL, CEIL)
+    cross(20.1, 25.0, 20.6, 27.80, FL, CEIL)
+    cross(20.101, 27.79, 20.599, 29.65, FL, 2.70)
+    b.cube(20.301, 27.785, 2.6, 20.598, 29.65, UP, t)                                             # set back beside the upper flight
     cross(25.42, 25.0, 25.52, 29.65, FL, CEIL)
     cross(28.42, 25.0, 28.92, 29.6, FL, CEIL)
     cross(28.75, 29.58, 35.0, 30.0, FL, CEIL)
@@ -853,8 +862,7 @@ def rooms(o, mats, lower, upper):
         floor(floors, shape, field, counter=counter)
     council(b, o)
     for wall, s, w, n in ((Path.poly([(20.1, 44.3), (20.1, 39.1)]), 1.3, 1.10, 2), (Path.poly([(14.6, 44.3), (20.1, 44.3)]), 3.6, 0.90, 1)):
-        doors(o, wall, s, FL + 0.005, w, 2.20, n, 2.13, -0.02, "panel", "door", plate=False)
-        around(b, wall, s, FL, w, 2.20, 0.09, 0.022, "walnut", foot=True, d=0.0)
+        inside_door(o, wall, s, FL, w, n)
     pharmacy(b, o)
 
     # Entrance hall and stair.
@@ -907,6 +915,12 @@ def rooms(o, mats, lower, upper):
     cross(14.55, 43.3, 28.5, 43.42, UP, TOPC)
     floor(floors, box(20.54, 20.52, 29.88, 24.58), "whiterose", top=UP)
     floor(floors, box(16.2, 25.0, 20.28, 27.8), "whiterose", top=UP)
+    # Landing: sheet A gives one 0.90 m door in each side wall, close to the spine wall, and one in the spine wall.
+    for pts, s in (([(16.2, 24.95), (16.2, 27.72)], 0.95), ([(20.3, 27.72), (20.3, 24.95)], 1.82), ([(20.3, 24.95), (16.2, 24.95)], 2.05)):
+        p = Path.poly(pts)
+        inside_door(o, p, s, UP, 0.90, 1)
+        for a, c in ((0, s - 0.545), (s + 0.545, p.length)):
+            b.block(p, a, c, UP, UP + 0.12, 0.018, -0.01, "marble")
     for y0, y1 in ((31.14, 34.08), (34.24, 38.73), (38.89, 41.58)):
         floor(floors, box(35.42, y0, 39.48, y1), "whiteyellow", counter="band", top=UP)
     for x, y in ((25.1, 22.6), (37.4, 32.6), (37.4, 36.4), (37.4, 40.2), (15.9, 45.5), (19.1, 45.5), (22.3, 45.5), (26.2, 45.5), (32.8, 26.6), (31.6, 43.0)):

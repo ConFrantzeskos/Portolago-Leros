@@ -25,7 +25,7 @@ import bpy
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from hospital import Works, common
+from hospital import settle, Works, common
 from kit import Body, Path, ashlar, casement, disc, ledge, rect
 import materials as M
 
@@ -90,7 +90,7 @@ def deep_window(o, path, s, z, w, h, leaves, rows, curtain=None, blind=None, fra
 
 def band(o, path, s0, s1, z, high=0.09, out=0.11, mat="trim"):
     """A thin projecting shelf with a drip, following the curves."""
-    o.trims.profile(path, [(-0.02, z), (out - 0.03, z), (out - 0.03, z + 0.015), (out, z), (out, z + high - 0.02), (-0.02, z + high)], mat, s0, s1)
+    o.trims.profile(path, [(-0.02, z + 0.004), (0.004, z + 0.004), (0.008, z), (out - 0.03, z), (out - 0.03, z + 0.015), (out, z), (out, z + high - 0.02), (-0.02, z + high)], mat, s0, s1)
 
 
 def portal(o, path, m):
@@ -130,6 +130,8 @@ def gate(o, path, s, z, w, h, leaves):
     each = (w - 0.10) / leaves
     f = "steelwork"
     o.wood.panel(path, rect(s, z, w, h).difference(rect(s, z - 1, w - 0.10, h + 0.95)), 0.05, -0.05, f, f, f, f)
+    if leaves == 2:
+        o.wood.block(path, s - 0.013, s + 0.013, z + 0.014, z + h - 0.06, 0.035, 0.012, f)
     for k in range(leaves):
         c = s - (w - 0.10) / 2 + (k + 0.5) * each
         leaf = rect(c, z + 0.01, each - 0.008, h - 0.065)
@@ -491,4 +493,4 @@ def build(key="regina"):
     wing(o, -1)
     wing(o, 1)
     forecourt(o)
-    return o.group, mats, o.make() + [b.make(mats) for b in (o.dark, o.stones, o.beds)]
+    return o.group, mats, o.make() + [settle(b.make(mats)) for b in (o.dark, o.stones, o.beds)]

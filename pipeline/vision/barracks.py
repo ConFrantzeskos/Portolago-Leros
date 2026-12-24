@@ -15,7 +15,7 @@ What governs each part
 The second storey of the centre. The 1929 sheet and the bird's-eye view of the base from before 1934 (p. 230) both show
 it across the whole centre, and the book says the volumes of the project were kept. A small roof storey set back
 from the front stands there now. The building was bombed in 1943 and repaired. The storey is rebuilt here in objects named
-"Lost • ...", with the windows repeating the rhythm of the floor below, as the sheet does. The present roof storey is in
+"Lost • ...", with the windows repeating the rhythm of the floor below (inferred). The present roof storey is in
 "Later • Roof storey as it stands", hidden from renders. show_present(True) swaps the two.
 
 Inferred: all colours (white with ochre dressings and green joinery, after the building today), the rear openings, storey
@@ -244,14 +244,11 @@ def cornice(trims, path, top, s0=0.0, s1=None, t=0.40):
     trims.profile(path, [(-t, top - 0.20), (0.13, top - 0.20), (0.135, top - 0.165), (0.175, top - 0.13), (0.185, top - 0.095), (0.235, top - 0.075), (0.245, top - 0.02), (0.235, top), (-t, top)], "ochre", s0, s1)
 
 
-def plinth(b, trims, f, s0, s1, rnd, piers=(0.0, 0.0)):
-    """Rock-faced blocks between narrow joints under a plain moulding, with a smooth pier at each corner of the building."""
+def plinth(b, f, s0, s1, rnd):
+    """Rock-faced blocks between narrow joints."""
     p = f.path
-    trims.profile(p, [(-0.02, 0.97), (0.10, 0.97), (0.12, 1.0), (0.12, 1.06), (0.085, 1.10), (0.03, 1.125), (-0.02, 1.13)], "ochre", s0, s1)
-    for a, c in ((s0, s0 + piers[0]), (s1 - piers[1], s1)):
-        if c - a > 0.05:
-            trims.block(p, a, c, -0.05, 0.969, 0.075, -0.02, "ochre")
-    s0, s1 = s0 + piers[0], s1 - piers[1]
+    if s1 - s0 < 0.10:
+        return
     n = max(1, round((s1 - s0) / 0.81))
     flat(b, p, box(s0, -0.05, s1, 0.965), 0.035, -0.02, "channel")
     for k in range(n):
@@ -416,7 +413,7 @@ def build(key="barracks"):
             dressing(f, main, [E + q], SILL[0], SINGLE, 0, rnd)
     portal(centre, main, C, 1.165, 3.71, 0.245, 2.04, 3.75, 2.47)
     for f in (west, east):
-        portal(f, main, E, 0.575, 3.72, 0.13, 1.13, 3.60, 1.72, end=True, opened=93 if f is east else 0)
+        portal(f, main, E, 0.575, 3.72, 0.13, 1.13, 3.60, 1.72, end=True, opened=0)
 
     # The wall itself, up to the frieze of the wings and the string under the second storey.
     holes = [affinity.translate(h, f.start, 0) for f in F for h in f.holes]
@@ -424,34 +421,34 @@ def build(key="barracks"):
     top = [(0, tall), (F[2].start, tall), (F[2].start, low), (F[5].start, low), (F[5].start, tall), (F[8].start, tall), (F[8].start, low), (F[14].start, low), (F[14].start, tall), (around.length, tall)]
     main["walls"].wall(around, T, 0.0, top, holes, back="inside", cap="wall")
 
-    # Channelled ground floor: bands 18 mm proud, with ochre joints between them.
+    # Channelled ground floor: bands 18 mm proud, with ochre joints between them, carried round every corner.
     joints = [1.83 + 0.49 * k for k in range(9)]
+    clear = unary_union([affinity.translate(q, f.start, 0) for f in F for q in f.relief + f.holes])
+    for a, c in zip([1.12] + joints, joints + [STRING + 0.02]):
+        for q in pieces(box(0, a + (0.014 if a > 1.2 else 0), around.length, c - 0.014).difference(clear)):
+            if q.area > 0.01:
+                main["walls"].panel(around, q, 0.018, -0.01, "wall", "wall", "channel", "channel")
+    for z in joints:
+        flat(main["walls"], around, box(0, z - 0.0141, around.length, z + 0.0141).difference(clear), 0.004, -0.01, "channel")
+
+    # Plinth, string course, frieze, cornice and downpipes. Outer corners have a smooth pier.
+    turns, arm = {0, 1, 2, 5, 6, 7, 8, 11, 12, 15}, 0.52
     for i, f in enumerate(F):
         L = f.path.length
-        if L < 1.0:
-            for a, c in zip([1.12] + joints, joints + [STRING]):
-                flat(main["walls"], f.path, box(0, a + 0.014, L, c - 0.014), 0.018, -0.01, "wall")
-            continue
-        block = unary_union(f.relief + f.holes)
-        for a, c in zip([1.12] + joints, joints + [STRING + 0.02]):
-            for q in pieces(box(0, a + (0.014 if a > 1.2 else 0), L, c - 0.014).difference(block)):
-                if q.area > 0.01:
-                    main["walls"].panel(f.path, q, 0.018, -0.01, "wall", "wall", "channel", "channel")
-        for z in joints:
-            flat(main["walls"], f.path, box(0, z - 0.0141, L, z + 0.0141).difference(block), 0.004, -0.01, "channel")
-
-    # Plinth, string course, frieze, cornice and downpipes.
-    for f in F:
-        L = f.path.length
-        if f is centre:
-            spans = [(0, C - 1.80), (C + 1.80, L)]
-        elif f in (west, east):
-            spans = [(0, E - 0.95), (E + 0.95, L)]
-        else:
-            spans = [(0, L)]
-        corner = 0.52 if f in (wing_w, wing_e, west, east, rear_e, rear_w) else 0.0
-        for a, c in spans:
-            plinth(base, main["trims"], f, a, c, rnd, (corner if a == 0 else 0.0, corner if c == L else 0.0))
+        a, c = (arm if i in turns else 0.0), (arm if (i + 1) % len(F) in turns else 0.0)
+        gap = [(C - 1.80, C + 1.80)] if f is centre else [(E - 0.95, E + 0.95)] if f in (west, east) else []
+        marks = [a] + [q for g in gap for q in g] + [L - c]
+        for s0, s1 in zip(marks[::2], marks[1::2]):
+            plinth(base, f, s0, s1, rnd)
+    for i in turns:
+        (ax, ay), (x, y), (bx, by) = ring[i - 1], ring[i], ring[(i + 1) % len(ring)]
+        la, lb = hypot(x - ax, y - ay), hypot(bx - x, by - y)
+        ta, tb = min(arm, la) / la, min(arm, lb) / lb
+        p = Path.poly([(x + (ax - x) * ta, y + (ay - y) * ta), (x, y), (x + (bx - x) * tb, y + (by - y) * tb)])
+        main["trims"].block(p, 0, p.length, -0.05, 0.969, 0.075, -0.02, "ochre")
+    for pts in ([(-X0, E - 0.95), (-X0, 0), (-X1, 0), (-X1, SET), (-1.80, SET)], [(1.80, SET), (X1, SET), (X1, 0), (X0, 0), (X0, E - 0.95)],
+                [(X0, E + 0.95), *ring[7:], ring[0], (-X0, E + 0.95)]):
+        main["trims"].profile(Path.poly(pts), [(-0.02, 0.97), (0.10, 0.97), (0.12, 1.0), (0.12, 1.06), (0.085, 1.10), (0.03, 1.125), (-0.02, 1.13)], "ochre")
     main["trims"].profile(around, [(-0.02, STRING), (0.055, STRING), (0.06, STRING + 0.05), (0.095, STRING + 0.075), (0.125, STRING + 0.085), (0.125, STRING + 0.15), (0.05, STRING + 0.175), (-0.02, STRING + 0.185)], "ochre")
     for pts in ([(-X1, DEEP), (-X0, DEEP), (-X0, 0), (-X1, 0)], [(X1, 0), (X0, 0), (X0, DEEP), (X1, DEEP)]):
         p = Path.poly(pts)
@@ -562,7 +559,7 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
         for x in xs:
             s = pos(x)
             hole = box(s - 0.52, F0, s + 0.52, 3.42)
-            flat(wood, p, box(s - 0.61, F0, s + 0.61, 3.51).difference(hole), 0.022, -0.02, "door")
+            flat(wood, p, box(s - 0.61, F0, s + 0.61, 3.51).difference(hole.buffer(-0.004, join_style=2)), 0.022, -0.02, "door")
             flat(wood, p, hole.difference(unary_union([box(s - 0.48, F0, s + 0.48, F0 + 2.12), box(s - 0.48, F0 + 2.18, s + 0.48, 3.38)])), -0.02, -0.12, "door")
             leaf(wood, panes, p, s - 0.478, s + 0.478, F0 + 2.182, 3.378, -0.07, 1, 3, stile=0.045, foot=0.045, mat="door")
             turn = rnd.choice([84, 97, 90, 76, 88] if side < 0 else [0, 84, 97, 90, 0, 76])
@@ -625,7 +622,7 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
         up.block(heads, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
         up.block(heads, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
         up.block(heads, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
-    flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.52, F2, s + 0.52, F2 + 2.65)), 0.022, -0.02, "door")
+    flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.516, F2 - 1, s + 0.516, F2 + 2.646)), 0.022, -0.02, "door")
     door_leaf(upwood, heads, s - 0.515, s + 0.515, F2 + 0.01, F2 + 2.645, -0.05, [(0.5, 0.15, 0.66, 0.18), (0.5, 0.42, 0.66, 0.26), (0.5, 0.77, 0.66, 0.34)])
     handle(up, heads, s + 0.44, F2 + 1.03, -0.024, -1)
     for x, k in ((-11.55, 1), (-2.25, -1)):

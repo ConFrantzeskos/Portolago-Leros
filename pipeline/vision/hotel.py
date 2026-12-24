@@ -93,7 +93,7 @@ VIEWS = dict(
     salone=dict(at=(37.1, -0.6, 7.15), to=(42.6, 4.9, 6.9), lens=21, stops=5.8, trim=3.6, **SUN),
     hearth=dict(at=(42.9, 3.4, 7.0), to=(36.3, 1.6, 6.7), lens=24, stops=5.4, **SUN),
     restaurant=dict(at=(27.7, -6.5, 1.65), to=(15.0, -2.6, 1.35), lens=22, stops=6.2, trim=1.2, **SUN),
-    bedroom=dict(at=(36.95, -13.5, 6.75), to=(42.0, -10.9, 6.1), lens=21, stops=5.4, trim=2.6, day="1939-03-21", hour=15.5, sky="blue"),
+    bedroom=dict(at=(36.95, -13.5, 6.75), to=(42.0, -10.9, 6.1), lens=21, stops=4.0, trim=3.5, day="1939-03-21", hour=15.5, sky="blue"),
     air=dict(at=(74.0, 36.0, 26.0), to=(31.0, -5.0, 3.0), lens=36, **SUN),
     back=dict(at=(12.0, -34.0, 11.0), to=(31.0, -11.0, 4.0), lens=28, day="1939-05-21", hour=17.25, sky="clear"),
 )

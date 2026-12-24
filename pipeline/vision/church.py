@@ -57,6 +57,7 @@ SITES = {"church": dict(site="19", sheet=(0, 0), grid=(2852.1, -3779.2), turn=31
 
 _am = dict(day="1939-04-07", hour=7.5, sky="clear")
 _late = dict(day="1939-03-21", hour=8.75, sky="blue")
+# Inside, the bright windows would lead the meter to a black room. trim and stops open the lens for the walls.
 VIEWS = dict(
     quarter=dict(at=(-15.5, -29.5, 1.65), to=(3.4, 2.0, 9.0), lens=30, **_am),
     house=dict(at=(23.0, -20.0, 1.65), to=(5.6, 8.0, 9.2), lens=28, **_late),
@@ -65,10 +66,10 @@ VIEWS = dict(
     bells=dict(at=(-5.2, -17.5, 1.65), to=(0.0, 1.45, 12.9), lens=80, **_am),
     canonica=dict(at=(8.2, 8.6, 1.62), to=(11.4, 16.6, 2.35), lens=50, **_late),
     apse=dict(at=(-12.5, 36.0, 1.65), to=(0.5, 22.0, 4.7), lens=28, day="1939-04-21", hour=17.0, sky="blue"),
-    nave=dict(at=(0.55, 4.7, 2.5), to=(-0.15, 22.0, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=3.0),
-    altar=dict(at=(-1.1, 16.6, 2.5), to=(0.15, 24.0, 2.75), lens=40, day="1939-03-21", hour=8.5, sky="blue", stops=3.0),
-    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=3.0),
-    rail=dict(at=(-2.6, 17.6, 2.35), to=(-0.55, 20.8, 1.55), lens=50, day="1939-03-21", hour=8.5, sky="blue", stops=3.0),
+    nave=dict(at=(0.55, 4.7, 2.5), to=(-0.15, 22.0, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
+    altar=dict(at=(-1.1, 16.6, 2.5), to=(0.15, 24.0, 2.75), lens=40, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
+    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
+    rail=dict(at=(-2.6, 17.6, 2.35), to=(-0.55, 20.8, 1.55), lens=50, day="1939-03-21", hour=8.5, sky="blue", stops=4.0),
 )
 SHOTS = [
     dict(shot="church-1-approach", site="church", light=dict(_am), keys=[
@@ -79,7 +80,7 @@ SHOTS = [
         (0, (17.0, 2.5, 1.65), (12.5, 16.2, 2.9), 30), (4, (14.6, 4.6, 1.65), (11.2, 16.4, 2.7), 31), (8, (12.0, 6.6, 1.65), (10.2, 16.8, 2.3), 34)]),
     dict(shot="church-4-door", site="church", light=dict(_am, exposure=1.4), keys=[
         (0, (-0.9, -6.4, 1.65), (0.1, 3.2, 2.7), 30), (4, (-0.5, -3.9, 1.68), (0.05, 6.0, 2.6), 30), (7.5, (-0.25, -1.7, 1.72), (0.0, 20.0, 2.7), 30)]),
-    dict(shot="church-5-nave", site="church", light=dict(day="1939-03-21", hour=8.5, sky="blue", exposure=3.0), keys=[
+    dict(shot="church-5-nave", site="church", stops=4.0, light=dict(day="1939-03-21", hour=8.5, sky="blue", exposure=4.0), keys=[
         (0, (0.30, 5.4, 2.5), (-0.1, 22.0, 3.9), 21), (4.5, (0.12, 9.2, 2.5), (0.0, 23.0, 3.5), 24), (9, (0.0, 13.0, 2.5), (0.0, 24.2, 3.0), 30)]),
 ]
 
@@ -242,8 +243,8 @@ def palette():
         walk=M.surface("Platform cement", "stadium_limestone_gravel_floor", "c0b49b", 0.35, 0.3, 0.002),
         inside=M.plaster("Church plaster", "efe8d8", 0.92, 0.45, 0),
         ceiling=M.plaster("Ceiling plaster", "f1ecdf", 0.92, 0.25, 0),
-        rose=marble("Rose marble", "cfa593", "8f6257", 0.22, 1.4, 0.5),
-        cream=marble("Cream marble", "e6dcc6", "b7a27c", 0.24, 1.2, 0.4),
+        rose=marble("Rose marble", "cfa593", "8f6257", 0.22, 1.4, 0.32),
+        cream=marble("Cream marble", "e6dcc6", "b7a27c", 0.24, 1.2, 0.28),
         dark=marble("Dark marble", "4d4541", "a59a8e", 0.2, 1.4, 0.45),
         tile=M.tiles("Nave tile", "cfc4ae", "b9ab93", 0.25, 0.24, "a59a86"),
         border=M.tiles("Nave border tile", "8a6a58", "8a6a58", 0.25, 0.26, "9a8f7e", plain=True),
@@ -267,7 +268,7 @@ def palette():
         red=M.cathedral("Ruby glass", "a81912"),
         glow=flame("Sanctuary flame", "ffb060", 14),
         glass=M.glass(),
-        yellow=M.cathedral("Pale yellow church glass", "efd188"),
+        yellow=M.cathedral("Pale yellow church glass", "f5ead0"),
         curtain=cloth("House curtain", "f1ece0"),
         roof=M.surface("Roof screed", "sandy_gravel", "b9ad98", 0.6, 0.5, 0.004),
         floor=M.tiles("House tile", "b8a588", "8c5c48", 0.20, 0.3),
@@ -346,6 +347,8 @@ def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), j
             run = c - a
             lead = quoin[k % 2] * rnd.uniform(0.92, 1.12) if turn.get(a) else 0.0
             tail = quoin[(k + 1) % 2] * rnd.uniform(0.92, 1.12) if turn.get(c) else 0.0
+            if top and k == len(courses) - 2:      # a coping quoin is longer than the wall is thick
+                lead, tail = (max(q, top + 0.08) if q else q for q in (lead, tail))
             if run - lead - tail < 0.36:
                 if (lead or a in cuts) and (tail or c in cuts) and run > 1.0:
                     cuts.add(a + run * (0.38 if k % 2 else 0.62))
@@ -382,7 +385,8 @@ def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), j
                     if abs(z1 - h[2]) < 0.02:
                         deep["t"] = h[4]
             g = joint / 2
-            a, c = s0 + (g if s0 > 1e-6 and "l" not in deep else 0), s1 - (g if s1 < path.length - 1e-6 and "r" not in deep else 0)
+            a = s0 + (0 if "l" in deep else g if s0 > 1e-6 else 0.0018)
+            c = s1 - (0 if "r" in deep else g if s1 < path.length - 1e-6 else 0.0018)
             lo, hi = z0 + (g if k and "b" not in deep else 0), z1 - (0 if "t" in deep or (top and k == len(courses) - 2) else g)
             if top and k == len(courses) - 2:
                 deep["t"] = top
@@ -421,7 +425,7 @@ def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=()):
         side = {"t": 0.0, "l": 0.0, "r": 0.0}
         block(b, path, a, c, z0, z1, mat, out + rnd.uniform(-0.0012, 0.0012), 0.004, 0.0, deep=side)
     for g0, g1 in zip([0.0] + [g[1] for g in gaps], [g[0] for g in gaps] + [path.length]):
-        b.block(path, g0, g1, z0, z1 - 0.004, out - 0.004, 0.001, "joint")
+        b.block(path, g0 + 0.002, g1 - 0.002, z0 + 0.001, z1 - 0.004, out - 0.004, 0.001, "joint")
 
 
 def backing(b, path, whole, cut, t, face="joint"):
@@ -538,7 +542,7 @@ def tower(stones, core, trim, iron, bells):
         dress(stones, path, [z for z in COURSES if z <= HEAD + 0.001], "poros", 10 + side, quoin=(0.30, 0.66), split=0.02, joint=0.005)
         foot = Path.poly([(a, DEEP), (a, 0), (b, 0), (b, VY)] if side > 0 else [(a, VY), (a, 0), (b, 0), (b, DEEP)])
         footing(stones, foot, -0.10, PLINTH, "base", 20 + side)
-    ringed = Path.poly([(-OUT, DEEP), (-OUT, 0), (OUT, 0), (OUT, DEEP), (-OUT, DEEP)])
+    ringed = Path.poly([(0, DEEP), (-OUT, DEEP), (-OUT, 0), (OUT, 0), (OUT, DEEP), (0, DEEP)])
     core.slab(box(-OUT + c, c, OUT - c, DEEP - c), HEAD + c, TOWER - 0.006, "joint")
     dress(stones, ringed, [HEAD, 16.10, TOWER], "poros", 31, top=0.30, split=0, joint=0.005)
     # Soffit stones and the roof of the tower.
@@ -583,6 +587,8 @@ def shell(stones, core, iron, panes, trim, floors):
     backing(core, main, body, cut, 0.48)
     dress(stones, main, [z for z in COURSES if z <= NAVE + 0.001], "poros", 41, holes=holes, top=0.49, low=(back0, back1, REAR))
     footing(stones, main, -0.10, PLINTH, "base", 42, gaps=[(back0, back1)])
+    for q in (-1, 1):                    # coping stones in the two re-entrant corners
+        stones.slab(twin(q, VX - 0.487, VX - 0.003, NY + 0.003, NY + 0.487), NAVE - 0.02, NAVE, "poros")
     for i, s in enumerate(right + left):
         ladder(iron, panes, main, s, sill, w, head - sill, open_={0: 7, 4: 7, 5: 7}.get(i))
         trim.profile(main, [(-0.225, sill - 0.004), (-0.475, sill - 0.004), (-0.475, sill + 0.004), (-0.225, sill + 0.05)][::-1], "inside", s - w / 2 - 0.004, s + w / 2 + 0.004)
@@ -950,7 +956,8 @@ def fittings(b, iron, brass):
         n = path.length
         b.profile(path, [(-0.085, rail0 + 0.005), (0.085, rail0 + 0.005), (0.085, rail0 + 0.04), (0.065, rail0 + 0.06), (-0.065, rail0 + 0.06), (-0.085, rail0 + 0.04)], "rose")
         b.profile(path, [(-0.10, rail0 + high - 0.08), (0.10, rail0 + high - 0.08), (0.11, rail0 + high - 0.06), (0.11, rail0 + high - 0.012), (0.098, rail0 + high), (-0.098, rail0 + high), (-0.11, rail0 + high - 0.012), (-0.11, rail0 + high - 0.06)], "rose")
-        posts = [(0.0, 0.18), (0.80, 1.10), (1.72, 1.92), (path.at[2] - 0.0, path.at[2] + 0.18), (n - 0.18, n)]
+        bend = path.at[2] if s > 0 else n - path.at[1]
+        posts = [(0.0, 0.18), (0.80, 1.10), (1.72, 1.92), (bend, bend + 0.18), (n - 0.18, n)]
         if s < 0:
             posts = sorted((n - c, n - a) for a, c in posts)
         for a, c in posts:
@@ -1017,13 +1024,13 @@ def benches(b):
                 end = Polygon([(-0.52, 0), (-0.44, 0), (-0.40, 0.06), (-0.10, 0.06), (-0.06, 0), (0.02, 0), (0.085, 0.86), (0.075, 0.90), (0.03, 0.90), (0.005, 0.86), (-0.02, 0.50), (-0.06, 0.475), (-0.44, 0.475), (-0.49, 0.45), (-0.51, 0.40)])
                 w = 0.022
                 for tri in triangles(end):
-                    b.face([(p.x + w, p.y - u, z + v) for u, v in tri], "pew")
-                    b.face([(p.x - w, p.y - u, z + v) for u, v in reversed(tri)], "pew")
+                    b.face([(p.x + w, p.y - u, z + v) for u, v in reversed(tri)], "pew")
+                    b.face([(p.x - w, p.y - u, z + v) for u, v in tri], "pew")
                 r = ring(end.exterior)
                 if not end.exterior.is_ccw:
                     r.reverse()
                 for (u0, v0), (u1, v1) in zip(r, r[1:] + r[:1]):
-                    b.face([(p.x + w, p.y - u0, z + v0), (p.x - w, p.y - u0, z + v0), (p.x - w, p.y - u1, z + v1), (p.x + w, p.y - u1, z + v1)], "pew")
+                    b.face([(p.x - w, p.y - u0, z + v0), (p.x + w, p.y - u0, z + v0), (p.x + w, p.y - u1, z + v1), (p.x - w, p.y - u1, z + v1)], "pew")
             b.profile(q, [(-0.50, z + 0.440), (-0.03, z + 0.425), (-0.03, z + 0.452), (-0.49, z + 0.468), (-0.505, z + 0.455)], "pew", 0.043, n - 0.043)
             for lo, hi in ((0.53, 0.66), (0.70, 0.83)):
                 lean = lambda v: 0.012 + 0.083 * (v - 0.45) / 0.41

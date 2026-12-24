@@ -110,16 +110,21 @@ def tone(a, contrast=1.12, colour=1.0, black=0.0008):
     return np.clip(out * (1 - soft) + (out @ back.T) * soft, 0, 1)
 
 
-def meter(a, bright=0.71, contrast=1.12, share=0.97):
+def meter(a, bright=0.71, contrast=1.12, share=0.97, shade=0.055, open_up=0.8):
     """Exposure in stops that puts the brightest broad surface just below white, as a photographer would.
 
-    Tiny highlights are ignored. The answer is held to a sensible range, so a dark room stays a dark room."""
+    Tiny highlights are ignored. Where most of the picture is in shade against a bright sky or window, the
+    lens opens part of the way for the shade and lets the light behind it burn out a little."""
     y = np.sort((a[::4, ::4, :3] @ LUM).ravel())
     top = float(y[int(share * (len(y) - 1))])
     g, mid = 1.34 * contrast, 0.18 ** (1.34 * contrast)
     s = mid * (1 / 0.18 - 1 / 1.04)
     x = (bright * s * 1.04 / (1.04 - bright)) ** (1 / g)
-    return float(np.clip(np.log2(x / max(top, 1e-6)), -3.0, 5.0))
+    stops = np.log2(x / max(top, 1e-6))
+    # The darker third of the picture, measured at that exposure.
+    low = float(np.exp(np.log(np.maximum(y[: int(0.75 * len(y))], 1e-6)).mean())) * 2.0 ** stops
+    stops += open_up * float(np.clip(np.log2(shade / max(low, 1e-6)), 0.0, 4.5))
+    return float(np.clip(stops, -3.0, 8.0))
 
 
 def encode(a):

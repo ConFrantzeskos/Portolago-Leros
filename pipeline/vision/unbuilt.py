@@ -1001,7 +1001,7 @@ def balilla():
         n = len(word)
         each = (top - foot) / n
         for i, ch in enumerate(word):
-            letter(iron, hall, ch, s0 + 0.52 * k, top + lift - each * (i + 1) + 0.03, min(0.24, 1.25 * each - 0.06), each - 0.05)
+            letter(iron, hall, ch, s0 + 0.52 * k, top + lift - each * (i + 1) + 0.03, min(0.24, 0.85 * each), 0.70 * each)
     for i, ch in enumerate("E.F.XI"):
         letter(iron, hall, ch, s0 + (0.0, 0.17, 0.36, 0.53, 0.76, 0.98)[i], 4.02, 0.20, 0.24)
 

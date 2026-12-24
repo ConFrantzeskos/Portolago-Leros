@@ -27,7 +27,7 @@ import bpy
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from hospital import Works, common
+from hospital import settle, Works, common
 from kit import Body, Path, arch, casement, disc, ledge, rect, steps
 import materials as M
 
@@ -53,7 +53,7 @@ VIEWS = {
     "customs": dict(site="gonia-26", at=(9.5, -18.0, 1.65), to=(0.2, -5, 3.5), lens=33, **AM),
     "balcony": dict(site="gonia-26", at=(4.4, -12.6, 1.65), to=(-0.2, -6.4, 4.1), lens=42, **AM),
     "shutter": dict(site="gonia-26", at=(5.4, -10.8, 1.65), to=(3.6, -6.4, 2.0), lens=55, **AM),
-    "mansion": dict(site="casarossa-27", at=(17.0, -29.0, 1.65), to=(0.6, -8, 4.3), lens=30, **AM),
+    "mansion": dict(site="casarossa-27", at=(18.0, -31.0, 1.65), to=(3.6, -8, 4.3), lens=30, **AM),
     "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -9, 4.8), lens=32, **AM),
     "porch": dict(site="casarossa-27", at=(12.6, -17.6, 1.65), to=(4.0, -10.5, 2.6), lens=36, **AM),
     "arcade": dict(site="casarossa-27", at=(7.6, -10.6, 1.95), to=(-6.0, -11.0, 2.0), lens=26, stops=0.2, **AM),
@@ -220,7 +220,7 @@ def begin(title, **more):
 
 
 def end(o):
-    return o.group, o.mats, o.make() + [b.make(o.mats) for b in (o.shut, o.tiles) if b.f]
+    return o.group, o.mats, o.make() + [settle(b.make(o.mats)) for b in (o.shut, o.tiles) if b.f]
 
 
 def rooms(o, plan, levels, cross=(), ceiling="inside"):
@@ -323,7 +323,7 @@ def chimney(o, x, y, z0, z1):
 
 def casa_rossa():
     o = begin("Casa Rossa")
-    o.mats.update(wall=M.plaster("Red limewash", "b4614c", dust=0.35), trim=M.plaster("White dressings", "efe6d6", grain=0.6, dust=0.25), dark=M.plaster("Dark base render", "7d4438", dust=0.7))
+    o.mats.update(wall=M.plaster("Red limewash", "a96350", dust=0.35), trim=M.plaster("White dressings", "efe6d6", grain=0.6, dust=0.25), dark=M.plaster("Dark base render", "7d4438", dust=0.7))
     pts = [(-9.83, 12.54), (-9.83, 4.68), (-12.57, 4.68), (-12.57, -5.05), (-6.315, -5.05), (-6.315, -9.365), (8.365, -9.365), (8.365, -4.92), (14.405, -4.92), (14.405, 4.98), (5.95, 4.98), (5.95, 12.54)]
     path = Path.poly(pts, closed=True)
     F, G, T, mid = 0.42, 3.98, 7.25, 1.025
@@ -454,6 +454,7 @@ def door_arch(o, path, s, z, w, spring):
     o.wood.panel(path, inner.intersection(box(s - r, z + high + 0.03, s + r, z + 9)).difference(fan.difference(bars)), d + 0.02, d - 0.02, m, m, m, m)
     o.panes.panel(path, fan, d + 0.002, d - 0.002, "glass", "glass", "glass", "glass")
     each = r
+    o.wood.block(path, s - 0.013, s + 0.013, z + 0.012, z + high - 0.034, d + 0.031, d + 0.010, m)
     for k in (-1, 1):
         c = s + k * r / 2
         leaf = rect(c, z + 0.008, each - 0.008, high - 0.045)
@@ -549,6 +550,8 @@ def warehouse():
         holes = [rect(u(4.6 + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(1, 21, 2)]
         door = rect(u(5.9), 0.02, 1.25, 2.35)
         o.walls.wall(path, 0.40, -0.2, E, holes + ([door] if side > 0 else []), back="inside", ends=(0.5, 0.4) if side > 0 else (0.4, 0.5))
+        a, b = sorted((u(4.2), u(L - 0.4)))
+        o.walls.block(path, a, b, E, E + 0.135, 0.0, -0.40, "wall")
         o.walls.wall(Path.poly([(W, 0.5), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
         cap = Path.poly([(W, 0.55), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.55)])
         o.trims.profile(cap, [(-0.50, 7.86), (0.07, 7.86), (0.12, 7.93), (0.19, 7.97), (0.19, 8.07), (-0.50, 8.07)], "trim")
@@ -572,8 +575,10 @@ def warehouse():
                     b = (a + 1) % n
                     o.walls.face(order([v0[b], v0[a], v1[a], v1[b]]), "wall")
     rear = Path.poly([(W, L), (-W, L)])
-    o.walls.wall(rear, 0.4, -0.2, [(0, E), (W, R), (2 * W, E)], [rect(W, -0.02, 3.4, 3.6)], back="inside")
-    o.wood.panel(rear, rect(W, 0, 3.4, 3.58), -0.15, -0.20, "timber", "timber", "timber", "timber")
+    o.walls.wall(rear, 0.4, -0.2, [(0, E + 0.13), (W, R + 0.13), (2 * W, E + 0.13)], [rect(W, -0.02, 3.4, 3.6)], back="inside")
+    # A sliding door in the rear gable, half open (inferred).
+    o.wood.panel(rear, rect(W + 1.75, 0.02, 3.6, 3.70), 0.09, 0.03, "timber", "timber", "timber", "timber")
+    o.iron.tube([rear.map(W - 1.8, 3.80, 0.06), rear.map(W + 3.6, 3.80, 0.06)], 0.03, "iron", 8)
     # Roof: ribbed zinc sheets on steel trusses and timber purlins, with a ventilating ridge.
     k = (R - E) / W
     over = 0.95
@@ -587,7 +592,7 @@ def warehouse():
             q = [(s * 0.02, a, z_at(0) + ha), (s * (W + over), a, z_at(W + over) + ha), (s * (W + over), b, z_at(W + over) + hb), (s * 0.02, b, z_at(0) + hb)]
             o.tiles.face(q if s > 0 else q[::-1], "sheet")
         q = [(s * 0.02, 0.45, z_at(0) - 0.01), (s * W, 0.45, z_at(W) - 0.01), (s * W, L, z_at(W) - 0.01), (s * 0.02, L, z_at(0) - 0.01)]
-        o.tiles.face(q[::-1] if s > 0 else q, "eaves")
+        o.tiles.face(q[::-1] if s > 0 else q, "inside")
         q = [(s * (W - 0.05), 4.25, z_at(W) - 0.012), (s * (W + over), 4.25, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
         o.tiles.face(q[::-1] if s > 0 else q, "eaves")
         for i in range(7):

@@ -255,6 +255,9 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
             out[oy, ox, 0], out[oy, ox, 1], out[oy, ox, 2] = max(s0 / m, 0), max(s1 / m, 0), max(s2 / m, 0)
 
 
+SEA = -0.4   # the level of the water in the model
+
+
 def ripples(mss, seed=3, n=44):
     """Waves on a light breeze: direction and wavenumber, steepness and speed of each. mss is the mean square slope of them all."""
     rnd = np.random.default_rng(seed)
@@ -291,7 +294,7 @@ def water(z, ct, t, step, waves, sky, sdepth, cs, high, sun, out):
                     if d > 25000:
                         continue
                     p = point(ct, W, H, X, Y, d)
-                    if abs(p[2]) > 0.05 + 0.0012 * d or p[2] > 0.35:
+                    if abs(p[2] - SEA) > 0.05 + 0.0008 * d or p[2] > SEA + 0.35:
                         continue
                     wet += 1
                     ex, ey, ez = p[0] - ct[9], p[1] - ct[10], p[2] - ct[11]

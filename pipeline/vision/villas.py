@@ -174,6 +174,17 @@ def curve(c, r, a0, a1, n=16):
     return kit.arc_points(c, r, a0, a1, n)
 
 
+def soft(outline, n=5):
+    """Round a potter's outline: a smooth line through its points."""
+    p = [outline[0], *outline, outline[-1]]
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for k in range(n):
+            t = k / n
+            out.append(tuple(0.5 * (2 * q + (r - o) * t + (2 * o - 5 * q + 4 * r - s) * t * t + (3 * q - o - 3 * r + s) * t ** 3) for o, q, r, s in zip(a, b, c, d)))
+    return [(max(0.0, r), z) for r, z in out] + [outline[-1]]
+
+
 class Put:
     """Build a loose piece about its own origin, then set it down in the house."""
 
@@ -370,7 +381,7 @@ class Home:
         hole, t = rect(s, z, w, h), self.trim
         frame = box(s - w / 2 - side, z - foot, s + w / 2 + side, z + h + head).difference(hole.buffer(0.001, join_style=2))
         t.panel(path, frame, 0.04, -0.015, "band", "band", "band", "band")
-        t.panel(path, frame.difference(box(s - w / 2 - side + 0.045, z - 9, s + w / 2 + side - 0.045, z + h + head - 0.045)), 0.065, 0.03, "band", "band", "band", "band")
+        t.panel(path, frame.difference(box(s - w / 2 - side + 0.045, z - 9, s + w / 2 + side - 0.045, z + h + head - 0.045)), 0.065, 0.0398, "band", "band", "band", "band")
         n = max(3, round(h / 0.36))
         marks = [(s + e * (w / 2 + side / 2 - 0.01), z + h * (k + 0.5) / n) for k in range(n) for e in (-1, 1)]
         if head > 0.3:
@@ -742,10 +753,10 @@ class Home:
     def dishes(self, x, y, z):
         """A jug, two glasses and a bowl of lemons."""
         f = self.fit
-        f.turned(x, y, [(0, z), (0.045, z), (0.07, z + 0.06), (0.06, z + 0.13), (0.035, z + 0.18), (0.045, z + 0.22), (0.038, z + 0.22), (0.03, z + 0.18), (0, z + 0.17)], "glazed_blue", 28)
+        f.turned(x, y, soft([(0, z), (0.045, z), (0.066, z + 0.04), (0.070, z + 0.08), (0.058, z + 0.13), (0.036, z + 0.18), (0.037, z + 0.205), (0.046, z + 0.22), (0.040, z + 0.221), (0.031, z + 0.19), (0, z + 0.17)]), "glazed_blue", 56)
         for a, b in ((0.16, 0.05), (0.20, -0.09)):
-            self.panes.turned(x + a, y + b, [(0.026, z), (0.032, z + 0.10), (0.030, z + 0.10), (0.024, z + 0.004), (0, z + 0.004)], "glass", 20)
-        f.turned(x - 0.24, y + 0.04, [(0, z), (0.05, z), (0.055, z + 0.012), (0.13, z + 0.06), (0.126, z + 0.062), (0.05, z + 0.02), (0, z + 0.018)], "glaze", 32)
+            self.panes.turned(x + a, y + b, [(0.026, z), (0.032, z + 0.10), (0.030, z + 0.10), (0.024, z + 0.004), (0, z + 0.004)], "glass", 48)
+        f.turned(x - 0.24, y + 0.04, soft([(0, z), (0.05, z), (0.055, z + 0.012), (0.10, z + 0.032), (0.13, z + 0.06), (0.126, z + 0.062), (0.05, z + 0.02), (0, z + 0.018)]), "glaze", 64)
         for a, b, c in ((0, 0, 0.05), (0.055, 0.02, 0.05), (-0.03, 0.05, 0.052), (0.01, -0.055, 0.05)):
             f.turned(x - 0.24 + a, y + 0.04 + b, [(0, z + c - 0.028)] + [(0.032 * sin(pi * k / 8), z + c - 0.028 * cos(pi * k / 8)) for k in range(1, 8)] + [(0, z + c + 0.030)], "lemon", 12)
         self.mats.setdefault("lemon", M.paint("Lemon", "e2b92e", 0.4))
