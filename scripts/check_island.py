@@ -58,7 +58,7 @@ def main():
         check(p["parts"] > 0 and lo[2] - 0.05 <= p["grade"] <= hi[2], "Grade " + key)
         check(max(abs(x + .012) for x in p["rim_delta"]) < .002, "Ground joint " + key)
     check(sorted(frames) == list(range(13001, 15737, 72)), "Camera sequence")
-    check(parts == 2404, "Part count")
+    check(parts == 2440, "Part count")
     for view in views:
         image = docs / f"leros-{view}.jpg"
         content = image.read_bytes()

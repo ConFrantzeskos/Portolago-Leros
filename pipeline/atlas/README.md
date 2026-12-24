@@ -92,6 +92,19 @@ python3 scripts/check_site.py
 
 The offline checks compare the maps, register, source geometry, view reports, images, internal links and catalogue. Python 3.14 can also inspect the compressed scene blocks. Use Blender to evaluate the cameras, mesh bounds and placements. None of these tests establishes a historical attribution.
 
+## Rebuild the island model
+
+The [builder](island.py) starts from the released `Lakki_Town.blend` and checks its digest first. It takes the atlas and the lost sites from `blender/`, builds the later studies from their scripts and writes `island.geojson` beside the new scene.
+
+```sh
+python3 scripts/download.py town
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 blender/Lakki_Town.blend -P pipeline/atlas/island.py -- work/Leros.blend
+blender -b --factory-startup --disable-autoexec work/Leros.blend --python-exit-code 1 -P pipeline/atlas/island_review.py -- work/island.geojson work/island 1280 A3
+python3 scripts/check_island.py
+```
+
+The [review](island_review.py) reopens the scene, compares 38 camera stops with the register and renders the views you name. Leave out everything after `island.geojson` to skip the rendering.
+
 ## Regenerate the island maps
 
 The [island page](../../docs/island.html) reads [island.geojson](../../docs/island.geojson) when served over HTTP. It uses an inline copy of the displayed fields if the request fails or the page opens directly from disk. After replacing the register with the one exported alongside `Leros.blend`, run these commands from the repository root in a Python 3.10 or later environment.

@@ -54,6 +54,14 @@ The easiest way to lose a building is to change its name. The surest way to acqu
 
 The [photographic map](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#survey) brings together 57 observations of 24 subjects, including street panoramas, visitors’ albums, plans and aerial photographs. Four search areas mark buildings that disappeared. Compare the [fifteen housing sites](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#housing) with the 1997 plan, then try the [eight studies from photographs](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#field). They range from the acoustic mirror on Monte Patella and the tunnel museum at Merikia to a strip of terrazzo about the width of a shoe.
 
+## Leros in one model
+
+The roof of the port warehouse at Gonia stops about forty-six metres short of the back wall. A map drawn from the air stops with it. The government survey of 2021 gives all four corners, and the [island model](https://confrantzeskos.github.io/Portolago-Leros/island.html) uses them.
+
+[![The Gonia waterfront at the west end of Lakki, with the open trusses of the port warehouse behind its roofed front.](docs/leros-gonia.jpg)](https://confrantzeskos.github.io/Portolago-Leros/island.html?place=25#explore)
+
+The scene sets 38 sites on the terrain of Leros, from the flats at Lakki to the ten columns of the kindergarten at Agia Marina. The [register](docs/island.geojson) lists 46 places. Two rest on surveyed corners, 19 on a matched building and 16 on an estimated position. The rest are disputed, lost or given for context.
+
 ## Choosing a model
 
 For the shape of the harbour and the lie of the streets, start with the town tour and its [15 camera stops](blender/). For the market, use the separate, more detailed model. For the housing and public buildings, open the [new atlas](blender/Portolago_Atlas.blend). The [companion studies](data/atlas/drawings.md) follow projects, demolished buildings and later alterations. You can check the [21 readings from the plan](data/market/dimensions.csv), look up a photograph in the [searchable bibliography](https://confrantzeskos.github.io/Portolago-Leros/sources.html), or open the [geographic data for Leros](data/island/). If you have a better date for a shopfront, or a name to go above a door, please let us know through [GitHub Issues](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
@@ -62,6 +70,7 @@ For the shape of the harbour and the lie of the streets, start with the town tou
 
 | Download | What you can do |
 | --- | --- |
+| [Island model · 152 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend) | Visit 38 sites on the terrain of Leros, each with its own camera. [Find a place on the map](https://confrantzeskos.github.io/Portolago-Leros/island.html). |
 | [Building atlas · 51 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Atlas.blend) | Explore 28 editable studies with one camera per plate. [Rebuild the atlas](pipeline/atlas/). |
 | [Drawing studies · 0.7 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Drawings.blend) | Compare seven models in nine views, including unbuilt work at Lepida and the lost Casa del Balilla. |
 | [Lost sites · 48 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Lost_Sites.blend) | Examine three possible placements and the search area for the tobacco warehouse. [Check the fit](data/atlas/alignment.json). |
@@ -93,6 +102,7 @@ python3 scripts/check.py
 python3 scripts/check_site.py
 python3 scripts/check_atlas.py
 python3 scripts/check_history.py
+python3 scripts/check_island.py
 python3 pipeline/atlas/photographs.py --check
 ```
 
@@ -102,7 +112,7 @@ The clone includes [the atlas and all three companion scenes](blender/), [Market
 python3 scripts/download.py animation town
 ```
 
-You can also request `film`, `score` or `all`. The downloader uses the Python standard library and preserves existing files. See [editing the animation and score](pipeline/) and [rendering on macOS](pipeline/metal/) for the next steps.
+You can also request `island`, `film`, `score` or `all`. The downloader uses the Python standard library and preserves existing files. See [editing the animation and score](pipeline/) and [rendering on macOS](pipeline/metal/) for the next steps.
 
 ## Contribute
 

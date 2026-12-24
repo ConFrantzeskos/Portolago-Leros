@@ -6,6 +6,23 @@ For architectural detail, open [Market.blend](Market.blend). The stair canopy ju
 
 To watch or edit the camera move, [download the animated scene](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) and open it in Blender 4.5 LTS. Press Numpad 0 for the camera view, Space to play and Shift + Left Arrow to return to the first frame. The scene includes the packed soundtrack. The [animation guide](../pipeline/) explains how to edit and check the camera path.
 
+## The island
+
+[Download Leros.blend](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend) or run `python3 scripts/download.py island` from the repository root. The scene places 38 sites on the terrain of the Lakki study. It opens on the harbour at Gonia.
+
+| First frame | What you will find |
+| ---: | --- |
+| 1 | The 15 stops of the original Lakki tour |
+| 13,001 | Atlas sites 01–24, one every 72 frames |
+| 14,729 | Gonia and the west end, 25–29 |
+| 15,089 | A3, the kindergarten at Agia Marina |
+| 15,161 | D6 and D7, the cemetery at Temenia |
+| 15,305 | F1, F2 and F4, the customs house, Lepida and Monte Patella |
+| 15,521 | P, P1 and S, two corners by the market and the square at Platanos |
+| 15,737 | Gonia, the market district and the whole island |
+
+Lost sites and replaced outlines are in groups E and F, which are switched off. The ground has been levelled under each building, so take no heights from it. [Look up a frame on the map](https://confrantzeskos.github.io/Portolago-Leros/island.html) · [Builder](../pipeline/atlas/island.py)
+
 ## The building atlas
 
 Open [Portolago_Atlas.blend](Portolago_Atlas.blend) in Blender 4.5 LTS. Press Space to advance through the 28 views. The camera cuts every 72 frames, or three seconds at 24 fps. Numbers 01–24 match the [map](https://confrantzeskos.github.io/Portolago-Leros/buildings.html#atlas). The four X studies stand on a separate strip. The [plate illustrations](https://confrantzeskos.github.io/Portolago-Leros/buildings.html#officers) isolate individual buildings and add sunlight in Cycles. In the editable scene the streets and neighbouring studies remain visible.

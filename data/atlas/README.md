@@ -37,4 +37,5 @@ A [survey of the warehouse and barracks](harbour.md) changes two dimensions on t
 * [Five buildings at Gonia](townnames.md) include a former ice factory, an officers’ guesthouse and a customs office.
 * [Two corners at the market](shops.md) follow the line of shops from Piperis to the bank.
 * [Four field checks](outliers.md) locate the customs house at Agia Marina, test the position of the seaplane headquarters at Lepida, explain the two pins at Merikia and find the centre of the listening wall on Monte Patella.
+* [Two places in the field photographs](colonnade.md) put the Malachieio kindergarten on its street in Agia Marina and trace a roofless court to Merikia.
 * [The cemetery at Temenia](temenia.md) has a known enclosure and a largely hidden chapel.

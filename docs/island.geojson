@@ -1480,6 +1480,54 @@
     },
     {
       "type": "Feature",
+      "id": "A3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8537426,
+          37.1550385
+        ]
+      },
+      "properties": {
+        "key": "A3",
+        "name": "Agia Marina • Malachieio kindergarten",
+        "x": 2764.1041,
+        "y": -1307.8404,
+        "z": 14.9702,
+        "angle": -147.1606,
+        "sources": [
+          1765
+        ],
+        "status": "matched",
+        "evidence": "Ten square columns face the street. The portico follows photographs. Heights and returns are inferred.",
+        "note": "colonnade.md",
+        "frame": 15089,
+        "grade": 14.9702,
+        "terrain_range": [
+          13.962,
+          16.165
+        ],
+        "rim_delta": [
+          -0.012,
+          -0.012
+        ],
+        "parts": 36,
+        "bounds": [
+          [
+            2753.1028,
+            -1328.8905,
+            14.9702
+          ],
+          [
+            2784.064,
+            -1300.6703,
+            21.5702
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "D3",
       "geometry": {
         "type": "Point",
@@ -1524,7 +1572,7 @@
         "status": "estimated",
         "evidence": "Estimated on the centreline of the earlier enclosure. The approach is offset.",
         "note": "temenia.md",
-        "frame": 15089,
+        "frame": 15161,
         "grade": 10.3755,
         "terrain_range": [
           9.985,
@@ -1570,7 +1618,7 @@
         "status": "estimated",
         "evidence": "Illustrative position along the same axis. The chapel has been altered.",
         "note": "temenia.md",
-        "frame": 15161,
+        "frame": 15233,
         "grade": 11.9195,
         "terrain_range": [
           11.479,
@@ -1618,7 +1666,7 @@
         "status": "matched",
         "evidence": "Doorway only. About five metres from the stair side, with a plain backing volume.",
         "note": "outliers.md",
-        "frame": 15233,
+        "frame": 15305,
         "grade": 2.2118,
         "terrain_range": [
           1.55,
@@ -1667,7 +1715,7 @@
         "status": "matched",
         "evidence": "Photo elevation at the combined roof centre. Independent plan check within 1.23 m.",
         "note": "outliers.md",
-        "frame": 15305,
+        "frame": 15377,
         "grade": 10.6353,
         "terrain_range": [
           10.371,
@@ -1711,7 +1759,7 @@
         "angle": null,
         "sources": [],
         "status": "area",
-        "evidence": "Marker on museum grounds. Neither public pin locates the portal.",
+        "evidence": "Museum grounds only. The brick portal and nearby roofless pétanque court remain unplaced.",
         "note": "outliers.md",
         "frame": null
       }
@@ -1739,7 +1787,7 @@
         "status": "matched",
         "evidence": "Three sectors, approximately 18 m across. Approximate image centre and nominal north.",
         "note": "outliers.md",
-        "frame": 15377,
+        "frame": 15449,
         "grade": 241.6963,
         "terrain_range": [
           242.692,
@@ -1813,7 +1861,7 @@
         "status": "matched",
         "evidence": "Recessed corner with two portholes. Shop divisions and canopy radius inferred.",
         "note": "shops.md",
-        "frame": 15449,
+        "frame": 15521,
         "grade": 4.0388,
         "terrain_range": [
           3.949,
@@ -1861,7 +1909,7 @@
         "status": "matched",
         "evidence": "Two fronts on one short edge of the square. Party wall and depth estimated.",
         "note": "platanos.md",
-        "frame": 15521,
+        "frame": 15593,
         "grade": 40.4396,
         "terrain_range": [
           39.187,
@@ -1909,7 +1957,7 @@
         "status": "matched",
         "evidence": "Three columns at the curved entrance. The two businesses share one detection.",
         "note": "shops.md",
-        "frame": 15593,
+        "frame": 15665,
         "grade": 3.9929,
         "terrain_range": [
           3.891,
