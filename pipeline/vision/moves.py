@@ -160,13 +160,13 @@ def table(sites):
 
 
 def eyes(sites):
-    """Every move written in this file, in map coordinates. town.py keeps trees and scrub out of them."""
+    """Every move written in this file, in map coordinates, with its lens. town.py keeps trees and scrub out of them."""
     for s in FILM + EXTRA:
         m = PLACES.get(s["site"]) or (sites.get(s["site"]) or {}).get("matrix")
         if m and s["shot"] != "film-02":
             put = lambda p: tuple(sum(m[i][j] * p[j] for j in range(3)) + m[i][3] for i in range(3))
             for k in s["keys"]:
-                yield put(k[1]), put(k[2])
+                yield put(k[1]), put(k[2]), k[3]
 
 
 if __name__ == "__main__":

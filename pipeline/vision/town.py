@@ -24,10 +24,12 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import boats
 import light
 import materials as M
 import moves
 import gum
+import turf
 from hospital import settle
 from kit import Body
 
@@ -505,6 +507,34 @@ def quay(mats, group):
     return [q for pair in spots for q in pair if q not in posts], land(side * SIDE), posts, land(-side * 26), land(side * 45)
 
 
+# Boats along the wall: sort, metres along the quay from the town hall end, which way the bow points. Then boats at anchor.
+MOORED = [("varka", 38, 1), ("ochre", 46, 1), ("caique", 71, -1), ("skiff", 88, 1), ("blue", 131, -1), ("varka", 138.5, -1), ("sakoleva", 163, 1), ("ochre", 186, 1),
+          ("skiff", 191.5, -1), ("varka", 222, 1), ("caique", 262, 1), ("blue", 284, -1), ("skiff", 316, 1), ("varka", 341, 1), ("ochre", 348, -1), ("sakoleva", 372, -1), ("blue", 401, 1)]
+ANCHORED = [("caique", 2877.0, -4012.0, 2.5), ("varka", 2851.5, -3996.0, 2.2), ("sakoleva", 2872.0, -4070.0, 0.3), ("skiff", 2904.0, -4049.0, 2.9),
+            ("varka", 2749.0, -4098.0, 0.4), ("caique", 2724.0, -4052.0, 3.4), ("blue", 2768.0, -4030.0, 2.8)]
+SEA = -0.4
+
+
+def harbour(group):
+    """Moor the boats: a line from each bow to the coping, and a few lying to their anchors in the bay."""
+    line = LineString(SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
+    land = line.buffer(26, single_sided=True, join_style=1)
+    side = 1 if land.contains(Point(2720, -3930)) else -1
+    sizes, places = {n: (long, wide) for n, long, wide, *_ in boats.SORTS}, []
+    for sort, s, way in MOORED:
+        if s > line.length - 8:
+            continue
+        p, q = line.interpolate(s), line.interpolate(s + 0.5)
+        along = Vector((q.x - p.x, q.y - p.y)).normalized()
+        out = Vector((along.y, -along.x)) * side
+        long, wide = sizes[sort]
+        x, y = Vector((p.x, p.y)) + out * (0.68 + wide / 2 + 0.55)
+        tie = line.interpolate(s + way * (long / 2 + 2.6))
+        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x, tie.y, QUAY + 0.03)))
+    places += ANCHORED
+    print("BOATS", boats.fleet(places, SEA, group), flush=True)
+
+
 def lamp(b, x, y, z=QUAY):
     b.turned(x, y, [(0, z), (0.17, z), (0.17, z + 0.12), (0.12, z + 0.2), (0.10, z + 0.75), (0.07, z + 0.85),
                     (0.05, z + 3.7), (0.09, z + 3.75), (0.09, z + 3.85), (0, z + 3.85)], "post", 16)
@@ -789,7 +819,7 @@ def plant_town(garden, front):
     for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
         count["foot " + key] = g.spread("Wall foot", key, n, g.cells(foot), size, 0.12)
     rough = open_ground
-    for key, n, size in (("grass", 120000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
+    for key, n, size in (("grass", 16000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
                          ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 2500, (0.6, 1.3)), ("bush", 700, (0.4, 0.95)), ("stone", 14000, (0.3, 1.3)),
                          ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
         count["rough " + key] = g.spread("Rough ground", key, n, g.cells(rough), size, 0.10)
@@ -802,15 +832,67 @@ def plant_town(garden, front):
     size = near.sum() * STEP ** 2
     count["near pebbles"] = g.spread("Near pebbles", "stone", int(min(260000, 7 * bare.sum() * STEP ** 2)), g.cells(bare), (0.025, 0.10), 0.4, sink=0.02)
     tufts = bare & (f.moss > 0.42)
-    for key, n, s in (("grass", 26, (0.18, 0.62)), ("dandelion", 2.2, (0.35, 0.8)), ("dock", 0.7, (0.4, 0.8)), ("flower", 0.5, (0.5, 0.9))):
+    for key, n, s in (("grass", 5, (0.18, 0.62)), ("dandelion", 1.2, (0.35, 0.8)), ("dock", 0.7, (0.4, 0.8)), ("flower", 0.5, (0.5, 0.9))):
         count["near weeds " + key] = g.spread("Near weeds", key, int(min(160000, n * tufts.sum() * STEP ** 2)), g.cells(tufts), s, 0.1)
     wild = near & open_ground
-    for key, n, s in (("grass", 9, (0.5, 1.3)), ("flower", 0.35, (0.6, 1.1)), ("dandelion", 0.6, (0.6, 1.2)), ("stem", 0.25, (0.6, 1.2)), ("stone", 2.5, (0.06, 0.5)), ("heath", 0.10, (0.6, 1.2))):
+    for key, n, s in (("stem", 0.12, (0.6, 1.2)), ("stone", 0.8, (0.06, 0.5)), ("heath", 0.05, (0.6, 1.2))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(220000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
     for key, n, near, far, size in (("lentisk", 60000, 250, 1500, (0.55, 1.4)), ("spurge", 60000, 220, 900, (0.6, 1.4)), ("bush", 50000, 220, 1700, (0.6, 1.4)),
                                     ("heath", 26000, 220, 1100, (0.9, 2.2)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
     print("PLANTED", count, flush=True)
+
+
+def meadows(g, ground, looks, near=46.0, far=150.0):
+    """Lay the spring meadow over open ground wherever a camera at eye level can see it.
+
+    Patches overlap at every metre as far as `near`, then larger and coarser ones carry on to `far`."""
+    f, r, kinds = g.f, random.Random(421), turf.patches()
+    built, road, plot, walk = (f.kind[k] for k in ("built", "road", "plot", "walk"))
+    firm = built | road | walk
+    open_ground = f.dry & ~firm & ~plot & ~f.kind["bed"]
+    # Grass thins out towards roads, walls and trodden plots.
+    rim = grow(firm | plot, 2)
+    put = {k: [[] for _ in v] for k, v in kinds.items()}
+
+    def wedge(reach):
+        cones = []
+        for a, b, lens in looks:
+            n = (b - a).normalized() if (b - a).length > 0.1 else Vector((1, 0))
+            w, wide = Vector((-n.y, n.x)), 18.0 / lens * 1.12
+            cones.append(Polygon([a - n * 2 - w * 2, a - n * 2 + w * 2, a + n * reach + w * (2 + reach * wide), a + n * reach - w * (2 + reach * wide)]))
+        return f.cells(unary_union(cones))
+
+    def drift(x, y, s, o):
+        return 0.5 + 0.5 * sin(x / s + o + 1.2 * sin(y / s * 1.3 + o)) * cos(y / s * 0.9 + 0.7 * o)
+
+    close = wedge(near)
+    for step, mask, name in ((0.95, close, None), (2.1, wedge(far) & ~close, "far")):
+        for i in range(int((X1 - X0) / step)):
+            for j in range(int((Y1 - Y0) / step)):
+                x, y = X0 + step * (i + r.uniform(0.1, 0.9)), Y0 + step * (j + r.uniform(0.1, 0.9))
+                c = f.cell(x, y)
+                if not c or not mask[c] or firm[c] or not f.dry[c]:
+                    continue
+                if not open_ground[c]:
+                    # Trodden plots green over from their edges only.
+                    if name or f.kind["bed"][c] or f.moss[c] < 0.42 or r.random() > (f.moss[c] - 0.25) * 1.3:
+                        continue
+                    kind = "thin"
+                elif name:
+                    kind = name
+                else:
+                    q = 0.6 * drift(x, y, 4.3, 0.0) + 0.4 * drift(x, y, 1.7, 2.0) + r.uniform(-0.15, 0.15)
+                    kind = "tall" if q > 0.74 else "flowers" if q > 0.60 else "sward" if q > 0.32 else "mayweed" if q > 0.22 else "thin"
+                    if rim[c]:
+                        kind = "thin"
+                hit, up, *_ = ground.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))
+                if hit and hit.z > 0.5:
+                    put[kind][r.randrange(len(kinds[kind]))].append((hit, up if up.z > 0 else -up, r.uniform(0, 2 * pi), r.uniform(0.85, 1.15)))
+    for kind, things in kinds.items():
+        for k, thing in enumerate(things):
+            turf.lay(f"Meadow {kind} {k}", thing, put[kind][k], g.group)
+    print("MEADOW", {k: sum(map(len, v)) for k, v in put.items()}, flush=True)
 
 
 # The scene ------------------------------------------------------------------
@@ -868,7 +950,7 @@ def build(names):
     field.fixed |= seen
     field.kind["road"] |= seen
 
-    sites, sight, eyes = {}, [], []
+    sites, sight, eyes, looks = {}, [], [], []
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -924,20 +1006,22 @@ def build(names):
             views = {k: v for k, v in model.VIEWS.items() if v.get("site", key) == key}
             own = [s for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
             sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)
-            for a, b in [(v["at"], v["to"]) for v in views.values()] + [(k[1], k[2]) for s in own for k in s["keys"]]:
+            for a, b, lens in [(v["at"], v["to"], v.get("lens", 35)) for v in views.values()] + [(k[1], k[2], k[3]) for s in own for k in s["keys"]]:
                 low = a[2] < 6
                 a, b = (m @ Vector(a)).to_2d(), (m @ Vector(b)).to_2d()
                 if low:
                     eyes.append((a.x, a.y))
+                    looks.append((a, b, lens))
                 n = (b - a).normalized() if (b - a).length > 0.1 else Vector((1, 0))
                 w = Vector((-n.y, n.x))
                 side = 3 + 0.27 * (b - a).length
                 sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
             print("PLACED", key, int(filled.sum() * STEP ** 2), "m2 at", p["level"], sum(len(o.data.polygons) for o in objects), "faces", flush=True)
-    for a, b in moves.eyes(sites):
+    for a, b, lens in moves.eyes(sites):
         if a[2] < 14 and X0 < a[0] < X1 and Y0 < a[1] < Y1:
             a, b = Vector(a).to_2d(), Vector(b).to_2d()
             eyes.append((a.x, a.y))
+            looks.append((a, b, lens))
             n = (b - a).normalized() if (b - a).length > 0.1 else Vector((1, 0))
             w = Vector((-n.y, n.x))
             side = 3 + 0.27 * (b - a).length
@@ -958,9 +1042,13 @@ def build(names):
         o.data.vertices.foreach_set("co", ((w - t) @ np.linalg.inv(r).T).astype(np.float32).ravel())
         o.data.update()
         skirt(o)
-    skirt(field.mesh(group, town_earth()))
+    earth = field.mesh(group, town_earth())
+    ground = tree_of([earth])
+    skirt(earth)
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden, trees)
+    meadows(garden, ground, looks)
+    harbour(group)
     light.setup(scene)
     evening(sites, group, posts)
     scene["sites"] = json.dumps(sites)
