@@ -292,9 +292,12 @@ def behind(k, p, rgb, depth, whole, cams):
     """Nobody sees this point because something near stands in front of it. Carry on what shows on either side of that thing."""
     h, w = depth.shape[1:]
     x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
-    if d <= 0:
+    if d <= 0 or x < -0.5 or y < -0.5 or x > w - 0.5 or y > h - 0.5:
         return 0.0, 0.0, 0.0, 0.0
-    i, j = int(min(max(x, 0.0), w - 1.0)), int(min(max(y, 0.0), h - 1.0))
+    i, j = min(int(x + 0.5), w - 1), min(int(y + 0.5), h - 1)
+    if depth[k, j, i] > 0.93 * d:
+        # Nothing stands in the way. It is only a ragged edge, such as leaves, where depths are mixed.
+        return rgb[k, j, i, 0], rgb[k, j, i, 1], rgb[k, j, i, 2], 1.0
     v0 = v1 = v2 = total = 0.0
     for way in (-1, 1):
         for n in range(1, 420):
