@@ -117,7 +117,7 @@ FILM = [
          text=[(3.5, 11, "There is a bay on Leros so nearly closed to the sea that it might be a lake.", "F01")]),
     dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="clear low", scene="marsh", count=1,
          text=[(1.5, 9.5, "In winter the ground behind it lay under water, and belonged to the reeds.", "F02")]),
-    dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2906.6, -3924.6, 4.2), (2914.3, -3918.2, 5.1), 20), (2, (2906.6, -3924.6, 4.2), (2900.2, -3916.9, 5.1), 20), (4, (2906.6, -3924.6, 4.2), (2896.6, -3924.6, 5.1), 20), (6, (2906.6, -3924.6, 4.2), (2898.9, -3931.0, 5.1), 20), (8, (2906.6, -3924.6, 4.2), (2911.6, -3933.3, 5.1), 20)], hour=8.6, sky="clear", trim=0.8, level=False, count=4,
+    dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2906.6, -3924.6, 4.2), (2905.39, -3919.75, 12.86), 20), (4, (2906.6, -3924.6, 4.2), (2903.32, -3916.88, 9.65), 20), (8, (2906.6, -3924.6, 4.2), (2901.37, -3916.22, 5.76), 20)], hour=8.6, sky="clear", trim=0.8, level=False, count=4,
          text=[(1, 7.5, "There was no eucalyptus here until the Italians brought it in to drain the marsh. Then they built a town.", "F03 F06")]),
     dict(shot="lago-04", join=1.5, site="grid", seconds=9, keys=[(0, (2760, -4180, 1.0), (2735, -3900, 9.0), 85)], hour=5.35, sky="dusk", trim=-0.6, sea=0.006, warmth=-0.3, count=1, text=[(2, 8, "PORTOLAGO", "title")]),
     # Ambition ----------------------------------------------------------------------------------------------------------

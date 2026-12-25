@@ -72,6 +72,11 @@ if njit:
         return out
 
 
+def inside(s, x, y):
+    """How far to draw the bent picture in so that no edge of the frame looks past the edge of the picture."""
+    return max(1.0, float((s[-1] * abs(y[-1])).max() / abs(y[-1, 0])), float((s[:, -1] * abs(x[:, -1])).max() / abs(x[0, -1])))
+
+
 def lens(a, bend=-0.012, fringe=0.00035, fall=0.32, glare=0.012, bleed=0.006):
     h, w = a.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -80,8 +85,8 @@ def lens(a, bend=-0.012, fringe=0.00035, fall=0.32, glare=0.012, bleed=0.006):
     r2 = u * u + v * v
     out = np.empty_like(a)
     for c, k in enumerate((1 + fringe, 1.0, 1 - fringe)):
-        s = (1 + bend * (r2 - 1)) * (1 + (k - 1) * r2) / (1 + abs(bend) * 0.0)
-        s = s / max(1.0, float(s[0, 0]))
+        s = (1 + bend * (r2 - 1)) * (1 + (k - 1) * r2)
+        s = s / inside(s, x - cx, y - cy)
         out[..., c] = sample(a[..., c], cx + (x - cx) * s, cy + (y - cy) * s)
     unit = w / 1920
     # Light scattered in the glass, then red light scattered in the film base.
@@ -157,7 +162,7 @@ def maps(h, w, bend=-0.012, fringe=0.00035, fall=0.32):
         at = np.empty((h, w, 6), np.float32)
         for c, k in enumerate((1 + fringe, 1.0, 1 - fringe)):
             s = (1 + bend * (r2 - 1)) * (1 + (k - 1) * r2)
-            s = s / max(1.0, float(s[0, 0]))
+            s = s / inside(s, x - cx, y - cy)
             at[..., 2 * c] = np.clip(cx + (x - cx) * s, 0, w - 1.001)
             at[..., 2 * c + 1] = np.clip(cy + (y - cy) * s, 0, h - 1.001)
         MAPS.clear()

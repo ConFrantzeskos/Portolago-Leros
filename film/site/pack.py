@@ -2,7 +2,7 @@
 
 python pack.py renders out
 
-renders holds keys/<shot>/NN.npz from the film and views/<site>-<view>.npz, both written by pipeline/vision.
+renders holds keys/<shot>/NN.npz from the walks, stills/<shot>@<time>.npz and views/<site>-<view>.npz, all written by pipeline/vision.
 out becomes the folder to upload. Pictures that exist already are kept unless their render is newer.
 """
 
@@ -20,15 +20,10 @@ import moves
 import reel
 from develop import develop, meter
 
-# Film shot, time in seconds, and the picture on the page that it becomes.
+# Shot, time in seconds, and the picture on the page that it becomes: views no building's own camera list has.
 FILM = {
-    "customs-corner": ("film-07", 1.0), "villas-a-front": ("film-08", 2.5), "palazzine-3-stair": ("film-09", 3.0),
-    "regina-front": ("film-11", 3.5), "querini-canopy": ("film-12", 4.0), "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0),
-    "hotel-portico": ("film-15", 0.5), "cinema-hall": ("film-16", 1.0), "school-court": ("film-17", 1.0), "palazzine-3-passage": ("film-18", 1.0),
-    "workers-2-kitchen": ("film-19", 1.0), "market-clock": ("film-21", 4.0), "townhall-sea": ("film-22", 0.5), "workers-a-door": ("film-23", 1.0),
-    "church-quarter": ("film-24", 1.0), "church-bells": ("film-25", 5.0), "barracks-along": ("film-26", 0.5), "barracks-dormitory": ("film-27", 4.0),
-    "gonia-flank": ("film-28", 5.0), "barracks-corridor": ("film-29", 1.0), "ginnasio-prow": ("film-30", 0.5), "airmen-command": ("film-31", 2.5),
-    "club-evening": ("film-32", 4.0), "school-dusk": ("film-33", 10.0), "hotel-dusk": ("film-34", 4.0), "market-arches": ("film-35", 4.0), "cinema-front": ("film-36", 2.5),
+    "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0), "market-arches": ("film-35", 4.0), "market-clock": ("film-21", 4.0),
+    "hotel-dusk": ("film-34", 4.0), "school-dusk": ("film-33", 10.0), "palazzine-3-passage": ("film-18", 1.0),
 }
 # The same from the walks round each building.
 WALKS = {
@@ -81,7 +76,12 @@ def main():
     stills = out / "media" / "stills"
     stills.mkdir(parents=True, exist_ok=True)
     shots = renders / "shots.json"
-    for name, (shot, t) in {**FILM, **WALKS}.items():
+    for name, (shot, t) in FILM.items():
+        p = renders / "stills" / f"{shot}@{t}.npz"
+        if fresh(p, stills / f"{name}.jpg"):
+            a, trim = np.load(p)["rgb"].astype(np.float32), json.loads(shots.read_text())[shot].get("trim", 0)
+            save(Image.fromarray(develop(a, meter(a) + (trim if isinstance(trim, (int, float)) else 0))), stills, name)
+    for name, (shot, t) in WALKS.items():
         if fresh(renders / "keys" / shot / "keys.json", stills / f"{name}.jpg"):
             s = reel.load(shots, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
