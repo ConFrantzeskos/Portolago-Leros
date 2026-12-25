@@ -2,7 +2,7 @@
 
 BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0] [dense=1]
 
-BL is the Python that holds bpy. what is any of: test film alive walks views stills, or the names of single shots; all of them, in
+BL is the Python that holds bpy. what is any of: test photos film alive walks views stills, or the names of single shots; all of them, in
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
@@ -10,6 +10,8 @@ dense=2 puts one more key picture between every two, for cleaner motion, at twic
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
 out/keys       key pictures; out/keys/clips/<shot>.mp4 are the finished clips
+photos are the pictures the page asks for, the best of each building first; they go to out/stills and out/views.
+
 out/views      stills from the buildings' own cameras; out/stills a few from old shots that the page uses
 out/review     one sheet of frames for each clip, to be looked at
 out/farm.log   what was done, with the seconds each took
@@ -28,11 +30,13 @@ import numpy as np
 from mathutils import Matrix
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "film" / "site")]
 import develop
 import lago
 import light
 import moves
+import pictures
 import shoot
 
 # Shots with something alive in them are finished by alive/make.py. The first three are made from nothing else.
@@ -165,13 +169,19 @@ def view(sites, key, name):
 
 def jobs(words, table, sites, samples):
     """(kind, name, second, width, samples) in order of worth."""
-    known = ("test", "film", "alive", "walks", "views", "stills")
+    known = ("test", "photos", "film", "alive", "walks", "views", "stills")
     for word in words or known:
         if word == "test":
             for x in TEST:
                 name, _, t = x.partition("@")
                 yield "test", name, float(t), 1280, samples
             yield "timed", "lago-14", None, 2400, samples
+        elif word == "photos":
+            for _, source, which in pictures.wanted(sites):
+                if source in sites:
+                    yield "view", f"{source}:{which}", 0.0, 1920, samples
+                elif source in table:
+                    yield "still", source, which, 1920, samples
         elif word == "film":
             for s in lago.FILM:
                 n = s["shot"]

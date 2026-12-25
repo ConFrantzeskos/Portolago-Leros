@@ -74,7 +74,7 @@ The town has been built in stages on Linux, never from nothing in one go, so exp
 
 ## 6. The pictures
 
-`git -C repo pull`, then from the folder:
+`git -C repo pull`. If that changed anything in `pipeline/vision`, build the town again as in section 5. Then, from the folder:
 
 ```bash
 bl/bin/python repo/pipeline/vision/farm.py town/town.blend out test
@@ -84,10 +84,18 @@ The first picture waits several minutes while the renderer compiles itself for t
 
 There is no deadline, and quality is the key. The work goes in two rounds.
 
-**The first round finds faults.** If the test pictures hold up, start it in the background:
+The page comes first and its photographs matter as much as the film, so they are made before anything that moves.
+
+**The first round finds faults.** If the test pictures hold up, start with the photographs, about 220 of them, in the background:
 
 ```bash
-bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film alive walks views stills
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend out photos samples=128
+```
+
+Look at them as they arrive, and then start everything that moves:
+
+```bash
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend out walks film alive views
 ```
 
 It can be stopped and started again at any time and keeps what is finished. The film needs about 155 key pictures and the walks about 450. Clips are built beside them, and each finished clip leaves a sheet of frames in `out/review`.
@@ -102,13 +110,17 @@ Look at every sheet, and at every still at full size. Judge each as a photograph
 
 Then stop. Show the user the sheets, the worst faults and the times, and wait for word. The faults are put right in the repository, so the second round starts from a better town.
 
-**The second round makes the finished pictures.** Once the user says to go on, pull, build the town again as in section 5, and run it into a new folder, twice as wide, with four times the light and twice the key pictures:
+**The second round makes the finished pictures.** Once the user says to go on, pull, build the town again as in section 5, and run it into a new folder: the photographs in 4K with eight times the light, then everything that moves, twice as wide, with four times the light and twice the key pictures:
 
 ```bash
-bl/bin/python repo/pipeline/vision/farm.py town/town.blend final film alive walks views stills scale=2 dense=2 samples=256
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend final photos scale=2 samples=512
 ```
 
-It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`film alive`, then `walks`, then `views stills`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
+```bash
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend final walks film alive scale=2 dense=2 samples=256
+```
+
+It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`walks`, then `film alive`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
 
 ## 7. The film and the page
 
@@ -130,3 +142,15 @@ For the second round add `--size 3840` to the line that makes the film. That wri
 Watch every film from beginning to end before calling it finished: at each cut, whether the light jumps; under each caption, whether it can be read and whether what it says is in the picture. `film/short/script.md` holds every caption with its shot. Then open `out/page/index.html?check` in a browser, which lists anything the page asks for and cannot find.
 
 Tell the user where the finished films are, how long each is, what failed and was made again, and what is still not good enough.
+
+## 8. While the user is away
+
+This section applies only if the user has told you, in your own session, to carry on without them. Everything under *Rules* still holds, and so do the limits of the folder.
+
+- Pull before each run and each time one ends. Fixes to the town arrive that way. If anything in `pipeline/vision` changed, read the new commits, build the town again, and carry on from there.
+- Do not stop between the rounds. When the first round is done and its faults are written up, pull. Once a commit says that the town is ready for the second round, start it. Until then, keep the machine busy with the next thing on this list that has not been done: the photographs, the walks, the film and `alive`, the remaining views, then section 7.
+- Fixes to surfaces and objects make earlier pictures out of date. `rounds.md` beside this file, when there is one, names the pictures to make again. Move the old ones into `old/` in the folder and keep them, so that the two can be compared.
+- After each step, and at least once in every hour of a long run, write a short message in your own session: what finished, the seconds each picture took, every error in full, and each fix as a diff. Whoever keeps this repository can read those messages but cannot see your disk, so put faults into words: the picture's name, where in the frame, and what gives it away.
+- Look at each picture at full size, and at crops of it, before you call it good. Be hard on it. Name the ten best and the ten worst of each batch.
+- If there is nothing left to do, wait half an hour and pull again.
+- If something needs a decision that belongs to the user, write it in `questions.md` in the folder, leave that part, and go on with the rest.
