@@ -633,7 +633,7 @@
     {"view": "2-square", "alt": "Type 2 head on"},
     {"view": "2-door", "alt": "The entrance of a type 2 block"},
     {"view": "a-back", "alt": "The back of a type A block"},
-    {"view": "a2-front", "alt": "The second type A block"},
+    {"view": "a2-front", "alt": "The second type A block"}, {"view": "a2-porch", "alt": "The columned porch of the second type A block"},
     {"view": "2b-front", "alt": "The second type 2 block"}
    ]
   },
