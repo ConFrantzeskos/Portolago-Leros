@@ -6,12 +6,16 @@ What governs each part
   street plan and two ground photographs: a ceremony on the sea front and the street view published by The Leros Way.
 * The curved sea front, its shutters, ribbon windows and canopy: the ceremony photograph, solved to about 0.1 m along
   the wall and in height.
+* The east end of the sea front, the corner house and the south end of the east range: the postcard "Una via. Nel fondo il
+  Castello di Lero" (series 37674, about 1936), its camera solved on the castle and five corners of these houses to about
+  0.5 m. It gives the two panels of zigzag relief, the balcony along the canopy with its low tube rail, the band of six
+  windows between pale piers, the box balconies, the awnings, the cafe on the pavement and the tones of the walls.
 * The two low rows with sweeping canopies, the piers, the name plates, the CASTORI blade sign, the dark-based house
   with its balcony: the street view.
 * Trades and their order: Nikos Kafentzis's recollection in "The commercial housing area of Portolago" (The Leros
   Way). He names eight shops on one side and seven on the other. The street view shows ten openings and seven bays.
 
-Inferred: every front the photographs do not show (the west and north sides), colours, joinery, and all interiors.
+Inferred: the words on the cafe's sign, which the postcard shows as a pale board too small to read; every front the photographs do not show (the west and north sides), colours, joinery, and all interiors.
 
 Coordinates in the tables are metres on the town grid. z = 0 is the footpath, 1.80 m above the survey datum.
 """
@@ -23,6 +27,7 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 import kit
@@ -106,6 +111,9 @@ VIEWS = dict(
     turret=dict(at=eye(2862.0, -3853.0, 1.7), to=eye(2845.0, -3841.0, 4.4), lens=28, hour=9.6, **DAY),
     lane=dict(at=eye(2862.0, -3851.6, 1.7), to=eye(2800.0, -3856.5, 3.2), lens=32, hour=9.4, **DAY),
     west=dict(at=eye(2769.0, -3934.0, 1.7), to=eye(2779.0, -3917.0, 4.0), lens=28, hour=15.6, **DAY),
+    via=dict(at=(2850.52 - X, -3963.15 - Y, 1.46), to=(2851.5 - X, -3903.0 - Y, 0.94), lens=55.5, day="1938-06-12", hour=8.6, sky="clear"),   # the postcard's own place
+    cafe=dict(at=eye(2857.4, -3921.5, 1.6), to=eye(2847.6, -3909.5, 2.9), lens=28, hour=10.6, **DAY),
+    zigzag=dict(at=eye(2852.0, -3936.5, 1.6), to=eye(2842.2, -3925.0, 4.6), lens=32, hour=10.2, **DAY),
     air=dict(at=eye(2892.0, -3960.0, 46.0), to=eye(2816.0, -3890.0, 2.0), lens=35, hour=10.2, **DAY),
 )
 for _v in VIEWS.values():
@@ -127,7 +135,7 @@ def palette():
         green=M.paint("Shops green joinery", "465a4b", 0.36), brown=M.paint("Shops brown joinery", "553a2a", 0.36), white=M.paint("Shops white joinery", "e6dfcd", 0.36), louvre=M.paint("Shops louvres", "5c7060", 0.45), lath=M.paint("Shops roller shutter", "9aa39b", 0.42, 0.2),
         iron=M.paint("Shops iron", "25282a", 0.45, 0.4), zinc=M.paint("Shops zinc", "85847c", 0.5, 0.4), glass=M.glass(), floor=M.tiles("Shops floor", "d8ccb2", "a5553c", 0.20, 0.28),
         stone=M.stone("Shops sills", "d8cfbc", "bdb19a", 0.7), step=M.terrazzo("Shops steps", "cfc6b4", ["8d8475", "ece7dc", "ad6643", "5b5a55"]), marble=M.terrazzo("Shops stall riser", "7d3a2a", ["b0765a", "e6d9c4", "3c2620"], 0.12),
-        cloth=M.plaster("Shops cotton", "f0ead9", 0.95, 0.3, 0), awning=M.plaster("Shops awning canvas", "eee6d2", 0.95, 0.4, 0), plate=M.paint("Shops name plate", "ece4cf", 0.3), ink=M.paint("Shops lettering", "2a2522", 0.4), blade=M.paint("Shops blade sign", "26282a", 0.32), enamel=M.paint("Shops enamel", "eee9dc", 0.22),
+        cloth=M.plaster("Shops cotton", "f0ead9", 0.95, 0.3, 0), awning=M.plaster("Shops awning canvas", "eee6d2", 0.95, 0.4, 0), plate=M.paint("Shops name plate", "ece4cf", 0.3), ink=M.paint("Shops lettering", "2a2522", 0.4), straw=M.plaster("Shops awning straw", "8e6a3c", 0.95, 0.4, 0), blade=M.paint("Shops blade sign", "26282a", 0.32), enamel=M.paint("Shops enamel", "eee9dc", 0.22),
         opal=M.paint("Shops opal glass", "f4f0e4", 0.2),
     )
 
@@ -213,28 +221,73 @@ def rail(b, path, s0, s1, z, d, high=0.95, mat="iron", gap=0.115, ends=True):
                 b.tube([path.map(s, z, d * k / m), path.map(s, z + high, d * k / m)], 0.0075, mat, sides=5)
 
 
+def tubes(b, path, s0, s1, z, d, high=0.45, bars=(0.5, 1.0), post=2.1, mat="enamel", ends=(True, True)):
+    """A ship's rail: level tubes on thin posts, as the postcard shows on the canopy and on the balconies."""
+    for t in bars:
+        pts = [path.map(s, z + high * t, d) for s in path.cuts(s0, s1, 0.8)]
+        b.tube(([path.map(s0, z + high * t, 0.02)] if ends[0] else []) + pts + ([path.map(s1, z + high * t, 0.02)] if ends[1] else []), 0.017 if t == 1 else 0.013, mat, sides=8)
+    n = max(1, round((s1 - s0) / post))
+    for k in range(n + 1):
+        s = s0 + (s1 - s0) * k / n
+        b.tube([path.map(s, z, d), path.map(s, z + high, d)], 0.016, mat, sides=8)
+
+
+def zigzag(b, path, s0, s1, z0, z1, lines, deep=-0.11, step=0.050):
+    """A sunk panel of overlapping zigzag bands, each rising to a sharp left edge that throws the line of shadow on the postcard."""
+    b.panel(path, box(s0, z0, s1, z1), deep, -T, "trim", "inside", "trim", "trim")
+    pitch, turn = (s1 - s0) / lines, (z1 - z0) / 4.7
+    lean = 0.80 * pitch
+    # The edge starts at the head part way through a turn, as on the card.
+    rows = [z1] + [z1 - turn * (0.85 + k) for k in range(4)] + [z0]
+    wave = lambda z: lean * abs(((z1 - z) / turn + 0.15) % 2 - 1)
+    frame = box(s0 + 0.002, z0 + 0.002, s1 - 0.002, z1 - 0.002)
+    for k in range(-2, lines + 1):
+        x = s0 + pitch * (k + 0.25)
+        height = lambda s, z: deep + 0.004 + step * (1 - min(1.0, max(0.0, (s - x - wave(z)) / pitch)))
+        for top, low in zip(rows, rows[1:]):
+            a, c = x + wave(top), x + wave(low)
+            q = Polygon([(a, top), (c, low), (c + pitch, low), (a + pitch, top)]).intersection(frame)
+            if q.area > 1e-4:
+                b.face([path.map(u, v, height(u, v)) for u, v in orient(q).exterior.coords[:-1]], "trim")
+            e = LineString([(a, top), (c, low)]).intersection(frame)
+            if e.length > 1e-3:
+                (u0, v0), (u1, v1) = e.coords[0], e.coords[-1]
+                b.face([path.map(u0, v0, deep), path.map(u1, v1, deep), path.map(u1, v1, deep + 0.004 + step), path.map(u0, v0, deep + 0.004 + step)], "trim")
+
+
+def globe(b, at, r, mat="opal", n=20, m=12):
+    """An opal glass globe."""
+    at = Vector(at)
+    ring = [[at + Vector((r * sin(pi * j / m) * cos(2 * pi * i / n), r * sin(pi * j / m) * sin(2 * pi * i / n), -r * cos(pi * j / m))) for i in range(n)] for j in range(m + 1)]
+    for j in range(m):
+        for i in range(n):
+            q = [ring[j][i], ring[j][(i + 1) % n], ring[j + 1][(i + 1) % n], ring[j + 1][i]]
+            b.face(q[1:] if j == 0 else q[:3] if j == m - 1 else q, mat)
+
+
 def slab(b, path, s0, s1, z, out, thick=0.42, rake=0.16, mat="trim", top="screed"):
     """A balcony slab with a raked edge and a drip under it."""
     loft(b, path, s0, s1, lambda s: [(-0.05, z - thick), (out - rake, z - thick), (out - rake + 0.02, z - thick + 0.03), (out, z - 0.05), (out, z), (-0.05, z)], lambda i: top if i == 4 else mat)
 
 
-def awning(b, path, s, w, z, out, fall, rnd, mat="awning", d=0.06):
+def awning(b, path, s, w, z, out, fall, rnd, mat="awning", d=0.06, second=None, band=0.65):
     """Canvas let down over a shop front, with a scalloped edge, a front bar and two arms."""
-    nx, ny = max(6, round(w / 0.3)), 7
+    nx, ny = max(6, round(w / (0.08 if second else 0.3))), 7      # fine enough for a narrow stripe
     grid = []
     for i in range(nx + 1):
         a = s - w / 2 + w * i / nx
         row = []
         for j in range(ny + 1):
             t = j / ny
-            sag = 0.05 * sin(pi * t) * (1 + 0.35 * sin(i * 1.7)) + 0.02 * sin(pi * i / nx * 3) * t
+            sag = 0.05 * sin(pi * t) * (1 + 0.35 * sin(5.7 * w * i / nx)) + 0.02 * sin(pi * i / nx * 3) * t
             row.append(path.map(a, z - fall * t - sag, d + out * t))
         edge = 0.20 + 0.05 * abs(sin(pi * i / nx * round(w / 0.36)))
-        row.append(path.map(a, z - fall - edge, d + out + 0.015 + 0.012 * sin(i * 2.3)))
+        row.append(path.map(a, z - fall - edge, d + out + 0.015 + 0.012 * sin(7.7 * w * i / nx)))
         grid.append(row)
     for a, c in zip(grid, grid[1:]):
+        at = grid.index(a) * w / nx
         for j in range(ny + 1):
-            b.face([a[j], a[j + 1], c[j + 1], c[j]], mat)
+            b.face([a[j], a[j + 1], c[j + 1], c[j]], second if second and 0.27 < at % band < 0.42 else mat)
     b.tube([path.map(s - w / 2, z - fall, d + out), path.map(s + w / 2, z - fall, d + out)], 0.016, "iron", sides=6)
     b.tube([path.map(s - w / 2, z + 0.02, d), path.map(s + w / 2, z + 0.02, d)], 0.035, mat, sides=8)
     for x in (s - w / 2 + 0.05, s + w / 2 - 0.05):
@@ -482,25 +535,42 @@ def seafront(st):
             h.window(s, 1.0, w, 2.1, 2, 2, mat="brown")
     h.door(up(25.0, 26.05)[0], 1.05, 3.05)
     # The curved section: windows, balcony doors, a toned upright and wide shop openings, all placed from the photograph
-    for s0, s1 in ((28.2, 29.4), (38.6, 39.85), (42.75, 44.05), (46.4, 47.9), (58.1, 59.1)):
+    for s0, s1 in ((28.2, 29.4), (38.6, 39.85), (42.75, 44.05), (46.85, 48.20), (57.45, 58.40)):
         s, w = up(s0, s1)
         h.window(s, 5.45, w, 1.75, 2, 3)
-    for s0, s1 in ((33.27, 34.52), (52.0, 53.1)):
+    for s0, s1 in ((33.27, 34.52), (52.55, 53.65)):
         s, w = up(s0, s1)
-        h.french(s, w, 2.65, z=4.55, balcony=2.1, out=0.7)
-    for s0, s1, kind in ((27.5, 30.75, dict(down=1.0)), (32.5, 35.9, dict(trade="drogheria", down=0.12, depth=5)), (37.6, 41.35, dict(down=1.0)), (45.8, 50.2, dict(trade="salsamenteria", blind=0.25, depth=5)), (54.2, 57.6, dict(trade="frutta", depth=5))):
+        h.french(s, w, 2.65, z=4.55)
+    # The two panels of zigzag relief beside the last balcony door, under one long moulding
+    for s0, s1 in ((48.38, 52.40), (53.80, 57.32)):
+        s, w = up(s0, s1)
+        h.hole(s, 5.42, w, 1.78)
+        zigzag(h.b, h.path, s - w / 2, s + w / 2, 5.42, 7.20, round(w / 0.445))
+    h.b.block(h.path, a + 46.7, a + 58.55, 7.20, 7.27, 0.05, -0.05, "trim")
+    h.b.block(h.path, a + 48.2, a + 52.5, 5.34, 5.42, 0.05, -0.05, "trim")
+    h.b.block(h.path, a + 53.7, a + 57.4, 5.34, 5.42, 0.05, -0.05, "trim")
+    for s0, s1, kind in ((27.5, 30.75, dict(down=1.0)), (32.5, 35.9, dict(trade="drogheria", down=0.12, depth=5)), (37.6, 41.35, dict(down=1.0)), (45.3, 49.45, dict(trade="salsamenteria", blind=0.25, depth=5)), (51.55, 54.65, dict(trade="frutta", down=0.36, depth=5)), (56.55, 60.10, dict(trade="mescita", depth=5, door=1))):
         s, w = up(s0, s1)
         h.shop(s, w, 3.25, **kind)
     h.door(a + 43.55, 1.1, 3.1)
-    h.door(a + 51.55, 1.0, 3.1)
-    h.door(a + 59.4, 1.0, 3.1)
     h.paint(box(a + 41.9, 4.6, a + 44.8, 8.95), "ochre")
-    for s0, s1 in ((30.9, 32.35), (36.05, 37.45), (41.5, 42.95), (44.2, 45.65), (50.35, 50.95), (52.2, 54.05)):
+    for s0, s1 in ((30.9, 32.35), (36.05, 37.45), (41.5, 42.95), (44.2, 45.05)):
         h.paint(box(a + s0, 0.0, a + s1, 3.62), "ochre")
+    for s0, s1 in ((49.80, 51.20), (55.05, 56.40)):
+        h.paint(box(a + s0, 0.62, a + s1, 3.86), "ochre")
+    h.paint(box(a + 46.0, 4.40, a + 58.5, 5.34), "ochre")
     h.b.block(h.path, a + 26.35, a + 26.75, 0, 8.95, 0.05, -0.02, "trim")
     edge = lambda s: 1.25 + 0.65 * min(1, max(0, (s - a - 26.5) / 18))
     loft(h.b, h.path, a + 26.75, h.s(2846.5, -3917.3) - 0.05, lambda s: [(-0.05, 3.86), (edge(s) - 0.03, 3.95), (edge(s), 3.97), (edge(s), 4.40), (edge(s) - 0.11, 4.40), (edge(s) - 0.11, 4.16), (-0.05, 4.20)], lambda i: "screed" if i == 5 else "trim")
     h.b.block(h.path, a + 26.75, h.s(2846.5, -3917.3) - 0.05, 7.62, 7.68, 0.02, -0.02, "trim")
+    # The canopy is a balcony too: a low rail of two tubes runs along its edge
+    fine = h.path.cuts(a + 27.2, h.s(2846.5, -3917.3) - 0.12, 0.8)
+    for y, r in ((4.60, 0.013), (4.82, 0.017)):
+        h.b.tube([h.path.map(fine[0], y, 0.02), *[h.path.map(q, y, edge(q) - 0.06) for q in fine], h.path.map(fine[-1], y, 0.02)], r, "enamel", sides=8)
+    for q in fine[::3]:
+        h.b.tube([h.path.map(q, 4.38, edge(q) - 0.06), h.path.map(q, 4.82, edge(q) - 0.06)], 0.015, "enamel", sides=8)
+    # The cafe's awning, in broad stripes
+    awning(h.b, h.path, a + 58.75, 5.2, 3.50, 2.55, 1.15, h.rnd, second="straw")
     slab(h.b, h.path, a + 0.2, a + 26.3, 4.42, 0.55, 0.22, 0.03)
     # West side, seen by no photograph: the same measures carried round
     w0, w1 = h.s(2776.2, -3905.9), a
@@ -533,47 +603,69 @@ def seafront(st):
     h.finish(parts)
 
 
+def boxed(h, s0, s1, first=0.66, last=0.88, z=4.22, out=1.05):
+    """A box balcony: a plastered parapet with one slot of upright bars, on a slab of two steps. first and last bound the slot."""
+    b, p, wide = h.b, h.path, s1 - s0
+    slab(b, p, s0, s1, z, out, 0.30, 0.12, "ochre", "screed")
+    x0, x1 = s0 + wide * first, s0 + wide * last
+    for q0, q1 in ((s0, x0), (x1, s1)):
+        b.block(p, q0, q1, z - 0.02, z + 0.92, out - 0.05, out - 0.19, "ochre")
+        b.block(p, q0 - 0.03 * (q0 == s0), q1 + 0.03 * (q1 == s1), z + 0.92, z + 1.00, out - 0.02, out - 0.22, "trim")
+    for q in (s0, s1 - 0.14):
+        b.block(p, q, q + 0.14, z - 0.02, z + 0.92, out - 0.19, 0.0, "ochre")
+        b.block(p, q - 0.03, q + 0.17, z + 0.92, z + 1.00, out - 0.22, 0.0, "trim")
+    rail(b, p, x0, x1, z, out - 0.12, 0.90, ends=False, gap=0.10)
+
+
 def corner(st):
-    """The taller-looking house at the east end: dark base, light middle, dark attic, and the balcony of the street view."""
+    """The house at the east end, seen on the postcard from the sea and on the street view from Via Querini."""
     h = st.house("corner", "ivory", 9.20, 4.25, joinery="brown", roof=8.75, seed=5)
     a, n = h.s(2846.6, -3917.2), h.s(2849.5, -3903.1)
     p, end = h.path, h.s(2837.4, -3900.4)
     north = lambda x: h.s(x, -3900.4 - (x - 2837.4) * 0.223)
-    # East front
-    for s, w in ((1.60, 0.95), (5.56, 0.95), (8.16, 0.95), (12.75, 0.95)):
-        h.window(a + s, 5.10, w, 1.75, 2, 3, "open" if s != 8.16 else "half")
-    for s in (3.35, 10.55):
-        h.french(a + s, 1.05, 2.60, "open", balcony=2.0, out=0.95, thick=0.24)
-    for s, w in ((0.95, 0.95), (5.35, 0.95), (7.8, 0.95), (12.3, 0.95)):
-        h.window(a + s, 0.95, w, 1.85, 2, 3)
-    for s in (3.1, 9.95):
-        h.door(a + s, 1.2, 2.75)
+    # East front, from the postcard: six windows between pale piers, two box balconies and a cafe below
+    base = 5.22
+    for k in range(6):
+        c = a + 0.86 + 2.24 * k
+        if k in (1, 4):
+            h.window(c, 4.25, 1.02, 7.02 - 4.25, 2, 4, sill=False)
+            boxed(h, c - 1.05, c + 1.05)
+        else:
+            h.window(c, base, 1.02, 7.02 - base, 2, 3, sill=False)
+    h.paint(box(a + 0.10, base, n, 7.16), "trim", 0.03)
+    h.b.block(p, a + 0.06, n, base - 0.10, base, 0.09, -0.02, "trim")
+    h.b.block(p, a + 0.06, n, 7.16, 7.24, 0.08, -0.02, "trim")
+    for c, w in ((1.10, 0.95), (4.85, 1.28), (7.45, 1.34)):
+        h.window(a + c, 1.0, w, 2.15, 2, 3, mat="brown")
+    h.door(a + 2.75, 1.05, 3.05)
+    for c, side in ((9.45, 1), (11.95, -1)):
+        h.shop(a + c, 1.75, 3.09, "mescita", mat="brown", depth=4.6, door=side)
+    h.b.block(p, a + 6.45, a + 12.95, 3.20, 3.56, 0.06, -0.02, "plate")
+    lettering("CAFFÈ", p, a + 9.7, 3.375, 0.23, "ink", st.group, st.mats, 0.064, spread=1.5)
+    h.b.block(p, a + 3.8, a + 8.35, 0.90, 1.0, 0.10, -0.02, "trim")
     # North front, all from the street view
     h.door(north(2843.1), 1.25, 2.75)
     h.window(north(2845.35), 0.75, 1.0, 2.05, 2, 3)
     for x, z, w, tall in ((2841.25, 1.55, .72, .92), (2838.9, 1.5, .72, .95), (2841.4, 5.75, .72, .9), (2839.25, 5.55, .72, .95)):
         h.window(north(x), z, w, tall, 2, 2, "closed", mat="louvre", dress=False)
-    h.window(north(2845.8), 5.05, 1.0, 1.85, 2, 3, "open")
+    h.window(north(2845.8), 5.22, 1.0, 1.80, 2, 3, sill=False)
+    h.paint(box(n, 5.22, north(2842.75), 7.16), "trim", 0.03)
+    h.b.block(p, n, north(2844.5), 5.12, 5.22, 0.09, -0.02, "trim")
+    h.b.block(p, n, north(2842.75), 7.16, 7.24, 0.08, -0.02, "trim")
     s = north(2843.4)
     h.french(s, 1.05, 2.55)
     s0, s1 = north(2844.5), north(2841.7)
-    slab(h.b, p, s0, s1, 4.22, 1.05, 0.30, 0.12, "rose", "screed")
-    for x0, x1 in ((s0, s0 + 0.55), (s1 - 0.42, s1)):
-        h.b.block(p, x0, x1, 4.20, 5.18, 1.0, 0.84, "rose")
-    for q in (s0, s1 - 0.14):
-        h.b.block(p, q, q + 0.14, 4.20, 5.18, 0.85, 0.0, "rose")
-    rail(h.b, p, s0 + 0.55, s1 - 0.42, 4.22, 0.92, 0.94, ends=False, gap=0.10)
-    # Colours: the base and the attic are dark. The stair bay beside the balcony is light from top to bottom, with a raised edge.
+    boxed(h, s0, s1, 0.20, 0.66)
+    # Colours: one strong tone all over, the same as the seafront's piers on the postcard, with white in the window band. The stair bay
+    # beside the balcony is light from top to bottom, with a raised edge.
     b0, b1 = north(2841.95), end - 0.42
-    for s0, s1 in ((0.0, a), (a, n), (n, b0), (b1, p.length)):
-        h.paint(box(s0, 0, s1, 4.12), "rose")
-    h.paint(box(a, 8.05, n, 9.20), "rose")
-    h.paint(box(n, 8.05, b0, 9.20), "rose")
-    h.b.block(p, a, n, 4.12, 4.20, 0.04, -0.02, "trim")
+    h.paint(box(0.0, 0.62, a, 9.2), "ochre")
+    band = [box(a, 3.72, n, base - 0.10), box(a, 7.24, n, 9.2), box(n, 0.62, b0, base - 0.10), box(n, 7.24, b0, 9.2), box(north(2842.75), base - 0.10, b0, 7.24), box(b1, 0.62, p.length, 9.2)]
+    for q in band:
+        h.paint(q, "ochre")
+    h.paint(box(b0, 0.62, b1, 0.70), "ochre")
     h.b.block(p, b0 - 0.06, b0, 0.75, 9.2, 0.035, -0.02, "trim")
     h.b.block(p, b0, b1, 0.70, 0.80, 0.05, -0.02, "trim")
-    h.paint(box(b0, 0, b1, 0.70), "rose")
-    h.paint(box(b1, 4.12, end, 9.2), "rose")
     # West and south sides
     for x, y in ((2837.65, -3904.0), (2838.0, -3909.0)):
         h.window(h.s(x, y), 5.1, 0.95, 1.7, 2, 3, "open")
@@ -582,7 +674,7 @@ def corner(st):
     h.pipe(a + 0.12)
     h.pipe(end - 0.2)
     h.plain += g((2841.0, -3909.0), (2845.0, -3913.0))
-    h.finish([((2838.0, -3908.6), (2848.8, -3910.4)), ((2843.6, -3910.0), (2844.9, -3901.6)), ((2842.6, -3917.0), (2843.4, -3909.6))])
+    h.finish([((2838.0, -3909.2), (2848.4, -3911.1)), ((2843.6, -3910.0), (2844.9, -3901.6)), ((2842.6, -3917.0), (2843.4, -3909.6))])
 
 
 def rows(st):
@@ -621,22 +713,24 @@ def east(st):
     h.french(s, 1.25, 2.55, "closed")
     s, _ = up((2853.7, -3885.0), (2853.95, -3884.1))
     h.french(s, 1.05, 2.50, "closed")
-    slab(h.b, h.path, a - 0.55, h.s(2854.1, -3883.4), 4.05, 1.15, 0.42, 0.42)
-    rail(h.b, h.path, a - 0.45, h.s(2854.1, -3883.4) - 0.08, 4.05, 1.06)
+    slab(h.b, h.path, a - 3.4, h.s(2854.1, -3883.4), 4.05, 1.15, 0.42, 0.12)
+    tubes(h.b, h.path, a - 3.32, h.s(2854.1, -3883.4) - 0.08, 4.05, 1.06, 0.95, (0.30, 0.65, 1.0))
     s, _ = up((2854.5, -3882.0), (2854.75, -3881.1))
     h.window(s, 5.0, 0.95, 1.65, 2, 3, "closed")
     s, _ = up((2855.3, -3879.3), (2855.8, -3877.5))
     h.french(s, 1.55, 2.55, None)
     slab(h.b, h.path, h.s(2855.0, -3880.3), h.s(2855.95, -3876.9), 4.05, 1.10, 0.30, 0.10)
-    rail(h.b, h.path, h.s(2855.0, -3880.3) + .06, h.s(2855.95, -3876.9) - .06, 4.05, 1.02)
+    tubes(h.b, h.path, h.s(2855.0, -3880.3) + .06, h.s(2855.95, -3876.9) - .06, 4.05, 1.02, 0.95, (0.30, 0.65, 1.0))
     s, _ = up((2856.2, -3876.0), (2856.55, -3874.8))
     h.window(s, 4.95, 1.1, 1.75, 2, 3, "open")
     s, _ = up((2857.0, -3873.1), (2857.4, -3871.8))
     h.french(s, 1.15, 2.55, "half")
     slab(h.b, h.path, h.s(2856.7, -3874.1), h.s(2857.6, -3871.0), 4.05, 1.10, 0.30, 0.10)
-    rail(h.b, h.path, h.s(2856.7, -3874.1) + .06, h.s(2857.6, -3871.0) - .06, 4.05, 1.02)
-    # Ground floor: four awnings, a door and a small window
-    aw = dict(awn=(1.55, 0.95, 0.05), depth=5.0)
+    tubes(h.b, h.path, h.s(2856.7, -3874.1) + .06, h.s(2857.6, -3871.0) - .06, 4.05, 1.02, 0.95, (0.30, 0.65, 1.0))
+    # Ground floor: one long awning in two lengths, as the postcard shows it, a door and a small window
+    aw = dict(depth=5.0)
+    for q in (0, 1):
+        awning(h.b, h.path, a + 5.05 + 7.05 * q, 6.98, 3.52, 1.55, 1.15, h.rnd)
     for p, q, t, m in (((2852.1, -3890.7), (2853.1, -3887.1), "tabacchi", "green"), ((2853.3, -3886.4), (2854.3, -3882.8), "mescita", "brown"), ((2854.75, -3881.2), (2855.5, -3878.5), "profumi", "white"), ((2855.8, -3877.5), (2856.4, -3875.3), "modista", "brown")):
         s, w = up(p, q)
         h.shop(s, w, 3.0, t, mat=m, **aw)
@@ -659,8 +753,11 @@ def east(st):
     loft(h.b, h.path, c0 + 0.76, c1 + 0.4, lambda s: [(-0.05, 3.60), (out(s) - 0.04, 3.66), (out(s), 3.70), (out(s), 4.02), (-0.05, 4.06)], lambda i: "screed" if i == 3 else "trim")
     rail(h.b, h.path, c0 + 2.2, c1 - 1.2, 4.03, 1.10, 0.90, gap=0.14, ends=False)
     # South end, beside the court gate, with the blade sign on its corner
-    for x, y, z in ((2846.0, -3890.15, 5.0), (2849.0, -3891.0, 5.0)):
-        h.window(h.s(x, y), z, 1.0, 1.7, 2, 3, "open")
+    h.window(a - 1.42, 4.10, 1.25, 3.85, 2, 5, sill=False)
+    h.window(a - 5.6, 5.0, 1.0, 1.7, 2, 3, "open")
+    h.door(a - 1.45, 1.05, 3.0)
+    h.b.tube([h.path.map(a - 2.55, 3.72, 0.0), h.path.map(a - 2.55, 3.72, 0.22), h.path.map(a - 2.55, 3.60, 0.24)], 0.012, "iron", sides=8)
+    globe(h.b, h.path.map(a - 2.55, 3.45, 0.24), 0.15)
     h.paint(box(h.s(2842.4, -3889.1), 0, a, 8.8), "ivory")
     h.paint(box(0, 0, a, 0.95), "grey", 0.02)
     h.b.block(h.path, a + 0.02, a + 0.26, 2.05, 3.55, 0.10, -0.01, "blade")

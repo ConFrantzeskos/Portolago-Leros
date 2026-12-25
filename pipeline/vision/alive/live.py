@@ -96,7 +96,7 @@ if __name__ == "__main__":
         for f in map(int, opt["frames"].split(",")):
             Image.fromarray(show(f)).save(OUT / f"live_{name}_{f:04d}.png")
         sys.exit()
-    (K / "clips").mkdir(exist_ok=True)
+    (K / "clips").mkdir(parents=True, exist_ok=True)
     part = K / "clips" / f"{name}.live.part.mp4"
     p = subprocess.Popen(
         [

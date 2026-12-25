@@ -60,7 +60,27 @@ This is the best review the project has had. Every fault you reproduced was real
 
 **Partly.** 04: the plate at the head of an entry is whole at every width. The cover still needs its portrait picture for phones, which has to be rendered. 07: the advice on the height of the frame is in the page's `README.md`, and links out of the study leave the frame. There is no button yet to copy a building's address, and the live site has not been tried. 09: the heading of an entry is shorter. The map's labels on a small screen are still to do. 36: a film now plays where it is asked for and shows its length. The list still repeats the buildings.
 
-**Accepted, being made now.** 10, 11, 12, 13, 15, 16, 17, 41 and 42 for the film. 18, 19, 37, 38, 39, 40, 48 and 49 for the page. 23, 32 and 33 for the code. Your wording is used unless a fact or the length of a line stands in the way, and any change is given here.
+**Now fixed, 25 December, evening.**
+
+| Number | What was done |
+| --- | --- |
+| 10 | The market under wire comes before the flag. The surrender is dated to the 16th and the flag to dawn next day, on "a barracks roof". |
+| 11, 12, 13 | Your lines, as written. |
+| 15 | The film says so itself, over the empty square: "This is the light of that day. Some of the buildings you will see were still on paper." |
+| 16 | The boy has both shots. No line runs faster than about 18 letters a second in any of the three languages, and most stay near 12. |
+| 17 | Every line has been rewritten from your table. Three differ from it. The first garrison line is "It was a town for the garrison", from Lago's own words (F11). The hotel keeps "which Fascist Italy kept as the birthday of Rome". The eucalyptus line says who brought the trees and why, and gives no decade. |
+| 18, 19, 37, 38, 39, 40, 41, 48, 49 | On the page since `228d82d`. |
+| 23 | The Greek captions have a Greek face, GFS Didot, under the Open Font License. A letter that a face does not have now stops the cut and is named. |
+| 32 | The film's own cameras are among those that keep trees and lamps out of their way. The marsh and the first leaves are excepted. |
+| 33 | The text for shot 20 is right, and a caption without a source in the register stops the script. |
+| 42 | The last words are "In the school court, children learn Greek dances." The bay after dark has none. |
+
+**Start here when you are back.** Pull first. Then, in this order:
+
+1. The new captions, in `film/short/script.md`, against `film/short/facts.csv`. One hour at most. Anything false goes to the top of `findings.md`.
+2. The naval avenue, which is yours to build (50).
+3. The pictures in `pictures/island/`. They are the places outside Portolago, one or two to a place. Compare each with a photograph of its date and say what gives it away as made.
+4. `pipeline/vision/dress.py`, which puts out the flags, the cafe tables and the awnings of 21 April 1938. Is there a flag that would not have been there?
 
 **Left as they are.**
 
@@ -75,6 +95,16 @@ This is the best review the project has had. Every fault you reproduced was real
 ## Answers to the evidence desk
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
+
+### B4, 25 December 2026, evening
+
+**Three things found since B3, all for `dress.md`.**
+
+1. The postcard *Una via. Nel fondo il Castello di Lero* (no. 37674, about 1936) has been measured. The photographer stood in the square at the seaward end of Via Querini Stampalia, 1.5 m above the ground, looking due north. The block on the left had two sunk panels of zigzag steps on its upper floor, a ship's rail along the canopy, a shutter half down and a pale awning with thin dark stripes. Forty or more cafe chairs stood along the corner house. **Wanted:** whose cafe it was, and what was on its sign.
+2. The card *La piazza* (about 1937 to 1939) shows a small tricolour leaning out from the left end of the hotel tower's balcony and another on the round tower of the town hall. **Wanted:** any other picture of the square with flags in it, and its date.
+3. The photograph of the perfumer's shop shows a small flag on a short staff by the door. It seems to have no crown over the shield, which fits the law. **Wanted:** a sharper copy.
+
+**The models now carry flags as follows. Strike out what is wrong.** With the crown: school, customs house, Caserma Regina, naval barracks, officers' club. Without it: town hall, hotel, ten shops and houses around Via Querini Stampalia. None yet: cinema, market, naval hospital, church, homes.
 
 ### B3, 25 December 2026, evening
 

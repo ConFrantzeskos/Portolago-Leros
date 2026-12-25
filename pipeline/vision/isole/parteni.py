@@ -20,7 +20,7 @@ from math import cos, pi, radians, sin
 import bpy
 import numpy as np
 from mathutils import Matrix
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import stage
@@ -316,6 +316,8 @@ def scene(view=None):
     s.level(road.buffer(2.7), lambda x, y: np.maximum(yard(x, y) - 0.25, 1.2) + np.interp(x, [60, 150], [0, 3.0]), 4.0, "trod", rough=0.02)
     beds = unary_union([LineString(q).buffer(0.95) for q in (RAIL, BRANCH)])
     s.level(beds, lambda x, y: yard(x, y) - 0.10, 0.5, "trod")
+    if hill:      # no invented crags at the photographer's feet: a slope of scrub and loose stone
+        s.level(Point(eye).buffer(85), None, 14.0, "calm")
     s.land(eye, mat=stage.ground(("a89a80", "9a8b73")))
     s.sea()
     up = lambda x, y: float(yard(x, y)) + 0.03
@@ -374,6 +376,11 @@ def scene(view=None):
     s.scatter("heath", 24000, 25, 700, (0.25, 0.6), gather=0.6, name="Heath", seed=4)
     s.scatter("spurge", 5000, 25, 300, (0.3, 0.7), gather=0.8, name="Spurge", seed=5)
     s.scatter("grass", 22000, 15, 170, (0.15, 0.45), gather=0.5, name="Grass", seed=7)
+    if hill:
+        s.scatter("rock", 420, 4, 95, (0.15, 0.7), gather=0.8, name="Near rocks", seed=12, spread=1.3)
+        s.scatter("lentisk", 260, 7, 95, (0.5, 1.4), gather=0.9, name="Near lentisk", seed=13, spread=1.3)
+        s.scatter("heath", 1500, 4, 90, (0.25, 0.6), gather=0.6, name="Near heath", seed=14, spread=1.3)
+        s.scatter("spurge", 420, 5, 80, (0.3, 0.7), gather=0.7, name="Near spurge", seed=15, spread=1.3)
     s.scatter("olive", 260, 60, 900, (2.6, 4.6), gather=1.0, name="Olives", steepest=0.8, seed=6)
     s.plant("olive", [(70, -14.5), (77, -11), (84, -14), (92, -9), (58, -26), (48, -36.5), (30, -37.5), (8, -38)], (3.4, 5.0), seed=9)
     z = high(*eye)

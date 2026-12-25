@@ -165,6 +165,8 @@ def show(*names):
             hide = not set(c["only"].split()) & set(names)
             if c.hide_render != hide:
                 c.hide_render = hide
+        elif "not" in c:             # and some belong everywhere but in a few shots, such as holiday flags in the years after
+            c.hide_render = bool(set(c["not"].split()) & set(names))
 
 
 INDOORS = re.compile(r"^(Interior|Barracks interior|Customs interior|Furniture and fittings|Lamps, chairs|Lost • Second storey interior|Wardrobe • )| • Shop • ")

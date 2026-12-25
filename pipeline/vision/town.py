@@ -598,6 +598,15 @@ def market():
     for o in group.all_objects:
         if o.parent is None:
             o.matrix_world = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ o.matrix_world
+    # Its plinth and steps were drawn on level ground, 30 cm deep. The street falls away further than that, so carry them down.
+    for o in group.all_objects:
+        if o.type == "MESH" and re.search(r"stone steps and end-on|exterior thresholds|corner plinth|ground_plinth|entrance . stone pavement", o.name):
+            v = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.vertices.foreach_get("co", v)
+            v = v.reshape(-1, 3)
+            v[v[:, 2] < v[:, 2].min() + 0.012, 2] -= 0.60 / o.matrix_world.to_scale().z
+            o.data.vertices.foreach_set("co", v.ravel())
+            o.data.update()
     bpy.context.view_layer.update()
     whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
@@ -813,11 +822,11 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
 
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
-CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -3931.8, 190), ("balilla green", 2777.0, -3941.0, -13), ("millecento cream", 2803.0, -3942.6, 164),
+CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -3931.8, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
 CYCLES = [(2741.2, -3858.9, 14, False, "1b1c1d", 38, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -27, 0, "rear"),
-          (2819.0, -3889.3, 176, False, "3b3f44", 22, -8, "side"), (2708.4, -3904.3, 16, False, "1b1c1d", -44, 0, "rear")]
+          (2819.0, -3889.3, 176, False, "3b3f44", 22, -8, "side"), (2716.4, -3908.9, 12, False, "1b1c1d", -44, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
 PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
 
@@ -1631,6 +1640,15 @@ def build(names):
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
     harbour(group)
+    import dress
+    near = [o for c in bpy.data.collections if c.name.endswith(("as designed • hotel", "as designed • querini")) for o in c.all_objects if o.type == "MESH" and o.data.polygons and min((o.matrix_world @ Vector(q)).z for q in o.bound_box) < 3.0]
+    steps = tree_of(near) if near else None
+
+    def floor(x, y):
+        """The height a chair would stand at: the paving, or a building's own step or slab where that is higher."""
+        hits = [t.ray_cast(Vector((x, y, z)), Vector((0, 0, -1)))[0] for t, z in ((paving, 90), (steps, 2.9)) if t]
+        return max((h.z for h in hits if h), default=QUAY)
+    dress.dress(sites, floor, put, scene)
     light.setup(scene)
     evening(sites, group, posts)
     scene["sites"] = json.dumps(moves.with_stills(sites))

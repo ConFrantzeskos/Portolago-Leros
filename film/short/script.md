@@ -4,21 +4,19 @@
 
 ## Treatment
 
-A love story, and the loved one is a town. It begins with a marsh and a bay like a lake. Italy arrives with aeroplanes, then with architects, and in six years builds a small town of curves and shade for its sailors and airmen. The film falls for it as anyone would, and says plainly who built it and why.
+It begins with a marsh and a bay like a lake. Italy arrives with aeroplanes, then with architects, and in six years builds a small town of curves and shade for its sailors and airmen. The film falls for it as anyone would, and says plainly who built it and why.
 
 The order matters. Before the Italians there were reeds and standing water, and not one eucalyptus. They brought the tree in to drain the ground, and the first leaves in the film come after the marsh, with that said over them.
 
-The first half is one spring day, 21 April 1938, when the Albergo Roma opened. The light is the light of that date. The camera walks through the arcades and along the sea wall at the height of a person, as if it lived there. Nobody is seen. The town is laid out, swept and ready, and the sounds of people come from round corners: a file of boots, cups, a saw, a wireless switched off. The day ends with the evening walk by the water, filmed from the side.
+The first half is one spring day, 21 April 1938, when the Albergo Roma opened. The light is the light of that date, and a caption says that some of the buildings were still on paper. The camera walks through the arcades and along the sea wall at the height of a person, as if it lived there. Nobody is seen. The town is laid out, swept and ready, and the sounds of people come from round corners: a file of boots, cups, a saw, a wireless switched off. The day ends with the evening walk by the water, filmed from the side.
 
 Then the war. One picture in the market ring comes back four times from the same spot, and only the things on the ground change: fruit in 1938, sandbags in September 1943, wire and dead leaves in November, oranges and a child's ball in 1948. Between them are small things that people remembered: a sprig of basil sent to a ship, a flag brought down before breakfast, a loaf. No fighting is shown, and nobody hurt.
 
-The last part gives the town its other lives, and shows one building that was never made. It ends in the round court of the school, where children do learn Greek dances, and climbs out of it until the whole town and the bay are in the picture.
-
-Figures may be added later, by other means. The cameras, distances and marks for them are kept with every shot.
+The last part gives the town its other lives, and shows one building that was never made. We rise above the round court of the school, where children do learn Greek dances, until the whole town is in the picture, then return to the bay after dark without a word.
 
 ## The camera
 
-* It moves toward and away from the light, at the height of a person or lower, wide and deep, and is already moving when the shot begins.
+* It moves towards and away from the light, at the height of a person or lower, wide and deep, and is already moving when the shot begins.
 * It is still for the buildings that ask for it: verticals true, a long shadow across the ground, three to five seconds without a word.
 * It goes close three times, to things on a wall by the sea: basil, bread, and nothing else.
 * The evening walk is one long lateral move on a long lens. The climb out of the school court is its answer.
@@ -28,7 +26,7 @@ Figures may be added later, by other means. The cameras, distances and marks for
 * The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Each shows the original design, before war and alteration.
 * What stands in the streets is imagined: cars, bicycles, boats, crates and awnings follow photographs of the time, not a record of these streets. No people are shown.
 * Names and shop signs in the street are typical, not recorded, unless `facts.csv` gives a source.
-* No emblem of the Nazi state is shown. The flag of the Kingdom of Italy appears once, coming down.
+* No emblem of the Nazi state is shown. The flag of the Kingdom of Italy flies on public buildings on 21 April 1938, a public holiday, and comes down in November 1943. No party flag is shown.
 * Greek and Italian captions have not yet been read by a native speaker.
 
 ## Shots
@@ -46,7 +44,7 @@ Facts: F01
 Reeds in standing water, mist, the hills of the bay behind.  
 Hour: 6:18. Lens: 28 mm. Dissolve, 1.5 s.
   
-Caption, 0:12 to 0:20: *In winter the ground behind it lay under water, and belonged to the reeds.*  
+Caption, 0:12 to 0:19: *In winter the ground behind it lay under water.*  
 Facts: F02
 
 ### 03 · 0:20 · 8 s
@@ -54,7 +52,7 @@ Facts: F02
 Up through a young eucalyptus to the first sun in its leaves.  
 Hour: 8:36. Lens: 20 mm. Dissolve, 1.0 s.
   
-Caption, 0:21 to 0:28: *There was no eucalyptus here until the Italians brought it in to drain the marsh. Then they built a town.*  
+Caption, 0:21 to 0:28: *The Italians brought in eucalyptus trees to drain the marsh. Then they built a town.*  
 Facts: F03 F06
 
 ### 04 · 0:27 · 9 s
@@ -69,7 +67,7 @@ Caption, 0:29 to 0:35: *PORTOLAGO*
 Lepida. A flying boat comes low over the slip and banks away.  
 Hour: 6:42. Lens: 40 mm. Comes up from black.
   
-Caption, 0:37 to 0:45: *It began with aeroplanes. In 1923, across the water at Lepida, Italy started a base for flying boats.*  
+Caption, 0:37 to 0:44: *In 1923 Italy began a base for flying boats across the water, at Lepida.*  
 Facts: F06
 
 ### 06 · 0:46 · 15 s
@@ -88,29 +86,32 @@ Facts: F11
 Straight down on the market in the morning, the shadows longer than the walls are high.  
 Hour: 7:42. Lens: 35 mm.
   
-Caption, 1:02 to 1:11: *Two architects, Rodolfo Petracco and Armando Bernabiti, drew most of it, from the curve of the sea wall to the curve of a shop window.*  
-Facts: F77
+Caption, 1:02 to 1:10: *Rodolfo Petracco and Armando Bernabiti designed most of it. The first buildings opened in November 1933.*  
+Facts: F14 F77
 
 ### 08 · 1:11 · 10 s
 
 The hotel's arcade, walked through, into the light and out of it.  
 Hour: 9:24. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 1:12 to 1:20: *The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. It had nineteen rooms and a billiard table.*  
+Caption, 1:12 to 1:20: *The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. Nineteen rooms, six baths, a billiard room.*  
 Facts: F26
 
 ### 09 · 1:21 · 7 s
 
 The square, held still. One car.  
 Hour: 9:42. Lens: 27 mm.
+  
+Caption, 1:21 to 1:27: *This is the light of that day. Some of the buildings you will see were still on paper.*  
+Facts: F26 F28 F58
 
 ### 10 · 1:28 · 13 s
 
-Via Querini Stampalia, along the curved shop fronts.  
+Via Querini Stampalia, along the curved shopfronts.  
 Hour: 10:06. Lens: 30 mm.
   
-Caption, 1:29 to 1:37: *Nearly all the shops on Via Querini Stampalia belonged to Greeks. The signs were in Italian.*  
-Facts: F20 F21
+Caption, 1:29 to 1:37: *Of the seven buildings on the shopping street, Greeks owned all but one. The exception was the Fascist club.*  
+Facts: F21
 
 ### 11 · 1:41 · 6 s
 
@@ -122,7 +123,7 @@ Hour: 16:24. Lens: 75 mm.
 The clock and water tower, from the ground.  
 Hour: 10:18. Lens: 24 mm.
   
-Caption, 1:48 to 1:54: *The market was finished in 1936. One tower carries both the clock and the town’s water.*  
+Caption, 1:48 to 1:53: *The market was finished in 1936. Its clock tower holds a water tank.*  
 Facts: F22
 
 ### 13 · 1:55 · 12 s
@@ -130,7 +131,7 @@ Facts: F22
 Round the ring of the market between the columns and the stalls.  
 Hour: 10:54. Lens: 22 mm.
   
-Caption, 1:56 to 2:05: *Sixteen columns stand round a garden and a circle of sky. People came here to buy vegetables.*  
+Caption, 1:56 to 2:03: *Sixteen columns stand round a garden and a circle of sky twelve metres across.*  
 Facts: F25
 
 ### 14 · 2:07 · 7 s
@@ -145,15 +146,15 @@ Caption, 2:07 to 2:13: *1938*
 The round court of the school, and up to the sky.  
 Hour: 9:24. Lens: 20 mm.
   
-Caption, 2:15 to 2:24: *Petracco’s school goes round a court open to the sky. Lessons were in Italian, whatever the children spoke at home.*  
-Facts: F30 F62 B12
+Caption, 2:15 to 2:23: *Where the school court opens to the sky, the church of Panagia Limniotissa once stood.*  
+Facts: F30
 
 ### 16 · 2:25 · 8 s
 
 The town hall and the Party's house, under one roof.  
 Hour: 14:36. Lens: 26 mm.
   
-Caption, 2:26 to 2:32: *On the square stood the town hall and the Fascist Party’s house, under one roof. It was a handsome town, built by a dictatorship.*  
+Caption, 2:26 to 2:31: *The town hall and the Fascist Party shared a roof.*  
 Facts: F36
 
 ### 17 · 2:33 · 7 s
@@ -161,7 +162,7 @@ Facts: F36
 A villa on the officers' avenue.  
 Hour: 8:24. Lens: 32 mm.
   
-Caption, 2:33 to 2:39: *Officers had villas on the Viale del Re. Petty officers and sergeants had flats, four to a house.*  
+Caption, 2:33 to 2:39: *Two families to an officers’ villa. Four to a block on Viale Impero.*  
 Facts: F16
 
 ### 18 · 2:39 · 9 s
@@ -169,7 +170,7 @@ Facts: F16
 Above the villas, their gardens and the trees between them.  
 Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 2:40 to 2:47: *Military rules wanted the houses small, scattered and screened by trees. That was camouflage, and it gave Portolago its gardens.*  
+Caption, 2:40 to 2:47: *Military rules kept the houses small, and far enough apart for trees to hide them.*  
 Facts: F17
 
 ### 19 · 2:48 · 6 s
@@ -179,11 +180,11 @@ Hour: 15:30. Lens: 20 mm.
 
 ### 20 · 2:54 · 11 s
 
-The infantry barracks, straight on.  
+The sailors' barracks, seen from the quay.  
 Hour: 14:36. Lens: 28 mm. Comes up from black.
   
-Caption, 2:55 to 3:04: *Most of the people you passed wore uniform. In the summer of 1933 about eight hundred airmen arrived with their families.*  
-Facts: F07
+Caption, 2:55 to 3:03: *It was a town for the garrison. In the summer of 1933 some eight hundred airmen arrived with their families.*  
+Facts: F07 F11
 
 ### 21 · 3:05 · 6 s
 
@@ -208,7 +209,7 @@ Hour: 17:42. Lens: 85 mm.
 The cinema with its lamps on.  
 Hour: 18:45. Lens: 26 mm.
   
-Caption, 3:35 to 3:42: *The cinema opened in October 1938 with a speech from the hotel balcony. After that came the films.*  
+Caption, 3:35 to 3:41: *In October 1938 the governor opened the cinema from the hotel balcony.*  
 Facts: F29
 
 ### 25 · 3:42 · 7 s
@@ -221,15 +222,15 @@ Hour: 18:33. Lens: 30 mm. Dissolve, 1.0 s.
 The church, whole.  
 Hour: 15:18. Lens: 20 mm. Comes up from black.
   
-Caption, 3:50 to 3:57: *In October 1940 British bombs hit the church, finished only the year before. The Italians counted thirty-four dead.*  
-Facts: F28 F80
+Caption, 3:50 to 3:57: *British bombs hit the church in October 1940. The Italian war bulletin reported thirty-four dead in the raid.*  
+Facts: F80
 
 ### 27 · 3:57 · 9 s
 
 An officers' villa at night. The wireless is on, the coffee is untouched and a cigarette burns by itself.  
 Hour: 18:21. Lens: 48 mm. Dissolve, 1.0 s.
   
-Caption, 3:58 to 4:05: *On the evening of 8 September 1943 the wireless said that Italy was out of the war. The Greek churches rang their bells until late.*  
+Caption, 3:58 to 4:05: *On 8 September 1943 the wireless announced Italy’s armistice. The church bells rang until late.*  
 Facts: F81
 
 ### 28 · 4:06 · 8 s
@@ -237,7 +238,7 @@ Facts: F81
 THE FIXED FRAME. Sandbags, ammunition boxes, a stretcher. September 1943.  
 Hour: 10:12. Lens: 27 mm.
   
-Caption, 4:06 to 4:13: *September 1943. British troops land, and for two months they and the Italians hold the town together.*  
+Caption, 4:06 to 4:13: *September 1943. British troops land, and for two months they and the Italians hold the island together.*  
 Facts: F31 F82
 
 ### 29 · 4:14 · 9 s
@@ -245,7 +246,7 @@ Facts: F31 F82
 A sprig of basil tied with thread, on the sea wall. A destroyer's morning.  
 Hour: 8:24. Lens: 50 mm.
   
-Caption, 4:15 to 4:22: *26 September. A mother sent her nine-year-old out to a Greek destroyer in the bay, with a sprig of basil for its flag.*  
+Caption, 4:15 to 4:22: *A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.*  
 Facts: F83
 
 ### 30 · 4:21 · 10 s
@@ -253,15 +254,15 @@ Facts: F83
 The bay of the first shot, at noon, with nothing on it.  
 Hour: 13:54. Lens: 35 mm. Dissolve, 1.2 s.
   
-Caption, 4:23 to 4:30: *The bombers came that morning. The boy swam ashore with a burnt hand; some seventy of the crew died. On a wall above the bay a sentry pencilled “memorable day, air raid”.*  
-Facts: F33 F83 F89
+Caption, 4:23 to 4:29: *26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.*  
+Facts: F33 F83
 
 ### 31 · 4:31 · 9 s
 
 A corridor in the naval hospital.  
 Hour: 16:18. Lens: 24 mm.
   
-Caption, 4:32 to 4:40: *The hospital was bombed as well. In the tunnel beside it, one surgeon’s staff treated Italians, British, Germans and islanders.*  
+Caption, 4:32 to 4:39: *When bombs hit the hospital, the wounded went into a tunnel 150 metres long.*  
 Facts: F84
 
 ### 32 · 4:39 · 9 s
@@ -269,31 +270,31 @@ Facts: F84
 From the tower: small pale specks coming down beyond the hill.  
 Hour: 6:54. Lens: 35 mm. Dissolve, 1.0 s.
   
-Caption, 4:40 to 4:48: *At dawn on 12 November the Germans came by sea, and then from the sky. The battle for the island took five days.*  
-Facts: F35 F85
+Caption, 4:40 to 4:47: *12 November. German troops landed at dawn. The parachutists came later that day.*  
+Facts: F85
 
-### 33 · 4:47 · 9 s
-
-The barracks roof at first light. A flag comes down.  
-Hour: 6:12. Lens: 42 mm. Dissolve, 1.0 s.
-  
-Caption, 4:48 to 4:56: *On the last morning the Italian flag was still up over the barracks. Sailors climbed to bring it down before the Germans could.*  
-Facts: F86
-
-### 34 · 4:56 · 8 s
+### 34 · 4:48 · 8 s
 
 THE FIXED FRAME. Wire across the gate, a broken crate, dead leaves. November 1943.  
 Hour: 7:36. Lens: 27 mm.
   
-Caption, 4:57 to 5:04: *16 November 1943. The Germans take Leros, and keep it until the war in Europe is over.*  
-Facts: F35 F87
+Caption, 4:49 to 4:54: *16 November 1943. The garrison surrendered.*  
+Facts: F85
+
+### 33 · 4:55 · 9 s
+
+The barracks roof at first light. A flag comes down.  
+Hour: 6:12. Lens: 42 mm. Dissolve, 1.0 s.
+  
+Caption, 4:56 to 5:03: *At dawn next day, sailors climbed onto a barracks roof to take down the Italian flag.*  
+Facts: F86
 
 ### 35 · 5:03 · 9 s
 
 A loaf in a cloth on a wall.  
 Hour: 16:48. Lens: 50 mm. Dissolve, 1.0 s.
   
-Caption, 5:04 to 5:12: *For five days they gave their Italian prisoners nothing to eat. The islanders, who had almost nothing, fed them.*  
+Caption, 5:04 to 5:11: *Italian prisoners remembered five days without rations. Islanders brought them food.*  
 Facts: F88
 
 ### 36 · 5:11 · 9 s
@@ -301,7 +302,7 @@ Facts: F88
 The town hall with its seaward wing, and then without it.  
 Hour: 15:36. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:12 to 5:20: *The town hall lost its seaward wing. Nobody has ever put it back.*  
+Caption, 5:12 to 5:18: *The seaward wing of the town hall was never rebuilt.*  
 Facts: F36
 
 ### 37 · 5:20 · 8 s
@@ -309,7 +310,7 @@ Facts: F36
 THE FIXED FRAME. Oranges, a lady's bicycle, a red ball. 1948.  
 Hour: 11:54. Lens: 27 mm. Comes up from black.
   
-Caption, 5:21 to 5:28: *On 7 March 1948 Leros became Greek, and Portolago became Lakki.*  
+Caption, 5:21 to 5:28: *7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.*  
 Facts: F41 F42
 
 ### 38 · 5:27 · 11 s
@@ -317,15 +318,15 @@ Facts: F41 F42
 The long corridor of the barracks.  
 Hour: 16:54. Lens: 24 mm. Dissolve, 1.0 s.
   
-Caption, 5:28 to 5:37: *The barracks held a school for boys the state wanted to correct, then an asylum, then political prisoners. In 1989 a newspaper called Leros “Europe’s guilty secret”.*  
-Facts: F45 F48 F50 F54
+Caption, 5:28 to 5:35: *In 1949 these barracks became a technical school. Among the boys were captured partisans.*  
+Facts: F45
 
 ### 39 · 5:37 · 9 s
 
-An empty plot. The school that was never built stands up on it.  
+An empty plot, then the school that was never built, standing on it.  
 Hour: 17:12. Lens: 26 mm. Dissolve, 1.2 s.
   
-Caption, 5:38 to 5:45: *Some of it stayed on paper. This secondary school was drawn in 1938 and never built. Here it is.*  
+Caption, 5:38 to 5:45: *The secondary school stayed on paper. Its classes met above the market.*  
 Facts: F58
 
 ### 40 · 5:45 · 9 s
@@ -333,7 +334,7 @@ Facts: F58
 The hotel and the cinema at dusk, lit.  
 Hour: 18:27. Lens: 28 mm. Dissolve, 1.0 s.
   
-Caption, 5:46 to 5:53: *The cinema shows films again. The hotel has been restored and given to the town.*  
+Caption, 5:46 to 5:53: *In 2026 the local press reported the hotel’s handover to the municipality. The cinema was showing films again.*  
 Facts: F63 F67
 
 ### 41 · 5:54 · 17 s
@@ -341,22 +342,16 @@ Facts: F63 F67
 The round court of the school from above, empty. The camera climbs until the town and the bay are in the picture.  
 Hour: 13:18. Lens: 20 mm. Comes up from black.
   
-Caption, 5:56 to 6:02: *Children still go to Petracco’s school. In the round court they learn Greek dances.*  
+Caption, 5:56 to 6:02: *In the school court, children learn Greek dances.*  
 Facts: F62
-  
-Caption, 6:04 to 6:10: *Ten years after its first buildings opened, Italy lost the town. It is still there.*  
-Facts: F14 F35
 
 ### 42 · 6:10 · 11 s
 
 The bay of the first shot at night.  
 Hour: 19:06. Lens: 35 mm. Dissolve, 1.5 s.
-  
-Caption, 6:11 to 6:19: *About two thousand people live in Lakki now. The light has not changed.*  
-Facts: F71
 
 ### End · 6:21 · 10 s
 
 Black.  
-*The buildings are shown as their architects designed them. What stands in the streets is imagined.*  
-*Architects: Rodolfo Petracco and Armando Bernabiti, 1933–1943.*
+*A reconstruction from plans and photographs. What stands in the streets is imagined.*  
+*Most of the town was designed by Rodolfo Petracco and Armando Bernabiti.*

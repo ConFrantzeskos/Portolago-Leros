@@ -260,13 +260,20 @@ def table(sites):
 
 
 def eyes(sites):
-    """Every move written in this file, in map coordinates, with its lens. town.py keeps trees and scrub out of them."""
-    for s in map(surveyed, FILM + EXTRA):
+    """Every move written here and in the film, in map coordinates, with its lens. town.py keeps trees and scrub out of them.
+
+    The marsh and the first leaves are meant to have plants before the lens. A long view across the bay clears its first 35 m only."""
+    film = [s for s in lago.shots(shot) if s["shot"] not in ("lago-02", "lago-03") and not s.get("scene") and not s["shot"].startswith("map-")]
+    for s in map(surveyed, FILM + EXTRA + film):
         m = PLACES.get(s["site"]) or (sites.get(s["site"]) or {}).get("matrix")
         if m and s["shot"] != "film-02":
             put = lambda p: tuple(sum(m[i][j] * p[j] for j in range(3)) + m[i][3] for i in range(3))
             for k in s["keys"]:
-                yield put(k[1]), put(k[2]), k[3]
+                a, b = put(k[1]), put(k[2])
+                far = hypot(b[0] - a[0], b[1] - a[1])
+                if s["shot"].startswith("lago") and far > 35:
+                    b = tuple(p + (q - p) * 35 / far for p, q in zip(a, b))
+                yield a, b, k[3]
 
 
 def walks(sites):

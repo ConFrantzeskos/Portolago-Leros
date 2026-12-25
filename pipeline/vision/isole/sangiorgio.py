@@ -313,9 +313,11 @@ def quay(s):
     joints = [LineString([line.map(q, 0, -0.5)[:2], line.map(q, 0, -6)[:2]]).buffer(0.006) for q in np.arange(1.5, line.length, 3.0)]
     b.slab(strip(0.63, 5.0).difference(unary_union(joints)), LIFT - 0.34, LIFT - 0.105, "cement")
     # The parade ground behind it, cast in bays of four metres.
-    yard = Polygon(EDGE[1:9] + [(122, -7), (100, -4.5), (47, -4.5), (45, -2.0), (HALF + 3, -2.0), (-HALF - 3, -2.0), (-56, -14), (-74, -34)]).difference(strip(0, 5.03).buffer(0.012))
+    yard = Polygon(EDGE[1:9] + [(122, -7), (100, -4.5), (47, -4.5), (45, -2.0), (HALF + 3, -2.0), (-HALF - 3, -2.0), (-56, -14), (-74, -34)]).difference(strip(0, 5.0).buffer(0.007))
     lines = [LineString([(x, -110), (x, 10)]).buffer(0.007) for x in np.arange(-80, 124, 4.0)] + [LineString([(-90, y), (130, y)]).buffer(0.007) for y in np.arange(-70, 0, 4.0)]
     b.slab(yard.difference(unary_union(lines)), LIFT - 0.34, LIFT - 0.112, "yard")
+    # The joints are filled with mortar to just below the surface.
+    b.slab(unary_union([yard.buffer(0.02), strip(0.60, 5.02)]).buffer(-0.03), LIFT - 0.36, LIFT - 0.120, "mortar")
     b.make(mats)
     return mats
 
