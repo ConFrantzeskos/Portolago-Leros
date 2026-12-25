@@ -11,6 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -19,7 +20,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
 import moves
 import reel
 from develop import develop, meter
-from pictures import FILM, WALKS, called
+from pictures import ALIVE, FILM, STORY, WALKS, called
 
 # Parts of a picture to keep, as shares of its width and height: left, top, right, bottom.
 CROP = {}
@@ -30,8 +31,10 @@ def save(im, folder, name):
         w, h = im.size
         a, b, c, d = CROP[name]
         im = im.crop((round(a * w), round(b * h), round(c * w), round(d * h)))
-    im.save(folder / f"{name}.jpg", quality=92, subsampling=0, optimize=True, progressive=True)
-    im.resize((800, 450), Image.LANCZOS).save(folder / f"{name}-800.jpg", quality=86, optimize=True, progressive=True)
+    for width, end, quality in ((2880, "", 90), (1600, "-1600", 88), (800, "-800", 86)):
+        size = (width, round(width * im.height / im.width))
+        small = im if width >= im.width else im.resize(size, Image.LANCZOS)
+        small.save(folder / f"{name}{end}.jpg", quality=quality, subsampling=0 if width > 800 else 2, optimize=True, progressive=True)
     print("PICTURE", name, flush=True)
 
 
@@ -46,6 +49,14 @@ def picture(path, note):
     return Image.fromarray(develop(a, stops, note.get("warmth", 0.0), colour=note.get("colour", 0.95)))
 
 
+def moment(clip, t):
+    """One frame of a finished clip."""
+    film = cv2.VideoCapture(str(clip))
+    film.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+    ok, a = film.read()
+    return Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)) if ok else None
+
+
 def main():
     renders, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     for p in HERE.rglob("*"):
@@ -56,7 +67,16 @@ def main():
     stills = out / "media" / "stills"
     stills.mkdir(parents=True, exist_ok=True)
     shots = renders / "shots.json"
-    for name, (shot, t) in (FILM | WALKS).items():
+    views = [(called(p.stem), p) for p in sorted((renders / "views").glob("*.npz"))]
+    for name, (shot, t) in (STORY | FILM | WALKS).items():
+        if isinstance(t, str):
+            views.append((name, renders / "views" / f"{shot}-{t}.npz"))
+            continue
+        clip = renders / "keys/clips" / f"{shot}.mp4"
+        if shot in ALIVE:
+            if fresh(clip, stills / f"{name}.jpg"):
+                save(moment(clip, t), stills, name)
+            continue
         p = renders / "stills" / f"{shot}@{t}.npz"
         if p.exists():
             if fresh(p, stills / f"{name}.jpg"):
@@ -66,8 +86,8 @@ def main():
             s = reel.load(shots, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
             save(Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0), colour=s.get("colour", 0.95))), stills, name)
-    for p in sorted((renders / "views").glob("*.npz")):
-        note, name = p.with_suffix(".json"), called(p.stem)
+    for name, p in views:
+        note = p.with_suffix(".json")
         if note.exists() and fresh(p, stills / f"{name}.jpg"):
             save(picture(p, json.loads(note.read_text())), stills, name)
     page = json.loads((HERE / "places.json").read_text())
@@ -75,8 +95,9 @@ def main():
     for x in page["places"]:
         found = [s["view"] for s in x["stills"] if f"{x['key']}-{s['view']}" in have]
         print(f"{x['key']:10s} {len(found)} pictures", " ".join(found))
-    listed = {f"{x['key']}-{s['view']}" for x in page["places"] for s in x["stills"]}
-    print("NOT ON THE PAGE", sorted(n for n in have if not n.endswith("-800") and n not in listed))
+    listed = {f"{x['key']}-{s['view']}" for x in page["places"] for s in x["stills"]} | set(STORY)
+    print("STORY WITHOUT", " ".join(n for n in STORY if n not in have))
+    print("NOT ON THE PAGE", sorted(n for n in have if not n.endswith(("-800", "-1600")) and n not in listed))
 
 
 if __name__ == "__main__":

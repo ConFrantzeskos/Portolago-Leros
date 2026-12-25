@@ -8,6 +8,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.
+STORY = {
+    "cover": ("lago-06", 8.0), "story-bay": ("lago-42", 2.0), "story-reeds": ("lago-02", 7.0), "story-gum": ("lago-03", 6.0),
+    "story-lepida": ("lago-05", 5.0), "story-front": ("lago-04", 6.0),
+    "story-above": ("lago-07", 0.0), "story-school": ("school", "sea"), "story-arcade": ("lago-08", 5.0), "story-window": ("querini-4-round-corner", 1.0), "story-ring": ("lago-13", 6.0), "story-townhall": ("lago-16", 8.0),
+    "story-villa": ("lago-17", 6.0), "story-flats": ("palazzina-06", "3-stair"), "story-kitchen": ("lago-19", 3.0), "story-regina": ("regina", "frontal"),
+    "story-shops": ("lago-10", 6.0), "story-court": ("lago-15", 4.0), "story-dormitory": ("lago-21", 1.0), "story-promenade": ("lago-23", 4.0), "story-dusk": ("lago-24", 0.0),
+    "story-wireless": ("lago-27", 4.0), "ring-1938": ("lago-14", 0.0), "ring-1943-september": ("lago-28", 0.0), "ring-1943-november": ("lago-34", 0.0), "ring-1948": ("lago-37", 0.0), "story-flag": ("lago-33", 2.0), "story-loaf": ("lago-35", 4.0),
+    "story-corridor": ("lago-38", 0.0), "wing-without": ("lago-36b", 0.0), "wing-with": ("lago-36", 0.0), "story-climb": ("lago-41", 16.0), "film": ("lago-40", 4.0),
+}
+# Something in these moves by itself and is laid in afterwards, so the picture is taken from the finished clip.
+ALIVE = ("lago-02", "lago-05", "lago-33", "lago-35")
 # Shot, time in seconds, and the picture on the page that it becomes: views no building's own camera list has.
 FILM = {
     "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0), "market-arches": ("film-35", 4.0), "market-clock": ("film-21", 4.0),
@@ -45,7 +57,10 @@ def called(stem):
 
 
 def wanted(sites):
-    """(picture, shot, seconds) or (picture, site, view) for all that the page lists: the best of each building, then the second of each, and so on."""
+    """(picture, shot, seconds) or (picture, site, view) for all that the page lists: the story, then the best of each building, the second of each, and so on."""
+    for name, (source, which) in STORY.items():
+        if source not in ALIVE:
+            yield (name, source, which)
     views = {}
     for key, site in sites.items():
         for v in site["views"]:

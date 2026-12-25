@@ -668,7 +668,7 @@ def quay(mats, group):
     b.make(mats)
     heap = ROOT / "work" / "vision" / "stones.npz"
     if not heap.exists():
-        subprocess.run([sys.executable, str(Path(stones.__file__)), str(heap)], check=True)
+        subprocess.run([sys.executable, str(File(stones.__file__)), str(heap)], check=True)
     stones.bank(line, side, group, heap)
 
 
