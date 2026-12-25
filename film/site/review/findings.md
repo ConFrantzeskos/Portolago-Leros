@@ -130,6 +130,12 @@ The map’s distances are defensible as straight lines. Its own metre coordinate
 |Ginnasio|F58 and Martinoli and Perotti pp. 256–57. “The 1938 design put three classrooms in a row. The pupils had their lessons above the market.” Keep “Site unknown” beside the wide view. A convincing horizon can turn an invented plot into apparent evidence.|
 |Airmen|F06, F14, F59. “In 1923, a decade before Portolago’s first buildings opened, two schemes were drawn for the airmen at Lepida. Both are attributed to Florestano Di Fausto.” Avoid turning attribution into certainty in the next sentence.|
 
+### 20 · Try the same opening twice, first from above and then from below — editorial proposal
+
+Open [the opening study](ideas/opening.html), then follow “Step inside the market” to [the entry study](ideas/market.html). Both use earlier public reconstructions already in the repository as stand-ins, without copying media. Serve from the repository root so the relative paths work. Both passed the same five Chromium widths with the whole picture visible and no horizontal overflow.
+
+Move from the roof to the court on the reader’s first click. The palms and the clock orient the eye as the point of view reverses. The roof’s three-metre projection is the difference between the two radii in F25. The next spread uses the two households and four households of F16 to explain the street plan. This is the rhythm to aim for across the collection. Give each pair of plates a question that the second can answer. When the film is ready, offer Play beside the first plate and reserve the screen for the film once it starts.
+
 ## Test record
 
 Chromium 156, local HTTP, with and without a simulated WordPress parent. The title and map fit at all five sizes. No pin circles overlapped. The missing-media view was tested separately from the stand-ins.
