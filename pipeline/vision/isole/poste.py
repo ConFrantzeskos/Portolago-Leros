@@ -33,7 +33,7 @@ def house():
     o = begin("Regie Poste")
     o.mats.update(wall=M.plaster("Post office limewash", "efeadd", rough=0.93, grain=1.1, dust=0.30), band=M.plaster("Edge limewash", "e9e4d6", rough=0.9, grain=0.8, dust=0.35), dark=M.plaster("Dark base", "8b8271", rough=0.93, grain=1.0, dust=0.5),
                   blue=M.paint("Green joinery", "4c6656", 0.46), bead=M.paint("Pale bead", "7f9482", 0.5), letter=M.paint("Letter blue", "2d3d56", 0.5), red=M.paint("Letter box red", "8c2a22", 0.32, 0.2),
-                  roof=M.plaster("Limewashed roof", "e6e0d2", rough=0.95, grain=1.0, dust=0.5), counter=M.boards("Counter", "wood_table_001", "5f4128", 0.35), enamel=M.paint("Enamel white", "ece8dc", 0.2))
+                  roof=M.plaster("Limewashed roof", "e6e0d2", rough=0.95, grain=1.0, dust=0.5), milk=M.paint("Unlit globe", "e9e6dc", 0.12), counter=M.boards("Counter", "wood_table_001", "5f4128", 0.35), enamel=M.paint("Enamel white", "ece8dc", 0.2))
     pts = [(-HALF, 0), (HALF, 0), (HALF, STEP), (WIDE, STEP), (WIDE, DEEP), (-WIDE, DEEP), (-WIDE, STEP), (-HALF, STEP)]
     path = Path.poly(pts, closed=True)
     c, t = path.at, 0.45
@@ -116,6 +116,6 @@ def furnish(s, x0, y0, z, turn):
             if not o.users_collection:
                 s.group.objects.link(o)
         s.put(objects, *at(x, y), z + up, turn=turn + more)
-    put(life.flag("state", 1.50, 1.00, 0.30, 41, 2.3, 42), -1.62, -0.02, 3.35)
+    put(life.flag("state", 1.50, 1.00, 0.62, 41, 2.3, 40), 3.42, -0.02, 3.30)
     put(life.bicycle(False, "2f4a38", 30.0, 0.0, "rear"), 3.3, -0.85, 0.0, 78)
     put(life.bicycle(False, "1b1c1d", -28.0, 0.0, "rear"), 4.1, -0.80, 0.0, 83)

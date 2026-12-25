@@ -430,10 +430,11 @@ def young_leaf():
 
 
 def waterfront(o):
-    """The pier and quay of the sheet: dressed stone down to the bed, a coping, and paving of long slabs."""
+    """The pier and quay of the sheet: dressed stone down to the bed and a coping. The paving is pebbled cement cast in panels between
+    smooth bands, as the square has it today; the postcard of 1932 shows cobbles there, inside the same stone edge."""
     from unbuilt import blocks
     line = Path.poly([(-60, -56), (-34, -34), *PIER[::-1], (90, -8)])
-    o.mats.update(quay=M.stone("Quay stone", "b9ad96", "938770", rough=0.85), coping=M.stone("Coping", "cbc0aa", "a99c84", rough=0.8), slabs=M.surface("Quay paving", "precast_stone_paving", "b8ab93", 0.75, 0.9, 0.006),
+    o.mats.update(quay=M.stone("Quay stone", "b9ad96", "938770", rough=0.85), coping=M.stone("Coping", "cbc0aa", "a99c84", rough=0.8), slabs=M.surface("Pebbled cement", "gravel_concrete_02", "b6ab96", 0.85, 1.4, 0.006), bands=M.surface("Cement bands", "gravel_concrete", "b9ae9a", 0.6, 0.6, 0.003),
                   iron=M.paint("Mooring iron", "33302c", 0.6, 0.6))
     z = QUAY
     blocks(o.plinth, line, 0, line.length, -2.2 - LIFT, z - 0.24, 0.0, "quay", long=0.92, rows=6, seed=5, swell=0.022)
@@ -444,7 +445,12 @@ def waterfront(o):
         o.trims.block(line, s + 0.004, e - 0.004, z - 0.25, z + 0.03 + r.uniform(-0.006, 0.006), 0.05, -0.62, "coping")
         s = e
     shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (-60, 6)])
-    o.floors.slab(shape.buffer(-0.6), z - 0.4, z + 0.01, "slabs")
+    whole = shape.buffer(-0.6)
+    grid = unary_union([box(x - 0.055, -60, x + 0.055, 10) for x in np.arange(-59.2, 90, 1.95)] + [box(-70, y - 0.055, 95, y + 0.055) for y in np.arange(-57.6, 8, 1.95)] + [shape.difference(shape.buffer(-0.86))])
+    for part, up, look in ((whole.difference(grid.buffer(0.003)), 0.008, "slabs"), (whole.intersection(grid), 0.012, "bands")):
+        for g in getattr(part, "geoms", [part]):
+            if g.area > 0.001:
+                o.floors.slab(g, z - 0.4, z + up, look)
     # Iron posts to tie up to
     for x, y in ((4.9, -14.7), (-3.2, -14.7), (4.9, -8.0), (-3.2, -7.4), (13.0, -4.9), (22.0, -5.0)):
         o.iron.turned(x, y, [(0, z), (0.17, z), (0.16, z + 0.05), (0.115, z + 0.09), (0.105, z + 0.36), (0.18, z + 0.44), (0.17, z + 0.52), (0.09, z + 0.57), (0, z + 0.575)], "iron", 24)

@@ -503,8 +503,8 @@ class Stage:
         print("SUN", round(up, 1), "up, bearing", round(bearing, 1), flush=True)
 
 
-def ground():
-    """The hillside of the far shore, worn to bare earth where people walked."""
+def ground(earthy=("b7a583", "a8977a")):
+    """The hillside of the far shore, worn to bare earth where people walked. earthy: the two shades of that earth."""
     import hills
     from town import attribute, times
     mat = hills.surface()
@@ -519,7 +519,7 @@ def ground():
     one, _, h1 = t.scan("sandy_gravel", 2.3)
     two, _, h2 = t.scan("rocky_gravel", 3.1, 0.7)
     pick = t.ramp(mid.outputs[0], 0.42, 0.58)
-    earth = t.mix(t.tinted("sandy_gravel", M.srgb("b7a583"), 0.8, one), t.tinted("rocky_gravel", M.srgb("a8977a"), 1.2, two), pick)
+    earth = t.mix(t.tinted("sandy_gravel", M.srgb(earthy[0]), 0.8, one), t.tinted("rocky_gravel", M.srgb(earthy[1]), 1.2, two), pick)
     earth = t.mix(earth, t.mix((0.80, 0.79, 0.77, 1), (1.10, 1.09, 1.06, 1), t.ramp(mid.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
     k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
     k.inputs[1].default_value, k.inputs[2].default_value = 0.7, -0.35

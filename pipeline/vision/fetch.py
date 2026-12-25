@@ -16,7 +16,7 @@ SURFACES = {
     "terrazzo_tiles": "4k", "sandstone_blocks_08": "4k", "white_sandstone_blocks_02": "2k", "marble_01": "4k",
     "granite_tile": "2k", "wood_table_001": "2k", "plastered_wall_04": "4k", "clean_pebbles": "4k",
     "coast_sand_rocks_02": "4k", "aerial_grass_rock": "4k", "rocky_gravel": "2k", "precast_stone_paving": "4k",
-    "gravel_concrete": "2k", "gravel_concrete_04": "2k", "granular_concrete": "2k", "brushed_concrete_2": "2k",
+    "gravel_concrete": "2k", "gravel_concrete_02": "2k", "gravel_concrete_04": "2k", "granular_concrete": "2k", "brushed_concrete_2": "2k",
 }
 PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", "searsia_lucida": "1k", "searsia_burchellii": "1k", **dict.fromkeys((
     "grass_medium_01", "grass_medium_02", "grass_bermuda_01", "shrub_01", "shrub_02", "shrub_03", "shrub_04", "wild_rooibos_bush",

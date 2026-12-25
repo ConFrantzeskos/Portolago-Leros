@@ -11,7 +11,8 @@ of the court. The front looks north, to the water.
 * The plan is footprint 4700 of today, the only U in the quarter: 16.6 by 12.4 m, wings of 4.8 m, a court 6.9 m wide and 6.5 m deep.
 
 (inferred) That this footprint is the market. Heights, from a door leaf of 2.2 m. The section of the canopy, copied from the shops of
-Via Querini Stampalia at Portolago. The sign, the trades and the goods. The flags: it is shown on the day it opened, all new, washed white.
+Via Querini Stampalia at Portolago. The sign, the trades and the goods. It is shown new and washed white, early on
+Sunday 7 June 1936, the holiday of the Statute, with the flags of the commune on the wings.
 """
 
 import random
@@ -91,7 +92,7 @@ def house():
     o = begin("Mercato di Santa Marina")
     o.mats.update(wall=M.plaster("Market white", "f1ede2", rough=0.93, grain=1.0, dust=0.28), roll=M.plaster("Market rolls", "efeadd", rough=0.9, grain=0.7, dust=0.25), cap=M.plaster("Canopy edge", "ece6d8", rough=0.88, grain=0.6, dust=0.35),
                   screed=M.surface("Canopy screed", "sandy_gravel", "cfc6b3", 0.4, 0.4, 0.004), green=M.paint("Market green", "3f5f55", 0.42), court=M.tiles("Court tiles", "b9ae98", "a39782", 0.20, 0.55, "8d8472"),
-                  stone=M.stone("Step stone", "b8ab94", "9b8e78"), letter=M.paint("Letter green", "3f5f55", 0.45), deal=M.boards("Deal", "wood_table_001", "a9845a", 0.6))
+                  stone=M.stone("Step stone", "b8ab94", "9b8e78"), letter=M.paint("Letter green", "3f5f55", 0.45), milk=M.paint("Unlit globe", "e9e6dc", 0.12), deal=M.boards("Deal", "wood_table_001", "a9845a", 0.6))
     pts = outline()
     path = Path.poly(pts, closed=True)
     find = lambda x, y: along(path, x, y)
@@ -133,6 +134,8 @@ def house():
         o.globe(x, y, 3.25, 0.16, 0.12)
     from customs import lettering
     lettering(o.trims, path, "MERCATO", find(-0.05, BACK), 3.70 + 900, 900, 0.035, 0.44, "letter", step=2.6)
+    for x, words in ((-5.95, "FRUTTA E VERDURA"), (5.90, "SALI E TABACCHI")):
+        lettering(o.trims, path, words, find(x, 0), 3.76 + 900, 900, 0.02, 0.235, "letter", step=1.35)
     # Roofs and rooms
     plan = Polygon(pts)
     o.floors.slab(plan.buffer(-0.40, join_style=2), 3.62, 3.80, "screed", under="inside")
@@ -145,7 +148,7 @@ def house():
         ring = front.buffer(0.90 + 0.33 * k, join_style=1, quad_segs=8).intersection(box(-20, -9, 20, 1.6))
         z = -0.15 * k
         o.plinth.slab(ring.difference(plan.buffer(-0.02)).difference(floor), ROAD - 0.6, z - 0.045, "stone")
-        o.plinth.slab(ring.buffer(0.02, join_style=1).difference(plan.buffer(-0.02)).difference(floor) if k else ring.buffer(0.02).difference(plan.buffer(-0.02)).difference(box(A - 0.6, -0.88, B + 0.6, 0.7)), z - 0.0449, z, "stone")
+        o.plinth.slab(ring.buffer(0.02, join_style=1).difference(plan.buffer(-0.02)).difference(floor) if k else ring.buffer(0.02).difference(plan.buffer(-0.02)).difference(box(A - 0.6, -0.88, B + 0.6, 0.7)).difference(floor.buffer(-0.01)), z - 0.0449, z, "stone")
     return end(o)
 
 
@@ -188,9 +191,9 @@ def goods(s):
 def scene(view=None):
     from village import castle, green, settle_in, village
     s = stage.Stage(AT, TURN, title="Mercato")
-    eye = (1.55, -11.4)
-    s.face(eye, (-0.6, 4.0), 40)
-    s.level(box(-70, -9.5, 40, -1.0), LIFT + ROAD, 2.0, "trod", rough=0.01)
+    eye = (3.6, -14.6)
+    s.face(eye, (-0.9, 4.0), 40)
+    s.level(box(-70, -17.5, 40, -1.0), LIFT + ROAD, 2.0, "trod", rough=0.01)
     s.level(box(L - 1.0, -1.6, R + 1.0, DEEP + 0.8), LIFT + ROAD - 0.02, 1.2, "built")
     s.level(box(-24, -1.0, L - 0.6, 3.0), LIFT + ROAD + 0.1, 2.0, "trod")
     homes = village(s, eye, 700, 1.0, avoid=box(L - 0.8, -40, R + 0.8, DEEP + 0.6).union(box(-60, -30, 60, -0.8)), dry=LIFT + ROAD + 0.1, town=0.9, close=120)
@@ -209,9 +212,9 @@ def scene(view=None):
                 s.group.objects.link(o)
         return objects
     # Flags for the opening, on short staffs at the ends of the wings, and a barrow in the road
-    for x, seed in ((-7.35, 51), (7.35, 52), (-4.2, 53), (4.1, 54)):
-        s.put(link(life.flag("kingdom", 1.35, 0.90, 0.35, seed, 2.6, 12)), x, 0.30, LIFT + TOP - 0.2)
-    s.put(link(life.handcart()), -5.6, -4.1, LIFT + ROAD, turn=14)
-    s.put(link(life.bicycle(False, "1b1c1d", 31.0, 0.0, "rear")), 6.6, -2.35, LIFT + ROAD, turn=170)
-    return s, dict(main=dict(at=(*eye, LIFT + ROAD + 1.62), to=(eye[0] - 2.35, eye[1] + 15.0, LIFT + 1.95), lens=30, day="1938-04-21", hour=15.9, fstop=9))
+    for x, seed in ((-7.35, 51), (5.9, 52)):
+        s.put(link(life.flag("kingdom", 1.50, 1.00, 0.55, seed, 2.7, 0)), x, 0.62, LIFT + TOP - 0.2)
+    s.put(link(life.handcart()), -5.0, -3.9, LIFT + ROAD, turn=14)
+    s.put(link(life.bicycle(False, "1b1c1d", 31.0, 0.0, "rear")), 5.2, -2.45, LIFT + ROAD, turn=172)
+    return s, dict(main=dict(at=(*eye, LIFT + ROAD + 1.62), to=(eye[0] - 4.1, eye[1] + 16.0, LIFT + 2.55), lens=30, day="1936-06-07", hour=6.75, fstop=9))
 
