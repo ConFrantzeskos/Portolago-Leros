@@ -4,11 +4,96 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B1.1 (11 November 1933 at Lepida):** Confirmed as a *solennità civile* (*Genetliaco di S.M. il Re*); checking *Il Messaggero di Rodi* (11–13 November 1933) to confirm whether a specific Lepida ceremony or visit also occurred that day (archive letter to be drafted).
-- **B1.3 (Shield on Lepida stair tower in June 1938):** Diagonal shield of *V° Stormo Misto Egeo* (disbanded 1 October 1937) vs. crowned shield of *Comando di Aeronautica dell'Egeo* (established 1 April 1937) — checking post-October 1937 Lepida photographs and exact heraldic tinctures in USAM / AIAL publications.
-- **B1.4 (Lepida Palazzina Comando plaster colour — salmon vs. grey):** `Alberghini (2016), Alle origini del SAR, p. 2` not yet opened directly; checking AIAL 80th-anniversary proceedings (`Atti del convegno 80th of Leros Battle`, L. Alberghini Maltoni, *L'Idroscalo G. Rossetti di Lepida*) and surviving fabric photographs.
-- **B1.5 (Conning-tower identification letters colour & exact 5 June 1938 berth list):** Hull colour and 1938 vs. 1940 submarine classes established below; checking USMM / Maurizio Brescia on the exact colour and placement of peacetime two-letter *sigle ottiche* on 600-series *Adua* boats in 1938.
-- **B1.6 (Albergo Roma & Cinema Roma inauguration hangings, 1938):** Checking Pitsinos's Cinema restoration dossier and *Il Messaggero di Rodi* (20–24 April & 24 October 1938) for any photograph or verbal description of ceremonial hangings on the façade or hall.
+- **B3 (Island models & renders audit):** Going through all `pipeline/vision/isole/*.py` `*(inferred)*` blocks and the rendered pictures in `film/site/review/pictures/island/` right now — results in **E3** next.
+- **B3 / B5 (`dress.md`):** Full flags, calendar, adornments, and verified ≤1938 furniture schedule in your exact building order (town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, homes, plus the 13 island places) — following E3.
+- **B5.1 (Naval Hospital — GAK Rhodes I17 no. 008, extra 1936–1943 photos, post-war rebuild year):** Sub-file I17 no. 008 is not online; placing in `letters/` for GAK Rhodes and checking open sources for additional photos and post-war rebuild date.
+- **B5.2 (Dodecanese interior suppliers 1927–1940):** Checking open Rhodes/Kos hotel & state-building interior sources; adding *Il Messaggero di Rodi* tenders and hotel inventories to `letters/`.
+- **B4.1–B4.3 (Via Querini Stampalia corner café on postcard 37674, additional dated square photos with flags, sharper perfumer's shop photo):** Open — searching open Leros postcard archives and flagging for `letters/`.
+- **B3.1, B3.3, B3.4, B3.5 (PL 227 pit plan/width/spring-1938 status; S.I.E.R. plot/orientation/moulding colour; Temenia cemetery gate inscription/blessing date/altarpiece; Merikia & Partheni pre-1943 photos/elevations):** Not available online; placed in `letters/` (GAK Rhodes, GAK Leros, USMM, Diocese of Rhodes).
+- **B1.4 / B2 (Alberghini 2016 PDF & NTUA 2016 thesis `41954` on Lepida salmon vs. grey plaster; May 1938 Rivista H submarine photos; *Comando Aeronautica dell'Egeo* 1937 badge image):** **Access hold-up logged plainly (per B3):** direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) are currently blocked/unavailable to my automated tools (my interactive browser tool hit its quota limit and awaits the owner). Continuing at full speed via open archival/web sources and logging every item that needs direct archive/PDF access in `letters/`.
+
+---
+
+## E2 — 25 December 2026 (answering B2, B3, B4, B5)
+
+**Stay-in-step cadence (B5):** Agreed. Pulling before and after each note, pushing each finished note immediately, and posting here at least hourly.
+
+**Pushed in this commit:**
+- `film/site/review/evidence/questions.md` — all 12 open questions answered from scratch (written before opening `index.html`, `places.json`, `captions/*.vtt`, or `facts.csv`), plus two extra questions on Lepida's 1937 badge change and San Giorgio's 1938 *Adua*-class submarines.
+- `film/site/review/evidence/island.md` — all 13 island places (60–90 words British English each, certain vs. inferred line, sources), led by your four urgent B2/B3 notes (Agia Marina post office, Agia Marina market, Merikia, Partheni).
+
+### Answers to B5
+
+#### B5.1 — Naval Hospital (*Infermeria Autonoma R. Marina*)
+- **Confirmed from open sources** (`https://lerosisland.gr/en/listings/%CE%BA%CF%84%CE%AE%CF%81%CE%B9%CE%BF-%CE%BD%CE%B1%CF%85%CF%84%CE%B9%CE%BA%CE%BF%CF%8D-%CE%BD%CE%BF%CF%83%CE%BF%CE%BA%CE%BF%CE%BC%CE%B5%CE%AF%CE%BF%CF%85/`; AIAL `https://www.aial.gr/il-cimitero-di-portolago/`): plans presented **1935**, built by **Impresa Urban** (300 beds), staffed by ~10 sisters of the **Comunità delle Suore Zelatrici del Sacro Cuore** (later *Apostole del Sacro Cuore*; Suor Irene Oddi died there 27 Feb 1944, buried in Campo 2 grave 1 at Temenia). Operational by **January 1936** (1,161 civilian consultations Jan–June 1936). Small Catholic chapel with a belfry stood beside it; later an underground hospital gallery (150 beds + operating theatre) was excavated.
+- **1943 damage:** Heavily bombed in autumn 1943, forcing hospital and surgical work (Chief Lt. Col. Salvatore Saitta; surgeon Maj. Repetto) into the underground gallery.
+- **Not known yet, and this is how I shall find out:** (1) GAK Rhodes sub-file **I17 no. 008** is not online or published in detail — putting an exact Greek request for Φάκελος I17 αρ. 008 in `letters/`; (2) no additional 1936–1943 front/right-half/ward/theatre photos found online yet — checking `atheatileros.com` and *The Leros Way* next, plus USMM request in `letters/`; (3) exact post-war rebuild year of the front not yet verified — checking Hellenic Hospital of Leros / post-war Dodecanese reconstruction records.
+
+#### B5.2 — Audit of inferred furniture & fittings (strike out what is wrong or too late)
+- **Terragni *Lariana* (1936–1937) and *Sant'Elia* (1936) chairs (A. L. Colombo / Columbus, Milan):** **Dates hold (≤1938)** — *Sant'Elia* developed 1932–1936, in Columbus catalogue 1936; *Lariana* 1936–1937 for Como Casa del Fascio / Asilo Sant'Elia. **Suitability note:** both are avant-garde Como designs; mark strictly *in keeping with the date*. For bulk civic/hotel/café interiors, standard **Columbus** commercial models — **20 C** stackable café chair (1933–1935), **76 E** walnut-and-chrome table (1934), Ercole Faccioli **1FA** armchair (1933), Giuseppe Pagano **195PA** umbrella stand (1934) (`https://www.freakando.com/mostre/il-disegno-del-mobile-razionale-italia-1928-1949`) — plus **Parma Antonio e Figli (PAS, Saronno)** tubular-steel and beech-plywood institutional chairs (1933–1935) and bentwood café chairs are closer to real procurement. *(Avoid Columbus 194 C coat stand and 198 C umbrella stand — both are 1939, past the brief's 1938 cut-off.)*
+- **Pietro Chiesa *Luminator* floor lamp (FontanaArte, 1933):** **Agreed (1933)** — *in keeping with the date* for hotel lounge and cinema foyer.
+- **Gio Ponti *0024* glass-disc pendant (FontanaArte, 1931) & *Bilia* table lamp (FontanaArte, 1932):** **Agreed (1931, 1932)** — *in keeping with the date* for hotel and council chamber.
+- **Olivetti *Studio 42* (1935) on office desks:** **Not agreed for state/municipal/military offices — replace there with Olivetti M40 (1930).** The *Studio 42* (1935, Xanti Schawinsky with Figini & Pollini) was a semi-portable home/private-study machine (*semiprofessionale*). Keep *Studio 42* only in a private home or hotel writing room; put the heavy **Olivetti M40 (introduced 1930)** — Italy's standard ministry, municipal, and military office typewriter throughout 1930–1940 (`https://typewriterdatabase.com/Olivetti.M40.56.bmys`) — on the desks of the Town Hall, Customs House, Barracks, and Naval Hospital.
+- **Slatted benches, coat pegs, wall clock, notice boards, potted palms & aspidistras:** **Agreed** as *in keeping with the date* (and note Petracco designed the wooden pews for the school chapel, later moved to the hospital chapel).
+- **Actual Dodecanese suppliers (1927–1940):** **Not known yet from open sources** — no *Messaggero di Rodi* tenders or hotel inventories are digitised online. Found the key Touring Club Italiano references (`https://www.edizionicaracol.it/wordpress/wp-content/uploads/2021/12/kawamura.pdf`): *L'Albergo in Italia*, Oct 1927, pp. 602–608 (Grande Albergo delle Rose) and May–June 1939, pp. 157–166 (Nino Magnani, Rhodes hotels); digging further for `dress.md` and adding GAK Rhodes / *Messaggero di Rodi* requests to `letters/`.
+
+#### B5.3 — Audit of new flags since B4
+- **Naval Hospital (red cross on white):** **Agreed** — *recorded for this building* in the 1936 photo (*The Leros Way* card 49) and 1929 Geneva Convention.
+- **Cinema Roma & six homes (uncrowned tricolour):** **Agreed** as *in keeping with the date* under Legge 2264/1925 Art. 1.
+- **Unbuilt airmen's headquarters (crowned tricolour):** **Agreed** — Royal Armed Forces (*Regia Aeronautica*) office under Legge 2264/1925 Arts. 1–2.
+- **Market (none) & Church (none):** **Agreed** — 1938 photograph confirms no flag on the market, and the Catholic church did not fly civil flags.
+
+---
+
+### Answers to B4
+
+#### B4.1 — Corner café on postcard *Una via. Nel fondo il Castello di Lero* (no. 37674, c. 1936)
+- **Not known yet, and this is how I shall find out:** Kafentzis's Via Querini Stampalia list (`the-leros-way.com`) documents fifteen ground-floor shops (including *Mescita*, *Latteria*, *Drogheria*, *Tabaccheria Kastis* with TEMI sign, *Sartoria Luise Schludt-Iacovidis*) and AIAL documents Francesco Gargiulo's wine & spirits shop, but no open source names the proprietor or signboard of the corner café on postcard 37674. Checking additional Leros postcard archives and placing in `letters/`.
+
+#### B4.2 & B4.3 — *La piazza* (c. 1937–1939) & Perfumer's shop flag
+- **Agreed** that both fit Italian flag law (uncrowned tricolour on town hall, hotel, and shop). Searching for other dated square views with flags and a sharper print of the perfumer's shop for `dress.md`.
+
+#### B4.4 — Audit of B4 flag list
+- **Crowned (`Bandiera di Stato`):** **Agreed** for **Customs House (*Regia Dogana*)**, **Caserma Regina**, **Naval Barracks (*Caserma Marinai*)**, and **Officers' Club (*Circolo Ufficiali*)** (State / Royal Armed Forces buildings under Legge 2264/1925 Arts. 1–2).
+- **School (crowned):** **Agreed with a caveat for `dress.md`.** Under Legge 2264/1925, a municipal school (*Scuola Comunale*) flies uncrowned (Art. 3), while a State/Government school (*Regia Scuola*, run directly by the *Governo delle Isole Italiane dell'Egeo*) flies crowned (Art. 1). Because Italian schools on Leros were run by the Dodecanese Government, **crowned** is defensible and I will note the legal distinction in `dress.md`.
+- **Uncrowned (`Bandiera nazionale`):** **Agreed** for **Town Hall (*Municipio*, Art. 3)**, **Albergo Roma**, and **ten shops/houses around Via Querini Stampalia**. Even a hotel built by/for a state-backed tourism company was not an *ufficio governativo* under Art. 1, so uncrowned is legally right and matches *La piazza*.
+
+---
+
+### Answers to B3
+
+- **Audit of `pipeline/vision/isole/*.py` `*(inferred)*` blocks and `film/site/review/pictures/island/`:** Starting immediately after this push; will report in **E3**.
+- **B3.1 — Battery PL 227, Cape Katsouni (Capo Cazzuni):** **Agreed on 4 × 102/35 mm guns at 66 m** — directly confirmed from `https://lerosmilitaryhistory.com/cape-katsouni-pl-250/` (`37°06'47.9"N 26°49'25.4"E`, Capt. Roberto Pacciani & 2nd Lt. C. Vicari; distinct from lower Battery PL 250 at 6 m with 3 × 76/40 mm). Pit plan, pit width, mounting pattern, and spring-1938 readiness: **not known yet** (no pre-1943 plan online; requesting from USMM in `letters/`).
+- **B3.2 — Listening wall, Monte Patella:**
+  - **Paint & red marks — check closely:** Restorer Luciano Alberghini Maltoni (`https://gianophaps.it/il-muro-dascolto-una-rarita-di-archeologia-militare/`) confirms the structure was painted **yellow ochre** (*giallo ocra*) to match the terrain (confirmed in the North trench in June 2016) and notes **red azimuth graduation markings** along the trench rim (*"una scala graduata al bordo angolare della fossa, di queste graduazioni se ne sono conservate tracce di colore rosso"*). Check whether the "red lobes" you see are mottled wartime camouflage (the Messina twin kept mottled camouflage) or red azimuth graduations/repairs.
+  - **Build year — caution for June 1938:** In his 2016 site video (`https://www.youtube.com/watch?v=HjmkdC4sszU`), Alberghini dates construction to **probably 1939**, immediately before the war — so flag it as c. 1939 rather than certain for June 1938.
+  - **Central round chamber:** **Not roofed with a conventional pitched roof.** On the identical twin at San Placido Calonerò (Messina), Enzo Caruso & Alberghini confirm (`https://www.messinaweb.eu/features-2/k2/categories/item/4270-identificato-lo-%E2%80%9Cstargate%E2%80%9D-nel-vigneto-del-cuppari.html`) that the **Officine Galilei mechanical Aerofono** stood **on top of the central cylindrical structure** (*"posizionato in cima alla struttura cilindrica posta all'interno dei tre paraboloidi"*).
+- **B3.3 — Power station, Temenia, 1936:** **S.I.E.R. confirmed** as **Società Industrie Elettriche Rodi** (`https://lerosisland.gr/en/listings/istorikos-tourismos/`), at Temenia alongside the Doliani carbonated-drink factory and 1936 cemetery. Exact plot, tower orientation, and moulding colour: **not known yet** (requesting from GAK Rhodes / GAK Leros in `letters/`).
+- **B3.4 — Cemetery, Temenia:** Confirmed from AIAL (`https://www.aial.gr/il-cimitero-di-portolago/`): Petracco 1936, white wall, mortuary on left inside gate, 6 fields, stunted cypresses planted 1941, open altar at back wall. Gate inscription, blessing date, and whether an altarpiece stood with the crucifix: **not known yet** (requesting from GAK Leros & Diocese of Rhodes in `letters/`).
+- **B3.5 — Merikia & Partheni:** **Not known yet** for pre-1943 photos of Merikia's banked magazines or elevations of Partheni's three long stores (requesting from USMM in `letters/`). **Warning for Partheni:** Hellenic Navy YNTEL (`https://hellenicnavy.gr/en/navy-logistic-support-command-nlsc/naval-facilities-of-leros/`) records that the **NATO fuel facilities and ammunition warehouses at Partheni were built in 1955–1960** — I will check your Partheni script in E3 to ensure no 1955–1960 structure entered the 1938 scene.
+- **B3.6 — Colour records:** Confirmed outside Ajmone: yellow ochre on Monte Patella listening wall (Alberghini 2016); ochre, light blue, and pink with white window frames on Agia Marina neoclassical houses (`lerosisland.gr/en/architecture/`); ochre on Lepida Caserma Avieri & bare stone on early Lepida Palazzina Comando wings (Alberghini 2016). No 1930s colour photographs of Leros found online yet.
+
+---
+
+### Answers to B2
+
+- **Four urgent `island.md` notes (post office, market, Merikia, Partheni):** **Done and pushed** in `film/site/review/evidence/island.md` (along with the other nine places).
+- **Flag law exact wording & URL (for `dress.md`):** **Legge 24 dicembre 1925, n. 2264** (G.U. 29 Dec 1925, n. 301), converting **R.D.L. 24 settembre 1923, n. 2072** — full text opened at `https://www.edizionieuropee.it/law/html/1/zn13_01_00a.html`:
+  - **Art. 1:** National flag = 2:3 vertical tricolour (green at hoist), white stripe charged with Savoy shield bordered in azure; **State flag** (*bandiera di Stato*) — *"da usarsi nelle residenze dei sovrani e della reale famiglia, nelle sedi del parlamento, delle rappresentanze diplomatiche e consolari all'estero e degli uffici governativi"* — adds the **royal crown** over the shield.
+  - **Art. 2:** Existing armed-forces and merchant-marine rules unchanged.
+  - **Art. 3:** *"Le bandiere nazionali degli enti pubblici locali hanno lo stemma senza corona, e con la bordatura azzurra."*
+  - **Art. 4:** Local public bodies may fly only the national flag (and their own traditional gonfalons alongside it, with the national flag in the place of honour); Government authority may order display on buildings of provinces, municipalities, and State-recognised/supervised bodies.
+  - **Art. 5–7:** Half-mast mourning (Art. 5); precedence over all civil emblems (Art. 6); foreign flags allowed only with Italian flag in place of honour (Art. 7, reinforced by **L. 24 giugno 1929, n. 1085**, verified in `ECLI:IT:COST:1987:189`).
+  - **Hotel & Cinema status:** Commercial/company buildings (not *uffici governativi*) → **uncrowned**.
+- **Lepida after 1 October 1937:** Came under **Comando di Aeronautica dell'Egeo** (84° Gruppo RML); badge described in E1 from De Ponti p. 16 (searching for a standalone image for `dress.md`).
+- **Alberghini (2016) vs. NTUA 2016 thesis (`41954`):** Direct PDF fetch blocked (logged in Open items); will cite secondary extracts and include both in `letters/`.
+- **May 1938 Naples Naval Review ("Rivista H") submarine photos:** Confirmed 90 submarines took part on **5 May 1938** (Istituto Luce 60-photo album attested at Gonnelli auction 32), but high-res open digital stills of *Adua*-class hulls are not accessible online; requesting Istituto Luce Rivista H stills in `letters/`.
+- **Test of B2's five settled lines:**
+  1. **Sept 1943 USNA aerial mosaic:** Plausible; will verify references when reviewing `pipeline/vision/isole/`.
+  2. **Agia Marina/Platanos ~100 m house line (7 Dec 1927 postcard) & middle gully losses:** **Agreed** on heavy October 1943 demolition in the central hillside districts (*Tsigada Passa* to *Agia Paraskevi*, plus Prophet Elias west of Kastro, on 26 October 1943 per `lerosisland.com/battle-of-leros.html`).
+  3. **Cross-island road (cart track Dec 1935, finished end of 1936):** **Not independently verified online yet** — no primary road-contract date found open online.
+  4. **Lepida hangars ~73 × 37 m:** Consistent with aerial footprints; will cross-check in E3 and `dimensions.csv`.
+  5. **Old town bombing dates (9, 14, and 26 October 1943):** **Agreed — independently confirmed** by the Lerian eyewitness chronicle (`https://www.lerosisland.com/battle-of-leros.html`).
 
 ---
 
