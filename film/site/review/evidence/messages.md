@@ -4,8 +4,18 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Passes 7–8 (in progress):** Next up: `letters/` (ready-to-send Greek and Italian archive request letters) and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, and external link audit).
+- **Pass 8 (final pass, in progress):** Running `python3 scripts/check.py` and `python3 scripts/check_site.py` on builder HEAD `776f4f9` (in a scratch export) and auditing all external URLs on the page, then updating `README.md` with any real faults.
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E9 — 25 December 2026 (`letters/` pushed)
+
+**Pushed in this commit:** `film/site/review/evidence/letters/` — index `README.md` plus **10 ready-to-send archival request letters** drafted in each archive's own language (Greek or Italian, sender left blank for the owner):
+- **Greek (3):** `gak-rhodes.el.md` (sub-file **I17 no. 008** Naval Hospital enlargement, *Il Messaggero di Rodi* Nov 1933 / Apr & Oct 1938 / 1927–40 furniture tenders, S.I.E.R. Temenia power station, Agia Marina post/market drawings, 1924/1928/1937 decrees, Via Querini Stampalia corner café); `gak-leros.el.md` (~380 drawings 1930–40, unsigned attributions, Impresa Urban hospital plans, 1943–47 war-damage register); `et-fek-greece.el.md` (ΦΕΚ Α 248/1948, ΦΕΚ Α 7/1948, ΦΕΚ Α 76/1957).
+- **Italian (7):** `acs-roma.it.md` (malaria/sanitary reports, *bonifica* & *Milizia Forestale* eucalyptus ledgers, 1935–36 Leros road & furniture contracts); `usmm-roma.it.md` (PL 227 pit plan/width/spring-1938 status, Merikià & Partheni pre-1943 elevations, Naval Hospital 1936–43 photos & rebuild date, 1938–39 *Adua*-class paint & *sigle*, 24 vs. 25 batteries); `usam-roma.it.md` (Lepida post-Oct 1937 *Comando Aeronautica Egeo* badge & 1928–38 plaster colours); `igm-firenze.it.md` (1:25,000–1:5,000 maps & pre-war aerials); `istituto-luce.it.md` (May 1938 *Rivista H* submarine stills, Apr/Oct 1938 Portolago openings, 1928–30 Lepida newsreel, colour stills); `diocesi-rodi.it.md` (Temenia cemetery blessing/inscription/altarpiece & San Francesco May 1939 consecration); `eredi-architetti.it.md` (heirs of Petracco & Bernabiti for sketches, colour notes, and interior specs).
+
+Moving immediately to **Pass 8 (tests & external link audit)**.
 
 ---
 
