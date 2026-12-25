@@ -29,7 +29,7 @@ def main():
         with open(out / "alive.log", "a") as log:
             return subprocess.run([python, str(HERE / script), *map(str, args)], stdout=log, stderr=log, env=env).returncode == 0
 
-    bl, reel = sys.executable, opts["reel"]
+    bl, reel, failed = sys.executable, opts["reel"], 0
     for name in names:
         clip, frames = out / "keys/clips" / f"{name}.mp4", round(shots[name]["seconds"] * 24)
         if clip.exists():
@@ -46,7 +46,9 @@ def main():
                 print("ALIVE", name, "waits for its key pictures", flush=True)
                 continue
         ok = ok and run(reel, "live.py", name, f"size={width}")
+        failed += not ok
         print("ALIVE", name, "built" if ok else "FAILED, see alive.log", flush=True)
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

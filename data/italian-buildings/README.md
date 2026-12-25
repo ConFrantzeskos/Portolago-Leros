@@ -437,8 +437,11 @@ The wall in front of the town had loose stone at its foot. Quays for boats lay o
 * Chart 372 gives between 0.1 and 0.8 m of water along the town front, over sand. Nothing larger than a rowing boat could have lain against
   this wall. That would explain the jetties.
 * The naval quay at Lepida, photographed in the Italian years, is a clean vertical wall. Deep water and a sheer face went together.
-* The author of this study, who knows the harbour, remembers sheer wall where the marina now is and grey rock in front of the town only.
-  The prints agree with that. The model has stone from opposite the town hall to the second jetty and sheer wall on either side.
+* The naval base has the same kind of wall. The navy's own perspective of before 1934 draws a clean quay in front of the sailors' barracks
+  with boats lying against it (Martinoli and Perotti 1999, pp. 230-231).
+* The author of this study, who knows the harbour, remembers no rock along the front of the sailors' barracks, round the head or for a
+  way east of it, and grey rock in front of the town only. The prints agree with that. The model has stone from opposite the town hall
+  to the second jetty and sheer wall everywhere else.
 
 No written source found so far mentions the stone or says when it was put there.
 ```

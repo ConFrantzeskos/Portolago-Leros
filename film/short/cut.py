@@ -172,6 +172,8 @@ def exactly(source, n, name):
             return
     if x is None:
         sys.exit(f"{name} gave no pictures")
+    if n - i > HOLD:
+        print(f"{name} is {n - i} frames short, and its last picture is held", flush=True)
     for _ in range(n - i):
         yield x
 
@@ -483,24 +485,27 @@ def encode(source, total, size, titles, up, out_at, outputs, wav, poster, args):
 
 
 def survey(clips):
-    """What is wrong with the film's clips: shot number, frames found and a few words."""
+    """What is wrong with the film's clips: shot number, whether it stops the film, and a few words."""
     found, wrong = [], []
     for i, c in enumerate(CUTS):
-        path = clips / f"{c.name}.mp4"
-        got = probe(path) if path.exists() else None
-        found.append(got)
-        if not got:
-            wrong.append((i, 0, "cannot be read" if path.exists() else "missing"))
-            continue
-        words = []
-        if got[0] != c.n:
-            words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
-        if got[1] < 1920 or got[1] * 9 != got[2] * 16:
-            words.append(f"{got[1]} x {got[2]}")
-        if abs(got[3] - FPS) > 0.01:
-            words.append(f"{got[3]:g} frames a second")
-        if words:
-            wrong.append((i, got[0], ", ".join(words)))
+        # A shot that turns into another needs both.
+        for name in [c.name] + ([c.spec["into"][0]] if c.spec.get("into") else []):
+            path = clips / f"{name}.mp4"
+            got = probe(path) if path.exists() else None
+            if name == c.name:
+                found.append(got)
+            if not got:
+                wrong.append((i, True, f"{name} {'cannot be read' if path.exists() else 'is missing'}"))
+                continue
+            words = []
+            if got[0] != c.n:
+                words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
+            if got[1] < 1920 or got[1] * 9 != got[2] * 16:
+                words.append(f"{got[1]} x {got[2]}")
+            if abs(got[3] - FPS) > 0.01:
+                words.append(f"{got[3]:g} frames a second")
+            if words:
+                wrong.append((i, got[0] < c.n - HOLD or abs(got[3] - FPS) > 0.01, f"{name}: {', '.join(words)}"))
     return found, wrong
 
 
@@ -539,7 +544,7 @@ def main():
     if args.job == "check":
         found, wrong = survey(args.clips)
         tell(wrong)
-        print(f"{len(CUTS) - len(wrong)} of {len(CUTS)} shots are ready, {TOTAL / FPS:.1f} s in all")
+        print(f"{len(CUTS) - len({i for i, *_ in wrong})} of {len(CUTS)} shots are ready, {TOTAL / FPS:.1f} s in all")
         sys.exit(1 if wrong else 0)
 
     size = Size(args.size)
@@ -548,15 +553,16 @@ def main():
     if args.job == "film":
         found, wrong = survey(args.clips)
         tell(wrong)
-        if not args.draft and any(n < CUTS[i].n - HOLD for i, n, _ in wrong):
-            sys.exit("Some shots are missing or too short. Render them, or use --draft to see the film with grey cards.")
+        if not args.draft and any(stop for _, stop, _ in wrong):
+            sys.exit("Some shots are missing, too short or at the wrong speed. Render them, or use --draft to see the film with grey cards.")
         folder, total = args.out / "film", TOTAL
         poster = round(next(c.start + c.n * 0.6 for c in CUTS if c.name == lago.POSTER) if args.poster is None else args.poster * FPS), folder / "portolago-film.jpg"
         titles = film_titles(size, args.tongue)
         up, out_at = FADE_UP, (BLACK - FADE_OUT, BLACK)
         outputs = sizes(folder / "portolago-film.mp4", size, args.crf)
         outputs.append((folder / "portolago-film-720.mp4", min(size.w, 1920) // 3 // 2 * 4, min(size.h, 1080) // 3 // 2 * 4, args.crf + 3))
-        start = max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) if args.poster_only else 0
+        # One shot early, so that a poster taken inside a dissolve is the same as the film's own picture there.
+        start = max(0, max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) - 1) if args.poster_only else 0
         source, first = film_frames(args.clips, size, found, start), CUTS[start].start
     else:
         paths = [args.clips / f"{name.strip().removesuffix('.mp4')}.mp4" for name in args.shots.split(",") if name.strip()]

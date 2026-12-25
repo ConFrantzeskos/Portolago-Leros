@@ -1179,6 +1179,16 @@ def drum(k, cap="80594b", body="d5c9ae"):
     k.turned([(r - 0.01, h - 0.002), (r + 0.024, h - 0.002), (r + 0.030, h + 0.006), (r + 0.030, h + 0.030), (r + 0.022, h + 0.040), (r - 0.012, h + 0.046)] + [((r - 0.012) * cos(t), h + 0.046 + 0.235 * sin(t)) for t in np.linspace(0.10, pi / 2, 14)], c, n=44)
 
 
+def bollard(high=0.46):
+    """A cast-iron mooring post, narrow at the neck and broad at the head, on a square base plate."""
+    k = Kit()
+    look = iron("Bollard iron", "2f302e", 0.45)
+    k.turned([(0, 0.0), (0.24, 0.0), (0.24, 0.028), (0.19, 0.034), (0.155, 0.07), (0.128, 0.16), (0.120, 0.24), (0.130, 0.30), (0.165, 0.345), (0.205, 0.372), (0.215, 0.395), (0.205, 0.418), (0.15, high - 0.018), (0.07, high - 0.004), (0, high)], look, n=40)
+    for a in range(4):
+        k.turned([(0, 0.028), (0.020, 0.028), (0.020, 0.044), (0.010, 0.048), (0, 0.048)], look, (0.19 * cos(pi / 4 + a * pi / 2), 0.19 * sin(pi / 4 + a * pi / 2), 0.004), n=6)
+    return [k.object("Life • Bollard")]
+
+
 def cippo(cap="80594b", body="d5c9ae"):
     """A masonry drum of the seafront, 0.58 m across and 1.00 m to the crown."""
     k = Kit()

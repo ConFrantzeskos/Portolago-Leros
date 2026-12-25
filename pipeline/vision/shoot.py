@@ -53,10 +53,12 @@ def quality(scene, width, samples, high=None):
     r.fps = 24
     r.resolution_x, r.resolution_y, r.resolution_percentage = width, high or width * 9 // 16, 100
     r.use_persistent_data, r.use_motion_blur = True, False
-    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01
+    # A pixel stops when its noise falls below the threshold. Left alone, that would cut the finest settings short, so it tightens with them.
+    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01 * min(1, (128 / samples) ** 0.5)
     c.use_denoising, c.denoiser, c.denoising_input_passes = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 10, 6, 4, 6, 24
+    # Pale rooms are lit by light that has bounced many times. The final pictures follow it further.
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = (16, 12, 6, 10, 32) if samples >= 512 else (10, 6, 4, 6, 24)
     c.sample_clamp_direct, c.sample_clamp_indirect = 0, 20
     c.caustics_reflective = c.caustics_refractive = False
     c.use_light_tree = True
@@ -348,13 +350,13 @@ def main():
     scene = bpy.context.scene
     sites = json.loads(scene["sites"])
     print("DEVICE", device(scene), "SITES", {k: [*v["views"]] for k, v in sites.items()}, flush=True)
-    seen = 0
+    seen, failed = 0, 0
     while True:
         lines = [x.strip() for x in jobs.read_text().splitlines() if x.strip() and not x.startswith("#")]
         for line in lines[seen:]:
             seen += 1
             if line == "stop":
-                return
+                return failed
             try:
                 if line.startswith("shot "):
                     name = line.split()[1]
@@ -362,11 +364,12 @@ def main():
                     continue
                 still(scene, sites, line, out)
             except Exception as e:
+                failed += 1
                 print("FAILED", line, repr(e), flush=True)
         if not wait:
-            return
+            return failed
         time.sleep(2)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

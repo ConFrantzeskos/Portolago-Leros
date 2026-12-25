@@ -116,14 +116,14 @@ Look at every sheet, and at every still at full size. Judge each as a photograph
 
 Then stop. Show the user the sheets, the worst faults and the times, and wait for word. The faults are put right in the repository, so the second round starts from a better town.
 
-**The second round makes the finished pictures.** Once the user says to go on, pull, build the town again as in section 5, and run it into a new folder: the photographs in 4K with eight times the light, then everything that moves, twice as wide, with four times the light and twice the key pictures:
+**The second round makes the finished pictures.** Once the user says to go on, pull, build the town again as in section 5, and run it into a new folder: the photographs in 4K with eight times the light, then everything that moves, twice as wide, with four times the light and twice the key pictures. `rounds.md` says when the town is ready and has the newest settings:
 
 ```bash
-bl/bin/python repo/pipeline/vision/farm.py town/town.blend final photos scale=2 samples=512
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend final photos scale=2 samples=1024
 ```
 
 ```bash
-bl/bin/python repo/pipeline/vision/farm.py town/town.blend final walks film alive scale=2 dense=2 samples=256
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend final walks film alive scale=2 dense=2 samples=512
 ```
 
 It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`walks`, then `film alive`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
@@ -136,8 +136,8 @@ Do this after each round, so that the film can be judged as a film: with `out` a
 export PATH="$PWD/out/tools:$PATH"
 reelenv/bin/python repo/film/short/score.py out/film.wav
 reelenv/bin/python repo/film/short/cut.py check out/keys/clips
-reelenv/bin/python repo/film/short/cut.py film out/keys/clips out/page --sound out/film.wav
-reelenv/bin/python repo/film/short/buildings.py out/keys/clips out/page
+reelenv/bin/python repo/film/short/cut.py film out/keys/clips out/page/media --sound out/film.wav
+reelenv/bin/python repo/film/short/buildings.py out/keys/clips out/page/media
 reelenv/bin/python repo/film/site/pack.py out out/page
 ```
 
@@ -169,7 +169,7 @@ Three hands work on this at once, each in its own place, and they meet in the re
 | --- | --- | --- | --- |
 | The builder | a cloud machine, on this branch | the models, the code, the page, the words, and every decision about what is fixed | heavy rendering |
 | The renderer, which is you | the folder on the fast Mac | every picture and clip, and the first look at each | commits and pushes |
-| The reviewer, a Codex session | its own clone, on the branch `codex/review` | judges pictures, page and words; builds rival versions for the bake-off in `bakeoff/README.md` | the graphics chip, and every file outside its own clone |
+| The reviewer, a Codex session | its own clone, on the branch `codex/review` | judges pictures, page and words, by its own brief in `film/site/review/README.md`; builds rival versions for the bake-off in `bakeoff/README.md` | the graphics chip, and every file outside its own clone |
 
 - Findings are in `film/site/review/findings.md` on `codex/review`. The builder's answers are in `film/site/review/answers.md` on this branch, one for each number: fixed, to be made again, or left as it is and why.
 - When you pull, read the answers, and then the newest findings:

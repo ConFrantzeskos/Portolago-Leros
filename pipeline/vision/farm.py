@@ -114,7 +114,7 @@ class Clips:
     """Builds clips beside the renderer, one at a time, on the processor."""
 
     def __init__(self, out, python, scale=1.0):
-        self.out, self.python, self.queue, self.run, self.name = out, python, [], None, None
+        self.out, self.python, self.queue, self.run, self.name, self.bad = out, python, [], None, None, []
         # A picture twice as wide needs four times the memory, so fewer are drawn at once.
         self.width, self.jobs = round(1920 * scale / 32) * 32, max(1, int(max(2, min(6, os.cpu_count() // 3)) / max(1, scale) ** 1.5))
         tools = out / "tools"
@@ -141,6 +141,8 @@ class Clips:
         if self.run:
             clip = self.out / "keys/clips" / f"{self.name}.mp4"
             note(self.out, f"CLIP {self.name} {'built' if clip.exists() else 'FAILED, see clips.log'} {time.time() - self.t:.0f} s")
+            if not clip.exists():
+                self.bad.append(self.name)
             self.sheet(self.name)
             self.run = self.name = None
         if self.queue:
@@ -206,7 +208,11 @@ def jobs(words, table, sites, samples):
                 name, _, t = x.partition("@")
                 yield "still", name, float(t), 1920, samples
         elif word in table:
-            yield "key", word, None, 2400 if table[word]["count"] == 1 else 2240, samples
+            # What is alive in a shot is laid in afterwards, and the first three have no key pictures at all.
+            if word not in SCENES:
+                yield "key", word, None, 2400 if table[word]["count"] == 1 else 2240, samples
+            if word in SCENES + LAYERS:
+                yield "alive", word, None, 1920, samples
         else:
             print("NOT KNOWN", word, flush=True)
 
@@ -224,7 +230,7 @@ def main():
     (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
     stage(scene, sites)
-    clips, made = Clips(out, python, float(opts.get("scale", 1))), 0
+    clips, made, failed = Clips(out, python, float(opts.get("scale", 1))), 0, []
     for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
         clips.step()
         t0, width = time.time(), round(width * float(opts.get("scale", 1)) / 32) * 32
@@ -246,11 +252,12 @@ def main():
                 sys.path.insert(0, str(Path(__file__).resolve().parent / "alive"))
                 import probes
                 probes.make(scene, samples, lambda text: note(out, text))
-                make = [sys.executable, str(Path(__file__).resolve().parent / "alive/make.py"), str(out), f"reel={python}", f"samples={samples}", f"w={width}"]
-                subprocess.run(make, env=clips.env)
-                for n in SCENES + LAYERS:
+                make = [sys.executable, str(Path(__file__).resolve().parent / "alive/make.py"), str(out), *([name] if name else []), f"reel={python}", f"samples={samples}", f"w={width}"]
+                done = subprocess.run(make, env=clips.env).returncode == 0
+                for n in [name] if name else SCENES + LAYERS:
                     clips.sheet(n)
-                note(out, f"alive {time.time() - t0:.0f} s")
+                failed += [] if done else [f"alive {name}".strip()]
+                note(out, f"alive {name} {time.time() - t0:.0f} s{'' if done else ', FAILED, see alive.log'}")
             elif kind == "timed":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples, count=1)
                 shoot.moving_one(scene, sites, name, spec, out / "test")
@@ -260,22 +267,30 @@ def main():
                 folder = out / {"view": "views", "still": "stills", "test": "test"}[kind]
                 folder.mkdir(exist_ok=True)
                 to = folder / (spec["name"] if kind == "view" else f"{name}@{t}")
-                if (Path(f"{to}.npz")).exists():
-                    continue
-                a = one(scene, spec, t, width, samples, folder / "now")
-                os.replace(folder / "now.npz", f"{to}.npz")
-                if kind == "view":
+                fresh = not Path(f"{to}.npz").exists()
+                if fresh:
+                    one(scene, spec, t, width, samples, folder / "now")
+                    os.replace(folder / "now.npz", f"{to}.npz")
+                # A run stopped between the light and the print leaves the light alone, so each is looked for by itself.
+                if kind == "view" and (fresh or not Path(f"{to}.json").exists()):
                     Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "hour", "sky", "warmth") if k in spec}))
-                develop_to(a, spec, f"{to}.png")
+                if fresh or not Path(f"{to}.png").exists():
+                    develop_to(np.load(f"{to}.npz")["rgb"], spec, folder / "now.png")
+                    os.replace(folder / "now.png", f"{to}.png")
+                if not fresh:
+                    continue
                 note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
             made += 1
         except Exception as e:
             note(out, f"FAILED {kind} {name} {e!r}")
+            failed.append(f"{kind} {name}")
             traceback.print_exc()
         if made >= int(opts.get("limit", 10 ** 9)):
             break
     clips.finish()
-    note(out, "ALL DONE")
+    failed += [f"clip {n}" for n in clips.bad]
+    note(out, f"DONE, BUT {len(failed)} FAILED: {', '.join(failed)}" if failed else "ALL DONE")
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

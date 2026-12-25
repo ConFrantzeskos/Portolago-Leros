@@ -52,6 +52,9 @@ STRING = 6.27
 SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), turn=6.464, level=2.53,
                           plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
 
+# The bed drawn beside the front in the navy's bird's-eye view. Its twin on the west made way for the store.
+GARDENS = {"barracks": [[(36.0, -7.0), (54.0, -7.0), (54.0, 3.0), (36.0, 3.0)], [(-46.0, -7.0), (-36.0, -7.0), (-36.0, 1.0), (-46.0, 1.0)]]}
+
 _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
 VIEWS = dict(
     front=dict(_am, at=(0.0, -33.5, 1.7), to=(0.0, 0, 6.6), lens=24),

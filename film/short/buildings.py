@@ -44,7 +44,7 @@ def main():
     clips, out, want = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
     sounds = out / "sound"
     sounds.mkdir(parents=True, exist_ok=True)
-    short = []
+    short, failed = [], []
     for key in want or FILMS:
         shots, title, sub = FILMS[key]
         files = [clips / f"{name}.mp4" for name in shots.split()]
@@ -63,7 +63,9 @@ def main():
                                *(["--subtitle", sub] if sub else []), "--sound", str(sound), "--lufs", "-19", "--preset", "medium",
                                "--size", str(3840 if wide >= 3840 else 1920)])
         print("BUILDING", key, round(frames / 24), "s", "ok" if done.returncode == 0 else "FAILED", flush=True)
+        failed += [key] if done.returncode else []
     print("NOT ALL CLIPS WERE THERE\n  " + "\n  ".join(short) if short else "ALL CLIPS WERE THERE", flush=True)
+    sys.exit(f"FAILED: {' '.join(failed)}" if failed else 0)
 
 
 if __name__ == "__main__":

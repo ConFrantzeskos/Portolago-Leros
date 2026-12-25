@@ -2,8 +2,7 @@
  "film": {
   "title": "Portolago",
   "length": "6:31",
-  "video": "media/film/portolago-film.mp4",
-  "poster": "media/film/portolago-film.jpg",
+  "name": "film/portolago-film",
   "alt": "Portolago from above in early sunlight, with the bay behind it"
  },
  "places": [

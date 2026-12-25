@@ -97,8 +97,8 @@ class Network:
     quay     the sea wall and its footpath, which are built apart
     shore    the strip of carriageway that runs beside them"""
 
-    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon()):
-        self.blocks = blocks
+    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=()):
+        self.blocks, self.aprons = blocks, list(aprons)     # aprons: (width, middle line) of open cement that no street crosses, for its joints
         streets = lines(window)
         # A round-headed footpath 2 m wide on each side of every street, and corners eased to a 4 m radius.
         road = unary_union([q.buffer((w - 4.2) / 2, cap_style=2, join_style=1) for _, w, q in streets])
@@ -309,6 +309,18 @@ class Network:
                     lay(LineString([(p.x - n[0] * w, p.y - n[1] * w), (p.x + n[0] * w, p.y + n[1] * w)]).intersection(strip), 0.022, "tar", crown)
                 s += 5.0
             done = done.union(q.buffer((w - 4.2) / 2 + 0.6, cap_style=2))
+        for w, q in self.aprons:
+            open_ = q.buffer(w / 2 + 0.6, cap_style=2).intersection(core).difference(done)
+            for k in range(-int(w / 10), int(w / 10) + 1):
+                lay(q.offset_curve(5.0 * k, join_style=1).intersection(open_), 0.022, "tar", crown)
+            s = 2.0
+            while s < q.length:
+                p, r = q.interpolate(s), q.interpolate(min(q.length, s + 0.4))
+                d = hypot(r.x - p.x, r.y - p.y)
+                if d > 0.01:
+                    n = (-(r.y - p.y) / d, (r.x - p.x) / d)
+                    lay(LineString([(p.x - n[0] * w / 2, p.y - n[1] * w / 2), (p.x + n[0] * w / 2, p.y + n[1] * w / 2)]).intersection(open_), 0.022, "tar", crown)
+                s += 5.0
         # Footpaths: scored across at every second kerbstone, and once along the middle where they are wide.
         near = STRtree(polygons(self.walk))
         polys = polygons(self.walk)

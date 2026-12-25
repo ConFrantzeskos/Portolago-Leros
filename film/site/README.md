@@ -7,14 +7,16 @@ Double-click `index.html` to see it. It needs no build step and loads nothing fr
 1. Run `python film/site/pack.py renders out`. It copies the page, the captions, the typeface and the archive pictures into `out`, and makes `out/media` from the renders.
 2. Copy `out` to `wp-content/uploads/portolago/` with SFTP or the host's file manager. The Media Library does not accept HTML or JavaScript.
 3. Open `https://thefrant.com/wp-content/uploads/portolago/index.html` and look through it. Add `?check` to the address for a list of missing files.
-4. Edit the page `thefrant.com/ai-lab/portolago/`. In its HTML block, find the iframe with the id `portolago-collection` and change `src` to `https://thefrant.com/wp-content/uploads/portolago/index.html?v=1`. Leave everything else in that block as it is. To go back, restore the old address.
+4. Edit the page `thefrant.com/ai-lab/portolago/`. In its HTML block, find the iframe with the id `portolago-collection` and change `src` to `https://thefrant.com/wp-content/uploads/portolago/index.html?v=1`. Make the iframe as high as the window less the site's own header, for example `height: calc(100svh - 96px)` if the header is 96 pixels high, because the page scrolls inside it. Give it a `title`. Leave everything else in that block as it is. To go back, restore the old address.
 5. Clear the site's cache.
 
 After any later change, raise the `v` number in the iframe, and in the `style.css` and `site.js` links near the top of `index.html` if those files changed.
 
 ## Media files
 
-A film or picture appears when its file exists. Until then the page shows a map or "coming soon". All names are lower case.
+`pack.py` lists every picture and film it finds in `media/files.js`, and the page shows what is in that list. Run it again after adding a file: `python film/site/pack.py out` is enough when only the list has to be brought up to date. It names any picture it could not make and ends with an error, and the rest are still made.
+
+A film or picture appears when it is in the list. Until then the page shows a map or "coming soon". All names are lower case.
 
 | File | Size |
 | --- | --- |

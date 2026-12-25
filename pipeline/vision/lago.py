@@ -231,7 +231,7 @@ if not PEOPLE:
 
 # Objects left out of a shot, by the start of their names: the wing once it is lost, the school before it is drawn, and the sailors'
 # coats once the sailors have gone.
-WITHOUT = {"lago-38": ("Wardrobe",), "lago-36b": ("Lost • Seaward wing",), "lago-39b": ("@ginnasio",)}
+WITHOUT = {"lago-38": ("Wardrobe",), "lago-36b": ("Lost • Seaward wing",), "lago-39": ("@ginnasio",)}   # 39 is the empty plot, and 39b the school that comes up on it
 
 
 def shots(shot):

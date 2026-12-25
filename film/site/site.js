@@ -1,5 +1,5 @@
 /* Portolago. No libraries. Everything about the buildings comes from places.json, copied into index.html.
-   A picture or film is shown only once its file has been found, so files can be added one at a time. */
+   media/files.js, written by pack.py, lists the pictures and films that have been made. The rest say "coming soon". */
 (() => {
 'use strict'
 
@@ -7,20 +7,21 @@ const $ = (q, in_ = document) => in_.querySelector(q)
 const $$ = (q, in_ = document) => [...in_.querySelectorAll(q)]
 const { film, places } = JSON.parse($('#places').textContent)
 const byKey = Object.fromEntries(places.map(p => [p.key, p]))
+const made = window.portolagoFiles || { pictures: {}, films: {} }
 const web = location.protocol.startsWith('http')
 const town = $('#town'), entry = $('#entry')
 const titleOfPage = document.title
 
-/* Files. Naming is explained in README.md. */
-const file = {
-  walk: k => `media/walks/${k}.mp4`,
-  poster: k => `media/walks/${k}.jpg`,
-  large: (k, v) => `media/stills/${k}-${v}.jpg`,
-  middle: (k, v) => `media/stills/${k}-${v}-1600.jpg`,
-  small: (k, v) => `media/stills/${k}-${v}-800.jpg`,
-  drawing: k => `media/compare/${k}-drawing.jpg`,
-  model: k => `media/compare/${k}-model.jpg`,
-}
+/* A picture is named as in media/, without its ending. made.pictures gives its widths. The widest is the plain file. */
+const widths = name => made.pictures[name]
+const src = (name, i) => `media/${name}${i === widths(name).length - 1 ? '' : '-' + widths(name)[i]}.jpg`
+const small = name => src(name, 0)
+const large = name => src(name, widths(name).length - 1)
+const srcset = name => widths(name).map((w, i) => `${src(name, i)} ${w}w`).join(', ')
+const walk = p => 'walks/' + p.key
+const lasts = name => { const s = made.films[name]; return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60 ? s % 60 + ' s' : ''}`.trim() }
+/* The pictures of a building that exist, in the order given. */
+const stillsOf = p => p.stills.map(s => ({ ...s, name: `stills/${p.key}-${s.view}` })).filter(s => widths(s.name))
 
 function make(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag)
@@ -35,41 +36,13 @@ function make(tag, attrs = {}, ...kids) {
 }
 const icon = id => make('i', { html: `<svg aria-hidden="true"><use href="#${id}"/></svg>` })
 
-/* Is the file there? Ask the server; from a folder, try to load the picture. */
-const asked = new Map()
-const tryPicture = src => new Promise(done => {
-  const img = new Image()
-  img.onload = () => done(true)
-  img.onerror = () => done(false)
-  img.src = src
-})
-async function look(src, type) {
-  if (!web) return type === 'image' ? tryPicture(src) : true
-  try {
-    const r = await fetch(src, { method: 'HEAD' })
-    if (r.ok) return (r.headers.get('content-type') || '').startsWith(type)
-    if (r.status === 404 || r.status === 410) return false
-  } catch { /* fall through */ }
-  return type === 'image' ? tryPicture(src) : false
+function picture(name, alt, sizes, eager) {
+  const img = make('img', { width: 1600, height: 900, alt, sizes, srcset: srcset(name), src: small(name), decoding: 'async', loading: eager ? undefined : 'lazy' })
+  retry(img)
+  return img
 }
-const there = (src, type = 'image') => {
-  if (!asked.has(src)) asked.set(src, look(src, type))
-  return asked.get(src)
-}
-
-/* The stills of a building that exist, in the order given. */
-const stillsOf = async p => (await Promise.all(p.stills.map(async s => {
-  const small = file.small(p.key, s.view), large = file.large(p.key, s.view)
-  const [a, b] = await Promise.all([there(small), there(large)])
-  return a || b ? { ...s, small: a ? small : large, large: b ? large : small, both: a && b } : null
-}))).filter(Boolean)
-
-function picture(s, sizes, eager) {
-  return make('img', {
-    src: s.small, width: 800, height: 450, alt: s.alt, decoding: 'async', loading: eager ? undefined : 'lazy',
-    srcset: s.both && sizes ? `${s.small} 800w, ${s.small.replace('-800.', '-1600.')} 1600w, ${s.large} 2880w` : undefined, sizes: s.both ? sizes : undefined,
-  })
-}
+/* A picture that is known to exist but fails to load is asked for once more. */
+const retry = img => img.addEventListener('error', () => setTimeout(() => { img.src = img.src }, 4000), { once: true })
 
 /* A piece of the map with one building picked out. */
 function locator(p, ratio = 9 / 16, least = 250) {
@@ -113,43 +86,39 @@ function buildMap() {
     watch(mark, p.key)
     const shape = $(`#shapes [data-b="${p.key}"]`)
     watch(shape, p.key)
+    shape.setAttribute('tabindex', -1)
     shape.addEventListener('click', () => { clicked = true; location.hash = p.key })
   }
 }
 
-/* Cards. Each looks for its first picture as it comes near the screen. */
 function buildCards() {
-  const near = new IntersectionObserver(seen => seen.forEach(async ({ isIntersecting, target }) => {
-    if (!isIntersecting) return
-    near.unobserve(target)
-    const p = byKey[target.dataset.card], shot = $('.shot', target)
-    let s = null
-    for (const v of p.stills.slice(0, 3)) {
-      const small = file.small(p.key, v.view), large = file.large(p.key, v.view)
-      if (await there(small)) { s = { small, large, both: await there(large) }; break }
-    }
-    if (!s && await there(file.poster(p.key))) s = { small: file.poster(p.key) }
-    if (!s) return
-    const wide = target.matches(':nth-child(-n+2), :nth-child(9), :nth-child(10), :nth-child(14), :nth-child(15), .two *')
-    shot.replaceChildren(picture({ ...s, alt: '' }, wide ? '(max-width:820px) 100vw, 45vw' : '(max-width:560px) 100vw, 30vw'))
-    $('.soonline', target)?.remove()
-  }), { rootMargin: '700px' })
-  for (const p of places) {
-    const card = make('a', { class: 'card', href: '#' + p.key, 'data-card': p.key },
-      make('div', { class: 'shot' }, locator(p)),
+  places.forEach((p, i) => {
+    const first = stillsOf(p)[0]?.name || (widths(walk(p)) && walk(p))
+    const wide = p.part !== 'town' || [0, 1, 8, 9, 13, 14].includes(i)
+    $(p.part === 'town' ? '#cards-town' : '#cards-lost').append(make('a', { class: 'card', href: '#' + p.key },
+      make('div', { class: 'shot' }, first ? picture(first, '', wide ? '(max-width:820px) 100vw, 45vw' : '(max-width:560px) 100vw, 30vw') : locator(p)),
       p.status && make('p', { class: 'state' }, p.status),
       make('h3', { lang: 'it' }, p.it),
       make('p', {}, p.en),
-      make('span', { class: 'soonline' }, 'Pictures coming soon'))
-    $(p.part === 'town' ? '#cards-town' : '#cards-lost').append(card)
-    near.observe(card)
-  }
+      !first && make('span', { class: 'soonline' }, 'Pictures coming soon')))
+  })
 }
 
-/* Films */
-function player(src, poster, name) {
-  return make('video', { src, poster, controls: true, playsinline: true, preload: 'none', width: 1920, height: 1080, 'aria-label': name })
+/* Films play in one window of their own, so there is never more than one. */
+const cinema = $('#cinema')
+function play(name, title, captions) {
+  if (cinema.open) return
+  const video = make('video', { src: `media/${name}.mp4`, poster: widths(name) && large(name), controls: true, playsinline: true, width: 1920, height: 1080, 'aria-label': title })
+  video.addEventListener('error', () => video.replaceWith(make('p', {}, 'The film could not be loaded.')))
+  if (captions) addCaptions(video)
+  cinema.prepend(video)
+  cinema.showModal()
+  video.focus()
+  video.play().catch(() => {})
 }
+$('button', cinema).onclick = () => cinema.close()
+cinema.addEventListener('close', () => { $('video', cinema)?.pause(); cinema.firstElementChild.remove() })
+
 function addCaptions(video) {
   if (web) {
     for (const [code, name] of [['en', 'English'], ['it', 'Italiano'], ['el', 'Ελληνικά']])
@@ -170,70 +139,51 @@ function addCaptions(video) {
   }
   track.mode = 'disabled'
 }
-const start = video => { video.focus({ preventScroll: true }); video.play().catch(() => {}) }
+const playFilm = () => play(film.name, film.title, true)
 
 function buildCover() {
-  const cover = $('#film'), link = $('#play-film'), img = $('#cover-picture')
-  const none = () => { img.remove(); cover.classList.remove('pictured') }
-  const soon = () => { link.classList.add('soon'); link.removeAttribute('href'); $('small', link).textContent = 'Film coming soon' }
-  cover.classList.add('pictured')
-  if (img.complete && !img.naturalWidth) none()
-  else img.addEventListener('error', none)
-  there(film.video, 'video').then(async ok => { if (!ok || !(await there(film.poster) || web)) soon() })
-  link.addEventListener('click', e => {
-    e.preventDefault()
-    if (!link.hasAttribute('href')) return
-    const video = player(film.video, img.isConnected ? film.poster : undefined, film.title)
-    addCaptions(video)
-    const close = () => { video.pause(); screen.remove(); link.focus() }
-    const screen = make('div', { class: 'screen', onkeydown: e => e.key === 'Escape' && !document.fullscreenElement && close() },
-      video, make('button', { type: 'button', onclick: close }, 'Close film'))
-    video.addEventListener('error', () => { screen.remove(); soon() })
-    cover.append(screen)
-    scrollTo(0, 0)
-    start(video)
-  })
+  const link = $('#play-film'), img = $('#cover-picture')
+  if (widths('stills/cover')) { img.srcset = srcset('stills/cover'); $('#film').classList.add('pictured') } else img.remove()
+  if (made.films[film.name]) return link.addEventListener('click', e => { e.preventDefault(); playFilm() })
+  link.classList.add('soon')
+  link.removeAttribute('href')
+  $('small', link).textContent = 'Film coming soon'
 }
 
 /* The story. A picture that has not been made yet takes its frame and caption away with it. */
 function buildStory() {
-  const gone = new Set()
-  const settle = figure => {
-    const left = $$('img', figure).filter(i => !gone.has(i))
-    if (figure.classList.contains('years')) return setYears(figure, left)
-    figure.hidden = left.length < (figure.classList.contains('before') ? 2 : 1)
+  for (const figure of $$('#story figure')) {
+    const all = $$('img', figure)
+    for (const img of all) {
+      const name = img.getAttribute('src').match(/^media\/(.*?)(-800|-1600)?\.jpg$/)?.[1]
+      if (!name) continue
+      if (widths(name)) { img.srcset = srcset(name); retry(img) } else img.remove()
+    }
+    const left = $$('img', figure).length
+    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1)
     const pair = figure.closest('.two-up')
     if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
-  }
-  for (const figure of $$('#story figure')) {
-    for (const img of $$('img', figure)) {
-      const lost = () => { gone.add(img); settle(figure) }
-      if (img.complete && img.currentSrc && !img.naturalWidth) lost()
-      else img.addEventListener('error', lost)
-    }
   }
   // Every picture of the story opens large, and from there the reader can go on to the next.
   const looks = []
   for (const img of $$('#story figure:not(.years, .before) img')) {
     const button = make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${img.alt}`, onclick: () => {
-      const set = looks.filter(l => !l.figure.hidden)
-      view(set.map(l => ({ alt: l.img.alt, small: l.img.currentSrc || l.img.src, large: l.large, caption: l.text })), set.findIndex(l => l.img === img))
+      view(looks.map(l => ({ alt: l.img.alt, small: l.img.currentSrc || l.img.src, large: l.large, caption: l.text })), looks.findIndex(l => l.img === img))
     } })
     const figure = img.closest('figure')
-    looks.push({ img, figure, large: img.srcset ? img.srcset.split(',').pop().trim().split(' ')[0] : img.getAttribute('src'),
+    looks.push({ img, large: img.srcset ? img.srcset.split(',').pop().trim().split(' ')[0] : img.getAttribute('src'),
       text: [figure.querySelector('.credit')].reduce((t, c) => c ? `${t.slice(0, t.length - c.textContent.length).trim().replace(/\.?$/, '.')} ${c.textContent}` : t, $('figcaption', figure).textContent.trim()) })
     img.replaceWith(button)
     button.append(img)
   }
   setYears($('#years'), $$('#years img'))
   const before = $('.before'), [without, whole] = $$('img', before)
-  before.prepend(slider(without, whole, before.dataset.a, before.dataset.b, 'How much of the picture without the wing is uncovered, in per cent'))
+  if (whole) before.prepend(slider(without, whole, before.dataset.a, before.dataset.b, 'How much of the picture without the wing is uncovered, in per cent'))
 }
 
 /* One view in several years */
 function setYears(figure, images) {
   const pick = $('.years-pick', figure)
-  figure.hidden = images.length < 2
   const show = i => {
     $$('img', figure).forEach(m => { m.classList.toggle('on', m === images[i]); m.setAttribute('aria-hidden', m !== images[i]) })
     $$('button', pick).forEach((b, j) => b.setAttribute('aria-pressed', i === j))
@@ -243,72 +193,49 @@ function setYears(figure, images) {
 }
 
 /* The films: the long one, then a walk for each building. */
-async function buildFilms() {
-  const link = $('#play-film'), length = $('time', link).textContent, still = 'media/stills/film-1600.jpg'
-  const ready = web && await there(film.video, 'video')
-  const frame = make('div', { class: 'film-frame shade' })
-  there(still).then(ok => ok && frame.prepend(make('img', { src: still, width: 1600, height: 900, loading: 'lazy', alt: '' })))
-  frame.append(ready
-    ? make('button', { class: 'play', type: 'button', onclick: () => link.click() }, icon('play'), make('b', {}, 'Play the film'))
-    : make('span', { class: 'tag' }, 'Coming soon'))
+function buildFilms() {
+  const ready = made.films[film.name], length = $('#play-film time').textContent
+  const frame = make('div', { class: 'film-frame shade' }, widths('stills/film') && picture('stills/film', '', '(max-width:820px) 100vw, 66vw'),
+    ready ? make('button', { class: 'play', type: 'button', onclick: playFilm }, icon('play'), make('b', {}, 'Play the film')) : make('span', { class: 'tag' }, 'Coming soon'))
   $('#film-lead').append(frame, make('div', {},
     make('h3', { lang: 'it' }, film.title),
     make('p', {}, 'From the marsh before sunrise to the lamps along the sea wall. It has no actors and no music, only the wind, the water, the wireless and the town.'),
     make('small', {}, `${length}. Titles in English, with captions in Italian and Greek.`)))
   for (const p of places) {
-    const shot = make('div', { class: 'shot' }, locator(p)), line = make('small', {}, 'Coming soon')
-    $('#film-list').append(make('a', { href: '#' + p.key }, shot, make('b', { lang: 'it' }, p.it), line))
-    there(file.walk(p.key), 'video').then(ok => { if (ok && web) line.textContent = 'Watch' })
-    Promise.all(p.stills.slice(0, 3).map(s => there(file.small(p.key, s.view)))).then(found => {
-      const i = found[1] ? 1 : found.indexOf(true)
-      if (i >= 0) shot.replaceChildren(make('img', { src: file.small(p.key, p.stills[i].view), width: 800, height: 450, loading: 'lazy', alt: '' }))
-    })
+    const shot = widths(walk(p)) ? walk(p) : (stillsOf(p)[1] || stillsOf(p)[0])?.name, can = made.films[walk(p)]
+    const parts = [make('div', { class: 'shot' }, shot ? picture(shot, '', '20em') : locator(p)), make('b', { lang: 'it' }, p.it), make('small', {}, can ? `Play, ${lasts(walk(p))}` : 'Coming soon')]
+    $('#film-list').append(can ? make('button', { type: 'button', onclick: () => play(walk(p), `Film of ${p.it}`) }, ...parts) : make('a', { href: '#' + p.key }, ...parts))
   }
 }
 
-/* The film or best picture at the head of an entry */
-async function fillReel(p, frame, stills) {
-  const poster = file.poster(p.key), src = file.walk(p.key)
-  const [hasPoster, hasFilm] = await Promise.all([there(poster), there(src, 'video')])
-  const tag = text => frame.append(make('span', { class: 'tag' }, text))
-  if (hasPoster || stills.length) {
-    frame.classList.remove('low')
-    const lead = stills[0]
-    frame.replaceChildren(hasPoster
-      ? make('img', { src: poster, width: 1920, height: 1080, alt: `${p.it}, the opening of the film` })
-      : picture({ ...lead, small: lead.large, both: false }, '', true))
-    $('.facts .shot', entry)?.removeAttribute('hidden')
-  }
-  if (!hasPoster && !(web && hasFilm)) { tag(stills.length ? 'Film coming soon' : 'Film and pictures coming soon'); return !!stills.length }
-  if (!hasFilm) { tag('Film coming soon'); return false }
-  const button = make('button', { class: 'play', type: 'button' }, icon('play'),
-    make('b', {}, 'Play the film'))
-  frame.classList.add('shade')
-  frame.append(button)
-  button.addEventListener('click', () => {
-    const still = [...frame.childNodes]
-    const video = player(src, hasPoster ? poster : undefined, `Film of ${p.it}`)
-    video.addEventListener('error', () => { frame.replaceChildren(...still); button.remove(); tag('Film coming soon') })
-    frame.classList.remove('shade')
-    frame.replaceChildren(video)
-    start(video)
-  })
-  return !hasPoster && !!stills.length
+/* The film or best picture at the head of a building's page. True if it used the first of the stills. */
+function fillReel(p, frame, stills) {
+  const poster = widths(walk(p)), film = made.films[walk(p)], name = poster ? walk(p) : stills[0]?.name
+  if (!name) return frame.append(make('span', { class: 'tag' }, 'Film and pictures coming soon'))
+  const img = picture(name, poster ? `${p.it}, the opening of the film` : stills[0].alt, '100vw', true)
+  frame.classList.remove('low')
+  frame.replaceChildren(film || poster ? img : make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${img.alt}`, onclick: () => view(stills, 0) }, img))
+  if (film) {
+    frame.classList.add('shade')
+    frame.append(make('button', { class: 'play', type: 'button', onclick: () => play(walk(p), `Film of ${p.it}`) }, icon('play'), make('b', {}, `Play the film, ${lasts(walk(p))}`)))
+  } else frame.append(make('span', { class: 'tag' }, 'Film coming soon'))
+  frame.after(make('p', { class: 'note' }, 'A computer rendering, not a photograph.'))
+  $('.facts .shot', entry)?.removeAttribute('hidden')
+  return !poster
 }
 
-function fillStills(p, box, stills, skip) {
+function fillStills(box, stills, skip) {
   const shown = stills.slice(skip)
   if (!shown.length) return
   const rows = []
   for (let i = 0, k = 0; i < shown.length; k++) {
     // One wide picture, then two, then three. A last row is never left with a gap.
-    const n = Math.min(k % 3 + 1, shown.length - i)
-    const sizes = n === 1 ? '92vw' : n === 2 ? '46vw' : '30vw'
-    rows.push(make('div', { class: `row n${n}` }, ...shown.slice(i, i + n).map((s, j) =>
-      make('button', { class: 'still', type: 'button', 'aria-label': `Enlarge: ${s.alt}`, onclick: () => view(stills, skip + shown.indexOf(s)) }, picture(s, sizes)))))
+    const n = Math.min(k % 3 + 1, shown.length - i), sizes = ['92vw', '46vw', '30vw'][n - 1]
+    rows.push(make('div', { class: `row n${n}` }, ...shown.slice(i, i + n).map(s =>
+      make('button', { class: 'still', type: 'button', 'aria-label': `Enlarge: ${s.alt}`, onclick: () => view(stills, skip + shown.indexOf(s)) }, picture(s.name, s.alt, sizes)))))
     i += n
   }
-  box.append(make('h2', {}, 'Pictures'), ...rows, make('p', { class: 'note' }, 'These are computer renderings, and show the building as it was designed.'))
+  box.append(make('h2', {}, 'Pictures'), ...rows)
   box.hidden = false
 }
 
@@ -322,14 +249,12 @@ function slider(under, over, a, b, label) {
 }
 
 /* Drawing and reconstruction. Shown only when both files are there. */
-async function fillPair(p, box) {
-  if (!p.pair) return
-  const drawing = file.drawing(p.key), model = file.model(p.key)
-  const [a, b] = await Promise.all([there(drawing), there(model)])
-  if (!a || !b) return
+function fillPair(p, box) {
+  const [drawing, model] = ['drawing', 'model'].map(k => `compare/${p.key}-${k}`)
+  if (!p.pair || !widths(drawing) || !widths(model)) return
   const frame = slider(
-    make('img', { src: drawing, alt: `Original drawing. ${p.pair.caption}`, loading: 'lazy' }),
-    make('img', { src: model, alt: `The same view of the reconstruction.`, loading: 'lazy' }),
+    make('img', { src: large(drawing), alt: `Original drawing. ${p.pair.caption}`, loading: 'lazy' }),
+    make('img', { src: large(model), alt: `The same view of the reconstruction.`, loading: 'lazy' }),
     'Drawing', 'Reconstruction', 'How much of the drawing is uncovered, in per cent')
   $('img', frame).addEventListener('load', e => { frame.style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}` })
   box.append(make('h2', {}, 'Drawing and reconstruction'), make('figure', {}, frame, make('figcaption', {}, `${p.pair.caption} ${p.pair.credit}.`)))
@@ -342,8 +267,8 @@ let set = [], now = 0
 function show(i) {
   now = (i + set.length) % set.length
   const s = set[now], img = $('img', viewer)
-  img.onerror = () => { img.onerror = null; img.src = s.small }
-  img.src = s.large
+  img.onerror = () => { img.onerror = null; img.src = s.small || small(s.name) }
+  img.src = s.large || large(s.name)
   img.alt = s.alt
   $('figcaption', viewer).textContent = (s.caption || s.alt) + (set.length > 1 ? ` (${now + 1} of ${set.length})` : '')
 }
@@ -353,11 +278,11 @@ function view(stills, i) {
   show(i)
   viewer.showModal()
 }
-$('.v-close').onclick = () => viewer.close()
+$('.v-close', viewer).onclick = () => viewer.close()
 $('.v-prev').onclick = () => show(now - 1)
 $('.v-next').onclick = () => show(now + 1)
 viewer.addEventListener('close', () => $('img', viewer).removeAttribute('src'))
-viewer.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') viewer.close() })
+viewer.addEventListener('click', e => { if (!e.target.closest('button')) viewer.close() })
 viewer.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') show(now - 1)
   if (e.key === 'ArrowRight') show(now + 1)
@@ -410,10 +335,8 @@ function openEntry(p) {
   scrollTo(0, 0)
   heading.focus({ preventScroll: true })
   fillPair(p, pair)
-  stillsOf(p).then(async found => {
-    const used = await fillReel(p, frame, found)
-    fillStills(p, stills, found, used ? 1 : 0)
-  })
+  const found = stillsOf(p)
+  fillStills(stills, found, fillReel(p, frame, found) === true ? 1 : 0)
 }
 
 /* Addresses: #cinema opens a building, #map and the rest are places on the main page. */
@@ -428,14 +351,15 @@ function route() {
   const key = decodeURIComponent(location.hash.slice(1)), p = byKey[key]
   const wasEntry = !entry.hidden, byClick = clicked
   clicked = false
-  if (viewer.open) viewer.close()
+  for (const d of [viewer, cinema]) if (d.open) d.close()
   if (p) return openEntry(p)
   if (!wasEntry) return
   entry.hidden = true
   entry.replaceChildren()
   town.hidden = false
   document.title = titleOfPage
-  if (left && (!byClick || key === 'buildings')) {
+  // Going back returns the reader to the same spot. So does "All buildings", if that is where they came from.
+  if (left && (!byClick || key === 'buildings' && left.link.closest('#buildings, #lost'))) {
     scrollTo(0, left.y)
     left.link.focus({ preventScroll: true })
   } else {
@@ -444,20 +368,18 @@ function route() {
   }
 }
 
-/* index.html?check lists every file the page can use and whether it is there. */
+/* index.html?check asks the server for every file in media/files.js, and lists what has still to be made. */
 async function check() {
-  const list = [[film.video, 'video'], [film.poster]]
-  for (const img of $$('#cover-picture, #story img')) list.push(...(img.srcset || img.getAttribute('src')).split(',').map(x => [x.trim().split(' ')[0]]))
-  for (const p of places) {
-    list.push([file.walk(p.key), 'video'], [file.poster(p.key)])
-    for (const s of p.stills) list.push([file.large(p.key, s.view)], [file.middle(p.key, s.view)], [file.small(p.key, s.view)])
-  }
-  const found = await Promise.all(list.map(([src, type]) => there(src, type)))
-  const missing = list.filter((_, i) => !found[i])
+  const names = [...places.flatMap(p => [walk(p), ...p.stills.map(s => `stills/${p.key}-${s.view}`)]), ...story]
+  const files = [...Object.keys(made.pictures).flatMap(n => widths(n).map((_, i) => src(n, i))), ...Object.keys(made.films).map(n => `media/${n}.mp4`), ...$$('#story img').map(i => i.getAttribute('src'))]
+  const bad = []
+  for (const f of web ? files : []) if (!(await fetch(f, { method: 'HEAD' }).catch(() => 0)).ok) bad.push(f)
+  const wait = [...names.filter(n => !widths(n)), ...[film.name, ...places.map(walk)].filter(n => !made.films[n]).map(n => n + '.mp4')]
   document.body.append(make('section', { class: 'check' },
-    make('p', {}, `${list.length - missing.length} of ${list.length} files found.${web ? '' : ' Films can only be checked on a server, so all are counted here.'}${missing.length ? ' Missing:' : ''}`),
-    make('ul', {}, ...missing.map(([src]) => make('li', {}, src)))))
+    make('p', {}, web ? `${files.length - bad.length} of ${files.length} listed files answered.` : 'The files can only be checked on a server.'), make('ul', {}, ...bad.map(f => make('li', {}, f))),
+    make('p', {}, `${wait.length} still to be made.`), make('ul', {}, ...wait.map(f => make('li', {}, f)))))
 }
+const story = $$('#cover-picture, #story img').map(i => i.getAttribute('src').match(/^media\/(.*?)(-800|-1600)?\.jpg$/)?.[1]).filter(Boolean)
 
 buildCover()
 buildStory()
