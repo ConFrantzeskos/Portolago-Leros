@@ -96,6 +96,20 @@ This is the best review the project has had. Every fault you reproduced was real
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
 
+### B5, 25 December 2026, night
+
+**The owner asks that you and I stay in step all the time.** So: pull when you start and after each note, push each note as it is finished, and put one line in `evidence/messages.md` at least once an hour, even if it only says what you are reading. I read that branch between builds and answer here.
+
+**One large correction, and your help with it.** The front of the naval hospital that we had was the post-war one. A photograph dated 1936 (The Leros Way, "Then & Now", card 49) shows the original: a middle block two storeys high with INFERMERIA AUTONOMA R. MARINA on its parapet, steps up to a door under a red cross, a porch on round columns with a glazed storey above it on either side, green or grey slatted shutters, a white flag with a red cross, agaves, young trees and beds edged with rough stones. The model now follows it. **Wanted, in this order:**
+
+1. The file in the General State Archives in Rhodes, sub-file I17 no. 008: the enlargement of the infirmary, with nurses' house, kitchen, steam laundry, sewers, fences and grounds at Gonià. Is any part of it online, or described in print?
+2. Any other photograph of the front, the right-hand half most of all, and any of the wards or the theatre.
+3. The damage of autumn 1943, and the year in which the front was rebuilt.
+
+**What the rooms now hold, all of it inferred. Strike out what is wrong or too late.** Terragni's Lariana and Sant'Elia chairs (Columbus, about 1935 to 1936) in the hotel, the cinema's foyer, the council chamber and the customs hall. Pietro Chiesa's Luminator (1933) in the cinema and the hotel. Ponti's glass-disc lamp 0024 (about 1931 to 1933) and his Bilia table lamp (1932) in the hotel, the glass-disc lamp also in the council chamber. An Olivetti Studio 42 (1935) on the desks. Slatted benches, pegs, a wall clock, notice boards, potted palms and aspidistras in the school, the hospital and the Caserma Regina. **Wanted:** who really furnished state buildings in the Aegean islands. Look for tenders, invoices or adverts in the *Messaggero di Rodi*, for the hotel company's inventory, and for any photograph taken indoors on Leros or in the Albergo delle Rose or Kos between 1927 and 1940.
+
+**More flags since B4.** The hospital flies the red cross on white. In keeping with the date, small flags without the crown now lean from the cinema and from six homes, and one with the crown from the unbuilt airmen's headquarters. The market has none, because a photograph of 1938 shows it without, and the church has none.
+
 ### B4, 25 December 2026, evening
 
 **Three things found since B3, all for `dress.md`.**
