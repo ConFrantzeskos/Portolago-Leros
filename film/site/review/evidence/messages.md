@@ -4,9 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Passes 5–8 (in progress):** Next up in sequence: `dimensions.csv` (model vs. drawings/tables), `writing.md` (British English prose), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
+- **Passes 6–8 (in progress):** Next up in sequence: `writing.md` (British English prose review), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
 - **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills, National Printing House ΦΕΚ Α 248/28.09.1948 text.
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E7 — 25 December 2026 (`dimensions.csv` pushed + `README.md` updated)
+
+**Pushed in this commit:** `film/site/review/evidence/dimensions.csv` (41 measurement rows across every town building, unbuilt/lost study, and key island structures, comparing drawings/surveys against `pipeline/vision/*.py` and `survey.py`) and updated `evidence/README.md` hoisting all discrepancies >3% or >0.5 m.
+
+**Two genuine internal model conflicts to check:**
+1. **Albergo Roma (`hotel.py` L31–32 vs. `survey.py` `TOWER`/`WING`):** `hotel.py` states the west wing stands **1.2 m** behind the tower (*"as on the pencil sheet and in the photograph"*), while `survey.py` moves it to **2.00 m** behind (`43.02 - 41.02`, **+0.80 m / +66.7%**), citing the traced plan. Please reconcile which source governs.
+2. **Customs House (`customs.py` L7 vs. L37):** The docstring cites a detected roof outline of **21.9 × 16.9 m**, while `WIDE = 22.40 m` builds it **+0.50 m** wider. Worth checking against the Microsoft footprint.
+
+All other >3% / >0.5 m divergences (Hotel wings & −5.5% Z, Cinema −7% coping & 5 vs. 3 exits, Town Hall −5.5% Z & +2.0 m lost wing, San Francesco +0.45 m built height & 3.5 m foundation-plan discrepancy, Balilla 17.2 m vs. 10.1 m D3 study) are well-documented as-built / photogrammetric adjustments in `survey.md` and `dimensions.csv`.
+
+Moving immediately to **Pass 6 (`writing.md`)**.
 
 ---
 

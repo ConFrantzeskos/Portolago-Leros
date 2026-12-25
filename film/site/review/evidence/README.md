@@ -17,7 +17,18 @@
    - `ascolto.jpg` / `ascolto-within.jpg`: paint should be yellow-ochre overall with **red azimuth graduations** on the trench rim (not black-on-white ticks or camouflage lobes), and the central platform carried an **Officine Galilei Aerofono** (Messina twin) rather than an open hollow drum.
    - `merikia.jpg` / `merikia-tunnel.jpg`: bright horizontal tricolour hoops on the wooden sentry box are unsourced for 1930s Regia Marina depots; repaint plain dark green / *grigio-verde*.
 
-*(Dimension discrepancies exceeding 3% or 0.5 m will be hoisted to this section upon completion of Pass 5 `dimensions.csv`.)*
+### Dimension discrepancies over 3% or 0.5 m (Pass 5, [`dimensions.csv`](dimensions.csv))
+
+Most discrepancies below are deliberate photogrammetric corrections in `pipeline/vision/survey.py` (where the built town differed from printed plans), **but two are genuine internal conflicts in the codebase that the builder should check:**
+
+1. **Albergo Roma (`hotel.py` vs. `survey.py`) — West wing setback behind tower (`+0.80 m / +66.7%` — INTERNAL CONFLICT):** `hotel.py` docstring (L31–32) states the short wing stands **1.2 m** behind the tower *"as on the pencil sheet and in the photograph"*, yet `survey.py` (`TOWER`/`WING`) pushes it back to **2.00 m** (`43.02 - 41.02`), citing the traced plan! Decide which source wins and make docstring and `survey.py` agree.
+2. **Customs House (`customs.py` L7 vs. L37) — Plan width (`+0.50 m / +2.3%` — INTERNAL CONFLICT):** `customs.py` docstring cites a detected roof outline of **21.9 × 16.9 m**, but L37 sets `WIDE = 22.40 m` (+0.50 m wider). Verify against the Microsoft footprint.
+3. **Deliberate as-built / photogrammetric divergences from drawings (>3% or >0.5 m, documented in `survey.md` and `dimensions.csv`):**
+   - **Albergo Roma (`survey.py`):** West wing `17.80 m` vs. `19.50 m` traced plan (**−1.70 m / −8.7%**); east wing `34.90 m` vs. `35.80 m` (**−0.90 m / −2.5%**); heights scaled `×0.945` (**−5.5%**: parapet `9.73 m` vs. `10.30 m`, tower `13.19 m` vs. `13.96 m`).
+   - **Cinema-Teatro Roma (`survey.py` & `cinema.py`):** Coping height `10.60 m` vs. `11.40 m` on Bernabiti's 1:50 sheet (**−0.80 m / −7.0%**); **5** street exits built vs. **3** drawn on p. 251 (**+66.7%**). (Hall width `14.95 m` matches Bernabiti's figured `15.00 m` within 5 cm.)
+   - **Town Hall (`survey.py` & `townhall.py`):** Heights scaled `×0.945` (**−5.5%**: parapet `9.07 m` vs. `9.60 m` figured section, tower `12.29 m` vs. `13.00 m`); lost seaward wing built `18.75 m` vs. `16.75 m` on sheet D (**+2.00 m / +11.9%**).
+   - **Church of San Francesco (`church.py`):** Built `+0.45 m` (**+5.0%**) taller than drawn sheets (`NAVE = 9.38 m`, `TOWER = 16.45 m`); foundation plan is `~3.50 m` (**−21.9%**) shorter than the 16.00 m interior nave section (model follows section + satellite).
+   - **Casa del Balilla (`unbuilt.py` vs. `drawings.json` D3):** 1938 aerial solve gives hall `17.20 × 9.00 × 9.30 m` vs. earlier D3 study `10.10 m` long / `10.40 m` high (**+7.10 m / +70.3%** length; **−1.10 m / −10.6%** height).
 
 ---
 
