@@ -806,8 +806,25 @@ def trim(objects, market, lift=1.2):
     print("TRIMMED", len(bad), "of", count, "fronds", flush=True)
 
 
+def weather_palms():
+    """Old date palms have grey-brown trunks and dusty, grey-green fronds. The model's are redder and darker."""
+    for m in bpy.data.materials:
+        if not m.name.startswith("Palm Phoenix • ") or "weathered look" in m:
+            continue
+        kind = m.name.split(" • ")[1].split(".")[0]
+        grey, lift = {"fibre": (0.65, 1.5), "boots": (0.62, 1.25), "weathered": (0.6, 0.95), "leaf scars": (0.6, 0.85), "dry bases": (0.6, 1.05),
+                      "frond": (0.25, 1.55), "blue green": (0.25, 1.7), "shadow": (0.25, 1.6)}.get(kind, (0.22, 1.1))
+        base = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+        for q in [base] + ([i for i in base.links[0].from_node.inputs if i.type == "RGBA"] if base.is_linked else []):
+            c = list(q.default_value)
+            y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+            q.default_value = [min(0.9, (y * grey * w + v * (1 - grey)) * lift) for v, w in zip(c, (1.06, 1.0, 0.88))] + [1.0]
+        m["weathered look"] = 1
+
+
 def palms(top, group):
     """The palms of the market's court are cut down to what the 1930s aerial allows, and lend their crowns to the other three."""
+    weather_palms()
     parts = lambda k: [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix") and o.name.endswith(k)]
     def foot(objects):
         v = [o.matrix_world @ Vector(c) for o in objects for c in o.bound_box if "Trunk" in o.name]
