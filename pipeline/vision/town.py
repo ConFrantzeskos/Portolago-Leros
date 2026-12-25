@@ -260,6 +260,41 @@ class Field:
         return o
 
 
+def close_gap(group, hills, x0, y0, x1, y1, step=2.0):
+    """The island's surface has a pit where a plot was once cut out for a separate model. Carry the hillside across it."""
+    tree, down = tree_of(hills), Vector((0, 0, -1))
+    x, y = np.arange(x0 - 6, x1 + 6.1, step), np.arange(y0 - 6, y1 + 6.1, step)
+    z = np.full((len(y), len(x)), np.nan)
+    for j, b in enumerate(y):
+        for i, a in enumerate(x):
+            hit = tree.ray_cast(Vector((a, b, 900)), down)[0]
+            z[j, i] = hit.z if hit and hit.z > -2.5 else np.nan
+    gap = np.isnan(z)
+    # A cell beside the rim may have caught the side of the pit.
+    near = grow(gap, 1) & ~gap
+    z[near & (z < np.nanmedian(z) - 12)] = np.nan
+    gap = np.isnan(z)
+    z[gap] = np.nanmean(z)
+    for _ in range(4000):
+        p = np.pad(z, 1, "edge")
+        z = np.where(gap, (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4, z)
+    use = grow(gap, 2)
+    gx, gy = np.meshgrid(x, y)
+    idx = np.arange(z.size).reshape(z.shape)
+    q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
+    q = q[(use[:-1, :-1] | use[:-1, 1:] | use[1:, 1:] | use[1:, :-1]).ravel()]
+    # It lies just over the rim and dips under the hill at its own edge.
+    lift = np.where(grow(gap, 1), 0.06, -0.10)
+    mesh = bpy.data.meshes.new("Hillside patch")
+    mesh.from_pydata(np.stack([gx, gy, z + lift], -1).reshape(-1, 3).tolist(), [], q.tolist())
+    mesh.polygons.foreach_set("use_smooth", np.ones(len(q), bool))
+    mesh.materials.append(max(hills, key=lambda o: len(o.data.polygons)).data.materials[0])
+    o = bpy.data.objects.new("Hillside patch", mesh)
+    group.objects.link(o)
+    print("GAP CLOSED", int(gap.sum() * step ** 2), "m2", z[gap].min().round(1), "to", z[gap].max().round(1), flush=True)
+    return o
+
+
 # Surfaces -------------------------------------------------------------------
 
 def air(t, colour, far=11000):
@@ -1171,6 +1206,7 @@ def build(names):
     market()
     hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
     field = Field(hills)
+    close_gap(group, hills, 2180, -4200, 2240, -4160)   # south of the Casa Rossa
     quay(mats, group)
     line, side, strip = seafront()
     front, bay, yard = strip(0, WALK), strip(0, -26), strip(0, 45)
