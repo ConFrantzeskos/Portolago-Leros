@@ -871,12 +871,17 @@ def segment(job):
                              "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-threads", "2",
                              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)], stdin=subprocess.PIPE)
-    still = None
+    still, plume = None, None
+    if shot.get("smoke"):
+        import smoke
+        plume = smoke.Plume(np.array(shot["matrix"])[:3] @ np.array([*shot["smoke"], 1.0]))
     for f in range(first, last):
         t = shot["seconds"] * f / total
         lin = still if still is not None else rebuild(folder, shot, t, width)
         if f == first and len(shot["times"]) == 1 and len(shot["keys"]) == 1 and np.array_equal(lin, rebuild(folder, shot, t + 0.7, width)):
             still = lin   # a camera on its tripod with no water in view: only the grain moves
+        if plume:
+            lin = smoke.lay(lin, plume, f, camera(shot, t), shot)
         pipe.stdin.write(develop(lin, a + (b - a) * f / total, shot.get("warmth", 0.0), seed=f, colour=shot.get("colour", 0.95)).tobytes())
     pipe.stdin.close()
     if pipe.wait():

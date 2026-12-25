@@ -176,7 +176,7 @@ FILM = [
     # War ---------------------------------------------------------------------------------------------------------------
     dict(shot="lago-26", join="dip", site="church", seconds=9, keys=[(0, (-10.0, -21.6, 1.35), (2.4, 2.0, 9.0), 20), (9, (-10.9, -20.7, 1.35), (2.3, 2.0, 9.0), 20)], hour=15.3, sky="high", count=4, **COOL,
          text=[(1, 8.3, "In October 1940 British bombs hit the church, finished only the year before. The Italians counted thirty-four dead.", "F28 F80")]),
-    dict(shot="lago-27", join=1.0, site="villa-03", seconds=9, day="1943-09-08", keys=[(0, (25.12, 1.56, 1.50), (24.09, 4.10, 1.60), 48), (9, (25.02, 1.80, 1.50), (24.06, 4.10, 1.60), 48)], hour=18.35, sky="dusk", lamps=1.0, trim=-0.8, count=4, sea=0.0, wind=0.0, focus=(4.0, 2.55), smoke=1.0,
+    dict(shot="lago-27", join=1.0, site="villa-03", seconds=9, day="1943-09-08", keys=[(0, (25.12, 1.56, 1.50), (24.09, 4.10, 1.60), 48), (9, (25.02, 1.80, 1.50), (24.06, 4.10, 1.60), 48)], hour=18.35, sky="dusk", lamps=1.0, trim=-0.8, count=4, sea=0.0, wind=0.0, focus=(4.0, 2.55), smoke=(24.598, 2.684, 1.402),
          text=[(1, 8.4, "On the evening of 8 September 1943 the wireless said that Italy was out of the war. The Greek churches rang their bells until late.", "F81")]),
     dict(shot="lago-28", site="market", like="lago-14", seconds=8, keys=RING, hour=10.2, sky="high", trim=0.65, count=1, floor=2.12, gloss=0.6, **COOL,
          cast=through(("british", W1, 1.8, 0.0), ("british2", W2, 1.5, 0.8), ("sailor_blue", W3, -0.6, -0.1), ("soldier2", W4, -0.9, 0.7), start=0.6)
