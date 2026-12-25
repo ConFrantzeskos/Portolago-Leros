@@ -77,15 +77,15 @@ class Mesh:
 
 
 def build(seed=1, *, older=False):
-    """The stage calls build(). Use older=True only for an earlier drainage planting."""
+    """The stage calls build(). Use older=True for the earlier planting at the naval base."""
 
     rng = Random(seed)
     rand = rng.uniform
     tree = Mesh()
-    height = rand(8.25, 9.66) if older else rand(5.45, 5.94)
+    height = rand(12.15, 14.55) if older else rand(5.45, 5.94)
     phase = rand(0, tau)
-    span_factor = 1.58 if older else 1
-    girth = 2.03 if older else 1
+    span_factor = 1.84 if older else 1
+    girth = 2.04 if older else .83
     lean = side(phase) * rand(.12, .42) * span_factor
 
     def trunk(z):
@@ -132,7 +132,7 @@ def build(seed=1, *, older=False):
     def blade(p, a, fresh):
         # A curved blade hangs from a narrow petiole. Both sides of the
         # midrib turn about it independently of the neighbouring leaf.
-        l = rand(.142, .219) if older else rand(.107, .202)
+        l = rand(.156, .224) if older else rand(.107, .202)
         half = min(.017, l*rand(.069 if older else .055, .107))
         off = side(a+pi/2)
         turn, roll = rand(-.053, .053), rand(-1.16, 1.16)
@@ -143,7 +143,7 @@ def build(seed=1, *, older=False):
         fold = normal*cos(roll) - off*sin(roll)
         rows = []
         # Spend more faces on sprays than on individual leaves in the older canopy.
-        outline = ((0, .021), (.23, .88), (.44, 1), (.73, .60), (1, .012)) if older else (
+        outline = ((0, .021), (.29, 1), (.63, .76), (1, .012)) if older else (
             (0, .021), (.092, .27), (.22, .84), (.39, 1), (.62, .79), (.83, .41), (1, .012))
         for t, width in outline:
             mid = p + forward*(t*l) + off*(turn*t*(1.5*t-.60)) - UP*(.29*l*t*t)
@@ -154,7 +154,8 @@ def build(seed=1, *, older=False):
 
     def spray(p, a, vigour):
         # Several tips grow from the same spur. Leave the sky between spurs.
-        for turn in ((-.98, -.34, .29, .97) if older else (-.83, .08, .82)):
+        angles = (-1.18, -.55, .02, .58, 1.12) if older else (-.83, .08, .82)
+        for turn in angles:
             angle = a + turn + rand(-.32, .32)
             tip = branch(p, side(angle)*rand(.14, .36), rand(-.46, .08)+vigour,
                          rand(.022, .10), .0025, 6, 3, 2)
@@ -165,14 +166,14 @@ def build(seed=1, *, older=False):
                     blade(tip[i], twist+i*GOLDEN+pi, i == 6)
 
     count = 22 if older else 18
-    first = 2.12 if older else 1.55
+    first = 4.12 if older else 1.55
     for i in range(count):
         f = i/(count-1)
         z = first + (height-first)*f + (rand(-.093, .093) if i < count-1 else 0)
         a = phase + GOLDEN*i + rand(-.43, .43)
         # Open the lower storey. The leader and its rivals seek the light.
         reach = (1.36-.99*f**2) * rand(.59, 1.23) * span_factor
-        rise = min(height-z+.29, rand(.52, 1.63)*span_factor)
+        rise = min(height-z+.29, rand(.52, 1.63)*span_factor + (1.5*(1-f) if older else 0))
         arm = branch(trunk(z), side(a)*reach, rise, rand(.06, .37),
                      (.026-.021*f)*girth, 12, 9, 0 if f < .79 else 1)
         for j in range(6):
