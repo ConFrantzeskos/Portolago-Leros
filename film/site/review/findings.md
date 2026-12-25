@@ -22,6 +22,12 @@ On a fresh load press Right four times from the same plate. The fifth slot of 63
 
 `film/site/pack.py` → `fresh`, `site.js` → `picture`. Keep an existing large and 800 px market photograph newer than its source. Repack. The new 1600 px file is never made. Serve those two sizes at 1920 × 1080 and go to `#buildings`. Chromium requests `market-square-1600.jpg`, reports a complete image of natural width zero and removes the availability message. The large picture is sitting on the server. Test all three paths for freshness (extends 28). Advertise only the widths that actually exist, including on the story plates. Test old output plus an interrupted upgrade.
 
+### 43 · The moving layers have no scene instructions in a fresh clone — high
+
+`pipeline/vision/alive/probes.py:45`, `layer.py:213`, `flag.py:140`. At `6565aa8` list `git ls-tree -r HEAD -- pipeline/vision/alive/scenes` in a checkout of that revision. Empty. The probe glob finds zero moving jobs. Run the input reads alone for 05 and 33 and both raise FileNotFoundError. The separate flag path also fails. Five layers in `make.py` depend on this folder. Two of the new story pictures require completed 05 and 33 clips. A local render machine may have the missing inputs. The clone cannot reconstruct them.
+
+`pipeline/.gitignore` excludes all JSON. Add `!vision/alive/scenes/*.json` below that rule, restore the five **prop-only** manifests and the 33 flag description from the reviewed project data, and check all six before launching any job. If generated, ship the generator and invoke it in the build instructions instead. Reject obsolete human cast entries.
+
 ### 21 · The upload instructions lose every film — high
 
 `pipeline/vision/SECOND_MACHINE.md` §7 passes `out/page` to both encoders. Follow the resulting filenames for the first walk. `cut.py` writes `page/walks/market.mp4`, while `site.js` asks for `page/media/walks/market.mp4`. The same extra level is missing for the main film and all posters. Running `pack.py` against an empty input tree creates only `media/stills`, leaving the discrepancy intact. Pass `out/page/media` to **both** encoders, keep `out/page` for the packer, and stage only the web derivatives. Check 20 video URLs and 20 posters from the actual upload root. Keep intermediate WAVs and 4K masters out of the upload.
@@ -121,6 +127,18 @@ Shots 29–30. The second caption runs to 170 characters in 7.5 seconds, nearly 
 `style.css` → `.cover-picture`, `.reel .frame`. At 390 × 844 the full-bleed cover can show only 26% of the width of a 16:9 poster. A clock and its shadow can be on opposite sides of the crop. In a 1920 × 720 frame the entry holds a 1700 × 956 plate in 1700 × 662, cutting away about 31% of its height. Give the cover its own portrait composition or move its type off the image. Keep entry plates whole with automatic height or `object-fit:contain`. Check cornices and pavement together before signing off.
 
 ## Other reproducible code faults
+
+### 44 · A half-written clip stops all remaining stills — high, reproduced
+
+`film/site/pack.py` → `moment`, `main`. Put an empty `keys/clips/lago-02.mp4` under an otherwise empty input root. The decoder cannot read the requested frame. `moment` returns None and `save` raises AttributeError at `im.height`. Release the capture in a finally block. Assign `frame = moment(clip, t)`, report the shot and time and continue if it is None. Summarise failures with non-zero status at the end. Publish finished clips by atomic rename.
+
+### 45 · The media check misses the film plate and can change its denominator — high
+
+`site.js` → `check`, `buildCover`, `buildFilms`. At 1920 the empty checkout returned “0 of 838”. With stand-in 800 px and full plates and selected 1600 px views it counted 841. Removing the failed cover before `check()` drops its three paths. In the second case the missing list omitted `media/stills/film-1600.jpg` even though the film section requested it. Count a set of URLs from the delivery specification before any DOM removal. Include the film lead and any enabled comparison pairs. Several margin plates are already in the building list. Count them once and require the same denominator on an empty and a full server.
+
+### 51 · The uploader also takes four orphan archive files — high
+
+`ec12ec5`, `film/site/pack.py` → `main`. The site has 35 distinct archive figures and 35 corresponding entries in `archive/list.csv`. The directory has **37** full JPEGs plus 32 derivatives (12,113,076 bytes total). Both widths of `market-front` and `lepida-command` are unlisted. With an empty render folder all four still reach the output. Extend 30’s allowlist with a release check that rejects unapproved media and compares the delivery list with the actual folder. Remove the reproductions from publication under 46. Documentation saying the packer supplies every medium also needs the separate film steps in 21.
 
 ### 28 · A stopped run cannot repair its own photographs — high
 
