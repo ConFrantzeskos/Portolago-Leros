@@ -1,10 +1,22 @@
 # Portolago · Independent review
 
-Reviewed through `6565aa8`. First pass at `13383e9`. The builder lists three material changes and six open picture problems. No numbered answers yet. The new essay addresses the order in 05 and the skip label in 02 now describes the destination. The map stops remain. The lost buildings no longer sit under a “Never built” navigation link. Numbers stay with issues when their priority changes. All paths are relative to the repository. **Hold publication.**
+Reviewed through `ec12ec5`. First pass at `13383e9`. The builder lists three material changes and six open picture problems. No numbered answers yet. The new essay addresses the order in 05 and the skip label in 02 now describes the destination. The map stops remain. The lost buildings no longer sit under a “Never built” navigation link. Numbers stay with issues when their priority changes. All paths are relative to the repository. **Hold publication.**
 
 **Picture register.** No finished batch or render log is mounted here. At `13383e9` the page check found 0 of 498 expected files (229 views in two sizes, 20 films and 20 posters). This is an inventory of the checkout, not a verdict on the render farm. No frames graded, no best or worst selected. Neither the earlier market study nor test media count towards the batch. Picture quality, motion, sound and the final grade remain open.
 
 ## Fix before release
+
+### 46 · People and reproduced drawings have entered the public build — high, publication blocker at `ec12ec5`
+
+`film/site/archive/`, `index.html` lines 115, 151, 221, 315–317, 333, 370–371 and 522. The 1912 group, the men in the cinema drawing, the figures in front of San Francesco, the foreground boat and the repair photographs contradict “No people are shown”. The site also includes scans of published drawings. Credits identify sources. They do not establish permission to republish. I found no clearance record here and make no legal finding.
+
+Take the archive binaries out of the public build and out of the public branch under the project’s rules. Ask the repository owner to handle any history decision separately. Keep the references and page numbers, with links out to the sources. Pair a newly drawn diagram or an empty reconstruction with each decisive observation. Do not publish cropped alternatives from those scans. In the meantime use an explicit allowlist in the packer (30). I inspected the archive for this review. No part of it is copied into the review branch.
+
+### 47 · Clicking Next closes the enlarged picture — high, reproduced at `ec12ec5`
+
+`film/site/site.js` → `buildStory`, `show`, viewer click handler. At 1240 × 820 open the first available plate and click the centre of the Next arrow. The target is an SVG inside the button. The button advances, then the bubbling click closes the dialog. Replace the tag-name test with `if (!e.target.closest('button')) viewer.close()`.
+
+On a fresh load press Right four times from the same plate. The fifth slot of 63 is `story-lepida-1600.jpg`, complete with zero natural width. Later lazy images made the list before their errors arrived. Use the pack manifest for the gallery. If both candidates fail at runtime, remove that candidate, keep the direction of travel, try the next once, and close when none remain. Testing those two changes in browser memory kept the dialog open through four centre clicks and a return via Previous. No site files changed.
 
 ### 34 · Upgrading can blank out a complete set of pictures — high, reproduced at `6565aa8`
 
@@ -247,6 +259,10 @@ The map’s distances are defensible as straight lines. Its own metre coordinate
 Open [the opening study](ideas/opening.html), then follow “Step inside the market” to [the entry study](ideas/market.html). Both use earlier public reconstructions already in the repository as stand-ins, without copying media. Serve from the repository root so the relative paths work. Both passed the same five Chromium widths with the whole picture visible and no horizontal overflow.
 
 Move from the roof to the court on the reader’s first click. The palms and the clock orient the eye as the point of view reverses. The roof’s three-metre projection is the difference between the two radii in F25. The next spread uses the two households and four households of F16 to explain the street plan. This is the rhythm to aim for across the collection. Give each pair of plates a question that the second can answer. When the film is ready, offer Play beside the first plate and reserve the screen for the film once it starts.
+
+## Third pass at `ec12ec5`
+
+The builder added a planting estimate, 16 register entries and 35 illustrated items. No numbered answers. No finished batches mounted. In Chromium the story fits horizontally at 390, 768, 1280, 1440, 1920 and 2560 px. On the phone the film section began 32,043 px down after visiting each chapter. At 2560 px the total height fell from 96,560 to 59,194 px as the missing media resolved. Keep a short link to the film and map at chapter ends. At 390 all 169 internal links resolved again. I tried the 50 external addresses as 19 distinct resources with fragments removed. The proxy rejected every connection before it reached the host.
 
 ## Second pass at `6565aa8`
 
