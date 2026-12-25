@@ -295,6 +295,41 @@ def close_gap(group, hills, x0, y0, x1, y1, step=2.0):
     return o
 
 
+def tuck(field, earth, houses):
+    """Keep the ground below every indoor floor, and return the cells that lie indoors so that nothing is planted there."""
+    me = earth.data
+    v = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3)
+    at = {(round((x - X0) / STEP), round((y - Y0) / STEP)): i for i, (x, y, _) in enumerate(v)}
+    indoors = set()
+    for objects in houses:
+        tree = tree_of(objects)
+        if not tree:
+            continue
+        p = np.array([o.matrix_world @ Vector(c) for o in objects for c in o.bound_box])
+        floor = {}
+        for i in range(int((p[:, 0].min() - X0) / STEP), int((p[:, 0].max() - X0) / STEP) + 2):
+            for j in range(int((p[:, 1].min() - Y0) / STEP), int((p[:, 1].max() - Y0) / STEP) + 2):
+                k = at.get((i, j))
+                if k is None:
+                    continue
+                low, face, *_ = tree.ray_cast(Vector(v[k]) + Vector((0, 0, 0.12)), Vector((0, 0, -1)), 0.24)
+                if low is None or face.z < 0.7:
+                    continue
+                over = tree.ray_cast(low + Vector((0, 0, 0.02)), Vector((0, 0, 1)), 30)[0]
+                if over is not None and over.z - low.z > 1.8:
+                    floor[i, j] = k, low.z
+        for (i, j), (k, z) in floor.items():
+            deep = all((i + a, j + b) in floor for a in (-1, 0, 1) for b in (-1, 0, 1))
+            v[k, 2] = min(v[k, 2], z - (0.15 if deep else 0.03))
+        indoors |= set(floor)
+    me.vertices.foreach_set("co", v.ravel())
+    me.update()
+    print("TUCKED", len(indoors), "cells", flush=True)
+    return indoors
+
+
 # Surfaces -------------------------------------------------------------------
 
 def air(t, colour, far=11000):
@@ -1360,6 +1395,9 @@ def build(names):
         skirt(o)
     net.lay(group, mats)
     earth = field.mesh(group, town_earth())
+    houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]
+    for i, j in tuck(field, earth, houses):
+        field.kind["built"][j, i] = True
     ground = tree_of([earth])
     skirt(earth)
     garden = Garden(field, tree_of(hills), group, sight, eyes)

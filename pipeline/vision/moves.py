@@ -108,7 +108,7 @@ EXTRA = [
     # Past the corner, so that the shaded end gives the sunlit fronts some depth.
     shot("airmen-1-front", "airmen", 8, [(0, (-11.0, -18.5, 1.6), (12.0, 0.0, 5.6), 27), (8, (-6.0, -16.5, 1.6), (15.0, 0.0, 5.6), 27)], 17.0, "1939-03-28", sky="blue"),
     shot("airmen-2-officers", "airmen", 8, [(0, (49.0, -15.0, 1.7), (33.0, 0.4, 4.2), 28), (8, (44.6, -13.6, 1.7), (30.5, 0.4, 4.2), 28)], 14.4, "1939-03-28", sky="blue"),
-    shot("hospital-3-stair", "hospital", 8, [(0, (-3.9, -26.0, 5.85), (2.4, -14.4, 4.5), 19), (8, (-2.9, -25.6, 5.85), (3.0, -14.4, 4.5), 19)], 8.4, sky="high", trim=0.2),
+    shot("hospital-3-stair", "hospital", 8, [(0, (-3.9, -26.0, 5.85), (2.4, -14.4, 4.5), 19), (8, (-2.9, -25.6, 5.85), (3.0, -14.4, 4.5), 19)], 8.4, sky="high", trim=1.0),
     shot("villa-03-living", "villa-03", 8, [(0, (25.4, 0.95, 2.08), (20.8, 3.30, 1.55), 22), (8, (24.5, 1.35, 2.05), (20.4, 3.4, 1.6), 22)], 10.0, sky="clear", trim=0.1),
     shot("workers-13-kitchen", "workers-13", 12, [(0, (1.25, 2.1, 2.45), (3.7, 4.5, 1.70), 20), (12, (1.55, 2.35, 2.42), (3.75, 4.5, 1.75), 20)], 15.5, sky="high", trim=1.7, warmth=-1.0),
     shot("school-2-portico", "school", 8, [(0, (51.0, 5.6, 2.25), (51.0, 17.5, 2.3), 26), (8, (51.0, 8.6, 2.25), (51.0, 20.0, 2.35), 26)], 12.6, sky="clear", trim=0.3, warmth=-1.0),
@@ -126,11 +126,15 @@ EXTRA = [
 # With the sun straight behind the lens a building looks flat. These hours bring it 20 to 60 degrees to one side.
 RAKING = {
     "barracks-1-quay": (9.75, "1939-03-07"), "barracks-3-wing": (9.75, "1939-03-07"), "casarossa-1-front": (9.9, "1939-03-07"), "gonia-1-customs": (10.0, "1939-03-07"),
-    "hospital-1-approach": (10.0, "1939-03-07"), "hotel-1-square": (15.8, "1939-03-07"), "customs-1-approach": (14.5, "1939-03-21"), "club-1-landing": (15.2, "1939-03-21"),
+    "hospital-1-approach": (10.0, "1939-03-07"), "hospital-4-court": (14.3, "1938-04-21"), "hotel-1-square": (15.8, "1939-03-07"), "customs-1-approach": (14.5, "1939-03-21"), "club-1-landing": (15.2, "1939-03-21"),
     "palazzina-05-walk": (14.2, "1939-03-07"), "palazzina-07-walk": (14.2, "1939-03-07"), "palazzina-08-walk": (15.4, "1939-03-21"),
     "villa-03-street": (9.75, "1939-03-07"), "workers-13-walk": (16.2, "1939-03-21"), "querini-2-under-the-canopy": (10.4, "1938-04-21"), "querini-3-sea-front": (10.4, "1939-03-07"),
     "balilla-1-arches": (15.2, "1939-03-21"), "townhall-1-piazza": (11.2, "1939-03-07"),
 }
+
+
+# How far each picture is opened (+) or held back (-) in the print, in stops.
+PRINT = {"store-2-inside": 1.4, "customs-3-entrance": 0.3, "market-3-ring": 0.3, "hotel-1-square": -0.2, "regina-1-approach": -0.2, "villa-03-street": -0.2}
 
 
 def own_moves(sites):
@@ -140,7 +144,7 @@ def own_moves(sites):
         for s in note["shots"]:
             light = s.get("light", {})
             keys = [tuple(k) for k in s["keys"]]
-            out[s["shot"]] = shot(s["shot"], site, keys[-1][0] or 8, keys, *RAKING.get(s["shot"], (light.get("hour", 16.0), light.get("day", "1939-03-28"))), sky=light.get("sky") or "blue", trim=0.0, **{k: s[k] for k in ("stops",) if k in s}, **({"lamps": 1.0} if s.get("lamps") else {}))
+            out[s["shot"]] = shot(s["shot"], site, keys[-1][0] or 8, keys, *RAKING.get(s["shot"], (light.get("hour", 16.0), light.get("day", "1939-03-28"))), sky=light.get("sky") or "blue", trim=PRINT.get(s["shot"], 0.0), **{k: s[k] for k in ("stops",) if k in s}, **({"lamps": 1.0} if s.get("lamps") else {}))
     return out
 
 
