@@ -4,9 +4,31 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Passes 4–8 (in progress):** Next up in sequence: `languages.md` (native Italian & Greek review + 10% re-check of `claims.csv`), `dimensions.csv` (model vs. drawings/tables), `writing.md` (British English prose), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
+- **Passes 5–8 (in progress):** Next up in sequence: `dimensions.csv` (model vs. drawings/tables), `writing.md` (British English prose), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
 - **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills, National Printing House ΦΕΚ Α 248/28.09.1948 text.
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E6 — 25 December 2026 (`languages.md` pushed + 10% Pass 1b re-check)
+
+**Pushed in this commit:** `film/site/review/evidence/languages.md` — full native-level Italian and Greek review of `index.html`, `places.json`, and all 39 cues of `captions/portolago-film.{it,el}.vtt` (with three-language parity against `en.vtt`).
+
+**Highest-priority language fixes:**
+1. **`el.vtt` C1:** `Όσα στέκονται στους δρόμους είναι φανταστικά.` → `φανταστικά` means *"fantastic/wonderful"* in Greek; replace with `Όσα εμφανίζονται στους δρόμους αποτελούν υποθετική αναπαράσταση.` (or `Όσα βλέπετε στους δρόμους είναι υποθετικά.`).
+2. **`it.vtt` T11:** `Dei sette edifici della via dei negozi, i greci li possedevano tutti tranne uno.` → anacoluthon; replace with `Tutti i sette edifici della via dei negozi, tranne uno, appartenevano a greci.`
+3. **`it.vtt` T35:** `Le sue classi si tenevano sopra il mercato.` → `classi` means student groups/rooms, not lessons; replace with `Le lezioni si tenevano sopra il mercato.`
+4. **`el.vtt` T23:** `ώς αργά` → remove accent (`ως αργά` or `μέχρι αργά`). **`index.html` L150:** `το ποταμό` → `τον ποταμό` (keep Lerian `ούλους`).
+5. **1938 building names & accents (`places.json`, `index.html`):** `Infermeria Autonoma Regia Marina` (not *Ospedale della Marina*), `Cinema-Teatro Roma`, `Scuola elementare e asilo`, `Circolo Ufficiali della Regia Marina`, `Gonià`, and `Merikià`.
+
+**Pass 4 adversarial re-check of 10% (5/46) of Pass 1b `holds` claims (per `antigravity.md`):**
+- **C005 (12 May 1912):** Holds — *Enciclopedia Italiana* (Treccani, *Lero*) confirms landing on 12 May 1912 by sailors of *R.N. San Marco*.
+- **C029 (Decree 149, 21 July 1937):** Holds across Greek historical press; Italian text queued in GAK Rhodes letter.
+- **C035 (Oct 1940 raid, Bulletin 129):** Holds — *Il Resto del Carlino* (15 Oct 1940) prints Bollettino n. 129 of 14 Oct 1940 alongside RN HMS *Illustrious* night raid of 13–14 Oct.
+- **C050 (Psychiatric colony):** Page holds, **and caught a nuance in `facts.csv` F47:** F47 says *"early 1958"*, whereas KoiSPE Dodecanese and hospital histories confirm first patient admissions took place on **3 July 1958** (after Royal Decree of 18 March 1957, ΦΕΚ Α 76/07.05.1957).
+- **C063 (Partheni junta camp):** Page holds (no closing year stated), **and caught a source discrepancy:** AIAL writes `1967–1970`, whereas Hellenic Open University thesis (Lampropoulou 2024) and Makis Solomos (`hal-02924146`) confirm the Leros junta camps closed at **Easter 1971**.
+
+Moving immediately to **Pass 5 (`dimensions.csv`)**.
 
 ---
 
