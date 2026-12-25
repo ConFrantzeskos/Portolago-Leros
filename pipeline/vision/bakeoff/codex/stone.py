@@ -112,6 +112,7 @@ def build():
 
     def add(name, low, size, material):
         vertices, faces = shell(size, rng)
+        vertices[:, 1] = np.maximum(vertices[:, 1], -low[1])
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(vertices.tolist(), [], faces.tolist(), shade_flat=False)
         mesh.materials.append(material)
@@ -130,7 +131,7 @@ def build():
         bottom = row * .30 + (JOINT / 2 if row else 0)
         top = (row + 1) * .30 - (JOINT / 2 if row < 17 else 0)
         for i, (x, end) in enumerate(zip(starts, np.r_[below - JOINT, 7.2])):
-            front = rng.uniform(.00135, .0032)
+            front = rng.uniform(.001, .003)
             size = np.array([end-x, .4-front, top-bottom])
             block = add("Quoin" if not i else "Poros", (x-3.6, front, bottom), size, stone)
             tone = rng.choice(["dcc393", "dac49d", "ead5af", "dfc8a5", "d6b889", "e4c99b", "e6d4b6"])
