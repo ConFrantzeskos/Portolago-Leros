@@ -6,6 +6,34 @@ Reviewed through `13383e9`. No builder replies yet. Numbers stay with issues whe
 
 ## Fix before release
 
+### 21 · The upload instructions lose every film — high
+
+`pipeline/vision/SECOND_MACHINE.md` §7 passes `out/page` to both encoders. Follow the resulting filenames for the first walk. `cut.py` writes `page/walks/market.mp4`, while `site.js` asks for `page/media/walks/market.mp4`. The same extra level is missing for the main film and all posters. Running `pack.py` against an empty input tree creates only `media/stills`, leaving the discrepancy intact. Pass `out/page/media` to **both** encoders, keep `out/page` for the packer, and stage only the web derivatives. Check 20 video URLs and 20 posters from the actual upload root. Keep intermediate WAVs and 4K masters out of the upload.
+
+### 22 · The school disappears on “Here it is” — high, reproduced with a test mesh
+
+`pipeline/vision/lago.py` → `WITHOUT`, `farm.py` → `left_out`, `film/short/cut.py` → `film_frames`. With an identity site transform and a 28.5 × 14.3 × 8.95 m school box, 39 retains the mesh and 39b excludes it. The actual mix takes a white building pixel from 255 at 0 s to 0 at 7 s. The script calls for the reverse. The Ginnasio walk also ends on the empty 39b. Move the `("@ginnasio",)` exclusion from `lago-39b` to `lago-39` and invalidate both takes, the walk and the film. If using existing takes, reverse just this pair in the mix and end the walk on 39 instead. Keep the town hall disappearance in its present direction.
+
+### 23 · All Greek letters become the missing character — high, reproduced
+
+`film/short/cut.py` → `face`, `set_line`, `film_titles`. At 36 px, the size and bytes of `face(36).getmask(ch)` match the missing glyph U+FFFF for **all 55 distinct Greek letters** used in the titles. None of the English or Italian characters failed that test. The burned-in Greek film cannot be released with this face. Use a licensed Greek face covering all the accents, pass it to both measurement and drawing, and reject any missing code point before encoding. The three web VTT files separately match the generator.
+
+### 24 · The film check passes without either transformation — high, reproduced
+
+`cut.py` → `survey`, `film_frames`, `exactly`. Provide just the 42 primary filenames, with a probe returning each expected frame count at 1920 × 1080 and 24 fps. The error list is empty without 36b or 39b. The missing files silently cancel both dissolves. Even `list(exactly(iter([1]), 216, "lago-36b.mp4"))` returns 216 frames, holding one for 215 extra frames despite `HOLD = 12`. Validate every `into[0]` against its owning cut as a required input. Fail the final cut on missing media, bad rate or short reads beyond HOLD. Allow deliberate still cards only for drafts.
+
+### 25 · A named retry can replace the marsh with an ordinary town render — high
+
+`pipeline/vision/farm.py` → `jobs`. Pass `["lago-02"]` with that shot in the table and count 1. The only job is a normal key at 2400 px. It can enter the ordinary clip queue, after which `alive/make.py` skips the existing MP4. Requesting 09 by name gives only a key, which the queue excludes, leaving no composite. In the named branch yield a key only outside SCENES. For SCENES or LAYERS also yield a named alive job, pass the name to `alive/make.py` and check the resulting clip. Test 02 → alive only, 09 → key then alive, 14 → key only. Recheck the marsh for any town planting before accepting it.
+
+### 26 · The new palms evade the pre-town filter — high for visibility flags
+
+`town.py` → `palms` links “Palm 1 of the court” and street palms such as “Palm 3” to Setting. Run the actual `alive/probes.py` LATER pattern on either name and `shoot.BUILT` on Setting. All miss, although the former Phoenix names matched. The marsh probes retain later planting. Add `^Palm [0-9]+\\b` to LATER or tag these objects as post-drainage and exclude by tag. Invalidate both marsh probes when fixed. Red gum names match the current filter. No claim about a visible silhouette without the frame.
+
+### 27 · Loose rocks are still scattered inland — high for placement code
+
+`town.py` → `plant_town`, `Garden.spread`. With one candidate at grid (2650, −3500), height 12 m and seed 1938, a “Rough ground” rock is accepted. The rough-ground and hill loops explicitly request loose rocks and boulders. The bank limits in `stones.py` never reach these paths. Remove free rock and boulder instances from the inland scatter lists, including loose stone and pebble scatters under the strict brief. Keep the continuous hillside surface. Allow loose material only via the surveyed bank and test its two landing gaps.
+
 ### 10 · The surrender runs backwards — high
 
 `film/short/script.md`, shots 32–35, and the English titles in `pipeline/vision/lago.py`. F85 dates the surrender to 16 November. F86 dates the flag to dawn on the **17th** and cannot identify the precise barracks. “On the last morning” before the dated market shot makes the act a last stand. It was an act after defeat. Cut 32 → 34 → 33 → 35. Over the wire use “16 November 1943. The garrison surrendered.” Over the flag use “At dawn next day, sailors climbed onto a barracks roof to take down the Italian flag.” Carry the veterans’ account into the loaf without converting an estimate into a stopwatch (F88). “Italian prisoners remembered five days without rations. Islanders brought them food.”
@@ -49,6 +77,32 @@ Shots 29–30. The second caption runs to 170 characters in 7.5 seconds, nearly 
 ### 04 · The picture is cropped before it can be read — high for geometry, judgement for composition
 
 `style.css` → `.cover-picture`, `.reel .frame`. At 390 × 844 the full-bleed cover can show only 26% of the width of a 16:9 poster. A clock and its shadow can be on opposite sides of the crop. In a 1920 × 720 frame the entry holds a 1700 × 956 plate in 1700 × 662, cutting away about 31% of its height. Give the cover its own portrait composition or move its type off the image. Keep entry plates whole with automatic height or `object-fit:contain`. Check cornices and pavement together before signing off.
+
+## Other reproducible code faults
+
+### 28 · A stopped run cannot repair its own photographs — high
+
+`farm.py` → `main`. Start the view job with only its NPZ present. A stubbed run skipped development and reached “ALL DONE”. The real packer requires JSON as well. Separately, supply `views/market-air.npz`, its JSON and a newer large JPEG but no thumbnail. The packer reported one picture and wrote no thumbnail. Resume from an existing valid NPZ, rebuilding missing JSON and PNG via temporary files and atomic replacement. In `pack.py` regenerate if **either** JPEG is missing or stale. Include metadata and crop changes in the freshness test.
+
+### 29 · Failure still looks like success to automation — high
+
+`shoot.py` → `main` with an empty site catalogue and job `missing:front 1920 64` prints a KeyError, then returns normally. `farm.py` catches job errors and still logs “ALL DONE”. `film/short/buildings.py` with all market inputs present and a stub encoder returning 1 prints FAILED then “ALL CLIPS WERE THERE” and exits successfully. Collect failed jobs, continue independent work, then raise on a non-empty failure list. Check child return codes and output files, including the posters. A newer market MP4 with no poster currently skips the encoder too.
+
+### 30 · The uploader includes review material — high, reproduced
+
+`film/site/pack.py` → `main`. Pack the review checkout to an empty folder. The output includes this file and the layout studies, whose relative image links cannot work in that bundle. The recursive copy will also pick up stray files added under the site. Allow only `index.html`, `style.css`, `site.js`, `places.json`, the licensed font files and captions. Stage media separately. Assert that no review directory enters the upload.
+
+### 31 · A poster cut from a dissolve changes between exports — high
+
+`cut.py` → poster-only start index. Feed constant single-byte frames 16 and 224 for shots 01 and 02. At 11 s (frame 264), the full sequence yields 75 and `--poster-only --poster 11` gives 224. Shot 02 starts at 252 with 36 frames of overlap. When `poster[0] < CUTS[start].start + CUTS[start].mix`, start one cut earlier, bounded at zero, and use that earlier start frame for enumeration.
+
+### 32 · Camera clearance uses the previous film — high for omitted coordinates
+
+`pipeline/vision/moves.py` → `eyes` visits FILM + EXTRA. The live table also includes `lago.shots(shot)`. Test for shot 03’s first grid position (2906.6, −3924.6, 4.2) in `moves.eyes({})`. It is absent despite being inside the town and below 14 m. The planting and furnishing passes cannot protect that camera. Include the current film moves in the surveyed iterator, excluding separately composited scenes. Test each low, in-bounds camera against the clearance list. This demonstrates an omission, not a proven branch in the lens.
+
+### 33 · The written script identifies the wrong barracks — high
+
+`film/short/script.py` → `SEEN["lago-20"]` says “infantry barracks”. The active shot’s site is `barracks`, the sailors’ building, also used by `buildings.py`. The infantry site is `regina`. Change the line to “The sailors’ barracks, seen from the quay.” Regenerate the script. At the same time remove the F-only filter from the facts assertion for ordinary captions. The missing B12 in 13 currently passes unnoticed.
 
 ## Reading and navigation
 
