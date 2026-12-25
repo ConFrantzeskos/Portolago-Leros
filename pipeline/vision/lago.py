@@ -77,7 +77,7 @@ def procession():
         + group(16.6, 4.7, 1.12, ("man_linen", "07_04", 0, 0), ("officer_navy", "07_03", 0.05, 0.75))
         + group(17.6, 2.6, 1.0, ("wife_white", "12_01", 0, 0), ("girl", "12_03", 0.1, 0.6))
         + [stand(2771.0, 1.0, "sailor_navy", "40_10", 205), stand(2770.1, 1.15, "sailor_blue", "40_11", 150), stand(2758.2, 0.95, "widow", "40_12", 190), stand(2752.0, 1.0, "man_dark", "40_10", 170), stand(2751.1, 1.2, "man_grey", "40_11", 110)]
-        + [dict(prop="balilla black", path=[(2728, -3930.2), (2760, -3932.6), (2806, -3944.6)], times=[7.0, 12.0, 19.0])]
+        + [dict(driver=True, prop="balilla black", path=[(2728, -3930.2), (2760, -3932.6), (2806, -3944.6)], times=[7.0, 12.0, 19.0])]
     )
 
 
@@ -220,12 +220,13 @@ FILM = [
 ]
 
 # Nobody is seen in the film for now. The marks above stay, with the cameras and distances, for figures added later by other
-# means. What runs, sails, flies or is parked stays in.
+# means. What runs, sails, flies or is parked stays in, except a car
+# that would pass near enough to show an empty seat.
 PEOPLE = False
 if not PEOPLE:
     for s in FILM:
         if "cast" in s:
-            s["cast"] = [c for c in s["cast"] if "who" not in c]
+            s["cast"] = [c for c in s["cast"] if "who" not in c and not c.get("driver")]
 
 # Objects left out of a shot, by the start of their names: the wing once it is lost, the school before it is drawn, and the sailors'
 # coats once the sailors have gone.

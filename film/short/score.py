@@ -143,7 +143,7 @@ def score():
     air("air over the parade ground", at(20), at(21, 6), lambda n, r: s.wind(n, r, 0.1, 0.3), -50, (0.4, 0.5))
     air("evening quay", at(22), at(24, 0.6), lambda n, r: s.surf(n, r, 0.8), -41, (0.6, 0.6))
     do("many feet", at(22, 0.2), at(23, 0.4), lambda r: distance(_crowd(at(23, 0.4) - at(22, 0.2), r, 9), 45, r), -46, (1.0, 0.8))
-    do("a car, slowly", at(22, 11.0), at(23, 2.0), lambda r: _car(at(23, 2.0) - at(22, 11.0), r, 4.6, 6.0), [(at(22, 11), -52), (at(22, 15.6), -35), (at(23, 2), -54)], (0.6, 0.8))
+    do("a car, a street away", at(22, 11.0), at(23, 2.0), lambda r: _car(at(23, 2.0) - at(22, 11.0), r, 4.6, 6.0), [(at(22, 11), -60), (at(22, 15.6), -46), (at(23, 2), -60)], (0.6, 0.8))
     air("swifts, last light", at(22, 2), at(23, 5), lambda n, r: s.swifts(n, r, [(3.0, 3, 1), (11.0, 3, -1), (17.5, 2, 1)], close=45), -44, (0.2, 0.5))
     do("the projector", at(24, 0.4), at(25, 1.0), lambda r: distance(s.projector(at(25, 1.0) - at(24, 0.4), r), 18, r), -41, (0.8, 0.8))
     do("feet on the cinema steps", at(24, 0.2), at(24, 8.6), lambda r: distance(_crowd(8.4, r, 5), 35, r), -46, (0.4, 0.8))

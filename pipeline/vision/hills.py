@@ -1,7 +1,10 @@
 """Shape the open hills round the bay: gullies, limestone crags and scrub, where the survey gives only smooth ground.
 
+    hills.measure(scene, shots, folder)                                write down the ground, what stands on it, and where the cameras go (inside Blender)
     python hills.py ground.npz footprints.npy eyes.json hills.npz      work out the shape (NumPy, Numba, SciPy)
     hills.build(scene, "hills.npz")                                    put it in the town (inside Blender)
+
+town.py does the first on its way, and the last if it finds hills.npz beside the town.
 
 The height data has a point every 25 metres or so. What lies between them is invented here, to match photographs taken
 from the quay: grey crags along the crests, brown gullied slopes below, dots of scrub, thicker where water gathers.
@@ -239,6 +242,48 @@ def surface():
     t.links.new(air(t, colour), b.inputs["Base Color"])
     t.link(t.bump(grit.outputs[0], 0.5, 0.5, t.bump(fine.outputs[0], 0.8, 1.6, bump)), b.inputs["Normal"])
     return t.mat
+
+
+GROUND = "Terrain display", "Southern terrain", "Shoreline"
+
+
+def measure(scene, shots, folder):
+    """Write ground.npz, footprints.npy and eyes.json: the surveyed ground, what stands on it, and every place a camera goes."""
+    import reel
+
+    V, F, n, feet = [], [], 0, []
+    for o in scene.objects:
+        if o.type != "MESH" or not len(o.data.vertices):
+            continue
+        m = np.array(o.matrix_world)
+        if o.name.startswith(GROUND) or (o.parent is None and o.instance_type != "FACES"):
+            v = np.empty(3 * len(o.data.vertices), np.float32)
+            o.data.vertices.foreach_get("co", v)
+            v = v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+        if o.name.startswith(GROUND):
+            o.data.calc_loop_triangles()
+            f = np.empty(3 * len(o.data.loop_triangles), np.int32)
+            o.data.loop_triangles.foreach_get("vertices", f)
+            V.append(v)
+            F.append(f.reshape(-1, 3) + n)
+            n += len(v)
+        elif o.parent is None and o.instance_type != "FACES" and not o.users_collection[0].name.startswith(("01 ", "02 ", "03 ", "04 ")):
+            low, high = v.min(0), v.max(0)
+            if max(high[0] - low[0], high[1] - low[1]) > 60:   # long things by the points they pass through
+                c = np.unique(np.round(v[:, :2] / 4).astype(int), axis=0) * 4.0
+                feet.append(np.c_[c, c])
+            else:
+                feet.append(np.r_[low[:2], high[:2]][None])
+    np.savez(folder / "ground.npz", v=np.concatenate(V), f=np.concatenate(F))
+    np.save(folder / "footprints.npy", np.concatenate(feet))
+    eyes = {}
+    for shot in shots.values():
+        for t in [k[0] for k in shot.get("keys") or ()] or [0]:
+            p = reel.camera(shot, float(t))[9:12]
+            if p[2] < 200:
+                eyes[round(p[0] / 40), round(p[1] / 40), round(p[2] / 8)] = [float(q) for q in p]
+    (folder / "eyes.json").write_text(json.dumps(list(eyes.values())))
+    print("GROUND", n, "points;", sum(map(len, feet)), "footprints;", len(eyes), "camera places", flush=True)
 
 
 def build(scene, path, group=None):

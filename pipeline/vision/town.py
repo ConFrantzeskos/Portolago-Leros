@@ -1516,7 +1516,19 @@ if __name__ == "__main__":
         hung = bpy.data.collections.new("Wardrobe")
         bpy.context.scene.collection.children.link(hung)
         wardrobe.dress(clothes, sites, hung)
-    File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))
+    shots = moves.table(sites)
+    File(a[0]).with_suffix(".shots.json").write_text(json.dumps(shots))
+    here, scene = File(a[0]).resolve().parent, bpy.context.scene
+    import hills
+    import sets
+    import shoot
+    hills.measure(scene, shots, here)
+    if (here / "hills.npz").exists():
+        hills.build(scene, here / "hills.npz", bpy.data.collections["Setting"])
+    else:
+        print("The far hills are still smooth. In", here, "run: python", File(hills.__file__).resolve(), "ground.npz footprints.npy eyes.json hills.npz, then build again", flush=True)
+    sets.ring(scene, moves.PLACES["market"])
+    shoot.mark(bpy.data.materials)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
     print("SAVED", len(bpy.data.objects), "objects")
