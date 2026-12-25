@@ -4,8 +4,21 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pass 8 (final pass, in progress):** Running `python3 scripts/check.py` and `python3 scripts/check_site.py` on builder HEAD `776f4f9` (in a scratch export) and auditing all external URLs on the page, then updating `README.md` with any real faults.
+- **All brief deliverables (Passes 1–9) are now complete and pushed on `antigravity/evidence` against builder HEAD `776f4f9`.** Ready for `B6` or next rebuild pass.
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E10 — 25 December 2026 (Pass 8 tests & link audit complete; `README.md` updated)
+
+**Ran on clean export of builder HEAD `776f4f9`:**
+- `python3 scripts/check.py`: **PASS** (`All checks passed.` — 3,600 camera samples, 10 chapters, 21 plan readings, 46 source records, OSM/Microsoft layers intact).
+- `python3 scripts/check_site.py`: **PASS** (`130 bibliography entries`, `10 film chapters`, `11 pages checked, including links, languages, metadata and sitemap`).
+- Inline `<script id="places">` vs. `film/site/places.json` JSON parity: **PASS** (exact match).
+- **External link audit (29 unique external URLs):** 23 verified live; 4 crawler-blocked (`commons.wikimedia.org`, `doi.org`, `sah.org`, `archive.org`, plus `byterfly.eu` viewer); **2 links on `thefrant.com` (`index.html` L682–683) flagged to verify:** `https://thefrant.com/ai-lab/mercato-di-portolago/` and `https://thefrant.com/wp-content/uploads/mercato-di-portolago/index.html#appendix` failed to open in `google:browse` and are unindexed, whereas `https://thefrant.com/ai-lab/portolago/` is live and already hosts the market film, essay, and appendix.
+- **Bonus archival details spotted during link check (`iloveleros.com` & `dodecaneso.org`):** San Francesco contractor **De Martis & Sardelli** (supervising engineer **Cesare Loi**); GAK Leros call numbers **Α.Β.Ε. 12**, **Α.Β.Ε. 434** (Nikolaos Frantzis collection), and **Α.Β.Ε. 461**; Alberghini Maltoni lists Monte Patella acoustic wall outer diameter as *"circa 18 mt"* (vs. `ascolto.py` outer wall radius `7.50 m` → `15.0 m` — worth double-checking against the 1:25 drawing).
+
+All 9 deliverables in `antigravity.md` are now complete and pushed to `antigravity/evidence`. Standing by for `B6`.
 
 ---
 

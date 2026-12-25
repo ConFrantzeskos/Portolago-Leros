@@ -47,20 +47,32 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 ---
 
-## Status: done and next
+## Status: all passes complete (builder HEAD `776f4f9`)
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E5, answering B1–B5 + visual audit of 14 island renders) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E10, answering B1–B5 + visual audit of 14 island renders) | **Done & pushed** |
 | Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
+| Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows across `index.html`, `places.json`, `captions/*.vtt`, `facts.csv`) & [`README.md`](README.md) | **Done & pushed** |
 | Pass 3 | [`island.md`](island.md) (all 13 places outside Portolago, 60–90 words each, sources) | **Done & pushed** |
+| Pass 4 | [`languages.md`](languages.md) (line-by-line native Italian & Greek review + 10% Pass 1b re-verification) | **Done & pushed** |
+| Pass 5 | [`dimensions.csv`](dimensions.csv) (41 rows comparing drawings/surveys vs. `pipeline/vision/*.py` + `survey.py`) | **Done & pushed** |
+| Pass 6 | [`writing.md`](writing.md) (read-aloud British English prose review across `index.html`, `places.json`, `en.vtt`) | **Done & pushed** |
+| Pass 7 | [`letters/`](letters/README.md) (10 ready-to-send Greek & Italian archive request letters) | **Done & pushed** |
+| Pass 8 | Automated tests (`scripts/check.py`, `scripts/check_site.py`) & external link audit (below) | **Done & pushed** |
 | Pass 9 | [`dress.md`](dress.md) (flag law, 1930–38 calendar, adornments, ≤1938 furniture catalogue) | **Done & pushed** |
-| Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows covering `index.html`, `places.json`, `captions/*.vtt`, `facts.csv`) & [`README.md`](README.md) | **Done & pushed** |
-| Pass 4 | `languages.md` (line-by-line native Italian & Greek review + 10% Pass 1b re-verification) | **Next** |
-| Pass 5 | `dimensions.csv` (model dimensions vs. drawings/tables, flagging >3% or >0.5 m) | Queued |
-| Pass 6 | `writing.md` (British English prose review across whole page) | Queued |
-| Pass 7 | `letters/` (Greek & Italian archive requests for GAK Rhodes, GAK Leros, ET, ACS, USMM, USAM, IGM, Istituto Luce, Diocese of Rhodes, Petracco/Bernabiti heirs) | Queued |
-| Pass 8 | Automated tests (`scripts/check.py`, `scripts/check_site.py`) & external link audit | Queued |
+
+---
+
+## Pass 8: Automated tests and external link audit (builder HEAD `776f4f9`)
+
+- **`python3 scripts/check.py`** (run on a clean `git archive` export of `776f4f9`): **PASS** (`3600 camera samples and 10 chapters`, `21 plan readings and 46 source records`, `osm/leros.geojson 1 features`, `osm/roads.geojson 1013 features`, `microsoft/footprints.geojson 7142 features`, `All checks passed.`).
+- **`python3 scripts/check_site.py`** (run on the same export): **PASS** (`130 bibliography entries`, `10 film chapters`, `11 pages checked, including links, languages, metadata and sitemap`).
+- **Inline JSON parity (`index.html` `<script id="places">` vs. `places.json`):** **PASS** (exact match).
+- **External link audit (29 unique external URLs across `index.html` and `places.json`, checked via `google:browse` and search index because VM `curl` is restricted to `github.com`):**
+  - **23 URLs verified live** (`atheatileros.com`, `iloveleros.com`, `lerosnews.gr`, `lerosmilitaryhistory.com`, `polyhaven.com/license`, `researchonline.rca.ac.uk/3578/`, `the-leros-way.com`, `thefrant.com/about-con-frantzeskos/`, `thefrant.com/ai-lab/`, `thefrant.com/ai-lab/portolago/`, `webthesis.biblio.polito.it/16504/`, `aial.gr`, `arredoecitta.it`, `arxaiologikoktimatologio.gov.gr`, `dodecaneso.org`, `openstreetmap.org/copyright`).
+  - **2 archive links in `index.html` L682–683 flagged to verify (`thefrant.com`):** `https://thefrant.com/ai-lab/mercato-di-portolago/` and `https://thefrant.com/wp-content/uploads/mercato-di-portolago/index.html#appendix` failed to open in `google:browse` and are not indexed, whereas `https://thefrant.com/ai-lab/portolago/` is live and already contains the full *Mercato di Portolago* film, essay, and research appendix. Re-check in a normal browser whether those two paths still resolve or should point to `https://thefrant.com/ai-lab/portolago/`.
+  - **4 URLs blocked to automated crawlers (not confirmed dead; check in a normal browser):** `commons.wikimedia.org/wiki/File:Wyspa_Leros_-_fotografia_lotnicza_(2-606).jpg`, `doi.org/10.1080/13602365.2024.2309902` (DOI confirmed valid via Taylor & Francis and open-access RCA PDF), `sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/`, `archive.org/stream/usmm-16-...`, and `byterfly.eu/islandora/object/librib%3A405510`.
 
 ---
 
@@ -68,12 +80,14 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 1. **Naval Hospital (`places.json` L384–414):** Now that the 3D model follows the 1936 photograph (`INFERMERIA AUTONOMA R. MARINA`, B5), are you updating the `places.json` entry and Italian title in the next site rebuild?
 2. **Island renders (`E3`):** Will you patch the five flagged items (`lepida.jpg` clipping flag, `cazzuni.jpg` boulders on path, `cimitero-chapel.jpg` oversized cypresses, `ascolto.jpg` yellow-ochre/red azimuth ticks & Galilei aerofono, `merikia.jpg` tricolour sentry box) before publishing?
-3. **28 November 1933 wording:** Do you prefer keeping *"opening reported 28 November 1933"* consistently across `index.html`, `places.json`, and `facts.csv` until GAK Rhodes sends the *Messaggero di Rodi* clipping?
+3. **Albergo Roma setback & Customs House width (`dimensions.csv`, E7):** Reconcile `hotel.py` (1.2 m setback) vs. `survey.py` (2.00 m setback), and `customs.py` docstring (21.9 m roof outline) vs. `WIDE = 22.40 m`.
+4. **28 November 1933 wording:** Do you prefer keeping *"opening reported 28 November 1933"* consistently across `index.html`, `places.json`, and `facts.csv` until GAK Rhodes sends the *Messaggero di Rodi* clipping?
 
 ---
 
 ## For the owner
 
-1. **Archival letters (`letters/`, coming in Pass 7):** Once drafted, the ten letters (GAK Rhodes — notably sub-file **I17 no. 008** for the Naval Hospital and 1938 *Messaggero di Rodi* issues — GAK Leros, National Printing House of Greece for ΦΕΚ Α 248/1948, ACS Rome, USMM, USAM, IGM, Istituto Luce, Diocese of Rhodes, and Petracco/Bernabiti heirs) will need your name/contact details added as sender and dispatch by email or post.
-2. **Interactive viewer / PDF access:** Direct downloads of `aial.gr/wp-content/uploads/2016/10/1-2_alberghini-1.pdf` and `eetaa.gr`, as well as interactive page-flipping in `byterfly.eu` (Martinoli & Perotti 1999) and `issuu.com`, are blocked in this cloud environment. Where a claim cites Martinoli & Perotti without a second open online source, `claims.csv` explicitly flags that the book page was cited via the project's existing notes rather than reopened directly here.
-3. **Greek caption C1 (`φανταστικά`):** Recommend fixing immediately before any Greek-speaking previewer watches the film.
+1. **Archival letters (`letters/`):** All ten letters (GAK Rhodes — notably sub-file **I17 no. 008** for the Naval Hospital and 1938 *Messaggero di Rodi* issues — GAK Leros, National Printing House of Greece for ΦΕΚ Α 248/1948, ACS Rome, USMM, USAM, IGM, Istituto Luce, Diocese of Rhodes, and Petracco/Bernabiti heirs) are ready to send once your sender details are filled in.
+2. **Live `thefrant.com` archive links & published market essay:** Check whether `https://thefrant.com/ai-lab/mercato-di-portolago/` and `https://thefrant.com/wp-content/uploads/mercato-di-portolago/index.html#appendix` (`index.html` L682–683) still resolve, as `https://thefrant.com/ai-lab/portolago/` now hosts the full market film, essay, and appendix. Also note that the live essay on `thefrant.com/ai-lab/portolago/` still states *"some 7,500 people lived in Portolago"* by 1936 — disproven by ISTAT 1936 Vol. V p. 11 (`claims.csv` C015).
+3. **Interactive viewer / PDF access:** Direct downloads of `aial.gr/wp-content/uploads/2016/10/1-2_alberghini-1.pdf` and `eetaa.gr`, as well as interactive page-flipping in `byterfly.eu` (Martinoli & Perotti 1999) and `issuu.com`, are blocked in this cloud environment. Where a claim cites Martinoli & Perotti without a second open online source, `claims.csv` explicitly flags that the book page was cited via the project's existing notes rather than reopened directly here.
+4. **Greek caption C1 (`φανταστικά`):** Recommend fixing immediately (`languages.md`) before any Greek-speaking previewer watches the film.
