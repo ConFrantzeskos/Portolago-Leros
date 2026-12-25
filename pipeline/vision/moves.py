@@ -171,12 +171,13 @@ WALKS = dict(
 )
 
 
-# Stills that no building's own file describes: the market, and a few of the lost and unbuilt ones.
+# Stills that no building's own file describes: the market, and a few of the lost and unbuilt ones. Then those whose first
+# camera stood in the open on the building's own sheet and turned out to have a neighbour in the way once the town was up.
 _SIDE, _HIGH = dict(hour=16.2, day="1939-03-21", sky="blue"), dict(hour=12.6, day="1939-05-21", sky="high")
 STILLS = dict(
     market={
         "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 3.0), lens=32, hour=10.2, day=DAY, sky="high"),
-        "oculus": dict(at=(1.6, 6.3, 1.55), to=(-12.6, -3.0, 12.6), lens=18, level=False, hour=9.6, day=DAY, sky="high"),
+        "oculus": dict(at=(7.5, 4.0, 1.55), to=(-9.5, -1.7, 11.0), lens=18, level=False, trim=0.5, hour=9.6, day=DAY, sky="high"),
         "stalls": dict(at=(10.2, 1.7, 1.6), to=(5.2, 11.2, 1.35), lens=28, trim=0.3, **_HIGH),
         "gate": dict(at=(1.1, 6.8, 1.6), to=(1.6, 14.0, 1.7), lens=35, trim=0.3, **_HIGH),
         "stair": dict(at=(-6.0, -23.5, 1.5), to=(-10.8, -11.6, 4.2), lens=35, hour=10.2, day=DAY, sky="high"),
@@ -190,6 +191,13 @@ STILLS = dict(
         "gallery": dict(at=(26.9, 0.9, 6.5), to=(26.5, 9.0, 6.2), lens=22, trim=0.3, **_SIDE),
         "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
     },
+    hotel={
+        "west": dict(at=(51.0, -37.5, 1.6), to=(40.0, -13.5, 5.2), lens=28),
+        "tower": dict(at=(46.8, 17.5, 1.6), to=(41.0, -5.0, 7.2), lens=30),
+        "balcony": dict(at=(35.5, 11.0, 1.6), to=(41.2, -3.6, 6.9), lens=55),
+        "back": dict(trim=0.4),
+        "eye": dict(at=(31.7, 5.5, 1.6), to=(29.1, -4.1, 6.9), lens=46),
+    },
     airmen={
         "balcony": dict(at=(25.5, -10.5, 1.7), to=(37.0, 0.2, 5.4), lens=32, day="1939-04-21", hour=17.25, sky="clear"),
         "stair": dict(at=(9.4, -7.8, 1.7), to=(9.4, 10.0, 3.2), lens=30, day="1939-04-21", hour=17.25, sky="clear"),
@@ -199,12 +207,12 @@ STILLS = dict(
 
 
 def with_stills(sites):
-    """The same sites with the views above added to each building's own."""
+    """The same sites with the views above added to each building's own, or put in their place."""
     for key, views in STILLS.items():
         if key in PLACES or key in sites:
             note = sites.setdefault(key, dict(matrix=PLACES.get(key), views={}, shots=[]))
             for k, v in views.items():
-                note["views"].setdefault(k, v)
+                note["views"][k] = {**note["views"].get(k, {}), **v}
     return sites
 
 
