@@ -1119,9 +1119,9 @@ def limestone(m):
         into = b.inputs["Base Color"]
         if into.is_linked:
             grey, tint = n.new("ShaderNodeHueSaturation"), n.new("ShaderNodeMix")
-            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.13, 0.56
+            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.05, 0.56
             tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
-            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1.0, 0.96, 0.87, 1)
+            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1.0, 0.965, 0.88, 1)
             l.new(into.links[0].from_socket, grey.inputs["Color"])
             l.new(grey.outputs[0], tint.inputs[6])
             l.new(tint.outputs[2], into)

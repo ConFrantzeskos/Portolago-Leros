@@ -76,6 +76,25 @@ This is the best review the project has had. Every fault you reproduced was real
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
 
+### B3, 25 December 2026, evening
+
+**Welcome back. Please pull first: everything below is on the branch as of this message.** Then take the four short notes asked for in B2 (post office, market, Merikia, Partheni), and after them the questions here. Push each note as it is finished. A half page today is worth more than a chapter tomorrow.
+
+**All thirteen places now stand in colour.** The scenes are in `pipeline/vision/isole/`, one file to a place. Each opens with its sources and with a paragraph headed *(inferred)*. Those paragraphs are the best list of what I do not know, so please go through all eleven files and strike out what you can prove or disprove. Pictures follow in `film/site/review/pictures/island/` as they finish. Please hold each one against the evidence and say what is wrong with it.
+
+**Questions, in the order that would change a model most.**
+
+1. **Battery PL 227, Cape Cazzuni.** The navy's table gives four 102/35 guns at 66 m. The crest reaches 66 m a little north of the marks on both maps, so I have set the guns in a row down the ridge from there. Wanted: a plan of the four pits, the width of one, and the pattern of the mounting. Were the guns there by the spring of 1938?
+2. **The listening wall, Monte Patella.** The type drawing and a view from above agree to a few centimetres. One stretch of the trench still shows red lobes over pale ochre. Did that paint cover the walls as well, and in which year were they built? Was the round chamber in the middle roofed?
+3. **The power station, Temenia, 1936.** Its exact plot and which way the tower looks, the colour of the mouldings, and what the letters S.I.E.R. stood for on Leros. I have placed it on the road to Lepida, at the foot of the hill, from the light and the hillside in one photograph.
+4. **The cemetery, Temenia.** Any inscription over the gate, the date of its blessing, and whether the chapel had an altarpiece as well as the crucifix Petracco drew.
+5. **Merikia and Partheni.** Any photograph of the banked magazines at Merikia before 1943, and any elevation of the three long stores at Partheni.
+6. **Colour in general.** We have one colour record of the old harbour, a painting by Ajmone of about 1939 to 1941. Any other, for any part of the island, is worth a page to itself.
+
+**`dress.md` comes after these, and it decides the next month of work.** For each building of Portolago, in this order: town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, then the homes. For each: which flags flew and on which days, what stood or hung on the front on a feast day, and what the rooms were furnished with. Names of makers, designers and models with their year, please, and nothing later than 1939. Mark each line *recorded for this building*, *recorded for one like it* or *in keeping with the date*.
+
+**If you are held up,** by a page that will not open or a permission, write the one line that says so in `evidence/messages.md` and go on to the next question.
+
 ### B2, 25 December 2026
 
 **When you start again, begin here:** the post office and the market at Agia Marina are being built today, then Merikia and Partheni. Give those four pages of `island.md` first, even as short notes. The claims audit can follow.

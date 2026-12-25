@@ -29,27 +29,46 @@ def leaf():
     return t.mat
 
 
+def bark():
+    """Grey-brown bark in long shallow strips."""
+    t = M.Tree("Cypress bark")
+    at = t.place()
+    q = t.add("ShaderNodeMapping")
+    q.inputs["Scale"].default_value = (1, 1, 0.12)
+    t.link(at, q.inputs[0])
+    strip, fine = t.noise(q, 38.0, 6, 0.65), t.noise(at, 120, 4, 0.6)
+    c = t.mix(M.srgb("6f6354"), M.srgb("93877a"), t.ramp(strip.outputs[0], 0.42, 0.60))
+    b = t.shader(None, 0.9)
+    t.links.new(c, b.inputs["Base Color"])
+    t.link(t.bump(fine.outputs[0], 0.3, 0.002, t.bump(strip.outputs[0], 0.8, 0.008)), b.inputs["Normal"])
+    return t.mat
+
+
 def spray(r):
-    """A branchlet about a hand and a half long: a stem with shoots to either side, each a thin four-sided blade."""
+    """A branchlet about a hand long: a stem, shoots to either side, and finer shoots on those, all thin slips."""
     v, f = [], []
 
-    def blade(a, b, w):
+    def slip(a, b, w):
         d = (b - a).normalized()
-        side = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1)))).normalized()
-        up = d.cross(side)
-        n = len(v)
-        m = a.lerp(b, 0.35)
-        v.extend([a, m + side * w, m + up * w, m - side * w, m - up * w, b])
-        f.extend([(n, n + 1, n + 2), (n, n + 2, n + 3), (n, n + 3, n + 4), (n, n + 4, n + 1), (n + 5, n + 2, n + 1), (n + 5, n + 3, n + 2), (n + 5, n + 4, n + 3), (n + 5, n + 1, n + 4)])
-    long = 0.26
-    blade(Vector((0, 0, 0)), Vector((0, 0.02, long)), 0.007)
-    for k in range(9):
-        t = 0.10 + 0.80 * k / 8
-        s = 1 if k % 2 else -1
-        reach = 0.105 * (1.05 - 0.6 * t)
-        a = Vector((0, 0.02 * t, long * t))
-        w = r.uniform(-0.5, 0.5)
-        blade(a, a + Vector((s * reach * cos(w), reach * sin(w), reach * r.uniform(0.9, 1.4))), 0.0062)
+        side = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 0.4)))).normalized()
+        n, m = len(v), a.lerp(b, 0.4)
+        v.extend([a, m + side * w, b, m - side * w])
+        f.append((n, n + 1, n + 2, n + 3))
+    long = 0.20
+    slip(Vector((0, 0, 0)), Vector((0, 0.015, long)), 0.0045)
+    for k in range(13):
+        t = 0.06 + 0.86 * k / 12
+        w = k * 2.4 + r.uniform(-0.4, 0.4)
+        reach = 0.062 * (1.1 - 0.7 * t) * r.uniform(0.8, 1.2)
+        a = Vector((0, 0.015 * t, long * t))
+        b = a + Vector((reach * cos(w), reach * sin(w), reach * r.uniform(1.0, 1.7)))
+        slip(a, b, 0.0036)
+        for q in range(3):
+            u = 0.3 + 0.27 * q
+            e = a.lerp(b, u)
+            x = w + (0.9 if q % 2 else -0.9)
+            n = reach * 0.5 * (1.1 - 0.5 * u)
+            slip(e, e + Vector((n * cos(x), n * sin(x), n * r.uniform(0.9, 1.6))), 0.0030)
     return v, f
 
 
@@ -57,7 +76,7 @@ def tree(name, seed, high, mats):
     r = random.Random(seed)
     v, f, m = [], [], []
     wide = high * r.uniform(0.085, 0.105) + 0.10         # the widest half-breadth
-    foot = 0.28
+    foot = 0.16
 
     def girth(t):                                        # t runs from the lowest shoots to the tip
         return wide * min(1.0, (t / 0.16) ** 0.6) * (1 - max(0, (t - 0.25) / 0.75) ** 1.7) ** 0.9 + 0.015
@@ -82,7 +101,7 @@ def tree(name, seed, high, mats):
     kinds = [spray(r) for _ in range(6)]
     # Lobes: the upright boughs bulge a little here and there
     lobes = [(r.uniform(0, 2 * pi), r.uniform(0.05, 0.9), r.uniform(0.04, 0.14)) for _ in range(16)]
-    count = int(1500 * (high / 4) ** 1.5)
+    count = int(3600 * (high / 4) ** 1.5)
     done = 0
     while done < count:
         t = r.random() ** 0.92
@@ -94,7 +113,7 @@ def tree(name, seed, high, mats):
         out = Vector((cos(w), sin(w), 0))
         axis = (Vector((0, 0, 1)) + out * r.uniform(0.12, 0.55) + Vector((r.gauss(0, 0.13), r.gauss(0, 0.13), 0))).normalized()
         turn = Vector((0, 0, 1)).rotation_difference(axis).to_matrix().to_4x4() @ Matrix.Rotation(r.uniform(0, 2 * pi), 4, "Z")
-        place = Matrix.Translation(out * q + Vector((0, 0, foot + t * tall * 0.97 - 0.06))) @ turn @ Matrix.Scale(r.uniform(0.75, 1.35), 4)
+        place = Matrix.Translation(out * q + Vector((0, 0, foot + t * tall * 0.97 - 0.06))) @ turn @ Matrix.Scale(r.uniform(0.8, 1.4), 4)
         a, b = kinds[r.randrange(6)]
         n = len(v)
         v.extend(place @ p for p in a)
@@ -113,6 +132,5 @@ def tree(name, seed, high, mats):
 
 
 def make(count=3, seed=11, high=4.0):
-    import gum
-    mats = [gum.bark(), leaf()]
+    mats = [bark(), leaf()]
     return [tree(f"Cypress {k + 1}", seed + k * 17, high * (0.92 + 0.08 * k), mats) for k in range(count)]

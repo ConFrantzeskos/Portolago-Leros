@@ -84,7 +84,7 @@ def scene(view=None):
     s = stage.Stage(AT, TURN, title="Temenia cemetery")
     town.plants()["cypress"] = cypress.make(4)
     inner = view == "chapel"
-    eye = (-2.1, 34.5) if inner else (-5.6, -15.5)
+    eye = (-0.75, 31.6) if inner else (-5.6, -15.5)
     aim = (0.0, IN + 1.0) if inner else (0.1, 0.0)
     s.face(eye, aim, 62)
     plot = Polygon([(-HALF, -1.3), (HALF, -1.3), (HALF, FAR), (-HALF, FAR)])
@@ -105,6 +105,9 @@ def scene(view=None):
     s.put(end(drawn("chapel"))[0], 0, IN, top)
     o = begin("Enclosure", **coats())
     high = lambda x, y: float(s.height(np.array([x]), np.array([y]))[0][0])
+    for sx in (-1, 1):                                   # the portal's feet stand on a cement sill
+        o.plinth.slab(box(min(sx * 1.20, sx * 3.32), -0.16, max(sx * 1.20, sx * 3.32), 1.10), Z - 0.5, Z + 0.016, "paving", "paving")
+    o.plinth.slab(box(-1.19, -0.16, 1.19, 1.02), Z - 0.5, Z + 0.012, "paving", "paving")
     # The rest of the enclosing wall, in steps down the slope, with its rolled coping
     runs = [((-HALF, -1.3), (-13.85, -1.3), 1.49), ((13.85, -1.3), (HALF, -1.3), 2.10)]
     for k in range(6):
@@ -161,7 +164,7 @@ def scene(view=None):
     z = high(*eye)
     lift = 2.6 if inner else 1.7
     return s, dict(main=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=33, day="1938-04-21", hour=15.8, fstop=9),
-                   chapel=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=33, day="1938-04-21", hour=15.2, fstop=8))
+                   chapel=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=35, day="1938-04-21", hour=15.0, fstop=8))
 
 
 def coping(o, p, z):

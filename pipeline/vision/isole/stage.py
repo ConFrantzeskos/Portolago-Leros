@@ -283,7 +283,7 @@ class Stage:
         me.polygons.foreach_set("loop_start", start.astype(np.int32))
         me.update(calc_edges=True)
         me.polygons.foreach_set("use_smooth", np.ones(len(start), bool))
-        for name, v in (("rock", rock), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2)), ("far", np.repeat(smooth((r - 90) / 160)[:, None], m, 1))):
+        for name, v in (("rock", rock), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2)), ("far", np.repeat(smooth((r - 90) / 160)[:, None], m, 1)), ("remote", np.repeat(smooth((r - 350) / 900)[:, None], m, 1))):
             me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.append(v.ravel(), v[0].mean()).astype(np.float32))
         me.materials.append(mat or ground())
         o = bpy.data.objects.new("Land", me)
@@ -506,7 +506,7 @@ class Stage:
 def ground(earthy=("b7a583", "a8977a")):
     """The hillside of the far shore, worn to bare earth where people walked. earthy: the two shades of that earth."""
     import hills
-    from town import attribute, times
+    from town import air, attribute, times
     mat = hills.surface()
     mat.name = "Island ground"
     t = M.Tree.__new__(M.Tree)
@@ -545,11 +545,33 @@ def ground(earthy=("b7a583", "a8977a")):
     crag = t.noise(at, 0.045, 7, 0.68)
     pale = t.mix(M.srgb("b5ab98"), M.srgb("7f7768"), t.ramp(spot.outputs[0], 0.42, 0.62))
     colour = t.mix(colour, pale, times(t, t.ramp(crag.outputs[0], 0.57, 0.63), t.ramp(attribute(t, "rock"), 0.05, 0.45)))
+    # From half a kilometre off, single bushes run together: dark drifts of scrub, straw and thin green between them, bare
+    # ribs of limestone, walled fields where the land lies flat, and a pale washed edge along the sea.
+    remote = attribute(t, "remote")
+    drift, field = t.noise(at, 0.021, 9, 0.74), t.add("ShaderNodeTexVoronoi", feature="F1")
+    broad = t.noise(at, 0.0055, 5, 0.6)
+    field.inputs["Scale"].default_value = 0.016
+    t.link(at, field.inputs["Vector"])
+    hill = t.mix(M.srgb("6f6a4b"), M.srgb("5e613e"), t.ramp(broad.outputs[0], 0.40, 0.60))
+    plot = t.mix(M.srgb("687041"), M.srgb("8c7c56"), t.ramp(field.outputs["Color"], 0.35, 0.65))
+    hill = t.mix(plot, hill, t.ramp(attribute(t, "rock"), 0.02, 0.10))
+    ribs = t.noise(at, 0.030, 8, 0.72)
+    hill = t.mix(hill, t.mix(M.srgb("8f8675"), M.srgb("736b5b"), t.ramp(ribs.outputs[0], 0.60, 0.72)), t.ramp(ribs.outputs[0], 0.545, 0.60))
+    hill = t.mix(hill, t.mix(M.srgb("3f432c"), M.srgb("2f3522"), t.ramp(broad.outputs[0], 0.35, 0.65)), t.ramp(drift.outputs[0], 0.505, 0.575))
+    place, high = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
+    t.link(place, high.inputs[0], "Position")
+    hill = t.mix(hill, M.srgb("b9ae98"), t.ramp(high.outputs[2], 1.8, 0.7))
+    colour = t.mix(colour, air(t, hill, 15000), times(t, remote, 0.90))
     t.links.new(t.mix(colour, earth, worn), s.inputs["Base Color"])
     fine = t.bump(t.mix(h1, h2, pick), 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03))
     both = t.add("ShaderNodeMix", data_type="VECTOR")
     t.links.new(worn, both.inputs[0])
-    t.links.new(normal.outputs["Normal"], both.inputs[4])
+    gully = t.add("ShaderNodeBump")
+    gully.inputs["Distance"].default_value = 6.0
+    t.links.new(times(t, remote, 0.55), gully.inputs["Strength"])
+    t.links.new(ribs.outputs[0], gully.inputs["Height"])
+    t.links.new(normal.outputs["Normal"], gully.inputs["Normal"])
+    t.links.new(gully.outputs["Normal"], both.inputs[4])
     t.links.new(fine.outputs["Normal"], both.inputs[5])
     t.links.new(both.outputs[1], s.inputs["Normal"])
     return mat
