@@ -1,6 +1,6 @@
 # The evidence desk's brief
 
-For the Antigravity session that checks the evidence, the languages and the words of Portolago. Three others are at work on this project: the builder, who makes the models, the page and the film; the renderer, on the same Mac as you; and the reviewer, Codex, who judges pictures, page and code. Your part is the truth of it. Design stays with the builder.
+For the Antigravity session that checks the evidence, the languages and the words of Portolago. Three others are at work on this project: the builder, who makes the models, the page and the film; the renderer, on a Mac with a fast graphics chip; and the reviewer, Codex, who judges pictures, page and code. Your part is the truth of it. Design stays with the builder.
 
 Hold the work to the standard of a doctorate. Every claim has a source that you have opened yourself, a page number or a link to the exact place, and where possible a second source that did not copy the first.
 
@@ -9,7 +9,8 @@ Hold the work to the standard of a doctorate. Every claim has a source that you 
 - Your clone and your branch are your own. The branch is `antigravity/evidence`. Commit and push there and nowhere else: never to `main`, to `codex/review` or to the builder's branch. Open no pull request, issue, release or comment.
 - At the start of each pass fetch `claude/eloquent-lamport-3ip2o5`, and read this file and `film/site/review/answers.md` there. At the end of each pass commit once and push once.
 - Everything you write goes in `film/site/review/evidence/` on your branch, except downloads, which go in `work/` inside your clone. Git ignores that folder. Put no scan, photograph or book page into git: give the link.
-- The renderer's folder is there for you to read: its finished pictures are in `out` and `final`. Change nothing in it and run nothing heavy on the Mac while it renders.
+- You run on a machine of your own in the cloud, with a copy of the repository. If that machine is replaced between passes, nothing is lost: what counts is on your branch, so start by fetching it.
+- Samples of the renderer's pictures are in `film/site/review/pictures/`.
 - Do not wait for anybody. Decide, do it, and write down why in a line. A question about the work goes under **Questions for the builder** at the end of `evidence/README.md`. A decision that is the owner's alone, about money, permission or people, goes there under **For the owner**. Then go on with something else.
 - Use public pages only. Create no account, buy nothing, sign nothing, and send no message to anybody: letters are drafted, never sent. If a site refuses you, note it and use another source.
 - Send nothing personal about the owner to any site or service, and put nothing personal in the repository, which is public. Leave family photographs alone.
@@ -84,4 +85,4 @@ Run `python3 scripts/check.py` and `python3 scripts/check_site.py` on the builde
 2. Do the next piece of the list, properly, rather than a little of everything. The page comes first: it will be public before the film.
 3. Go back over a tenth of what you marked **holds** in the last pass and try to prove it wrong.
 4. Bring `evidence/README.md` up to date: the ten findings that matter most, what is done, what comes next.
-5. Commit and push. Then set yourself to wake for the next pass.
+5. Commit and push. If you can set yourself to wake for the next pass, do so.
