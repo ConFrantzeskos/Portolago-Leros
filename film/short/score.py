@@ -154,8 +154,8 @@ def score():
     # War
     air("wind round the church", at(26, 0.2), at(27, 2), lambda n, r: s.wind(n, r, 1.0, 0.55), [(at(26), -50), (at(26, 3), -40), (at(27, 2), -58)], (0.6, 0.8))
     do("bombers a long way up", at(26, 0.6), at(27, 0.5), lambda r: _raid(at(27, 0.5) - at(26, 0.6), r), [(at(26, 0.6), -54), (at(26, 5), -36), (at(27, 0.5), -48)], (1.5, 1.2))
-    air("evening, the empty square", at(27), at(28), lambda n, r: s.surf(n, r, 0.5), -44, (0.8, 0.2))
-    do("bells over the hill", at(27, 0.8), at(28, 3.0), lambda r: _bells(at(28, 3.0) - at(27, 0.8), r), [(at(27, 0.8), -44), (at(27, 4), -31), (at(27, 8.8), -34), (at(28, 3.0), -60)], (0.3, 1.6))
+    do("the wireless, between words", at(27), at(28, 0.1), lambda r: _wireless(at(28, 0.1) - at(27), r, living()), [(at(27), -44), (at(27, 1.5), -37), (at(27, 6), -40), (at(28, 0.1), -44)], (0.7, 0.08))
+    do("bells over the hill, through the window", at(27, 0.8), at(28, 3.0), lambda r: lowpass(_bells(at(28, 3.0) - at(27, 0.8), r), 2400, 1), [(at(27, 0.8), -46), (at(27, 4), -33), (at(27, 8.8), -34), (at(28, 3.0), -60)], (0.3, 1.6))
     steps("two armies in the ring", 28, 0.1, 7.8, -33, (-0.5, 0.4), "tile", ring, (1, 1), 118, 1.5)
     steps("two armies in the ring, others", 28, 0.5, 7.6, -37, (0.5, -0.3), "tile", ring, (1, 0.7), 111, 1.3)
     air("wind in the ring", at(28), at(29), lambda n, r: s.wind(n, r, 0.8, 0.5), -44, (0.3, 0.3))
@@ -267,6 +267,31 @@ def _raid(seconds, rng):
         y = sum(np.cos(TAU * h * phase + rng.uniform(0, TAU)) * h**-0.9 for h in range(1, 9)) * (1 + 0.3 * drift(t, 0.4, rng))
         out += y * np.array([[np.sqrt(0.5 - 0.5 * side)], [np.sqrt(0.5 + 0.5 * side)]])
     return lowpass(out.astype("f"), 330, 2)
+
+
+def living():
+    return s.chamber("living room", (4.2, 7.6, 3.9), 0.55, away=2.7, bright=0.5, level=-6)
+
+
+def _wireless(seconds, rng, room):
+    """A valve set left on after the news: hum, the wash of a far station fading in and out, a crackle now and then. No voice."""
+    n = round(seconds * s.FS)
+    t = np.arange(n) / s.FS
+    hum = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in ((50, 0.5, 0.2), (100, 1.0, 1.1), (200, 0.32, 0.4), (300, 0.16, 2.0)))
+    wash = s.highpass(lowpass(rng.normal(size=n), 2600, 2), 420, 2)
+    wash *= 0.55 + 0.45 * np.sin(2 * np.pi * 0.17 * t + 0.8) * np.sin(2 * np.pi * 0.071 * t + 2.0)
+    pitch = 1120 + 60 * np.sin(2 * np.pi * 0.09 * t) + 14 * np.sin(2 * np.pi * 0.41 * t + 1)
+    whistle = np.sin(2 * np.pi * np.cumsum(pitch) / s.FS) * (0.4 + 0.6 * np.sin(np.pi * 0.11 * t) ** 2)
+    crack = np.zeros(n)
+    for when in np.sort(rng.uniform(0.3, max(0.4, seconds - 0.3), max(1, round(seconds * 1.3)))):
+        i, k = int(when * s.FS), int(rng.uniform(0.004, 0.02) * s.FS)
+        k = min(k, n - i)
+        crack[i:i + k] += rng.normal(size=k) * np.exp(-np.arange(k) / (k * 0.25)) * rng.uniform(0.5, 1.6)
+    x = 0.10 * hum + 0.30 * wash / max(1e-9, np.sqrt(np.mean(wash ** 2))) + 0.045 * whistle + 0.6 * s.highpass(crack, 700, 1)
+    # A small loudspeaker behind cloth.
+    x = lowpass(s.highpass(x, 90, 1), 3400, 2)
+    x = np.stack([0.9 * x, 0.7 * x]).astype("f")   # it stands a little to the left
+    return x + 0.6 * within(x, room)
 
 
 def _bells(seconds, rng):

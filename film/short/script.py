@@ -73,7 +73,7 @@ SEEN = {
     "lago-24": "The cinema with its lamps on.",
     "lago-25": "The market arches after dark.",
     "lago-26": "The church, whole.",
-    "lago-27": "The square at nightfall, empty.",
+    "lago-27": "An officers' villa at night. The wireless is on, the coffee is untouched and a cigarette burns by itself.",
     "lago-28": "THE FIXED FRAME. Sandbags, ammunition boxes, a stretcher. September 1943.",
     "lago-29": "A sprig of basil tied with thread, on the sea wall. A destroyer's morning.",
     "lago-30": "The bay of the first shot, at noon, with nothing on it.",

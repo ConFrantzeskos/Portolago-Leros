@@ -13,7 +13,7 @@ There is no music. Only what could be heard by someone standing there.
 * Footsteps in the room they are walked in: arcade, street, market ring, corridor. They are the camera's own.
 * One flying boat, one small car, one cinema projector through a wall.
 * People are out of sight and heard from round corners: cups, billiard balls, a file of boots, children in a court.
-* On the evening of 8 September, two small bells from over the hill. They are not the bell of the church on the square.
+* On the evening of 8 September, a wireless left on between stations, and through the window two small bells from over the hill. They are not the bell of the church on the square.
 * No explosion, no shot and no voice.
 
 ## The war

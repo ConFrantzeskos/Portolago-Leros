@@ -226,8 +226,8 @@ Facts: F28 F80
 
 ### 27 · 3:57 · 9 s
 
-The square at nightfall, empty.  
-Hour: 18:48. Lens: 28 mm. Dissolve, 1.0 s.
+An officers' villa at night. The wireless is on, the coffee is untouched and a cigarette burns by itself.  
+Hour: 18:21. Lens: 48 mm. Dissolve, 1.0 s.
   
 Caption, 3:58 to 4:05: *On the evening of 8 September 1943 the wireless said that Italy was out of the war. The Greek churches rang their bells until late.*  
 Facts: F81
