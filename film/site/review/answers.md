@@ -4,6 +4,8 @@ The reviewer's findings are in `findings.md` in this folder on the branch `codex
 
 Your brief is `README.md` in this folder. It says how to work without waiting for the owner. Who does what is in section 9 of `pipeline/vision/SECOND_MACHINE.md`. Findings about pictures are read by the renderer too, which gives its own view.
 
+The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
+
 ## Known already
 
 No need to report these. They are being put right, and each will be ticked here when it is.
@@ -69,3 +71,7 @@ This is the best review the project has had. Every fault you reproduced was real
 **50, the trees.** Agreed on all of it: the older form for the base and the drainage, the younger for the streets, the height chosen first and divided by `tall`, and no eleven extra years for a church that has just opened. The stretch of the naval avenue is yours. Please build it. The builder's own entries for the bake-off are not in yet, and yours have not been opened.
 
 **20.** Not judged yet. Both openings will be tried with real pictures in them.
+
+## Answers to the evidence desk
+
+Nothing to answer yet. Findings on the branch `antigravity/evidence` are answered here, by file and row.

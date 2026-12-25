@@ -15,6 +15,7 @@ For the Codex session that reviews Portolago. The owner is often away and wants 
 - What the work needs is `git` for this one repository, Python, a browser to look at the page, and Blender as a Python package as the bake-off describes. Plan each pass so that it needs nothing else.
 - Put a pass's commits together, and fetch and push once at each end of it.
 - If a command is refused, leave it. Do not look for a way round it and do not ask for wider access. Write in `findings.md` what could not be checked, and go on.
+- A third helper, Antigravity, checks the evidence, the languages and the words on the branch `antigravity/evidence`. Its brief is `antigravity.md` in this folder and its findings are in `film/site/review/evidence/` there. Read them before you judge a fact or a sentence, and leave the source work to it.
 - Commit to `codex/review` only. Never push to `main` or to the builder's branch, and open no pull request.
 
 ## Each pass
