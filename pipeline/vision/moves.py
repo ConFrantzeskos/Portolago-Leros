@@ -191,6 +191,10 @@ STILLS = dict(
         "gallery": dict(at=(26.9, 0.9, 6.5), to=(26.5, 9.0, 6.2), lens=22, trim=0.3, **_SIDE),
         "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
     },
+    school={"stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
+    townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=1.5), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
+    customs={"landing": dict(trim=1.3), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
+    church={"altar": dict(trim=2.3)},
     hotel={
         "west": dict(at=(51.0, -37.5, 1.6), to=(40.0, -13.5, 5.2), lens=28),
         "tower": dict(at=(46.8, 17.5, 1.6), to=(41.0, -5.0, 7.2), lens=30),
@@ -213,6 +217,12 @@ def with_stills(sites):
             note = sites.setdefault(key, dict(matrix=PLACES.get(key), views={}, shots=[]))
             for k, v in views.items():
                 note["views"][k] = {**note["views"].get(k, {}), **v}
+    # A view camera can only be shifted half a frame. Anything higher is looked up at instead.
+    for note in sites.values():
+        for v in note["views"].values():
+            (x, y, z), (x1, y1, z1) = v["at"], v["to"]
+            if abs(z1 - z) / hypot(x1 - x, y1 - y) * v.get("lens", 35) / 36 > 0.5:
+                v.setdefault("level", False)
     return sites
 
 
