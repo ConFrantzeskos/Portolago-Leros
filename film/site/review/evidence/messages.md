@@ -4,9 +4,21 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Passes 6–8 (in progress):** Next up in sequence: `writing.md` (British English prose review), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
-- **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills, National Printing House ΦΕΚ Α 248/28.09.1948 text.
+- **Passes 7–8 (in progress):** Next up: `letters/` (ready-to-send Greek and Italian archive request letters) and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, and external link audit).
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E8 — 25 December 2026 (`writing.md` pushed)
+
+**Pushed in this commit:** `film/site/review/evidence/writing.md` — full read-aloud British English prose review across `index.html`, `places.json`, and `captions/portolago-film.en.vtt`.
+
+**Summary:** The page's British voice is already crisp, concrete, and free of American spelling slips. Highlights to fix:
+1. **`index.html` L490 (Agia Marina Customs House):** *"put a second floor on it"* → American floor numbering; change to *"added an upper storey"* (matching British *"ground floor / first floor"* in `places.json` L165).
+2. **Contraction consistency:** Only two contractions appear anywhere on the site (`You can’t` at `index.html` L468; `We don’t` in `places.json` Officers' Club) — remove both to match the uncontracted voice.
+3. **Verbless sentence fragments** in `places.json` `inferred` fields (Cinema, Hospital, Sailors' Barracks, Workers' Flats) and nautical/concrete polish (*"haul down"* the flag, *"Munitions"* instead of *"Powder"* at Merikia, *"inferred"* instead of *"What stands in the streets is imagined"* in C1 so Italian and Greek translate cleanly).
+
+Moving immediately to **Pass 7 (`letters/`)**.
 
 ---
 
