@@ -1,9 +1,11 @@
 """Work through every picture of the film and of the buildings on one fast machine, and build each clip as its pictures are finished.
 
-BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0]
+BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0] [dense=1]
 
 BL is the Python that holds bpy. what is any of: test film alive walks views stills, or the names of single shots; all of them, in
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
+
+dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun.
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
 out/keys       key pictures; out/keys/clips/<shot>.mp4 are the finished clips
@@ -216,6 +218,8 @@ def main():
         try:
             if kind == "key":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples)
+                if not spec.get("times"):
+                    spec["count"] = (spec["count"] - 1) * int(opts.get("dense", 1)) + 1
                 fresh = not (out / "keys" / name / "keys.json").exists()
                 while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
                     clips.step()
@@ -248,7 +252,7 @@ def main():
                 a = one(scene, spec, t, width, samples, folder / "now")
                 os.replace(folder / "now.npz", f"{to}.npz")
                 if kind == "view":
-                    Path(f"{to}.json").write_text(json.dumps(dict(trim=spec["trim"], hour=spec["hour"], sky=spec["sky"])))
+                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "hour", "sky", "warmth") if k in spec}))
                 develop_to(a, spec, f"{to}.png")
                 note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
             made += 1

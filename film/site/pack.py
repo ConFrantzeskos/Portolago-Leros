@@ -66,6 +66,13 @@ def fresh(source, target):
     return source.exists() and (not target.exists() or target.stat().st_mtime < source.stat().st_mtime)
 
 
+def picture(path, note):
+    """A finished still, developed as its shot or view asks."""
+    a, trim = np.load(path)["rgb"].astype(np.float32), note.get("trim", 0)
+    stops = meter(a) + (trim if isinstance(trim, (int, float)) else 0)
+    return Image.fromarray(develop(a, stops, note.get("warmth", 0.0), colour=note.get("colour", 0.95)))
+
+
 def main():
     renders, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     for p in HERE.rglob("*"):
@@ -79,13 +86,12 @@ def main():
     for name, (shot, t) in FILM.items():
         p = renders / "stills" / f"{shot}@{t}.npz"
         if fresh(p, stills / f"{name}.jpg"):
-            a, trim = np.load(p)["rgb"].astype(np.float32), json.loads(shots.read_text())[shot].get("trim", 0)
-            save(Image.fromarray(develop(a, meter(a) + (trim if isinstance(trim, (int, float)) else 0))), stills, name)
+            save(picture(p, json.loads(shots.read_text())[shot]), stills, name)
     for name, (shot, t) in WALKS.items():
         if fresh(renders / "keys" / shot / "keys.json", stills / f"{name}.jpg"):
             s = reel.load(shots, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
-            save(Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0))), stills, name)
+            save(Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0), colour=s.get("colour", 0.95))), stills, name)
     for p in sorted((renders / "views").glob("*.npz")):
         note = p.with_suffix(".json")
         site = next(k for k in GROUP if p.stem.startswith(k)) if any(p.stem.startswith(k) for k in GROUP) else None
@@ -95,9 +101,7 @@ def main():
         else:
             name = NAMES.get(p.stem, p.stem)
         if note.exists() and fresh(p, stills / f"{name}.jpg"):
-            a = np.load(p)["rgb"].astype(np.float32)
-            trim = json.loads(note.read_text())["trim"]
-            save(Image.fromarray(develop(a, meter(a) + (trim if isinstance(trim, (int, float)) else 0))), stills, name)
+            save(picture(p, json.loads(note.read_text())), stills, name)
     page = json.loads((HERE / "places.json").read_text())
     have = {p.stem for p in stills.glob("*.jpg")}
     for x in page["places"]:

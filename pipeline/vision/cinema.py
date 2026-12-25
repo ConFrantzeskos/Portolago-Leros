@@ -91,9 +91,9 @@ VIEWS = {
     "walk": dict(at=(2.5, 30.6, 1.55), to=(2.05, 6.0, 1.75), lens=26, stops=0.5, **AFTER),
     "exits": dict(at=(-21.6, 34.2, 1.5), to=(-15.6, 21.0, 2.8), lens=30, **MORNING),
     "foyer": dict(at=(-11.9, 31.3, 2.15), to=(-4.7, 35.9, 2.15), lens=22, stops=3.0, **MORNING),
-    "hall": dict(at=(-9.4, 27.3, 2.05), to=(-7.2, 10.4, 3.5), lens=21, stops=4.0, **MORNING),
-    "balcony": dict(at=(-12.6, 28.9, 6.75), to=(-6.6, 10.4, 3.6), lens=22, stops=4.0, **MORNING),
-    "stage": dict(at=(-10.2, 10.6, 2.65), to=(-6.9, 29.0, 3.9), lens=20, stops=4.0, **MORNING),
+    "hall": dict(at=(-9.4, 27.3, 2.05), to=(-7.2, 10.4, 3.5), lens=21, stops=4.0, warmth=-3.8, **MORNING),
+    "balcony": dict(at=(-12.6, 28.9, 6.75), to=(-6.6, 10.4, 3.6), lens=22, stops=4.0, warmth=-3.8, **MORNING),
+    "stage": dict(at=(-10.2, 10.6, 2.65), to=(-6.9, 29.0, 3.9), lens=20, stops=4.0, warmth=-3.8, **MORNING),
     "air": dict(at=(-34.0, 66.0, 27.0), to=(-7.0, 20.0, 3.0), lens=32, **MORNING),
 }
 SHOTS = [

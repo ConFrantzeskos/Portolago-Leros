@@ -88,7 +88,7 @@ If they hold up, start the long run in the background:
 bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film alive walks views stills
 ```
 
-It can be stopped and started again at any time and keeps what is finished. Clips are built beside it. If a full-size key picture took under 40 seconds, use `samples=128`; the default is 64.
+It can be stopped and started again at any time and keeps what is finished. Clips are built beside it. The film needs about 155 key pictures and the walks about 450. If a full-size one took under 40 seconds, render the film alone first with `samples=128 dense=2`, which puts a second key picture between every two and gives cleaner motion, then the rest with the defaults.
 
 Each finished clip leaves a sheet of frames in `out/review`. Look at every sheet. A shot fails for doubled edges, smears, a jump in brightness, a cropped subject, or anything later than the year on its caption. To redo one, delete its folder in `out/keys` and its clip, and run `farm.py` with its name. Keep a list of what failed and why.
 
