@@ -298,13 +298,14 @@ class Stage:
         hit, up, *_ = self.tree.ray_cast(Vector((x, y, 2000)), Vector((0, 0, -1)))
         return (hit, up if up.z > 0 else -up) if hit else (None, None)
 
-    def sea(self, level=SEA):
+    def sea(self, level=SEA, chop=1.0):
+        """The bay. chop raises the short waves near a beach."""
         import town
         me = bpy.data.meshes.new("Sea")
         n = 24
         ring = [(9000 * cos(2 * pi * k / n), 9000 * sin(2 * pi * k / n), level) for k in range(n)]
         me.from_pydata(ring, [], [tuple(range(n))])
-        me.materials.append(town.sea())
+        me.materials.append(town.sea(chop))
         o = bpy.data.objects.new("Sea", me)
         self.group.objects.link(o)
         return o
@@ -450,6 +451,10 @@ class Stage:
         me.from_pydata(co.tolist(), [], back.reshape(-1, 4).tolist())
         me.polygons.foreach_set("use_smooth", np.ones(len(q), bool))
         me.attributes.new("wet", "FLOAT", "POINT").data.foreach_set("value", smooth((SEA + wet - co[:, 2]) / wet).astype(np.float32))
+        # Dry seaweed lies where the last high water left it.
+        line = np.exp(-((co[:, 2] - SEA - wet - 0.17 - 0.05 * shore.noise(co[:, 0], co[:, 1], 5.0, 2, 0.5, False, 74)) / 0.055) ** 2)
+        me.attributes.new("wrack", "FLOAT", "POINT").data.foreach_set("value", (line * smooth(0.55 + 0.9 * shore.noise(co[:, 0], co[:, 1], 1.3, 3, 0.6, False, 73))).astype(np.float32))
+        self.shingle = shape, (a, b, step), z.reshape(n, m)
         me.materials.append(mat)
         o = bpy.data.objects.new(name, me)
         self.group.objects.link(o)
@@ -457,6 +462,26 @@ class Stage:
         return o
 
     # Buildings and things -------------------------------------------------------
+
+    def pebbles(self, count, near, far, size, name="Pebbles", seed=0, sunk=0.35, deep=0.3):
+        """Loose stones on the beach, as thick on the picture near by as far off, half sunk in it and going on under the water. size is how thick they are."""
+        import hills
+        shape, (a, b, step), grid = self.shingle
+        r = np.random.default_rng(self.seed + 900 + seed)
+        d, w = near + (far - near) * r.random(count) ** 1.25, np.radians(r.uniform(*self.arc, count))
+        x, y = self.eye[0] + d * np.cos(w), self.eye[1] + d * np.sin(w)
+        i, j = np.round((y - b) / step).astype(int), np.round((x - a) / step).astype(int)
+        ok = (i >= 0) & (j >= 0) & (i < grid.shape[0]) & (j < grid.shape[1]) & self.free(x, y)
+        x, y, i, j = (q[ok] for q in (x, y, i, j))
+        ok = shapely.contains_xy(shape, x, y) & (grid[i, j] > SEA - deep)
+        x, y, z = x[ok], y[ok], grid[i, j][ok]
+        kinds = worn()
+        who, high = r.integers(0, len(kinds), len(x)), size[0] * (size[1] / size[0]) ** (r.random(len(x)) ** 1.7)
+        for k, stone in enumerate(kinds):
+            m = who == k
+            if m.any():
+                hills.sow(bpy, f"{name} {k}", stone, np.stack([x[m], y[m], z[m] - sunk * high[m], high[m], r.uniform(0, 2 * pi, m.sum())], 1), high[m] / max(stone["tall"], 0.05), self.group)
+        print("SOWN", name, len(x), flush=True)
 
     def put(self, objects, x=0.0, y=0.0, z=0.0, turn=0.0, size=1.0):
         """Move finished objects, or a collection's, to their place on the ground of this scene."""
@@ -504,15 +529,19 @@ def ground():
     t.link(k, a.inputs[1])
     worn = t.ramp(a.outputs[0], 0.38, 0.62)
     # Mastic and thorn cushions too far off to plant one by one, and pale crags where the hill is steep.
-    bush = t.add("ShaderNodeTexVoronoi", feature="F1")
-    bush.inputs["Scale"].default_value = 0.30
+    bush, tuft = t.add("ShaderNodeTexVoronoi", feature="F1"), t.add("ShaderNodeTexVoronoi", feature="F1")
+    bush.inputs["Scale"].default_value, tuft.inputs["Scale"].default_value = 0.42, 1.15
     sway = t.add("ShaderNodeVectorMath", operation="ADD")
     t.link(at, sway.inputs[0])
     t.links.new(mid.outputs["Color"], sway.inputs[1])
     t.link(sway, bush.inputs["Vector"])
+    t.link(sway, tuft.inputs["Vector"])
     wide = t.noise(at, 0.016, 5, 0.62)
-    cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.66, 0.46), t.ramp(wide.outputs[0], 0.27, 0.50)), t.ramp(attribute(t, "far"), 0.0, 1.0))
-    colour = t.mix(colour, t.mix(M.srgb("4d5136"), M.srgb("343c27"), t.ramp(spot.outputs[0], 0.35, 0.65)), cover)
+    far = t.ramp(attribute(t, "far"), 0.0, 1.0)
+    low = times(t, times(t, t.ramp(tuft.outputs["Distance"], 0.62, 0.40), t.ramp(wide.outputs[0], 0.62, 0.30)), far)
+    colour = t.mix(colour, t.mix(M.srgb("7b7455"), M.srgb("59583c"), t.ramp(tuft.outputs["Color"], 0.2, 0.8)), low)
+    cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.60, 0.42), t.ramp(wide.outputs[0], 0.34, 0.58)), far)
+    colour = t.mix(colour, t.mix(M.srgb("555a3d"), M.srgb("353d28"), t.ramp(bush.outputs["Color"], 0.15, 0.85)), cover)
     crag = t.noise(at, 0.045, 7, 0.68)
     pale = t.mix(M.srgb("b5ab98"), M.srgb("7f7768"), t.ramp(spot.outputs[0], 0.42, 0.62))
     colour = t.mix(colour, pale, times(t, t.ramp(crag.outputs[0], 0.57, 0.63), t.ramp(attribute(t, "rock"), 0.05, 0.45)))
@@ -526,7 +555,7 @@ def ground():
     return mat
 
 
-def strand(name="Shingle", scan="clean_pebbles", hexa="a59a88", size=1.7, keep=0.85, height=0.02):
+def strand(name="Shingle", scan="clean_pebbles", hexa="a59a88", size=1.7, keep=0.85, height=0.02, wet_low=0.42):
     """Shingle or sand, darker and shinier towards the water."""
     from town import attribute
     mat = M.surface(name, scan, hexa, keep, 1.0, height, size)
@@ -534,7 +563,7 @@ def strand(name="Shingle", scan="clean_pebbles", hexa="a59a88", size=1.7, keep=0
     t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
     b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
     wet = attribute(t, "wet")
-    for key, low in (("Base Color", 0.42), ("Roughness", 0.30)):
+    for key, low in (("Base Color", wet_low), ("Roughness", 0.30)):
         into = b.inputs[key]
         old = into.links[0].from_socket if into.is_linked else None
         if key == "Base Color" and old:
@@ -551,7 +580,58 @@ def strand(name="Shingle", scan="clean_pebbles", hexa="a59a88", size=1.7, keep=0
                 t.links.new(old, mix.inputs[2])
             t.links.new(wet, mix.inputs[0])
             t.links.new(mix.outputs[0], into)
+    into = b.inputs["Base Color"]
+    if into.is_linked:
+        weed = t.noise(t.place(), 34, 5, 0.75)
+        k = t.add("ShaderNodeMath", operation="MULTIPLY")
+        t.links.new(attribute(t, "wrack"), k.inputs[0])
+        t.links.new(t.ramp(weed.outputs[0], 0.42, 0.56), k.inputs[1])
+        t.links.new(t.mix(into.links[0].from_socket, t.mix(M.srgb("4a3b2b"), M.srgb("2b241c"), t.ramp(weed.outputs[0], 0.5, 0.7)), k.outputs[0]), into)
     return mat
+
+
+@cache
+def worn():
+    """Beach pebbles: smooth flat stones of a few shapes, each copy with a shade of its own, from white marble to dark schist."""
+    t = M.Tree("Beach pebble")
+    chance = t.add("ShaderNodeObjectInfo").outputs["Random"]
+    r = t.add("ShaderNodeValToRGB")
+    r.color_ramp.interpolation = "LINEAR"
+    shades = ((0.0, "57544d"), (0.12, "77736a"), (0.35, "938c7e"), (0.55, "a69c8a"), (0.75, "b7ac99"), (0.88, "a48a72"), (0.95, "d2cabb"), (1.0, "ddd8cd"))
+    while len(r.color_ramp.elements) < len(shades):
+        r.color_ramp.elements.new(0.5)
+    for e, (at, colour) in zip(r.color_ramp.elements, shades):
+        e.position, e.color = at, M.srgb(colour)
+    t.links.new(chance, r.inputs[0])
+    grain = t.noise(t.place(), 3.2, 5, 0.65)
+    t.links.new(t.mix(r.outputs[0], M.srgb("4d483f"), t.ramp(grain.outputs[0], 0.55, 1.15)), t.shader(None, 0.72).inputs["Base Color"])
+    out = []
+    for k in range(7):
+        rnd = np.random.default_rng(60 + k)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0)
+        o = bpy.context.object
+        o.name = f"Pebble {k}"
+        n = len(o.data.vertices)
+        co = np.empty(3 * n)
+        o.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        # Knock a few soft flats on the ball, then squash it.
+        for _ in range(5):
+            v = rnd.normal(size=3)
+            v /= np.linalg.norm(v)
+            d = co @ v
+            cut = rnd.uniform(0.62, 0.86)
+            co -= np.outer(np.where(d > cut, (d - cut) * 0.72, 0), v)
+        co *= (rnd.uniform(0.85, 1.25), rnd.uniform(0.70, 0.95), rnd.uniform(0.38, 0.62))
+        co[:, 2] -= co[:, 2].min()
+        o.data.vertices.foreach_set("co", co.ravel())
+        o.data.polygons.foreach_set("use_smooth", np.ones(len(o.data.polygons), bool))
+        o.data.materials.append(t.mat)
+        o["tall"] = float(co[:, 2].max())
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        out.append(o)
+    return out
 
 
 def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21):

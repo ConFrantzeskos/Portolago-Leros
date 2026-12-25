@@ -4,7 +4,7 @@
     bl/bin/python pipeline/vision/isole/make.py dogana out wide=2400 samples=1024
 
 Each place is a module here with a function scene() that builds it and returns its Stage and its views:
-name -> dict(at, to, lens, hour, day, sky, ...), in the place's own axes. Pictures are 4 to 3. The light is kept in <name>.npz and
+name -> dict(at, to, lens, hour, day, sky, ...), in the place's own axes. Pictures are 4 to 3 unless a view gives its own shape. The light is kept in <name>.npz and
 the finished picture beside it, <name>.jpg.
 """
 
@@ -18,7 +18,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-PLACES = ["carabinieri", "dogana"]
+PLACES = ["carabinieri", "dogana", "lepida"]
 
 
 def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, view=None):
@@ -36,7 +36,7 @@ def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, vie
     for key, v in views.items():
         if only and key != only:
             continue
-        shoot.quality(scene, wide, samples, round(wide * shape))
+        shoot.quality(scene, wide, samples, round(wide * v.get("shape", shape)))
         s.look(v.get("day", light.DAY), v["hour"], v.get("sky", "blue"), sun=v.get("sun", 1.0))
         o = shoot.camera(scene)
         shoot.aim(o, Matrix(), v["at"], v["to"], v["lens"], v.get("fstop", 9.0), v.get("level", True))

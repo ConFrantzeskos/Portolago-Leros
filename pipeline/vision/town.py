@@ -474,13 +474,13 @@ def town_earth():
     return t.mat
 
 
-def sea():
-    """The bay on a light breeze, moving slowly."""
+def sea(chop=1.0):
+    """The bay on a light breeze, moving slowly. chop raises the waves of a metre or so."""
     t = M.Tree("Sea")
     s = t.shader(M.srgb("0a2b36"), 0.05, IOR=1.33)
     at = t.place()
     last = None
-    for scale, depth, detail, speed in ((0.22, 0.30, 5, 0.10), (0.9, 0.10, 6, 0.24), (4.5, 0.022, 5, 0.5)):
+    for scale, depth, detail, speed in ((0.22, 0.30, 5, 0.10), (0.9, 0.10 * chop, 6, 0.24), (4.5, 0.022 * chop ** 0.5, 5, 0.5)):
         n = t.noise(at, scale, detail, 0.62)
         n.noise_dimensions = "4D"
         w = n.inputs["W"]

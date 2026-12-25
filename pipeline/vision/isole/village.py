@@ -42,6 +42,11 @@ OLD = [(2934, -1152), (3007, -1184), (3053, -1200), (3103, -1214), (3111, -1231)
 RAVINE = [(3022, -1222), (2960, -1206), (2905, -1204), (2873, -1218), (2896, -1250), (2966, -1281), (3012, -1277), (3034, -1252)]
 
 
+def bare(e, n, h):
+    """The north face of the castle hill. The card of 1929 and the photographs of the 1930s show scrub there, and houses only along the shore."""
+    return e > 2760 and n > -1200 and h > 13
+
+
 def thin(e, n):
     """Where the card of 1929 shows open country with a house here and there."""
     return e < 2540 or n < -1300 and e < 2800
@@ -273,7 +278,7 @@ def village(s, eye, radius=330, share=0.8, avoid=None, near=(), town=0.55, big=2
         if crowded(*mid, max(w, d), 0.82):
             continue
         h, _, slope = lie(*mid)
-        if h > highest and not own:
+        if not own and (h > highest or bare(*(float(v) for v in s.grid(*mid)), h) and not gone.contains(shapely.Point(*mid))):
             continue
         far = hypot(eye[0] - mid[0], eye[1] - mid[1])
         out.append(dict(mid=mid, w=w, d=d, way=way, z=max(h, dry), far=far, seed=seed * 1000 + len(out), fine=far < fine, slope=slope, **kinds(rnd, w * d, town)))

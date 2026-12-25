@@ -25,6 +25,7 @@ neighbours. The fall of the beach.
 
 from math import cos, pi, sin
 
+import numpy as np
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
@@ -324,17 +325,17 @@ def beach_things(s):
         barrel(b, x, y, hit.z - 0.04, r, 1.05)
     b.make(palette())
     b = Body("Upturned boat", group, 0.003)
-    boat(b, 0, 0, 0, 0, 3.6, 1.45, 0.55, 3)
+    boat(b, 0, 0, 0, 0, 2.8, 1.10, 0.48, 3)
     o = b.make(palette())
-    hit, _ = s.on(42.2, -4.2)
-    o.matrix_world = Matrix.Translation((42.2, -4.2, hit.z + 0.55)) @ Matrix.Rotation(0.35, 4, "Z") @ Matrix.Rotation(pi + 0.12, 4, "X")
+    hit, _ = s.on(42.0, -4.4)   # seen from its end
+    o.matrix_world = Matrix.Translation((42.0, -4.4, hit.z + 0.50)) @ Matrix.Rotation(-0.30, 4, "Z") @ Matrix.Rotation(pi + 0.12, 4, "X")
     b = Body("Trestle", group, 0.004)
-    hit, _ = s.on(46.6, -5.0)
+    hit, _ = s.on(46.2, -5.7)
     z = hit.z
-    b.slab(box(45.6, -5.35, 47.6, -4.65), z + 0.72, z + 0.78, "joinery")
-    for x in (45.95, 47.25):
+    b.slab(box(45.2, -6.05, 47.2, -5.35), z + 0.72, z + 0.78, "joinery")
+    for x in (45.55, 46.85):
         for k in (-1, 1):
-            b.tube([(x, -5.0 + 0.42 * k, z - 0.05), (x, -5.0 + 0.10 * k, z + 0.72)], 0.035, "joinery", 8)
+            b.tube([(x, -5.7 + 0.42 * k, z - 0.05), (x, -5.7 + 0.10 * k, z + 0.72)], 0.035, "joinery", 8)
     b.make(palette())
 
 
@@ -350,13 +351,21 @@ def scene(view=None):
     s.level(Polygon([*QUAYLINE, (-16, 11.2)]).buffer(-0.25), LIFT - 0.25, 0.6, "built")
     s.level(box(-60, 11.2, 75, 15.4), lambda x, y: LIFT + 0.62 + 0 * x, 1.5, "trod")
     s.level(box(-46, -8, -16.2, 11), LIFT + 0.4, 1.0, "trod")
-    # The shingle rises gently from the water to the road.
+    # The shingle climbs steeply for its first metres, as the feet of the barrels show, and then gently to the road. It goes on under the water.
+    inland = Polygon([(8, -6.3), *shore, (95, -20), (95, 60), (8, 60)])
+
+    def fall(x, y):
+        d = -stage.apart(inland, x, y)
+        return np.where(d > 0, stage.SEA - 0.02 + 0.42 * stage.smooth(d / 3.4) + (LIFT + 0.70 - stage.SEA - 0.40) * np.clip((d - 1.5) / 14.0, 0, 1), stage.SEA - 0.02 + 0.10 * np.maximum(d, -14))
+
     strip = Polygon([*shore, (75, 10.8), (24.0, 10.8)])
-    s.level(strip, lambda x, y: stage.SEA - 0.05 + (LIFT + 0.75 - stage.SEA) * stage.smooth((-stage.apart(Polygon([*shore, (75, 60), (23.3, 60)]), x, y)) / 17), 0.8, "trod", rough=0.05)
+    wash = unary_union([strip, Polygon([(33.75, -6.7), *shore[1:], (75, -26), (52, -21), (42, -14), (33.75, -11)])])
+    s.level(wash, fall, 1.6, "trod", rough=0.02)
+    s.level(box(26, 14.6, 85, 48), LIFT + 0.68, 6.0, "trod")
     homes = village(s, eye, 900, 0.9, avoid=unary_union([box(-46, -60, 75, 15.4), box(5, 15, 24, 28)]), dry=LIFT + 0.6)
     s.land(eye)
-    s.sea()
-    s.beach(strip, stage.strand(), 0.08)
+    s.sea(chop=2.6)
+    s.beach(wash, stage.strand(hexa="b8ae9c", wet_low=0.5), 0.08, wet=0.17)
     s.put(quay()[0], z=LIFT)
     s.put(house()[0], z=LIFT)
     s.put(neighbour()[0], 6.7, 15.6, LIFT + 0.62)
@@ -365,7 +374,9 @@ def scene(view=None):
     settle_in(s, homes)
     castle(s)
     beach_things(s)
-    s.scatter("stone", 2600, 2, 26, (0.05, 0.22), gather=0.3, where=strip, lowest=-0.6, trodden=True, name="cobbles")
+    s.pebbles(120000, 0.9, 15, (0.007, 0.022), "Fine shingle", 1)
+    s.pebbles(30000, 1.2, 30, (0.014, 0.045), "Shingle stones", 2)
+    s.pebbles(500, 2.5, 38, (0.05, 0.14), "Cobbles", 3, sunk=0.45, deep=0.5)
     green(s)
     import boats
     boats.fleet([("caique", -26, -17, 0.4), ("varka", -10, -12.5, 2.9), ("skiff", -35, -16, 0.2), ("blue", -44, -24, 2.6)], stage.SEA, s.group)
@@ -374,7 +385,7 @@ def scene(view=None):
         if f.name not in s.group.objects:
             s.group.objects.link(f)
         f.matrix_world = Matrix.Translation((TOWER + 0.16, -0.14, LIFT + 15.3)) @ Matrix.Rotation(0.5, 4, "Z") @ f.matrix_world
-    return s, dict(main=dict(at=(*eye, LIFT + 1.245), to=(eye[0] - 9.514, eye[1] + 3.081, LIFT + 1.245 + 0.438), lens=37.4, shift=0.0357, day="1938-04-21", hour=17.3, fstop=11))
+    return s, dict(main=dict(at=(*eye, LIFT + 1.245), to=(eye[0] - 9.514, eye[1] + 3.081, LIFT + 1.245 + 0.438), lens=37.4, shift=0.0357, day="1938-04-21", hour=15.7, fstop=11))
 
 
 if __name__ == "__main__":
