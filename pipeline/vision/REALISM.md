@@ -57,7 +57,7 @@ The final pictures are still being rendered. These figures are from the first fu
 | Test | First set | For comparison |
 | --- | --- | --- |
 | Measures, 20 pictures | 19 fail between 4 % and 18 % of them. The cinema hall fails 46 % and does not pass. | A genuine photograph fails about 10 %, and some as many as 21 % |
-| Classifier | Picks the rendered patch 69 % of the time with one method and 61 % with the other, down from 84 % at the start | The same methods tell one set of genuine photographs from another 59 % and 62 % of the time |
+| Classifier | Picks the rendered patch 69 % of the time with one method and 61 % with the other, down from 84 % at the start | The same methods pick out genuine pictures by one photographer from everyone else's 59 % and 62 % of the time |
 
 The measures and the classifier say that most pictures sit among the photographs. They do not say that nobody could tell. The blind sheet and the clips are judged on the final pictures.
 
