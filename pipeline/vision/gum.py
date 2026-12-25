@@ -4,10 +4,10 @@ make(count, seed) returns separate trees about 9 m high, each one mesh with a ba
 """
 
 import random
-from math import cos, pi, sin, sqrt
+from math import cos, pi, sin
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 import materials as M
 
@@ -41,8 +41,8 @@ def leaf():
     t.links.new(tone, b.inputs["Base Color"])
     b.inputs["Transmission Weight"].default_value = 0.0
     through, mix = t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
-    t.links.new(t.mix(tone, M.srgb("a9b45a"), 0.45), through.inputs[0])
-    mix.inputs[0].default_value = 0.32
+    t.links.new(t.mix(tone, M.srgb("a3aa58"), 0.40), through.inputs[0])
+    mix.inputs[0].default_value = 0.30
     end = next(n for n in t.mat.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
     t.links.new(b.outputs[0], mix.inputs[1])
     t.links.new(through.outputs[0], mix.inputs[2])
@@ -52,7 +52,7 @@ def leaf():
 
 class Gum:
     def __init__(self, seed, high=9.0):
-        self.r, self.v, self.f, self.which, self.smooth = random.Random(seed), [], [], [], []
+        self.r, self.own, self.v, self.f, self.which = random.Random(seed), random.Random(seed + 1000), [], [], []
         self.high = high
         lean = Vector((self.r.gauss(0, 0.07), self.r.gauss(0, 0.07), 1)).normalized()
         self.limb(Vector((0, 0, -0.25)), lean, 0.017 * high, high * self.r.uniform(0.62, 0.74), 0)
@@ -110,21 +110,27 @@ class Gum:
         self.limb(path[-1], dirs[-1], radii[-1] * 0.9, max(0.3, length * (0.42, 0.40, 0.35)[level]), level + 1)
 
     def blade(self, p, along):
-        """A sickle-shaped leaf that hangs edge-on to the sun."""
+        """A sickle-shaped leaf that hangs edge-on to the sun: long, narrow, folded a little along its rib, on a thin stalk."""
+        # The limbs take their shapes from the same draws, so these are made even though the leaf has its own.
         r = self.r
-        long, wide = r.uniform(0.09, 0.17), r.uniform(0.012, 0.021)
-        d = (Vector((r.gauss(0, 0.45), r.gauss(0, 0.45), -1.0)) + along * 0.35).normalized()
-        flat = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), 0.01))).normalized()
-        bend = flat * r.uniform(-0.30, 0.30)
-        p = p + d * 0.018
-        n = len(self.v)
-        for u, w in ((0.0, 0.12), (0.28, 0.95), (0.62, 0.72), (1.0, 0.03)):
-            c = p + d * (long * u) + bend * (long * u * u)
-            self.v += [c - flat * wide * w, c + flat * wide * w]
-        for k in range(3):
-            a = n + 2 * k
-            self.f.append((a, a + 1, a + 3, a + 2))
-            self.which.append(1)
+        r.uniform(0, 1), r.uniform(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.uniform(0, 1)
+        r = self.own
+        for _ in range(r.choice((1, 1, 2))):
+            long, half = r.uniform(0.10, 0.19), r.uniform(0.0055, 0.0095)
+            d = (Vector((r.gauss(0, 0.42), r.gauss(0, 0.42), -1.0)) + along * 0.45).normalized()
+            flat = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), 0.01))).normalized()
+            face = d.cross(flat)
+            bend, curl, twist, fold = flat * r.gauss(0, 0.22), face * r.gauss(0, 0.10), r.gauss(0, 0.55), r.uniform(0.10, 0.45)
+            q, n = p + Vector((r.gauss(0, 0.012), r.gauss(0, 0.012), r.gauss(0, 0.012))), len(self.v)
+            for u, w in ((0.0, 0.10), (0.11, 0.18), (0.28, 0.92), (0.52, 0.94), (0.77, 0.52), (1.0, 0.03)):
+                c = q + d * (long * u) + (bend + curl) * (long * u * u)
+                a = twist * u
+                x, z = flat * cos(a) + face * sin(a), face * cos(a) - flat * sin(a)
+                self.v += [c - x * half * w + z * half * w * fold, c, c + x * half * w + z * half * w * fold]
+            for k in range(5):
+                a = n + 3 * k
+                self.f += [(a, a + 1, a + 4, a + 3), (a + 1, a + 2, a + 5, a + 4)]
+                self.which += [1, 1]
 
     def mesh(self, name, mats):
         m = bpy.data.meshes.new(name)
@@ -132,15 +138,19 @@ class Gum:
         for x in mats:
             m.materials.append(x)
         m.polygons.foreach_set("material_index", self.which)
-        m.polygons.foreach_set("use_smooth", [w == 0 for w in self.which])
+        m.polygons.foreach_set("use_smooth", [True] * len(self.which))
         m.update()
         return m
+
+
+def grown(k, seed=7, high=9.0):
+    return Gum(seed + k, high * (0.9 + 0.12 * k))
 
 
 def make(count=3, seed=7, high=9.0):
     mats, out = [bark(), leaf()], []
     for k in range(count):
-        g = Gum(seed + k, high * (0.9 + 0.12 * k))
+        g = grown(k, seed, high)
         o = bpy.data.objects.new(f"Red gum {k}", g.mesh(f"Red gum {k}", mats))
         o["tall"] = max(v.z for v in g.v)
         out.append(o)

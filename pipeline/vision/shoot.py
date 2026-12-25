@@ -163,6 +163,56 @@ def show(*names):
                 c.hide_render = hide
 
 
+INDOORS = re.compile(r"^(Interior|Barracks interior|Customs interior|Furniture and fittings|Lamps, chairs|Lost • Second storey interior|Wardrobe • )| • Shop • ")
+BUILT = re.compile(r"as designed • |Mercato di Portolago|^Wardrobe")
+
+
+def unseen(scene, spec):
+    """The names of what a shot cannot show, so that it need not be held in memory: buildings far off and out of the frame, and
+    rooms too far away to be looked into. The land, the streets and the planting always stay."""
+    store = bpy.app.driver_namespace.setdefault("boxes", {})
+    rows = [np.array(camera_row(spec, t), float) for t in np.linspace(0, spec.get("seconds", 1), 13)]
+    out, lit = set(), spec.get("lamps", 0.0) > 0
+    for group in bpy.data.collections:
+        if not BUILT.search(group.name):
+            continue
+        for o in group.all_objects:
+            if o.type != "MESH" or o.name in out:
+                continue
+            if o.name not in store:
+                b = np.array([o.matrix_world @ Vector(q) for q in o.bound_box])
+                store[o.name] = b.min(0), b.max(0)
+            lo, hi = store[o.name]
+            middle, radius, near, seen = (lo + hi) / 2, np.linalg.norm(hi - lo) / 2, 1e9, False
+            for c in rows:
+                near = min(near, np.linalg.norm(np.maximum(0, np.maximum(lo - c[9:12], c[9:12] - hi))))
+                d = middle - c[9:12]
+                x, y, z = d @ c[0:3], d @ c[3:6], -(d @ c[6:9])
+                tx = 0.55 / c[12]
+                ty = tx * 9 / 16 + abs(c[13]) / c[12]
+                seen = seen or (z > -radius and (abs(x) - tx * z) / np.hypot(1, tx) < radius and (abs(y) - ty * z) / np.hypot(1, ty) < radius)
+            if INDOORS.search(o.name):
+                gone = near > (400 if lit else 70) or (near > 40 and not seen)
+            else:
+                gone = near > 120 and not seen
+            if gone:
+                out.add(o.name)
+    return out
+
+
+def leave_out(scene, spec):
+    """Hide what the shot cannot show and bring back what the last one hid."""
+    before, now = bpy.app.driver_namespace.setdefault("unseen", set()), unseen(scene, spec)
+    for name in before - now:
+        if name in scene.objects:
+            scene.objects[name].hide_render = False
+    out = {name for name in now if name in before or not scene.objects[name].hide_render}
+    for name in out - before:
+        scene.objects[name].hide_render = True
+    bpy.app.driver_namespace["unseen"] = out
+    return out
+
+
 def passes(scene, folder):
     """Save the distance of each pixel beside every picture. Nothing in this set-up changes between renders,
     because any change to it makes Blender rebuild the whole scene. Returns the file that is written."""
@@ -233,22 +283,34 @@ def moving_one(scene, sites, name, spec, out):
         scene.frame_set(1 + round(t * 24))
         light_file, deep_file = folder / f"c{i:02d}.exr", folder / f"z{i:02d}.exr"
         quality(scene, round(width * wide / 2) * 2, spec.get("samples", 64), round(high * wide / 2) * 2)
-        r.filter_size, r.filepath = 1.5, str(light_file)
-        bpy.ops.render.render(write_still=True)
+        r.filter_size = 1.5
+        # A picture finished before a stop is kept, and only its distances are taken again.
+        if not light_file.exists():
+            r.filepath = str(light_file.with_suffix(".part.exr"))
+            bpy.ops.render.render(write_still=True)
+            os.replace(light_file.with_suffix(".part.exr"), light_file)
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
         r.resolution_percentage, r.filepath = 200, str(deep_file)
         cy.samples, cy.use_denoising, cy.max_bounces, cy.filter_width, r.image_settings.color_depth = 1, False, 0, 0.01, "32"
         # Only the distance matters here, so no ray need look for a light.
         how, cy.direct_light_sampling_type = cy.direct_light_sampling_type, "FORWARD_PATH_TRACING"
-        bpy.ops.render.render(write_still=True)
+        # Two halves, lower then upper: a whole sheet at once needs more memory than the town leaves free.
+        halves, far, r.use_border, r.use_crop_to_border, r.border_min_x, r.border_max_x = [], [], True, True, 0, 1
+        for low in (0.0, 0.5):
+            r.border_min_y, r.border_max_y = low, low + 0.5
+            bpy.ops.render.render(write_still=True)
+            far.append(distance())
+            halves.append(read(far[-1]))
+        r.use_border = r.use_crop_to_border = False
         cy.filter_width, cy.direct_light_sampling_type = 1.5, how
-        far = distance()
-        both = read(far)
+        both = np.concatenate(halves[::-1])
+        assert both.shape[:2] == (2 * round(high * wide / 2) * 2, 2 * round(width * wide / 2) * 2), both.shape
         np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(both[..., 0], 60000).astype(np.float16), kind=np.round(both[..., 1]).astype(np.uint8))
         os.replace(folder / f"{i:02d}.part.npz", done)
         light_file.unlink()
         deep_file.unlink()
-        far.unlink()
+        for f in set(far):
+            f.unlink()
         if not all((folder / f"{k:02d}.npz").exists() for k in range(n)):
             return False
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")

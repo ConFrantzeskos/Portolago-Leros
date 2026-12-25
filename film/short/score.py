@@ -68,10 +68,11 @@ def score():
     air("the bay before light", 0, at(4, 9), lambda n, r: s.surf(n, r, 0.8), [(0, -40), (at(2), -41), (at(2, 3), -50), (at(3, 6), -52), (at(4, 1), -40), (at(4, 8), -44), (at(4, 9), -60)], (0.5, 0.8))
     do("a boat at its rope", 1.0, at(2), lambda r: hull(at(2) - 1.0, r), -44, (1.5, 0.5))
     do("a boat at its rope, again", at(4), at(5, 0.4), lambda r: hull(at(5, 0.4) - at(4), r), -43, (0.8, 0.5))
-    air("reeds", at(2) - 1, at(3, 1.5), lambda n, r: s.grass(n, r) * 0.7 + s.eucalyptus(n, r, 0.35, 0.5), [(at(2) - 1, -62), (at(2, 1.5), -39), (at(3, 0), -42), (at(3, 1.5), -70)], (0.6, 0.8))
+    air("reeds", at(2) - 1, at(3, 1.5), lambda n, r: s.grass(n, r), [(at(2) - 1, -62), (at(2, 1.5), -39), (at(3, 0), -43), (at(3, 1.5), -70)], (0.6, 0.8))
     air("water among the reeds", at(2) - 0.5, at(3, 0.8), lambda n, r: s.slipway(n, r), -44, (0.8, 0.8))
     air("frogs of the marsh", at(2) - 1.5, at(4, 1), lambda n, r: frogs(n, r, 9), [(at(2) - 1.5, -60), (at(2, 1), -36), (at(3, 1), -38), (at(3, 6), -46), (at(4, 1), -70)], (0.8, 1.0))
-    air("eucalyptus", at(3) - 0.8, at(4, 2), lambda n, r: s.eucalyptus(n, r, 1.0), [(at(3) - 0.8, -64), (at(3, 1), -38), (at(3, 6.5), -39), (at(4, 2), -72)], (0.6, 0.9))
+    # The first eucalyptus is heard only when it is seen: the Italians brought it to drain the marsh.
+    air("eucalyptus", at(3), at(4, 2), lambda n, r: s.eucalyptus(n, r, 1.0), [(at(3), -64), (at(3, 1.6), -38), (at(3, 6.5), -39), (at(4, 2), -72)], (0.6, 0.9))
 
     # Ambition
     air("slipway at Lepida", at(5), at(6, 0.4), lambda n, r: s.surf(n, r, 0.6), -43, (0.5, 0.5))

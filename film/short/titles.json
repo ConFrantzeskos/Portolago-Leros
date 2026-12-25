@@ -32,9 +32,9 @@
     "F03",
     "F06"
    ],
-   "en": "The Italians planted eucalyptus to dry the land for a naval base. Then they built a town.",
-   "it": "Gli italiani piantarono eucalipti per prosciugare il terreno di una base navale. Poi costruirono una città.",
-   "el": "Οι Ιταλοί φύτεψαν ευκαλύπτους για να στεγνώσει ο τόπος μιας ναυτικής βάσης. Έπειτα έχτισαν μια πόλη."
+   "en": "There was no eucalyptus here until the Italians brought it in to drain the marsh. Then they built a town.",
+   "it": "Qui non c’erano eucalipti: li portarono gli italiani, per prosciugare la palude. Poi costruirono una città.",
+   "el": "Ευκάλυπτοι δεν υπήρχαν εδώ. Τους έφεραν οι Ιταλοί, για να στραγγίξουν τον βάλτο. Έπειτα έχτισαν μια πόλη."
   },
   {
    "shot": "lago-04",
@@ -438,21 +438,15 @@
   },
   {
    "shot": "credits",
-   "en": "The buildings are shown as their architects designed them. The people are imagined.",
-   "it": "Gli edifici sono mostrati come li disegnarono i loro architetti. Le persone sono immaginate.",
-   "el": "Τα κτίρια φαίνονται όπως τα σχεδίασαν οι αρχιτέκτονές τους. Οι άνθρωποι είναι φανταστικοί."
+   "en": "The buildings are shown as their architects designed them. What stands in the streets is imagined.",
+   "it": "Gli edifici sono mostrati come li disegnarono i loro architetti. Ciò che sta nelle strade è immaginato.",
+   "el": "Τα κτίρια φαίνονται όπως τα σχεδίασαν οι αρχιτέκτονές τους. Όσα στέκονται στους δρόμους είναι φανταστικά."
   },
   {
    "shot": "credits",
    "en": "Architects: Rodolfo Petracco and Armando Bernabiti, 1933–1943.",
    "it": "Architetti: Rodolfo Petracco e Armando Bernabiti, 1933–1943.",
    "el": "Αρχιτέκτονες: Ροντόλφο Πετράκο και Αρμάντο Μπερναμπίτι, 1933–1943."
-  },
-  {
-   "shot": "credits",
-   "en": "Figures from MakeHuman, moved by the CMU Graphics Lab motion capture database.",
-   "it": "Figure da MakeHuman, mosse con la banca dati di motion capture del CMU Graphics Lab.",
-   "el": "Μορφές από το MakeHuman, κινημένες με τη βάση δεδομένων motion capture του CMU Graphics Lab."
   }
  ]
 }

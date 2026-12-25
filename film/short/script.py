@@ -20,23 +20,27 @@ TREATMENT = """# Portolago
 
 A love story, and the loved one is a town. It begins with a marsh and a bay like a lake. Italy arrives with aeroplanes, then with architects, and in six years builds a small town of curves and shade for its sailors and airmen. The film falls for it as anyone would, and says plainly who built it and why.
 
-The first half is one spring day, 21 April 1938, when the Albergo Roma opened. The light is the light of that date. We follow a young woman in a pale dress through the arcades and along the sea wall, always a few steps behind, never near enough to know her. Most of those she passes wear uniform, as most people in the town did. The day ends with the evening walk by the water, filmed from the side like a procession.
+The order matters. Before the Italians there were reeds and standing water, and not one eucalyptus. They brought the tree in to drain the ground, and the first leaves in the film come after the marsh, with that said over them.
 
-Then the war. One picture in the market ring comes back five times from the same spot: sailors in 1938, the British beside the Italians, the Germans, and then two children running. Between them are small things that people remembered: a sprig of basil sent to a ship, a flag brought down before breakfast, a loaf. No fighting is shown, and nobody hurt.
+The first half is one spring day, 21 April 1938, when the Albergo Roma opened. The light is the light of that date. The camera walks through the arcades and along the sea wall at the height of a person, as if it lived there. Nobody is seen. The town is laid out, swept and ready, and the sounds of people come from round corners: a file of boots, cups, a saw, a wireless switched off. The day ends with the evening walk by the water, filmed from the side.
 
-The last part gives the town its other lives, and shows one building that was never made. It ends in the round court of the school, where children do learn Greek dances, with the ring opening out until the whole town and the bay are in the picture.
+Then the war. One picture in the market ring comes back four times from the same spot, and only the things on the ground change: fruit in 1938, sandbags in September 1943, wire and dead leaves in November, oranges and a child's ball in 1948. Between them are small things that people remembered: a sprig of basil sent to a ship, a flag brought down before breakfast, a loaf. No fighting is shown, and nobody hurt.
+
+The last part gives the town its other lives, and shows one building that was never made. It ends in the round court of the school, where children do learn Greek dances, and climbs out of it until the whole town and the bay are in the picture.
+
+Figures may be added later, by other means. The cameras, distances and marks for them are kept with every shot.
 
 ## The camera
 
 * It moves toward and away from the light, at the height of a person or lower, wide and deep, and is already moving when the shot begins.
 * It is still for the buildings that ask for it: verticals true, a long shadow across the ground, three to five seconds without a word.
 * It goes close three times, to things on a wall by the sea: basil, bread, and nothing else.
-* The evening walk is one long lateral move on a long lens. The dance is its answer.
+* The evening walk is one long lateral move on a long lens. The climb out of the school court is its answer.
 
 ## What is known and what is imagined
 
 * The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Each shows the original design, before war and alteration.
-* The people are imagined. No photograph found shows a crowd in these streets. Their uniforms follow captioned photographs taken on Leros from 1940 to 1943 where there are any, and general dress of the time where there are not.
+* What stands in the streets is imagined: cars, bicycles, boats, crates and awnings follow photographs of the time, not a record of these streets. No people are shown.
 * Names and shop signs in the street are typical, not recorded, unless `facts.csv` gives a source.
 * No emblem of the Nazi state is shown. The flag of the Kingdom of Italy appears once, coming down.
 * Greek and Italian captions have not yet been read by a native speaker.
@@ -49,41 +53,41 @@ SEEN = {
     "lago-04": "The town from the water, one line of roofs under the hills. The title.",
     "lago-05": "Lepida. A flying boat comes low over the slip and banks away.",
     "lago-06": "One long rise from the surface of the bay, over the sea wall, to the roofs of the square.",
-    "lago-07": "Straight down on the market. A file of sailors crosses with shadows longer than they are.",
-    "lago-08": "The hotel's arcade. She walks ahead of us, into the light and out of it.",
-    "lago-09": "The square, held still. Officers, sailors, a carabiniere, one car.",
-    "lago-10": "Via Querini Stampalia, along the curved shop fronts, behind her.",
-    "lago-11": "She stops at a curved window.",
+    "lago-07": "Straight down on the market in the morning, the shadows longer than the walls are high.",
+    "lago-08": "The hotel's arcade, walked through, into the light and out of it.",
+    "lago-09": "The square, held still. One car.",
+    "lago-10": "Via Querini Stampalia, along the curved shop fronts.",
+    "lago-11": "A curved window, close.",
     "lago-12": "The clock and water tower, from the ground.",
     "lago-13": "Round the ring of the market between the columns and the stalls.",
-    "lago-14": "THE FIXED FRAME: the ring, the garden, the arch of light. 1938.",
-    "lago-15": "The round court of the school, with children running, and up to the sky.",
-    "lago-16": "The town hall and the Party's house. Two carabinieri.",
-    "lago-17": "A villa on the officers' avenue. A mother and daughter come home.",
+    "lago-14": "THE FIXED FRAME: the ring, the garden, the arch of light, the morning's fruit. 1938.",
+    "lago-15": "The round court of the school, and up to the sky.",
+    "lago-16": "The town hall and the Party's house, under one roof.",
+    "lago-17": "A villa on the officers' avenue.",
     "lago-18": "Above the villas, their gardens and the trees between them.",
     "lago-19": "A kitchen in the workers' houses in the afternoon.",
-    "lago-20": "The infantry barracks. Sailors march out past the camera.",
+    "lago-20": "The infantry barracks, straight on.",
     "lago-21": "A dormitory, beds made, morning.",
-    "lago-22": "The evening walk. The camera goes along the promenade while the town goes by in front of the sea.",
-    "lago-23": "She stands at the sea wall, looking out.",
-    "lago-24": "The cinema with its lamps on, people going in.",
-    "lago-25": "The market arches after dark. Two people leave together.",
+    "lago-22": "The evening walk. The camera goes along the promenade, lamps and palms passing in front of the sea.",
+    "lago-23": "The sea wall, looking out.",
+    "lago-24": "The cinema with its lamps on.",
+    "lago-25": "The market arches after dark.",
     "lago-26": "The church, whole.",
     "lago-27": "The square at nightfall, empty.",
-    "lago-28": "THE FIXED FRAME. British soldiers and Italian sailors.",
+    "lago-28": "THE FIXED FRAME. Sandbags, ammunition boxes, a stretcher. September 1943.",
     "lago-29": "A sprig of basil tied with thread, on the sea wall. A destroyer's morning.",
     "lago-30": "The bay of the first shot, at noon, with nothing on it.",
-    "lago-31": "A corridor in the naval hospital. A nurse walks away.",
+    "lago-31": "A corridor in the naval hospital.",
     "lago-32": "From the tower: small pale specks coming down beyond the hill.",
     "lago-33": "The barracks roof at first light. A flag comes down.",
-    "lago-34": "THE FIXED FRAME. German soldiers.",
+    "lago-34": "THE FIXED FRAME. Wire across the gate, a broken crate, dead leaves. November 1943.",
     "lago-35": "A loaf in a cloth on a wall.",
     "lago-36": "The town hall with its seaward wing, and then without it.",
-    "lago-37": "THE FIXED FRAME. Two children run through it.",
+    "lago-37": "THE FIXED FRAME. Oranges, a lady's bicycle, a red ball. 1948.",
     "lago-38": "The long corridor of the barracks.",
     "lago-39": "An empty plot. The school that was never built stands up on it.",
     "lago-40": "The hotel and the cinema at dusk, lit.",
-    "lago-41": "The round court of the school from above, a ring of dancers. The camera climbs until the bay is in the picture.",
+    "lago-41": "The round court of the school from above, empty. The camera climbs until the town and the bay are in the picture.",
     "lago-42": "The bay of the first shot at night.",
 }
 
