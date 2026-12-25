@@ -29,6 +29,10 @@ One camera was solved for each photograph, from corners of the market and points
 
 The three shop blocks round Via Querini Stampalia were first built from this survey. No drawing of them has come to light.
 
+## The finished model, laid back over the photographs
+
+The roof edges of the finished model were drawn over all three aerial views, through the same three cameras. The shop blocks, market, hotel, cinema and customs house fall on their own copings in every one. The Casa del Balilla, which is gone, falls on its copings in the old print. The seaward wing of the town hall, also gone, matches there in length and in the rhythm of its windows. The far side of the town hall is about a metre out in the old print and right in the drone photographs, which is about as fine as the print can be read at that distance.
+
 ## The ground
 
 The terrain comes from [Copernicus GLO-30](../island/README.md), which measures the top of whatever is there. In the town that means roofs and trees. It put the market 2.3 m and the church 3 m too high, and the apartment blocks behind the church by as much; one of the drone photographs shows their roofs. The aerial shows the centre almost level, at 1.5 to 2 m above the sea, and the streets now follow it.

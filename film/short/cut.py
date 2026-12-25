@@ -54,7 +54,7 @@ assert TOTAL == 8496
 FADE_UP, FADE_OUT = 72, 24  # first three seconds of shot 1, last second of shot 38
 HOLD = 12  # a clip may be this many frames short, and its last frame is held
 
-KEYS = "market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers balilla club ginnasio airmen".split()
+KEYS = "market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers querini balilla club ginnasio airmen".split()
 DISSOLVE, WALK_UP, WALK_OUT = 18, 24, 36
 
 # Titles. Sizes are shares of the picture's height.

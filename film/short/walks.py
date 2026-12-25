@@ -54,6 +54,10 @@ PLACES = {
     "gonia": dict(tonic=62, mode="phrygian", slow=1.2, air=[("leaves", -42), ("surf", -48)]),
     "market": dict(tonic=53, mode="lydian", slow=1.0, air=[("wind", -50)], swifts=(-43, "ring"), steps=(-39, "ring"), tick=-43),
     "club": dict(tonic=62, mode="dorian", slow=1.1, air=[("surf", -38), ("wind", -52)], once="shutter"),
+    "querini": dict(tonic=60, mode="mixolydian", slow=1.0, air=[("leaves", -47), ("surf", -49)], swifts=(-46, "court"), once="shutter", steps=(-41, "stone")),
+    "balilla": dict(tonic=57, mode="lydian", slow=1.15, air=[("leaves", -43), ("wind", -50)], halyard=(-46, 1.0)),
+    "ginnasio": dict(tonic=64, mode="lydian", slow=1.15, air=[("wind", -44), ("leaves", -46)], swifts=(-47, "court")),
+    "airmen": dict(tonic=59, mode="dorian", slow=1.2, air=[("wind", -42), ("surf", -48)]),
 }
 CELL = [(4, 1.5), (7, 0.5), (6, 2.0), (3, 3.0)]  # the promise, as steps of the scale
 

@@ -27,7 +27,7 @@ FILM = {
     "hotel-portico": ("film-15", 0.5), "cinema-hall": ("film-16", 1.0), "school-court": ("film-17", 1.0), "palazzine-3-passage": ("film-18", 1.0),
     "workers-2-kitchen": ("film-19", 1.0), "market-clock": ("film-21", 4.0), "townhall-sea": ("film-22", 0.5), "workers-a-door": ("film-23", 1.0),
     "church-quarter": ("film-24", 1.0), "church-bells": ("film-25", 5.0), "barracks-along": ("film-26", 0.5), "barracks-dormitory": ("film-27", 4.0),
-    "gonia-flank": ("film-28", 5.0), "barracks-corridor": ("film-29", 1.0), "ginnasio-prow": ("film-30", 0.5), "airmen-front": ("film-31", 2.5),
+    "gonia-flank": ("film-28", 5.0), "barracks-corridor": ("film-29", 1.0), "ginnasio-prow": ("film-30", 0.5), "airmen-command": ("film-31", 2.5),
     "club-evening": ("film-32", 4.0), "school-dusk": ("film-33", 10.0), "hotel-dusk": ("film-34", 4.0), "market-arches": ("film-35", 4.0), "cinema-front": ("film-36", 2.5),
 }
 # The same from the walks round each building.
@@ -46,7 +46,7 @@ WALKS = {
     "villas-a-corner": ("villa-03-street", 3.0), "villas-a-living": ("villa-03-living", 2.0), "villas-a1-corner": ("villa-01-corner", 3.0), "villas-b-front": ("villa-02-street", 3.0),
     "palazzine-12-front": ("palazzina-05-walk", 3.0), "palazzine-3-bay": ("palazzina-06-bay", 3.0), "palazzine-1-curve": ("palazzina-09-curve", 3.0),
     "workers-a-front": ("workers-15-sea", 3.0), "workers-2-front": ("workers-13-walk", 3.0), "club-corner": ("club-1-landing", 3.0), "club-doors": ("club-2-doors", 3.0),
-    "ginnasio-front": ("ginnasio-2-long-side", 3.0), "balilla-front": ("balilla-1-arches", 3.0),
+    "ginnasio-front": ("ginnasio-2-long-side", 3.0), "airmen-front": ("airmen-2-officers", 3.0), "balilla-front": ("balilla-1-arches", 3.0),
     "querini-street": ("querini-1-street", 3.0), "querini-row": ("querini-2-under-the-canopy", 3.0), "querini-sea": ("querini-3-sea-front", 3.0), "querini-round": ("querini-4-round-corner", 3.0),
 }
 NAMES = {"balilla-facade": "balilla-front"}

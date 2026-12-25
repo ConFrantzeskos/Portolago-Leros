@@ -129,7 +129,7 @@ RAKING = {
     "hospital-1-approach": (10.0, "1939-03-07"), "hotel-1-square": (15.8, "1939-03-07"), "customs-1-approach": (14.5, "1939-03-21"), "club-1-landing": (15.2, "1939-03-21"),
     "palazzina-05-walk": (14.2, "1939-03-07"), "palazzina-07-walk": (14.2, "1939-03-07"), "palazzina-08-walk": (15.4, "1939-03-21"),
     "villa-03-street": (9.75, "1939-03-07"), "workers-13-walk": (16.2, "1939-03-21"), "querini-2-under-the-canopy": (10.4, "1938-04-21"), "querini-3-sea-front": (10.4, "1939-03-07"),
-    "balilla-1-arches": (16.7, "1939-03-21"),
+    "balilla-1-arches": (15.2, "1939-03-21"), "townhall-1-piazza": (11.2, "1939-03-07"),
 }
 
 
@@ -155,10 +155,10 @@ WALKS = dict(
     barracks=["barracks-1-quay", "barracks-2-door", "barracks-4-corridor", "barracks-5-dormitory"],
     hospital=["hospital-1-approach", "hospital-2-doors", "hospital-3-stair", "hospital-4-court"],
     regina=["regina-1-approach", "regina-2-portal", "regina-3-curve"],
-    gonia=["store-1-gate", "casarossa-1-front", "casarossa-2-porch", "gonia-1-customs"],
-    villas=["villa-03-street", "villa-03-living", "villa-01-corner", "villa-02-street"],
-    palazzine=["palazzina-05-walk", "palazzina-06-bay", "palazzina-09-curve"],
-    workers=["workers-15-sea", "workers-13-walk", "workers-13-kitchen"],
+    gonia=["store-1-gate", "casarossa-1-front", "casarossa-2-porch", "gonia-1-customs", "mattantou-1", "iceworks-1", "store-2-inside"],
+    villas=["villa-03-street", "villa-03-living", "villa-01-corner", "villa-02-street", "villa-04-street"],
+    palazzine=["palazzina-05-walk", "palazzina-06-bay", "palazzina-09-curve", "palazzina-07-walk", "palazzina-08-walk", "palazzina-10-ribbon"],
+    workers=["workers-15-sea", "workers-13-walk", "workers-13-kitchen", "workers-11-walk", "workers-12-porch"],
     club=["club-1-landing", "club-2-doors"],
     ginnasio=["ginnasio-1-prow", "ginnasio-2-long-side"],
     balilla=["balilla-1-arches"],
