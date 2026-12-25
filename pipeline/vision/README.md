@@ -16,6 +16,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `shoot.py` | Renders stills, or a few key pictures along a move with the distance of each pixel |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
 | `develop.py` | Meters and prints the picture as a photographer would |
+| `plates.py` | Hands finished shots to whoever adds people: clean picture, camera, sun, distances, and posts where figures would stand |
 | `REALISM.md` | The standard a picture must meet, how it is tested and how each one did |
 
 ## From nothing to a film
