@@ -862,7 +862,13 @@ CUES = []
 
 
 def cue(name, stem, start, end, make, level, edge=(0.03, 0.03)):
-    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes."""
+    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes.
+
+    Times come from the cut. When shots change places a cue can end before it starts, or its level can run backwards: say so here."""
+    if not 0 <= start < end:
+        raise ValueError(f"{name}: starts at {start:.2f} s and ends at {end:.2f} s")
+    if isinstance(level, list) and any(b[0] <= a[0] for a, b in zip(level, level[1:])):
+        raise ValueError(f"{name}: its level runs backwards, at {[round(p[0], 2) for p in level]} s")
     CUES.append((name, stem, start, end, make, level, edge))
 
 

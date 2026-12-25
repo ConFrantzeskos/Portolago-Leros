@@ -225,6 +225,39 @@ def ring(scene, matrix):
     print("SETS", [len(q.objects) for q in bpy.data.collections if q.name.startswith("Set • ")], flush=True)
 
 
+
+def speaker(name):
+    """Loudspeaker cloth: a bronze thread over a brown one, a millimetre and a half apart, with a slub here and there."""
+    t = M.Tree(name)
+    at = t.place()
+    part = t.add("ShaderNodeSeparateXYZ")
+    t.link(at, part.inputs[0])
+    n = t.noise(at, 9, 3, 0.6)
+    def thread(axis, pitch):
+        a = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        t.link(part, a.inputs[0], axis)
+        a.inputs[1].default_value = 2 * pi / pitch
+        b = t.add("ShaderNodeMath", operation="MULTIPLY")
+        t.link(n, b.inputs[0])
+        b.inputs[1].default_value = 5.0
+        t.link(b, a.inputs[2])
+        c = t.add("ShaderNodeMath", operation="SINE")
+        t.link(a, c.inputs[0])
+        return c
+    warp, weft = thread("X", 0.0032), thread("Z", 0.0026)
+    over = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(warp, over.inputs[0])
+    t.link(weft, over.inputs[1])
+    high = t.ramp(over.outputs[0], -0.55, 0.65)
+    slub = t.ramp(t.noise(at, 260, 2, 0.5).outputs[0], 0.35, 0.75)
+    c = t.mix(M.srgb("5b4326"), M.srgb("b99a5c"), high)
+    c = t.mix(c, t.mix(c, M.srgb("d8bd84"), 0.5), slub)
+    b = t.shader(None, 0.72)
+    t.link(c, b.inputs["Base Color"])
+    t.link(t.bump(high, 0.8, 0.0006), b.inputs["Normal"])
+    return t.mat
+
+
 def dial(path):
     """The lit scale of a wireless of the time: three wavebands with towns that broadcast. No maker's name is on it."""
     from PIL import Image, ImageDraw, ImageFont
@@ -258,7 +291,7 @@ def wireless(scene, matrix, watts=90.0):
     scene.collection.children.link(c)
     found = lambda name, make: next((m for m in bpy.data.materials if m.name.split(".")[0] == name), None) or make()
     walnut = found("Walnut furniture", lambda: M.boards("Walnut furniture", "wood_table_001", "84583a", 0.28))
-    cloth = found("Radio cloth", lambda: M.paint("Radio cloth", "b39a68", 0.95))
+    cloth = found("Speaker cloth", lambda: speaker("Speaker cloth"))
     dark, brass, china, coffee = M.paint("Set bakelite", "24160f", 0.22), M.paint("Set brass", "b08a45", 0.3, 1.0), M.paint("Set china", "ece8dc", 0.12), M.paint("Set coffee", "2a1509", 0.08)
     ash, tobacco = M.paint("Set ash", "8d8a84", 0.95), M.paint("Set cigarette", "efeadf", 0.8)
     lit = M.paint("Set dial", "f4cd80", 0.25)
@@ -292,11 +325,15 @@ def wireless(scene, matrix, watts=90.0):
     k.box(x - wide / 2 + 0.012, x + wide / 2 - 0.012, face + 0.012, y + deep / 2 - 0.01, z, z + 0.024, dark, 0.003)
     # Loudspeaker cloth behind three bars, then the dial and the knobs.
     f = face - 0.0005
-    k.box(x - 0.250, x + 0.075, f - 0.0015, f + 0.004, z + 0.075, z + 0.350, cloth, 0.001)
+    # The cloth is stretched on a frame and slackens a little between the bars, which stand well off it and throw a shadow on it.
+    k.box(x - 0.250, x + 0.075, f - 0.0012, f + 0.004, z + 0.075, z + 0.350, dark, 0.001)
+    e, h = np.meshgrid(np.linspace(-0.250, 0.075, 40), np.linspace(0.075, 0.350, 60))
+    slack = 0.0035 * np.abs(np.sin(pi * (h - 0.0675) / 0.0725)) * np.sin(pi * (e + 0.250) / 0.325) ** 0.5 + 0.0012 * np.sin(e * 41 + 3 * np.sin(h * 23))
+    k.grid(np.stack([x + e, f - 0.0045 + slack, z + h], -1), cloth)
     for h in (0.140, 0.2125, 0.285):
-        k.box(x - 0.258, x + 0.083, f - 0.011, f, z + h - 0.0075, z + h + 0.0075, walnut, 0.003)
-    for a, b, p, q in ((-0.258, 0.083, 0.067, 0.076), (-0.258, 0.083, 0.349, 0.358), (-0.258, -0.249, 0.067, 0.358), (0.074, 0.083, 0.067, 0.358)):
-        k.box(x + a, x + b, f - 0.007, f, z + p, z + q, dark, 0.002)
+        k.box(x - 0.258, x + 0.083, f - 0.021, f - 0.006, z + h - 0.0075, z + h + 0.0075, walnut, 0.003)
+    for a, b, p, q in ((-0.260, 0.085, 0.062, 0.076), (-0.260, 0.085, 0.349, 0.363), (-0.262, -0.248, 0.062, 0.363), (0.073, 0.087, 0.062, 0.363)):
+        k.box(x + a, x + b, f - 0.018, f, z + p, z + q, walnut, 0.003)
     k.box(x + 0.106, x + 0.262, f - 0.004, f, z + 0.202, z + 0.292, brass, 0.002)
     for i, h in ((0.135, 0.017), (0.184, 0.021), (0.233, 0.017)):
         k.turned([(0.0, 0.026), (h * 0.82, 0.026), (h, 0.021), (h, 0.004), (h * 1.12, 0.0)], dark, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
@@ -320,7 +357,7 @@ def wireless(scene, matrix, watts=90.0):
         for i, c0 in enumerate(places):
             p[..., 2] += flat * (0.0017 if i % 2 else -0.0009) * np.exp(-np.abs(q - c0) / 0.007) + flat * (0.0006 if i % 2 else 0.0) * np.exp(-((q - c0) / 0.05) ** 2)
     p[..., 2] += flat * 0.0004 * np.sin(u * 9 + 2 * np.sin(v * 7)) * np.sin(v * 11 + 1.0)
-    k.grid(p, linen, True)
+    k.grid(p, linen)
 
     # On the cloth: a cup nobody has drunk, and a cigarette left to burn. smoke.py draws its smoke, from TIP.
     t = 0.60 + 0.7655

@@ -217,15 +217,15 @@ def portal():
 
 
 def sentry():
-    """A sentry box of boards under a pitched cap, striped in the three colours. Its open front looks along -y."""
+    """A sentry box of boards under a pitched cap, in the grey-green of the services. Its open front looks along -y. (inferred)"""
     o = begin("Sentry box")
-    o.mats.update(green=M.paint("Sentry green", "2f5a3c", 0.5), white=M.paint("Sentry white", "e6e0d0", 0.5), red=M.paint("Sentry red", "9f3327", 0.5), inside=M.boards("Sentry boards", "wood_table_001", "8b7253", 0.7), zinc=M.paint("Sentry zinc", "8d9391", 0.45, 0.8))
+    o.mats.update(green=M.paint("Sentry grey-green", "6a7363", 0.55), inside=M.boards("Sentry boards", "wood_table_001", "8b7253", 0.7), zinc=M.paint("Sentry zinc", "8d9391", 0.45, 0.8))
     w, d, high = 0.46, 0.90, 2.12
     walls_ = Path.poly([(w, 0), (w, d), (-w, d), (-w, 0)])
     n = 21
     for k in range(n):                                     # boards on the slant would be finer work; these run level, a hand high
         z0, z1 = 0.08 + (high - 0.08) * k / n, 0.08 + (high - 0.08) * (k + 1) / n
-        o.wood.block(walls_, 0, walls_.length, z0 + 0.002, z1 - 0.002, 0.0, -0.022, ("green", "white", "red")[(k // 3) % 3])
+        o.wood.block(walls_, 0, walls_.length, z0 + 0.002, z1 - 0.002, 0.0, -0.022, "green")
     front = Path.poly([(-w, 0), (w, 0)])
     hole = arch(w, -0.1, 0.64, 1.62)
     o.wood.panel(front, box(0, 0.08, 2 * w, high).difference(hole), 0.012, -0.012, "green", "inside", "green", "green")

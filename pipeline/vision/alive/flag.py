@@ -4,7 +4,7 @@ python flag.py shot        reads scenes/<shot>.flag.json, writes OUT/alive/<shot
 
 import sys
 import json
-from place import HERE, OUT  # first: it says where the others are
+from place import HERE, OUT, scene  # first: it says where the others are
 import numpy as np
 from pathlib import Path
 
@@ -12,12 +12,29 @@ FPS = 24
 KINGDOM = dict(strips=["41704c", "dcd6c6", "a5473a"], shield=True)
 
 
+def hang(u, v, T, q, wide, high, wind, pole, lean):
+    """A cloth on a short staff that leans out from a wall, at one moment, in the staff's own space: the wall is y = 0 and the staff leans
+    towards -y. It hangs from the staff by its own weight, breathes, and now and then a gust lifts the fly."""
+    w = wind * (1 + 0.55 * np.sin(T * 0.62 + q[0]) + 0.35 * np.sin(T * 1.13 + q[1]))
+    gust = 0.10 + 0.75 * np.clip(w, 0.02, 0.9)
+    a = np.radians(lean)
+    up = np.array([0, -np.sin(a), np.cos(a)])
+    along = wide * u
+    run = u * 11 - T * (1.7 + 3.4 * wind)
+    fold = (0.050 + 0.035 * v) * np.sin(run + q[2] + 1.2 * v) * u**0.6 + 0.028 * np.sin(1.9 * run + q[3] - 2.2 * v) * u + 0.018 * np.sin(v * 5 + u * 6 + q[4] - T * 1.4) * u
+    sway = 0.10 * wide * u**1.5 * np.sin(T * 1.05 + q[5])
+    head = up * (pole - 0.05) - up * high * v[..., None]
+    fall = [along * gust + fold * 0.9 + sway, fold * 0.8 - 0.04 * along + 0.4 * sway, -along * np.sqrt(np.clip(1 - gust**2, 0.05, 1)) * (0.92 + 0.05 * np.sin(v * 4 + q[1]))]
+    return head + np.stack(fall, -1)
+
+
 def lin(h):
     return [((int(h[i : i + 2], 16) / 255 + 0.055) / 1.055) ** 2.4 if int(h[i : i + 2], 16) > 10 else int(h[i : i + 2], 16) / 255 / 12.92 for i in (0, 2, 4)]
 
 
-def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foot=0.0, bearing=100, wind=0.7, lower=None, seed=1, offset=0, pole=True, **_):
-    """path holds the mast's foot. lower is [[seconds, how far up the mast, 0 to 1], ...]; bearing is where the wind blows to."""
+def flag(path, ground, frames, kind="state", wide=2.7, high=1.8, mast=7.5, foot=0.0, bearing=100, wind=0.7, lower=None, seed=1, offset=0, pole=True, lean=0, turn=0.0, skin=0.0, **_):
+    """path holds the mast's foot. lower is [[seconds, how far up the mast, 0 to 1], ...]; bearing is where the wind blows to.
+    With lean, in degrees from upright, it is a staff on a wall, turned as life.flag is, and only the cloth is made."""
     x0, y0 = path[0]
     g = ground if isinstance(ground, (int, float)) else ground[0][2]
     z0 = g + foot
@@ -31,7 +48,10 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
     rnd = np.random.default_rng(seed)
     q = rnd.uniform(0, 6.28, 6)
     P = []
-    for i, T in enumerate(t):
+    c, k = np.cos(turn), np.sin(turn)
+    for T in t if lean else ():
+        P.append(hang(u, v, T, q, wide, high, wind, mast, lean) @ np.array([[c, k, 0], [-k, c, 0], [0, 0, 1]]) + [x0, y0, z0])
+    for i, T in enumerate(() if lean else t):
         w = wind * (0.72 + 0.28 * np.sin(T * 0.7 + q[0]) * np.sin(T * 0.43 + q[1]))
         w *= 0.55 + 0.45 * up[i]  # slacker as it comes down into the lee
         run = u * 7.2 - T * 6.4 * (0.6 + 0.5 * w)
@@ -42,7 +62,7 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
         along = wide * u * np.cos(a * u**0.5) * (1 - 0.06 * w)
         fall = wide * u * np.sin(a * u**0.6) * 0.92 + high * v * (1 - 0.10 * droop * u) + 0.035 * np.sin(run * 0.8 + v * 2 + q[5]) * u
         top = z0 + foot * 0 + high + 0.15 + (mast - 0.12 - high - 0.15) * up[i]
-        P.append(np.array([x0, y0, top])[None, None] + d * (along + 0.03)[..., None] + s * side[..., None] - np.array([0, 0, 1.0]) * fall[..., None])
+        P.append(np.array([x0, y0, top])[None, None] + d * (along + 0.03 + skin)[..., None] + s * side[..., None] - np.array([0, 0, 1.0]) * fall[..., None])
     P = np.array(P)
     parts, out = [], dict(n=frames, kind="flag", take="flag")
     F = lambda c0, c1: [(j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i) for j in range(nv - 1) for i in range(c0, c1)]
@@ -57,7 +77,7 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
 
     flat = P.reshape(frames, -1, 3)
     cut = [0, nu // 3, nu * 2 // 3, nu - 1]
-    if kind == "kingdom":
+    if kind in ("state", "kingdom"):
         for k in range(3):
             put("strip" + str(k), flat, F(cut[k], cut[k + 1]), dict(color=KINGDOM["strips"][k], rough=0.85, sheen=0.2))
         # the plain Savoy shield, on both faces: blue edge, red field, white cross
@@ -77,6 +97,7 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
             put(f"blue{sgn}", Q, face(edge), dict(color="35507a", rough=0.85))
             put(f"white{sgn}", Q, face(lambda i, j: not edge(i, j) and cross(i, j)), dict(color="dcd6c6", rough=0.85))
             put(f"red{sgn}", Q, face(lambda i, j: not edge(i, j) and not cross(i, j)), dict(color="a03a30", rough=0.85))
+    if kind == "state":
         # over a state building or a barracks the shield carries the royal crown: a gold circlet and arches over a red cap
         gu, gv = np.meshgrid(np.linspace(-1, 1, 45), np.linspace(0, 1, 37))
         cu, cv = (0.5 + gu * 0.092) * (nu - 1), (0.5 - 0.285 - gv * 0.185) * (nv - 1)
@@ -102,6 +123,16 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
             Q = (C + n * 0.006 * sgn).reshape(frames, -1, 3)
             put(f"crown{sgn}", Q, pick("gold"), dict(color="b98f3c", rough=0.8))
             put(f"cap{sgn}", Q, pick("cap"), dict(color="8e2f2a", rough=0.85))
+    elif kind == "redcross":
+        # white cloth with a square red cross, four tenths of the hoist across
+        def red(i, j):
+            x, y = abs(((i + 0.5) / (nu - 1) - 0.5) * wide), abs(((j + 0.5) / (nv - 1) - 0.5) * high)
+            return (x < high * 0.20 and y < high * 0.20 / 3) or (y < high * 0.20 and x < high * 0.20 / 3)
+
+        al = [(j, i) for j in range(nv - 1) for i in range(nu - 1)]
+        q4 = lambda j, i: (j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i)
+        put("white", flat, [q4(j, i) for j, i in al if not red(i, j)], dict(color="e2ddd0", rough=0.85))
+        put("cross", flat, [q4(j, i) for j, i in al if red(i, j)], dict(color="a03a30", rough=0.85))
     elif kind == "greece":
         # the white cross on blue, as it flew over land, or the nine stripes of the sea flag
         blue = lambda i, j: (
@@ -113,6 +144,9 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
         q4 = lambda j, i: (j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i)
         put("blue", flat, [q4(j, i) for j, i in al if blue(i, j)], dict(color="2f5f9a", rough=0.85))
         put("white", flat, [q4(j, i) for j, i in al if not blue(i, j)], dict(color="e6e2d8", rough=0.85))
+    if lean:
+        out["parts"] = json.dumps(parts)
+        return out
     # the mast, its button, and the halyard slapping against it
     a = np.linspace(0, 2 * np.pi, 13)[:-1]
     hs = np.array([0, mast * 0.5, mast, mast + 0.02, mast + 0.10, mast + 0.12])
@@ -137,8 +171,10 @@ def flag(path, ground, frames, kind="kingdom", wide=2.7, high=1.8, mast=7.5, foo
 
 if __name__ == "__main__":
     name = sys.argv[1]
-    job = json.loads((HERE / "scenes" / f"{name}.flag.json").read_text())
     (OUT / "alive").mkdir(parents=True, exist_ok=True)
-    o = flag(**job)
-    np.savez(OUT / "alive" / f"{name}_00.npz", **o)
-    print(name, "flag", o["n"], "frames")
+    own = HERE / "scenes" / f"{name}.flag.json"
+    jobs = {f"{name}_00": json.loads(own.read_text())} if own.exists() else {}
+    for clip, job in (jobs | scene(name).get("flags", {})).items():
+        if not (OUT / "alive" / f"{clip}.npz").exists():
+            np.savez(OUT / "alive" / f"{clip}.npz", **flag(**job))
+            print(clip, job["frames"], "frames")

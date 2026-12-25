@@ -37,7 +37,7 @@ The last part gives the town its other lives, and shows one building that was ne
 
 ## What is known and what is imagined
 
-* The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Each shows the original design, before war and alteration.
+* The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Plans and photographs give us the fronts. We have had to imagine parts of the backs, rooms and lost wings.
 * What stands in the streets is imagined: cars, bicycles, boats, crates and awnings follow photographs of the time, not a record of these streets. No people are shown.
 * Names and shop signs in the street are typical, not recorded, unless `facts.csv` gives a source.
 * No emblem of the Nazi state is shown. The flag of the Kingdom of Italy flies on public buildings on 21 April 1938, a public holiday, and comes down in November 1943. No party flag is shown.
@@ -76,8 +76,8 @@ SEEN = {
     "lago-29": "A sprig of basil tied with thread, on the sea wall. A destroyer's morning.",
     "lago-30": "The bay of the first shot, at noon, with nothing on it.",
     "lago-31": "A corridor in the naval hospital.",
-    "lago-32": "From the tower: small pale specks coming down beyond the hill.",
-    "lago-33": "The barracks roof at first light. A flag comes down.",
+    "lago-32": "From the tower, the ridge beyond the town.",
+    "lago-33": "The barracks as the sun clears the ridge. A flag comes down.",
     "lago-34": "THE FIXED FRAME. Wire across the gate, a broken crate, dead leaves. November 1943.",
     "lago-35": "A loaf in a cloth on a wall.",
     "lago-36": "The town hall with its seaward wing, and then without it.",

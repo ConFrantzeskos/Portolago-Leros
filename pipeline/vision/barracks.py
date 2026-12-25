@@ -19,7 +19,8 @@ from the front stands there now. The building was bombed in 1943 and repaired. T
 "Later • Roof storey as it stands", hidden from renders. show_present(True) swaps the two.
 
 Inferred: all colours (white with ochre dressings and green joinery, after the building today), the rear openings, storey
-floors, room divisions on the ground floor, every interior finish and all furniture. A signal mast stands before the front in later photographs.
+floors, room divisions on the ground floor, every interior finish and all furniture. A signal mast stands before the front in later photographs. The flag's own staff is on the roof, where the navy's history has sailors climb for it at dawn on
+17 November 1943 (USMM XVI, p. 274, which does not say which of the barracks it was). Its place over the door and its height are inferred.
 
 Sheet axes: x runs along the front, east positive, from the middle of the door. y runs inland from the face of the wings. z = 0 is the forecourt.
 """
@@ -48,6 +49,7 @@ SILL = (1.80, 7.22, 12.35)
 SPRING = 2.09                              # height from sill to spring of the arch
 SINGLE, GROUP = 0.465, 0.375               # radii of the openings
 STRING = 6.27
+ROOF_STAFF = (0.0, 2.35, 17.2, 22.30)       # place of the staff on the roof, foot of its free part, head
 
 SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), turn=6.464, level=2.53,
                           plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], grade=[(-54, -7.5, 54, 30, 2.42, 2.42)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
@@ -649,7 +651,7 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
         for j in (-0.2, 0, 0.2):
             up.tube([heads.map(a + j, F2 + 1.65, 0.01), heads.map(a + j, F2 + 1.65, 0.07), heads.map(a + j, F2 + 1.68, 0.09)], 0.009, "oak", 8)
         y = y0 - w - 2.44
-        up.slab(box(x - 0.36, y, x + 0.36, y + 0.36), F2 + 0.02, F2 + 0.36, "oak")
+        up.slab(box(x - 0.36, y, x + 0.36, y + 0.36), F2 + 0.001, F2 + 0.362, "oak")
         up.slab(box(x - 0.375, y - 0.012, x + 0.375, y + 0.372), F2 + 0.362, F2 + 0.392, "oak")
         up.slab(box(x - 0.03, y - 0.022, x + 0.03, y - 0.012), F2 + 0.30, F2 + 0.37, "brass")
     for x in (-8.9, -4.9):
@@ -683,6 +685,14 @@ def forecourt(b, wood, iron, centre, F, west, east, C, E):
             for p in pieces(q.intersection(inside)):
                 if p.area > 0.01 and not clear.contains(p):
                     b.slab(p, 0.0, 0.082 + 0.0015 * ((i * 7 + j * 13) % 3 - 1), "pave")
+    # The flagstaff on the roof, over the door: a cement foot on the screed, an iron shoe, a painted pole with a button and a halyard.
+    x, y, _, head = ROOF_STAFF
+    b.slab(box(x - 0.34, y - 0.34, x + 0.34, y + 0.34), 16.34, 16.72, "kerb")
+    b.slab(box(x - 0.26, y - 0.26, x + 0.26, y + 0.26), 16.721, 16.86, "kerb")
+    iron.turned(x, y, [(0, 16.85), (0.095, 16.85), (0.095, 16.88), (0.066, 16.90), (0.066, 17.20), (0.05, 17.20)], "iron", 20)
+    wood.turned(x, y, [(0.052, 16.88), (0.050, 18.6), (0.032, head), (0, head)], "mast", 18)
+    iron.turned(x, y, [(0, head), (0.062, head + 0.005), (0.062, head + 0.045), (0.02, head + 0.075), (0, head + 0.08)], "brass", 18)
+    iron.tube([(x + 0.058, y - 0.02, head + 0.01), (x + 0.075, y - 0.03, 19.6), (x + 0.062, y - 0.02, 17.35)], 0.004, "rope", 5)
     # The mast: a lower mast, a topmast and one yard, with stays and halyards.
     x, y = 7.4, -4.9
     b.slab(box(x - 0.55, y - 0.55, x + 0.55, y + 0.55), -0.1, 0.28, "kerb")

@@ -27,7 +27,7 @@ What governs each part
                    the old lines. Laid over the 1930s photograph, the model's edges fall within 4 pixels
                    in 1300 on average. Heights carry about 0.3 m of doubt, widths about 0.2 m. The short
                    wing stands 1.2 m behind the tower, as on the pencil sheet and in the photograph. The
-                   plan as traced puts it 2.0 m behind.
+                   plan as traced puts it 2.0 m behind, today's outline 0.8 m.
   Colour           White render and ochre fields, the hue as restored. The fields are a deeper ochre than
                    today's because in the 1930s they print darker than the sandstone portals beside
                    them. The coping is oxide red, as on the cinema: it is red in the photograph
@@ -55,6 +55,7 @@ from mathutils import Vector
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 import materials as M
 import rooms
 from kit import Body, Path, casement, disc, ledge, rect
@@ -629,6 +630,7 @@ def build(key="hotel"):
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
     objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, inner, soft, fit, small, emblem)]
+    arredi.hotel(group, F0, FS, N + THICK + 0.22)
     return group, mats, objects
 
 
@@ -1137,8 +1139,6 @@ def lobby(b, fit, small, tubes, rnd):
         cushion(small, at, 0.005 * k if k > 0 else -0.285, -0.175, 0.285 if k > 0 else -0.005, 0.175, 0.012, 0.022, "paper", 6, 0.1)
     small.turned(29.72, -2.70, [(0, z), (0.055, z), (0.055, z + 0.01), (0.045, z + 0.035), (0.02, z + 0.052), (0.006, z + 0.056), (0.006, z + 0.068), (0, z + 0.07)], "brass", 28)
     small.turned(29.66, -1.75, [(0, z), (0.03, z), (0.032, z + 0.04), (0.014, z + 0.05), (0.014, z + 0.058), (0, z + 0.058)], "bottle", 18)
-    small.turned(29.70, -3.20, [(0, z), (0.085, z), (0.085, z + 0.012), (0.014, z + 0.022), (0.011, z + 0.30), (0, z + 0.30)], "brass", 28)
-    small.turned(29.70, -3.20, [(0.012, z + 0.30), (0.13, z + 0.27), (0.145, z + 0.25), (0.135, z + 0.262), (0.012, z + 0.29)], "milk", 32)
     # Wall clock with plain bars for hours.
     clock = Path.poly([(28.42, -3.2), (28.42, -0.3)])
     small.panel(clock, disc(2.40, 3.42, 0.20), 0.05, 0.0, "ivory", "ivory", "chrome", "chrome")
@@ -1148,18 +1148,9 @@ def lobby(b, fit, small, tubes, rnd):
     small.tube([clock.map(2.40, 3.42, 0.056), clock.map(2.40 + 0.10 * sin(radians(75)), 3.42 + 0.10 * cos(radians(75)), 0.056)], 0.005, "ink", 6)
     small.tube([clock.map(2.40, 3.42, 0.058), clock.map(2.40, 3.42 - 0.15, 0.058)], 0.0035, "ink", 6)
 
-    # Easy chairs by the window, a carpet and a plant.
+    # A carpet by the window. The chairs, lamps and palms that go with it come from arredi.py.
     fit.slab(box(31.85, -3.05, 34.65, -0.75), F0, F0 + 0.009, "carpet")
     fit.slab(box(31.85, -3.05, 34.65, -0.75).buffer(-0.12, join_style=2).difference(box(31.85, -3.05, 34.65, -0.75).buffer(-0.17, join_style=2)), F0 + 0.009, F0 + 0.0105, "curtain")
-    z = F0 + 0.01
-    easy(small, 32.35, -1.35, z, -98)
-    easy(small, 34.15, -1.25, z, 100)
-    easy(small, 33.2, -2.65, z, 8)
-    low_table(small, 33.22, -1.42, z)
-    plant(small, 36.1, -6.7, F0, rnd)
-    globe(small, 32.6, -1.95, top, 3.30, 0.24)
-    globe(small, 35.2, -4.6, top, 3.30, 0.20)
-    small.turned(33.27, -1.47, [(0, z + 0.522), (0.05, z + 0.522), (0.065, z + 0.545), (0.06, z + 0.546), (0.046, z + 0.528), (0, z + 0.528)], "china", 24)
 
 
 def plant(b, x, y, z, rnd, high=1.5):
@@ -1280,20 +1271,6 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.cube(40.2, y0 + 0.02, FS + 0.78, 41.9, y0 + 0.42, FS + 0.83, "walnut")
     for x in (40.28, 41.78):
         fit.cube(x, y0 + 0.05, FS, x + 0.045, y0 + 0.38, FS + 0.78, "walnut")
-    chandelier(small, cs, cw, top, 8.35)
-
-
-def chandelier(b, x, y, top, z):
-    """Six opal globes on a nickelled ring, inferred."""
-    b.tube([(x, y, top), (x, y, z + 0.05)], 0.012, "chrome", 10)
-    b.turned(x, y, [(0, top - 0.05), (0.08, top - 0.05), (0.10, top - 0.01), (0.10, top + 0.002)], "chrome", 28)
-    b.tube([(x + 0.48 * cos(2 * pi * k / 48), y + 0.48 * sin(2 * pi * k / 48), z) for k in range(48)], 0.013, "chrome", 10, closed=True)
-    for k in range(6):
-        a = 2 * pi * k / 6
-        px, py = x + 0.48 * cos(a), y + 0.48 * sin(a)
-        b.tube([(x, y, z + 0.06), (px, py, z)], 0.009, "chrome", 8)
-        b.turned(px, py, [(0, z - 0.03), (0.035, z - 0.03), (0.04, z - 0.075), (0, z - 0.075)][::-1], "chrome", 18)
-        b.turned(px, py, [(0.095 * sin(pi * i / 14), z - 0.155 - 0.095 * cos(pi * i / 14)) for i in range(15)], "milk", 28)
 
 
 def restaurant(b, wood, fit, small, rnd):

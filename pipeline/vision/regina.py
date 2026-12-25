@@ -27,6 +27,7 @@ import bpy
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 from hospital import settle, Works, common
 from kit import Body, Path, ashlar, casement, disc, ledge, rect
 import materials as M
@@ -495,4 +496,5 @@ def build(key="regina"):
     wing(o, -1)
     wing(o, 1)
     forecourt(o)
+    arredi.regina(o.group, F)
     return o.group, mats, o.make() + [settle(b.make(mats)) for b in (o.dark, o.stones, o.beds)]

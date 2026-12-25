@@ -61,6 +61,7 @@ for _spec in lago.FILM:
         CUTS.append(Cut(_spec, CUTS[-1].start + CUTS[-1].n if CUTS else 0))
 BLACK = CUTS[-1].start + CUTS[-1].n
 TOTAL = BLACK + round(CREDITS * FPS)
+ENDS = [(BLACK + 8, BLACK + 116), (BLACK + 124, BLACK + 232)]  # the last words, then the credit: first and last frame of each card. vtt.py uses them too
 FADE_UP, FADE_OUT = 72, 48  # the first three seconds, and the last two before the credits
 HOLD = 12  # a clip may be this many frames short, and its last frame is held
 
@@ -332,8 +333,9 @@ def film_titles(size, tongue="en"):
             scale = 2.1 if kind and kind[0] == "title" else 1.0
             out.append(Title([(typeset(line), scale) for line in ([words] if scale > 1 else wrap(words))], a, b, size))
     say = lambda words: other.get(words, words)
-    last = [(typeset(line), s) for text, s in ((say(lago.LAST_WORDS), 1.0), *((say(x), 0.62) for x in lago.CREDITS)) for line in wrap(text, 58 if s == 1 else 100)]
-    out.append(Title(last, BLACK + 12, TOTAL - 24, size))
+    cards = [(lago.LAST_WORDS, 1.0), *((x, 0.8) for x in lago.CREDITS)]
+    for (words, scale), (a, b) in zip(cards, ENDS, strict=True):
+        out.append(Title([(typeset(line), scale) for line in wrap(say(words))], a, b, size))
     return out
 
 

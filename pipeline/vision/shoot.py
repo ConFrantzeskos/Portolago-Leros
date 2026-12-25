@@ -158,6 +158,9 @@ def lamps(scene, on):
                 strength.default_value = m["glow"] * on
 
 
+FLYING = {}         # shot: the flags whose still cloth is out of the way while its key pictures are taken
+
+
 def show(*names):
     """Some buildings and lights belong to one shot or one site alone. Hide them everywhere else."""
     for c in bpy.data.collections:
@@ -167,6 +170,10 @@ def show(*names):
                 c.hide_render = hide
         elif "not" in c:             # and some belong everywhere but in a few shots, such as holiday flags in the years after
             c.hide_render = bool(set(c["not"].split()) & set(names))
+    away = set().union(*(FLYING.get(n, ()) for n in names))
+    for o in bpy.data.collections["Dressed"].objects if "Dressed" in bpy.data.collections else ():
+        if "flies" in o and o.hide_render != (o["flies"] in away):
+            o.hide_render = o["flies"] in away
 
 
 INDOORS = re.compile(r"^(Interior|Barracks interior|Customs interior|Furniture and fittings|Lamps, chairs|Lost • Second storey interior|Wardrobe • )| • Shop • ")
@@ -204,6 +211,15 @@ def unseen(scene, spec):
             if gone:
                 out.add(o.name)
     return out
+
+
+def forget(scene, specs):
+    """For tests on a small machine: throw away for good, from memory only, what none of these shots can show."""
+    names = set.intersection(*(unseen(scene, s) for s in specs)) if specs else set()
+    bpy.data.batch_remove([scene.objects[n] for n in names if n in scene.objects])
+    for _ in range(4):
+        bpy.data.orphans_purge(do_recursive=True)
+    return len(names)
 
 
 def leave_out(scene, spec):

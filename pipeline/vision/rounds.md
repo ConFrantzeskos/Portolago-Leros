@@ -14,6 +14,22 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
+## The town has been dressed and furnished
+
+This arrived after the build you may be working from. Pull, and build the town again as in section 5 of `SECOND_MACHINE.md`, before any more walks. What is new:
+
+- **Flags.** They hang on their staffs in every photograph. In every shot that moves, `farm.py` finds the ones in view by itself, takes the still cloth away, flies a moving one in its place and gives it a shadow on the wall. It prints `alive <shot> … s` for each. Nothing needs to be asked for. Look at each at full size: the staff should stay whole, the cloth should not flicker, and it should not leave the top of the picture. Its working files are in `out/alive/scenes`. If the flags of the town change again, move that folder to `old/` first.
+- **The naval hospital** has the front that was photographed in 1936, with its garden. Everything of `hospital` from before is out of date.
+- **Your patch 07** is in, with thanks. The same slip had also left the chairs, lamps and posters of the hotel, the cinema and the council chamber 9 to 10 m from their rooms. `survey.py` now moves them with the walls.
+- **The barracks' national flag** flies from a staff on the roof of the centre block, as in a photograph of a parade. The signal mast carries none.
+- **Leave out every view and walk of `regina`** until a line here says otherwise. Photographs of the building as it was built have turned up, and its front is being made again from them.
+- Throw away `OUT/alive/scenes` and any saved probes before the first walk. The flags have moved.
+- **Rooms** at the hotel, cinema, customs house, council chamber, school, Caserma Regina and hospital are furnished. Watch for a camera that runs into a chair.
+- **Kerbs** bend smoothly round corners and by the hotel's tower, and every joint in the roads runs from edge to edge.
+- **These walks have new cameras**: `townhall-1-piazza`, `customs-1-approach`, `customs-2-sea-front`, `cinema-1-approach`, `school-1-street`, `hospital-1-approach`, `hospital-2-doors` and `hospital-3-stair`. Move the old keys and clips of these to `old/`.
+
+Then make again, at first round settings: all views of `hospital`, `hotel`, `cinema`, `customs`, `townhall`, `querini` and `school`, and every walk of the town that shows a flag.
+
 ## 1. First: thirteen places elsewhere on Leros
 
 These are ready for you at 256 samples, which the page can use at once and which will show their faults. The finished ones at 1024 follow when those are mended. Each is a small scene of its own in `pipeline/vision/isole/`, built from its own plan or photographs, and none of them needs the town. They fill "The rest of Leros" on the page, which already works with small trial pictures.

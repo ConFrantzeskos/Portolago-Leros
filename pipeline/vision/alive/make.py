@@ -1,6 +1,8 @@
-"""Make everything that moves by itself, once the town's light has been taken: the marsh, the two still-lifes, the flying boat, the cars and the flag.
+"""Make everything that moves by itself, once the town's light has been taken: the marsh, the two still-lifes, the flying boat, the cars and the flags.
 
-BL make.py out reel=PATH_TO_REEL_PYTHON [samples=64] [step=1] [w=1920] [name ...]
+BL make.py out reel=PATH_TO_REEL_PYTHON [samples=64] [step=1] [w=1920] [clip=1] [name ...]
+
+clip=0 stops once the moving things have been drawn, and leaves the clip to farm.py.
 
 Then lay each into its shot and write the clip to out/keys/clips. A shot that needs key pictures waits until farm.py has made them; run this
 again for those. Finished pictures are kept, so it can be stopped at any moment.
@@ -39,12 +41,13 @@ def main():
         elif name in SCENES:
             ok = run(bl, "close.py", SCENES[name], 0, frames + (frames - 1) % int(step) + 1, f"step={step}", f"w={width}", f"samples={samples}")
         else:
-            if name == "lago-33" and not (out / "alive/lago-33_00.npz").exists():
-                run(reel, "flag.py", name)
-            ok = run(bl, "layer.py", name, 0, frames, f"samples={samples}", "tex=1024", f"scale={int(width) / 1920}")
-            if ok and not (out / "keys" / name / "keys.json").exists():
+            if not (out / "keys" / name / "keys.json").exists():
                 print("ALIVE", name, "waits for its key pictures", flush=True)
                 continue
+            ok = run(reel, "flag.py", name) and run(bl, "layer.py", name, 0, frames, f"samples={samples}", "tex=1024", f"scale={int(width) / 1920}")
+        if opts.get("clip") == "0":
+            failed += not ok
+            continue
         ok = ok and run(reel, "live.py", name, f"size={width}")
         failed += not ok
         print("ALIVE", name, "built" if ok else "FAILED, see alive.log", flush=True)

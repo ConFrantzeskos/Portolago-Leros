@@ -23,7 +23,7 @@ The last part gives the town its other lives, and shows one building that was ne
 
 ## What is known and what is imagined
 
-* The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Each shows the original design, before war and alteration.
+* The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Plans and photographs give us the fronts. We have had to imagine parts of the backs, rooms and lost wings.
 * What stands in the streets is imagined: cars, bicycles, boats, crates and awnings follow photographs of the time, not a record of these streets. No people are shown.
 * Names and shop signs in the street are typical, not recorded, unless `facts.csv` gives a source.
 * No emblem of the Nazi state is shown. The flag of the Kingdom of Italy flies on public buildings on 21 April 1938, a public holiday, and comes down in November 1943. No party flag is shown.
@@ -52,8 +52,8 @@ Facts: F02
 Up through a young eucalyptus to the first sun in its leaves.  
 Hour: 8:36. Lens: 20 mm. Dissolve, 1.0 s.
   
-Caption, 0:21 to 0:28: *The Italians brought in eucalyptus trees to drain the marsh. Then they built a town.*  
-Facts: F03 F06
+Caption, 0:21 to 0:28: *The Italians brought in eucalyptus and planted it to dry the ground at the naval base.*  
+Facts: F03
 
 ### 04 · 0:27 · 9 s
 
@@ -155,14 +155,14 @@ The town hall and the Party's house, under one roof.
 Hour: 14:36. Lens: 26 mm.
   
 Caption, 2:26 to 2:31: *The town hall and the Fascist Party shared a roof.*  
-Facts: F36
+Facts: F114
 
 ### 17 · 2:33 · 7 s
 
 A villa on the officers' avenue.  
 Hour: 8:24. Lens: 32 mm.
   
-Caption, 2:33 to 2:39: *Two families to an officers’ villa. Four to a block on Viale Impero.*  
+Caption, 2:33 to 2:39: *Two flats to an officers’ villa. Four to a block on Viale Impero.*  
 Facts: F16
 
 ### 18 · 2:39 · 9 s
@@ -183,8 +183,8 @@ Hour: 15:30. Lens: 20 mm.
 The sailors' barracks, seen from the quay.  
 Hour: 14:36. Lens: 28 mm. Comes up from black.
   
-Caption, 2:55 to 3:03: *It was a town for the garrison. In the summer of 1933 some eight hundred airmen arrived with their families.*  
-Facts: F07 F11
+Caption, 2:55 to 3:03: *Some eight hundred airmen came with their families in 1933. Over half the people in Lago’s plan were civilians.*  
+Facts: F07 F95
 
 ### 21 · 3:05 · 6 s
 
@@ -262,12 +262,12 @@ Facts: F33 F83
 A corridor in the naval hospital.  
 Hour: 16:18. Lens: 24 mm.
   
-Caption, 4:32 to 4:39: *When bombs hit the hospital, the wounded went into a tunnel 150 metres long.*  
+Caption, 4:32 to 4:39: *When bombs hit the hospital, the wounded went into a tunnel about 150 metres long.*  
 Facts: F84
 
 ### 32 · 4:39 · 9 s
 
-From the tower: small pale specks coming down beyond the hill.  
+From the tower, the ridge beyond the town.  
 Hour: 6:54. Lens: 35 mm. Dissolve, 1.0 s.
   
 Caption, 4:40 to 4:47: *12 November. German troops landed at dawn. The parachutists came later that day.*  
@@ -283,10 +283,10 @@ Facts: F85
 
 ### 33 · 4:55 · 9 s
 
-The barracks roof at first light. A flag comes down.  
-Hour: 6:12. Lens: 42 mm. Dissolve, 1.0 s.
+The barracks as the sun clears the ridge. A flag comes down.  
+Hour: 7:42. Lens: 42 mm. Dissolve, 1.0 s.
   
-Caption, 4:56 to 5:03: *At dawn next day, sailors climbed onto a barracks roof to take down the Italian flag.*  
+Caption, 4:56 to 5:03: *At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.*  
 Facts: F86
 
 ### 35 · 5:03 · 9 s
@@ -294,7 +294,7 @@ Facts: F86
 A loaf in a cloth on a wall.  
 Hour: 16:48. Lens: 50 mm. Dissolve, 1.0 s.
   
-Caption, 5:04 to 5:11: *Italian prisoners remembered five days without rations. Islanders brought them food.*  
+Caption, 5:04 to 5:11: *Italian prisoners recalled about five days without rations. Islanders brought them food.*  
 Facts: F88
 
 ### 36 · 5:11 · 9 s
@@ -318,7 +318,7 @@ Facts: F41 F42
 The long corridor of the barracks.  
 Hour: 16:54. Lens: 24 mm. Dissolve, 1.0 s.
   
-Caption, 5:28 to 5:35: *In 1949 these barracks became a technical school. Among the boys were captured partisans.*  
+Caption, 5:28 to 5:35: *In 1949 a technical school opened in former naval barracks on Leros. Some of the boys were captured partisans.*  
 Facts: F45
 
 ### 39 · 5:37 · 9 s
@@ -334,7 +334,7 @@ Facts: F58
 The hotel and the cinema at dusk, lit.  
 Hour: 18:27. Lens: 28 mm. Dissolve, 1.0 s.
   
-Caption, 5:46 to 5:53: *In 2026 the local press reported the hotel’s handover to the municipality. The cinema was showing films again.*  
+Caption, 5:46 to 5:53: *The cinema has been restored. In 2026 the local press reported that the hotel had passed to the municipality.*  
 Facts: F63 F67
 
 ### 41 · 5:54 · 17 s
@@ -353,5 +353,5 @@ Hour: 19:06. Lens: 35 mm. Dissolve, 1.5 s.
 ### End · 6:21 · 10 s
 
 Black.  
-*A reconstruction from plans and photographs. What stands in the streets is imagined.*  
+*Rebuilt from plans and photographs. What stands in the streets is imagined.*  
 *Most of the town was designed by Rodolfo Petracco and Armando Bernabiti.*

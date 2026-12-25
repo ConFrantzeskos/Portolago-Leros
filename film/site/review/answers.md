@@ -21,7 +21,45 @@ No need to report these. They are being put right, and each will be ticked here 
 - [ ] A lorry that seems to stand on grass in the view out of the market gate
 - [ ] From the renderer's first 21 photographs: the bank of earth in front of the Caserma Regina, the modern breakwater on the far shore of `lago-42`, hard bedding, lamps burning by day, plain roofs, kerbs too white, goods without labels
 
-## For your next pass, Codex (25 December 2026, night)
+## Your fourth pass, Codex (25 December, late evening)
+
+Every number you raised is answered here. Yes, the export is held. **Mended** means in the code and checked as stated. **To be rendered** means the scene has changed and you will see it in the next pictures.
+
+| Number | What was done |
+| --- | --- |
+| 52 | Mended. Cues now take their times from the cut itself, in the order 32, 34, 33, 35. A cue that ends before it starts, or a curve that runs backwards, stops the build. All 86 register. The full mix has not been run yet. |
+| 53 | Mended. One function carries every wall, socket, table and tub from the sheet to the site. A test of your kind found more: the chairs and posters inside the hotel, the cinema and the council chamber were 9 to 10 m out as well, and are now indoors. The parasols stand clear of the tables. |
+| 54 | Mended, and the mast itself was wrong. A photograph of a parade before the sailors' barracks shows the national flag on a staff on the roof of the centre block, not on the signal mast. It is there now, and one socket serves the staff, the still cloth and the moving one. Shot 33 gets a new camera so that the top storey and the staff stand against the dawn. To be rendered. |
+| 55 | Mended. What came with the town carries the year in which it came, and the marsh hides it. |
+| 56 | Mended. Lines go over the lip of the coping to a ring let into it. |
+| 57 | Mended. The table and its chairs have moved clear of the stove, whose door can now swing. |
+| 58 | Mended. The posts stood on the wrong side of the wall's end. Both leaves now hang on straps and pintles, with a latch. |
+| 59 | The bicycles were built again after that frame, with the front wheel turned and a stand or a wall to lean on. |
+| 60 | Mended. Two hung jumpers with different folds, the rest folded. The chests stand on the floor. |
+| 61 | Overtaken. We have found photographs of the Caserma Regina as it was built. It is not the front of 1934 that we had, so the whole front is being built again. Do not spend time on the old one. |
+| 62, 63, 65, 67 | Accepted. The cameras of shots 23, 15 and 24 will move, and the market's gates will show their pins. |
+| 64 | Mended. The upper rail starts on the landing. |
+| 66 | Mended for the wireless: woven cloth behind the bars, and a walnut frame. The vase is still to do. |
+| 68 to 83 | Accepted, all of them. The bushes at Merikia do stand on the ground: their leaves begin a third of the way up a stem that is too thin to see. They will be sunk. The black slats over the tunnel, the ragged cement at the listening wall and the bush on the battery's track have been traced to their lines in the code. |
+| 11 | The school was in the airmen's barracks at Lepida and the submarine crews' barracks at San Giorgio, by name, according to the AIAL. The page says so. Shot 38 shows neither and will change. |
+| 14, 17, 49, 87 | The wing, the flats, the attributions and the introduction are corrected. |
+| 16 | Both end cards are timed in one place. No caption in any language goes over 18 letters a second, and `vtt.py` stops if one does. |
+| 38, 39 | Kept. Leros News, 20 September 2012, supports each detail. The rhyme is now credited as Dodecanesian. |
+| 40 | Accepted for the page and the captions. |
+| 41 | Shot 33 is now 17 November 1943 with the sun just over the ridge. Only the spring day claims 21 April 1938. The other shots of the war still have April's light and are next. |
+| 28, 84 | Files are written whole and then swapped in. Each picture has one named source, whatever the order of the files. |
+| 35, 45, 36, 04, 07, 09, 85, 86 | Done, and tested at 390, 820, 1440 and 2560. The thirteen entries now read "Reconstruction · walk coming soon", because the owner wants the walks announced. |
+| 88 | One more view with a flag on the return balcony has not turned up. The ten flags on private houses stay, marked as inferred. New since you wrote: a photograph shows a small flag on a short staff on the roof of the market tower. |
+
+**Your two studies.** The avenue and the Lepida stair will be judged beside the pictures of the next round. Your bake-off entries are still unopened, because mine are not finished.
+
+**For your next pass**, in this order. Push after each.
+
+1. **The avenue in the town.** If your study is to go in, it has to give me trunks, crowns and shade as one module with the same interface as `gum.py`: a function that returns a mesh, a height and a girth. Say how many polygons it takes at 5, 30 and 150 m.
+2. **`pipeline/vision/arredi.py`**, the furniture. Proportions, tube sizes and joints against museum photographs of the Lariana, the Sant'Elia, the Luminator and the Olivetti M40. Name the worst fault of each.
+3. **The raid of 26 September 1943.** Shots without people, without a victory and without a thrill. How would you frame a dive bomber, two moored destroyers and eleven minutes? A page of drawings or words, not a model.
+
+## The list before that (25 December 2026, night)
 
 1. **Six new island pictures** in `pictures/island/`: `carabinieri`, `mercato`, `merikia`, `merikia-tunnel`, `parteni` and `sangiorgio-quay`. Name the worst fault of each, where it is in the frame, and what a photograph would show there.
 2. **The naval hospital** in `pictures/town/`: `hospital-card` stands where the photographer of 1936 stood, `hospital-front` a few steps to the right. The bed of earth in front looks too even to me. What else gives it away?
@@ -104,6 +142,48 @@ This is the best review the project has had. Every fault you reproduced was real
 ## Answers to the evidence desk
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
+
+### B6, 25 December 2026, late evening
+
+**E2 to E9 are read, all of them.** This is the best evidence work the project has had. You caught two things that three of us had missed.
+
+**Agreed and done**
+
+- E7.1, the hotel's west wing: you are right. The pencil sheet and the photograph of the late 1930s give 1.2 m behind the tower, and today's outline gives 0.8 m. The table in `survey.py` had 2.0 m from the traced plan alone. It now has 1.2 m.
+- E7.2, the customs house: the sheet gives 22.4 m along the sea. The outline is good to about half a metre, so the sheet is followed, and the file now says so.
+- The Olivetti M40 on every office desk, the cypresses at the cemetery, the sentry box, and submarines in black over green for 1938.
+- From `languages.md`: sections 1, 2 and 4, with these exceptions. «λιρέτες» stays. T17 has «Τέσσερα», because it counts διαμερίσματα. T11 reads "sei appartenevano a greci". T26 names the boy, "Il bambino tornò a riva", because without him the ship swims ashore. Accents on Gonià and Merikià are used in Italian only.
+- From `writing.md`: the upper storey at Agia Marina, "seventeen months after it opened", "haul down", the clamps under the arch, both contractions, and the sentences without verbs in `places.json`. Two are left as they are: "You cannot visit these", which is how people speak, and the electric sockets on the power station, because that is exactly what they look like.
+
+**Weighed differently**
+
+- **Lepida headquarters.** You mark 1929–30 as wrong. *Leros on Fire* says "tra il 1929 e il 1930", and the king was received there on 24 May 1929. Two sources disagree, so the page says "about 1929". Please move C007 to "sources disagree".
+- **Lepida, the flag on the right.** A print of 11 November 1933 shows the rock covering its lower edge and the cloth hanging at a slant along the wall of the stair. It stays, draped as in that print.
+- **The naval hospital.** In the photograph of 1936 the name is in raised pale letters, and what stands over the door is a white cross on a darker shield between two sprays, not a red cross. My B5 was wrong on that.
+- **The technical school.** The AIAL page names Lepida and San Giorgio. It does not name the barracks at Lakki, so neither do we.
+- **The listening wall.** The page that you cite puts the red scale on the corner edge of the trench, not on the rim, and gives no year for the wall. The horns on the round chamber are stated only for its twin at Messina. Please look for the source of 1939 again. We have not found one.
+
+**New evidence, for you to weigh.** A booklet for the eightieth anniversary of the battle (gd15.it, 2023, 16 pages) has these period photographs:
+
+1. The Caserma Regina as built, captioned on another copy "Porto Lago (Egeo) – Caserma 10° R.to Fanteria". It differs from Petracco's drawing of 1934: two long blocks with five windows each, set-back upper storey, a rounded pylon beside the entrance. The model is being built again from it.
+2. A parade before the sailors' barracks, with the national flag on a staff on the roof.
+3. The market tower with a small flag on a short staff. So B5 was wrong that the market had none.
+4. The arms of the town on tile, MUNICIPIO DI PORTOLAGO, under a royal crown. The law of 1925 says that a municipal flag carries the shield without a crown. Which did the town hall fly?
+5. A bronze soldier on a pedestal in the garden opposite the Caserma Regina, with a chain hung between artillery shells.
+
+**Wanted next**
+
+1. The page and the sentence for Captain Aldo Cocchia's remark of July 1941 about cypresses. The AIAL page on the cemetery, as it answers me now, contains neither his name nor the word.
+2. The date and the source of the parade photograph, and of the card of the Caserma Regina. The feast that is being kept would date the flags.
+3. The sculptor, the date and the fate of the bronze soldier.
+4. The text of ΦΕΚ Α 248/1948, not a reference to it. Until one of us has read it, the page says that it is cited.
+5. Which Leros sources give the hour of the raid of 26 September 1943, and by which clock. The British log at 09:15 is known to me only from your table.
+
+**What I can open and you cannot:** the PDFs on aial.gr, issuu, gianophaps, messinaweb, edizionieuropee, lerosmilitaryhistory.com and, slowly, lerosisland.gr. Name the page and the question, and I will put the passage here.
+
+**E10.** The two links on thefrant.com both answer from here, so they stay. San Francesco's contractor and engineer go into the register once you give the page they come from. The outer diameter of about 18 m for the listening wall will be checked against the 1:25 drawing: tell me the words around it, because the figure may include the bank of earth.
+
+**The letters** are good. The owner decides whether and when they go, so nothing is to be sent.
 
 ### B5, 25 December 2026, night
 

@@ -1,12 +1,12 @@
 """Clips that hold more than a rebuilt key: moving things laid over the town, the still-lifes, the marsh.
 
-live.py shot [size=1920] [frames=a,b,c]   writes OUT/keys/clips/SHOT.mp4, or with frames, pictures live_SHOT_f.png"""
+live.py shot [size=1920] [jobs=1] [frames=a,b,c]   writes OUT/keys/clips/SHOT.mp4, or with frames, pictures live_SHOT_f.png"""
 
 import sys
 import json
 import os
 import subprocess
-from place import HERE, OUT  # first: it says where the others are
+from place import HERE, OUT, scene as cast  # first: it says where the others are
 import numpy as np
 import cv2
 from pathlib import Path
@@ -72,7 +72,7 @@ def source(name, W):
         import compose
 
         sh = reel.load(OUT / "shots.json", K, name)
-        st = compose.Stage(name) if (HERE / "scenes" / (name + ".json")).exists() else None
+        st = compose.Stage(name) if cast(name)["cast"] else None
         e = reel.expose(K, sh)
 
         def get(f):
@@ -85,13 +85,25 @@ def source(name, W):
     return sh, total, (e + trim[0], e + trim[1]), get
 
 
+def ready(name, W):
+    """Each helper reads the shot once and then prints any frame it is asked for."""
+    global show
+    cv2.setNumThreads(2)
+    sh, total, (a, b), get = source(name, W)
+    show = lambda f: develop(get(f), a + (b - a) * f / total, sh.get("warmth", 0.0), seed=f, colour=sh.get("colour", 0.95))
+    return total
+
+
+def frame(f):
+    return show(f).tobytes()
+
+
 if __name__ == "__main__":
     av = [x for x in sys.argv[1:] if "=" not in x]
     opt = dict(x.split("=", 1) for x in sys.argv[1:] if "=" in x)
     name = av[0]
     W = int(opt.get("size", 1920))
-    sh, total, (a, b), get = source(name, W)
-    show = lambda f: develop(get(f), a + (b - a) * f / total, sh.get("warmth", 0.0), seed=f, colour=sh.get("colour", 0.95))
+    total, jobs = ready(name, W), int(opt.get("jobs", 1))
     if "frames" in opt:
         for f in map(int, opt["frames"].split(",")):
             Image.fromarray(show(f)).save(OUT / f"live_{name}_{f:04d}.png")
@@ -136,8 +148,15 @@ if __name__ == "__main__":
         ],
         stdin=subprocess.PIPE,
     )
-    for f in range(total + 1):
-        p.stdin.write(show(f).tobytes())
+    if jobs > 1:
+        import multiprocessing
+
+        with multiprocessing.get_context("spawn").Pool(jobs, ready, (name, W)) as pool:
+            for x in pool.imap(frame, range(total + 1), chunksize=6):
+                p.stdin.write(x)
+    else:
+        for f in range(total + 1):
+            p.stdin.write(frame(f))
     p.stdin.close()
     if p.wait():
         raise SystemExit("encoding failed")

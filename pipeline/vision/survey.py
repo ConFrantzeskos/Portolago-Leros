@@ -10,7 +10,8 @@ levels KAAF drew, and on corners seen in both. The points below agree to about 0
            of the model, so the building is scaled evenly by that much.
   Hotel    The tower is 8.5 m square, as on Bernabiti's sheet and as modelled. The wings were drawn too long: 35.0 m from
            the tower to the cinema instead of 35.8, and 17.8 m from the tower to the north-west corner instead of 19.5.
-           The west wing stands 2.0 m behind the tower, as the printed plan has it. Heights come down by 5.5 %.
+           The west wing stands 1.2 m behind the tower, as on the pencil sheet and in the photograph of the late 1930s.
+           Today's outline gives 0.8 m. The printed plan, as traced, gives 2.0 m. Heights come down by 5.5 %.
   Town     Plan as modelled, within 0.3 m of the present outline. In all three photographs its copings stand lower:
   hall     9.0 m over the pavement and 12.4 m to the drum, against 9.6 and 13.0 on the sheets. Heights come down by 5.5 %,
            the same proportion as the hotel's. Its lost wing was longer to the bay than the sheet; see townhall.py.
@@ -30,7 +31,7 @@ def along(v, points):
 
 
 TOWER = [(0.12, -0.38), (35.92, 34.52), (44.42, 43.02)]                  # x: party wall, east and west faces of the tower
-WING = [(0.12, -0.38), (35.92, 34.52), (37.04, 35.64), (43.20, 41.02)]    # x: the same, for the wing north of the tower
+WING = [(0.12, -0.38), (35.92, 34.52), (37.04, 35.64), (43.20, 41.82)]    # x: the same, for the wing north of the tower
 DEPTH = [(-24.08, -31.40), (-15.50, -25.00), (-7.52, -16.00), (-2.10, -11.12), (6.40, -2.62)]
 PORCH = [(4.94, -4.08), (32.30, 22.30), (33.30, 23.23)]                   # y: the cinema's portico, from the hotel's face
 
@@ -84,4 +85,4 @@ def refit(site, objects):
             me.update()
         else:
             p = Vector(f(*m.translation))
-            o.matrix_basis = Matrix.Translation(p - m.translation) @ m
+            o.matrix_world = Matrix.Translation(p - m.translation) @ m      # the world matrix, which town.py reads next

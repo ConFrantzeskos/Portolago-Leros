@@ -59,7 +59,7 @@ def plate(name, hexa, rough=0.52, rust=0.35, long=2.4, high=1.1):
 
 def looks():
     weed = plate("Weed at the waterline", "34362b", 0.62, 0.15)
-    return [plate("Blue-black hull", "30363b", 0.50), plate("Black deck", "2a2d2d", 0.68, 0.45, 1.2, 9), plate("Black boot-topping", "1c1e1f", 0.45, 0.2), weed,
+    return [plate("Blue-black hull", "282d32", 0.56), plate("Black deck", "2a2d2d", 0.68, 0.45, 1.2, 9), plate("Black boot-topping", "1c1e1f", 0.45, 0.2), weed,
             M.paint("Shadow in a slot", "0d0f10", 0.9), M.paint("Gun steel", "4c5153", 0.38, 0.75), M.paint("Naval brass", "a88a4a", 0.32, 1.0), M.paint("Thick glass", "20292b", 0.08), M.paint("Wire rope", "3b3b38", 0.6, 0.6)]
 
 

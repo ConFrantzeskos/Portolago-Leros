@@ -92,6 +92,63 @@ def polygons(shape):
     return [shape] if isinstance(shape, Polygon) else [q for g in getattr(shape, "geoms", []) for q in polygons(g)]
 
 
+def bonded(lines, rim, reach=7.0):
+    """Joints as they are cut: from edge to edge, or from one joint to the next. A loose end runs on to the nearest edge or
+    joint ahead of it. Where none lies within reach it is taken back to the last joint it crossed."""
+    lines = [LineString([p[:2] for p in q.coords]) for q in lines]
+    for turn in range(3):
+        tree, out = STRtree(lines), []
+        for i, q in enumerate(lines):
+            c = [np.array(p) for p in q.coords]
+            for side in (0, 1):
+                e, b = (c[-1], c[-2]) if side else (c[0], c[1])
+                u = (e - b) / max(np.hypot(*(e - b)), 1e-9)
+                here = Point(*e)
+                near = [lines[k] for k in tree.query(here.buffer(reach + 0.5)) if k != i]
+                if rim.distance(here) < 0.08 or any(o.distance(here) < 0.02 for o in near):
+                    continue
+                ray = LineString([e, e + u * reach])
+                hits = [here.distance(o.intersection(ray)) for o in [rim, *near] if o.intersects(ray)]
+                if hits:
+                    c = [*c, e + u * min(hits)] if side else [e + u * min(hits), *c]
+                    continue
+                whole = LineString(c)
+                marks = [whole.project(Point(p)) for o in near for g in [o.intersection(whole)] if not g.is_empty for p in [g.representative_point().coords[0]]]
+                if not marks:
+                    c = []
+                    break
+                cut = max(marks) if side else min(marks)
+                rest = [whole.interpolate(cut).coords[0]]
+                body = [tuple(p) for p in c if (whole.project(Point(*p)) < cut - 1e-6 if side else whole.project(Point(*p)) > cut + 1e-6)]
+                c = [np.array(p) for p in (body + rest if side else rest + body)]
+                if len(c) < 2:
+                    c = []
+                    break
+            if len(c) > 1 and LineString(c).length > 1.5:
+                out.append(LineString(c))
+        lines = out
+    return lines
+
+
+def eased(road, hard, deep=1.3):
+    """The road with its kerbs drawn in easy lines.
+
+    Kerbs that follow a building step by step run in and out with every plinth and buttress. Dents shallower than deep are
+    paved over, on one block at a time so that no street closes up. The corners left standing are then turned off, except
+    where that would bring the kerb against a wall."""
+    frame = box(*road.bounds).buffer(5.0)
+    blocks = []
+    for q in polygons(frame.difference(road)):
+        for r in (30.0, 14.0, 7.0, 4.0):
+            dents = [p for p in polygons(q.buffer(r, join_style=1, quad_segs=24).buffer(-r, join_style=1, quad_segs=24).difference(q)) if p.buffer(-deep / 2).is_empty]
+            q = unary_union([q, *(p.buffer(0.01) for p in dents)])
+        blocks.append(q)
+    out = frame.difference(unary_union(blocks)).buffer(-1.2, join_style=1).buffer(1.2, join_style=1)
+    turned = out.buffer(3.0, join_style=1, quad_segs=24).buffer(-3.0, join_style=1, quad_segs=24)
+    out = unary_union([out, *(p for p in polygons(turned.difference(out)) if p.area < 6)]).difference(hard).buffer(-0.6, join_style=1).buffer(0.6, join_style=1)
+    return MultiPolygon([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 4]).simplify(0.01) for q in polygons(out) if q.area > 60])
+
+
 class Network:
     """Carriageway and footpath as plan shapes.
 
@@ -119,7 +176,7 @@ class Network:
         shopping = unary_union([translate(blocks, 0.05 * k, -0.4 * k) for k in range(1, 8)])
         band = unary_union([south, centre, market, island.difference(island.buffer(-2.3)), shopping.intersection(island)])
         self.road = road.intersection(window).difference(tidy.buffer(KERB + 0.1, join_style=1)).difference(quay.buffer(KERB, join_style=1)).buffer(-0.9).buffer(0.9)
-        self.road = MultiPolygon([q for q in polygons(self.road) if q.area > 60])
+        self.road = eased(MultiPolygon([q for q in polygons(self.road) if q.area > 60]), tidy.buffer(KERB + 0.04, join_style=1))
         self.kerb = self.road.buffer(KERB, join_style=1).difference(self.road)
         self.walk = unary_union([whole, band, fore]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(self.road.buffer(KERB, join_style=1)).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
         self.walk = MultiPolygon([q for q in polygons(self.walk.buffer(-0.15).buffer(0.15)) if q.area > 3])
@@ -302,30 +359,34 @@ class Network:
         b, done = Body("Street • joints", group), Polygon()
         core = self.road.buffer(-0.02)
         lay = lambda shape, wide, mat, rise: [self.ribbon(b, q, wide, mat, rise, rnd) for q in (getattr(shape, "geoms", [shape])) if q.geom_type == "LineString" and q.length > 0.4]
+        sealed = []
+        keep = lambda shape: sealed.extend(q for q in getattr(shape, "geoms", [shape]) if q.geom_type == "LineString" and q.length > 0.8)
         for _, w, q in self.streets:
             strip = q.buffer((w - 4.2) / 2 + 0.6, cap_style=2).intersection(core).difference(done)
-            lay(q.intersection(strip), 0.022, "tar", crown)
+            keep(q.intersection(strip))
             s = rnd.uniform(1, 4)
             while s < q.length:
                 p, r = q.interpolate(s), q.interpolate(min(q.length, s + 0.4))
                 d = hypot(r.x - p.x, r.y - p.y)
                 if d > 0.01:
                     n = (-(r.y - p.y) / d, (r.x - p.x) / d)
-                    lay(LineString([(p.x - n[0] * w, p.y - n[1] * w), (p.x + n[0] * w, p.y + n[1] * w)]).intersection(strip), 0.022, "tar", crown)
+                    keep(LineString([(p.x - n[0] * w, p.y - n[1] * w), (p.x + n[0] * w, p.y + n[1] * w)]).intersection(strip))
                 s += 5.0
             done = done.union(q.buffer((w - 4.2) / 2 + 0.6, cap_style=2))
         for w, q in self.aprons:
             open_ = q.buffer(w / 2 + 0.6, cap_style=2).intersection(core).difference(done)
             for k in range(-int(w / 10), int(w / 10) + 1):
-                lay(q.offset_curve(5.0 * k, join_style=1).intersection(open_), 0.022, "tar", crown)
+                keep(q.offset_curve(5.0 * k, join_style=1).intersection(open_))
             s = 2.0
             while s < q.length:
                 p, r = q.interpolate(s), q.interpolate(min(q.length, s + 0.4))
                 d = hypot(r.x - p.x, r.y - p.y)
                 if d > 0.01:
                     n = (-(r.y - p.y) / d, (r.x - p.x) / d)
-                    lay(LineString([(p.x - n[0] * w / 2, p.y - n[1] * w / 2), (p.x + n[0] * w / 2, p.y + n[1] * w / 2)]).intersection(open_), 0.022, "tar", crown)
+                    keep(LineString([(p.x - n[0] * w / 2, p.y - n[1] * w / 2), (p.x + n[0] * w / 2, p.y + n[1] * w / 2)]).intersection(open_))
                 s += 5.0
+        for q in bonded(sealed, core.boundary):
+            lay(q, 0.022, "tar", crown)
         # Footpaths: scored across at every second kerbstone, and once along the middle where they are wide.
         near = STRtree(polygons(self.walk))
         polys = polygons(self.walk)

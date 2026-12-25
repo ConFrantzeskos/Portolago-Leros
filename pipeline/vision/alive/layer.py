@@ -7,7 +7,7 @@ import sys
 import json
 import math
 import os
-from place import HERE, OUT  # first: it says where the others are
+from place import HERE, OUT, scene  # first: it says where the others are
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -210,7 +210,7 @@ def main():
     step = int(opt.get("step", 1))
     scale = float(opt.get("scale", 1))
     W, H = round(1920 * scale), round(1080 * scale)
-    note = json.loads((HERE / "scenes" / (name + ".json")).read_text())
+    note = scene(name)
     sh = shot(name)
     out = OUT / "layers" / name
     out.mkdir(parents=True, exist_ok=True)

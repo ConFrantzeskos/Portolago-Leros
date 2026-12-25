@@ -56,17 +56,17 @@
    "key": "cinema",
    "label": "2",
    "part": "town",
-   "it": "Cinema-Teatro",
+   "it": "Cinema-Teatro Roma",
    "en": "Cinema and theatre",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Opened October 1938",
-   "today": "Restored, and showing films again.",
+   "today": "Restored. It opened again in 2009.",
    "text": [
     "The front takes the corner of the square in one sweep, and a thin canopy on two round columns repeats the curve lower down. Above it stands a tall, narrow portal. On a postcard of about 1938 it rises some 70 cm higher than it does today, by our measurement, so here it goes back to its first height.",
     "Inside, a pair of curved stairs climbs out of the foyer. Governor De Vecchi opened the building with a speech from the balcony of the hotel next door."
    ],
    "rests": "The original ground plan, a postcard of about 1938, a wartime photograph that shows the honeycomb grilles, and four photographs of 2010 to 2021 measured together against the plan.",
-   "inferred": "The plan gives the staircases, the stage and the blocks of seats. The heights indoors are ours, and so are the seats, curtains, lamps and decoration. The stage house, the north front and the exact shades of cream and red. The roof and the side portico were destroyed in the war and are rebuilt here.",
+   "inferred": "The plan gives the staircases, the stage and the blocks of seats. The heights indoors are ours, and so are the seats, curtains, lamps and decoration. The stage house, the north front and the exact shades of cream and red are inferred. The roof and the side portico were destroyed in the war and are rebuilt here.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 250–251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=276"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
@@ -104,7 +104,7 @@
    "part": "town",
    "it": "Albergo Roma",
    "en": "Hotel Roma",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Designed 1935–37, opened 21 April 1938",
    "today": "The local press reported it restored in July 2026.",
    "text": [
@@ -153,9 +153,9 @@
    "key": "school",
    "label": "4",
    "part": "town",
-   "it": "Scuola-asilo",
+   "it": "Scuola elementare e asilo",
    "en": "School and nursery",
-   "architect": "Rodolfo Petracco",
+   "architect": "Attributed to Rodolfo Petracco",
    "dates": "Drawings dated November 1934",
    "today": "Still a school. Children learn Greek dances in the court.",
    "text": [
@@ -203,7 +203,7 @@
    "part": "town",
    "it": "Municipio e Casa del Fascio",
    "en": "Town hall and Fascist party offices",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "1935–38",
    "today": "The corner and tower stand, without the seaward wing.",
    "text": [
@@ -251,7 +251,7 @@
    "part": "town",
    "it": "Chiesa di San Francesco",
    "en": "Church of St Francis, now St Nicholas",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Finished May 1939",
    "today": "The Orthodox church of Agios Nikolaos, St Nicholas.",
    "text": [
@@ -343,13 +343,12 @@
    "today": "Known as the Poseidonio.",
    "text": [
     "The barracks belong to the naval base, which is older than the town, and dress accordingly. Two stone balls flank the main door. Above are pointed hoods over the windows and stepped corbels, along a front 61 metres long.",
-    "The design gave the centre a full extra storey. The building was bombed in 1943 and repaired, and a smaller roof storey stands back from the front today. From 1949 to 1964 it was a technical school for boys, many of them young leftists or captured partisans."
+    "The design gave the centre a full extra storey. The building was bombed in 1943 and repaired, and a smaller roof storey stands back from the front today."
    ],
    "rests": "The facade and second-floor sheets of 1929, the official survey of 2021, and photographs of the building as it stands.",
-   "inferred": "The colours, which are taken from the building today. The rear openings, the floors, the ground-floor rooms and all furniture. The drawing gives the extra storey. We repeated the windows of the floor below.",
+   "inferred": "The colours are taken from the building today. The rear openings, the floors, the ground-floor rooms and all the furniture are inferred. The drawing gives the extra storey. We repeated the windows of the floor below.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, p. 243", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=269"},
-    {"text": "Hughes and Issaias 2023, p. 1256", "url": "https://doi.org/10.1080/13602365.2024.2309902"}
+    {"text": "Martinoli and Perotti 1999, p. 243", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=269"}
    ],
    "pair": {
     "caption": "The facade sheet of 1929 and the front as rebuilt here.",
@@ -381,18 +380,22 @@
    "key": "hospital",
    "label": "9",
    "part": "town",
-   "it": "Ospedale della Marina",
-   "en": "Naval hospital",
-   "architect": "Not named in the sources used here",
-   "dates": "1935–36",
-   "today": "Rebuilt after the war.",
+   "it": "Infermeria Autonoma R. Marina",
+   "en": "Naval infirmary, later the Naval Hospital",
+   "architect": "Not named in the sources used here. The builder was the Impresa Urban",
+   "dates": "Plans of 1935, working by January 1936",
+   "today": "Standing, much altered. The front no longer looks like this.",
    "text": [
-    "Four ranges enclose a court of 34 by 28 metres with a round garden in it, and a many-sided bay pushes into the court from the entrance side. A glazed storey over the porch lights the stairs.",
-    "The hospital was bombed in the autumn of 1943, and the wounded were moved into a tunnel of about 150 metres beside it, where Italians, British, Germans and islanders were treated together. It was rebuilt after the war and in time became part of the psychiatric colony."
+    "The front you see here is the one that was photographed in 1936. A middle block of two storeys carries the hospital’s name in raised letters, with a flight of steps and a red cross over the door. On either side is a porch on round columns with a glazed storey above it, and at each end a pavilion stands forward. Green shutters, young trees, agaves, and beds edged with rough stones.",
+    "Today people enter through the porch on the right, and the middle block no longer looks like this. The hospital was bombed in the autumn of 1943. The wounded were moved into a tunnel of about 150 metres beside it, where Italians, British, Germans and islanders were treated together. It was rebuilt after the war, and from 1958 it was part of the psychiatric colony.",
+    "Behind the front, four ranges enclose a court of 34 by 28 metres with a round garden in it. A many-sided bay pushes into the court from the entrance side."
    ],
-   "rests": "The general plan of the base, drawn after 1934, a photograph of the west side, and photographs of 2010 and later that agree with the plan.",
-   "inferred": "Every height and window size is scaled from photographs. The left half of the front, the north and east sides and all the wards. The colours indoors follow paint of a later date.",
+   "rests": "A photograph of the front dated 1936, measured together with a modern one until both agreed. The general plan of the base, drawn after 1934, a photograph of the west side, and photographs of 2010 and later that agree with the plan.",
+   "inferred": "The right half of the front repeats the left, because a tree hides it in 1936. The north and east sides, the wards, the furniture and every colour. The colours indoors follow paint of a later date.",
    "sources": [
+    {"text": "The Leros Way, “Leros Then & Now”, card 49, 1936", "url": "https://the-leros-way.com"},
+    {"text": "Municipality of Leros, on the hospital", "url": "https://lerosisland.gr/en/listings/κτήριο-ναυτικού-νοσοκομείου/"},
+    {"text": "Αθέατη Λέρος, on the hospital", "url": "https://atheatileros.com/to-nosokomeio-tes-lerou"},
     {"text": "Martinoli and Perotti 1999, p. 262", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=288"},
     {"text": "Italian navy official history, vol. XVI, pp. 319–320 and 327", "url": "https://archive.org/stream/usmm-16-events-in-the-aegean-after-the-armistice/USMM16_Events%20in%20the%20Aegean%20after%20the%20Armistice_djvu.txt"}
    ],
@@ -403,13 +406,15 @@
     "pinSmall": [22, -18]
    },
    "stills": [
-    {"view": "front", "alt": "The entrance front, with a glazed storey over the porch"},
+    {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees"},
+    {"view": "card", "alt": "The front seen from where the photographer stood in 1936"},
     {"view": "court", "alt": "The round garden in the court"},
-    {"view": "entrance", "alt": "The porch and its row of windows, head on"},
+    {"view": "door", "alt": "The steps and the green door under the red cross"},
+    {"view": "entrance", "alt": "The middle block head on, with its steps, shutters and red cross"},
     {"view": "bay", "alt": "The many-sided bay that pushes into the court"},
     {"view": "stair", "alt": "The double stair behind the glazed storey"},
-    {"view": "porch", "alt": "The columns of the entrance porch"},
-    {"view": "hall", "alt": "The entrance hall, looking back to the doors"},
+    {"view": "porch", "alt": "The porch on round columns to the right of the middle block"},
+    {"view": "hall", "alt": "The stair hall behind the right-hand porch, looking back to the doors"},
     {"view": "west", "alt": "The stepped blocks of the west side"},
     {"view": "corner", "alt": "A glazed corner over a doorway on the west side"},
     {"view": "floor", "alt": "A key pattern in the terrazzo floor"},
@@ -464,7 +469,7 @@
    "key": "gonia",
    "label": "11",
    "part": "town",
-   "it": "Gonia",
+   "it": "Gonià",
    "en": "The naval waterfront",
    "architect": "Not named in the sources used here",
    "dates": "Several dates. The great store is of 1939",
@@ -507,12 +512,12 @@
    "key": "villas",
    "label": "12",
    "part": "town",
-   "it": "Ville per gli ufficiali",
+   "it": "Ville per ufficiali",
    "en": "Officers’ villas",
    "architect": "Rodolfo Petracco, by attribution",
    "dates": "Drawings of 1935",
    "text": [
-    "Four villas stand along Viale del Re. Each housed two families, and each family had its own front door. The contract asked for plain limewash indoors and ruled out wallpaper, stucco, majolica and varnish. That left the shape: rounded corners, a loggia, a round window.",
+    "Four villas stand along Viale del Re. Each held two flats, and each flat had its own front door. The contract asked for plain limewash indoors and ruled out wallpaper, stucco, majolica and varnish. That left the shape: rounded corners, a loggia, a round window.",
     "The military wanted houses that were small and well apart, so that trees could hide them."
    ],
    "rests": "The 1:100 sheets of the state housing institute, INCIS, with plans, elevations and sections, and its 1:200 sheet of fences, gates, paths and levels.",
@@ -610,7 +615,7 @@
     "On one of the blocks two portholes sit one above the other beside the stair."
    ],
    "rests": "The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details.",
-   "inferred": "The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing.",
+   "inferred": "The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing are inferred.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 233", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=259"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
@@ -716,7 +721,7 @@
    "key": "club",
    "label": "B",
    "part": "lost",
-   "it": "Circolo degli ufficiali della Marina",
+   "it": "Circolo Ufficiali della Regia Marina",
    "en": "Naval officers’ club, Villa Apostolidi",
    "architect": "Not named in the sources used here",
    "dates": "An older house, extended on paper after 1933, destroyed in 1943",
@@ -727,7 +732,7 @@
     "After 1933 a low wing with five fanlit doors was drawn next to it, possibly a ballroom. The book knows the wing only as a project. A local historian describes a real hall with five arched doors. The memorial to the destroyer Vasilissa Olga stands there now."
    ],
    "rests": "One side elevation at 1:100. The book also describes a garden of geometric paths and beds, and a tennis court.",
-   "inferred": "The whole depth, the other long side, which repeats the drawn one, both ends, the colours and the layout of the garden. We don’t know whether the wing was ever built.",
+   "inferred": "The whole depth, the other long side, which repeats the drawn one, both ends, the colours and the layout of the garden. We do not know whether the wing was ever built.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 252", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=278"},
     {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"}

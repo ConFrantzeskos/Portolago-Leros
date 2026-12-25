@@ -160,10 +160,11 @@ def rooms(h, side, whole, floors, k, cross, c, front, rear_c, rear_w, projecting
         room(cross + 0.43, 4.45, c - 0.2, rear_c, "tile_red")
         # The kitchen is the living room of the flat
         side.place("kitchen", 1.45, 4.66, z, 180, 1.9)
-        h.table(*side.map(2.75, 3.15), z, 1.25, 0.80, spread="check")
-        for x, y, w in ((2.42, 2.48, 0), (3.08, 2.48, 0), (2.42, 3.82, 180), (3.08, 3.82, 180)):
+        # The table stands clear of the range, so that its doors open. Nobody sits with their back to the fire.
+        h.table(*side.map(3.02, 2.90), z, 1.25, 0.80, spread="check")
+        for x, y, w in ((2.69, 2.23, 0), (3.35, 2.23, 0), (2.12, 2.90, -90), (3.38, 3.57, 180)):
             side.place("chair", x, y, z, w)
-        h.dishes(*side.map(2.60, 3.12), z + 0.765)
+        h.dishes(*side.map(2.87, 2.87), z + 0.765)
         side.place("cupboard", 0.42, 2.75, z, -90, 1.05, 0.45, 1.90, "oak")
         h.rugs(*side.map(5.85, 3.4), z, 0.8, 1.6)
         side.place("bed", c - 0.24, 2.4, z, 90, 1.50, 2.0, "check" if k else "wool", "oak")

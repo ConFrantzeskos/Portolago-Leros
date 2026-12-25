@@ -97,6 +97,18 @@ def savoy(wide, high, px=1500, crowned=True):
     return im.resize((W, H), Image.LANCZOS)
 
 
+def relief(wide, high, px=900):
+    """A plain white cloth with a square red cross in the middle, as over the naval infirmary in 1936: the cross takes four tenths of the hoist."""
+    k = px / max(wide, high)
+    w, h = int(wide * k), int(high * k)
+    im = Image.new("RGB", (w, h), rgb(WHITE))
+    d = ImageDraw.Draw(im)
+    a, b = h * 0.20, h * 0.20 / 3
+    d.rectangle([w / 2 - a, h / 2 - b, w / 2 + a, h / 2 + b], fill=rgb(RED))
+    d.rectangle([w / 2 - b, h / 2 - a, w / 2 + b, h / 2 + a], fill=rgb(RED))
+    return im
+
+
 def airfield(wide, high, px=1300):
     """The drape with the shield of the 5th Mixed Wing."""
     k = px / max(wide, high)

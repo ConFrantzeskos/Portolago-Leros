@@ -4,11 +4,12 @@ A ball is everything seen round one point, with distances. A sun map is the dist
 a car can drive into a building's shadow. farm.py calls make() with the town open.
 """
 
-from place import HERE, OUT
+from place import HERE, OUT, scene as cast
 
 import json
 import re
 import time
+from math import cos, radians, sin
 
 import bpy
 import numpy as np
@@ -33,23 +34,33 @@ PLACES = [
 def before(scene):
     """Hide everything that came with the town, and return it."""
     names = {o.name for c in bpy.data.collections if shoot.BUILT.search(c.name) for o in c.all_objects}
-    names |= {o.name for o in scene.objects if LATER.search(o.name)}
+    names |= {o.name for o in scene.objects if LATER.search(o.name) or "since" in o or o.name.startswith("Dress •")}
     out = [scene.objects[n] for n in names if not scene.objects[n].hide_render]
     for o in out:
         o.hide_render = True
     return out
 
 
-def moving():
-    """A ball in the middle of each moving thing's way, and a sun map wide enough for all of it."""
-    for f in sorted((HERE / "scenes").glob("lago-??.json")):
-        name = f.stem
-        spec = next(s for s in lago.FILM if s["shot"] == name)
-        flag = HERE / "scenes" / f"{name}.flag.json"
-        way = np.array(json.loads(flag.read_text())["path"] if flag.exists() else [k[1:3] for c in json.loads(f.read_text())["cast"] for k in c["track"]], float)
-        middle, span = np.median(way, 0), max(20.0, float(np.ptp(way, 0).max()) + 16)
+def moving(only=None):
+    """A ball in the middle of each moving thing's way, or by the flag that looms largest, and a sun map wide enough for all of it."""
+    table = json.loads((OUT / "shots.json").read_text())
+    for name in [only] if only else sorted(f.stem for f in (HERE / "scenes").glob("lago-??.json")):
+        note, flag = cast(name), HERE / "scenes" / f"{name}.flag.json"
+        spec = table[name] | next((s for s in lago.FILM if s["shot"] == name), {}) | dict(shot=name)
+        hung = [note["flags"][c["clip"]] | dict(big=c["big"]) for c in note["cast"] if c.get("clip") in note["flags"]]
+        way = [k[1:3] for c in note["cast"] for k in c.get("track", [])] + (json.loads(flag.read_text())["path"] if flag.exists() else [])
+        if not way + hung:
+            continue
         floor = spec.get("floor", 1.62)
-        yield "ball", name, (*middle, floor + 1.45), spec, 384, None
+        middle = (*np.median(np.array(way, float), 0), floor + 1.45) if way else None
+        way = np.array(way + [f["path"][0] for f in hung], float)
+        if middle is None:
+            f = max(hung, key=lambda f: f["big"])
+            out = 0.6 * f["mast"] * sin(radians(f["lean"])) + 0.5
+            middle = (f["path"][0][0] + out * sin(f["turn"]), f["path"][0][1] - out * cos(f["turn"]), f["ground"] + 0.6 * f["mast"])
+            floor = min(f["ground"] for f in hung)
+        span = max(20.0, float(np.ptp(way, 0).max()) + 16)
+        yield "ball", name, middle, spec, 384, None
         if spec.get("sky") not in ("dusk", "first"):
             yield "sun", name, (*((way.max(0) + way.min(0)) / 2), floor), spec, min(3600, int(span / 0.02)), span
 
@@ -93,10 +104,11 @@ def sunward(scene, out, at, n, span, turn):
     return dict(z=z.astype(np.float32), way=np.array(m), span=span)
 
 
-def make(scene, samples=64, say=print):
+def make(scene, samples=64, say=print, only=None):
+    """All of them, or the ones of a single shot."""
     folder = OUT / "probes"
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky), n, box) for name, at, hour, sky, n, box, show in PLACES] + list(moving())
+    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky), n, box) for name, at, hour, sky, n, box, show in PLACES if not only] + list(moving(only))
     for kind, name, at, spec, n, more in jobs:
         out = folder / f"{name}.{kind}.npz"
         if out.exists():
@@ -104,7 +116,7 @@ def make(scene, samples=64, say=print):
         t0, gone = time.time(), []
         try:
             shoot.quality(scene, 512, samples)
-            shoot.show(spec["shot"], "grid")
+            shoot.show(spec["shot"], spec.get("place", "grid"))
             if spec["shot"] == "marsh":
                 gone = before(scene)
             light.light(scene, spec.get("day", "1938-04-21"), spec["hour"], spec.get("sky", "blue"), sun=1.0)

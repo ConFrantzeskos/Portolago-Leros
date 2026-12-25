@@ -1290,21 +1290,29 @@ def palm_ring(radius=1.05, wide=0.24, high=0.30):
 
 # ---------------------------------------------------------------- cloth
 
-def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lean=52):
+def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lean=52, skin=0.0):
     """The flag of the Kingdom of Italy on a staff that leans out from a wall (y = 0) towards -y, its foot at the origin.
 
     kind is 'state' (arms under a royal crown: the state's buildings and the forces), 'kingdom' (tricolour with the plain Savoy shield: town
-    halls and private houses) or 'plain' (tricolour only). wind runs from 0, hanging, to 1.
-    lean is the staff's angle from upright. Use lean=0 for a mast: the cloth then hangs from an upright staff towards +x."""
+    halls and private houses), 'redcross' (white with a red cross: the infirmary) or 'plain' (tricolour only). wind runs from 0, hanging, to 1. Returns the staff and the cloth.
+    lean is the staff's angle from upright. Use lean=0 for a mast: the cloth then hangs from an upright staff towards +x.
+    skin is the radius of a mast that a building already has: no second staff is made then, only the two lashings that hold the cloth to it."""
     k = Kit()
     rnd = random.Random(seed)
     wood, brass = pick("Flag staff", lambda f: M.paint(f, "6b5136", 0.55)), metal("Flag brass", "b08d4a", 0.3, 0.1)
     a = radians(lean)
     up = V(0, -sin(a), cos(a))
-    k.tube([up * t for t in np.linspace(0, pole, 6)], np.linspace(0.019, 0.015, 6) * np.linspace(max(1, pole / 2.6), 1, 6), wood, 10)
-    k.turned([(0, 0.0), (0.014, 0.0), (0.024, 0.02), (0.026, 0.035), (0.018, 0.055), (0.006, 0.075), (0, 0.085)], brass, up * pole, up, 14)
+    if skin:
+        cord = pick("Flag lashing", lambda f: M.paint(f, "b9ad93", 0.9))
+        for z in (pole - 0.075, pole - 0.045 - high):
+            k.tube([V((skin + 0.006) * cos(q), (skin + 0.006) * sin(q), z + 0.004 * sin(2 * q)) for q in np.linspace(0, 2 * pi, 17)], 0.0045, cord, 6)
+            k.tube([V(skin + 0.004, 0, z), V(skin + 0.024, 0, z - 0.006)], 0.0045, cord, 6)
+    else:
+        k.tube([up * t for t in np.linspace(0, pole, 6)], np.linspace(0.019, 0.015, 6) * np.linspace(max(1, pole / 2.6), 1, 6), wood, 10)
+        k.turned([(0, 0.0), (0.014, 0.0), (0.024, 0.02), (0.026, 0.035), (0.018, 0.055), (0.006, 0.075), (0, 0.085)], brass, up * pole, up, 14)
     if lean:
         k.turned([(0, -0.02), (0.055, -0.02), (0.055, 0.0), (0.030, 0.015), (0.028, 0.10), (0.022, 0.105)], iron("Flag socket", "3a3a38"), (0, 0, 0), up, 16)
+    staff, k = k.object("Life • Flag staff", 80), Kit()
     # Cloth: u runs from the staff to the fly, v from the head down. It falls into folds that grow towards the fly.
     nu, nv = 72, 48
     u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
@@ -1318,12 +1326,13 @@ def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lea
         fall = np.stack([along * (0.10 + 0.75 * wind) + fold * 0.9, fold * 0.8 - 0.10 * u * wide * 0.4, -along * sqrt(max(0.05, 1 - (0.10 + 0.75 * wind) ** 2)) * (0.92 + 0.05 * np.sin(v * 4 + p1))], -1)
         p = head + fall
     else:
-        p = np.stack([0.02 + along, fold * 1.5, pole - 0.06 - high * v - drop * wide * u ** 1.15], -1)
-    if kind == "state":
+        p = np.stack([0.02 + skin + along, fold * 1.5, pole - 0.06 - high * v - drop * wide * u ** 1.15], -1)
+    if kind in ("state", "redcross"):
         import banners
-        o = banners.cloth("Life • State flag", p, u, v, f"State flag {wide / high:.2f}", banners.savoy(wide, high, 900))
+        o = banners.cloth("Life • State flag", p, u, v, f"State flag {wide / high:.2f}", banners.savoy(wide, high, 900)) if kind == "state" else \
+            banners.cloth("Life • Red cross flag", p, u, v, f"Red cross flag {wide / high:.2f}", banners.relief(wide, high))
         bpy.context.scene.collection.objects.unlink(o)
-        return [k.object("Life • Flag", 80), o]
+        return [staff, o]
     green, white, red = "426b4c", "ded8c8", "a04a3d"
     cloth = [canvas("Flag " + c, c) for c in (green, white, red)]
     k.grid(p, lambda i, j: cloth[min(2, int(j / (nu - 1) * 3))])
@@ -1347,7 +1356,7 @@ def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lea
             return cloth[1] if X < 0.20 or abs(Y + 0.05) < 0.17 else crimson
         for d in (0.0025, -0.0025):
             k.grid(s + n * d, tone)
-    return [k.object("Life • Flag", 80)]
+    return [staff, k.object("Life • Flag cloth", 80)]
 
 
 def awning(width=3.0, projection=1.6, drop=0.75, stripe=None, colour="d6c8a6", valance=0.20, seed=1, arms=True):

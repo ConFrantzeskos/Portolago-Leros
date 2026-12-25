@@ -1,0 +1,856 @@
+"""Italian furniture and lamps of the 1930s for the public rooms, and where they stand.
+
+No photograph seen so far shows the inside of the customs house, the hospital, the airmen's barracks, the school or the foyer
+of the cinema as they were first fitted out, so everything here is inferred. What is set out is what the best Italian public
+rooms of the day had, and nothing in it is later than 1938. Pieces whose size is known are built to it:
+
+  Lariana chair          Giuseppe Terragni for the Casa del Fascio at Como, made by Columbus, 1936. 92.7 high, 42.5 wide, 57.5 deep, tube of 20 mm
+  Sant'Elia armchair     Terragni, 1936. 79 high, 55 wide, 68 deep, tube of 25 mm
+  Luminator              Pietro Chiesa for FontanaArte, 1933. 187 high, 30 across
+  Bilia                  Gio Ponti for FontanaArte, 1932. 43 high, 20 across
+  0024                   Ponti for FontanaArte, 1930s. 53 across and 53 high
+  M40                    Olivetti's office machine of 1930. 41 wide over the carriage, 36 deep, 25 high. It stands on every clerk's desk here
+  Studio 42              Olivetti's smaller machine of 1935, for a private study. 32 wide, 43 deep, 14 high
+
+The barracks and the customs house get the plainer sort: slatted benches, linoleum desks, iron lamps. The map on their walls is
+drawn from the study's own survey (carte/carta.py). No portraits, party emblems or slogans hang here, and none are known.
+
+Every piece stands on z = 0 and looks towards -y. A piece for a wall has the wall at y = 0.
+"""
+
+import random
+from math import atan2, cos, degrees, pi, radians, sin
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+import materials as M
+import rooms as R
+from life import Kit, canvas, dull, enamel, iron, metal, pick, spline
+
+HERE = Path(__file__).parent
+CHROME = lambda: metal("Furniture tube", "cfccc4", 0.13, 0.03)
+BRASS = lambda: metal("Furniture brass", "b08d4e", 0.22, 0.05)
+
+
+# ---------------------------------------------------------------- finishes
+
+def hide(name, hexa):
+    """Dyed hide: a fine pebbled grain, darker in the folds and a little polished where people sit."""
+    def make(full):
+        t = M.Tree(full)
+        at, c = t.place(), M.srgb(hexa)
+        cloud, grain = t.noise(at, 5, 4, 0.55), t.add("ShaderNodeTexVoronoi", feature="F1")
+        t.link(at, grain.inputs["Vector"])
+        grain.inputs["Scale"].default_value = 420
+        s = t.shader(None, 0.42)
+        t.links.new(t.mix(M.shade(c, 0.78), M.shade(c, 1.18), cloud.outputs[0]), s.inputs["Base Color"])
+        t.links.new(t.mix((0.34,) * 3 + (1,), (0.52,) * 3 + (1,), cloud.outputs[0]), s.inputs["Roughness"])
+        t.link(t.bump(grain.outputs["Distance"], 0.30, 0.0006), s.inputs["Normal"])
+        return t.mat
+    return pick(name, make)
+
+
+def leafy(name, hexa, dark):
+    """A house plant's leaf: a waxy upper face, and some light coming through from behind."""
+    def make(full):
+        t = M.Tree(full)
+        at = t.place()
+        n = t.noise(at, 9, 4, 0.6)
+        s = t.shader(None, 0.32)
+        t.links.new(t.mix(M.srgb(dark), M.srgb(hexa), n.outputs[0]), s.inputs["Base Color"])
+        for key in ("Transmission Weight",):
+            s.inputs[key].default_value = 0.0
+        back = t.add("ShaderNodeBsdfTranslucent")
+        back.inputs["Color"].default_value = M.shade(M.srgb(hexa), 1.3)
+        both = t.add("ShaderNodeMixShader")
+        both.inputs[0].default_value = 0.22
+        out = next(k for k in t.mat.node_tree.nodes if k.type == "OUTPUT_MATERIAL")
+        t.links.new(s.outputs[0], both.inputs[1])
+        t.links.new(back.outputs[0], both.inputs[2])
+        t.links.new(both.outputs[0], out.inputs["Surface"])
+        return t.mat
+    return pick(name, make)
+
+
+walnut = lambda: pick("Furniture walnut", lambda f: R.veneer(f, "7d5232", 0.24))
+walnut_lying = lambda: pick("Furniture walnut lying", lambda f: R.veneer(f, "7d5232", 0.24, lying=True))
+oak = lambda: pick("Furniture oak", lambda f: R.veneer(f, "a67c4c", 0.36, lying=True))
+lino = lambda c="2f4a3c": dull("Linoleum " + c, c, 0.36, 0.05, scale=140)
+milk = lambda: pick("Furniture opal", lambda f: R.opal(f, 0.55))
+white = lambda: enamel("White enamel", "e9e6da", 0.06, 0.0, 0.4, 0.24, 0.8)
+
+
+# ---------------------------------------------------------------- tools
+
+def pad(k, w, d, h, look, at=None, crown=0.35, corner=0.055, n=11):
+    """A stuffed cushion lying on z = 0, piped along its two edges. at is a 4 x 4 matrix."""
+    q = np.linspace(0, 2 * pi, 65)[:-1]
+    e = 2.0 / 7.0
+    rim = np.c_[np.sign(np.cos(q)) * np.abs(np.cos(q)) ** e * w / 2, np.sign(np.sin(q)) * np.abs(np.sin(q)) ** e * d / 2]
+    rows = []
+    for t in np.linspace(-1, 1, n):              # up the side
+        rows.append(np.c_[rim * (1 + 0.020 * (1 - t * t)), np.full(64, h * (0.5 + 0.5 * t * 0.86))])
+    for s in np.linspace(1, 0.02, 9)[1:]:        # and over the top
+        rows.append(np.c_[rim * s, np.full(64, h * 0.93 + crown * h * 0.42 * (1 - s ** 2.6))])
+    rows = [np.c_[rim * 0.02, np.full(64, 0.0)], np.c_[rim * 0.97, np.full(64, 0.0)]] + rows
+    m = np.eye(4) if at is None else np.array(at)
+    p = np.array(rows)
+    move = lambda v: (np.c_[v, np.ones(len(v))] @ m.T)[:, :3]
+    k.grid(move(p.reshape(-1, 3)).reshape(p.shape), look, True)
+    for z in (0.07 * h, 0.93 * h):
+        k.tube(move(np.c_[rim * 1.006, np.full(64, z)]), 0.0042, look, 6, closed=True)
+
+
+def ply(k, line, w, thick, look, bow=0.0):
+    """A bent sheet of plywood, w wide, following a run of (y, z) points."""
+    line = np.asarray(line, float)
+    d = np.gradient(line, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    out = np.c_[-d[:, 1], d[:, 0]]
+    u = np.linspace(-1, 1, 13)
+    ease = np.minimum(1, (1 - np.abs(np.linspace(-1, 1, len(line)))) / 0.12) ** 0.5
+    half = w / 2 - 0.035 * (1 - np.clip(ease, 0, 1))
+    top, low = [], []
+    for i, (p, o) in enumerate(zip(line, out)):
+        lift = bow * u ** 2
+        for s, keep in ((0.5, top), (-0.5, low)):
+            c = p + o * (s * thick) + o * lift[:, None]
+            keep.append(np.c_[u * half[i], c[:, 0], c[:, 1]])
+    top, low = np.array(top), np.array(low)
+    k.grid(top, look)
+    k.grid(low, look, flip=True)
+    edge = np.concatenate([top[0], top[1:, -1], top[-1][::-1][1:], top[1:-1, 0][::-1]])
+    under = np.concatenate([low[0], low[1:, -1], low[-1][::-1][1:], low[1:-1, 0][::-1]])
+    k.grid(np.array([edge, under]), look, True, flip=True)
+
+
+def text(k, words, look, size, at, face="x"):
+    """Flat lettering on a sheet that faces -y, centred on at."""
+    c = bpy.data.curves.new("Bill", "FONT")
+    c.body, c.size, c.align_x, c.align_y, c.resolution_u = words, size, "CENTER", "CENTER", 5
+    font = HERE / "fonts/JosefinSans-SemiBold.ttf"
+    c.font = bpy.data.fonts.load(str(font), check_existing=True)
+    o = bpy.data.objects.new("Bill", c)
+    m = bpy.data.meshes.new_from_object(o)
+    bpy.data.objects.remove(o)
+    v = np.array([p.co[:] for p in m.vertices])
+    if len(v):
+        k.add(np.c_[v[:, 0] + at[0], np.full(len(v), at[1]), v[:, 1] + at[2]], [tuple(p.vertices) for p in m.polygons], look)
+    bpy.data.meshes.remove(m)
+    bpy.data.curves.remove(c)
+
+
+# ---------------------------------------------------------------- chairs and benches
+
+def lariana(colour="1d1b1a"):
+    """Terragni's side chair: a spring of one tube on each side, with a bent seat and back in lacquered plywood."""
+    k = Kit()
+    tube, wood = CHROME(), pick("Lacquered ply " + colour, lambda f: M.paint(f, colour, 0.16))
+    for s in (-1, 1):
+        x = s * 0.188
+        k.tube(spline([(x, 0.260, 0.010), (x, 0.10, 0.010), (x, -0.16, 0.010), (x, -0.245, 0.020), (x, -0.285, 0.075), (x, -0.270, 0.24), (x, -0.235, 0.385), (x, -0.185, 0.425),
+                       (x, -0.05, 0.430), (x, 0.10, 0.425), (x, 0.185, 0.432), (x, 0.235, 0.480), (x, 0.250, 0.62), (x, 0.272, 0.80), (x, 0.286, 0.915)], 96), 0.010, tube, 10)
+    for y, z in ((0.260, 0.010), (-0.09, 0.420), (0.13, 0.414)):
+        k.tube([(-0.188, y, z), (0.188, y, z)], 0.010 if z < 0.1 else 0.007, tube, 10)
+    ply(k, spline([(-0.265, 0.418), (-0.245, 0.442), (-0.19, 0.452), (0.0, 0.446), (0.12, 0.446), (0.175, 0.458)], 26), 0.415, 0.011, wood, 0.006)
+    ply(k, spline([(0.247, 0.715), (0.250, 0.76), (0.258, 0.84), (0.272, 0.922)], 16), 0.415, 0.010, wood, -0.016)
+    return k.object("Furniture and fittings • Lariana chair", 40)
+
+
+def santelia(colour="5a221d"):
+    """Terragni's armchair: the sprung tube carries the arms, and seat and back hang apart from one another."""
+    k = Kit()
+    tube, skin = CHROME(), hide("Hide " + colour, colour)
+    for s in (-1, 1):
+        x = s * 0.262
+        k.tube(spline([(x, 0.300, 0.0125), (x, 0.0, 0.0125), (x, -0.24, 0.0125), (x, -0.315, 0.030), (x, -0.340, 0.10), (x, -0.330, 0.30), (x, -0.318, 0.50), (x, -0.290, 0.575),
+                       (x, -0.220, 0.598), (x, 0.0, 0.592), (x, 0.200, 0.585), (x, 0.268, 0.600), (x, 0.300, 0.66), (x, 0.318, 0.735)], 90), 0.0125, tube, 10)
+        k.tube(spline([(x, -0.334, 0.27), (x * 0.985, -0.30, 0.315), (x * 0.985, -0.20, 0.325), (x * 0.985, 0.10, 0.300), (x * 0.985, 0.235, 0.300), (x, 0.285, 0.36), (x, 0.288, 0.60)], 50), 0.0095, tube, 8)
+        k.box(x - 0.021, x + 0.021, -0.225, 0.185, 0.600, 0.622, walnut_lying(), 0.009)
+    for y, z in ((0.300, 0.0125), (-0.20, 0.322), (0.15, 0.300), (0.318, 0.735)):
+        k.tube([(-0.262, y, z), (0.262, y, z)], 0.0125 if z in (0.0125, 0.735) else 0.009, tube, 10)
+    tilt = Matrix.Translation((0, -0.035, 0.330)) @ Matrix.Rotation(radians(-4), 4, "X")
+    pad(k, 0.485, 0.520, 0.105, skin, tilt)
+    lean = Matrix.Translation((0, 0.285, 0.600)) @ Matrix.Rotation(radians(78), 4, "X")
+    pad(k, 0.485, 0.370, 0.080, skin, lean, 0.3)
+    return k.object("Furniture and fittings • Sant'Elia armchair", 40)
+
+
+def settee(places=3, colour="2f463a"):
+    """A long seat for a foyer, on sledges of bright tube."""
+    k = Kit()
+    tube, skin, w = CHROME(), hide("Hide " + colour, colour), places * 0.60
+    for x in np.linspace(-w / 2 + 0.16, w / 2 - 0.16, max(2, places - 1)):
+        k.tube(spline([(x, 0.325, 0.60), (x, 0.312, 0.50), (x, 0.295, 0.36), (x, 0.25, 0.262), (x, 0.17, 0.245), (x, -0.20, 0.258), (x, -0.275, 0.235), (x, -0.300, 0.17), (x, -0.300, 0.075),
+                       (x, -0.265, 0.022), (x, -0.19, 0.0125), (x, 0.16, 0.0125), (x, 0.30, 0.0125)], 80), 0.0125, tube, 10)
+    for y, z in ((0.30, 0.0125), (-0.17, 0.247), (0.16, 0.234)):
+        k.tube([(-w / 2 + 0.16, y, z), (w / 2 - 0.16, y, z)], 0.0115, tube, 10)
+    for i in range(places):
+        x = -w / 2 + 0.30 + i * 0.60
+        pad(k, 0.594, 0.600, 0.150, skin, Matrix.Translation((x, -0.035, 0.262)) @ Matrix.Rotation(radians(-3), 4, "X"), 0.3)
+        pad(k, 0.594, 0.400, 0.120, skin, Matrix.Translation((x, 0.318, 0.418)) @ Matrix.Rotation(radians(77), 4, "X"), 0.3)
+    return k.object(f"Furniture and fittings • Settee {places}", 40)
+
+
+def bench(long=1.80, back=True):
+    """The slatted bench of a waiting room: varnished oak on painted iron."""
+    k = Kit()
+    wood, black = oak(), iron("Bench iron", "2a2c2b", 0.05)
+    seat = [(-0.215 + 0.074 * i, 0.440 + 0.004 * (i - 2.5) ** 2 / 2 - (0.012 if i == 0 else 0)) for i in range(6)]
+    for y, z in seat:
+        k.box(-long / 2, long / 2, y - 0.031, y + 0.031, z - 0.011, z + 0.011, wood, 0.005)
+    if back:
+        for i in range(4):
+            m = Matrix.Translation((0, 0.232 + 0.026 * i, 0.555 + 0.088 * i)) @ Matrix.Rotation(radians(-16), 4, "X")
+            k.box(-long / 2, long / 2, -0.010, 0.010, -0.033, 0.033, wood, 0.005, m)
+    for x in (-long / 2 + 0.17, long / 2 - 0.17) + ((0.0,) if long > 2.0 else ()):
+        k.slab([(-0.235, 0.425), (0.215, 0.425), (0.215, 0.395), (-0.235, 0.395)], x - 0.018, x + 0.018, black, axis=0)
+        for y0, y1 in ((-0.19, -0.235), (0.17, 0.245)):
+            k.tube([(x, y0, 0.41), (x, (y0 + y1) / 2, 0.20), (x, y1, 0.012)], 0.016, black, 8)
+            k.turned([(0, 0), (0.030, 0), (0.030, 0.010), (0.016, 0.022), (0, 0.022)], black, (x, y1, 0), n=16)
+        if back:
+            k.tube([(x, 0.205, 0.405), (x, 0.240, 0.52), (x, 0.325, 0.845)], 0.013, black, 8)
+    return k.object(f"Furniture and fittings • Bench {long:.2f}{'' if back else ' plain'}", 35)
+
+
+# ---------------------------------------------------------------- tables
+
+def low_table():
+    """Black glass on a frame of bright tube, with an ashtray and three magazines."""
+    k = Kit()
+    tube, top = CHROME(), pick("Black glass", lambda f: M.paint(f, "0c0d0d", 0.05))
+    k.box(-0.36, 0.36, -0.24, 0.24, 0.440, 0.450, top, 0.003)
+    for s in (-1, 1):
+        x = s * 0.30
+        k.tube(spline([(x, 0.20, 0.428), (x, -0.13, 0.428), (x, -0.190, 0.410), (x, -0.205, 0.35), (x, -0.205, 0.09), (x, -0.190, 0.030), (x, -0.13, 0.011), (x, 0.13, 0.011), (x, 0.190, 0.030),
+                       (x, 0.205, 0.09), (x, 0.205, 0.35), (x, 0.200, 0.425)], 70), 0.010, tube, 10)
+    for y in (-0.10, 0.10):
+        k.tube([(-0.30, y, 0.428), (0.30, y, 0.428)], 0.009, tube, 8)
+    for x, y in ((-0.30, -0.12), (0.30, -0.12), (-0.30, 0.12), (0.30, 0.12)):
+        k.turned([(0, 0.436), (0.013, 0.436), (0.013, 0.4405), (0, 0.4405)], dull("Table rubber", "1a1a1a", 0.8), (x, y, 0), n=16)
+    k.turned([(0, 0.450), (0.052, 0.450), (0.060, 0.456), (0.062, 0.476), (0.057, 0.480), (0.050, 0.474), (0.046, 0.462), (0, 0.460)], pick("Cut glass", lambda f: M.paint(f, "35524a", 0.06)), (0.20, 0.07, 0), n=40)
+    rnd = random.Random(7)
+    for i, c in enumerate(("c8b98f", "7c2f24", "d9d3c2")):
+        m = Matrix.Translation((-0.10 + 0.02 * i, -0.02 - 0.012 * i, 0.4502 + 0.0045 * i)) @ Matrix.Rotation(rnd.uniform(-0.35, 0.25), 4, "Z")
+        k.box(-0.12, 0.12, -0.16, 0.16, 0, 0.0044, pick("Magazine " + c, lambda f, c=c: M.paint(f, c, 0.35)), 0.0012, m)
+    return k.object("Furniture and fittings • Low table", 35)
+
+
+def desk(wide=1.50):
+    """A clerk's desk: linoleum on oak, a bank of three drawers, legs of painted tube. The clerk sits on the far side, at +y."""
+    k = Kit()
+    wood, top, leg = walnut_lying(), lino(), CHROME()
+    k.box(-wide / 2, wide / 2, -0.375, 0.375, 0.722, 0.752, wood, 0.006)
+    k.box(-wide / 2 + 0.028, wide / 2 - 0.028, -0.347, 0.347, 0.750, 0.7545, top, 0.001)
+    k.box(-wide / 2 + 0.05, wide / 2 - 0.05, -0.330, -0.312, 0.30, 0.722, wood, 0.003)           # modesty panel towards the visitor
+    x0, x1 = wide / 2 - 0.47, wide / 2 - 0.05
+    k.box(x0, x1, -0.31, 0.33, 0.24, 0.722, wood, 0.004)
+    for i in range(3):
+        z = 0.262 + i * 0.152
+        k.box(x0 + 0.014, x1 - 0.014, 0.330, 0.346, z, z + 0.140, wood, 0.003)
+        k.tube([(x0 + 0.13, 0.348, z + 0.085), (x0 + 0.13, 0.366, z + 0.085), (x1 - 0.13, 0.366, z + 0.085), (x1 - 0.13, 0.348, z + 0.085)], 0.0045, leg, 8)
+    for x in (-wide / 2 + 0.09, wide / 2 - 0.09):
+        for y in (-0.29, 0.29):
+            k.tube([(x, y, 0.722), (x, y, 0.012)], 0.0145, leg, 10)
+            k.turned([(0, 0), (0.021, 0), (0.021, 0.014), (0.015, 0.020), (0, 0.020)], dull("Table rubber", "1a1a1a", 0.8), (x, y, 0), n=16)
+    return k.object("Furniture and fittings • Desk", 35)
+
+
+def typewriter():
+    """Olivetti's Studio 42, with a sheet in the roller. Its keys look towards +y, where the clerk sits."""
+    k = Kit()
+    shell, keys, rubber, bright = enamel("Typewriter black", "151515", 0.05, 0, 0.2, 0.16), dull("Typewriter keys", "1c1c1c", 0.35, 0.03), dull("Typewriter roller", "161616", 0.6, 0.05), CHROME()
+    side = [(0.210, 0.012), (0.215, 0.040), (0.195, 0.052), (0.075, 0.086), (0.045, 0.118), (0.015, 0.128), (-0.10, 0.124), (-0.165, 0.100), (-0.175, 0.012)]
+    k.slab(side, -0.150, 0.150, shell, axis=0)
+    for s in (-1, 1):
+        k.slab([(0.212, 0.010), (0.217, 0.044), (0.198, 0.060), (0.080, 0.094), (0.048, 0.126), (0.012, 0.134), (-0.105, 0.130), (-0.172, 0.104), (-0.182, 0.010)], *sorted((s * 0.150, s * 0.160)), shell, axis=0)
+        for y in (-0.14, 0.18):
+            k.turned([(0, 0), (0.014, 0), (0.012, 0.012), (0, 0.012)], rubber, (s * 0.135, y, 0), n=16)
+    for r in range(4):
+        y, z = 0.190 - 0.028 * r, 0.062 + 0.0105 * r
+        for i in range(11 if r else 1):
+            if r:
+                x = -0.118 + 0.0236 * i - 0.004 * (r % 2)
+                k.turned([(0, -0.006), (0.0075, -0.006), (0.0080, 0.001), (0.0070, 0.0025), (0, 0.0018)], keys, (x, y, z), n=14)
+                k.tube([(x, y, z - 0.004), (x, y - 0.012, z - 0.016)], 0.0016, bright, 5)
+            else:
+                k.box(-0.075, 0.075, y - 0.005, y + 0.005, z - 0.003, z + 0.003, keys, 0.003)
+    k.box(-0.165, 0.165, -0.125, -0.045, 0.118, 0.128, shell, 0.004)
+    k.tube([(-0.150, -0.085, 0.146), (0.150, -0.085, 0.146)], 0.0165, rubber, 24)
+    k.tube([(-0.186, -0.085, 0.146), (-0.150, -0.085, 0.146)], [0.012, 0.012], rubber, 18)
+    k.tube([(0.150, -0.085, 0.146), (0.186, -0.085, 0.146)], [0.012, 0.012], rubber, 18)
+    k.tube([(-0.165, -0.060, 0.140), (-0.196, -0.02, 0.150), (-0.205, 0.02, 0.152)], 0.0024, bright, 6)
+    page = [(0.0, 0.0)] + [(-0.085 + 0.0172 * cos(a), 0.146 + 0.0172 * sin(a)) for a in np.linspace(-0.4, 1.9, 8)] + [(-0.105, 0.20), (-0.128, 0.27), (-0.160, 0.335)]
+    k.grid([[(x, y, z) for x in np.linspace(-0.105, 0.105, 5)] for y, z in page[1:]], pick("Typing paper", lambda f: M.paint(f, "f1ecdf", 0.7)))
+    return k.object("Furniture and fittings • Studio 42 typewriter", 35)
+
+
+def office_typewriter():
+    """Olivetti's M40, the standing machine of offices, with a sheet in the roller. Its keys look towards +y, where the clerk sits.
+
+    The three overall sizes are measured ones; the lines between them are read from pictures of the machine."""
+    k = Kit()
+    shell, dark = enamel("Typewriter black", "151515", 0.05, 0, 0.2, 0.16), dull("Typewriter works", "0d0d0d", 0.5, 0.05)
+    keys, rubber, bright = dull("Typewriter keys", "1c1c1c", 0.35, 0.03), dull("Typewriter roller", "161616", 0.6, 0.05), CHROME()
+    # Two cheeks, which fall from the carriage to the keyboard in one curve, and the frame between them
+    fall = spline([(0.188, 0.018), (0.198, 0.026), (0.196, 0.046), (0.150, 0.056), (0.090, 0.066), (0.064, 0.100), (0.054, 0.150), (0.034, 0.184), (-0.020, 0.186), (-0.060, 0.185)], 34).tolist()
+    cheek = [(-0.150, 0.014), (0.180, 0.014)] + fall + spline([(-0.120, 0.185), (-0.146, 0.185), (-0.153, 0.178), (-0.153, 0.150)], 9).tolist()
+    for s in (-1, 1):
+        k.slab(cheek, *sorted((s * 0.150, s * 0.166)), shell, axis=0)
+        k.slab([(y * 0.86 + 0.002, 0.030 + (z - 0.014) * 0.80) for y, z in cheek], *sorted((s * 0.166, s * 0.1685)), shell, axis=0)
+        for y in (-0.115, 0.150):
+            k.turned([(0, 0), (0.017, 0), (0.015, 0.016), (0, 0.016)], rubber, (s * 0.140, y, 0), n=20)
+    k.box(-0.150, 0.150, -0.150, 0.186, 0.014, 0.024, dark)
+    k.box(-0.151, 0.151, 0.176, 0.190, 0.016, 0.044, shell, 0.005)
+    k.box(-0.150, 0.150, -0.150, -0.140, 0.020, 0.176, shell, 0.003)
+    # The plate behind the keys and the lid over the ribbon, with the well of the type bars in it
+    k.slab([(0.072, 0.085), (0.080, 0.092), (0.058, 0.128), (0.044, 0.158), (0.036, 0.152), (0.050, 0.120)], -0.150, 0.150, shell, axis=0)
+    for s in (-1, 1):
+        k.turned([(0, 0.150), (0.046, 0.150), (0.047, 0.184), (0.044, 0.190), (0.036, 0.193), (0, 0.194)], shell, (s * 0.098, -0.002, 0), n=44)
+        k.turned([(0, 0.194), (0.006, 0.194), (0.006, 0.198), (0, 0.1985)], bright, (s * 0.098, -0.002, 0), n=20)
+        k.box(*sorted((s * 0.056, s * 0.150)), -0.056, 0.046, 0.150, 0.180, shell, 0.006)
+    k.box(-0.058, 0.058, -0.056, 0.044, 0.140, 0.146, dark)
+    for i in range(23):
+        a = radians(-62 + 124 * i / 22)
+        k.tube([(0.052 * sin(a), -0.030 + 0.062 * cos(a), 0.152), (0.010 * sin(a), -0.036, 0.172)], 0.0011, bright, 5)
+    k.tube([(-0.052, -0.047, 0.186), (0.052, -0.047, 0.186)], 0.0032, dull("Typewriter ribbon", "17151a", 0.9, 0), 6, flat=2.2)
+    # Four rows of keys on their stems, and the bar for the spaces
+    for r in range(4):
+        y, z = 0.154 - 0.0265 * r, 0.066 + 0.0150 * r
+        n = (10, 11, 12, 12)[r]
+        for i in range(n):
+            x = (i - (n - 1) / 2) * 0.0212 + (0.004, -0.004, 0.003, -0.003)[r]
+            k.turned([(0, -0.003), (0.0066, -0.003), (0.0070, 0.0005), (0.0064, 0.0014), (0, 0.0010)], keys, (x, y, z), n=18)
+            k.turned([(0.0066, -0.0034), (0.0080, -0.0034), (0.0080, 0.0014), (0.0070, 0.0020), (0.0066, 0.0010)], bright, (x, y, z), n=18)
+            k.tube([(x, y, z - 0.003), (x * 0.98, y - 0.010, z - 0.024), (x * 0.94, y - 0.040, z - 0.030)], 0.0013, dark, 5)
+    k.box(-0.092, 0.092, 0.168, 0.180, 0.052, 0.058, keys, 0.004)
+    for s in (-1, 1):
+        k.tube([(s * 0.080, 0.172, 0.053), (s * 0.080, 0.150, 0.036)], 0.0016, dark, 5)
+        k.box(*sorted((s * 0.1215, s * 0.1425)), 0.146, 0.162, 0.064, 0.070, keys, 0.004)
+    # The carriage: rail, roller, knobs, paper rest, bail and the long lever at the left hand
+    k.box(-0.168, 0.168, -0.128, -0.052, 0.184, 0.194, dark, 0.002)
+    k.box(-0.182, 0.182, -0.142, -0.128, 0.186, 0.222, shell, 0.004)
+    for s in (-1, 1):
+        k.slab([(-0.136, 0.188), (-0.050, 0.188)] + spline([(-0.044, 0.194), (-0.044, 0.222), (-0.066, 0.243), (-0.108, 0.243), (-0.134, 0.236), (-0.137, 0.212)], 18).tolist(), *sorted((s * 0.170, s * 0.180)), shell, axis=0)
+        k.turned([(0, 0), (0.0185, 0), (0.0195, 0.004), (0.0195, 0.016), (0.0175, 0.021), (0, 0.021)], rubber, (s * 0.184, -0.088, 0.216), (s, 0, 0), 32)
+    k.tube([(-0.186, -0.088, 0.216), (0.186, -0.088, 0.216)], 0.0190, rubber, 40)
+    k.tube([(-0.160, -0.064, 0.236), (0.160, -0.064, 0.236)], 0.0022, bright, 8)
+    for x in (-0.055, 0.055):
+        k.turned([(0, -0.007), (0.0055, -0.007), (0.0055, 0.007), (0, 0.007)], rubber, (x, -0.064, 0.236), (1, 0, 0), 16)
+    k.tube([(-0.176, -0.060, 0.222), (-0.186, -0.030, 0.236), (-0.190, 0.012, 0.244), (-0.188, 0.044, 0.243)], [0.0032, 0.0032, 0.0036, 0.0046], bright, 8)
+    page = [(-0.088 + 0.0197 * cos(a), 0.216 + 0.0197 * sin(a)) for a in np.linspace(-0.4, 1.9, 9)] + [(-0.112, 0.262), (-0.132, 0.320), (-0.158, 0.385)]
+    k.grid([[(x, y, z) for x in np.linspace(-0.105, 0.105, 5)] for y, z in page], pick("Typing paper", lambda f: M.paint(f, "f1ecdf", 0.7)))
+    return k.object("Furniture and fittings • Office typewriter", 35)
+
+
+def desk_things(seed=1):
+    """Blotter, inkstand, rubber stamps, a bell and papers."""
+    k, rnd = Kit(), random.Random(seed)
+    paper = [pick("Desk paper " + c, lambda f, c=c: M.paint(f, c, 0.75)) for c in ("efe8d6", "e4d9bd", "dfe0d2")]
+    k.box(-0.26, 0.26, -0.17, 0.17, 0, 0.004, hide("Hide 3a2a1e", "3a2a1e"), 0.0015)
+    k.box(-0.225, 0.225, -0.155, 0.155, 0.004, 0.0052, pick("Blotting paper", lambda f: M.paint(f, "b9c3a7", 0.95)), 0)
+    for i in range(6):
+        m = Matrix.Translation((0.44 + rnd.uniform(-0.01, 0.01), 0.02 + rnd.uniform(-0.01, 0.01), 0.0006 + i * 0.0022)) @ Matrix.Rotation(rnd.uniform(-0.12, 0.12), 4, "Z")
+        k.box(-0.105, 0.105, -0.148, 0.148, 0, 0.0020, paper[i % 3], 0, m)
+    glass, brass, black = pick("Ink glass", lambda f: M.paint(f, "1b2430", 0.05)), BRASS(), dull("Stamp black", "1b1a19", 0.4, 0.05)
+    k.box(-0.42, -0.30, -0.10, 0.04, 0, 0.018, pick("Inkstand marble", lambda f: R.marble(f, "33332f", "6e6c66")), 0.004)
+    for y in (-0.065, 0.005):
+        k.turned([(0, 0.018), (0.021, 0.018), (0.023, 0.026), (0.023, 0.050), (0.014, 0.058), (0.014, 0.064), (0, 0.064)], glass, (-0.36, y, 0), n=28)
+        k.turned([(0.015, 0.062), (0.017, 0.062), (0.016, 0.074), (0, 0.077)], brass, (-0.36, y, 0), n=28)
+    for i, x in enumerate((-0.42, -0.375, -0.33)):
+        k.turned([(0, 0), (0.017, 0), (0.017, 0.010), (0.007, 0.018), (0.006, 0.045), (0.011, 0.058), (0.010, 0.072), (0, 0.078)], (black, walnut(), black)[i], (x, 0.12, 0), n=20)
+    k.turned([(0, 0), (0.042, 0), (0.042, 0.006), (0.036, 0.010)], black, (0.27, -0.24, 0), n=36)
+    k.turned([(0.037, 0.012), (0.034, 0.028), (0.020, 0.038), (0.005, 0.041), (0.004, 0.050), (0, 0.051)], CHROME(), (0.27, -0.24, 0), n=36)
+    return k.object("Furniture and fittings • Desk things", 35)
+
+
+# ---------------------------------------------------------------- lamps
+
+def luminator():
+    """Chiesa's uplight, thrown at the ceiling from a slender trumpet."""
+    k = Kit()
+    body = metal("Matt nickelled brass", "bdb6a4", 0.30, 0.03)
+    k.turned([(0, 0), (0.140, 0), (0.150, 0.004), (0.150, 0.014), (0.142, 0.020), (0.040, 0.030), (0.022, 0.048), (0.019, 0.090), (0.019, 0.95), (0.021, 1.20), (0.029, 1.42), (0.046, 1.60),
+              (0.075, 1.74), (0.112, 1.825), (0.150, 1.870), (0.147, 1.870), (0.108, 1.822), (0.070, 1.74), (0.050, 1.66), (0, 1.66)], body, n=72)
+    k.turned([(0, 1.66), (0.040, 1.67), (0.048, 1.70), (0.036, 1.745), (0, 1.755)], milk(), n=36)
+    return k.object("Furniture and fittings • Luminator", 40)
+
+
+def bilia():
+    """Ponti's table lamp: a sphere of opal glass poised on a cone."""
+    k = Kit()
+    k.turned([(0, 0), (0.098, 0), (0.100, 0.003), (0.012, 0.262), (0, 0.264)], CHROME(), n=72)
+    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], milk(), n=72)
+    return k.object("Furniture and fittings • Bilia lamp", 40)
+
+
+def ponti(drop=0.9):
+    """Ponti's 0024: a frosted tube inside a stack of clear glass discs. It hangs from z = 0."""
+    k = Kit()
+    bright, clear = CHROME(), pick("Lamp glass", lambda f: M.glass(f, "eef5f0"))
+    k.tube([(0, 0, 0), (0, 0, -drop)], 0.007, bright, 10)
+    k.turned([(0, 0), (0.055, 0), (0.050, -0.030), (0.012, -0.040), (0, -0.040)], bright, n=40)
+    top = -drop
+    k.turned([(0, top + 0.010), (0.075, top + 0.004), (0.075, top - 0.030), (0, top - 0.030)], bright, n=48)
+    k.turned([(0, top - 0.030), (0.060, top - 0.030), (0.060, top - 0.490), (0, top - 0.490)], milk(), n=48)
+    k.turned([(0, top - 0.490), (0.072, top - 0.490), (0.072, top - 0.515), (0, top - 0.530)], bright, n=48)
+    for i in range(9):          # wider in the middle, so that the stack draws a sphere
+        z = top - 0.055 - i * 0.0513
+        r = (0.262 ** 2 - (0.205 - i * 0.0513) ** 2) ** 0.5
+        k.turned([(0.063, z), (r, z), (r + 0.001, z - 0.003), (r, z - 0.006), (0.063, z - 0.006), (0.063, z)], clear, n=72)
+    return k.object("Lamps, chairs • Lamp of glass discs", 40)
+
+
+def desk_lamp():
+    """An enamelled shade on a bent stem, for offices of the service."""
+    k = Kit()
+    green, bright = enamel("Lamp green", "2c4a3b", 0.05, 0, 0.3, 0.2), CHROME()
+    k.turned([(0, 0), (0.088, 0), (0.090, 0.010), (0.078, 0.020), (0.012, 0.028), (0, 0.028)], green, n=48)
+    k.tube(spline([(0, 0, 0.022), (0, 0.010, 0.20), (0, 0.0, 0.33), (0, -0.045, 0.400), (0, -0.115, 0.415), (0, -0.165, 0.385)], 40), 0.006, bright, 10)
+    axis = Vector((0, -0.42, -0.9)).normalized()
+    at = Vector((0, -0.165, 0.390))
+    k.turned([(0, -0.012), (0.024, -0.010), (0.028, 0.020), (0.052, 0.042), (0.100, 0.100), (0.103, 0.104), (0.099, 0.103), (0.050, 0.046), (0, 0.040)], green, at, axis, 48)
+    k.turned([(0, 0.044), (0.022, 0.050), (0.028, 0.068), (0.020, 0.088), (0, 0.095)], milk(), at, axis, 28)
+    return k.object("Furniture and fittings • Desk lamp", 40)
+
+
+# ---------------------------------------------------------------- plants
+
+def pot(k, r, h, look):
+    k.turned([(0, 0), (r * 0.74, 0), (r * 0.78, 0.012), (r * 0.98, h * 0.80), (r, h * 0.84), (r, h), (r * 0.90, h), (r * 0.88, h * 0.90), (0, h * 0.90)], look, n=56)
+    k.turned([(0, h * 0.905), (r * 0.885, h * 0.902)], dull("Potting soil", "3b2d20", 0.95, 0.1, bump=0.004), n=40)
+
+
+def aspidistra(seed=1, colour="e3ddcb"):
+    """The plant of every Italian waiting room, in a glazed pot."""
+    k, rnd = Kit(), random.Random(seed)
+    pot(k, 0.165, 0.27, enamel("Glazed pot " + colour, colour, 0.05, 0, 0.3, 0.16))
+    looks = [leafy("Aspidistra " + c, c, d) for c, d in (("35562c", "223a1e"), ("2d4c2a", "1d331b"), ("426232", "2a4423"))]
+    for i in range(27):
+        a, r = rnd.uniform(0, 2 * pi), 0.095 * rnd.random() ** 0.5
+        foot = np.array([r * cos(a * 1.7), r * sin(a * 1.7), 0.243])
+        out, up, long, wide = np.array([cos(a), sin(a), 0]), np.array([0, 0, 1.0]), rnd.uniform(0.40, 0.62), rnd.uniform(0.036, 0.052)
+        lean, droop = rnd.uniform(0.10, 0.55), rnd.uniform(0.15, 0.95)
+        side = np.cross(out, up)
+        twist = rnd.uniform(-0.5, 0.5)
+        stalk = 0.27
+        line, ang, p = [], lean, foot.copy()
+        n = 22
+        for j in range(n + 1):
+            line.append((p.copy(), ang))
+            t = j / n
+            ang = lean + droop * max(0, t - 0.25) ** 1.6 * 2.1
+            p = p + (out * sin(ang) + up * cos(ang)) * (long + 0.20) / n
+        rows = []
+        for j, (q, ang) in enumerate(line):
+            t = j / n
+            w = 0.0045 if t < stalk else 0.0045 + wide * sin(pi * ((t - stalk) / (1 - stalk)) ** 0.62) ** 0.85
+            w = max(w, 0.0008)
+            up_ = np.cross(side, out * sin(ang) + up * cos(ang))
+            c, s = cos(twist * t), sin(twist * t)
+            axis = side * c + up_ * s
+            rise = -(side * -s + up_ * c)
+            rows.append([q + axis * (u * w) + rise * (abs(u) ** 1.4 * w * 0.34 + 0.0012 * sin(9 * t * pi + 3 * u)) for u in np.linspace(-1, 1, 9)])
+        k.grid(rows, looks[i % 3])
+    return k.object(f"Furniture and fittings • Aspidistra {seed}", 60)
+
+
+def kentia(seed=1, high=2.1, colour="8d4a30"):
+    """A parlour palm in a tub, for halls with some height."""
+    k, rnd = Kit(), random.Random(seed)
+    pot(k, 0.215, 0.36, enamel("Glazed tub " + colour, colour, 0.05, 0, 0.3, 0.22))
+    looks = [leafy("Kentia " + c, c, d) for c, d in (("3f6334", "2a4726"), ("4a6e39", "32512b"))]
+    stem = leafy("Kentia stem", "5d7440", "44592f")
+    for i in range(9):
+        a = i * 2.399 + rnd.uniform(-0.25, 0.25)
+        out, up = np.array([cos(a), sin(a), 0]), np.array([0, 0, 1.0])
+        long = (high - 0.36) * rnd.uniform(0.86, 1.10) * (0.72 + 0.28 * min(1, i / 5))
+        lean, bend = rnd.uniform(0.05, 0.16) + 0.02 * i, rnd.uniform(0.9, 1.45)
+        p, ang, line, n = np.array([0.04 * cos(a), 0.04 * sin(a), 0.32]), lean, [], 40
+        for j in range(n + 1):
+            line.append((p.copy(), ang))
+            t = j / n
+            ang = lean + bend * t ** 2.1
+            p = p + (out * sin(ang) + up * cos(ang)) * long / n
+        k.tube([q for q, _ in line], np.linspace(0.0085, 0.0018, n + 1), stem, 7)
+        side = np.cross(out, up)
+        for j in range(15, n + 1):
+            q, ang = line[j]
+            t = (j - 15) / (n - 15)
+            size = 0.46 * (0.42 + 1.05 * sin(pi * (0.16 + 0.80 * t)) * 0.75) * rnd.uniform(0.9, 1.06)
+            along = out * sin(ang) + up * cos(ang)
+            for s in (-1, 1):
+                d = side * s * cos(0.62) + along * sin(0.62 + 0.25 * t)
+                d /= np.linalg.norm(d)
+                sag = rnd.uniform(0.55, 0.95)
+                rows, b = [], q.copy()
+                face = np.cross(d, along)
+                face /= np.linalg.norm(face) + 1e-9
+                wd = np.cross(face, d)
+                for m in range(9):
+                    v = m / 8
+                    w = 0.0145 * sin(pi * min(1, 0.10 + 0.90 * v) ** 0.72) + 0.0006
+                    rows.append([b + wd * (u * w) + face * (abs(u) * w * 0.45) for u in (-1, -0.5, 0, 0.5, 1)])
+                    b = b + (d - up * sag * v ** 1.3) * size / 8
+                k.grid(rows, looks[(i + j) % 2])
+    return k.object(f"Furniture and fittings • Kentia {seed}", 60)
+
+
+# ---------------------------------------------------------------- on the walls
+
+def picture(path, wide, high, name, frame=0.028, look=None):
+    """A framed sheet under glass, hanging with its middle at z = 0 on the wall behind it."""
+    k = Kit()
+    wood = look or walnut()
+    for s in (-1, 1):
+        k.box(*sorted((s * wide / 2, s * (wide / 2 + frame))), -0.026, -0.002, -high / 2 - frame, high / 2 + frame, wood, 0.004)
+        k.box(-wide / 2, wide / 2, -0.026, -0.002, *sorted((s * high / 2, s * (high / 2 + frame))), wood, 0.004)
+    o = k.object("Furniture and fittings • Frame " + name)
+    def make(full):
+        t = M.Tree(full)
+        uv, im = t.add("ShaderNodeUVMap"), t.add("ShaderNodeTexImage", interpolation="Cubic")
+        im.image = bpy.data.images.load(str(path), check_existing=True)
+        t.links.new(uv.outputs[0], im.inputs[0])
+        s = t.shader(None, 0.55, Coat_Weight=0.9, Coat_Roughness=0.03)
+        t.links.new(im.outputs[0], s.inputs["Base Color"])
+        return t.mat
+    m = bpy.data.meshes.new("Sheet " + name)
+    m.from_pydata([(-wide / 2, -0.012, -high / 2), (wide / 2, -0.012, -high / 2), (wide / 2, -0.012, high / 2), (-wide / 2, -0.012, high / 2)], [], [(0, 1, 2, 3)])
+    m.uv_layers.new(name="UVMap").data.foreach_set("uv", (0, 0, 1, 0, 1, 1, 0, 1))
+    m.materials.append(pick("Sheet " + name, make))
+    sheet = bpy.data.objects.new("Furniture and fittings • Sheet " + name, m)
+    return [o, sheet]
+
+
+def chart():
+    return picture(HERE / "carte/lero.jpg", 0.70, 0.797, "map of the island")
+
+
+def clock(r=0.19):
+    """A wall clock with strokes in place of figures. It says ten past ten, as every clock in these pictures does."""
+    k = Kit()
+    face, black, rim = white(), pick("Clock black", lambda f: M.paint(f, "161514", 0.4)), CHROME()
+    out = (0, -1, 0)
+    k.turned([(0, 0.0), (r, 0.0), (r, 0.038), (r - 0.010, 0.046), (r - 0.016, 0.044), (r - 0.017, 0.034)], rim, axis=out, n=72)
+    k.turned([(0, 0.034), (r - 0.016, 0.034)], face, axis=out, n=72)
+    for i in range(60):
+        a, big = i * pi / 30, i % 5 == 0
+        w, r0, r1 = (0.0050, r * 0.70, r * 0.86) if big else (0.0011, r * 0.82, r * 0.86)
+        m = Matrix.Rotation(a, 4, "Y")
+        k.box(-w, w, -0.0355, -0.0345, r0, r1, black, 0, m)
+    for deg, long, w in ((305, 0.50, 0.0062), (60, 0.76, 0.0042)):
+        m = Matrix.Rotation(radians(deg), 4, "Y")
+        k.box(-w, w, -0.0395, -0.0380, -0.16 * r, long * r, black, 0.0005, m)
+    k.turned([(0, 0.036), (0.009, 0.036), (0.009, 0.042), (0, 0.043)], rim, axis=out, n=24)
+    return k.object("Furniture and fittings • Wall clock", 35)
+
+
+def notices(wide=1.0, high=0.7, seed=4):
+    """A framed board with pinned sheets, blank because none is recorded."""
+    k, rnd = Kit(), random.Random(seed)
+    wood, felt = walnut(), dull("Board baize", "3e5a48", 0.95, 0.05, scale=300)
+    paper = [pick("Notice paper " + c, lambda f, c=c: M.paint(f, c, 0.8)) for c in ("efe8d6", "e8dfc6", "dcd3b8", "e9ddd0")]
+    k.box(-wide / 2, wide / 2, -0.014, 0.0, -high / 2, high / 2, felt)
+    for s in (-1, 1):
+        k.box(*sorted((s * wide / 2, s * (wide / 2 + 0.035))), -0.028, 0, -high / 2 - 0.035, high / 2 + 0.035, wood, 0.004)
+        k.box(-wide / 2, wide / 2, -0.028, 0, *sorted((s * high / 2, s * (high / 2 + 0.035))), wood, 0.004)
+    ink = pick("Typing ink", lambda f: M.paint(f, "3a3733", 0.8))
+    x = -wide / 2 + 0.05
+    while x < wide / 2 - 0.22:
+        w = rnd.choice((0.148, 0.21, 0.21))
+        h = min(w * 1.41, high - 0.12)
+        m = Matrix.Translation((x + w / 2, -0.0155, high / 2 - 0.05 - h / 2 - rnd.uniform(0, high - 0.10 - h))) @ Matrix.Rotation(rnd.uniform(-0.02, 0.02), 4, "Y")
+        k.box(-w / 2, w / 2, -0.0008, 0, -h / 2, h / 2, rnd.choice(paper), 0, m)
+        z = h / 2 - 0.045
+        while z > -h / 2 + 0.05:            # lines of typing, too fine to read
+            if rnd.random() < 0.86:
+                k.box(-w / 2 + 0.018, w / 2 - 0.018 - rnd.choice((0, 0, 0.02, 0.07)), -0.0011, -0.0008, z, z + 0.0016, ink, 0, m)
+            z -= 0.0068
+        for s in (-1, 1):
+            k.turned([(0, 0.0008), (0.0045, 0.0008), (0.0045, 0.003), (0, 0.0045)], BRASS(), m @ Vector((s * (w / 2 - 0.012), 0, h / 2 - 0.012)), (0, -1, 0), 12)
+        x += w + rnd.uniform(0.025, 0.06)
+    return k.object(f"Furniture and fittings • Notices {seed}", 30)
+
+
+def pegs(n=8, pitch=0.22):
+    """A rail of double hooks."""
+    k = Kit()
+    w = n * pitch
+    k.box(-w / 2, w / 2, -0.022, 0, -0.055, 0.055, oak(), 0.004)
+    bright = BRASS()
+    for i in range(n):
+        x = -w / 2 + pitch * (i + 0.5)
+        k.box(x - 0.011, x + 0.011, -0.026, -0.022, -0.035, 0.035, bright, 0.002)
+        k.tube(spline([(x, -0.026, 0.014), (x, -0.060, 0.020), (x, -0.085, 0.050), (x, -0.084, 0.082)], 20), 0.0042, bright, 8)
+        k.tube(spline([(x, -0.026, -0.016), (x, -0.046, -0.030), (x, -0.056, -0.010)], 14), 0.0038, bright, 8)
+        for y, z in ((-0.084, 0.084), (-0.056, -0.008)):
+            k.turned([(0.0065 * sin(a), -0.0065 * cos(a)) for a in np.linspace(0, pi, 9)], bright, (x, y, z), n=14)
+    return k.object(f"Furniture and fittings • Pegs {n}", 40)
+
+
+def bill(words, seed=1, wide=0.70, high=1.00):
+    """A framed bill for the foyer: plain lettering over cut shapes, in the manner of the printers of the day. No film is named, since none is known."""
+    k = Kit()
+    rim = CHROME()
+    flat = lambda c: pick("Bill ink " + c, lambda f, c=c: M.paint(f, c, 0.62))
+    ground, one, two, ink = [("e9dcc0", "b5402c", "1f3b57", "1c1b1a"), ("23405a", "e6c67a", "c4523a", "f2e8d0"), ("c8583a", "efe2c4", "26313a", "f4ead2")][seed % 3]
+    k.box(-wide / 2, wide / 2, -0.012, 0, -high / 2, high / 2, flat(ground))
+    for s in (-1, 1):
+        k.box(*sorted((s * wide / 2, s * (wide / 2 + 0.018))), -0.024, 0, -high / 2 - 0.018, high / 2 + 0.018, rim, 0.003)
+        k.box(-wide / 2, wide / 2, -0.024, 0, *sorted((s * high / 2, s * (high / 2 + 0.018))), rim, 0.003)
+    y, arc = -0.0124, lambda cx, cz, r, a, b: [(cx + r * cos(t), cz + r * sin(t)) for t in np.linspace(a, b, 49)]
+    sheet = lambda pts, d, c: k.add([(x, y - d, z) for x, z in pts], [tuple(range(len(pts)))], flat(c))
+    if seed % 3 == 0:       # a beam from a projector
+        sheet([(-wide / 2, -0.10), (wide / 2, 0.36), (wide / 2, -0.30)], 0.0002, one)
+        sheet(arc(-0.16, 0.02, 0.135, 0, 2 * pi)[:-1], 0.0004, two)
+        sheet(arc(-0.16, 0.02, 0.050, 0, 2 * pi)[:-1], 0.0006, ground)
+    elif seed % 3 == 1:     # a moon over the bay
+        sheet(arc(0.10, 0.14, 0.16, 0, 2 * pi)[:-1], 0.0002, one)
+        sheet([(-wide / 2, -0.12)] + [(x, -0.12 + 0.10 * max(0, sin(pi * (x + 0.35) / 0.42)) if x < 0.07 else -0.12 + 0.05 * sin(pi * (x - 0.07) / 0.28)) for x in np.linspace(-wide / 2 + 0.01, wide / 2 - 0.01, 40)] + [(wide / 2, -0.12), (wide / 2, -0.20), (-wide / 2, -0.20)], 0.0004, two)
+    else:                   # a curtain
+        for i in range(7):
+            x = -wide / 2 + wide * i / 7
+            sheet([(x, 0.36), (x + wide / 14, 0.36), (x + wide / 14 + 0.02 * sin(i), -0.22), (x + 0.02 * sin(i), -0.22)], 0.0002, two if i % 2 else one)
+    lines = words.split("/")
+    text(k, lines[0], flat(ink), 0.105, (0, y - 0.0010, 0.425))
+    for i, w in enumerate(lines[1:]):
+        text(k, w, flat(ink), 0.090 if i == 0 else 0.050, (0, y - 0.0010, -0.300 - 0.085 * i))
+    return k.object(f"Furniture and fittings • Bill {seed}", 30)
+
+
+# ---------------------------------------------------------------- odds and ends
+
+def ashtray():
+    """A standing ashtray, for foyers."""
+    k = Kit()
+    bright, black = CHROME(), pick("Ashtray black", lambda f: M.paint(f, "121212", 0.18))
+    k.turned([(0, 0), (0.120, 0), (0.124, 0.006), (0.118, 0.014), (0.020, 0.026), (0.010, 0.040), (0.010, 0.560), (0.030, 0.575), (0, 0.580)], bright, n=56)
+    k.turned([(0, 0.575), (0.050, 0.578), (0.092, 0.598), (0.100, 0.622), (0.096, 0.624), (0.086, 0.604), (0.046, 0.588), (0, 0.586)], black, n=56)
+    k.turned([(0.099, 0.619), (0.104, 0.621), (0.102, 0.628), (0.096, 0.626)], bright, n=56)
+    return k.object("Furniture and fittings • Ashtray", 40)
+
+
+def hatstand():
+    """A stand for hats, coats and sticks, in bright tube."""
+    k = Kit()
+    bright, black = CHROME(), iron("Bench iron", "2a2c2b", 0.05)
+    k.turned([(0, 0), (0.190, 0), (0.195, 0.012), (0.170, 0.024), (0.030, 0.034), (0.017, 0.055), (0.017, 1.70), (0, 1.735)], bright, n=48)
+    k.turned([(0.175, 0.020), (0.186, 0.020), (0.186, 0.032), (0.175, 0.032)], black, n=48)
+    ring = [(0.17 * cos(a), 0.17 * sin(a), 0.62) for a in np.linspace(0, 2 * pi, 49)[:-1]]
+    k.tube(ring, 0.006, bright, 8, closed=True)
+    for i in range(3):
+        a = i * 2 * pi / 3
+        k.tube([(0.017 * cos(a), 0.017 * sin(a), 0.62), (0.17 * cos(a), 0.17 * sin(a), 0.62)], 0.005, bright, 8)
+    for i in range(6):
+        a = i * pi / 3
+        c, s = cos(a), sin(a)
+        k.tube(spline([(0.015 * c, 0.015 * s, 1.60), (0.10 * c, 0.10 * s, 1.60), (0.17 * c, 0.17 * s, 1.645), (0.19 * c, 0.19 * s, 1.73)], 24), 0.0065, bright, 8)
+        k.turned([(0.013 * sin(t), -0.013 * cos(t)) for t in np.linspace(0, pi, 11)], black, (0.19 * c, 0.19 * s, 1.735), n=16)
+    return k.object("Furniture and fittings • Hat stand", 40)
+
+
+def runner(long, wide=1.10, colour="7a2f28", edge="d8c49a"):
+    """A strip of carpet along y, with two lines near each edge."""
+    k = Kit()
+    pile = lambda c: dull("Carpet " + c, c, 0.95, 0.12, scale=900, bump=0.0015)
+    cuts = [-wide / 2, -wide / 2 + 0.07, -wide / 2 + 0.10, wide / 2 - 0.10, wide / 2 - 0.07, wide / 2]
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        k.box(a, b, -long / 2, long / 2, 0.0012, 0.009, pile(edge if i % 2 else colour))
+    return k.object(f"Furniture and fittings • Runner {long:.1f}", 30)
+
+
+def scales():
+    """A platform scale for goods: cast iron, with a brass beam."""
+    k = Kit()
+    grey, brass, black = iron("Scale grey", "46524e", 0.12), BRASS(), iron("Bench iron", "2a2c2b", 0.05)
+    k.box(-0.30, 0.30, -0.62, 0.10, 0.055, 0.125, grey, 0.012)
+    k.box(-0.285, 0.285, -0.60, 0.05, 0.125, 0.150, black, 0.008)
+    for i in range(9):
+        k.box(-0.27, 0.27, -0.585 + i * 0.07, -0.555 + i * 0.07, 0.150, 0.153, grey, 0.001)
+    for x in (-0.24, 0.24):
+        for y in (-0.52, 0.03):
+            k.turned([(0, -0.016), (0.050, -0.016), (0.052, 0), (0.050, 0.016), (0, 0.016)], black, (x, y, 0.052), (1, 0, 0), 28)
+    k.box(-0.16, 0.16, 0.10, 0.20, 0.055, 1.00, grey, 0.016)
+    k.box(-0.19, 0.19, 0.085, 0.215, 1.00, 1.05, grey, 0.010)
+    for x in (-0.17, 0.17):
+        k.box(x - 0.014, x + 0.014, 0.13, 0.17, 1.05, 1.21, grey, 0.005)
+    k.box(-0.40, 0.33, 0.143, 0.157, 1.165, 1.200, brass, 0.003)
+    k.box(0.05, 0.10, 0.128, 0.172, 1.152, 1.225, brass, 0.006)
+    k.tube([(-0.38, 0.150, 1.165), (-0.38, 0.150, 0.90)], 0.005, brass, 8)
+    for i in range(3):
+        k.turned([(0, 0), (0.045, 0), (0.045, 0.018), (0, 0.018)], black, (-0.38, 0.150, 0.86 + i * 0.020), n=32)
+    return k.object("Furniture and fittings • Platform scale", 35)
+
+
+def trolley():
+    """A stretcher on wheels, made up with a clean sheet."""
+    k = Kit()
+    tube, tyre, linen = white(), dull("Trolley tyre", "2b2a29", 0.75, 0.1), canvas("Sheet", "efece2")
+    w, d = 1.00, 0.27
+    k.tube(spline([(-w, -d, 0.80), (0, -d, 0.80), (w, -d, 0.80)], 6), 0.014, tube, 10)
+    k.tube(spline([(-w, d, 0.80), (0, d, 0.80), (w, d, 0.80)], 6), 0.014, tube, 10)
+    for x in (-w, w):
+        k.tube(spline([(x, -d, 0.80), (x * 1.05, -d * 0.7, 0.86), (x * 1.05, d * 0.7, 0.86), (x, d, 0.80)], 24), 0.014, tube, 10)
+    for x in (-0.78, 0.78):
+        for y in (-d, d):
+            k.tube([(x, y, 0.80), (x, y, 0.16)], 0.014, tube, 10)
+            k.turned([(0.035, -0.012), (0.068, -0.013), (0.078, -0.009), (0.080, 0), (0.078, 0.009), (0.068, 0.013), (0.035, 0.012)], tyre, (x, y, 0.08), (0, 1, 0), 40)
+            k.turned([(0, -0.016), (0.040, -0.009), (0.040, 0.009), (0, 0.016)], tube, (x, y, 0.08), (0, 1, 0), 28)
+            for s in (-1, 1):
+                k.tube([(x, y, 0.175), (x, y + s * 0.022, 0.160), (x, y + s * 0.022, 0.075)], 0.006, tube, 8)
+        k.tube([(x, -d, 0.30), (x, d, 0.30)], 0.011, tube, 10)
+    for y in (-d, d):
+        k.tube([(-0.78, y, 0.30), (0.78, y, 0.30)], 0.011, tube, 10)
+    pad(k, 1.94, 0.52, 0.085, linen, Matrix.Translation((0, 0, 0.812)), 0.15)
+    pad(k, 0.34, 0.44, 0.080, linen, Matrix.Translation((-0.74, 0, 0.905)) @ Matrix.Rotation(radians(5), 4, "Y"), 0.9)
+    q = []
+    for y, z in ((-0.300, 0.60), (-0.302, 0.70), (-0.296, 0.84), (-0.268, 0.908), (-0.12, 0.917), (0.12, 0.917), (0.268, 0.908), (0.296, 0.84), (0.302, 0.70), (0.300, 0.62)):
+        q.append([(x, y + 0.006 * sin(14 * x) * (z < 0.86), z + 0.0025 * sin(23 * x + 9 * y)) for x in np.linspace(-0.42, 0.93, 60)])
+    k.grid(q, linen, flip=True)
+    return k.object("Furniture and fittings • Stretcher trolley", 45)
+
+
+# ---------------------------------------------------------------- setting out
+
+class Room:
+    """Sets pieces down in a building's own coordinates. Copies share one mesh."""
+
+    def __init__(self, group, level):
+        self.group, self.z, self.made = group, level, {}
+
+    def __call__(self, make, x, y, turn=0.0, z=0.0, *a, scale=1.0, **b):
+        key = (make.__name__, a, tuple(sorted(b.items())))
+        if key not in self.made:
+            got = make(*a, **b)
+            self.made[key] = got if isinstance(got, list) else [got]
+        m = Matrix.Translation((x, y, self.z + z)) @ Matrix.Rotation(radians(turn), 4, "Z")
+        for first in self.made[key]:
+            o = first if not first.users_collection else bpy.data.objects.new(first.name, first.data)
+            self.group.objects.link(o)
+            o.matrix_world = m @ Matrix.Scale(scale, 4)
+
+
+def worked(room, x, y, turn, machine=True, seat="1d1b1a"):
+    """A desk in use: typewriter, lamp and papers on it, and a chair pushed back a little behind."""
+    room(desk, x, y, turn)
+    c, s = cos(radians(turn)), sin(radians(turn))
+    at = lambda u, v: (x + c * u - s * v, y + s * u + c * v)
+    room(desk_things, *at(-0.18, 0.06), turn + 180, 0.7545)
+    room(desk_lamp, *at(-0.58, -0.16), turn + 200, 0.7545)
+    if machine:
+        room(office_typewriter, *at(0.46, 0.04), turn + 4, 0.7545)
+    room(lariana, *at(0.05, 0.72), turn - 9, 0.0, seat)
+
+
+def customs(group, uv, level):
+    """A clerk's desk in the well of the stair, facing the visitor, and what a customs hall has on its walls."""
+    room = Room(group, level)
+    worked(room, *uv(0.0, 6.02), -45)
+    room(chart, *uv(-2.745, 4.78), 45, 1.68)
+    room(notices, *uv(0.0, 2.555), 135, 1.62, 1.0, 0.7, 4)
+    room(bench, *uv(0.0, 2.87), 135, 0.0, 1.80, False)
+    room(clock, *uv(-0.55, 8.395), -45, 3.45)
+    room(aspidistra, *uv(-2.40, 5.18), 20, 0.0, 1, "e3ddcb")
+    room(aspidistra, *uv(1.18, 6.95), 80, 0.0, 2, "3f5b4b")
+
+
+def hospital(group, level, cx=0.0):
+    """Benches along the walls of the stairs, palms by the glass, the porter's desk beside the doors and a stretcher ready. cx is the middle of the hall."""
+    room = Room(group, level)
+    room(bench, cx - 2.14, -20.4, 90, 0.0, 2.40)
+    room(bench, cx + 2.14, -21.5, 270, 0.0, 1.80)
+    room(trolley, cx + 2.08, -18.95, 90)
+    worked(room, cx - 3.25, -24.20, 90, False, "e6dfcd")
+    for x, seed, colour in ((-2.40, 1, "3a4a3e"), (2.40, 2, "3a4a3e")):
+        room(kentia, cx + x, -25.85, 40 * seed, 0.0, seed, 2.15, colour)
+    room(clock, cx - 2.495, -22.60, 90, 2.42)
+    room(notices, cx + 2.495, -21.70, 270, 1.66, 0.90, 0.62, 5)
+    for x, seed in ((-2.12, 3), (2.12, 4)):
+        room(aspidistra, cx + x, -17.55, 70 * seed, 0.0, seed, "e3ddcb")
+
+
+def hotel(group, ground, first, console):
+    """The hotel of 1938: Fontana Arte's lamps in the hall and the salone, Terragni's chairs round the carpet, palms. The rest of its furniture is in hotel.py."""
+    room = Room(group, ground)
+    room(santelia, 32.30, -1.40, 82, 0.01, "5a221d")
+    room(santelia, 34.22, -1.32, 278, 0.01, "5a221d")
+    room(settee, 33.22, -2.66, 180, 0.01, 2, "2f463a")
+    room(low_table, 33.25, -1.36, 0, 0.01)
+    room(ashtray, 31.55, -2.40, 0)
+    room(luminator, 28.80, -0.62, 0)
+    room(ponti, 32.6, -1.95, 0, 4.46 - ground, 0.62)
+    room(ponti, 35.2, -4.6, 0, 4.46 - ground, 0.62)
+    room(bilia, 29.70, -3.20, 0, 1.081)
+    room(kentia, 36.12, -6.72, 20, 0.0, 2, 2.3, "3a4a3e")
+    room(aspidistra, 28.86, -4.15, 60, 0.0, 1, "e3ddcb")
+    room = Room(group, first)
+    room(ponti, 40.17, 2.15, 0, 9.55 - first, 0.72)
+    room(luminator, 42.05, 5.62, 0)
+    room(bilia, 40.62, console, 0, 0.831)
+    room(aspidistra, 41.42, console, 70, 0.831, 2, "3f5b4b")
+
+
+def council(group, level):
+    """The council chamber of the town hall: Terragni's chairs round the green table, Fontana Arte's lamps above it, the map of the island."""
+    room = Room(group, level)
+    for k, x in enumerate((16.15, 16.95, 17.75, 18.55)):
+        room(lariana, x + 0.03 * (-1) ** k, 40.66 - 0.06 * (k == 2), 180 + 3 * (k - 1.5), 0.0, "2c3b31")
+        room(lariana, x, 42.70 + 0.07 * (k == 1), 2.5 * (k - 1), 0.0, "2c3b31")
+    room(santelia, 19.50, 41.72, -96, 0.0, "2c3b31")
+    room(lariana, 15.35, 43.72, 8, 0.0, "2c3b31")
+    for x in (16.45, 18.25):
+        room(ponti, x, 41.68, 0, 4.0, 0.75)
+    room(chart, 20.09, 41.20, 270, 2.20, scale=1.5)
+    room(clock, 19.788, 40.70, 270, 1.12, scale=0.44)
+    room(kentia, 19.45, 43.72, 30, 0.0, 4, 2.2, "3a4a3e")
+
+
+def regina(group, level):
+    """The airmen's barracks: an orderly's desk, benches under the pegs, the map of the island and a clock between the doors."""
+    room = Room(group, level)
+    room(runner, 0.0, 0.10, 0, 0.0, 5.0, 1.30, "3b4a5e", "cfc6ae")
+    room(bench, -4.12, 0.55, 90, 0.0, 2.40)
+    room(chart, -4.485, 0.55, 90, 1.78)
+    worked(room, 2.95, -1.35, 270)
+    room(bench, 4.18, 1.50, 270, 0.0, 1.80)
+    room(pegs, 4.585, 1.50, 270, 1.62, 8)
+    room(clock, 1.12, -2.665, 180, 2.62)
+    room(notices, -1.12, -2.665, 180, 1.62, 0.56, 0.80, 6)
+    room(kentia, -3.90, -2.05, 15, 0.0, 3, 2.1, "8d4a30")
+    room(aspidistra, 1.12, -2.36, 0, 0.0, 1, "e3ddcb")
+    room(aspidistra, -1.12, -2.36, 120, 0.0, 2, "e3ddcb")
+
+
+def cinema(group, level, cx, cy, cases=()):
+    """The foyer: two long settees following the curve of the wall, Chiesa's lamps beside them, a carpet from the street to the hall, and bills."""
+    room = Room(group, level)
+    room(runner, cx, 33.57, 0, 0.0, 4.25, 1.70, "7a2f28", "d8c49a")
+    for side, a in ((-1, 168.7), (1, 11.3)):
+        c, s = cos(radians(a)), sin(radians(a))
+        room(settee, cx + 5.13 * c, cy + 5.13 * s, a - 90, 0.0, 3, "6a231f")
+        room(luminator, cx + side * 5.28, cy - 0.12, 0)
+        room(ashtray, cx + side * 4.45, cy + 0.02, 0)
+    room(bill, cx - 3.24, 29.765, 180, 1.72, "OGGI/CINEMA/ORE 20 E 30", 0)
+    room(bill, cx + 3.24, 29.765, 180, 1.95, "PROSSIMAMENTE/VARIETÀ/ORE 21", 1)
+    room(santelia, cx - 3.75, 30.75, 200, 0.0, "2f463a")
+    room(santelia, cx - 2.70, 30.75, 160, 0.0, "2f463a")
+    room(kentia, cx - 4.62, 30.75, 30, 0.0, 2, 2.3, "3a4a3e")
+    for (path, z), words, seed in zip(cases, ("STASERA/CINEMA/ORE 20 E 30", "TEATRO/PROSA/ORE 21"), (0, 2)):      # the two cases in the porch
+        (x, y, _), (x1, y1, _) = path.map(0.5, 0, 0.0305), path.map(0.5, 0, 1.0305)
+        room(bill, x, y, degrees(atan2(x1 - x, y - y1)), z - level, words, seed, scale=0.90)
+
+
+def school(group, level):
+    """The atrium of the school, furnished for children: low pegs, benches, the map of the island and plants."""
+    room = Room(group, level)
+    room(bench, 44.55, 17.72, 0, 0.0, 1.60)
+    room(pegs, 44.55, 18.09, 0, 1.34, 7)
+    room(bench, 48.28, 13.48, 180, 0.0, 1.80)
+    room(chart, 48.28, 13.115, 180, 1.74)
+    room(clock, 46.46, 13.115, 180, 3.18)
+    room(kentia, 39.05, 17.35, 10, 0.0, 1, 2.3, "8d4a30")
+    room(aspidistra, 40.10, 13.30, 50, 0.0, 2, "3f5b4b")
+    room(aspidistra, 44.35, 13.25, 110, 0.0, 3, "3f5b4b")

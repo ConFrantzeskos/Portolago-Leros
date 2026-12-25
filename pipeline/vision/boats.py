@@ -231,11 +231,27 @@ def rope(a, b, slack, mat, group, name="Mooring line"):
     group.objects.link(o)
 
 
+def ring(at, towards, group):
+    """An iron ring let into the coping, lying over towards the boat."""
+    s, (x, y, z) = Shell(), at
+    u = Vector((towards[0] - x, towards[1] - y, 0)).normalized()
+    n = Vector((-u.y, u.x, 0))
+    eye = Vector((x, y, z)) - u * 0.075
+    loop = [eye + u * 0.075 + (u * cos(t) + n * sin(t)) * 0.075 + Vector((0, 0, 0.012 * (1 - cos(t)) - 0.018)) for t in (2 * pi * k / 24 for k in range(25))]
+    for a, b in zip(loop, loop[1:]):
+        s.rod(a, b, 0.0085, 0.0085, 0, 6)
+    s.rod(eye - Vector((0, 0, 0.06)), eye + Vector((0, 0, 0.004)), 0.014, 0.014, 0, 8)
+    s.rod(eye - Vector((0, 0, 0.030)), eye - Vector((0, 0, 0.022)), 0.045, 0.045, 0, 12)
+    o = bpy.data.objects.new("Mooring ring", s.make("Mooring ring", [M.paint("Mooring iron", "3f342c", 0.75)]))
+    group.objects.link(o)
+
+
 SORTS = [("varka", 4.6, 1.72, 0, False), ("skiff", 3.9, 1.50, 1, False), ("blue", 5.2, 1.85, 2, False), ("caique", 7.8, 2.65, 3, True), ("sakoleva", 9.6, 3.10, 0, True), ("ochre", 4.4, 1.62, 4, False)]
 
 
 def fleet(places, sea, group, seed=9):
-    """Moor boats at (sort, x, y, heading, [tie x, tie y, tie z]). heading is the way the bow points, in radians."""
+    """Moor boats at (sort, x, y, heading, [tie], [lip], ["ring"]). heading is the way the bow points, in radians. tie is where the line is made fast
+    ashore, lip the point where it bends over the edge of the quay, and "ring" asks for an iron ring there to make it fast to."""
     r, made = random.Random(seed), {}
     line = M.paint("Mooring rope", "9c8c6c", 0.95)
     for sort, x, y, way, *tie in places:
@@ -247,5 +263,10 @@ def fleet(places, sea, group, seed=9):
         o.matrix_world = Matrix.Translation((x, y, sea + r.uniform(-0.02, 0.02))) @ Matrix.Rotation(way, 4, "Z") @ Matrix.Rotation(r.gauss(0, 0.022), 4, "X") @ Matrix.Rotation(r.gauss(0, 0.010), 4, "Y")
         if tie:
             bow = o.matrix_world @ Vector((long * 0.49, 0, 0.45 * wide))
-            rope(bow, tie[0], 0.25 + 0.05 * (Vector(tie[0]) - bow).length, line, group)
+            end = tie[1] if len(tie) > 1 else tie[0]
+            rope(bow, end, 0.25 + 0.05 * (Vector(end) - bow).length, line, group)
+            if len(tie) > 1:
+                rope(end, tie[0], 0.0, line, group)
+            if len(tie) > 2:
+                ring(tie[0], end, group)
     return len(places)

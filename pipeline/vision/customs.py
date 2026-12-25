@@ -5,7 +5,8 @@ What governs each part
   three public faces into one: the avenue (west), the splayed corner and the sea front (south). Its figures are
   0.15 + 3.50 + 0.15 + 3.50 + 0.40 + 0.30 = 8.00 m on the left and 1.35 + 3.25 + 1.60 + 1.80 = 8.00 m on the right.
   Positions along the wall are read from the print at 32 px to the metre, which closes on 8.00 m in height and on the
-  detected roof outline (21.9 by 16.9 m) in plan. The print gives them to about 5 cm.
+  detected roof outline (21.9 by 16.9 m) in plan. The print gives them to about 5 cm, and makes the sea front 22.4 m.
+  The outline is good to about half a metre, so the print is followed.
 * The text beside it: a period photograph shows brick fields between the openings and no shutters. The sheet draws
   shutters. The brick follows the photograph, so it fills the bands where the shutters are drawn.
 * The aerial view of 1938 (Isychos 1989, p. 154, in Aslanidi, NTUA, fig. 6.6): flat roof with white parapets, the
@@ -30,6 +31,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 import kit
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
 import materials as M
@@ -81,9 +83,9 @@ for _v in VIEWS.values():
 _day = dict(day="1939-03-21", sky="blue")
 SHOTS = [
     dict(shot="customs-1-approach", site="customs", light=dict(hour=16.0, **_day), keys=[
-        (0, (*uv(-7.5, -17.0), 1.65), (*uv(0.4, 0), 4.0), 32), (4.5, (*uv(-5.6, -13.0), 1.65), (*uv(0.2, 0), 3.9), 32), (9, (*uv(-3.6, -9.2), 1.65), (*uv(0, 0), 3.7), 32)]),
+        (0, (*uv(-8.6, -19.4), 1.65), (*uv(0.4, 0), 6.7), 24), (4.5, (*uv(-6.2, -14.4), 1.65), (*uv(0.2, 0), 5.7), 25), (9, (*uv(-3.9, -9.8), 1.65), (*uv(0, 0), 3.5), 27)]),
     dict(shot="customs-2-sea-front", site="customs", light=dict(hour=16.25, **_day), keys=[
-        (0, (24.5, -8.6, 1.65), (15.0, 0, 3.4), 32), (4, (20.8, -8.0, 1.65), (12.0, 0, 3.4), 32), (8, (17.0, -7.4, 1.65), (7.6, 1.2, 3.7), 32)]),
+        (0, (25.2, -9.8, 1.65), (15.0, 0, 4.3), 28), (4, (21.8, -9.6, 1.65), (12.0, 0, 4.7), 28), (8, (18.2, -9.2, 1.65), (7.6, 1.2, 5.1), 28)]),
     dict(shot="customs-3-entrance", site="customs", light=dict(hour=16.0, **_day), keys=[
         (0, (*uv(0.6, -7.6), 1.65), (*uv(0.1, 0), 2.7), 30), (4, (*uv(0.4, -4.6), 1.65), (*uv(0.0, 1.5), 2.0), 30), (8, (*uv(0.2, -2.1), 1.65), (*uv(-0.2, 2.4), 1.45), 30)]),
     dict(shot="customs-4-arms", site="customs", light=dict(hour=15.5, **_day), keys=[
@@ -828,6 +830,7 @@ def build(key="customs"):
     rooms(inner, parts, floors, wood, panes, iron, mats)
     yard(floors, goods, walls)
     objects = [b.make(mats) for b in (walls, trims, bricks, wood, panes, iron, floors, inner, parts, tiles, beams, plaque, goods)]
+    arredi.customs(group, uv, GF)
     return group, mats, objects
 
 

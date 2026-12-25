@@ -14,6 +14,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 import kit
 from kit import Body, Path, arch, ashlar, casement, coping, disc, ledge, rect, roller, rosette
 import materials as M
@@ -655,6 +656,7 @@ def build(key="school"):
     mats.update(band=M.terrazzo("Dark terrazzo", "4d4238", ["2f2a26", "8d8475", "6b4a3a"]), rail=M.paint("Stair rail", "5b3a26", 0.3))
 
     objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
+    arredi.school(group, PT)
     return group, mats, objects
 
 

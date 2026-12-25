@@ -16,7 +16,8 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `moves.py` | Every camera move, with its hour, sky and exposure |
 | `shoot.py` | Renders stills, or a few key pictures along a move with the distance of each pixel |
 | `farm.py` | Works through every picture on one fast machine and builds each clip as it goes; [how to set one up](SECOND_MACHINE.md) |
-| `alive/` | What moves by itself: the reeds of the marsh, a bunch of basil and a loaf at the water's edge, a flying boat, two small cars and a flag, each lit by the town's own light and laid into its shot |
+| `alive/` | What moves by itself: the reeds of the marsh, a bunch of basil and a loaf at the water's edge, a flying boat, two small cars, and every flag in every moving shot, each lit by the town's own light and laid into its shot |
+| `dress.py`, `arredi.py` | The town dressed for a public holiday in April 1938, and the furniture of its rooms, with what is recorded and what is inferred |
 | `smoke.py` | The smoke of a cigarette left burning, carried by air that is never quite still |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
 | `develop.py` | Meters and prints the picture as a photographer would |

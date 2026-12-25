@@ -20,6 +20,10 @@ There is no music. Only what could be heard by someone standing there.
 
 From shot 26 to shot 36 nothing has a pulse except boots. One silence, under two seconds long, follows the siren in shot 30. It is the only silence in the film.
 
+The end of the battle runs in the order 32, 34, 33, 35. Engines a long way off, over wind (32). Boots in the ring of the market (34). Then cloth, rope and the wind before sunrise (33): the last boot has died away before the rope first strikes the pole.
+
+Each cue is given the times at which it starts and ends, taken from the cut. If the order of the shots changes and a cue would end before it starts, or its level would run backwards in time, `score.py` stops and names it.
+
 ## Levels
 
 The whole is brought to −25 dBFS RMS and its few highest peaks are held under −5 dBFS. `cut.py` sets the final loudness for each version.

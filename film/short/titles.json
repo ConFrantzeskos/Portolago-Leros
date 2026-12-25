@@ -10,7 +10,7 @@
     "F01"
    ],
    "en": "There is a bay on Leros so nearly closed to the sea that it might be a lake.",
-   "it": "C’è una baia, a Lero, così chiusa al mare che la si direbbe un lago.",
+   "it": "C’è una baia, a Lero, così chiusa verso il mare che la si direbbe un lago.",
    "el": "Υπάρχει ένας κόλπος στη Λέρο τόσο κλειστός που θα τον έλεγες λίμνη."
   },
   {
@@ -29,12 +29,11 @@
    "start": 1,
    "end": 7.5,
    "facts": [
-    "F03",
-    "F06"
+    "F03"
    ],
-   "en": "The Italians brought in eucalyptus trees to drain the marsh. Then they built a town.",
-   "it": "Gli italiani portarono gli eucalipti per prosciugare la palude. Poi costruirono una città.",
-   "el": "Οι Ιταλοί έφεραν ευκαλύπτους για να στραγγίξουν τον βάλτο. Έπειτα έχτισαν μια πόλη."
+   "en": "The Italians brought in eucalyptus and planted it to dry the ground at the naval base.",
+   "it": "Gli italiani portarono gli eucalipti e li piantarono alla base navale per prosciugare il terreno.",
+   "el": "Οι Ιταλοί έφεραν ευκαλύπτους και τους φύτεψαν στη ναυτική βάση για να στεγνώσει η γη."
   },
   {
    "shot": "lago-04",
@@ -53,20 +52,20 @@
     "F06"
    ],
    "en": "In 1923 Italy began a base for flying boats across the water, at Lepida.",
-   "it": "Nel 1923 l’Italia avviò una base di idrovolanti sull’altra riva, a Lepida.",
-   "el": "Το 1923 η Ιταλία άρχισε μια βάση υδροπλάνων στην απέναντι ακτή, στα Λέπιδα.",
+   "it": "Nel 1923 l’Italia cominciò a costruire una base per idrovolanti sull’altra riva, a Lepida.",
+   "el": "Το 1923 η Ιταλία άρχισε να χτίζει μια βάση υδροπλάνων στην απέναντι ακτή, στα Λέπιδα.",
    "check_note": "Local usage: στα Λέπιδα or στη Λέπιδα."
   },
   {
    "shot": "lago-06",
-   "start": 1.5,
-   "end": 7.2,
+   "start": 1.3,
+   "end": 7.3,
    "facts": [
     "F10"
    ],
    "en": "In 1932 the governor, Mario Lago, asked Mussolini for fifteen million lire to build a town beside it.",
    "it": "Nel 1932 il governatore Mario Lago chiese a Mussolini quindici milioni di lire per costruirvi una città.",
-   "el": "Το 1932 ο κυβερνήτης Μάριο Λάγκο ζήτησε από τον Μουσολίνι δεκαπέντε εκατομμύρια λιρέτες για μια πόλη."
+   "el": "Το 1932 ο κυβερνήτης Μάριο Λάγκο ζήτησε από τον Μουσολίνι 15 εκατομμύρια λιρέτες για να χτίσει μια πόλη."
   },
   {
    "shot": "lago-06",
@@ -77,7 +76,7 @@
    ],
    "en": "He promised “a small town, military in character, but pleasant and smiling.”",
    "it": "Promise «una piccola città a carattere militare ma gradevole e ridente».",
-   "el": "Υποσχέθηκε «μια μικρή πόλη, στρατιωτική στον χαρακτήρα, αλλά ευχάριστη και γελαστή».",
+   "el": "Υποσχέθηκε «μια μικρή πόλη στρατιωτικού χαρακτήρα, αλλά ευχάριστη και γελαστή».",
    "check_note": "The Italian is Lago’s own wording. Is γελαστή natural for a town?"
   },
   {
@@ -101,7 +100,7 @@
    ],
    "en": "The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. Nineteen rooms, six baths, a billiard room.",
    "it": "L’albergo aprì il 21 aprile 1938, che l’Italia fascista celebrava come il Natale di Roma. Diciannove stanze, sei bagni, una sala da biliardo.",
-   "el": "Το ξενοδοχείο άνοιξε στις 21 Απριλίου 1938, όταν η φασιστική Ιταλία γιόρταζε τη γέννηση της Ρώμης. Δεκαεννέα δωμάτια, έξι λουτρά, μπιλιάρδο."
+   "el": "Το ξενοδοχείο άνοιξε στις 21 Απριλίου 1938, όταν η φασιστική Ιταλία γιόρταζε τη γέννηση της Ρώμης. 19 δωμάτια, 6 μπάνια, αίθουσα μπιλιάρδου."
   },
   {
    "shot": "lago-09",
@@ -124,7 +123,7 @@
     "F21"
    ],
    "en": "Of the seven buildings on the shopping street, Greeks owned all but one. The exception was the Fascist club.",
-   "it": "Dei sette edifici della via dei negozi, i greci li possedevano tutti tranne uno. L’eccezione era il circolo fascista.",
+   "it": "Dei sette edifici della via dei negozi, sei appartenevano a greci. L’eccezione era il circolo fascista.",
    "el": "Από τα επτά κτίρια του εμπορικού δρόμου, όλα εκτός από ένα ανήκαν σε Έλληνες. Η εξαίρεση ήταν η φασιστική λέσχη."
   },
   {
@@ -135,8 +134,8 @@
     "F22"
    ],
    "en": "The market was finished in 1936. Its clock tower holds a water tank.",
-   "it": "Il mercato fu finito nel 1936. La torre dell’orologio contiene un serbatoio d’acqua.",
-   "el": "Η αγορά τελείωσε το 1936. Ο πύργος του ρολογιού στεγάζει μια δεξαμενή νερού."
+   "it": "Il mercato fu completato nel 1936. La torre dell’orologio contiene un serbatoio d’acqua.",
+   "el": "Η αγορά ολοκληρώθηκε το 1936. Ο πύργος του ρολογιού στεγάζει μια δεξαμενή νερού."
   },
   {
    "shot": "lago-13",
@@ -146,8 +145,8 @@
     "F25"
    ],
    "en": "Sixteen columns stand round a garden and a circle of sky twelve metres across.",
-   "it": "Sedici colonne stanno intorno a un giardino e a un cerchio di cielo largo dodici metri.",
-   "el": "Δεκαέξι κολόνες στέκουν γύρω από έναν κήπο κι έναν κύκλο ουρανού δώδεκα μέτρα πλατύ."
+   "it": "Sedici colonne circondano un giardino e un cerchio di cielo del diametro di dodici metri.",
+   "el": "Δεκαέξι κολόνες στέκουν γύρω από έναν κήπο κι έναν κύκλο ουρανού με διάμετρο δώδεκα μέτρα."
   },
   {
    "shot": "lago-14",
@@ -166,7 +165,7 @@
     "F30"
    ],
    "en": "Where the school court opens to the sky, the church of Panagia Limniotissa once stood.",
-   "it": "Dove la corte della scuola si apre al cielo sorgeva la chiesa della Panagia Limniotissa.",
+   "it": "Dove il cortile della scuola si apre al cielo sorgeva la chiesa della Panagia Limniotissa.",
    "el": "Εκεί όπου η αυλή του σχολείου ανοίγεται στον ουρανό, βρισκόταν άλλοτε η εκκλησία της Παναγίας Λιμνιώτισσας."
   },
   {
@@ -174,10 +173,10 @@
    "start": 1,
    "end": 6,
    "facts": [
-    "F36"
+    "F114"
    ],
    "en": "The town hall and the Fascist Party shared a roof.",
-   "it": "Il municipio e la Casa del Fascio stavano sotto lo stesso tetto.",
+   "it": "Il municipio e la Casa del Fascio condividevano lo stesso tetto.",
    "el": "Το δημαρχείο και το Φασιστικό Κόμμα στεγάζονταν κάτω από την ίδια στέγη."
   },
   {
@@ -187,9 +186,9 @@
    "facts": [
     "F16"
    ],
-   "en": "Two families to an officers’ villa. Four to a block on Viale Impero.",
-   "it": "Due famiglie per ogni villa di ufficiali. Quattro per ogni casa di viale Impero.",
-   "el": "Δύο οικογένειες σε κάθε βίλα αξιωματικών. Τέσσερις σε κάθε σπίτι της λεωφόρου Ιμπέρο."
+   "en": "Two flats to an officers’ villa. Four to a block on Viale Impero.",
+   "it": "Due appartamenti per ogni villa di ufficiali. Quattro per ogni palazzina di Viale Impero.",
+   "el": "Δύο διαμερίσματα σε κάθε βίλα αξιωματικών. Τέσσερα σε κάθε κτίριο της λεωφόρου Ιμπέρο."
   },
   {
    "shot": "lago-18",
@@ -208,11 +207,11 @@
    "end": 9.5,
    "facts": [
     "F07",
-    "F11"
+    "F95"
    ],
-   "en": "It was a town for the garrison. In the summer of 1933 some eight hundred airmen arrived with their families.",
-   "it": "Era una città per la guarnigione. Nell’estate del 1933 arrivarono circa ottocento avieri con le famiglie.",
-   "el": "Ήταν μια πόλη για τη φρουρά. Το καλοκαίρι του 1933 έφτασαν περίπου οκτακόσιοι αεροπόροι με τις οικογένειές τους."
+   "en": "Some eight hundred airmen came with their families in 1933. Over half the people in Lago’s plan were civilians.",
+   "it": "Nel 1933 arrivarono circa ottocento avieri con le famiglie. Nel piano di Lago più di metà degli abitanti erano civili.",
+   "el": "Το 1933 έφτασαν περίπου οκτακόσιοι αεροπόροι με τις οικογένειές τους. Στο σχέδιο του Λάγκο, πάνω από τους μισούς κατοίκους ήταν πολίτες."
   },
   {
    "shot": "lago-22",
@@ -222,7 +221,7 @@
     "F76"
    ],
    "en": "Years later, people remembered generators, saws and hammers all day, and serenades at night.",
-   "it": "Anni dopo si ricordavano generatori, seghe e martelli per tutto il giorno, e serenate la notte.",
+   "it": "Anni dopo la gente ricordava generatori, seghe e martelli tutto il giorno, e serenate la notte.",
    "el": "Χρόνια αργότερα θυμούνταν γεννήτριες, πριόνια και σφυριά όλη μέρα, και καντάδες τη νύχτα.",
    "check_note": "Is καντάδες the word the residents used?"
   },
@@ -257,7 +256,7 @@
    ],
    "en": "On 8 September 1943 the wireless announced Italy’s armistice. The church bells rang until late.",
    "it": "L’8 settembre 1943 la radio annunciò l’armistizio dell’Italia. Le campane suonarono fino a tardi.",
-   "el": "Στις 8 Σεπτεμβρίου 1943 το ραδιόφωνο ανακοίνωσε την ανακωχή της Ιταλίας. Οι καμπάνες χτυπούσαν ώς αργά."
+   "el": "Στις 8 Σεπτεμβρίου 1943 το ραδιόφωνο ανακοίνωσε την ανακωχή της Ιταλίας. Οι καμπάνες χτυπούσαν ως αργά."
   },
   {
    "shot": "lago-28",
@@ -280,7 +279,7 @@
    ],
    "en": "A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.",
    "it": "Un bambino di nove anni ricordava di aver portato del basilico al cacciatorpediniere Vasilissa Olga, per la sua bandiera.",
-   "el": "Ένα παιδί εννέα χρονών θυμόταν πως πήγε βασιλικό στο αντιτορπιλικό «Βασίλισσα Όλγα», για τη σημαία του."
+   "el": "Ένα αγόρι εννέα χρονών θυμόταν πως πήγε βασιλικό στο αντιτορπιλικό «Βασίλισσα Όλγα», για τη σημαία του."
   },
   {
    "shot": "lago-30",
@@ -291,7 +290,7 @@
     "F83"
    ],
    "en": "26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.",
-   "it": "26 settembre 1943. La nave affondò nell’incursione. Lui tornò a nuoto con una mano bruciata.",
+   "it": "26 settembre 1943. La nave affondò nell’incursione. Il bambino tornò a riva a nuoto con una mano bruciata.",
    "el": "26 Σεπτεμβρίου 1943. Το πλοίο βυθίστηκε στην επιδρομή. Εκείνος βγήκε κολυμπώντας, με καμένο χέρι."
   },
   {
@@ -301,9 +300,9 @@
    "facts": [
     "F84"
    ],
-   "en": "When bombs hit the hospital, the wounded went into a tunnel 150 metres long.",
-   "it": "Quando le bombe colpirono l’ospedale, i feriti furono portati in una galleria lunga 150 metri.",
-   "el": "Όταν οι βόμβες χτύπησαν το νοσοκομείο, οι τραυματίες μεταφέρθηκαν σε μια σήραγγα 150 μέτρων."
+   "en": "When bombs hit the hospital, the wounded went into a tunnel about 150 metres long.",
+   "it": "Quando le bombe colpirono l’ospedale, i feriti furono portati in una galleria lunga circa 150 metri.",
+   "el": "Όταν οι βόμβες χτύπησαν το νοσοκομείο, οι τραυματίες μεταφέρθηκαν σε μια σήραγγα περίπου 150 μέτρων."
   },
   {
    "shot": "lago-32",
@@ -314,7 +313,7 @@
    ],
    "en": "12 November. German troops landed at dawn. The parachutists came later that day.",
    "it": "12 novembre. Le truppe tedesche sbarcarono all’alba. I paracadutisti arrivarono più tardi, lo stesso giorno.",
-   "el": "12 Νοεμβρίου. Τα γερμανικά στρατεύματα αποβιβάστηκαν την αυγή. Οι αλεξιπτωτιστές ήρθαν αργότερα την ίδια μέρα."
+   "el": "12 Νοεμβρίου. Τα γερμανικά στρατεύματα αποβιβάστηκαν την αυγή. Οι αλεξιπτωτιστές έφτασαν αργότερα την ίδια μέρα."
   },
   {
    "shot": "lago-34",
@@ -334,7 +333,7 @@
    "facts": [
     "F86"
    ],
-   "en": "At dawn next day, sailors climbed onto a barracks roof to take down the Italian flag.",
+   "en": "At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.",
    "it": "All’alba del giorno dopo alcuni marinai salirono sul tetto di una caserma ad ammainare la bandiera italiana.",
    "el": "Την αυγή της επόμενης μέρας, ναύτες ανέβηκαν στη στέγη ενός στρατώνα για να κατεβάσουν την ιταλική σημαία."
   },
@@ -345,9 +344,9 @@
    "facts": [
     "F88"
    ],
-   "en": "Italian prisoners remembered five days without rations. Islanders brought them food.",
-   "it": "I prigionieri italiani ricordavano cinque giorni senza viveri. Gli isolani portarono loro da mangiare.",
-   "el": "Οι Ιταλοί αιχμάλωτοι θυμούνταν πέντε μέρες χωρίς τρόφιμα. Οι νησιώτες τους έφεραν φαγητό."
+   "en": "Italian prisoners recalled about five days without rations. Islanders brought them food.",
+   "it": "I prigionieri italiani ricordavano circa cinque giorni senza viveri. Gli isolani portarono loro da mangiare.",
+   "el": "Οι Ιταλοί αιχμάλωτοι θυμούνταν γύρω στις πέντε μέρες χωρίς τρόφιμα. Οι νησιώτες τους έφεραν φαγητό."
   },
   {
    "shot": "lago-36",
@@ -370,7 +369,7 @@
    ],
    "en": "7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.",
    "it": "7 marzo 1948. Il Dodecaneso celebrò l’unione con la Grecia. Portolago oggi si chiama Lakki.",
-   "el": "7 Μαρτίου 1948. Τα Δωδεκάνησα γιόρτασαν την ένωση με την Ελλάδα. Το Πόρτο Λάγκο λέγεται σήμερα Λακκί."
+   "el": "7 Μαρτίου 1948. Τα Δωδεκάνησα γιόρτασαν την ένωση με την Ελλάδα. Το Πορτολάγκο λέγεται σήμερα Λακκί."
   },
   {
    "shot": "lago-38",
@@ -379,9 +378,9 @@
    "facts": [
     "F45"
    ],
-   "en": "In 1949 these barracks became a technical school. Among the boys were captured partisans.",
-   "it": "Nel 1949 questa caserma diventò una scuola tecnica. Tra i ragazzi c’erano partigiani catturati.",
-   "el": "Το 1949 αυτός ο στρατώνας έγινε τεχνική σχολή. Ανάμεσα στα αγόρια ήταν και αιχμάλωτοι αντάρτες.",
+   "en": "In 1949 a technical school opened in former naval barracks on Leros. Some of the boys were captured partisans.",
+   "it": "Nel 1949 una scuola tecnica aprì a Lero in ex caserme della marina. Alcuni dei ragazzi erano partigiani catturati.",
+   "el": "Το 1949 άνοιξε στη Λέρο τεχνική σχολή σε πρώην στρατώνες του ναυτικού. Μερικά από τα αγόρια ήταν αιχμάλωτοι αντάρτες.",
    "check_note": "αντάρτες for partisans, στρατώνας for the naval barracks: are both right here?"
   },
   {
@@ -392,7 +391,7 @@
     "F58"
    ],
    "en": "The secondary school stayed on paper. Its classes met above the market.",
-   "it": "La scuola secondaria restò sulla carta. Le sue classi si tenevano sopra il mercato.",
+   "it": "La scuola secondaria restò sulla carta. Le lezioni si tenevano sopra il mercato.",
    "el": "Το γυμνάσιο έμεινε στα χαρτιά. Τα μαθήματά του γίνονταν πάνω από την αγορά."
   },
   {
@@ -403,9 +402,9 @@
     "F63",
     "F67"
    ],
-   "en": "In 2026 the local press reported the hotel’s handover to the municipality. The cinema was showing films again.",
-   "it": "Nel 2026 la stampa locale riferì che l’albergo era stato consegnato al comune. Il cinema proiettava di nuovo film.",
-   "el": "Το 2026 ο τοπικός Τύπος έγραψε ότι το ξενοδοχείο παραδόθηκε στον δήμο. Ο κινηματογράφος έπαιζε ξανά ταινίες."
+   "en": "The cinema has been restored. In 2026 the local press reported that the hotel had passed to the municipality.",
+   "it": "Il cinema è stato restaurato. Nel 2026 la stampa locale riferì che l’albergo era passato al comune.",
+   "el": "Ο κινηματογράφος έχει αναστηλωθεί. Το 2026 ο τοπικός Τύπος έγραψε ότι το ξενοδοχείο πέρασε στον δήμο."
   },
   {
    "shot": "lago-41",
@@ -415,20 +414,21 @@
     "F62"
    ],
    "en": "In the school court, children learn Greek dances.",
-   "it": "Nella corte della scuola i bambini imparano i balli greci.",
+   "it": "Nel cortile della scuola i bambini imparano le danze greche.",
    "el": "Στην αυλή του σχολείου τα παιδιά μαθαίνουν ελληνικούς χορούς."
   },
   {
    "shot": "credits",
-   "en": "A reconstruction from plans and photographs. What stands in the streets is imagined.",
-   "it": "Una ricostruzione da progetti e fotografie. Ciò che sta nelle strade è immaginato.",
-   "el": "Μια αναπαράσταση από σχέδια και φωτογραφίες. Όσα στέκονται στους δρόμους είναι φανταστικά."
+   "en": "Rebuilt from plans and photographs. What stands in the streets is imagined.",
+   "it": "Ricostruito da progetti e fotografie. Quanto appare nelle strade è ipotizzato.",
+   "el": "Χτισμένο από σχέδια και φωτογραφίες. Όσα βλέπετε στους δρόμους είναι υποθετικά.",
+   "check_note": "Χτισμένο stands alone here, for the whole of what has been shown. Would Χτισμένη, for the town, be better?"
   },
   {
    "shot": "credits",
    "en": "Most of the town was designed by Rodolfo Petracco and Armando Bernabiti.",
-   "it": "La maggior parte della città fu progettata da Rodolfo Petracco e Armando Bernabiti.",
-   "el": "Το μεγαλύτερο μέρος της πόλης σχεδιάστηκε από τον Ροντόλφο Πετράκο και τον Αρμάντο Μπερναμπίτι."
+   "it": "La città è in gran parte opera di Rodolfo Petracco e Armando Bernabiti.",
+   "el": "Την πόλη σχεδίασαν κυρίως ο Ροντόλφο Πετράκο και ο Αρμάντο Μπερναμπίτι."
   }
  ]
 }

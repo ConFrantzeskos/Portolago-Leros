@@ -6,15 +6,19 @@ Recorded for the building itself
 * Hotel: a small tricolour on a leaning staff at the left end of the tower's balcony (postcard "La piazza", about 1937-39).
 * Town hall: a tricolour on the round tower's staff (the same postcard and a second one of the square).
 * Customs house: Bernabiti's sheet draws a flag on the staff. Barracks: the signal mast is in later photographs.
+* Hospital: a white flag with a red cross on the mast over the middle block (photograph of 1936, The Leros Way).
 * Perfumer's shop: a small flag on a short staff beside the door (photograph in the Kafentzis collection, The Leros Way).
 * Corner house: a crowd of cafe tables and bent chairs along two walls (postcard "Una via", about 1936).
 Recorded for one like it: the flag on school, hospital and navy buildings (the headquarters at Lepida, 1933).
-In keeping with the date, and inferred: the sizes of the cloths, the flags on shops and at balconies, the hotel's tables, parasols and tubs.
+In keeping with the date, and inferred: the sizes of the cloths, the flags on shops, on the theatre and at the balconies of homes, the hotel's
+tables, parasols and tubs. The market has none in a photograph of 1938 (The Leros Way)
+and gets none here. Nor does the church.
 
 The law of the day (royal decree 2072 of 1923 and act 2264 of 1925) put a crown over the shield for the state and the armed
 forces and left it off for towns and private houses. No party flag or emblem is used.
 """
 
+import json
 from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import bpy
@@ -23,9 +27,11 @@ from shapely.geometry import LineString, Point
 
 import life
 import querini
+import survey
 
 # Shots set after 1939. Italian holiday cloth has no place in them.
-LATER = "lago-26 lago-27 lago-28 lago-29 lago-30 lago-31 lago-32 lago-33 lago-34 lago-35 lago-36 lago-36b lago-37 lago-38 lago-39 lago-39b lago-40 lago-41 lago-42"
+# Nor has it before 1923, in the film's view over the marsh.
+LATER = "marsh lago-02 lago-26 lago-27 lago-28 lago-29 lago-30 lago-31 lago-32 lago-33 lago-34 lago-35 lago-36 lago-36b lago-37 lago-38 lago-39 lago-39b lago-40 lago-41 lago-42"
 WIND = -14.0        # where a cloth streams on the grid, in degrees from east: a light north-westerly, as in the film
 
 
@@ -96,49 +102,67 @@ def dress(sites, top, put, scene):
             stock.objects.link(o)
         return objects
 
-    cloth = {}
+    flying = []
 
-    def flag(kind, wide, high, wind, pole, lean, seed):
-        key = kind, wide, high, wind, pole, lean, seed
-        if key not in cloth:
-            cloth[key] = held(life.flag(kind, wide, high, wind, seed, pole, lean))
-        return cloth[key]
+    def flag(kind, wide, wind, pole, lean, seed, x, y, z, turn, skin=0.0):
+        """Hang a flag, and note it down: in a moving shot alive/flags.py takes the still cloth away and flies one in its place."""
+        made = held(life.flag(kind, wide, wide / 1.5, wind, seed, pole, lean, skin))
+        for o in made[1:]:
+            o["flies"] = len(flying)
+        flying.append(dict(kind=kind, wide=wide, high=wide / 1.5, wind=wind, pole=pole, lean=lean, seed=seed, at=[x, y, z], turn=turn, skin=skin))
+        put(made, group, x, y, z, turn)
 
     def spot(site, x, y, z):
-        return Matrix(sites[site]["matrix"]) @ Vector((x, y, z))
+        """A point on a building's sheet, on the grid. The survey has moved the hotel, the cinema and the town hall, so it goes through that first."""
+        return Matrix(sites[site]["matrix"]) @ Vector(survey.true(site, (x, y, z)))
 
-    def mast(site, x, y, foot, head, kind="state", wide=2.10, seed=3, wind=0.42):
-        """Hoist a flag close up on a staff that the building already has."""
+    def mast(site, x, y, foot, head, skin, kind="state", wide=2.10, seed=3, wind=0.42):
+        """Hoist a flag close up on a staff that the building already has. skin is that staff's radius where the flag is."""
         if site in sites:
             p = spot(site, x, y, foot)
-            put(flag(kind, wide, wide / 1.5, wind, head - foot, 0, seed), group, *p, radians(WIND))
+            flag(kind, wide, wind, spot(site, x, y, head).z - p.z, 0, seed, *p, radians(WIND), skin)
 
     def staff(site, x, y, z, faces, kind="state", wide=1.35, seed=5, wind=0.16, lean=50, pole=2.1):
         """A short staff leaning out from a wall. faces is the way the wall looks, in the site's own degrees."""
         if site in sites:
             m = Matrix(sites[site]["matrix"])
             u = m.to_3x3() @ Vector((cos(radians(faces)), sin(radians(faces)), 0))
-            put(flag(kind, wide, wide / 1.5, wind, pole, lean, seed), group, *spot(site, x, y, z), atan2(u.y, u.x) + pi / 2)
+            flag(kind, wide, wind, pole, lean, seed, *spot(site, x, y, z), atan2(u.y, u.x) + pi / 2)
 
     # Staffs that stand on the buildings already -----------------------------------------------------------------
     if "townhall" in sites:
         import townhall
         p = townhall.DRUM.map(townhall.drum(-45), 0.0, 0.19)
-        mast("townhall", p.x, p.y, 12.9, 16.27, "kingdom", 1.80, 3)
-    mast("school", 50.4, 11.45, 11.9, 15.36, "state", 1.95, 4)
+        mast("townhall", p.x, p.y, 12.9, 16.27, 0.034, "kingdom", 1.80, 3)
+    mast("school", 50.4, 11.45, 11.9, 15.36, 0.035, "state", 1.95, 4)
     if "customs" in sites:
         import customs
-        mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, "state", 1.65, 6)
+        mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)
     from regina import DEEP
-    mast("regina", 0.0, DEEP - 0.34, 9.7, 13.28, "state", 2.10, 7)
-    mast("barracks", 7.54 + 0.15, -5.10, 9.6, 13.58, "state", 2.40, 8)
-    mast("club", -10.15, -6.07, 13.3, 17.18, "state", 1.95, 9)
+    mast("regina", 0.0, DEEP - 0.34, 9.7, 13.28, 0.053, "state", 2.10, 7)
+    from barracks import ROOF_STAFF
+    mast("barracks", *ROOF_STAFF, 0.036, "state", 2.40, 8)
+    mast("club", -10.15, -6.07, 13.3, 17.18, 0.040, "state", 1.95, 9)
+    if "hospital" in sites:
+        import hospital
+        mast("hospital", *hospital.MAST, 0.038, "redcross", 3.0, 10, 0.5)
 
     # Short staffs on walls ------------------------------------------------------------------------------------------
     import hotel
-    # The tower's two balconies: the one towards the sea has the flag on the postcard, at its left end as you face it.
+    # The tower's balcony towards the sea has the flag on the postcard, at its left end as you face it.
     staff("hotel", 42.95, hotel.S + 0.06, 5.75, 90, "kingdom", 1.35, 11, lean=46)
-    staff("hotel", hotel.W + 0.06, 4.95, 5.75, 0, "kingdom", 1.35, 12, lean=46)
+
+    # The theatre: a pair on the drum, either side of the tall stone panel over the canopy.
+    if "cinema" in sites:
+        import cinema
+        for a, seed in ((0.37, 12), (-0.37, 13)):
+            x, y = cinema.polar(a, cinema.R)
+            staff("cinema", x, y, 4.85, 90 - degrees(a), "kingdom", 1.35, seed, 0.14 + 0.01 * (seed % 3))
+    staff("airmen", 9.25, -0.77, 5.95, 270, "state", 1.50, 14, 0.18)
+    # Homes. The day was also the holiday of labour, so the workers' balconies have theirs too.
+    for site, x, y, z, seed, wide in (("villa-03", 8.9, 0.03, 0.72, 41, 1.05), ("palazzina-05", 12.2, -0.49, 3.95, 42, 1.20), ("palazzina-06", 4.7, 0.04, 3.95, 43, 1.20), ("palazzina-08", 4.7, 0.04, 3.95, 44, 1.20),
+                                      ("workers-11", 4.2, -0.06, 5.05, 45, 1.05), ("workers-13", 18.4, -0.06, 5.05, 46, 1.05)):
+        staff(site, x, y, z, 270, "kingdom", wide, seed, 0.13 + 0.03 * (seed % 3), lean=48, pole=1.85)
 
     # Shops and houses round Via Querini -------------------------------------------------------------------------
     if "querini" in sites:
@@ -147,11 +171,12 @@ def dress(sites, top, put, scene):
                                          ("east", 2855.95, -3876.9, 5.05, 25, 1.20), ("east", 2857.5, -3863.0, 4.95, 26, 1.20), ("west", 2771.0, -3883.4, 3.35, 27, 1.05), ("terrace", 2807.5, -3861.1, 4.95, 28, 1.05),
                                          ("island-east", 2813.9, -3849.1, 4.90, 29, 1.20), ("island-turret", 2848.0, -3841.6, 4.90, 30, 1.20)):
             px, py, faces = wall(key, x, y)
-            put(flag("kingdom", wide, wide / 1.5, 0.14 + 0.03 * (seed % 3), 1.85, 50, seed), group, px, py, base + z, radians(faces + 90))
+            flag("kingdom", wide, 0.14 + 0.03 * (seed % 3), 1.85, 50, seed, px, py, base + z, radians(faces + 90))
         cafe(top, group, put, held)
     if "hotel" in sites:
         terrace(sites["hotel"], top, group, put, held)
-    print("DRESSED", len(group.objects), "pieces", flush=True)
+    scene["flags"] = json.dumps(flying)
+    print("DRESSED", len(group.objects), "pieces,", len(flying), "flags", flush=True)
 
 
 def cafe(top, group, put, held):
@@ -175,18 +200,18 @@ def cafe(top, group, put, held):
 
 
 def terrace(site, top, group, put, held):
-    """The hotel's tables on the pavement towards the sea, three parasols, and bays in tubs at the foot of the piers."""
+    """The hotel's tables on the pavement towards the sea, three parasols, each standing between two of them, and bays in tubs at the foot of the piers."""
     m = Matrix(site["matrix"])
     turn = atan2(m[1][0], m[0][0])
     made = [held(life.cafe_table(n, "6f7f6a", 70 + k, k == 1)) for k, n in enumerate((3, 4, 3, 2))]
     shade = [held(parasol(seed=k)) for k in range(1)]
     green = [held(tub(k)) for k in (1, 2)]
     for k, x in enumerate((13.6, 16.3, 19.0, 21.7, 24.4, 27.1)):
-        p = m @ Vector((x, 6.75 + 0.14 * sin(5 * k), 0))
+        p = m @ Vector(survey.true("hotel", (x, 6.75 + 0.14 * sin(5 * k), 0)))
         put(made[k % 4], group, p.x, p.y, top(p.x, p.y), 2.1 * k)
         if k % 2 == 0:
-            q = m @ Vector((x + 0.10, 6.75 + 0.14 * sin(5 * k) + 0.02, 0))
+            q = m @ Vector(survey.true("hotel", (x + 1.35, 6.95 + 0.05 * sin(5 * k), 0)))
             put(shade[0], group, q.x, q.y, top(q.x, q.y) + 0.0, 0.35 * k)
     for k, (x, y) in enumerate(((11.9, 5.75), (28.9, 5.75), (36.9, 7.2), (43.5, 7.2))):
-        p = m @ Vector((x, y, 0))
+        p = m @ Vector(survey.true("hotel", (x, y, 0)))
         put(green[k % 2], group, p.x, p.y, top(p.x, p.y), turn)

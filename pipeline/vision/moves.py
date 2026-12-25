@@ -115,13 +115,13 @@ EXTRA = [
     shot("balilla-4-rear", "balilla", 7, [(0, (-10.0, 29.0, 1.6), (8.6, 9.0, 4.0), 28), (7, (-6.8, 27.6, 1.6), (9.6, 9.0, 4.0), 28)], 8.2, "1939-05-21", sky="blue soft"),
     shot("club-3-corner", "club", 8, [(0, (-27.0, -17.5, 1.65), (-8.0, -2.0, 5.4), 30), (8, (-22.6, -15.4, 1.65), (-7.4, -2.0, 5.2), 30)], 8.6, "1939-03-21", sky="clear"),
     shot("club-4-stair", "club", 7, [(0, (-19.2, -10.6, 1.6), (-11.4, -4.2, 3.6), 36), (7, (-17.2, -11.0, 1.6), (-10.8, -4.2, 3.8), 36)], 8.6, "1939-03-21", sky="clear"),
-    shot("hospital-3-stair", "hospital", 8, [(0, (-3.9, -26.0, 5.85), (2.4, -14.4, 4.5), 19), (8, (-2.9, -25.6, 5.85), (3.0, -14.4, 4.5), 19)], 8.4, sky="high", trim=1.0),
+    shot("hospital-3-stair", "hospital", 8, [(0, (9.6, -26.0, 5.85), (15.9, -14.4, 4.5), 19), (8, (10.6, -25.6, 5.85), (16.5, -14.4, 4.5), 19)], 8.4, sky="high", trim=1.0),
     shot("villa-03-living", "villa-03", 8, [(0, (25.4, 0.95, 2.08), (20.8, 3.30, 1.55), 22), (8, (24.5, 1.35, 2.05), (20.4, 3.4, 1.6), 22)], 10.0, sky="clear", trim=0.1),
     shot("workers-13-kitchen", "workers-13", 12, [(0, (1.25, 2.1, 2.45), (3.7, 4.5, 1.70), 20), (12, (1.55, 2.35, 2.42), (3.75, 4.5, 1.75), 20)], 15.5, sky="high", trim=1.7, warmth=-1.0),
     shot("school-2-portico", "school", 8, [(0, (51.0, 5.6, 2.25), (51.0, 17.5, 2.3), 26), (8, (51.0, 8.6, 2.25), (51.0, 20.0, 2.35), 26)], 12.6, sky="clear", trim=0.3, warmth=-1.0),
     shot("school-4-ring", "school", 8, [(0, (48.3, 30.2, 2.25), (45.6, 20.5, 1.75), 26), (8, (47.9, 28.4, 2.25), (45.3, 19.0, 1.8), 26)], 17.2, sky="high", trim=0.5, warmth=-1.0),
     shot("school-6-hall", "school", 8, [(0, (48.9, 17.3, 2.35), (41.6, 11.0, 2.3), 20), (8, (47.6, 16.4, 2.35), (40.8, 10.6, 2.3), 20)], 15.5, sky="clear"),
-    shot("school-1-street", "school", 9, [(0, (70.0, -19.5, 1.65), (44.0, 9.0, 4.6), 28), (9, (63.5, -14.6, 1.65), (45.5, 9.0, 4.4), 28)], 14.2, "1939-03-07", sky="blue"),
+    shot("school-1-street", "school", 9, [(0, (70.0, -19.5, 1.65), (44.0, 9.0, 5.0), 28), (9, (63.5, -14.6, 1.65), (45.5, 9.0, 6.3), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-5-row", "school", 9, [(0, (4.0, -8.6, 1.65), (28, 5, 3.6), 28), (9, (11.5, -7.6, 1.65), (34, 5, 3.9), 28)], 15.6, "1939-03-21", sky="blue"),
     shot("market-1-tower", "market", 9, [(0, (-31.5, 26.6, 1.5), (-16.2, -3.6, 8.2), 24), (9, (-26.4, 24.3, 1.5), (-16.0, -4.7, 8.6), 24)], 16.2, "1939-03-21", sky="blue"),
@@ -141,7 +141,7 @@ RAKING = {
 
 
 # How far each picture is opened (+) or held back (-) in the print, in stops.
-PRINT = {"store-2-inside": 1.4, "customs-3-entrance": 0.3, "market-3-ring": 0.3, "hotel-1-square": -0.2, "regina-1-approach": -0.2, "villa-03-street": -0.2}
+PRINT = {"store-2-inside": 1.4, "customs-5-hall": 0.9, "customs-3-entrance": 0.3, "market-3-ring": 0.3, "hotel-1-square": -0.2, "regina-1-approach": -0.2, "villa-03-street": -0.2}
 
 
 def own_moves(sites):
@@ -198,9 +198,10 @@ STILLS = dict(
         "gallery": dict(at=(26.9, 0.9, 6.5), to=(26.5, 9.0, 6.2), lens=22, trim=1.5, **_SIDE),
         "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
     },
-    school={"stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
+    school={"hall": dict(trim=0.3), "stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
     townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=1.5), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
-    customs={"landing": dict(trim=1.3), "rear": dict(at=(31.0, 20.5, 1.7), to=(17.5, 6.5, 3.4), lens=26), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
+    cinema={"foyer": dict(trim=1.0)},
+    customs={"hall": dict(trim=0.9), "landing": dict(trim=1.3), "rear": dict(at=(31.0, 20.5, 1.7), to=(17.5, 6.5, 3.4), lens=26), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
     hospital={"hall": dict(trim=1.8), "bay": dict(hour=14.3, day="1938-04-21")},
     barracks={"beds": dict(trim=1.1)},
     church={"altar": dict(trim=2.3)},

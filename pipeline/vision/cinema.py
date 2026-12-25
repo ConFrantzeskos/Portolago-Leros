@@ -37,7 +37,7 @@ What governs each part
 
 Inferred: every level inside, the slope of the hall floor, the balcony's rake and front (its edge is
 set on the axis that A draws at y = 21.1), ceilings, wall lamps, curtains, seats, panelling, screen, ticket desk,
-the round lights in the swing doors, posters (plain shapes, as no source gives a bill), the north
+the round lights in the swing doors, posters (lettering inferred, no film named, as no source gives a bill), the north
 front, exit door leaves, the roof and the width of the footway.
 The roof and the side portico were destroyed in the war. They are separate objects named Lost.
 """
@@ -50,6 +50,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
+import arredi
 from kit import Body, Path, arch, casement, disc, rect, triangles
 import materials as M
 import rooms
@@ -98,7 +99,7 @@ VIEWS = {
 }
 SHOTS = [
     dict(shot="cinema-1-approach", site="cinema", light=dict(MORNING), keys=[
-        (0, (-20.6, 64.2, 1.45), (-8.4, 33.0, 6.3), 28), (5, (-17.2, 59.8, 1.45), (-8.0, 36.0, 5.6), 29), (10, (-13.8, 55.4, 1.45), (-7.9, 39.0, 4.4), 30)]),
+        (0, (-26.5, 71.5, 1.45), (-8.4, 33.0, 8.6), 27), (5, (-22.6, 66.2, 1.45), (-8.0, 36.0, 8.0), 27), (10, (-18.8, 61.0, 1.45), (-7.9, 39.0, 6.8), 27)]),
     dict(shot="cinema-2-steps", site="cinema", light=dict(MORNING), keys=[
         (0, (-11.6, 47.6, 1.55), (-7.4, 39.0, 2.1), 32), (4, (-9.9, 44.8, 1.60), (-7.5, 38.0, 2.1), 32), (8, (-8.6, 42.9, 1.85), (-7.6, 37.0, 2.15), 32)]),
     dict(shot="cinema-3-portico", site="cinema", light=dict(AFTER), keys=[
@@ -383,6 +384,15 @@ def canopy(trim, b, path):
             trim.tube([(p.x, p.y, z + 0.017), (q.x, q.y, z + 0.017)], 0.012, "wall", 6)
 
 
+CASE_Z = 1.98
+
+
+def case(side):
+    """The line on the wall that a poster case hangs on, one each side of the doors."""
+    mid, d = (CX + side * 3.03, 36.60), (0.72 * side, 0.694)
+    return Path.poly([(mid[0] + d[0] * 0.5 * side, mid[1] + d[1] * 0.5 * side), (mid[0] - d[0] * 0.5 * side, mid[1] - d[1] * 0.5 * side)])
+
+
 def porch(trim, walls, wood, panes, floors, path):
     """Two round-nosed piers, the landing, the curving side walls and the doors. The layout is the plan's."""
     half, head = 3.56, 3.24
@@ -425,18 +435,12 @@ def porch(trim, walls, wood, panes, floors, path):
         cheek = Path.poly(pts if side > 0 else pts[::-1])
         walls.wall(cheek, 0.10, LAND - 0.05, 3.50, face="white", back="inside")
         trim.block(cheek, 0.4, cheek.length - 0.1, LAND, LAND + 0.12, 0.016, 0, "trim")
-        # Glazed cases for the posters. No source gives a bill, so they carry plain shapes and no words.
-        mid = (CX + side * 3.03, 36.60)
-        d = (0.72 * side, 0.694)
-        run = Path.poly([(mid[0] + d[0] * 0.5 * side, mid[1] + d[1] * 0.5 * side), (mid[0] - d[0] * 0.5 * side, mid[1] - d[1] * 0.5 * side)])
-        w, h, z, s = 0.80, 1.12, 1.98, 0.5
+        # Glazed cases for the posters. arredi.py prints the bills, whose words are inferred and name no film.
+        run = case(side)
+        w, h, z, s = 0.80, 1.12, CASE_Z, 0.5
         board = rect(s, z, w, h)
         wood.panel(run, board.difference(rect(s, z + 0.045, w - 0.09, h - 0.09)), 0.075, -0.30, "joinery", "joinery", "joinery", "joinery")
         wood.panel(run, rect(s, z + 0.03, w - 0.06, h - 0.06), 0.030, 0.010, "cream", "cream", "cream", "cream")
-        tone = ("red", "blue") if side > 0 else ("blue", "red")
-        for shape, d0, d1, mat in ((rect(s, z + 0.11, w - 0.22, h - 0.20), 0.0315, 0.029, "poster"), (disc(s + 0.05, z + 0.74, 0.17, 40), 0.0327, 0.0310, tone[0]),
-                                   (Polygon([(s - 0.29, z + 0.12), (s + 0.29, z + 0.12), (s + 0.29, z + 0.30), (s - 0.29, z + 0.52)]), 0.0327, 0.0310, tone[1])):
-            wood.panel(run, shape, d0, d1, mat, mat, mat, mat)
         panes.panel(run, rect(s, z + 0.045, w - 0.09, h - 0.09), 0.062, 0.058, "glass", "glass", "glass", "glass")
     # The wall with the doors, a flat curve.
     turn = asin(2.55 / DOOR_R)
@@ -475,6 +479,8 @@ def entrance_door(b, g, path, s, z, w, h, d=-0.15):
     """Two leaves of dark timber with three panes over a panel, as the foyer photograph shows."""
     f = 0.055
     b.panel(path, rect(s, z, w, h).difference(rect(s, z - 1, w - 2 * f, h - f + 1)), d + 0.05, d - 0.05, "joinery", "joinery", "joinery", "joinery", step=1)
+    # A brass sill, so that no daylight comes in under the leaves
+    b.panel(path, rect(s, z - 0.03, w - 2 * f, 0.044), d + 0.032, d - 0.032, "brass", "brass", "brass", "brass", step=1)
     lw, lh = (w - 2 * f) / 2, h - f
     for k in (-1, 1):
         c = s + k * lw / 2
@@ -1144,4 +1150,5 @@ def build(key="cinema"):
     stage(inner, wood, floors)
     extra = portico(group) + roof(group) + [pavement(group)]
     objects = [b.make(mats) for b in [walls, trim, wood, panes, floors, inner, seats] + extra]
+    arredi.cinema(group, LAND, CX, CY, [(case(side), CASE_Z + 0.56) for side in (1, -1)])
     return group, mats, objects

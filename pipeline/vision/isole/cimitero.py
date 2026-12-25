@@ -8,8 +8,8 @@ Local axes: y runs in from the gate to the chapel, x to the right, from the midd
   cypresses; graves along a grid of paths; niches in the stepped enclosing walls; one lodge for the keeper, the other for the dead.
 * The enclosure, about 46 by 60 m, and its axis are those mapped today.
 
-(inferred) White walls with paler mouldings, the paving, the height of the cypresses, which had stood two or three years, and how the few
-graves were laid out. No name is shown on any of them.
+(inferred) White walls with paler mouldings, the paving, the height of the cypresses, which are shown as nursery trees of two or three years
+because the ground was laid out in 1936 and a visitor of 1941 is quoted as finding them few and stunted, and how the few graves were laid out. No name is shown on any of them.
 """
 
 import random
@@ -151,8 +151,8 @@ def scene(view=None):
         b.soft.cube(sx * 1.05 - 0.003, IN + 2.283, top + 1.62, sx * 1.05 + 0.003, IN + 3.33, top + 2.207, "linen")
     s.put(end(b)[0])
     trees = [(sx * 3.45 + r.uniform(-0.05, 0.05), 7.6 + k * 3.35) for k in range(12) for sx in (-1, 1)]
-    s.plant("cypress", trees, (3.6, 4.7), seed=3)
-    s.plant("cypress", [(-9.8, 1.6), (9.8, 1.6), (-13.0, 2.2), (13.0, 2.2), (-6.2, IN + 1.5), (6.2, IN + 1.5), (-9.4, IN + 2.5), (9.4, IN + 2.5)], (4.2, 5.4), seed=4)
+    s.plant("cypress", trees, (1.5, 2.3), seed=3)
+    s.plant("cypress", [(-9.8, 1.6), (9.8, 1.6), (-13.0, 2.2), (13.0, 2.2), (-6.2, IN + 1.5), (6.2, IN + 1.5), (-9.4, IN + 2.5), (9.4, IN + 2.5)], (1.7, 2.5), seed=4)
     s.keep(court, way, walks, *lodges, box(-4.2, IN - 1.8, 4.2, IN + 5), *graves, *[LineString([a, b_]).buffer(0.5) for a, b_, _ in runs], box(-14, -1.7, 14, 0.1))
     s.meadow(40, dense=0.8)
     near = 14 if not inner else 8

@@ -812,6 +812,12 @@ def quay(mats, group):
 
 
 
+def came(before, but=()):
+    """Mark everything made since as having come with the town, so that the bay can be shown as it lay before 1923 (alive/probes.py)."""
+    for o in set(bpy.data.objects) - before - set(but):
+        o["since"] = 1923
+
+
 def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
     """Stand a copy of some furniture in the town. The copies share their meshes."""
     m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Rotation(roll, 4, "X") @ Matrix.Diagonal((*size, 1))
@@ -957,6 +963,15 @@ SEA = -0.4
 NAVAL_BOATS = [("caique", 20, 1), ("varka", 31, -1), ("caique", 196, 1), ("sakoleva", 392, 1), ("varka", 408, -1), ("skiff", 474, 1), ("caique", 497, 1), ("ochre", 509, -1), ("varka", 560, 1)]
 
 
+def over_edge(line, side, tie, back, lip):
+    """A line ashore bends over the edge of the coping. Two points on the wall's own normal: where it is made fast, and where it crosses the edge."""
+    s = line.project(tie)
+    p, q = line.interpolate(s - 0.25), line.interpolate(s + 0.25)
+    u = Vector((q.x - p.x, q.y - p.y)).normalized()
+    out = Vector((u.y, -u.x)) * side
+    return tuple((tie.x + out.x * d, tie.y + out.y * d) for d in (back, lip))
+
+
 def harbour(group):
     """The boats at the jetties, at the landing and along the sheer wall, and those lying to their anchors in the bay."""
     line, side, _ = seafront()
@@ -970,7 +985,8 @@ def harbour(group):
         long, wide = sizes[sort]
         x, y = Vector((p.x, p.y)) + out * (0.68 + wide / 2 + 0.55)
         tie = line.interpolate(s + way * (long / 2 + 2.6))
-        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x, tie.y, QUAY + 0.03)))
+        ring, lip = over_edge(line, side, tie, 0.30, 0.692)
+        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (*ring, QUAY + 0.05), (*lip, QUAY + 0.034), "ring"))
     line, side, *_ = naval_front()
     for sort, s, way in NAVAL_BOATS:
         p, q = line.interpolate(s), line.interpolate(s + 0.5)
@@ -980,7 +996,8 @@ def harbour(group):
         x, y = Vector((p.x, p.y)) + out * (0.66 + wide / 2 + 0.55)
         ahead = s + way * (long / 2 + 1.5)
         tie = line.interpolate(BOLLARDS * (round(ahead / BOLLARDS - 0.5 + 0.35 * way) + 0.5))
-        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x - out.x * 0.55, tie.y - out.y * 0.55, QUAY + 0.24)))
+        post, lip = over_edge(line, side, tie, -0.55, 0.672)
+        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (*post, QUAY + 0.24), (*lip, QUAY + 0.034)))
     print("BOATS", boats.fleet(places, SEA, group), flush=True)
 
 
@@ -1444,8 +1461,10 @@ def build(names):
     isle = shore.land()
     field = Field(hills)
     close_gap(group, hills, 2180, -4200, 2240, -4160)   # south of the Casa Rossa
+    before = set(bpy.data.objects)
     quay(mats, group)
     base(mats, group)
+    came(before)
     line, side, strip = seafront()
     rim, inland, apron, edges = working_quays()
     front, bay = unary_union([strip(0, WALK), inland(0, EDGE)]), unary_union([strip(0, -26), inland(0, -26), Polygon(FERRY)]).difference(unary_union([strip(0, 14), inland(0, 14)]))
@@ -1556,6 +1575,10 @@ def build(names):
                 c = field.cells(on(p["plot"]))
                 field.level(c & ~seen & ~paved, p["level"] - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
+            if p.get("front"):
+                # Ground before a front that lies lower than the rest of the plot.
+                x0, y0, x1, y1, low = p["front"]
+                field.level(field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved, p["level"] + low - 0.01)
             for x0, y0, x1, y1, low, high in p.get("grade", ()):
                 # Ground that a plan of the time shows evenly graded: a street and what lies across it.
                 c = field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved & ~field.fixed
@@ -1630,6 +1653,7 @@ def build(names):
     houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]
     for i, j in tuck(field, earth, houses):
         field.kind["built"][j, i] = True
+    came(before, but=[earth])
     ground = tree_of([earth])
     skirt(earth)
     garden = Garden(field, tree_of(hills), group, sight, eyes)
@@ -1638,8 +1662,10 @@ def build(names):
     plant_court(garden)
     meadows(garden, ground, looks)
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
+    before = set(bpy.data.objects)
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
     harbour(group)
+    came(before)
     import dress
     near = [o for c in bpy.data.collections if c.name.endswith(("as designed • hotel", "as designed • querini")) for o in c.all_objects if o.type == "MESH" and o.data.polygons and min((o.matrix_world @ Vector(q)).z for q in o.bound_box) < 3.0]
     steps = tree_of(near) if near else None

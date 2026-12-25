@@ -867,7 +867,8 @@ class Home:
                     if k or p > a + 0.01:
                         self.pier(path, u, high + 0.10, post, mat)
             for s in (a, c):
-                self.pier(path, s + (post / 2 if s == a else -post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat)
+                # The pier fills the gap that was left for it, between the end of the wall and the opening.
+                self.pier(path, s + (-post / 2 if s == a else post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat)
         for g, w in gates:
             self.gate(path, g, w)
             p, m = path.frame(g)
@@ -886,13 +887,21 @@ class Home:
         t, ajar = (-m[1], m[0]), self.rnd.choice((0, 0, 28, 62)) if ajar is None else ajar
         n = 2 if w > 1.3 else 1
         for k in range(n):
-            wide, sign = w / n - 0.03, (1 if k == 0 else -1)
-            hinge = (p[0] - sign * t[0] * (w / 2 - 0.01), p[1] - sign * t[1] * (w / 2 - 0.01))
+            wide, sign = (w - 0.14) / n - 0.012, (1 if k == 0 else -1)
+            hinge = (p[0] - sign * t[0] * (w / 2 - 0.07), p[1] - sign * t[1] * (w / 2 - 0.07))
             a = radians(ajar if k == 0 else 0)
             u = (sign * t[0] * cos(a) - m[0] * sin(a), sign * t[1] * cos(a) - m[1] * sin(a))
             q = lambda e, z: (hinge[0] + u[0] * e, hinge[1] + u[1] * e, z)
             self.iron.tube([q(0.02, 0.10), q(0.02, high), q(wide, high), q(wide, 0.10), q(0.02, 0.10)], 0.017, "iron", 8)
             self.iron.tube([q(0.02, 0.30), q(wide, 0.30)], 0.011, "iron", 6)
+            # It turns on two pins let into the pier, and closes on a latch in the middle or on the other pier.
+            for z in (0.24, high - 0.14):
+                self.iron.tube([(hinge[0] - sign * t[0] * 0.09, hinge[1] - sign * t[1] * 0.09, z), (hinge[0], hinge[1], z)], 0.010, "iron", 8)
+                self.iron.turned(hinge[0], hinge[1], [(0, z - 0.03), (0.014, z - 0.03), (0.014, z + 0.045), (0, z + 0.045)], "iron", 10)
+                self.iron.tube([q(-0.008, z + 0.015), q(0.11, z + 0.015)], 0.009, "iron", 6)
+            if k == 0:
+                self.iron.tube([q(wide - 0.10, 0.62), q(wide + 0.055, 0.62)], 0.008, "iron", 6)
+                self.iron.turned(*q(wide - 0.06, 0)[:2], [(0, 0.60), (0.020, 0.60), (0.020, 0.64), (0, 0.64)], "iron", 12)
             bars = max(4, int(wide / 0.12))
             for i in range(1, bars):
                 self.iron.tube([q(0.02 + (wide - 0.02) * i / bars, 0.10), q(0.02 + (wide - 0.02) * i / bars, high)], 0.007, "iron", 6)
