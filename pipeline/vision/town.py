@@ -1337,7 +1337,9 @@ def build(names):
     quay(mats, group)
     line, side, strip = seafront()
     front, bay, yard = strip(0, WALK), strip(0, -26), strip(0, 45)
-    paved = field.cells(front.buffer(1.3))
+    # The ground ends well inside the sea wall: where it stood level with the footpath it showed green through the stone.
+    brink = field.cells(unary_union([strip(0, -26), line.buffer(2.2, cap_style=2, join_style=1)]))
+    paved = field.cells(front.buffer(1.3)) & ~brink
     # The streets are laid afresh, and the ground stops at the sea wall.
     window = box(X0, Y0, X1, Y1)
     laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.HUB), Polygon(streets.SQUARE), strip(0, WALK + ROAD)]).buffer(6)
@@ -1348,7 +1350,7 @@ def build(names):
         bmesh.ops.delete(g, geom=[f for f in g.faces if area.intersects(Point((o.matrix_world @ f.calc_center_median()).to_2d()))], context="FACES")
         g.to_mesh(o.data)
         g.free()
-    wet = field.cells(bay) & ~paved
+    wet = (field.cells(bay) | brink) & ~paved
     field.dry &= ~wet
     field.natural = np.where(wet, -3.0, field.natural)
     behind = field.cells(yard) & ~paved & ~wet
@@ -1486,6 +1488,7 @@ def build(names):
         o.data.update()
         skirt(o)
     net.lay(group, mats)
+    field.z = np.where(brink, -3.0, field.z)
     earth = field.mesh(group, town_earth())
     houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]
     for i, j in tuck(field, earth, houses):

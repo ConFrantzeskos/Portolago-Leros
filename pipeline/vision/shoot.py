@@ -238,7 +238,7 @@ def passes(scene, folder):
 
 
 MOVES = ((r"Palm Leaf|Palm Phoenix • (blue|fresh|frond|rachis|straw|weathered|young|shadow|dates)", 1), (r"Gum leaf|_leaves|_branches|_twigs|^searsia|^wild_rooibos|^shrub_|[Hh]edge leaf", 2),
-         (r"^Meadow|^grass_|^dandelion|^weed_|^nettle|^flower_|[Ff]lower|Geranium leaf", 3), (r"awning canvas", 4), (r"^Boat ", 5))
+         (r"^Meadow|^grass_|^dandelion|^weed_|^nettle|^flower_|[Ff]lower|Geranium leaf", 3), (r"awning canvas", 4), (r"^Boat ", 5), (r"^Gum (bark|limb|twig)", 6))
 
 
 def mark(materials):

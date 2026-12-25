@@ -529,8 +529,9 @@ def key(folder, name, i):
     return STORE[name, i]
 
 
-# What the wind moves, as marked in the key pictures: palm fronds, leaves on trees and shrubs, low plants, canvas, boats.
-FROND, LEAF, GRASS, CANVAS, BOAT = 1, 2, 3, 4, 5
+# What the wind moves, as marked in the key pictures: palm fronds, leaves on trees and shrubs, low plants, canvas, boats,
+# and the boughs, which give with their leaves the more the higher they are.
+FROND, LEAF, GRASS, CANVAS, BOAT, BOUGH = 1, 2, 3, 4, 5, 6
 
 
 @njit(cache=True, fastmath=True)
@@ -546,10 +547,10 @@ def breath(kind, x, y, z, t, force):
         b = np.sin(tau * (t * 0.71 - x / 2.3 + y / 3.3)) + 0.4 * np.sin(tau * (t * 1.41 + x / 1.3 - z / 1.9))
         k = 0.055 * gust * force
         return k * (0.5 + a), -0.4 * k * (0.5 + a), 0.8 * k * b
-    if kind == LEAF:
-        a = np.sin(tau * (t * 0.31 + x / 7.7 + y / 6.1)) + 0.35 * np.sin(tau * (t * 1.27 + x / 0.9 - y / 1.1 + z / 0.8))
-        b = np.sin(tau * (t * 1.63 - x / 0.8 + y / 0.7 - z / 0.9))
-        k = 0.045 * gust * force
+    if kind == LEAF or kind == BOUGH:
+        a = np.sin(tau * (t * 0.31 + x / 7.7 + y / 6.1)) + 0.30 * np.sin(tau * (t * 0.97 + x / 2.3 - y / 2.9 + z / 2.1))
+        b = np.sin(tau * (t * 1.13 - x / 2.1 + y / 1.9 - z / 2.4))
+        k = 0.045 * gust * force * (min(1.0, max(0.0, (z - 4.5) / 5)) if kind == BOUGH else 1.0)
         return k * (0.4 + a), -0.4 * k * (0.4 + a), 0.35 * k * b
     if kind == GRASS:
         k = 0.016 * gust * force * (0.4 + np.sin(tau * (t * 0.83 - x / 2.6 - y / 3.4)) + 0.3 * np.sin(tau * (t * 1.9 + x / 0.6 - y / 0.5)))
@@ -587,101 +588,85 @@ def marked(z, ct, step, kinds, depths, cams, share, what, near):
 
 
 @njit(cache=True, fastmath=True)
-def without(rgb, share, out):
-    """The picture with everything that moves taken away, and the gaps closed from round about them."""
-    H, W = share.shape
-    levels = [(np.empty((H, W, 3), np.float32), np.empty((H, W), np.float32))]
-    c, a = levels[0]
-    for y in range(H):
-        for x in range(W):
-            k = 1.0 if share[y, x] < 0.02 else 0.0
-            a[y, x] = k
-            for q in range(3):
-                c[y, x, q] = rgb[y, x, q] * k
-    while levels[-1][1].shape[0] > 4 and levels[-1][1].shape[1] > 4 and len(levels) < 9:
-        c, a = levels[-1]
-        h, w = (a.shape[0] + 1) // 2, (a.shape[1] + 1) // 2
-        c2, a2 = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32)
-        for y in range(a.shape[0]):
-            for x in range(a.shape[1]):
-                a2[y // 2, x // 2] += a[y, x]
-                for q in range(3):
-                    c2[y // 2, x // 2, q] += c[y, x, q]
-        for y in range(h):
-            for x in range(w):
-                if a2[y, x] > 0:
-                    k = min(1.0, a2[y, x]) / a2[y, x]
-                    for q in range(3):
-                        c2[y, x, q] *= k
-                    a2[y, x] = min(1.0, a2[y, x])
-        levels.append((c2, a2))
-    for n in range(len(levels) - 2, -1, -1):
-        (c, a), (c2, a2) = levels[n], levels[n + 1]
-        for y in range(a.shape[0]):
-            for x in range(a.shape[1]):
-                if a[y, x] < 1:
-                    m = 1 - a[y, x]
-                    for q in range(3):
-                        c[y, x, q] += m * c2[y // 2, x // 2, q]
-                    a[y, x] += m * a2[y // 2, x // 2]
-    c, a = levels[0]
-    for y in range(H):
-        for x in range(W):
-            k = 1 / max(1e-4, a[y, x])
-            for q in range(3):
-                out[y, x, q] = c[y, x, q] * k
+def soften(a, r):
+    """Blur every layer of a by three running means of radius r along each axis."""
+    H, W, N = a.shape
+    line = np.empty((max(H, W), N), np.float32)
+    for turn in range(2):
+        lines, n = (H, W) if turn == 0 else (W, H)
+        for m in range(lines):
+            for _ in range(3):
+                for q in range(N):
+                    total = 0.0
+                    for i in range(min(r, n)):
+                        total += a[m, i, q] if turn == 0 else a[i, m, q]
+                    for i in range(n):
+                        if i + r < n:
+                            total += a[m, i + r, q] if turn == 0 else a[i + r, m, q]
+                        if i - r - 1 >= 0:
+                            total -= a[m, i - r - 1, q] if turn == 0 else a[i - r - 1, m, q]
+                        line[i, q] = total / (2 * r + 1)
+                for i in range(n):
+                    for q in range(N):
+                        if turn == 0:
+                            a[m, i, q] = line[i, q]
+                        else:
+                            a[i, m, q] = line[i, q]
 
 
 @njit(cache=True, fastmath=True)
-def carried(rgb, clear, share, what, near, ct, t, force, out):
-    """Lay everything that moves back over the cleared picture where the wind has carried it."""
+def carried(rgb, z, step, share, what, near, ct, t, force, out):
+    """Carry everything that moves to where the wind has put it.
+
+    Neighbours move alike, however different their distances, so nothing tears. What is uncovered is filled with what
+    lay next to it; what does not move keeps its place, and stays in front if it was in front."""
     H, W = share.shape
-    gone = np.zeros((H, W, 2), np.float32)
-    held = np.zeros((H, W), np.float32)
+    gone = np.zeros((H, W, 3), np.float32)
+    most = 0.011 * W
     for y in range(H):
         for x in range(W):
             if share[y, x] > 0:
                 p = point(ct, W, H, x, y, near[y, x])
                 d = breath(what[y, x], p[0], p[1], p[2], t, force)
                 u, v, _ = pixel(ct, W, H, p[0] + d[0], p[1] + d[1], p[2] + d[2])
-                a, b = u - x, v - y
+                a, b, k = u - x, v - y, share[y, x]
                 long = np.sqrt(a * a + b * b)
-                most = 0.011 * W   # right against the lens nothing may tear
                 if long > most:
                     a, b = a * most / long, b * most / long
-                gone[y, x, 0], gone[y, x, 1], held[y, x] = a, b, 1.0
-    # A pixel beside a leaf takes the leaf's own movement, so that the leaf can come into it.
-    r = max(2, int(0.006 * W))
-    for turn in range(2):
-        for line in range(H if turn == 0 else W):
-            n = W if turn == 0 else H
-            for way in (1, -1):
-                left, a, b = 0, np.float32(0), np.float32(0)
-                for m in range(n) if way == 1 else range(n - 1, -1, -1):
-                    y, x = (line, m) if turn == 0 else (m, line)
-                    if held[y, x] == 1.0:
-                        left, a, b = r, gone[y, x, 0], gone[y, x, 1]
-                    elif left > 0:
-                        left -= 1
-                        if held[y, x] < left / r:
-                            gone[y, x, 0], gone[y, x, 1], held[y, x] = a, b, 0.999 * left / r
+                gone[y, x, 0], gone[y, x, 1], gone[y, x, 2] = a * k, b * k, k
+    soften(gone, max(2, int(0.009 * W)))
+    # The soft edge of a leaf goes with the leaf, where there is open space behind it.
+    rim = share.copy()
+    for y in range(1, H - 1):
+        for x in range(1, W - 1):
+            if share[y, x] < 0.7:
+                m, here = 0.0, z[min(y * step + step // 2, z.shape[0] - 1), min(x * step + step // 2, z.shape[1] - 1)]
+                for j in (-1, 0, 1):
+                    for i in (-1, 0, 1):
+                        if here <= 0 or here > 1.4 * near[y + j, x + i]:
+                            m = max(m, share[y + j, x + i])
+                rim[y, x] = max(share[y, x], 0.7 * m)
     for y in range(H):
         for x in range(W):
-            keep = min(1.0, 1.6 * share[y, x])
-            if held[y, x] == 0:
+            k = gone[y, x, 2]
+            if k < 1e-5:
                 for q in range(3):
                     out[y, x, q] = rgb[y, x, q]
                 continue
-            u, v = min(max(x - gone[y, x, 0], 0.0), W - 1.001), min(max(y - gone[y, x, 1], 0.0), H - 1.001)
+            u, v = min(max(x - gone[y, x, 0] / k, 0.0), W - 1.001), min(max(y - gone[y, x, 1] / k, 0.0), H - 1.001)
             i, j = int(u), int(v)
             f, g = u - i, v - j
             w = ((1 - f) * (1 - g), f * (1 - g), (1 - f) * g, f * g)
-            s = w[0] * share[j, i] + w[1] * share[j, i + 1] + w[2] * share[j + 1, i] + w[3] * share[j + 1, i + 1]
-            s = min(1.0, 1.15 * s)
+            s = w[0] * rim[j, i] + w[1] * rim[j, i + 1] + w[2] * rim[j + 1, i] + w[3] * rim[j + 1, i + 1]
+            if rim[y, x] < 0.02 and s > 0:
+                from_ = max(near[j, i], near[j, i + 1], near[j + 1, i], near[j + 1, i + 1])
+                here = z[min(y * step + step // 2, z.shape[0] - 1), min(x * step + step // 2, z.shape[1] - 1)]
+                if 0 < here < 0.97 * from_ - 0.05:
+                    s = 0.0
+            s = min(1.0, 1.5 * max(s, rim[y, x]))
             for q in range(3):
-                here = w[0] * rgb[j, i, q] + w[1] * rgb[j, i + 1, q] + w[2] * rgb[j + 1, i, q] + w[3] * rgb[j + 1, i + 1, q]
-                base = rgb[y, x, q] * (1 - keep) + clear[y, x, q] * keep
-                out[y, x, q] = here * s + base * (1 - s)
+                come = w[0] * rgb[j, i, q] + w[1] * rgb[j, i + 1, q] + w[2] * rgb[j + 1, i, q] + w[3] * rgb[j + 1, i + 1, q]
+                out[y, x, q] = come * s + rgb[y, x, q] * (1 - s)
 
 
 STIR = {}
@@ -698,9 +683,8 @@ def wind(out, z, ct, step, kinds, depths, cams, t, force, same):
     share, what, near = STIR[same]
     if share.max() == 0:
         return out
-    clear, moved = np.empty_like(out), np.empty_like(out)
-    without(out, share, clear)
-    carried(out, clear, share, what, near, ct, t, force, moved)
+    moved = np.empty_like(out)
+    carried(out, z, step, share, what, near, ct, t, force, moved)
     return moved
 
 
