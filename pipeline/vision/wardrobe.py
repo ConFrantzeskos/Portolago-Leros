@@ -15,12 +15,12 @@ import sys
 from math import cos, hypot, pi, radians, sin
 from pathlib import Path
 
-import bmesh
 import bpy
+import bmesh      # only there once bpy is
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import delaunay_2d_cdt
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
@@ -295,7 +295,6 @@ def greatcoat(name, cloth, lining):
     cuff = lambda x, z: (abs(x) - 0.25) * cos(a) - (z + 0.035) * sin(a) > 0.595
     lapel = Polygon([(0.0, -0.36), (0.02, -0.34), (0.185, -0.135), (0.13, -0.105), (0.155, -0.075), (0.10, 0.02), (0.05, -0.03)])
     flaps = [lapel.intersection(o.buffer(-0.002)), Polygon(flip(list(lapel.exterior.coords)[:-1])).intersection(o.buffer(-0.002))]
-    fly = LineString([(0.09, -0.36), (0.10, -1.12)]).buffer(0.004).intersection(o.buffer(-0.002))
     c = Cloth(name, o, 0.022, flaps, lambda x, z: z < -1.119 or cuff(x, z) or (abs(x) < 0.09 and z > -0.02))
     c.fall([(0, -0.008, 0.026)], frames=100, weight=0.55, stiff=25, bend=5.0)
     me = c.mesh([c.part(look=cloth), *(c.part(q, cloth, 0.009) for q in flaps)], thick=0.003)
@@ -408,7 +407,7 @@ def life():
 def join(name, meshes):
     out = bpy.data.meshes.new(name)
     b, looks = bmesh.new(), []
-    uv = b.loops.layers.uv.new("UVMap")
+    b.loops.layers.uv.new("UVMap")
     for m in meshes:
         n = len(b.faces)
         b.from_mesh(m)
