@@ -339,7 +339,7 @@ VIEWS = {
 SHOTS = [
     dict(shot="workers-11-walk", site="workers-11", light=LATE, keys=[(0, (28.5, -9.6, 1.6), (14.0, 1.0, 4.2), 26), (9, (20.6, -9.0, 1.6), (11.0, 0.8, 4.2), 26)]),
     dict(shot="workers-12-porch", site="workers-12", light=LATE, keys=[(0, (22.0, -9.4, 1.6), (10.4, 1.0, 4.0), 26), (9, (14.6, -8.6, 1.6), (10.0, 1.2, 3.4), 26)]),
-    dict(shot="workers-13-walk", site="workers-13", light=WEST, keys=[(0, (-6.0, -9.6, 1.6), (8.0, 1.0, 4.1), 26), (9, (2.0, -9.0, 1.6), (9.4, 0.8, 4.2), 26)]),
+    dict(shot="workers-13-walk", site="workers-13", light=WEST, keys=[(0, (-6.0, -9.6, 2.35), (8.0, 1.0, 4.1), 26), (9, (2.0, -9.0, 1.85), (9.4, 0.8, 4.2), 26)]),
     dict(shot="workers-13-steps", site="workers-13", light=WEST, keys=[(0, (6.1, -9.4, 1.6), (5.9, 1.5, 2.6), 30), (8, (6.0, -3.6, 1.6), (5.8, 1.5, 2.5), 30)]),
     dict(shot="workers-13-kitchen", site="workers-13", light=WEST, keys=[(0, (4.20, 4.35, 2.42), (1.6, 2.2, 1.75), 21), (7, (4.12, 2.40, 2.42), (0.9, 3.7, 1.70), 21)]),
     dict(shot="workers-15-sea", site="workers-15", light=SEA, keys=[(0, (23.0, -9.4, 1.6), (10.8, 1.0, 4.1), 26), (9, (15.6, -8.6, 1.6), (9.8, 1.2, 3.6), 26)]),

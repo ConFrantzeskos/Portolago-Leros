@@ -174,6 +174,7 @@ def window(b, g, path, s, z, w, h, d=-0.17, rows=3, cols=2, opened=(0, 0), mat="
     whole = outside or rect(s, z, w, h)
     light = rect(s, z + frame, w - 2 * frame, h - 2 * frame)
     flat(b, path, whole.difference(light), d + 0.035, d - 0.035, mat)
+    flat(b, path, light.difference(light.buffer(-0.010, join_style=2)), d + 0.034, d + 0.0255, mat)       # the stop the leaves close against
     x0, y0, x1, y1 = light.bounds
     half = (x1 - x0) / 2 - 0.0015
     for side, a in zip((-1, 1), opened):

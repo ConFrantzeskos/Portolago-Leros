@@ -182,10 +182,10 @@ Sound: Projector claw and motor behind a wall, being tested. No film sound.
 Voice, 2:21.7: *The cinema opened that October. Governor De Vecchi made the speech from the hotel balcony.*  
 Facts: F29
 
-### 17 · 2:29–2:38 · 9 s, 13.12
+### 17 · 2:29–2:38 · 9 s, 9.24
 
 **School: the ring court, tilting up to the sky (school-3-court)**  
-Light: High sun. The column shadows are short and lie inside the ring.  
+Light: Morning sun on one side of the ring, shade on the other.  
 Camera: As keyed in moves.py: forward and up in 9 s, 20 to 18 mm.  
 Sound: Swifts. One pair of footsteps crosses the tiles and stops.  
 Voice, 2:29.8: *An Orthodox chapel, Our Lady of the Lake, had stood where this court was made.*  

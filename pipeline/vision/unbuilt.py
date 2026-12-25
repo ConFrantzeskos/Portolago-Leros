@@ -261,7 +261,7 @@ def club_palette():
         cloth=M.plaster("Club curtains", "eee6d2", 0.95, 0.25, 0), milk=M.paint("Club opal glass", "f4f0e4", 0.2), brass=M.paint("Club brass", "a88746", 0.3, 0.9),
         roof=M.surface("Club terrace", "sandy_gravel", "918877", 0.6, 0.5, 0.004), mast=M.paint("Club mast white", "e9e6dc", 0.35),
         pave=M.surface("Club paving", "marble_01", "c9bda4", 0.7, 0.5, 0.004), path=M.surface("Club garden path", "stadium_limestone_gravel_floor", "cdbf9f"),
-        clay=M.surface("Tennis clay", "sandy_gravel", "b4694a", 0.55, 0.5, 0.003), tape=M.paint("Tennis tape", "ece7da", 0.7), net=M.paint("Tennis net", "2a2b27", 0.8),
+        clay=M.surface("Tennis clay", "sandy_gravel", "b4694a", 0.55, 0.5, 0.003), tape=M.paint("Tennis tape", "ece7da", 0.7),
         wicker=M.boards("Club wicker", hexa="b48a55", rough=0.6), quay=M.stone("Landing stone", "c6baa0", "988b74"))
 
 
@@ -640,16 +640,7 @@ def grounds(group, mats):
     g.slab(affinity.translate(unary_union(tapes), NET, cy), 0.0, 0.0135, "tape")
     for k in (-1, 1):
         g.turned(NET, cy + k * 6.40, [(0, 0), (0.05, 0), (0.045, 1.07), (0.06, 1.08), (0.03, 1.13), (0, 1.13)], "joinery", 16)
-    sag = lambda t: 1.055 - 0.14 * (1 - (2 * t - 1) ** 2)
-    for k in range(221):
-        t = k / 220
-        g.tube([(NET, cy - 6.35 + 12.7 * t, 0.03), (NET, cy - 6.35 + 12.7 * t, sag(t) - 0.05)], 0.0016, "net", 3)
-    for j in range(17):
-        g.tube([(NET, cy - 6.35 + 12.7 * i / 12, 0.03 + (sag(i / 12) - 0.08) * j / 16) for i in range(13)], 0.0016, "net", 3)
-    run = Path.poly([(NET, cy - 6.36), (NET, cy + 6.36)])
-    top = [(12.72 * i / 16, sag(i / 16)) for i in range(17)]
-    flat(g, run, Polygon(top + [(p, q - 0.06) for p, q in reversed(top)]), 0.006, -0.006, "tape")
-    g.block(run, 6.335, 6.385, 0.02, sag(0.5) - 0.06, 0.005, -0.005, "tape")
+    # The net is taken in: its mesh is finer than any picture here can hold.
     for x in (NET - 4.5, NET + 4.5):
         y = y0 + 0.75
         for q in range(4):
@@ -1347,7 +1338,7 @@ _am = dict(day="1939-03-21", hour=8.25, sky="clear")
 SITES = {
     "club": dict(site="X4", sheet=(0, 0), grid=(2476.0, -4029.0), turn=128.0, level=1.80, court=COURT,
                  plot=[(-15, 29), (19, 29), (19, -20), (-22, -20), (-30, -14), (-30, 2), (-22, 14)]),
-    "ginnasio": dict(site="U1", sheet=(16.0, 7.0), grid=(2490.0, -3788.0), turn=-100.0, level=5.15),
+    "ginnasio": dict(site="U1", sheet=(16.0, 7.0), grid=(2490.0, -3780.0), turn=-100.0, level=5.15),
     "balilla": dict(site="D3", sheet=(10.2, 6.7), grid=(2877.0, -3905.0), turn=-101.5, level=1.85, plot=[(-7.0, -8.5), (22.6, -8.5), (22.6, 19.0), (-7.0, 19.0)]),
     "airmen": dict(site="U2", sheet=(21.95, 0.0), grid=(2440.0, -3680.0), turn=-85.0, level=7.10),
 }

@@ -24,13 +24,14 @@ One camera was solved for each photograph, from corners of the market and points
 | Cinema | about 7 m too near the bay; hall 16.1 m wide | hall 14.9–15.0 m wide, 41.4 m long over the drum, 10.6–11.0 m to the coping. Bernabiti's plan is figured 15.00 m |
 | Town hall | 9.6 m to the coping, 13.0 m to the drum | 9.0 m and 12.4 m; the lost wing ran further towards the bay |
 | Market | street taken at 4.1 m above the sea | street at 1.8 m |
+| Church | standing on ground taken at 3.0 m above the sea, about a metre out in plan | ground at 1.7 m, moved 0.9 m |
 | Casa del Balilla | 20.4 m front, hall 10.1 m long, rear guessed | hall 17.2 × 9.0 m and about 9.3 m high; two-bay loggia, terrace and lower part behind; the vault of the first arch runs on past the end of the hall |
 
 The three shop blocks round Via Querini Stampalia were first built from this survey. No drawing of them has come to light.
 
 ## The ground
 
-The terrain comes from [Copernicus GLO-30](../island/README.md), which measures the top of whatever is there. In the town that means roofs and trees. It put the market 2.3 m and the church 2 m too high. The aerial shows the centre almost level, at 1.5 to 2 m above the sea, and the streets now follow it.
+The terrain comes from [Copernicus GLO-30](../island/README.md), which measures the top of whatever is there. In the town that means roofs and trees. It put the market 2.3 m and the church 3 m too high, and the apartment blocks behind the church by as much; one of the drone photographs shows their roofs. The aerial shows the centre almost level, at 1.5 to 2 m above the sea, and the streets now follow it.
 
 ## The copings
 

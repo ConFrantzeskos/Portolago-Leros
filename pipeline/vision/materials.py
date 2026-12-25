@@ -345,7 +345,15 @@ def glass(name="Glass", tint="f4f8f6"):
     k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
     k.inputs[1].default_value, k.inputs[2].default_value = 1.6, 0.02
     t.link(f, k.inputs[0])
-    t.link(k, m.inputs[0])
+    # Only the face towards the eye reflects. Light passes this glass without bending, so the far face of the pane,
+    # met from within, would count as a perfect mirror beyond 42 degrees and turn the window black.
+    face, front = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeMath", operation="SUBTRACT")
+    front.inputs[0].default_value = 1.0
+    t.link(face.outputs["Backfacing"], front.inputs[1])
+    only = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(k, only.inputs[0])
+    t.link(front, only.inputs[1])
+    t.link(only, m.inputs[0])
     t.link(clear, m.inputs[1])
     t.link(mirror, m.inputs[2])
     t.link(m, t.out.inputs[0])

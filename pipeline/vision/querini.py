@@ -900,7 +900,7 @@ def fit(st):
     t = glow.node_tree
     t.nodes.clear()
     e, back, dark, mix, end = (t.nodes.new(k) for k in ("ShaderNodeEmission", "ShaderNodeNewGeometry", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeOutputMaterial"))
-    e.inputs[0].default_value, e.inputs[1].default_value = (1.0, 0.86, 0.68, 1), 0.42
+    e.inputs[0].default_value, e.inputs[1].default_value = (1.0, 0.86, 0.68, 1), 0.8
     t.links.new(back.outputs["Backfacing"], mix.inputs[0])
     t.links.new(e.outputs[0], mix.inputs[1])
     t.links.new(dark.outputs[0], mix.inputs[2])

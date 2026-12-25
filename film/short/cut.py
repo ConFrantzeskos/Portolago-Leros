@@ -59,6 +59,7 @@ DISSOLVE, WALK_UP, WALK_OUT = 18, 24, 36
 
 # Titles. Sizes are shares of the picture's height.
 CREAM = (243, 235, 221)
+INK = (38, 33, 28)
 CAP, LEADING, TRACKING = 0.0285, 1.50, 0.008  # height of a capital, line spacing and letter spacing in ems
 LEFT, BASE = 0.124, 0.110  # left margin, and the last baseline above the bottom edge
 TITLE_FADE = 14
@@ -204,9 +205,9 @@ def set_line(line):
 
 
 class Title:
-    """Cream letters at lower left. lines holds (text, scale) pairs.
+    """Letters at lower left, cream, or dark where the wall or sky behind is pale and even. lines holds (text, scale) pairs.
 
-    Behind them lies a faint shadow and, where the picture is bright, a slow darkening towards the corner,
+    Behind cream letters lies a faint shadow and, where the picture is bright, a slow darkening towards the corner,
     as when part of a print is burnt in.
     """
 
@@ -252,9 +253,11 @@ class Title:
         frame = frame.copy()
         planes = self.size.planes(frame)
         if self.shade is None:
-            light = (float(np.percentile(planes[0][self.y0:][self.under], 96)) - 16) / 219
+            dark, light = ((float(v) - 16) / 219 for v in np.percentile(planes[0][self.y0:][self.under], (3, 96)))
             deep = ease((light - 0.45) / 0.45)
-            self.shade = 1 - (1 - (0.2 + 0.45 * deep) * self.near) * (1 - 0.36 * deep * self.wide)
+            self.shade = 1 - (1 - (0.2 + 0.45 * deep) * self.near) * (1 - 0.24 * deep * self.wide)
+            if dark > 0.42:  # an even, pale wall or sky: dark letters and nothing behind them
+                self.colour, self.shade = [float(c) for c in to_yuv(INK)], 0 * self.shade
         text, shade = self.text * k, self.shade * k
         for i, plane in enumerate(planes):
             if i == 1:

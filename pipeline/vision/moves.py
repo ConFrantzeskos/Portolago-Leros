@@ -69,18 +69,18 @@ FILM = [
     shot("film-14", "market", 10, ring(8.3, 203, 231, 176, n=7), 11.3, sky="high", trim=0.2, count=7),
     shot("film-15", "hotel", 14, [(0, (34.4, 3.1, 1.6), (20.0, 2.6, 2.1), 30), (14, (30.8, 3.1, 1.6), (16.0, 2.55, 2.0), 30)], 11.8, sky="high"),
     shot("film-16", "cinema", 8, [(0, (-7.94, 21.3, 2.0), (-7.94, 9.5, 4.3), 20), (8, (-7.94, 17.6, 2.0), (-7.94, 9.5, 4.3), 20)], 15.2, sky="clear", trim=0.1, warmth=-2.0, count=5),
-    shot("film-17", "school", 9, [(0, (49.0, 26.4, 2.25), (56, 26.45, 2.9), 20), (4, (51.0, 26.45, 2.15), (59, 26.45, 3.6), 19), (9, (53.6, 26.45, 2.1), (60.2, 26.45, 9.5), 18)], 13.2, sky="high", level=False, trim=0.3),
+    shot("film-17", "school", 9, [(0, (49.0, 26.4, 2.25), (56, 26.45, 2.9), 20), (4, (51.0, 26.45, 2.15), (59, 26.45, 3.6), 19), (9, (53.6, 26.45, 2.1), (60.2, 26.45, 9.5), 18)], 9.4, sky="high", level=False, trim=0.2),
     shot("film-18", "palazzina-06", 8, [(0, (18.75, 2.15, 5.35), (15.3, 5.0, 4.85), 20), (8, (18.3, 2.5, 5.33), (15.2, 5.1, 4.9), 20)], 16.0, sky="high", trim=1.5, warmth=-1.0, count=3),
     shot("film-19", "workers-13", 12, [(0, (1.25, 2.1, 2.45), (3.7, 4.5, 1.70), 20), (12, (1.55, 2.35, 2.42), (3.75, 4.5, 1.75), 20)], 15.5, sky="high", trim=1.7, warmth=-1.0, count=3),
     shot("film-20", "grid", 9, BAY, 13.9, sky="high", trim=0.35, colour=0.55, sea=0.006),
     shot("film-21", "market", 8, drift((-40.0, -9.0, 1.7), (-19.6, -4.1, 15.8), 110, (0.02, 0, 0)), 14.1, sky="high"),
     shot("film-22", "townhall", 12, [(0, (38.0, -6.4, 1.6), (19.0, 9.5, 4.6), 28), (12, (30.4, -5.6, 1.6), (15.0, 9.5, 5.0), 28)], 14.6, sky="blue", trim=1.0),
     shot("film-23", "workers-15", 8, [(0, (5.6, -8.8, 1.6), (6.4, 1.5, 2.9), 30), (8, (5.4, -4.4, 1.6), (6.2, 1.5, 2.8), 30)], 15.0, sky="blue"),
-    shot("film-24", "church", 7, [(0, (-13.5, -36.5, 0.45), (2.6, 2.0, 8.6), 30), (7, (-16.6, -34.7, 0.45), (2.2, 2.0, 8.8), 30)], 15.3, sky="blue"),
-    shot("film-25", "church", 11, drift((-5.2, -17.6, 0.75), (0.0, 1.45, 13.4), 70, (0.04, 0, 0), 11), 15.5, sky="blue"),
+    shot("film-24", "church", 7, [(0, (-13.5, -36.5, 1.65), (2.6, 2.0, 8.6), 30), (7, (-16.6, -34.7, 1.65), (2.2, 2.0, 8.8), 30)], 15.3, sky="blue"),
+    shot("film-25", "church", 11, drift((-5.2, -17.6, 1.65), (0.0, 1.45, 13.4), 70, (0.04, 0, 0), 11), 15.5, sky="blue"),
     shot("film-26", "barracks", 11, [(0, (39.0, -17.5, 0.75), (12.0, 0, 5.4), 32), (11, (30.6, -16.0, 0.85), (3.0, 0, 5.6), 32)], 14.6, sky="blue", trim=0.35),
     shot("film-27", "barracks", 9, [(0, (-2.8, 2.5, 13.05), (-10.4, 4.6, 12.6), 24), (9, (-3.9, 2.6, 13.05), (-11.4, 4.7, 12.6), 24)], 9.6, sky="clear", trim=0.0, warmth=-1.0, count=4),
-    shot("film-28", "warehouse-25", 10, drift((-22.0, 18.0, 1.7), (-8.4, 18.0, 4.0), 40, (0.05, 0, 0), 10), 16.6, sky="clear"),
+    shot("film-28", "warehouse-25", 10, drift((-22.0, 18.0, 1.0), (-8.4, 18.0, 3.7), 40, (0.05, 0, 0), 10), 16.6, sky="clear"),
     shot("film-29", "hospital", 11, [(0, (18.75, -12.6, 5.85), (18.68, 14.0, 5.65), 24), (11, (18.75, -8.6, 5.85), (18.68, 16.0, 5.65), 24)], 16.3, sky="high", trim=0.1, warmth=-2.5, count=6),
     shot("film-30", "ginnasio", 8, [(0, (42.9, -4.1, 1.6), (25.0, 5.4, 4.2), 28), (4, (41.0, -6.4, 1.6), (25.0, 5.4, 4.2), 28), (8, (38.6, -8.2, 1.6), (25.0, 5.4, 4.2), 28)], 17.2, sky="clear low"),
     shot("film-31", "airmen", 5, drift((21.95, -49.0, 1.95), (21.95, 0.0, 5.4), 38, (0, 0.12, 0), 5), 17.3, sky="clear low"),
@@ -111,13 +111,23 @@ EXTRA = [
     shot("school-2-portico", "school", 8, [(0, (51.0, 5.6, 2.25), (51.0, 17.5, 2.3), 26), (8, (51.0, 8.6, 2.25), (51.0, 20.0, 2.35), 26)], 12.6, sky="clear", trim=0.3, warmth=-1.0),
     shot("school-4-ring", "school", 8, [(0, (48.3, 30.2, 2.25), (45.6, 20.5, 1.75), 26), (8, (47.9, 28.4, 2.25), (45.3, 19.0, 1.8), 26)], 17.2, sky="high", trim=0.5, warmth=-1.0),
     shot("school-6-hall", "school", 8, [(0, (48.9, 17.3, 2.35), (41.6, 11.0, 2.3), 20), (8, (47.6, 16.4, 2.35), (40.8, 10.6, 2.3), 20)], 15.5, sky="clear"),
-    shot("school-1-street", "school", 9, [(0, (70.0, -19.5, 1.65), (44.0, 9.0, 4.6), 28), (9, (63.5, -14.6, 1.65), (45.5, 9.0, 4.4), 28)], 15.6, "1939-03-21", sky="blue"),
-    shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 15.6, "1939-03-21", sky="blue"),
+    shot("school-1-street", "school", 9, [(0, (70.0, -19.5, 1.65), (44.0, 9.0, 4.6), 28), (9, (63.5, -14.6, 1.65), (45.5, 9.0, 4.4), 28)], 14.2, "1939-03-07", sky="blue"),
+    shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-5-row", "school", 9, [(0, (4.0, -8.6, 1.65), (28, 5, 3.6), 28), (9, (11.5, -7.6, 1.65), (34, 5, 3.9), 28)], 15.6, "1939-03-21", sky="blue"),
     shot("market-1-tower", "market", 9, [(0, (-31.5, 26.6, 1.5), (-16.2, -3.6, 8.2), 24), (9, (-26.4, 24.3, 1.5), (-16.0, -4.7, 8.6), 24)], 16.2, "1939-03-21", sky="blue"),
     shot("market-2-loggia", "market", 9, [(0, (-13.4, -11.2, 1.65), (-24.0, -10.6, 2.0), 26), (9, (-18.6, -11.0, 1.65), (-26.0, -9.0, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
     shot("market-3-ring", "market", 10, ring(8.3, 150, 190, 176, n=7), 12.6, "1939-05-21", sky="high", count=7),
 ]
+
+
+# With the sun straight behind the lens a building looks flat. These hours bring it 20 to 60 degrees to one side.
+RAKING = {
+    "barracks-1-quay": (9.75, "1939-03-07"), "barracks-3-wing": (9.75, "1939-03-07"), "casarossa-1-front": (9.9, "1939-03-07"), "gonia-1-customs": (10.0, "1939-03-07"),
+    "hospital-1-approach": (10.0, "1939-03-07"), "hotel-1-square": (15.8, "1939-03-07"), "customs-1-approach": (14.5, "1939-03-21"), "club-1-landing": (15.2, "1939-03-21"),
+    "airmen-1-front": (15.2, "1939-03-21"), "palazzina-05-walk": (14.2, "1939-03-07"), "palazzina-07-walk": (14.2, "1939-03-07"), "palazzina-08-walk": (15.4, "1939-03-21"),
+    "villa-03-street": (9.75, "1939-03-07"), "workers-13-walk": (16.2, "1939-03-21"), "querini-2-under-the-canopy": (10.4, "1938-04-21"), "querini-3-sea-front": (10.4, "1939-03-07"),
+    "balilla-1-arches": (16.7, "1939-03-21"),
+}
 
 
 def own_moves(sites):
@@ -127,7 +137,7 @@ def own_moves(sites):
         for s in note["shots"]:
             light = s.get("light", {})
             keys = [tuple(k) for k in s["keys"]]
-            out[s["shot"]] = shot(s["shot"], site, keys[-1][0] or 8, keys, light.get("hour", 16.0), light.get("day", "1939-03-28"), sky=light.get("sky") or "blue", trim=0.0, **{k: s[k] for k in ("stops",) if k in s}, **({"lamps": 1.0} if s.get("lamps") else {}))
+            out[s["shot"]] = shot(s["shot"], site, keys[-1][0] or 8, keys, *RAKING.get(s["shot"], (light.get("hour", 16.0), light.get("day", "1939-03-28"))), sky=light.get("sky") or "blue", trim=0.0, **{k: s[k] for k in ("stops",) if k in s}, **({"lamps": 1.0} if s.get("lamps") else {}))
     return out
 
 
@@ -183,6 +193,16 @@ def eyes(sites):
             put = lambda p: tuple(sum(m[i][j] * p[j] for j in range(3)) + m[i][3] for i in range(3))
             for k in s["keys"]:
                 yield put(k[1]), put(k[2]), k[3]
+
+
+def walks(sites):
+    """The cameras of the buildings' own moves, in map coordinates."""
+    for s in own_moves(sites).values():
+        m = PLACES.get(s["site"]) or (sites.get(s["site"]) or {}).get("matrix")
+        if m:
+            put = lambda p: tuple(sum(m[i][j] * p[j] for j in range(3)) + m[i][3] for i in range(3))
+            for k in s["keys"]:
+                yield put(k[1]), put(k[2])
 
 
 if __name__ == "__main__":

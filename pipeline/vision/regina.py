@@ -47,7 +47,7 @@ VIEWS = dict(
 VIEWS = {k: dict(site="regina", **v) for k, v in VIEWS.items()}
 SHOTS = [
     dict(shot="regina-1-approach", site="regina", light=dict(AM), keys=[
-        (0, (9.0, -27.0, 1.7), (-0.5, -3, 4.4), 28), (4.5, (6.0, -23.2, 1.7), (-0.4, -3, 4.3), 29), (9, (3.6, -19.6, 1.7), (-0.2, -3, 4.2), 30)]),
+        (0, (9.0, -27.0, 0.4), (-0.5, -3, 4.2), 28), (4.5, (6.0, -23.2, 0.7), (-0.4, -3, 4.3), 29), (9, (3.6, -19.6, 1.7), (-0.2, -3, 4.2), 30)]),
     dict(shot="regina-2-portal", site="regina", light=dict(AM), keys=[
         (0, (0.9, -13.6, 1.7), (0, -3, 3.4), 28), (4, (0.4, -10.4, 1.75), (0, -3, 3.4), 27), (8, (0.1, -7.6, 1.85), (0, -2, 3.3), 25)]),
     dict(shot="regina-3-curve", site="regina", light=dict(AM), keys=[

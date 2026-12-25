@@ -132,8 +132,8 @@ def grow(mask, times=1):
 
 
 # Copernicus height in the town, opened over 60 m, against the height of the ground there. The satellite saw roofs and trees.
-# Controls: school, customs, hotel, cinema, Balilla, shop blocks and market as triangulated (the market's floor is 1.80 m on its own survey), then the church.
-TRUE = [(0.0, 0.0), (1.5, 1.5), (2.0, 1.70), (3.9, 1.80), (5.04, 3.0), (6.4, 4.6), (8.0, 6.7), (10.0, 9.2), (12.5, 12.5), (900.0, 900.0)]
+# Controls: school, customs, hotel, cinema, Balilla, shop blocks and market as triangulated (the market's floor is 1.80 m on its own survey), then the church and apartment block 07 in the drone photograph.
+TRUE = [(0.0, 0.0), (1.5, 1.5), (2.0, 1.70), (3.9, 1.77), (5.04, 1.80), (5.5, 2.25), (6.4, 3.6), (8.0, 6.3), (10.0, 9.2), (12.5, 12.5), (900.0, 900.0)]
 # These stand on the ground as corrected; the others have levels of their own.
 GROUNDED = re.compile(r"villa-|palazzina-|workers-|ginnasio")
 
@@ -404,7 +404,7 @@ def pane():
     """Shop glass seen from the street by day: a dark room behind a sheet that is not quite flat."""
     t = M.Tree("Shop glass")
     at = t.place()
-    s = t.shader(M.srgb("12181a"), 0.03, IOR=1.52)
+    s = t.shader(M.srgb("33352f"), 0.03, IOR=1.9)
     t.link(t.bump(t.noise(at, 1.6, 2).outputs[0], 0.05, 0.02), s.inputs["Normal"])
     return t.mat
 
@@ -607,7 +607,7 @@ CYCLES = [(2741.2, -3860.3, 14), (2795.0, -3893.2, 192), (2819.0, -3890.8, 180),
 PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2792.1, -3905.6, 4.4), (2727.2, -3859.4, 2.6)]
 
 
-def furnish(net, top, group, sights=()):
+def furnish(net, top, group, sights=(), walks=()):
     """Drums and rail along the quay, lamps, cars, cycles, a hedge and the palms. Returns where the lamps shine from."""
     stock = bpy.data.collections.new("Stock")   # never linked to the scene
     def held(objects):
@@ -635,10 +635,11 @@ def furnish(net, top, group, sights=()):
     def bars(x, y):
         """Would a lamp post here stand across the middle of a picture?"""
         p = Vector((x, y))
-        for a, b, _ in sights:
-            u, w = p - Vector(a[:2]), Vector(b[:2]) - Vector(a[:2])
-            if a[2] < 8 and 0.5 < u.length < 34 and w.length > 0.1 and u.length < w.length * 1.3 and u.angle(w) < radians(9 if u.length > 6 else 22):
-                return True
+        for views, reach, off in ((sights, 34, 9), (walks, 18, 6)):
+            for a, b in views:
+                u, w = p - Vector(a[:2]), Vector(b[:2]) - Vector(a[:2])
+                if u.length < 1.0 or (a[2] < 18 and u.length < reach and w.length > 0.1 and u.length < w.length * 1.3 and u.angle(w) < radians(off if u.length > 6 else 22)):
+                    return True
         return False
     for x, y, z, turn in net.spots():
         if not LineString(SHORE).distance(Point(x, y)) < 15 and not bars(x, y):
@@ -1036,6 +1037,36 @@ def plant_town(garden):
     print("PLANTED", count, flush=True)
 
 
+def plant_court(g):
+    """The market file has five clumps of folded cards under the palms. Put scanned shrubs in their place."""
+    for o in [o for o in bpy.data.objects if "broadleaf understory" in o.name]:
+        v = np.empty(len(o.data.vertices) * 3, np.float32)
+        o.data.vertices.foreach_get("co", v)
+        v = v.reshape(-1, 3)[::23] @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
+        clumps = []
+        for p in v:
+            near = [c for c in clumps if np.hypot(*(np.mean(c, 0)[:2] - p[:2])) < 1.5]
+            near[0].append(p) if near else clumps.append([p])
+        places = {}
+        for c in clumps:
+            if len(c) < 60:
+                continue
+            x, y, _ = np.mean(c, 0)
+            low = np.min(c, 0)[2]
+            for n, key, far, tall in ((1, "lentisk", 0.0, 1.15), (3, "broad", 0.55, 0.80)):
+                turn = g.rnd.uniform(0, 2 * pi)
+                for i in range(n):
+                    kinds = g.p[key]
+                    plant = kinds[g.rnd.randrange(len(kinds))]
+                    a = turn + 2 * pi * i / n + g.rnd.uniform(-0.4, 0.4)
+                    k = tall * g.rnd.uniform(0.8, 1.1) / plant["tall"]
+                    places.setdefault(plant.name, (plant, []))[1].append((x + far * cos(a), y + far * sin(a), low, g.rnd.uniform(0, 2 * pi), k, g.rnd.gauss(0, 0.05)))
+        for name, (plant, at) in places.items():
+            sow(f"Court {name}", plant, at, g.group)
+        print("COURT", len(clumps), sum(len(a) for _, a in places.values()), flush=True)
+        bpy.data.objects.remove(o, do_unlink=True)
+
+
 def plant_beds(g, beds):
     """Garden beds: low shrubs at the back, leaf and flower between, and very little bare soil."""
     r, made = g.rnd, 0
@@ -1298,9 +1329,10 @@ def build(names):
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden)
     plant_beds(garden, beds)
+    plant_court(garden)
     meadows(garden, ground, looks)
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
-    posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, list(moves.eyes(sites)))
+    posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
     harbour(group)
     light.setup(scene)
     evening(sites, group, posts)
