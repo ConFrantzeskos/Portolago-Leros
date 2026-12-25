@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The naval avenue · Portolago</title>
+<link rel="stylesheet" href="plates.css">
+<style>
+ body{max-width:1550px}
+ header{display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:1rem 4vw;margin-bottom:1.5rem}
+ h1{font-size:clamp(3rem,6vw,6.6rem);margin:.15em 0 0}
+ header p:last-child{font-size:clamp(18px,1.55vw,23px)}
+ main{padding-top:clamp(24px,3vw,42px)}
+ canvas{width:100%;height:auto;display:block;background:#e1e6de}
+ fieldset{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 1rem;padding:0;margin:0;border:none;border-block:1px solid #516761}
+ legend{position:absolute;clip-path:inset(100%)}
+ label,.measure{display:flex;align-items:center;min-height:48px;font:1rem Arial,sans-serif}
+ label{gap:7px;cursor:pointer}
+ label:has(input:checked){color:#80351b;box-shadow:inset 0 -3px}
+ input{margin:0;accent-color:#85381f;height:18px;width:18px}
+ input:focus-visible{outline:3px solid #8c321e;outline-offset:3px}
+ .measure{margin-left:auto;font-variant-numeric:tabular-nums}
+ figcaption{display:flex;align-items:baseline;max-width:none;gap:1rem 3rem;justify-content:space-between;margin:1rem 0}
+ figcaption p{max-width:58ch}
+ figcaption em{font:1.3rem Baskervville,serif;color:#8c321e}
+ details{font:1rem/1.5 Arial,sans-serif;border-top:1px solid #a8aba2}
+ details p{max-width:68ch}
+ summary{padding:1rem 0;cursor:pointer}
+ @media(max-width:850px){
+  header{grid-template-columns:1fr}
+  label{font-size:.9rem}
+  .measure{display:none}
+  fieldset{gap:0 .8rem}
+  figcaption{display:block}
+  figcaption p{margin:.5em 0}
+ }
+</style>
+<nav aria-label="Planting studies"><a href="grove.html">Two shores</a><span>Leros &nbsp; / &nbsp; April 1938</span><a href="opening.html">Portolago</a></nav>
+<main>
+ <header>
+  <div><p class="folio">Planting study &nbsp; / &nbsp; II</p><h1>The naval avenue</h1></div>
+  <p>From the water the two rows almost close into one. From the pavement, the first fork is still several metres overhead.</p>
+ </header>
+ <figure>
+  <fieldset>
+   <legend>Choose a view</legend>
+   <label><input type="radio" name="view" value="bay" checked>From the bay</label>
+   <label><input type="radio" name="view" value="walk">On foot</label>
+   <label><input type="radio" name="view" value="plan">Plan</label>
+   <span class="measure">36 m &nbsp; / &nbsp; 9 trees</span>
+  </fieldset>
+  <canvas width="1200" height="600" role="img" aria-label="Study of nine eucalyptus trees on the two sides of a six-metre road. A gap in the nearer row opens the view through to the other side.">Four trees on the seaward side of a road and five on the inland side.</canvas>
+  <figcaption aria-live="polite"><em>From the water</em><p>Look through the opening in the nearer row. At its centre the tallest tree stands on the far side of the road.</p></figcaption>
+ </figure>
+ <details>
+  <summary>What the drawing assumes</summary>
+  <p>The Italians planted eucalyptus to dry the ground at the naval base. No planting date is known. We have allowed a decade or more for these trees to grow before April 1938. Their heights range from 12.75 to 15.10 metres.</p>
+  <p>The <a href="avenue.py">model</a> and this sketch share the same spacing, heights and viewpoints. The foliage is drawn freely. The gap in the row, road width and soil beds are trials for the reconstruction.</p>
+  <p>Martinoli and Perotti, <i lang="it">Architettura coloniale italiana nel Dodecaneso 1912–1943</i> (1999), p. 263.</p>
+ </details>
+</main>
+<script>
+const rows = [
+ [-15,-6.47,13.5,1,6],[-8.6,-6.36,14.6,17,117],[4.9,-6.51,12.75,1,217],[11.4,-6.43,14.3,9,56],
+ [-13.6,6.35,14.45,9,240],[-6.7,6.55,13.1,1,72],[-0.4,6.46,15.1,17,290],[6.4,6.38,13.8,9,341],[13,6.48,14.2,1,182]
+]
+const views = {
+ bay:[[2,-62,1.8],[0,0,7.4],46,'From the water · 46 mm','Look through the opening in the nearer row. At its centre the tallest tree stands on the far side of the road.'],
+ walk:[[-17.8,-4.8,1.69],[6,-4.15,3.2],32,'At eye level · 32 mm','The pale strip at your feet is a 2.30 m pavement. Each trunk has a shallow watering basin just beyond its edge.'],
+ plan:[null,null,null,'Looking down','Four trees on the seaward side, five inland. The central opening between trunks is 13.5 m wide. The circles suggest the spread of each crown.']
+}
+const canvas = document.querySelector('canvas'), c = canvas.getContext('2d')
+const {hypot,sin,cos,PI} = Math
+const delta = (a,b)=>a.map((u,i)=>u-b[i])
+const unit = a=>a.map(u=>u/hypot(...a))
+const dot = (a,b)=>a.reduce((s,u,i)=>s+u*b[i],0)
+function draw(){
+ const mode = document.querySelector('input:checked').value, [eye,aim,lens,title,note] = views[mode]
+ document.querySelector('figcaption em').textContent = title
+ document.querySelector('figcaption p').textContent = note
+ const plan = mode==='plan', walk = mode==='walk'
+ const W=1200, H=walk ? 790 : 600
+ const ratio=Math.min(2,Math.max(1,canvas.getBoundingClientRect().width*devicePixelRatio/W))
+ canvas.width=W*ratio; canvas.height=H*ratio; c.scale(ratio,ratio)
+ const forward=plan?null:unit(delta(aim,eye))
+ const right=plan?null:unit([forward[1],-forward[0],0])
+ const up=plan?null:[right[1]*forward[2],-right[0]*forward[2],hypot(...forward.slice(0,2))]
+ function project(p){
+   if(plan)return [600+27*p[0],292-27*p[1],27]
+   const v=delta(p,eye), m=W*lens/(36*Math.max(.1,dot(v,forward)))
+   return [W/2+m*dot(v,right),H/2-m*dot(v,up),m]
+ }
+ function shape(points,ink,width=0){
+   c.beginPath()
+   for(const p of points){const [x,y]=project(p); c.lineTo(x,y)}
+   if(width){c.lineWidth=width;c.strokeStyle=ink;c.stroke()}
+   else{c.fillStyle=ink;c.fill()}
+ }
+ function strip(a,b,z,ink){
+   const start=walk?-16:-18
+   shape([[start,a,z],[18,a,z],[18,b,z],[start,b,z]],ink)
+ }
+ function oval(x,y,z,r,ink){
+   shape(Array.from({length:40},(_,j)=>[x+r*cos(PI*j/20),y+r*sin(PI*j/20),z]),ink)
+ }
+ const sky=c.createLinearGradient(0,0,0,H)
+ sky.addColorStop(0,'#c8d8d6');sky.addColorStop(.7,'#f1ecda');sky.addColorStop(1,'#d1d4bf')
+ c.fillStyle=plan?'#ebe8dc':sky;c.fillRect(0,0,W,H)
+ if(!plan){
+   const horizon=project([eye[0]+forward[0]*10000,eye[1]+forward[1]*10000,0])[1]
+   c.fillStyle='#c2c5ae'; c.fillRect(0,horizon,W,H-horizon)
+   if(!walk){c.fillStyle='#91afac';c.fillRect(0,project([0,-7.24,0])[1],W,160)}
+ }
+ strip(-3,3,0,'#b5aa92')
+ for(const s of [1,-1]){
+   strip(s*5.6,s*7.24,.11,'#997053')
+   strip(s*3,s*5.6,.14,'#ded2b6')
+   strip(s*3,s*3.3,.14,'#f4ead5')
+   for(let x=-16;x<=18;x+=2)shape([[x,s*3.3,.14],[x,s*5.6,.14]],'#9e8e757d',.9)
+   for(const y of [3,3.3,5.6,7.24])shape([[walk?-16:-18,y*s,.14],[18,y*s,.14]],'#645644',1)
+ }
+ for(const [x,y] of rows){
+   oval(x,y,.13,.67,'#b48658');oval(x,y,.14,.56,'#78543c')
+ }
+ const depth=tree=>plan?tree[1]:dot(delta(tree.slice(0,3),eye),forward)
+ for(const [x,y,h,seed,turn] of [...rows].sort((a,b)=>depth(b)-depth(a))){
+   const angle=turn*PI/180, [u,v,m]=project([x,y,.12]), far=y>0
+   if(plan){
+     c.beginPath();c.arc(u,v,27*h*.215,0,2*PI)
+     c.fillStyle='#38604522';c.fill();c.strokeStyle='#395c4b';c.lineWidth=1.5;c.stroke()
+     c.beginPath();c.arc(u,v,6,0,2*PI);c.fillStyle='#213d35';c.fill()
+     continue
+   }
+   let k=73*seed+7, random=()=>((k=k*16807%2147483647)/2147483647)
+   const tip=z=>[x+.21*sin(angle)*z/h+.065*sin(z*2.1),y+.33*cos(angle)*z/h,.12+z]
+   const timber=far?'#6b6956':'#58442e'
+   for(let i=0;i<40;i++){
+     const z=h*i/40,a=tip(z),b=tip(z+h/40),w=m*(.27*(1-i/40)+.019)
+     shape([a,b],timber,w)
+     shape([a,b],'#cdba92',w*.58)
+   }
+   const shades=far?['#506852','#608166','#86935d','#8f995e']:['#18392d','#214937','#3e6140','#738143']
+   for(let j=0;j<23;j++){
+     const f=j/22, z=h*(.31+f*.63), a=angle+j*2.4+random()*.46
+     const arm=tip(z), r=(1.6+random()*1.7)*(1-.68*f*f)
+     const end=[arm[0]+r*cos(a),arm[1]+r*sin(a),Math.min(h-.5,z+1.5+random()*2)]
+     shape([arm,end],timber,Math.max(.9,m*.071*(1-.74*f)))
+     for(let l=0;l<9;l++){
+       const b=a+(random()-.5)*3, reach=random()*1.4
+       const t=[end[0]+reach*cos(b),end[1]+reach*sin(b),end[2]+random()-.6]
+       shape([end,t],timber,Math.max(.55,m*.016))
+       const [sx,sy,scale]=project(t)
+       c.fillStyle=shades[Math.floor(random()*4)]
+       c.beginPath()
+       for(let n=0;n<18;n++){
+         const dx=sx+(random()-.5)*scale*.87,dy=sy+(random()-.5)*scale*.68
+         const lean=(random()-.5)*scale*.34
+         c.moveTo(dx,dy);c.lineTo(dx+lean-scale*.068,dy+scale*.21)
+         c.lineTo(dx+lean,dy+scale*(.33+random()*.27));c.lineTo(dx+lean+scale*.062,dy+scale*.16)
+       }
+       c.fill()
+     }
+   }
+ }
+ if(plan){
+   c.fillStyle='#193932';c.font=canvas.clientWidth<590?'38px Arial':'26px Arial';c.textAlign='center'
+   c.fillText('6 m',600,300)
+   c.fillRect(114,567,270,4);c.fillRect(114,559,4,16);c.fillRect(380,559,4,16)
+   c.fillText('10 m',455,576);c.fillText('BAY',1040,576)
+ }
+}
+document.querySelector('fieldset').addEventListener('change',draw)
+draw()
+</script>
+</html>

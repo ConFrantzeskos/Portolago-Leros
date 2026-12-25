@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The stair at Lepida · Portolago</title>
+<link rel="stylesheet" href="plates.css">
+<style>
+  body{max-width:2100px}
+  main{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(325px,1fr);gap:.85rem 3.1vw;padding-top:1.8rem;align-items:start}
+  header{grid-column:2}
+  figure{grid-area:1 / 1 / 4}
+  h1{font-size:clamp(3rem,4.6vw,6rem)}
+  header p:last-child{font-size:clamp(19px,1.3vw,25px)}
+  aside{grid-column:2;min-width:0}
+  figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:none;margin:0;border-bottom:1px solid #9a9d8b}
+  figcaption a{flex-shrink:0}
+  .whole{position:relative}
+  .whole span{position:absolute;box-shadow:0 0 0 1px #192f2f,0 0 0 3px #fbf4d9;pointer-events:none}
+  .inspect{display:flex;flex-wrap:wrap;gap:0 1.3rem;border-top:1px solid}
+  button{font:1rem/1.2 Arial,sans-serif;min-height:48px;padding:0;border:none;color:#233c38;background:transparent;cursor:pointer}
+  button[aria-pressed=true]{box-shadow:inset 0 -4px;color:#873e27}
+  button:focus-visible,summary:focus-visible{outline:3px solid #8c321e;outline-offset:2px}
+  .detail{aspect-ratio:2/1;overflow:hidden}
+  .detail img{width:100%;height:100%;object-fit:none;object-position:50% 52%}
+  .note{font-size:clamp(18px,1.1vw,22px);margin-top:.6rem}
+  details{font:1rem/1.45 Arial,sans-serif;margin-top:1rem;border-top:1px solid #9a9d8b}
+  summary{cursor:pointer;padding:1rem 0}
+  details p+p{margin-top:.6rem}
+  @media(max-width:1050px){
+    main{display:block}
+    figure{margin:1.2rem 0 .3rem}
+    header{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}
+    aside{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-content:start}
+    .inspect,details{grid-column:1/-1}
+    .note{margin:.2em 0}
+  }
+  @media(max-width:670px){
+    header,aside{display:block}
+    .note{margin-top:.6rem}
+    .inspect{border:none}
+  }
+</style>
+<nav aria-label="Portolago"><a href="opening.html">Portolago</a><span>The rest of Leros &nbsp; / &nbsp; 05</span><a href="avenue.html">The avenue</a></nav>
+<main>
+  <header>
+    <div><p class="folio">Across the bay</p><h1>The stair at Lepida</h1></div>
+    <p>From the quay the stair seems to part the rock. Two flights lead straight to the shield. There the steps divide and climb towards the two wings of the headquarters.</p>
+  </header>
+  <figure>
+    <div class="whole">
+      <img width="1600" height="1132" src="../pictures/island/lepida.jpg" alt="Stone steps rise between tricolours to a terrace and a pale building with three round-headed windows. Rock hides the foot of the right-hand flag.">
+      <span aria-hidden="true" hidden></span>
+    </div>
+    <figcaption>Reconstruction · 3 June 1934 <a href="../pictures/island/lepida.jpg">Full size</a></figcaption>
+  </figure>
+  <aside aria-label="Details of the reconstruction">
+    <div class="inspect" role="group" aria-label="Look closer">
+      <button aria-pressed="true">The shield</button>
+      <button aria-pressed="false">The stone</button>
+      <button aria-pressed="false">The colour</button>
+    </div>
+    <div class="detail"><img width="1600" height="1132" src="../pictures/island/lepida.jpg" alt=""></div>
+    <p class="note" aria-live="polite">Three birds, one above the other. The badge belongs to the 5th Mixed Wing, which was disbanded in October 1937.</p>
+    <details>
+      <summary>The photograph and the date</summary>
+      <p>The photograph is stamped 11 November 1933, the king’s birthday. The reconstruction borrows its hangings for the Feast of the Statute the following June.</p>
+      <p>Photograph reproduced in <i lang="it">Arredo &amp; Città</i>, 1/2017, p. 53, Fondazione Neri. The base plan appears in Martinoli and Perotti (1999), p. 228.</p>
+    </details>
+  </aside>
+</main>
+<script>
+  const crop = document.querySelector('.detail img')
+  const frame = document.querySelector('.whole span')
+  const controls = [...document.querySelectorAll('button')]
+  const note = document.querySelector('.note')
+  const details = [
+    [792,590,note.textContent],
+    [1208,658,'The rough outcrop cuts across the cloth on the right. The stair and the two wings were built of dressed stone. The whitewash came later.'],
+    [740,227,'The cornice is paler than the plaster in the old print. A survey found coats of salmon and grey beneath the white. We cannot date the salmon with certainty.']
+  ]
+  function position(){
+    const [x,y] = details[controls.findIndex(button=>button.getAttribute('aria-pressed')==='true')]
+    const w = crop.clientWidth, h = crop.clientHeight
+    const left = Math.max(0,Math.min(x-w/2,1600-w))
+    const top = Math.max(0,Math.min(y-h/2,1132-h))
+    crop.style.objectPosition = -left+'px '+-top+'px'
+    Object.assign(frame.style,{left:left/16+'%',top:top/11.32+'%',width:w/16+'%',height:h/11.32+'%'})
+    frame.hidden = false
+  }
+  controls.forEach((button,i)=>button.addEventListener('click',()=>{
+    controls.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+    note.textContent = details[i][2]
+    position()
+  }))
+  new ResizeObserver(position).observe(crop)
+  position()
+</script>
+</html>
