@@ -129,7 +129,7 @@ function buildCards() {
     }
     if (!s && await there(file.poster(p.key))) s = { small: file.poster(p.key) }
     if (!s) return
-    const wide = target.matches(':nth-child(-n+2), .two *')
+    const wide = target.matches(':nth-child(-n+2), :nth-child(9), :nth-child(10), :nth-child(14), :nth-child(15), .two *')
     shot.replaceChildren(picture({ ...s, alt: '' }, wide ? '(max-width:820px) 100vw, 45vw' : '(max-width:560px) 100vw, 30vw'))
     $('.soonline', target)?.remove()
   }), { rootMargin: '700px' })

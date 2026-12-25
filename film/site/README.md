@@ -27,7 +27,7 @@ A film or picture appears when its file exists. Until then the page shows a map 
 | `media/compare/<key>-drawing.jpg` | Any shape, about 2400 wide |
 | `media/compare/<key>-model.jpg` | Same size and framing as the drawing |
 
-Keys: `market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers balilla club ginnasio airmen`
+Keys: `market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers querini balilla club ginnasio airmen`
 
 The views of each building are listed under `stills` in `places.json`, best first. The first one found is used on the building's card. They follow the view names in `pipeline/vision`. For groups the page uses the group key and not the site number, so `villa-03-a-corner` becomes `villas-a-corner`, and `warehouse-25-store` becomes `gonia-store`. The views of `market`, `ginnasio`, `balilla` and `airmen` are proposals, because no cameras had been set when this was written. Change them freely, and rewrite the picture's `alt` text to match.
 

@@ -31,8 +31,8 @@
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 259"
    },
    "map": {
-    "x": 664,
-    "y": 331,
+    "x": 683,
+    "y": 326,
     "pin": [-56, -22],
     "pinSmall": [-26, -16]
    },
@@ -635,6 +635,33 @@
     {"view": "a-back", "alt": "The back of a type A block"},
     {"view": "a2-front", "alt": "The second type A block"},
     {"view": "2b-front", "alt": "The second type 2 block"}
+   ]
+  },
+  {
+   "key": "querini",
+   "label": "15",
+   "part": "town",
+   "it": "Via Querini Stampalia",
+   "en": "The shop streets",
+   "architect": "Not named in the sources used here",
+   "dates": "Standing by 1938",
+   "text": [
+    "Two low rows of shops face each other across a street that bends. Each row has a single thin canopy which starts deep, narrows and swings out again at the corner. Towards the bay a taller block follows the curve of the sea front, with shops below and long ribbon windows above.",
+    "Nikos Kafentzis has written down the trades in the order you would have passed them. On one side stood a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. Across the street you could buy milk, clothes and ice, get a shave, or be measured for a suit."
+   ],
+   "rests": "An aerial photograph of the 1930s, from which the camera position and the building corners were worked out to about a metre. One photograph shows the street, another the sea front, and a third the shop called Al Sovrano dei Profumi. We have found no drawings.",
+   "inferred": "Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours.",
+   "sources": [
+    {"text": "Nikos Kafentzis, The commercial housing area of Portolago", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
+    {"text": "Royal College of Art study of Lakki, 2018", "url": "https://researchonline.rca.ac.uk/3578/"}
+   ],
+   "map": {"x": 772, "y": 334, "pin": [10, -44], "pinSmall": [6, -26]},
+   "stills": [
+    {"view": "canopy", "alt": "A curved row of shops under one deep canopy, with a bicycle at the kerb"},
+    {"view": "street", "alt": "Via Querini Stampalia, with shops on both sides of the bend"},
+    {"view": "sea", "alt": "The curved block on the sea front, with ribbon windows over the shops"},
+    {"view": "round", "alt": "The rounded corner of the shop block"},
+    {"view": "row", "alt": "Under the canopy, along the shop windows"}
    ]
   },
   {

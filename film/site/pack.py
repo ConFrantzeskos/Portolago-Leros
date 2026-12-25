@@ -23,19 +23,38 @@ from develop import develop, meter
 # Film shot, time in seconds, and the picture on the page that it becomes.
 FILM = {
     "customs-corner": ("film-07", 1.0), "villas-a-front": ("film-08", 2.5), "palazzine-3-stair": ("film-09", 3.0),
-    "regina-front": ("film-11", 3.5), "market-shops": ("film-12", 4.0), "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0),
+    "regina-front": ("film-11", 3.5), "querini-canopy": ("film-12", 4.0), "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0),
     "hotel-portico": ("film-15", 0.5), "cinema-hall": ("film-16", 1.0), "school-court": ("film-17", 1.0), "palazzine-3-passage": ("film-18", 1.0),
     "workers-2-kitchen": ("film-19", 1.0), "market-clock": ("film-21", 4.0), "townhall-sea": ("film-22", 0.5), "workers-a-door": ("film-23", 1.0),
     "church-quarter": ("film-24", 1.0), "church-bells": ("film-25", 5.0), "barracks-along": ("film-26", 0.5), "barracks-dormitory": ("film-27", 4.0),
     "gonia-flank": ("film-28", 5.0), "barracks-corridor": ("film-29", 1.0), "ginnasio-prow": ("film-30", 0.5), "airmen-front": ("film-31", 2.5),
     "club-evening": ("film-32", 4.0), "school-dusk": ("film-33", 10.0), "hotel-dusk": ("film-34", 4.0), "market-arches": ("film-35", 4.0), "cinema-front": ("film-36", 2.5),
 }
+# The same from the walks round each building.
+WALKS = {
+    "market-square": ("market-1-tower", 0.0), "market-shops": ("market-1-tower", 9.0), "market-ring": ("market-3-ring", 5.0),
+    "cinema-corner": ("cinema-1-approach", 3.0), "cinema-steps": ("cinema-2-steps", 2.0), "cinema-portico": ("cinema-3-portico", 3.0), "cinema-foyer": ("cinema-4-foyer", 2.0),
+    "hotel-square": ("hotel-1-square", 5.0), "hotel-lobby": ("hotel-6-lobby", 2.0), "hotel-salone": ("hotel-4-salone", 2.0), "hotel-restaurant": ("hotel-5-restaurant", 2.0),
+    "school-street": ("school-1-street", 3.0), "school-portico": ("school-2-portico", 2.0), "school-fan": ("school-3-fan", 3.0), "school-hall": ("school-6-hall", 2.0), "school-ring": ("school-4-ring", 2.0), "school-row": ("school-5-row", 3.0),
+    "townhall-piazza": ("townhall-1-piazza", 3.0), "townhall-portico": ("townhall-2-portico", 3.0), "townhall-front": ("townhall-3-wing", 3.0), "townhall-court": ("townhall-5-court", 3.0),
+    "church-front": ("church-1-approach", 3.0), "church-entrance": ("church-4-door", 3.0), "church-nave": ("church-5-nave", 3.0),
+    "customs-avenue": ("customs-1-approach", 3.0), "customs-entrance": ("customs-3-entrance", 3.0), "customs-sea": ("customs-2-sea-front", 3.0), "customs-hall": ("customs-5-hall", 3.0),
+    "barracks-front": ("barracks-1-quay", 3.0), "barracks-door": ("barracks-2-door", 5.0),
+    "hospital-front": ("hospital-1-approach", 3.0), "hospital-entrance": ("hospital-2-doors", 3.0), "hospital-stair": ("hospital-3-stair", 2.0), "hospital-court": ("hospital-4-court", 3.0),
+    "regina-corner": ("regina-1-approach", 3.0), "regina-portal": ("regina-2-portal", 5.0), "regina-curve": ("regina-3-curve", 3.0),
+    "gonia-gate": ("store-1-gate", 3.0), "gonia-mansion": ("casarossa-1-front", 4.0), "gonia-porch": ("casarossa-2-porch", 3.0), "gonia-customs": ("gonia-1-customs", 3.0),
+    "villas-a-corner": ("villa-03-street", 3.0), "villas-a-living": ("villa-03-living", 2.0), "villas-a1-corner": ("villa-01-corner", 3.0), "villas-b-front": ("villa-02-street", 3.0),
+    "palazzine-12-front": ("palazzina-05-walk", 3.0), "palazzine-3-bay": ("palazzina-06-bay", 3.0), "palazzine-1-curve": ("palazzina-09-curve", 3.0),
+    "workers-a-front": ("workers-15-sea", 3.0), "workers-2-front": ("workers-13-walk", 3.0), "club-corner": ("club-1-landing", 3.0), "club-doors": ("club-2-doors", 3.0),
+    "ginnasio-front": ("ginnasio-2-long-side", 3.0), "balilla-front": ("balilla-1-arches", 3.0),
+    "querini-street": ("querini-1-street", 3.0), "querini-row": ("querini-2-under-the-canopy", 3.0), "querini-sea": ("querini-3-sea-front", 3.0), "querini-round": ("querini-4-round-corner", 3.0),
+}
 NAMES = {"balilla-facade": "balilla-front"}
 GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia"}
 
 
 # Parts of a picture to keep, as shares of its width and height: left, top, right, bottom.
-CROP = {"gonia-mansion": (0.10, 0.0, 0.96, 0.86)}
+CROP = {}
 
 
 def save(im, folder, name):
@@ -62,7 +81,7 @@ def main():
     stills = out / "media" / "stills"
     stills.mkdir(parents=True, exist_ok=True)
     shots = renders / "shots.json"
-    for name, (shot, t) in FILM.items():
+    for name, (shot, t) in {**FILM, **WALKS}.items():
         if fresh(renders / "keys" / shot / "keys.json", stills / f"{name}.jpg"):
             s = reel.load(shots, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
