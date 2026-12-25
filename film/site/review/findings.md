@@ -6,6 +6,34 @@ Reviewed through `13383e9`. No builder replies yet. Numbers stay with issues whe
 
 ## Fix before release
 
+### 10 · The surrender runs backwards — high
+
+`film/short/script.md`, shots 32–35, and the English titles in `pipeline/vision/lago.py`. F85 dates the surrender to 16 November. F86 dates the flag to dawn on the **17th** and cannot identify the precise barracks. “On the last morning” before the dated market shot makes the act a last stand. It was an act after defeat. Cut 32 → 34 → 33 → 35. Over the wire use “16 November 1943. The garrison surrendered.” Over the flag use “At dawn next day, sailors climbed onto a barracks roof to take down the Italian flag.” Carry the veterans’ account into the loaf without converting an estimate into a stopwatch (F88). “Italian prisoners remembered five days without rations. Islanders brought them food.”
+
+### 11 · One corridor is made to stand for three institutions — high
+
+Shot 38. F45 identifies a school in former naval barracks. F48 concerns the island’s asylum. F50 concerns four-storey barracks at Lakki. None of these entries establishes the succession in the corridor shown. The school and asylum dates even overlap. Cut “boys the state wanted to correct”. Hold on the empty passage for the second sentence. “In 1949 these barracks became a technical school. Among the boys were captured partisans.” Give the asylum and political detention separate, dated lines on the page (F45, F47–50, F73). If retaining the headline, name *The Observer* and date it to 1989 (F54).
+
+### 12 · The film invents a naming day — high
+
+Shot 37 and `index.html` → 1948. F39 gives the handover in 1947. F41 distinguishes treaty, legal effect and ceremony. F42 explicitly lacks a renaming act. “7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.” Move the conversion of San Francesco into a separate “After the war” line. F43 has no 1948 date and F44 is hearsay. “A local story says the bronze soldier outside the barracks was melted down for a church bell.”
+
+### 13 · A source key goes nowhere — high
+
+Shot 15. There is no B12 in `film/short/facts.csv`. F30 concerns the chapel, F62 concerns the school today. Neither establishes the classroom language. Cite the local school regulation or replace the line with “Where the school court opens to the sky, the church of Panagia Limniotissa once stood.” On the school page name the disagreement (F30). “Martinoli and Perotti say the church was demolished. Aslanidi says it became part of the upper floor.” Add Aslanidi, p. 71, to the sources. Caption the upper chapel as a reconstruction without implying the original church survived.
+
+### 14 · The account of the design is more certain than the model — high
+
+Cover, Making, film credits and `script.py` treatment. “As it was designed” conflicts with the west arcade added to the market, brick replacing shutters on the customs house, the cinema exits and the town hall’s lost wing. The latter follows three photographs rather than sheet D (`pipeline/vision/townhall.py`, opening notes). To meet the design brief, restore the drawn variants in the design views and identify any separate built variants beside their plates. Until then, use “Portolago, now Lakki. A reconstruction from plans and photographs.” Replace the sweeping architects’ credit and unsupported end year with “Most of the town was designed by Rodolfo Petracco and Armando Bernabiti.” (F77, F59.) Put the invention of street life in the first minute. Delete “Figures may be added later” from the treatment.
+
+### 15 · April 1938 cannot contain this town — high
+
+`index.html` intro and Making, shots 19, 24 and 26. The cinema opened in October, the church was completed in May 1939 (F28) and work on the first workers’ house began in 1939 (Martinoli and Perotti p. 233, summarised in `data/atlas/flats.md`). The kitchen appears before the cut out of the spring day. Also, shot 27 specifies September light. Move the kitchen out of the dated day or explicitly announce the composite. “We borrowed the light of 21 April 1938, the day the hotel opened. Some of the buildings you’ll see were still on paper.” Keep the different years in the market. Its four returns are the film’s best device.
+
+### 16 · A boy, a ship and a sentry compete for seven seconds — high for timing, editorial judgement
+
+Shots 29–30. The second caption runs to 170 characters in 7.5 seconds, nearly 23 a second before the eye can return to the empty bay. F83 is a recollection. F89 is a reading of an inscription too small to check. Give the witness his two shots. “A boy of nine remembered taking basil out to the destroyer Vasilissa Olga for her flag.” Then “26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.” (F33, F83.) Leave the last seconds bare. Put the casualty estimate with its source on the timeline and save the sentry for a note with a legible transcription.
+
 ### 01 · Two films can run on top of one another — high, reproduced
 
 `film/site/site.js`, `buildCover`. With a playable silent test clip, press Play, Shift+Tab, Enter. The covered Play link still works. Chromium showed two playing videos at 0.42 s and 0.20 s. Shift+Tab twice from the first player and press Enter to reach Making while the hidden film runs. Use one native modal dialog, return early if open, and pause and remove the video on close or navigation. Return focus to Play. Repeat both sequences and assert at most one playing video and none after leaving.
@@ -43,6 +71,64 @@ Reviewed through `13383e9`. No builder replies yet. Numbers stay with issues whe
 ### 09 · The type gives the least space to the evidence — medium
 
 `style.css` → `.entry-head`, `.facts`, `.entry-body`, `.m-scale`. Keep the Baskervville titles and the quiet italic. The 390 px market page gives the first screen to title, map and catalogue details. The first sentence begins at y=865. At 1920 the masthead takes 498 px before a single picture. Start with a shorter heading, a whole plate and a line that points at something in it. Put the record below. At 768 the map scale renders at about 10 px (13 × 688/900). Set labels in screen units. Keep the numbered list, which also gives small targets a usable alternative.
+
+## Line edits and source checks
+
+### 17 · Film titles, in projection order — high on citations, medium on cuts
+
+Change the English at source in `lago.py`, reconcile `titles.json`, then regenerate the script, subtitles and embedded copy. The lines below also apply to the site captions. Recheck the translations with native readers. Evidence numbers refer to `film/short/facts.csv`. A register entry supports only what it actually says.
+
+| Shot | Problem and proposed line |
+|---|---|
+|01–03|F01 supports the lake comparison. Keep it. F02 establishes winter flooding. F03 establishes planting at the base, not the absence of every earlier tree on the island. Keep the early frame free of eucalyptus. “In winter, water stood behind the bay.” Then “In the 1920s the Italians planted eucalyptus to dry the ground at the naval base.”|
+|05–07|Opening with aeroplanes erases the preceding marsh and the occupation (F05–06). “In 1923 Italy began work on a seaplane base across the bay at Lepida.” Keep the sum and the extraordinary “pleasant and smiling” (F10–11). F77 does not assign the sea wall and shop glazing personally to both men. “Rodolfo Petracco and Armando Bernabiti designed most of Portolago.”|
+|08–11|F26 records a room. “The hotel opened on 21 April 1938, Rome’s official birthday under Fascism. Nineteen rooms, six baths and a billiard room.” F21 identifies ownership of buildings, not businesses. F20 cannot certify every sign. “Greeks owned all but one of the seven buildings on the shopping street. The exception was the Fascist club.” Leave the curved window wordless.|
+|12–14|F22 gives a tank, not the entire water supply. F25 gives dimensions, not produce. “The market opened” would also go beyond the evidence. Use “The market was finished in 1936. The clock tower holds a water tank.” Then “Sixteen columns surround a circle of sky twelve metres across.” Keep the isolated year.|
+|16–18|“A handsome town” instructs the eye. F36 is about the lost wing. Cite the Municipio sheets in Raspollini, figs 33–36. “The town hall and the Fascist Party shared a roof.” F16–17 give the sharper cut. “Two families to an officers’ villa. Four to a block on Viale Impero.” Then “Military rules kept the houses small and far enough apart for trees to hide them.”|
+|20–25|F07 cannot support “Most of the people you passed”. F23 is a disputed plan with a civilian majority. “In the summer of 1933 some eight hundred airmen arrived with their families.” Keep the saws and serenades explicitly as memories (F76). Cut “After that came the films.” “In October 1938 the governor opened the cinema from the hotel balcony.” (F29.)|
+|26–28|F80 reports deaths in a raid, not necessarily inside the church. “British bombs hit the church in October 1940. The Italian war bulletin reported 34 dead in the raid.” F81 names an armistice. “On 8 September 1943 the wireless announced Italy’s armistice. The church bells rang until late.” F82 supports the two-month defence.|
+|31–32|F84 has a detail worth more than “as well”. “When bombs hit the hospital, the wounded went into a tunnel 150 metres long.” Keep the mixed nationalities if a second cue fits. F85 separates landings. “12 November. German troops landed at dawn. The parachutists came later that day.”|
+|34–36|See 10. Use F87’s May 1945 in the timeline. F36 supports the missing wing. “The seaward wing of the town hall was never rebuilt.” Let the change on screen do the rest.|
+|39–40|“Some of it” has the asylum for its nearest antecedent. “The secondary school stayed on paper. Its classes met above the market.” (F58.) F63 and F67 are reports. “In 2026 the local press reported the hotel’s handover to the municipality. The cinema was showing films again.”|
+|41–42|F62 gives a fine last human action without a figure. End the words with “In the school court children learn Greek dances.” Lose the second ending about the empire and the third about unchanging light. F71 counts 2,093 in 2021, not today. Leave that figure on the page and let the last view of the bay run without words.|
+
+The other shots have no spoken or written historical assertion to clear. Check the images separately. In the treatment, “ends in the round court” overlooks shot 42. Write “We rise above the school, then return to the bay after dark.” Use UK “towards” and “shopfronts”. Remove the formula “a love story, and the loved one is a town” and start with the marsh.
+
+### 18 · The public timeline blurs dates that the register separates — high
+
+`film/site/index.html`. F05–06 support 1912 and 1923 at year precision. Name Hughes and Issaias (p. 1251, F08–09) in place of “one scholarly article”. “In 1924 the authorities barred Greek owners from cultivating their land. Four years later the state laid claim to land left fallow for more than three years.” Retain the 1932 letter, 1933–34 plan revision and qualification on population (F10–14, F23), market completion and hotel, cinema and church dates (F22, F26, F28). Put the separate 1940 raid before 1943.
+
+* **1943.** The present wording can put the landing on 8 September. “Italy announced the armistice on 8 September. A British mission arrived on the 12th and troops followed from the night of the 15th.” (F31, F81–82.) Keep the sinking and label the clock tale local (F33–35). F39–40 support the British administration and the qualified salvage story.
+* **1948–67.** See 11–12. F45 supports the school dates. F47 does not securely date the first arrival. “By 1958 a psychiatric colony had opened on Leros. In time it held thousands of patients.” (F47–48.) For the 1,200 prisoners cite the Museum of Democracy directly and check its text before retaining the estimate. F50 is based on a search summary.
+* **1989 onwards.** Keep the exposures, the 1998 count, the camp and its replacement, and the census (F54–55, F68, F71). Attribute the 2026 notices as in 17. Replace the rolling “more than seventy-five” with “The first buildings opened in 1933. A decade later the garrison surrendered.” (F14, F35.)
+
+The map’s distances are defensible as straight lines. Its own metre coordinates give 34–62 m between the three centre pins and 523 m from market to hospital. The opening quote is an extract from F11. Keep the Italian alongside it. Drop “the pages below go round it building by building” and “because somebody meant them”. “Two buildings have gone. Two never left the drawing board.”
+
+### 19 · Building records give old measurements the last word — high on discrepancies, medium on attribution
+
+`film/site/places.json` and the copy in `index.html`. The survey, source notes in the relevant building modules and the bibliography permit the checks below. Add the precise references to the entries. Internal modelling notes establish what the team did. They cannot authenticate an archive photograph. External originals still need opening. The 229 alt texts describe intended shots. Match them to delivered files before use.
+
+| Entry | Evidence and edit |
+|---|---|
+|Market|F22, F25, F65, F70. Name the archaeological register and Elfallah (2025) for listing and clamps. Replace “names nobody” with “Attributed to Rodolfo Petracco. The local record leaves the architect unnamed.” Lead with “Four passages take you from the shops to the court. Look up. The opening is twelve metres across.”|
+|Cinema|F29, F67 and `cinema.py` disagree or refer to different works in 2006 and 2009. Drop the restoration year pending a works record. “On the early postcard the portal rises about 70 cm higher than it does today.” Credit the estimate. Delete “Every dimension indoors”. “The plan gives the staircases, stage and seating blocks. We supplied the seats, curtains and lamps.”|
+|Hotel|F26, F63 and Raspollini figs 17–19. “It opened” appears to refer to a door. “When the hotel opened on 21 April 1938 it had 19 rooms, 29 beds and six baths.” Cut “The press counted” unless citing that report. Replace “carry about 0.3 m of doubt” with “The heights may be out by about 30 cm.”|
+|School|F30, F62. Keep “make a room out of the shade”. It tells the reader where to stand. Identify the competing accounts as in 13. For the drawings give Tav. 1, 2 and 6 as in `school.py`.|
+|Town hall|F36 and `data/italian-buildings/survey.md` supersede the old estimate of the lost wing. “The drawings give the tower as 13 metres. Our survey puts it nearer 12½. A postcard shows CASA LITTORIA across the seaward wing.” Give the west face and rooms as inference, the length as measured from the aerial view.|
+|Church|F28, F43 and Raspollini pp. 38–40. “A period photograph suggests the tower rose about 45 cm higher than drawn.” Name the photograph as in `church.py` and date the six-bell view or drop the count. “Render” here means plaster. “We have left out the later plaster and entrance block.”|
+|Customs|F14, Martinoli and Perotti p. 253. Replace “this was the first” with “The customs house and the Casa del Balilla opened in November 1933.” The unfolded drawing is an excellent explanation of the uncertain angle. State beside the view “The drawing shows shutters. The photograph shows brick panels.” See 14.|
+|Sailors’ barracks|F45, F72, Gazette D 433 (2023), `barracks.py`. Cut “Nothing here is Rationalist.” Try “Two stone balls flank the door. Look up at the pointed hoods over the windows.” Replace “as the drawing does” with “The drawing gives the extra storey. We repeated the windows of the floor below.” Check the alt text “under one sill” against the frame.|
+|Hospital|F72, F73, F84. “It was damaged” seems to describe the glazed storey. “After the bombing, the staff treated the wounded in a tunnel beside the hospital.” Give the base plan (Martinoli and Perotti, PDF p. 257) alongside the west view. Label interior colours as later evidence.|
+|Regina|F18–19. Credit the local account for the regiment and bronze identification. “Three bays of dark stone share a single lintel.” Cut “gathers itself”. “The plan adds two wings round a football pitch. We have left them out.” This avoids a claim that they were never built.|
+|Gonia|See `data/atlas/townnames.md`, diocesan history and Ministry of Culture. “The ice works had one storey. By the time the Isidoreio home moved in, in October 1978, it had three.” The move dates the conversion only approximately. Add the Ministry for the 1939 warehouse and Dellas fig. 10 for Mattantou.|
+|Villas|F16–17. “Each villa housed two families, each with its own front door.” Cite the contract clause for the list of forbidden finishes or keep only what the INCIS sheets show. Identify the fence pattern shown in the sheets separately from the planting imagined in the model.|
+|Flats|F16 and `palazzine.py` opening notes. Keep the stair becoming the balcony. “For types 1 and 1.1 we borrowed heights and rooms from type 1.3. Photographs give the paired front window and the round windows by the stair. We based 3.1 on type 3.” Cite Spanos (2021) and Elfallah (2025), fig. 25.|
+|Workers|See 15 and Dellas pp. 895–96. “Work began in 1939. Solid parapets replace the tubular rails of the officers’ housing.” Cite the cost decision directly or leave the motive out.|
+|Querini|F20–21. Keep the trade sequence as a walk, attributed to the witness. “Kafentzis remembers a wine shop first, then a cobbler and a greengrocer.” Link the project survey for the metre estimate. Distinguish the recorded signs from invented lettering. Prefer “seafront” throughout.|
+|Balilla|F14–15, `survey.md` and `unbuilt.py`. Replace the outdated bank-plot guess. “The perspective gives the three arches. An aerial view gives the rear loggia and a hall about 17 metres long.” Keep the porch depth, rooms and colours uncertain. Supply a reference for the 1939 alteration or omit the year.|
+|Club|F60–61, `data/atlas/drawings.md` X4. “We place the club near the round landing. Its exact position is uncertain.” Keep the two accounts of the hall. Mark its five doors as a proposal on the picture itself.|
+|Ginnasio|F58 and Martinoli and Perotti pp. 256–57. “The 1938 design put three classrooms in a row. The pupils had their lessons above the market.” Keep “Site unknown” beside the wide view. A convincing horizon can turn an invented plot into apparent evidence.|
+|Airmen|F06, F14, F59. “In 1923, a decade before Portolago’s first buildings opened, two schemes were drawn for the airmen at Lepida. Both are attributed to Florestano Di Fausto.” Avoid turning attribution into certainty in the next sentence.|
 
 ## Test record
 
