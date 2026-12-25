@@ -104,11 +104,11 @@ FILM = [
          text=[(3.5, 11, "There is a bay on Leros so nearly closed to the sea that it might be a lake.", "F01")]),
     dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="clear low", scene="marsh", count=1,
          text=[(1.5, 9.5, "In winter the ground behind it lay under water, and belonged to the reeds.", "F02")]),
-    dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2886.0, -3921.0, 2.6), (2896.0, -3918.5, 8.6), 22), (8, (2888.4, -3920.4, 2.9), (2897.0, -3918.2, 10.6), 22)], hour=7.6, sky="clear low", level=False, count=4,
+    dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2906.6, -3924.6, 4.2), (2910.6, -3921.2, 13.0), 20), (8, (2907.9, -3923.0, 4.6), (2909.6, -3920.2, 13.6), 20)], hour=8.6, sky="clear", trim=0.8, level=False, count=4,
          text=[(1, 7.5, "The Italians planted eucalyptus to dry the land for a naval base. Then they built a town.", "F03 F06")]),
     dict(shot="lago-04", join=1.5, site="grid", seconds=9, keys=[(0, (2760, -4180, 1.0), (2735, -3900, 9.0), 85)], hour=5.35, sky="dusk", trim=-0.6, sea=0.006, warmth=-0.3, count=1, text=[(2, 8, "PORTOLAGO", "title")]),
     # Ambition ----------------------------------------------------------------------------------------------------------
-    dict(shot="lago-05", join="dip", site="grid", seconds=10, keys=[(0, (3042, -5121, 2.0), (3162.4, -5354, 15.0), 40), (10, (3042.3, -5121.1, 2.0), (3162.6, -5354, 15.0), 40)], hour=6.7, sky="clear low", trim=0.0, sea=0.007, count=2,
+    dict(shot="lago-05", join="dip", site="grid", seconds=10, keys=[(0, (3042, -5121, 2.0), (3162.4, -5354, 15.0), 40), (10, (3042.3, -5121.1, 2.0), (3162.6, -5354, 15.0), 40)], hour=6.7, sky="clear low", trim=0.45, sea=0.007, count=2,
          cast=[dict(prop="gabbiano", air=True, path=[(3190, -5262), (3140, -5215), (3083, -5168), (3030, -5140)], times=[0, 3.4, 7.2, 10], z=[21, 17, 14.5, 14], roll=[-9, -7, -3, 0], pitch=[1, 1, 0, -1])],
          text=[(1.5, 9, "It began with aeroplanes. In 1923, across the water at Lepida, Italy started a base for flying boats.", "F06")]),
     dict(shot="lago-06", site="grid", seconds=15, keys=[(0, (2786, -4085, 2.2), (2748, -3930, 6.0), 24), (4, (2775, -4040, 2.0), (2742, -3925, 7.0), 24), (8, (2759, -3992, 3.4), (2734, -3905, 8.0), 24), (11.5, (2742, -3958, 9.0), (2726, -3885, 9.0), 24), (15, (2729, -3932, 19.0), (2720, -3860, 9.0), 24)], hour=8.8, sky="blue", sea=0.012, count=11, level=False,

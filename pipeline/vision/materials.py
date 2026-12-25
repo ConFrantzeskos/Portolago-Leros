@@ -36,7 +36,7 @@ class Tree:
         return n
 
     def link(self, a, b, out=0):
-        self.links.new(a.outputs[out], b)
+        self.links.new(a.outputs[out] if hasattr(a, "outputs") else a, b)
 
     def shader(self, colour, rough=0.6, **values):
         b = self.add("ShaderNodeBsdfPrincipled", **values)
