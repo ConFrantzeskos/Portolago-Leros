@@ -94,6 +94,21 @@ Each finished clip leaves a sheet of frames in `out/review`. Look at every sheet
 
 Three shots, `lago-02`, `lago-29` and `lago-35`, are made elsewhere and will be handed over as clips, with better versions of `lago-05`, `lago-06`, `lago-09`, `lago-18` and `lago-33`.
 
-## 7. The film
+## 7. The film and the page
 
-Once every clip is in `out/keys/clips`, pull again. The cutting and the sound are described in `film/short`.
+Ask the user for the clips made elsewhere and put them in `out/keys/clips`, over any of the same name. Pull again, then, from the folder:
+
+```bash
+export PATH="$PWD/out/tools:$PATH"
+reelenv/bin/python repo/film/short/score.py out/film.wav
+reelenv/bin/python repo/film/short/cut.py check out/keys/clips
+reelenv/bin/python repo/film/short/cut.py film out/keys/clips out/page --sound out/film.wav
+reelenv/bin/python repo/film/short/buildings.py out/keys/clips out/page
+reelenv/bin/python repo/film/site/pack.py out out/page
+```
+
+`check` names any shot that is missing or too short. Add `--tongue it` or `--tongue el` and another output folder for the titles in Italian and Greek. There is no music in any of it, and none is to be added.
+
+Watch every film from beginning to end before calling it finished: at each cut, whether the light jumps; under each caption, whether it can be read and whether what it says is in the picture. `film/short/script.md` holds every caption with its shot. Then open `out/page/index.html?check` in a browser, which lists anything the page asks for and cannot find.
+
+Tell the user where the finished films are, how long each is, what failed and was made again, and what is still not good enough.

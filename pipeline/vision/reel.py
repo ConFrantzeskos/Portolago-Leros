@@ -14,7 +14,7 @@ import os
 import shutil
 import subprocess
 import sys
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from develop import develop, meter
 
 FPS = 24
+RUN = 48                    # frames built and kept at a time
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 
 
@@ -519,6 +520,15 @@ def heights(rgb, depth, c):
 STORE, STILL, HIGH, PAIR = {}, {}, {}, {}
 
 
+def light(folder, name, o):
+    """What a further key picture lends: its light and its distances, without what only the nearest two are asked for."""
+    kept = (name, o) in STORE
+    k = key(folder, name, o)[:3]
+    if not kept:
+        STORE.pop((name, o))
+    return k
+
+
 def key(folder, name, i):
     """Load a key picture. Light is stored as a square root so that resampling does not ring at bright edges."""
     if (name, i) not in STORE:
@@ -809,7 +819,9 @@ def rebuild(folder, shot, t, width, step=2, deep=False):
         out = np.empty((height, width, 3), np.float32)
         if (name, *pair) not in PAIR:
             PAIR.clear()
-            PAIR[(name, *pair)] = [np.stack([k[j] for k in loaded + [key(folder, name, o) for o in others]]) for j in range(3)]
+            for o in [o for o in STORE if o[0] != name or o[1] not in pair]:
+                STORE.pop(o)
+            PAIR[(name, *pair)] = [np.stack(x) for x in zip(*[k[:3] for k in loaded], *[light(folder, name, o) for o in others])]
         share = np.concatenate([share, [1 / (0.5 + abs(times[k] - t)) for k in others]])
         if same and np.abs(cams[0][:12] - ct[:12]).max() < 1e-5:
             out = straight(loaded[0][0], cams[0], ct, width, height)
@@ -833,6 +845,8 @@ def rebuild(folder, shot, t, width, step=2, deep=False):
         # The sun's direction and strength, then the light coming up out of the water itself.
         sun = np.array([*shot.get("sun_way", [0, 0, -1]), *shot.get("sun_light", [0, 0, 0]), *(np.array([0.006, 0.026, 0.034]) * shot.get("daylight", 1.0))], np.float64)
         if (name, pair[best]) not in HIGH:
+            while len(HIGH) > 1:
+                HIGH.pop(next(iter(HIGH)))
             HIGH[name, pair[best]] = heights(rgb, far, cams[best])
         water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], HIGH[name, pair[best]], sun, out)
     if shot.get("wind", 1.0) > 0 and any(k[4].size > 1 for k in loaded):
@@ -863,6 +877,9 @@ def load(path, folder, name):
 def segment(job):
     """Rebuild, develop and encode one run of frames."""
     path, folder, name, first, last, width, out = job
+    if out.exists():
+        return str(out)
+    temp = out.with_name(out.name.replace(".part.", ".temp."))
     shot = load(path, folder, name)
     a, b = expose(folder, shot)
     total = max(1, round(shot["seconds"] * FPS) - 1)
@@ -870,7 +887,7 @@ def segment(job):
     pipe = subprocess.Popen([FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
                              "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-threads", "2",
-                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)], stdin=subprocess.PIPE)
+                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(temp)], stdin=subprocess.PIPE)
     still, plume = None, None
     if shot.get("smoke"):
         import smoke
@@ -886,6 +903,7 @@ def segment(job):
     pipe.stdin.close()
     if pipe.wait():
         raise RuntimeError(f"encoding failed for {out}")
+    os.replace(temp, out)
     return str(out)
 
 
@@ -901,15 +919,20 @@ def main():
         if (done / f"{name}.mp4").exists() or not (folder / name / "keys.json").exists():
             continue
         n = round(shots[name]["seconds"] * FPS)
-        cuts = np.linspace(0, n, min(jobs, max(1, n // 24)) + 1).astype(int)
+        # Short runs, each kept as soon as it is finished, so that a run cut short loses little and goes on where it stopped.
+        cuts = np.linspace(0, n, max(1, round(n / RUN)) + 1).astype(int)
         parts = [done / f"{name}.{i:02d}.part.mp4" for i in range(len(cuts) - 1)]
+        fresh = (folder / name / "keys.json").stat().st_mtime
+        for p in done.glob(f"{name}.*.part.mp4"):
+            if p.stat().st_mtime < fresh:
+                p.unlink()
         work = [(path, folder, name, int(a), int(b), width, p) for a, b, p in zip(cuts, cuts[1:], parts)]
-        # A pool waits for ever if one of its workers is killed, so a single run of frames is done here.
-        if len(work) == 1:
-            segment(work[0])
+        if min(jobs, len(work)) == 1:
+            for w in work:
+                segment(w)
         else:
-            with Pool(len(work)) as pool:
-                pool.map(segment, work, chunksize=1)
+            with ProcessPoolExecutor(min(jobs, len(work))) as pool:
+                list(pool.map(segment, work))
         listing = done / f"{name}.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts))
         temp = done / f"{name}.whole.mp4"
