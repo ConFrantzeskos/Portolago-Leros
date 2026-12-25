@@ -28,6 +28,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from kit import Body, Path, casement, disc, ledge, rect, roller, steps
+import life
 import materials as M
 import rooms as R
 
@@ -93,7 +94,7 @@ def common():
         joint=M.paint("Tile joint", "7a715f", 0.8),
         red=M.paint("Oxide red paint", "a85638", 0.30),
         bed=M.surface("Bed earth", "sandy_gravel", "8a6a4c", 0.55, 0.9, 0.012),
-        leaf=M.paint("Hedge leaf", "4d6a33", 0.5), sprig=M.paint("Young hedge leaf", "7a8f45", 0.5), twig=M.paint("Hedge shade", "1f2a17", 0.9), bloom=M.paint("Pale flower", "e9d9c4", 0.6),
+        leaf=life.hedge_leaf(), sprig=M.paint("Young hedge leaf", "7a8f45", 0.5), twig=M.paint("Hedge shade", "2a3320", 0.95), bloom=M.paint("Pale flower", "e9d9c4", 0.6),
     )
 
 
@@ -293,44 +294,61 @@ class Works:
             self.inner.wall(Path.poly([a, b]), 0.12, lo, hi, face=inside, back=inside)
         return path, at
 
-    def hedge(self, points, wide=0.42, high=0.55, thick=520, closed=False):
-        """A clipped hedge built of single leaves over a dark core."""
-        rnd = self.rnd
-        path = Path.poly(points, closed=closed)
-        self.green.block(path, 0.05, path.length - 0.05, 0.0, high - 0.09, wide / 2 - 0.08, -wide / 2 + 0.08, "twig")
-        around = 2 * high + wide
-        for _ in range(int(path.length * around * thick)):
-            s, u = rnd.uniform(0, path.length), rnd.uniform(0, around)
-            if u < high:
-                d, z = wide / 2, u
-            elif u < high + wide:
-                d, z = wide / 2 - (u - high), high
-            else:
-                d, z = -wide / 2, around - u
-            deep = rnd.uniform(-0.055, 0.018) + 0.02 * sin(s * 3.1) * cos(s * 1.7)
-            d, z = d + (deep if abs(d) > wide / 2 - 0.01 else 0) * (1 if d > 0 else -1), z + (deep if z > high - 0.01 else 0)
-            c = path.map(s, max(z, 0.02), d)
-            a, e, r = rnd.uniform(0, 2 * pi), rnd.uniform(-0.9, 0.9), rnd.uniform(0.014, 0.026)
-            ux, uy, uz = cos(a) * cos(e), sin(a) * cos(e), sin(e)
-            vx, vy = -sin(a) * 0.55, cos(a) * 0.55
-            pts = [(c[0] - ux * r, c[1] - uy * r, c[2] - uz * r), (c[0] + vx * r, c[1] + vy * r, c[2]), (c[0] + ux * r, c[1] + uy * r, c[2] + uz * r), (c[0] - vx * r, c[1] - vy * r, c[2])]
-            self.green.face(pts, "sprig" if rnd.random() < 0.3 else "leaf")
+    def leaves(self, at, out, size=0.040):
+        """Small pointed leaves, each on its own stalk and turned outwards, so that hardly any of the dark middle shows."""
+        rng = np.random.default_rng(len(at))
+        n = len(at)
+        d = out * 0.7 + rng.normal(0, 0.55, (n, 3)) + np.array([0, 0, 0.35])
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        s = np.cross(d, rng.normal(0, 1, (n, 3)))
+        s /= np.linalg.norm(s, axis=1)[:, None]
+        m, k = np.cross(s, d), size * rng.uniform(0.7, 1.25, n)[:, None]
+        for q in np.stack([at, at + d * k * 0.5 + s * k * 0.27 + m * k * 0.05, at + d * k, at + d * k * 0.5 - s * k * 0.27 + m * k * 0.05], 1).tolist():
+            self.green.face(q, "leaf")
 
-    def ball(self, x, y, wide, high, z=0.0, thick=900):
+    def hedge(self, points, wide=0.42, high=0.55, thick=1900, closed=False):
+        """A clipped hedge: single leaves over a dark core, its top edges rounded and its sides a little uneven."""
+        rng = np.random.default_rng(int(1000 * (abs(points[0][0]) + wide)))
+        path = Path.poly(points, closed=closed)
+        self.green.block(path, 0.05, path.length - 0.05, 0.0, high - 0.11, wide / 2 - 0.09, -wide / 2 + 0.09, "twig")
+        bend = min(0.09, wide / 4)
+        ring = [(wide / 2, 0.0), (wide / 2, high - bend)] + [(wide / 2 - bend + bend * cos(t), high - bend + bend * sin(t)) for t in (0.4, 0.8, 1.2)] + [(wide / 2 - bend, high)]
+        ring = np.array(ring + [(-a, b) for a, b in reversed(ring)])
+        step = np.linalg.norm(np.diff(ring, axis=0), axis=1)
+        along = np.r_[0, np.cumsum(step)]
+        n = int(path.length * along[-1] * thick)
+        s, u = rng.uniform(0, path.length, n), rng.uniform(0, along[-1], n)
+        k = np.clip(np.searchsorted(along, u) - 1, 0, len(step) - 1)
+        t = ((u - along[k]) / step[k])[:, None]
+        p, way = ring[k] * (1 - t) + ring[k + 1] * t, (ring[k + 1] - ring[k]) / step[k][:, None]
+        face = np.c_[way[:, 1], -way[:, 0]]
+        deep = 0.022 * np.sin(s * 2.1) * np.cos(s * 0.7 + p[:, 1] * 3) + 0.012 * np.sin(s * 6.3 + p[:, 1] * 5) - rng.random(n) ** 1.6 * 0.07 + (rng.random(n) < 0.05) * rng.random(n) * 0.05
+        q = p + face * deep[:, None]
+        # Which way out is, taken from the path itself, since the hedge may run in any direction
+        a = np.array([path.map(x, max(z, 0.01), d) for x, d, z in zip(s, q[:, 0], q[:, 1])])
+        b = np.array([path.map(x, max(z, 0.01) + f1 * 0.05, d + f0 * 0.05) for x, d, z, f0, f1 in zip(s, q[:, 0], q[:, 1], face[:, 0], face[:, 1])])
+        self.leaves(a, (b - a) / np.maximum(np.linalg.norm(b - a, axis=1)[:, None], 1e-6))
+        # The corners, and the two ends of an open one, are clipped round
+        r = wide / 2
+        for x, y in points:
+            n = int((2 * pi * r * high + pi * r * r) * thick)
+            w, side = rng.uniform(0, 2 * pi, n), rng.random(n) < 2 * high / (2 * high + r)
+            q = np.where(side, r, r * np.sqrt(rng.random(n))) - np.where(side, rng.random(n) ** 1.6 * 0.07, 0)
+            z = np.where(side, rng.uniform(0, high, n), high - rng.random(n) ** 1.6 * 0.07)
+            q = np.minimum(q, r - np.clip(z - high + bend, 0, None) ** 2 / bend)
+            self.leaves(np.c_[x + q * np.cos(w), y + q * np.sin(w), z], np.c_[np.cos(w) * side, np.sin(w) * side, ~side * 1.0])
+
+    def ball(self, x, y, wide, high, z=0.0, thick=1900):
         """A shrub clipped to a rounded cone, built like the hedges."""
-        rnd = self.rnd
         r = lambda t: wide / 2 * (1 - t ** 2.2) ** 0.55
         rows = [(0.0, z)] + [(max(0.0, r(k / 8) - 0.07), z + (high - 0.07) * k / 8) for k in range(9)]
         self.green.turned(x, y, rows, "twig", 14)
-        for _ in range(int(3.1 * wide * high * thick)):
-            t, w = rnd.random() ** 0.9, rnd.uniform(0, 2 * pi)
-            q = r(t) + rnd.uniform(-0.05, 0.02)
-            c = (x + q * cos(w), y + q * sin(w), z + t * high)
-            a, e, k = rnd.uniform(0, 2 * pi), rnd.uniform(-0.9, 0.9), rnd.uniform(0.014, 0.026)
-            u = (cos(a) * cos(e) * k, sin(a) * cos(e) * k, sin(e) * k)
-            v = (-sin(a) * 0.55 * k, cos(a) * 0.55 * k)
-            self.green.face([(c[0] - u[0], c[1] - u[1], c[2] - u[2]), (c[0] + v[0], c[1] + v[1], c[2]), (c[0] + u[0], c[1] + u[1], c[2] + u[2]), (c[0] - v[0], c[1] - v[1], c[2])],
-                            "sprig" if rnd.random() < 0.3 else "leaf")
+        rng = np.random.default_rng(int(100 * (abs(x) + abs(y))))
+        n = int(3.1 * wide * high * thick)
+        t, w = rng.random(n) ** 0.9, rng.uniform(0, 2 * pi, n)
+        q = np.array([r(v) for v in t]) + 0.012 * np.sin(5 * w + 9 * t) - rng.random(n) ** 1.6 * 0.06
+        out = np.c_[np.cos(w), np.sin(w), t * 0.9]
+        self.leaves(np.c_[x + q * np.cos(w), y + q * np.sin(w), z + t * high], out / np.linalg.norm(out, axis=1)[:, None])
 
     def border(self, shape, z, dense=9.0, tall=(0.09, 0.22)):
         """Low bedding plants: loose rosettes of narrow leaves with a few pale flowers."""
@@ -717,7 +735,7 @@ def garden(o):
                     pts = list(r.exterior.simplify(0.03).coords)[:-1]
                     if Polygon(pts).exterior.is_ccw is False:
                         pts.reverse()
-                    o.hedge(pts, 0.34, 0.42, 430, closed=True)
+                    o.hedge(pts, 0.34, 0.42, closed=True)
                     o.border(r.buffer(-0.35), 0.07)
                     c = r.buffer(-0.02, join_style=2).simplify(0.4).exterior.coords
                     for x, y in list(c)[:-1]:
@@ -858,5 +876,5 @@ def build(key="hospital"):
     fronts(o)
     # Clipped hedges before the front, where later photographs show them.
     for a, b in (((4.1, -29.3), (9.0, -29.3)), ((9.9, -29.3), (16.6, -29.3)), ((-9.6, -29.9), (-4.1, -29.9))):
-        o.hedge([a, b], 0.55, 0.62, 520)
+        o.hedge([a, b], 0.55, 0.62)
     return o.group, mats, o.make()

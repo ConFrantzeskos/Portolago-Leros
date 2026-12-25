@@ -134,7 +134,7 @@ img.ink{mix-blend-mode:multiply;background:none}
 .credit{display:block;font-size:13px;opacity:.86;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .credit:hover{opacity:1;text-decoration-color:currentColor}
 .story-note{padding-top:18px}
-#story .look,.reel .look{display:block;width:100%;cursor:zoom-in;padding:0}
+#story .look,#island .look,.reel .look{display:block;width:100%;cursor:zoom-in;padding:0}
 .pull{text-align:center}
 .pull p{font:400 clamp(28px,3.2vw,58px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .pull p[lang=el]{font-size:clamp(18px,1.5vw,26px);font-style:italic;letter-spacing:0;line-height:1.4;color:var(--red);margin-bottom:.9em}
@@ -218,6 +218,32 @@ img.ink{mix-blend-mode:multiply;background:none}
 .lost .card:nth-child(n) h3{font-size:clamp(29px,2.7vw,50px)}
 .card .state{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:22px}
 .lost .card .state+h3{margin-top:6px}
+
+/* The rest of the island, still to come */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(44px,4.6vw,84px) var(--gap)}
+.next img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#d3c8bb}
+.next figcaption{display:flex;flex-direction:column;align-items:flex-start;margin-top:18px;font-size:16px;line-height:1.55}
+.state{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.next h3{font-size:clamp(26px,2vw,38px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);margin:6px 0}
+.next h3 i{font:600 13px/1 var(--sans);letter-spacing:0;color:var(--red);vertical-align:.55em;margin-right:.5em}
+.next .credit{margin-top:8px;color:inherit}
+.where{display:grid;grid-template-columns:1.12fr 1fr;gap:40px clamp(40px,7vw,130px);align-items:center;margin-top:clamp(70px,7vw,130px)}
+.where h3{font-size:clamp(30px,2.7vw,50px);line-height:1.08}
+.where ol{list-style:none;margin-top:22px}
+.where li{display:grid;grid-template-columns:34px 1fr;gap:0 4px;padding:13px 0 15px;border-top:1px solid var(--line);align-items:baseline}
+.where li b{font:600 13px/1 var(--sans);color:var(--red)}
+.where li span{font:400 22px/1.25 var(--serif)}
+.where li small{grid-column:2;font-size:16px;color:var(--muted);margin-top:3px}
+.isle svg{display:block;width:100%;height:auto;max-height:104vh;overflow:visible}
+.isle .note{text-align:center;margin-top:14px}
+.i-land{fill:#e2dac8;stroke:#aea68f;stroke-width:.9;stroke-linejoin:round}
+.i-lines{fill:none;stroke:#c6bca4;stroke-width:.7}
+.i-guns{fill:var(--red)}
+.i-place circle{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.i-town circle{fill:var(--ink)}
+.isle text{font:400 21px var(--serif);fill:var(--ink);paint-order:stroke;stroke:#ede7d8;stroke-width:4px;stroke-linejoin:round}
+.i-town text{font-style:italic;font-size:27px}
+.isle tspan{font:600 12px var(--sans);fill:var(--red)}
 
 /* History */
 .era{display:grid;grid-template-columns:1fr 2.6fr;gap:20px var(--gap);border-top:1px solid var(--ink);padding-top:22px}
@@ -344,6 +370,8 @@ dialog svg{width:24px;height:24px}
   .card,.card:is(:nth-child(-n+2),:nth-child(9),:nth-child(10),:nth-child(14),:nth-child(15)),.two .card{grid-column:span 3}
   .card:first-child,.two .card{grid-column:1/-1}
   .top{align-items:flex-start}
+  .next{grid-template-columns:1fr 1fr;gap:42px 20px}
+  .where{grid-template-columns:1fr}
   .facts .shot{display:none}
   .facts{order:1}
 }
@@ -353,6 +381,10 @@ dialog svg{width:24px;height:24px}
   .cover h1{font-size:22.4vw}
   .play i{width:66px;height:66px}
   .cards .card.card{grid-column:1/-1}
+  .next{grid-template-columns:1fr}
+  .isle text{font-size:29px;stroke-width:6px}
+  .i-town text{font-size:36px}
+  .isle tspan{font-size:19px}
   .two-up,.two-up.old{grid-template-columns:1fr;padding-left:0;padding-right:0}
   .two-up.old img.ink{padding:0 var(--edge)}
   .sheet{padding-left:0;padding-right:0}

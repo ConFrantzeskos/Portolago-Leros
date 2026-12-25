@@ -5,7 +5,7 @@ Sheet axes: x runs along the main front from its middle, y runs away from it int
 warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
-  (inferred) All heights. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
+  (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
 gonia-26, western customs office. Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
   shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
   The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
@@ -32,7 +32,7 @@ from kit import Body, Path, arch, casement, disc, ledge, rect, steps
 import materials as M
 
 SITES = {
-    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=3.61,
+    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=1.95,
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
     "gonia-26": dict(site="26", sheet=(0, 0), grid=(2272.659, -4068.959), turn=23.73, level=1.592,
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),

@@ -29,6 +29,8 @@ KERB, UP, FALL, CAMBER = 0.32, 0.13, 0.012, 0.018
 # OpenStreetMap way: whole width in metres, wall to wall
 WIDTH = {569134401: 16, 303513042: 14, 303513038: 14, 569134451: 14, 303513047: 11, 303513050: 11, 303513049: 11, 303513052: 11, 360599166: 11, 360599167: 11,
          303513037: 9, 303513045: 9, 303513046: 9, 303513051: 9, 360599171: 9, 569134450: 9, 976319991: 9, 976319992: 9, 976319995: 9, 569134462: 11, 619555362: 12, 1534646932: 9}
+# A way that runs through what stood in the 1930s. The planted beds before the Caserma Regina reach 17 m out from its front, so its street passed outside them.
+MOVED = {976319991: [(2570.9, -3544.2), (2586.0, -3553.1), (2589.0, -3558.6), (2610.1, -3659.3)]}
 # Kerbs of the four blocks in the centre
 SOUTH = [(2774.0, -3900.4), (2780.0, -3900.6), (2790.0, -3898.6), (2800.0, -3896.5), (2810.0, -3895.5), (2820.0, -3895.4), (2829.0, -3895.8), (2839.3, -3898.2), (2848.5, -3900.4), (2851.6, -3902.4), (2852.4, -3905.6), (2851.4, -3911.0),
          (2849.4, -3918.6), (2846.8, -3924.6), (2842.0, -3931.4), (2838.4, -3934.8), (2834.6, -3937.0), (2828.0, -3938.3), (2820.0, -3938.0), (2806.0, -3936.8), (2793.0, -3935.6), (2786.8, -3933.8), (2781.6, -3930.0), (2777.8, -3924.6), (2775.6, -3918.0), (2773.4, -3910.4), (2772.6, -3904.2)]
@@ -77,7 +79,7 @@ def lines(window):
     for f in json.loads((ROOT / "data" / "island" / "osm" / "roads.geojson").read_text())["features"]:
         w = WIDTH.get(f["properties"]["osm_way"])
         if w:
-            q = LineString([utm(*p[:2]) for p in f["geometry"]["coordinates"]]).simplify(0.3)
+            q = LineString(MOVED.get(f["properties"]["osm_way"]) or [utm(*p[:2]) for p in f["geometry"]["coordinates"]]).simplify(0.3)
             if q.intersects(window):
                 out.append((f["properties"]["osm_way"], w, q))
     out.append((0, 9, LineString([(2524.0, -3996.0), (2536.0, -3991.5), (2553.0, -3981.0), (2572.0, -3968.0), (2592.0, -3957.5)])))   # the shore road, where today's map breaks off
@@ -216,6 +218,9 @@ class Network:
         mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]))
         v, f = self.drape(self.walk, tread)
         mesh("Street • footpath", v, f, "walk", edge=far(v[:, :2]))
+        # Mortar under the kerbstones. They are straight and the footpath's edge is curved, and the slit between them opened on nothing.
+        v, f = self.drape(self.kerb.buffer(0.16).difference(self.road.buffer(0.03)), lambda p: tread(p) - 0.03)
+        mesh("Street • mortar", v, f, "walk", edge=far(v[:, :2]))
         # A cement edge that runs down into the earth wherever the paving stops at open ground.
         whole = shapely.unary_union([self.road, self.walk, self.kerb]).buffer(0.01)
         v, f = [], []
@@ -505,5 +510,5 @@ def palette():
 
     return dict(road=cement("Street cement", "gravel_concrete_04", "gravel_concrete", "9a9182", 0.75, "b9a98a", 0.84, 0.004, True),
                 walk=cement("Footpath cement", "granular_concrete", "brushed_concrete_2", "a0988a", 0.65, "b0a287", 0.78, 0.0025, True),
-                kerb=cement("Kerb cement", "gravel_concrete", "gravel_concrete_04", "e4dfd2", 0.45, "b9a98a", 0.80, 0.003, False),
+                kerb=cement("Kerb cement", "gravel_concrete", "gravel_concrete_04", "cdc6b6", 0.55, "b9a98a", 0.80, 0.003, False),
                 tar=M.paint("Bitumen joint", "4b4742", 0.6), score=M.paint("Scored joint", "5f5a51", 0.9), iron=M.paint("Gully iron", "2d2c2a", 0.6, 0.5))

@@ -60,7 +60,9 @@ class Tree:
         at = self.add("ShaderNodeTexCoord")
         m = self.add("ShaderNodeMapping")
         m.inputs["Scale"].default_value = (1 / size,) * 3
-        m.inputs["Rotation"].default_value = (turn, turn, turn)
+        # Turned about the upright axis only. The picture is thrown on to each face straight along x, y or z, so a turn about
+        # any other axis would not turn it but shear it, by half as much again or more.
+        m.inputs["Rotation"].default_value = (0, 0, turn)
         m.inputs["Location"].default_value = shift
         self.link(at, m.inputs[0], "Object")
         out = []
@@ -187,7 +189,7 @@ def surface(name, scan, hexa=None, keep=0.8, relief=0.8, height=0.008, size=None
     """A scanned ground or paving surface. A second copy at another angle hides the repeat."""
     t = Tree(name)
     at = t.place()
-    one, two = t.scan(scan, size, turn), t.scan(scan, (size or SIZE[scan]) * 1.37, turn + 0.9, (0.37, 0.61, 0.2))
+    one, two = t.scan(scan, size, turn), t.scan(scan, (size or SIZE[scan]) * 1.37, turn + 0.35, (0.37, 0.61, 0.2))
     pick = t.ramp(t.noise(at, 0.35, 4, 0.6).outputs[0], 0.44, 0.56)
     if turn is None or scan in ("marble_01", "granite_tile", "sandstone_blocks_08", "precast_stone_paving", "wood_table_001"):
         diff, ro, disp = one

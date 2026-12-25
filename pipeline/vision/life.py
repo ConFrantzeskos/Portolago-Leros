@@ -154,6 +154,14 @@ class Kit:
         q = np.array([np.asarray(at, float) + r * ring + h * z for r, h in profile])
         self.grid(q, (lambda i, j: look(i)) if callable(look) else look, True)
 
+    def join(self, other, move=lambda v: v):
+        """Take in everything another kit has gathered, moved on the way."""
+        slots = [self.slot(k) for k in other.looks]
+        self.v += [move(v) for v in other.v]
+        self.f += [tuple(i + self.n for i in q) for q in other.f]
+        self.m += [slots[i] for i in other.m]
+        self.n += other.n
+
     def slab(self, points, a, b, look, axis=1):
         """An outline in the two other axes, thick from a to b along one axis."""
         p = np.asarray(points, float)
@@ -1042,13 +1050,20 @@ def cars(which=None):
 
 # ---------------------------------------------------------------- bicycle and handcart
 
-def bicycle(lady=False, colour="1b1c1d"):
-    """A roadster with 28-inch wheels and rod brakes, 1.80 m long, upright and facing +x. Lean it with about 12 degrees of roll."""
-    k = Kit()
+def bicycle(lady=False, colour="1b1c1d", steer=34.0, lean=0.0, stand="rear"):
+    """A parked roadster with 28-inch wheels and rod brakes, 1.80 m long, facing +x with its wheels on z = 0.
+
+    steer    how far the front wheel has fallen to one side, in degrees, + to the rider's left. The bars, fork, guard and lamp go with it.
+             Nobody's wheel stays straight when the bicycle is let go.
+    lean     degrees, + to the rider's right
+    stand    "rear", two legs from the back axle that lift the wheel off the ground; "side", a prop on the left, so lean is negative;
+             None when it leans against something"""
+    k, front = Kit(), Kit()     # front is all that turns with the bars
     paint, chrome, rubber, leather = enamel(f"Cycle {colour}", colour, 0.12, 0.0, 0.5, 0.25, 0.8), metal("Nickel", "aaa598", 0.26, 0.12), dull("Cycle tyre", "2e2b27", 0.8, 0.18, 0.0, 0.5), dull("Saddle leather", "412d20", 0.45, 0.1, scale=25)
     r, a, b = 0.350, 0.56, -0.56
     bb, seat_, head, low = V(-0.115, 0, 0.29), V(-0.265, 0, 0.80), V(0.36, 0, 0.87), V(0.395, 0, 0.74)
     for x in (a, b):
+        whole, k = k, front if x > 0 else k
         t = np.linspace(0, 2 * pi, 57)[:-1]
         k.tube([(x + (r - 0.017) * cos(u), 0, r + (r - 0.017) * sin(u)) for u in t], 0.0185, rubber, 9, True, up=(0, 1, 0))
         k.turned([(r - 0.034, -0.014), (r - 0.022, -0.016), (r - 0.026, 0), (r - 0.022, 0.016), (r - 0.034, 0.014), (r - 0.038, 0), (r - 0.034, -0.014)], chrome, (x, 0, r), (0, 1, 0), 56)
@@ -1067,6 +1082,7 @@ def bicycle(lady=False, colour="1b1c1d"):
         e = V(*q[-1][3]) if x < 0 else V(*q[0][3])
         for s in (-1, 1):
             k.tube([(x, s * 0.05, r), (e[0], s * 0.026, e[2])], 0.0025, chrome, 4)
+        k = whole
     tube = lambda p, q, w, look=paint: k.tube([p, q], w, look, 9)
     tube(bb, seat_, 0.0145)
     tube(bb, low, 0.0150)
@@ -1078,7 +1094,7 @@ def bicycle(lady=False, colour="1b1c1d"):
     for s in (-1, 1):
         k.tube([(bb[0], s * 0.028, bb[2]), (bb[0] - 0.09, s * 0.040, bb[2] + 0.008), (b, s * 0.055, r)], 0.0090, paint, 7)
         k.tube([(seat_[0], s * 0.012, seat_[2] - 0.02), (b, s * 0.055, r)], 0.0070, paint, 7)
-        k.tube(spline([(low[0] + 0.010, s * 0.028, low[2] - 0.05), (0.435, s * 0.045, 0.62), (0.470, s * 0.050, 0.47), (a, s * 0.050, r)], 12), np.linspace(0.0125, 0.007, 12), paint, 8)
+        front.tube(spline([(low[0] + 0.010, s * 0.028, low[2] - 0.05), (0.435, s * 0.045, 0.62), (0.470, s * 0.050, 0.47), (a, s * 0.050, r)], 12), np.linspace(0.0125, 0.007, 12), paint, 8)
         # Pedal and crank.
         d = V(0.12, 0, -0.12) * s
         k.tube([bb + V(0, s * 0.055, 0), bb + d + V(0, s * 0.070, 0)], 0.0085, chrome, 7)
@@ -1086,11 +1102,11 @@ def bicycle(lady=False, colour="1b1c1d"):
         k.box(c[0] - 0.035, c[0] + 0.035, c[1] - 0.045, c[1] + 0.045, c[2] - 0.010, c[2] + 0.010, rubber, 0.004)
         # Handlebar half, with grip and rod brake lever under it.
         h = spline([(0.335, 0, 1.00), (0.345, s * 0.10, 1.005), (0.350, s * 0.235, 1.03), (0.275, s * 0.265, 1.035), (0.150, s * 0.262, 1.010)], 22)
-        k.tube(h, 0.0110, chrome, 8)
-        k.tube(h[-7:], 0.0165, rubber, 9)
-        k.tube(h[4:] - V(0, 0, 0.030), 0.0040, chrome, 5)
+        front.tube(h, 0.0110, chrome, 8)
+        front.tube(h[-7:], 0.0165, rubber, 9)
+        front.tube(h[4:] - V(0, 0, 0.030), 0.0040, chrome, 5)
     k.turned([(0, -0.04), (0.022, -0.038), (0.022, 0.038), (0, 0.04)], paint, bb, (0, 1, 0), 14)
-    k.tube([head + V(-0.010, 0, 0.05), (0.335, 0, 1.00)], 0.0125, chrome, 9)
+    front.tube([head + V(-0.010, 0, 0.05), (0.335, 0, 1.00)], 0.0125, chrome, 9)
     k.tube([seat_, seat_ + V(-0.030, 0, 0.115)], 0.0120, chrome, 9)
     # Chain case, ring and chain in one flat pan.
     pan = fillet([(bb[0] + 0.115, bb[2] - 0.10), (bb[0] + 0.115, bb[2] + 0.10), (b + 0.02, r + 0.055), (b - 0.055, r), (b + 0.02, r - 0.055)], [0.09, 0.09, 0.04, 0.045, 0.04])
@@ -1104,13 +1120,49 @@ def bicycle(lady=False, colour="1b1c1d"):
         k.tube([(-0.39 + 0.016 * cos(t), s * 0.062 + 0.016 * sin(t), 0.860 + 0.07 * t / (8 * pi)) for t in np.linspace(0, 8 * pi, 57)], 0.0025, chrome, 4)
         k.tube([(-0.41, s * 0.062, 0.858), (-0.29, s * 0.020, 0.882), (-0.14, s * 0.008, 0.925)], 0.0045, chrome, 5)
     # Lamp and carrier.
-    k.turned([(0, -0.05), (0.020, -0.045), (0.036, -0.015), (0.038, 0.0), (0.030, 0.008), (0, 0.012)], chrome, (0.425, 0, 0.915), (1, 0, -0.08), 18)
+    front.turned([(0, -0.05), (0.020, -0.045), (0.036, -0.015), (0.038, 0.0), (0.030, 0.008), (0, 0.012)], chrome, (0.425, 0, 0.915), (1, 0, -0.08), 18)
     for s in (-1, 1):
         k.tube([(-0.30, s * 0.05, 0.735), (-0.72, s * 0.06, 0.745), (-0.74, s * 0.045, 0.745)], 0.0045, chrome, 5)
         k.tube([(-0.62, s * 0.06, 0.742), (b, s * 0.058, r)], 0.0040, chrome, 5)
     for x in np.linspace(-0.36, -0.72, 5):
         k.tube([(x, -0.055, 0.742), (x, 0.055, 0.742)], 0.0032, chrome, 5)
-    return [k.object("Life • Bicycle" + (" (lady's)" if lady else ""))]
+    # Turn the steering about its own sloping axis.
+    foot = low + V(0.012, 0, -0.045)
+    u = head + V(-0.012, 0, 0.055) - foot
+    u /= np.linalg.norm(u)
+    w = radians(steer)
+
+    def swing(v):
+        v = np.asarray(v, float) - foot
+        return foot + v * cos(w) + np.cross(u, v) * sin(w) + (v @ u)[:, None] * u * (1 - cos(w))
+    k.join(front, swing)
+    # Set it down: the front wheel on the ground, the back one on the ground or lifted by its stand.
+    t = np.linspace(0, 2 * pi, 361)
+    rim = lambda x: np.stack([x + r * np.cos(t), 0 * t, r + r * np.sin(t)], 1)
+    fore, back, lift, roll, pitch, up = swing(rim(a)), rim(b), 0.025 if stand == "rear" else 0.0, radians(lean), 0.0, 0.0
+
+    def pose(v):
+        x, y, z = np.asarray(v, float).T
+        x, z = x * cos(pitch) + z * sin(pitch), z * cos(pitch) - x * sin(pitch)
+        return np.stack([x, y * cos(roll) - z * sin(roll), y * sin(roll) + z * cos(roll) + up], 1)
+    for _ in range(6):
+        f, g = pose(fore)[:, 2].min(), pose(back)[:, 2].min() - lift
+        pitch += (f - g) / (a - b)
+        up -= pose(back)[:, 2].min() - lift
+    k.v = [pose(v) for v in k.v]
+    bar = metal("Stand", "6d6a62", 0.42, 0.3)
+    if stand == "rear":
+        for s in (-1, 1):
+            hub, toe = pose([(b, s * 0.060, r)])[0], V(b + 0.075, s * 0.135, 0.009)
+            k.tube([hub + V(0, 0, 0.022), hub + (toe - hub) * 0.12, toe + V(0, 0, 0.05), toe], [0.010, 0.0085, 0.0085, 0.0085], bar, 8)
+            k.tube([toe + V(-0.045, s * 0.004, 0), toe + V(0.045, -s * 0.004, 0)], 0.009, bar, 8)
+        low_ = [V(b + 0.066, s * 0.122, 0.075) for s in (-1, 1)]
+        k.tube(low_, 0.0075, bar, 8)
+    elif stand == "side":
+        top_, toe = pose([(-0.40, 0.050, r - 0.030)])[0], pose([(-0.40, 0.050, r - 0.030)])[0] * V(1, 1, 0) + V(0.035, 0.155, 0.008)
+        k.tube([top_, top_ + (toe - top_) * 0.5, toe], [0.0095, 0.008, 0.008], bar, 8)
+        k.tube([toe - V(0.012, 0.010, 0), toe + V(0.020, 0.030, 0)], 0.009, bar, 8)
+    return [k.object(f"Life • Bicycle {colour} {steer:.0f}" + (" (lady's)" if lady else ""))]
 
 
 def handcart():
@@ -1345,12 +1397,8 @@ def bench(long=1.90):
     return [k.object("Life • Bench")]
 
 
-def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
-    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top."""
-    rnd = np.random.default_rng(seed)
-    k = Kit()
-    core = dull("Hedge core", "2a3320", 0.95, 0.05, scale=18)
-    k.box(0.03, length - 0.03, -wide / 2 + 0.05, wide / 2 - 0.05, 0.02, high - 0.05, core, 0.10)
+def hedge_leaf():
+    """A small dusty evergreen leaf that lets some light through, each one its own green."""
     def make(full):
         t = M.Tree(full)
         g = t.add("ShaderNodeNewGeometry")
@@ -1364,7 +1412,16 @@ def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
         t.link(b, m.inputs[2])
         t.link(m, t.out.inputs[0])
         return t.mat
-    look = pick("Hedge leaf", make)
+    return pick("Hedge leaf", make)
+
+
+def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
+    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top."""
+    rnd = np.random.default_rng(seed)
+    k = Kit()
+    core = dull("Hedge core", "2a3320", 0.95, 0.05, scale=18)
+    k.box(0.03, length - 0.03, -wide / 2 + 0.05, wide / 2 - 0.05, 0.02, high - 0.05, core, 0.10)
+    look = hedge_leaf()
     # Leaves on each face, by area.
     faces = [((0, -wide / 2, 0), (length, 0, 0), (0, 0, high), (0, -1, 0)), ((0, wide / 2, 0), (length, 0, 0), (0, 0, high), (0, 1, 0)), ((0, -wide / 2, high), (length, 0, 0), (0, wide, 0), (0, 0, 1)),
              ((0, -wide / 2, 0), (0, wide, 0), (0, 0, high), (-1, 0, 0)), ((length, -wide / 2, 0), (0, wide, 0), (0, 0, high), (1, 0, 0))]

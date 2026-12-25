@@ -163,7 +163,7 @@ def ring(scene, matrix):
     c.objects.link(o)
     o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
-    lay(c, "1938", kinds(life.bicycle(False, "1b1c1d")), home @ at(x, y, FLOOR, t, 12))
+    lay(c, "1938", kinds(life.bicycle(False, "1b1c1d", -21, 12, None)), home @ at(x, y, FLOOR, t))
 
     # September 1943: British and Italians hold the town together.
     c, k = year("lago-28")
@@ -221,7 +221,7 @@ def ring(scene, matrix):
     c.objects.link(o)
     o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
-    lay(c, "1948", kinds(life.bicycle(True, "4d5b4a")), home @ at(x, y, FLOOR, t + 180, -12))
+    lay(c, "1948", kinds(life.bicycle(True, "4d5b4a", 27, -12, None)), home @ at(x, y, FLOOR, t + 180))
     print("SETS", [len(q.objects) for q in bpy.data.collections if q.name.startswith("Set • ")], flush=True)
 
 

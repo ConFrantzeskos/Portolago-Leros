@@ -9,6 +9,8 @@ What governs each part
 - The plan: the 1:500 site plan on the same sheet (dated Rodi 1934): low front ranges about 3 m ahead of the main block with rounded
   inner ends, two passages, three rounded bays at the back, end wings with rounded backs, and planted beds in front.
   It gives the 67.5 x 14 m of the mapped building.
+- The ground: the town plan of 1934 crosses the whole block with one contour line and gives spot heights of 4.70 and 5.90 m, so it was close to level. The present
+  survey rises to 8.5 m at the north end, over trees and later building. The front looks east over a street to the square with the monument to the fallen.
 - Portal, steps and rounded corners: the photograph of the building as built (same book, PDF 270). Dark smooth stone in three
   deep bays under one heavy moulded lintel, a broad flight of low steps, two thin bands that wrap the corners.
 Not built here: the long side ranges round the football field, which the plan draws as additions.
@@ -29,8 +31,8 @@ from hospital import settle, Works, common
 from kit import Body, Path, ashlar, casement, disc, ledge, rect
 import materials as M
 
-SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), turn=101.841, level=8.736,
-                        plot=[(-36, -18), (36, -18), (36, 9), (-36, 9)], street=[(-36, -26), (36, -26), (36, -18), (-36, -18)])}
+SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), turn=101.841, level=5.05,
+                        plot=[(-36, -18), (36, -18), (36, 9), (-36, 9)], grade=[(-54, -48, 50, 34, 4.70, 5.40)])}
 AM = dict(day="1939-03-21", hour=9.25, sky="blue")
 VIEWS = dict(
     front=dict(at=(18.5, -27.0, 1.65), to=(-3.5, -3, 3.9), lens=28, **AM),
@@ -468,7 +470,7 @@ def forecourt(o):
         pts = list(r.exterior.simplify(0.03).coords)[:-1]
         if not Polygon(pts).exterior.is_ccw:
             pts.reverse()
-        o.hedge(pts, 0.36, 0.45, 430, closed=True)
+        o.hedge(pts, 0.36, 0.45, closed=True)
         o.border(r.buffer(-0.35), 0.06)
     o.beds.slab(box(-2.49, -17.2, 2.49, -5.4), -0.15, 0.045, "slabs")
 

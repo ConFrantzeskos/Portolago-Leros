@@ -14,22 +14,31 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
-## 1. Now: the quay in front of the barracks
+## 1. Now: level ground, the headland, the hedges and the bicycles
 
-Pull, and build the town again as in section 5. What has changed:
+Your notes on the first 78 pictures were right, and most of them are answered here. Pull and build the town again as in section 5 of `SECOND_MACHINE.md`. The ground itself has changed, so the far hills must be shaped again too: build, run the `hills.py` command that the first build names, then build a second time. What has changed:
 
-- The sea wall in front of the sailors' barracks, round the head and east as far as the town hall is now a sheer quay with deep water at its foot. Loose rock begins opposite the town hall and ends at the second jetty.
-- `alive/scenes/` was missing from the repository, so nothing that moves by itself could be made. It is there now.
-- `farm.py` counts what failed and says so at the end, tries a shot by its name again, and rebuilds a developed picture that is missing. `cut.py` stops at a clip that is too short or missing.
+- **The ground meets the buildings.** The Caserma Regina and its block are level with the street, as the town plan of 1934 shows. The naval store comes down to its yard. The barracks forecourt is level behind as well as in front. Every outer wall and forecourt now goes down to the pavement or the earth beside it, so nothing should hang. Steep banks are laid back to about 29 degrees, which ends the stretched earth in front of the Casa Rossa.
+- **The headland by the school** is a sheer quay with a square end, and the shore beyond it is natural rock and sand, as three Italian plans draw it. The modern marina, breakwater and boatyard are gone. The green sheet on the water, the slabs along the far shore and the trees standing in the sea should have gone with them.
+- **Hedges** are leaves over a dark heart, clipped round at the corners, where they were black boxes.
+- **Bicycles** stand as they do in life: front wheel turned, leaning on a side stand or against something.
+- **Kerbs** are a shade darker, and the slit between kerbstone and footpath is closed.
+- **Scanned surfaces laid at an angle** were being skewed as well as turned, in gravel, earth, plaster and stone all over the town. They now turn without stretching. Gravel on a bank should look like gravel. If you see streaks anywhere, it is something else, so please report it.
+- `farm.py` measures every picture for perfectly black points, which is how the black hills showed themselves. Over 0.1 per cent it takes the picture again, and after a second failure it stops that picture and says so. If your own guard is still in your copy of `farm.py` or `shoot.py`, put it aside before you pull and use this one, or say in your report why yours is better.
 
-Then make these again, first round settings, and move the old ones to `old/`:
+Move these to `old/` and make them again at first round settings (`samples=128`), because `farm.py` keeps what is finished:
+
+- views of `regina`, `hospital`, `barracks`, `warehouse`, `casarossa`, `gonia`, `mattantou`, `club`, `airmen`, `querini`, and `palazzina-06`, `market-1-tower`, `customs-corner`, `school-sea`
+- stills `lago-03`, `lago-04`, `lago-05`, `lago-10`, `lago-20`, `lago-33`, `lago-39` and `lago-42`
 
 ```bash
 bl/bin/python repo/pipeline/vision/farm.py town/town.blend out photos views samples=128
 ```
 
-`farm.py` keeps what is finished, so move these out of the way first: every view of `barracks`, `warehouse`, `casarossa`, `gonia` and `club`, and the stills `lago-04`, `lago-05`, `lago-20`, `lago-33`, `lago-39` and `lago-42`.
+Then go on with `alive walks film views` as before. Those are needed to find faults in motion, whatever the still pictures look like.
 
-After that, go on with `alive walks film views` as before. Those are needed to find faults in motion, whatever the still pictures look like.
+Look hardest at: the foot of every wall, the join between kerb and forecourt, the headland from the water and from the air, the natural shore east of it, and hedges close to.
 
-Faults in the first photographs that are being put right here, so there is no need to report them again: the bank of earth in front of the Caserma Regina, the dark slabs and the green sheet on the far shore of `lago-42`, hard bedding and burning lamps in the dormitory, hair-like marks on the plaster of the market, flat church stone, plain roads and roofs, kerbs too white, goods without labels, and smooth lemons.
+Still being put right here, so no need to report again: flat church stone, plain roads and roofs, hard bedding and burning lamps in the dormitory, hair-like marks on the plaster of the market, goods without labels, smooth lemons, crates and sandbags all alike, and the empty lower half of `lago-36`.
+
+**Coming next:** thirteen places elsewhere on the island, each a small scene of its own, for the part of the page called "The rest of Leros". A line here will say when they are ready.

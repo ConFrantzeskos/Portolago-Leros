@@ -25,7 +25,7 @@ from develop import develop, meter
 from pictures import ALIVE, FILM, STORY, WALKS, called
 
 # What goes to the server besides media/.
-PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv")
+PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "models/*.jpg")
 FAILED = []
 SIZES = ((2880, "", 90), (1600, "-1600", 88), (800, "-800", 86))
 

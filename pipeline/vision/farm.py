@@ -96,10 +96,19 @@ def one(scene, spec, t, width, samples, to):
     scene.frame_set(1 + round(t * 24))
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
-    bpy.ops.render.render(write_still=True)
-    a = shoot.read(exr)
-    exr.unlink()
-    far().unlink(missing_ok=True)
+    # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture
+    # has had more than 0.007 per cent of such points, and the bad ones had over two per cent.
+    for turn in range(2):
+        bpy.ops.render.render(write_still=True)
+        a = shoot.read(exr)
+        exr.unlink()
+        far().unlink(missing_ok=True)
+        black = float((a[..., :3] == 0).all(-1).mean())
+        if black < 0.001:
+            break
+        print(f"BLACK {spec['name']} {black:.1%}, turn {turn + 1}", flush=True)
+    else:
+        raise RuntimeError(f"{black:.1%} of the picture is perfectly black: close Blender and start again")
     np.savez_compressed(to.with_suffix(".npz"), rgb=a.astype(np.float16))
     return a
 

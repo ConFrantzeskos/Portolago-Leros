@@ -628,6 +628,9 @@ def grounds(group, mats):
     walks = box(-26.0, -17.2, 16.6, 12.4).difference(unary_union(BEDS).buffer(0.02)).difference(apron)
     g.slab(walks, -0.06, 0.004, "path")
     g.slab(apron.difference(house), -0.05, 0.012, "pave")
+    # Its edge is a course of stone that goes down past the street, which lies lower than the garden.
+    whole = unary_union([walks, apron, *BEDS]).buffer(0.03)
+    g.slab(whole.difference(whole.buffer(-0.24)).difference(unary_union(BEDS).buffer(0.03)).difference(house), -0.75, -0.008, "kerb")
     # Court of 23.77 by 10.97 m on red clay, lines in tape.
     x0, y0, x1, y1 = COURT
     g.slab(box(x0, y0, x1, y1), -0.08, 0.010, "clay")
