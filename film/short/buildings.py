@@ -58,8 +58,10 @@ def main():
         sound = sounds / f"{key}-{frames}.wav"
         if not sound.exists():
             subprocess.run([sys.executable, str(HERE / "walks.py"), str(sound), f"{frames / 24:.3f}", key], check=True)
+        wide = max(cut.probe(f)[1] for f in files)
         done = subprocess.run([sys.executable, str(HERE / "cut.py"), "walk", key, str(clips), str(out), "--shots", ",".join(f.stem for f in files), "--title", title,
-                               *(["--subtitle", sub] if sub else []), "--sound", str(sound), "--lufs", "-19", "--preset", "medium"])
+                               *(["--subtitle", sub] if sub else []), "--sound", str(sound), "--lufs", "-19", "--preset", "medium",
+                               "--size", str(3840 if wide >= 3840 else 1920)])
         print("BUILDING", key, round(frames / 24), "s", "ok" if done.returncode == 0 else "FAILED", flush=True)
     print("NOT ALL CLIPS WERE THERE\n  " + "\n  ".join(short) if short else "ALL CLIPS WERE THERE", flush=True)
 

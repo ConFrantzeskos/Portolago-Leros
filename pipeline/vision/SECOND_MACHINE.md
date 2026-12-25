@@ -82,21 +82,37 @@ bl/bin/python repo/pipeline/vision/farm.py town/town.blend out test
 
 The first picture waits several minutes while the renderer compiles itself for the graphics chip. `out/test` then holds seven developed pictures and one full-size key picture, and `out/farm.log` the seconds each took. Look at every picture against the five points at the top of `REALISM.md`. Look above all for anything that belongs to the building of the town and not to the town: ground or plants through floors and walls, missing buildings, bare white or magenta surfaces, windows without rooms, lamps burning by day. Report what you see, with times, and send the pictures to the user.
 
-If they hold up, start the long run in the background:
+There is no deadline, and quality is the key. The work goes in two rounds.
+
+**The first round finds faults.** If the test pictures hold up, start it in the background:
 
 ```bash
 bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film alive walks views stills
 ```
 
-It can be stopped and started again at any time and keeps what is finished. Clips are built beside it. The film needs about 155 key pictures and the walks about 450. If a full-size one took under 40 seconds, render the film alone first with `samples=128 dense=2`, which puts a second key picture between every two and gives cleaner motion, then the rest with the defaults.
-
-Each finished clip leaves a sheet of frames in `out/review`. Look at every sheet. A shot fails for doubled edges, smears, a jump in brightness, a cropped subject, or anything later than the year on its caption. To redo one, delete its folder in `out/keys` and its clip, and run `farm.py` with its name. Keep a list of what failed and why.
+It can be stopped and started again at any time and keeps what is finished. The film needs about 155 key pictures and the walks about 450. Clips are built beside them, and each finished clip leaves a sheet of frames in `out/review`.
 
 `alive` makes what moves by itself: the marsh, the basil, the loaf, the flying boat, the cars and the flag. It lays them into `lago-02`, `lago-05`, `lago-06`, `lago-09`, `lago-18`, `lago-29`, `lago-33` and `lago-35`. Its messages go to `out/alive.log`.
 
+Look at every sheet, and at every still at full size. Judge each as a photograph taken in 1938 and ask what gives it away. Write it all down in `faults.md` in the folder, a line for each picture, with where in the frame it is:
+
+- in motion: doubled edges, smears, a jump in brightness, a cropped subject;
+- in the picture: a surface too even or too clean, an edge too sharp, a pattern that repeats, plants that look cut out, anything that floats or cuts through something else, an empty foreground, shade that is black or grey;
+- in the history: anything later than the year on its caption.
+
+Then stop. Show the user the sheets, the worst faults and the times, and wait for word. The faults are put right in the repository, so the second round starts from a better town.
+
+**The second round makes the finished pictures.** Once the user says to go on, pull, build the town again as in section 5, and run it into a new folder, twice as wide, with four times the light and twice the key pictures:
+
+```bash
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend final film alive walks views stills scale=2 dense=2 samples=256
+```
+
+It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`film alive`, then `walks`, then `views stills`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
+
 ## 7. The film and the page
 
-Once every clip is in `out/keys/clips`, pull again, then, from the folder:
+Do this after each round, so that the film can be judged as a film: with `out` after the first, and with `final` in its place after the second. From the folder:
 
 ```bash
 export PATH="$PWD/out/tools:$PATH"
@@ -106,6 +122,8 @@ reelenv/bin/python repo/film/short/cut.py film out/keys/clips out/page --sound o
 reelenv/bin/python repo/film/short/buildings.py out/keys/clips out/page
 reelenv/bin/python repo/film/site/pack.py out out/page
 ```
+
+For the second round add `--size 3840` to the line that makes the film. That writes a master in 4K beside the sizes the page uses. The building films do so by themselves.
 
 `check` names any shot that is missing or too short. Add `--tongue it` or `--tongue el` and another output folder for the titles in Italian and Greek. There is no music in any of it, and none is to be added.
 

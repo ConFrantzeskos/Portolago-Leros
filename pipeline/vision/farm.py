@@ -5,6 +5,7 @@ BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [li
 BL is the Python that holds bpy. what is any of: test film alive walks views stills, or the names of single shots; all of them, in
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
+scale=2 makes everything twice as wide, clips included, for a master in 4K.
 dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun.
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
@@ -108,8 +109,10 @@ def develop_to(a, spec, path):
 class Clips:
     """Builds clips beside the renderer, one at a time, on the processor."""
 
-    def __init__(self, out, python):
+    def __init__(self, out, python, scale=1.0):
         self.out, self.python, self.queue, self.run, self.name = out, python, [], None, None
+        # A picture twice as wide needs four times the memory, so fewer are drawn at once.
+        self.width, self.jobs = round(1920 * scale / 32) * 32, max(1, int(max(2, min(6, os.cpu_count() // 3)) / max(1, scale) ** 1.5))
         tools = out / "tools"
         tools.mkdir(exist_ok=True)
         if not (tools / "ffmpeg").exists():
@@ -139,7 +142,7 @@ class Clips:
         if self.queue:
             self.name, self.t = self.queue.pop(0), time.time()
             with open(self.out / "clips.log", "a") as log:
-                self.run = subprocess.Popen([self.python, str(Path(__file__).with_name("reel.py")), str(self.out / "shots.json"), str(self.out / "keys"), self.name, "size=1920", f"jobs={max(2, min(6, os.cpu_count() // 3))}"], stdout=log, stderr=log, env=self.env)
+                self.run = subprocess.Popen([self.python, str(Path(__file__).with_name("reel.py")), str(self.out / "shots.json"), str(self.out / "keys"), self.name, f"size={self.width}", f"jobs={self.jobs}"], stdout=log, stderr=log, env=self.env)
 
     def finish(self):
         while self.queue or self.run:
@@ -211,7 +214,7 @@ def main():
     (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
     stage(scene, sites)
-    clips, made = Clips(out, python), 0
+    clips, made = Clips(out, python, float(opts.get("scale", 1))), 0
     for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
         clips.step()
         t0, width = time.time(), round(width * float(opts.get("scale", 1)) / 32) * 32

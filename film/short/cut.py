@@ -6,7 +6,7 @@ python cut.py walk KEY CLIPS OUT --shots name,name,... [--sound walk.wav]
                    [--title "School" --subtitle "Rodolfo Petracco, 1934"]
 
 The film takes one clip for each shot of pipeline/vision/lago.py, with the joins and the words given there. It writes
-film/portolago-film.mp4, portolago-film-720.mp4 and portolago-film.jpg. A walk writes walks/KEY.mp4 and KEY.jpg. These are the names
+film/portolago-film.mp4, portolago-film-720.mp4 and portolago-film.jpg, and with --size 3840 portolago-film-4k.mp4 too. A walk writes walks/KEY.mp4 and KEY.jpg. These are the names
 the page in film/site looks for, so OUT can be its media folder.
 
 Each clip is read one frame at a time and passed to the encoder untouched, except under a title, a fade or a
@@ -422,20 +422,28 @@ def walk_frames(paths, counts, size):
         tail = kept
 
 
+def sizes(path, size, crf):
+    """The film at the width asked for. A wider one is a master, and the page's own size is made from it."""
+    whole = [(path, min(size.w, 1920), min(size.h, 1080), crf)]
+    return [(path.with_stem(path.stem + "-4k"), size.w, size.h, crf - 1), *whole] if size.w > 1920 else whole
+
+
 def encode(source, total, size, titles, up, out_at, outputs, wav, poster, args):
     """Add titles and fades, write the poster and the films. out_at is the frame by which the picture is black."""
     outputs[0][0].parent.mkdir(parents=True, exist_ok=True)
     tags = "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,setsar=1"
-    graph = f"[0:v]{tags}" + (",split=2[v0][s];[s]scale=" + f"{outputs[1][1]}:{outputs[1][2]}:flags=lanczos[v1]" if len(outputs) > 1 else "[v0]")
+    n = len(outputs)
+    graph = f"[0:v]{tags}" + (f",split={n}[v0]" + "".join(f"[s{i}]" for i in range(1, n)) if n > 1 else "[v0]")
+    graph += "".join(f";[s{i}]scale={outputs[i][1]}:{outputs[i][2]}:flags=lanczos[v{i}]" for i in range(1, n))
     command = [FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{size.w}x{size.h}", "-framerate", str(FPS), "-i", "-"]
     command += ["-i", str(wav)] if wav else []
     command += ["-filter_complex_threads", "2", "-filter_complex", graph]
     small = max(1, args.threads // 3)
     temps = [p.with_name(f".{p.stem}.part.mp4") for p, *_ in outputs]
-    for i, (_, _, _, crf) in enumerate(outputs):
+    for i, (_, wide, _, crf) in enumerate(outputs):
         threads = args.threads if len(outputs) == 1 else small if i else max(1, args.threads - small)
         command += ["-map", f"[v{i}]"] + (["-map", "1:a", "-c:a", "aac", "-b:a", "256k", "-ar", str(RATE)] if wav else [])
-        command += ["-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-refs", "4", "-preset", args.preset, "-crf", str(crf), "-pix_fmt", "yuv420p", "-g", "48", "-threads", str(threads),
+        command += ["-c:v", "libx264", "-profile:v", "high", "-level:v", "5.1" if wide > 1920 else "4.1", "-refs", "4", "-preset", args.preset, "-crf", str(crf), "-pix_fmt", "yuv420p", "-g", "48", "-threads", str(threads),
                     "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-map_metadata", "-1", "-movflags", "+faststart", "-f", "mp4", str(temps[i])]
     pipe = subprocess.Popen(command, stdin=subprocess.PIPE)
     n = 0
@@ -487,7 +495,7 @@ def survey(clips):
         words = []
         if got[0] != c.n:
             words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
-        if got[1:3] != (1920, 1080):
+        if got[1] < 1920 or got[1] * 9 != got[2] * 16:
             words.append(f"{got[1]} x {got[2]}")
         if abs(got[3] - FPS) > 0.01:
             words.append(f"{got[3]:g} frames a second")
@@ -517,7 +525,7 @@ def main():
         p.add_argument("--poster-only", action="store_true", help="write the poster and nothing else")
         p.add_argument("--lufs", type=float, default=LOUD, help="loudness, -20 unless given")
         p.add_argument("--threads", type=int, default=6)
-        p.add_argument("--size", type=int, default=1920, help="width, for quick tests")
+        p.add_argument("--size", type=int, default=1920, help="width: 3840 for a master in 4K beside the usual sizes, less for quick tests")
         p.add_argument("--preset", default="slow", help="x264 preset, for quick tests")
         p.add_argument("--crf", type=float, default=17)
         if name == "film":
@@ -546,7 +554,8 @@ def main():
         poster = round(next(c.start + c.n * 0.6 for c in CUTS if c.name == lago.POSTER) if args.poster is None else args.poster * FPS), folder / "portolago-film.jpg"
         titles = film_titles(size, args.tongue)
         up, out_at = FADE_UP, (BLACK - FADE_OUT, BLACK)
-        outputs = [(folder / "portolago-film.mp4", size.w, size.h, args.crf), (folder / "portolago-film-720.mp4", size.w // 3 // 2 * 4, size.h // 3 // 2 * 4, args.crf + 3)]
+        outputs = sizes(folder / "portolago-film.mp4", size, args.crf)
+        outputs.append((folder / "portolago-film-720.mp4", min(size.w, 1920) // 3 // 2 * 4, min(size.h, 1080) // 3 // 2 * 4, args.crf + 3))
         start = max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) if args.poster_only else 0
         source, first = film_frames(args.clips, size, found, start), CUTS[start].start
     else:
@@ -562,7 +571,7 @@ def main():
         lines = [(typeset(t), s) for t, s in ((args.title, 1.0), (args.subtitle, 0.78)) if t]
         titles = [Title(lines, 12, 4 * FPS, size)] if lines else []
         up, out_at = WALK_UP, (total - WALK_OUT, total)
-        outputs = [(folder / f"{args.key}.mp4", size.w, size.h, args.crf)]
+        outputs = sizes(folder / f"{args.key}.mp4", size, args.crf)
         source, first = walk_frames(paths, counts, size), 0
     if not 0 <= poster[0] < total:
         sys.exit(f"the poster time must lie between 0 and {(total - 1) / FPS:.1f} s")
