@@ -176,10 +176,10 @@ _SIDE, _HIGH = dict(hour=16.2, day="1939-03-21", sky="blue"), dict(hour=12.6, da
 STILLS = dict(
     market={
         "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 3.0), lens=32, hour=10.2, day=DAY, sky="high"),
-        "oculus": dict(at=(4.6, 1.9, 1.55), to=(-12.0, -4.3, 12.4), lens=19, level=False, **_HIGH),
+        "oculus": dict(at=(1.6, 6.3, 1.55), to=(-12.6, -3.0, 12.6), lens=18, level=False, hour=9.6, day=DAY, sky="high"),
         "stalls": dict(at=(10.2, 1.7, 1.6), to=(5.2, 11.2, 1.35), lens=28, trim=0.3, **_HIGH),
-        "gate": dict(at=(2.7, 8.2, 1.6), to=(0.3, 14.0, 1.6), lens=35, trim=0.3, **_HIGH),
-        "stair": dict(at=(-4.6, -22.0, 1.5), to=(-10.4, -12.4, 3.2), lens=35, hour=10.2, day=DAY, sky="high"),
+        "gate": dict(at=(1.1, 6.8, 1.6), to=(1.6, 14.0, 1.7), lens=35, trim=0.3, **_HIGH),
+        "stair": dict(at=(-6.0, -23.5, 1.5), to=(-10.8, -11.6, 4.2), lens=35, hour=10.2, day=DAY, sky="high"),
     },
     balilla={
         "corner": dict(at=(33.5, -14.5, 1.6), to=(18.6, 0.6, 4.4), lens=30, **_SIDE),

@@ -674,7 +674,7 @@ CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -393
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
 CYCLES = [(2741.2, -3860.3, 14), (2795.0, -3893.2, 192), (2819.0, -3890.8, 180), (2708.4, -3905.4, 12)]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
-PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2792.1, -3905.6, 4.4), (2727.2, -3859.4, 2.6)]
+PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2792.1, -3905.6, 4.4), (2736.9, -3859.7, 4.6)]
 
 
 def furnish(net, top, group, sights=(), walks=()):
