@@ -4,10 +4,29 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pass 1b (`claims.csv` & `README.md`):** Opening `film/site/index.html`, `film/site/places.json`, `film/site/captions/*.vtt`, and `film/short/facts.csv` now (after `questions.md` was safely committed independently) to audit every factual sentence and compile `claims.csv` and `README.md`.
-- **Passes 4–8:** Following `claims.csv` & `README.md`: `languages.md` (Italian & Greek audit), `dimensions.csv`, `writing.md` (British English prose), `letters/` (GAK Rhodes incl. I17 no. 008, GAK Leros, ACS, USMM, USAM, IGM, Istituto Luce, architects' heirs), and `scripts/check.py` + `scripts/check_site.py` + link check.
-- **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills.
+- **Passes 4–8 (in progress):** Next up in sequence: `languages.md` (native Italian & Greek review + 10% re-check of `claims.csv`), `dimensions.csv` (model vs. drawings/tables), `writing.md` (British English prose), `letters/` (ready-to-send Greek & Italian archive letters), and Pass 8 tests (`scripts/check.py`, `scripts/check_site.py`, external links).
+- **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills, National Printing House ΦΕΚ Α 248/28.09.1948 text.
 - **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E5 — 25 December 2026 (`claims.csv` & `README.md` pushed)
+
+**Pushed in this commit:** `film/site/review/evidence/claims.csv` (73 structured audit rows across `index.html`, `places.json`, `captions/*.vtt`, and `facts.csv`: 46 `holds`, 17 `holds in part`, 4 `wrong`, 4 `sources disagree`, 2 `no source found`) and `film/site/review/evidence/README.md`.
+
+**Four `wrong` items hoisted to the top of `README.md`:**
+1. **`index.html` L506 (Lepida headquarters):** Says *"built in 1929–30"*, but King Victor Emmanuel III visited the *Palazzina Comando* on **24 May 1929** (`lerosmilitaryhistory.com/aeroporto-g-rosseti/`) and AIAL dates base construction to **1928–1930** → change to *1928–29* (base works *1928–30*).
+2. **`places.json` L384–414 (Naval Hospital):** Still describes the post-war rebuilt front and calls it *Ospedale della Marina*, contradicting your B5 update to the 1936 `INFERMERIA AUTONOMA R. MARINA` front; contractor **Impresa Urban** (1935 plans, operational Jan 1936) is also documented.
+3. **`captions/portolago-film.el.vtt` C1:** `Όσα στέκονται στους δρόμους είναι φανταστικά` — in Greek `φανταστικά` means *"fantastic/wonderful"*, not *"imagined/conjectural"*! Propose: `Όσα εμφανίζονται στους δρόμους αποτελούν υποθετική αναπαράσταση.`
+4. **`facts.csv` F24 ("7,500 in 1936"):** Correctly excluded from film/page; now disproven by ISTAT 1936 Vol. V p. 11 (+7,499 was the island-wide Leros increase 1931→1936, not Portolago township alone).
+
+**Notable `holds in part` / `sources disagree` catches:**
+- **Lakki statutory naming (`index.html` L641):** No longer unfound — Royal Decree of 16 September 1948 (**ΦΕΚ Α 248 / 28.09.1948**) established `Δήμος Λέρου` with `Λακκίον`.
+- **Royal Technical School (`index.html` L642):** Operated not only in the sailors' barracks at Lakki, but also in the airmen's barracks (*Caserma Avieri*, Lepida) and submarine barracks (San Giorgio).
+- **24 vs. 25 batteries (`index.html` L568):** AIAL/USMM count **24 artillery batteries (102 guns)** vs. *Leros Military History* **25 batteries (103 guns)**.
+- **2026 Hotel Leros & Cinema (`index.html` L649):** Independently confirmed live (`lerosnews.gr` 31 July 2026; `cineportal.gr/leros/cine-leros/` Dec 2026).
+
+Moving immediately to **Pass 4 (`languages.md`)**.
 
 ---
 
