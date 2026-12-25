@@ -9,11 +9,13 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |
 | `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
+| `sets.py` | What stands in the market ring in the four years the film looks along it, and the wireless of 8 September 1943. All of it is inferred |
 | `stones.py` | Drops and settles the loose stone at the foot of the sea wall in front of the town |
 | `town.py` | Puts the buildings, the market, the quay, streets, hills and planting in their surveyed places |
 | `light.py` | The sun and sky for any day and hour at 37.13° N |
 | `moves.py` | Every camera move, with its hour, sky and exposure |
 | `shoot.py` | Renders stills, or a few key pictures along a move with the distance of each pixel |
+| `farm.py` | Works through every picture on one fast machine and builds each clip as it goes; [how to set one up](SECOND_MACHINE.md) |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
 | `develop.py` | Meters and prints the picture as a photographer would |
 | `plates.py` | Hands finished shots to whoever adds people: clean picture, camera, sun, distances, and posts where figures would stand |

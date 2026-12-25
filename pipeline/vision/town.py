@@ -813,6 +813,24 @@ def trim(objects, market, lift=1.2):
     print("TRIMMED", len(bad), "of", count, "fronds", flush=True)
 
 
+def weed(scene, spots=((2491.06, -3762.94), (2495.68, -3767.08), (2486.85, -3783.92)), near=0.6):
+    """Take out the few sown plants that came up through a garden wall. Each sowing is the same every time, so their places are known."""
+    n = 0
+    for o in scene.objects:
+        if o.type != "MESH" or o.instance_type != "FACES" or not len(o.data.polygons):
+            continue
+        me, m = o.data, o.matrix_world
+        c = np.empty(len(me.polygons) * 3, np.float32)
+        me.polygons.foreach_get("center", c)
+        c = c.reshape(-1, 3) @ np.array(m)[:3, :3].T + np.array(m)[:3, 3]
+        for x, y in spots:
+            for i in np.flatnonzero(np.hypot(c[:, 0] - x, c[:, 1] - y) < near):
+                for v in me.polygons[int(i)].vertices:
+                    me.vertices[v].co.z -= 6
+                n += 1
+    print("WEEDED", n, flush=True)
+
+
 def weather_palms():
     """Old date palms have grey-brown trunks and dusty, grey-green fronds. The model's are redder and darker."""
     for m in bpy.data.materials:
@@ -1538,7 +1556,10 @@ if __name__ == "__main__":
         hills.build(scene, here / "hills.npz", bpy.data.collections["Setting"])
     else:
         print("The far hills are still smooth. In", here, "run: python", File(hills.__file__).resolve(), "ground.npz footprints.npy eyes.json hills.npz, then build again", flush=True)
+    weed(scene)
     sets.ring(scene, moves.PLACES["market"])
+    if "villa-03" in sites:
+        sets.wireless(scene, sites["villa-03"]["matrix"])
     shoot.mark(bpy.data.materials)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)

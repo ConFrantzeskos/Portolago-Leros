@@ -1,0 +1,247 @@
+"""Work through every picture of the film and of the buildings on one fast machine, and build each clip as its pictures are finished.
+
+BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0]
+
+BL is the Python that holds bpy. what is any of: test film walks views stills, or the names of single shots; all of them, in
+that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
+
+out/test       a few developed pictures and one full key picture, with times; look at these before the long run
+out/keys       key pictures; out/keys/clips/<shot>.mp4 are the finished clips
+out/views      stills from the buildings' own cameras; out/stills a few from old shots that the page uses
+out/review     one sheet of frames for each clip, to be looked at
+out/farm.log   what was done, with the seconds each took
+"""
+
+import json
+import os
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import develop
+import lago
+import light
+import moves
+import shoot
+
+# Shots with something alive in the foreground are finished elsewhere. The first three are made from nothing else.
+ELSEWHERE = ("lago-02", "lago-29", "lago-35")
+STILLS = ("film-13@3.5", "film-14@5.0", "film-35@4.0", "film-21@4.0", "film-34@4.0", "film-33@10.0", "film-18@1.0")
+INSIDE = ("living", "lobby", "corridor", "stair", "hall", "foyer", "salone", "restaurant", "nave", "inside", "kitchen", "court", "loggia")
+TEST = ("lago-26@0", "lago-06@8", "lago-14@2", "lago-24@0", "lago-27@4", "cinema-5-hall@2", "querini-1-street@3")
+
+
+def left_out(scene, sites, name):
+    """The objects that lago.WITHOUT takes out of a shot, by the start of their names; "@site" is all that stands on that site."""
+    out = []
+    for p in lago.WITHOUT.get(name, ()):
+        if p[0] != "@":
+            out += [o for o in scene.objects if o.name.startswith(p)]
+            continue
+        back = np.linalg.inv(np.array(sites[p[1:]]["matrix"]))
+        for o in scene.objects:
+            if o.type == "MESH":
+                c = np.array([np.array(o.matrix_world) @ np.array([*b, 1.0]) for b in o.bound_box])
+                q = (back @ c.T).T[:, :2]
+                if (q.min(0) > (-4, -4)).all() and (q.max(0) < (46, 24)).all() and np.ptp(c[:, 2]) > 0.3:
+                    out.append(o)
+    return out
+
+
+def stage(scene, sites):
+    """Let shoot.show leave out what a shot must not have, and bring it back for the next."""
+    plain, gone = shoot.show, []
+
+    def show(*names):
+        plain(*names)
+        while gone:
+            gone.pop().hide_render = False
+        for o in left_out(scene, sites, names[0]) if names else ():
+            if not o.hide_render:
+                o.hide_render = True
+                gone.append(o)
+        if gone:
+            print("WITHOUT", names[0], len(gone), "things", flush=True)
+
+    shoot.show = show
+
+
+def one(scene, spec, t, width, samples, to):
+    """One picture, saved as light in .npz."""
+    shoot.quality(scene, width, samples)
+    shoot.show(spec["name"], spec["place"])
+    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
+    shoot.lamps(scene, spec.get("lamps", 0.0))
+    shoot.streets.wet(spec.get("wet", 0.0))
+    c, o = shoot.camera_row(spec, t), shoot.camera(scene)
+    o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
+    o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, 0, c[13]
+    shoot.focus(o, spec)
+    far = shoot.passes(scene, to.parent)
+    scene.frame_set(1 + round(t * 24))
+    exr = to.with_suffix(".exr")
+    scene.render.filepath, scene.render.filter_size = str(exr), 1.5
+    bpy.ops.render.render(write_still=True)
+    a = shoot.read(exr)
+    exr.unlink()
+    far().unlink(missing_ok=True)
+    np.savez_compressed(to.with_suffix(".npz"), rgb=a.astype(np.float16))
+    return a
+
+
+def develop_to(a, spec, path):
+    trim = spec.get("trim", 0.0)
+    im = develop.develop(a.astype(np.float32), None, spec.get("warmth", 0.0), trim=trim[0] if isinstance(trim, list) else trim, colour=spec.get("colour", 0.95))
+    Image.fromarray(im).save(path)
+
+
+class Clips:
+    """Builds clips beside the renderer, one at a time, on the processor."""
+
+    def __init__(self, out, python):
+        self.out, self.python, self.queue, self.run, self.name = out, python, [], None, None
+        tools = out / "tools"
+        tools.mkdir(exist_ok=True)
+        if not (tools / "ffmpeg").exists():
+            real = subprocess.run([python, "-c", "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"], capture_output=True, text=True, check=True).stdout.strip()
+            (tools / "ffmpeg").symlink_to(real)
+        self.env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}")
+
+    def add(self, name):
+        if not (self.out / "keys/clips" / f"{name}.mp4").exists() and name not in self.queue and name != self.name:
+            self.queue.append(name)
+
+    def step(self):
+        if self.run and self.run.poll() is None:
+            return
+        if self.run:
+            clip = self.out / "keys/clips" / f"{self.name}.mp4"
+            note(self.out, f"CLIP {self.name} {'built' if clip.exists() else 'FAILED, see clips.log'} {time.time() - self.t:.0f} s")
+            if clip.exists():
+                (self.out / "review").mkdir(exist_ok=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf", "fps=1.5,scale=800:-1,tile=3x5", "-frames:v", "1", "-q:v", "3", str(self.out / "review" / f"{self.name}.jpg")], env=self.env)
+            self.run = self.name = None
+        if self.queue:
+            self.name, self.t = self.queue.pop(0), time.time()
+            with open(self.out / "clips.log", "a") as log:
+                self.run = subprocess.Popen([self.python, str(Path(__file__).with_name("reel.py")), str(self.out / "shots.json"), str(self.out / "keys"), self.name, "size=1920", f"jobs={max(2, min(6, os.cpu_count() // 3))}"], stdout=log, stderr=log, env=self.env)
+
+    def finish(self):
+        while self.queue or self.run:
+            self.step()
+            time.sleep(2)
+
+
+def note(out, text):
+    print(text, flush=True)
+    with open(out / "farm.log", "a") as f:
+        f.write(time.strftime("%H:%M:%S ") + text + "\n")
+
+
+def view(sites, key, name):
+    q = dict(sites[key]["views"][name])
+    level = q.get("level", abs(q["to"][2] - q["at"][2]) < 6)
+    return dict(name=f"{key}-{name}", place=key, matrix=sites[key]["matrix"], keys=[(0, tuple(q["at"]), tuple(q["to"]), q.get("lens", 35))], seconds=1, hour=q.get("hour", 16.25), day=q.get("day", light.DAY),
+                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0))
+
+
+def jobs(words, table, sites, samples):
+    """(kind, name, second, width, samples) in order of worth."""
+    known = ("test", "film", "walks", "views", "stills")
+    for word in words or known:
+        if word == "test":
+            for x in TEST:
+                name, _, t = x.partition("@")
+                yield "test", name, float(t), 1280, samples
+            yield "timed", "lago-14", None, 2400, samples
+        elif word == "film":
+            for s in lago.FILM:
+                n = s["shot"]
+                if n in table and n not in ELSEWHERE:
+                    yield "key", n, None, 2400 if table[n]["count"] == 1 else 2240, samples
+        elif word == "walks":
+            # The first walk of every building, then the second of each, and so on.
+            for i in range(max(map(len, moves.WALKS.values()))):
+                for names in moves.WALKS.values():
+                    if i < len(names):
+                        yield "key", names[i], None, 2016, samples * (3 if any(w in names[i] for w in INSIDE) else 2) // 2
+        elif word == "views":
+            most = max(len(s["views"]) for s in sites.values())
+            for i in range(most):
+                for key, s in sites.items():
+                    if i < len(s["views"]):
+                        yield "view", f"{key}:{list(s['views'])[i]}", 0.0, 1920, samples
+        elif word == "stills":
+            for x in STILLS:
+                name, _, t = x.partition("@")
+                yield "still", name, float(t), 1920, samples
+        elif word in table:
+            yield "key", word, None, 2400 if table[word]["count"] == 1 else 2240, samples
+        else:
+            print("NOT KNOWN", word, flush=True)
+
+
+def main():
+    words = [a for a in sys.argv[1:] if "=" not in a]
+    opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+    town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    python = opts.get("reel") or str(town.parents[1] / "reelenv/bin/python")
+    bpy.ops.wm.open_mainfile(filepath=str(town))
+    scene = bpy.context.scene
+    sites = json.loads(scene["sites"])
+    table = moves.table(sites)
+    (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
+    note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
+    stage(scene, sites)
+    clips, made = Clips(out, python), 0
+    for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
+        clips.step()
+        t0, width = time.time(), round(width * float(opts.get("scale", 1)) / 32) * 32
+        try:
+            if kind == "key":
+                spec = dict(table[name], size=[width, width * 9 // 16], samples=samples)
+                fresh = not (out / "keys" / name / "keys.json").exists()
+                while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
+                    clips.step()
+                clips.add(name)
+                if not fresh:
+                    continue
+                note(out, f"{name} {spec['count']} pictures {time.time() - t0:.0f} s")
+            elif kind == "timed":
+                spec = dict(table[name], size=[width, width * 9 // 16], samples=samples, count=1)
+                shoot.moving_one(scene, sites, name, spec, out / "test")
+                note(out, f"FULL SIZE {name} {time.time() - t0:.0f} s")
+            else:
+                spec = view(sites, *name.split(":")) if kind == "view" else table[name]
+                folder = out / {"view": "views", "still": "stills", "test": "test"}[kind]
+                folder.mkdir(exist_ok=True)
+                to = folder / (spec["name"] if kind == "view" else f"{name}@{t}")
+                if (Path(f"{to}.npz")).exists():
+                    continue
+                a = one(scene, spec, t, width, samples, folder / "now")
+                os.replace(folder / "now.npz", f"{to}.npz")
+                if kind == "view":
+                    Path(f"{to}.json").write_text(json.dumps(dict(trim=spec["trim"], hour=spec["hour"], sky=spec["sky"])))
+                develop_to(a, spec, f"{to}.png")
+                note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
+            made += 1
+        except Exception as e:
+            note(out, f"FAILED {kind} {name} {e!r}")
+            traceback.print_exc()
+        if made >= int(opts.get("limit", 10 ** 9)):
+            break
+    clips.finish()
+    note(out, "ALL DONE")
+
+
+if __name__ == "__main__":
+    main()

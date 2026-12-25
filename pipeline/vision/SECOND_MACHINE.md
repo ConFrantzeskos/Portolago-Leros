@@ -74,4 +74,26 @@ The town has been built in stages on Linux, never from nothing in one go, so exp
 
 ## 6. The pictures
 
-`git -C repo pull` first. If `repo/pipeline/vision/farm.py` is not there yet, wait and pull again every ten minutes. Its head says how to run it. Start with its test, look at the pictures against the five points at the top of `REALISM.md`, and say how long each took before starting the long run.
+`git -C repo pull`, then from the folder:
+
+```bash
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend out test
+```
+
+The first picture waits several minutes while the renderer compiles itself for the graphics chip. `out/test` then holds seven developed pictures and one full-size key picture, and `out/farm.log` the seconds each took. Look at every picture against the five points at the top of `REALISM.md`. Look above all for anything that belongs to the building of the town and not to the town: ground or plants through floors and walls, missing buildings, bare white or magenta surfaces, windows without rooms, lamps burning by day. Report what you see, with times, and send the pictures to the user.
+
+If they hold up, start the long run in the background:
+
+```bash
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film walks views stills
+```
+
+It can be stopped and started again at any time and keeps what is finished. Clips are built beside it. If a full-size key picture took under 40 seconds, use `samples=128`; the default is 64.
+
+Each finished clip leaves a sheet of frames in `out/review`. Look at every sheet. A shot fails for doubled edges, smears, a jump in brightness, a cropped subject, or anything later than the year on its caption. To redo one, delete its folder in `out/keys` and its clip, and run `farm.py` with its name. Keep a list of what failed and why.
+
+Three shots, `lago-02`, `lago-29` and `lago-35`, are made elsewhere and will be handed over as clips, with better versions of `lago-05`, `lago-06`, `lago-09`, `lago-18` and `lago-33`.
+
+## 7. The film
+
+Once every clip is in `out/keys/clips`, pull again. The cutting and the sound are described in `film/short`.
