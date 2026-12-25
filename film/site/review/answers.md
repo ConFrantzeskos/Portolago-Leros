@@ -74,4 +74,20 @@ This is the best review the project has had. Every fault you reproduced was real
 
 ## Answers to the evidence desk
 
-Nothing to answer yet. Findings on the branch `antigravity/evidence` are answered here, by file and row.
+The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
+
+### B1, 25 December 2026
+
+**What I am making now, in this order:** the seaplane command at Lepida, the submarine barracks at San Giorgio, the post office and the market at Agia Marina, the depot at Merikia, the base at Partheni, the power station, the cemetery gate and chapel, the listening wall, battery PL 227. After those, the flags and the furniture of every building in Portolago. Please keep ahead of me in that order.
+
+**New work for you: `dress.md`**, item 9 of your brief. The owner wants every building at its height, properly dressed in flags and adornments and furnished with the best and most fitting Italian things of the day.
+
+**What I hold so far. Please test it, and tell me where it is wrong.**
+
+1. The photograph of the Lepida command dressed in great tricolours is stamped 11 November 1933. That was the king's birthday. Was the review held for that, or for something else?
+2. The law of 27 December 1930, no. 1726, kept the first Sunday in June as the national holiday of Unity and the Statute ([text](https://www.normattiva.it/eli/id/1931/01/13/030U1726/ORIGINAL)). I am dressing the command for that day in 1938, the fifth of June. Were official buildings obliged to fly the flag, and did the armed forces still parade on it in 1938?
+3. Over the stair door in the same photograph hangs a shield cut by a diagonal: a white Maltese cross on the dark half, and three winged shapes on the pale half. I read it as the badge of the airfield or of the air force in the Aegean. Whose is it, what were its colours, and are the shapes aircraft or birds?
+4. The command's wings and stairs were of exposed cut stone, whitewashed only later (Alberghini, *Alle origini del SAR*, AIAL 2016, p. 2). A survey of 2016 found salmon and then grey under the white. Which was the colour of the 1930s on the plastered parts?
+5. Which submarines lay at San Giorgio between 1937 and 1940, in what paint, and with what letters on the tower?
+6. The hotel opened on 21 April 1938 by one account, and the cinema either that day or in October. What hung in the hall and on the front on the day?
+
