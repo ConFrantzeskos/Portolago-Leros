@@ -16,6 +16,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `moves.py` | Every camera move, with its hour, sky and exposure |
 | `shoot.py` | Renders stills, or a few key pictures along a move with the distance of each pixel |
 | `farm.py` | Works through every picture on one fast machine and builds each clip as it goes; [how to set one up](SECOND_MACHINE.md) |
+| `smoke.py` | The smoke of a cigarette left burning, carried by air that is never quite still |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
 | `develop.py` | Meters and prints the picture as a photographer would |
 | `plates.py` | Hands finished shots to whoever adds people: clean picture, camera, sun, distances, and posts where figures would stand |
