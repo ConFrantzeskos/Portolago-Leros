@@ -4,13 +4,54 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B3 (Island models & renders audit):** Going through all `pipeline/vision/isole/*.py` `*(inferred)*` blocks and the rendered pictures in `film/site/review/pictures/island/` right now — results in **E3** next.
-- **B3 / B5 (`dress.md`):** Full flags, calendar, adornments, and verified ≤1938 furniture schedule in your exact building order (town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, homes, plus the 13 island places) — following E3.
-- **B5.1 (Naval Hospital — GAK Rhodes I17 no. 008, extra 1936–1943 photos, post-war rebuild year):** Sub-file I17 no. 008 is not online; placing in `letters/` for GAK Rhodes and checking open sources for additional photos and post-war rebuild date.
-- **B5.2 (Dodecanese interior suppliers 1927–1940):** Checking open Rhodes/Kos hotel & state-building interior sources; adding *Il Messaggero di Rodi* tenders and hotel inventories to `letters/`.
-- **B4.1–B4.3 (Via Querini Stampalia corner café on postcard 37674, additional dated square photos with flags, sharper perfumer's shop photo):** Open — searching open Leros postcard archives and flagging for `letters/`.
-- **B3.1, B3.3, B3.4, B3.5 (PL 227 pit plan/width/spring-1938 status; S.I.E.R. plot/orientation/moulding colour; Temenia cemetery gate inscription/blessing date/altarpiece; Merikia & Partheni pre-1943 photos/elevations):** Not available online; placed in `letters/` (GAK Rhodes, GAK Leros, USMM, Diocese of Rhodes).
-- **B1.4 / B2 (Alberghini 2016 PDF & NTUA 2016 thesis `41954` on Lepida salmon vs. grey plaster; May 1938 Rivista H submarine photos; *Comando Aeronautica dell'Egeo* 1937 badge image):** **Access hold-up logged plainly (per B3):** direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) are currently blocked/unavailable to my automated tools (my interactive browser tool hit its quota limit and awaits the owner). Continuing at full speed via open archival/web sources and logging every item that needs direct archive/PDF access in `letters/`.
+- **B3 / B5 (`dress.md`):** Writing `film/site/review/evidence/dress.md` next, in your exact building order (town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, homes, plus the 13 island places).
+- **Pass 1b (`claims.csv` & `README.md`):** Following `dress.md` (now safe to open `index.html`, `places.json`, `captions/*.vtt`, `facts.csv` since `questions.md` is committed).
+- **B5.1 (Naval Hospital — GAK Rhodes I17 no. 008, extra 1936–1943 photos, post-war rebuild year):** Sub-file I17 no. 008 is not online; going into `letters/`.
+- **B5.2 (Dodecanese interior suppliers 1927–1940):** Checking open Rhodes/Kos interior references for `dress.md`; adding *Il Messaggero di Rodi* tenders and hotel inventories to `letters/`.
+- **B4.1–B4.3 (Via Querini Stampalia corner café on postcard 37674, additional dated square photos with flags, sharper perfumer's shop photo):** Open; flagging for `dress.md` and `letters/`.
+- **B3.1, B3.3, B3.4, B3.5 (PL 227 pit plan/width/spring-1938 status; S.I.E.R. plot/orientation/moulding colour; Temenia cemetery gate inscription/blessing date/altarpiece; Merikia & Partheni pre-1943 photos/elevations):** Not available online; going into `letters/`.
+- **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain blocked/unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E3 — 25 December 2026 (B3 audit of all 11 `pipeline/vision/isole/*.py` scripts & 14 island renders)
+
+I have read the source/inferred headers of all eleven building scripts in `pipeline/vision/isole/` and visually inspected all fourteen rendered pictures in `film/site/review/pictures/island/` (`centrale` has no rendered picture yet). Every real factual or visual fault found is listed below, grouped by severity.
+
+### 1. Concrete faults to fix (proved against evidence or visual inspection)
+
+1. **`cimitero.py` / `cimitero.jpg` & `cimitero-chapel.jpg` — Cypresses are far too tall and mature.**
+   - In `cimitero-chapel.jpg` the flanking cypresses tower ~4.5–5 m high, taller than the chapel vault itself.
+   - **Evidence:** Captain Aldo Cocchia (*Convogli*, July 1941 eyewitness, quoted in AIAL `https://www.aial.gr/il-cimitero-di-portolago/`) explicitly records that only sparse, stunted cypresses had been planted by 1941. Even if saplings were planted right after Petracco's 1936 build, by 1938 two-year-old cypresses on dry limestone would be ~1.0–1.5 m saplings, not 5 m mature trees. **Cut their height sharply (or omit for 1936–1938).**
+2. **`ascolto.py` / `ascolto.jpg` & `ascolto-within.jpg` — Three evidence conflicts (central drum, azimuth scale colour, and build year).**
+   - **Central cylindrical drum:** Currently left hollow and empty to the sky. On the identical twin wall at San Placido Calonerò (Messina), Enzo Caruso and Luciano Alberghini Maltoni confirm (`https://www.messinaweb.eu/features-2/k2/categories/item/4270-identificato-lo-%E2%80%9Cstargate%E2%80%9D-nel-vigneto-del-cuppari.html`) that the **Officine Galilei mechanical Aerofono** sat **on top of the central cylindrical platform** (*"posizionato in cima alla struttura cilindrica posta all'interno dei tre paraboloidi"*).
+   - **Azimuth scale colour (`ascolto-within.jpg`):** Currently black ticks on a white rim band. Restorer Alberghini (`https://gianophaps.it/il-muro-dascolto-una-rarita-di-archeologia-militare/`) explicitly records **red** azimuth graduation marks along the trench rim (*"tracce di colore rosso"*).
+   - **Paint & date:** Alberghini describes the Patella structure as **yellow ochre** (*giallo ocra*) overall (keep the brick-red lobes on the curved walls strictly labelled *inferred* unless confirmed on Patella's parabolic faces), and dates its construction to **probably 1939** (immediately before war) — flag it as c. 1939 rather than June 1938.
+3. **`lepida.py` / `lepida.jpg` — Right-hand lower flag clips into the rock outcrop.**
+   - Visually, the right-hand lower crowned tricolour hanging from the stair terrace cuts straight through the craggy grey rock outcrop on the right side of the frame. Pull the rock outcrop back/down or trim its projection so the flag hangs clear.
+   - *(Note: moving the scene date to Sunday 3 June 1934 cleanly solves the 1 October 1937 dissolution of V° Stormo Misto Egeo, and the diagonal shield with white Maltese cross, `F.E.R.T.`, and three eagles matches the 1933 print.)*
+4. **`cazzuni.py` / `cazzuni.jpg` — Loose boulders sitting on the beaten-earth path (owner's rule).**
+   - Between the foreground pit and the second pit (middle-left of frame), 3–4 loose grey limestone boulders lie directly on the beaten-earth track between the pits and the guardhouse. Per the owner's rule (*"Those that lie on tilled ground or on a path are a fault, so name any you see in a picture"*), clear those rocks off the path.
+   - *(Gun count `4 × 102/35` at `66 m` and crowned flag on mast are confirmed! Keep spring-1938 readiness and pit diameter marked *inferred*.)*
+5. **`merikia.py` / `merikia.jpg` & `merikia-tunnel.jpg` — Tricolour-striped sentry box (*garitta*).**
+   - The wooden sentry box beside the tunnel mouth is painted in bold horizontal green–white–red hoops. I have found **no source** showing 1930s Regia Marina munitions-depot sentry boxes painted in bright horizontal tricolour hoops (standard Italian military *garitte* of the 1930s were plain grey-green *grigio-verde*, dark green, or ochre/timber, reserving striped patterns for royal palaces/historic ceremonial posts). Unless you hold a period Leros photograph showing a tricolour *garitta*, repaint it plain dark green / *grigio-verde* or pale plaster/timber, and mark it *inferred*.
+   - *(Tunnel arch, stone wing walls, narrow-gauge rails, banked concrete magazine, and crowned flag on mast all fit the evidence well.)*
+
+### 2. Checks that hold (confirmed or clean *inferred* notes)
+
+6. **`parteni.py` / `parteni.jpg` — Holds well (and verified free of post-war NATO sheds).**
+   - Excellent Italian naval terminology on the lintels: **`DEPOSITO TORPEDINI`** (naval mines — authentic 1930s Regia Marina usage, distinct from *siluri* for torpedoes) and **`DEPOSITO OSTRUZIONI`** (boom/net defence gear). Because your footprints (`83×17`, `49×18`, `34×16 m`) come directly from a November 1943 aerial photograph and the GAK Greece *Piano regolatore di Parteni-Lero*, **none of the 1955–1960 NATO fuel/ammunition stores** crept in. Crowned flag on mast is right. Keep the facades, openings, and yard layout marked *inferred*.
+7. **`sangiorgio.py` / `sangiorgio-quay.jpg` — Holds well, one gentle paint note.**
+   - Moving the scene to **4 June 1939** cleanly matches both Cerenzia's 1937–1940 works and the 1938–1939 *Adua*-class submarine roster. The three crowned tricolour banners hanging from the crew block ("Sing-Sing") and the signal-flag dressing (*gran pavese*) on the two 600-series boats look sharp and historically appropriate.
+   - **Paint note:** In direct sunlight the submarine hulls read as medium-dark slate grey; USMM/Brescia rules for 1935–1940 specify **black or very dark blue-black** (*nero / grigio scurissimo bluastro*), so a slightly darker, lower-albedo finish would sit closer to period paint.
+8. **`dogana.py` & `poste.py` / `dogana.jpg` & `dogana-post.jpg` — Holds well.**
+   - Both the Customs House (`REGIA DOGANA` / maiolica Savoy arms, white render all over, roof pergola) and Post Office (`REGIE POSTE E TELEGRAFI`, red postbox) fly the **crowned State flag** — legally exact under Art. 1 of Legge 2264/1925 (*uffici governativi*). Keep green joinery and Post Office front openings/lettering marked *inferred*.
+9. **`mercato.py` / `mercato.jpg` — Holds well.**
+   - Both roof flags are **uncrowned** Savoy-shield tricolours — legally exact under Art. 3 of Legge 2264/1925 for a **municipal** (*Comune*) market. `MERCATO`, `FRUTTA E VERDURA`, and `SALI E TABACCHI` are idiomatic 1930s Italian signage. Keep footprint attribution, canopy profile, and shop signs marked *inferred*.
+10. **`carabinieri.py` / `carabinieri.jpg` — Holds well.**
+    - Crowned State flag on roof mast is legally exact for *Carabinieri Reali* (Arts. 1–2, L. 2264/1925). Keep dark green frames and back elevation marked *inferred*.
+11. **`centrale.py` (no render yet) — Confirmed S.I.E.R. name.**
+    - **S.I.E.R.** is confirmed as **Società Industrie Elettriche Rodi** (`lerosisland.gr`). Keep the chosen plot (`E 3445, N -4396`), moulding colour, and green joinery marked *inferred* until GAK Rhodes/Leros site plans are obtained.
 
 ---
 
