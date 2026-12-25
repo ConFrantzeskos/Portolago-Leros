@@ -233,6 +233,53 @@ def stone(name, hexa, dark, rough=0.86, scale=1.0):
     return t.mat
 
 
+def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21):
+    """Field stones of many sizes laid in pale mortar, brought nearly flush."""
+    t = Tree(name)
+    at = t.place(1.0)
+    bend = t.noise(at, 3.0, 3, 0.5)
+    push = t.add("ShaderNodeVectorMath")
+    push.operation = "MULTIPLY_ADD"
+    t.link(bend, push.inputs[0], 1)
+    push.inputs[1].default_value = (0.24, 0.24, 0.10)
+    t.links.new(at.outputs[0] if hasattr(at, "outputs") else at, push.inputs[2])
+    squash = t.add("ShaderNodeMapping")
+    squash.inputs["Scale"].default_value = (1 / size, 1 / size, 1.45 / size)
+    t.links.new(push.outputs[0], squash.inputs[0])
+    cell, gap = t.add("ShaderNodeTexVoronoi"), t.add("ShaderNodeTexVoronoi")
+    gap.feature = "DISTANCE_TO_EDGE"
+    for n in (cell, gap):
+        n.inputs["Scale"].default_value = 1.0
+        n.inputs["Randomness"].default_value = 0.95
+        t.links.new(squash.outputs[0], n.inputs["Vector"])
+    pick = t.add("ShaderNodeValToRGB")
+    pick.color_ramp.interpolation = "CONSTANT"
+    while len(pick.color_ramp.elements) < len(hexes):
+        pick.color_ramp.elements.new(0.5)
+    for k, (e, h) in enumerate(zip(pick.color_ramp.elements, hexes)):
+        e.position, e.color = k / len(hexes), srgb(h)
+    split = t.add("ShaderNodeSeparateColor")
+    t.links.new(cell.outputs["Color"], split.inputs[0])
+    t.links.new(split.outputs[0], pick.inputs[0])
+    fine = t.noise(at, 28, 6, 0.65)
+    joint = t.ramp(gap.outputs["Distance"], 0.05, 0.16)
+    tone = t.mix(pick.outputs[0], srgb("6f6353"), t.ramp(fine.outputs[0], 0.45, 0.95))
+    colour = t.mix(srgb(mortar), tone, joint)
+    s = t.shader(None, 0.9)
+    t.links.new(colour, s.inputs["Base Color"])
+    bump = t.add("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 0.022
+    bump.inputs["Strength"].default_value = 0.9
+    total = t.add("ShaderNodeMath")
+    total.operation = "MULTIPLY_ADD"
+    t.links.new(fine.outputs[0], total.inputs[0])
+    total.inputs[1].default_value = 0.25
+    t.links.new(joint, total.inputs[2])
+    t.links.new(total.outputs[0], bump.inputs["Height"])
+    t.links.new(bump.outputs[0], s.inputs["Normal"])
+    return t.mat
+
+
 def harbour(name, hexa, dark, sea=-0.4, rough=0.86):
     """Cement and stone that stand in the sea: run-off stains down the face, a dark damp band above the water and weed at the waterline."""
     t = Tree(name)

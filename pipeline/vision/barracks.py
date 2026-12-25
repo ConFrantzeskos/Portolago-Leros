@@ -26,7 +26,8 @@ from the front stands there now. The building was bombed in 1943 and repaired. T
 
 Inferred: the exact tint, and that the slide shows the first paint and not the repainting of 1940, when Allied intelligence reported buildings coloured
 to match the earth. The green joinery follows the building today. Also inferred: whatever stood behind the hangings in the middle of the back, storey
-floors, room divisions on the ground floor, every interior finish and all furniture. A signal mast stands before the front in later photographs. The flag's own staff is on the roof, where the navy's history has sailors climb for it at dawn on
+floors, room divisions on the ground floor, every interior finish and all furniture. The flag in the parade photograph flies 1.7 m below the
+head of its staff, the hangings are dark, and men in white stand under a royal crown between two garlands: a Mass in mourning, it seems, so none of it is copied. A signal mast stands before the front in later photographs. The flag's own staff is on the roof, where the navy's history has sailors climb for it at dawn on
 17 November 1943 (USMM XVI, p. 274, which does not say which of the barracks it was). 
 Sheet axes: x runs along the front, east positive, from the middle of the door. y runs inland from the face of the wings. z = 0 is the forecourt.
 """

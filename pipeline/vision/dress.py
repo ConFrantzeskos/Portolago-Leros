@@ -5,14 +5,13 @@ The day is the one on which the hotel opened, a public holiday in Italy, when pu
 Recorded for the building itself
 * Hotel: a small tricolour on a leaning staff at the left end of the tower's balcony (postcard "La piazza", about 1937-39).
 * Town hall: a tricolour on the round tower's staff (the same postcard and a second one of the square).
-* Customs house: Bernabiti's sheet draws a flag on the staff. Barracks: the signal mast is in later photographs.
+* Customs house: Bernabiti's sheet draws a flag on the staff. Barracks: the flag on the roof is in a photograph of a parade, about 1935.
 * Hospital: a white flag with a red cross on the mast over the middle block (photograph of 1936, The Leros Way).
 * Perfumer's shop: a small flag on a short staff beside the door (photograph in the Kafentzis collection, The Leros Way).
 * Corner house: a crowd of cafe tables and bent chairs along two walls (postcard "Una via", about 1936).
 Recorded for one like it: the flag on school, hospital and navy buildings (the headquarters at Lepida, 1933).
 In keeping with the date, and inferred: the sizes of the cloths, the flags on shops, on the theatre and at the balconies of homes, the hotel's
-tables, parasols and tubs. The market has none in a photograph of 1938 (The Leros Way)
-and gets none here. Nor does the church.
+tables, parasols and tubs. The market has one on its tower and nowhere else, as in a photograph in AIAL's booklet of 2023. The church has none.
 
 The law of the day (royal decree 2072 of 1923 and act 2264 of 1925) put a crown over the shield for the state and the armed
 forces and left it off for towns and private houses. No party flag or emblem is used.

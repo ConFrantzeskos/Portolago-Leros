@@ -649,7 +649,8 @@ def finish():
         for o in bpy.data.collections[name].all_objects:
             o.data.materials.clear()
             o.data.materials.append(road)
-    return dict(streets.palette(), quay=M.harbour("Quay stone", "b9ad93", "8f836d"), jetty=M.harbour("Jetty cement", "a59c8b", "81796b"), footing=M.plaster("Footing cement", "b3a890"))
+    return dict(streets.palette(), quay=M.harbour("Quay stone", "b9ad93", "8f836d"), jetty=M.harbour("Jetty cement", "a59c8b", "81796b"), rubble=M.rubble("Quay rubble", ("9c8c7e", "7f7166", "b09f90", "6b5f56", "baa999", "8d7e71"), "8f8172", 0.20),
+                pier=M.harbour("Pier cement", "cdc7ba", "aca598"), wallcap=M.plaster("Low wall cap", "e4d4c6", 0.8, 1.0, 0.5), footing=M.plaster("Footing cement", "b3a890"))
 
 
 # Seafront -------------------------------------------------------------------
@@ -661,7 +662,9 @@ JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
 # The naval base, from the root of its pier round to the town. The navy's bird's-eye view, drawn before 1934, and the general plan of after 1934 (Martinoli
 # and Perotti 1999, pp. 230 and 231) both show one wall without a break or a stone at its foot: past the Casa Rossa and the sailors' barracks, round a small
 # round head, and on to the town. Set on the barracks and the head, the plan falls on today's quay to within a few metres. The wide ferry quay beyond the pier is later.
-NAVAL = [(2280.0, -4295.0), (2260.0, -4211.0), (2245.6, -4131.0), (2257.0, -4113.0), (2301.0, -4082.0), (2490.0, -4062.0), (2494.2, -4064.6), (2499.0, -4065.2), (2503.3, -4063.2), (2506.0, -4059.6),
+# A colour slide taken in 1944 from the balcony of the commander's villa shows the west side. Its camera has been solved on the front of the barracks (22 points, 1.5 pixels
+# in 1496), and it puts the edge of the west quay 3.5 m further out than the plan does. The slide is followed there.
+NAVAL = [(2280.0, -4295.0), (2264.4, -4209.0), (2248.6, -4131.0), (2257.0, -4113.0), (2301.0, -4082.0), (2490.0, -4062.0), (2494.2, -4064.6), (2499.0, -4065.2), (2503.3, -4063.2), (2506.0, -4059.6),
          (2506.2, -4055.4), (2504.8, -4052.0), (2503.0, -4049.8), (2529.0, -4020.0), (2562.0, -3987.0), (2588.0, -3971.0)]
 # The headland at the east end of the front. The street plan ("Strade, I lotto") draws its whole outline: the wall runs straight down the west side to a square
 # end and turns back, and beyond that the line is the ragged one of a natural shore. The plan of 1933 draws the same straight wall, and that of 1934 carries it
@@ -669,6 +672,12 @@ NAVAL = [(2280.0, -4295.0), (2260.0, -4211.0), (2245.6, -4131.0), (2257.0, -4113
 HEAD = [(2918.8, -4058.0), (2916.5, -4069.1), (2888.2, -4126.6), (2914.0, -4128.4), (2930.6, -4097.4)]
 EDGE = 1.2                                     # its coping and the strip behind it, flush with each other
 PIER = [(2279.5, -4296.6), (2360.0, -4298.4)]  # "Pontile ormeggio navi locali": 80 m long and narrow, with a small square end
+# The mooring pier that runs before the west quay from the corner by the Casa Rossa to the pier above. The general plan of after 1934 draws it with three short links to the quay,
+# and the slide of 1944 shows it built: a white cement deck on beams with splayed ends, standing on piers faced with cut stone, thirteen metres apart, with broad footings
+# at the water. Its middle line, width, links and the first of its piers are measured on the slide between -4126 and -4161 and on the plan beyond.
+MOORING = [(2262.0, -4116.6), (2265.2, -4131.0), (2272.3, -4161.5), (2281.5, -4208.0), (2297.2, -4295.4)]
+LINKS, DECK = (-4162.3, -4208.3, -4257.0), 4.6
+PILES = (-4122.9, -4135.9, -4148.9, -4175.3, -4188.3, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
 FERRY = [(2250.0, -4317.0), (2283.0, -4299.6), (2420.0, -4284.0), (2420.0, -4392.0), (2252.0, -4392.0)]
 
 
@@ -743,7 +752,7 @@ def working_quays():
 
 def base(mats, group):
     """The sheer walls where ships tie up, their coping and bollards, and the pier of the naval base."""
-    post = life.bollard()
+    post = life.mushroom()
     for o in post:
         for c0 in list(o.users_collection):
             c0.objects.unlink(o)
@@ -767,15 +776,90 @@ def base(mats, group):
             b.slab(q, -3.0, QUAY - 0.55, "quay")
             b.slab(q.buffer(0.06, join_style=2).difference(strip(0, EDGE)), QUAY - 0.5499, QUAY - 0.25, "kerb")
         b.make(mats)
+        if name.startswith("Naval"):
+            mooring(mats, group, line, side)
         for k in range(int(line.length / BOLLARDS)):
-            p, q = line.interpolate(BOLLARDS * (k + 0.5)), line.interpolate(BOLLARDS * (k + 0.5) + 0.1)
+            p, q = line.interpolate(bollard(k)), line.interpolate(bollard(k) + 0.1)
             put(post, group, p.x - (q.y - p.y) * 10 * side * 0.55, p.y + (q.x - p.x) * 10 * side * 0.55, QUAY + 0.02)
     for k in range(4):
         p = a + u * (14 + 20 * k)
         put(post, group, p.x - u.y * 1.2, p.y + u.x * 1.2, QUAY - 0.25)
 
 
+def mooring(mats, group, line, side):
+    """The pier on stands before the west quay, its links to the shore, and the low walls that divide the quay from the road behind it."""
+    mid, half = LineString(MOORING), DECK / 2
+    at = lambda y: mid.intersection(LineString([(2200, y), (2400, y)]))
+    def along(p):
+        s = mid.project(p)
+        a, c = mid.interpolate(s - 0.5), mid.interpolate(s + 0.5)
+        return Vector((c.x - a.x, c.y - a.y)).normalized()
+    deck = mid.buffer(half, cap_style=2, join_style=1)
+    quay_ = line.buffer(0.60, cap_style=2, join_style=1)
+    ties = []
+    for y in LINKS:
+        p = at(y)
+        u = along(p)
+        n = Vector((u.y, -u.x)) if (line.distance(Point(p.x + u.y, p.y - u.x)) < line.distance(p)) else Vector((-u.y, u.x))
+        ties.append(LineString([(p.x, p.y), (p.x + n.x * (line.distance(p) + 0.2), p.y + n.y * (line.distance(p) + 0.2))]).buffer(1.25, cap_style=2))
+    shore = unary_union([line.buffer(side * 12, single_sided=True, join_style=1), quay_])
+    deck = unary_union([deck, *ties]).difference(shore)
+    b = Body("Mooring pier", group, 0.012)
+    b.slab(deck, QUAY - 0.30, QUAY - 0.2001, "pier")
+    joints = unary_union([LineString([(p.x - u.y * 9, p.y + u.x * 9), (p.x + u.y * 9, p.y - u.x * 9)]).buffer(0.004) for p, u in ((q, along(q)) for q in (mid.interpolate(6.5 * k + 3) for k in range(int(mid.length / 6.5))))])
+    b.slab(deck.difference(joints), QUAY - 0.20, QUAY + 0.02, "kerb")
+    # Two edge beams, 0.85 m deep with the slab, set back a hand's breadth under it, and cross beams between.
+    skirt = deck.buffer(-0.06, join_style=2)
+    b.slab(skirt.difference(skirt.buffer(-0.42, join_style=2)).difference(shore.buffer(0.05)), QUAY - 0.86, QUAY - 0.301, "pier")
+    stand = lambda y, long, wide: (lambda p, u: LineString([(p.x - u.x * long / 2, p.y - u.y * long / 2), (p.x + u.x * long / 2, p.y + u.y * long / 2)]).buffer(wide / 2, cap_style=2))(at(y), along(at(y)))
+    for y in (*PILES, *LINKS):
+        p, u = at(y), along(at(y))
+        n = Vector((-u.y, u.x))
+        b.slab(stand(y, 4.55, DECK + 0.10), -3.0, 0.20, "quay")
+        b.slab(stand(y, 4.80, DECK + 0.36), 0.201, 0.53, "pier")
+        b.slab(stand(y, 2.42, DECK - 0.20), 0.531, QUAY - 0.302, "quay")
+        # The splayed ends of the beams, where they come down on the stand.
+        for k in (-1, 1):
+            for e in (-1, 1):
+                q = [(p.x + u.x * e * d + n.x * k * w, p.y + u.y * e * d + n.y * k * w) for d, w in ((1.20, half - 0.07), (3.00, half - 0.07), (3.00, half - 0.47), (1.20, half - 0.47))]
+                top, low = QUAY - 0.859, 0.531
+                P = [(*q[0], top), (*q[1], top), (*q[2], top), (*q[3], top), (*q[0], low), (*q[3], low)]
+                for f in ((0, 1, 4), (3, 5, 2), (4, 1, 2, 5), (0, 4, 5, 3)):
+                    f = f if e * k > 0 else f[::-1]
+                    b.face([P[i] for i in f], "pier")
+        # Three courses of cut stone on each long face, from the footing up to the deck.
+        z, seed = 0.535, int(abs(y))
+        for c in range(3):
+            tall = 0.285
+            cut = (0.38, 0.72, 0.25, 0.55)[(c + seed) % 4]
+            for k in (-1, 1):
+                for a, d in ((-1.25, -1.25 + 2.5 * cut), (-1.25 + 2.5 * cut, 1.25)):
+                    r = [(p.x + u.x * s + n.x * k * w, p.y + u.y * s + n.y * k * w) for s, w in ((a + 0.004, half - 0.06), (d - 0.004, half - 0.06), (d - 0.004, half + 0.01), (a + 0.004, half + 0.01))]
+                    b.slab(Polygon(r).buffer(0), z + tall * c + 0.004, z + tall * (c + 1) - 0.004, "pier")
+    b.make(mats)
+    # The low walls: dark rough stone under a cement slab, with a rendered pier at either end, 4.6 m long and 1.9 m apart, 6.4 m back from the edge. Their extent is inferred.
+    run = line.offset_curve(side * 6.7, join_style=1)
+    w, s = Body("Quay • low walls", group, 0.008), 0.0
+    for k in range(int(run.length / 6.5)):
+        s = 6.5 * k + 2.43
+        a, c = run.interpolate(s), run.interpolate(s + 4.6)
+        if not (-4236 < (a.y + c.y) / 2 < -4136) or a.x > 2300 or c.x > 2300:
+            continue
+        u = Vector((c.x - a.x, c.y - a.y)).normalized()
+        piece = lambda d0, d1, wide: LineString([(a.x + u.x * d0, a.y + u.y * d0), (a.x + u.x * d1, a.y + u.y * d1)]).buffer(wide / 2, cap_style=2)
+        w.slab(piece(0.34, 4.26, 0.60), 1.3, QUAY + 0.785, "rubble")
+        for d0, d1 in ((0.0, 0.34), (4.26, 4.6)):
+            w.slab(piece(d0, d1, 0.66), 1.3, QUAY + 0.785, "wallcap")
+        w.slab(piece(-0.05, 4.65, 0.84), QUAY + 0.79, QUAY + 0.97, "wallcap")
+    w.make(mats)
+
+
 BOLLARDS = 16.0                                # metres between them, inferred
+
+
+def bollard(k):
+    """How far along a quay the bollard k stands. The slide of 1944 fixes one of them on the west quay of the base."""
+    return BOLLARDS * (k + 0.5) - 5.0
 
 
 def quay(mats, group):
@@ -960,7 +1044,7 @@ ANCHORED = [("caique", 2877.0, -4012.0, 143), ("varka", 2851.5, -3996.0, 126), (
 SEA = -0.4
 
 
-NAVAL_BOATS = [("caique", 20, 1), ("varka", 31, -1), ("caique", 196, 1), ("sakoleva", 392, 1), ("varka", 408, -1), ("skiff", 474, 1), ("caique", 497, 1), ("ochre", 509, -1), ("varka", 560, 1)]
+NAVAL_BOATS = [("skiff", 60, 1), ("varka", 92, -1), ("caique", 216, 1), ("sakoleva", 392, 1), ("varka", 408, -1), ("skiff", 474, 1), ("caique", 497, 1), ("ochre", 509, -1), ("varka", 560, 1)]
 
 
 def over_edge(line, side, tie, back, lip):
@@ -995,7 +1079,7 @@ def harbour(group):
         long, wide = sizes[sort]
         x, y = Vector((p.x, p.y)) + out * (0.66 + wide / 2 + 0.55)
         ahead = s + way * (long / 2 + 1.5)
-        tie = line.interpolate(BOLLARDS * (round(ahead / BOLLARDS - 0.5 + 0.35 * way) + 0.5))
+        tie = line.interpolate(bollard(round((ahead + 5.0) / BOLLARDS - 0.5 + 0.35 * way)))
         post, lip = over_edge(line, side, tie, -0.55, 0.672)
         places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (*post, QUAY + 0.24), (*lip, QUAY + 0.034)))
     print("BOATS", boats.fleet(places, SEA, group), flush=True)

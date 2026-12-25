@@ -1241,6 +1241,14 @@ def bollard(high=0.46):
     return [k.object("Life • Bollard")]
 
 
+def mushroom():
+    """The mooring post of the naval quay in the colour slide of 1944: a pale stem that spreads into a broad flat head, 0.75 m high and 0.73 m across."""
+    k = Kit()
+    look = pick("Mooring post cream", lambda f: M.plaster(f, "d9cbbd", 0.7, 0.8, 0.5))
+    k.turned([(0, -0.02), (0.300, -0.02), (0.300, 0.035), (0.262, 0.060), (0.236, 0.110), (0.226, 0.22), (0.224, 0.34), (0.236, 0.42), (0.275, 0.495), (0.330, 0.545), (0.360, 0.580), (0.366, 0.615), (0.360, 0.650), (0.335, 0.680), (0.26, 0.715), (0.14, 0.742), (0, 0.750)], look, n=48)
+    return [k.object("Life • Mooring post")]
+
+
 def cippo(cap="80594b", body="d5c9ae"):
     """A masonry drum of the seafront, 0.58 m across and 1.00 m to the crown."""
     k = Kit()
