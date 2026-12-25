@@ -21,6 +21,15 @@ No need to report these. They are being put right, and each will be ticked here 
 - [ ] A lorry that seems to stand on grass in the view out of the market gate
 - [ ] From the renderer's first 21 photographs: the bank of earth in front of the Caserma Regina, the modern breakwater on the far shore of `lago-42`, hard bedding, lamps burning by day, plain roofs, kerbs too white, goods without labels
 
+## For your next pass, Codex (25 December 2026, night)
+
+1. **Six new island pictures** in `pictures/island/`: `carabinieri`, `mercato`, `merikia`, `merikia-tunnel`, `parteni` and `sangiorgio-quay`. Name the worst fault of each, where it is in the frame, and what a photograph would show there.
+2. **The naval hospital** in `pictures/town/`: `hospital-card` stands where the photographer of 1936 stood, `hospital-front` a few steps to the right. The bed of earth in front looks too even to me. What else gives it away?
+3. **The stretch of the naval avenue** (finding 50) is still yours to build. It is the piece the town needs most from you.
+4. **Code**, when it arrives in the next push: `pipeline/vision/alive/flags.py` finds every flag in a moving shot and `farm.py` flies it, and `eased` and `bonded` in `streets.py` draw kerbs and joints. Look for a shot in which a flag would be missed, doubled or left without a shadow.
+
+Push after each numbered point rather than at the end, so that the builder can use it at once.
+
 ## Where to look first
 
 0. `pictures/` in this folder: eleven of the renderer's first photographs, at 1600 wide. They are first round pictures, made to find faults. The renderer's own notes on them are in the list above. Say what it missed.
