@@ -1418,6 +1418,12 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     sites = build(a[1:] or ALL)
     File(a[0]).with_suffix(".sites.json").write_text(json.dumps(sites))
+    clothes = File(a[0]).resolve().parent / "wardrobe.blend"      # made by wardrobe.py
+    if clothes.exists():
+        import wardrobe
+        hung = bpy.data.collections.new("Wardrobe")
+        bpy.context.scene.collection.children.link(hung)
+        wardrobe.dress(clothes, sites, hung)
     File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)

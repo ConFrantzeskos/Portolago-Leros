@@ -8,6 +8,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |
+| `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
 | `town.py` | Puts the buildings, the market, the quay, streets, hills and planting in their surveyed places |
 | `light.py` | The sun and sky for any day and hour at 37.13° N |
 | `moves.py` | Every camera move, with its hour, sky and exposure |
@@ -20,6 +21,10 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 
 ```bash
 python pipeline/vision/fetch.py work/vision/assets
+```
+
+```bash
+"$BLENDER" -b --python-exit-code 1 -P pipeline/vision/wardrobe.py -- wardrobe.blend
 ```
 
 ```bash

@@ -196,7 +196,7 @@ Facts: F30
 
 ### 18 · 2:38–2:46 · 8 s, 13.30
 
-**A flat on Viale Impero: the table, the wireless, three closed doors**  
+**A flat on Viale Impero: the table with an officer's cap on it, the wireless, three closed doors**  
 Light: Afternoon sun through the bay on to the table top.  
 Camera: Walk toward the wireless, 0.6 m in 8 s, 1.55 m high, 20 mm.  
 Sound: The outside world is shut off: no swifts, no wind. Tick through the wall. A wireless being tuned.  
@@ -288,7 +288,7 @@ Facts: F45
 ### 27 · 4:04–4:13 · 9 s, 16.00
 
 **A long upper room in the barracks, beds made, windows on one side**  
-Light: Morning sun off cream walls and a pale green dado. Beds made, nobody in them.  
+Light: Morning sun off cream walls and a pale green dado. Beds made, nobody in them. Sailors' jumpers hang at the heads.  
 Camera: Walk along the beds, 1.1 m in 9 s, 1.6 m high, 24 mm.  
 Sound: A ship's engine idling in the bay, through glass. No voices.  
 Title (silent version only), 4:05: 1958 / The first psychiatric patients arrive by sea  
@@ -422,6 +422,7 @@ Voice: none
 * **Shot 11.** Nobody has traced what the bronze soldier looked like. Keep him above the top of the frame.
 * **Shot 22.** The lost wing is partly inferred. `data/atlas/drawings.md`, under 22W, says which parts.
 * **Shot 28.** The wall belongs to the naval warehouse. The prisoners at Lakki were in other barracks, so this picture must never carry a caption that says otherwise.
+* **Clothes.** Nobody appears, but what people wore does: a cap on a table, an apron on a door, jumpers over the beds, school smocks on pegs. Each is ordinary Italian dress of the 1930s. No photograph shows any of it in these rooms, so no caption may say so.
 * **Shots 30 and 31.** Put both buildings on open ground. The film does not claim a site for them.
 * **Shot 37.** The camp is a row of lights and nothing more. Its real night lighting was not seen.
 
