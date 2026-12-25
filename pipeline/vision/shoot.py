@@ -10,9 +10,10 @@ A picture that already exists is not made again. With "wait", new lines are pick
 
 import json
 import os
+import re
 import sys
 import time
-from math import radians
+
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -168,7 +169,7 @@ def passes(scene, folder):
     layer = scene.view_layers[0]
     # Panes of glass count as surfaces, so reflections stay on the glass.
     if not layer.use_pass_z:
-        layer.use_pass_z, layer.pass_alpha_threshold = True, 0.02
+        layer.use_pass_z, layer.use_pass_material_index, layer.pass_alpha_threshold = True, True, 0.02
     if not (scene.use_nodes and scene.node_tree and "Distance" in scene.node_tree.nodes):
         scene.use_nodes = True
         tree = scene.node_tree
@@ -178,8 +179,22 @@ def passes(scene, folder):
         far.format.file_format, far.format.color_mode, far.format.color_depth, far.format.exr_codec = "OPEN_EXR", "RGB", "32", "ZIP"
         far.file_slots[0].path = "distance"
         tree.links.new(src.outputs["Image"], end.inputs[0])
-        tree.links.new(src.outputs["Depth"], far.inputs[0])
+        # Distance in red. In green, the kind of thing the wind moves, from the number its material carries.
+        both = tree.nodes.new("CompositorNodeCombineColor")
+        tree.links.new(src.outputs["Depth"], both.inputs[0])
+        tree.links.new(src.outputs["IndexMA"], both.inputs[1])
+        tree.links.new(both.outputs[0], far.inputs[0])
     return lambda: max(Path(scene.node_tree.nodes["Distance"].base_path).glob("distance*.exr"), key=lambda f: f.stat().st_mtime)
+
+
+MOVES = ((r"Palm Leaf|Palm Phoenix • (blue|fresh|frond|rachis|straw|weathered|young|shadow|dates)", 1), (r"Gum leaf|_leaves|_branches|_twigs|^searsia|^wild_rooibos|^shrub_|[Hh]edge leaf", 2),
+         (r"^Meadow|^grass_|^dandelion|^weed_|^nettle|^flower_|[Ff]lower|Geranium leaf", 3), (r"awning canvas", 4), (r"^Boat ", 5))
+
+
+def mark(materials):
+    """Number the materials that move in the wind. Do it before the first picture."""
+    for m in materials:
+        m.pass_index = next((k for pattern, k in MOVES if re.search(pattern, m.name)), 0)
 
 
 def moving(scene, sites, name, spec, out):
@@ -228,7 +243,8 @@ def moving_one(scene, sites, name, spec, out):
         bpy.ops.render.render(write_still=True)
         cy.filter_width, cy.direct_light_sampling_type = 1.5, how
         far = distance()
-        np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(read(far)[..., 0], 60000).astype(np.float16))
+        both = read(far)
+        np.savez(folder / f"{i:02d}.part.npz", rgb=read(light_file).astype(np.float16), z=np.minimum(both[..., 0], 60000).astype(np.float16), kind=np.round(both[..., 1]).astype(np.uint8))
         os.replace(folder / f"{i:02d}.part.npz", done)
         light_file.unlink()
         deep_file.unlink()

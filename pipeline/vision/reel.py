@@ -525,8 +525,183 @@ def key(folder, name, i):
             STORE.pop(next(iter(STORE)))
         a = np.load(Path(folder) / name / f"{i:02d}.npz")
         fine = np.clip(a["z"].astype(np.float32), 0.02, 30000)
-        STORE[name, i] = np.sqrt(np.maximum(a["rgb"].astype(np.float32), 0)), *unmixed(fine), fine
+        STORE[name, i] = np.sqrt(np.maximum(a["rgb"].astype(np.float32), 0)), *unmixed(fine), fine, a["kind"] if "kind" in a.files else np.zeros((1, 1), np.uint8)
     return STORE[name, i]
+
+
+# What the wind moves, as marked in the key pictures: palm fronds, leaves on trees and shrubs, low plants, canvas, boats.
+FROND, LEAF, GRASS, CANVAS, BOAT = 1, 2, 3, 4, 5
+
+
+@njit(cache=True, fastmath=True)
+def breath(kind, x, y, z, t, force):
+    """How far, in metres, the wind or the swell carries something at a place and a time."""
+    tau = 2 * np.pi
+    if kind == BOAT:   # a hull goes up and down as one, so what drives it hardly changes over a boat's length
+        a = x / 31 + y / 23
+        return 0.012 * np.sin(tau * (t * 0.21 + a)), 0.0, 0.022 * np.sin(tau * (t * 0.37 + a * 1.7)) + 0.012 * np.sin(tau * (t * 0.23 + a))
+    gust = 0.55 + 0.30 * np.sin(tau * (t * 0.093 - (x + 0.6 * y) / 46)) + 0.15 * np.sin(tau * (t * 0.21 - (x - y) / 19 + 0.3))
+    if kind == FROND:
+        a = np.sin(tau * (t * 0.62 + x / 3.1 + y / 2.7 + z / 3.9)) + 0.5 * np.sin(tau * (t * 1.13 - x / 1.7 + y / 2.1))
+        b = np.sin(tau * (t * 0.71 - x / 2.3 + y / 3.3)) + 0.4 * np.sin(tau * (t * 1.41 + x / 1.3 - z / 1.9))
+        k = 0.055 * gust * force
+        return k * (0.5 + a), -0.4 * k * (0.5 + a), 0.8 * k * b
+    if kind == LEAF:
+        a = np.sin(tau * (t * 0.31 + x / 7.7 + y / 6.1)) + 0.35 * np.sin(tau * (t * 1.27 + x / 0.9 - y / 1.1 + z / 0.8))
+        b = np.sin(tau * (t * 1.63 - x / 0.8 + y / 0.7 - z / 0.9))
+        k = 0.045 * gust * force
+        return k * (0.4 + a), -0.4 * k * (0.4 + a), 0.35 * k * b
+    if kind == GRASS:
+        k = 0.016 * gust * force * (0.4 + np.sin(tau * (t * 0.83 - x / 2.6 - y / 3.4)) + 0.3 * np.sin(tau * (t * 1.9 + x / 0.6 - y / 0.5)))
+        return k, -0.4 * k, 0.0
+    k = 0.010 * gust * force * np.sin(tau * (t * 0.9 + x / 1.9 + y / 2.3))
+    return 0.3 * k, 0.3 * k, k
+
+
+@njit(cache=True, fastmath=True)
+def marked(z, ct, step, kinds, depths, cams, share, what, near):
+    """Which pixels of the new picture show something that moves, and how much of each. near is its distance."""
+    H, W = share.shape
+    h, w = z.shape
+    for y in range(H):
+        for x in range(W):
+            count, best = 0, 0
+            total = 0.0
+            for j in range(step):
+                for i in range(step):
+                    d = z[y * step + j, x * step + i]
+                    if d <= 0 or d > 1500:
+                        continue
+                    p = point(ct, w, h, x * step + i, y * step + j, d)
+                    for k in range(len(kinds)):
+                        K = kinds[k]
+                        kh, kw = K.shape
+                        u, v, e = pixel(cams[k], kw, kh, p[0], p[1], p[2])
+                        a, b = int(u + 0.5), int(v + 0.5)
+                        if e > 0 and 0 <= a < kw and 0 <= b < kh and abs(depths[k][b, a] - e) < 0.05 + 0.03 * e:
+                            if K[b, a] > 0:
+                                count, best = count + 1, K[b, a]
+                                total += d
+                            break
+            share[y, x], what[y, x], near[y, x] = count / (step * step), best, total / count if count else 0.0
+
+
+@njit(cache=True, fastmath=True)
+def without(rgb, share, out):
+    """The picture with everything that moves taken away, and the gaps closed from round about them."""
+    H, W = share.shape
+    levels = [(np.empty((H, W, 3), np.float32), np.empty((H, W), np.float32))]
+    c, a = levels[0]
+    for y in range(H):
+        for x in range(W):
+            k = 1.0 if share[y, x] < 0.02 else 0.0
+            a[y, x] = k
+            for q in range(3):
+                c[y, x, q] = rgb[y, x, q] * k
+    while levels[-1][1].shape[0] > 4 and levels[-1][1].shape[1] > 4 and len(levels) < 9:
+        c, a = levels[-1]
+        h, w = (a.shape[0] + 1) // 2, (a.shape[1] + 1) // 2
+        c2, a2 = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32)
+        for y in range(a.shape[0]):
+            for x in range(a.shape[1]):
+                a2[y // 2, x // 2] += a[y, x]
+                for q in range(3):
+                    c2[y // 2, x // 2, q] += c[y, x, q]
+        for y in range(h):
+            for x in range(w):
+                if a2[y, x] > 0:
+                    k = min(1.0, a2[y, x]) / a2[y, x]
+                    for q in range(3):
+                        c2[y, x, q] *= k
+                    a2[y, x] = min(1.0, a2[y, x])
+        levels.append((c2, a2))
+    for n in range(len(levels) - 2, -1, -1):
+        (c, a), (c2, a2) = levels[n], levels[n + 1]
+        for y in range(a.shape[0]):
+            for x in range(a.shape[1]):
+                if a[y, x] < 1:
+                    m = 1 - a[y, x]
+                    for q in range(3):
+                        c[y, x, q] += m * c2[y // 2, x // 2, q]
+                    a[y, x] += m * a2[y // 2, x // 2]
+    c, a = levels[0]
+    for y in range(H):
+        for x in range(W):
+            k = 1 / max(1e-4, a[y, x])
+            for q in range(3):
+                out[y, x, q] = c[y, x, q] * k
+
+
+@njit(cache=True, fastmath=True)
+def carried(rgb, clear, share, what, near, ct, t, force, out):
+    """Lay everything that moves back over the cleared picture where the wind has carried it."""
+    H, W = share.shape
+    gone = np.zeros((H, W, 2), np.float32)
+    held = np.zeros((H, W), np.float32)
+    for y in range(H):
+        for x in range(W):
+            if share[y, x] > 0:
+                p = point(ct, W, H, x, y, near[y, x])
+                d = breath(what[y, x], p[0], p[1], p[2], t, force)
+                u, v, _ = pixel(ct, W, H, p[0] + d[0], p[1] + d[1], p[2] + d[2])
+                a, b = u - x, v - y
+                long = np.sqrt(a * a + b * b)
+                most = 0.011 * W   # right against the lens nothing may tear
+                if long > most:
+                    a, b = a * most / long, b * most / long
+                gone[y, x, 0], gone[y, x, 1], held[y, x] = a, b, 1.0
+    # A pixel beside a leaf takes the leaf's own movement, so that the leaf can come into it.
+    r = max(2, int(0.006 * W))
+    for turn in range(2):
+        for line in range(H if turn == 0 else W):
+            n = W if turn == 0 else H
+            for way in (1, -1):
+                left, a, b = 0, np.float32(0), np.float32(0)
+                for m in range(n) if way == 1 else range(n - 1, -1, -1):
+                    y, x = (line, m) if turn == 0 else (m, line)
+                    if held[y, x] == 1.0:
+                        left, a, b = r, gone[y, x, 0], gone[y, x, 1]
+                    elif left > 0:
+                        left -= 1
+                        if held[y, x] < left / r:
+                            gone[y, x, 0], gone[y, x, 1], held[y, x] = a, b, 0.999 * left / r
+    for y in range(H):
+        for x in range(W):
+            keep = min(1.0, 1.6 * share[y, x])
+            if held[y, x] == 0:
+                for q in range(3):
+                    out[y, x, q] = rgb[y, x, q]
+                continue
+            u, v = min(max(x - gone[y, x, 0], 0.0), W - 1.001), min(max(y - gone[y, x, 1], 0.0), H - 1.001)
+            i, j = int(u), int(v)
+            f, g = u - i, v - j
+            w = ((1 - f) * (1 - g), f * (1 - g), (1 - f) * g, f * g)
+            s = w[0] * share[j, i] + w[1] * share[j, i + 1] + w[2] * share[j + 1, i] + w[3] * share[j + 1, i + 1]
+            s = min(1.0, 1.15 * s)
+            for q in range(3):
+                here = w[0] * rgb[j, i, q] + w[1] * rgb[j, i + 1, q] + w[2] * rgb[j + 1, i, q] + w[3] * rgb[j + 1, i + 1, q]
+                base = rgb[y, x, q] * (1 - keep) + clear[y, x, q] * keep
+                out[y, x, q] = here * s + base * (1 - s)
+
+
+STIR = {}
+
+
+def wind(out, z, ct, step, kinds, depths, cams, t, force, same):
+    """Set the leaves, the canvas and the boats moving. A locked camera needs its marks made only once."""
+    H, W = out.shape[:2]
+    if same is None or same not in STIR:
+        share, what, near = np.zeros((H, W), np.float32), np.zeros((H, W), np.uint8), np.zeros((H, W), np.float32)
+        marked(z, ct, step, kinds, depths, cams, share, what, near)
+        STIR.clear()
+        STIR[same] = share, what, near
+    share, what, near = STIR[same]
+    if share.max() == 0:
+        return out
+    clear, moved = np.empty_like(out), np.empty_like(out)
+    without(out, share, clear)
+    carried(out, clear, share, what, near, ct, t, force, moved)
+    return moved
 
 
 def rebuild(folder, shot, t, width, step=2, deep=False):
@@ -571,6 +746,9 @@ def rebuild(folder, shot, t, width, step=2, deep=False):
         if (name, pair[best]) not in HIGH:
             HIGH[name, pair[best]] = heights(rgb, far, cams[best])
         water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], HIGH[name, pair[best]], sun, out)
+    if shot.get("wind", 1.0) > 0 and any(k[4].size > 1 for k in loaded):
+        order = np.argsort(-share[:len(pair)])
+        out = wind(out, z, ct, step, tuple(loaded[k][4] for k in order), tuple(loaded[k][3] for k in order), cams[order], t + shot.get("start", 0.0), shot.get("wind", 1.0), same)
     return (out, z) if deep else out
 
 

@@ -18,7 +18,7 @@ A film or picture appears when its file exists. Until then the page shows a map 
 
 | File | Size |
 | --- | --- |
-| `media/film/portolago-film.mp4` | 1920 × 1080, 5:54, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
+| `media/film/portolago-film.mp4` | 1920 × 1080, 6:31, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
 | `media/film/portolago-film.jpg` | 1920 × 1080. Also fills the opening screen, with the title at lower left |
 | `media/walks/<key>.mp4` | 1920 × 1080, as above |
 | `media/walks/<key>.jpg` | 1920 × 1080 |
@@ -39,7 +39,7 @@ Building texts are in `places.json`. After editing it, copy the whole file into 
 
 ## Captions
 
-`captions/portolago-film.en.vtt` holds the English titles of the film, from `film/short/titles.json`. They are off until the viewer turns them on, because the same words are already in the picture. If the published version has a spoken voice, add its lines from `film/short/script.md`, and make the same change in the copy near the end of `index.html`.
+`captions/` holds the film's captions in English, Italian and Greek. They are off until the viewer turns them on, because the English words are already in the picture. `python film/short/vtt.py` writes all three from `film/short/titles.json`, and brings the copy near the end of `index.html` and the running time up to date. No native speaker has read the Italian or the Greek yet.
 
 ## Licences
 

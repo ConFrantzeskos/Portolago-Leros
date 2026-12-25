@@ -151,7 +151,8 @@ function player(src, poster, name) {
 }
 function addCaptions(video) {
   if (web) {
-    video.append(make('track', { kind: 'captions', srclang: 'en', label: 'English', src: 'captions/portolago-film.en.vtt' }))
+    for (const [code, name] of [['en', 'English'], ['it', 'Italiano'], ['el', 'Ελληνικά']])
+      video.append(make('track', { kind: 'captions', srclang: code, label: name, src: `captions/portolago-film.${code}.vtt` }))
     return
   }
   // Browsers refuse a caption file when the page is opened from a folder, so the copy in the page is used.

@@ -1,11 +1,11 @@
-"""The film "Portolago": its shots in order, who is in them, and what is written over them.
+"""The film "Portolago": its shots in order, what is in them, and what is written over them.
 
 Each entry gives a camera move in the coordinates of one building ("grid" is the town map), the hour, who walks where,
 and the words with the seconds at which they show. text is a list of (from, to, words, facts)."""
 
 from math import cos, pi, radians, sin
 
-NOT_CAMERA = ("cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under")
+NOT_CAMERA = ("gloss", "cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under")
 
 
 def round_ring(radius, start, end, look, z, up, lens, seconds, n, ahead=None):
@@ -98,6 +98,19 @@ CREDITS = ("Architects: Rodolfo Petracco and Armando Bernabiti, 1933–1943.", "
 COOL = dict(warmth=-1.1, colour=0.62)
 W1, W2, W3, W4 = "16_15", "07_01", "08_01", "12_01"
 
+# The market's fixed frame: inside the ring, looking along it to the south gate. People cross from the garden and go out into the light.
+RING = [(0, (-7.0, -7.4, 1.45), (1.0, -11.4, 2.05), 27)]
+
+
+def through(*people, start=0.0):
+    """People leaving by the south gate: (who, take, seconds ahead of the first, metres to the right of the path's middle)."""
+    out = []
+    for i, (who, take, ahead, side) in enumerate(people):
+        y0 = -4.2 - 1.35 * (start + ahead)
+        out.append(dict(who=who, take=take, start=(0.31 * i) % 1, path=[(-1.0 - side + 0.4 * k / 8, y0 - 14.0 * k / 8) for k in range(9)]))
+    return out
+
+
 FILM = [
     # Before ------------------------------------------------------------------------------------------------------------
     dict(shot="lago-01", site="grid", seconds=12, keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=5.0, sky="dusk", trim=[-3.0, -0.2], sea=0.006, warmth=-0.5, count=1,
@@ -119,42 +132,44 @@ FILM = [
          cast=file(["sailor_navy", "sailor_navy_tall"], ["07_01", "07_02", "16_15", "08_01"], (2755.0, -3862.5), (2752.6, -3846.0), 12, 1.45, rate=1.0) + [dict(who="she", take="16_31", path=[(2727.5, -3863.6), (2742.5, -3861.6)]), dict(who="priest", take=W3, path=[(2748, -3829.5), (2736, -3825.8)], start=.4), dict(who="worker", take="16_15", push="bicycle", path=[(2752, -3866.5), (2734, -3867.0)])],
          text=[(1.5, 10, "Two architects, Rodolfo Petracco and Armando Bernabiti, drew most of it, from the curve of the sea wall to the curve of a shop window.", "F77")]),
     # The town ----------------------------------------------------------------------------------------------------------
-    dict(shot="lago-08", join=1.0, site="hotel", seconds=10, keys=[(0, (34.4, 2.9, 1.30), (20.0, 2.4, 1.75), 26), (10, (24.4, 2.9, 1.30), (10.0, 2.4, 1.75), 26)], hour=9.4, sky="high", count=6, floor=1.75,
-         cast=[dict(who="she", take="16_31", path=[(30.0, 2.45), (19.2, 2.45)])],
+    dict(shot="lago-08", join=1.0, site="hotel", seconds=10, keys=[(0, (34.4, 2.9, 1.30), (20.0, 2.4, 1.75), 26), (10, (22.4, 2.9, 1.30), (8.0, 2.4, 1.75), 26)], hour=9.4, sky="high", count=6, floor=1.75,
+         cast=[dict(who="she", take="16_31", rate=0.86, path=[(30.0, 2.45), (16.0, 2.45)])],
          text=[(1.5, 9, "The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. It had nineteen rooms and a billiard table.", "F26")]),
     dict(shot="lago-09", site="grid", seconds=7, keys=[(0, (2689, -3931.5, 2.35), (2735, -3893, 5.6), 27)], hour=9.7, sky="high", count=1,
          cast=[dict(who="officer_dark", take=W3, path=[(2706, -3919), (2714.5, -3915.5)]), dict(who="officer_navy", take=W1, path=[(2706.4, -3919.8), (2714.9, -3916.3)], start=.5), dict(who="sailor_navy", take=W2, path=[(2722, -3912), (2713, -3907.5)]), dict(who="sailor_blue", take=W4, path=[(2723, -3911.4), (2714, -3906.9)], start=.3), dict(who="wife_print", take=W3, path=[(2716, -3904.9), (2724.5, -3903.0)], start=.2), dict(who="carabiniere", take="40_10", hold=True, face=215, path=[(2712.5, -3905.4)]), dict(prop="balilla black", path=[(2752, -3931), (2697, -3927)])]),
     dict(shot="lago-10", site="grid", seconds=13, keys=[(0, (2836.0, -3893.3, 3.20), (2825.0, -3888.4, 3.6), 30), (6.5, (2827.2, -3892.0, 3.20), (2816.2, -3887.3, 3.6), 30), (13, (2818.4, -3891.3, 3.20), (2807.4, -3888.0, 3.6), 30)], hour=10.1, sky="clear", trim=0.3, count=8, floor=1.77,
-         cast=[dict(who="she", take="16_31", path=[(2829.0, -3889.6), (2820, -3888.5), (2811.5, -3888.0)]), dict(who="sailor_navy", take=W1, path=[(2806.5, -3888.6), (2816, -3889.2), (2823, -3890.0)], start=.4), dict(who="sailor_navy_tall", take=W2, path=[(2806.0, -3889.4), (2816, -3890.0), (2823, -3890.8)], start=.1), dict(who="officer_dark", take=W3, path=[(2800, -3889.0), (2815, -3888.2)], start=.6), dict(who="wife_blue", take=W4, path=[(2799.4, -3888.2), (2814.4, -3887.4)], start=.2), dict(who="man_grey", take=W3, path=[(2822, -3893.0), (2806, -3892.6)], start=.3), dict(who="worker", take="13_14", hold=True, face=170, path=[(2809.0, -3886.6)])],
+         cast=[dict(who="she", take="16_31", path=[(2829.0, -3889.6), (2820, -3888.5), (2811.5, -3888.0)]), dict(who="sailor_navy", take=W1, path=[(2806.5, -3888.6), (2816, -3889.2), (2823, -3890.0)], start=.4), dict(who="sailor_navy_tall", take=W2, path=[(2806.0, -3889.4), (2816, -3890.0), (2823, -3890.8)], start=.1), dict(who="officer_dark", take=W3, path=[(2800, -3889.0), (2815, -3888.2)], start=.6), dict(who="wife_blue", take=W4, path=[(2799.4, -3888.2), (2814.4, -3887.4)], start=.2), dict(who="man_grey", take=W3, path=[(2822, -3893.0), (2806, -3892.6)], start=.3), dict(who="worker", take="40_12", hold=True, face=170, path=[(2809.0, -3886.6)])],
          text=[(1.5, 9.5, "Nearly all the shops on Via Querini Stampalia belonged to Greeks. The signs were in Italian.", "F20 F21")]),
     dict(shot="lago-11", site="grid", seconds=6, keys=[(0, (2829.5, -3890.4, 3.1), (2806.0, -3897.0, 3.35), 75), (6, (2829.0, -3890.5, 3.1), (2806.0, -3897.0, 3.35), 75)], hour=16.4, sky="clear", count=2, cast=[dict(who="she", take="40_11", hold=True, face=200, path=[(2811.0, -3896.0)])]),
     dict(shot="lago-12", site="market", seconds=8, keys=[(0, (-8.5, -34.0, 0.55), (-17.2, -8.0, 9.6), 24), (8, (-8.9, -33.0, 0.55), (-17.2, -8.0, 9.6), 24)], hour=10.3, sky="high", count=2,
          cast=[dict(who="soldier", take=W1, path=[(-4, -25), (-16, -23)]), dict(who="soldier2", take=W2, path=[(-3.4, -24.2), (-15.4, -22.2)], start=.5), dict(who="wife_white", take=W4, path=[(-22, -24.5), (-11, -25.5)]), dict(who="girl", take=W3, path=[(-22.8, -25.2), (-11.8, -26.2)], start=.3)],
          text=[(1, 7.3, "The market was finished in 1936. One tower carries both the clock and the town’s water.", "F22")]),
-    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.2, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=0.3, count=8, floor=1.8,
+    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.2, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=0.3, count=8, floor=2.12, gloss=0.6,
          cast=[dict(who="she", take="16_31", path=[(10.2 * cos(radians(a)), 10.2 * sin(radians(a))) for a in range(218, 290, 4)])],
          text=[(1.5, 10, "Sixteen columns stand round a garden and a circle of sky. People came here to buy vegetables.", "F25")]),
-    dict(shot="lago-14", site="market", seconds=7, keys=[(0, (-8.4, -6.2, 1.45), (6.4, 4.7, 1.9), 26)], hour=11.6, sky="high", trim=0.2, count=1, floor=1.8,
-         cast=[dict(who="sailor_navy", take=W1, path=[(-7.2, 3.2), (-3.8, -2.0), (3.0, -6.8)]), dict(who="sailor_navy_tall", take=W2, path=[(-8.0, 2.8), (-4.6, -2.4), (2.2, -7.2)], start=.4), dict(who="officer_dark", take=W3, path=[(7.6, -1.4), (6.4, 4.2), (1.5, 7.4)]), dict(who="wife_print", take=W4, path=[(8.3, -1.8), (7.0, 4.6), (1.9, 8.2)], start=.5), dict(who="widow", take="13_14", hold=True, face=230, path=[(4.8, 9.6)])],
+    dict(shot="lago-14", site="market", seconds=7, keys=RING, hour=11.6, sky="high", trim=0.8, count=1, floor=2.12, gloss=0.6,
+         cast=through(("sailor_navy", W1, 1.6, 0.0), ("sailor_navy_tall", W2, 1.3, 0.75), ("airman", W3, -1.6, 0.2), start=0.6)
+         + [dict(who="officer_dark", take=W3, path=[(-1.9, -20.0), (-1.5, -13.0), (1.6, -10.6), (6.4, -8.0)]), dict(who="wife_blue", take=W4, path=[(-1.2, -20.6), (-0.8, -13.4), (2.0, -11.3), (6.9, -8.8)], start=.5),
+            dict(who="wife_print", take="40_11", hold=True, face=300, path=[(7.6, -9.6)]), dict(who="widow", take="40_12", hold=True, face=240, path=[(9.2, -7.6)])],
          text=[(0.8, 6.3, "1938", "date")]),
     dict(shot="lago-15", site="school", seconds=11, keys=[(0, (47.6, 26.4, 1.55), (58.0, 26.45, 2.3), 20), (5, (50.4, 26.45, 1.6), (60, 26.45, 3.2), 19), (11, (53.4, 26.45, 1.7), (60.2, 26.45, 9.2), 18)], hour=9.4, sky="high", level=False, trim=0.2, count=7, floor=2.0,
-         cast=[dict(who="girl", take="09_01", path=[(56.0 + 3.1 * cos(radians(a)), 26.45 + 3.1 * sin(radians(a))) for a in range(200, 720, 10)]), dict(who="boy", take="09_02", path=[(56.0 + 3.0 * cos(radians(a)), 26.45 + 3.0 * sin(radians(a))) for a in range(170, 690, 10)], start=.4), dict(who="boy", take="09_03", path=[(56.0 + 3.3 * cos(radians(a)), 26.45 + 3.3 * sin(radians(a))) for a in range(130, 650, 10)], start=.7), dict(who="girl", take="13_14", hold=True, face=270, path=[(60.0, 28.4)])],
+         cast=[dict(who="girl", take="09_01", path=[(56.0 + 3.1 * cos(radians(a)), 26.45 + 3.1 * sin(radians(a))) for a in range(200, 720, 10)]), dict(who="boy", take="09_02", path=[(56.0 + 3.0 * cos(radians(a)), 26.45 + 3.0 * sin(radians(a))) for a in range(170, 690, 10)], start=.4), dict(who="boy", take="09_03", path=[(56.0 + 3.3 * cos(radians(a)), 26.45 + 3.3 * sin(radians(a))) for a in range(130, 650, 10)], start=.7), dict(who="girl", take="40_12", hold=True, face=270, path=[(60.0, 28.4)])],
          text=[(1.5, 10, "Petracco’s school goes round a court open to the sky. Lessons were in Italian, whatever the children spoke at home.", "F30 F62 B12")]),
     dict(shot="lago-16", site="townhall", seconds=8, keys=[(0, (38.0, -6.4, 1.1), (19.0, 9.5, 5.2), 26), (8, (36.0, -6.1, 1.1), (18.0, 9.5, 5.2), 26)], hour=14.6, sky="blue", trim=1.0, count=3,
          cast=[dict(who="carabiniere", take=W3, path=[(27.0, -1.5), (33.5, -2.4)]), dict(who="carabiniere", take=W1, path=[(27.0, -0.7), (33.5, -1.6)], start=.5), dict(who="man_dark", take=W2, path=[(35, 4.0), (29.0, 6.0)], start=.2), dict(who="officer_navy", take=W4, path=[(35.4, 4.8), (29.4, 6.8)], start=.6)],
          text=[(1, 7.5, "On the square stood the town hall and the Fascist Party’s house, under one roof. It was a handsome town, built by a dictatorship.", "F36")]),
     dict(shot="lago-17", site="villa-03", seconds=7, keys=[(0, (17.4, -8.6, 1.3), (14.8, 4.0, 2.3), 32), (7, (18.6, -8.2, 1.3), (15.4, 4.0, 2.3), 32)], hour=8.4, sky="clear", count=3, cast=[dict(who="wife_white", take=W4, path=[(20.5, -5.3), (12.6, -5.9)]), dict(who="girl", take=W3, path=[(20.8, -4.6), (12.9, -5.2)], start=.4)],
          text=[(0.8, 6.5, "Officers had villas on the Viale del Re. Petty officers and sergeants had flats, four to a house.", "F16")]),
-    dict(shot="lago-18", join=1.0, site="grid", seconds=9, keys=[(0, (2648, -3686, 16.0), (2684, -3732, 2.3), 26), (9, (2659.4, -3698, 20.8), (2696, -3744, 2.3), 26)], hour=8.3, sky="blue", count=5, cast=[dict(prop="balilla cream", path=[(2700, -3770), (2676, -3712)])],
+    dict(shot="lago-18", join=1.0, site="grid", seconds=9, keys=[(0, (2648, -3686, 16.0), (2684, -3732, 2.3), 26), (9, (2659.4, -3698, 20.8), (2696, -3744, 2.3), 26)], hour=8.3, sky="blue", trim=[1.0, 0.0], count=5, cast=[dict(prop="balilla cream", path=[(2700, -3770), (2676, -3712)])],
          text=[(1, 8.3, "Military rules wanted the houses small, scattered and screened by trees. That was camouflage, and it gave Portolago its gardens.", "F17")]),
-    dict(shot="lago-19", site="workers-13", seconds=6, keys=[(0, (1.25, 2.1, 2.45), (3.7, 4.5, 1.70), 20), (6, (1.40, 2.22, 2.43), (3.72, 4.5, 1.72), 20)], hour=15.5, sky="high", trim=1.7, warmth=-1.0, count=2),
+    dict(shot="lago-19", site="workers-13", seconds=6, keys=[(0, (1.25, 2.1, 2.45), (3.7, 4.5, 1.70), 20), (6, (1.40, 2.22, 2.43), (3.72, 4.5, 1.72), 20)], hour=15.5, sky="high", trim=1.15, warmth=-1.0, count=2),
     # The evening walk --------------------------------------------------------------------------------------------------
     dict(shot="lago-20", join="dip", site="barracks", seconds=11, keys=[(0, (39.0, -17.5, 0.75), (12.0, 0, 5.4), 28), (11, (35.6, -17.0, 0.75), (9.0, 0, 5.4), 28)], hour=14.6, sky="blue", trim=0.35, count=4, cast=file(["sailor_navy", "sailor_navy_tall", "sailor_navy", "sailor_blue"][:3], ["07_01", "16_15", "08_01", "07_02", "12_01"], (17.0, -9.6), (31.5, -11.6), 14, 1.6, rank=0.9),
          text=[(1, 10, "Most of the people you passed wore uniform. In the summer of 1933 about eight hundred airmen arrived with their families.", "F07")]),
     dict(shot="lago-21", site="barracks", seconds=6, keys=[(0, (-2.8, 2.5, 13.05), (-10.4, 4.6, 12.6), 24), (6, (-3.5, 2.56, 13.05), (-11.1, 4.67, 12.6), 24)], hour=9.6, sky="clear", trim=1.1, warmth=-1.0, count=3),
-    dict(shot="lago-22", join=1.0, site="grid", seconds=18, keys=[(0, (2783, -3933.0, 3.0), (2777, -3951, 3.0), 62), (18, (2757, -3929.0, 3.0), (2750, -3947, 3.0), 62)], hour=17.6, sky="clear low", trim=-0.4, sea=0.010, count=10, cast=procession(),
+    dict(shot="lago-22", join=1.0, site="grid", seconds=18, keys=[(0, (2783, -3933.0, 3.0), (2777, -3951, 3.0), 62), (18, (2757, -3929.0, 3.0), (2750, -3947, 3.0), 62)], hour=17.6, sky="clear low", trim=0.1, sea=0.010, count=10, cast=procession(),
          text=[(2, 10, "Years later, people remembered generators, saws and hammers all day, and serenades at night.", "F76")]),
-    dict(shot="lago-23", site="grid", seconds=6, keys=[(0, (2797.5, -3948.8, 2.75), (2782, -3947.6, 2.65), 85), (6, (2797.2, -3948.8, 2.75), (2782, -3947.6, 2.65), 85)], hour=17.7, sky="clear low", trim=-0.3, sea=0.010, count=2, cast=[dict(who="she", take="40_12", hold=True, face=210, path=[quay(2783.5, 1.2)])]),
+    dict(shot="lago-23", site="grid", seconds=6, keys=[(0, (2797.5, -3948.8, 2.75), (2782, -3947.6, 2.65), 85), (6, (2797.2, -3948.8, 2.75), (2782, -3947.6, 2.65), 85)], hour=17.7, sky="clear low", trim=0.1, sea=0.010, count=2, cast=[dict(who="she", take="40_12", hold=True, face=210, path=[quay(2783.5, 1.2)])]),
     dict(shot="lago-24", site="cinema", seconds=9, keys=[(0, (-17.6, 58.6, 1.2), (-7.9, 37.0, 4.6), 26), (9, (-16.6, 57.0, 1.2), (-7.9, 37.0, 4.6), 26)], hour=18.75, sky="dusk", lamps=2.2, trim=0.2, count=3, cast=[],
          text=[(1, 8.2, "The cinema opened in October 1938 with a speech from the hotel balcony. After that came the films.", "F29")]),
     dict(shot="lago-25", join=1.0, site="market", seconds=7, keys=[(0, (-30.0, -20.0, 1.6), (-20.0, -9.0, 3.6), 30), (7, (-29.6, -20.0, 1.6), (-19.6, -9.0, 3.6), 30)], hour=18.55, sky="dusk", lamps=2.2, trim=-0.6, count=2, cast=[dict(who="evening", take=W3, path=[(-21, -15.5), (-26.0, -12.0)]), dict(who="she", take="16_31", path=[(-20.6, -14.8), (-25.6, -11.3)], start=.5)]),
@@ -163,8 +178,9 @@ FILM = [
          text=[(1, 8.3, "In October 1940 British bombs hit the church, finished only the year before. The Italians counted thirty-four dead.", "F28 F80")]),
     dict(shot="lago-27", join=1.0, site="grid", seconds=9, keys=[(0, (2694, -3936.5, 2.9), (2745, -3893, 6.4), 28), (9, (2694.5, -3936.4, 2.9), (2745, -3893, 6.4), 28)], hour=18.8, sky="dusk", lamps=0.6, trim=-0.9, warmth=-1.2, colour=0.7, count=2,
          text=[(1, 8.4, "On the evening of 8 September 1943 the wireless said that Italy was out of the war. The Greek churches rang their bells until late.", "F81")]),
-    dict(shot="lago-28", site="market", like="lago-14", seconds=8, keys=[(0, (-8.4, -6.2, 1.45), (6.4, 4.7, 1.9), 26)], hour=10.2, sky="high", trim=0.1, count=1, floor=1.8, **COOL,
-         cast=[dict(who="british", take=W1, path=[(-7.2, 3.2), (-3.8, -2.0), (3.0, -6.8)]), dict(who="british2", take=W2, path=[(-8.0, 2.8), (-4.6, -2.4), (2.2, -7.2)], start=.4), dict(who="sailor_blue", take=W3, path=[(-8.8, 3.6), (-5.6, -1.6), (1.2, -6.6)], start=.7), dict(who="british", take=W3, path=[(7.6, -1.4), (6.4, 4.2), (1.5, 7.4)], start=.2), dict(who="soldier2", take=W4, path=[(8.3, -1.8), (7.0, 4.6), (1.9, 8.2)], start=.5)],
+    dict(shot="lago-28", site="market", like="lago-14", seconds=8, keys=RING, hour=10.2, sky="high", trim=0.65, count=1, floor=2.12, gloss=0.6, **COOL,
+         cast=through(("british", W1, 1.8, 0.0), ("british2", W2, 1.5, 0.8), ("sailor_blue", W3, -0.6, -0.1), ("soldier2", W4, -0.9, 0.7), start=0.6)
+         + [dict(who="british", take="40_10", hold=True, face=250, path=[(5.6, -10.4)]), dict(who="soldier", take="40_12", hold=True, face=100, path=[(6.3, -11.2)])],
          text=[(0.8, 7.4, "September 1943. British troops land, and for two months they and the Italians hold the town together.", "F31 F82")]),
     dict(shot="lago-29", site="grid", scene="basil", seconds=9, keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=8.4, sky="blue", count=1,
          text=[(1, 8.3, "26 September. A mother sent her nine-year-old out to a Greek destroyer in the bay, with a sprig of basil for its flag.", "F83")]),
@@ -176,8 +192,9 @@ FILM = [
          text=[(1, 8.3, "At dawn on 12 November the Germans came by sea, and then from the sky. The battle for the island took five days.", "F35 F85")]),
     dict(shot="lago-33", join=1.0, site="barracks", seconds=9, keys=[(0, (6.0, -24.0, 1.4), (0.0, 0.0, 17.5), 60)], hour=6.2, sky="first", trim=-0.3, count=1, level=False, **COOL, cast=[],
          text=[(1, 8.3, "On the last morning the Italian flag was still up over the barracks. Sailors climbed to bring it down before the Germans could.", "F86")]),
-    dict(shot="lago-34", site="market", like="lago-14", seconds=8, keys=[(0, (-8.4, -6.2, 1.45), (6.4, 4.7, 1.9), 26)], hour=7.6, sky="high", trim=-0.4, count=1, floor=1.8, warmth=-1.8, colour=0.45,
-         cast=[dict(who="german", take=W1, path=[(-7.2, 3.2), (-3.8, -2.0), (3.0, -6.8)]), dict(who="german2", take=W2, path=[(-8.0, 2.8), (-4.6, -2.4), (2.2, -7.2)], start=.4), dict(who="german3", take=W3, path=[(7.6, -1.4), (6.4, 4.2), (1.5, 7.4)], start=.2)],
+    dict(shot="lago-34", site="market", like="lago-14", seconds=8, keys=RING, hour=7.6, sky="high", trim=0.2, count=1, floor=2.12, gloss=0.6, warmth=-1.8, colour=0.45,
+         cast=through(("german", W1, 1.7, 0.0), ("german2", W2, 1.35, 0.8), ("german3", W3, -1.4, 0.3), start=0.6)
+         + [dict(who="german2", take="40_11", hold=True, face=215, path=[(0.9, -11.9)])],
          text=[(0.8, 7.4, "16 November 1943. The Germans take Leros, and keep it until the war in Europe is over.", "F35 F87")]),
     dict(shot="lago-35", join=1.0, site="grid", scene="loaf", seconds=9, keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=16.8, sky="clear", count=1,
          text=[(1, 8.3, "For five days they gave their Italian prisoners nothing to eat. The islanders, who had almost nothing, fed them.", "F88")]),
@@ -185,8 +202,9 @@ FILM = [
          text=[(1, 8.3, "The town hall lost its seaward wing. Nobody has ever put it back.", "F36")]),
     dict(shot="lago-36b", under=True, site="grid", seconds=9, keys=[(0, (2700.5, -3934.5, 2.6), (2664, -3903, 5.4), 26)], hour=15.6, sky="high", trim=0.2, count=1, **COOL),
     # After -------------------------------------------------------------------------------------------------------------
-    dict(shot="lago-37", join="dip", site="market", like="lago-14", seconds=8, keys=[(0, (-8.4, -6.2, 1.45), (6.4, 4.7, 1.9), 26)], hour=11.9, sky="high", trim=0.2, count=1, floor=1.8,
-         cast=[dict(who="man_grey", take=W3, path=[(-7.2, 3.2), (-3.8, -2.0), (3.0, -6.8)]), dict(who="boy", take="09_01", path=[(7.6, -1.4), (6.4, 4.2), (-1.5, 7.4), (-6.4, 3.4)], start=.2), dict(who="girl", take="09_03", path=[(8.6, -2.6), (7.0, 3.8), (-1.0, 7.2), (-6.0, 3.9)], start=.6), dict(who="widow", take="13_14", hold=True, face=230, path=[(4.8, 9.6)])],
+    dict(shot="lago-37", join="dip", site="market", like="lago-14", seconds=8, keys=RING, hour=11.9, sky="high", trim=0.85, count=1, floor=2.12, gloss=0.6,
+         cast=[dict(who="boy", take="09_01", path=[(-1.6, -23.0), (-1.4, -13.0), (-1.0, -8.6), (0.6, -4.0), (3.5, -1.5)], rate=0.9), dict(who="girl", take="09_03", path=[(-1.0, -24.6), (-0.8, -13.2), (-0.4, -8.9), (1.2, -4.6), (4.0, -2.4)], start=.4, rate=0.9),
+          dict(who="man_grey", take=W3, path=[(6.8, -7.9), (2.2, -10.6), (-1.0, -13.0), (-1.2, -18.0)]), dict(who="wife_print", take=W4, path=[(-1.5, -21.5), (-1.2, -13.0), (1.5, -10.4), (6.0, -8.2)], start=.3), dict(who="widow", take="40_12", hold=True, face=240, path=[(9.2, -7.6)])],
          text=[(0.8, 7.4, "On 7 March 1948 Leros became Greek, and Portolago became Lakki.", "F41 F42")]),
     dict(shot="lago-38", join=1.0, site="barracks", seconds=11, keys=[(0, (18.6, 7.4, 2.3), (-8.0, 7.6, 2.25), 24), (11, (9.0, 7.42, 2.3), (-17.0, 7.6, 2.25), 24)], hour=16.9, sky="clear", trim=0.3, warmth=-1.8, colour=0.75, count=7,
          text=[(1, 10, "The barracks held a school for boys the state wanted to correct, then an asylum, then political prisoners. In 1989 a newspaper called Leros “Europe’s guilty secret”.", "F45 F48 F50 F54")]),
@@ -200,6 +218,14 @@ FILM = [
     dict(shot="lago-42", join=1.5, site="grid", seconds=11, keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=19.1, sky="dusk", trim=[-0.9, -2.2], sea=0.006, lamps=3.0, warmth=-0.6, count=1,
          text=[(1.5, 9, "About two thousand people live in Lakki now. The light has not changed.", "F71")]),
 ]
+
+# Nobody is seen in the film for now. The marks above stay, with the cameras and distances, for figures added later by other
+# means. What runs, sails, flies or is parked stays in.
+PEOPLE = False
+if not PEOPLE:
+    for s in FILM:
+        if "cast" in s:
+            s["cast"] = [c for c in s["cast"] if "who" not in c]
 
 # Objects left out of a shot, by the start of their names: the wing once it is lost, and the school before it is drawn.
 WITHOUT = {"lago-36b": ("Lost • Seaward wing",), "lago-39b": ("@ginnasio",)}

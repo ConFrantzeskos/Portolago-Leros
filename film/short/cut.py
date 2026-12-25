@@ -73,7 +73,7 @@ LEFT, BASE = 0.124, 0.110  # left margin, and the last baseline above the bottom
 TITLE_FADE = 14
 OPACITY = 0.94
 
-LOUD, PEAK = -16.0, -1.5  # LUFS and dBTP
+LOUD, PEAK = -20.0, -1.5  # LUFS and dBTP
 SPARE = 0.8  # AAC can raise a peak by about this many dB
 
 
@@ -515,7 +515,7 @@ def main():
         p.add_argument("--sound", type=Path)
         p.add_argument("--poster", type=float, metavar="SECONDS", help="time of the poster picture")
         p.add_argument("--poster-only", action="store_true", help="write the poster and nothing else")
-        p.add_argument("--lufs", type=float, default=LOUD, help="loudness, -16 unless given")
+        p.add_argument("--lufs", type=float, default=LOUD, help="loudness, -20 unless given")
         p.add_argument("--threads", type=int, default=6)
         p.add_argument("--size", type=int, default=1920, help="width, for quick tests")
         p.add_argument("--preset", default="slow", help="x264 preset, for quick tests")

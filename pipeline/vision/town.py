@@ -378,7 +378,14 @@ def meadow(t, at, wide):
 def hillside():
     """Leros in spring: thin green over pale rock, with stone showing on the steeper ground."""
     t = M.Tree("Hillside")
-    at = t.place()
+    c, bump = hill_look(t, t.place())
+    s = t.shader(None, 0.95)
+    t.links.new(air(t, c), s.inputs["Base Color"])
+    t.link(bump, s.inputs["Normal"])
+    return t.mat
+
+
+def hill_look(t, at):
     wide, patch, scrub = t.noise(at, 0.0045, 6, 0.6), t.noise(at, 0.022, 7, 0.62), t.noise(at, 0.14, 7, 0.7)
     turf, h = meadow(t, at, wide)
     rock, _, h3 = t.scan("coast_sand_rocks_02", 19)
@@ -395,10 +402,7 @@ def hillside():
     c = t.mix(turf, rock, stony)
     # Low scrub too distant to plant one by one.
     c = t.mix(c, t.mix(M.srgb("4b5434"), M.srgb("6a6b45"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
-    s = t.shader(None, 0.95)
-    t.links.new(air(t, c), s.inputs["Base Color"])
-    t.link(t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35)), s.inputs["Normal"])
-    return t.mat
+    return c, t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
 
 
 def town_earth():
@@ -674,7 +678,7 @@ CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -393
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
 CYCLES = [(2741.2, -3860.3, 14), (2795.0, -3893.2, 192), (2819.0, -3890.8, 180), (2708.4, -3905.4, 12)]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
-PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2792.1, -3905.6, 4.4), (2736.9, -3859.7, 4.6)]
+PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
 
 
 def furnish(net, top, group, sights=(), walks=()):
@@ -733,6 +737,75 @@ def furnish(net, top, group, sights=(), walks=()):
     return shine
 
 
+def trim(objects, market, lift=1.2):
+    """The palm at the market's south kerb leans over the shop canopy. Raise its crown, then cut every frond that would touch the building."""
+    at = moves.PLACES["market"]
+    centre = Vector((at[0][3], at[1][3]))   # of the ring, whose wall rises through the roof
+    lids = [o for o in market if o.type == "MESH" and "canopy" in o.name and "Line" not in o.name]
+    tree = tree_of(lids)
+
+    def touches(p):
+        if (p.xy - centre).length < 14.45 and p.z < 8.5:
+            return True
+        return p.z < 6.2 and any(tree.ray_cast(Vector((p.x + a, p.y + b, 6.6)), Vector((0, 0, -1)), 1.6)[0] for a, b in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
+
+    for o in objects:
+        o.matrix_world = Matrix.Translation((0, 0, lift)) @ o.matrix_world
+        o.data = o.data.copy()
+    bpy.context.view_layer.update()
+    ribs = next(o for o in objects if "rachises" in o.name)
+    g = bmesh.new()
+    g.from_mesh(ribs.data)
+    g.verts.ensure_lookup_table()
+    frond, count = [-1] * len(g.verts), 0
+    for v in g.verts:
+        if frond[v.index] < 0:
+            stack, frond[v.index] = [v], count
+            while stack:
+                for e in stack.pop().link_edges:
+                    for q in e.verts:
+                        if frond[q.index] < 0:
+                            frond[q.index] = count
+                            stack.append(q)
+            count += 1
+    from mathutils.kdtree import KDTree
+    near = KDTree(len(g.verts))
+    for v in g.verts:
+        near.insert(v.co, v.index)
+    near.balance()
+    bad = {frond[v.index] for v in g.verts if touches(ribs.matrix_world @ v.co)}
+    leaves = next(o for o in objects if "leaflets" in o.name)
+    h = bmesh.new()
+    h.from_mesh(leaves.data)
+    to = ribs.matrix_world.inverted() @ leaves.matrix_world
+    whose = [-1] * len(h.verts)
+    h.verts.ensure_lookup_table()
+    for v in h.verts:   # one leaflet at a time: its base is where it comes nearest the rib
+        if whose[v.index] < 0:
+            stack, all_ = [v], [v]
+            whose[v.index] = -2
+            while stack:
+                for e in stack.pop().link_edges:
+                    for q in e.verts:
+                        if whose[q.index] == -1:
+                            whose[q.index] = -2
+                            stack.append(q)
+                            all_.append(q)
+            best = min((near.find(to @ q.co) for q in all_), key=lambda r: r[2])
+            for q in all_:
+                whose[q.index] = frond[best[1]]
+    hits = {}
+    for v in h.verts:
+        if whose[v.index] not in bad and touches(leaves.matrix_world @ v.co):
+            hits[whose[v.index]] = hits.get(whose[v.index], 0) + 1
+    bad |= set(hits)
+    for mesh, body, own in ((ribs.data, g, frond), (leaves.data, h, whose)):
+        bmesh.ops.delete(body, geom=[v for v in body.verts if own[v.index] in bad], context="VERTS")
+        body.to_mesh(mesh)
+        body.free()
+    print("TRIMMED", len(bad), "of", count, "fronds", flush=True)
+
+
 def palms(top, group):
     """The palms of the market's court are cut down to what the 1930s aerial allows, and lend their crowns to the other three."""
     parts = lambda k: [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix") and o.name.endswith(k)]
@@ -742,13 +815,15 @@ def palms(top, group):
     big = parts(".003")
     if not big:
         return
-    base = foot(big)
+    base, made = foot(big), []
     for k, (x, y, shown) in enumerate(PALMS):
         m = Matrix.Translation((x, y, top(x, y) + shown - 9.6)) @ Matrix.Rotation(1.9 * k + 0.4, 4, "Z") @ Matrix.Translation(-base)
         for o in big:
             c = o.copy()
             group.objects.link(c)
             c.matrix_world = m @ o.matrix_world
+            made.append(c)
+    trim(made[-len(big):], next(c for c in bpy.data.collections if c.name.startswith("16  ")).all_objects)
     for tag, size in ((".003", 0.42), (".004", 0.5)):
         own = parts(tag)
         p = foot(own)

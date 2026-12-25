@@ -1,7 +1,7 @@
-"""The instruments, the rooms and the natural sounds of the film, 48 kHz stereo.
+"""The rooms and the makers of every sound in the film, 48 kHz stereo.
 
 Python 3.10 or later and NumPy. Every sound is made here from numbers: no samples, no recordings.
-score.py decides what is heard and when. Levels are the RMS of each part on its own, before the master.
+score.py decides what is heard and when. Levels are the RMS of each sound on its own, before the master.
 """
 
 import tempfile
@@ -42,14 +42,6 @@ def drift(t, pace, rng):
     i = x.astype(int)
     f = ramp(x - i)
     return bank[i] * (1 - f) + bank[i + 1] * f
-
-
-def hertz(note):
-    if not isinstance(note, str):
-        return float(note)
-    step = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[note[0]]
-    n = (int(note[-1]) + 1) * 12 + step + note.count("#") - note.count("b")
-    return 440 * 2 ** ((n - 69) / 12)
 
 
 def quick(n):
@@ -308,80 +300,6 @@ def active(x):
 # Instruments
 
 
-def felt(rng, note, loud=1.0, hold=2.0):
-    """A felt piano, after `struck` in score.py: half the hammer noise, a 20 ms attack, and an aftersound."""
-    f = hertz(note) * rng.uniform(0.99935, 1.00065)
-    sustain = (220 / f) ** 0.37
-    t = clock(hold + 0.9)
-    y = np.zeros(len(t))
-    where = rng.uniform(0.135, 0.185)
-    stretch = (0.000065 + 0.000044 * (f / 500) ** 1.5) * rng.uniform(0.8, 1.1)
-    for h in range(1, 19):
-        if f * h > 9000:
-            break
-        g = np.sin(np.pi * where * h) / np.sin(np.pi * where) * h**-2.0 * rng.uniform(0.8, 1.05)
-        g *= np.exp(-((f * (h - 1) / (3300 + 1500 * min(loud, 1.2))) ** 1.5)) * -np.expm1(-((h * f / 100) ** 2))
-        rate = 0.8 / sustain + (h - 1) ** 1.2 * 0.6
-        tune = f * h * np.sqrt(1 + stretch * h * h)
-        start = rng.uniform(-0.28, 0.28)
-        beat = rng.uniform(0.09, 0.27) * h * (f / 350) ** 0.55 if h < 7 else 0
-        s = 0.70 * np.sin(TAU * tune * t + start)
-        s += 0.19 * np.sin(TAU * (tune + beat) * t + start + 0.18) + 0.11 * np.sin(TAU * (tune - 0.79 * beat) * t + start - 0.09)
-        y += g * s * (0.7 * np.exp(-rate * t) + 0.3 * np.exp(-0.34 * rate * t))
-    # The hammer and the board behind it.
-    m = 9600
-    ti = t[:m]
-    knock = lowpass(rng.standard_normal(m, dtype="f"), 420, 1) * 0.055
-    for reson in (92, 148, 192, 237, 409, 552, 620, 718):
-        knock = knock + rng.uniform(0.008, 0.02) * np.sin(TAU * reson * ti + rng.uniform(0, TAU))
-    y[:m] += knock * np.exp(-ti * 40) * ramp(ti / 0.004)
-    # The damper coming down.
-    i = int((hold + 0.03) * FS)
-    hush = lowpass(rng.standard_normal(7200, dtype="f"), 500, 1) * np.hanning(7200) * 0.008
-    y *= ramp(t / 0.02) * ramp((hold + 0.9 - t) / 0.9)
-    y[i : i + 7200] += hush[: len(y) - i]
-    return (y * loud * rng.uniform(0.95, 1.05)).astype("f")
-
-
-def piano(seconds, notes, rng, room=None, wet=1.0):
-    """notes are (time, name, loudness, hold). The low notes lie to the left, as for the player."""
-    bed = Bed(seconds)
-    for when, note, loud, hold in notes:
-        side = np.clip((np.log2(hertz(note) / 260)) * 0.22 + rng.uniform(-0.05, 0.05), -0.5, 0.5)
-        bed.put(when, felt(rng, note, loud, hold), side)
-    halo = np.stack([fold(x, open_strings()[c]) for c, x in enumerate(bed.dry)])
-    halo *= np.std(bed.dry) / np.std(halo) * db(-19)
-    bed.dry += halo
-    bed.send += halo
-    return bed.heard(hall() if room is None else room, wet)
-
-
-def open_strings():
-    """The other strings of the piano, which answer when the pedal is down."""
-    if "strings" not in ROOMS:
-        rng = seeded("open strings")
-        t = clock(5.0)
-        h = np.zeros((2, len(t)), "f")
-        for k in range(33, 86):
-            f = 440 * 2 ** ((k - 69) / 12)
-            for part, g in ((1, 1.0), (2, 0.5), (3, 0.25)):
-                y = np.exp(-t * (0.9 + 0.0016 * f * part)) * np.sin(
-                    TAU * f * part * rng.uniform(0.9994, 1.0006) * t + rng.uniform(0, TAU)
-                )
-                side = np.clip((k - 60) * 0.02, -0.5, 0.5)
-                h += (g * np.sqrt(0.5 + 0.5 * side * np.array([[-1], [1]])) * y).astype("f")
-        ROOMS["strings"] = h * ramp(t / 0.03).astype("f") * ramp((5 - t) / 0.5).astype("f")
-    return ROOMS["strings"]
-
-
-def hall():
-    return chamber("hall", (16, 24, 9), 2.3, away=6, bright=0.5, level=-12)
-
-
-def tall_hall():
-    return chamber("tall hall", (18, 34, 13), 3.5, away=8, bright=0.5, level=-8)
-
-
 def saw(phase, step):
     """A sawtooth with its corner rounded, so that it does not alias."""
     p = phase % 1
@@ -392,180 +310,6 @@ def saw(phase, step):
     x = (p[b] - 1) / step[b]
     y[b] -= x * x + x + x + 1
     return y
-
-
-def wood(kind):
-    """The box of a string instrument, as a short ring."""
-    if "wood " + kind not in ROOMS:
-        rng = seeded("wood " + kind)
-        t = clock(0.09)
-        low = {"cello": 1.0, "viola": 1.9, "violin": 2.7}[kind]
-        y = np.zeros(len(t))
-        for f, a in [(98, 1.0), (175, 1.1), (220, 0.8), (310, 0.7), (440, 0.7), (640, 0.5), (900, 0.35)]:
-            y += a * np.exp(-t * f * low * 0.13) * np.sin(TAU * f * low * t + rng.uniform(0, 0.6))
-        for f in rng.uniform(300, 4200, 34):
-            y += (
-                rng.uniform(0.1, 0.4)
-                * np.exp(-t * (60 + f * 0.07))
-                * np.sin(TAU * f * t + rng.uniform(0, TAU))
-                * (500 / f) ** 0.3
-            )
-        y = y / np.sqrt(np.sum(y**2)) * 0.75
-        y[0] += 0.65
-        ROOMS["wood " + kind] = (y * ramp((0.09 - t) / 0.02)).astype("f")
-    return ROOMS["wood " + kind]
-
-
-def bows(bed, rng, note, start, end, loud=1.0, seat=0.0, rise=2.0, fall=2.0):
-    """Several players on one line, each with a bow, a hand and a pitch of their own."""
-    f = hertz(note)
-    kind = "cello" if f < 170 else ("viola" if f < 300 else "violin")
-    players, spread = (3, 2.5) if f < 130 else ((4, 3) if f < 200 else (5, 5))
-    total = end - start
-    left, right = np.zeros(round((total + 0.5) * FS)), np.zeros(round((total + 0.5) * FS))
-    for k in range(players):
-        a = abs(rng.normal(0, 0.14)) if k else 0
-        t = clock(total - a + rng.uniform(-0.15, 0.3) * (fall > 0.7))
-        sec = len(t) / FS
-        cents = rng.uniform(-spread, spread) + 2.2 * drift(t, 0.6, rng) + 1.1 * drift(t, 6, rng)
-        shake = ramp((t - rng.uniform(0.6, 1.8)) / 1.5) * (0.7 + 0.35 * drift(t, 0.5, rng))
-        speed = np.cumsum(rng.uniform(4.3, 5.7) * (1 + 0.06 * drift(t, 1.5, rng))) / FS
-        cents = cents + rng.uniform(4, 9) * shake * np.sin(TAU * speed + rng.uniform(0, TAU))
-        step = f * 2 ** (cents / 1200) / FS
-        y = saw(np.cumsum(step) + rng.uniform(), step)
-        breath = lowpass(rng.standard_normal(len(t), dtype="f"), 3000, 1) - lowpass(
-            rng.standard_normal(len(t), dtype="f"), 700, 1
-        )
-        y = y + 0.05 * breath * (0.6 + 0.4 * y * y)
-        press = 1 + 0.07 * drift(t, 5, rng) + 0.10 * drift(t, 0.8, rng)
-        press *= ramp(t / (rise * rng.uniform(0.85, 1.1))) * ramp((sec - t) / (fall * rng.uniform(0.85, 1.05)))
-        y = y * press / np.sqrt(players)
-        i = round(a * FS)
-        side = np.clip(seat + 0.55 * (k / max(players - 1, 1) - 0.5) + rng.uniform(-0.05, 0.05), -0.9, 0.9)
-        m = min(len(y), len(left) - i)
-        left[i : i + m] += np.sqrt(0.5 - 0.5 * side) * y[:m]
-        right[i : i + m] += np.sqrt(0.5 + 0.5 * side) * y[:m]
-    x = fold(np.stack([left, right]).astype("f"), wood(kind))
-    # Bowed far from the bridge: little treble.
-    x = tone(x, [(25, -30), (55, -3), (90, 0), (420, 0), (900, -5), (1800, -15), (3600, -30), (8000, -54)])
-    bed.put(start, x * np.sqrt(2), 0, loud * (180 / f) ** 0.12)
-
-
-def strings(seconds, lines, rng, room=None, wet=1.7):
-    """lines are (note, start, end, loudness) and, if wanted, (rise, fall)."""
-    bed = Bed(seconds)
-    order = sorted({hertz(x[0]) for x in lines})
-    for note, start, end, loud, *edge in lines:
-        rise, fall = edge or (2.0, 2.0)
-        place = order.index(hertz(note)) / max(1, len(order) - 1)
-        seat = 0.42 - 0.84 * place if len(order) > 1 else 0.0
-        bows(bed, rng, note, start, end, loud, seat, rise, fall)
-    return bed.heard(hall() if room is None else room, wet)
-
-
-def metal(seconds, notes, rng, room=None):
-    """A bar of metal drawn with a bow. notes are (note, start, end, rise, pan)."""
-    bed = Bed(seconds)
-    for note, start, end, rise, pan in notes:
-        t = clock(end - start + 2.5)
-        bow = ramp(t / rise) * np.exp(-np.maximum(t - (end - start), 0) / 0.55)
-        y = np.zeros(len(t))
-        for ratio, g in ((1, 1.0), (2.76, 0.30), (5.40, 0.13), (8.93, 0.045)):
-            f = hertz(note) * ratio
-            own = (0.68 + 0.46 * drift(t, rng.uniform(0.2, 0.7), rng)) * (1 + 0.07 * drift(t, 23, rng))
-            own = np.clip(own, 0.12, 2) * bow ** (1 + 0.35 * np.log2(ratio))
-            split = rng.uniform(0.15, 0.45)
-            s = np.sin(TAU * f * t + rng.uniform(0, TAU)) + 0.4 * np.sin(TAU * (f + split) * t + rng.uniform(0, TAU))
-            hair = lowpass(rng.standard_normal((2, len(t)), dtype="f"), 14 + f * 0.012, 2)
-            hair /= np.std(hair)
-            s = s + 0.05 * (hair[0] * np.sin(TAU * f * t) + hair[1] * np.cos(TAU * f * t))
-            y += g * own * s
-        rosin = burst(rng, len(t) / FS, 900, 3800, 0.01, 1e9)
-        y += 0.02 * rosin / np.std(rosin) * bow * (0.7 + 0.3 * drift(t, 4, rng))
-        bed.put(start, (y * ramp((t[-1] - t) / 0.4)).astype("f"), pan)
-    return bed.heard(tall_hall() if room is None else room, 1.1)
-
-
-def drone(seconds, notes, rng):
-    """Two low notes and their octaves, each a little out with itself, and some air."""
-    t = clock(seconds)
-    out = np.zeros((2, len(t)))
-    for note, g in notes:
-        for octave, w in ((1, 1.0), (2, 0.42), (3, 0.10), (4, 0.05)):
-            f = hertz(note) * octave
-            for sign, part in ((-1, 0.72), (1, 0.28)):
-                y = np.sin(TAU * (f + sign * rng.uniform(0.05, 0.15)) * t + rng.uniform(0, 0.8))
-                lean = 0.1 * octave * drift(t, 0.09, rng)
-                swell = part * g * w * (1 + 0.14 * drift(t, 0.13, rng))
-                out += y * swell * np.stack([1 - lean, 1 + lean])
-    air = weather(seconds, rng, lambda t, lf: hump(lf, 150, 0.8), common=0.4)
-    return (out + air / np.std(air) * np.std(out) * db(-24)).astype("f")
-
-
-BELL = [  # Hz, loudness, seconds to fall 60 dB, split in Hz
-    (220, 0.80, 14, 0.4), (440, 0.64, 9, 0), (528, 0.70, 8, 0.7), (660, 0.26, 5, 0),
-    (880, 0.80, 5, 0), (1330, 0.42, 3, 0), (1790, 0.26, 2, 0), (2400, 0.16, 1.2, 0),
-]  # fmt: skip
-
-
-def bell(seconds, rng):
-    """The bell of St Nicholas. It is heard once."""
-    t = clock(seconds)
-
-    def cast(t, start):
-        out = np.zeros((2, len(t)))
-        for k, (f, g, fall, split) in enumerate(BELL):
-            for c in range(2):
-                a = start[k] + 0.2 * c * np.sin(3.7 * k)
-                s = np.sin(TAU * (f - split / 2) * t + a)
-                if split:
-                    s = 0.66 * s + 0.34 * np.sin(TAU * (f + split / 2) * t + a + 0.5)
-                out[c] += g * (1 + 0.10 * (1 if (c + k) % 2 else -1)) * 10 ** (-3 * t / fall) * s
-        return out
-
-    # Of many ways the partials could start, take the one with the fullest sound for its peak.
-    tries = rng.uniform(0, TAU, (120, len(BELL)))
-    out = cast(t, min(tries, key=lambda a: np.max(np.abs(cast(t[:12000], a)))))
-    out *= ramp(t / 0.0025)
-    clap = tone(rng.standard_normal(4800, dtype="f"), [(500, -40), (2000, 0), (5000, 0), (12000, -30)])
-    m = np.arange(4800) / FS
-    out[:, :4800] += 0.55 * clap * ramp(m / 0.0006) * np.exp(-np.maximum(m - 0.004, 0) / 0.0022)
-    # The church wall and the houses round the square.
-    n = int(1.4 * FS)
-    ti = np.arange(n) / FS
-    h = lowpass(rng.standard_normal((2, n), dtype="f"), 1300, 2) * np.exp(-ti / 0.17) * ramp((ti - 0.03) / 0.12)
-    h *= 0.055 / np.sqrt(np.sum(h**2, axis=1, keepdims=True))
-    return (out + fold(out, h)).astype("f") * ramp((seconds - t) / 1.0)
-
-
-def reed(seconds, notes, rng, room=None):
-    """Something like a mouth organ, played softly. notes are (note, start, end, loudness)."""
-    n = round(seconds * FS)
-    y, hiss = np.zeros(n), np.zeros(n)
-    for note, start, end, loud in notes:
-        t = clock(end - start)
-        sec = len(t) / FS
-        breath = ramp(t / rng.uniform(0.09, 0.14)) * ramp((sec - t) / rng.uniform(0.16, 0.24))
-        breath *= 0.86 + 0.14 * np.sin(np.pi * t / sec) + 0.05 * drift(t, 5, rng)
-        waver = 1 + 0.06 * np.sin(TAU * np.cumsum(4.4 + 0.3 * drift(t, 1, rng)) / FS) * ramp((t - 0.45) / 0.5)
-        bend = -25 * np.exp(-t / 0.028) - 5 * (1 - breath) + 1.5 * drift(t, 3, rng)
-        s = np.zeros(len(t))
-        for cents, side in ((-1.5, 0.30), (1.5, 0.27)):
-            step = hertz(note) * 2 ** ((bend + cents) / 1200) / FS
-            p = np.cumsum(step) + rng.uniform()
-            s += saw(p, step) - saw(p + side, step)
-        i = round(start * FS)
-        m = min(len(t), n - i)
-        dull = lowpass(s, 1100, 1)
-        s = dull + (s - dull) * breath**1.5 * 0.8
-        y[i : i + m] += (loud * breath * waver * s)[:m]
-        hiss[i : i + m] += (loud * np.sqrt(breath))[:m]
-    y = tone(y.astype("f"), [(60, -40), (170, -8), (300, 0), (900, 0), (1700, 2), (2500, -5), (5000, -24), (10000, -48)])
-    air = tone(rng.standard_normal(n, dtype="f"), [(200, -30), (900, 0), (3000, 0), (9000, -18)]) * lowpass(hiss, 12, 1)
-    y += air / np.std(air) * np.std(y) * db(-26)
-    bed = Bed(seconds)
-    bed.put(0, y, 0.12)
-    return bed.heard(chamber("store", (14, 40, 7), 1.9, away=5, bright=0.45, level=-7) if room is None else room, 1.0)
 
 
 # Wind, leaves and water
@@ -829,23 +573,6 @@ def tick(rng, tock=False, near=0.0):
     return y
 
 
-def movement(seconds, rng):
-    """The works behind the dial: a chain, a train of wheels, a slow arm."""
-    out = weather(seconds, rng, lambda t, lf: 0.02 * hump(lf, 700, 0.6) + 0.012 * hump(lf, 2600, 0.5), common=0.5)
-    when = np.sort(rng.uniform(0, seconds, int(26 * seconds)))
-    n = len(when)
-    pings(
-        out,
-        when,
-        0.05 * rng.pareto(2.5, n).clip(0, 2.5),
-        rng.uniform(1800, 5200, n),
-        rng.uniform(0.002, 0.008, n),
-        rng.uniform(-0.3, 0.4, n),
-        rng,
-    )
-    return out
-
-
 def halyard(rng, taps, scale=1.0):
     """A wire against a steel mast, two or three times."""
     y = np.zeros(round(3.0 * FS), "f")
@@ -935,49 +662,6 @@ def running(seconds, rng, runs, room):
         if rng.uniform() < 0.7:  # a sandal skids
             bed.put(t, burst(rng, 0.2, 900, 3800, 0.03, 0.04), b, 0.10 * far)
     return bed.heard(room, 0.8)
-
-
-def roller(rng, size=1.0):
-    """A steel shutter going up: slats that speed up and then slow, over a rumble, and a stop."""
-    seconds = rng.uniform(0.85, 1.2)
-    k = int(rng.integers(25, 41))
-    s = np.linspace(0, 1, k)
-    when = 0.05 + seconds * (0.5 - np.arcsin(1 - 2 * s) / np.pi) + rng.normal(0, 0.005, k)
-    bed = Bed(seconds + 1.0)
-    base = rng.uniform(0.88, 1.14) * size
-    hit = rng.uniform(0.25, 1.0, k) * (0.45 + 0.55 * np.sin(np.pi * s))
-    for f, a, r in [
-        (290, 0.8, 0.011),
-        (520, 1.0, 0.009),
-        (930, 0.9, 0.007),
-        (1650, 0.8, 0.005),
-        (2900, 0.6, 0.003),
-        (4700, 0.3, 0.002),
-    ]:
-        for late, part in ((0.0, 1.0), (rng.uniform(0.006, 0.011), 0.5)):
-            pitch = f * base * np.exp(rng.normal(0, 0.09, k))
-            pings(
-                bed.dry,
-                when + late + rng.uniform(0, 0.002, k),
-                a * part * hit * rng.uniform(0.5, 1.1, k),
-                pitch,
-                r * rng.uniform(0.6, 1.3, k),
-                0.0,
-                rng,
-                rough=0.4,
-            )
-    t = clock(seconds + 1.0)
-    speed = np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 0.7
-    low = tone(rng.standard_normal(len(t), dtype="f"), [(40, -20), (90, 0), (220, 0), (700, -18), (1400, -36)])
-    bed.put(0, low / np.std(low) * speed * (1 + 0.5 * drift(t, 24, rng)), 0, 0.16)
-    stop = body(
-        rng,
-        [(96, 1.4, 0.05), (187, 0.9, 0.04), (455 * base, 0.7, 0.035), (980 * base, 0.45, 0.025), (1930 * base, 0.25, 0.015)],
-        0.5,
-        0.0009,
-    )
-    bed.put(seconds, stop, 0, 1.3)
-    return bed.dry, seconds
 
 
 def shutter(rng, opens=True):
@@ -1148,44 +832,6 @@ def boots(seconds, rng, pace=112):
     return out
 
 
-def engine(seconds, rng):
-    """A ship's engine idling in the bay, and the window that hums with it."""
-    when, _ = rate_walk(seconds, rng, 5, 0.012, 0.8)
-    k = len(when)
-    out = np.zeros((2, round(seconds * FS)), "f")
-    each = np.array([1.0, 0.82, 0.93, 0.74, 0.88, 0.8])[np.arange(k) % 6] * rng.uniform(0.88, 1.08, k)
-    for f, a, r in ((45, 1.0, 0.085), (90, 0.75, 0.06), (134, 0.34, 0.045), (181, 0.22, 0.035), (268, 0.12, 0.022)):
-        pings(out, when, a * each, f * rng.uniform(0.985, 1.015, k), r, -0.15, rng, attack=0.008)
-    pulse = gusts(seconds, rng, 0.25, 0.9, 0.2)
-    at = np.zeros(round(seconds * FS))
-    at[(when * FS).astype(int)] = each
-    n = round(0.2 * FS)
-    env = fold(at, ramp(np.arange(n) / FS / 0.02) * np.exp(-np.arange(n) / FS / 0.05))
-    out += 0.45 * weather(seconds, rng, lambda t, lf: pulse(t) * hump(lf, 170, 0.8), frame=2048, common=0.7) * (0.12 + env)
-    t = clock(seconds)
-    pane = np.zeros(len(t))
-    for f, a in ((163.4, 1.0), (245.9, 0.5), (326.3, 0.35), (411.7, 0.2)):
-        pane += a * np.sin(TAU * f * t + rng.uniform(0, TAU)) * (0.6 + 0.4 * drift(t, 0.6, rng))
-    out += (0.045 * pane * (0.35 + env) * np.array([[0.7], [1.0]])).astype("f")
-    late = scatter(rng, seconds, lambda s: 14 * np.interp(s, t[::480], np.maximum(env[::480], 0)) ** 1.5, 20)
-    pings(out, late, 0.05 * rng.uniform(0.2, 1, len(late)), rng.uniform(1100, 2100, len(late)), 0.004, 0.35, rng)
-    return lowpass(out, 520, 1)
-
-
-def generator(seconds, rng):
-    """A diesel set on the far shore."""
-    t = clock(seconds)
-    turn = np.cumsum(25 * (1 + 0.003 * drift(t, 0.6, rng))) / FS
-    y = sum(
-        a * (1 + 0.25 * drift(t, 1.3, rng)) * np.sin(TAU * h * turn + h * h)
-        for h, a in ((2, 0.5), (4, 1.0), (6, 0.45), (8, 0.5), (10, 0.2), (12, 0.25), (16, 0.12))
-    )
-    y = y * (1 + 0.25 * np.sin(TAU * turn))
-    haze = gusts(seconds, rng, 0.35, 1.0, 0.3)
-    n = weather(seconds, rng, lambda s, lf: hump(lf, 260, 0.7), common=0.8)
-    return np.stack([0.45 * y, y]).astype("f") * haze(t).astype("f") + 0.5 * n * np.array([[0.45], [1.0]], "f")
-
-
 def pigeon(rng):
     """One bird leaves a ledge."""
     bed = Bed(2.6)
@@ -1198,125 +844,6 @@ def pigeon(rng):
         t += rng.uniform(0.098, 0.122) + 0.012 * t
         k += 1
     return bed.dry
-
-
-VOWELS = {
-    "a": (690, 1180, 2550),
-    "e": (480, 1720, 2480),
-    "i": (310, 2150, 2850),
-    "o": (460, 860, 2480),
-    "u": (340, 760, 2350),
-    "n": (250, 1100, 2300),
-}
-
-
-def sung(seconds, rng, line, loud=1.0):
-    """One singing voice. line is (time, Hz, vowel, strength); a strength of 0 is a breath."""
-    t = clock(seconds)
-    slow = t[::96]
-    when = np.array([x[0] for x in line] + [seconds + 1])
-    at = np.clip(np.searchsorted(when, slow, side="right") - 1, 0, len(line) - 1)
-    pitch = np.log2(np.array([x[1] for x in line]))[at]
-    force = np.array([x[3] for x in line], float)[at]
-    forms = np.array([VOWELS[x[2]] for x in line], float)[at].T
-
-    def smooth(x, ms):
-        m = int(ms / 2) | 1
-        w = np.hanning(m + 2)[1:-1]
-        return np.convolve(np.pad(x, m // 2, mode="edge"), w / w.sum(), "valid")
-
-    since = slow - when[at]
-    lasts = (when[1:] - when[:-1])[at]
-    for k, x in enumerate(line):  # a light touch of the throat between syllables
-        if k and x[2] != line[k - 1][2]:
-            force = force * (1 - 0.72 * np.exp(-(((slow - x[0]) / 0.032) ** 2)))
-            near = np.exp(-(((slow - x[0]) / 0.045) ** 2))
-            forms = forms * (1 - near) + np.array(VOWELS["n"])[:, None] * near
-    pitch = smooth(pitch, 95) + (0.35 * drift(slow, 9, rng) + 0.7 * drift(slow, 1.5, rng)) * 12 / 1200
-    depth = ramp((since - 0.28) / 0.5) * ramp((lasts - 0.45) / 0.3)
-    pitch = pitch + smooth(depth, 120) * 26 / 1200 * np.sin(TAU * np.cumsum(5.1 + 0.3 * drift(slow, 1, rng)) * 0.002)
-    force = smooth(force, 70) * (1 + 0.09 * drift(slow, 4, rng))
-    forms = np.array([smooth(f, 80) for f in forms])
-    f0 = 2 ** np.interp(t, slow, pitch)
-    phase = TAU * np.cumsum(f0 * (1 + 0.004 * drift(t, 160, rng))) / FS
-    slowf = 2**pitch
-    y = np.zeros(len(t))
-    for h in range(1, 26):
-        f = h * slowf
-        g = sum(a / np.sqrt(1 + ((f - forms[i]) / b) ** 2) for i, (a, b) in enumerate(((1.0, 55), (0.5, 70), (0.28, 95))))
-        g = (g + 0.05) * h**-0.75 * np.where(f < 3600, 1, 0) * (0.4 + 0.6 * force) ** (0.12 * h)
-        y += np.interp(t, slow, g * force) * np.sin(h * phase + 0.35 * h * h)
-    y *= 1 + 0.08 * drift(t, 110, rng)
-    breath = tone(rng.standard_normal(len(t), dtype="f"), [(300, -20), (900, 0), (2600, 0), (6000, -20)])
-    y += 0.02 * breath * np.interp(t, slow, 0.3 + force)
-    return (loud * y).astype("f")
-
-
-# The first mode on D, with its own steps: 10, 8, 12, 12 parts of the 72 in an octave.
-MODE = {k: 146.83 * 2 ** (v / 72) for k, v in {"C": -12, "D": 0, "E": 10, "F": 18, "G": 30, "A": 42}.items()}
-
-
-def wireless(seconds, rng, sings, found):
-    """A wireless in the next room. It is tuned, finds a station, and a liturgy comes through."""
-    t = clock(seconds)
-    chant = [
-        ("D", 0.62, "e", 0.7), ("D", 0.41, "u", 0.7), ("E", 0.47, "o", 0.8), ("F", 0.36, "i", 0.9), ("G", 0.33, "i", 0.95), ("F", 0.58, "i", 0.85),
-        ("E", 0.52, "e", 0.8), ("D", 1.24, "e", 0.75), ("D", 0.42, "e", 0.0), ("F", 0.44, "a", 0.85), ("G", 0.49, "i", 0.9), ("A", 1.13, "o", 1.0),
-        ("G", 0.29, "o", 0.9), ("A", 0.31, "o", 0.95), ("G", 0.66, "e", 0.9), ("F", 0.51, "u", 0.8), ("E", 0.42, "u", 0.8), ("F", 0.38, "a", 0.85),
-        ("E", 0.61, "a", 0.75), ("D", 1.31, "i", 0.7), ("D", 0.39, "i", 0.0), ("C", 0.47, "o", 0.75), ("D", 0.52, "a", 0.8), ("E", 1.4, "a", 0.85),
-    ]  # fmt: skip
-    line, at = [(0, MODE["D"], "e", 0.0)], sings
-    for step, long, vowel, force in chant:
-        line.append((at, MODE[step], vowel, force))
-        at += long
-    voice = sung(seconds, rng, line)
-    held = np.zeros(len(t), "f")
-    for k in range(3):  # the held note
-        a = sings - 2 + 0.1 * k  # already sounding when the station is found
-        low = MODE["D"] * 2 ** (rng.uniform(-5, 5) / 1200)
-        held += sung(
-            seconds, rng, [(0, low, "u", 0.0), (a, low, "e" if k else "o", 0.6), (a + rng.uniform(6.6, 8), low, "o", 0.55)], 0.21
-        )
-    church = chamber("church", (11, 18, 9), 2.6, away=5, bright=0.4, level=-3)
-    x = voice + held
-    x = x + within(x, church).mean(0)
-    x = x / np.sqrt(np.mean(x[int((sings + 0.5) * FS) : int((sings + 9) * FS)] ** 2))
-    # Before the station is found: hiss, whistles that slide through zero, and other people's speech.
-    away = np.interp(t, [0, 1.2, 2.1, 3.2, 3.9, 4.9, found, seconds], [1, 0.85, 1, 0.6, 0.9, 0.5, 0.0, 0.0])
-    static = tone(rng.standard_normal(len(t), dtype="f"), [(150, -20), (600, 0), (2500, 0), (6000, -30)])
-    static *= (1 + 0.35 * drift(t, 3, rng)) * (0.10 + 1.5 * away)
-    crack = np.zeros((2, len(t)), "f")
-    when = scatter(rng, seconds, lambda s: 3 + 16 * np.interp(s, t[::480], away[::480]), 20)
-    pings(crack, when, rng.pareto(2.2, len(when)).clip(0, 3) * 0.4, rng.uniform(500, 2200, len(when)), 0.0012, 0, rng, rough=1)
-    knob = np.interp(
-        t,
-        [0, 0.5, 1.5, 2.4, 3.1, 3.6, 4.6, found - 0.15, found + 0.35, seconds],
-        [2.9, 2.3, 0.4, -1.5, -2.6, 1.9, 1.1, 0.25, 0.0, 0.0],
-    )
-    beat = 1000 * knob + 25 * drift(t, 2, rng) * away
-    whistle = (
-        np.sin(TAU * np.cumsum(beat) / FS) * np.exp(-((beat / 1900) ** 2)) * np.minimum(1, np.abs(beat) / 90) * ramp(away * 6)
-    )
-    talk = sung(
-        seconds,
-        rng,
-        [
-            (0.1 + 0.19 * k, 118 * 2 ** rng.uniform(-0.15, 0.25), "aeiou"[rng.integers(5)], rng.uniform(0, 1) ** 0.5)
-            for k in range(20)
-        ],
-    )
-    talk *= np.exp(-(((beat + 700) / 420) ** 2)) * ramp((3.4 - t) / 0.3)
-    fade = 1 + 0.16 * drift(t, 0.5, rng) + 0.08 * drift(t, 2.3, rng)
-    tuned = ramp((t - found + 0.5) / 0.7)
-    y = 0.5 * static + 0.9 * crack[0] + 0.55 * whistle + 1.6 * talk + 1.15 * x * tuned * fade
-    y = np.tanh(0.8 * y)
-    y = tone(y.astype("f"), [(70, -40), (300, -3), (480, 0), (900, 0), (3000, -3), (6000, -40)])
-    hum = sum(a * np.sin(TAU * 100 * h * t + h) for h, a in ((1, 0.045), (2, 0.02), (3, 0.012)))
-    y = (y + hum) * ramp(t / 0.03)
-    bed = Bed(seconds)
-    bed.put(0, y.astype("f"), 0.18)
-    x = bed.heard(chamber("next room", (4, 5, 3.2), 0.7, away=2, bright=0.5, level=0))
-    return lowpass(x, 600, 2)
 
 
 def siren(seconds, rng):
@@ -1351,7 +878,7 @@ def passage():
     return chamber("passage", (1.6, 8, 3.2), 1.2, away=2.5, bright=0.5, level=-1)
 
 
-STEMS = ("music", "nature", "effects")
+STEMS = ("nature", "effects")
 
 
 PIECE = 480 * 1000  # samples worked on at a time
