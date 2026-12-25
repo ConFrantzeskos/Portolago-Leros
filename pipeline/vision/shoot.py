@@ -23,6 +23,7 @@ from mathutils import Matrix, Vector
 from PIL import Image
 
 import light
+import streets
 from develop import develop
 
 
@@ -131,6 +132,7 @@ def still(scene, sites, line, out):
     light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"))
     show(key, spec.get("name", ""))
     lamps(scene, spec.get("lamps", 0.0))
+    streets.wet(spec.get("wet", 0.0))
     aim(camera(scene), Matrix(sites[key]["matrix"]), spec["at"], spec["to"], spec.get("lens", 35), spec.get("fstop", 8), spec.get("level", abs(spec["to"][2] - spec["at"][2]) < 6))
     scene.frame_set(int(spec.get("frame", 1)))
     raw = out / f"{name}.exr"
@@ -264,6 +266,7 @@ def moving_one(scene, sites, name, spec, out):
     show(name, spec.get("place", ""))
     light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
     lamps(scene, spec.get("lamps", 0.0))
+    streets.wet(spec.get("wet", 0.0))
     n = len(spec["times"]) if spec.get("times") else spec.get("count", 5)
     times = spec.get("times") or ([spec["seconds"] * i / (n - 1) for i in range(n)] if n > 1 else [0.0])
     cams, o = [camera_row(spec, t) for t in times], camera(scene)
@@ -279,7 +282,8 @@ def moving_one(scene, sites, name, spec, out):
         if done.exists():
             continue
         o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
-        o.data.lens, o.data.shift_x, o.data.shift_y, o.data.dof.use_dof = c[12] * 36, 0, c[13], False
+        o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, 0, c[13]
+        focus(o, spec)
         scene.frame_set(1 + round(t * 24))
         light_file, deep_file = folder / f"c{i:02d}.exr", folder / f"z{i:02d}.exr"
         quality(scene, round(width * wide / 2) * 2, spec.get("samples", 64), round(high * wide / 2) * 2)
@@ -289,6 +293,7 @@ def moving_one(scene, sites, name, spec, out):
             r.filepath = str(light_file.with_suffix(".part.exr"))
             bpy.ops.render.render(write_still=True)
             os.replace(light_file.with_suffix(".part.exr"), light_file)
+        focus(o, {})
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
         r.resolution_percentage, r.filepath = 200, str(deep_file)
         cy.samples, cy.use_denoising, cy.max_bounces, cy.filter_width, r.image_settings.color_depth = 1, False, 0, 0.01, "32"
@@ -321,6 +326,14 @@ def moving_one(scene, sites, name, spec, out):
     Image.fromarray(develop(np.load(folder / f"{n // 2:02d}.npz")["rgb"], spec.get("stops"), spec.get("warmth", 0.0), trim=spec["trim"] if isinstance(spec.get("trim"), float) else 0.0)).save(out / f"{name}.jpg", quality=93)
     print(f"DONE {name} {n} keys {time.time() - t0:.0f} s", flush=True)
     return True
+
+
+def focus(o, spec):
+    """Everything is sharp unless a shot asks for an aperture, as (f-number, metres to what is sharp)."""
+    d = o.data.dof
+    d.use_dof = bool(spec.get("focus"))
+    if d.use_dof:
+        d.aperture_fstop, d.focus_distance, d.aperture_blades, d.aperture_ratio = float(spec["focus"][0]), float(spec["focus"][1]), 9, 1.0
 
 
 def camera_row(spec, t):

@@ -355,6 +355,108 @@ class Network:
         return out
 
 
+def wet(amount):
+    """Hose the streets down, as a film crew does before an evening take, so that the ground carries the lamps and the sky.
+
+    0 is dry and gives back the plain material. At 1 the cement is dark with water, with pools where it lies low and along the kerbs."""
+    import bpy
+
+    changed = 0
+    for m in bpy.data.materials:
+        base = m.name.split(".")[0]
+        if base not in ("Street cement", "Footpath cement", "Kerb cement", "Bitumen joint", "Scored joint") or not m.use_nodes or m.get("wet", 0.0) == amount:
+            continue
+        n, l = m.node_tree.nodes, m.node_tree.links
+        skin = next(x for x in n if x.type == "BSDF_PRINCIPLED")
+        sockets = [skin.inputs[k] for k in ("Base Color", "Roughness", "Normal")]
+        old = next((x for x in n if x.name == "Wet mix 0"), None)
+        if amount == 0 or old:
+            for k, socket in enumerate(sockets):   # take the old water off first
+                mix = n.get(f"Wet mix {k}")
+                if mix:
+                    dry = next((x for x in mix.inputs if x.enabled and x.name == "A"), None)
+                    if dry.links and "from dry" in mix:
+                        l.new(dry.links[0].from_socket, socket)
+                    else:
+                        for link in list(socket.links):
+                            l.remove(link)
+            for x in [x for x in n if x.name.startswith("Wet ")]:
+                n.remove(x)
+        m["wet"], changed = amount, changed + 1
+        if amount == 0:
+            continue
+
+        def node(kind, name, **values):
+            x = n.new(kind)
+            x.name = "Wet " + name
+            for k, v in values.items():
+                setattr(x, k, v)
+            return x
+
+        def band(socket, lo, hi, name):
+            r = node("ShaderNodeMapRange", name, interpolation_type="SMOOTHSTEP")
+            r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = lo, hi
+            l.new(socket, r.inputs["Value"])
+            return r.outputs[0]
+
+        def sum_(kind, a, b, name):
+            x = node("ShaderNodeMath", name, operation=kind)
+            for v, socket in ((a, x.inputs[0]), (b, x.inputs[1])):
+                if hasattr(v, "is_output"):
+                    l.new(v, socket)
+                else:
+                    socket.default_value = v
+            return x.outputs[0]
+
+        where = node("ShaderNodeNewGeometry", "place")
+        low, small = node("ShaderNodeTexNoise", "low ground"), node("ShaderNodeTexNoise", "ripple")
+        low.inputs["Scale"].default_value, low.inputs["Detail"].default_value, low.inputs["Roughness"].default_value = 0.21, 5, 0.55
+        small.inputs["Scale"].default_value, small.inputs["Detail"].default_value = 2.6, 4
+        l.new(where.outputs["Position"], low.inputs["Vector"])
+        l.new(where.outputs["Position"], small.inputs["Vector"])
+        pool = band(low.outputs[0], 0.49, 0.60, "pools")
+        if base in ("Street cement",):
+            near = node("ShaderNodeAttribute", "kerb", attribute_name="edge")
+            side = sum_("ADD", near.outputs["Fac"], sum_("MULTIPLY", small.outputs[0], 0.8, "wander"), "side")
+            pool = sum_("MAXIMUM", pool, band(side, 1.15, 0.55, "gutter"), "all pools")
+        film = sum_("MULTIPLY", amount, band(small.outputs[0], 0.12, 0.42, "film"), "damp")
+        pool = sum_("MULTIPLY", pool, amount, "standing")
+        up = where.outputs["Normal"]
+        for k, socket in enumerate(sockets):
+            mix = node("ShaderNodeMix", f"mix {k}", data_type=("RGBA", "FLOAT", "VECTOR")[k])
+            a, b = [next(x for x in mix.inputs if x.enabled and x.name == q) for q in "AB"]
+            out = next(x for x in mix.outputs if x.enabled)
+            if socket.links:
+                l.new(socket.links[0].from_socket, a)
+                mix["from dry"] = 1
+            elif k < 2:
+                a.default_value = socket.default_value
+            if k == 0:
+                dark = node("ShaderNodeMix", "dark", data_type="RGBA", blend_type="MULTIPLY")
+                dark.inputs[0].default_value = 1.0
+                if socket.links:
+                    l.new(socket.links[0].from_socket, dark.inputs[6])
+                else:
+                    dark.inputs[6].default_value = socket.default_value
+                dark.inputs[7].default_value = (0.44, 0.42, 0.39, 1)
+                l.new(dark.outputs[2], b)
+                l.new(film, mix.inputs[0])
+            elif k == 1:
+                gloss = node("ShaderNodeMapRange", "gloss")
+                gloss.inputs["To Min"].default_value, gloss.inputs["To Max"].default_value = 0.36, 0.045
+                l.new(pool, gloss.inputs["Value"])
+                l.new(gloss.outputs[0], b)
+                l.new(film, mix.inputs[0])
+            else:
+                if not socket.links:
+                    n.remove(mix)
+                    continue
+                l.new(up, b)
+                l.new(sum_("MAXIMUM", sum_("MULTIPLY", pool, 0.985, "calm"), amount * 0.35, "level"), mix.inputs[0])
+            l.new(out, socket)
+    return changed
+
+
 def palette():
     """Cement in three tones, bitumen joints and iron. The aerial of about 1938 has the roadway darkest and the kerb limewashed."""
     import materials as M

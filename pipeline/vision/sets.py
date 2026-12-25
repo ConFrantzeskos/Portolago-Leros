@@ -1,4 +1,5 @@
 """What stands in the market ring in the four years the film looks along it: 1938, September 1943, November 1943, 1948.
+And the wireless in the officers' villa on the evening of the armistice.
 
 The camera does not move and nobody is seen. The things left lying about say whose town it is. All of it is chosen here;
 no photograph of the ring in those years is known. Coordinates are those of the market drawings, in metres.
@@ -6,6 +7,7 @@ no photograph of the ring in those years is known. Coordinates are those of the 
 
 import random
 from math import cos, pi, radians, sin
+from pathlib import Path as File
 
 import bpy
 import numpy as np
@@ -16,6 +18,8 @@ import materials as M
 import shops
 
 FLOOR, TOP = 0.32, 1.215   # the terrazzo, and the counter and bench tops
+CEILING_A = 4.40           # the living room of the type A villas, from its sheet
+TIP = [24.598, 2.684, 1.402]   # the lit end of the cigarette, in the villa's own metres
 
 
 class Shelf:
@@ -220,3 +224,149 @@ def ring(scene, matrix):
     x, y, t = round_wall(284.6, 11.35)
     lay(c, "1948", kinds(life.bicycle(True, "4d5b4a")), home @ at(x, y, FLOOR, t + 180, -12))
     print("SETS", [len(q.objects) for q in bpy.data.collections if q.name.startswith("Set • ")], flush=True)
+
+
+def dial(path):
+    """The lit scale of a wireless of the time: three wavebands with towns that broadcast. No maker's name is on it."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    w, h = 1200, 480
+    im = Image.new("RGB", (w, h), (244, 205, 128))
+    d = ImageDraw.Draw(im)
+    face = ImageFont.truetype(str(next((File(__file__).parent / "fonts").glob("*.ttf"))), 30)
+    ink = (58, 30, 12)
+    towns = (("MILANO", "ROMA", "BARI", "VIENNA", "PRAGA", "ZAGABRIA"), ("TRIPOLI", "ATENE", "TORINO", "LONDRA", "PARIGI", "SOFIA"), ("16", "19", "25", "31", "41", "49 m"))
+    for i, row in enumerate(towns):
+        y = 105 + 130 * i
+        d.line([(60, y), (w - 60, y)], fill=ink, width=5)
+        for k in range(61):
+            x = 60 + k * (w - 120) / 60
+            d.line([(x, y - (26 if k % 10 == 0 else 14)), (x, y)], fill=ink, width=3)
+        for k, name in enumerate(row):
+            d.text((90 + k * 180 + 14 * ((k + i) % 3), y + 12), name, fill=ink, font=face)
+    d.rectangle([(438, 20), (446, h - 20)], fill=(150, 20, 10))   # the needle
+    im.save(path)
+    return path
+
+
+def wireless(scene, matrix, watts=90.0):
+    """8 September 1943 in the officers' villa: the wireless is on, the cup is full and nobody is in the room.
+
+    The form of the set follows Italian table models of the late 1930s in general; it copies none. All of it is chosen here."""
+    import tempfile
+
+    home, k, c = Matrix(matrix), life.Kit(), bpy.data.collections.new("Set • wireless")
+    scene.collection.children.link(c)
+    found = lambda name, make: next((m for m in bpy.data.materials if m.name.split(".")[0] == name), None) or make()
+    walnut = found("Walnut furniture", lambda: M.boards("Walnut furniture", "wood_table_001", "84583a", 0.28))
+    cloth = found("Radio cloth", lambda: M.paint("Radio cloth", "b39a68", 0.95))
+    dark, brass, china, coffee = M.paint("Set bakelite", "24160f", 0.22), M.paint("Set brass", "b08a45", 0.3, 1.0), M.paint("Set china", "ece8dc", 0.12), M.paint("Set coffee", "2a1509", 0.08)
+    ash, tobacco = M.paint("Set ash", "8d8a84", 0.95), M.paint("Set cigarette", "efeadf", 0.8)
+    lit = M.paint("Set dial", "f4cd80", 0.25)
+    n, l = lit.node_tree.nodes, lit.node_tree.links
+    skin = next(x for x in n if x.type == "BSDF_PRINCIPLED")
+    pic, uv = n.new("ShaderNodeTexImage"), n.new("ShaderNodeUVMap")
+    pic.image = bpy.data.images.load(str(dial(File(tempfile.mkdtemp()) / "dial.png")))
+    pic.image.pack()
+    uv.uv_map = "dial"
+    l.new(uv.outputs[0], pic.inputs[0])
+    l.new(pic.outputs[0], skin.inputs["Base Color"])
+    l.new(pic.outputs[0], skin.inputs["Emission Color"])
+    skin.inputs["Emission Strength"].default_value = 0.0
+    lit["glow"] = 0.75
+
+    # The cabinet, front towards -y, standing on the sideboard with its middle at x, y.
+    x, y, z = 23.85, 4.185, 0.60 + 0.95
+    wide, deep, high, r = 0.58, 0.29, 0.40, 0.11
+    face = y - deep / 2
+    edge = [(-wide / 2, 0.022), (wide / 2, 0.022)]
+    edge += [(wide / 2 - r + r * cos(a), high - r + r * sin(a)) for a in np.linspace(0, pi / 2, 13)] + [(-wide / 2 + r - r * sin(a), high - r + r * cos(a)) for a in np.linspace(0, pi / 2, 13)]
+    ring_ = np.array(edge)
+    middle = np.array([0.0, high / 2])
+    rows = []
+    for back, small in ((0.0, 0.010), (0.003, 0.004), (0.010, 0.0), (deep - 0.004, 0.0), (deep, 0.004)):   # the front edge is rounded
+        q = middle + (ring_ - middle) * (1 - small / 0.2)
+        rows.append(np.stack([x + q[:, 0], np.full(len(q), face + back), z + q[:, 1]], 1))
+    k.grid(np.array(rows), walnut, True, flip=True)
+    front, m = rows[0], len(ring_)
+    k.add([tuple(p) for p in front], [tuple(range(m))], walnut)
+    k.box(x - wide / 2 + 0.012, x + wide / 2 - 0.012, face + 0.012, y + deep / 2 - 0.01, z, z + 0.024, dark, 0.003)
+    # Loudspeaker cloth behind three bars, then the dial and the knobs.
+    f = face - 0.0005
+    k.box(x - 0.250, x + 0.075, f - 0.0015, f + 0.004, z + 0.075, z + 0.350, cloth, 0.001)
+    for h in (0.140, 0.2125, 0.285):
+        k.box(x - 0.258, x + 0.083, f - 0.011, f, z + h - 0.0075, z + h + 0.0075, walnut, 0.003)
+    for a, b, p, q in ((-0.258, 0.083, 0.067, 0.076), (-0.258, 0.083, 0.349, 0.358), (-0.258, -0.249, 0.067, 0.358), (0.074, 0.083, 0.067, 0.358)):
+        k.box(x + a, x + b, f - 0.007, f, z + p, z + q, dark, 0.002)
+    k.box(x + 0.106, x + 0.262, f - 0.004, f, z + 0.202, z + 0.292, brass, 0.002)
+    for i, h in ((0.135, 0.017), (0.184, 0.021), (0.233, 0.017)):
+        k.turned([(0.0, 0.026), (h * 0.82, 0.026), (h, 0.021), (h, 0.004), (h * 1.12, 0.0)], dark, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
+        k.turned([(h * 1.12, 0.002), (h * 1.30, 0.002), (h * 1.30, 0.0)], brass, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
+
+    # A cloth over the table, with the lines it was folded along and corners that hang.
+    linen, half, deep_, drop, step = found("Washing", lambda: M.paint("Set linen", "f1eee6", 0.9)), 0.829, 0.479, 0.27, 0.0125
+    us = np.arange(-half - drop, half + drop + 1e-6, step)
+    vs = np.arange(-deep_ - drop, deep_ + drop + 1e-6, step)
+    u, v = np.meshgrid(us, vs)
+    over_u, over_v = np.maximum(np.abs(u) - half, 0), np.maximum(np.abs(v) - deep_, 0)
+    hang = np.hypot(over_u, over_v)
+    way = np.arctan2(over_v, over_u)
+    corner = np.sin(2 * way) * (hang > 0)
+    along = np.where(over_v > 0, u, v)
+    swing = 0.004 + hang * (0.13 + 0.05 * np.sin(along * 17 + 1.3 * np.sign(v)) + corner * (0.16 + 0.20 * np.cos(4 * (way - pi / 4))))
+    p = np.stack([24.25 + np.clip(u, -half, half) + np.sign(u) * np.cos(way) * swing * (hang > 0), 2.45 + np.clip(v, -deep_, deep_) + np.sign(v) * np.sin(way) * swing * (hang > 0), 0.60 + 0.7645 - np.maximum(hang - 0.002, 0) * 0.985], -1)
+    # Ironed folds: low ridges, one way up and then the other, and a faint sag between them.
+    flat = np.exp(-(hang / 0.05) ** 2)
+    for q, places in ((u, (-0.55, 0.0, 0.55)), (v, (-0.32, 0.0, 0.32))):
+        for i, c0 in enumerate(places):
+            p[..., 2] += flat * (0.0017 if i % 2 else -0.0009) * np.exp(-np.abs(q - c0) / 0.007) + flat * (0.0006 if i % 2 else 0.0) * np.exp(-((q - c0) / 0.05) ** 2)
+    p[..., 2] += flat * 0.0004 * np.sin(u * 9 + 2 * np.sin(v * 7)) * np.sin(v * 11 + 1.0)
+    k.grid(p, linen, True)
+
+    # On the cloth: a cup nobody has drunk, and a cigarette left to burn. smoke.py draws its smoke, from TIP.
+    t = 0.60 + 0.7655
+    cx, cy = 24.37, 2.66
+    k.turned([(0, t + 0.004), (0.042, t + 0.004), (0.072, t + 0.014), (0.074, t + 0.016), (0.044, t + 0.008), (0, t + 0.008)], china, at=(cx, cy, 0), n=72)
+    k.turned([(0, t + 0.010), (0.021, t + 0.010), (0.024, t + 0.016), (0.034, t + 0.030), (0.0385, t + 0.045), (0.041, t + 0.064), (0.0400, t + 0.0650), (0.0390, t + 0.064), (0.036, t + 0.045), (0.030, t + 0.030), (0.020, t + 0.018), (0, t + 0.016)], china, at=(cx, cy, 0), n=72)
+    k.turned([(0, t + 0.0555), (0.0382, t + 0.0555)], coffee, at=(cx, cy, 0), n=56)
+    k.tube([(cx + (0.036 + 0.024 * sin(a)) * 0.96, cy + (0.036 + 0.024 * sin(a)) * 0.28, t + 0.038 + 0.017 * cos(a)) for a in np.linspace(0.0, pi, 17)], 0.0030, china, 12)
+    k.tube([(cx - 0.050, cy - 0.032, t + 0.0165), (cx - 0.020, cy - 0.046, t + 0.0155), (cx + 0.012, cy - 0.054, t + 0.0165), (cx + 0.045, cy - 0.057, t + 0.0175)], 0.0016, M.paint("Set spoon", "c9c6bf", 0.18, 1.0), 10)
+    ax, ay = 24.64, 2.70
+    k.turned([(0, t + 0.004), (0.055, t + 0.004), (0.060, t + 0.008), (0.063, t + 0.027), (0.0615, t + 0.029), (0.0585, t + 0.028), (0.050, t + 0.010), (0, t + 0.009)], dark, at=(ax, ay, 0), n=64)
+    way_ = Vector((-0.93, -0.36, 0.0)).normalized()
+    lay_ = [Vector((ax, ay, t + 0.0325)) + way_ * d + Vector((0, 0, 0.0)) for d in (0.110, 0.045, 0.030)]
+    lay_[0].z += 0.0165
+    lay_[2].z -= 0.004
+    k.tube([lay_[0], lay_[0].lerp(lay_[1], 0.5), lay_[1]], 0.0040, tobacco, 14)
+    k.tube([lay_[1], lay_[1].lerp(lay_[2], 0.5), lay_[2]], [0.0040, 0.0039, 0.0030], ash, 14)
+    TIP[:] = lay_[1] + Vector((0, 0, 0.004))
+    o = k.object("Set • wireless")
+    c.objects.link(o)
+    o.matrix_world = home
+
+    # The glass of the dial has its own small mesh, so that the picture lies square on it.
+    a, b, p, q = x + 0.110, x + 0.258, z + 0.206, z + 0.288
+    me = bpy.data.meshes.new("Dial")
+    me.from_pydata([(a, f - 0.0050, p), (b, f - 0.0050, p), (b, f - 0.0050, q), (a, f - 0.0050, q)], [], [(0, 1, 2, 3)])
+    layer = me.uv_layers.new(name="dial")
+    for i, uvw in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        layer.data[i].uv = uvw
+    me.materials.append(lit)
+    g = bpy.data.objects.new("Set • dial", me)
+    c.objects.link(g)
+    g.matrix_world = home
+
+    # The bulb of the lamp over the table, and the little light the dial gives. Both belong to that evening alone.
+    e = bpy.data.collections.new("Set • wireless lamps")
+    e["only"] = "lago-27"
+    scene.collection.children.link(e)
+    # The shade throws a pool on the table; a little light comes through its glass and finds the walls.
+    for kind, w, size in (("SPOT", watts, 0.05), ("POINT", watts * 0.07, 0.16)):
+        q = bpy.data.objects.new("Villa lamp", bpy.data.lights.new("Villa lamp", kind))
+        q.data.color, q.data.energy, q.data.shadow_soft_size, q["glow"] = (1.0, 0.70, 0.40), 0.0, size, w
+        if kind == "SPOT":
+            q.data.spot_size, q.data.spot_blend = radians(136), 0.85
+        e.objects.link(q)
+        q.matrix_world = home @ Matrix.Translation((24.25, 2.45, CEILING_A - 1.30 - 0.14))
+    print("WIRELESS", len(o.data.polygons), "faces", flush=True)
+    return c

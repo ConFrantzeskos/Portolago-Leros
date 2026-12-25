@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 from numba import njit
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from develop import develop, meter
@@ -688,6 +689,101 @@ def wind(out, z, ct, step, kinds, depths, cams, t, force, same):
     return moved
 
 
+def straight(rgb, ck, ct, width, height):
+    """The key itself, brought to the new size. Only for a camera that has not moved from where the key was taken."""
+    h, w = rgb.shape[:2]
+    k = ck[12] * w / (ct[12] * width)
+    left, top = w / 2 - k * width / 2, h / 2 + ck[13] * w - k * (height / 2 + ct[13] * width)
+    box = (max(0.0, left), max(0.0, top), min(float(w), left + k * width), min(float(h), top + k * height))
+    out = [np.asarray(Image.fromarray(np.ascontiguousarray(rgb[..., c]), "F").resize((width, height), Image.LANCZOS, box=box)) for c in range(3)]
+    return np.maximum(np.stack(out, 2), 0)
+
+
+@njit(cache=True, fastmath=True)
+def turned(rgb, ck, ct, share, out, total):
+    """Add what one key shows to a camera that stands where the key was taken but looks another way. Exact: nothing hides or shows."""
+    h, w = out.shape[:2]
+    kh, kw = rgb.shape[:2]
+    f, g = ct[12] * w, ck[12] * kw
+    p = np.empty(3)
+    for y in range(h):
+        for x in range(w):
+            u, v = (x + 0.5 - w / 2) / f, (h / 2 + ct[13] * w - (y + 0.5)) / f
+            for i in range(3):
+                p[i] = ct[i] * u + ct[3 + i] * v - ct[6 + i]
+            d = -(ck[6] * p[0] + ck[7] * p[1] + ck[8] * p[2])
+            if d < 0.05:
+                continue
+            kx = g * (ck[0] * p[0] + ck[1] * p[1] + ck[2] * p[2]) / d + kw / 2 - 0.5
+            ky = kh / 2 + ck[13] * kw - g * (ck[3] * p[0] + ck[4] * p[1] + ck[5] * p[2]) / d - 0.5
+            edge = min(kx, ky, kw - 1 - kx, kh - 1 - ky)
+            if edge < 2:
+                continue
+            much = share * min(1.0, (edge - 1) / 60)
+            ix, iy = int(kx), int(ky)
+            wx, wy = cubic(kx - ix), cubic(ky - iy)
+            for c in range(3):
+                e = 0.0
+                for j in range(4):
+                    for i in range(4):
+                        e += rgb[iy - 1 + j, ix - 1 + i, c] * wx[i] * wy[j]
+                out[y, x, c] += much * max(e, 0.0)
+            total[y, x] += much
+
+
+@njit(cache=True, fastmath=True)
+def comb(a, z, step):
+    """Smooth the outlines of things along their own direction. This takes the steps out of an edge and leaves it as sharp as it was.
+
+    a holds square roots of light and is changed in place."""
+    h, w = a.shape[:2]
+    grey = np.empty((h, w), np.float32)
+    for y in range(h):
+        for x in range(w):
+            grey[y, x] = 0.25 * a[y, x, 0] + 0.6 * a[y, x, 1] + 0.15 * a[y, x, 2]
+    b = a.copy()
+    for y in range(4, h - 4):
+        for x in range(4, w - 4):
+            lo, hi = 1e9, 0.0
+            for j in range((y - 1) * step, (y + 2) * step):
+                for i in range((x - 1) * step, (x + 2) * step):
+                    d = z[j, i]
+                    lo, hi = min(lo, d), max(hi, d)
+            if hi < lo * 1.02:
+                continue
+            xx = yy = xy = 0.0
+            for j in range(-2, 3):
+                for i in range(-2, 3):
+                    q, p = y + j, x + i
+                    gx = grey[q - 1, p + 1] + 2 * grey[q, p + 1] + grey[q + 1, p + 1] - grey[q - 1, p - 1] - 2 * grey[q, p - 1] - grey[q + 1, p - 1]
+                    gy = grey[q + 1, p - 1] + 2 * grey[q + 1, p] + grey[q + 1, p + 1] - grey[q - 1, p - 1] - 2 * grey[q - 1, p] - grey[q - 1, p + 1]
+                    m = 1.0 / (1 + 0.5 * (i * i + j * j))
+                    xx += m * gx * gx
+                    yy += m * gy * gy
+                    xy += m * gx * gy
+            root = np.sqrt((xx - yy) ** 2 + 4 * xy * xy)
+            total = xx + yy
+            if total < 0.02:
+                continue
+            # 1 where every edge near here runs one way, 0 in a tangle of leaves
+            clear = (root / total - 0.75) / 0.2
+            if clear <= 0:
+                continue
+            clear = min(clear, 1.0)
+            turn = 0.5 * np.arctan2(2 * xy, xx - yy)
+            tx, ty = -np.sin(turn), np.cos(turn)
+            for c in range(3):
+                e, n = 0.0, 0.0
+                for k in range(-3, 4):
+                    m = np.exp(-k * k / 4.5)
+                    px, py = x + k * tx, y + k * ty
+                    ix, iy = int(px), int(py)
+                    fx, fy = px - ix, py - iy
+                    e += m * ((b[iy, ix, c] * (1 - fx) + b[iy, ix + 1, c] * fx) * (1 - fy) + (b[iy + 1, ix, c] * (1 - fx) + b[iy + 1, ix + 1, c] * fx) * fy)
+                    n += m
+                a[y, x, c] = b[y, x, c] * (1 - clear) + e / n * clear
+
+
 def rebuild(folder, shot, t, width, step=2, deep=False):
     """The linear picture at time t. With deep, also the distance of every sample in it, step times finer each way."""
     times, name = shot["times"], shot["name"]
@@ -715,7 +811,16 @@ def rebuild(folder, shot, t, width, step=2, deep=False):
             PAIR.clear()
             PAIR[(name, *pair)] = [np.stack([k[j] for k in loaded + [key(folder, name, o) for o in others]]) for j in range(3)]
         share = np.concatenate([share, [1 / (0.5 + abs(times[k] - t)) for k in others]])
-        gather(z, ct, *PAIR[(name, *pair)], cams, share, step, out)
+        if same and np.abs(cams[0][:12] - ct[:12]).max() < 1e-5:
+            out = straight(loaded[0][0], cams[0], ct, width, height)
+        elif np.abs(cams[:len(pair), 9:12] - ct[9:12]).max() < 1e-4:
+            out[:], total = 0, np.zeros((height, width), np.float32)
+            for k in range(len(pair)):
+                turned(loaded[k][0], cams[k], ct, share[k], out, total)
+            out = out / np.maximum(total, 1e-6)[..., None]
+        else:
+            gather(z, ct, *PAIR[(name, *pair)], cams, share, step, out)
+            comb(out, z, step)
         out = out * out
         if same:
             STILL.clear()
