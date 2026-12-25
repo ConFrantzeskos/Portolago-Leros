@@ -29,6 +29,7 @@ from shapely.ops import unary_union
 
 from kit import Body, Path, casement, disc, ledge, rect, roller, steps
 import materials as M
+import rooms as R
 
 SITES = {"hospital": dict(site="20", sheet=(0, 0), grid=(2222.865, -3719.658), turn=28.4, level=12.742,
                           plot=[(-36, -46), (37, -46), (37, 38), (-36, 38)], street=[(-36, -54), (37, -54), (37, -46), (-36, -46)])}
@@ -67,10 +68,10 @@ def common():
     """Materials used by every military building."""
     return dict(
         wall=M.plaster("Hospital white render", "ece6d8"),
-        inside=M.plaster("Interior white", "efeadf", grain=0.5, dust=0),
+        inside=R.wall("Interior cream"),
         ochre=M.plaster("Cream ochre render", "dfc398", dust=0.25),
         base=M.plaster("Base render", "d8c296", dust=0.6),
-        dado=M.plaster("Ochre dado", "d59c5e", 0.6, 0.25, 0),
+        dado=R.oil("Ochre dado", R.OCHRE),
         tile=M.plaster("Roof edge tile", "8c4030", 0.72, 0.6, 0),
         trim=M.plaster("Dressed cement", "d9cfb9", grain=0.7, dust=0.2),
         stone=M.stone("Dressed limestone", "d0c6b0", "b3a68c", rough=0.7),
@@ -80,17 +81,17 @@ def common():
         steel=M.paint("White metal", "b9bab6", 0.28, 1.0),
         zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
         brass=M.paint("Brass", "a88746", 0.3, 0.9),
-        milk=M.paint("Opal lamp", "f4f0e4", 0.2),
+        milk=R.opal("Opal lamp"),
         blind=M.paint("Slatted blind", "b39c72", 0.55),
         cloth=M.plaster("Linen curtain", "ece5d4", 0.95, 0.25, 0),
         glass=M.glass(),
-        roof=M.surface("Roof gravel", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
-        hall=M.terrazzo("Terrazzo tile", "c9bca2", ["efe7d6", "ddd0b6", "a3967c", "8f8470"], 0.16, 90),
-        black=M.terrazzo("Black terrazzo", "24252a", ["55565c", "191a1d"], 0.14, 80),
-        cream=M.terrazzo("Cream terrazzo", "d9cba9", ["efe6cf", "c6b58f"], 0.14, 80),
-        dark=M.terrazzo("Dark stair terrazzo", "4a4a4d", ["8d8d8c", "2b2c30", "a6a39c"], 0.22, 90),
+        roof=M.surface("Roof gravel", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        hall=R.terrazzo("Terrazzo tile"), laid=R.terrazzo("Terrazzo tile laid", gap=0),
+        black=R.terrazzo("Black terrazzo", R.BLACKS, chip=0.006, rough=0.16, gap=0),
+        cream=R.terrazzo("Cream terrazzo", R.WHITES, chip=0.006, gap=0),
+        dark=R.terrazzo("Dark stair terrazzo", ("4d4b4a", ("9b9890", "2f2f32", "b9b4a8", "6b6966", "868078")), chip=0.0075, rough=0.22, gap=0),
         joint=M.paint("Tile joint", "7a715f", 0.8),
-        red=M.paint("Oxide red paint", "a14f34", 0.34),
+        red=M.paint("Oxide red paint", "a85638", 0.30),
         bed=M.surface("Bed earth", "sandy_gravel", "8a6a4c", 0.55, 0.9, 0.012),
         leaf=M.paint("Hedge leaf", "4d6a33", 0.5), sprig=M.paint("Young hedge leaf", "7a8f45", 0.5), twig=M.paint("Hedge shade", "1f2a17", 0.9), bloom=M.paint("Pale flower", "e9d9c4", 0.6),
     )
@@ -356,7 +357,7 @@ class Works:
                     r = rnd.uniform(0.010, 0.018)
                     self.green.face([(c[0] + r * cos(t * pi / 3), c[1] + r * sin(t * pi / 3), c[2] + 0.004 * (t % 2)) for t in range(6)], "bloom")
 
-    def paving(self, shape, z, size=0.333, mat="hall", joint=0.004):
+    def paving(self, shape, z, size=0.333, mat="laid", joint=0.003):
         """Square terrazzo tiles with fine joints, laid over a slab."""
         self.floors.slab(shape.buffer(-0.004, join_style=2), z - 0.02, z - 0.0015, "joint")
         x0, y0, x1, y1 = shape.bounds
@@ -614,10 +615,89 @@ def court(o):
     # Cross walls, doors and lamps in the corridors.
     for x, y, w, h in ((-23.2, -9.3, 6.0, 0), (-23.2, 0, 6.0, 0), (-23.2, 9.3, 6.0, 0), (17.3, -9.3, 6.0, 0), (17.3, 0, 6.0, 0), (17.3, 9.3, 6.0, 0),
                        (-11.4, 14.3, 0, 5.6), (-3.2, 14.3, 0, 5.6), (3.2, 14.3, 0, 5.6), (11.4, 14.3, 0, 5.6), (-11.0, -19.8, 0, 5.6), (11.0, -19.8, 0, 5.6)):
-        o.inner.wall(Path.poly([(x, y), (x + w, y + h)]), 0.12, F, 7.36, face="inside", back="inside")
-    for x, y in [(-14, 16.5), (-7, 16.5), (7, 16.5), (14, 16.5), (-19.5, -5), (-19.5, 5), (19.5, -5), (19.5, 5), (-8, -16.6), (8, -16.6), (-14, -16.6), (14, -16.6)]:
+        o.inner.wall(Path.poly([(x, y), (x + w, y + h)]), 0.12, F, 4.21 if x == 17.3 else 7.36, face="inside", back="inside")
+    gallery(o)
+    for x, y in [(-14, 16.5), (-7, 16.5), (7, 16.5), (14, 16.5), (-19.5, -5), (-19.5, 5), (-8, -16.6), (8, -16.6), (-14, -16.6), (14, -16.6)]:
         o.globe(x, y, G, 0.55)
         o.globe(x, y, 7.35, 0.75)
+    for y in (-5, 5):
+        o.globe(19.5, y, G, 0.55)
+
+
+def gallery(o, z=G + 0.23, top=7.35):
+    """The upper corridor of the east range: windows on the court all along one side, the doors of the wards along the other.
+
+    That long corridors ran round the court follows from the unbroken window strips. Their width, the doors and the
+    fittings are inferred. The floor, dado, line, beams and globes are those of the entrance hall and the landings."""
+    x0, x1, y0, y1 = 17.38, 20.02, -13.9, 14.1
+    w, back = 0.14, 23.1
+    # The ward side: eight pairs of doors with lights above, standing open or closed.
+    side = Path.poly([(x1, y1), (x1, y0)])
+    n, wide, high = 8, 1.16, 2.78
+    at = [side.length * (k + 0.5) / n for k in range(n)]
+    o.inner.wall(side, w, z, top, [rect(s, z, wide, high) for s in at], face="inside", back="inside", reveal="inside")
+    ajar = (0, 1, 0, 1, 1, 0, 1, 0)
+    for s, wideopen in zip(at, ajar):
+        o.wood.panel(side, rect(s, z, wide + 0.18, high + 0.09).difference(rect(s, z - 1, wide - 0.01, high + 0.995)), 0.022, -0.004, "joinery", "joinery", "joinery", "joinery")
+        if not wideopen:
+            o.door(side, s, z, wide, high, 2.12, 2, d=-0.05, mat="joinery")
+            continue
+        o.wood.block(side, s - wide / 2, s + wide / 2, z + 2.12, z + 2.18, -0.01, -0.09, "joinery")
+        casement(o.wood, o.panes, side, s, z + 2.18, wide, high - 2.18, 2, 1, -0.05, "joinery", muntin=0.02, frame=0.03)
+        for k in (-1, 1):
+            # Each leaf stands back into the ward.
+            e = s + k * (wide / 2 - 0.02)
+            px, py = side.map(e, 0, -w)[:2]
+            leaf = Path.poly([(px, py), (px + 0.56, py + (0.05 if k > 0 else -0.05))])
+            frame = rect(0.28, z + 0.01, 0.55, 2.09)
+            lights = [rect(0.28, z + 0.92 + 0.39 * i, 0.39, 0.34) for i in range(3)]
+            o.wood.panel(leaf, frame.difference(unary_union(lights)), 0.02, -0.02, "joinery", "joinery", "joinery", "joinery")
+            for q in lights:
+                o.panes.panel(leaf, q, 0.002, -0.002, "glass", "glass", "glass", "glass")
+    # Dado with its line and a dark foot on both sides, broken at the doors.
+    court = Path.poly([(x0 + 0.002, y0), (x0 + 0.002, y1)])
+    ends = [Path.poly([(x1, y0), (x0, y0)]), Path.poly([(x0, y1), (x1, y1)])]
+    cuts = sorted([(s - wide / 2 - 0.09, s + wide / 2 + 0.09) for s in at])
+    runs = [(side, a, b, 1.40) for a, b in zip([0] + [c[1] for c in cuts], [c[0] for c in cuts] + [side.length])] + [(court, 0, court.length, 0.80)]
+    for path, a, b, h in runs:
+        # On the court side the sills run at 85 cm, and the paint stops beneath them.
+        o.inner.block(path, a, b, z + 0.10, z + h, 0.004, -0.004, "dado")
+        o.inner.block(path, a, b, z + h, z + h + 0.016, 0.006, -0.004, "red")
+        o.inner.block(path, a, b, z, z + 0.10, 0.014, -0.004, "black")
+    # Both ends close with a wall and a glazed double door to the next range.
+    for k, path in enumerate(ends):
+        s = path.length / 2
+        o.inner.wall(path, 0.2, z, top, [rect(s, z, 1.70, 2.95)], face="inside", back="inside", reveal="inside")
+        o.wood.panel(path, rect(s, z, 1.88, 3.04).difference(rect(s, z - 1, 1.69, 3.945)), 0.022, -0.004, "joinery", "joinery", "joinery", "joinery")
+        o.door(path, s, z, 1.70, 2.95, 2.25, 2, d=-0.07, mat="joinery", rows=4)
+        for a, b in ((0, s - 0.94), (s + 0.94, path.length)):
+            o.inner.block(path, a, b, z + 0.10, z + 1.40, 0.004, -0.004, "dado")
+            o.inner.block(path, a, b, z + 1.40, z + 1.416, 0.006, -0.004, "red")
+            o.inner.block(path, a, b, z, z + 0.10, 0.014, -0.004, "black")
+    # Polished floor with a border, and the Greek key before each end.
+    f = z + 0.004
+    plan = box(x0, y0, x1, y1)
+    o.floors.slab(plan, z - 0.01, f, "hall")
+    o.floors.slab(plan.buffer(-0.25, join_style=2).difference(plan.buffer(-0.32, join_style=2)), f - 0.004, f + 0.0006, "black")
+    for y in (y0 + 0.62, y1 - 0.62 - 0.333):
+        key_border(o, x0 + 0.33, x1 - 0.33, y, f)
+    # Beams from wall to wall, a globe in every other bay, and radiators under the windows.
+    for k in range(1, n):
+        y = y0 + (y1 - y0) * k / n
+        o.inner.slab(box(x0, y - 0.11, x1, y + 0.11), top - 0.24, top + 0.01, "inside")
+    for k in range(n):
+        if k % 2 == 0:
+            o.globe((x0 + x1) / 2, y0 + (y1 - y0) * (k + 0.5) / n, top, 0.55, 0.16)
+        else:
+            y = y0 + (y1 - y0) * (k + 0.5) / n
+            for i in range(15):
+                o.iron.slab(box(x0 + 0.05, y - 0.42 + 0.06 * i - 0.021, x0 + 0.17, y - 0.42 + 0.06 * i + 0.021), z + 0.10, z + 0.66, "joinery")
+            for h in (0.14, 0.60):
+                o.iron.tube([(x0 + 0.11, y - 0.45, z + h), (x0 + 0.11, y + 0.45, z + h)], 0.024, "joinery", 10)
+    # The wards behind, one lamp in each.
+    for y in (-9.3, 0.0, 9.3):
+        o.inner.wall(Path.poly([(x1 + w, y), (back + 0.1, y)]), 0.12, z, top + 0.01, face="inside", back="inside")
+        o.globe((x1 + back) / 2 + 0.1, y - 4.4, top, 0.75)
 
 
 def garden(o):

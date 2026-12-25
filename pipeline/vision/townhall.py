@@ -17,11 +17,14 @@ the piazza window, so these are left off (DRAWN_SIGN). Two later photographs of 
 drum (radius 4.1 m) and to correct the small arched windows beside it, which were built taller than drawn.
 The tower is 13.0 m high (thesis p. 70; the two photographs give about 12.6 m).
 
-The lost seaward wing is drawn only in part. Its east front is cropped after one bay, but the drawn window axis,
-the two portholes and the bay repeat exactly at half-bay steps, so three bays of 5.05 m close it (inferred); that
-length also agrees with the 1930s town plan. Its south front is drawn for two thirds and is completed by symmetry
-about the lettering; its ground storey ends on the sheet in a stone portal of two openings and the start of a third,
-taken here as the open end of the piazza portico. Its west front, all rooms inside it, and the court fronts above
+The lost seaward wing was not built as sheet D draws it. It is modelled from three pictures that agree with one
+another: a postcard of its sea front lettered CASA LITTORIA, the square at eye level, and the town aerial of the
+later 1930s. The aerial gives a front of 18.75 m to the square, 2 m longer than the sheet, with three plain bays at
+5.6 m; the first floor above them has two portholes one over the other, a framed group of three tall lights, and a
+porthole over a low window. Cross-ratios along the postcard give the sea front, a shallow block set 2 m west of the wing and 2.4 m before it: a stone portal round two openings,
+the closed end of the portico, a loggia of three bays bordered with dentils, raised pale letters 1.1 m high, and a
+round banded pillar on the corner that carries the flagpole. The depth of the recesses and the deeper wash of the
+sea front, which reads darker than its stone, are (inferred). Its west front, all rooms inside it, and the court fronts above
 ground level are (inferred). So are the store and yard wall to the west, the canopy behind the drum beyond what
 sheet D shows, the chimney, the downpipes, the lamps and the furniture other than the pharmacy's fixed fittings.
 Colours: the render is white (thesis pp. 48 and 70). Oxide red for the lines that read dark in the photograph and
@@ -51,11 +54,13 @@ DRAWN_SIGN = False                                # sheet C letters the piazza f
 C, R, TOWER = (32.5, 27.85), 4.08, 13.0          # plan of the drum corrected on two photographs taken from the piazza
 S, EAST, NORTH, WEND = 20.0, 40.0, 48.0, 12.2
 RC = 5.2                                          # portico corner
-WX0, WX1, WY = 6.5, 20.3, 3.25                    # the lost wing
+WX0, WX1, WY = 6.5, 21.0, 0.6                     # the lost wing, as it stands on the 1930s aerial
+SX0, SX1, SY, SN = 4.5, 17.8, -1.8, 2.3           # its shallow block on the bay, lettered CASA LITTORIA
+WING = unary_union([box(WX0, WY, WX1, S), box(SX0, SY, SX1, SN)])
 EW = 28.3                                         # court face of the post office range
 BAY = (18.25, 30.1, 2.45)                         # stair bay
 
-SITES = {"townhall": dict(site="22", sheet=(27.415, 33.583), grid=(2674.815, -3891.038), turn=7.90, level=2.65,
+SITES = {"townhall": dict(site="22", sheet=(27.415, 33.583), grid=(2674.815, -3891.038), turn=7.90, level=1.35,
                           plot=[(-4, -3), (45, -3), (45, 51), (-6, 51)], street=[(45, -3), (55, -3), (55, 62), (45, 62)])}
 VIEWS = dict(
     piazza=dict(at=(53.5, 3.0, 1.72), to=(29.5, 25.0, 5.6), lens=28, day="1939-03-21", hour=7.6, sky="clear", stops=-0.8),
@@ -123,7 +128,9 @@ def palette():
         brass=M.paint("Lacquered brass", "a98a48", 0.28, 0.9), milk=M.paint("Opal glass", "f4f0e4", 0.16),
         blind=M.paint("Wood blind", "c9b68e", 0.5), zinc=M.paint("Zinc", "8f979a", 0.42, 0.7),
         glass=M.glass("Town hall glass"), cloth=linen("Linen curtain", "f1ead9"),
-        roof=M.surface("Town hall roof", "sandy_gravel", "b9ae9a", 0.6, 0.5, 0.004),
+        seawash=M.plaster("Sea front wash", "b9966a", grain=1.1, dust=0.5), slats=M.paint("Slatted blinds", "d9c9a0", 0.5),
+        pillar=M.stone("Banded pillar, pale", "a08d6a", "8a7756", rough=0.85), pillardark=M.stone("Banded pillar, dark", "85735a", "6f604a", rough=0.88),
+        roof=M.surface("Town hall roof", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
         terrace=M.tiles("Corner terrace", "b06b4c", "a66145", 0.20, 0.6, "8b7763"),
         gallerytile=M.tiles("Portico field", "d8ccb1", "cbb995", 0.20, 0.36),
         band=M.tiles("White band", white, white, 0.20, 0.3, plain=True),
@@ -317,7 +324,7 @@ GLYPHS = {
 }
 
 
-def lettering(b, path, text, s0, s1, z, high, mat="bronze", out=0.055, stroke=0.12):
+def lettering(b, path, text, s0, s1, z, high, mat="bronze", out=0.055, stroke=0.12, thick=0.030):
     """Cut-out capitals standing just off the wall, spaced to fill s0 to s1."""
     wide = [GLYPHS[c][0] * high if c != " " else 0.45 * high for c in text]
     gap = (s1 - s0 - sum(wide)) / (len(text) - 1)
@@ -326,7 +333,7 @@ def lettering(b, path, text, s0, s1, z, high, mat="bronze", out=0.055, stroke=0.
         if c != " ":
             shape = unary_union([LineString(q).buffer(stroke / 2, cap_style=2, join_style=2, mitre_limit=3) for q in GLYPHS[c][1]]).intersection(box(-1, 0, 2, 1))
             shape = affinity.translate(affinity.scale(shape, high, high, origin=(0, 0)), s, z)
-            b.panel(path, shape, out, out - 0.030, mat, mat, mat, mat)
+            b.panel(path, shape, out, out - thick, mat, mat, mat, mat)
             x0, y0, x1, y1 = shape.bounds
             for q in (y0 + high * 0.2, y1 - high * 0.2):
                 hit = [p for p in kit.pieces(shape.intersection(box(x0 - 1, q - 0.01, x1 + 1, q + 0.01)))]
@@ -632,7 +639,7 @@ def main(o, mats):
         trims.profile(LOWER, [(-0.02, HEAD + 0.03), (0.085, HEAD + 0.03), (0.105, HEAD + 0.06), (0.105, HEAD + 0.21), (0.085, HEAD + 0.24), (-0.02, HEAD + 0.255)], "frame", s - w / 2 - 0.30, s + w / 2 + 0.30)
         trims.block(LOWER, s - w / 2 + 0.002, s + w / 2 - 0.002, -0.02, FL + 0.005, 0.035, -0.61, "kerb")
     edges = sorted((s - w / 2, s + w / 2) for s, w in OPEN)
-    piers = [(lowS(20.62), edges[0][0])] + [(a[1], b[0]) for a, b in zip(edges, edges[1:])] + [(edges[-1][1], LOWER.length)]
+    piers = [(lowS(WX1 + 0.32), edges[0][0])] + [(a[1], b[0]) for a, b in zip(edges, edges[1:])] + [(edges[-1][1], LOWER.length)]
     for a, b in piers:
         trims.block(LOWER, a - (0.02 if a > 9 else 0), min(b + 0.02, LOWER.length), -0.02, FL + 0.20, 0.06, -0.62, "plinth")
     # The string caps the corner parapet and runs on as a line below the windows.
@@ -962,8 +969,8 @@ def roofs(o):
 def outside(o, lower):
     """Pavement, court paving and the walls that close the yard. Widths, wall heights and the store are inferred from sheet A."""
     floors, walls, trims = o["floors"], o["walls"], o["trims"]
-    plan = lower.union(box(WX0, WY, WX1, S))
-    ring = plan.buffer(2.4, join_style=1).difference(plan.buffer(-0.1)).difference(box(-20, S + 0.02, 14.0, NORTH + 0.2)).difference(box(-20, 0, 20, 0.1))
+    plan = lower.union(WING)
+    ring = plan.buffer(2.4, join_style=1).difference(plan.buffer(-0.1)).difference(box(-20, S + 0.02, 14.0, NORTH + 0.2)).difference(box(-20, -0.05, -5, 0.1))
     ring = ring.difference(box(-20, S - 0.1, 28.2, 47.9))
     ring = ring.union(box(-3.8, NORTH + 0.13, 14.2, NORTH + 2.4))
     edge = ring.difference(ring.union(plan).union(box(-4.5, S, 14.2, NORTH + 0.2)).buffer(-0.16, join_style=2))
@@ -989,116 +996,196 @@ def outside(o, lower):
     doors(o, fence, 2.35, 0.03, 2.0, 2.30, 2, 2.24, -0.17, "panel", "door", plate=False)
 
 
+def blinds(b, path, s, z, w, h, d, mat="slats"):
+    """A slatted wooden blind let down in its guides, slats tilted to shed the sun."""
+    n = max(1, round(h / 0.075))
+    for k in range(n):
+        q = z + h * k / n
+        b.profile(path, [(d, q + 0.030), (d + 0.040, q - 0.034), (d + 0.046, q - 0.030), (d + 0.006, q + 0.034)], mat, s - w / 2, s + w / 2)
+    b.block(path, s - w / 2 - 0.02, s + w / 2 + 0.02, z - 0.05, z, d, d + 0.03, mat)
+
+
+def beads(b, path, s0, s1, z, mat="frame", pitch=0.21, size=0.085, out=0.12):
+    """The row of small square dentils that borders the loggia and runs beneath the coping."""
+    n = max(1, int((s1 - s0) / pitch))
+    step = (s1 - s0) / n
+    for k in range(n):
+        c = s0 + step * (k + 0.5)
+        b.block(path, c - size / 2, c + size / 2, z, z + size, -0.01, out, mat, step=9)
+
+
 def wing(o):
-    """The lost seaward wing: Casa Littoria on the bay, with the portico carried round it."""
+    """The lost seaward wing as it stood: the Casa Littoria postcard for the sea front, the square at eye level and the 1930s aerial for the east."""
     w, wood, g = o["wing"], o["wing wood"], o["wing glass"]
     q = dict(o, walls=w, trims=w, wood=wood, panes=g, inner=w, floors=w, iron=w)
-    front = Path.poly([(WX0, S - 0.02), (WX0, WY), (WX1, WY), (WX1, S - 0.003)])
-    west, sea, east = (lambda y: S - 0.02 - y), (lambda x: front.at[1] + x - WX0), (lambda y: front.at[2] + y - WY)
-    # Three bays to the piazza at 5.05 m, read off sheet D from the inner corner outwards.
-    pitch = 5.05
-    bays = [S - 3.37 - pitch * k for k in range(3)]
-    seaside = [(9.115, 3.43), (13.145, 3.43), (18.13, 2.56)]        # the third is the open end of the piazza portico
-    low = [rect(east(y), FL, 3.85, HEAD - FL) for y in bays] + [rect(sea(x), FL, a, HEAD - FL) for x, a in seaside]
-    ground_west = [(y, 1.3) for y in (6.6, 10.4, 14.2, 17.6)]
-    low += [rect(west(y), 1.30, a, 1.5) for y, a in ground_west]
-    eyes = [S - 0.84 - pitch / 2 * k for k in range(7)]
-    groups = [(WX0 + 2.86, 3.55, 3), (WX0 + 6.90, 4.10, 3), (WX0 + 10.94, 3.55, 3)]
-    high = [rect(east(y), STR1, 2.35, 1.18) for y in bays] + [disc(east(y), 8.17, 0.50) for y in eyes]
-    high += [rect(sea(x), STR1, a, 1.95) for x, a, _ in groups] + [rect(west(y), STR1, 1.3, 1.6) for y, _ in ground_west]
+    front = Path.poly([(WX0, S - 0.02), (WX0, SN), (SX0, SN), (SX0, SY), (SX1, SY), (SX1, WY), (WX1, WY), (WX1, S - 0.003)])
+    west, sea, east = (lambda y: S - 0.02 - y), (lambda x: front.at[3] + x - SX0), (lambda y: front.at[6] + y - WY)
+    bays, wide = [S - 3.68 - 5.60 * k for k in range(3)], 3.95
+    # Sea front, by cross-ratio from the postcard: portal 9.4 m, two openings of 3.5 m, the portico's end, and the loggia over all.
+    portal, low_sill, head = (SX0, 14.0), 0.42, 3.58
+    seaside = [(7.40, 3.50), (11.51, 3.62), (16.01, 2.10)]
+    loggia, posts = (5.43, 17.20, 5.26, 7.74), (9.265, 13.375)
+    ground_west = [(y, 1.3) for y in (5.4, 9.2, 13.0, 16.8)]
+    side = (lambda x: front.at[5] + x - SX1)(19.55)               # framed light on the short front beside the pillar, seen from the square
+    slots = [11.02 + 1.70 * k for k in (-1, 0, 1)]
+    eyes = [(5.27, 7.92, 0.47), (5.27, 6.38, 0.47), (16.52, 7.94, 0.45)]
+    low = [rect(east(y), FL, wide, HEAD - FL) for y in bays] + [rect(sea(x), FL, a, head - FL) for x, a in seaside] + [rect(west(y), 1.30, a, 1.5) for y, a in ground_west]
+    high = [rect(east(y), 5.22, 0.86, 2.92) for y in slots] + [disc(east(y), z, r) for y, z, r in eyes] + [rect(east(16.45), 5.22, 2.25, 1.18), rect(side, 5.26, 1.70, 2.48)]
+    low += [rect(east(1.95), 2.35, 1.80, HEAD - 2.35)]
+    high += [box(sea(loggia[0]), loggia[2], sea(loggia[1]), loggia[3])] + [rect(west(y), STR1, 1.3, 1.6) for y, _ in ground_west]
     w.wall(front, 0.60, -0.4, PAR - CAP, low + high, back="inside")
+    # The sea front was washed a deeper colour than its stone, its letters and the white fronts to the square.
+    sheet = box(front.at[1] + 0.002, -0.02, front.at[5] - 0.002, PAR - CAP)
+    sheet = sheet.difference(unary_union([rect(sea(x), -1, a, head + 1) for x, a in seaside] + [box(sea(loggia[0]), loggia[2], sea(loggia[1]), loggia[3])]))
+    w.panel(front, sheet, 0.006, -0.005, "seawash", "seawash", "seawash", "seawash")
+    # East front: plain openings on low plinths, a string at the first-floor sills, and the windows of the 1930s photograph.
     for y in bays:
-        s = east(y)
-        around(w, front, s, FL, 3.85, HEAD - FL, 0.27, 0.045, foot=True)
-        w.profile(front, [(-0.02, HEAD + 0.03), (0.085, HEAD + 0.03), (0.105, HEAD + 0.06), (0.105, HEAD + 0.21), (0.085, HEAD + 0.24), (-0.02, HEAD + 0.255)], "frame", s - 2.225, s + 2.225)
-        w.block(front, s - 1.923, s + 1.923, -0.02, FL + 0.005, 0.035, -0.61, "kerb")
-    drops = (0.0, 0.32, 0.0)
-    for k, y in enumerate(bays):
-        window(q, front, east(y), STR1, 2.35, 1.18, 2, 4, blind=drops[k], opened={1: 32} if k == 2 else None, curtain=(0.2, 0.16))
-        around(w, front, east(y), STR1, 2.35, 1.18, 0.15, 0.055, foot=True)
-        around(w, front, east(y), STR1, 2.35 + 0.308, 1.18 + 0.154, 0.06, 0.075, "trim", foot=True)
-    for y in eyes:
-        porthole(q, w, front, east(y), 8.17, 0.50, 0.20)
-    ends = sorted([(east(y) - 1.925, east(y) + 1.925) for y in bays])
-    marks = [front.at[2] + 0.08] + [v for e in ends for v in e] + [front.length]
+        w.block(front, east(y) - wide / 2 + 0.002, east(y) + wide / 2 - 0.002, -0.02, FL + 0.005, 0.035, -0.61, "kerb")
+    ends = sorted([(east(y) - wide / 2, east(y) + wide / 2) for y in bays])
+    marks = [front.at[4] + 0.05] + [v for e in ends for v in e] + [front.length]
     for a, c in zip(marks[::2], marks[1::2]):
         w.block(front, a - 0.02, c + (0.02 if c < front.length else 0), -0.02, FL + 0.20, 0.06, -0.62, "plinth")
-    # Sheet D: a stone portal of two openings stands proud of the shaded ground storey and stops at x = 15.87,
-    # on the line of the inner portico wall. Its projection is inferred. Joints follow the drawing.
-    px0, px1, out, top = WX0, 15.87, 0.22, 4.03
-    gaps = unary_union([rect(sea(x), -1, a, HEAD + 1) for x, a in seaside[:2]])
-    portal = box(sea(px0), -0.05, sea(px1), top).difference(gaps)
-    w.panel(front, portal, out - 0.024, 0.0, "slabs", "slabs", "slabs", "slabs")
-    edges = [px0] + [v for x, a in seaside[:2] for v in (x - a / 2, x + a / 2)] + [px1]
-    courses, joints = [0.0, 0.74, 1.24, 1.95, 2.66, HEAD], [px0, 7.93, 8.95, 10.15, 11.28, 12.26, 13.31, 14.41, 15.05, px1]
-    grid = [box(sea(a), low_, sea(c), high_) for a, c in zip(edges[::2], edges[1::2]) for low_, high_ in zip(courses, courses[1:])]
-    grid += [box(sea(a), HEAD, sea(c), HEAD + 0.24) for a, c in zip(joints, joints[1:])] + [box(sea(a), HEAD + 0.24, sea(c), top) for a, c in zip(joints, joints[1:])]
-    for i, q_ in enumerate(grid):
-        w.panel(front, q_.buffer(-0.0025, join_style=2), out + 0.0015 * ((i * 7) % 3), out - 0.026, "slabs", "slabs", "slabs", "slabs", step=9)
-    band = box(sea(7.10), FL, sea(15.27), HEAD + 0.24).difference(gaps)
-    w.panel(front, band, out + 0.03, out - 0.02, "frame", "frame", "frame", "frame", step=9)
-    for x, a in seaside:
-        w.block(front, sea(x - a / 2) + 0.002, sea(x + a / 2) - 0.002, -0.02, FL + 0.005, 0.035 + (out if x < 15 else 0), -0.61, "kerb")
-    for a, c in zip(edges[::2], edges[1::2]):
-        w.block(front, sea(a) - (0.02 if a > px0 else -0.004), sea(c) + 0.02, -0.02, FL + 0.16, out + 0.05, -0.62 if a > px0 else 0.0, "plinth")
-    around(w, front, sea(seaside[2][0]), FL, seaside[2][1], HEAD - FL, 0.24, 0.045, foot=True)
     line = [(-0.02, STR0), (0.075, STR0), (0.075, STR0 + 0.035), (0.10, STR0 + 0.05), (0.10, STR1 - 0.03), (0.085, STR1 - 0.005), (-0.02, STR1 + 0.004)]
-    w.profile(front, line, "trim", 0.0, front.length - 0.005)
+    w.profile(front, line, "trim", 0.0, front.at[1] - 0.002)
+    w.profile(front, line, "trim", front.at[5] + 0.12, front.length - 0.005)
+    for k, y in enumerate(slots):
+        window(q, front, east(y), 5.22, 0.86, 2.92, 1, 6, blind=(0.0, 0.0, 0.28)[k], opened={0: 38} if k == 0 else None, curtain=(0.22, 0.18))
+    trio = box(east(slots[0]) - 0.82, 5.02, east(slots[2]) + 0.82, 8.42)
+    w.panel(front, trio.difference(trio.buffer(-0.13, join_style=2)), 0.055, -0.03, "frame", "frame", "frame", "frame")
+    w.panel(front, trio.buffer(0.055, join_style=2).difference(trio.buffer(-0.002, join_style=2)).intersection(box(0, STR1, 99, 9)), 0.075, -0.03, "trim", "trim", "trim", "trim")
+    for y, z, r in eyes:
+        porthole(q, w, front, east(y), z, r, 0.14)
+    window(q, front, east(16.45), 5.22, 2.25, 1.18, 3, 3, opened={2: 30}, curtain=(0.2, 0.2))
+    around(w, front, east(16.45), 5.22, 2.25, 1.18, 0.10, 0.05)
+    window(q, front, side, 5.26, 1.70, 2.48, 2, 5, curtain=(0.2, 0.2))
+    around(w, front, side, 5.26, 1.70, 2.48, 0.12, 0.05)
+    # Sea front, ground storey: a smooth stone portal round two openings, each closed below by a low wall.
+    gaps = unary_union([rect(sea(x), -1, a, head + 1) for x, a in seaside[:2]])
+    out, top = 0.16, 4.40
+    shape = box(sea(portal[0]) + 0.002, -0.05, sea(portal[1]), top).difference(gaps)
+    w.panel(front, shape, out - 0.024, 0.0, "slabs", "slabs", "slabs", "slabs")
+    edges = [portal[0] + 0.002] + [v for x, a in seaside[:2] for v in (x - a / 2, x + a / 2)] + [portal[1]]
+    courses, joints = [low_sill, 1.21, 2.00, 2.79, head], [portal[0] + 0.002, 5.65, 6.82, 7.99, 9.15, 9.70, 10.90, 12.11, 13.32, portal[1]]
+    grid = [box(sea(a), lo, sea(c), hi) for a, c in zip(edges[::2], edges[1::2]) for lo, hi in zip([0.0] + courses, courses)]
+    grid += [box(sea(a), head, sea(c), top) for a, c in zip(joints, joints[1:])]
+    for i, shape in enumerate(grid):
+        w.panel(front, shape.buffer(-0.0015, join_style=2), out + 0.001 * ((i * 7) % 3), out - 0.026, "slabs", "slabs", "slabs", "slabs", step=9)
+    for x, a in seaside:
+        w.block(front, sea(x - a / 2) + 0.002, sea(x + a / 2) - 0.002, -0.02, low_sill, -0.06, -0.44, "frame")
+        w.profile(front, [(-0.48, low_sill), (-0.02, low_sill), (-0.01, low_sill + 0.05), (-0.48, low_sill + 0.06)], "slabs", sea(x - a / 2) + 0.002, sea(x + a / 2) - 0.002)
+    w.block(front, sea(SX0), sea(SX1), -0.02, FL + 0.03, out + 0.06, -0.02, "plinth")
+    # The loggia: three bays behind two square posts, in a pale fillet bordered with dentils.
+    x0, x1, z0, z1 = loggia
+    for x in posts:
+        w.block(front, sea(x) - 0.275, sea(x) + 0.275, z0, z1, 0.03, -0.55, "frame")
+    hole = box(sea(x0), z0, sea(x1), z1)
+    w.panel(front, hole.buffer(0.11, join_style=2).difference(hole.buffer(-0.004, join_style=2)), 0.09, -0.03, "frame", "frame", "frame", "frame")
+    beads(w, front, sea(x0) - 0.2, sea(x1) + 0.2, z0 - 0.22)
+    beads(w, front, sea(x0) - 0.2, sea(x1) + 0.2, z1 + 0.135)
+    for s in (sea(x0) - 0.18, sea(x1) + 0.18):
+        for k in range(12):
+            c = z0 - 0.05 + (z1 - z0 + 0.1) * (k + 0.5) / 12
+            w.block(front, s - 0.0425, s + 0.0425, c - 0.0425, c + 0.0425, -0.01, 0.12, "frame")
+    beads(w, front, sea(SX0) + 0.1, sea(SX1) - 0.1, PAR - CAP - 0.10, "trim", out=0.10)
+    lettering(w, front, "CASA LITTORIA", sea(6.42), sea(16.44), 8.10, 1.13, "frame", 0.15, 0.125, 0.13)
+    for a, c in ((5.33, 6.00), (16.58, 17.22)):
+        for k in range(3):
+            s = sea(a + (c - a) * (k + 0.5) / 3)
+            w.tube([front.map(s, 8.06, 0.10), front.map(s, 9.24, 0.10)], 0.062, "frame", 14)
+            for z in (8.3, 9.0):
+                w.tube([front.map(s, z, 0.09), front.map(s, z, -0.02)], 0.02, "frame", 8)
+    # Coping, the banded pillar on the corner and the flagpole held against it.
     w.profile(front, [(-0.64, PAR - CAP), (0.05, PAR - CAP), (0.05, PAR - CAP + 0.035), (0.10, PAR - CAP + 0.07), (0.10, PAR - 0.01), (0.08, PAR), (-0.64, PAR)], "trim", 0.0, front.length - 0.005)
-    for k, (x, a, m) in enumerate(groups):
-        window(q, front, sea(x), STR1, a, 1.95, m, 5, bars=2, blind=(0.0, 0.36, 0.0)[k], opened={0: 28} if k == 2 else ({2: 40} if k == 0 else None), curtain=((0.14, 0.2), (0.12, 0.1), (0.2, 0.12))[k])
-    x0, x1 = sea(groups[0][0]) - groups[0][1] / 2, sea(groups[2][0]) + groups[2][1] / 2
-    gaps = unary_union([rect(sea(x), STR1 - 0.3, a - 0.008, 2.246) for x, a, _ in groups])
-    w.panel(front, box(x0 - 0.16, STR1, x1 + 0.16, STR1 + 2.11).difference(gaps), 0.05, -0.03, "frame", "frame", "frame", "frame")
-    lettering(w, front, "CASA LITTORIA", sea(WX0 + 6.90) - 2.24, sea(WX0 + 6.90) + 2.24, 8.00, 0.44)
+    px, py, pr = SX1 + 0.92, SY + 0.50, 1.08
+    rnd, n, z = random.Random(7), 21, -0.05
+    for k in range(n):
+        h, m = (PAR - 0.17 - z) / (n - k), 10
+        deep = rnd.random() < 0.45
+        for i in range(m):
+            a0, a1 = 2 * pi * (i + 0.5 * (k % 2)) / m, 2 * pi * (i + 1 + 0.5 * (k % 2)) / m
+            r = pr - rnd.random() * 0.010
+            tone = "pillardark" if rnd.random() < (0.8 if deep else 0.2) else "pillar"
+            arc = [(px + r * cos(a), py + r * sin(a)) for a in (a0 + 0.004 + (a1 - a0 - 0.008) * q_ / 6 for q_ in range(7))]
+            for a, c in zip(arc, arc[1:]):
+                w.face([(*a, z + 0.004), (*c, z + 0.004), (*c, z + h - 0.004), (*a, z + h - 0.004)], tone)
+        z += h
+    w.turned(px, py, [(pr - 0.014, -0.05), (pr - 0.014, PAR - 0.17)], "pillardark", 48)
+    w.turned(px, py, [(pr - 0.03, PAR - 0.17), (pr + 0.05, PAR - 0.17), (pr + 0.05, PAR - 0.02), (pr + 0.03, PAR), (0.0, PAR + 0.02)], "trim", 48)
+    w.turned(px, py, [(pr + 0.10, -0.05), (pr + 0.10, 0.17), (pr + 0.06, 0.20), (pr - 0.02, 0.20)], "plinth", 48)
+    w.cube(px + pr - 0.04, py - 0.13, 8.05, px + pr + 0.24, py + 0.13, 9.28, "frame")
+    pole = (px + pr + 0.13, py)
+    w.turned(*pole, [(0.0, 7.95), (0.05, 7.95), (0.05, 9.4), (0.045, 12.0), (0.028, 15.6), (0.0, 15.62)], "joinery", 14)
+    w.turned(*pole, [(0.0, 15.60), (0.05, 15.63), (0.075, 15.70), (0.05, 15.77), (0.0, 15.80)], "brass", 14)
+    # West front, inferred.
     for k, (y, a) in enumerate(ground_west):
         window(q, front, west(y), 1.30, a, 1.5, 2, 4, curtain=(0.2, 0.2))
         window(q, front, west(y), STR1, a, 1.6, 2, 4, blind=(0.4, 0.0, 0.7, 0.4)[k], curtain=(0.2, 0.2))
         ledge(w, front, west(y) - a / 2 - 0.1, west(y) + a / 2 + 0.1, 1.2, 0.11, 0.11, "frame", into=0.12)
-    downpipe(w, front, west(12.3), 0.0, 8.55)
+    downpipe(w, front, west(15.0), 0.0, 8.55)
     # North end above the store.
     end = Path.poly([(WEND - 0.004, S - 0.02), (WX0, S - 0.02)])
     w.wall(end, 0.10, 4.0, PAR - CAP, back="inside", ends=(0, 0.60))
     w.profile(end, [(-0.45, TOPC + 0.1), (-0.10, TOPC + 0.1), (-0.10, PAR - CAP), (-0.45, PAR - CAP)], "wall", 0.0, end.length - 0.60)
     w.profile(end, [(-0.49, PAR - CAP), (0.05, PAR - CAP), (0.05, PAR - CAP + 0.035), (0.10, PAR - CAP + 0.07), (0.10, PAR - 0.01), (0.08, PAR), (-0.49, PAR)], "trim", 0.0, end.length - 0.64)
-    # Portico of the wing, 4.5 m deep, and a shallow loggia behind the two seaward openings (inferred).
-    inn = Path.poly([(WX0 + 0.6, 6.2), (15.8, 6.2), (15.8, S + 0.62)])
-    sx, sy = (lambda x: x - WX0 - 0.6), (lambda y: inn.at[1] + y - 6.2)
-    glazed = [(sx(9.115), 2.2), (sx(13.145), 2.2), (sy(bays[1]), 1.8)]
-    panes = [(sy(bays[2]) + 0.2, 2.4), (sy(bays[0]), 2.4)]
-    w.wall(inn, 0.45, -0.2, CEIL + 0.01, [rect(s, FL - 0.02, a, 3.0) for s, a in glazed] + [rect(s, 0.75, a, 2.4) for s, a in panes], face="gallery", back="inside", reveal="gallery", ends=(0, 0.02))
-    for k, (s, a) in enumerate(glazed):
-        doors(q, inn, s, FL, a, 2.98, 2, 2.30, -0.16, "glass", "door", opened={0: 74} if k == 2 else None)
+    # The low set-back room whose roof the aerial shows over the north part of the wing.
+    loft = Path.poly([(9.6, S - 0.3), (9.6, 5.6), (16.9, 5.6), (16.9, S - 0.3)])
+    w.wall(loft, 0.30, ROOF - 0.1, PAR + 0.92, [rect(loft.at[1] + 3.6, ROOF + 0.02, 0.9, 1.72)], back="inside")
+    doors(q, loft, loft.at[1] + 3.6, ROOF + 0.02, 0.9, 1.70, 1, 1.66, -0.10, "panel", plate=False)
+    w.profile(loft, [(-0.34, PAR + 0.92), (0.08, PAR + 0.92), (0.08, PAR + 1.02), (-0.34, PAR + 1.04)], "trim", 0.0, loft.length)
+    w.slab(box(9.7, 5.7, 16.8, S - 0.3), PAR + 0.75, PAR + 0.94, "roof", under="inside")
+    # Portico of the wing, and shallow recesses behind the seaward openings (depth inferred).
+    back = SY + 1.75
+    inn = Path.poly([(SX0 + 0.6, back), (14.4, back), (14.4, SN), (15.8, SN), (15.8, S + 0.62)])
+    sx, sy = (lambda x: x - SX0 - 0.6), (lambda y: inn.at[3] + y - SN)
+    glazed = [(sy(bays[1]), 1.8)]
+    panes = [(sx(7.40), 3.30, 0.46, 2.95), (sx(11.51), 3.40, 0.46, 2.95), (sy(bays[2]) + 0.2, 2.4, 0.75, 2.4), (sy(bays[0]), 2.4, 0.75, 2.4)]
+    w.wall(inn, 0.45, -0.2, CEIL + 0.01, [rect(s, FL - 0.02, a, 3.0) for s, a in glazed] + [rect(s, z, a, h) for s, a, z, h in panes], face="gallery", back="inside", reveal="gallery", ends=(0, 0.02))
+    for s, a in glazed:
+        doors(q, inn, s, FL, a, 2.98, 2, 2.30, -0.16, "glass", "door", opened={0: 74})
         around(w, inn, s, FL, a, 2.98, 0.14, 0.03, "frame", foot=True)
         w.block(inn, s - a / 2 + 0.002, s + a / 2 - 0.002, 0.0, FL + 0.012, 0.02, -0.44, "marble")
-    for s, a in panes:
-        window(q, inn, s, 0.75, a, 2.4, 3, 5, d=-0.14, curtain=(0.18, 0.18))
-        around(w, inn, s, 0.75, a, 2.4, 0.12, 0.03, "frame")
-    stops = sorted((s - a / 2 - 0.14, s + a / 2 + 0.14) for s, a in glazed)
+    for k, (s, a, z, h) in enumerate(panes):
+        window(q, inn, s, z, a, h, 4 if k < 2 else 3, 5, d=-0.14, curtain=(0.18, 0.18))
+        around(w, inn, s, z, a, h, 0.12, 0.03, "frame")
+        if k < 2:
+            blinds(wood, inn, s, z + 0.05, a - 0.06, 1.62, 0.04)
     a = 0.0
-    for g0, g1 in stops + [(inn.length - 0.02, 0)]:
+    for g0, g1 in sorted((s - a_ / 2 - 0.14, s + a_ / 2 + 0.14) for s, a_ in glazed) + [(inn.length - 0.02, 0)]:
         w.block(inn, a, g0, FL, FL + 0.14, 0.022, -0.01, "plinth")
         a = g1
-    walkway = unary_union([box(15.8, WY + 0.6, WX1 - 0.6, S + 0.0), box(WX0 + 0.6, WY + 0.6, 15.9, 6.2)]).buffer(-0.004, join_style=2)
-    w.slab(box(WX0 + 0.3, WY + 0.3, WX1 - 0.3, S - 0.01), -0.3, FL - 0.03, "terrazzo")
+    walkway = unary_union([box(15.8, WY + 0.45, WX1 - 0.6, S + 0.0), box(14.4, SY + 0.45, SX1 - 0.6, SN), box(SX0 + 0.6, SY + 0.45, 14.5, back)]).buffer(-0.004, join_style=2)
+    inside = WING.buffer(-0.3, join_style=2).union(box(WX0 + 0.3, S - 1, WX1 - 0.3, S - 0.01))
+    w.slab(inside, -0.3, FL - 0.03, "terrazzo")
     w.slab(walkway.difference(walkway.buffer(-0.40, join_style=2)), FL - 0.028, FL + 0.004, "band")
     w.slab(walkway.buffer(-0.40, join_style=2).difference(walkway.buffer(-0.60, join_style=2)), FL - 0.028, FL + 0.004, "rose")
     w.slab(walkway.buffer(-0.60, join_style=2), FL - 0.028, FL + 0.004, "gallerytile")
-    for x, y in ((18.0, bays[0]), (18.0, bays[1]), (18.0, bays[2]), (WX0 + 2.7, 5.0), (WX0 + 6.9, 5.0), (18.0, 5.0)):
+    for x, y in ((18.1, bays[0]), (18.1, bays[1]), (18.1, bays[2]), (7.4, back - 0.6), (11.5, back - 0.6), (16.0, 0.0)):
         globe(w, x, y, CEIL, 0.62, 0.17)
+    # The loggia's back wall and its windows, blinds down on either side of the open middle bay as in the postcard.
+    deep = Path.poly([(SX0 + 0.6, SY + 2.0), (SX1 - 0.6, SY + 2.0)])
+    dx = lambda x: x - SX0 - 0.6
+    lights = [(7.35, 3.1), (11.32, 3.1), (15.3, 3.0)]
+    w.wall(deep, 0.30, UP, TOPC + 0.02, [rect(dx(x), UP + 0.75, a, 2.55) for x, a in lights], face="wall", back="inside")
+    for k, (x, a) in enumerate(lights):
+        window(q, deep, dx(x), UP + 0.75, a, 2.55, 4, 5, d=-0.10, opened={3: 70} if k == 1 else None, curtain=(0.15, 0.15))
+        around(w, deep, dx(x), UP + 0.75, a, 2.55, 0.10, 0.03, "frame")
+        if k != 1:
+            blinds(wood, deep, dx(x), UP + 0.80, a - 0.06, (1.45, 0, 1.05)[k], 0.04)
+    for x in (7.3, 11.3, 15.3):
+        globe(w, x, SY + 1.25, TOPC, 0.45, 0.15)
     # Rooms: one hall on each floor (inferred), so that no window looks into a void.
-    hall = box(WX0 + 0.62, 6.67, 15.33, S - 0.12)
+    hall = unary_union([box(WX0 + 0.62, SN + 0.47, 15.33, S - 0.12), box(SX0 + 0.62, back + 0.47, 13.93, SN - 0.62), box(WX0 + 0.62, SN - 1, 13.93, SN + 1)])
     floor(w, hall, "whiterose")
-    upstairs = box(WX0 + 0.62, WY + 0.62, WX1 - 0.62, S - 0.23)
-    w.slab(box(WX0 + 0.3, WY + 0.3, WX1 - 0.3, S - 0.01), CEIL, UP, "band", under="inside")
+    upstairs = unary_union([box(WX0 + 0.62, WY + 0.62, WX1 - 0.62, S - 0.23).difference(box(0, -9, SX1, SY + 2.32)), box(SX0 + 0.62, SY + 2.32, SX1 - 0.62, SN - 0.62)])
+    w.slab(inside, CEIL, UP, "band", under="inside")
     floor(w, upstairs, "whiterose", top=UP)
-    w.slab(box(WX0 + 0.3, WY + 0.3, WX1 - 0.3, S - 0.01), TOPC, ROOF, "roof", under="inside")
+    w.slab(inside, TOPC, ROOF, "roof", under="inside")
     w.cube(WX0 + 0.55, S - 0.12, FL, 15.35, S - 0.022, CEIL + 0.02, "inside")
     w.cube(WX0 + 0.55, S - 0.22, UP - 0.02, WX1 - 0.55, S - 0.125, TOPC + 0.02, "inside")
     for x in (10.0, 13.4, 16.8):
         for y in (7.2, 12.0, 16.6):
             globe(w, x, y, TOPC, 1.1, 0.2)
-    for y in (9.5, 13.5, 17.0):
+    for y in (6.5, 11.0, 15.5):
         globe(w, 11.2, y, CEIL, 1.0, 0.18)
     table(w, 9.5, 9.5, 11.0, 15.5)
     for k in range(7):

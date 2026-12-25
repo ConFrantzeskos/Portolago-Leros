@@ -19,7 +19,7 @@ The title belongs to Governor Lago, who promised Mussolini a town "military in c
 ## How to read the script
 
 * **Hours** are local solar time on 21 April. For the buildings in the project's light table, each face named as lit does get the sun then. Shots 7, 9, 12 and 26 leave the order of the day: their fronts have no sun at the hour they are shown, so each is filmed when it reaches them.
-* **The voice** speaks 476 words. Older woman or man, close to the microphone, unhurried, no performance. Names keep their own pronunciation.
+* **The voice** speaks 474 words. Older woman or man, close to the microphone, unhurried, no performance. Names keep their own pronunciation.
 * **Two versions.** With the voice, 8 titles appear. Without it, all 21 do. The pictures and the sound are the same in both.
 * **Facts** are numbered as in `facts.csv`. Titles are timed in `titles.json`, music and sound in `sound.md`.
 
@@ -132,13 +132,13 @@ Title (silent version only), 1:31: The Unknown Soldier, in bronze
 Voice, 1:30.8: *A bronze Unknown Soldier stood in front of the infantry barracks.*  
 Facts: F18, F19
 
-### 12 · 1:37–1:50 · 13 s, 17.00
+### 12 · 1:37–1:50 · 13 s, 10.06
 
-**Shops on Via Querini Stampalia, sign by sign**  
-Light: Low sun along the shopfronts. Lettering in light, doors in shade.  
-Camera: Sideways walk, 13 m in 13 s, 1.6 m high, 35 mm. Ends on the last closed door.  
-Sound: Roller shutters go up one at a time, each a little further away. Footsteps on cement tiles. The voice reads each sign as it passes, one every 1.2 s.  
-Voice, 1:37.6: *Mescita. Latteria. Calzolaio. Drogheria. Acqua e ghiaccio. Barbiere. Modista. Sartoria. Tabacchi e sali. Panificio.*  
+**The curved row of shops on Via Querini Stampalia, sign by sign**  
+Light: Morning sun on the roadway. The canopy keeps its shadow on the shops, and the cement throws light back up to the signs.  
+Camera: Walk along the row, 18 m in 13 s, 1.6 m high, 32 mm, looking ahead to the signs.  
+Sound: Roller shutters go up one at a time, each a little further away. Footsteps on cement. The voice reads the signs in the order they hang, one every 1.5 s.  
+Voice, 1:37.6: *Mescita. Calzolaio. Frutta e verdura. Salsamenteria. Merceria. Emporio. Tabacchi e sali. Panificio.*  
 Facts: F20, F21
 
 
@@ -175,10 +175,10 @@ Facts: F26, F27, F28
 
 ### 16 · 2:21–2:29 · 8 s, 12.30
 
-**The cinema auditorium, empty, from the last row**  
-Light: Dark. The only light is the projector beam and the white screen it falls on.  
-Camera: Slow push toward the screen, 2 m in 8 s, 28 mm.  
-Sound: Projector claw and motor behind a wall. No film sound.  
+**The cinema auditorium, empty, house lights up**  
+Light: Wall lamps and high windows. Cream walls, red curtain, the screen white and waiting.  
+Camera: Slow push toward the screen, 3.7 m in 8 s, 20 mm.  
+Sound: Projector claw and motor behind a wall, being tested. No film sound.  
 Voice, 2:21.7: *The cinema opened that October. Governor De Vecchi made the speech from the hotel balcony.*  
 Facts: F29
 
@@ -196,9 +196,9 @@ Facts: F30
 
 ### 18 · 2:38–2:46 · 8 s, 13.30
 
-**A flat on Viale Impero: the passage and a closed door**  
-Light: White daylight at the far end. The door is in shade.  
-Camera: Walk toward the door, 3 m in 8 s, 1.55 m high, 28 mm.  
+**A flat on Viale Impero: the table, the wireless, three closed doors**  
+Light: Afternoon sun through the bay on to the table top.  
+Camera: Walk toward the wireless, 0.6 m in 8 s, 1.55 m high, 20 mm.  
 Sound: The outside world is shut off: no swifts, no wind. Tick through the wall. A wireless being tuned.  
 Voice, 2:38.4: *On 8 September 1943 the armistice was announced. British troops came to help hold the island.*  
 Facts: F31
@@ -206,8 +206,8 @@ Facts: F31
 ### 19 · 2:46–2:58 · 12 s, 13.42
 
 **A workers' kitchen: the table laid, a chair, the wall**  
-Light: Daylight from one window.  
-Camera: Push toward the bare wall, 0.7 m in 12 s, 40 mm.  
+Light: Sun from one window on the cloth.  
+Camera: Push toward the table and the wall behind it, 0.4 m in 12 s, 20 mm.  
 Sound: Orthodox chant, one voice over a held note, through the wall. At 10.5 s a siren begins to climb. Chant and tick stop on the cut.  
 Title, 2:46: Sunday 26 September 1943  
 Title (silent version only), 2:51: The liturgy from Athens, on a ship’s wireless  
@@ -287,9 +287,9 @@ Facts: F45
 
 ### 27 · 4:04–4:13 · 9 s, 16.00
 
-**A long upper room in the barracks, empty, windows on one side**  
-Light: Eight equal patches of sun on the floor, stretching toward the far wall.  
-Camera: Locked, 1.5 m high, 24 mm.  
+**A long upper room in the barracks, beds made, windows on one side**  
+Light: Morning sun off cream walls and a pale green dado. Beds made, nobody in them.  
+Camera: Walk along the beds, 1.1 m in 9 s, 1.6 m high, 24 mm.  
 Sound: A ship's engine idling in the bay, through glass. No voices.  
 Title (silent version only), 4:05: 1958 / The first psychiatric patients arrive by sea  
 Voice, 4:05.0: *In 1958 psychiatric patients came by sea, the first of thousands.*  
@@ -307,10 +307,10 @@ Facts: F50, F51
 
 ### 29 · 4:23–4:34 · 11 s, 16.54
 
-**A corridor in the sailors' barracks, doors open along one side**  
-Light: Each door gives a bar of low sun. The end of the corridor is dark.  
-Camera: Walk, 5 m in 11 s, 1.6 m high, 24 mm. The light at the last door is not reached.  
-Sound: Footsteps on cement tiles. They stop two seconds before the shot does. Bowed metal.  
+**The upper gallery of the naval hospital, doors along one side**  
+Light: Low sun through the whole row of windows, laid along the floor.  
+Camera: Walk, 4 m in 11 s, 1.6 m high, 24 mm.  
+Sound: Footsteps on terrazzo. They stop two seconds before the shot does. Bowed metal.  
 Voice, 4:23.4: *A visitor in the early 1980s counted two doctors. In 1989 the newspapers came, and slowly the wards began to empty.*  
 Facts: F53, F54, F55, F73
 

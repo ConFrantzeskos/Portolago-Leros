@@ -506,8 +506,8 @@ The exact red, the pale trim, joinery and blind colours, furniture, fences, path
 
 **Architect:** Armando Bernabiti  
 **Dates:** 1933, altered 1939  
-**Rests on:** One perspective drawing, which has no scale, and photographs that happen to show the back. The width comes from the plot of the bank and an aerial view of 1938.  
-**Inferred:** The size, which could be some way out. The rear, the roofs, the rooms and the colours. The drawing has a fascio at the corner, and this shows a plain banded shaft.  
+**Rests on:** One perspective drawing of 1933 for the front, and an aerial view of about 1938 for the size, the roofs and the back. The two agree.  
+**Inferred:** The rooms, the colours and the side towards the school. Lengths read off the aerial are good to about 0.4 m. The drawing has a fascio at the corner, and this shows a plain banded shaft.  
 **Published sources:** [Martinoli and Perotti 1999, p. 232](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258)
 
 <details><summary>Notes from the model</summary>
@@ -539,8 +539,10 @@ balilla (D3), Casa del Balilla, Bernabiti, 1933. Pulled down after 1947.
 * The perspective "La Casa del Balilla a Lero (Egeo)", p. 232, governs: three stilted arches with spouts between them, a rounded
   room beside them, a tall hall with a glazed corner, the mast and the words OPERA NAZIONALE BALILLA E.F. XI.
 * The drawing shows a fascio in two-coloured terrazzo on the corner. Here it is a plain banded shaft with no axe.
-* The perspective has no scale. The bank plot and the 1938 aerial give about 20 m across the rear, so the front is set at 20.4 m
-  (inferred). Rear, roofs, colours and rooms are inferred. Position and heading are the hypothesis in lost-sites.geojson.
+* The aerial of about 1938 shows its back. Solved with the survey camera it gives a hall 17.2 by 9.0 m and about 9.3 m high, with
+  the vault of one arch, 2.9 m wide, running past its north end, a round-ended room 5 m deep, a lower part and a two-bay loggia
+  with a terrace behind (all to about 0.4 m). The hall is longer against its arches than the drawing makes it.
+* Porch depth, doors, colours and rooms are inferred.
 
 airmen (U2), Di Fausto, 1923, never built: "Palazzina del Comando" and "Casa Ufficiali", p. 229.
 * The two facades at 1:50 and the plans at 1:100 govern. The facades are read against the bay widths (inferred to 10 cm).

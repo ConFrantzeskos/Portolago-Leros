@@ -9,7 +9,7 @@ ASSETS = Path(__file__).resolve().parents[2] / "work" / "vision" / "assets"
 SIZE = dict(white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
             sandstone_blocks_08=3.0, white_sandstone_blocks_02=2.0, marble_01=1.5, granite_tile=2.25, wood_table_001=1.5,
             plastered_wall_04=3.2, clean_pebbles=2.0, coast_sand_rocks_02=15.0, aerial_grass_rock=15.0, rocky_gravel=1.81,
-            precast_stone_paving=2.2)
+            precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5)
 MEAN = {}
 
 

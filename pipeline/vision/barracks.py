@@ -36,6 +36,7 @@ from shapely.ops import unary_union
 import kit
 from kit import Body, Path, arch, ledge, pieces, rect
 import materials as M
+import rooms as R
 from customs import bed, chair, curtain, desk, door_leaf, flat, globe, handle, leaf, poche, swung
 
 X0, X1, SET, DEEP, BACK, TAIL, BAY = 30.625, 15.475, 1.10, 15.07, 14.75, 15.70, 6.40
@@ -86,7 +87,7 @@ def palette():
     return dict(
         wall=M.plaster("Barracks white", "f0ede5"),
         dress=M.plaster("White dressings", "f3f0e8", rough=0.8, grain=0.6, dust=0),
-        inside=M.plaster("Barracks interior", "eee9dd", grain=0.5, dust=0),
+        inside=R.wall("Barracks interior"),
         ochre=M.plaster("Ochre dressings", "e1be8d", rough=0.85, grain=0.8, dust=0.15),
         channel=M.plaster("Ochre channels", "d2af80", rough=0.9, grain=0.6, dust=0),
         rock=M.plaster("Rock-faced plinth", "dfbb8a", rough=0.92, grain=1.2, dust=0.6),
@@ -97,18 +98,17 @@ def palette():
         door=M.paint("Barracks doors", "2f4136", 0.3),
         iron=M.paint("Barracks iron", "1d2022", 0.45, 0.4),
         brass=M.paint("Barracks brass", "a88746", 0.3, 0.9),
-        milk=M.paint("Barracks opal glass", "f4f0e4", 0.2),
+        milk=R.opal("Barracks lit globe"),
         glass=M.glass(),
-        roof=M.surface("Barracks roof screed", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
-        hall=M.tiles("Corridor tile", "cfc4ab", "8c8a80", 0.20, 0.22),
-        border=M.tiles("Corridor border", "6d5146", "6d5146", 0.20, 0.25, plain=True),
-        boards=M.boards("Barrack boards", hexa="8f6a44", rough=0.5),
-        oak=M.boards("Barrack oak", hexa="7a5638", rough=0.42),
-        dado=M.paint("Barrack dado", "8a9a8f", 0.4),
-        stripe=M.paint("Dado line", "3a4a44", 0.4),
+        roof=M.surface("Barracks roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        hall=R.octagon("Corridor tile"),
+        border=R.terrazzo("Corridor border", R.BLACKS, 0.20, 0.006, 0.2),
+        oak=R.veneer("Barrack oak", "a47b4e", 0.34),
+        dado=R.oil("Barrack dado", "b7c9b4"),
+        stripe=M.paint("Dado line", "2f4a40", 0.4),
         cloth=M.plaster("Barrack curtains", "ece6d6", 0.95, 0.3, 0),
         linen=M.plaster("Barrack linen", "ebe6da", 0.95, 0.4, 0),
-        blanket=M.plaster("Navy blanket", "535a62", 0.98, 0.7, 0),
+        blanket=M.plaster("Navy blanket", "8f9598", 0.98, 0.7, 0),
         ledger=M.paint("Bound register", "4b3a2c", 0.7),
         paper=M.plaster("Register paper", "ddd3b8", 0.95, 0.2, 0),
         mast=M.paint("Mast paint", "e2ddcf", 0.35),
@@ -531,12 +531,12 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
     doors = [way(x, y0 - w) for x in at_s] + [way(x, y1) for x in at_n]
     poche(b, inside, [corridor, hall] + south + north, doors, F0, C0, 3.42)
     poche(b, inside, [corridor, box(-2.05, SET + T, 2.05, y0 - w)] + south + north, doors + [way(0.0, y0 - w)], F1, C1, F1 + 2.7)
-    floors.slab(inside.buffer(0.001), 0.3, F0 - 0.004, "boards")
+    floors.slab(inside.buffer(0.001), 0.3, F0 - 0.004, "hall")
     field = unary_union([corridor.buffer(-0.40, join_style=2), hall.buffer(-0.40, join_style=2).union(box(-1.55, 4.5, 1.55, y0 + 0.45))])
     tiled = unary_union([corridor, hall, box(-1.16, SET + 0.2, 1.16, SET + T + 0.01), box(-X0 + 0.2, 6.97, X0 - 0.2, 8.10)] + doors)
     floors.slab(field, F0 - 0.004, F0, "hall")
     floors.slab(tiled.difference(field), F0 - 0.004, F0, "border")
-    floors.slab(inside.buffer(0.001), C0, F1, "boards", under="inside")
+    floors.slab(inside.buffer(0.001), C0, F1, "hall", under="inside")
     floors.slab(inside.buffer(0.001), C1, 11.40, "roof", under="inside")
     for k in (-1, 1):
         a, c = sorted((k * (X1 + 0.02), k * (X0 - 0.42)))
@@ -607,11 +607,12 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
     ways = [way(x, y0 - w) for x in (-13.2, -10.6, 0.0, 5.2, 12.0)] + [way(x, y1) for x in (-12.4, -6.0, 0.0, 6.0, 12.4)]
     poche(up, deck, [r.intersection(deck) for r in front + rest + [across]], ways, F2, C2, F2 + 2.65)
     up.slab(deck.buffer(0.001), 11.405, F2 - 0.02, "inside")
-    n = 72
+    # Cement tiles with a dark margin, as in the corridor below. Tiles upstairs are inferred.
     x0, x1 = -X1 + T, X1 - T
-    for k in range(n * 3):
-        a = x0 + (x1 - x0) * k / (n * 3)
-        up.slab(box(a + 0.0012, SET + T, a + (x1 - x0) / (n * 3) - 0.0012, BACK - T), F2 - 0.02, F2 - 0.0008 * ((k * 5) % 3), "boards")
+    middle = box(-11.55, SET + T, -2.25, y0 - w).buffer(-0.40, join_style=2)
+    up.slab(box(x0, SET + T, x1, BACK - T).difference(middle.buffer(0.20, join_style=2)), F2 - 0.02, F2, "hall")
+    up.slab(middle.buffer(0.20, join_style=2).difference(middle), F2 - 0.02, F2, "border")
+    up.slab(middle, F2 - 0.02, F2, "hall")
     up.slab(deck.buffer(0.001), C2, 16.35, "roof", under="inside")
     for x in (-9.2, -4.6, 4.0, 9.0):
         up.slab(box(x - 0.15, SET + T + 0.001, x + 0.15, y0 - w - 0.001), C2 - 0.30, C2 - 0.001, "inside")

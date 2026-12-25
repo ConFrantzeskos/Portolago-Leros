@@ -24,6 +24,7 @@ from shapely.ops import transform, unary_union
 
 import kit
 import materials as M
+import rooms as bright
 from kit import Body, Path, arch, disc, ledge, rect
 
 Z = 0.60                                  # ground floor above the street side, on every villa sheet
@@ -81,11 +82,11 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         plinth=M.plaster("Cement plinth", plinth, rough=0.85, dust=0.6),
         chip=M.terrazzo("Graniglia", "cdc5b5", ["8b8375", "efe9dc", "a99a86", "6d675d"], 0.42, 210),
         band=M.plaster("Window surround", band, rough=0.8, dust=0),
-        inside=M.plaster("Limewash white", "f0ebdf", grain=0.45, dust=0),
-        inside_a=M.plaster("Limewash cream", "ead9b4", grain=0.45, dust=0),
-        inside_b=M.plaster("Limewash green", "c6d2b8", grain=0.45, dust=0),
-        inside_c=M.plaster("Limewash blue", "bccbd2", grain=0.45, dust=0),
-        inside_d=M.plaster("Limewash rose", "e3c4b0", grain=0.45, dust=0),
+        inside=bright.wall("Limewash white", bright.CEILING, 0.85),
+        inside_a=bright.wall("Limewash cream", "efe5cf", 0.85),
+        inside_b=bright.wall("Limewash green", "e5e8da", 0.85),
+        inside_c=bright.wall("Limewash blue", "e4e7e4", 0.85),
+        inside_d=bright.wall("Limewash rose", "f0e4d7", 0.85),
         joinery=M.paint("House joinery", joinery, 0.36),
         door=M.paint("Interior door", "ddd6c4", 0.36),
         blind=M.paint("Roller blind", blind, 0.45),
@@ -94,13 +95,13 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         steel=M.paint("Nickel handle", "b9b6ae", 0.25, 1.0),
         zinc=M.paint("Zinc", "9b9d9b", 0.5, 0.8),
         glass=M.glass(),
-        roof=M.surface("Roof screed", "sandy_gravel", "b3a896", 0.5, 0.4, 0.003),
-        tile=M.tiles("Cement tile", "b9ab93", "9c8d77", 0.20, 0.30, "857c6d"),
-        tile_red=M.tiles("Red cement tile", "a4604a", "93523e", 0.20, 0.32, "7d6a5b"),
-        tile_grey=M.tiles("Grey cement tile", "b8b4a9", "dcd6c8", 0.20, 0.28, "8a867c"),
+        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.5, 0.4, 0.003),
+        tile=bright.terrazzo("Cement tile", bright.WARM, 0.20),
+        tile_red=bright.terrazzo("Ochre cement tile", bright.OCHRES, 0.20),
+        tile_grey=bright.terrazzo("Grey cement tile", bright.PALE, 0.20),
         pave=M.surface("Cement walk", "plastered_wall_04", "c1b7a3", 0.6, 0.5, 0.004),
         path=M.surface("Garden path", "sandy_gravel", "c8b797", 0.9, 0.8, 0.008),
-        soil=M.surface("Garden soil", "sandy_gravel", "7a6046", 0.9, 1.0, 0.012),
+        soil=M.surface("Garden soil", "sandy_gravel", "746552", 0.7, 0.8, 0.012),
         linen=cloth("White curtain", "f2ede0", 0.5, 0.12),
         sheet=cloth("Washing", "f1eee6", 0.35),
         check=cloth("Striped cotton", "e9e2d2", 0.3, 0, "7f95a8"),
@@ -108,12 +109,12 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         uphol=cloth("Upholstery", "6f7d62", 0.0),
         rug=cloth("Rug field", "8c3f31", 0.0),
         rug_edge=cloth("Rug border", "d9c79c", 0.0),
-        oak=M.surface("Oiled oak", "wood_table_001", "87633f", 0.42, 0.3, 0.001, rough=0.46),
-        walnut=M.surface("Walnut furniture", "wood_table_001", "5f3f29", 0.45, 0.3, 0.001, rough=0.30),
+        oak=bright.veneer("Oiled oak", "a88459", 0.40),
+        walnut=bright.veneer("Walnut furniture", "84583a", 0.28),
         brass=M.paint("Brass", "a88746", 0.3, 0.9),
         milk=M.paint("Opal shade", "f4f0e4", 0.18),
         glaze=M.paint("White glaze", "efede6", 0.10),
-        stove=M.paint("Black stove", "26282a", 0.4, 0.5),
+        stove=M.paint("Black stove", "26282a", 0.4, 0.5), enamel=M.paint("Cream enamel", "ece4cf", 0.16), tiled=bright.glazed("Kitchen tile", "f0ebdf"),
         marble=M.terrazzo("Sink marble", "dcd8cf", ["c4c0b6", "efece5"], 0.2, 120),
         pot=M.plaster("Terracotta", "b5633f", rough=0.85, dust=0.2),
         leaf=leaf_green("Geranium leaf", "4f7238"),
@@ -770,13 +771,18 @@ class Home:
                 u += w
 
     def kitchen(self, x, y, z, turn=0, w=1.9):
-        """A tiled masonry bench with an iron cooking stove and a stone sink. Back at y = 0."""
+        """An enamelled cooking range and a stone sink before a white tiled wall. Back at y = 0. The fittings are inferred."""
         with Put(self.fit, x, y, z, turn) as b:
-            b.cube(-w / 2, 0.0, 0, -w / 2 + 0.75, 0.56, 0.80, "stove")
+            b.cube(-w / 2, 0.012, 0.80, w / 2 + 0.03, 0.020, 1.55, "tiled")
+            b.cube(-w / 2 + 0.03, 0.0, 0, -w / 2 + 0.72, 0.52, 0.08, "stove")
+            b.cube(-w / 2, 0.0, 0.08, -w / 2 + 0.75, 0.56, 0.80, "enamel")
             b.cube(-w / 2 - 0.02, 0.0, 0.8001, -w / 2 + 0.77, 0.58, 0.83, "stove")
             for k in (0.18, 0.55):
                 b.turned(-w / 2 + k, 0.28, [(0, 0.836), (0.11, 0.836), (0.115, 0.83)], "steel", 24)
-            b.cube(-w / 2 + 0.08, 0.5601, 0.30, -w / 2 + 0.67, 0.575, 0.62, "steel")
+            for u0, u1, v0, v1 in ((0.04, 0.27, 0.46, 0.66), (0.04, 0.27, 0.13, 0.43), (0.30, 0.71, 0.30, 0.66), (0.30, 0.71, 0.13, 0.27)):
+                b.cube(-w / 2 + u0 - 0.005, 0.5601, v0 - 0.005, -w / 2 + u1 + 0.005, 0.5615, v1 + 0.005, "stove")
+                b.cube(-w / 2 + u0, 0.5601, v0, -w / 2 + u1, 0.580, v1, "enamel")
+                b.tube([(-w / 2 + u0 + 0.04, 0.598, v1 - 0.04), (-w / 2 + u0 + 0.15, 0.598, v1 - 0.04)], 0.007, "steel", 8)
             b.tube([(-w / 2 + 0.1, 0.60, 0.70), (-w / 2 + 0.65, 0.60, 0.70)], 0.010, "steel", 8)
             b.tube([(-w / 2 + 0.36, 0.12, 0.83), (-w / 2 + 0.36, 0.12, 2.35), (-w / 2 + 0.36, -0.05, 2.45)], 0.055, "stove", 14)
             b.cube(-w / 2 + 0.80, 0.0, 0, -w / 2 + 0.92, 0.55, 0.78, "inside")
@@ -1712,7 +1718,7 @@ SHOTS = [
     dict(shot="villa-03-street", site="villa-03", light=AM, keys=[(0, (-9.5, -9.6, 1.6), (6.0, 3.0, 2.6), 30), (9, (-2.4, -8.6, 1.6), (7.0, 3.5, 2.6), 30)]),
     dict(shot="villa-03-gate", site="villa-03", light=AM, keys=[(0, (17.4, -11.0, 1.6), (15.4, 4.0, 2.2), 28), (9, (17.3, -4.3, 1.6), (13.6, 4.6, 2.1), 28)]),
     dict(shot="villa-03-oculus", site="villa-03", light=AM, keys=[(0, (12.6, -7.2, 1.6), (6.4, 0.6, 2.8), 50), (8, (8.6, -6.9, 1.6), (4.8, 1.0, 2.6), 50)]),
-    dict(shot="villa-03-living", site="villa-03", light=AM, trim=3.0, keys=[(0, (26.1, 0.95, 2.08), (20.8, 3.30, 1.55), 22), (8, (22.7, 0.95, 2.08), (18.9, 3.60, 1.55), 22)]),
+    dict(shot="villa-03-living", site="villa-03", light=AM, keys=[(0, (26.1, 0.95, 2.08), (20.8, 3.30, 1.55), 22), (8, (22.7, 0.95, 2.08), (18.9, 3.60, 1.55), 22)]),
     dict(shot="villa-01-corner", site="villa-01", light=PM, keys=[(0, (-15.5, -10.5, 1.6), (5.0, 5.0, 2.8), 30), (9, (-9.4, -8.6, 1.6), (5.6, 5.6, 2.8), 30)]),
     dict(shot="villa-01-door", site="villa-01", light=PM, keys=[(0, (-4.0, -3.9, 1.6), (6.4, 6.4, 2.4), 35), (8, (0.6, 0.6, 1.6), (6.6, 6.6, 2.4), 35)]),
     dict(shot="villa-02-street", site="villa-02", light=PM, keys=[(0, (-4.0, -9.8, 1.6), (11.0, 3.0, 2.5), 30), (9, (4.0, -9.4, 1.6), (15.0, 3.0, 2.5), 30)]),

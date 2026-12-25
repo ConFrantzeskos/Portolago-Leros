@@ -29,19 +29,22 @@ import light
 import materials as M
 import moves
 import gum
+import life
+import streets
+import survey
 import turf
 from hospital import settle
 from kit import Body
 
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "work" / "vision" / "assets"
-ALL = ["school", "townhall", "cinema", "hotel", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia", "unbuilt"]
+ALL = ["school", "townhall", "cinema", "hotel", "querini", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia", "unbuilt"]
 # Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
-LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |G \| ")
+LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |P  |H  |G \| ")
 X0, Y0, X1, Y1, STEP = 2170.0, -4150.0, 3020.0, -3550.0, 1.25
 # The shore from the town hall past the hotel and cinema, then round to the point south of the school.
 SHORE = [(2588.0, -3971.0), (2614.0, -3959.0), (2640.0, -3949.6), (2668.0, -3943.0), (2700.0, -3939.4), (2730.0, -3939.4), (2760.0, -3943.2), (2790.0, -3949.8), (2822.0, -3958.2), (2857.0, -3971.2), (2900.3, -3997.5), (2914.5, -4014.5), (2918.8, -4027.0), (2921.5, -4045.0), (2921.0, -4062.0)]
-OUT, WALK, ROAD, SIDE, QUAY = 8.0, 5.0, 12.5, 15.0, 1.60   # how far the quay stands out from the surveyed shore, then pavement, carriageway and far pavement from its edge, and its level
+OUT, WALK, ROAD, QUAY = 0.6, 4.2, 9.0, 1.60   # how far the quay stands out from the surveyed shore, then its footpath, the carriageway behind it, and its level
 
 
 def matrix(p):
@@ -81,6 +84,30 @@ def study(key):
 
 # Ground ---------------------------------------------------------------------
 
+def outline(objects, level):
+    """The plan of a placed building with its porches and steps: what a street has to go round."""
+    import shapely
+    lines = []
+    for o in objects:
+        if o.type != "MESH" or not len(o.data.edges):
+            continue
+        v, e = np.empty(len(o.data.vertices) * 3, np.float32), np.empty(len(o.data.edges) * 2, np.int32)
+        o.data.vertices.foreach_get("co", v)
+        o.data.edges.foreach_get("vertices", e)
+        v = v.reshape(-1, 3) @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
+        q = v[e.reshape(-1, 2)]
+        low = (q[:, :, 2].min(1) < level + 2.4) & (q[:, :, 2].max(1) > level - 0.12)
+        q = np.round(q[low][:, :, :2] / 0.05) * 0.05
+        q = np.unique(np.sort(q.view("c16")[:, :, 0], axis=1), axis=0) if len(q) else np.zeros((0, 2), complex)
+        q = q[np.abs(q[:, 0] - q[:, 1]) > 0.09]
+        lines.append(np.stack([np.stack([q[:, 0].real, q[:, 0].imag], -1), np.stack([q[:, 1].real, q[:, 1].imag], -1)], 1))
+    if not lines or not sum(map(len, lines)):
+        return Polygon()
+    shape = shapely.union_all(shapely.buffer(shapely.linestrings(np.concatenate(lines)), 0.14, quad_segs=1))
+    shape = unary_union([Polygon(p.exterior) for p in getattr(shape, "geoms", [shape])]).buffer(0.9, join_style=2).buffer(-1.02, join_style=2)
+    return unary_union([Polygon(p.exterior).simplify(0.06) for p in getattr(shape, "geoms", [shape]) if p.area > 5])
+
+
 def tree_of(objects):
     v, f = [], []
     for o in objects:
@@ -104,6 +131,39 @@ def grow(mask, times=1):
     return mask
 
 
+# Copernicus height in the town, opened over 60 m, against the height of the ground there. The satellite saw roofs and trees.
+# Controls: school, customs, hotel, cinema, Balilla, shop blocks and market as triangulated (the market's floor is 1.80 m on its own survey), then the church.
+TRUE = [(0.0, 0.0), (1.5, 1.5), (2.0, 1.70), (3.9, 1.80), (5.04, 3.0), (6.4, 4.6), (8.0, 6.7), (10.0, 9.2), (12.5, 12.5), (900.0, 900.0)]
+# These stand on the ground as corrected; the others have levels of their own.
+GROUNDED = re.compile(r"villa-|palazzina-|workers-|ginnasio")
+
+
+def bare(z, dry, x, y):
+    """The ground without the buildings and trees that the satellite's surface includes."""
+    k, r = 4, 12
+    low = np.where(dry, z, 99.0)[::k, ::k]
+    near = [(i, j) for i in range(-r, r + 1) for j in range(-r, r + 1) if i * i + j * j <= r * r]
+
+    def pick(a, best, void):
+        out, pad = a.copy(), np.pad(a, r, constant_values=void)
+        for i, j in near:
+            out = best(out, pad[r + i:r + i + a.shape[0], r + j:r + j + a.shape[1]])
+        return out
+    land = dry[::k, ::k]
+    floor = np.where(land, pick(np.where(land, pick(low, np.minimum, 99.0), -9.0), np.maximum, -9.0), 0.0)
+    share = soft(land.astype(float), 4)
+    floor = soft(floor, 4) / np.maximum(share, 1e-3)
+    at = [np.minimum(np.arange(n) / k, m - 1.001) for n, m in zip(z.shape, floor.shape)]
+    j, i = (q.astype(int) for q in at)
+    g, f = (at[0] - j)[:, None], (at[1] - i)[None]
+    floor = (floor[j][:, i] * (1 - f) + floor[j][:, i + 1] * f) * (1 - g) + (floor[j + 1][:, i] * (1 - f) + floor[j + 1][:, i + 1] * f) * g
+    smooth = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
+    true = np.interp(floor, *zip(*TRUE)) + smooth(floor, 5.0, 10.0) * (z - floor)
+    gx, gy = np.meshgrid(x, y)
+    town = smooth(gx, 2430, 2475) * smooth(-gx, -2990, -2950) * smooth(-gy, 3565, 3640)
+    return np.where(dry, z + town * np.minimum(true - z, 0.0), z)
+
+
 class Field:
     """The town's ground as a fine grid that plots, streets and planting can write on."""
 
@@ -117,7 +177,7 @@ class Field:
                 hit = tree.ray_cast(Vector((x, y, 900)), down)[0]
                 z[j, i] = hit.z if hit else -3
         self.dry = z > 0.12
-        self.natural = np.where(self.dry, soft(z, 4), z)
+        self.natural = bare(np.where(self.dry, soft(z, 4), z), self.dry, self.x, self.y)
         self.fixed, self.target = np.zeros_like(self.dry), np.zeros_like(z)
         self.kind = {k: np.zeros_like(self.dry) for k in ("plot", "road", "built", "walk", "bed")}
 
@@ -300,7 +360,12 @@ def town_earth():
     beaten, raked = edge("near", 0.35, 0.72), edge("bare", 0.45, 0.62, 0.35)
     # Grass creeps back over the earth in patches.
     beaten = times(t, beaten, t.ramp(mid.outputs[0], 0.72, 0.50))
-    c, h = t.mix(turf, earth, beaten), t.mix(h0, h1, beaten)
+    # The vacant plots were rough fallow, as the aerial shows them: scrub and pale trodden earth in drifts of ten or twenty metres.
+    drift = t.noise(at, 0.075, 7, 0.68)
+    turf = t.mix(turf, t.mix(M.srgb("5d6242"), M.srgb("86805b"), t.ramp(mid.outputs[0], 0.35, 0.65)), 0.45)
+    fallow = t.ramp(drift.outputs[0], 0.47, 0.60)
+    c, h = t.mix(turf, t.mix(earth, turf, 0.18), fallow), t.mix(h0, h1, fallow)
+    c, h = t.mix(c, earth, beaten), t.mix(h, h1, beaten)
     c, h = t.mix(c, gravel, raked), t.mix(h, h3, raked)
     sward = edge("moss", 0.45, 0.80, 0.9)
     young = t.mix(M.srgb("6f7a45"), M.srgb("8f9160"), t.ramp(spot.outputs[0], 0.35, 0.65))
@@ -342,28 +407,6 @@ def pane():
     s = t.shader(M.srgb("12181a"), 0.03, IOR=1.52)
     t.link(t.bump(t.noise(at, 1.6, 2).outputs[0], 0.05, 0.02), s.inputs["Normal"])
     return t.mat
-
-
-# The trades remembered in Via Querini Stampalia, in street order (Nikos Kafentzis, The Leros Way).
-TRADES = "MESCITA", "LATTERIA", "CALZOLAIO", "DROGHERIA", "ACQUA E GHIACCIO", "BARBIERE"
-
-
-def signs():
-    """Raised letters on the band over the market's north-west shops."""
-    font = bpy.data.fonts.load(str(HERE / "fonts" / "JosefinSans-SemiBold.ttf"), check_existing=True)
-    ink, group = M.paint("Shop lettering", "2c2622", 0.45), next(c for c in bpy.data.collections if c.name.startswith("16  "))
-    a, b = Vector((-20.98, 17.17, 0)), Vector((-6.25, 15.27, 0))
-    along = (b - a).normalized()
-    out = Vector((-along.y, along.x, 0))
-    for word, x in zip(TRADES, (-19.5, -16.5, -13.5, -10.5, -7.45, -4.45)):
-        c = bpy.data.curves.new("Sign " + word, "FONT")
-        c.body, c.font, c.size, c.extrude, c.bevel_depth, c.align_x, c.align_y, c.space_character = word, font, 0.27, 0.009, 0.002, "CENTER", "CENTER", 1.12
-        c.materials.append(ink)
-        o = bpy.data.objects.new("16 • Lettering " + word, c)
-        group.objects.link(o)
-        p = a + along * ((x - a.x) / along.x) + out * 0.012 + Vector((0, 0, 3.735))
-        turn = Matrix((-along, Vector((0, 0, 1)), out)).transposed().to_4x4()
-        o.matrix_world = Matrix(moves.PLACES["market"]) @ Matrix.Translation(p) @ turn
 
 
 def lines():
@@ -421,13 +464,17 @@ def lines():
 CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
 
 
+MARKET_PLAN = [(2708.3, -3862.4), (2724.4, -3862.4), (2737.9, -3856.6), (2751.4, -3853.0), (2747.8, -3828.2), (2744.8, -3826.0), (2732.8, -3828.4), (2719.4, -3829.4), (2706.9, -3833.2)]
+MARKET_WAS = 4.10   # its level in the island file, taken from the satellite
+
+
 def market():
     """The market and its neighbours came from an earlier study with flat colours. Give each one a real surface."""
     lines()
     old = {m.name: m for m in bpy.data.materials if m.name.startswith(("Market • ", "Portolago • ", "Island • ground"))}
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
-        "Ivory": wall("ivory", "ebe3d2"), "Stucco": wall("stucco", "e9e0cd"), "Honey": wall("honey", "d8ac60"), "Ochre": wall("ochre", "cfa058"),
+        "Ivory": wall("ivory", "ebe3d2"), "Stucco": wall("stucco", "e9e0cd"), "Honey": wall("honey", "ebddbd"), "Ochre": wall("ochre", "d3a962"),
         "Corn silk": wall("columns", "dfc084"), "Roof membrane": wall("roof", "a89d8c", rough=0.95, dust=0), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
         "Pale": M.paint("Market pale paint", "e9e2d3", 0.45), "Oxblood": M.paint("Market oxblood", "6a2a22", 0.42), "Timber": M.paint("Market timber", "57301f", 0.36),
         "Pane": dark, "Frost": M.paint("Market frosted glass", "d9d2bd", 0.3), "Dark": M.paint("Market dark metal", "24201e", 0.42), "Shutter": M.paint("Market shutter", "d8d1c1", 0.5),
@@ -451,16 +498,42 @@ def market():
             made = new.get(key)
         if made:
             m.user_remap(made)
-    signs()
+    group = next(c for c in bpy.data.collections if c.name.startswith("16  "))
+    for o in group.all_objects:
+        if o.parent is None:
+            o.matrix_world = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ o.matrix_world
+    bpy.context.view_layer.update()
+    whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
         bpy.data.objects.remove(o, do_unlink=True)
+
+
+def whiten(objects):
+    """The aerial of the 1930s shows every parapet white from above, over a thin dark edge. Part the tops from the edges."""
+    top = M.plaster("Limewashed coping top", "ece5d5", rough=0.85, dust=0.15)
+    for o in objects:
+        if o.type != "MESH":
+            continue
+        dark = [k for k, m in enumerate(o.data.materials) if m and re.search(r"[Rr]ed coping|coping, dark|Market oxblood", m.name)]
+        if not dark:
+            continue
+        me = o.data
+        up, slot = np.empty(len(me.polygons) * 3, np.float32), np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("normal", up)
+        me.polygons.foreach_get("material_index", slot)
+        up = up.reshape(-1, 3) @ np.array(o.matrix_world.to_3x3().normalized()).T[:, 2]
+        high = np.array([(o.matrix_world @ p.center).z for p in me.polygons]) > 4.0
+        hit = np.isin(slot, dark) & (up > 0.55) & high
+        if hit.any():
+            me.materials.append(top)
+            slot[hit] = len(me.materials) - 1
+            me.polygons.foreach_set("material_index", slot)
+            me.update()
 
 
 def finish():
     land = hillside()
     road = M.surface("Macadam", "tarred_gravel", "8d8371", 0.75, 0.8, 0.006, dust="a8997c")
-    pave = M.surface("Seafront paving", "marble_01", "c6baa1", 0.75, 0.6, 0.005)
-    kerb = M.stone("Quay coping", "d2c9b6", "b7ac95", 0.78)
     water = sea()
     swap = {"01 Water": water, "02 Shoreline": land, "03 Southern terrain": land, "04 Terrain display": land}
     for name, mat in swap.items():
@@ -469,47 +542,153 @@ def finish():
             o.data.materials.append(mat)
     for name in ("11 South roads", "13 Town streets"):
         for o in bpy.data.collections[name].all_objects:
-            last = o.name.split(" | ")[0][-1]
             o.data.materials.clear()
-            o.data.materials.append({"2": kerb, "3": pave}.get(last, road) if name[:2] == "13" else road)
-    return dict(sea=water, road=road, pave=pave, kerb=kerb, quay=M.stone("Quay stone", "c0b397", "94876f"),
-                post=M.paint("Lamp green", "2c3b34", 0.4, 0.5), lamp=M.paint("Lamp globe", "f6f1e2", 0.15))
+            o.data.materials.append(road)
+    return dict(streets.palette(), quay=M.stone("Quay stone", "c0b397", "94876f"))
 
 
 # Seafront -------------------------------------------------------------------
 
-def quay(mats, group):
-    """The seafront from the cinema to the school: quay wall, pavement, road, pavement."""
+JETTIES = [(2746.6, 2748.8, -3955.4), (2776.0, 2777.2, -3954.0)]   # from the 1930s aerial: west and east side, and how far out
+
+
+def seafront():
+    """The edge of the quay, and strips of ground measured inland from it."""
     line = LineString(SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
     land = lambda d: line.buffer(d, single_sided=True, join_style=1)
     side = 1 if land(26).contains(Point(2720, -3930)) else -1
     strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
-    b = Body("Seafront • inferred section", group, 0.012)
-    b.slab(strip(0.6, WALK), 0.2, QUAY, "pave")
-    b.slab(strip(WALK, WALK + 0.18), 0.2, QUAY + 0.003, "kerb")
-    b.slab(strip(WALK + 0.18, ROAD), 0.2, QUAY - 0.13, "road")
-    b.slab(strip(ROAD, ROAD + 0.18), 0.2, QUAY + 0.003, "kerb")
-    b.slab(strip(ROAD + 0.18, SIDE), 0.2, QUAY, "pave")
-    b.slab(unary_union([land(side * SIDE), line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
-    b.slab(line.buffer(0.6, cap_style=2, join_style=1), 0.2, QUAY - 0.22, "quay")
-    b.slab(line.buffer(0.68, cap_style=2, join_style=1), QUAY - 0.2199, QUAY + 0.02, "kerb")
-    spots, s = [], 8.0
-    while s < line.length - 6:
-        p, q = line.interpolate(s), line.interpolate(s + 0.5)
+    return line, side, strip
+
+
+def quay(mats, group):
+    """The sea wall, its coping and the footpath along it, with two jetties."""
+    line, side, strip = seafront()
+    joints = []
+    for k in range(int(line.length / 2.5)):
+        p, q = line.interpolate(2.5 * k + 1.2), line.interpolate(2.5 * k + 1.7)
         n = (-(q.y - p.y) * 2 * side, (q.x - p.x) * 2 * side)
-        spots.append(((p.x + n[0] * 4.2, p.y + n[1] * 4.2), (p.x + n[0] * 13.6, p.y + n[1] * 13.6)))
-        s += 11.0
-    # A lamp every 22 m on the sea side, and one for each second pair across the road.
-    posts = [a for k, (a, _) in enumerate(spots) if k % 2 == 0] + [c for k, (_, c) in enumerate(spots) if k % 4 == 0]
-    for q in posts:
-        lamp(b, *q)
+        joints.append(LineString([(p.x, p.y), (p.x + n[0] * 5, p.y + n[1] * 5)]).buffer(0.0035, cap_style=2))
+    joints = unary_union(joints)
+    b = Body("Seafront • footpath", group, 0.006)
+    b.slab(strip(0.68, WALK).difference(joints), 0.2, QUAY, "walk")
+    path = b.make(mats)
+    v = np.empty(len(path.data.vertices) * 3, np.float32)
+    path.data.vertices.foreach_get("co", v)
+    import shapely
+    edge = shapely.distance(line.offset_curve(side * WALK, join_style=1), shapely.points(v.reshape(-1, 3)[:, :2].astype(float)))
+    path.data.attributes.new("edge", "FLOAT", "POINT").data.foreach_set("value", edge.astype(np.float32))
+    b = Body("Seafront • wall", group, 0.012)
+    b.slab(unary_union([strip(0, WALK), line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
+    b.slab(line.buffer(0.6, cap_style=2, join_style=1), 0.2, QUAY - 0.22, "quay")
+    b.slab(line.buffer(0.68, cap_style=2, join_style=1).difference(joints), QUAY - 0.2199, QUAY + 0.02, "kerb")
+    for x0, x1, y in JETTIES:
+        b.slab(box(x0, y, x1, -3939.0).difference(strip(0, 3)).difference(line.buffer(0.7)), 0.62, 0.92, "kerb")
+        for k in range(5):
+            for x in (x0 + 0.22, x1 - 0.22):
+                b.slab(box(x - 0.13, y + 0.5 + 2.9 * k - 0.13, x + 0.13, y + 0.5 + 2.9 * k + 0.13).difference(strip(0, 3)), -3.0, 0.63, "quay")
     b.make(mats)
-    return [q for pair in spots for q in pair if q not in posts], land(side * SIDE), posts, land(-side * 26), land(side * 45)
+
+
+def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
+    """Stand a copy of some furniture in the town. The copies share their meshes."""
+    m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Rotation(roll, 4, "X") @ Matrix.Diagonal((*size, 1))
+    for o in objects:
+        c = o.copy()
+        group.objects.link(c)
+        c.matrix_world = m @ o.matrix_world
+
+
+# Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
+CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -3931.8, 190), ("balilla green", 2777.0, -3941.0, -13), ("millecento cream", 2803.0, -3942.6, 164),
+        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
+CYCLES = [(2741.2, -3860.3, 14), (2795.0, -3893.2, 192), (2819.0, -3890.8, 180), (2708.4, -3905.4, 12)]
+# Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
+PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2792.1, -3905.6, 4.4), (2727.2, -3859.4, 2.6)]
+
+
+def furnish(net, top, group, sights=()):
+    """Drums and rail along the quay, lamps, cars, cycles, a hedge and the palms. Returns where the lamps shine from."""
+    stock = bpy.data.collections.new("Stock")   # never linked to the scene
+    def held(objects):
+        for o in objects:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            stock.objects.link(o)
+        return objects
+    line, side, _ = seafront()
+    drum, lamp, tall, pipe = held(life.cippo()), held(life.lamp_quay()), held(life.lamp_street()), held(life.rail())
+    shine, spots = [], []
+    n = int((line.length - 2) / life.SPAN)
+    for k in range(n + 1):
+        p, q = line.interpolate(1 + k * life.SPAN), line.interpolate(1.1 + k * life.SPAN)
+        d = ((q.x - p.x) * 10, (q.y - p.y) * 10)
+        spots.append((p.x - d[1] * side * 0.72, p.y + d[0] * side * 0.72))
+    for k, (x, y) in enumerate(spots):
+        lit = k % 8 == 4
+        put(lamp if lit else drum, group, x, y, QUAY)
+        if lit:
+            shine.append((x, y, QUAY + 5.6 - life.GLOBE))
+        if k < n and not any(a - 0.8 < (x + spots[k + 1][0]) / 2 < b + 0.8 for a, b, _ in JETTIES):
+            u, w = spots[k + 1][0] - x, spots[k + 1][1] - y
+            put(pipe, group, x, y, QUAY, atan2(w, u), size=((u * u + w * w) ** 0.5 / life.SPAN, 1, 1))
+    def bars(x, y):
+        """Would a lamp post here stand across the middle of a picture?"""
+        p = Vector((x, y))
+        for a, b, _ in sights:
+            u, w = p - Vector(a[:2]), Vector(b[:2]) - Vector(a[:2])
+            if a[2] < 8 and 0.5 < u.length < 34 and w.length > 0.1 and u.length < w.length * 1.3 and u.angle(w) < radians(9 if u.length > 6 else 22):
+                return True
+        return False
+    for x, y, z, turn in net.spots():
+        if not LineString(SHORE).distance(Point(x, y)) < 15 and not bars(x, y):
+            put(tall, group, x, y, z)
+            shine.append((x, y, z + 7.5 - life.GLOBE))
+    made = life.cars({c[0] for c in CARS})
+    for name, x, y, turn in CARS:
+        put(held(made[name]), group, x, y, top(x, y), radians(turn))
+    cycle = held(life.bicycle())
+    for x, y, turn in CYCLES:
+        put(cycle, group, x, y, top(x, y), radians(turn), radians(12))
+    ring = held(life.palm_ring())
+    put(ring, group, *PALMS[0][:2], top(*PALMS[0][:2]))
+    # The clipped hedge before the market's north front, as photographed.
+    a, b = Vector((2712.5, -3828.7)), Vector((2736.0, -3824.3))
+    for k in range(6):
+        p = a.lerp(b, k / 6)
+        put(held(life.hedge(3.9, seed=3 + k)), group, p.x, p.y, top(p.x, p.y), atan2(b.y - a.y, b.x - a.x))
+    palms(top, group)
+    print("FURNISHED", len(spots), "drums", len(shine), "lamps", len(CARS), "cars", flush=True)
+    return shine
+
+
+def palms(top, group):
+    """The palms of the market's court are cut down to what the 1930s aerial allows, and lend their crowns to the other three."""
+    parts = lambda k: [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix") and o.name.endswith(k)]
+    def foot(objects):
+        v = [o.matrix_world @ Vector(c) for o in objects for c in o.bound_box if "Trunk" in o.name]
+        return Vector((sum(p.x for p in v) / len(v), sum(p.y for p in v) / len(v), min(p.z for p in v)))
+    big = parts(".003")
+    if not big:
+        return
+    base = foot(big)
+    for k, (x, y, shown) in enumerate(PALMS):
+        m = Matrix.Translation((x, y, top(x, y) + shown - 9.6)) @ Matrix.Rotation(1.9 * k + 0.4, 4, "Z") @ Matrix.Translation(-base)
+        for o in big:
+            c = o.copy()
+            group.objects.link(c)
+            c.matrix_world = m @ o.matrix_world
+    for tag, size in ((".003", 0.42), (".004", 0.5)):
+        own = parts(tag)
+        p = foot(own)
+        m = Matrix.Translation(p) @ Matrix.Scale(size, 4) @ Matrix.Translation(-p)
+        for o in own:
+            o.matrix_world = m @ o.matrix_world
 
 
 # Boats along the wall: sort, metres along the quay from the town hall end, which way the bow points. Then boats at anchor.
 MOORED = [("varka", 38, 1), ("ochre", 46, 1), ("caique", 71, -1), ("skiff", 88, 1), ("blue", 131, -1), ("varka", 138.5, -1), ("sakoleva", 163, 1), ("ochre", 186, 1),
-          ("skiff", 191.5, -1), ("varka", 222, 1), ("caique", 262, 1), ("blue", 284, -1), ("skiff", 316, 1), ("varka", 341, 1), ("ochre", 348, -1), ("sakoleva", 372, -1), ("blue", 401, 1)]
+          ("skiff", 191.5, -1), ("caique", 222, 1), ("varka", 262, 1), ("blue", 284, -1), ("skiff", 316, 1), ("varka", 341, 1), ("ochre", 348, -1), ("sakoleva", 372, -1), ("blue", 401, 1)]
 ANCHORED = [("caique", 2877.0, -4012.0, 2.5), ("varka", 2851.5, -3996.0, 2.2), ("sakoleva", 2872.0, -4070.0, 0.3), ("skiff", 2904.0, -4049.0, 2.9),
             ("varka", 2749.0, -4098.0, 0.4), ("caique", 2724.0, -4052.0, 3.4), ("blue", 2768.0, -4030.0, 2.8)]
 SEA = -0.4
@@ -533,12 +712,6 @@ def harbour(group):
         places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x, tie.y, QUAY + 0.03)))
     places += ANCHORED
     print("BOATS", boats.fleet(places, SEA, group), flush=True)
-
-
-def lamp(b, x, y, z=QUAY):
-    b.turned(x, y, [(0, z), (0.17, z), (0.17, z + 0.12), (0.12, z + 0.2), (0.10, z + 0.75), (0.07, z + 0.85),
-                    (0.05, z + 3.7), (0.09, z + 3.75), (0.09, z + 3.85), (0, z + 3.85)], "post", 16)
-    b.turned(x, y, [(0, z + 3.84)] + [(0.2 * sin(pi * k / 12), z + 4.04 - 0.2 * cos(pi * k / 12)) for k in range(1, 12)] + [(0, z + 4.24)], "lamp", 20)
 
 
 # Rooms and lamps that are lit after sunset: place, watts, size. Points are on each building's sheet.
@@ -590,10 +763,10 @@ def gate(lamp, wide, high):
 
 def evening(sites, group, posts):
     """Everything that is switched on after sunset. shoot.py decides how brightly."""
-    for x, y in posts:
+    for x, y, z in posts:
         # A little larger than the globe, so that the globe does not shade it.
-        shine("Quay lamp", x, y, QUAY + 4.04, 210, 0.26, group)
-    globe = next(m for m in bpy.data.materials if m.name.startswith("Lamp globe"))
+        shine("Street lamp", x, y, z, 210 if z < 8 else 320, 0.26, group)
+    globe = next(m for m in bpy.data.materials if m.name.startswith("Life • Opal globe"))
     globe["glow"] = 9.0
     next(n for n in globe.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Color"].default_value = (1.0, 0.74, 0.45, 1)
     # The lamps inside the other buildings shine like the one on the quay, only less.
@@ -605,16 +778,16 @@ def evening(sites, group, posts):
         m = moves.PLACES.get(key) or (sites.get(key) or {}).get("matrix")
         if m:
             for x, y, z, watts, size in rows:
-                p = Matrix(m) @ Vector((x, y, z))
+                p = Matrix(m) @ Vector(survey.true(key, (x, y, z)))
                 shine(f"Room {key}", p.x, p.y, p.z, watts, size, group)
     # The beam in the cinema, from the projection window above the balcony to the screen.
     if "cinema" in sites:
         m = Matrix(sites["cinema"]["matrix"])
-        a, b = m @ Vector((-7.59, 29.25, 8.55)), m @ Vector((-7.94, 7.70, 4.02))
+        a, b = (m @ Vector(survey.true("cinema", q)) for q in ((-7.59, 29.25, 8.55), (-7.94, 7.70, 4.02)))
         o = bpy.data.objects.new("Projector", bpy.data.lights.new("Projector", "SPOT"))
         o.location, o.rotation_euler = a, (b - a).to_track_quat("-Z", "Y").to_euler()
         o.data.spot_size, o.data.spot_blend, o.data.shadow_soft_size, o.data.color, o["glow"] = radians(17), 0.05, 0.03, (0.93, 0.97, 1.0), 9000.0
-        gate(o, SCREEN[0] / 2 / (b - a).length, SCREEN[1] / 2 / (b - a).length)
+        gate(o, SCREEN[0] * 0.93 / 2 / (b - a).length, SCREEN[1] * 0.93 / 2 / (b - a).length)
         beam = bpy.data.collections.new("Projector")
         beam["only"] = "film-16"
         bpy.context.scene.collection.children.link(beam)
@@ -737,6 +910,8 @@ class Garden:
             q = where()
             if not q or tall and r.random() < 0.85 and self.view.contains(Point(q)):
                 continue
+            if key in ("bush", "heath", "broad") and any((q[0] - x) ** 2 + (q[1] - y) ** 2 < d * d for x, y, d in STANDS):
+                continue
             z = self.height(*q)
             if low < z < high:
                 k = r.uniform(*size)
@@ -786,61 +961,102 @@ class Garden:
         return len(out)
 
 
-GROVE = (2797.0, -3937.0)
+GROVE = (2891.0, -3936.0)   # behind the shore, on open ground between the Balilla house and the school
 
 
-def plant_town(garden, front):
+STANDS = [(2904.0, -3931.0, 8.0)]    # a camera stands low in the grove: no shrub in its face
+
+
+def plant_town(garden):
     f, g = garden.f, garden
-    built, road, plot = f.kind["built"], f.kind["road"], f.kind["plot"]
+    built, road, plot, walk = (f.kind[k] for k in ("built", "road", "plot", "walk"))
     g.clear = grow(built, 3)
     open_ground = f.dry & ~g.busy & ~plot & ~grow(built, 1)
     r = g.rnd
     count = {}
-    verge = grow(road, 3) & ~grow(road, 1) & open_ground
+    verge = grow(road | walk, 3) & ~grow(road | walk, 1) & open_ground
     pick = g.cells(verge)
     count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 8.5)
-    # Eucalyptus drained the marsh behind the shore: a grove by the quay and young trees along the avenues.
-    grove, edge = [], grow(road, 1)
-    for k in range(64):
-        x, y = GROVE[0] + 5.2 * (k % 8) + r.uniform(-1.3, 1.3), GROVE[1] + 5.2 * (k // 8) + r.uniform(-1.3, 1.3)
+    # Eucalyptus was planted to drain the marsh: a grove behind the shore, and young trees along the avenues.
+    grove, firm = [], grow(built, 2) | grow(road | walk, 1)
+    for k in range(56):
+        x, y = GROVE[0] + 5.0 * (k % 8) + r.uniform(-1.3, 1.3), GROVE[1] + 5.0 * (k // 8) + r.uniform(-1.3, 1.3)
         c = f.cell(x, y)
-        if c and not (g.clear[c] or edge[c] or f.kind["walk"][c]):
+        if c and not firm[c]:
             grove.append((x, y, g.height(x, y) - 0.03, r.uniform(0, 6.28), r.uniform(0.85, 1.25), r.gauss(0, 0.03)))
     for k, plant in enumerate(g.p["gum"]):
         sow(f"Grove {k}", plant, grove[k::4], g.group)
     count["grove"] = len(grove)
     pick = g.cells(verge)
     count["gums"] = g.trees("Avenue gums", "gum", [q for q in (pick() for _ in range(4000)) if q], (0.45, 0.80), 11)
-    count["quay trees"] = g.trees("Seafront trees", "young", front, (0.8, 1.0), 5)
     pick = g.cells(open_ground & ~grow(road, 4))
     count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(700)) if q], (0.7, 1.25), 11)
     # Growth at the foot of walls and along kerbs, where nobody sweeps.
-    foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road
+    foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road & ~walk
     for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
         count["foot " + key] = g.spread("Wall foot", key, n, g.cells(foot), size, 0.12)
     rough = open_ground
     for key, n, size in (("grass", 16000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
-                         ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 2500, (0.6, 1.3)), ("bush", 700, (0.4, 0.95)), ("stone", 14000, (0.3, 1.3)),
+                         ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 5200, (0.6, 1.4)), ("bush", 2600, (0.4, 1.1)), ("stone", 14000, (0.3, 1.3)),
                          ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
         count["rough " + key] = g.spread("Rough ground", key, n, g.cells(rough), size, 0.10)
-    count["litter"] = g.spread("Forecourt stones", "stone", 9000, g.cells(plot & ~built), (0.05, 0.22), 0.3)
+    # Scrub closes up into thickets away from the kerbs, and a few clumps of trees stand in the empty blocks.
+    away = open_ground & ~grow(road | walk, 5)
+    pick, wave = g.cells(away), lambda x, y: 0.5 + 0.5 * sin(x / 9.1 + 1.7 * sin(y / 13.0)) * cos(y / 8.3 + sin(x / 21.0))
+
+    def thicket():
+        q = pick()
+        return q if q and r.random() < wave(*q) ** 3 else None
+    for key, n, size in (("bush", 26000, (0.7, 1.7)), ("lentisk", 9000, (0.45, 1.05)), ("heath", 14000, (0.8, 1.8)), ("stem", 9000, (0.8, 1.5))):
+        count["thicket " + key] = g.spread("Thicket", key, n, thicket, size, 0.10)
+    spots = []
+    for _ in range(46):
+        q = pick()
+        for k in range(r.randrange(4, 13) if q else 0):
+            spots.append((q[0] + r.gauss(0, 6.5), q[1] + r.gauss(0, 6.5)))
+    spots = [q for q in spots if (c := f.cell(*q)) and open_ground[c]]
+    count["clumps"] = g.trees("Clump gums", "gum", spots[::2], (0.7, 1.2), 3.2) + g.trees("Clump olives", "olive", spots[1::2], (0.8, 1.35), 3.2)
+    count["litter"] = g.spread("Forecourt stones", "stone", 9000, g.cells(plot & ~built & ~walk & ~road), (0.05, 0.22), 0.3)
     # The ground a viewer stands on needs every stone and blade.
     near = np.zeros_like(built)
     for x, y in g.eyes:
         near |= f.cells(Point(x, y).buffer(34, 12))
-    bare = near & (plot | f.kind["walk"]) & ~built & ~road
+    bare = near & plot & ~walk & ~built & ~road
     size = near.sum() * STEP ** 2
     count["near pebbles"] = g.spread("Near pebbles", "stone", int(min(260000, 7 * bare.sum() * STEP ** 2)), g.cells(bare), (0.025, 0.10), 0.4, sink=0.02)
-    tufts = bare & (f.moss > 0.42)
+    tufts = bare & (f.moss > 0.80)
     for key, n, s in (("grass", 5, (0.18, 0.62)), ("dandelion", 1.2, (0.35, 0.8)), ("dock", 0.7, (0.4, 0.8)), ("flower", 0.5, (0.5, 0.9))):
         count["near weeds " + key] = g.spread("Near weeds", key, int(min(160000, n * tufts.sum() * STEP ** 2)), g.cells(tufts), s, 0.1)
     wild = near & open_ground
-    for key, n, s in (("stem", 0.12, (0.6, 1.2)), ("stone", 0.8, (0.06, 0.5)), ("heath", 0.05, (0.6, 1.2))):
-        count["near wild " + key] = g.spread("Near wild", key, int(min(220000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
+    for key, n, s in (("stem", 0.16, (0.6, 1.2)), ("stone", 2.2, (0.05, 0.5)), ("heath", 0.08, (0.6, 1.2)), ("grass", 0.9, (0.25, 0.9)), ("dock", 0.12, (0.5, 1.0))):
+        count["near wild " + key] = g.spread("Near wild", key, int(min(320000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
     for key, n, near, far, size in (("lentisk", 60000, 250, 1500, (0.55, 1.4)), ("spurge", 60000, 220, 900, (0.6, 1.4)), ("bush", 50000, 220, 1700, (0.6, 1.4)),
                                     ("heath", 26000, 220, 1100, (0.9, 2.2)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
     print("PLANTED", count, flush=True)
+
+
+def plant_beds(g, beds):
+    """Garden beds: low shrubs at the back, leaf and flower between, and very little bare soil."""
+    r, made = g.rnd, 0
+    for key, each, size, lean in (("lentisk", 5.5, (0.16, 0.34), 0.05), ("bush", 3.2, (0.22, 0.55), 0.06), ("broad", 1.1, (0.35, 0.85), 0.10), ("spurge", 1.6, (0.22, 0.50), 0.05),
+                                  ("dock", 0.8, (0.45, 0.95), 0.12), ("flower", 0.22, (0.5, 1.1), 0.12), ("grass", 0.35, (0.25, 0.6), 0.12), ("dandelion", 0.7, (0.5, 1.0), 0.10)):
+        kinds = g.p[key]
+        out = [[] for _ in kinds]
+        for q, z in beds:
+            q = q if hasattr(q, "exterior") else Polygon(q)
+            q = q.buffer(-0.28 if key in ("lentisk", "bush") else -0.08)
+            if q.is_empty:
+                continue
+            x0, y0, x1, y1 = q.bounds
+            for _ in range(int((x1 - x0) * (y1 - y0) / each + r.random())):
+                x, y = r.uniform(x0, x1), r.uniform(y0, y1)
+                if q.contains(Point(x, y)):
+                    out[r.randrange(len(kinds))].append((x, y, z - 0.02, r.uniform(0, 2 * pi), r.uniform(*size), r.gauss(0, lean)))
+        for k, (plant, places) in enumerate(zip(kinds, out)):
+            sow(f"Garden {key} {k}", plant, places, g.group)
+            made += len(places)
+    print("BEDS", len(beds), made, flush=True)
 
 
 def meadows(g, ground, looks, near=46.0, far=150.0):
@@ -876,7 +1092,12 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
                     continue
                 if not open_ground[c]:
                     # Trodden plots green over from their edges only.
-                    if name or f.kind["bed"][c] or f.moss[c] < 0.42 or r.random() > (f.moss[c] - 0.25) * 1.3:
+                    if name or f.kind["bed"][c] or f.moss[c] < 0.86 or r.random() > 0.35:
+                        continue
+                    kind = "thin"
+                elif drift(x, y, 6.7, 1.1) + 0.5 * drift(x, y, 2.9, 0.4) < 0.92 + r.uniform(-0.12, 0.12):
+                    # Fallow ground is as much bare earth and stones as growth.
+                    if name or r.random() > 0.30:
                         continue
                     kind = "thin"
                 elif name:
@@ -919,13 +1140,17 @@ def build(names):
     market()
     hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
     field = Field(hills)
-    trees, front, posts, bay, yard = quay(mats, group)
+    quay(mats, group)
+    line, side, strip = seafront()
+    front, bay, yard = strip(0, WALK), strip(0, -26), strip(0, 45)
     paved = field.cells(front.buffer(1.3))
-    # One built quay replaces the surveyed road, which follows the slope of the beach, and the ground stops at its wall.
+    # The streets are laid afresh, and the ground stops at the sea wall.
+    window = box(X0, Y0, X1, Y1)
+    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.HUB), Polygon(streets.SQUARE), strip(0, WALK + ROAD)]).buffer(6)
     for o in bpy.data.collections["13 Town streets"].all_objects:
         g = bmesh.new()
         g.from_mesh(o.data)
-        area = prep(front.buffer(9))
+        area = prep(laid)
         bmesh.ops.delete(g, geom=[f for f in g.faces if area.intersects(Point((o.matrix_world @ f.calc_center_median()).to_2d()))], context="FACES")
         g.to_mesh(o.data)
         g.free()
@@ -936,21 +1161,27 @@ def build(names):
     field.dry |= behind
     field.natural = np.where(behind, np.maximum(field.natural, QUAY - 0.2), field.natural)
     field.level(paved, QUAY - 0.45)
-    field.kind["walk"] |= field.cells(front.buffer(9)) & ~wet
+    field.kind["walk"] |= field.cells(front) & ~wet
 
-    streets = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
+    old = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
     down = Vector((0, 0, -1))
     seen, z = np.zeros_like(field.dry), np.zeros_like(field.z if hasattr(field, "z") else field.natural)
-    for j, y in enumerate(field.y):
+    for j, y in enumerate(field.y if old else ()):
         for i, x in enumerate(field.x):
-            hit = streets.ray_cast(Vector((x, y, 900)), down)[0]
+            hit = old.ray_cast(Vector((x, y, 900)), down)[0]
             if hit and not paved[j, i]:
                 seen[j, i], z[j, i] = True, hit.z
     field.target = np.where(seen, z - 0.10, field.target)
     field.fixed |= seen
     field.kind["road"] |= seen
+    print("OLD ROADS LEFT", int(seen.sum() * STEP ** 2), "m2", flush=True)
+    # The market and the blocks round it stand on level ground.
+    block = field.cells(Polygon(streets.MARKET).buffer(1.0))
+    field.level(block, moves.PLACES["market"][2][3] - 0.16)
+    field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
-    sites, sight, eyes, looks = {}, [], [], []
+    beds = []
+    sites, sight, eyes, looks, keep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -958,8 +1189,13 @@ def build(names):
                 drop(old)
             before = set(bpy.data.objects)
             made, _, objects = model.build(key)
-            objects = [settle(o) if o.type == "MESH" else o for o in objects]   # bevels can bend the shading of large walls
+            objects = [settle(o) for o in objects if o.type == "MESH"]   # bevels can bend the shading of large walls
+            if key in survey.FIT:
+                survey.refit(key, set(bpy.data.objects) - before)
             made.name = f"{p['site']} as designed • {key}"
+            if GROUNDED.match(key):
+                j, i = field.cell(*p["grid"])
+                p = dict(p, level=float(field.natural[j - 6:j + 7, i - 6:i + 7].mean()) + 0.15)
             if key in ("ginnasio", "airmen"):
                 # Drawn and never built, with no known site: seen in their own shots alone.
                 made["only"] = key
@@ -968,6 +1204,12 @@ def build(names):
                 if o.parent is None:
                     o.matrix_world = m @ o.matrix_world
             bpy.context.view_layer.update()
+            whiten(objects)
+            plan = outline(objects, p["level"]) if key != "querini" else unary_union([Polygon(q).buffer(0) for q in model.OUTLINE.values()])
+            if not made.get("only"):
+                if key != "querini":
+                    keep.append(plan)
+                floors.append((plan, p["level"]))
             foot = np.zeros_like(field.dry)
             for o in objects:
                 v = np.empty(len(o.data.vertices) * 3, np.float32)
@@ -989,22 +1231,24 @@ def build(names):
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
             field.level(grow(filled, 3) & ~paved, p["level"] - 0.02)
-            on = lambda pts: Polygon([(m @ Vector((x, y, 0))).to_2d() for x, y in pts])
+            on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
                 field.level(c & ~seen & ~paved, p["level"] - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
             if p.get("street"):
-                field.kind["walk"] |= field.cells(on(p["street"])) & ~seen
+                field.kind["plot"] |= field.cells(on(p["street"])) & ~seen & ~paved
             if p.get("court"):
                 # Clay with nothing growing on it, and the ground kept below its base.
                 c = field.cells(on([(x, y) for x, y in box(*p["court"]).buffer(0.6).exterior.coords]))
                 field.level(c, p["level"] - 0.12)
                 field.kind["built"] |= c
             for bed in getattr(model, "GARDENS", {}).get(key, []):
-                field.kind["bed"] |= field.cells(on(bed.exterior.coords if hasattr(bed, "exterior") else bed))
-            views = {k: v for k, v in model.VIEWS.items() if v.get("site", key) == key}
-            own = [s for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
+                q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
+                field.kind["bed"] |= field.cells(q)
+                beds.append((q, p["level"] + 0.03))
+            views = {k: dict(v, at=survey.eye(key, v["at"]), to=survey.true(key, v["to"])) for k, v in model.VIEWS.items() if v.get("site", key) == key}
+            own = [dict(s, keys=[(k[0], survey.eye(key, k[1]), survey.true(key, k[2]), *k[3:]) for k in s["keys"]]) for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
             sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)
             for a, b, lens in [(v["at"], v["to"], v.get("lens", 35)) for v in views.values()] + [(k[1], k[2], k[3]) for s in own for k in s["keys"]]:
                 low = a[2] < 6
@@ -1028,6 +1272,11 @@ def build(names):
             sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
     field.kind["plot"] &= ~field.kind["bed"]
     field.settle()
+    import querini
+    blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
+    net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40)]), strip(WALK + streets.KERB, WALK + streets.KERB + ROAD))
+    net.level(field, soft, [(front, QUAY), *floors])
+    field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     # The surveyed ground sinks out of sight under the finer grid.
     for o in hills:
         n = len(o.data.vertices)
@@ -1038,16 +1287,20 @@ def build(names):
         w = v @ r.T + t
         w[prepared(front.buffer(34), w), 2] -= 6.0
         inside = (w[:, 0] > X0 + 22) & (w[:, 0] < X1 - 22) & (w[:, 1] > Y0 + 22) & (w[:, 1] < Y1 - 22)
-        w[inside, 2] -= 4.0
+        w[inside, 2] -= 8.0
         o.data.vertices.foreach_set("co", ((w - t) @ np.linalg.inv(r).T).astype(np.float32).ravel())
         o.data.update()
         skirt(o)
+    net.lay(group, mats)
     earth = field.mesh(group, town_earth())
     ground = tree_of([earth])
     skirt(earth)
     garden = Garden(field, tree_of(hills), group, sight, eyes)
-    plant_town(garden, trees)
+    plant_town(garden)
+    plant_beds(garden, beds)
     meadows(garden, ground, looks)
+    paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
+    posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, list(moves.eyes(sites)))
     harbour(group)
     light.setup(scene)
     evening(sites, group, posts)

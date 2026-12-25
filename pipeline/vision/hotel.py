@@ -56,6 +56,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import materials as M
+import rooms
 from kit import Body, Path, casement, disc, ledge, rect
 
 COPING, FIELD = "7f3b2d", "947546"
@@ -74,7 +75,7 @@ PIERS = [30.55, 25.50, 20.50, 15.25, 10.15]
 PAIRS = [-5.95, -11.66, -17.42]                       # paired French windows to the west
 BAYS = [(-8.20, -3.66), (-13.93, -9.39), (-19.70, -15.14)]
 
-SITES = {"hotel": dict(site="17", sheet=(0, 0), grid=(2748, -3896), turn=191.8, level=2.65,
+SITES = {"hotel": dict(site="17", sheet=(0, 0), grid=(2748, -3896), turn=191.8, level=1.75,
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
 SUN = dict(day="1939-02-21", hour=14.5, sky="blue")
@@ -229,11 +230,11 @@ def blockglass(name):
 def palette():
     return dict(
         wall=M.plaster("Hotel white render", "ece6d8"),
-        inside=M.plaster("Room white", "efe9dc", grain=0.35, dust=0),
-        warm=M.plaster("Lobby straw", "e6d7b4", grain=0.35, dust=0),
-        sage=M.plaster("Salone pale green", "ccd2bd", grain=0.35, dust=0),
-        rose=M.plaster("Bedroom wash", "e9d9c6", grain=0.35, dust=0),
-        stucco=M.plaster("Plaster cornice", "f3efe6", grain=0.15, dust=0),
+        inside=rooms.wall("Room white"),
+        warm=rooms.wall("Lobby cream", "efe5cd"),
+        sage=rooms.wall("Salone pale green", "e6e9dc"),
+        rose=rooms.wall("Bedroom wash", "eee1d0"),
+        stucco=rooms.wall("Plaster cornice", rooms.CEILING),
         ochre=M.plaster("Ochre field", FIELD, grain=1.1, dust=0),
         frame=M.plaster("Ochre surround", "a68857", grain=0.8, dust=0.2),
         trim=M.plaster("Oxide red coping", COPING, rough=0.75, dust=0),
@@ -245,8 +246,8 @@ def palette():
         shutter=M.paint("Shutter brown", "5c3d28", 0.5),
         joinery=M.paint("Ivory joinery", "e4dcc6", 0.36),
         sash=M.paint("Brown sashes", "56392a", 0.38),
-        door=M.boards("Chestnut door", hexa="6b4327", rough=0.36),
-        walnut=M.boards("Walnut", hexa="5a3922", rough=0.30),
+        door=rooms.veneer("Chestnut door", "8a5a34"),
+        walnut=rooms.veneer("Walnut", "8c5f3a"),
         beech=M.paint("Bent beech", "6a3c20", 0.28),
         rail=M.paint("Pale tube", "dcd8cb", 0.34, 0.25),
         iron=M.paint("Black iron", "1f2122", 0.45, 0.4),
@@ -261,10 +262,10 @@ def palette():
         slate=M.paint("Dark marble", "2c2b2a", 0.14),
         linen=M.plaster("Table linen", "f4f1e8", 0.95, 0.2, 0),
         tulle=cloth("Tulle", "f6f2e6", 0.62),
-        curtain=cloth("Heavy curtain", "b39a6a", 0.16, 500),
+        curtain=cloth("Heavy curtain", "dccfae", 0.22, 500),
         cover=cloth("Bed cover", "8f9f94", 0.02, 420),
         carpet=cloth("Carpet", "74443a", 0.0, 260),
-        dado=M.paint("Oil-painted dado", "a9a98e", 0.38),
+        dado=rooms.oil("Oil-painted dado", "b9c0a4"),
         paper=M.paint("Paper", "efe7d2", 0.8),
         china=M.paint("White china", "f3f1ea", 0.12),
         bottle=M.paint("Green bottle", "20382a", 0.08),
@@ -272,10 +273,10 @@ def palette():
         mirror=M.paint("Mirror", "e8ebea", 0.02, 1.0),
         glass=M.glass(),
         blocks=blockglass("Glass block"),
-        roof=M.surface("Roof screed", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
+        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
         lead=M.paint("Zinc sheet", "8f918f", 0.45, 0.8),
         portico=M.tiles("Portico tile", "d3c8b2", "b7a688", 0.20, 0.36),
-        band=M.tiles("Border tile", "7d3a2c", "7d3a2c", 0.20, 0.32, plain=True),
+        band=rooms.terrazzo("Border tile", rooms.REDS, 0.20),
         hall=cementine("Lobby tile", "ddd2ba", "84463a", "56655a"),
         dining=cementine("Restaurant tile", "ded4be", "566c6c", "a98360", kind="lozenge"),
         saloon=cementine("Salone tile", "e4dcc8", "a8823f", "3f5a52"),

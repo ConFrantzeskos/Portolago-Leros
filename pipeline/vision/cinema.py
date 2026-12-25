@@ -52,6 +52,7 @@ from shapely.ops import unary_union
 
 from kit import Body, Path, arch, casement, disc, rect, triangles
 import materials as M
+import rooms
 
 X0, X1, YN = -15.98, 0.10, -4.89         # street side, portico side and back
 CX, CY, R = -7.94, 32.0, 8.04            # the drum
@@ -74,7 +75,7 @@ SCREEN = (5.40, 3.94, 7.70, 2.05)        # width, height, y of the face and z of
 COURT = ((18.40, 1.62), (21.10, 1.62), (23.45, 1.62))  # exits to the portico, from the plan
 HIGH = (12.98, 18.24, 23.53)             # windows over the portico, from the solve
 
-SITES = {"cinema": dict(site="17", sheet=(0.0, 0.0), grid=(2748.0, -3896.0), turn=191.8, level=2.80,
+SITES = {"cinema": dict(site="17", sheet=(0.0, 0.0), grid=(2748.0, -3896.0), turn=191.8, level=1.90,
                         plot=[(-17.35, -6.1), (0.05, -6.1), (0.05, 4.95), (5.1, 4.95), (5.1, 32.9), (2.8, 33.1), (1.1, 36.0), (-0.8, 38.9), (-3.6, 40.9), (-7.94, 41.9), (-12.0, 41.0), (-15.0, 38.9), (-17.0, 35.8), (-17.4, 32.2)],
                         street=[(-25.8, -7.0), (-18.1, -7.0), (-18.1, 32.2), (-25.8, 32.2)])}
 MORNING = dict(day="1938-04-21", hour=8.6, sky="blue")
@@ -271,9 +272,9 @@ def palette():
     return dict(
         wall=M.plaster("Drum render • cream", "d5c19b", grain=1.35, dust=0.35),
         white=M.plaster("White render", "efe8da", dust=0.35),
-        inside=M.plaster("Interior plaster", "ece4d2", grain=0.5, dust=0),
-        hall=M.plaster("Auditorium walls", "dcc79d", grain=0.4, dust=0),
-        soffit=M.plaster("Soffit white", "ebe3d3", grain=0.6, dust=0),
+        inside=rooms.wall("Interior plaster"),
+        hall=rooms.wall("Auditorium walls", "efe6d2"),
+        soffit=rooms.wall("Soffit white", rooms.CEILING),
         coping=M.plaster("Oxide red coping", "7f3b2d", rough=0.78, dust=0),
         trim=travertine("Pale travertine"),
         plinth=travertine("Plinth stone", "a4906f", "77664d", 0.8),
@@ -288,21 +289,21 @@ def palette():
         zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
         glass=M.glass(),
         opal=lamp("Opal glass", "ffdba6", 0.25),
-        cove=lamp("Cove light", "ffe0b4", 5.0),
-        sconce=lamp("Wall lamp", "ffe0b4", 3.6),
+        cove=lamp("Cove light", "ffe6c2", 9.0),
+        sconce=lamp("Wall lamp", "ffe6c2", 3.0),
         polished=M.surface("Foyer stone", "marble_01", "e2d8c4", 0.55, 0.05, 0.001, rough=0.10),
-        terrazzo=M.terrazzo("Foyer terrazzo", "d9cfbb", ["8d8475", "f0ebe0", "b27a56", "6b6a63"], 0.12),
-        roof=M.surface("Roof screed", "sandy_gravel", "b7ab97", 0.6, 0.5, 0.004),
+        terrazzo=rooms.terrazzo("Foyer terrazzo", rough=0.16),
+        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
         tile=M.tiles("Portico tile", "d2c3a4", "b89c74", 0.20, 0.4),
         boards=M.boards("Stage boards", hexa="8a6440", rough=0.5),
-        lino=M.surface("Hall floor", "wood_table_001", "6d5038", 0.5, 0.3, 0.001, rough=0.4),
-        walnut=M.boards("Walnut panelling", hexa="6f4a2c", rough=0.3),
-        velvet=velvet("Red velvet", "7e1f1c"),
-        drape=velvet("Lobby curtain", "6b2a20"),
+        lino=rooms.oil("Hall linoleum", "a99574", 0.30),
+        walnut=rooms.veneer("Walnut panelling", "a5835c"),
+        velvet=velvet("Red velvet", "9a2a24"),
+        drape=velvet("Lobby curtain", "cdbb95"),
         cream=velvet("Blind cloth", "b7a67e"),
         screen=M.plaster("Screen", "f1efe9", 0.95, 0.1, 0),
         black=M.paint("Black cloth", "0e0d0d", 0.95),
-        ply=M.paint("Seat plywood", "8b5a34", 0.3),
+        ply=rooms.veneer("Seat plywood", "ba986c", 0.26),
         poster=M.paint("Poster ground", "d9cba8", 0.6), red=M.paint("Poster red", "a83a28", 0.6), blue=M.paint("Poster blue", "2f5672", 0.6),
         carpet=M.ground("Red runner", "7c2a22", "64201a", 140, 1.2, 0.003),
         night=M.paint("Stage dark", "2b2723", 0.95),
@@ -530,7 +531,9 @@ def sides(trim, walls, wood, panes, path):
         mould(trim, path, line, roll(0.0, 0.12, 0.05, -0.06, -0.05), "trim", closed=True)
         casement(wood, panes, path, s, 4.78, 1.40, 1.92, 2, 4, -0.20, "joinery")
         a, c = path.map(s - 0.68, 0, -0.33), path.map(s + 0.68, 0, -0.33)
-        drape(walls, (a.x, a.y), (c.x, c.y), 4.80, 6.68, "drape", 7, 0.03, int(y))
+        # Between showings the curtains stand open and the hall is lit by the sky.
+        for p, q in ((a, a.lerp(c, 0.17)), (c.lerp(a, 0.17), c)):
+            drape(walls, (p.x, p.y), (q.x, q.y), 4.80, 6.68, "drape", 4, 0.03, int(y))
     for y, _ in COURT:
         s = west(y)
         line = frame_line(s, 0.10, 1.62, 2.62)[:4]

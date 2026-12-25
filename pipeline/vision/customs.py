@@ -46,7 +46,7 @@ OUT = Polygon([(0, DEEP), (0, CUT), (CUT, 0), (WIDE, 0), (WIDE, DEEP)])
 IN = OUT.buffer(-T, join_style=2)
 K = sqrt(0.5)
 
-SITES = {"customs": dict(site="23", sheet=(11.2, 8.45), grid=(2873.05, -3936.68), turn=-11.5, level=2.44,
+SITES = {"customs": dict(site="23", sheet=(11.2, 8.45), grid=(2873.05, -3936.68), turn=-11.5, level=1.75,
                          plot=[(-2.6, 24), (-2.6, 6.2), (6.2, -2.6), (30, -2.6), (30, 24)],
                          street=[(-12, 30), (-12, -2), (-2, -12), (40, -12), (40, -2.6), (6.2, -2.6), (-2.6, 6.2), (-2.6, 30)])}
 
@@ -109,7 +109,7 @@ def palette():
         glass=M.glass(),
         coppo=M.stone("Canopy tiles", "b8775a", "8a5541", rough=0.85, scale=1.4),
         timber=M.boards("Canopy timber", hexa="6d4a30", rough=0.55),
-        roof=M.surface("Customs roof screed", "sandy_gravel", "b3a690", 0.6, 0.5, 0.004),
+        roof=M.surface("Customs roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
         terrace=M.tiles("Customs terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763", turn=pi / 4),
         hall=M.tiles("Customs hall tile", "d9ccb0", "7c4a3b", 0.20, 0.25, turn=pi / 4),
         step=M.terrazzo("Customs stair terrazzo", "cfc5b2", ["8d8475", "ece7dc", "ad6643", "5b5a55"]),
