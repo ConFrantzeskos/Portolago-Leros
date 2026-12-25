@@ -620,7 +620,7 @@ def finish():
         for o in bpy.data.collections[name].all_objects:
             o.data.materials.clear()
             o.data.materials.append(road)
-    return dict(streets.palette(), quay=M.stone("Quay stone", "c0b397", "94876f"))
+    return dict(streets.palette(), quay=M.harbour("Quay stone", "b9ad93", "8f836d"), jetty=M.harbour("Jetty cement", "a59c8b", "81796b"))
 
 
 # Seafront -------------------------------------------------------------------
@@ -660,10 +660,10 @@ def quay(mats, group):
     b.slab(line.buffer(0.6, cap_style=2, join_style=1), 0.2, QUAY - 0.22, "quay")
     b.slab(line.buffer(0.68, cap_style=2, join_style=1).difference(joints), QUAY - 0.2199, QUAY + 0.02, "kerb")
     for x0, x1, y in JETTIES:
-        b.slab(box(x0, y, x1, -3939.0).difference(strip(0, 3)).difference(line.buffer(0.7)), 0.62, 0.92, "kerb")
+        b.slab(box(x0, y, x1, -3939.0).difference(strip(0, 3)).difference(line.buffer(0.7)), 0.62, 0.92, "jetty")
         for k in range(int((-3939.0 - y) / 2.9)):
             for x in (x0 + 0.22, x1 - 0.22):
-                b.slab(box(x - 0.13, y + 0.5 + 2.9 * k - 0.13, x + 0.13, y + 0.5 + 2.9 * k + 0.13).difference(strip(0, 3)), -3.0, 0.63, "quay")
+                b.slab(box(x - 0.13, y + 0.5 + 2.9 * k - 0.13, x + 0.13, y + 0.5 + 2.9 * k + 0.13).difference(strip(0, 3)), -3.0, 0.63, "jetty")
     b.make(mats)
     heap = ROOT / "work" / "vision" / "stones.npz"
     if not heap.exists():

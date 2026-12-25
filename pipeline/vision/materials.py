@@ -228,6 +228,40 @@ def stone(name, hexa, dark, rough=0.86, scale=1.0):
     return t.mat
 
 
+def harbour(name, hexa, dark, sea=-0.4, rough=0.86):
+    """Cement and stone that stand in the sea: run-off stains down the face, a dark damp band above the water and weed at the waterline."""
+    t = Tree(name)
+    a, b, at = srgb(hexa), srgb(dark), t.place()
+    where, part = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
+    t.link(where, part.inputs[0], "Position")
+    broad, patch, fine = t.noise(at, 0.9, 5, 0.6), t.noise(at, 5, 8, 0.65), t.noise(at, 70, 6, 0.7)
+    long = t.add("ShaderNodeMapping")
+    long.inputs["Scale"].default_value = (3.2, 3.2, 0.22)
+    t.link(at, long.inputs[0])
+    runs = t.noise(long, 1.6, 6, 0.62)
+    tone = t.mix(a, b, t.ramp(broad.outputs[0], 0.30, 0.72))
+    tone = t.mix(tone, shade(b, 0.78), t.ramp(patch.outputs[0], 0.52, 0.86))
+    tone = t.mix(tone, shade(b, 0.55), t.mix((0, 0, 0, 1), (0.6, 0.6, 0.6, 1), t.ramp(runs.outputs[0], 0.50, 0.74)))
+    def band(top, soft):
+        """1 below a wandering line `top` metres above the sea, 0 above it."""
+        line = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        line.inputs[1].default_value = -0.45
+        t.link(runs, line.inputs[0])
+        t.link(part, line.inputs[2], "Z")
+        return t.ramp(line.outputs[0], sea + top - 0.22 + soft, sea + top - 0.22 - soft)
+    wet = band(0.42, 0.07)
+    tone = t.mix(tone, t.mix(tone, (0.34, 0.31, 0.25, 1), 1.0, "MULTIPLY"), wet)
+    tone = t.mix(tone, (0.030, 0.034, 0.014, 1), band(0.16, 0.05))
+    s = t.shader(None, rough)
+    t.links.new(tone, s.inputs["Base Color"])
+    shine = t.add("ShaderNodeMapRange")
+    shine.inputs["To Min"].default_value, shine.inputs["To Max"].default_value = rough, 0.38
+    t.links.new(wet, shine.inputs[0])
+    t.link(shine, s.inputs["Roughness"])
+    t.link(t.bump(fine.outputs[0], 0.5, 0.004, t.bump(patch.outputs[0], 0.6, 0.015)), s.inputs["Normal"])
+    return t.mat
+
+
 def tiles(name, one, two, size=0.20, rough=0.32, grout="8d867a", plain=False, turn=0.0):
     """Square cement tiles, laid in two colours, with grout joints."""
     t = Tree(name)
