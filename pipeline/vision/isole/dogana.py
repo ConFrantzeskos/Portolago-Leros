@@ -10,11 +10,16 @@ Local axes: x runs along the sea front towards Alinda, y goes from the sea into 
   along the sea front and on over the portico, and a small wing with an outside stair at the other end. "White render all over."
 * The photographs on the same page give the arms in maiolica in their moulded frame, a column of the pergola standing on the
   parapet, and the stair wing: a wall with one framed window, an arched door further back, sloping parapets.
+* A postcard of 1932 shows the house before the work: one floor, REGIA DOGANA in white letters on a dark frieze, the round arch of the
+  portico, and rowing boats lying where the pier would come. A photograph of 2024 beside it ("Leros Then & Now", The Leros Way) shows
+  two round-headed openings on the upper floor behind the terrace, and three of the columns still on the parapet. The room that now
+  stands over the portico is taken for a later one.
 * Recent photographs of the front, not published here, give the splayed arch of the door with its raised band, the door of
   two leaves with three panels each, the fan above it, the peaked window frames, the iron bars and the columns 3.2 m apart.
 
-(inferred) Heights, from the door. How far the upper floor stands back. The timber of the pergola and its vine. The colour of the bands
-and joinery: they are blue today, and no source used here gives their colour in the 1930s. The paving, the boats and the goods.
+(inferred) Heights, from the door. How far the upper floor stands back. The timber of the pergola and its vine. The colour of the
+joinery: it and the edges are blue today, but the sheet asks for white all over, and the postcard has no dark edges. Green is a guess.
+The paving, the boats and the goods.
 """
 
 import random
@@ -22,9 +27,11 @@ from math import cos, pi, radians, sin
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
+import stage
 import materials as M
 from gonia import begin, end, rooms
 from kit import Body, Path, arch, casement, ledge, rect
@@ -33,6 +40,8 @@ W0, W1, PORTICO, DEEP = -7.73, 7.70, 4.66, 10.30     # the sea front from end to
 BACK = 3.10                                          # how far the upper floor stands back
 FLOOR, EDGE, TOP = 4.70, 5.50, 8.45                  # terrace, top of its parapet, top of the upper floor
 AXIS = -1.74
+AT, TURN = (2699.9, -1036.75), 240.0                  # the middle of the front, on the study's grid. It looks north-west across the bay
+LIFT, QUAY = 1.05, -0.12                             # the door above the study's zero, and the quay below the door
 COLUMNS = [-7.30, -4.94, -3.34, -0.14, 3.06, 5.20, 7.27]
 PIER = [(40, -4.0), (6.07, -4.0), (6.07, -15.9), (-4.35, -15.9), (-4.35, -5.6), (-8.0, -5.6), (-15.8, -11.6), (-19.5, -16.2)]
 
@@ -91,7 +100,7 @@ def peaked(o, path, s, z, w, h, seed, wide=0.17, out=0.055):
 def arms():
     """The maiolica over the door: the arms of Savoy with the collar and ribbon, and the words REGIA DOGANA. Drawn afresh from the photograph."""
     from PIL import Image, ImageDraw, ImageFont
-    from stage import HERE
+    HERE = stage.HERE
     N = 1200
     H = int(N * 1.22)
     im = Image.new("RGB", (N, H), (238, 232, 214))
@@ -301,7 +310,7 @@ def stair(o):
     u = lambda v: v + 12.95
     o.walls.wall(front, 0.25, -0.3, [(0, zl + guard), (u(x1 - 0.05), zl + guard), (u(x + 0.02), guard + 0.12), (front.length, guard + 0.12)], (), back="wall")
     side = Path.poly([(-12.95, 5.45), (-12.95, 0.0)])
-    o.walls.wall(side, 0.25, -0.3, [(0, FLOOR + guard), (5.45 - 1.4 - 15 * tread, FLOOR + guard), (5.45 - 1.40, zl + guard), (5.45, zl + guard)], (), back="wall", ends=(0, 0.25))
+    o.walls.wall(Path.poly([(-12.95, 5.45), (-12.95, 0.25)]), 0.25, -0.3, [(0, FLOOR + guard), (5.45 - 1.4 - 15 * tread, FLOOR + guard), (5.45 - 1.40, zl + guard), (5.20, zl + guard)], (), back="wall")
     for path, line in ((front, [(0, zl + guard), (u(x1 - 0.05), zl + guard), (u(x + 0.02), guard + 0.12), (front.length, guard + 0.12)]), (side, [(0.0, FLOOR + guard), (5.45 - 1.4 - 15 * tread, FLOOR + guard), (5.45 - 1.40, zl + guard), (5.45, zl + guard)])):
         for (s0, z0), (s1, z1) in zip(line, line[1:]):
             if s1 - s0 < 0.02:
@@ -328,9 +337,9 @@ def fan(o, path, s, z, r, d):
 
 def house():
     o = begin("Regia Dogana")
-    blue = M.paint("Blue joinery", "5f8aa3", 0.46)
-    o.mats.update(wall=M.plaster("White limewash", "efebe0", rough=0.93, grain=1.35, dust=0.30), band=M.plaster("Blue limewash", "7fa3b5", rough=0.9, grain=0.8, dust=0.25), blue=blue,
-                  bead=M.paint("White bead", "e8e4d8", 0.5), pole=M.plaster("Peeled poles", "8d7a5e", 0.85, 0.7, 0.2), vine=M.plaster("Vine wood", "6a5540", 0.95, 1.0, 0.2), young=young_leaf(),
+    blue = M.paint("Green joinery", "4c6656", 0.46)
+    o.mats.update(wall=M.plaster("White limewash", "efebe0", rough=0.93, grain=1.35, dust=0.30), band=M.plaster("Edge limewash", "e9e4d6", rough=0.9, grain=0.8, dust=0.35), blue=blue,
+                  bead=M.paint("Pale bead", "7f9482", 0.5), pole=M.plaster("Peeled poles", "8d7a5e", 0.85, 0.7, 0.2), vine=M.plaster("Vine wood", "6a5540", 0.95, 1.0, 0.2), young=young_leaf(),
                   roof=M.plaster("Limewashed roof", "e6e0d2", rough=0.95, grain=1.0, dust=0.5), flags=M.surface("Terrace paving", "precast_stone_paving", "b9ab92", 0.7, 0.5, 0.004))
     path = Path.poly([(W0, 0), (W1, 0), (W1, DEEP), (W0, DEEP)], closed=True)
     u = lambda x: x - W0
@@ -380,14 +389,12 @@ def house():
     # The upper floor
     up = Path.poly([(W0, BACK), (PORTICO, BACK), (PORTICO, DEEP), (W0, DEEP)], closed=True)
     holes = []
-    for x, tall in ((-5.6, 0), (-1.74, 1), (2.2, 0)):
+    for x in (-4.55, -2.75, 0.95, 2.75):
         s = u(x)
-        if tall:
-            holes.append(rect(s, FLOOR + 0.02, 1.10, 2.35))
-            o.door(up, s, FLOOR + 0.02, 1.10, 2.35, 2.33, d=-0.16, mat="blue")
-        else:
-            holes.append(rect(s, FLOOR + 0.92, 0.95, 1.35))
-            o.window(up, s, FLOOR + 0.92, 0.95, 1.35, 2, 2, d=-0.18, sill="wall", curtain=0.5, mat="blue")
+        holes.append(arch(s, FLOOR + 0.02, 1.12, 1.95, 28))
+        o.door(up, s, FLOOR + 0.02, 1.12, 1.95, 1.93, d=-0.16, mat="blue")
+        fan(o, up, s, FLOOR + 1.97, 0.56, -0.16)
+        o.trims.panel(up, arch(s, FLOOR + 0.02, 1.12 + 0.30, 1.95, 28).difference(arch(s, FLOOR - 1, 1.12, 2.97, 28)), 0.04, -0.01, "band", "band", "band", "band")
     e = up.at
     holes.append(rect(e[1] + 3.6, FLOOR + 0.02, 1.05, 2.35))
     o.door(up, e[1] + 3.6, FLOOR + 0.02, 1.05, 2.35, 2.33, d=-0.16, mat="blue")
@@ -420,6 +427,76 @@ def young_leaf():
     t.link(thin, m.inputs[2])
     t.link(m, t.out.inputs[0])
     return t.mat
+
+
+def waterfront(o):
+    """The pier and quay of the sheet: dressed stone down to the bed, a coping, and paving of long slabs."""
+    from unbuilt import blocks
+    line = Path.poly([(-60, -56), (-34, -34), *PIER[::-1], (90, -8)])
+    o.mats.update(quay=M.stone("Quay stone", "b9ad96", "938770", rough=0.85), coping=M.stone("Coping", "cbc0aa", "a99c84", rough=0.8), slabs=M.surface("Quay paving", "precast_stone_paving", "b8ab93", 0.75, 0.9, 0.006),
+                  iron=M.paint("Mooring iron", "33302c", 0.6, 0.6))
+    z = QUAY
+    blocks(o.plinth, line, 0, line.length, -2.2 - LIFT, z - 0.24, 0.0, "quay", long=0.92, rows=6, seed=5, swell=0.022)
+    s = 0.0
+    r = random.Random(4)
+    while s < line.length - 0.05:
+        e = min(line.length, s + r.uniform(1.1, 1.8))
+        o.trims.block(line, s + 0.004, e - 0.004, z - 0.25, z + 0.03 + r.uniform(-0.006, 0.006), 0.05, -0.62, "coping")
+        s = e
+    shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (-60, 6)])
+    o.floors.slab(shape.buffer(-0.6), z - 0.4, z + 0.01, "slabs")
+    # Iron posts to tie up to
+    for x, y in ((4.9, -14.7), (-3.2, -14.7), (4.9, -8.0), (-3.2, -7.4), (13.0, -4.9), (22.0, -5.0)):
+        o.iron.turned(x, y, [(0, z), (0.17, z), (0.16, z + 0.05), (0.115, z + 0.09), (0.105, z + 0.36), (0.18, z + 0.44), (0.17, z + 0.52), (0.09, z + 0.57), (0, z + 0.575)], "iron", 24)
+    return shape
+
+
+def goods(o):
+    """What a customs house looks at all day: casks, crates, sacks, a scale, rope."""
+    from customs import barrel, coil, crate, palette
+    b = Body("Goods on the quay", o.group, 0.004)
+    z = QUAY + 0.012
+    for x, y in ((5.05, -11.8), (4.45, -11.3), (5.15, -11.05), (4.75, -12.4)):
+        barrel(b, x, y, z)
+    for x, y, h, w, d, k, t in ((-3.1, -11.9, 0, 0.95, 0.62, 0.55, 8), (-3.15, -12.75, 0, 0.8, 0.6, 0.5, -5), (-3.05, -11.95, 0.55, 0.7, 0.5, 0.42, 14), (6.9, -1.6, 0, 0.9, 0.6, 0.5, 4), (6.95, -1.55, 0.5, 0.7, 0.5, 0.4, -9)):
+        crate(b, x, y, z + h, w, d, k, t)
+    coil(b, 3.6, -14.6, z)
+    coil(b, -2.2, -8.4, z)
+    b.make(dict(o.mats, **palette()))
+
+
+def scene(view=None):
+    from village import castle, green, settle_in, village
+    s = stage.Stage(AT, TURN, title="Dogana")
+    land = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 40), (-60, 40)])
+    s.drown(Polygon([(-140, -140), (-20, -110), (30, -60), (90, -40), *[(x, y) for x, y in ((90, -8), *PIER, (-34, -34), (-60, -56))], (-90, -30)]))
+    s.reclaim(land)
+    s.level(Polygon([(-60, -54), (-34, -32), *[(x, y + 1.0) for x, y in PIER[::-1]], (90, -6), (90, 6), (-60, 6)]), LIFT + QUAY - 0.35, 1.5, "built")
+    s.level(box(-13.6, -1, 8.4, 11), LIFT - 0.25, 2.5, "built")
+    eye = (5.0, -40.0)
+    s.face(eye, (-0.6, 0), 34)
+    s.dredge(Polygon([(-120, -120), (90, -120), (90, -8), *PIER, (-34, -34), (-60, -56)]).buffer(0.25))
+    s.level(box(-60, 11, 90, 17), None, 3.0, "trod")
+    # The two houses beside the portico stand on the postcard of 1932: two floors, plain, with iron balconies.
+    homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
+    s.land(eye)
+    s.sea()
+    o = begin("Quay")
+    waterfront(o)
+    goods(o)
+    s.put(end(o)[0], z=LIFT)
+    s.put(house()[0], z=LIFT)
+    settle_in(s, homes)
+    castle(s)
+    green(s)
+    import boats
+    way = s.group
+    boats.fleet([("caique", 8.8, -12.2, 1.55, (4.9, -8.0, LIFT + QUAY + 0.4)), ("varka", -7.4, -9.6, 1.2, (-4.0, -6.4, LIFT + QUAY + 0.3)), ("blue", 15.5, -7.6, 0.1, (13.0, -4.9, LIFT + QUAY + 0.4)), ("skiff", -11.0, -20.0, 0.7)], stage.SEA, way)
+    import life
+    for f in life.flag("kingdom", 1.6, 1.07, 0.55, 3, 6.2, 0):
+        way.objects.link(f) if f.name not in way.objects else None
+        f.matrix_world = Matrix.Translation((AXIS, 0.34, LIFT + EDGE)) @ f.matrix_world
+    return s, dict(main=dict(at=(5.0, -40.0, 1.55), to=(-0.6, 0, 6.0), lens=36, hour=16.75), near=dict(at=(12.5, -17.0, 1.7), to=(-1.0, 0, 3.4), lens=26, hour=16.75))
 
 
 if __name__ == "__main__":

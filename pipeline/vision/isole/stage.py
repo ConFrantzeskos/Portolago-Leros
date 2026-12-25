@@ -36,7 +36,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 from numba import njit, prange  # noqa: E402
 from PIL import Image  # noqa: E402
-from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box  # noqa: E402
+from shapely.geometry import LineString, Point, Polygon  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 import materials as M  # noqa: E402
@@ -127,6 +127,11 @@ def surveyed(e, n):
     return np.where((j < 0) | (i < 0) | (j >= H) | (i >= W), 0.0, out)
 
 
+def grown(kinds, high):
+    """Leave out seedlings: enlarged to the height asked for, their few leaves would be as long as an arm."""
+    return [k for k in kinds if k["tall"] * 2.6 >= high] or [max(kinds, key=lambda k: k["tall"])]
+
+
 class Stage:
     def __init__(self, at, turn=0.0, seed=1912, title="Island"):
         for o in list(bpy.data.objects):
@@ -137,7 +142,8 @@ class Stage:
         self.scene.unit_settings.system = "METRIC"
         self.group = bpy.data.collections.new(title)
         self.scene.collection.children.link(self.group)
-        self.levels, self.no, self.rnd = [], [], random.Random(seed)
+        self.levels, self.no, self.deep, self.rnd = [], [], [], random.Random(seed)
+        self.arc, self.eye = None, (0, 0)
         coast, _ = island()
         self.coast = shapely.transform(coast.intersection(Point(at).buffer(7000)), lambda p: np.stack(self.local(p[:, 0], p[:, 1]), 1))
         self.cut = []
@@ -166,6 +172,23 @@ class Stage:
         """Modern filling taken away again."""
         self.coast = self.coast.difference(Polygon(shape) if isinstance(shape, (list, tuple)) else shape)
 
+    def dredge(self, shape, z=-3.4, slope=2.5):
+        """Deep water up to the foot of a quay: the bed falls to z within slope metres of the shape's edge."""
+        self.deep.append((Polygon(shape) if isinstance(shape, (list, tuple)) else shape, z, slope))
+
+    def face(self, eye, to, half=36.0):
+        """Say where the camera will stand and look, so that plants and houses are only set where it can see them."""
+        self.eye = eye[:2]
+        w = degrees(np.arctan2(to[1] - eye[1], to[0] - eye[0]))
+        self.arc = (w - half, w + half)
+
+    def seen(self, x, y, close=25.0):
+        """Whether a place lies in the camera's view, or close enough to throw a shadow into it."""
+        if self.arc is None:
+            return True
+        w, d = degrees(np.arctan2(y - self.eye[1], x - self.eye[0])), hypot(x - self.eye[0], y - self.eye[1])
+        return d < close or (w - self.arc[0]) % 360 < self.arc[1] - self.arc[0]
+
     def natural(self, x, y, wild=None):
         """The land before anyone levelled it. wild (0 to 1) says how much the invented crags may show."""
         import shore
@@ -190,13 +213,22 @@ class Stage:
         h = np.where(d > 0, np.maximum(h, SEA + 0.05) + ledge * (k * 0.8 + 0.2), bed + 0.6 * ledge)
         return h, d, rock, slope
 
+    @staticmethod
+    def around(q, x, y, far):
+        """Distance to a shape's outline, worked out only where the shape is near enough to matter."""
+        a, b, c, d = q.bounds
+        out, near = np.full(len(x), 1e6), (x > a - far) & (x < c + far) & (y > b - far) & (y < d + far)
+        if near.any():
+            out[near] = apart(q, x[near], y[near])
+        return out
+
     def height(self, x, y):
         """Ground heights as laid, with what each point is: rock, trodden, built."""
         x, y = np.asarray(x, float), np.asarray(y, float)
         shape = x.shape
         x, y = x.ravel(), y.ravel()
         wild, trod, built = np.ones(len(x)), np.zeros(len(x)), np.zeros(len(x), bool)
-        away = [apart(q, x, y) for q, *_ in self.levels]
+        away = [self.around(q, x, y, 3 * ease + 12) for q, _, ease, *_ in self.levels]
         for (q, z, ease, kind, rough), d in zip(self.levels, away):
             wild = np.minimum(wild, smooth((d - 0.5 * ease) / (2.5 * ease + 8)))
         h, d0, rock, slope = self.natural(x, y, wild)
@@ -212,6 +244,9 @@ class Stage:
             if kind == "trod":
                 trod = np.maximum(trod, 1 - smooth((d + 0.5) / 3.0))
             built |= (d < 0.4) & (kind == "built")
+        for q, z, fall in self.deep:
+            d = self.around(q, x, y, 3.0)
+            h = np.where(d < 0, np.minimum(h, z + (np.maximum(h, z) - z) * (1 - smooth(-d / fall)) - 0.8 * smooth(-d / 0.3)), h)
         return tuple(v.reshape(shape) for v in (h, d0, rock, trod, built, slope))
 
     def land(self, eye=(0, 0), near=0.35, far=7000.0, turns=1100, mat=None):
@@ -248,7 +283,7 @@ class Stage:
         me.polygons.foreach_set("loop_start", start.astype(np.int32))
         me.update(calc_edges=True)
         me.polygons.foreach_set("use_smooth", np.ones(len(start), bool))
-        for name, v in (("rock", rock), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2))):
+        for name, v in (("rock", rock), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2)), ("far", np.repeat(smooth((r - 90) / 160)[:, None], m, 1))):
             me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.append(v.ravel(), v[0].mean()).astype(np.float32))
         me.materials.append(mat or ground())
         o = bpy.data.objects.new("Land", me)
@@ -286,26 +321,31 @@ class Stage:
             out &= ~shapely.contains_xy(q, x, y)
         return out
 
-    def scatter(self, key, count, near=6.0, far=900.0, size=(0.7, 1.7), gather=1.0, name=None, where=None, lowest=0.4, trodden=False, steepest=1.2, arc=None, seed=0):
+    def scatter(self, key, count, near=6.0, far=900.0, size=(0.7, 1.7), gather=1.0, name=None, where=None, lowest=0.4, trodden=False, steepest=1.2, arc=None, seed=0, spread=1.6):
         """Sow plants or stones over the open land, thinning with distance and gathering in drifts. size is their height in metres."""
         import hills
         import shore
         import town
         r = np.random.default_rng(self.seed + seed + sum(map(ord, key)))
-        d = near + (far - near) * r.random(count) ** 1.6
+        d = near + (far - near) * r.random(count) ** spread
+        arc = arc or self.arc
         w = r.uniform(0, 2 * pi, count) if arc is None else np.radians(r.uniform(*arc, count))
         x, y = self.eye[0] + d * np.cos(w), self.eye[1] + d * np.sin(w)
+        if where is not None and spread == 1.0:            # sow within the shape itself
+            a, b, c, e = where.bounds
+            x, y = r.uniform(a, c, count), r.uniform(b, e, count)
+            d = np.hypot(x - self.eye[0], y - self.eye[1])
         e, n = self.grid(x, y)
         drift = smooth(0.5 + 0.55 * shore.noise(e, n, 38, 3, 0.6, False, 31))
         ok = self.free(x, y) & (r.random(count) < (1 - gather) + gather * drift)
         if where is not None:
-            ok &= shapely.contains_xy(where, x, y)
+            ok &= shapely.contains_xy(where, x, y) & (d > near) & (d < far)
         x, y, d = x[ok], y[ok], d[ok]
         h, coast, rock, trod, built, slope = self.height(x, y)
         ok = (h > lowest) & ~built & (slope < steepest) & ((trod < 0.25) | trodden) & (coast > 1.0)
         x, y, h = x[ok], y[ok], h[ok]
         z = np.array([(lambda p: p.z if p else -99)(self.on(a, b)[0]) for a, b in zip(x, y)]) if len(x) else np.zeros(0)
-        kinds = town.plants()[key]
+        kinds = grown(town.plants()[key], size[1])
         who = r.integers(0, len(kinds), len(x))
         for k, plant in enumerate(kinds):
             m = (who == k) & (z > -50)
@@ -320,7 +360,7 @@ class Stage:
         """Set single plants at chosen spots, to a chosen height in metres."""
         import hills
         import town
-        r, kinds = np.random.default_rng(self.seed + seed), town.plants()[key]
+        r, kinds = np.random.default_rng(self.seed + seed), grown(town.plants()[key], max(high) if isinstance(high, (tuple, list)) else high)
         for n, (x, y) in enumerate(spots):
             hit, _ = self.on(x, y)
             if hit:
@@ -389,6 +429,33 @@ class Stage:
                 p = np.array(rows_k)
                 hills.sow(bpy, f"Rocks {key} {seed} {k}", kinds[k], p, p[:, 3], self.group)
 
+    def beach(self, shape, mat, step=0.10, rise=0.05, name="Beach", wet=0.55):
+        """A strand of sand or shingle over the land: a finer skin that follows the ground, with small ridges left by the waves."""
+        import shore
+        shape = Polygon(shape) if isinstance(shape, (list, tuple)) else shape
+        a, b, c, d = shape.bounds
+        x, y = np.meshgrid(np.arange(a, c + step, step), np.arange(b, d + step, step))
+        n, m = x.shape
+        z = np.full(x.size, -9.0)
+        inside = apart(shape, x, y) < step * 1.5
+        z[inside] = [(lambda p: p.z if p else -9)(self.on(float(u), float(v))[0]) for u, v in zip(x.ravel()[inside], y.ravel()[inside])]
+        edge = smooth(-apart(shape, x, y) / 0.8)
+        z = z + rise * edge + edge * (0.035 * shore.noise(x.ravel(), y.ravel(), 2.6, 3, 0.55, False, 71) + 0.012 * shore.noise(x.ravel(), y.ravel(), 0.35, 3, 0.6, False, 72)) - 0.03 * (1 - edge)
+        idx = np.arange(n * m).reshape(n, m)
+        q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
+        q = q[inside[q].all(1)]
+        used, back = np.unique(q, return_inverse=True)
+        co = np.stack([x.ravel(), y.ravel(), z], 1)[used]
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(co.tolist(), [], back.reshape(-1, 4).tolist())
+        me.polygons.foreach_set("use_smooth", np.ones(len(q), bool))
+        me.attributes.new("wet", "FLOAT", "POINT").data.foreach_set("value", smooth((SEA + wet - co[:, 2]) / wet).astype(np.float32))
+        me.materials.append(mat)
+        o = bpy.data.objects.new(name, me)
+        self.group.objects.link(o)
+        print("BEACH", len(q), "faces", flush=True)
+        return o
+
     # Buildings and things -------------------------------------------------------
 
     def put(self, objects, x=0.0, y=0.0, z=0.0, turn=0.0, size=1.0):
@@ -414,7 +481,7 @@ class Stage:
 def ground():
     """The hillside of the far shore, worn to bare earth where people walked."""
     import hills
-    from town import attribute
+    from town import attribute, times
     mat = hills.surface()
     mat.name = "Island ground"
     t = M.Tree.__new__(M.Tree)
@@ -436,6 +503,19 @@ def ground():
     t.links.new(attribute(t, "trod"), a.inputs[0])
     t.link(k, a.inputs[1])
     worn = t.ramp(a.outputs[0], 0.38, 0.62)
+    # Mastic and thorn cushions too far off to plant one by one, and pale crags where the hill is steep.
+    bush = t.add("ShaderNodeTexVoronoi", feature="F1")
+    bush.inputs["Scale"].default_value = 0.30
+    sway = t.add("ShaderNodeVectorMath", operation="ADD")
+    t.link(at, sway.inputs[0])
+    t.links.new(mid.outputs["Color"], sway.inputs[1])
+    t.link(sway, bush.inputs["Vector"])
+    wide = t.noise(at, 0.016, 5, 0.62)
+    cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.66, 0.46), t.ramp(wide.outputs[0], 0.27, 0.50)), t.ramp(attribute(t, "far"), 0.0, 1.0))
+    colour = t.mix(colour, t.mix(M.srgb("4d5136"), M.srgb("343c27"), t.ramp(spot.outputs[0], 0.35, 0.65)), cover)
+    crag = t.noise(at, 0.045, 7, 0.68)
+    pale = t.mix(M.srgb("b5ab98"), M.srgb("7f7768"), t.ramp(spot.outputs[0], 0.42, 0.62))
+    colour = t.mix(colour, pale, times(t, t.ramp(crag.outputs[0], 0.57, 0.63), t.ramp(attribute(t, "rock"), 0.05, 0.45)))
     t.links.new(t.mix(colour, earth, worn), s.inputs["Base Color"])
     fine = t.bump(t.mix(h1, h2, pick), 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03))
     both = t.add("ShaderNodeMix", data_type="VECTOR")
@@ -444,3 +524,125 @@ def ground():
     t.links.new(fine.outputs["Normal"], both.inputs[5])
     t.links.new(both.outputs[1], s.inputs["Normal"])
     return mat
+
+
+def strand(name="Shingle", scan="clean_pebbles", hexa="a59a88", size=1.7, keep=0.85, height=0.02):
+    """Shingle or sand, darker and shinier towards the water."""
+    from town import attribute
+    mat = M.surface(name, scan, hexa, keep, 1.0, height, size)
+    t = M.Tree.__new__(M.Tree)
+    t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
+    b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+    wet = attribute(t, "wet")
+    for key, low in (("Base Color", 0.42), ("Roughness", 0.30)):
+        into = b.inputs[key]
+        old = into.links[0].from_socket if into.is_linked else None
+        if key == "Base Color" and old:
+            dark = t.add("ShaderNodeMix")
+            dark.data_type, dark.blend_type = "RGBA", "MULTIPLY"
+            dark.inputs[7].default_value = (low, low, low, 1)
+            t.links.new(wet, dark.inputs[0])
+            t.links.new(old, dark.inputs[6])
+            t.links.new(dark.outputs[2], into)
+        elif key == "Roughness":
+            mix = t.add("ShaderNodeMix")
+            mix.inputs[2].default_value, mix.inputs[3].default_value = into.default_value, low
+            if old:
+                t.links.new(old, mix.inputs[2])
+            t.links.new(wet, mix.inputs[0])
+            t.links.new(mix.outputs[0], into)
+    return mat
+
+
+def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21):
+    """Field stones of many sizes laid in pale mortar, brought nearly flush."""
+    t = M.Tree(name)
+    at = t.place(1.0)
+    bend = t.noise(at, 3.0, 3, 0.5)
+    push = t.add("ShaderNodeVectorMath")
+    push.operation = "MULTIPLY_ADD"
+    t.link(bend, push.inputs[0], 1)
+    push.inputs[1].default_value = (0.24, 0.24, 0.10)
+    t.links.new(at.outputs[0] if hasattr(at, "outputs") else at, push.inputs[2])
+    squash = t.add("ShaderNodeMapping")
+    squash.inputs["Scale"].default_value = (1 / size, 1 / size, 1.45 / size)
+    t.links.new(push.outputs[0], squash.inputs[0])
+    cell, gap = t.add("ShaderNodeTexVoronoi"), t.add("ShaderNodeTexVoronoi")
+    gap.feature = "DISTANCE_TO_EDGE"
+    for n in (cell, gap):
+        n.inputs["Scale"].default_value = 1.0
+        n.inputs["Randomness"].default_value = 0.95
+        t.links.new(squash.outputs[0], n.inputs["Vector"])
+    pick = t.add("ShaderNodeValToRGB")
+    pick.color_ramp.interpolation = "CONSTANT"
+    while len(pick.color_ramp.elements) < len(hexes):
+        pick.color_ramp.elements.new(0.5)
+    for k, (e, h) in enumerate(zip(pick.color_ramp.elements, hexes)):
+        e.position, e.color = k / len(hexes), M.srgb(h)
+    split = t.add("ShaderNodeSeparateColor")
+    t.links.new(cell.outputs["Color"], split.inputs[0])
+    t.links.new(split.outputs[0], pick.inputs[0])
+    fine = t.noise(at, 28, 6, 0.65)
+    joint = t.ramp(gap.outputs["Distance"], 0.05, 0.16)
+    tone = t.mix(pick.outputs[0], M.srgb("6f6353"), t.ramp(fine.outputs[0], 0.45, 0.95))
+    colour = t.mix(M.srgb(mortar), tone, joint)
+    s = t.shader(None, 0.9)
+    t.links.new(colour, s.inputs["Base Color"])
+    bump = t.add("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 0.022
+    bump.inputs["Strength"].default_value = 0.9
+    total = t.add("ShaderNodeMath")
+    total.operation = "MULTIPLY_ADD"
+    t.links.new(fine.outputs[0], total.inputs[0])
+    total.inputs[1].default_value = 0.25
+    t.links.new(joint, total.inputs[2])
+    t.links.new(total.outputs[0], bump.inputs["Height"])
+    t.links.new(bump.outputs[0], s.inputs["Normal"])
+    return t.mat
+
+
+def brickwork(name="Old brick", hexes=("7a5a4a", "67493d", "886854", "584238"), mortar="a99a84", long=0.262, high=0.064, joint=0.0055, deep=0.006):
+    """Brick, or with other sizes squared stone, in courses, uneven in colour, with weathered lime joints. For walls that run along x or y."""
+    t = M.Tree(name)
+    at = t.add("ShaderNodeTexCoord")
+    part, face = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeSeparateXYZ")
+    t.links.new(at.outputs["Object"], part.inputs[0])
+    t.links.new(at.outputs["Normal"], face.inputs[0])
+    side = t.add("ShaderNodeMath", operation="ABSOLUTE")
+    t.links.new(face.outputs["X"], side.inputs[0])
+    along = t.add("ShaderNodeMix")
+    t.links.new(side.outputs[0], along.inputs[0])
+    t.links.new(part.outputs["X"], along.inputs[2])
+    t.links.new(part.outputs["Y"], along.inputs[3])
+    flat = t.add("ShaderNodeCombineXYZ")
+    t.links.new(along.outputs[0], flat.inputs[0])
+    t.links.new(part.outputs["Z"], flat.inputs[1])
+    drift = t.noise(at.outputs["Object"], 2.2, 3, 0.5)
+    push = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    t.links.new(drift.outputs[1], push.inputs[0])
+    push.inputs[1].default_value = (0.012, 0.012, 0)
+    t.links.new(flat.outputs[0], push.inputs[2])
+    b = t.add("ShaderNodeTexBrick")
+    b.offset, b.inputs["Scale"].default_value = 0.5, 1.0
+    b.inputs["Brick Width"].default_value, b.inputs["Row Height"].default_value = long, high
+    b.inputs["Mortar Size"].default_value, b.inputs["Mortar Smooth"].default_value, b.inputs["Bias"].default_value = joint, 0.35, 0.0
+    b.inputs["Color1"].default_value, b.inputs["Color2"].default_value, b.inputs["Mortar"].default_value = (0, 0, 0, 1), (1, 1, 1, 1), (0.5, 0.5, 0.5, 1)
+    t.links.new(push.outputs[0], b.inputs["Vector"])
+    pick = t.add("ShaderNodeValToRGB")
+    while len(pick.color_ramp.elements) < len(hexes):
+        pick.color_ramp.elements.new(0.5)
+    for k, (e, h) in enumerate(zip(pick.color_ramp.elements, hexes)):
+        e.position, e.color = k / (len(hexes) - 1), M.srgb(h)
+    t.links.new(b.outputs["Color"], pick.inputs[0])
+    fine, wide = t.noise(at.outputs["Object"], 45, 5, 0.65), t.noise(at.outputs["Object"], 0.6, 5, 0.6)
+    tone = t.mix(pick.outputs[0], M.srgb("4e3a30"), t.ramp(fine.outputs[0], 0.5, 1.1))
+    colour = t.mix(tone, M.srgb(mortar), b.outputs["Fac"])
+    colour = t.mix(colour, M.srgb("a89b86"), t.ramp(wide.outputs[0], 0.52, 1.0))
+    s = t.shader(None, 0.92)
+    t.links.new(colour, s.inputs["Base Color"])
+    low = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    t.links.new(b.outputs["Fac"], low.inputs[0])
+    low.inputs[1].default_value = -1.0
+    t.links.new(fine.outputs[0], low.inputs[2])
+    t.links.new(t.bump(low.outputs[0], 0.7, deep).outputs[0], s.inputs["Normal"])
+    return t.mat

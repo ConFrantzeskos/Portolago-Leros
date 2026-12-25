@@ -180,7 +180,7 @@ class Body:
         cuts = path.cuts(step=step)
         outer = (outer or shape).boundary
         for a, b in zip(cuts, cuts[1:]):
-            for q in pieces(shape.intersection(box(a, -99, b, 99))):
+            for q in pieces(shape.intersection(box(a, -999, b, 999))):
                 for tri in triangles(q):
                     self.face([path.map(s, z, d0) for s, z in tri], face)
                     self.face([path.map(s, z, d1) for s, z in reversed(tri)], back)
