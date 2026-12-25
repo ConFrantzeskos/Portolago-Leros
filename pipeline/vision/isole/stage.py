@@ -161,7 +161,7 @@ class Stage:
 
     def level(self, shape, z, ease=6.0, kind=None, rough=0.0):
         """Fix the ground inside a shape. z is a height, a function of (x, y), or None to leave the height alone.
-        kind: 'trod' for bare earth, 'built' where nothing may grow."""
+        kind: 'trod' for bare earth, 'built' where nothing may grow, 'crag' for living rock."""
         self.levels.append((Polygon(shape) if isinstance(shape, (list, tuple)) else shape, z, ease, kind, rough))
 
     def reclaim(self, shape):
@@ -240,7 +240,7 @@ class Stage:
                     import shore
                     to = to + rough * shore.noise(x, y, 1.6, 4, 0.6, False, 21)
                 h = h * (1 - k) + to * k
-                rock = rock * (1 - k)
+                rock = np.maximum(rock * (1 - k), k if kind == "crag" else 0)
             if kind == "trod":
                 trod = np.maximum(trod, 1 - smooth((d + 0.5) / 3.0))
             built |= (d < 0.4) & (kind == "built")

@@ -381,7 +381,7 @@ def scene(view=None):
     import boats
     boats.fleet([("caique", -26, -17, 0.4), ("varka", -10, -12.5, 2.9), ("skiff", -35, -16, 0.2), ("blue", -44, -24, 2.6)], stage.SEA, s.group)
     import life
-    for f in life.flag("kingdom", 1.45, 0.97, 0.7, 5, 1.2, 0):
+    for f in life.flag("state", 1.45, 0.97, 0.7, 5, 1.2, 0):
         if f.name not in s.group.objects:
             s.group.objects.link(f)
         f.matrix_world = Matrix.Translation((TOWER + 0.16, -0.14, LIFT + 15.3)) @ Matrix.Rotation(0.5, 4, "Z") @ f.matrix_world

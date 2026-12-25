@@ -473,12 +473,14 @@ def scene(view=None):
     s.reclaim(land)
     s.level(Polygon([(-60, -54), (-34, -32), *[(x, y + 1.0) for x, y in PIER[::-1]], (90, -6), (90, 6), (-60, 6)]), LIFT + QUAY - 0.35, 1.5, "built")
     s.level(box(-13.6, -1, 8.4, 11), LIFT - 0.25, 2.5, "built")
-    eye = (5.0, -40.0)
-    s.face(eye, (-0.6, 0), 34)
+    import poste
+    post = view == "post"
+    eye, to = ((5.3, -11.2), (-15.0, -4.0)) if post else ((5.0, -40.0), (-0.6, 0))
+    s.face(eye, to, 38 if post else 34)
     s.dredge(Polygon([(-120, -120), (90, -120), (90, -8), *PIER, (-34, -34), (-60, -56)]).buffer(0.25))
     s.level(box(-60, 11, 90, 17), None, 3.0, "trod")
     # The two houses beside the portico stand on the postcard of 1932: two floors, plain, with iron balconies.
-    homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
+    homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-25.5, -9, -10.8, 6.2), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
     s.land(eye)
     s.sea()
     o = begin("Quay")
@@ -486,6 +488,8 @@ def scene(view=None):
     goods(o)
     s.put(end(o)[0], z=LIFT)
     s.put(house()[0], z=LIFT)
+    s.put(poste.house()[0], *poste.PLACE[0], LIFT + QUAY, turn=poste.PLACE[1])
+    poste.furnish(s, *poste.PLACE[0], LIFT + QUAY, poste.PLACE[1])
     settle_in(s, homes)
     castle(s)
     green(s)
@@ -493,9 +497,11 @@ def scene(view=None):
     way = s.group
     boats.fleet([("caique", 8.8, -12.2, 1.55, (4.9, -8.0, LIFT + QUAY + 0.4)), ("varka", -7.4, -9.6, 1.2, (-4.0, -6.4, LIFT + QUAY + 0.3)), ("blue", 15.5, -7.6, 0.1, (13.0, -4.9, LIFT + QUAY + 0.4)), ("skiff", -11.0, -20.0, 0.7)], stage.SEA, way)
     import life
-    for f in life.flag("kingdom", 1.6, 1.07, 0.55, 3, 6.2, 0):
+    for f in life.flag("state", 1.6, 1.07, 0.55, 3, 6.2, 0):
         way.objects.link(f) if f.name not in way.objects else None
         f.matrix_world = Matrix.Translation((AXIS, 0.34, LIFT + EDGE)) @ f.matrix_world
+    if post:
+        return s, dict(post=dict(at=(*eye, LIFT + QUAY + 1.62), to=(-14.6, -3.75, LIFT + QUAY + 2.55), lens=33, hour=16.6, fstop=9))
     return s, dict(main=dict(at=(5.0, -40.0, 1.55), to=(-0.6, 0, 6.0), lens=36, hour=16.75), near=dict(at=(12.5, -17.0, 1.7), to=(-1.0, 0, 3.4), lens=26, hour=16.75))
 
 

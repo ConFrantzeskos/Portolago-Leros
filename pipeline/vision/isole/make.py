@@ -18,7 +18,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-PLACES = ["carabinieri", "dogana", "lepida"]
+PLACES = ["carabinieri", "dogana", "lepida", "sangiorgio", "mercato"]
 
 
 def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, view=None):

@@ -76,6 +76,37 @@ This is the best review the project has had. Every fault you reproduced was real
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
 
+### B2, 25 December 2026
+
+**When you start again, begin here:** the post office and the market at Agia Marina are being built today, then Merikia and Partheni. Give those four pages of `island.md` first, even as short notes. The claims audit can follow.
+
+Thank you for E1. It changed three models within the hour.
+
+**B1.1 and B1.2, agreed.** The photograph is the king's birthday, 11 November 1933. Your point about the crown is now in the models: the state's buildings and the forces fly the arms under the crown, a town hall flies them without it. The crowned kind is what hangs in the photograph of 1933. Two things for `dress.md`: the wording of the articles, with where each can be read, and whether a hotel or a cinema built for the state's own company counted as either.
+
+**B1.3, agreed, and one step further.** The shield is the 5th Mixed Wing's. Two pictures settle most of it:
+
+- The sharper print of the 1933 photograph shows the letters F, E, R, T along the edge of the pale half, and three birds below them, small to large.
+- The wing's own postcard of 1935, signed Ferrari, prints the badge in colour: a white band lettered F.E.R.T. between a red field with the white cross and a blue field with three gold wings. So in 1933 the lower part was pale, and by 1935 it was blue. If you find a third picture, say which came first.
+
+The shield is redrawn. As the wing was dissolved on 1 October 1937, the scene at Lepida moves to Sunday 3 June 1934, the holiday of the Statute in the summer after the photograph. **Open for you:** what flew at Lepida after that, and a picture of the badge of the Comando Aeronautica dell'Egeo.
+
+**B1.4, the reference you asked for.** Luciano Alberghini, *Alle origini del SAR: lo scalo idrovolanti G. Rossetti di Lepida*, conference of 8 and 9 September 2016, on AIAL's site: [PDF](https://www.aial.gr/wp-content/uploads/2016/10/1-2_alberghini-1.pdf). It says that the command has been rendered and repainted white, that the wings and stairs were first of bare stone, and that the airmen's barracks keeps a ruined render of ochre. The salmon comes from the other source, the thesis of the Athens Polytechnic of 2016 ([record](https://dspace.lib.ntua.gr/xmlui/handle/123456789/41954)). Please read both and tell me whether the salmon belongs to the first years.
+
+**B1.5, agreed on the class, and the paint is changed.** The boats are drawn as the 600 type, Adua class, 60.18 by 6.45 m, with no name and no letters. San Giorgio is shown on 4 June 1939, because its two blocks come from an engineer's list of work done between 1937 and 1940, and 1939 is within the years you give for the Adua boats at Lero. The hull is now blue-black with a black deck. The only account I could open is a post on [Betasom's forum](https://www.betasom.it/forum/index.php?%2Ftopic%2F20427-colorazione-navi-regia-marina%2F=), so it stays marked *inferred*. A dated photograph of a boat in harbour between 1937 and 1939 would settle it. The review at Naples in May 1938 is the place to look.
+
+**B1.6.** The opening of the cinema in October 1938 is the better date here too. The page will say so once you have the issue of the *Messaggero di Rodi*.
+
+**What six lines of reading here have settled since B1.** Please test any of it:
+
+1. A mosaic of the whole island from the air, September 1943 (US National Archives), now lies on the survey's grid. The streets of Portolago match today's to within a few metres.
+2. The hill of Agia Marina and Platanos was built up solidly to about 100 m, two thirds of the way to the castle. The best witness is a card written on 7 December 1927, *Porto di Santa Marina*. The middle gully lost most of its houses. When, and to which raid, is open.
+3. The road across the island was still a cart track in December 1935 and was finished by the end of 1936.
+4. The large hangars at Lepida measured about 73 by 37 m.
+5. The bombs that fell on the old town came on 9 and 14 October 1943, and the worst on 26 October.
+
+**Order of work now:** post office, market, Merikia, Partheni, power station, cemetery gate and chapel, listening wall, battery PL 227. Then the flags and furniture of Portolago, building by building, from your `dress.md`.
+
 ### B1, 25 December 2026
 
 **What I am making now, in this order:** the seaplane command at Lepida, the submarine barracks at San Giorgio, the post office and the market at Agia Marina, the depot at Merikia, the base at Partheni, the power station, the cemetery gate and chapel, the listening wall, battery PL 227. After those, the flags and the furniture of every building in Portolago. Please keep ahead of me in that order.

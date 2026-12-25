@@ -13,13 +13,20 @@ wings. z = 0 is the ground at the foot of the stair. The front looks north-north
   in front of the house, two landings, side arms 9 m out, and a stair turned a degree and a half away from the house.
 * The plot is on today's survey, and a photograph of the 1950s from across the bay shows the building pale and entire.
 
-(inferred) The colours. The film of 1933 was blind to yellow and red, and the plaster is much darker on it than the white cornices, so
-a warm ochre fits; nothing says so in words. Also what the crowd and the flags hide: the last flight, the steps to the door, the
-opening behind the shield, and everything round the back.
+* A survey by students of the Athens Polytechnic (2016) gives the front, the plan and a section. From it come the low door with its
+  splayed steps, the sloping foot of rough stone, and the battered walls under the two wings.
+* The wings and the stairs were of cut stone left bare; the whitewash is later (Alberghini, Alle origini del SAR, AIAL 2016, p. 2).
+* The hangings are those of 11 November 1933, the king's birthday. Here the day is Sunday 3 June 1934, the
+  holiday of the Statute, when the wing whose shield it is was still at Lero. It was dissolved on 1 October 1937.
+
+(inferred) The colour of the plaster. The survey found salmon under today's white, and grey under that, and the plaster is much darker
+in 1933 than the white cornices; no text gives the colour. Also what the crowd hides: the last flight of the stair, the opening behind
+the shield, the blue of its cloth, and everything round the back.
 """
 
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 
+import numpy as np
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
@@ -33,6 +40,7 @@ AT, TURN = (3164.3, -5350.75), 162.6
 LIFT = 1.3
 # Heights over the street
 FIRST, SECOND, SIDE, UPPER, TERRACE, GROUND, FLOOR = 1.60, 3.04, 4.48, 5.92, 8.16, 9.65, 13.86
+DOOR = TERRACE + 0.72
 RISE, TREAD = 0.16, 0.32
 # Across: half the wings, half the centre bay, the inner edge of the loggias
 WING, BAY, INNER = 13.30, 5.23, 4.66
@@ -42,10 +50,11 @@ WALL, WIDE = -8.80, 17.40                    # the terrace: its front, and half 
 
 def palette(o):
     o.mats.update(
-        wall=M.plaster("Ochre render", "d8b688", rough=0.92, grain=0.9, dust=0.30),
-        ashlar=stage.brickwork("Cut stone facing", ("c4b192", "bfac8d", "c9b799", "baa787", "c5b394"), "ab9a7f", 0.92, 0.42, 0.004, 0.005),
+        wall=M.plaster("Salmon render", "c39d80", rough=0.92, grain=0.9, dust=0.30),
+        ashlar=stage.brickwork("Cut stone facing", ("b3a68e", "aa9c84", "bbae97", "a19379", "b6a992"), "978a74", 0.92, 0.42, 0.004, 0.005),
         trim=M.plaster("White dressings", "efe7d6", rough=0.88, grain=0.7, dust=0.25), cap=M.stone("Pale coping", "ddd1b9", "c4b697"),
         step=M.stone("Pale steps", "d6cab2", "bdae91"), under=M.plaster("Loggia plaster", "e9dcc2", 0.92, 0.7, 0.3),
+        rough=stage.rubble("Rough stone foot", ("a4967e", "8f8370", "b5a78f", "7d7261", "998a72", "6f6556"), "a99d86", 0.30),
         joinery=M.paint("Dark brown joinery", "4a3527", 0.45), shutter=M.paint("Dark green shutters", "36483d", 0.5), door=M.paint("Oak door", "5b3f29", 0.42),
         paving=M.surface("Terrace flags", "precast_stone_paving", "c4b498", 0.7, 0.5, 0.003), iron=M.paint("Black iron", "1d1e1e", 0.42, 0.6), milk=M.paint("Opal glass", "f4f1e8", 0.12),
         roof=M.surface("Roof tiles", "precast_stone_paving", "bfa98c", 0.6, 0.4, 0.003))
@@ -152,7 +161,7 @@ def house():
             # Stone from the window down to the terrace, with a tall shuttered window in it.
             low = rect(s, GROUND + 0.25, 1.18, 2.75)
             holes.append(low)
-            faced.append(box(s - 0.98, GROUND - 1.2, s + 0.98, sill - 0.10).difference(low))
+            faced.append(box(s - 0.98, GROUND - 0.10, s + 0.98, sill - 0.10).difference(low))
             louvred(o, path, s, GROUND + 0.25, 1.176, 2.75, d=-0.14)
     for k in (-1, 1):                         # shutters of the balcony window, folded back on the wall of the recess
         hinge = mid(0.02) + k * 0.60
@@ -164,11 +173,16 @@ def house():
             o.shut.profile(path, [(0.020, v + 0.022), (0.024, v + 0.026), (0.050, v - 0.018), (0.046, v - 0.022)][::-1], "shutter", clear.bounds[0] - 0.002, clear.bounds[2] + 0.002)
     # The door under the balcony, in a broad stone surround.
     s = mid(0.02)
-    door = arch(s, GROUND, 2.03, 1.94, 32)
+    high = 11.59 - DOOR
+    door = arch(s, DOOR, 2.03, high, 32)
     holes.append(door)
-    faced.append(box(s - 1.47, GROUND - 1.2, s + 1.47, 13.53).difference(door).difference(box(s - 1.02, GROUND - 2, s + 1.02, GROUND + 1)))
-    o.trims.panel(path, arch(s, GROUND, 2.03 + 0.44, 1.94, 32).difference(arch(s, GROUND - 1, 2.026, 2.94, 32)), 0.10, 0.0, "cap", "cap", "cap", "cap")
-    arched_door(o.wood, o.panes, path, s, GROUND, 2.03, 1.94, -0.24, "door")
+    faced.append(box(s - 1.47, GROUND - 0.10, s + 1.47, 13.53).difference(door))
+    o.trims.panel(path, arch(s, DOOR, 2.03 + 0.44, high, 32).difference(arch(s, DOOR - 1, 2.026, high + 1, 32)), 0.10, 0.0, "cap", "cap", "cap", "cap")
+    arched_door(o.wood, o.panes, path, s, DOOR, 2.03, high, -0.24, "door")
+    # The foot of the wall is of rough stone, up to a band at the level of the floor inside.
+    foot = box(mid(-BAY), TERRACE - 0.1, mid(BAY), GROUND - 0.16)
+    o.trims.panel(path, foot.difference(arch(s, DOOR - 1, 2.47, high + 1, 32)), 0.05, -0.01, "rough", "rough", "rough", "rough")
+    o.trims.panel(path, box(mid(-BAY), GROUND - 0.16, mid(BAY), GROUND - 0.02).difference(arch(s, DOOR - 1, 2.47, high + 1, 32)), 0.085, -0.01, "cap", "cap", "cap", "cap")
     # Sides and back, plainly.
     for f, n, length in ((e[6], 3, DEEP), (e[7], 7, 2 * WING), (e[8] if len(e) > 8 else path.length - DEEP, 3, DEEP)):
         for k in range(n):
@@ -257,7 +271,8 @@ def loggia(o, k):
     inside = box(x0 + 0.40, -LOGGIA + 0.40, x1 - 0.40, 0.0)
     o.floors.slab(inside, GROUND - 0.15, GROUND, "paving")
     o.floors.slab(inside, 13.45, 13.75, "paving", under="under")
-    o.trims.block(path, 0, path.length, GROUND - 0.16, GROUND - 0.02, 0.06, -0.02, "cap")
+    o.trims.block(path, 0, path.length, GROUND - 0.16, GROUND - 0.02, 0.10, -0.02, "cap")
+    o.trims.profile(path, [(-0.04, TERRACE - 0.1), (0.40, TERRACE - 0.1), (0.055, GROUND - 0.16), (-0.04, GROUND - 0.16)], "rough")
 
 
 def terrace():
@@ -281,17 +296,17 @@ def terrace():
     o.walls.panel(Path.poly([(-gap, WALL), (gap, WALL)]), box(0, 1.5, 2 * gap, TERRACE - 0.06), 0.0, -0.34, "ashlar", "ashlar", "ashlar", "ashlar")
     for k in (-1, 1):
         line = Path.poly([(-WIDE, back), (-WIDE, WALL)] if k < 0 else [(WIDE, WALL), (WIDE, back)])
-        o.walls.wall(line, 0.34, 1.5, top - 0.10, (), "ashlar", back="ashlar")
+        o.walls.wall(line, 0.34, 1.5, top - 0.10, (), "ashlar", back="ashlar", ends=(0.34, 0) if k > 0 else (0, 0.34))
         o.trims.block(line, 0, line.length, top - 0.10, top, 0.05, -0.39, "cap")
         x = k * (gap + 0.16)
         o.trims.slab(box(x - 0.24, WALL - 0.06, x + 0.24, WALL + 0.42), TERRACE - 0.4, top + 0.04, "cap")
         lamp(o.iron, x, WALL + 0.18, top + 0.04, 0.84)
     o.floors.slab(box(-WIDE + 0.3, WALL + 0.3, WIDE - 0.3, back), TERRACE - 0.3, TERRACE, "paving")
-    # Nine steps up to the door, between the loggias.
-    n = 9
-    rise = (GROUND - TERRACE) / n
-    steps(o.floors, -2.6, -OUT - 1.2, 2.6, -OUT, "y0", rise, 0.31, n - 1, "step", 0.02, TERRACE)
-    o.floors.slab(box(-2.6, -OUT - 1.2, 2.6, -OUT), TERRACE - 0.05, GROUND, "step")
+    # Five steps up to the door, splayed at the corners, each running round the one above.
+    head = Polygon([(-1.42, 0.0), (-1.42, -OUT - 0.42), (-0.86, -OUT - 0.98), (0.86, -OUT - 0.98), (1.42, -OUT - 0.42), (1.42, 0.0)])
+    for k in range(5):
+        tread = head.buffer(0.36 * k, join_style=2).intersection(box(-9, -9, 9, -OUT + 0.02))
+        o.floors.slab(tread, TERRACE - 0.05, DOOR - 0.144 * k, "step")
     return end(o)
 
 
@@ -373,7 +388,7 @@ def stair():
         o.walls.panel(wall, Polygon([(0, -0.6), (wall.length, -0.6), *line[::-1]]), 0.0, -0.32, "ashlar", "ashlar", "ashlar", "ashlar")
         sloped(o, wall, line, 0.32)
         edge = Path.poly([(k * end_, y(front)), (k * end_, y(rear + 2.0))] if k > 0 else [(k * end_, y(rear + 2.0)), (k * end_, y(front))])
-        o.walls.wall(edge, 0.32, -0.6, 5.36, (), "ashlar", back="ashlar")
+        o.walls.wall(edge, 0.32, -0.6, 5.36, (), "ashlar", back="ashlar", ends=(0.32, 0) if k > 0 else (0, 0.32))
         sloped(o, edge, [(0, 5.36), (edge.length, 5.36)], 0.32)
         for x in (5.72, end_ - 0.42):
             o.trims.slab(box(k * x - 0.27, y(front) - 0.06, k * x + 0.27, y(front) + 0.40), 5.2, 5.55, "cap")
@@ -426,6 +441,41 @@ def flank():
     return end(o)
 
 
+def dress(s):
+    """The hangings of the photograph of 1933, each measured on it."""
+    import banners
+    import life
+    c, d = cos(radians(1.5)), sin(radians(1.5))
+    at = lambda x, y: (c * x - d * (y - WALL), WALL + d * x + c * (y - WALL))
+    # On the landings: five metres and a quarter by three, tied to the coping. The inner corner follows the coping down.
+    x, y = at(-10.88, -20.45)
+    s.put([banners.hang("savoy", 5.30, 3.02, 3, slope=(4.95, 0.10), name="Banner, left landing")], x, y, LIFT + 5.47, turn=1.5)
+    x, y = at(5.55, -20.45)
+    s.put([banners.hang("savoy", 5.30, 3.02, 8, name="Banner, right landing")], x, y, LIFT + 5.47, turn=1.5)
+    for k, seed in ((-1, 5), (1, 6)):                             # over the arches of the wings
+        s.put([banners.hang("savoy", 4.23, 2.62, seed, slack=0.8, name=f"Banner, wing {k}")], k * 9.04 - 2.115 + (0.33 if k < 0 else -0.05), -LOGGIA - 0.27, LIFT + 14.27)
+    x, y = at(-0.86, -18.46)
+    s.put([banners.hang("savoy", 1.70, 1.27, 11, slack=0.5, name="Flag over the stair door")], x, y - 0.10, LIFT + 6.98, turn=1.5)
+    x, y = at(-0.80, -18.44)
+    s.put([banners.hang("airfield", 1.60, 2.86, 12, slack=0.35, name="Shield of the airfield")], x, y, LIFT + 5.92, turn=1.5)
+    x, y = at(4.35, -20.42)
+    small = life.flag("state", 1.20, 0.80, 0.25, 9, 1.7, 48)
+    for o in small:
+        if not o.users_collection:
+            s.group.objects.link(o)
+    s.put(small, x, y, LIFT + 4.75, turn=1.5)
+
+
+def crag(x, y):
+    """The living rock to the right of the stair: it climbs from the street to the foot of the landing, in broken ledges."""
+    import shore
+    up = np.clip((y + 29.0 + 0.10 * np.clip(x - 14, 0, 20)) / 7.5, 0, 1) ** 0.9 * (1 + 0.05 * np.clip(x - 11, 0, 20))
+    ridge, crack = shore.noise(x, y, 3.4, 5, 0.6, True, 31), shore.noise(x, y, 1.1, 4, 0.6, True, 32)
+    high = 0.10 + up * (1.5 + 1.2 * ridge) + 0.35 * crack * (0.3 + up)
+    step = 0.55
+    return LIFT + 0.45 * high + 0.55 * step * (np.floor(high / step) + np.clip((high / step % 1 - 0.55) / 0.45, 0, 1) ** 2)
+
+
 def scene(view=None):
     s = stage.Stage(AT, TURN, title="Lepida")
     eye = (-2.41, -53.09)
@@ -434,35 +484,39 @@ def scene(view=None):
     s.reclaim(quay)
     s.dredge(Polygon([(-150, -57), (20, -57.4), (120, -31.5), (140, -120), (-150, -120)]), -4.0, 3.0)
     # The street, the made ground behind the walls, and the rock the stair climbs.
-    s.level(Polygon([(-150, -56.2), (20, -56.6), (87, -39.4), (87, -30), (12, -29.4), (4, -27), (-4, -21.4), (-150, -21.4)]), LIFT, 1.2, "trod", rough=0.02)
     s.level(box(-44, -20.5, -11.3, -14.5), LIFT + 4.75, 2.6)
     s.level(box(-11, -20.0, 11, -13.0), LIFT + 3.2, 1.0)
     s.level(box(-WIDE - 0.2, WALL - 1.2, WIDE + 0.2, WALL + 0.1), LIFT + 6.6, 3.0)
     s.level(box(-WIDE + 0.2, WALL + 0.3, WIDE - 0.2, 13.5), LIFT + TERRACE - 0.35, 1.5)
+    s.level(Polygon([(3.3, -29.3), (46, -29.6), (46, -22), (27, -18), (18, -15), (11.4, -15), (11.3, -20.4), (3.3, -20.6)]), crag, 1.6, "crag")
+    s.level(Polygon([(-150, -56.2), (20, -56.6), (87, -39.4), (87, -30), (12, -29.4), (3.2, -29.8), (3.2, -20.1), (-3.2, -20.3), (-11.1, -20.5), (-11.2, -20.7), (-150, -20.7)]), LIFT, 0.3, "trod", rough=0.02)
     s.land(eye)
     s.sea()
     s.put(house()[0], z=LIFT)
     s.put(terrace()[0], z=LIFT)
     s.put(stair()[0], 0.0, WALL, LIFT, turn=1.5)
     s.put(flank()[0], z=LIFT)
+    dress(s)
     things = [box(-WIDE - 1, WALL - 0.6, WIDE + 1, 13), Polygon([(-11.6, -21.3), (11.8, -21.3), (11.8, -16), (-11.6, -16)]), box(-3.6, -31.4, 4.4, -8), box(-45, -21.8, -11, -20.2)]
     s.keep(*things)
     # Living rock comes through on both sides of the stair.
-    s.boulders([(4.6, -26.8), (7.5, -24.6), (11.0, -23.4), (14.0, -24.4), (18.0, -23.0)], 60, (0.8, 2.6), 2.4, "boulder", seed=3)
-    s.boulders([(5.0, -28.2), (9.5, -27.6), (15.0, -27.2), (22.0, -26.0)], 70, (0.3, 1.1), 1.6, "rock", seed=4)
+    s.boulders([(5.2, -24.0), (9.0, -23.0), (13.0, -21.5), (19.0, -21.0)], 9, (0.4, 0.9), 1.4, "boulder", seed=3)
+    s.boulders([(4.2, -28.9), (9.5, -28.6), (15.0, -27.4), (24.0, -25.4)], 60, (0.12, 0.6), 1.0, "rock", seed=4)
+    s.keep(box(3.0, -29.6, 15.5, -20.0))                         # nothing tall in front of the landing wall
     s.boulders([(-10.5, -14.0), (-6.0, -13.0), (-4.2, -11.5)], 26, (0.5, 1.5), 1.8, "boulder", seed=6)
     s.boulders([(4.2, -11.5), (7.0, -13.0), (12.0, -14.0), (16.5, -14.5)], 26, (0.5, 1.4), 1.8, "boulder", seed=7)
     s.scatter("rock", 900, 14, 90, (0.25, 0.9), gather=0.9, name="Ledges", lowest=LIFT + 1.5, seed=2)
-    s.scatter("lentisk", 260, 20, 60, (0.7, 1.8), gather=0.8, name="Lentisk", lowest=LIFT + 1.5, seed=3)
-    s.scatter("heath", 900, 18, 70, (0.3, 0.7), gather=0.7, name="Heath", lowest=LIFT + 1.2, seed=4)
+    s.scatter("lentisk", 1100, 20, 75, (0.8, 2.3), gather=0.5, name="Lentisk", lowest=LIFT + 1.5, seed=3)
+    s.scatter("heath", 2600, 18, 80, (0.3, 0.8), gather=0.5, name="Heath", lowest=LIFT + 1.2, seed=4)
     s.scatter("lentisk", 16000, 60, 900, (0.8, 2.0), gather=0.8, name="Far lentisk", seed=5)
     s.scatter("heath", 20000, 60, 800, (0.4, 0.9), gather=0.6, name="Far heath", seed=6)
     s.scatter("rock", 2500, 60, 900, (0.5, 1.8), gather=0.9, name="Far rock", seed=7)
     s.scatter("olive", 60, 55, 300, (3.0, 5.5), gather=1.0, name="Olives", steepest=0.7, seed=8)
-    s.plant("olive", [(16.0, -19.5), (22.0, -17.0), (25.5, -21.5), (-28.0, 4.0), (-33.0, 12.0)], (3.2, 5.2), seed=9)
+    s.keep(box(3.0, -30.5, 15.5, -19.0))
+    s.plant("olive", [(20.5, -13.0), (24.0, -16.5), (28.0, -12.0), (22.5, -5.0), (30.0, -3.0), (27.0, 5.0), (35.0, 2.0), (-22.3, 12.0), (-25.6, 14.0), (-33.0, 9.0)], (3.8, 5.6), seed=9)
     s.plant("young", [(-6.3, -22.0), (-9.6, -22.1), (-15.0, -22.2), (-20.5, -22.2)], (1.9, 2.8), seed=10)
     s.meadow(24, None, 0.5)
-    return s, dict(main=dict(at=(*eye, LIFT + 1.82), to=(eye[0] + sin(0.0691) * 10, eye[1] + cos(0.0691) * 10, LIFT + 1.82 + 0.92), lens=38.5, shift=0.013, day="1938-06-12", hour=7.0, fstop=11, shape=500 / 707))
+    return s, dict(main=dict(at=(*eye, LIFT + 1.82), to=(eye[0] + sin(0.0691) * 10, eye[1] + cos(0.0691) * 10, LIFT + 1.82 + 0.92), lens=38.5, shift=0.013, day="1934-06-03", hour=7.0, fstop=11, shape=500 / 707))
 
 
 if __name__ == "__main__":

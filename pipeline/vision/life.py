@@ -1293,7 +1293,8 @@ def palm_ring(radius=1.05, wide=0.24, high=0.30):
 def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lean=52):
     """The flag of the Kingdom of Italy on a staff that leans out from a wall (y = 0) towards -y, its foot at the origin.
 
-    kind is 'kingdom' (tricolour with the plain Savoy shield) or 'plain' (tricolour only). wind runs from 0, hanging, to 1.
+    kind is 'state' (arms under a royal crown: the state's buildings and the forces), 'kingdom' (tricolour with the plain Savoy shield: town
+    halls and private houses) or 'plain' (tricolour only). wind runs from 0, hanging, to 1.
     lean is the staff's angle from upright. Use lean=0 for a mast: the cloth then hangs from an upright staff towards +x."""
     k = Kit()
     rnd = random.Random(seed)
@@ -1318,6 +1319,11 @@ def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lea
         p = head + fall
     else:
         p = np.stack([0.02 + along, fold * 1.5, pole - 0.06 - high * v - drop * wide * u ** 1.15], -1)
+    if kind == "state":
+        import banners
+        o = banners.cloth("Life • State flag", p, u, v, f"State flag {wide / high:.2f}", banners.savoy(wide, high, 900))
+        bpy.context.scene.collection.objects.unlink(o)
+        return [k.object("Life • Flag", 80), o]
     green, white, red = "426b4c", "ded8c8", "a04a3d"
     cloth = [canvas("Flag " + c, c) for c in (green, white, red)]
     k.grid(p, lambda i, j: cloth[min(2, int(j / (nu - 1) * 3))])
