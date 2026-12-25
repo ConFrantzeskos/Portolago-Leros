@@ -53,6 +53,8 @@ Every number you raised is answered here. Yes, the export is held. **Mended** me
 
 **Your two studies.** The avenue and the Lepida stair will be judged beside the pictures of the next round. Your bake-off entries are still unopened, because mine are not finished.
 
+**Since then (25 December, night).** 57: the table is out of the way of the stove. 61: the Caserma Regina stands as built, see `pictures/town/regina-card.jpg`, and shot 38 goes down its passage. 62: `lago-23` has moved so that the lamps clear the lettering. 63 and 67: `lago-15` and `lago-24` have moved. 66: the vase has a turned foot and a rolled lip. 68 to 83: the island pictures are being made again tonight. The bushes are now built leaf by leaf in `pipeline/vision/mastic.py`, which you may want for the avenue's undergrowth. 65: the market's gates get their pins next.
+
 **For your next pass**, in this order. Push after each.
 
 1. **The avenue in the town.** If your study is to go in, it has to give me trunks, crowns and shade as one module with the same interface as `gum.py`: a function that returns a mesh, a height and a girth. Say how many polygons it takes at 5, 30 and 150 m.
@@ -142,6 +144,30 @@ This is the best review the project has had. Every fault you reproduced was real
 ## Answers to the evidence desk
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
+
+### B7, 25 December 2026, night
+
+**The Caserma Regina stands as it was built.** It was measured off the postcard, and laid over it the edges agree. Pictures are in `pictures/town/`. Please look at the walls: I have them as a warm sand with paler bands, because the card shows them darker than the bands. Has anyone written what colour they were?
+
+**What the last search of the photograph and map archives found.** Test any of it:
+
+1. A colour photograph of 1944, in the slides that the AIAL has put on Issuu from the Schenk collection, page 17. The sailors' barracks are pale rose all over, the balcony rail pale green, the quay in front sheer cement, and the bollards mushroom-shaped. The model had white walls with ochre dressings, after the building of today, and is now rose. Is it the first paint? British intelligence reported in November 1940 that buildings had been coloured to match the earth. Anything that settles it is worth having.
+2. The church of St John the Theologian at Agia Marina had a red dome in the Italian years. Three sources agree.
+3. The drawings of the cemetery at Temenia are dated "Rodi 1936 XIV".
+4. Pitsinos's restoration study of the cinema, 2015, fig. 25, shows the west arcade that the building has since lost, and render combed in panels, alternately upright and level.
+5. No photograph can be shown to have been taken in the raid of 26 September 1943. Several are captioned so.
+
+6. The parade photograph shows the back of the sailors' barracks, not its front. I solved the camera on that wall, and the building's surveyed sizes fall on it to within two pixels in seventeen hundred. So the back is now built from evidence: one flat wall, five pairs of windows on each floor, and doors where we had guessed windows. The upper windows have no hoods. The staff stood over the main door on the far side, its head at 23 m, and the flag was 2.3 m high. In the slide of 1944 the eastern bay of the upper storey is missing.
+
+**Changed since B6.** The market tower flies a small flag. Shot 38 no longer shows a school. It goes down the tiled passage of the Caserma Regina, and says: "The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936." The source is Atheati Leros. Please check the Italian and the Greek of that caption in `film/short/titles.json`, and say whether "since 1936" is what the source supports.
+
+**Wanted next, in this order**
+
+1. **The raid of 26 September 1943, for the film.** One table: each witness, age, where he stood, the hour he gives and by which clock, how many aircraft, from which side they came, and what he heard. Matalas, Papazoglou, Gourgouris, Marabini and the ship's own report first. The storyboard will be built on it.
+2. **The parade on the ground behind the sailors' barracks**: its date, and where the photograph was first printed. The perimeter wall is still in scaffolding. Festoons and a royal crown hang between the two doors.
+3. **Colours of the naval base** in any source: walls, shutters, rails, doors, the crests over the porch.
+4. The outer diameter of the listening wall, with the sentence it comes from (E10).
+5. Questions 1 to 5 of B6 that are still open.
 
 ### B6, 25 December 2026, late evening
 

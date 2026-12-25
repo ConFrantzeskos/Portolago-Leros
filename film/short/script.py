@@ -82,7 +82,7 @@ SEEN = {
     "lago-35": "A loaf in a cloth on a wall.",
     "lago-36": "The town hall with its seaward wing, and then without it.",
     "lago-37": "THE FIXED FRAME. Oranges, a lady's bicycle, a red ball. 1948.",
-    "lago-38": "The long corridor of the barracks.",
+    "lago-38": "The tiled passage of the Caserma Regina, with the morning coming in through the open doors.",
     "lago-39": "An empty plot, then the school that was never built, standing on it.",
     "lago-40": "The hotel and the cinema at dusk, lit.",
     "lago-41": "The round court of the school from above, empty. The camera climbs until the town and the bay are in the picture.",

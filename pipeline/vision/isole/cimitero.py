@@ -84,7 +84,7 @@ def scene(view=None):
     s = stage.Stage(AT, TURN, title="Temenia cemetery")
     town.plants()["cypress"] = cypress.make(4)
     inner = view == "chapel"
-    eye = (-0.75, 31.6) if inner else (-5.6, -15.5)
+    eye = (-2.05, 31.2) if inner else (-5.6, -15.5)
     aim = (0.0, IN + 1.0) if inner else (0.1, 0.0)
     s.face(eye, aim, 62)
     plot = Polygon([(-HALF, -1.3), (HALF, -1.3), (HALF, FAR), (-HALF, FAR)])
@@ -142,6 +142,7 @@ def scene(view=None):
                     o.trims.slab(q, z - 0.2, z + 0.15, "marble", "marble")
                 o.plinth.slab(box(x - 0.38, y + 0.04, x + 0.38, y + 1.55), z - 0.2, z + 0.09, "earth", "earth")
                 o.soft.turned(x, y + 1.30, [(0.05, z + 0.09), (0.075, z + 0.12), (0.055, z + 0.20), (0.085, z + 0.31), (0.075, z + 0.31), (0.05, z + 0.2)], "marble", 18)
+    o.plinth.slab(box(-3.3, IN - 2.1, 3.3, IN + 1.6), top - 0.6, top + 0.012, "paving", "paving")      # a cement sill for the steps
     s.put(end(o)[0])
     # The altar as it is dressed: linen over the slab, which the drawing leaves out
     b = begin("Altar dressing", **coats())

@@ -803,25 +803,25 @@ def council(group, level):
     room(lariana, 15.35, 43.72, 8, 0.0, "2c3b31")
     for x in (16.45, 18.25):
         room(ponti, x, 41.68, 0, 4.0, 0.75)
-    room(chart, 20.09, 41.20, 270, 2.20, scale=1.5)
+    room(chart, 14.612, 43.36, 90, 1.98, scale=1.28)
     room(clock, 19.788, 40.70, 270, 1.12, scale=0.44)
     room(kentia, 19.45, 43.72, 30, 0.0, 4, 2.2, "3a4a3e")
 
 
 def regina(group, level):
-    """The airmen's barracks: an orderly's desk, benches under the pegs, the map of the island and a clock between the doors."""
+    """The hall of the infantry barracks: an orderly's desk where the doors can be watched, a bench under the map of the island, hooks, a board and a clock."""
     room = Room(group, level)
-    room(runner, 0.0, 0.10, 0, 0.0, 5.0, 1.30, "3b4a5e", "cfc6ae")
-    room(bench, -4.12, 0.55, 90, 0.0, 2.40)
-    room(chart, -4.485, 0.55, 90, 1.78)
-    worked(room, 2.95, -1.35, 270)
-    room(bench, 4.18, 1.50, 270, 0.0, 1.80)
-    room(pegs, 4.585, 1.50, 270, 1.62, 8)
-    room(clock, 1.12, -2.665, 180, 2.62)
-    room(notices, -1.12, -2.665, 180, 1.62, 0.56, 0.80, 6)
-    room(kentia, -3.90, -2.05, 15, 0.0, 3, 2.1, "8d4a30")
-    room(aspidistra, 1.12, -2.36, 0, 0.0, 1, "e3ddcb")
-    room(aspidistra, -1.12, -2.36, 120, 0.0, 2, "e3ddcb")
+    room(runner, 0.0, -1.95, 0, 0.0, 4.4, 1.30, "3b4a5e", "cfc6ae")
+    room(bench, -4.93, -1.95, 90, 0.0, 2.40)
+    room(chart, -5.285, -1.95, 90, 1.78)
+    worked(room, 3.75, -2.55, 270)
+    room(bench, 2.05, 0.22, 0, 0.0, 1.30)
+    room(pegs, 2.05, 0.585, 0, 1.62, 6)
+    room(notices, -2.05, 0.585, 0, 1.62, 0.90, 0.70, 6)
+    room(clock, 0.0, 0.585, 0, 3.98)
+    room(kentia, -4.80, 0.02, 15, 0.0, 3, 2.1, "8d4a30")
+    room(aspidistra, 2.18, -4.08, 0, 0.0, 1, "e3ddcb")
+    room(aspidistra, -2.18, -4.08, 120, 0.0, 2, "e3ddcb")
 
 
 def cinema(group, level, cx, cy, cases=()):

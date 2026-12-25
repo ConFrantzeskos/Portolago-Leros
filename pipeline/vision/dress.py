@@ -138,14 +138,19 @@ def dress(sites, top, put, scene):
     if "customs" in sites:
         import customs
         mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)
-    from regina import DEEP
-    mast("regina", 0.0, DEEP - 0.34, 9.7, 13.28, 0.053, "state", 2.10, 7)
+    from regina import MASTS
+    mast("regina", *MASTS["right"][:2], 12.4, MASTS["right"][2], 0.050, "state", 1.80, 7)
     from barracks import ROOF_STAFF
-    mast("barracks", *ROOF_STAFF, 0.036, "state", 2.40, 8)
+    mast("barracks", *ROOF_STAFF, 0.036, "state", 3.40, 8)
     mast("club", -10.15, -6.07, 13.3, 17.18, 0.040, "state", 1.95, 9)
     if "hospital" in sites:
         import hospital
         mast("hospital", *hospital.MAST, 0.038, "redcross", 3.0, 10, 0.5)
+
+    # The market flew a small flag from a short staff on the roof of its tower, as a photograph shows.
+    import moves
+    p = Matrix(moves.PLACES["market"]) @ Vector((-17.4, -2.6, 20.12))
+    flag("state", 0.95, 0.42, 2.05, 0, 13, *p, radians(WIND))
 
     # Short staffs on walls ------------------------------------------------------------------------------------------
     import hotel

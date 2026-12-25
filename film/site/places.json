@@ -429,21 +429,25 @@
    "it": "Caserma Regina",
    "en": "Infantry barracks",
    "architect": "Rodolfo Petracco",
-   "dates": "Drawn in 1934. A local historian dates it 1934–36.",
+   "dates": "Designed in 1934 and finished by 1936. A local historian names the builder as the Maddalena company.",
    "today": "The main range still stands.",
    "text": [
-    "At the entrance three deep bays of dark stone share a single lintel, at the top of broad low steps. Two thin bands run along the front and turn the rounded corners on either side. The two low ends do not match in the drawing of 1934, so they do not match here.",
-    "A local history site says that the 10th Infantry Regiment was quartered here and that a bronze Unknown Soldier stood outside."
+    "Petracco’s first drawing, of 1934, shows a long low front with portholes and uneven ends, and the name in letters over the door. What went up is simpler and stronger. Two even rows of windows run out on either side of a recess with rounded corners, and in the recess three doors share one heavy frame of cast cement, its piers and lintel rolled to the same curve. The masts for the flags are strapped to the wall above.",
+    "This is the building on a postcard of about 1936. We worked out where its photographer stood, and measured the windows, the bands and the slope of the street through that camera.",
+    "The postcard calls it the barracks of the 10th Infantry Regiment. A bronze Unknown Soldier stood in the square in front."
    ],
-   "rests": "The drawn elevation and the 1:500 site plan of 1934, and a photograph of the entrance as built.",
-   "inferred": "Everything behind the front, the depth of the portal, the rooms and the colours. The plan adds two long wings round a football pitch. We have left them out. The figure of the soldier has not been traced and is not shown.",
+   "rests": "The postcard, a photograph from the late 1930s, and photographs of the entrance and the corridor as they are now. The length comes from the map, and the storey heights and the slope from drawings of 1934.",
+   "inferred": "The colours, the back, the rooms behind the front, and the trees in the square. A photograph of the bronze soldier survives, but we have not made him. The football pitch behind, with buildings round it, is left out.",
    "sources": [
+    {"text": "Postcard, “Porto Lago (Egeo), Caserma 10° R.to Fanteria”, about 1936, in AIAL’s booklet for the eightieth anniversary of the battle, 2023", "url": "https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf"},
     {"text": "Martinoli and Perotti 1999, pp. 242–244", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268"},
-    {"text": "Αθέατη Λέρος, on the Caserma Regina", "url": "https://atheatileros.com/stratonas-caserma-regina"}
+    {"text": "Αθέατη Λέρος, on the Caserma Regina", "url": "https://atheatileros.com/stratonas-caserma-regina"},
+    {"text": "Presenza italiana a Leros, 1996, the drawings of 1934 with their measurements (AIAL)", "url": "https://issuu.com/aial.leros"}
    ],
    "pair": {
-    "caption": "The proposal of 1934 and the front as rebuilt here.",
-    "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 242"
+    "was": "postcard",
+    "caption": "The barracks on a postcard of about 1936, and our model from the same spot.",
+    "credit": "Postcard reproduced by AIAL, 2023"
    },
    "map": {
     "x": 528,
@@ -452,17 +456,16 @@
     "pinSmall": [-28, 2]
    },
    "stills": [
-    {"view": "front", "alt": "The Regina barracks from the forecourt"},
-    {"view": "frontal", "alt": "The barracks head on, with the letters over the entrance"},
-    {"view": "portal", "alt": "Three deep bays of dark stone under one lintel"},
-    {"view": "corner", "alt": "Two thin bands turning a rounded corner"},
-    {"view": "ribbon", "alt": "A strip window on the main floor"},
-    {"view": "curve", "alt": "The rounded inner end of a low wing"},
-    {"view": "hall", "alt": "The entrance hall, looking out through the three doors"},
-    {"view": "gate", "alt": "The side passage and its gate"},
-    {"view": "vents", "alt": "Three portholes above a strip window"},
-    {"view": "stone", "alt": "The dark stone of the portal, close to"},
-    {"view": "back", "alt": "The rounded bays at the back"}
+    {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky"},
+    {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood"},
+    {"view": "frontal", "alt": "The recess head on, three doors under three windows between rounded corners"},
+    {"view": "portal", "alt": "Half-round piers and iron doors with bent bars"},
+    {"view": "corner", "alt": "A rounded corner rising from the pavement to the parapet"},
+    {"view": "ribbon", "alt": "Two rows of windows between thin white bands"},
+    {"view": "niche", "alt": "A small window at the bottom of a deep splayed opening"},
+    {"view": "hall", "alt": "The hall behind the doors, tiled in red, cream and black"},
+    {"view": "passage", "alt": "The long passage, its tiles set cornerwise between black borders"},
+    {"view": "end", "alt": "The south end, a storey lower at the edge"}
    ]
   },
   {

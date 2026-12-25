@@ -362,7 +362,7 @@ def scene(view=None):
     for q in bike:
         if not q.users_collection:
             s.group.objects.link(q)
-    s.put(bike, 9.3, -0.75, Z - 0.03, turn=184)
+    s.put(bike, 9.6, -0.42, Z - 0.03, turn=181)
     f = life.flag("kingdom", 1.80, 1.20, 0.58, 91, 5.2, 0)
     for q in f:
         if not q.users_collection:
@@ -371,7 +371,7 @@ def scene(view=None):
     r = random.Random(6)
     s.keep(*plots, yard_, lane, *beds, apron, LineString([(-35, -15.1), (35, -15.1)]).buffer(0.6))
     s.meadow(55)
-    s.plant("bush", [(x + r.uniform(-0.1, 0.1), -3.8 + r.uniform(-0.3, 0.3)) for x in np.arange(-0.2, 9.2, 0.9)], (0.7, 1.05), seed=4)
+    s.plant("lentisk", [(x + r.uniform(-0.1, 0.1), -3.8 + r.uniform(-0.2, 0.2)) for x in np.arange(-0.2, 9.2, 0.85)], (0.95, 1.20), seed=4)
     s.plant("young", [(-4.6, 1.5), (-9.5, -1.0), (-7.0, 6.0), (-13.6, -3.0), (-19.5, -3.2), (-28.5, 4.0), (-27.5, 11.5), (-10.5, 12.0)], (3.2, 4.8), seed=5)
     s.scatter("rock", 6500, 25, 600, (0.25, 1.2), gather=0.9, name="Rocks", seed=2)
     s.scatter("lentisk", 16000, 25, 600, (0.6, 1.8), gather=0.8, name="Lentisk", seed=3)

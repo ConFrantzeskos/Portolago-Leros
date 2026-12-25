@@ -376,12 +376,11 @@
    "start": 1,
    "end": 8,
    "facts": [
-    "F45"
+    "F119"
    ],
-   "en": "In 1949 a technical school opened in former naval barracks on Leros. Some of the boys were captured partisans.",
-   "it": "Nel 1949 una scuola tecnica aprì a Lero in ex caserme della marina. Alcuni dei ragazzi erano partigiani catturati.",
-   "el": "Το 1949 άνοιξε στη Λέρο τεχνική σχολή σε πρώην στρατώνες του ναυτικού. Μερικά από τα αγόρια ήταν αιχμάλωτοι αντάρτες.",
-   "check_note": "αντάρτες for partisans, στρατώνας for the naval barracks: are both right here?"
+   "en": "The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936.",
+   "it": "La Caserma Regina non è mai rimasta vuota, dice uno storico locale. Dal 1936 c’è sempre vissuto qualcuno.",
+   "el": "Η Caserma Regina δεν έμεινε ποτέ άδεια, λέει ένας τοπικός ιστορικός. Από το 1936 στεγάζει ανθρώπους αδιάλειπτα."
   },
   {
    "shot": "lago-39",

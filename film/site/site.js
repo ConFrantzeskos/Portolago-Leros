@@ -272,12 +272,13 @@ function slider(under, over, a, b, label) {
 function fillPair(p, box) {
   const [drawing, model] = ['drawing', 'model'].map(k => `compare/${p.key}-${k}`)
   if (!p.pair || !widths(drawing) || !widths(model)) return
+  const was = p.pair.was || 'drawing', Was = was[0].toUpperCase() + was.slice(1)
   const frame = slider(
-    make('img', { src: large(drawing), alt: `Original drawing. ${p.pair.caption}`, loading: 'lazy' }),
+    make('img', { src: large(drawing), alt: `Original ${was}. ${p.pair.caption}`, loading: 'lazy' }),
     make('img', { src: large(model), alt: `The same view of the reconstruction.`, loading: 'lazy' }),
-    'Drawing', 'Reconstruction', 'How much of the drawing is uncovered, in per cent')
+    Was, 'Reconstruction', `How much of the ${was} is uncovered, in per cent`)
   $('img', frame).addEventListener('load', e => { frame.style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}` })
-  box.append(make('h2', {}, 'Drawing and reconstruction'), make('figure', {}, frame, make('figcaption', {}, `${p.pair.caption} ${p.pair.credit}.`)))
+  box.append(make('h2', {}, `${Was} and reconstruction`), make('figure', {}, frame, make('figcaption', {}, `${p.pair.caption} ${p.pair.credit}.`)))
   box.hidden = false
 }
 

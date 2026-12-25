@@ -173,10 +173,11 @@ def goods():
     iron = M.paint("Chain iron", "40352d", 0.72, 0.6)
     brass = M.paint("Horn brass", "9a7b3a", 0.35, 0.9)
     wire = M.paint("Drum timber", "8a7657", 0.8)
+    rust = M.plaster("Float rust", "6e4630", 0.9, 0.9, 0.3)
 
     def made(name, build):
         o = begin(name)
-        o.mats.update(dark=dark, lead=lead, grey=grey, pale=pale, chain=iron, brass=brass, wire=wire)
+        o.mats.update(rust=rust, dark=dark, lead=lead, grey=grey, pale=pale, chain=iron, brass=brass, wire=wire)
         build(o)
         return [q for q in end(o)[0].objects if q.type == "MESH" and len(q.data.vertices)]
 
@@ -217,19 +218,24 @@ def goods():
                     j = (i + 1) % 20
                     o.iron.face([f[j], f[i], g_[i], g_[j]], "chain")
 
-    def float_(o, coat="lead"):
+    def float_(o, coat="lead", band=True):
         ball(o.soft, 0, 0, 0.44, 0.45, coat, 36, True)
         o.iron.tube([(0.07 * cos(t), 0, 0.91 + 0.075 * sin(t)) for t in np.linspace(0, 2 * pi, 17)[:-1]], 0.014, "chain", 8, True)
+        if not band:
+            return
         o.soft.turned(0, 0, [(0.451 * cos(radians(58)), 0.44 + 0.451 * sin(radians(58))), (0.4535 * cos(radians(50)), 0.44 + 0.4535 * sin(radians(50))), (0.4535 * cos(radians(38)), 0.44 + 0.4535 * sin(radians(38))), (0.451 * cos(radians(30)), 0.44 + 0.451 * sin(radians(30)))][::-1], "pale", 36)
 
-    def chain(o):
-        """Eight fathoms of studless chain laid to and fro."""
-        r = random.Random(5)
-        pts = []
-        for row in range(6):
-            xs = np.linspace(-1.6, 1.6, 33)
-            for x in (xs if row % 2 == 0 else xs[::-1]):
-                pts.append((x, row * 0.19 + 0.03 * sin(x * 2.1 + row) + r.uniform(-0.006, 0.006), 0.035 + 0.012 * r.random()))
+    def chain(o, seed=5, layers=3, tail=(2.6, -0.9)):
+        """Studless chain flaked down in a heap, bight over bight, with its end run out over the ground."""
+        r = random.Random(seed)
+        pts = [(tail[0], tail[1], 0.035), (tail[0] - 0.5, tail[1] + 0.16, 0.035), (tail[0] - 1.0, tail[1] * 0.6, 0.035)]
+        for layer in range(layers):
+            rows, half = 9 - 2 * layer, 0.95 - 0.17 * layer
+            for row in range(rows):
+                y, lean, long = (row - (rows - 1) / 2) * 0.115 + r.uniform(-0.03, 0.03), r.uniform(-0.05, 0.05), half * r.uniform(0.78, 1.12)
+                xs = np.linspace(-long, long * r.uniform(0.85, 1.1), 15)
+                for x in (xs if row % 2 == 0 else xs[::-1]):
+                    pts.append((x, y + lean * x + 0.030 * sin(x * r.uniform(2.6, 3.2) + row), 0.035 + 0.062 * layer * (1 - 0.35 * (x / half) ** 2) + 0.010 * r.random()))
         p = np.array(pts)
         run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))])
         gap = 0.105
@@ -269,7 +275,7 @@ def goods():
         for k in range(15):
             y = -0.355 + k * 0.0505
             o.iron.tube([(0.478 * cos(t), y, 0.62 + 0.478 * sin(t)) for t in np.linspace(0, 2 * pi, 41)[:-1]], 0.024, "chain", 6, True)
-    return dict(mine=made("Mine", mine), primed=made("Mine in red lead", lambda o: mine(o, "lead")), float=made("Net float", float_), white=made("White net float", lambda o: float_(o, "pale")), chain=made("Chain", chain), anchor=made("Anchor", anchor), drum=made("Drum", drum))
+    return dict(mine=made("Mine", mine), primed=made("Mine in red lead", lambda o: mine(o, "lead")), float=made("Net float", float_), white=made("White net float", lambda o: float_(o, "pale")), plain=made("Plain net float", lambda o: float_(o, "grey", False)), old=made("Old net float", lambda o: float_(o, "rust", False)), chain=made("Chain", chain), chain2=made("Chain, second heap", lambda o: chain(o, 9, 4, (-2.9, 1.1))), chain3=made("Chain, small heap", lambda o: chain(o, 14, 2, (1.9, 1.3))), anchor=made("Anchor", anchor), drum=made("Drum", drum))
 
 
 def lay(s, key, x, y, z, turn=0.0, tilt=0.0):
@@ -301,7 +307,7 @@ def scene(view=None):
     import life
     s = stage.Stage(AT, TURN, title="Parteni")
     hill = view == "hill"
-    eye = (66.0, -118.0) if hill else (-70.0, -4.4)
+    eye = (74.0, -108.0) if hill else (-70.0, -4.4)
     aim = (-52.0, 62.0) if hill else (0.0, 0.8)
     s.face(eye, aim, 66)
     stores = (MINES, NETS, FUSES)
@@ -344,10 +350,13 @@ def scene(view=None):
     # The chain park: floats, chain, anchors and drums on the near side
     for i in range(9):
         for j in range(3):
-            x, y = -59.5 + i * 1.02 + 0.5 * (j % 2), -9.4 - j * 0.93
-            lay(s, "white" if (i * 3 + j) % 7 == 0 else "float", x + r.uniform(-0.04, 0.04), y + r.uniform(-0.04, 0.04), up(x, y) - 0.02, r.uniform(0, 360), r.uniform(-14, 14))
-    for i in range(5):
-        lay(s, "chain", -62.6 + (i % 3) * 3.7, -5.4 - (i // 3) * 1.6, up(-62.6 + (i % 3) * 3.7, -5.4 - (i // 3) * 1.6) - 0.005, r.uniform(-4, 4))
+            x, y = -59.5 + i * 1.04 + 0.5 * (j % 2), -9.4 - j * 0.95
+            if (i, j) in ((8, 0), (8, 1), (4, 2)):                 # one gone, one rolled out of its rank
+                continue
+            lay(s, r.choice(("float", "float", "float", "plain", "white", "old")), x + r.uniform(-0.06, 0.06), y + r.uniform(-0.06, 0.06), up(x, y) - 0.02, r.uniform(0, 360), r.uniform(-75, 75))
+    lay(s, "float", -50.0, -8.1, up(-50.0, -8.1) - 0.02, 40, 62)
+    for key, x, y, t in (("chain", -61.9, -5.7, 12), ("chain2", -58.3, -6.3, -9), ("chain3", -55.2, -5.3, 63), ("chain", -52.6, -6.6, 171)):
+        lay(s, key, x, y, up(x, y) - 0.005, t)
     for i in range(4):
         lay(s, "anchor", -48.6 + i * 1.75, -10.6, up(-47, -10.6), 90 + r.uniform(-5, 5))
     for x, y, t in ((-42.2, -6.4, 14), (-40.6, -6.0, 8), (-41.3, -8.0, 95)):

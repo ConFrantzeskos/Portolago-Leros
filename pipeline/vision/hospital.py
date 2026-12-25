@@ -56,7 +56,7 @@ VIEWS = dict(
     entrance=dict(at=(0.5, -58.0, 1.65), to=(0.5, -30.8, 4.6), lens=42, **AM),
     porch=dict(at=(19.6, -36.4, 1.6), to=(12.2, -26.8, 2.9), lens=30, **AM),
     window=dict(at=(29.0, -40.5, 1.65), to=(24.2, -32.2, 3.2), lens=45, **AM),
-    door=dict(at=(6.0, -37.6, 1.6), to=(0.2, -30.8, 3.1), lens=35, **AM),
+    door=dict(at=(3.6, -36.3, 1.6), to=(0.3, -30.8, 3.1), lens=28, **AM),
     card=dict(at=(5.1, -60.8, 1.2), to=(-5.0, -27.3, 2.95), lens=46, **AM),
     court=dict(at=(12.6, -11.6, 1.65), to=(-9.0, 9.0, 3.4), lens=26, day="1939-03-21", hour=9.75, sky="high"),
     bay=dict(at=(-13.2, 7.4, 1.65), to=(1.2, -10.4, 3.9), lens=30, day="1939-03-21", hour=15.0, sky="high"),

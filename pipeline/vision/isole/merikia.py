@@ -166,7 +166,6 @@ def portal():
     hole = arch(half, -0.02, 2 * 1.39, spring)
     o.walls.panel(face, box(0, -0.5, 2 * half, high).difference(hole).difference(box(half - 1.39, -1, half + 1.39, 0)), 0.0, -0.42, "pale", "pale", "pale", "frame")
     o.trims.block(face, -0.08, 2 * half + 0.08, high, high + 0.16, 0.10, -1.70, "frame")
-    o.plinth.block(face, half - 1.95, half + 1.95, high + 0.05, high + 0.40, -0.62, -1.90, "floor")
     # Two rings of voussoirs and the jambs below them
     n = 30
     for row, a in enumerate((r, r + 0.135)):

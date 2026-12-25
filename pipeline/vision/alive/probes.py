@@ -22,12 +22,12 @@ import shoot
 # Before the town: no buildings, streets, lamps or planting, and neither eucalyptus nor the palms of the streets, which came with the Italians.
 LATER = re.compile(r"Red gum|Street|Grove|[Gg]arden|Avenue|Life •|Lamp|Phoenix|^Palm \d|Hedge|Boat|Set •|Lost|Unbuilt")
 
-# Name, where from, hour, sky, pixels round the horizon, the part of the picture wanted, and the shot whose rules on what is shown apply.
+# Name, where from, hour, sky, pixels round the horizon, the part of the picture wanted, and the shot whose rules on what is shown, and whose day, apply.
 PLACES = [
     ("marsh", (2960, -4330, 2.2), 6.3, "clear low", 2048, None, "marsh"),
     ("marshfar", (2960, -4330, 2.2), 6.3, "clear low", 8192, (0.42, 0.66, 0.456, 0.622), "marsh"),
     ("basil", (2752, -3943.2, 2.3), 8.4, "blue", 2048, None, "lago-29"),
-    ("loaf", (2716, -3940.8, 2.6), 16.8, "clear", 2048, None, "lago-35"),
+    ("loaf", (2716, -3940.8, 2.6), 15.2, "clear", 2048, None, "lago-35"),
 ]
 
 
@@ -108,7 +108,7 @@ def make(scene, samples=64, say=print, only=None):
     """All of them, or the ones of a single shot."""
     folder = OUT / "probes"
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky), n, box) for name, at, hour, sky, n, box, show in PLACES if not only] + list(moving(only))
+    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky, day=next((s["day"] for s in lago.FILM if s["shot"] == show and "day" in s), "1938-04-21")), n, box) for name, at, hour, sky, n, box, show in PLACES if not only] + list(moving(only))
     for kind, name, at, spec, n, more in jobs:
         out = folder / f"{name}.{kind}.npz"
         if out.exists():

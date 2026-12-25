@@ -64,7 +64,7 @@ FILM = [
     shot("film-08", "villa-03", 5, drift((17.4, -8.6, 1.6), (14.8, 4.0, 2.3), 34, (0, 0.10, 0), 5), 7.5, sky="clear"),
     shot("film-09", "palazzina-06", 6, [(0, (26.5, -3.8, 2.05), (21.0, 5.6, 3.65), 32), (6, (26.3, -3.4, 2.7), (21.0, 5.6, 3.45), 32)], 16.1, sky="clear"),
     shot("film-10", "grid", 8, [(0, (2655, -3692, 20.8), (2682, -3730, 2.3), 35), (8, (2659.4, -3696, 20.8), (2686, -3734, 2.3), 35)], 8.3, sky="blue"),
-    shot("film-11", "regina", 7, drift((1.5, -17.5, 1.1), (0.0, -3.0, 2.3), 34, (0, 0.10, 0), 7), 8.6, sky="blue"),
+    shot("film-11", "regina", 7, drift((1.5, -17.2, 1.35), (0.1, -5.4, 3.3), 34, (0, 0.10, 0), 7), 8.6, sky="blue"),
     shot("film-12", "grid", 13, [(0, (2836.0, -3893.3, 3.45), (2825.0, -3887.6, 4.05), 32), (6.5, (2827.2, -3892.2, 3.45), (2816.2, -3886.6, 4.05), 32), (13, (2818.4, -3891.8, 3.45), (2807.4, -3887.3, 4.05), 32)], 10.1, sky="clear", trim=0.3, count=7),
     shot("film-13", "market", 7, [(0, (-9.0, -34.0, 1.6), (-18.0, -8.0, 6.4), 30), (7, (-9.0, -33.7, 1.6), (-17.6, -6.0, 13.6), 32)], 10.2, sky="high"),
     shot("film-14", "market", 10, ring(8.3, 203, 231, 176, n=7), 11.3, sky="high", trim=0.2, count=7),
@@ -124,7 +124,7 @@ EXTRA = [
     shot("school-1-street", "school", 9, [(0, (70.0, -19.5, 1.65), (44.0, 9.0, 5.0), 28), (9, (63.5, -14.6, 1.65), (45.5, 9.0, 6.3), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-5-row", "school", 9, [(0, (4.0, -8.6, 1.65), (28, 5, 3.6), 28), (9, (11.5, -7.6, 1.65), (34, 5, 3.9), 28)], 15.6, "1939-03-21", sky="blue"),
-    shot("market-1-tower", "market", 9, [(0, (-31.5, 26.6, 1.5), (-16.2, -3.6, 8.2), 24), (9, (-26.4, 24.3, 1.5), (-16.0, -4.7, 8.6), 24)], 16.2, "1939-03-21", sky="blue"),
+    shot("market-1-tower", "market", 9, [(0, (-31.9, 27.6, 1.5), (-16.2, -3.6, 10.6), 24), (9, (-26.8, 25.6, 1.5), (-16.0, -4.7, 11.0), 24)], 16.2, "1939-03-21", sky="blue"),
     shot("market-2-loggia", "market", 9, [(0, (-13.4, -11.2, 1.65), (-24.0, -10.6, 2.0), 26), (9, (-18.6, -11.0, 1.65), (-26.0, -9.0, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
     shot("market-3-ring", "market", 10, ring(8.3, 150, 190, 176, n=7), 12.6, "1939-05-21", sky="high", count=7),
 ]
@@ -141,7 +141,7 @@ RAKING = {
 
 
 # How far each picture is opened (+) or held back (-) in the print, in stops.
-PRINT = {"store-2-inside": 1.4, "customs-5-hall": 0.9, "customs-3-entrance": 0.3, "market-3-ring": 0.3, "hotel-1-square": -0.2, "regina-1-approach": -0.2, "villa-03-street": -0.2}
+PRINT = {"store-2-inside": 1.4, "customs-5-hall": 0.9, "customs-3-entrance": 0.3, "hotel-4-salone": 0.9, "regina-5-passage": 0.6, "market-3-ring": 0.3, "hotel-1-square": -0.2, "villa-03-street": -0.2}
 
 
 def own_moves(sites):
@@ -165,7 +165,7 @@ WALKS = dict(
     customs=["customs-1-approach", "customs-3-entrance", "customs-2-sea-front", "customs-5-hall", "customs-4-arms"],
     barracks=["barracks-1-quay", "barracks-2-door", "barracks-4-corridor", "barracks-5-dormitory", "barracks-3-wing"],
     hospital=["hospital-1-approach", "hospital-2-doors", "hospital-3-stair", "hospital-4-court", "hospital-5-west"],
-    regina=["regina-1-approach", "regina-2-portal", "regina-3-curve", "regina-4-corner"],
+    regina=["regina-1-approach", "regina-2-portal", "regina-3-ribbon", "regina-4-corner", "regina-5-passage"],
     gonia=["store-1-gate", "casarossa-1-front", "casarossa-2-porch", "gonia-1-customs", "mattantou-1", "iceworks-1", "store-2-inside"],
     villas=["villa-03-street", "villa-03-living", "villa-01-corner", "villa-02-street", "villa-04-street", "villa-03-gate", "villa-03-oculus", "villa-01-door", "villa-02-gate", "villa-04-gate"],
     palazzine=["palazzina-05-walk", "palazzina-06-bay", "palazzina-09-curve", "palazzina-07-walk", "palazzina-08-walk", "palazzina-10-ribbon", "palazzina-06-gate"],
@@ -202,12 +202,13 @@ STILLS = dict(
     townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=1.5), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
     cinema={"foyer": dict(trim=1.0)},
     customs={"hall": dict(trim=0.9), "landing": dict(trim=1.3), "rear": dict(at=(31.0, 20.5, 1.7), to=(17.5, 6.5, 3.4), lens=26), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
+    regina={"hall": dict(trim=0.6), "passage": dict(trim=0.5)},
     hospital={"hall": dict(trim=1.8), "bay": dict(hour=14.3, day="1938-04-21")},
     barracks={"beds": dict(trim=1.1)},
     church={"altar": dict(trim=2.3)},
-    regina={"hall": dict(trim=1.8)},
     **{"villa-03": {"a-dining": dict(trim=0.6)}, "iceworks-28": {"ice": dict(at=(9.5, -20.5, 1.65), to=(-1.0, -7.5, 2.2), lens=28)}},
     hotel={
+        "salone": dict(trim=1.4),
         "west": dict(at=(51.0, -37.5, 1.6), to=(40.0, -13.5, 5.2), lens=28),
         "tower": dict(at=(46.8, 17.5, 1.6), to=(41.0, -5.0, 7.2), lens=30),
         "balcony": dict(at=(35.5, 11.0, 1.6), to=(41.2, -3.6, 6.9), lens=55),

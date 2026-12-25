@@ -313,11 +313,12 @@ def quay(s):
     joints = [LineString([line.map(q, 0, -0.5)[:2], line.map(q, 0, -6)[:2]]).buffer(0.006) for q in np.arange(1.5, line.length, 3.0)]
     b.slab(strip(0.63, 5.0).difference(unary_union(joints)), LIFT - 0.34, LIFT - 0.105, "cement")
     # The parade ground behind it, cast in bays of four metres.
-    yard = Polygon(EDGE[1:9] + [(122, -7), (100, -4.5), (47, -4.5), (45, -2.0), (HALF + 3, -2.0), (-HALF - 3, -2.0), (-56, -14), (-74, -34)]).difference(strip(0, 5.0).buffer(0.007))
+    ground = Polygon([EDGE[0], *EDGE[1:9], (122, -7), (100, -4.5), (47, -4.5), (45, -2.0), (HALF + 3, -2.0), (-HALF - 3, -2.0), (-56, -14), (-74, -34), (-120, -30)]).buffer(0)
+    yard = ground.difference(strip(0, 5.0).buffer(0.004))
     lines = [LineString([(x, -110), (x, 10)]).buffer(0.007) for x in np.arange(-80, 124, 4.0)] + [LineString([(-90, y), (130, y)]).buffer(0.007) for y in np.arange(-70, 0, 4.0)]
-    b.slab(yard.difference(unary_union(lines)), LIFT - 0.34, LIFT - 0.112, "yard")
+    b.slab(yard.difference(unary_union(lines)), LIFT - 0.34, LIFT - 0.106, "yard")
     # The joints are filled with mortar to just below the surface.
-    b.slab(unary_union([yard.buffer(0.02), strip(0.60, 5.02)]).buffer(-0.03), LIFT - 0.36, LIFT - 0.120, "mortar")
+    b.slab(ground.union(strip(0, 5.02)).buffer(0.05).buffer(-0.68), LIFT - 0.36, LIFT - 0.112, "mortar")
     b.make(mats)
     return mats
 
@@ -406,10 +407,10 @@ def dress(s, mats, wind):
     b = Body("Quay stores", s.group, 0.003)
     m = dict(customs.palette())
     r = np.random.default_rng(8)
-    for x, y in ((14.0, -27.5), (15.4, -27.2), (14.7, -26.0), (66.0, -26.0), (67.4, -26.4), (-36.0, -29.0)):
+    for x, y in ((14.0, -27.5), (15.4, -27.2), (14.7, -26.0), (66.0, -26.0), (67.4, -26.4), (-36.0, -29.0), (-37.3, -28.4), (-35.6, -27.7), (-38.2, -29.9)):
         customs.crate(b, x, y, top, r.uniform(0.9, 1.25), r.uniform(0.6, 0.8), r.uniform(0.5, 0.75), r.uniform(-14, 14))
     customs.crate(b, 14.5, -27.1, top + 0.72, 0.9, 0.6, 0.5, 22)
-    for x, y in ((17.2, -27.0), (17.8, -26.7), (-33.8, -29.4), (68.9, -25.8)):
+    for x, y in ((17.2, -27.0), (17.8, -26.7), (-33.8, -29.4), (-33.2, -28.9), (-33.9, -28.6), (68.9, -25.8)):
         customs.barrel(b, x, y, top)
     for x, y in ((-26.8, -32.0), (33.2, -29.6), (57.4, -29.8), (10.4, -30.2)):
         customs.coil(b, x, y, top)

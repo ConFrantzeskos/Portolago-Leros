@@ -9,12 +9,13 @@ Local axes are the study's own: x east, y north, from the middle of the round ch
 * Colour: pale ochre plaster with lobes of brick-red camouflage, as one stretch of the trench still shows.
 
 (inferred) That the camouflage ran over the walls as well, the chamber left open to the sky and as high as the walls, the irons down into
-the trench, the painted scale's lettering, the field telephone and its poles.
+the trench, the spacing of the marks, the field telephone and its poles.
 """
 
 from math import cos, degrees, radians, sin
 
 import numpy as np
+from mathutils import Matrix
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -27,12 +28,12 @@ AXES = (90, 330, 210)                                    # the way each wall lis
 OUT, SPREAD = 10.2, 60.0                                 # from the chamber to the middle of each curve; half its sweep, in degrees
 WALL = [(7.00, 0.0), (7.085, 0.50), (7.10, 0.90), (7.075, 1.30), (7.00, 1.80), (6.90, 2.25), (7.40, 2.25), (7.50, 1.80), (7.50, 0.0)]
 FLOOR = [(7.62, -0.45), (7.62, 0.0), (5.65, 0.0), (5.15, -0.50), (5.15, -1.60), (5.15, -1.95), (7.62, -1.95)]
-BASIN = [(5.16, -1.95), (5.16, -1.60), (4.25, -1.60), (4.25, 0.20), (4.02, 0.20), (4.00, 0.0), (3.30, -0.03), (3.30, -0.45), (4.00, -1.95)]
+BASIN = [(5.16, -1.95), (5.16, -1.60), (4.25, -1.60), (4.25, 0.20), (4.02, 0.20), (4.02, -1.95)]
 
 
 def camouflage():
     """Lime plaster, painted ochre, with broad round lobes of red earth."""
-    mat = M.plaster("Patella plaster", "bfa985", rough=0.93, grain=1.5, dust=0.35)
+    mat = M.plaster("Patella plaster", "b9a582", rough=0.94, grain=1.8, dust=0.75)
     t = M.Tree.__new__(M.Tree)
     t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
     t.out = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL")
@@ -83,35 +84,32 @@ def spot(axis, turn, r):
 
 
 def walls():
-    o = begin("Listening wall", paint=camouflage(), cement=M.surface("Trodden cement", "granular_concrete", "b9a686", 0.55, 0.7, 0.004), scale=M.paint("Scale white", "e6e0d0", 0.6), mark=M.paint("Scale black", "1f1e1b", 0.6),
+    o = begin("Listening wall", paint=camouflage(), cement=M.surface("Trodden cement", "granular_concrete", "b9a686", 0.55, 0.7, 0.004), mark=M.paint("Scale red", "8a3426", 0.75),
               case=M.paint("Telephone case", "4b4f3a", 0.5), pole=M.boards("Tarred pole", "wood_table_001", "4a3a2c", 0.8), china=M.paint("China", "ece8dd", 0.15), tube=M.paint("Iron pins", "2a2925", 0.5, 0.6), black=M.paint("Bare wire", "2b2622", 0.45, 0.8))
     for axis in AXES:
         swept(o.walls, axis, WALL, "paint")
         swept(o.trims, axis, FLOOR, ["cement", "cement", "paint", "paint", "cement", "cement", "cement"])
-        swept(o.trims, axis, BASIN, ["cement", "cement", "paint", "paint", "cement", "cement", "cement", "cement", "cement"])
+        swept(o.trims, axis, BASIN, ["cement", "cement", "paint", "cement", "cement", "cement"])
         c = (OUT * cos(radians(axis)), OUT * sin(radians(axis)))
         for side in (-1, 1):                             # each end of the trench is closed square
             a = radians(axis + 180 + side * SPREAD)
             b = radians(axis + 180 + side * (SPREAD + 2.4))
             q = Polygon([(c[0] + r * cos(t), c[1] + r * sin(t)) for r, t in ((4.02, a), (5.68, a), (5.68, b), (4.02, b))])
             o.trims.slab(q, Z - 1.95, Z + 0.015, "cement", "paint")
-        # A margin of cement round the outside of the rim, where the listener's mate stood with the telephone
-        o.trims.slab(sector(axis, 3.12, 4.03, SPREAD + 2.4), Z - 0.45, Z + 0.05, "cement", "cement")
         a0 = radians(axis + 180 - SPREAD)
         for k in range(5):                               # irons down into the trench
             z, r = Z - 0.25 - 0.28 * k, 4.70
             u, v = (cos(a0), sin(a0)), (-sin(a0), cos(a0))
             pts = [(c[0] + (r + w) * u[0] + g * v[0], c[1] + (r + w) * u[1] + g * v[1], z) for w, g in ((-0.17, -0.02), (-0.17, 0.12), (0.17, 0.12), (0.17, -0.02))]
             o.iron.tube(pts, 0.010, "iron", 8)
-        # The listener's scale: a white band on the trench's rim, marked every degree, longer at fives and tens
+        # The listener's scale: bearings in red on the edge of the trench, where traces of them survive, one to a degree and longer at fives and tens
         for d in range(-55, 56):
             a = radians(axis + 180 + d)
             long = 0.13 if d % 10 == 0 else 0.095 if d % 5 == 0 else 0.055
-            half = 0.0035 if d % 5 else 0.006
+            half = 0.005 if d % 5 else 0.008
             u, v = (cos(a), sin(a)), (-sin(a), cos(a))
-            q = [(c[0] + r * u[0] + g * v[0], c[1] + r * u[1] + g * v[1], Z + 0.2035) for r, g in ((4.25, -half), (4.25, half), (4.25 - long, half), (4.25 - long, -half))]
+            q = [(c[0] + r * u[0] + g * v[0], c[1] + r * u[1] + g * v[1], Z + 0.2015) for r, g in ((4.25, -half), (4.25, half), (4.25 - long, half), (4.25 - long, -half))]
             o.trims.face(q[::-1], "mark")
-        swept(o.trims, axis, [(4.245, 0.198), (4.245, 0.2025), (4.10, 0.2025), (4.10, 0.198)], "scale", spread=56)
     # The chamber between the three backs, sunk a metre, with steps down from the south
     ring = Point(0, 0).buffer(2.62, 48).difference(Point(0, 0).buffer(2.20, 48)).difference(box(-0.55, -4, 0.55, -1))
     o.walls.slab(ring, Z - 1.5, Z + 2.25, "paint", "paint", "paint")
@@ -145,19 +143,19 @@ def scene(view=None):
     s.level(Polygon(worn), None, 2.2, "trod")
     s.level(Point(0, 0).buffer(9.7, 48), Z - 0.16, 0.9, "built", rough=0.01)
     for axis in AXES:
-        s.level(sector(axis, 0.0, 3.15, 80), Z + 0.02, 0.6, rough=0.03)
-        s.level(sector(axis, 3.85, 7.1, SPREAD), Z - 1.98, 0.05, "built")
+        s.level(sector(axis, 0.0, 3.98, 80), Z + 0.03, 0.6, rough=0.05)     # the earth comes up to the rim, as it does today
+        s.level(sector(axis, 4.12, 7.1, SPREAD), Z - 1.98, 0.04, "built")
     s.level(Point(0, 0).buffer(2.35, 40).union(box(-0.7, -4.0, 0.7, 0)), Z - 1.6, 0.05, "built")
     path = Polygon([(-1.8, -8.6), (1.8, -8.6), (4.5, -20), (9.5, -60), (6.5, -60), (1.0, -20)])
     s.level(path, None, 1.2, "trod")
-    s.land(eye, mat=stage.ground(("ab8762", "98755a")))
+    s.land(eye, mat=stage.ground(("9a7a5e", "836650")))
     o = walls()
     high = lambda x, y: float(s.height(np.array([x]), np.array([y]))[0][0])
     # A field telephone on the rim, and the line that carried the bearing to the command post down the hill
     c = (OUT * cos(radians(330)), OUT * sin(radians(330)))
     a = radians(330 + 180 + 34)
     x, y = c[0] + 3.72 * cos(a), c[1] + 3.72 * sin(a)
-    o.soft.cube(x - 0.14, y - 0.09, Z + 0.04, x + 0.14, y + 0.09, Z + 0.27, "case")
+    o.soft.cube(x - 0.14, y - 0.09, Z + 0.02, x + 0.14, y + 0.09, Z + 0.27, "case")
     o.soft.cube(x - 0.146, y - 0.096, Z + 0.27, x + 0.146, y + 0.096, Z + 0.295, "case")
     o.iron.tube([(x + 0.14, y, Z + 0.18), (x + 0.19, y, Z + 0.18), (x + 0.19, y, Z + 0.13)], 0.006, "iron", 8)
     ties = []
@@ -166,10 +164,18 @@ def scene(view=None):
     for one, two in zip(ties, ties[1:]):
         for p, q in zip(one, two):
             wire(o, p, q)
-    s.put(end(o)[0])
-    s.keep(disc.buffer(0.6), path)
+    group, _, made = end(o)
+    for q in made:                                       # the plaster gathers dust at its own foot, not at the sea's
+        q.data.transform(Matrix.Translation((0, 0, -Z)))
+        q.matrix_world = Matrix.Translation((0, 0, Z)) @ q.matrix_world
+    s.put(group)
+    # Stones lie thick over the red earth, trodden or not. Plants keep off the path.
+    works = unary_union([sector(a, 3.98, 7.55, SPREAD + 2.4) for a in AXES] + [Point(0, 0).buffer(8.8, 48).difference(unary_union([sector(a, 0, 4.0, 80) for a in AXES]))])
+    s.keep(works)
+    s.scatter("stone", 90000, 1.5, 70, (0.02, 0.09), gather=0.15, name="Gravel", trodden=True, seed=8)
+    s.scatter("stone", 60000, 1.5, 90, (0.05, 0.20), gather=0.35, name="Stones", seed=2)
+    s.keep(disc.buffer(0.6), path.buffer(0.7), Polygon(worn).buffer(0.2))
     s.meadow(34, dense=0.3)
-    s.scatter("stone", 42000, 1.5, 80, (0.04, 0.17), gather=0.25, name="Stones", seed=2)
     s.scatter("rock", 1500, 9, 260, (0.15, 0.45), gather=0.8, name="Rocks", seed=3)
     s.scatter("heath", 6500, 2.5, 160, (0.22, 0.55), gather=0.55, name="Lavender and thyme", seed=4)
     s.scatter("spurge", 1600, 6, 200, (0.3, 0.7), gather=0.8, name="Spurge", seed=5)

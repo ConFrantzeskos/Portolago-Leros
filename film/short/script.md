@@ -207,7 +207,7 @@ Hour: 17:42. Lens: 85 mm.
 ### 24 · 3:34 · 9 s
 
 The cinema with its lamps on.  
-Hour: 18:45. Lens: 26 mm.
+Hour: 18:45. Lens: 25 mm.
   
 Caption, 3:35 to 3:41: *In October 1938 the governor opened the cinema from the hotel balcony.*  
 Facts: F29
@@ -260,7 +260,7 @@ Facts: F33 F83
 ### 31 · 4:31 · 9 s
 
 A corridor in the naval hospital.  
-Hour: 16:18. Lens: 24 mm.
+Hour: 14:48. Lens: 24 mm.
   
 Caption, 4:32 to 4:39: *When bombs hit the hospital, the wounded went into a tunnel about 150 metres long.*  
 Facts: F84
@@ -268,7 +268,7 @@ Facts: F84
 ### 32 · 4:39 · 9 s
 
 From the tower, the ridge beyond the town.  
-Hour: 6:54. Lens: 35 mm. Dissolve, 1.0 s.
+Hour: 7:30. Lens: 35 mm. Dissolve, 1.0 s.
   
 Caption, 4:40 to 4:47: *12 November. German troops landed at dawn. The parachutists came later that day.*  
 Facts: F85
@@ -276,7 +276,7 @@ Facts: F85
 ### 34 · 4:48 · 8 s
 
 THE FIXED FRAME. Wire across the gate, a broken crate, dead leaves. November 1943.  
-Hour: 7:36. Lens: 27 mm.
+Hour: 15:36. Lens: 27 mm.
   
 Caption, 4:49 to 4:54: *16 November 1943. The garrison surrendered.*  
 Facts: F85
@@ -284,7 +284,7 @@ Facts: F85
 ### 33 · 4:55 · 9 s
 
 The barracks as the sun clears the ridge. A flag comes down.  
-Hour: 7:42. Lens: 42 mm. Dissolve, 1.0 s.
+Hour: 7:42. Lens: 60 mm. Dissolve, 1.0 s.
   
 Caption, 4:56 to 5:03: *At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.*  
 Facts: F86
@@ -292,7 +292,7 @@ Facts: F86
 ### 35 · 5:03 · 9 s
 
 A loaf in a cloth on a wall.  
-Hour: 16:48. Lens: 50 mm. Dissolve, 1.0 s.
+Hour: 15:12. Lens: 50 mm. Dissolve, 1.0 s.
   
 Caption, 5:04 to 5:11: *Italian prisoners recalled about five days without rations. Islanders brought them food.*  
 Facts: F88
@@ -315,11 +315,11 @@ Facts: F41 F42
 
 ### 38 · 5:27 · 11 s
 
-The long corridor of the barracks.  
-Hour: 16:54. Lens: 24 mm. Dissolve, 1.0 s.
+The tiled passage of the Caserma Regina, with the morning coming in through the open doors.  
+Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:28 to 5:35: *In 1949 a technical school opened in former naval barracks on Leros. Some of the boys were captured partisans.*  
-Facts: F45
+Caption, 5:28 to 5:35: *The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936.*  
+Facts: F119
 
 ### 39 · 5:37 · 9 s
 

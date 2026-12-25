@@ -26,6 +26,7 @@ the shield, the blue of its cloth, and everything round the back.
 
 from math import cos, pi, radians, sin
 
+import bpy
 import numpy as np
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
@@ -451,7 +452,7 @@ def dress(s):
     x, y = at(-10.88, -20.45)
     s.put([banners.hang("savoy", 5.30, 3.02, 3, slope=(4.95, 0.10), name="Banner, left landing")], x, y, LIFT + 5.47, turn=1.5)
     x, y = at(5.55, -20.45)
-    s.put([banners.hang("savoy", 5.30, 3.02, 8, name="Banner, right landing")], x, y, LIFT + 5.47, turn=1.5)
+    s.put([banners.hang("savoy", 5.30, 3.02, 8, lead=(1.75, 0.72, 0.55), name="Banner, right landing")], x, y, LIFT + 5.47, turn=1.5)
     for k, seed in ((-1, 5), (1, 6)):                             # over the arches of the wings
         s.put([banners.hang("savoy", 4.23, 2.62, seed, slack=0.8, name=f"Banner, wing {k}")], k * 9.04 - 2.115 + (0.33 if k < 0 else -0.05), -LOGGIA - 0.27, LIFT + 14.27)
     x, y = at(-0.86, -18.46)
@@ -470,10 +471,25 @@ def crag(x, y):
     """The living rock to the right of the stair: it climbs from the street to the foot of the landing, in broken ledges."""
     import shore
     up = np.clip((y + 29.0 + 0.10 * np.clip(x - 14, 0, 20)) / 7.5, 0, 1) ** 0.9 * (1 + 0.05 * np.clip(x - 11, 0, 20))
-    ridge, crack = shore.noise(x, y, 3.4, 5, 0.6, True, 31), shore.noise(x, y, 1.1, 4, 0.6, True, 32)
-    high = 0.10 + up * (1.5 + 1.2 * ridge) + 0.35 * crack * (0.3 + up)
-    step = 0.55
-    return LIFT + 0.45 * high + 0.55 * step * (np.floor(high / step) + np.clip((high / step % 1 - 0.55) / 0.45, 0, 1) ** 2)
+    return LIFT + 0.05 + up * (1.35 + 0.35 * shore.noise(x, y, 3.4, 3, 0.5, False, 31)) + 0.10 * shore.noise(x, y, 0.9, 3, 0.5, False, 32) * (0.3 + up)
+
+
+# The great rounded rocks beside the stair, read off the photograph of 1933: where each lies, how high its head stands above the street
+# and how tall the stone is.
+ROCKS = [(5.7, -23.3, 1.75, 2.0), (6.9, -22.4, 2.55, 2.6), (8.5, -22.6, 3.15, 3.0), (7.7, -24.7, 1.75, 2.0), (10.1, -22.6, 2.95, 2.7), (9.7, -24.9, 2.05, 2.2), (11.7, -22.4, 3.25, 2.8), (11.6, -24.7, 2.10, 2.2),
+         (13.5, -22.6, 3.00, 2.7), (13.6, -24.8, 1.70, 1.9), (6.3, -25.7, 1.10, 1.5), (8.5, -26.8, 1.05, 1.4), (10.9, -27.0, 0.90, 1.3), (13.2, -27.0, 0.75, 1.2), (15.6, -23.6, 2.45, 2.4), (17.8, -22.6, 2.50, 2.4), (16.4, -26.0, 1.1, 1.5), (20.5, -22.4, 2.2, 2.2)]
+
+
+def rocks(s):
+    import hills
+    import town
+    # Only the scans with ledges and broken faces: the rock in the photograph is bedded, not water-worn.
+    all_, r = town.plants(), np.random.default_rng(6)
+    pick = lambda key, tail: next(o for o in all_[key] if tail in o.name)
+    kinds = [pick("boulder", "_b_"), pick("rock", "_c_"), pick("boulder", "_b_"), pick("rock", "_d_"), pick("rock", "_c_")]
+    for n, (x, y, head, tall) in enumerate(ROCKS):
+        k = np.array([tall / kinds[n % len(kinds)]["tall"]])
+        hills.sow(bpy, f"Rock of the stair {n}", kinds[n % len(kinds)], np.array([[x, y, LIFT + head - tall + 0.05 * k[0], 1, r.uniform(0, 6.28)]]), k, s.group)
 
 
 def scene(view=None):
@@ -500,8 +516,8 @@ def scene(view=None):
     things = [box(-WIDE - 1, WALL - 0.6, WIDE + 1, 13), Polygon([(-11.6, -21.3), (11.8, -21.3), (11.8, -16), (-11.6, -16)]), box(-3.6, -31.4, 4.4, -8), box(-45, -21.8, -11, -20.2)]
     s.keep(*things)
     # Living rock comes through on both sides of the stair.
-    s.boulders([(5.2, -24.0), (9.0, -23.0), (13.0, -21.5), (19.0, -21.0)], 9, (0.4, 0.9), 1.4, "boulder", seed=3)
-    s.boulders([(4.2, -28.9), (9.5, -28.6), (15.0, -27.4), (24.0, -25.4)], 60, (0.12, 0.6), 1.0, "rock", seed=4)
+    rocks(s)
+    s.boulders([(5.2, -28.4), (9.5, -28.4), (15.0, -27.4), (24.0, -25.4)], 34, (0.10, 0.45), 1.0, "rock", seed=4)
     s.keep(box(3.0, -29.6, 15.5, -20.0))                         # nothing tall in front of the landing wall
     s.boulders([(-10.5, -14.0), (-6.0, -13.0), (-4.2, -11.5)], 26, (0.5, 1.5), 1.8, "boulder", seed=6)
     s.boulders([(4.2, -11.5), (7.0, -13.0), (12.0, -14.0), (16.5, -14.5)], 26, (0.5, 1.4), 1.8, "boulder", seed=7)

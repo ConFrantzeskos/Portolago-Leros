@@ -447,7 +447,7 @@ def waterfront(o):
     shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (-60, 6)])
     whole = shape.buffer(-0.6)
     grid = unary_union([box(x - 0.055, -60, x + 0.055, 10) for x in np.arange(-59.2, 90, 1.95)] + [box(-70, y - 0.055, 95, y + 0.055) for y in np.arange(-57.6, 8, 1.95)] + [shape.difference(shape.buffer(-0.86))])
-    for part, up, look in ((whole.difference(grid.buffer(0.003)), 0.008, "slabs"), (whole.intersection(grid), 0.012, "bands")):
+    for part, up, look in ((whole.difference(grid.buffer(0.004)), 0.0085, "slabs"), (whole.intersection(grid), 0.0100, "bands"), (whole.buffer(-0.02), 0.0045, "bands")):
         for g in getattr(part, "geoms", [part]):
             if g.area > 0.001:
                 o.floors.slab(g, z - 0.4, z + up, look)

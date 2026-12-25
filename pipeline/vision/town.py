@@ -1548,7 +1548,12 @@ def build(names):
             if not made.get("only"):
                 if key != "querini":
                     keep.append(plan)
-                floors.append((plan, p["level"]))
+            ground = p["level"]
+            if p.get("climb"):
+                # The street climbs along the front of this one, and the pavement at its foot climbs with it.
+                ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
+            if not made.get("only"):
+                floors.append((plan, ground))
             foot = np.zeros_like(field.dry)
             for o in objects:
                 v = np.empty(len(o.data.vertices) * 3, np.float32)
@@ -1569,11 +1574,11 @@ def build(names):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 3) & ~paved, p["level"] - 0.02)
+            field.level(grow(filled, 3) & ~paved, ground - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
-                field.level(c & ~seen & ~paved, p["level"] - 0.02)
+                field.level(c & ~seen & ~paved, ground - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
             if p.get("front"):
                 # Ground before a front that lies lower than the rest of the plot.
@@ -1647,7 +1652,7 @@ def build(names):
         skirt(o)
     before = set(bpy.data.objects)
     net.lay(group, mats)
-    footings(field, group, mats, floors, tree_of([o for o in set(bpy.data.objects) - before if o.type == "MESH"]))
+    footings(field, group, mats, [q for q in floors if np.isscalar(q[1])], tree_of([o for o in set(bpy.data.objects) - before if o.type == "MESH"]))
     field.z = np.where(brink, -3.0, field.z)
     earth = field.mesh(group, town_earth())
     houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]

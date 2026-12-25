@@ -5,6 +5,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | File | What it does |
 | --- | --- |
 | `school.py`, `cinema.py`, `hotel.py`, `townhall.py`, `church.py`, `customs.py`, `barracks.py`, `hospital.py`, `regina.py`, `gonia.py`, `villas.py`, `palazzine.py`, `workers.py` | The buildings, each as it was designed |
+| `regina34.py` | The first design for the Caserma Regina, which was set aside. It is built by itself and does not stand in the town |
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |

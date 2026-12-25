@@ -214,7 +214,7 @@ def scene(view=None):
     eye, aim = (-3.9, -8.6), (0.35, 6.0)
     s.face(eye, aim, 62)
     for (x, y), z in zip(ROW, zs):
-        s.level(Point(x, y).buffer(R + 1.5, 32), z + 0.42, 5.0, rough=0.04)
+        s.level(Point(x, y).buffer(R + 1.1, 32), z + 0.66, 4.0, rough=0.06)   # the spoil from the pit lies banked against the stones
         s.level(Point(x, y).buffer(R + 0.14, 32), z - 0.35, 0.05, "built")
         a = radians(door)
         s.level(LineString([(x + (R + 0.45) * cos(a), y + (R + 0.45) * sin(a)), (x + (R + 2.4) * cos(a), y + (R + 2.4) * sin(a))]).buffer(0.75), z - 0.02, 0.5, "trod")
@@ -263,7 +263,7 @@ def scene(view=None):
         s.group.objects.link(q)
     s.put(f, post[0] + 3.6, post[1] - 2.8, zp - 0.05, turn=-24)
     clear = unary_union([Point(*p).buffer(R + 1.7) for p in ROW])
-    s.keep(clear, ways, Point(*post).buffer(3.4))
+    s.keep(clear, ways.buffer(0.8), Point(*post).buffer(3.6))
     s.meadow(30, dense=0.35)
     s.scatter("stone", 26000, 1.5, 110, (0.05, 0.24), gather=0.35, name="Stones", seed=2)
     s.scatter("rock", 3600, 5, 420, (0.2, 0.7), gather=0.75, name="Rocks", seed=3)

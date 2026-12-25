@@ -118,7 +118,7 @@ def palette():
         boards=M.boards("Deal floor", hexa="95693f", rough=0.5),
         pave=M.surface("Customs pavement", "marble_01", "cbbfa6", 0.7, 0.5, 0.004),
         oak=M.boards("Customs oak", hexa="7f5836", rough=0.42),
-        deal=M.boards("Packing deal", hexa="a58c68", rough=0.8),
+        deal=M.timber("Packing deal", "ab9470", 0.85),
         cask=M.boards("Cask staves", hexa="7a6248", rough=0.75),
         cloth=M.plaster("Curtain cotton", "e9e2d0", 0.95, 0.3, 0),
         milk=M.paint("Opal glass", "f4f0e4", 0.2),

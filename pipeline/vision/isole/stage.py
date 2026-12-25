@@ -157,6 +157,13 @@ def grown(kinds, high):
     return [k for k in kinds if k["tall"] * 2.6 >= high] or [max(kinds, key=lambda k: k["tall"])]
 
 
+def growing(key, high):
+    """The plants of one kind that suit a height. Mastic is made here, leaf by leaf; the rest are scans."""
+    import mastic
+    import town
+    return mastic.make(5) if key == "lentisk" else grown(town.plants()[key], high)
+
+
 class Stage:
     def __init__(self, at, turn=0.0, seed=1912, title="Island"):
         for o in list(bpy.data.objects):
@@ -255,7 +262,7 @@ class Stage:
         wild, trod, built = np.ones(len(x)), np.zeros(len(x)), np.zeros(len(x), bool)
         away = [self.around(q, x, y, 3 * ease + 12) for q, _, ease, *_ in self.levels]
         for (q, z, ease, kind, rough), d in zip(self.levels, away):
-            wild = np.minimum(wild, smooth((d - 0.5 * ease) / (2.5 * ease + 8)))
+            wild = np.minimum(wild, smooth((d - 0.5 * ease) / (2.5 * ease + 8)) if z is not None or kind != "trod" else 0.25 + 0.75 * smooth((d + 1.0) / 6.0))
         h, d0, rock, slope = self.natural(x, y, wild)
         for (q, z, ease, kind, rough), d in zip(self.levels, away):
             if z is not None:
@@ -263,7 +270,7 @@ class Stage:
                 to = z(x, y) if callable(z) else z
                 if rough:
                     import shore
-                    to = to + rough * shore.noise(x, y, 1.6, 4, 0.6, False, 21)
+                    to = to + rough * (0.8 * shore.noise(x, y, 5.0, 3, 0.45, False, 21) + 0.25 * shore.noise(x, y, 0.7, 3, 0.5, False, 22))
                 h = h * (1 - k) + to * k
                 rock = np.maximum(rock * (1 - k), k if kind == "crag" else 0)
             if kind == "trod":
@@ -351,7 +358,6 @@ class Stage:
         """Sow plants or stones over the open land, thinning with distance and gathering in drifts. size is their height in metres."""
         import hills
         import shore
-        import town
         r = np.random.default_rng(self.seed + seed + sum(map(ord, key)))
         d = near + (far - near) * r.random(count) ** spread
         arc = arc or self.arc
@@ -369,15 +375,18 @@ class Stage:
         x, y, d = x[ok], y[ok], d[ok]
         h, coast, rock, trod, built, slope = self.height(x, y)
         ok = (h > lowest) & ~built & (slope < steepest) & ((trod < 0.25) | trodden) & (coast > 1.0)
-        x, y, h = x[ok], y[ok], h[ok]
+        x, y, h, slope = x[ok], y[ok], h[ok], slope[ok]
         z = np.array([(lambda p: p.z if p else -99)(self.on(a, b)[0]) for a, b in zip(x, y)]) if len(x) else np.zeros(0)
-        kinds = grown(town.plants()[key], size[1])
+        kinds = growing(key, size[1])
         who = r.integers(0, len(kinds), len(x))
         for k, plant in enumerate(kinds):
             m = (who == k) & (z > -50)
             high = r.uniform(*size, m.sum()) / max(plant["tall"], 0.05)
             # The scale of the plant itself is kept by its own matrix when it is copied, so the squares carry the rest.
-            p = np.stack([x[m], y[m], z[m] - 0.02, high, r.uniform(0, 2 * pi, m.sum())], 1)
+            # A bush leafs from the ground up, and on a slope its lower side hangs over nothing, so it is bedded in by a share of its height.
+            bare, hang = dict(lentisk=(0.04, 0.45), spurge=(0.05, 0.25), heath=(0.05, 0.25), olive=(0.0, 0.10), rock=(0.10, 0.30), boulder=(0.10, 0.30)).get(key, (0.0, 0.1))
+            sink = high * plant["tall"] * (bare + hang * np.minimum(slope[m], 0.8))
+            p = np.stack([x[m], y[m], z[m] - 0.02 - sink, high, r.uniform(0, 2 * pi, m.sum())], 1)
             if len(p):
                 hills.sow(bpy, f"{name or key} {k}", plant, p, high, self.group)
         print("SOWN", name or key, len(x), flush=True)
@@ -385,8 +394,7 @@ class Stage:
     def plant(self, key, spots, high, seed=0):
         """Set single plants at chosen spots, to a chosen height in metres."""
         import hills
-        import town
-        r, kinds = np.random.default_rng(self.seed + seed), grown(town.plants()[key], max(high) if isinstance(high, (tuple, list)) else high)
+        r, kinds = np.random.default_rng(self.seed + seed), growing(key, max(high) if isinstance(high, (tuple, list)) else high)
         for n, (x, y) in enumerate(spots):
             hit, _ = self.on(x, y)
             if hit:
@@ -591,7 +599,15 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     hill = t.mix(hill, t.mix(M.srgb("3f432c"), M.srgb("2f3522"), t.ramp(broad.outputs[0], 0.35, 0.65)), t.ramp(drift.outputs[0], 0.505, 0.575))
     place, high = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
     t.link(place, high.inputs[0], "Position")
-    hill = t.mix(hill, M.srgb("b9ae98"), t.ramp(high.outputs[2], 1.8, 0.7))
+    # The washed edge: broken rock in grey and brown, wider and narrower, sand only here and there, and a dark wet line at the water.
+    lap, strand_ = t.noise(at, 0.05, 5, 0.7), t.noise(at, 0.0045, 3, 0.5)
+    up = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    up.inputs[1].default_value = -7.0
+    t.links.new(lap.outputs[0], up.inputs[0])
+    t.links.new(high.outputs[2], up.inputs[2])
+    edge = t.mix(t.mix(M.srgb("9a8f7c"), M.srgb("6f6656"), t.ramp(ribs.outputs[0], 0.44, 0.60)), M.srgb("b7ab93"), t.ramp(strand_.outputs[0], 0.56, 0.62))
+    hill = t.mix(hill, edge, t.ramp(up.outputs[0], -1.2, -2.6))
+    hill = t.mix(hill, M.srgb("4f4a3f"), t.ramp(high.outputs[2], 0.35, -0.05))
     colour = t.mix(colour, air(t, hill, 15000), times(t, remote, 0.90))
     t.links.new(t.mix(colour, earth, worn), s.inputs["Base Color"])
     fine = t.bump(t.mix(h1, h2, pick), 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03))

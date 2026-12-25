@@ -181,10 +181,11 @@ def bunting(name, picture):
     return t.mat
 
 
-def hang(kind, wide, high, seed=1, slope=None, slack=1.0, ties=None, name=None):
+def hang(kind, wide, high, seed=1, slope=None, slack=1.0, ties=None, name=None, lead=None):
     """A banner hung from its upper edge, which runs from the origin along +x; the cloth falls down -z and stands off the wall towards -y.
 
-    slope: (x, fall) lets the upper edge drop in a straight line beyond x, as where it follows a stair's coping."""
+    slope: (x, fall) lets the upper edge drop in a straight line beyond x, as where it follows a stair's coping.
+    lead: (x, fall, swing) ties the near corner that much lower, up to x along the edge, so the cloth swings over to the right."""
     r = np.random.default_rng(seed)
     nu, nv = max(60, int(wide / 0.025)), max(40, int(high / 0.03))
     u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
@@ -193,6 +194,8 @@ def hang(kind, wide, high, seed=1, slope=None, slack=1.0, ties=None, name=None):
     top = -0.020 * slack * np.abs(np.sin(pi * u * n)) ** 0.8           # the edge sags between the ties
     if slope:
         top = top - slope[1] * np.clip((u * wide - slope[0]) / (wide - slope[0]), 0, 1)
+    if lead:
+        top = top - lead[1] * np.clip(1 - u * wide / lead[0], 0, 1) ** 1.15
     k = slack * (0.25 + 0.75 * v ** 0.7)
     fold = 0.030 * np.sin(u * wide * 5.1 + a[0] + 0.7 * v) + 0.018 * np.sin(u * wide * 9.7 + a[1] - 1.3 * v) + 0.045 * np.sin(u * wide * 1.7 + a[2] + 0.5 * v)
     belly = 0.10 * slack * np.sin(pi * np.clip(v, 0, 1) ** 1.3 * 0.82) * (0.6 + 0.4 * np.sin(u * 3.0 + a[3]))
@@ -201,6 +204,10 @@ def hang(kind, wide, high, seed=1, slope=None, slack=1.0, ties=None, name=None):
     y = np.minimum(y, -0.012)
     x = u * wide + 0.018 * np.sin(v * 3 + a[5]) * v - 0.012 * v * (u - 0.5) * wide * 0.4
     z = top - v * high * (1 - 0.012 * slack * np.sin(u * wide * 1.7 + a[2]) ** 2)
+    if lead:
+        x = x + lead[2] * v * (0.25 + 0.75 * np.sin(pi * np.clip(u * 0.8 + 0.2, 0, 1)))
+        z = z + v * lead[1] * 0.45 * np.clip(1 - u * wide / lead[0], 0, 1)
+        y = y - 0.05 * v * np.abs(np.sin(u * wide * 3.3 + 2.2 * v)) * np.clip(1.6 - u * wide / lead[0], 0, 1)
     if slope:                                                          # cloth cut square, so its foot rides up less than its head falls
         z = z + 0.35 * v * slope[1] * np.clip((u * wide - slope[0]) / (wide - slope[0]), 0, 1)
     return cloth(name or f"Banner {kind}", np.stack([x, y, z], -1), u, v, f"Bunting {kind} {wide:.1f}x{high:.1f}", savoy(wide, high) if kind == "savoy" else airfield(wide, high))
