@@ -12,6 +12,7 @@ import sys
 from math import cos, hypot, radians, sin
 
 import survey
+import lago
 
 DAY = "1938-04-21"
 GRID = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
@@ -239,7 +240,7 @@ def table(sites):
     """All shots by name, with grid matrices, ready for shoot.py and reel.py."""
     own = own_moves(sites)
     out = {}
-    for s in [*own.values(), *map(surveyed, EXTRA + FILM)]:
+    for s in [*own.values(), *map(surveyed, EXTRA + FILM + lago.shots(shot))]:
         place = PLACES.get(s["site"]) or (sites.get(s["site"]) or {}).get("matrix")
         if place is None:
             print("NO SITE", s["shot"], s["site"])

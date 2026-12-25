@@ -234,7 +234,7 @@ def make(seconds, key, report=print):
         x = S.settle(x[:, :n], name, 0, level, (0.01, 0.01) if name in ("piano", "strings", "tick") else (0.9, 0.01))
         report(f"{name:10s} {S.active(x):6.1f} dBFS, peak {20 * np.log10(np.max(np.abs(x))):6.1f}")
         mix[:, : x.shape[1]] += x
-    mix *= S.LIFT
+    mix *= 1.55
     mix *= S.hold_back(mix, 0.33)
     s = np.arange(n) / S.FS
     return (mix * S.ramp((seconds - s) / 2.0)).astype("f")

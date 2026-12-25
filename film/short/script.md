@@ -1,441 +1,359 @@
-# Pleasant and Smiling
+# Portolago
 
-*A short film about Portolago, now Lakki, on Leros. 5:54, 38 shots, 24 fps, 1920 × 1080.*
+*A short film about Portolago, now Lakki, on Leros. 6:31, 42 shots, 24 fps, 1920 × 1080. Italian, Greek and English captions, no voice.*
 
 ## Treatment
 
-Portolago was ordered in 1932 to house the men of a seaplane base and a naval base. Italy finished most of it by 1939 and lost it in 1943. The film spends one day there, from before sunrise until after dark, with every building shown as it was designed, clean and empty. The sun is the sun of 21 April, the date in 1938 on which the Albergo Roma opened.
+A love story, and the loved one is a town. It begins with a marsh and a bay like a lake. Italy arrives with aeroplanes, then with architects, and in six years builds a small town of curves and shade for its sailors and airmen. The film falls for it as anyone would, and says plainly who built it and why.
 
-The picture leaves that day once, near the end. The sound leaves it often. As the light crosses the town, the ear moves from the marsh to the present: a wireless in 1943, boots in 1949, a ship's engine in 1958. What was done in these rooms is heard through a wall or stated once by the voice. Nobody appears. No ruin or archive picture is shown.
+The first half is one spring day, 21 April 1938, when the Albergo Roma opened. The light is the light of that date. We follow a young woman in a pale dress through the arcades and along the sea wall, always a few steps behind, never near enough to know her. Most of those she passes wear uniform, as most people in the town did. The day ends with the evening walk by the water, filmed from the side like a procession.
 
-Under the first half runs the market clock, one tick every two seconds, and the music takes its beat from it. In September 1943 the tick stops. Local people say the first bomb stopped the real clock. The rest of the day has no beat until two ticks return after the last picture.
+Then the war. One picture in the market ring comes back five times from the same spot: sailors in 1938, the British beside the Italians, the Germans, and then two children running. Between them are small things that people remembered: a sprig of basil sent to a ship, a flag brought down before breakfast, a loaf. No fighting is shown, and nobody hurt.
 
-A bronze soldier stood in front of the infantry barracks. It is said that he became the bell of St Nicholas. The bell strikes once.
+The last part gives the town its other lives, and shows one building that was never made. It ends in the round court of the school, where children do learn Greek dances, with the ring opening out until the whole town and the bay are in the picture.
 
-Towards evening the designs that were never built stand in the same sun, in bare plaster, without any sound of their own. Then the present comes in: the school, the hotel, the cinema, and a row of lights across the bay.
+## The camera
 
-The title belongs to Governor Lago, who promised Mussolini a town "military in character but pleasant and smiling".
+* It moves toward and away from the light, at the height of a person or lower, wide and deep, and is already moving when the shot begins.
+* It is still for the buildings that ask for it: verticals true, a long shadow across the ground, three to five seconds without a word.
+* It goes close three times, to things on a wall by the sea: basil, bread, and nothing else.
+* The evening walk is one long lateral move on a long lens. The dance is its answer.
 
-## How to read the script
+## What is known and what is imagined
 
-* **Hours** are local solar time on 21 April. For the buildings in the project's light table, each face named as lit does get the sun then. Shots 7, 9, 12 and 26 leave the order of the day: their fronts have no sun at the hour they are shown, so each is filmed when it reaches them.
-* **The voice** speaks 474 words. Older woman or man, close to the microphone, unhurried, no performance. Names keep their own pronunciation.
-* **Two versions.** With the voice, 8 titles appear. Without it, all 21 do. The pictures and the sound are the same in both.
-* **Facts** are numbered as in `facts.csv`. Titles are timed in `titles.json`, music and sound in `sound.md`.
+* The buildings follow the drawings, plans and photographs listed in the project's evidence notes. Each shows the original design, before war and alteration.
+* The people are imagined. No photograph found shows a crowd in these streets. Their uniforms follow captioned photographs taken on Leros from 1940 to 1943 where there are any, and general dress of the time where there are not.
+* Names and shop signs in the street are typical, not recorded, unless `facts.csv` gives a source.
+* No emblem of the Nazi state is shown. The flag of the Kingdom of Italy appears once, coming down.
+* Greek and Italian captions have not yet been read by a native speaker.
 
-## Before light · 0:00–0:30
+## Shots
 
-### 1 · 0:00–0:12 · 12 s, 4.42
+### 01 · 0:00 · 12 s
 
-**The bay of Lakki, from the quay in front of the school, looking south to Lepida**  
-Light: Night going grey. Three seconds of black, then the hills separate from the sky. No lamp is lit.  
-Camera: Locked, 1.5 m above the quay, a little to the east of the lamps, 35 mm. Only the water moves.  
-Sound: Surf slapping the quay from the first frame. Tower clock, far off, one tick every two seconds.  
-Voice, 0:06.5: *From the water, the bay of Lakki looks like a lake.*  
+The bay before sunrise, from the sea wall in front of the school.  
+Hour: 5:00. Lens: 35 mm.
+  
+Caption, 0:03 to 0:11: *There is a bay on Leros so nearly closed to the sea that it might be a lake.*  
 Facts: F01
 
-### 2 · 0:12–0:21 · 9 s, 5.06
+### 02 · 0:10 · 11 s
 
-**A young eucalyptus grove behind the shore, looking up to the leaves**  
-Light: First grey in the east. Bark pale, leaves black.  
-Camera: Slow tilt from the roots to the crown, 40 mm.  
-Sound: Wind enters in the leaves: a dry rattle, with the hiss of pines behind it. Surf fades back.  
-Voice, 0:12.8: *In winter the low ground stood under water. The Italians planted eucalyptus to dry it.*  
-Facts: F02, F03
+Reeds in standing water, mist, the hills of the bay behind.  
+Hour: 6:18. Lens: 28 mm. Dissolve, 1.5 s.
+  
+Caption, 0:12 to 0:20: *In winter the ground behind it lay under water, and belonged to the reeds.*  
+Facts: F02
 
-### 3 · 0:21–0:30 · 9 s, 5.24
+### 03 · 0:20 · 8 s
 
-**The town from the water: hotel, cinema and market tower in one line**  
-Light: The sun is just under the hills. Buildings are flat grey shapes with no lit window.  
-Camera: Locked, 1 m above the water, 85 mm, about 250 m out. Shot 38 repeats this frame exactly.  
-Sound: Wind drops. First piano note under the title. The tick carries on.  
-Title, 0:23: Pleasant and Smiling  
-Voice: none  
-Facts: F11, F74
+Up through a young eucalyptus to the first sun in its leaves.  
+Hour: 7:36. Lens: 22 mm. Dissolve, 1.0 s.
+  
+Caption, 0:21 to 0:28: *The Italians planted eucalyptus to dry the land for a naval base. Then they built a town.*  
+Facts: F03 F06
 
+### 04 · 0:27 · 9 s
 
-## The promise · 0:30–1:50
+The town from the water, one line of roofs under the hills. The title.  
+Hour: 5:21. Lens: 85 mm. Dissolve, 1.5 s.
+  
+Caption, 0:29 to 0:35: *PORTOLAGO*
 
-### 4 · 0:30–0:40 · 10 s, 5.54
+### 05 · 0:36 · 10 s
 
-**Lepida: the Rossetti headquarters and the empty slipway, across the bay**  
-Light: First sun touches the upper storey. The slipway is still blue.  
-Camera: Dolly right along the shore, 5 m in 10 s, 40 mm. The headquarters stays small in the frame.  
-Sound: Water under a slipway. A steel halyard taps a mast, unevenly.  
-Title (silent version only), 0:31: 1923 / A seaplane base at Lepida  
-Voice, 0:30.8: *Italy took Leros in 1912. The seaplanes came in 1923, to Lepida, across the bay.*  
-Facts: F05, F06
+Lepida. A flying boat comes low over the slip and banks away.  
+Hour: 6:42. Lens: 40 mm. Comes up from black.
+  
+Caption, 0:37 to 0:45: *It began with aeroplanes. In 1923, across the water at Lepida, Italy started a base for flying boats.*  
+Facts: F06
 
-### 5 · 0:40–0:52 · 12 s, 6.18
+### 06 · 0:46 · 15 s
 
-**The edge of the new town: a finished kerb and one lamp standard, with a stony field behind**  
-Light: Low sun along the ground. Every stone in the field has a shadow longer than itself.  
-Camera: Locked, 1.2 m high, 35 mm. The town stands behind.  
-Sound: Wind in dry grass. Hammer and saw, very far away, start here and run to shot 12.  
-Title (silent version only), 0:42: The land is taken by decree  
-Voice, 0:40.6: *A decree of 1924 forbade Greek owners to sow their land. Another gave the state any land left fallow for over three years.*  
-Facts: F08, F09, F76
+One long rise from the surface of the bay, over the sea wall, to the roofs of the square.  
+Hour: 8:48. Lens: 24 mm.
+  
+Caption, 0:47 to 0:53: *In 1932 the governor, Mario Lago, asked Mussolini for fifteen million lire to build a town beside it.*  
+Facts: F10
+  
+Caption, 0:54 to 1:00: *He promised “a small town, military in character, but pleasant and smiling.”*  
+Facts: F11
 
-### 6 · 0:52–1:02 · 10 s, 6.42
+### 07 · 1:01 · 11 s
 
-**The whole town from above: the curved streets, the market ring, the quay**  
-Light: Early sun from the east. Roofs lit, streets in shade.  
-Camera: Level drift forward at 90 m height, 12 m in 10 s, 35 mm. No tilt.  
-Sound: Swifts, thin and distant, for the first time.  
-Title, 0:55: “A small town, military in character / but pleasant and smiling.” / Mario Lago, governor, to Mussolini, 1932  
-Voice: none  
-Facts: F10, F11
+Straight down on the market. A file of sailors crosses with shadows longer than they are.  
+Hour: 7:42. Lens: 35 mm.
+  
+Caption, 1:02 to 1:11: *Two architects, Rodolfo Petracco and Armando Bernabiti, drew most of it, from the curve of the sea wall to the curve of a shop window.*  
+Facts: F77
 
-### 7 · 1:02–1:11 · 9 s, 16.42
+### 08 · 1:11 · 10 s
 
-**Customs house corner with its red canopy, the Casa del Balilla behind**  
-Light: Afternoon sun on the cut corner and the brick.  
-Camera: Walk forward, 5 m in 9 s, 1.6 m high, 32 mm.  
-Sound: Halyard on the customs flagpole. No flag. Hammering continues.  
-Voice, 1:02.8: *First came a customs house, and a hall for the Fascist youth.*  
-Facts: F14, F15
+The hotel's arcade. She walks ahead of us, into the light and out of it.  
+Hour: 9:24. Lens: 26 mm. Dissolve, 1.0 s.
+  
+Caption, 1:12 to 1:20: *The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. It had nineteen rooms and a billiard table.*  
+Facts: F26
 
-### 8 · 1:11–1:16 · 5 s, 7.30
+### 09 · 1:21 · 7 s
 
-**An officers' villa on the Viale del Re, from the gate**  
-Light: South face lit, the garden wall still in shade.  
-Camera: Locked, 1.6 m high, 40 mm.  
-Sound: A shutter opens on an upper floor. No one is seen.  
-Voice, 1:11.8: *Officers had villas on the Viale del Re.*  
+The square, held still. Officers, sailors, a carabiniere, one car.  
+Hour: 9:42. Lens: 27 mm.
+
+### 10 · 1:28 · 13 s
+
+Via Querini Stampalia, along the curved shop fronts, behind her.  
+Hour: 10:06. Lens: 30 mm.
+  
+Caption, 1:29 to 1:37: *Nearly all the shops on Via Querini Stampalia belonged to Greeks. The signs were in Italian.*  
+Facts: F20 F21
+
+### 11 · 1:41 · 6 s
+
+She stops at a curved window.  
+Hour: 16:24. Lens: 75 mm.
+
+### 12 · 1:47 · 8 s
+
+The clock and water tower, from the ground.  
+Hour: 10:18. Lens: 24 mm.
+  
+Caption, 1:48 to 1:54: *The market was finished in 1936. One tower carries both the clock and the town’s water.*  
+Facts: F22
+
+### 13 · 1:55 · 12 s
+
+Round the ring of the market between the columns and the stalls.  
+Hour: 10:54. Lens: 22 mm.
+  
+Caption, 1:56 to 2:05: *Sixteen columns stand round a garden and a circle of sky. People came here to buy vegetables.*  
+Facts: F25
+
+### 14 · 2:07 · 7 s
+
+THE FIXED FRAME: the ring, the garden, the arch of light. 1938.  
+Hour: 11:36. Lens: 26 mm.
+  
+Caption, 2:07 to 2:13: *1938*
+
+### 15 · 2:14 · 11 s
+
+The round court of the school, with children running, and up to the sky.  
+Hour: 9:24. Lens: 20 mm.
+  
+Caption, 2:15 to 2:24: *Petracco’s school goes round a court open to the sky. Lessons were in Italian, whatever the children spoke at home.*  
+Facts: F30 F62 B12
+
+### 16 · 2:25 · 8 s
+
+The town hall and the Party's house. Two carabinieri.  
+Hour: 14:36. Lens: 26 mm.
+  
+Caption, 2:26 to 2:32: *On the square stood the town hall and the Fascist Party’s house, under one roof. It was a handsome town, built by a dictatorship.*  
+Facts: F36
+
+### 17 · 2:33 · 7 s
+
+A villa on the officers' avenue. A mother and daughter come home.  
+Hour: 8:24. Lens: 32 mm.
+  
+Caption, 2:33 to 2:39: *Officers had villas on the Viale del Re. Petty officers and sergeants had flats, four to a house.*  
 Facts: F16
 
-### 9 · 1:16–1:22 · 6 s, 16.06
+### 18 · 2:39 · 9 s
 
-**Twin outside stairs of a block on Viale Impero**  
-Light: Afternoon sun on the stair front. Shadows are sharp.  
-Camera: Rise 1.2 m in 6 s along the stair, 35 mm.  
-Sound: Four doors close, one after another, on different floors.  
-Voice, 1:16.3: *Non-commissioned officers lived four families to a block.*  
-Facts: F16
-
-### 10 · 1:22–1:30 · 8 s, 8.18
-
-**Roofs of the villas and blocks among young trees**  
-Light: Sun at 35 degrees. Leaf shade moves on white parapets.  
-Camera: Slow drift at 18 m height, 6 m in 8 s, looking down 40 degrees, 35 mm.  
-Sound: Leaves close and loud. Swifts pass over, left to right.  
-Voice, 1:22.8: *The military wanted the houses small and set apart, so that trees could hide them.*  
+Above the villas, their gardens and the trees between them.  
+Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
+  
+Caption, 2:40 to 2:47: *Military rules wanted the houses small, scattered and screened by trees. That was camouflage, and it gave Portolago its gardens.*  
 Facts: F17
 
-### 11 · 1:30–1:37 · 7 s, 8.36
+### 19 · 2:48 · 6 s
 
-**Caserma Regina: the forecourt, the base of the memorial, the three dark doors**  
-Light: Front lit from the side. The top of the frame cuts above the stone base, so the figure is never seen.  
-Camera: Locked, 1.1 m high, 40 mm.  
-Sound: Hammering stops for these seven seconds. Wind on stone.  
-Title (silent version only), 1:31: The Unknown Soldier, in bronze  
-Voice, 1:30.8: *A bronze Unknown Soldier stood in front of the infantry barracks.*  
-Facts: F18, F19
+A kitchen in the workers' houses in the afternoon.  
+Hour: 15:30. Lens: 20 mm.
 
-### 12 · 1:37–1:50 · 13 s, 10.06
+### 20 · 2:54 · 11 s
 
-**The curved row of shops on Via Querini Stampalia, sign by sign**  
-Light: Morning sun on the roadway. The canopy keeps its shadow on the shops, and the cement throws light back up to the signs.  
-Camera: Walk along the row, 18 m in 13 s, 1.6 m high, 32 mm, looking ahead to the signs.  
-Sound: Roller shutters go up one at a time, each a little further away. Footsteps on cement. The voice reads the signs in the order they hang, one every 1.5 s.  
-Voice, 1:37.6: *Mescita. Calzolaio. Frutta e verdura. Salsamenteria. Merceria. Emporio. Tabacchi e sali. Panificio.*  
-Facts: F20, F21
+The infantry barracks. Sailors march out past the camera.  
+Hour: 14:36. Lens: 28 mm. Comes up from black.
+  
+Caption, 2:55 to 3:04: *Most of the people you passed wore uniform. In the summer of 1933 about eight hundred airmen arrived with their families.*  
+Facts: F07
 
+### 21 · 3:05 · 6 s
 
-## One day · 1:50–2:38
+A dormitory, beds made, morning.  
+Hour: 9:36. Lens: 24 mm.
 
-### 13 · 1:50–1:57 · 7 s, 10.12
+### 22 · 3:10 · 18 s
 
-**Market clock tower from the south, the brick face and the white**  
-Light: Sun from the south-east. Both dials legible. The hands read ten past ten.  
-Camera: Tilt from the arcade to the clock, 40 mm.  
-Sound: The tick is close now. The movement can be heard as well.  
-Title (silent version only), 1:51: Rodolfo Petracco and Armando Bernabiti, / architects  
-Voice, 1:51.2: *Rodolfo Petracco and Armando Bernabiti drew most of the town.*  
-Facts: F22, F77
+The evening walk. The camera goes along the promenade while the town goes by in front of the sea.  
+Hour: 17:36. Lens: 62 mm. Dissolve, 1.0 s.
+  
+Caption, 3:12 to 3:20: *Years later, people remembered generators, saws and hammers all day, and serenades at night.*  
+Facts: F76
 
-### 14 · 1:57–2:07 · 10 s, 11.18
+### 23 · 3:28 · 6 s
 
-**Inside the market ring: sixteen columns and a circle of sky**  
-Light: The sun through the opening lays a bright oval across the floor.  
-Camera: Walk round the ring, 7 m in 10 s, 1.6 m high, 24 mm. The oval stays at frame centre.  
-Sound: Swifts, loud, inside the ring. Footsteps on terrazzo with a short round echo.  
-Voice, 2:00.5: *The plan was for some twelve hundred Italians.*  
-Facts: F23, F25
+She stands at the sea wall, looking out.  
+Hour: 17:42. Lens: 85 mm.
 
-### 15 · 2:07–2:21 · 14 s, 11.48
+### 24 · 3:34 · 9 s
 
-**Albergo Roma: the loggia, then the open door of the billiard room**  
-Light: Hard noon outside. Inside, green baize lit by one window.  
-Camera: Dolly along the loggia, 8 m in 14 s, slowing at the door, 1.6 m high, 32 mm.  
-Sound: One billiard ball touches another. A shutter knocks. Halyards on the quay.  
-Title, 2:08: 21 April 1938 / The Albergo Roma opens  
-Voice, 2:12.0: *This is the light of that day. Some of the town was finished later. Some of it was never built.*  
-Facts: F26, F27, F28
-
-### 16 · 2:21–2:29 · 8 s, 12.30
-
-**The cinema auditorium, empty, house lights up**  
-Light: Wall lamps and high windows. Cream walls, red curtain, the screen white and waiting.  
-Camera: Slow push toward the screen, 3.7 m in 8 s, 20 mm.  
-Sound: Projector claw and motor behind a wall, being tested. No film sound.  
-Voice, 2:21.7: *The cinema opened that October. Governor De Vecchi made the speech from the hotel balcony.*  
+The cinema with its lamps on, people going in.  
+Hour: 18:45. Lens: 26 mm.
+  
+Caption, 3:35 to 3:42: *The cinema opened in October 1938 with a speech from the hotel balcony. After that came the films.*  
 Facts: F29
 
-### 17 · 2:29–2:38 · 9 s, 9.24
+### 25 · 3:42 · 7 s
 
-**School: the ring court, tilting up to the sky (school-3-court)**  
-Light: Morning sun on one side of the ring, shade on the other.  
-Camera: As keyed in moves.py: forward and up in 9 s, 20 to 18 mm.  
-Sound: Swifts. One pair of footsteps crosses the tiles and stops.  
-Voice, 2:29.8: *An Orthodox chapel, Our Lady of the Lake, had stood where this court was made.*  
-Facts: F30
+The market arches after dark. Two people leave together.  
+Hour: 18:33. Lens: 30 mm. Dissolve, 1.0 s.
 
+### 26 · 3:49 · 9 s
 
-## Autumn 1943 · 2:38–3:27
+The church, whole.  
+Hour: 15:18. Lens: 28 mm. Comes up from black.
+  
+Caption, 3:50 to 3:57: *In October 1940 British bombs hit the church, finished only the year before. The Italians counted thirty-four dead.*  
+Facts: F28 F80
 
-### 18 · 2:38–2:46 · 8 s, 13.30
+### 27 · 3:57 · 9 s
 
-**A flat on Viale Impero: the table with an officer's cap on it, the wireless, three closed doors**  
-Light: Afternoon sun through the bay on to the table top.  
-Camera: Walk toward the wireless, 0.6 m in 8 s, 1.55 m high, 20 mm.  
-Sound: The outside world is shut off: no swifts, no wind. Tick through the wall. A wireless being tuned.  
-Voice, 2:38.4: *On 8 September 1943 the armistice was announced. British troops came to help hold the island.*  
-Facts: F31
+The square at nightfall, empty.  
+Hour: 18:48. Lens: 28 mm. Dissolve, 1.0 s.
+  
+Caption, 3:58 to 4:05: *On the evening of 8 September 1943 the wireless said that Italy was out of the war. The Greek churches rang their bells until late.*  
+Facts: F81
 
-### 19 · 2:46–2:58 · 12 s, 13.42
+### 28 · 4:06 · 8 s
 
-**A workers' kitchen: the table laid, a chair, the wall**  
-Light: Sun from one window on the cloth.  
-Camera: Push toward the table and the wall behind it, 0.4 m in 12 s, 20 mm.  
-Sound: Orthodox chant, one voice over a held note, through the wall. At 10.5 s a siren begins to climb. Chant and tick stop on the cut.  
-Title, 2:46: Sunday 26 September 1943  
-Title (silent version only), 2:51: The liturgy from Athens, on a ship’s wireless  
-Voice, 2:47.4: *On a Greek destroyer in the bay, petty officers found the liturgy from Athens on the wireless.*  
-Facts: F32
+THE FIXED FRAME. British soldiers and Italian sailors.  
+Hour: 10:12. Lens: 26 mm.
+  
+Caption, 4:06 to 4:13: *September 1943. British troops land, and for two months they and the Italians hold the town together.*  
+Facts: F31 F82
 
-### 20 · 2:58–3:07 · 9 s, 13.54
+### 29 · 4:14 · 9 s
 
-**The bay, flat and empty**  
-Light: Hard white light, the water almost without colour. No ship, no smoke.  
-Camera: Locked, the frame of shot 1, 35 mm.  
-Sound: Four seconds of nothing at all. Then one halyard. The surf does not come back until shot 23.  
-Title (silent version only), 3:02: The destroyer Vasilissa Olga / was sunk in this bay  
-Voice, 3:03.0: *The Vasilissa Olga was sunk that morning.*  
-Facts: F33
+A sprig of basil tied with thread, on the sea wall. A destroyer's morning.  
+Hour: 8:24. Lens: 50 mm.
+  
+Caption, 4:15 to 4:22: *26 September. A mother sent her nine-year-old out to a Greek destroyer in the bay, with a sprig of basil for its flag.*  
+Facts: F83
 
-### 21 · 3:07–3:15 · 8 s, 14.06
+### 30 · 4:21 · 10 s
 
-**Market clock, the west dial, close**  
-Light: Sun on the dial from the right. The hands still read ten past ten.  
-Camera: Locked, 135 mm.  
-Sound: Wind only. The tick is missing.  
-Voice, 3:08.0: *People say the first bomb stopped the market clock. No record of it has been found.*  
-Facts: F34
+The bay of the first shot, at noon, with nothing on it.  
+Hour: 13:54. Lens: 35 mm. Dissolve, 1.2 s.
+  
+Caption, 4:23 to 4:30: *The bombers came that morning. The boy swam ashore with a burnt hand; some seventy of the crew died. On a wall above the bay a sentry pencilled “memorable day, air raid”.*  
+Facts: F33 F83 F89
 
-### 22 · 3:15–3:27 · 12 s, 14.36
+### 31 · 4:31 · 9 s
 
-**Town hall and Casa del Fascio, whole, with the seaward wing**  
-Light: West face in full sun. The wing carries the same light and the same shadows as the rest.  
-Camera: Dolly along the wing toward the round corner, 8 m in 12 s, 1.6 m high, 32 mm.  
-Sound: Wind. A low note enters, almost below hearing.  
-Title, 3:15: 16 November 1943 / The garrison surrenders  
-Voice, 3:20.5: *This wing of the town hall was destroyed, and never rebuilt.*  
-Facts: F35, F36
+A corridor in the naval hospital. A nurse walks away.  
+Hour: 16:18. Lens: 24 mm.
+  
+Caption, 4:32 to 4:40: *The hospital was bombed as well. In the tunnel beside it, one surgeon’s staff treated Italians, British, Germans and islanders.*  
+Facts: F84
 
+### 32 · 4:39 · 9 s
 
-## Uses · 3:27–4:34
+From the tower: small pale specks coming down beyond the hill.  
+Hour: 6:54. Lens: 50 mm. Dissolve, 1.0 s.
+  
+Caption, 4:40 to 4:48: *At dawn on 12 November the Germans came by sea, and then from the sky. The battle for the island took five days.*  
+Facts: F35 F85
 
-### 23 · 3:27–3:35 · 8 s, 15.00
+### 33 · 4:47 · 9 s
 
-**A workers' house on the waterfront: heavy parapet outside, a bare room inside**  
-Light: West sun through the open door, a long rectangle on the tiles.  
-Camera: Walk over the threshold, 3 m in 8 s, 1.6 m high, 28 mm.  
-Sound: Surf returns, through the door. A tile is set down on tiles.  
-Voice, 3:27.4: *Under the British, by local account, empty buildings were stripped for iron and roof tiles.*  
-Facts: F39, F40
+The barracks roof at first light. A flag comes down.  
+Hour: 6:12. Lens: 60 mm. Dissolve, 1.0 s.
+  
+Caption, 4:48 to 4:56: *On the last morning the Italian flag was still up over the barracks. Sailors climbed to bring it down before the Germans could.*  
+Facts: F86
 
-### 24 · 3:35–3:42 · 7 s, 15.18
+### 34 · 4:56 · 8 s
 
-**San Francesco, from the south-west, the front in shade**  
-Light: West wall and belfry in sun. The door is dark.  
-Camera: Dolly left, 3.5 m in 7 s, 1.6 m high, 32 mm.  
-Sound: Pines. Footsteps on stone stop at the door.  
-Title, 3:35: 7 March 1948 / Leros joins Greece. The town is called Lakki.  
-Voice, 3:38.6: *The Catholic church became St Nicholas.*  
-Facts: F41, F42, F43
+THE FIXED FRAME. German soldiers.  
+Hour: 7:36. Lens: 26 mm.
+  
+Caption, 4:57 to 5:04: *16 November 1943. The Germans take Leros, and keep it until the war in Europe is over.*  
+Facts: F35 F87
 
-### 25 · 3:42–3:53 · 11 s, 15.30
+### 35 · 5:03 · 9 s
 
-**The belfry against the sky**  
-Light: Warm sun on one side of the frame of the tower, blue shade on the other.  
-Camera: Locked, 70 mm, looking up.  
-Sound: Wind stops at 6.5 s. At 7.5 s the bell strikes once. Its decay runs through the next shot.  
-Title (silent version only), 3:44: They say the soldier was melted down / to make a bell  
-Voice, 3:42.4: *It is said that the bronze soldier went to the foundry and came back as a bell.*  
-Facts: F19, F44
+A loaf in a cloth on a wall.  
+Hour: 16:48. Lens: 50 mm. Dissolve, 1.0 s.
+  
+Caption, 5:04 to 5:12: *For five days they gave their Italian prisoners nothing to eat. The islanders, who had almost nothing, fed them.*  
+Facts: F88
 
-### 26 · 3:53–4:04 · 11 s, 14.36
+### 36 · 5:11 · 9 s
 
-**Sailors' barracks, the long sea front**  
-Light: Sun rakes along the wall from the west and picks out each window hood.  
-Camera: Dolly along the front, 9 m in 11 s, 1.6 m high, 32 mm. The far end is never reached.  
-Sound: Bell dying away. From 3 s, many boots on gravel, in step, heard through the building.  
-Title (silent version only), 3:56: 1949 / A technical school for boys, run by the army  
-Voice, 3:55.2: *In 1949 the naval barracks became a school for boys, many from the losing side of the civil war.*  
-Facts: F45
+The town hall with its seaward wing, and then without it.  
+Hour: 15:36. Lens: 26 mm. Dissolve, 1.0 s.
+  
+Caption, 5:12 to 5:20: *The town hall lost its seaward wing. Nobody has ever put it back.*  
+Facts: F36
 
-### 27 · 4:04–4:13 · 9 s, 16.00
+### 37 · 5:20 · 8 s
 
-**A long upper room in the barracks, beds made, windows on one side**  
-Light: Morning sun off cream walls and a pale green dado. Beds made, nobody in them. Sailors' jumpers hang at the heads.  
-Camera: Walk along the beds, 1.1 m in 9 s, 1.6 m high, 24 mm.  
-Sound: A ship's engine idling in the bay, through glass. No voices.  
-Title (silent version only), 4:05: 1958 / The first psychiatric patients arrive by sea  
-Voice, 4:05.0: *In 1958 psychiatric patients came by sea, the first of thousands.*  
-Facts: F47, F48
+THE FIXED FRAME. Two children run through it.  
+Hour: 11:54. Lens: 26 mm. Comes up from black.
+  
+Caption, 5:21 to 5:28: *On 7 March 1948 Leros became Greek, and Portolago became Lakki.*  
+Facts: F41 F42
 
-### 28 · 4:13–4:23 · 10 s, 16.36
+### 38 · 5:27 · 11 s
 
-**West wall of the naval warehouse at Gonia, high windows**  
-Light: The wall is orange. The shadow of a eucalyptus moves on it.  
-Camera: Locked, square to the wall, 50 mm.  
-Sound: A reed, like a mouth organ played softly by someone who does not want to be heard. Four notes, then again.  
-Title (silent version only), 4:14: 1967 / Political prisoners  
-Voice, 4:14.2: *After the coup of 1967 about twelve hundred political prisoners were held in barracks at Lakki.*  
-Facts: F50, F51
+The long corridor of the barracks.  
+Hour: 16:54. Lens: 24 mm. Dissolve, 1.0 s.
+  
+Caption, 5:28 to 5:37: *The barracks held a school for boys the state wanted to correct, then an asylum, then political prisoners. In 1989 a newspaper called Leros “Europe’s guilty secret”.*  
+Facts: F45 F48 F50 F54
 
-### 29 · 4:23–4:34 · 11 s, 16.54
+### 39 · 5:37 · 9 s
 
-**The upper gallery of the naval hospital, doors along one side**  
-Light: Low sun through the whole row of windows, laid along the floor.  
-Camera: Walk, 4 m in 11 s, 1.6 m high, 24 mm.  
-Sound: Footsteps on terrazzo. They stop two seconds before the shot does. Bowed metal.  
-Voice, 4:23.4: *A visitor in the early 1980s counted two doctors. In 1989 the newspapers came, and slowly the wards began to empty.*  
-Facts: F53, F54, F55, F73
-
-
-## Drawings · 4:34–4:55
-
-### 30 · 4:34–4:42 · 8 s, 17.12
-
-**The ginnasio of 1938: the prow, the porthole, the long glazed side**  
-Light: Same evening sun as the rest. The building is bare white plaster, with no paint and no glass.  
-Camera: Orbit 20 degrees around the prow, 6 m in 8 s, 1.6 m high, 28 mm.  
-Sound: No natural sound. Piano alone.  
-Title, 4:35: Drawn, and never built  
-Voice, 4:35.6: *A secondary school, 1938. The classes stayed above the market.*  
+An empty plot. The school that was never built stands up on it.  
+Hour: 17:12. Lens: 26 mm. Dissolve, 1.2 s.
+  
+Caption, 5:38 to 5:45: *Some of it stayed on paper. This secondary school was drawn in 1938 and never built. Here it is.*  
 Facts: F58
 
-### 31 · 4:42–4:47 · 5 s, 17.18
+### 40 · 5:45 · 9 s
 
-**The airmen's buildings Di Fausto drew for Lepida in 1923**  
-Light: Bare white plaster again, on open ground.  
-Camera: Locked, square to the front, 50 mm.  
-Sound: No natural sound. Piano alone.  
-Voice, 4:43.0: *Lepida, 1923.*  
-Facts: F59
+The hotel and the cinema at dusk, lit.  
+Hour: 18:27. Lens: 28 mm. Dissolve, 1.0 s.
+  
+Caption, 5:46 to 5:53: *The cinema shows films again. The hotel has been restored and given to the town.*  
+Facts: F63 F67
 
-### 32 · 4:47–4:55 · 8 s, 17.30
+### 41 · 5:54 · 17 s
 
-**Officers' club at the round landing, in full colour**  
-Light: Late sun through the loggias. The sea is behind.  
-Camera: Dolly toward the landing, 5 m in 8 s, 1.6 m high, 32 mm.  
-Sound: Surf comes back at once, close. The piano stops.  
-Voice, 4:47.9: *The officers' club has gone. The memorial to the Vasilissa Olga stands in its place.*  
-Facts: F60, F61
-
-
-## Evening · 4:55–5:54
-
-### 33 · 4:55–5:06 · 11 s, 17.54
-
-**School, rising and pulling back (school-6-dusk)**  
-Light: Last sun on the arches, warm. Two classroom windows are lit.  
-Camera: As keyed in moves.py: back and up in 11 s, 28 to 30 mm.  
-Sound: Small running feet on cement tiles, in and out of time. No voices.  
-Voice, 4:56.2: *The school is still a school. The children learn Greek dances in the court.*  
+The round court of the school from above, a ring of dancers. The camera climbs until the bay is in the picture.  
+Hour: 17:00. Lens: 20 mm. Comes up from black.
+  
+Caption, 5:56 to 6:02: *Children still go to Petracco’s school. In the round court they learn Greek dances.*  
 Facts: F62
+  
+Caption, 6:04 to 6:10: *The empire that built the town had lost it within ten years. The town is still there.*  
+Facts: F14 F35
 
-### 34 · 5:06–5:14 · 8 s, 18.12
+### 42 · 6:10 · 11 s
 
-**Albergo Roma from the quay, lamps on**  
-Light: The sun has left the walls. Globes lit along the front, sky pale green.  
-Camera: Locked, 40 mm.  
-Sound: Swifts, the last of them, high. A shutter closes.  
-Title (silent version only), 5:07: 2026 / The hotel is reported restored  
-Voice, 5:08.0: *In July 2026 the hotel was reported restored.*  
-Facts: F63, F64
+The bay of the first shot at night.  
+Hour: 19:06. Lens: 35 mm. Dissolve, 1.5 s.
+  
+Caption, 6:11 to 6:19: *About two thousand people live in Lakki now. The light has not changed.*  
+Facts: F71
 
-### 35 · 5:14–5:23 · 9 s, 18.30
+### End · 6:21 · 10 s
 
-**Market: the arch under the tower, a lit window at the third floor**  
-Light: Sunset sky through the arch. The brick is whole.  
-Camera: Tilt from the arch to the window, 35 mm.  
-Sound: Wind in the ring. Pages, or a pigeon.  
-Voice, 5:14.8: *The arch under the clock has cracked. A library has been proposed for the tower.*  
-Facts: F65, F66
-
-### 36 · 5:23–5:28 · 5 s, 18.48
-
-**Cinema front, doors open, foyer lit**  
-Light: Blue dusk outside, yellow inside. Light falls on the pavement.  
-Camera: Locked, 35 mm.  
-Sound: The projector again, no longer behind a wall.  
-Voice, 5:24.2: *The cinema shows films again.*  
-Facts: F67
-
-### 37 · 5:28–5:37 · 9 s, 19.06
-
-**The bay from the quay, the frame of shots 1 and 20**  
-Light: Almost night. A row of small white lights has come on across the water at Lepida. Nothing else in the film is modern.  
-Camera: Locked, 35 mm.  
-Sound: Surf. A generator hum, just audible, from the far shore.  
-Title (silent version only), 5:30: Lepida, across the bay / A camp for asylum seekers  
-Voice, 5:29.0: *The lights across the bay are a camp for people who came by sea to ask for asylum.*  
-Facts: F68, F69
-
-### 38 · 5:37–5:51 · 14 s, 19.24
-
-**The town from the water, the frame of shot 3**  
-Light: Night blue. One window lights, then others, unevenly. The end card appears over the dark water.  
-Camera: Locked, 85 mm. Fade to black in the last second.  
-Sound: Surf alone, then a shutter. The strings thin to one note.  
-Title (silent version only), 5:38: Planned for 1,200 / 2,093 at the census of 2021  
-Title, 5:44: The buildings are shown as they were designed. / Some were finished later. Some were never built.  
-Voice, 5:37.6: *Portolago was planned for twelve hundred. At the last census Lakki had 2,093 people.*  
-Facts: F23, F71
-
-### 39 · 5:51–5:54 · 3 s
-
-**Black**  
-Sound: The tower clock: two ticks, at 0.5 s and 2.5 s. End.  
-Voice: none  
-
-## For whoever renders it
-
-* **8,496 frames.** 15 of the 38 shots are locked off, 133 seconds in all. If time is short, render each of those once and move only the water, the leaf shadows or the curtain.
-* **Repeated frames.** Shots 1, 20 and 37 share one camera. So do 3 and 38. Set them once, exactly.
-* **Study models are enough** in shots 3, 4, 6, 10, 30, 31 and 38, where the buildings are far off, in half light or meant to look unpainted. Every other shot needs the full detail of the school.
-* **The clock** reads ten past ten in shot 13 and again in shot 21. In shots 3, 34, 35 and 38 keep the dials out of view or too dark to read.
-* **Casa del Balilla.** The drawing puts fasces on the corner. Leave them as drawn and small in the frame.
-* **Shot 11.** Nobody has traced what the bronze soldier looked like. Keep him above the top of the frame.
-* **Shot 22.** The lost wing is partly inferred. `data/atlas/drawings.md`, under 22W, says which parts.
-* **Shot 28.** The wall belongs to the naval warehouse. The prisoners at Lakki were in other barracks, so this picture must never carry a caption that says otherwise.
-* **Clothes.** Nobody appears, but what people wore does: a cap on a table, an apron on a door, jumpers over the beds, school smocks on pegs. Each is ordinary Italian dress of the 1930s. No photograph shows any of it in these rooms, so no caption may say so.
-* **Shots 30 and 31.** Put both buildings on open ground. The film does not claim a site for them.
-* **Shot 37.** The camp is a row of lights and nothing more. Its real night lighting was not seen.
-
-## Open questions
-
-Check these before release. `facts.csv` has the sources and the disagreements.
-
-1. **Malaria.** No source for malaria at Lakki was found. The film speaks of standing water.
-2. **The hotel.** Two newspapers report it restored and handed over in July 2026. No opening date or certificate was found, so the film says "reported". If the municipality confirms it, say *The hotel was restored in 2026.*
-3. **The library in the tower.** One undated local report, with no sign of funding. The film says "proposed".
-4. **The soldier and the bell.** Hearsay, from one local writer. Keep "it is said" in every language.
-5. **The clock.** A local story with no record behind it. The film's hour is invented.
-6. **The name.** Porto Lago is credited to Governor Lago by some and to the lake-like bay by others. No act renaming the town Lakki was found.
-7. **The population.** The plan for 1,200 is documented. Figures of 7,500 or more for 1936 are not, and are left out.
-8. **The chapel.** Demolished for the school, or built into it. The voice says only that it stood there.
-9. **The two decrees** in shot 5 rest on one scholarly article and covered all the Dodecanese.
+Black.  
+*The buildings are shown as their architects designed them. The people are imagined.*  
+*Architects: Rodolfo Petracco and Armando Bernabiti, 1933–1943.*  
+*Figures from MakeHuman, moved by the CMU Graphics Lab motion capture database.*

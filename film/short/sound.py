@@ -1,14 +1,10 @@
-"""Pleasant and Smiling: the whole soundtrack, 5:54, 48 kHz, 24-bit stereo.
+"""The instruments, the rooms and the natural sounds of the film, 48 kHz stereo.
 
-    python sound.py out.wav            the film without a spoken voice
-    python sound.py out.wav --stems    also out-music.wav, out-nature.wav and out-effects.wav, which add up to it
-    python sound.py out.wav --part 50 70    only the cues that touch those seconds, for tuning
-
-Python 3.10 or later and NumPy. Every sound is made here from numbers: no samples, no fonts, no recordings.
-The cue sheet is sound.md. Levels there are the RMS of each part on its own, before the master.
+Python 3.10 or later and NumPy. Every sound is made here from numbers: no samples, no recordings.
+score.py decides what is heard and when. Levels are the RMS of each part on its own, before the master.
 """
 
-import sys
+import tempfile
 import time
 import wave
 import zlib
@@ -16,9 +12,7 @@ import zlib
 import numpy as np
 
 FS = 48000
-LENGTH = 354.0
 TAU = 2 * np.pi
-PROMISE = [("A4", 0.0, 1.5), ("D5", 1.5, 0.5), ("C5", 2.0, 2.0), ("G4", 4.0, 3.0)]
 
 
 # Small tools
@@ -1345,322 +1339,6 @@ def cue(name, stem, start, end, make, level, edge=(0.03, 0.03)):
     CUES.append((name, stem, start, end, make, level, edge))
 
 
-def notes(start, items):
-    return [(t - start, n, g, h) for t, n, g, h in items]
-
-
-def score_music():
-    def play(name, start, end, items, level, room=None, wet=1.0, after=None, edge=(0.01, 0.4)):
-        def make(rng):
-            loose = [(t - start + rng.normal(0, 0.009), n, g, h) for t, n, g, h in items]
-            x = piano(end - start, loose, rng, room() if room else None, wet)
-            return after(x) if after else x
-
-        cue(name, "music", start, end, make, level, edge)
-
-    def draw(name, start, end, lines, level, edge=(0.01, 0.05)):
-        cue(
-            name,
-            "music",
-            start,
-            end,
-            lambda rng: strings(end - start, [(n, a - start, b - start, *r) for n, a, b, *r in lines], rng),
-            level,
-            edge,
-        )
-
-    # 0:21 to 0:52. D without a third.
-    play("first notes", 21.9, 32, [(22, "D3", 0.95, 5.5), (24, "A4", 0.8, 5.0)], -30)
-    cue(
-        "drone in D",
-        "music",
-        21,
-        57,
-        lambda rng: drone(36, [("D2", 1.0), ("A2", 0.62)], rng),
-        [(21, -80), (23, -56), (27, -42), (51, -42), (57, -70)],
-        (1.5, 2.0),
-    )
-    play(
-        "one to a bar",
-        29.9,
-        53.9,
-        [(30, "A3", 0.9, 3.6), (34, "C4", 0.8, 3.6), (38, "B3", 0.85, 3.6), (42, "D4", 0.85, 3.7), (46, "E4", 0.8, 4.6)],
-        -34,
-    )
-    # 0:54. The promise.
-    play(
-        "the promise",
-        53.9,
-        64,
-        [(54, "A4", 1.0, 1.55), (55.5, "D5", 0.78, 0.62), (56, "C5", 0.92, 2.1), (58, "G4", 0.86, 3.5)],
-        -26,
-    )
-    draw("under the promise", 55.9, 65, [("D3", 56, 63.6, 1.0), ("A3", 56.3, 63.8, 0.8), ("F4", 56.7, 63.4, 0.62)], -34)
-    # 1:02. One chord to a bar.
-    bars = [
-        ("D2", "A2 F3", "A3", "D4"), ("F2", "C3", "A3 B3", "E4"), ("C2", "G2 E3", "D4", "G3"), ("G2", "D3", "B3 D4", "A4"),
-        ("D2 A2", "F3", "A3", "D4"), ("F2", "C3 A3", "E4", "B3"), ("C2 G2", "E3", "G3", "D4"),
-    ]  # fmt: skip
-    swell = [0.72, 0.8, 0.86, 1.0, 0.9, 0.86, 0.74]
-    items = []
-    for b, bar in enumerate(bars):
-        for beat, group in enumerate(bar):
-            for k, note in enumerate(group.split()):
-                at = 62 + 4 * b + beat
-                hold = min(3.9 - beat, 90 - at - 0.35)
-                items.append((at + 0.022 * k, note, swell[b] * (0.62, 0.42, 0.5, 0.58)[beat] * (1 - 0.18 * k), max(hold, 0.8)))
-    play("quiet crotchets", 61.9, 91.5, items, -28, edge=(0.01, 0.6))
-    tops = [
-        ("D4", 62, 66.6),
-        ("E4", 65.4, 70.6),
-        ("D4", 69.4, 74.6),
-        ("A4", 73.4, 78.4),
-        ("D4", 77.2, 82.6),
-        ("E4", 81.4, 86.6),
-        ("D4", 85.4, 90.4),
-    ]
-    draw("the top note", 61.9, 91, [(n, a, b, 0.62 if n == "A4" else 0.9) for n, a, b in tops], -34, (0.01, 0.2))
-    # 1:31. The soldier's note, planted.
-    cue("the note A", "music", 90.6, 100, lambda rng: metal(9.4, [("A3", 0.4, 5.6, 2.2, 0.15)], rng), -38, (0.05, 0.8))
-    # 1:37. The street, thinning.
-    items = [
-        (98, "F2", 0.62, 3.8), (98.02, "C3", 0.45, 3.7), (99, "A3", 0.46, 2.8), (100, "B3", 0.5, 1.9), (101, "E4", 0.56, 3.5),
-        (102, "F2", 0.52, 3.8), (103, "A3", 0.4, 2.8), (105, "E4", 0.48, 3.4), (106, "C3", 0.42, 3.8), (108, "B3", 0.4, 3.0), (109, "E4", 0.3, 2.6),
-    ]  # fmt: skip
-    play("shops", 97.8, 112.5, items, -30)
-    # 1:50. The fullest chord. The bows change one at a time.
-    full = [("F2", 0.8, 0.0), ("C3", 0.85, 0.15), ("A3", 0.75, 0.3), ("E4", 0.6, 0.5), ("G4", 0.45, 0.8), ("B4", 0.34, 1.1)]
-    lines = []
-    for k, (n, g, wait) in enumerate(full):
-        turn = 117.2 + 1.15 * ((k * 5) % 6) * 0.8
-        lines += [(n, 109.8 + wait, turn + 1.0, g), (n, turn - 1.0, 127.4 - 0.25 * k, g * 0.92)]
-    draw("the fullest chord", 109.5, 128, lines, -27, (0.05, 0.2))
-    play("broken off, market", 119.9, 126.2, [(120, "A4", 1.0, 1.55), (121.5, "D5", 0.78, 0.62), (122, "C5", 0.9, 1.9)], -29)
-    # 2:07. A dance, from another floor.
-    dance = []
-    for start in (128, 136):
-        for at, n, g, h in [
-            (0, "D2", 0.62, 1.6), (1, "F3", 0.32, 0.7), (1.02, "C4", 0.32, 0.7), (2, "A2", 0.5, 1.4), (3, "F3", 0.3, 0.7), (3.02, "C4", 0.3, 0.7),
-            (4, "G2", 0.6, 1.6), (5, "F3", 0.32, 0.7), (5.02, "B3", 0.32, 0.7), (6, "D3", 0.46, 1.4), (7, "F3", 0.3, 0.7), (7.02, "B3", 0.3, 0.6),
-            (0.5, "E4", 0.52, 0.7), (1.34, "F4", 0.5, 0.5), (1.67, "E4", 0.42, 0.4), (2, "C4", 0.6, 1.7), (4, "D4", 0.58, 1.1), (5.34, "E4", 0.42, 0.5), (5.67, "F4", 0.46, 0.4), (6, "D4", 0.56, 1.5),
-        ]:  # fmt: skip
-            if start + at < 140.4:
-                dance.append((start + at, n, g * (0.94 if start > 130 else 1), h))
-    floor_above = lambda: chamber("floor above", (7, 9, 3.3), 1.1, away=5, bright=0.4, level=2)
-    play("a dance on another floor", 127.9, 141.2, dance, -32, floor_above, 1.6, lambda x: lowpass(x, 1800, 2), (0.01, 0.25))
-    # 2:29. The school court.
-    play(
-        "broken off, school",
-        149.9,
-        158.4,
-        [
-            (150, "D3", 0.55, 4.6),
-            (150.03, "A2", 0.34, 4.4),
-            (150, "A4", 0.95, 1.55),
-            (151.5, "D5", 0.74, 0.62),
-            (152, "C5", 0.86, 2.0),
-        ],
-        -30,
-        edge=(0.01, 0.5),
-    )
-    # 3:15. No beat from here on.
-    cue(
-        "drone in E",
-        "music",
-        195,
-        228,
-        lambda rng: drone(33, [("E1", 0.55), ("E2", 1.0)], rng),
-        [(195, -80), (197, -50), (200, -36), (220, -37), (224, -46), (228, -80)],
-        (1.5, 1.0),
-    )
-    cue("the note B", "music", 200.6, 211, lambda rng: metal(10.4, [("B3", 0.4, 6.4, 2.7, -0.2)], rng), -38, (0.05, 0.8))
-    draw(
-        "the open door",
-        209.6,
-        220.8,
-        [("E3", 210, 219.6, 1.0), ("B3", 210.7, 219.3, 0.75), ("F4", 212.1, 218.2, 0.5)],
-        -36,
-        (0.01, 0.6),
-    )
-    # 3:49.5. The bell.
-    cue("bell", "music", 229.5, 245.5, lambda rng: bell(16, rng), "bell", (0, 1.0))
-    draw(
-        "out of the bell",
-        234.8,
-        247,
-        [("A3", 235, 245.6, 1.0, 4.0, 2.4), ("C4", 235.9, 246.1, 0.8, 4.0, 2.8), ("E4", 236.8, 244.9, 0.6, 4.0, 2.2)],
-        -38,
-        (0.01, 0.4),
-    )
-    play("two notes", 244.6, 255.4, [(245.3, "E4", 0.9, 4.4), (250.25, "C4", 0.85, 3.6)], -32, edge=(0.01, 0.7))
-    # 4:14. The reed.
-    tune = [("D4", 0.0, 0.93, 0.8), ("F4", 0.98, 1.78, 0.92), ("E4", 1.83, 2.96, 0.86), ("A3", 3.13, 4.36, 0.72),
-            ("D4", 4.93, 5.75, 0.74), ("F4", 5.79, 6.77, 0.84), ("E4", 6.83, 7.76, 0.76), ("A3", 7.98, 9.45, 0.6)]  # fmt: skip
-    cue(
-        "reed",
-        "music",
-        253.9,
-        265.4,
-        lambda rng: reed(11.5, [(n, a + 0.3, b + 0.3, g) for n, a, b, g in tune], rng),
-        -32,
-        (0.02, 0.8),
-    )
-    cue(
-        "the notes E and F",
-        "music",
-        263.2,
-        274,
-        lambda rng: metal(10.8, [("E4", 0.4, 5.9, 2.0, -0.3), ("F4", 3.9, 9.0, 1.8, 0.3)], rng),
-        -34,
-        (0.05, 0.9),
-    )
-    # 4:34. The promise, complete.
-    items = [
-        (274.55, "D3", 0.52, 5.2), (274.6, "A4", 1.0, 2.2), (276.62, "D5", 0.82, 1.0), (277.44, "C#5", 0.95, 2.7), (277.5, "A2", 0.5, 5.2), (278.63, "E3", 0.36, 4.0),
-        (280.02, "G4", 0.9, 3.05), (281.19, "A3", 0.34, 1.9), (283.0, "F#4", 0.84, 3.6), (283.05, "D2", 0.46, 3.6), (283.32, "A2", 0.32, 3.4), (284.71, "D3", 0.26, 1.9),
-    ]  # fmt: skip
-    play("the promise, complete", 274.02, 287.25, items, -26, tall_hall, 1.0, None, (0.01, 0.25))
-    # 4:55. Evening.
-    slow_bow = [("D2", 1.0), ("A2", 0.85), ("G3", 0.7), ("B3", 0.6), ("D4", 0.5)]
-    next_bow = [("D2", 1.0), ("A2", 0.85), ("F3", 0.7), ("A3", 0.6), ("E4", 0.46)]
-    lines = [(n, 295.1 + 0.12 * k, 303.2 + 0.1 * k, g) for k, (n, g) in enumerate(slow_bow)]
-    lines += [(n, 302.0 + 0.17 * k, 314.6 - 0.2 * k, g) for k, (n, g) in enumerate(next_bow)]
-    draw("slow bows", 294.9, 315.6, lines, -30, (0.01, 0.4))
-    play(
-        "above the bows",
-        297,
-        314.4,
-        [(297.9, "B4", 0.7, 2.6), (300.74, "A4", 0.8, 3.4), (305.05, "E4", 0.72, 2.9), (308.41, "D4", 0.76, 4.4)],
-        -32,
-        edge=(0.01, 0.8),
-    )
-    lines = [
-        ("D3", 313.4, 321.2, 1.0),
-        ("A3", 313.7, 322.4, 0.8),
-        ("C4", 314.3, 319.6, 0.55),
-        ("D3", 319.8, 328.3, 0.95),
-        ("B3", 320.6, 328.0, 0.62),
-    ]
-    draw("down to two", 313.2, 329, lines, -34, (0.01, 0.3))
-    draw(
-        "the last bows",
-        336.8,
-        351,
-        [("D3", 337, 344.4, 1.0), ("D3", 342.9, 350.2, 0.95, 1.6, 3.2), ("A3", 337.4, 346.3, 0.8)],
-        -34,
-        (0.01, 0.3),
-    )
-    play(
-        "three notes",
-        340.6,
-        350.9,
-        [(341.0, "A4", 0.86, 2.2), (343.08, "D5", 0.68, 1.1), (343.96, "C5", 0.78, 4.4)],
-        -34,
-        edge=(0.01, 1.4),
-    )
-
-
-def score_nature():
-    def air(name, start, end, make, level, edge=(0.4, 0.4)):
-        cue(name, "nature", start, end, lambda rng: make(end - start, rng), level, edge)
-
-    air("first surf", 0, 31, lambda s, r: surf(s, r, 0.9), [(0, -38), (12, -38), (14, -44), (30, -45), (31, -60)], (0.02, 0.8))
-    air(
-        "eucalyptus at dawn",
-        11.6,
-        24.5,
-        lambda s, r: eucalyptus(s, r, 1.0),
-        [(11.6, -62), (13.5, -40), (20.5, -41), (24.5, -70)],
-        (0.4, 1.0),
-    )
-    air("pines behind", 11.6, 25, pines, [(11.6, -66), (15, -47), (20.5, -48), (25, -72)], (0.4, 1.0))
-    air("slipway", 29.9, 40.3, slipway, -41, (0.25, 0.3))
-    air("dry grass", 39.8, 52.4, grass, -45, (0.4, 0.5))
-    air("air, morning", 39.8, 90.2, lambda s, r: wind(s, r, 0.1, 0.3), [(40, -56), (52, -52), (89, -52), (90.2, -60)], (0.8, 0.3))
-    air("quay by the customs house", 61.8, 71.4, lambda s, r: surf(s, r, 0.45), -46, (0.3, 0.4))
-    air("first swifts", 52.3, 62.3, lambda s, r: swifts(s, r, [(2.6, 3, 1), (7.2, 2, -1)], close=60), -46, (0.05, 0.4))
-    air("leaves close", 81.85, 90.15, lambda s, r: eucalyptus(s, r, 1.15, 0.5), -36, (0.12, 0.12))
-    air("swifts over the roofs", 82.2, 90.1, lambda s, r: swifts(s, r, [(4.1, 4, 1)], close=26), -42, (0.05, 0.2))
-    air("wind on stone", 89.95, 97.2, lambda s, r: wind(s, r, 0.9), -41, (0.12, 0.3))
-    air("air, noon", 96.9, 141, lambda s, r: wind(s, r, 0.1, 0.3), [(97, -52), (117, -54), (141, -53)], (0.4, 0.08))
-    ring = lambda: market_ring()
-    air(
-        "swifts in the ring",
-        117.05,
-        127.4,
-        lambda s, r: swifts(s, r, [(1.7, 3, 1), (5.6, 4, -1), (8.4, 2, 1)], ring(), 0.8, 13),
-        -38,
-        (0.05, 0.5),
-    )
-    air("quay by the hotel", 126.9, 141, lambda s, r: surf(s, r, 0.35), -47, (0.4, 0.08))
-    air(
-        "swifts over the school",
-        149,
-        158,
-        lambda s, r: swifts(s, r, [(2.2, 3, -1), (6.9, 2, 1)], court(), 0.6, 24),
-        -42,
-        (0.05, 0.08),
-    )
-    air("air, school", 148.95, 158, lambda s, r: wind(s, r, 0.1, 0.3), -51, (0.1, 0.06))
-    air("air inside the flat", 157.95, 178, lambda s, r: lowpass(wind(s, r, 0.0, 0.2), 200, 1), -57, (0.1, 0.005))
-    air(
-        "wind and no clock",
-        182.02,
-        229.0 - 0.5,
-        lambda s, r: wind(s, r, 1.0, 0.55),
-        [
-            (182, -72),
-            (185, -56),
-            (187.5, -44),
-            (206, -44),
-            (208, -52),
-            (221.5, -49),
-            (223, -43),
-            (227.3, -44),
-            (228.1, -58),
-            (228.5, -90),
-        ],
-        (0.3, 0.25),
-    )
-    air(
-        "surf through the door",
-        206.95,
-        215.6,
-        lambda s, r: tone(surf(s, r, 0.8), [(60, 0), (900, 0), (2500, -7), (9000, -20)]),
-        -40,
-        (0.5, 0.7),
-    )
-    air("pines by the church", 214.7, 222.6, lambda s, r: pines(s, r, 0.55), -39, (0.6, 0.9))
-    air("eucalyptus at Gonia", 252.9, 263.3, lambda s, r: eucalyptus(s, r, 0.45, 0.5), -46, (0.4, 0.5))
-    air("air in the corridor", 262.9, 274.0, lambda s, r: lowpass(wind(s, r, 0.0, 0.25), 260, 1), -56, (0.4, 0.3))
-    air("surf by the landing", 287.0, 295.5, lambda s, r: surf(s, r, 1.2, 0.5, (2.6, 3.9)), -32, (0.03, 0.8))
-    air(
-        "air, evening",
-        294.7,
-        328.2,
-        lambda s, r: wind(s, r, 0.15, 0.3),
-        [(295, -53), (313, -52), (315, -56), (328, -56)],
-        (0.8, 0.4),
-    )
-    air("last swifts", 306.2, 314.2, lambda s, r: swifts(s, r, [(2.0, 2, 1), (5.4, 1, -1)], close=75), -47, (0.05, 0.6))
-    air(
-        "wind in the ring",
-        313.7,
-        323.2,
-        lambda s, r: (lambda x: x + 1.2 * within(x, ring()))(wind(s, r, 1.0, 0.5)),
-        -42,
-        (0.6, 0.2),
-    )
-    air(
-        "surf at night",
-        327.8,
-        351.0,
-        lambda s, r: surf(s, r, 0.85),
-        [(328, -38), (337, -38), (338.5, -40), (347, -41), (350, -52), (351, -75)],
-        (0.3, 0.8),
-    )
-
-
 def market_ring():
     return chamber("market ring", (15, 15, 9), 1.6, away=5, bright=0.6, level=-3, flutter=(0.047, 0.74))
 
@@ -1673,257 +1351,33 @@ def passage():
     return chamber("passage", (1.6, 8, 3.2), 1.2, away=2.5, bright=0.5, level=-1)
 
 
-def score_effects():
-    # The market clock, every two seconds until 2:56. Where it is heard from changes.
-    places = [  # until, level, pan, metres, room, low-pass
-        (52, -46, -0.85, 260, None, None), (90, -45, -0.55, 160, None, None), (97, -43, -0.5, 130, None, None), (110, -44, -0.45, 90, None, None),
-        (117, -34, 0.0, 0, "tower", None), (127, -38, -0.1, 10, "ring", None), (141, -45, -0.6, 120, None, None), (149, -44, -0.5, 20, "hall", 420),
-        (158, -44, 0.55, 130, None, None), (178, -42, -0.35, 5, "flat", 430),
-    ]  # fmt: skip
-    begin = 0
-    for until, level, pan, metres, room, dull in places:
-
-        def make(rng, begin=begin, until=until, pan=pan, metres=metres, room=room, dull=dull):
-            start = max(begin - 0.05, 0)  # a little early, so that no filter cuts into the first tick
-            seconds = min(until + 1.2, 177.9) - start
-            bed = Bed(seconds)
-            for k in range(-(-begin // 2), 89):
-                if 2 * k < until:
-                    bed.put(2 * k - start, tick(rng, k % 2 == 1, 1.0 if metres == 0 else 0.3), pan, rng.uniform(0.86, 1.08))
-            x = bed.dry
-            if room == "tower":
-                x = x + db(-40) * 14 * movement(seconds, rng) * np.max(np.abs(x))
-                x = x + 0.6 * within(x, chamber("tower", (4, 4, 5), 0.8, away=1.5, bright=0.6, level=-4))
-            elif room == "ring":
-                x = lowpass(x, 3000, 1) + within(x, market_ring())
-            elif room == "hall":
-                x = x + within(x, chamber("cinema", (13, 26, 8), 1.1, away=9, bright=0.4, level=-1))
-            elif room == "flat":
-                x = x + within(x, passage())
-            else:
-                x = nearby(distance(x, metres, rng), 16, 0.3, 0.3)
-            return lowpass(x, dull, 2) if dull else x
-
-        cue(f"tick to {until}", "effects", max(begin - 0.05, 0), min(until + 1.2, 177.9), make, level, (0, 0.1))
-        begin = until + until % 2
-
-    def last_ticks(rng):
-        bed = Bed(2.6)
-        for k, at in enumerate((0.1, 2.1)):
-            bed.put(at, tick(rng, k == 1, 0.5), 0.0, 1 - 0.08 * k)
-        return lowpass(bed.dry, 5000, 1)
-
-    cue("two ticks", "effects", 351.4, 354.0, last_ticks, -34, (0.0, 0.05))
-
-    # The mast at Lepida, the customs flagpole, the quay in front of the hotel, and one alone.
-    cue(
-        "halyard at Lepida",
-        "effects",
-        30.4,
-        41,
-        lambda r: halyards(10.6, r, [(1.1, 2, 0.8), (4.73, 3, 1.0), (8.05, 2, 0.6)], 1.0, 0.45, 25),
-        -42,
-    )
-    cue(
-        "halyard, customs",
-        "effects",
-        62.2,
-        73,
-        lambda r: halyards(10.8, r, [(0.9, 3, 0.9), (4.55, 2, 0.7), (6.8, 2, 1.0)], 0.93, -0.35, 7),
-        -41,
-    )
-    cue(
-        "halyards by the hotel",
-        "effects",
-        127.6,
-        141,
-        lambda r: distance(halyards(13.4, r, [(1.4, 2, 0.8), (5.5, 3, 1.0), (11.2, 2, 0.7)], 1.09, 0.6, 14), 60, r),
-        -45,
-        (0.01, 0.08),
-    )
-    cue("one halyard", "effects", 182.3, 187, lambda r: halyards(4.7, r, [(0.55, 2, 1.0)], 0.985, 0.25, 22), -38, (0.01, 0.6))
-
-    cue("hammer and saw", "effects", 42, 90, lambda r: building(48, r), [(42, -58), (46, -50), (88, -50), (90, -52)], (0.8, 0.1))
-    cue(
-        "hammer and saw, end",
-        "effects",
-        97,
-        109.6,
-        lambda r: building(12.6, r),
-        [(97, -50), (105, -51), (109.6, -58)],
-        (0.2, 0.8),
-    )
-
-    def upstairs(rng):
-        bed = Bed(4)
-        bed.put(0.35, shutter(rng, True), 0.35)
-        return nearby(bed.dry, 11, 0.4, -0.4)
-
-    cue("a shutter opens", "effects", 71.4, 75.4, upstairs, -38)
-
-    def doors(rng):
-        bed = Bed(7.5)
-        for at, pan, weight, loud in (
-            (0.5, -0.3, 1.0, 1.0),
-            (1.62, 0.25, 0.85, 0.7),
-            (2.41, -0.1, 1.15, 0.85),
-            (4.13, 0.4, 0.9, 0.5),
-        ):
-            bed.put(at, tone(door(rng, weight), [(80, 0), (600, 0), (3000, -6 / loud)]), pan, loud)
-        return bed.heard(chamber("stairs", (2.8, 6, 11), 1.3, away=4, bright=0.5, level=-1))
-
-    cue("four doors", "effects", 76, 83.5, doors, -37, (0.01, 0.5))
-
-    def street(rng):
-        bed = Bed(15)
-        for k in range(10):
-            y, long = roller(rng, 1 - 0.012 * k)
-            y = tone(y, [(300, 0), (1200, -0.5 * k), (6000, -2.2 * k)])
-            when = 1.2 + 1.2 * k + (rng.uniform(-0.05, 0.05) if k else 0) - long
-            bed.put(when, y, -0.35 + 0.115 * k, db(-2 * k) * rng.uniform(0.94, 1.06))
-        return nearby(bed.dry, 5, 0.42, -0.3)
-
-    cue("ten shutters", "effects", 96.8, 111.8, street, -35, (0.01, 0.5))
-
-    def pavement(rng):
-        bed = Bed(13)
-        walk(bed, rng, 0.35, 12.3, (-0.1, 0.12), 96, "tile")
-        return nearby(bed.dry, 3, 0.45, -0.4)
-
-    cue("steps by the shops", "effects", 97.1, 110.1, pavement, -40)
-
-    def terrazzo(rng):
-        bed = Bed(11.5)
-        walk(bed, rng, 0.4, 9.6, (0.2, -0.2), 92, "tile")
-        return bed.heard(market_ring(), 1.1)
-
-    cue("steps in the ring", "effects", 117, 128.5, terrazzo, -39, (0.03, 0.8))
-
-    def billiards(rng):
-        bed = Bed(4.5)
-        bed.put(0.35, ball(rng), 0.3)
-        return bed.heard(chamber("billiard room", (7, 9, 4), 0.9, away=4, bright=0.55, level=-3))
-
-    cue("billiard balls", "effects", 134.9, 139.4, billiards, -40, (0.02, 0.4))
-
-    def loose(rng):
-        bed = Bed(3)
-        bed.put(0.3, shutter(rng, False), -0.45)
-        return nearby(bed.dry, 8, 0.35, 0.5)
-
-    cue("a shutter knocks", "effects", 130.0, 133.0, loose, -42)
-
-    def booth(rng):
-        x = tone(projector(8.15, rng), [(90, 0), (400, 0), (900, -9), (2000, -24), (6000, -50)])
-        return x + 1.2 * within(x, chamber("cinema", (13, 26, 8), 1.1, away=9, bright=0.4, level=-1))
-
-    cue("projector behind a wall", "effects", 140.95, 149.1, booth, -34, (0.08, 0.1))
-
-    def crossing(rng):
-        bed = Bed(8)
-        walk(bed, rng, 0.45, 6.02, (-0.7, 0.35), 96, "tile", 1.0, 1.0, (0.55, 1.0))
-        return bed.heard(court(), 0.9)
-
-    cue("steps cross the court", "effects", 149, 157, crossing, -37, (0.03, 0.4))
-
-    cue(
-        "wireless",
-        "effects",
-        159.0,
-        178.0,
-        lambda r: wireless(19.0, r, 7.05, 6.4),
-        [(159, -40), (164, -39), (166, -36), (178, -36)],
-        (0.02, 0.004),
-    )
-    cue("siren", "effects", 176.5, 178.0, lambda r: siren(1.5, r), [(176.5, -44), (177.3, -34), (178, -30)], (0.02, 0.004))
-
-    def bare_room(rng):
-        bed = Bed(3)
-        bed.put(0.2, roof_tile(rng), 0.3)
-        return bed.heard(chamber("bare room", (4, 5, 3), 0.9, away=2.5, bright=0.6, level=-2))
-
-    cue("a roof tile", "effects", 210.85, 213.85, bare_room, -37)
-
-    def to_church(rng):
-        bed = Bed(7.2)
-        walk(bed, rng, 0.3, 5.85, (0.35, 0.05), 88, "stone")
-        return nearby(bed.dry, 8, 0.35, 0.2)
-
-    cue("steps to the church", "effects", 215.1, 222.3, to_church, -41, (0.03, 0.4))
-
-    def barracks(rng):
-        x = boots(9.0, rng)
-        x = lowpass(x + within(x, chamber("yard", (30, 60, 12), 1.5, away=12, bright=0.4, level=-6)), 700, 2)
-        return tone(x, [(60, -8), (140, 0), (500, 0), (900, -4)])
-
-    cue("boots in step", "effects", 235.85, 244.85, barracks, [(236, -54), (238.5, -42), (243, -42), (244.8, -60)], (0.4, 0.5))
-    cue("ship's engine", "effects", 243.8, 253.3, lambda r: engine(9.5, r), -40, (0.35, 0.4))
-
-    def corridor(rng):
-        bed = Bed(11)
-        walk(bed, rng, 0.35, 8.95, (0.0, 0.0), 96, "tile")
-        return bed.heard(chamber("corridor", (2.6, 38, 3.5), 2.2, away=2.2, bright=0.5, level=-4))
-
-    cue("steps in the corridor", "effects", 263.0, 274.0, corridor, -38, (0.03, 0.35))
-
-    def children(rng):
-        runs = [
-            (0.35, 3.6, -0.8, 0.5, 202, 0.5, 1.0), (1.3, 4.7, -0.6, 0.7, 214, 0.4, 0.8), (4.1, 6.1, 0.6, -0.5, 196, 1.0, 0.7),
-            (5.35, 9.2, 0.8, -0.7, 208, 0.7, 0.35), (6.7, 10.1, 0.3, -0.8, 219, 0.7, 0.3), (8.5, 10.6, -0.2, 0.6, 199, 0.45, 0.2),
-        ]  # fmt: skip
-        return running(12, rng, runs, court())
-
-    cue("children running", "effects", 295, 307, children, -38, (0.05, 0.8))
-
-    def evening(rng):
-        bed = Bed(3)
-        bed.put(0.3, shutter(rng, False), 0.4)
-        return nearby(bed.dry, 13, 0.4, -0.4)
-
-    cue("a shutter closes", "effects", 309.2, 312.2, evening, -40)
-
-    def ledge(rng):
-        bed = Bed(4)
-        bed.put(0.3, pigeon(rng), 0)
-        return bed.heard(market_ring(), 1.2)
-
-    cue("a pigeon", "effects", 317.3, 321.3, ledge, -44, (0.02, 0.4))
-
-    cue("projector, open", "effects", 322.95, 328.15, lambda r: projector(5.2, r), -30, (0.05, 0.12))
-    cue(
-        "generator",
-        "effects",
-        327.6,
-        338.5,
-        lambda r: generator(10.9, r),
-        [(327.6, -62), (330, -50), (336, -50), (338.5, -64)],
-        (0.6, 0.9),
-    )
-
-    def across(rng):
-        bed = Bed(3)
-        bed.put(0.25, shutter(rng, False), -0.3)
-        return distance(bed.dry, 200, rng)
-
-    cue("one shutter at night", "effects", 342.75, 345.75, across, -42)
-
-
-SILENCE = [(178.0, 182.0), (228.5, 229.5)]
 STEMS = ("music", "nature", "effects")
 
 
-def hold_back(x, top):
-    """The gain that turns the few highest peaks down, smoothly and ahead of time, without bending the wave."""
-    peak = np.abs(x).max(0)
-    if peak.max() <= top:
-        return np.float32(1)
+PIECE = 480 * 1000  # samples worked on at a time
+
+
+def pieces(n):
+    return ((i, min(i + PIECE, n)) for i in range(0, n, PIECE))
+
+
+def hold_back(peaks, top):
+    """The gain that turns the few highest peaks down, smoothly and ahead of time, without bending the wave.
+    peaks is the sound itself, or its highest value in every 480 samples and its length."""
     m = 480
-    blocks = np.pad(peak, (0, -len(peak) % m)).reshape(-1, m).max(1)
+    if isinstance(peaks, tuple):
+        blocks, n = peaks
+    else:
+        n = peaks.shape[1]
+        peak = np.abs(peaks).max(0)
+        blocks = np.pad(peak, (0, -n % m)).reshape(-1, m).max(1)
+    if blocks.max() <= top:
+        return np.float32(1)
     wide = np.pad(blocks, 2, mode="edge")
     wide = np.max([wide[k : k + len(blocks)] for k in range(5)], axis=0)
     g = np.minimum(1, top / np.maximum(wide, 1e-9))
     g = np.convolve(np.pad(g, 1, mode="edge"), [0.25, 0.5, 0.25], "valid")
-    return np.interp(np.arange(len(peak)), (np.arange(len(g)) + 0.5) * m, g).astype("f")
+    return np.interp(np.arange(n), (np.arange(len(g)) + 0.5) * m, g).astype("f")
 
 
 def settle(x, name, start, level, edge):
@@ -1942,15 +1396,15 @@ def settle(x, name, start, level, edge):
     return (x * ramp(s / max(edge[0], 1e-6)) * ramp((n / FS - s) / max(edge[1], 1e-6))).astype("f")
 
 
-def render(low=0.0, high=LENGTH, report=print, only=None):
+def render(length, low=0.0, high=1e9, report=print):
     """Every cue that touches the seconds from low to high, each made by itself and laid in its place."""
-    CUES.clear()
-    score_music(), score_nature(), score_effects()
-    n = round(LENGTH * FS)
-    stems = {s: np.zeros((2, n), "f") for s in (*STEMS, "bell")}
-    levels = {}
+    n = round(length * FS)
+    store = tempfile.TemporaryFile()  # on disk, so that a long film does not need gigabytes of memory
+    store.truncate(len(STEMS) * 2 * n * 4)
+    whole = np.memmap(store, "f4", "r+", shape=(len(STEMS), 2, n))
+    stems = dict(zip(STEMS, whole))
     for name, stem, start, end, make, level, edge in CUES:
-        if end <= low or start >= high or (only and name not in only):
+        if end <= low or start >= high:
             continue
         began = time.time()
         x = make(seeded(name))
@@ -1958,35 +1412,9 @@ def render(low=0.0, high=LENGTH, report=print, only=None):
         x = settle(x[:, :size], name, start, level, edge)
         i = round(start * FS)
         size = min(size, n - i)
-        stems["bell" if name == "bell" else stem][:, i : i + size] += x[:, :size]
-        levels[name] = (stem, start, end, active(x), 20 * np.log10(np.max(np.abs(x)) + 1e-12))
-        report(
-            f"{int(start // 60)}:{start % 60:05.2f}  {name:26s} {levels[name][3]:6.1f} dBFS, peak {levels[name][4]:6.1f}  ({time.time() - began:.1f} s)",
-            flush=True,
-        )
-    return stems, levels
-
-
-def master(stems, target=0.045, strike=0.5, lift=None):
-    """The chain of score.py at a quieter setting: level, gentle saturation, and silence where it is written."""
-    n = stems["music"].shape[1]
-    chime = stems.pop("bell") * (strike * (1 - (strike / 0.8) ** 4) ** -0.25)
-    if lift is None:
-        mix = sum(stems.values())
-        rest = target**2 * 2 * n - np.sum(chime.astype("d") ** 2)
-        lift = float(np.sqrt(rest / np.sum(mix.astype("d") ** 2)))
-    mix = sum(stems.values()) * np.float32(lift)
-    ease = np.float32(lift) * hold_back(mix, 0.33)  # the bell stays the loudest moment
-    stems = {k: v * ease for k, v in stems.items()}
-    stems["music"] += chime
-    keep = np.ones(n, "f")
-    for start, end in SILENCE:
-        i, j, m = round(start * FS), round(end * FS), round(0.006 * FS)
-        keep[i:j] = 0
-        keep[i - m : i] *= ramp(np.arange(m, 0, -1) / m).astype("f")
-    # Straight while it is quiet, and bending gently towards 0.8.
-    bend = (1 + (np.abs(sum(stems.values())) / 0.8) ** 4) ** -0.25 * keep
-    return {k: v * bend for k, v in stems.items()}, lift
+        stems[stem][:, i : i + size] += x[:, :size]
+        report(f"{int(start // 60)}:{start % 60:05.2f}  {name:34s} {active(x):6.1f} dBFS  ({time.time() - began:.1f} s)", flush=True)
+    return stems
 
 
 def save(path, x, seed=1):
@@ -2003,31 +1431,6 @@ def save(path, x, seed=1):
 
 def loudness(x):
     """RMS and peak in dBFS."""
-    return 20 * np.log10(np.sqrt(np.mean(x.astype("d") ** 2)) + 1e-12), 20 * np.log10(np.max(np.abs(x)) + 1e-12)
-
-
-def main(words):
-    if not words or words[0].startswith("-"):
-        sys.exit(__doc__)
-    began, path = time.time(), words[0]
-    if "--part" in words:
-        k = words.index("--part")
-        low, high = float(words[k + 1]), float(words[k + 2])
-        stems, _ = master(render(low, high)[0], lift=LIFT)
-        stems = {k: v[:, round(low * FS) : round(high * FS)] for k, v in stems.items()}
-    else:
-        stems, lift = master(render()[0])
-        print(f"Master: everything but the bell raised by {20 * np.log10(lift):.1f} dB")
-    mix = sum(stems.values())
-    save(path, mix)
-    if "--stems" in words:
-        for k, name in enumerate(STEMS):
-            save(path.removesuffix(".wav") + f"-{name}.wav", stems[name], 2 + k)
-    rms, peak = loudness(mix)
-    print(f"{mix.shape[1] / FS:.3f} s, RMS {rms:.1f} dBFS, peak {peak:.1f} dBFS, made in {time.time() - began:.0f} s")
-
-
-LIFT = 1.55  # what the master comes to over the whole film, for tuning a part by itself
-
-if __name__ == "__main__":
-    main(sys.argv[1:])
+    total = sum(np.sum(x[:, i:j].astype("d") ** 2) for i, j in pieces(x.shape[1]))
+    peak = max(np.max(np.abs(x[:, i:j])) for i, j in pieces(x.shape[1]))
+    return 10 * np.log10(total / x.size + 1e-24), 20 * np.log10(peak + 1e-12)

@@ -5,8 +5,8 @@ python cut.py film CLIPS OUT [--sound film.wav] [--draft] [--poster SECONDS]
 python cut.py walk KEY CLIPS OUT --shots name,name,... [--sound walk.wav]
                    [--title "School" --subtitle "Rodolfo Petracco, 1934"]
 
-The film takes film-01.mp4 to film-38.mp4 and the titles of titles.json. It writes film/portolago-film.mp4,
-portolago-film-720.mp4 and portolago-film.jpg. A walk writes walks/KEY.mp4 and KEY.jpg. These are the names
+The film takes one clip for each shot of pipeline/vision/lago.py, with the joins and the words given there. It writes
+film/portolago-film.mp4, portolago-film-720.mp4 and portolago-film.jpg. A walk writes walks/KEY.mp4 and KEY.jpg. These are the names
 the page in film/site looks for, so OUT can be its media folder.
 
 Each clip is read one frame at a time and passed to the encoder untouched, except under a title, a fade or a
@@ -34,24 +34,32 @@ FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 FONT = HERE / "fonts" / "Baskervville-Regular.ttf"
 FPS, RATE = 24, 48000
 
-# Seconds and subject of each shot, from script.md. The last is black.
-SHOTS = [
-    (12, "The bay before sunrise"), (9, "Eucalyptus"), (9, "The town from the water"), (10, "Lepida, the slipway"),
-    (12, "Kerb and stony field"), (10, "The town from above"), (9, "Customs house corner"), (5, "Officers’ villa"),
-    (6, "Twin outside stairs"), (8, "Roofs among trees"), (7, "Caserma Regina"), (13, "Shops, Via Querini Stampalia"),
-    (7, "Market clock tower"), (10, "Inside the market ring"), (14, "Albergo Roma, the loggia"), (8, "Cinema auditorium"),
-    (9, "School, the ring court"), (8, "Flat, the passage"), (12, "Flat, the bare wall"), (9, "The bay, empty"),
-    (8, "Market clock, west dial"), (12, "Town hall and its wing"), (8, "Workers’ house"), (7, "San Francesco"),
-    (11, "The belfry"), (11, "Sailors’ barracks, the front"), (9, "Barracks, upper room"), (10, "Gonia, the west wall"),
-    (11, "Hospital corridor"), (8, "The ginnasio"), (5, "Airmen’s buildings, Lepida"), (8, "Officers’ club"),
-    (11, "School at dusk"), (8, "Albergo Roma, lamps on"), (9, "Market arch"), (5, "Cinema front"),
-    (9, "The bay at night"), (14, "The town at night"), (3, "Black"),
-]
-FRAMES = [s * FPS for s, _ in SHOTS]
-STARTS = [sum(FRAMES[:i]) for i in range(len(SHOTS))]
-TOTAL = sum(FRAMES)
-assert TOTAL == 8496
-FADE_UP, FADE_OUT = 72, 24  # first three seconds of shot 1, last second of shot 38
+# The film's shots, their joins and their words come from lago.py, where the cameras are.
+sys.path.insert(0, str(HERE.parents[1] / "pipeline/vision"))
+import lago  # noqa: E402
+
+CREDITS = 10.0  # seconds of black at the end, with the last words
+
+
+class Cut:
+    """One shot in its place: frames, how many of them overlap the shot before, and where it starts."""
+
+    def __init__(self, spec, start):
+        self.name, self.spec = spec["shot"], spec
+        self.n = round(spec["seconds"] * FPS)
+        join = spec.get("join", 0)
+        self.dip = join == "dip"
+        self.mix = 0 if self.dip else round(join * FPS)
+        self.start = start - self.mix
+
+
+CUTS = []
+for _spec in lago.FILM:
+    if not _spec.get("under"):
+        CUTS.append(Cut(_spec, CUTS[-1].start + CUTS[-1].n if CUTS else 0))
+BLACK = CUTS[-1].start + CUTS[-1].n
+TOTAL = BLACK + round(CREDITS * FPS)
+FADE_UP, FADE_OUT = 72, 48  # the first three seconds, and the last two before the credits
 HOLD = 12  # a clip may be this many frames short, and its last frame is held
 
 KEYS = "market cinema hotel school townhall church customs barracks hospital regina gonia villas palazzine workers querini balilla club ginnasio airmen".split()
@@ -270,13 +278,43 @@ class Title:
         return frame
 
 
-def film_titles(size):
+def wrap(text, most=58):
+    """Two lines of about the same length, broken at the end of a sentence where that is possible."""
+    if len(text) <= most:
+        return [text]
+    words, best = text.split(" "), None
+    for k in range(1, len(words)):
+        one, two = " ".join(words[:k]), " ".join(words[k:])
+        score = max(len(one), len(two)) - (14 if one[-1] in ".:" else 5 if one[-1] in ",;" else 0) + (400 if min(len(one), len(two)) < 12 else 0)
+        if best is None or score < best[0]:
+            best = score, one, two
+    if max(len(best[1]), len(best[2])) <= most + 12:
+        return [best[1], best[2]]
+    # Three lines, each as short as the words allow.
+    lines, limit = [], max(most * 0.8, len(text) / 3 + 5)
+    for word in words:
+        if lines and len(lines[-1]) + 1 + len(word) <= limit:
+            lines[-1] += " " + word
+        else:
+            lines.append(word)
+    return lines
+
+
+def film_titles(size, tongue="en"):
+    """The words of each shot in the language asked for. English stands in lago.py, the others in titles.json."""
+    other = {} if tongue == "en" else {t["en"]: t[tongue] for t in json.loads((HERE / "titles.json").read_text(encoding="utf-8"))["titles"]}
     out = []
-    for t in json.loads((HERE / "titles.json").read_text(encoding="utf-8"))["titles"]:
-        a, b, s = round(t["start"] * FPS), round(t["end"] * FPS), t["shot"] - 1
-        if not STARTS[s] <= a < b <= STARTS[s] + FRAMES[s]:
-            sys.exit(f"{t['id']} is timed outside shot {t['shot']}")
-        out.append(Title([(typeset(line), 1.0) for line in t["en"].split("\n")], a, b, size))
+    for c in CUTS:
+        for start, end, words, *kind in c.spec.get("text", []):
+            a, b = c.start + round(start * FPS), c.start + round(end * FPS)
+            if not c.start <= a < b <= c.start + c.n:
+                sys.exit(f"{words!r} is timed outside {c.name}")
+            words = other.get(words, words)
+            scale = 2.1 if kind and kind[0] == "title" else 1.0
+            out.append(Title([(typeset(line), scale) for line in ([words] if scale > 1 else wrap(words))], a, b, size))
+    say = lambda words: other.get(words, words)
+    last = [(typeset(line), s) for text, s in ((say(lago.LAST_WORDS), 1.0), *((say(x), 0.62) for x in lago.CREDITS)) for line in wrap(text, 58 if s == 1 else 100)]
+    out.append(Title(last, BLACK + 12, TOTAL - 24, size))
     return out
 
 
@@ -332,18 +370,32 @@ def sound(path, n, out, target, tail):
 # Joining.
 
 def film_frames(clips, size, found, start=0):
-    for i, n in enumerate(FRAMES):
+    tail = []
+    for i, c in enumerate(CUTS):
         if i < start:
             continue
-        if i == len(FRAMES) - 1:
-            source, name = iter([size.black]), "black"
-        elif found[i]:
-            name = f"film-{i + 1:02d}.mp4"
-            source = frames(clips / name, size)
-        else:
-            source, name = iter([card(i, size)]), "card"
-        print(f"{time.strftime('%H:%M:%S')} shot {i + 1:02d} at {STARTS[i] // FPS // 60}:{STARTS[i] // FPS % 60:02d} {name}", flush=True)
-        yield from exactly(source, n, name)
+        soon = CUTS[i + 1] if i + 1 < len(CUTS) else None
+        source, name = (frames(clips / f"{c.name}.mp4", size), f"{c.name}.mp4") if found[i] else (iter([card(i, size)]), "card")
+        twin = c.spec.get("into")  # the same frame once more, with something gone or something new, and the seconds over which it turns
+        other = exactly(frames(clips / f"{twin[0]}.mp4", size), c.n, twin[0]) if twin and (clips / f"{twin[0]}.mp4").exists() else None
+        print(f"{time.strftime('%H:%M:%S')} shot {i + 1:02d} at {c.start // FPS // 60}:{c.start // FPS % 60:02d} {name}", flush=True)
+        keep = []
+        for j, x in enumerate(exactly(source, c.n, name)):
+            if other:
+                x = mix(x, next(other), ease((j / FPS - twin[1]) / (twin[2] - twin[1])), 7000000 + 1000 * i + j)
+            if j < len(tail):
+                x = mix(tail[j], x, ease((j + 1) / (len(tail) + 1)), 100000 * i + j)
+            if c.dip and j < 14:
+                x = mix(size.black, x, ease((j + 1) / 14), 100000 * i + j)
+            if soon and soon.dip and j >= c.n - 14:
+                x = mix(size.black, x, ease((c.n - 1 - j) / 14), 100000 * i + j)
+            if soon and j >= c.n - soon.mix:
+                keep.append(x)
+            else:
+                yield x
+        tail = keep
+    for _ in range(TOTAL - BLACK):
+        yield size.black
 
 
 def card(i, size):
@@ -351,7 +403,7 @@ def card(i, size):
     im = Image.new("RGB", (size.w, size.h), (52, 54, 53))
     draw = ImageDraw.Draw(im)
     draw.text((size.w / 2, size.h * 0.47), str(i + 1), fill=(150, 150, 144), font=face(round(size.h * 0.13)), anchor="ms")
-    draw.text((size.w / 2, size.h * 0.55), f"{SHOTS[i][1]}, {SHOTS[i][0]} s", fill=(120, 121, 116), font=face(round(size.h * 0.034)), anchor="ms")
+    draw.text((size.w / 2, size.h * 0.55), f"{CUTS[i].name}, {CUTS[i].spec['seconds']} s", fill=(120, 121, 116), font=face(round(size.h * 0.034)), anchor="ms")
     return from_image(im, size)
 
 
@@ -394,7 +446,7 @@ def encode(source, total, size, titles, up, out_at, outputs, wav, poster, args):
             for t in titles:
                 if t.first <= f < t.last:
                     x = t.draw(x, f)
-            k = min(ease((f + 1) / up), ease((out_at[1] - 1 - f) / (out_at[1] - out_at[0]))) if f < out_at[1] else 0
+            k = min(ease((f + 1) / up), ease((out_at[1] - 1 - f) / (out_at[1] - out_at[0]))) if f < out_at[1] else 1 if out_at[1] < total else 0
             pipe.stdin.write(mix(size.black, x, k, f).data)
             n += 1
         pipe.stdin.close()
@@ -425,16 +477,16 @@ def encode(source, total, size, titles, up, out_at, outputs, wav, poster, args):
 def survey(clips):
     """What is wrong with the film's clips: shot number, frames found and a few words."""
     found, wrong = [], []
-    for i, n in enumerate(FRAMES[:-1]):
-        path = clips / f"film-{i + 1:02d}.mp4"
+    for i, c in enumerate(CUTS):
+        path = clips / f"{c.name}.mp4"
         got = probe(path) if path.exists() else None
         found.append(got)
         if not got:
             wrong.append((i, 0, "cannot be read" if path.exists() else "missing"))
             continue
         words = []
-        if got[0] != n:
-            words.append(f"{got[0]} frames, needs {n} ({abs(got[0] - n)} {'over' if got[0] > n else 'short'})")
+        if got[0] != c.n:
+            words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
         if got[1:3] != (1920, 1080):
             words.append(f"{got[1]} x {got[2]}")
         if abs(got[3] - FPS) > 0.01:
@@ -446,7 +498,7 @@ def survey(clips):
 
 def tell(wrong):
     for i, _, words in wrong:
-        print(f"film-{i + 1:02d}  {STARTS[i] // FPS // 60}:{STARTS[i] // FPS % 60:02d}  {SHOTS[i][1]}: {words}")
+        print(f"{CUTS[i].name}  {CUTS[i].start // FPS // 60}:{CUTS[i].start // FPS % 60:02d}  {words}")
 
 
 def main():
@@ -470,6 +522,7 @@ def main():
         p.add_argument("--crf", type=float, default=17)
         if name == "film":
             p.add_argument("--draft", action="store_true", help="put a grey card in place of a missing shot")
+            p.add_argument("--tongue", choices=("en", "it", "el"), default="en")
         else:
             p.add_argument("--shots", required=True, help="clip names in order, with commas")
             p.add_argument("--title")
@@ -478,7 +531,7 @@ def main():
     if args.job == "check":
         found, wrong = survey(args.clips)
         tell(wrong)
-        print(f"{38 - len(wrong)} of 38 shots are ready")
+        print(f"{len(CUTS) - len(wrong)} of {len(CUTS)} shots are ready, {TOTAL / FPS:.1f} s in all")
         sys.exit(1 if wrong else 0)
 
     size = Size(args.size)
@@ -487,15 +540,15 @@ def main():
     if args.job == "film":
         found, wrong = survey(args.clips)
         tell(wrong)
-        if not args.draft and any(n < FRAMES[i] - HOLD for i, n, _ in wrong):
+        if not args.draft and any(n < CUTS[i].n - HOLD for i, n, _ in wrong):
             sys.exit("Some shots are missing or too short. Render them, or use --draft to see the film with grey cards.")
         folder, total = args.out / "film", TOTAL
-        poster = round((STARTS[32] + FRAMES[32] / 2) if args.poster is None else args.poster * FPS), folder / "portolago-film.jpg"
-        titles = film_titles(size)
-        up, out_at = FADE_UP, (STARTS[38] - FADE_OUT, STARTS[38])
+        poster = round(next(c.start + c.n * 0.6 for c in CUTS if c.name == lago.POSTER) if args.poster is None else args.poster * FPS), folder / "portolago-film.jpg"
+        titles = film_titles(size, args.tongue)
+        up, out_at = FADE_UP, (BLACK - FADE_OUT, BLACK)
         outputs = [(folder / "portolago-film.mp4", size.w, size.h, args.crf), (folder / "portolago-film-720.mp4", size.w // 3 // 2 * 4, size.h // 3 // 2 * 4, args.crf + 3)]
-        start = max(i for i, s in enumerate(STARTS) if s <= poster[0]) if args.poster_only else 0
-        source, first = film_frames(args.clips, size, found, start), STARTS[start]
+        start = max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) if args.poster_only else 0
+        source, first = film_frames(args.clips, size, found, start), CUTS[start].start
     else:
         paths = [args.clips / f"{name.strip().removesuffix('.mp4')}.mp4" for name in args.shots.split(",") if name.strip()]
         found = [probe(p) if p.exists() else None for p in paths]

@@ -529,8 +529,8 @@ def key(folder, name, i):
     return STORE[name, i]
 
 
-def rebuild(folder, shot, t, width, step=2):
-    """The linear picture at time t."""
+def rebuild(folder, shot, t, width, step=2, deep=False):
+    """The linear picture at time t. With deep, also the distance of every sample in it, step times finer each way."""
     times, name = shot["times"], shot["name"]
     i = int(np.clip(np.searchsorted(times, t, "right") - 1, 0, max(0, len(times) - 2)))
     pair = [i, i + 1] if len(times) > 1 else [0]
@@ -571,7 +571,7 @@ def rebuild(folder, shot, t, width, step=2):
         if (name, pair[best]) not in HIGH:
             HIGH[name, pair[best]] = heights(rgb, far, cams[best])
         water(z, ct, t + shot.get("start", 0.0), step, ripples(shot.get("sea", 0.010)), rgb, far, cams[best], HIGH[name, pair[best]], sun, out)
-    return out
+    return (out, z) if deep else out
 
 
 def expose(folder, shot):
