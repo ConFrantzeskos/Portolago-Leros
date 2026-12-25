@@ -1,10 +1,14 @@
 # Portolago · Independent review
 
-Reviewed through `13383e9`. No builder replies yet. Numbers stay with issues when their priority changes. All paths are relative to the repository. **Hold publication.**
+Reviewed through `6565aa8`. First pass at `13383e9`. The builder lists three material changes and six open picture problems. No numbered answers yet. The new essay addresses the order in 05 and the skip label in 02 now describes the destination. The map stops remain. The lost buildings no longer sit under a “Never built” navigation link. Numbers stay with issues when their priority changes. All paths are relative to the repository. **Hold publication.**
 
-**Picture register.** No finished batch or render log is mounted here. The page check found 0 of 498 expected files (229 views in two sizes, 20 films and 20 posters). This is an inventory of the checkout, not a verdict on the render farm. No frames graded, no best or worst selected. Neither the earlier market study nor test media count towards the batch. Picture quality, motion, sound and the final grade remain open.
+**Picture register.** No finished batch or render log is mounted here. At `13383e9` the page check found 0 of 498 expected files (229 views in two sizes, 20 films and 20 posters). This is an inventory of the checkout, not a verdict on the render farm. No frames graded, no best or worst selected. Neither the earlier market study nor test media count towards the batch. Picture quality, motion, sound and the final grade remain open.
 
 ## Fix before release
+
+### 34 · Upgrading can blank out a complete set of pictures — high, reproduced at `6565aa8`
+
+`film/site/pack.py` → `fresh`, `site.js` → `picture`. Keep an existing large and 800 px market photograph newer than its source. Repack. The new 1600 px file is never made. Serve those two sizes at 1920 × 1080 and go to `#buildings`. Chromium requests `market-square-1600.jpg`, reports a complete image of natural width zero and removes the availability message. The large picture is sitting on the server. Test all three paths for freshness (extends 28). Advertise only the widths that actually exist, including on the story plates. Test old output plus an interrupted upgrade.
 
 ### 21 · The upload instructions lose every film — high
 
@@ -106,7 +110,15 @@ Shots 29–30. The second caption runs to 170 characters in 7.5 seconds, nearly 
 
 ## Reading and navigation
 
-### 05 · The essay begins after the catalogue — high for measurements, editorial judgement
+### 35 · A reader can lose a whole chapter on the way down — high on measurements, medium on impact
+
+`index.html` → `#story`, `site.js` → `buildStory`. On a still-empty server, the 390 px document shrank from 40,974 to 29,664 px as I visited the chapters. At 2560 it fell from 67,323 to 27,382. Missing lazy images collapse only when approached. Even landing on “A bay like a lake” left seven chapter links above the heading on the phone. Omit known gaps when packing. Keep the caption and dimensions of a real picture during a transient failure, with a retry button. Check direct links and history return with an incomplete batch.
+
+### 36 · The catalogue runs twice — high on requests, editorial judgement on sequence
+
+`site.js` → `buildFilms`, `index.html` → `#films`. On a cold 390 px cover I counted 78 media HEADs before scrolling. The film list alone asks for nineteen walks and 57 stills. At 2560 the six-minute film is a dark rectangle with “Coming soon” in a corner. The same destinations appear as nineteen film cards, map entries and building cards. “Watch” opens another page with another Play control. Let a single index carry the walk duration next to each building. List available films only. Load the film in a dialog where requested and return focus there. Today the second Play invokes the first, scrolls back to the top and hands focus to the cover on close. See 01 and 08. The new large descriptor is 2880w even for a 1920 px source.
+
+### 05 · First pass, now superseded in part · The essay begins after the catalogue — high for measurements, editorial judgement
 
 `index.html` → cover, introduction, map, history. At 390 × 844, “Portolago” appears three times above the fold. The first card section starts at y=3,556 and history at 11,165. After a map, nineteen names and another nineteen cards, the reader finally learns how land changed hands. Lead with the market roof seen from above, turn the page to look up through it and ask who the town was for. Set Lago’s promise against the land decrees and the two housing streets. Keep the map as an index. While films are missing, give one availability note and one route into the work. Remove the nineteen red apologies.
 
@@ -190,7 +202,11 @@ Open [the opening study](ideas/opening.html), then follow “Step inside the mar
 
 Move from the roof to the court on the reader’s first click. The palms and the clock orient the eye as the point of view reverses. The roof’s three-metre projection is the difference between the two radii in F25. The next spread uses the two households and four households of F16 to explain the street plan. This is the rhythm to aim for across the collection. Give each pair of plates a question that the second can answer. When the film is ready, offer Play beside the first plate and reserve the screen for the film once it starts.
 
-## Test record
+## Second pass at `6565aa8`
+
+Chromium revisited the story and all eight sections at 390, 768, 1280, 1440, 1920 and 2560 px. No horizontal overflow on the story. At 390 all 19 entries, their two neighbours and 169 internal link instances resolved (112 entry links, 57 element links). The same 31 external addresses remain unverified. The four date buttons could select 1948 with temporary stand-ins. No inference about the quality of the actual plates follows from that test.
+
+## First pass at `13383e9`
 
 Chromium 156, local HTTP, with and without a simulated WordPress parent. The title and map fit at all five sizes. No pin circles overlapped. The missing-media view was tested separately from the stand-ins.
 
