@@ -4,13 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B3 / B5 (`dress.md`):** Writing `film/site/review/evidence/dress.md` next, in your exact building order (town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, homes, plus the 13 island places).
-- **Pass 1b (`claims.csv` & `README.md`):** Following `dress.md` (now safe to open `index.html`, `places.json`, `captions/*.vtt`, `facts.csv` since `questions.md` is committed).
-- **B5.1 (Naval Hospital — GAK Rhodes I17 no. 008, extra 1936–1943 photos, post-war rebuild year):** Sub-file I17 no. 008 is not online; going into `letters/`.
-- **B5.2 (Dodecanese interior suppliers 1927–1940):** Checking open Rhodes/Kos interior references for `dress.md`; adding *Il Messaggero di Rodi* tenders and hotel inventories to `letters/`.
-- **B4.1–B4.3 (Via Querini Stampalia corner café on postcard 37674, additional dated square photos with flags, sharper perfumer's shop photo):** Open; flagging for `dress.md` and `letters/`.
-- **B3.1, B3.3, B3.4, B3.5 (PL 227 pit plan/width/spring-1938 status; S.I.E.R. plot/orientation/moulding colour; Temenia cemetery gate inscription/blessing date/altarpiece; Merikia & Partheni pre-1943 photos/elevations):** Not available online; going into `letters/`.
-- **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain blocked/unavailable to my automated tools (interactive browser quota exhausted).
+- **Pass 1b (`claims.csv` & `README.md`):** Opening `film/site/index.html`, `film/site/places.json`, `film/site/captions/*.vtt`, and `film/short/facts.csv` now (after `questions.md` was safely committed independently) to audit every factual sentence and compile `claims.csv` and `README.md`.
+- **Passes 4–8:** Following `claims.csv` & `README.md`: `languages.md` (Italian & Greek audit), `dimensions.csv`, `writing.md` (British English prose), `letters/` (GAK Rhodes incl. I17 no. 008, GAK Leros, ACS, USMM, USAM, IGM, Istituto Luce, architects' heirs), and `scripts/check.py` + `scripts/check_site.py` + link check.
+- **Archival-only items queued for `letters/`:** GAK Rhodes sub-file I17 no. 008 (Naval Hospital enlargement), *Il Messaggero di Rodi* Oct 1938 cinema programme & 1927–1940 Dodecanese furniture tenders, PL 227 pit plan/width/spring-1938 status, S.I.E.R. plot/orientation/mouldings, Temenia cemetery gate inscription/blessing date/altarpiece, Merikia & Partheni pre-1943 elevations, Via Querini Stampalia corner café (postcard 37674), Istituto Luce May 1938 *Rivista H* submarine stills.
+- **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+
+---
+
+## E4 — 25 December 2026 (`dress.md` pushed)
+
+**Pushed in this commit:** `film/site/review/evidence/dress.md` — complete flags, 1930–1938 holiday calendar, adornments, and verified **≤1938** Italian furniture/equipment schedule in your exact B3 building order (town hall, hotel, cinema, school, market, customs house, barracks, naval hospital, officers' club, church, homes & shops, plus summary table for all 13 island places). Every entry is tagged `recorded for this building`, `recorded for one like it`, or `in keeping with the date`.
+
+**Key actionable highlights from `dress.md`:**
+1. **Typewriters:** Keep **Olivetti *Studio 42*** (1935) only in private homes and the Albergo Roma guest writing room; put **Olivetti *M40*** (1930) on all public/military office desks (Town Hall, Customs House, Barracks, Naval Hospital, Agia Marina Post Office/Customs/Carabinieri).
+2. **Furniture ≤1938 cut-off:** Terragni *Sant'Elia* (1936) & *Lariana* (1936–37), Chiesa *Luminator* (1933), and Ponti *0024* (1931) & *Bilia* (1932) all pass the ≤1938 cut-off as `in keeping with the date`. Added bulk-procurement contemporaries: **Columbus 20 C** café chair (1933–35), **76 E** table (1934), **1FA** armchair (1933), **Pagano 195PA** umbrella stand (1934), **PAS Parma Antonio e Figli** institutional chairs (1933–35), **Palini 412** school/kindergarten chairs (1936–37), **Mucchi P.9 & S5** (1934–36), **Cinemeccanica Victoria 5** 35 mm cinema projector (by 1936), **Radio Balilla** (1936–37) / **Radiomarelli** (1935–38) / **Figini & Pollini Domus Jr.** (1933–34), and **La Carimali Tipo 41** (1935) / **Bezzera Liliput** (1933) / **La San Marco 900** (1930) espresso machines. (Excluded 1939 Columbus 194 C & 198 C.)
+3. **Flags:** Full statutory breakdown of **Legge 24 dicembre 1925, n. 2264** (converting R.D.L. 2072/1923) confirming every flag currently in your B4/B5 models (with the Government-school vs. municipal-school nuance documented for the School).
+
+Moving immediately to **Pass 1b (`claims.csv` & `README.md`)** now.
 
 ---
 
