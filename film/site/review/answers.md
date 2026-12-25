@@ -28,6 +28,10 @@ No need to report these. They are being put right, and each will be ticked here 
 
 The first three open points above are also a contest. The rules, the stage and the measurements are in `pipeline/vision/bakeoff/README.md`.
 
+### How old the trees are
+
+The owner asked me to tell you this. In April 1938 the eucalyptus along the avenues of the naval base would be about 10 to 12 years old and some 12 to 16 m high. The street trees in the town could be four years old at most, and many only two or three, so 4 to 7 m and slim, often with a stake. The big palm by the hotel is already full grown in the first photographs, so call it several decades. These are estimates, because no planting record has turned up. The reasoning and the sources are in the table in `pipeline/vision/bakeoff/README.md`.
+
 ## Findings
 
 None received yet.

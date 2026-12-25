@@ -14,6 +14,23 @@ Every entry is one Python file with a function `build()`, which returns a list o
 
 **`gum.py`: a young eucalyptus.** The Italians planted river red gums, *Eucalyptus camaldulensis*, to dry the marsh. By April 1938 one planted about four years earlier stands 5 to 7 m high, slim, with a pale peeling trunk, long hanging leaves and a crown that is loose but full. Put its foot at the origin. Take a seed, `build(seed=1)`, so that no two are alike. What gives the present one away: it is too sparse, and looks dead from thirty metres.
 
+## How old the trees are
+
+These are the builder's estimates for April 1938, the day the pictures are lit for. No planting record has been found, so every age is worked out from something else, which is given.
+
+| Trees | Age in April 1938 | Height to aim for | Worked out from |
+|---|---|---|---|
+| Eucalyptus along the avenues of the naval base | 10 to 12 years | 12 to 16 m, trunk 25 to 35 cm thick | The navy took the land in September 1925. The base was dried with eucalyptus before the town was planned in 1932 (Martinoli and Perotti, pp. 230 and 263). |
+| Eucalyptus and other street trees in the town | 4 years at the very most, many of them 2 or 3 | 4 to 7 m, trunk 6 to 12 cm, often still tied to a stake | The first streets were begun in 1934 (p. 267). The aerial photograph of about 1940 shows only small crowns. |
+| The big palm in front of the hotel, and others like it | Several decades | 3 to 4 m of trunk with a full crown | Full grown in the photographs of the new hotel, so it was there before the town or was brought in as a grown tree. |
+| Cypresses on the hill behind the base, olives and figs in the old gardens | Several decades | Full grown | The cypresses are drawn full grown in the navy's view of before 1934. The rest belong to the farms and villas that were there first. |
+
+Heights are guesses from how fast red gum grows on wet ground, about 1.2 to 1.5 m a year. If you find better figures, say so. Before the Italians came there was no eucalyptus on the island at all.
+
+Useful to look at in `film/site/archive/`: `aerial.jpg`, `albergo-roma.jpg`, `base-view.jpg`, `church-1939.jpg`, and `church-bombed.jpg`, which shows the trees by the church in 1950, about twelve years on.
+
+So the young tree of this contest is a street tree. If yours wins, an older brother for the avenues of the base comes next.
+
 ## Rules
 
 - Nothing from outside but the CC0 surfaces that `fetch.py` brings, which `materials.py` can load. No other models, textures or add-ons.

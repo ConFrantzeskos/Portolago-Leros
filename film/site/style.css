@@ -112,7 +112,6 @@ h2 em{color:var(--red)}
 .telling .prose{grid-column:2}
 .margin{align-self:start;max-width:min(100%,760px)}
 .margin img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4dfd1}
-.margin figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:13px}
 .prose p+p{margin-top:1em}
 .telling .prose{max-width:34em}
 .plate{overflow:clip}
@@ -123,6 +122,22 @@ h2 em{color:var(--red)}
 .two-up{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3vw,56px) var(--gap)}
 .two-up img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4dfd1}
 .two-up:has([hidden])>*{grid-column:1/-1}
+
+/* Originals from the archives. Ink is printed on the page's own paper; the white-line plan on the night colour. */
+.sheet{text-align:center}
+.sheet>img,.sheet>.look{width:min(100%,90svh*var(--r),var(--w))!important;margin:0 auto}
+.sheet img{width:100%;height:auto}
+.sheet figcaption,.old figcaption,.margin figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:13px}
+.sheet figcaption{max-width:56em;margin-left:auto;margin-right:auto;text-wrap:balance}
+img.ink{mix-blend-mode:multiply;background:none}
+.sheet.night{background:var(--night);color:var(--ivory);--muted:var(--soft);padding:clamp(30px,3.4vw,64px) var(--edge)}
+.sheet.night img{mix-blend-mode:screen;background:none}
+.two-up.old{grid-template-columns:var(--a) var(--b);align-items:start}
+.two-up.old img,.margin.old img{height:auto;aspect-ratio:auto;object-fit:fill;background:none}
+.credit{display:block;font-size:13px;opacity:.86;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.credit:hover{opacity:1;text-decoration-color:currentColor}
+.story-note{padding-top:18px}
+#story .look{display:block;width:100%;cursor:zoom-in;padding:0}
 .pull{text-align:center}
 .pull p{font:400 clamp(28px,3.2vw,58px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .pull p[lang=el]{font-size:clamp(18px,1.5vw,26px);font-style:italic;letter-spacing:0;line-height:1.4;color:var(--red);margin-bottom:.9em}
@@ -337,7 +352,11 @@ dialog svg{width:24px;height:24px}
   .cover h1{font-size:22.4vw}
   .play i{width:66px;height:66px}
   .cards .card.card{grid-column:1/-1}
-  .two-up{grid-template-columns:1fr;padding-left:0;padding-right:0}
+  .two-up,.two-up.old{grid-template-columns:1fr;padding-left:0;padding-right:0}
+  .two-up.old img.ink{padding:0 var(--edge)}
+  .sheet{padding-left:0;padding-right:0}
+  .sheet figcaption{padding:0 var(--edge);text-align:left;text-wrap:pretty}
+  .sheet.night{padding:26px 0}
   .two-up figcaption{padding:0 var(--edge)}
   .chapters ol{columns:1}
   .years,.before{padding-left:0;padding-right:0}

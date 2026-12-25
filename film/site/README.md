@@ -4,8 +4,8 @@ Double-click `index.html` to see it. It needs no build step and loads nothing fr
 
 ## Put it on WordPress
 
-1. Add the pictures and films to `media/` (names below).
-2. Copy this whole folder to `wp-content/uploads/portolago/` with SFTP or the host's file manager. The Media Library does not accept HTML or JavaScript.
+1. Run `python film/site/pack.py renders out`. It copies the page, the captions, the typeface and the archive pictures into `out`, and makes `out/media` from the renders.
+2. Copy `out` to `wp-content/uploads/portolago/` with SFTP or the host's file manager. The Media Library does not accept HTML or JavaScript.
 3. Open `https://thefrant.com/wp-content/uploads/portolago/index.html` and look through it. Add `?check` to the address for a list of missing files.
 4. Edit the page `thefrant.com/ai-lab/portolago/`. In its HTML block, find the iframe with the id `portolago-collection` and change `src` to `https://thefrant.com/wp-content/uploads/portolago/index.html?v=1`. Leave everything else in that block as it is. To go back, restore the old address.
 5. Clear the site's cache.
@@ -37,7 +37,11 @@ Keys: `market cinema hotel school townhall church customs barracks hospital regi
 
 The views of each building are listed under `stills` in `places.json`, best first. The first one found is used on the building's card. They follow the view names in `pipeline/vision`. For groups the page uses the group key and not the site number, so `villa-03-a-corner` becomes `villas-a-corner`, and `warehouse-25-store` becomes `gonia-store`. The views of `market`, `ginnasio`, `balilla` and `airmen` are proposals, because no cameras had been set when this was written. Change them freely, and rewrite the picture's `alt` text to match.
 
-The drawing and reconstruction slider stays hidden until both of its files exist. Most of the original drawings belong to archives or come from printed books. Get permission before you add one.
+The drawing and reconstruction slider stays hidden until both of its files exist. The drawings already in `archive/` can be used for it.
+
+## The archive pictures
+
+`archive/` holds the old photographs, drawings and plans of the story, each with a smaller copy 900 wide if the original is wider than that. `archive/list.csv` gives the caption, the source and the link of every one. The page prints the drawings on its own paper colour by multiplying them (`img.ink` in `style.css`), and the white-line plan of 1934 on the dark green (`img.night`). They were cropped and the paper tint was taken out. They are not covered by the licence of this project and stay with their owners.
 
 ## Change the words
 

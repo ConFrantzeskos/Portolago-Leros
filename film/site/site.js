@@ -212,6 +212,19 @@ function buildStory() {
       else img.addEventListener('error', lost)
     }
   }
+  // Every picture of the story opens large, and from there the reader can go on to the next.
+  const looks = []
+  for (const img of $$('#story figure:not(.years, .before) img')) {
+    const button = make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${img.alt}`, onclick: () => {
+      const set = looks.filter(l => !l.figure.hidden)
+      view(set.map(l => ({ alt: l.img.alt, small: l.img.currentSrc || l.img.src, large: l.large, caption: l.text })), set.findIndex(l => l.img === img))
+    } })
+    const figure = img.closest('figure')
+    looks.push({ img, figure, large: img.srcset ? img.srcset.split(',').pop().trim().split(' ')[0] : img.getAttribute('src'),
+      text: [figure.querySelector('.credit')].reduce((t, c) => c ? `${t.slice(0, t.length - c.textContent.length).trim().replace(/\.?$/, '.')} ${c.textContent}` : t, $('figcaption', figure).textContent.trim()) })
+    img.replaceWith(button)
+    button.append(img)
+  }
   setYears($('#years'), $$('#years img'))
   const before = $('.before'), [without, whole] = $$('img', before)
   before.prepend(slider(without, whole, before.dataset.a, before.dataset.b, 'How much of the picture without the wing is uncovered, in per cent'))
@@ -332,7 +345,7 @@ function show(i) {
   img.onerror = () => { img.onerror = null; img.src = s.small }
   img.src = s.large
   img.alt = s.alt
-  $('figcaption', viewer).textContent = s.alt + (set.length > 1 ? ` (${now + 1} of ${set.length})` : '')
+  $('figcaption', viewer).textContent = (s.caption || s.alt) + (set.length > 1 ? ` (${now + 1} of ${set.length})` : '')
 }
 function view(stills, i) {
   set = stills
@@ -434,7 +447,7 @@ function route() {
 /* index.html?check lists every file the page can use and whether it is there. */
 async function check() {
   const list = [[film.video, 'video'], [film.poster]]
-  for (const img of $$('#cover-picture, #story img')) list.push(...img.srcset.split(',').map(x => [x.trim().split(' ')[0]]))
+  for (const img of $$('#cover-picture, #story img')) list.push(...(img.srcset || img.getAttribute('src')).split(',').map(x => [x.trim().split(' ')[0]]))
   for (const p of places) {
     list.push([file.walk(p.key), 'video'], [file.poster(p.key)])
     for (const s of p.stills) list.push([file.large(p.key, s.view)], [file.middle(p.key, s.view)], [file.small(p.key, s.view)])
