@@ -1410,7 +1410,7 @@ def build(names):
     harbour(group)
     light.setup(scene)
     evening(sites, group, posts)
-    scene["sites"] = json.dumps(sites)
+    scene["sites"] = json.dumps(moves.with_stills(sites))
     return sites
 
 

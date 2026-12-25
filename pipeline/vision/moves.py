@@ -171,6 +171,43 @@ WALKS = dict(
 )
 
 
+# Stills that no building's own file describes: the market, and a few of the lost and unbuilt ones.
+_SIDE, _HIGH = dict(hour=16.2, day="1939-03-21", sky="blue"), dict(hour=12.6, day="1939-05-21", sky="high")
+STILLS = dict(
+    market={
+        "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 3.0), lens=32, hour=10.2, day=DAY, sky="high"),
+        "oculus": dict(at=(4.6, 1.9, 1.55), to=(-12.0, -4.3, 12.4), lens=19, level=False, **_HIGH),
+        "stalls": dict(at=(10.2, 1.7, 1.6), to=(5.2, 11.2, 1.35), lens=28, trim=0.3, **_HIGH),
+        "gate": dict(at=(2.7, 8.2, 1.6), to=(0.3, 14.0, 1.6), lens=35, trim=0.3, **_HIGH),
+        "stair": dict(at=(-4.6, -22.0, 1.5), to=(-10.4, -12.4, 3.2), lens=35, hour=10.2, day=DAY, sky="high"),
+    },
+    balilla={
+        "corner": dict(at=(33.5, -14.5, 1.6), to=(18.6, 0.6, 4.4), lens=30, **_SIDE),
+        "back": dict(at=(-9.0, 28.0, 1.6), to=(9.0, 9.0, 4.0), lens=26, day="1939-05-21", hour=8.0, sky="blue soft"),
+        "air": dict(at=(40.0, -31.0, 24.0), to=(8.0, 4.5, 3.0), lens=34, **_SIDE),
+    },
+    ginnasio={
+        "gallery": dict(at=(26.9, 0.9, 6.5), to=(26.5, 9.0, 6.2), lens=22, trim=0.3, **_SIDE),
+        "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
+    },
+    airmen={
+        "balcony": dict(at=(25.5, -10.5, 1.7), to=(37.0, 0.2, 5.4), lens=32, day="1939-04-21", hour=17.25, sky="clear"),
+        "stair": dict(at=(9.4, -7.8, 1.7), to=(9.4, 10.0, 3.2), lens=30, day="1939-04-21", hour=17.25, sky="clear"),
+        "air": dict(at=(60.0, -44.0, 26.0), to=(21.0, 6.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
+    },
+)
+
+
+def with_stills(sites):
+    """The same sites with the views above added to each building's own."""
+    for key, views in STILLS.items():
+        if key in PLACES or key in sites:
+            note = sites.setdefault(key, dict(matrix=PLACES.get(key), views={}, shots=[]))
+            for k, v in views.items():
+                note["views"].setdefault(k, v)
+    return sites
+
+
 def surveyed(s):
     """The same shot with its points on the building as measured. town.py has already done this for each building's own moves."""
     return dict(s, keys=[(k[0], survey.eye(s["site"], k[1]), survey.true(s["site"], k[2]), k[3]) for k in s["keys"]])
