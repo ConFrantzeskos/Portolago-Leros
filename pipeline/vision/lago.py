@@ -214,7 +214,7 @@ FILM = [
     dict(shot="lago-40", join=1.0, site="hotel", seconds=9, keys=[(0, (66.0, 19.0, 1.4), (39.0, -0.4, 6.6), 28), (9, (64.4, 18.0, 1.4), (39.0, -0.4, 6.6), 28)], hour=18.45, sky="dusk", lamps=2.2, wet=1.0, trim=-0.2, warmth=-0.6, count=5,
          text=[(1, 8.3, "The cinema shows films again. The hotel has been restored and given to the town.", "F63 F67")]),
     dict(shot="lago-41", join="dip", site="school", seconds=17, keys=[(0, (56.0, 26.75, 9.0), (56.0, 26.45, 1.0), 20), (6, (56.0, 27.7, 14.0), (56.0, 26.45, 1.0), 20), (12, (57.5, 44.0, 25.0), (52.0, 14.0, 2.0), 22), (17, (59.0, 62.0, 34.0), (30.0, -80.0, 2.0), 26)], hour=13.3, sky="high", trim=0.0, colour=0.86, count=11, level=False, floor=2.0, cast=round_dance(),
-         text=[(1.5, 8, "Children still go to Petracco’s school. In the round court they learn Greek dances.", "F62"), (9.5, 16.3, "The empire that built the town had lost it within ten years. The town is still there.", "F14 F35")]),
+         text=[(1.5, 8, "Children still go to Petracco’s school. In the round court they learn Greek dances.", "F62"), (9.5, 16.3, "Ten years after its first buildings opened, Italy lost the town. It is still there.", "F14 F35")]),
     dict(shot="lago-42", join=1.5, site="grid", seconds=11, keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=19.1, sky="dusk", trim=[-0.9, -2.2], sea=0.006, lamps=3.0, warmth=-0.6, count=1,
          text=[(1.5, 9, "About two thousand people live in Lakki now. The light has not changed.", "F71")]),
 ]

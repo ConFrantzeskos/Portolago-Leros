@@ -42,10 +42,12 @@ def fresh(source, target):
     return source.exists() and (not target.exists() or target.stat().st_mtime < source.stat().st_mtime)
 
 
-def picture(path, note):
-    """A finished still, developed as its shot or view asks."""
-    a, trim = np.load(path)["rgb"].astype(np.float32), note.get("trim", 0)
-    stops = meter(a) + (trim if isinstance(trim, (int, float)) else 0)
+def picture(path, note, t=0.0):
+    """A finished still, developed as its shot or view asks. Some shots brighten or darken as they go."""
+    a, trim = np.load(path)["rgb"].astype(np.float32), note.get("trim") or 0
+    if isinstance(trim, list):
+        trim = trim[0] + (trim[1] - trim[0]) * t / note["seconds"]
+    stops = meter(a) + trim
     return Image.fromarray(develop(a, stops, note.get("warmth", 0.0), colour=note.get("colour", 0.95)))
 
 
@@ -80,7 +82,7 @@ def main():
         p = renders / "stills" / f"{shot}@{t}.npz"
         if p.exists():
             if fresh(p, stills / f"{name}.jpg"):
-                save(picture(p, json.loads(shots.read_text())[shot]), stills, name)
+                save(picture(p, json.loads(shots.read_text())[shot], t), stills, name)
         elif fresh(renders / "keys" / shot / "keys.json", stills / f"{name}.jpg"):
             # No still of its own yet: take the frame from the finished walk.
             s = reel.load(shots, renders / "keys", shot)

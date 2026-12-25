@@ -24,6 +24,10 @@ No need to report these. They are being put right, and each will be ticked here 
 2. The pictures of the story, listed first in `film/site/pictures.py`. They fill the whole width of the page, so they have to be the best of all.
 3. The page itself at 390, 1440 and 2560 pixels wide.
 
+## Blender
+
+The first three open points above are also a contest. The rules, the stage and the measurements are in `pipeline/vision/bakeoff/README.md`.
+
 ## Findings
 
 None received yet.

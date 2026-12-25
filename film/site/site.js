@@ -16,6 +16,7 @@ const file = {
   walk: k => `media/walks/${k}.mp4`,
   poster: k => `media/walks/${k}.jpg`,
   large: (k, v) => `media/stills/${k}-${v}.jpg`,
+  middle: (k, v) => `media/stills/${k}-${v}-1600.jpg`,
   small: (k, v) => `media/stills/${k}-${v}-800.jpg`,
   drawing: k => `media/compare/${k}-drawing.jpg`,
   model: k => `media/compare/${k}-model.jpg`,
@@ -66,7 +67,7 @@ const stillsOf = async p => (await Promise.all(p.stills.map(async s => {
 function picture(s, sizes, eager) {
   return make('img', {
     src: s.small, width: 800, height: 450, alt: s.alt, decoding: 'async', loading: eager ? undefined : 'lazy',
-    srcset: s.both && sizes ? `${s.small} 800w, ${s.large} 2560w` : undefined, sizes: s.both ? sizes : undefined,
+    srcset: s.both && sizes ? `${s.small} 800w, ${s.small.replace('-800.', '-1600.')} 1600w, ${s.large} 2880w` : undefined, sizes: s.both ? sizes : undefined,
   })
 }
 
@@ -194,6 +195,64 @@ function buildCover() {
   })
 }
 
+/* The story. A picture that has not been made yet takes its frame and caption away with it. */
+function buildStory() {
+  const gone = new Set()
+  const settle = figure => {
+    const left = $$('img', figure).filter(i => !gone.has(i))
+    if (figure.classList.contains('years')) return setYears(figure, left)
+    figure.hidden = left.length < (figure.classList.contains('before') ? 2 : 1)
+    const pair = figure.closest('.two-up')
+    if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
+  }
+  for (const figure of $$('#story figure')) {
+    for (const img of $$('img', figure)) {
+      const lost = () => { gone.add(img); settle(figure) }
+      if (img.complete && img.currentSrc && !img.naturalWidth) lost()
+      else img.addEventListener('error', lost)
+    }
+  }
+  setYears($('#years'), $$('#years img'))
+  const before = $('.before'), [without, whole] = $$('img', before)
+  before.prepend(slider(without, whole, before.dataset.a, before.dataset.b, 'How much of the picture without the wing is uncovered, in per cent'))
+}
+
+/* One view in several years */
+function setYears(figure, images) {
+  const pick = $('.years-pick', figure)
+  figure.hidden = images.length < 2
+  const show = i => {
+    $$('img', figure).forEach(m => { m.classList.toggle('on', m === images[i]); m.setAttribute('aria-hidden', m !== images[i]) })
+    $$('button', pick).forEach((b, j) => b.setAttribute('aria-pressed', i === j))
+  }
+  pick.replaceChildren(...images.map((m, i) => make('button', { type: 'button', onclick: () => show(i) }, m.dataset.year)))
+  if (images.length) show(0)
+}
+
+/* The films: the long one, then a walk for each building. */
+async function buildFilms() {
+  const link = $('#play-film'), length = $('time', link).textContent, still = 'media/stills/film-1600.jpg'
+  const ready = web && await there(film.video, 'video')
+  const frame = make('div', { class: 'film-frame shade' })
+  there(still).then(ok => ok && frame.prepend(make('img', { src: still, width: 1600, height: 900, loading: 'lazy', alt: '' })))
+  frame.append(ready
+    ? make('button', { class: 'play', type: 'button', onclick: () => link.click() }, icon('play'), make('b', {}, 'Play the film'))
+    : make('span', { class: 'tag' }, 'Coming soon'))
+  $('#film-lead').append(frame, make('div', {},
+    make('h3', { lang: 'it' }, film.title),
+    make('p', {}, 'From the marsh before sunrise to the lamps along the sea wall. It has no actors and no music, only the wind, the water, the wireless and the town.'),
+    make('small', {}, `${length}. Titles in English, with captions in Italian and Greek.`)))
+  for (const p of places) {
+    const shot = make('div', { class: 'shot' }, locator(p)), line = make('small', {}, 'Coming soon')
+    $('#film-list').append(make('a', { href: '#' + p.key }, shot, make('b', { lang: 'it' }, p.it), line))
+    there(file.walk(p.key), 'video').then(ok => { if (ok && web) line.textContent = 'Watch' })
+    Promise.all(p.stills.slice(0, 3).map(s => there(file.small(p.key, s.view)))).then(found => {
+      const i = found[1] ? 1 : found.indexOf(true)
+      if (i >= 0) shot.replaceChildren(make('img', { src: file.small(p.key, p.stills[i].view), width: 800, height: 450, loading: 'lazy', alt: '' }))
+    })
+  }
+}
+
 /* The film or best picture at the head of an entry */
 async function fillReel(p, frame, stills) {
   const poster = file.poster(p.key), src = file.walk(p.key)
@@ -240,20 +299,26 @@ function fillStills(p, box, stills, skip) {
   box.hidden = false
 }
 
-/* Drawing and reconstruction, one over the other. Shown only when both files are there. */
+/* Two pictures, one over the other, with a handle to uncover the first. */
+function slider(under, over, a, b, label) {
+  const frame = make('div', { class: 'pair-frame' }, under, over, make('b', {}, a), make('b', {}, b), make('i'))
+  const range = make('input', { type: 'range', min: 0, max: 100, value: 50, 'aria-label': label })
+  range.addEventListener('input', () => frame.style.setProperty('--at', range.value + '%'))
+  frame.append(range)
+  return frame
+}
+
+/* Drawing and reconstruction. Shown only when both files are there. */
 async function fillPair(p, box) {
   if (!p.pair) return
   const drawing = file.drawing(p.key), model = file.model(p.key)
   const [a, b] = await Promise.all([there(drawing), there(model)])
   if (!a || !b) return
-  const frame = make('div', { class: 'pair-frame' },
+  const frame = slider(
     make('img', { src: drawing, alt: `Original drawing. ${p.pair.caption}`, loading: 'lazy' }),
     make('img', { src: model, alt: `The same view of the reconstruction.`, loading: 'lazy' }),
-    make('b', {}, 'Drawing'), make('b', {}, 'Reconstruction'), make('i'))
+    'Drawing', 'Reconstruction', 'How much of the drawing is uncovered, in per cent')
   $('img', frame).addEventListener('load', e => { frame.style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}` })
-  const range = make('input', { type: 'range', min: 0, max: 100, value: 50, 'aria-label': 'How much of the drawing is uncovered, in per cent' })
-  range.addEventListener('input', () => frame.style.setProperty('--at', range.value + '%'))
-  frame.append(range)
   box.append(make('h2', {}, 'Drawing and reconstruction'), make('figure', {}, frame, make('figcaption', {}, `${p.pair.caption} ${p.pair.credit}.`)))
   box.hidden = false
 }
@@ -369,9 +434,10 @@ function route() {
 /* index.html?check lists every file the page can use and whether it is there. */
 async function check() {
   const list = [[film.video, 'video'], [film.poster]]
+  for (const img of $$('#cover-picture, #story img')) list.push(...img.srcset.split(',').map(x => [x.trim().split(' ')[0]]))
   for (const p of places) {
     list.push([file.walk(p.key), 'video'], [file.poster(p.key)])
-    for (const s of p.stills) list.push([file.large(p.key, s.view)], [file.small(p.key, s.view)])
+    for (const s of p.stills) list.push([file.large(p.key, s.view)], [file.middle(p.key, s.view)], [file.small(p.key, s.view)])
   }
   const found = await Promise.all(list.map(([src, type]) => there(src, type)))
   const missing = list.filter((_, i) => !found[i])
@@ -381,6 +447,8 @@ async function check() {
 }
 
 buildCover()
+buildStory()
+buildFilms()
 buildMap()
 buildCards()
 addEventListener('hashchange', route)

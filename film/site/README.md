@@ -19,11 +19,17 @@ A film or picture appears when its file exists. Until then the page shows a map 
 | File | Size |
 | --- | --- |
 | `media/film/portolago-film.mp4` | 1920 × 1080, 6:31, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
-| `media/film/portolago-film.jpg` | 1920 × 1080. Also fills the opening screen, with the title at lower left |
+| `media/film/portolago-film.jpg` | 1920 × 1080, shown until the film starts |
+| `media/stills/cover.jpg` | The opening screen, with the title at lower left |
+| `media/stills/story-<name>.jpg`, `ring-<year>.jpg`, `wing-<with or without>.jpg`, `film.jpg` | The pictures of the story, listed in `pictures.py` |
 | `media/walks/<key>.mp4` | 1920 × 1080, as above |
 | `media/walks/<key>.jpg` | 1920 × 1080 |
-| `media/stills/<key>-<view>.jpg` | 1920 × 1080 |
-| `media/stills/<key>-<view>-800.jpg` | 800 × 450 |
+| `media/stills/<key>-<view>.jpg` | 2880 × 1620 |
+
+Every picture in `media/stills` also needs a copy 1600 wide and one 800 wide, with `-1600` and `-800` at the end of the name. `pack.py` makes all three from the renders. A story picture that is missing is left out, together with its caption, and the page closes up round it.
+
+| File | Size |
+| --- | --- |
 | `media/compare/<key>-drawing.jpg` | Any shape, about 2400 wide |
 | `media/compare/<key>-model.jpg` | Same size and framing as the drawing |
 
@@ -35,7 +41,7 @@ The drawing and reconstruction slider stays hidden until both of its files exist
 
 ## Change the words
 
-Building texts are in `places.json`. After editing it, copy the whole file into `index.html`, between the lines `BEGIN places.json` and `END places.json`. The page reads that copy, which is what lets it open from a folder. The introduction, history and credits are written directly in `index.html`.
+Building texts are in `places.json`. After editing it, copy the whole file into `index.html`, between the lines `BEGIN places.json` and `END places.json`. The page reads that copy, which is what lets it open from a folder. The introduction, the story, the history and the credits are written directly in `index.html`. The facts behind the story are in `film/short/facts.csv`.
 
 ## Captions
 

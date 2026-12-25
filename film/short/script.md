@@ -344,7 +344,7 @@ Hour: 13:18. Lens: 20 mm. Comes up from black.
 Caption, 5:56 to 6:02: *Children still go to Petracco’s school. In the round court they learn Greek dances.*  
 Facts: F62
   
-Caption, 6:04 to 6:10: *The empire that built the town had lost it within ten years. The town is still there.*  
+Caption, 6:04 to 6:10: *Ten years after its first buildings opened, Italy lost the town. It is still there.*  
 Facts: F14 F35
 
 ### 42 · 6:10 · 11 s
