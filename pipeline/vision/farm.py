@@ -2,7 +2,7 @@
 
 BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0]
 
-BL is the Python that holds bpy. what is any of: test film walks views stills, or the names of single shots; all of them, in
+BL is the Python that holds bpy. what is any of: test film alive walks views stills, or the names of single shots; all of them, in
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
@@ -32,8 +32,8 @@ import light
 import moves
 import shoot
 
-# Shots with something alive in the foreground are finished elsewhere. The first three are made from nothing else.
-ELSEWHERE = ("lago-02", "lago-29", "lago-35")
+# Shots with something alive in them are finished by alive/make.py. The first three are made from nothing else.
+SCENES, LAYERS = ("lago-02", "lago-29", "lago-35"), ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
 STILLS = ("film-13@3.5", "film-14@5.0", "film-35@4.0", "film-21@4.0", "film-34@4.0", "film-33@10.0", "film-18@1.0")
 INSIDE = ("living", "lobby", "corridor", "stair", "hall", "foyer", "salone", "restaurant", "nave", "inside", "kitchen", "court", "loggia")
 TEST = ("lago-26@0", "lago-06@8", "lago-14@2", "lago-24@0", "lago-27@4", "cinema-5-hall@2", "querini-1-street@3")
@@ -119,15 +119,20 @@ class Clips:
         if not (self.out / "keys/clips" / f"{name}.mp4").exists() and name not in self.queue and name != self.name:
             self.queue.append(name)
 
+    def sheet(self, name):
+        """A sheet of frames to look at."""
+        clip, to = self.out / "keys/clips" / f"{name}.mp4", self.out / "review" / f"{name}.jpg"
+        if clip.exists() and not (to.exists() and to.stat().st_mtime > clip.stat().st_mtime):
+            to.parent.mkdir(exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf", "fps=1.5,scale=800:-1,tile=3x5", "-frames:v", "1", "-q:v", "3", str(to)], env=self.env)
+
     def step(self):
         if self.run and self.run.poll() is None:
             return
         if self.run:
             clip = self.out / "keys/clips" / f"{self.name}.mp4"
             note(self.out, f"CLIP {self.name} {'built' if clip.exists() else 'FAILED, see clips.log'} {time.time() - self.t:.0f} s")
-            if clip.exists():
-                (self.out / "review").mkdir(exist_ok=True)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf", "fps=1.5,scale=800:-1,tile=3x5", "-frames:v", "1", "-q:v", "3", str(self.out / "review" / f"{self.name}.jpg")], env=self.env)
+            self.sheet(self.name)
             self.run = self.name = None
         if self.queue:
             self.name, self.t = self.queue.pop(0), time.time()
@@ -155,7 +160,7 @@ def view(sites, key, name):
 
 def jobs(words, table, sites, samples):
     """(kind, name, second, width, samples) in order of worth."""
-    known = ("test", "film", "walks", "views", "stills")
+    known = ("test", "film", "alive", "walks", "views", "stills")
     for word in words or known:
         if word == "test":
             for x in TEST:
@@ -165,8 +170,10 @@ def jobs(words, table, sites, samples):
         elif word == "film":
             for s in lago.FILM:
                 n = s["shot"]
-                if n in table and n not in ELSEWHERE:
+                if n in table and n not in SCENES:
                     yield "key", n, None, 2400 if table[n]["count"] == 1 else 2240, samples
+        elif word == "alive":
+            yield "alive", "", None, 1920, samples
         elif word == "walks":
             # The first walk of every building, then the second of each, and so on.
             for i in range(max(map(len, moves.WALKS.values()))):
@@ -212,10 +219,21 @@ def main():
                 fresh = not (out / "keys" / name / "keys.json").exists()
                 while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
                     clips.step()
-                clips.add(name)
+                if name not in LAYERS:
+                    clips.add(name)
                 if not fresh:
                     continue
                 note(out, f"{name} {spec['count']} pictures {time.time() - t0:.0f} s")
+            elif kind == "alive":
+                os.environ["PORTOLAGO_OUT"] = str(out)
+                sys.path.insert(0, str(Path(__file__).resolve().parent / "alive"))
+                import probes
+                probes.make(scene, samples, lambda text: note(out, text))
+                make = [sys.executable, str(Path(__file__).resolve().parent / "alive/make.py"), str(out), f"reel={python}", f"samples={samples}", f"w={width}"]
+                subprocess.run(make, env=clips.env)
+                for n in SCENES + LAYERS:
+                    clips.sheet(n)
+                note(out, f"alive {time.time() - t0:.0f} s")
             elif kind == "timed":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples, count=1)
                 shoot.moving_one(scene, sites, name, spec, out / "test")

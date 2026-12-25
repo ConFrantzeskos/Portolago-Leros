@@ -85,18 +85,18 @@ The first picture waits several minutes while the renderer compiles itself for t
 If they hold up, start the long run in the background:
 
 ```bash
-bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film walks views stills
+bl/bin/python repo/pipeline/vision/farm.py town/town.blend out film alive walks views stills
 ```
 
 It can be stopped and started again at any time and keeps what is finished. Clips are built beside it. If a full-size key picture took under 40 seconds, use `samples=128`; the default is 64.
 
 Each finished clip leaves a sheet of frames in `out/review`. Look at every sheet. A shot fails for doubled edges, smears, a jump in brightness, a cropped subject, or anything later than the year on its caption. To redo one, delete its folder in `out/keys` and its clip, and run `farm.py` with its name. Keep a list of what failed and why.
 
-Three shots, `lago-02`, `lago-29` and `lago-35`, are made elsewhere and will be handed over as clips, with better versions of `lago-05`, `lago-06`, `lago-09`, `lago-18` and `lago-33`.
+`alive` makes what moves by itself: the marsh, the basil, the loaf, the flying boat, the cars and the flag. It lays them into `lago-02`, `lago-05`, `lago-06`, `lago-09`, `lago-18`, `lago-29`, `lago-33` and `lago-35`. Its messages go to `out/alive.log`.
 
 ## 7. The film and the page
 
-Ask the user for the clips made elsewhere and put them in `out/keys/clips`, over any of the same name. Pull again, then, from the folder:
+Once every clip is in `out/keys/clips`, pull again, then, from the folder:
 
 ```bash
 export PATH="$PWD/out/tools:$PATH"
