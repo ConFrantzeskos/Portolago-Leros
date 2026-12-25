@@ -4,9 +4,10 @@ Local axes: x along the front from its middle, east to west; y from the water in
 The front looks almost due north over the bay of Portolago.
 
 * The photograph of about 1950, when the block was a technical school, was taken from the shore to the east. The camera is solved from the
-  corners of the building on the survey of today (footprint 4346): it stood 2.6 m above the water with a lens equal to 39 mm. With that,
-  every opening on the two fronts can be measured on the print: wings of five windows, 1.15 by 2.48 m, on a bay of 4.9 m; a recess of six
-  small windows, 3.65 m back; the door in its last bay; the parapet at 20.7 m. The picture "main" is taken from the same spot.
+  corners of the building on the survey of today (footprint 4346) together with the mountain behind it: 3.2 m above the water, with a lens
+  equal to 41 mm, tilted up 3.5 degrees. The building alone would allow 39 to 43. With that, every opening on the two fronts can be
+  measured on the print: wings of five windows, 1.15 by 2.41 m, on a bay of 4.9 m; a recess of six small windows, 3.65 m back; the door in
+  its last bay; the parapet at 20 m. The picture "main" is taken from the same spot.
 * The photograph of the motor torpedo boat MS 26, taken from a ship to the west in the war, shows the quay as a sheer dark face, the
   officers' block with its two wings and its loggia, and the masts in front of it.
 * The air photographs of 27 November 1942 give the quay line, and show craft lying stern to it: motor boats before the base barracks,
@@ -34,12 +35,12 @@ from kit import Body, Path, casement, ledge, rect, steps, stone
 
 AT, TURN = (2573.15, -5702.2), 182.4
 LIFT = 1.25
-HALF, SET, TOP = 38.58, 3.65, 20.70                                # half the front, the depth of the recess, the parapet
+HALF, SET, TOP = 38.58, 3.65, 20.05                                # half the front, the depth of the recess, the parapet
 EAST, WEST = -13.55, 12.43                                         # where the recess starts and stops
 BAYS = (-35.9, -31.1, -26.3, -21.3, -16.4, 15.4, 20.3, 25.4, 30.45, 35.4)
-SILLS, WIDE, HIGH = (1.70, 5.80, 10.75, 15.70), 1.15, 2.48
-SMALL, LOW = (-7.3, -3.95, -0.4, 3.0, 6.47, 10.55), (2.65, 6.35, 11.35, 16.35)
-FLOORS = [(0.84, 4.70), (4.95, 9.62), (9.90, 14.55), (14.85, 19.45)]
+SILLS, WIDE, HIGH = (1.60, 5.66, 10.42, 15.20), 1.15, 2.41
+SMALL, LOW = (-7.3, -3.95, -0.4, 3.0, 6.47, 10.55), (2.52, 6.12, 10.98, 15.84)
+FLOORS = [(0.78, 4.52), (4.78, 9.30), (9.56, 14.08), (14.34, 18.86)]
 # The edge of the quay, from the rocks at the east end to the spur, and on round it.
 EDGE = [(-77.5, -86.0), (-74.0, -69.0), (-67.5, -58.6), (-56.0, -47.6), (-44.0, -39.8), (-28.0, -34.6), (-2.0, -32.6), (60.0, -32.2), (122.0, -32.4), (126.5, -43.6), (133.5, -42.0), (190.0, -14.0)]
 OFFICERS = (-99.4, -42.7), degrees(atan2(40.4, 38.0))
@@ -115,9 +116,9 @@ def crew():
     for z in SILLS:
         for x in BAYS:
             tall(front(x), z)
-        for y in (2.9, 7.3, 11.6, 16.1, 20.3):
+        for y in (2.7, 6.55, 10.4, 14.25, 18.1):
             tall(at[15] + 23.0 - y, z)                              # the east end
-        for y in (2.9, 7.3, 11.6, 16.1, 20.3, 24.2):
+        for y in (2.7, 6.55, 10.4, 14.25, 18.1, 21.95):
             tall(at[5] + y, z)                                      # the west end
         for x in (17.0, 21.5, 26.0, 30.5, 35.0):
             tall(at[6] + HALF - x, z)
@@ -129,12 +130,12 @@ def crew():
         for x in (5.0, 1.7, -1.7, -5.0):
             small(at[10] + 7.7 - x, z)
     # The door, in the last bay of the recess, on a slab with three steps; a flat hood above.
-    s, f = front(10.55), 0.84
-    holes.append(rect(s, f, 1.40, 3.04))
-    o.door(path, s, f, 1.40, 3.04, leaf=2.36, leaves=2, d=-0.20, mat="joinery")
+    s, f = front(10.55), 0.78
+    holes.append(rect(s, f, 1.40, 2.96))
+    o.door(path, s, f, 1.40, 2.96, leaf=2.30, leaves=2, d=-0.20, mat="joinery")
     o.plinth.slab(box(8.9, SET - 1.75, 12.20, SET), -0.20, f, "trim")
-    steps(o.plinth, 8.9, SET - 1.75, 12.20, SET, "x0", 0.168, 0.32, 4, "trim", base=0.0)
-    ledge(o.trims, path, s - 1.15, s + 1.15, f + 3.16, 0.85, 0.13, "trim", into=0.02, fall=0.02)
+    steps(o.plinth, 8.9, SET - 1.75, 12.20, SET, "x0", 0.156, 0.32, 4, "trim", base=0.0)
+    ledge(o.trims, path, s - 1.15, s + 1.15, f + 3.08, 0.85, 0.13, "trim", into=0.02, fall=0.02)
     light(o, path, s + 1.05, 3.45)
     for x in (-5.6, 1.3, 8.4):
         light(o, path, front(x), 8.25)
@@ -144,14 +145,14 @@ def crew():
     o.trims.profile(path, [(-t - 0.03, TOP), (0.035, TOP), (0.045, TOP + 0.012), (0.045, TOP + 0.07), (-t - 0.03, TOP + 0.085)], "cap")
     for x in (-5.3, 1.25, 7.9):
         u = front(x)
-        o.iron.tube([path.map(u, 0.05, 0.075), path.map(u, 14.55, 0.075), path.map(u, 14.80, 0.10), path.map(u, 14.88, 0.20), path.map(u, 14.76, 0.27)], 0.048, "zinc", 12)
-        for z in np.arange(1.2, 14.4, 2.2):
+        o.iron.tube([path.map(u, 0.05, 0.075), path.map(u, 14.10, 0.075), path.map(u, 14.35, 0.10), path.map(u, 14.43, 0.20), path.map(u, 14.31, 0.27)], 0.048, "zinc", 12)
+        for z in np.arange(1.2, 14.0, 2.2):
             o.iron.block(path, u - 0.065, u + 0.065, z, z + 0.03, 0.13, 0.002, "zinc")
     for x in (EAST + 0.22, WEST - 0.22):
         o.pipe(path, front(x), 0.05, TOP - 1.0)
     # Roof, floors and the walls behind the windows.
     plan = Polygon(pts).buffer(-t + 0.02, join_style=2)
-    o.floors.slab(plan, 19.62, 19.90, "roof", under="inside")
+    o.floors.slab(plan, 19.02, 19.30, "roof", under="inside")
     cross = [((x, 0.4), (x, 7.0)) for x in (-28.8, -18.8, 17.8, 27.9)] + [((-HALF + 0.4, 7.0), (EAST - 0.4, 7.0)), ((WEST + 0.4, 7.0), (HALF - 0.4, 7.0)), ((EAST + 0.4, 9.5), (WEST - 0.4, 9.5))]
     cross += [((x, SET + 0.4), (x, 9.5)) for x in (-5.6, 1.3, 8.4)] + [((x, 7.0), (x, 22.0)) for x in (-24.0, 26.0)]
     rooms(o, plan, FLOORS, cross)
@@ -336,7 +337,7 @@ def dress(s, mats, wind):
     top = LIFT - 0.10
     # On the fronts
     for x, y, seed in ((-26.3, 0.0, 21), (25.4, 0.0, 22), (1.25, SET, 23)):
-        s.put([banners.hang("savoy", 3.35, 2.05, seed, slack=0.5, name="Banner")], x - 1.675, y - 0.16, LIFT + 15.56)
+        s.put([banners.hang("savoy", 3.35, 2.05, seed, slack=0.5, name="Banner")], x - 1.675, y - 0.16, LIFT + 15.06)
     s.put(link(life.flag("state", 2.10, 1.40, 0.30, 31, 3.1, 40)), 10.55, SET - 0.02, LIFT + 4.75)
     # The signal mast on the quay: a pole with a yard and a gaff, its stays, the flag at the gaff and signals on the halyards.
     b = Body("Signal mast", s.group, 0.0)
@@ -415,7 +416,7 @@ def dress(s, mats, wind):
 
 def scene(view=None):
     s = stage.Stage(AT, TURN, title="San Giorgio")
-    eyes = dict(main=(-68.82, -55.77), quay=(95.0, -125.0))
+    eyes = dict(main=(-72.03, -55.86), quay=(95.0, -125.0))
     eye = eyes[view or "quay"]
     s.face(eye, (20.0, 0.0), 40)
     land = Polygon(EDGE + [(190, 60), (-77.5, 60)])
@@ -440,8 +441,8 @@ def scene(view=None):
     s.scatter("lentisk", 9000, 500, 1500, (1.0, 2.6), gather=0.8, name="Far lentisk", seed=5)
     s.scatter("olive", 90, 60, 700, (2.8, 5.0), gather=1.0, name="Wild olives", steepest=0.9, seed=6)
     s.plant("gum", [(66.0, -5.5), (71.5, -4.8), (90.0, -5.0)], (3.6, 5.2), seed=9)
-    turn = radians(43.57)
+    turn = radians(42.03)
     views = dict(
         quay=dict(at=(*eyes["quay"], 3.1), to=(95.0 - 10 * cos(radians(55.5)), -125.0 + 10 * sin(radians(55.5)), 3.75), lens=38.0, day="1939-06-04", hour=18.0, fstop=9, shape=0.625),
-        main=dict(at=(*eyes["main"], 2.62), to=(eyes["main"][0] + 10 * cos(turn), eyes["main"][1] + 10 * sin(turn), 2.62 + 0.734), lens=38.76, day="1939-06-04", hour=6.6, fstop=11, shape=920 / 1404))
+        main=dict(at=(*eyes["main"], 3.22), to=(eyes["main"][0] + 10 * cos(turn), eyes["main"][1] + 10 * sin(turn), 3.22 + 0.616), lens=41.03, level=False, day="1939-06-04", hour=6.6, fstop=11, shape=920 / 1404))
     return s, {k: v for k, v in views.items() if k == (view or "quay")}

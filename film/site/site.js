@@ -166,13 +166,13 @@ function buildStory() {
   }
   // Every picture of the story opens large, and from there the reader can go on to the next.
   const looks = []
-  for (const img of $$('#story figure:not(.years, .before) img, #island figure img')) {
+  for (const img of $$('#story figure:not(.years, .before) img')) {
     const button = make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${img.alt}`, onclick: () => {
       view(looks.map(l => ({ alt: l.img.alt, small: l.img.currentSrc || l.img.src, large: l.large, caption: l.text })), looks.findIndex(l => l.img === img))
     } })
     const figure = img.closest('figure')
     looks.push({ img, large: img.srcset ? img.srcset.split(',').pop().trim().split(' ')[0] : img.getAttribute('src'),
-      text: figure.closest('#island') ? [$('h3', figure).lastChild.textContent, $('p', figure).textContent.replace(/\.$/, ''), $('.credit', figure)?.textContent].filter(Boolean).join('. ') : [figure.querySelector('.credit')].reduce((t, c) => c ? `${t.slice(0, t.length - c.textContent.length).trim().replace(/\.?$/, '.')} ${c.textContent}` : t, $('figcaption', figure).textContent.trim()) })
+      text: [figure.querySelector('.credit')].reduce((t, c) => c ? `${t.slice(0, t.length - c.textContent.length).trim().replace(/\.?$/, '.')} ${c.textContent}` : t, $('figcaption', figure).textContent.trim()) })
     img.replaceWith(button)
     button.append(img)
   }
@@ -277,6 +277,13 @@ function view(stills, i) {
   for (const b of $$('.v-prev, .v-next', viewer)) b.hidden = set.length < 2
   show(i)
   viewer.showModal()
+}
+/* The pictures of the rest of the island are written into the page. Each opens with the others in its own entry. */
+for (const spot of $$('.spot')) {
+  const all = $$('button[data-large]', spot).map(b => ({ b, large: b.dataset.large, small: $('img', b).getAttribute('src'), alt: $('img', b).alt || b.dataset.caption, caption: b.dataset.caption }))
+  all.forEach((s, i) => s.b.addEventListener('click', () => view(all, i)))
+  const range = $('.pair-frame input', spot)
+  range?.addEventListener('input', () => range.parentNode.style.setProperty('--at', range.value + '%'))
 }
 $('.v-close', viewer).onclick = () => viewer.close()
 $('.v-prev').onclick = () => show(now - 1)

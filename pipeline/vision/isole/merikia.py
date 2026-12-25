@@ -436,7 +436,10 @@ def scene(view=None):
     x, y = 15.2, -17.4
     z = up(x, y)
     o.iron.slab(box(x - 0.55, y - 0.10, x + 0.9, y + 0.10), z - 0.05, z + 0.03, "rail")
-    o.iron.tube([(x - 0.30, y, z + 0.03), (x - 0.42, y, z + 0.95)], 0.017, "red", 10)
+    # The lever of the points lies over to one side under its weight, a black disc with a white face.
+    o.iron.tube([(x - 0.30, y, z + 0.05), (x - 0.66, y, z + 0.46), (x - 0.80, y, z + 0.62)], 0.015, "black", 10)
+    o.iron.tube([(x - 0.56, y - 0.055, z + 0.345), (x - 0.56, y + 0.055, z + 0.345)], 0.115, "black", 24)
+    o.iron.tube([(x - 0.56, y - 0.058, z + 0.345), (x - 0.56, y + 0.058, z + 0.345)], 0.075, "frame", 24)
     o.iron.turned(x - 0.30, y, [(0.07, z + 0.03), (0.07, z + 0.09), (0.03, z + 0.12), (0, z + 0.12)], "rail", 16)
     for x, y in ((22.6, 6.0), (26.4, 34.0), (12.2, -20.5), (28.6, 62.0), (5.4, 11.8)):
         lamp(o, x, y, float(fall(x, y)))

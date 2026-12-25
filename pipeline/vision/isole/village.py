@@ -41,6 +41,8 @@ OLD = [(2934, -1152), (3007, -1184), (3053, -1200), (3103, -1214), (3111, -1231)
 
 RAVINE = [(3022, -1222), (2960, -1206), (2905, -1204), (2873, -1218), (2896, -1250), (2966, -1281), (3012, -1277), (3034, -1252)]
 
+HILL = [(2700, -1130), (2800, -900), (2930, -780), (3150, -740), (3370, -880), (3420, -1120), (3330, -1290), (3150, -1262), (3060, -1240), (2900, -1195), (2760, -1190)]
+
 
 def bare(e, n, h):
     """The north face of the castle hill. The card of 1929 and the photographs of the 1930s show scrub there, and houses only along the shore."""
@@ -319,6 +321,12 @@ def green(s):
     s.scatter("lentisk", 1500, 60, 1900, (1.0, 2.6), gather=0.3, name="Ravine", where=ravine, spread=1.0, seed=5)
     s.scatter("olive", 380, 60, 1900, (2.6, 5.0), gather=0.4, name="Ravine tree", where=ravine, spread=1.0, steepest=1.0, seed=6)
     s.scatter("olive", 700, 65, 1200, (3.0, 5.2), gather=0.8, name="Grove", steepest=0.35, seed=7)
+    # The hill of the castle fills the sky line behind the harbour, so it is planted bush by bush.
+    hill = Polygon([tuple(float(v) for v in s.local(e, n)) for e, n in HILL])
+    s.scatter("heath", 46000, 100, 1500, (0.30, 0.85), gather=0.6, name="Hill thyme", where=hill, spread=1.0, steepest=1.6, seed=8)
+    s.scatter("lentisk", 13000, 100, 1500, (0.45, 1.35), gather=0.75, name="Hill mastic", where=hill, spread=1.0, steepest=1.5, seed=9)
+    s.scatter("spurge", 15000, 100, 1500, (0.30, 0.75), gather=0.8, name="Hill spurge", where=hill, spread=1.0, steepest=1.5, seed=11)
+    s.scatter("rock", 9000, 100, 1500, (0.25, 1.3), gather=0.7, name="Hill rock", where=hill, spread=1.0, steepest=1.7, seed=10)
 
 
 STOCK = {}
@@ -357,6 +365,19 @@ def settle_in(s, homes, close=170.0):
     print("VILLAGE", len(homes), "houses,", far, "from the stock;", n + sum(len(d.polygons) for v in STOCK.values() for d, _ in v), "faces", flush=True)
 
 
+def weathered(mat):
+    """Old rubble seen from far off: patches of grey lichen, warm where stone has fallen away, and dark streaks under the top."""
+    t = M.Tree.__new__(M.Tree)
+    t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
+    shade = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+    colour, at = shade.links[0].from_socket, t.place()
+    patch, fleck = t.noise(at, 0.22, 7, 0.68), t.noise(at, 1.5, 5, 0.7)
+    tone = t.mix((0.66, 0.68, 0.70, 1), (1.22, 1.14, 1.02, 1), t.ramp(patch.outputs[0], 0.34, 0.66))
+    tone = t.mix(tone, t.mix((0.72, 0.72, 0.72, 1), (1.18, 1.18, 1.18, 1), t.ramp(fleck.outputs[0], 0.35, 0.65)), 1.0, "MULTIPLY")
+    t.links.new(t.mix(colour, tone, 1.0, "MULTIPLY"), shade)
+    return mat
+
+
 def castle(s, seed=11):
     """The castle of Pandeli on its ridge, 160 to 175 m up.
 
@@ -365,7 +386,7 @@ def castle(s, seed=11):
     tower and small battlements; and the wall that drops along the south-west edge to the cliff. (inferred) The heights, to a metre or
     two, and the whole of the far side."""
     rnd = random.Random(seed)
-    o = Works("Castle", dict(wall=M.surface("Castle stone", "sandstone_blocks_08", "b8a585", 0.65, 1.0, 0.05), inside=M.plaster("Castle dark", "4a4338", 0.95, 0.3, 0)))
+    o = Works("Castle", dict(wall=weathered(M.surface("Castle stone", "sandstone_blocks_08", "9a8b71", 0.9, 1.2, 0.07)), inside=M.plaster("Castle dark", "4a4338", 0.95, 0.3, 0)))
     spot = lambda e, n: tuple(float(v) for v in s.local(e, n))
 
     def ground(x, y):
@@ -415,6 +436,12 @@ def castle(s, seed=11):
     # The inner ward and its tower
     run([(3248, -1174), (3264, -1171), (3284, -1184), (3301, -1202), (3294, -1215), (3268, -1207), (3250, -1196)], [5.5, 5.5, 5.0, 4.0, 4.0, 5.5, 6.0], 1.4, 0.95, closed=True)
     keep = [(3250, -1176), (3259, -1174), (3261, -1183), (3252, -1185)]
+    # The chapel of Prophet Elias on the knoll to the west, where the photograph of about 1935 has a small dark block on the skyline.
+    # (inferred) Its shape: the one there now is later.
+    chapel = Polygon([spot(*p) for p in ((3088, -1019), (3095, -1017), (3094, -1012.5), (3087, -1014.5))])
+    z = min(ground(*p) for p in chapel.exterior.coords)
+    o.walls.slab(chapel, z - 2, z + 3.0, "wall")
+    o.walls.slab(chapel.buffer(-1.0), z + 3.0, z + 3.7, "wall")
     top = max(run(keep, 9.0, 1.2, 0.95, closed=True, even=True))
     o.floors.slab(Polygon([spot(*p) for p in keep]), top - 1.0, top - 0.7, "wall")
     return o.make()

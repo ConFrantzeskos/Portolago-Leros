@@ -94,9 +94,17 @@ def island():
     coast = unary_union([Polygon([utm(*p[:2]) for p in r]).buffer(0) for r in rings])
     z = np.asarray(Image.open(ROOT / "data/island/copernicus/leros-dsm.tif"), np.float64)
     # Trees and roofs stand up in the model. A light blur takes the worst of them out.
-    k = np.array([0.25, 0.5, 0.25])
+    k, first = np.array([0.25, 0.5, 0.25]), z
     for axis in (0, 1):
         z = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 1, "edge"), k, "valid"), axis, z)
+    # The blur would also take 4 to 7 m off the summits, which carry nothing but scrub, so there the model is left as it is. The hill of
+    # the castle is the exception, because the castle stands up in it.
+    a, m = degrees_from_grid()
+    east, north = np.array([3200.0, -1180.0])
+    row, col = (0.07 - (m[1, 0] * (east - a[0]) + m[1, 1] * (north - a[1]))) * 3600 - 0.5, (0.10 + m[0, 0] * (east - a[0]) + m[0, 1] * (north - a[1])) * 3600 - 0.5
+    j, i = np.mgrid[:z.shape[0], :z.shape[1]]
+    away = np.clip((np.hypot(j - row, i - col) - 14) / 6, 0, 1)
+    z = z + (first - z) * np.clip((z - 100) / 40, 0, 1) * away
     return coast, z
 
 
@@ -108,8 +116,25 @@ def degrees_from_grid():
     return a, np.linalg.inv(np.c_[(b - a) / 0.05, (c - a) / 0.05])
 
 
+# Where the surface model, whose points lie 30 m apart, has worn the hill smooth: a line, the metres to add along it, and half its width.
+# Both come from one photograph of about 1935, taken beside the Carabinieri barracks, whose skyline agrees with the model everywhere
+# else to a metre or two. The knoll of Prophet Elias, west of the castle, is 10 m higher in it. The foot of the cliff under the castle's
+# south-west wall is lower, for in the photograph neither ground nor houses show over the roof of the barracks there.
+CRESTS = [(LineString([(2985, -880), (3035, -930), (3066, -968), (3088, -1008), (3092, -1018)]), 10.0, 34.0),
+          (LineString([(3152, -1252), (3200, -1250), (3250, -1258), (3300, -1271)]), -11.0, 22.0)]
+
+
 def surveyed(e, n):
     """Heights from the surface model at places on the grid, curving smoothly between its points."""
+    h = read(e, n)
+    for line, more, wide in CRESTS:
+        d = shapely.distance(line, shapely.points(np.asarray(e, float), np.asarray(n, float)))
+        h = h + np.where(h > 40, more, more * np.clip(h, 0, 40) / 40) * np.exp(-(d / wide) ** 2 / 2)
+    return h
+
+
+def read(e, n):
+    """The surface model as it is."""
     _, z = island()
     a, m = degrees_from_grid()
     u, v = np.asarray(e) - a[0], np.asarray(n) - a[1]
@@ -503,8 +528,9 @@ class Stage:
         print("SUN", round(up, 1), "up, bearing", round(bearing, 1), flush=True)
 
 
-def ground(earthy=("b7a583", "a8977a")):
-    """The hillside of the far shore, worn to bare earth where people walked. earthy: the two shades of that earth."""
+def ground(earthy=("b7a583", "a8977a"), painted=1.0):
+    """The hillside of the far shore, worn to bare earth where people walked. earthy: the two shades of that earth.
+    painted: how strongly the bushes painted on the far ground show, less where real ones are sown thickly over it."""
     import hills
     from town import air, attribute, times
     mat = hills.surface()
@@ -538,6 +564,11 @@ def ground(earthy=("b7a583", "a8977a")):
     t.link(sway, tuft.inputs["Vector"])
     wide = t.noise(at, 0.016, 5, 0.62)
     far = t.ramp(attribute(t, "far"), 0.0, 1.0)
+    if painted < 1:
+        dim = t.add("ShaderNodeMath", operation="MULTIPLY")
+        dim.inputs[1].default_value = painted
+        t.links.new(far, dim.inputs[0])
+        far = dim.outputs[0]
     low = times(t, times(t, t.ramp(tuft.outputs["Distance"], 0.62, 0.40), t.ramp(wide.outputs[0], 0.62, 0.30)), far)
     colour = t.mix(colour, t.mix(M.srgb("7b7455"), M.srgb("59583c"), t.ramp(tuft.outputs["Color"], 0.2, 0.8)), low)
     cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.60, 0.42), t.ramp(wide.outputs[0], 0.34, 0.58)), far)

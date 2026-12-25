@@ -14,7 +14,30 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
-## 1. Now: level ground, the headland, the hedges and the bicycles
+## 1. First: thirteen places elsewhere on Leros
+
+These are ready for you at 256 samples, which the page can use at once and which will show their faults. The finished ones at 1024 follow when those are mended. Each is a small scene of its own in `pipeline/vision/isole/`, built from its own plan or photographs, and none of them needs the town. They fill "The rest of Leros" on the page, which already works with small trial pictures.
+
+```bash
+bl/bin/python repo/pipeline/vision/fetch.py
+```
+
+```bash
+bl/bin/python repo/pipeline/vision/isole/make.py all out/isole wide=2400 samples=256
+```
+
+```bash
+bl/bin/python repo/pipeline/vision/isole/make.py sangiorgio out/isole wide=2400 samples=256 only=quay
+```
+
+Then the same command with `dogana only=post`, `merikia only=tunnel`, `parteni only=hill`, `cimitero only=chapel` and `ascolto only=within`. The first command fetches one new scan of gravel. If your copies live elsewhere, change the paths and nothing else.
+
+- The log gives the time taken and the share of perfectly black points. Anything over 0.1 per cent is a fault: say which picture and where.
+- Three of them, `carabinieri`, `lepida` and `sangiorgio`, stand exactly where an old photographer stood, and the page lays one over the other. Do not move those cameras.
+- Look at each one at full size beside a photograph of an Aegean island in spring. Say what gives it away. The trial pictures are in `film/site/review/pictures/island/`.
+- Put 1600 wide copies on your own branch or in your report, as you did for the first round. If a scene runs out of memory, say what it needed.
+
+## 2. Then: level ground, the headland, the hedges and the bicycles
 
 Your notes on the first 78 pictures were right, and most of them are answered here. Pull and build the town again as in section 5 of `SECOND_MACHINE.md`. The ground itself has changed, so the far hills must be shaped again too: build, run the `hills.py` command that the first build names, then build a second time. What has changed:
 
@@ -40,5 +63,3 @@ Then go on with `alive walks film views` as before. Those are needed to find fau
 Look hardest at: the foot of every wall, the join between kerb and forecourt, the headland from the water and from the air, the natural shore east of it, and hedges close to.
 
 Still being put right here, so no need to report again: flat church stone, plain roads and roofs, hard bedding and burning lamps in the dormitory, hair-like marks on the plaster of the market, goods without labels, smooth lemons, crates and sandbags all alike, and the empty lower half of `lago-36`.
-
-**Coming next:** thirteen places elsewhere on the island, each a small scene of its own, for the part of the page called "The rest of Leros". A line here will say when they are ready.

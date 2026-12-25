@@ -95,6 +95,8 @@ def walls():
             b = radians(axis + 180 + side * (SPREAD + 2.4))
             q = Polygon([(c[0] + r * cos(t), c[1] + r * sin(t)) for r, t in ((4.02, a), (5.68, a), (5.68, b), (4.02, b))])
             o.trims.slab(q, Z - 1.95, Z + 0.015, "cement", "paint")
+        # A margin of cement round the outside of the rim, where the listener's mate stood with the telephone
+        o.trims.slab(sector(axis, 3.12, 4.03, SPREAD + 2.4), Z - 0.45, Z + 0.05, "cement", "cement")
         a0 = radians(axis + 180 - SPREAD)
         for k in range(5):                               # irons down into the trench
             z, r = Z - 0.25 - 0.28 * k, 4.70
@@ -141,9 +143,9 @@ def scene(view=None):
     s.level(Point(0, 0).buffer(12.5, 48), Z - 0.03, 7.0, rough=0.05)
     worn = [((10.6 + 1.5 * sin(3 * t + 1) + 1.1 * sin(5 * t)) * cos(t), (10.6 + 1.5 * sin(3 * t + 1) + 1.1 * sin(5 * t)) * sin(t)) for t in np.linspace(0, 2 * np.pi, 60)[:-1]]
     s.level(Polygon(worn), None, 2.2, "trod")
-    s.level(disc, Z - 0.10, 0.8, "built", rough=0.01)
+    s.level(Point(0, 0).buffer(9.7, 48), Z - 0.16, 0.9, "built", rough=0.01)
     for axis in AXES:
-        s.level(sector(axis, 0.0, 3.75, 80), Z + 0.02, 0.6, rough=0.05)
+        s.level(sector(axis, 0.0, 3.15, 80), Z + 0.02, 0.6, rough=0.03)
         s.level(sector(axis, 3.85, 7.1, SPREAD), Z - 1.98, 0.05, "built")
     s.level(Point(0, 0).buffer(2.35, 40).union(box(-0.7, -4.0, 0.7, 0)), Z - 1.6, 0.05, "built")
     path = Polygon([(-1.8, -8.6), (1.8, -8.6), (4.5, -20), (9.5, -60), (6.5, -60), (1.0, -20)])
@@ -155,9 +157,9 @@ def scene(view=None):
     c = (OUT * cos(radians(330)), OUT * sin(radians(330)))
     a = radians(330 + 180 + 34)
     x, y = c[0] + 3.72 * cos(a), c[1] + 3.72 * sin(a)
-    o.soft.cube(x - 0.14, y - 0.09, Z - 0.02, x + 0.14, y + 0.09, Z + 0.21, "case")
-    o.soft.cube(x - 0.146, y - 0.096, Z + 0.21, x + 0.146, y + 0.096, Z + 0.235, "case")
-    o.iron.tube([(x + 0.14, y, Z + 0.12), (x + 0.19, y, Z + 0.12), (x + 0.19, y, Z + 0.07)], 0.006, "iron", 8)
+    o.soft.cube(x - 0.14, y - 0.09, Z + 0.04, x + 0.14, y + 0.09, Z + 0.27, "case")
+    o.soft.cube(x - 0.146, y - 0.096, Z + 0.27, x + 0.146, y + 0.096, Z + 0.295, "case")
+    o.iron.tube([(x + 0.14, y, Z + 0.18), (x + 0.19, y, Z + 0.18), (x + 0.19, y, Z + 0.13)], 0.006, "iron", 8)
     ties = []
     for px, py in ((-13.5, 15.5), (-27.0, 52.0), (-39.0, 90.0)):
         ties.append(pole(o, px, py, high(px, py), degrees(np.arctan2(37, -13)) + 90, 6.2))

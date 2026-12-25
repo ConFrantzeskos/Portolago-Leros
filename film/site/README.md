@@ -43,7 +43,9 @@ The drawing and reconstruction slider stays hidden until both of its files exist
 
 ## The archive pictures
 
-`models/` holds the pictures for the section on the rest of the island, made by `pipeline/web/maquettes.py`. They are plain white models for now, and colour pictures will take their place. The section's map comes from `pipeline/web/leros_map.py`.
+`island/` holds the colour pictures for the section on the rest of the island. The scenes are in `pipeline/vision/isole`, one file to a place, and `make.py` there takes the pictures. Three of them are taken from the spot where an old photograph was taken. `match.py` lays that photograph over ours and writes both, cut alike, as `<place>.jpg` and `<place>-then.jpg`. Each picture has a smaller copy 900 wide. The section's map comes from `pipeline/web/leros_map.py`.
+
+`models/` holds the plain white models that stood in that section before, made by `pipeline/web/maquettes.py`. The page no longer uses them.
 
 `archive/` holds the old photographs, drawings and plans of the story, each with a smaller copy 900 wide if the original is wider than that. `archive/list.csv` gives the caption, the source and the link of every one. The page prints the drawings on its own paper colour by multiplying them (`img.ink` in `style.css`), and the white-line plan of 1934 on the dark green (`img.night`). They were cropped and the paper tint was taken out. They are not covered by the licence of this project and stay with their owners.
 

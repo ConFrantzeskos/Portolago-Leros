@@ -487,7 +487,7 @@ def scene(view=None):
     s.level(box(-60, 11, 90, 17), None, 3.0, "trod")
     # The two houses beside the portico stand on the postcard of 1932: two floors, plain, with iron balconies.
     homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-25.5, -9, -10.8, 6.2), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
-    s.land(eye)
+    s.land(eye, mat=stage.ground(painted=0.4))
     s.sea()
     o = begin("Quay")
     waterfront(o)
