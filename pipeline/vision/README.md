@@ -9,6 +9,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |
 | `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
+| `stones.py` | Drops and settles the loose stone at the foot of the sea wall in front of the town |
 | `town.py` | Puts the buildings, the market, the quay, streets, hills and planting in their surveyed places |
 | `light.py` | The sun and sky for any day and hour at 37.13° N |
 | `moves.py` | Every camera move, with its hour, sky and exposure |

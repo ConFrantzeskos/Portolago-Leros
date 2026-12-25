@@ -9,6 +9,7 @@ module keep their earlier study.
 import json
 import random
 import re
+import subprocess
 import sys
 from math import atan2, cos, pi, radians, sin
 from pathlib import Path as File
@@ -30,6 +31,7 @@ import materials as M
 import moves
 import gum
 import life
+import stones
 import streets
 import survey
 import turf
@@ -623,7 +625,8 @@ def finish():
 
 # Seafront -------------------------------------------------------------------
 
-JETTIES = [(2746.6, 2748.8, -3955.4), (2776.0, 2777.2, -3954.0)]   # from the 1930s aerial: west and east side, and how far out
+# From the aerial print: west and east side, and how far out. The print cuts the first one off 15 m from the wall; how much further it went is not known.
+JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
 
 
 def seafront():
@@ -658,10 +661,14 @@ def quay(mats, group):
     b.slab(line.buffer(0.68, cap_style=2, join_style=1).difference(joints), QUAY - 0.2199, QUAY + 0.02, "kerb")
     for x0, x1, y in JETTIES:
         b.slab(box(x0, y, x1, -3939.0).difference(strip(0, 3)).difference(line.buffer(0.7)), 0.62, 0.92, "kerb")
-        for k in range(5):
+        for k in range(int((-3939.0 - y) / 2.9)):
             for x in (x0 + 0.22, x1 - 0.22):
                 b.slab(box(x - 0.13, y + 0.5 + 2.9 * k - 0.13, x + 0.13, y + 0.5 + 2.9 * k + 0.13).difference(strip(0, 3)), -3.0, 0.63, "quay")
     b.make(mats)
+    heap = ROOT / "work" / "vision" / "stones.npz"
+    if not heap.exists():
+        subprocess.run([sys.executable, str(Path(stones.__file__)), str(heap)], check=True)
+    stones.bank(line, side, group, heap)
 
 
 def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
@@ -849,22 +856,24 @@ def palms(top, group):
             o.matrix_world = m @ o.matrix_world
 
 
-# Boats along the wall: sort, metres along the quay from the town hall end, which way the bow points. Then boats at anchor.
-MOORED = [("varka", 38, 1), ("ochre", 46, 1), ("caique", 71, -1), ("skiff", 88, 1), ("blue", 131, -1), ("varka", 138.5, -1), ("sakoleva", 163, 1), ("ochre", 186, 1),
-          ("skiff", 191.5, -1), ("caique", 222, 1), ("varka", 262, 1), ("blue", 284, -1), ("skiff", 316, 1), ("varka", 341, 1), ("ochre", 348, -1), ("sakoleva", 372, -1), ("blue", 401, 1)]
-ANCHORED = [("caique", 2877.0, -4012.0, 2.5), ("varka", 2851.5, -3996.0, 2.2), ("sakoleva", 2872.0, -4070.0, 0.3), ("skiff", 2904.0, -4049.0, 2.9),
-            ("varka", 2749.0, -4098.0, 0.4), ("caique", 2724.0, -4052.0, 3.4), ("blue", 2768.0, -4030.0, 2.8)]
+# In front of the town, stones lie at the foot of the wall in under a metre of water, so nothing ties up alongside. On the aerial print one
+# boat lies at the first jetty, two off the end of the second and one bow in at the landing: sort, place, heading in degrees, then where the
+# line is made fast. On both sides of the stones the wall drops sheer to the water for boats to dock: sort, metres along the front, which way the bow
+# points. Then boats at anchor. The print does not reach those; their places are chosen here.
+MOORED = [("sakoleva", 2750.9, -3954.6, 91, (2748.5, -3948.2, 0.95)), ("skiff", 2776.7, -3957.6, 84, (2776.6, -3954.1, 0.95)), ("varka", 2775.9, -3964.4, 97, (2776.3, -3954.1, 0.95)), ("skiff", 2701.6, -3947.4, 92, (2700.2, -3940.6, 1.63))]
+ALONGSIDE = [("caique", 8, 1), ("varka", 17.5, -1), ("blue", 25.5, 1), ("ochre", 224, 1), ("varka", 233, -1), ("caique", 262, 1), ("skiff", 272, -1), ("caique", 297, 1), ("varka", 309, 1), ("blue", 317, -1), ("skiff", 324.5, 1), ("caique", 336, -1), ("ochre", 347, 1), ("varka", 353, -1),
+             ("sakoleva", 372, -1), ("blue", 384, 1), ("skiff", 390, 1)]
+ANCHORED = [("caique", 2877.0, -4012.0, 143), ("varka", 2851.5, -3996.0, 126), ("sakoleva", 2872.0, -4070.0, 17), ("skiff", 2904.0, -4049.0, 166), ("varka", 2749.0, -4098.0, 23), ("caique", 2724.0, -4052.0, 195),
+            ("blue", 2768.0, -4030.0, 160), ("ochre", 2633.0, -3976.0, 28), ("caique", 2652.0, -3984.0, 12), ("blue", 2716.0, -3985.0, 21), ("varka", 2596.0, -3992.0, 34), ("ochre", 2808.0, -3986.0, 9), ("varka", 2829.0, -3981.0, 151), ("blue", 2889.0, -4031.0, 20)]
 SEA = -0.4
 
 
 def harbour(group):
-    """Moor the boats: a line from each bow to the coping, and a few lying to their anchors in the bay."""
-    line = LineString(SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
-    land = line.buffer(26, single_sided=True, join_style=1)
-    side = 1 if land.contains(Point(2720, -3930)) else -1
-    sizes, places = {n: (long, wide) for n, long, wide, *_ in boats.SORTS}, []
-    for sort, s, way in MOORED:
-        if s > line.length - 8:
+    """The boats at the jetties, at the landing and along the sheer wall, and those lying to their anchors in the bay."""
+    line, side, _ = seafront()
+    sizes, places = {n: (long, wide) for n, long, wide, *_ in boats.SORTS}, [(sort, x, y, radians(way), *tie) for sort, x, y, way, *tie in MOORED + ANCHORED]
+    for sort, s, way in ALONGSIDE:
+        if s > line.length - 5:
             continue
         p, q = line.interpolate(s), line.interpolate(s + 0.5)
         along = Vector((q.x - p.x, q.y - p.y)).normalized()
@@ -873,7 +882,6 @@ def harbour(group):
         x, y = Vector((p.x, p.y)) + out * (0.68 + wide / 2 + 0.55)
         tie = line.interpolate(s + way * (long / 2 + 2.6))
         places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x, tie.y, QUAY + 0.03)))
-    places += ANCHORED
     print("BOATS", boats.fleet(places, SEA, group), flush=True)
 
 

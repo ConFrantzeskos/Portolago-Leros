@@ -416,6 +416,35 @@ No source shows any interior here, so each window has a plain room behind it.
 
 </details>
 
+## Sea front · Lungomare
+
+**Architect:** Not named in the sources used here  
+**Dates:** In place by about 1940, when it was photographed from the air. The date of building is not known  
+**Rests on:** An aerial view of about 1940, seen in two prints, a parade photograph taken from the promenade, the Italian naval chart 372 surveyed in 1924, a view of the naval quay at Lepida, a present-day photograph of the stone, and the recollection of the author of this study.  
+**Inferred:** The size and colour of the stones, which follow the bank there today. The boats, their number and where they lie. How far the first jetty runs, because the print cuts it off.  
+**Published sources:** [Journal of Architecture 28 (2023), author’s copy at the Royal College of Art, figs 1, 2, 3 and 7](https://researchonline.rca.ac.uk/5784/)
+
+<details><summary>Notes from the model</summary>
+
+```text
+The wall in front of the town had loose stone at its foot. Quays for boats lay on either side of it.
+
+* Both aerial prints show a pale, broken band between wall and water, from opposite the town hall to the second jetty, some 145 m. It is
+  about 2.5 to 3.5 m wide, measured on the print against surveyed corners, and is broken by a landing and by the first jetty. West
+  of the town hall the wall is bare. Past the second jetty the water is as dark against the wall as it is out in the bay. The two prints are of one exposure, so they count as one witness.
+* The parade photograph shows the same bank from the promenade: stone sloping down from the feet of the bollards, pale above and
+  dark at the water. It is undated. The cinema stands in it, so it is not earlier than that building.
+* Chart 372 gives between 0.1 and 0.8 m of water along the town front, over sand. Nothing larger than a rowing boat could have lain against
+  this wall. That would explain the jetties.
+* The naval quay at Lepida, photographed in the Italian years, is a clean vertical wall. Deep water and a sheer face went together.
+* The author of this study, who knows the harbour, remembers sheer wall where the marina now is and grey rock in front of the town only.
+  The prints agree with that. The model has stone from opposite the town hall to the second jetty and sheer wall on either side.
+
+No written source found so far mentions the stone or says when it was put there.
+```
+
+</details>
+
 ## Officers’ villas · Ville per gli ufficiali
 
 **Architect:** Rodolfo Petracco, by attribution  

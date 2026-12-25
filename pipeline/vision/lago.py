@@ -115,7 +115,7 @@ FILM = [
     # Before ------------------------------------------------------------------------------------------------------------
     dict(shot="lago-01", site="grid", seconds=12, keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=5.0, sky="dusk", trim=[-3.0, -0.2], sea=0.006, warmth=-0.5, count=1,
          text=[(3.5, 11, "There is a bay on Leros so nearly closed to the sea that it might be a lake.", "F01")]),
-    dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="clear low", scene="marsh", count=1,
+    dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="clear low", warmth=0.7, trim=0.2, scene="marsh", count=1,
          text=[(1.5, 9.5, "In winter the ground behind it lay under water, and belonged to the reeds.", "F02")]),
     dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2906.6, -3924.6, 4.2), (2905.39, -3919.75, 12.86), 20), (4, (2906.6, -3924.6, 4.2), (2903.32, -3916.88, 9.65), 20), (8, (2906.6, -3924.6, 4.2), (2901.37, -3916.22, 5.76), 20)], hour=8.6, sky="clear", trim=0.8, level=False, count=4,
          text=[(1, 7.5, "There was no eucalyptus here until the Italians brought it in to drain the marsh. Then they built a town.", "F03 F06")]),

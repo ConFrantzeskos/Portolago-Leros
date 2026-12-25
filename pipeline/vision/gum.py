@@ -35,13 +35,13 @@ def leaf():
     """Dull grey-green blades that let a little light through."""
     t = M.Tree("Gum leaf")
     g = t.add("ShaderNodeNewGeometry")
-    tone = t.mix(M.srgb("66754c"), M.srgb("8a9068"), g.outputs["Random Per Island"])
+    tone = t.mix(M.srgb("69725a"), M.srgb("8e9176"), g.outputs["Random Per Island"])
     tone = t.mix(tone, M.srgb("a0764a"), t.ramp(g.outputs["Random Per Island"], 0.965, 0.975))
     b = t.shader(None, 0.42)
     t.links.new(tone, b.inputs["Base Color"])
     b.inputs["Transmission Weight"].default_value = 0.0
     through, mix = t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
-    t.links.new(t.mix(tone, M.srgb("a3aa58"), 0.40), through.inputs[0])
+    t.links.new(t.mix(tone, M.srgb("a2a668"), 0.40), through.inputs[0])
     mix.inputs[0].default_value = 0.30
     end = next(n for n in t.mat.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
     t.links.new(b.outputs[0], mix.inputs[1])
@@ -72,7 +72,37 @@ class Gum:
                 self.f.append((a, b, b + sides, a + sides))
                 self.which.append(0)
 
+    def spray(self, p, d, rad, length):
+        """The last growth: a long thin twig that weeps under its own leaves, which hang from it singly, first to one side and then the other."""
+        r = self.r
+        n = max(3, int(length / 0.16))      # the limbs take their shapes from the same draws, so the draws of the first design are still made
+        for _ in range(3 * n):
+            r.gauss(0, 1)
+        for _ in range(n):
+            for _ in range(r.choice((3, 4, 4, 5, 6))):
+                r.uniform(0, 1), r.uniform(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.uniform(0, 1)
+        r = self.own
+        length *= r.uniform(1.05, 1.75)
+        n = max(5, int(length / 0.062))
+        path, hand = [p.copy()], r.choice((-1, 1))
+        for k in range(1, n + 1):
+            u = k / n
+            d = (d + Vector((r.gauss(0, 0.07), r.gauss(0, 0.07), r.gauss(0, 0.05))) - UP * (0.03 + 0.34 * u)).normalized()
+            p = p + d * (length / n)
+            path.append(p.copy())
+            if u > 0.12:
+                side = d.cross(UP)
+                side = side.normalized() if side.length > 0.05 else Vector((1, 0, 0))
+                hand = -hand
+                self.blade(p, d * 0.30 + side * hand * r.uniform(0.10, 0.45))
+                if r.random() < 0.35 or k == n:
+                    self.blade(p, d * 0.30 - side * hand * r.uniform(0.05, 0.40))
+        path = path[::2] + ([path[-1]] if n % 2 else [])
+        self.tube(path, [rad * (1 - 0.75 * i / (len(path) - 1)) for i in range(len(path))], 4)
+
     def limb(self, p, d, rad, length, level):
+        if level == 3:
+            return self.spray(p, d, rad, length)
         r = self.r
         n = max(3, int(length / (0.35 if level < 2 else 0.16)))
         path, radii, dirs = [p.copy()], [rad * (1.45 if level == 0 else 1.0)], [d.copy()]
@@ -86,11 +116,6 @@ class Gum:
             dirs.append(d.copy())
             radii.append(rad * (1 - 0.62 * u) * (1 + 0.45 * max(0.0, 1 - 12 * u) if level == 0 else 1) if level < 3 else rad * (1 - 0.7 * u))
         self.tube(path, radii, (14, 9, 6, 4)[min(level, 3)])
-        if level == 3:
-            for q, e in zip(path[1:], dirs[1:]):
-                for _ in range(r.choice((3, 4, 4, 5, 6))):
-                    self.blade(q, e)
-            return
         kids = {0: r.randint(7, 9), 1: r.randint(7, 9), 2: r.randint(8, 11)}[level]
         start = (0.36, 0.30, 0.18)[level]
         turn = r.uniform(0, 2 * pi)
@@ -111,26 +136,22 @@ class Gum:
 
     def blade(self, p, along):
         """A sickle-shaped leaf that hangs edge-on to the sun: long, narrow, folded a little along its rib, on a thin stalk."""
-        # The limbs take their shapes from the same draws, so these are made even though the leaf has its own.
-        r = self.r
-        r.uniform(0, 1), r.uniform(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1), r.uniform(0, 1)
         r = self.own
-        for _ in range(r.choice((1, 1, 2))):
-            long, half = r.uniform(0.10, 0.19), r.uniform(0.0055, 0.0095)
-            d = (Vector((r.gauss(0, 0.42), r.gauss(0, 0.42), -1.0)) + along * 0.45).normalized()
-            flat = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), 0.01))).normalized()
-            face = d.cross(flat)
-            bend, curl, twist, fold = flat * r.gauss(0, 0.22), face * r.gauss(0, 0.10), r.gauss(0, 0.55), r.uniform(0.10, 0.45)
-            q, n = p + Vector((r.gauss(0, 0.012), r.gauss(0, 0.012), r.gauss(0, 0.012))), len(self.v)
-            for u, w in ((0.0, 0.10), (0.11, 0.18), (0.28, 0.92), (0.52, 0.94), (0.77, 0.52), (1.0, 0.03)):
-                c = q + d * (long * u) + (bend + curl) * (long * u * u)
-                a = twist * u
-                x, z = flat * cos(a) + face * sin(a), face * cos(a) - flat * sin(a)
-                self.v += [c - x * half * w + z * half * w * fold, c, c + x * half * w + z * half * w * fold]
-            for k in range(5):
-                a = n + 3 * k
-                self.f += [(a, a + 1, a + 4, a + 3), (a + 1, a + 2, a + 5, a + 4)]
-                self.which += [1, 1]
+        long, half = r.uniform(0.11, 0.21), r.uniform(0.0055, 0.0095)
+        d = (Vector((r.gauss(0, 0.13), r.gauss(0, 0.13), -1.0)) + along).normalized()
+        flat = d.cross(Vector((r.gauss(0, 1), r.gauss(0, 1), 0.01))).normalized()
+        face = d.cross(flat)
+        bend, curl, twist, fold = flat * r.choice((-1, 1)) * r.uniform(0.08, 0.38), face * r.gauss(0, 0.10), r.gauss(0, 0.55), r.uniform(0.10, 0.45)
+        q, n = p + Vector((r.gauss(0, 0.012), r.gauss(0, 0.012), r.gauss(0, 0.012))), len(self.v)
+        for u, w in ((0.0, 0.10), (0.11, 0.18), (0.28, 0.92), (0.52, 0.94), (0.77, 0.52), (1.0, 0.03)):
+            c = q + d * (long * u) + (bend + curl) * (long * u * u)
+            a = twist * u
+            x, z = flat * cos(a) + face * sin(a), face * cos(a) - flat * sin(a)
+            self.v += [c - x * half * w + z * half * w * fold, c, c + x * half * w + z * half * w * fold]
+        for k in range(5):
+            a = n + 3 * k
+            self.f += [(a, a + 1, a + 4, a + 3), (a + 1, a + 2, a + 5, a + 4)]
+            self.which += [1, 1]
 
     def mesh(self, name, mats):
         m = bpy.data.meshes.new(name)
