@@ -29,6 +29,7 @@ import boats
 import light
 import materials as M
 import moves
+import palm
 import gum
 import life
 import stones
@@ -744,73 +745,23 @@ def furnish(net, top, group, sights=(), walks=()):
     return shine
 
 
-def trim(objects, market, lift=1.2):
-    """The palm at the market's south kerb leans over the shop canopy. Raise its crown, then cut every frond that would touch the building."""
-    at = moves.PLACES["market"]
-    centre = Vector((at[0][3], at[1][3]))   # of the ring, whose wall rises through the roof
-    lids = [o for o in market if o.type == "MESH" and "canopy" in o.name and "Line" not in o.name]
-    tree = tree_of(lids)
+def clear_of_market(court=None):
+    """A test for fronds: which of these points would touch the market. For a palm in the court, court is the middle of the ring."""
+    at, market = moves.PLACES["market"], next(c for c in bpy.data.collections if c.name.startswith("16  ")).all_objects
+    centre = np.array([at[0][3], at[1][3]])   # of the ring, whose wall rises through the roof
+    tree = tree_of([o for o in market if o.type == "MESH" and "canopy" in o.name and "Line" not in o.name])
 
-    def touches(p):
-        if (p.xy - centre).length < 14.45 and p.z < 8.5:
-            return True
-        return p.z < 6.2 and any(tree.ray_cast(Vector((p.x + a, p.y + b, 6.6)), Vector((0, 0, -1)), 1.6)[0] for a, b in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
+    def outside(p):
+        hit = (np.hypot(*(p[:, :2] - centre).T) < 14.45) & (p[:, 2] < 8.5)
+        for i in np.flatnonzero(~hit & (p[:, 2] < 6.2)):
+            x, y = p[i, :2]
+            hit[i] = any(tree.ray_cast(Vector((x + a, y + b, 6.6)), Vector((0, 0, -1)), 1.6)[0] for a, b in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
+        return hit
 
-    for o in objects:
-        o.matrix_world = Matrix.Translation((0, 0, lift)) @ o.matrix_world
-        o.data = o.data.copy()
-    bpy.context.view_layer.update()
-    ribs = next(o for o in objects if "rachises" in o.name)
-    g = bmesh.new()
-    g.from_mesh(ribs.data)
-    g.verts.ensure_lookup_table()
-    frond, count = [-1] * len(g.verts), 0
-    for v in g.verts:
-        if frond[v.index] < 0:
-            stack, frond[v.index] = [v], count
-            while stack:
-                for e in stack.pop().link_edges:
-                    for q in e.verts:
-                        if frond[q.index] < 0:
-                            frond[q.index] = count
-                            stack.append(q)
-            count += 1
-    from mathutils.kdtree import KDTree
-    near = KDTree(len(g.verts))
-    for v in g.verts:
-        near.insert(v.co, v.index)
-    near.balance()
-    bad = {frond[v.index] for v in g.verts if touches(ribs.matrix_world @ v.co)}
-    leaves = next(o for o in objects if "leaflets" in o.name)
-    h = bmesh.new()
-    h.from_mesh(leaves.data)
-    to = ribs.matrix_world.inverted() @ leaves.matrix_world
-    whose = [-1] * len(h.verts)
-    h.verts.ensure_lookup_table()
-    for v in h.verts:   # one leaflet at a time: its base is where it comes nearest the rib
-        if whose[v.index] < 0:
-            stack, all_ = [v], [v]
-            whose[v.index] = -2
-            while stack:
-                for e in stack.pop().link_edges:
-                    for q in e.verts:
-                        if whose[q.index] == -1:
-                            whose[q.index] = -2
-                            stack.append(q)
-                            all_.append(q)
-            best = min((near.find(to @ q.co) for q in all_), key=lambda r: r[2])
-            for q in all_:
-                whose[q.index] = frond[best[1]]
-    hits = {}
-    for v in h.verts:
-        if whose[v.index] not in bad and touches(leaves.matrix_world @ v.co):
-            hits[whose[v.index]] = hits.get(whose[v.index], 0) + 1
-    bad |= set(hits)
-    for mesh, body, own in ((ribs.data, g, frond), (leaves.data, h, whose)):
-        bmesh.ops.delete(body, geom=[v for v in body.verts if own[v.index] in bad], context="VERTS")
-        body.to_mesh(mesh)
-        body.free()
-    print("TRIMMED", len(bad), "of", count, "fronds", flush=True)
+    def inside(p):   # the opening in the roof is twelve metres across, and the roof lies about three and a half to six metres up
+        return (np.hypot(*(p[:, :2] - centre).T) > 5.75) & (p[:, 2] < court[2] + 7.0)
+
+    return inside if court is not None else outside
 
 
 def weed(scene, spots=((2491.06, -3762.94), (2495.68, -3767.08), (2486.85, -3783.92)), near=0.6):
@@ -831,47 +782,23 @@ def weed(scene, spots=((2491.06, -3762.94), (2495.68, -3767.08), (2486.85, -3783
     print("WEEDED", n, flush=True)
 
 
-def weather_palms():
-    """Old date palms have grey-brown trunks and dusty, grey-green fronds. The model's are redder and darker."""
-    for m in bpy.data.materials:
-        if not m.name.startswith("Palm Phoenix • ") or "weathered look" in m:
-            continue
-        kind = m.name.split(" • ")[1].split(".")[0]
-        grey, lift = {"fibre": (0.65, 1.5), "boots": (0.62, 1.25), "weathered": (0.6, 0.95), "leaf scars": (0.6, 0.85), "dry bases": (0.6, 1.05),
-                      "frond": (0.25, 1.55), "blue green": (0.25, 1.7), "shadow": (0.25, 1.6)}.get(kind, (0.22, 1.1))
-        base = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
-        for q in [base] + ([i for i in base.links[0].from_node.inputs if i.type == "RGBA"] if base.is_linked else []):
-            c = list(q.default_value)
-            y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-            q.default_value = [min(0.9, (y * grey * w + v * (1 - grey)) * lift) for v, w in zip(c, (1.06, 1.0, 0.88))] + [1.0]
-        m["weathered look"] = 1
-
-
 def palms(top, group):
-    """The palms of the market's court are cut down to what the 1930s aerial allows, and lend their crowns to the other three."""
-    weather_palms()
-    parts = lambda k: [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix") and o.name.endswith(k)]
-    def foot(objects):
-        v = [o.matrix_world @ Vector(c) for o in objects for c in o.bound_box if "Trunk" in o.name]
-        return Vector((sum(p.x for p in v) / len(v), sum(p.y for p in v) / len(v), min(p.z for p in v)))
-    big = parts(".003")
-    if not big:
-        return
-    base, made = foot(big), []
-    for k, (x, y, shown) in enumerate(PALMS):
-        m = Matrix.Translation((x, y, top(x, y) + shown - 9.6)) @ Matrix.Rotation(1.9 * k + 0.4, 4, "Z") @ Matrix.Translation(-base)
-        for o in big:
-            c = o.copy()
-            group.objects.link(c)
-            c.matrix_world = m @ o.matrix_world
-            made.append(c)
-    trim(made[-len(big):], next(c for c in bpy.data.collections if c.name.startswith("16  ")).all_objects)
-    for tag, size in ((".003", 0.42), (".004", 0.5)):
-        own = parts(tag)
-        p = foot(own)
-        m = Matrix.Translation(p) @ Matrix.Scale(size, 4) @ Matrix.Translation(-p)
-        for o in own:
-            o.matrix_world = m @ o.matrix_world
+    """Four palms in the streets, and the two of the market's court, which the aerial print of the 1930s shows still low."""
+    old = [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix")]
+    feet = []
+    for tag, tall, size in ((".003", 3.6, 0.72), (".004", 4.3, 0.80)):
+        v = [o.matrix_world @ Vector(c) for o in old if o.name.endswith(tag) and "Trunk" in o.name for c in o.bound_box]
+        if v:
+            feet.append((sum(p.x for p in v) / len(v), sum(p.y for p in v) / len(v), min(p.z for p in v), tall, size, True))
+    for o in old:
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update()
+    for i, (x, y, z, tall, size, court) in enumerate(feet + [(x, y, top(x, y), shown, 1.0, False) for x, y, shown in PALMS]):
+        test = clear_of_market((x, y, z) if court else None)
+        near = court or np.hypot(x - moves.PLACES["market"][0][3], y - moves.PLACES["market"][1][3]) < 40
+        o = palm.make(tall, 11 + i, size, (lambda p, d=np.array([x, y, z]), t=test: t(p + d)) if near else None, f"Palm {i + 1}" + (" of the court" if court else ""))
+        o.location = (x, y, z)
+        group.objects.link(o)
 
 
 # In front of the town, stones lie at the foot of the wall in under a metre of water, so nothing ties up alongside. On the aerial print one

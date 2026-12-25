@@ -12,7 +12,7 @@ from math import cos, pi, sin
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import materials as M
 import rooms as R
@@ -264,7 +264,7 @@ def paints():
         veneer=R.veneer("Shop walnut", "9a7048"), maple=R.veneer("Shop maple", "d6b386"), lacquer=lit("green lacquer", "6f9080", rough=0.12), black=lit("black glass", "17181b", rough=0.05),
         marble=R.marble("Shop marble"), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
         brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.02, metal=1.0),
-        bent=R.veneer("Shop bentwood", "8a5a34", 0.28), deal=R.veneer("Shop deal", "c3a878", 0.7), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
+        bent=R.veneer("Shop bentwood", "8a5a34", 0.28), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
         lettering=lit("lettering", "24443c", rough=0.3), enamel=lit("enamel", "eeebe1", rough=0.16),
         # Goods.
         green=lit("bottle green", "33704a", rough=0.05), brown=lit("bottle brown", "7a4a22", rough=0.05), clear=glass("pale", "dbe8e0"), blue2=glass("blue", "8fb7cf"), rose2=glass("rose", "e6b7a8"),
@@ -272,8 +272,7 @@ def paints():
         tin=lit("tin", "b4b6b1", rough=0.30, metal=0.9), red=lit("label red", "a3352a", rough=0.40), cream=lit("cream lacquer", "ece2c8", rough=0.25), white=lit("white enamel", "f2efe6", rough=0.14),
         blue=lit("sugar paper", "4a6a92", rough=0.75), green2=lit("label green", "4f7a5c", rough=0.45), rose=lit("rose paper", "d9a596", rough=0.6), card=lit("card", "b89c74", rough=0.85),
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
-        orange=lit("orange", "e08426", rough=0.42), lemon=lit("lemon", "e8cb45", rough=0.42), tomato=lit("tomato", "b8321f", rough=0.25), onion=lit("onion", "c79a63", rough=0.35), potato=lit("potato", "b39a6c", rough=0.85),
-        leaf=lit("cabbage leaf", "6f8f48", rough=0.55), leaf2=lit("artichoke leaf", "5d7547", rough=0.6), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
+        **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
         cloth=lit("curtain", "eee7d6", rough=0.95), navy=lit("navy cloth", "2f3a50", rough=0.95), grey=lit("grey cloth", "87898a", rough=0.95), brown2=lit("brown cloth", "6d5140", rough=0.95), leather=lit("leather", "7a4a2c", rough=0.30))
     KEPT.clear()
@@ -572,29 +571,89 @@ def barber(st, x, y, turn=0.0):
         st.box(-0.20, 0.20, -0.62, -0.46, 0.155, 0.175, "chrome")
 
 
+def lump(st, x, y, z, size, look, r, long=1.0, tip=0.0, flat=1.0, eye="stalk"):
+    """One fruit lying as it fell: slightly out of round, pointed at the ends if tip is given, with the scar where its stalk was."""
+    m, n = 13, 16
+    a, b = np.meshgrid(np.linspace(0, pi, m), np.arange(n) * 2 * pi / n, indexing="ij")
+    out = np.sin(a) * (1 + 0.025 * np.sin(2 * b + r.uniform(0, 6)) + 0.015 * np.sin(3 * b + r.uniform(0, 6)))
+    along = np.cos(a) * long
+    along = along + tip * np.sign(np.cos(a)) * np.exp(-((np.sin(a) / 0.24) ** 2))
+    if not tip:
+        along = along - 0.10 * np.exp(-((a / 0.22) ** 2))
+    p = np.stack([out * np.cos(b), out * np.sin(b) * flat, along], -1).reshape(-1, 3) * size
+    q = Matrix.Rotation(r.uniform(0, 2 * pi), 3, "Z") @ Matrix.Rotation(r.uniform(0.2, 1.4) if long < 1.1 else r.uniform(1.2, 1.75), 3, "Y") @ Matrix.Rotation(r.uniform(0, 2 * pi), 3, "Z")
+    q = np.array(q)
+    st.add([tuple(v) for v in p @ q.T + (x, y, z)], [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(m - 1) for j in range(n)], look, True)
+    if eye:
+        c = np.array([(0.085 * size * np.cos(k), 0.085 * size * np.sin(k), h * size) for h in (long + tip - (0 if tip else 0.115), long + tip + 0.035 - (0 if tip else 0.10)) for k in np.arange(6) * pi / 3])
+        st.add([tuple(v) for v in c @ q.T + (x, y, z)], [(j, (j + 1) % 6, 6 + (j + 1) % 6, 6 + j) for j in range(6)] + [(6, 7, 8, 9, 10, 11)], eye, False)
+
+
+def head(st, r, x, y, z, size, looks):
+    """A lettuce: whorls of cupped leaves with frilled edges, tight in the middle and open outside."""
+    m, n = 6, 9
+    u, w = np.meshgrid(np.linspace(0, 1, m), np.linspace(-1, 1, n), indexing="ij")
+    lean, tilt = r.uniform(0, 2 * pi), r.uniform(0.0, 0.5)
+    q = np.array(Matrix.Rotation(lean, 3, "Z") @ Matrix.Rotation(tilt, 3, "X"))
+    for k in range(24):
+        t = k / 23
+        turn, open_ = k * 2.39996 + r.uniform(-0.2, 0.2), 0.10 + 1.15 * t + r.uniform(-0.08, 0.08)
+        long, wide = size * (0.75 + 0.45 * t) * r.uniform(0.9, 1.1), size * (0.40 + 0.32 * t)
+        a = open_ + (0.9 - 0.5 * t) * (0.5 - u)
+        rise = np.cumsum(np.vstack([np.zeros((1, n)), np.cos(a[1:])]), 0) * long / (m - 1)
+        away = np.cumsum(np.vstack([np.zeros((1, n)), np.sin(a[1:])]), 0) * long / (m - 1) + 0.03 * size
+        half = wide * np.sin(np.pi * np.clip(0.12 + 0.80 * u, 0, 1)) ** 0.7
+        frill = size * 0.085 * np.abs(w) ** 2.5 * np.sin(9 * u + 5 * w + r.uniform(0, 6)) * (0.3 + u) + size * 0.05 * u ** 4 * np.sin(8 * w + r.uniform(0, 6))
+        cup = size * 0.22 * w ** 2 * (1 - 0.5 * t)
+        v = np.stack([away - cup + frill * 0.6, half * w, rise + frill], -1).reshape(-1, 3)
+        c, s = np.cos(turn), np.sin(turn)
+        v = np.column_stack([v[:, 0] * c - v[:, 1] * s, v[:, 0] * s + v[:, 1] * c, v[:, 2] - 0.25 * size]) @ q.T + (x, y, z)
+        st.add([tuple(e) for e in v], [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m - 1) for j in range(n - 1)], looks[0] if t > r.uniform(0.25, 0.6) else looks[1], True)
+
+
+FRUIT = dict(orange=(0.036, 1.0, 0.0, 0.97), lemon=(0.029, 1.22, 0.16, 1.0), tomato=(0.035, 0.80, 0.0, 1.0), onion=(0.033, 0.90, 0.12, 1.0), potato=(0.031, 1.35, 0.0, 0.86), artichoke=(0.044, 1.05, 0.06, 1.0))
+
+
 def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
-    """A shallow slatted crate heaped with fruit."""
-    for a, b, c, d in ((-wide / 2, wide / 2, -deep / 2, -deep / 2 + 0.012), (-wide / 2, wide / 2, deep / 2 - 0.012, deep / 2), (-wide / 2, -wide / 2 + 0.012, -deep / 2, deep / 2), (wide / 2 - 0.012, wide / 2, -deep / 2, deep / 2)):
-        for h in (0.0, 0.058):
-            st.box(x + a, x + b, y + c, y + d, z + h, z + h + 0.050, "deal")
-    st.box(x - wide / 2, x + wide / 2, y - deep / 2, y + deep / 2, z + 0.0, z + 0.05, "deal")
-    size = dict(orange=0.036, lemon=0.030, tomato=0.033, onion=0.034, potato=0.036, greens=0.075, artichoke=0.045)[fruit]
-    step = size * 1.86
-    for j in range(int(deep / step)):
-        for i in range(int(wide / step)):
-            for h in (0, 1):
-                if h and (i + 1 >= int(wide / step) or j + 1 >= int(deep / step)):
+    """A shallow crate: corner posts, two slats to a side with a gap between, nailed; heaped with fruit."""
+    tall, t = 0.118, 0.008
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px, py = x + sx * (wide / 2 - 0.020), y + sy * (deep / 2 - 0.020)
+            st.box(px - 0.011, px + 0.011, py - 0.011, py + 0.011, z, z + tall + 0.022 + r.uniform(0, 0.004), "deal")
+    for h in (0.004, 0.066):
+        for s in (-1, 1):
+            a, b = sorted((y + s * (deep / 2 - 0.0085), y + s * (deep / 2 - 0.0005)))
+            lo, hi = z + h + r.uniform(-0.002, 0.003), z + h + 0.046 + r.uniform(-0.003, 0.003)
+            st.box(x - wide / 2 + r.uniform(-0.002, 0.003), x + wide / 2 + r.uniform(-0.003, 0.002), a, b, lo, hi, "deal")
+            for e in (-1, 1):   # the nails
+                for q in (0.012, 0.033):
+                    nx = x + e * (wide / 2 - 0.020) + r.uniform(-0.003, 0.003)
+                    n0, n1 = sorted((y + s * (deep / 2 - 0.001), y + s * (deep / 2 + 0.0004)))
+                    st.box(nx - 0.0016, nx + 0.0016, n0, n1, z + h + q - 0.0016, z + h + q + 0.0016, "nail")
+            a, b = sorted((x + s * (wide / 2 - 0.0295), x + s * (wide / 2 - 0.0315 + 0.0305)))
+            lo = z + h + r.uniform(-0.002, 0.003)
+            st.box(x + s * (wide / 2 - 0.005) - 0.004, x + s * (wide / 2 - 0.005) + 0.004, y - deep / 2 + 0.009, y + deep / 2 - 0.009, lo, lo + 0.046, "deal")
+    for i in range(4):   # the floor of the crate
+        a = y - deep / 2 + 0.012 + i * (deep - 0.024) / 4
+        st.box(x - wide / 2 + 0.012, x + wide / 2 - 0.012, a, a + (deep - 0.024) / 4 - 0.006, z + 0.001, z + 0.008, "deal")
+    if fruit == "greens":
+        size = 0.105
+        n, m = max(2, round(wide / 0.165)), max(1, round(deep / 0.17))
+        for i in range(n):
+            for j in range(m):
+                head(st, r, x + (i + 0.5) * wide / n - wide / 2 + r.uniform(-0.012, 0.012), y + (j + 0.5) * deep / m - deep / 2 + r.uniform(-0.012, 0.012), z + 0.075 + r.uniform(-0.01, 0.015), size * r.uniform(0.9, 1.1), ("leaf", "leaf2"))
+        return
+    size, long, tip, flat = FRUIT[fruit]
+    step = size * (1.93 if long < 1.1 else 2.12)
+    for h in range(3):
+        n, m = int((wide - 0.03) / step) - (h == 2), int((deep - 0.03) / step) - (h == 2)
+        for j in range(m):
+            for i in range(n):
+                if h == 2 and r.random() < 0.35:
                     continue
-                cx = x - wide / 2 + size * 1.15 + (i + 0.5 * h) * step + r.uniform(-0.005, 0.005)
-                cy = y - deep / 2 + size * 1.1 + (j + 0.5 * h) * step + r.uniform(-0.005, 0.005)
-                cz = z + 0.075 + h * size * 1.25 + r.uniform(-0.006, 0.006)
-                if fruit == "greens":
-                    for w in range(9):
-                        a = 2 * pi * w / 9 + r.random()
-                        l = size * r.uniform(0.8, 1.2)
-                        st.add([(cx, cy, cz - 0.02), (cx + l * 0.6 * cos(a + 0.5), cy + l * 0.6 * sin(a + 0.5), cz + l * 0.45), (cx + l * cos(a), cy + l * sin(a), cz + l * 0.62), (cx + l * 0.6 * cos(a - 0.5), cy + l * 0.6 * sin(a - 0.5), cz + l * 0.45)], [(0, 1, 2, 3)], r.choice(("leaf", "leaf2")), True)
-                else:
-                    st.ball(cx, cy, cz, size * r.uniform(0.92, 1.08), "leaf2" if fruit == "artichoke" else fruit, 1.0 if fruit in ("orange", "tomato") else 0.82, 1.28 if fruit in ("lemon", "potato") else 1.0, r.uniform(0, 6))
+                cx, cy = x + (i - (n - 1) / 2 + 0.25 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005), y + (j - (m - 1) / 2 + 0.2 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005)
+                lump(st, cx, cy, z + 0.010 + size + h * size * 1.38 + r.uniform(-0.004, 0.004), size * r.uniform(0.90, 1.08), fruit if fruit != "artichoke" else "leaf2", r, long, tip, flat, None if fruit == "potato" else "stalk")
 
 
 def shell(st, x0, x1, y0, y1, z, top, dado):

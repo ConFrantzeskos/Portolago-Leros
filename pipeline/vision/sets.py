@@ -53,8 +53,7 @@ class Shelf:
 def looks():
     lit = lambda name, hexa, rough=0.6: M.paint("Ring " + name, hexa, rough)
     burlap = M.surface("Ring sacking", "plastered_wall_04", "9b8a66", 0.7, 0.9, 0.004, size=0.6)
-    return dict(deal=M.boards("Ring deal", "wood_table_001", "b89a6c", 0.75), orange=lit("orange", "dd7f24", 0.45), lemon=lit("lemon", "e3c243", 0.45), leaf=lit("greens", "64833f"), leaf2=lit("artichoke", "56704a"),
-                onion=lit("onion", "bd8f58", 0.4), potato=lit("potato", "9c7a4e", 0.8), tomato=lit("tomato", "b03422", 0.3), sack=burlap, olive=M.boards("Ring army boards", "wood_table_001", "5b5a3c", 0.7),
+    return dict(deal=M.timber("Ring deal", "b89c70"), **M.produce("Ring"), sack=burlap, olive=M.boards("Ring army boards", "wood_table_001", "5b5a3c", 0.7),
                 khaki=lit("khaki paint", "57553a", 0.55), iron=life.iron("Ring iron", "3a3734", 0.6), rope=lit("rope", "a18a60", 0.95), canvas=lit("stretcher canvas", "8b8466", 0.95), ball=life.enamel("Ring ball", "a5382c", 0.35, 0.05, 0.5, 0.45, 0.3),
                 dry=lit("dry leaf", "7f6238", 0.8), dry2=lit("dry leaf, pale", "a08655", 0.8), paper=lit("paper", "cfc6ae", 0.9), stencil=lit("stencil", "cfc8ad", 0.7))
 

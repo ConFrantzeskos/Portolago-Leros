@@ -134,6 +134,9 @@ def shade(c, k):
     return (c[0] * k, c[1] * k, c[2] * k, 1.0)
 
 
+AGE = 0.35   # how far rain and dust have marked the walls: 0 on the day they were washed, 1 after some twenty winters
+
+
 def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
     """Fresh lime render: scanned relief, a trowelled hand and a little dust near the ground."""
     t = Tree(name)
@@ -141,7 +144,7 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
     diff, _, disp = t.scan("white_stucco_02")
     colour = t.tinted("white_stucco_02", c, 0.42, diff)
     wide, trowel = t.noise(at, 0.45, 5), t.noise(at, 5.5, 5, 0.6)
-    colour = t.mix(colour, t.mix((0.83, 0.815, 0.785, 1), (1.07, 1.07, 1.065, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.90, 0.89, 0.87, 1), (1.05, 1.05, 1.045, 1), t.ramp(wide.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
     if dust:
         part = t.add("ShaderNodeSeparateXYZ")
         t.link(at, part.inputs[0])
@@ -154,23 +157,23 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
         near = t.ramp(low.outputs[0], 1.75, 0.75)
         m = t.add("ShaderNodeMath", operation="MULTIPLY")
         t.links.new(near, m.inputs[0])
-        m.inputs[1].default_value = dust * 0.5
+        m.inputs[1].default_value = dust * (0.18 + 0.32 * AGE)
         colour = t.mix(colour, srgb("c2ad88"), m.outputs[0])
         # Faint runs where rain follows the wall.
         s = t.add("ShaderNodeMapping")
         s.inputs["Scale"].default_value = (5.0, 5.0, 0.16)
         t.link(at, s.inputs[0])
         run = t.noise(s, 1.0, 4, 0.6)
-        colour = t.mix(colour, (0.72, 0.69, 0.63, 1), t.ramp(run.outputs[0], 0.58, 1.20), "MULTIPLY")
+        colour = t.mix(colour, (0.72, 0.69, 0.63, 1), t.ramp(run.outputs[0], 0.58, 0.58 + 0.62 / AGE), "MULTIPLY")
         # Dust washed down by rain, in narrow streaks of different lengths.
         s = t.add("ShaderNodeMapping")
         s.inputs["Scale"].default_value = (17.0, 17.0, 0.35)
         t.link(at, s.inputs[0])
         thin = t.noise(s, 1.0, 5, 0.65)
-        colour = t.mix(colour, (0.66, 0.63, 0.57, 1), t.ramp(thin.outputs[0], 0.57, 0.98), "MULTIPLY")
+        colour = t.mix(colour, (0.66, 0.63, 0.57, 1), t.ramp(thin.outputs[0], 0.57, 0.57 + 0.41 / AGE), "MULTIPLY")
         # Lime wash dries unevenly: each day's work ends in a faint tide line, and hands and rain mottle it.
         blot = t.noise(at, 1.9, 6, 0.68)
-        colour = t.mix(colour, (0.86, 0.845, 0.81, 1), t.ramp(blot.outputs[0], 0.50, 0.78), "MULTIPLY")
+        colour = t.mix(colour, (0.86, 0.845, 0.81, 1), t.ramp(blot.outputs[0], 0.50, 0.50 + 0.28 / AGE ** 0.5), "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
     # No wall built by hand is flat: a slow wave, the float marks, then the sand itself.
@@ -421,6 +424,66 @@ def cathedral(name, hexa):
 
 def boards(name, scan="wood_table_001", hexa="7a5232", rough=0.42):
     return surface(name, scan, hexa, 0.7, 0.3, 0.001, rough=rough)
+
+
+def timber(name, hexa, rough=0.75, knots=1.0):
+    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, and every board is its own."""
+    t = Tree(name)
+    c, g, p = srgb(hexa), t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeTexCoord")
+    flat = t.add("ShaderNodeVectorMath", operation="CROSS_PRODUCT")
+    flat.inputs[1].default_value = (0.001, 0, 1)
+    t.link(g, flat.inputs[0], "True Normal")
+    way = t.add("ShaderNodeVectorMath", operation="NORMALIZE")
+    t.link(flat, way.inputs[0])
+    u, z, own = t.add("ShaderNodeVectorMath", operation="DOT_PRODUCT"), t.add("ShaderNodeSeparateXYZ"), g.outputs["Random Per Island"]
+    t.link(g, u.inputs[0], "Position")
+    t.link(way, u.inputs[1])
+    t.link(p, z.inputs[0], "Object")
+    def lay(along, across):
+        at = t.add("ShaderNodeCombineXYZ")
+        for i, (socket, k) in enumerate(((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
+            m = t.add("ShaderNodeMath", operation="MULTIPLY")
+            t.links.new(socket, m.inputs[0])
+            m.inputs[1].default_value = k
+            t.link(m, at.inputs[i])
+        return at
+    rings, pores = t.noise(lay(1.1, 62.0), 1.0, 3, 0.55), t.noise(lay(9.0, 900.0), 1.0, 3, 0.6)
+    knot = t.add("ShaderNodeTexVoronoi")
+    knot.inputs["Scale"].default_value = 1.0
+    t.link(lay(5.0, 14.0), knot.inputs["Vector"])
+    colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
+    colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
+    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), t.ramp(knot.outputs["Distance"], 0.17 * knots, 0.09 * knots))
+    colour = t.mix(colour, t.mix((0.82, 0.80, 0.77, 1), (1.14, 1.12, 1.07, 1), own), 1.0, "MULTIPLY")
+    s = t.shader(None, rough)
+    t.links.new(colour, s.inputs["Base Color"])
+    t.link(t.bump(pores.outputs[0], 0.35, 0.0006), s.inputs["Normal"])
+    return t.mat
+
+
+def fruit(name, one, two, rough=0.42, pits=0.0, spots=None):
+    """Skin: no two alike, a little uneven, dimpled for oranges and lemons."""
+    t = Tree(name)
+    g, at = t.add("ShaderNodeNewGeometry"), t.place()
+    own, broad, fine = g.outputs["Random Per Island"], t.noise(at, 38.0, 3), t.noise(at, 700.0, 2, 0.5)
+    colour = t.mix(srgb(one), srgb(two), own)
+    colour = t.mix(colour, t.mix((0.80, 0.80, 0.78, 1), (1.12, 1.10, 1.06, 1), t.ramp(broad.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    if spots:
+        few = t.noise(at, 150.0, 4, 0.7)
+        colour = t.mix(colour, srgb(spots), t.ramp(few.outputs[0], 0.62, 0.74))
+    s = t.shader(None, rough)
+    s.inputs["Subsurface Weight"].default_value, s.inputs["Subsurface Radius"].default_value, s.inputs["Subsurface Scale"].default_value = 0.12, (1.0, 0.5, 0.2), 0.004
+    t.links.new(colour, s.inputs["Base Color"])
+    if pits:
+        t.link(t.bump(fine.outputs[0], pits, 0.0012), s.inputs["Normal"])
+    return t.mat
+
+
+def produce(tag):
+    """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
+    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dcb63a", "e8cf5c", 0.42, 0.40), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
+                onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
+                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 
 
 def water(name="Sea"):
