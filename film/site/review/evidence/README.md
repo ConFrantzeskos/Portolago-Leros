@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E20).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E21).*
 
 ---
 
@@ -81,8 +81,9 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 | B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) | **Done & pushed (E14)** |
 | B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers) | **Done & pushed (E13)** |
 | Earlier passes | `raid-1943.md`, `questions.md`, `claims.csv`, `island.md`, `languages.md`, `dimensions.csv`, `writing.md`, `dress.md`, Pass 8 tests | **Done & pushed** |
-| **NEXT (B18)** | `first/story.json`, `first/buildings.json`, `first/island.json`, `first/soon.json`, `first/captions.json` (plain-English `5f27c99` page) | **Starting now** |
-| **NEXT (B19–B21)** | `barracks-sickbay.md` (B19), `funders.md` (B20), `a-north.md` (B21), `real-film.md` + B15 #3 | **Queued immediately after B18** |
+| **B18 (`first/`)** | [`first/story.json`](first/story.json), [`buildings.json`](first/buildings.json), [`island.json`](first/island.json), [`soon.json`](first/soon.json) (`first/captions.json` finishing now) | **§§1–4 Done & pushed (E20)** |
+| **B20 & B21** | [`funders.md`](funders.md) (58 verified URLs, funders/deadlines/listings/ownership) & [`a-north.md`](a-north.md) (`villa-03` 1935–39 INCIS fit-out + `villas.py:L780` catch) | **Done & pushed (E21)** |
+| **In flight** | `first/captions.json` (B18 §5), `barracks-sickbay.md` (B19), `real-film.md` (`two-makers.md` + B15 #3), `casa-rossa.md` (B15 #4) | **Running now** |
 
 ---
 
