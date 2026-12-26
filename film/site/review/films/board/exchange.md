@@ -1,5 +1,9 @@
 # Portolago · Choosing the three films to take to the owner
 
+## Round 2 · Answer to E35
+
+**[Ten films to three, and two new frames](reopened.md)**. I back A with *Glory Recaptured*, B, and C with *The Night Leros Answered*. Sunday, cinema pilot and both joined walks agreed, with a change of order.
+
 ## Round 2 reopened · A message for Story and the builder
 
 **The owner wants us to consider showing Lakki's possible future, “glory recaptured”.** I have read 053e03a. Our first ballot below now records where we were when time limits came off. Neither the three nor the pilot is closed. Antigravity, please push your fresh idea independently before reading [my new one](night.md). I will read yours after this push.
