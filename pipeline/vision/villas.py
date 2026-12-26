@@ -2027,6 +2027,8 @@ VIEWS = {
     "a-kitchen": dict(site="villa-03", at=(25.12, 5.02, 2.15), to=(22.75, 8.15, 1.62), lens=20, trim=3.0, **AM),
     "a-bedroom": dict(site="villa-03", at=(4.72, 4.86, 2.20), to=(4.30, 0.60, 1.62), lens=18, trim=3.0, **AM),
     # The north flat of type A, room by room: eight views and two more of each place
+    # Coffee for two, twenty to eight on a March morning: the hour at which the sun lies over the whole laid end of the table.
+    "coffee": dict(site="villa-03", at=(24.98, 3.10, 1.72), to=(24.56, 2.50, 1.39), lens=36, level=False, focus=(5.6, 0.80), day="1939-03-21", hour=7.7, sky="clear"),
     "an-front": dict(site="villa-03", at=(12.8, -12.5, 1.6), to=(20.5, 0.0, 2.4), lens=28, **AM),
     "an-front-2": dict(site="villa-03", at=(17.5, -7.8, 1.6), to=(18.3, 3.0, 2.0), lens=24, **AM),
     "an-front-3": dict(site="villa-03", at=(34.0, -10.5, 1.6), to=(22.0, 2.0, 2.2), lens=30, **AM),

@@ -1582,7 +1582,7 @@ def cafe_table(chairs=3, colour="8c7656", seed=1, cloth=False):
     """A round marble café table on an iron foot, with chairs of bent steel tube and woven cane, of the Rationalist kind."""
     rnd = random.Random(seed)
     k = Kit()
-    tube, dark, top = metal("Bent tube", "c4c0b6", 0.20, 0.20), iron("Café iron", "2e302e", 0.3), pick("Café marble", lambda f: M.surface(f, "marble_01", "dedad0", 0.7, 0.05, 0.0005, rough=0.22))
+    tube, dark, top = metal("Bent tube", "c4c0b6", 0.20, 0.20), iron("Café iron", "2e302e", 0.3), pick("Café marble", lambda f: M.marble(f, ("dedad0",), 0.16, keep=0.85, wear=0.2))
     k.turned([(0, 0.722), (0.315, 0.722), (0.325, 0.730), (0.325, 0.742), (0.318, 0.750), (0, 0.750)], top, n=56)
     k.turned([(0.321, 0.720), (0.332, 0.722), (0.332, 0.742), (0.326, 0.744)], tube, n=56)
     k.turned([(0, 0), (0.215, 0.0), (0.220, 0.012), (0.205, 0.024), (0.060, 0.046), (0.034, 0.075), (0.026, 0.12), (0.026, 0.690), (0.040, 0.705), (0.150, 0.722), (0, 0.722)], dark, n=36)

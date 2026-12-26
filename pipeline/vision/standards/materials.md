@@ -29,3 +29,5 @@ New, but made by hand and in use for a few years. That is the whole art of it: *
 5. Contracts for these houses forbade wall tiles, wallpaper, stucco and varnish indoors. Kitchens and bathrooms had painted walls.
 6. Look at a new material by itself first, close, in low sun, next to a photograph of the real thing. Then put it on a building.
 7. Colours indoors and out are listed with their sources in each module. Don't add one that isn't there.
+8. **Keep a surface's roughness on one side of 0.274.** Cycles hands the noise remover a different description of a surface above and below that number, so a varnish that wanders across it comes out in flecks at any
+   ordinary number of samples (found on the gymnasium's floor, 26 December). Polished: all of it below. Satin and worn: all of it above, 0.285 or more.

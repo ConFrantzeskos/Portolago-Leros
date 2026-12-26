@@ -396,7 +396,7 @@ def desk_things(seed=1):
         m = Matrix.Translation((0.44 + rnd.uniform(-0.01, 0.01), 0.02 + rnd.uniform(-0.01, 0.01), 0.0006 + i * 0.0022)) @ Matrix.Rotation(rnd.uniform(-0.12, 0.12), 4, "Z")
         k.box(-0.105, 0.105, -0.148, 0.148, 0, 0.0020, paper[i % 3], 0, m)
     glass, brass, black = pick("Ink glass", lambda f: M.paint(f, "1b2430", 0.05)), BRASS(), dull("Stamp black", "1b1a19", 0.4, 0.05)
-    k.box(-0.42, -0.30, -0.10, 0.04, 0, 0.018, pick("Inkstand marble", lambda f: R.marble(f, "33332f", "6e6c66")), 0.004)
+    k.box(-0.42, -0.30, -0.10, 0.04, 0, 0.018, pick("Inkstand marble", lambda f: M.marble(f, ("2b2b28", "3a3935", "8a857a"), 0.12, "dark")), 0.004)
     for y in (-0.065, 0.005):
         k.turned([(0, 0.018), (0.021, 0.018), (0.023, 0.026), (0.023, 0.050), (0.014, 0.058), (0.014, 0.064), (0, 0.064)], glass, (-0.36, y, 0), n=28)
         k.turned([(0.015, 0.062), (0.017, 0.062), (0.016, 0.074), (0, 0.077)], brass, (-0.36, y, 0), n=28)
@@ -1190,7 +1190,7 @@ def bedside(seed=1):
     """A white cabinet beside a bed: a drawer, a door, a slab of marble, and what a man in bed keeps by him."""
     k, rnd = Kit(), random.Random(seed)
     w, d = 0.17, 0.16
-    look, brass, stone = white(), BRASS(), enamel("Cabinet marble", "d9d6cf", 0.10, 0.0, 0.3, 0.22, 0.5)
+    look, brass, stone = white(), BRASS(), pick("Cabinet marble", lambda f: M.marble(f, ("d9d6cf",), 0.12, keep=0.8, wear=0.2))
     k.box(-w, w, -d, d, 0.13, 0.735, look, 0.004)
     for x in (-w + 0.016, w - 0.016):
         for y in (-d + 0.016, d - 0.016):

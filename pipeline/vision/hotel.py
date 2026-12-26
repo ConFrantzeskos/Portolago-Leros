@@ -264,7 +264,7 @@ def palette():
         green=M.paint("Green leather", "33473a", 0.42),
         baize=M.paint("Billiard cloth", "1f5a3a", 0.95),
         ivory=M.paint("Ivory", "ece2c8", 0.14),
-        marble=M.surface("White marble", "marble_01", "e6e2d8", 0.5, 0.1, 0.001, rough=0.12),
+        marble=M.marble("White marble", ("e6e2d8",), 0.13, keep=0.75, wear=0.15),
         slate=M.paint("Dark marble", "2c2b2a", 0.14),
         soot=soot(),
         ash=M.plaster("Wood ash", "a39c91", 1.0, 0.8, 0),

@@ -34,6 +34,8 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Inferred.** The hue of the joinery, a pale grey-green: the photographs give only its brightness. The cream inside the portico and on its street end: the photograph gives that wall about half the light of the white ones beside it, and Raspollini (p. 61) writes of white alternating with cream. The two small discs in the round window are clear in both prints, but what they stand for is not known. The emblem on the plaque beside the portico cannot be read, so the plaque is blank. Other dimensions that fall in the gaps between the sheets are read from photographs.
 
+The five classrooms are furnished from the ordinary Italian school of the time, since no photograph of the inside is known: beech benches for two with black sloping tops, lids, white inkwells and a groove for pens; black copybooks with red edges; a page of *aste*, the slanting strokes with which every child began; a blackboard with the vowels, an abacus, the teacher's desk on its platform and a plain wooden cross. No portrait hangs there, though schools of the time showed the king’s and Mussolini’s.
+
 ## Municipio e Casa del Fascio
 
 **Rests on.** Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.
@@ -80,7 +82,7 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Rests on.** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs. For the Casa Rossa and the unmarried officers’ house, three photographs with solved cameras: the postcard “Lero - Un saluto da Portolago” of the early 1920s, the parade print of 4 November 1935, and a recent one from the water. They give the Casa Rossa its plan (the front edge of the mapped roof is the porch, 3 m before the wall), 7.6 m to the top of its parapet, square-headed windows, a flat roof and four openings on to the terrace; and the officers’ house 9.7 m, three upper windows on its east side, a cornice and a plain parapet. An undated photograph of sailors on parade gives the impost blocks and the stone balls on the garden wall.
 
-**Inferred.** All other heights, and nearly everything about the ice works beyond its size. The Casa Rossa’s walls are pale in every photograph, no darker than the houses round it; the parapet band prints darker, and only its red comes from the name. The lantern in the navy’s drawing is in no photograph, and is left out. So is a low shed that stood before the south-west end on the postcard. The doors under its porch, its north-east end, its back, the length of its garden wall, and how high it stands above the sea (1.6 to 4.2 m by different readings, built at 2.4). The ochre of the officers’ house. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows.
+**Inferred.** All other heights, and nearly everything about the ice works beyond its size. The Casa Rossa’s walls are pale in every photograph, no darker than the houses round it; the parapet band prints darker, and only its red comes from the name. The lantern in the navy’s drawing is in no photograph, and is left out. So is a low shed that stood before the south-west end on the postcard. The doors under its porch, its north-east end, its back, the length of its garden wall, and how high it stands above the sea (1.6 to 4.2 m by different readings, built at 2.4). The ochre of the officers’ house. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows. The pair of naval glasses left on the Casa Rossa's rail is ours. They are of the general 7 by 50 kind, with no maker's name.
 
 ## Ville per ufficiali
 
@@ -88,13 +90,13 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Inferred.** Paint, furniture, curtains and planting throughout, and small gaps between the sheets.
 
-**Type A, the northern flat, in detail.** From the sheets: plan, sizes and openings, where the bath, basin, water closet and range stand, the beds, the curtain between the two living rooms, and doors of three panels (June 1935). The 1:100 sheet writes 3.80 m for the clear height of the raised floor. It does not add up with the sheet's own levels, which give 4.00, so 4.00 is built. From papers of other buildings in the Dodecanese: floor tiles 20 by 20 cm, white and red with a border, white and yellow in the kitchen, yellow in the bathroom (schedule for post-office flats, about 1935); lamps (schedule for a hotel on Rhodes, February 1937); no wall tiles, stucco or wallpaper, which the contract forbids. From Italian catalogues and manuals of 1930 to 1939: the loose bath on feet, the high cistern with its chain, cross-head taps, porcelain switches, the range and the marble sink. The pale green of the joinery and the fence follow sister houses. The tile that was really laid, the skirtings, the handles and the first colours are not known.
+**Type A, the northern flat, in detail.** From the sheets: plan, sizes and openings, where the bath, basin, water closet and range stand, the beds, the curtain between the two living rooms, and doors of three panels (June 1935). The 1:100 sheet writes 3.80 m for the clear height of the raised floor. It does not add up with the sheet's own levels, which give 4.00, so 4.00 is built. From papers of other buildings in the Dodecanese: floor tiles 20 by 20 cm, white and red with a border, white and yellow in the kitchen, yellow in the bathroom (schedule for post-office flats, about 1935); lamps (schedule for a hotel on Rhodes, February 1937); no wall tiles, stucco or wallpaper, which the contract forbids. From Italian catalogues and manuals of 1930 to 1939: the loose bath on feet, the high cistern with its chain, cross-head taps, porcelain switches, the range and the marble sink. The pale green of the joinery and the fence follow sister houses. The tile that was really laid, the skirtings, the handles and the first colours are not known. The coffee on the dining table is ours: the pot is the Neapolitan flip pot of the time, and the cups, the honey, the rolls and the oranges are of no particular house.
 
 ## Palazzine per sottufficiali
 
 **Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3. The bands round the windows are white after the two photographs in Martinoli and Perotti 1999, pp. 236–237, which speak of “white-rendered” solids. The ochre of today came later.
 
-**Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours.
+**Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours. So are the cap and the half-written letter on a table in type 3. Its lines are made of real letters in a cursive hand, and say nothing.
 
 ## Case operaie
 
@@ -108,11 +110,15 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours. The awnings on the east side follow the air photograph for their places and their reach. Their cloth and colour are ours. So is the odd leaf caught in the angle of a kerb, since no photograph is sharp enough to show one.
 
+The wine bar, first shop of the north row, has an upright coffee machine of the common kind of the 1930s: a nickel column with two groups and a valve on its lid, about 0.86 m high. It carries no maker's name. The machine, the cups and everything else on the counter are ours. The shops of the north row are 2.65 to 3.4 m deep inside, as deep as the row on the air photograph allows.
+
 ## Casa del Balilla
 
 **Rests on.** One perspective drawing, which has no scale, for the three arches. An aerial view of the late 1930s gives the length of the hall and the loggia behind it.
 
 **Inferred.** The depth of the porch, the rooms and the colours. The air view shows the walls plain white; the cream reveals and the cement-grey copings follow the school. The drawing has a fascio at the corner, and this shows a plain banded shaft.
+
+The hall is fitted out as a gymnasium of its day: wall bars, a leather horse with two ash handles, a mat, a springboard, clubs, medicine balls, ropes and rings. No photograph of the inside is known, so all of that is ours, and so is the floor of narrow varnished boards.
 
 ## Circolo Ufficiali della Regia Marina
 
@@ -120,17 +126,19 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Inferred.** The whole depth, the other long side, which repeats the drawn one, both ends, the colours and the layout of the garden. We do not know whether the wing was ever built.
 
+The book gives the tennis court and no picture of it. Its red surface, the net with its posts and centre strap, the umpire's chair, the bench, the rackets in their presses and the balls are ours. The lines and the height of the net follow the rules of the game.
+
 ## Ginnasio
 
 **Rests on.** The plan and the four fronts at 1:100, with some of the sizes written on.
 
-**Inferred.** The heights, which are read off the elevations. No source names the site, so the ground around it is invented. The building is shown in bare white plaster, without glass or paint.
+**Inferred.** The heights, which are read off the elevations. No source names the site, so the ground around it is invented. The colours, the glass, the lamps and the floors follow the elementary school of 1934. The classrooms have the same benches, board and abacus as that school's. The table laid in the round refectory is ours, and so is the landing before the arched side door, which the drawing leaves above the ground.
 
 ## Lepida
 
 **Rests on.** Two elevations at 1:50 and plans at 1:100, as printed in the book.
 
-**Inferred.** The conversion to metres, the backs and the roofs. Both buildings are shown in bare white plaster, without glass, and on open ground, because no exact site is known.
+**Inferred.** The conversion to metres, the backs and the roofs. The cut stone, the wooden balconies, the leaded lights in the arched windows and the iron lanterns are as drawn. The drawings give no colours, so the pale render, the stone's yellow, the chestnut and the green of the shutters are ours. Both stand on open ground, because no exact site is known.
 
 ## Lungomare: lamps, railing and wall
 

@@ -74,7 +74,7 @@ VIEWS = dict(
     avenue=dict(at=(-9.8, 20.5, 1.65), to=(0.6, 5.5, 4.0), lens=32, day="1939-03-21", hour=15.5, sky="blue"),
     entrance=dict(at=(*uv(-1.9, -6.2), 1.6), to=(*uv(0.3, 1.0), 1.95), lens=35, day="1939-03-21", hour=16.0, sky="blue", stops=0.0),
     canopy=dict(at=(*uv(-6.4, -7.4), 1.6), to=(*uv(-0.6, -0.8), 5.9), lens=55, day="1939-03-21", hour=16.0, sky="blue"),
-    arms=dict(at=(-5.6, 12.7, 1.65), to=(0.0, 10.55, 5.32), lens=85, day="1939-03-21", hour=15.0, sky="blue", level=False, focus=(5.6, 7.0)),       # from the pavement, looking up
+    arms=dict(at=(-5.6, 12.7, 1.65), to=(0.0, 10.93, 5.34), lens=95, day="1939-03-21", hour=15.0, sky="blue", level=False, focus=(5.6, 7.0)),       # from the pavement, looking up
     dock=dict(at=(15.2, -6.6, 1.6), to=(20.2, 0.0, 2.35), lens=38, day="1939-03-21", hour=16.0, sky="blue"),
     brick=dict(at=(-2.3, 6.9, 1.6), to=(0.0, 9.1, 2.25), lens=50, day="1939-03-21", hour=15.5, sky="blue"),
     rear=dict(at=(36.0, 24.0, 1.7), to=(20.0, 7.0, 3.6), lens=30, day="1939-05-21", hour=7.0, sky="blue soft"),

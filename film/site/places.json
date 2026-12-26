@@ -179,6 +179,8 @@
       "stills": [
         {"view": "sea", "alt": "The five arches and the curved nursery from the sea front"},
         {"view": "hero", "alt": "The tall arches of the sea front, with their thin rails, in morning light"},
+        {"view": "classroom", "alt": "A classroom in the afternoon, sun across the benches, the five vowels on the blackboard and an abacus beside it"},
+        {"view": "copybook", "alt": "A child’s first pen strokes in an open copybook on a black school bench"},
         {"view": "dusk", "alt": "The school at dusk, with light in its windows"},
         {"view": "street", "alt": "The school from the street corner"},
         {"view": "portico", "alt": "Under the five tall arches, looking to the entrance"},
@@ -226,6 +228,8 @@
       "map": {"x": 626, "y": 379, "pin": [-34, 56], "pinSmall": [-20, 32]},
       "stills": [
         {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower"},
+        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter"},
+        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall"},
         {"view": "front", "alt": "The long front to the square"},
         {"view": "tower", "alt": "The round tower above the corner"},
         {"view": "portico", "alt": "Inside the arcade, looking along the shop windows"},
@@ -238,8 +242,6 @@
         {"view": "corner", "alt": "The rounded corner of the arcade"},
         {"view": "door", "alt": "A doorway under the arcade"},
         {"view": "window", "alt": "A strip window and the red line below it"},
-        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter"},
-        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall"},
         {"view": "lane", "alt": "The back of the building from the lane"},
         {"view": "air", "alt": "The town hall from above, with both wings"}
       ],
@@ -474,6 +476,7 @@
       "map": {"x": 258, "y": 503, "pin": [-34, -40], "pinSmall": [-16, -24]},
       "stills": [
         {"view": "store", "alt": "The great store from the quay"},
+        {"view": "glasses", "alt": "Naval field glasses standing on the terrace rail of the Casa Rossa"},
         {"view": "nave", "alt": "Inside the store, under its steel trusses"},
         {"view": "mansion", "alt": "The Casa Rossa and its arched terrace"},
         {"view": "customs", "alt": "The unmarried officers’ house with its bracketed balcony"},
@@ -516,6 +519,7 @@
       "map": {"x": 591, "y": 233, "pin": [-48, -16], "pinSmall": [-26, -6]},
       "stills": [
         {"view": "a-front", "alt": "Villa type A from the street, with its round window"},
+        {"view": "coffee", "alt": "Coffee for two in the morning sun on the dining table of an officers’ villa: an aluminium flip pot, honey, rolls and a blue bowl of oranges"},
         {"view": "a-corner", "alt": "Villa type A and its curved end"},
         {"view": "a1-corner", "alt": "Villa type A.1 turning the corner of the square"},
         {"view": "b-front", "alt": "Villa type B and its rounded returns"},
@@ -556,6 +560,7 @@
       "map": {"x": 878, "y": 157, "pin": [48, 6], "pinSmall": [20, -12]},
       "stills": [
         {"view": "3-front", "alt": "A type 3 block, with stairs climbing to curved balconies"},
+        {"view": "letter", "alt": "A half-written letter, a dip pen and an officer’s cap on the round table of a petty officers’ flat"},
         {"view": "3-bay", "alt": "The balcony turning round the curved bay"},
         {"view": "12-front", "alt": "A type 1.2 block from the street"},
         {"view": "13-front", "alt": "A type 1.3 block in early light"},
@@ -632,6 +637,7 @@
       "map": {"x": 772, "y": 334, "pin": [10, -44], "pinSmall": [8, -27]},
       "stills": [
         {"view": "canopy", "alt": "A curved row of shops under one deep canopy, with a bicycle at the kerb"},
+        {"view": "hero", "alt": "The counter of a wine bar: a tall nickel coffee machine, cups on their rims, and the dressmaker’s window across the street"},
         {"view": "street", "alt": "Via Querini Stampalia, with shops on both sides of the bend"},
         {"view": "sea", "alt": "The curved block on the sea front, with ribbon windows over the shops"},
         {"view": "round", "alt": "The rounded corner of the shop block"},
@@ -665,6 +671,7 @@
       "map": {"x": 829, "y": 387, "pin": [48, -26], "pinSmall": [26, -22]},
       "stills": [
         {"view": "front", "alt": "The three arches of the Casa del Balilla"},
+        {"view": "hero", "alt": "A leather vaulting horse in the gymnasium, with sun from the tall windows across it and wall bars behind"},
         {"view": "corner", "alt": "The tall glazed corner"},
         {"view": "back", "alt": "The stepped rear of the hall"},
         {"view": "arches", "alt": "Under the three arches"},
@@ -698,6 +705,7 @@
       "map": {"x": 428, "y": 511, "pin": [34, 30], "pinSmall": [24, 16]},
       "stills": [
         {"view": "drawn", "alt": "The officers’ club from the side in the drawing, with a different loggia on every floor"},
+        {"view": "racket", "alt": "A racket in its press on the bench beside the club’s tennis court, with evening light through the net"},
         {"view": "evening", "alt": "The club from the round landing in evening light"},
         {"view": "doors", "alt": "The low wing with its five fanlit doors"},
         {"view": "corner", "alt": "The club from the corner, under its tiled roof"},
@@ -728,6 +736,8 @@
       "pair": {"caption": "The drawing of 1938 and the building it describes.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, pp. 256–257"},
       "stills": [
         {"view": "front", "alt": "The street front of the unbuilt secondary school"},
+        {"view": "refectory", "alt": "The table laid for soup in the round refectory of the secondary school"},
+        {"view": "pergola", "alt": "The shadow of the pergola falling across the school’s garden wall"},
         {"view": "prow", "alt": "The prow with its porthole"},
         {"view": "garden", "alt": "The pergola and round refectory from the garden"},
         {"view": "gallery", "alt": "The upper gallery"},
@@ -759,6 +769,7 @@
       "pair": {"caption": "The elevation of 1923 and the building it describes.", "credit": "Drawing attributed to F. Di Fausto, reproduced in Martinoli and Perotti 1999, p. 229"},
       "stills": [
         {"view": "front", "alt": "The officers’ house designed for Lepida, with three low arches"},
+        {"view": "wood", "alt": "The wooden balcony of the command building, pierced with rows of round holes, over stone arches"},
         {"view": "command", "alt": "The command building with its five arches"},
         {"view": "balcony", "alt": "The long balcony of the officers’ house"},
         {"view": "stair", "alt": "The recessed stair of the command building"},

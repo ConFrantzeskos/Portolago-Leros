@@ -44,7 +44,9 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from hospital import settle, Works, common
+import binocolo
 from kit import Body, Path, arch, casement, disc, ledge, rect, steps
+import life
 import materials as M
 
 SITES = {
@@ -83,6 +85,8 @@ VIEWS = {
     "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -7, 4.6), lens=32, **AM),
     "porch": dict(site="casarossa-27", at=(12.2, -16.4, 1.65), to=(3.6, -8.0, 2.7), lens=36, **AM),
     "arcade": dict(site="casarossa-27", at=(6.5, -7.6, 1.85), to=(-6.0, -8.05, 1.85), lens=26, stops=0.2, **AM),
+    # From the terrace, over the rail to the harbour, with somebody's glasses left standing on it.
+    "glasses": dict(site="casarossa-27", at=(2.2, -8.0, 4.95), to=(2.65, -10.4, 4.36), lens=35, level=False, focus=(5.6, 1.25), **AM),
     "ice": dict(site="iceworks-28", at=(20.0, -27.0, 1.65), to=(1.0, -9, 2.0), lens=30, **MID),
     "ice-dock": dict(site="iceworks-28", at=(9.4, -21.6, 1.65), to=(1.6, -14.2, 1.9), lens=36, **MID),
     "house": dict(site="mattantou-29", at=(11.5, -21.0, 1.65), to=(0, -6, 4.1), lens=32, day="1939-05-21", hour=6.75, sky="clear"),
@@ -440,7 +444,9 @@ def casa_rossa():
     base = Path.poly([(mid - half + 0.15, y1), (mid - half + 0.15, y0 + 0.15), (mid + half - 0.15, y0 + 0.15), (mid + half - 0.15, y1)])
     for z, h, d in ((3.46, 0.14, 0.14), (4.22, 0.10, 0.14)):
         o.trims.profile(base, [(-d, z), (d, z), (d, z + h * 0.6), (d - 0.025, z + h), (-d + 0.025, z + h), (-d, z + h * 0.6)], "trim")
-    turned = [(0.052, 3.60), (0.052, 3.63), (0.034, 3.65), (0.062, 3.76), (0.064, 3.81), (0.032, 3.98), (0.030, 4.09), (0.050, 4.15), (0.050, 4.22)]
+    # A turned baluster: a square-edged foot and head, and between them one smooth belly.
+    turned = [(0.052, 3.60), (0.052, 3.628), (0.046, 3.632)] + [tuple(q) for q in life.spline([(0.040, 3.634), (0.031, 3.650), (0.060, 3.72), (0.070, 3.81), (0.040, 3.92), (0.026, 4.02), (0.030, 4.10), (0.030, 4.128)], 26)] + [
+        (0.040, 4.131), (0.044, 4.140), (0.040, 4.149), (0.050, 4.153), (0.050, 4.22)]
     middle = (base.at[1] + base.at[2]) / 2
     posts = [(base.at[1], 0.15), (base.at[2], 0.15), (0.12, 0.13), (base.length - 0.12, 0.13)] + [(middle + k * bay, 0.24) for k in (-1, 0, 1)]
     for s, r in posts:
@@ -454,7 +460,9 @@ def casa_rossa():
         n = round((hi - lo) / 0.21)
         for i in range(n):
             p = base.map(lo + (hi - lo) * (i + 0.5) / n, 0, 0)
-            o.trims.turned(p.x, p.y, turned, "trim", 14)
+            o.trims.turned(p.x, p.y, turned, "trim", 28)
+    # Someone has left a pair of glasses standing on the front rail, over the harbour.
+    binocolo.on_rail(o.group, (mid + 1.62, y0 + 0.15, 4.320), 168, 0.115, 0.14)
     rooms(o, plan, [(F, 3.24), (G, 6.45)], [((-6.1, -3.4), (-6.1, 4.6)), ((8.0, 4.6), (8.0, -3.4)), ((-6.0, -1.4), (7.9, -1.4)), ((-9.4, 4.8), (5.5, 4.8))])
     # Eight short white stacks in three rows, where the postcard shows them.
     for x, y in ((-7.2, 5.6), (-3.5, 6.0), (-0.1, 2.9), (5.9, 3.1), (12.0, 3.3), (-7.3, -2.3), (-3.7, -2.1), (1.5, -1.6)):

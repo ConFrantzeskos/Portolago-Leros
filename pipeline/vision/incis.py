@@ -18,6 +18,7 @@ import bedding
 import kit
 import materials as M
 import rooms as bright
+import tavola
 from kit import Path, disc, rect
 
 
@@ -983,6 +984,9 @@ def furnish(h, z, T, L):
     arredi.villa(h.group, z, T)
     h.table(24.25, 2.45, z, 1.65, 0.95, spread="sheet")
     h.fit.turned(24.05, 2.42, [(0, z + 0.764), (0.06, z + 0.764), (0.065, z + 0.775), (0.15, z + 0.83), (0.146, z + 0.832), (0.05, z + 0.785), (0, z + 0.782)], "glazed_blue", 48)
+    # Coffee for two at the end of the table that the morning sun reaches (tavola.py).
+    tavola.fill(h.group, 24.05, 2.42, z + 0.764)
+    tavola.coffee(h.group, 24.62, 2.45, z + 0.7638)
     h.sideboard(24.35, 4.395, z, 180, 1.7)
     v = z + 0.95                                                                                    # the wireless beside it is modelled in sets.py
     h.fit.turned(24.85, 4.16, soft([(0, v), (0.044, v), (0.050, v + 0.006), (0.047, v + 0.014), (0.071, v + 0.055), (0.083, v + 0.105), (0.077, v + 0.155), (0.055, v + 0.195), (0.036, v + 0.218), (0.031, v + 0.236),

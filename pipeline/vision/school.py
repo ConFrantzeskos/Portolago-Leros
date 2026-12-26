@@ -19,6 +19,7 @@ import kit
 from kit import Body, Path, arch, ashlar, casement, coping, disc, ledge, rect, roller, rosette
 import materials as M
 import rooms as bright
+import scuola
 import shops
 
 PT, PO, IP = 0.75, 0.65, 5.50            # ground floor, portico floor, first floor
@@ -43,6 +44,9 @@ SITES = {"school": dict(site="18", sheet=(54.40, 26.45), grid=(2939.15, -3984.9)
                         plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 42), (-7, 42)], street=[(-60, -13.5), (74, -13.5), (74, -4.5), (-60, -4.5)])}
 VIEWS = dict(
     hero=dict(at=(58.4, 15.9, 1.85), to=(52.7, 8.6, 4.35), lens=28, day="1939-03-21", hour=9.6, sky="blue", focus=(4.0, 7.5)),
+    # The third classroom in the afternoon, when the sun comes in over the street: the whole room, and one copybook on its bench.
+    classroom=dict(at=(23.75, 9.85, 2.25), to=(18.6, 6.9, 1.75), lens=24, level=False, day="1939-03-21", hour=15.9, sky="blue"),
+    copybook=dict(at=(22.55, 8.42, 1.76), to=(21.30, 7.76, 1.46), lens=32, level=False, day="1939-03-21", hour=15.9, sky="blue", focus=(4.0, 1.02)),
     sea=dict(at=(84, 1, 1.75), to=(52, 15.5, 4.6), lens=28, day="1939-03-21", hour=16.5),
     street=dict(at=(66, -17, 1.75), to=(43, 10, 4.4), lens=28, day="1939-03-21", hour=16.5),
     arcade=dict(at=(57.6, 3.2, 1.75), to=(52.2, 9.6, 4.0), lens=28, day="1939-03-21", hour=10.2, sky="blue"),
@@ -134,31 +138,12 @@ def windows():
 
 def furnish(b, mats):
     """Classrooms fitted out for their stated use. The furniture itself is inferred."""
-    mats.update(dado=bright.oil("School dado", "b9c6bd"), line=M.paint("School dado line", "5d7a72", 0.4), oak=bright.veneer("Oak", "b08a5c", 0.36), board=M.paint("Blackboard", "1c2422", 0.75),
+    mats.update(dado=bright.oil("School dado", "b9c6bd"), line=M.paint("School dado line", "5d7a72", 0.4), oak=bright.veneer("Oak", "b08a5c", 0.36),
                 milk=bright.opal("Opal lamp"), brass=M.paint("Brass", "a88746", 0.3, 0.9))
     z = PT
 
-    def bench(x, y, wide=1.15):
-        for k in (0.05, wide - 0.05):
-            b.slab(Polygon([(x, y + k - 0.02), (x + 0.78, y + k - 0.02), (x + 0.78, y + k + 0.02), (x, y + k + 0.02)]), z, z + 0.05, "oak")
-            for at, top in ((0.08, 0.66), (0.46, 0.40), (0.74, 0.76)):
-                b.cube(x + at - 0.025, y + k - 0.02, z + 0.05, x + at + 0.025, y + k + 0.02, z + top, "oak")
-        b.cube(x - 0.02, y, z + 0.66, x + 0.36, y + wide, z + 0.69, "oak")
-        b.cube(x + 0.04, y + 0.03, z + 0.52, x + 0.32, y + wide - 0.03, z + 0.54, "oak")
-        b.cube(x + 0.40, y, z + 0.40, x + 0.70, y + wide, z + 0.43, "oak")
-        b.cube(x + 0.725, y, z + 0.52, x + 0.755, y + wide, z + 0.78, "oak")
-
     x = 2.60
     for part in (0.10, 0.40, 0.15, 0.40, 0):
-        for i in range(4):
-            for j in range(3):
-                bench(x + 2.05 + 1.12 * i, 5.55 + 1.52 * j)
-        b.cube(x + 0.012, 6.15, z + 0.85, x + 0.066, 9.35, z + 2.05, "board")
-        for e in ((6.10, z + 0.80, 9.40, z + 0.85), (6.10, z + 2.05, 9.40, z + 2.10)):
-            b.cube(x + 0.012, e[0], e[1], x + 0.09, e[2], e[3], "oak")
-        b.cube(x + 0.75, 7.0, z + 0.72, x + 1.40, 8.4, z + 0.76, "oak")
-        b.cube(x + 0.80, 7.06, z, x + 1.30, 7.42, z + 0.72, "oak")
-        b.cube(x + 0.80, 7.98, z, x + 1.30, 8.34, z + 0.72, "oak")
         # A washable painted dado, its line at the height of the window sills. Its colour is inferred.
         x0, x1 = x + (0.052 if x < 2.7 else 0.002), x + 6.998
         for lo, hi, mat, out in ((z, z + 1.36, "dado", 0.004), (z + 1.36, z + 1.385, "line", 0.006), (z, z + 0.10, "oak", 0.014)):
@@ -652,7 +637,7 @@ def build(key="school"):
     for x, y, turn in ((44.55, 25.2, 1.45), (44.60, 25.95, 1.66), (44.52, 27.5, 1.50), (44.66, 28.2, 1.75), (45.5, 26.7, -1.35)):
         shops.chair(st, x, y, turn)
     shops.table(st, 44.95, 26.75)
-    mats.setdefault("marble", bright.marble("School table marble"))
+    mats.setdefault("marble", M.marble("School table marble", ("eae8e2",), 0.12, keep=0.8, wear=0.2))
     st.make("Portico chairs", mats, group)
     floors.slab(ringroof, 4.65, 4.90, "terrace", under="inside")
     raised = box(43.65, 22.00, 48.95, 31.30)
@@ -744,6 +729,10 @@ def build(key="school"):
 
     objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
     arredi.school(group, PT)
+    x = 2.60
+    for n, part in enumerate((0.10, 0.40, 0.15, 0.40, 0)):         # five classrooms, twelve benches for two in each
+        scuola.classroom(group, PT, (x + (0.057 if n == 0 else 0.007), 7.75), [(x + 2.43 + 1.12 * i, 6.125 + 1.52 * j) for i in range(4) for j in range(3)], seed=n)
+        x += 7.0 + part
     return group, mats, objects
 
 

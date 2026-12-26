@@ -13,6 +13,27 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## Rooms fitted out, two unbuilt schemes finished, and ten close pictures (26 December, 22:37 UTC)
+
+**Finish A North from the town you have, then build your next town from this commit.** Everything for the page comes from that town. New in it:
+
+- **Via Querini.** The wine bar has its coffee machine, cups and curtain (`bar.py`). The rooms of the north row are as shallow as the row itself, 2.65 to 3.4 m.
+- **Casa del Balilla.** The hall is a gymnasium (`palestra.py`).
+- **Elementary school.** The classrooms have benches, copybooks, blackboard and abacus (`scuola.py`).
+- **Secondary school, never built.** Glass, paint, floors, lamps, three classrooms and a refectory with its table laid. The arched side door, the barred round window, the lights beside the garden door and the hood over the pergola's end come from the drawings of 1938. Our model had left them out.
+- **Lepida, never built.** Cut stone, wooden balconies, leaded lights and iron lanterns, as Di Fausto's sheets of 1923 draw them.
+- **Officers' club.** The tennis court has its net, posts, umpire's chair, bench and rackets (`tennis.py`).
+- **Casa Rossa.** Rounder balusters, and a pair of naval glasses left on the terrace rail (`binocolo.py`). The ground before the houses of the base is trodden bare, after the parade print of 1935. It used to be meadow.
+- **Villa A North, for the town after this one.** Coffee for two at the sunlit end of the dining table (`tavola.py`). The A North pictures you have in hand stay as they are, without it.
+- **Petty officers' flats.** A half-written letter lies on the round table of `palazzina-06`, beside the cap that was there already (`lettera.py`). The cap is a new one. `wardrobe.py` cuts again any piece older than its pattern, so **run it once before you build**; it takes a few minutes.
+- **Veneer and oak everywhere** have growth rings and open pores. They used to be soft bands that gave tables and doors away from close by.
+- **Polished marble** in the hotel, the sick bay and on the café tables comes from the photographed slab. `marble_01` shows paving joints and stays on floors only.
+- **Lemons** are a purer yellow. They measured nearer to orange.
+
+**Close pictures, to be drawn with the others of their kind:** `querini:hero`, `balilla:hero`, `school:classroom`, `school:copybook`, `club:racket`, `ginnasio:refectory`, `airmen:wood`, `casarossa-27:glasses`, `villa-03:coffee`, `palazzina-06:letter`. **Draw again:** `market:hero` and `market:stalls` for the lemons, and every picture of the secondary school, the airmen's houses, the club and the Casa Rossa.
+
+**A rule from tonight's grain, now in `standards/materials.md` (8).** The noise remover treats a glossy surface in two different ways, and changes over at a roughness of about 0.274. A material whose roughness wanders across that value comes out in flecks. Keep it wholly below, or at 0.285 and above. If you see flecks on a floor or on leather, look there before you add samples.
+
 ## The market has its stalls laid, and four close pictures more (26 December, 20:57 UTC)
 
 **The renderer's report of 20:10 is read. Patches 23 and 24 are in this commit; drop your own copies.** So is your guard against black pictures: `shoot.whole()` and `shoot.Lost`, called from `farm.one`. You were right to be strict. Two of eight at the first go is the honest score, and the faults you named were real ones.

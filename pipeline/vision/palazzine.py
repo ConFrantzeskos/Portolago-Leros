@@ -23,6 +23,7 @@ from math import cos, radians, sin
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+import lettera
 import villas
 from kit import Path, rect
 from villas import Home, Side, area, at, curve, mirrored, palette
@@ -378,6 +379,8 @@ def rooms_3(h, side, whole, k):
         side.place("kitchen", 4.6, 5.50, z, 0, 1.8)
         side.place("cupboard", 8.0, 3.88, z, 180, 1.2)
         h.table(*side.map(3.6, 3.35), z, 1.15, 1.15, round_=True, spread=None)
+        if level and k:                                 # the flat whose master has left his cap on this table (wardrobe.py)
+            lettera.letter(h.group, *side.map(3.43, 3.595), z + 0.7602, 145)
         for w in (35, 125, 215, 305):
             side.place("chair", 3.6 + 0.9 * cos(radians(w)), 3.35 + 0.9 * sin(radians(w)), z, w + 90)
         side.place("sideboard", 5.66, 3.9, z, 90, 1.3)
@@ -447,6 +450,7 @@ VIEWS = {
     "3-square": dict(site="palazzina-06", at=(10.4, -21.0, 1.7), to=(10.4, 0, 4.0), lens=28, **PM),
     "3-bay": dict(site="palazzina-06", at=(20.5, -8.2, 1.6), to=(17.3, 1.4, 4.2), lens=42, **PM),
     "3-stair": dict(site="palazzina-06", at=(26.5, -3.8, 1.6), to=(21.0, 5.6, 3.3), lens=32, **PM),
+    "letter": dict(site="palazzina-06", at=(17.99, 3.64, 4.89), to=(17.27, 3.49, 4.60), lens=35, level=False, focus=(5.6, 0.62), day="1939-03-21", hour=15.5, sky="clear"),
     "3-living": dict(site="palazzina-06", at=(15.55, 4.72, 5.35), to=(18.7, 1.9, 4.95), lens=19, trim=3.0, **PM),
     "11-front": dict(site="palazzina-07", at=(21.0, -11.5, 1.6), to=(8.6, 1.5, 3.9), lens=30, **PM),
     "11-square": dict(site="palazzina-07", at=(8.5, -16.5, 1.65), to=(8.5, 0, 4.1), lens=27, **PM),

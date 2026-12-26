@@ -1,6 +1,6 @@
 """What stood behind the glass: rooms, shelves and goods for the shops of the market and of Via Querini Stampalia.
 
-The trades are those remembered in Via Querini Stampalia (Nikos Kafentzis, The Leros Way). No photograph used here shows
+The trades are those remembered in Via Querini Stampalia (a memoir of the street published by The Leros Way). No photograph used here shows
 the inside of any of them, so their fittings and goods are inferred. The floors, dados, cream walls and opal globes follow
 what still stands in the naval hospital and the school (rooms.py). The joinery follows Italian shopfitting of the 1930s:
 flush fronts, rounded counters, bright metal strips, stone tops and plain capitals.
@@ -14,14 +14,12 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+import bar
 import labels
 import materials as M
 import rooms as R
 
 UP = Vector((0, 0, 1))
-BOTTLE = [(0.001, 0), (0.035, 0), (0.037, 0.012), (0.037, 0.165), (0.031, 0.200), (0.0145, 0.232), (0.0130, 0.280), (0.0160, 0.283), (0.0155, 0.300), (0.001, 0.300)]
-FLASK = [(0.001, 0), (0.045, 0.004), (0.063, 0.045), (0.066, 0.085), (0.054, 0.135)]
-NECK = [(0.052, 0.135), (0.030, 0.170), (0.0135, 0.200), (0.0125, 0.275), (0.0155, 0.278), (0.0150, 0.290), (0.001, 0.290)]
 JAR = [(0.001, 0), (0.050, 0), (0.054, 0.010), (0.054, 0.135), (0.044, 0.155), (0.044, 0.165)]
 LID = [(0.048, 0.160), (0.048, 0.178), (0.010, 0.184), (0.012, 0.196), (0.001, 0.198)]
 TIN = [(0.001, 0), (0.044, 0), (0.044, 0.108), (0.001, 0.108)]
@@ -191,12 +189,14 @@ class Store:
 
     def cloth(self, x0, x1, y, z0, z1, mat, waves=9, deep=0.022):
         """A gathered curtain on a rod."""
-        n = max(24, int((x1 - x0) * 60))
+        n = max(24, int((x1 - x0) * 150))
         x = np.linspace(x0, x1, n)
         rows = []
         for i, z in enumerate(np.linspace(z1, z0, 7)):
             k = 0.45 + 0.55 * i / 6
-            rows.append(np.column_stack([x, y + deep * k * np.sin(2 * pi * waves * (x - x0) + 0.6 * np.sin(3.1 * x + 0.3 * i)), np.full(n, z)]))
+            turn = 2 * pi * waves * (x - x0) / (x1 - x0) + 1.3 * np.sin(4.3 * x + 0.10 * i) + 0.8 * np.sin(9.7 * x + 1.0)      # no two folds alike
+            fold = np.sin(turn + 0.35 * np.sin(turn)) * (0.75 + 0.25 * np.sin(5.9 * x + 2.0))
+            rows.append(np.column_stack([x, y + deep * k * fold, np.full(n, z)]))
         self.add(np.concatenate(rows), [(i * n + j, i * n + j + 1, i * n + n + j + 1, i * n + n + j) for i in range(6) for j in range(n - 1)], mat, True)
 
     def make(self, name, mats, group):
@@ -230,7 +230,7 @@ def basket(st, x, y, z, r, k, fruit):
             st.ball(x + ring * k * cos(a), y + ring * k * sin(a), z + (up + r.uniform(-0.006, 0.006)) * k, 0.037 * k * r.uniform(0.9, 1.1), fruit if not isinstance(fruit, tuple) else r.choice(fruit), 0.95)
 
 
-def loaf(st, x, y, z, turn, kind="round"):
+def loaf(st, x, y, z, turn, kind="round", bake=None):
     """Hand formed, flat where it met the oven floor. Three kinds that any Italian baker had: a round loaf of about a kilo slashed crosswise, a long one slashed
     on the slant, and a small one with a single cut. Each slash is an actual dip in the crust, and paler, as it is where the dough opened last."""
     r = random.Random(str((round(x, 3), round(y, 3), round(z, 3), kind)))
@@ -254,7 +254,7 @@ def loaf(st, x, y, z, turn, kind="round"):
     with st.at(x, y, turn):
         start = len(st.m)
         st.add(p + (0, 0, z), [(j, j - i + (i + 1) % n, j - i + (i + 1) % n + n, j + n) for j in range(len(p) - n)
-               for i in (j % n,)] + [tuple(range(n))[::-1], tuple(range(len(p) - n, len(p)))], r.choice(("crust", "crust", "crust", "rye")), True)
+               for i in (j % n,)] + [tuple(range(n))[::-1], tuple(range(len(p) - n, len(p)))], bake or r.choice(("crust", "crust", "crust", "rye")), True)
         if "crumb" not in st.slots:
             st.slots.append("crumb")
         for j in np.flatnonzero((cut[1:] + cut[:-1]) * 0.5 > 0.55):
@@ -283,11 +283,10 @@ def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
         c, q = x + wide, y + r.uniform(-0.012, 0.012)
         if k == "bottle":
             tall = r.uniform(0.93, 1.05)
-            st.turned(c, q, z, BOTTLE, r.choice(("green", "green", "brown", "clear")), tall, 14)
-            st.wrap("bottle", c, q, z, BOTTLE, 0.050, 0.135, tall, 2.6)
+            st.turned(c, q, z, bar.BOTTLE, r.choice(("green", "green", "brown", "green")), tall, 28)
+            st.wrap("bottle", c, q, z, bar.BOTTLE, 0.050, 0.135, tall, 2.6)
         elif k == "flask":
-            st.turned(c, q, z, FLASK, "straw", 1, 16)
-            st.turned(c, q, z, NECK, "green", 1, 14)
+            bar.flask(st, c, q, z, r.uniform(0, 2 * pi))
         elif k == "jar":
             tall = r.uniform(0.9, 1.1)
             st.turned(c, q, z, JAR, r.choice(("clear", "olive", "amber")), tall, 16)
@@ -352,6 +351,8 @@ KEPT = {}
 
 def paints():
     """The materials, made once and used by every shop."""
+    import bedding
+    import life             # late, for life leans on this module's neighbours
     if KEPT and all(n in bpy.data.materials for n in KEPT.values()):
         return {k: bpy.data.materials[n] for k, n in KEPT.items()}
     lit = lambda n, c, **k: M.paint("Shop " + n, c, **k)
@@ -363,12 +364,12 @@ def paints():
         **{"dado " + k: R.oil("Shop dado " + k, c) for k, c in dict(green="a9bda0", ochre="dcb685", grey="b3bcbb", rose="ddb7a0").items()},
         # Joinery and counters.
         veneer=R.veneer("Shop walnut", "9a7048"), maple=R.veneer("Shop maple", "d6b386"), lacquer=lit("green lacquer", "6f9080", rough=0.12), black=lit("black glass", "17181b", rough=0.05),
-        marble=R.marble("Shop marble"), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
+        marble=M.marble("Shop marble", ("eae8e2",), 0.09, "pale", 0.8, 0.22), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
         brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.0, metal=1.0),
         bent=R.veneer("Shop bentwood", "755539", 0.34), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
         lettering=lit("lettering", "24443c", rough=0.3), enamel=lit("enamel", "eeebe1", rough=0.16),
         # Goods.
-        green=lit("bottle green", "33704a", rough=0.05), brown=lit("bottle brown", "7a4a22", rough=0.05), clear=glass("pale", "dbe8e0"), blue2=glass("blue", "8fb7cf"), rose2=glass("rose", "e6b7a8"),
+        green=glass("wine green", "67823f"), brown=glass("wine brown", "8f5d2c"), rush=life.dull("Bar straw", "bda06a", 0.62, 0.25, 0.0, 0.6), voile=bar.voile("Bar curtain", "f1ead9"), clear=glass("pale", "dbe8e0"), blue2=glass("blue", "8fb7cf"), rose2=glass("rose", "e6b7a8"),
         olive=lit("jar olive", "7c7a3c", rough=0.12), amber=glass("amber", "e2ae5a"), straw=M.pebbles("Shop straw", "cfb173", "967a44", 60, 0.5), wicker=M.pebbles("Shop wicker", "b8935a", "775a34", 45, 0.5),
         tin=lit("tin", "b4b6b1", rough=0.30, metal=0.9), red=lit("label red", "a3352a", rough=0.40), cream=lit("cream lacquer", "ece2c8", rough=0.25), white=lit("white enamel", "f2efe6", rough=0.14),
         blue=lit("sugar paper", "4a6a92", rough=0.75), green2=lit("label green", "4f7a5c", rough=0.45), rose=lit("rose paper", "d9a596", rough=0.6), card=lit("card", "b89c74", rough=0.85),
@@ -378,6 +379,7 @@ def paints():
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
         **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
+        nickel=life.metal("Bar nickel", "dcdcd8", 0.055, 0.10), bakelite=lit("bakelite", "17120f", rough=0.16), china=lit("china", "f3efe6", rough=0.09), coffee=lit("coffee", "1c0f08", rough=0.04), linen=bedding.cotton("Bar linen", "efeae0"),
         print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), shirting=M.suiting("Shop blue shirting", "a7b5c2", 0.02), navy=M.suiting("Shop navy serge", "20262f"), coal=M.suiting("Shop charcoal flannel", "333333", 0.16), loden=M.suiting("Shop loden", "3e4132", 0.10), grey=M.suiting("Shop grey flannel", "72706b", 0.18), brown2=M.suiting("Shop brown tweed", "4c3e32", 0.26), silk=M.suiting("Shop tie silk", "4d2024", 0.05, sheen=0.6, rough=0.5), silk2=M.suiting("Shop tie silk, blue", "26303f", 0.05, sheen=0.6, rough=0.5), leather=lit("leather", "7a4a2c", rough=0.30))
     KEPT.clear()
     KEPT.update({k: m.name for k, m in out.items()})
@@ -661,17 +663,6 @@ def scale(st, x, y, z):
         st.add([(p, y - d, q) for p, q in fan] + [(p, y + d, q) for p, q in fan], [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], m, False)
 
 
-def boiler(st, x, y, z):
-    """An upright espresso machine: a bright drum with a dome, taps and a gallery."""
-    st.turned(x, y, z, [(0.001, 0), (0.20, 0), (0.20, 0.05), (0.16, 0.06), (0.16, 0.10), (0.165, 0.11), (0.165, 0.50), (0.175, 0.505), (0.175, 0.525), (0.15, 0.54), (0.10, 0.62), (0.03, 0.665), (0.018, 0.70), (0.030, 0.72), (0.001, 0.75)], "chrome", 1, 32)
-    for k in (-1, 1):
-        st.rod([(x + 0.09 * k, y - 0.13, z + 0.32), (x + 0.10 * k, y - 0.24, z + 0.32), (x + 0.10 * k, y - 0.24, z + 0.26)], 0.018, "chrome", 10)
-        st.rod([(x + 0.10 * k, y - 0.24, z + 0.28), (x + 0.10 * k, y - 0.36, z + 0.275)], 0.012, "dark", 10)
-        st.turned(x + 0.10 * k, y - 0.24, z + 0.052, [(0.001, 0), (0.020, 0), (0.032, 0.045), (0.029, 0.045), (0.016, 0.006)], "white", 1, 14)
-    for h in (0.20, 0.42):
-        st.turned(x, y, z + h, [(0.165, 0), (0.170, 0.005), (0.165, 0.010)], "gold", 1, 32)
-
-
 def barber(st, x, y, turn=0.0):
     """A barber's chair of white enamel, bright metal and leather."""
     with st.at(x, y, turn):
@@ -941,7 +932,7 @@ def display(st, r, a, b, sill, trade, goods, high):
     if trade in ("mescita", "barbiere"):
         z = min(high, sill + 0.95)
         st.rod([(a, 0.07, z), (b, 0.07, z)], 0.007, "brass")
-        st.cloth(a + 0.02, b - 0.02, 0.075, sill + 0.35, z, "cloth", 12 if b - a > 1 else 7)
+        st.cloth(a + 0.02, b - 0.02, 0.075, sill + 0.35, z, "voile", round((b - a) * 9) + 1)
 
 
 def furnish(st, r, kind, x0, x1, y1, z, top, windows, sign=True, y0=0.06):
@@ -991,9 +982,14 @@ def furnish(st, r, kind, x0, x1, y1, z, top, windows, sign=True, y0=0.06):
         with st.at(cx, cy, turn):
             on, mid = 0.938, -1.16 if side else -1.18
             if kind == "mescita":
-                boiler(st, min(run - 0.25, 0.42), mid + 0.02, on)
+                here = min(run - 0.25, 0.42)
+                with st.at(here, mid - 0.03, pi):       # its groups towards the barman, who stands between counter and shelves
+                    bar.machine(st, on)
+                bar.service(st, r, here, mid, on, run - here)
                 for i in range(10):
-                    st.turned(0.85 + 0.075 * (i % 5), mid + 0.02 + 0.08 * (i // 5), on, [(0.022, 0), (0.030, 0.085), (0.028, 0.085), (0.020, 0.006), (0.001, 0.005)], "glass", 1, 14) if 0.85 + 0.075 * (i % 5) < run - 0.05 else None
+                    gx = here + 0.92 + 0.075 * (i % 5)
+                    if gx < run - 0.06:
+                        bar.tumbler(st, gx, mid + 0.02 + 0.08 * (i // 5), on, over=True)
             elif kind in ("salsamenteria", "latteria", "panificio"):
                 if run > 1.0:
                     case(st, r, 0.62, run - 0.04, mid - 0.17, mid + 0.16, on, ("cheese",) if kind != "panificio" else ("bread",))

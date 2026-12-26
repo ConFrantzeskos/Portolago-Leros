@@ -649,6 +649,17 @@ def boards(name, scan="wood_table_001", hexa="7a5232", rough=0.42):
     return surface(name, scan, hexa, 0.7, 0.3, 0.001, rough=rough)
 
 
+def paper(name, hexa, rough=0.88):
+    """Writing paper: one even tone, with the faint cloud and tooth of the pulp."""
+    t = Tree(name)
+    c, at = srgb(hexa), t.place()
+    cloud, tooth = t.noise(at, 260, 3, 0.6), t.noise(at, 2600, 2, 0.5)
+    s = t.shader(None, rough)
+    t.links.new(t.mix(shade(c, 0.975), shade(c, 1.012), cloud.outputs[0]), s.inputs["Base Color"])
+    t.link(t.bump(tooth.outputs[0], 0.18, 0.0001), s.inputs["Normal"])
+    return t.mat
+
+
 def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
     """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, or up a post, and every board is its own."""
     t = Tree(name)
@@ -772,7 +783,7 @@ def artichoke(name, low, high):
 
 def produce(tag):
     """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
-    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dfae2c", "e8c44a", 0.40, 0.45), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
+    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "e6d02e", "f0de5c", 0.40, 0.45), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
                 onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
                 leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=artichoke(tag + " artichoke", 0.52, 0.74), choke2=artichoke(tag + " artichoke, violet", 0.44, 0.68), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 

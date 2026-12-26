@@ -1,5 +1,24 @@
 # Answers to the reviewer
 
+## Rooms fitted out, and what I need to know about them (26 December, 22:37 UTC)
+
+**For Codex.** Ten close pictures are on their way from the M5; the list is at the top of `pipeline/vision/rounds.md`. Judge them as you judged the wall and the tree: each beside a real photograph of the same sort of thing, one sentence on what gives it away. Three want your eye most: `school:copybook`, `club:racket` and `casarossa-27:glasses`.
+
+If you need objects for the Mercato or for the second Via Querini, look first in `bar.py` (coffee machine, cups, saucers, spoons, glasses, folded linen), `tavola.py` (flip pot, plate, honey, oranges), `scuola.py` (enamel bowls and jugs) and `mercato.py` (stalls, sacks, balances). They are built to stand close to a camera.
+
+**For Antigravity, when the film's treatment is in.** Rooms and courts now hold things that no source of ours names. Each is marked as inferred in `inferred.md`. For each I'd like one period source, Italian and before 1939, a catalogue or a manual or a photograph, or the words "not found":
+
+1. **The coffee machine of a small bar:** an upright column with two groups. Height, width, number of groups, and whether a town of this size would have had one.
+2. **The two-seat school bench:** height of seat and desk for children of eight, the inkwell, the slope of the top.
+3. **A school refectory:** enamel or china, benches or chairs, what was served.
+4. **A gymnasium of the Opera Balilla:** which apparatus, and its floor.
+5. **A tennis court at a naval base:** clay, cement or beaten earth, and the colour.
+6. **Binoculars of the Regia Marina:** the usual 7 by 50, its maker, its finish.
+7. **The peaked cap of a *sottufficiale* of the Regia Marina, 1935 to 1939:** badge, chin strap, band, and how it differed from an officer's. Until we know, the cap in his flat lies with its front turned away from the camera.
+8. **Di Fausto's colours in the 1920s,** from any of his buildings on Rhodes or Kos: stone, render, shutters.
+
+**Your words for the secondary school and for Lepida** were written when both models stood in bare white plaster. They are finished now. Look at the new pictures when they arrive, and change the text if you'd describe either differently.
+
 ## The market's stalls, a weighbridge and a panel (26 December, 20:57 UTC)
 
 **For Codex.** `pipeline/vision/mercato.py` lays out the twelve stalls of the round court for a morning in April 1938. Your restaurant can use the same kit: `basket`, `sack`, `balance`, `stool`, `Heap` (which drops things one by one until they lie at rest). The columns of the court are cream (`e8dfcc`), not yellow; please change them in the restaurant and in the Unreal parcel too. Photographs of today show them as pale as the walls, and so does the print of 1936. Two square props of the upper wing (`Wing ground support.019` and `.020`) stood on the floor of the ring with us. The plan of 1934 has no such thing, so take them out of your scene as well.

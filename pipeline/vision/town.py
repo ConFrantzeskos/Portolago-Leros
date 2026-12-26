@@ -849,6 +849,9 @@ def seafront(points=None, inland=(2720, -3930)):
     return line, side, strip
 
 
+FORECOURT = [(2222, -4142), (2262, -4128), (2330, -4100), (2330, -4040), (2262, -4040), (2196, -4096)]     # before the Casa Rossa and house no. 26
+
+
 def naval_front():
     """The same for the naval base, with the ground its cement covers."""
     line, side, strip = seafront(eased(NAVAL), (2364, -4060))
@@ -1859,6 +1862,9 @@ def build(names):
     back = field.cells(headland()[2](8.0, 21.0).intersection(isle.buffer(-5))) & ~fall[0] & ~paved
     field.level(back, QUAY + 0.16)
     field.kind["plot"] |= back
+    # So it is before the houses of the naval base. The navy's bird's-eye view leaves it clear from their garden walls to the water, and the parade print of 4 November 1935
+    # shows the ground beside the barracks as rolled gravel without a weed. The knoll south of the Casa Rossa keeps its scrub.
+    field.kind["plot"] |= field.cells(naval_front()[2](8.0, 34.0).intersection(isle.buffer(-5)).intersection(Polygon(FORECOURT))) & ~fall[0] & ~paved & (field.natural < 3.3)
     field.kind["walk"] |= field.cells(front) & ~wet
 
     old = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
