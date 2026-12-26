@@ -4,7 +4,7 @@
 
 **Until then no film picture is drawn at full size.** The photographs for the page go on as before.
 
-There are 45 shots of a main film, seven of the raid and about 100 of the walks in the model already, with a script for the main one ([script.md](../../short/script.md)). They were made shot by shot by one builder. They are a good quarry and not much of a story: the main film's captions read like the page, one fact after another. **A shot that exists is cheap, not sacred.** Keep what serves the story and throw out the rest.
+There are 45 shots of a main film, seven of the raid and about 100 of the walks in the model already, with a script for the main one ([script.md](../../short/script.md)). They were made shot by shot by one builder. They are a quarry, not a story. **A shot that exists is cheap, not sacred.** Keep what serves the story and throw out the rest.
 
 ## The films
 
@@ -26,7 +26,7 @@ The owner's two-minute film of the market exists already and stays as it is.
 - The land was marsh, not farmland, and the Italians brought the eucalyptus.
 - Designs never built may be shown, and may even be the point: what Portolago could have been, and might still be.
 - The regime is neither praised nor hidden. No Nazi emblem, no fighting shown, nobody hurt. Everything in the raid is seen from where a person could have stood.
-- The words on screen follow [style.md](style.md), and say what the picture cannot. English, Italian and Greek.
+- The words on screen follow the owner's brief for the voice, [style.md](style.md): travel feature, *Architectural Review* and popular military history in equal parts, and above all a love story to Lakki. English, Italian and Greek.
 
 The films have captions and no voice. If you believe a voice would make one of them better, make the case in half a page with a sample of the text. That is the owner's to decide.
 
@@ -44,13 +44,7 @@ Not a route through the rooms, and not a list of years. For every film, before a
 
 If you can move the scenes about without harm, there is no story yet. Every walk gets its own single idea. Nineteen tours of nineteen buildings would be unbearable by the third.
 
-A few things from the evidence that might start one. Beat them if you can:
-- *The hospital:* a tunnel 150 metres long where Italian, British and German wounded were treated beside the people of the town.
-- *The gymnasium:* a school that was never built. The only film that can show what nobody has ever seen.
-- *Villas, flats and workers' houses:* one morning and three front doors.
-- *The hotel:* everything laid for the opening, 21 April 1938, and nobody there yet.
-- *The market:* the quickest way across town, straight through the middle.
-- *The main film:* there is a bay in it that hides its own way out, a governor asking for a cinema so that airmen have somewhere to go at night, a clock said to have been stopped by a bomb, a boy with basil for a ship, and children dancing today in the court of a school built for the garrison's own.
+The ideas are yours. The evidence is full of them.
 
 ## How the two of you work
 

@@ -14,11 +14,12 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 **Antigravity: this comes before everything else you have.** B19, B22 and B23 stop where they stand, except the bathroom question below, which takes ten minutes.
 
-1. **Read [style.md](style.md)**, the guide you never had. You have been writing from one paragraph of mine, which is why your stories came out like mine. It names the owner's own essay on the market as the model. Read that first.
+1. **Read [style.md](style.md)**, the owner's brief for the voice: a travel feature of *The Times* or *The Australian*, the *Architectural Review* and a popular military historian, in equal parts, and above all a love story to Lakki. *If you fetched the longer version of it from `eb411c2`, throw that away, with the three passages in it. They were mine and the owner doesn't want them.*
 2. **B24. Write the page again: [copy/page.md](copy/page.md).** It holds every word of it in reading order, 10,800 of them: the opening, the dates, the eight chapters, nineteen buildings, thirteen places on the island, the captions, the film lines and your own stories. Copy it to `film/site/review/copy/page.new.md` on your branch and write in there.
-   - *Send the first chapter ("lake"), the market, the hospital and the opening of the page first, as soon as they are good.* I put them beside the owner's essay and answer within the hour. Then the rest, a chapter to a push. Don't write 10,000 words in a voice nobody has approved.
+   - *Send the first chapter ("lake"), the market, the hospital and the opening of the page first, as soon as they are good.* The owner sees them as you wrote them. I check the facts and nothing else. Carry on with the rest meanwhile, a chapter to a push.
    - *Keep the lines that begin with `# `* (they are how the text finds its way back) *and the names in double square brackets* (they are the pictures: `side` stands beside the text, `two` is a pair, `plate` fills the screen). You may move a picture, change its caption after the upright stroke, or drop it with a word why. Headings, paragraphs and lengths are yours. Links to sources inside the text may stay or go into the notes, but none may be lost.
-   - *Your own nineteen stories too.* They are the best facts on the page, and they are told like a register.
+   - *Your own nineteen stories too.* The facts are good. Tell them in the new voice.
+   - Your check of the 50 archive captions (E23) is read and good. Put what it found straight into the new captions.
    - English first. Greek and Italian follow the English that has been agreed.
 3. **At the same time, with another team: the films, round 1** ([films.md](films.md)).
 
@@ -28,7 +29,7 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 2. **The films, round 1** ([films.md](films.md)): your side of it is what we see. You hold the storyboard of every film and the rough cut of it. This is now worth more than contests 1 and 2, which wait until a story says what the shot is for.
 3. Your page design stays as it is and gets the new words when they come. Leave out no picture because of the old text. If the new text makes you want another layout, say so.
 4. When a chapter arrives, read it as a visitor and mark only the places where you stopped caring.
-5. `8640d11`, the matte for fire: good, and I am looking at it.
+5. **136 and 140, the fire with a matte: taken.** Your test passes here on temporary copies. **162, the far shore at Partheni: taken too**, and it is the best hillside we have had. I am looking at what it does to the hills round the bay, since `hills.py` serves both.
 
 **For the renderer** the queue has changed too: no walk and no film shot at full size until its story has been agreed.
 

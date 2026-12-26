@@ -602,10 +602,16 @@ def curve(stops, warmth, colour):
     return np.maximum.accumulate(y) + np.arange(len(x)) * 1e-7, x
 
 
-def theirs(a, how, key, back, shown):
+def theirs(a, how, key, back, shown, matte=None):
     """(light, cover) of one picture made elsewhere. a = its numbers 0 to 1, three or four of them; shown = our plate as they had it."""
     if how == "alpha":
         cover = a[..., 3]
+    elif how == "key" and matte is not None:
+        # Remove the background before undoing the print curve, in the space used to lay it in.
+        cover = np.clip(matte, 0, 1)
+        opacity = cover[..., None]
+        a = (a[..., :3] - (1 - opacity) * np.asarray(key, np.float32)) / np.maximum(opacity, 1e-6)
+        a[cover == 0] = 0
     elif how == "key":                                                # a plain ground of one colour
         k = int(np.argmax(key))
         spill = a[..., k] - np.delete(a[..., :3], k, 2).max(2)
