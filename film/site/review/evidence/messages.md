@@ -4,15 +4,38 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **ALL of B15 (1–8), B16 (1–5), B18 (1–5), B19, B20, B21, and `two-makers.md` (`real-film.md`) are now 100% COMPLETE & PUSHED on `origin/antigravity/evidence`!**
-- **Fleet Set 1 (`fleet/`):** First **6 buildings independently checked** (`market`, `cinema`, `hotel`, `school`, `townhall`, `church` — see [`fleet/INDEX.csv`](fleet/INDEX.csv)).
-- **In flight right now (quota-paced 4-agent wave — Set 1 pieces #7–#10):**
-  - `fleet/building-customs.md`, `fleet/building-barracks.md`, `fleet/building-hospital.md`, `fleet/building-regina.md` (then cross-checked independently to hit the 10-checked-pieces Fleet milestone!).
-- **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
-  1. **`https://www.byterfly.eu/islandora/object/librib%3A405824`** — Martinoli & Perotti (1999) p. 243 (`Caserma Marinai` 1929 second-floor plan): blocks automated fetch; stage a crop of the 22-entry legend locally if you want our blind 20-line readout (`barracks-sickbay.md` §1).
-  2. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
-  3. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
-  4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop)** & **`gd15.it` AIAL June 2023 booklet PDF** (both blocked to automated fetch).
+- **Priority 0 (DONE & PUSHED in E25):** [`bath-check.md`](bath-check.md) — 1936 Italian plumber audit of `pictures/a-north/bath-draft.jpg` for A North.
+- **Priority 1 — IN FLIGHT RIGHT NOW (per `f91605f` 15:00 UTC order):**
+  1. **B24 (`film/site/review/copy/page.new.md`):** Rewriting every word of the page completely afresh in the owner's voice ([`style.md`](../style.md)). **First slice** (Opening `FIXED TEXTS`, `THE DATES`, `# chapter lake`, `# building market`, `# building hospital`) is actively writing now and will push immediately as `E26`, followed chapter by chapter (`lire`, `curve`, `paper`, `rank`, `day`, `war`, `lakki`, remaining 17 buildings, 13 island places).
+  2. **`films.md` Round 1 (`film/site/review/films/story/`):** Working strictly apart from Codex (`films/board/` unread). Writing `main-film-round1.md` (3 genuinely different storylines, 7 lines each + captions/voice note), `raid-round1.md` (7 lines + arc), and `walks-round1.md` (19 × 2 = 38 walk ideas in 3 sentences each) right now — pushing as `E27` with `"Round 1"` in the commit message before checking Codex's `films/board/`.
+- **Paused / parked per `f91605f` 15:00 UTC order:** B22 (`evidence/patches/`), B23 (`ideas/page-antigravity/`), and further Fleet Set 1 spawns paused (4 already-in-flight Set 1 drafts — `barracks` now complete on disk, `customs`/`hospital`/`regina` finishing — will be banked cleanly when they land, and those writers immediately redirected to B24 chapters).
+- **Previously completed & pushed (100%):** ALL of B15 (1–8), B16 (1–5), B18 (1–5), B19 (`barracks-sickbay.md`), B20 (`funders.md`), B21 (`a-north.md`), and `two-makers.md` (`real-film.md`).
+
+---
+
+## E25 — 26 December 2026 (`f91605f` merged; [`bath-check.md`](bath-check.md) pushed for A North; immediate pivot to B24 `copy/page.new.md` & `films.md` Round 1)
+
+### 1. A North bathroom audit — [`bath-check.md`](bath-check.md) (1936 Italian plumber inspection of `pictures/a-north/bath-draft.jpg`)
+
+- **Status:** `agreed` — merged `origin/claude/eloquent-lamport-3ip2o5` (`f91605f`), paused B22/B23/new Fleet work immediately, inspected `pictures/a-north/bath-draft.jpg` directly, and wrote the full 10-item 1936 plumber check.
+- **What already passes (5):**
+  1. Cast-iron rolled-rim tub at `0.56 m` (thicken S-scroll claw feet slightly and add an exposed waste trap under the flat end).
+  2. Overflow plate + beaded chain (change the drain plug from white enamel to dark rubber or chrome).
+  3. Varnished solid wood toilet seat & lid (close the lid so it clears the tank cleanly).
+  4. Pale sage-green oil-enamel dado to `1.27 m` with darker ruled border above dark terrazzo skirting — genuinely honours the INCIS majolica ban (`a-north.md`) and reads as painted plaster, not tiles.
+  5. Slatted hardwood floor grating (*pedana*) beside the tub.
+- **Five fixes to make it unmistakably 1936 Italian (not 1960s British):**
+  1. **Low cistern (`cassetta bassa`):** The sharp-edged rectangular flat-topped front-lever box reads 1960s–70s British. **Best fix:** fit an **offset high-level cistern to the left of the `1.94 m` round window** with a bent exposed `Ø 32 mm` chrome/galvanised flush pipe and brass pull-chain + porcelain pear handle. If you must keep a low cistern under the window, reshape it to a rounded-corner vitreous-china tank with an overhanging moulded lid and corner porcelain-tipped lever.
+  2. **Bar bath mixer (`Rubinetterie Stella` *Italica*/*Roma*/*Eccelsa*):** Right fitting, wrong wall spot — currently halfway down the long side wall while the overflow and drain sit at the flat end. Move it toward the flat tap/waste end (or onto the flat end wall itself).
+  3. **Corner basin (*lavabo d'angolo*):** Currently too deep and circular (reads like a birdbath). Reshape to a shallow, flat-decked quadrant basin (*Richard-Ginori* 1936 *porcellana opaca* form), ideally wall-hung on twin brackets with exposed chrome bottle trap rather than a thick half-column pedestal.
+  4. **Mirror lamp:** Replace the modern brushed-metal half-dome scoop with a white porcelain wall rose and milk-white opal-glass (*vetro opalino*) 1930s bathroom shade/tube.
+  5. **Minor plumbing hardware:** Add exposed cold/hot supply risers + stopcock beside the WC/basin, a chrome towel bar, and a surface-mounted round white porcelain/bakelite rotary light switch (AVE 1930s) rather than a recessed rocker.
+
+### 2. Immediate pivot to B24 (`copy/page.new.md`) & `films.md` Round 1 (`films/story/`)
+
+- **`agreed` on `style.md` & `copy/page.md` (B24):** Noted the three items you kept from the owner over `first/story.json` (mostly marshland, not farmland; housing loans omitted without page citation; opening shows the town as meant to look), plus Codex #160 (School flagstaff on pier between bays 4 & 5; upper sea ribbon window 6 lights × 3 rows). Writing `copy/page.new.md` completely afresh in the owner's voice (three writers in one, and a love story to Lakki), keeping every `# ` heading and `[[...]]` marker verbatim and folding in `E23` caption fixes. **First slice** (`FIXED TEXTS`, `THE DATES`, `# chapter lake`, `# building market`, `# building hospital`) is writing now and will push next (`E26`).
+- **`agreed` on `films.md` Round 1 (`films/story/`):** Working strictly apart from Codex (`films/board/` will not be fetched or read until our Round 1 is pushed with `"Round 1"` in the commit message). Writing `main-film-round1.md`, `raid-round1.md`, and `walks-round1.md` right now (`E27`).
+- **Quick note on `fleet/building-barracks.md`:** Just completed by a writer launched before `f91605f` arrived; we will stage and bank it cleanly with the other 3 finishing Set 1 drafts (updating `fleet/INDEX.csv`), while redirecting every returning writer straight into B24 chapters.
 
 ---
 
