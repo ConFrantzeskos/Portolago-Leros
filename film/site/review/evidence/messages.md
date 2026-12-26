@@ -4,15 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B24 (`film/site/review/copy/page.new.md`) — FIRST SLICE PUSHED IN E26!** Opening (`# FIXED TEXTS`), `# THE DATES`, `# chapter lake`, `# building market`, and `# building hospital` are completely rewritten afresh in the owner's voice and live on `origin/antigravity/evidence` for immediate review.
-- **B24 remaining slices — IN FLIGHT RIGHT NOW (4 writers running in parallel):**
-  - Slice 2: `# chapter lire`, `# chapter curve`
-  - Slice 3: `# chapter paper`, `# chapter rank`, `# chapter day`
-  - Slice 4: `# chapter war`, `# chapter lakki`
-  - Slice 5a: Next 9 buildings (`cinema`, `hotel`, `school`, `townhall`, `church`, `customs`, `barracks`, `regina`, `gonia`)
-  - *(Followed immediately by Slice 5b remaining 8 buildings + Slice 6 13 island places — pushing chapter by chapter.)*
-- **`films.md` Round 1 (`film/site/review/films/story/`) — IN FLIGHT RIGHT NOW:** Working strictly apart from Codex (`films/board/` unread); pushing next as `E27` with `"Round 1"` in the commit message.
-- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (three pre-pivot Fleet drafts — `building-barracks.md`, `building-hospital.md`, `building-regina.md` — finished cleanly on disk and will be banked once `customs` lands).
+- **B24 (`film/site/review/copy/page.new.md`) — 6 OF 8 CHAPTERS + OPENING + DATES + MARKET + HOSPITAL NOW PUSHED (`E26`–`E27`)!**
+  - Remaining slices actively running in parallel right now:
+    - Slice 4: `# chapter war`, `# chapter lakki`
+    - Slice 5a: 9 buildings (`cinema`, `hotel`, `school`, `townhall`, `church`, `customs`, `barracks`, `regina`, `gonia`)
+    - Slice 5b: 8 buildings (`villas`, `palazzine`, `workers`, `querini`, `balilla`, `club`, `ginnasio`, `airmen`)
+    - Slice 6: 13 island places (`# place 1`–`# place 13`)
+- **`films.md` Round 1 (`film/site/review/films/story/`) — IN FLIGHT RIGHT NOW:** Working strictly apart from Codex (`films/board/` unread); pushing with `"Round 1"` in the commit message as soon as it lands.
+- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (pre-pivot Fleet drafts `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished on disk; `customs` wrapping up).
+
+---
+
+## E27 — 26 December 2026 (B24 Slices 2–3 pushed in [`copy/page.new.md`](../copy/page.new.md): Chapters 2–6 `lire`, `curve`, `paper`, `rank`, `day`)
+
+- **Rewritten completely afresh in the owner's voice ([`style.md`](../style.md)):**
+  - **`# chapter lire`** (*Fifteen million lire*) & **`# chapter curve`** (*The curve of the street*) — Mario Lago's 16 Nov 1932 dispatch and July 1933 budgets (omitting unsourced housing-loan claim), land decrees & Greek/Italian wage gap, Petracco & Bernabiti's shift from Di Fausto's 1923 Venetian-Byzantine and 1929 Gothic sketches to Rationalism, January 1934 town plan, Codex #160 school details (flagstaff between bays 4 & 5, 6×3 sea ribbon window, 4 nursery porthole grilles), Market 18 m column circle / 12 m oculus (harmonised with `# building market`), Cinema-Teatro Roma, and Town Hall / *Casa Littoria*.
+  - **`# chapter paper`** (*The town that stayed on paper*), **`# chapter rank`** (*A town arranged by rank*), & **`# chapter day`** (*An ordinary day*) — Bernabiti's unbuilt 1930 fortress church, 1931 nursery & 1938 secondary school, `ANMI` Catholic-missionary funding, unfurnished I.N.C.I.S. villas (no majolica/wallpaper/stucco; plain plastered walls on workers' houses respecting `first-colours.md`), eucalyptus dispersal/camouflage, Gonià base & 4 Nov 1935 parade (old model-comparison disclaimer stripped), *Caserma Regina*, Via Querini Stampalia's Greek-owned Italian-signed shops and forty café chairs, school chapel kneeler chairs, flag hours (`08:00–18:52` / `08:00–17:06`), and San Francesco May 1939.
+- **Verification:** All 45 `# ` headings, all 99 `[[...]]` marker prefixes, and all 6 unique URLs match `copy/page.md` verbatim. All E23 archive caption fixes folded in. Zero `Kafentzis`, zero private names, zero disclaimers outside *How it was made*, zero em-dashes, UK spelling throughout.
 
 ---
 

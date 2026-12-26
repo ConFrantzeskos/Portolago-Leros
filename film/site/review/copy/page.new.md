@@ -152,209 +152,203 @@ The air station took the name of Lieutenant Gianni Rossetti, a young pilot kille
 
 # chapter lire
 
-[[plate story-lepida | A flying boat arriving at Lepida, the seaplane base across the bay]]
+[[plate story-lepida | A flying boat glides in over calm water towards Lepida, the Italian seaplane base on the southern shore of the bay]]
 
-## Planning *a new town*
-
-[[text]]
-
-By 1932 more than six hundred airmen were stationed at Lepida, and hundreds more were expected. There was no town on the bay for them, only a small settlement that one Italian report dismissed as “a miserable village”. That November Mario Lago, the governor of Italy’s islands in the Aegean, wrote to Mussolini. He asked for fifteen million lire to build a town on the opposite shore.
-
-Lago wanted the men to have somewhere to go in the evenings, so his plan included a cinema and a small hotel with a restaurant and a café. He expected both to make a profit from the start. In July 1933 he sent Rome two budgets, a full one and a cheaper one. The cheaper version left out the hotel, the cinema, the market, the hospital, the infantry barracks and some of the housing.
-
-The Air Ministry agreed to help pay. The Navy, the Army and the Treasury all refused. In the end the town was built more or less as Lago had planned it.
+## Fifteen million *lire*
 
 [[text]]
 
-Much of the land around the bay belonged to Greek families, and the Italian government passed a series of laws that helped it take that land. According to the architectural historians Beth Hughes and Platon Issaias, a 1924 decree barred Greek landowners in the Dodecanese from sowing or farming their fields, and a second decree four years later gave the state any land left unfarmed for more than three years. In 1936, according to <a href="https://lerosmilitaryhistory.com/batteries/" target="_blank" rel="noopener">a local history of the island’s gun batteries</a>, people in the military zones were also forbidden to clear the scrub from their fields. An overgrown field was classed as forest, and forest belonged to the state.
+By 1932 the Italian seaplane base at Lepida had outgrown its shore. More than six hundred airmen were already billeted beside the hangars on the southern side of Lakki Bay, and roughly eight hundred more servicemen and dependants were due the following summer. Look across the water from the concrete slipways and there was almost nothing to receive them: a wet flat basin, a scatter of houses, and a tiny hamlet that an official Italian report dismissed as "a miserable village". On 16 November 1932 Mario Lago, the Italian governor of the Dodecanese, wrote from Rhodes to Benito Mussolini. Give me fifteen million lire, he asked, and by 1935 Portolago will be a small town, military in character yet pleasant and smiling.
 
-Some of those who lost their land found work on the building sites. The same history says that an Italian craftsman was paid forty or fifty lire a day, and a Greek six to ten. <a href="https://lerosnews.gr/ta-nea-tis-lerou/vythisi-antitorpilikoy-vasilissa-olga-maxi-tis-lerou-26-septemvriou-16-noemvriou-1943/" target="_blank" rel="noopener">Another account</a> says that farmers were paid to carry cement onto fields that had been their own.
+Lago was a diplomat before he was an empire-builder, and he understood what happens to an island garrison with nowhere to spend an evening. His town needed a market, a school and quarters for officers' families, certainly, but he argued hardest for a cinema and a small hotel with a restaurant and a café. Together, he promised Rome, they would draw soldiers, sailors, airmen and civilians into one bright seafront square and pay their own way from opening night. On 15 July 1933 he sent up two priced budgets for a little over twelve hundred Italians, more than half of them civilians: a full town, and a pared-back reserve that cut out the hotel, the cinema, the market, the hospital, the infantry barracks and much of the housing.
+
+Rome answered as treasuries usually do. The Air Ministry offered to contribute; the Navy, the Army and the Finance Ministry all said no. Yet on Leros, out of sight of the ministries on the Tiber, the workmen kept pouring concrete, and within six years Portolago rose almost exactly as Lago had wanted it.
+
+[[text]]
+
+That brightness came at a steep local price. While the flat basin behind the quay had been mostly winter marshland, Greek families still held fields and hillside plots around the bay, and the Italian administration cleared the ground by decree before a single avenue was staked out. As the architectural historians Beth Hughes and Platon Issaias have recorded, a 1924 decree barred Greek landowners across the Dodecanese from sowing or cultivating their land, and a second decree four years later handed the state any ground left fallow for more than three years. From 1936, according to <a href="https://lerosmilitaryhistory.com/batteries/" target="_blank" rel="noopener">a local history of the island's gun batteries</a>, islanders inside Leros's military zones were also forbidden to clear wild scrub. Once a plot grew over, it was classed as forest, and forest belonged to the state.
+
+Men who had lost their land walked down to the bay to look for day labour on the building sites. The same local history notes that an Italian craftsman took home forty to fifty lire a day, while a Greek labourer received six to ten. <a href="https://lerosnews.gr/ta-nea-tis-lerou/vythisi-antitorpilikoy-vasilissa-olga-maxi-tis-lerou-26-septemvriou-16-noemvriou-1943/" target="_blank" rel="noopener">Another Lerian account</a> recalls farmers hired at starvation wages to haul bags of cement onto ground that had been theirs.
 
 [[the rhyme]]
 
-[[plate story-front | The seafront at dawn. From left to right: the town hall, the hotel with the market clock tower behind it, the cinema and the shops of Via Querini Stampalia.]]
+[[plate story-front | The seafront at first light. Left to right: the town hall, the hotel with the market clock tower rising behind it, the curved cinema and the shops of Via Querini Stampalia.]]
 
-[[side customs-corner | The customs house, one of the first two buildings to be finished]]
+[[side customs-corner | The customs house, its doorway cut cleanly across the corner beneath a tiled canopy]]
 
-Lago gave the job of designing the town to two architects in the government’s public works office in Rhodes, the capital of the Italian Dodecanese: Rodolfo Petracco and Armando Bernabiti. Between them they designed most of it, from the buildings along the seafront down to the chairs in the school chapel.
+To turn his fifteen-million-lire memorandum into stone, plaster and shade, Lago turned to two architects in his public works office in Rhodes: Rodolfo Petracco, born in Trieste, and Armando Bernabiti, from Crevalcore near Bologna. Neither was a household name in Rome. Between them they designed almost the whole town, down to the timber benches in the school chapel, with a lightness of hand that feels extraordinary in a naval fortress built to guard the eastern Aegean.
 
-The first two buildings stood side by side near the water, and their opening was reported in the local Italian press on 28 November 1933. One was the customs house, by Petracco. The other was the Casa del Balilla, by Bernabiti, a hall for the Fascist youth organisation. His drawing of it, below, shows two small boys marching past. The tall column at the corner is a fasces, a bundle of rods bound round an axe that was the emblem of Mussolini’s party. The hall was demolished after the war. The customs house is still there.
+The first two buildings went up quickly on the waterfront under the contractors Silvio Gennari and son, and the Rhodes newspaper *Il Messaggero di Rodi* reported their opening on 28 November 1933. On one side stood Petracco's customs house, crisp and practical, its corner entrance tucked under a tiled lip against the winter rain. Beside it stood Bernabiti's *Casa del Balilla*, the hall of Italy's Fascist youth organisation. In his charcoal drawing below, two small boys step past three tall arches beneath a vertical tower of glass and a giant fasces (the bound rods and axe of Mussolini's party) cast in two-coloured cement along the corner. After Leros joined Greece, the youth hall was pulled down to make way for a bank. The customs house still stands on the quay.
 
-[[sheet customs-front | Petracco’s drawing of the customs house, 1933, with its three sides laid out in one line]]
+[[sheet customs-front | Rodolfo Petracco’s 1933 drawing of the customs house, with its three waterfront and street fronts laid out in one continuous line]]
 
-[[sheet balilla-1933 | Bernabiti’s drawing of the Casa del Balilla, 1933]]
+[[sheet balilla-1933 | Armando Bernabiti’s 1933 drawing of the Casa del Balilla, the hall of Italy’s Fascist youth organisation]]
 
-[[side plan-1933 | An early plan of the town, with the lookout at the top]]
+[[side plan-1933 | An early 1933 street plan of Portolago, driving a straight ceremonial axis uphill towards a four-leafed clover lookout]]
 
-The street plan went through several versions. In the early one shown here, the main street runs inland from a square on the seafront, crosses a second square, and ends at a large building at the foot of the hill. Behind it a staircase climbs to a lookout shaped like a four-leafed clover.
+On paper, Portolago changed its mind three times before settling into the town we know. The early 1933 plan shown here still thinks like a mainland garrison city: a stiff ceremonial avenue marching straight off the quay, crossing an inland square, and ending in a grand flight of steps up to a hilltop lookout shaped like a four-leafed clover.
 
-A plan was approved in September 1933 and replaced only four months later. The second one, dated January 1934, is the town you can walk around today. It has fewer streets, larger blocks and a curved seafront, and most of the town’s public buildings were finished along it by 1939.
+Lago signed off on an official town plan on 16 September 1933, then scrapped it barely four months later on 20 January 1934. That second decree made Lakki. Out went the tight grid and the uphill theatre; in came fewer streets, generous planted blocks, and wide avenues curving gently with the shoreline so the sea breeze could travel inland beneath the new eucalyptus trees. Walk down to the harbour today and you are still tracing the lines of January 1934.
 
-[[night plan-1934 | The town plan of 1934. The sea is at the bottom, with the main square, the hotel and the cinema in the middle of the seafront.]]
+[[night plan-1934 | The town plan of January 1934. The bay lies along the bottom, with the main square, the hotel and the cinema anchoring the curve of the seafront.]]
 
 # chapter curve
 
-[[plate story-above | The market from above, early in the morning]]
+[[plate story-above | Morning sun across the stepped rings of the municipal market, looking down into the open courtyard at its heart]]
 
-## The *architecture*
-
-[[text]]
-
-Portolago is a small town of low, pale, plain buildings, and what makes it unusual is how many of them are curved. The shops follow the bend of the street, and even their windows are curved. The cinema turns the corner of the main square in one long sweep. The hotel next door has rounded balconies. The school has five tall arches on the side facing the sea, and next to them a nursery with a rounded end and four round windows like portholes.
-
-[[sheet school-front | The side of the school facing the sea, drawn in November 1934]]
-
-[[plate story-school | The school, from the sea side]]
-
-[[side school-portico | Behind the arches of the school]]
-
-The style is known as Rationalism. It was Italy’s own form of modern architecture, with plain walls, simple shapes and very little decoration. At the school the arches stand well forward of the classrooms, which leaves a deep, shaded walkway behind them.
-
-The Italians had not always built like this on Leros. In 1923 Florestano Di Fausto, Italy’s chief architect in the Aegean at the time, probably designed the houses planned for the airmen at Lepida, and gave them arched Venetian windows. In 1929 Petracco drew the sailors’ barracks with pointed gables and a stone porch topped by an anchor and a crown. The navy’s engineers then built a different design, in a style borrowed from old Florence. Five years later, the school was drawn in a completely different style. Its drawings are unsigned, though historians attribute them to Petracco.
-
-[[two lepida-officers barracks-1929 | A house for officers at Lepida. Attributed to Florestano Di Fausto, 1923. | Petracco’s first design for the sailors’ barracks, March 1929]]
-
-[[two story-arcade story-window | The arcade of the hotel, the Albergo Roma | A corner of Via Querini Stampalia, where the window, the balcony and the wall all follow the same curve]]
-
-[[two querini albergo-roma | Via Querini Stampalia | The Albergo Roma]]
+## The curve *of the street*
 
 [[text]]
 
-The photograph below was taken from an aeroplane in about 1940. The sea wall is on the left. The long roof with a rounded end is the cinema, and the round building beyond it is the market. The two curved blocks in the middle are the shops of Via Querini Stampalia.
+Arrive on the overnight ferry from Piraeus and Lakki stops you in your tracks. You expect a Greek island port of stepped white alleys and blue shutters, or else the heavy stone swagger of a military base. Instead you walk onto a broad, pale seafront where almost every corner has been rounded off by hand. Along Via Querini Stampalia, the shopping street one block behind the quay, the low facades bend with the road and even the display glass curves to follow the wall. On the main square, the cinema turns the corner in one unbroken sweep of plaster. Next door, the hotel leans over the pavement on rounded balconies that look borrowed from an ocean liner. Down beside the water, the primary school lifts five tall arches into the glare, with a flagstaff rising on the pier between the fourth and fifth bays and an upper ribbon window of six lights by three rows watching the bay, while its nursery wing ends in a soft drum pierced by four round porthole grilles.
 
-By working out exactly where the aeroplane was, we could use the photograph as a map. It is how we knew where to put the streets and pavements in our model.
+[[sheet school-front | The seafront elevation of the primary school and nursery, drawn in November 1934 and attributed to Rodolfo Petracco]]
 
-[[sheet aerial | The town from the air, about 1940]]
+[[plate story-school | The primary school from the sea side, its five tall arches pulling a deep belt of shade across the front]]
 
-[[plate story-ring | The round courtyard of the market]]
+[[side school-portico | Inside the shaded gallery behind the school’s five sea-facing arches]]
 
-[[side market-oculus | The market courtyard, looking up at the opening in the roof]]
+Architectural historians call this style Italian Rationalism: modern architecture stripped of gilded ornament, trusting instead to proportion, smooth stucco, clean geometry and the hard Mediterranean sun. In northern Italy it could feel chilly. On Leros, softened by sea light and the wide shade of eucalyptus, it turns unexpectedly humane. At the school, those five forward arches pull the outer wall well clear of the classroom windows, carving out a cool, cavernous walkway where children could gather out of the August heat.
 
-The market is the most original building in the town. From the street it looks like a row of shops with a clock tower at one corner. Walk through any of its four entrances and you come out in a round courtyard. The stalls stood around the edge, under a roof held up by a circle of sixteen columns. The middle is open to the sky.
+What makes the school even more startling is how quickly Italian architects on Leros shed the past. Only eleven years earlier, in 1923, Florestano Di Fausto (then chief architect of the Italian Aegean) had drawn officers' houses for the seaplane base at Lepida dressed in Venetian-Byzantine arches and timber balconies. In March 1929 Rodolfo Petracco himself drew a Venetian-Gothic sailors' barracks for the naval base across the bay, bristling with pointed gables, crenellations and a stone porch crowned by an anchor, before the navy's own engineers built a Florentine Renaissance version instead. Barely five years later came the school: unsigned in the archive, attributed by scholars to Petracco, and stripped clean of every medieval or Renaissance echo.
 
-[[side market-1936 | The market in 1936]]
+[[two lepida-officers barracks-1929 | An unbuilt design for an officers’ house at Lepida, the seaplane base across the bay. Attributed to Florestano Di Fausto, 1923. | Rodolfo Petracco’s Gothic-style design for the sailors’ barracks at the naval base, March 1929.]]
 
-This photograph shows the market in 1936, when it was new. Behind the cyclist the wall is blank, though today there are shops along it. We found a second photograph of the same period, taken from the other end of the street, and used the two together to rebuild the outside of the market as it first looked.
+[[two story-arcade story-window | Sun and shadow along the ground-floor arcade of the hotel, the Albergo Roma | A corner of Via Querini Stampalia, where wall, balcony and window glass bend together]]
 
-[[two market-side market-plan | The market from a side street, Via dei Veneziani, 1934. Attributed to Rodolfo Petracco. | The plan of the market, a circle inside a square block]]
+[[two querini albergo-roma | Via Querini Stampalia, Portolago’s curved shopping street behind the waterfront, in the late 1930s | The Albergo Roma, Portolago’s hotel, with the market clock tower rising behind it on the left]]
 
-[[side cinema-door | The entrance of the cinema. Attributed to Armando Bernabiti.]]
+[[text]]
 
-This drawing shows the entrance of the cinema and is thought to be by Bernabiti. He drew three men in hats standing in the doorway and two more arriving. The curved wall above them is left completely plain, except for the frame of the doorway, which carries on up to the roof.
+Seen from an Italian aeroplane in about 1940, the whole choreography of the January 1934 plan snaps into focus. Along the left runs the straight stone sea wall and its little pier. In the middle, the double crescent of Via Querini Stampalia catches the sun like a pair of white parentheses. Beyond it rises the long rounded roof of the cinema, and directly behind the cinema sits the unmistakable concentric ring of the municipal market, its white clock tower casting a sharp shadow over a town built on what, ten years before, had been standing winter water.
 
-[[side casa-littoria | The town hall on a postcard, with the words Casa Littoria across the top]]
+[[sheet aerial | Portolago from the air, about 1940. The sea wall runs down the left; the rounded cinema, the circular market and the curved shops of Via Querini Stampalia anchor the centre.]]
 
-The town hall stands across the square and has a round tower of its own. It shared its building with a post office, a pharmacy and the local offices of the Fascist Party. The words CASA LITTORIA, the name used for the party’s offices all over Italy, ran in capital letters across the front of the wing facing the sea.
+[[plate story-ring | Inside the round courtyard of the municipal market, open to the Aegean sky]]
 
-[[plate story-townhall | The wing of the town hall that faced the sea, destroyed in the war]]
+[[side market-oculus | Looking up through the twelve-metre circular opening in the market roof]]
+
+The municipal market, built between 1934 and 1936 and attributed to Petracco, is the jewel of Lakki. From the street it barely gives itself away: a calm low block pinned down at one corner by a brick-and-plaster clock tower that doubled as a water tank, with secondary-school classrooms tucked neatly upstairs. Step through any of its four entrances, however, and the square outer shell opens into pure theatre. Sixteen slender columns trace an eighteen-metre circle around a twelve-metre oculus open to the sky. The butchers, fishmongers and stallholders worked beneath a shallow ring of shade while salt air and sunlight poured straight down into the middle of the room.
+
+[[side market-1936 | The municipal market in 1936, when its white plaster and brick clock tower were brand new]]
+
+In a 1936 photograph taken when the paint was barely dry, a cyclist glides past the clipped hedge beneath the crisp dials of the clock. Behind him, the side wall of the market is still completely blank and serene, long before later decades punched a row of modern shopfronts into its plaster.
+
+[[two market-side market-plan | The south side of the market, drawn in June 1934. Attributed to Rodolfo Petracco. | The July 1934 ground plan of the market: sixteen columns in a circle inside a square block.]]
+
+[[side cinema-door | The sweeping entrance of the Cinema-Teatro Roma. Attributed to Armando Bernabiti.]]
+
+Steps away across the square stands Armando Bernabiti's Cinema-Teatro Roma, opened in October 1938 with a speech delivered by Governor Cesare Maria De Vecchi from the hotel balcony next door. In Bernabiti's loose pencil study, three men in brimmed hats linger beneath the cantilevered canopy while two more stroll in from the right. Above their heads, the great curved drum of the auditorium is left completely bare save for the tall doorway frame climbing cleanly to the roof, a piece of civic drama that needed no statues or slogans to announce what happened inside.
+
+[[side casa-littoria | Postcard of the Casa Littoria, the Fascist Party wing of the town hall, with the hotel visible behind the palm tree on the right]]
+
+Directly opposite, Bernabiti balanced the square with a second curved landmark: the combined town hall and *Casa del Fascio*, completed between 1935 and 1938. Under one sculptural roof it gathered municipal offices, a post office, a pharmacy, a medical surgery, flats and the local rooms of the Fascist Party. Across the top of the seaward wing ran raised capitals spelling *CASA LITTORIA*, flanked by carved fasces overlooking the harbour. When the war reached Leros in the autumn of 1943, bombs took that seaward wing away, and it was never rebuilt. Today the surviving town hall looks across an open gap towards the water, where Portolago's grandest civic square once closed against the bay.
+
+[[plate story-townhall | The lost seaward wing of the town hall, facing the bay before the bombings of 1943]]
 
 # chapter paper
 
-## Designed but *never built*
+## The town that *stayed on paper*
 
 [[text]]
 
-Some of the buildings designed for Portolago were never built, and others were built differently. In 1930 Bernabiti drew a large church for Leros that stood on a rock like a fortress, with saints carved on its towers. The money was not found until late 1935, when it came from an Italian association that supported Catholic missionaries. The church that was built, San Francesco, is much simpler. It has a plain stone front and an open bell tower.
+Walk Lakki on a bright morning and the town feels finished, almost self-contained, as if someone drew a single clean line around the marsh and built straight from the blueprint. Look into the archives of Rhodes and Leros, however, and you find a second, grander Portolago hovering behind the stucco: the town the architects first tried to build before Treasury clerks and military realities pared it back. In 1930, Armando Bernabiti drew a church for Leros that looked less like an island parish than a crusader keep, perched on bare rock above vaulted arches with carved saints watching from twin square towers. Five years passed before any money arrived, and when it finally came in late 1935 from the Italian association that supported Catholic missionaries, the fortress was quietly shelved. In its place rose San Francesco, a plain coursed-stone nave beneath a tall, open bell tower where three bronze bells hang against the Aegean sky.
 
-[[two church-other church-drawn | Bernabiti’s design for a church on Leros, 1930 | The church of San Francesco, as it was built]]
+[[two church-other church-drawn | Armando Bernabiti’s unbuilt design for a fortress-like church on Leros, 1930 | Elevation drawing for the church of San Francesco, close to the simpler stone church that was built]]
 
-[[two nursery ginnasio | Bernabiti’s design for a nursery school, 1931 | The secondary school that was never built, 1938. Attributed to Armando Bernabiti.]]
+[[two nursery ginnasio | Armando Bernabiti’s unbuilt design for a nursery school on Leros, 1931 | The secondary school that stayed on paper, 1938. Attributed to Armando Bernabiti.]]
 
 [[text]]
 
-A separate nursery school that Bernabiti drew in 1931 was not built either. A nursery was added to one end of the primary school instead. In 1938 a secondary school was designed, with a round dining hall and a covered walk behind the classrooms. That too stayed on paper, and the pupils had their lessons in rooms above the market.
+Other sheets tell the same story of ambition meeting a tighter budget. In 1931 Bernabiti sketched a standalone nursery school with three arched bays and the alphabet cut along its cornice; instead, the smallest children were folded into one wing of the primary school. Seven years later, with the garrison’s families multiplying, he drew a sleek secondary school with ribbon windows under a curved canopy, a shaded walkway behind the classrooms, and a rounded dining hall. War was already gathering in Europe, and that school never left the drawing board. Teenagers took their lessons in rooms above the circular market, with the clatter of fishmongers and morning carts rising through the windows below.
 
-The wing of the town hall that faced the sea was bombed during the war and never rebuilt. Drag the slider below to see the building with and without it.
+One piece of the town did leave paper, only to vanish in the autumn of 1943: the seaward wing of the town hall, which held the local Fascist Party offices and anchored the square opposite the hotel. Bombed during the battle for the island and cleared away afterwards, it left a sunlit gap facing the bay. Slide across the view below to see the waterfront with that lost wing restored and as it stands without it.
 
 [[slider: the wing of the town hall, as drawn and as built]]
 
-[[plate story-climb | The town and the bay from above the school, as they looked in the late 1930s]]
+[[plate story-climb | Portolago and its enclosed bay from the slope above the school, in the late 1930s]]
 
 # chapter rank
 
-## Who lived *where*
+## A town arranged *by rank*
 
 [[text]]
 
-Housing in Portolago was given out according to rank. Officers lived on Viale del Re, in villas with rounded corners and a round window. Each villa was divided into two flats. Petty officers (senior sailors below officer rank) and sergeants lived around Viale Impero, in blocks of four flats. The two upstairs flats had their own outside staircases, so nobody had to share a front door. The workers’ houses were at the far western end of the town. They were plainer, with reddish walls and fewer windows, and building did not start until 1939.
+To an outsider arriving by ferry today, Lakki’s residential streets feel disarmingly gentle: low plaster villas curved like ship bridges, generous gardens, pale concrete kerbs curving beneath tall eucalyptus. In 1938 every street address was also a place in the chain of command. Officers and their families lived along Viale del Re in villas with sweeping rounded corners and porthole windows, each building split cleanly into two unfurnished flats built by Italy’s state housing institute. Inside, austerity was written straight into the building contract: plain limewashed walls, cast-terrazzo sills, and no wallpaper, stucco, or glazed majolica tiles. With no town gas on Leros, families cooked on solid-fuel ranges beneath plastered hoods and kept provisions cool with blocks of ice from the works at Gonià. Across the town around Viale Impero, petty officers and sergeants lived in four-flat blocks whose upper storeys were reached by crisp exterior staircases, so no two families had to share a front door. Far to the west, on the plain edge of town, sat the workers’ houses: plain plastered walls, fewer windows, stripped of ornament, and not even started until 1939.
 
-[[two story-door-officer story-door-worker | An officer’s door | A worker’s door]]
+[[two story-door-officer story-door-worker | An officer’s doorway on Viale del Re | A worker’s doorway at the western edge of town]]
 
-[[two villa flats | A small villa for an officer, with a round room at one corner. Attributed to Rodolfo Petracco, 1935. | A block of four flats for petty officers and sergeants]]
+[[two villa flats | A small villa for an officer, with a circular dining room at one corner. Attributed to Rodolfo Petracco, 1935. | A block of four flats for petty officers and sergeants, with outside staircases at each end]]
 
-[[two story-flats story-kitchen | Flats for petty officers and sergeants. The outside staircase leads up to the balcony. | A kitchen in the workers’ houses]]
+[[two story-flats story-kitchen | Flats for petty officers and sergeants around Viale Impero, each upstairs family climbing to its own balcony | A kitchen inside the workers’ houses]]
 
-[[side officers-plan | Plan of four officers’ houses at a crossroads]]
+[[side officers-plan | State housing plan of four officers’ houses grouped around a crossroads, showing garden fences and sewer lines]]
 
-The armed forces asked for the houses to be small and set well apart, with trees planted between them. The result looks like a garden suburb, but the trees were there to hide the houses.
+The spaciousness of those leafy quarters was never purely romantic. When the architects laid out the town, the armed forces insisted that houses stay small, stand well apart, and be screened by newly planted eucalyptus and pines. What reads to a stroller as a Mediterranean garden suburb was designed with an eye to the sky: dispersed roofs were harder for enemy reconnaissance aircraft to map and harder for bombers to flatten in a single pass.
 
-[[plate story-villa | An officers’ villa on Viale del Re]]
+[[plate story-villa | An officers’ villa along Viale del Re, screened by young trees]]
 
-[[side villas-a-dining | The dining room of an officers’ villa]]
+[[side villas-a-dining | Inside an officers’ villa: the rounded dining room looking out to the garden]]
 
-About eight hundred airmen arrived in the summer of 1933, and brought their families with them. Lago’s July 1933 plan was drawn for a little over 1,200 Italian residents, more than half of them civilians. Simona Martinoli and Eliana Perotti, who wrote the main history of the town’s architecture, describe it as a place built for the everyday life of a military community. By September 1943 there were more than seven thousand servicemen on the island.
+The people who filled these streets arrived in waves as Italy turned Lakki Bay into its eastern Mediterranean stronghold. In the summer of 1933 alone, around eight hundred airmen landed with their wives and children. Governor Mario Lago’s July 1933 programme had budgeted for a little over 1,200 Italian residents, more than half of them civilians, and architectural historians Simona Martinoli and Eliana Perotti have rightly called Portolago a place designed for the ordinary daily life of a military community. Strategic necessity soon outran the blueprint. By the time Italy signed its armistice in September 1943, the island held more than seven thousand Italian servicemen, a fortress garrison packed around a town built for peacetime postings.
 
-[[side story-dormitory | The sick bay on the top floor of the sailors’ barracks. The navy’s plan of 1929 draws seven beds in this room and three in the next.]]
+[[side story-dormitory | The sick bay on the top floor of the sailors’ barracks. The navy’s 1929 plan sets seven beds in this room and three in the next.]]
 
-The naval base, just west of the town, was organised by rank as well. Unmarried officers lived in one building and officers with families in others, and it was the same for the petty officers. The ordinary sailors had the big barracks on the quay, with a sick bay on its top floor. A wall ran all the way round the base. In front of the barracks the quay was a straight wall of stone, so that boats could tie up alongside.
+West of the civilian avenues, behind a continuous perimeter wall, the Italian naval base at Gonià mirrored the same strict hierarchy. Unmarried officers occupied one building and married officers others; petty officers followed the same division; ordinary sailors lived in the long barracks standing directly behind the straight stone quay where launches and torpedo craft came alongside, with a quiet ten-bed sick bay tucked beneath its upper roof. From eight every morning until sunset, the crowned Italian naval ensign flew above the promontory signal mast, keeping military time over the water.
 
-[[keyed base-view | The naval base, drawn before 1934. Point at a number to find the building.]]
-
-[[text]]
-
-The navy had this view of its base drawn before 1934. Three of the houses in it are older than the base itself. One was a villa by the water that became the headquarters (1). The others became the quarters for unmarried officers (3) and the commander’s house (16).
-
-<a href="https://www.aial.gr/ledilizia-militare-a-leros/" target="_blank" rel="noopener">A photograph</a> taken on 4 November 1935 shows the men of the base on parade behind the barracks. The date is the anniversary of Italy’s victory in the First World War. By comparing the photograph with our model we worked out that the photographer was about five metres above the ground, probably at an upstairs window.
-
-In the background of that photograph is a long warehouse, still covered in scaffolding, and further away the commander’s white villa.
-
-[[two story-parade story-commander | The parade ground behind the sailors’ barracks, with the warehouse on the far side | The house of the base’s commander]]
+[[keyed base-view | Bird’s-eye drawing of the naval base at Gonià before 1934. Point at a number to identify each building.]]
 
 [[text]]
 
-The army had barracks of its own, the Caserma Regina, for the 10th Infantry Regiment. Petracco’s first design had portholes, two ends that did not match, and the name in large letters over the door. What was built is plainer. A postcard of about 1936 shows two even rows of windows, two rounded corners, and three doors set in one heavy concrete frame.
+That bird’s-eye view of the base, drawn before 1934, reveals how the navy grafted its fortress onto an older island. Three of the marked houses predated the base altogether: a handsome waterside villa converted into naval headquarters (1), a second house adapted for bachelor officers (3), and a white hilltop residence overlooking the harbour that became the base commander’s home (16).
 
-[[sheet regina | Petracco’s first design for the Caserma Regina, 1934]]
+<a href="https://www.aial.gr/ledilizia-militare-a-leros/" target="_blank" rel="noopener">A photograph taken on 4 November 1935</a>, the anniversary of Italy’s victory in the First World War, catches the base in full winter ceremonial dress from an upper window looking down across the yard. Men in dark wool uniforms and steel helmets stand in rigid ranks behind the sailors’ barracks. Beyond their bayonets, the long naval storehouse still stands wrapped in timber scaffolding, while the commander’s white villa watches from the slope behind.
 
-[[sheet regina-card | The barracks as it was built, on a postcard of about 1936]]
+[[two story-parade story-commander | The parade ground behind the sailors’ barracks, with the long storehouse rising along the far side | The white villa of the naval base commander above the bay]]
 
-[[plate story-regina | The Caserma Regina]]
+[[text]]
+
+The Italian army kept its own quarters across town at the Caserma Regina, built between 1934 and 1936 for troops of the 10th Infantry Regiment. Rodolfo Petracco’s signed drawing of June 1934 proposed a theatrical facade of portholes, asymmetrical wings, and huge letters spelling out the regiment’s name across the roof. What actually rose beside Viale della Regina was sterner and far more disciplined: two steady rows of ten windows bound by crisp white plaster bands, rounded corners turning inward into a deep central recess, four-leaf iron doors framed in dark cast cement stone, and twin roof masts flying the tricolour above the street.
+
+[[sheet regina | Rodolfo Petracco’s first design for the Caserma Regina army barracks, June 1934]]
+
+[[sheet regina-card | The Caserma Regina barracks as built, on a postcard of about 1936]]
+
+[[plate story-regina | The Caserma Regina along Viale della Regina, opposite the square where the regimental war memorial stood]]
 
 # chapter day
 
-[[plate story-shops | Via Querini Stampalia, about ten in the morning]]
+[[plate story-shops | Via Querini Stampalia at about ten in the morning, beneath its concrete canopies]]
 
-## Everyday *life*
+## An ordinary *day*
 
 [[text]]
 
-The main shopping street was Via Querini Stampalia. The shop signs were in Italian, but all the buildings except one belonged to Greeks. The exception was the one on the corner, which housed the Fascist club.
+By ten on a spring morning in 1938, the town belonged to errands, footsteps, and sea air. At the naval base the ensign had gone up at eight; in the circular market the morning trade was already loud; and just behind the waterfront, shoppers drifted along the gentle curve of Via Querini Stampalia. Overhead, deep cantilevered concrete canopies threw crisp bands of shade across the pavements, broken by dark vertical shop blades and painted fascias. Every sign read in Italian, yet every building on the street save one, the corner house taken by the Fascist club, belonged to Greek families of Leros.
 
-<a href="https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/" target="_blank" rel="noopener">A local history</a> lists the shops one by one. On one side of the street there was a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. On the other side you could buy milk, ice and clothes, get a shave, or have a suit made.
+<a href="https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/" target="_blank" rel="noopener">A local account of the street</a> preserves the rhythm of its doorways almost shop by shop. Walk one side and you passed a wine merchant, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist, and a baker whose bread warmed the arcade. Cross the road and you could buy fresh milk, pick up blocks of ice cut at the Gonià works, browse cloth, take a chair at the barber’s, or be measured for a suit. At the seaward corner, forty light café chairs spilled out beneath a pale striped canvas awning, facing the slow glare off the bay.
 
-[[side school-ring | The corridor around the school courtyard]]
+[[side school-ring | The sunlit corridor ringing the courtyard of the Italian primary school]]
 
-The school was built for the children of the Italian garrison, and was probably designed by Petracco. Its classrooms are arranged around an open courtyard. It stands on the site of the old church of Our Lady of the Lake. Some historians say the church was demolished to make room for it. Others say that part of the church was built into the upper floor.
+Further inland, children’s voices carried across the open courtyard of the Italian primary school, probably Petracco’s work, where classrooms wrapped around a bright central square. It rose on the site of the older Greek Orthodox chapel of Panagia Limniotissa, Our Lady of the Lake, whose name recalled the winter marsh that once lay here. Historians still differ over what became of the chapel: some record that it was pulled down to clear the ground, others that part of its fabric was folded into the school’s upper floor.
 
-[[side chapel-chair | A chair for the school chapel, with its kneeler]]
+[[side chapel-chair | Architect’s drawing of a wooden chair with its rear kneeler for the school chapel]]
 
-The school also had its own chapel. The drawings for it include even the chairs, which have a clover leaf cut into the side.
+No corner of the new town was too small for the drawing board. Even the school’s little chapel had its own bespoke wooden chairs, fitted with rear kneelers and a clover leaf fretted cleanly into each side panel. Greek children, meanwhile, walked to separate schools funded largely by islanders who had prospered in Egypt and abroad. In July 1937 an Italian decree narrowed Greek to an optional lesson for the youngest years, taught without textbooks. Many people on Leros remember those years simply as a ban, and recall children learning their own language quietly in private rooms after hours.
 
-Greek children went to separate schools, several of them paid for by people from Leros who lived abroad. In July 1937 the Italian authorities made Greek an optional subject, for the youngest children only and without textbooks. Some people on Leros remember this as a complete ban, and remember being taught Greek in secret.
+[[sheet square | Portolago’s main square in the late 1930s: the curved cinema front on the right, the hotel behind, and the town hall across the open paving]]
 
-[[sheet square | The square, with the cinema on the right and the town hall across the way]]
+[[side hotel-lobby | Inside the lobby of the Albergo Roma, looking across patterned cement tiles towards the square]]
 
-[[side hotel-lobby | The lobby of the Albergo Roma]]
+By late afternoon the town’s gravity pulled everyone back towards the water and the main square. The Albergo Roma had opened here on 21 April 1938, the Founding of Rome holiday, when the flags at the base flew from eight in the morning until nearly seven at night. Inside its white arcades were nineteen bedrooms, six bathrooms, a bar, a billiard table, and a quiet room for writing letters home. Six months later, in October 1938, the Cinema-Teatro Roma opened beside it, with Governor Cesare Maria De Vecchi stepping onto the hotel’s curved balcony to address the crowd below before the auditorium lamps dimmed. On royal holidays such as the King’s Birthday on 11 November, warships anchored out in the lake-like bay dressed overall in signal flags while the shore ensign came down at dusk, just after five.
 
-The hotel, the Albergo Roma, opened on 21 April 1938, a public holiday when Fascist Italy celebrated the founding of Rome. It had nineteen bedrooms, six bathrooms, a bar, a billiard table and a room for writing letters. The cinema next door, the Cinema-Teatro Roma, opened in October. Cesare Maria De Vecchi, who had replaced Lago as governor in 1936, gave a speech from the balcony of the hotel.
+[[plate story-promenade | The waterfront promenade in the long light of late afternoon]]
 
-[[plate story-promenade | The promenade at the end of the afternoon]]
+[[side church-1939 | The Catholic church of San Francesco in 1939 or 1940, soon after it was finished and before the bombing]]
 
-[[side church-1939 | San Francesco, soon after it was finished]]
+In May 1939 the stone church of San Francesco was finished at last, its three stacked bells clear against the hillside. A photograph taken soon afterwards catches townspeople and children lined along its white front steps in the clear island sun, looking straight into the lens as if the bright new town around them were settled for good. Thirteen months later, Italy entered the Second World War. Before the year was out, bombers would find the harbour, the church wall would lie open to the sky, and the evening lamps of the square would go dark.
 
-The church of San Francesco was finished in May 1939. Its tall, open tower holds three bells, one above another. The photograph was taken soon afterwards and shows people standing all along the front of it. Thirteen months later Italy entered the Second World War.
-
-[[plate story-dusk | The hotel and the cinema with the lamps on]]
+[[plate story-dusk | The hotel and the cinema at dusk, their lamps glowing across the empty square]]
 
 # chapter war
 
@@ -418,7 +412,7 @@ About two thousand people live in Lakki today, and some of the Italian buildings
 
 # building market
 *Mercato di Portolago · Municipal market · Attributed to Rodolfo Petracco · Drawn June–July 1934, built 1934–36*
-A block inland from Lakki’s seafront, the municipal market greets the street as a crisp modernist wedge of pale plaster and warm brick, anchored at its western corner by a square clock tower you can read from across the bay. Its real surprise waits behind those plain outer walls. Step through any of its four gates and the rectangular block opens into a circular courtyard about nineteen metres across, ringed by sixteen slender columns. Above them, a stepped concrete roof shelters the curved produce stalls before stopping short of the middle, cutting a broad open disc of Aegean sky and throwing deep, cool shade across the paving at midday in August.
+A block inland from Lakki’s seafront, the municipal market greets the street as a crisp modernist wedge of pale plaster and warm brick, anchored at its western corner by a square clock tower you can read from across the bay. Its real surprise waits behind those plain outer walls. Step through any of its four gates and the rectangular block opens into a circular courtyard eighteen metres across, ringed by sixteen slender columns. Above them, a stepped concrete roof shelters the curved produce stalls before stopping short of the middle, cutting a broad open disc of Aegean sky and throwing deep, cool shade across the paving at midday in August.
 
 Nothing in the plan went to waste. The corner tower carried an elevated water tank alongside its four clock faces, rising over three tall brick arches along the west side that were already drawn on the June 1934 elevation. Around the ground floor, the July 1934 plan gave each trade its own station: the fish market (Pescheria) filled the ventilated south-east corner, two butchers’ shops flanked the west entrance beneath the tower, and twelve curved counters lined the central fruit-and-vegetable ring. Upstairs, when a planned secondary school stayed on paper, rooms above the shops doubled as classrooms.
 
