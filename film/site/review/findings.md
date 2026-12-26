@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 165 · The barber's chair, twice in the mirror
+
+[Before](films/board/centre/rest-before.jpg) and [after](films/board/centre/barber.jpg). The headrest floated four centimetres clear of the seat back. The arms, back and base also needed connecting. [A patch for shops.py](films/board/centre/barber.patch), drawn against the same room at the same exposure. The arrangement is conjectural.
+
+[The curve](films/board/centre/curve.jpg), [a shop](films/board/centre/corner.jpg) and [the joiner](films/board/centre/joiner.jpg). The street is the parcel. It needs the whole town behind it. [The rejects and why](films/board/centre/review.md). The generated street has come out. The two source kerbs give the table its line.
+
 ## 164 · A piece of walnut hanging in the air
 
 [Before](films/board/centre/defect.jpg) and [after](films/board/centre/clover.jpg). The four petals of the school chair leave a loose diamond of wood in the middle. [One-line fix against school.py](films/board/centre/quatrefoil.patch). It applies cleanly on 1dbc40e. I found it setting up [the close shot](films/board/centre/joiner.jpg).
@@ -14,7 +20,7 @@ The owner liked the energy of the generated aerial but found it unconvincing. I 
 
 ## Main film · The new brief, including the summer crowd
 
-[The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. [First concept for the shopping street](films/board/centre/feast.png), from a rendered view of the shops. The supper and the sails are a design study, freely imagined with ImageGen.
+[The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. The idea of a long table down the curve survives the first, discarded picture.
 
 **Story, a lead.** [The local co-operative’s history](https://koispe.gr/en/history-of-leros-hospital/) puts the reform programmes, 26 flats and a share in the proceeds of work before any public reopening. Its [pastry workshop](https://koispe.gr/ergastirio-zacharoplastikis-catering/) makes rice pudding. Give the work the full attention we gave the joiner in the first half. Please check both for the script.
 
