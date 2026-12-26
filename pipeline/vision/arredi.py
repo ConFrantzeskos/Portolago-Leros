@@ -838,62 +838,42 @@ def buckets(n=3, pitch=0.34):
     return k.object("Furniture and fittings • Fire buckets", 40)
 
 
-def folded(wide=0.36, deep=0.20, high=0.11, colour="8f9598", seed=1, thrown=False):
-    """A blanket folded in six, its folds to the front and none of them quite even. thrown: folded by a man in a hurry, each fold a fat roll that has slipped a little on
-    the one below, and the top one sunk where a hand pressed it."""
+def folded(wide=0.50, deep=0.34, high=0.10, colour="6f6a60", seed=1):
+    """A wool blanket folded by hand: each fold a fat roll at the front that has slipped a little on the one below, open at the back, the top one sunk where a hand
+    pressed it."""
     k, rnd = Kit(), random.Random(seed)
-    wool = dull("Wool " + colour, colour, 0.98, 0.15, scale=600, bump=0.0012)
-    if thrown:
-        wool = M.suiting("Wool blanket " + colour, colour, 0.13, 0.35, 0.98)
-        z, n = 0.0, 46
-        for i in range(4):
-            h, w, d = high / 4 * rnd.uniform(0.92, 1.12), wide * rnd.uniform(0.95, 1.0), deep * rnd.uniform(0.94, 1.0)
-            dx, dy, turn, ph = rnd.uniform(-0.010, 0.010), rnd.uniform(-0.010, 0.010), radians(rnd.uniform(-2.0, 2.0)), [rnd.uniform(0, 6) for _ in range(4)]
-            r = h / 2
-            # From the roll at the front to the open edge at the back: how thick the fold is there, and how far its two halves stand apart.
-            run = np.concatenate([r * (1 - np.cos(np.linspace(0, pi / 2, 12))), np.linspace(r, d - r / 2, n - 20)[1:-1], d - r / 2 + r / 2 * np.sin(np.linspace(0, pi / 2, 10))])
-            thick = np.where(run < r, np.sqrt(np.maximum(0, r * r - (r - run) ** 2)), r)
-            tail = np.clip((run - (d - r / 2)) / (r / 2), 0, 1)
-            lip = 0.5 * (1 - np.sqrt(np.maximum(0, 1 - tail ** 2)))
-            gap = 0.0009 * np.clip((run - 0.55 * d) / (0.2 * d), 0, 1)
-            ends = 1 - r * 1.1 / (w / 2) * (1 - np.sin(np.linspace(0, pi / 2, 7)))
-            for side in (-1, 1):
-                outer, inner = [], []
-                for x in (*ends[::-1] * -1, *np.linspace(-ends[0], ends[0], 40)[1:-1], *ends):
-                    hem = 0.42 + 0.58 * np.sqrt(max(0.0, 1 - max(0.0, (abs(x) - ends[0]) / (1 - ends[0])) ** 2))      # the end is a turned edge, round and not cut
-                    wave = 0.0013 * sin(5 * x + ph[1]) * np.sin(9 * run + ph[2]) + 0.0009 * sin(13 * x + ph[3])
-                    sag = -0.0045 * (i / 3) * np.exp(-(x / 0.5) ** 2) * np.sin(pi * run / d) - 0.003 * (i / 3) * abs(x) ** 6
-                    mid = z + r + wave + sag
-                    px = x * (w / 2 - 0.012 * np.maximum(0, 1 - run / 0.03) ** 2) + 0.003 * np.sin(7 * run + ph[0]) + side * 0.0012
-                    py = run - d / 2 + 0.0022 * sin(4 * x + ph[3]) + (0.004 * tail if side > 0 else 0)
-                    at = lambda up: np.stack([dx + px * cos(turn) - py * sin(turn), dy + px * sin(turn) + py * cos(turn), up], -1)
-                    outer.append(at(mid + side * thick * hem * (1 - lip)))
-                    inner.append(at(mid + side * (gap + (thick - gap) * lip * hem)))
-                outer, inner = np.array(outer), np.array(inner)
-                k.grid(outer, wool, False, side < 0)
-                k.grid(inner, wool, False, side > 0)
-                k.grid(np.stack([outer[:, -1], inner[:, -1]], 1), wool, False, side < 0)
-                for e in (0, -1):
-                    k.grid(np.stack([outer[e], inner[e]]), wool, False, (side > 0) == (e == 0))
-            z += h * 0.985
-        return k.object("Furniture and fittings • Folded blanket", 60)
-    n, z = 5, 0.0
-    for i in range(n):
-        h = high / n * rnd.uniform(0.92, 1.08)
-        w, d, dy = wide * rnd.uniform(0.975, 1.0), deep * rnd.uniform(0.96, 1.0), rnd.uniform(-0.004, 0.004)
+    wool = M.suiting("Wool blanket " + colour, colour, 0.13, 0.35, 0.98)
+    z, n = 0.0, 46
+    for i in range(4):
+        h, w, d = high / 4 * rnd.uniform(0.92, 1.12), wide * rnd.uniform(0.95, 1.0), deep * rnd.uniform(0.94, 1.0)
+        dx, dy, turn, ph = rnd.uniform(-0.010, 0.010), rnd.uniform(-0.010, 0.010), radians(rnd.uniform(-2.0, 2.0)), [rnd.uniform(0, 6) for _ in range(4)]
         r = h / 2
-        rows = []
-        for x in np.linspace(-w / 2, w / 2, 14):
-            sag = 0.0020 * sin(9 * x + seed + i)
-            ring = [(x, dy - d / 2 + r - r * sin(a), z + r - r * cos(a) + sag) for a in np.linspace(0, pi, 9)]                  # the rolled front
-            ring += [(x, dy - d / 2 + r + (d - r) * u, z + h + sag) for u in np.linspace(0.2, 1, 6)] + [(x, dy + d / 2, z + sag), (x, dy - d / 2 + r, z + sag)]
-            rows.append(ring)
-        rows = np.array(rows)
-        k.grid(rows, wool, False, True)
-        for row in (rows[0], rows[-1]):
-            c = row.mean(0)
-            k.grid(np.array([row, np.repeat(c[None], len(row), 0)]), wool, False, True)
-        z += h
+        # From the roll at the front to the open edge at the back: how thick the fold is there, and how far its two halves stand apart.
+        run = np.concatenate([r * (1 - np.cos(np.linspace(0, pi / 2, 12))), np.linspace(r, d - r / 2, n - 20)[1:-1], d - r / 2 + r / 2 * np.sin(np.linspace(0, pi / 2, 10))])
+        thick = np.where(run < r, np.sqrt(np.maximum(0, r * r - (r - run) ** 2)), r)
+        tail = np.clip((run - (d - r / 2)) / (r / 2), 0, 1)
+        lip = 0.5 * (1 - np.sqrt(np.maximum(0, 1 - tail ** 2)))
+        gap = 0.0009 * np.clip((run - 0.55 * d) / (0.2 * d), 0, 1)
+        ends = 1 - r * 1.1 / (w / 2) * (1 - np.sin(np.linspace(0, pi / 2, 7)))
+        for side in (-1, 1):
+            outer, inner = [], []
+            for x in (*ends[::-1] * -1, *np.linspace(-ends[0], ends[0], 40)[1:-1], *ends):
+                hem = 0.42 + 0.58 * np.sqrt(max(0.0, 1 - max(0.0, (abs(x) - ends[0]) / (1 - ends[0])) ** 2))      # the end is a turned edge, round and not cut
+                wave = 0.0013 * sin(5 * x + ph[1]) * np.sin(9 * run + ph[2]) + 0.0009 * sin(13 * x + ph[3])
+                sag = -0.0045 * (i / 3) * np.exp(-(x / 0.5) ** 2) * np.sin(pi * run / d) - 0.003 * (i / 3) * abs(x) ** 6
+                mid = z + r + wave + sag
+                px = x * (w / 2 - 0.012 * np.maximum(0, 1 - run / 0.03) ** 2) + 0.003 * np.sin(7 * run + ph[0]) + side * 0.0012
+                py = run - d / 2 + 0.0022 * sin(4 * x + ph[3]) + (0.004 * tail if side > 0 else 0)
+                at = lambda up: np.stack([dx + px * cos(turn) - py * sin(turn), dy + px * sin(turn) + py * cos(turn), up], -1)
+                outer.append(at(mid + side * thick * hem * (1 - lip)))
+                inner.append(at(mid + side * (gap + (thick - gap) * lip * hem)))
+            outer, inner = np.array(outer), np.array(inner)
+            k.grid(outer, wool, False, side < 0)
+            k.grid(inner, wool, False, side > 0)
+            k.grid(np.stack([outer[:, -1], inner[:, -1]], 1), wool, False, side < 0)
+            for e in (0, -1):
+                k.grid(np.stack([outer[e], inner[e]]), wool, False, (side > 0) == (e == 0))
+        z += h * 0.985
     return k.object("Furniture and fittings • Folded blanket", 60)
 
 

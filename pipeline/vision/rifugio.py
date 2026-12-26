@@ -551,7 +551,7 @@ def build(key="rifugio"):
     beds = [bunk(s, (pine, post, sack, black)) for s in (1, 2, 3, 4)]
     r = random.Random(1943)
     n = int((WARD[1] - WARD[0]) / 2.02)
-    rest = [arredi.folded(0.50, 0.34, 0.100, c, s, True) for s, c in enumerate(("6f6a60", "7a766b", "5f6257", "857b69"), 3)]
+    rest = [arredi.folded(colour=c, seed=s) for s, c in enumerate(("6f6a60", "7a766b", "5f6257", "857b69"), 3)]
     for o in rest:
         for q in list(o.users_collection):
             q.objects.unlink(o)
