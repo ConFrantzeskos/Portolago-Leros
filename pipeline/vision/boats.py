@@ -162,8 +162,14 @@ def build(name, long, wide, coat, decked=False, seed=1, stowed=False):
         top = sheer[-1 if q > 0 else 0]
         s.bar([(e - q * 0.16 * wide, 0, -draft * 0.9), (e - q * 0.02, 0, -draft * 0.2), (e + q * 0.03, 0, top * 0.5), (e + q * 0.045, 0, top + (0.24 if q > 0 else 0.12) * min(1.3, wide / 1.7))], 0.055, 0.085, WOOD, up=Vector((q, 0, 0)))
     floor = keel.min() + 0.13
+    # The floorboards end where the hull closes in on them.
+    room = np.array([np.interp(floor - 0.012, inner[:, i, 2], inner[:, i, 1], left=0.0) for i in range(len(u))])
     for k in range(-3, 4):
-        s.bar([(-0.36 * long, k * 0.10 * wide, floor), (0.34 * long, k * 0.10 * wide, floor)], 0.085 * wide, 0.018, INSIDE)
+        fits = x[room > (abs(k) * 0.10 + 0.0425) * wide + 0.012]
+        if len(fits) < 2:
+            continue
+        a, b = max(-0.36 * long, fits.min()), min(0.34 * long, fits.max())
+        s.bar([(a, k * 0.10 * wide, floor), (b, k * 0.10 * wide, floor)], 0.085 * wide, 0.018, INSIDE)
     width_at = lambda at, z=0.0: float(np.interp(at, x, half)) * 0.93
     for q in np.linspace(-0.40, 0.40, 11):
         # Ribs.
@@ -252,10 +258,28 @@ SORTS = [("varka", 4.6, 1.72, 0, False), ("skiff", 3.9, 1.50, 1, False), ("blue"
 
 
 def ashore(name, group, x, y, z, way, long, wide, coat, over=False, lean=0.0):
-    """Lay a small boat up on land, upright on its keel or, with over, turned bottom up on its rail. z is the ground, way where the bow points."""
+    """Lay a small boat up on land, upright on its keel or, with over, turned bottom up on its rail. z is the ground, way where the bow points.
+
+    It settles as a heavy thing does: it rolls and tips until its middle can sink no lower. lean only says which side it goes down on."""
     o = bpy.data.objects.new(f"Boat ashore {name}", build(name, long, wide, COATS[coat], False, 7, True))
     group.objects.link(o)
-    turn = Matrix.Rotation(way, 4, "Z") @ Matrix.Rotation((pi if over else 0) + lean, 4, "X")
+    p = np.array([v.co for v in o.data.vertices])
+    lie = lambda tip, roll: Matrix.Rotation(tip, 4, "Y") @ Matrix.Rotation((pi if over else 0) + roll, 4, "X")
+
+    def height(tip, roll):
+        up = p @ np.array(lie(tip, roll))[2, :3]
+        return up.mean() - up.min()
+    tip, roll, step = 0.0, lean or 0.02, 0.08
+    low = height(tip, roll)
+    while step > 1e-4:
+        for a, b in ((step, 0), (-step, 0), (0, step), (0, -step), (step, step), (-step, step), (step, -step), (-step, -step)):
+            h = height(tip + a, roll + b)
+            if h < low - 1e-7:
+                low, tip, roll = h, tip + a, roll + b
+                break
+        else:
+            step /= 2
+    turn = Matrix.Rotation(way, 4, "Z") @ lie(tip, roll)
     foot = min((turn @ v.co).z for v in o.data.vertices)
     o.matrix_world = Matrix.Translation((x, y, z - foot)) @ turn
     return o

@@ -125,10 +125,13 @@ EXTRA = [
     shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-5-row", "school", 9, [(0, (4.0, -8.6, 1.65), (28, 5, 3.6), 28), (9, (11.5, -7.6, 1.65), (34, 5, 3.9), 28)], 15.6, "1939-03-21", sky="blue"),
     shot("market-1-tower", "market", 9, [(0, (-31.9, 27.6, 1.5), (-16.2, -3.6, 10.6), 24), (9, (-26.8, 25.6, 1.5), (-16.0, -4.7, 11.0), 24)], 16.2, "1939-03-21", sky="blue"),
-    shot("market-2-loggia", "market", 9, [(0, (-13.4, -11.2, 1.65), (-24.0, -10.6, 2.0), 26), (9, (-18.6, -11.0, 1.65), (-26.0, -9.0, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
+    shot("market-2-loggia", "market", 9, [(0, (-14.4, -11.16, 1.65), (-24.4, -10.45, 2.0), 26), (9, (-18.6, -11.0, 1.65), (-26.0, -9.0, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
     shot("market-3-ring", "market", 10, ring(8.3, 150, 190, 176, n=7), 12.6, "1939-05-21", sky="high", count=7),
 ]
 
+
+# Shots that need twice the key pictures: fine railings or leaves close to the lens, which tear when the pictures stand further apart.
+DENSE = {"palazzina-06-bay": 2, "cinema-2-steps": 2, "lago-08": 2, "lago-13": 2, "querini-2-under-the-canopy": 2, "casarossa-2-porch": 2, "cinema-3-portico": 2}
 
 # With the sun straight behind the lens a building looks flat. These hours bring it 20 to 60 degrees to one side.
 RAKING = {
@@ -188,6 +191,9 @@ STILLS = dict(
         "stalls": dict(at=(10.2, 1.7, 1.6), to=(5.2, 11.2, 1.35), lens=28, trim=0.3, **_HIGH),
         "gate": dict(at=(1.1, 6.8, 1.6), to=(1.6, 14.0, 1.7), lens=35, trim=0.3, **_HIGH),
         "stair": dict(at=(-6.0, -23.5, 1.5), to=(-10.8, -11.6, 4.2), lens=35, hour=10.2, day=DAY, sky="high"),
+        # Where two photographers stood in the 1930s, solved from their pictures: place, direction, lens, and which part of the negative is left.
+        "north-east": dict(at=(62.6, 24.4, 1.58), to=(23.82, 14.59, 5.0), lens=78.2, slide=-0.232, level=True, hour=9.2, day=DAY, sky="high"),
+        "south-east": dict(at=(54.1, -33.8, 1.61), to=(15.89, -21.97, 5.36), lens=59.4, slide=0.434, level=True, hour=10.4, day=DAY, sky="high"),
     },
     balilla={
         "corner": dict(at=(33.5, -14.5, 1.6), to=(18.6, 0.6, 4.4), lens=30, **_SIDE),

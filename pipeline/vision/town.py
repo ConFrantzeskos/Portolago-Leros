@@ -29,6 +29,8 @@ from shapely.prepared import prep
 
 import arredi
 import boats
+import clipped
+import fronts
 import light
 import materials as M
 import moves
@@ -435,14 +437,14 @@ def town_earth():
     wide, mid, spot = t.noise(at, 0.03, 6, 0.6), t.noise(at, 0.35, 6, 0.65), t.noise(at, 2.6, 6, 0.7)
     turf, h0 = meadow(t, at, wide)
     earth, _, h1 = t.scan("sandy_gravel", 2.3)
-    earth2, _, h2 = t.scan("rocky_gravel", 3.1, 0.7)
+    earth2, _, h2 = t.scan("brown_mud_dry", 2.6, 0.7)
     pick = t.ramp(mid.outputs[0], 0.42, 0.58)
     earth, h1 = t.mix(earth, earth2, pick), t.mix(h1, h2, pick)
-    earth = t.mix(earth, t.tinted("rocky_gravel", M.srgb("a8977a"), 1.25, earth2), 0.6)
+    earth = t.mix(earth, t.tinted("brown_mud_dry", M.srgb("a8977a"), 1.25, earth2), 0.6)
     gravel, _, h3 = t.scan("stadium_limestone_gravel_floor", 2.0, 0.3)
     gravel = t.tinted("stadium_limestone_gravel_floor", M.srgb("b9ac93"), 1.7, gravel)
     # Rain and feet leave gravel uneven: thin places show the earth beneath.
-    gravel = t.mix(gravel, t.tinted("rocky_gravel", M.srgb("a3937a"), 1.3, earth2), t.ramp(mid.outputs[0], 0.50, 0.66))
+    gravel = t.mix(gravel, t.tinted("brown_mud_dry", M.srgb("a3937a"), 1.3, earth2), t.ramp(mid.outputs[0], 0.50, 0.66))
 
     def edge(name, lo, hi, amount=0.55):
         """Break up the border between two kinds of ground."""
@@ -668,6 +670,7 @@ def market():
             o.data.vertices.foreach_set("co", v.ravel())
             o.data.update()
     bpy.context.view_layer.update()
+    fronts.build(group, Matrix(moves.PLACES["market"]), fronts.looks(new))
     whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -1040,11 +1043,16 @@ def furnish(net, top, group, sights=(), walks=()):
         put(held(life.bicycle(*how)), group, x, y, top(x, y), radians(turn))
     ring = held(life.palm_ring())
     put(ring, group, *PALMS[0][:2], top(*PALMS[0][:2]))
-    # The clipped hedge before the market's north front, as photographed.
-    a, b = Vector((2712.5, -3828.7)), Vector((2736.0, -3824.3))
-    for k in range(6):
-        p = a.lerp(b, k / 6)
-        put(held(life.hedge(3.9, seed=3 + k)), group, p.x, p.y, top(p.x, p.y), atan2(b.y - a.y, b.x - a.x))
+    # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden with a clipped hedge some four
+    # metres in from its kerb. The air photograph of 1940 has the shops of Via Querini on its south side, and the hedge there gone; so the
+    # shops are given and only the hedge along the north. That this part still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
+    way = [Vector(q) for q in ((2762.4, -3822.5), (2766.7, -3820.9), (2772.2, -3819.1), (2789.0, -3815.2))]
+    for k, (a, b) in enumerate(zip(way, way[1:])):
+        p = a - (b - a).normalized() * 0.45
+        put(held(life.hedge((b - p).length + 0.45, 1.17, 0.95, seed=3 + 7 * k)), group, p.x, p.y, top(a.x, a.y), atan2(b.y - a.y, b.x - a.x))
+    put(held(life.hedge(1.50, 1.36, 1.40, seed=61, bend=0.42)), group, 2761.75, -3822.75, top(2761.75, -3822.75), 0.36)
+    # The tall tree with the round head stands on the footpath opposite the east gate, in the photograph from the south-east and in that from the air.
+    put(held([clipped.headed()]), group, 2761.0, -3841.5, top(2761.0, -3841.5))
     palms(top, group)
     print("FURNISHED", len(spots), "drums", len(shine), "lamps", len(CARS), "cars", flush=True)
     return shine
@@ -1329,6 +1337,7 @@ def plants():
     out["gum"] = gum.make(4)
     out["sapling"] = gum.young(4)
     out["olive"] = olive.make(3)
+    out["clipped"] = clipped.make(6)
     out["young"] += [kin(out["young"][0], k, *v) for k, v in enumerate(((True, 1.10, 0.92), (False, 0.90, 1.08), (True, 0.98, 1.05)), 1)]
     out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
     # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
@@ -1539,8 +1548,8 @@ def plant_town(garden):
         beside |= f.cells(Point(x, y).buffer(20, 12))
     gx, gy = np.meshgrid(f.x, f.y)
     poor = beside & open_ground & (fallow(gx, gy) > -0.08)
-    for key, n, s in (("stone", 16, (0.02, 0.13)), ("stone", 1.6, (0.12, 0.42)), ("grass", 2.2, (0.14, 0.42)), ("dandelion", 0.7, (0.25, 0.7)), ("dock", 0.18, (0.3, 0.6)), ("heath", 0.10, (0.3, 0.8)), ("twig", 0.05, (0.2, 0.5))):
-        count[f"poor {key} {n}"] = g.spread("Poor ground", key, int(min(300000, n * poor.sum() * STEP ** 2)), g.cells(poor), s, 0.25 if key == "stone" else 0.12, sink=0.02)
+    for key, n, s in (("stone", 11, (0.08, 0.34)), ("stone", 1.5, (0.4, 1.5)), ("rock", 0.05, (0.5, 1.7)), ("grass", 2.2, (0.14, 0.42)), ("dandelion", 0.7, (0.25, 0.7)), ("dock", 0.18, (0.3, 0.6)), ("heath", 0.10, (0.3, 0.8)), ("twig", 0.05, (0.2, 0.5))):
+        count[f"poor {key} {n}"] = g.spread("Poor ground", key, int(min(300000, n * poor.sum() * STEP ** 2)), g.cells(poor), s, 0.25 if key in ("stone", "rock") else 0.12, sink=0.02)       # the scans of stones are 8 to 15 cm across
     for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.30, 0.85)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
                                     ("heath", 150000, 220, 1300, (0.6, 1.5)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)

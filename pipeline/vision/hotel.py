@@ -52,7 +52,8 @@ from math import atan2, cos, hypot, pi, radians, sin
 import bmesh
 import bpy
 from mathutils import Vector
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely import affinity
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
@@ -262,6 +263,10 @@ def palette():
         ivory=M.paint("Ivory", "ece2c8", 0.14),
         marble=M.surface("White marble", "marble_01", "e6e2d8", 0.5, 0.1, 0.001, rough=0.12),
         slate=M.paint("Dark marble", "2c2b2a", 0.14),
+        soot=soot(),
+        ash=M.plaster("Wood ash", "a39c91", 1.0, 0.8, 0),
+        logbark=M.plaster("Olive log bark", "6a6052", 0.96, 2.4, 0),
+        logend=M.paint("Sawn olive wood", "a98455", 0.85),
         linen=M.plaster("Table linen", "f4f1e8", 0.95, 0.2, 0),
         tulle=cloth("Tulle", "f6f2e6", 0.62),
         curtain=cloth("Heavy curtain", "dccfae", 0.22, 500),
@@ -294,6 +299,43 @@ def palette():
 
 def sphere(b, p, r, mat, steps=14):
     b.turned(p[0], p[1], [(r * sin(pi * k / steps), p[2] - r * cos(pi * k / steps)) for k in range(steps + 1)], mat, 18)
+
+
+def firelog(b, a, c, r, seed, sides=18, steps=13):
+    """A length of olive wood with its bark on, crooked and knotty, sawn at both ends."""
+    from mathutils import noise
+    d = (c - a).normalized()
+    u = d.orthogonal().normalized()
+    w = d.cross(u)
+    rings = []
+    for i in range(steps):
+        t = i / (steps - 1)
+        p = a.lerp(c, t) + (u * noise.noise(Vector((t * 2.1, seed, 0))) + w * noise.noise(Vector((t * 2.1, seed, 7)))) * 0.030 * sin(pi * t)
+        ring = []
+        for k in range(sides):
+            q = u * cos(2 * pi * k / sides) + w * sin(2 * pi * k / sides)
+            ring.append(p + q * r * (1 + 0.20 * noise.noise(q * 1.1 + Vector((seed, t * 3.5, 0))) + 0.10 * noise.noise(q * 3.1 + Vector((0, t * 11, seed)))))
+        rings.append(ring)
+    for p, q in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            b.face([p[k], p[j], q[j], q[k]], "logbark")
+    b.face(list(reversed(rings[0])), "logend")
+    b.face(rings[-1], "logend")
+
+
+def soot():
+    """The back of an open fire: matt black, brushed brown in places, with a little grey ash dust low down."""
+    t = M.Tree("Soot")
+    at = t.place()
+    patch, fine = t.noise(at, 3.4, 5, 0.6), t.noise(at, 90, 4, 0.7)
+    c = t.mix(M.srgb("1b1816"), M.srgb("3b332b"), t.ramp(patch.outputs[0], 0.46, 0.74))
+    c = t.mix(c, t.mix((0.75, 0.75, 0.75, 1), (1.3, 1.3, 1.3, 1), fine.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.97)
+    s.inputs["Specular IOR Level"].default_value = 0.15
+    t.links.new(c, s.inputs["Base Color"])
+    t.links.new(t.bump(fine.outputs[0], 0.5, 0.003).outputs[0], s.inputs["Normal"])
+    return t.mat
 
 
 def roll(b, path, points, r, d, mat, sides=14):
@@ -1212,10 +1254,17 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.block(m, k - 1.12, k + 1.12, FS + 1.32, FS + 1.375, 0.24, -0.01, "marble")
     fit.block(m, k - 0.98, k + 0.98, FS, FS + 0.035, 0.52, 0.0, "slate")
     hollow = Path.poly([(x0 + 0.01, 3.12 - 0.60), (x0 - 0.28, 3.12 - 0.60), (x0 - 0.42, 3.12 - 0.38), (x0 - 0.42, 3.12 + 0.38), (x0 - 0.28, 3.12 + 0.60), (x0 + 0.01, 3.12 + 0.60)])
-    fit.panel(hollow, box(0, FS, hollow.length, FS + 1.15), 0.0, -0.03, "slate", "slate", "slate", "slate")
-    fit.slab(box(x0 - 0.42, 2.5, x0 + 0.01, 3.74), FS + 1.10, FS + 1.14, "slate")
-    for t in (-0.22, 0.0, 0.2):
-        small.tube([(x0 - 0.05 - abs(t) * 0.3, 3.12 + t - 0.25, FS + 0.10), (x0 - 0.16, 3.12 + t + 0.22, FS + 0.13 + abs(t) * 0.2)], 0.045, "walnut", 9)
+    fit.panel(hollow, box(0, FS, hollow.length, FS + 1.15), 0.0, -0.03, "soot", "soot", "soot", "soot")
+    fit.slab(box(x0 - 0.42, 2.5, x0 + 0.01, 3.74), FS + 1.10, FS + 1.14, "soot")
+    ashes = Point(0, 0).buffer(1, 24)
+    for wide, deep, z in ((0.44, 0.165, 0.012), (0.36, 0.13, 0.026), (0.24, 0.085, 0.038)):
+        fit.slab(affinity.translate(affinity.scale(ashes, deep, wide), x0 - 0.20, 3.12), FS - 0.002, FS + z, "ash")
+    for y in (2.84, 3.40):          # two firedogs carry the wood
+        small.tube([(x0 - 0.34, y, FS), (x0 - 0.34, y, FS + 0.085), (x0 - 0.02, y, FS + 0.095)], 0.011, "iron", 8)
+        small.tube([(x0 - 0.02, y - 0.07, FS), (x0 - 0.02, y, FS + 0.07), (x0 - 0.02, y + 0.07, FS)], 0.010, "iron", 8)
+        small.turned(x0 - 0.02, y, [(0, FS + 0.06), (0.012, FS + 0.06), (0.012, FS + 0.25), (0.020, FS + 0.26), (0.030, FS + 0.285), (0.020, FS + 0.31), (0, FS + 0.318)], "iron", 14)
+    for a, c, thick, seed in (((-0.27, 2.72, 0.150), (-0.24, 3.50, 0.155), 0.050, 1), ((-0.10, 2.76, 0.143), (-0.13, 3.52, 0.150), 0.044, 2), ((-0.21, 2.80, 0.232), (-0.15, 3.44, 0.226), 0.038, 3)):
+        firelog(small, Vector((x0, 0, FS)) + Vector(a), Vector((x0, 0, FS)) + Vector(c), thick, seed)
     # Mirror and a pair of vases.
     fit.panel(m, rect(k, FS + 1.62, 1.50, 1.35).difference(rect(k, FS + 1.67, 1.40, 1.25)), 0.035, -0.0, "brass", "brass", "brass", "brass")
     fit.panel(m, rect(k, FS + 1.66, 1.42, 1.27), 0.018, 0.0, "mirror", "mirror", "mirror", "mirror")

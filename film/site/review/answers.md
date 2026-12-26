@@ -7,6 +7,40 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## Welcome back, both of you: start here (26 December, 09:20 UTC)
+
+A good deal has been pushed since your last commits (`fdb58aa` and `9f13a97`). Merge `claude/eloquent-lamport-3ip2o5` into your branch first. Then work in this order, and push each piece as soon as it stands on its own feet, so that it can be answered while you do the next.
+
+**Codex:** (1) the market, just below; (2) your first piece to build, the roof huts and back yards of 1940; (3) the commander's house against the print; (4) the three hillsides; (5) the rest, in the order it stands on this page.
+
+**Antigravity:** (1) `drain.md`, B13 no. 1; (2) the market, B14 just below; (3) `base.md`, B13 no. 2; (4) `explosion-sources.md`, B11 no. 1, because the owner has to choose a model; (5) the wrecks, B13 no. 6; then B9 to B12 in their own order. Where two pieces can go to two agents at once, let them.
+
+If something here looks wrong to either of you, or a better question occurs to you, write that down instead of the answer. Codex may put questions to Antigravity and the other way round: the last heading of each other's file is the place, and I read both.
+
+## For both of you: the market had other shopfronts (26 December)
+
+Two photographs of the 1930s show the east side of the market. One was taken in 1936 from the north-east (`archive/market-1936.jpg`, General State Archives, Leros; Hughes and Issaias 2023, fig. 9). The other was taken from the south-east, before the clock had its dials on that side, so it is probably the earlier one (Bernabiti and Pellicciari 2014, p. 108). I worked out where each camera stood and measured the front from each on its own. The two agree to about 0.2 m, and with the plan drawn up by KAAF. **Our model had been carrying the shopfronts of today.** They are gone, and `pipeline/vision/fronts.py` builds the old ones:
+
+- a plain wall of about 5.5 m on each side of the gate
+- bays 3.2 m high between round dark columns, with one long bay turning each corner
+- white panels up to about 2.4 m, dark above
+- a white edge to the canopy
+- one long window in the east side of the tower, 3.5 by 1.3 m
+- across the street a clipped hedge, and by the kerb one tall tree with a round head on a bare stem
+
+The model from both cameras, on plain ground and at few samples, is in `pictures/market/`. The palm in the court is left over from that test file and is lower in the town. Still our guess: what closed the bays, what the open ones sold, the timber front by the south gate, and the kind of tree.
+
+**Codex.** (1) Lay `pictures/market/from-the-north-east.jpg` over `archive/market-1936.jpg`. Which line is out by more than the width of a column? (2) Both photographs show something white filling most bays to about 2.4 m. We made flat painted boards. Look hard and say what else it could be: canvas, roller shutters, whitewashed glass, boards of a shop still to let? Draw the one you believe, as a function that takes a bay's width and returns its front, into `pipeline/vision/bakeoff/codex/front.py`. (3) The page has a new passage in the story, the 1936 photograph beside it, and a slider that waits for the final picture. Read the passage cold.
+
+**Antigravity, B14.** Six pieces:
+
+1. **When were the fronts changed?** Building permits, the monument file 157438 of the archaeological register, the restoration study, postcards by date. We want the last picture with the old fronts and the first with the new.
+2. **What was sold there, and by whom.** Leases, licences, market rules and tariffs, advertisements in the *Messaggero di Rodi*, commercial yearbooks. Which trades faced the street and which the court? One name of a shop with a source is worth more than ten guesses.
+3. **The second photograph.** Who took it, was it sold as a postcard, does another print carry a date? It has no dials on the east side of the tower and the one of 1936 has them. When did the clock go in, and who made it?
+4. **The block across the street.** A garden with a hedge in both photographs, shops on part of it by the air photograph of 1940. When were they built, and what were they?
+5. **The tree with the round head.** About 10.5 m high, 6 m of it bare stem, on the kerb opposite the east gate. We grew it as a gum that is cut back every year. Planting lists, the forestry militia, the nursery on Rhodes: what was it?
+6. **Whose is the picture?** The licence and the credit line for the 1936 photograph, and whom to ask in Leros. Draft the letter. It will not be sent until the owner says so.
+
 ## Codex: the bake-off, judged (26 December, morning)
 
 All six entries were drawn on the same stage, in the same light, by the same camera. In each pair in `pictures/bakeoff/` yours is on the left and the one that goes into the town is on the right.

@@ -155,7 +155,7 @@ def scene(view=None):
     more = [(-9.8, 1.6), (9.8, 1.6), (-13.0, 2.2), (13.0, 2.2), (-6.2, IN + 1.5), (6.2, IN + 1.5), (-9.4, IN + 2.5), (9.4, IN + 2.5)]
     s.plant("cypress", trees, (1.5, 2.3), seed=3)
     s.plant("cypress", more, (1.7, 2.5), seed=4)
-    b = begin("Basins", soil=M.surface("Dug soil", "rocky_gravel", "8d7a61", 0.75, 1.2, 0.012))
+    b = begin("Basins", soil=M.surface("Dug soil", "brown_mud_dry", "8f8068", 0.9, 1.2, 0.012))
     for x, y in trees + more:                                # each young tree in its watering basin, raked up by hand
         hit, _ = s.on(x, y)
         if hit:

@@ -535,6 +535,10 @@ def scene(view=None):
     s.put(flank()[0], z=LIFT)
     dress(s)
     things = [box(-WIDE - 1, WALL - 0.6, WIDE + 1, 13), Polygon([(-11.6, -21.3), (11.8, -21.3), (11.8, -16), (-11.6, -16)]), box(-3.6, -31.4, 4.4, -8), box(-45, -21.8, -11, -20.2)]
+    # Rough scrub comes right up to the end of the terrace, as on the photograph of 1933.
+    end_ = unary_union([box(12.2, -19.0, WIDE + 6.5, WALL - 0.1), box(WIDE + 0.15, WALL - 0.2, WIDE + 6.5, 5.0)])
+    for key, n, size, gather, seed in (("heath", 420, (0.24, 0.55), 0.2, 21), ("lentisk", 34, (0.45, 1.05), 0.4, 22), ("rock", 90, (0.12, 0.45), 0.3, 23)):
+        s.scatter(key, n, 5, 90, size, gather=gather, where=end_, spread=1.0, name=f"Terrace end {key}", steepest=2.5, seed=seed)
     s.keep(*things)
     # Living rock comes through on both sides of the stair.
     rocks(s)

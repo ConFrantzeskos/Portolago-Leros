@@ -297,17 +297,19 @@ function slider(under, over, a, b, label) {
   return frame
 }
 
-/* Drawing and reconstruction. Shown only when both files are there. */
-function fillPair(p, box) {
-  const [drawing, model] = ['drawing', 'model'].map(k => `compare/${p.key}-${k}`)
-  if (!p.pair || !widths(drawing) || !widths(model)) return
-  const was = p.pair.was || 'drawing', Was = was[0].toUpperCase() + was.slice(1)
+/* Drawing or old photograph, and reconstruction. Each is shown only when both its files are there. */
+const pairsOf = p => [...(p.pair ? [{ name: p.key, ...p.pair }] : []), ...(p.pairs || [])]
+function fillPair(p, box) { pairsOf(p).forEach(q => onePair(q, box)) }
+function onePair(q, box) {
+  const [drawing, model] = ['drawing', 'model'].map(k => `compare/${q.name}-${k}`)
+  if (!widths(drawing) || !widths(model)) return
+  const was = q.was || 'drawing', Was = was[0].toUpperCase() + was.slice(1)
   const frame = slider(
-    make('img', { src: large(drawing), alt: `Original ${was}. ${p.pair.caption}`, loading: 'lazy' }),
+    make('img', { src: large(drawing), alt: `Original ${was}. ${q.caption}`, loading: 'lazy' }),
     make('img', { src: large(model), alt: `The same view of the reconstruction.`, loading: 'lazy' }),
     Was, 'Reconstruction', `How much of the ${was} is uncovered, in per cent`)
   $('img', frame).addEventListener('load', e => { frame.style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}` })
-  box.append(make('h2', {}, `${Was} and reconstruction`), make('figure', {}, frame, make('figcaption', {}, `${p.pair.caption} ${p.pair.credit}.`)))
+  box.append(make('h2', {}, `${Was} and reconstruction`), make('figure', {}, frame, make('figcaption', {}, `${q.caption} ${q.credit}.`)))
   box.hidden = false
 }
 
@@ -441,7 +443,7 @@ function route() {
 /* index.html?check asks the server for every file the page can show, and lists what has still to be made. */
 async function check() {
   // What is wanted, by name, and what is there, by address. The sizes in the page are replaced by those in media/files.js, so they are not asked for.
-  const wanted = new Set([...written.map(nameOf).filter(Boolean), 'stills/cover', 'stills/film', film.name, ...places.flatMap(p => [walk(p), ...p.stills.map(s => `stills/${p.key}-${s.view}`), ...(p.pair ? ['drawing', 'model'].map(k => `compare/${p.key}-${k}`) : [])])])
+  const wanted = new Set([...written.map(nameOf).filter(Boolean), 'stills/cover', 'stills/film', film.name, ...places.flatMap(p => [walk(p), ...p.stills.map(s => `stills/${p.key}-${s.view}`), ...pairsOf(p).flatMap(q => ['drawing', 'model'].map(k => `compare/${q.name}-${k}`))])])
   const films = new Set([film.name, ...$$('#story figure[data-film]').map(f => f.dataset.film), ...places.map(walk)])
   const files = [...new Set([...Object.keys(made.pictures).flatMap(n => widths(n).map((_, i) => src(n, i))), ...Object.keys(made.films).map(n => `media/${n}.mp4`), ...written.filter(u => !nameOf(u)), ...['en', 'it', 'el'].map(c => `captions/portolago-film.${c}.vtt`)])]
   const wait = [...[...wanted].filter(n => !widths(n)), ...[...films].filter(n => !made.films[n]).map(n => n + '.mp4')]

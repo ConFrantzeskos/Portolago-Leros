@@ -822,7 +822,10 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
     # Stair: 6 + 10 + 6 risers round an open well.
     rise, go, wide = (FF - GF) / 22, 0.30, 1.20
     z, v = GF, 5.35 + 0.25
+    laid = []           # every step, so that a baluster can find the one it stands on
+
     def tread(u0, v0, u1, v1, top, nose):
+        laid.append((u0, v0, u1, v1, top))
         b.slab(uvbox(u0, v0, u1, v1), GF, top - 0.045, "inside")
         n = {"v0": (0, -0.02, 0, 0), "u0": (-0.02, 0, 0, 0), "v1": (0, 0, 0, 0.02)}[nose]
         b.slab(uvbox(u0 + n[0], v0 + n[1], u1 + n[2], v1 + n[3]), top - 0.0449, top, "step")
@@ -851,9 +854,10 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
     for (p0, q0, h0), (p1, q1, h1), n in ((rail[0], rail[1], 12), (rail[3], rail[4], 24), (rail[5], rail[6], 14)):
         for k in range(n):
             t = (k + 0.5) / n
-            x, y = uv(p0 + (p1 - p0) * t, q0 + (q1 - q0) * t)
-            h = h0 + (h1 - h0) * t
-            iron.tube([(x, y, h - H + 0.02), (x, y, h)], 0.0075, "iron", 6)
+            p, q, h = p0 + (p1 - p0) * t, q0 + (q1 - q0) * t, h0 + (h1 - h0) * t
+            foot = max([GF] + [e[4] for e in laid if e[0] - 1e-6 <= p <= e[2] + 1e-6 and e[1] - 1e-6 <= q <= e[3] + 1e-6])
+            iron.tube([(*uv(p, q), foot - 0.004), (*uv(p, q), h)], 0.0075, "iron", 6)
+            iron.turned(*uv(p, q), [(0, foot), (0.017, foot), (0.016, foot + 0.004), (0, foot + 0.0045)], "iron", 10)
     guard = [(-2.70, 5.42), (1.50, 5.42)]
     iron.tube([(*uv(*q), FF + 0.95) for q in guard], 0.024, "timber", 12)
     iron.tube([(*uv(*q), FF + 0.10) for q in guard], 0.010, "iron", 8)

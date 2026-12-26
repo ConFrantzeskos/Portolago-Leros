@@ -96,11 +96,12 @@ def camera(scene):
     return o
 
 
-def aim(o, m, at, to, lens, fstop=8.0, level=False):
-    """Point the camera from one sheet position to another. level keeps upright lines upright, as a shift lens does."""
+def aim(o, m, at, to, lens, fstop=8.0, level=False, slide=0.0):
+    """Point the camera from one sheet position to another. level keeps upright lines upright, as a shift lens does.
+    slide moves the picture sideways by that share of its width, for an old photograph that is only part of its negative."""
     a, b = m @ Vector(at), m @ Vector(to)
     d = b - a
-    o.location, o.data.lens = a, lens
+    o.location, o.data.lens, o.data.shift_x = a, lens, slide
     if level:
         flat = Vector((d.x, d.y, 0))
         o.rotation_euler = flat.to_track_quat("-Z", "Y").to_euler()
@@ -135,7 +136,7 @@ def still(scene, sites, line, out):
     show(key, spec.get("name", ""))
     lamps(scene, spec.get("lamps", 0.0))
     streets.wet(spec.get("wet", 0.0))
-    aim(camera(scene), Matrix(sites[key]["matrix"]), spec["at"], spec["to"], spec.get("lens", 35), spec.get("fstop", 8), spec.get("level", abs(spec["to"][2] - spec["at"][2]) < 6))
+    aim(camera(scene), Matrix(sites[key]["matrix"]), spec["at"], spec["to"], spec.get("lens", 35), spec.get("fstop", 8), spec.get("level", abs(spec["to"][2] - spec["at"][2]) < 6), spec.get("slide", 0.0))
     scene.frame_set(int(spec.get("frame", 1)))
     raw = out / f"{name}.exr"
     scene.render.filepath = str(raw)
@@ -201,8 +202,8 @@ def unseen(scene, spec):
                 near = min(near, np.linalg.norm(np.maximum(0, np.maximum(lo - c[9:12], c[9:12] - hi))))
                 d = middle - c[9:12]
                 x, y, z = d @ c[0:3], d @ c[3:6], -(d @ c[6:9])
-                tx = 0.55 / c[12]
-                ty = tx * 9 / 16 + abs(c[13]) / c[12]
+                tx = (0.55 + abs(spec.get("slide", 0.0))) / c[12]
+                ty = 0.55 / c[12] * 9 / 16 + abs(c[13]) / c[12]
                 seen = seen or (z > -radius and (abs(x) - tx * z) / np.hypot(1, tx) < radius and (abs(y) - ty * z) / np.hypot(1, ty) < radius)
             if INDOORS.search(o.name):
                 gone = near > (400 if lit else 70) or (near > 40 and not seen)

@@ -6,7 +6,7 @@ BL is the Python that holds bpy. what is any of: test photos film alive walks vi
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
-dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun.
+dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun. moves.DENSE names the shots that always have it.
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
 out/keys       key pictures; out/keys/clips/<shot>.mp4 are the finished clips
@@ -274,7 +274,7 @@ def main():
             if kind == "key":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples)
                 if not spec.get("times"):
-                    spec["count"] = (spec["count"] - 1) * int(opts.get("dense", 1)) + 1
+                    spec["count"] = (spec["count"] - 1) * max(int(opts.get("dense", 1)), moves.DENSE.get(name, 1)) + 1
                 fresh = not (out / "keys" / name / "keys.json").exists()
                 shoot.FLYING[name] = flags.hidden(name)
                 try:

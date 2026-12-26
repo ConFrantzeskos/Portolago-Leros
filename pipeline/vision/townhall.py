@@ -975,7 +975,7 @@ def outside(o, lower):
     floors.slab(Polygon([(1.6, 29.8), (WEND + 0.02, 29.8), (WEND + 0.02, S + 0.2), (3.2, S + 0.2)]), 3.95, 4.20, "roof", under="inside")
     floors.slab(Polygon([(1.6, 29.8), (WEND + 0.02, 29.8), (WEND + 0.02, S + 0.2), (3.2, S + 0.2)]), -0.3, FL, "terrazzo")
     # Yard wall with its gate to via dei Veneziani.
-    fence = Path.poly([(14.1, NORTH - 0.1), (-3.9, NORTH - 0.1), (1.2, 30.1)])
+    fence = Path.poly([(14.1, NORTH - 0.1), (-3.9, NORTH - 0.1), (1.355, 29.56)])      # into the corner of the store, or a slit shows the street
     walls.wall(fence, 0.35, -0.3, 2.55, [rect(2.35, 0.0, 2.0, 2.6)], back="wall", ends=(0.05, 0.05))
     for a, c in ((0.05, 1.35), (3.35, fence.length - 0.05)):
         trims.profile(fence, [(-0.40, 2.55), (0.05, 2.55), (0.05, 2.62), (-0.175, 2.70), (-0.40, 2.62)], "trim", a, c)

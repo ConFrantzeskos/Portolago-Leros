@@ -364,7 +364,7 @@ def scene(view=None):
     up = lambda x, y: float(yard(x, y)) + 0.03
     for g in stores:
         s.put(shed(g)[0], g["x"], g["y"], g["z"])
-    o = begin("Yard", **concrete(), rail=M.paint("Rail brown", "6a5646", 0.8, 0.3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "rocky_gravel", "8c8270", 0.25, 1.6, 0.02), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
+    o = begin("Yard", **concrete(), rail=M.paint("Rail brown", "6a5646", 0.8, 0.3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "stadium_limestone_gravel_floor", "8a8071", 1.2, 1.6, 0.015, 1.4), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
     track(o, RAIL, up)
     track(o, BRANCH, up)
     railhead(o, RAIL, up, 5)

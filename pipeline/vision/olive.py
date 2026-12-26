@@ -89,13 +89,14 @@ def wood():
     return v[keep], faces, maps, which, middle, (bark, twig)
 
 
-def clothe(rng, seats, count, pairs):
-    """Shoots at some of the places where the scan had leaves, and round them. Returns points and four-cornered faces, and for each face whether it is leaf."""
+def clothe(rng, seats, count, pairs, spread=(0.13, 0.13, 0.10), shoots=(0.15, 0.31), blade=(0.042, 0.072), half=(0.0050, 0.0078), outline=((0.0, 0.16), (0.42, 1.0), (1.0, 0.05))):
+    """Shoots at some of the places where the scan had leaves, and round them. Returns points and four-cornered faces, and for each face whether it is leaf.
+    blade and half are the length of a leaf and half its width in metres; outline is its shape, as shares of both from the stalk to the tip."""
     heart = np.array([*seats[:, :2].mean(0), np.quantile(seats[:, 2], 0.35)])
-    p = seats[rng.integers(len(seats), size=count)] + rng.normal(0, (0.13, 0.13, 0.10), (count, 3))
+    p = seats[rng.integers(len(seats), size=count)] + rng.normal(0, spread, (count, 3))
     out = unit(p - heart)
     a = unit(out * (1, 1, 0.55) + (0, 0, 0.55) + rng.normal(0, 0.36, (count, 3)))
-    long = rng.uniform(0.15, 0.31, count)
+    long = rng.uniform(*shoots, count)
     bow = rng.uniform(0.15, 0.75, count) * long
     side = unit(np.cross(a, rng.normal(0, 1, (count, 3))))
     other = np.cross(a, side)
@@ -126,19 +127,19 @@ def clothe(rng, seats, count, pairs):
             open_ = np.radians(rng.normal(52 - 14 * k / pairs, 9, count))[:, None]
             l, n = d * np.cos(open_) + r * np.sin(open_), d * np.sin(open_) - r * np.cos(open_)       # along the leaf, and out of its upper side
             c = np.cross(n, l)
-            reach, half = rng.uniform(0.042, 0.072, count) * (1 - 0.25 * k / pairs), rng.uniform(0.0050, 0.0078, count)
+            reach, broad = rng.uniform(*blade, count) * (1 - 0.25 * k / pairs), rng.uniform(*half, count)
             curl = rng.normal(-0.10, 0.12, count) * reach
             q = line(u)
-            for t, wide in ((0.0, 0.16), (0.42, 1.0), (1.0, 0.05)):
+            for t, wide in outline:
                 m = q + l * (reach * t)[:, None] + n * (curl * t * t)[:, None]
-                h, z = (half * wide)[:, None], n * (half * wide * -0.35)[:, None]
+                h, z = (broad * wide)[:, None], n * (broad * wide * -0.35)[:, None]
                 v += [m - c * h + z, m, m + c * h + z]
             at = lambda i, j: base + (3 * i + j) * count + np.arange(count)
-            for i in range(2):
+            for i in range(len(outline) - 1):
                 for j in range(2):
                     f.append(np.stack([at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j)], 1))
                     kind.append(np.full(count, 2))
-            base += 9 * count
+            base += 3 * len(outline) * count
     return np.concatenate(v), np.concatenate(f), np.concatenate(kind)
 
 

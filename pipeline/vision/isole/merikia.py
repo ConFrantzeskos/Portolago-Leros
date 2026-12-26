@@ -268,12 +268,27 @@ def ballast(o, p, up, beds=()):
         far = np.array([np.hypot(*(np.asarray(q) - c).T).min() for c in p])
         under = np.maximum(under, 0.05 * np.clip((0.75 - far) / 0.35, 0, 1))
     rows = []
-    for a, h in ((-1.02, -0.17), (-0.82, -0.070), (-0.62, -0.030), (-0.30, -0.022), (0.0, -0.028), (0.30, -0.022), (0.62, -0.030), (0.82, -0.070), (1.02, -0.17)):
+    for a, h in ((-1.02, -0.17), (-0.82, -0.060), (-0.62, -0.016), (-0.46, -0.010), (-0.30, -0.012), (0.0, -0.014), (0.30, -0.012), (0.46, -0.010), (0.62, -0.016), (0.82, -0.060), (1.02, -0.17)):
         q = p + n * (a + r.uniform(-0.03, 0.03, len(p)) * (abs(a) > 0.5))[:, None]
-        rows.append([(x, y, up(x, y) + h + g - u) for (x, y), g, u in zip(q, r.uniform(-0.007, 0.007, len(p)), under)])
+        rows.append([(x, y, up(x, y) + h + g - u) for (x, y), g, u in zip(q, r.uniform(-0.006, 0.006, len(p)), under)])
     for one, two in zip(rows, rows[1:]):
         for i in range(len(p) - 1):
             o.soft.face([one[i], two[i], two[i + 1], one[i + 1]], "ballast")
+    # Loose stones on the bed, some of them kicked up on to the sleepers. The rails themselves stay clear.
+    corner = [(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+    side = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)]
+    for _ in range(int(150 * 0.35 * len(p))):
+        i, a = int(r.integers(0, len(p))), float(np.clip(r.normal(0, 0.48), -0.95, 0.95))
+        if abs(abs(a) - 0.30) < 0.055 or under[i] > 0.01:
+            continue
+        x, y = p[i] + n[i] * a + d[i] * r.uniform(-0.18, 0.18)
+        size = r.uniform(0.011, 0.030) * (0.6 if abs(a) < 0.5 else 1.0)
+        z = up(x, y) - 0.012 - max(0.0, abs(a) - 0.62) * 0.22 + size * 0.25
+        w = r.uniform(0, 6.28)
+        c, q = np.cos(w) * size, np.sin(w) * size
+        v = [(x + (c * e * r.uniform(0.7, 1.3) - q * f * r.uniform(0.6, 1.0)), y + (q * e * r.uniform(0.7, 1.3) + c * f * r.uniform(0.6, 1.0)), z + g * size * r.uniform(0.5, 0.8)) for e, f, g in corner]
+        for t in side:
+            o.soft.face([v[k] for k in t], "ballast")
 
 
 def kept(p, d, n, k, gauge, others, later):
@@ -469,7 +484,9 @@ def scene(view=None):
     s.level(unary_union([LineString(smooth(q)).buffer(0.95) for q in (MAIN, SPUR)]), lambda x, y: fall(x, y) - 0.10, 0.5, "trod")
     s.land(eye, mat=stage.ground(("a08f73", "93856c")))
     s.keep(bore, cut, bed)
-    o = begin("Depot", **concrete(), rubble=stage.rubble("Depot rubble", ("a3977f", "94886f", "b0a48b", "8a7d66", "9d8d72", "7d715d"), "aca089", 0.24), rail=ships.plate("Rail brown", "4b3e35", 0.8, 0.9, 6, 3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "rocky_gravel", "8c8270", 0.25, 1.6, 0.02), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
+    for k in (-1, 1):                                        # nothing grows out of the wing walls or their corner stones
+        s.keep(Polygon(spin([(k * 2.02, 0.1), (k * 2.75, 0.1), (k * 4.65, -6.5), (k * 3.92, -6.5)], MOUTH, turn)))
+    o = begin("Depot", **concrete(), rubble=stage.rubble("Depot rubble", ("a3977f", "94886f", "b0a48b", "8a7d66", "9d8d72", "7d715d"), "aca089", 0.24), rail=ships.plate("Rail brown", "4b3e35", 0.8, 0.9, 6, 3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "stadium_limestone_gravel_floor", "8a8071", 1.2, 1.6, 0.015, 1.4), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
     for m, z, _ in banks:
         s.put(magazine("7")[0], *m["mid"], z, turn=m["turn"])
         walls(o, m, z, GAP)

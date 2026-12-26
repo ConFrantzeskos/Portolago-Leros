@@ -70,8 +70,9 @@ SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), t
 GARDENS = {"barracks": [[(36.0, -7.0), (54.0, -7.0), (54.0, 3.0), (36.0, 3.0)], [(-46.0, -7.0), (-36.0, -7.0), (-36.0, 1.0), (-46.0, 1.0)]]}
 
 # Six small trees along the front, as on the navy's plan drawn after 1934. The colour slide of 1944 still shows two of them, west of the door and nine metres
-# apart. The plan has them four to six metres from the wall, the slide one to two; three is between. What kind they were is not known.
-SHRUBS = {"barracks": [("young", x, -3.0, high) for x, high in ((-24.6, 3.1), (-15.6, 3.5), (-6.8, 2.7), (6.8, 3.2), (17.0, 2.9), (25.5, 3.4))]}
+# apart: a bare stem and a narrow clipped crown, some four metres to the top. The plan has them four to six metres from the wall, the slide one to two;
+# three is between. What kind they were is not known (clipped.py).
+SHRUBS = {"barracks": [("clipped", x, -3.0, high) for x, high in ((-24.6, 3.1), (-15.6, 3.5), (-6.8, 2.7), (6.8, 3.2), (17.0, 2.9), (25.5, 3.4))]}
 
 _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
 VIEWS = dict(
@@ -91,6 +92,8 @@ VIEWS = dict(
     # The camera of the parade photograph, solved, falls inside house no. 29 (gonia.py) at the height of its upper windows, so the photographer probably stood at one.
     # Ours stands 7.55 m further on, just outside that wall, with the lens shortened to match.
     parade=dict(_am, at=(50.71, 107.19, 6.75), to=(-1.66, 49.1, 4.96), lens=45.4, hour=15.5, day="1938-05-21"),
+    # The same outlook for the page, clear of that house's own roof, wide enough to take in the drain, and in the early sun that reaches the back of the barracks in June.
+    window=dict(_am, at=(48.2, 104.4, 6.9), to=(4.0, 49.0, 4.7), lens=32, hour=7.0, day="1938-06-10"),
     air=dict(_am, at=(52, -52, 34), to=(0, 6, 5), lens=35),
 )
 _l = dict(day="1939-03-21", sky="blue")
@@ -770,5 +773,13 @@ def forecourt(b, wood, iron, centre, F, west, east, C, E, back):
     for dx in (-1.9, 2.2):
         iron.tube([(x + dx, y - 0.08, 10.17), (x + dx * 0.12, y - 0.13, 1.2)], 0.004, "rope", 5)
         iron.tube([(x + dx, y - 0.08, 10.2), (x + 0.15, y, 12.0)], 0.005, "iron", 5)
-    for dx, dy in ((-3.0, 1.2), (3.2, 1.2), (0.2, -2.3)):
-        iron.tube([(x + 0.13, y, 9.4), (x + dx, y + dy, 0.05)], 0.006, "iron", 6)
+    # Three stays of wire. Each comes down to a bottle screw, and that to a ring in a block of cement.
+    for dx, dy in ((-1.45, 1.35), (1.75, 1.35), (0.2, -2.3)):
+        a, e = Vector((x + 0.13, y, 9.4)), Vector((x + dx, y + dy, 0.16))
+        way = (e - a).normalized()
+        iron.tube([a, e - way * 0.55], 0.005, "iron", 6)
+        iron.tube([e - way * 0.56, e - way * 0.40], 0.008, "iron", 8)
+        iron.tube([e - way * 0.42, e - way * 0.18], 0.017, "iron", 10)
+        iron.tube([e - way * 0.20, e - way * 0.03], 0.008, "iron", 8)
+        iron.tube([e + Vector((0.042 * cos(q), 0, 0.042 * sin(q) - 0.01)) for q in (pi * k / 6 for k in range(13))], 0.008, "iron", 6)
+        b.slab(box(e.x - 0.19, e.y - 0.19, e.x + 0.19, e.y + 0.19), -0.15, 0.10, "kerb")

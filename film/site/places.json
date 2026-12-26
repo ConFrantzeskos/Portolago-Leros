@@ -17,10 +17,11 @@
    "today": "Listed. In 2025 the brick arch under the clock was badly cracked and held by temporary clamps.",
    "text": [
     "From the street it is a block of shops with a clock tower on the corner. Four passages take you through the shops into a round court. Look up. Sixteen columns stand on a circle eighteen metres across, and the roof they carry stops short to leave twelve metres of open sky.",
-    "The tower carries a water tank as well as the clock. Secondary-school classes were held on the upper floor."
+    "The tower carries a water tank as well as the clock. Secondary-school classes were held on the upper floor.",
+    "The shopfronts on the street have changed since. In the 1930s the wall beside each gate was plain, the bays were tall and stood between round dark columns, and one long bay turned each corner. We show them that way."
    ],
-   "rests": "The ground plan of 1934, two elevations from the same set, and photographs of the tower and the arches.",
-   "inferred": "One radius on the plan cannot be read for certain. Paint, fittings and planting follow photographs of several dates. The arcade on the west side was added after the first design and is included.",
+   "rests": "The ground plan of 1934, two elevations from the same set, and photographs of the tower and the arches. The east side follows two photographs of the 1930s. We worked out where each photographer stood, and measured apart the two agree to about twenty centimetres.",
+   "inferred": "One radius on the plan cannot be read for certain. Paint, fittings and planting follow photographs of several dates. The arcade on the west side was added after the first design and is included. What closed the bays of the shops, and what the open ones sold, is our guess.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 258–259", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=284"},
     {"text": "Greek archaeological register, monument 157438", "url": "https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument"},
@@ -31,6 +32,9 @@
     "caption": "The ground plan of 1934 and the same plan as built in the model.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 259"
    },
+   "pairs": [
+    {"name": "market-1936", "was": "photograph", "caption": "The market in 1936, and our model from where the photographer stood.", "credit": "Photograph: General State Archives, Leros"}
+   ],
    "map": {
     "x": 683,
     "y": 326,
@@ -40,6 +44,8 @@
    "stills": [
     {"view": "square", "alt": "The clock tower and its brick arches seen across the west square"},
     {"view": "air", "alt": "The whole market from above, with the round opening in its roof"},
+    {"view": "north-east", "alt": "The market across a clipped hedge, from the place where a photographer stood in 1936"},
+    {"view": "south-east", "alt": "The curve of shops at the south-east corner, with a tall round-headed tree by the kerb"},
     {"view": "court", "alt": "The round court and its ring of sixteen columns"},
     {"view": "oculus", "alt": "Looking up from the court through the circular opening to the clock tower"},
     {"view": "arches", "alt": "The brick arches at the foot of the clock tower"},

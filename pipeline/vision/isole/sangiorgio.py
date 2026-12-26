@@ -310,8 +310,11 @@ def quay(s):
         u += w
     b.make(mats)
     b = Body("Quay • cement", group, 0.004)
-    joints = [LineString([line.map(q, 0, -0.5)[:2], line.map(q, 0, -6)[:2]]).buffer(0.006) for q in np.arange(1.5, line.length, 3.0)]
-    b.slab(strip(0.63, 5.0).difference(unary_union(joints)), LIFT - 0.34, LIFT - 0.105, "cement")
+    joints = [LineString([line.map(q, 0, -0.5)[:2], line.map(q, 0, -4.62)[:2]]).buffer(0.006) for q in np.arange(1.5, line.length, 3.0)]
+    b.slab(strip(0.63, 4.60).difference(unary_union(joints)), LIFT - 0.34, LIFT - 0.105, "cement")
+    # A flush course of stone parts the quay's bays, which follow the water, from the yard's, which follow the building.
+    course = [LineString([line.map(q, 0, -4.3)[:2], line.map(q, 0, -5.3)[:2]]).buffer(0.004) for q in np.arange(0.55, line.length, 1.1)]
+    b.slab(strip(4.612, 4.99).difference(unary_union(course)), LIFT - 0.34, LIFT - 0.104, "kerb")
     # The parade ground behind it, cast in bays of four metres.
     ground = Polygon([EDGE[0], *EDGE[1:9], (122, -7), (100, -4.5), (47, -4.5), (45, -2.0), (HALF + 3, -2.0), (-HALF - 3, -2.0), (-56, -14), (-74, -34), (-120, -30)]).buffer(0)
     yard = ground.difference(strip(0, 5.0).buffer(0.004))

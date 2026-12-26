@@ -229,9 +229,9 @@ def surface():
     # At one's feet it is stony soil with last year's straw on it, in the same colours.
     near = close_by(t)
     one, _, low = t.scan("sandy_gravel", 2.3, 0.4)
-    two, _, high_ = t.scan("rocky_gravel", 3.1, 1.1)
+    two, _, high_ = t.scan("brown_mud_dry", 2.6, 1.1)
     some = t.ramp(grit.outputs[0], 0.44, 0.58)
-    soil = t.mix(t.tinted("sandy_gravel", M.srgb("9c8a66"), 1.0, one), t.tinted("rocky_gravel", M.srgb("8c7c5a"), 1.3, two), some)
+    soil = t.mix(t.tinted("sandy_gravel", M.srgb("9c8a66"), 1.0, one), t.tinted("brown_mud_dry", M.srgb("8c7c5a"), 1.3, two), some)
     soil = t.mix(soil, t.mix((0.74, 0.78, 0.58, 1), (1.08, 1.06, 1.0, 1), t.ramp(fine.outputs[0], 0.36, 0.60)), 1.0, "MULTIPLY")
     land = t.mix(land, t.mix(soil, land, 0.18), near)
     stone = t.mix(M.srgb("a79c88"), M.srgb("857c6b"), t.ramp(fine.outputs[0], 0.40, 0.60))

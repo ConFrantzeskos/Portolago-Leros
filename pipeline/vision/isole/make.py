@@ -21,7 +21,7 @@ from mathutils import Matrix
 PLACES = ["carabinieri", "dogana", "lepida", "sangiorgio", "mercato", "merikia", "parteni", "centrale", "cimitero", "ascolto", "cazzuni"]
 
 
-def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, view=None):
+def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, view=None, part=None):
     import light
     import shoot
     import veil
@@ -46,6 +46,11 @@ def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, vie
         shoot.aim(o, Matrix(), v["at"], v["to"], v["lens"], v.get("fstop", 9.0), v.get("level", True))
         o.data.shift_x = v.get("shift", 0.0)
         file = out / f"{name}{'' if key == 'main' else '-' + key}"
+        r = scene.render
+        r.use_border = r.use_crop_to_border = bool(part)
+        if part:                                             # a piece of the picture for a close look: left, top, right, bottom as shares of it
+            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = part[0], part[2], 1 - part[3], 1 - part[1]
+            file = file.with_name(file.name + "-part")
         scene.render.filepath = str(file) + ".exr"
         bpy.ops.render.render(write_still=True)
         a = shoot.read(scene.render.filepath)
@@ -65,6 +70,6 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     out = Path(a[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    more = {k: (v if k == "only" else float(v) if k == "shape" else int(v)) for k, v in (x.split("=") for x in a[2:])}
+    more = {k: (v if k == "only" else [float(q) for q in v.split(",")] if k == "part" else float(v) if k == "shape" else int(v)) for k, v in (x.split("=") for x in a[2:])}
     for name in PLACES if a[0] == "all" else a[0].split(","):
         take(name, out, **more)

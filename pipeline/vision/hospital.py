@@ -757,7 +757,7 @@ def earth(o, walk):
     me = bpy.data.meshes.new("Forecourt • earth")
     me.from_pydata(np.stack([x, y, z], -1).reshape(-1, 3).tolist(), [], faces.tolist())
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-    me.materials.append(M.surface("Garden earth", "rocky_gravel", "b7a488", keep=1.15, relief=1.5, height=0.022, dust=0))
+    me.materials.append(M.surface("Garden earth", "brown_mud_dry", "a8977c", keep=1.0, relief=1.5, height=0.022, dust=0))
     ob = bpy.data.objects.new("Forecourt • earth", me)
     o.group.objects.link(ob)
     return ob

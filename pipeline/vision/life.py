@@ -1433,6 +1433,7 @@ def hedge_leaf():
         t = M.Tree(full)
         g = t.add("ShaderNodeNewGeometry")
         c = t.mix(M.srgb("37452a"), M.srgb("67744a"), g.outputs["Random Per Island"])
+        c = t.mix(c, M.srgb("8c9a4e"), t.ramp(g.outputs["Random Per Island"], 0.80, 0.84))      # this spring's leaves
         c = t.mix(c, M.srgb(DUST), times(t, t.ramp(t.noise(t.place(), 5, 4).outputs[0], 0.4, 0.8), 0.35))
         a, b, m = t.shader(None, 0.42), t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
         t.links.new(c, a.inputs["Base Color"])
@@ -1445,12 +1446,14 @@ def hedge_leaf():
     return pick("Hedge leaf", make)
 
 
-def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
-    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top."""
+def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0, bend=None):
+    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top.
+    bend: how wide its edges are rounded."""
     rnd = np.random.default_rng(seed)
     k = Kit()
     core = dull("Hedge core", "2a3320", 0.95, 0.05, scale=18)
-    k.box(0.03, length - 0.03, -wide / 2 + 0.05, wide / 2 - 0.05, 0.02, high - 0.05, core, 0.10)
+    bend = bend or min(0.24, 0.30 * wide)
+    k.box(0.05, length - 0.05, -wide / 2 + 0.09, wide / 2 - 0.09, 0.02, high - 0.09, core, bend * 0.5)
     look = hedge_leaf()
     # Leaves on each face, by area.
     faces = [((0, -wide / 2, 0), (length, 0, 0), (0, 0, high), (0, -1, 0)), ((0, wide / 2, 0), (length, 0, 0), (0, 0, high), (0, 1, 0)), ((0, -wide / 2, high), (length, 0, 0), (0, wide, 0), (0, 0, 1)),
@@ -1461,14 +1464,18 @@ def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
         count = int(np.linalg.norm(a) * np.linalg.norm(b) * 2600 * thick)
         q = rnd.random((count, 2))
         p = o + q[:, :1] * a + q[:, 1:] * b
-        bulge = 0.030 * np.sin(p[:, 0] * 2.1 + seed) + 0.022 * np.sin(p[:, 0] * 5.3 + p[:, 2] * 4)
+        bulge = 0.030 * np.sin(p[:, 0] * 2.1 + seed) + 0.022 * np.sin(p[:, 0] * 5.3 + p[:, 2] * 4) + 0.016 * np.sin(p[:, 0] * 11.7 + p[:, 1] * 9 + seed) * np.cos(p[:, 2] * 8.3 + p[:, 1] * 5)
         deep = rnd.random(count) ** 1.6 * 0.075 - (rnd.random(count) < 0.06) * rnd.random(count) * 0.07
         at.append(p + n * (bulge - deep)[:, None])
         out.append(np.broadcast_to(n, p.shape))
     at, out = np.concatenate(at), np.concatenate(out).astype(float)
-    # Round the long top edges.
-    over = np.clip(at[:, 2] - (high - 0.10), 0, None) + np.clip(np.abs(at[:, 1]) - (wide / 2 - 0.10), 0, None)
-    at[:, 2] -= np.clip(over - 0.10, 0, None) * 0.45
+    # Shears leave every edge round, along the top and at the ends: what lies beyond the quarter circle is brought back to it, and its leaves face outward there.
+    inner = np.stack([np.clip(at[:, 0], bend, length - bend), np.clip(at[:, 1], -wide / 2 + bend, wide / 2 - bend), np.clip(at[:, 2], None, high - bend)], 1)
+    off = at - inner
+    far = np.linalg.norm(off, axis=1)
+    edge = (np.abs(off) > 1e-4).sum(1) > 1
+    at[edge] = (inner + off / np.maximum(far, 1e-6)[:, None] * np.minimum(far, bend + 0.12 * (far - bend))[:, None])[edge]
+    out[edge] = (off / np.maximum(far, 1e-6)[:, None])[edge]
     n = len(at)
     d = out * 0.7 + rnd.normal(0, 0.55, (n, 3)) + V(0, 0, 0.35)
     d /= np.linalg.norm(d, axis=1)[:, None]
