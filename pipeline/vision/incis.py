@@ -11,7 +11,7 @@ Loose furniture, handles, taps and wiring are chosen from Italian makes of the s
 from math import atan2, cos, hypot, pi, radians, sin
 from math import floor as floor_
 
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import bedding
@@ -55,7 +55,8 @@ def palette():
         skirting=bright.terrazzo("Skirting terrazzo", ("8b8070", ("b9ad98", "6e6455", "a39782", "d4c9b4", "7d7262")), gap=0, chip=0.007),
         grit=bright.terrazzo("Fine terrazzo", ("dcd5c5", ("beb5a5", "ece6da", "c9bfac", "aaa08f", "e5decf")), gap=0, chip=0.0042, rough=0.18),
         counter=bright.terrazzo("Ground terrazzo", ("cfc6b4", ("8d8474", "efe8da", "a99c86", "6b6459", "ddd4c2")), gap=0, chip=0.008, rough=0.16),
-        lining=M.paint("Architrave paint", "d9d2bf", 0.34),
+        lining=M.paint("Architrave paint", "d9d2bf", 0.34), shell=M.paint("Bath outside, oil paint", "dcd8cb", 0.30),
+        dado=M.paint("Bathroom wall, gloss oil paint", "c3ccb9", 0.24), dado_line=M.paint("Bathroom wall, painted line", "7f8f76", 0.30),
         flex=M.paint("Cloth flex", "4a3a2a", 0.85),
         alu=M.paint("Aluminium", "b9bab8", 0.34, 1.0), copper=M.paint("Copper pan", "a65a37", 0.28, 1.0), castiron=M.paint("Cast iron", "242526", 0.52, 0.65),
         blue_rim=M.paint("Blue enamel rim", "27406d", 0.16), straw=M.paint("Rush seat", "b89a5e", 0.8), soap=M.paint("Soap", "c9b07a", 0.45),
@@ -495,46 +496,73 @@ def dresser(h, x, y, z, turn=0.0, w=1.05, mat="kitchen"):
 # Bathroom ----------------------------------------------------------------------
 
 def tub(h, x, y, z, turn=0.0, long=1.53, w=0.64, mirror=False):
-    """An enamelled iron bath against the wall, square at its tap end and round at the foot, on a terrazzo plinth.
+    """A loose bath of cast iron, enamelled inside and painted outside, on four feet: the ordinary Italian bath of the 1930s (Enciclopedia Italiana, "Bagno", 1930).
+    The sheet draws it square at one end and round at the other. The taps come out of the wall near the square end.
 
-    The wall is at v = 0; it runs along +u from the round foot to the square end."""
-    r, top, deep = w / 2, 0.56, 0.40
-    plan = unary_union([Point(r, r).buffer(r, 32), box(r, 0.0, long, w)])
-    with put(h.trim, x, y, z, turn, mirror) as b:
-        b.slab(plan.buffer(-0.035), 0.0, 0.10, "skirting")
-        b.slab(plan.buffer(-0.020).difference(plan.buffer(-0.055)), 0.0999, top - 0.05, "grit")
-    with put(h.pads, x, y, z, turn, mirror) as b:
-        # The rolled rim and the hollow, as rings drawn in from the plan
-        rows = [(-0.012, top - 0.062), (0.004, top - 0.050), (0.010, top - 0.028), (0.004, top - 0.008), (-0.012, top), (-0.040, top + 0.001), (-0.056, top - 0.006), (-0.066, top - 0.028), (-0.080, top - 0.12), (-0.100, top - 0.27), (-0.130, top - deep + 0.05), (-0.165, top - deep + 0.012), (-0.215, top - deep)]
-        rings = []
-        for off, up in rows:
-            q = plan.buffer(off, 32, join_style=1) if off > 0 else plan.buffer(off - 0.05, 32).buffer(0.05, 32)
-            line = q.exterior
-            n, c = 120, q.centroid
-            pts = []
-            for i in range(n):
-                a = 2 * pi * i / n
-                hit = LineString([(long * 0.52, w / 2), (long * 0.52 + 3 * cos(a), w / 2 + 3 * sin(a))]).intersection(line)
-                p = hit if hit.geom_type == "Point" else max(getattr(hit, "geoms", [c]), key=lambda g: g.distance(Point(long * 0.52, w / 2)))
-                pts.append((p.x, p.y, up))
-            rings.append(pts)
+    The wall is at v = 0; the bath runs along +u from the round end, where the back leans, to the square end."""
+    r, top, off_wall = w / 2, 0.55, 0.028
+
+    def ring_(off, down, lean=0.0):
+        """One closed line of the bath, moved in by -off. Every part of the outline keeps its own number of points, so the rows never twist against one another."""
+        R, c, e = r + off, min(0.090, r + off - 0.012), long + off
+        run = lambda p, q, n: [(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n) for k in range(n)]
+        arc = lambda u, v, rad, a, z_, n: [(u + rad * cos(a + (z_ - a) * k / n), v + rad * sin(a + (z_ - a) * k / n)) for k in range(n)]
+        pts = (run((e, r), (e, r + R - c), 8) + arc(e - c, r + R - c, c, 0, pi / 2, 14) + run((e - c, r + R), (r + lean, r + R), 34) + arc(r + lean, r, R, pi / 2, 3 * pi / 2, 56)
+               + run((r + lean, r - R), (e - c, r - R), 34) + arc(e - c, r - R + c, c, -pi / 2, 0, 14) + run((e, r - R + c), (e, r), 8))
+        return [(u, v + off_wall, top - down) for u, v in pts]
+
+    def loft(b, rings, mat, out):
         for a, c in zip(rings, rings[1:]):
             for i in range(len(a)):
                 j = (i + 1) % len(a)
-                b.face([a[i], a[j], c[j], c[i]], "glaze")
+                b.face([a[i], a[j], c[j], c[i]] if out else [a[i], c[i], c[j], a[j]], mat)
+
+    with put(h.pads, x, y, z, turn, mirror) as b:
+        # Rolled rim and hollow
+        rows = [(-0.040, 0.050, 0), (-0.018, 0.045, 0), (-0.004, 0.034, 0), (0.0, 0.020, 0), (-0.005, 0.007, 0), (-0.019, 0.0, 0), (-0.036, 0.002, 0), (-0.048, 0.012, 0), (-0.055, 0.032, 0.002), (-0.062, 0.10, 0.018),
+                (-0.070, 0.18, 0.045), (-0.080, 0.26, 0.082), (-0.096, 0.33, 0.125), (-0.122, 0.375, 0.165), (-0.160, 0.397, 0.200), (-0.205, 0.405, 0.225), (-0.240, 0.4078, 0.235), (-0.275, 0.4090, 0.242), (-0.306, 0.4092, 0.248)]
+        rings = [ring_(*q) for q in rows]
+        loft(b, rings, "glaze", False)
         b.face(rings[-1], "glaze")
+        # The shell outside, one centimetre of iron
+        rows = [(-0.040, 0.0499, 0), (-0.046, 0.070, 0.002), (-0.051, 0.12, 0.016), (-0.058, 0.20, 0.042), (-0.068, 0.28, 0.076), (-0.085, 0.35, 0.118), (-0.113, 0.395, 0.158), (-0.155, 0.415, 0.195), (-0.205, 0.422, 0.222), (-0.240, 0.424, 0.235)]
+        rings = [ring_(*q) for q in rows]
+        loft(b, rings, "shell", True)
+        b.face(list(reversed(rings[-1])), "shell")
+        for u, v in ((0.52, 0.155), (0.52, w - 0.155), (long - 0.20, 0.155), (long - 0.20, w - 0.155)):
+            b.turned(u, v + off_wall, soft([(0, 0), (0.021, 0.0), (0.030, 0.010), (0.030, 0.022), (0.020, 0.036), (0.015, 0.060), (0.020, 0.092), (0.034, 0.122), (0.052, 0.160)], 3), "shell", 28)
     with put(h.fine, x, y, z, turn, mirror) as b:
-        # Taps on the wall over the square end
-        c, up = long - 0.30, 0.80
-        b.turned(long - 0.34, w / 2, [(0.030, top - deep + 0.0012), (0.026, top - deep + 0.004), (0, top - deep + 0.003)], "steel", 28)
-        for e in (-0.075, 0.075):
-            b.tube([(c + e, 0.0, up), (c + e, 0.008, up)], 0.026, "steel", 28)
-            b.tube([(c + e, 0.006, up), (c + e, 0.060, up)], 0.0115, "steel", 18)
-            b.turned(c + e, 0.055, [(0.014, up + 0.004), (0.014, up + 0.024), (0.008, up + 0.030), (0.008, up + 0.046), (0, up + 0.049)], "steel", 22)
+        c, up, m = long - 0.32, 0.79, r + off_wall
+        # Waste, overflow and the chain of the plug; the trap below
+        b.turned(long - 0.27, m, [(0.032, top - 0.4065), (0.028, top - 0.4035), (0.016, top - 0.4045), (0, top - 0.4045)], "steel", 32)
+        b.turned(long - 0.27, m, [(0.019, top - 0.4040), (0.019, top - 0.3960), (0.006, top - 0.3940), (0, top - 0.3930)], "dark", 24)
+        e = long - 0.0665
+        b.tube([(e + 0.006, m, top - 0.105), (e - 0.004, m, top - 0.105)], 0.029, "steel", 32)
+        for k in range(4):
+            a = pi / 4 + k * pi / 2
+            b.tube([(e - 0.0035, m + 0.013 * cos(a), top - 0.105 + 0.013 * sin(a)), (e - 0.0048, m + 0.013 * cos(a), top - 0.105 + 0.013 * sin(a))], 0.0052, "dark", 12)
+        b.tube([(e - 0.006, m, top - 0.128), (e - 0.010, m, top - 0.24), (e - 0.030, m, top - 0.350), (long - 0.17, m, top - 0.394), (long - 0.27, m, top - 0.391)], 0.0021, "steel", 8)
+        b.tube([(long - 0.27, m, top - 0.420), (long - 0.27, m, 0.060), (long - 0.25, m, 0.045), (long - 0.16, m, 0.045), (long - 0.14, m, 0.030), (long - 0.14, m, 0.0)], 0.021, "steel", 20)
+        # Hot and cold on one bar, with a spout that reaches over the rim
+        for k in (-0.075, 0.075):
+            b.tube([(c + k, 0.0, up), (c + k, 0.008, up)], 0.028, "steel", 32)
+            b.tube([(c + k, 0.006, up), (c + k, 0.075, up)], 0.0120, "steel", 20)
+            b.turned(c + k, 0.070, [(0.015, up + 0.002), (0.015, up + 0.026), (0.009, up + 0.032), (0.009, up + 0.048), (0.004, up + 0.051), (0, up + 0.051)], "steel", 24)
             for a in (0.3, 0.3 + pi / 2):
-                b.tube([(c + e - 0.030 * cos(a), 0.055 - 0.030 * sin(a), up + 0.042), (c + e + 0.030 * cos(a), 0.055 + 0.030 * sin(a), up + 0.042)], 0.0062, "steel", 12)
-        b.tube([(c - 0.075, 0.052, up), (c + 0.075, 0.052, up)], 0.0115, "steel", 18)
-        b.tube([(c, 0.052, up), (c, 0.110, up + 0.004), (c, 0.142, up - 0.008), (c, 0.150, up - 0.045)], 0.0105, "steel", 18)
+                b.tube([(c + k - 0.031 * cos(a), 0.070 - 0.031 * sin(a), up + 0.043), (c + k + 0.031 * cos(a), 0.070 + 0.031 * sin(a), up + 0.043)], 0.0064, "steel", 14)
+        b.tube([(c - 0.075, 0.068, up), (c + 0.075, 0.068, up)], 0.0120, "steel", 20)
+        b.tube([(c, 0.068, up), (c, 0.120, up + 0.006), (c, 0.158, up + 0.002), (c, 0.176, up - 0.016), (c, 0.180, up - 0.046)], 0.0110, "steel", 20)
+
+
+def duckboard(h, x, y, z, turn=0.0, long=0.72, w=0.42):
+    """A slatted board of beech to step out on to."""
+    with put(h.wood, x, y, z, turn) as b:
+        for u in (-long / 2 + 0.09, long / 2 - 0.09):
+            b.cube(u - 0.016, -w / 2 + 0.01, 0.0, u + 0.016, w / 2 - 0.01, 0.020, "oak")
+        n = 6
+        for k in range(n):
+            v = -w / 2 + (w - 0.052) * k / (n - 1)
+            b.cube(-long / 2, v, 0.0199, long / 2, v + 0.052, 0.036, "oak")
 
 
 def basin(h, x, y, z, turn=135.0, r=0.235):
@@ -814,10 +842,12 @@ def furnish(h, z, T, L):
     basin(h, 14.945, 10.245, z)
     over_basin(h, Path.poly([(15.20, 10.50), (15.20, 8.42)]), 0.255, z)
     closet(h, 14.02, 10.50, z, 180)
-    f = h.fine
-    f.slab(box(15.180, 8.42, 15.20, 10.50), z + 0.56, z + 1.02, "grit")                          # a strip of ground terrazzo where water splashes: the contract rules out tiles
-    f.slab(box(14.56, 8.42, 15.181, 8.440), z + 0.56, z + 1.02, "grit")
-    f.slab(box(14.62, 10.480, 15.181, 10.50), z + 0.56, z + 1.02, "grit")
+    duckboard(h, 14.33, 9.02, z + 0.001, 90)
+    # The contract rules out tiles, so the walls are painted in gloss oil paint as high as the sill of the round window, with a line along the top
+    for q in (box(15.1965, 8.42, 15.20, 10.50), box(14.47, 8.42, 15.197, 8.4235), box(13.50, 10.4965, 15.197, 10.50), box(13.50, 8.42, 13.5035, 10.497)):
+        h.pads.slab(q, z + 0.02, z + 1.27, "dado")
+    for q in (box(15.1960, 8.42, 15.20, 10.50), box(14.47, 8.42, 15.1965, 8.4240), box(13.50, 10.4960, 15.1965, 10.50), box(13.50, 8.42, 13.5040, 10.4965)):
+        h.pads.slab(q, z + 1.27, z + 1.285, "dado_line")
     # Kitchen
     range_(h, 22.775, 8.30, z, 180, 1.15, 0.80, L - z, True)
     sink(h, 23.765, 8.30, z, 180, 0.72, 0.48, 0.115, down=0.03)
@@ -852,5 +882,5 @@ def furnish(h, z, T, L):
     h.table(12.3, 4.45, z, 0.7, 0.7, round_=True, mat="joinery", high=0.72)
     h.chair(11.65, 4.50, z, -80, "joinery", "joinery")
     h.chair(13.0, 4.40, z, 100, "joinery", "joinery")
-    for x, y, q in ((15.95, 4.98, 0.15), (16.35, 0.52, 0.125), (18.14, 3.16, 0.17), (10.1, 5.08, 0.17)):
+    for x, y, q in ((15.95, 4.98, 0.15), (16.35, 0.41, 0.105), (18.14, 3.16, 0.17), (10.1, 5.08, 0.17)):
         h.pot(x, y, z - 0.004, q)

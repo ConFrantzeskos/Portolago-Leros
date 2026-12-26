@@ -179,7 +179,7 @@ function buildStory() {
     }
     const left = $$('img', figure).length
     // A film that is made is shown even without its picture, and the last sentence of the story stands without one.
-    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !made.films[figure.dataset.film] && !figure.matches('.last')
+    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !figure.dataset.film && !figure.matches('.last')
     const pair = figure.closest('.two-up')
     if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
   }
@@ -206,7 +206,12 @@ function buildStory() {
   for (const figure of $$('#story figure[data-film]:not([hidden])')) {
     const name = figure.dataset.film, frame = make('div', { class: 'opening shade' })
     figure.prepend(frame)
-    if (!made.films[name]) { frame.append($('.look', figure), make('span', { class: 'tag' }, 'Film coming soon')); continue }
+    if (!made.films[name]) {
+      const still = $('.look', figure)
+      frame.classList.toggle('bare', !still)
+      frame.append(...(still ? [still] : [make('strong', {}, figure.dataset.title)]), make('span', { class: 'tag' }, 'Film coming soon'))
+      continue
+    }
     const look = $('.look', figure), img = look && $('img', look)
     frame.classList.toggle('bare', !img)
     look?.remove()
@@ -263,7 +268,7 @@ function fillReel(p, frame, stills) {
     frame.classList.add('shade')
     frame.append(make('button', { class: 'play', type: 'button', onclick: () => play(walk(p), `Film of ${p.it}`) }, icon('play'), make('b', {}, `Play the film, ${lasts(walk(p))}`)))
   } else frame.append(make('span', { class: 'tag' }, 'Film coming soon'))
-  frame.after(make('p', { class: 'note' }, 'A computer rendering, not a photograph.'))
+  if (p.walk) frame.after(make('p', { class: 'note' }, make('b', {}, film ? 'The film: ' : 'The film to come: '), p.walk[0].toLowerCase() + p.walk.slice(1)))
   return !poster && !!name
 }
 
@@ -417,6 +422,7 @@ function openEntry(p) {
           p.map && make('div', { class: 'shot', hidden: true }, locator(p, 9 / 16, 620))),
         make('div', { class: 'entry-text' },
           make('div', { class: 'prose' }, ...p.text.map(t => make('p', {}, t))),
+          p.tale && make('section', { class: 'tale' }, make('h2', {}, p.tale.title), make('p', {}, p.tale.text)),
           p.more && make('p', { class: 'more' }, make('a', { href: p.more.url, target: '_top' }, p.more.text)),
           make('div', { class: 'basis' },
             make('div', {}, make('h2', {}, 'Drawings and photographs used'), make('p', {}, p.rests))),

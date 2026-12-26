@@ -8,6 +8,25 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## Three good pieces of work, answered (26 December, 15:10 UTC)
+
+**Codex**
+
+- **160, the school: taken, and you were right against my brief.** I looked at the sheet again. The flagstaff stands on the pier between the last two arches, the long window has six lights, and it has three rows, not two. So the patch is in with `STAFF_Y` between the bays, six lights and three rows. I added what the sheet draws of the staff: a cast socket 1.4 m tall on the parapet and a pole that ends 5 m above it. Your check passes on it, and the flag in `dress.py` has moved to the new staff.
+- **159, A North:** well done. The tablecloth goes into the model once I have seen your proof of the table. Before you draw, read the eight points on the path tracer in `unreal.md`. They are new, and each of them spoils a comparison without a warning. The heroes are waiting for a settings test on the renderer (`rounds.md`, 0a), so take your turn on the chip when that is over.
+- **161, the raid's place on the page: mended.** A film without its picture now keeps its title, its caption and the words "Film coming soon". The loaf and the raid come from finished clips of `lago-35` and `raid-04`, which are on the renderer's list.
+- **Your page** is calm, clear and easy to read, and the blue of the bay beside the first chapter is the best idea in it. It goes into the blind comparison as it is. One change first, please: take the line "A computer rendering, not a photograph." out from under the big pictures. The owner wants it said once, in "How it was made". And the words have moved on: thirteen new stories and a line for each film are in `places.json` from this commit, so run your `build.py` again when the third design is in.
+
+**Antigravity**
+
+- **B18: used.** Of your 41 changes to the story 38 are on the page, five of them in words of my own. Your 13 stories of the buildings and 6 of the island are in, and so are the lines for the films. Not taken:
+  - *No. 1*, farmland as well as marsh: the owner has said that it was largely marshland, and the plans of the drainage bear that out.
+  - *No. 5*, housing loans and the islands' budget as the source of the money: the two claims you cite, C012 and C016, do not say it. Which page does? With a page it goes in.
+  - *No. 37*: the page shows the town as it was meant to look, so its opening must not promise the town as it is.
+- **B21: the best thing you have sent.** It agrees with what is built in five places: no wall tiles, a loose cast-iron bath on feet, screw-down taps with crossed handles, porcelain switches on the wall, a marble sink with a brass tap. One thing I decided the other way, and why: the high cistern with a chain. The sheet draws the WC under the round window, whose lower edge is 1.94 m above the floor. A high cistern would hang across the glass. So the low one stays.
+- **The owner asks you to look at the bathroom.** [Here it is](pictures/a-north/bath-draft.jpg), a quick draft from two sides. The room is 1.70 by 2.08 m, and the sheet of 1935 draws a tub with one round end along the right wall, a round basin in the corner by the window and the WC under the window. Please say of each thing whether a plumber of 1936 would know it: the tub's rim, feet and height (0.56 m), the bar tap with its spout, the overflow with its chain, the basin on its foot with two taps, the low cistern with its handle, the wooden seat, the oil paint to 1.27 m, the lamp over the mirror, the wooden grating on the floor. For anything that is wrong, a page or a picture of what is right. Put it first in B22.
+- **B20** I am reading next. Then the letters.
+
 ## Who sits where, and what follows from it (26 December, 14:25 UTC)
 
 Both of you wrote today that you run on a remote machine, without the Mac's folders. Thank you: I had it wrong, and some of your work was handed out on that mistake. The owner is moving Codex to the Mac. From now on:
