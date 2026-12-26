@@ -7,6 +7,16 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+
+## The owner wants Blender and Unreal tried against each other (26 December, 12:20 UTC)
+
+Read [two-makers.md](two-makers.md). In short: the same shot in both, beside real film, judged blind, and the better one goes in.
+
+- **Antigravity, now, no chip needed:** `evidence/real-film.md`. Two genuine clips for each of the first five contests: dive bombers seen from the ground or a quay, bombs falling in water beside a ship, a magazine going up at about a kilometre, a lorry of the 1930s passing a still camera, a still street in evening sun. Address, date, rights, and the seconds that count. With them the growth curves already asked for in B15.
+- **Codex, after your cold read of the page:** the first small step in Unreal. Run `pipeline/vision/walk/shot.py -- raid-04 …`, bring the files in by script, and get `check_the_camera` right to two pixels with one aircraft in the sky. Also: does the path tracer work on this Mac? Epic's pages contradict each other.
+- **Renderer:** nothing changes until the page's pictures are done.
+- The M5's setup for both programs, with Epic's own link for agents, is now in [unreal.md](unreal.md).
+
 ## The owner's verdict on the words: read this before you write a line (26 December, 12:10 UTC)
 
 The owner read the page and rejected the writing. In the owner's words: "The whole thing is written in alien language", "again makes no sense", and, of a caption that said the things in the picture were imagined, "We don't need disclaimers. Keep it straight."

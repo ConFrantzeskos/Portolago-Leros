@@ -10,7 +10,9 @@ From Epic's own documentation, read on 26 December 2026. The addresses are at th
 
 **Blender stays the one true model. Unreal gets copies.** Every wall, plant and lamp is made and corrected in `pipeline/vision`, in git. The engine's project is filled by script from there and can be thrown away and filled again. Nothing is ever corrected in both places.
 
-**Finished photographs and films come from Blender.** Unreal's own renderer of that kind, the path tracer, asks for a graphics card with DirectX ray tracing, which no Mac has. In Unreal on a Mac the light is Lumen's, which is an approximation made for speed. So: Blender for everything that is looked at, Unreal for everything that is walked through.
+**Finished photographs come from Blender. Film shots go to whichever makes the better one.** On 26 December the owner asked for both to be tried, shot against shot: [two-makers.md](two-makers.md) says how. Blender follows the light by path tracing, without short cuts. Unreal on a Mac lights with Lumen, an approximation made for speed, and is strong where things burn, smoke and move fast.
+
+Unreal has a path tracer too. Epic's pages disagree about it on a Mac: its own page asks for Windows and a card with DirectX ray tracing, the table of features by rendering path counts macOS in. **Try it on the M5 and write down which is true.** It decides how far Unreal can go here.
 
 | On Apple silicon | State, in Epic's words | What we do |
 |---|---|---|
@@ -40,13 +42,14 @@ From Epic's own documentation, read on 26 December 2026. The addresses are at th
 - **Walls go in pieces.** Lumen's software tracing wants walls, floors and ceilings as separate meshes and no wall thinner than 10 cm, or light leaks in. Our buildings have all their walls in one mesh. The export has to cut them, by storey and by room.
 - **Our materials don't cross.** They are nodes that only Blender reads. Each is baked once to pictures, and one parent material in the engine takes them all. Epic's normal maps have the green channel the other way up from Blender's.
 - **No collision from the full mesh** where a simple shape will do.
+- **Smoke made in Blender can't be brought in on a Mac.** Epic's page says that import of its files (VDB) works in Windows and Linux editors only. Smoke for Unreal has to be made in Unreal.
 - Glass can't be Nanite. Leaves cut out by a mask can. At most 16 million instances may be loaded at once, which is far above what we need.
 
 **What is not backed up.** The engine's project is not in git, and doesn't need to be as long as every step is a script. If something in it can't be made by script, say so at once.
 
 **Later, not now.** To give visitors with Windows a program, the last step needs a Windows computer with a good graphics card. That is a question for the owner once the trial has answered its four.
 
-Sources: [macOS requirements](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine), [Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor), [path tracer](https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine), [Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine), [Lumen](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine), [Python](https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python), [imports by script](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine). That 5.8 leaves the link off at start is from [a guide](https://better-design.com/blog/unreal-mcp), not from Epic. One mesh and a list of its places is also what [this pipeline guide](https://www.strayspark.studio/blog/blender-5-to-unreal-engine-57-asset-pipeline-2026) advises.
+Sources: [macOS requirements](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine), [Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor), [path tracer](https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine), [features by rendering path](https://dev.epicgames.com/documentation/en-us/unreal-engine/supported-features-by-rendering-path-for-desktop-with-unreal-engine), [smoke volumes](https://dev.epicgames.com/documentation/en-us/unreal-engine/sparse-volume-textures-in-unreal-engine), [Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine), [Lumen](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine), [Python](https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python), [imports by script](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine). That 5.8 leaves the link off at start is from [a guide](https://better-design.com/blog/unreal-mcp), not from Epic. One mesh and a list of its places is also what [this pipeline guide](https://www.strayspark.studio/blog/blender-5-to-unreal-engine-57-asset-pipeline-2026) advises.
 
 ## What the trial has to answer
 
