@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import bpy
+import bmesh
 import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
@@ -51,6 +52,11 @@ def called(name):
 def paint(o, detail):
     """Bake each corner's own colour and roughness, so that no material has to cross. Returns the mean of each paint."""
     me = o.data
+    b = bmesh.new()                                                   # the engine shows a face from its front only: turn every part outward (found on the M5)
+    b.from_mesh(me)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    b.to_mesh(me)
+    b.free()
     if detail and len(me.polygons) < 60000:                           # patterns are painted, not modelled: they need corners to sit on
         m = o.modifiers.new("Finer", "SUBSURF")
         m.subdivision_type, m.levels, m.render_levels = "SIMPLE", detail, detail

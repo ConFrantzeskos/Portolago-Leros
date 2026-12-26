@@ -148,10 +148,10 @@ FILM = [
     dict(shot="lago-12", site="market", seconds=8, keys=[(0, (-8.5, -34.0, 0.55), (-17.2, -8.0, 9.6), 24), (8, (-8.9, -33.0, 0.55), (-17.2, -8.0, 9.6), 24)], hour=10.3, sky="high", count=2,
          cast=[dict(who="soldier", take=W1, path=[(-4, -25), (-16, -23)]), dict(who="soldier2", take=W2, path=[(-3.4, -24.2), (-15.4, -22.2)], start=.5), dict(who="wife_white", take=W4, path=[(-22, -24.5), (-11, -25.5)]), dict(who="girl", take=W3, path=[(-22.8, -25.2), (-11.8, -26.2)], start=.3)],
          text=[(1, 6.5, "The market was finished in 1936. Its clock tower also holds a water tank.", "F22")]),
-    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.79, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=0.3, count=8, floor=2.12, gloss=0.6,
+    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.79, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=-0.1, count=8, floor=2.12, gloss=0.6,
          cast=[dict(who="she", take="16_31", path=[(10.79 * cos(radians(a)), 10.79 * sin(radians(a))) for a in range(218, 290, 4)])],
          text=[(1.5, 8.5, "Inside the market, sixteen columns stand in a ring around a garden that is open to the sky.", "F25")]),
-    dict(shot="lago-14", site="market", seconds=7, keys=RING, hour=11.6, sky="high", trim=0.8, count=1, floor=2.12, gloss=0.6,
+    dict(shot="lago-14", site="market", seconds=7, keys=RING, hour=11.6, sky="high", trim=0.4, count=1, floor=2.12, gloss=0.6,
          cast=through(("sailor_navy", W1, 1.6, 0.0), ("sailor_navy_tall", W2, 1.3, 0.75), ("airman", W3, -1.6, 0.2), start=0.6)
          + [dict(who="officer_dark", take=W3, path=[(-1.9, -20.0), (-1.5, -13.0), (1.6, -10.6), (6.4, -8.0)]), dict(who="wife_blue", take=W4, path=[(-1.2, -20.6), (-0.8, -13.4), (2.0, -11.3), (6.9, -8.8)], start=.5),
             dict(who="wife_print", take="40_11", hold=True, face=300, path=[(7.6, -9.6)]), dict(who="widow", take="40_12", hold=True, face=240, path=[(9.2, -7.6)])],
@@ -179,7 +179,7 @@ FILM = [
     # War ---------------------------------------------------------------------------------------------------------------
     dict(shot="lago-26", join="dip", site="church", seconds=9, day="1940-10-20", keys=[(0, (-10.0, -21.6, 1.35), (2.4, 2.0, 9.0), 20), (9, (-10.9, -20.7, 1.35), (2.3, 2.0, 9.0), 20)], hour=15.3, sky="high", count=4, **COOL,
          text=[(1, 8.3, "Italy was now at war with Britain. In October 1940 British bombs hit the church. An Italian report gave 34 dead in the raid.", "F80")]),
-    dict(shot="lago-27", join=1.0, site="villa-03", seconds=9, day="1943-09-08", keys=[(0, (25.12, 1.56, 1.50), (24.09, 4.10, 1.60), 48), (9, (25.02, 1.80, 1.50), (24.06, 4.10, 1.60), 48)], hour=18.35, sky="dusk", lamps=1.0, trim=-0.8, count=4, sea=0.0, wind=0.0, focus=(4.0, 2.55), smoke=(24.598, 2.684, 1.402),
+    dict(shot="lago-27", join=1.0, site="villa-03", seconds=9, day="1943-09-08", keys=[(0, (25.12, 1.54, 1.52), (24.09, 4.06, 1.62), 48), (9, (25.02, 1.78, 1.52), (24.06, 4.06, 1.62), 48)], hour=18.35, sky="dusk", lamps=1.0, trim=-0.8, count=4, sea=0.0, wind=0.0, focus=(4.0, 2.55), smoke=(24.598, 2.684, 1.402),
          text=[(1, 8.3, "On 8 September 1943 the radio announced that Italy had stopped fighting the Allies. The church bells rang until late.", "F81")]),
     dict(shot="lago-28", site="market", like="lago-14", seconds=8, day="1943-09-20", keys=RING, hour=10.2, sky="high", trim=0.65, count=1, floor=2.12, gloss=0.6, **COOL,
          cast=through(("british", W1, 1.8, 0.0), ("british2", W2, 1.5, 0.8), ("sailor_blue", W3, -0.6, -0.1), ("soldier2", W4, -0.9, 0.7), start=0.6)

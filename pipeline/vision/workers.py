@@ -353,6 +353,7 @@ def build(key="workers-11"):
     kind, seed = KIND[key]
     make = MAKE[kind][0]
     h = Home(f"Case operaie type {kind}", palette(**PAINT[key]), 30 + int(key[-2:]))
+    h.splash = "tiled"
     h.whole = None
     make(h) if kind == "1" else make(h, seed)
     villas.garden(h, key)

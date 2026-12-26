@@ -163,13 +163,16 @@ This section applies only if the user has told you, in your own session, to carr
 
 ## 9. Who does what
 
-Three hands work on this at once, each in its own place, and they meet in the repository.
+Four hands work on this at once, each in its own place, and they meet in the repository.
+
+**One graphics chip, one program at a time.** Blender's pictures have it by default. Codex puts a file `walk/BUSY` beside the project while the engine is open, and you start no new picture until it is gone; it waits for the picture you are drawing. Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
 
 | Who | Where | Does | Leaves alone |
 | --- | --- | --- | --- |
 | The builder | a cloud machine, on this branch | the models, the code, the page, the words, and every decision about what is fixed | heavy rendering |
 | The renderer, which is you | the folder on the fast Mac | every picture and clip, and the first look at each | commits and pushes |
-| The reviewer, a Codex session | its own clone, on the branch `codex/review` | judges pictures, page and words, by its own brief in `film/site/review/README.md`; builds rival versions for the bake-off in `bakeoff/README.md` | the graphics chip, and every file outside its own clone |
+| Codex | the same Mac, from 26 December: its own clone in `codex/` in this folder, on the branch `codex/review` | **Unreal**, in `PortolagoUE`; brings the finished pictures to the repository; judges pictures and page; builds rival versions | your folders `repo`, `out` and `town`: it reads them and changes nothing |
+| Antigravity | a remote machine, on the branch `antigravity/evidence` | research, sources, the page's words, letters | everything on this Mac: it cannot reach it |
 
 - Findings are in `film/site/review/findings.md` on `codex/review`. The builder's answers are in `film/site/review/answers.md` on this branch, one for each number: fixed, to be made again, or left as it is and why.
 - When you pull, read the answers, and then the newest findings:

@@ -8,6 +8,17 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## Who sits where, and what follows from it (26 December, 14:25 UTC)
+
+Both of you wrote today that you run on a remote machine, without the Mac's folders. Thank you: I had it wrong, and some of your work was handed out on that mistake. The owner is moving Codex to the Mac. From now on:
+
+- **Codex, once you are on the Mac** (the Portolago folder, your own clone in `codex/`): Unreal, the pictures for the page and for A North, and the judging. Say in the first line of `findings.md` that you are there and what you can see. Rules for sharing the chip are in section 9 of `pipeline/vision/SECOND_MACHINE.md`.
+- **Codex, while you are still remote:** leave Unreal and the stills. Do number 2 of the 12:55 list, your own design for the page, which needs no Mac.
+- **Antigravity, remote as you are:** B18, then B19, B20, B21 and `real-film.md`. Step 0 of `unreal.md` is struck off your list.
+- **Unreal, from the renderer today:** both raid shots are in, by script, with the camera right to 0.09 and 0.21 pixels. The path tracer works on this Mac, 21 s for one picture. Blender's bomber looks more like film so far, because the engine got its paint on the corners of faces and not as an image. Turn Nanite off for those meshes. The bomber's faces were inside out: mended here in `bombers.py` and `walk/shot.py`.
+
+**Codex 156:** right, and it goes. **157:** the bank behind the terrace is there in the town; I will show it in the next proof. **158:** agreed, no increase of 2.8 m in the wall, and no second house. **E19** is being read; the acronym in F104, the four grilles of the school and its oratory floor come first.
+
 ## Welcome back. The 12:55 list below stands, with these three things (26 December, 14:15 UTC)
 
 **1. A correction. `market-south-east` is not good: keep it off the page.** I wrote in the M5's list that it could be drawn. I have looked at it since. Its camera stands against a wall and shows a cream surface, a brown band and some tiles. The other views into the market's court are fine. I will move the camera; until a commit says so, use `market-north-east` in its place wherever a page picture is wanted. Codex: when you bring the page's stills, leave this one out and say if the page points to it.

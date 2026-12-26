@@ -1855,8 +1855,8 @@ def build(names):
                 ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
             if not made.get("only"):
                 floors.append((plan, ground))
-                if p.get("sunk"):
-                    deep.append(plan)            # a terrace with walls of its own that go down to the lower ground
+                if p.get("sunk") or p.get("founded"):
+                    deep.append(plan)            # its own walls go down to the lower ground
             ground = ground - p.get("sunk", 0.0)        # earth that must stay well below a paved terrace
             foot = np.zeros_like(field.dry)
             for o in objects:
@@ -1917,7 +1917,9 @@ def build(names):
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
                 field.kind["bed"] |= field.cells(q)
-                beds.append((q, p["level"] + 0.03))
+                c, fall = q.representative_point(), getattr(model, "fall", None)
+                c = m.inverted() @ Vector((c.x, c.y, 0))
+                beds.append((q, p["level"] + 0.03 + (fall(key, c.x, c.y) if fall else 0.0)))
             views = {k: dict(v, at=survey.eye(key, v["at"]), to=survey.true(key, v["to"])) for k, v in model.VIEWS.items() if v.get("site", key) == key}
             own = [dict(s, keys=[(k[0], survey.eye(key, k[1]), survey.true(key, k[2]), *k[3:]) for k in s["keys"]]) for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
             sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)
