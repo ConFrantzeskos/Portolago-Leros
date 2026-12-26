@@ -106,6 +106,17 @@ def prepare(name, folder):
     return info, clean
 
 
+def seen(up):
+    """How much of its colour the sky keeps, and how much brighter it is, as the camera sees it with the sun so many degrees up.
+
+    Measured on daylight photographs of Leros. Against white plaster or pale cement in the sun the sky stands at 0.30 to 0.45, most often,
+    and at 0.6 near the horizon on the sun's side; its colour is half to two thirds of full strength. That is the sky as it was photographed
+    for us, nearly untouched. Once it was thinned to 0.72 and lifted by 1.70 at every hour. By day it then stood at 0.7 to 1.0, and white
+    buildings looked grey before it. Towards evening the lens faces the light, and the paler sky is right."""
+    k = min(max((up - 8) / 14, 0.0), 1.0)
+    return 0.72 + 0.28 * k, 1.70 - 0.62 * k
+
+
 def setup(scene, folder=None):
     """Make one photographed sky and one sun, which light() then sets."""
     w = bpy.data.worlds.new("Aegean sky")
@@ -131,9 +142,9 @@ def setup(scene, folder=None):
     l.new(tint.outputs[2], plain.inputs["Color"])
     l.new(ray.outputs["Is Camera Ray"], see.inputs[0])
     l.new(plain.outputs[0], see.inputs[6])
-    # A photographed blue sky is paler than it measures, because the lens and the air between add light.
+    # A photographed blue sky is paler than it measures, because the lens and the air between add light. seen() says by how much.
     pale = n.new("ShaderNodeHueSaturation")
-    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", 0.72, 1.70
+    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", *seen(90)
     l.new(tint.outputs[2], pale.inputs["Color"])
     l.new(pale.outputs[0], see.inputs[7])
     l.new(see.outputs[2], n["Background"].inputs[0])
@@ -166,9 +177,9 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
     here = degrees(np.arctan2(cos(radians(b)), sin(radians(b))))
     n["Turn"].inputs["Rotation"].default_value[2] = radians(180 - info["az"] - here)
     e_sky = float(np.array(info["sky"]) @ LUM)
-    seen = float(np.array(info["sun"]) @ LUM) * sin(radians(max(info["up"], 1))) / e_sky
+    shone = float(np.array(info["sun"]) @ LUM) * sin(radians(max(info["up"], 1))) / e_sky
     clear, colour = clear_sun(up)
-    ratio = min(seen, clear) * sun if up > 0 else 0.0
+    ratio = min(shone, clear) * sun if up > 0 else 0.0
     k = pi / (e_sky * (1 + ratio))
     n["Background"].inputs[1].default_value = k
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")
@@ -176,6 +187,9 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
     o.rotation_euler = Vector((sin(r) * cos(a), cos(r) * cos(a), sin(a))).to_track_quat("Z", "Y").to_euler()
     o.data.color = tuple(colour / colour.max())
     o.data.energy = float(k * ratio * e_sky / sin(a) * colour.max())
+    for key, value in zip(("Saturation", "Value"), seen(up)):
+        if abs(n["Seen"].inputs[key].default_value - value) > 1e-6:
+            n["Seen"].inputs[key].default_value = value
     veil.tune(scene, name, air)
     v = scene.view_settings
     v.view_transform, v.look, v.exposure = "AgX", "AgX - Medium High Contrast", exposure
