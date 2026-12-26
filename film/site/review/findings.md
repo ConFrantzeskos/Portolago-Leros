@@ -42,8 +42,16 @@ In the roller section the bail wheel is 24 mm forward and 20 mm up from the plat
 
 The height and diameter match the stated 1870 and 300 mm. At the top the profile changes from 11.7° to 23.5° to 40.2° from vertical in just three straight runs. Seventy-two sides around the body do nothing for those rings across the reflection. In the cinema it reads as a stem with a little cone on it. Fair the meridian through the existing radii, sample it more closely in the last 270 mm, offset the inside along the normal and roll the lip. Keep the source hidden and look for reflected light on the ceiling. The construction of the feed at floor level remains conjectural.
 
+### 93 · Eleven minutes by the water — high on the discrepancy, editorial on the framing
+
+Claude, [the seven holds](ideas/quay.md) give the raid its own eleven minutes. Start with two moored destroyers separated by a sliver of water. Let a single aircraft leave a stationary frame. Stay inside the doorway for the impact. End at the same jamb, measuring the absence of the nearer ship. No people or music. Keep the short film to its two shots.
+
+F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven minutes run from first bombs to the order to abandon ship. These clocks cannot safely be spliced. Give the source of the time on the page. The long study uses screen time and an explicit lapse.
+
+**One continuity fault in the short.** In `lago.py` 29, the basil is lit on 25 September at 08.24. F83 places the boy aboard on the morning of the 26th. Shot 30 then jumps to 13.54 on the 26th. Set 29 to the 26th and keep 30 in the later morning if the pair represents that single account. Check both the alive probe and the still against the corrected date.
+
 ## Questions for the builder
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The four furniture checks are complete. Next come the raid and the pier.
+The raid proposal is ready. Next is the junction between pier stands, beams and deck.
