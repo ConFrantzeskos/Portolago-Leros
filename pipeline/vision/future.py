@@ -2,11 +2,13 @@
 
 Call querini(sites['querini']['matrix'], top=top) from a build.
 top(x,y) returns the surveyed road in town coordinates.
-Omit the matrix for the individual parcel. No property of an original object,
-camera, light, material, sky or drawing is set here. Call show(False) for 1938.
+Omit the matrix for the individual parcel. The only change to existing objects is reversible visibility of period props.
+Build after the market and court trees have been placed. Call show(False) for 1938.
 """
 from math import atan2, sin, cos, pi
 import random
+import re
+import json
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -17,12 +19,21 @@ GROUP = 'Lakki • possible summer • Via Querini'
 COURT = 'Lakki • possible summer • Mercato'
 
 
+def visibility(group, on):
+    group.hide_render = group.hide_viewport = not on
+    for name, render, viewport in json.loads(group.get("stood_here", "[]")):
+        o = bpy.data.objects.get(name)
+        if o is not None:
+            o.hide_render = on or render
+            o.hide_viewport = on or viewport
+
+
 def show(on=True):
-    """Show or hide all new furniture and night lights, leaving the building alone."""
+    """Restore the original state even when a historic fixture started hidden."""
     for key in (COURT, GROUP):
-        c = bpy.data.collections.get(key)
-        if c is not None:
-            c.hide_render = c.hide_viewport = not on
+        group = bpy.data.collections.get(key)
+        if group is not None:
+            visibility(group, on)
 
 
 def lit(name, rgb, strength):
@@ -184,7 +195,7 @@ def querini(matrix=None, top=None, enabled=True, rooms=None):
     """
     import dress
     if GROUP in bpy.data.collections:
-        show(enabled)
+        visibility(bpy.data.collections[GROUP], enabled)
         return bpy.data.collections[GROUP]
     if not enabled:
         return None
@@ -309,9 +320,9 @@ def counter(p, rng):
     """
     k=life.Kit()
     cap=M.surface('Lakki • cast glass, honed','marble_01','577769',.15,.04,.00018,rough=.18)
-    tiles=[M.paint('Cast glass '+str(i),c,.185) for i,c in
+    tiles=[M.paint('Cast glass '+str(i),c,.128) for i,c in
            enumerate(['1a443b','1e594c','1e4d44','2b6152','316859','356d63'])]
-    wash=lit('Recessed strip',(1,.64,.32),1.4)
+    wash=lit('Recessed strip',(1,.64,.32),.33)
     def arc(a,b,section,look,n=9):
         k.grid([[polar(t,r,z) for r,z in section] for t in np.linspace(a,b,n)],look,round=True)
         for t,flip in [(a,False),(b,True)]:
@@ -350,19 +361,60 @@ def bottle(p,style):
     k.turned([(0,.01),(.032,0),(.036,.006),(.037,.189),(.034,.204),
               (.016,.231),(.013,.25),(.013,.299),(.015,.30),(.015,.31),(.011,.31),
               (.01,.25),(.033,.188),(.032,.018),(0,.019)],glass,n=24)
-    k.turned([(.0375,.052),(.0375,.14)],p['linen'] if style==1 else p['bone'],n=24)
-    k.turned([(.0378,.06),(.0378,.064)],p['ribbon'],n=24)
+    if style!=2:
+        k.turned([(.0375,.052),(.0375,.128+.04*style)],p['linen'] if style else p['bone'],n=24)
+        k.turned([(.0378,.06),(.0378,.064)],p['ribbon'],n=24)
     return k.mesh('Open wine')
 
 
-def roundel(p):
-    # Paper caught by the edges of a small circular table with a weighted base.
+def lamp_post(p):
+    """Table-sized rose on the bar, a narrow spun dish, a glowing opal lens."""
     k=life.Kit()
-    k.turned([(0,0),(.208,0),(.217,.018),(.09,.037),(.036,.066),(.036,.703),(.205,.718),
-              (.383,.718),(.39,.738),(.389,.749),(0,.749)],p['frame'],n=42)
-    k.grid([[(u*.39,v*.39,.75+.001*sin(v*21+u*12)) for u in np.linspace(-1,1,18)]
-            for v in np.linspace(-1,1,18)],p['linen'])
-    return k.mesh('Paper on the table')
+    k.turned([(0,0),(.105,0),(.084,.011),(.029,.034),(.016,.081),(.012,1.26),
+              (.025,1.273),(.075,1.29),(.13,1.28)],p['brass'],n=24)
+    k.turned([(.178,1.297),(.134,1.362),(.081,1.392),(.035,1.394),(0,1.396)],
+             p['frame'],n=36)
+    k.turned([(0,1.201),(.062,1.211),(.115,1.239),(.164,1.275),(.177,1.298),(0,1.301)],
+             p['light'],n=40)
+    return k.mesh('Reading lamp • spun brass')
+
+
+def linen_jacket(p):
+    """A sleeve hanging from a folded jacket laid over a stool."""
+    k=life.Kit()
+    cloth=life.canvas('Tailored linen','ae9c81')
+    def drape(u,v):
+        t=max(0, v-.57)
+        return (.198*u+.02*sin(v*5), -.155+.57*v-.51*t+.015*sin(9*u+v*6),
+                .776+.025*sin(u*5.8+v)**2-1.1*t+.007*sin(u*21+v))
+    k.grid([[drape(u,v) for u in np.linspace(-1,1,37)] for v in np.linspace(0,1,34)], cloth)
+    k.tube([drape(u,1.) for u in np.linspace(-1,1,43)],.0024,cloth,6)
+    k.tube(life.spline([(-.15,.03,.79),(-.1,.22,.81),(.04,.257,.55),(.1,.22,.19)],36),
+           .053,cloth,12,flat=.55,up=(0,1,0))
+    for i in range(3):
+        k.tube([(.08,.235,.232+i*.014),(.08,.25,.232+i*.014)],.005,p['frame'])
+    return k.mesh('Jacket left on the stool')
+
+
+def pass_shelf(p, cold):
+    """A loose two-tier rack standing on the old stall. The wall behind is intact."""
+    k=life.Kit()
+    for side in (-1,1):
+        for v in (-.16,.16):
+            k.box(side*1.28-.013,side*1.28+.013,v-.013,v+.013,0,1.43,p['frame'])
+    for h in (0,.56,1.37):
+        k.box(-1.32,1.32,-.194,.194,h,h+.026,p['silver'],.006)
+    k.box(-1.24,1.24,-.157,-.123,1.35,1.37,p['light'])
+    for i,x in enumerate([-1.08,-.68,-.37,.32,.83]):
+        if (i+cold)%2:
+            k.turned([(0,0),(.107,0),(.142,.031),(.142,.187),(.148,.19),
+                      (.148,.20),(.138,.20),(.137,.034),(0,.008)],p['silver'],(x,0,.026),n=32)
+            k.tube([(x,0,.065),(x+.17,.045,.334)],.011,p['wood'])
+        for j in range([5,2,0,8,3][i]):
+            k.turned([(0,0),(.073,0),(.115,.021),(.117,.027),(.066,.008),(0,.007)],
+                     p['bone'],(x,0,.586+j*.012),n=28)
+    return k.mesh('Standing pass • open kitchen')
+
 
 def market(matrix=None, enabled=True, palms=True):
     """The proposed bar and covers on the actual market plan. Matrix is moves.MARKET
@@ -372,13 +424,21 @@ def market(matrix=None, enabled=True, palms=True):
     import palm
     if COURT in bpy.data.collections:
         group=bpy.data.collections[COURT]
-        group.hide_render=group.hide_viewport=not enabled
+        visibility(group, enabled)
         return group
     if not enabled:
         return None
     base=Matrix(matrix) if matrix is not None else Matrix.Identity(4)
     group=bpy.data.collections.new(COURT)
     bpy.context.scene.collection.children.link(group)
+    def period(o):
+        if palms and re.fullmatch(r'Palm [0-9]+ of the court(?:[.][0-9]+)?', o.name):
+            return True
+        return o.name.startswith('16 • Context • ') and any(
+            key in o.name for key in ('garden standard', 'opal globe'))
+    group["stood_here"]=json.dumps([(o.name, o.hide_render, o.hide_viewport)
+                                    for o in bpy.context.scene.objects if period(o)])
+    visibility(group, True)
     def put(data,x,y,z=.012,a=0):
         obj=data if isinstance(data,bpy.types.Object) else bpy.data.objects.new(data.name,data)
         obj.matrix_world=base@Matrix.Translation((x,y,z))@Matrix.Rotation(a,4,'Z')
@@ -393,6 +453,7 @@ def market(matrix=None, enabled=True, palms=True):
         for j,(x,y,tall) in enumerate([(.94,-.10,10.55),(2.80,-2.09,11.82)]):
             put(palm.make(tall,seed=11+j,crown=1.18,name='Two palms • mature '+str(j)),x,y,-.05)
     p=palette()
+    p['light'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.25
     put(counter(p,rng),0,0,0)
     chairs=[chair(p),seats(p)]
     stool=barstool(p)
@@ -400,21 +461,30 @@ def market(matrix=None, enabled=True, palms=True):
     wine=[bottle(p,i) for i in range(3)]
     glass,bill_,coffee=wick(p),bill(p),half_cleared(p)
     plates=[setting(p,i) for i in range(4)]
-    # Back bar lights. Keep the reflection on the edge, without lighting up the ceiling.
+    # The lamps on poles and the glow around the edge do different jobs.
+    post=lamp_post(p)
+    for t,w in [(1.92,14.),(3.77,21.),(5.42,11.)]:
+        put(post,*polar(t,4.26,1.084),a=t)
+        source(polar(t,4.26,2.21),w,.106,(1.,.64,.32))
     for i in range(14):
         t=2*pi*(i+.47)/14
-        source(polar(t,4.75,.918),1.7,.32,(1,.62,.30))
-        if i in (1,5,8,10,11,13):
-            source(polar(t,3.68,1.39),4.6,.39,(1,.67,.34))
-        if i%7 in (0,6):continue
+        if i not in (0,4,9,12):
+            source(polar(t,4.75,.918),.43,.24,(1,.62,.30))
+        if i%7 in (0,6) or i in (3,8,11):continue
         put(glass,*polar(t,4.57,1.085))
-        source(polar(t,4.57,1.286),.85,.06)
-        for j in range(rng.choice((1,2,2,3))):
-            put(wine[(i+j)%3],*polar(t+.032+j*.025,4.28+rng.uniform(-.03,.045),1.085))
+        source(polar(t,4.57,1.286),.42,.06)
+        for j in range(rng.choice((0,1,1,2))):
+            obj=put(wine[(i+j)%3],*polar(t+.035+j*.026,4.34+rng.uniform(-.028,.05),1.085))
+            obj.scale=(1,1,rng.uniform(.66,1.07))
         if i%3!=2:put(coffee,*polar(t-.09,4.59,1.085),a=t)
-    for i in range(36):
-        if i%18 in (0,4,11,17):continue
-        put(stool,*polar((i+.5)*pi/18+rng.uniform(-.029,.029),5.31+rng.uniform(-.09,.19),.013))
+    jacket=linen_jacket(p)
+    # The gap at either end of each arc must remain open.
+    for i,t in enumerate((.28,.40,.516,1.,1.47,1.69,1.85,2.42,2.55,2.87,
+                          3.41,3.76,3.91,4.04,4.47,4.88,5.06,5.21,5.7,5.97)):
+        pos=polar(t,5.15+rng.uniform(.03,.31),.013)
+        put(stool,*pos,a=rng.uniform(0,pi))
+        if i==12:
+            put(jacket,*pos,a=t-pi/2)
     # A table on either side of the ring, leaving all four entrances open.
     for side in range(2):
         for i in range(20+8*side):
@@ -426,7 +496,8 @@ def market(matrix=None, enabled=True, palms=True):
             def relative(u,v):
                 return (x+u*cos(alpha)-v*sin(alpha),y+u*sin(alpha)+v*cos(alpha))
             style=(i//4+side)%3
-            put(table[style],x,y,a=alpha)
+            desk=put(table[style],x,y,a=alpha)
+            desk['ring'],desk['place']=side,i
             for j in (-1,1):
                 if i%7==6 and j==-1:continue
                 turn=alpha-j*pi/2
@@ -438,18 +509,19 @@ def market(matrix=None, enabled=True, palms=True):
                 put(bill_,*relative(.123,-.087),.762,a=a)
             elif style!=0 and i%5!=3:
                 put(coffee,*relative(.01,-.068),.762,a=alpha)
-            if i%5!=1:
+            if i%5 not in (1,4):
                 gx,gy=relative(.02,.206)
                 put(glass,gx,gy,.762)
-                source((gx,gy,.959),rng.uniform(.39,.76),.057)
+                source((gx,gy,.959),rng.uniform(.22,.6),.057)
             if i%4==1:
                 put(wine[i%3],*relative(-.084,.204),.762)
-    # Small sources on the counter line. Narrow pools of light beyond the seats.
-    for i in range(16):
-        a=(i+.5)*pi/8
-        source(polar(a,10.19,3.77),rng.uniform(2,6),.42,(1,.65,.37))
-        if i not in (1,4,5,9,12):
-            source(polar(a,12.45,2.12),rng.uniform(6,14),.23,(1,.49,.21) if i%5 else (.62,.80,1))
-    for x,y,z,power in [(.51,-1.34,.29,8), (2.50,-2.65,.3,4), (1.25,.3,5.65,10)]:
-        source((x,y,z),power,.38,(1,.57,.22))
+    # Place each rack over an existing marble stall at 0.90 m.
+    for t,cold,w in [(.296,1,18), (1.20,0,31), (2.37,0,17)]:
+        put(pass_shelf(p,cold),*polar(t,13.60,.902),a=t-pi/2)
+        for j in (-1,1):
+            source(polar(t+.044*j,13.36,2.10),w*.50,.165,(.42,.71,1) if cold else (1,.51,.19))
+        for i in range(4-cold):
+            put(wine[(i+cold)%3], *polar(t-.045+.009*i,13.52,1.488))
+    for x,y,z,power in [(.51,-1.34,.29,13), (2.50,-2.65,.3,9), (1.25,.3,5.65,3)]:
+        source((x,y,z),power,.28,(1,.54,.19))
     return group

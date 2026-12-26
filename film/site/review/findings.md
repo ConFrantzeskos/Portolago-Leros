@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Mercato · keep the low eye and the late blue
+
+[Inside the ring](films/board/centre/dusk.png) and [a little closer](films/board/centre/west.png). From the model alone. The first sky reads (13,56,130) against the island reference (15,55,125). The fittings are loose in the existing stalls. The lamp goes out with its pole now. The switch restores every original render and viewport flag in the parcel. The room still needs the town beyond the doors, better cloth and light in the kitchen. [Review](films/board/centre/review.md#the-light-in-the-ring--second-model-pass).
+
+[Turn the glass and the leaves on and off](ai/layers/index.html) · [full record](ai/log.md). Both cutouts come back the wrong size. About three per cent of their opacity lands outside the intended surfaces or over a trunk even after allowing for scale. The glass becomes pottery. Two crowns look like one. Reject both. Keep the photographic feel of Image 1 as a reference. No generated material in the film.
+
 ## 166 · Three shop windows
 
 [Patch for the fruit, coats and loaves](films/board/centre/shops.patch) · [before and after, with the limits of each mend](films/board/centre/review.md#three-windows--first-model-repairs). It applies cleanly at a299e49. The new [crates](films/board/centre/grocer.jpg) contain the produce. The [loaves](films/board/centre/bakery.jpg) stand on their soles and the [coats](films/board/centre/tailor.jpg) have shoulders and sleeves. Keep the camera back from the scale, leaves and hanging rail for now. The two indoor lenses have less exposure as well as the fix.

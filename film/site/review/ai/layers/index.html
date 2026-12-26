@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portolago · Two transparent layers</title>
+<style>
+:root{color-scheme:dark;--gold:#ebc680;--bone:#efeee6;--pale:#b3bdbb;--line:#36413f}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1512px;padding:0 clamp(18px,4vw,76px);background:#0c1212;color:var(--bone);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,footer,.legend,form,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav,footer{padding:22px 0;border-bottom:1px solid var(--line)}nav,.legend,button,label,output{font:500 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+a{color:inherit;text-underline-offset:.23em;text-decoration-color:#a8aba2}a:hover{color:var(--gold)}
+header{padding:36px 0;align-items:end}header p{max-width:52ch;margin:0}
+h1,h2{font:400 clamp(42px,5.2vw,74px)/1.05 'Iowan Old Style',Georgia,serif;margin:0;letter-spacing:-.028em}
+h2{font-size:clamp(28px,2.6vw,42px);margin:16px 0 12px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+section{min-width:0}svg{width:100%;height:auto;display:block;background:#070909}
+.legend,form{padding:12px 0}.legend{color:var(--gold)}.legend span{color:#f1ac95}
+form{border-bottom:1px solid var(--line);gap:9px}
+button{padding:7px 10px;background:transparent;border:1px solid var(--line);cursor:pointer;color:var(--bone);letter-spacing:0}
+button:hover,button[aria-pressed=true]{color:#101916;background:var(--bone)}
+input{accent-color:var(--gold);flex:1;min-width:65px}output{width:4ch;text-align:right}
+p,footer{color:var(--pale)}footer{margin-top:30px;align-items:start;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+small{color:var(--pale);font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:930px){main{grid-template-columns:1fr;gap:38px}header p{max-width:64ch}header{padding:25px 0}form{gap:6px}}
+</style>
+<nav><a href="../index.html">← The Mercato after dark</a><a href="../log.md">Test log ↗</a></nav>
+<header><h1>What changed?</h1><p>Two Blender views. Each has its own experimental AI layer. Slide from the original to the masked preview. Switch to the mask to see where the model allows a change. Both layers are rejected.</p></header>
+<main></main>
+<footer><span>Review only &nbsp; / &nbsp; No generated material cleared</span><a href="measure.py">How we measured the spill</a></footer>
+<script>
+const cases=[
+ ['dinner','glass','table','01 · Table setting','2.98% outside','The eye goes to the rim','Keep the idea of a chip in the glaze and condensation on the glass. The generated tumbler reads as opaque pottery. The neck of the bottle slips sideways. Look where the light meets the right edge of the paper band.'],
+ ['palms','fronds','green','02 · Palm leaves','3.24% outside','Two trees become one','The crowns already overlap in the model. The generated leaves close the openings between them and turn the two trees into a single fan. Several bright tips would fall across the sky or trunks. Move the camera before adding any detail.']
+];
+for(const [base,ink,mask,title,spill,heading,detail] of cases){
+ const s=document.createElement('section');
+ const clip='cut-'+ink;
+ s.innerHTML=`<div class="legend">${title}<span>Reject · ${spill}</span></div>
+ <svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="${title} with optional cutout">
+ <defs><mask id="${clip}" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="360" style="mask-type:luminance">
+ <image href="${mask}.png" width="640" height="360"/></mask></defs>
+ <image href="${base}.png" width="640" height="360"/>
+ <image class="ink" href="${ink}.png" width="640" height="360" preserveAspectRatio="none" mask="url(#${clip})" opacity="0"/>
+ <image class="matte" href="${mask}.png" width="640" height="360" opacity="0"/></svg>
+ <form><button type="button" aria-pressed="true">Model</button><button type="button" aria-pressed="false">Mask</button>
+ <label for="${ink}">Layer</label><input type="range" min="0" max="100" value="0" id="${ink}" aria-label="${title} layer strength"><output for="${ink}">0%</output>
+ <button type="button" aria-pressed="false">Full</button></form>
+ <h2>${heading}</h2><p>${detail}</p>
+ <small><a href="${base}.png">Original render</a> &nbsp; / &nbsp; <a href="${ink}.png">Raw cutout</a> &nbsp; / &nbsp; <a href="${ink}.txt">Prompt</a></small>`;
+ document.querySelector('main').appendChild(s);
+ const q=sel=>s.querySelector(sel), slider=q('input'),buttons=s.querySelectorAll('button');
+ function set(value,maskOnly=false){
+  slider.value=value;
+  q('.ink').setAttribute('opacity',maskOnly?0:value/100);
+  q('.matte').setAttribute('opacity',Number(maskOnly));
+  q('output').value=maskOnly?'Mask':value+'%';
+  [!maskOnly&&value===0,maskOnly,!maskOnly&&value===100].forEach((v,i)=>buttons[i].setAttribute('aria-pressed',v));
+ }
+ slider.oninput=()=>set(Number(slider.value));
+ buttons[0].onclick=()=>set(0);
+ buttons[1].onclick=()=>set(0,true);
+ buttons[2].onclick=()=>set(100);
+}
+</script>
+<p>Each cutout arrived at 1672 × 941 for a 640 × 360 frame. The browser fits it to the frame for inspection and applies the original soft mask. The percentages measure the share of generated opacity outside the target or over a protected object before clipping. They exclude empty background. The preview is for judging the surface and registration only. A production composite requires a same-size layer, foreground protection, linear light and a pixel check.</p>
+</html>

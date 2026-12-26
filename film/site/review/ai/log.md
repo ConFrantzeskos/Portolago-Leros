@@ -75,3 +75,38 @@ Edit the attached render in place. Retain the exact original composition, camera
 4. **Layer.** Record the allowed region independently, before compositing. Clip by foreground depth and silhouette first. Use lossless, same-size files. Run `check.py layer` with a reference hash from the locked original. Reject even one changed pixel outside the permitted visible layer. Compare against a bypass with the layer switched off. A numerical pass only starts the visual review.
 5. **Movement.** No people in the historical town. A future crowd must survive a comparison with a real summer street, then contact sheets at the start, middle, turn and end, frame stepping and playback at speed. Reject feet that drift, faces that change, gestures that double, light that fails to travel with the source and anyone who crosses a column without disappearing behind it.
 6. **Use.** Record a decision per frame and per layer. Keep the owner's approval for any generated material beside its source. A compliment on an image's photographic feel is not clearance for release.
+
+## Second round · [Two removable tests](layers/index.html)
+
+**Two rejections.** Built-in ImageGen, a single transparent output per subject. Only two project renders of the proposed market with their own Blender masks went in. The earlier Image 1 remains unchanged. No photograph, generator output or owner material went into either experiment.
+
+Render the same setup from the clone with `../bl/bin/python -B film/site/review/films/board/mercato.py crown table --passes`. [The passes](../films/board/passes.py) come from the **same** Cycles sample as the colour. The table mask comes from object IDs. The green mask comes from the leaf materials only. Trunks and columns are independent holdouts. Full linear renders and depth stay in the clone's work folder.
+
+| Test | Source and authority | Requested | Returned | Outside or over a holdout | Missing over fully white target |
+|---|---|---|---|---:|---:|
+| Green | [Palms](layers/palms.png) · [leaflets](layers/green.png) · [trunks](layers/trunks.png) | 640 × 360 | 1672 × 941 RGBA | 3.24% | 2.79% |
+| Table | [Dinner](layers/dinner.png) · [objects](layers/table.png) · [columns](layers/columns.png) | 640 × 360 | 1672 × 941 RGBA | 2.98% | 1.46% |
+
+Run `python3.12 -B film/site/review/ai/layers/measure.py` to reproduce. The first statistic counts the fraction of total opacity mapped to forbidden positions. Map the centre of each returned pixel to its corresponding cell on the render. Any positive foreground opacity protects that cell. For the leaves, 1.18% falls over completely black parts of the leaf matte even before the trunk protection. The second statistic is the average missing opacity over completely white cells. These figures describe registration at the requested framing. Neither layer qualifies for a same-size join.
+
+The browser can **preview** a full-frame fit behind the soft matte. The source files are never changed. In Chromium at desktop and phone widths, switching each preview off restored the original display pixel for pixel. With it on, no pixel in a fully black part of the displayed matte changed. This tests the viewer. The underlying assets still fail, even where the preview hides the error.
+
+- **[Leaves](layers/fronds.png) · Throw.** The original crowns already overlap. The light plays along a few tips, but the replacement makes both palms read as one fan with very little air between the leaves. Move the camera and separate the growth of the trees in the model.
+- **[Objects](layers/glass.png) · Throw.** A small chip and crumbs give a sense of use. The tumbler reads as solid green ceramic. The neck and edge of the paper band have slipped. The bright edge along the plate does not repeat on the table. The highlights would stay painted on in motion. Make a thin rim, a slightly wet glass and real crumbs in the model.
+- **Next test.** Adjust one thing in the model at a time with the same camera. Stop whole-frame generation. No crowd or motion trial on these plates.
+
+### Exact requests and settings
+
+```text
+Built-in ImageGen. Transparent background true.
+Input   film/site/review/ai/layers/palms.png  film/site/review/ai/layers/green.png
+
+Technical test for a layer, not a whole scene. The first attached image is a 640 by 360 Blender render. The second attached image is its exact allowed matte in registration, white over the blades of the palm fronds only. Return a transparent 16:9 PNG layer 640 by 360, cropped to neither the objects nor the white bounds. Paint only inside white. Match the shape and exact position of the existing dark leaves, overlapping at the middle. Give their tips just a few warm reflected glints along the lower face and a few irregular, broken leaflets. Same silhouette, same lens, 15.4 mm looking up almost vertically. No trunks or stems, no sky, architecture, rim, words, halo or unrelated objects. Every other pixel is transparent, including the black in the matte. Return the leaf layer alone.
+```
+
+```text
+Built-in ImageGen. Transparent background true.
+Input   film/site/review/ai/layers/dinner.png  film/site/review/ai/layers/table.png
+
+Isolate a transparent tableware layer for a test. The first attached image is a 640 by 360 Blender render. The second is a registered matte. Work on a transparent 16:9 canvas exactly 640 by 360. Only the white parts of the matte may have visible pixels. Reproduce the dark open bottle with an unprinted worn cream paper band, small water tumbler, cutlery, dark green ceramic plate and linen napkin at the exact positions, sizes and outlines given in the white matte. The big lamp between the bottle and glass is fully transparent, not included. A little moisture visible on the glass, a couple of crumbs on the plate, slight wear on the edge of the plate, a fine blue thread at the hem of the napkin, no lettering. Preserve the view from the chair, 43 mm at f/3.6, looking slightly down. Keep the single source of orange light in the same location as in the first picture. No shadows outside the objects. No table, no lamp itself, no furniture, no scenery or background, no crop, no shift in position. Leave every other pixel transparent.
+```

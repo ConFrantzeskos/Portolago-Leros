@@ -1,0 +1,4 @@
+Built-in ImageGen. Transparent background true.
+Input   film/site/review/ai/layers/palms.png  film/site/review/ai/layers/green.png
+
+Technical test for a layer, not a whole scene. The first attached image is a 640 by 360 Blender render. The second attached image is its exact allowed matte in registration, white over the blades of the palm fronds only. Return a transparent 16:9 PNG layer 640 by 360, cropped to neither the objects nor the white bounds. Paint only inside white. Match the shape and exact position of the existing dark leaves, overlapping at the middle. Give their tips just a few warm reflected glints along the lower face and a few irregular, broken leaflets. Same silhouette, same lens, 15.4 mm looking up almost vertically. No trunks or stems, no sky, architecture, rim, words, halo or unrelated objects. Every other pixel is transparent, including the black in the matte. Return the leaf layer alone.
