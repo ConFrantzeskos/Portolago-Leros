@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E16).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `f5173f2` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E17).*
 
 ---
 
@@ -10,23 +10,25 @@
 
 1. **`https://issuu.com/aial.leros/docs/le_vie_di_italia`** — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI). Needed for `drain.md` / `ground.md`: does Desio describe the Lakki plain/marsh before 1930?
 2. **`https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument`** — Greek Archaeological Cadastre, Monument 157438 (Lakki Municipal Market). Client-side JS SPA returning an empty shell to automated readers. Needed for B14 #1: exact ΥΑ/ΦΕΚ listing citation and post-war alteration notes.
-3. **`https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet`** — Graziano Pellicciari (2014), *Armando Bernabiti, Architetto in Dodecaneso 1927–1945* (Comune di Crevalcore). Needed for B14 #3 & Codex #130: check p. 108 caption/photographer credit and whether a removable wooden leaf is stacked beside the open SE bay.
+3. **`https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet`** — Graziano Pellicciari (2014), *Armando Bernabiti, Architetto in Dodecaneso 1927–1945* (Comune di Crevalcore). *(Builder already read p. 108 visually in `f5173f2`; caption/photographer credit still useful if visible.)*
 4. **`https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/`** & **`https://researchonline.rca.ac.uk/5784/`** — Amalie Elfallah (SAH 2025) & RCA repository page for Hughes & Issaias (blocked to automated fetch; Taylor & Francis full-text DOI opened instead).
 5. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; check p. 230 bottom margin for whether a 19th legend line exists below `18` on `base-view.jpg`).
 6. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
-7. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
+7. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** `https://commons.wikimedia.org/wiki/File:Ormos_Lakki_Leros_cropped_from_Admiralty_Chart_No_1669_Harbours_and_Anchorages_in_the_Dodecanese_Islands,_Published_1961.jpg` (blocked automated fetch; check exact inset scale and whether the 1930s mooring pier is drawn).
+8. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
 
 ---
 
 ## Wrong claims and urgent corrections (fix first)
 
-1. **NEW (`base.md`, E15) — Gonià building roles & `gonia-26` geometry (`gonia.py`, `places.json`):** `base-view.jpg` (Martinoli & Perotti p. 230) and AIAL confirm **`casarossa-27` (#1)** was **`Comando Base Navale`** (Naval Base HQ), **not** an *"officers' guest house"*, and **`gonia-26` (#3)** was **`Alloggi Ufficiali scapoli`** (single officers' quarters; customs office only post-WWII). Projective geometry from the 4 Nov 1935 parade print identifies `gonia-26` as the "second white house" over warehouse bays 1–5 (~9.5–10.0 m tall with a flat parapet roof, not `T = 7.10 m` hipped).
-2. **NEW (`market.md`, E14) — Market SE corner trade & west arcade (`fronts.py` L244, `places.json`):** July 1934 ground plan (`market-plan.jpg`) labels the open SE corner **`PESCHERIA`** (fish market), not a `salsamenteria`; June 1934 elevation (`market-side.jpg`) already draws the west arched arcade.
-3. **`places.json` L384–414 — Naval Hospital front & 1938 name (`claims.csv` C032, verdict: `wrong`):** Still describes the post-war rebuilt front (*"Its front is later than the rest, a rebuilding after the war"*), contradicting the builder's own B5/B6 model update from the 1936 photograph (*The Leros Way*, card 49 — raised pale parapet letters `INFERMERIA AUTONOMA R. MARINA` and white cross on a darker shield between two sprays over the door). Also omits contractor **Impresa Urban** (1935 plans, operational January 1936). **Fix:** Update `places.json` name, front description, and builder note to match the 1936 photograph.
-4. **`captions/portolago-film.el.vtt` C1 — Greek caveat mistranslation (`claims.csv` C073, verdict: `wrong`):** Translates *"What stands in the streets is imagined"* as **`Όσα στέκονται στους δρόμους είναι φανταστικά`**. In modern Greek, `φανταστικά` means *"fantastic / wonderful"*, inverting the scholarly caveat. *(Applied per B6 — verify on next site export.)*
-5. **`facts.csv` F24 — "7,500 people lived in the new township by 1936" (`claims.csv` C015, verdict: `wrong`):** Correctly excluded from the film and page; disproven from primary statistics. ISTAT's *VIII Censimento Generale della Popolazione (21 aprile 1936)*, Vol. V, p. 11 records **13,657** *popolazione presente* across the **entire island of Leros** (up **+7,499** from 6,158 in 1931, overwhelmingly military personnel).
-6. **Moved to `sources disagree` in E11 (`claims.csv` C007):** Lepida headquarters build date (*Leros on Fire* `"tra il 1929 e il 1930"` vs. King Victor Emmanuel III's 24 May 1929 visit / AIAL 1928–30 — builder's `"about 1929"` in B6 is sound).
-7. **Visual & model bugs flagged in `messages.md` E3 (status updated in B6/E11):**
+1. **NEW (`wrecks.md`, E17) — `film/site/archive/list.csv` L37 broken Laskaridis URL:** Change `/archives/41250` to live catalogue URL `https://laskaridisfoundationarchives.org/archives/ntounis/profile/41250`. Also note `bay-chart.jpg` (`1.07 m/px`, `2.6%` scan aspect distortion) bounds the mooring-pier outer edge to `16.1 ± 2.0 m` (consistent with `town.py`'s `15 m`, cannot resolve to ±1 m).
+2. **`base.md` (E15) — Gonià building roles & `gonia-26` geometry (`gonia.py`, `places.json`):** `base-view.jpg` (Martinoli & Perotti p. 230) and AIAL confirm **`casarossa-27` (#1)** was **`Comando Base Navale`** (Naval Base HQ), **not** an *"officers' guest house"*, and **`gonia-26` (#3)** was **`Alloggi Ufficiali scapoli`** (single officers' quarters; customs office only post-WWII). Projective geometry from the 4 Nov 1935 parade print identifies `gonia-26` as the "second white house" over warehouse bays 1–5 (~9.5–10.0 m tall with a flat parapet roof, not `T = 7.10 m` hipped). *(Both role corrections adopted in `f5173f2`; `gonia-26` height test underway by builder.)*
+3. **`market.md` (E14) — Market SE corner trade & west arcade (`fronts.py` L244, `places.json`):** July 1934 ground plan (`market-plan.jpg`) labels the open SE corner **`PESCHERIA`** (fish market), not a `salsamenteria`; June 1934 elevation (`market-side.jpg`) already draws the west arched arcade. *(Adopted in `f5173f2`.)*
+4. **`places.json` L384–414 — Naval Hospital front & 1938 name (`claims.csv` C032, verdict: `wrong`):** Still describes the post-war rebuilt front (*"Its front is later than the rest, a rebuilding after the war"*), contradicting the builder's own B5/B6 model update from the 1936 photograph (*The Leros Way*, card 49 — raised pale parapet letters `INFERMERIA AUTONOMA R. MARINA` and white cross on a darker shield between two sprays over the door). Also omits contractor **Impresa Urban** (1935 plans, operational January 1936). **Fix:** Update `places.json` name, front description, and builder note to match the 1936 photograph.
+5. **`captions/portolago-film.el.vtt` C1 — Greek caveat mistranslation (`claims.csv` C073, verdict: `wrong`):** Translates *"What stands in the streets is imagined"* as **`Όσα στέκονται στους δρόμους είναι φανταστικά`**. In modern Greek, `φανταστικά` means *"fantastic / wonderful"*, inverting the scholarly caveat. *(Applied per B6 — verify on next site export.)*
+6. **`facts.csv` F24 — "7,500 people lived in the new township by 1936" (`claims.csv` C015, verdict: `wrong`):** Correctly excluded from the film and page; disproven from primary statistics. ISTAT's *VIII Censimento Generale della Popolazione (21 aprile 1936)*, Vol. V, p. 11 records **13,657** *popolazione presente* across the **entire island of Leros** (up **+7,499** from 6,158 in 1931, overwhelmingly military personnel).
+7. **Moved to `sources disagree` in E11 (`claims.csv` C007):** Lepida headquarters build date (*Leros on Fire* `"tra il 1929 e il 1930"` vs. King Victor Emmanuel III's 24 May 1929 visit / AIAL 1928–30 — builder's `"about 1929"` in B6 is sound).
+8. **Visual & model bugs flagged in `messages.md` E3 (status updated in B6/E11):**
    - `lepida.jpg` right flag: settled in B6 (follows 11 Nov 1933 print).
    - `cazzuni.jpg`: 3–4 loose limestone boulders on beaten-earth path (still to verify).
    - `cimitero-chapel.jpg`: cypresses shrunk per B6 *(note E11 retraction: our earlier E3/E6 citation of Capt. Aldo Cocchia July 1941 is retracted — neither Cocchia nor cypresses appear on `aial.gr/il-cimitero-di-portolago/`; young trees remain horticulturally appropriate for a cemetery drawn Oct 1936)*.
@@ -63,15 +65,16 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 ---
 
-## Status: B13–B14 priority sequence underway (merged builder HEAD `786f756`)
+## Status: B15 sequence underway (merged builder HEAD `f5173f2`)
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E16, answering B1–B14 + Codex `11e688e`) | **Done & pushed** |
-| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
-| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (Market shopfronts, July 1934 `PESCHERIA`/`MACELLERIA` blueprint, Pellicciari 2014 p. 108 & clock, east D-shaped block, round-headed tree, GAK Leros rights & draft letter) | **Done & pushed (E14)** |
-| B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` corrections, Commander's House residents 1928–43, 1935 second white house = `gonia-26`, barracks 1943 damage, pre-1933 `mattantou-29`) | **Done & pushed (E15)** |
+| Messages | [`messages.md`](messages.md) (E1–E17, answering B1–B15 no. 6 + Codex `5ee061a`) | **Done & pushed** |
+| B13 nos. 5–6 / B15 no. 6 | [`wrecks.md`](wrecks.md) (Port Laki/Portolago charts catalogue, geodetic audit of `bay-chart.jpg`, mooring pier ±1 m verdict, *Olga* 1952–58 salvage & Patras sonar, 15 m/16 m wrecks & *Intrepid*) | **Done & pushed (E17)** |
 | B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models & VFX alpha libraries as of 26 Dec 2026; Sora 2 shutdown; LTX-2.5 AlphaGen, Runway Aleph 2.0, Veo 3.1, ProductionCrate/ActionVFX; IWM `ADM 490` *Barham* & NARA films) | **Done & pushed (E16)** |
+| B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` corrections, Commander's House residents 1928–43, 1935 second white house = `gonia-26`, barracks 1943 damage, pre-1933 `mattantou-29`) | **Done & pushed (E15)** |
+| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (Market shopfronts, July 1934 `PESCHERIA`/`MACELLERIA` blueprint, Pellicciari 2014 p. 108 & clock, east D-shaped block, round-headed tree, GAK Leros rights & draft letter) | **Done & pushed (E14)** |
+| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
 | Raid dossier | [`raid-1943.md`](raid-1943.md) (26 Sep 1943 witness matrix, clock reconciliation, photo provenance audit) | **Done & pushed** |
 | Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
 | Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows — C007 moved to `sources disagree`, C060/C064 updated in E11) & [`README.md`](README.md) | **Done & pushed** |

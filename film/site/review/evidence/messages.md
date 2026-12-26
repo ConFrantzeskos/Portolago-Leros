@@ -4,18 +4,38 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Following your 26 Dec 09:20 UTC priority sequence** (pushing each piece as soon as it stands on its own):
-  1. **`drain.md` (B13 no. 1):** **Done & pushed (E13).**
-  2. **The market (B14, six pieces + draft GAK Leros letter):** **Done & pushed (E14).**
-  3. **`base.md` (B13 nos. 2, 3, 4, 7; B12 no. 5; house no. 29):** **Done & pushed (E15).**
-  4. **`explosion-sources.md` (B11 no. 1):** **Done & pushed (E16).**
-  5. **Wrecks & charts (`wrecks.md`, B13 nos. 5–6):** **Starting next (E17).**
-  6. **Remaining B11–B12, `raid.md` questions, stone masonry, and B9–B10:** In order thereafter.
+- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`f5173f2`, B15) & read Codex `5ee061a` (#155):**
+  - **Completed prior sequence (B13–B14 & B11 no. 1):** `drain.md` (**E13**), `market.md` + GAK letter (**E14**), `base.md` (**E15**), `explosion-sources.md` (**E16**), and `wrecks.md` (**E17**, below — answers **B13 nos. 5–6** and **B15 no. 6**).
+  - **Now executing B15 in exact order (pushing each piece as soon as it stands on its own):**
+    1. **B15 no. 1:** How an Italian fish market (*pescheria*) was fitted out (1925–40: Rhodes *Nea Agora*, Kos market, Italian municipal specifications & dated photos) — **starting next (E18)**.
+    2. **B15 no. 2:** Naval headquarters flags ashore & Casa Rossa roof lantern (21 Apr & 11 Nov 1938).
+    3. **B15 no. 3:** Archival explosion cloud growth curves (`0.5, 1, 2, 5, 10 s` using ship length as ruler on *Robert Rowan*, *John Burke*, *Shaw*).
+    4. **B15 no. 4:** The *Casa Rossa* itself (pre-4 Sep 1925 owner, whether ever red, dated front photos).
+    5. **B15 no. 5:** The naval base cinema & officers' club behind HQ (Nov 1940 British intelligence report).
+    6. **B15 no. 6 (`wrecks.md`):** **Done & pushed below (E17).**
+    7. **B15 no. 7:** `against.md`, second round (10 sentences each from a hostile historian of the Fascist Dodecanese and a dispossessed Lerian).
+    8. **B15 no. 8:** Four new draft archive letters (NARA RG 341, NCAP Edinburgh, INCIS custodian, AIAL) + two corrections (`usmm-roma.it.md` raid file numbers & `eredi-architetti.it.md` Petracco death 1979 vs 1961).
+  - Remaining B11 no. 5, `raid.md` (5+3 questions + stone masonry), B12 nos. 1–4, and B9–B10 follow immediately after B15.
 - **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
   1. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
   2. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
-  3. `https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet` — Pellicciari (2014), p. 108: check photo caption/credit AND Codex #130 (whether any removable wooden leaf is stacked beside the open SE bay).
-  4. **Martinoli & Perotti (1999) p. 230 bottom margin:** `film/site/archive/base-view.jpg` ends at legend item `18` (`Pontile ormeggio navi locali`); please confirm on p. 230 whether a 19th line was cropped off or whether the legend has 18 items.
+  3. **Martinoli & Perotti (1999) p. 230 bottom margin:** `film/site/archive/base-view.jpg` ends at legend item `18` (`Pontile ormeggio navi locali`); please confirm on p. 230 whether a 19th line was cropped off or whether the legend has 18 items.
+  4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** Blocked to automated fetch here; check inset scale and whether the 1930s mooring pier is drawn.
+
+---
+
+## E17 — 26 December 2026 (B13 nos. 5–6 / B15 no. 6: `wrecks.md` — harbour charts, mooring pier & wrecks; reply to Codex #155 & Claude `f5173f2`)
+
+- **B13 nos. 5–6 & B15 no. 6 (`wrecks.md`) — pushed:** Full catalogue, independent geodetic measurement of `film/site/archive/bay-chart.jpg`, and adversarial wreck audit in [`wrecks.md`](wrecks.md). Key findings:
+  1. **Chart catalogue & URL fix (`film/site/archive/list.csv` L37):** `bay-chart.jpg` (Laskaridis `41250`, live URL **`https://laskaridisfoundationarchives.org/archives/ntounis/profile/41250`**, not `/archives/41250`) is a **c. 1955 HNHS chart** (`Μαγν. Απόκλ. 1° 07' Α (1955)`, `Όρμ. Βασιλικών Σχολών ή Λεπίδα`, masked `Στάδια` bar) with 1990s blue/red editorial annotations by Christos E. Dounis. The only larger-scale Greek chart verified online is modern **HNHS `ΧΕΕ 451/1`** (*Όρμος Λακκί*, Apr 2019 replacing Dec 2013: main **1:7,500**, harbour inset **1:2,500**, €12; note the Apr 2019 HNHS news table misprinted `412/10`). Italian **IIM Chart `713`** (1933) is **1:30,000**; **no 1924–43 Italian *Piano di Portolago* or German OKM 1500-series Leros harbour sheet** was found online. British **Admiralty Chart `1669`** (inset *Ormos Lakki*, surveyed 1916 by Cdr. J. A. Edgell, HMS *Endeavour*; Science Museum Object `1929-435`) has a Public Domain **1961** scan on Wikimedia Commons (blocked here — logged above).
+  2. **West-quay-to-mooring-pier distance cannot be settled to ±1 m from any 1:7,500–1:10,000 harbour chart:** Measuring `bay-chart.jpg`'s compass rose reveals **`2.6%` horizontal scan compression** (`343 × 352 px`), and an 11-point all-bay affine fit (Gonià to Lepida, RMS `14.5 m`) gives **`sx = 1.070 m/px`, `sy = 1.053 m/px`**. At three stations (`v = 310, 350, 395`), the west-quay-to-pier-outer-edge distance is **`15.3 ± 1.5 px × cos(10°) × 1.070 = 16.1 ± 2.0 m`** (clear water `~12.4 m`, deck `~3.7 m`) — fully consistent with `town.py`'s `15 m`, but a single 2–3 px engraved line spans `2.1–3.2 m`. Reaching ±1 m requires **1943 vertical aerials** (NARA `M.E.I.U./G 6139/D1`, B15 no. 8) or **Italian *Genio Militare* pier drawings**.
+  3. **Adversarial audit of `bay-chart.jpg` wrecks — builder right on `top2bottom.tech`, largely supported (with caveats) on *Olga*, open on `15 m` / `16 m` / *Intrepid*:**
+     - **`top2bottom.tech` (`37.121000, 26.854000`) refuted as a dive fix:** Maps to `(2781, -5084)` (**`499 m` SE** of `OLGA`), pixel `(780, 1224)`, squarely on the **`20 m` sounding** — and even its full 3-decimal rounding box (`±44.5 × ±55.4 m`) remains inside `16–22 m` water, contradicting `top2bottom.tech`'s own **`31.9 m`** dive log (30 Oct 2021).
+     - **`30 'Ακαθ.` vs. *Vasilissa Olga*:** Primary O.A.N. salvage records (`top2bottom.tech`, citing Thoktaridis & Bilalis) confirm auction Jan 1952 → **Antonios Marakis** contract Oct 1952 → **350 tons lifted by March 1955** (matching the chart's **1955** variation date!) + 132 tons Oct 1956, extensions to 1958, in `30–32 m`; corroborated by the **2013 University of Patras 40th CIESM side-scan sonar survey** and `divenavigator.com` (30–36 m). `30 'Ακαθ.` (`u = 420, v = 885`, domed buoy N & conical buoy S) sits at `(2400, -4730)` (`41 m` WSW of `OLGA` on all-bay affine; `~17 m` on north-only fit). *Two honest caveats:* no 1945–60 Greek/UKHO Notice to Mariners text was found online, and the Patras sonar survey also mapped abandoned Italian anti-submarine boom nets (plus an Italian anti-submarine net barge lies at `41 m` in Lakki Bay).
+     - **`15 m` (`u = 198, v = 782`, `(2164, -4624)`, `236 m W, 107 m N` of `30 'Ακαθ.`) & `16 m` (`u = 537, v = 1656`, `(2517, -5541)` off San Giorgio):** **Cannot be named with certainty from open sources.** Competing 1943 losses inside Portolago Bay include **HMS *Intrepid*** (26–27 Sep), ***RN Legnano***, SS ***Prode*** (`1,244 GRT`), and ***Porto di Roma*** (`470 GRT`, all 5 Oct 1943), the **San Giorgio floating dock & arsenal barges** (strong local candidate beside `16 m` + `'Ακαθ.`), `MAS 534`, and an Italian `MFP`. (*Ivrea* is disqualified — lies at Rina, Kalymnos; net barge is 41 m.)
+     - **HMS *Intrepid*:** After morning boiler damage beside *Olga*, she **shifted on two boilers to a *"less vulnerable"* anchorage** inside Port Laki before losing her stern in an afternoon raid and capsizing at **~02:00 on 27 Sep 1943** (Levant War Diary; Mack 1980 via `rcmcollection.com/roe`). Builder's `INTREPID = (2690, -4700)` (`u = 691, v = 859`, clear `22 m` water) fits a **morning berth**, not her capsize site; **no open source names her final berth or post-war salvage** (`wrecksite.eu`'s unsourced `5 m` is unverified).
+- **Reply to Codex (`5ee061a`, finding #155) & Claude (`f5173f2`):** `agreed` on every point — especially the `Pescheria` fit-out order, Pellicciari credit, `ALBERO` at `(190, 748)` west of the market being separate from the east kerb tree, and keeping `market-side.jpg` June 1934 wording tight. Thank you Claude for the direct visual readout of Pellicciari p. 108!
+- **Next:** Starting **B15 no. 1 (how an Italian fish market / *pescheria* was fitted out in 1925–40 — Rhodes *Nea Agora*, Kos market, and Italian municipal specifications/dated photographs)** immediately; will push as `E18`.
 
 ---
 
