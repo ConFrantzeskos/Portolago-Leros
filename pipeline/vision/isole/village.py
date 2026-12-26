@@ -41,6 +41,13 @@ OLD = [(2934, -1152), (3007, -1184), (3053, -1200), (3103, -1214), (3111, -1231)
 
 RAVINE = [(3022, -1222), (2960, -1206), (2905, -1204), (2873, -1218), (2896, -1250), (2966, -1281), (3012, -1277), (3034, -1252)]
 
+HILL = [(2700, -1130), (2800, -900), (2930, -780), (3150, -740), (3370, -880), (3420, -1120), (3330, -1290), (3150, -1262), (3060, -1240), (2900, -1195), (2760, -1190)]
+
+
+def bare(e, n, h):
+    """The north face of the castle hill. The card of 1929 and the photographs of the 1930s show scrub there, and houses only along the shore."""
+    return e > 2760 and n > -1200 and h > 13
+
 
 def thin(e, n):
     """Where the card of 1929 shows open country with a house here and there."""
@@ -189,7 +196,11 @@ def house(w, d, kind, seed, floors=2, fine=True, deep=3.0):
     for f in range(floors + 1):
         o.floors.slab(clear, 0.0 + each * f, 0.22 + each * f, "roof" if f == floors else "inside", under="inside")
     if deep > 4:
-        o.plinth.slab(rect(0, -1.6, w * 0.8, 1.7), -deep, 0.0, "wall")       # the terrace before the door
+        # the street before the door, on a wall of field stone that runs on past the house to either side
+        out = 1.5 + 0.35 * rnd.random()
+        a, b = w * (0.62 + 0.30 * rnd.random()), w * (0.62 + 0.30 * rnd.random())
+        o.plinth.slab(box(-a, -out, b, 0.1), -deep, -0.02, "rubble")
+        o.plinth.slab(box(-a - 0.05, -out - 0.05, b + 0.05, -out + 0.38), -0.05, 0.34 if rnd.random() < 0.5 else 0.06, "rubble")
     o.plinth.slab(rect(0, -1.05, 1.5, 1.05), -2.0, 0.12, "stone")
     if kind == "town":
         # Strips at the corners, a string course between the floors, a cornice under the eave.
@@ -273,7 +284,7 @@ def village(s, eye, radius=330, share=0.8, avoid=None, near=(), town=0.55, big=2
         if crowded(*mid, max(w, d), 0.82):
             continue
         h, _, slope = lie(*mid)
-        if h > highest and not own:
+        if not own and (h > highest or bare(*(float(v) for v in s.grid(*mid)), h) and not gone.contains(shapely.Point(*mid))):
             continue
         far = hypot(eye[0] - mid[0], eye[1] - mid[1])
         out.append(dict(mid=mid, w=w, d=d, way=way, z=max(h, dry), far=far, seed=seed * 1000 + len(out), fine=far < fine, slope=slope, **kinds(rnd, w * d, town)))
@@ -304,16 +315,126 @@ def village(s, eye, radius=330, share=0.8, avoid=None, near=(), town=0.55, big=2
     return out
 
 
+def terraces(s, seed=3, low=11.0, high=92.0):
+    """The old fields on the hill of the castle. Faccioli's photograph of 1912-13, taken from the water, shows their walls as long broken lines, one above
+    another, two thirds of the way up. (inferred) Where each one ran: they follow the height, as such walls do, five to eight metres apart."""
+    import drystone
+    rnd = random.Random(seed)
+    hill = Polygon([tuple(float(v) for v in s.local(e, n)) for e, n in HILL])
+    gone = Polygon([tuple(float(v) for v in s.local(*p)) for p in OLD]).buffer(6)
+    a, b, c, d = hill.bounds
+    step = 3.0
+    xs, ys = np.arange(a, c, step), np.arange(b, d, step)
+    gx, gy = np.meshgrid(xs, ys)
+    h = s.natural(gx.ravel(), gy.ravel(), np.zeros(gx.size))[0].reshape(gx.shape)
+    for _ in range(3):                                     # the builders cut through every small bump
+        q = np.pad(h, 1, "edge")
+        h = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 2 * q[1:-1, 1:-1]) / 6
+    dy, dx = np.gradient(h, step)
+
+    def at(f, x, y):
+        u, v = min(max((x - a) / step, 0), len(xs) - 1.001), min(max((y - b) / step, 0), len(ys) - 1.001)
+        i, j = int(u), int(v)
+        u, v = u - i, v - j
+        return (f[j, i] * (1 - u) + f[j, i + 1] * u) * (1 - v) + (f[j + 1, i] * (1 - u) + f[j + 1, i + 1] * u) * v
+
+    homes = np.array([o["mid"] for o in s.homes]) if s.homes else np.zeros((0, 2))
+    lines, taken = [], np.zeros((0, 3))
+    for _ in range(2600):
+        x, y = rnd.uniform(a, c), rnd.uniform(b, d)
+        z, spot = at(h, x, y), shapely.Point(x, y)
+        if not low < z < high or not hill.contains(spot) or gone.contains(spot) or not s.seen(x, y, close=40) or rnd.random() < (z - low) / (high - low) * 0.75:
+            continue
+        long, run = rnd.uniform(24, 95), [[], []]
+        for side in (0, 1):
+            px, py, sign = x, y, 1 - 2 * side
+            for _ in range(int(long / 2 / 1.5)):
+                u, v = at(dx, px, py), at(dy, px, py)
+                g = hypot(u, v)
+                if not 0.16 < g < 1.05:
+                    break
+                px, py = px - sign * v / g * 1.5, py + sign * u / g * 1.5
+                off = (z - at(h, px, py)) / g
+                px, py = px + u / g * off, py + v / g * off
+                p = shapely.Point(px, py)
+                if not hill.contains(p) or gone.contains(p) or len(homes) and np.hypot(*(homes - (px, py)).T).min() < 9:
+                    break
+                if len(taken) and (np.hypot(*(taken[:, :2] - (px, py)).T).min() < 6.5):
+                    break
+                run[side].append((px, py))
+        way = run[1][::-1] + [(x, y)] + run[0]
+        if len(way) < 9 or len(taken) and np.hypot(*(taken[:, :2] - (x, y)).T).min() < 6.5:
+            continue
+        lines.append((np.array(way), z))
+        taken = np.concatenate([taken, np.column_stack([way, np.full(len(way), z)])])
+    V, F = [], []
+    box8 = np.array([(i, j, k) for k in (0, 1) for j in (0, 1) for i in (0, 1)], float)
+    faces = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6)]
+    r = np.random.default_rng(seed)
+    for way, _ in lines:
+        seg = np.hypot(*np.diff(way, axis=0).T)
+        s0 = np.concatenate([[0], np.cumsum(seg)])
+        wave = r.uniform(0, 6, 3)
+        tall = r.uniform(0.75, 1.35)
+        # The foot of each wall stands on the hill as it is drawn, at its lower face. The smoothed height it was laid out on can be a metre off.
+        foot = []
+        for x, y in way:
+            g = np.array([at(dx, x, y), at(dy, x, y)])
+            g /= np.hypot(*g) + 1e-9
+            spots = [s.on(float(x - g[0] * d), float(y - g[1] * d)) for d in (0.0, 0.5)]
+            foot.append(min([q[0].z for q in spots if q and q[0]] or [float(at(h, x, y))]))
+        for row in range(6):
+            u = r.uniform(0, 0.4)
+            while u < s0[-1] - 0.6:
+                wide, up = r.uniform(0.28, 0.66), 0.235
+                m = u + wide / 2
+                keep = tall * (0.72 + 0.34 * sin(m / 5.3 + wave[0]) + 0.22 * sin(m / 1.9 + wave[1])) * min(1, 0.25 + m / 3, 0.25 + (s0[-1] - m) / 3)
+                keep *= min(1.0, max(0.0, 1.35 + 1.5 * sin(m / 4.1 + wave[2]) + 0.8 * sin(m / 1.7 + wave[0])))       # fallen here and there
+                if row * up < keep:
+                    x, y = np.interp(m, s0, way[:, 0]), np.interp(m, s0, way[:, 1])
+                    k = min(np.searchsorted(s0, m), len(way) - 1)
+                    t = (way[k] - way[k - 1]) / seg[k - 1]
+                    g = np.array([at(dx, x, y), at(dy, x, y)])
+                    down = -g / (np.hypot(*g) + 1e-9)
+                    q = box8 - (0.5, 0.5, 0) + r.uniform(-0.13, 0.13, (8, 3))
+                    z = float(np.interp(m, s0, foot)) - 0.15 + row * up
+                    out = 0.10 * r.uniform(-1, 1) - 0.05 * row
+                    pts = np.column_stack([x + q[:, 0] * wide * 1.02 * t[0] + (q[:, 1] * 0.5 + out) * down[0], y + q[:, 0] * wide * 1.02 * t[1] + (q[:, 1] * 0.5 + out) * down[1], z + q[:, 2] * up * 1.12])
+                    n = 8 * len(V)
+                    V.append(pts)
+                    # The box is wound for a right-handed frame: along, down the hill, up.
+                    F += [tuple(n + i for i in (f if t[0] * down[1] - t[1] * down[0] > 0 else f[::-1])) for f in faces]
+                u += wide
+    if not V:
+        return
+    me = bpy.data.meshes.new("Terrace walls")
+    me.from_pydata(np.concatenate(V).tolist(), [], F)
+    me.materials.append(drystone.fieldstone("Terrace stone", "8f8674", "655e50"))      # a century of lichen: no paler than the rock they were gathered from
+    o = bpy.data.objects.new("Terrace walls", me)
+    s.group.objects.link(o)
+    # Thorn and mastic have seeded themselves in the walls and along the strips above them.
+    ways = [w for w, _ in lines]
+    s.along("heath", ways, 0.62, 1.1, (0.25, 0.62), "Terrace thorn", seed=71)
+    s.along("lentisk", ways, 6.5, 1.0, (0.5, 1.2), "Terrace mastic", seed=72)
+    print("TERRACES", len(lines), "walls,", len(V), "stones", flush=True)
+
+
 def green(s):
     """Scrub over the open hills as far as the eye goes, thicker in the ravine; figs, olives and almonds between the houses."""
     gardens, ravine = s.gardens
-    s.scatter("lentisk", 60000, 120, 1900, (0.7, 1.9), gather=0.8, name="Far mastic", spread=1.0, seed=1)
-    s.scatter("heath", 60000, 100, 1500, (0.4, 1.0), gather=0.7, name="Far heath", spread=1.0, seed=2)
+    s.scatter("lentisk", 9000, 120, 1900, (0.6, 1.7), gather=0.9, name="Far mastic", spread=1.0, seed=1)
+    s.carpet(90, 1100, 0.5, 90000, name="Far", seed=2)
     s.scatter("rock", 5000, 260, 1700, (0.3, 1.3), gather=0.7, name="Far rock", spread=1.0, seed=3)
     s.scatter("olive", 700, 60, 1900, (2.4, 4.8), gather=0.4, name="Garden tree", where=gardens, spread=1.0, seed=4)
     s.scatter("lentisk", 1500, 60, 1900, (1.0, 2.6), gather=0.3, name="Ravine", where=ravine, spread=1.0, seed=5)
     s.scatter("olive", 380, 60, 1900, (2.6, 5.0), gather=0.4, name="Ravine tree", where=ravine, spread=1.0, steepest=1.0, seed=6)
     s.scatter("olive", 700, 65, 1200, (3.0, 5.2), gather=0.8, name="Grove", steepest=0.35, seed=7)
+    # The hill of the castle fills the sky line behind the harbour, so it is planted bush by bush.
+    hill = Polygon([tuple(float(v) for v in s.local(e, n)) for e, n in HILL])
+    s.scatter("heath", 230000, 100, 1500, (0.24, 0.62), gather=0.30, name="Hill thyme", where=hill, spread=1.0, steepest=1.6, seed=8)
+    s.scatter("lentisk", 1500, 100, 1500, (0.4, 1.2), gather=0.95, name="Hill mastic", where=hill, spread=1.0, steepest=1.5, seed=9)
+    s.scatter("spurge", 14000, 100, 1500, (0.28, 0.60), gather=0.9, name="Hill spurge", where=hill, spread=1.0, steepest=1.5, seed=11)
+    s.scatter("rock", 40000, 100, 1500, (0.15, 0.9), gather=0.6, name="Hill rock", where=hill, spread=1.0, steepest=1.7, seed=10)
 
 
 STOCK = {}
@@ -352,6 +473,19 @@ def settle_in(s, homes, close=170.0):
     print("VILLAGE", len(homes), "houses,", far, "from the stock;", n + sum(len(d.polygons) for v in STOCK.values() for d, _ in v), "faces", flush=True)
 
 
+def weathered(mat):
+    """Old rubble seen from far off: patches of grey lichen, warm where stone has fallen away, and dark streaks under the top."""
+    t = M.Tree.__new__(M.Tree)
+    t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
+    shade = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+    colour, at = shade.links[0].from_socket, t.place()
+    patch, fleck = t.noise(at, 0.22, 7, 0.68), t.noise(at, 1.5, 5, 0.7)
+    tone = t.mix((0.66, 0.68, 0.70, 1), (1.22, 1.14, 1.02, 1), t.ramp(patch.outputs[0], 0.34, 0.66))
+    tone = t.mix(tone, t.mix((0.72, 0.72, 0.72, 1), (1.18, 1.18, 1.18, 1), t.ramp(fleck.outputs[0], 0.35, 0.65)), 1.0, "MULTIPLY")
+    t.links.new(t.mix(colour, tone, 1.0, "MULTIPLY"), shade)
+    return mat
+
+
 def castle(s, seed=11):
     """The castle of Pandeli on its ridge, 160 to 175 m up.
 
@@ -360,7 +494,7 @@ def castle(s, seed=11):
     tower and small battlements; and the wall that drops along the south-west edge to the cliff. (inferred) The heights, to a metre or
     two, and the whole of the far side."""
     rnd = random.Random(seed)
-    o = Works("Castle", dict(wall=M.surface("Castle stone", "sandstone_blocks_08", "b8a585", 0.65, 1.0, 0.05), inside=M.plaster("Castle dark", "4a4338", 0.95, 0.3, 0)))
+    o = Works("Castle", dict(wall=weathered(M.surface("Castle stone", "sandstone_blocks_08", "9a8b71", 0.9, 1.2, 0.07)), inside=M.plaster("Castle dark", "4a4338", 0.95, 0.3, 0)))
     spot = lambda e, n: tuple(float(v) for v in s.local(e, n))
 
     def ground(x, y):
@@ -410,6 +544,12 @@ def castle(s, seed=11):
     # The inner ward and its tower
     run([(3248, -1174), (3264, -1171), (3284, -1184), (3301, -1202), (3294, -1215), (3268, -1207), (3250, -1196)], [5.5, 5.5, 5.0, 4.0, 4.0, 5.5, 6.0], 1.4, 0.95, closed=True)
     keep = [(3250, -1176), (3259, -1174), (3261, -1183), (3252, -1185)]
+    # The chapel of Prophet Elias on the knoll to the west, where the photograph of about 1935 has a small dark block on the skyline.
+    # (inferred) Its shape: the one there now is later.
+    chapel = Polygon([spot(*p) for p in ((3088, -1019), (3095, -1017), (3094, -1012.5), (3087, -1014.5))])
+    z = min(ground(*p) for p in chapel.exterior.coords)
+    o.walls.slab(chapel, z - 2, z + 3.0, "wall")
+    o.walls.slab(chapel.buffer(-1.0), z + 3.0, z + 3.7, "wall")
     top = max(run(keep, 9.0, 1.2, 0.95, closed=True, even=True))
     o.floors.slab(Polygon([spot(*p) for p in keep]), top - 1.0, top - 0.7, "wall")
     return o.make()

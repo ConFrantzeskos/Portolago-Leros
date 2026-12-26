@@ -386,7 +386,7 @@ divisions in the low ranges, where the drawing shows sashes only at the ends. Re
 ## The naval waterfront · Gonia
 
 **Architect:** Not named in the sources used here  
-**Dates:** Several dates. The great store is of 1939  
+**Dates:** Several dates. For the great store the sources give 1935 and 1939  
 **Rests on:** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.  
 **Inferred:** All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. No source shows an interior, so there are plain rooms behind the windows.  
 **Published sources:** [Martinoli and Perotti 1999, pp. 228–231](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254)
@@ -398,7 +398,7 @@ The naval base at Gonià: store, customs office, Casa Rossa, ice works and the M
 
 Sheet axes: x runs along the main front from its middle, y runs away from it into the building. z = 0 is the ground at the front.
 
-warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
+warehouse-25, Il Grande Magazzino, dated 1939 by the Ministry of Culture, and shown half built in a photograph dated 4 November 1935. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
   (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.

@@ -27,7 +27,7 @@ What governs each part
                    the old lines. Laid over the 1930s photograph, the model's edges fall within 4 pixels
                    in 1300 on average. Heights carry about 0.3 m of doubt, widths about 0.2 m. The short
                    wing stands 1.2 m behind the tower, as on the pencil sheet and in the photograph. The
-                   plan as traced puts it 2.0 m behind.
+                   plan as traced puts it 2.0 m behind, today's outline 0.8 m.
   Colour           White render and ochre fields, the hue as restored. The fields are a deeper ochre than
                    today's because in the 1930s they print darker than the sandstone portals beside
                    them. The coping is oxide red, as on the cinema: it is red in the photograph
@@ -52,9 +52,11 @@ from math import atan2, cos, hypot, pi, radians, sin
 import bmesh
 import bpy
 from mathutils import Vector
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely import affinity
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 import materials as M
 import rooms
 from kit import Body, Path, casement, disc, ledge, rect
@@ -91,7 +93,7 @@ VIEWS = dict(
     porch=dict(at=(42.9, 4.9, 1.6), to=(36.4, -1.2, 2.1), lens=26, stops=1.2, **SUN),
     lobby=dict(at=(35.9, -1.35, 1.6), to=(29.0, -5.4, 1.9), lens=22, stops=5.0, **SUN),
     desk=dict(at=(33.2, -0.9, 1.5), to=(29.0, -2.4, 1.3), lens=40, stops=5.0, **SUN),
-    salone=dict(at=(37.1, -0.6, 7.15), to=(42.6, 4.9, 6.9), lens=21, stops=5.8, trim=3.6, **SUN),
+    salone=dict(at=(37.2, 5.4, 7.2), to=(41.6, 0.6, 7.05), lens=22, stops=5.8, trim=3.6, **SUN),
     hearth=dict(at=(42.9, 3.4, 7.0), to=(36.3, 1.6, 6.7), lens=24, stops=5.4, **SUN),
     restaurant=dict(at=(27.7, -6.5, 1.65), to=(15.0, -2.6, 1.35), lens=22, stops=6.2, trim=1.2, **SUN),
     bedroom=dict(at=(36.95, -13.5, 6.75), to=(42.0, -10.9, 6.1), lens=21, stops=4.0, trim=3.5, day="1939-03-21", hour=15.5, sky="blue"),
@@ -100,7 +102,8 @@ VIEWS = dict(
 )
 SHOTS = [
     dict(shot="hotel-1-square", site="hotel", ease=0.4, light=SUN, keys=[
-        (0, (67.0, 17.0, 1.68), (39.5, -0.5, 6.4), 30), (4.5, (63.4, 15.2, 1.66), (39.2, -0.3, 6.6), 30), (10, (59.0, 13.6, 1.65), (38.8, 0.0, 6.9), 30)]),
+        # The palm stands before the tower at first and slides off it as the camera comes round, so that door, balcony and flag are uncovered.
+        (0, (53.4, 32.0, 1.68), (39.5, -0.3, 6.4), 30), (4.5, (49.0, 30.9, 1.66), (39.2, -0.1, 6.8), 30), (10, (45.6, 29.6, 1.65), (38.9, 0.0, 7.5), 30)]),
     dict(shot="hotel-2-porch", site="hotel", ease=0.4, light=dict(SUN, exposure=0.5), keys=[
         (0, (42.6, 11.2, 1.66), (39.6, 4.4, 3.2), 28), (4.5, (40.9, 7.4, 1.65), (38.0, 0.6, 2.5), 28), (9, (39.9, 3.4, 1.65), (36.4, -1.3, 1.9), 28)]),
     dict(shot="hotel-3-portico", site="hotel", ease=0.4, light=dict(SUN, exposure=0.4), keys=[
@@ -260,6 +263,10 @@ def palette():
         ivory=M.paint("Ivory", "ece2c8", 0.14),
         marble=M.surface("White marble", "marble_01", "e6e2d8", 0.5, 0.1, 0.001, rough=0.12),
         slate=M.paint("Dark marble", "2c2b2a", 0.14),
+        soot=soot(),
+        ash=M.plaster("Wood ash", "a39c91", 1.0, 0.8, 0),
+        logbark=M.plaster("Olive log bark", "6a6052", 0.96, 2.4, 0),
+        logend=M.paint("Sawn olive wood", "a98455", 0.85),
         linen=M.plaster("Table linen", "f4f1e8", 0.95, 0.2, 0),
         tulle=cloth("Tulle", "f6f2e6", 0.62),
         curtain=cloth("Heavy curtain", "dccfae", 0.22, 500),
@@ -273,7 +280,7 @@ def palette():
         mirror=M.paint("Mirror", "e8ebea", 0.02, 1.0),
         glass=M.glass(),
         blocks=blockglass("Glass block"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         lead=M.paint("Zinc sheet", "8f918f", 0.45, 0.8),
         portico=M.tiles("Portico tile", "d3c8b2", "b7a688", 0.20, 0.36),
         band=rooms.terrazzo("Border tile", rooms.REDS, 0.20),
@@ -292,6 +299,43 @@ def palette():
 
 def sphere(b, p, r, mat, steps=14):
     b.turned(p[0], p[1], [(r * sin(pi * k / steps), p[2] - r * cos(pi * k / steps)) for k in range(steps + 1)], mat, 18)
+
+
+def firelog(b, a, c, r, seed, sides=18, steps=13):
+    """A length of olive wood with its bark on, crooked and knotty, sawn at both ends."""
+    from mathutils import noise
+    d = (c - a).normalized()
+    u = d.orthogonal().normalized()
+    w = d.cross(u)
+    rings = []
+    for i in range(steps):
+        t = i / (steps - 1)
+        p = a.lerp(c, t) + (u * noise.noise(Vector((t * 2.1, seed, 0))) + w * noise.noise(Vector((t * 2.1, seed, 7)))) * 0.030 * sin(pi * t)
+        ring = []
+        for k in range(sides):
+            q = u * cos(2 * pi * k / sides) + w * sin(2 * pi * k / sides)
+            ring.append(p + q * r * (1 + 0.20 * noise.noise(q * 1.1 + Vector((seed, t * 3.5, 0))) + 0.10 * noise.noise(q * 3.1 + Vector((0, t * 11, seed)))))
+        rings.append(ring)
+    for p, q in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            b.face([p[k], p[j], q[j], q[k]], "logbark")
+    b.face(list(reversed(rings[0])), "logend")
+    b.face(rings[-1], "logend")
+
+
+def soot():
+    """The back of an open fire: matt black, brushed brown in places, with a little grey ash dust low down."""
+    t = M.Tree("Soot")
+    at = t.place()
+    patch, fine = t.noise(at, 3.4, 5, 0.6), t.noise(at, 90, 4, 0.7)
+    c = t.mix(M.srgb("1b1816"), M.srgb("3b332b"), t.ramp(patch.outputs[0], 0.46, 0.74))
+    c = t.mix(c, t.mix((0.75, 0.75, 0.75, 1), (1.3, 1.3, 1.3, 1), fine.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.97)
+    s.inputs["Specular IOR Level"].default_value = 0.15
+    t.links.new(c, s.inputs["Base Color"])
+    t.links.new(t.bump(fine.outputs[0], 0.5, 0.003).outputs[0], s.inputs["Normal"])
+    return t.mat
 
 
 def roll(b, path, points, r, d, mat, sides=14):
@@ -629,6 +673,7 @@ def build(key="hotel"):
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
     objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, inner, soft, fit, small, emblem)]
+    arredi.hotel(group, F0, FS, N + THICK + 0.22, SEATS)
     return group, mats, objects
 
 
@@ -1137,8 +1182,6 @@ def lobby(b, fit, small, tubes, rnd):
         cushion(small, at, 0.005 * k if k > 0 else -0.285, -0.175, 0.285 if k > 0 else -0.005, 0.175, 0.012, 0.022, "paper", 6, 0.1)
     small.turned(29.72, -2.70, [(0, z), (0.055, z), (0.055, z + 0.01), (0.045, z + 0.035), (0.02, z + 0.052), (0.006, z + 0.056), (0.006, z + 0.068), (0, z + 0.07)], "brass", 28)
     small.turned(29.66, -1.75, [(0, z), (0.03, z), (0.032, z + 0.04), (0.014, z + 0.05), (0.014, z + 0.058), (0, z + 0.058)], "bottle", 18)
-    small.turned(29.70, -3.20, [(0, z), (0.085, z), (0.085, z + 0.012), (0.014, z + 0.022), (0.011, z + 0.30), (0, z + 0.30)], "brass", 28)
-    small.turned(29.70, -3.20, [(0.012, z + 0.30), (0.13, z + 0.27), (0.145, z + 0.25), (0.135, z + 0.262), (0.012, z + 0.29)], "milk", 32)
     # Wall clock with plain bars for hours.
     clock = Path.poly([(28.42, -3.2), (28.42, -0.3)])
     small.panel(clock, disc(2.40, 3.42, 0.20), 0.05, 0.0, "ivory", "ivory", "chrome", "chrome")
@@ -1148,18 +1191,9 @@ def lobby(b, fit, small, tubes, rnd):
     small.tube([clock.map(2.40, 3.42, 0.056), clock.map(2.40 + 0.10 * sin(radians(75)), 3.42 + 0.10 * cos(radians(75)), 0.056)], 0.005, "ink", 6)
     small.tube([clock.map(2.40, 3.42, 0.058), clock.map(2.40, 3.42 - 0.15, 0.058)], 0.0035, "ink", 6)
 
-    # Easy chairs by the window, a carpet and a plant.
+    # A carpet by the window. The chairs, lamps and palms that go with it come from arredi.py.
     fit.slab(box(31.85, -3.05, 34.65, -0.75), F0, F0 + 0.009, "carpet")
     fit.slab(box(31.85, -3.05, 34.65, -0.75).buffer(-0.12, join_style=2).difference(box(31.85, -3.05, 34.65, -0.75).buffer(-0.17, join_style=2)), F0 + 0.009, F0 + 0.0105, "curtain")
-    z = F0 + 0.01
-    easy(small, 32.35, -1.35, z, -98)
-    easy(small, 34.15, -1.25, z, 100)
-    easy(small, 33.2, -2.65, z, 8)
-    low_table(small, 33.22, -1.42, z)
-    plant(small, 36.1, -6.7, F0, rnd)
-    globe(small, 32.6, -1.95, top, 3.30, 0.24)
-    globe(small, 35.2, -4.6, top, 3.30, 0.20)
-    small.turned(33.27, -1.47, [(0, z + 0.522), (0.05, z + 0.522), (0.065, z + 0.545), (0.06, z + 0.546), (0.046, z + 0.528), (0, z + 0.528)], "china", 24)
 
 
 def plant(b, x, y, z, rnd, high=1.5):
@@ -1182,24 +1216,6 @@ def plant(b, x, y, z, rnd, high=1.5):
             m = p + d * size * 0.5 + Vector((0, 0, 0.006))
             b.face([p, m - side, p + d * size], "leaf")
             b.face([p, p + d * size, m + side], "leaf")
-
-
-def sofa(fit, small, x, y, z, turn, wide=1.75, mat="green"):
-    at = place(x, y, z, turn)
-    h = wide / 2
-    board(fit, at, -h, -0.40, 0.10, h, 0.36, 0.26, mat)
-    for k in (-1, 1):
-        a, c = sorted((k * h, k * (h - 0.16)))
-        board(fit, at, a, -0.42, 0.10, c, 0.38, 0.60, mat)
-        for v in (-0.36, 0.32):
-            board(fit, at, k * (h - 0.09) - 0.03, v - 0.03, 0, k * (h - 0.09) + 0.03, v + 0.03, 0.10, "walnut")
-    board(fit, at, -h + 0.16, -0.42, 0.26, h - 0.16, -0.26, 0.76, mat)
-    n = 3 if wide > 1.6 else 2
-    w = (wide - 0.34) / n
-    for i in range(n):
-        u = -h + 0.17 + i * w
-        cushion(small, at, u + 0.004, -0.27, u + w - 0.004, 0.38, 0.255, 0.17, mat)
-        cushion(small, lambda a, v, q: at(a, -0.28 + q - 0.12 * (v - 0.3), v), u + 0.004, 0.40, u + w - 0.004, 0.80, 0.0, 0.15, mat)
 
 
 def salone(b, wood, fit, small, soft, rnd):
@@ -1238,10 +1254,17 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.block(m, k - 1.12, k + 1.12, FS + 1.32, FS + 1.375, 0.24, -0.01, "marble")
     fit.block(m, k - 0.98, k + 0.98, FS, FS + 0.035, 0.52, 0.0, "slate")
     hollow = Path.poly([(x0 + 0.01, 3.12 - 0.60), (x0 - 0.28, 3.12 - 0.60), (x0 - 0.42, 3.12 - 0.38), (x0 - 0.42, 3.12 + 0.38), (x0 - 0.28, 3.12 + 0.60), (x0 + 0.01, 3.12 + 0.60)])
-    fit.panel(hollow, box(0, FS, hollow.length, FS + 1.15), 0.0, -0.03, "slate", "slate", "slate", "slate")
-    fit.slab(box(x0 - 0.42, 2.5, x0 + 0.01, 3.74), FS + 1.10, FS + 1.14, "slate")
-    for t in (-0.22, 0.0, 0.2):
-        small.tube([(x0 - 0.05 - abs(t) * 0.3, 3.12 + t - 0.25, FS + 0.10), (x0 - 0.16, 3.12 + t + 0.22, FS + 0.13 + abs(t) * 0.2)], 0.045, "walnut", 9)
+    fit.panel(hollow, box(0, FS, hollow.length, FS + 1.15), 0.0, -0.03, "soot", "soot", "soot", "soot")
+    fit.slab(box(x0 - 0.42, 2.5, x0 + 0.01, 3.74), FS + 1.10, FS + 1.14, "soot")
+    ashes = Point(0, 0).buffer(1, 24)
+    for wide, deep, z in ((0.44, 0.165, 0.012), (0.36, 0.13, 0.026), (0.24, 0.085, 0.038)):
+        fit.slab(affinity.translate(affinity.scale(ashes, deep, wide), x0 - 0.20, 3.12), FS - 0.002, FS + z, "ash")
+    for y in (2.84, 3.40):          # two firedogs carry the wood
+        small.tube([(x0 - 0.34, y, FS), (x0 - 0.34, y, FS + 0.085), (x0 - 0.02, y, FS + 0.095)], 0.011, "iron", 8)
+        small.tube([(x0 - 0.02, y - 0.07, FS), (x0 - 0.02, y, FS + 0.07), (x0 - 0.02, y + 0.07, FS)], 0.010, "iron", 8)
+        small.turned(x0 - 0.02, y, [(0, FS + 0.06), (0.012, FS + 0.06), (0.012, FS + 0.25), (0.020, FS + 0.26), (0.030, FS + 0.285), (0.020, FS + 0.31), (0, FS + 0.318)], "iron", 14)
+    for a, c, thick, seed in (((-0.27, 2.72, 0.150), (-0.24, 3.50, 0.155), 0.050, 1), ((-0.10, 2.76, 0.143), (-0.13, 3.52, 0.150), 0.044, 2), ((-0.21, 2.80, 0.232), (-0.15, 3.44, 0.226), 0.038, 3)):
+        firelog(small, Vector((x0, 0, FS)) + Vector(a), Vector((x0, 0, FS)) + Vector(c), thick, seed)
     # Mirror and a pair of vases.
     fit.panel(m, rect(k, FS + 1.62, 1.50, 1.35).difference(rect(k, FS + 1.67, 1.40, 1.25)), 0.035, -0.0, "brass", "brass", "brass", "brass")
     fit.panel(m, rect(k, FS + 1.66, 1.42, 1.27), 0.018, 0.0, "mirror", "mirror", "mirror", "mirror")
@@ -1265,7 +1288,6 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.slab(rug, FS, FS + 0.010, "carpet")
     fit.slab(rug.buffer(-0.16, join_style=2).difference(rug.buffer(-0.23, join_style=2)), FS + 0.010, FS + 0.0115, "curtain")
     z = FS + 0.011
-    sofa(fit, small, 40.2, 0.62, FS, 0, 1.85)
     easy(small, 38.85, 2.0, z, -80, "leather")
     easy(small, 41.75, 2.15, z, 82, "leather")
     easy(small, 39.35, 3.55, z, -158, "leather")
@@ -1280,23 +1302,13 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.cube(40.2, y0 + 0.02, FS + 0.78, 41.9, y0 + 0.42, FS + 0.83, "walnut")
     for x in (40.28, 41.78):
         fit.cube(x, y0 + 0.05, FS, x + 0.045, y0 + 0.38, FS + 0.78, "walnut")
-    chandelier(small, cs, cw, top, 8.35)
 
 
-def chandelier(b, x, y, top, z):
-    """Six opal globes on a nickelled ring, inferred."""
-    b.tube([(x, y, top), (x, y, z + 0.05)], 0.012, "chrome", 10)
-    b.turned(x, y, [(0, top - 0.05), (0.08, top - 0.05), (0.10, top - 0.01), (0.10, top + 0.002)], "chrome", 28)
-    b.tube([(x + 0.48 * cos(2 * pi * k / 48), y + 0.48 * sin(2 * pi * k / 48), z) for k in range(48)], 0.013, "chrome", 10, closed=True)
-    for k in range(6):
-        a = 2 * pi * k / 6
-        px, py = x + 0.48 * cos(a), y + 0.48 * sin(a)
-        b.tube([(x, y, z + 0.06), (px, py, z)], 0.009, "chrome", 8)
-        b.turned(px, py, [(0, z - 0.03), (0.035, z - 0.03), (0.04, z - 0.075), (0, z - 0.075)][::-1], "chrome", 18)
-        b.turned(px, py, [(0.095 * sin(pi * i / 14), z - 0.155 - 0.095 * cos(pi * i / 14)) for i in range(15)], "milk", 28)
+SEATS = []          # places for the chairs of arredi.py: x, y, turn, floor
 
 
 def restaurant(b, wood, fit, small, rnd):
+    SEATS.clear()
     top = 4.46
     x0, x1, y0, y1 = 12.10, 28.20, -7.07, -0.22
     b.wall(Path.poly([(11.92, -7.3), (11.92, -0.2)]), 0.18, F0 - 0.02, top, [rect(2.0, F0, 1.6, 2.5)], face="warm", back="inside", reveal="walnut")
@@ -1325,7 +1337,7 @@ def restaurant(b, wood, fit, small, rnd):
             table(small, x + jog, y, F0, rnd)
             for k in (-1, 1):
                 off = rnd.uniform(0.60, 0.74)
-                bentwood(small, x + jog + rnd.uniform(-0.04, 0.04), y + k * off, F0, (0 if k < 0 else 180) + rnd.uniform(-7, 7))
+                SEATS.append((x + jog + rnd.uniform(-0.04, 0.04), y + k * off, (180 if k < 0 else 0) + rnd.uniform(-7, 7), F0))
     # The bar counter across the east end, with shelves of bottles behind it.
     bar = Polygon([(14.05, -6.95), (14.05, -3.35), (13.95, -3.13), (13.72, -3.02), (13.40, -3.02), (13.40, -6.95)])
     fit.slab(bar.buffer(-0.06), F0, F0 + 0.12, "slate")
@@ -1355,7 +1367,7 @@ def restaurant(b, wood, fit, small, rnd):
                 small.turned(12.27 + rnd.uniform(-0.02, 0.03), y, [(0, zz), (r, zz), (r, zz + h * 0.55), (r * 0.8, zz + h * 0.66), (0.013, zz + h * 0.78), (0.013, zz + h * 0.97), (0.016, zz + h), (0, zz + h)],
                              rnd.choice(["bottle", "amber", "bottle", "glass", "amber"]), 16)
             y += rnd.uniform(0.10, 0.17)
-    # The nickelled coffee machine every Italian bar of 1938 had.
+    # The lamps and chairs of this room come from arredi.py. The nickelled coffee machine every Italian bar of 1938 had.
     cx, cy, z = 13.70, -6.05, F0 + 1.09
     small.turned(cx, cy, [(0, z), (0.20, z), (0.21, z + 0.03), (0.17, z + 0.07), (0.17, z + 0.52), (0.20, z + 0.55), (0.185, z + 0.60), (0.10, z + 0.70), (0.03, z + 0.74), (0.03, z + 0.78), (0, z + 0.80)], "chrome", 40)
     for k in (-1, 1):
@@ -1363,9 +1375,6 @@ def restaurant(b, wood, fit, small, rnd):
         small.tube([(cx + 0.24, cy + k * 0.09, z + 0.235), (cx + 0.36, cy + k * 0.13, z + 0.225)], 0.014, "ink", 10)
     for i in range(7):
         small.turned(13.62 + 0.02 * (i % 2), -5.45 + 0.095 * i, [(0.022, z), (0.034, z + 0.05), (0.036, z + 0.055)], "china", 18)
-    for x in (25.0, 19.9, 14.9):
-        for y in (-1.95, -5.2):
-            globe(small, x, y, top, 3.38, 0.19)
 
 
 def billiards(b, fit, small):
@@ -1408,7 +1417,7 @@ def reading(b, fit, small, rnd):
             small.tube([(x, v, F0), (x, v, F0 + 0.73)], 0.018, "chrome", 12)
     for k, x in enumerate((3.8, 4.8, 5.8)):
         for side in (-1, 1):
-            bentwood(small, x + rnd.uniform(-0.05, 0.05), y + side * rnd.uniform(0.66, 0.78), F0, (0 if side < 0 else 180) + rnd.uniform(-8, 8))
+            SEATS.append((x + rnd.uniform(-0.05, 0.05), y + side * rnd.uniform(0.66, 0.78), (180 if side < 0 else 0) + rnd.uniform(-8, 8), F0))
         at = place(x + 0.1, y - 0.12 + 0.2 * (k % 2), F0 + 0.77, rnd.uniform(-20, 20))
         for n in range(3 - k % 2):
             board(small, at, -0.19 + 0.01 * n, -0.14 - 0.008 * n, 0.003 * n, 0.19 + 0.01 * n, 0.14 - 0.008 * n, 0.003 * n + 0.0025, "paper")
@@ -1482,7 +1491,7 @@ def bedrooms(b, wood, fit, small, soft, rnd):
     small.turned(tx - 0.17, ty + 0.25, [(0, F1 + 0.75), (0.07, F1 + 0.75), (0.07, F1 + 0.76), (0.01, F1 + 0.77), (0.01, F1 + 0.98), (0, F1 + 0.98)], "brass", 24)
     small.turned(tx - 0.17, ty + 0.25, [(0.05, F1 + 1.12), (0.105, F1 + 0.95), (0.10, F1 + 0.952), (0.045, F1 + 1.118)], "tulle", 28)
     small.cube(tx - 0.42, ty - 0.23, F1 + 0.751, tx - 0.20, ty + 0.07, F1 + 0.754, "paper")
-    bentwood(small, tx - 0.90, ty - 0.05, F1, -95)
+    SEATS.append((tx - 0.90, ty - 0.05, 85, F1))
     easy(small, 41.45, -13.85, F1, 58, "green")
     basin(fit, small, 36.47, -10.5, F1)
 

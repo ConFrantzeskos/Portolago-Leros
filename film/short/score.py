@@ -36,7 +36,7 @@ def at(shot, seconds=0.0):
     return AT[f"lago-{shot:02d}"] + seconds
 
 
-SILENCE = at(30, 0.62), at(30, 2.4)  # after the siren: the only silence in the film
+SILENCE = at(30), at(30, 1.78)  # the bay with nothing on it: the only silence in the film
 
 
 # What is heard ----------------------------------------------------------------------------------------------------
@@ -100,15 +100,18 @@ def score():
         return np.stack([y * np.sqrt(0.5 - 0.5 * pan), y * np.sqrt(0.5 + 0.5 * pan)]).astype("f")
 
     do("flying boat", at(5), at(6, 5), flying, [(at(5), -34), (at(5, 6.8), -24), (at(6, 1), -33), (at(6, 5), -58)], (0.6, 1.5))
-    air("water going by", at(6), at(7, 0.5), lambda n, r: s.surf(n, r, 1.1, 0.5, (2.4, 3.8)), [(at(6), -36), (at(6, 8), -36), (at(6, 13), -50), (at(7, 0.5), -60)], (0.3, 0.5))
+    air("water going by", at(6), at(43, 0.5), lambda n, r: s.surf(n, r, 1.1, 0.5, (2.4, 3.8)), [(at(6), -36), (at(6, 8), -36), (at(6, 13), -50), (at(43, 0.5), -60)], (0.3, 0.5))
     air("wind over the water", at(6), at(7, 11), lambda n, r: s.wind(n, r, 0.15, 0.4), [(at(6), -46), (at(6, 9), -40), (at(6, 14), -44), (at(7, 11), -52)], (0.4, 0.6))
-    do("work across the town", at(6, 9), at(7, 10.8), lambda r: s.building(at(7, 10.8) - at(6, 9), r), [(at(6, 9), -60), (at(7, 2), -44), (at(7, 10.8), -56)], (0.8, 0.8))
+    do("work across the town", at(6, 9), at(7, 10.8), lambda r: s.building(at(7, 10.8) - at(6, 9), r), [(at(6, 9), -60), (at(43, 1), -45), (at(43, 7), -43), (at(7, 2), -46), (at(7, 10.8), -56)], (0.8, 0.8))
+    # A saw, nearer. Its last stroke falls on the cut to the ring from above.
+    do("a saw in the field", at(43, 4.6), at(7, 0.3), lambda r: distance(s.sawing(at(7, 0.3) - at(43, 4.6), r, at(7) - at(43, 4.6)), 45, r), -36, (0.02, 0.1))
+    air("dry grass", at(43), at(7), lambda n, r: s.grass(n, r), -46, (0.4, 0.05))
     air("swifts under the camera", at(7, 1), at(8, 0.2), lambda n, r: s.swifts(n, r, [(2.0, 3, 1), (6.5, 2, -1)], close=30), -43, (0.2, 0.4))
     do("ranks of boots", at(7, 0.3), at(7, 10.8), lambda r: distance(s.boots(10.5, r, 112), 55, r), -41, (0.6, 0.8))
 
     # The island itself, under everything: far water and moving air, so that no cut ever falls into a hole
     air("the island", at(7), at(26, 1.5), lambda n, r: s.tone(s.surf(n, r, 0.5, 0.3, (3.5, 7.0)), [(60, 0), (700, 0), (2500, -9), (9000, -24)]) + 1.4 * s.wind(n, r, 0.0, 0.35), -47, (3.0, 1.5))
-    air("the island, later", at(30, 2.4), at(42, 1), lambda n, r: s.tone(s.surf(n, r, 0.5, 0.3, (3.5, 7.0)), [(60, 0), (700, 0), (2500, -9), (9000, -24)]) + 1.4 * s.wind(n, r, 0.0, 0.35), -47, (2.0, 1.5))
+    air("the island, later", at(30, 1.78), at(42, 1), lambda n, r: s.tone(s.surf(n, r, 0.5, 0.3, (3.5, 7.0)), [(60, 0), (700, 0), (2500, -9), (9000, -24)]) + 1.4 * s.wind(n, r, 0.0, 0.35), -47, (2.0, 1.5))
 
     # The town
     air("morning", at(8) - 0.5, at(12, 8), lambda n, r: s.wind(n, r, 0.08, 0.3), -52, (0.8, 0.5))
@@ -139,8 +142,8 @@ def score():
     do("kitchen tap and a clock", at(19, 0.1), at(19, 5.9), lambda r: _kitchen(5.8, r), -42, (0.2, 0.2))
 
     # The evening walk
-    do("the watch goes ashore", at(20, 0.4), at(21, 1.0), lambda r: distance(s.boots(at(21, 1.0) - at(20, 0.4), r, 116), 60, r), [(at(20), -48), (at(20, 6), -39), (at(20, 11), -42), (at(21, 1), -60)], (0.5, 0.8))
-    air("air over the parade ground", at(20), at(21, 6), lambda n, r: s.wind(n, r, 0.1, 0.3), -50, (0.4, 0.5))
+    do("the watch goes ashore", at(20), at(21, 1.0), lambda r: distance(s.boots(at(21, 1.0) - at(20), r, 116), 60, r), [(at(20), -43), (at(20, 3), -39), (at(20, 6), -42), (at(21, 1), -60)], (0.02, 0.8))
+    air("air over the parade ground", at(20), at(21, 5), lambda n, r: s.wind(n, r, 0.1, 0.3), -50, (0.4, 0.5))
     air("evening quay", at(22), at(24, 0.6), lambda n, r: s.surf(n, r, 0.8), -41, (0.6, 0.6))
     do("many feet", at(22, 0.2), at(23, 0.4), lambda r: distance(_crowd(at(23, 0.4) - at(22, 0.2), r, 9), 45, r), -46, (1.0, 0.8))
     do("a car, a street away", at(22, 11.0), at(23, 2.0), lambda r: _car(at(23, 2.0) - at(22, 11.0), r, 4.6, 6.0), [(at(22, 11), -60), (at(22, 15.6), -46), (at(23, 2), -60)], (0.6, 0.8))
@@ -159,15 +162,19 @@ def score():
     steps("two armies in the ring", 28, 0.1, 7.8, -33, (-0.5, 0.4), "tile", ring, (1, 1), 118, 1.5)
     steps("two armies in the ring, others", 28, 0.5, 7.6, -37, (0.5, -0.3), "tile", ring, (1, 0.7), 111, 1.3)
     air("wind in the ring", at(28), at(29), lambda n, r: s.wind(n, r, 0.8, 0.5), -44, (0.3, 0.3))
-    air("quay, a fine morning", at(29), at(31), lambda n, r: s.surf(n, r, 1.0, 0.5, (2.6, 4.2)), [(at(29), -36), (at(29, 7), -36), (at(30, 1), -44), (at(31), -44)], (0.3, 0.3))
-    do("siren", at(29, 7.0), at(30, 0.6), lambda r: distance(s.siren(at(30, 0.6) - at(29, 7.0), r), 130, r), -36, (0.4, 0.02))
+    air("quay, a fine morning", at(29), at(44, 0.1), lambda n, r: s.surf(n, r, 1.0, 0.5, (2.6, 4.2)), -36, (0.3, 0.01))
+    do("the raid, from the quay", at(44), at(45), lambda r: _of("lago-44"), -26, (0.004, 0.03))
+    do("her bow", at(45), at(30), lambda r: _of("lago-45"), -32, (0.03, 0.9))
+    air("the same water, with nothing on it", at(30, 1.7), at(31), lambda n, r: s.surf(n, r, 0.6, 0.5, (3.2, 5.4)), -43, (0.8, 0.3))
     do("one halyard", at(30, 2.6), at(30, 9.0), lambda r: s.halyards(6.4, r, [(0.5, 2, 1.0), (4.1, 1, 0.7)], 0.985, 0.25, 22), -38, (0.01, 0.6))
     steps("a nurse", 31, 0.3, 8.6, -33, (0, 0), "tile", corridor, (1.0, 0.45), 112, 0.6)
     air("corridor", at(31), at(32, 0.6), lambda n, r: lowpass(s.wind(n, r, 0.0, 0.25), 260, 1), -50, (0.3, 0.6))
-    do("engines beyond the hill", at(32), at(33, 2), lambda r: _raid(at(33, 2) - at(32), r), [(at(32), -50), (at(32, 5), -34), (at(33, 2), -60)], (1.2, 1.5))
-    air("dawn wind", at(32), at(34), lambda n, r: s.wind(n, r, 0.6, 0.5), -42, (0.6, 0.4))
-    do("the halyard and the flag", at(33, 0.4), at(34), lambda r: _flag(at(34) - at(33, 0.4), r), [(at(33, 0.4), -40), (at(33, 3), -31), (at(34), -36)], (0.3, 0.2))
-    do("the third army", at(34, 0.0), at(35, 0.2), lambda r: within(s.boots(at(35, 0.2) - at(34), r, 112), ring()) + 0.5 * nearby(s.boots(at(35, 0.2) - at(34), seeded("third"), 112), 9, 0.4, 0.0), [(at(34), -42), (at(34, 3), -31), (at(34, 6.5), -33), (at(35, 0.2), -60)], (0.3, 0.8))
+    # The order of the pictures is 32, 34, 33, 35: the landing, the third army in the ring, and then the flag.
+    do("engines beyond the hill", at(32), at(34, 2), lambda r: _raid(at(34, 2) - at(32), r), [(at(32), -50), (at(32, 5), -34), (at(34, 2), -60)], (1.2, 1.5))
+    air("wind at the tower", at(32), at(34, 0.4), lambda n, r: s.wind(n, r, 0.6, 0.5), -44, (0.6, 0.6))
+    do("the third army", at(34), at(33, 0.2), lambda r: within(s.boots(at(33, 0.2) - at(34), r, 112), ring()) + 0.5 * nearby(s.boots(at(33, 0.2) - at(34), seeded("third"), 112), 9, 0.4, 0.0), [(at(34), -42), (at(34, 3), -31), (at(34, 6), -33), (at(33, 0.2), -62)], (0.3, 0.8))
+    air("dawn wind", at(33) - 0.6, at(35, 0.4), lambda n, r: s.wind(n, r, 0.6, 0.5), -42, (0.8, 0.6))
+    do("the halyard and the flag", at(33, 0.4), at(35), lambda r: _flag(at(35) - at(33, 0.4), r), [(at(33, 0.4), -40), (at(33, 3), -31), (at(35), -36)], (0.3, 0.2))
     air("a lane, late", at(35), at(36, 0.5), lambda n, r: s.pines(n, r, 0.5), -43, (0.6, 0.6))
     air("swifts over the lane", at(35), at(36, 0.3), lambda n, r: s.swifts(n, r, [(2.2, 2, -1)], close=55), -46, (0.3, 0.4))
     air("where the wing was", at(36), at(37), lambda n, r: s.wind(n, r, 0.9, 0.5), [(at(36), -46), (at(36, 6), -39), (at(37), -48)], (0.6, 0.4))
@@ -255,6 +262,17 @@ def _crowd(seconds, rng, people, pace=106):
         a = rng.uniform(-0.8, 0.8)
         s.walk(bed, rng, rng.uniform(0, 0.8), seconds - 0.3, (a, np.clip(a + rng.uniform(-0.6, 0.6), -0.9, 0.9)), pace * rng.uniform(0.9, 1.1), "tile", rng.uniform(0.6, 1.2), rng.uniform(0.4, 1.0))
     return nearby(bed.dry, 12, 0.35, 0.1)
+
+
+def _of(name):
+    """The part of a raid shot that the film uses, heard from where its camera stands."""
+    import raidplan
+    import raidsound
+
+    spec = next(q for q in lago.FILM if q["shot"] == name)
+    whole = next(q for q in raidplan.SHOTS if q["shot"] == spec["of"])
+    a = round(spec["skip"] * FS)
+    return raidsound.shot(whole)[:, a : a + round(spec["seconds"] * FS)]
 
 
 def _raid(seconds, rng):

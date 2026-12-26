@@ -15,6 +15,7 @@ import cut
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site"
 NAMES = {"en": "English", "it": "Italian", "el": "Greek"}
+MOST = 46  # letters on a line
 
 
 def clock(frame):
@@ -23,15 +24,20 @@ def clock(frame):
 
 
 def lines(text):
-    """No line longer than 46 letters, and the lines of about one length."""
+    """No line longer than 46 letters, as few lines as that allows, and those of about one length."""
     rows = []
     for part in text.split("\n"):
-        n = -(-len(part) // 46)
-        width = max(12, len(part) // max(n, 1))
-        while len(textwrap.wrap(part, width)) > max(n, 1):
-            width += 1
+        n = len(textwrap.wrap(part, MOST))
+        width = next(w for w in range(max(12, len(part) // n), MOST + 1) if len(textwrap.wrap(part, w)) <= n)
         rows += textwrap.wrap(part, width)
+    assert max(map(len, rows)) <= MOST, rows
     return "\n".join(rows)
+
+
+def readable(t, tongue, a, b):
+    """No more than 18 letters a second, which can be read in comfort."""
+    rate = len(t[tongue]) * cut.FPS / (b - a)
+    assert rate <= 18, (tongue, round(rate, 1), t[tongue])
 
 
 def captions(book, tongue):
@@ -41,10 +47,11 @@ def captions(book, tongue):
     last = [t for t in book["titles"] if t["shot"] == "credits"]
     for i, t in enumerate((t for t in book["titles"] if t["shot"] != "credits"), 1):
         a, b = (start[t["shot"]] + round(t[k] * cut.FPS) for k in ("start", "end"))
+        readable(t, tongue, a, b)
         out.append(f"T{i:02d}\n{clock(a)} --> {clock(b)} line:8%\n{lines(t[tongue])}")
-    for k, t in enumerate(last):
-        step = (cut.TOTAL - cut.BLACK) / len(last)
-        out.append(f"C{k + 1}\n{clock(cut.BLACK + k * step + 6)} --> {clock(cut.BLACK + (k + 1) * step - 6)} line:8%\n{lines(t[tongue])}")
+    for k, (t, (a, b)) in enumerate(zip(last, cut.ENDS, strict=True), 1):
+        readable(t, tongue, a, b)
+        out.append(f"C{k}\n{clock(a)} --> {clock(b)} line:8%\n{lines(t[tongue])}")
     return "\n\n".join(out) + "\n"
 
 

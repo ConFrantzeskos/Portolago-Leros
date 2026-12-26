@@ -22,6 +22,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
+import arredi
 import kit
 import materials as M
 import rooms as bright
@@ -78,6 +79,9 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
     """Colours are inferred. White walls and tubular metal rails are documented for all ten INCIS houses."""
     return dict(
         wall=M.plaster("House render", wall),
+        # Cast in smooth moulds, and a shade darker than the house: a white pier before a white wall cannot be seen (inferred).
+        fence=M.cast(M.surface("Precast fence", "plastered_wall_04", "d8cfbd", 0.55, 0.45, 0.0015, 2.2, dust="c6b796"), 0.05, 0.4),
+        cap=M.surface("Precast cap", "plastered_wall_04", "c3b9a5", 0.55, 0.35, 0.002, 2.2),
         coping=M.plaster("Cement coping", coping, rough=0.85, dust=0),
         plinth=M.plaster("Cement plinth", plinth, rough=0.85, dust=0.6),
         chip=M.terrazzo("Graniglia", "cdc5b5", ["8b8375", "efe9dc", "a99a86", "6d675d"], 0.42, 210),
@@ -95,7 +99,7 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         steel=M.paint("Nickel handle", "b9b6ae", 0.25, 1.0),
         zinc=M.paint("Zinc", "9b9d9b", 0.5, 0.8),
         glass=M.glass(),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.5, 0.4, 0.003),
+        roof=M.roofing("Roof screed"),
         tile=bright.terrazzo("Cement tile", bright.WARM, 0.20),
         tile_red=bright.terrazzo("Ochre cement tile", bright.OCHRES, 0.20),
         tile_grey=bright.terrazzo("Grey cement tile", bright.PALE, 0.20),
@@ -834,7 +838,7 @@ class Home:
                 self.green.face([p + q for q in w], "petal")
 
     # Gardens --------------------------------------------------------------------
-    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="wall"):
+    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence"):
         """A low rendered wall with a comb of precast slats between piers, as beside types 1, 1.3 and 3.
 
         gates are (distance along the line, width). Returns the centre of each gate and its direction."""
@@ -852,7 +856,7 @@ class Home:
                 for k in range(n):
                     u, v = p + (q - p) * k / n, p + (q - p) * (k + 1) / n
                     y.block(path, u + 0.001, v - 0.001, -0.15, base, 0.09, -0.09, mat)
-                    y.block(path, u + 0.001, v - 0.001, base, base + 0.045, 0.115, -0.115, "coping")
+                    y.block(path, u + 0.001, v - 0.001, base, base + 0.045, 0.115, -0.115, "cap")
                     if comb:
                         # As photographed: broad slats between two rails, the panel standing clear of the wall on small feet
                         foot = base + 0.045
@@ -867,18 +871,19 @@ class Home:
                     if k or p > a + 0.01:
                         self.pier(path, u, high + 0.10, post, mat)
             for s in (a, c):
-                self.pier(path, s + (post / 2 if s == a else -post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat)
+                # The pier fills the gap that was left for it, between the end of the wall and the opening.
+                self.pier(path, s + (-post / 2 if s == a else post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat)
         for g, w in gates:
             self.gate(path, g, w)
             p, m = path.frame(g)
             found.append((p, m))
         return found
 
-    def pier(self, path, s, high, wide, mat="wall"):
+    def pier(self, path, s, high, wide, mat="fence"):
         p, m = path.frame(s)
         with Put(self.yard, p[0], p[1], 0, degrees(atan2(m[1], m[0]))) as b:
             b.cube(-wide / 2, -wide / 2, -0.15, wide / 2, wide / 2, high - 0.06, mat)
-            b.cube(-wide / 2 - 0.03, -wide / 2 - 0.03, high - 0.0599, wide / 2 + 0.03, wide / 2 + 0.03, high, "coping")
+            b.cube(-wide / 2 - 0.03, -wide / 2 - 0.03, high - 0.0599, wide / 2 + 0.03, wide / 2 + 0.03, high, "cap")
 
     def gate(self, path, s, w, high=1.05, ajar=None):
         """A tubular iron gate of two leaves for wide openings, one for narrow."""
@@ -886,13 +891,21 @@ class Home:
         t, ajar = (-m[1], m[0]), self.rnd.choice((0, 0, 28, 62)) if ajar is None else ajar
         n = 2 if w > 1.3 else 1
         for k in range(n):
-            wide, sign = w / n - 0.03, (1 if k == 0 else -1)
-            hinge = (p[0] - sign * t[0] * (w / 2 - 0.01), p[1] - sign * t[1] * (w / 2 - 0.01))
+            wide, sign = (w - 0.14) / n - 0.012, (1 if k == 0 else -1)
+            hinge = (p[0] - sign * t[0] * (w / 2 - 0.07), p[1] - sign * t[1] * (w / 2 - 0.07))
             a = radians(ajar if k == 0 else 0)
             u = (sign * t[0] * cos(a) - m[0] * sin(a), sign * t[1] * cos(a) - m[1] * sin(a))
             q = lambda e, z: (hinge[0] + u[0] * e, hinge[1] + u[1] * e, z)
             self.iron.tube([q(0.02, 0.10), q(0.02, high), q(wide, high), q(wide, 0.10), q(0.02, 0.10)], 0.017, "iron", 8)
             self.iron.tube([q(0.02, 0.30), q(wide, 0.30)], 0.011, "iron", 6)
+            # It turns on two pins let into the pier, and closes on a latch in the middle or on the other pier.
+            for z in (0.24, high - 0.14):
+                self.iron.tube([(hinge[0] - sign * t[0] * 0.09, hinge[1] - sign * t[1] * 0.09, z), (hinge[0], hinge[1], z)], 0.010, "iron", 8)
+                self.iron.turned(hinge[0], hinge[1], [(0, z - 0.03), (0.014, z - 0.03), (0.014, z + 0.045), (0, z + 0.045)], "iron", 10)
+                self.iron.tube([q(-0.008, z + 0.015), q(0.11, z + 0.015)], 0.009, "iron", 6)
+            if k == 0:
+                self.iron.tube([q(wide - 0.10, 0.62), q(wide + 0.055, 0.62)], 0.008, "iron", 6)
+                self.iron.turned(*q(wide - 0.06, 0)[:2], [(0, 0.60), (0.020, 0.60), (0.020, 0.64), (0, 0.64)], "iron", 12)
             bars = max(4, int(wide / 0.12))
             for i in range(1, bars):
                 self.iron.tube([q(0.02 + (wide - 0.02) * i / bars, 0.10), q(0.02 + (wide - 0.02) * i / bars, high)], 0.007, "iron", 6)
@@ -1150,21 +1163,15 @@ def furnish_a(h, T):
     h.armchair(4.35, 17.9, Z, 75)
     h.table(3.3, 17.9, Z, 0.75, 0.75, round_=True, high=0.55, mat="walnut")
     # Right-hand flat: living and dining room, the interior view
-    h.pendant(20.35, 2.70, T, 1.15)
-    h.pendant(24.25, 2.45, T, 1.30)
-    h.rugs(20.35, 2.60, Z, 2.4, 1.9)
-    h.table(20.35, 2.65, Z, 0.85, 0.85, round_=True, high=0.56, mat="walnut")
-    h.dishes(20.42, 2.68, Z + 0.56)
-    h.armchair(19.25, 2.80, Z, -98)
-    h.armchair(20.25, 4.35, Z, 180, seats=2)
-    h.armchair(21.45, 3.55, Z, 122)
+    arredi.villa(h.group, Z, T)
     h.table(24.25, 2.45, Z, 1.65, 0.95, spread="sheet")
     h.fit.turned(24.05, 2.42, [(0, Z + 0.764), (0.06, Z + 0.764), (0.065, Z + 0.775), (0.15, Z + 0.83), (0.146, Z + 0.832), (0.05, Z + 0.785), (0, Z + 0.782)], "glazed_blue", 32)
-    for x, y, a in ((23.75, 1.72, 0), (24.75, 1.72, 0), (23.75, 3.18, 180), (24.75, 3.18, 180), (25.42, 2.45, 90)):
-        h.chair(x, y, Z, a, "walnut", "walnut")
     h.sideboard(24.35, 4.44, Z, 180, 1.7)
     # The wireless on the sideboard is modelled in sets.py.
-    h.fit.turned(24.85, 4.20, [(0, Z + 0.95), (0.05, Z + 0.95), (0.085, Z + 1.05), (0.05, Z + 1.17), (0.03, Z + 1.21), (0.045, Z + 1.23), (0.035, Z + 1.23), (0, Z + 1.18)], "pot", 28)
+    # A thrown vase with a turned foot and a rolled lip
+    v = Z + 0.95
+    h.fit.turned(24.85, 4.20, soft([(0, v), (0.044, v), (0.050, v + 0.006), (0.047, v + 0.014), (0.071, v + 0.055), (0.083, v + 0.105), (0.077, v + 0.155), (0.055, v + 0.195), (0.036, v + 0.218), (0.031, v + 0.236),
+                                    (0.036, v + 0.252), (0.046, v + 0.260), (0.049, v + 0.265), (0.045, v + 0.270), (0.036, v + 0.266), (0.026, v + 0.240), (0, v + 0.225)]), "pot", 64)
     h.cupboard(19.25, 5.43, Z, 180, 0.95, 0.34, 1.35)
     h.books(19.60, 5.38, Z + 1.35, 180, 14)
     wall = Path.poly([(18.65, 5.45), (22.05, 5.45)])
@@ -1658,11 +1665,11 @@ def garden(h, key):
     plot, foot = Polygon(g["plot"]), g["foot"]()
     pts = g["fence"]
     line = LineString(pts)
-    h.fence(pts, [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], mat=g.get("mat", "wall"), **g.get("style", {}))
+    h.fence(pts, [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], mat=g.get("mat", "fence"), **g.get("style", {}))
     for w in g["walls"]:
-        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, mat=g.get("mat", "wall"))
+        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, mat=g.get("mat", "fence"))
     for w in g["backs"]:
-        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, mat=g.get("mat", "wall"))
+        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, mat=g.get("mat", "fence"))
     walk = foot.buffer(0.95, join_style=1).difference(foot.buffer(-0.02)).intersection(plot)
     h.yard.slab(walk, -0.10, 0.045, "pave")
     for p in g["paths"]:
@@ -1701,11 +1708,12 @@ VIEWS = {
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),
     "a1-door": dict(site="villa-01", at=(-1.6, -1.4, 1.6), to=(7.0, 6.6, 2.3), lens=45, **PM),
+    "a1-threshold": dict(site="villa-01", at=(1.444, 2.399, 1.6), to=(4.539, 7.540, 1.68), lens=32, **PM),       # its pair is workers 2-threshold: six metres back, one eye height, one lens
     "a1-side": dict(site="villa-01", at=(-10.5, 6.0, 1.6), to=(3.5, 19.0, 2.4), lens=32, **PM),
     # Type B, villa-02
     "b-front": dict(site="villa-02", at=(-2.0, -14.5, 1.6), to=(14.0, 2.0, 2.4), lens=32, **PM),
     "b-square": dict(site="villa-02", at=(17.0, -17.5, 1.7), to=(17.0, 0, 2.6), lens=25, **PM),
-    "b-door": dict(site="villa-02", at=(8.85, -6.4, 1.6), to=(8.0, 2.0, 2.2), lens=45, **PM),
+    "b-door": dict(site="villa-02", at=(10.2, -5.4, 1.6), to=(10.2, 2.0, 2.05), lens=36, **PM),
     "b-curve": dict(site="villa-02", at=(3.2, -7.2, 1.6), to=(1.9, 1.6, 2.2), lens=50, **PM),
     # Type B.1, villa-04
     "b1-front": dict(site="villa-04", at=(-3.0, -14.5, 1.6), to=(13.5, 2.0, 2.4), lens=32, **PM),

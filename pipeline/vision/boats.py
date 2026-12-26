@@ -122,8 +122,8 @@ class Shell:
 HULL, TRIM, BOTTOM, INSIDE, WOOD, ROPE, CLOTH, DARK = range(8)
 
 
-def build(name, long, wide, coat, decked=False, seed=1):
-    """One boat, bow towards +x. The waterline is at z = 0."""
+def build(name, long, wide, coat, decked=False, seed=1, stowed=False):
+    """One boat, bow towards +x. The waterline is at z = 0. stowed: laid up ashore, with its oars and ropes taken out and its keel to be seen."""
     r, s = random.Random(seed), Shell()
     draft, rail = 0.11 * wide + 0.10, 0.30 * wide
     u = np.linspace(-1, 1, 41)
@@ -162,27 +162,35 @@ def build(name, long, wide, coat, decked=False, seed=1):
         top = sheer[-1 if q > 0 else 0]
         s.bar([(e - q * 0.16 * wide, 0, -draft * 0.9), (e - q * 0.02, 0, -draft * 0.2), (e + q * 0.03, 0, top * 0.5), (e + q * 0.045, 0, top + (0.24 if q > 0 else 0.12) * min(1.3, wide / 1.7))], 0.055, 0.085, WOOD, up=Vector((q, 0, 0)))
     floor = keel.min() + 0.13
+    # The floorboards end where the hull closes in on them.
+    room = np.array([np.interp(floor - 0.012, inner[:, i, 2], inner[:, i, 1], left=0.0) for i in range(len(u))])
     for k in range(-3, 4):
-        s.bar([(-0.36 * long, k * 0.10 * wide, floor), (0.34 * long, k * 0.10 * wide, floor)], 0.085 * wide, 0.018, INSIDE)
+        fits = x[room > (abs(k) * 0.10 + 0.0425) * wide + 0.012]
+        if len(fits) < 2:
+            continue
+        a, b = max(-0.36 * long, fits.min()), min(0.34 * long, fits.max())
+        s.bar([(a, k * 0.10 * wide, floor), (b, k * 0.10 * wide, floor)], 0.085 * wide, 0.018, INSIDE)
     width_at = lambda at, z=0.0: float(np.interp(at, x, half)) * 0.93
     for q in np.linspace(-0.40, 0.40, 11):
         # Ribs.
         i = int(np.argmin(np.abs(u - q * 2)))
         for m in (np.array([1, 1, 1]), mirror):
             s.bar((inner[2:, i] * m), 0.028, 0.022, INSIDE, up=Vector((1, 0, 0)))
+    if stowed:
+        s.bar([(a, 0, b - 0.022) for a, b in zip(x[2:-2], keel[2:-2])], 0.045, 0.06, BOTTOM)
     if not decked:
         for q in (-0.30, -0.02, 0.24):
             at = q * long
             w = width_at(at)
             z = float(np.interp(at, x, sheer)) - 0.17
             s.bar([(at, -w, z), (at, w, z)], 0.24, 0.03, WOOD, up=Vector((0, 0, 1)))
-        for side in (1, -1):
+        for side in () if stowed else (1, -1):
             y = side * 0.13 * wide
             a, b = Vector((-0.30 * long, y, rail - 0.10)), Vector((0.24 * long, y * 1.5, rail + 0.10))
             s.rod(a, b, 0.024, 0.020, WOOD)
             s.bar([b, b + (b - a).normalized() * 0.55], 0.12, 0.014, WOOD)
         # Coiled rope and a basket's worth of net in the bow.
-        for k in range(5):
+        for k in range(0 if stowed else 5):
             c, q = Vector((0.36 * long, 0.02, floor + 0.05 + 0.028 * k)), 0.13 - 0.006 * k
             for i in range(14):
                 a, b = 2 * pi * i / 14, 2 * pi * (i + 1) / 14
@@ -231,11 +239,55 @@ def rope(a, b, slack, mat, group, name="Mooring line"):
     group.objects.link(o)
 
 
+def ring(at, towards, group):
+    """An iron ring let into the coping, lying over towards the boat."""
+    s, (x, y, z) = Shell(), at
+    u = Vector((towards[0] - x, towards[1] - y, 0)).normalized()
+    n = Vector((-u.y, u.x, 0))
+    eye = Vector((x, y, z)) - u * 0.075
+    loop = [eye + u * 0.075 + (u * cos(t) + n * sin(t)) * 0.075 + Vector((0, 0, 0.012 * (1 - cos(t)) - 0.018)) for t in (2 * pi * k / 24 for k in range(25))]
+    for a, b in zip(loop, loop[1:]):
+        s.rod(a, b, 0.0085, 0.0085, 0, 6)
+    s.rod(eye - Vector((0, 0, 0.06)), eye + Vector((0, 0, 0.004)), 0.014, 0.014, 0, 8)
+    s.rod(eye - Vector((0, 0, 0.030)), eye - Vector((0, 0, 0.022)), 0.045, 0.045, 0, 12)
+    o = bpy.data.objects.new("Mooring ring", s.make("Mooring ring", [M.paint("Mooring iron", "3f342c", 0.75)]))
+    group.objects.link(o)
+
+
 SORTS = [("varka", 4.6, 1.72, 0, False), ("skiff", 3.9, 1.50, 1, False), ("blue", 5.2, 1.85, 2, False), ("caique", 7.8, 2.65, 3, True), ("sakoleva", 9.6, 3.10, 0, True), ("ochre", 4.4, 1.62, 4, False)]
 
 
+def ashore(name, group, x, y, z, way, long, wide, coat, over=False, lean=0.0):
+    """Lay a small boat up on land, upright on its keel or, with over, turned bottom up on its rail. z is the ground, way where the bow points.
+
+    It settles as a heavy thing does: it rolls and tips until its middle can sink no lower. lean only says which side it goes down on."""
+    o = bpy.data.objects.new(f"Boat ashore {name}", build(name, long, wide, COATS[coat], False, 7, True))
+    group.objects.link(o)
+    p = np.array([v.co for v in o.data.vertices])
+    lie = lambda tip, roll: Matrix.Rotation(tip, 4, "Y") @ Matrix.Rotation((pi if over else 0) + roll, 4, "X")
+
+    def height(tip, roll):
+        up = p @ np.array(lie(tip, roll))[2, :3]
+        return up.mean() - up.min()
+    tip, roll, step = 0.0, lean or 0.02, 0.08
+    low = height(tip, roll)
+    while step > 1e-4:
+        for a, b in ((step, 0), (-step, 0), (0, step), (0, -step), (step, step), (-step, step), (step, -step), (-step, -step)):
+            h = height(tip + a, roll + b)
+            if h < low - 1e-7:
+                low, tip, roll = h, tip + a, roll + b
+                break
+        else:
+            step /= 2
+    turn = Matrix.Rotation(way, 4, "Z") @ lie(tip, roll)
+    foot = min((turn @ v.co).z for v in o.data.vertices)
+    o.matrix_world = Matrix.Translation((x, y, z - foot)) @ turn
+    return o
+
+
 def fleet(places, sea, group, seed=9):
-    """Moor boats at (sort, x, y, heading, [tie x, tie y, tie z]). heading is the way the bow points, in radians."""
+    """Moor boats at (sort, x, y, heading, [tie], [lip], ["ring"]). heading is the way the bow points, in radians. tie is where the line is made fast
+    ashore, lip the point where it bends over the edge of the quay, and "ring" asks for an iron ring there to make it fast to."""
     r, made = random.Random(seed), {}
     line = M.paint("Mooring rope", "9c8c6c", 0.95)
     for sort, x, y, way, *tie in places:
@@ -247,5 +299,10 @@ def fleet(places, sea, group, seed=9):
         o.matrix_world = Matrix.Translation((x, y, sea + r.uniform(-0.02, 0.02))) @ Matrix.Rotation(way, 4, "Z") @ Matrix.Rotation(r.gauss(0, 0.022), 4, "X") @ Matrix.Rotation(r.gauss(0, 0.010), 4, "Y")
         if tie:
             bow = o.matrix_world @ Vector((long * 0.49, 0, 0.45 * wide))
-            rope(bow, tie[0], 0.25 + 0.05 * (Vector(tie[0]) - bow).length, line, group)
+            end = tie[1] if len(tie) > 1 else tie[0]
+            rope(bow, end, 0.25 + 0.05 * (Vector(end) - bow).length, line, group)
+            if len(tie) > 1:
+                rope(end, tie[0], 0.0, line, group)
+            if len(tie) > 2:
+                ring(tie[0], end, group)
     return len(places)

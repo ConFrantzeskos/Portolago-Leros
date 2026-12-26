@@ -10,6 +10,8 @@ of the drawing. The sea front looks north-north-west across the bay to Alinda.
   the near corner, the eye level with the coping of the quay. Solved with it came the depth of the house, 10 m, the depth of the
   loggia, 2.55 m, the top of the quay wall, 1.37 m over the ground line, and where the beach, the barrels, the boat and the trestle
   were. Corners of the house fall within one part in a hundred of where they are on the print. The picture here is taken from there.
+  The skyline then gives the way the house faces: turned as its footprint is, the walls of the castle, the saddle before them and the
+  chapel of Prophet Elias on its knoll all stand where the print has them. The windows of the stone house are set out from it too.
   It also shows what the sheet does not: dark edges on every parapet, the corner windows turning into the side wall, the broad recess
   between them, the flagstaff.
 * Two photographs of the house as it is today, taken from the quay to the east, show what the old one hides. The left wing stands
@@ -25,6 +27,7 @@ neighbours. The fall of the beach.
 
 from math import cos, pi, sin
 
+import numpy as np
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
@@ -34,7 +37,7 @@ from gonia import begin, end, rooms, shutters
 from kit import Body, Path, casement, rect
 from mathutils import Matrix
 
-AT, TURN = (2608.0, -1108.5), 192.1
+AT, TURN = (2608.0, -1108.5), 195.0
 LIFT = -0.15
 L, D, WING, TOWER, LOGGIA = 18.27, 10.00, 6.63, 12.38, 2.55      # length, depth, where the tower starts and stops, the loggia's depth
 SLAB, HEAD, TERRACE, TOP, CROWN = 4.30, 7.03, 7.97, 8.55, 11.93  # first floor, loggia ceiling, roof terrace's edge, main parapet, tower
@@ -198,7 +201,7 @@ def house():
     o.floors.slab(box(WING - 0.95, BACK - 0.1, TOWER + 0.1, D - 0.33), TOP - 0.75, TOP - 0.55, "roof", under="inside")
     o.foot(path, 1.02, "plinthstone", 0.03, gaps=[(0.7, 1.8), (f(8.95), f(9.93)), (f(12.38), f(13.34)), (r(12.0), r(7.15)), (r(3.3), r(0.7))], s0=0, s1=side - 0.0, z0=-0.6)
     # The staff stands against the tower's corner and carries the flag well above the roof.
-    o.iron.tube([(TOWER + 0.16, -0.14, 8.3), (TOWER + 0.16, -0.14, 16.4)], 0.045, "rail", 14)
+    o.iron.tube([(TOWER + 0.16, -0.14, 8.3), (TOWER + 0.16, -0.14, 15.2)], 0.045, "rail", 14)
     for z in (8.6, 10.2, 11.6):
         o.iron.block(path, f(TOWER) + 0.02, f(TOWER) + 0.30, z, z + 0.06, 0.20, -0.02, "edge")
     return end(o)
@@ -236,8 +239,10 @@ def quay():
     return end(o)
 
 
-def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=True, balcony=True, crown="balustrade", arched=True, seed=3):
-    """A merchant's house of the older town: two floors, pale surrounds, and what stands on its roof."""
+def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=True, balcony=True, crown="balustrade", arched=True, seed=3, front=None, beside=None, doors=None):
+    """A merchant's house of the older town: two floors, pale surrounds, and what stands on its roof.
+
+    front and beside give the middles of the bays on the front and round the corner, where a photograph shows them. doors says which are doors."""
     from unbuilt import balustrade
     from kit import arch, ledge
     o = begin(name)
@@ -247,8 +252,10 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
     holes = []
     step, back = (w - 1.6) / bays, (d - 1.4) / side
     spans = [(e[0] + 0.8 + step * (k + 0.5), 0) for k in range(bays)] + [(e[1] + 0.7 + back * (k + 0.5), 1) for k in range(side)]
+    if front:
+        spans = [(e[0] + c, 0) for c in front] + [(e[1] + c, 1) for c in beside]
     for n, (s, face) in enumerate(spans):
-        door = face == 0 and n % 3 == 1
+        door = face == 0 and (n in doors if doors else n % 3 == 1)
         z, h = (0.10, 2.75) if door else (0.95, 1.95)
         holes.append(rect(s, z, 1.10, h))
         o.trims.panel(path, box(s - 0.78, z - (0 if door else 0.16), s + 0.78, z + h + 0.24).difference(rect(s, z, 1.096, h)), 0.085, -0.01, "trim", "trim", "trim", "trim")
@@ -276,7 +283,7 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
         for z, r in ((first + 0.95, 0.02), (first + 0.12, 0.012)):
             o.iron.tube([path.map(0.55, z, 0), path.map(0.55, z, 0.88), path.map(long, z, 0.88), path.map(long, z, 0)], r, "iron", 8)
         for k in range(int((long - 0.55) / 0.12)):
-            o.iron.tube([path.map(0.6 + 0.12 * k, first + 0.1, 0.88), path.map(0.6 + 0.12 * k, first + 0.95, 0.88)], 0.0075, "iron", 5)
+            o.iron.tube([path.map(0.6 + 0.12 * k, first + 0.1, 0.88), path.map(0.6 + 0.12 * k, first + 0.95, 0.88)], 0.0095, "iron", 5)
     ledge(o.trims, path, 0, path.length, top, 0.16, 0.22, "trim")
     if crown == "balustrade":
         for a, b in (((0, 0.2), (w, 0.2)), ((w - 0.2, 0.2), (w - 0.2, d))):
@@ -288,6 +295,27 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
                 if k < n:
                     q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
                     balustrade(o.trims, (x, y), q, top + 0.2, top + 0.2, 0.85, 0.27, "trim", "trim")
+    elif crown == "bars":
+        # Slender upright bars under a plain rail, between narrow piers a bay apart, as the print shows them against the sky.
+        k = w - 0.17
+        front_ = [k - 2.90 * i for i in range(6) if k - 2.90 * i > 0.1] + [0.17]
+        rows = [[(x, 0.17) for x in front_], [(k, 0.17 + (d - 0.34) * i / 4) for i in range(5)]]
+        for n, row in enumerate(rows):
+            for i, (x, y) in enumerate(row):
+                if not (n and not i):
+                    o.trims.slab(box(x - 0.17, y - 0.17, x + 0.17, y + 0.17), top + 0.2, top + 1.10, "trim")
+                    o.trims.slab(box(x - 0.20, y - 0.20, x + 0.20, y + 0.20), top + 1.10, top + 1.15, "trim")
+                if i:
+                    (ax, ay), long_ = row[i - 1], np.hypot(x - row[i - 1][0], y - row[i - 1][1])
+                    if long_ < 0.5:
+                        continue
+                    ux, uy = (x - ax) / long_, (y - ay) / long_
+                    for z, h in ((top + 0.98, 0.022), (top + 0.27, 0.014)):
+                        o.iron.tube([(ax + ux * 0.16, ay + uy * 0.16, z), (x - ux * 0.16, y - uy * 0.16, z)], h, "iron", 8)
+                    m = max(1, round((long_ - 0.34) / 0.23))
+                    for j in range(1, m):
+                        t = 0.17 + (long_ - 0.34) * j / m
+                        o.iron.tube([(ax + ux * t, ay + uy * t, top + 0.27), (ax + ux * t, ay + uy * t, top + 0.98)], 0.0105, "iron", 6)
     elif crown == "merlons":
         o.walls.wall(path, 0.35, top + 0.18, top + 0.55, back="wall")
         n = round(path.length / 1.5)
@@ -300,8 +328,8 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
 
 
 def neighbour():
-    """The stone house across the road: field stone above, dressed stone below, arched windows, a long balcony, a balustrade."""
-    return townhouse("Stone house beyond the road", 15.6, 11.0, 4.15, 8.10, stage.rubble(), 6, 3)
+    """The stone house across the road: field stone above, dressed stone below, arched windows, a long balcony, and a rail of slender bars round the roof."""
+    return townhouse("Stone house beyond the road", 15.3, 11.0, 4.15, 8.10, stage.rubble(), 4, 3, front=(2.87, 6.14, 9.51, 12.69), beside=(1.55, 5.3, 9.0), doors=(2,), crown="bars")
 
 
 def brick():
@@ -316,26 +344,24 @@ def battlements():
 
 def beach_things(s):
     """Barrels, an upturned boat and a trestle, where the photograph has them."""
-    from customs import barrel, boat, palette
+    import boats
+    from customs import barrel, palette
     group = s.group
     b = Body("Barrels on the shingle", group, 0.004)
     for x, y, r in ((34.4, -2.0, 0.42), (35.95, -1.9, 0.44), (36.1, -0.55, 0.42)):
         hit, _ = s.on(x, y)
         barrel(b, x, y, hit.z - 0.04, r, 1.05)
     b.make(palette())
-    b = Body("Upturned boat", group, 0.003)
-    boat(b, 0, 0, 0, 0, 3.6, 1.45, 0.55, 3)
-    o = b.make(palette())
-    hit, _ = s.on(42.2, -4.2)
-    o.matrix_world = Matrix.Translation((42.2, -4.2, hit.z + 0.55)) @ Matrix.Rotation(0.35, 4, "Z") @ Matrix.Rotation(pi + 0.12, 4, "X")
+    hit, _ = s.on(42.0, -4.8)   # seen from its end
+    boats.ashore("upturned", group, 42.0, -4.8, hit.z - 0.03, -0.84, 2.9, 1.16, 0, over=True, lean=0.10)
     b = Body("Trestle", group, 0.004)
-    hit, _ = s.on(46.6, -5.0)
-    z = hit.z
-    b.slab(box(45.6, -5.35, 47.6, -4.65), z + 0.72, z + 0.78, "joinery")
-    for x in (45.95, 47.25):
+    hit, _ = s.on(43.4, -2.8)
+    b.slab(box(-1.05, -0.20, 1.05, 0.20), 0.52, 0.58, "deal")
+    for x in (-0.72, 0.72):
         for k in (-1, 1):
-            b.tube([(x, -5.0 + 0.42 * k, z - 0.05), (x, -5.0 + 0.10 * k, z + 0.72)], 0.035, "joinery", 8)
-    b.make(palette())
+            b.tube([(x + 0.05 * k, 0.30 * k, -0.06), (x, 0.09 * k, 0.53)], 0.03, "deal", 8)
+        b.tube([(x, -0.21, 0.18), (x, 0.21, 0.18)], 0.018, "deal", 6)
+    b.make(palette()).matrix_world = Matrix.Translation((43.4, -2.8, hit.z)) @ Matrix.Rotation(1.18, 4, "Z")
 
 
 def scene(view=None):
@@ -350,31 +376,42 @@ def scene(view=None):
     s.level(Polygon([*QUAYLINE, (-16, 11.2)]).buffer(-0.25), LIFT - 0.25, 0.6, "built")
     s.level(box(-60, 11.2, 75, 15.4), lambda x, y: LIFT + 0.62 + 0 * x, 1.5, "trod")
     s.level(box(-46, -8, -16.2, 11), LIFT + 0.4, 1.0, "trod")
-    # The shingle rises gently from the water to the road.
+    # The shingle climbs steeply for its first metres, as the feet of the barrels show, and then gently to the road. It goes on under the water.
+    inland = Polygon([(8, -6.3), *shore, (95, -20), (95, 60), (8, 60)])
+
+    def fall(x, y):
+        d = -stage.apart(inland, x, y)
+        return np.where(d > 0, stage.SEA - 0.02 + 0.42 * stage.smooth(d / 3.4) + (LIFT + 0.70 - stage.SEA - 0.40) * np.clip((d - 1.5) / 14.0, 0, 1), stage.SEA - 0.02 + 0.10 * np.maximum(d, -14))
+
     strip = Polygon([*shore, (75, 10.8), (24.0, 10.8)])
-    s.level(strip, lambda x, y: stage.SEA - 0.05 + (LIFT + 0.75 - stage.SEA) * stage.smooth((-stage.apart(Polygon([*shore, (75, 60), (23.3, 60)]), x, y)) / 17), 0.8, "trod", rough=0.05)
+    wash = unary_union([strip, Polygon([(33.75, -6.7), *shore[1:], (75, -26), (52, -21), (42, -14), (33.75, -11)])])
+    s.level(wash, fall, 1.6, "trod", rough=0.02)
+    # On the print the ground runs level under the side door of the stone house, with no bank against its wall.
+    s.level(box(20, 14.6, 85, 48), LIFT + 0.64, 6.0, "trod")
     homes = village(s, eye, 900, 0.9, avoid=unary_union([box(-46, -60, 75, 15.4), box(5, 15, 24, 28)]), dry=LIFT + 0.6)
-    s.land(eye)
-    s.sea()
-    s.beach(strip, stage.strand(), 0.08)
+    s.land(eye, mat=stage.ground(painted=0.4))
+    s.sea(chop=2.6)
+    s.beach(wash, stage.strand(hexa="b8ae9c", wet_low=0.5), 0.08, wet=0.17)
     s.put(quay()[0], z=LIFT)
     s.put(house()[0], z=LIFT)
-    s.put(neighbour()[0], 6.7, 15.6, LIFT + 0.62)
+    s.put(neighbour()[0], 7.0, 15.6, LIFT + 0.62)
     s.put(brick()[0], -31.0, -3.2, LIFT + 0.4)
     s.put(battlements()[0], -45.0, -11.0, LIFT + 0.4)
     settle_in(s, homes)
     castle(s)
     beach_things(s)
-    s.scatter("stone", 2600, 2, 26, (0.05, 0.22), gather=0.3, where=strip, lowest=-0.6, trodden=True, name="cobbles")
+    s.pebbles(120000, 0.9, 15, (0.007, 0.022), "Fine shingle", 1)
+    s.pebbles(30000, 1.2, 30, (0.014, 0.045), "Shingle stones", 2)
+    s.pebbles(500, 2.5, 38, (0.05, 0.14), "Cobbles", 3, sunk=0.45, deep=0.5)
     green(s)
     import boats
     boats.fleet([("caique", -26, -17, 0.4), ("varka", -10, -12.5, 2.9), ("skiff", -35, -16, 0.2), ("blue", -44, -24, 2.6)], stage.SEA, s.group)
     import life
-    for f in life.flag("kingdom", 1.45, 0.97, 0.7, 5, 1.2, 0):
+    for f in life.flag("state", 1.45, 0.97, 0.7, 5, 1.2, 0):
         if f.name not in s.group.objects:
             s.group.objects.link(f)
-        f.matrix_world = Matrix.Translation((TOWER + 0.16, -0.14, LIFT + 15.3)) @ Matrix.Rotation(0.5, 4, "Z") @ f.matrix_world
-    return s, dict(main=dict(at=(*eye, LIFT + 1.245), to=(eye[0] - 9.514, eye[1] + 3.081, LIFT + 1.245 + 0.438), lens=37.4, shift=0.0357, day="1938-04-21", hour=17.3, fstop=11))
+        f.matrix_world = Matrix.Translation((TOWER + 0.16, -0.14, LIFT + 14.1)) @ Matrix.Rotation(0.5, 4, "Z") @ f.matrix_world
+    return s, dict(main=dict(at=(*eye, LIFT + 1.245), to=(eye[0] - 9.514, eye[1] + 3.081, LIFT + 1.245 + 0.438), lens=37.4, shift=0.0357, day="1938-04-21", hour=15.7, fstop=11))
 
 
 if __name__ == "__main__":

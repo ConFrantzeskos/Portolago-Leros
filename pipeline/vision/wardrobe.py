@@ -621,10 +621,11 @@ def places():
     put = lambda key, name, at, turn=0.0, mirror=False: out[key].append((name, at, turn if isinstance(turn, tuple) else (0.0, 0.0, turn), mirror))
     # Dormitory: the pegs under each shelf, and the shelves themselves.
     wall, floor = 5.84, 11.45
-    for k, j, what, side, on_shelf in ((6, 0.0, "Jumper blue", 3, "Cap white"), (5, -0.2, "Jumper white", -4, None), (4, 0.0, "Jumper blue", -5, "Cap white"), (3, 0.2, "Jumper white", 4, "Cap white"),
-                                       (2, 0.0, "Jumper blue", 2, None), (1, 0.0, "Jumper white", -3, "Cap white"), (0, 0.0, "Jumper blue", 5, "Cap white")):
+    for k, j, what, side, on_shelf in ((6, 0.0, None, 3, "Cap white"), (5, -0.2, "Jumper white", -7, None), (4, 0.0, None, -5, "Cap white"), (3, 0.2, None, 4, None),
+                                       (2, 0.2, "Jumper blue", 11, None), (1, 0.0, None, -3, "Cap white"), (0, 0.0, None, 5, "Cap blue")):
         x = -9.25 + 1.02 * k
-        put("barracks", what, (x + j, wall - 0.048, floor + 1.662), side, k % 2 == 1)
+        if what:             # the rest of the kit is folded on the shelves, as for an inspection
+            put("barracks", what, (x + j, wall - 0.048, floor + 1.662), side, k % 2 == 1)
         if on_shelf:
             put("barracks", on_shelf, (x + 0.205, wall - 0.128, floor + 1.7255), 25 * side)
     # Corridor: pegs over the benches on the south wall.

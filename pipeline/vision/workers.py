@@ -160,10 +160,11 @@ def rooms(h, side, whole, floors, k, cross, c, front, rear_c, rear_w, projecting
         room(cross + 0.43, 4.45, c - 0.2, rear_c, "tile_red")
         # The kitchen is the living room of the flat
         side.place("kitchen", 1.45, 4.66, z, 180, 1.9)
-        h.table(*side.map(2.75, 3.15), z, 1.25, 0.80, spread="check")
-        for x, y, w in ((2.42, 2.48, 0), (3.08, 2.48, 0), (2.42, 3.82, 180), (3.08, 3.82, 180)):
+        # The table stands clear of the range, so that its doors open. Nobody sits with their back to the fire.
+        h.table(*side.map(3.02, 2.90), z, 1.25, 0.80, spread="check")
+        for x, y, w in ((2.69, 2.23, 0), (3.35, 2.23, 0), (2.12, 2.90, -90), (3.38, 3.57, 180)):
             side.place("chair", x, y, z, w)
-        h.dishes(*side.map(2.60, 3.12), z + 0.765)
+        h.dishes(*side.map(2.87, 2.87), z + 0.765)
         side.place("cupboard", 0.42, 2.75, z, -90, 1.05, 0.45, 1.90, "oak")
         h.rugs(*side.map(5.85, 3.4), z, 0.8, 1.6)
         side.place("bed", c - 0.24, 2.4, z, 90, 1.50, 2.0, "check" if k else "wool", "oak")
@@ -331,6 +332,7 @@ VIEWS = {
     "2-front": dict(site="workers-13", at=(-5.5, -13.0, 1.6), to=(9.4, 1.0, 4.3), lens=28, **WEST),
     "2-square": dict(site="workers-13", at=(11.3, -21.5, 1.7), to=(11.3, 0, 4.4), lens=28, **WEST),
     "2-door": dict(site="workers-13", at=(4.8, -6.4, 1.6), to=(5.7, 1.5, 2.6), lens=42, **WEST),
+    "2-threshold": dict(site="workers-13", at=(5.9, -4.5, 1.6), to=(5.9, 1.5, 1.68), lens=32, **WEST),            # its pair is villas a1-threshold
     "2-kitchen": dict(site="workers-13", at=(4.18, 4.42, 2.42), to=(1.0, 2.35, 1.72), lens=20, trim=3.4, **WEST),
     "2-range": dict(site="workers-13", at=(4.15, 2.15, 2.42), to=(0.9, 4.35, 1.72), lens=20, trim=3.4, **WEST),
     "2b-front": dict(site="workers-14", at=(28.0, -13.0, 1.6), to=(13.0, 1.0, 4.3), lens=28, **WEST),

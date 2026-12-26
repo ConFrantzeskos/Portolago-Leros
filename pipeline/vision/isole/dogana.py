@@ -430,21 +430,42 @@ def young_leaf():
 
 
 def waterfront(o):
-    """The pier and quay of the sheet: dressed stone down to the bed, a coping, and paving of long slabs."""
+    """The pier and quay of the sheet: dressed stone down to the bed and a coping. The paving is pebbled cement cast in panels between
+    smooth bands, as the square has it today; the postcard of 1932 shows cobbles there, inside the same stone edge."""
     from unbuilt import blocks
     line = Path.poly([(-60, -56), (-34, -34), *PIER[::-1], (90, -8)])
-    o.mats.update(quay=M.stone("Quay stone", "b9ad96", "938770", rough=0.85), coping=M.stone("Coping", "cbc0aa", "a99c84", rough=0.8), slabs=M.surface("Quay paving", "precast_stone_paving", "b8ab93", 0.75, 0.9, 0.006),
+    o.mats.update(quay=M.stone("Quay stone", "b9ad96", "938770", rough=0.85), coping=M.stone("Coping", "cbc0aa", "a99c84", rough=0.8), slabs=M.surface("Pebbled cement", "gravel_concrete_02", "b6ab96", 0.85, 1.4, 0.006), bands=M.surface("Cement bands", "gravel_concrete", "b9ae9a", 0.6, 0.6, 0.003),
                   iron=M.paint("Mooring iron", "33302c", 0.6, 0.6))
     z = QUAY
     blocks(o.plinth, line, 0, line.length, -2.2 - LIFT, z - 0.24, 0.0, "quay", long=0.92, rows=6, seed=5, swell=0.022)
-    s = 0.0
     r = random.Random(4)
-    while s < line.length - 0.05:
-        e = min(line.length, s + r.uniform(1.1, 1.8))
-        o.trims.block(line, s + 0.004, e - 0.004, z - 0.25, z + 0.03 + r.uniform(-0.006, 0.006), 0.05, -0.62, "coping")
-        s = e
-    shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (-60, 6)])
-    o.floors.slab(shape.buffer(-0.6), z - 0.4, z + 0.01, "slabs")
+    ends = [(-60, -56), (-34, -34), *PIER[::-1], (90, -8)]
+    way = [np.subtract(q, p) / np.hypot(*np.subtract(q, p)) for p, q in zip(ends, ends[1:])]
+
+    def edge(k, d):
+        """The corner of the quay moved d inland, along the mitre of its two sides."""
+        n = [np.array([-w[1], w[0]]) for w in (way[max(k - 1, 0)], way[min(k, len(way) - 1)])]
+        m = (n[0] + n[1]) / (1 + n[0] @ n[1])
+        return np.array(ends[k], float) + m * d
+    for k, w in enumerate(way):                              # the stones at the corners are cut on the mitre, so that the edge runs round unbroken
+        n = np.array([-w[1], w[0]])
+        a, b = np.array(ends[k], float), np.array(ends[k + 1], float)
+        long = float(np.hypot(*(b - a)))
+        cuts = [0.0]
+        while cuts[-1] < long - 2.4:
+            cuts.append(cuts[-1] + r.uniform(1.1, 1.8))
+        cuts = cuts[:-1] + [long] if len(cuts) > 2 and long - cuts[-1] < 0.9 else cuts + [long]
+        for i, (s0, s1) in enumerate(zip(cuts, cuts[1:])):
+            one = [edge(k, -0.05), edge(k, 0.62)] if i == 0 else [a + w * (s0 + 0.004) + n * v for v in (-0.05, 0.62)]
+            two = [edge(k + 1, -0.05), edge(k + 1, 0.62)] if i == len(cuts) - 2 else [a + w * (s1 - 0.004) + n * v for v in (-0.05, 0.62)]
+            o.trims.slab(Polygon([tuple(one[0]), tuple(two[0]), tuple(two[1]), tuple(one[1])]), z - 0.25, z + 0.012 + r.uniform(-0.004, 0.004), "coping")
+    shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (30, 6), (30, 11), (9.6, 11), (9.6, 6), (-60, 6)])
+    whole = shape.buffer(-0.6)
+    grid = unary_union([box(x - 0.055, -60, x + 0.055, 12) for x in np.arange(-59.2, 90, 1.95)] + [box(-70, y - 0.055, 95, y + 0.055) for y in np.arange(-57.6, 11, 1.95)] + [shape.difference(shape.buffer(-0.86))])
+    for part, up, look in ((whole.difference(grid.buffer(0.004)), 0.0085, "slabs"), (whole.intersection(grid), 0.0100, "bands"), (whole.buffer(-0.02), 0.0045, "bands")):
+        for g in getattr(part, "geoms", [part]):
+            if g.area > 0.001:
+                o.floors.slab(g, z - 0.4, z + up, look)
     # Iron posts to tie up to
     for x, y in ((4.9, -14.7), (-3.2, -14.7), (4.9, -8.0), (-3.2, -7.4), (13.0, -4.9), (22.0, -5.0)):
         o.iron.turned(x, y, [(0, z), (0.17, z), (0.16, z + 0.05), (0.115, z + 0.09), (0.105, z + 0.36), (0.18, z + 0.44), (0.17, z + 0.52), (0.09, z + 0.57), (0, z + 0.575)], "iron", 24)
@@ -466,36 +487,47 @@ def goods(o):
 
 
 def scene(view=None):
-    from village import castle, green, settle_in, village
+    from village import castle, green, settle_in, terraces, village
     s = stage.Stage(AT, TURN, title="Dogana")
     land = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 40), (-60, 40)])
     s.drown(Polygon([(-140, -140), (-20, -110), (30, -60), (90, -40), *[(x, y) for x, y in ((90, -8), *PIER, (-34, -34), (-60, -56))], (-90, -30)]))
     s.reclaim(land)
     s.level(Polygon([(-60, -54), (-34, -32), *[(x, y + 1.0) for x, y in PIER[::-1]], (90, -6), (90, 6), (-60, 6)]), LIFT + QUAY - 0.35, 1.5, "built")
     s.level(box(-13.6, -1, 8.4, 11), LIFT - 0.25, 2.5, "built")
-    eye = (5.0, -40.0)
-    s.face(eye, (-0.6, 0), 34)
+    import poste
+    post = view == "post"
+    eye, to = ((5.3, -11.2), (-15.0, -4.0)) if post else ((5.0, -40.0), (-0.6, 0))
+    s.face(eye, to, 38 if post else 34)
     s.dredge(Polygon([(-120, -120), (90, -120), (90, -8), *PIER, (-34, -34), (-60, -56)]).buffer(0.25))
     s.level(box(-60, 11, 90, 17), None, 3.0, "trod")
     # The two houses beside the portico stand on the postcard of 1932: two floors, plain, with iron balconies.
-    homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
-    s.land(eye)
+    homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-25.5, -9, -10.8, 6.2), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
+    for h in homes[:2]:                                      # the two houses stand on the quay itself: the paving runs to their doors
+        h["z"] = LIFT + QUAY + 0.015
+    s.level(box(9.4, 1.0, 30.0, 11.4), LIFT + QUAY - 0.30, 1.0, "built")
+    s.land(eye, mat=stage.ground(painted=0.4))
     s.sea()
     o = begin("Quay")
     waterfront(o)
     goods(o)
     s.put(end(o)[0], z=LIFT)
     s.put(house()[0], z=LIFT)
+    s.put(poste.house()[0], *poste.PLACE[0], LIFT + QUAY, turn=poste.PLACE[1])
+    poste.furnish(s, *poste.PLACE[0], LIFT + QUAY, poste.PLACE[1])
     settle_in(s, homes)
     castle(s)
+    if not post:
+        terraces(s)
     green(s)
     import boats
     way = s.group
     boats.fleet([("caique", 8.8, -12.2, 1.55, (4.9, -8.0, LIFT + QUAY + 0.4)), ("varka", -7.4, -9.6, 1.2, (-4.0, -6.4, LIFT + QUAY + 0.3)), ("blue", 15.5, -7.6, 0.1, (13.0, -4.9, LIFT + QUAY + 0.4)), ("skiff", -11.0, -20.0, 0.7)], stage.SEA, way)
     import life
-    for f in life.flag("kingdom", 1.6, 1.07, 0.55, 3, 6.2, 0):
+    for f in life.flag("state", 1.6, 1.07, 0.55, 3, 6.2, 0):
         way.objects.link(f) if f.name not in way.objects else None
         f.matrix_world = Matrix.Translation((AXIS, 0.34, LIFT + EDGE)) @ f.matrix_world
+    if post:
+        return s, dict(post=dict(at=(*eye, LIFT + QUAY + 1.62), to=(-14.6, -3.75, LIFT + QUAY + 2.55), lens=33, hour=16.6, fstop=9))
     return s, dict(main=dict(at=(5.0, -40.0, 1.55), to=(-0.6, 0, 6.0), lens=36, hour=16.75), near=dict(at=(12.5, -17.0, 1.7), to=(-1.0, 0, 3.4), lens=26, hour=16.75))
 
 

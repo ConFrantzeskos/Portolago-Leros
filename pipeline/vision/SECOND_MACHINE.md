@@ -74,7 +74,7 @@ bl/bin/python repo/pipeline/vision/wardrobe.py -- town/wardrobe.blend
 bl/bin/python repo/pipeline/vision/town.py -- town/town.blend
 ```
 
-The first build ends by saying that the far hills are still smooth and names the command that shapes them. Run that with `reelenv/bin/python`, with its four files in `town/`, then build the town a second time. Expect about 1,600 objects and a file of about 1.3 GB.
+The build shapes the far hills by itself, with `reelenv/bin/python`, and takes about four minutes over it the first time and whenever the ground has changed. It prints `HILLS are being shaped` and later `HILLS` with four numbers. If it says instead that the far hills are still smooth, it has not found that Python: run the command it names, with its four files in `town/`, and build the town a second time. Expect about 1,600 objects and a file of about 1.3 GB.
 
 The town has been built in stages on Linux, never from nothing in one go, so expect a snag or two.
 

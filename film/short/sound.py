@@ -846,14 +846,23 @@ def pigeon(rng):
     return bed.dry
 
 
-def siren(seconds, rng):
-    t = clock(seconds)
-    f = 180 * (480 / 180) ** (t / 6) * (1 + 0.002 * drift(t, 4, rng))
-    step = f / FS
-    y = 0.6 * saw(np.cumsum(step), step) + 0.4 * saw(np.cumsum(step * 1.0043) + 0.3, step)
-    y = lowpass(y, 1200, 2) * ramp((t + 0.05) / 1.3) ** 1.4
-    x = np.stack([0.8 * y, y]).astype("f")
-    return tone(distance(x, 400, rng), [(100, 0), (700, 0), (1400, -12), (5000, -40)])
+def sawing(seconds, rng, last):
+    """A handsaw going through a plank. Its last stroke is a push, and ends `last` seconds in."""
+    bed = Bed(seconds)
+    t, k = last, 0
+    while t > 0.35:
+        push = k % 2 == 0
+        d = rng.uniform(0.31, 0.37) if push else rng.uniform(0.22, 0.27)
+        t -= d
+        n = d + 0.04
+        x = clock(n)
+        teeth = 0.62 + 0.38 * np.sign(np.sin(TAU * np.cumsum((88 if push else 104) * np.sin(np.pi * np.clip(x / n, 0, 1)) ** 0.5) / FS))
+        y = burst(rng, n, 520 if push else 700, 2600, 0.05, d * 0.7) * teeth
+        wood = burst(rng, n, 190, 420, 0.05, d * 0.6)
+        bed.put(max(t, 0), (y + 0.5 * wood).astype("f"), 0.25, 0.10 if push else 0.055)
+        t -= rng.uniform(0.02, 0.05)
+        k += 1
+    return bed.dry
 
 
 # The film
@@ -862,7 +871,13 @@ CUES = []
 
 
 def cue(name, stem, start, end, make, level, edge=(0.03, 0.03)):
-    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes."""
+    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes.
+
+    Times come from the cut. When shots change places a cue can end before it starts, or its level can run backwards: say so here."""
+    if not 0 <= start < end:
+        raise ValueError(f"{name}: starts at {start:.2f} s and ends at {end:.2f} s")
+    if isinstance(level, list) and any(b[0] <= a[0] for a, b in zip(level, level[1:])):
+        raise ValueError(f"{name}: its level runs backwards, at {[round(p[0], 2) for p in level]} s")
     CUES.append((name, stem, start, end, make, level, edge))
 
 

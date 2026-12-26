@@ -43,6 +43,7 @@ from shapely.ops import unary_union
 
 import kit
 from kit import Body, Path, arch, disc, ledge, rect, roller
+import arredi
 import materials as M
 
 LIFT = 0.12                                       # pavement above the street (inferred)
@@ -76,7 +77,7 @@ VIEWS = dict(
     court=dict(at=(26.9, 37.3, 1.75), to=(18.4, 31.2, 3.9), lens=24, day="1939-04-30", hour=11.0, stops=0.3),
     hall=dict(at=(17.35, 25.35, 1.75), to=(17.75, 30.6, 2.35), lens=22, day="1939-03-21", hour=12.0, stops=4.3),
     stair=dict(at=(16.75, 27.25, 6.10), to=(18.75, 30.9, 3.5), lens=22, day="1939-03-21", hour=12.0, stops=3.2),
-    council=dict(at=(19.6, 39.5, 1.85), to=(15.2, 42.1, 1.35), lens=22, day="1939-03-21", hour=16.1, stops=2.6),
+    council=dict(at=(19.85, 39.50, 1.75), to=(14.9, 40.9, 2.15), lens=25, day="1939-03-21", hour=16.1, stops=2.6, warmth=-0.8),
     pharmacy=dict(at=(34.3, 25.75, 1.80), to=(30.4, 28.6, 1.55), lens=24, day="1939-04-30", hour=6.6, stops=2.4),
     archive=dict(at=(73.1, -19.3, 1.5), to=(46.4, 22.6, 6.7), lens=55.6, day="1939-03-21", hour=11.3),     # the station of the 1930s photograph, by resection
     air=dict(at=(66, -18, 30), to=(26, 27, 3), lens=34, day="1939-03-21", hour=9.0),
@@ -85,7 +86,7 @@ MORNING = dict(day="1939-03-21", hour=7.7, sky="clear", exposure=-0.7)
 # The quay edge lies about 11 m south of the wing (modern aerial photograph), so the walking cameras stay north of y = -7.
 SHOTS = [
     dict(shot="townhall-1-piazza", site="townhall", light=MORNING,
-         keys=[(0, (56.5, -4.5, 1.72), (31.0, 24.5, 5.3), 30), (4.5, (53.2, -0.6, 1.72), (31.8, 25.2, 5.4), 30), (9, (49.6, 3.6, 1.72), (32.8, 26.4, 5.6), 30)]),
+         keys=[(0, (58.4, -6.6, 1.72), (31.0, 24.5, 6.45), 28), (4.5, (55.4, -3.2, 1.72), (31.8, 25.2, 6.9), 28), (9, (52.2, 0.6, 1.72), (32.8, 26.4, 7.4), 28)]),
     dict(shot="townhall-2-portico", site="townhall", light=dict(day="1939-03-21", hour=8.25, sky="blue", exposure=0.9),
          keys=[(0, (37.8, 43.2, 1.72), (37.7, 26.5, 1.9), 28), (4.5, (37.75, 39.2, 1.72), (37.5, 24.5, 1.95), 28), (9, (37.7, 35.0, 1.72), (36.3, 24.5, 2.0), 28)]),
     dict(shot="townhall-3-wing", site="townhall", light=dict(day="1939-03-21", hour=8.1, sky="blue", exposure=-0.7),
@@ -113,7 +114,7 @@ def palette():
     white, rose, yellow = "e6e0d1", "c98d78", "d9b667"
     return dict(
         wall=M.plaster("Town hall white", "ebe5d8"),
-        inside=M.plaster("Room white", "ece7db", grain=0.4, dust=0),
+        inside=M.paint("Room white", "f1ede3", 0.86),
         gallery=M.plaster("Portico cream", "ead9b2", grain=0.7, dust=0.3),
         dado=M.paint("Oil paint dado", "b9b594", 0.42),
         trim=M.plaster("Oxide red line", "7c3628", rough=0.75, dust=0),
@@ -130,7 +131,7 @@ def palette():
         glass=M.glass("Town hall glass"), cloth=linen("Linen curtain", "f1ead9"),
         seawash=M.plaster("Sea front wash", "b9966a", grain=1.1, dust=0.5), slats=M.paint("Slatted blinds", "d9c9a0", 0.5),
         pillar=M.stone("Banded pillar, pale", "a08d6a", "8a7756", rough=0.85), pillardark=M.stone("Banded pillar, dark", "85735a", "6f604a", rough=0.88),
-        roof=M.surface("Town hall roof", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Town hall roof"),
         terrace=M.tiles("Corner terrace", "b06b4c", "a66145", 0.20, 0.6, "8b7763"),
         gallerytile=M.tiles("Portico field", "d8ccb1", "cbb995", 0.20, 0.36),
         band=M.tiles("White band", white, white, 0.20, 0.3, plain=True),
@@ -424,16 +425,11 @@ def council(b, o):
     east = lambda y: (y1 - y0) + (x1 - x0) + y1 - y
     room(b, x0, y0, x1, y1, FL, CEIL, gaps=[(west(41.05), west(42.35)), (north(17.75), north(18.65)), (east(43.55), east(42.45))])
     table(b, 15.7, 41.05, 19.0, 42.30, cloth="green")
-    for k, x in enumerate((16.15, 16.95, 17.75, 18.55)):
-        chair(b, x + 0.03 * (-1) ** k, 40.62 - 0.05 * (k == 2), pi + 0.05 * (k - 1.5))
-        chair(b, x, 42.74 + 0.06 * (k == 1), 0.04 * (k - 1))
-    chair(b, 15.45, 43.75, 0.10)
-    chair(b, 19.55, 41.75, -pi / 2 - 0.25)
     for i, (x, y, a) in enumerate(((16.3, 41.42, 0.1), (17.05, 41.95, -0.08), (17.9, 41.4, 0.02), (18.45, 41.98, 0.2))):
         q = affinity.rotate(box(x - 0.105, y - 0.148, x + 0.105, y + 0.148), degrees(a))
         b.slab(q, FL + 0.764, FL + 0.768 + 0.004 * i, "paper")
     b.turned(17.45, 41.68, [(0, FL + 0.764), (0.06, FL + 0.764), (0.05, FL + 0.80), (0.028, FL + 0.81), (0.03, FL + 0.85), (0, FL + 0.85)], "bronze", 20)
-    # A sideboard with a clock and one long framed plan on the inner wall.
+    # A sideboard with a clock on it. The clock's face, the chairs, the lamps and the map come from arredi.py.
     b.cube(20.09 - 0.46, 39.75, FL + 0.10, 20.09, 41.65, FL + 0.95, "walnut")
     b.cube(20.09 - 0.49, 39.72, FL + 0.95, 20.085, 41.68, FL + 0.985, "walnut")
     for k in range(3):
@@ -441,16 +437,6 @@ def council(b, o):
         b.cube(20.09 - 0.475, y, FL + 0.16, 20.09 - 0.455, y + 0.58, FL + 0.90, "walnut")
         b.turned(20.09 - 0.485, y + 0.52, [(0, FL + 0.55), (0.013, FL + 0.557), (0.013, FL + 0.573), (0, FL + 0.58)], "brass", 10)
     b.cube(20.09 - 0.30, 40.52, FL + 0.985, 20.09 - 0.14, 40.88, FL + 1.24, "walnut")
-    face = Path.poly([(20.09 - 0.30, 40.52), (20.09 - 0.30, 40.88)][::-1])
-    b.panel(face, disc(0.18, FL + 1.12, 0.085, 28), 0.004, -0.002, "paper", "paper", "paper", "paper")
-    b.tube([face.map(0.18 + 0.087 * cos(2 * pi * k / 28), FL + 1.12 + 0.087 * sin(2 * pi * k / 28), 0.004) for k in range(28)], 0.006, "brass", 6, closed=True)
-    b.tube([face.map(0.18, FL + 1.12, 0.007), face.map(0.215, FL + 1.155, 0.007)], 0.0025, "iron", 4)
-    b.tube([face.map(0.18, FL + 1.12, 0.007), face.map(0.165, FL + 1.19, 0.007)], 0.002, "iron", 4)
-    wall = Path.poly([(x1 - 0.002, y1), (x1 - 0.002, y0)])
-    b.panel(wall, box(2.2, 1.75, 4.0, 2.95).difference(box(2.26, 1.81, 3.94, 2.89)), 0.03, -0.01, "walnut", "walnut", "walnut", "walnut")
-    b.panel(wall, box(2.25, 1.80, 3.95, 2.90), 0.012, -0.01, "paper", "paper", "paper", "paper")
-    for x in (16.2, 18.5):
-        globe(b, x, 41.68, CEIL, 1.15, 0.17)
 
 
 def pharmacy(b, o):
@@ -989,7 +975,7 @@ def outside(o, lower):
     floors.slab(Polygon([(1.6, 29.8), (WEND + 0.02, 29.8), (WEND + 0.02, S + 0.2), (3.2, S + 0.2)]), 3.95, 4.20, "roof", under="inside")
     floors.slab(Polygon([(1.6, 29.8), (WEND + 0.02, 29.8), (WEND + 0.02, S + 0.2), (3.2, S + 0.2)]), -0.3, FL, "terrazzo")
     # Yard wall with its gate to via dei Veneziani.
-    fence = Path.poly([(14.1, NORTH - 0.1), (-3.9, NORTH - 0.1), (1.2, 30.1)])
+    fence = Path.poly([(14.1, NORTH - 0.1), (-3.9, NORTH - 0.1), (1.355, 29.56)])      # into the corner of the store, or a slit shows the street
     walls.wall(fence, 0.35, -0.3, 2.55, [rect(2.35, 0.0, 2.0, 2.6)], back="wall", ends=(0.05, 0.05))
     for a, c in ((0.05, 1.35), (3.35, fence.length - 0.05)):
         trims.profile(fence, [(-0.40, 2.55), (0.05, 2.55), (0.05, 2.62), (-0.175, 2.70), (-0.40, 2.62)], "trim", a, c)
@@ -1215,7 +1201,11 @@ def build(key="townhall"):
     wing(o)
     for b in o.values():
         b.v = [(x, y, z + LIFT) for x, y, z in b.v]
-    return group, mats, [b.make(mats) for b in o.values()]
+    made = [b.make(mats) for b in o.values()]
+    arredi.council(group, FL + LIFT)
+    import ruin
+    ruin.wing(group)
+    return group, mats, made
 
 
 if __name__ == "__main__":

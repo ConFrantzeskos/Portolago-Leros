@@ -6,7 +6,7 @@ BL is the Python that holds bpy. what is any of: test photos film alive walks vi
 that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
-dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun.
+dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun. moves.DENSE names the shots that always have it.
 
 out/test       a few developed pictures and one full key picture, with times; look at these before the long run
 out/keys       key pictures; out/keys/clips/<shot>.mp4 are the finished clips
@@ -32,6 +32,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "film" / "site")]
+sys.path.append(str(HERE / "alive"))
 import develop
 import lago
 import light
@@ -39,8 +40,9 @@ import moves
 import pictures
 import shoot
 
-# Shots with something alive in them are finished by alive/make.py. The first three are made from nothing else.
-SCENES, LAYERS = ("lago-02", "lago-29", "lago-35"), ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
+# Shots with something alive in them are finished by alive/. The first three are made from nothing else. Beside these, every moving shot in
+# which one of the town's flags can be seen is found by alive/flags.py and finished the same way.
+SCENES, LAYERS = ("lago-02", "lago-29", "lago-35", "lago-43"), ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
 STILLS = ("film-13@3.5", "film-14@5.0", "film-35@4.0", "film-21@4.0", "film-34@4.0", "film-33@10.0", "film-18@1.0")
 INSIDE = ("living", "lobby", "corridor", "stair", "hall", "foyer", "salone", "restaurant", "nave", "inside", "kitchen", "court", "loggia")
 TEST = ("lago-26@0", "lago-06@8", "lago-14@2", "lago-24@0", "lago-27@4", "cinema-5-hall@2", "querini-1-street@3")
@@ -85,7 +87,7 @@ def one(scene, spec, t, width, samples, to):
     """One picture, saved as light in .npz."""
     shoot.quality(scene, width, samples)
     shoot.show(spec["name"], spec["place"])
-    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
+    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     shoot.lamps(scene, spec.get("lamps", 0.0))
     shoot.streets.wet(spec.get("wet", 0.0))
     c, o = shoot.camera_row(spec, t), shoot.camera(scene)
@@ -123,7 +125,7 @@ class Clips:
     """Builds clips beside the renderer, one at a time, on the processor."""
 
     def __init__(self, out, python, scale=1.0):
-        self.out, self.python, self.queue, self.run, self.name, self.bad = out, python, [], None, None, []
+        self.out, self.python, self.queue, self.run, self.name, self.bad, self.live = out, python, [], None, None, [], set()
         # A picture twice as wide needs four times the memory, so fewer are drawn at once.
         self.width, self.jobs = round(1920 * scale / 32) * 32, max(1, int(max(2, min(6, os.cpu_count() // 3)) / max(1, scale) ** 1.5))
         tools = out / "tools"
@@ -133,7 +135,9 @@ class Clips:
             (tools / "ffmpeg").symlink_to(real)
         self.env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}")
 
-    def add(self, name):
+    def add(self, name, live=False):
+        """live is a shot with something moving to be laid in."""
+        self.live |= {name} if live else set()
         if not (self.out / "keys/clips" / f"{name}.mp4").exists() and name not in self.queue and name != self.name:
             self.queue.append(name)
 
@@ -157,7 +161,8 @@ class Clips:
         if self.queue:
             self.name, self.t = self.queue.pop(0), time.time()
             with open(self.out / "clips.log", "a") as log:
-                self.run = subprocess.Popen([self.python, str(Path(__file__).with_name("reel.py")), str(self.out / "shots.json"), str(self.out / "keys"), self.name, f"size={self.width}", f"jobs={self.jobs}"], stdout=log, stderr=log, env=self.env)
+                what = [str(HERE / "alive/live.py")] if self.name in self.live else [str(HERE / "reel.py"), str(self.out / "shots.json"), str(self.out / "keys")]
+                self.run = subprocess.Popen([self.python, *what, self.name, f"size={self.width}", f"jobs={self.jobs}"], stdout=log, stderr=log, env=self.env)
 
     def finish(self):
         while self.queue or self.run:
@@ -196,7 +201,7 @@ def jobs(words, table, sites, samples):
         elif word == "film":
             for s in lago.FILM:
                 n = s["shot"]
-                if n in table and n not in SCENES:
+                if n in table and n not in SCENES and "of" not in s:            # a shot "of" the raid is cut from raid.py's pictures
                     yield "key", n, None, 2400 if table[n]["count"] == 1 else 2240, samples
         elif word == "alive":
             yield "alive", "", None, 1920, samples
@@ -220,7 +225,7 @@ def jobs(words, table, sites, samples):
             # What is alive in a shot is laid in afterwards, and the first three have no key pictures at all.
             if word not in SCENES:
                 yield "key", word, None, 2400 if table[word]["count"] == 1 else 2240, samples
-            if word in SCENES + LAYERS:
+            if word in SCENES:
                 yield "alive", word, None, 1920, samples
         else:
             print("NOT KNOWN", word, flush=True)
@@ -238,8 +243,30 @@ def main():
     table = moves.table(sites)
     (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
+    if opts.get("tex"):                          # a test on a small machine: no picture on a surface larger than this
+        scene.render.use_simplify, scene.cycles.texture_limit_render = True, opts["tex"]
     stage(scene, sites)
+    if opts.get("tex") and all(w in table for w in words[2:]):
+        note(out, f"LEFT OUT {shoot.forget(scene, [table[w] for w in words[2:]])} pieces that these shots never show")
+    os.environ["PORTOLAGO_OUT"] = str(out)      # before anything of alive/ is read
+    import flags
+    import probes
+    flags.find(table, json.loads(scene.get("flags", "[]")))
     clips, made, failed = Clips(out, python, float(opts.get("scale", 1))), 0, []
+
+    def moves_in(name, width, samples):
+        """Draw what moves in a shot, by the town's own light at that spot. The clip follows, on the processor."""
+        t0 = time.time()
+        shoot.FLYING[name] = flags.hidden(name)
+        try:
+            probes.make(scene, samples, lambda text: note(out, text), name or None)
+        finally:
+            shoot.FLYING.clear()
+        make = [sys.executable, str(HERE / "alive/make.py"), str(out), *([name, "clip=0"] if name else []), f"reel={python}", f"samples={samples}", f"w={width}"]
+        good = subprocess.run(make, env=clips.env).returncode == 0
+        note(out, f"alive {name} {time.time() - t0:.0f} s{'' if good else ', FAILED, see alive.log'}")
+        return good
+
     for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
         clips.step()
         t0, width = time.time(), round(width * float(opts.get("scale", 1)) / 32) * 32
@@ -247,26 +274,31 @@ def main():
             if kind == "key":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples)
                 if not spec.get("times"):
-                    spec["count"] = (spec["count"] - 1) * int(opts.get("dense", 1)) + 1
+                    spec["count"] = (spec["count"] - 1) * max(int(opts.get("dense", 1)), moves.DENSE.get(name, 1)) + 1
                 fresh = not (out / "keys" / name / "keys.json").exists()
-                while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
-                    clips.step()
-                if name not in LAYERS:
+                shoot.FLYING[name] = flags.hidden(name)
+                try:
+                    while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
+                        clips.step()
+                finally:
+                    shoot.FLYING.clear()
+                if (flags.left(name) or name in LAYERS) and not (out / "keys/clips" / f"{name}.mp4").exists():
+                    if moves_in(name, round(1920 * float(opts.get("scale", 1))), samples):
+                        clips.add(name, True)
+                    else:
+                        failed.append(f"alive {name}")
+                else:
                     clips.add(name)
                 if not fresh:
                     continue
                 note(out, f"{name} {spec['count']} pictures {time.time() - t0:.0f} s")
             elif kind == "alive":
-                os.environ["PORTOLAGO_OUT"] = str(out)
-                sys.path.insert(0, str(Path(__file__).resolve().parent / "alive"))
-                import probes
-                probes.make(scene, samples, lambda text: note(out, text))
-                make = [sys.executable, str(Path(__file__).resolve().parent / "alive/make.py"), str(out), *([name] if name else []), f"reel={python}", f"samples={samples}", f"w={width}"]
-                done = subprocess.run(make, env=clips.env).returncode == 0
-                for n in [name] if name else SCENES + LAYERS:
-                    clips.sheet(n)
-                failed += [] if done else [f"alive {name}".strip()]
-                note(out, f"alive {name} {time.time() - t0:.0f} s{'' if done else ', FAILED, see alive.log'}")
+                failed += [] if moves_in(name, width, samples) else [f"alive {name}".strip()]
+                if name:
+                    clips.add(name, True)
+                else:
+                    for n in SCENES + LAYERS:
+                        clips.sheet(n)
             elif kind == "timed":
                 spec = dict(table[name], size=[width, width * 9 // 16], samples=samples, count=1)
                 shoot.moving_one(scene, sites, name, spec, out / "test")

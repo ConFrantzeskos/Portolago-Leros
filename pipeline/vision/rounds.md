@@ -14,7 +14,195 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
-## 1. Now: level ground, the headland, the hedges and the bicycles
+## New: the ground of the town, its roofs and its shelves
+
+**The town: do not build it yet.** What follows is in the code and is being looked at here in a test town. The line that lets you will stand at the top of this file.
+
+**The island: please make all 18 views once more, at the same size.** Your list of eight was right in every line, and most of it touched every place:
+
+| You saw | What it was | Now |
+| --- | --- | --- |
+| Cushions hanging over their downhill side | They stood upright on any slope | They lie on the ground as it falls. Stones too. Bushes lean a third of the way |
+| Turquoise hills beyond `ascolto` | The air took light as pure gas does. Sea air is mostly haze, which is greyer | New figures in `veil.py`, for the same fifty kilometres of sight |
+| Turf standing up in flaps | Humps meant for a far hillside, half a metre high, drawn at the camera's feet | Within a hundred metres they fade into real soil and straw |
+| Corner stones like loose blocks at `merikia-tunnel` | 18 mm proud, open joints | 8 mm, and bedded in mortar |
+| Sleepers ending in points | Ballast as high as the sleepers | Ballast 25 mm lower, and the rails have clips and bolts |
+| Boards over the keel, holes in the planking | It was still lying on the chocks it has when upright, and its inner skin came through | The better boat from `boats.py`, bottom up. The customs house has two of them as well |
+| Terraces like planks | Paler than the hill, and nothing growing in them | Weathered, fallen in places, thorn and mastic along them |
+| An angled seam in the paving at `sangiorgio` | Two cements that met in a blank yard | Every bay of the yard has its own tone, as the squares in town now have |
+
+`sangiorgio` also had a bare hill behind it, 500 to 1,400 m off, which is now sown. You were right about `lago-17` too: a white pier before a white wall. That is on the list.
+
+`dense=2` for `lago-08` and `lago-13` it is. Thank you for proving it both ways.
+
+## In the test town
+
+- **The carriageways are cast in bays.** Each bay has a tone of its own, with faint wheel tracks, drips of oil and a hairline crack here and there. The squares, which had no joints at all, are laid out in bays of five metres. This is for the "empty road" you noted at the town hall and at `villa-03`.
+- **Flat roofs** are darker, laid in strips, with a stain or a patch, as the air photograph of 1940 shows them. No two are alike.
+- **Goods in the shops have printed labels** (`labels.py`): forty of them, drawn for this, with no maker's name.
+- **Young eucalyptus are grown small** and tied to a stake. They used to be big trees shrunk to half, which left them thin.
+- **Soil and meadow follow one rule**, so a slope with nothing growing on it is earth and stones. It used to be plain green.
+- **The parade ground** behind the sailors' barracks is bare, level earth, with a covered drain (`drill.py`).
+- **A new house: `comandante-16`**, the villa of the commander of the base, read from a photograph of 1935. Views: `commander`, `commander-terrace`, `commander-east`.
+- **Villa fences** are cast cement with a tone of their own, a shade darker than the houses. That cures the white pier in `lago-17`.
+- **Six small trees stand before the sailors' barracks**, as on the navy's plan and the slide of 1944.
+- **`lago-36` and `lago-36b` are now in the morning**, when the town hall's front is lit.
+- **The hills reshape themselves.** `town.py` makes `hills.npz` beside the town file when it is missing or was made for ground that has changed since, so that step in section 5 of `SECOND_MACHINE.md` can no longer be forgotten.
+
+## New: air, and hills that carry what really grows on them
+
+Measured against photographs of Leros, the bushes on our hills were four times too dark for the rock beside them, twice too big, and of the wrong kind. Real slopes are a close carpet of low thorn and thyme, grey-brown and olive, with stones all through it and only a little dark mastic. There was also no air between the camera and a hill two kilometres off. Both are put right:
+
+- `phrygana.py` makes the thorn, thyme and spurge leaf by leaf. `stage.carpet` sows them on the island, `hills.py` round the bay.
+- `veil.py` puts air in front of every material, bluer and paler with distance, in the colour of the sky that is set. It costs no memory and almost no time. The raid switches it off, because `layers.py` lays its own between the clouds.
+- Bare limestone has cracks, broken faces and lichen.
+- Rubble on a curved wall now follows the curve. That was the comb you found in the cemetery's wall, and you had the cause right.
+- The free ends of the walls at Merikia have corner stones.
+- The two smudges on Lepida's stair are the shadows of the lamp's own globes. They stay.
+- The town hall has a scar where its seaward wing was lost. It shows in `lago-36b` and nowhere else.
+- Sandbags are wrapped in a scan of real jute, so **fetch once more** with the command in section 4 of `SECOND_MACHINE.md`.
+
+- **Your patch 10 is in, as you wrote it, with thanks.** `weed_floors` runs after `weed`. The edge between earth and paving under the hotel's tables was mended here too: the tables now stand only where the ground is level and paved.
+- The church is built of single blocks of sawn stone, laid in the courses that can be counted on the photograph of its opening. Make all its pictures again.
+
+**Every outside picture made before this is out of date, on the island and in the town.** Do the thirteen island places again first, all views, at the settings you used for the last set. They need no new town.
+
+## The town has been dressed and furnished
+
+This arrived after the build you may be working from. Pull, and build the town again as in section 5 of `SECOND_MACHINE.md`, before any more walks. What is new:
+
+- **Flags.** They hang on their staffs in every photograph. In every shot that moves, `farm.py` finds the ones in view by itself, takes the still cloth away, flies a moving one in its place and gives it a shadow on the wall. It prints `alive <shot> … s` for each. Nothing needs to be asked for. Look at each at full size: the staff should stay whole, the cloth should not flicker, and it should not leave the top of the picture. Its working files are in `out/alive/scenes`. The market's flag has lost its crown.
+- **The naval hospital** has the front that was photographed in 1936, with its garden. Everything of `hospital` from before is out of date.
+- **Your patch 07** is in, with thanks. The same slip had also left the chairs, lamps and posters of the hotel, the cinema and the council chamber 9 to 10 m from their rooms. `survey.py` now moves them with the walls.
+- **The sailors' barracks have changed all over.** The walls are pale rose, as in a colour slide of 1944, and nothing on them is ochre. The back is now built from a photograph: a flat wall, five pairs of windows on each floor and six doors. The upper windows have no hoods. The staff on the roof is taller and its flag larger. All views, walks and film shots of `barracks` must be made again, and `back` and `parade` are new. The signal mast carries no national flag.
+- **The naval base has a mooring pier.** It runs parallel to the west quay, 4.6 m wide, with three links to the shore and basins behind. The bollards are mushroom-shaped and pale, and low walls of rough stone stand behind the quay. Everything that shows the west quay, the barracks from the sea or the base from the air must be made again.
+- **The Caserma Regina is new.** The earlier model followed the drawing of 1934. A postcard of about 1936 shows what was built, and the model now follows that. The hold on `regina` is lifted. Delete every old view and walk of it. The new views are `front card frontal portal pier corner ribbon niche end hall passage back`. The new walks are `regina-1-approach`, `regina-2-portal`, `regina-3-ribbon`, `regina-4-corner` and `regina-5-passage`. `card` stands where the photographer stood, so do not move it. The design of 1934 is kept in `regina34.py` and is not part of the town.
+- **The market tower** flies a small flag, as the postcard of the tower shows. The camera of `market-1-tower` looks higher, so that the top of the staff stays in the picture.
+- Throw away `OUT/alive/scenes` and any saved probes before the first walk. The flags have moved. From this commit that is the last time: each flag is named after its own staff, and when a staff, a cloth or a camera changes, the old work for that shot moves to `OUT/set aside` by itself.
+- **Rooms** at the hotel, cinema, customs house, council chamber, school, Caserma Regina and hospital are furnished. Watch for a camera that runs into a chair.
+- **Kerbs** bend smoothly round corners and by the hotel's tower, and every joint in the roads runs from edge to edge.
+- **These shots of the film have changed**: `lago-15`, `lago-23`, `lago-24`, `lago-26`, `lago-28` to `lago-35`, and `lago-38`, which now goes down the tiled passage of the Caserma Regina. The shots of the war have their own dates and light. In `lago-33` the flag comes down on the roof staff of the barracks: look at the cord, the foot of the staff and the last second.
+- **These walks have new cameras**: `market-1-tower`, `townhall-1-piazza`, `customs-1-approach`, `customs-2-sea-front`, `cinema-1-approach`, `school-1-street`, `hospital-1-approach`, `hospital-2-doors` and `hospital-3-stair`. Move the old keys and clips of these to `old/`.
+
+- **New on 26 December.** The pier now springs from the corner of the quay. The ground between the customs house and the street is cement. The young trees by the hospital have proper forks. The kerbs no longer cross the islands in the road. The officers' villa, the dormitory of the barracks and the dining room of the hotel are furnished, and the tube chairs, the settee and the standing lamps have been made again everywhere.
+- **The hold is lifted: these cameras are settled.** `council`, `salone`, `foyer`, `hall`, Regina's `front`, and the shots `lago-23`, `lago-24` and `lago-38`. Make them now.
+- **There is no wall round the barracks' parade ground.** An earlier note here said one was still to be built. What the photograph of 1935 shows is the side of the great store beside the barracks, half built. The store now follows it, so every view of `warehouse-25`, and every view of the barracks with the store in it, must be made again.
+- **The garden of the hospital is new**: dry stony earth, rows of standing stones, agaves. Make all the outside views of `hospital` again.
+- **The rooms along the passage of the Caserma Regina** have a green painted dado, pegs, benches and notices, and show through the open doors.
+- **Two new views for the page's story**, a matched pair, so give both the same settings: `villa-01:a1-threshold` and `workers-13:2-threshold`. The view `school:ring` is used there too.
+- **The film has 43 shots, still 6:31.** New: `lago-43`, a close-up of cement on the drained marsh, made by `alive/make.py` like the other close-ups. It comes between 06 and 07. Changed in length, hour or picture, so throw the old clips away: `lago-18`, `lago-20`, `lago-21`, `lago-29`, `lago-30` and `lago-31`.
+- **All natural ground has changed, everywhere.** Two faults ran through every picture taken out of doors. The noise under the ground tore along one line through the middle of each scene, and grey pebbles in brown gravel came out blue. Both are put right in `shore.py` and `materials.py`, and small loose stones are paler and warmer. So **every outside view, walk and film shot must be made again** from a town built after this commit. Rooms with no ground in the window can stay.
+- **Smaller things that show close up:** the gates of the market have hinges, locks and bolts; the plinth of the sailors' barracks is split stone; one bicycle has left the market's gate; and the shops of Via Querini put goods on the pavement in the morning. In `querini` walks and the film shots of that street, watch for a camera that passes closer than 0.9 m to a crate, and say which shot and second if one does.
+- **On the island**, every view has changed again since the last round, if only in its ground. Lepida's stair has been measured afresh on the print of 1933: its outer walls are longer and higher, and the lamps are of another pattern.
+
+Then make again, at first round settings: all views of `regina`, `hospital`, `hotel`, `cinema`, `customs`, `townhall`, `querini` and `school`, and every walk of the town that shows a flag.
+
+## New: stone walls are real masonry
+
+Every rubble wall was a drawn pattern, and at full size it looked like cracked mud. `materials.rubble` now uses two scanned walls, and `quilt.py` widens each so that it does not repeat. **Fetch once more** before the next picture, with the command in section 4 of `SECOND_MACHINE.md`. It brings two scans and makes the wide sheets by itself, in under a minute. Then take these island places again, because their old pictures show the old stone: `merikia` (both), `cimitero` (both), `lepida`, `cazzuni`, `centrale`, `carabinieri`.
+
+## New: the raid of 26 September 1943
+
+The film shows it from the quay and from the water: two destroyers, aircraft, bombs, steam, smoke. `film/site/review/raid.md` has the plan, `raidplan.py` the clock and the cameras. It is asked of this machine because the moving clouds are heavy work and this is the only fast one. After the thirteen places, in this order.
+
+**A. The clouds.** Fluid worked out on the processor, no Blender. Give it most of the cores and keep the screen's chip for pictures. About a minute for each `column`, a few for `steam` and `blast`, the longest for `pall`, perhaps an hour. It goes on where it stopped, cloud by cloud.
+
+```bash
+NUMBA_NUM_THREADS=12 reelenv/bin/python repo/pipeline/vision/plume.py finished out/raid/clouds
+```
+
+**Changed on 26 December: the clouds are now a layer of their own.** If a picture of `raid-04` or `raid-06` has been taking you a long time, stop, fetch this commit and start step B again. Blender followed light through the water and smoke at four to seven seconds a sample. Now it takes only ships, sea and hills, and a small program of our own lays the clouds over the picture in a second or two. The clouds you worked out in step A stay as they are.
+
+This needs one package more:
+
+```bash
+bl/bin/python -m pip install numba
+```
+
+**A2. The light in the clouds**, worked out once for each cloud picture and kept in its file. About five to ten seconds a picture on two cores. It goes on where it stopped.
+
+```bash
+NUMBA_NUM_THREADS=12 reelenv/bin/python repo/pipeline/vision/cloudlight.py all out/raid/clouds
+```
+
+**B. A rough cut of all seven shots**, every sixth picture, to be looked at before anything is made in full. Build the town first if yours is older than this commit.
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- town/town.blend out/raid/rough width=960 samples=32 step=6 clouds=out/raid/clouds
+```
+
+Each shot's folder now holds `plate` (without clouds) and `deep` (how far everything is), beside the joined pictures. **Keep both.** With them the clouds can be changed and laid again without Blender:
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- join out/raid/rough raid-06 clouds=out/raid/clouds
+```
+
+**B2. A parcel for another maker's explosion.** After the rough cut, make this, put its folder `for others` into a zip, and say where it is. `film/site/review/explosion.md` explains it.
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- pack out/raid/rough raid-06 clouds=out/raid/clouds
+```
+
+Say, shot by shot: does anything on the quay stand in front of the ships, do the ships sit in the water, does the smoke look like burning oil or like a balloon, does any cloud jump from one picture to the next. Give the time and memory for a picture of `raid-04` and one of `raid-06`. Put a sheet of each shot in your report.
+
+**C. The seven shots in full**, only when a line here says so: `width=2880 samples=256 step=1`. Allow some 45 GB of disk for the plates. With `step=1` each shot is also joined into a clip.
+
+`raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. Put `raid-04.mp4` there as well: the page takes its still from it. The film now has 45 shots and is 6:51.
+
+**D. The raid as one film for the page.** After C, or on the rough cut with `--draft` and `--size 960`. `film/short/raidsound.py` makes the sound of each shot, `raidcut.py` joins picture, sound and titles into `raid.mp4`, 89 seconds. The page has a place for it in the chapter on the war.
+
+```bash
+reelenv/bin/python repo/film/short/raidsound.py out/raid/sound
+```
+
+```bash
+reelenv/bin/python repo/film/short/raidcut.py out/raid out/raid/sound out/media
+```
+
+**Your list of 26 December, 15:20, was the most useful yet. What became of it:**
+- `regina-1-approach`: it was no wall. The surveyed hill stood over the graded street at the edge of the town's grid. It now follows the street down. Mended.
+- `workers-15-a-square`: the two kerb islands were scraps between two street outlines. Now road. Mended.
+- `casarossa-2-porch`: moulding and arch were cut with a different number of sides. Mended.
+- `customs-rear`: the pipe over the brick panel stays. The air photograph of 1938 shows three pipes and the panel.
+- `villa-02-b-door`: the cap of the gate pier, close to the lens. The camera moves.
+- `film-33`: the new mastic should cure it. To be looked at again in the next town.
+- `hospital-2-doors`: tips of the potted palms came through the wall behind the door. All potted plants now lean back into their rooms. Mended.
+- `warehouse-25-flank`: a bush stood against the lens. No bush grows within nine metres of a building now. Mended in the next town.
+- `casarossa-2-porch`, the pink block that came after the first repair: it is the foot of the arch, close to the lens, and right.
+- New: the far shore is no longer empty. Lepida's hangars and San Giorgio's barracks stand there, and the raid is filmed without the holiday flags of 1938.
+
+**Do not build a new town for this yet.** It is being built and looked at here first. A line will say so at the top of this part. The clouds and their light (A and A2), the island places and the walks in hand can all go on. The raid's rough cut (B) is worth more with the next town, so leave it until then.
+
+**The far hills need one step of their own.** If your build says "The far hills are still smooth", run the line it prints and build the town again. Their bushes are now the leaf-built mastic. In my own test towns that step was missing, and the two outer hills looked bald behind the harbour.
+
+## 1. First: thirteen places elsewhere on Leros
+
+**Changed again on 26 December, twice.** Make all thirteen again. `merikia` has a new turnout, new walls to the tunnel and no loose herbs on the ridge. `parteni` has floats on the ground and an end to its rails. `carabinieri` has level ground and a rail of slender bars. `lepida` has a new stair, lamps and hangings. `ascolto` has square ends to its trenches and paint with two kinds of edge. `cazzuni` has a bedded foot to its wall. `cimitero` has basins under the trees and both cameras moved. `dogana` has one unbroken edge to its quay. `mercato` has streets held up by field stone. `centrale` is seen from a little higher. `sangiorgio` has submarines in almost black over green.
+
+**Changed on the evening of 25 December, so make all of them again and throw the old ones away.** The mastic bushes are built leaf by leaf now, where they were scans on bare stems. They stand in the ground on a slope. The far shores are broken rock with a dark wet line. The ground round the listening wall is bare red earth up to the trench, as a photograph from above shows. The tunnel at Merikia, the chain and floats at Partheni, the rocks beside the stair at Lepida, the quay at San Giorgio, the paving at the customs house and the sill of the chapel have been mended. Look hardest at the bushes in the foreground of `ascolto`, `cazzuni` and `parteni-hill`.
+
+These are ready for you at 256 samples, which the page can use at once and which will show their faults. The finished ones at 1024 follow when those are mended. Each is a small scene of its own in `pipeline/vision/isole/`, built from its own plan or photographs, and none of them needs the town. They fill "The rest of Leros" on the page, which already works with small trial pictures.
+
+```bash
+bl/bin/python repo/pipeline/vision/fetch.py
+```
+
+```bash
+bl/bin/python repo/pipeline/vision/isole/make.py all out/isole wide=2400 samples=256
+```
+
+```bash
+bl/bin/python repo/pipeline/vision/isole/make.py sangiorgio out/isole wide=2400 samples=256 only=quay
+```
+
+Then the same command with `dogana only=post`, `merikia only=tunnel`, `parteni only=hill`, `cimitero only=chapel` and `ascolto only=within`. The first command fetches one new scan of gravel. If your copies live elsewhere, change the paths and nothing else.
+
+- The log gives the time taken and the share of perfectly black points. Anything over 0.1 per cent is a fault: say which picture and where.
+- Three of them, `carabinieri`, `lepida` and `sangiorgio`, stand exactly where an old photographer stood, and the page lays one over the other. Do not move those cameras.
+- Look at each one at full size beside a photograph of an Aegean island in spring. Say what gives it away. The trial pictures are in `film/site/review/pictures/island/`.
+- Put 1600 wide copies on your own branch or in your report, as you did for the first round. If a scene runs out of memory, say what it needed.
+
+## 2. Then: level ground, the headland, the hedges and the bicycles
 
 Your notes on the first 78 pictures were right, and most of them are answered here. Pull and build the town again as in section 5 of `SECOND_MACHINE.md`. The ground itself has changed, so the far hills must be shaped again too: build, run the `hills.py` command that the first build names, then build a second time. What has changed:
 
@@ -40,5 +228,3 @@ Then go on with `alive walks film views` as before. Those are needed to find fau
 Look hardest at: the foot of every wall, the join between kerb and forecourt, the headland from the water and from the air, the natural shore east of it, and hedges close to.
 
 Still being put right here, so no need to report again: flat church stone, plain roads and roofs, hard bedding and burning lamps in the dormitory, hair-like marks on the plaster of the market, goods without labels, smooth lemons, crates and sandbags all alike, and the empty lower half of `lago-36`.
-
-**Coming next:** thirteen places elsewhere on the island, each a small scene of its own, for the part of the page called "The rest of Leros". A line here will say when they are ready.

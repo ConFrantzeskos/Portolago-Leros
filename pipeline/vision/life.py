@@ -90,6 +90,7 @@ class Kit:
 
     def __init__(self):
         self.v, self.f, self.m, self.n, self.looks = [], [], [], 0, []
+        self.laid = []          # where a cloth or skin lies flat: the first point and, for each from there on, its place on the cloth in metres
 
     def slot(self, look):
         if look not in self.looks:
@@ -160,6 +161,7 @@ class Kit:
         self.v += [move(v) for v in other.v]
         self.f += [tuple(i + self.n for i in q) for q in other.f]
         self.m += [slots[i] for i in other.m]
+        self.laid += [(n + self.n, a) for n, a in other.laid]
         self.n += other.n
 
     def slab(self, points, a, b, look, axis=1):
@@ -206,6 +208,11 @@ class Kit:
         for k in self.looks:
             m.materials.append(k)
         m.polygons.foreach_set("material_index", self.m)
+        if self.laid:
+            flat = np.zeros((self.n, 3), np.float32)
+            for n, a in self.laid:
+                flat[n:n + len(a)] = a
+            m.attributes.new("laid", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", flat.ravel())
         b = bmesh.new()
         b.from_mesh(m)
         bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
@@ -1241,6 +1248,14 @@ def bollard(high=0.46):
     return [k.object("Life • Bollard")]
 
 
+def mushroom():
+    """The mooring post of the naval quay in the colour slide of 1944: a pale stem that spreads into a broad flat head, 0.75 m high and 0.73 m across."""
+    k = Kit()
+    look = pick("Mooring post cream", lambda f: M.plaster(f, "d9cbbd", 0.7, 0.8, 0.5))
+    k.turned([(0, -0.02), (0.300, -0.02), (0.300, 0.035), (0.262, 0.060), (0.236, 0.110), (0.226, 0.22), (0.224, 0.34), (0.236, 0.42), (0.275, 0.495), (0.330, 0.545), (0.360, 0.580), (0.366, 0.615), (0.360, 0.650), (0.335, 0.680), (0.26, 0.715), (0.14, 0.742), (0, 0.750)], look, n=48)
+    return [k.object("Life • Mooring post")]
+
+
 def cippo(cap="80594b", body="d5c9ae"):
     """A masonry drum of the seafront, 0.58 m across and 1.00 m to the crown."""
     k = Kit()
@@ -1290,20 +1305,29 @@ def palm_ring(radius=1.05, wide=0.24, high=0.30):
 
 # ---------------------------------------------------------------- cloth
 
-def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lean=52):
+def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lean=52, skin=0.0):
     """The flag of the Kingdom of Italy on a staff that leans out from a wall (y = 0) towards -y, its foot at the origin.
 
-    kind is 'kingdom' (tricolour with the plain Savoy shield) or 'plain' (tricolour only). wind runs from 0, hanging, to 1.
-    lean is the staff's angle from upright. Use lean=0 for a mast: the cloth then hangs from an upright staff towards +x."""
+    kind is 'state' (arms under a royal crown: the state's buildings and the forces), 'kingdom' (tricolour with the plain Savoy shield: town
+    halls and private houses), 'redcross' (white with a red cross: the infirmary) or 'plain' (tricolour only). wind runs from 0, hanging, to 1. Returns the staff and the cloth.
+    lean is the staff's angle from upright. Use lean=0 for a mast: the cloth then hangs from an upright staff towards +x.
+    skin is the radius of a mast that a building already has: no second staff is made then, only the two lashings that hold the cloth to it."""
     k = Kit()
     rnd = random.Random(seed)
     wood, brass = pick("Flag staff", lambda f: M.paint(f, "6b5136", 0.55)), metal("Flag brass", "b08d4a", 0.3, 0.1)
     a = radians(lean)
     up = V(0, -sin(a), cos(a))
-    k.tube([up * t for t in np.linspace(0, pole, 6)], np.linspace(0.019, 0.015, 6) * np.linspace(max(1, pole / 2.6), 1, 6), wood, 10)
-    k.turned([(0, 0.0), (0.014, 0.0), (0.024, 0.02), (0.026, 0.035), (0.018, 0.055), (0.006, 0.075), (0, 0.085)], brass, up * pole, up, 14)
+    if skin:
+        cord = pick("Flag lashing", lambda f: M.paint(f, "b9ad93", 0.9))
+        for z in (pole - 0.075, pole - 0.045 - high):
+            k.tube([V((skin + 0.006) * cos(q), (skin + 0.006) * sin(q), z + 0.004 * sin(2 * q)) for q in np.linspace(0, 2 * pi, 17)], 0.0045, cord, 6)
+            k.tube([V(skin + 0.004, 0, z), V(skin + 0.024, 0, z - 0.006)], 0.0045, cord, 6)
+    else:
+        k.tube([up * t for t in np.linspace(0, pole, 6)], np.linspace(0.019, 0.015, 6) * np.linspace(max(1, pole / 2.6), 1, 6), wood, 10)
+        k.turned([(0, 0.0), (0.014, 0.0), (0.024, 0.02), (0.026, 0.035), (0.018, 0.055), (0.006, 0.075), (0, 0.085)], brass, up * pole, up, 14)
     if lean:
         k.turned([(0, -0.02), (0.055, -0.02), (0.055, 0.0), (0.030, 0.015), (0.028, 0.10), (0.022, 0.105)], iron("Flag socket", "3a3a38"), (0, 0, 0), up, 16)
+    staff, k = k.object("Life • Flag staff", 80), Kit()
     # Cloth: u runs from the staff to the fly, v from the head down. It falls into folds that grow towards the fly.
     nu, nv = 72, 48
     u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
@@ -1317,7 +1341,13 @@ def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lea
         fall = np.stack([along * (0.10 + 0.75 * wind) + fold * 0.9, fold * 0.8 - 0.10 * u * wide * 0.4, -along * sqrt(max(0.05, 1 - (0.10 + 0.75 * wind) ** 2)) * (0.92 + 0.05 * np.sin(v * 4 + p1))], -1)
         p = head + fall
     else:
-        p = np.stack([0.02 + along, fold * 1.5, pole - 0.06 - high * v - drop * wide * u ** 1.15], -1)
+        p = np.stack([0.02 + skin + along, fold * 1.5, pole - 0.06 - high * v - drop * wide * u ** 1.15], -1)
+    if kind in ("state", "redcross"):
+        import banners
+        o = banners.cloth("Life • State flag", p, u, v, f"State flag {wide / high:.2f}", banners.savoy(wide, high, 900)) if kind == "state" else \
+            banners.cloth("Life • Red cross flag", p, u, v, f"Red cross flag {wide / high:.2f}", banners.relief(wide, high))
+        bpy.context.scene.collection.objects.unlink(o)
+        return [staff, o]
     green, white, red = "426b4c", "ded8c8", "a04a3d"
     cloth = [canvas("Flag " + c, c) for c in (green, white, red)]
     k.grid(p, lambda i, j: cloth[min(2, int(j / (nu - 1) * 3))])
@@ -1341,7 +1371,7 @@ def flag(kind="kingdom", wide=1.35, high=0.90, wind=0.18, seed=2, pole=2.10, lea
             return cloth[1] if X < 0.20 or abs(Y + 0.05) < 0.17 else crimson
         for d in (0.0025, -0.0025):
             k.grid(s + n * d, tone)
-    return [k.object("Life • Flag", 80)]
+    return [staff, k.object("Life • Flag cloth", 80)]
 
 
 def awning(width=3.0, projection=1.6, drop=0.75, stripe=None, colour="d6c8a6", valance=0.20, seed=1, arms=True):
@@ -1403,6 +1433,7 @@ def hedge_leaf():
         t = M.Tree(full)
         g = t.add("ShaderNodeNewGeometry")
         c = t.mix(M.srgb("37452a"), M.srgb("67744a"), g.outputs["Random Per Island"])
+        c = t.mix(c, M.srgb("8c9a4e"), t.ramp(g.outputs["Random Per Island"], 0.80, 0.84))      # this spring's leaves
         c = t.mix(c, M.srgb(DUST), times(t, t.ramp(t.noise(t.place(), 5, 4).outputs[0], 0.4, 0.8), 0.35))
         a, b, m = t.shader(None, 0.42), t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
         t.links.new(c, a.inputs["Base Color"])
@@ -1415,12 +1446,14 @@ def hedge_leaf():
     return pick("Hedge leaf", make)
 
 
-def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
-    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top."""
+def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0, bend=None):
+    """A clipped evergreen hedge along x, from 0 to length. A dark core with small leaves set all over it, a little ragged at the top.
+    bend: how wide its edges are rounded."""
     rnd = np.random.default_rng(seed)
     k = Kit()
     core = dull("Hedge core", "2a3320", 0.95, 0.05, scale=18)
-    k.box(0.03, length - 0.03, -wide / 2 + 0.05, wide / 2 - 0.05, 0.02, high - 0.05, core, 0.10)
+    bend = bend or min(0.24, 0.30 * wide)
+    k.box(0.05, length - 0.05, -wide / 2 + 0.09, wide / 2 - 0.09, 0.02, high - 0.09, core, bend * 0.5)
     look = hedge_leaf()
     # Leaves on each face, by area.
     faces = [((0, -wide / 2, 0), (length, 0, 0), (0, 0, high), (0, -1, 0)), ((0, wide / 2, 0), (length, 0, 0), (0, 0, high), (0, 1, 0)), ((0, -wide / 2, high), (length, 0, 0), (0, wide, 0), (0, 0, 1)),
@@ -1431,14 +1464,18 @@ def hedge(length=4.0, high=0.90, wide=0.70, seed=3, leaf=0.036, thick=1.0):
         count = int(np.linalg.norm(a) * np.linalg.norm(b) * 2600 * thick)
         q = rnd.random((count, 2))
         p = o + q[:, :1] * a + q[:, 1:] * b
-        bulge = 0.030 * np.sin(p[:, 0] * 2.1 + seed) + 0.022 * np.sin(p[:, 0] * 5.3 + p[:, 2] * 4)
+        bulge = 0.030 * np.sin(p[:, 0] * 2.1 + seed) + 0.022 * np.sin(p[:, 0] * 5.3 + p[:, 2] * 4) + 0.016 * np.sin(p[:, 0] * 11.7 + p[:, 1] * 9 + seed) * np.cos(p[:, 2] * 8.3 + p[:, 1] * 5)
         deep = rnd.random(count) ** 1.6 * 0.075 - (rnd.random(count) < 0.06) * rnd.random(count) * 0.07
         at.append(p + n * (bulge - deep)[:, None])
         out.append(np.broadcast_to(n, p.shape))
     at, out = np.concatenate(at), np.concatenate(out).astype(float)
-    # Round the long top edges.
-    over = np.clip(at[:, 2] - (high - 0.10), 0, None) + np.clip(np.abs(at[:, 1]) - (wide / 2 - 0.10), 0, None)
-    at[:, 2] -= np.clip(over - 0.10, 0, None) * 0.45
+    # Shears leave every edge round, along the top and at the ends: what lies beyond the quarter circle is brought back to it, and its leaves face outward there.
+    inner = np.stack([np.clip(at[:, 0], bend, length - bend), np.clip(at[:, 1], -wide / 2 + bend, wide / 2 - bend), np.clip(at[:, 2], None, high - bend)], 1)
+    off = at - inner
+    far = np.linalg.norm(off, axis=1)
+    edge = (np.abs(off) > 1e-4).sum(1) > 1
+    at[edge] = (inner + off / np.maximum(far, 1e-6)[:, None] * np.minimum(far, bend + 0.12 * (far - bend))[:, None])[edge]
+    out[edge] = (off / np.maximum(far, 1e-6)[:, None])[edge]
     n = len(at)
     d = out * 0.7 + rnd.normal(0, 0.55, (n, 3)) + V(0, 0, 0.35)
     d /= np.linalg.norm(d, axis=1)[:, None]

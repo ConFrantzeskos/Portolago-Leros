@@ -9,7 +9,7 @@ ASSETS = Path(__file__).resolve().parents[2] / "work" / "vision" / "assets"
 SIZE = dict(white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
             sandstone_blocks_08=3.0, white_sandstone_blocks_02=2.0, marble_01=1.5, granite_tile=2.25, wood_table_001=1.5,
             plastered_wall_04=3.2, clean_pebbles=2.0, coast_sand_rocks_02=15.0, aerial_grass_rock=15.0, rocky_gravel=1.81,
-            precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5)
+            precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_02=2.0, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5, hessian_230=0.27, brown_mud_dry=1.3)
 MEAN = {}
 
 
@@ -88,6 +88,16 @@ class Tree:
         d.inputs[1].default_value = tuple(MEAN[name])
         self.links.new(socket, d.inputs[0])
         out = d.outputs[0]
+        if MEAN[name][0] > 1.9 * MEAN[name][2]:
+            # In a brown scan a grey stone holds more blue than the average does. Divided by that average it would come out
+            # blue, so what is cooler than the average keeps its light and dark and gives up most of its difference in hue.
+            part, over = self.add("ShaderNodeSeparateColor"), self.add("ShaderNodeMath", operation="SUBTRACT")
+            self.links.new(out, part.inputs[0])
+            self.links.new(part.outputs["Blue"], over.inputs[0])
+            self.links.new(part.outputs["Red"], over.inputs[1])
+            even = self.add("ShaderNodeRGBToBW")
+            self.links.new(out, even.inputs[0])
+            out = self.mix(out, self.mix(out, even.outputs[0], 0.75), self.ramp(over.outputs[0], 0.0, 0.6))
         if keep > 1:
             # Above 1 the scan's own light and dark are pushed further apart.
             grey, g = self.add("ShaderNodeRGBToBW"), self.add("ShaderNodeMath", operation="POWER")
@@ -209,6 +219,66 @@ def surface(name, scan, hexa=None, keep=0.8, relief=0.8, height=0.008, size=None
     return t.mat
 
 
+def cast(mat, spread=0.13, stains=0.5):
+    """Cement laid bay by bay: each bay, being a piece of its own, gets its own tone, and water has left wide soft stains across them. mat is a surface()."""
+    t = Tree.__new__(Tree)
+    t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
+    s = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+    was, g, at = s.links[0].from_socket, t.add("ShaderNodeNewGeometry"), t.place()
+    lo, hi = 1 - spread, 1 + spread
+    tone = t.mix(was, t.mix((lo, lo * 0.99, lo * 0.97, 1), (hi, hi, hi * 1.01, 1), g.outputs["Random Per Island"]), 1.0, "MULTIPLY")
+    wet, spot = t.noise(at, 0.16, 6, 0.62), t.noise(at, 0.9, 6, 0.7)
+    tone = t.mix(tone, t.mix((0.80, 0.78, 0.74, 1), (1.05, 1.05, 1.05, 1), t.ramp(wet.outputs[0], 0.36, 0.60)), stains, "MULTIPLY")
+    t.links.new(t.mix(tone, t.mix((0.72, 0.69, 0.64, 1), (1, 1, 1, 1), t.ramp(spot.outputs[0], 0.27, 0.37)), stains, "MULTIPLY"), s)
+    return mat
+
+
+def roofing(name, hexa="877f70", scan="sandy_gravel", lift=4.2, wide=2.6):
+    """A flat roof of cement screed after a few summers. The air photograph of 1940 shows the roofs of the town as dark as its streets, blotched, and no two alike.
+
+    It was laid by the lift, so each strip has its own tone. Rain stood in the hollows and left rims. Leaks were stopped with bitumen, and now and then with lime."""
+    m, t = surface(name, scan, hexa, 0.6, 0.5, 0.004), Tree.__new__(Tree)
+    t.mat, t.nodes, t.links = m, m.node_tree.nodes, m.node_tree.links
+    s = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+    colour = s.inputs["Base Color"].links[0].from_socket
+    who = t.add("ShaderNodeObjectInfo").outputs["Random"]
+    at = t.place()
+    op = lambda kind, x, y: (lambda n: ([t.links.new(v, n.inputs[i]) if hasattr(v, "is_output") else setattr(n.inputs[i], "default_value", v) for i, v in enumerate((x, y))], n.outputs[0])[1])(t.add("ShaderNodeMath", operation=kind))
+    # Strips, staggered from row to row
+    part = t.add("ShaderNodeSeparateXYZ")
+    t.link(at, part.inputs[0])
+    row = op("FLOOR", op("DIVIDE", part.outputs["Y"], wide), 0.0)
+    cell = op("FLOOR", op("ADD", op("DIVIDE", part.outputs["X"], lift), op("MULTIPLY", row, 0.37)), 0.0)
+    where = t.add("ShaderNodeCombineXYZ")
+    for v, i in ((row, 0), (cell, 1), (op("MULTIPLY", who, 91.0), 2)):
+        t.links.new(v, where.inputs[i])
+    tone = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
+    t.link(where, tone.inputs["Vector"])
+    colour = t.mix(colour, t.mix((0.86, 0.855, 0.85, 1), (1.09, 1.085, 1.07, 1), tone.outputs["Value"]), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.80, 0.80, 0.80, 1), (1.12, 1.11, 1.09, 1), who), 1.0, "MULTIPLY")
+    # Hollows where water stood: dark silt inside, a pale rim of lime
+    pond = t.noise(at, 0.42, 4, 0.55).outputs[0]
+    colour = t.mix(colour, (0.70, 0.685, 0.66, 1), op("MULTIPLY", t.ramp(pond, 0.53, 0.68), 0.55), "MULTIPLY")
+    rim = op("MULTIPLY", t.ramp(pond, 0.515, 0.535), t.ramp(pond, 0.560, 0.540))
+    colour = t.mix(colour, (1.20, 1.18, 1.13, 1), op("MULTIPLY", rim, 0.25), "MULTIPLY")
+    # Repairs
+    patch = t.add("ShaderNodeTexVoronoi", feature="F1", distance="CHEBYCHEV")
+    patch.inputs["Scale"].default_value = 0.55
+    bent = t.add("ShaderNodeVectorMath", operation="ADD")
+    t.link(at, bent.inputs[0])
+    t.links.new(t.mix((0, 0, 0, 1), t.noise(at, 1.6, 4, 0.6).outputs[1], 0.35), bent.inputs[1])
+    t.link(bent, patch.inputs["Vector"])
+    lot = t.add("ShaderNodeSeparateColor")
+    t.links.new(patch.outputs["Color"], lot.inputs[0])
+    inside = t.ramp(patch.outputs["Distance"], 0.31, 0.29)
+    bitumen = op("MULTIPLY", inside, t.ramp(lot.outputs["Red"], 0.955, 0.960))
+    lime = op("MULTIPLY", inside, t.ramp(lot.outputs["Green"], 0.970, 0.975))
+    colour = t.mix(colour, srgb("4a4640"), op("MULTIPLY", bitumen, 0.50))
+    colour = t.mix(colour, srgb("bdb5a4"), op("MULTIPLY", lime, 0.35))
+    t.links.new(colour, s.inputs["Base Color"])
+    return m
+
+
 def paint(name, hexa, rough=0.38, metal=0.0):
     t = Tree(name)
     c, at = srgb(hexa), t.place()
@@ -230,6 +300,73 @@ def stone(name, hexa, dark, rough=0.86, scale=1.0):
     tone = t.mix(tone, shade(b, 0.75), t.ramp(n.outputs[0], 0.52, 0.86))
     t.links.new(tone, s.inputs["Base Color"])
     t.link(t.bump(f.outputs[0], 0.5, 0.004, t.bump(n.outputs[0], 0.6, 0.02)), s.inputs["Normal"])
+    return t.mat
+
+
+def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21, kind="wide_rubble"):
+    """Real masonry: a scanned wall, widened by quilt.py so that it does not repeat, in the colours of this stone and this mortar. kind
+    "wide_rubble" is field stone in mortar brought nearly flush, "wide_incerta" is split stone fitted together, with sunk joints. size is
+    the breadth of a common stone in metres. The picture runs along each wall, whichever way the wall faces."""
+    if not (ASSETS / kind).exists():
+        raise SystemExit(f"{kind} is missing. Run fetch.py again: it now makes two wide sheets of masonry.")
+    t = Tree(name)
+    at = t.place()
+    # Along the wall, and up. The way along is the level line in the face itself.
+    geo, turn = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeVectorTransform", vector_type="NORMAL", convert_from="WORLD", convert_to="OBJECT")
+    t.links.new(geo.outputs["True Normal"], turn.inputs[0])
+    n = t.add("ShaderNodeSeparateXYZ")
+    t.links.new(turn.outputs[0], n.inputs[0])
+    level = t.add("ShaderNodeCombineXYZ")
+    minus = t.add("ShaderNodeMath", operation="MULTIPLY")
+    minus.inputs[1].default_value = -1.0
+    t.links.new(n.outputs["Y"], minus.inputs[0])
+    t.links.new(minus.outputs[0], level.inputs["X"])
+    t.links.new(n.outputs["X"], level.inputs["Y"])
+    unit, along = t.add("ShaderNodeVectorMath", operation="NORMALIZE"), t.add("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    t.links.new(level.outputs[0], unit.inputs[0])
+    t.links.new(unit.outputs[0], along.inputs[0])
+    t.link(at, along.inputs[1])
+    xyz, wall = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeCombineXYZ")
+    t.link(at, xyz.inputs[0])
+    # On a curved wall that direction turns with every facet, so there kit.py writes down how far along the wall each corner lies.
+    laid, part, curved = t.add("ShaderNodeAttribute", attribute_name="laid"), t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMix", data_type="FLOAT")
+    t.links.new(laid.outputs["Vector"], part.inputs[0])
+    t.links.new(part.outputs["Z"], curved.inputs[0])
+    t.links.new(along.outputs["Value"], curved.inputs[2])
+    t.links.new(part.outputs["X"], curved.inputs[3])
+    t.links.new(curved.outputs[0], wall.inputs["X"])
+    t.links.new(xyz.outputs["Z"], wall.inputs["Y"])
+    steep, lying = t.add("ShaderNodeMath", operation="ABSOLUTE"), t.add("ShaderNodeMath", operation="GREATER_THAN")
+    t.links.new(n.outputs["Z"], steep.inputs[0])
+    t.links.new(steep.outputs[0], lying.inputs[0])
+    lying.inputs[1].default_value = 0.75
+    where = t.add("ShaderNodeMix", data_type="VECTOR")
+    t.links.new(lying.outputs[0], where.inputs["Factor"])
+    vectors = [s for s in where.inputs if s.type == "VECTOR"]
+    t.links.new(wall.outputs[0], vectors[-2])
+    t.link(at, vectors[-1])
+    fit = t.add("ShaderNodeMapping")
+    fit.inputs["Scale"].default_value = (0.24 / size / 4.0,) * 3
+    t.links.new(next(s for s in where.outputs if s.type == "VECTOR"), fit.inputs[0])
+    out = []
+    for key in ("diff", "rough", "disp"):
+        im = bpy.data.images.load(str(next((ASSETS / kind).glob(key + ".*"))), check_existing=True)
+        im.colorspace_settings.name = "sRGB" if key == "diff" else "Non-Color"
+        pic = t.add("ShaderNodeTexImage", interpolation="Cubic")
+        pic.image = im
+        t.links.new(fit.outputs[0], pic.inputs[0])
+        out.append(pic.outputs[0])
+    diff, ro, disp = out
+    mean = np.mean([srgb(h)[:3] for h in hexes], axis=0) * 0.72 + np.array(srgb(mortar)[:3]) * 0.28
+    colour = t.tinted(kind, (*mean, 1.0), 0.95 if kind == "wide_rubble" else 0.42, diff)
+    # Damp and dust: darker and greener low down in patches, paler where the rain has washed.
+    wide = t.noise(at, 0.45, 6, 0.62)
+    colour = t.mix(colour, t.mix((0.80, 0.79, 0.75, 1), (1.10, 1.09, 1.07, 1), t.ramp(wide.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.9)
+    t.links.new(colour, s.inputs["Base Color"])
+    t.links.new(ro, s.inputs["Roughness"])
+    fine = t.noise(at, 90, 5, 0.7)
+    t.link(t.bump(fine.outputs[0], 0.35, 0.002, t.bump(disp, 1.0, 0.035 * size / 0.24)), s.inputs["Normal"])
     return t.mat
 
 
@@ -455,7 +592,17 @@ def timber(name, hexa, rough=0.75, knots=1.0):
     t.link(lay(5.0, 14.0), knot.inputs["Vector"])
     colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
     colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
-    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), t.ramp(knot.outputs["Distance"], 0.17 * knots, 0.09 * knots))
+    # A knot in one place out of three, no two of a size
+    chance, size, there = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMath", operation="MULTIPLY_ADD"), t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(knot, chance.inputs[0], "Color")
+    t.links.new(chance.outputs[1], size.inputs[0])
+    size.inputs[1].default_value, size.inputs[2].default_value = 1.5, 0.75
+    apart = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(knot, apart.inputs[0], "Distance")
+    t.links.new(size.outputs[0], apart.inputs[1])
+    t.links.new(t.ramp(apart.outputs[0], 0.17 * knots, 0.09 * knots), there.inputs[0])
+    t.links.new(t.ramp(chance.outputs[0], 0.64, 0.66), there.inputs[1])
+    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), there.outputs[0])
     colour = t.mix(colour, t.mix((0.82, 0.80, 0.77, 1), (1.14, 1.12, 1.07, 1), own), 1.0, "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
@@ -485,7 +632,7 @@ def produce(tag):
     """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
     return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dcb63a", "e8cf5c", 0.42, 0.40), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
                 onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
-                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
+                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=fruit(tag + " artichoke", "6f7f4c", "8c9763", 0.55, 0.3), choke2=fruit(tag + " artichoke, violet", "766a5c", "8a7a78", 0.55, 0.3), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 
 
 def water(name="Sea"):
