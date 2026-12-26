@@ -34,7 +34,7 @@ The one camera is `threshold` in [mercato.py](../films/board/mercato.py) at b58b
 
 ## What the numbers mean
 
-On this Mac run `python3.12 -B film/site/review/ai/check.py controls` from the clone. [check.py](check.py) verifies the reference hash and creates diagnostic copies of B and C with `sips -Z 640`. The originals remain 1672 × 941. A resampled comparison is useful to detect drift. It cannot prove perfect registration. [overlay.py](../../../../pipeline/vision/overlay.py) uses overlapping 64 px windows with sufficiently strong edges, and checks broad changes in linear light and colour separately. No exclusion mask was used.
+On this Mac run `python3.12 -B film/site/review/ai/check.py controls` from the clone. [check.py](check.py) verifies the hashes of both the model and Image 1 against the original files and creates diagnostic copies of B and C with `sips -Z 640`. The originals remain 1672 × 941. A resampled comparison is useful to detect drift. It cannot prove perfect registration. [overlay.py](../../../../pipeline/vision/overlay.py) uses overlapping 64 px windows with sufficiently strong edges, and checks broad changes in linear light and colour separately. No exclusion mask was used.
 
 | Against A | Windows over 1 px | Median offset | Light and colour, 99th percentile | Decision |
 |---|---:|---:|---:|---|
@@ -93,7 +93,7 @@ The browser can **preview** a full-frame fit behind the soft matte. The source f
 
 - **[Leaves](layers/fronds.png) · Throw.** The original crowns already overlap. The light plays along a few tips, but the replacement makes both palms read as one fan with very little air between the leaves. Move the camera and separate the growth of the trees in the model.
 - **[Objects](layers/glass.png) · Throw.** A small chip and crumbs give a sense of use. The tumbler reads as solid green ceramic. The neck and edge of the paper band have slipped. The bright edge along the plate does not repeat on the table. The highlights would stay painted on in motion. Make a thin rim, a slightly wet glass and real crumbs in the model.
-- **Next test.** Adjust one thing in the model at a time with the same camera. Stop whole-frame generation. No crowd or motion trial on these plates.
+- **Model correction.** The original glass used a shader intended for flat panes. I changed only the material in [the same view](../films/board/centre/tumbler.png) to refract light at the two walls of the beaker. [Opposite view](../films/board/centre/lip.png). Prefer the model. The lamp needs less exposure and the napkin needs real folds. No crowd or motion trial on these plates. For the first two layer plates use the model at 8d23908, before the glass changed.
 
 ### Exact requests and settings
 

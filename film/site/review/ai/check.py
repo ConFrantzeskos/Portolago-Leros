@@ -23,6 +23,10 @@ import overlay
 PLATE = "a823f05b5ab2a852b5332501dffc3a8c193e1cea5bf8fa35c81d06bccf7c4fc6"
 
 
+# Image 1 is the untouched lighting reference selected by the owner.
+IMAGE_ONE = "d967196b03919a05f6f7382d2b5914245447e50e9fd544b54ae729f51ef65337"
+
+
 def require(cond, message):
     if not cond:
         raise ValueError(message)
@@ -35,6 +39,8 @@ def verify(plate, signature):
 def controls():
     plate = HERE / "plate.jpg"
     verify(plate, PLATE)
+    verify(HERE / "words.png", IMAGE_ONE)
+    print("Image 1 and the reference render are unchanged.")
     print("Reference against itself")
     require(overlay.check(plate, plate), "The control failed")
     with tempfile.TemporaryDirectory() as tmp:

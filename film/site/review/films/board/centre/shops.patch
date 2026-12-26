@@ -1,7 +1,6 @@
 --- a/pipeline/vision/shops.py
 +++ b/pipeline/vision/shops.py
-@@ -150,8 +150,35 @@
- 
+@@ -151,6 +151,33 @@
      def coat(self, x, y, z, long, mat):
          """A coat on a hanger, seen from its side or its front."""
 -        self.turned(x, y, z - 0.06 - long, [(0.185, 0.0), (0.195, 0.25 * long), (0.200, 0.70 * long), (0.205, 0.90 * long), (0.12, 0.98 * long), (0.03, long)], mat, 1, 20, 1, 0.17)
@@ -35,11 +34,9 @@
 +                    self.add([(side*u,-.038,top-d) for u,d in vs], [(0,1,2,3)], mat, False)
 +            for d in (.39,.473,.556):
 +                self.ball(.006, -.034, top-d, .007, "dark")
- 
+
      def ball(self, x, y, z, r, mat, flat=1.0, long=1.0, turn=0.0):
-         p = []
-@@ -201,6 +228,30 @@
-         for i in range(count):
+@@ -202,4 +229,28 @@
              a = 2 * pi * (i + r.random() * 0.4) / count
              st.ball(x + ring * k * cos(a), y + ring * k * sin(a), z + (up + r.uniform(-0.006, 0.006)) * k, 0.037 * k * r.uniform(0.9, 1.1), fruit if not isinstance(fruit, tuple) else r.choice(fruit), 0.95)
 +
@@ -66,11 +63,9 @@
 +            st.slots.append("crumb")
 +        for j in np.flatnonzero((cut[1:]+cut[:-1])*.5 > .45):
 +            st.m[start+j] = st.slots.index("crumb")
- 
- 
- def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
-@@ -234,7 +285,9 @@
-             for i in range(r.randint(1, 3)):
+
+
+@@ -235,5 +286,7 @@
                  st.turned(c + r.uniform(-0.01, 0.01), q, z + 0.085 * i, CHEESE, r.choice(("rind", "cheese")), 1, 24)
          elif k == "bread":
 -            st.ball(c, q, z + 0.05, 0.072, "bread", 0.70, 2.0, r.uniform(-0.2, 0.2))
@@ -79,9 +74,7 @@
 +                loaf(st, c, q, z, turn)
          elif k == "box":
              tall = r.choice((0.10, 0.16, 0.2))
-             st.box(c - 0.07, c + 0.07, q - 0.05, q + 0.05, z, z + tall, r.choice(("red", "cream", "card", "blue")))
-@@ -305,6 +358,9 @@
-         olive=lit("jar olive", "7c7a3c", rough=0.12), amber=glass("amber", "e2ae5a"), straw=M.pebbles("Shop straw", "cfb173", "967a44", 60, 0.5), wicker=M.pebbles("Shop wicker", "b8935a", "775a34", 45, 0.5),
+@@ -306,4 +359,7 @@
          tin=lit("tin", "b4b6b1", rough=0.30, metal=0.9), red=lit("label red", "a3352a", rough=0.40), cream=lit("cream lacquer", "ece2c8", rough=0.25), white=lit("white enamel", "f2efe6", rough=0.14),
          blue=lit("sugar paper", "4a6a92", rough=0.75), green2=lit("label green", "4f7a5c", rough=0.45), rose=lit("rose paper", "d9a596", rough=0.6), card=lit("card", "b89c74", rough=0.85),
 +        crust=M.fruit("Shop crust", "cc8439", "9b5127", .76, .48),
@@ -89,18 +82,14 @@
 +        crumb=lit("scored crumb", "e5b879", rough=.84),
          rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
          **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
-         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
-@@ -634,7 +690,7 @@
- 
+@@ -635,5 +691,5 @@
  def head(st, r, x, y, z, size, looks):
      """A lettuce: whorls of cupped leaves with frilled edges, tight in the middle and open outside."""
 -    m, n = 6, 9
 +    m, n = 10, 15
      u, w = np.meshgrid(np.linspace(0, 1, m), np.linspace(-1, 1, n), indexing="ij")
      lean, tilt = r.uniform(0, 2 * pi), r.uniform(0.0, 0.5)
-     q = np.array(Matrix.Rotation(lean, 3, "Z") @ Matrix.Rotation(tilt, 3, "X"))
-@@ -728,12 +784,35 @@
-     for i in range(4):   # the floor of the crate
+@@ -729,4 +785,25 @@
          a = y - deep / 2 + 0.012 + i * (deep - 0.024) / 4
          st.box(x - wide / 2 + 0.012, x + wide / 2 - 0.012, a, a + (deep - 0.024) / 4 - 0.006, z + 0.001, z + 0.008, "deal")
 +    # Measure each rotated head, including stalks, in the frame of the crate.
@@ -126,7 +115,7 @@
 +            part[:,2] += dz if bottom else max(0., dz)
      if fruit == "greens":
          size = 0.105
-         n, m = max(2, round(wide / 0.165)), max(1, round(deep / 0.17))
+@@ -734,5 +811,7 @@
          for i in range(n):
              for j in range(m):
 -                head(st, r, x + (i + 0.5) * wide / n - wide / 2 + r.uniform(-0.012, 0.012), y + (j + 0.5) * deep / m - deep / 2 + r.uniform(-0.012, 0.012), z + 0.075 + r.uniform(-0.01, 0.015), size * r.uniform(0.9, 1.1), ("leaf", "leaf2"))
@@ -135,9 +124,7 @@
 +                settle(first)
          return
      size, long, tip, flat = FRUIT[fruit]
-     step = size * (1.93 if long < 1.1 else 2.12)
-@@ -745,10 +824,12 @@
-                     continue
+@@ -746,8 +825,10 @@
                  cx, cy = x + (i - (n - 1) / 2 + 0.25 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005), y + (j - (m - 1) / 2 + 0.2 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005)
                  at = cx, cy, z + 0.010 + size + h * size * 1.38 + r.uniform(-0.004, 0.004), size * r.uniform(0.90, 1.08)
 +                first = len(st.v)
@@ -146,11 +133,9 @@
                  else:
                      lump(st, *at, fruit, r, long, tip, flat, None if fruit == "potato" else "stalk")
 +                settle(first, h == 0)
- 
- 
- def shell(st, x0, x1, y0, y1, z, top, dado):
-@@ -949,7 +1030,8 @@
-             st.rod([(right - 0.05, y0 + 0.95, 1.72), (right - 0.42, y0 + 0.95, 1.72), (right - 0.42, y1 - (0.75 if side else 1.7), 1.72), (right - 0.05, y1 - (0.75 if side else 1.7), 1.72)], 0.012, "chrome", 10)
+
+
+@@ -950,5 +1031,6 @@
              for q in np.arange(y0 + 1.05, y1 - (0.85 if side else 1.8), 0.095):
                  m, l = r.choice(("navy", "grey", "brown2", "cream", "green2", "grey")), r.uniform(0.78, 1.05)
 -                st.coat(right - 0.42, q, 1.70, l, m)
@@ -158,4 +143,3 @@
 +                    st.coat(right - 0.42, q, 1.70, l, m)
              if kind == "sartoria" and deep > 3.0:
                  torso(st, (x0 + x1) / 2 + 0.35, y0 + 1.55, 0, "navy", 0.80)
-         elif kind in ("calzolaio", "modista", "profumi", "merceria", "tabacchi"):
