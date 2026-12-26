@@ -1,0 +1,12 @@
+--- a/pipeline/vision/school.py
++++ b/pipeline/vision/school.py
+@@ -303,7 +303,8 @@
+             (0.52, 0.30), (0.485, 0.39), (0.565, 0.84), (0.39, 0.865), (0.32, 0.41), (0.02, 0.41), (0.02, 0.375), (0.07, 0.36), (0.05, 0.31), (0.11, 0.28),
+             (0.10, 0.23), (0.15, 0.19), (0.13, 0.13), (0.17, 0.10), (0.15, 0.05), (0.10, 0.04)]
+     flower = unary_union([Point(0.36 + 0.028 * cos(w), 0.24 + 0.028 * sin(w)).buffer(0.026, 8) for w in (0, pi / 2, pi, 3 * pi / 2)])
+-    panel = Polygon(side).buffer(0).difference(flower)
++    # The four lobes leave a loose diamond at their common centre. Cut it away too.
++    panel = Polygon(side).buffer(0).difference(Polygon(flower.exterior))
+     for row in range(3):
+         for x0 in (40.02, 42.55):
+             y0, wide = 7.02 - 0.98 * row, 1.95

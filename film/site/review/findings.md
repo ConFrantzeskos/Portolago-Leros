@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 164 · A piece of walnut hanging in the air
+
+[Before](films/board/centre/defect.jpg) and [after](films/board/centre/clover.jpg). The four petals of the school chair leave a loose diamond of wood in the middle. [One-line fix against school.py](films/board/centre/quatrefoil.patch). It applies cleanly on 1dbc40e. I found it setting up [the close shot](films/board/centre/joiner.jpg).
+
+[Opening water](films/board/centre/shallows.jpg) and [reeds](films/board/centre/reeds.jpg). The owner wants a hard check on every picture. [Two generated pictures held back and the reasons](films/board/centre/review.md). Keep the supper as a study only.
+
 ## The night exterior · first test rejected
 
 The owner liked the energy of the generated aerial but found it unconvincing. I agree about the light and the crowd. The generator also cut an arcade through the outside of the market. I stopped before sending that picture to video. Keep the architecture fixed. Test occupation as a removable layer. Keep the costs off the public page. I’ve edited [the brief](films/board/owner.md) for publication.
