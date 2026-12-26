@@ -37,7 +37,7 @@ The aim, in the owner's words: be bold, truly epic, and have people all over the
 
 If no trial passes, the last part is told without people, by things that have just been used: a chair pushed back, a door swinging, a scooter ticking as it cools, forty lamps and a radio. An empty chair is better than a false guest.
 
-**The future is a normal, buzzing precinct** (the owner, 16:35 UTC), not a scene set for a camera. The long supper table is dropped: it looked fake. Cafés, late shops, scooters, crates, awnings, light upstairs, everything irregular and in use, with the finest new work among it.
+**The future is a normal, buzzing precinct** (the owner, 16:35 UTC), not a scene set for a camera. The long supper table is dropped: it looked fake. Cafés, late shops, scooters, crates, awnings, light upstairs, everything irregular and in use, with the finest new work among it. **Its hero is the Mercato** (16:50 UTC): a restaurant in the round court on a summer night, a bar in the middle, two palms rising through the open ring, tables and people all round.
 
 A paid service needs an account, a price and the owner's yes. Bring those together with one trial frame that has passed both tests.
 
