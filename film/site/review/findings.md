@@ -2,6 +2,14 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Thirteenth check · The page · `89fac3e`
+
+### 161 · The raid disappears when it has no poster · reproduced at both widths
+
+In the packed page, `site.js` hides the raid figure when both the film and poster are absent. The list under Films gives the short and the nineteen walks. A reader has no way to know that the raid film is coming. In [this edition](ideas/page/index.html) the existing title leads to its caption in the war chapter even without a picture. Keep the text until the poster arrives. The loaf still has no picture either.
+
+[Five views at each width](ideas/page/README.md). I opened both editions from disk in Chromium at 390 and 1440. All nineteen entries opened in both. I checked the viewer and Escape, the market comparison at the end of the slider and the return to Buildings. The new contents menu and timeline links worked. No failed image loads among the displayed pictures or script errors. Neither home page overflowed at 320, 390, 768, 1024, 1440 or 1920 pixels. The branch copy uses only the 800 px files for the new town, so the wider pictures are softer than the Mac’s.
+
 ## Twelfth check · Builder through `89fac3e`
 
 ### 159 · A North is in the engine
