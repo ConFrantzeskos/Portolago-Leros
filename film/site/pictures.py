@@ -12,9 +12,10 @@ HERE = Path(__file__).resolve().parent
 # Nothing drawn before this goes on the page. On 26 December 2026 the town was put right: the market as built, the streets and kerbs, the lamps and the
 # rail along the sea wall, the balcony of the town hall, the beds, the villas. Move it on whenever something that many pictures show is corrected.
 SINCE = "2026-12-26T15:40+00:00"
-# Corrections since then that only a few pictures show: names as on the page, and the time of the commit.
+# Corrections since then that only a few pictures show: names as on the page, and the time of the commit. The town must be built from that commit or a later one.
 LATER = {
-    "2026-12-26T19:00+00:00": "gonia-mansion gonia-mansion-front gonia-porch gonia-arcade gonia-customs gonia-balcony gonia-shutter",      # the Casa Rossa and the unmarried officers' house
+    "2026-12-26T18:49+00:00": "gonia-mansion gonia-mansion-front gonia-porch gonia-arcade gonia-customs gonia-balcony gonia-shutter "      # the Casa Rossa and the unmarried officers' house
+                              "story-lepida story-promenade story-arcade",                                                               # the sky beside a low sun; the hotel portico's ceiling
 }
 
 # The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.
@@ -67,6 +68,16 @@ GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "war
 def first(name):
     """The earliest time at which a render of this picture is right, in seconds since 1970."""
     return max(datetime.fromisoformat(t).timestamp() for t, names in ({SINCE: name} | LATER).items() if name in names.split())
+
+
+def drawn(source, renders):
+    """The time that counts for a render: when it was drawn or, if that is earlier, the version of the model that its town was built from (farm.py, towns.csv)."""
+    t, model, path = source.stat().st_mtime, None, renders / "towns.csv"
+    for line in path.read_text().split() if path.exists() else ():
+        start, version, *_ = line.split(",")
+        if float(start) <= t:
+            model = float(version)
+    return t if model is None else min(t, model)
 
 
 def called(stem):

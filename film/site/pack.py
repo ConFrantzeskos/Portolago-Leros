@@ -29,7 +29,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
 import lightcheck
 import reel
 from develop import develop, meter, room
-from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, first
+from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, drawn, first
 
 # What goes to the server besides media/.
 PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
@@ -236,7 +236,7 @@ def sources(renders):
     look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour")} | {"t": t}
 
     def offer(name, source, how, make):
-        if source.exists() and source.stat().st_mtime >= first(name):
+        if source.exists() and drawn(source, renders) >= first(name):
             out.setdefault(name, (source, how, make))
 
     def view(name, p):
@@ -286,7 +286,7 @@ def compare_all(renders, out):
     folder = out / "media" / "compare"
     for name, (site, which, old, theirs, ours) in COMPARE.items():
         p, made = renders / "views" / f"{site}-{which}.npz", folder / f"{name}-model.jpg"
-        if not p.exists() or p.stat().st_mtime < FIRST or not p.with_suffix(".json").exists() or (made.exists() and made.stat().st_mtime_ns > p.stat().st_mtime_ns):
+        if not p.exists() or drawn(p, renders) < FIRST or not p.with_suffix(".json").exists() or (made.exists() and made.stat().st_mtime_ns > p.stat().st_mtime_ns):
             continue
         folder.mkdir(parents=True, exist_ok=True)
         part = lambda im, box: im.crop(tuple(round(v * (im.width, im.height)[i % 2]) for i, v in enumerate(box)))
@@ -299,7 +299,7 @@ def set_aside(out, record):
     media, older, n = out / "media", out.with_name(out.name + ".older"), 0
     for p in [*media.rglob("*.jpg"), *media.rglob("*.mp4")]:
         made = record.made.get(re.sub(r"-(800|1600)$", "", p.stem), {}) if p.parent.name == "stills" else {}
-        if (made["key"]["time"] / 1e9 if made else p.stat().st_mtime) < first(re.sub(r"-(800|1600)$", "", p.stem)):
+        if (made.get("drawn", made["key"]["time"] / 1e9) if made else p.stat().st_mtime) < first(re.sub(r"-(800|1600)$", "", p.stem)):
             to = older / p.relative_to(media)
             to.parent.mkdir(parents=True, exist_ok=True)
             os.replace(p, to)
@@ -319,7 +319,7 @@ def develop_all(renders, out, record):
             continue
         widths = attempt(name, make, stills)
         if widths:
-            record.made[name] = {"key": key, "widths": widths}
+            record.made[name] = {"key": key, "widths": widths, "drawn": drawn(source, renders)}
 
 
 if __name__ == "__main__":

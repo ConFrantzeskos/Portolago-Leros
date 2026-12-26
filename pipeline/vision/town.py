@@ -2083,6 +2083,12 @@ def build(names):
     return sites
 
 
+def version():
+    """The time of the commit that this town is built from, in seconds since 1970; outside a clone, the time of the newest file."""
+    r = subprocess.run(["git", "-C", str(HERE), "log", "-1", "--format=%ct"], capture_output=True, text=True)
+    return float(r.stdout) if r.returncode == 0 and r.stdout.strip() else max(p.stat().st_mtime for p in HERE.glob("*.py"))
+
+
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     sites = build(a[1:] or ALL)
@@ -2112,6 +2118,7 @@ if __name__ == "__main__":
     if "villa-03" in sites:
         sets.wireless(scene, sites["villa-03"]["matrix"])
     shoot.mark(bpy.data.materials)
+    scene["model"] = version()
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     print("AIR before", veil.wrap(), "materials", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)

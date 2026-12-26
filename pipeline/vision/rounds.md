@@ -21,6 +21,8 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 
 `hotel.py`: the thin black line along the top of the portico's back wall (`lago-08`, `hotel-portico`) is closed.
 
+`farm.py` now writes `towns.csv` beside the pictures: which town each run drew from, and from which commit. `pack.py` reads it, so a picture drawn late from an old town stays off the page by itself. There is nothing for you to do; keep the file.
+
 ## The settings are settled (26 December, 18:05 UTC)
 
 Good work on the test, and thank you for looking at the crops blind. Your answers stand:

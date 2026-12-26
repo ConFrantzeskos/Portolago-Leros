@@ -284,6 +284,9 @@ def main():
     table = moves.table(sites)
     (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
+    # Which town each picture comes from: pack.py passes over what was drawn from a town older than a correction, however late it was drawn.
+    with open(out / "towns.csv", "a") as f:
+        f.write(f"{time.time():.0f},{scene.get('model', town.stat().st_mtime):.0f},{town.name}\n")
     if opts.get("tex"):                          # a test on a small machine: no picture on a surface larger than this
         scene.render.use_simplify, scene.cycles.texture_limit_render = True, opts["tex"]
     stage(scene, sites)
