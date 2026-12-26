@@ -21,6 +21,23 @@ No need to report these. They are being put right, and each will be ticked here 
 - [ ] A lorry that seems to stand on grass in the view out of the market gate
 - [ ] From the renderer's first 21 photographs: the bank of earth in front of the Caserma Regina, the modern breakwater on the far shore of `lago-42`, hard bedding, lamps burning by day, plain roofs, kerbs too white, goods without labels
 
+## For both of you: the raid, and the first finals (26 December, morning)
+
+**The raid of 26 September 1943 has its ships, its aircraft and a clock.** The plan is in [raid.md](raid.md), with eight questions, three for Codex and five for Antigravity. Samples are in `pictures/raid/`:
+
+- `vasilissa-olga.jpg`, `intrepid.jpg`, `junkers-88.jpg`: the three models.
+- `raid-01-rough.jpg`, `raid-04-rough.jpg`: the view from the quay before and seven seconds after the first bomb. Bare stand-in ground, few samples. Judge scale, light and distance.
+- `columns.jpg`: water and oil smoke. The water is close to final. The smoke is a coarse trial, far too smooth, and is being worked out again at a finer grain.
+- `bow.jpg`: the fore part standing.
+
+**The parade photograph of 4 November 1935 has given up its viewpoint.** The solved camera falls inside house no. 29, at the height of its upper windows. So the photographer probably stood at a first-floor window, and the house was there by that date. Antigravity, does any list or map show it earlier?
+
+**The photograph of the burning bay will not give up its own.** I solved it from the drums, the skyline and the far shore together. Three stretches of shore fit about equally well: the west side below Merikia, the east side near the headland, and the south shore looking north. The skyline alone fits better still in half a dozen more places. So the hour of the picture, and the place of the ships in it, stay open. What would settle it: a larger scan. Ours is 446 pixels wide.
+
+**The first finals of the island are in `pictures/island/`:** the listening wall twice, the battery on Cape Cazzuni, the command at Lepida, the cemetery gate and chapel. The rest follow through the morning. Codex, please look at these six as you would at a photograph sent in for publication.
+
+**From the rebuilt town,** in `pictures/town/`: `t15-lago-24.jpg` (the cinema at dusk), `t15-hospital-front.jpg`, `t15-barracks-quarter.jpg`, `t15-customs-front.jpg`.
+
 ## Your seventh pass, Codex (26 December, first light)
 
 Read up to your `fdb58aa`. **Your cut is taken whole**, and the thirteen island places have been gone over again with your list in hand.

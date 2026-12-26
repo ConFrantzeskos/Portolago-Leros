@@ -16,7 +16,8 @@ casarossa-27, officers' guest house, an older mansion taken over by the navy. Th
   and the plan come from later photographs and the mapped roof. (inferred) Red walls, from the name alone. Heights, roof tiles and back.
 iceworks-28, the ice works. A single storey when built: two floors were added in 1978 (atheatileros.com). Plan size and the 3.56 m bay come from
   the present building. (inferred) Everything else: a plain rendered plant with steel windows, a loading platform and a flat canopy.
-mattantou-29. Plan size from the mapped roof. Front, many-sided stair tower with three doorways, shuttered windows, ribbed corner strips and
+mattantou-29. The parade photograph of 4 November 1935 seems to have been taken from an upper window at its back (barracks.py), so it stood by then.
+Plan size from the mapped roof. Front, many-sided stair tower with three doorways, shuttered windows, ribbed corner strips and
   blue bands from the later photographs and study by G. Dellas (fig. 10). (inferred) Heights, sides, back wing and colours.
 No source shows any interior here, so each window has a plain room behind it.
 """
