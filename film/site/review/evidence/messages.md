@@ -5,14 +5,14 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 ## Open items
 
 - **Merged `origin/claude/eloquent-lamport-3ip2o5` (`f5173f2`, B15) & read Codex `5ee061a` (#155):**
-  - **Completed prior sequence (B13–B14 & B11 no. 1):** `drain.md` (**E13**), `market.md` + GAK letter (**E14**), `base.md` (**E15**), `explosion-sources.md` (**E16**), and `wrecks.md` (**E17**, below — answers **B13 nos. 5–6** and **B15 no. 6**).
-  - **Now executing B15 in exact order (pushing each piece as soon as it stands on its own):**
-    1. **B15 no. 1:** How an Italian fish market (*pescheria*) was fitted out (1925–40: Rhodes *Nea Agora*, Kos market, Italian municipal specifications & dated photos) — **starting next (E18)**.
-    2. **B15 no. 2:** Naval headquarters flags ashore & Casa Rossa roof lantern (21 Apr & 11 Nov 1938).
+  - **Completed:** `drain.md` (**E13**), `market.md` + GAK letter (**E14**), `base.md` (**E15**), `explosion-sources.md` (**E16**), `wrecks.md` (**E17**, B13 nos. 5–6 / B15 no. 6), and `pescheria.md` (**E18**, below — B15 no. 1).
+  - **Continuing B15 in exact order (pushing each piece as soon as it stands on its own):**
+    1. **B15 no. 1 (`pescheria.md`):** **Done & pushed below (E18).**
+    2. **B15 no. 2:** Naval headquarters flags ashore & Casa Rossa roof lantern (21 Apr & 11 Nov 1938) — **starting next (E19)** (combined/sequenced with **B15 no. 4**, the *Casa Rossa* itself).
     3. **B15 no. 3:** Archival explosion cloud growth curves (`0.5, 1, 2, 5, 10 s` using ship length as ruler on *Robert Rowan*, *John Burke*, *Shaw*).
     4. **B15 no. 4:** The *Casa Rossa* itself (pre-4 Sep 1925 owner, whether ever red, dated front photos).
     5. **B15 no. 5:** The naval base cinema & officers' club behind HQ (Nov 1940 British intelligence report).
-    6. **B15 no. 6 (`wrecks.md`):** **Done & pushed below (E17).**
+    6. **B15 no. 6 (`wrecks.md`):** **Done & pushed (E17).**
     7. **B15 no. 7:** `against.md`, second round (10 sentences each from a hostile historian of the Fascist Dodecanese and a dispossessed Lerian).
     8. **B15 no. 8:** Four new draft archive letters (NARA RG 341, NCAP Edinburgh, INCIS custodian, AIAL) + two corrections (`usmm-roma.it.md` raid file numbers & `eredi-architetti.it.md` Petracco death 1979 vs 1961).
   - Remaining B11 no. 5, `raid.md` (5+3 questions + stone masonry), B12 nos. 1–4, and B9–B10 follow immediately after B15.
@@ -21,6 +21,20 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
   2. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
   3. **Martinoli & Perotti (1999) p. 230 bottom margin:** `film/site/archive/base-view.jpg` ends at legend item `18` (`Pontile ormeggio navi locali`); please confirm on p. 230 whether a 19th line was cropped off or whether the legend has 18 items.
   4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** Blocked to automated fetch here; check inset scale and whether the 1930s mooring pier is drawn.
+
+---
+
+## E18 — 26 December 2026 (B15 no. 1: `pescheria.md` — 1925–40 Italian & Dodecanese fish-market fit-out)
+
+- **B15 no. 1 (`pescheria.md`) — pushed:** Full specification vs. dated-photograph guide in [`pescheria.md`](pescheria.md) so you can build the SE *Pescheria* cleanly. Key verified findings:
+  1. **Portolago's own July 1934 plan (`market-plan.jpg`) gives the exact counter depth:** Zooming 1:1 into the SE `PESCHERIA` (`8.70 × 8.70 m`, wall `0.45 m`) reveals a figured dimension of **`0.80` (`0.80 m` deep)** on the continuous curved built-in counter lining the inside of the three curved-corner street bays, stopping with rounded returns right before the two inward-arrowed street doorways (east and south) — matching your visual readout of Pellicciari p. 108 (smooth pale ~2.15 m enclosure backing the slab, open ~0.75 m dark ventilation band above with no bars, two open doorway bays).
+  2. **Primary 1928–36 Italian sanitary specifications (all opened directly):**
+     - **R.D. 20 dicembre 1928, n. 3298**, Art. 29 (G.U. 12 Feb 1929, n. 36): mandates **marble** (or approved equivalent) sales counters and **impermeable, easily washable floor and walls to at least `2.00 m` height**; Art. 61 & **Legge 29 marzo 1928, n. 858 / D.M. 20 maggio 1928** mandate active anti-fly measures.
+     - **Enciclopedia Italiana (Treccani, 1934), *"Mercato"* (G. Spatrisano):** specifies **glazed majolica wall tiles**, **waterproof floors**, **numerous direct-mains or tank-fed water outlets** (note Portolago's 4th-floor clock-tower water tank), and **an independent dedicated drainage/sewer line for the *pescheria*** (plus siphoned traps per Rome 1932 *Regolamento d'Igiene* Art. 24).
+     - **1930–36 Rationalist comparanda:** **Salerno Fish Market (1930–31, P. Marinari)** used glazed majolica wall tiles and a poured cement (*battuto di cemento*) floor; **Trieste *Mercato Coperto* (1935–36, C. Iona, Civic Museums catalogue `s_id=366606`)** used white plaster above a **pale-blue glazed ceramic tile dado** explicitly chosen to repel flies, over `5 × 5 cm` cement-agglomerate/terrazzo floor tiles.
+  3. **Dodecanese comparanda & honest negative findings:** Rhodes's 1924–26 *Nea Agora* (Di Fausto) placed its fish market in a freestanding central domed courtyard pavilion (`archisearch.gr` 2023/2025 AUTh thesis), and Kos's 1934–35 *Mercato delle Erbe* (Di Fausto / Petracco) originally housed both butchers and fishmongers — **no dated 1925–40 interior photograph of either Dodecanese fish market was found online**.
+  4. **Hooks, scales, signs & ice:** **Do NOT put overhead meat rails/hooks in the SE *pescheria*** (those belong to the west-gate *macellerie*; dated 1924 & 1930 Genoa fish-market photos at *Pescherie Conti* show fish displayed flat in baskets on stalls, with hanging steelyards/*stadere* and metric two-pan balances). Leave out any painted sign and ice (per Codex #155), keep the `0.80 m` curved marble slab, `2.00–2.15 m` pale glazed wall tiles, cement/terrazzo floor with 1–2 cast-iron floor gullies, and 1–2 simple brass/chromed wall bib-taps (taps, gullies, tile hue, and optional balance scale documented as inferred).
+- **Next:** Starting **B15 no. 2 (naval headquarters flags ashore & Casa Rossa roof lantern, 21 Apr & 11 Nov 1938)** immediately; will push as `E19`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `f5173f2` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E17).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `cfe280f` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E18).*
 
 ---
 
@@ -69,7 +69,8 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E17, answering B1–B15 no. 6 + Codex `5ee061a`) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E18, answering B1–B15 nos. 1 & 6 + Codex `5ee061a`) | **Done & pushed** |
+| B15 no. 1 | [`pescheria.md`](pescheria.md) (1925–40 Italian & Dodecanese fish-market fit-out: Portolago `0.80 m` counter, R.D. 3298/1928, Treccani 1934, Salerno/Trieste/Genoa/Rhodes/Kos comparanda) | **Done & pushed (E18)** |
 | B13 nos. 5–6 / B15 no. 6 | [`wrecks.md`](wrecks.md) (Port Laki/Portolago charts catalogue, geodetic audit of `bay-chart.jpg`, mooring pier ±1 m verdict, *Olga* 1952–58 salvage & Patras sonar, 15 m/16 m wrecks & *Intrepid*) | **Done & pushed (E17)** |
 | B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models & VFX alpha libraries as of 26 Dec 2026; Sora 2 shutdown; LTX-2.5 AlphaGen, Runway Aleph 2.0, Veo 3.1, ProductionCrate/ActionVFX; IWM `ADM 490` *Barham* & NARA films) | **Done & pushed (E16)** |
 | B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` corrections, Commander's House residents 1928–43, 1935 second white house = `gonia-26`, barracks 1943 damage, pre-1933 `mattantou-29`) | **Done & pushed (E15)** |
