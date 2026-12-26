@@ -6,7 +6,7 @@
   "blue": 3,
   "night": 9,
   "shade": 14,
-  "room": 7
+  "room": 41
  },
  "lights": {
   "high": {"tone 5": [8.0, 86.0], "tone 25": [42.0, 132.0], "tone 50": [64.0, 175.0], "tone 75": [130.0, 226.0], "tone 95": [170.0, 249.0], "black share": [0.0, 0.139], "burnt share": [0.0, 0.039], "colour": [0.147, 0.538], "colour of the strongest tenth": [0.305, 0.791], "warmth of the lights": [-0.21, 0.363], "warmth of the shadows": [-0.849, 1.185], "sky against white": [0.078, 0.83], "sky colour": [0.084, 0.693], "sky foot against top": [0.84, 2.205]},
@@ -15,7 +15,7 @@
   "blue": {"tone 5": [3.0, 13.0], "tone 25": [14.0, 81.0], "tone 50": [44.0, 115.0], "tone 75": [83.0, 167.0], "tone 95": [128.0, 213.0], "black share": [0.111, 0.262], "burnt share": [0.0, 0.01], "colour": [0.22, 0.819], "colour of the strongest tenth": [0.586, 0.989], "warmth of the lights": [-0.001, 1.721], "warmth of the shadows": [-0.757, 0.261], "sky against white": [0.3, 1.937], "sky colour": [0.209, 0.479], "sky foot against top": [0.948, 1.29]},
   "night": {"tone 5": [0.0, 8.0], "tone 25": [0.0, 32.0], "tone 50": [0.0, 57.0], "tone 75": [42.0, 121.0], "tone 95": [133.0, 227.0], "black share": [0.092, 0.695], "burnt share": [0.0, 0.011], "colour": [0.231, 0.691], "colour of the strongest tenth": [0.44, 1.06], "warmth of the lights": [0.096, 0.661], "warmth of the shadows": [-0.77, 0.983]},
   "shade": {"tone 5": [0.0, 89.0], "tone 25": [0.0, 133.0], "tone 50": [18.0, 190.0], "tone 75": [75.0, 241.0], "tone 95": [143.0, 254.0], "black share": [0.0, 0.386], "burnt share": [0.0, 0.01], "colour": [0.073, 0.384], "colour of the strongest tenth": [0.147, 0.705], "warmth of the lights": [-0.866, 0.445], "warmth of the shadows": [-0.066, 1.094], "sky against white": [0.196, 3.087], "sky colour": [0.0, 0.492], "sky foot against top": [0.817, 1.654]},
-  "room": {"tone 5": [2.0, 97.0], "tone 25": [6.0, 163.0], "tone 50": [50.0, 186.0], "tone 75": [93.0, 211.0], "tone 95": [182.0, 248.0], "black share": [0.0, 0.261], "burnt share": [0.0, 0.016], "colour": [0.148, 0.415], "colour of the strongest tenth": [0.318, 0.647], "warmth of the lights": [0.079, 0.455], "warmth of the shadows": [0.298, 0.931]}
+  "room": {"tone 5": [2, 104], "tone 25": [21, 162], "tone 50": [69, 200], "tone 75": [109, 226], "tone 95": [167, 255], "black share": [0.0, 0.239], "burnt share": [0.0, 0.04], "colour": [0.075, 0.448], "colour of the strongest tenth": [0.166, 0.777], "warmth of the lights": [-0.101, 0.44], "warmth of the shadows": [-0.02, 1.353]}
  },
  "must": {
   "high": ["sky against white", "burnt share"],
