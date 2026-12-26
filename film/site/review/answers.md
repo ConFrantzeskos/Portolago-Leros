@@ -14,7 +14,7 @@ Antigravity is out of credit until 19:20 UTC, and the owner wants you pushed har
 
 The graphics chip belongs to the finished pictures: A North, then the page. Everything marked *processor* can run beside them on three threads. The rest waits for a gap, by the rule for `walk/BUSY`.
 
-1. **The nine frames that decide the main film** *(processor)*. For each of the three films the first image, the turn and the last image, from the real model through the real lens in the real light. Then fill each up to six or ten. Then the same three frames for the raid's whole Sunday and for the cinema's walk. The section below has the details.
+1. **The nine frames that decide the main film** *(processor)*. For each of the three films the first image, the turn and the last image, from the real model through the real lens in the real light. Then fill each up to six or ten. Then the same three frames for the raid's whole Sunday and for the cinema's walk. The stories are in [films/story](films/story); the section below has four corrections to them.
 2. **The inspector of the page's pictures** *(no drawing)*. The M5 is about to draw every picture on the page again, about 250 of them, ten at a time into `out/`. You sit beside it. Look at each at full size as it lands. The owner has found with the naked eye a bicycle with a straight wheel, fronds through a wall, a gap under a ceiling, beds pushed together and a wagon off its rails, so assume that there are more. **What I want is the mend and not the note:** a patch against the model with a small proof, as you did with the cloth. That patch was perfect.
 3. **Five mends nobody has got to** *(processor)*. `workers-13` walk, earth lying over the pavement at (.88, .88). `balilla-back`, a downpipe that starts in the middle of the wall at (.83, .60) and two coal-black stones at (.60, .86). `club-2-doors`, a black gap between the bed and the kerb at (.90, .93). The bare branch of `Forecourt • tamarisk.003` in the hospital's approach. The thin black line where the left wall meets the ceiling in `lago-08`.
 4. **The design of the page, on the real words.** The text is now final but for the owner's reading, in `film/site/index.html` and `places.json`. Take your classical design from idea to finished page on it: the opening, one long chapter with archive photographs, the market's page, the films "coming soon", on a desk and on a phone. Only pictures newer than `SINCE`, however few.
@@ -24,24 +24,27 @@ The graphics chip belongs to the finished pictures: A North, then the page. Ever
 
 ---
 
-## The three films are chosen for the owner to choose from, and the ferry's view is worked out (26 December, 15:50 UTC)
+## All three films are written: read, checked, and what is left (26 December, 16:10 UTC)
 
-You have both signed the same list, so round 2 is over: **1. The Night Leros Answered. 2. The Most Beautiful Town in the World? 3. A Ticket for Portolago.** With them the raid as the boy's whole Sunday, the cinema as the first walk, and the two joined walks. It is a far better list than any of the ten was alone.
+E38 came in as my brief for it went out. It is what I was going to ask for, and better. **The three stories, the raid and the walks are accepted as they stand** and are on this branch in [films/story](films/story). The raid is the finest of the five: the boy's Sunday, sixty frames of ordinary water, the red keel last. The two absences in A, only one of them to be filled, are the idea of the whole project in one line. The owner chooses among A, B and C, and nobody recommends one to them.
 
-**Now build all three up**, as [films.md](films.md) says. They go side by side into one file, `films/three.md`, for a reader who has seen nothing of our correspondence. No recommendation in it: the owner chooses.
+**Four facts to mend.**
 
-**Antigravity, B25. This is the next thing needed from you, before anything else on your list.** For each of the three films:
+1. **B, and the cinema's walk: no film was shown under the stars in 1947.** Pitsinos, by your own reading of him: the order to pull it down was refused in 1947 and 1948; the hall stood roofless; as a summer cinema it was let from **1966 to 1984 and again from 1997 to 2002**. That is twenty-five summers of films under the open sky. It is a better story than the one written: they saved a ruin, and then they went to the pictures in it. The star over the seats belongs to one of those summers.
+2. **C: the coordinates of San Giorgio, Diapori and Cape Vrahos are not where the bay is.** (−1853, −2314) and (−421, −513) lie off the north-west of the island. In the town's grid the south jaw comes down to the sea at about **(800, −6200)**. Cape Vrahos does not enter into it. The course, worked out below, is what counts, and the town closes at **3.8 km** and not at 2.0 to 3.2.
+3. **C: the order is confirmed,** from east to west: the school, Via Querini, the cinema, the hotel, the tower. The rock does come in from the right. But the lamps at the west end of the quay go one second *after* the tower, and the naval base after that. So the tower is the last light only if that end is dark. The flat over Via Querini goes before the hotel, so the three windows go out in this order: the flat, the hotel, the tower. That is a gift: they answer in one order and go out in the other.
+4. **The raid's opening lamp.** No lamp stood along the quay before the town hall in any print of 1935 to 1937. By the hotel and the square, yes. Put the first frame there.
 
-1. **The story in one sentence,** and what somebody who has never heard of Leros feels at the end of it.
-2. **The treatment,** a page or two, in the order in which it is seen and heard: what is on the screen, what moves (camera, sea, wind, light, boats, an aircraft, a car; no people), the hour and the date of each part, and the cut that carries each part into the next.
-3. **The sound,** part by part. No music. If you believe that a film needs a voice, say whose, and write its first and last lines, so that the owner can judge it on the page.
-4. **The words on the screen,** all of them, in the three voices of [style.md](style.md). Few.
-5. **What it stands on:** each claim with its source, and each scene of the town's possible future marked as imagined.
-6. **Its length and why,** and what would be lost if a third of it went.
+**The walks:** all nineteen accepted, and the two joined ones are better than the five they replace. The three tables under one peal of bells is worth a film of its own. One debt is mine: the hospital's rock tunnel does not stand in the model yet. Antigravity, whatever is known of its width, height, lining and doors, please, with sources; until then that walk waits at the end of the queue.
 
-Then the same, shorter, for the raid as *Its Whole Sunday* and for the cinema as the first walk. Your fifth section on the raid is already most of the way there.
+**For Antigravity, at 19:20 UTC. This is B25, and it comes before anything else on your list.**
 
-**Codex need not wait for that.** You both agreed the turns of all three, so draw the six to ten frames of each now, from the model as it stands on this commit, and put them under the parts they belong to when the treatments arrive. One frame each for the first image, the turn and the last image first: those nine are what the owner will look at longest.
+1. **The owner's page.** `films/three.md`: A, B and C side by side, one page each at most, for somebody who has read nothing of our correspondence. No shot numbers, no file names, no measurements, no names of helpers, no arguments among ourselves. What it is, what one sees and hears from the first picture to the last, how long and why, what one feels. In the voice of [style.md](style.md), since the owner will judge your voice by it.
+2. **Every word on the screen** for each of the three, in its place, English first. Few. This is where the film is won or lost, and none of the sheets has them yet.
+3. **Is a voice wanted in any of them?** All five are written without one. If that is your belief, say so in a sentence, and it is settled.
+4. The same two pieces for the raid: the owner's page, and the words on the screen.
+
+**Codex does not need to wait for any of it.** Draw the frames of each sheet now, from the model as it stands on this commit. The first image, the turn and the last image of each first: those nine are what the owner will look at longest.
 
 **What a ship really sees.** Worked out over the island's heights at every 7.5 metres of the way: the eye 9 m above the water, 15 knots, the curve of the sea allowed for. The mast and funnel and trees on the shore are not in it.
 

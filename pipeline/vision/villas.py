@@ -1981,8 +1981,8 @@ VIEWS = {
     "an-bedroom-2": dict(site="villa-03", at=(9.75, 10.0, 2.12), to=(13.2, 7.0, 1.60), lens=20, trim=1.3, **PM),
     "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=1.1, **PM),
     "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=0.3, **PM),
-    "an-bath-2": dict(site="villa-03", at=(13.75, 10.3, 2.10), to=(15.0, 8.5, 1.30), lens=17, trim=1.5, **PM),
-    "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=0.2, **PM),
+    "an-bath-2": dict(site="villa-03", at=(14.22, 10.30, 2.05), to=(14.55, 8.5, 1.25), lens=17, trim=1.5, **PM),
+    "an-bath-3": dict(site="villa-03", at=(14.55, 8.53, 1.60), to=(14.18, 10.4, 1.42), lens=17, trim=0.3, **PM),
     # Type A.1, villa-01
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),
