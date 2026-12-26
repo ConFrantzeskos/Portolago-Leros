@@ -448,26 +448,7 @@ def wireless(scene, matrix, watts=90.0):
         k.turned([(0.0, 0.026), (h * 0.82, 0.026), (h, 0.021), (h, 0.004), (h * 1.12, 0.0)], dark, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
         k.turned([(h * 1.12, 0.002), (h * 1.30, 0.002), (h * 1.30, 0.0)], brass, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
 
-    # A cloth over the table, with the lines it was folded along and corners that hang.
-    linen, half, deep_, drop, step = found("Washing", lambda: M.paint("Set linen", "f1eee6", 0.9)), 0.829, 0.479, 0.27, 0.0125
-    us = np.arange(-half - drop, half + drop + 1e-6, step)
-    vs = np.arange(-deep_ - drop, deep_ + drop + 1e-6, step)
-    u, v = np.meshgrid(us, vs)
-    over_u, over_v = np.maximum(np.abs(u) - half, 0), np.maximum(np.abs(v) - deep_, 0)
-    hang = np.hypot(over_u, over_v)
-    way = np.arctan2(over_v, over_u)
-    corner = np.sin(2 * way) * (hang > 0)
-    along = np.where(over_v > 0, u, v)
-    swing = 0.004 + hang * (0.13 + 0.05 * np.sin(along * 17 + 1.3 * np.sign(v)) + corner * (0.16 + 0.20 * np.cos(4 * (way - pi / 4))))
-    p = np.stack([24.25 + np.clip(u, -half, half) + np.sign(u) * np.cos(way) * swing * (hang > 0), 2.45 + np.clip(v, -deep_, deep_) + np.sign(v) * np.sin(way) * swing * (hang > 0), 0.60 + 0.7645 - np.maximum(hang - 0.002, 0) * 0.985], -1)
-    # Ironed folds: low ridges, one way up and then the other, and a faint sag between them.
-    flat = np.exp(-(hang / 0.05) ** 2)
-    for q, places in ((u, (-0.55, 0.0, 0.55)), (v, (-0.32, 0.0, 0.32))):
-        for i, c0 in enumerate(places):
-            p[..., 2] += flat * (0.0017 if i % 2 else -0.0009) * np.exp(-np.abs(q - c0) / 0.007) + flat * (0.0006 if i % 2 else 0.0) * np.exp(-((q - c0) / 0.05) ** 2)
-    p[..., 2] += flat * 0.0004 * np.sin(u * 9 + 2 * np.sin(v * 7)) * np.sin(v * 11 + 1.0)
-    k.grid(p, linen)
-
+    # The table in incis.north already has its linen. Keep only the objects on it.
     # On the cloth: a cup nobody has drunk, and a cigarette left to burn. smoke.py draws its smoke, from TIP.
     t = 0.60 + 0.7655
     cx, cy = 24.37, 2.66

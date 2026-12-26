@@ -1201,41 +1201,116 @@ def handcart():
 
 # ---------------------------------------------------------------- lamps, seafront, kerbs
 
-GLOBE = 0.215   # half the width of a lamp globe
+def strap(k, path, wide, thick, look):
+    """A flat iron bar bent on edge along a run of (x, z) points, in the plane y = 0."""
+    p = np.asarray(path, float)
+    t = np.gradient(p, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    m = np.column_stack([-t[:, 1], t[:, 0]]) * thick / 2
+    rows = [[(q[0] + n[0], -wide / 2, q[1] + n[1]), (q[0] + n[0], wide / 2, q[1] + n[1]), (q[0] - n[0], wide / 2, q[1] - n[1]), (q[0] - n[0], -wide / 2, q[1] - n[1])] for q, n in zip(p, m)]
+    mid = lambda r, q: [[(q[0], 0, q[1])] * 4, r]
+    k.grid(rows, look, True)
+    k.grid(mid(rows[0], p[0]), look, True)
+    k.grid(mid(rows[-1], p[-1])[::-1], look, True)
 
 
-def globe(k, z, r=GLOBE):
-    """An opal glass globe in a collar, its foot at z."""
-    k.turned([(0.075, z - 0.03), (0.110, z - 0.01), (0.118, z + 0.03), (0.105, z + 0.055), (0.095, z + 0.05)], iron("Lamp iron", "3c4640"), n=28)
-    a = np.linspace(radians(26), pi, 26)
-    k.turned([(r * sin(t), z + 0.03 + r * cos(radians(26)) - r * cos(t)) for t in a], globe_glass(), n=40)
+def feather(k, length, z, thick, wide, look, rise=0.018):
+    """One tier of the winged arm: a concrete bar that thins towards its tip, where the under side sweeps up to the top."""
+    x = np.concatenate([np.linspace(0.05, length - 0.10, 9), length - 0.10 * np.cos(np.linspace(0, pi / 2, 9)[1:])])
+    rows = []
+    for u in x:
+        f = u / length
+        top, w = z - rise * f, wide / 2 * (1 - 0.35 * f)
+        e = max(0.0, (u - length + 0.10) / 0.10)
+        low = top - 0.012 - (thick * (1 - 0.22 * f) - 0.012) * (1 - e * e) ** 0.5
+        c = min(0.007, (top - low) / 3)
+        rows.append([(u, -w, low + c), (u, -w + c, low), (u, w - c, low), (u, w, low + c), (u, w, top - c), (u, w - c, top), (u, -w + c, top), (u, -w, top - c)])
+    k.grid(rows, look, True)
+    end = np.mean(rows[-1], axis=0)
+    k.grid([rows[-1], [end] * 8], look, True)
 
 
-def lamp_street(height=7.5, base=0.27, top=0.14):
-    """A tall lamp of the avenues: cast concrete post that narrows upward from a plinth, with one glass globe on top."""
+ARM, LAMP_OUT, GLASS = 5.78, 1.03, 0.150   # top of the winged arm above the ground, the lamp's distance from the post, half the width of its glass
+
+
+def lamp_glass(arm=ARM):
+    """Height of the middle of the glass."""
+    return arm - 0.085 - 0.165 - 0.050 - GLASS
+
+
+def winged(k, foot, arm, across, tall=False, box=False):
+    """The lamp of Portolago's squares, avenues and seafront, made by SCAC of Rovereto: an eight-sided concrete post that narrows upward, a block, an arm of
+    three tiers like the feathers of an eagle's wing on one side, and a glass globe under an iron bell hung from its tip. foot is where the post leaves its
+    base. The arm points along +x. tall carries the post on above the arm, with a collar of insulators for the wires and a rounded head."""
+    c = cement("Lamp concrete", "cbc4b4", "978f80", 0.7)
+    dark = iron("Lamp iron", "343a37")
+    f = 1 / cos(pi / 8)   # from half the width across the flats to the corner
+    low, high = across / 2 * f, 0.150 / 2 * f
+    under = arm - 0.29
+    k.turned([(low, foot - 0.05), (low, foot), (high, under - 0.10)] + [(high + 0.018, under - 0.085), (high + 0.018, under - 0.055), (high + 0.004, under - 0.045), (high + 0.004, under - 0.015), (high + 0.026, under)], c, n=8, start=pi / 8)
+    k.box(-0.105, 0.105, -0.105, 0.105, under, arm, c, 0.012)
+    k.box(-0.118, 0.118, -0.118, 0.118, arm - 0.005, arm + 0.030, c, 0.010)
+    for length, z, wide in ((1.17, arm - 0.006, 0.118), (0.82, arm - 0.080, 0.104), (0.47, arm - 0.155, 0.092)):
+        feather(k, length, z, 0.078, wide, c)
+    if tall:
+        top = arm + 1.42
+        r = 0.142 / 2 * f
+        k.turned([(high + 0.004, arm + 0.02), (r, top - 0.36), (r + 0.016, top - 0.35), (r + 0.016, top - 0.29), (r, top - 0.28), (r, top - 0.10)], c, n=8, start=pi / 8)
+        k.turned([(r - 0.006, top - 0.115), (r + 0.006, top - 0.105), (r + 0.006, top - 0.06), (r - 0.012, top - 0.030), (r - 0.045, top - 0.006), (0, top)], c, n=32)
+        at = [(q * (r + 0.050), 0, top - 0.32) for q in (-1, 1)]
+    else:
+        k.box(-0.060, 0.060, -0.060, 0.060, arm + 0.02, arm + 0.085, c, 0.006)
+        k.turned([(0.050, arm + 0.08), (0.086, arm + 0.135), (0.082, arm + 0.165), (0.045, arm + 0.245), (0, arm + 0.33)], c, n=4, start=pi / 4)
+        at = [(q * 0.098, 0, arm + 0.075) for q in (-1, 1)]
+    porcelain = enamel("Insulator porcelain", "e6e2d6", 0.35, 0.0, 0.3, 0.2, 0.5)
+    for x, y, z in at:
+        k.tube([(x * 0.55, y, z - 0.03), (x, y, z - 0.03), (x, y, z)], 0.007, dark, 6)
+        k.turned([(0, z - 0.008), (0.024, z - 0.006), (0.027, z + 0.012), (0.016, z + 0.022), (0.021, z + 0.034), (0.018, z + 0.050), (0, z + 0.056)], porcelain, (x, y, 0), n=16)
+    # The lamp: an eye under the tip, a rod, the iron bell, the glass.
+    x, z = LAMP_OUT, arm - 0.085
+    k.turned([(0.030, z + 0.022), (0.030, z + 0.004), (0.012, z - 0.004), (0.012, z - 0.150), (0.021, z - 0.152), (0.026, z - 0.170), (0.040, z - 0.180), (0.055, z - 0.196), (0.092, z - 0.212), (0.150, z - 0.228), (0.156, z - 0.236), (0.150, z - 0.240), (0.090, z - 0.226), (0.0, z - 0.215)], dark, (x, 0, 0), n=36)
+    q = lamp_glass(arm)
+    k.turned([(GLASS * sin(t), q + GLASS * cos(t)) for t in np.linspace(radians(30), pi, 26)], globe_glass(), (x, 0, 0), n=40)
+    if box:   # the small box two thirds of the way up, in the photograph of 1935
+        k.box(-0.075, 0.075, -across / 2 - 0.055, -across / 2 + 0.035, 3.98, 4.20, dark, 0.006)
+
+
+def lamp_street(arm=6.20):
+    """The lamp of the avenues, on the base the same makers gave it at Littoria in 1933: three courses cut to diamond points under a moulded cap."""
     k = Kit()
-    c = cement("Lamp concrete", "b9b1a1", "8b8374", 0.7)
-    z1 = height - 2 * GLOBE - 0.05
-    k.turned([(0, -0.30), (0.26, -0.30), (0.26, 0.10), (0.245, 0.115), (base / 2 + 0.015, 0.13), (base / 2, 0.16)], c, n=36)
-    z = np.linspace(0.16, z1 - 0.16, 14)
-    k.turned([(base / 2 + (top - base) / 2 * ((q - 0.16) / (z1 - 0.32)) ** 0.92, q) for q in z] + [(top / 2 + 0.022, z1 - 0.13), (top / 2 + 0.030, z1 - 0.06), (top / 2 + 0.030, z1 - 0.03), (0.05, z1 - 0.02), (0, z1 - 0.02)], c, n=28)
-    for q in (0.55, 0.98):   # the inspection door
-        k.box(base / 2 - 0.012, base / 2 + 0.004, -0.060, 0.060, q - 0.0 if q < 0.6 else q - 0.02, q + 0.03 if q < 0.6 else q, c, 0.004)
-    k.box(base / 2 - 0.02, base / 2 + 0.001, -0.052, 0.052, 0.575, 0.965, iron("Lamp iron", "3c4640"), 0.003)
-    globe(k, z1)
-    return [k.object("Life • Street lamp")]
+    c = cement("Lamp concrete", "cbc4b4", "978f80", 0.7)
+    h = 0.19
+    k.box(-h - 0.045, h + 0.045, -h - 0.045, h + 0.045, -0.30, 0.10, c, 0.012)
+    k.box(-h + 0.022, h - 0.022, -h + 0.022, h - 0.022, 0.08, 1.06, c)
+    for n in range(3):
+        z0 = 0.115 + n * 0.262
+        z1, w = z0 + 0.235, h - 0.006
+        k.box(-w, w, -w, w, z0, z1, c, 0.008)
+        for a in range(4):   # the point on each face
+            ca, sa = cos(a * pi / 2), sin(a * pi / 2)
+            out = lambda u, v, d: (ca * d - sa * u, sa * d + ca * u, v)
+            e, m = 0.022, (z0 + z1) / 2
+            ring = [out(-w + e, z0 + e, w), out(w - e, z0 + e, w), out(w - e, z1 - e, w), out(-w + e, z1 - e, w)]
+            for i in range(4):
+                k.grid([[ring[i], ring[(i + 1) % 4]], [out(0, m, w + 0.060)] * 2], c)
+    k.box(-h + 0.004, h - 0.004, -h + 0.004, h - 0.004, 0.900, 1.010, c, 0.006)
+    s = 2 ** 0.5
+    k.turned([((h - 0.01) * s, 1.005), ((h + 0.030) * s, 1.030), ((h + 0.034) * s, 1.062), ((h + 0.010) * s, 1.078), ((h - 0.035) * s, 1.092), (0.146 * s, 1.150), (0, 1.152)], c, n=4, start=pi / 4)
+    k.turned([(0.158, 1.14), (0.162, 1.150), (0.162, 1.178), (0.140, 1.200), (0.10, 1.202)], c, n=8, start=pi / 8)
+    winged(k, 1.20, arm, 0.235)
+    return [k.object("Life • Street lamp", 20)]
 
 
-DRUM, DRUM_HIGH, SPAN = 0.29, 0.72, 3.0   # a cippo's radius, the height of its drum below the cap, and the usual distance between two
+# Piers and rail are measured on photographs of 1935 to 1937 and on the row that still stands: 4.5 m from pier to pier (within 0.3 m), 0.56 m across, 0.62 m to
+# the shoulder and 0.86 m to the crown, one pipe at 0.52 m, and halfway an iron standard with a scroll on either side.
+DRUM, DRUM_HIGH, SPAN, PIPE = 0.28, 0.62, 4.50, 0.515
 
 
-def drum(k, cap="80594b", body="d5c9ae"):
-    """One masonry cippo: a rendered drum with a projecting lip and a low dome."""
-    b = pick("Cippo render " + body, lambda f: M.plaster(f, body, dust=0.7))
-    r, h = DRUM, DRUM_HIGH
-    k.turned([(0, -0.25), (r + 0.006, -0.25), (r + 0.006, 0.02), (r, 0.05), (r, h - 0.012), (r - 0.008, h)], b, n=44)
-    c = enamel("Cippo cap " + cap, cap, 0.35, 0.0, 0.3, 0.55, 0.0) if cap else b
-    k.turned([(r - 0.01, h - 0.002), (r + 0.024, h - 0.002), (r + 0.030, h + 0.006), (r + 0.030, h + 0.030), (r + 0.022, h + 0.040), (r - 0.012, h + 0.046)] + [((r - 0.012) * cos(t), h + 0.046 + 0.235 * sin(t)) for t in np.linspace(0.10, pi / 2, 14)], c, n=44)
+def drum(k, body="d9d0bd"):
+    """One masonry pier: a rendered drum with a narrow shoulder and a dome, all in one pale colour. The red caps came later."""
+    b = pick("Pier render " + body, lambda f: M.plaster(f, body, dust=0.7))
+    r, h, q = DRUM, DRUM_HIGH, DRUM - 0.040
+    k.turned([(0, -0.25), (r + 0.004, -0.25), (r + 0.004, 0.015), (r, 0.04), (r, h - 0.010), (r - 0.004, h - 0.003), (r - 0.012, h), (q + 0.012, h + 0.002), (q + 0.002, h + 0.008)] + [(q * cos(t), h + 0.004 + 0.232 * sin(t)) for t in np.linspace(0.06, pi / 2, 18)], b, n=52)
 
 
 def bollard(high=0.46):
@@ -1256,51 +1331,57 @@ def mushroom():
     return [k.object("Life • Mooring post")]
 
 
-def cippo(cap="80594b", body="d5c9ae"):
-    """A masonry drum of the seafront, 0.58 m across and 1.00 m to the crown."""
+def cippo():
+    """A pier of the seafront railing, 0.56 m across and 0.86 m to the crown."""
     k = Kit()
-    drum(k, cap, body)
+    drum(k)
     return [k.object("Life • Cippo")]
 
 
-def rail(span=SPAN, bend=0.0, rails=(0.46,), sag=0.004, colour="4e5a55"):
-    """The iron pipe between a cippo at the origin and the next one at x = span. rails gives the height of each pipe; the quay today has one. bend pushes the middle out along +y, for a curved quay."""
+SCROLL = [(0.380, -0.105), (0.383, -0.126), (0.401, -0.134), (0.422, -0.122), (0.429, -0.098), (0.417, -0.067), (0.388, -0.050), (0.361, -0.057), (0.338, -0.084),
+          (0.292, -0.159), (0.239, -0.247), (0.184, -0.300), (0.127, -0.319), (0.073, -0.290), (0.040, -0.226), (0.051, -0.162), (0.084, -0.137), (0.120, -0.136),
+          (0.158, -0.160), (0.174, -0.201), (0.158, -0.236), (0.128, -0.249), (0.102, -0.232), (0.096, -0.205), (0.112, -0.188), (0.133, -0.190)]
+
+
+def scroll(size=1.0):
+    """The iron scroll beneath the rail, traced from one that still stands: a curl at the pipe, a long sweep down, and a spiral beside the standard. (x, z) from
+    the middle of the standard and of the pipe."""
+    p = np.array(SCROLL)
+    q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    t = np.linspace(0, 1, 7)[:-1, None]
+    out = [0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(q, q[1:], q[2:], q[3:])]
+    return np.vstack(out + [p[-1:]]) * size
+
+
+def rail(span=SPAN, sag=0.003, colour="1f2624"):
+    """The iron between a pier at the origin and the next one at x = span: one pipe, a standard halfway with a scroll on either side, and a scroll at each pier."""
     k = Kit()
-    look = iron("Quay rail " + colour, colour, 0.7)
-    x = np.linspace(DRUM - 0.04, span - DRUM + 0.04, 15)
+    look = iron("Quay rail " + colour, colour, 0.6)
+    x = np.linspace(DRUM - 0.05, span - DRUM + 0.05, 9)
     s = (2 * x / span - 1) ** 2
-    for z in rails:
-        k.tube(np.column_stack([x, bend * (1 - s), z - sag * (1 - s)]), 0.030, look, 12)
-        for e in (0, -1):
-            u = (x[1] - x[0], bend * 4 / span * (x[1] - x[0]), 0)
-            k.turned([(0.030, 0), (0.050, 0.0), (0.050, 0.010), (0.032, 0.016)], look, (x[e] + (0.038 if e == 0 else -0.038), bend * (1 - s[e]), z), np.multiply(u, 1 if e == 0 else -1), 14)
-    return [k.object("Life • Quay rail")]
+    k.tube(np.column_stack([x, 0 * x, PIPE - sag * (1 - s)]), 0.028, look, 18)
+    for e, d in ((x[0] + 0.048, 1), (x[-1] - 0.048, -1)):
+        k.turned([(0.028, 0.0), (0.040, 0.0), (0.040, 0.006), (0.029, 0.010)], look, (e, 0, PIPE), (d, 0, 0), 16)
+    m = span / 2
+    k.turned([(0, 0.0), (0.046, 0.0), (0.046, 0.008), (0.031, 0.012), (0.029, 0.020), (0.029, PIPE - sag - 0.01), (0, PIPE - sag - 0.01)], look, (m, 0, 0), n=24)
+    k.turned([(0.028, -0.055), (0.033, -0.053), (0.033, 0.053), (0.028, 0.055)], look, (m, 0, PIPE - sag), (1, 0, 0), 20)
+    full, half = scroll(), scroll(0.80)
+    for d in (-1, 1):
+        strap(k, full * (d, 1) + (m, PIPE), 0.022, 0.013, look)
+        # The scrolls at the piers are in the pictures of the 1930s and gone today.
+        strap(k, half * (d, 1) + (DRUM - 0.026 if d > 0 else span - DRUM + 0.026, PIPE - 0.006), 0.022, 0.012, look)
+    return [k.object("Life • Quay rail", 40)]
 
 
-def lamp_quay(height=5.6, cap="80594b", body="d5c9ae"):
-    """The seafront lamp: the same tapering concrete post, shorter, standing on a cippo that also carries the rail."""
+def lamp_quay(arm=ARM, box=False):
+    """The seafront lamp. It stands in the row of piers, in the place of one, on a broad rendered base with sloping shoulders, and its post goes on 1.4 m above the
+    arm. The first photograph of one, of 1935, shows the short head instead, and the small box: box gives that one."""
     k = Kit()
-    drum(k, cap, body)
-    c = cement("Lamp concrete", "b9b1a1", "8b8374", 0.7)
-    z0, z1 = DRUM_HIGH + 0.24, height - 2 * GLOBE - 0.05
-    k.turned([(0.150, z0 - 0.03), (0.150, z0 + 0.06), (0.135, z0 + 0.075), (0.105, z0 + 0.09)], c, n=28)
-    z = np.linspace(z0 + 0.09, z1 - 0.14, 10)
-    k.turned([(0.105 - 0.040 * (q - z0) / (z1 - z0), q) for q in z] + [(0.086, z1 - 0.11), (0.092, z1 - 0.05), (0.092, z1 - 0.03), (0.04, z1 - 0.02), (0, z1 - 0.02)], c, n=26)
-    globe(k, z1, 0.19)
-    return [k.object("Life • Quay lamp")]
-
-
-def palm_ring(radius=1.05, wide=0.24, high=0.30):
-    """The round kerb about the palm in the square: a low cement seat, with trodden earth inside."""
-    k = Kit()
-    c = cement("Ring cement", "c6bca8", "978c78")
-    k.turned([(radius, -0.2), (radius, high - 0.03), (radius - 0.03, high), (radius - wide + 0.03, high), (radius - wide, high - 0.03), (radius - wide, 0.0)], c, n=72)
-    rnd = np.random.default_rng(5)
-    q = np.linspace(0, radius - wide + 0.005, 9)
-    t = np.arange(48) * 2 * pi / 48
-    soil = [[(a * cos(u), a * sin(u), high - 0.10 + 0.05 * (1 - a) + rnd.normal(0, 0.007)) for u in t] for a in q]
-    k.grid(soil, pick("Ring earth", lambda f: M.ground(f, "8a7456", "5f4d38", 40, 1.2, 0.01)), True)
-    return [k.object("Life • Palm ring", 50)]
+    b = pick("Pier render d9d0bd", lambda f: M.plaster(f, "d9d0bd", dust=0.7))
+    h, s = 0.262, 2 ** 0.5
+    k.turned([(0, -0.25), ((h + 0.006) * s, -0.25), ((h + 0.006) * s, 0.02), (h * s, 0.05), (h * s, 0.520), ((h + 0.012) * s, 0.530), ((h + 0.012) * s, 0.565), ((h - 0.012) * s, 0.590), (0.128 * s, 0.800), (0.116 * s, 0.815), (0, 0.815)], b, n=4, start=pi / 4)
+    winged(k, 0.80, arm, 0.195, tall=not box, box=box)
+    return [k.object("Life • Quay lamp", 26)]
 
 
 # ---------------------------------------------------------------- cloth

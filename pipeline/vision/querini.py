@@ -727,10 +727,12 @@ def east(st):
     h.french(s, 1.15, 2.55, "half")
     slab(h.b, h.path, h.s(2856.7, -3874.1), h.s(2857.6, -3871.0), 4.05, 1.10, 0.30, 0.10)
     tubes(h.b, h.path, h.s(2856.7, -3874.1) + .06, h.s(2857.6, -3871.0) - .06, 4.05, 1.02, 0.95, (0.30, 0.65, 1.0))
-    # Ground floor: one long awning in two lengths, as the postcard shows it, a door and a small window
+    # Ground floor: a door and a small window at one end, and the awnings as the air photograph of about 1939 shows them, measured back from that door: two
+    # lengths over the first two shops, a gap, and three over the next two
     aw = dict(depth=5.0)
-    for q in (0, 1):
-        awning(h.b, h.path, a + 5.05 + 7.05 * q, 6.98, 3.52, 1.55, 1.15, h.rnd)
+    at = h.s(2857.0, -3873.05)
+    for p, q in ((-20.50, -15.42), (-15.34, -10.35), (-9.95, -8.25), (-8.20, -5.20), (-5.15, -3.45)):
+        awning(h.b, h.path, at + (p + q) / 2, q - p, 3.52, 1.55, 1.15, h.rnd)
     for p, q, t, m in (((2852.1, -3890.7), (2853.1, -3887.1), "tabacchi", "green"), ((2853.3, -3886.4), (2854.3, -3882.8), "mescita", "brown"), ((2854.75, -3881.2), (2855.5, -3878.5), "profumi", "white"), ((2855.8, -3877.5), (2856.4, -3875.3), "modista", "brown")):
         s, w = up(p, q)
         h.shop(s, w, 3.0, t, mat=m, **aw)
