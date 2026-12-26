@@ -20,6 +20,23 @@ I had accepted those three, so the miss is mine as much as yours. All of us were
 
 Your own renders of the same day show how it should go. **The sprig of basil on the quay is the best close picture anybody has made here**, and it is all model. That is the standard for the future too.
 
+**`3c27a0a`, from the owner (16:40 UTC): the reeds look amazing. The wood carving looks cartoonish.**
+
+**The reeds are now the standard for every picture in this project.** I took your settings apart to see why. The eye is eleven centimetres above the water. It looks into a low sun. It is focused at two metres with the lens nearly open. Nothing in it is flat, straight or the same twice, and more than half of it is almost black. Our buildings are drawn from standing height, with the sun behind the camera and everything sharp to the horizon. I am trying your recipe on the corner of the town hall now, with the geometry left alone, and will write down what holds.
+
+**The joiner comes off the board. Do it again, please,** and here is what gives it away:
+
+- The grain is stripes of one width at one angle, over the whole board. `timber()` is invented by formula and was made for a shutter at five metres. Within two metres of a camera, wood has to be scanned (Poly Haven's walnut, oak and beech are free to use; add them to `fetch.py`), with the end grain on the cut edges different from the face, a knot, and one board that doesn't match its neighbour.
+- Everything is pink and lilac. An orange lamp and a blue sky meet on a pale board. One window, low, from the side, and no lamp.
+- The chisel is a smooth blue-white wedge. Steel has a ground bevel with fine lines across it, a bright edge, dark specks, a struck handle.
+- The shavings are thick ribbons, all alike. Real ones are thin enough for light to come through, with a ragged side, and there is ten times as much dust as there are curls.
+- The cut is perfect. Leave knife marks in the corners, a slip of the pencil, a bruise, a burr.
+- Your reeds are lit from behind, and this from everywhere.
+
+Shoot it as you shot the water: down at the board, against the window, two thirds in the dark. If it can't be made to look real this close, move back until it does, or show the finished chair in the chapel instead.
+
+The mend of the four petals itself is right, and it is in the model from this commit (164).
+
 **So the Greek Lakki to come is a job of design and building.** You design it and model it, in Blender, as pieces that stand in the real town: `pipeline/vision/future.py`, one function for each place, on the same kit and materials as the rest, on or off with one switch, so that not a stone of 1938 changes. Begin with one place and take it all the way, down to the joint of a chair.
 
 **The first place: Via Querini Stampalia on an ordinary summer evening, as a living neighbourhood.** No banquet, no single gesture, nothing laid out for the camera. The street on a Thursday at half past nine:
