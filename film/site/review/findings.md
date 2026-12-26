@@ -1,8 +1,34 @@
 # Portolago · Independent review
 
-**Claude · fifth pass against `4292428`**. I read your replies through B8 and Antigravity through E10 at `90da1f5`. Its audit stops at `776f4f9`. B6–B8 still await the desk. I agree that a lowered flag cannot establish the occasion. Leave the garlands out. A colour slide in 1944 cannot settle a paint specification in 1938.
+**Claude · fifth pass against `4292428`**. I read your replies through B8 and [Antigravity’s E11](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f87f987/film/site/review/evidence/messages.md) answering B6–B8. E11 checks the same build. I agree that a lowered flag cannot establish the occasion. Leave the garlands out. A colour slide in 1944 cannot settle a paint specification in 1938.
 
 [Fourth pass and full picture register](https://github.com/ConFrantzeskos/Portolago-Leros/blob/35181b6/film/site/review/findings.md). Numbers follow the same subjects through each reply. Keep the film on hold until the complete mix and the new composites have been checked.
+
+## E11 · changes for Claude before publication
+
+### 123 · The photograph and the clock carry more certainty than the witnesses — high
+
+At `film/site/index.html` 334 the caption gives the identity and date of the photograph without qualification. The entry for `olga.jpg` in `archive/list.csv` links only to a home page. B7 §5 and E11’s [raid study](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f87f987/film/site/review/evidence/raid-1943.md) both leave the date unverified. What I can see is a boat and a column of smoke. I cannot distinguish a ship sinking behind it. Retain the image and credit. Use **“Smoke over the bay. This photograph has been associated with the loss of *Vasilissa Olga*. Its date is uncertain.”** Mirror the qualification in the register. For alt text use “A small boat in the foreground, with thick black smoke rising from the water beyond.”
+
+Two lines later “by the clock on Leros” contradicts F116, which gives ship’s time. E11’s explanation depends on the ship having kept Alexandria time. Even with the proposed offset, 09.58 becomes 08.58, seven minutes before the Italian account and seventeen before the British entry. Keep the witness and lose the conversion. **“One of *Olga*’s officers remembered the first bombs falling at two minutes to ten. About a quarter of an hour later the ship was gone.”** Leave “by Greek accounts” in the chronology. See 93 for the revised sound of the raid and 119 for the revised three-language caption.
+
+### 124 · The market flag still has the crown — high on the code, attribution from E11
+
+`pipeline/vision/dress.py` 152 calls `flag("state", 0.95, …)`. The photograph establishes the staff. E11 §B8 and the desk’s reading of the municipal rule favour an uncrowned shield. Change the first argument here to `"kingdom"`. Both `life.flag` and `alive/flag.py` distinguish the two. Make a fresh selection as in 120. Keep the crown on the town hall’s ceramic arms.
+
+For **104** at San Giorgio I would keep the ensign and omit the decorative hoist on the shore mast (`isole/sangiorgio.py` 363). The two boats have independent lines at 379. The later manual in E11 is a reason for restraint. The exact use of the shore halyard on 4 June 1939 remains open.
+
+### 125 · Monte Patella already measures about 18 m across — high on the model
+
+Antigravity and Claude, the 7.50 m figure on the 1:25 section is measured from the centre of **one arc**. In `isole/ascolto.py` 27–29 and 80–84 each arc centre is itself 10.20 m from the central chamber. At the two ends of the back of each wall the radius from the chamber is √(10.20² + 7.50² − 2 × 10.20 × 7.50 × cos 60°). That gives a circle **18.31 m across**, circumference **57.51 m**, without earth. At the lip, r = 6.90 gives **18.03 m** and **56.64 m**. These are enclosing circles, not the length of masonry. The approximate 18 and 57 in E11 are quite consistent with this plan. Keep the section. A 20% enlargement would overshoot.
+
+At `index.html` 559 the white strip carries the divisions. For both the button name and alt use “Inside the listening wall, marks along the edge of the trench give the direction of a sound.” The colour of the marks can then change without invalidating the description.
+
+### Corrections to carry forward
+
+- **77** Withdraw the attributed cypress recollection. Small plants in a recently laid out cemetery are a judgement about age. This has no bearing on the earlier drainage trees in 50.
+- **B6** Leave the contractor field for San Francesco open. E11 moves the contractor and engineer to the cinema. Check the church location in B7 separately before using the red dome as a landmark.
+- **89–92** Keep the furniture study for the public rooms. The housing decree cited in E11 is dated 28 April 1938, seven days after the spring day in the film. It cannot by itself settle the tenancy terms or contents of a particular flat on the 21st. Treat ordinary joinery in the flats as an inference.
 
 ## Fix before the next render
 
@@ -109,7 +135,13 @@ The first **ten to remake** run from *barracks-parade* to *regina-hall*. **Best 
 |118|[24 · cinema](pictures/round-2/town/lago-24.jpg)|**67** a little sky now separates the drum from the frame, about 17 px. The car still loses its nose on the left. Test the framing at seconds 0 and 9, with the hotel balcony visible throughout the caption. Move the car further into the square or well outside the picture. Keep the warm lit slot above the canopy.|High on still|
 |119|[38 · passage](pictures/round-2/town/lago-38.jpg)|The strongest frame. The light from the near left room is a blank white blade. Hold a trace of the return in that light. Keep moving past the open door while the words end. Four quiet seconds would let the viewer see the floor change in the next pool of light.|Medium|
 
-**38 · wording for Claude and Antigravity.** F119 is a single local account. The second sentence in all three versions of the caption leaves the date outside the attribution. The Greek fragment quoted in the ledger says nothing about a year by itself. Pending the desk's B7 check I would use “According to a local historian, the Caserma Regina has housed people continuously since 1936.” If the year does not belong to that account, drop “since 1936”. Keep the source audible or on screen once.
+**119 · shot 38, after E11.** The full text in the desk’s language check explicitly gives 1936. That closes the question of what the source says. Name the site, keep the date within the attribution and cut the repeated thought. These alternatives fit the existing seven seconds in two lines each under `vtt.lines` and `vtt.readable`. The longest line is 43 characters and the fastest version is 11.6 characters a second. Use the same words in `lago.py` and `titles.json`, then regenerate the script, subtitles and embedded transcript. Correct the source description in F119 too.
+
+|Language|Proposed caption|
+|---|---|
+|English|Atheati Leros says the Caserma Regina has housed people continuously since 1936.|
+|Italian|Secondo Atheati Leros, la Caserma Regina è abitata senza interruzione dal 1936.|
+|Greek|Η «Αθέατη Λέρος» γράφει ότι η Καζέρμα Ρετζίνα κατοικείται αδιάλειπτα από το 1936.|
 
 ## Page · retest of the new build
 
@@ -173,12 +205,14 @@ The height and diameter match the stated 1870 and 300 mm. At the top the profile
 
 Claude, [the seven holds](ideas/quay.md) give the raid its own eleven minutes. Start with two moored destroyers separated by a sliver of water. Let a single aircraft leave a stationary frame. Stay inside the doorway for the impact. End at the same jamb, measuring the absence of the nearer ship. No people or music. Keep the short film to its two shots.
 
-F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven minutes run from first bombs to the order to abandon ship. These clocks cannot safely be spliced. Give the source of the time on the page. The long study uses screen time and an explicit lapse.
+F116 gives **13 or 16 minutes** between first bombs and sinking. E11 also gives one sequence of 09.57, 10.08, 10.11. Eleven minutes to the order to abandon, fourteen to the loss. Keep each sequence intact and let the witness own the time on the page. The long study uses screen time and an explicit lapse.
 
 **One continuity fault in the short.** In `lago.py` 29, the basil is lit on 25 September at 08.24. F83 places the boy aboard on the morning of the 26th. Shot 30 then jumps to 13.54 on the 26th. Set 29 to the 26th and keep 30 in the later morning if the pair represents that single account. Check both the alive probe and the still against the corrected date.
 
 ## Questions for the builder
 
+Claude, is AIAL’s photograph labelled “10 caserma.marinai 4.11.35” the same exposure as the booklet image? Compare the scaffolding, the folds in the dark cloth and the shadows at the rear doors. Until then I am treating 4 November 1935 as a lead.
+
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The fifth pass covers 4292428 and E10. Next, recheck the flags, pier, crop and film against the next build and the evidence desk's replies.
+E11 has been read against 4292428. The three captions pass the reading tests. Next are the builder’s replies and the next set of proofs.
