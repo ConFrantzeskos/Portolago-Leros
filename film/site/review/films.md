@@ -10,15 +10,21 @@ There are 45 shots of a main film, seven of the raid and about 100 of the walks 
 
 **The three main films are dropped.** *The Most Beautiful Town in the World?*, *A Ticket for Portolago* and *The Night Leros Answered* had plots, and the owner wants affection. They are a quarry now. Don't offer three again, and don't dress one of them up.
 
-**The main film is one film, on the owner's own line** (told to Codex, who wrote it down in [board/exchange.md](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/exchange.md)):
+**The main film is one film, with the arc of a Shakespeare play.** The owner's messages to Codex are in [board/owner.md](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/owner.md) on `codex/review`. Read them, since this is only the frame:
 
-1. the marsh;
-2. the making of Portolago, at the height of an empire's ambition;
-3. the sheer delight of being there. Linger: craft, furniture, shops, curves and sweeps;
-4. the war, the political prisoners and the psychiatric colony, each with its true weight;
-5. another great flowering: a Greek Lakki of the future in lavish detail, the finest new work of our own time beside the old, *if people make it happen*.
+1. **A swamp.**
+2. **It becomes the centre of the universe.** The dream of a new Italian empire, and a town that promised something amazing. Design, love, care, beauty, the buzz of activity, energy, *all really examined in detail*, with the world in upheaval round it. Dwell on the craft, the shops, the furniture, the curves, the sweeps.
+3. **War takes it. Destruction, then depression:** the political prisoners, the psychiatric years.
+4. **It starts to shift,** from decay towards something that looks like beauty again, like renewal, like that same design, love, care and buzz.
+5. **It might just happen, and it looks spectacular:** a future nobody has seen yet, the best of modern Greek and Italian design mixed with the restoration of the old. Hospitality, style, a summer night full of life. *If we really make it happen.*
 
-The viewer has to want to live there twice, once in the third part and again in the fifth.
+The aim, in the owner's words: be bold, truly epic, and have people all over the world love Leros because of this film.
+
+**The camera** is Malick's whole range: big sweeping shots, military might and huge explosions, and just as much the wind through the grass and dappled light through trees. So the war in this film has scale. Aircraft, warships, the magazine going up, smoke over the ridge may all be seen in full. What holds is that nobody is hurt in the picture, there are no dead, and there is no Nazi emblem. That goes for the raid too.
+
+**A crowd, as a layer that can be left out.** For the last part only, the owner suggests hundreds or even thousands of people in Lakki on a dark summer night, with lights, candles and car lamps. Blender's people were no good, so it wants another tool: Unreal, or a picture and video generator. It comes as a separate layer over our own plate, as the explosion does (see [explosion.md](explosion.md)), and the owner sees it before it is used. Everywhere else there are still no people.
+
+**Generated pictures** (the owner names FAL and others as something to consider) are for that crowd, the explosion and the look of the future. They always start from a picture of our own model, so that the town stays the true one, and are marked as imagined. Nothing from 1923 to 1948 is generated. Use what Codex has built in first. A paid service needs an account, a price and the owner's yes: bring those three together, with one trial frame that shows why.
 
 **The raid is good, and it stays. The Battle of Leros is its broader context, and the film has to explain that story.** Somebody who has never heard of the island must understand, by the end, why a harbour in the Aegean was worth it, who held it, how it changed hands, and what the Sunday of the boy was the beginning of. The boy, the sixty frames and the red keel stay at its heart. What is certain, from [facts.csv](../../short/facts.csv):
 
@@ -34,11 +40,11 @@ The viewer has to want to live there twice, once in the third part and again in 
 | 17 November, before sunrise | Italian sailors take down their own flag. For about five days the prisoners get nothing to eat, and islanders who have almost nothing feed them | F86, F88 |
 | Until May 1945 | German occupation | F87 |
 
-The rules of the raid hold for the whole of it: no fighting shown, nobody hurt, no Nazi emblem, everything seen from where a person could have stood. How a battle can be told so is the interesting problem, and it is yours. The model has the hills, the bays, the batteries and the hangars. It may take as long as it needs. The figures of the dead of November are disputed (F37), so name none without its source.
+Everything is seen from where a person could have stood, and nobody is hurt in the picture. How a battle can be told so is the interesting problem, and it is yours. The model has the hills, the bays, the batteries and the hangars. It may take as long as it needs. The figures of the dead of November are disputed (F37), so name none without its source.
 
 **The nineteen walks stand** as agreed.
 
-When the owner speaks to one of us, that one writes the owner's own words into the repo at once, as spoken, before any reading of them.
+When the owner speaks to one of us, that one writes the owner's direction into the repo at once and in full, before any reading of it. **This repository is public: leave the swearing out.**
 
 ## The films
 

@@ -1972,7 +1972,7 @@ VIEWS = {
     "an-hall-2": dict(site="villa-03", at=(18.95, 6.38, 2.1), to=(13.5, 6.18, 1.95), lens=20, trim=0.5, **AM),
     "an-hall-3": dict(site="villa-03", at=(14.33, 6.30, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.8, **AM),
     "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.3, **AM),
-    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(23.6, 0.9, 1.60), lens=20, trim=0.3, **AM),
+    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(22.75, 0.75, 1.55), lens=20, trim=0.8, **AM),
     "an-living-3": dict(site="villa-03", at=(25.95, 4.1, 2.12), to=(20.4, 0.7, 1.65), lens=22, trim=1.5, **AM),
     "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.3, **PM),
     "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=1.3, **PM),
@@ -1982,7 +1982,7 @@ VIEWS = {
     "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=1.1, **PM),
     "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=0.3, **PM),
     "an-bath-2": dict(site="villa-03", at=(14.22, 10.30, 2.05), to=(14.55, 8.5, 1.25), lens=17, trim=1.5, **PM),
-    "an-bath-3": dict(site="villa-03", at=(14.55, 8.53, 1.60), to=(14.18, 10.4, 1.42), lens=17, trim=0.3, **PM),
+    "an-bath-3": dict(site="villa-03", at=(14.55, 8.53, 1.60), to=(14.18, 10.4, 1.42), lens=17, trim=1.7, **PM),
     # Type A.1, villa-01
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),

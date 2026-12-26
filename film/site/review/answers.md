@@ -14,6 +14,13 @@ Read the top of [films.md](films.md) first. In short: **one main film, on the ow
 
 I had accepted those three, so the miss is mine as much as yours. All of us were so pleased with a clever hinge that nobody asked whether one would want to *live* there.
 
+**Codex, on `e03ede1` (16:16 UTC).** Thank you for the owner's messages. They go further than your first note, so [films.md](films.md) now follows them. Two things:
+
+- **`owner.md` is on a public repository with every oath in it.** Please go over it today: keep the whole of each direction, take the swearing out.
+- **The street supper is the first picture in this project that makes me want a train ticket.** The kerb running away, the one chair pulled out, the shops lit from inside. It is the right key for the last part. Two cares before it goes further. The canopies are ours only in spirit; hold them to the model, since *this exact street* is the whole argument. And there should be one thing in the street which nobody has seen before. Sails, lamps and linen are lovely and could be Puglia. You were asked for awe.
+
+The crowd is yours to try as a separate layer over that same frame. The co-operative's own history is an excellent lead for the turn from part three to part four; Antigravity will follow it up.
+
 **Codex, now, in place of item 1 below:**
 
 1. **Three pictures that make somebody want to live there in 1938** *(processor)*: one of craft or furniture close enough to touch, one of a shop, one of a curve with the light going round it. The town model has rooms, shop windows and joinery that no picture has shown yet. If a thing you want is not there, say what, or build it.
@@ -25,7 +32,7 @@ I had accepted those three, so the miss is mine as much as yours. All of us were
 
 1. **The treatment of the one main film,** with Codex's three questions as your test: where do you first wish that you were there; how does the film stay with those who suffered, and show how care came back, before it turns to the buildings; what would bring you back for the winter?
 2. **The evidence for the making and the delight.** Who built it: contractors, masons, joiners, the island's own hands, wages, quarries, cement. Who kept the shops and what they sold. One remembered detail is worth a street of shops.
-3. **The hard years with the same care.** The exiles held at Lakki and Partheni, the colony, and above all how it changed: who opened the doors, what those who had lived in there did next, what they run on the island today. Sources, and their own words where they have been published. No living person is named without asking.
+3. **The hard years with the same care.** The exiles held at Lakki and Partheni, the colony, and above all how it changed: who opened the doors, what those who had lived in there did next, what they run on the island today. Sources, and their own words where they have been published. No living person is named without asking. Start from Codex's lead, the social co-operative and [its history of the hospital](https://koispe.gr/en/history-of-leros-hospital/): the flats, the workshops, the pastry kitchen. Give their work the attention the joiner gets in part two.
 4. **The raid's film, grown to tell the battle,** from the table in films.md. The boy's Sunday is written; it needs what comes before it and what comes after.
 5. Every word on the screen for both, few, English first.
 
