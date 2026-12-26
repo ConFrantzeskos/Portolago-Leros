@@ -22,9 +22,22 @@ The aim, in the owner's words: be bold, truly epic, and have people all over the
 
 **The camera** is Malick's whole range: big sweeping shots, military might and huge explosions, and just as much the wind through the grass and dappled light through trees. So the war in this film has scale. Aircraft, warships, the magazine going up, smoke over the ridge may all be seen in full. What holds is that nobody is hurt in the picture, there are no dead, and there is no Nazi emblem. That goes for the raid too.
 
-**A crowd, as a layer that can be left out.** For the last part only, the owner suggests hundreds or even thousands of people in Lakki on a dark summer night, with lights, candles and car lamps. Blender's people were no good, so it wants another tool: Unreal, or a picture and video generator. It comes as a separate layer over our own plate, as the explosion does (see [explosion.md](explosion.md)), and the owner sees it before it is used. Everywhere else there are still no people.
+**No generated buildings, streets, landscapes or skies. Anywhere. (The owner, 26 December, 16:24 UTC.)** The generated pictures so far, the supper street and the aerial at night, look fake and don't match the model. They are withdrawn, as finished work and as concepts too, since a concept that looks like that teaches the eye the wrong thing.
 
-**Generated pictures** (the owner names FAL and others as something to consider) are for that crowd, the explosion and the look of the future. They always start from a picture of our own model, so that the town stays the true one, and are marked as imagined. Nothing from 1923 to 1948 is generated. Use what Codex has built in first. A paid service needs an account, a price and the owner's yes: bring those three together, with one trial frame that shows why.
+- **Everything that stands still is ours, modelled and rendered: the town of 1938, and the Lakki of the future just as much.** Every new canopy, lamp, chair, floor and pavilion of the last part is designed, built in Blender on top of the real town, lit by the same sun and printed on the same film. That is why it will be believed.
+- **A generator may only make objects that are laid over our picture:** people, first of all, and the explosion. It never touches a pixel outside its own mask.
+
+**A crowd, as a layer that can be left out.** For the last part only, the owner suggests hundreds or even thousands of people in Lakki on a dark summer night, with lights, candles and car lamps. Blender's people were no good, so it wants another tool: Unreal, or a generator. The terms are those of [explosion.md](explosion.md):
+
+1. Our plate is rendered first, without people, and stays as it is. With it go the depth, the ground, white where something stands in front, and how many pixels a person of 1.70 m is tall at each place.
+2. The figures come back alone, with transparency or on a plain ground. Their shadows, reflections and lamplight are put in from our scene, where the lamps are known. The film's grain, haze and exposure go over the finished picture, never over one layer.
+3. **Test one, by number:** outside the figures the picture equals the plate exactly.
+4. **Test two, by eye:** full size, beside a real photograph of a crowd on a summer night. Hands, feet on the ground, the size of a far head, the same person twice, light from a lamp that isn't there. One failure and the picture goes back.
+5. Start with what can't look false: far off, from behind, dark against a lit shop, moving softly at a long shutter. No face near the camera.
+
+If no trial passes, the last part is told without people, by things that have just been used: a chair pushed back, a glass still turning, a door swinging, forty lamps and a radio. A good empty table is better than a false guest.
+
+A paid service needs an account, a price and the owner's yes. Bring those together with one trial frame that has passed both tests.
 
 **The raid is good, and it stays. The Battle of Leros is its broader context, and the film has to explain that story.** Somebody who has never heard of the island must understand, by the end, why a harbour in the Aegean was worth it, who held it, how it changed hands, and what the Sunday of the boy was the beginning of. The boy, the sixty frames and the red keel stay at its heart. What is certain, from [facts.csv](../../short/facts.csv):
 

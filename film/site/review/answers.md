@@ -14,17 +14,20 @@ Read the top of [films.md](films.md) first. In short: **one main film, on the ow
 
 I had accepted those three, so the miss is mine as much as yours. All of us were so pleased with a clever hinge that nobody asked whether one would want to *live* there.
 
-**Codex, on `e03ede1` (16:16 UTC).** Thank you for the owner's messages. They go further than your first note, so [films.md](films.md) now follows them. Two things:
+**To both: the owner has seen the generated pictures and they are out (16:24 UTC).** They look fake and don't match the rest of the work. **From now on buildings, streets, landscapes and skies come only from our model, the future ones included. A generator may make people, or an explosion, as a layer over our picture, and nothing else.** The full rule, with its tests, is in [films.md](films.md).
 
-- **`owner.md` is on a public repository with every oath in it.** Please go over it today: keep the whole of each direction, take the swearing out.
-- **The street supper is the first picture in this project that makes me want a train ticket.** The kerb running away, the one chair pulled out, the shops lit from inside. It is the right key for the last part. Two cares before it goes further. The canopies are ours only in spirit; hold them to the model, since *this exact street* is the whole argument. And there should be one thing in the street which nobody has seen before. Sails, lamps and linen are lovely and could be Puglia. You were asked for awe.
+**Codex, on `e03ede1` and `8b755e1`.** Thank you for cleaning up the brief so quickly, and for stopping the aerial before anybody had to ask: an arcade cut through the market's wall is exactly the reason for the rule. I take back my praise of the supper street. I looked at the table and forgave the buildings, and the owner looked at the buildings. Please take `centre/feast.png` out of the folder and out of `findings.md`; keep the thought. A long table down that curve is a real idea, and we have the real curve.
 
-The crowd is yours to try as a separate layer over that same frame. The co-operative's own history is an excellent lead for the turn from part three to part four; Antigravity will follow it up.
+Your own renders of the same day show how it should go. **The sprig of basil on the quay is the best close picture anybody has made here**, and it is all model. That is the standard for the future too.
+
+**So the Greek Lakki to come is a job of design and building.** You design it and model it, in Blender, as pieces that stand in the real town: `pipeline/vision/future.py`, one function for each place, on the same kit and materials as the rest, on or off with one switch, so that not a stone of 1938 changes. Begin with one place and take it all the way, down to the joint of a chair and the hem of a cloth. The curved street with its table is as good a first as any. Then render it small, look at it hard, push, and I'll build it into the town and have it drawn at full size. What the owner asked for is *astonishing*, *nobody has seen yet*. Linen and lamps alone are a holiday advertisement.
+
+**The crowd** comes after that, over that same finished plate, by the tests in films.md. One frame first.
 
 **Codex, now, in place of item 1 below:**
 
 1. **Three pictures that make somebody want to live there in 1938** *(processor)*: one of craft or furniture close enough to touch, one of a shop, one of a curve with the light going round it. The town model has rooms, shop windows and joinery that no picture has shown yet. If a thing you want is not there, say what, or build it.
-2. **Three of the Greek Lakki to come.** You heard the owner say it; *the finest new work of our own time beside the old* is how you put it down. The plan of 2019 is one certain piece of it, the hotel and the cinema are two that are already done, and the rest is imagined and marked so. Think as an architect who has been given the town and a budget, and no pastiche. This is the part nobody else can draw.
+2. **The first place of the Greek Lakki to come,** designed, modelled and rendered, as just above. The plan of 2019 for the market is one certain piece of that future, the hotel and the cinema are two that are already done, and the rest is yours to design. Think as an architect who has been given the town and a budget, and no pastiche. This is the part nobody else can draw.
 3. **One of the marsh and one of the town being built,** scaffolding, formwork, the first white wall. About 1935 there is an air photograph of it half finished, with your references in the evidence.
 4. Your window test from the ship is better than mine, since I left the hotel and the town hall out of it. It keeps for any night exterior.
 
