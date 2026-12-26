@@ -1,19 +1,19 @@
-# The owner on the main film · 26 December
+# The direction for the film · 26 December
 
-In order, including the later suggestion of an optional crowd. The last two messages open up ways to draw the future.
+The owner's directions, edited for publication.
 
-> There are a few narratives - one of them is that POrtolago was the dream of a new Italian empire - and the glorious shape of the development and growth of that town promised something amazing - and then war took it - and GReeks took over - and it might still be the most beauitful town in the world - despite it's history
+The aim is for people all over the world to fall in love with Leros because they saw this film. Be bold. The scale is epic. The three plots gave us too little affection. Start again with one love affair.
 
-> Be bold - I want options that are truly epic. I want peple all over the world to fucking LOVE Leros as a resuilt of this short film
+Portolago was the dream of a new Italian empire. Its shape and the speed at which it grew promised something extraordinary. War took it. It became Greek. Despite its history this might still be the most beautiful town in the world.
 
-> Check communications - consider that an option or a way to finish is to show Lakki's potential future - glory recaptured
+Give it the arc of a Shakespeare play.
 
-> None of the three are really that good... THey're OK, but they're all narrative, no affection. Try this. From a swamp to the centre of the universe - design, love, care, beauty, buzz of activity, the sense of energy, etc - all really examined in detail in the context of global upheaval, etc. THen war, destruction and depression - eg: political prisoners, psychiatric stuff - then it starts to shift from that decay and ugliness towards something that looks like beauty, that looks like renewal, that looks like that same design, love, care, beauty, buzz of activity, the sense of energy - that might just happen - that we can see - that looks fucking SPECTACULAR - if we really make it happen. Consider that - almost Shakespearean story arc. Think it through and revisit it. But one thing to keep in mind - we really want to have a lot of dwelling on the craft, the beauty, the shops, the furniture, the design, the curves, the sweeps, etc. And how it might look FUCKING AMAZING given new modern design mixed with the resotration of the old
+1. A swamp.
+2. The centre of the universe. Design, love, care, beauty and a tremendous buzz of activity, examined in detail as the world is in upheaval. Spend time with the craft, the shops, the furniture, the curves and the sweeps.
+3. War, destruction and depression. Stay with the political prisoners and the years of the psychiatric colony.
+4. The first signs of a shift. Something that looks like beauty again. That same attention and invention, that energy.
+5. Glory recaptured, if we really make it happen. See an astonishing Greek Lakki nobody has seen yet. Set the most stylish work in contemporary Greek and Italian hospitality and design beside the buildings restored. Give it enough time to live.
 
-> Again, I mentioned Terrence Malik's direction - he has the amazing ability to do big sweeping shots, all the way through to huge explosiosn and military might, and also the spectacular and prosaic beauty of wind through the grass, and dappled light through trees
+Think of the range of Terrence Malick’s direction. A great sweep, massed military power and explosions on an enormous scale. Just as important are the wind in the grass and dappled light through the trees.
 
-> Recovery also needs to be a future we haven't seen yet - truly awe inspiring visions of hsopitality, deisgn, buzz resembling the most stylish elements of modern greek and italian design imaginable
-
-> And - again Blender's people were shit - however maybe consider if you or Unreal might do an optional layer of people - hundreds or even thousands bustling aroun Lakki during a dark summar night, lights glowing, candles, car lights, etc
-
-> Consider also using FAL or other image generation APIs
+For the future, consider hundreds or thousands of people out on a dark summer night, with glowing lamps, candles and passing headlights. Keep them optional. The early Blender people failed. Try another way, including Unreal or a generator such as FAL. The first generated aerial had energy but looked artificial. Keep the energy. It needs to look real.

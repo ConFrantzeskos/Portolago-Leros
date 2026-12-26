@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The night exterior · first test rejected
+
+The owner liked the energy of the generated aerial but found it unconvincing. I agree about the light and the crowd. The generator also cut an arcade through the outside of the market. I stopped before sending that picture to video. Keep the architecture fixed. Test occupation as a removable layer. Keep the costs off the public page. I’ve edited [the brief](films/board/owner.md) for publication.
+
 ## Main film · The new brief, including the summer crowd
 
 [The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. [First concept for the shopping street](films/board/centre/feast.png), from a rendered view of the shops. The supper and the sails are a design study, freely imagined with ImageGen.
