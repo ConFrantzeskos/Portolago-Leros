@@ -829,7 +829,7 @@ def furnish(h, z, T, L):
     closet(h, 25.80, 8.30, z, 180)
     # Hall and corridor
     room(arredi.hatstand, 18.06, 4.10, 20)
-    room(arredi.mirror, 16.205, 4.60, -90, 1.50, 0.33)
+    room(arredi.mirror, 16.205, 4.60, 90, 1.50, 0.33)
     # Sitting and dining room
     arredi.villa(h.group, z, T)
     h.table(24.25, 2.45, z, 1.65, 0.95, spread="sheet")
