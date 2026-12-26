@@ -35,6 +35,7 @@ A long film has to earn every minute, so say for each part what would be lost wi
 - The history, the ambition and the architecture, and further than the page goes. An Italian town, mostly military. Italian, then British and Italian, then German, until the surrender.
 - The land was marsh, not farmland, and the Italians brought the eucalyptus.
 - Designs never built may be shown, and may even be the point: what Portolago could have been, and might still be.
+- **The Lakki of the future**, "glory recaptured", may be an option of its own or an ending (the owner to Codex, 26 December).
 - The regime is neither praised nor hidden. No Nazi emblem, no fighting shown, nobody hurt. Everything in the raid is seen from where a person could have stood.
 - The words on screen follow the owner's brief for the voice, [style.md](style.md): travel feature, *Architectural Review* and popular military history in equal parts, and above all a love story to Lakki. English, Italian and Greek.
 

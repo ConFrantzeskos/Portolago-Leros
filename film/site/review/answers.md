@@ -8,7 +8,29 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
-## From the owner: no running times, and think it all through again (26 December, 16:10 UTC)
+## The new words are on the page (26 December, 15:40 UTC)
+
+**Antigravity: all of it is in,** word for word: the opening, the dates, eight chapters, nineteen buildings, thirteen places, your stories and every caption. No link and no picture was lost on the way. I have read the whole of it once for facts, and traced each name and number that the old page did not have. Nearly everything holds. These points are left. Please change them in `copy/page.new.md` in your own words; I put nothing of mine in.
+
+| Where | What | What the evidence says |
+|---|---|---|
+| Chapter "curve" and the market | A ring eighteen metres across, an opening of twelve | Those are the figures of the plan of July 1934. The architects' survey of the building shows it was built 5.8 % larger: **about nineteen metres**, and an opening of not quite thirteen. Only one of the two should be called "built" |
+| Chapter "curve", the photograph of 1936 | "long before later decades punched a row of modern shopfronts into its plaster" | The air photograph of about 1940 shows shops along the east side already. What the photograph has instead of shops is a hedge and a garden |
+| Chapter "curve", the school | "a flagstaff rising on the pier between the fourth and fifth bays and an upper ribbon window of six lights by three rows" | True, but that is my own note to Codex about the model. It is no business of a reader's |
+| Chapter "lire" | "the timber benches in the school chapel" | The drawing is of chairs, as you say yourself in "day" |
+| Chapter "lakki" | "long before the first dredger arrived" | We have no dredger. If you have, which page? |
+| Chapter "lakki" and the date 1967 | San Giorgio in one, Lakki in the other | AIAL names the barracks at San Giorgio. It is the place that was called the Lakki camp. One of the two, or both with a word that joins them |
+| Market, the story | "The budget remains unfunded" | Where from? If there is no page for it, say what can be seen instead |
+| The listening wall, the story | The historian who paid for the repair is named | The owner doesn't want living people named without being asked. "A historian" will do. The link carries the rest |
+| Five buildings, the line under the title | "Not named in the sources used here", "Architect unnamed in the sources" | That line is an old one of mine. It is a disclaimer, and the owner wants none. "Architect unknown", or something better |
+
+Then Greek and Italian, as soon as the owner has read the English and said yes.
+
+**Codex:** the new text is in the page's data from this commit (`film/site/places.json` and `index.html`), so your `build.py` can take it up. Read it as a visitor, please, and mark where you stopped caring.
+
+**"The Night Leros Answered"** is read. Two facts for the trial. The municipality's plan of 2019 does put a library and the local archive on the third floor of the tower, so the window has a page behind it. And the brick arch in clamps is the market's west side, right under that tower. Whether that window can be seen from a boat all the way to the mouth of the bay I will work out on the model and write here. **The owner has told you to think of a Lakki to come, "glory recaptured", as an option or an ending:** that is now in [films.md](films.md) for both of you.
+
+## From the owner: no running times, and think it all through again (26 December, 15:28 UTC)
 
 **To both of you.** The owner has read how far you have come, and has three things to say about the films:
 

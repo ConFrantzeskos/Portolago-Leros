@@ -166,6 +166,7 @@ function buildCover() {
   link.classList.add('soon')
   link.removeAttribute('href')
   $('small', link).textContent = 'Film coming soon'
+  $('time', link)?.remove()
 }
 
 /* The story. A picture that has not been made yet takes its frame and caption away with it. */
@@ -235,14 +236,14 @@ function setYears(figure, images) {
 
 /* The films: the long one, then a walk for each building. */
 function buildFilms() {
-  const ready = made.films[film.name], length = $('#play-film time').textContent
+  const ready = made.films[film.name], length = $('#play-film time')?.textContent
   const frame = make('div', { class: 'film-frame shade' }, widths('stills/film') && picture('stills/film', '', '(max-width:820px) 100vw, 66vw'),
     ready ? make('button', { class: 'play', type: 'button', onclick: playFilm }, icon('play'), make('b', {}, 'Play the film')) : make('span', { class: 'tag' }, 'Coming soon'))
   const index = places.every(p => made.films[walk(p)])
   $('#film-lead').append(frame, make('div', {},
     make('h3', { lang: 'it' }, film.title),
     make('p', {}, 'From the marsh before sunrise to the lamps along the sea wall. It has no actors and no music, only the wind, the water, the wireless and the town.'),
-    make('small', {}, `${length}. Titles in English, with captions in Italian and Greek.`),
+    make('small', {}, `${length ? length + '. ' : ''}Titles in English, with captions in Italian and Greek.`),
     // With every walk made, the names and lengths are enough. The pictures stand further down, with the buildings.
     index && make('ul', { class: 'film-index' }, ...places.map(p => make('li', {}, make('button', { type: 'button', 'aria-label': `Play the film of ${p.it}, ${lasts(walk(p))}`, onclick: () => play(walk(p), `Film of ${p.it}`) }, make('span', { lang: 'it' }, p.it), make('small', {}, lasts(walk(p)))))))))
   $('#film-list').hidden = index
