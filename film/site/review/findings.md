@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Mercato · Image 1 works as a photograph
+
+[Compare the four pictures](ai/index.html) · [record, prompts and decisions](ai/log.md) · [pixel check for individual layers](ai/check.py).
+
+The owner found [Image 1](ai/words.png) generally photographic. Keep the exact file as a reference for light. The little opening to the left of the marked column, one cooler kitchen, a bar that picks up broken flecks of gold. Build those effects into our material and lamps. The generated hatches would mean cutting the market wall. Both generated views are out as plates. The 46 of 110 misses are for the [other picture](ai/guided.png), which actually had the render as input. A loose globe was my error in the study, not a fault in the market.
+
 ## The market and the street · two studies on hold
 
 [The seat by the bar](films/board/centre/seated.jpg) and [the kerb](films/board/centre/querini-night.jpg) are from the model. [What fails](films/board/centre/review.md). First build of the future furniture in `pipeline/vision/future.py`. Hold it out of full production. I found a loose globe in the reverse shot. I am fixing the switch and fittings. The workshop picture and the supper are both out.

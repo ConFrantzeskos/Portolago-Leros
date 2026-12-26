@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · The Mercato after dark</title>
+<style>
+:root{color-scheme:dark;--gold:#ebc680;--bone:#efeee6;--pale:#b3bdbb;--line:#36413f;--black:#0c1212}
+*{box-sizing:border-box}body{background:var(--black);color:var(--bone);margin:0 auto;padding:0 clamp(18px,4vw,76px);max-width:1600px;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.24em;text-decoration-color:#848b84}a:hover{color:var(--gold)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+nav,footer,.bar{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px}
+nav,footer{padding:22px 0;color:var(--pale);border-bottom:1px solid var(--line)}
+nav,.tag,.num,button{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}
+nav strong,.num,.tag{color:var(--gold);font-weight:500}h1,h2,h3{font:400 clamp(42px,5.4vw,88px)/1.02 'Iowan Old Style',Georgia,serif;margin:0;letter-spacing:-.035em;text-wrap:balance}
+header{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:3vw;padding:42px 0 32px}
+p{color:var(--pale);max-width:66ch;margin:8px 0 0}header p{font-size:clamp(16px,1.35vw,21px);margin:0}
+strong{color:var(--bone);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 22px}
+figure{margin:0;min-width:0}figure>a,.split{display:block;position:relative;aspect-ratio:16/9;background:#050807}
+img{width:100%;height:100%;display:block;object-fit:contain}
+figure>a:after{content:'↗';position:absolute;right:10px;top:10px;background:#08100eca;border:1px solid #ffffff3d;color:white;font:18px/1 system-ui;padding:5px 7px}
+figure>a:hover:after{color:var(--black);background:var(--bone)}
+figcaption{padding:14px 0 0}.tag{color:#aabfbb;letter-spacing:.055em}.out{color:#f6ab92}
+h3{font-size:clamp(22px,2.1vw,35px);letter-spacing:-.018em}figcaption p{font-size:15px}
+section{border-top:1px solid var(--line);margin:50px 0 0;padding:32px 0}
+h2{font-size:clamp(32px,3.7vw,58px)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button{cursor:pointer;padding:10px 14px;background:transparent;border:1px solid var(--line);color:var(--pale);letter-spacing:0}
+button[aria-pressed=true],button:hover{background:var(--bone);color:#102321}button:active{background:var(--gold)}
+.compare{display:grid;grid-template-columns:2.12fr 1fr;gap:30px;margin-top:24px}
+.split{isolation:isolate;--pos:50%}
+.split img{position:absolute;object-fit:fill;inset:0}
+#test{clip-path:inset(0 0 0 var(--pos))}
+.split:after{content:'';position:absolute;bottom:0;top:0;left:var(--pos);width:1px;background:white;pointer-events:none}
+.split input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;appearance:none;background:none}
+.split input::-webkit-slider-thumb{appearance:none;width:28px;height:32px;background:#faf4dc;border-radius:30%;border:3px double #15332f}
+.split input::-moz-range-thumb{background:var(--bone);height:28px;width:20px;border:3px double #15332f}
+.legend{margin-top:10px}.large{display:block;font:400 clamp(48px,5vw,88px)/1.2 Georgia,serif;color:var(--gold)}
+aside p{font-size:15px;margin:12px 0}.hint{color:var(--bone)}
+footer{border-top:1px solid var(--line);border-bottom:0;align-items:start;font-size:14px;margin-bottom:22px}footer p{margin:0}
+@media(max-width:900px){header{display:block}header p{margin:16px 0 0}.compare{grid-template-columns:1fr}.bar{gap:9px}.tag{font-size:11px}.large{font-size:50px}aside{max-width:700px}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}header{padding:26px 0}nav{font-size:10px;padding:15px 0}section{margin-top:30px;padding-top:24px}figcaption p{font-size:14px}.compare{gap:13px}.legend{font-size:10px}footer{display:grid;gap:18px}}
+</style>
+<nav aria-label="Review"><strong>Portolago &nbsp; / &nbsp; Picture review</strong><a href="#compare">Compare frames ↓</a><a href="log.md">Test log ↗</a></nav>
+<main>
+<header><h1>The Mercato<br>after dark</h1><p>Image 1 feels like a photograph. Does it still show Lakki? Look at the light behind the bar, then count the openings in the wall. <strong>These are studies. None is cleared for the film.</strong></p></header>
+<div class="grid">
+<figure><a href="words.png" aria-label="Open Image 1 at original size"><img src="words.png" alt="Generated concept with a ribbed green counter and cool light from the right-hand kitchen"></a>
+<figcaption><div class="bar"><h3>Image 1 · From words</h3><span class="tag">AI · Light reference</span></div>
+<p>The room feels deep. See the small kitchen beyond the middle column, the cooler light on the right and the little breaks in the gold on the glass. The hatches are invented. Keep the lighting idea.</p></figcaption></figure>
+<figure><a href="plate.jpg" aria-label="Open original model render"><img src="plate.jpg" alt="Untouched render of the market with two palms and a circular bar, facing one opening"></a>
+<figcaption><div class="bar"><h3>The model</h3><span class="tag">Blender · Hold</span></div>
+<p>The court follows the surveyed building. The restaurant is imagined. The empty doorway, repeated bottles and regular spacing of the lights give this first pass away.</p></figcaption></figure>
+<figure><a href="guided.png" aria-label="Open the rejected generated edit"><img src="guided.png" alt="Generated edit with new illumination on the palms and a darker blue sky"></a>
+<figcaption><div class="bar"><h3>Given the render</h3><span class="tag out">AI edit · Reject</span></div>
+<p>It catches wear on the counter, then relights the trees and darkens the sky. Follow the stool legs down to the floor in the comparison below. The edges move.</p></figcaption></figure>
+<figure><a href="avignon.jpg" aria-label="Open the complete photograph by Ron Sterling"><img src="avignon.jpg" alt="Real courtyard in Avignon at night, framed by a stone arch. Trees lit from below."></a>
+<figcaption><div class="bar"><h3>Avignon, France</h3><span class="tag">Photograph · Ron Sterling</span></div>
+<p>One brilliant lamp, then almost total darkness beneath the trees. The changes of colour and detail follow the surfaces. This is a reference for night light in a different courtyard.</p></figcaption></figure>
+</div>
+<section id="compare"><div class="bar"><h2>Watch the edges</h2><div class="actions" aria-label="Choose the right-hand image">
+<button aria-pressed="true" data-image="guided">AI edit</button><button aria-pressed="false" data-image="words">Image 1</button><button aria-pressed="false" data-image="plate">Control</button>
+</div></div>
+<div class="compare">
+<div>
+<div class="split">
+<img src="plate.jpg" alt="The original render on the left">
+<img id="test" src="guided.png" alt="AI edit on the right">
+<input id="amount" type="range" min="0" max="100" value="50" aria-label="Percentage of original render visible" aria-describedby="how">
+</div>
+<div class="bar tag legend"><span>← Model</span><span id="right">AI edit →</span></div>
+<p id="how">Drag the line or use the arrow keys. Home shows the whole test. End shows the model. Choose Control to compare the model with itself.</p>
+</div>
+<aside aria-live="polite"><span class="tag">Samples over one pixel</span>
+<span id="count" class="large">46 / 110</span>
+<strong id="result">Reject · 41.8% over the limit</strong>
+<p id="detail">Notice the near stool rings, the line of the brass rail and the two trunks. The light changes across the entire room.</p>
+<p>The test checks overlapping patches at 640 × 360. At most 1% may shift over one pixel. It tests alignment, including furniture. It cannot tell whether a scene feels real.</p>
+<p><a href="../../archive/market-plan-900.jpg">Market plan</a> · <a href="../inferred.md">What is known</a> · <a href="log.md">Full results</a></p>
+</aside></div></section>
+</main>
+<footer><p><a href="https://commons.wikimedia.org/wiki/File:Magical_Courtyard_at_Night_--_Hotel_Cloitre_St._Louis%3B_Noviciat_des_J%C3%A9suites_--_Avignon.jpg">Magical Courtyard at Night, Hôtel Cloître St. Louis</a> by Ron Sterling. Unchanged Commons preview under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p>Review only &nbsp; / &nbsp; Lakki, an imagined future</p></footer>
+<script>
+const el=id=>document.getElementById(id);
+const results={
+ guided:['guided.png','46','Reject · 41.8% of samples shifted','Notice the near stool rings, the line of the brass rail and the two trunks. The light changes across the entire room.'],
+ words:['words.png','110','Different camera · 100% shifted','Find the doorway in the model. Image 1 gives us a bank of serving windows in its place. It was made from words alone. An exact match was never expected.'],
+ plate:['plate.jpg','0','Control · no change','Both sides show the same file. No feature should move as the line crosses the picture. The lighting and furniture still need a visual review.']
+};
+const amount=el('amount');
+function move(){amount.parentNode.style.setProperty('--pos',amount.value+'%');amount.setAttribute('aria-valuetext',amount.value+'% model')}
+amount.oninput=move;
+for(const button of document.querySelectorAll('button')){
+ button.onclick=()=>{
+ const [src,n,verdict,detail]=results[button.dataset.image];
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+ el('test').src=src;el('test').alt=button.textContent+' on the right';el('right').textContent=button.textContent+' →';
+ el('count').textContent=n+' / 110';el('result').textContent=verdict;el('detail').textContent=detail;
+ amount.value=50;move();
+ };
+}
+document.querySelector('button').click();
+</script>
+</html>
