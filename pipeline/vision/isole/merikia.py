@@ -15,10 +15,11 @@ words on the walls, the trees. The museum's sign is left off. The valley floor f
 """
 
 import random
-from math import atan2, cos, degrees, pi, radians, sin
+from math import atan2, cos, pi, radians, sin
 
 import numpy as np
 import shapely
+from mathutils import Matrix
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
@@ -356,17 +357,37 @@ def track(o, line, up, gauge=0.60, others=(), later=()):
                 o.iron.face(ring(0), "rail")
                 o.iron.face(ring(len(at) - 1)[::-1], "rail")
     run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
-    for s in np.arange(0.3, run[-1], 0.62):
-        i = min(int(np.searchsorted(run, s)), len(p) - 1)
-        c, t, m = p[i], d[i], n[i]
+    first = [LineString(w) for w, after in zip(others, later) if after]
+    for s in np.arange(0.3, run[-1], 0.62):                   # each at its own place on the curve, square to it
+        on = lambda c: np.array([np.interp(s, run, v) for v in c.T])
+        c, t, lie = on(p), on(d), float(np.interp(s, run, z))
+        if any(w.distance(shapely.Point(c)) < 0.16 for w in first):   # where two tracks still lie together one row of sleepers carries both
+            continue
+        t /= np.hypot(*t)
+        m = np.array([-t[1], t[0]])
         quad = [c + m * a + t * b for a, b in ((-0.48, -0.065), (0.48, -0.065), (0.48, 0.065), (-0.48, 0.065))]
-        o.iron.slab(Polygon([tuple(v) for v in quad]), z[i] - 0.06, z[i] + 0.004, "rail")
+        o.iron.slab(Polygon([tuple(v) for v in quad]), lie - 0.06, lie + 0.004, "rail")
         for a in (-gauge / 2, gauge / 2):                      # a clip and a bolt on each side of each rail
             for k in (-0.048, 0.048):
                 e = c + m * (a + k)
-                o.iron.slab(Polygon([tuple(e + m * u + t * v) for u, v in ((-0.020, -0.022), (0.020, -0.022), (0.020, 0.022), (-0.020, 0.022))]), z[i], z[i] + 0.018, "rail")
-                o.iron.slab(Polygon([tuple(e + m * 0.012 * cos(w * pi / 3) + t * 0.012 * sin(w * pi / 3)) for w in range(6)]), z[i] + 0.016, z[i] + 0.034, "rail")
+                o.iron.slab(Polygon([tuple(e + m * u + t * v) for u, v in ((-0.020, -0.022), (0.020, -0.022), (0.020, 0.022), (-0.020, 0.022))]), lie, lie + 0.018, "rail")
+                o.iron.slab(Polygon([tuple(e + m * 0.012 * cos(w * pi / 3) + t * 0.012 * sin(w * pi / 3)) for w in range(6)]), lie + 0.016, lie + 0.034, "rail")
     return p, z
+
+
+def pose(p, z, near):
+    """How a truck stands on a track: p and z are what track() gives back, near a point beside the place. Both axles rest on the rails, on a
+    slope and in a bend. After the reviewer's railseat.py."""
+    q = np.column_stack((p, z))
+    run = np.r_[0, np.linalg.norm(np.diff(q, axis=0), axis=1).cumsum()]
+    s = np.clip(run[int(np.hypot(*(np.asarray(p) - near).T).argmin())], 0.5, run[-1] - 0.5)
+    rear, front = (np.array([np.interp(s + a, run, v) for v in q.T]) for a in (-0.48, 0.48))
+    along = (front - rear) / np.linalg.norm(front - rear)
+    across = np.array([-along[1], along[0], 0]) / np.hypot(*along[:2])
+    rise = np.cross(along, across)
+    m = Matrix(np.column_stack((along, across, rise)).tolist()).to_4x4()
+    m.translation = (front + rear) / 2 + (0, 0, 0.072) - rise * 0.072        # its treads are 72 mm above its own zero
+    return m
 
 
 def wagon(load=0, seed=1):
@@ -504,8 +525,9 @@ def scene(view=None):
     up = lambda x, y: float(fall(x, y)) + 0.03
     ways = [MAIN, SPUR, [(0.1, -68.7), (-1.0, -60.0), *spin([(HALF + 1.35, q) for q in (-LONG - 8.0, -LONG, LONG - 1)], SOUTH["mid"], SOUTH["turn"])]]
     drawn = [smooth(w, 0.35) for w in ways]
+    laid = []
     for i, way in enumerate(ways):
-        track(o, way, up, others=[w for j, w in enumerate(drawn) if j != i], later=[j < i for j in range(3) if j != i])
+        laid.append(track(o, way, up, others=[w for j, w in enumerate(drawn) if j != i], later=[j < i for j in range(3) if j != i]))
     x, y = 15.2, -17.4
     z = up(x, y)
     o.iron.slab(box(x - 0.55, y - 0.10, x + 0.9, y + 0.10), z - 0.05, z + 0.03, "rail")
@@ -520,10 +542,8 @@ def scene(view=None):
     # Trucks pushed as far as the turnout, and one at the platform
     spur = smooth(SPUR, 0.35)
     for y, load, seed in ((-3.2, 2, 3), (-0.6, 1, 4)):
-        i = int(np.abs(spur[:, 1] - y).argmin())
-        t = spur[i + 2] - spur[i - 2]
-        s.put(wagon(load, seed)[0], *spur[i], up(*spur[i]), turn=degrees(atan2(t[1], t[0])))
-    s.put(wagon(1, 8)[0], 14.1, 17.0, up(14.1, 17.0), turn=90)
+        s.put(wagon(load, seed)[0], pose=pose(*laid[1], spur[int(np.abs(spur[:, 1] - y).argmin())]))
+    s.put(wagon(1, 8)[0], pose=pose(*laid[0], (14.1, 17.0)))
     bx, by = spin([(3.0, -6.9)], MOUTH, turn)[0]
     s.put(sentry()[0], bx, by, float(fall(bx, by)) + 0.03, turn=turn + 8)
     # Cases waiting in the yard, some still on their battens

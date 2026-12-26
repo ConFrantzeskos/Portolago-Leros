@@ -15,8 +15,10 @@ from mathutils import Matrix, Vector
 
 import life
 import materials as M
+import moves
 import shops
 
+WIDER = moves.RING
 FLOOR, TOP = 0.32, 1.215   # the terrazzo, and the counter and bench tops
 CEILING_A = 4.40           # the living room of the type A villas, from its sheet
 TIP = [24.598, 2.684, 1.402]   # the lit end of the cigarette, in the villa's own metres
@@ -63,8 +65,8 @@ def at(x, y, z, turn=0.0, tip=0.0):
 
 
 def round_wall(angle, r):
-    """A place on the ring, by angle from its middle, and the turn that lies along the wall there."""
-    a = radians(angle)
+    """A place on the ring, by angle from its middle, and the turn that lies along the wall there. The radius is that of the plan of 1934; it was built wider."""
+    a, r = radians(angle), r * WIDER
     return r * cos(a), r * sin(a), angle + 90
 
 
@@ -285,19 +287,19 @@ def ring(scene, matrix):
 
     # November 1943: the Germans have it.
     c, k = year("lago-34")
-    coil(k, m["iron"], -3.0, -13.15, 0.25, -13.55, 0.42, 15)
+    coil(k, m["iron"], -3.17, -13.91, 0.26, -14.34, 0.42, 15)
     x, y, t = round_wall(279.5, 11.1)
     place = at(x, y, FLOOR + 0.31, 21) @ Matrix.Rotation(radians(97), 4, "X")
     for h in (0.0, 0.058, 0.116):   # a broken crate, empty
         for a, b, cc, d in ((-0.23, 0.23, -0.16, -0.148), (-0.23, 0.23 if h != 0.058 else -0.02, 0.148, 0.16), (-0.23, -0.218, -0.16, 0.16), (0.218, 0.23, -0.16, 0.16)):
             k.box(a, b, cc, d, h, h + 0.05, m["deal"], 0.002, place)
     for i in range(330):   # leaves blown in at the gate
-        a, rr = r.gauss(268, 13), r.uniform(9.3, 13.5)
+        a, rr = r.gauss(268, 13), r.uniform(9.3, 13.5) * WIDER
         x, y = rr * cos(radians(a)), rr * sin(radians(a))
         s, w = r.uniform(0.022, 0.05), r.uniform(0, 6.28)
         leaf(k, m[r.choice(("dry", "dry", "dry2", "dry3"))], x, y, FLOOR + 0.004, s, w, r)
     for a, rr, w in ((283, 9.9, 0.4), (277, 10.6, 1.9), (288.5, 10.9, 2.7)):
-        x, y = rr * cos(radians(a)), rr * sin(radians(a))
+        x, y = rr * WIDER * cos(radians(a)), rr * WIDER * sin(radians(a))
         p = np.array([[(x + 0.21 * (i / 10 - 0.5) * cos(w) - 0.297 * (j / 12 - 0.5) * sin(w), y + 0.21 * (i / 10 - 0.5) * sin(w) + 0.297 * (j / 12 - 0.5) * cos(w), FLOOR + 0.003 + 0.022 * (sin(i / 3 + j / 5 + a) + 1) * (j / 12)) for i in range(11)] for j in range(13)])
         k.grid(p, m["paper"])
     o = k.object("Set • November 1943")
@@ -313,7 +315,7 @@ def ring(scene, matrix):
     x, y, t = round_wall(279.4, 12.3)
     fruit(k, "artichoke", x, y, TOP - 0.05, t)
     # A rubber ball with a painted band, a little soft, so that it sits on a small flat of its own.
-    n, hub = 48, Vector((-0.55, -10.55, FLOOR + 0.1075))
+    n, hub = 48, Vector((-0.58, -11.16, FLOOR + 0.1075))
     lean = Matrix.Rotation(radians(38), 3, "X") @ Matrix.Rotation(radians(21), 3, "Y")
     rows = []
     for i in range(n + 1):

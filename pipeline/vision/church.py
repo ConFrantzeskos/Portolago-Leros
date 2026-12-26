@@ -69,7 +69,7 @@ VIEWS = dict(
     apse=dict(at=(-12.5, 36.0, 1.65), to=(0.5, 22.0, 4.7), lens=28, day="1939-04-21", hour=17.0, sky="blue"),
     nave=dict(at=(0.55, 4.7, 2.5), to=(-0.15, 22.0, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
     altar=dict(at=(-1.1, 16.6, 2.5), to=(0.15, 24.0, 2.75), lens=40, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
-    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
+    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=2.2),
     rail=dict(at=(-2.6, 17.6, 2.35), to=(-0.55, 20.8, 1.55), lens=50, day="1939-03-21", hour=8.5, sky="blue", stops=4.0),
 )
 SHOTS = [

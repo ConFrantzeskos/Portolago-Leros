@@ -236,6 +236,9 @@ class Stage:
         crag = steep * np.clip(big - 0.35, 0, None) * 3.2 + (0.25 + 0.75 * steep) * np.clip(mid - 0.45, 0, None) * 0.9
         gully = -steep * np.clip(shore.noise(e, n, 95, 3, 0.5, True, 8) - 0.55, 0, None) * 5.0
         lump = 0.10 * shore.noise(e, n, 4.2, 4, 0.6, False, 2)
+        if self.eye is not None:           # across a bay their feet would draw a dark line round every gap, so there they swell out of the slope instead
+            far = smooth((np.hypot(x - self.eye[0], y - self.eye[1]) - 350) / 700)
+            crag = crag * (1 - far) + far * 0.7 * crag ** 2 / (crag + 0.7)
         k = near * (1 if wild is None else wild)
         rock = np.clip(crag / 1.6, 0, 1) * k
         h = np.where(d > 0, h + (crag + gully + lump) * k, h)
@@ -290,6 +293,7 @@ class Stage:
         r = np.array(r)
         w = np.linspace(0, 2 * pi, turns, endpoint=False)
         x, y = eye[0] + np.outer(r, np.cos(w)), eye[1] + np.outer(r, np.sin(w))
+        self.eye = eye
         h, d, rock, trod, built, slope = self.height(x, y)
         n, m = x.shape
         co = np.stack([x, y, h], -1).reshape(-1, 3)
@@ -316,13 +320,12 @@ class Stage:
         me.polygons.foreach_set("loop_start", start.astype(np.int32))
         me.update(calc_edges=True)
         me.polygons.foreach_set("use_smooth", np.ones(len(start), bool))
-        for name, v in (("rock", rock), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2)), ("far", np.repeat(smooth((r - 90) / 160)[:, None], m, 1)), ("remote", np.repeat(smooth((r - 350) / 900)[:, None], m, 1))):
+        for name, v in (("rock", rock), ("flat", 1 - smooth((slope - 0.07) / 0.13)), ("trod", trod), ("open", np.ones_like(h)), ("wet", smooth((0.9 - h) / 1.0) * (d > -2)), ("far", np.repeat(smooth((r - 90) / 160)[:, None], m, 1)), ("remote", np.repeat(smooth((r - 350) / 900)[:, None], m, 1))):
             me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.append(v.ravel(), v[0].mean()).astype(np.float32))
         me.materials.append(mat or ground())
         o = bpy.data.objects.new("Land", me)
         self.group.objects.link(o)
         self.tree = BVHTree.FromPolygons(co.tolist(), q.tolist())
-        self.eye = eye
         print("LAND", len(q), "faces", flush=True)
         return o
 
@@ -560,9 +563,9 @@ class Stage:
                 hills.sow(bpy, f"{name} {k}", stone, np.stack([x[m], y[m], z[m] - sunk * high[m], high[m], r.uniform(0, 2 * pi, m.sum())], 1), high[m] / max(stone["tall"], 0.05), self.group)
         print("SOWN", name, len(x), flush=True)
 
-    def put(self, objects, x=0.0, y=0.0, z=0.0, turn=0.0, size=1.0):
-        """Move finished objects, or a collection's, to their place on the ground of this scene."""
-        m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ Matrix.Scale(size, 4)
+    def put(self, objects, x=0.0, y=0.0, z=0.0, turn=0.0, size=1.0, pose=None):
+        """Move finished objects, or a collection's, to their place on the ground of this scene. pose: a matrix instead of a place and a turn."""
+        m = pose or Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ Matrix.Scale(size, 4)
         for o in getattr(objects, "all_objects", objects):
             if o.parent is None:
                 o.matrix_world = m @ o.matrix_world
@@ -595,9 +598,9 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     at = t.place()
     mid, spot = t.noise(at, 0.35, 6, 0.65), t.noise(at, 2.6, 6, 0.7)
     one, _, h1 = t.scan("sandy_gravel", 2.3)
-    two, _, h2 = t.scan("rocky_gravel", 3.1, 0.7)
+    two, _, h2 = t.scan("brown_mud_dry", 2.6, 0.7)
     pick = t.ramp(mid.outputs[0], 0.42, 0.58)
-    earth = t.mix(t.tinted("sandy_gravel", M.srgb(earthy[0]), 0.8, one), t.tinted("rocky_gravel", M.srgb(earthy[1]), 1.2, two), pick)
+    earth = t.mix(t.tinted("sandy_gravel", M.srgb(earthy[0]), 0.8, one), t.tinted("brown_mud_dry", M.srgb(earthy[1]), 1.2, two), pick)
     earth = t.mix(earth, t.mix((0.80, 0.79, 0.77, 1), (1.10, 1.09, 1.06, 1), t.ramp(mid.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
     k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
     k.inputs[1].default_value, k.inputs[2].default_value = 0.7, -0.35
@@ -644,10 +647,29 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     t.link(at, field.inputs["Vector"])
     hill = t.mix(M.srgb("7a7259"), M.srgb("6a6a4d"), t.ramp(broad.outputs[0], 0.40, 0.60))
     plot = t.mix(M.srgb("687041"), M.srgb("8c7c56"), t.ramp(field.outputs["Color"], 0.35, 0.65))
-    hill = t.mix(plot, hill, t.ramp(attribute(t, "rock"), 0.02, 0.10))
+    hill = t.mix(hill, plot, times(t, t.ramp(attribute(t, "flat"), 0.15, 0.85), 0.55))
+    # Limestone comes through in long broken ribs, more of it where the slope is steep, and thins out without an edge.
     ribs = t.noise(at, 0.030, 8, 0.72)
-    hill = t.mix(hill, t.mix(M.srgb("8f8675"), M.srgb("736b5b"), t.ramp(ribs.outputs[0], 0.60, 0.72)), t.ramp(ribs.outputs[0], 0.545, 0.60))
-    hill = t.mix(hill, t.mix(M.srgb("5b5c44"), M.srgb("4a4e37"), t.ramp(broad.outputs[0], 0.35, 0.65)), t.ramp(drift.outputs[0], 0.525, 0.61))
+    speck = t.noise(at, 0.55, 5, 0.70)
+    stony = times(t, t.ramp(ribs.outputs[0], 0.46, 0.70), t.ramp(speck.outputs[0], 0.40, 0.62))
+    hill = t.mix(hill, t.mix(M.srgb("8f8675"), M.srgb("736b5b"), t.ramp(speck.outputs[0], 0.50, 0.68)), times(t, stony, 0.8))
+    # The scrub stands in single bushes at any distance. Each cell holds one bush or none, by its own lot against how thick the
+    # scrub is there, so that it thickens into the gullies and thins on the ribs and no patch of it ends in a line.
+    dense = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    dense.inputs[1].default_value, dense.inputs[2].default_value = 2.3, -0.68
+    t.links.new(drift.outputs[0], dense.inputs[0])
+    for size_, less, a_, b_ in ((0.62, 0.00, "6b6a4f", "595b42"), (0.34, 0.08, "5f6047", "4d5139"), (0.17, 0.30, "545740", "424733")):
+        one_ = t.add("ShaderNodeTexVoronoi", feature="F1")
+        one_.inputs["Scale"].default_value = size_
+        t.link(sway, one_.inputs["Vector"])
+        lot, stands, own = t.add("ShaderNodeSeparateColor"), t.add("ShaderNodeMath", operation="SUBTRACT"), t.add("ShaderNodeMath", operation="SUBTRACT")
+        own.inputs[1].default_value = less
+        t.links.new(one_.outputs["Color"], lot.inputs[0])
+        t.links.new(dense.outputs[0], own.inputs[0])
+        t.links.new(own.outputs[0], stands.inputs[0])
+        t.links.new(lot.outputs[0], stands.inputs[1])
+        there = times(t, t.ramp(stands.outputs[0], -0.03, 0.03), t.ramp(one_.outputs["Distance"], 0.56, 0.40))
+        hill = t.mix(hill, t.mix(M.srgb(a_), M.srgb(b_), t.ramp(lot.outputs[1], 0.2, 0.8)), times(t, there, 0.92))
     place, high = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
     t.link(place, high.inputs[0], "Position")
     # The washed edge: broken rock in grey and brown, wider and narrower, sand only here and there, and a dark wet line at the water.

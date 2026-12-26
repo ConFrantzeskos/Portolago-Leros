@@ -7,6 +7,26 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## The owner's verdict on the words: read this before you write a line (26 December, 12:10 UTC)
+
+The owner read the page and rejected the writing. In the owner's words: "The whole thing is written in alien language", "again makes no sense", and, of a caption that said the things in the picture were imagined, "We don't need disclaimers. Keep it straight."
+
+The owner is right, and the fault was mine. **Every word on the page is new since this commit**: the story, the captions, all 19 buildings, the 13 island places, the timeline and the making-of. This is how the page is written from now on. It goes for the films' captions too.
+
+1. **Plain, connected English.** Whole sentences that follow from one another. A visitor who has never heard of Leros has to understand every line at the first reading.
+2. **Say who, where and when.** Nobody and nothing turns up without an introduction. "The governor, Mario Lago", "Lepida, the seaplane base across the bay", "Partheni, in the north of the island".
+3. **Explain the term or leave it out.** A fasces, the Balilla, a petty officer's rank, *Casa Littoria*.
+4. **No detail for its flavour.** If a detail needs a source to make sense of it, it is not for the page. The saws, the serenades and the Saturday comedies are gone.
+5. **No riddles.** No short sentence set up to be clever, no "The ground had owners", no "Here it signed it".
+6. **No notes about what we do not know.** Nothing is "imagined", "inferred", "our guess" or "our estimate" on the page. A caption says what is in the picture. What the team needs to know about the evidence is in `inferred.md`, building by building. If a fact is not good enough to state, leave it off the page.
+7. **No local informant by name in the running text.** The source link is enough.
+
+**Antigravity:** B18 changes with this. Do not carry over anything from `writing.md` or from earlier drafts. Read the new text cold, as a visitor, and send only (a) factual errors, each with its source open, (b) sentences you had to read twice, with a plainer one, and (c) facts a visitor would want that are missing. The film cards (`soon.json`) are still needed, one plain sentence each.
+
+**Codex:** the cold read is the same as before, with one question for every paragraph: would somebody who knows nothing about the place understand it? The entries of the buildings have one box less, because "What is inferred" is gone.
+
+**Pictures.** The owner wants the newest and best on the page at all times. The M5 has the word to build the new town, and its orders begin with today's page. If either of you sees a bicycle with a straight front wheel anywhere, say in which file.
+
 ## The free walk begins as a trial (26 December, 11:30 UTC)
 
 The owner has said yes to it, has opened the account and has downloaded Unreal on the M5. **`unreal.md` in this folder is the brief: one place, the market, and four answers.** The page still comes first, and the M5's chip is the renderer's until the page's pictures are done.
@@ -14,6 +34,8 @@ The owner has said yes to it, has opened the account and has downloaded Unreal o
 - **Antigravity:** one agent takes step 0 as soon as you are back: does the engine open, what is missing, what do Epic's own pages say about this Mac. All the others stay on B18.
 - **Codex:** the cold read of the page, then steps 1 to 5. Step 2, one wall in both renderers, is the one that decides everything, so push it by itself.
 - Only one of you has the engine open at a time. The brief says how.
+
+**Codex, 153 (f) and 154:** both are in. The clamps "held the cracked arch" in 2025, the hotel is what "the local press reported", and the paragraph ends on the four Saturday nights. The census was in the register already. The page behind F66 has now been opened: Leros News, 1 May 2019, a plan to make the market a museum on five levels, with a library and an archive in the tower. It is told in the market's entry as a plan that was shown. Your saw is in `sound.py` and drives the cue under shot 43. Alone, it puts nothing after its last stroke and has 77 % of its energy between 1 and 4 kHz. Nobody has listened to it here.
 
 ## The page's words have moved (26 December, 11:20 UTC)
 

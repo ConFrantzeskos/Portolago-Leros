@@ -325,13 +325,13 @@ function onePair(q, box) {
   const was = q.was || 'drawing', Was = was[0].toUpperCase() + was.slice(1)
   const frame = slider(
     make('img', { src: large(drawing), alt: `Original ${was}. ${q.caption}`, loading: 'lazy' }),
-    make('img', { src: large(model), alt: `The same view of the reconstruction.`, loading: 'lazy' }),
-    Was, 'Reconstruction', `How much of the ${was} is uncovered, in per cent`)
+    make('img', { src: large(model), alt: `The same view of our model.`, loading: 'lazy' }),
+    Was, 'Our model', `How much of the ${was} is uncovered, in per cent`)
   $('img', frame).addEventListener('load', e => { frame.style.setProperty('--r', e.target.naturalWidth / e.target.naturalHeight) })
   // First whole in the window, clock and kerb together. Then, for whoever wants it, as wide as the page.
   const wider = make('button', { class: 'wider', type: 'button', onclick: () => { wider.textContent = frame.classList.toggle('full') ? 'Fit to the window' : 'Full width' } }, 'Full width')
-  box.append(make('h2', {}, `${Was} and reconstruction`), make('figure', {}, frame, make('figcaption', {}, `${q.caption} ${q.credit}. `, wider)))
-  box.setAttribute('aria-label', $$('.pair-frame', box).length > 1 ? 'Comparisons' : `${Was} and reconstruction`)
+  box.append(make('h2', {}, `${Was} and model`), make('figure', {}, frame, make('figcaption', {}, `${q.caption} ${q.credit}. `, wider)))
+  box.setAttribute('aria-label', $$('.pair-frame', box).length > 1 ? 'Comparisons' : `${Was} and model`)
   box.hidden = false
 }
 
@@ -395,7 +395,7 @@ function openEntry(p) {
   const i = places.indexOf(p), last = places[(i + places.length - 1) % places.length], next = places[(i + 1) % places.length]
   const fact = (t, d) => d && make('div', {}, make('dt', {}, t), make('dd', {}, d))
   const frame = make('div', { class: p.map ? 'frame' : 'frame low' }, locator(p, 9 / 16, 420))
-  const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': 'Drawing and reconstruction' })
+  const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': 'Drawing and model' })
   const stills = make('section', { class: 'stills wide', hidden: true, 'aria-label': 'Pictures' })
   const old = make('section', { class: 'originals wide', hidden: true, 'aria-label': 'From the archives' })
   const sources = p.sources.flatMap(({ text, url }, n) => [n ? '; ' : '', make('a', { href: url, target: '_blank', rel: 'noopener' }, text)])
@@ -419,8 +419,7 @@ function openEntry(p) {
           make('div', { class: 'prose' }, ...p.text.map(t => make('p', {}, t))),
           p.more && make('p', { class: 'more' }, make('a', { href: p.more.url, target: '_top' }, p.more.text)),
           make('div', { class: 'basis' },
-            make('div', {}, make('h2', {}, 'What it rests on'), make('p', {}, p.rests)),
-            make('div', {}, make('h2', {}, 'What is inferred'), make('p', {}, p.inferred))),
+            make('div', {}, make('h2', {}, 'Drawings and photographs used'), make('p', {}, p.rests))),
           make('p', { class: 'sources' }, 'Sources: ', ...sources, '.'))),
       old, pair, stills,
       make('nav', { class: 'turn wide', 'aria-label': 'Other buildings' }, turn(last, 'Previous', art('left')), turn(next, 'Next', art('right')))))

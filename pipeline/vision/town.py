@@ -558,6 +558,7 @@ def lines():
             group.objects.link(bpy.data.objects.new("16 • Line • " + o.name, me))
         bpy.data.objects.remove(o, do_unlink=True)
     group.objects.link(irons(turn, move))
+    return Matrix.Translation(move) @ Matrix(turn.tolist()).to_4x4()
 
 
 def irons(turn, move):
@@ -622,13 +623,14 @@ def irons(turn, move):
 CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
 
 
-MARKET_PLAN = [(2708.3, -3862.4), (2724.4, -3862.4), (2737.9, -3856.6), (2751.4, -3853.0), (2747.8, -3828.2), (2744.8, -3826.0), (2732.8, -3828.4), (2719.4, -3829.4), (2706.9, -3833.2)]
+MARKET_PLAN = [(2708.6, -3831.2), (2725.8, -3828.2), (2741.6, -3825.0), (2744.1, -3825.4), (2745.8, -3827.5), (2749.0, -3838.4), (2752.8, -3853.1), (2752.5, -3855.6), (2751.4, -3856.7), (2750.1, -3857.2),
+               (2729.3, -3859.6), (2723.2, -3861.4), (2712.5, -3862.5), (2709.0, -3851.0), (2707.0, -3843.0), (2707.3, -3833.0)]
 MARKET_WAS = 4.10   # its level in the island file, taken from the satellite
 
 
 def market():
     """The market and its neighbours came from an earlier study with flat colours. Give each one a real surface."""
-    lines()
+    place = lines()
     old = {m.name: m for m in bpy.data.materials if m.name.startswith(("Market • ", "Portolago • ", "Island • ground"))}
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
@@ -670,7 +672,13 @@ def market():
             o.data.vertices.foreach_set("co", v.ravel())
             o.data.update()
     bpy.context.view_layer.update()
-    fronts.build(group, Matrix(moves.PLACES["market"]), fronts.looks(new))
+    # From its own plan to the map, down to the street with the rest. The cameras, the flag and the photographs all rely on moves.MARKET being the same.
+    place = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ place
+    off = max((place @ Vector(p) - Matrix(moves.MARKET) @ Vector(p)).length for p in ((0, 0, 0), (-22, -15, 20), (15, 15, 0)))
+    print("MARKET stands", round(off, 4), "m from where the photographs have it", flush=True)
+    if off > 0.02:
+        raise SystemExit("The market has moved. Solve moves.MARKET again before building on it.")
+    fronts.build(group, place, fronts.looks(new))
     whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -1047,16 +1055,17 @@ def furnish(net, top, group, sights=(), walks=()):
         put(held(life.bicycle(*how)), group, x, y, top(x, y), radians(turn))
     ring = held(life.palm_ring())
     put(ring, group, *PALMS[0][:2], top(*PALMS[0][:2]))
-    # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden with a clipped hedge some four
-    # metres in from its kerb. The air photograph of 1940 has the shops of Via Querini on its south side, and the hedge there gone; so the
-    # shops are given and only the hedge along the north. That this part still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
-    way = [Vector(q) for q in ((2762.4, -3822.5), (2766.7, -3820.9), (2772.2, -3819.1), (2789.0, -3815.2))]
+    # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden behind clipped hedges. By the air
+    # photograph of 1940 three houses stand on its south and west sides, and both hedges are gone. The houses are given, and the hedge along the north,
+    # where the picture of 1936 has it. That this one still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
+    way = [Vector(q) for q in ((2768.2, -3824.4), (2771.9, -3823.3), (2776.3, -3822.75), (2789.0, -3820.0))]
     for k, (a, b) in enumerate(zip(way, way[1:])):
         p = a - (b - a).normalized() * 0.45
         put(held(life.hedge((b - p).length + 0.45, 1.17, 0.95, seed=3 + 7 * k)), group, p.x, p.y, top(a.x, a.y), atan2(b.y - a.y, b.x - a.x))
-    put(held(life.hedge(1.50, 1.36, 1.40, seed=61, bend=0.42)), group, 2761.75, -3822.75, top(2761.75, -3822.75), 0.36)
-    # The tall tree with the round head stands on the footpath opposite the east gate, in the photograph from the south-east and in that from the air.
-    put(held([clipped.headed()]), group, 2761.0, -3841.5, top(2761.0, -3841.5))
+    put(held(life.hedge(1.50, 1.36, 1.40, seed=61, bend=0.42)), group, 2766.8, -3824.9, top(2766.8, -3824.9), 0.29)
+    # The tall tree with the round head stands in the same garden, opposite the east gate. The lines of sight of three photographs, two from the street and
+    # one from the air, pass within a metre of this place. It is 9.3 m high there, with 5.4 m of bare stem.
+    put(held([clipped.headed()]), group, 2766.1, -3847.4, top(2766.1, -3847.4), size=(0.886,) * 3)
     palms(top, group)
     print("FURNISHED", len(spots), "drums", len(shine), "lamps", len(CARS), "cars", flush=True)
     return shine
@@ -1069,14 +1078,14 @@ def clear_of_market(court=None):
     tree = tree_of([o for o in market if o.type == "MESH" and "canopy" in o.name and "Line" not in o.name])
 
     def outside(p):
-        hit = (np.hypot(*(p[:, :2] - centre).T) < 14.45) & (p[:, 2] < 8.5)
+        hit = (np.hypot(*(p[:, :2] - centre).T) < 14.45 * moves.RING) & (p[:, 2] < 8.5)
         for i in np.flatnonzero(~hit & (p[:, 2] < 6.2)):
             x, y = p[i, :2]
             hit[i] = any(tree.ray_cast(Vector((x + a, y + b, 6.6)), Vector((0, 0, -1)), 1.6)[0] for a, b in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
         return hit
 
-    def inside(p):   # the opening in the roof is twelve metres across, and the roof lies about three and a half to six metres up
-        return (np.hypot(*(p[:, :2] - centre).T) > 5.75) & (p[:, 2] < court[2] + 7.0)
+    def inside(p):   # the opening in the roof was drawn twelve metres across, and the roof lies about three and a half to six metres up
+        return (np.hypot(*(p[:, :2] - centre).T) > 5.75 * moves.RING) & (p[:, 2] < court[2] + 7.0)
 
     return inside if court is not None else outside
 
@@ -1211,7 +1220,7 @@ LIGHTS = dict(
     cinema=[(-7.0, 33.4, 4.2, 1900, 0.2), (-10.8, 33.0, 4.2, 1500, 0.2), (-7.9, 37.6, 4.6, 700, 0.2), (2.1, 30.0, 3.4, 130, 0.15), (2.0, 20.0, 3.4, 130, 0.15)],
     hotel=[(39.5, 2.4, 8.7, 320, 0.2), (33.0, -3.2, 3.3, 300, 0.2), (21.0, -4.0, 3.3, 420, 0.2), (39.6, 2.6, 3.2, 180, 0.15), (28.0, 3.0, 3.1, 120, 0.15), (17.0, 3.0, 3.1, 120, 0.15), (40.0, -11.0, 7.6, 160, 0.12), (24.0, -3.0, 7.4, 150, 0.12)],
     townhall=[(36.6, 26.0, 3.3, 260, 0.2), (31.0, 25.5, 7.6, 220, 0.2)],
-    market=[(-20.5, -9.2, 3.7, 420, 0.12), (-14.4, -11.4, 3.7, 380, 0.12), (-17.4, -4.7, 13.4, 900, 0.12)],
+    market=[(-21.1, -9.6, 3.7, 420, 0.12), (-15.0, -11.8, 3.7, 380, 0.12), (-18.0, -5.1, 13.4, 900, 0.12)],
 )
 
 

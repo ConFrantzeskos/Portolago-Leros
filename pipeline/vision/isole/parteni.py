@@ -27,7 +27,7 @@ import stage
 import materials as M
 from gonia import begin, end
 from kit import Path, casement, ledge, rect
-from merikia import concrete, lamp, sentry, track, wagon
+from merikia import concrete, lamp, pose, sentry, smooth, track, wagon
 
 AT, TURN = (-1480.0, 2330.0), 4.0
 # West end, south side, length, depth, floor, eaves
@@ -35,7 +35,10 @@ MINES = dict(x=-32.3, y=8.9, l=83.0, d=17.0, z=5.70, high=5.20, bays=20, words="
 NETS = dict(x=-27.5, y=-23.8, l=49.0, d=18.0, z=4.10, high=5.90, bays=12, words="DEPOSITO OSTRUZIONI", number="2")
 FUSES = dict(x=68.0, y=-2.3, l=16.0, d=34.0, z=6.75, high=3.70, bays=4, words="DETONATORI", number="3")
 RAIL = [(-94.0, 26.0), (-84.0, 8.5), (-66.0, 0.2), (-44.0, -0.9), (-20.0, 0.6), (10.0, 1.6), (40.0, 1.6), (60.0, 1.6)]
-BRANCH = [(-66.0, 0.2), (-54.0, 3.0), (-44.0, 11.0), (-37.0, 16.2), (-28.0, 17.4), (-10.0, 17.4)]
+# Leaves the main line on its own curve: 18 metres of radius to the left, a straight, and 18 to the right.
+BRANCH = [(-68.10, 0.73), (-65.17, 0.20), (-62.19, 0.16), (-59.24, 0.61), (-56.41, 1.55), (-53.77, 2.93), (-51.40, 4.74), (-49.34, 6.59), (-47.28, 8.45), (-45.21, 10.30),
+          (-43.15, 12.16), (-41.00, 13.96), (-38.59, 15.44), (-35.99, 16.52), (-33.24, 17.18), (-30.42, 17.40), (-27.50, 17.40), (-24.59, 17.40), (-21.67, 17.40), (-18.75, 17.40),
+          (-15.83, 17.40), (-12.92, 17.40), (-10.00, 17.40)]
 
 
 def yard(x, y):
@@ -278,13 +281,14 @@ def goods():
     return dict(mine=made("Mine", mine), primed=made("Mine in red lead", lambda o: mine(o, "lead")), float=made("Net float", float_), white=made("White net float", lambda o: float_(o, "pale")), plain=made("Plain net float", lambda o: float_(o, "grey", False)), old=made("Old net float", lambda o: float_(o, "rust", False)), chain=made("Chain", chain), chain2=made("Chain, second heap", lambda o: chain(o, 9, 4, (-2.9, 1.1))), chain3=made("Chain, small heap", lambda o: chain(o, 14, 2, (1.9, 1.3))), anchor=made("Anchor", anchor), drum=made("Drum", drum))
 
 
-def lay(s, key, x, y, z, turn=0.0, tilt=0.0):
-    """Stand a linked copy of one of the goods in the yard. A float that has rolled turns about its own middle and stays on the ground."""
+def lay(s, key, x, y, z, turn=0.0, tilt=0.0, on=Matrix()):
+    """Stand a linked copy of one of the goods in the yard. A float that has rolled turns about its own middle and stays on the ground.
+    on: the pose of the truck it stands on, if it stands on one."""
     middle = Matrix.Translation((0, 0, 0.44)) if key in ("float", "plain", "white", "old") else Matrix()
     for q in goods()[key]:
         c = bpy.data.objects.new(q.name, q.data)
         s.group.objects.link(c)
-        c.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ middle @ Matrix.Rotation(radians(tilt), 4, "X") @ middle.inverted()
+        c.matrix_world = on @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ middle @ Matrix.Rotation(radians(tilt), 4, "X") @ middle.inverted()
 
 
 def fence(o, line, up):
@@ -365,8 +369,9 @@ def scene(view=None):
     for g in stores:
         s.put(shed(g)[0], g["x"], g["y"], g["z"])
     o = begin("Yard", **concrete(), rail=M.paint("Rail brown", "6a5646", 0.8, 0.3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "stadium_limestone_gravel_floor", "8a8071", 1.2, 1.6, 0.015, 1.4), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
-    track(o, RAIL, up)
-    track(o, BRANCH, up)
+    drawn = [smooth(q, 0.35) for q in (RAIL, BRANCH)]
+    main = track(o, RAIL, up, others=[drawn[1]], later=[False])
+    track(o, BRANCH, up, others=[drawn[0]], later=[True])
     railhead(o, RAIL, up, 5)
     railhead(o, BRANCH, up, 9)
     for x, y in ((-22.0, -4.4), (-6.0, 5.9), (24.0, -2.6), (56.0, 6.0)):
@@ -398,12 +403,11 @@ def scene(view=None):
         lay(s, "anchor", -48.6 + i * 1.75, -10.6, up(-47, -10.6), 90 + r.uniform(-5, 5))
     for x, y, t in ((-42.2, -6.4, 14), (-40.6, -6.0, 8), (-41.3, -8.0, 95)):
         lay(s, "drum", x, y, up(x, y) - 0.01, t)
-    line = np.array(RAIL)
     for x, load, seed in ((-49.0, 0, 3), (-46.4, 0, 5), (14.0, 1, 7)):
-        y = float(np.interp(x, line[:, 0], line[:, 1]))
-        s.put(wagon(load, seed)[0], x, y, up(x, y), turn=0 if x > 0 else 1)
-        if not load:
-            lay(s, "mine", x, y, up(x, y) + 0.47, 0)
+        stand = pose(*main, main[0][int(np.abs(main[0][:, 0] - x).argmin())])
+        s.put(wagon(load, seed)[0], pose=stand)
+        if not load:                                         # a mine on the boards of the truck
+            lay(s, "mine", 0, 0, 0.492, on=stand)
     s.put(sentry()[0], -77.5, 7.6, high(-77.5, 7.6) - 0.02, turn=-64)
     lorry = life.cars(["truck grey"])["truck grey"]
     for q in lorry:

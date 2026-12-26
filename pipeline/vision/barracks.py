@@ -88,10 +88,10 @@ VIEWS = dict(
     corridor=dict(_am, at=(10.4, 7.30, 2.38), to=(30.0, 7.62, 2.12), lens=26, stops=2.8, day="1939-02-10", hour=11.0),
     dormitory=dict(_am, at=(-2.75, 2.35, 13.0), to=(-10.2, 5.2, 12.55), lens=22, stops=1.9, day="1939-02-10", hour=12.25),
     beds=dict(_am, at=(-10.6, 2.6, 12.75), to=(-5.2, 5.4, 12.2), lens=28, stops=1.9, day="1939-02-10", hour=12.25),
-    back=dict(_am, at=(38.0, 62.0, 4.2), to=(2.0, 14.7, 7.4), lens=30, hour=15.5, day="1938-05-21"),
+    back=dict(_am, at=(38.0, 62.0, 4.2), to=(2.0, 14.7, 7.4), lens=30, hour=17.6, day="1938-06-10"),
     # The camera of the parade photograph, solved, falls inside house no. 29 (gonia.py) at the height of its upper windows, so the photographer probably stood at one.
     # Ours stands 7.55 m further on, just outside that wall, with the lens shortened to match.
-    parade=dict(_am, at=(50.71, 107.19, 6.75), to=(-1.66, 49.1, 4.96), lens=45.4, hour=15.5, day="1938-05-21"),
+    parade=dict(_am, at=(50.71, 107.19, 6.75), to=(-1.66, 49.1, 4.96), lens=45.4, hour=17.6, day="1938-06-10"),
     # The same outlook for the page, clear of that house's own roof, wide enough to take in the drain, and in the early sun that reaches the back of the barracks in June.
     window=dict(_am, at=(48.2, 104.4, 6.9), to=(4.0, 49.0, 4.7), lens=32, hour=7.0, day="1938-06-10"),
     air=dict(_am, at=(52, -52, 34), to=(0, 6, 5), lens=35),

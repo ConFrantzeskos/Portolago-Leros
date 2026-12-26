@@ -495,7 +495,7 @@ def door_arch(o, path, s, z, w, spring):
 
 def warehouse():
     o = begin("Il Grande Magazzino", metal=M.paint("Grey steelwork", "5b6466", 0.5, 0.5), sheet=M.paint("Zinc roof sheet", "a3a59f", 0.5, 0.75), timber=M.boards("Gate boards", "wood_table_001", "5f6f66", 0.55),
-              crate=M.boards("Crate boards", "wood_table_001", "a98a5e", 0.7), cement=M.surface("Cement floor", "plastered_wall_04", "a9a292", 0.6, 0.3, 0.003))
+              crate=M.boards("Crate boards", "wood_table_001", "a98a5e", 0.7), new=M.timber("Packing deal, new", "b3966a"), old=M.timber("Packing deal, weathered", "94836a", 0.85), cement=M.surface("Cement floor", "plastered_wall_04", "a9a292", 0.6, 0.3, 0.003))
     o.mats.update(wall=M.plaster("Store render", "e9e1cf"), trim=M.plaster("Store dressings", "ddd0b4", grain=0.6, dust=0.35), base=M.plaster("Store dado", "cdbd9b", dust=0.7), ochre=M.plaster("Ochre lintel", "d9bf8c", grain=0.6, dust=0.3))
     W, L, E, R = 8.0, 75.0, 7.10, 8.75
     front = Path.poly([(-W, 0), (W, 0)])
@@ -653,31 +653,34 @@ def warehouse():
         while y < L - 5:
             w, d, h = rnd.uniform(1.0, 1.5), rnd.uniform(0.8, 1.2), rnd.uniform(0.6, 0.9)
             for t in range(rnd.choice((1, 2, 2, 3))):
-                crate(o, s * (W - 1.6) + rnd.uniform(-0.12, 0.12), y + rnd.uniform(-0.04, 0.04), 0.013 + t * (h + 0.004), w, d, h)
+                crate(o, s * (W - 1.6) + rnd.uniform(-0.12, 0.12), y + rnd.uniform(-0.04, 0.04), 0.013 + t * (h + 0.001), w, d, h, rnd.choice(("new", "new", "old")))
             y += d + (rnd.uniform(0.15, 0.5) if rnd.random() < 0.7 else rnd.uniform(1.8, 3.5))
     # Paved apron towards the quay.
     o.plinth.slab(box(-W - 1.0, -2.2, W + 1.0, -0.05), -0.2, 0.0, "stone")
     return end(o)
 
 
-def crate(o, x, y, z, w, d, h):
-    """A boarded crate with corner battens."""
+def crate(o, x, y, z, w, d, h, wood):
+    """A boarded crate with corner battens, on two runners."""
     b = o.inner
     b.cube(x - w / 2 + 0.02, y - d / 2 + 0.02, z + 0.03, x + w / 2 - 0.02, y + d / 2 - 0.02, z + h - 0.025, "eaves")
     n = max(3, int(h / 0.16))
     for i in range(n):
         a, c = z + 0.03 + (h - 0.055) * i / n + 0.005, z + 0.03 + (h - 0.055) * (i + 1) / n - 0.005
-        b.cube(x - w / 2, y - d / 2, a, x + w / 2, y - d / 2 + 0.019, c, "crate")
-        b.cube(x - w / 2, y + d / 2 - 0.019, a, x + w / 2, y + d / 2, c, "crate")
-        b.cube(x - w / 2, y - d / 2 + 0.02, a, x - w / 2 + 0.019, y + d / 2 - 0.02, c, "crate")
-        b.cube(x + w / 2 - 0.019, y - d / 2 + 0.02, a, x + w / 2, y + d / 2 - 0.02, c, "crate")
+        b.cube(x - w / 2, y - d / 2, a, x + w / 2, y - d / 2 + 0.019, c, wood)
+        b.cube(x - w / 2, y + d / 2 - 0.019, a, x + w / 2, y + d / 2, c, wood)
+        b.cube(x - w / 2, y - d / 2 + 0.02, a, x - w / 2 + 0.019, y + d / 2 - 0.02, c, wood)
+        b.cube(x + w / 2 - 0.019, y - d / 2 + 0.02, a, x + w / 2, y + d / 2 - 0.02, c, wood)
     m = max(4, int(d / 0.17))
     for i in range(m):
-        b.cube(x - w / 2, y - d / 2 + d * i / m + 0.004, z + h - 0.024, x + w / 2, y - d / 2 + d * (i + 1) / m - 0.004, z + h, "crate")
+        b.cube(x - w / 2, y - d / 2 + d * i / m + 0.004, z + h - 0.024, x + w / 2, y - d / 2 + d * (i + 1) / m - 0.004, z + h, wood)
     for i in (-1, 1):
         for j in (-1, 1):
             cx, cy = x + i * (w / 2 - 0.05), y + j * (d / 2 + 0.011)
-            b.cube(cx - 0.045, cy - 0.010, z, cx + 0.045, cy + 0.010, z + h - 0.03, "crate")
+            b.cube(cx - 0.045, cy - 0.010, z, cx + 0.045, cy + 0.010, z + h - 0.03, wood)
+    for i in (-1, 1):
+        cx = x + i * (w / 2 - 0.16)
+        b.cube(cx - 0.04, y - d / 2, z, cx + 0.04, y + d / 2, z + 0.034, wood)
 
 
 def steel(o, path, s, z, w, h, cols, rows, d=-0.2, mat="steelbar"):

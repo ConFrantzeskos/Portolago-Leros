@@ -23,7 +23,21 @@ def frame(x, y, z, turn):
     return [[c, -s, 0, x], [s, c, 0, y], [0, 0, 1, z], [0, 0, 0, 1]]
 
 
-PLACES = dict(grid=GRID, market=frame(2733.4, -3842.8, 1.80, 17.1))
+PLACES = dict(grid=GRID, market=frame(2733.4, -3842.8, 1.80, 17.1))      # the sheet on which the market's cameras were set out by eye
+# Where the building itself stands, from its own plan to the map: solved on two photographs of the 1930s, the survey and the roofs from the air. town.py
+# checks the model against it. RING: how much wider the ring was built than drawn (asbuilt.py). The cameras inside it moved out with it.
+MARKET = [[0.983127, -0.182922, 0, 2733.4265], [0.182922, 0.983127, 0, -3842.8369], [0, 0, 1, 2.1163], [0, 0, 0, 1]]
+RING = 1.058
+
+
+def on_sheet(x, y, z):
+    """A point of the market's plan, as built, on the sheet its cameras use."""
+    p = [sum(MARKET[i][j] * q for j, q in enumerate((x, y, z, 1))) for i in range(3)]
+    m = PLACES["market"]
+    d = [p[i] - m[i][3] for i in range(3)]
+    return tuple(round(sum(m[i][j] * d[i] for i in range(3)), 3) for j in range(3))
+
+
 BAY = [(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)]
 TOWN = [(0, (2760, -4180, 1.0), (2735, -3900, 9.0), 85)]
 
@@ -42,8 +56,8 @@ def drift(at, to, lens, by=(0.0, 0.0, 0.0), seconds=8.0):
 
 
 def ring(radius, start, end, look, z=1.6, up=1.5, lens=24, seconds=10.0, n=5):
-    """Walk round the market ring, looking across it. Angles run from east towards north."""
-    out = []
+    """Walk round the market ring, looking across it. Angles run from east towards north. The radius is that of the plan."""
+    out, radius = [], radius * RING
     for i in range(n):
         a = radians(start + (end - start) * i / (n - 1))
         b = a + radians(look)
@@ -125,13 +139,13 @@ EXTRA = [
     shot("school-3-fan", "school", 8, [(0, (60.8, 7.2, 1.65), (53.3, 17.2, 1.6), 28), (8, (57.4, 10.4, 1.65), (52.0, 17.6, 1.5), 28)], 14.2, "1939-03-07", sky="blue"),
     shot("school-5-row", "school", 9, [(0, (4.0, -8.6, 1.65), (28, 5, 3.6), 28), (9, (11.5, -7.6, 1.65), (34, 5, 3.9), 28)], 15.6, "1939-03-21", sky="blue"),
     shot("market-1-tower", "market", 9, [(0, (-31.9, 27.6, 1.5), (-16.2, -3.6, 10.6), 24), (9, (-26.8, 25.6, 1.5), (-16.0, -4.7, 11.0), 24)], 16.2, "1939-03-21", sky="blue"),
-    shot("market-2-loggia", "market", 9, [(0, (-14.4, -11.16, 1.65), (-24.4, -10.45, 2.0), 26), (9, (-18.6, -11.0, 1.65), (-26.0, -9.0, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
+    shot("market-2-loggia", "market", 9, [(0, (-15.04, -11.51, 1.65), (-25.04, -10.80, 2.0), 26), (9, (-19.24, -11.35, 1.65), (-26.64, -9.35, 1.9), 26)], 16.2, "1939-03-21", sky="blue"),
     shot("market-3-ring", "market", 10, ring(8.3, 150, 190, 176, n=7), 12.6, "1939-05-21", sky="high", count=7),
 ]
 
 
 # Shots that need twice the key pictures: fine railings or leaves close to the lens, which tear when the pictures stand further apart.
-DENSE = {"palazzina-06-bay": 2, "cinema-2-steps": 2, "lago-08": 2, "lago-13": 2, "querini-2-under-the-canopy": 2, "casarossa-2-porch": 2, "cinema-3-portico": 2}
+DENSE = {"palazzina-06-bay": 2, "cinema-2-steps": 2, "lago-08": 2, "lago-13": 2, "querini-2-under-the-canopy": 2, "casarossa-2-porch": 2, "cinema-3-portico": 2, "villa-03-gate": 2}
 
 # With the sun straight behind the lens a building looks flat. These hours bring it 20 to 60 degrees to one side.
 RAKING = {
@@ -187,13 +201,15 @@ _SIDE, _HIGH = dict(hour=16.2, day="1939-03-21", sky="blue"), dict(hour=12.6, da
 STILLS = dict(
     market={
         "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 3.0), lens=32, hour=10.2, day=DAY, sky="high"),
-        "oculus": dict(at=(7.5, 4.0, 1.55), to=(-9.5, -1.7, 11.0), lens=18, level=False, trim=0.5, hour=9.6, day=DAY, sky="high"),
-        "stalls": dict(at=(10.2, 1.7, 1.6), to=(5.2, 11.2, 1.35), lens=28, trim=0.3, **_HIGH),
-        "gate": dict(at=(1.1, 6.8, 1.6), to=(1.6, 14.0, 1.7), lens=35, trim=0.3, **_HIGH),
+        "oculus": dict(at=(7.94, 4.23, 1.55), to=(-10.05, -1.8, 11.0), lens=18, level=False, trim=0.5, hour=9.6, day=DAY, sky="high"),
+        "stalls": dict(at=(10.79, 1.80, 1.6), to=(5.50, 11.85, 1.35), lens=28, trim=0.3, **_HIGH),
+        "gate": dict(at=(1.16, 7.19, 1.6), to=(1.69, 14.81, 1.7), lens=35, trim=0.3, **_HIGH),
         "stair": dict(at=(-6.0, -23.5, 1.5), to=(-10.8, -11.6, 4.2), lens=35, hour=10.2, day=DAY, sky="high"),
-        # Where two photographers stood in the 1930s, solved from their pictures: place, direction, lens, and which part of the negative is left.
-        "north-east": dict(at=(62.6, 24.4, 1.58), to=(23.82, 14.59, 5.0), lens=78.2, slide=-0.232, level=True, hour=9.2, day=DAY, sky="high"),
-        "south-east": dict(at=(54.1, -33.8, 1.61), to=(15.89, -21.97, 5.36), lens=59.4, slide=0.434, level=True, hour=10.4, day=DAY, sky="high"),
+        # Where two photographers stood in the 1930s, solved from their pictures: place, direction, lens, and which part of the negative is left. The print of
+        # 1936 is taller than our pictures, so here it is seen a little wider. "print-1936" lies over the print itself, for the page's comparison.
+        "north-east": dict(at=on_sheet(67.817, 26.331, 2.04), to=on_sheet(22.41, 5.39, 5.02), lens=62.0, slide=0.143, level=True, hour=9.2, day=DAY, sky="high"),
+        "print-1936": dict(at=on_sheet(67.817, 26.331, 2.04), to=on_sheet(22.41, 5.39, 5.02), lens=81.9, slide=0.189, shape=0.7502, level=True, hour=9.2, day=DAY, sky="high"),
+        "south-east": dict(at=on_sheet(47.16, -25.72, 1.304), to=on_sheet(9.17, -6.58, 6.22), lens=47.0, level=True, hour=10.4, day=DAY, sky="high"),
     },
     balilla={
         "corner": dict(at=(33.5, -14.5, 1.6), to=(18.6, 0.6, 4.4), lens=30, **_SIDE),
@@ -204,12 +220,12 @@ STILLS = dict(
         "gallery": dict(at=(26.9, 0.9, 6.5), to=(26.5, 9.0, 6.2), lens=22, trim=1.5, **_SIDE),
         "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
     },
-    school={"hall": dict(trim=0.3), "stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
+    school={"hall": dict(trim=0.3), "ring": dict(trim=1.0), "stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
     townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=2.1), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
     cinema={"foyer": dict(trim=1.0)},
     customs={"hall": dict(trim=0.9), "landing": dict(trim=1.3), "rear": dict(at=(31.0, 20.5, 1.7), to=(17.5, 6.5, 3.4), lens=26), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
     regina={"hall": dict(trim=0.6), "passage": dict(trim=0.5)},
-    hospital={"hall": dict(trim=1.8), "bay": dict(hour=14.3, day="1938-04-21")},
+    hospital={"hall": dict(trim=1.8), "stair": dict(trim=1.1), "bay": dict(hour=14.3, day="1938-04-21")},
     barracks={"beds": dict(trim=1.1)},
     church={"altar": dict(trim=2.3)},
     **{"villa-03": {"a-dining": dict(trim=0.6)}, "iceworks-28": {"ice": dict(at=(9.5, -20.5, 1.65), to=(-1.0, -7.5, 2.2), lens=28)}},
@@ -282,6 +298,10 @@ def eyes(sites):
                 if s["shot"].startswith("lago") and far > 35:
                     b = tuple(p + (q - p) * 35 / far for p, q in zip(a, b))
                 yield a, b, k[3]
+    # No lamp or tree of ours before the two old photographers' cameras: neither picture shows one there.
+    m = PLACES["market"]
+    for v in (STILLS["market"][k] for k in ("north-east", "south-east")):
+        yield *(tuple(sum(m[i][j] * v[p][j] for j in range(3)) + m[i][3] for i in range(3)) for p in ("at", "to")), v["lens"]
 
 
 def walks(sites):

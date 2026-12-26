@@ -362,7 +362,7 @@ img.ink{mix-blend-mode:multiply;background:none}
 .entry-text .prose p+p{margin-top:1em}
 .more{margin-top:1.3em;font-size:17px}
 .more a{color:var(--red)}
-.basis{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap);margin-top:clamp(36px,3.6vw,64px);max-width:62em}
+.basis{display:grid;grid-template-columns:1fr;gap:28px var(--gap);margin-top:clamp(36px,3.6vw,64px);max-width:62em}
 .basis h2{font-size:25px;line-height:1.2;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:8px}
 .basis p{max-width:34em}
 .sources{margin-top:30px;font-size:14px;color:var(--muted);max-width:62em}

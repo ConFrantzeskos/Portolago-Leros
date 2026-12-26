@@ -3,7 +3,7 @@
 Each entry gives a camera move in the coordinates of one building ("grid" is the town map), the hour, who walks where,
 and the words with the seconds at which they show. text is a list of (from, to, words, facts)."""
 
-from math import cos, pi, radians, sin
+from math import cos, hypot, pi, radians, sin
 
 NOT_CAMERA = ("gloss", "cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under", "of", "skip")
 
@@ -99,7 +99,7 @@ COOL = dict(warmth=-1.1, colour=0.62)
 W1, W2, W3, W4 = "16_15", "07_01", "08_01", "12_01"
 
 # The market's fixed frame: inside the ring, looking along it to the south gate. People cross from the garden and go out into the light.
-RING = [(0, (-7.0, -7.4, 1.45), (1.0, -11.4, 2.05), 27)]
+RING = [(0, (-7.41, -7.83, 1.45), (1.06, -12.06, 2.05), 27)]
 
 
 def through(*people, start=0.0):
@@ -148,8 +148,8 @@ FILM = [
     dict(shot="lago-12", site="market", seconds=8, keys=[(0, (-8.5, -34.0, 0.55), (-17.2, -8.0, 9.6), 24), (8, (-8.9, -33.0, 0.55), (-17.2, -8.0, 9.6), 24)], hour=10.3, sky="high", count=2,
          cast=[dict(who="soldier", take=W1, path=[(-4, -25), (-16, -23)]), dict(who="soldier2", take=W2, path=[(-3.4, -24.2), (-15.4, -22.2)], start=.5), dict(who="wife_white", take=W4, path=[(-22, -24.5), (-11, -25.5)]), dict(who="girl", take=W3, path=[(-22.8, -25.2), (-11.8, -26.2)], start=.3)],
          text=[(1, 6.5, "The market was finished in 1936. Its clock tower holds a water tank.", "F22")]),
-    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.2, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=0.3, count=8, floor=2.12, gloss=0.6,
-         cast=[dict(who="she", take="16_31", path=[(10.2 * cos(radians(a)), 10.2 * sin(radians(a))) for a in range(218, 290, 4)])],
+    dict(shot="lago-13", site="market", seconds=12, keys=round_ring(10.79, 196, 262, 30, 1.32, 1.5, 22, 12, 8), hour=10.9, sky="high", trim=0.3, count=8, floor=2.12, gloss=0.6,
+         cast=[dict(who="she", take="16_31", path=[(10.79 * cos(radians(a)), 10.79 * sin(radians(a))) for a in range(218, 290, 4)])],
          text=[(1.5, 8.5, "Sixteen columns stand round a garden and a circle of sky twelve metres across.", "F25")]),
     dict(shot="lago-14", site="market", seconds=7, keys=RING, hour=11.6, sky="high", trim=0.8, count=1, floor=2.12, gloss=0.6,
          cast=through(("sailor_navy", W1, 1.6, 0.0), ("sailor_navy_tall", W2, 1.3, 0.75), ("airman", W3, -1.6, 0.2), start=0.6)
@@ -231,6 +231,10 @@ FILM = [
 # means. What runs, sails, flies or is parked stays in, except a car
 # that would pass near enough to show an empty seat.
 PEOPLE = False
+for s_ in FILM:          # the ring was built wider than it was drawn, and the paths inside it were set out on the drawing
+    for c_ in s_.get("cast", []) if s_.get("site") == "market" and s_["shot"] != "lago-13" else []:
+        if "path" in c_ and not c_.get("ring"):
+            c_.update(ring=True, path=[(x * 1.058, y * 1.058) if hypot(x, y) < 14.8 else (x, y) for x, y in c_["path"]])
 CAST = {s["shot"]: list(s.get("cast", [])) for s in FILM}   # kept for plates.py, so that somebody else can put the people in
 if not PEOPLE:
     for s in FILM:

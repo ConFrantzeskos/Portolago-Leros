@@ -1,6 +1,6 @@
 # The free walk: a trial in Unreal
 
-26 December 2026. The owner has opened an Epic Games account, is signed in on the M5 (in Chrome), and has downloaded Unreal there. So the trial in `pipeline/vision/FREE_WALK.md` can begin. **It comes after the first version of the page.** The M5's screen chip belongs to the page's pictures until they are done.
+26 December 2026. The owner has opened an Epic Games account and is signed in on the M5 (in Chrome). **The engine itself is now fully downloaded there**, so step 0 is a short one: see that it opens and draws. So the trial in `pipeline/vision/FREE_WALK.md` can begin. **It comes after the first version of the page.** The M5's screen chip belongs to the page's pictures until they are done.
 
 ## What the trial has to answer
 
@@ -44,7 +44,7 @@ You are both on the same Mac, and it draws pictures day and night. So:
 
 **0. Does it open, and what can it do on this Mac?** (`evidence/unreal.md`)
 
-The launcher is not yet the engine: the engine is installed from the launcher's *Unreal Engine* tab. Say which version is there, how much disk is left after it, which macOS and Xcode the Mac has against what Epic asks, and whether an empty project opens and draws. If the engine itself is missing and there is room for it, install it from the launcher, the version Epic calls current, without optional platforms. If there would be less than 100 GB free afterwards, ask the owner first, because the renderer needs room too.
+The owner says the engine is fully downloaded. Say which version is there, how much disk is left after it, which macOS and Xcode the Mac has against what Epic asks, and whether an empty project opens and draws. If the engine itself is missing and there is room for it, install it from the launcher, the version Epic calls current, without optional platforms. If there would be less than 100 GB free afterwards, ask the owner first, because the renderer needs room too.
 
 Then read Epic's own pages for that version, and quote them with their addresses. The builder's machine cannot reach them. What we have so far is only what a search engine shows of Epic's page on macOS: Lumen in software from the M1, Lumen with ray tracing "experimental" and Nanite "beta" from the M2. Settle:
 

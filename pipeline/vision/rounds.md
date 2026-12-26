@@ -12,11 +12,67 @@ The owner has asked for the highest quality that can be had, however long it tak
 - Look at every finished picture at full size, beside a photograph of a real place like it. If it would not pass as a photograph, say why and make it again once the cause has been put right. No picture goes on the page only because it is finished.
 - If memory or time makes a setting impossible, say so with the figures. Do not lower it quietly.
 
-Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
+The town is ready. Finished pictures may start in the order given below.
 
-## New: the ground of the town, its roofs and its shelves
+## New: the town is ready to build, and the page comes first
 
-**The town: do not build it yet.** What follows is in the code and is being looked at here in a test town. The line that lets you will stand at the top of this file.
+**Build it now**, from this commit, as in section 5 of `SECOND_MACHINE.md`. **Fetch first**, with the command in section 4: there is one new scan, `brown_mud_dry`. 
+
+**The page comes before everything else now.** The owner wants a first version of the site up soon, with the stories, the archive pictures and new photographs of every building, and the films marked "coming soon". So, in this order:
+
+0. **First, today's page.** The owner has looked at it and wants the newest and best pictures you have on it, and none from the first round. So before anything else: fetch, then run `pack.py out out/page` with the drafts you already have of town 15, leaving out the ones on your list of faults. All the words are new as well. In one of the old pictures a bicycle leans on its stand with its front wheel straight, which the owner has now pointed out twice. No bicycle in the model does that any more, so take every picture that shows one like it off the page.
+1. **The page's pictures, as drafts:** `farm.py town/town.blend out photos samples=128`, after moving the old `out/views` and `out/stills` aside, because it keeps what it finds. They come in the order the page needs them: the story first, then the best view of each building, then the second of each, and so on. Look at each at full size and write down every fault, with the shot's name and where in the frame.
+2. **The same pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. Start it as soon as the drafts of the story and the first two views of each building have been looked at, and leave it running. A picture with a fault that shows at the size of the page is left out until it is mended: move its draft and its finished file to `out/held`, so that `pack.py` does not find them.
+3. **The page:** `pack.py final out/page` whenever half a dozen new ones are done, so that the owner always finds the newest there. A finished picture replaces a draft the moment it exists. The folder `out/page` is then the site as it would go up. Codex can look at it there.
+4. **The island views**, finished (below): all but `parteni-hill`. The rocks on the far slopes changed in this commit and are being looked at here while you build the town. If something is wrong with them, a new commit will say so, so fetch once more before you start on the island.
+5. Then the raid's rough cut, B and B2 in section D, and after that all the walks at the draft setting.
+
+**You share the Mac with Unreal from now on.** The owner has downloaded it there, and Codex and Antigravity will try a free walk through the market in it (`film/site/review/unreal.md`). The screen's chip is yours until the page's pictures are done; until then they open the engine only for short steps. If you run short of memory or a picture takes twice as long as it should, say so in your notes and they close it.
+
+What you will meet for the first time:
+
+- **Streets.** Bays are cast to a line, kerbs are single stones with worn noses and their own small differences in height, dust lies along them, limewash has dropped below the walls (`paving.py`).
+- **Trees.** The scans of trees came with loose leaves and twigs, and those had been sown as trees. Seven olives in eight were a twig, and four of the six young trees before the barracks were a leaf three metres long. Olives are made leaf by leaf now (`olive.py`), the eucalyptus is half Codex's (`gum.py`), and the barracks have clipped trees after the colour slide of 1944 (`clipped.py`). The faint twig above the roof in `villa-01-corner` was one of the old ones.
+- **The market is the building as it was built.** Its street side is that of the 1930s and no longer today's (`fronts.py`): plain walls by the gate, tall bays between round columns, one long bay round each corner and a single long window in the tower. The round court is nearly six per cent wider than the plan of 1934 has it, and its lower roofs a little lower (`asbuilt.py`). Every curve at street level is a curve now, not a row of flats. Three old photographs, an air photograph of 1940, the plan and the modern survey agree on it. The cameras inside have moved out with the walls. **Any picture of the market made before this commit is out of date, `film-14`, `lago-12`, `lago-13`, `lago-14`, `lago-28`, `lago-34` and `lago-37` included.**
+- `market-north-east` and `market-south-east` stand where two of those photographers stood. `market-print-1936` and `regina-card` lie over two old photographs line for line. `photos` makes both early on, and `pack.py` cuts them to fit and sets them into the page's sliders.
+- **Open ground** has stones of every size, up to a metre and a half where it is poor.
+- **The commander's terrace** shows its wall. A skirt of earth had hidden it.
+- **Soil.** The scan under every bit of open ground had splinters of wood in it. You saw it at the cemetery; it was everywhere.
+- **`hotel-1-square`** has a new move: the palm slides aside and uncovers door, balcony and flag.
+
+**The island, once more: 17 of the 18 views.** Your seven faults:
+
+| You saw | What it was | Now |
+| --- | --- | --- |
+| The upturned boat stood on its stem | It was laid down by hand | It settles by its weight: 33 degrees over, on its rail and its stem |
+| A pale slab through its bottom | The floorboards ran straight on where the hull closes in | They end inside the hull. Every boat in the bay had this |
+| Two nets of joints at `sangiorgio` | The quay's bays follow the water, the yard's follow the building, and nothing parted them | A flush course of stone lies between them |
+| Flat patches with dark rims on the far hill at `parteni-hill` | The invented crags on the far slopes had hard feet | Being looked at here. Leave this one view for the present |
+| Tufts in the corner stones of `merikia-tunnel` | Grass sown on the slope behind the wall came through it | Nothing is sown inside the wing walls |
+| A poppy without a stalk; mounds like wood chips | Stalks were flat and vanished edge-on; the soil was the splintery scan | Stalks have three sides; the soil is dug earth |
+| A smooth yellow lump at `lepida` | Bare ground under the end of the terrace | Thorn, mastic and stones, as on the photograph of 1933 |
+| (Codex, 145) The near truck at `parteni` on neither rail, the branch running through the main line | Trucks stood by the drawn points, rails run on the curve between them | Both axles find the rails, here and at Merikia (`merikia.pose`, after Codex). The branch leaves the main line on a curve of 18 m, and one row of sleepers carries both until they part |
+| Sleepers like a ladder at `merikia` | Ballast 25 mm too low, by my last mend | Level with their tops less a finger, and loose stones on it |
+
+**Your 85 walks and 83 views on the old town.** Every fault you named was real:
+
+| Walk | What it was | Now |
+| --- | --- | --- |
+| `customs-5-hall` | The balusters followed the handrail and took no notice of the steps | Each one finds its own tread, with a small collar at its foot |
+| `casarossa-2-porch`, saw teeth | Band and arch had different numbers of sides | Mended since town 15 |
+| `hotel-4-salone` | The firebox had the polished marble of the hearth, and the wood was three brown rods | Soot, ash, two iron firedogs and three crooked logs with bark |
+| `townhall-5-court` | The yard wall ended ten centimetres short of the store | It runs into the corner |
+| `market-2-loggia`, first 2.5 s | It began inside a pier's shadow, too near the wall | It starts further out |
+| `barracks-2-door`, black line | A stay of the signal mast, thick as an arm and without an anchor | Thin wire with bottle screws, clear of the door |
+| `hospital-2-doors`, egg-shaped globes | Too short a lens, at the edge of the picture | 28 mm already; please confirm |
+| `palazzina-06-bay`, `cinema-2-steps`, `querini-2-under-the-canopy`, `casarossa-2-porch`, `cinema-3-portico`, `villa-03-gate` | Fine rails, spokes and edges moving faster than the key pictures allow | They ask for `dense=2` themselves now (`moves.DENSE`), as `lago-08` and `lago-13` do |
+| The café's outer row, sunk or half on the road | The tables were set by a drawing of the kerb, not by the kerb | They look for level pavement. The log of the build has to say `CAFE 22 tables on level pavement` |
+| `barracks-back`, `barracks-parade` | Taken at 15:30, with the sun behind the building | Half past five on a June evening: the sun comes round to that side |
+| `store-2-inside`, `warehouse-25-nave`: crates of one grain, the upper ones afloat | One scan for every board, and nothing under a crate but its corner battens, which stood outside the one below | Every board has its own grain, some of the deal has weathered, and each crate stands on two runners |
+| `church-entrance` burnt out, `hospital-stair` and `school-ring` too dark | Exposure | 1.3 stops less for the first, about one more for the others. Please check them once more |
+| `market-3-ring`, first 5 s | Clipped shrubs in the shade, right before the camera | Being looked at here. Leave it for the present |
+
+## The ground of the town, its roofs and its shelves
 
 **The island: please make all 18 views once more, at the same size.** Your list of eight was right in every line, and most of it touched every place:
 

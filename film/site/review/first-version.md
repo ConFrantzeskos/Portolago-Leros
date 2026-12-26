@@ -4,7 +4,7 @@
 
 ## What is in it
 
-- The whole story, about 7,000 words as it stands, with the 49 archive pictures.
+- The whole story, about 6,900 words, with the 49 archive pictures. Written again in plain English on 26 December, after the owner's verdict: **the seven rules at the top of [answers.md](answers.md) come before anything below.**
 - All 19 buildings, each with new photographs made from the corrected town. No first-pass picture stays on the page.
 - All 13 places on the rest of the island, in colour.
 - The films as cards: the short, the raid and the nineteen walks. Each says what it will show, and "coming soon".
@@ -22,7 +22,7 @@ The owner decides when it goes live.
 
 ## For Antigravity
 
-Work on `film/site/index.html` and `film/site/places.json` as they stand on `claude/eloquent-lamport-3ip2o5`. Put everything in `evidence/first/`. Use as many agents as you like: one writes, another opens the sources and checks, a third reads the result aloud and strikes out what sounds written. Push each section when it is done; the builder puts them in one by one.
+Read the seven rules at the top of [answers.md](answers.md) first: where a section below asks for something they rule out, the rules win. Work on `film/site/index.html` and `film/site/places.json` as they stand on `claude/eloquent-lamport-3ip2o5`. Put everything in `evidence/first/`. Use as many agents as you like: one writes, another opens the sources and checks, a third reads the result aloud and strikes out what sounds written. Push each section when it is done; the builder puts them in one by one.
 
 ### 1. The story, line by line: `first/story.json`
 

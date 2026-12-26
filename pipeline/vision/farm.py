@@ -84,15 +84,15 @@ def stage(scene, sites):
 
 
 def one(scene, spec, t, width, samples, to):
-    """One picture, saved as light in .npz."""
-    shoot.quality(scene, width, samples)
+    """One picture, saved as light in .npz. shape is height over width, for one that has to lie over an old print."""
+    shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None)
     shoot.show(spec["name"], spec["place"])
     light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     shoot.lamps(scene, spec.get("lamps", 0.0))
     shoot.streets.wet(spec.get("wet", 0.0))
     c, o = shoot.camera_row(spec, t), shoot.camera(scene)
     o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
-    o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, 0, c[13]
+    o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, spec.get("slide", 0.0), c[13]
     shoot.focus(o, spec)
     far = shoot.passes(scene, to.parent)
     scene.frame_set(1 + round(t * 24))
@@ -180,7 +180,7 @@ def view(sites, key, name):
     q = dict(sites[key]["views"][name])
     level = q.get("level", abs(q["to"][2] - q["at"][2]) < 6)
     return dict(name=f"{key}-{name}", place=key, matrix=sites[key]["matrix"], keys=[(0, tuple(q["at"]), tuple(q["to"]), q.get("lens", 35))], seconds=1, hour=q.get("hour", 16.25), day=q.get("day", light.DAY),
-                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0))
+                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, slide=q.get("slide", 0.0), shape=q.get("shape"), trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0))
 
 
 def jobs(words, table, sites, samples):
