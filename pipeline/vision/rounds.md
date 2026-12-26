@@ -40,9 +40,9 @@ Your mends 12 to 15 are in the repository from this commit: the radio's cloth, t
 3. **The page's pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. **Start as soon as the story's drafts are good; don't wait for the last draft of the last building.** Leave it running. Pack `final` over the drafts every half dozen.
 4. **The island views, finished**, all but `parteni-hill`. Fetch before you start: `parteni` has its mines moved in this commit. The owner saw that they stood across the branch line, and was right.
 5. **The raid's rough cut**, B and B2 in the section on the raid below.
-6. **Every walk at the draft setting**, for its faults in movement: `farm.py town/town.blend out walks`, then `film`.
-7. **The raid in full**, step C, once the rough cut has been answered here.
-8. Then the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
+6. **Every walk at the draft setting** is struck off, and so are 7 and 8, for now. The owner wants an agreed storyline, storyboard and script for every film first ([films.md](../../film/site/review/films.md)): Antigravity writes, Codex draws the boards, the owner approves. The shots will change, so drawing them now is work thrown away. **What takes their place on the chip:** more of the page's photographs, then Codex's boards and rough cuts when it asks for them. It may use this machine for them after A North.
+7. *On hold:* **the raid in full**, step C. Only the five shots that the page takes a still from are wanted, finished: `lago-02 lago-05 lago-33 lago-35 raid-04` (`ALIVE` in `film/site/pictures.py`). If one picture of each is quicker than the clip, make the one picture.
+8. *On hold:* the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
 
 ### The other lane: Unreal, and whatever needs no chip
 
