@@ -22,7 +22,7 @@ What a building of Portolago has to be before anybody makes a picture of it. Eac
 | Hotel | tower without the segmental arches | the flat white tower of 1954–55 |
 | Town hall | round tower with a staff; seaward wing standing; the arms of the municipality in twelve glazed tiles | the torn end, except after 1943 |
 | Church | about 0.45 m taller than the sheets | |
-| School | five arches, flagstaff on the pier between the last two; stone base 0.75 m high to the street | |
+| School | five arches, each outlined by a dark half-round bead; rails with three bars in four of them; white walls, cement-grey copings, pale joinery; the flagstaff on the face of the high block behind the last two arches; an iron cross over the drum; stone base 0.75 m high to the street | blue windows, red vaults, yellow walls (all later paint) |
 | Sailors' barracks | 61.25 m along the quay, wings 15.07 m deep, a full second storey in the middle | the pink of 1944 as if it were proved for 1938 |
 | Caserma Regina | 67.6 m long; ten windows; street climbing 1.45 in 100 | the design of 1934 |
 | Naval hospital | four ranges round a court of 34 × 28 m | |
@@ -34,6 +34,7 @@ What a building of Portolago has to be before anybody makes a picture of it. Eac
 
 - No building here has a written record of its first colour, apart from the cinema. What we use follows photographs, layers found under later paint, and sister buildings. That stands in `inferred.md`.
 - **The town was not all white.** In black and white prints the infantry barracks and the town hall's portal are plainly darker than white. A reporter in June 1940 saw brightly coloured houses. Cream, ochre, straw, brick red and pale green belong here. Pure white is a decision and needs a reason.
+- **How to read a colour out of a black and white print.** Compare two faces with the same bearing in the same print, one of them known to be white. A round wall is the best measure, since it has every bearing. The film of the 1930s saw yellow and red darker than the eye does, so a cream that prints at half of white is a pale cream, not mustard. A print gives brightness, never hue: say so in `inferred.md`.
 - Trim is paler than the wall as a rule, and a coloured base takes the splashes of the street.
 
 ## Goes back

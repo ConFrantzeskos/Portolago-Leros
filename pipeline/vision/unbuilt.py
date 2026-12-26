@@ -868,8 +868,8 @@ def letter(b, path, c, s, z, w, h, mat="letters", thick=0.034):
 
 def balilla_palette():
     return dict(
-        wall=M.plaster("Balilla white", "ece2cd"), inside=M.plaster("Balilla interior", "efe9dc", grain=0.5, dust=0), ochre=M.plaster("Balilla ochre", "dcae68", dust=0.25),
-        trim=M.plaster("Balilla red coping", "843f2f", rough=0.75, dust=0), kerb=M.stone("Balilla dressed stone", "d0c6b0", "b3a68c", rough=0.7),
+        wall=M.plaster("Balilla white", "ece2cd"), inside=M.plaster("Balilla interior", "efe9dc", grain=0.5, dust=0), ochre=M.plaster("Balilla cream", "eadcba", dust=0.25),
+        trim=M.plaster("Balilla cement coping", "a69f92", rough=0.85, dust=0), kerb=M.stone("Balilla dressed stone", "d0c6b0", "b3a68c", rough=0.7),
         plinth=M.plaster("Balilla plinth", "cdbf9f", grain=1.5, dust=0.5), joinery=M.paint("Balilla joinery", "3d5a50", 0.36), door=M.paint("Balilla doors", "4a5f52", 0.32),
         iron=M.paint("Balilla iron", "1d2022", 0.45, 0.4), zinc=M.paint("Balilla zinc", "8b8d8a", 0.42, 0.7), glass=M.glass(), letters=M.paint("Balilla letters", "3a3733", 0.4, 0.3),
         dark=M.terrazzo("Balilla dark terrazzo", "4a3a34", ["2f2a26", "8d8475", "6b4a3a"], 0.3), pale=M.terrazzo("Balilla pale terrazzo", "d8cdb8", ["8d8475", "f1ebdf", "ad6643"], 0.3),

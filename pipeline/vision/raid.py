@@ -342,7 +342,7 @@ def main(argv):
             touch.at(clouds, eye)
             plate = folder / "plate" / f"{f:04d}.exr"
             s.render.filepath = str(plate)
-            bpy.ops.render.render(write_still=True)
+            bpy.ops.render.render(write_still=True)          # not shoot.draw: the aircraft move between frames for the blur, and would jump back
             z, mattes = last()
             deep = layers.Deep(z, mattes, raid.things(eye))
             deep.save(folder / "deep" / f"{f:04d}.npz", eye)

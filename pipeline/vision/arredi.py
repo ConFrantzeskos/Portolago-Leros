@@ -79,7 +79,7 @@ walnut = lambda: pick("Furniture walnut", lambda f: R.veneer(f, "7d5232", 0.24))
 walnut_lying = lambda: pick("Furniture walnut lying", lambda f: R.veneer(f, "7d5232", 0.24, lying=True))
 oak = lambda: pick("Furniture oak", lambda f: R.veneer(f, "a67c4c", 0.36, lying=True))
 lino = lambda c="2f4a3c": dull("Linoleum " + c, c, 0.36, 0.05, scale=140)
-milk = lambda: pick("Furniture opal", lambda f: R.opal(f, 0.55))
+milk = lambda: pick("Lamp opal, off by day", lambda f: R.opal(f, 0.03, "d8d3c7"))
 white = lambda: enamel("White enamel", "e9e6da", 0.06, 0.0, 0.4, 0.24, 0.8)
 
 
@@ -465,7 +465,7 @@ def bilia():
     """Ponti's table lamp: a sphere of opal glass poised on a cone."""
     k = Kit()
     k.turned([(0, 0), (0.098, 0), (0.100, 0.003), (0.012, 0.262), (0, 0.264)], CHROME(), n=72)
-    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], pick("Table lamp opal", lambda f: R.opal(f, 0.06)), n=72)        # off by day
+    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], milk(), n=72)
     return k.object("Furniture and fittings • Bilia lamp", 40)
 
 
@@ -1082,6 +1082,14 @@ def hotel(group, ground, first, console, chairs=()):
     room(ponti, 32.6, -1.95, 0, 4.46 - ground, 0.62)
     room(ponti, 35.2, -4.6, 0, 4.46 - ground, 0.62)
     room(bilia, 29.70, -3.20, 0, 1.081)
+    # The desk: register, bell and inkstand towards the guest, the blotter by the clerk's hand, the keys on the rack behind. The rack's face
+    # stands 0.20 from its wall, and its pigeonholes are 0.14 apart and 0.19 high, as hotel.py sets them out.
+    import desk
+    room(desk.register, 29.72, -2.30, 267, 1.081)
+    room(desk.bell, 29.86, -2.76, 0, 1.081)
+    room(desk.inkstand, 29.63, -1.74, 94, 1.081)
+    room(desk.blotter, 29.60, -2.76, 70, 1.081)
+    room(desk.keys, 28.62, -3.75, 90, 1.32, tuple((n + 1, round(0.075 + 0.14 * (n % 5), 3), round(0.018 + 0.19 * (3 - n // 5), 3)) for n in range(19)))
     room(kentia, 36.12, -6.72, 20, 0.0, 2, 2.3, "3a4a3e")
     room(aspidistra, 28.86, -4.15, 60, 0.0, 1, "e3ddcb")
     # The dining room and the reading room: Terragni's chair in green lacquer, Ponti's lamps above the tables.

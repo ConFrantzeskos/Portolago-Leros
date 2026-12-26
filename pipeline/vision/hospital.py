@@ -52,6 +52,7 @@ SITES = {"hospital": dict(site="20", sheet=(0, 0), grid=(2222.865, -3719.658), t
                           plot=[(-36, -62), (37, -62), (37, 38), (-36, 38)], front=(-36, -62, 37, -29.6, LOW))}
 AM = dict(day="1939-03-21", hour=8.5, sky="blue")
 VIEWS = dict(
+    hero=dict(at=(17.35, -16.0, 2.05), to=(16.9, -22.0, 2.95), lens=38, day="1939-03-21", hour=9.0, sky="blue", focus=(2.8, 1.8)),
     front=dict(at=(12.6, -58.5, 1.65), to=(-1.6, -30, 4.2), lens=33, **AM),
     entrance=dict(at=(0.5, -58.0, 1.65), to=(0.5, -30.8, 4.6), lens=42, **AM),
     porch=dict(at=(19.6, -36.4, 1.6), to=(12.2, -26.8, 2.9), lens=30, **AM),

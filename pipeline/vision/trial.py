@@ -40,7 +40,7 @@ PORTALS = {"villa-03-an-bath": [((14.34, 10.72, 2.34), 0.40, 0.40, (0, -1, 0))]}
 def draw(scene, name, to):
     scene.render.filepath, scene.render.filter_size = str(to), 1.5
     t = time.time()
-    bpy.ops.render.render(write_still=True)
+    shoot.draw(scene)
     return shoot.read(to), time.time() - t
 
 

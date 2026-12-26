@@ -622,7 +622,7 @@ def main():
         shoot.lamps(s, d["lamps"])
         shoot.aim(shoot.camera(s), Matrix(), d["at"], d["to"], d["lens"], 8, True, 0.0)
         s.render.filepath = str(out / f"rifugio-{name}.exr")
-        bpy.ops.render.render(write_still=True)
+        shoot.draw(s)
         a = shoot.read(s.render.filepath)
         inside = lightcheck.kind(a, d) == "room"
         Image.fromarray(develop.develop(develop.room(a), 0.0) if inside else develop.develop(a)).save(out / f"rifugio-{name}.png")

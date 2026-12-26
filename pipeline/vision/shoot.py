@@ -164,6 +164,46 @@ def lamps(scene, on):
                 strength.default_value = m["glow"] * on
 
 
+HOME = {}           # the spot that stands at the middle of the world while a picture is drawn
+
+
+def draw(scene):
+    """Draw with the camera near the middle of the world, and put everything back.
+
+    The town lies 4.6 km from the middle of its map. There a renderer's numbers go in steps of a quarter of a millimetre, and light comes
+    through the edges of fine cloth as a lattice of white lines, or breaks up where two faces nearly meet. Near the middle the steps are
+    a thousandth of that. Found and cured by the renderer on the M5."""
+    bpy.context.view_layer.update()                                   # what was built or moved a moment ago still says it stands at the middle
+    o = scene.camera
+    at = o.matrix_world.translation.copy()
+    if "at" not in HOME or (HOME["at"] - at).length > 150:            # stay where we are for neighbours, so that the town need not be laid out again
+        HOME["at"] = Vector((round(at.x), round(at.y), 0.0))
+    here = HOME["at"]
+    # The few materials that go by the place on the map are told it
+    for tree in [m.node_tree for m in bpy.data.materials if m.use_nodes and m.node_tree] + list(bpy.data.node_groups):
+        if tree.bl_idname != "ShaderNodeTree":
+            continue
+        for n in [n for n in tree.nodes if n.bl_idname == "ShaderNodeNewGeometry" and n.outputs["Position"].is_linked]:
+            for link in list(n.outputs["Position"].links):
+                if link.to_node.name.startswith("On the map"):
+                    link.to_node.inputs[1].default_value = here
+                    continue
+                add, to = tree.nodes.new("ShaderNodeVectorMath"), link.to_socket
+                add.name, add.operation = "On the map", "ADD"
+                add.inputs[1].default_value = here
+                tree.links.new(n.outputs["Position"], add.inputs[0])
+                tree.links.new(add.outputs[0], to)
+    was = [(q, q.matrix_world.copy()) for q in scene.objects if q.parent is None]
+    back = Matrix.Translation(-here)
+    try:
+        for q, m in was:
+            q.matrix_world = back @ m
+        bpy.ops.render.render(write_still=True)
+    finally:
+        for q, m in was:
+            q.matrix_world = m
+
+
 FLYING = {}         # shot: the flags whose still cloth is out of the way while its key pictures are taken
 
 
@@ -317,7 +357,7 @@ def moving_one(scene, sites, name, spec, out):
         # A picture finished before a stop is kept, and only its distances are taken again.
         if not light_file.exists():
             r.filepath = str(light_file.with_suffix(".part.exr"))
-            bpy.ops.render.render(write_still=True)
+            draw(scene)
             os.replace(light_file.with_suffix(".part.exr"), light_file)
         focus(o, {})
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
@@ -329,7 +369,7 @@ def moving_one(scene, sites, name, spec, out):
         halves, far, r.use_border, r.use_crop_to_border, r.border_min_x, r.border_max_x = [], [], True, True, 0, 1
         for low in (0.0, 0.5):
             r.border_min_y, r.border_max_y = low, low + 0.5
-            bpy.ops.render.render(write_still=True)
+            draw(scene)
             far.append(distance())
             halves.append(read(far[-1]))
         r.use_border = r.use_crop_to_border = False

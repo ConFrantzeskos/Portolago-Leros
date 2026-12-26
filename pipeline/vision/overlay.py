@@ -193,7 +193,7 @@ def draw(town, folder, what, width, samples, groups):
     s.render.filter_size = 1.5
     shoot.quality(s, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None)
     s.render.filepath = str(folder / "plate.exr")
-    bpy.ops.render.render(write_still=True)
+    shoot.draw(s)
     farm.develop_to(shoot.read(folder / "plate.exr"), spec, folder / "plate.png")
     for f in sorted((folder / "masks").glob("*_*.exr")):
         name = f.stem.rsplit("_", 1)[0]

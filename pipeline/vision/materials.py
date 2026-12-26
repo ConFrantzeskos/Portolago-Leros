@@ -146,6 +146,54 @@ def shade(c, k):
     return (c[0] * k, c[1] * k, c[2] * k, 1.0)
 
 
+STONE = {"pale": ("pale.jpg", 2.297, 0.244), "dark": ("dark.jpg", 2.109, 0.103)}   # sheets woven from photographed marble (stone/weave.py): width in metres, mean light
+
+
+def marble(name, tones=("e4e1da",), rough=0.16, sheet="pale", keep=0.9, wear=0.4):
+    """Polished marble from a photograph of real slabs. One tone keeps the stone's own light and dark round that colour; several tones, from the
+    darkest seam to the palest vein, colour it afresh along its own drawing. keep is how much of the stone's contrast stays, wear how far the
+    polish has gone dull in the softer parts. Every slab is cut from another part of the block."""
+    t = Tree(name)
+    file, wide, mean = STONE[sheet]
+    at, g = t.add("ShaderNodeTexCoord"), t.add("ShaderNodeNewGeometry")
+    pick, own = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="1D"), t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    t.links.new(g.outputs["Random Per Island"], pick.inputs["W"])
+    own.inputs[1].default_value = (wide,) * 3
+    t.link(pick, own.inputs[0], "Color")
+    t.link(at, own.inputs[2], "Object")
+    m = t.add("ShaderNodeMapping")
+    m.inputs["Scale"].default_value = (1 / wide,) * 3
+    t.link(own, m.inputs[0])
+    im = bpy.data.images.load(str(Path(__file__).resolve().parent / "stone" / file), check_existing=True)
+    f = t.add("ShaderNodeTexImage", projection="BOX", projection_blend=0.02, interpolation="Cubic")
+    f.image = im
+    t.link(m, f.inputs[0])
+    grey = t.add("ShaderNodeRGBToBW")
+    t.link(f, grey.inputs[0])
+    if len(tones) == 1:
+        d = t.add("ShaderNodeVectorMath", operation="DIVIDE")
+        d.inputs[1].default_value = (mean,) * 3
+        t.links.new(t.mix(f.outputs[0], grey.outputs[0], 0.45), d.inputs[0])
+        colour = t.mix(srgb(tones[0]), t.mix((1, 1, 1, 1), d.outputs[0], keep), 1.0, "MULTIPLY")
+    else:
+        r = t.add("ShaderNodeValToRGB")
+        lo, hi = (0.030, 0.36) if sheet == "dark" else (0.13, 0.42)
+        r.color_ramp.interpolation = "B_SPLINE"
+        while len(r.color_ramp.elements) < len(tones):
+            r.color_ramp.elements.new(0.5)
+        for k, (e, c) in enumerate(zip(r.color_ramp.elements, tones)):
+            e.position, e.color = (k / (len(tones) - 1)) ** 1.6, srgb(c)
+        t.links.new(t.ramp(grey.outputs[0], lo, hi), r.inputs[0])
+        colour = r.outputs[0]
+    s = t.shader(None, rough)
+    t.links.new(colour, s.inputs["Base Color"])
+    dull = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    dull.inputs[1].default_value, dull.inputs[2].default_value = rough * wear * 2, rough * (1 - wear * 0.5)
+    t.link(t.noise(own, 7.0, 5, 0.6), dull.inputs[0])
+    t.link(dull, s.inputs["Roughness"])
+    return t.mat
+
+
 AGE = 0.35   # how far rain and dust have marked the walls: 0 on the day they were washed, 1 after some twenty winters
 
 

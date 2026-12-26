@@ -18,13 +18,17 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** A pencil sheet of the tower rooms in the State Archives, the original ground plan, and two photographs of the late 1930s.
 
-**Inferred.** The lobby stair, the partitions, the courtyard fronts, the tile patterns and all the furniture. The heights may be out by about 30 cm. The segmental arches and the flat white tower of 1954–55 are left out. The bars above the tower doors are shown plain, without an emblem.
+**Inferred.** The lobby stair, the partitions, the courtyard fronts, the tile patterns and all the furniture, the reception desk with its register, bell, inkstand and keys included. The heights may be out by about 30 cm. The segmental arches and the flat white tower of 1954–55 are left out. The bars above the tower doors are shown plain, without an emblem.
 
 ## Scuola elementare e asilo
 
 **Rests on.** The sheets of November 1934: the ground floor (Tav. 1), the first floor (Tav. 2), the front to the sea (Tav. 6), and an unnumbered street front at 1:20.
 
-**Inferred.** Dimensions that fall in the gaps between those sheets are read from photographs.
+Four photographs, too: the street front in the 1930s, the sea front of about 1937 (Raspollini 2019/20, p. 31), three men before the portico in 1944, and an old colour print. The camera of the first is worked out from the sheets, and our drawing lies on it within two or three pixels.
+
+**As the photographs show it.** White walls with cement-grey copings, window joinery about two thirds as bright as the wall, and white window reveals. The blue frames, the red vaults and the yellow walls are later paint. The drum has a band of five lights and two narrower windows, one sill under all three, and an iron cross on two bent bars. A half-round bead, as dark as the copings, runs round every arch of the portico, on both faces. Rails with three bars stand in four of the five arches. The highest block stands flush with the wall behind the portico and carries the flagstaff on its face.
+
+**Inferred.** The hue of the joinery, a pale grey-green: the photographs give only its brightness. The cream inside the portico and on its street end: the photograph gives that wall about half the light of the white ones beside it, and Raspollini (p. 61) writes of white alternating with cream. The two small discs in the round window are clear in both prints, but what they stand for is not known. The emblem on the plaque beside the portico cannot be read, so the plaque is blank. Other dimensions that fall in the gaps between the sheets are read from photographs.
 
 ## Municipio e Casa del Fascio
 
@@ -36,7 +40,7 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com.
 
-**Inferred.** Benches, floor, lamps, curtains and candlesticks, the tint of the window glass, the marble of the altar, and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
+**Inferred.** Benches, floor, lamps, curtains and candlesticks, the altar’s white linen (long at both ends, as the Missal’s rubrics then asked of every altar in use; the wording is still to be confirmed) and the small bronze figure on its cross, the tint of the window glass, the colours of the marble (the stone itself is a photographed floor, floor_tiles_06 of Poly Haven, CC0), and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
 
 ## Dogana
 
@@ -84,13 +88,13 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 ## Palazzine per sottufficiali
 
-**Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3.
+**Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3. The bands round the windows are white after the two photographs in Martinoli and Perotti 1999, pp. 236–237, which speak of “white-rendered” solids. The ochre of today came later.
 
 **Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours.
 
 ## Case operaie
 
-**Rests on.** The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details.
+**Rests on.** The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details. The reddish render is in Martinoli and Perotti 1999, p. 233, and their photograph on the same page shows the ribbed guard of the stair and the round windows in the flank of type 1. We use the ribbed guard on types 2 and A as well.
 
 **Inferred.** The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing are inferred.
 
@@ -104,7 +108,7 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** One perspective drawing, which has no scale, for the three arches. An aerial view of the late 1930s gives the length of the hall and the loggia behind it.
 
-**Inferred.** The depth of the porch, the rooms and the colours. The drawing has a fascio at the corner, and this shows a plain banded shaft.
+**Inferred.** The depth of the porch, the rooms and the colours. The air view shows the walls plain white; the cream reveals and the cement-grey copings follow the school. The drawing has a fascio at the corner, and this shows a plain banded shaft.
 
 ## Circolo Ufficiali della Regia Marina
 

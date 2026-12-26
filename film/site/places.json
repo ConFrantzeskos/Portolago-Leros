@@ -125,6 +125,7 @@
       "map": {"x": 677, "y": 372, "pin": [-6, 62], "pinSmall": [-5, 38]},
       "stills": [
         {"view": "square", "alt": "The corner tower of the hotel, white with two ochre fields, from the square"},
+        {"view": "hero", "alt": "The reception desk, with the guest book open under the key rack"},
         {"view": "dusk", "alt": "The hotel from the quay at dusk, with its lamps lit"},
         {"view": "sea", "alt": "The long front of the hotel facing the bay"},
         {"view": "west", "alt": "The west side of the hotel, with open bays below and paired windows above"},
@@ -175,9 +176,11 @@
       "map": {"x": 885, "y": 441, "pin": [34, 38], "pinSmall": [10, 26]},
       "stills": [
         {"view": "sea", "alt": "The five arches and the curved nursery from the sea front"},
+        {"view": "hero", "alt": "The tall arches of the sea front, with their thin rails, in morning light"},
         {"view": "dusk", "alt": "The school at dusk, with light in its windows"},
         {"view": "street", "alt": "The school from the street corner"},
         {"view": "portico", "alt": "Under the five tall arches, looking to the entrance"},
+        {"view": "arcade", "alt": "The row of tall arches and their round vault ends, seen from the lower end"},
         {"view": "court", "alt": "The ring-shaped court, open to the sky"},
         {"view": "ring", "alt": "The covered walk round the court"},
         {"view": "row", "alt": "The long classroom front with its bands of windows"},
@@ -186,7 +189,7 @@
         {"view": "oratory", "alt": "The chapel on the upper floor"},
         {"view": "chairs", "alt": "Benches in the upper chapel"},
         {"view": "fan", "alt": "Floor tiles fanning out under the portico"},
-        {"view": "close", "alt": "A blue window frame with its stone sill"},
+        {"view": "close", "alt": "A window frame and its stone sill"},
         {"view": "door", "alt": "The chapel door, seen from the upper landing"},
         {"view": "air", "alt": "The school from above, with its round court"}
       ],
@@ -268,6 +271,7 @@
       "map": {"x": 801, "y": 247, "pin": [-46, -14], "pinSmall": [-24, -13]},
       "stills": [
         {"view": "quarter", "alt": "The stone bell tower and nave of San Francesco from the south-west"},
+        {"view": "hero", "alt": "The altar, its white linen and the tabernacle, in the afternoon sun"},
         {"view": "front", "alt": "The front of the church, with three bells over the door"},
         {"view": "house", "alt": "The church with the priest’s house beside it"},
         {"view": "nave", "alt": "The plain plastered nave, looking to the altar"},
@@ -337,6 +341,7 @@
       "map": {"x": 315, "y": 517, "pin": [26, 44], "pinSmall": [14, 26]},
       "stills": [
         {"view": "front", "alt": "The barracks head on, with the full storey over the centre"},
+        {"view": "hero", "alt": "A made bed and its cabinet in the sick bay, in winter sun"},
         {"view": "door", "alt": "The main door under its pointed hood, with stone balls on the steps"},
         {"view": "along", "alt": "The front seen along the wall, with the signal mast"},
         {"view": "windows", "alt": "Three pointed windows under one sill"},
@@ -379,6 +384,7 @@
       "map": {"x": 175, "y": 203, "pin": [46, -34], "pinSmall": [22, -18]},
       "stills": [
         {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees"},
+        {"view": "hero", "alt": "The outside stair and its thin rails in morning light"},
         {"view": "card", "alt": "The front seen from where the photographer stood in 1936"},
         {"view": "court", "alt": "The round garden in the court"},
         {"view": "door", "alt": "The steps and the green door under the shield with its cross"},
@@ -425,6 +431,7 @@
       "map": {"x": 528, "y": 88, "pin": [-46, -8], "pinSmall": [-28, 2]},
       "stills": [
         {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky"},
+        {"view": "hero", "alt": "The green iron doors and the half-round piers of the portal"},
         {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood"},
         {"view": "frontal", "alt": "The recess head on, three doors under three windows between rounded corners"},
         {"view": "portal", "alt": "Half-round piers and iron doors with bent bars"},
@@ -586,10 +593,11 @@
       "map": {"x": 428, "y": 385, "pin": [-42, -22], "pinSmall": [-18, -18]},
       "stills": [
         {"view": "a-front", "alt": "A workers’ block near the water, in reddish render"},
-        {"view": "1-front", "alt": "A type 1 block with its solid-walled stair"},
+        {"view": "hero", "alt": "A kitchen table laid with an enamel jug and lemons, in late sun"},
+        {"view": "1-front", "alt": "A type 1 block with its outside stair"},
         {"view": "2-front", "alt": "A type 2 block at the bend in the road"},
         {"view": "a-door", "alt": "A panelled front door under a barred light"},
-        {"view": "1-stair", "alt": "The outside stair with its solid guard"},
+        {"view": "1-stair", "alt": "The outside stair with its ribbed guard"},
         {"view": "2-kitchen", "alt": "A kitchen in a type 2 flat"},
         {"view": "2-range", "alt": "The kitchen range"},
         {"view": "a-square", "alt": "Type A head on"},

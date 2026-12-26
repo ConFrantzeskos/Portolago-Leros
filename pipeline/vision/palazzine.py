@@ -7,9 +7,11 @@ Each block holds four flats on two floors, reached at the first floor by outside
 Types 1.2, 1.3 and 3 follow their own 1:100 plans and elevations. Types 1 and 1.1 survive only as outlines on
 sheet 29: rounded front corners, a wide projecting centre and a recessed back. Heights and rooms come from type 1.3
 (inferred). Two photographs of blocks with that outline give the rest. One on travel.gr (M. Spanos, 2021) shows the street
-front: the paired window on the centre line, half-round ochre frames, the roof slab over the balcony, two rails, brown
+front: the paired window on the centre line, half-round frames, the roof slab over the balcony, two rails, brown
 timber blinds, pale green joinery and the fence. One on sah.org (A. Elfallah, 2025, fig. 25) shows the side: a straight
 stair from the back up to the balcony, the upper flat's glazed door at its head, and a round window on each floor.
+In that photograph the frames are ochre. In the two that Martinoli and Perotti print (1999, pp. 236-237) they are as white as
+the walls, so the ochre is a later coat. The frames here are white.
 The same colours are used on the other blocks (inferred). Type 3.1 is set out as type 3 (inferred).
 No front elevation of type 3 is known. Its front follows the plan and a photograph in Martinoli and Perotti 1999.
 That photograph also shows the street fence: precast slats between square piers on a low wall.
@@ -422,14 +424,14 @@ SITES = {
     "palazzina-09": place("09", (8.5, 4.90), (2893.35, -3642.58), 108.884, 6.0385, "palazzina-09"),
     "palazzina-10": place("10", (8.5, 4.90), (2885.37, -3712.15), 77.411, 5.9962, "palazzina-10"),
 }
-GREEN, IVORY, TIMBER, OCHRE = "7f9a8d", "ddd6c3", "7d654d", "b89d70"      # as seen on the block in the photograph
+GREEN, IVORY, TIMBER, WHITE = "7f9a8d", "ddd6c3", "7d654d", "f0ebde"      # the green and the brown as seen on the block in the photograph
 PLAN = {
-    "palazzina-05": (lambda h: type_12(h), "Palazzina type 1.2", 21, dict(joinery=GREEN, blind=TIMBER, band=OCHRE)),
-    "palazzina-06": (lambda h: type_3(h, 0), "Palazzina type 3", 22, dict(joinery=GREEN, blind="8d7152", band=OCHRE, wall="efe8da")),
-    "palazzina-07": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=1, twin=True), "Palazzina type 1.1", 23, dict(joinery=GREEN, blind=TIMBER, band=OCHRE, wall="ece4d3")),
-    "palazzina-08": (lambda h: type_3(h, 1), "Palazzina type 3.1", 24, dict(joinery=IVORY, blind=TIMBER, band=OCHRE)),
-    "palazzina-09": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=2, twin=True), "Palazzina type 1", 25, dict(joinery=GREEN, blind="8d7152", band=OCHRE)),
-    "palazzina-10": (lambda h: type_1(h, seed=0), "Palazzina type 1.3", 26, dict(joinery=GREEN, blind=TIMBER, band=OCHRE, wall="efe8da")),
+    "palazzina-05": (lambda h: type_12(h), "Palazzina type 1.2", 21, dict(joinery=GREEN, blind=TIMBER, band=WHITE)),
+    "palazzina-06": (lambda h: type_3(h, 0), "Palazzina type 3", 22, dict(joinery=GREEN, blind="8d7152", band=WHITE, wall="efe8da")),
+    "palazzina-07": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=1, twin=True), "Palazzina type 1.1", 23, dict(joinery=GREEN, blind=TIMBER, band=WHITE, wall="ece4d3")),
+    "palazzina-08": (lambda h: type_3(h, 1), "Palazzina type 3.1", 24, dict(joinery=IVORY, blind=TIMBER, band=WHITE)),
+    "palazzina-09": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=2, twin=True), "Palazzina type 1", 25, dict(joinery=GREEN, blind="8d7152", band=WHITE)),
+    "palazzina-10": (lambda h: type_1(h, seed=0), "Palazzina type 1.3", 26, dict(joinery=GREEN, blind=TIMBER, band=WHITE, wall="efe8da")),
 }
 GARDENS = {key: villas.garden_shapes(key) for key in LAND}
 PM = dict(day="1939-03-21", hour=15.5, sky="clear", stops=-0.6)       # 05, 06 and 07 face west by north

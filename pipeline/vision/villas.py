@@ -490,9 +490,9 @@ class Home:
     def oculus(self, run, s, z, r, uprights=1, across=1, wide=0.07, mat="joinery", d=-0.15):
         """A round light with a moulded rim and crossed glazing bars."""
         path, b = run.path, self.wood
-        run.holes.append(disc(s, z, r, 48))
-        ring = disc(s, z, r, 48).difference(disc(s, z, r - 0.06, 48))
-        inner = disc(s, z, r - 0.055, 48)
+        run.holes.append(disc(s, z, r, 128))
+        ring = disc(s, z, r, 128).difference(disc(s, z, r - 0.06, 128))
+        inner = disc(s, z, r - 0.055, 128)
         off = lambda n: [r * 2 * ((i + 1) / (n + 1) - 0.5) for i in range(n)]
         hold = [box(s + o - 0.011, z - 9, s + o + 0.011, z + 9) for o in off(uprights)]
         hold += [box(s - 9, z + o - 0.011, s + 9, z + o + 0.011) for o in off(across)]
@@ -500,7 +500,7 @@ class Home:
         b.panel(path, unary_union(hold).intersection(inner), d + 0.015, d - 0.015, mat, mat, mat, mat)
         self.panes.panel(path, inner, d + 0.0015, d - 0.0015, "glass", "glass", "glass", "glass")
         if wide:
-            self.trim.panel(path, disc(s, z, r + wide, 48).difference(disc(s, z, r + 0.001, 48)), 0.04, -0.015, "band", "band", "band", "band")
+            self.trim.panel(path, disc(s, z, r + wide, 128).difference(disc(s, z, r + 0.001, 128)), 0.04, -0.015, "band", "band", "band", "band")
 
     def door(self, run, s, z, w, h, leaves=2, rows=5, bars=2, kick=0.45, top=0.0, ajar=(), blind=False, trim=None, d=-0.17, mat="joinery", panels=0, curtain="none", light=1, stile=0.085):
         """A glazed or panelled outer door, with its fixed light above if there is one, on a terrazzo threshold."""
@@ -691,12 +691,21 @@ class Home:
                 z = z0 + rise * (k + 1)
                 b.slab(box(k * tread - 0.022, -wide / 2, (k + 1) * tread + (0.0 if k < n - 1 else -0.001), wide / 2), z - 0.0449, z - 0.001 * (k == n - 1), "chip")
 
-    def parapet(self, pts, high=0.90, below=0.20, t=0.12, mat="band", cap="coping", lip=0.03):
-        """A solid guard beside stairs and balconies. pts are (x, y, tread level) along its outer face."""
+    def parapet(self, pts, high=0.90, below=0.20, t=0.12, mat="band", cap="coping", lip=0.03, ribs=0.0, field="wall"):
+        """A solid guard beside stairs and balconies. pts are (x, y, tread level) along its outer face. With ribs, its outer face is a row of
+        sunk panels in the colour of the house, between pale posts about that far apart and over a pale border along the foot."""
         path = Path.poly([p[:2] for p in pts])
         run = [(s, p[2]) for s, p in zip(path.at, pts)]
         band = lambda a, b: Polygon([(s, z + a) for s, z in run] + [(s, z + b) for s, z in reversed(run)]).buffer(0)
-        self.walls.panel(path, band(-below, high - 0.05), 0.0, -t, mat, mat, mat, mat, step=99)
+        self.walls.panel(path, band(-below, high - 0.05), 0.0, -t, field if ribs else mat, mat, mat, mat, step=99)
+        if ribs:
+            self.trim.panel(path, band(-below + 0.0005, 0.06), 0.018, -0.01, mat, mat, mat, mat, step=99)
+            posts = [path.at[0] + 0.05, path.at[-1] - 0.05]
+            for a, b in zip(path.at, path.at[1:]):
+                n = max(1, round((b - a) / ribs))
+                posts += [a + (b - a) * k / n for k in range(n) if k or a > path.at[0]]
+            for s in posts:
+                self.trim.panel(path, band(0.0595, high - 0.0505).intersection(box(s - 0.055, -99, s + 0.055, 99)), 0.018, -0.01, mat, mat, mat, mat, step=99)
         self.trim.panel(path, band(high - 0.0499, high), lip, -t - lip, cap, cap, cap, cap, step=99)
 
     def bank(self, shape, z, mat="chip", body="plinth", lip=0.03, foot=-0.05):
@@ -919,15 +928,43 @@ class Home:
                 b.tube([tuple(q), (q.x, q.y + 0.02, q.z)], 0.016, "stove", 14)
 
     def dishes(self, x, y, z):
-        """A jug, two glasses and a bowl of lemons."""
+        """An enamelled jug, two glasses and a bowl of lemons."""
+        from math import exp
         f = self.fit
-        f.turned(x, y, soft([(0, z), (0.045, z), (0.066, z + 0.04), (0.070, z + 0.08), (0.058, z + 0.13), (0.036, z + 0.18), (0.037, z + 0.205), (0.046, z + 0.22), (0.040, z + 0.221), (0.031, z + 0.19), (0, z + 0.17)]), "glazed_blue", 56)
+        self.mats.setdefault("lemon", M.paint("Lemon", "dcb233", 0.42))
+        self.mats.setdefault("enamel_cream", M.paint("Cream enamel", "e9e2cf", 0.16))
+        self.mats.setdefault("enamel_blue", M.paint("Blue enamel rim", "2b3f63", 0.18))
+
+        # The jug: a tapered body drawn out at the lip, a strap handle opposite, a dark blue edge.
+        steps, lip = 72, 2.5
+        pull = lambda a, h: 0.021 * exp(-(((a - lip + pi) % (2 * pi) - pi) / 0.36) ** 2) * max(0, min(1, (h - 0.150) / 0.055)) ** 1.5
+        at = lambda r, h, a: (x + (r + pull(a, h)) * cos(a), y + (r + pull(a, h)) * sin(a), z + h + 0.35 * pull(a, h))
+        skin = soft([(0, 0), (0.056, 0), (0.063, 0.004), (0.068, 0.030), (0.066, 0.075), (0.056, 0.130), (0.049, 0.165), (0.051, 0.190), (0.055, 0.205)]) + soft([(0.053, 0.205), (0.048, 0.188), (0.046, 0.165), (0.053, 0.130), (0.063, 0.075), (0.064, 0.030), (0, 0.006)])
+        turn = [2 * pi * k / steps for k in range(steps)]
+        for (r0, h0), (r1, h1) in zip(skin, skin[1:]):
+            for a, c in zip(turn, turn[1:] + [2 * pi]):
+                quad = [at(r0, h0, a), at(r0, h0, c), at(r1, h1, c), at(r1, h1, a)]
+                f.face(quad[1:] if r0 == 0 else quad[:3] if r1 == 0 else quad, "enamel_cream")
+        f.tube([at(0.054, 0.205, a) for a in turn], 0.0028, "enamel_blue", 8, closed=True)
+        u, v = cos(lip + pi), sin(lip + pi)
+        grip = [(0.050, 0.186), (0.074, 0.192), (0.096, 0.176), (0.103, 0.142), (0.098, 0.105), (0.082, 0.074), (0.064, 0.060)]
+        for w in (-0.0045, 0.0, 0.0045):
+            f.tube([(x + r * u - w * v, y + r * v + w * u, z + h) for r, h in soft(grip)], 0.0036, "enamel_blue", 8)
+
         for a, b in ((0.16, 0.05), (0.20, -0.09)):
             self.panes.turned(x + a, y + b, [(0.026, z), (0.032, z + 0.10), (0.030, z + 0.10), (0.024, z + 0.004), (0, z + 0.004)], "glass", 48)
         f.turned(x - 0.24, y + 0.04, soft([(0, z), (0.05, z), (0.055, z + 0.012), (0.10, z + 0.032), (0.13, z + 0.06), (0.126, z + 0.062), (0.05, z + 0.02), (0, z + 0.018)]), "glaze", 64)
-        for a, b, c in ((0, 0, 0.05), (0.055, 0.02, 0.05), (-0.03, 0.05, 0.052), (0.01, -0.055, 0.05)):
-            f.turned(x - 0.24 + a, y + 0.04 + b, [(0, z + c - 0.028)] + [(0.032 * sin(pi * k / 8), z + c - 0.028 * cos(pi * k / 8)) for k in range(1, 8)] + [(0, z + c + 0.030)], "lemon", 12)
-        self.mats.setdefault("lemon", M.paint("Lemon", "e2b92e", 0.4))
+        # Lemons lie on their sides, each its own way, with a nipple at one end and the stalk's dimple at the other.
+        body = [(-0.040, 0.0), (-0.0395, 0.004), (-0.036, 0.014), (-0.026, 0.024), (-0.012, 0.0295), (0.002, 0.0305), (0.016, 0.0275), (0.027, 0.020), (0.034, 0.0115), (0.039, 0.0062), (0.043, 0.0040), (0.0445, 0.0)]
+        for a, b, c, way, tip, big in ((-0.052, -0.016, 0.050, 0.5, 0.06, 1.0), (0.030, 0.048, 0.052, 2.4, -0.10, 0.94), (0.036, -0.040, 0.050, 4.0, 0.12, 1.03), (-0.004, 0.004, 0.092, 1.2, 0.20, 0.97)):
+            along, side = Vector((cos(way) * cos(tip), sin(way) * cos(tip), sin(tip))), Vector((-sin(way), cos(way), 0))
+            up, mid = along.cross(side), Vector((x - 0.24 + a, y + 0.04 + b, z + c))
+            spot = lambda t, r, q: tuple(mid + big * (along * t + side * (r * cos(q)) + up * (r * sin(q))))
+            for (t0, r0), (t1, r1) in zip(body, body[1:]):
+                for k in range(28):
+                    q0, q1 = 2 * pi * k / 28, 2 * pi * (k + 1) / 28
+                    quad = [spot(t0, r0, q0), spot(t0, r0, q1), spot(t1, r1, q1), spot(t1, r1, q0)]
+                    f.face(quad[1:] if r0 == 0 else quad[:3] if r1 == 0 else quad, "lemon")
 
     def books(self, x, y, z, turn=0, n=9):
         with Put(self.fit, x, y, z, turn) as b:
@@ -1397,8 +1434,8 @@ def garden_a(h):
     for p in g["paths"]:
         h.yard.slab(p.intersection(upper).difference(walk.union(foot).buffer(-0.01)), -0.10, 0.03, "path")
     under = unary_union([house, box(22.2, 8.6, 26.7, 11.0), box(9.4, 10.6, 10.65, 14.7), box(5.5, 16.8, 9.9, 18.0)])
-    apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower)
-    h.yard.slab(apron, low - 0.12, low + 0.03, "pave")
+    apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower).difference(unary_union(beds_of("villa-03")).buffer(-0.03))
+    h.yard.slab(apron, low - 0.12, low + 0.045, "pave")                               # level with the foot of the stair, and clear of the earth
     # The stair beside the north wall, eight risers of 15 cm between two walls
     h.flight(27.27, 0.05, 90, 1.10, 8, 0.045, 0.30, rise=0.15, mat="chip", side="wall", foot=low - 0.4)
     side = Path.poly([(27.84, 0.02), (27.84, 2.50)])
@@ -1971,7 +2008,7 @@ VIEWS = {
     "an-porch": dict(site="villa-03", at=(18.6, -3.6, 1.65), to=(15.8, 4.5, 1.9), lens=26, **AM),
     "an-porch-2": dict(site="villa-03", at=(10.25, 3.95, 2.15), to=(18.2, 4.5, 1.85), lens=22, **AM),
     "an-porch-3": dict(site="villa-03", at=(16.0, -2.9, 1.6), to=(19.3, 0.4, 2.2), lens=40, **AM),
-    "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, **PM),
+    "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, trim=-0.3, **PM),
     "an-yard-2": dict(site="villa-03", at=(22.62, 10.62, 2.15), to=(25.4, 8.5, 1.75), lens=24, **PM),
     "an-yard-3": dict(site="villa-03", at=(28.6, 9.6, 0.4), to=(27.0, 0.0, 1.0), lens=28, **PM),
     "an-hall": dict(site="villa-03", at=(16.62, 6.70, 2.12), to=(17.75, 3.4, 1.80), lens=18, trim=1.1, **AM),

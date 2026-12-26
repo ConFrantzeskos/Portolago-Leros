@@ -9,6 +9,9 @@ Each block has four flats. Outside stairs with solid guards lead to the two on t
 gives windows of 1.00 by 1.60 m, sills 0.97 m above the floor, doors 1.30 m wide with a barred light above, panelled
 at the entrances and glazed at the balconies, and balcony parapets 0.10 m thick.
 Martinoli and Perotti 1999, p. 233, describe reddish render, few openings and masonry parapets in place of rails.
+Their photograph shows the flank of a type 1 block, whitewashed by then, with an unpainted one behind it that is dark
+under a pale cornice. It gives the two round windows of the flank and the guard of the stair: sunk panels between pale
+posts, over a pale border. The sheets draw both plainer. The other types take the same guard (inferred).
 The exact red, the pale trim, joinery and blind colours, furniture, fences, paths, beds and washing are inferred.
 """
 
@@ -46,7 +49,7 @@ def balcony_stair(h, side, foot, first, wall=1.50, end=7.53, wide=1.15):
     slab = side.box(-wide + 0.05, 0.05, end, wall).difference(side.h.whole)
     h.floors.slab(slab, first - 0.17, first - 0.075, "wall")
     h.floors.slab(slab.buffer(-0.02), first - 0.0749, first - 0.012, "tile_red")
-    side.parapet([(-wide, foot + 0.02, 0.10), (-wide, wall, first), (-wide, 0.0, first), (end - 0.004, 0.0, first)], high=0.80, below=0.27, t=0.10, mat="band")
+    side.parapet([(-wide, foot + 0.02, 0.10), (-wide, wall, first), (-wide, 0.0, first), (end - 0.004, 0.0, first)], high=0.80, below=0.27, t=0.10, mat="band", ribs=1.9)
     p = side.box(-wide - 0.05, foot + 0.02, -wide + 0.23, foot + 0.32)
     h.walls.slab(p, -0.3, 1.02, "band")
     h.trim.slab(p.buffer(0.035, join_style=2), 1.02, 1.08, "coping")
@@ -84,7 +87,7 @@ def type_1(h):
             pane(h, r, A(5.42, 10.20), z + SILL, n + 3)
             pane(h, r, A(9.90, 8.80), z + SILL, n + 8)
             pane(h, r, A(1.45, 8.80), z + 1.35, n, 1.10, 0.80, curtain="none")
-            h.window(r, A(0, 5.40), 3.10 if level == 0 else 5.80, 0.62, 1.00 if level == 0 else 1.45, leaves=1, rows=3 + level, bars=2, trim="band", blind=False, curtain="none")
+            h.oculus(r, A(0, 5.36), (4.02, 6.72)[level], 0.30, 1, 1, wide=0.13)
         entrance(h, r, A(6.22, 1.5), 0.90, ajar=[((0, 0), (0, 64))[k]])
         balcony_door(h, r, A(6.22, 1.5), first, k + 3)
         balcony_stair(h, side, 8.80, first)
@@ -210,7 +213,7 @@ def type_a(h, seed=0):
         h.floors.slab(side.box(4.0, 11.201, 5.85, 11.20 + w - 0.05), first - 0.20, first - 0.075, "wall")
         h.floors.slab(side.box(4.0, 11.201, 5.85, 11.20 + w - 0.05), first - 0.0749, first - 0.012, "chip")
         y = 11.20 + w
-        side.parapet([(5.90, 11.21, first), (5.90, y, first), (4.02, y, first), (0.02, y, z), (-w, y, z), (-w, 11.20, z), (-w, 8.32, 0.10)], high=0.95, below=0.30, t=0.10, mat="band")
+        side.parapet([(5.90, 11.21, first), (5.90, y, first), (4.02, y, first), (0.02, y, z), (-w, y, z), (-w, 11.20, z), (-w, 8.32, 0.10)], high=0.95, below=0.30, t=0.10, mat="band", ribs=1.9)
         p = side.box(-w - 0.05, 8.02, -w + 0.23, 8.32)
         h.walls.slab(p, -0.3, 1.08, "band")
         h.trim.slab(p.buffer(0.035, join_style=2), 1.08, 1.14, "coping")
@@ -321,6 +324,7 @@ LATE = dict(day="1939-05-07", hour=17.3, sky="clear", stops=-0.4)     # 11 and 1
 WEST = dict(day="1939-05-21", hour=17.5, sky="clear", stops=-0.6)     # 13 and 14 face west
 SEA = dict(day="1939-03-21", hour=8.4, sky="clear", stops=-0.5)       # 15 faces the bay
 VIEWS = {
+    "hero": dict(site="workers-13", at=(3.95, 4.05, 2.12), to=(1.7, 2.55, 1.66), lens=40, day="1939-04-21", hour=16.5, sky="blue", focus=(2.8, 1.3)),
     "1-front": dict(site="workers-11", at=(28.0, -13.0, 1.6), to=(12.8, 1.0, 4.3), lens=28, **LATE),
     "1-square": dict(site="workers-11", at=(12.03, -21.5, 1.7), to=(12.03, 0, 4.4), lens=28, **LATE),
     "1-stair": dict(site="workers-11", at=(27.4, 13.6, 1.6), to=(23.8, 4.0, 2.8), lens=32, day="1939-05-07", hour=17.3, sky="clear", stops=0.0),

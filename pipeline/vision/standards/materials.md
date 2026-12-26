@@ -11,6 +11,7 @@ New, but made by hand and in use for a few years. That is the whole art of it: *
 | Cement tiles | 20 × 20 cm, white, red, yellow, with a border along the walls | each lies a hair differently and takes the light differently, thin joints, dull with a low shine | a mirror; a pattern cut wrongly at the wall |
 | Terrazzo, tiles and cast | 25 cm tiles in the naval hospital; ground sills and steps; market counters; pink floor in the school's atrium | chips of many sizes, soft polish, worn paths | chips all alike; high gloss |
 | Stone | base of the school in squared rubble, field stone in old walls, quay with pale copings | every stone its own, mortar that fits | brick pattern in stone |
+| Polished marble | altar and communion rail, steps, table tops, basins | real stone, photographed, with `M.marble()`: clouds that never come back twice, a soft edge, the window mirrored a little blurred | veins drawn by a formula; paving joints across a table; camouflage |
 | Wood | windows and doors painted or varnished; plywood doors in offices; fir in flats | brush marks, wear at the handle and the foot, a dark line where leaf meets frame | grain across the piece; no gap round a door |
 | Iron | railings, gates, lamps, bed frames, dark paint | paint thick in the corners, a first spot of rust by the sea | rust all over; mirror chrome outdoors |
 | Bronze and brass | plates, locks, handles, letter boxes | **even brown**, bright only along edges and where hands go, dark in the hollows | blotches; gold |

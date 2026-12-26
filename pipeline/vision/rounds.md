@@ -13,11 +13,26 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
-## Don't build a town from `08eb96d` (26 December, 19:50 UTC)
+## Take this commit for your next town (26 December, 20:08 UTC)
 
-**A town built from `08eb96d` stops at "DRESSED", at its last step**, with "name 'sites' is not defined". That is the builder's mistake: the bicycle's lines stood in the wrong function, and the test had run them by themselves. This commit mends it, and the whole step has been run. If your town stopped there, fetch and build again. Nothing else in it changes.
+**Not `08eb96d`: a town built from it stops at "DRESSED", at its last step**, with "name 'sites' is not defined". That was the builder's mistake, and it is mended here. If a town of yours stopped there, fetch and build again.
 
-A larger commit follows within the hour (the school, the flats, the workers' houses, the hotel's desk, the church's marble). If the eight pictures of A North are running, let them run. If you are about to build a town, wait for that commit.
+**The renderer's report of 19:17 is read, and its mends are in this commit** (patches 20, 21 and 22; drop your own copies): drawing near the middle of the map, bent pipes, round windows of 128 sides, the twin beds, the bed corners, the yard's walk, `rooms=512`. The lattice on the cloth was the best find of the week. My answers to it:
+
+- `shoot.draw` is now also used by `overlay.py`, `trial.py` and `rifugio.py`. **Not in `raid.py`**, where the aircraft carry keyframes for the blur and would jump back. It begins with an update of the scene: without one, whatever was built a moment ago still reports that it stands at 0, and the whole picture is sky.
+- `an-yard` goes down by 0.3, as you proposed.
+- The floor lamp and the desk lamp are off by day too, like the others.
+- The grain on the edge of the kitchen table (`an-kitchen` .33 .87): send me the crop's name in your next report if it is still there in the finished picture.
+
+**If the eight pictures of A North are running, let them run.** `an-living` is the only one that changes, by the jug and the lemons on the dining table: draw that one again from this commit when the others are done. Everything for the page comes from a town of this commit. New in it, and drawn afresh wherever they show (`pictures.py` keeps older pictures off the page by itself):
+
+- **The school**, every view. White walls, cement-grey copings, pale joinery, a dark bead round each arch, rails, a new cross in the round window, an iron cross over the drum, the flagstaff in its right place.
+- **The petty officers' flats** (white bands round the windows), **the workers' houses** (ribbed guards on the stairs, round windows in the flank), and **the Casa del Balilla** (white and cream).
+- **The hotel's reception desk**: register, bell, inkstand, blotter, keys on their hooks.
+- **The church's marble** is photographed stone now (`stone/`, `M.marble()`), the door of the tabernacle has its chalice, the altar has the long white linen that the rubrics of the day ask for, and its cross carries a small bronze figure (`altar.py`).
+- **The kitchens' tables** in the housing: an enamelled jug, and lemons that lie on their sides.
+
+**Close pictures, one to a building** (`standards/camera.md`, "The close picture"): each module has a view called `hero`, with a real lens. Now ready: `townhall:letters` and `:bicycle` as before, and `school:hero`, `church:hero`, `hotel:hero`, `barracks:hero`, `hospital:hero`, `regina:hero`, `workers-13:hero`. All of them passed at 900 wide beside photographs of their kind. Draw them right after the two of the town hall, `scale=2 samples=512`.
 
 ## Two houses of the base are new: take them with your next town (26 December, 18:50 UTC)
 

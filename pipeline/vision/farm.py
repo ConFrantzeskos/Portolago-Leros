@@ -107,11 +107,15 @@ def glimpse(scene, spec, folder):
     scene.cycles.use_denoising = False
     exr = folder / "glimpse.exr"
     scene.render.filepath = str(exr)
-    bpy.ops.render.render(write_still=True)
+    shoot.draw(scene)
     a = shoot.read(exr)
     exr.unlink()
+    spec["seen"] = lightcheck.kind(a, spec)
     trim = spec.get("trim", 0.0)
     return develop.meter(a) + (trim[0] if isinstance(trim, list) else trim)
+
+
+ROOMS = 0           # rooms=512 on the command line: at least so many samples for a room, whatever the rest gets
 
 
 def one(scene, spec, t, width, samples, to):
@@ -119,13 +123,15 @@ def one(scene, spec, t, width, samples, to):
     place(scene, spec, t)
     far = shoot.passes(scene, to.parent)
     stops = glimpse(scene, spec, to.parent) if samples >= 256 else 0.0
+    if spec.get("seen") == "room":
+        samples = max(samples, ROOMS)
     shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None, stops)
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
     # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture
     # has had more than 0.007 per cent of such points, and the bad ones had over two per cent.
     for turn in range(2):
-        bpy.ops.render.render(write_still=True)
+        shoot.draw(scene)
         a = shoot.read(exr)
         exr.unlink()
         far().unlink(missing_ok=True)
@@ -276,6 +282,8 @@ def main():
     words = [a for a in sys.argv[1:] if "=" not in a]
     opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
+    global ROOMS
+    ROOMS = int(opts.get("rooms", 0))
     out.mkdir(parents=True, exist_ok=True)
     python = opts.get("reel") or str(town.parents[1] / "reelenv/bin/python")
     bpy.ops.wm.open_mainfile(filepath=str(town))
@@ -364,7 +372,7 @@ def main():
                     os.replace(folder / "now.png", f"{to}.png")
                 if not fresh:
                     continue
-                note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
+                note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s{' as a room' if spec.get('seen') == 'room' else ''}")
                 note(out, checked(Path(f"{to}.png"), np.load(f"{to}.npz")["rgb"], spec))
             made += 1
         except Exception as e:

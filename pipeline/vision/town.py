@@ -1533,7 +1533,8 @@ class Garden:
                 continue
             if any(s.contains(Point(x, y)) for s in self.sight):
                 continue
-            out.append((x, y, self.height(x, y) - 0.03, r.uniform(0, 6.28), r.uniform(*size), r.gauss(0, 0.03)))
+            low = min(self.height(x + a, y + b) for a, b in ((0, 0), (0.25, 0), (-0.25, 0), (0, 0.25), (0, -0.25)))      # the foot is covered on the lower side too
+            out.append((x, y, low - 0.03, r.uniform(0, 6.28), r.uniform(*size), r.gauss(0, 0.03)))
         for k, plant in enumerate(self.p[key]):
             sow(f"{name} {k}", plant, out[k::len(self.p[key])], self.group)
         return len(out)

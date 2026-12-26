@@ -234,6 +234,19 @@ def _quads(nu, nv, flip=False):
     return f[:, ::-1] if flip else f
 
 
+def _ironed(p, w, n, head=False, times=16):
+    """The two corners at the foot (or head) fell into creases finer than the weave of points, which end in teeth. They are eased into soft folds."""
+    nu, nv = p.shape[:2]
+    u = np.abs(np.arange(nu) - (nu - 1) / 2) * STEP
+    v = (-0.235 if head else p[nu // 2, 0, 1]) + np.arange(nv) * STEP
+    much = np.clip((u[:, None] - w / 2 + 0.10) / 0.08, 0, 1) * np.clip(((0.10 - v if head else v - n + 0.10)[None]) / 0.08, 0, 1)
+    p = p.copy()
+    for _ in range(times):
+        q = np.pad(p, ((1, 1), (1, 1), (0, 0)), "reflect", reflect_type="odd")
+        p += 0.5 * much[..., None] * ((q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4 - p)
+    return p
+
+
 def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded="blanket"):
     """Make up a bed. folded: the look of the blanket lying ready at the foot, or None. b: a kit.Body. at(u, v, h) gives the place in the building, v running from the head. top: the mattress's upper side."""
     rnd = np.random.default_rng(1000 + seed)
@@ -249,7 +262,9 @@ def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded=
         p = _read(f"{size}-{name}-{k}")
         if name == "sheet":
             # The two fell separately, so under the blanket the sheet would come through it here and there. It stops a hand's breadth in.
-            p = p[:, : int(np.argmax(p[p.shape[0] // 2, :, 1] > 0.50 + 0.12))]
+            p = _ironed(p, w, n, head=True)[:, : int(np.argmax(p[p.shape[0] // 2, :, 1] > 0.50 + 0.12))]
+        else:
+            p = _ironed(p, w, n)
         _add(b, lay(p.reshape(-1, 3)), _quads(*p.shape[:2], flip), mat)
     # The sheet turned back over the blanket's edge: the blanket's own first hand's breadths, lifted, with a round fold at the front.
     p, q = p[:, :16], np.zeros_like(p[:, :16])

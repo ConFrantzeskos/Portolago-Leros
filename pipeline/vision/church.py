@@ -28,14 +28,17 @@ behind the lip; the marble tones of altar and rail, whose notes are hard to read
 """
 
 from math import atan2, cos, degrees, hypot, pi, radians, sin
+from pathlib import Path as File
 import random
 
 import bpy
+import numpy as np
 from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import ashlar
+import bedding
 import materials as M
 from kit import Body, Path, arch, disc, rect, ring, triangles
 
@@ -60,6 +63,7 @@ _am = dict(day="1939-04-07", hour=7.5, sky="clear")
 _late = dict(day="1939-03-21", hour=8.75, sky="blue")
 # Inside, the bright windows would lead the meter to a black room. trim and stops open the lens for the walls.
 VIEWS = dict(
+    hero=dict(at=(2.05, 19.55, 2.32), to=(0.10, 23.9, 2.52), lens=38, day="1939-03-21", hour=15.0, sky="blue", focus=(2.8, 4.4), trim=0.3),
     quarter=dict(at=(-15.5, -29.5, 1.65), to=(3.4, 2.0, 9.0), lens=30, **_am),
     house=dict(at=(23.0, -20.0, 1.65), to=(5.6, 8.0, 9.2), lens=28, **_late),
     front=dict(at=(0.0, -34.0, 1.65), to=(0.0, 2, 9.1), lens=32, **_am),
@@ -87,41 +91,6 @@ SHOTS = [
 
 
 # Materials ------------------------------------------------------------------
-
-def marble(name, base, vein, rough=0.28, scale=1.0, share=0.55):
-    """Honed marble with soft veins that bend with a slow noise."""
-    t = M.Tree(name)
-    at = t.place(scale)
-    g = t.add("ShaderNodeNewGeometry")
-    own = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
-    own.inputs[1].default_value = (9.0, 6.0, 4.0)
-    pick = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
-    t.links.new(g.outputs["Random Per Island"], pick.inputs["W"])
-    t.link(pick, own.inputs[0], "Color")
-    t.link(at, own.inputs[2])
-    bend = t.noise(own, 1.7, 5, 0.6)
-    warp = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
-    warp.inputs[1].default_value = (0.9,) * 3
-    t.link(bend, warp.inputs[0], "Color")
-    t.link(own, warp.inputs[2])
-    v = t.noise(warp, 2.4, 9, 0.62)
-    ridge = t.add("ShaderNodeMath", operation="SUBTRACT")
-    ridge.inputs[1].default_value = 0.5
-    t.link(v, ridge.inputs[0])
-    size = t.add("ShaderNodeMath", operation="ABSOLUTE")
-    t.link(ridge, size.inputs[0])
-    line = t.ramp(size.outputs[0], 0.035, 0.0)
-    k = t.add("ShaderNodeMath", operation="MULTIPLY")
-    k.inputs[1].default_value = share
-    t.links.new(line, k.inputs[0])
-    b = M.srgb(base)
-    tone = t.mix(M.shade(b, 0.92), M.shade(b, 1.04), t.ramp(bend.outputs[0], 0.3, 0.7))
-    s = t.shader(None, rough)
-    t.links.new(t.mix(tone, M.srgb(vein), k.outputs[0]), s.inputs["Base Color"])
-    n = t.noise(at, 60, 3)
-    t.links.new(t.mix((rough * 0.8,) * 3 + (1,), (min(1, rough * 1.35),) * 3 + (1,), n.outputs[0]), s.inputs["Roughness"])
-    return t.mat
-
 
 def oak(name, hexa, dark, rough=0.42):
     """Waxed timber with its grain along the longest side it is given; tone changes from board to board."""
@@ -184,14 +153,14 @@ def palette():
         joint=M.surface("Lime joint", "white_stucco_02", "cfc1a2", 0.3, 0.3, 0.002, dust=None, rough=0.95),
         cross=M.plaster("Cast stone", "c4ab81", 0.85, 0.6, 0),
         cap=M.stone("Pale coping stone", "ddd2b8", "c6b796", 0.8),
-        step=marble("White step marble", "e9e6df", "b9b9b6", 0.42, 1.0, 0.35),
+        step=M.marble("White step marble", ("dedad1",), 0.40, keep=0.7),
         kerb=M.stone("Platform kerb", "d6cbb3", "bdb094", 0.85),
         walk=M.surface("Platform cement", "stadium_limestone_gravel_floor", "c0b49b", 0.35, 0.3, 0.002),
-        inside=M.plaster("Church plaster", "efe8d8", 0.92, 0.45, 0),
+        inside=M.plaster("Church plaster", "f0eadc", 0.92, 0.18, 0),
         ceiling=M.plaster("Ceiling plaster", "f1ecdf", 0.92, 0.25, 0),
-        rose=marble("Rose marble", "cfa593", "8f6257", 0.22, 1.4, 0.32),
-        cream=marble("Cream marble", "e6dcc6", "b7a27c", 0.24, 1.2, 0.28),
-        dark=marble("Dark marble", "4d4541", "a59a8e", 0.2, 1.4, 0.45),
+        rose=M.marble("Rose marble", ("85584c", "b18573", "c69c8b", "d6b5a5", "efe0d3"), 0.17, "dark"),
+        cream=M.marble("Cream marble", ("dccfb8",), 0.20),
+        dark=M.marble("Dark marble", ("5a5250",), 0.14, "dark"),
         tile=M.tiles("Nave tile", "cfc4ae", "b9ab93", 0.25, 0.24, "a59a86"),
         border=M.tiles("Nave border tile", "8a6a58", "8a6a58", 0.25, 0.26, "9a8f7e", plain=True),
         choir=M.tiles("Presbytery tile", "ddd6c6", "8f7a6c", 0.25, 0.22, "a59a86"),
@@ -207,10 +176,10 @@ def palette():
         zinc=M.paint("Zinc", "8d8f8b", 0.42, 0.8),
         bronze=bronze("Bell bronze", "85704e", "5f6b58"),
         yoke=M.paint("Yoke", "6e6250", 0.65),
-        brass=M.paint("Altar brass", "b8914a", 0.24, 0.95),
+        brass=M.paint("Altar brass", "b8914a", 0.24, 0.95), silver=M.paint("Altar silver", "cfccc4", 0.26, 0.95),
         opal=M.paint("Opal glass", "f3eee0", 0.18),
         wax=M.paint("Candle wax", "f2ead2", 0.5),
-        linen=M.paint("Altar linen", "f3f0e8", 0.85),
+        linen=bedding.cotton("Altar linen", "f3f0e8"),
         red=M.cathedral("Ruby glass", "a81912"),
         glow=flame("Sanctuary flame", "ffb060", 14),
         glass=M.glass(),
@@ -854,10 +823,6 @@ def fittings(b, iron, brass):
         tall = 0.42 - 0.02 * (i % 3)
         brass.turned(x, y0 + 1.53, [(0.012, k + 0.38), (0.012, k + 0.38 + tall), (0.004, k + 0.385 + tall), (0, k + 0.385 + tall)], "wax", 12)
         brass.tube([(x, y0 + 1.53, k + 0.38 + tall), (x + 0.002, y0 + 1.53, k + 0.40 + tall)], 0.001, "iron", 5)
-    # Linen on the mensa, with a short fall at both ends.
-    b.slab(box(-1.006, y0 + 0.846, 1.006, y0 + 1.249), t + 1.0004, t + 1.0035, "linen")
-    for s in (-1, 1):
-        b.slab(twin(s, 1.001, 1.006, y0 + 0.846, y0 + 1.249), t + 0.915, t + 1.0003, "linen")
     # Communion rail: rose posts and top, cream panels, and two iron gates with a cross in each.
     y1 = NB - 0.48
     rail0, high = CHOIR, 0.80
@@ -911,11 +876,29 @@ def fittings(b, iron, brass):
     brass.turned(x, y, [(0, zc + 0.05), (0.012, zc + 0.065), (0.009, zc + 0.09), (0, zc + 0.11)], "glow", 12)
 
 
+def dressing(b):
+    """What the rubrics of the day ask of an altar: white linen that covers the table and falls almost to the floor at both ends, and a figure on the
+    cross. The linen fell in Blender's cloth; the figure is a small bronze of the plain kind that church furnishers cast. Both are inferred."""
+    kept = np.load(File(__file__).with_name("altar.npz"))
+    y, t = 22.95 + 0.85, CHOIR + 0.15
+    a = kept["linen"] / 1e4
+    bedding._add(b, a.reshape(-1, 3) + (0, y, t + 1.0005), bedding._quads(*a.shape[:2]), "linen")
+    bedding._add(b, kept["corpus"] / 1e5 + (0, y + 0.4915, t + 1.907), kept["faces"], "brass")
+    front = Path.poly([(-0.024, y + 0.499), (0.024, y + 0.499)])
+    flat(b, front, box(0, t + 2.115, 0.048, t + 2.137), 0.003, -0.002, "silver")          # the small scroll over the head
+
+
 def chalice(b, path, s, z):
     """The small chalice and host drawn on the tabernacle door, in low relief."""
-    cup = Polygon([(s - 0.045, z), (s + 0.045, z), (s + 0.012, z + 0.03), (s + 0.010, z + 0.09), (s + 0.055, z + 0.12), (s + 0.062, z + 0.17), (s - 0.062, z + 0.17), (s - 0.055, z + 0.12), (s - 0.010, z + 0.09), (s - 0.012, z + 0.03)])
-    flat(b, path, cup, -0.018, -0.03, "brass")
-    flat(b, path, disc(s, z + 0.22, 0.038), -0.018, -0.03, "brass")
+    half = [(0.052, 0.0), (0.050, 0.006), (0.030, 0.016), (0.012, 0.030), (0.009, 0.050), (0.017, 0.060), (0.017, 0.068), (0.009, 0.078), (0.010, 0.092),
+            (0.030, 0.104), (0.045, 0.122), (0.052, 0.146), (0.054, 0.172)]
+    cup = Polygon([(s + u, z + v) for u, v in half] + [(s - u, z + v) for u, v in reversed(half)])
+    flat(b, path, cup, -0.016, -0.03, "silver")
+    flat(b, path, disc(s, z + 0.222, 0.036), -0.016, -0.03, "silver")
+    for k in range(12):         # short rays round the host
+        a, r0, r1 = 2 * pi * k / 12 + pi / 12, 0.044, 0.056 if k % 2 else 0.064
+        c, d = (cos(a), sin(a)), (-sin(a) * 0.0024, cos(a) * 0.0024)
+        flat(b, path, Polygon([(s + c[0] * r0 - d[0], z + 0.222 + c[1] * r0 - d[1]), (s + c[0] * r1, z + 0.222 + c[1] * r1), (s + c[0] * r0 + d[0], z + 0.222 + c[1] * r0 + d[1])]), -0.018, -0.03, "silver")
 
 
 def benches(b):
@@ -1006,6 +989,7 @@ def build(key="church"):
     altar = Body("Lost • Altar, communion rail and font", group, 0.003)
     plate = Body("Lost • Altar metalwork", group)
     gates = Body("Lost • Communion gates", group)
+    cover = Body("Lost • Altar linen and the figure on its cross", group)
     tower(stones, core, trim, iron, bells)
     shell(stones, core, iron, panes, trim, floors)
     platform(stones, floors)
@@ -1013,8 +997,9 @@ def build(key="church"):
     house(stones, core, wood, panes, iron, trim, floors, inner)
     nave(core, trim, inner, floors, wood, iron, stones)
     fittings(altar, gates, plate)
+    dressing(cover)
     benches(pews)
-    objects = [b.make(mats) for b in (stones, core, trim, iron, bells, panes, wood, floors, inner, pews, altar, plate, gates)]
+    objects = [b.make(mats) for b in (stones, core, trim, iron, bells, panes, wood, floors, inner, pews, altar, plate, gates)] + [cover.make(mats, 70)]
     return group, mats, objects
 
 

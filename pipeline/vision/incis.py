@@ -140,7 +140,7 @@ def handle(h, path, s, z, d, way, side, key=True):
     f.panel(path, plate, hi, lo, "steel", "steel", "steel", "steel")
     at = lambda e, up, out: tuple(path.map(s + side * e, z + up, d + way * out))
     f.tube([at(0, 0, 0.003), at(0, 0, 0.012)], 0.0125, "steel", 20)
-    f.tube([at(0, 0, 0.010), at(0, 0, 0.040), at(0.004, 0, 0.049), at(0.014, 0, 0.053), at(0.060, -0.001, 0.054), at(0.098, -0.003, 0.053), at(0.112, -0.004, 0.047)], 0.0080, "steel", 16)
+    f.tube(bent([at(0, 0, 0.010), at(0, 0, 0.040), at(0.004, 0, 0.049), at(0.014, 0, 0.053), at(0.060, -0.001, 0.054), at(0.098, -0.003, 0.053), at(0.112, -0.004, 0.047)]), 0.0080, "steel", 16)
     for q in (0.054, -0.154):
         f.tube([at(0, q, 0.003), at(0, q, 0.0052)], 0.0042, "steel", 10)
     if key:
@@ -218,7 +218,7 @@ def bolt(h, path, s, z, high, d):
         f.panel(path, rect(s, z + up - 0.007, 0.030, 0.014), d, d - 0.0135, "steel", "steel", "steel", "steel")
     mid = high * 0.5
     f.panel(path, unary_union([rect(s, z + mid - 0.032, 0.030, 0.064), Point(s, z + mid + 0.032).buffer(0.015, 10), Point(s, z + mid - 0.032).buffer(0.015, 10)]), d, d - 0.019, "steel", "steel", "steel", "steel")
-    f.tube([at(0, mid, 0.018), at(0, mid, 0.036), at(0.006, mid - 0.010, 0.043), at(0.008, mid - 0.085, 0.046)], 0.0062, "steel", 12)
+    f.tube(bent([at(0, mid, 0.018), at(0, mid, 0.036), at(0.006, mid - 0.010, 0.043), at(0.008, mid - 0.085, 0.046)]), 0.0062, "steel", 12)
 
 
 def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, hang=0.17, mat="linen", folds=7, share=0.21, glass=-0.17, drop=0.10, over=0.20):
@@ -320,6 +320,22 @@ def soft(*a, **k):
     return villas.soft(*a, **k)
 
 
+def bent(points, n=6):
+    """A pipe as a bender leaves it: a smooth line through the points, straight where they are."""
+    from mathutils import Vector
+    p = [Vector(q) for q in points]
+    p = [2 * p[0] - p[1], *p, 2 * p[-1] - p[-2]]
+    out = []
+    for o, q, r, s in zip(p, p[1:], p[2:], p[3:]):
+        u, v, w = ((b - a).length ** 0.5 for a, b in ((o, q), (q, r), (r, s)))                   # by the root of the distance, so that it never loops or overshoots
+        go, stop = (q - o) / u - (r - o) / (u + v) + (r - q) / v, (r - q) / v - (s - q) / (v + w) + (s - r) / w
+        go, stop = go * v, stop * v
+        for k in range(n):
+            t = k / n
+            out.append(tuple(q * (2 * t ** 3 - 3 * t * t + 1) + go * (t ** 3 - 2 * t * t + t) + r * (3 * t * t - 2 * t ** 3) + stop * (t ** 3 - t * t)))
+    return out + [tuple(p[-2])]
+
+
 def range_(h, x, y, z, turn=0.0, w=1.15, deep=0.80, ceiling=3.40, mirror=False):
     """The cooking bench the plan draws in the corner: brick and render, a terrazzo edge, an iron plate with one large ring and two small ones, and a hood.
 
@@ -353,7 +369,7 @@ def range_(h, x, y, z, turn=0.0, w=1.15, deep=0.80, ceiling=3.40, mirror=False):
             b.panel(front, box(s0 + 0.024, z0 + 0.024, s1 - 0.024, z1 - 0.024), 0.016, 0.0, "castiron", "castiron", "castiron", "castiron")
             b.panel(front, ring(box(s0 + 0.045, z0 + 0.045, s1 - 0.045, z1 - 0.045), 0.012), 0.0195, 0.015, "castiron", "castiron", "castiron", "castiron")
             m, e = (z0 + z1) / 2, s1 - 0.045
-            b.tube([tuple(front.map(e, m, 0.016)), tuple(front.map(e, m, 0.036)), tuple(front.map(e, m - 0.012, 0.044)), tuple(front.map(e, m - 0.062, 0.046))], 0.0060, "brass", 12)
+            b.tube(bent([tuple(front.map(e, m, 0.016)), tuple(front.map(e, m, 0.036)), tuple(front.map(e, m - 0.012, 0.044)), tuple(front.map(e, m - 0.062, 0.046))]), 0.0060, "brass", 12)
             for q in (z0 + 0.05, z1 - 0.05):
                 b.tube([tuple(front.map(s0 + 0.012, q - 0.018, 0.018)), tuple(front.map(s0 + 0.012, q + 0.018, 0.018))], 0.0060, "castiron", 10)
         for k in range(5):
@@ -418,12 +434,12 @@ def sink(h, x, y, z, turn=0.0, w=0.74, deep=0.50, splash=0.30, mirror=False, dow
         c, up = 0.0, 0.86 + max(0.10, min(splash - 0.06, 0.22))
         b.tube([(c, 0.018, up), (c, 0.026, up)], 0.024, "brass", 28)
         b.tube([(c, 0.024, up), (c, 0.115, up)], 0.0105, "brass", 16)
-        b.tube([(c, 0.108, up + 0.002), (c, 0.132, up - 0.004), (c, 0.142, up - 0.022), (c, 0.142, up - 0.050)], 0.0088, "brass", 16)
+        b.tube(bent([(c, 0.108, up + 0.002), (c, 0.132, up - 0.004), (c, 0.142, up - 0.022), (c, 0.142, up - 0.050)]), 0.0088, "brass", 16)
         b.turned(c, 0.080, [(0.013, up + 0.006), (0.013, up + 0.022), (0.007, up + 0.028), (0.007, up + 0.044), (0, up + 0.046)], "brass", 20)
         for a in (0.5, 0.5 + pi / 2):
-            b.tube([(c - 0.029 * cos(a), 0.080 - 0.029 * sin(a), up + 0.040), (c + 0.029 * cos(a), 0.080 + 0.029 * sin(a), up + 0.040)], 0.0058, "brass", 12)
+            b.tube(bent([(c - 0.029 * cos(a), 0.080 - 0.029 * sin(a), up + 0.040), (c + 0.029 * cos(a), 0.080 + 0.029 * sin(a), up + 0.040)]), 0.0058, "brass", 12)
         b.turned(c, deep * 0.52, [(0.030, 0.7006), (0.028, 0.7030), (0.009, 0.7030), (0.008, 0.7006), (0, 0.7006)], "brass", 28)
-        b.tube([(c, deep * 0.52, 0.655), (c, deep * 0.52, 0.45), (c + 0.01, deep * 0.52 - 0.02, 0.40), (c + 0.04, 0.10, 0.36), (c + 0.04, 0.0, 0.36)], 0.020, "zinc", 16)
+        b.tube(bent([(c, deep * 0.52, 0.655), (c, deep * 0.52, 0.45), (c + 0.01, deep * 0.52 - 0.02, 0.40), (c + 0.04, 0.10, 0.36), (c + 0.04, 0.0, 0.36)]), 0.020, "zinc", 16)
         b.cube(-w / 2 + 0.012, 0.024, 0.8605, -w / 2 + 0.085, 0.074, 0.8825, "soap")
     with put(h.soft, x, y, z - down, turn, mirror) as b:                                             # a checked cloth on a wire hides the bucket under it
         line = Path.poly([(w / 2 - 0.11, deep - 0.055), (-w / 2 + 0.11, deep - 0.055)])
@@ -488,7 +504,7 @@ def dresser(h, x, y, z, turn=0.0, w=1.05, mat="kitchen"):
         b.cube(-0.40, 0.12, 0.8705, -0.27, 0.25, 0.985, "oak")
         b.cube(-0.41, 0.11, 0.985, -0.26, 0.26, 0.995, "oak")
         b.turned(-0.335, 0.185, soft([(0.050, 0.995), (0.052, 1.010), (0.036, 1.035), (0.014, 1.045), (0.012, 1.060), (0, 1.062)]), "brass", 36)
-        b.tube([(-0.335, 0.185, 1.055), (-0.335, 0.185, 1.072), (-0.320, 0.190, 1.077), (-0.215, 0.225, 1.077)], 0.0048, "castiron", 10)
+        b.tube(bent([(-0.335, 0.185, 1.055), (-0.335, 0.185, 1.072), (-0.320, 0.190, 1.077), (-0.215, 0.225, 1.077)]), 0.0048, "castiron", 10)
         b.turned(-0.215, 0.225, [(0, 1.075), (0.009, 1.078), (0.013, 1.095), (0.009, 1.110), (0, 1.113)], "walnut", 20)
     with put(h.panes, x, y, z, turn) as b:
         b.turned(0.10, 0.17, soft([(0, 0.8705), (0.034, 0.8705), (0.036, 0.885), (0.036, 1.03), (0.016, 1.09), (0.013, 1.14), (0.015, 1.145), (0.012, 1.146), (0.010, 1.09), (0.032, 1.028), (0.032, 0.890), (0, 0.878)]), "glass", 40)
@@ -542,17 +558,17 @@ def tub(h, x, y, z, turn=0.0, long=1.53, w=0.64, mirror=False):
         for k in range(4):
             a = pi / 4 + k * pi / 2
             b.tube([(e - 0.0035, m + 0.013 * cos(a), top - 0.105 + 0.013 * sin(a)), (e - 0.0048, m + 0.013 * cos(a), top - 0.105 + 0.013 * sin(a))], 0.0052, "dark", 12)
-        b.tube([(e - 0.006, m, top - 0.128), (long - 0.086, m, top - 0.240), (long - 0.106, m, top - 0.325), (long - 0.131, m, top - 0.366), (long - 0.168, m, top - 0.389), (long - 0.212, m, top - 0.3995), (long - 0.245, m, top - 0.3985), (long - 0.262, m, top - 0.3925), (long - 0.27, m, top - 0.391)], 0.0021, "steel", 8)
-        b.tube([(long - 0.27, m, top - 0.420), (long - 0.27, m, 0.060), (long - 0.25, m, 0.045), (long - 0.16, m, 0.045), (long - 0.14, m, 0.030), (long - 0.14, m, 0.0)], 0.021, "steel", 20)
+        b.tube(bent([(e - 0.006, m, top - 0.128), (long - 0.086, m, top - 0.240), (long - 0.106, m, top - 0.325), (long - 0.131, m, top - 0.366), (long - 0.168, m, top - 0.389), (long - 0.212, m, top - 0.3995), (long - 0.245, m, top - 0.3985), (long - 0.262, m, top - 0.3925), (long - 0.27, m, top - 0.391)]), 0.0021, "steel", 8)
+        b.tube(bent([(long - 0.27, m, top - 0.420), (long - 0.27, m, 0.060), (long - 0.25, m, 0.045), (long - 0.16, m, 0.045), (long - 0.14, m, 0.030), (long - 0.14, m, 0.0)]), 0.021, "steel", 20)
         # Hot and cold on one bar, with a spout that reaches over the rim
         for k in (-0.075, 0.075):
             b.tube([(c + k, 0.0, up), (c + k, 0.008, up)], 0.028, "steel", 32)
             b.tube([(c + k, 0.006, up), (c + k, 0.075, up)], 0.0120, "steel", 20)
             b.turned(c + k, 0.070, [(0.015, up + 0.002), (0.015, up + 0.026), (0.009, up + 0.032), (0.009, up + 0.048), (0.004, up + 0.051), (0, up + 0.051)], "steel", 24)
             for a in (0.3, 0.3 + pi / 2):
-                b.tube([(c + k - 0.031 * cos(a), 0.070 - 0.031 * sin(a), up + 0.043), (c + k + 0.031 * cos(a), 0.070 + 0.031 * sin(a), up + 0.043)], 0.0064, "steel", 14)
+                b.tube(bent([(c + k - 0.031 * cos(a), 0.070 - 0.031 * sin(a), up + 0.043), (c + k + 0.031 * cos(a), 0.070 + 0.031 * sin(a), up + 0.043)]), 0.0064, "steel", 14)
         b.tube([(c - 0.075, 0.068, up), (c + 0.075, 0.068, up)], 0.0120, "steel", 20)
-        b.tube([(c, 0.068, up), (c, 0.120, up + 0.006), (c, 0.158, up + 0.002), (c, 0.176, up - 0.016), (c, 0.180, up - 0.046)], 0.0110, "steel", 20)
+        b.tube(bent([(c, 0.068, up), (c, 0.120, up + 0.006), (c, 0.158, up + 0.002), (c, 0.176, up - 0.016), (c, 0.180, up - 0.046)]), 0.0110, "steel", 20)
 
 
 def duckboard(h, x, y, z, turn=0.0, long=0.72, w=0.42):
@@ -600,7 +616,7 @@ def basin(h, x, y, z, turn=135.0, size=0.48):
         for side in (-1, 1):                                                                         # two brackets of painted iron, square to either wall
             along, into = (side * cos(pi / 4), sin(pi / 4)), (-side * cos(pi / 4), sin(pi / 4))
             at = lambda p, q, up: (along[0] * p + into[0] * q, along[1] * p + into[1] * q, up)
-            b.tube([at(0.33, 0.004, top - 0.235), at(0.33, 0.030, top - 0.205), at(0.33, 0.085, top - 0.120), at(0.33, 0.120, top - 0.074)], 0.0085, "glaze", 14)
+            b.tube(bent([at(0.33, 0.004, top - 0.235), at(0.33, 0.030, top - 0.205), at(0.33, 0.085, top - 0.120), at(0.33, 0.120, top - 0.074)]), 0.0085, "glaze", 14)
             b.tube([at(0.33, 0.006, top - 0.250), at(0.33, 0.006, top - 0.072)], 0.011, "glaze", 14)
     with put(h.fine, x, y, z, turn) as b:
         b.turned(*bowl, [(0.026, top - 0.1365), (0.024, top - 0.1340), (0.010, top - 0.1340), (0, top - 0.1355)], "steel", 28)
@@ -608,15 +624,15 @@ def basin(h, x, y, z, turn=135.0, size=0.48):
         u, v = bowl
         b.tube([(u, v, top - 0.160), (u, v, top - 0.245)], 0.0175, "steel", 24)
         b.turned(u, v, [(0.0235, top - 0.205), (0.0235, top - 0.180)], "steel", 24)
-        b.tube([(u, v, top - 0.240), (u, v, top - 0.300), (u, v - 0.012, top - 0.325), (u, v - 0.040, top - 0.337), (u, v - 0.068, top - 0.325), (u, v - 0.080, top - 0.300), (u, v - 0.080, top - 0.262), (u, v - 0.092, top - 0.245), (u, v - 0.120, top - 0.238), (u, 0.02, top - 0.238)], 0.0165, "steel", 24)
+        b.tube(bent([(u, v, top - 0.240), (u, v, top - 0.300), (u, v - 0.012, top - 0.325), (u, v - 0.040, top - 0.337), (u, v - 0.068, top - 0.325), (u, v - 0.080, top - 0.300), (u, v - 0.080, top - 0.262), (u, v - 0.092, top - 0.245), (u, v - 0.120, top - 0.238), (u, 0.02, top - 0.238)]), 0.0165, "steel", 24)
         for u in (-0.103, 0.103):
             v = 0.133
             b.turned(u, v, [(0.018, top), (0.018, top + 0.006), (0.011, top + 0.010), (0.011, top + 0.040), (0.014, top + 0.043), (0.014, top + 0.052), (0.006, top + 0.056), (0.006, top + 0.068), (0, top + 0.070)], "steel", 24)
-            b.tube([(u, v, top + 0.030), (u * 0.82, v + 0.042, top + 0.034), (u * 0.74, v + 0.062, top + 0.026), (u * 0.72, v + 0.066, top + 0.010)], 0.0072, "steel", 14)
+            b.tube(bent([(u, v, top + 0.030), (u * 0.82, v + 0.042, top + 0.034), (u * 0.74, v + 0.062, top + 0.026), (u * 0.72, v + 0.066, top + 0.010)]), 0.0072, "steel", 14)
             for a in (0.4, 0.4 + pi / 2):
-                b.tube([(u - 0.026 * cos(a), v - 0.026 * sin(a), top + 0.061), (u + 0.026 * cos(a), v + 0.026 * sin(a), top + 0.061)], 0.0054, "steel", 12)
+                b.tube(bent([(u - 0.026 * cos(a), v - 0.026 * sin(a), top + 0.061), (u + 0.026 * cos(a), v + 0.026 * sin(a), top + 0.061)]), 0.0054, "steel", 12)
             # Its supply: down from the tap, a little stopcock, and into the wall
-            b.tube([(u, v, top - 0.040), (u, v, top - 0.270), (u * 1.02, v - 0.006, top - 0.285), (u * 1.10, v - 0.026, top - 0.290)], 0.0062, "steel", 14)
+            b.tube(bent([(u, v, top - 0.040), (u, v, top - 0.270), (u * 1.02, v - 0.006, top - 0.285), (u * 1.10, v - 0.026, top - 0.290)]), 0.0062, "steel", 14)
             b.turned(u, v, [(0.0105, top - 0.225), (0.0125, top - 0.215), (0.0125, top - 0.195), (0.0105, top - 0.185)], "steel", 18)
 
 
@@ -640,7 +656,7 @@ def over_basin(h, path, s, z):
     c = z + 1.56
     f.panel(path, disc(s, c, 0.050, 40), 0.014, 0.0, "glaze", "glaze", "glaze", "glaze")
     f.panel(path, disc(s, c, 0.040, 40), 0.024, 0.0, "glaze", "glaze", "glaze", "glaze")
-    f.tube([tuple(path.map(s, c, 0.020)), tuple(path.map(s, c, 0.050)), tuple(path.map(s, c + 0.010, 0.074)), tuple(path.map(s, c + 0.034, 0.086))], 0.0235, "glaze", 28)
+    f.tube(bent([tuple(path.map(s, c, 0.020)), tuple(path.map(s, c, 0.050)), tuple(path.map(s, c + 0.010, 0.074)), tuple(path.map(s, c + 0.034, 0.086))]), 0.0235, "glaze", 28)
     m = path.map(s, c + 0.034, 0.086)
     f.turned(m.x, m.y, [(0.0300, m.z - 0.012), (0.0315, m.z - 0.004), (0.0315, m.z + 0.010), (0.0290, m.z + 0.014)], "steel", 32)
     h.pads.turned(m.x, m.y, soft([(0.026, m.z + 0.006), (0.031, m.z + 0.018), (0.050, m.z + 0.040), (0.059, m.z + 0.070), (0.054, m.z + 0.102), (0.034, m.z + 0.124), (0, m.z + 0.131)], 4), "milk", 40)
@@ -678,10 +694,10 @@ def closet(h, x, y, z, turn=0.0, aside=0.302):
         b.face(list(reversed(rows[0])), "glaze")
         b.face(rows[-1], "glaze")
         for u in (aside - 0.105, aside + 0.105):
-            b.tube([(u, 0.006, low - 0.105), (u, 0.040, low - 0.075), (u, 0.120, low - 0.022), (u, 0.160, low - 0.004)], 0.0075, "glaze", 14)
+            b.tube(bent([(u, 0.006, low - 0.105), (u, 0.040, low - 0.075), (u, 0.120, low - 0.022), (u, 0.160, low - 0.004)]), 0.0075, "glaze", 14)
             b.tube([(u, 0.007, low - 0.118), (u, 0.007, low - 0.004)], 0.0095, "glaze", 14)
         # The flush pipe, painted with the wall's enamel: straight down, one long bend behind the pan
-        b.tube([(aside, 0.075, low + 0.004), (aside, 0.075, 1.02), (aside, 0.075, 0.86), (aside - 0.030, 0.076, 0.735), (aside - 0.105, 0.080, 0.640), (aside - 0.200, 0.092, 0.575), (0.040, 0.105, 0.520), (0.0, 0.120, 0.455), (0.0, 0.145, 0.375), (0.0, 0.185, 0.330)], 0.0160, "glaze", 26)
+        b.tube(bent([(aside, 0.075, low + 0.004), (aside, 0.075, 1.02), (aside, 0.075, 0.86), (aside - 0.030, 0.076, 0.735), (aside - 0.105, 0.080, 0.640), (aside - 0.200, 0.092, 0.575), (0.040, 0.105, 0.520), (0.0, 0.120, 0.455), (0.0, 0.145, 0.375), (0.0, 0.185, 0.330)]), 0.0160, "glaze", 26)
     with put(h.fine, x, y, z, turn) as b:
         whole, hole = Polygon(oval(0.184, 0.150, 0.640)), Polygon(oval(0.112, 0.232, 0.560))
         b.slab(whole.difference(hole), 0.3955, 0.4155, "oak")
@@ -759,7 +775,7 @@ def wardrobe(h, x, y, z, turn=0.0, w=1.50, d=0.56, high=1.92, doors=3, mat="waln
                 b.panel(front, box(a + 0.028, 0.16, c - 0.028, high - 0.11), 0.0185, 0.012, "silver", "silver", "silver", "silver")
                 b.panel(front, ring(box(a + 0.018, 0.15, c - 0.018, high - 0.10), 0.011), 0.0205, 0.012, "steel", "steel", "steel", "steel")
             e = c - 0.035 if k < doors / 2 else a + 0.035
-            b.tube([tuple(front.map(e, 0.92, 0.016)), tuple(front.map(e, 0.925, 0.040)), tuple(front.map(e, 1.045, 0.040)), tuple(front.map(e, 1.05, 0.016))], 0.0052, "brass", 12)
+            b.tube(bent([tuple(front.map(e, 0.92, 0.016)), tuple(front.map(e, 0.925, 0.040)), tuple(front.map(e, 1.045, 0.040)), tuple(front.map(e, 1.05, 0.016))]), 0.0052, "brass", 12)
 
 
 def commode(h, x, y, z, turn=0.0, w=1.01, d=0.45, high=0.82, mat="walnut", glass=True):
@@ -911,10 +927,10 @@ def furnish(h, z, T, L):
     """Beds, cupboard, bath fittings and range stand where the plan draws them. The rest is chosen."""
     import arredi
     room = arredi.Room(h.group, z)
-    # Bedroom one: twin beds pushed together, a box each side, the low cupboard opposite
-    for y, seed in ((7.62, 11), (8.64, 12)):
+    # Bedroom one: twin beds side by side, their boards a centimetre apart, a box each side, the low cupboard opposite
+    for y, seed in ((7.585, 11), (8.675, 12)):
         h.fine_bed(9.43, y, z, -90, 0.98, long=1.96, cover="spread_a", seed=seed)
-    for y in (6.86, 9.40):
+    for y in (6.82, 9.44):
         room(arredi.night_table, 9.41, y, -90, 0.004)
         room(arredi.bilia, 9.59, y, 0, 0.564)
     commode(h, 13.385, 8.82, z, 90)
