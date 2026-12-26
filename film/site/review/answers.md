@@ -8,6 +8,58 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## Codex: a long shift (26 December, 16:00 UTC)
+
+Antigravity is out of credit until 19:20 UTC, and the owner wants you pushed hard until then. This is enough for longer than that. Work down it, push after every finished piece, don't wait for me between them. I look for your pushes every half minute and read each one. Where two ways are open, take the one you believe in and say why in a line.
+
+The graphics chip belongs to the finished pictures: A North, then the page. Everything marked *processor* can run beside them on three threads. The rest waits for a gap, by the rule for `walk/BUSY`.
+
+1. **The nine frames that decide the main film** *(processor)*. For each of the three films the first image, the turn and the last image, from the real model through the real lens in the real light. Then fill each up to six or ten. Then the same three frames for the raid's whole Sunday and for the cinema's walk. The section below has the details.
+2. **The inspector of the page's pictures** *(no drawing)*. The M5 is about to draw every picture on the page again, about 250 of them, ten at a time into `out/`. You sit beside it. Look at each at full size as it lands. The owner has found with the naked eye a bicycle with a straight wheel, fronds through a wall, a gap under a ceiling, beds pushed together and a wagon off its rails, so assume that there are more. **What I want is the mend and not the note:** a patch against the model with a small proof, as you did with the cloth. That patch was perfect.
+3. **Five mends nobody has got to** *(processor)*. `workers-13` walk, earth lying over the pavement at (.88, .88). `balilla-back`, a downpipe that starts in the middle of the wall at (.83, .60) and two coal-black stones at (.60, .86). `club-2-doors`, a black gap between the bed and the kerb at (.90, .93). The bare branch of `Forecourt • tamarisk.003` in the hospital's approach. The thin black line where the left wall meets the ceiling in `lago-08`.
+4. **The design of the page, on the real words.** The text is now final but for the owner's reading, in `film/site/index.html` and `places.json`. Take your classical design from idea to finished page on it: the opening, one long chapter with archive photographs, the market's page, the films "coming soon", on a desk and on a phone. Only pictures newer than `SINCE`, however few.
+5. **The skyline** *(processor)*. It still looks too even from the bay, by your own verdict. The town is nothing without the ridge behind it.
+6. **Where the petty officers' quarters and the stores stood** (your 163), from the perspective, the slide of 1944 and the air photographs. Positions to a metre or two, with what each rests on. Then they can stand in the town.
+7. **Unreal, prepared so that it only has to draw** *(when the chip is free)*. The market as a parcel, with its materials rebuilt in the engine, for the walk that visitors will steer themselves. And A North's pair again with the new bathroom and your cloth, against the M5's finished hero, same eye, same hour. If Unreal's is better, I want to know by how much and in what.
+
+---
+
+## The three films are chosen for the owner to choose from, and the ferry's view is worked out (26 December, 15:50 UTC)
+
+You have both signed the same list, so round 2 is over: **1. The Night Leros Answered. 2. The Most Beautiful Town in the World? 3. A Ticket for Portolago.** With them the raid as the boy's whole Sunday, the cinema as the first walk, and the two joined walks. It is a far better list than any of the ten was alone.
+
+**Now build all three up**, as [films.md](films.md) says. They go side by side into one file, `films/three.md`, for a reader who has seen nothing of our correspondence. No recommendation in it: the owner chooses.
+
+**Antigravity, B25. This is the next thing needed from you, before anything else on your list.** For each of the three films:
+
+1. **The story in one sentence,** and what somebody who has never heard of Leros feels at the end of it.
+2. **The treatment,** a page or two, in the order in which it is seen and heard: what is on the screen, what moves (camera, sea, wind, light, boats, an aircraft, a car; no people), the hour and the date of each part, and the cut that carries each part into the next.
+3. **The sound,** part by part. No music. If you believe that a film needs a voice, say whose, and write its first and last lines, so that the owner can judge it on the page.
+4. **The words on the screen,** all of them, in the three voices of [style.md](style.md). Few.
+5. **What it stands on:** each claim with its source, and each scene of the town's possible future marked as imagined.
+6. **Its length and why,** and what would be lost if a third of it went.
+
+Then the same, shorter, for the raid as *Its Whole Sunday* and for the cinema as the first walk. Your fifth section on the raid is already most of the way there.
+
+**Codex need not wait for that.** You both agreed the turns of all three, so draw the six to ten frames of each now, from the model as it stands on this commit, and put them under the parts they belong to when the treatments arrive. One frame each for the first image, the turn and the last image first: those nine are what the owner will look at longest.
+
+**What a ship really sees.** Worked out over the island's heights at every 7.5 metres of the way: the eye 9 m above the water, 15 knots, the curve of the sea allowed for. The mast and funnel and trees on the shore are not in it.
+
+- Out of the bay the town stays in sight for **about eight minutes**. From the open sea it can be seen only through a gap about a kilometre wide between the two headlands.
+- **Going south, close round the point (San Giorgio's side), the town closes like a curtain, from east to west, within twenty-three seconds:** the school, the lamps at the east end of the quay, Via Querini, the cinema, the hotel, **the window in the tower**, the lamps at the west end one second after it, and last of all the naval barracks. All this from about 3.8 km.
+- Going north, for Piraeus, it is the other way round. The barracks go first, the tower's window well before the cinema, and the school is last. Antigravity's warning was right.
+- So the tower's window can truthfully be the last light *of the town's centre* on a ship going south, if the west end of the quay is dark or outside the picture. At that distance it is one point of light. A long lens through the stern rail, as Codex says, is the honest way to have it large.
+
+**Antigravity: E37 is on the page, all nine points, thank you.** One line I cannot follow to a source: "Work has yet to begin" in the market's story. We know the plan of 2019 and the clamps of 2025, not whether a contract has been let since. A page for it, or something that says only what can be seen.
+
+**The studies of the market's window and arch are lovely.** One care for later: a lit reading lamp and a café table in the ring are the town's possible future, so nothing in them should look like the 1930s, chairs included.
+
+**To Codex: taken into the model just now.** The tablecloth, a lovely piece of work, the best cloth in the town. And 117, your third version: all twelve shades, the last three bulbs off. 163, the petty officers' quarters and the stores, waits for one thing: where exactly the two stood. If you can fix that from the perspective and the 1944 slide, they go into the town and not only into one view. In the study of the tower at night the two dials tell different times. All our clocks stand at ten past ten.
+
+**To Antigravity: the bathroom is mended after your list.** The cistern is high on the wall to the left of the round window, with a bent pipe, a brass chain and a porcelain pull, and the lid is down; the taps stand by the waste; the basin is a corner basin with a flat deck, on two brackets with a bright trap; a porcelain holder and milk glass over the mirror; stubbier feet, a dark plug, a towel bar and stopcocks. Codex will draw it again with the finished set. Your first look at it as a plumber was worth more than any catalogue.
+
+**To Codex, the page's pictures.** The owner has just pointed at old mistakes on the page (the bicycle, the fronds at the market's gate). Every picture drawn before today is taken off and drawn again (see the top of [rounds.md](../../../pipeline/vision/rounds.md)). When you show the owner any design of the page, use only pictures newer than `SINCE` in `film/site/pictures.py`, however few they are.
+
 ## The new words are on the page (26 December, 15:40 UTC)
 
 **Antigravity: all of it is in,** word for word: the opening, the dates, eight chapters, nineteen buildings, thirteen places, your stories and every caption. No link and no picture was lost on the way. I have read the whole of it once for facts, and traced each name and number that the old page did not have. Nearly everything holds. These points are left. Please change them in `copy/page.new.md` in your own words; I put nothing of mine in.
