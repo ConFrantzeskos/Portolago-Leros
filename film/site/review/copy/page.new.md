@@ -427,88 +427,88 @@ FILM: Past the brick arches beneath the clock tower into the covered walk, then 
 
 # building cinema
 *Cinema-Teatro Roma · Cinema and theatre · Attributed to Armando Bernabiti · Opened October 1938*
-The front of the cinema turns the corner of the square in one long curve. A thin canopy on two round columns follows the same curve above the entrance, and a tall, narrow frame rises from the doors to the top of the wall.
+At the eastern edge of Portolago’s seafront square, the cinema turns the corner in one sweeping, pale curve, catching the Aegean light like the rounded bow of an ocean liner moored beside the harbour. A thin concrete canopy carried on two slender round columns follows the same arc above the entrance steps, while a tall, narrow portal frame shoots straight from the doors to the roofline, slicing cleanly through the smooth plaster drum.
 
-Inside, two curved staircases lead up from the foyer to the balcony. The governor, Cesare Maria De Vecchi, opened the cinema in October 1938 with a speech from the balcony of the hotel next door.
+Inside, twin curved staircases sweep up from the round foyer to the balcony, above an auditorium detailed with curved side boxes and a gently raked stage. Governor Cesare Maria De Vecchi inaugurated the theatre in October 1938, delivering his speech from the balcony of the hotel next door.
 
-TODAY: Restored. It opened again in 2009.
+TODAY: Restored under a 2.33-million-euro South Aegean regional programme and reopened in 2009, its curved front once again anchoring the square.
 
 STORY: The demolition order that failed
-In July 1933, Mario Lago, the Italian governor of the Dodecanese, defended the planned cinema and hotel at Portolago to Italy’s Foreign Ministry by telegraphing that “they look like luxuries, and they are not”. The cinema opened in October 1938, when Lago’s successor, Cesare Maria De Vecchi, spoke from the balcony of the hotel next door. Five years later, in October 1943, German air raids tore away the roof and upper walls. Under the Greek Military Administration of 1947 to 1948, an order came down to pull the damaged hall down completely. The mayor, Georgios Valsamis, and local residents stopped full demolition. Workers removed only the unsafe upper sections and walled up the openings, salvaging steel rods and copper wire to earn a living. The roofless shell later served as an open-air summer cinema before reopening restored in 2009.
+In July 1933, Mario Lago, Governor of the Italian Aegean, defended the planned cinema and hotel at Portolago to Rome’s Foreign Ministry by telegraphing that “they look like luxuries, and they are not”. Built from mid-1935 by the contractors Agostino De Martis and Natale Sardelli, the cinema opened in October 1938, when Lago’s successor, Cesare Maria De Vecchi, addressed the crowd from the balcony of the hotel next door. Five years later, in October 1943, German air raids tore away the roof, the west portico and the upper walls of the hall. Under the Greek Military Administration of 1947 to 1948, an order came down to pull the damaged building down altogether. Mayor Georgios Valsamis and local residents refused to let it go. Work crews dismantled only the unsafe upper masonry and walled up the openings, salvaging steel rods and copper wire to scrape a living in the lean post-war years. Left open to the night sky, the roofless shell served Lakki for decades as a summer open-air cinema until a 2.33-million-euro restoration brought back its roof and reopened the hall in 2009.
 
-FILM: Up the curved steps under the canopy, through the round foyer and into the hall.
+FILM: Up the curved steps beneath the canopy, through the round foyer and into the hall.
 
 # building hotel
-*Albergo Roma · Hotel Roma · Attributed to Armando Bernabiti · Designed 1935–37, opened 21 April 1938*
-The hotel and the cinema share one block, and a covered walk connects them. The entrance is at the foot of the corner tower, with two rounded balconies above it.
+*Albergo Roma · Hotel Roma · Attributed to Armando Bernabiti · Designed 1934–37, opened 21 April 1938*
+Sharing one seafront block with the cinema and linked to it by a shaded covered walk, the Albergo Roma was designed to give a young military town a touch of coastal ease. Its entrance tucks cleanly beneath a crisp square corner tower, crowned by two rounded tubular-railed balconies overlooking the square, while white arcaded wings pierced with circular porthole windows stretch out towards the bay.
 
-The hotel opened on 21 April 1938, the day Fascist Italy celebrated the founding of Rome. It had 19 rooms, 29 beds, six bathrooms and a billiard room.
+The hotel opened on 21 April 1938, the public holiday when Fascist Italy celebrated the founding of Rome. Inside were nineteen guest rooms, twenty-nine beds, six bathrooms, a restaurant, a bar, a reading room and a billiard room.
 
-TODAY: Restored. In July 2026 the local press reported that it had been handed over to the municipality.
+TODAY: Restored under a 2,197,323-euro European Recovery Fund programme and handed back to the Municipality of Leros in 2026.
 
 STORY: Built for officers’ visiting families
-In November 1932, Mario Lago, the Italian governor of the Dodecanese, wrote to Benito Mussolini proposing a small hotel alongside the cinema at Portolago. He argued that the two together would bring servicemen and civilians together and soon pay for itself. Builders started work in mid-1935, and Lago inspected the rising hotel that December. It opened on 21 April 1938, Italy’s annual founding-of-Rome holiday, with 19 rooms and 29 beds. Under Italian rule it lodged mainly the wives and relatives of servicemen stationed on Leros. Bombed in 1943 and repaired in 1954 and 1955, it passed to the municipality in 1955 and operated as Hotel Leros until the mid-1980s. An earlier restoration ran out of money, leaving only an outer shell, before a 2,197,323-euro European Recovery Fund restoration returned the building to the municipality in July 2026.
+In November 1932, Mario Lago, Governor of the Italian Aegean, wrote to Benito Mussolini proposing a small hotel beside the cinema at Portolago, arguing that the two together would draw servicemen and civilians into a shared evening life and quickly pay their own way. Builders started work in mid-1935, and Lago inspected the rising frame that December. Opened on 21 April 1938 with nineteen rooms and twenty-nine beds, the Albergo Roma lodged mainly the wives and visiting relatives of Italian officers and airmen stationed on Leros. Damaged by bombing in 1943 and repaired in 1954 and 1955, the building passed to the municipality in 1955 and traded for three decades as Hotel Leros until the mid-1980s. An earlier restoration ran out of funds, leaving only an empty white shell on the waterfront, before a 2,197,323-euro European Recovery Fund project finally restored the building and returned it to the municipality in July 2026.
 
-FILM: From the square along the arcade into the lobby, then through the drawing room and the dining room.
+FILM: From the square along the shaded arcade into the lobby, then through the drawing room and the dining room.
 
 # building school
 *Scuola elementare e asilo · School and nursery · Attributed to Rodolfo Petracco · Drawings dated November 1934*
-Five tall arches face the sea and shade a deep walkway in front of the classrooms. Next to them is the nursery, which has a rounded end with four round grilles. The classrooms are arranged around a small open courtyard.
+Facing the bay across the waterfront avenue, Portolago’s primary school announces itself with five tall, clean-cut arches that throw a deep band of shade across the walkway in front of the classrooms. Beside them sits the nursery wing, its outer wall rounding the corner with four circular latticed grilles like ship’s portholes, while behind the street front the classrooms gather around an open courtyard.
 
-The school was built on the site of a Greek Orthodox church, Panagia Limniotissa, or Our Lady of the Lake. Martinoli and Perotti write that the church was demolished. Another historian, Dafni Aslanidi, writes that part of it was built into the upper floor.
+The school was built on the site of an older Greek Orthodox church, Panagia Limniotissa, Our Lady of the Lake, whose name recalled the winter water that once flooded Lakki’s marsh. The architectural historians Simona Martinoli and Eliana Perotti write that the church was pulled down to make way for the school; another historian, Dafni Aslanidi, writes that part of it was absorbed into the upper floor.
 
-TODAY: Still a school. Children learn Greek dances in the court.
+TODAY: Still Lakki’s primary school. Children still learn Greek dances in its courtyard.
 
 STORY: A nursery pupil in 1974
-Italian authorities opened a school at Portolago in 1929 and built this permanent school and nursery in the mid-1930s, staffed by Catholic nuns of the Sacred Heart. After the Second World War it became the Greek primary school of Lakki. A former pupil wrote in 2022 that her mother brought her to the nursery in September 1974 wearing a pink pinafore and carrying a red checked basket. The nursery had its own tall outer door, kept closed so older children could not enter its round pebble-paved court. Inside the main building, teachers’ offices stood by the front hall to watch everyone arriving, while upstairs a staff member lit the oil lamp in the small chapel each morning before opening the canteen. Behind the nursery lay two large tunnels; the children invented stories of witches and treasure inside until they learnt they were wartime air-raid shelters for the nuns and pupils.
+Italian authorities opened a school at Portolago in 1929 and built this permanent primary school and nursery in the mid-1930s for garrison children, staffed by Catholic nuns of the Sacred Heart. After the Second World War it became the Greek primary school of Lakki. Writing in 2022, a former pupil remembered her mother bringing her to the nursery in September 1974 wearing a pink pinafore and carrying a red checked basket. The nursery had its own tall outer door, kept closed so older children could not slip into its round, beach-pebble court. Inside the main building, teachers’ offices stood beside the entrance hall to watch everyone arriving, while upstairs a member of staff lit the oil lamp in the small chapel every morning before opening the canteen. Behind the nursery lay two dark tunnels; the children filled them with stories of witches and buried treasure until they learnt they were wartime air-raid shelters dug for the nuns and their pupils.
 
-FILM: Under the five tall arches into the round court, then along the front of the classrooms.
+FILM: Under the five tall arches into the round court, then along the colonnade in front of the classrooms.
 
 # building townhall
-*Municipio e Casa del Fascio · Town hall and Fascist party offices · Attributed to Armando Bernabiti · 1935–38*
-The town hall, the post office, a pharmacy and the offices of the Fascist Party all shared this building. An arcade runs along the pavement, and a round tower about twelve and a half metres high stands at the corner.
+*Municipio e Casa del Fascio · Town hall and Fascist Party offices · Attributed to Armando Bernabiti · 1935–38*
+Across the main square from the Albergo Roma, a single rationalist block brought municipal administration and party authority together under one roof. Behind its shaded pavement arcade and a crisp cylindrical corner tower rising about twelve and a half metres, the building held Portolago’s town hall, tax office, post office, pharmacy and medical surgery alongside the offices and clubrooms of Italy’s Fascist Party.
 
-A second wing faced the sea, with the words CASA LITTORIA, the name for the party’s offices, in capital letters across the top. It was destroyed in the war and never rebuilt.
+A second wing projected towards the harbour, its seafront parapet carrying the words CASA LITTORIA, the regime’s standard name for local Fascist Party headquarters, in raised capital letters flanked by stylised fasces. Wartime bombing destroyed that seaward wing completely, and it was never rebuilt.
 
-TODAY: The corner and the tower are still standing. The wing towards the sea is gone.
+TODAY: The rounded corner arcade and cylindrical tower still stand, privately owned and occupied by cafés and shops, while the lost seaward wing leaves an open gap towards the bay.
 
 STORY: The wing that was bombed
-Across Portolago’s main square from the hotel, this single block combined town administration with Fascist Party offices. It held the municipality and tax office alongside the post office and Italian pharmacy, while the Fascist militia moved into a new extension in 1936. The wing facing the harbour was the Casa Littoria, the local headquarters of Fascist Party associations. During the autumn 1943 Battle of Leros, aerial bombing destroyed that seaward wing completely, and it was never rebuilt. After the war, the surviving corner block passed into private ownership and was turned into cafés and shops. Its glazed ceramic coat of arms, marked Municipio di Portolago, still hangs beside the former ground-floor municipal offices.
+Inaugurated on 21 April 1938 on the western side of Portolago’s waterfront square, this single corner block folded everyday municipal business into the machinery of the Fascist state. Residents and servicemen came here to post letters, collect medicines from the Italian pharmacy, settle taxes or deal with the town offices, while the Fascist militia moved into a new extension in 1936 and party associations occupied the prominent wing facing the bay, the Casa Littoria. During the autumn 1943 Battle of Leros, aerial bombing obliterated that seaward wing, leaving a severed flank that was cleared away and never replaced. After the Dodecanese joined Greece, with the island’s Greek municipality seated in Platanos, the surviving corner block passed into private hands and settled into life as cafés and shops. Beside the former ground-floor municipal offices, its ceramic coat of arms, still inscribed Municipio di Portolago, hangs on the wall long after the regime that placed it there vanished.
 
-FILM: Across the square into the arcade, past the wing that was lost, to the curved glass stair.
+FILM: Across the square into the shaded arcade, past the open scar where the seaward wing once stood, to the curved glass stair.
 
 # building church
 *Chiesa di San Francesco · Church of St Francis, now St Nicholas · Attributed to Armando Bernabiti · Finished May 1939*
-The church of San Francesco was built for the Italian Catholics of the town. You enter through the bell tower, a tall open frame with three bells hanging one above another over the door. The walls on either side are faced with pale cut stone.
+Built for Portolago’s Italian Catholic community with funding from the A.N.M.I., the National Association for Assisting Italian Catholic Missionaries, the church of San Francesco trades historicist ornament for austere Mediterranean geometry. You walk into the nave straight through the foot of its bell tower, a tall, open stone frame holding three bells hung one above another over the doorway, flanked by plain walls faced in pale coursed cut stone.
 
-It was finished in May 1939. British aircraft hit it in October 1940, and it was bombed again in 1943. It was repaired in 1951 and became an Orthodox church.
+Finished in May 1939, the new church stood intact for barely seventeen months. British aircraft struck it during a raid on the harbour in October 1940, when the Italian military bulletin reported thirty-four dead, and German bombs damaged it again in 1943. Repaired in 1951, it reopened as a Greek Orthodox church.
 
-TODAY: The Orthodox church of Agios Nikolaos, St Nicholas.
+TODAY: The Greek Orthodox church of Agios Nikolaos, St Nicholas, still greeting Lakki beneath its open bell tower.
 
 STORY: Last Mass after the surrender
-Finished in May 1939 as Portolago’s Roman Catholic church, San Francesco was hit by German bombs during the autumn 1943 Battle of Leros, bringing down its eastern wall and part of its roof. When the island fell on 16 November 1943, the Italian military chaplain Don Igino Lega gathered surviving soldiers awaiting German reprisals around the altar and held a final religious service. After the Dodecanese joined Greece, a committee to rebuild the church was formed in 1950 under Metropolitan Isidoros and the parish priest. Its papers are kept at the General State Archives on Leros. Repairs finished in 1951, when the damaged Catholic church reopened as the Greek Orthodox cathedral of Agios Nikolaos.
+Finished in May 1939 as Portolago’s Roman Catholic church, San Francesco was hit first by British aircraft in October 1940 and then struck heavily by German bombs during the autumn 1943 Battle of Leros, bringing down its eastern wall and part of its roof. When the island fell on 16 November 1943, the Italian military chaplain Don Igino Lega gathered surviving soldiers awaiting German reprisals around the altar and held a final religious service. After the Dodecanese joined Greece, a committee to rebuild the ruined church formed in 1950 under Metropolitan Isidoros and the parish priest; its papers remain preserved in the General State Archives on Leros. Repairs finished in 1951, when the former Catholic church reopened as the Greek Orthodox cathedral of Agios Nikolaos.
 
-FILM: Past the open bell tower and through the door into the plain nave, then on to the priest’s house.
+FILM: Past the tall open bell tower and through the door into the plain stone nave, then on to the priest’s house.
 
 # building customs
 *Dogana · Customs house · Rodolfo Petracco · Drawn in 1933, opening reported on 28 November 1933*
-The customs house and the Casa del Balilla next door were the first two buildings of the new town. Both opened in November 1933. The customs office, the harbour office and the customs police shared this one.
+Standing beside the harbour quay, the customs house and the Casa del Balilla next door were the very first buildings of the new town to rise from the drained flats, their opening reported in the local Italian press on 28 November 1933. Under one neat roof it housed the customs office, the harbour office and the customs police, watching every crate and traveller stepping ashore from Lakki Bay.
 
-Petracco cut off the corner of the building and put the entrance there, under a tiled canopy. On the avenue side a panel of painted tiles shows the arms of the Italian royal family and the words REGIA DOGANA, meaning Royal Customs.
+Rodolfo Petracco cut cleanly across the building’s corner to tuck the entrance beneath a tiled canopy, anchoring the waterfront junction years before the rest of the town filled in behind it. On the avenue side, a panel of painted ceramic tiles bore the arms of the Italian royal family and the words REGIA DOGANA, meaning Royal Customs.
 
-TODAY: Still standing.
+TODAY: Still standing beside Lakki’s harbour front.
 
-FILM: Round the brick corner to the loading platform by the sea, then inside to the scales and the tiled coat of arms.
+FILM: Round the cut brick corner to the waterside loading platform, then inside to the scales and the tiled coat of arms.
 
 # building barracks
-*Caserma Marinai · Sailors’ barracks · Engineers of the navy, the Genio della Marina · 1929*
-The sailors’ barracks belong to the naval base and are older than the town. That is why they look so different from it. The front is 61 metres long, with pointed hoods over the windows, stone brackets under the roof and a stone ball on either side of the main door.
+*Caserma Marinai · Sailors’ barracks · Rodolfo Petracco, adapted by the Genio della Marina · Designed 1928–29, built 1929–30*
+Older than Portolago itself, the sailors’ barracks along the naval quay belong to an earlier phase of Italian building in the Aegean, before Rationalism stripped ornament away. Designed in 1928 and 1929 from schemes by Rodolfo Petracco and adapted by the navy’s own engineers, the Genio della Marina, for construction in 1929–30, its sixty-one-metre front speaks a sturdy Renaissance dialect: pointed hoods over arched windows, stepped stone brackets beneath the eaves and a carved stone ball on either side of the entrance steps.
 
-The middle of the building originally had an extra floor. The barracks were bombed in 1943 and later repaired, and today a smaller top floor is set back from the front.
+Originally the middle of the barracks rose a full third storey above the water, holding a ten-bed naval sick bay on the top floor. A photograph taken on 4 November 1935, Italy’s First World War Victory Day, captures the garrison paraded across the open ground behind it. During the German air raids of autumn 1943, bombs blew away part of the flat roof slab and the second-floor ceiling. Repaired after union with Greece in 1948 with a smaller, set-back top floor, the building opened as Leros’s Gymnasium and Lyceum before later housing municipal and public offices.
 
-TODAY: Known as the Poseidonio.
+TODAY: Known locally as the Poseidonio, and listed as a protected historic monument by the Greek Ministry of Culture on 9 August 2023.
 
-FILM: Along the quay to the main door, through the middle corridor and up to the sick bay on the top floor.
+FILM: Along the straight quay to the main door, through the middle corridor and up to the sick bay on the top floor.
 
 # building hospital
 *Infermeria Autonoma R. Marina · Naval infirmary, later the Naval Hospital · Architect unnamed in the sources; built by Impresa Urban · Planned 1935, working by January 1936*
@@ -526,104 +526,102 @@ Built in 1935 and 1936 by Impresa Urban on the site of an older naval radio stat
 FILM: Through the garden of agaves to the entrance steps, past the glass staircase and out into the courtyard garden behind.
 
 # building regina
-*Caserma Regina · Infantry barracks · Rodolfo Petracco · Designed in 1934, finished by 1936*
-The Caserma Regina was the army’s barracks in Portolago, home of the 10th Infantry Regiment. Petracco’s first design, in 1934, had portholes, two ends that did not match and the name in large letters over the door.
+*Caserma Regina · Infantry barracks · Rodolfo Petracco · Designed June 1934, finished by 1936*
+Inland from the bay along the rising avenue of Viale della Regina stood Portolago’s army barracks, the Caserma Regina, home to the machine-gun battalion of Italy’s 10th Infantry Regiment. Rodolfo Petracco’s signed June 1934 elevation proposed a lively, asymmetrical front with circular portholes, unequal stepped ends and bold lettering across the doorway.
 
-The building that went up by 1936 is plainer. Two even rows of windows run along the front. In the middle is a recess with rounded corners, where three doors are set in one heavy concrete frame. Two flagpoles stand above it. A bronze statue of the Unknown Soldier stood in the square in front.
+The building completed by 1936 stripped that exuberance back to crisp military order. Two even bands of windows run along a full two-storey block, with only the rooftop attic parapet setting back from the ends. In the middle, rounded corners draw the wall into a deep recess where three iron-and-glass doors sit inside one heavy cast-stone frame beneath twin flagpoles. Across the planted square opposite stood a bronze statue of the Unknown Soldier.
 
-TODAY: The main range still stands.
+TODAY: The long two-storey main range still stands above Lakki; the refugee reception centre housed in part of the complex closed permanently on 27 November 2020.
 
 STORY: From barracks to children’s home
-Built between 1934 and 1936 for a machine-gun battalion of Italy’s 10th Infantry Regiment, the Caserma Regina changed hands after the Second World War. In 1961, Greek authorities converted the former barracks into the Leros Child Care Centre, known by its Greek acronym PIKPA, to house children with severe disabilities. Over thirty years the institution admitted 914 children. The old military building was never properly adapted for them. It stood several storeys high without lifts or ramps, so children who could not walk remained confined to ground-floor rooms for their entire lives. Because the kitchen stood in a separate building, staff carried meals across in buckets. In 1993 the centre was folded into the state hospital, and in 2015 part of the complex housed refugees.
+Built between 1934 and 1936 for a machine-gun battalion of Italy’s 10th Infantry Regiment, the Caserma Regina carried a far darker post-war history than its architects could ever have foreseen. In 1961, Greek authorities converted the former army barracks into the Leros Child Care Centre, known by its Greek acronym PIKPA, to house children with severe disabilities. Over thirty years the institution admitted 914 children. The old military range was never properly adapted for them: standing multiple storeys high without lifts or ramps, it left children who could not walk confined to ground-floor rooms for their entire lives. Because the kitchen sat in a separate block across the yard, staff carried meals over in buckets. Folded into the state hospital in 1993, part of the complex later served from 2015 as an open reception centre for refugees before the Greek Ministry of Migration closed it permanently on 27 November 2020.
 
-FILM: Past the two flag masts to the three iron doors, along the bands of windows and down the tiled passage.
+FILM: Past the twin flagpoles to the three iron-and-glass doors, along the crisp bands of windows and down the tiled corridor.
 
 # building gonia
-*Gonià · The naval waterfront · Not named in the sources used here · 1920s to 1939*
-These buildings belonged to the naval base, just west of the town. The largest is a long warehouse with a stepped gable and sloping buttresses along its sides. The Greek Ministry of Culture dates it to 1939, but it already appears, in scaffolding, in a photograph of November 1935.
+*Gonià · The naval waterfront · Architect unnamed in the sources · 1920s to 1939*
+Just west of the town, inside the old perimeter wall of the naval base, lies Gonià, where Italian engineers grafted functional military buildings onto older waterside villas. Dominating the shore is the long naval warehouse, the Grande Magazzino, its stepped gable and sloping side buttresses giving it the lean outline of a storehouse built for salt wind and heavy ordnance; though the Greek Ministry of Culture dated it to 1939 when listing it as a monument on 9 August 2023, it already appears wrapped in scaffolding in the garrison parade photograph of November 1935.
 
-The Casa Rossa, or Red House, is an older villa by the water that the navy used as its headquarters. The ice works stand nearby. So does a house with a balcony on stone brackets where unmarried officers lived.
+Close to the water sits the Casa Rossa, a remodelled Greek neoclassical villa with a flat parapet roof that served as the naval base headquarters, near the base ice works and a house with a stone-bracketed balcony for unmarried officers. Higher up on a terrace overlooking the west quay stands another older villa taken for the base commander, crisp with one tall storey, white corner dressings and an iron railing.
 
-The commander of the base lived in another older villa, on a terrace above the west quay. It has one tall storey, white corners and an iron railing.
-
-TODAY: The store has lost part of its roof. The ice works became the Isidoreio home.
+TODAY: The long warehouse, listed as a historic monument in August 2023, has lost part of its roof; the ice works became the Isidoreio home, and the restored Casa Rossa serves as a Greek Navy guesthouse.
 
 STORY: The commander who defended Leros
-At Gonià, beside the western quay of Portolago, the Italian Navy expropriated two older Greek neoclassical houses and remodelled them as its headquarters, known as the Casa Rossa, and the base commander’s residence. Captain Ugo Salvadori commanded the naval base there in 1938 and 1939. In April 1942, Captain Luigi Mascherpa took over the post. When Italy announced its armistice with the Allies on 8 September 1943, Mascherpa, by then a rear admiral, refused German demands to surrender and directed the defence of Leros for fifty days alongside British troops. Captured when the island fell on 16 November 1943, he was handed over to Italy’s pro-German Fascist regime and executed by firing squad at Parma on 24 May 1944. The Casa Rossa passed to the Greek Navy in 1953 and reopened restored in June 2017.
+At Gonià, beside the western quay of Lakki Bay, the Italian navy expropriated two older Greek neoclassical villas in September 1925 and remodelled them as its headquarters, later nicknamed the Casa Rossa, and the base commander’s residence on the terrace above. Captain Ugo Salvadori commanded the naval base here in 1938 and 1939, before Captain Luigi Mascherpa took over the post in April 1942. When Italy announced its armistice with the Allies on 8 September 1943, Mascherpa, by then a rear admiral, rejected German demands to surrender and directed the defence of Leros for fifty days alongside British troops under relentless air attack. Captured when the island fell on 16 November 1943, he was handed over to Italy’s pro-German Fascist regime and executed by firing squad at Parma on 24 May 1944. The Casa Rossa passed to the Greek Navy in 1953 and reopened restored as a naval guesthouse in June 2017.
 
-FILM: Along the naval quay past the porch of the Casa Rossa and the ice works, then into the long warehouse.
+FILM: Along the naval quay past the porch of the Casa Rossa and the ice works, then into the long buttressed warehouse.
 
 # building villas
-*Ville per ufficiali · Officers’ villas · Rodolfo Petracco, by attribution · Drawings of 1935*
-Four villas for officers stand along Viale del Re. Each was divided into two flats with separate front doors. They have rounded corners, a covered balcony and a round window.
+*Ville per ufficiali · Officers’ villas · Rodolfo Petracco, by attribution · Drawings of 1934–35, built from 1936*
+Four single-storey villas for married officers and senior officials sit spaced out along Viale del Re, built for INCIS, Italy’s national state-housing agency. Revised in 1934 to meet strict anti-seismic rules after the Kos earthquake and built from 1936 by the Rhodes contractor Vittorio Isolica, each villa was split into two self-contained flats with separate front doors, rounded corners, a covered balcony and a round window watching the garden.
 
-The building contract asked for plain whitewashed walls inside, with no wallpaper, stucco or decorative tiles. The military wanted the houses small and well apart, with trees between them to hide them.
+Nothing inside was left to fuss. Under the INCIS building contract, the flats were leased unfurnished with plain whitewashed lime walls, washable enamel or smooth cement dadoes and cast-terrazzo sills, while wallpaper, stucco, varnish and glazed wall tiles were expressly banned. Military regulations kept the houses small and set well apart so trees and planted gardens could shade their walls and screen them from view.
 
-FILM: Along the street of the officers’ villas, past garden gates and a round window, and into a living room.
+FILM: Along the street of the four officers’ villas, past garden gates and a round window, and into a living room.
 
 # building palazzine
 *Palazzine per sottufficiali · Flats for non-commissioned officers · Armando Bernabiti, suggested by Martinoli and Perotti · Drawings of 1935–36*
-Six blocks of flats for petty officers and sergeants stand around Viale Impero. Each has two flats downstairs and two upstairs. The upstairs flats have their own outside staircases, so every family had its own front door.
+Six crisp white blocks of flats for petty officers, sergeants and their families stand along Viale Impero, built between 1936 and 1938 as part of the same state-housing programme. Each two-storey block held four flats, two on the ground floor and two upstairs, with open external staircases giving every upstairs household its own front door straight off the garden.
 
-In one type, the handrail of the staircase curves round at the top and continues as the railing of the balcony.
+Set back among young trees, they are among the purest modernist pieces in the town: clean cubic volumes banded with long horizontal windows and trimmed with slender tubular metal railings. In one of the two designs, the handrail of the outside stair sweeps smoothly round the upper landing to become the balcony rail in a single unbroken line.
 
-FILM: Along the street past six blocks of flats, with their curved balconies and long bands of windows.
+FILM: Along the street past six white blocks of flats, with their curved balconies and long bands of windows.
 
 # building workers
 *Case operaie · Workers’ houses · Not named in the sources used here · Designed 1938–39*
-Five blocks of four flats were built for workers at the west end of the town. They were designed in 1938–39, and building began in 1939. They are plainer than the officers’ villas, with reddish walls, fewer windows, and solid walls instead of railings on the stairs and balconies.
+At the western edge of the town stand five compact blocks of four flats built for civilian workers and tradesmen, designed in 1938–39 with construction starting in 1939. They strip Portolago’s modernism right back to essentials: fewer windows, deep shaded front porches, plain limewashed interiors, and solid masonry walls guarding their stairs and balconies in place of the lighter tubular steel railings used for the officers and sergeants.
 
-FILM: Past the red blocks and their front porches, then into the kitchen of one of the flats.
+FILM: Past the five workers’ blocks and their front porches, then inside the kitchen of one of the flats.
 
 # building querini
 *Via Querini Stampalia · The shop streets · Not named in the sources used here · Standing by 1938*
-Via Querini Stampalia was the main shopping street. Two low rows of shops face each other across a street that curves, each under one long, thin canopy. Nearer the bay is a taller block that follows the curve of the seafront, with shops at street level and long rows of windows above.
+One block inland from the quay runs Via Querini Stampalia, Portolago’s curved shopping street. Two low rows of shops face one another across the bend, each sheltered by a continuous thin concrete canopy, while a taller block nearer the harbour follows the arc of the seafront with shopfronts at pavement level and long rows of windows above.
 
-On one side of the street there was a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. On the other side you could buy milk, ice and clothes, get a shave, or have a suit made.
+Late-1930s photographs catch the street in full Mediterranean ease: three bright white sloped canvas awnings shading the sun-struck eastern row, vertical shop signs pinned to the piers, and dozens of café tables and chairs spilling out beneath a striped awning at the corner. Down one side traded a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. Across the road you could buy milk and block ice from the naval base’s ice works, pick up clothes, have a shave, or be measured for a suit.
 
 STORY: Family shops along the curved street
-Portolago’s commercial zone ran along two parallel streets, Via Querini Stampalia and Via dei Veneziani. Local Lerians ran the ground-floor shops alongside Italian traders, and most shopkeepers lived directly above their premises. One local resident’s account published online traces Via Querini Stampalia door by door from family memory and old business cards. Opposite the general store, marked Emporio, stood the tailor’s shop, or Sartoria, run by the writer’s great-grandmother, Luise Schludt-Iacovidis. Further down the right-hand row stood the salt and tobacco shop, Tabacchi e Sali, beside the bakery. Outside that tobacconist hung a sign for TEMI, the Rhodes tobacco monopoly, in the exact spot where a local smoking shop continued to trade decades after Italian rule ended.
+Portolago’s commercial heart ran along two parallel streets, Via Querini Stampalia and Via dei Veneziani. Six of the seven commercial blocks belonged to Greek owners, with only the corner Fascist club held by the party, and local Lerians traded door to door alongside Italian shopkeepers while living directly above their counters. Across from the general store, marked Emporio, stood a tailor’s workshop, or Sartoria; further down the row stood the salt and tobacco shop, Tabacchi e Sali, next door to the bakery. Outside that tobacconist hung the sign of TEMI, the Rhodes tobacco monopoly, in the very spot where a local smoking shop kept its doors open long after Italian rule ended.
 
-FILM: Along the curving street of shops under its deep canopy, then round the corner on the seafront.
+FILM: Along the bending shop street under its deep canopy, then round the curved corner on the seafront.
 
 # building balilla
 *Casa del Balilla · Hall of the Fascist youth organisation · Armando Bernabiti · 1933, altered 1939*
-This was the local hall of the Balilla, the Fascist youth organisation. It stood beside the customs house, and the two buildings opened in the same month. It had three arches on the west side, a rounded room at one end and a hall about 17 metres long, with a glass corner, at the other.
+Built beside Rodolfo Petracco’s customs house on the waterfront, the Casa del Balilla was the local hall of Italy’s Fascist youth organisation, opened alongside the customs house in November 1933 as one of the very first buildings of Portolago. Armando Bernabiti gave it three tall western arches, a rounded room at one end, and a seventeen-metre main hall terminating in a tall glazed corner where a monumental fasces stood cast in two-coloured cement.
 
-It was demolished after the island became part of Greece, and a bank was built in its place.
+It survived the Second World War, only to be pulled down after Leros joined Greece so a plain modern bank could take its corner plot.
 
 STORY: The town’s first church
-Built from 1933 to Armando Bernabiti’s design as the hall for the Balilla, Italy’s Fascist youth organisation, this waterfront building started with an unexpected duty. Before the permanent Catholic church of San Francesco was finished in May 1939, the youth hall doubled as Portolago’s temporary church of St Francis. Unlike the naval officers’ club and the seaward wing of the town hall, the Casa del Balilla survived the autumn 1943 bombings. Yet after the war, many residents regarded Italian rationalist buildings with indifference as remnants of occupation. During the 1970s, Bernabiti’s hall was demolished to make way for a plain three-storey building.
+Designed by Armando Bernabiti in 1933 and built rapidly by the contractors Silvio Gennari and son, this waterfront youth hall began its life with an unexpected calling. Until the permanent Catholic church of San Francesco was finished in May 1939, the Casa del Balilla doubled as Portolago’s temporary church of St Francis. Unlike the naval officers’ club and the seaward wing of the town hall, Bernabiti’s hall came through the autumn 1943 bombings intact. After the war, however, many islanders saw little reason to preserve an emblem of Italian occupation, and in the 1970s the hall was demolished to make way for a three-storey bank.
 
-FILM: Through the three tall arches to the porch and the raised letters on the wall, then round to the back.
+FILM: Through three tall arches to the porch and raised wall lettering, then round the stepped rear.
 
 # building club
 *Circolo Ufficiali della Regia Marina · Naval officers’ club, Villa Apostolidi · Not named in the sources used here · An older house, extended on paper after 1933, destroyed in 1943*
-The navy took over an older three-storey house, the Villa Apostolidi, as a club for its officers. Each floor had a different kind of balcony: two low arches at the bottom, a gallery on columns above, and three small arches beside a larger one at the top.
+Before the Italian navy turned Lakki Bay into a fortress, Villa Apostolidi stood on the shore as a grand three-storey Greek neoclassical house. Adapted as the naval officers’ club, each floor spoke in a different architectural voice: twin low arches at ground level, a colonnaded gallery above, and three narrow arches beside a broader opening at the top.
 
-A long, low hall with five arched doors was designed next to it after 1933, probably as a ballroom. The house was destroyed in 1943. The memorial to the destroyer <i>Vasilissa Olga</i> stands there now.
+After 1933 a long, low pavilion with five arched doors was drawn beside it, intended as a ballroom overlooking the water. German bombs reduced the club to rubble in the autumn of 1943; today the open waterside square holds the memorial to the Greek destroyer <i>Vasilissa Olga</i>.
 
 STORY: Taken by decree, lost to bombs
-Before Italy turned Lakki Bay into a naval base, a Greek-Egyptian merchant named Apostolidis built a seaside mansion there during Ottoman rule. A 1934 Italian Government Decree expropriated the house with compensation and brought it inside the fenced naval perimeter. Navy engineers converted it into a three-storey officers’ club with a tennis court and planted garden, adding a low hall with five arched doors for dances. On the water’s edge they built a circular landing stage, called the Officers’ Circle, where naval launches ferried officers across the bay from the San Giorgio base and the Lepida seaplane station. German bombing destroyed the mansion in 1943. After the war, the Greek Navy moved its officers’ club into the Casa Rossa, and the empty plot became the open square holding the memorial to the Greek destroyer Vasilissa Olga.
+A Greek-Egyptian merchant named Apostolidis built this seaside mansion during Ottoman rule, long before Italy began fortifying Leros. In 1934 an Italian government decree expropriated the villa with compensation and folded it into the fenced naval base. Navy engineers converted the three-storey house into an officers’ club with a tennis court, a planted garden and a five-arched dance hall, adding a circular stone landing stage on the water’s edge, known as the Officers’ Circle, where launches ferried officers across the bay from the San Giorgio submarine base and the Lepida seaplane station. German bombing destroyed the house in 1943. After the war, the Greek Navy moved its officers’ mess into the Casa Rossa, leaving the old club’s plot as the memorial esplanade for the sunken destroyer Vasilissa Olga.
 
-FILM: From the round landing stage in evening light, past the five arched doors to the stair at the end.
+FILM: From the round landing stage in evening light, past five arched doors to the outside stair at the end.
 
 # building ginnasio
 *Ginnasio · Secondary school · Armando Bernabiti, by attribution · Designed 1938*
-This secondary school was designed in 1938 and never built. The plan has three classrooms in a row, a covered walk behind them and a round dining hall at the end. The end facing the street has a porthole.
+Designed in 1938 and never built, Portolago’s secondary school shows how effortlessly Bernabiti could turn a small civic brief into nautical theatre. His drawings line up three classrooms behind a cool covered walk and finish the block with a rounded dining hall pushing towards the street, its curved prow pierced by a single round porthole.
 
-The pupils had their lessons in rooms above the market instead.
+The building never left the drawing board, and the town’s older pupils took their lessons in upstairs rooms above the municipal market instead.
 
-FILM: Round the curved end of the school that was never built, then along its street front.
+FILM: Round the portholed curved end of the school that was never built, then along its street front.
 
 # building airmen
 *Lepida · Buildings for the airmen · Attributed to Florestano Di Fausto · 1923*
-In 1923, ten years before Portolago, two different designs were drawn for a village for the airmen at Lepida, the seaplane base across the bay. Both are attributed to Florestano Di Fausto, and neither was built.
+Ten years before Portolago was staked out across the marsh, Florestano Di Fausto, then Italy’s leading architect in the Aegean, drew two complete schemes for an airmen’s village at Lepida, the seaplane base on the southern shore of the bay. Neither was ever built, yet the sheets preserve an earlier, romantic dream of Italian Leros before Rationalism arrived.
 
-Two of the buildings are shown here. The officers’ house has three low arches and one long balcony. The headquarters has five arches, a recessed staircase and three separate balconies.
+Two of his buildings stand out: an officers’ house resting on three low arches beneath one long timber balcony, and a command headquarters with five arches, a recessed staircase and three separate balconies overlooking the water.
 
 STORY: Two styles drawn, neither built
-In May 1923, Italy began building a seaplane base at Lepida, on the southern shore of Lakki Bay. That September, the Dodecanese newspaper Foni tis Dodecanisou reported three transport ships unloading military supplies and twelve seaplanes, alongside 100 officers and 300 soldiers and engineers billeted in requisitioned private houses. Following the 1923 Treaty of Lausanne, Governor Mario Lago visited Lepida with the architect Florestano Di Fausto to plan permanent quarters for the base. Di Fausto drew a general layout and two full series of designs for the command house and officers’ quarters, one neoclassical with pitched roofs and the other Venetian Gothic. In 1927, Di Fausto’s work across the Dodecanese ended in a legal dispute with Lago. When Lepida was built between 1928 and 1930, military engineers followed the rocky coastline instead, leaving both of Di Fausto’s designs on paper.
+Work on the Italian seaplane base at Lepida began in May 1923. That September, the Dodecanese newspaper Foni tis Dodecanisou reported three transport ships landing cement and twelve seaplanes alongside a hundred officers and three hundred soldiers and engineers billeted in requisitioned local houses. Once the Treaty of Lausanne confirmed Italian rule in July 1923, Governor Mario Lago visited Lepida with Florestano Di Fausto to plan permanent quarters for the garrison. Di Fausto drew a landscaped village layout and two full architectural series for the command house and officers’ flats, one classical with pitched roofs and the other Venetian Gothic. In 1927 his work in the Dodecanese ended in a legal dispute with Lago, and when Lepida was finally built between 1928 and 1930, military engineers lined the rocky shore with plainer stone buildings instead, leaving both of Di Fausto’s designs on paper.
 
 FILM: Past the five arches of the command building to the officers’ house with its low arches and long balcony.
 
@@ -631,70 +629,70 @@ FILM: Past the five arches of the command building to the officers’ house with
 
 # place 1
 *Caserma dei Carabinieri*
-The barracks of the Carabinieri, Italy’s military police, built in 1934–35 at the edge of the water in Agia Marina, the island’s old harbour. Petracco designed it and Bernabiti drew the details. Drag the handle to compare our model with a photograph taken soon after it was finished.
+At the water’s edge in Agia Marina, the island’s older harbour beneath the castle, Italy built this station in 1934 and 1935 for the Carabinieri, its military police. Rodolfo Petracco shaped the block and Armando Bernabiti drew its crisp architectural details, planting a cool modernist front amid neoclassical stone houses to oversee permits and order across the Greek towns. Slide across the view to set the newly finished barracks beside a photograph taken soon after it opened.
 
 # place 2
 *Dogana*
-The customs house of Agia Marina. In 1932–33 Petracco took an older building on the quay, added an upper floor, and put a pergola along the front for shade.
+Before Portolago drew deep-water shipping south, Agia Marina’s quay was the island’s working front door for sponge boats, coastal caiques, and Aegean trade. In 1932 and 1933 Petracco took an existing waterfront house for the customs office, raised it by an upper storey, and ran a shaded pergola across the quay to temper the morning glare.
 
 # place 3
 *Regie Poste*
-The post office, next door to the customs house. The building is still standing.
+Next door to the customs house stood the Royal Post and Telegraph Office, fitted neatly into Agia Marina’s harbourfront fabric. From the earliest years of Italian rule into the 1940s it handled civil mail, telegrams, and airmail for the old town alongside Portolago’s newer branch, and the building still stands above the quay today.
 
 # place 4
 *Mercato di Santa Marina*
-A second, smaller market, built for the old town from 1934. It has a courtyard three steps above the shore road, with shops on three sides under one long canopy.
+A smaller companion to Portolago’s circular hall, built from 1934 to serve the older towns of Agia Marina, Platanos, and Pandeli. Set three steps above the shore road, its compact courtyard gathers shops along three sides beneath one sweeping concrete canopy, turning a busy harbour landing into an orderly daily market.
 
 # place 5
 *Idroscalo di Lepida*
-The headquarters of the seaplane base at Lepida, across the bay from the town. The base was begun in 1923, ten years before Portolago, and this building dates from about 1929. The photograph was taken on 11 November 1933, when it was decorated with flags for the king’s birthday. Our picture shows it on Constitution Day, the first Sunday of June 1934.
+Across the bay from Portolago lay the seaplane station at Lepida, begun in 1923 a full decade before the new town. This symmetrical headquarters dates from about 1929, facing the concrete slipways where flying boats came ashore. The archival photograph catches it draped in crowned tricolours on 11 November 1933 for King Victor Emmanuel III’s birthday; beside it stands the bright summer morning of Constitution Day, the first Sunday of June 1934.
 
 STORY: Two hangars shipped to Athens
-Italy began building its seaplane base at Lepida, on the sheltered bay south of Portolago, in early 1923. On 24 May 1929 the King of Italy inspected the station. Its large steel seaplane hangars survived the Second World War. Soon after the war, the Hellenic Air Force dismantled two of the hangars on Leros and shipped them to mainland Greece. One was rebuilt at Elefsina and the other at Dekelia air base near Athens, where it still houses the Hellenic Air Force Museum and is called Hangar Leros. After union with Greece in 1948, the headquarters became a psychiatric ward.
+Italy broke ground at Lepida, on the sheltered inlet south of Portolago, in early 1923, turning the bay into its chief eastern Mediterranean seaplane base. King Victor Emmanuel III inspected the station on 24 May 1929. Its cavernous steel hangars came through the Second World War intact, only to travel west soon afterwards: the Hellenic Air Force dismantled two of them and shipped the steelwork to mainland Greece. One rose again at Elefsina and the other at Dekelia air base near Athens, where it still shelters the Hellenic Air Force Museum under the name Hangar Leros. After union with Greece in 1948, Lepida’s old command building became a psychiatric ward.
 
 # place 6
 *Centrale elettrica*
-The power station, built in 1936 by an electricity company from Rhodes. As an advertisement, its tower was decorated with three giant electric sockets. It is said to have supplied Portolago, Lepida and Platanos, the old capital of the island.
+Built at Temenia in 1936 by S.I.E.R., the Italian electricity company of Rhodes, the island’s power station brought the same clean industrial modernism to the edge of the plain. Its generator hall stood beside a slim transformer tower adorned with three oversized sculptural electric sockets, an unmistakable street-side advertisement for the current said to light Portolago, Lepida, and the old capital of Platanos.
 
 # place 7
 *Cimitero cattolico*
-The Catholic cemetery, designed by Petracco in 1936. Until then the Italians had buried their dead in the Orthodox cemetery at Platanos. This is the entrance, where the outer wall curves in towards an arch.
+Until 1936 the Italians buried their dead in the Orthodox cemetery at Platanos. That year Petracco laid out a separate Catholic cemetery in Temenia, ringed by a quiet white perimeter wall that sweeps inward towards a single arched gateway, dividing six burial fields for servicemen, civilians, and children.
 
 STORY: The wine merchant’s register
-After the Second World War, Francesco Gargiulo, a wine merchant from near Naples born in 1899, remained as the only Italian resident on Leros. At the Catholic cemetery in Temenia, he tended the graves until the Italian military dead were exhumed and moved to Bari in 1954. Between 1945 and 1954 he kept a nine-page ink register with two drawn plans of the plots. It records 506 burials in 431 graves, including 198 servicemen killed during the 1943 fighting, 125 of them unidentified, and 97 civilians and children buried since 1916. His daughter later found the pages in a storeroom.
+When the war ended, Francesco Gargiulo, a wine merchant born near Naples in 1899, stayed behind as the last Italian resident on Leros. At the Catholic cemetery in Temenia he tended the graves alone until the Italian military dead were exhumed and transferred to Bari in 1954. Between 1945 and 1954 he kept a careful nine-page ink register accompanied by two hand-drawn plans of the plots. Those pages record 506 burials in 431 graves, among them 198 servicemen killed in the 1943 fighting, 125 of whom had no name, beside 97 civilians and children laid to rest since 1916. Years later, his daughter found the register tucked away in a storeroom.
 
 # place 8
 *Cappella*
-The cemetery chapel, at the end of a path lined with cypress trees. It is an open arch with no front wall, so you can see straight from the gate to the altar.
+At the far end of the cypress-lined central path stands Petracco’s cemetery chapel. Built as an open arch with no front wall, it holds a bare austere line straight from the curving entrance gate to the altar against the back wall.
 
 # place 9
 *San Giorgio*
-The submarine base, built between 1937 and 1940. It had a quay for twelve submarines, blasted out of the rocky shore, and a barracks for five hundred men, who nicknamed it Sing-Sing after the American prison. After the war it became a technical school. Under the Greek dictatorship of 1967 it was used as a prison camp.
+Blasted directly out of the rocky southern shore of Portolago Bay between 1937 and 1940, San Giorgio was the operational teeth of the naval fortress. Concrete quays moored up to twelve submarines, including the dark blue-black 600-series Adua-class boats of Italy’s 5th Submarine Group, backed by workshops, a floating dry dock towed from Italy, and a five-hundred-man barracks the sailors wryly nicknamed Sing-Sing after the New York prison. After the war it housed a technical school, and under the Greek military dictatorship of 1967 it became a camp for political prisoners.
 
 STORY: A submarine hidden under canvas
-At 21:00 on 9 December 1941, the Italian submarine Scirè moored at the submarine quay in Portolago Bay, home to Italy’s 5th Submarine Group. Commanded by Junio Valerio Borghese, it was bound for Alexandria, but its port engine compressor had failed on passage. Next morning, base staff hid the deck cylinders holding its manned torpedoes under canvas hoods and masked another submarine beside it to suggest routine repairs. Technicians stripped the compressor and replaced the damaged parts. Ten naval frogmen arrived from Rhodes by torpedo boat at 02:00 on 12 December before Scirè sailed south.
+At nine in the evening on 9 December 1941, the Italian submarine Scirè slipped alongside the quay at Portolago Bay, base of the 5th Submarine Group. Commanded by Junio Valerio Borghese, it was bound for a covert raid on Alexandria, but its port engine compressor had failed at sea. At first light, dockyard staff concealed the deck cylinders holding its manned torpedoes beneath heavy canvas hoods and rigged matching covers over a neighbouring boat so the quay looked like routine maintenance. Mechanics stripped the compressor and fitted fresh parts while ten naval frogmen arrived from Rhodes by torpedo boat at two in the morning on 12 December, just hours before Scirè put to sea again.
 
 # place 10
 *Merikià*
-The navy’s ammunition depot. Each store was surrounded by a bank of earth, so that an explosion in one would not set off the next. A narrow railway carried the ammunition to the pier. More was stored in a tunnel with four entrances, cut into the hillside, which is now the island’s war museum.
+Tucked into a sheltered limestone valley north-west of the bay from 1930, Merikià served as the navy’s main ammunition depot. Each surface magazine stood encircled by a thick bank of earth to stop one blast setting off its neighbours, linked to the loading pier by a narrow-gauge railway. Deeper supplies lay inside a vaulted stone-lined tunnel cut straight through the hillside with four entrances, now home to the island’s war museum.
 
 # place 11
 *Partheni*
-A depot in the north of the island, where the navy stored about three hundred sea mines, along with the nets and chains used to close off the bays. The Italians called the place Porto Rina. After 1967 the Greek dictatorship held political prisoners beside the same bay.
+Known to the Italians as Porto Rina, this deep northern bay was Italy’s earliest naval foothold on Leros back in May 1912. By the 1930s its quiet shore hid a major depot holding roughly three hundred sea mines alongside the steel anti-submarine nets and chains stretched across the island’s bays. After the 1967 coup, the Greek dictatorship turned the barracks along the same water into a prison camp for political exiles.
 
 STORY: The poet held in the barracks
-After the military coup in Athens in April 1967, the Greek dictatorship turned the former Italian military buildings at Partheni, in northern Leros, into a camp for political prisoners. Arrested after the coup and first exiled to the island of Gyaros, the Greek poet Yannis Ritsos was transferred to Partheni in September 1967. In August 1968 he was admitted to Agios Savvas hospital in Athens with signs of bladder cancer. He returned briefly to the Leros camp before being moved under house arrest to Karlovasi on Samos, a restriction lifted in 1970 after international protests.
+Following the military coup in Athens in April 1967, the Greek junta converted the old Italian military buildings at Partheni, in northern Leros, into an internment camp for political prisoners. Arrested after the coup and first exiled to the barren island of Gyaros, the Greek poet Yannis Ritsos was moved to Partheni in September 1967. In August 1968 he was taken to Agios Savvas hospital in Athens with signs of bladder cancer, returned briefly to the camp on Leros, and was then placed under house arrest at Karlovasi on Samos until international protests forced the regime to lift the order in 1970.
 
 # place 12
 *Muro d’ascolto*
-A listening wall on Monte Patella, used to detect aircraft before radar. The curved wall focused the sound of distant engines. A man standing in front of it moved along until the sound was loudest, read the direction from a scale, and telephoned it to the gun batteries.
+High on the stony crest of Monte Patella, 238 metres above the sea, this curved cemented-stone wall listened for incoming aircraft before radar reached the Aegean. Smoothly plastered along its parabolic outer face and painted yellow ochre to melt into the dry hillside, the 18-metre-wide wall gathered faint engine noise into three semicircular trenches. A sailor paced the trench until the hum peaked, read the bearing off red graduations along the trench edge, and telephoned the direction down to the coastal batteries.
 
 STORY: Clearing the trenches in 2016
-At 238 metres on Monte Patella, this curved stone wall focused aircraft engine noise for sailors in three semicircular trenches. In September 2015, with no Italian or Greek public funds available, historian Luciano Alberghini Maltoni paid for a conservation repair himself, arranged with the Municipality of Leros and the local Italo-Hellenic association AIAL. In early summer 2016, after the municipality reopened the military track, workers shifted over three cubic metres of earth and stone by hand and laid four tonnes of mortar. Clearing the north trench exposed original yellow-ochre camouflage paint and searchlight carbon rods. In the south-west trench, they found a faint charcoal drawing.
+At 238 metres on Monte Patella, this rare acoustic wall gathered aircraft engine sound for listeners stationed in three semicircular trenches. In September 2015, with neither Italian nor Greek public funds available, historian Luciano Alberghini Maltoni paid for conservation repairs out of his own pocket, working with the Municipality of Leros and the local Italo-Hellenic association AIAL. In early summer 2016, after the municipality reopened the old military track, workers shifted more than three cubic metres of earth and stone by hand and laid four tonnes of mortar. Clearing the north trench revealed original yellow-ochre camouflage paint and searchlight carbon rods; in the south-west trench they uncovered a faint charcoal drawing.
 
 # place 13
 *Le batterie*
-By 1943 the island was defended by twenty-four or twenty-five gun batteries. This one, battery PL 227, stood at Katsouni, above the entrance to Lakki Bay. The black and white photograph shows its crew training in 1942.
+By 1943 twenty-four or twenty-five gun batteries crowned the bare ridges and headlands of Leros, turning the whole island into a layered coastal fortress. Battery PL 227 stood at Katsouni, watching over the narrow mouth of Lakki Bay, where a black-and-white photograph of 1942 catches its gunners at drill.
 
 STORY: The guns at the harbour mouth
-On Cape Katsouni, at the northern jaw of the 400-metre entrance to Lakki Bay, Italian Artillery Captain Roberto Pacciani commanded two coastal batteries: four 102 mm guns at Battery PL 227 at 66 metres, and three 76 mm guns below at Battery PL 250 near the shore. With underwater barriers across the mouth, they kept German ships out of the harbour in 1943. According to local military history records, when the surrender order arrived, the crew of lower Battery PL 250 disabled their guns by throwing their shells into the sea, then escaped by speedboat to Turkey. After the war, the guns were cut up for scrap.
+On Cape Katsouni, at the northern jaw of the 400-metre channel into Lakki Bay, Italian artillery captain Roberto Pacciani commanded two coastal batteries: four 102 mm guns on the ridge at Battery PL 227, sixty-six metres above the water, and three 76 mm guns down by the rocks at Battery PL 250. Backed by underwater barriers slung across the entrance, they kept German vessels out of the harbour throughout the 1943 siege. According to local military history records, when the surrender order arrived, the crew of lower Battery PL 250 threw their shells into the sea to disable the guns and escaped by speedboat to Turkey. After the war, the guns were cut up for scrap.
