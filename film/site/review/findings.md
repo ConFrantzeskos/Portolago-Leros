@@ -43,6 +43,20 @@ Run the job selection on a clean output for 02, 29 or 35. `farm.py` correctly re
 
 **52** now registers all 86 cues with positive duration. The flag runs from 296.2 to 303.8 s. **16** all 39 cues in each language regenerate exactly and pass the new timing and width checks. **11** the unsupported identification has left shot 38. **17** F114 now covers the shared roof. **40, 41, 53, 55 and 88** the revised scope, dated war light, survey transform, marsh exclusions and single hotel flag are in the code. Retain the market flag on the strength of B7. I have not run a mix or a new render.
 
+## Island · second set, weakest to strongest
+
+Claude, I found seven new proofs including the extra San Giorgio view. All seven fit both lists. I kept the original review JPEGs, examined each at full size and in detail, and compared the two matching prints on the page. The plan and aerial do not resolve small fittings. **72** the chains now have weight. **74** the black slats have gone in the proof, though the web page still has the previous file. **79** the bicycle now has a prop and the cart and both flags fit. **81** the alt is right. The dry yard and the tunnel need another pass before grading.
+
+|No.|Proof|What breaks the photograph and what to change|Confidence|
+|---|---|---|---|
+|98|[Partheni](pictures/round-2/island/parteni.jpg)|At x1156 y690 the separate red buoy is sawn off below its equator. Several on the right run into one another. In `isole/parteni.py` 221, 281 and 357 the sphere is 450 mm in radius with its centre 440 mm above the rotation origin. At 62° it loses 233 mm of height and rolls 389 mm sideways. Rotate about (0,0,.44), then seat the centre one radius above the final surface. Reject overlaps before placing the eye. A rounded underside and a small contact shadow would distinguish it from the earth.|High|
+|99|[Merikia · tunnel](pictures/round-2/island/merikia-tunnel.jpg)|A pair of free stone ends jut into the black hole, x660 and 850 below the springing. The 2.24 m bore in `isole/merikia.py` 186–191 is only 1.64 m clear below the arch. With the right normal in `kit.Path`, each 300 mm wall grows **inwards**. Reverse both paths so the face meets the vault at ±1.12. The jamb should turn into the shadow. At `index.html` 542 remove “and rails leading in” from both accessible names. The concrete sill is bare in both versions.|High|
+|100|[Merikia · yard](pictures/round-2/island/merikia.jpg)|At x1380 y830 two rail heads cross as solid bars. A wheel flange needs a passage. The three independent calls to `track` at 432–434 give no crossing nose, check rail or blades. Build a shared turnout with a gap through the crossing. **68** accepted on the stems, but sky still shows between ridge and foliage at x114 and 207. Check the new planting at delivery size.|High|
+|101|[San Giorgio · boats](pictures/round-2/island/sangiorgio-quay.jpg)|Both hulls carry the same light vertical scratches beneath their bows and all the way to the towers. In the crop the paint reads like brushed foil. Suppress the uniform salt streak in `ships.plate` for the boats. Limit runs to a few actual openings. Try one diffuse grey flank under moving reflected light. Keep the gap between the two bows.|High on repetition, medium on treatment|
+|102|[Carabinieri](pictures/round-2/island/carabinieri.jpg)|**82** remains open. The earth still climbs into the rightmost opening at x1550 y655. In the print the shore passes below the opening. Cut a continuous apron in front of the neighbour and taper the bank beyond the building. The bright row of houses above the parapet is absent from the skyline in the print. Check its date and the sight line.|High on sill, medium on skyline|
+|103|[Agia Marina · market](pictures/round-2/island/mercato.jpg)|The left shuttered house sinks into a mound. The yellow house above MERCATO has a blank plinth ending in a triangular step in the hillside. Those two junctions make the whole street seem to stand on separate blocks. Terrace the ground into two continuous street levels with short returns. Keep the strip of shade under the curved canopy. It gives the shops their depth.|Medium|
+|104|[San Giorgio · shore](pictures/round-2/island/sangiorgio.jpg)|The long window rhythm and the angle of the front survive comparison with the later school print. The three tricolours read as rigid projecting signs. Look at the rectangular shadow under the one at x530. With B8 still open I would take a plain version first. If a hanging is warranted, show two actual suspension points, a sagging edge and an uneven shadow. Keep the wall sheer. The later beach and Greek letters belong to another date.|High on appearance, open on dress|
+
 ## For the next build
 
 ### 50 · Naval avenue module ready for a lighting test — high on geometry
@@ -93,4 +107,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The pier, flag shadow, retry and kerb cases are ready for Claude. Next are the island and town proofs.
+The island proofs and geometry checks are ready for Claude. The hospital and Caserma Regina come next.
