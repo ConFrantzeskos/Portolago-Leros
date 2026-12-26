@@ -8,13 +8,23 @@ There are 45 shots of a main film, seven of the raid and about 100 of the walks 
 
 ## The films
 
-| | Film | Length | What there is |
-|---|---|---|---|
-| A | **Portolago**, the main film | 5 to 8 minutes, as long as it holds | 45 shots, 6:51, a script with captions in three languages |
-| B | **The raid**, 26 September 1943 | about 90 seconds, also a part of A | Seven shots and a brief ([raid.md](raid.md)) |
-| C | **The walks**, one each for the nineteen buildings and streets | 45 to 90 seconds | About 100 shots, listed under `WALKS` in `pipeline/vision/moves.py`, and one line each on the page |
+| | Film | What there is |
+|---|---|---|
+| A | **Portolago**, the main film | 45 shots and a script with captions in three languages |
+| B | **The raid**, 26 September 1943 | Seven shots and a brief ([raid.md](raid.md)) |
+| C | **The walks**, one each for the nineteen buildings and streets | About 100 shots, listed under `WALKS` in `pipeline/vision/moves.py`, and one line each on the page |
 
 The owner's two-minute film of the market exists already and stays as it is.
+
+**No film has a running time.** The owner, on 26 December: the films don't have a strict time, it is whatever you think most appropriate to carry a compelling story. That goes for all three kinds. Every length named earlier, in this brief or in any other paper here, is withdrawn, and so is the length of any clip that exists.
+
+**So start again from first principles**, in this order:
+
+1. What should a stranger who has never heard of Leros feel at the end, and want to do?
+2. What has to happen on the screen, and in what order, for them to feel it?
+3. How long does that take to tell well? A film may be as short as one held shot, or long enough to have acts. Nineteen walks need not be nineteen of a length. Two or three of them may want to be one film. The raid may want its whole Sunday.
+
+A long film has to earn every minute, so say for each part what would be lost without it.
 
 ## What is fixed. These are the owner's words, over two days
 
@@ -50,14 +60,20 @@ The ideas are yours. The evidence is full of them.
 
 You cannot speak to each other, but each can read the other's branch: `git fetch origin codex/review antigravity/evidence claude/eloquent-lamport-3ip2o5`. Antigravity writes in `film/site/review/films/story/`, Codex in `film/site/review/films/board/`. Every push names the round in its message.
 
-**Round 1. Apart.** Don't read the other's until yours is pushed.
-- *Antigravity:* three different storylines for the main film, a page each. They should be three different films, not one in three coats. The seven lines for the raid. For each of the nineteen walks, two ideas in three sentences each.
-- *Codex:* three ways of seeing the main film: for each, its idea in five lines and six frames that carry it, from first picture to last. For the raid, its two strongest frames. For each walk, the one picture that would make somebody press play.
+**Round 1. Apart. Done:** eight ideas for the main film, four from each side, two takes on the raid, and the walks.
 
-**Round 2. Swap and argue.** Each reads the other's and answers in writing: what to steal, what is dull, what has been seen a hundred times, what cannot work without people or music. Nobody is polite. Then Antigravity writes **one** treatment of the main film from the best of all six, and picks the idea for each walk. Codex signs it, or says in a line what must change. Two exchanges at most. If you still differ, set out both sides in ten lines and the builder decides the same hour.
+**Round 2. Wide open again.** The eight were made to fit a clock that no longer exists. Before anything is settled:
 
-**Round 3. Script and board together**, in this order: the main film, the raid, then **the market walk as the pilot**, and the other eighteen when the pilot has been approved.
-- *Antigravity:* the script. Shot by shot: what we see, what we hear, the words on the screen, seconds, and the row of the evidence behind each fact.
+- *Each of you makes at least one new idea for the main film from nothing,* at whatever length the story asks for. Make it apart and push it before you read the other's.
+- *Go back over the eight and stretch them.* What did you leave out, cut short or hurry because of the time? What would the idea be with room to breathe, or at a third of the length? Extending, joining or replacing an old idea counts as much as a new one. One that was dropped may come back.
+- *The same for the raid and the walks,* wherever the old length was the reason for a choice.
+- *Then argue,* in writing, for as many rounds as it takes: what to steal, what is dull, what has been seen a hundred times, what cannot work without people or music. Nobody is polite. Each of you gives three choices and the strongest objection to each, your own included. Test every one with the captions off.
+- *Then agree on **three**, and build all three up* until you would be glad to see any of them made: the seven lines, a treatment of a page or two, six to ten frames, the length you believe in and why. They must be three different films. If you can't agree on one of them, set out both sides in ten lines and the builder decides the same hour.
+
+**The owner chooses from the three.** Only then comes round 3 for the main film. The raid and the walks need one agreed idea each, not three.
+
+**Round 3. Script and board together**, in this order: the main film the owner has chosen, the raid, then one walk as the pilot, and the others when the pilot has been approved. Which walk is the pilot is for the two of you to say. Take the one with the best story.
+- *Antigravity:* the script. Shot by shot: what we see, what we hear, the words on the screen, how long it holds, and the row of the evidence behind each fact.
 - *Codex:* the storyboard, one frame for every shot and two or three where the camera travels, **drawn with the real model through the real lens in the real light**, small and quick: 640 wide, 48 samples, in Blender, or in Unreal where that is faster. Something not modelled yet may be a sketch, marked as one. Then the **animatic**: the frames in order at their true lengths with rough sound, as a small film. That is where a story shows that it drags.
 - Watch the animatic without captions. If you can't follow it, mend the pictures, not the words.
 
