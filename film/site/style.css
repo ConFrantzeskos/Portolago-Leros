@@ -337,6 +337,7 @@ img.ink{mix-blend-mode:multiply;background:none}
 .entry-head{background:var(--night);color:var(--ivory);padding-bottom:clamp(24px,2.6vw,48px)}
 .entry-head h1{font-size:clamp(44px,6.4vw,122px);line-height:.98;letter-spacing:-.036em;margin:.16em 0 .16em -.03em;max-width:12em}
 .entry-title{padding-top:clamp(26px,3.6vw,70px)}
+.cover .lead{max-width:36em;margin-top:.55em;text-wrap:balance}
 .entry-head .lead{color:var(--glow)}
 .ways{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(18px,2.4vw,44px);font-size:15px}
 .copy{padding:8px 0;border-bottom:1px solid transparent;text-align:right;overflow-wrap:anywhere;user-select:text}
