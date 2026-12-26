@@ -33,6 +33,15 @@ SKIES = {
 # as the camera sees it, and gold and held back within 40 degrees of the sun.
 RIGHT = {"clear low": dict(lit=(1.08, 1.0, 0.85), seen=(1.0, 1.0, 0.80), near=(0.84, 0.62, 0.46))}
 
+# Most of these skies were photographed on the Highveld of South Africa, some 1,400 metres up, where the air is thin. Facing away from the sun their blue printed at
+# 2.8 to 4.4 of its green, and as dark as a tenth of a white wall. A clear sky computed for sea level has 1.6 to 2.1 there, and so have ninety photographs of
+# Leros and Rhodes (middle 1.75, nineteen in twenty under 3.0). So by day the camera sees them through the air of the coast: a little of the colour goes, and a pale
+# blue is added, in parts of a level white card. For each sky: the colour it keeps, its strength, the air.
+SEA = {
+    "blue": (0.79, 1.05, (0.0118, 0.0160, 0.0199)), "clear": (0.83, 1.05, (0.0023, 0.0030, 0.0038)),
+    "high": (0.81, 1.06, (0.0083, 0.0110, 0.0138)), "blue soft": (0.79, 1.05, (0.0113, 0.0150, 0.0188)),
+}
+
 
 def sun_at(day, hour):
     """Return the sun's height and compass bearing in degrees, by local solar time."""
@@ -69,6 +78,39 @@ def write_hdr(path, rgb):
     out[..., 3] = np.clip(e + 128, 0, 255)
     h, w = rgb.shape[:2]
     path.write_bytes(f"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y {h} +X {w}\n".encode() + out[::-1].tobytes())
+
+
+# Wisps of cloud far from the sun, which print as grey smudges on a clear sky: left, top, right and bottom, in parts of 2048 by 1024.
+WISPS = {
+    "rustig_koppie_puresky": [(280, 420, 372, 478), (386, 410, 446, 462), (484, 326, 606, 372), (552, 440, 616, 468), (618, 340, 796, 440)],
+}
+
+
+def wiped(name, folder):
+    """The sky without its sun and without those wisps, each filled from the clear sky on both sides of it."""
+    clean, out = Path(folder) / f"{name}_nosun.hdr", Path(folder) / f"{name}_wiped.hdr"
+    if name not in WISPS:
+        return clean
+    if out.exists() and out.stat().st_mtime >= clean.stat().st_mtime:
+        return out
+    im = bpy.data.images.load(str(clean))
+    w, h = im.size
+    a = np.empty(w * h * 4, np.float32)
+    im.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)[..., :3]
+    bpy.data.images.remove(im)
+    f = w / 2048
+    for x0, y0, x1, y1 in WISPS[name]:
+        x0, x1, lo, hi, side = int(x0 * f), int(x1 * f), int(h - y1 * f), int(h - y0 * f), int(8 * f)
+        left, right = a[lo:hi, x0 - side:x0].mean(1), a[lo:hi, x1:x1 + side].mean(1)
+        t = np.linspace(0, 1, x1 - x0, dtype=np.float32)
+        t = (t * t * (3 - 2 * t))[None, :, None]
+        fill = left[:, None] * (1 - t) + right[:, None] * t
+        edge = np.minimum(np.arange(hi - lo), np.arange(hi - lo)[::-1])[:, None, None] / side
+        k = np.clip(edge, 0, 1).astype(np.float32)
+        a[lo:hi, x0:x1] = a[lo:hi, x0:x1] * (1 - k) + fill * k
+    write_hdr(out, a)
+    return out
 
 
 def prepare(name, folder):
@@ -111,7 +153,7 @@ def prepare(name, folder):
     return info, clean
 
 
-def seen(up):
+def seen(up, sky=None):
     """How much of its colour the sky keeps, and how much brighter it is, as the camera sees it with the sun so many degrees up.
 
     Measured on daylight photographs of Leros. Against white plaster or pale cement in the sun the sky stands at 0.30 to 0.45, most often,
@@ -119,7 +161,22 @@ def seen(up):
     for us, nearly untouched. Once it was thinned to 0.72 and lifted by 1.70 at every hour. By day it then stood at 0.7 to 1.0, and white
     buildings looked grey before it. Towards evening the lens faces the light, and the paler sky is right."""
     k = min(max((up - 8) / 14, 0.0), 1.0)
-    return 0.72 + 0.28 * k, 1.70 - 0.62 * k
+    keeps, strong, air = SEA.get(sky, (1.0, 1.08, (0.0, 0.0, 0.0)))
+    return 0.72 + (keeps - 0.72) * k, 1.70 + (strong - 1.70) * k, tuple(k * a for a in air)
+
+
+def coast(w):
+    """Put the air of the coast last on the way from the sky to the camera. A town built before 26 December 2026, 23:00, gets it here as well."""
+    n, l = w.node_tree.nodes, w.node_tree.links
+    if "Coast" in n or "Glow" not in n:
+        return
+    out = n["Glow"].outputs[2]
+    to = out.links[0].to_socket
+    air = n.new("ShaderNodeMix")
+    air.name, air.data_type, air.blend_type = "Coast", "RGBA", "ADD"
+    air.inputs[0].default_value, air.inputs[7].default_value = 1, (0, 0, 0, 1)
+    l.new(out, air.inputs[6])
+    l.new(air.outputs[2], to)
 
 
 def setup(scene, folder=None):
@@ -149,7 +206,7 @@ def setup(scene, folder=None):
     l.new(plain.outputs[0], see.inputs[6])
     # A photographed blue sky is paler than it measures, because the lens and the air between add light. seen() says by how much.
     pale = n.new("ShaderNodeHueSaturation")
-    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", *seen(90)
+    pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", *seen(90)[:2]
     l.new(tint.outputs[2], pale.inputs["Color"])
     cast, glow = n.new("ShaderNodeMix"), n.new("ShaderNodeMix")
     for node, name in ((cast, "Cast"), (glow, "Glow")):
@@ -164,6 +221,7 @@ def setup(scene, folder=None):
     l.new(pale.outputs[0], cast.inputs[6])
     l.new(cast.outputs[2], glow.inputs[6])
     l.new(glow.outputs[2], see.inputs[7])
+    coast(w)
     l.new(see.outputs[2], n["Background"].inputs[0])
     w["folder"] = str(folder or Path(__file__).resolve().parents[2] / "work" / "vision" / "assets" / "skies")
     scene.world = w
@@ -182,6 +240,7 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
     up, bearing = sun_at(day, hour)
     name = SKIES.get(sky, sky)
     info, clean = prepare(name, scene.world["folder"])
+    clean = wiped(name, scene.world["folder"])
     if up > 3 and abs(up - info["up"]) > 14:
         print(f"SKY {name} was photographed with the sun at {info['up']:.0f} degrees, not {up:.0f}")
     n = scene.world.node_tree.nodes
@@ -208,7 +267,11 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
             n[node].inputs[7].default_value = (*RIGHT.get(sky, {}).get(key, (1, 1, 1)), 1)
     o.data.color = tuple(colour / colour.max())
     o.data.energy = float(k * ratio * e_sky / sin(a) * colour.max())
-    for key, value in zip(("Saturation", "Value"), seen(up)):
+    keeps, strong, pale = seen(up, sky)
+    coast(scene.world)
+    if "Coast" in n:
+        n["Coast"].inputs[7].default_value = (*(c / k for c in pale), 1)
+    for key, value in (("Saturation", keeps), ("Value", strong)):
         if abs(n["Seen"].inputs[key].default_value - value) > 1e-6:
             n["Seen"].inputs[key].default_value = value
     veil.tune(scene, name, air)

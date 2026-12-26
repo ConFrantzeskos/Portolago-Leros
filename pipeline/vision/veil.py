@@ -186,6 +186,8 @@ def tune(scene, name, amount=1.0):
         f = (f * f * (3 - 2 * f))[:, None]
         cast, near = (np.array(n[k].inputs[7].default_value[:3]) for k in ("Cast", "Glow"))
         out = np.array(out) * np.array(n["Tint"].inputs[7].default_value[:3]) * cast * (1 + f * (near - 1))
+    if "Coast" in n:
+        out = np.array(out) + np.array(n["Coast"].inputs[7].default_value[:3])
     fit = np.linalg.lstsq(np.stack([np.cos(way), np.sin(way), np.ones_like(way)], 1), np.array(out) * k, rcond=None)[0]
     for i, c in enumerate("RGB"):
         old, new = g.nodes["Takes " + c].inputs[1], float(-TAKES[i] * amount)

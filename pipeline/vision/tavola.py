@@ -2,7 +2,7 @@
 
 Everything on it is inferred: no source says what stood on such a table. The pot is the Neapolitan flip pot in aluminium, which Italian households used all through the
 1930s: it is turned over once the water boils, so the pot with the spout stands below and the boiler, upside down, on top. Cups, spoon and sugar bowl come from
-`bar.py`, the rolls from `shops.py`. The oranges stand for the island's own, which its gardens grew.
+`bar.py`, the croissants from a photographic scan (`scans.py`), the napkin from `wardrobe.py`. The oranges stand for the island's own, which its gardens grew.
 """
 from math import cos, pi, sin
 import random
@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector
 import bar
 import life
 import materials as M
+import scans
 import shops
 
 
@@ -80,78 +81,24 @@ def orange(k, r, at, size, look):
     k.add(star + [m @ Vector((0, 0, foot + 0.0026))], [(i, (i + 1) % 10, 10) for i in range(10)], life.pick("Orange stalk", lambda f: M.paint(f, "5b6a34", 0.7)))
 
 
-def napkin(st, r, x, y, turn, wide=0.150, deep=0.118):
-    """A linen napkin folded in three, laid down by hand: one cloth running back and forth, thick and round at its folds, with a hem, and its free corner a little up."""
-    n, m, a = 30, 34, wide / 2
-    gap = lambda d: 0.0016 + 0.0046 * np.exp(-d / 0.016)                                     # between two leaves, d from their common fold
-    low = lambda u: np.full_like(u, 0.0009)
-    one = lambda u: low(u) + gap(a - u)
-    two = lambda u: one(u) + gap(a + u)
-    path, leafs = [], []
-
-    def go(u, w, leaf):
-        path.extend(zip(u, w))
-        leafs.extend([leaf] * len(u))
-
-    def turned(side, z0, z1, leaf):
-        t = np.linspace(-pi / 2, pi / 2, 9)[1:-1]
-        rad = (z1 - z0) / 2
-        go(side * (a + 1.25 * rad * np.cos(t)), (z0 + z1) / 2 + rad * np.sin(t), leaf)
-    u = np.linspace(-a + 0.004, a, n)
-    go(u, low(u), 0.0)
-    turned(1, float(low(np.array(a))), float(one(np.array(a))), 0.5)
-    u = np.linspace(a, -a, n)
-    go(u, one(u), 1.0)
-    turned(-1, float(one(np.array(-a))), float(two(np.array(-a))), 1.5)
-    u = np.linspace(-a, a - 0.007, n)
-    go(u, two(u), 2.0)
-    p, leafs = np.array(path), np.array(leafs)
-    d = np.gradient(p, axis=0)
-    d /= np.linalg.norm(d, axis=1)[:, None]
-    out = np.column_stack([-d[:, 1], d[:, 0]]) * 0.00055
-    b = np.linspace(-1, 1, m)
-    ph = [r.uniform(0, 6) for _ in range(5)]
-
-    def skin(side):
-        rows = []
-        for (px, pz), (ox, oz), leaf in zip(p, out, leafs):
-            edge = 1 + 0.010 * sin(26 * px + ph[0] + leaf) + 0.008 * (leaf - 1) * cos(ph[1])
-            top = min(leaf / 2, 1.0)
-            hem = 0.00035 * (abs(b) * deep / 2 > deep / 2 - 0.006)
-            puff = top * (0.0011 * np.sin(31 * px + 2.4 * b + ph[2]) * np.cos(2.1 * b + ph[3]) + 0.0007 * np.sin(4.3 * b - 17 * px + ph[4])) + top * 0.0010
-            corner = 0.010 * max(0.0, (px + a) / (2 * a)) ** 7 * np.clip(b, 0, 1) ** 7 * (leaf == 2.0)
-            sway = 0.0010 * np.sin(2.6 * b + ph[1]) * (1 + leaf) * 0.6
-            rows.append([(px + side * ox + sw, bb * edge * deep / 2, max(pz + side * oz + pu + co + side * he, 0.0003 if side < 0 else 0.0010)) for bb, pu, co, sw, he in zip(b, puff, corner, sway, hem)])
-        return np.array(rows)
-    up, under = skin(1), skin(-1)
-    c, e = len(p), len(p) * m
-    f = [(k * m + q, (k + 1) * m + q, (k + 1) * m + q + 1, k * m + q + 1) for k in range(c - 1) for q in range(m - 1)]
-    rim = [k * m for k in range(c)] + [(c - 1) * m + q for q in range(1, m)] + [k * m + m - 1 for k in range(c - 2, -1, -1)] + [q for q in range(m - 2, 0, -1)]
-    with st.at(x, y, turn):
-        st.add([tuple(v) for v in up.reshape(-1, 3)] + [tuple(v) for v in under.reshape(-1, 3)],
-               [g[::-1] for g in f] + [tuple(e + k for k in g) for g in f] + [(rim[k], rim[(k + 1) % len(rim)], e + rim[(k + 1) % len(rim)], e + rim[k]) for k in range(len(rim))], "linen", True)
-
-
-def coffee(group, x, y, z, seed=8):
-    """The pot, two cups, sugar, honey, rolls and a folded napkin about (x, y) on a cloth at height z. Light and window are at -y."""
-    r = random.Random(seed)
+def coffee(group, x, y, z):
+    """The pot, two cups, sugar, honey and two croissants about (x, y) on a cloth at height z. The napkin is real cloth and comes from wardrobe.py. Light and window are at -y."""
     st = shops.Store((x, y, z), (1, 0, 0), (0, 1, 0))
     st.turned(-0.090, -0.015, 0, [(0.0001, 0), (0.060, 0), (0.0615, 0.0015), (0.0615, 0.0065), (0.060, 0.0080), (0.0001, 0.0080)], "cork", 1, 56)
     napoletana(st, -0.090, -0.015, 0.0082, 2.75)
-    bar.saucer(st, 0.075, 0.075, 0)
-    bar.cup(st, 0.075, 0.075, 0.0058, 0.5, full=True)
-    bar.spoon(st, 0.058, 0.110, 0.0125, 1.02)
-    bar.saucer(st, -0.225, 0.150, 0)
-    bar.cup(st, -0.225, 0.150, 0.0058, 2.2)
-    bar.spoon(st, -0.262, 0.182, 0.0135, 1.1)
+    bar.saucer(st, 0.075, 0.075, 0, near=True)
+    bar.cup(st, 0.075, 0.075, 0.0058, 0.5, full=True, near=True)
+    bar.beside(st, 0.075, 0.075, 0, 1.02)
+    bar.saucer(st, -0.225, 0.150, 0, near=True)
+    bar.cup(st, -0.225, 0.150, 0.0058, 2.2, full="drunk", near=True)
+    bar.beside(st, -0.225, 0.150, 0, 1.1)
     bar.sugar(st, 0.050, -0.125, 0)
     honey(st, 0.165, -0.060, 0)
     plate(st, 0.250, 0.075, 0, 0.108)
-    for px, py, turn, up in ((0.216, 0.066, 1.25, 0.0050), (0.280, 0.080, 1.60, 0.0050)):
-        shops.loaf(st, px, py, up, turn, "small", bake="crust")
-    napkin(st, r, -0.060, 0.235, 0.30)
+    for k, (px, py, turn) in enumerate(((0.222, 0.060, 62), (0.277, 0.092, 84))):
+        scans.put(group, "croissant", f"A North • Croissant {k + 1}", (x + px, y + py, z + 0.0052), turn, size=0.70)
     mats = shops.paints()
-    mats.update(alu=life.metal("Flip pot aluminium", "cbc9c3", 0.32, 0.03), honey=amber(), crust=M.crust("Refectory rolls", "c39a62", "9a6c3c"),
+    mats.update(alu=life.metal("Flip pot aluminium", "cbc9c3", 0.32, 0.03), honey=amber(),
                 cork=life.pick("Table cork", lambda f: M.plaster(f, "b08a5e", 0.9, 1.4, 0.0)))
     return st.make("A North • Coffee on the table", mats, group)
 

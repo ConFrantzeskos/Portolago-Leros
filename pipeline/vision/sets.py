@@ -16,6 +16,7 @@ from mathutils import Matrix, Vector
 import life
 import materials as M
 import moves
+import scans
 import shops
 
 WIDER = moves.RING
@@ -31,6 +32,11 @@ class Shelf(shops.Store):
     def __init__(self, kit, looks, place):
         super().__init__((0, 0, 0), (1, 0, 0), (0, 1, 0))
         self.k, self.looks, self.place = kit, looks, place
+        self.real, self.fruit, self.of = (), [], []                     # looks for which a scan stands in (scans.py), where those lie, and the look of each part
+
+    def add(self, v, f, mat, smooth):
+        self.of.append(mat)
+        super().add(v, f, mat, smooth)
 
     def box(self, x0, x1, y0, y1, z0, z1, look):
         self.k.box(x0, x1, y0, y1, z0, z1, self.looks[look], 0.002 if look != "nail" else 0, self.place)
@@ -38,9 +44,16 @@ class Shelf(shops.Store):
     def put(self):
         if not self.n:
             return
-        v, by = np.concatenate(self.v), {}
+        v, by, gone, first = np.concatenate(self.v), {}, set(), 0
+        for i, (part, look) in enumerate(zip(self.v, self.of)):
+            if look in self.real:
+                self.fruit.append(self.place @ scans.lying(part, 20, look, 2.4 * i))
+            if look in self.real or look == "stalk" and i and self.of[i - 1] in self.real:
+                gone.update(range(first, first + len(part)))
+            first += len(part)
         for face, m in zip(self.f, self.m):
-            by.setdefault(m, []).append(face)
+            if face[0] not in gone:
+                by.setdefault(m, []).append(face)
         for m, faces in by.items():
             used = sorted({i for q in faces for i in q})
             at = {i: k for k, i in enumerate(used)}

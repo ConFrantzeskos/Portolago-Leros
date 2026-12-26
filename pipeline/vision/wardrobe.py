@@ -656,6 +656,113 @@ def pegs(name, places):
     return k.mesh(name)
 
 
+# ---------------------------------------------------------------- table linen
+
+def linen(name, hexa, line, wide):
+    """Woven linen seen from close by: threads over and under, thicker here and thinner there, a hem with its row of stitches, and two woven lines inside it."""
+    full = "Wardrobe • " + name
+    if full in bpy.data.materials:
+        return bpy.data.materials[full]
+    t = M.Tree(full)
+    uv, xy = t.add("ShaderNodeUVMap", uv_map="UVMap"), t.add("ShaderNodeSeparateXYZ")
+    t.link(uv, xy.inputs[0])
+
+    def maths(kind, *given):
+        n = t.add("ShaderNodeMath", operation=kind)
+        for v, q in zip(given, n.inputs):
+            if hasattr(v, "is_output"):
+                t.links.new(v, q)
+            else:
+                q.default_value = v
+        return n.outputs[0]
+    x, y = xy.outputs[0], xy.outputs[1]
+    edge = maths("MINIMUM", maths("MINIMUM", x, maths("SUBTRACT", wide, x)), maths("MINIMUM", y, maths("SUBTRACT", wide, y)))
+    slub = maths("MULTIPLY", t.noise(uv, 140.0, 2, 0.5).outputs[0], 0.00025)
+    threads = maths("MULTIPLY", *(maths("SINE", maths("MULTIPLY", maths("ADD", c, slub), 2 * pi / 0.00124)) for c in (x, y)))
+    lines = maths("MAXIMUM", maths("COMPARE", edge, 0.026, 0.0020), maths("COMPARE", edge, 0.0325, 0.0007))
+    c = t.mix(M.srgb(hexa), M.srgb(line), maths("MULTIPLY", lines, 0.86))
+    c = t.mix(t.mix(c, (0.80, 0.79, 0.77, 1), 1.0, "MULTIPLY"), c, maths("ADD", maths("MULTIPLY", threads, 0.5), 0.5))
+    s = t.shader(None, 0.92)
+    t.links.new(c, s.inputs["Base Color"])
+    s.inputs["Sheen Weight"].default_value = 0.15
+    high = maths("ADD", maths("MULTIPLY", threads, 0.0001), maths("MULTIPLY", maths("COMPARE", edge, 0.0095, 0.0004), -0.00025))
+    b = t.add("ShaderNodeBump")
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.55, 1.0
+    t.links.new(high, b.inputs["Height"])
+    t.links.new(b.outputs[0], s.inputs["Normal"])
+    return t.mat
+
+
+def turned_back(a, at, r):
+    """How far along, and how high, a cloth lies that is folded back at a distance at, round a fold of radius r."""
+    b = a - at
+    q = np.clip(b, 0, pi * r) / r
+    return np.where(b < 0, a, np.where(b < pi * r, at + r * np.sin(q), at - (b - pi * r))), np.where(b < 0, 0, r - r * np.cos(q)), np.cos(q), np.sin(q)
+
+
+def napkin(name="Napkin", wide=0.40, n=61, frames=70, stiff=0.3, calm=3):
+    """A linen napkin ironed, folded twice and laid down by hand. The cloth is folded on paper and let fall the last few millimetres, so that its four leaves settle on
+    one another as they would. It lies on z = 0 about its middle."""
+    u = np.linspace(0, wide, n)
+    a, b = np.meshgrid(u, u, indexing="ij")
+    r1, r2 = 0.0030, 0.0062
+    x, z1, *_ = turned_back(a, 0.197, r1)                      # once across,
+    y, z2, up, out = turned_back(b, 0.203, r2)                 # and once more the other way
+    y, z = y + (z1 - r1) * out, z2 + (z1 - r1) * up + r1
+    z = z + 0.003 + 0.0016 * np.sin(17 * x + 1.1) * np.sin(14 * y + 0.4) + 0.0010 * np.sin(29 * x - 11 * y)
+    face = [(i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1) for i in range(n - 1) for j in range(n - 1)]
+    scene = bpy.context.scene
+    for o in list(scene.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.stack([x, y, z], -1).reshape(-1, 3).tolist(), [], face)
+    o = bpy.data.objects.new(name, me)
+    table = bpy.data.meshes.new("table")
+    table.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    under = bpy.data.objects.new("table", table)
+    for q in (o, under):
+        scene.collection.objects.link(q)
+    under.modifiers.new("hit", "COLLISION")
+    under.collision.thickness_outer, under.collision.cloth_friction = 0.0006, 20
+    c = o.modifiers.new("cloth", "CLOTH")
+    s, k = c.settings, c.collision_settings
+    s.quality, s.mass, s.air_damping = 14, 0.18, 1.0
+    s.tension_stiffness = s.compression_stiffness = 12
+    s.shear_stiffness, s.bending_stiffness, s.bending_damping = 5, stiff, 0.6          # ironed, and used since
+    s.tension_damping = s.compression_damping = s.shear_damping = 6
+    k.use_self_collision, k.self_distance_min, k.self_friction = True, 0.0011, 12
+    k.collision_quality, k.distance_min, k.friction = 6, 0.0006, 14
+    before, scene.render.fps = scene.render.fps, 48
+    c.point_cache.frame_start, c.point_cache.frame_end = 1, frames
+    for f in range(1, frames + 1):
+        scene.frame_set(f)
+    fallen = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    p = np.array([v.co[:] for v in fallen.vertices])
+    scene.render.fps = before
+    print("LAID", name, "span", np.round(np.ptp(p, axis=0), 3).tolist(), flush=True)
+    q = p.reshape(n, n, 3)                                      # the iron takes out what is smaller than a thumb
+    for _ in range(calm):
+        q[1:-1] += 0.25 * (q[2:] - 2 * q[1:-1] + q[:-2])
+        q[:, 1:-1] += 0.25 * (q[:, 2:] - 2 * q[:, 1:-1] + q[:, :-2])
+    p = q.reshape(-1, 3)
+    p -= (*((p.max(0) + p.min(0)) / 2)[:2], p[:, 2].min() - 0.0003)
+    o.modifiers.clear()
+    me.vertices.foreach_set("co", p.ravel())
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.stack([a, b], -1).reshape(-1, 2)[np.array(face).ravel()].ravel())
+    me.polygons.foreach_set("use_smooth", [True] * len(face))
+    me.materials.append(linen("Table linen", "ece8dd", "3f5f8c", wide))
+    m = o.modifiers.new("smooth", "SUBSURF")
+    m.levels = m.render_levels = 1
+    m = o.modifiers.new("thick", "SOLIDIFY")
+    m.thickness, m.offset = 0.00045, 0.0
+    bpy.context.view_layer.update()
+    made = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    made.name = name
+    for q in (o, under):
+        bpy.data.objects.remove(q, do_unlink=True)
+    return made
+
+
 # ---------------------------------------------------------------- the library
 
 def make(only=()):
@@ -676,6 +783,7 @@ def make(only=()):
         "Cap white": lambda n: cap(n, True), "Cap blue": lambda n: cap(n, False), "Officer's cap": officer, "Straw hat": straw, "Felt hat": felt,
         "Door hook": hook, "Hat stand": stand, "Peg rail": lambda n: rail(n, 6),
         "Washing line": lambda n: line(n, 4.3),
+        "Napkin": napkin,
     }
     return {n: todo[n](n) for n in only} if only else list(todo)
 
@@ -715,6 +823,7 @@ def places():
     put("hotel", "Felt hat", (12.98, -15.00, 0.227 + 1.80), (-24.0, -8.0, 165.0))
     put("hotel", "Felt hat", (28.64, -12.25, 1.2485), 115)
     put("villa-03", "Officer's cap", (23.80, 2.16, 1.3638), 245)
+    put("villa-03", "Napkin", (24.56, 2.685, 1.3639), 17)
     put("palazzina-06", "Officer's cap", (17.10, 3.44, 4.5605), -48)
     # The kitchen door stands open at 28 degrees.
     put("workers-13", "Door hook", (3.905, 3.408, 2.60), -28)

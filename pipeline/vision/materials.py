@@ -681,12 +681,10 @@ def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
             m.inputs[1].default_value = k
             t.link(m, at.inputs[i])
         return at
-    rings, pores = t.noise(lay(1.1, 62.0), 1.0, 3, 0.55), t.noise(lay(9.0, 900.0), 1.0, 3, 0.6)
+    pores = t.noise(lay(9.0, 900.0), 1.0, 3, 0.6)
     knot = t.add("ShaderNodeTexVoronoi")
     knot.inputs["Scale"].default_value = 1.0
     t.link(lay(5.0, 14.0), knot.inputs["Vector"])
-    colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
-    colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
     # A knot in one place out of three, no two of a size
     chance, size, there = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMath", operation="MULTIPLY_ADD"), t.add("ShaderNodeMath", operation="MULTIPLY")
     t.link(knot, chance.inputs[0], "Color")
@@ -695,9 +693,33 @@ def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
     apart = t.add("ShaderNodeMath", operation="MULTIPLY")
     t.link(knot, apart.inputs[0], "Distance")
     t.links.new(size.outputs[0], apart.inputs[1])
-    t.links.new(t.ramp(apart.outputs[0], 0.17 * knots, 0.09 * knots), there.inputs[0])
-    t.links.new(t.ramp(chance.outputs[0], 0.64, 0.66), there.inputs[1])
-    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), there.outputs[0])
+    here = t.ramp(chance.outputs[0], 0.64, 0.66)
+    t.links.new(t.ramp(apart.outputs[0], 0.140 * knots, 0.126 * knots), there.inputs[0])
+    t.links.new(here, there.inputs[1])
+
+    def both(a, b, kind="MULTIPLY"):
+        n = t.add("ShaderNodeMath", operation=kind)
+        for v, q in zip((a, b), n.inputs):
+            if hasattr(v, "is_output"):
+                t.links.new(v, q)
+            else:
+                q.default_value = v
+        return n.outputs[0]
+    # The grain parts and runs round it.
+    aside, bent = t.add("ShaderNodeCombineXYZ"), t.add("ShaderNodeVectorMath", operation="ADD")
+    t.links.new(both(both(t.ramp(apart.outputs[0], 0.62 * knots, 0.05 * knots), here), 2.4), aside.inputs[1])
+    t.link(lay(1.1, 62.0), bent.inputs[0])
+    t.link(aside, bent.inputs[1])
+    rings = t.noise(bent, 1.0, 3, 0.55)
+    colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
+    colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
+    # Red-brown inside with its own close rings, a dark line of bark where it meets the board, and a shade of resin about it.
+    own_rings = both(both(both(apart.outputs[0], 330.0 / max(knots, 0.1)), both(rings.outputs[0], 7.0), "ADD"), 0.0, "SINE")
+    heart = t.mix((c[0] * 0.52, c[1] * 0.38, c[2] * 0.27, 1), (c[0] * 0.70, c[1] * 0.54, c[2] * 0.40, 1), both(both(own_rings, 0.5), 0.5, "ADD"))
+    colour = t.mix(colour, t.mix(colour, (0.80, 0.70, 0.58, 1), 1.0, "MULTIPLY"), both(t.ramp(apart.outputs[0], 0.30 * knots, 0.13 * knots), here))
+    colour = t.mix(colour, heart, there.outputs[0])
+    bark = both(t.ramp(apart.outputs[0], 0.146 * knots, 0.134 * knots), t.ramp(apart.outputs[0], 0.112 * knots, 0.128 * knots))
+    colour = t.mix(colour, (c[0] * 0.20, c[1] * 0.14, c[2] * 0.10, 1), both(both(bark, here), 0.85))
     colour = t.mix(colour, t.mix((0.82, 0.80, 0.77, 1), (1.14, 1.12, 1.07, 1), own), 1.0, "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])

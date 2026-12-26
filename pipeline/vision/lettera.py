@@ -79,21 +79,67 @@ def sheet(k, paper, wide, deep, high, thick=0.00016):
     k.grid(np.stack([x, y, z - thick], 2), paper, flip=True)
 
 
+def tint(name, paper, ink):
+    """The inside of an envelope, printed with a close net of fine lines so that nobody reads through it."""
+    t = M.Tree(name)
+    at, z = t.add("ShaderNodeTexCoord"), t.add("ShaderNodeSeparateXYZ")
+    t.link(at, z.inputs[0], "Object")
+
+    def do(kind, a, b):
+        n = t.add("ShaderNodeMath", operation=kind)
+        for v, q in zip((a, b), n.inputs):
+            if hasattr(v, "is_output"):
+                t.links.new(v, q)
+            else:
+                q.default_value = v
+        return n.outputs[0]
+    x, y = z.outputs[0], z.outputs[1]
+    lines = [t.ramp(do("SINE", do("MULTIPLY", do(way, x, do("MULTIPLY", y, 0.62)), 2 * pi / 0.00125), 0), -0.10, 0.25) for way in ("ADD", "SUBTRACT")]
+    worn = t.noise(t.place(), 900.0, 3, 0.6)
+    net = do("MULTIPLY", do("MAXIMUM", *lines), t.ramp(worn.outputs[0], 0.18, 0.42))
+    s = t.shader(None, 0.86)
+    t.links.new(t.mix(M.srgb(paper), M.srgb(ink), net), s.inputs["Base Color"])
+    t.link(t.bump(t.noise(t.place(), 2600.0, 3, 0.6).outputs[0], 0.12, 0.00006), s.inputs["Normal"])
+    return t.mat
+
+
 def envelope(k, wide=0.150, deep=0.112):
-    """Lying on its face, the flap open: four pasted flaps, and the printed blue lining inside."""
-    out, lined = life.pick("Envelope", lambda f: M.paper(f, "ece4d2")), life.pick("Envelope lining", lambda f: M.paper(f, "66758a"))
+    """Lying on its face, the flap open: four pasted flaps, the printed blue lining, and the strip of gum left bare along the edge. Each flap is a sheet with its own spring."""
+    out, lined = life.pick("Envelope", lambda f: M.paper(f, "ece4d2")), life.pick("Envelope lining", lambda f: tint(f, "c9cdd0", "56708f"))
+    gum = life.pick("Envelope gum", lambda f: M.paint(f, "ddd0b2", 0.33))
     a, b = wide / 2, deep / 2
 
-    def ply(pts, z, look, back=None, lift=()):
-        p = [(x, y, z + (lift[i] if lift else 0)) for i, (x, y) in enumerate(pts)]
-        n = len(p)
-        k.add(p + [(x, y, w - 0.00018) for x, y, w in p], [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], [look, back or look] + [look] * n)
-    ply([(-a, -b), (a, -b), (a, b), (-a, b)], 0.0004, out)
-    ply([(-a + 0.002, -b), (a - 0.002, -b), (a - 0.002, b - 0.001), (-a + 0.002, b - 0.001)], 0.0007, lined)
-    ply([(-a, -b), (-0.004, -0.006), (-0.004, 0.006), (-a, b)], 0.0011, out)
-    ply([(a, b), (0.004, 0.006), (0.004, -0.006), (a, -b)], 0.0011, out)
-    ply([(-a, -b), (a, -b), (0.010, 0.012), (-0.010, 0.012)], 0.0015, out)
-    ply([(-a, b), (a, b), (0.016, b + 0.062), (-0.016, b + 0.062)], 0.0010, lined, out, (0.0, 0.0, 0.017, 0.016))
+    def leaf(tall, foot, tip, r, z, place, look, back, off=0.0, start=0.0, n=33, m=49):
+        """A flap that tapers from its fold (half as wide as foot) to a rounded tip (half as wide as tip). off: how far its edge keeps inside the paper's."""
+        v = (start + (tall - off - start) * np.sin(np.linspace(0, pi / 2, m)))
+        half = foot + (tip - foot) * (v / tall) - off * 1.25
+        over = np.clip((v - (tall - off - r)) / r, 0, 1)
+        half = np.maximum(half * np.sqrt(np.maximum(1 - over ** 2, 0)), 0)
+        x = np.linspace(-1, 1, n)[:, None] * half[None]
+        y = np.broadcast_to(v, x.shape)
+        h = z(x, y)
+        p = np.stack([*place(x, y), h], 2)
+        k.grid(p, look)
+        if back:
+            k.grid(p - (0, 0, 0.00017), back, flip=True)
+    swell = lambda x, y: np.maximum(1 - (x / a) ** 2, 0) ** 0.5 * np.maximum(1 - (y / b) ** 2, 0) ** 0.5    # it has held a folded letter's empty shape since the shop
+    # The side that takes the address, face down, and its lining
+    x, y = np.meshgrid(np.linspace(-a, a, 41), np.linspace(-b, b, 33), indexing="ij")
+    k.grid(np.stack([x, y, 0.0003 + 0 * x], 2), out)
+    k.grid(np.stack([x, y, 0.0001 + 0 * x], 2), out, flip=True)
+    x, y = x * 0.985, np.clip(y, -b + 0.001, b)
+    k.grid(np.stack([x, y, 0.0005 + 0.0002 * swell(x, y)], 2), lined)
+    x, t = np.meshgrid(np.linspace(-a, a, 41), np.linspace(-pi / 2, pi / 2, 7), indexing="ij")
+    k.grid(np.stack([x, b + 0.0005 * np.cos(t) - 0.0002, 0.00045 + 0.00045 * np.sin(t)], 2), out)              # the fold itself is round
+    # The two side flaps, then the lower one pasted over them: its tip stands a little open
+    for s in (-1, 1):
+        leaf(a - 0.006, b - 0.0004, 0.010, 0.010, lambda x, y: 0.0009 + 0.0013 * swell(a - y, x) + 0.0010 * np.clip(x * s / b, 0, 1) ** 2 * np.clip(y / a, 0, 1), lambda x, y, s=s: (s * (a - y), x * s), out, out)
+    leaf(b + 0.010, a - 0.0004, 0.012, 0.013, lambda x, y: 0.0013 + 0.0016 * swell(x, y - b) + 0.0022 * np.clip(y / (b + 0.010), 0, 1) ** 4, lambda x, y: (x, y - b), out, out)
+    # The flap stands off its fold and bends back towards the table; one corner higher than the other
+    rise = lambda x, y: 0.0006 + 0.0185 * np.sin(np.clip(y / 0.068, 0, 1) * 1.95) * (1 + 1.6 * x) + 0.0016 * np.cos(x / a * 1.4) * np.clip(y / 0.012, 0, 1)
+    over = lambda x, y: (x, b + y * 0.955)
+    leaf(0.066, a - 0.0004, 0.011, 0.013, rise, over, gum, out)
+    leaf(0.066, a - 0.0004, 0.011, 0.012, lambda x, y: rise(x, y) + 0.00012, over, lined, None, 0.0075)
 
 
 def bottle(k, x, y, turn):

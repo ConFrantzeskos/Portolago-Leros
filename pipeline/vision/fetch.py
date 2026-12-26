@@ -27,6 +27,7 @@ PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", **dict.fromkeys((
     "namaqualand_stones_01", "namaqualand_rocks_01", "namaqualand_boulders_01"), "1k")}
 SKIES = {"rustig_koppie": "4k", "syferfontein_18d_clear": "4k", "qwantani": "4k", "mpumalanga_veld": "4k", "rocky_ridge": "8k", "table_mountain_1": "8k",
          "kloofendal_48d_partly_cloudy": "8k", "qwantani_sunset": "4k", "qwantani_dusk_2": "4k", "drakensberg_solitary_mountain": "4k", "syferfontein_6d_clear": "4k"}
+SCANS = {"croissant": "2k", "lemon": "2k"}      # bread and fruit for close pictures (scans.py)
 MAPS = (("Diffuse", "diff"), ("Rough", "rough"), ("Displacement", "disp"))
 
 
@@ -48,11 +49,20 @@ def save(target, item, root):
     target.write_bytes(data)
 
 
+def scan(name, root):
+    """One scanned object, when a picture first asks for it."""
+    b = json.loads(get(f"https://api.polyhaven.com/files/{name}"))["blend"][SCANS[name]]["blend"]
+    root = Path(root).resolve()
+    for k, v in {f"{name}.blend": b, **b.get("include", {})}.items():
+        save(root / name / k, v, root)
+    print("FETCHED", name, flush=True)
+
+
 def main():
     if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
         raise SystemExit(__doc__)
     root = Path(sys.argv[1]).resolve()
-    names = [*SURFACES, *PLANTS, *(n + "_puresky" for n in SKIES)]
+    names = [*SURFACES, *PLANTS, *SCANS, *(n + "_puresky" for n in SKIES)]
     with ThreadPoolExecutor(8) as pool:
         lists = dict(zip(names, pool.map(lambda n: json.loads(get(f"https://api.polyhaven.com/files/{n}")), names)))
         jobs = []
@@ -61,7 +71,7 @@ def main():
                 r = lists[n][key].get(size) or lists[n][key]["2k"]
                 kind = "jpg" if "jpg" in r else "png"
                 jobs.append((root / n / f"{short}.{kind}", r[kind]))
-        for n, size in PLANTS.items():
+        for n, size in (PLANTS | SCANS).items():
             b = lists[n]["blend"][size]["blend"]
             jobs += [(root / n / f"{n}.blend", b)] + [(root / n / k, v) for k, v in b.get("include", {}).items()]
         jobs += [(root / "skies" / f"{n}_puresky.hdr", lists[n + "_puresky"]["hdri"][size]["hdr"]) for n, size in SKIES.items()]

@@ -21,12 +21,16 @@ from mathutils import Matrix, Vector
 
 import life
 import materials as M
+import scans
 import shops
 from sets import FLOOR, Shelf, sacking
 
 TOP, EDGE = 1.216, 13.02                   # the stalls' tops, and the radius of their front edge
 STALLS = [(92.8, 109.3), (52.3, 73.9), (25.9, 49.4), (0.3, 20.4), (325.9, 346.3), (294.2, 318.0), (272.9, 290.7), (235.6, 254.1), (208.6, 228.9), (181.2, 200.4), (142.6, 166.6), (115.3, 135.5)]
 ELSEWHERE = "lago-28 lago-34 lago-37"      # the years in which the court looks otherwise (sets.py)
+
+
+REAL = ("lemon",)                                                               # fruit that is a photographic scan and not a model (scans.py)
 
 
 def looks():
@@ -166,6 +170,7 @@ def crate(L, r, what, name):
     """The shops' shallow crate, filled. An empty one lies about too, and serves upside down as a step."""
     k = life.Kit()
     shelf = Shelf(k, dict(L, deal=L["old"]) if what is None else L, Matrix())
+    shelf.real = REAL
     shops.crate(shelf, r, 0, 0, 0, what if what in shops.FRUIT or what == "greens" else None)
     shelf.put()
     if what == "beans":
@@ -174,7 +179,8 @@ def crate(L, r, what, name):
         Heap(k, r, 0.425, 0.285).drop(64, 0.082, 0.0150, carrot(L), 0.060, 0.0, 0.25)
     if what == "garlic":
         Heap(k, r, 0.425, 0.285).drop(70, 0.022, 0.0245, garlic(L), 0.060)
-    return k.mesh(f"Stall • Crate, {name}")
+    box = k.mesh(f"Stall • Crate, {name}")
+    return (box, scans.heap(what, f"Stall • In the crate, {name}", shelf.fruit)) if shelf.fruit else box
 
 
 def basket(L, r, name, wide=0.235, high=0.20, what=None):
@@ -202,7 +208,7 @@ def basket(L, r, name, wide=0.235, high=0.20, what=None):
     floor = high * dict(eggs=0.80, lemons=0.66, walnuts=0.82, almonds=0.90).get(what, 0.6)
     if what:
         k.turned([(0, floor), (out(floor) - 0.006, floor - 0.004)], L["straw"], n=36)
-    inner = 2 * (out(high) - 0.012)
+    inner = 2 * (out(high) - (0.034 if what == "lemons" else 0.012))
     heap = Heap(k, r, inner, inner, floor, True)
     if what == "eggs":
         for _ in range(420):                                                    # straw under them and sticking out at the rim
@@ -216,8 +222,9 @@ def basket(L, r, name, wide=0.235, high=0.20, what=None):
     if what == "walnuts":
         heap.drop(300, 0.0180, 0.0165, nut(L["walnut"], 1.12, 2, 0.05, n=12, rows=9), 0.060, tries=6)
     if what == "lemons":
-        heap.drop(44, 0.0330, 0.0290, lambda k, r, m, half, thick: ball(k, m @ Matrix.Rotation(r.uniform(0, 6.28), 4, "X"), L["lemon"], thick, 1.22, lambda t: 1.0, 18, 13), 0.060)
-        # Each keeps its nipple and a scar: they are added by the shop's own fruit where it matters, in the crates.
+        lie, girth = [], 0.0343                                                 # half the scan's own thickness
+        heap.drop(44, 0.0345, 0.0285, lambda k, r, m, half, thick: lie.append(m @ Matrix.Rotation(r.uniform(0, 6.28), 4, "X") @ Matrix.Rotation(pi / 2, 4, "Y") @ Matrix.Scale(thick / girth, 4)), 0.060)
+        return k.mesh(f"Stall • Basket, {name}"), scans.heap("lemon", f"Stall • In the basket, {name}", lie)
     return k.mesh(f"Stall • Basket, {name}")
 
 
@@ -410,6 +417,10 @@ def stock(scene, matrix):
 
     def put(mesh, place):
         nonlocal count
+        if isinstance(mesh, tuple):                                             # a crate and what is in it
+            for m in mesh:
+                put(m, place)
+            return
         count += 1
         o = bpy.data.objects.new(f"{mesh.name} • {count}", mesh)
         o.matrix_world = home @ place
@@ -440,6 +451,7 @@ def stock(scene, matrix):
                 put(one("scale", lambda i: balance(L), 1), spot(stall, m, 0.36, 0, turn))
                 put(one("weights", lambda i: weights(L, r), 1), spot(stall, m - 0.17, 0.115, 0, r.uniform(-5, 5)))
                 shelf = Shelf(k, L, spot(stall, m, 0.36, 0.166, turn))
+                shelf.real = REAL
                 if stall != 10:                                                 # this one is seen from behind (moves.py, the market's "hero")
                     put(empty(), spot(stall, m + 0.02, 1.02, 0.0, r.uniform(-6, 6)))
                     put(empty(), spot(stall, m + 0.03, 1.02, 0.128, r.uniform(-9, 9)))
@@ -456,6 +468,8 @@ def stock(scene, matrix):
                     o = spot(stall, m, 0.36, 0.166, turn)
                     k.join(own, lambda v: np.array([(o @ Vector(q))[:] for q in v]))
                 shelf.put()
+                if shelf.fruit:
+                    put(scans.heap(neighbour, "Stall • In the pan", shelf.fruit, 1.0), Matrix())
             elif words[0] == "BASKET":
                 put(held(words[1]), spot(stall, m, 0.30, 0, r.uniform(0, 360)))
                 put(held(words[1]), spot(stall, m + r.uniform(-0.03, 0.03), 0.84, 0, r.uniform(0, 360)))
@@ -490,5 +504,5 @@ def stock(scene, matrix):
         o = k.object("Set • Market morning, small things")
         o.matrix_world = home
         group.objects.link(o)
-    print("MARKET MORNING", tops(), "tops,", clear_floor(home), "props out,", count, "things of", sum(len(v) for v in store.values()), "kinds,", sum(len(m.vertices) for v in store.values() for m in v), "points", flush=True)
+    print("MARKET MORNING", tops(), "tops,", clear_floor(home), "props out,", count, "things of", sum(len(v) for v in store.values()), "kinds,", sum(len(m.vertices) for v in store.values() for q in v for m in (q if isinstance(q, tuple) else (q,))), "points", flush=True)
     return group

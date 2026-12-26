@@ -192,41 +192,70 @@ CUP = [(0.0001, 0.0022), (0.0150, 0.0022), (0.0160, 0.0004), (0.0175, 0.0), (0.0
        (0.0312, 0.0505), (0.0311, 0.0523), (0.0302, 0.0531), (0.0292, 0.0523), (0.0286, 0.0480), (0.0274, 0.0360), (0.0254, 0.0240), (0.0218, 0.0145), (0.0150, 0.0092), (0.0001, 0.0082)]
 
 
-def cup(st, x, y, z, turn=0.0, full=False, over=False):
-    """A thick white coffee cup. over: standing on its rim."""
+def eased(profile, k=5):
+    """The same outline with k steps to each, for china seen from close by: it runs through every point without a corner."""
+    p = np.array(profile, float)
+    q = np.concatenate([[2 * p[0] - p[1]], p, [2 * p[-1] - p[-2]]])
+    out = []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        for t in np.arange(k) / k:
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    return [(max(float(r), 0.0001), float(h)) for r, h in [*out, p[-1]]]
+
+
+def cup(st, x, y, z, turn=0.0, full=False, over=False, near=False):
+    """A thick white coffee cup. over: standing on its rim. full: with coffee, or "drunk". near: finer, for a picture taken at arm's length."""
     tall = CUP[12][1]
-    st.turned(x, y, z, [(r, tall - h) for r, h in CUP[::-1]] if over else CUP, "china", 1, 44)
+    st.turned(x, y, z, [(r, tall - h) for r, h in CUP[::-1]] if over else eased(CUP) if near else CUP, "china", 1, 112 if near else 44)
     c, s = cos(turn), sin(turn)
     loop = [(0.0288, 0.0430), (0.0400, 0.0455), (0.0490, 0.0405), (0.0485, 0.0285), (0.0385, 0.0185), (0.0262, 0.0165)]
     st.rod([(x + r * c, y + r * s, z + (tall - h if over else h)) for r, h in loop], (0.0044, 0.0036, 0.0034, 0.0034, 0.0036, 0.0044), "china", 14)
-    if full:
-        st.turned(x, y, z, [(0.0277, 0.0388), (0.0268, 0.0382), (0.0001, 0.0382)], "coffee", 1, 40)
+    if full == "drunk":                                                     # the last few drops
+        st.turned(x, y, z, [(0.0168, 0.0106), (0.0155, 0.0099), (0.0001, 0.0098)], "coffee", 1, 56)
+    elif full:
+        st.turned(x, y, z, [(0.0277, 0.0388), (0.0268, 0.0382), (0.0001, 0.0382)], "coffee", 1, 96 if near else 40)
 
 
-def saucer(st, x, y, z):
-    st.turned(x, y, z, [(0.0001, 0.0030), (0.0200, 0.0030), (0.0215, 0.0002), (0.0240, 0.0), (0.0262, 0.0030), (0.0420, 0.0085), (0.0560, 0.0143), (0.0592, 0.0166), (0.0590, 0.0184), (0.0572, 0.0186),
-                        (0.0420, 0.0128), (0.0270, 0.0078), (0.0215, 0.0062), (0.0200, 0.0052), (0.0001, 0.0052)], "china", 1, 52)
+SAUCER = [(0.0001, 0.0030), (0.0200, 0.0030), (0.0215, 0.0002), (0.0240, 0.0), (0.0262, 0.0030), (0.0420, 0.0085), (0.0560, 0.0143), (0.0592, 0.0166), (0.0590, 0.0184), (0.0572, 0.0186),
+          (0.0420, 0.0128), (0.0270, 0.0078), (0.0215, 0.0062), (0.0200, 0.0052), (0.0001, 0.0052)]
+
+
+def saucer(st, x, y, z, near=False):
+    st.turned(x, y, z, eased(SAUCER) if near else SAUCER, "china", 1, 112 if near else 52)
 
 
 def spoon(st, x, y, z, turn, tip=0.0, long=0.108, size=1.0, mat=None):
-    """A coffee spoon lying with its bowl at x, y, or standing on it when tip is near a right angle."""
-    c, s, n = cos(turn), sin(turn), 13
-    a = np.linspace(0, 1, n)
-    along = a * long
-    wide = np.interp(a, (0, 0.03, 0.10, 0.18, 0.25, 0.31, 0.6, 0.9, 0.97, 1.0), (0.001, 0.0060, 0.0094, 0.0090, 0.0052, 0.0022, 0.0021, 0.0040, 0.0036, 0.0010))
-    up = np.interp(a, (0, 0.12, 0.25, 0.35, 0.65, 1.0), (0.0042, 0.0012, 0.0034, 0.0080, 0.0092, 0.0046))
-    dip = np.interp(a, (0, 0.03, 0.12, 0.22, 0.28, 1), (0, 0.0012, 0.0030, 0.0016, 0, 0))
-    v = []
-    for t in (0.0007, -0.0007):
-        for k in (-1, -0.5, 0, 0.5, 1):
-            for i in range(n):
-                q, w, h = along[i], wide[i] * k, up[i] + t * (1 - 0.6 * abs(k)) - dip[i] * (1 - k * k)
-                q, h = q * cos(tip) - h * sin(tip), q * sin(tip) + h * cos(tip)
-                v.append((x + size * (q * c - w * s), y + size * (q * s + w * c), z + size * h))
-    f = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(4) for i in range(n - 1)]
-    f += [tuple(5 * n + q for q in g[::-1]) for g in f]
-    f += [(i, 5 * n + i, 5 * n + i + 1, i + 1) for i in range(n - 1)] + [(4 * n + i + 1, 9 * n + i + 1, 9 * n + i, 4 * n + i) for i in range(n - 1)]
+    """A coffee spoon lying with its bowl at x, y, or standing on it when tip is near a right angle. An egg-shaped bowl, fuller towards the handle, and a handle that
+    rises from it, broadens and turns down to a round end. Its rim and its edges are round, as pressed and polished metal is."""
+    n, m, deep = 92, 26, 0.0040
+    c, s = cos(turn), sin(turn)
+    a = (1 - np.cos(np.linspace(0, pi, n))) / 2 * long                                       # closest together at both ends
+    a = np.sort(np.concatenate([a, np.linspace(0.26 * long, 0.42 * long, 14)]))
+    n, cup = len(a), 0.355 * long
+    q = np.clip(a / cup, 0, 1)
+    bowl = 0.0117 * np.sqrt(4 * q * (1 - q)) * (0.86 + 0.26 * q)
+    far = np.clip((long - a) / 0.0050, 0, 1)
+    stem = np.interp(a / long, (0, 0.33, 0.40, 0.62, 0.90, 1), (0, 0, 0.0021, 0.0021, 0.0044, 0.0046)) * np.sqrt(1 - (1 - far) ** 2)
+    wide = np.maximum((bowl ** 5 + stem ** 5) ** 0.2, 1e-5)
+    e = np.clip((a / long - 0.35) / 0.65, 0, 1)
+    up = 0.0046 + 0.0062 * np.sin(pi * np.clip(e * 1.05, 0, 1) ** 0.72) * (1 - 0.25 * e) - 0.0020 * e
+    dip = deep * np.clip(4 * q * (1 - q), 0, 1) ** 0.62
+    thick = np.interp(a / long, (0, 0.05, 0.28, 0.40, 0.70, 1), (0.00045, 0.00055, 0.00060, 0.00105, 0.00080, 0.00060)) * np.sqrt(np.clip(np.minimum(a, long - a) / 0.0012, 0.02, 1))
+    w = np.arange(m) * 2 * pi / m
+    k, t = np.sign(np.cos(w)) * np.abs(np.cos(w)) ** 0.75, np.sign(np.sin(w)) * np.abs(np.sin(w)) ** 0.75
+    along, side = np.repeat(a[:, None], m, 1), wide[:, None] * k[None]
+    high = up[:, None] - dip[:, None] * (1 - np.abs(k[None]) ** 2.2) + thick[:, None] * t[None]
+    r, h = along * cos(tip) - high * sin(tip), along * sin(tip) + high * cos(tip)
+    v = np.stack([x + size * (r * c - side * s), y + size * (r * s + side * c), z + size * h], -1).reshape(-1, 3)
+    f = [(i * m + b, i * m + (b + 1) % m, (i + 1) * m + (b + 1) % m, (i + 1) * m + b) for i in range(n - 1) for b in range(m)]
+    f += [tuple(range(m))[::-1], tuple(range((n - 1) * m, n * m))]
     st.add(v, f, mat or METAL, True)
+
+
+def beside(st, x, y, z, turn, hand=1):
+    """The spoon on the saucer that stands at x, y, beside the cup: its bowl on the slope of the saucer, its handle over the rim, towards turn."""
+    d, n = (cos(turn), sin(turn)), (-sin(turn) * hand, cos(turn) * hand)
+    spoon(st, x + 0.043 * n[0] - 0.040 * d[0], y + 0.043 * n[1] - 0.040 * d[1], z + 0.0164, turn, -0.0535)
 
 
 def tumbler(st, x, y, z, over=False):
@@ -272,7 +301,7 @@ def service(st, r, x, y, z, room):
         tumbler(st, a + 0.02, y + 0.075, z)
         saucer(st, a + 0.035, y + 0.182, z)
         cup(st, a + 0.035, y + 0.182, z + 0.0058, 2.3, full=True)
-        spoon(st, a + 0.075, y + 0.196, z + 0.0125, 1.95)
+        beside(st, a + 0.035, y + 0.182, z, 1.95)
         for k in range(7):
             w = 2 * pi * k / 7 + 0.3
             spoon(st, a + 0.02 - 0.012 * cos(w), y + 0.075 - 0.012 * sin(w), z + 0.0135, w, radians(76 + 3 * (k % 3)), 0.112)

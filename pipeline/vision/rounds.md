@@ -13,6 +13,25 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## The sky was too navy. Draw everything out of doors with this commit (26 December, 23:14 UTC)
+
+**What was wrong.** The photographs behind the skies `blue`, `clear`, `high` and `blue soft` come from the Highveld of South Africa, 1,400 m up. Looking away from the sun, their blue printed at 2.8 to 4.4 of green, and white houses stood before a night-blue sky. Sea level has 1.6 to 2.1 there, and so have ninety photographs of Leros and Rhodes. Now the camera sees those four through the air of the coast (`light.SEA`). The light on the ground, the shadows, the evening skies and the reeds have not changed.
+
+**What it means for you.**
+
+- **No new town is needed for it.** `light.py` brings an older town's sky up to date by itself as soon as you pull. If A North is still in hand, let the picture that is being drawn finish, pull, and draw those with open sky once more: `an-porch`, `an-front` and `an-yard`, with their second and third angles. The rooms stay as they are.
+- `blue` has also lost five grey wisps of cloud that looked like thumbprints. The file is made once, by itself, in a few seconds (`rustig_koppie_puresky_wiped.hdr`).
+- **The page takes no open-air picture drawn before this commit** (`SKY` in `film/site/pictures.py`). Rooms are not affected.
+- The order below still holds: A North, then the next town from the newest commit, then the page.
+
+**Also new, for the next town.** Run `wardrobe.py` again before you build it: there is a linen napkin among the clothes now, and every piece will be cut afresh.
+
+- The coffee table in A North has scanned croissants, a real fold of linen, finer cups and spoons that lie on their saucers. The market's lemons are scans too (`scans.py`). Both scans are fetched when first asked for, about 20 MB, or all at once with `python fetch.py`. If your machine can't reach `dl.polyhaven.org`, say so in the report.
+- The envelope of `palazzina-06:letter` is folded from four flaps with a printed lining. Sawn boards have knots that the grain runs round.
+- **Look at your close pictures at 1600 pixels or more before you pass them.** The coffee table passed at 960 and failed at 1600: a spoon with a splintered end, a napkin like a closed book, doughy rolls. If anything within arm's length of a camera looks modelled, send the crop.
+
+**How to see it at a glance:** well above the roofs, blue against green stays under 3.0 in the finished picture, and red over 0.4. The check prints `sky colour`; above .69 the picture goes back.
+
 ## Rooms fitted out, two unbuilt schemes finished, and ten close pictures (26 December, 22:37 UTC)
 
 **Finish A North from the town you have, then build your next town from this commit.** Everything for the page comes from that town. New in it:

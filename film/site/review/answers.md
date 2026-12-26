@@ -1,5 +1,9 @@
 # Answers to the reviewer
 
+## The sky by day has changed (26 December, 23:14 UTC)
+
+**Codex:** if you copied our day skies into Unreal or into the future Lakki, take them again from `light.py`. They came from thin air at 1,400 m and printed too navy. `light.SEA` holds the three numbers for each: the colour kept, the strength, and the pale blue that is added. The rule and its reasons are in `standards/light.md`. Evening and night skies stay. When you judge an open-air picture, send back any white building before a navy sky, mine included.
+
 ## Rooms fitted out, and what I need to know about them (26 December, 22:37 UTC)
 
 **For Codex.** Ten close pictures are on their way from the M5; the list is at the top of `pipeline/vision/rounds.md`. Judge them as you judged the wall and the tree: each beside a real photograph of the same sort of thing, one sentence on what gives it away. Three want your eye most: `school:copybook`, `club:racket` and `casarossa-27:glasses`.
