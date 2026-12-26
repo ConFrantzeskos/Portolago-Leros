@@ -4,6 +4,50 @@
 
 The owner gives all three of you on that Mac leave to work the engine in full: Codex, Antigravity and the renderer. The trial is the one in `pipeline/vision/FREE_WALK.md`. **It comes after the first version of the page.** The M5's screen chip belongs to the page's pictures until they are done.
 
+## How the M5 is set up, and why
+
+From Epic's own documentation, read on 26 December 2026. The addresses are at the end of this section.
+
+**Blender stays the one true model. Unreal gets copies.** Every wall, plant and lamp is made and corrected in `pipeline/vision`, in git. The engine's project is filled by script from there and can be thrown away and filled again. Nothing is ever corrected in both places.
+
+**Finished photographs and films come from Blender.** Unreal's own renderer of that kind, the path tracer, asks for a graphics card with DirectX ray tracing, which no Mac has. In Unreal on a Mac the light is Lumen's, which is an approximation made for speed. So: Blender for everything that is looked at, Unreal for everything that is walked through.
+
+| On Apple silicon | State, in Epic's words | What we do |
+|---|---|---|
+| Lumen, traced in software | M1 and later | Use it |
+| Lumen with hardware ray tracing, MegaLights | M2 and later, "experimental support" | Try it once, in step 4, beside the other |
+| Nanite and virtual shadow maps | M2 and later, "beta support" | Use both. They need the project's Mac shader format set to Metal SM6 |
+| Temporal super resolution | M1 and later, with a cost Epic warns about | Measure with and without |
+| Memory | 32 GB or more recommended | The M5 has 48, but Blender and Unreal draw on the same 48 |
+
+**One job on the chip at a time.** Blender's pictures and the engine share one graphics chip and one memory. Until the page is done the renderer has it. After that, the finished films render at night and the engine has the day.
+
+**The agents work the engine through Epic's own link.** Unreal 5.8 and 5.9 carry a plugin called *Unreal MCP*: the open editor listens on `http://127.0.0.1:8000/mcp` and Claude Code, Codex and others can call its tools.
+
+1. Edit, Plugins: *Unreal MCP*, *All Toolsets* and *Python Editor Script Plugin* on. Restart the editor.
+2. Edit, Editor Preferences, *Model Context Protocol*: *Auto Start Server* on (5.9 has it on already, 5.8 is said to have it off).
+3. In the same panel choose the client and press *Generate Client Config*, once for Codex and once for Claude Code. The files land in the project's folder. Start the agent from that folder, after the editor is open. For Codex the file is written only once: change it by hand afterwards.
+4. Ask it "What actors do I have selected?". If it answers, the link works.
+
+- The editor answers one call at a time and Epic says not to overlap them. So one agent at a time, by `walk/BUSY`. **Codex drives.** Antigravity reads and measures. The renderer joins when its own work leaves room.
+- The link has no password. It listens only to this Mac, and it stays that way: never set its address to anything but `127.0.0.1`.
+- Epic calls it experimental. Use it to look, to try and to measure. **What is kept is a script** in `pipeline/vision/walk/`, never a string of clicks.
+- Claude Code stops waiting for a call after about two minutes. Long imports run from the command line: `UnrealEditor-Cmd … -run=pythonscript -script=…`, or `-ExecutePythonScript=…` when the level has to be open.
+
+**What goes across, and how.**
+
+- **Copies stay copies.** One file for each different thing, and one list of where each copy stands. A script in the engine lays them out as instances. That is why the sown grass and stones must not go across as one great mesh.
+- **Walls go in pieces.** Lumen's software tracing wants walls, floors and ceilings as separate meshes and no wall thinner than 10 cm, or light leaks in. Our buildings have all their walls in one mesh. The export has to cut them, by storey and by room.
+- **Our materials don't cross.** They are nodes that only Blender reads. Each is baked once to pictures, and one parent material in the engine takes them all. Epic's normal maps have the green channel the other way up from Blender's.
+- **No collision from the full mesh** where a simple shape will do.
+- Glass can't be Nanite. Leaves cut out by a mask can. At most 16 million instances may be loaded at once, which is far above what we need.
+
+**What is not backed up.** The engine's project is not in git, and doesn't need to be as long as every step is a script. If something in it can't be made by script, say so at once.
+
+**Later, not now.** To give visitors with Windows a program, the last step needs a Windows computer with a good graphics card. That is a question for the owner once the trial has answered its four.
+
+Sources: [macOS requirements](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine), [Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor), [path tracer](https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine), [Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine), [Lumen](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine), [Python](https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python), [imports by script](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine). That 5.8 leaves the link off at start is from [a guide](https://better-design.com/blog/unreal-mcp), not from Epic. One mesh and a list of its places is also what [this pipeline guide](https://www.strayspark.studio/blog/blender-5-to-unreal-engine-57-asset-pipeline-2026) advises.
+
 ## What the trial has to answer
 
 One place, the market with its court and the street before it, walked through on the M5. Not the town. Four answers decide whether the town follows:
@@ -50,13 +94,11 @@ The owner has already got it to open. On this Mac it needed three things: Xcode,
 
 Write down the engine's version, `xcodebuild -version`, the version of macOS, how much disk is left, and whether the project opens, draws and lets you walk about. What a search shows of Epic's page on macOS for 5.8: Xcode 26.1.1 is recommended, 26.0 is the least, 26.4 is named as not compatible. If less than 100 GB is free, tell the owner, because the renderer needs room too.
 
-Then read Epic's own pages for that version, and quote them with their addresses. The builder's machine cannot reach them. What we have so far is only what a search engine shows of Epic's page on macOS: Lumen in software from the M1, Lumen with ray tracing "experimental" and Nanite "beta" from the M2. Settle:
+Set the project up as in "How the M5 is set up" above and say what differs on the real machine. Then settle by trying, because Epic's pages don't say:
 
-- Nanite, virtual shadow maps, Lumen in both kinds, temporal super resolution and the path tracer on Apple silicon: finished, beta, experimental or missing.
-- What Nanite takes and refuses: masked leaves, glass, two-sided sheets, thin railings. What it does to a rail of 20 mm seen from thirty metres.
-- glTF against USD: units and axes, many copies of one mesh, names, and whether Nanite can be switched on at import by script.
-- How a Python script runs without the window on a Mac, and whether imports work that way. One thread on Epic's forum says that a scripted import crashes there.
-- What Lumen wants of a room so that no light leaks through the walls: thickness, separate pieces, closed shells.
+- What Nanite does on this chip to a rail of 20 mm seen from thirty metres.
+- Whether an import by script works without the window on a Mac. One thread on Epic's forum says that it crashes.
+- Whether the walls cut by room keep the light out.
 
 **1. Out of Blender.** `pipeline/vision/walk/parcel.py`, run on the finished town: the market, the paving and kerbs to 60 m from its middle, and the street fronts that can be seen from there. Copies stay copies (one crate, many places). The middle of the market becomes the origin, and its place on the grid goes into `parcel.json` beside it, with triangles for each object, the material names, and the cameras of `print-1936`, `gate`, `air`, `oculus` and `stalls` in the engine's axes. Leave out everything that belongs to one shot (`only`), the far hills and the sea.
 
