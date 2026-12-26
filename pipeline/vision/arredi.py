@@ -465,7 +465,7 @@ def bilia():
     """Ponti's table lamp: a sphere of opal glass poised on a cone."""
     k = Kit()
     k.turned([(0, 0), (0.098, 0), (0.100, 0.003), (0.012, 0.262), (0, 0.264)], CHROME(), n=72)
-    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], milk(), n=72)
+    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], pick("Table lamp opal", lambda f: R.opal(f, 0.06)), n=72)        # off by day
     return k.object("Furniture and fittings • Bilia lamp", 40)
 
 
@@ -1088,17 +1088,79 @@ def villa(group, level, ceiling):
     """The sitting room and the dining table of an official's flat, type A. Whether such flats were let furnished is not known. This is what a
     tenant with a Milan catalogue would have sent for."""
     room = Room(group, level)
-    room(carpet, 20.30, 2.62, 0, 0.004, 2.75, 1.95)
-    room(settee, 20.25, 4.42, 0, 0.004, 2, "2f463a")
-    room(santelia, 19.22, 2.62, 97, 0.014, "5a221d")
-    room(santelia, 21.45, 3.30, -112, 0.014, "5a221d")
-    room(low_table, 20.32, 2.92, 0, 0.0145)
-    room(luminator, 18.98, 4.02, 0, 0.004)
-    room(ponti, 24.25, 2.45, 0, ceiling - level, 0.80)
-    room(mirror, 21.30, 5.44, 0, 1.52, 0.33)
+    # A settee against the west wall looks through the curtain to the dining table; two armchairs face it across the carpet
+    room(carpet, 20.16, 3.02, 90, 0.004, 2.60, 1.95)
+    room(settee, 19.30, 3.02, 90, 0.004, 2, "2f463a")
+    room(santelia, 21.02, 2.36, -104, 0.014, "5a221d")
+    room(santelia, 20.96, 3.66, -76, 0.014, "5a221d")
+    room(low_table, 20.22, 3.00, 90, 0.0145)
+    room(luminator, 19.06, 1.98, 0, 0.004)
+    room(ponti, 24.25, 2.45, 0, ceiling - level, 1.60)
+    room(mirror, 20.42, 5.385, 0, 1.52, 0.33)
     for x, y, turn in ((23.75, 1.70, 184), (24.75, 1.72, 177), (23.75, 3.20, 3), (24.75, 3.18, -4), (25.44, 2.45, 268)):
         room(lariana, x, y, turn, 0.004, "2c3b31")
-    room(aspidistra, 22.62, 4.10, 40, 0.004, 1, "e3ddcb")
+    room(aspidistra, 21.50, 0.78, 40, 0.004, 1, "e3ddcb")
+    # The front bedroom of the other flat: a cabinet and a lamp on each side of the bed, a rug to step on to
+    for y in (2.22, 4.60):
+        room(night_table, 7.07, y, 90, 0.004)
+        room(bilia, 6.89, y, 0, 0.564)
+    room(carpet, 4.35, 2.95, 90, 0.004, 1.90, 1.05, "a8946c", ("7a2f28", "2f463a", "2a2927"))
+    room(mirror, 7.08, 3.42, -90, 1.72, 0.30)
+
+
+def villa_b1(group, level, side, k, high, low):
+    """The movable things in one flat of type B.1. side sets out the left flat or its mirror image, k is 0 or 1."""
+    room = Room(group, level)
+    put = lambda make, x, y, turn, z=0.004, *a, **b: room(make, *side.map(x, y), side.turn(turn), z, *a, **b)
+    chairs, cloth = (("7a4a2c", "3a4a5a"), ("1d1b1a", "7a2f28"))[k]
+    # Sitting room, 4.25 m by 4.45: a settee facing two armchairs across a carpet, away from the window's draught
+    put(carpet, 9.62, 2.42, 90, 0.004, 2.75, 1.95, "b9a27a", (cloth, "2f463a", "2a2927"))
+    put(settee, 11.14, 2.42, -90, 0.004, 2, ("2f463a", "5b4a36")[k])
+    put(santelia, 8.42, 1.72, 106, 0.014, cloth if k else "5a221d")
+    put(santelia, 8.40, 3.16, 72, 0.014, cloth if k else "5a221d")
+    put(low_table, 9.74, 2.44, 90, 0.0145)
+    put(luminator, 11.34, 4.42, 0)
+    put(kentia, 7.86, 0.92, 25, 0.004, 2 + k, 1.75)
+    put(aspidistra, 11.22, 0.84, 130, 0.004, 3 + k, "e3ddcb")
+    # Dining room, in the round end
+    for x, y, turn in ((2.22, 3.76, 183), (3.18, 3.78, 176), (2.24, 5.24, 2), (3.20, 5.22, -5), (1.48, 4.50, 90), (3.98, 4.48, 264)):
+        put(lariana, x, y, turn, 0.004, chairs)
+    put(ponti, 2.72, 4.50, 0, low - level, 0.95)
+    # Hall
+    put(runner, 5.92, 4.45, 0, 0.004, 2.60, 1.05)
+    put(hatstand, 6.62, 5.02, 20)
+    put(mirror, 6.99, 3.55, -90, 1.55, 0.33)
+    # Main bedroom
+    put(carpet, 14.05, 2.72, 90, 0.004, 2.60, 0.95, "a8946c", ("2f463a", cloth, "2a2927"))
+    for y in (1.53, 3.91):
+        put(night_table, 16.27, y, 90)
+        put(bilia, 16.09, y, 0, 0.564)
+    put(mirror, 15.05, 4.84, 0, 1.52, 0.36)
+    put(lariana, 15.02, 4.02, 182, 0.004, chairs)
+    # The two rooms at the back
+    put(night_table, 9.42, 8.70, -90)
+    put(bilia, 9.60, 8.70, 0, 0.564)
+    put(night_table, 16.27, 7.48, 90)
+    put(bilia, 16.09, 7.48, 0, 0.564)
+    put(lariana, 13.95, 9.42, 180, 0.004, chairs)
+
+
+def night_table():
+    """A low walnut cabinet with round front corners, a drawer and an open shelf."""
+    k = Kit()
+    w, d, high, r = 0.23, 0.36, 0.56, 0.07
+    wood, brass = walnut(), BRASS()
+    rim = [(-w, 0.0), (w, 0.0)] + [(w - r + r * cos(t), d - r + r * sin(t)) for t in np.linspace(0, pi / 2, 9)] + [(-w + r - r * sin(t), d - r + r * cos(t)) for t in np.linspace(0, pi / 2, 9)]
+    k.slab(rim, 0.0, 0.05, enamel("Cabinet plinth", "2a2522", 0.3, 0.0, 0.3, 0.2), 2)
+    k.slab(rim, 0.05, 0.075, wood, 2)
+    k.slab(rim, 0.34, high - 0.02, wood, 2)
+    k.slab([(x * 1.03, y * 1.02) for x, y in rim], high - 0.0199, high, wood, 2)
+    for x in (-w, w - 0.018):
+        k.box(x, x + 0.018, 0.0, d - r, 0.075, 0.34, wood, 0.002)
+    k.box(-w + 0.018, w - 0.018, 0.0, 0.012, 0.075, 0.34, wood, 0.001)
+    k.box(-w + r, w - r, d, d + 0.012, 0.365, high - 0.045, wood, 0.003)
+    k.turned([(0, 0), (0.007, 0), (0.007, 0.010), (0.013, 0.017), (0.013, 0.023), (0, 0.027)], brass, (0, d + 0.011, 0.44), (0, 1, 0), 20)
+    return k.object("Furniture and fittings • Night table", 40)
 
 
 def bedside(seed=1):

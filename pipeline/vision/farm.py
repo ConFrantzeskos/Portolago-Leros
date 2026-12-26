@@ -2,8 +2,8 @@
 
 BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [limit=N] [scale=1.0] [dense=1]
 
-BL is the Python that holds bpy. what is any of: test photos film alive walks views stills, or the names of single shots; all of them, in
-that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
+BL is the Python that holds bpy. what is any of: test photos film alive walks views stills, or the names of single shots, or views as <site>:<view>
+(villa-03:an-* takes every view that starts so); all of the first, in that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
 dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun. moves.DENSE names the shots that always have it.
@@ -23,6 +23,7 @@ import subprocess
 import sys
 import time
 import traceback
+from fnmatch import fnmatch
 from pathlib import Path
 
 import bpy
@@ -83,9 +84,10 @@ def stage(scene, sites):
     shoot.show = show
 
 
-def one(scene, spec, t, width, samples, to):
-    """One picture, saved as light in .npz. shape is height over width, for one that has to lie over an old print."""
-    shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None)
+def place(scene, spec, t):
+    """Set the scene, the light and the camera for one picture."""
+    if scene.render.engine != "CYCLES":             # before the passes: only Cycles knows them all
+        scene.render.engine = "CYCLES"
     shoot.show(spec["name"], spec["place"])
     light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     shoot.lamps(scene, spec.get("lamps", 0.0))
@@ -94,8 +96,29 @@ def one(scene, spec, t, width, samples, to):
     o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
     o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, spec.get("slide", 0.0), c[13]
     shoot.focus(o, spec)
-    far = shoot.passes(scene, to.parent)
     scene.frame_set(1 + round(t * 24))
+
+
+def glimpse(scene, spec, folder):
+    """How many stops the finished picture will be opened by, from a small quick one."""
+    shape = spec.get("shape") or 9 / 16
+    shoot.quality(scene, 480, 16, round(480 * shape / 2) * 2)
+    scene.cycles.use_denoising = False
+    exr = folder / "glimpse.exr"
+    scene.render.filepath = str(exr)
+    bpy.ops.render.render(write_still=True)
+    a = shoot.read(exr)
+    exr.unlink()
+    trim = spec.get("trim", 0.0)
+    return develop.meter(a) + (trim[0] if isinstance(trim, list) else trim)
+
+
+def one(scene, spec, t, width, samples, to):
+    """One picture, saved as light in .npz. shape is height over width, for one that has to lie over an old print."""
+    place(scene, spec, t)
+    far = shoot.passes(scene, to.parent)
+    stops = glimpse(scene, spec, to.parent) if samples >= 256 else 0.0
+    shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None, stops)
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
     # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture
@@ -221,6 +244,13 @@ def jobs(words, table, sites, samples):
             for x in STILLS:
                 name, _, t = x.partition("@")
                 yield "still", name, float(t), 1920, samples
+        elif ":" in word:                           # <site>:<view>, where * stands for anything: villa-03:an-*
+            key, _, like = word.partition(":")
+            found = [v for v in sites.get(key, {}).get("views", ()) if fnmatch(v, like)]
+            for v in found:
+                yield "view", f"{key}:{v}", 0.0, 1920, samples
+            if not found:
+                print("NOT KNOWN", word, flush=True)
         elif word in table:
             # What is alive in a shot is laid in afterwards, and the first three have no key pictures at all.
             if word not in SCENES:

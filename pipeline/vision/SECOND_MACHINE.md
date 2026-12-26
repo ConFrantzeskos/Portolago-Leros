@@ -128,6 +128,17 @@ bl/bin/python repo/pipeline/vision/farm.py town/town.blend final walks film aliv
 
 It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`walks`, then `film alive`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
 
+### What the makers of the programs advise, and what we do
+
+The full table with its sources is [blender-unreal.md](../../film/site/review/blender-unreal.md). In short:
+
+- **Remove noise on the processor**, never on the M5's graphics chip, until Blender carries Open Image Denoise 2.5.0. `shoot.py` sees to it. Don't switch it back.
+- **The noise test sees the picture before it is developed.** Dark rooms were stopped too early. `farm.py` measures each picture first and tightens the test to suit. A log line in which a dark room takes far fewer samples than a bright one is a fault.
+- **Never finish a picture with `tex=`**, a small `scale=` or a clamp set for a test. Never time the first picture of a run: it includes loading and the making of the kernels.
+- **Stay on Blender 4.5.18.** 5.2 LTS has the mended noise remover but breaks our compositor code, and two versions must not meet in one set of pictures.
+- **One program on the chip while you measure.** Two at once make both sets of times worthless.
+- **A new setting needs figures**: `trial.py`, on one room, one dark room and one view out of doors with leaves.
+
 ## 7. The film and the page
 
 Do this after each round, so that the film can be judged as a film: with `out` after the first, and with `final` in its place after the second. From the folder:
@@ -163,13 +174,16 @@ This section applies only if the user has told you, in your own session, to carr
 
 ## 9. Who does what
 
-Three hands work on this at once, each in its own place, and they meet in the repository.
+Four hands work on this at once, each in its own place, and they meet in the repository.
+
+**One graphics chip, one program at a time.** Blender's pictures have it by default. Codex puts a file `walk/BUSY` beside the project only while Unreal is drawing a picture or compiling, and you start no new picture until it is gone; it waits for the picture you are drawing. An open editor with nothing running does not hold you up, and a marker older than 30 minutes with no picture being drawn counts for nothing: delete it and go on. **A North's pictures come before anything of Unreal's.** Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
 
 | Who | Where | Does | Leaves alone |
 | --- | --- | --- | --- |
 | The builder | a cloud machine, on this branch | the models, the code, the page, the words, and every decision about what is fixed | heavy rendering |
 | The renderer, which is you | the folder on the fast Mac | every picture and clip, and the first look at each | commits and pushes |
-| The reviewer, a Codex session | its own clone, on the branch `codex/review` | judges pictures, page and words, by its own brief in `film/site/review/README.md`; builds rival versions for the bake-off in `bakeoff/README.md` | the graphics chip, and every file outside its own clone |
+| Codex | the same Mac, from 26 December: its own clone in `codex/` in this folder, on the branch `codex/review` | **Unreal**, in `PortolagoUE`; brings the finished pictures to the repository; judges pictures and page; builds rival versions | your folders `repo`, `out` and `town`: it reads them and changes nothing |
+| Antigravity | a remote machine, on the branch `antigravity/evidence` | research, sources, the page's words, letters | everything on this Mac: it cannot reach it |
 
 - Findings are in `film/site/review/findings.md` on `codex/review`. The builder's answers are in `film/site/review/answers.md` on this branch, one for each number: fixed, to be made again, or left as it is and why.
 - When you pull, read the answers, and then the newest findings:

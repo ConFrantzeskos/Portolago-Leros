@@ -20,7 +20,7 @@ import shops
 
 WIDER = moves.RING
 FLOOR, TOP = 0.32, 1.215   # the terrazzo, and the counter and bench tops
-CEILING_A = 4.40           # the living room of the type A villas, from its sheet
+CEILING_A = 4.60           # the living room of the type A villas, from its sheet
 TIP = [24.598, 2.684, 1.402]   # the lit end of the cigarette, in the villa's own metres
 
 
@@ -417,7 +417,7 @@ def wireless(scene, matrix, watts=90.0):
     lit["glow"] = 0.75
 
     # The cabinet, front towards -y, standing on the sideboard with its middle at x, y.
-    x, y, z = 23.85, 4.185, 0.60 + 0.95
+    x, y, z = 23.85, 4.145, 0.60 + 0.95
     wide, deep, high, r = 0.58, 0.29, 0.40, 0.11
     face = y - deep / 2
     edge = [(-wide / 2, 0.022), (wide / 2, 0.022)]

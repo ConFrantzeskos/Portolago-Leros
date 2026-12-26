@@ -133,7 +133,7 @@ def dress(sites, top, put, scene):
         import townhall
         p = townhall.DRUM.map(townhall.drum(-45), 0.0, 0.19)
         mast("townhall", p.x, p.y, 12.9, 16.27, 0.034, "kingdom", 1.80, 3)
-    mast("school", 50.4, 11.45, 11.9, 15.36, 0.035, "state", 1.95, 4)
+    mast("school", 43.45, 15.17, 12.5, 15.90, 0.035, "state", 1.95, 4)
     if "customs" in sites:
         import customs
         mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)
@@ -165,7 +165,7 @@ def dress(sites, top, put, scene):
             staff("cinema", x, y, 4.85, 90 - degrees(a), "kingdom", 1.35, seed, 0.14 + 0.01 * (seed % 3))
     staff("airmen", 9.25, -0.77, 5.95, 270, "state", 1.50, 14, 0.18)
     # Homes. The day was also the holiday of labour, so the workers' balconies have theirs too.
-    for site, x, y, z, seed, wide in (("villa-03", 8.9, 0.03, 0.72, 41, 1.05), ("palazzina-05", 12.2, -0.49, 3.95, 42, 1.20), ("palazzina-06", 4.7, 0.04, 3.95, 43, 1.20), ("palazzina-08", 4.7, 0.04, 3.95, 44, 1.20),
+    for site, x, y, z, seed, wide in (("villa-03", 8.9, 0.03, 0.77, 41, 1.05), ("palazzina-05", 12.2, -0.49, 3.95, 42, 1.20), ("palazzina-06", 4.7, 0.04, 3.95, 43, 1.20), ("palazzina-08", 4.7, 0.04, 3.95, 44, 1.20),
                                       ("workers-11", 4.2, -0.06, 5.05, 45, 1.05), ("workers-13", 18.4, -0.06, 5.05, 46, 1.05)):
         staff(site, x, y, z, 270, "kingdom", wide, seed, 0.13 + 0.03 * (seed % 3), lean=48, pole=1.85)
 

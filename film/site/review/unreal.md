@@ -12,7 +12,20 @@ From Epic's own documentation, read on 26 December 2026. The addresses are at th
 
 **Finished photographs come from Blender. Film shots go to whichever makes the better one.** On 26 December the owner asked for both to be tried, shot against shot: [two-makers.md](two-makers.md) says how. Blender follows the light by path tracing, without short cuts. Unreal on a Mac lights with Lumen, an approximation made for speed, and is strong where things burn, smoke and move fast.
 
-Unreal has a path tracer too. Epic's pages disagree about it on a Mac: its own page asks for Windows and a card with DirectX ray tracing, the table of features by rendering path counts macOS in. **Try it on the M5 and write down which is true.** It decides how far Unreal can go here.
+Unreal has a path tracer too, and it works on this Mac: 21 s for a picture of `raid-04`, the start of the engine included. Epic supports it on macOS from 5.8 ([release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes)) and asks for macOS 26.4 or later because of a fault in the driver. 5.9 mends a crash and a leak in it.
+
+**Eight things that spoil a path-traced picture without a warning.** Sources and figures in [blender-unreal.md](blender-unreal.md).
+
+1. **Nanite.** Rays hit a simplified stand-in. Turn it off for every mesh, or set *Fallback Relative Error* to 0.
+2. **Walls of one skin.** From 5.8 light leaks through the back of a face. Our walls are solid. Cloth, leaves and paper need a two-sided material.
+3. **Max Path Intensity** cuts bright points "fairly aggressively". Raise it until lamps and patches of sun stop changing.
+4. **The film curve and the automatic exposure** act even where no volume is placed. Turn both off, write linear EXR, and print both programs with `develop.py`. Anything else compares two curves and not two pictures.
+5. **The sky** arrives at 128 pixels. Give it 512 or more.
+6. **Colours on corners** may be read as sRGB. Bring in a card of 0.18 and 0.5 grey and measure it once.
+7. **Normal pictures** with green the wrong way up. Light a known bump from above.
+8. **Samples in the queue**, not in the volume: for a still all of them spatial and one temporal, for film the other way round, with *Reference Motion Blur*. Compare the noise remover with a picture that has none: nobody knows whether Unreal's copy has the M5 fault too.
+
+The project should be on 5.9, or on 5.8 if moving it costs more than an hour. Write down which it is.
 
 | On Apple silicon | State, in Epic's words | What we do |
 |---|---|---|
@@ -77,7 +90,8 @@ It has a street, a gate, a covered ring, an open court, a stair and a view, and 
 
 You are both on the same Mac, and it draws pictures day and night. So:
 
-- **Only one of you has the engine open at a time.** Before you open it, write your name and the time into `walk/BUSY` in the engine's own folder, and delete the file when you close it. If the other's name is there and older than three hours, ask in your notes before you take over.
+- **`walk/BUSY` means that Unreal is drawing, and nothing else.** Write the file, with your name and the time, just before the engine draws a picture, compiles shaders or runs a scene, and delete it as soon as that ends. **An open editor with nothing running is not busy.** The owner may leave it open; put up no marker for it, and close nothing that the owner opened. A marker older than 30 minutes with no picture being drawn counts for nothing: delete it.
+- Codex and the renderer take turns on the chip, one picture each when both are waiting. Loading a scene, building it, importing and scripting need no turn.
 - **While `out/page` is still being filled, the engine is open only for short steps** (an import, a look). No light building, no speed test, no packaging. Shader compiling takes every core it can get: hold it to a few, and say how you did that.
 - If the renderer runs short of memory, the engine is closed, not the render.
 

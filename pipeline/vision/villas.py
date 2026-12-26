@@ -23,6 +23,8 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
 import arredi
+import bedding
+import incis
 import kit
 import materials as M
 import rooms as bright
@@ -109,7 +111,10 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         linen=cloth("White curtain", "f2ede0", 0.5, 0.12),
         sheet=cloth("Washing", "f1eee6", 0.35),
         check=cloth("Striped cotton", "e9e2d2", 0.3, 0, "7f95a8"),
+        heavy=cloth("Heavy linen", "cdbd9c", 0.16),
         wool=cloth("Wool cover", "8a4a3a", 0.05),
+        bed_linen=bedding.cotton("House linen", "f3efe5"),
+        cover=bedding.cotton("Bedspread", "9fae9f"),
         uphol=cloth("Upholstery", "6f7d62", 0.0),
         rug=cloth("Rug field", "8c3f31", 0.0),
         rug_edge=cloth("Rug border", "d9c79c", 0.0),
@@ -127,7 +132,7 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         ink=M.paint("Print", "6b7f86", 0.7),
         cloth_radio=cloth("Radio cloth", "b39a68", 0.0),
         book_a=M.paint("Book red", "7b2e26", 0.6), book_b=M.paint("Book green", "3d5a48", 0.6), book_c=M.paint("Book tan", "a98a5c", 0.6),
-        glazed_blue=M.paint("Blue glaze", "2f5b7c", 0.12))
+        glazed_blue=M.paint("Blue glaze", "2f5b7c", 0.12), **incis.palette())
 
 
 # Geometry helpers ---------------------------------------------------------
@@ -193,8 +198,8 @@ def soft(outline, n=5):
 class Put:
     """Build a loose piece about its own origin, then set it down in the house."""
 
-    def __init__(self, target, x, y, z, turn=0.0):
-        self.target, self.x, self.y, self.z, self.turn = target, x, y, z, radians(turn)
+    def __init__(self, target, x, y, z, turn=0.0, mirror=False):
+        self.target, self.x, self.y, self.z, self.turn, self.mirror = target, x, y, z, radians(turn), mirror
 
     def __enter__(self):
         self.b = Body("piece", None)
@@ -203,6 +208,8 @@ class Put:
     def __exit__(self, *_):
         c, s, t = cos(self.turn), sin(self.turn), self.target
         n = len(t.v)
+        if self.mirror:
+            self.b.v, self.b.f = [(-x, y, z) for x, y, z in self.b.v], [tuple(reversed(f)) for f in self.b.f]
         t.v += [(self.x + x * c - y * s, self.y + x * s + y * c, self.z + z) for x, y, z in self.b.v]
         t.f += [tuple(i + n for i in f) for f in self.b.f]
         t.m += [t.slot(self.b.slots[m]) for m in self.b.m]
@@ -211,8 +218,11 @@ class Put:
 class Home:
     """One building: its objects, and the joinery, rails and furniture that fill it."""
 
+    panels = 3                # R. Petracco's joinery sheet of June 1935: three square panels one over another, and a light of two panes above
+    splash = "marble"         # behind the range and the sink. The contract for the INCIS houses rules out glazed tiles, so: cast terrazzo
+
     def __init__(self, title, mats, seed=1):
-        self.group = bpy.data.collections.new(title)
+        self.gaps, self.group = [], bpy.data.collections.new(title)        # gaps: where a doorway interrupts the skirting
         bpy.context.scene.collection.children.link(self.group)
         self.mats, self.rnd, g = mats, random.Random(seed), self.group
         self.walls = Body("Walls", g, 0.010)
@@ -225,11 +235,12 @@ class Home:
         self.soft = Body("Curtains and linen", g)
         self.pads = Body("Upholstery", g, 0.022)
         self.fit = Body("Furniture and fittings", g, 0.003)
+        self.fine = Body("Furniture and fittings • door and window gear", g, 0.0012)
         self.yard = Body("Garden walls, gates and paths • inferred", g, 0.006)
         self.green = Body("Potted geraniums • inferred", g)
 
     def finish(self):
-        bodies = (self.walls, self.trim, self.wood, self.panes, self.iron, self.floors, self.inner, self.soft, self.pads, self.fit, self.yard, self.green)
+        bodies = (self.walls, self.trim, self.wood, self.panes, self.iron, self.floors, self.inner, self.soft, self.pads, self.fit, self.fine, self.yard, self.green)
         return self.group, self.mats, [b.make(self.mats) for b in bodies if b.f]
 
     # Openings -------------------------------------------------------------
@@ -311,7 +322,37 @@ class Home:
             for i in range(n):
                 self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
 
-    def window(self, run, s, z, w, h, leaves=2, rows=3, bars=1, blind=None, ajar=(), trim="sill", top=0.0, curtain=None, d=-0.17, mat="joinery", mark="chip", joint=None):
+    def portiere(self, path, s0, s1, z0, rod, d, folds=8, deep=0.050, mat="heavy"):
+        """A heavy curtain on rings, close to the eye. Its folds start even at the rings, swell below them, and wander and run together
+        towards the hem, which clears the floor by a finger."""
+        rnd, n, rows, top = random.Random(int(s0 * 1000) + folds), folds * 20, 34, rod - 0.030
+        pitch, big = (s1 - s0) / folds, [rnd.uniform(0.70, 1.25) for _ in range(2 * folds + 3)]
+        way = [(rnd.uniform(0.10, 0.22), rnd.uniform(0.5, 2.4), rnd.uniform(0, 6.28)) for _ in range(4)]
+        grid = []
+        for j in range(rows + 1):
+            v = j / rows
+            swell = min(1.0, v / 0.14) ** 0.6
+            row = []
+            for i in range(n + 1):
+                t = i / n * folds
+                w = t + v ** 1.4 * sum(a * sin(b * t + c + 1.3 * v) for a, b, c in way) * min(1, 3 * min(t, folds - t) / folds)
+                k = min(max(int(2 * w), 0), 2 * folds)
+                size = big[k] + (big[k + 1] - big[k]) * (0.5 - 0.5 * cos(pi * min(max(2 * w - k, 0), 1)))
+                a = 2 * pi * w
+                s = s0 + pitch * (w + (0.10 + 0.13 * swell) * sin(2 * a) * (0.6 + 0.4 * size)) + 0.05 * (t / folds - 0.5) * v
+                out = deep * (0.42 + 0.58 * swell) * (1 + (size - 1) * swell) * cos(a) + 0.006 * sin(9 * v + 1.7 * t)
+                z = top + (z0 - top) * v - 0.016 * (0.5 + 0.5 * cos(a)) * (1 - v) ** 12 + 0.004 * sin(3 * t) * v ** 8
+                row.append(path.map(min(max(s, 0.004), path.length - 0.004), z, d + out))
+            grid.append(row)
+        for a, b in zip(grid, grid[1:]):
+            for i in range(n):
+                self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
+        for k in range(folds + 1):                       # a brass ring behind the head of every fold
+            c = path.map(min(max(s0 + pitch * (k + 0.5 if k < folds else k - 0.02), 0.01), path.length - 0.01), rod - 0.006, d)
+            e = path.map(1.0, rod, d + 1.0) - path.map(1.0, rod, d)
+            self.iron.tube([(c[0] + 0.024 * sin(q) * e[0], c[1] + 0.024 * sin(q) * e[1], c[2] + 0.024 * cos(q)) for q in (2 * pi * m / 20 for m in range(20))], 0.0024, "brass", 6, closed=True)
+
+    def window(self, run, s, z, w, h, leaves=2, rows=3, bars=1, blind=None, ajar=(), trim="sill", top=0.0, curtain=None, d=-0.17, mat="joinery", mark="chip", joint=None, shade=-0.075):
         """A timber window with roller blind, sill or surround, curtains and, if asked, sashes standing open.
 
         ajar lists (leaf number, angle). top is the height of a fixed light over the sashes. joint gives the joinery
@@ -327,7 +368,7 @@ class Home:
             self.surround(wall, rect(s, z, w, h), 0.10, 0.13)
         elif trim == "stud":
             self.studs(wall, s, z, w, h, 0.24, 0.24)
-        path, edges, shade = wall, None, -0.075
+        path, edges = wall, None
         if joint:
             path, edges = joint
             s, w, shade, into, d = path.length / 2, path.length, shade - d, into + d, 0.0
@@ -375,10 +416,16 @@ class Home:
         edges = [f + (c - f) * k / na for k in range(na)] + [c + (n - f - c) * k / nb for k in range(nb + 1)]
         self.window(run, sc + (b - a) / 2, z, a + b, h, leaves=na + nb, joint=(path, edges), d=-inset, **how)
 
-    def arched(self, run, s, z, w, spring, rows=5, bars=2, mat="joinery", d=-0.17):
+    def sill(self, path, s, z, w, d=-0.17):
+        """The square-edged slab of ground terrazzo under every window of the contract, thick and running past the jambs."""
+        self.trim.block(path, s - w / 2 - 0.13, s + w / 2 + 0.13, z - 0.135, z + 0.004, 0.085, d + 0.03, "chip")
+
+    def arched(self, run, s, z, w, spring, rows=5, bars=2, mat="joinery", d=-0.17, sill=True):
         """A tall fixed light with a round head."""
         run.holes.append(arch(s, z, w, spring))
         kit.casement(self.wood, self.panes, run.path, s, z, w, spring, 1, rows, d, mat, "arch", 0.020, 0.045, 0.035, bars)
+        if not sill:
+            return
         ledge(self.trim, run.path, s - w / 2 - 0.07, s + w / 2 + 0.07, z - 0.05, 0.075, 0.062, "chip", into=0.14, lip=0.022)
 
     def studs(self, path, s, z, w, h, side, head, foot=0.0):
@@ -446,13 +493,15 @@ class Home:
         b.panel(path, ring, d + 0.03, d - 0.03, mat, mat, mat, mat)
         b.panel(path, unary_union(hold).intersection(inner), d + 0.015, d - 0.015, mat, mat, mat, mat)
         self.panes.panel(path, inner, d + 0.0015, d - 0.0015, "glass", "glass", "glass", "glass")
-        self.trim.panel(path, disc(s, z, r + wide, 48).difference(disc(s, z, r + 0.001, 48)), 0.04, -0.015, "band", "band", "band", "band")
+        if wide:
+            self.trim.panel(path, disc(s, z, r + wide, 48).difference(disc(s, z, r + 0.001, 48)), 0.04, -0.015, "band", "band", "band", "band")
 
     def door(self, run, s, z, w, h, leaves=2, rows=5, bars=2, kick=0.45, top=0.0, ajar=(), blind=False, trim=None, d=-0.17, mat="joinery", panels=0, curtain="none", light=1, stile=0.085):
         """A glazed or panelled outer door, with its fixed light above if there is one, on a terrazzo threshold."""
         path, b, f = run.path, self.wood, 0.05
         run.holes.append(rect(s, z, w, h))
         run.doors.append((s - w / 2, s + w / 2, z))
+        self.gap(path, s, w, run.t)
         b.panel(path, rect(s, z, w, h).difference(box(s - w / 2 + f, z - 1, s + w / 2 - f, z + h - f)), d + 0.04, d - 0.04, mat, mat, mat, mat)
         high = z + h - f
         if top:
@@ -469,6 +518,15 @@ class Home:
                 self.swing(path, a, each - 0.004, d, -free, turned[k], z + 0.012, high, **how)
             else:
                 self.leaf(path, a + 0.002, a + each - 0.002, z + 0.012, high - 0.002, d, free=free, **how)
+        # Rebates: a strip over each joint, outside, or daylight shows between the leaves and beside them
+        shut = [k for k in range(leaves) if not turned.get(k)]
+        for k in shut:
+            a = start + k * each
+            for q, by in ((a, k > 0 and k - 1 in shut), (a + each, k < leaves - 1)):
+                if by and q > a:
+                    continue                                      # the next leaf lays the strip they share
+                b.block(path, q - 0.012, q + 0.012, z + 0.012, high, d + 0.034, d + 0.0215, mat)
+            b.block(path, a, a + each, high - 0.012, high + 0.012, d + 0.034, d + 0.0215, mat)
         self.floors.block(path, s - w / 2, s + w / 2, z - 0.05, z + 0.008, 0.035, -run.t - 0.01, "chip")
         if trim == "band":
             self.surround(path, box(s - w / 2, z - 0.02, s + w / 2, z + h), 0.13, 0.045)
@@ -480,19 +538,20 @@ class Home:
             self.drape(path, s - w / 2 - 0.10, s - w / 2 + 0.22, z + 0.03, rod - 0.02, inside)
 
     # Walls, roofs and floors ------------------------------------------------
+    def gap(self, path, s, w, t):
+        a, c = s - w / 2 + 0.001, s + w / 2 - 0.001
+        self.gaps.append(Polygon([tuple(path.map(q, 0, d))[:2] for q, d in ((a, 0.06), (c, 0.06), (c, -t - 0.06), (a, -t - 0.06))]))
+
     def run(self, path, t, z0, top):
         return Run(self, path, t, z0, top)
 
     def cap(self, shape, z, over=None, t=0.32, out=0.05, high=0.07, mat="coping"):
         """The thin projecting coping along the outer edge of a roof. over is the part that rises higher."""
         whole = unary_union([shape, over]).buffer(0) if over is not None else shape
-        ring = whole.buffer(out, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2))
-        if over is not None:
-            ring = ring.difference(over.buffer(0.001))
+        own = lambda q, by: q.intersection(shape.buffer(by, join_style=2, mitre_limit=2)).difference(over.buffer(0.001)) if over is not None else q      # it stops where the higher wall begins
+        ring = own(whole.buffer(out, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2)), out)
         self.trim.slab(ring, z, z + high * 0.55, mat)
-        step = whole.buffer(out + 0.022, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2))
-        if over is not None:
-            step = step.difference(over.buffer(0.001))
+        step = own(whole.buffer(out + 0.022, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2)), out + 0.022)
         self.trim.slab(step, z + high * 0.55, z + high, mat)
 
     def roof(self, deck, ceiling, top, under="inside"):
@@ -503,22 +562,59 @@ class Home:
         path = Path.poly([a, b])
         self.inner.wall(path, t, z0, z1, [rect(s, z0, w, h) for s, w, h, _ in doors], face=face, back=back or face, reveal="door")
         for s, w, h, angle in doors:
+            self.gap(path, s, w, t)
             frame = box(s - w / 2, z0, s + w / 2, z0 + h).difference(box(s - w / 2 + 0.03, z0 - 1, s + w / 2 - 0.03, z0 + h - 0.03))
             self.wood.panel(path, frame, 0.012, -t - 0.012, "door", "door", "door", "door")
             high = z0 + min(h - 0.032, 2.10)
-            how = dict(rows=1, bars=1, mat="door", panels=5, stile=0.075, thick=0.036, latch=1.0)
+            how = dict(rows=1, bars=1, mat="door", panels=self.panels, stile=0.095, thick=0.040, latch=1.0)
             if h > 2.3:
                 self.wood.block(path, s - w / 2 + 0.03, s + w / 2 - 0.03, high, high + 0.05, 0.012, -t - 0.012, "door")
                 self.leaf(path, s - w / 2 + 0.03, s + w / 2 - 0.03, high + 0.05, z0 + h - 0.03, -t / 2, 1, 2, "door", latch=0, stile=0.03)
             if angle:
-                self.swing(path, s - w / 2 + 0.032, w - 0.064, -0.02, 1 if angle < 0 else -1, abs(angle), z0 + 0.008, high, **how)
+                self.swing(path, s - w / 2 + 0.032, w - 0.064, -0.02 if t < 0.2 else 0.02 - t, 1 if angle < 0 else -1, abs(angle), z0 + 0.008, high, **how)
             else:
                 self.leaf(path, s - w / 2 + 0.032, s + w / 2 - 0.032, z0 + 0.008, high - 0.002, -0.02, **how)
+
+    def screen(self, path, s0, s1, z0, high, t=0.10, ajar=(0, 0), mat="door"):
+        """A glazed screen in an opening from s0 to s1: a fixed light on each side, a pair of doors between them, and a row of lights above.
+        ajar is how far each of the two doors stands open, in degrees. They open to the left of the path."""
+        post, rail, each = 0.055, 2.12, (s1 - s0) / 4
+        bays = [(s0 + post, s0 + each - post / 2), (s0 + each + post / 2, s0 + 3 * each - post / 2), (s0 + 3 * each + post / 2, s1 - post)]
+        cut = [box(a, z0 - 1, c, z0 + rail) for a, c in bays] + [box(a, z0 + rail + post, c, z0 + high - post) for a, c in bays]
+        self.wood.panel(path, box(s0, z0, s1, z0 + high).difference(unary_union(cut)), 0.012, -t - 0.012, mat, mat, mat, mat)
+        how, mid = dict(rows=4, bars=1, mat=mat, kick=0.34, stile=0.062, thick=0.038), (bays[1][0] + bays[1][1]) / 2
+        for a, c in (bays[0], bays[2]):
+            self.leaf(path, a + 0.001, c - 0.001, z0 + 0.004, z0 + rail - 0.001, -t / 2, latch=0, **how)
+        for a, c, side, angle in ((bays[1][0], mid, -1, ajar[0]), (mid, bays[1][1], 1, ajar[1])):
+            if angle:
+                self.swing(path, a + 0.003, c - a - 0.006, 0.02 - t, side, angle, z0 + 0.008, z0 + rail - 0.004, latch=1.0 if side < 0 else 0, **how)
+            else:
+                self.leaf(path, a + 0.003, c - 0.003, z0 + 0.008, z0 + rail - 0.004, 0.02 - t, free=-side, latch=1.0 if side < 0 else 0, **how)
+        for a, c in bays:
+            self.leaf(path, a + 0.001, c - 0.001, z0 + rail + post + 0.001, z0 + high - post - 0.001, -t / 2, 1, 1 if c - a < 1 else 2, mat, latch=0, stile=0.03)
+
+    def fitted(self, x, y, z, turn=0, w=1.38, d=0.22, high=2.44, mat="door"):
+        """A wardrobe built into the wall, its front standing a hand and a half into the room with round corners. Back at y = 0."""
+        r = 0.13
+        plan = unary_union([box(-w / 2, 0, w / 2, d - r), box(-w / 2 + r, 0, w / 2 - r, d), Point(-w / 2 + r, d - r).buffer(r, 16), Point(w / 2 - r, d - r).buffer(r, 16)])
+        with Put(self.wood, x, y, z, turn) as b:
+            b.slab(plan.intersection(box(-9, 0, 9, d - 0.03)), 0, 0.09, "chip")
+            b.slab(plan, 0.09, high - 0.04, mat)
+            b.slab(plan.union(box(-w / 2 - 0.018, 0, w / 2 + 0.018, 0.012)).buffer(0.018, 16).intersection(box(-9, 0, 9, 9)), high - 0.0399, high, mat)
+            front, half = Path.poly([(w / 2 - r, d), (-w / 2 + r, d)]), w / 2 - r
+            for a, c in ((0.004, half - 0.0015), (half + 0.0015, 2 * half - 0.004)):
+                for z0, z1 in ((0.12, 1.92), (1.93, high - 0.07)):
+                    b.panel(front, box(a, z0, c, z1), 0.017, 0.0, mat, mat, mat, mat)
+                    b.panel(front, box(a + 0.06, z0 + 0.06, c - 0.06, z1 - 0.06), 0.0215, 0.016, mat, mat, mat, mat)
+        with Put(self.iron, x, y, z, turn) as b:
+            for u in (-0.030, 0.030):
+                b.tube([(u, d + 0.017, 0.98), (u, d + 0.045, 0.985), (u, d + 0.045, 1.115), (u, d + 0.017, 1.12)], 0.0055, "steel", 10)
+                b.tube([(u, d + 0.017, 2.00), (u, d + 0.038, 2.00)], 0.0075, "steel", 12)
 
     def room(self, shape, z, high, mat="tile", skirt="chip", lamp=True, cord=0.75):
         """Floor finish, skirting and a pendant for one room."""
         self.floors.slab(shape, z - 0.03, z + 0.004, mat)
-        ring = shape.buffer(-0.001).difference(shape.buffer(-0.016, join_style=2))
+        ring = shape.buffer(-0.001).difference(unary_union([shape.buffer(-0.016, join_style=2)] + self.gaps))
         self.inner.slab(ring, z, z + 0.11, skirt)
         if lamp:
             p = shape.representative_point() if not shape.contains(shape.centroid) else shape.centroid
@@ -727,6 +823,20 @@ class Home:
             b.cube(-w / 2 - 0.004, 0.62, 0.38, w / 2 + 0.004, long - 0.03, 0.556, cover)
             b.cube(-w / 2 - 0.008, 0.50, 0.40, w / 2 + 0.008, 0.70, 0.565, "sheet")
 
+    def fine_bed(self, x, y, z, turn=0, w=1.60, long=2.02, cover="cover", mat="walnut", seed=1):
+        """A double bed of the thirties in walnut: a wide headboard with round shoulders, a low foot, and bedding that has hung and settled."""
+        c, s = cos(radians(turn)), sin(radians(turn))
+        at = lambda u, v, up: (x + u * c - v * s, y + u * s + v * c, z + up)
+        rounded = lambda x0, z0, x1, z1, r: unary_union([box(x0, z0, x1, z1 - r), box(x0 + r, z0, x1 - r, z1), Point(x0 + r, z1 - r).buffer(r, 16), Point(x1 - r, z1 - r).buffer(r, 16)])
+        with Put(self.fit, x, y, z, turn) as b:
+            for v, wide, high, r in ((0.0, w / 2 + 0.05, 0.96, 0.16), (long + 0.045, w / 2 + 0.03, 0.50, 0.10)):
+                line = Path.poly([(-2, v), (2, v)])
+                b.panel(line, rounded(2 - wide, 0.09, 2 + wide, high, r), 0.0, -0.045, mat, mat, mat, mat)
+                b.cube(-wide + 0.05, v + 0.006, 0, wide - 0.05, v + 0.039, 0.0899, "stove")
+            for i in (-1, 1):
+                b.cube(i * (w / 2 + 0.006) - 0.014, 0.045, 0.20, i * (w / 2 + 0.006) + 0.014, long + 0.045, 0.36, mat)
+        bedding.make(self.soft, lambda u, v, up: at(u, v + 0.045, up), w - 0.02, long, 0.50, seed, "bed_linen", cover, None)
+
     def picture(self, path, s, z, w, h, d):
         """A framed print of sea and hill, in flat tones."""
         f = self.fit
@@ -774,10 +884,15 @@ class Home:
                 b.cube(u, 0, 0, u + w - 0.001, 0.15, h, self.rnd.choice(("book_a", "book_b", "book_c", "paper")))
                 u += w
 
-    def kitchen(self, x, y, z, turn=0, w=1.9):
-        """An enamelled cooking range and a stone sink before a white tiled wall. Back at y = 0. The fittings are inferred."""
-        with Put(self.fit, x, y, z, turn) as b:
-            b.cube(-w / 2, 0.012, 0.80, w / 2 + 0.03, 0.020, 1.55, "tiled")
+    def kitchen(self, x, y, z, turn=0, w=1.9, mirror=False, sill=None):
+        """An enamelled cooking range and a stone sink. Back at y = 0. The fittings are inferred.
+        sill: the sink stands under a window whose sill is that high. mirror: the range is on the other side."""
+        with Put(self.fit, x, y, z, turn, mirror) as b:
+            if sill:
+                b.cube(-w / 2, 0.012, 0.80, -w / 2 + 1.12, 0.024, 1.34, self.splash)
+                b.cube(-w / 2 + 1.12, 0.012, 0.80, w / 2 + 0.03, 0.024, sill - 0.035, self.splash)
+            else:
+                b.cube(-w / 2, 0.012, 0.80, w / 2 + 0.03, 0.020, 1.55 if self.splash == "tiled" else 1.34, self.splash)
             b.cube(-w / 2 + 0.03, 0.0, 0, -w / 2 + 0.72, 0.52, 0.08, "stove")
             b.cube(-w / 2, 0.0, 0.08, -w / 2 + 0.75, 0.56, 0.80, "enamel")
             b.cube(-w / 2 - 0.02, 0.0, 0.8001, -w / 2 + 0.77, 0.58, 0.83, "stove")
@@ -796,9 +911,37 @@ class Home:
             b.slab(basin.difference(hollow), 0.78, 0.88, "marble")
             b.slab(hollow.buffer(0.01), 0.74, 0.79, "marble")
             b.tube([(-w / 2 + 1.2, -0.02, 1.10), (-w / 2 + 1.2, 0.14, 1.10), (-w / 2 + 1.2, 0.16, 1.03)], 0.011, "brass", 10)
+            if sill:
+                return
             b.cube(-w / 2 + 0.8, 0.0, 1.55, w / 2, 0.24, 1.575, "oak")
             for k in range(5):
                 b.turned(-w / 2 + 0.95 + 0.19 * k, 0.12, [(0, 1.575), (0.05, 1.575), (0.055, 1.66 + 0.02 * (k % 3)), (0.03, 1.69 + 0.02 * (k % 3)), (0, 1.70 + 0.02 * (k % 3))], ("glaze", "glazed_blue", "glaze", "pot", "glaze")[k], 18)
+
+    def shelf(self, x, y, z, turn=0, w=0.9):
+        """Two oak boards on iron brackets, with cups on hooks, plates on edge and three tins."""
+        with Put(self.fit, x, y, z, turn) as b:
+            for up in (0.0, 0.34):
+                b.cube(-w / 2, 0.002, up, w / 2, 0.21, up + 0.022, "oak")
+                for u in (-w / 2 + 0.10, w / 2 - 0.10):
+                    b.tube([(u, 0.012, up - 0.15), (u, 0.012, up - 0.004), (u, 0.19, up - 0.004)], 0.006, "stove", 8)
+                    b.tube([(u, 0.012, up - 0.14), (u, 0.16, up - 0.006)], 0.005, "stove", 8)
+            for k in range(5):
+                u = -w / 2 + 0.14 + k * (w - 0.28) / 4
+                b.tube([(u, 0.15, -0.002), (u, 0.15, -0.018), (u, 0.165, -0.026), (u, 0.178, -0.014)], 0.0022, "brass", 6)
+                b.turned(u + 0.004, 0.170, soft([(0, -0.104), (0.022, -0.104), (0.024, -0.098), (0.037, -0.075), (0.040, -0.040), (0.0375, -0.040), (0.034, -0.074), (0.020, -0.094), (0, -0.095)]), "glaze", 32)
+            for k in range(7):
+                c, lean = -w / 2 + 0.12 + k * 0.032, 0.16
+                ring = [(0.010, 0.0), (0.066, 0.004), (0.097, 0.015), (0.097, 0.018), (0.065, 0.008), (0.009, 0.004)]
+                with Put(b, 0, 0, 0) as p:
+                    p.turned(0, 0, [(0, 0)] + ring + [(0, 0.004)], "glaze", 40)
+                    p.v = [(c + zz + yy * sin(lean), 0.106 + xx, 0.022 + 0.097 + yy * cos(lean)) for xx, yy, zz in p.v]
+            for k, (r, high, look) in enumerate(((0.052, 0.17, "enamel"), (0.046, 0.14, "enamel"), (0.040, 0.115, "enamel"))):
+                u = w / 2 - 0.40 + 0.135 * k
+                b.turned(u, 0.105, [(0, 0.022), (r, 0.022), (r, 0.022 + high), (r + 0.003, 0.022 + high), (r + 0.003, 0.040 + high), (0.010, 0.046 + high), (0.012, 0.058 + high), (0, 0.062 + high)], look, 40)
+            for k in range(3):
+                u = -w / 2 + 0.16 + 0.17 * k
+                b.turned(u, 0.105, soft([(0, 0.362), (0.040, 0.362), (0.046, 0.372), (0.075, 0.415), (0.079, 0.440), (0.076, 0.440), (0.070, 0.416), (0.040, 0.374), (0, 0.370)]), "glaze" if k != 1 else "glazed_blue", 40)
+            b.turned(w / 2 - 0.16, 0.105, soft([(0, 0.362), (0.052, 0.362), (0.066, 0.40), (0.064, 0.45), (0.044, 0.50), (0.040, 0.53), (0.047, 0.55), (0.044, 0.55), (0.037, 0.53), (0, 0.52)]), "pot", 40)
 
     def bath(self, x, y, z, turn=0):
         """An enamelled tub with a wash basin beyond its foot. The tub runs along +x from its tap end."""
@@ -838,7 +981,7 @@ class Home:
                 self.green.face([p + q for q in w], "petal")
 
     # Gardens --------------------------------------------------------------------
-    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence"):
+    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence", foot=-0.15, pitch=0.235):
         """A low rendered wall with a comb of precast slats between piers, as beside types 1, 1.3 and 3.
 
         gates are (distance along the line, width). Returns the centre of each gate and its direction."""
@@ -855,34 +998,34 @@ class Home:
                 n = max(1, round((q - p) / 2.9))
                 for k in range(n):
                     u, v = p + (q - p) * k / n, p + (q - p) * (k + 1) / n
-                    y.block(path, u + 0.001, v - 0.001, -0.15, base, 0.09, -0.09, mat)
+                    y.block(path, u + 0.001, v - 0.001, foot, base, 0.09, -0.09, mat)
                     y.block(path, u + 0.001, v - 0.001, base, base + 0.045, 0.115, -0.115, "cap")
                     if comb:
                         # As photographed: broad slats between two rails, the panel standing clear of the wall on small feet
-                        foot = base + 0.045
+                        up = base + 0.045
                         y.block(path, u + post / 2, v - post / 2, high - 0.09, high, 0.055, -0.055, mat)
-                        y.block(path, u + post / 2, v - post / 2, foot + 0.07, foot + 0.14, 0.05, -0.05, mat)
-                        m = max(2, round((v - u - post) / 0.235))
+                        y.block(path, u + post / 2, v - post / 2, up + 0.07, up + 0.14, 0.05, -0.05, mat)
+                        m = max(2, round((v - u - post) / pitch))
                         for i in range(m):
                             s = u + post / 2 + (v - u - post) * (i + 0.5) / m
-                            y.block(path, s - 0.052, s + 0.052, foot + 0.1399, high - 0.0899, 0.035, -0.035, mat)
+                            y.block(path, s - 0.052, s + 0.052, up + 0.1399, high - 0.0899, 0.035, -0.035, mat)
                             if i % 5 == 2:
-                                y.block(path, s - 0.06, s + 0.06, foot - 0.01, foot + 0.0701, 0.045, -0.045, mat)
+                                y.block(path, s - 0.06, s + 0.06, up - 0.01, up + 0.0701, 0.045, -0.045, mat)
                     if k or p > a + 0.01:
-                        self.pier(path, u, high + 0.10, post, mat)
+                        self.pier(path, u, high + 0.10, post, mat, foot)
             for s in (a, c):
                 # The pier fills the gap that was left for it, between the end of the wall and the opening.
-                self.pier(path, s + (-post / 2 if s == a else post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat)
+                self.pier(path, s + (-post / 2 if s == a else post / 2) * (0 if s in (0.0, path.length) else 1), high + 0.16, post + 0.04, mat, foot)
         for g, w in gates:
             self.gate(path, g, w)
             p, m = path.frame(g)
             found.append((p, m))
         return found
 
-    def pier(self, path, s, high, wide, mat="fence"):
+    def pier(self, path, s, high, wide, mat="fence", foot=-0.15):
         p, m = path.frame(s)
         with Put(self.yard, p[0], p[1], 0, degrees(atan2(m[1], m[0]))) as b:
-            b.cube(-wide / 2, -wide / 2, -0.15, wide / 2, wide / 2, high - 0.06, mat)
+            b.cube(-wide / 2, -wide / 2, foot, wide / 2, wide / 2, high - 0.06, mat)
             b.cube(-wide / 2 - 0.03, -wide / 2 - 0.03, high - 0.0599, wide / 2 + 0.03, wide / 2 + 0.03, high, "cap")
 
     def gate(self, path, s, w, high=1.05, ajar=None):
@@ -985,63 +1128,95 @@ class Run:
 
 # Outlines -------------------------------------------------------------------
 
-OUT_A = outline((7.5, 5.0), (15.95, 5.0), (15.95, 3.6), (18.35, 3.6), (18.35, 0), (26.7, 0), (26.7, 8.7), (22.05, 8.7), (22.05, 10.9),
-                (13.2, 10.9), (13.2, 10.5), (9.4, 10.5), (9.4, 16.8), (5.5, 16.8), ("arc", (3.35, 18.25), 2.15, 0, 180), (1.2, 15.3),
-                (1.8, 15.3), ("arc", (1.8, 11.5), 1.8, 90, 180), (0, 5.0), (1.0, 5.0), ("arc", (4.1, 4.1), 3.1, 180, 270), (4.65, 1.0),
+# The sheet's own figures, face to face. Along the front: 1.00 + 3.50 + 2.80 + 2.00 + 6.80 + 2.30 + 8.30 = 26.70
+OUT_A = outline((7.5, 5.4), (16.10, 5.4), (16.10, 3.4), (18.40, 3.4), (18.40, 0), (26.7, 0), (26.7, 8.7), (22.2, 8.7), (22.2, 10.9),
+                (13.2, 10.9), (13.2, 10.7), (9.4, 10.7), (9.4, 16.9), (5.5, 16.9), ("arc", (3.35, 18.25), 2.15, 0, 180), (1.2, 15.3),
+                (1.8, 15.3), ("arc", (1.8, 11.5), 1.8, 90, 180), (0, 5.4), (1.0, 5.4), ("arc", (4.1, 4.1), 3.1, 180, 270), (4.65, 1.0),
                 (4.65, 0), (7.5, 0))
-TERRACE_A = unary_union([Polygon([(0, 5.0)] + curve((4.1, 4.1), 4.1, 180, 270, 24) + [(4.65, 0), (4.65, 1.0), (4.1, 1.0), (4.1, 4.1), (1.0, 5.0)]),
-                         box(7.5, 0, 9.45, 5.0), box(9.44, 3.55, 15.95, 5.0), box(15.9, 1.2, 18.35, 3.6)])
+TERRACE_A = unary_union([Polygon([(0, 5.4)] + curve((4.1, 4.1), 4.1, 180, 270, 24) + [(4.65, 0), (4.65, 1.0), (4.1, 1.0), (4.1, 4.1), (1.0, 5.4)]),
+                         box(7.5, 0, 9.45, 5.4), box(9.44, 3.40, 16.1, 5.4), box(16.02, 0, 18.4, 3.4)])
+LOW_A = -1.20                             # site sheet 28: the front garden lies at +3.70, the ground behind at +2.47, the floor at +4.29
+UPPER_A = [(-9, -9), (28.05, -9), (28.05, 0.06), (0.9, 0.06), (0.9, 17.1), (-9, 17.1)]        # the front garden, in an L round the house
+
+
+def fall(key, x, y):
+    """How far the garden lies below the front of the plot."""
+    return LOW_A if key == "villa-03" and not Polygon(UPPER_A).contains(Point(x, y)) else 0.0
 
 
 def type_a(h):
-    """Type A: two flats of 190 square metres on one floor, drawn 1:100 at Rhodes in August 1935."""
-    P, t, lo, hi = OUT_A, 0.40, 4.50, 5.10
+    """Type A: two flats of 190 square metres on one floor, drawn 1:100 at Rhodes in August 1935. The flat to the north is fitted out in incis.py."""
+    P, t, lo, hi, deep = OUT_A, 0.40, 4.50, 5.10, -1.75
     whole = area(P)
-    s1, s2, s3 = at(P, 18.35, 3.6), at(P, 26.7, 5.68), at(P, 1.8, 13.3)
-    r = h.run(P, t, -0.6, [(0, s1, lo), (s1, s2, hi), (s2, s3, lo), (s3, P.length, hi)])
+    # The outside wall from the porch round the house to the pier of the hall. The hall's own front stands apart, below.
+    parts = [p for p, _ in P.parts]
+    first = next(i for i, p in enumerate(parts) if p[0] == "line" and hypot(p[1][0] - 18.40, p[1][1] - 3.4) < 0.01 and p[2][1] < 1)
+    r = h.run(Path(*parts[first:], ("line", (7.5, 5.4), (16.33, 5.4))), t, deep, lo)
     A = r.at
-    # Front bedroom: ribbon light round the curve, ending in the door to the balcony
+    s1, s2, s3 = A(26.7, 5.80), A(1.8, 13.3), A(7.5, 5.4)
+    r.top = [(0, s1, hi), (s1, s2, lo), (s2, s3, hi), (s3, r.path.length, lo)]
+    plain = dict(trim=None, curtain="none")
+
+    def light(s, z, w, high, d=-0.25, hood=False, **how):
+        """A window as the sheet draws it: a plain opening, a thick speckled sill that runs past the jambs, and a thin hood where no canopy covers it."""
+        h.window(r, s, z, w, high, d=d, shade=min(-0.10, d + 0.085), **{**plain, **how})
+        h.sill(r.path, s, z, w, d)
+        if hood:
+            h.trim.block(r.path, s - w / 2 - 0.13, s + w / 2 + 0.13, z + high + 0.004, z + high + 0.055, 0.15, -0.05, "wall")
+
+    # South flat: the front bedroom's ribbon light round the curve, ending in the door to the balcony
     c = (4.1, 4.1)
     w = lambda a: A(c[0] + 3.1 * cos(radians(a)), c[1] + 3.1 * sin(radians(a)))
     a, b, e = A(1.0, 4.80), w(252), A(4.28, 1.0)
-    h.window(r, (a + b) / 2, 1.95, b - a, 1.05, leaves=6, rows=2, bars=1, blind=0.0, trim="box", curtain="pair", ajar=[(4, 48)])
-    h.door(r, (b + 0.002 + e) / 2, Z, e - b - 0.004, 2.40, leaves=1, rows=4, bars=2, kick=0.30, ajar=[(0, 0)], blind=0.0)
+    light((a + b) / 2, 1.60, b - a, 1.30, -0.17, True, leaves=5, rows=2, bars=1, blind=0.0, curtain="pair", ajar=[(3, 48)])
+    h.door(r, (b + 0.002 + e) / 2, Z, e - b - 0.004, 2.40, leaves=1, rows=2, bars=1, kick=0.62, ajar=[(0, 0)], blind=0.0)
     h.oculus(r, A(6.03, 0), 3.80, 0.75, 1, 3)
-    h.oculus(r, A(8.36, 5.0), 3.79, 0.40, 1, 2)
+    h.oculus(r, A(8.36, 5.4), 3.79, 0.40, 1, 2)
     h.door(r, A(7.5, 0.95), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.35)
-    # Loggia
-    h.window(r, A(11.90, 5), 1.60, 2.00, 1.30, leaves=2, rows=4, bars=2, blind=0.12, ajar=[(1, 70)])
-    h.window(r, A(14.42, 5), 1.70, 1.20, 1.40, leaves=2, rows=4, bars=1, blind=0.45, curtain="none")
-    h.door(r, A(15.47, 5), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.0, curtain="none")
-    h.door(r, A(17.25, 3.6), Z, 1.80, 2.50, leaves=2, rows=6, bars=2, kick=0.0)
-    # Right-hand living and dining room
-    h.corner(r, A(18.35, 0), 1.50, 1.10, 1.60, 1.30, 2, 2, rows=3, blind=0.14, trim="box")
-    h.window(r, A(24.25, 0), 1.60, 3.00, 1.30, leaves=4, rows=3, blind=0.0, ajar=[(1, 64)], trim="box")
-    h.arched(r, A(26.7, 3.9), 1.90, 0.60, 1.90, 5, 2)
-    h.oculus(r, A(25.8, 8.7), 2.60, 0.30, 1, 1)
-    h.window(r, A(23.80, 8.7), 1.70, 0.94, 1.40, leaves=2, rows=3, blind=0.0, curtain="none", ajar=[(0, 80)])
-    h.door(r, A(24.71, 8.7), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45)
-    h.window(r, A(19.5, 10.9), 1.60, 1.40, 1.30, blind=0.30)
-    h.window(r, A(16.2, 10.9), 1.60, 1.40, 1.30, blind=0.0, ajar=[(0, 75), (1, 60)])
-    h.oculus(r, A(14.37, 10.9), 2.50, 0.40, 1, 1)
-    h.window(r, A(11.97, 10.5), 1.60, 1.95, 1.30, leaves=3, blind=0.55)
-    # Left-hand flat
+    # North flat. Under the canopy every opening reaches up to it
+    light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0)
+    light(A(14.50, 5.4), 1.60, 1.20, 1.50, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 38)])
+    h.door(r, A(15.48, 5.4), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
+    # Sitting and dining room
+    h.corner(r, A(18.40, 0), 1.99, 1.45, 1.60, 1.30, 2, 2, inset=0.33, rows=3, bars=1, blind=0.0, trim=None, curtain="none", shade=-0.235)
+    h.sill(r.path, A(18.40, 0) - 0.27, 1.60, 3.44, -0.33)
+    k = A(18.40, 0)
+    h.trim.block(r.path, k - 1.99 - 0.13, k + 1.45 + 0.13, 2.904, 2.955, 0.15, -0.05, "wall")
+    light(A(24.28, 0), 1.60, 3.00, 1.30, hood=True, leaves=2, rows=3, bars=2, blind=0.0)
+    h.arched(r, A(26.7, 3.79), 1.85, 0.60, 1.90, 5, 2, d=-0.25, sill=False)
+    h.sill(r.path, A(26.7, 3.79), 1.85, 0.60, -0.25)
+    # Kitchen, bath and bedrooms, to the yard
+    h.oculus(r, A(25.85, 8.7), 2.43, 0.25, 1, 2, wide=0, d=-0.25)
+    light(A(23.76, 8.7), 1.60, 0.80, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 82)])
+    h.door(r, A(24.60, 8.7), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
+    light(A(19.62, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.24)
+    light(A(16.27, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0)
+    h.oculus(r, A(14.34, 10.9), 2.34, 0.40, 1, 2, wide=0, d=-0.25)
+    light(A(11.98, 10.7), 1.60, 2.00, 1.30, hood=True, leaves=2, rows=3, bars=2, blind=0.38)
+    # South flat, round to the garden door
     h.door(r, A(9.4, 11.20), Z, 0.90, 2.60, leaves=1, rows=4, bars=2, kick=0.45, top=0.40)
-    h.window(r, A(9.4, 14.3), 1.60, 2.00, 1.40, leaves=3, rows=3, blind=0.08, ajar=[(2, 55)])
+    light(A(9.4, 14.3), 1.60, 2.00, 1.40, -0.17, True, leaves=3, rows=3, blind=0.08, ajar=[(2, 55)], curtain="pair")
     h.door(r, A(5.5, 17.40), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, top=0.40)
-    h.window(r, A(1.2, 16.75), 1.60, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0)
+    light(A(1.2, 16.75), 1.60, 2.00, 1.30, -0.17, True, leaves=2, rows=3, bars=2, blind=0.0, curtain="pair")
     h.door(r, A(1.8, 14.3), Z, 1.60, 2.50, leaves=2, rows=5, bars=2, kick=0.0)
-    h.window(r, A(1.8 - 1.8 * cos(radians(45)), 11.5 + 1.8 * sin(radians(45))), 1.60, 2.30, 1.30, leaves=4, rows=3, blind=0.22, trim="box")
-    h.window(r, A(0, 6.8), 1.90, 1.10, 1.30, blind=0.0, trim="band")
+    light(A(1.8 - 1.8 * cos(radians(45)), 11.5 + 1.8 * sin(radians(45))), 1.60, 2.30, 1.30, -0.17, True, leaves=4, rows=3, blind=0.22, curtain="pair")
+    light(A(0, 6.8), 1.90, 1.10, 1.30, -0.17, True, blind=0.0, curtain="pair")
     r.build()
+    # The hall: its front in line with the edge of the canopy, a thin screen to the portico
+    f = h.run(Path.poly([(16.10, 3.40), (18.40, 3.40)]), t, deep, lo)
+    h.door(f, f.at(17.30, 3.40), Z, 1.80, 2.50, leaves=2, rows=5, bars=1, kick=0.16, stile=0.075, d=-0.25)
+    f.build()
+    h.walls.wall(Path.poly([(16.10, 5.42), (16.10, 3.78)]), 0.10, deep, lo, back="inside")
 
     # High and low roofs
-    left = unary_union([box(-1, 5.0, 4.04, 13.3), box(-1, -1, 7.5, 5.4)]).intersection(whole)
-    right = box(18.35, -1, 27, 5.68).intersection(whole)
+    left = unary_union([box(-1, 5.4, 4.04, 13.3), box(-1, -1, 7.5, 5.8)]).intersection(whole)
+    right = box(18.40, -1, 27, 5.80).intersection(whole)
     high, inner = unary_union([left, right]), whole.buffer(-0.2, join_style=2)
-    for pts in ([(7.49, 5.4), (4.04, 5.4), (4.04, 13.3), (1.81, 13.3)], [(26.31, 5.68), (18.35, 5.68), (18.35, 3.61)]):
-        h.walls.wall(Path.poly(pts), 0.30, 3.90, hi, face="wall", back="inside")
-    h.roof(inner.intersection(high.buffer(-0.15)), 4.40, hi)
+    for pts in ([(7.49, 5.8), (4.04, 5.8), (4.04, 13.3), (1.81, 13.3)], [(26.31, 5.80), (18.40, 5.80), (18.40, 3.41)]):
+        h.walls.wall(Path.poly(pts), 0.09, 3.90, hi, face="wall", back="inside")         # thin: the partitions behind it go up to the ceiling
+    # The sheet writes 3.80 for the high rooms, but its own figures (0.60, 0.30, 0.20) then add up to 4.90 and not to the 5.10 beside
+    # them. The front is drawn 5.10 high, and the great round window reaches to 4.55. So the rooms are 4.00 high.
+    h.roof(inner.intersection(high.buffer(-0.15)), hi - 0.50, hi)
     h.roof(inner.difference(high), 4.00, lo)
     h.cap(high, hi)
     h.cap(whole.difference(high), lo, over=high)
@@ -1049,110 +1224,91 @@ def type_a(h):
 
     # Balconies, loggia and canopies
     f = h.floors
-    ring = TERRACE_A.intersection(box(-1, -1, 4.65, 5.01))
+    ring = TERRACE_A.intersection(box(-1, -1, 4.65, 5.41))
     f.slab(ring, Z - 0.16, Z - 0.004, "tile_red", side="coping", under="wall")
-    f.slab(ring.difference(LineString(curve(c, 4.1, 176, 270, 24)).buffer(0.32)).buffer(0), -0.3, Z - 0.16, "wall")
-    pier = box(9.40, 3.55, 9.70, 5.0).union(box(9.40, 3.55, 9.80, 4.05))
-    f.slab(box(7.5, 0.0, 9.45, 5.0).union(box(9.44, 3.57, 15.95, 5.0)).difference(pier), -0.3, Z - 0.10, "wall")
-    f.slab(box(7.5, -0.03, 9.48, 5.0).union(box(9.44, 3.53, 15.95, 5.0)).difference(pier.buffer(0.001, join_style=2)), Z - 0.0999, Z - 0.004, "tile_red", side="coping")
-    rail = lambda pts, **k: h.rail([(*p, Z) for p in pts], **k)
-    rail([(0.06, 4.96)] + curve(c, 4.04, 180, 270, 18) + [(4.60, 0.06)], high=0.86, bars=5, low=0.14)
-    rail([(7.54, 0.06), (9.40, 0.06), (9.40, 3.55)], high=0.86, bars=5, low=0.14)
-    rail([(9.85, 3.60), (15.90, 3.60)], high=0.86, bars=5, low=0.14)
-    h.walls.slab(pier, -0.3, 3.05, "wall")
-    h.walls.cube(15.95, 3.55, -0.3, 16.27, 3.601, 3.05, "wall")
-    h.canopy(box(7.48, 3.20, 18.35, 5.02).difference(whole), 3.05, 0.33)
-    h.lamp(P, A(8.45, 5.0), 2.55)
-    # Steps to the right-hand flat, with a low cheek wall that curls at its foot
-    f.slab(box(16.0, 1.2, 18.35, 3.62), -0.3, Z - 0.004, "chip", side="wall")
-    h.flight(17.33, 1.2, -90, 2.0, 3, Z, 0.36)
-    cheek = Path(("line", (16.13, 3.6), (16.13, 0.30)), ("arc", (16.31, 0.30), 0.18, 180, 330))
-    h.walls.block(cheek, 0, cheek.length, -0.3, Z + 0.22, 0.10, -0.10, "wall")
-    h.trim.block(cheek, 0, cheek.length, Z + 0.22, Z + 0.27, 0.125, -0.125, "coping")
-    # Steps to the left-hand flat, and the canopy that fills the corner beside them
-    f.slab(box(1.05, 13.3, 1.82, 15.30).difference(whole), -0.3, Z - 0.004, "chip", side="wall")
-    h.flight(1.05, 14.30, 180, 1.98, 3, Z, 0.35)
-    f.slab(Polygon([(1.21, 15.72), (1.21, 15.3), (0.0, 15.3), (0.0, 15.52), (0.2, 15.72)]), -0.3, Z + 0.10, "chip", side="wall")
-    h.canopy(box(-0.02, 11.5, 1.85, 15.32).difference(whole), 3.05, 0.33)
-    # Back steps
-    h.bank(box(5.5, 16.8, 8.50, 18.0).difference(whole), Z)
-    h.flight(8.50, 17.40, 0, 1.18, 3, Z, 0.30)
-    h.rail([(5.56, 17.94, Z), (8.50, 17.94, Z), (9.40, 17.94, 0.12)], bars=3)
-    h.bank(box(9.4, 10.52, 10.65, 11.9), Z)
-    h.flight(10.02, 11.9, 90, 1.22, 4, Z, 0.30)
-    h.rail([(10.59, 10.56, Z), (10.59, 11.90, Z), (10.59, 13.10, 0.10)], bars=3)
-    h.bank(box(22.05, 8.72, 26.65, 10.3).union(box(22.05, 10.2, 23.55, 10.9)), Z)
-    h.flight(23.55, 10.60, 0, 0.60, 3, Z, 0.30)
-    h.rail([(26.59, 8.76, Z), (26.59, 10.24, Z), (24.50, 10.24, Z)], bars=3)
-    h.rail([(22.12, 10.84, Z), (23.55, 10.84, Z), (24.45, 10.84, 0.12)], bars=3)
-    for x, y, out in ((13.02, 10.5, (0, 1)), (9.4, 16.55, (1, 0)), (22.25, 8.7, (0, 1))):
-        h.downpipe(x, y, lo, out)
-    h.chimney(23.2, 7.6, lo - 0.28, 0.62, 0.42, 0.95)
+    f.slab(ring.difference(LineString(curve(c, 4.1, 176, 270, 24)).buffer(0.32)).buffer(0), deep, Z - 0.16, "wall")
+    pier = box(9.40, 3.40, 9.70, 5.4).union(box(9.40, 3.40, 9.80, 3.90))
+    f.slab(box(7.5, 0.0, 9.45, 5.4).union(box(9.44, 3.42, 16.12, 5.4)).difference(pier), deep, Z - 0.10, "wall")
+    f.slab(box(7.5, -0.03, 9.48, 5.4).union(box(9.44, 3.38, 16.10, 5.4)).difference(pier.buffer(0.001, join_style=2)), Z - 0.0999, Z - 0.004, "tile_red", side="coping")
+    rail = lambda pts, **k: h.rail([(*p, Z) for p in pts], **{**dict(high=0.77, bars=4, low=0.22, r=0.0235), **k})
+    rail([(0.06, 5.36)] + curve(c, 4.04, 180, 270, 18) + [(4.60, 0.06)])
+    rail([(7.54, 0.06), (9.40, 0.06), (9.40, 3.40)])
+    rail([(9.82, 3.45), (16.08, 3.45)], every=2.08)
+    h.walls.slab(pier, deep, 3.12, "wall")
+    h.canopy(box(7.48, 3.33, 18.40, 5.42).difference(whole), 3.12, 0.35)
+    h.lamp(P, at(P, 8.45, 5.4), 2.55)
+    # The porch of the north flat: a floor in line with the hall, four risers of 15 cm, and on one side a low wall that turns the corner in a small round U
+    f.slab(unary_union([box(16.10, 1.03, 18.41, 3.42), box(16.10, 0.10, 16.54, 1.04)]), deep, Z - 0.004, "chip", side="wall")
+    h.flight(17.47, 1.05, -90, 1.86, 3, Z, 0.35, rise=0.15, foot=deep)
+    cheek = box(16.02, 0.0, 16.54, 3.40).difference(unary_union([box(16.17, 0.44, 17, 4), Point(16.355, 0.44).buffer(0.185, 24)]))
+    h.walls.slab(cheek, deep, Z + 0.38, "wall")
+    h.trim.slab(cheek.buffer(0.018, join_style=2), Z + 0.3799, Z + 0.42, "coping")
+    # Steps to the south flat, and the canopy that fills the corner beside them
+    f.slab(box(1.05, 13.3, 1.82, 15.30).difference(whole), deep, Z - 0.004, "chip", side="wall")
+    h.flight(1.05, 14.30, 180, 1.98, 3, Z, 0.35, foot=deep)
+    f.slab(Polygon([(1.21, 15.72), (1.21, 15.3), (0.0, 15.3), (0.0, 15.52), (0.2, 15.72)]), deep, Z + 0.10, "chip", side="wall")
+    h.canopy(box(-0.02, 11.5, 1.85, 15.32).difference(whole), 3.12, 0.33)
+    # Behind the house the ground lies 1.80 m below the floor (site sheet), so the two sheets' back steps are long: ten risers of 18 cm
+    down = lambda x, y, turn, wide: h.flight(x, y, turn, wide, 9, Z, 0.29, rise=0.18, side="wall", foot=deep)
+    yard = lambda pts, **k: rail(pts, **{**dict(high=0.68, low=0.20, bars=3), **k})
+    slope = lambda x, y, dx, dy: [(x, y, Z), (x + 2.61 * dx, y + 2.61 * dy, Z - 1.62)]
+    h.bank(box(5.5, 16.9, 7.20, 18.0).difference(whole), Z, foot=deep)
+    down(7.20, 17.45, 0, 1.06)
+    yard([(5.56, 17.94), (7.16, 17.94)])
+    h.rail(slope(7.22, 17.94, 1, 0), high=0.68, low=0.20, bars=3)
+    h.bank(box(9.4, 10.7, 10.65, 12.0), Z, foot=deep)
+    down(10.02, 12.0, 90, 1.22)
+    yard([(10.59, 10.78), (10.59, 11.96)])
+    h.rail(slope(10.59, 12.02, 0, 1), high=0.68, low=0.20, bars=3)
+    # The kitchen yard of the north flat: a landing the width of the kitchen, and the stair along its outer edge
+    h.bank(box(22.2, 8.7, 26.70, 10.18).union(box(22.2, 10.1, 23.40, 10.98)), Z, foot=deep)
+    down(23.40, 10.58, 0, 0.78)
+    h.walls.slab(box(26.60, 8.7, 26.72, 10.20), deep, Z + 0.64, "wall")
+    h.trim.slab(box(26.575, 8.70, 26.745, 10.225), Z + 0.6399, Z + 0.68, "coping")
+    yard([(26.56, 10.12), (23.46, 10.12)])
+    yard([(22.26, 10.92), (23.36, 10.92)])
+    h.rail(slope(23.42, 10.92, 1, 0), high=0.68, low=0.20, bars=3)
+    for x, y, out in ((13.02, 10.7, (0, 1)), (9.4, 16.55, (1, 0)), (22.40, 8.7, (0, 1))):
+        h.downpipe(x, y, lo, out, foot=Z if x > 20 else LOW_A + 0.02)
+    h.chimney(22.47, 8.12, lo - 0.28, 0.54, 0.42, 0.95)
     h.chimney(8.3, 8.9, lo - 0.28, 0.62, 0.42, 0.95)
 
-    # Partitions, from the plan
-    T, L = hi - 0.70, lo - 0.50
-    door = lambda s, turn=0, wide=0.86, high=2.44: (s, wide, high, turn)
-    h.inside((1.01, 5.0), (7.49, 5.0), Z, 3.90, 0.41, [door(4.05, 74)], face="inside_a", back="inside")
-    h.inside((4.04, 5.4), (4.04, 12.95), Z, 3.90, 0.10, [door(0.80), door(4.67, -35)], face="inside", back="inside_c")
+    # Partitions of the south flat, from the plan
+    T, L = hi - 0.50, lo - 0.50
+    door = lambda s, turn=0, wide=0.86, high=2.60: (s, wide, high, turn)
+    h.inside((1.01, 5.4), (7.49, 5.4), Z, T, 0.40, [door(4.05, 74)], face="inside_a", back="inside")
+    h.inside((4.04, 5.8), (4.04, 12.95), Z, T, 0.10, [door(0.55), door(4.27, -35)], face="inside", back="inside_c")
     h.inside((0.38, 9.30), (3.96, 9.30), Z, T, 0.10, face="inside_c", back="inside_d")
-    h.inside((5.5, 5.4), (5.5, 16.40), Z, L, 0.40, [door(0.75), door(4.60, 60), door(7.30), door(10.45, 80)], face="inside_b", back="inside")
-    h.inside((1.85, 12.90), (4.01, 12.90), Z, 3.90, 0.40, face="inside_d", back="inside")
+    h.inside((5.5, 5.8), (5.5, 16.50), Z, L, 0.40, [door(0.50), door(4.20, 60), door(6.90), door(10.05, 80)], face="inside_b", back="inside")
+    h.inside((1.85, 12.90), (4.01, 12.90), Z, T, 0.40, face="inside_d", back="inside")
     h.inside((2.15, 15.30), (5.12, 15.30), Z, L, 0.10, [door(2.40, 70)], face="inside", back="inside_a")
     h.inside((5.48, 11.90), (9.02, 11.90), Z, L, 0.10, face="inside", back="inside_b")
     h.inside((5.48, 8.30), (9.02, 8.30), Z, L, 0.10, face="inside")
-    h.inside((7.15, 6.78), (7.15, 8.32), Z, L, 0.10, face="inside")
-    h.inside((5.48, 6.75), (7.17, 6.75), Z, L, 0.10, [door(0.85)], face="inside")
-    h.inside((9.4, 5.38), (9.4, 10.12), Z, L, 0.40, face="inside_c", back="inside")
-    h.inside((13.2, 5.38), (13.2, 10.52), Z, L, 0.10, [door(0.80)], face="inside", back="inside_c")
-    h.inside((13.18, 7.10), (21.67, 7.10), Z, L, 0.10, [door(1.00), door(4.10), door(6.30)], face="inside", back="inside_a")
-    h.inside((15.0, 7.12), (15.0, 10.52), Z, L, 0.10, face="inside_a", back="inside")
-    h.inside((18.45, 7.12), (18.45, 10.52), Z, L, 0.10, face="inside_d", back="inside_a")
-    h.inside((18.65, 3.98), (18.65, 5.5), Z, 3.90, 0.34, [door(0.72, 82, 0.90)], face="inside_a", back="inside")
-    h.inside((18.0, 5.45), (22.02, 5.45), Z, L, 0.40, [door(3.30)], face="inside_a", back="inside")
-    h.inside((22.05, 4.80), (22.05, 8.30), Z, L, 0.40, [door(1.75)], face="inside", back="inside_d")
-    h.inside((21.67, 4.45), (26.32, 4.45), Z, L, 0.40, [door(1.10)], face="inside_a", back="inside")
-    h.inside((25.4, 4.83), (25.4, 8.32), Z, L, 0.10, [door(0.70)], face="inside")
+    h.inside((7.15, 6.98), (7.15, 8.32), Z, L, 0.10, face="inside")
+    h.inside((5.48, 6.95), (7.17, 6.95), Z, L, 0.10, [door(0.85)], face="inside")
     q = whole.buffer(-0.40, join_style=2)
     room = lambda x0, y0, x1, y1, mat="tile", top=L, **k: h.room(q.intersection(box(x0, y0, x1, y1)), Z, top, mat, **k)
-    room(1.0, 0.3, 7.2, 5.0, "tile_red", T)
-    room(0.3, 5.4, 3.94, 9.30, "tile_grey", T)
+    room(1.0, 0.3, 7.2, 5.4, "tile_red", T)
+    room(0.3, 5.8, 3.94, 9.30, "tile_grey", T)
     room(0.3, 9.40, 3.94, 12.90, "tile_grey", T)
-    room(4.04, 5.4, 5.10, 15.3, lamp=False)
+    room(4.04, 5.8, 5.10, 15.3, lamp=False)
     room(1.5, 13.3, 4.04, 15.3)
     room(1.5, 15.4, 5.12, 20.1, "tile_red")
-    room(5.5, 12.0, 9.02, 16.42, "tile_red")
+    room(5.5, 12.0, 9.02, 16.52, "tile_red")
     room(5.5, 8.4, 9.02, 11.90, "tile_grey")
-    room(5.5, 5.4, 9.02, 8.30, "tile_grey", lamp=False)
-    room(9.4, 5.4, 13.1, 10.12, "tile_red")
-    room(13.2, 7.2, 14.9, 10.52, "tile_grey")
-    room(15.0, 7.2, 18.35, 10.52, "tile_red")
-    room(18.45, 7.2, 21.67, 10.52, "tile_red")
-    room(13.2, 5.4, 21.67, 7.1)
-    room(16.3, 3.9, 18.3, 5.5, lamp=False)
-    h.room(q.intersection(box(18.65, 0.3, 26.32, 4.45).union(box(18.65, 0.3, 21.66, 5.45))), Z, T, "tile_red", lamp=False)
-    room(22.05, 4.85, 25.3, 8.32, "tile_grey")
-    room(25.4, 4.85, 26.32, 8.32, "tile_grey", lamp=False)
-    h.floors.slab(box(16.2, 3.6, 18.36, 4.02), Z - 0.03, Z + 0.004, "tile")
+    room(5.5, 5.8, 9.02, 8.30, "tile_grey", lamp=False)
     furnish_a(h, T)
+    incis.north(h, r, T, L)
 
 
 def furnish_a(h, T):
-    """The plans place beds, baths and kitchens. The living room furniture is inferred from period types."""
-    P = OUT_A
-    h.bed(6.95, 3.35, Z, 90, 1.60)
+    """The south flat. The plans place beds, baths and kitchens. The living room furniture is inferred from period types."""
+    h.fine_bed(7.05, 3.42, Z, 90, 1.64, seed=4)
     h.bed(3.85, 6.9, Z, 90)
     h.bed(3.35, 12.75, Z, 180)
-    h.bed(9.45, 8.1, Z, -90, 1.60)
-    h.bed(17.8, 10.35, Z, 180)
-    h.bed(21.15, 10.35, Z, 180)
-    h.cupboard(4.6, 4.98, Z, 180, 1.3)
-    h.cupboard(9.9, 5.42, Z, 0, 1.0)
+    h.cupboard(4.6, 5.38, Z, 180, 1.3)
     h.kitchen(8.98, 9.4, Z, 90)
-    h.kitchen(23.4, 4.87, Z, 0)
     h.bath(7.30, 7.55, Z)
-    h.bath(14.86, 8.3, Z, 90)
-    # Left-hand flat: dining room and the living room with the round end
     h.table(7.25, 14.3, Z, 1.3, 1.3, round_=True)
     for a in (20, 110, 200, 290):
         h.chair(7.25 + 0.95 * cos(radians(a)), 14.3 + 0.95 * sin(radians(a)), Z, a + 90)
@@ -1162,34 +1318,48 @@ def furnish_a(h, T):
     h.armchair(2.25, 17.6, Z, -60)
     h.armchair(4.35, 17.9, Z, 75)
     h.table(3.3, 17.9, Z, 0.75, 0.75, round_=True, high=0.55, mat="walnut")
-    # Right-hand flat: living and dining room, the interior view
-    arredi.villa(h.group, Z, T)
-    h.table(24.25, 2.45, Z, 1.65, 0.95, spread="sheet")
-    h.fit.turned(24.05, 2.42, [(0, Z + 0.764), (0.06, Z + 0.764), (0.065, Z + 0.775), (0.15, Z + 0.83), (0.146, Z + 0.832), (0.05, Z + 0.785), (0, Z + 0.782)], "glazed_blue", 32)
-    h.sideboard(24.35, 4.44, Z, 180, 1.7)
-    # The wireless on the sideboard is modelled in sets.py.
-    # A thrown vase with a turned foot and a rolled lip
-    v = Z + 0.95
-    h.fit.turned(24.85, 4.20, soft([(0, v), (0.044, v), (0.050, v + 0.006), (0.047, v + 0.014), (0.071, v + 0.055), (0.083, v + 0.105), (0.077, v + 0.155), (0.055, v + 0.195), (0.036, v + 0.218), (0.031, v + 0.236),
-                                    (0.036, v + 0.252), (0.046, v + 0.260), (0.049, v + 0.265), (0.045, v + 0.270), (0.036, v + 0.266), (0.026, v + 0.240), (0, v + 0.225)]), "pot", 64)
-    h.cupboard(19.25, 5.43, Z, 180, 0.95, 0.34, 1.35)
-    h.books(19.60, 5.38, Z + 1.35, 180, 14)
-    wall = Path.poly([(18.65, 5.45), (22.05, 5.45)])
-    h.picture(wall, 1.62, Z + 1.35, 0.72, 0.52, 0.004)
-    rear = Path.poly([(21.67, 4.45), (26.32, 4.45)])
-    h.picture(rear, 2.66, Z + 1.50, 0.86, 0.60, 0.004)
-    h.pot(18.98, 0.72, Z, 0.13)
-    # The curtain drawn between the two halves of the room, as the plan shows
-    h.iron.tube([(22.0, 0.40, 3.32), (22.0, 4.46, 3.32)], 0.014, "brass", 10)
-    line = Path.poly([(22.0, 0.42), (22.0, 4.44)])
-    h.drape(line, 0.02, 0.66, Z + 0.03, 3.30, 0.0, "check", 0.07, 0.03)
-    h.drape(line, 3.30, 3.98, Z + 0.03, 3.30, 0.0, "check", 0.07, 0.03)
-    # Outside
-    h.table(12.3, 4.25, Z, 0.7, 0.7, round_=True, mat="joinery", high=0.72)
-    h.chair(11.65, 4.30, Z, -80, "joinery", "joinery")
-    h.chair(13.0, 4.20, Z, 100, "joinery", "joinery")
-    for x, y, r in ((9.0, 0.35, 0.16), (8.55, 0.32, 0.13), (15.6, 4.65, 0.15), (0.55, 4.55, 0.14), (16.75, 3.25, 0.17), (17.95, 1.55, 0.17)):
-        h.pot(x, y, Z - 0.004 if x < 15.9 else Z - 0.004, r)
+    for x, y, r in ((9.0, 0.35, 0.16), (8.55, 0.32, 0.13), (0.55, 4.95, 0.14)):
+        h.pot(x, y, Z - 0.004, r)
+
+
+def garden_a(h):
+    """The garden of type A on the two levels the site sheet writes: in front, level with the street; behind, 1.20 m lower, down a stair beside the north wall."""
+    g, low = LAND["villa-03"], LOW_A
+    plot, house = Polygon(g["plot"]), area(OUT_A)
+    foot, upper = g["foot"](), plot.intersection(Polygon(UPPER_A))
+    lower = plot.difference(upper)
+    line = LineString(g["fence"])
+    h.fence(g["fence"], [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], base=0.52, high=1.55, foot=low - 0.6, pitch=0.205)
+    # The front garden is a terrace, held up by its own wall
+    h.yard.slab(upper.difference(house.buffer(-0.2)), low - 0.5, -0.004, "path", side="plinth")
+    for w in g["walls"]:
+        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, foot=low - 0.5)
+    n = len(h.yard.v)
+    for w in g["backs"]:
+        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, foot=-0.6)
+    incis.lift(h.yard, n, low)
+    # Cement walks: along the front and round the porch as drawn, then round the house at the foot of its walls
+    walk = unary_union([foot.intersection(box(-1, -1, 9.5, 18)).buffer(0.95, join_style=1), box(15.02, -1.12, 27.84, 0.05), box(15.02, -1.12, 16.05, 3.45), box(9.0, 2.45, 15.1, 3.45)])
+    h.yard.slab(walk.difference(foot.buffer(-0.02)).intersection(upper), -0.10, 0.045, "pave")
+    for p in g["paths"]:
+        h.yard.slab(p.intersection(upper).difference(walk.union(foot).buffer(-0.01)), -0.10, 0.03, "path")
+    under = unary_union([house, box(22.2, 8.6, 26.7, 11.0), box(9.4, 10.6, 10.65, 14.7), box(5.5, 16.8, 9.9, 18.0)])
+    apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower)
+    h.yard.slab(apron, low - 0.12, low + 0.03, "pave")
+    # The stair beside the north wall, eight risers of 15 cm between two walls
+    h.flight(27.27, 0.05, 90, 1.10, 8, 0.045, 0.30, rise=0.15, mat="chip", side="wall", foot=low - 0.4)
+    side = Path.poly([(27.84, 0.02), (27.84, 2.50)])
+    h.trim.panel(side, Polygon([(0, low - 0.4), (2.48, low - 0.4), (2.48, low + 0.14), (0, 0.14)]), 0.0, -0.12, "coping", "coping", "coping", "coping", step=99)
+    for q in beds_of("villa-03"):
+        n = len(h.yard.v)
+        h.beds([q])
+        p = q.representative_point()
+        incis.lift(h.yard, n, fall("villa-03", p.x, p.y))
+    # Monday's line behind the kitchen
+    marks = [(b, len(b.v)) for b in (h.iron, h.soft, h.fit)]
+    h.washing((14.6, 14.4), (21.0, 14.9), [(0.4, 1.5, 1.35, "sheet"), (0.8, 0.6, 0.8, "check"), (2.1, 0.6, 0.75, "sheet"), (1.7, 1.45, 1.3, "sheet"), (2.9, 1.4, 1.3, "sheet"), (3.7, 0.5, 0.7, "check"), (4.7, 0.62, 0.8, "sheet")])
+    for b, n in marks:
+        incis.lift(b, n, low)
 
 
 class Side:
@@ -1229,6 +1399,15 @@ class Side:
             n = hypot(b[0] - a[0], b[1] - a[1])
             a, b, doors = self.map(*b), self.map(*a), [(n - s, w, high, -angle) for s, w, high, angle in doors]
         self.h.inside(a, b, z0, z1, t, doors, face, back)
+
+    def screen(self, a, b, z0, z1, t, s, w, high, face="inside", back=None, ajar=(0, 0)):
+        """A partition with a glazed screen in it. s is the middle of the opening."""
+        if self.flip:
+            a, b, s, ajar = self.map(*b), self.map(*a), hypot(b[0] - a[0], b[1] - a[1]) - s, ajar[::-1]
+            face, back = back or face, face
+        path = Path.poly([a, b])
+        self.h.inner.wall(path, t, z0, z1, [rect(s, z0, w, high)], face=face, back=back or face, reveal="door")
+        self.h.screen(path, s - w / 2, s + w / 2, z0, high, t, ajar)
 
     def room(self, shape, *a, **k):
         self.h.room(self.shape(shape), *a, **k)
@@ -1451,6 +1630,7 @@ def type_b(h):
         side.inside((1.51, 5.9), (4.47, 5.9), Z, L, 0.41, face=wall, back="inside_d")
         side.inside((4.45, 5.9), (9.64, 5.9), Z, L, 0.10, [door(0.70, 60)], face=wall, back="inside")
         side.inside((4.45, 5.98), (4.45, 10.80), Z, 3.42, 0.40, [door(0.72)], face="inside", back="inside_d")
+        side.inside((4.45, 5.98), (4.45, 7.76), 3.41, L, 0.40, face="inside", back="inside_d")         # and on up to the ceiling of the high rooms
         side.inside((4.08, 7.35), (9.74, 7.35), Z, 3.42, 0.40, [door(1.83), door(4.98, 35)], face="inside")
         side.inside((6.55, 7.74), (6.55, 10.78), Z, l, 0.10, [door(2.55)], face="inside")
         side.inside((4.43, 9.80), (6.47, 9.80), Z, l, 0.10, face="inside")
@@ -1550,14 +1730,16 @@ def type_b1(h):
         side.wall([(7.0, 10.49), (7.0, 2.31)], 0.39, L - 0.05, hi, face="wall", back="inside")
         side.inside((7.40, 2.70), (7.40, 5.24), Z, L - 0.05, 0.40, face=wall, back="inside")
         side.inside((12.05, 0.42), (12.05, 5.24), Z, T, 0.40, face=other, back=wall)
-        side.inside((7.02, 4.85), (16.32, 4.85), Z, T, 0.40, [door(1.05, 68), door(5.55, -70)], face=wall, back="inside")
+        side.inside((16.32, 5.25), (7.02, 5.25), Z, T, 0.40, [door(3.75, 82), door(8.25, pick(-84, 80))], face="inside", back=wall)       # the doors open into the rooms
         side.inside((3.02, 6.52), (13.09, 6.52), Z, T, 0.10, [door(5.05), door(9.40)], face="inside", back=other)
         side.inside((13.12, 5.24), (13.12, 10.52), Z, T, 0.10, [door(0.68)], face=other, back=wall)
         side.inside((9.38, 6.60), (9.38, 10.52), Z, T, 0.10, [door(0.70)], face=wall, back="inside")
-        side.inside((7.46, 7.83), (7.46, 10.52), Z, L, 0.10, face="inside")
+        side.inside((7.46, 7.83), (7.46, 10.52), Z, T, 0.10, face="inside")
         side.inside((6.18, 7.83), (6.18, 9.72), Z, L, 0.10, face="inside")
         side.inside((6.16, 7.80), (9.30, 7.80), Z, L, 0.10, [door(0.70, 0, 0.76), door(2.55)], face="inside")
-        side.inside((4.85, 2.68), (4.85, 6.54), Z, L, 0.10, [door(1.90, 0, 1.70, 2.60)], face="inside", back=other)
+        side.inside((7.02, 7.80), (9.40, 7.80), L - 0.01, T, 0.10, face="inside")                       # and on up to the ceiling of the high rooms
+        side.inside((6.18, 6.60), (6.18, 7.84), Z, L, 0.10, [door(0.62, 0, 0.80)], face="inside")
+        side.screen((4.85, 2.68), (4.85, 6.54), Z, L, 0.10, 1.93, 2.92, 2.60, "inside", other, pick((0, 0), (0, 86)))
         q = whole.buffer(-0.40, join_style=2)
         room = lambda x0, y0, x1, y1, mat="tile", top=T, **o: side.room(q.intersection(box(x0, y0, x1, y1)), Z, top, mat, **o)
         room(0.2, 2.5, 4.75, 6.52, "tile_red", L)
@@ -1572,22 +1754,7 @@ def type_b1(h):
         room(9.38, 6.62, 13.02, 10.6, "tile_grey")
         room(13.12, 5.25, 16.3, 10.6, "tile_grey")
         put = side.place
-        h.table(*side.map(2.75, 4.5), Z, 1.55, 0.95, spread="sheet")
-        for x, y, a in ((2.3, 3.72, 0), (3.2, 3.72, 0), (2.3, 5.28, 180), (3.2, 5.28, 180), (1.6, 4.5, -90)):
-            put("chair", x, y, Z, a)
-        put("bed", 12.98, 8.6, Z, 90, 1.60)
-        put("bed", 16.25, 8.2, Z, 90)
-        put("bath", 7.60, 9.75, Z)
-        put("kitchen", 5.0, 6.64, Z)
-        put("sideboard", 11.62, 2.6, Z, 90, 1.6)
-        h.rugs(*side.map(9.5, 2.5), Z, 2.6, 1.9)
-        put("armchair", 9.3, 4.15, Z, 180, 0.74, 2)
-        put("armchair", 8.15, 2.3, Z, -80)
-        put("armchair", 10.7, 1.6, Z, 40)
-        h.table(*side.map(9.5, 2.5), Z, 0.75, 0.75, round_=True, high=0.55, mat="walnut")
-        put("cupboard", 15.2, 4.83, Z, 180, 1.3)
-        h.table(*side.map(14.2, 2.7), Z, 1.2, 0.7, mat="walnut")
-        put("chair", 14.2, 3.35, Z, 180, "walnut", "walnut")
+        furnish_b1(h, side, k, T, L)
         for x, y, rr in ((6.65, 0.36, 0.16), (6.3, 0.34, 0.13), (16.0, 0.05, 0.13)):
             h.pot(*side.map(x, y), Z - 0.004, rr)
         h.chimney(*side.map(6.7, 7.4), lo, 0.62, 0.42, 1.0)
@@ -1614,6 +1781,37 @@ def type_b1(h):
     f.slab(inner, 0.30, Z - 0.031, "tile")
 
 
+def furnish_b1(h, side, k, T, L):
+    """The sheet names no room of type B.1. It draws the range, the bath and two fitted wardrobes, so the two rooms with a wardrobe are bedrooms,
+    the round end behind the glazed screen is the dining room, and the square front room beside the hall is the sitting room."""
+    put, wood = side.place, "walnut"
+    put("fitted", 12.05, 2.92, Z, -90)
+    put("fitted", 15.38, 5.25, Z, 0)
+    # Bedrooms
+    put("fine_bed", 16.25, 2.72, Z, 90, 1.64, seed=4 + k)
+    put("fine_bed", 9.40, 7.70, Z, -90, 0.92, seed=7 + k)
+    put("fine_bed", 9.40, 9.70, Z, -90, 0.92, seed=11 + k)
+    put("fine_bed", 16.25, 8.35, Z, 90, 0.92, seed=15 + k)
+    put("cupboard", 13.00, 8.60, Z, 90, 1.30)
+    h.table(*side.map(13.95, 10.10), Z, 1.10, 0.62, mat=wood)
+    h.table(*side.map(15.05, 4.52), Z, 1.00, 0.44, mat=wood)
+    # Sitting room: a wireless on a low cabinet
+    put("sideboard", 10.62, 4.83, Z, 180, 1.30, 0.42, 0.72, doors=2)
+    h.radio(*side.map(10.62, 4.62), Z + 0.72, 180)
+    # Dining room
+    h.table(*side.map(2.72, 4.50), Z, 1.80, 0.94, spread="sheet")
+    put("sideboard", 3.42, 6.28, Z, 180, 1.55)
+    # Kitchen: the range and the sink stand against the pantry, as drawn, and a table opposite
+    put("kitchen", 6.07, 8.66, Z, 90, 1.9, bool(k))
+    h.table(*side.map(3.46, 8.95), Z, 0.72, 1.06)
+    put("chair", 4.02, 8.80, Z, 86)
+    put("chair", 3.52, 8.12, Z, 4)
+    h.dishes(*side.map(3.44, 9.05), Z + 0.76)
+    put("shelf", 4.35, 6.63, Z + 1.52, 0, 0.90)
+    put("bath", 8.58, 10.48, Z, -90)
+    arredi.villa_b1(h.group, Z, side, k, T, L)
+
+
 # Sites, gardens and views -----------------------------------------------------
 
 FLIP_B, FLIP_B1 = (lambda q: affinity.scale(q, -1, 1, origin=(17.0, 0))), (lambda q: affinity.scale(q, -1, 1, origin=(16.5, 0)))
@@ -1633,12 +1831,12 @@ LAND = {
                      gates=[(8.85, -4.9, 1.4), (25.15, -4.9, 1.4)], paths=both(FLIP_B, box(7.95, -5, 9.75, -0.9)),
                      walls=[[(4.2, -4.7), (4.2, -0.2)], [(29.8, -0.2), (29.8, -4.7)]], backs=[[(40.2, 26.5), (-4.75, 26.5)]],
                      planted=[box(-5, -5, 39, 5)], strips=[box(-4, 14, -1.6, 26), box(3, 23.6, 31, 26)]),
-    "villa-03": dict(plot=[(-6.1, -2.5)] + curve((-3.5, -2.5), 2.5, 180, 270, 6)[1:] + [(38.4, -5.0), (38.4, 29.8), (-4.4, 32.8)],
-                     fence=[(-4.4, 32.8), (-6.1, -2.5)] + curve((-3.5, -2.5), 2.5, 180, 270, 6)[1:] + [(38.4, -5.0)],
-                     foot=lambda: unary_union([area(OUT_A), TERRACE_A, box(0, 13.2, 1.8, 15.7), box(5.5, 16.8, 9.45, 18.0), box(9.4, 10.5, 10.7, 13.2), box(22, 8.7, 26.7, 10.9)]),
-                     gates=[(17.30, -5.0, 1.5), (-5.45, 14.3, 1.5)], paths=[box(16.35, -5, 18.25, 0.3), box(-6.2, 13.35, 0.3, 15.25)],
-                     walls=[[(28.4, -4.8), (28.4, 0.0), (26.8, 0.0)], [(-5.2, 17.1), (-0.4, 17.1)]], backs=[[(38.4, -4.8), (38.4, 29.8), (-4.4, 32.8)]],
-                     planted=[box(-7, -6, 28.2, 16.9)], strips=[box(29.2, -5, 39, 1.2), box(35.8, 1.2, 39, 30), box(10, 28.6, 34, 33)]),
+    "villa-03": dict(plot=[(-6.1, -2.5)] + curve((-3.5, -2.5), 2.5, 180, 270, 6)[1:] + [(38.2, -5.0), (37.6, 30.1), (-4.4, 32.8)],
+                     fence=[(-4.4, 32.8), (-6.1, -2.5)] + curve((-3.5, -2.5), 2.5, 180, 270, 6)[1:] + [(38.2, -5.0)],
+                     foot=lambda: unary_union([area(OUT_A), TERRACE_A, box(0, 13.2, 1.8, 15.7), box(5.5, 16.8, 9.9, 18.0), box(9.4, 10.5, 10.7, 14.7), box(22.2, 8.6, 26.72, 11.0), box(26.7, 0, 27.84, 2.5)]),
+                     gates=[(17.52, -5.0, 1.75), (-5.45, 14.3, 1.5)], paths=[box(16.65, -5, 18.41, -1.0), box(-6.2, 13.35, 0.3, 15.25)],
+                     walls=[[(28.05, -4.8), (28.05, 0.0)], [(-5.2, 17.1), (0.7, 17.1)]], backs=[[(38.1, -4.6), (37.5, 30.0), (-4.3, 32.7)]],
+                     planted=[box(-7, -6, 27.8, 16.9)], strips=[box(29.4, -5, 39, 1.0), box(34.6, 1.2, 39, 30), box(10, 27.6, 34, 33), box(28.9, 4.0, 33.2, 24.0)]),
     "villa-04": dict(plot=[(-8.0, -2.4)] + curve((-5.4, -2.4), 2.6, 180, 270, 6)[1:] + curve((39.3, -2.4), 2.6, 270, 360, 6) + [(43.4, 26.6), (-6.7, 26.6)],
                      fence=[(-6.7, 26.6), (-8.0, -2.4)] + curve((-5.4, -2.4), 2.6, 180, 270, 6)[1:] + curve((39.3, -2.4), 2.6, 270, 360, 6) + [(43.4, 26.6)],
                      foot=lambda: unary_union([area(OUT_B1), box(12, -0.3, 21, 0.5)] + both(FLIP_B1, box(3.95, 0, 7, 2.3), box(0.2, 6.7, 2.7, 10.1))),
@@ -1664,6 +1862,8 @@ def garden_shapes(key):
 
 def garden(h, key):
     """Fences, gates, walks and beds. Positions from sheet 28, details inferred."""
+    if key == "villa-03":
+        return garden_a(h)
     g = LAND[key]
     plot, foot = Polygon(g["plot"]), g["foot"]()
     pts = g["fence"]
@@ -1683,7 +1883,7 @@ def garden(h, key):
 PLAN = {
     "villa-01": (type_a1, "Villa type A.1", 11, dict(joinery="5b6f62", blind="8f9b84")),
     "villa-02": (type_b, "Villa type B", 12, dict(wall="ede6d6", joinery="e4dccb", blind="6f8a78")),
-    "villa-03": (type_a, "Villa type A", 13, dict()),
+    "villa-03": (type_a, "Villa type A", 13, dict(joinery="93a18d", blind="a3ae97", rail="b9bfb4")),       # pale greens that survive on sister houses
     "villa-04": (type_b1, "Villa type B.1", 14, dict(wall="eee8dc", joinery="dfd8c8", blind="9c8a68")),
 }
 STREET = 7.4                              # half of the 14.8 m between the facing fences of types B and A
@@ -1695,6 +1895,8 @@ SITES = {
     "villa-03": site("villa-03", "03", (13.3, 10.1), (2638.688, -3752.037), 103.613, 5.3472, -3.6, 38.4, -5.0),
     "villa-04": site("villa-04", "04", (16.5, 5.45), (2690.382, -3796.004), -76.387, 4.4198, -5.4, 39.3, -5.0),
 }
+# The ground behind type A lies lower. These boxes reach in under the house and under the front garden, which stand on walls of their own.
+SITES["villa-03"].update(founded=True, front=[(8.0, 9.3, 39.0, 34.0, LOW_A), (20.8, 7.3, 39.0, 34.0, LOW_A), (25.0, -1.3, 39.0, 34.0, LOW_A), (26.6, -5.0, 39.0, 0.2, LOW_A), (-6.0, 15.8, 9.5, 34.0, LOW_A)])
 GARDENS = {key: garden_shapes(key) for key in LAND}
 AM = dict(day="1939-03-21", hour=8.25, sky="clear", stops=-0.7)       # lights the front of villa-03
 PM = dict(day="1939-05-21", hour=17.6, sky="clear", stops=-0.7)       # lights the fronts of the other three
@@ -1707,6 +1909,33 @@ VIEWS = {
     "a-window": dict(site="villa-03", at=(20.6, -6.4, 1.6), to=(24.2, 0.0, 2.15), lens=60, **AM),
     "a-living": dict(site="villa-03", at=(26.05, 0.85, 2.08), to=(19.6, 3.75, 1.52), lens=20, trim=3.0, **AM),
     "a-dining": dict(site="villa-03", at=(19.25, 1.05, 2.05), to=(25.4, 3.55, 1.50), lens=22, trim=3.0, **AM),
+    "a-kitchen": dict(site="villa-03", at=(25.12, 5.02, 2.15), to=(22.75, 8.15, 1.62), lens=20, trim=3.0, **AM),
+    "a-bedroom": dict(site="villa-03", at=(4.72, 4.86, 2.20), to=(4.30, 0.60, 1.62), lens=18, trim=3.0, **AM),
+    # The north flat of type A, room by room: eight views and two more of each place
+    "an-front": dict(site="villa-03", at=(12.8, -12.5, 1.6), to=(20.5, 0.0, 2.4), lens=28, **AM),
+    "an-front-2": dict(site="villa-03", at=(17.5, -7.8, 1.6), to=(18.3, 3.0, 2.0), lens=24, **AM),
+    "an-front-3": dict(site="villa-03", at=(34.0, -10.5, 1.6), to=(22.0, 2.0, 2.2), lens=30, **AM),
+    "an-porch": dict(site="villa-03", at=(18.6, -3.6, 1.65), to=(15.8, 4.5, 1.9), lens=26, **AM),
+    "an-porch-2": dict(site="villa-03", at=(10.25, 3.95, 2.15), to=(18.2, 4.5, 1.85), lens=22, **AM),
+    "an-porch-3": dict(site="villa-03", at=(16.0, -2.9, 1.6), to=(19.3, 0.4, 2.2), lens=40, **AM),
+    "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, **PM),
+    "an-yard-2": dict(site="villa-03", at=(22.62, 10.62, 2.15), to=(25.4, 8.5, 1.75), lens=24, **PM),
+    "an-yard-3": dict(site="villa-03", at=(28.6, 9.6, 0.4), to=(27.0, 0.0, 1.0), lens=28, **PM),
+    "an-hall": dict(site="villa-03", at=(16.62, 6.70, 2.12), to=(17.75, 3.4, 1.80), lens=18, trim=1.1, **AM),
+    "an-hall-2": dict(site="villa-03", at=(18.95, 6.38, 2.1), to=(13.5, 6.18, 1.95), lens=20, trim=0.5, **AM),
+    "an-hall-3": dict(site="villa-03", at=(14.33, 6.30, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.8, **AM),
+    "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.3, **AM),
+    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=0.5, **AM),
+    "an-living-3": dict(site="villa-03", at=(25.95, 4.1, 2.12), to=(20.4, 0.7, 1.65), lens=22, trim=1.5, **AM),
+    "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.3, **PM),
+    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=0.6, **PM),
+    "an-kitchen-3": dict(site="villa-03", at=(24.6, 7.95, 2.12), to=(22.9, 4.9, 1.70), lens=20, trim=1.5, **PM),
+    "an-bedroom": dict(site="villa-03", at=(13.22, 6.52, 2.12), to=(9.9, 9.0, 1.35), lens=18, trim=1.3, **PM),
+    "an-bedroom-2": dict(site="villa-03", at=(9.75, 10.0, 2.12), to=(13.2, 7.0, 1.60), lens=20, trim=1.3, **PM),
+    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=0.9, **PM),
+    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=1.4, **PM),
+    "an-bath-2": dict(site="villa-03", at=(13.75, 10.3, 2.10), to=(15.0, 8.5, 1.30), lens=17, trim=1.5, **PM),
+    "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=1.3, **PM),
     # Type A.1, villa-01
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),

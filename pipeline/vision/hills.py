@@ -259,7 +259,11 @@ def surface():
     colour = t.mix(old, colour, attribute(t, "open"))
     b = t.shader(None, 0.95)
     t.links.new(colour, b.inputs["Base Color"])
-    broken = t.bump(times(t, crack.outputs[0], bare), 1.0, 1.5, t.bump(times(t, high, bare), 1.0, 0.45, bump))
+    # The mask controls strength. If it multiplies height, its own edge stands up as a dark lip around the stone.
+    slab = t.bump(high, 1.0, 0.45, bump)
+    broken = t.bump(crack.outputs[0], 1.0, 0.32, slab)
+    t.links.new(bare, slab.inputs["Strength"])
+    t.links.new(bare, broken.inputs["Strength"])
     # Humps a metre across tell from afar. Near by they would stand up like torn turf, and the soil's own grain takes their place.
     away = t.ramp(near, 1.0, 0.0)
     hump, knob = t.bump(fine.outputs[0], 0.8, 1.6, broken), t.add("ShaderNodeBump")

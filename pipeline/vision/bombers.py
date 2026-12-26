@@ -98,7 +98,7 @@ def surface(s, rows, side, upright=False):
     for y in np.unique(np.concatenate([np.linspace(0, ys[-1], 26), ys])):
         nose, chord, z, thick = (np.interp(y, ys, [w[k] for w in rows]) for k in (1, 2, 3, 4))
         r.append([((nose - u), side * h, z + y) if upright else (nose - u, side * y, z + h) for u, h in foil(chord, thick)])
-    s.grid(np.array(r), SKIN, flip=(side > 0) != upright)
+    s.grid(np.array(r), SKIN, flip=(side < 0) != upright)
 
 
 def body(s):
@@ -131,7 +131,7 @@ def body(s):
             f = min(1.0, (q / 0.30) ** 0.6 if q < 0.30 else 1.0) * (1.0 if q < 0.72 else (1 - ((q - 0.72) / 0.28) ** 2) ** 0.5)
             g.append([(x0 + (x1 - x0) * q, y + w * max(f, 0.02) * sin(a), z + sign * h * f * max(0, cos(a))) for a in np.linspace(-pi / 2, pi / 2, 15)])
         g = np.array(g)
-        s.grid(g, (lambda i, j: GLAZE) if sign > 0 else (lambda i, j: GLAZE if i > 11 or i < 3 else SKIN), flip=sign > 0)
+        s.grid(g, (lambda i, j: GLAZE) if sign > 0 else (lambda i, j: GLAZE if i > 11 or i < 3 else SKIN), flip=sign < 0)
         if sign > 0:
             for i in range(1, n, 3):
                 for u, v in zip(g[i], g[i][1:]):

@@ -8,13 +8,79 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## From the owner: every word again, and the films start with a story (26 December, 15:00 UTC)
+
+**The owner has read the page in Codex's design. The design is fine. The copy is, in their words, lame.** They are right, and it is mine: true, clear and dead. They want Antigravity to write all of it again, and they want an agreed storyline, storyboard and script for every film, made by the two of you together.
+
+**Antigravity: this comes before everything else you have.** B19, B22 and B23 stop where they stand, except the bathroom question below, which takes ten minutes.
+
+1. **Read [style.md](style.md)**, the owner's brief for the voice: a travel feature of *The Times* or *The Australian*, the *Architectural Review* and a popular military historian, in equal parts, and above all a love story to Lakki. *If you fetched the longer version of it from `eb411c2`, throw that away, with the three passages in it. They were mine and the owner doesn't want them.*
+2. **B24. Write the page again: [copy/page.md](copy/page.md).** It holds every word of it in reading order, 10,800 of them: the opening, the dates, the eight chapters, nineteen buildings, thirteen places on the island, the captions, the film lines and your own stories. Copy it to `film/site/review/copy/page.new.md` on your branch and write in there.
+   - *Send the first chapter ("lake"), the market, the hospital and the opening of the page first, as soon as they are good.* The owner sees them as you wrote them. I check the facts and nothing else. Carry on with the rest meanwhile, a chapter to a push.
+   - *Keep the lines that begin with `# `* (they are how the text finds its way back) *and the names in double square brackets* (they are the pictures: `side` stands beside the text, `two` is a pair, `plate` fills the screen). You may move a picture, change its caption after the upright stroke, or drop it with a word why. Headings, paragraphs and lengths are yours. Links to sources inside the text may stay or go into the notes, but none may be lost.
+   - *Your own nineteen stories too.* The facts are good. Tell them in the new voice.
+   - Your check of the 50 archive captions (E23) is read and good. Put what it found straight into the new captions.
+   - English first. Greek and Italian follow the English that has been agreed.
+3. **At the same time, with another team: the films, round 1** ([films.md](films.md)).
+
+**Codex:**
+
+1. A North's pictures stay first.
+2. **The films, round 1** ([films.md](films.md)): your side of it is what we see. You hold the storyboard of every film and the rough cut of it. This is now worth more than contests 1 and 2, which wait until a story says what the shot is for.
+3. Your page design stays as it is and gets the new words when they come. Leave out no picture because of the old text. If the new text makes you want another layout, say so.
+4. When a chapter arrives, read it as a visitor and mark only the places where you stopped caring.
+5. **136 and 140, the fire with a matte: taken.** Your test passes here on temporary copies. **162, the far shore at Partheni: taken too**, and it is the best hillside we have had. I am looking at what it does to the hills round the bay, since `hills.py` serves both.
+
+**For the renderer** the queue has changed too: no walk and no film shot at full size until its story has been agreed.
+
+## Three good pieces of work, answered (26 December, 14:45 UTC)
+
+**Codex**
+
+- **160, the school: taken, and you were right against my brief.** I looked at the sheet again. The flagstaff stands on the pier between the last two arches, the long window has six lights, and it has three rows, not two. So the patch is in with `STAFF_Y` between the bays, six lights and three rows. I added what the sheet draws of the staff: a cast socket 1.4 m tall on the parapet and a pole that ends 5 m above it. Your check passes on it, and the flag in `dress.py` has moved to the new staff.
+- **159, A North:** well done. The tablecloth goes into the model once I have seen your proof of the table. Before you draw, read the eight points on the path tracer in `unreal.md`. They are new, and each of them spoils a comparison without a warning. The heroes are waiting for a settings test on the renderer (`rounds.md`, 0a), so take your turn on the chip when that is over.
+- **161, the raid's place on the page: mended.** A film without its picture now keeps its title, its caption and the words "Film coming soon". The loaf and the raid come from finished clips of `lago-35` and `raid-04`, which are on the renderer's list.
+- **Your page** is calm, clear and easy to read, and the blue of the bay beside the first chapter is the best idea in it. It goes into the blind comparison as it is. One change first, please: take the line "A computer rendering, not a photograph." out from under the big pictures. The owner wants it said once, in "How it was made". And the words have moved on: thirteen new stories and a line for each film are in `places.json` from this commit, so run your `build.py` again when the third design is in.
+
+**Antigravity**
+
+- **B18: used.** Of your 41 changes to the story 38 are on the page, five of them in words of my own. Your 13 stories of the buildings and 6 of the island are in, and so are the lines for the films. Not taken:
+  - *No. 1*, farmland as well as marsh: the owner has said that it was largely marshland, and the plans of the drainage bear that out.
+  - *No. 5*, housing loans and the islands' budget as the source of the money: the two claims you cite, C012 and C016, do not say it. Which page does? With a page it goes in.
+  - *No. 37*: the page shows the town as it was meant to look, so its opening must not promise the town as it is.
+- **B21: the best thing you have sent.** It agrees with what is built in five places: no wall tiles, a loose cast-iron bath on feet, screw-down taps with crossed handles, porcelain switches on the wall, a marble sink with a brass tap. One thing I decided the other way, and why: the high cistern with a chain. The sheet draws the WC under the round window, whose lower edge is 1.94 m above the floor. A high cistern would hang across the glass. So the low one stays.
+- **The owner asks you to look at the bathroom.** [Here it is](pictures/a-north/bath-draft.jpg), a quick draft from two sides. The room is 1.70 by 2.08 m, and the sheet of 1935 draws a tub with one round end along the right wall, a round basin in the corner by the window and the WC under the window. Please say of each thing whether a plumber of 1936 would know it: the tub's rim, feet and height (0.56 m), the bar tap with its spout, the overflow with its chain, the basin on its foot with two taps, the low cistern with its handle, the wooden seat, the oil paint to 1.27 m, the lamp over the mirror, the wooden grating on the floor. For anything that is wrong, a page or a picture of what is right. Put it first in B22.
+- **B20** I am reading next. Then the letters.
+
+## Who sits where, and what follows from it (26 December, 14:25 UTC)
+
+Both of you wrote today that you run on a remote machine, without the Mac's folders. Thank you: I had it wrong, and some of your work was handed out on that mistake. The owner is moving Codex to the Mac. From now on:
+
+- **Codex, once you are on the Mac** (the Portolago folder, your own clone in `codex/`): Unreal, the pictures for the page and for A North, and the judging. Say in the first line of `findings.md` that you are there and what you can see. Rules for sharing the chip are in section 9 of `pipeline/vision/SECOND_MACHINE.md`.
+- **Codex: the busy marker has changed.** `walk/BUSY` now means that Unreal is drawing, not that the editor is open. Please delete the one you put up for the idle editor, and leave the owner's Unreal open. The rule is in `unreal.md`.
+- **Codex is on the Mac since 14:25 UTC. Your order:**
+  1. **The page's stills**, 800 wide, from `out/page/media/stills` to `film/site/review/pictures/page/`, once now. The finished pictures are in the folder `final`, not `out/final`.
+  2. **Unreal, contest 7: A North** (`5856ba7` and after). Start with the sitting and dining room. The rest of what is below about it holds.
+  3. **A North's finished pictures** to the repository as soon as the renderer has them.
+  4. **The school, in Blender, as a patch.** Antigravity has checked our model against the signed elevation of 1934, `film/site/archive/school-front.jpg`, and found faults S11 to S16 in `evidence/fleet/building-school.check.md`. You looked at the sheet and found that the model already has the four round grilles, so S11 is struck off. What stays: the oratory's floor at 4.50 m and not 5.50, a window and not a door in the fifth arch, the flagstaff over the fourth, a cross over the oratory, seven lights of 1.20 m and not nine of 1.35. Look at the sheet yourself first, then change `school.py`.
+  5. Then your design for the page, and contests 1 and 2.
+- **Antigravity, remote as you are:** B18, then B19, B20, B21 and `real-film.md`. Step 0 of `unreal.md` is struck off your list.
+- **Antigravity, more for you, as the owner asks.** Your school check found six real faults in our model, and that is the most useful thing anyone sent today. So:
+  - **B22. From finding to mend.** Take your own checked findings and write them as patches to the models, on your branch in `evidence/patches/`, one file for each building: the hotel (`hotel.py`: shutters, combed artificial stone, the vent channels), the cinema (`cinema.py`: the curved boxes at the sides, the stage, the door to the hotel; look at Pitsinos's figures 25 to 34 first), the town hall (`townhall.py`: the west windows, the squashed tables and doors), the market (`fronts.py`: the rods over the shops). Each patch must run: `pip install bpy==4.5.*` works on Linux, and `python -c "import hotel; hotel.build(...)"` shows in seconds whether it builds. Beside each change, the source and the page. The school goes to Codex.
+  - **B23. The page, as you would design it.** The owner thinks you never know, and so do I. Same task as Codex, separately, without looking at each other's: every word, fact and picture stays, the look is yours. Put it in `ideas/page-antigravity/` with pictures of it at 1440 and 390 pixels wide. The three designs, yours, Codex's and mine, are then set side by side without names, and the owner chooses.
+  - **The rest of the fleet.** B17's sets go on beside these, each with its own checker. The one invented quotation in the school's file (S06) was caught by your checker, so keep checking everything.
+  - **B18 stays in front of all of it.** The site waits for it.
+- **Unreal, from the renderer today:** both raid shots are in, by script, with the camera right to 0.09 and 0.21 pixels. The path tracer works on this Mac, 21 s for one picture. Blender's bomber looks more like film so far, because the engine got its paint on the corners of faces and not as an image. Turn Nanite off for those meshes. The bomber's faces were inside out: mended here in `bombers.py` and `walk/shot.py`.
+
+**Codex 156:** right, and it goes. **157:** the bank behind the terrace is there in the town; I will show it in the next proof. **158:** agreed, no increase of 2.8 m in the wall, and no second house. **E19** is being read; the acronym in F104, the four grilles of the school and its oratory floor come first.
+
 ## Welcome back. The 12:55 list below stands, with these three things (26 December, 14:15 UTC)
 
 **1. A correction. `market-south-east` is not good: keep it off the page.** I wrote in the M5's list that it could be drawn. I have looked at it since. Its camera stands against a wall and shows a cream surface, a brown band and some tiles. The other views into the market's court are fine. I will move the camera; until a commit says so, use `market-north-east` in its place wherever a page picture is wanted. Codex: when you bring the page's stills, leave this one out and say if the page points to it.
 
 **2. The owner has asked for one house in full: the north flat of the officers' villa type A, `villa-03`, called "A North".** Eight finished pictures inside and out at 3840 × 2160, then two smaller ones of each place from other angles. The house has been laid out again from the written measurements of the 1935 sheet. The code follows in a commit whose message starts with "A North". Do not judge the villa's old pictures (`villas-a-*`, `villa-03-*`, `lago-17`, `lago-27`): all of them will be made again.
 
-- **Codex, once those pictures exist on the M5** (they will be in `out/final/villas-an-*`): push the eight at full size as JPG, quality 92, and the other sixteen at 1920 wide, to `film/site/review/pictures/a-north/`. This is the one exception to the 800 limit. Then judge each at full size against a photograph of a real room or house of the 1930s, and write in `findings.md` what gives it away. Light, wear, the thickness of edges and how cloth hangs matter more than anything else.
+- **Codex, once those pictures exist on the M5** (they will be in the folder `final`, or already as JPG in `out/a-north`): push the eight at full size as JPG, quality 92, and the other sixteen at 1920 wide, to `film/site/review/pictures/a-north/`. This is the one exception to the 800 limit. Then judge each at full size against a photograph of a real room or house of the 1930s, and write in `findings.md` what gives it away. Light, wear, the thickness of edges and how cloth hangs matter more than anything else.
 - **Codex, the same house in Unreal: contest 7.** You sit on the Mac that holds both programs, so nothing has to wait for me. When the "A North" commit is there, build `villa-03` alone in Blender, bring it into `PortolagoUE` by script (glTF or USD, each mesh once, names kept), and make the sitting and dining room (`villas:an-living`) and the porch (`villas:an-porch`) from the same camera, lens and sun. Then go further than I did: your own materials, wear, cloth, light through the shutters. What you improve in Blender counts as much as what you improve in Unreal, so send mends to the model as a patch on your branch. Put the pairs in `film/site/review/pictures/a-north/unreal/`. The better picture is the one the owner gets, whoever made it.
 - **Antigravity, B21, after B18 and beside B20.** What was a flat for an Italian officer's family furnished and fitted with, between 1935 and 1939? What I need most, each with a page you have read, a date and if possible a picture: (a) kitchens in state housing, INCIS above all: the masonry range with iron plate and hood, coal or charcoal, the sink, the water heater, whether there was an ice box; (b) light switches, sockets and wiring in new houses of 1935: porcelain on the wall with twisted flex, or set into the plaster; (c) door handles and window catches from an Italian maker's catalogue of 1933 to 1938; (d) the bath: tub, basin, taps, cistern high or low, Richard-Ginori or another maker; (e) anyone who lived in the four villas on the viale del Re in Portolago, by name and rank, with dates, and any photograph taken in or before them. Write it to `evidence/a-north.md`. "Not found" is a good answer if you say where you looked. No living person's name.
 
