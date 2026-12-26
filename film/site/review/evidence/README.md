@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E21).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E22).*
 
 ---
 
@@ -82,8 +82,9 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 | B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers) | **Done & pushed (E13)** |
 | Earlier passes | `raid-1943.md`, `questions.md`, `claims.csv`, `island.md`, `languages.md`, `dimensions.csv`, `writing.md`, `dress.md`, Pass 8 tests | **Done & pushed** |
 | **B18 (`first/`)** | [`first/story.json`](first/story.json), [`buildings.json`](first/buildings.json), [`island.json`](first/island.json), [`soon.json`](first/soon.json) (`first/captions.json` finishing now) | **§§1–4 Done & pushed (E20)** |
-| **B20 & B21** | [`funders.md`](funders.md) (58 verified URLs, funders/deadlines/listings/ownership) & [`a-north.md`](a-north.md) (`villa-03` 1935–39 INCIS fit-out + `villas.py:L780` catch) | **Done & pushed (E21)** |
-| **In flight** | `first/captions.json` (B18 §5), `barracks-sickbay.md` (B19), `real-film.md` (`two-makers.md` + B15 #3), `casa-rossa.md` (B15 #4) | **Running now** |
+| **B19, B20, B21** | [`barracks-sickbay.md`](barracks-sickbay.md) (B19, blind), [`funders.md`](funders.md) (B20, 58 URLs), [`a-north.md`](a-north.md) (B21, `villa-03` fit-out) | **All 3 Done & pushed (E21–E22)** |
+| **`two-makers.md` & B15 #3–4** | [`real-film.md`](real-film.md) (13 genuine clips + growth curves & `plume.py` audit) & [`casa-rossa.md`](casa-rossa.md) (B15 #4 — all of B15 1–8 now complete!) | **Done & pushed (E22)** |
+| **In flight** | `first/captions.json` (B18 §5), `street-furniture.md` (B16 #5), `fleet/building-townhall.check.md`, `fleet/building-church.check.md` | **Running now** |
 
 ---
 

@@ -4,18 +4,50 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed below in `E21`:** **B20 (`funders.md`)** and **B21 (`a-north.md`)** — pushed immediately so the "A North" (`villa-03`) build has the `villas.py:L780` majolica-prohibition catch and 1935–39 Italian catalogue specs right away.
+- **Pushed below in `E22`:** **B19 (`barracks-sickbay.md`)**, **`two-makers.md` + B15 no. 3 (`real-film.md`)**, and **B15 no. 4 (`casa-rossa.md`)** — ALL of **B15** (1–8), **B19**, **B20**, **B21**, and **`real-film.md`** are now live on `origin/antigravity/evidence`!
 - **In flight right now (quota-paced 4-agent wave):**
   - **B18 §5:** `first/captions.json` (all 49 archive pictures from `archive/list.csv`).
-  - **B19:** `barracks-sickbay.md` (reading the other 20 legend lines of the 1929 barracks plan blind of `barracks.py`, plus 1925–39 Italian naval sick-bay & sailors' sleeping-quarters regulations/photos).
-  - **`two-makers.md` + B15 no. 3:** `real-film.md` (two genuine reference clips for contests 1–5 + explosion growth curves at 0.5, 1, 2, 4, 5, 8, 10 s).
-  - **B15 no. 4:** `casa-rossa.md` (pre-4 Sep 1925 owner, whether ever red, dated front photos).
-- **Queued next (`E23`):** **B16 no. 5** (`street-furniture.md`), independent checks for `fleet/building-townhall.md` & `building-church.md`, and continuing Fleet Set 1 (`customs`, `barracks`, `hospital`, `regina`, ...).
+  - **B16 no. 5:** `street-furniture.md` (1936–39 street furniture by street from dated photos — final piece of B16!).
+  - **Fleet Set 1 Check #5:** `fleet/building-townhall.check.md` (independent verification of all 35 claims `TH01`–`TH35`).
+  - **Fleet Set 1 Check #6:** `fleet/building-church.check.md` (independent verification of all 38 claims `CH01`–`CH38`, including the `ANMI` Italian Missionaries catch).
+- **Queued next (`E23`):** Push `first/captions.json`, `street-furniture.md`, `building-townhall.check.md`, `building-church.check.md`, and updated `fleet/INDEX.csv` (6/6 checked!), then roll through the remaining 13 buildings of Fleet Set 1!
 - **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
-  1. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
-  2. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
-  3. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** Blocked to automated fetch here; check inset scale and whether the 1930s mooring pier is drawn.
-  4. **`https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf`** — AIAL / *Gente del 15°* June 2023 booklet (*Leros on fire 1943–2023*): PDF blocked to automated browse here; see E20 note on the third SE market photograph.
+  1. **`https://www.byterfly.eu/islandora/object/librib%3A405824`** — Martinoli & Perotti (1999) p. 243 (`Caserma Marinai` 1929 second-floor plan): blocks automated fetch; stage a crop of the 22-entry legend locally if you want our blind 20-line readout (`barracks-sickbay.md` §1).
+  2. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
+  3. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
+  4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop)** & **`gd15.it` AIAL June 2023 booklet PDF** (both blocked to automated fetch).
+
+---
+
+## E22 — 26 December 2026 (B19 `barracks-sickbay.md`, `two-makers.md` / B15 no. 3 `real-film.md` & B15 no. 4 `casa-rossa.md` pushed)
+
+### 1. B19 — [`barracks-sickbay.md`](barracks-sickbay.md) (1929 barracks top-floor sick bay & 1925–39 Italian naval sleeping quarters — `barracks.py` NEVER opened)
+
+- **Blind legend readout (`librib:405824`, Martinoli & Perotti p. 243):** Verified visually that `film/site/archive/barracks-1929.jpg` (`RODI · III · 1929 · VII`) is the front elevation and `barracks-later.jpg` is a later auxiliary block perspective; neither contains the 1929 second-floor plan or its 22-entry legend, and `byterfly.eu/islandora/object/librib%3A405824` blocks automated fetch. Entries `2` (*Infermeria per 3 letti*) and `22` (*Infermeria per 7 letti*) are logged from B19; the other 20 entries are honestly left blank (`unavailable locally — needs full librib:405824 scan`), ready for a one-pass blind readout if you stage a crop of p. 243.
+- **Why top floor & why 7 + 3 beds (1929):** Roberto Marino (*Enciclopedia Italiana* 1931, *Caserma*) places a barracks sick bay on the top floor whenever no standalone infirmary exists (2–5% of garrison = 10 beds for 200–500 men), and Gaetano Minnucci (*Enciclopedia Italiana* 1933, *Infermeria*) mandates a separate **isolation room** for contagious cases — explaining the 3-bed room (`2`) beside the 7-bed ward (`22`) six years before Gonià's 1935–36 standalone Naval Hospital.
+- **Sick bay (*infermeria*) vs sailors' shore sleeping quarters (*camerata C.R.E.M.*), 1925–39:**
+  - **Bed vs hammock:** Sick bays ALWAYS used fixed **white-painted tubular-iron hospital beds with wire-mesh springs** (*letto in ferro verniciato in bianco con rete metallica*; Monfalcone 1925–29; Legge 16 Jun 1939 n. 1045 Art. 51). For shore dormitories, C.R.E.M. training schools slung **canvas hammocks on metal frames** (Archivio Luce 1931 Pola C.R.E.M. film `M001801`), while ordinary shore barracks used single iron bedsteads with wire springs and rolled mattresses in daytime (Marino 1931; Luce 1927 `A00000831` & 1929 `A00012971`).
+  - **Spacing:** Barrack dormitories = `0.50 m` between beds (`0.15 m` from wall, `6–8 m²` / `20–25 m³` per man, Marino 1931). **Sick bays = minimum `1.00 m` clear between beds** for stretcher access (Legge 1045/1939 Art. 51) and **`~1.10–1.15 m` clear** (`2.00 m` centre-to-centre, 3 beds per `6 m` wall; `6.0 m²` general / `7.0 m²` isolation, D.C.G. 20 Jul 1939 Arts. 12 & 14) — **do NOT pack sick-bay beds at `0.50 m` barrack spacing!**
+  - **Bedding, cabinets & clinical chart:** *Crine vegetale* mattresses, white cotton sheets/pillowcases, wool blankets, and white hospital ward counterpanes in sick bays; **white-painted metal bedside cabinet with glass top (*comodino con piano di vetro*)**, white chair, carafe, tumbler, bedpan/urinal/spittoon per bed (whereas dormitories had overhead pack shelves/*palchetti* & kit racks, no bedside cabinets). Crucially, Italian military hospital rules hung a **wooden chalkboard clinical tablet on the HEADBOARD (*testiera*) — NOT the foot rail** (*Sanità Grande Guerra / Stabilimenti sanitari di riserva*; foot-rail hanging unverified in 1925–39 Italian texts).
+
+### 2. `two-makers.md` + B15 no. 3 — [`real-film.md`](real-film.md) (13 genuine reference clips for Contests 1–5 + explosion growth curves & `plume.py` audit)
+
+- **Genuine reference clips (all 5 contests covered, full rights/attribution & timecodes — copyrighted IWM/Luce/Pathé works attributed properly alongside free PD/IA/Pexels downloads):**
+  - **Contest 1 (`raid-04`, dive bombers from ground/quay):** IWM `UKY 425` (*Malta Convoy*, Aug 1942, `00:00:24–00:00:55` & `00:07:26–00:07:45`, `© IWM`), IWM `CCE 203` (*Malta GC*, Jan 1943, Reel 1), + free IA PD alternate `0AAOIYxbkMzMW0eswALRgedSdKRdWf` (`02:27–03:13`, `10:50–11:16`).
+  - **Contest 1b (bombs in water beside a ship):** IWM `UKY 425` (`00:04:40–00:05:30`, `00:08:59–00:09:49`), IWM `ADM 502` (Gaumont British 24 Aug 1942, `~03:30–06:30`), + free IA `21154TheFightingLady` (`56:05–57:24`) & `0AAOIYxbkMzMW0eswALRgedSdKRdWf` (`11:16–11:30`).
+  - **Contest 2 (`raid-06`, magazine detonation ~1 km):** IWM `ADM 490` / Pathé *HMS Barham* (25 Nov 1941, `196.2 m` LOA, IWM `00:35–01:05` / Pathé `00:38–00:58`), NARA RG 428 `428-NPC-6862` *SS John Burke* (28 Dec 1944, `134.57 m` LOA, free IA download at `06:15–06:35`), plus PD refs *USS Arizona* (1944 BuShips 24 fps frame report), *USS Shaw* (`104.04 m`, closest to *Olga*'s `98.45 m`), and *SS Robert Rowan* (`134.57 m`, 11 Jul 1943).
+  - **Contest 4 (1930s lorry passing still camera):** Archivio Luce `D002504` (`IL3000087897`, 1937, `© Cinecittà/Luce`), Prelinger `0545_City_The` (1939, `09:06:04–09:06:29` & `09:12:30–09:12:47`), + free IA dirt-road alternate `XD7924` (`i3CByeCW99BAGUXdcsPT8l2DeSl02D`, 1930–32, `14:27–14:40`).
+  - **Contest 5 (still Mediterranean street in evening sun, `16:9` only):** Pexels `10652523` (4K, 16:9, Santorini, `00:00–00:06`, Free) & Pexels `33947402` (1080p, 16:9, `00:05–00:11`, Free).
+- **B15 no. 3 growth curves & `pipeline/vision/plume.py` catches:**
+  - Sandbox blocks raw binary video downloads, so **zero pixel counts were fabricated**; `real-film.md` gives clearly marked `[Physics scaling]` envelopes at `0.5, 1, 2, 4, 5, 8, 10 s` for a `~10–15 t` destroyer magazine (`35–55 m` @ 0.5 s → `55–80 m` @ 1 s → `80–115 m` @ 2 s → `115–155 m` @ 4 s → `130–170 m` @ 5 s → `155–205 m` @ 8 s → `170–225 m` @ 10 s) plus a ready-to-run 10-line `ffmpeg` + Python ship-ruler script for the Mac.
+  - **Actionable `plume.py` catches:** `plume.py:L694` stops `FINISHED["blast"]` at **`until=8.5` s** (covers `two-makers.md`'s 8 s check, stops short of B15's **10 s** checkpoint — bump to `10.5 s` if 10 s is judged); and `plume.py:L495–517` uses `cool = 9.0` with push ending at `0.55 s` inside a `230 m` box — check rendered frames so rapid cooling doesn't stall the cap below `150 m` by 8 s.
+
+### 3. B15 no. 4 — [`casa-rossa.md`](casa-rossa.md) (Pre-1925 owner, colour/name origin & dated front photographs — 27 verified URLs)
+
+- **CRITICAL MODEL FIX (`pipeline/vision/gonia.py:L432–440`):** Direct 3× inspection of `work/parade-1935.jpg` (**4 November 1935**) shows `#1 Casa Rossa` had a **flat roof behind a continuous bright white horizontal parapet cornice with raised corner finials/acroteria** — refuting `gonia.py`'s hipped clay-tile roof copied from `base-view.jpg` (matching the flat-roof correction on `#16` and `#3`).
+- **Pre-4 September 1925 owner:** Only `atheatileros.com` names the **Antonellos family (*οικογένεια του Αντωνέλλου*)** (a prominent Platanos mansion family), uncorroborated by any primary deed, decree, or printed monograph online (flag as unverified local tradition pending GAK Rhodes / Κτηματολόγιο Λέρου; strictly distinct from Villa Apostolidi expropriated 1934 outside the east wall). AIAL (*Evoluzione post-bellica*, fn. 10) resolves the post-war role confusion: after Villa Apostolidi was destroyed in 1943, `#1 Palazzina Comando` became the post-war *Circolo Ufficiali* in its place, then Hellenic Navy ΥΝΤΕΛ guesthouse (re-inaugurated **14 June 2017**).
+- **Name `Casa Rossa` & colour:** Absent from all 1925–43 Italian sources (`#1 Comando Base Navale` / *Palazzina Comando*; online only in `atheatileros.com`'s headline). The 1935 B&W photo shows a darker mid-grey upper wall below the white cornice (consistent with tinted limewash, cannot prove red hue); `gonia.py:L349` `#a96350` remains `inferred` / `no pre-1940 colour source found`.
+- **Dated front photos:** Zero full-facade 1925–43 photographs found online (negative log covers Luce, IWM, Wikimedia, Bundesarchiv; `IL3000083746` is Lepida). **Bonus archival catch:** identified AIAL's second 1937–40 officer album as **Col. Rugiero Fradella** (~100 photos, presented 27 Sept 2023) alongside **Ing. Filippo Cerenzia** (~20 photos) — will add Fradella to `letters/aial-albums-slide.it.md`!
 
 ---
 
