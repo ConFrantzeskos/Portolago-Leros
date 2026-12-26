@@ -1710,7 +1710,7 @@ VIEWS = {
     # Type B, villa-02
     "b-front": dict(site="villa-02", at=(-2.0, -14.5, 1.6), to=(14.0, 2.0, 2.4), lens=32, **PM),
     "b-square": dict(site="villa-02", at=(17.0, -17.5, 1.7), to=(17.0, 0, 2.6), lens=25, **PM),
-    "b-door": dict(site="villa-02", at=(8.85, -6.4, 1.6), to=(8.0, 2.0, 2.2), lens=45, **PM),
+    "b-door": dict(site="villa-02", at=(10.2, -5.4, 1.6), to=(10.2, 2.0, 2.05), lens=36, **PM),
     "b-curve": dict(site="villa-02", at=(3.2, -7.2, 1.6), to=(1.9, 1.6, 2.2), lens=50, **PM),
     # Type B.1, villa-04
     "b1-front": dict(site="villa-04", at=(-3.0, -14.5, 1.6), to=(13.5, 2.0, 2.4), lens=32, **PM),

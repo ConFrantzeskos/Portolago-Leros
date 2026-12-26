@@ -90,6 +90,7 @@ class Kit:
 
     def __init__(self):
         self.v, self.f, self.m, self.n, self.looks = [], [], [], 0, []
+        self.laid = []          # where a cloth or skin lies flat: the first point and, for each from there on, its place on the cloth in metres
 
     def slot(self, look):
         if look not in self.looks:
@@ -160,6 +161,7 @@ class Kit:
         self.v += [move(v) for v in other.v]
         self.f += [tuple(i + self.n for i in q) for q in other.f]
         self.m += [slots[i] for i in other.m]
+        self.laid += [(n + self.n, a) for n, a in other.laid]
         self.n += other.n
 
     def slab(self, points, a, b, look, axis=1):
@@ -206,6 +208,11 @@ class Kit:
         for k in self.looks:
             m.materials.append(k)
         m.polygons.foreach_set("material_index", self.m)
+        if self.laid:
+            flat = np.zeros((self.n, 3), np.float32)
+            for n, a in self.laid:
+                flat[n:n + len(a)] = a
+            m.attributes.new("laid", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", flat.ravel())
         b = bmesh.new()
         b.from_mesh(m)
         bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)

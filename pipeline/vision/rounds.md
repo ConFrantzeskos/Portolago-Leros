@@ -14,6 +14,21 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
+## New: air, and hills that carry what really grows on them
+
+Measured against photographs of Leros, the bushes on our hills were four times too dark for the rock beside them, twice too big, and of the wrong kind. Real slopes are a close carpet of low thorn and thyme, grey-brown and olive, with stones all through it and only a little dark mastic. There was also no air between the camera and a hill two kilometres off. Both are put right:
+
+- `phrygana.py` makes the thorn, thyme and spurge leaf by leaf. `stage.carpet` sows them on the island, `hills.py` round the bay.
+- `veil.py` puts air in front of every material, bluer and paler with distance, in the colour of the sky that is set. It costs no memory and almost no time. The raid switches it off, because `layers.py` lays its own between the clouds.
+- Bare limestone has cracks, broken faces and lichen.
+- Rubble on a curved wall now follows the curve. That was the comb you found in the cemetery's wall, and you had the cause right.
+- The free ends of the walls at Merikia have corner stones.
+- The two smudges on Lepida's stair are the shadows of the lamp's own globes. They stay.
+- The town hall has a scar where its seaward wing was lost. It shows in `lago-36b` and nowhere else.
+- Sandbags are wrapped in a scan of real jute, so **fetch once more** with the command in section 4 of `SECOND_MACHINE.md`.
+
+**Every outside picture made before this is out of date, on the island and in the town.** Do the thirteen island places again first, all views, at the settings you used for the last set. They need no new town.
+
 ## The town has been dressed and furnished
 
 This arrived after the build you may be working from. Pull, and build the town again as in section 5 of `SECOND_MACHINE.md`, before any more walks. What is new:
@@ -94,7 +109,7 @@ Say, shot by shot: does anything on the quay stand in front of the ships, do the
 
 **C. The seven shots in full**, only when a line here says so: `width=2880 samples=256 step=1`. Allow some 45 GB of disk for the plates. With `step=1` each shot is also joined into a clip.
 
-`raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. The film now has 45 shots and is 6:51.
+`raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. Put `raid-04.mp4` there as well: the page takes its still from it. The film now has 45 shots and is 6:51.
 
 **D. The raid as one film for the page.** After C, or on the rough cut with `--draft` and `--size 960`. `film/short/raidsound.py` makes the sound of each shot, `raidcut.py` joins picture, sound and titles into `raid.mp4`, 89 seconds. The page has a place for it in the chapter on the war.
 
@@ -113,7 +128,9 @@ reelenv/bin/python repo/film/short/raidcut.py out/raid out/raid/sound out/media
 - `customs-rear`: the pipe over the brick panel stays. The air photograph of 1938 shows three pipes and the panel.
 - `villa-02-b-door`: the cap of the gate pier, close to the lens. The camera moves.
 - `film-33`: the new mastic should cure it. To be looked at again in the next town.
-- `hospital-2-doors`, `warehouse-25-flank`: being looked at.
+- `hospital-2-doors`: tips of the potted palms came through the wall behind the door. All potted plants now lean back into their rooms. Mended.
+- `warehouse-25-flank`: a bush stood against the lens. No bush grows within nine metres of a building now. Mended in the next town.
+- `casarossa-2-porch`, the pink block that came after the first repair: it is the foot of the arch, close to the lens, and right.
 - New: the far shore is no longer empty. Lepida's hangars and San Giorgio's barracks stand there, and the raid is filmed without the holiday flags of 1938.
 
 **Do not build a new town for this yet.** It is being built and looked at here first. A line will say so at the top of this part. The clouds and their light (A and A2), the island places and the walks in hand can all go on. The raid's rough cut (B) is worth more with the next town, so leave it until then.

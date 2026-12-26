@@ -487,7 +487,7 @@ def goods(o):
 
 
 def scene(view=None):
-    from village import castle, green, settle_in, village
+    from village import castle, green, settle_in, terraces, village
     s = stage.Stage(AT, TURN, title="Dogana")
     land = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 40), (-60, 40)])
     s.drown(Polygon([(-140, -140), (-20, -110), (30, -60), (90, -40), *[(x, y) for x, y in ((90, -8), *PIER, (-34, -34), (-60, -56))], (-90, -30)]))
@@ -516,6 +516,8 @@ def scene(view=None):
     poste.furnish(s, *poste.PLACE[0], LIFT + QUAY, poste.PLACE[1])
     settle_in(s, homes)
     castle(s)
+    if not post:
+        terraces(s)
     green(s)
     import boats
     way = s.group

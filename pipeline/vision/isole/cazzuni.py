@@ -33,8 +33,35 @@ HIGH = 1.52                                              # from the floor to the
 
 def colours():
     return dict(gun=M.paint("Naval grey-green", "666c5f", 0.42, 0.0), dark=M.paint("Gun grey, in shade", "4b5047", 0.5), steel=M.paint("Bright steel", "a9a69d", 0.24, 1.0), brass=M.paint("Brass", "b08d45", 0.25, 1.0), leather=M.paint("Leather pad", "4a2f20", 0.5),
-                cement=M.surface("Pit cement", "granular_concrete", "b0a48f", 0.5, 0.7, 0.004), lining=M.plaster("Pit lining", "a89b84", rough=0.93, grain=1.6, dust=0.5), deal=M.boards("Deal boxes", "wood_table_001", "9a8763", 0.6), shell=M.paint("Shell grey", "7d8378", 0.4), band=M.paint("Shell band", "9c3a2a", 0.4),
+                cement=M.surface("Pit cement", "granular_concrete", "b0a48f", 0.5, 0.7, 0.004), lining=M.plaster("Pit lining", "a89b84", rough=0.93, grain=1.6, dust=0.5), deal=M.timber("Chest boards", "7d7b62", 0.8), rope=M.paint("Rope handle", "8f7d5c", 0.95), shell=M.paint("Shell grey", "7d8378", 0.4), band=M.paint("Shell band", "9c3a2a", 0.4),
                 rubble=stage.rubble("Command post stone", ("a2977f", "8f8470", "b3a78e", "7f7563", "998d74", "8a7f69"), "b5a98f", 0.27), white=M.plaster("Whitewash", "ebe6da", rough=0.93, grain=1.1, dust=0.3), tar=M.paint("Tarred door", "3f4a3a", 0.45), black=M.paint("Black", "1d1c1a", 0.5))
+
+
+def chest(o, cx, cy, z, t):
+    """A chest for charges: each board its own, battens at the ends and across the lid, iron straps, and a rope to lift it by."""
+    def place(u, v):
+        return cx + u * cos(t) - v * sin(t), cy + u * sin(t) + v * cos(t)
+
+    def bar(u0, v0, u1, v1, z0, z1, mat="deal", body=o.wood):
+        body.slab(Polygon([place(u0, v0), place(u1, v0), place(u1, v1), place(u0, v1)]), z + z0, z + z1, mat, mat, under=mat)
+
+    for v in (-0.40, 0.40):
+        bar(-0.23, v - 0.035, 0.23, v + 0.035, 0.0, 0.035)                       # it stands on two battens
+    for z0, z1 in ((0.035, 0.195), (0.198, 0.355)):
+        for s in (-1, 1):
+            bar(*((-0.24, -0.50, -0.219, 0.50) if s < 0 else (0.219, -0.50, 0.24, 0.50)), z0, z1)
+            bar(-0.217, *((-0.498, -0.476) if s < 0 else (0.476, 0.498))[:1], 0.217, *((-0.498, -0.476) if s < 0 else (0.476, 0.498))[1:], z0, z1)
+    for u0, u1 in ((-0.252, -0.086), (-0.083, 0.083), (0.086, 0.252)):
+        bar(u0, -0.515, u1, 0.515, 0.357, 0.379)
+    for v in (-0.36, 0.36):
+        bar(-0.245, v - 0.03, 0.245, v + 0.03, 0.3785, 0.398)
+        for s in (-1, 1):
+            bar(*((-0.2435, v - 0.02, -0.239, v + 0.02) if s < 0 else (0.239, v - 0.02, 0.2435, v + 0.02)), 0.06, 0.352, "black", o.soft)
+    for s in (-1, 1):
+        ring = [(0.13 * cos(a), 0.27 + 0.085 * sin(a)) for a in np.linspace(pi, 2 * pi, 12)]
+        o.soft.tube([(*place(u, s * (0.505 + 0.02 * sin(pi * i / 11))), z + h) for i, (u, h) in enumerate(ring)], 0.009, "rope", 8)
+        for u in (-0.13, 0.13):
+            o.soft.tube([(*place(u, s * 0.485), z + 0.27), (*place(u, s * 0.513), z + 0.27)], 0.016, "rope", 8)
 
 
 def barrel(mats, group):
@@ -188,9 +215,7 @@ def pit(o, x, y, z, door, seed):
             # The cradle stands against the lining, the brass ends towards the gun
             shells(o.soft, x + (R - 1.10) * cos(t) + 0.30 * sin(t), y + (R - 1.10) * sin(t) - 0.30 * cos(t), z, d - 90 + 0.0, 4)
         else:
-            q = Polygon([(cx + u * cos(t) - v * sin(t), cy + u * sin(t) + v * cos(t)) for u, v in ((-0.24, -0.5), (0.24, -0.5), (0.24, 0.5), (-0.24, 0.5))])
-            o.wood.slab(q, z, z + 0.36, "deal")
-            o.wood.slab(q.buffer(0.02, join_style=2), z + 0.36, z + 0.39, "deal")
+            chest(o, cx, cy, z, t)
 
 
 def parapet(group, mat, seed=5):
@@ -216,6 +241,7 @@ def scene(view=None):
     eye, aim = (-3.9, -8.6), (0.35, 6.0)
     s.face(eye, aim, 62)
     for (x, y), z in zip(ROW, zs):
+        s.level(Point(x, y).buffer(R + 2.3, 32), None, 0.9, "trod")           # nothing grows where the spoil was thrown and the crew walk
         s.level(Point(x, y).buffer(R + 1.1, 32), z + 0.66, 4.0, rough=0.06)   # the spoil from the pit lies banked against the stones
         s.level(Point(x, y).buffer(R + 0.14, 32), z - 0.35, 0.05, "built")
         a = radians(door)
@@ -269,9 +295,8 @@ def scene(view=None):
     s.meadow(30, dense=0.35)
     s.scatter("stone", 26000, 1.5, 110, (0.05, 0.24), gather=0.35, name="Stones", seed=2)
     s.scatter("rock", 3600, 5, 420, (0.2, 0.7), gather=0.75, name="Rocks", seed=3)
-    s.scatter("heath", 9000, 2.2, 260, (0.22, 0.55), gather=0.6, name="Thyme and heather", seed=4)
-    s.scatter("spurge", 2600, 4, 260, (0.3, 0.8), gather=0.75, name="Spurge", seed=5)
-    s.scatter("lentisk", 5200, 7, 900, (0.5, 1.5), gather=0.95, name="Lentisk", seed=6)
+    s.carpet(2.2, 650, 0.75, 170000, seed=4)
+    s.scatter("lentisk", 1400, 7, 900, (0.5, 1.4), gather=0.95, name="Lentisk", seed=6)
     s.scatter("grass", 9000, 1.5, 90, (0.10, 0.30), gather=0.5, name="Grass", seed=7)
     s.sea()
     z = float(s.height(np.array([eye[0]]), np.array([eye[1]]))[0][0])

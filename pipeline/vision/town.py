@@ -26,11 +26,13 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import arredi
 import boats
 import light
 import materials as M
 import moves
 import palm
+import phrygana
 import shore
 import gum
 import life
@@ -39,6 +41,7 @@ import stones
 import streets
 import survey
 import turf
+import veil
 from hospital import settle
 from kit import Body
 
@@ -355,20 +358,6 @@ def tuck(field, earth, houses):
 
 # Surfaces -------------------------------------------------------------------
 
-def air(t, colour, far=11000):
-    """Fade distant ground towards the horizon colour."""
-    d = t.add("ShaderNodeCameraData")
-    k = t.add("ShaderNodeMath", operation="MULTIPLY")
-    k.inputs[1].default_value = -1 / far
-    t.link(d, k.inputs[0], "View Distance")
-    e = t.add("ShaderNodeMath", operation="EXPONENT")
-    t.link(k, e.inputs[0])
-    f = t.add("ShaderNodeMath", operation="SUBTRACT")
-    f.inputs[0].default_value = 1
-    t.link(e, f.inputs[1])
-    return t.mix(colour, M.srgb("a9bccb"), f.outputs[0])
-
-
 def attribute(t, name):
     a = t.add("ShaderNodeAttribute", attribute_name=name)
     return a.outputs["Fac"]
@@ -403,7 +392,7 @@ def hillside():
     t = M.Tree("Hillside")
     c, bump = hill_look(t, t.place())
     s = t.shader(None, 0.95)
-    t.links.new(air(t, c), s.inputs["Base Color"])
+    t.links.new(c, s.inputs["Base Color"])
     t.link(bump, s.inputs["Normal"])
     return t.mat
 
@@ -424,7 +413,7 @@ def hill_look(t, at):
     stony = t.ramp(s.outputs[0], 0.97, 0.86)
     c = t.mix(turf, rock, stony)
     # Low scrub too distant to plant one by one.
-    c = t.mix(c, t.mix(M.srgb("4b5434"), M.srgb("6a6b45"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
+    c = t.mix(c, t.mix(M.srgb("5f6048"), M.srgb("757150"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
     return c, t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
 
 
@@ -1271,7 +1260,7 @@ def camp(count=30):
 
 PLANTS = dict(
     olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), 
-    spurge=("searsia_lucida", r"_[ace]_LOD2$"), bush=("shrub_02", r"_LOD1$"), heath=("wild_rooibos_bush", r"_LOD3$"),
+    bush=("shrub_02", r"_LOD1$"),
     grass=("grass_medium_02", r"_[a-e]$"), stem=("shrub_03", r"_LOD2$"), broad=("shrub_04", r"_LOD2$"), dock=("weed_plant_02", r"_LOD1$"),
     dandelion=("dandelion_01", r"_LOD1$"), nettle=("nettle_plant", r"_LOD1$"), flower=("flower_heliophila", r"(small|medium)_LOD3$"),
     stone=("namaqualand_stones_01", r"_LOD3$"), rock=("namaqualand_rocks_01", r"_LOD3$"), boulder=("namaqualand_boulders_01", r"_LOD3$"),
@@ -1293,6 +1282,8 @@ def plants():
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
     out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
+    # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
+    out["heath"], out["spurge"] = phrygana.heath(6), phrygana.spurge(4)
     return out
 
 
@@ -1441,13 +1432,13 @@ def plant_town(garden):
     foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road & ~walk
     for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
         count["foot " + key] = g.spread("Wall foot", key, n, g.cells(foot), size, 0.12)
-    rough = open_ground
+    rough, swept = open_ground, open_ground & ~grow(built, 7)     # nobody lets bushes stand against new walls and doors
     for key, n, size in (("grass", 16000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
                          ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 5200, (0.6, 1.4)), ("bush", 2600, (0.4, 1.1)), ("stone", 14000, (0.3, 1.3)),
                          ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
-        count["rough " + key] = g.spread("Rough ground", key, n, g.cells(rough), size, 0.10)
+        count["rough " + key] = g.spread("Rough ground", key, n, g.cells(swept if key in ("stem", "broad", "heath", "bush", "rock", "twig", "spurge") else rough), size, 0.10)
     # Scrub closes up into thickets away from the kerbs, and a few clumps of trees stand in the empty blocks.
-    away = open_ground & ~grow(road | walk, 5)
+    away = swept & ~grow(road | walk, 5)
     pick, wave = g.cells(away), lambda x, y: 0.5 + 0.5 * sin(x / 9.1 + 1.7 * sin(y / 13.0)) * cos(y / 8.3 + sin(x / 21.0))
 
     def thicket():
@@ -1476,8 +1467,8 @@ def plant_town(garden):
     wild = near & open_ground
     for key, n, s in (("stem", 0.16, (0.6, 1.2)), ("stone", 2.2, (0.05, 0.5)), ("heath", 0.08, (0.6, 1.2)), ("grass", 0.9, (0.25, 0.9)), ("dock", 0.12, (0.5, 1.0))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(320000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
-    for key, n, near, far, size in (("lentisk", 60000, 250, 1500, (0.55, 1.4)), ("spurge", 60000, 220, 900, (0.6, 1.4)), ("bush", 50000, 220, 1700, (0.6, 1.4)),
-                                    ("heath", 26000, 220, 1100, (0.9, 2.2)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
+    for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.45, 1.3)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
+                                    ("heath", 150000, 220, 1300, (0.6, 1.5)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
     print("PLANTED", count, flush=True)
 
@@ -1689,6 +1680,7 @@ def build(names):
             objects = [settle(o) for o in objects if o.type == "MESH"]   # bevels can bend the shading of large walls
             if key in survey.FIT:
                 survey.refit(key, set(bpy.data.objects) - before)
+            arredi.fold_back(set(bpy.data.objects) - before)
             made.name = f"{p['site']} as designed • {key}"
             if GROUNDED.match(key):
                 j, i = field.cell(*p["grid"])
@@ -1880,5 +1872,6 @@ if __name__ == "__main__":
         sets.wireless(scene, sites["villa-03"]["matrix"])
     shoot.mark(bpy.data.materials)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
+    print("AIR before", veil.wrap(), "materials", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
     print("SAVED", len(bpy.data.objects), "objects")

@@ -24,6 +24,7 @@ PLACES = ["carabinieri", "dogana", "lepida", "sangiorgio", "mercato", "merikia",
 def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, view=None):
     import light
     import shoot
+    import veil
     t = time.time()
     s, views = importlib.import_module(name).scene(**({"view": only} if only else {}))
     scene = s.scene
@@ -33,11 +34,12 @@ def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, vie
     print("BUILT", name, round(time.time() - t), "s", flush=True)
     if not scene.world or "folder" not in scene.world:
         light.setup(scene)
+    print("AIR before", veil.wrap(), "materials", flush=True)
     for key, v in views.items():
         if only and key != only:
             continue
         shoot.quality(scene, wide, samples, round(wide * v.get("shape", shape)))
-        s.look(v.get("day", light.DAY), v["hour"], v.get("sky", "blue"), sun=v.get("sun", 1.0))
+        s.look(v.get("day", light.DAY), v["hour"], v.get("sky", "blue"), sun=v.get("sun", 1.0), air=v.get("air", 1.0))
         o = shoot.camera(scene)
         shoot.aim(o, Matrix(), v["at"], v["to"], v["lens"], v.get("fstop", 9.0), v.get("level", True))
         o.data.shift_x = v.get("shift", 0.0)

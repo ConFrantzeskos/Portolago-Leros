@@ -87,7 +87,7 @@ def one(scene, spec, t, width, samples, to):
     """One picture, saved as light in .npz."""
     shoot.quality(scene, width, samples)
     shoot.show(spec["name"], spec["place"])
-    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
+    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     shoot.lamps(scene, spec.get("lamps", 0.0))
     shoot.streets.wet(spec.get("wet", 0.0))
     c, o = shoot.camera_row(spec, t), shoot.camera(scene)

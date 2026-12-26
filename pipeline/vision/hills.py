@@ -207,7 +207,7 @@ def move(points, d):
 def surface():
     """Spring on a limestone hill: grey rock with lichen, thin green and straw between, thorny cushions everywhere."""
     import materials as M
-    from town import air, attribute, hill_look, times
+    from town import attribute, hill_look, times
 
     t = M.Tree("Highland")
     at = t.place()
@@ -216,7 +216,7 @@ def surface():
     grass = t.mix(M.srgb("747349"), M.srgb("968b61"), t.ramp(mid.outputs[0], 0.38, 0.62))
     land = t.mix(earth, grass, t.ramp(big.outputs[0], 0.36, 0.58))
     # Cushions of thyme and burnet, half a metre to two metres across.
-    for scale, colour, keep in ((0.55, "4e5236", 0.40), (0.24, "454b32", 0.30)):
+    for scale, colour, keep in ((0.55, "66634b", 0.40), (0.24, "5a5a42", 0.30)):
         v = t.add("ShaderNodeTexVoronoi", feature="F1")
         v.inputs["Scale"].default_value = scale
         warp = t.add("ShaderNodeVectorMath", operation="ADD")
@@ -227,20 +227,31 @@ def surface():
         land = t.mix(land, M.srgb(colour), times(t, spot, times(t, t.ramp(mid.outputs[0], 0.40, 0.56), keep * 2)))
     stone = t.mix(M.srgb("a79c88"), M.srgb("857c6b"), t.ramp(fine.outputs[0], 0.40, 0.60))
     stone = t.mix(stone, M.srgb("655e4e"), t.ramp(grit.outputs[0], 0.56, 0.68))
+    # Limestone is never smooth: broken faces from a scanned shore, cracks along the beds, lichen in grey and rust.
+    face, _, high = t.scan("coast_sand_rocks_02", 7.5, 0.5)
+    lie = t.add("ShaderNodeMapping")
+    lie.inputs["Scale"].default_value, lie.inputs["Rotation"].default_value = (1.0, 1.0, 3.2), (0.10, -0.06, 0.0)
+    t.link(at, lie.inputs[0])
+    crack = t.noise(lie, 0.55, 10, 0.76)
+    stone = t.mix(stone, t.tinted("coast_sand_rocks_02", M.srgb("9f9583"), 1.35, face), 0.60)
+    stone = t.mix(stone, t.mix((0.40, 0.39, 0.37, 1), (1.14, 1.13, 1.10, 1), t.ramp(crack.outputs[0], 0.38, 0.58)), 0.9, "MULTIPLY")
+    stone = t.mix(stone, M.srgb("8f7650"), times(t, t.ramp(mid.outputs[0], 0.56, 0.74), 0.40))
     k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
     k.inputs[1].default_value, k.inputs[2].default_value = 2.0, -1.0
     t.links.new(t.mix(mid.outputs[0], fine.outputs[0], 0.5), k.inputs[0])
     s = t.add("ShaderNodeMath", operation="ADD")
     t.links.new(attribute(t, "rock"), s.inputs[0])
     t.link(k, s.inputs[1])
-    colour = t.mix(land, stone, t.ramp(s.outputs[0], 0.36, 0.62))
+    bare = t.ramp(s.outputs[0], 0.36, 0.62)
+    colour = t.mix(land, stone, bare)
     colour = t.mix(colour, M.srgb("4a4a30"), times(t, attribute(t, "wet"), 0.35))
     # Where it meets the old ground, near anything built, it looks as that does.
     old, bump = hill_look(t, at)
     colour = t.mix(old, colour, attribute(t, "open"))
     b = t.shader(None, 0.95)
-    t.links.new(air(t, colour), b.inputs["Base Color"])
-    t.link(t.bump(grit.outputs[0], 0.5, 0.5, t.bump(fine.outputs[0], 0.8, 1.6, bump)), b.inputs["Normal"])
+    t.links.new(colour, b.inputs["Base Color"])
+    broken = t.bump(times(t, crack.outputs[0], bare), 1.0, 1.5, t.bump(times(t, high, bare), 1.0, 0.45, bump))
+    t.link(t.bump(grit.outputs[0], 0.5, 0.5, t.bump(fine.outputs[0], 0.8, 1.6, broken)), b.inputs["Normal"])
     return t.mat
 
 
@@ -364,16 +375,34 @@ def build(scene, path, group=None):
                     drop(me, np.flatnonzero(gone), "VERTS")
                 me.update()
     r = np.random.default_rng(7)
-    shrubs = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("Mastic")]
+    on_hills = lambda *names: [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith(names)]
+    shrubs, low = on_hills("Mastic"), on_hills("Burnet", "Thyme", "Spurge 1")
+    # Goats and ovens kept these hills low: one place in six has a dark mastic, and all the others carry thorn and thyme.
+    bush = q["bush"]
+    dark = r.random(len(bush)) < 0.10 + 0.22 * (bush[:, 3] > 1.8)
+    near = np.hypot(bush[:, 0] - MIDDLE[0], bush[:, 1] - MIDDLE[1]) < 1900
+    level = np.full((H, W), np.nan, np.float32)
+    for k in "ba":
+        v = q[k + "v"]
+        j, i = np.rint((v[:, 1] - BOX[1]) / CELL).astype(int), np.rint((v[:, 0] - BOX[0]) / CELL).astype(int)
+        level[np.clip(j, 0, H - 1), np.clip(i, 0, W - 1)] = v[:, 2]
+    thorn = np.concatenate([bush[~dark], bush[~dark & near], bush[~dark & near]])
+    thorn[:, :2] += r.normal(0, 1.9, (len(thorn), 2))
+    i, j = (thorn[:, 0] - BOX[0]) / CELL, (thorn[:, 1] - BOX[1]) / CELL
+    a, b = np.clip(i.astype(int), 0, W - 2), np.clip(j.astype(int), 0, H - 2)
+    p, s = i - a, j - b
+    thorn[:, 2] = (level[b, a] * (1 - p) + level[b, a + 1] * p) * (1 - s) + (level[b + 1, a] * (1 - p) + level[b + 1, a + 1] * p) * s - 0.03
+    thorn[:, 3], thorn[:, 4] = r.uniform(0.7, 1.5, len(thorn)) * np.where(np.hypot(thorn[:, 0] - MIDDLE[0], thorn[:, 1] - MIDDLE[1]) < 1900, 1, 1.5), r.uniform(0, 2 * np.pi, len(thorn))
+    thorn = thorn[np.isfinite(thorn[:, 2])]
     rocks = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("namaqualand")]
-    for what, plants, places, tall in (("Scrub", shrubs, q["bush"], (1.1, 2.6)), ("Scree", rocks, q["stone"], (0.7, 1.6))):
+    for what, plants, places, tall in (("Scrub", shrubs, bush[dark], (0.8, 1.8)), ("Thorn", low, thorn, (0.40, 0.55)), ("Scree", rocks, q["stone"], (0.7, 1.6))):
         who = r.integers(0, len(plants), len(places))
         for n, plant in enumerate(plants):
             p = places[who == n]
             height = max(0.05, max(c[2] for c in plant.bound_box) * plant.matrix_basis[2][2])
             k = np.minimum(p[:, 3], 3.0) * (tall[0] + tall[1]) / 2 / height
             sow(bpy, f"{what} on the hills {n}", plant, p, k, group)
-    print("HILLS", len(q["af"]), len(q["bf"]), len(q["bush"]), len(q["stone"]), len(shrubs), len(rocks), flush=True)
+    print("HILLS", len(q["af"]), len(q["bf"]), int(dark.sum()), "mastic", len(thorn), "cushions", len(q["stone"]), "stones;", len(shrubs), len(low), len(rocks), "kinds", flush=True)
 
 
 def drop(mesh, faces, what):

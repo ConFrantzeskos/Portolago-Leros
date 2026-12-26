@@ -355,16 +355,23 @@ class Stage:
             out &= ~shapely.contains_xy(q, x, y)
         return out
 
-    def scatter(self, key, count, near=6.0, far=900.0, size=(0.7, 1.7), gather=1.0, name=None, where=None, lowest=0.4, trodden=False, steepest=1.2, arc=None, seed=0, spread=1.6):
-        """Sow plants or stones over the open land, thinning with distance and gathering in drifts. size is their height in metres."""
+    def scatter(self, key, count, near=6.0, far=900.0, size=(0.7, 1.7), gather=1.0, name=None, where=None, lowest=0.4, trodden=False, steepest=1.2, arc=None, seed=0, spread=1.6, dense=None):
+        """Sow plants or stones over the open land, thinning with distance and gathering in drifts. size is their height in metres.
+        dense: sow by the ground instead, so many to a square metre near by, fewer and larger farther off, and count is only the most there may be."""
         import hills
         import shore
         r = np.random.default_rng(self.seed + seed + sum(map(ord, key)))
         d = near + (far - near) * r.random(count) ** spread
         arc = arc or self.arc
+        if dense:
+            step = np.linspace(near, far, 2000)
+            thin = np.minimum(1, (80 / step) ** 0.75)
+            total = np.cumsum(dense * thin * step) * (step[1] - step[0]) * (2 * pi if arc is None else np.radians(abs(arc[1] - arc[0])))
+            count = int(min(count, total[-1]))
+            d = np.interp(r.random(count) * total[-1], total, step)
         w = r.uniform(0, 2 * pi, count) if arc is None else np.radians(r.uniform(*arc, count))
         x, y = self.eye[0] + d * np.cos(w), self.eye[1] + d * np.sin(w)
-        if where is not None and spread == 1.0:            # sow within the shape itself
+        if where is not None and spread == 1.0 and not dense:            # sow within the shape itself
             a, b, c, e = where.bounds
             x, y = r.uniform(a, c, count), r.uniform(b, e, count)
             d = np.hypot(x - self.eye[0], y - self.eye[1])
@@ -376,13 +383,13 @@ class Stage:
         x, y, d = x[ok], y[ok], d[ok]
         h, coast, rock, trod, built, slope = self.height(x, y)
         ok = (h > lowest) & ~built & (slope < steepest) & ((trod < 0.25) | trodden) & (coast > 1.0)
-        x, y, h, slope = x[ok], y[ok], h[ok], slope[ok]
+        x, y, d, h, slope = x[ok], y[ok], d[ok], h[ok], slope[ok]
         z = np.array([(lambda p: p.z if p else -99)(self.on(a, b)[0]) for a, b in zip(x, y)]) if len(x) else np.zeros(0)
         kinds = growing(key, size[1])
         who = r.integers(0, len(kinds), len(x))
         for k, plant in enumerate(kinds):
             m = (who == k) & (z > -50)
-            high = r.uniform(*size, m.sum()) / max(plant["tall"], 0.05)
+            high = r.uniform(*size, m.sum()) / max(plant["tall"], 0.05) * (1 + d[m] / 900 if dense else 1)
             # The scale of the plant itself is kept by its own matrix when it is copied, so the squares carry the rest.
             # A bush leafs from the ground up, and on a slope its lower side hangs over nothing, so it is bedded in by a share of its height.
             bare, hang = dict(lentisk=(0.04, 0.45), spurge=(0.05, 0.25), heath=(0.05, 0.25), olive=(0.0, 0.10), rock=(0.10, 0.30), boulder=(0.10, 0.30)).get(key, (0.0, 0.1))
@@ -391,6 +398,13 @@ class Stage:
             if len(p):
                 hills.sow(bpy, f"{name or key} {k}", plant, p, high, self.group)
         print("SOWN", name or key, len(x), flush=True)
+
+    def carpet(self, near=8.0, far=700.0, dense=0.8, limit=200000, where=None, lowest=0.4, steepest=1.5, arc=None, seed=0, name="Hill", stones=0.25):
+        """What covers every grazed hill of Leros: thorn and thyme cushions, close together, with spiny spurge in drifts and stones between."""
+        more = dict(where=where, lowest=lowest, steepest=steepest, arc=arc)
+        self.scatter("heath", limit, near, far, (0.22, 0.52), gather=0.35, name=f"{name} thorn and thyme", seed=seed + 41, dense=dense, **more)
+        self.scatter("spurge", limit // 10, near, min(far, 450), (0.24, 0.50), gather=0.9, name=f"{name} spurge", seed=seed + 42, dense=dense * 0.10, **more)
+        self.scatter("rock", limit // 8, near, far, (0.12, 0.55), gather=0.5, name=f"{name} stones", seed=seed + 43, dense=dense * stones * 0.45, **more)
 
     def plant(self, key, spots, high, seed=0):
         """Set single plants at chosen spots, to a chosen height in metres."""
@@ -527,13 +541,13 @@ class Stage:
 
     # Light, camera, picture --------------------------------------------------------
 
-    def look(self, day="1938-04-21", hour=9.5, sky="blue", warmth=0.0, trim=0.0, colour=0.95, sun=1.0):
+    def look(self, day="1938-04-21", hour=9.5, sky="blue", warmth=0.0, trim=0.0, colour=0.95, sun=1.0, air=1.0):
         import light
         if not self.scene.world or "folder" not in self.scene.world:
             light.setup(self.scene)
         self.print = dict(warmth=warmth, trim=trim, colour=colour)
         # The sky is told where east lies: the scene's x axis points to grid east turned by self.turn.
-        up, bearing = light.light(self.scene, day, hour, sky, turn=self.turn, sun=sun)
+        up, bearing = light.light(self.scene, day, hour, sky, turn=self.turn, sun=sun, air=air)
         print("SUN", round(up, 1), "up, bearing", round(bearing, 1), flush=True)
 
 
@@ -541,7 +555,7 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     """The hillside of the far shore, worn to bare earth where people walked. earthy: the two shades of that earth.
     painted: how strongly the bushes painted on the far ground show, less where real ones are sown thickly over it."""
     import hills
-    from town import air, attribute, times
+    from town import attribute, times
     mat = hills.surface()
     mat.name = "Island ground"
     t = M.Tree.__new__(M.Tree)
@@ -579,12 +593,19 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
         t.links.new(far, dim.inputs[0])
         far = dim.outputs[0]
     low = times(t, times(t, t.ramp(tuft.outputs["Distance"], 0.62, 0.40), t.ramp(wide.outputs[0], 0.62, 0.30)), far)
-    colour = t.mix(colour, t.mix(M.srgb("7b7455"), M.srgb("59583c"), t.ramp(tuft.outputs["Color"], 0.2, 0.8)), low)
-    cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.60, 0.42), t.ramp(wide.outputs[0], 0.34, 0.58)), far)
-    colour = t.mix(colour, t.mix(M.srgb("555a3d"), M.srgb("353d28"), t.ramp(bush.outputs["Color"], 0.15, 0.85)), cover)
+    colour = t.mix(colour, t.mix(M.srgb("77735a"), M.srgb("64634a"), t.ramp(tuft.outputs["Color"], 0.2, 0.8)), low)
+    cover = times(t, times(t, t.ramp(bush.outputs["Distance"], 0.60, 0.42), t.ramp(wide.outputs[0], 0.46, 0.66)), far)
+    colour = t.mix(colour, t.mix(M.srgb("62634a"), M.srgb("4d5139"), t.ramp(bush.outputs["Color"], 0.15, 0.85)), cover)
     crag = t.noise(at, 0.045, 7, 0.68)
     pale = t.mix(M.srgb("b5ab98"), M.srgb("7f7768"), t.ramp(spot.outputs[0], 0.42, 0.62))
-    colour = t.mix(colour, pale, times(t, t.ramp(crag.outputs[0], 0.57, 0.63), t.ramp(attribute(t, "rock"), 0.05, 0.45)))
+    # Limestone is never smooth: broken faces from a scanned shore, cracks along the beds, lichen in grey and rust.
+    face, _, high_ = t.scan("coast_sand_rocks_02", 9.0, 0.5)
+    crack = t.noise(at, 1.1, 9, 0.74)
+    pale = t.mix(pale, t.tinted("coast_sand_rocks_02", M.srgb("9b917f"), 1.35, face), 0.62)
+    pale = t.mix(pale, t.mix((0.50, 0.49, 0.47, 1), (1.12, 1.11, 1.08, 1), t.ramp(crack.outputs[0], 0.36, 0.60)), 0.9, "MULTIPLY")
+    pale = t.mix(pale, M.srgb("8a7350"), times(t, t.ramp(mid.outputs[0], 0.55, 0.72), 0.45))
+    bare = times(t, t.ramp(crag.outputs[0], 0.55, 0.64), t.ramp(attribute(t, "rock"), 0.05, 0.45))
+    colour = t.mix(colour, pale, bare)
     # From half a kilometre off, single bushes run together: dark drifts of scrub, straw and thin green between them, bare
     # ribs of limestone, walled fields where the land lies flat, and a pale washed edge along the sea.
     remote = attribute(t, "remote")
@@ -592,12 +613,12 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     broad = t.noise(at, 0.0055, 5, 0.6)
     field.inputs["Scale"].default_value = 0.016
     t.link(at, field.inputs["Vector"])
-    hill = t.mix(M.srgb("6f6a4b"), M.srgb("5e613e"), t.ramp(broad.outputs[0], 0.40, 0.60))
+    hill = t.mix(M.srgb("7a7259"), M.srgb("6a6a4d"), t.ramp(broad.outputs[0], 0.40, 0.60))
     plot = t.mix(M.srgb("687041"), M.srgb("8c7c56"), t.ramp(field.outputs["Color"], 0.35, 0.65))
     hill = t.mix(plot, hill, t.ramp(attribute(t, "rock"), 0.02, 0.10))
     ribs = t.noise(at, 0.030, 8, 0.72)
     hill = t.mix(hill, t.mix(M.srgb("8f8675"), M.srgb("736b5b"), t.ramp(ribs.outputs[0], 0.60, 0.72)), t.ramp(ribs.outputs[0], 0.545, 0.60))
-    hill = t.mix(hill, t.mix(M.srgb("3f432c"), M.srgb("2f3522"), t.ramp(broad.outputs[0], 0.35, 0.65)), t.ramp(drift.outputs[0], 0.505, 0.575))
+    hill = t.mix(hill, t.mix(M.srgb("5b5c44"), M.srgb("4a4e37"), t.ramp(broad.outputs[0], 0.35, 0.65)), t.ramp(drift.outputs[0], 0.525, 0.61))
     place, high = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
     t.link(place, high.inputs[0], "Position")
     # The washed edge: broken rock in grey and brown, wider and narrower, sand only here and there, and a dark wet line at the water.
@@ -609,7 +630,7 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     edge = t.mix(t.mix(M.srgb("9a8f7c"), M.srgb("6f6656"), t.ramp(ribs.outputs[0], 0.44, 0.60)), M.srgb("b7ab93"), t.ramp(strand_.outputs[0], 0.56, 0.62))
     hill = t.mix(hill, edge, t.ramp(up.outputs[0], -1.2, -2.6))
     hill = t.mix(hill, M.srgb("4f4a3f"), t.ramp(high.outputs[2], 0.35, -0.05))
-    colour = t.mix(colour, air(t, hill, 15000), times(t, remote, 0.90))
+    colour = t.mix(colour, hill, times(t, remote, 0.90))
     t.links.new(t.mix(colour, earth, worn), s.inputs["Base Color"])
     fine = t.bump(t.mix(h1, h2, pick), 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03))
     both = t.add("ShaderNodeMix", data_type="VECTOR")
@@ -619,6 +640,13 @@ def ground(earthy=("b7a583", "a8977a"), painted=1.0):
     t.links.new(times(t, remote, 0.55), gully.inputs["Strength"])
     t.links.new(ribs.outputs[0], gully.inputs["Height"])
     t.links.new(normal.outputs["Normal"], gully.inputs["Normal"])
+    for height, deep in ((high_, 0.55), (crack.outputs[0], 0.30)):
+        rough = t.add("ShaderNodeBump")
+        rough.inputs["Distance"].default_value = deep
+        t.links.new(bare, rough.inputs["Strength"])
+        t.link(height, rough.inputs["Height"])
+        t.links.new(gully.outputs["Normal"], rough.inputs["Normal"])
+        gully = rough
     t.links.new(gully.outputs["Normal"], both.inputs[4])
     t.links.new(fine.outputs["Normal"], both.inputs[5])
     t.links.new(both.outputs[1], s.inputs["Normal"])

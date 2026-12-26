@@ -47,7 +47,7 @@ import arredi
 from kit import Body, Path, arch, pieces
 import materials as M
 import rooms as R
-from customs import bed, chair, curtain, desk, door_leaf, flat, globe, handle, leaf, poche, swung
+from customs import bed, curtain, door_leaf, flat, globe, handle, leaf, poche, swung
 
 X0, X1, SET, DEEP, BACK = 30.625, 15.475, 1.10, 15.07, 14.75
 # The outline, anticlockwise from the back of the west wing, so that outside is on the right.
@@ -653,9 +653,8 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
             s = 0.16 + 0.28 * k
             b.tube([n.map(s, F0 + 1.77, 0.02), n.map(s, F0 + 1.77, 0.09), n.map(s, F0 + 1.80, 0.12)], 0.011, "oak", 8)
     # Rooms that show through open doors and windows.
+    arredi.barracks(b.collection, F0, y0, y1, (8.8, -9.0, 16.2, -16.6), [(x, 3.15, 180) for x in (-12.4, -5.0, 5.6, 12.6)])
     for x in (-12.4, -5.0, 5.6, 12.6):
-        desk(b, x - 0.7, 4.0, F0, 0)
-        chair(b, x, 3.45, F0, 175)
         globe(b, x, 3.7, C0, 1.3, 0.14)
         globe(b, x, 11.6, C0, 1.3, 0.14)
     for x in (-23.0, 23.0):

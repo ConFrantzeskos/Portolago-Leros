@@ -52,10 +52,10 @@ class Shelf:
 
 def looks():
     lit = lambda name, hexa, rough=0.6: M.paint("Ring " + name, hexa, rough)
-    burlap = M.surface("Ring sacking", "plastered_wall_04", "9b8a66", 0.7, 0.9, 0.004, size=0.6)
-    return dict(deal=M.timber("Ring deal", "b89c70"), **M.produce("Ring"), sack=burlap, olive=M.boards("Ring army boards", "wood_table_001", "5b5a3c", 0.7),
-                khaki=lit("khaki paint", "57553a", 0.55), iron=life.iron("Ring iron", "3a3734", 0.6), rope=lit("rope", "a18a60", 0.95), canvas=lit("stretcher canvas", "8b8466", 0.95), ball=life.enamel("Ring ball", "a5382c", 0.35, 0.05, 0.5, 0.45, 0.3),
-                dry=lit("dry leaf", "7f6238", 0.8), dry2=lit("dry leaf, pale", "a08655", 0.8), paper=lit("paper", "cfc6ae", 0.9), stencil=lit("stencil", "cfc8ad", 0.7))
+    burlap = [sacking(f"Ring sacking {i}", c, i) for i, c in enumerate(("a08e69", "8f7f5e", "ab9b77", "87795d", "978565"))]
+    return dict(deal=M.timber("Ring deal", "b89c70"), **M.produce("Ring"), sack=burlap, olive=M.timber("Ring army boards", "5f5d43", 0.8),
+                khaki=lit("khaki paint", "57553a", 0.55), iron=life.iron("Ring iron", "3a3734", 0.6), rope=lit("rope", "a18a60", 0.95), canvas=lit("stretcher canvas", "8b8466", 0.95), cream=life.enamel("Ring ball band", "c9bd9d", 0.55, 0.05, 0.6, 0.62, 0.1), ball=life.enamel("Ring ball", "8e3a2e", 0.55, 0.05, 0.6, 0.45, 0.3),
+                dry=lit("dry leaf", "7f6238", 0.8), dry2=lit("dry leaf, pale", "a08655", 0.8), dry3=lit("dry leaf, red", "6f4430", 0.8), paper=lit("paper", "cfc6ae", 0.9), stencil=lit("stencil", "cfc8ad", 0.7))
 
 
 def at(x, y, z, turn=0.0, tip=0.0):
@@ -68,43 +68,112 @@ def round_wall(angle, r):
     return r * cos(a), r * sin(a), angle + 90
 
 
+def sacking(name, hexa, k=0):
+    """Jute cloth, from a scan of a real piece: its threads show from a step away. Dusty on top, damp and darker below, stained in patches."""
+    t = M.Tree(name)
+    cloth, _, high = t.scan("hessian_230", 0.27)
+    for s in (cloth, high):                                     # the threads run along the bag and round it, not straight through
+        s.node.projection = "FLAT"
+        laid, size = t.add("ShaderNodeAttribute"), t.add("ShaderNodeVectorMath", operation="SCALE")
+        laid.attribute_name, size.inputs["Scale"].default_value = "laid", 1 / 0.27
+        t.link(laid, size.inputs[0], "Vector")
+        t.link(size, s.node.inputs[0])
+    colour = t.tinted("hessian_230", M.srgb(hexa), 1.15, cloth)
+    at, up = t.place(), t.add("ShaderNodeSeparateXYZ")
+    t.link(t.add("ShaderNodeNewGeometry"), up.inputs[0], "Normal")
+    stain, fleck = t.noise(at, 5.5, 5, 0.65), t.noise(at, 45, 4, 0.7)
+    colour = t.mix(colour, t.mix((0.66, 0.62, 0.55, 1), (1.05, 1.05, 1.03, 1), t.ramp(stain.outputs[0], 0.32, 0.60)), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.90, 0.89, 0.87, 1), (1.08, 1.08, 1.07, 1), t.ramp(fleck.outputs[0], 0.35, 0.65)), 1.0, "MULTIPLY")
+    dust = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.links.new(t.ramp(up.outputs["Z"], 0.35, 0.95), dust.inputs[0])
+    dust.inputs[1].default_value = 0.38
+    colour = t.mix(colour, M.srgb("b9ab8d"), dust.outputs[0])
+    b = t.shader(None, 0.95)
+    b.inputs["Specular IOR Level"].default_value, b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = 0.15, 0.25, 0.5
+    t.links.new(colour, b.inputs["Base Color"])
+    slack = t.noise(at, 17, 4, 0.55)                            # cloth never lies quite flat, even where it is full
+    t.link(t.bump(high, 0.9, 0.0016, t.bump(slack.outputs[0], 0.55, 0.012)), b.inputs["Normal"])
+    return t.mat
+
+
 def sandbags(k, look, x, y, turn, long, high, r):
-    """Filled bags, laid like bricks and slumped by their own weight."""
-    wide, deep, thick = 0.50, 0.28, 0.135
+    """Filled bags, laid like bricks and slumped by their own weight. No two are filled alike, and the mouth of each is folded or tied."""
+    wide, deep, thick = 0.50, 0.29, 0.128
     for row in range(high):
         n = max(1, int(long / wide) - (row % 2))
         for i in range(n):
-            u = (i + 0.5 + 0.5 * (row % 2)) * wide - long / 2 + r.uniform(-0.015, 0.015)
-            place = at(x, y, FLOOR, turn) @ Matrix.Translation((u, r.uniform(-0.02, 0.02), (row + 0.5) * thick)) @ Matrix.Rotation(radians(r.uniform(-5, 5)), 4, "Z") @ Matrix.Rotation(radians(r.uniform(-3, 3)), 4, "Y")
-            nu, nv = 28, 16
-            p = np.zeros((nv + 1, nu, 3))
-            bump = [r.uniform(0, 6.28) for _ in range(6)]
-            for j in range(nv + 1):
-                b = -pi / 2 + pi * j / nv
-                for q in range(nu):
-                    a = 2 * pi * q / nu
-                    f = lambda t, e: np.sign(t) * abs(t) ** e
-                    w = 1 + 0.035 * sin(3 * a + bump[0]) + 0.03 * sin(5 * a + 2 * b + bump[1]) + 0.02 * sin(9 * a + bump[2])
-                    v = Vector((wide / 2 * 1.03 * f(cos(b), 0.45) * f(cos(a), 0.55) * w, deep / 2 * 1.05 * f(cos(b), 0.45) * f(sin(a), 0.6) * w, thick / 2 * 1.10 * f(sin(b), 0.75)))
-                    v.z -= 0.012 * (1 - (2 * v.x / wide) ** 2)
-                    p[j, q] = place @ v
-            k.grid(p, look, True, flip=True)
-            # The gathered neck of the bag, tied.
-            e = place @ Vector((wide / 2 + 0.01, 0, 0))
-            t = place @ Vector((wide / 2 + 0.05, r.uniform(-0.02, 0.02), -0.01))
-            k.tube([e, e.lerp(t, 0.5), t], [0.035, 0.018, 0.034], look, 10)
+            u = (i + 0.5 + 0.5 * (row % 2)) * wide - long / 2 + r.uniform(-0.02, 0.02)
+            place = at(x, y, FLOOR, turn) @ Matrix.Translation((u, r.uniform(-0.03, 0.03), (row + 0.5) * thick)) @ Matrix.Rotation(radians(r.uniform(-7, 7)) + pi * (r.random() < 0.5), 4, "Z") @ Matrix.Rotation(radians(r.uniform(-3, 3)), 4, "Y")
+            cloth = look[r.randrange(len(look))] if isinstance(look, list) else look
+            full, tall = r.uniform(0.95, 1.05), thick * r.uniform(1.20, 1.38)
+            nu, nv = 112, 44
+            b, a = np.meshgrid(-pi / 2 + pi * np.arange(nv + 1) / nv, 2 * pi * np.arange(nu) / nu, indexing="ij")
+            f = lambda q, e: np.sign(q) * np.abs(q) ** e
+            g = [r.uniform(0, 6.28) for _ in range(14)]
+            lump = 1 + 0.022 * np.sin(3 * a + g[0]) + 0.018 * np.sin(5 * a + 2 * b + g[1])
+            # A flat pillow with full sides, not a sausage: it lies squashed under the row above.
+            X = wide / 2 * full * f(np.cos(b), 0.26) * f(np.cos(a), 0.36) * lump
+            Y = deep / 2 * 1.04 * f(np.cos(b), 0.26) * f(np.sin(a), 0.50) * lump
+            Z = tall / 2 * f(np.sin(b), 0.50)
+            side, u = np.sign(X), 2 * X / wide
+            end = np.clip((np.abs(u) - 0.55) / 0.45, 0, 1)
+            # The cloth is gathered at the ends: creases start there, sharp at the bottom, and die out towards the middle.
+            fold = lambda q: 1 - np.abs(np.sin(q)) ** 0.55
+            crease = 0.0095 * end ** 1.3 * fold(30 * Y + g[2] + side * 1.3 + 5 * u) + 0.0050 * np.clip(1.15 - np.abs(u), 0, 1) * fold(9 * u + 17 * Y + g[3]) * (0.5 + 0.5 * np.sin(4 * u + g[4]))
+            crease = crease + 0.0042 * fold(13 * u - 21 * Y + g[5]) * (0.5 + 0.5 * np.sin(6 * u - 9 * Y + g[6]))
+            Z = Z * (1 - 0.30 * end ** 1.7 - crease / (tall / 2) * 1.0)
+            out = 1 - crease / (deep / 2) * 1.3
+            Y = Y * out * (1 - 0.05 * end) + 0.010 * np.sin(2.2 * u + g[7])
+            X = X * (1 - 0.05 * np.abs(np.sin(b)) ** 2)
+            # The joints of the row below and the bags above press it out of true.
+            Z = Z - 0.012 * np.cos(pi * u) + 0.006 * np.sin(4.4 * u + g[8]) * np.cos(11 * Y + g[9]) + 0.0025 * np.sin(24 * X + 13 * Y + g[10]) * np.sin(31 * Y - 9 * X + g[11])
+            q, w = np.stack([X, Y, Z], -1), np.array(place)
+            # A bag is two sheets of jute sewn at the edge. Each is measured outward from its middle, over the cloth.
+            step = np.linalg.norm(np.diff(q, axis=0), axis=2)
+            top = np.vstack([np.cumsum(step[::-1], 0)[::-1], np.zeros((1, nu))])
+            far = np.where(np.arange(nv + 1)[:, None] >= nv // 2, top, np.vstack([np.zeros((1, nu)), np.cumsum(step, 0)]))
+            way = np.stack([X, Y], -1) / np.maximum(np.hypot(X, Y), 1e-6)[..., None]
+            way[[0, -1]] = 0
+            shift = (r.uniform(0, 5), r.uniform(0, 5))
+            k.laid.append((k.n, np.concatenate([way * far[..., None] + shift, np.zeros((nv + 1, nu, 1))], -1).reshape(-1, 3)))
+            q = q.reshape(-1, 3)
+            k.grid((q @ w[:3, :3].T + w[:3, 3]).reshape(nv + 1, nu, 3), cloth, True, flip=True)
+            # The sewn end: a flat lip with its stitches.
+            lip = [[place @ Vector((-(wide / 2 * full * (0.955 + 0.075 * v)), deep / 2 * 0.74 * (2 * c / 14 - 1), 0.0035 * sin(c * 1.7 + g[3]) - 0.012 * v)) for c in range(15)] for v in (0, 0.5, 1)]
+            k.laid.append((k.n, [(0.03 * v + shift[0], 0.0152 * c + shift[1], 0) for v in range(3) for c in range(15)]))
+            k.grid(np.array([[p[:] for p in line] for line in lip]), cloth)
+            if r.random() < 0.55:
+                e, s = place @ Vector((wide / 2 * full * 0.96, 0.01, 0)), place @ Vector((wide / 2 * full + 0.045, r.uniform(-0.03, 0.03), -0.016))
+                k.laid.append((k.n, [(0.02 * i + shift[0], 0.009 * j + shift[1], 0) for i in range(4) for j in range(14)]))
+                k.tube([e, e.lerp(s, 0.45), e.lerp(s, 0.6), s], [0.034, 0.013, 0.013, 0.030], cloth, 14, flat=0.7)
 
 
 def ammunition(k, m, place, wide=0.58, deep=0.30, high=0.24):
-    """A stencilled box with battens and rope handles."""
-    k.box(-wide / 2, wide / 2, -deep / 2, deep / 2, 0, high, m["olive"], 0.003, place)
+    """A box for ammunition, each board its own, with battens, iron straps, a hasp and rope handles. Its paint is worn, and no lettering is invented for it."""
+    box_ = lambda x0, x1, y0, y1, z0, z1, look, e=0.0015: k.box(x0, x1, y0, y1, z0, z1, m[look], e, place)
+    w, d, t = wide / 2, deep / 2, 0.018
+    mid = high * 0.52
+    for z0, z1 in ((0.0, mid - 0.001), (mid + 0.001, high - 0.021)):
+        for s in (-1, 1):
+            box_(-w, w, *sorted((s * d, s * (d - t))), z0, z1, "olive")
+            box_(*sorted((s * (w - 0.002), s * (w - t))), -d + t + 0.0005, d - t - 0.0005, z0, z1, "olive")
+    for y0, y1 in ((-d - 0.004, -0.0015), (0.0015, d + 0.004)):
+        box_(-w - 0.004, w + 0.004, y0, y1, high - 0.020, high, "olive")
+    box_(-w + t, w - t, -d + t, d - t, 0.004, 0.016, "olive")
     for s in (-1, 1):
-        x = s * (wide / 2 - 0.07)
-        k.box(x - 0.03, x + 0.03, -deep / 2 - 0.012, deep / 2 + 0.012, -0.0, high + 0.014, m["olive"], 0.002, place)
-        path = [place @ Vector((s * (wide / 2 + 0.004), -0.07 + 0.14 * i / 10, high * 0.62 - 0.05 * sin(pi * i / 10))) + (place.to_3x3() @ Vector((s * 0.03 * sin(pi * i / 10), 0, 0))) for i in range(11)]
-        k.tube(path, 0.009, m["rope"], 8)
-    for i, w in enumerate((0.16, 0.10, 0.13)):
-        k.box(-0.15 + 0.0 * i, -0.15 + w, -deep / 2 - 0.0015, -deep / 2 + 0.001, 0.06 + 0.045 * i, 0.075 + 0.045 * i, m["stencil"], 0, place)
+        x = s * (w - 0.085)
+        box_(x - 0.032, x + 0.032, -d - 0.002, d + 0.002, high - 0.0005, high + 0.014, "olive", 0.002)
+        for y in (-1, 1):
+            box_(x - 0.013, x + 0.013, *sorted((y * (d - 0.001), y * (d + 0.0016))), 0.004, high - 0.022, "iron", 0)
+            for z in (0.03, high * 0.45, high - 0.05):
+                k.turned([(0, 0.0032), (0.0035, 0.0026), (0.005, 0.0)], m["iron"], (place @ Vector((x, y * (d + 0.0015), z)))[:], (place.to_3x3() @ Vector((0, y, 0)))[:], 10)
+        path = [place @ Vector((s * (w + 0.003 + 0.034 * sin(pi * i / 12)), -0.075 + 0.15 * i / 12, high * 0.62 - 0.052 * sin(pi * i / 12))) for i in range(13)]
+        k.tube(path, 0.0085, m["rope"], 9)
+        for y in (-0.075, 0.075):
+            c = place @ Vector((s * w, y, high * 0.62))
+            k.tube([c, c + place.to_3x3() @ Vector((s * 0.006, 0, 0.002)), c + place.to_3x3() @ Vector((s * 0.014, 0, -0.002))], [0.013, 0.013, 0.006], m["rope"], 10)
+    box_(-0.016, 0.016, -d - 0.006, -d - 0.0005, high - 0.075, high + 0.0015, "iron", 0.0008)
+    box_(-0.016, 0.016, -d - 0.006, -d + 0.05, high - 0.0005, high + 0.0015, "iron", 0.0008)
 
 
 def coil(k, look, x0, y0, x1, y1, r, turns):
@@ -125,6 +194,35 @@ def coil(k, look, x0, y0, x1, y1, r, turns):
             q = w.orthogonal().normalized()
             for e in (q, w.cross(q)):
                 k.tube([c - e * 0.014, c, c + e * 0.014], 0.0011, look, 4)
+
+
+def leaf(k, look, x, y, z, s, turn, r):
+    """A fallen leaf, long like the gum's, broad like the mulberry's or five-pointed like the fig's, curled as it dried. It stands on its edges."""
+    kind, n = r.choice(("gum", "gum", "broad", "broad", "fig")), 25
+    if kind == "gum":
+        s *= 1.35
+    curl, twist, sweep = r.uniform(0.2, 2.2) * r.choice((1, 1, -1)), r.uniform(-0.5, 0.5), r.uniform(-0.35, 0.35)
+    v = []
+    for i in range(n):
+        u = i / (n - 1)                                   # from stalk to tip
+        if kind == "gum":
+            half = 0.20 * sin(pi * u ** 0.8) ** 0.8 + 0.004
+        elif kind == "broad":
+            half = 0.62 * sin(pi * min(1, u * 0.97 + 0.03) ** 0.62) ** 0.85 * (1 + 0.05 * (i % 2)) + 0.004
+        else:
+            half = 0.72 * sin(pi * min(1, u * 0.95 + 0.05) ** 0.70) ** 0.7 * (0.62 + 0.38 * abs(cos(2.5 * pi * u))) + 0.004
+        mid = sweep * sin(pi * u)
+        for side in (-1, -0.5, 0, 0.5, 1):
+            px, py = 2 * u - 1, mid + half * side
+            lift = 0.10 * curl * (half * side) ** 2 * 3 + 0.16 * abs(curl) * (2 * u - 1) ** 2 * (0.4 + 0.6 * (u > 0.5)) + twist * px * half * side * 0.5 + 0.03 * sin(9 * u + 4 * side)
+            v.append((px, py, lift))
+    v = np.array(v) * s
+    v[:, 2] -= v[:, 2].min()
+    c, q = cos(turn), sin(turn)
+    p = np.stack([x + c * v[:, 0] - q * v[:, 1], y + q * v[:, 0] + c * v[:, 1], z + v[:, 2]], -1)
+    k.grid(p.reshape(n, 5, 3), look)
+    a, b = Vector(p[2]), Vector(p[7])
+    k.tube([a + (a - b) * (3.0 if kind == "gum" else 6.5), a, b], 0.0009, look, 5)
 
 
 def lay(group, name, objects, place):
@@ -197,9 +295,7 @@ def ring(scene, matrix):
         a, rr = r.gauss(268, 13), r.uniform(9.3, 13.5)
         x, y = rr * cos(radians(a)), rr * sin(radians(a))
         s, w = r.uniform(0.022, 0.05), r.uniform(0, 6.28)
-        q = [(-1, 0, 0.0), (-0.3, 0.42, 0.10), (0.5, 0.33, 0.12), (1, 0, 0.02), (0.5, -0.33, 0.14), (-0.3, -0.42, 0.06), (0.1, 0, 0.0)]
-        v = [(x + s * (px * cos(w) - py * sin(w)), y + s * (px * sin(w) + py * cos(w)), FLOOR + 0.004 + s * (pz * r.uniform(1, 4))) for px, py, pz in q]
-        k.add(v, [(6, 0, 1), (6, 1, 2), (6, 2, 3), (6, 3, 4), (6, 4, 5), (6, 5, 0)], m[r.choice(("dry", "dry", "dry2"))])
+        leaf(k, m[r.choice(("dry", "dry", "dry2", "dry3"))], x, y, FLOOR + 0.004, s, w, r)
     for a, rr, w in ((283, 9.9, 0.4), (277, 10.6, 1.9), (288.5, 10.9, 2.7)):
         x, y = rr * cos(radians(a)), rr * sin(radians(a))
         p = np.array([[(x + 0.21 * (i / 10 - 0.5) * cos(w) - 0.297 * (j / 12 - 0.5) * sin(w), y + 0.21 * (i / 10 - 0.5) * sin(w) + 0.297 * (j / 12 - 0.5) * cos(w), FLOOR + 0.003 + 0.022 * (sin(i / 3 + j / 5 + a) + 1) * (j / 12)) for i in range(11)] for j in range(13)])
@@ -216,7 +312,18 @@ def ring(scene, matrix):
     fruit(k, "potato", x, y, TOP, t - 5)
     x, y, t = round_wall(279.4, 12.3)
     fruit(k, "artichoke", x, y, TOP - 0.05, t)
-    Shelf(k, m, Matrix.Identity(4)).ball(-0.55, -10.55, FLOOR + 0.11, 0.11, "ball")
+    # A rubber ball with a painted band, a little soft, so that it sits on a small flat of its own.
+    n, hub = 48, Vector((-0.55, -10.55, FLOOR + 0.1075))
+    lean = Matrix.Rotation(radians(38), 3, "X") @ Matrix.Rotation(radians(21), 3, "Y")
+    rows = []
+    for i in range(n + 1):
+        b = pi * i / n
+        rad = 0.110 + (0.0011 if abs(i - n / 2) < 0.6 else 0)       # the seam of the mould
+        rows.append([(hub + lean @ Vector((rad * sin(b) * cos(a), rad * sin(b) * sin(a), rad * cos(b))))[:] for a in np.arange(72) * 2 * pi / 72])
+    p = np.array(rows)
+    low = FLOOR + 0.0004
+    p[..., 2] = np.where(p[..., 2] < low + 0.012, low + 0.012 * np.exp((p[..., 2] - low - 0.012) / 0.012), p[..., 2])
+    k.grid(p, lambda i, j: m["cream"] if n * 0.42 < i < n * 0.57 else m["ball"], True)
     o = k.object("Set • 1948")
     c.objects.link(o)
     o.matrix_world = home

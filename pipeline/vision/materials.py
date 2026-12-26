@@ -9,7 +9,7 @@ ASSETS = Path(__file__).resolve().parents[2] / "work" / "vision" / "assets"
 SIZE = dict(white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
             sandstone_blocks_08=3.0, white_sandstone_blocks_02=2.0, marble_01=1.5, granite_tile=2.25, wood_table_001=1.5,
             plastered_wall_04=3.2, clean_pebbles=2.0, coast_sand_rocks_02=15.0, aerial_grass_rock=15.0, rocky_gravel=1.81,
-            precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_02=2.0, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5)
+            precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_02=2.0, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5, hessian_230=0.27)
 MEAN = {}
 
 
@@ -268,7 +268,13 @@ def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9
     t.link(at, along.inputs[1])
     xyz, wall = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeCombineXYZ")
     t.link(at, xyz.inputs[0])
-    t.links.new(along.outputs["Value"], wall.inputs["X"])
+    # On a curved wall that direction turns with every facet, so there kit.py writes down how far along the wall each corner lies.
+    laid, part, curved = t.add("ShaderNodeAttribute", attribute_name="laid"), t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMix", data_type="FLOAT")
+    t.links.new(laid.outputs["Vector"], part.inputs[0])
+    t.links.new(part.outputs["Z"], curved.inputs[0])
+    t.links.new(along.outputs["Value"], curved.inputs[2])
+    t.links.new(part.outputs["X"], curved.inputs[3])
+    t.links.new(curved.outputs[0], wall.inputs["X"])
     t.links.new(xyz.outputs["Z"], wall.inputs["Y"])
     steep, lying = t.add("ShaderNodeMath", operation="ABSOLUTE"), t.add("ShaderNodeMath", operation="GREATER_THAN")
     t.links.new(n.outputs["Z"], steep.inputs[0])

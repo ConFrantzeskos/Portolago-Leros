@@ -9,6 +9,9 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py`, `quilt.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences; wide sheets of masonry out of small scans |
+| `phrygana.py`, `mastic.py` | What the hills carry: cushions of thorny burnet, thyme and spiny spurge, and the darker mastic, made leaf by leaf |
+| `veil.py` | The air between the camera and everything solid, in the colour of the sky that is set |
+| `ruin.py` | What was left where the town hall's seaward wing had stood. Inferred, and seen in one shot of the film |
 | `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
 | `sets.py` | What stands in the market ring in the four years the film looks along it, and the wireless of 8 September 1943. All of it is inferred |
 | `stones.py` | Drops and settles the loose stone at the foot of the sea wall in front of the town |

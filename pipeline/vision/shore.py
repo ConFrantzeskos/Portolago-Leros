@@ -261,7 +261,7 @@ def weathered(m):
 def surface():
     """Pale limestone, dark where the sea keeps it wet, with thin growth further up. Sand at the head of the little bay."""
     import materials as M
-    from town import air, attribute, hill_look, times
+    from town import attribute, hill_look, times
 
     t = M.Tree("Shore")
     at = t.place()
@@ -317,7 +317,7 @@ def surface():
     sand = t.mix(sand, M.srgb("6f6147"), t.ramp(above.outputs[0], 0.62, 0.30))
     colour = t.mix(colour, sand, attribute(t, "sand"))
     b = t.shader(None, 0.9)
-    t.links.new(air(t, colour), b.inputs["Base Color"])
+    t.links.new(colour, b.inputs["Base Color"])
     t.links.new(t.mix((0.28, 0.28, 0.28, 1), (0.92, 0.92, 0.92, 1), t.ramp(above.outputs[0], 0.22, 0.55)), b.inputs["Roughness"])
     t.link(t.bump(grit.outputs[0], 0.5, 0.12, t.bump(times(t, joint, attribute(t, "rock")), 0.9, 0.22, t.bump(h, 0.6, 0.2, bump))), b.inputs["Normal"])
     return t.mat

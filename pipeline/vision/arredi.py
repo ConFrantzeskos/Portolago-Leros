@@ -778,15 +778,64 @@ def mirror(r=0.36):
     return k.object("Furniture and fittings • Round mirror", 40)
 
 
-def cap(seed=1):
-    """A sailor's round cap of dark cloth, with its ribbon. The ribbon has no name on it."""
+def cap(seed=1, hung=False):
+    """A sailor's round cap of dark cloth, with its ribbon. The ribbon has no name on it. hung: it hangs by its rim from a peg at the origin, its crown to the room."""
     k = Kit()
     cloth, band = dull("Cap cloth", "1f2530", 0.92, 0.1, scale=700, bump=0.0006), dull("Cap ribbon", "121316", 0.45, 0.05)
     k.turned([(0, 0.002), (0.088, 0.0), (0.091, 0.004), (0.092, 0.036), (0.096, 0.042), (0.128, 0.058), (0.134, 0.066), (0.130, 0.073), (0.085, 0.079), (0, 0.080)], cloth, n=64)
     k.turned([(0.0925, 0.005), (0.0935, 0.007), (0.0935, 0.033), (0.0925, 0.035)], band, n=64)
     for s in (-1, 1):
         k.box(-0.010 + 0.014 * s, 0.010 + 0.014 * s, 0.090, 0.170, 0.0012, 0.0024, band, 0)
-    return k.object("Furniture and fittings • Cap", 40)
+    o = k.object("Furniture and fittings • Cap", 40)
+    if hung:
+        # Tipped forward until its crown looks into the room, with the inner band over the peg.
+        o.data.transform(Matrix.Translation((0, 0.050, 0.004)) @ Matrix.Rotation(radians(74), 4, "X") @ Matrix.Translation((0, -0.086, 0)))
+    return o
+
+
+def kitbag(seed=1):
+    """A sailor's long canvas bag hung by its cord from a peg at the origin, half full, so that it settles into folds."""
+    k, rnd = Kit(), random.Random(seed)
+    cloth, cord = canvas("Kit bag canvas", "cfc7b2"), canvas("Kit bag cord", "a79a7c")
+    n, rows, p, q = 72, [], rnd.uniform(0, 6), rnd.uniform(0, 6)
+    for t in np.linspace(0, 1, 44):
+        fill = 1 - 0.80 * np.exp(-(t / 0.13) ** 1.5)                         # gathered at the neck
+        end = 1.0 if t < 0.93 else np.sqrt(max(0.0, 1 - ((t - 0.93) / 0.07) ** 2 * 0.98))
+        r = 0.152 * fill * end * (1 + 0.05 * sin(5.0 * t + p))
+        pleat = 0.23 * np.exp(-t / 0.16)
+        a = np.arange(n) * 2 * pi / n
+        slack = 0.045 * np.sin(3 * a + 7 * t + p) * (1 - t) ** 0.7 + 0.030 * np.sin(2 * a - 11 * t + q) + 0.018 * np.sin(31 * t + 2 * a + p) * np.exp(-((t - 0.62) / 0.16) ** 2)
+        rr = r * (1 + pleat * np.sin(11 * a + p) + slack)
+        rows.append(np.stack([rr * np.cos(a), np.minimum(0.0, rr * np.sin(a) * 0.86 - 0.112) , np.full(n, -0.13 - 0.66 * t)], 1))
+    k.grid(np.array(rows), cloth, True)
+    k.add(rows[-1], [tuple(range(n))], cloth)
+    y = float(rows[0][:, 1].mean())
+    for s in (-1, 1):
+        k.tube([(0.006 * s, 0.0, 0.008), (0.012 * s, y * 0.5, -0.05), (0.020 * s, y, -0.13), (0.026 * s, y - 0.02, -0.17)], 0.0035, cord, 7)
+    k.tube([(0.034 * cos(a), y + 0.034 * sin(a), -0.158) for a in np.linspace(0, 2 * pi, 28)[:-1]], 0.0045, cord, 7, closed=True)
+    return k.object("Furniture and fittings • Kit bag", 60)
+
+
+def buckets(n=3, pitch=0.34):
+    """Fire buckets, painted red, side by side on a rail of hooks."""
+    k = Kit()
+    red, white_, black = enamel("Fire bucket red", "8e2219", 0.10, 0, 0.35, 0.3), enamel("Fire bucket inside", "c9c2b2", 0.08, 0, 0.5, 0.2), iron("Bench iron", "2a2c2b", 0.05)
+    k.box(-n * pitch / 2, n * pitch / 2, -0.020, 0, -0.045, 0.045, oak(), 0.003)
+    for i in range(n):
+        x, y = (i - (n - 1) / 2) * pitch, -0.165
+        k.tube([(x, -0.02, 0.018), (x, -0.075, 0.012), (x, -0.130, -0.004), (x, -0.168, 0.004), (x, -0.182, 0.030)], 0.006, black, 10)
+        lean = 0.035 * sin(3.1 * i + 1)                                      # no two hang quite level
+        foot, top = np.array([x + lean, y + 0.012, -0.47]), np.array([x, y, -0.215])
+        axis = top - foot
+        k.turned([(0.0, 0.004), (0.098, 0.004), (0.101, 0.0), (0.103, 0.012), (0.142, 0.250), (0.147, 0.256), (0.146, 0.262)], red, foot, axis, 56)
+        k.turned([(0.146, 0.262), (0.140, 0.258), (0.101, 0.014), (0.0, 0.012)], white_, foot, axis, 56)
+        k.turned([(0.1205, 0.105), (0.1235, 0.108), (0.1240, 0.114), (0.1215, 0.117)], red, foot, axis, 56)
+        d = axis / np.linalg.norm(axis)
+        rim = foot + d * 0.245
+        k.tube([rim + np.array([0.145 * cos(a), 0, 0]) + d * (0.232 * sin(a)) + np.array([0, -0.004 * sin(a), 0]) for a in np.linspace(0, pi, 30)], 0.0042, black, 9)
+        for s in (-1, 1):
+            k.turned([(0, -0.004), (0.012, -0.004), (0.012, 0.004), (0, 0.004)], black, rim + np.array([0.143 * s, 0, 0]), (1, 0, 0), 16)
+    return k.object("Furniture and fittings • Fire buckets", 40)
 
 
 def folded(wide=0.36, deep=0.20, high=0.11, colour="8f9598", seed=1):
@@ -902,6 +951,70 @@ class Room:
             o.matrix_world = m @ Matrix.Scale(scale, 4)
 
 
+def fold_back(objects, near=1.7, skin=0.035):
+    """Every palm and aspidistra feels for the walls, glass and furniture round it. A frond that would pass through is bent short of them and a little upward."""
+    from mathutils.bvhtree import BVHTree
+
+    def corners(o):
+        c = np.array([o.matrix_world @ Vector(v) for v in o.bound_box])
+        return c.min(0), c.max(0)
+
+    objects = [o for o in objects if o.type == "MESH" and len(o.data.polygons)]
+    plants = [o for o in objects if any(k in o.name for k in ("• Kentia", "• Aspidistra"))]
+    solid = [(o, *corners(o)) for o in objects if o not in plants] if plants else []
+    for plant in plants:
+        m = np.array(plant.matrix_world)
+        x, y, z0 = m[:3, 3]
+        V, F, n = [], [], 0
+        for o, low, high in solid:
+            if low[0] > x + near or high[0] < x - near or low[1] > y + near or high[1] < y - near or low[2] > z0 + 2.7 or high[2] < z0 + 0.1:
+                continue
+            me = o.data
+            me.calc_loop_triangles()
+            v, f = np.empty(3 * len(me.vertices), np.float32), np.empty(3 * len(me.loop_triangles), np.int32)
+            me.vertices.foreach_get("co", v)
+            me.loop_triangles.foreach_get("vertices", f)
+            w, f = v.reshape(-1, 3) @ np.array(o.matrix_world)[:3, :3].T + np.array(o.matrix_world)[:3, 3], f.reshape(-1, 3)
+            t = w[f]
+            f = f[((t.min(1) < (x + near, y + near, z0 + 2.7)) & (t.max(1) > (x - near, y - near, z0 + 0.1))).all(1)]
+            V.append(w)
+            F.append(f + n)
+            n += len(w)
+        if not n:
+            continue
+        V, F = np.concatenate(V), np.concatenate(F)
+        used, F = np.unique(F, return_inverse=True)
+        tree = BVHTree.FromPolygons(V[used].tolist(), F.reshape(-1, 3).tolist())
+        tall = max(q[2] for q in plant.bound_box) * m[2, 2]
+        turns, rises = 48, np.arange(0.42, max(0.6, tall + 0.1), 0.12)
+        free = np.full((len(rises), turns), near)
+        for i, h in enumerate(rises):
+            for j in range(turns):
+                a = 2 * pi * j / turns
+                hit = tree.ray_cast(Vector((x, y, z0 + h)), Vector((cos(a), sin(a), 0)), near)
+                free[i, j] = hit[3] if hit[0] else near
+        # A frond is as broad as a hand's breadth or two, so each direction takes the least of its neighbours.
+        free = np.minimum.reduce([np.roll(np.pad(free, ((1, 1), (0, 0)), "edge")[1 + k:len(rises) + 1 + k], s, 1) for k in (-1, 0, 1) for s in (-2, -1, 0, 1, 2)]) - skin
+        v = np.empty(3 * len(plant.data.vertices), np.float32)
+        plant.data.vertices.foreach_get("co", v)
+        w = v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+        d = w[:, :2] - (x, y)
+        r, h = np.hypot(*d.T), w[:, 2] - z0
+        if free.min() < 0.23:
+            print("PLANT", plant.name, "stands", round(float(free.min()), 2), "m from a wall or a chair at", round(float(x), 2), round(float(y), 2), flush=True)
+        most = np.maximum(0.12, free[np.clip(np.rint((h - rises[0]) / 0.12).astype(int), 0, len(rises) - 1), np.rint(np.arctan2(d[:, 1], d[:, 0]) / (2 * pi) * turns).astype(int) % turns])
+        soft = 0.55 * most
+        bent = np.where((h > 0.40) & (r > soft), soft + (most - soft) * (1 - np.exp(-(r - soft) / np.maximum(most - soft, 1e-3))), r)
+        moved = r - bent
+        if moved.max() < 0.02:
+            continue
+        w[:, :2] = (x, y) + d * (bent / np.maximum(r, 1e-6))[:, None]
+        w[:, 2] += 0.30 * moved
+        plant.data = plant.data.copy()
+        plant.data.vertices.foreach_set("co", ((w - m[:3, 3]) @ np.linalg.inv(m[:3, :3]).T).astype(np.float32).ravel())
+        plant.data.update()
+
+
 def worked(room, x, y, turn, machine=True, seat="1d1b1a"):
     """A desk in use: typewriter, lamp and papers on it, and a chair pushed back a little behind."""
     room(desk, x, y, turn)
@@ -998,6 +1111,30 @@ def dormitory(group, places, wall, shelf):
             room(cap, x - 0.195, wall - 0.125, 180 + 14 * (k % 3 - 1), shelf)
         if k not in (2, 5):
             room(towel, x + 0.2 * (k % 3 - 1), wall - 0.075, 0, shelf - 0.05, "e8e3d4", 1 + k % 3)
+
+
+def barracks(group, level, south, north, seats, rooms):
+    """The long corridor: caps and kit bags on the pegs over the benches, fire buckets, a board, a clock, a bench or two more, and clerks' desks in the rooms.
+    south and north are its two walls, seats the middles of the benches, rooms the places of the desks."""
+    room = Room(group, level)
+    for n, x in enumerate(seats):
+        hook = lambda i: x + 0.84 - 0.28 * i
+        for i in ((0, 1, 4), (1, 5), (0, 3, 4), (2, 6))[n % 4]:
+            room(cap, hook(i), south + 0.100, 180 + 7 * (-1) ** i, 1.792, 1, True)
+        for i, seed in (((3, 1), (6, 2)), ((3, 2),), ((6, 3),), ((4, 1), (0, 3)))[n % 4]:
+            room(kitbag, hook(i), south + 0.110, 180 + 9 * (-1) ** seed, 1.792, seed)
+        if n % 2 == 0:
+            room(folded, x - 0.62, south + 0.24, 176, 0.459, 0.40, 0.26, 0.13, "8f9598", 2)
+    for x in (22.6, -22.6):
+        room(buckets, x, north, 0, 1.62)
+    room(notices, 15.55, north, 0, 1.92, 1.0, 0.7, 6)
+    room(notices, -15.55, north, 0, 1.92, 1.0, 0.7, 7)
+    room(clock, 0.0, north, 0, 2.62)
+    room(chart, -1.35, north, 0, 1.95)
+    for x in (22.6, -22.6):
+        room(bench, x, south + 0.27, 180, 0.0, 1.80, False)
+    for k, (x, y, turn) in enumerate(rooms):
+        worked(room, x, y, turn, k % 2 == 0, "2c3b31")
 
 
 def council(group, level):

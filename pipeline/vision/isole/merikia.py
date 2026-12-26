@@ -25,7 +25,7 @@ from shapely.ops import unary_union
 import stage
 import materials as M
 from gonia import begin, end
-from kit import Path, arch, rect
+from kit import Path, arch, quoins, rect
 
 AT, TURN = (1500.0, -4450.0), 0.0
 MAIN = [(29.5, 90.0), (29.6, 68.0), (29.5, 50.0), (26.9, 26.3), (24.4, 12.7), (18.4, -11.1), (14.2, -26.3), (9.8, -40.0), (5.7, -51.8), (0.1, -68.7), (-1.1, -82.3), (4.9, -99.0)]
@@ -65,7 +65,7 @@ def smooth(points, step=0.5):
 
 
 def concrete():
-    return dict(fair=M.plaster("Fair concrete", "b7ae9c", rough=0.92, grain=1.3, dust=0.35), frame=M.plaster("Concrete frame", "c3baa8", rough=0.9, grain=1.0, dust=0.30), slab=M.surface("Roof concrete", "granular_concrete", "b3a996", 0.6, 0.6, 0.004),
+    return dict(quoin=M.stone("Corner stones", "a99d86", "8f8470"), fair=M.plaster("Fair concrete", "b7ae9c", rough=0.92, grain=1.3, dust=0.35), frame=M.plaster("Concrete frame", "c3baa8", rough=0.9, grain=1.0, dust=0.30), slab=M.surface("Roof concrete", "granular_concrete", "b3a996", 0.6, 0.6, 0.004),
                 steel=M.paint("Grey-green steel", "56645a", 0.45, 0.25), dark=M.paint("Tarred foot", "3a3833", 0.8), red=M.paint("Fire red", "9c2a20", 0.35, 0.2), black=M.paint("Stencil black", "23221f", 0.7),
                 white=M.paint("Enamel plate", "ece8dc", 0.22), copper=M.paint("Lightning copper", "6f8a78", 0.5, 0.7), floor=M.surface("Platform cement", "gravel_concrete", "ada38f", 0.6, 0.6, 0.003), galv=M.paint("Cowl zinc", "9aa09f", 0.42, 0.8))
 
@@ -208,6 +208,7 @@ def portal():
         wing = Path.poly([a, b] if k > 0 else [b, a])
         l = wing.length
         steps_ = 9
+        quoins(o.trims, wing, -0.45, high - 0.10 - 2.55 * 8 / 9, "quoin", 0.45, k < 0, 4 + k)
         for j in range(steps_):
             f0, f1 = j / steps_, (j + 1) / steps_
             z = high - 0.10 - 2.55 * (f0 if k > 0 else 1 - f1)
@@ -409,6 +410,7 @@ def walls(o, m, z, gap):
         path = Path.poly(spin(q[::-1] if x0 < x1 else q, m["mid"], m["turn"]))
         inner = abs(x1 - x0)
         l = path.length
+        quoins(o.trims, path, z - 1.6, z + BANK + 0.05 - (BANK - 0.35) * (1 - l / 30 / (l - inner)), "quoin", 0.50, x0 < x1, 11)
         cuts = np.linspace(0, l, 16)
         for u, v in zip(cuts, cuts[1:]):
             far = ((u + v) / 2 if x0 < x1 else l - (u + v) / 2)
@@ -529,10 +531,8 @@ def scene(view=None):
     s.scatter("grass", 26000, 4, 70, (0.18, 0.5), gather=0.4, name="Grass on the banks", where=grassy, trodden=True, seed=12)
     s.keep(grassy)
     s.scatter("rock", 5200, 25, 420, (0.25, 1.1), gather=0.9, name="Rocks", seed=2)
-    s.scatter("lentisk", 9000, 26, 620, (0.5, 1.5), gather=0.95, name="Lentisk", seed=3)
-    s.scatter("lentisk", 15000, 95, 640, (0.30, 0.85), gather=0.75, name="Low mastic", seed=14)
-    s.scatter("heath", 9000, 22, 60, (0.25, 0.6), gather=0.6, name="Heath", seed=4)
-    s.scatter("spurge", 2000, 20, 58, (0.3, 0.7), gather=0.8, name="Spurge", seed=5)
+    s.scatter("lentisk", 2600, 26, 620, (0.5, 1.5), gather=0.95, name="Lentisk", seed=3)
+    s.carpet(20, 640, 0.75, 180000, seed=4)
     s.scatter("grass", 12000, 20, 75, (0.15, 0.4), gather=0.5, name="Hill grass", seed=7)
     s.scatter("olive", 120, 45, 700, (2.8, 5.0), gather=1.0, name="Wild olives", steepest=0.9, seed=6)
     s.plant("olive", [(-1.0, 12.5), (20.6, 47.0), (22.0, 58.0), (49.0, 8.5), (52.5, 20.0), (53.5, 33.0)], (3.6, 5.2), seed=9)

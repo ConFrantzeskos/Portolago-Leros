@@ -131,7 +131,7 @@ def still(scene, sites, line, out):
     if done.exists():
         return
     quality(scene, int(width), int(samples))
-    light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"))
+    light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"), air=spec.get("air", 1.0))
     show(key, spec.get("name", ""))
     lamps(scene, spec.get("lamps", 0.0))
     streets.wet(spec.get("wet", 0.0))
@@ -284,7 +284,7 @@ def moving_one(scene, sites, name, spec, out):
     width, high = spec.get("size", [1920, 1080])
     quality(scene, width, spec.get("samples", 64), high)
     show(name, spec.get("place", ""))
-    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
+    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     lamps(scene, spec.get("lamps", 0.0))
     streets.wet(spec.get("wet", 0.0))
     n = len(spec["times"]) if spec.get("times") else spec.get("count", 5)

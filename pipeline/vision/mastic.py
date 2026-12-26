@@ -21,17 +21,17 @@ def leaf():
     t = M.Tree("Mastic leaf")
     g, plant = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeObjectInfo")
     part = g.outputs["Random Per Island"]
-    tone = t.mix(M.srgb("3a4226"), M.srgb("646a3e"), part)
-    tone = t.mix(tone, t.mix(M.srgb("565434"), M.srgb("3a4430"), plant.outputs["Random"]), 0.35)
+    tone = t.mix(M.srgb("434a33"), M.srgb("6b704c"), part)
+    tone = t.mix(tone, t.mix(M.srgb("5c5a40"), M.srgb("434d3c"), plant.outputs["Random"]), 0.35)
     young = t.add("ShaderNodeAttribute")
     young.attribute_name = "young"
     tone = t.mix(tone, t.mix(M.srgb("8a9a45"), M.srgb("8d5534"), part), young.outputs["Fac"])
     tone = t.mix(tone, M.srgb("8a7a4e"), t.ramp(part, 0.975, 0.985))
-    b = t.shader(None, 0.42)
-    b.inputs["Specular IOR Level"].default_value = 0.45
+    b = t.shader(None, 0.38)
+    b.inputs["Specular IOR Level"].default_value = 0.55
     t.links.new(tone, b.inputs["Base Color"])
     through, mix = t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
-    t.links.new(t.mix(tone, M.srgb("87933f"), 0.45), through.inputs[0])
+    t.links.new(t.mix(tone, M.srgb("828c4a"), 0.45), through.inputs[0])
     mix.inputs[0].default_value = 0.24
     end = next(n for n in t.mat.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
     t.links.new(b.outputs[0], mix.inputs[1])
@@ -45,7 +45,7 @@ def heart():
     n = t.noise(t.place(), 24, 4, 0.7)
     b = t.shader(None, 1.0)
     b.inputs["Specular IOR Level"].default_value = 0.0
-    t.links.new(t.mix(M.srgb("14170d"), M.srgb("2b2a1b"), t.ramp(n.outputs[0], 0.35, 0.7)), b.inputs["Base Color"])
+    t.links.new(t.mix(M.srgb("1c1f15"), M.srgb("343325"), t.ramp(n.outputs[0], 0.35, 0.7)), b.inputs["Base Color"])
     return t.mat
 
 

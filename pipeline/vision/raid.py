@@ -318,7 +318,7 @@ def main(argv):
     s = bpy.context.scene
     shoot.device(s)
     shoot.quality(s, int(o["width"]), int(o["samples"]))
-    light.light(s, DAY, HOUR, "blue")
+    light.light(s, DAY, HOUR, "blue", air=0.0)                    # layers.py lays the air in, between the clouds
     raid, touch, cam = Raid(s, blur=True), layers.Touch(s, SEA), shoot.camera(s)
     for q in SHOTS:
         if names and q["shot"] not in names:

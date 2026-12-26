@@ -315,11 +315,103 @@ def village(s, eye, radius=330, share=0.8, avoid=None, near=(), town=0.55, big=2
     return out
 
 
+def terraces(s, seed=3, low=11.0, high=92.0):
+    """The old fields on the hill of the castle. Faccioli's photograph of 1912-13, taken from the water, shows their walls as long broken lines, one above
+    another, two thirds of the way up. (inferred) Where each one ran: they follow the height, as such walls do, five to eight metres apart."""
+    import drystone
+    rnd = random.Random(seed)
+    hill = Polygon([tuple(float(v) for v in s.local(e, n)) for e, n in HILL])
+    gone = Polygon([tuple(float(v) for v in s.local(*p)) for p in OLD]).buffer(6)
+    a, b, c, d = hill.bounds
+    step = 3.0
+    xs, ys = np.arange(a, c, step), np.arange(b, d, step)
+    gx, gy = np.meshgrid(xs, ys)
+    h = s.natural(gx.ravel(), gy.ravel(), np.zeros(gx.size))[0].reshape(gx.shape)
+    for _ in range(3):                                     # the builders cut through every small bump
+        q = np.pad(h, 1, "edge")
+        h = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 2 * q[1:-1, 1:-1]) / 6
+    dy, dx = np.gradient(h, step)
+
+    def at(f, x, y):
+        u, v = min(max((x - a) / step, 0), len(xs) - 1.001), min(max((y - b) / step, 0), len(ys) - 1.001)
+        i, j = int(u), int(v)
+        u, v = u - i, v - j
+        return (f[j, i] * (1 - u) + f[j, i + 1] * u) * (1 - v) + (f[j + 1, i] * (1 - u) + f[j + 1, i + 1] * u) * v
+
+    homes = np.array([o["mid"] for o in s.homes]) if s.homes else np.zeros((0, 2))
+    lines, taken = [], np.zeros((0, 3))
+    for _ in range(2600):
+        x, y = rnd.uniform(a, c), rnd.uniform(b, d)
+        z, spot = at(h, x, y), shapely.Point(x, y)
+        if not low < z < high or not hill.contains(spot) or gone.contains(spot) or not s.seen(x, y, close=40) or rnd.random() < (z - low) / (high - low) * 0.75:
+            continue
+        long, run = rnd.uniform(24, 95), [[], []]
+        for side in (0, 1):
+            px, py, sign = x, y, 1 - 2 * side
+            for _ in range(int(long / 2 / 1.5)):
+                u, v = at(dx, px, py), at(dy, px, py)
+                g = hypot(u, v)
+                if not 0.16 < g < 1.05:
+                    break
+                px, py = px - sign * v / g * 1.5, py + sign * u / g * 1.5
+                off = (z - at(h, px, py)) / g
+                px, py = px + u / g * off, py + v / g * off
+                p = shapely.Point(px, py)
+                if not hill.contains(p) or gone.contains(p) or len(homes) and np.hypot(*(homes - (px, py)).T).min() < 9:
+                    break
+                if len(taken) and (np.hypot(*(taken[:, :2] - (px, py)).T).min() < 6.5):
+                    break
+                run[side].append((px, py))
+        way = run[1][::-1] + [(x, y)] + run[0]
+        if len(way) < 9 or len(taken) and np.hypot(*(taken[:, :2] - (x, y)).T).min() < 6.5:
+            continue
+        lines.append((np.array(way), z))
+        taken = np.concatenate([taken, np.column_stack([way, np.full(len(way), z)])])
+    V, F = [], []
+    box8 = np.array([(i, j, k) for k in (0, 1) for j in (0, 1) for i in (0, 1)], float)
+    faces = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6)]
+    r = np.random.default_rng(seed)
+    for way, _ in lines:
+        seg = np.hypot(*np.diff(way, axis=0).T)
+        s0 = np.concatenate([[0], np.cumsum(seg)])
+        wave = r.uniform(0, 6, 3)
+        tall = r.uniform(0.75, 1.35)
+        for row in range(6):
+            u = r.uniform(0, 0.4)
+            while u < s0[-1] - 0.6:
+                wide, up = r.uniform(0.28, 0.66), 0.235
+                m = u + wide / 2
+                keep = tall * (0.72 + 0.34 * sin(m / 5.3 + wave[0]) + 0.22 * sin(m / 1.9 + wave[1])) * min(1, 0.25 + m / 3, 0.25 + (s0[-1] - m) / 3)
+                if row * up < keep:
+                    x, y = np.interp(m, s0, way[:, 0]), np.interp(m, s0, way[:, 1])
+                    k = min(np.searchsorted(s0, m), len(way) - 1)
+                    t = (way[k] - way[k - 1]) / seg[k - 1]
+                    g = np.array([at(dx, x, y), at(dy, x, y)])
+                    down = -g / (np.hypot(*g) + 1e-9)
+                    q = box8 - (0.5, 0.5, 0) + r.uniform(-0.13, 0.13, (8, 3))
+                    z = float(at(h, x, y)) - 0.35 + row * up
+                    out = 0.10 * r.uniform(-1, 1) - 0.05 * row
+                    pts = np.column_stack([x + q[:, 0] * wide * 1.02 * t[0] + (q[:, 1] * 0.5 + out) * down[0], y + q[:, 0] * wide * 1.02 * t[1] + (q[:, 1] * 0.5 + out) * down[1], z + q[:, 2] * up * 1.12])
+                    n = 8 * len(V)
+                    V.append(pts)
+                    # The box is wound for a right-handed frame: along, down the hill, up.
+                    F += [tuple(n + i for i in (f if t[0] * down[1] - t[1] * down[0] > 0 else f[::-1])) for f in faces]
+                u += wide
+    if not V:
+        return
+    me = bpy.data.meshes.new("Terrace walls")
+    me.from_pydata(np.concatenate(V).tolist(), [], F)
+    me.materials.append(drystone.fieldstone("Terrace stone", "a9a08e", "7d7565"))
+    o = bpy.data.objects.new("Terrace walls", me)
+    s.group.objects.link(o)
+    print("TERRACES", len(lines), "walls,", len(V), "stones", flush=True)
+
+
 def green(s):
     """Scrub over the open hills as far as the eye goes, thicker in the ravine; figs, olives and almonds between the houses."""
     gardens, ravine = s.gardens
-    s.scatter("lentisk", 60000, 120, 1900, (0.7, 1.9), gather=0.8, name="Far mastic", spread=1.0, seed=1)
-    s.scatter("heath", 60000, 100, 1500, (0.4, 1.0), gather=0.7, name="Far heath", spread=1.0, seed=2)
+    s.scatter("lentisk", 9000, 120, 1900, (0.6, 1.7), gather=0.9, name="Far mastic", spread=1.0, seed=1)
+    s.carpet(90, 1100, 0.5, 90000, name="Far", seed=2)
     s.scatter("rock", 5000, 260, 1700, (0.3, 1.3), gather=0.7, name="Far rock", spread=1.0, seed=3)
     s.scatter("olive", 700, 60, 1900, (2.4, 4.8), gather=0.4, name="Garden tree", where=gardens, spread=1.0, seed=4)
     s.scatter("lentisk", 1500, 60, 1900, (1.0, 2.6), gather=0.3, name="Ravine", where=ravine, spread=1.0, seed=5)
@@ -327,10 +419,10 @@ def green(s):
     s.scatter("olive", 700, 65, 1200, (3.0, 5.2), gather=0.8, name="Grove", steepest=0.35, seed=7)
     # The hill of the castle fills the sky line behind the harbour, so it is planted bush by bush.
     hill = Polygon([tuple(float(v) for v in s.local(e, n)) for e, n in HILL])
-    s.scatter("heath", 46000, 100, 1500, (0.30, 0.85), gather=0.6, name="Hill thyme", where=hill, spread=1.0, steepest=1.6, seed=8)
-    s.scatter("lentisk", 13000, 100, 1500, (0.45, 1.35), gather=0.75, name="Hill mastic", where=hill, spread=1.0, steepest=1.5, seed=9)
-    s.scatter("spurge", 15000, 100, 1500, (0.30, 0.75), gather=0.8, name="Hill spurge", where=hill, spread=1.0, steepest=1.5, seed=11)
-    s.scatter("rock", 9000, 100, 1500, (0.25, 1.3), gather=0.7, name="Hill rock", where=hill, spread=1.0, steepest=1.7, seed=10)
+    s.scatter("heath", 230000, 100, 1500, (0.24, 0.62), gather=0.30, name="Hill thyme", where=hill, spread=1.0, steepest=1.6, seed=8)
+    s.scatter("lentisk", 1500, 100, 1500, (0.4, 1.2), gather=0.95, name="Hill mastic", where=hill, spread=1.0, steepest=1.5, seed=9)
+    s.scatter("spurge", 14000, 100, 1500, (0.28, 0.60), gather=0.9, name="Hill spurge", where=hill, spread=1.0, steepest=1.5, seed=11)
+    s.scatter("rock", 40000, 100, 1500, (0.15, 0.9), gather=0.6, name="Hill rock", where=hill, spread=1.0, steepest=1.7, seed=10)
 
 
 STOCK = {}

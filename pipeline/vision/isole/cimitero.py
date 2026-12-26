@@ -99,7 +99,7 @@ def scene(view=None):
     lodges = [box(sx * 1.25 if sx > 0 else -6.4, 0.0, 6.4 if sx > 0 else -1.25, 4.7) for sx in (-1, 1)]
     s.level(unary_union(lodges).buffer(0.05), Z - 0.15, 0.5, "built")
     top = float(floor(0.0, IN + 1.0))
-    s.level(box(-3.3, IN + 0.1, 3.3, IN + 4.4), top - 0.1, 0.5, "built")
+    s.level(box(-3.9, IN + 0.1, 3.9, IN + 4.4), top - 0.1, 0.5, "built")
     s.land(eye, mat=stage.ground(("b3a68e", "a29680")))
     s.put(end(drawn("gate"))[0], 0, 0, Z)
     s.put(end(drawn("chapel"))[0], 0, IN, top)
@@ -142,7 +142,7 @@ def scene(view=None):
                     o.trims.slab(q, z - 0.2, z + 0.15, "marble", "marble")
                 o.plinth.slab(box(x - 0.38, y + 0.04, x + 0.38, y + 1.55), z - 0.2, z + 0.09, "earth", "earth")
                 o.soft.turned(x, y + 1.30, [(0.05, z + 0.09), (0.075, z + 0.12), (0.055, z + 0.20), (0.085, z + 0.31), (0.075, z + 0.31), (0.05, z + 0.2)], "marble", 18)
-    o.plinth.slab(box(-3.3, IN - 2.1, 3.3, IN + 1.6), top - 0.6, top + 0.012, "paving", "paving")      # a cement sill for the steps
+    o.plinth.slab(unary_union([box(-3.3, IN - 2.1, 3.3, IN + 1.6), box(-3.72, IN - 0.12, 3.72, IN + 1.6)]), top - 0.6, top + 0.012, "paving", "paving")      # a cement sill for the steps and the splayed feet
     s.put(end(o)[0])
     # The altar as it is dressed: linen over the slab, which the drawing leaves out
     b = begin("Altar dressing", **coats())
@@ -172,8 +172,8 @@ def scene(view=None):
     s.meadow(40, dense=0.8)
     near = 14 if not inner else 8
     s.scatter("rock", 5000, 30, 600, (0.25, 1.1), gather=0.9, name="Rocks", seed=2)
-    s.scatter("lentisk", 9000, 34, 700, (0.6, 1.8), gather=0.9, name="Lentisk", seed=3)
-    s.scatter("heath", 16000, 30, 600, (0.25, 0.7), gather=0.6, name="Heath", seed=4)
+    s.scatter("lentisk", 2200, 34, 700, (0.6, 1.7), gather=0.95, name="Lentisk", seed=3)
+    s.carpet(30, 650, 0.7, 150000, seed=4)
     s.scatter("grass", 9000, near, 120, (0.12, 0.35), gather=0.5, name="Grass", seed=7)
     s.scatter("olive", 260, 70, 800, (2.8, 5.0), gather=1.0, name="Olives", steepest=0.9, seed=6)
     z = high(*eye)

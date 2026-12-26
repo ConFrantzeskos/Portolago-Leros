@@ -1203,6 +1203,8 @@ def build(key="townhall"):
         b.v = [(x, y, z + LIFT) for x, y, z in b.v]
     made = [b.make(mats) for b in o.values()]
     arredi.council(group, FL + LIFT)
+    import ruin
+    ruin.wing(group)
     return group, mats, made
 
 
