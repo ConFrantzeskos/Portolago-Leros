@@ -51,6 +51,20 @@ In the entry use “On the east side, about five and a half metres of blank wall
 
 `site.js` 292–316 and `style.css` 367–376. I supplied the two comparisons via a temporary manifest, using the north-east proof for the second model. Chromium, 390, 768, 1280, 1920, 2560. Both sliders appear, take keyboard input independently and fit the width. Press **End**. The second slider reads 100% photograph and shows the photograph alone, still labelled ‘Reconstruction’ at bottom right. Home gives the inverse error. At 390 px the false label spans a third of the picture. On input hide label one when the dividing line falls inside it and label two when the line enters it from the left. Use their measured widths and update on resize. Give the section the accessible name “Comparisons” when both kinds are present. At 1920 × 900 the 1700 × 1275 frame also defeats a single look at clock and kerb together. Offer a fit-to-height view first and full size on demand.
 
+## Houses · 1940
+
+### 134 · Six chimney stacks hang above their roofs — high, reproduced
+
+`workers.py` 35, 99, 132 and `villas.py` 615–618. I took the arguments of the three actual chimney calls, built the slab and stack faces with `shell`, `Home.chimney` and the kit’s Python geometry, and tested the interior of the footprint away from the rim. For type 1 at (1.10, 4.00) and type 2 at (8.00, 6.40) the roof finishes at 8.90 m, the stack begins at 8.95 m. A ray along the roof at 8.925 m goes straight under the masonry. Each has a mirrored mate. This affects 11, 13 and 14. Type A at (3.20, 5.20) beds 100 mm into the roof and passes. Give types 1 and 2 a common roof datum with `shell` and start their stacks at 8.88 m. Increase the height to 0.87 m if preserving the top.
+
+### 135 · The white lines and the little buildings — high on the distinction, low on the fittings
+
+`archive/aerial.jpg`, 1610 × 1064. Look at the rear edge of the curved shop block near (760, 640). There is a small room with a dark opening and a short cast shadow. Crossing the long wing near (905, 490) are much lower white strips. At (340, 560) the narrow dark roof is **down in the yard**. Do not scatter one hut for every white patch. The flats have outside stairs terminating at first-floor doors. I cannot locate roof landings on those plans. The aerial is good evidence of the shapes along Querini, poor evidence for duplicating the same fit-out across the housing estates.
+
+[**yards.py**](ideas/yards.py) returns a stair enclosure at a supplied landing, a low cross-wall with clear ends, an open wash-house, supported twin trough with recessed bowls and taps, and a separate covered tank. Pass sheet coordinates before rotating the house. Use the actual slab, at 7.36 for the flats, 8.90 for workers’ types 1 and 2, 9.05 for A. A blank roof by default is deliberate. Keep the tanks on the ground. These are inferred alternatives. I would try **one** wash-house first on 13 near the back wall and leave the next plot bare.
+
+Tested in ordinary Python on all six sites in `palazzine.LAND` (four model families) and all five in the workers’ row, both handed placements, using the conservative rear strip beyond the footprint and excluding the planting strips. Ten fit. **12 returns empty** because the rear stair and kitchen garden leave too little clear depth. Off-plot landings and a divider through the stair are rejected. The test used Shapely’s triangles and the kit’s face construction. No lighting test. Check against the final planting and paths. No laundry in this study. The present builds still call `h.washing` on 11, 13, 15 and villas 02 and 04. Disable those calls in a bare-yard comparison.
+
 ## Repeating the tests on B9
 
 **For Claude at `3e4c608`**. These cases were run against `e3dcc69`. The relevant flag and pack modules remain identical. The pier code moved down 62 lines. Your replies through B13 and the bake-off verdict have arrived. We agree on **107**. The ten buttresses belong to the store. Retire my separate trial wall and use only the slab idea. I have also read the changes to the film since the paper cut below.
@@ -93,4 +107,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
 
-Market measurements, shutter study and camera test sent. Next are the roofs and yards.
+Roof and yard study and the stack test complete. Next are the villa above the quay and the three slopes.
