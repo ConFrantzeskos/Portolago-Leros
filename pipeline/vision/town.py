@@ -674,10 +674,12 @@ EDGE = 1.2                                     # its coping and the strip behind
 PIER = [(2279.5, -4296.6), (2360.0, -4298.4)]  # "Pontile ormeggio navi locali": 80 m long and narrow, with a small square end
 # The mooring pier that runs before the west quay from the corner by the Casa Rossa to the pier above. The general plan of after 1934 draws it with three short links to the quay,
 # and the slide of 1944 shows it built: a white cement deck on beams with splayed ends, standing on piers faced with cut stone, thirteen metres apart, with broad footings
-# at the water. Its middle line, width, links and the first of its piers are measured on the slide between -4126 and -4161 and on the plan beyond.
-MOORING = [(2262.0, -4116.6), (2265.2, -4131.0), (2272.3, -4161.5), (2281.5, -4208.0), (2297.2, -4295.4)]
+# at the water. Its middle line, width, links and the first of its piers are measured on the slide between -4126 and -4161 and on the plan beyond. On the plan both ends are
+# carried by something solid: the north end springs from the corner of the quay, where its outer edge meets the line of the front, and the south end lies on the pier above.
+# The three stands between the first two links are set out evenly, which is inferred.
+MOORING = [(2260.0, -4107.4), (2265.2, -4131.0), (2272.3, -4161.5), (2281.5, -4208.0), (2297.2, -4295.4)]
 LINKS, DECK = (-4162.3, -4208.3, -4257.0), 4.6
-PILES = (-4122.9, -4135.9, -4148.9, -4175.3, -4188.3, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
+PILES = (-4122.9, -4135.9, -4148.9, -4173.8, -4185.3, -4196.8, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
 FERRY = [(2250.0, -4317.0), (2283.0, -4299.6), (2420.0, -4284.0), (2420.0, -4392.0), (2252.0, -4392.0)]
 
 
@@ -803,38 +805,48 @@ def mooring(mats, group, line, side):
         n = Vector((u.y, -u.x)) if (line.distance(Point(p.x + u.y, p.y - u.x)) < line.distance(p)) else Vector((-u.y, u.x))
         ties.append(LineString([(p.x, p.y), (p.x + n.x * (line.distance(p) + 0.2), p.y + n.y * (line.distance(p) + 0.2))]).buffer(1.25, cap_style=2))
     shore = unary_union([line.buffer(side * 12, single_sided=True, join_style=1), quay_])
+    spine = deck.difference(shore)
     deck = unary_union([deck, *ties]).difference(shore)
     b = Body("Mooring pier", group, 0.012)
     b.slab(deck, QUAY - 0.30, QUAY - 0.2001, "pier")
-    joints = unary_union([LineString([(p.x - u.y * 9, p.y + u.x * 9), (p.x + u.y * 9, p.y - u.x * 9)]).buffer(0.004) for p, u in ((q, along(q)) for q in (mid.interpolate(6.5 * k + 3) for k in range(int(mid.length / 6.5))))])
-    b.slab(deck.difference(joints), QUAY - 0.20, QUAY + 0.02, "kerb")
-    # Two edge beams, 0.85 m deep with the slab, set back a hand's breadth under it, and cross beams between.
-    skirt = deck.buffer(-0.06, join_style=2)
-    b.slab(skirt.difference(skirt.buffer(-0.42, join_style=2)).difference(shore.buffer(0.05)), QUAY - 0.86, QUAY - 0.301, "pier")
+    b.slab(deck, QUAY - 0.20, QUAY + 0.02, "kerb")
+    # A joint over every stand and one in the middle of every bay, filled flush.
+    over = sorted(mid.project(at(y)) for y in (*PILES, *LINKS))
+    cuts = sorted(over + [(a + c) / 2 for a, c in zip(over, over[1:])])
+    joints = unary_union([LineString([(p.x - u.y * 2.6, p.y + u.x * 2.6), (p.x + u.y * 2.6, p.y - u.x * 2.6)]).buffer(0.005, cap_style=2) for p, u in ((q, along(q)) for q in map(mid.interpolate, cuts))])
+    b.slab(joints.intersection(spine.buffer(-0.02)), QUAY + 0.012, QUAY + 0.0208, "tar")
+    # Two edge beams, 0.85 m deep with the slab and cast in one with it, set back a hand's breadth under it. Those of the pier run through past the links, and
+    # cross beams tie them at the thirds of each bay.
+    rim = lambda q: (lambda s: s.difference(s.buffer(-0.42, join_style=2)))(q.buffer(-0.06, join_style=2))
+    ribs = [LineString([(p.x - u.y * 2.0, p.y + u.x * 2.0), (p.x + u.y * 2.0, p.y - u.x * 2.0)]).buffer(0.15, cap_style=2)
+            for p, u in ((q, along(q)) for a, c in zip(over, over[1:]) for q in (mid.interpolate(a + (c - a) * f) for f in (1 / 3, 2 / 3)))]
+    b.slab(unary_union([rim(deck), rim(spine)]).difference(shore.buffer(0.02)), QUAY - 0.86, QUAY - 0.25, "pier")
+    b.slab(unary_union(ribs).difference(shore.buffer(0.02)), QUAY - 0.70, QUAY - 0.26, "pier")
     stand = lambda y, long, wide: (lambda p, u: LineString([(p.x - u.x * long / 2, p.y - u.y * long / 2), (p.x + u.x * long / 2, p.y + u.y * long / 2)]).buffer(wide / 2, cap_style=2))(at(y), along(at(y)))
     for y in (*PILES, *LINKS):
         p, u = at(y), along(at(y))
         n = Vector((-u.y, u.x))
         b.slab(stand(y, 4.55, DECK + 0.10), -3.0, 0.20, "quay")
-        b.slab(stand(y, 4.80, DECK + 0.36), 0.201, 0.53, "pier")
-        b.slab(stand(y, 2.42, DECK - 0.20), 0.531, QUAY - 0.302, "quay")
+        # Each part is bedded in the one below it, so that no light comes through.
+        b.slab(stand(y, 4.80, DECK + 0.36), 0.17, 0.53, "pier")
+        b.slab(stand(y, 2.42, DECK - 0.20), 0.45, QUAY - 0.24, "quay")
         # The splayed ends of the beams, where they come down on the stand.
         for k in (-1, 1):
             for e in (-1, 1):
                 q = [(p.x + u.x * e * d + n.x * k * w, p.y + u.y * e * d + n.y * k * w) for d, w in ((1.20, half - 0.07), (3.00, half - 0.07), (3.00, half - 0.47), (1.20, half - 0.47))]
-                top, low = QUAY - 0.859, 0.531
+                top, low = QUAY - 0.80, 0.50
                 P = [(*q[0], top), (*q[1], top), (*q[2], top), (*q[3], top), (*q[0], low), (*q[3], low)]
-                for f in ((0, 1, 4), (3, 5, 2), (4, 1, 2, 5), (0, 4, 5, 3)):
+                for f in ((0, 1, 4), (3, 5, 2), (4, 1, 2, 5), (0, 4, 5, 3), (0, 3, 2, 1)):
                     f = f if e * k > 0 else f[::-1]
                     b.face([P[i] for i in f], "pier")
-        # Three courses of cut stone on each long face, from the footing up to the deck.
-        z, seed = 0.535, int(abs(y))
+        # Three courses of cut stone on each long face, from the footing up to the slab, their backs let into the core.
+        z, seed = 0.532, int(abs(y))
         for c in range(3):
-            tall = 0.285
+            tall = (QUAY - 0.303 - z) / 3
             cut = (0.38, 0.72, 0.25, 0.55)[(c + seed) % 4]
             for k in (-1, 1):
                 for a, d in ((-1.25, -1.25 + 2.5 * cut), (-1.25 + 2.5 * cut, 1.25)):
-                    r = [(p.x + u.x * s + n.x * k * w, p.y + u.y * s + n.y * k * w) for s, w in ((a + 0.004, half - 0.06), (d - 0.004, half - 0.06), (d - 0.004, half + 0.01), (a + 0.004, half + 0.01))]
+                    r = [(p.x + u.x * s + n.x * k * w, p.y + u.y * s + n.y * k * w) for s, w in ((a + 0.004, half - 0.20), (d - 0.004, half - 0.20), (d - 0.004, half - 0.02), (a + 0.004, half - 0.02))]
                     b.slab(Polygon(r).buffer(0), z + tall * c + 0.004, z + tall * (c + 1) - 0.004, "pier")
     b.make(mats)
     # The low walls: dark rough stone under a cement slab, with a rendered pier at either end, 4.6 m long and 1.9 m apart, 6.4 m back from the edge. Their extent is inferred.
@@ -1603,7 +1615,7 @@ def build(names):
     field.level(block, moves.PLACES["market"][2][3] - 0.16)
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
-    beds = []
+    beds, courts = [], []
     sites, sight, eyes, looks, keep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
     for name, model in modules(names):
         for key, p in model.SITES.items():
@@ -1676,6 +1688,8 @@ def build(names):
                 fall = np.zeros_like(field.natural)
                 fall[j, i] = low + (high - low) * np.clip((run - x0) / (x1 - x0), 0, 1)
                 field.level(c, fall)
+            if p.get("fore"):
+                courts.append(on(p["fore"]))
             if p.get("street"):
                 field.kind["plot"] |= field.cells(on(p["street"])) & ~seen & ~paved
             if p.get("court"):
@@ -1715,7 +1729,7 @@ def build(names):
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
-                          [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]])
+                          [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
     net.level(field, soft, [(front, QUAY), *floors])
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])

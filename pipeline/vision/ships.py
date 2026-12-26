@@ -20,7 +20,7 @@ DRESS = [(29.3, 0, 2.95), (1.95, 0, 6.05), (0.95, 0, 5.92), (-28.7, 0, 1.47)]
 GREY, DECK, BLACK, WEED, DARK, STEEL, BRASS, GLASS, WIRE = range(9)
 
 
-def plate(name, hexa, rough=0.52, rust=0.35, long=2.4, high=1.1):
+def plate(name, hexa, rough=0.52, rust=0.35, long=2.4, high=1.1, salt=0.12):
     """Painted steel plate after a season at sea: seams, salt runs, a little rust below them, paler where hands and ropes have been."""
     t = M.Tree(name)
     at = t.place()
@@ -31,7 +31,7 @@ def plate(name, hexa, rough=0.52, rust=0.35, long=2.4, high=1.1):
     a = M.srgb(hexa)
     c = t.mix(M.shade(a, 0.86), M.shade(a, 1.10), t.ramp(broad.outputs[0], 0.32, 0.68))
     c = t.mix(c, M.shade(a, 0.62), times(t, t.ramp(streak.outputs[0], 0.55, 0.80), 0.55))
-    c = t.mix(c, M.srgb("d9d6cc"), times(t, t.ramp(streak.outputs[0], 0.46, 0.30), 0.12))      # salt
+    c = t.mix(c, M.srgb("d9d6cc"), times(t, t.ramp(streak.outputs[0], 0.46, 0.30), salt))      # salt
     if rust:
         c = t.mix(c, M.srgb("7d4a2c"), times(t, t.ramp(streak.outputs[0], 0.66, 0.80), t.ramp(fine.outputs[0], 0.45, 0.62), rust))
     # Butt joints of the plates
@@ -59,7 +59,7 @@ def plate(name, hexa, rough=0.52, rust=0.35, long=2.4, high=1.1):
 
 def looks():
     weed = plate("Weed at the waterline", "34362b", 0.62, 0.15)
-    return [plate("Blue-black hull", "282d32", 0.56), plate("Black deck", "2a2d2d", 0.68, 0.45, 1.2, 9), plate("Black boot-topping", "1c1e1f", 0.45, 0.2), weed,
+    return [plate("Blue-black hull", "171a1d", 0.50, 0.16, salt=0.018), plate("Black deck", "1b1d1d", 0.66, 0.25, 1.2, 9, 0.03), plate("Black boot-topping", "121415", 0.42, 0.12, salt=0.02), weed,
             M.paint("Shadow in a slot", "0d0f10", 0.9), M.paint("Gun steel", "4c5153", 0.38, 0.75), M.paint("Naval brass", "a88a4a", 0.32, 1.0), M.paint("Thick glass", "20292b", 0.08), M.paint("Wire rope", "3b3b38", 0.6, 0.6)]
 
 

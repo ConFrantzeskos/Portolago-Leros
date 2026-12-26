@@ -340,7 +340,7 @@ def dress(s, mats, wind):
     top = LIFT - 0.10
     # On the fronts
     for x, y, seed in ((-26.3, 0.0, 21), (25.4, 0.0, 22), (1.25, SET, 23)):
-        s.put([banners.hang("savoy", 3.35, 2.05, seed, slack=0.5, name="Banner")], x - 1.675, y - 0.16, LIFT + 15.06)
+        s.put([banners.hang("savoy", 3.35, 2.05, seed, slack=1.5, ties=3, name="Banner")], x - 1.675, y - 0.16, LIFT + 15.06)
     s.put(link(life.flag("state", 2.10, 1.40, 0.30, 31, 3.1, 40)), 10.55, SET - 0.02, LIFT + 4.75)
     # The signal mast on the quay: a pole with a yard and a gaff, its stays, the flag at the gaff and signals on the halyards.
     b = Body("Signal mast", s.group, 0.0)
@@ -360,7 +360,7 @@ def dress(s, mats, wind):
     b.make(looks_)
     ensign = link(life.flag("state", 2.40, 1.60, 0.42, 33, 2.2, 0))
     s.put(ensign, gaff[0], gaff[1], gaff[2] - 2.15)
-    banners.overall([(mx - 3.1, my, z + 10.1), (mx - 0.75, my - 0.1, z + 3.0)], (0.95, 0.80), 0.12, wind, 5, "Signals, east halyard")
+    # No signals on the halyard: dressing overall is known for ships in commission, and for nothing ashore.
     # The submarines, stern to the quay, dressed overall.
     first = None
     for n, (x, off) in enumerate(STERNS):

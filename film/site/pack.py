@@ -167,8 +167,12 @@ def moment(clip, t):
     """One frame of a finished clip."""
     film = cv2.VideoCapture(str(clip))
     try:
-        film.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
-        ok, a = film.read()
+        last = film.get(cv2.CAP_PROP_FRAME_COUNT) - 1
+        for f in (min(round(t * film.get(cv2.CAP_PROP_FPS)), last), last - 1, last - 3):      # a file may name a frame or two more than it holds
+            film.set(cv2.CAP_PROP_POS_FRAMES, max(0, f))
+            ok, a = film.read()
+            if ok:
+                break
     finally:
         film.release()
     if not ok:
@@ -233,19 +237,24 @@ def sources(renders):
         offer(name, p, look(note), lambda: picture(p, note))
 
     def named(name, shot, t):
+        clip = renders / "keys/clips" / f"{shot}.mp4"
         if shot in ALIVE:
-            clip = renders / "keys/clips" / f"{shot}.mp4"
             return offer(name, clip, {"t": t}, lambda: moment(clip, t))
         if shot not in shots:
             return
         still, note = renders / "stills" / f"{shot}@{t}.npz", shots[shot]
         offer(name, still, look(note, t), lambda: picture(still, note, t))
+        # The walk's own pictures have no cloth on the staffs whose flags fly in it, so then only the finished clip will do.
+        flown = renders / "alive/scenes" / f"{shot}.json"
+        if flown.exists() and json.loads(flown.read_text()).get("hide"):
+            return offer(name, clip, {"t": t}, lambda: moment(clip, t))
 
         def walk():
             s = reel.load(path, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
             return Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0), colour=s.get("colour", 0.95)))
-        offer(name, renders / "keys" / shot / "keys.json", look(note, t), walk)
+        parts = [p.stat() for p in sorted((renders / "keys" / shot).glob("*.npz"))]
+        offer(name, renders / "keys" / shot / "keys.json", look(note, t) | {"keys": [len(parts), sum(p.st_size for p in parts), max((p.st_mtime_ns for p in parts), default=0)]}, walk)
 
     for name, (shot, t) in (STORY | FILM | WALKS).items():
         if isinstance(t, str):

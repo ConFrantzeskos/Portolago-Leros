@@ -22,7 +22,7 @@ FPS = 24
 # what, seconds, day, hour, sky, the way the lens looks on the map, where it stands and looks (metres from the thing), lens, stop, drift over the shot
 WHAT = dict(
     basil=dict(
-        sec=9, day="1943-09-25", hour=8.4, sky="blue", face=205, at=(-0.10, -0.55, 0.074), to=(0.030, 0.02, 0.036), lens=62, stop=2.8, by=(0.07, 0.035, 0.012), top="stone", pano="basil"
+        sec=9, day="1943-09-26", hour=8.4, sky="blue", face=205, at=(-0.10, -0.55, 0.074), to=(0.030, 0.02, 0.036), lens=62, stop=2.8, by=(0.07, 0.035, 0.012), top="stone", pano="basil"
     ),
     loaf=dict(sec=9, day="1943-11-20", hour=15.2, sky="clear", face=196, at=(0.16, -0.92, 0.27), to=(0.0, 0.02, 0.050), lens=70, stop=2.8, by=(-0.09, 0.03, 0.0), top="wall", pano="loaf"),
     cafe=dict(

@@ -111,10 +111,13 @@ h2 em{color:var(--red)}
 .margin img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4dfd1}
 .prose p+p{margin-top:1em}
 .telling .prose{max-width:34em}
-.plate,.plate .look{overflow:clip}
-.plate img{width:100%;height:auto;aspect-ratio:16/9;max-height:100svh;object-fit:cover;background:#e4dfd1}
+/* A photograph is shown whole. Where the window is low, as in a frame on another page, it stands narrower on the paper and is never cut. */
+.plate{--w:min(100%,100svh*16/9)}
+.plate .look{width:var(--w)!important;margin:0 auto}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#e4dfd1}
+.plate>img{width:var(--w);margin:0 auto}
 .plate figcaption,.two-up figcaption,.years figcaption,.before figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:13px;max-width:52em}
-.plate figcaption{padding:0 var(--edge)}
+.plate figcaption{max-width:none;padding:0 max(var(--edge),50vw - 50svh*16/9)}
 .plate+.plate{margin-top:clamp(30px,3vw,56px)}
 .two-up{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3vw,56px) var(--gap)}
 .two-up img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4dfd1}
@@ -151,12 +154,6 @@ img.ink{mix-blend-mode:multiply;background:none}
 .years-pick button:hover{opacity:1}
 .years-pick small{display:block;font:400 15px/1.4 var(--sans);color:var(--muted);margin-top:4px}
 .years-pick [aria-pressed=true]{opacity:1;border-color:var(--glow)}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .plate img{animation:settle linear both;animation-timeline:view()}
-    @keyframes settle{from{scale:1.07}to{scale:1}}
-  }
-}
 
 /* Films */
 .film-lead{display:grid;grid-template-columns:2.1fr 1fr;gap:24px var(--gap);align-items:end}

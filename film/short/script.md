@@ -318,7 +318,7 @@ Facts: F41 F42
 The tiled passage of the Caserma Regina, with the morning coming in through the open doors.  
 Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:28 to 5:35: *The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936.*  
+Caption, 5:28 to 5:35: *According to a local history site, the Caserma Regina has housed people continuously since 1936.*  
 Facts: F119
 
 ### 39 · 5:37 · 9 s

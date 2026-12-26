@@ -41,6 +41,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 from kit import Body, Path, arch, pieces
 import materials as M
 import rooms as R
@@ -668,15 +669,13 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
         up.block(heads, a - 0.34, a + 0.34, F2 + 1.60, F2 + 1.70, 0.02, 0.0, "oak")
         for j in (-0.30, 0.27):
             up.block(heads, a + j, a + j + 0.03, F2 + 1.52, F2 + 1.70, 0.12, 0.0, "oak")
-        # Kit folded square on the shelf.
-        up.block(heads, a - 0.30, a + 0.06, F2 + 1.726, F2 + 1.80, 0.225, 0.02, "blanket")
-        up.block(heads, a - 0.28, a + 0.05, F2 + 1.801, F2 + 1.85, 0.215, 0.03, "linen")
         for j in (-0.2, 0, 0.2):
             up.tube([heads.map(a + j, F2 + 1.65, 0.01), heads.map(a + j, F2 + 1.65, 0.07), heads.map(a + j, F2 + 1.68, 0.09)], 0.009, "oak", 8)
         y = y0 - w - 2.44
         up.slab(box(x - 0.36, y, x + 0.36, y + 0.36), F2 + 0.001, F2 + 0.362, "oak")
         up.slab(box(x - 0.375, y - 0.012, x + 0.375, y + 0.372), F2 + 0.362, F2 + 0.392, "oak")
         up.slab(box(x - 0.03, y - 0.022, x + 0.03, y - 0.012), F2 + 0.30, F2 + 0.37, "brass")
+    arredi.dormitory(up.collection, [-9.25 + 1.02 * k for k in range(7)], y0 - w, F2 + 1.7255)
     for x in (-8.9, -4.9):
         globe(up, x, 3.6, C2, 1.35, 0.15)
     up.slab(box(-3.35, 1.72, -2.45, 2.12), F2 + 0.70, F2 + 0.73, "oak")

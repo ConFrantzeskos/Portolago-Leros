@@ -29,6 +29,8 @@ PLACES = [
     ("basil", (2752, -3943.2, 2.3), 8.4, "blue", 2048, None, "lago-29"),
     ("loaf", (2716, -3940.8, 2.6), 15.2, "clear", 2048, None, "lago-35"),
 ]
+# The shot each of these places belongs to, so that a shot taken again by name finds its background too.
+FOR = {"marsh": "lago-02", "marshfar": "lago-02", "basil": "lago-29", "loaf": "lago-35"}
 
 
 def before(scene):
@@ -48,11 +50,15 @@ def moving(only=None):
         note, flag = cast(name), HERE / "scenes" / f"{name}.flag.json"
         spec = table[name] | next((s for s in lago.FILM if s["shot"] == name), {}) | dict(shot=name)
         hung = [note["flags"][c["clip"]] | dict(big=c["big"]) for c in note["cast"] if c.get("clip") in note["flags"]]
-        way = [k[1:3] for c in note["cast"] for k in c.get("track", [])] + (json.loads(flag.read_text())["path"] if flag.exists() else [])
+        aloft = json.loads(flag.read_text()) if flag.exists() else None
+        way = [k[1:3] for c in note["cast"] for k in c.get("track", [])] + (aloft["path"] if aloft else [])
         if not way + hung:
             continue
         floor = spec.get("floor", 1.62)
-        middle = (*np.median(np.array(way, float), 0), floor + 1.45) if way else None
+        # A flag hauled down from a roof is lit up there, and its shadow falls there.
+        if aloft and aloft["ground"] > floor + 3:
+            floor = aloft["ground"]
+        middle = (*np.median(np.array(way, float), 0), floor + (0.6 * aloft["mast"] if aloft and floor == aloft["ground"] else 1.45)) if way else None
         way = np.array(way + [f["path"][0] for f in hung], float)
         if middle is None:
             f = max(hung, key=lambda f: f["big"])
@@ -61,7 +67,7 @@ def moving(only=None):
             floor = min(f["ground"] for f in hung)
         span = max(20.0, float(np.ptp(way, 0).max()) + 16)
         yield "ball", name, middle, spec, 384, None
-        if spec.get("sky") not in ("dusk", "first"):
+        if light.sun_at(spec.get("day", "1938-04-21"), spec["hour"])[0] > 0.5 and spec.get("sky") != "dusk":
             yield "sun", name, (*((way.max(0) + way.min(0)) / 2), floor), spec, min(3600, int(span / 0.02)), span
 
 
@@ -108,7 +114,7 @@ def make(scene, samples=64, say=print, only=None):
     """All of them, or the ones of a single shot."""
     folder = OUT / "probes"
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky, day=next((s["day"] for s in lago.FILM if s["shot"] == show and "day" in s), "1938-04-21")), n, box) for name, at, hour, sky, n, box, show in PLACES if not only] + list(moving(only))
+    jobs = [("ball", name, at, dict(shot=show, hour=hour, sky=sky, day=next((s["day"] for s in lago.FILM if s["shot"] == show and "day" in s), "1938-04-21")), n, box) for name, at, hour, sky, n, box, show in PLACES if not only or FOR.get(name) == only] + list(moving(only))
     for kind, name, at, spec, n, more in jobs:
         out = folder / f"{name}.{kind}.npz"
         if out.exists():

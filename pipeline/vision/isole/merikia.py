@@ -18,6 +18,7 @@ import random
 from math import atan2, cos, degrees, pi, radians, sin
 
 import numpy as np
+import shapely
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
@@ -181,10 +182,10 @@ def portal():
             z = j * spring / 21
             o.plinth.block(face, a + (0.003 if j % 2 else 0), b, z + 0.005, z + spring / 21 - 0.005, 0.035, -0.30, "brick")
         o.walls.block(face, a + 0.006, b - 0.004, -0.4, spring, 0.022, -0.31, "joint")
-    # The bore: rubble to the springing, brick above, lamps down the crown
+    # The bore: rubble to the springing, brick above, lamps down the crown. Each side is walked so that its face looks into the bore and its thickness lies in the hill.
     long = 9.0
     for k in (-1, 1):
-        side = Path.poly([(k * r, 0.30), (k * r, long)] if k > 0 else [(k * r, long), (k * r, 0.30)])
+        side = Path.poly([(k * r, long), (k * r, 0.30)] if k > 0 else [(k * r, 0.30), (k * r, long)])
         o.inner.wall(side, 0.3, -0.2, spring, face="rubble", back="rubble")
     m = 40
     for i in range(m):
@@ -270,8 +271,44 @@ def ballast(o, p, up):
             o.soft.face([one[i], two[i], two[i + 1], one[i + 1]], "ballast")
 
 
-def track(o, line, up, gauge=0.60):
-    """Light rails on pressed steel sleepers, half sunk in ballast."""
+def kept(p, d, n, k, gauge, others, later):
+    """Where a rail runs, along a track's middle p: the stretches of it that stand, as pairs of places counted in points of p, and the open blade's shift.
+
+    Where it crosses a rail of another track both leave the flange of the wheels its passage, 45 mm wide, on the inner side of the rail they cross.
+    Where two tracks part, their rails lie together: only the first of the two is laid, and the blade of the later one lies closed against it on one
+    side and stands 45 mm open on the other."""
+    fine = np.arange(0, len(p) - 1 + 1e-6, 0.03)
+    i = np.minimum(fine.astype(int), len(p) - 2)
+    f = (fine - i)[:, None]
+    q = p[i] * (1 - f) + p[i + 1] * f + (n[i] * (1 - f) + n[i + 1] * f) * k * gauge / 2
+    stand, shift = np.ones(len(fine), bool), np.zeros(len(fine))
+    half = gauge / 2
+    for other, after in zip(others, later):
+        way = LineString(other)
+        s = shapely.line_locate_point(way, shapely.points(q))
+        a, b = (shapely.get_coordinates(shapely.line_interpolate_point(way, np.clip(s + e, 0, way.length))) for e in (-0.05, 0.05))
+        t = (b - a) / np.maximum(np.hypot(*(b - a).T), 1e-9)[:, None]
+        v = t[:, 0] * (q - (a + b) / 2)[:, 1] - t[:, 1] * (q - (a + b) / 2)[:, 0]
+        on = (s > 0.02) & (s < way.length - 0.02)
+        same = np.sign((d[i] * t).sum(1))                     # the two may have been drawn from opposite ends
+        w, own = np.abs(v), np.sign(v) * same == np.sign(k)
+        # A rail that has crossed over to the other side of a track goes through the rail there. One still on its own side is parting from its fellow.
+        stand &= ~(on & ~own & (w > half - 0.063) & (w < half - 0.018))
+        if after:
+            middle = shapely.distance(way, shapely.points(p[i] * (1 - f) + p[i + 1] * f))
+            joined = np.flatnonzero(middle < 0.025)
+            if len(joined):
+                stand[: joined[-1] + 1] = False
+            stand &= ~(on & own & (np.abs(w - half) < 0.030))
+            if k < 0:
+                blade = on & own & (w < half - 0.030) & (w > half - 0.12)
+                shift = np.where(blade, 0.045 * (w - (half - 0.12)) / 0.09, shift)
+    edge = np.flatnonzero(np.diff(np.r_[False, stand, False].astype(int)))
+    return [(fine[a], fine[b - 1]) for a, b in zip(edge[::2], edge[1::2]) if fine[b - 1] - fine[a] > 0.15], fine, shift
+
+
+def track(o, line, up, gauge=0.60, others=(), later=()):
+    """Light rails on pressed steel sleepers, half sunk in ballast. others are the middle lines of the tracks it meets; later says which of them were laid first."""
     p = smooth(line, 0.35)
     ballast(o, p, up)
     d = np.gradient(p, axis=0)
@@ -279,17 +316,25 @@ def track(o, line, up, gauge=0.60):
     n = np.stack([-d[:, 1], d[:, 0]], 1)
     z = np.array([up(*q) for q in p])
     for k in (-1, 1):
-        q = p + n * k * gauge / 2
-        for w, z0, z1 in ((0.030, 0.0, 0.012), (0.006, 0.010, 0.060), (0.018, 0.055, 0.072)):
-            a, b = q - n * w, q + n * w
-            for i in range(len(p) - 1):
-                lo, hi = z[i] + z0, z[i] + z1
-                lo2, hi2 = z[i + 1] + z0, z[i + 1] + z1
-                A, B, C, D = (*a[i], hi), (*b[i], hi), (*b[i + 1], hi2), (*a[i + 1], hi2)
-                E, F, G, H = (*a[i], lo), (*b[i], lo), (*b[i + 1], lo2), (*a[i + 1], lo2)
-                o.iron.face([B, A, D, C], "worn")
-                o.iron.face([A, E, H, D], "rail")
-                o.iron.face([F, B, C, G], "rail")
+        stretches, fine, shift = kept(p, d, n, k, gauge, others, later)
+        for s0, s1 in stretches:
+            at = np.unique(np.r_[s0, np.arange(np.ceil(s0 + 0.01), s1, 1.0), s1])
+            i = np.minimum(at.astype(int), len(p) - 2)
+            f = (at - i)[:, None]
+            mix = lambda c: c[i] * (1 - f) + c[i + 1] * f
+            m_, c_, y = mix(n), mix(p), mix(z[:, None])[:, 0]
+            q = c_ + m_ * (k * gauge / 2 - k * np.interp(at, fine, shift))[:, None]
+            for w, z0, z1 in ((0.030, 0.0, 0.012), (0.006, 0.010, 0.060), (0.018, 0.055, 0.072)):
+                a, b = q - m_ * w, q + m_ * w
+                ring = lambda j: [(*a[j], y[j] + z1), (*b[j], y[j] + z1), (*b[j], y[j] + z0), (*a[j], y[j] + z0)]
+                for j in range(len(at) - 1):
+                    A, B, F, E = ring(j)
+                    D, C, G, H = ring(j + 1)
+                    o.iron.face([B, A, D, C], "worn")
+                    o.iron.face([A, E, H, D], "rail")
+                    o.iron.face([F, B, C, G], "rail")
+                o.iron.face(ring(0), "rail")
+                o.iron.face(ring(len(at) - 1)[::-1], "rail")
     run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     for s in np.arange(0.3, run[-1], 0.62):
         i = min(int(np.searchsorted(run, s)), len(p) - 1)
@@ -429,9 +474,10 @@ def scene(view=None):
             o.walls.block(path, u, v, top - 2.3, top, 0.0, -0.45, "rubble")
             o.trims.block(path, u + 0.004, v - 0.004, top, top + 0.10, 0.04, -0.49, "frame")
     up = lambda x, y: float(fall(x, y)) + 0.03
-    track(o, MAIN, up)
-    track(o, SPUR, up)
-    track(o, [(0.1, -68.7), (-1.0, -60.0), *spin([(HALF + 1.35, q) for q in (-LONG - 8.0, -LONG, LONG - 1)], SOUTH["mid"], SOUTH["turn"])], up)
+    ways = [MAIN, SPUR, [(0.1, -68.7), (-1.0, -60.0), *spin([(HALF + 1.35, q) for q in (-LONG - 8.0, -LONG, LONG - 1)], SOUTH["mid"], SOUTH["turn"])]]
+    drawn = [smooth(w, 0.35) for w in ways]
+    for i, way in enumerate(ways):
+        track(o, way, up, others=[w for j, w in enumerate(drawn) if j != i], later=[j < i for j in range(3) if j != i])
     x, y = 15.2, -17.4
     z = up(x, y)
     o.iron.slab(box(x - 0.55, y - 0.10, x + 0.9, y + 0.10), z - 0.05, z + 0.03, "rail")

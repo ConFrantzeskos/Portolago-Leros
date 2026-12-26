@@ -778,7 +778,7 @@ def trees(group):
     plume, bark = tamarisk.plume(), tamarisk.bark()
     out = []
     for x, y, crown, stems, seed in TREES:
-        ob = tamarisk.tree("Forecourt • tamarisk", seed, (bark, plume), crown, stems=stems)
+        ob = tamarisk.tree("Forecourt • tamarisk", seed, (bark, plume), crown, stems=stems, early=stems == 1)
         ob.data.transform(Matrix.Translation((x, y, LOW)))
         out.append(ob)
     # The bicycles that lean on the base beside the steps

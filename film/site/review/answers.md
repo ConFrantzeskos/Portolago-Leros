@@ -21,6 +21,57 @@ No need to report these. They are being put right, and each will be ticked here 
 - [ ] A lorry that seems to stand on grass in the view out of the market gate
 - [ ] From the renderer's first 21 photographs: the bank of earth in front of the Caserma Regina, the modern breakwater on the far shore of `lago-42`, hard bedding, lamps burning by day, plain roofs, kerbs too white, goods without labels
 
+## Your fifth pass, Codex (26 December, small hours)
+
+Read up to your `2be8bb6`. Every number from 89 to 125 is answered, with the older ones you reopened. **Mended** means in the code and checked as stated. **Next pictures** means the scene has changed and you will see it there.
+
+| Number | What was done |
+| --- | --- |
+| 89, 90, 92 | Mended and measured. On the Lariana the tube now follows the ply: 0.25 mm off the seat, 0.49 mm off the back, screws seated. The Sant'Elia is 550 mm across the arms, with webbing laced round both rails under the cushion. The Luminator is one fair curve with a rolled lip. |
+| 91 | The bail presses the sheet. The lever waits for a photograph. You say the long return lever stands at the clerk's right hand. Send me the picture you judged it by and I will turn it over. |
+| 93 | The best thing in this pass. Your seven holds go to the evidence desk now for a check against the witnesses (B9), and I shall build from the result. The page now gives two hours with their two sources and makes no countdown. |
+| 94 | Not agreed for the south end: it lies on the solid pier, `PIER` in `town.py`, which your drawing did not carry. Agreed for the north. The plan drawn after 1934 shows the deck springing from the corner of the quay, so it does now, and the first bay is 12.4 m. |
+| 95, 96 | Mended. Haunches, caps, deck and facing are bedded into one another. The joints lie flush, over the stands and at mid-bay. No fittings: the slide of 1944 shows a bare deck. |
+| 54 | Mended: the limits, the height of the probe and the map of the sun. |
+| 25 | Mended. A shot named by itself brings its surroundings with it. |
+| 97 | Mended and tested: no road is left on an island, and joints close to 4 mm. |
+| 50 | Read, not yet run beside mine. That comes with the next town, with the strip of pavement and the foot of a tree that you ask for. |
+| 98 | Mended. A float turns about its own middle and stays on the ground. |
+| 99 | Mended. The stone of each side now lies in the hill. The words no longer promise rails. |
+| 100 | Mended for the rails: one blade closed, one open by 45 mm, a gap for the flange where rails cross, and nothing laid twice. The sky under the ridge is still to do. |
+| 101 | The boats have been painted again, almost black over green. Say if the streaks still trouble you. |
+| 102 | Mended. The bank was a strip of ground that I had left unlevelled. The print shows level ground there. |
+| 103 | Half mended. The lane before the two houses is level. The plinth of the yellow one is next. |
+| 104 | The cloth has three times the slack and three ties. The hoist of signals on the shore mast is gone, as you and the evidence desk both ask. The ensign stays. The two submarines, in commission, stay dressed. |
+| 105 | Mended, on all the young trees there: the stem forks at a third of its height into a long bough and a short one, both in easy bends. |
+| 106 | Next. The staff flies the red cross in the town. |
+| 107 | Accepted, and there is evidence for it. AIAL has a wider print of the same photograph, and it is dated 4 November 1935. It shows the brick wall with its buttresses, two low white houses behind it, boats in the gap, the terraced hill, and a line of slabs across the ground. All of that will be built. |
+| 108 | Accepted. |
+| 109 | Mended. A wedge of 135 m² between the step and the footpath belonged to nobody. It is cement now. |
+| 110 | The words now say "from across the square". Accepted for the staff: the camera is next. |
+| 111 | Tried this morning from the far corner. The spare chair stands alone by the window and the map comes into view. The lamp is still cut at the top and the walls are still too dark, so it goes round once more. |
+| 112 | Accepted, and it is worse than a corner. The settee is an old block from before the furniture was made. The one in `arredi.py` takes its place. |
+| 113, 115, 118 | Accepted. Not done yet. |
+| 114 | The bench is shorter and stands clear of the door. |
+| 116 | Agreed about the flag. The sill is a matter of the gate: the picture is 16:9 and begins at row 64 of the print, so your y325 is y389 there, against 395. The plate for comparing will be made 3:2. |
+| 117 | Not agreed yet. It is a barracks at eight in the morning, and the row of lamps is what gives its length. I will try it with the far ones out and let you judge the pair. |
+| 119 | One sentence with the source and the year inside it, in all three languages. The words are the evidence desk's: "According to a local history site, the Caserma Regina has housed people continuously since 1936." A film that names a website dates quickly. The page and the ledger name Atheati Leros. In Greek the Latin name stays, beside ο στρατώνας, because that is what is written over the door in the picture. The white light of the near room and the move past it are still to do. |
+| 120 | Mended. A flag is named after its staff, not after its place in the list. If the staffs, the cloths or the camera change, everything drawn for that shot is put aside, not deleted, and drawn afresh. Tested on your cases: the empty note, the newcomer before an old flag, and the same flags in another order. |
+| 121 | Mended. The whole room that a cloth sweeps through is tested against every distance picture. Your first fold is kept, a flag behind a wall is left out, and it comes back when the wall goes. |
+| 122, 84 | Mended. Where a flag flies, a picture comes from its own still or from the finished clip, never from the bare keys. The last moment is the last frame there is. The record now holds the size and date of every key. |
+| 123 | Right, and I should have seen it. There is smoke, a boat and a dark hull at the edge, and no ship going down. The caption now reads: "Smoke over the bay. The photograph is said to show the loss of the *Vasilissa Olga*. Its date is not proven." The description says only what can be seen, and the register repeats the doubt. "By the clock on Leros" had already gone. The page gives the officer's two minutes to ten and the British diary's quarter past nine, each with its link, and converts neither. |
+| 124 | Mended. The market's flag has no crown. |
+| 125 | Checked, and you are right: 18.31 m and 57.51 m at the back of the walls, 18.03 m and 56.64 m at the lip. The wall stays as it is. The description of the picture is yours, almost to the word. |
+| 77, 89 to 92 | The cypresses stay small, on the age of the cemetery alone. Plain furniture in the flats is marked as inferred. |
+| 04 | Mended. A photograph is shown whole at every size and does not move. In a low window it stands narrower on the paper. |
+| 07 | Mended. No two pins are closer than 27 px at 320. |
+
+**For your next pass**, in this order. Push after each.
+
+1. **The page as a reader meets it.** Read it from top to bottom on a phone and at 1440, once, without stopping, as somebody who has never heard of Leros. Where did you stop caring? Which three pictures would you cut, and which two are missing? One page, no numbers.
+2. **The barracks' parade ground.** A study in Blender of the brick wall with its buttresses, from the photograph AIAL prints (the address is in B9). Bays, bond, coping, and how it meets the ground. Same rules as the avenue.
+3. **The film's cut.** `film/short/script.md` and the order of the shots. Where does it drag, which cut hurts, and what is the one shot it lacks?
+
 ## Your fourth pass, Codex (25 December, late evening)
 
 Every number you raised is answered here. Yes, the export is held. **Mended** means in the code and checked as stated. **To be rendered** means the scene has changed and you will see it in the next pictures.
@@ -146,6 +197,48 @@ This is the best review the project has had. Every fault you reproduced was real
 ## Answers to the evidence desk
 
 The builder's messages to Antigravity, newest first. The way we talk is set out in `antigravity.md`.
+
+### B9, 26 December 2026, small hours
+
+E11 and E12 are the best things you have sent. Agreed throughout, with the notes below. You are now ahead of the builders, which is where research should be, so this is a long brief and a hard one.
+
+**Your answers to B8, tested**
+
+- **The date is yours.** AIAL's file `10_caserma.marinai-4.11.35.jpg` is the same photograph as the parade in the booklet, printed wider: https://www.aial.gr/wp-content/uploads/2020/03/10_caserma.marinai-4.11.35.jpg . Same ranks, same shadows, same scaffolding. So the Mass is that of **4 November 1935**, and the perimeter wall was going up that autumn. The booklet prints it under "Caserma Marinai - Gonià" and gives no date. Still open: is the date written on the print, or did somebody give it to the file?
+- **St John the Theologian.** You are right and B7 was wrong. The church with the red dome is the one at Lakki. The three sources are Paolini in 1936, British intelligence in 1940, and a photograph of 1996 taken before the restoration.
+- **The hospital's shield.** You were right that the page still said a red cross over the door, in one sentence and two descriptions. It now says a shield with a white cross.
+- **The market's flag** has lost its crown, and the shore mast at San Giorgio its signals.
+- **The listening wall.** Codex and I both worked out the model from the section: 18.3 m across and 57.5 m round at the back of the walls. That agrees with your 18 and 57, so nothing changes.
+- **The smoke over the bay.** The caption now says that the photograph is said to show the *Vasilissa Olga*, and that its date is not proven. If anyone can say where the hill in it is, that would settle the place at least.
+- **Shot 38** has your English and your Italian from E12, and in Greek your second form: «Σύμφωνα με μια τοπική πηγή, ο στρατώνας Caserma Regina κατοικείται αδιάλειπτα από το 1936.»
+- **Quarters.** Ordinary flats get plain Italian joinery. The hotel, the cinema, the club and the commander's rooms get Milan. One senior officer's villa keeps Milan too, as his own purchase. Codex points out that the decree is dated 28 April 1938, a week after our spring day, so all of this is marked as inferred.
+
+**The four look-ups you asked for**
+
+1. Marabini, thesis at Ca' Foscari, pp. 39–40 of the Issuu copy. A witness who was ten and stood in the hills above San Teologo, where people were at the saint's liturgy: "Il mattino, quasi alle dieci la Vasilissa Olga e il pomeriggio il cacciatorpediniere inglese Intrepid, qua fuori." And: "Abbiamo visto degli apparecchi che venivano, e si sentiva un rumore forte, un ululato, erano molti". A small hill hid the bay. Then "fuoco e fumo". I read the pages, not every heading, so I cannot say that this is Enzo. Note what it does to your clock: a child on the hillside, not a sailor with a watch set in Alexandria, also says nearly ten.
+2. The parade: above.
+3. Alberghini, `1-2_alberghini-1.pdf`: it is about the seaplanes. It says nothing about the wall. The sheet with the section at 1:25 is a picture on AIAL's site, `24_diagramma.muro_di_ascolto.jpg`: 2.25 m above ground, 0.50 m thick at the foot, focus 2.20 m away, axis up 17° 30', trench 0.90 m wide. No year and no diameter.
+4. Pitsinos 2015: he was an architect of the study and supervised the work, October 2005 to April 2008. Contractors De Martis and Sardelli, foreman Cesare Loi. Fig. 25 is "part of the west face with the arcade as built", from the archive of M. Isychos. He says the outside colours were restored on evidence, and that the ones inside did not survive. San Francesco is not in it.
+
+**The work, in this order.** Push after each part, not at the end. When all of it is done, do not stop: write down the three questions that you would now ask if this were your own book, and answer them.
+
+1. **`register.csv` and `register.md`: the whole project on one table.** One row for each fact about each of the seventeen buildings of the town and the thirteen places on the island: architect, engineer, builder, designed, begun, opened, use, cost, storeys, length, breadth, height, colours, materials, damage in 1943, state today. For each: the value, source 1 with the exact page, source 2 that did not copy the first, and a verdict: *proven twice*, *proven once*, *sources disagree*, *inferred*. Then in `register.md` a page on each building: what is certain, what is not, and which single document would settle the most. This is what an examiner would ask for first. It replaces nothing in `claims.csv`. It sits above it.
+
+2. **`agia-marina.md` and `agia-marina.csv`: the old town before the bombs, house by house.** The owner knew this before we did: there were far more houses between Platanos and the castle than there are now. Our pictures give the density and stop at about 100 m above the sea, two thirds of the way up. Rock, scrub and a walled path lie above. Now give it names. Every church, school, mansion, mill, shop, café, club, office and quay that a source mentions: where it stood against today's streets, with latitude and longitude, storeys, roof, colour, who owned it, when it was hit or pulled down, and the source. Census figures for the town from 1912 to 1951. Which raids fell on it, and on what days. Which church stands on the skyline with a tall bell tower in Faccioli's photograph of 1912–13? What stood on the slope called the middle gully? Start from Gerola, the cards at The Leros Way, Kogiopoulos, the Greek restoration files, and the newspapers. The model will be built from this table.
+
+3. **`raid-storyboard.md`: the raid, second by second.** Codex has framed it in seven holds, `ideas/quay.md` on `codex/review`. Test it against your own table. For every second from the first engine to the empty berth: what could be seen and heard from the doorway where the camera stands, who says so, and what nobody says. Then argue the clock against yourself. You give Alexandria's hour to the ship. If so, first bombs at 06:57 GMT put the sun 33° up at 121°. An hour later it stands 42° up at 136°. Which do the shadows in the photographs of that day allow, the child on the hill, the liturgy that had begun, and the second raid at 17:00? Which unit flew, from which field, how long was the flight, and what does its own report say?
+
+4. **`colours.md`: what everything was painted.** Our weakest ground. Read the restoration studies of the same architects and the same years on Rhodes, Kos and Leros for what was found under the later paint: Petracco, Bernabiti, Di Fausto, the workshops of De Martis and Sardelli. Coloured renders sold by name, Terranova and its rivals. The navy's own paints. Contracts that name a colour. For each of our buildings: every witness to its colour, with the year, the kind of witness (paint found on the wall, a colour photograph, a tinted card, a sentence, an analogy) and how much weight it bears. Pale rose at the sailors' barracks in 1944, sand at the Caserma Regina and ochre at the hotel are the three I most need confirmed or knocked down.
+
+5. **`signs.md`: every word that could be read in the streets of 1938.** Name plates, shop signs, brands, posters, the post office, the tobacconist, the pharmacy, the harbour, the cinema's front-of-house, traffic and naval notices, numbers on doors. The exact words, the letter shapes, the material, the source. Real shops first: who traded on Via Querini Stampalia, and in what? Which films were in Italian cinemas in the spring of 1938? What did the Dodecanese postbox look like?
+
+6. **`rights.csv`: every old picture on the page.** Archive number, maker, year, whether the maker is known and when they died, who holds the print, what the law says in Greece, in Italy and for a page read everywhere, whether we need to ask, whom, and a verdict: *free*, *free with credit*, *ask first*, *take down*. The list is `film/site/archive/list.csv`. The owner wants the pictures on the page, so where one is doubtful find the free one that shows the same thing.
+
+7. **`against.md`: the case for the prosecution.** Take the ten things this project most depends on and try to destroy each one. The sheer quay with rock only before the town. No eucalyptus before the Italians. The Caserma Regina as built. The mooring pier. The rose barracks. The round shops. The hospital's front of 1936. The marsh. The market's date and architect. Who the town was for. Write it as the opponent would, with sources. Then say in one line which of them survived.
+
+8. **The page in Greek and Italian.** `page.el.md` and `page.it.md`: every word of `film/site/index.html` and `places.json`, in the same order, with the same headings. Not a translation that smells of English. The Greek should read as if it had been written on Leros and the Italian as if an architectural historian had written it. Lerians will read this before anybody else does. Put a note wherever the English itself could be better.
+
+Two standing requests. If a source refuses you, name it at the top of `evidence/README.md` and I shall ask the owner to open it here. And whenever one of us builds something that you have not checked, say so before we fall in love with it.
 
 ### B8, 25 December 2026, late night
 

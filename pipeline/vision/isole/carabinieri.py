@@ -367,7 +367,8 @@ def scene(view=None):
     strip = Polygon([*shore, (75, 10.8), (24.0, 10.8)])
     wash = unary_union([strip, Polygon([(33.75, -6.7), *shore[1:], (75, -26), (52, -21), (42, -14), (33.75, -11)])])
     s.level(wash, fall, 1.6, "trod", rough=0.02)
-    s.level(box(26, 14.6, 85, 48), LIFT + 0.68, 6.0, "trod")
+    # On the print the ground runs level under the side door of the stone house, with no bank against its wall.
+    s.level(box(20, 14.6, 85, 48), LIFT + 0.64, 6.0, "trod")
     homes = village(s, eye, 900, 0.9, avoid=unary_union([box(-46, -60, 75, 15.4), box(5, 15, 24, 28)]), dry=LIFT + 0.6)
     s.land(eye, mat=stage.ground(painted=0.4))
     s.sea(chop=2.6)

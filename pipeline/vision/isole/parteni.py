@@ -279,11 +279,12 @@ def goods():
 
 
 def lay(s, key, x, y, z, turn=0.0, tilt=0.0):
-    """Stand a linked copy of one of the goods in the yard."""
+    """Stand a linked copy of one of the goods in the yard. A float that has rolled turns about its own middle and stays on the ground."""
+    middle = Matrix.Translation((0, 0, 0.44)) if key in ("float", "plain", "white", "old") else Matrix()
     for q in goods()[key]:
         c = bpy.data.objects.new(q.name, q.data)
         s.group.objects.link(c)
-        c.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ Matrix.Rotation(radians(tilt), 4, "X")
+        c.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(turn), 4, "Z") @ middle @ Matrix.Rotation(radians(tilt), 4, "X") @ middle.inverted()
 
 
 def fence(o, line, up):
@@ -394,4 +395,4 @@ def scene(view=None):
     s.plant("olive", [(70, -14.5), (77, -11), (84, -14), (92, -9), (58, -26), (48, -36.5), (30, -37.5), (8, -38)], (3.4, 5.0), seed=9)
     z = high(*eye)
     return s, dict(main=dict(at=(*eye, z + 1.65), to=(*aim, z + 1.65 + 3.4), lens=29, day="1938-06-05", hour=17.0, fstop=9),
-                   hill=dict(at=(*eye, z + 2.2), to=(*aim, z - 14.5), lens=30, day="1938-04-21", hour=15.6, fstop=9))
+                   hill=dict(at=(*eye, z + 2.2), to=(*aim, z - 14.5), lens=30, day="1938-04-21", hour=9.3, fstop=9))

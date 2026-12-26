@@ -107,7 +107,7 @@ def bonded(lines, rim, reach=7.0):
                 u = (e - b) / max(np.hypot(*(e - b)), 1e-9)
                 here = Point(*e)
                 near = [lines[k] for k in tree.query(here.buffer(reach + 0.5)) if k != i]
-                if rim.distance(here) < 0.08 or any(o.distance(here) < 0.02 for o in near):
+                if rim.distance(here) < 0.004 or any(o.distance(here) < 0.004 for o in near):
                     continue
                 ray = LineString([e, e + u * reach])
                 hits = [here.distance(o.intersection(ray)) for o in [rim, *near] if o.intersects(ray)]
@@ -148,7 +148,9 @@ def eased(road, hard, deep=1.3):
     out = frame.difference(unary_union(blocks)).buffer(-1.2, join_style=1).buffer(1.2, join_style=1)
     turned = out.buffer(3.0, join_style=1, quad_segs=24).buffer(-3.0, join_style=1, quad_segs=24)
     out = unary_union([out, *(p for p in polygons(turned.difference(out)) if p.area < 6)]).difference(hard).buffer(-0.6, join_style=1).buffer(0.6, join_style=1)
-    return MultiPolygon([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 4]).simplify(0.01) for q in polygons(out) if q.area > 60])
+    out = MultiPolygon([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 4]).simplify(0.01) for q in polygons(out) if q.area > 60])
+    # Filling the pinholes and simplifying may have crept back over something that stands there.
+    return MultiPolygon([q for q in polygons(out.difference(hard)) if q.area > 60])
 
 
 class Network:
@@ -156,9 +158,10 @@ class Network:
 
     keep     ground that no street may cross: buildings and walled plots
     quay     the sea wall and its footpath, which are built apart
-    shore    the strip of carriageway that runs beside them"""
+    shore    the strip of carriageway that runs beside them
+    courts   cement between a building and the footpath, so that no wedge of earth is left at its door"""
 
-    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=()):
+    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=(), courts=Polygon()):
         self.blocks, self.aprons = blocks, list(aprons)     # aprons: (width, middle line) of open cement that no street crosses, for its joints
         streets = lines(window)
         # A round-headed footpath 2 m wide on each side of every street, and corners eased to a 4 m radius.
@@ -180,7 +183,7 @@ class Network:
         self.road = road.intersection(window).difference(tidy.buffer(KERB + 0.1, join_style=1)).difference(quay.buffer(KERB, join_style=1)).buffer(-0.9).buffer(0.9)
         self.road = eased(MultiPolygon([q for q in polygons(self.road) if q.area > 60]), tidy.buffer(KERB + 0.04, join_style=1))
         self.kerb = self.road.buffer(KERB, join_style=1).difference(self.road)
-        self.walk = unary_union([whole, band, fore]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(self.road.buffer(KERB, join_style=1)).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
+        self.walk = unary_union([whole, band, fore, courts]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(self.road.buffer(KERB, join_style=1)).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
         self.walk = MultiPolygon([q for q in polygons(self.walk.buffer(-0.15).buffer(0.15)) if q.area > 3])
         self.kerb = self.kerb.difference(keep).difference(quay).difference(blocks)
         self.streets, self.window, self.keep, self.quay = streets, window, keep, quay

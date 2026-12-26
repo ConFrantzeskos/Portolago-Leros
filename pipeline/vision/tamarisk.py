@@ -105,9 +105,10 @@ def spray(r):
     return v, f
 
 
-def tree(name, seed, mats, crown, wind=(0.8, -0.6), stems=1):
+def tree(name, seed, mats, crown, wind=(0.8, -0.6), stems=1, early=False):
     """A young tree given by its crown, as measured in a photograph: middle (x, y) from the foot, breadth, lowest and highest point.
 
+    early: the stem forks low down, into a long bough that carries the crown sideways and a shorter one that stands up, both in easy bends.
     One or two bare crooked stems lead to the crown. Its limbs grow towards points scattered through a flattened ball, each
     from the nearest wood already there, so that they fork and crowd as real ones do. Plumes clothe the outer wood alone."""
     r = random.Random(seed)
@@ -129,12 +130,39 @@ def tree(name, seed, mats, crown, wind=(0.8, -0.6), stems=1):
         limbs.append([pts, parent, 0.0])
         nodes.extend((p, len(limbs) - 1, i) for i, p in enumerate(pts) if i)
     fork = Vector((cx * 0.72, cy * 0.72, low + (high - low) * 0.12))
+    if early:
+        # The foot rises a little against the lean, the fork stands at a third of the way, and the long bough sweeps up out of it.
+        toward = Vector((cx, cy, 0)).normalized()
+        aside = Vector((-toward.y, toward.x, 0))
+        reach = Vector((cx, cy, 0)).length
+
+        def sweep(a, b, c, d, n, wobble):
+            """A bend drawn by four points, with the small unevenness of living wood."""
+            q = [Vector((r.gauss(0, 1), r.gauss(0, 1), 0)) * wobble for _ in range(3)]
+            out = []
+            for i in range(n + 1):
+                s = i / n
+                p = a * (1 - s) ** 3 + b * 3 * s * (1 - s) ** 2 + c * 3 * s * s * (1 - s) + d * s ** 3
+                out.append(p + (q[0] * sin(2 * pi * s) + q[1] * sin(3.1 * pi * s) * 0.6 + q[2] * sin(5.3 * pi * s) * 0.3) * sin(pi * s))
+            return out
+        root, split = Vector((0, 0, -0.12)), toward * reach * 0.13 + aside * 0.05 + Vector((0, 0, low * 0.40))
+        add(sweep(root, Vector((0, 0, low * 0.10)), split - Vector((toward.x * 0.05, toward.y * 0.05, low * 0.14)), split, 9, 0.018), None)
+        add(sweep(split, split + toward * 0.10 + Vector((0, 0, low * 0.22)), fork - toward * reach * 0.34 - Vector((0, 0, low * 0.16)), fork, 14, 0.030), (0, 9))
+        head = toward * reach * 0.42 - aside * wide * 0.16 + Vector((0, 0, low + (high - low) * 0.22))
+        add(sweep(split, split - aside * 0.05 + Vector((0, 0, low * 0.25)), head - Vector((0, 0, low * 0.30)), head, 12, 0.028), (0, 9))
+        stems = 0
+    bare = {1, 2} if early else ()
     for k in range(stems):
         w = 0.7 + pi * k
         root = Vector((0.09 * cos(w), 0.09 * sin(w), -0.12)) if stems > 1 else Vector((0, 0, -0.12))
         head = fork + (Vector((cos(w), sin(w), 0)) * wide * 0.16 if stems > 1 else Vector((0, 0, 0)))
-        add(crooked(root, head, 10, 0.55), None)
+        stem = crooked(root, head, 14, 0.50)
+        for _ in range(3):                                # living wood bends, it has no elbows
+            stem = [stem[0], *((stem[i - 1] + stem[i] * 2 + stem[i + 1]) / 4 for i in range(1, 14)), stem[-1]]
+        add(stem, None)
     first = len(nodes)
+    # Limbs start from the upper end of each stem: with an early fork, from the last places of both boughs.
+    ends = [n for n in nodes if n[1] in bare and n[2] >= len(limbs[n[1]][0]) - 4] if early else nodes[max(0, first - 4 * stems):]
     aims = []
     while len(aims) < int(46 + 24 * wide):
         q = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1)))
@@ -143,7 +171,7 @@ def tree(name, seed, mats, crown, wind=(0.8, -0.6), stems=1):
             aims.append(middle + Vector((q.x * half.x, q.y * half.y, q.z * half.z)))
     aims.sort(key=lambda p: (p - fork).length)
     for p in aims:
-        near = nodes[max(0, first - 4 * stems):]
+        near = ends + nodes[first:]
         q, limb_, i = min(near, key=lambda n: (n[0] - p).length + 0.35 * max(0, n[0].z - p.z + 0.05))
         if (p - q).length > 0.10:
             add(crooked(q, p, max(3, int((p - q).length / 0.14)), 0.35, 0.05 * (p - q).length), (limb_, i))
@@ -156,11 +184,11 @@ def tree(name, seed, mats, crown, wind=(0.8, -0.6), stems=1):
     size = [base * (q / max(load)) ** 0.47 for q in load]
     for k, (pts, parent, _) in enumerate(limbs):
         a = min(size[k], size[parent[0]] * 0.9 if parent else 9)
-        b = a * (0.72 if parent is None else 0.42)
-        limb(v, f, m, pts, [a + (b - a) * i / (len(pts) - 1) for i in range(len(pts))], 9 if parent is None else 5)
+        b = a * (0.72 if parent is None or k in bare else 0.42)
+        limb(v, f, m, pts, [a + (b - a) * i / (len(pts) - 1) for i in range(len(pts))], 9 if parent is None or k in bare else 5)
     kinds = [spray(r) for _ in range(7)]
     for k, (pts, parent, _) in enumerate(limbs):
-        if parent is None:
+        if parent is None or k in bare:
             continue
         for i in range(1, len(pts)):
             p, d = pts[i], (pts[i] - pts[i - 1]).normalized()

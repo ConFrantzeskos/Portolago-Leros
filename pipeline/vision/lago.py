@@ -183,7 +183,7 @@ FILM = [
          cast=through(("british", W1, 1.8, 0.0), ("british2", W2, 1.5, 0.8), ("sailor_blue", W3, -0.6, -0.1), ("soldier2", W4, -0.9, 0.7), start=0.6)
          + [dict(who="british", take="40_10", hold=True, face=250, path=[(5.6, -10.4)]), dict(who="soldier", take="40_12", hold=True, face=100, path=[(6.3, -11.2)])],
          text=[(0.8, 7.4, "September 1943. British troops land, and for two months they and the Italians hold the island together.", "F31 F82")]),
-    dict(shot="lago-29", site="grid", scene="basil", seconds=9, day="1943-09-25", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=8.4, sky="blue", count=1,
+    dict(shot="lago-29", site="grid", scene="basil", seconds=9, day="1943-09-26", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=8.4, sky="blue", count=1,
          text=[(1, 8, "A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.", "F83")]),
     dict(shot="lago-30", join=1.2, site="grid", seconds=10, day="1943-09-26", keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=13.9, sky="high", trim=0.35, colour=0.55, warmth=-1.0, sea=0.006, count=1,
          text=[(1.5, 7.5, "26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.", "F33 F83")]),
@@ -195,7 +195,7 @@ FILM = [
          cast=through(("german", W1, 1.7, 0.0), ("german2", W2, 1.35, 0.8), ("german3", W3, -1.4, 0.3), start=0.6)
          + [dict(who="german2", take="40_11", hold=True, face=215, path=[(0.9, -11.9)])],
          text=[(0.8, 6, "16 November 1943. The garrison surrendered.", "F85")]),
-    dict(shot="lago-33", join=1.0, site="barracks", seconds=9, keys=[(0, (10.5, -30.0, 1.5), (1.0, 2.0, 18.0), 60)], day="1943-11-17", hour=7.7, sky="first", trim=-0.3, count=1, level=False, **COOL, cast=[dict(thing="flag", pole=False, path=[(0.0, 2.35)], ground=18.88, mast=6.60, skin=0.036, wide=3.4, high=2.27, bearing=245, wind=0.55, lower=[[0, 1], [2.2, 1], [9.4, 0.30]], frames=218)],
+    dict(shot="lago-33", join=1.0, site="barracks", seconds=9, keys=[(0, (10.5, -30.0, 1.5), (1.0, 2.0, 18.0), 60)], day="1943-11-17", hour=7.7, sky="first", trim=-0.3, count=1, level=False, **COOL, cast=[dict(thing="flag", pole=False, path=[(0.0, 2.35)], ground=19.73, mast=5.75, skin=0.036, wide=3.4, high=2.27, bearing=245, wind=0.55, lower=[[0, 1], [2.2, 1], [9.4, 0.38]], frames=218)],
          text=[(1, 8, "At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.", "F86")]),
     dict(shot="lago-35", join=1.0, site="grid", scene="loaf", seconds=9, day="1943-11-20", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=15.2, sky="clear", count=1,
          text=[(1, 8, "Italian prisoners recalled about five days without rations. Islanders brought them food.", "F88")]),
@@ -208,7 +208,7 @@ FILM = [
           dict(who="man_grey", take=W3, path=[(6.8, -7.9), (2.2, -10.6), (-1.0, -13.0), (-1.2, -18.0)]), dict(who="wife_print", take=W4, path=[(-1.5, -21.5), (-1.2, -13.0), (1.5, -10.4), (6.0, -8.2)], start=.3), dict(who="widow", take="40_12", hold=True, face=240, path=[(9.2, -7.6)])],
          text=[(0.6, 7.4, "7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.", "F41 F42")]),
     dict(shot="lago-38", join=1.0, site="regina", seconds=11, keys=[(0, (26.6, 1.95, 1.75), (4.0, 1.95, 1.95), 26), (11, (15.2, 1.95, 1.75), (-8.0, 1.95, 1.95), 26)], hour=8.3, sky="clear", trim=0.6, warmth=-1.4, colour=0.80, count=7,
-         text=[(1, 8, "The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936.", "F119")]),
+         text=[(1, 8, "According to a local history site, the Caserma Regina has housed people continuously since 1936.", "F119")]),
     dict(shot="lago-39", join=1.2, into=("lago-39b", 3.2, 6.2), site="ginnasio", seconds=9, keys=[(0, (42.9, -4.1, 1.3), (25.0, 5.4, 4.2), 26), (9, (40.2, -7.0, 1.3), (25.0, 5.4, 4.2), 26)], hour=17.2, sky="clear low", count=5,
          text=[(1, 7.5, "The secondary school stayed on paper. Its classes met above the market.", "F58")]),
     dict(shot="lago-39b", under=True, site="ginnasio", seconds=9, keys=[(0, (42.9, -4.1, 1.3), (25.0, 5.4, 4.2), 26), (9, (40.2, -7.0, 1.3), (25.0, 5.4, 4.2), 26)], hour=17.2, sky="clear low", count=4),

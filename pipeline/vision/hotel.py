@@ -630,7 +630,7 @@ def build(key="hotel"):
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
     objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, inner, soft, fit, small, emblem)]
-    arredi.hotel(group, F0, FS, N + THICK + 0.22)
+    arredi.hotel(group, F0, FS, N + THICK + 0.22, SEATS)
     return group, mats, objects
 
 
@@ -1273,7 +1273,11 @@ def salone(b, wood, fit, small, soft, rnd):
         fit.cube(x, y0 + 0.05, FS, x + 0.045, y0 + 0.38, FS + 0.78, "walnut")
 
 
+SEATS = []          # places for the chairs of arredi.py: x, y, turn, floor
+
+
 def restaurant(b, wood, fit, small, rnd):
+    SEATS.clear()
     top = 4.46
     x0, x1, y0, y1 = 12.10, 28.20, -7.07, -0.22
     b.wall(Path.poly([(11.92, -7.3), (11.92, -0.2)]), 0.18, F0 - 0.02, top, [rect(2.0, F0, 1.6, 2.5)], face="warm", back="inside", reveal="walnut")
@@ -1302,7 +1306,7 @@ def restaurant(b, wood, fit, small, rnd):
             table(small, x + jog, y, F0, rnd)
             for k in (-1, 1):
                 off = rnd.uniform(0.60, 0.74)
-                bentwood(small, x + jog + rnd.uniform(-0.04, 0.04), y + k * off, F0, (0 if k < 0 else 180) + rnd.uniform(-7, 7))
+                SEATS.append((x + jog + rnd.uniform(-0.04, 0.04), y + k * off, (180 if k < 0 else 0) + rnd.uniform(-7, 7), F0))
     # The bar counter across the east end, with shelves of bottles behind it.
     bar = Polygon([(14.05, -6.95), (14.05, -3.35), (13.95, -3.13), (13.72, -3.02), (13.40, -3.02), (13.40, -6.95)])
     fit.slab(bar.buffer(-0.06), F0, F0 + 0.12, "slate")
@@ -1332,7 +1336,7 @@ def restaurant(b, wood, fit, small, rnd):
                 small.turned(12.27 + rnd.uniform(-0.02, 0.03), y, [(0, zz), (r, zz), (r, zz + h * 0.55), (r * 0.8, zz + h * 0.66), (0.013, zz + h * 0.78), (0.013, zz + h * 0.97), (0.016, zz + h), (0, zz + h)],
                              rnd.choice(["bottle", "amber", "bottle", "glass", "amber"]), 16)
             y += rnd.uniform(0.10, 0.17)
-    # The nickelled coffee machine every Italian bar of 1938 had.
+    # The lamps and chairs of this room come from arredi.py. The nickelled coffee machine every Italian bar of 1938 had.
     cx, cy, z = 13.70, -6.05, F0 + 1.09
     small.turned(cx, cy, [(0, z), (0.20, z), (0.21, z + 0.03), (0.17, z + 0.07), (0.17, z + 0.52), (0.20, z + 0.55), (0.185, z + 0.60), (0.10, z + 0.70), (0.03, z + 0.74), (0.03, z + 0.78), (0, z + 0.80)], "chrome", 40)
     for k in (-1, 1):
@@ -1340,9 +1344,6 @@ def restaurant(b, wood, fit, small, rnd):
         small.tube([(cx + 0.24, cy + k * 0.09, z + 0.235), (cx + 0.36, cy + k * 0.13, z + 0.225)], 0.014, "ink", 10)
     for i in range(7):
         small.turned(13.62 + 0.02 * (i % 2), -5.45 + 0.095 * i, [(0.022, z), (0.034, z + 0.05), (0.036, z + 0.055)], "china", 18)
-    for x in (25.0, 19.9, 14.9):
-        for y in (-1.95, -5.2):
-            globe(small, x, y, top, 3.38, 0.19)
 
 
 def billiards(b, fit, small):
@@ -1385,7 +1386,7 @@ def reading(b, fit, small, rnd):
             small.tube([(x, v, F0), (x, v, F0 + 0.73)], 0.018, "chrome", 12)
     for k, x in enumerate((3.8, 4.8, 5.8)):
         for side in (-1, 1):
-            bentwood(small, x + rnd.uniform(-0.05, 0.05), y + side * rnd.uniform(0.66, 0.78), F0, (0 if side < 0 else 180) + rnd.uniform(-8, 8))
+            SEATS.append((x + rnd.uniform(-0.05, 0.05), y + side * rnd.uniform(0.66, 0.78), (180 if side < 0 else 0) + rnd.uniform(-8, 8), F0))
         at = place(x + 0.1, y - 0.12 + 0.2 * (k % 2), F0 + 0.77, rnd.uniform(-20, 20))
         for n in range(3 - k % 2):
             board(small, at, -0.19 + 0.01 * n, -0.14 - 0.008 * n, 0.003 * n, 0.19 + 0.01 * n, 0.14 - 0.008 * n, 0.003 * n + 0.0025, "paper")
@@ -1459,7 +1460,7 @@ def bedrooms(b, wood, fit, small, soft, rnd):
     small.turned(tx - 0.17, ty + 0.25, [(0, F1 + 0.75), (0.07, F1 + 0.75), (0.07, F1 + 0.76), (0.01, F1 + 0.77), (0.01, F1 + 0.98), (0, F1 + 0.98)], "brass", 24)
     small.turned(tx - 0.17, ty + 0.25, [(0.05, F1 + 1.12), (0.105, F1 + 0.95), (0.10, F1 + 0.952), (0.045, F1 + 1.118)], "tulle", 28)
     small.cube(tx - 0.42, ty - 0.23, F1 + 0.751, tx - 0.20, ty + 0.07, F1 + 0.754, "paper")
-    bentwood(small, tx - 0.90, ty - 0.05, F1, -95)
+    SEATS.append((tx - 0.90, ty - 0.05, 85, F1))
     easy(small, 41.45, -13.85, F1, 58, "green")
     basin(fit, small, 36.47, -10.5, F1)
 

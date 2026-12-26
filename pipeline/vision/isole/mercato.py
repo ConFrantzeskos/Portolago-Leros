@@ -196,6 +196,7 @@ def scene(view=None):
     s.level(box(-70, -17.5, 40, -1.0), LIFT + ROAD, 2.0, "trod", rough=0.01)
     s.level(box(L - 1.0, -1.6, R + 1.0, DEEP + 0.8), LIFT + ROAD - 0.02, 1.2, "built")
     s.level(box(-24, -1.0, L - 0.6, 3.0), LIFT + ROAD + 0.1, 2.0, "trod")
+    s.level(box(-34, 3.0, L - 0.6, 17.0), LIFT + ROAD + 0.30, 3.0, "trod")      # the lane before the houses beside it, so that none stands in a bank
     homes = village(s, eye, 700, 1.0, avoid=box(L - 0.8, -40, R + 0.8, DEEP + 0.6).union(box(-60, -30, 60, -0.8)), dry=LIFT + ROAD + 0.1, town=0.9, close=120)
     s.land(eye, mat=stage.ground(painted=0.4))
     s.sea()

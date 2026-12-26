@@ -79,7 +79,7 @@
     "x": 710,
     "y": 382,
     "pin": [26, 56],
-    "pinSmall": [22, 34]
+    "pinSmall": [19, 36]
    },
    "stills": [
     {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
@@ -126,7 +126,7 @@
     "x": 677,
     "y": 372,
     "pin": [-6, 62],
-    "pinSmall": [-2, 38]
+    "pinSmall": [-5, 38]
    },
    "stills": [
     {"view": "square", "alt": "The corner tower of the hotel, white with two ochre fields, from the square"},
@@ -272,7 +272,7 @@
     "x": 801,
     "y": 247,
     "pin": [-46, -14],
-    "pinSmall": [-22, -10]
+    "pinSmall": [-24, -13]
    },
    "stills": [
     {"view": "quarter", "alt": "The stone bell tower and nave of San Francesco from the south-west"},
@@ -314,7 +314,7 @@
     "x": 825,
     "y": 418,
     "pin": [-24, 48],
-    "pinSmall": [-2, 34]
+    "pinSmall": [4, 36]
    },
    "stills": [
     {"view": "corner", "alt": "The customs house from the corner, with its tiled canopy"},
@@ -386,7 +386,7 @@
    "dates": "Plans of 1935, working by January 1936",
    "today": "Standing, much altered. The front no longer looks like this.",
    "text": [
-    "The front you see here is the one that was photographed in 1936. A middle block of two storeys carries the hospital’s name in raised letters, with a flight of steps and a red cross over the door. On either side is a porch on round columns with a glazed storey above it, and at each end a pavilion stands forward. Green shutters, young trees, agaves, and beds edged with rough stones.",
+    "The front you see here is the one that was photographed in 1936. A middle block of two storeys carries the hospital’s name in raised letters, with a flight of steps, and a shield with a white cross over the door. On either side is a porch on round columns with a glazed storey above it, and at each end a pavilion stands forward. Green shutters, young trees, agaves, and beds edged with rough stones.",
     "Today people enter through the porch on the right, and the middle block no longer looks like this. The hospital was bombed in the autumn of 1943. The wounded were moved into a tunnel of about 150 metres beside it, where Italians, British, Germans and islanders were treated together. It was rebuilt after the war, and from 1958 it was part of the psychiatric colony.",
     "Behind the front, four ranges enclose a court of 34 by 28 metres with a round garden in it. A many-sided bay pushes into the court from the entrance side."
    ],
@@ -409,8 +409,8 @@
     {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees"},
     {"view": "card", "alt": "The front seen from where the photographer stood in 1936"},
     {"view": "court", "alt": "The round garden in the court"},
-    {"view": "door", "alt": "The steps and the green door under the red cross"},
-    {"view": "entrance", "alt": "The middle block head on, with its steps, shutters and red cross"},
+    {"view": "door", "alt": "The steps and the green door under the shield with its cross"},
+    {"view": "entrance", "alt": "The middle block head on, with its steps, shutters and shield"},
     {"view": "bay", "alt": "The many-sided bay that pushes into the court"},
     {"view": "stair", "alt": "The double stair behind the glazed storey"},
     {"view": "porch", "alt": "The porch on round columns to the right of the middle block"},
@@ -673,7 +673,7 @@
     "x": 772,
     "y": 334,
     "pin": [10, -44],
-    "pinSmall": [6, -26]
+    "pinSmall": [8, -27]
    },
    "stills": [
     {"view": "canopy", "alt": "A curved row of shops under one deep canopy, with a bicycle at the kerb"},

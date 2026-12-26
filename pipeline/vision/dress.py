@@ -149,7 +149,7 @@ def dress(sites, top, put, scene):
     # The market flew a small flag from a short staff on the roof of its tower, as a photograph shows.
     import moves
     p = Matrix(moves.PLACES["market"]) @ Vector((-17.4, -2.6, 20.12))
-    flag("state", 0.95, 0.42, 2.05, 0, 13, *p, radians(WIND))
+    flag("kingdom", 0.95, 0.42, 2.05, 0, 13, *p, radians(WIND))
 
     # Short staffs on walls ------------------------------------------------------------------------------------------
     import hotel

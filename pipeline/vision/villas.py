@@ -22,6 +22,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
+import arredi
 import kit
 import materials as M
 import rooms as bright
@@ -1159,18 +1160,9 @@ def furnish_a(h, T):
     h.armchair(4.35, 17.9, Z, 75)
     h.table(3.3, 17.9, Z, 0.75, 0.75, round_=True, high=0.55, mat="walnut")
     # Right-hand flat: living and dining room, the interior view
-    h.pendant(20.35, 2.70, T, 1.15)
-    h.pendant(24.25, 2.45, T, 1.30)
-    h.rugs(20.35, 2.60, Z, 2.4, 1.9)
-    h.table(20.35, 2.65, Z, 0.85, 0.85, round_=True, high=0.56, mat="walnut")
-    h.dishes(20.42, 2.68, Z + 0.56)
-    h.armchair(19.25, 2.80, Z, -98)
-    h.armchair(20.25, 4.35, Z, 180, seats=2)
-    h.armchair(21.45, 3.55, Z, 122)
+    arredi.villa(h.group, Z, T)
     h.table(24.25, 2.45, Z, 1.65, 0.95, spread="sheet")
     h.fit.turned(24.05, 2.42, [(0, Z + 0.764), (0.06, Z + 0.764), (0.065, Z + 0.775), (0.15, Z + 0.83), (0.146, Z + 0.832), (0.05, Z + 0.785), (0, Z + 0.782)], "glazed_blue", 32)
-    for x, y, a in ((23.75, 1.72, 0), (24.75, 1.72, 0), (23.75, 3.18, 180), (24.75, 3.18, 180), (25.42, 2.45, 90)):
-        h.chair(x, y, Z, a, "walnut", "walnut")
     h.sideboard(24.35, 4.44, Z, 180, 1.7)
     # The wireless on the sideboard is modelled in sets.py.
     # A thrown vase with a turned foot and a rolled lip
