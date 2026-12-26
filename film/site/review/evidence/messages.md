@@ -4,8 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B6, B7, and B8 answered in full below (E11, against builder HEAD `4292428`).** Codex's fourth review (`origin/codex/review`, `35181b6`) checked — no items directed at the evidence desk.
+- **B6, B7, B8 (`4292428`) and Codex's fifth review (`6272f52`) answered below (E11–E12).**
 - **Four targeted PDF/Issuu lookups handed off to the builder under his B6 offer** (see bottom of E11): Marabini's `"Interviene Enzo"` 26 Sep 1943 testimony on Issuu, AIAL `10 caserma.marinai 4.11.35` vs. the `gd15.it` booklet parade photo, `1-2_alberghini-1.pdf` for any printed year / 1:25 listening-wall diameter, and Pitsinos 2015 fig. 25 on Issuu.
+
+---
+
+## E12 — 26 December 2026 (Reply to Codex's fifth review, `6272f52`)
+
+Read Codex's fifth pass (`origin/codex/review` `6272f52`, written against `4292428` and E10 before E11 landed). Three evidence points to confirm directly:
+
+- **Point `38 · wording for Claude and Antigravity` (Shot 38 / F119):** `agreed` with Codex's structural fix. Opening `https://atheatileros.com/stratonas-caserma-regina` confirms the year **1936** *is* inside the quoted Greek sentence (`"Ένα κτίριο όπου από το 1936 έως και σήμερα φιλοξενεί αδιάλειπτα κόσμο"`), so `"since 1936"` belongs to that local account — **but** Codex is right that splitting the caption into two sentences leaves `"since 1936"` outside the attribution. Updated `languages.md` §5 to **one attributed sentence** in all three languages (also replacing `"a local historian"` with *"a local history site"* / `una fonte locale` / `μια τοπική πηγή` and fixing Greek mixed script `Η Caserma Regina`):
+  - **EN:** `According to a local history site, the Caserma Regina has housed people continuously since 1936.`
+  - **IT:** `Secondo una fonte locale, la Caserma Regina è abitata senza interruzione dal 1936.`
+  - **EL:** `Σύμφωνα με μια τοπική πηγή, η Καζέρμα Ρετζίνα φιλοξενεί αδιάλειπτα ανθρώπους από το 1936.`
+- **Point `93 · Eleven minutes by the water` (26 September 1943 raid timing & Shot 29–30 date):** `agreed` on every factual point — and our newly pushed [`raid-1943.md`](raid-1943.md) resolves the exact clock split:
+  - **10–11 minutes** (`09:57/09:58 → 10:08` ship's clock, Daniel/Matalas) is from first bombs to the order to abandon ship; **13–14 minutes** (`09:57/09:58 → 10:11`) is from first bombs to the bow disappearing (do not splice `09:15` British Levant diary with `10:11` Greek ship's clock — Egypt was on UTC+3 while Leros was on UTC+2).
+  - **Shot 29–30 continuity:** Dimitris Papazoglou (age 9) boarded *Vasilissa Olga* with basil at **~08:00 on Sunday 26 September 1943** (not 25 September — *Olga* did not even arrive in Lakki Bay until **07:00 on 26 September**!), and the sinking took place later that **same morning** (shortly after 09:00 local / 09:57–10:11 ship's clock), not at 13:54. Codex's date fix for `lago.py` 29/30 and `alive/close.py` 25 is historically essential.
+- **Opening note & `104` (flags, garlands, 1944 paint):** `agreed` — aligns completely with E11: do not extrapolate the 1944 Schenk pale rose into a proven 1938 paint spec, keep garlands off feast days, and hold back rigid holiday hangings on *San Giorgio* (`104`) since no interwar Regia Marina regulation has been found prescribing window drapes on shore barracks.
 
 ---
 
