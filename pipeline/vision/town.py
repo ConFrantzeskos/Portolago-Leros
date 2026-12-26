@@ -47,7 +47,7 @@ import survey
 import turf
 import veil
 from hospital import settle
-from kit import Body
+from kit import Body, Path as Route
 
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "work" / "vision" / "assets"
@@ -1570,33 +1570,65 @@ def plant_town(garden):
 
 
 def plant_court(g):
-    """The market file has five clumps of folded cards under the palms. Put scanned shrubs in their place."""
-    for o in [o for o in bpy.data.objects if "broadleaf understory" in o.name]:
-        v = np.empty(len(o.data.vertices) * 3, np.float32)
-        o.data.vertices.foreach_get("co", v)
-        v = v.reshape(-1, 3)[::23] @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
-        clumps = []
-        for p in v:
-            near = [c for c in clumps if np.hypot(*(np.mean(c, 0)[:2] - p[:2])) < 1.5]
-            near[0].append(p) if near else clumps.append([p])
-        places = {}
-        for c in clumps:
-            if len(c) < 60:
-                continue
-            x, y, _ = np.mean(c, 0)
-            low = np.min(c, 0)[2]
-            for n, key, far, tall in ((1, "lentisk", 0.0, 1.15), (3, "broad", 0.55, 0.80)):
-                turn = g.rnd.uniform(0, 2 * pi)
-                for i in range(n):
-                    kinds = g.p[key]
-                    plant = kinds[g.rnd.randrange(len(kinds))]
-                    a = turn + 2 * pi * i / n + g.rnd.uniform(-0.4, 0.4)
-                    k = tall * g.rnd.uniform(0.8, 1.1) / plant["tall"]
-                    places.setdefault(plant.name, (plant, []))[1].append((x + far * cos(a), y + far * sin(a), low, g.rnd.uniform(0, 2 * pi), k, g.rnd.gauss(0, 0.05)))
-        for name, (plant, at) in places.items():
-            sow(f"Court {name}", plant, at, g.group)
-        print("COURT", len(clumps), sum(len(a) for _, a in places.values()), flush=True)
+    """The round bed in the middle of the market's court: four quarters of lawn inside one kerb each, the paths of the drawing between them,
+    and low leaf round the feet of the two palms. The market file had loose stones for a kerb, bare gravel, and five clumps of folded cards."""
+    for o in [o for o in bpy.data.objects if "broadleaf understory" in o.name or "planting bed" in o.name]:
         bpy.data.objects.remove(o, do_unlink=True)
+    old = next((o for o in bpy.data.objects if "four paths and stone edging" in o.name), None)
+    if not old:
+        print("COURT missing", flush=True)
+        return
+    stones = {i for i, s in enumerate(old.material_slots) if s.material and "imestone" in s.material.name}
+    b = bmesh.new()
+    b.from_mesh(old.data)
+    gone = [f for f in b.faces if f.material_index in stones]
+    bmesh.ops.delete(b, geom=gone, context="FACES")
+    b.to_mesh(old.data)
+    b.free()
+    k, place = moves.RING, Matrix(moves.MARKET)
+    way, rim = 0.47 * k, 5.36 * k                       # half a path, and the outside of the bed
+    o, beds = Body("Court • beds", g.group, 0.006), []
+    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        quarter = Point(0, 0).buffer(rim, 64).intersection(box(min(sx * way, sx * 9), min(sy * way, sy * 9), max(sx * way, sx * 9), max(sy * way, sy * 9)))
+        bed = quarter.buffer(-0.30).buffer(0.30, 12)
+        inner = bed.buffer(-0.11)
+        path = Route.poly(list(bed.exterior.coords)[:-1] if bed.exterior.is_ccw else list(bed.exterior.coords)[:0:-1], closed=True)
+        # A cast kerb eleven centimetres wide and as high, its upper edges rounded.
+        o.profile(path, [(0, 0.0), (0, 0.095), (-0.012, 0.11), (-0.098, 0.11), (-0.11, 0.095), (-0.11, 0.0)], "kerb", step=0.4)
+        o.slab(inner, 0.0, 0.065, "soil")
+        beds.append(inner)
+    made = o.make({"kerb": M.plaster("Court kerb", "b9b09e"), "soil": bpy.data.materials.get("Market soil") or M.ground("Market soil", "6f5a43", "4f3f2f")})
+    for q in made if isinstance(made, (list, tuple)) else [made]:
+        if q:
+            q.matrix_world = place @ q.matrix_world
+    out = lambda x, y, z=0.06: place @ Vector((x, y, z))
+    lawn, r, feet = turf.lawn(), g.rnd, []
+    for q in bpy.data.objects:
+        if q.name.startswith("16 • Phoenix") and "Trunk" in q.name and q.name.endswith((".003", ".004")):
+            c = place.inverted() @ (sum((q.matrix_world @ Vector(v) for v in q.bound_box), Vector()) / 8)
+            feet.append((c.x, c.y))
+    put, low = [[] for _ in lawn], {}
+    for bed in beds:
+        x0, y0, x1, y1 = bed.bounds
+        for size, step, edge in ((1.0, 0.27, 0.29), (0.5, 0.15, 0.14)):
+            # Whole pieces inside, half ones along the kerb.
+            inside, strip = bed.buffer(-edge), bed.buffer(-0.30)
+            for i in range(int((x1 - x0) / step) + 1):
+                for j in range(int((y1 - y0) / step) + 1):
+                    x, y = x0 + step * (i + r.random()), y0 + step * (j + r.random())
+                    if inside.contains(Point(x, y)) and (size == 1.0 or not strip.contains(Point(x, y))) and all(np.hypot(x - a, y - c) > 0.62 for a, c in feet):
+                        put[r.randrange(len(lawn))].append((out(x, y), Vector((0, 0, 1)), r.uniform(0, 2 * pi), size * r.uniform(0.92, 1.12)))
+    for n, thing in enumerate(lawn):
+        turf.lay(f"Court lawn {n}", thing, put[n], g.group)
+    for a, c in feet:
+        for i in range(7):
+            plant, w = r.choice(g.p["broad"]), 2 * pi * (i + r.uniform(-0.2, 0.2)) / 7
+            p = out(a + 0.50 * cos(w), c + 0.50 * sin(w))
+            if any(bed.contains(Point(a + 0.50 * cos(w), c + 0.50 * sin(w))) for bed in beds):
+                low.setdefault(plant.name, (plant, []))[1].append((*p, r.uniform(0, 2 * pi), r.uniform(0.30, 0.42) / plant["tall"], r.gauss(0, 0.06)))
+    for name, (plant, at) in low.items():
+        sow(f"Court {name}", plant, at, g.group)
+    print("COURT", len(gone), "stones out,", sum(map(len, put)), "pieces of lawn,", sum(len(at) for _, at in low.values()), "plants at", [(round(a, 2), round(c, 2)) for a, c in feet], flush=True)
 
 
 def shrubs(g, key, site):

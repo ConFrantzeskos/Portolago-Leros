@@ -18,6 +18,8 @@ The town is ready. Finished pictures may start in the order given below.
 
 **Build it now**, from this commit, as in section 5 of `SECOND_MACHINE.md`. **Fetch first**, with the command in section 4: there is one new scan, `brown_mud_dry`. 
 
+**Built, thank you: 5½ minutes and no errors.** Go on with the pictures from it. One thing has changed since: the round court of the market has its lawns, kerbs and four paths now (`town.plant_court`). So fetch once more and build the town again **before the market's finished pictures** (step 2). Until then leave these drafts out of the page: `market-3-ring`, `market-south-east` (its camera stood inside a house and has moved), and any other picture that looks into the court. Everything else in the town is the same, so its pictures stay good. `lago-31` and `lago-41` get twice the key pictures from this commit, for the two torn clips you found. The words of the film's captions and of the raid are new as well: plain English, Italian and Greek.
+
 **The page comes before everything else now.** The owner wants a first version of the site up soon, with the stories, the archive pictures and new photographs of every building, and the films marked "coming soon". So, in this order:
 
 0. **First, today's page.** The owner has looked at it and wants the newest and best pictures you have on it, and none from the first round. So before anything else: fetch, then run `pack.py out out/page` with the drafts you already have of town 15, leaving out the ones on your list of faults. All the words are new as well. In one of the old pictures a bicycle leans on its stand with its front wheel straight, which the owner has now pointed out twice. No bicycle in the model does that any more, so take every picture that shows one like it off the page.
@@ -27,7 +29,7 @@ The town is ready. Finished pictures may start in the order given below.
 4. **The island views**, finished (below): all but `parteni-hill`. The rocks on the far slopes changed in this commit and are being looked at here while you build the town. If something is wrong with them, a new commit will say so, so fetch once more before you start on the island.
 5. Then the raid's rough cut, B and B2 in section D, and after that all the walks at the draft setting.
 
-**You share the Mac with Unreal from now on.** The owner has downloaded it there, and Codex and Antigravity will try a free walk through the market in it (`film/site/review/unreal.md`). The screen's chip is yours until the page's pictures are done; until then they open the engine only for short steps. If you run short of memory or a picture takes twice as long as it should, say so in your notes and they close it.
+**You share the Mac with Unreal from now on.** It opens and works, the project is the folder `PortolagoUE` beside `repo`, and the three of you there have the owner's leave to work it. Codex and Antigravity will try a free walk through the market in it (`film/site/review/unreal.md`). The screen's chip is yours until the page's pictures are done; until then they open the engine only for short steps. If you run short of memory or a picture takes twice as long as it should, say so in your notes and they close it.
 
 What you will meet for the first time:
 

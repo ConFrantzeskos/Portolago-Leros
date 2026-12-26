@@ -145,7 +145,8 @@ EXTRA = [
 
 
 # Shots that need twice the key pictures: fine railings or leaves close to the lens, which tear when the pictures stand further apart.
-DENSE = {"palazzina-06-bay": 2, "cinema-2-steps": 2, "lago-08": 2, "lago-13": 2, "querini-2-under-the-canopy": 2, "casarossa-2-porch": 2, "cinema-3-portico": 2, "villa-03-gate": 2}
+DENSE = {"palazzina-06-bay": 2, "cinema-2-steps": 2, "lago-08": 2, "lago-13": 2, "querini-2-under-the-canopy": 2, "casarossa-2-porch": 2, "cinema-3-portico": 2, "villa-03-gate": 2,
+         "lago-31": 2, "lago-41": 2}
 
 # With the sun straight behind the lens a building looks flat. These hours bring it 20 to 60 degrees to one side.
 RAKING = {
@@ -200,7 +201,7 @@ WALKS = dict(
 _SIDE, _HIGH = dict(hour=16.2, day="1939-03-21", sky="blue"), dict(hour=12.6, day="1939-05-21", sky="high")
 STILLS = dict(
     market={
-        "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 3.0), lens=32, hour=10.2, day=DAY, sky="high"),
+        "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 5.6), lens=28, hour=10.2, day=DAY, sky="high"),
         "oculus": dict(at=(7.94, 4.23, 1.55), to=(-10.05, -1.8, 11.0), lens=18, level=False, trim=0.5, hour=9.6, day=DAY, sky="high"),
         "stalls": dict(at=(10.79, 1.80, 1.6), to=(5.50, 11.85, 1.35), lens=28, trim=0.3, **_HIGH),
         "gate": dict(at=(1.16, 7.19, 1.6), to=(1.69, 14.81, 1.7), lens=35, trim=0.3, **_HIGH),

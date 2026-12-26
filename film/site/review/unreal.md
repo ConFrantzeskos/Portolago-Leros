@@ -1,6 +1,8 @@
 # The free walk: a trial in Unreal
 
-26 December 2026. The owner has opened an Epic Games account and is signed in on the M5 (in Chrome). **The engine itself is now fully downloaded there**, so step 0 is a short one: see that it opens and draws. So the trial in `pipeline/vision/FREE_WALK.md` can begin. **It comes after the first version of the page.** The M5's screen chip belongs to the page's pictures until they are done.
+26 December 2026. **The engine opens and works on the M5**, and the owner is making the project now. It is called `PortolagoUE` and its folder is `PortolagoUE` in the `Portolago` folder of the M5, beside `repo` and not inside it. The advice given for it was: Game, the First Person template, Blueprint, Desktop, Maximum quality, no Starter Content. Look at what is there and use it. Don't start a second project.
+
+The owner gives all three of you on that Mac leave to work the engine in full: Codex, Antigravity and the renderer. The trial is the one in `pipeline/vision/FREE_WALK.md`. **It comes after the first version of the page.** The M5's screen chip belongs to the page's pictures until they are done.
 
 ## What the trial has to answer
 
@@ -22,9 +24,9 @@ It has a street, a gate, a covered ring, an open court, a stair and a view, and 
 | | |
 |---|---|
 | Antigravity, one agent, from 01:15 | Step 0 at once. Every other agent stays on B18, the page's words. Later step 6 and the labels in step 7. |
-| Codex, from 01:15 | The cold read of the page first. Then steps 1 to 5. |
-| Builder | Any correction to the building itself, and the word on when the page's pictures are done. |
-| Renderer | Nothing. It goes on with the page's pictures. |
+| Codex, from 01:15 | The cold read of the page first. Then steps 2 to 5, and step 1 as far as the builder has not done it. |
+| Builder | Step 1, the export out of Blender (begun). Any correction to the building itself, and the word on when the page's pictures are done. |
+| Renderer (Claude on the M5) | The page's pictures first. It may help with the engine whenever its own work leaves the chip free, and it is the one who says when that is. |
 
 You are both on the same Mac, and it draws pictures day and night. So:
 
@@ -44,7 +46,9 @@ You are both on the same Mac, and it draws pictures day and night. So:
 
 **0. Does it open, and what can it do on this Mac?** (`evidence/unreal.md`)
 
-The owner says the engine is fully downloaded. Say which version is there, how much disk is left after it, which macOS and Xcode the Mac has against what Epic asks, and whether an empty project opens and draws. If the engine itself is missing and there is room for it, install it from the launcher, the version Epic calls current, without optional platforms. If there would be less than 100 GB free afterwards, ask the owner first, because the renderer needs room too.
+The owner has already got it to open. On this Mac it needed three things: Xcode, `xcode-select` pointed at it, and the Metal toolchain (`xcodebuild -downloadComponent MetalToolchain`), which has been a download of its own since Xcode 26. If it ever refuses again, look there first, and leave anything that asks for a password to the owner.
+
+Write down the engine's version, `xcodebuild -version`, the version of macOS, how much disk is left, and whether the project opens, draws and lets you walk about. What a search shows of Epic's page on macOS for 5.8: Xcode 26.1.1 is recommended, 26.0 is the least, 26.4 is named as not compatible. If less than 100 GB is free, tell the owner, because the renderer needs room too.
 
 Then read Epic's own pages for that version, and quote them with their addresses. The builder's machine cannot reach them. What we have so far is only what a search engine shows of Epic's page on macOS: Lumen in software from the M1, Lumen with ray tracing "experimental" and Nanite "beta" from the M2. Settle:
 
