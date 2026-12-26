@@ -72,6 +72,23 @@ So there are about three metres of clear floor between the garden and the column
 
 So the bar needs a few small bright lamps hung low, and the vault above them left mostly dark. An evenly lit court is a shopping centre.
 
+Six more came later, taken across the harbours and at tables on the island. What they add:
+
+- **From above, two thirds of the picture is black** and three thousandths of it burns out. White houses under street lamps reach about a quarter of full brightness and turn slightly blue, (123, 134, 148). Only a few walls are gold.
+- **The mountain above Lepida is lit at night**, the bare rock from below. At its foot it is a greenish gold, (106, 118, 108), and the ridge runs pale above it, nearly as bright as the houses. The hill beside it stays dark blue, (1, 13, 46). It has been so for about the last five years, the owner tells me. So it belongs across the bay in the Lakki to come, seen from the seafront and from the roof of the market, and in nothing set in the 1930s or 40s.
+- **The half hour after sunset is the richest light of all.** Sky (15, 55, 125) outside, everything under the roof orange: a white column (166, 111, 65), a plank table (117, 52, 17), a big basket shade (175, 106, 40) with the bulb showing through the weave. Colour stands at 0.76, almost twice the later hours. Shoot the Mercato then.
+- **Things that are already the island's own:** a woven shade as wide as a man's shoulders, a ceiling of reeds, a cream sail on a mast over the tables, tamarisks lit from the foot of the trunk, a paved street run right through the café.
+
+**`b58b60d`, the bar in the court.** This is the way. The dark green ring with a bright lip, the red chairs and the trunks rising out of it are a place I would cross a street for, and holding both pictures back was right. Before you draw it again:
+
+- The court is lit from everywhere, in one colour. Take out the sixteen lamps at 10.2 m and most of those at 12.45 m, and leave the outer wall in the dark except behind two or three open stalls. Then the columns turn into silhouettes and the bar becomes the fire in the room.
+- Show the sky. The open ring is what nobody else's restaurant has, and neither view has it. Sit lower and further back, under the roof, a wider lens, until the edge of the ring, a slice of deep blue and both crowns come into the top of the picture.
+- Let two or three lamps burn white, on thin poles over the bar, and let the rest be small and orange. Your bright strip under the counter can go to a quarter.
+- Thirty-six stools in step are a canteen. Leave gaps, turn some, pull three together, put a coat on one.
+- Via Querini: the bend, the green cross and the glow over one shop work. The street needs the town behind it, and light falling out of an open kitchen across the pavement will do more than the pendants.
+
+**The generator over our own render moved 46 of 110 edges and drew the counter anew.** Then round one is answered: it isn't allowed near the building, not even at low strength. Go on to round two with the table and the green only, each cut out by its mask.
+
 What it must not be: a hotel brochure. Paper cloths and good glasses, chairs from three makers, the bar worn where people lean on it. And one new thing in it that is worth crossing the sea for. The bar itself, I think: one ring, one material, made on the island.
 
 For anything within three metres of the lens, use scans before formulas. Poly Haven has free scanned furniture, bottles, crockery, food and plants as well as surfaces; `fetch.py` is the place for them, with each one's page noted.
