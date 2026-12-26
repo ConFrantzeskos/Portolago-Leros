@@ -92,7 +92,7 @@ VIEWS = dict(
     porch=dict(at=(42.9, 4.9, 1.6), to=(36.4, -1.2, 2.1), lens=26, stops=1.2, **SUN),
     lobby=dict(at=(35.9, -1.35, 1.6), to=(29.0, -5.4, 1.9), lens=22, stops=5.0, **SUN),
     desk=dict(at=(33.2, -0.9, 1.5), to=(29.0, -2.4, 1.3), lens=40, stops=5.0, **SUN),
-    salone=dict(at=(37.1, -0.6, 7.15), to=(42.6, 4.9, 6.9), lens=21, stops=5.8, trim=3.6, **SUN),
+    salone=dict(at=(37.2, 5.4, 7.2), to=(41.6, 0.6, 7.05), lens=22, stops=5.8, trim=3.6, **SUN),
     hearth=dict(at=(42.9, 3.4, 7.0), to=(36.3, 1.6, 6.7), lens=24, stops=5.4, **SUN),
     restaurant=dict(at=(27.7, -6.5, 1.65), to=(15.0, -2.6, 1.35), lens=22, stops=6.2, trim=1.2, **SUN),
     bedroom=dict(at=(36.95, -13.5, 6.75), to=(42.0, -10.9, 6.1), lens=21, stops=4.0, trim=3.5, day="1939-03-21", hour=15.5, sky="blue"),
@@ -1175,24 +1175,6 @@ def plant(b, x, y, z, rnd, high=1.5):
             b.face([p, p + d * size, m + side], "leaf")
 
 
-def sofa(fit, small, x, y, z, turn, wide=1.75, mat="green"):
-    at = place(x, y, z, turn)
-    h = wide / 2
-    board(fit, at, -h, -0.40, 0.10, h, 0.36, 0.26, mat)
-    for k in (-1, 1):
-        a, c = sorted((k * h, k * (h - 0.16)))
-        board(fit, at, a, -0.42, 0.10, c, 0.38, 0.60, mat)
-        for v in (-0.36, 0.32):
-            board(fit, at, k * (h - 0.09) - 0.03, v - 0.03, 0, k * (h - 0.09) + 0.03, v + 0.03, 0.10, "walnut")
-    board(fit, at, -h + 0.16, -0.42, 0.26, h - 0.16, -0.26, 0.76, mat)
-    n = 3 if wide > 1.6 else 2
-    w = (wide - 0.34) / n
-    for i in range(n):
-        u = -h + 0.17 + i * w
-        cushion(small, at, u + 0.004, -0.27, u + w - 0.004, 0.38, 0.255, 0.17, mat)
-        cushion(small, lambda a, v, q: at(a, -0.28 + q - 0.12 * (v - 0.3), v), u + 0.004, 0.40, u + w - 0.004, 0.80, 0.0, 0.15, mat)
-
-
 def salone(b, wood, fit, small, soft, rnd):
     """The reception room on the tower's first floor."""
     x0, x1, y0, y1 = E + THICK, W - THICK, N + THICK, S - THICK
@@ -1256,7 +1238,6 @@ def salone(b, wood, fit, small, soft, rnd):
     fit.slab(rug, FS, FS + 0.010, "carpet")
     fit.slab(rug.buffer(-0.16, join_style=2).difference(rug.buffer(-0.23, join_style=2)), FS + 0.010, FS + 0.0115, "curtain")
     z = FS + 0.011
-    sofa(fit, small, 40.2, 0.62, FS, 0, 1.85)
     easy(small, 38.85, 2.0, z, -80, "leather")
     easy(small, 41.75, 2.15, z, 82, "leather")
     easy(small, 39.35, 3.55, z, -158, "leather")

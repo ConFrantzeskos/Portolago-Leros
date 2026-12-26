@@ -438,15 +438,30 @@ def waterfront(o):
                   iron=M.paint("Mooring iron", "33302c", 0.6, 0.6))
     z = QUAY
     blocks(o.plinth, line, 0, line.length, -2.2 - LIFT, z - 0.24, 0.0, "quay", long=0.92, rows=6, seed=5, swell=0.022)
-    s = 0.0
     r = random.Random(4)
-    while s < line.length - 0.05:
-        e = min(line.length, s + r.uniform(1.1, 1.8))
-        o.trims.block(line, s + 0.004, e - 0.004, z - 0.25, z + 0.03 + r.uniform(-0.006, 0.006), 0.05, -0.62, "coping")
-        s = e
-    shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (-60, 6)])
+    ends = [(-60, -56), (-34, -34), *PIER[::-1], (90, -8)]
+    way = [np.subtract(q, p) / np.hypot(*np.subtract(q, p)) for p, q in zip(ends, ends[1:])]
+
+    def edge(k, d):
+        """The corner of the quay moved d inland, along the mitre of its two sides."""
+        n = [np.array([-w[1], w[0]]) for w in (way[max(k - 1, 0)], way[min(k, len(way) - 1)])]
+        m = (n[0] + n[1]) / (1 + n[0] @ n[1])
+        return np.array(ends[k], float) + m * d
+    for k, w in enumerate(way):                              # the stones at the corners are cut on the mitre, so that the edge runs round unbroken
+        n = np.array([-w[1], w[0]])
+        a, b = np.array(ends[k], float), np.array(ends[k + 1], float)
+        long = float(np.hypot(*(b - a)))
+        cuts = [0.0]
+        while cuts[-1] < long - 2.4:
+            cuts.append(cuts[-1] + r.uniform(1.1, 1.8))
+        cuts = cuts[:-1] + [long] if len(cuts) > 2 and long - cuts[-1] < 0.9 else cuts + [long]
+        for i, (s0, s1) in enumerate(zip(cuts, cuts[1:])):
+            one = [edge(k, -0.05), edge(k, 0.62)] if i == 0 else [a + w * (s0 + 0.004) + n * v for v in (-0.05, 0.62)]
+            two = [edge(k + 1, -0.05), edge(k + 1, 0.62)] if i == len(cuts) - 2 else [a + w * (s1 - 0.004) + n * v for v in (-0.05, 0.62)]
+            o.trims.slab(Polygon([tuple(one[0]), tuple(two[0]), tuple(two[1]), tuple(one[1])]), z - 0.25, z + 0.012 + r.uniform(-0.004, 0.004), "coping")
+    shape = Polygon([(-60, -56), (-34, -34), *PIER[::-1], (90, -8), (90, 6), (30, 6), (30, 11), (9.6, 11), (9.6, 6), (-60, 6)])
     whole = shape.buffer(-0.6)
-    grid = unary_union([box(x - 0.055, -60, x + 0.055, 10) for x in np.arange(-59.2, 90, 1.95)] + [box(-70, y - 0.055, 95, y + 0.055) for y in np.arange(-57.6, 8, 1.95)] + [shape.difference(shape.buffer(-0.86))])
+    grid = unary_union([box(x - 0.055, -60, x + 0.055, 12) for x in np.arange(-59.2, 90, 1.95)] + [box(-70, y - 0.055, 95, y + 0.055) for y in np.arange(-57.6, 11, 1.95)] + [shape.difference(shape.buffer(-0.86))])
     for part, up, look in ((whole.difference(grid.buffer(0.004)), 0.0085, "slabs"), (whole.intersection(grid), 0.0100, "bands"), (whole.buffer(-0.02), 0.0045, "bands")):
         for g in getattr(part, "geoms", [part]):
             if g.area > 0.001:
@@ -487,6 +502,9 @@ def scene(view=None):
     s.level(box(-60, 11, 90, 17), None, 3.0, "trod")
     # The two houses beside the portico stand on the postcard of 1932: two floors, plain, with iron balconies.
     homes = village(s, eye, 900, 0.92, avoid=unary_union([box(-14.5, -90, 9.2, 13), box(-25.5, -9, -10.8, 6.2), box(-60, -120, 90, 5.5), box(-26, -9, -10, 6)]), near=[box(11.0, 3.2, 19.6, 10.6), box(20.3, 2.6, 28.8, 10.4)], dry=LIFT + 0.05)
+    for h in homes[:2]:                                      # the two houses stand on the quay itself: the paving runs to their doors
+        h["z"] = LIFT + QUAY + 0.015
+    s.level(box(9.4, 1.0, 30.0, 11.4), LIFT + QUAY - 0.30, 1.0, "built")
     s.land(eye, mat=stage.ground(painted=0.4))
     s.sea()
     o = begin("Quay")

@@ -42,7 +42,7 @@ SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), tur
                         grade=[(-60, -44, 60, 34, 5.30 - 60 * RISE, 5.30 + 60 * RISE)])}
 AM = dict(day="1939-04-21", hour=8.6, sky="blue")
 VIEWS = dict(
-    front=dict(at=(-34.0, -30.5, 1.35), to=(-3.0, -5.4, 5.2), lens=30, **AM),
+    front=dict(at=(-37.0, -32.0, 1.45), to=(-3.0, -5.4, 6.7), lens=27, **AM),
     card=dict(at=(-58.52, -32.97, 1.20), to=(-37.02, -20.02, 2.56), lens=56.6, level=False, day="1939-03-11", hour=11.1, sky="blue"),
     frontal=dict(at=(0, -30.0, 1.65), to=(0, -5, 5.6), lens=30, **AM),
     portal=dict(at=(-5.6, -16.6, 1.60), to=(0.5, -5, 3.9), lens=33, **AM),
@@ -51,7 +51,7 @@ VIEWS = dict(
     ribbon=dict(at=(-27.5, -14.6, 1.40), to=(-17.5, -6.9, 5.4), lens=35, **AM),
     niche=dict(at=(12.2, -9.6, 1.70), to=(15.2, -6.9, 3.0), lens=40, **AM),
     end=dict(at=(-47.0, -22.0, 1.30), to=(-31.0, -5.0, 5.2), lens=32, **AM),
-    hall=dict(at=(-4.35, -4.05, 2.05), to=(2.6, 0.4, 2.35), lens=22, **AM),
+    hall=dict(at=(-4.45, -4.10, 1.95), to=(2.6, 0.5, 2.72), lens=20, **AM),
     passage=dict(at=(27.2, 1.95, 2.05), to=(-20.0, 1.95, 2.20), lens=30, **AM),
     back=dict(at=(24.0, 27.0, 1.9), to=(2.0, 7.0, 4.6), lens=30, day="1939-04-21", hour=16.6, sky="high"))
 VIEWS = {k: dict(site="regina", **v) for k, v in VIEWS.items()}
@@ -79,6 +79,7 @@ SPRING, LINTEL, ROLL, PIER = 5.77, 6.30, 0.82, 2.18
 DOORS = FACE + ROLL + 0.10
 FIRST, PITCH, WIDE = 10.73, 3.70, 3.18  # the windows: start, step and width
 HALL, PASS = (DOORS + 0.10, 0.60), (0.75, 3.15)
+SEEN = (17.7, 10.6, -10.6, -17.7, -24.2)      # cross walls seen through the doors that stand open, walking from the east end
 MASTS = dict(left=(-4.75, FRONT + 1.38, 19.4), right=(4.75, FRONT + 1.38, 18.6))
 TRIM = 0.21                             # how far the cornice stands out, from the length of its shadow
 
@@ -495,6 +496,10 @@ def rooms(o, path):
         o.door(line, mid, F, 1.20, 2.40, leaf=2.40, leaves=1, d=-0.07, mat="door", rows=2)
         # Beyond it the end of the building has a window of its own, so daylight reaches the passage.
         o.globe(k * 31.2, (p0 + p1) / 2, c, 0.7, 0.16)
+    # The wall you see through each open door is painted green to the height of a shoulder, as barracks rooms were, with a dark line on top.
+    for x in SEEN:
+        o.inner.cube(x + 0.055, FRONT + WALL, F, x + 0.066, p0 - 0.31, F + 1.42, "door")
+        o.inner.cube(x + 0.055, FRONT + WALL, F + 1.42, x + 0.068, p0 - 0.31, F + 1.45, "blacktile")
     # Cross walls and lamps of the rooms on either side, on both floors.
     for lo_, hi_ in ((F, c), (G, 9.80)):
         for x in (-28.7, -24.2, -17.7, -10.6, 10.6, 17.7, 24.2, 28.7):

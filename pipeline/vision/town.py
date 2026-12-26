@@ -555,6 +555,66 @@ def lines():
                 me.materials[i] = bpy.data.materials.get(name) or bpy.data.materials.new(name)
             group.objects.link(bpy.data.objects.new("16 • Line • " + o.name, me))
         bpy.data.objects.remove(o, do_unlink=True)
+    group.objects.link(irons(turn, move))
+
+
+def irons(turn, move):
+    """What the market's gates hang on and close with: two hooks and eyes to a leaf, a lock with its handle, a bolt into the floor.
+
+    The leaves in the market's file touch nothing. No photograph shows their ironwork close to, so its pattern is the usual one (inferred)."""
+    v, f, k = [], [], []
+
+    def box(at, a, b, mat=0):
+        n = len(v)
+        v.extend(at(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2]))
+        f.extend(tuple(n + i for i in q) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)))
+        k.extend([mat] * 6)
+
+    def rod(at, points, r, mat=0, n=10):
+        p = [Vector(q) for q in points]
+        base = len(v)
+        for i, q in enumerate(p):
+            way = (p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]).normalized()
+            one = way.cross(Vector((0, 0, 1)) if abs(way.z) < 0.9 else Vector((1, 0, 0))).normalized()
+            two = way.cross(one)
+            v.extend(at(*(q + r * (cos(2 * pi * j / n) * one + sin(2 * pi * j / n) * two))) for j in range(n))
+        for i in range(len(p) - 1):
+            f.extend((base + i * n + j, base + i * n + (j + 1) % n, base + (i + 1) * n + (j + 1) % n, base + (i + 1) * n + j) for j in range(n))
+        f.extend((tuple(base + j for j in range(n))[::-1], tuple(base + (len(p) - 1) * n + j for j in range(n))))
+        k.extend([mat] * ((len(p) - 1) * n + 2))
+
+    # For each leaf: the middle of the stile it hangs on, the way to the jamb, the way along the leaf, and how far its other stile stands.
+    leaves = [((q * 1.945, w * 13.78), (q, 0), (0, -w), 1.948) for q in (-1, 1) for w in (-1, 1)]
+    leaves += [((w * 13.84, q * 1.445), (0, q), (-w, 0), 1.448) for q in (-1, 1) for w in (-1, 1)]
+    for (x0, y0), d, a, far in leaves:
+        def at(out, along, z, x0=x0, y0=y0, d=d, a=a):
+            return tuple(turn @ np.array([x0 + d[0] * out + a[0] * along, y0 + d[1] * out + a[1] * along, z]) + move)
+        for z in (0.36, 1.68):
+            box(at, (0.053, -0.032, z - 0.085), (0.066, 0.032, z + 0.065))                                   # the plate on the jamb
+            for h in (-0.062, 0.042):
+                rod(at, [(0.054, 0, z + h), (0.049, 0, z + h), (0.0465, 0, z + h)], 0.0085)
+            box(at, (0.030, -0.009, z - 0.036), (0.055, 0.009, z - 0.016))                                   # the hook, and its pin through the eye
+            rod(at, [(0.039, 0, z - 0.040), (0.039, 0, z + 0.052), (0.039, 0, z + 0.058)], 0.0080, 1, 12)
+            rod(at, [(0.039, 0, z - 0.013), (0.039, 0, z + 0.022)], 0.0165, 0, 16)
+            box(at, (-0.0265, -0.0265, z - 0.012), (0.0275, 0.0265, z + 0.021))                              # the strap round the stile
+        box(at, (-0.031, far - 0.030, 0.985), (0.031, far + 0.030, 1.150))                                   # the lock
+        for side in (-1, 1):
+            rod(at, [(side * 0.028, far - 0.004, 1.09), (side * 0.060, far - 0.004, 1.09), (side * 0.068, far - 0.014, 1.09), (side * 0.068, far - 0.115, 1.084)], 0.0075, 1)
+        rod(at, [(-0.036, far - 0.045, 0.012), (-0.036, far - 0.045, 0.44), (-0.043, far - 0.045, 0.452), (-0.085, far - 0.045, 0.452)], 0.0075, 1)      # the bolt
+        for z in (0.16, 0.36):
+            box(at, (-0.047, far - 0.057, z - 0.012), (-0.020, far - 0.012, z + 0.012))
+        box(at, (-0.056, far - 0.066, 0.0), (-0.016, far - 0.024, 0.006))
+    me = bpy.data.meshes.new("16 • Gate irons")
+    me.from_pydata(v, [], f)
+    for name in ("Dark", "Steel"):
+        me.materials.append(bpy.data.materials.get("Market • " + name) or bpy.data.materials.new("Market • " + name))
+    me.polygons.foreach_set("material_index", k)
+    g = bmesh.new()
+    g.from_mesh(me)
+    bmesh.ops.recalc_face_normals(g, faces=g.faces)
+    g.to_mesh(me)
+    g.free()
+    return bpy.data.objects.new("16 • Gate irons", me)
 
 
 CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
@@ -924,10 +984,10 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
 
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
-CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -3931.8, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
+CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
-CYCLES = [(2741.2, -3858.9, 14, False, "1b1c1d", 38, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -27, 0, "rear"),
+CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 38, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -27, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 22, -8, "side"), (2716.4, -3908.9, 12, False, "1b1c1d", -44, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
 PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
@@ -1227,23 +1287,23 @@ def plants():
         out[key] = [o for o in dst.objects if o and o.type == "MESH"]
         if key in ("stone", "rock", "boulder"):
             for m in {s.material for o in out[key] for s in o.material_slots if s.material}:
-                limestone(m)
+                limestone(m, *((0.90, (1.0, 0.885, 0.70)) if key == "stone" else (0.60, (1.0, 0.95, 0.84))))      # small stones are pale and take the colour of the soil
         for o in out[key]:
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
     return out
 
 
-def limestone(m):
-    """The scanned stones are red desert quartz. Leros is grey limestone."""
+def limestone(m, light=0.60, warm=(1.0, 0.95, 0.84)):
+    """The scanned stones are red desert quartz. Leros is grey limestone, warmer where the soil has stained it."""
     n, l = m.node_tree.nodes, m.node_tree.links
     for b in [x for x in n if x.type == "BSDF_PRINCIPLED"]:
         into = b.inputs["Base Color"]
         if into.is_linked:
             grey, tint = n.new("ShaderNodeHueSaturation"), n.new("ShaderNodeMix")
-            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.05, 0.56
+            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.05, light
             tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
-            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1.0, 0.965, 0.88, 1)
+            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (*warm, 1)
             l.new(into.links[0].from_socket, grey.inputs["Color"])
             l.new(grey.outputs[0], tint.inputs[6])
             l.new(tint.outputs[2], into)

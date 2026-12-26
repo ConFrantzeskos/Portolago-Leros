@@ -9,7 +9,7 @@ There is no music. Only what could be heard by someone standing there.
 * Water against a stone quay, always from the side the bay is on. Boats at their ropes.
 * Before the town: reeds, frogs, water. No eucalyptus is heard until one is seen, because there were none until the Italians brought them.
 * After it: eucalyptus, pine, swifts over the roofs in the warm part of the day, crickets and an owl at night.
-* Saws and hammers a long way off through the morning, as residents remembered.
+* Saws and hammers a long way off through the morning, as residents remembered. One saw is close, in the field where the market will stand, and its last stroke is the cut to the market.
 * Footsteps in the room they are walked in: arcade, street, market ring, corridor. They are the camera's own.
 * One flying boat, one small car, one cinema projector through a wall.
 * People are out of sight and heard from round corners: cups, billiard balls, a file of boots, children in a court.
@@ -18,7 +18,7 @@ There is no music. Only what could be heard by someone standing there.
 
 ## The war
 
-From shot 26 to shot 36 nothing has a pulse except boots. One silence, under two seconds long, follows the siren in shot 30. It is the only silence in the film.
+From shot 26 to shot 36 nothing has a pulse except boots. No siren is heard. Those who were there remembered no warning. The picture of the basil is cut off, and the empty bay (30) begins with a silence just under two seconds long, the only one in the film. Then the water comes back, and one halyard.
 
 The end of the battle runs in the order 32, 34, 33, 35. Engines a long way off, over wind (32). Boots in the ring of the market (34). Then cloth, rope and the wind before sunrise (33): the last boot has died away before the rope first strikes the pole.
 

@@ -199,7 +199,7 @@ STILLS = dict(
         "air": dict(at=(56.0, -30.0, 24.0), to=(16.0, 7.0, 3.0), lens=34, day="1939-04-21", hour=17.25, sky="clear"),
     },
     school={"hall": dict(trim=0.3), "stair": dict(trim=1.0), "chairs": dict(trim=1.0), "door": dict(trim=0.6)},
-    townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=1.5), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
+    townhall={"stair": dict(trim=1.2), "hall": dict(trim=1.7), "council": dict(trim=2.1), "pharmacy": dict(trim=0.5), "corner": dict(trim=0.3), "window": dict(to=(27.2, 20.0, 6.2), lens=42, level=False)},
     cinema={"foyer": dict(trim=1.0)},
     customs={"hall": dict(trim=0.9), "landing": dict(trim=1.3), "rear": dict(at=(31.0, 20.5, 1.7), to=(17.5, 6.5, 3.4), lens=26), "canopy": dict(to=(2.64, 3.48, 7.0), level=False)},
     regina={"hall": dict(trim=0.6), "passage": dict(trim=0.5)},

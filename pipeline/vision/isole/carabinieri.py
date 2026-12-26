@@ -283,7 +283,7 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
         for z, r in ((first + 0.95, 0.02), (first + 0.12, 0.012)):
             o.iron.tube([path.map(0.55, z, 0), path.map(0.55, z, 0.88), path.map(long, z, 0.88), path.map(long, z, 0)], r, "iron", 8)
         for k in range(int((long - 0.55) / 0.12)):
-            o.iron.tube([path.map(0.6 + 0.12 * k, first + 0.1, 0.88), path.map(0.6 + 0.12 * k, first + 0.95, 0.88)], 0.0075, "iron", 5)
+            o.iron.tube([path.map(0.6 + 0.12 * k, first + 0.1, 0.88), path.map(0.6 + 0.12 * k, first + 0.95, 0.88)], 0.0095, "iron", 5)
     ledge(o.trims, path, 0, path.length, top, 0.16, 0.22, "trim")
     if crown == "balustrade":
         for a, b in (((0, 0.2), (w, 0.2)), ((w - 0.2, 0.2), (w - 0.2, d))):
@@ -295,6 +295,27 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
                 if k < n:
                     q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
                     balustrade(o.trims, (x, y), q, top + 0.2, top + 0.2, 0.85, 0.27, "trim", "trim")
+    elif crown == "bars":
+        # Slender upright bars under a plain rail, between narrow piers a bay apart, as the print shows them against the sky.
+        k = w - 0.17
+        front_ = [k - 2.90 * i for i in range(6) if k - 2.90 * i > 0.1] + [0.17]
+        rows = [[(x, 0.17) for x in front_], [(k, 0.17 + (d - 0.34) * i / 4) for i in range(5)]]
+        for n, row in enumerate(rows):
+            for i, (x, y) in enumerate(row):
+                if not (n and not i):
+                    o.trims.slab(box(x - 0.17, y - 0.17, x + 0.17, y + 0.17), top + 0.2, top + 1.10, "trim")
+                    o.trims.slab(box(x - 0.20, y - 0.20, x + 0.20, y + 0.20), top + 1.10, top + 1.15, "trim")
+                if i:
+                    (ax, ay), long_ = row[i - 1], np.hypot(x - row[i - 1][0], y - row[i - 1][1])
+                    if long_ < 0.5:
+                        continue
+                    ux, uy = (x - ax) / long_, (y - ay) / long_
+                    for z, h in ((top + 0.98, 0.022), (top + 0.27, 0.014)):
+                        o.iron.tube([(ax + ux * 0.16, ay + uy * 0.16, z), (x - ux * 0.16, y - uy * 0.16, z)], h, "iron", 8)
+                    m = max(1, round((long_ - 0.34) / 0.23))
+                    for j in range(1, m):
+                        t = 0.17 + (long_ - 0.34) * j / m
+                        o.iron.tube([(ax + ux * t, ay + uy * t, top + 0.27), (ax + ux * t, ay + uy * t, top + 0.98)], 0.0105, "iron", 6)
     elif crown == "merlons":
         o.walls.wall(path, 0.35, top + 0.18, top + 0.55, back="wall")
         n = round(path.length / 1.5)
@@ -307,8 +328,8 @@ def townhouse(name, w, d, first, top, wall, bays, side, pale="ded5c2", dressed=T
 
 
 def neighbour():
-    """The stone house across the road: field stone above, dressed stone below, arched windows, a long balcony, a balustrade."""
-    return townhouse("Stone house beyond the road", 15.3, 11.0, 4.15, 8.10, stage.rubble(), 4, 3, front=(2.87, 6.14, 9.51, 12.69), beside=(1.55, 5.3, 9.0), doors=(2,))
+    """The stone house across the road: field stone above, dressed stone below, arched windows, a long balcony, and a rail of slender bars round the roof."""
+    return townhouse("Stone house beyond the road", 15.3, 11.0, 4.15, 8.10, stage.rubble(), 4, 3, front=(2.87, 6.14, 9.51, 12.69), beside=(1.55, 5.3, 9.0), doors=(2,), crown="bars")
 
 
 def brick():

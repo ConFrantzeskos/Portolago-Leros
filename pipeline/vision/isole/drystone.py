@@ -42,7 +42,7 @@ def quarry(count=36, seed=1, level=4):
     return out, f
 
 
-def build(name, group, mat, line, base=0.0, courses=3, thick=0.6, high=0.17, seed=1, cope=True, level=4, long=(0.20, 0.46)):
+def build(name, group, mat, line, base=0.0, courses=3, thick=0.6, high=0.17, seed=1, cope=True, level=4, long=(0.20, 0.46), tilt=1.0):
     r = np.random.default_rng(seed)
     shapes, f = quarry(36, seed, level)
     line = np.array(line, float)
@@ -74,7 +74,7 @@ def build(name, group, mat, line, base=0.0, courses=3, thick=0.6, high=0.17, see
                 d = thick * (r.uniform(0.62, 1.0) if top else r.uniform(0.50, 0.64))
                 out = thick / 2 + r.normal(0, 0.03) if top else (d / 2 if face == 0 else thick - d / 2) + r.normal(0, 0.012)
                 if not (top and r.random() < 0.10):
-                    place(s + w / 2, out, high * (c + 0.5) + r.normal(0, 0.008), w * 1.05, d, h * 1.06, r.normal(0, 9 if top else 4), (r.normal(0, 7 if top else 3), r.normal(0, 9 if top else 4)))
+                    place(s + w / 2, out, high * (c + 0.5) + r.normal(0, 0.008), w * 1.05, d, h * 1.06, r.normal(0, 9 if top else 4), (tilt * r.normal(0, 7 if top else 3), tilt * r.normal(0, 9 if top else 4)))
                 if r.random() < 0.45 and not top:        # a pinning stone in the gap
                     place(s, (0.05 if face == 0 else thick - 0.05), high * (c + r.uniform(0.2, 0.95)), r.uniform(0.05, 0.10), 0.10, r.uniform(0.04, 0.07), r.uniform(0, 90), (r.normal(0, 12), r.normal(0, 12)))
                 s += w * r.uniform(0.98, 1.06)

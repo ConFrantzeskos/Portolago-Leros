@@ -84,6 +84,8 @@ def noise(x, y, metres, octaves=3, rough=0.5, ridged=False, seed=0):
     total, amount = np.zeros(len(x)), 1.0
     for n in range(octaves):
         grid = np.random.default_rng(1924 + 31 * seed + n).standard_normal((257, 257))
+        grid[:, 256] = grid[:, 0]
+        grid[256] = grid[0]                                    # it repeats every 256 cells, so its edges must meet
         u, v = x / metres + 17.3 * n, y / metres + 5.1 * n
         i, j = np.floor(u).astype(int), np.floor(v).astype(int)
         p, q = smooth(u - i), smooth(v - j)

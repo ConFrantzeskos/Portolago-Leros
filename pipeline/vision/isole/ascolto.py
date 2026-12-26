@@ -43,12 +43,16 @@ def camouflage():
     spots = t.add("ShaderNodeTexVoronoi", feature="SMOOTH_F1")
     spots.inputs["Scale"].default_value, spots.inputs["Smoothness"].default_value = 0.42, 0.35
     t.link(at, spots.inputs["Vector"])
-    hand = t.noise(at, 14, 4, 0.6)
+    hand = t.noise(at, 26, 5, 0.7)
+    dry = t.add("ShaderNodeMapRange")
+    dry.inputs[3].default_value, dry.inputs[4].default_value = 0.006, 0.115
     k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
-    k.inputs[1].default_value = 0.022
+    side = t.noise(at, 0.55, 2, 0.5)
+    t.links.new(t.ramp(side.outputs[0], 0.44, 0.58), dry.inputs[0])
+    t.links.new(dry.outputs[0], k.inputs[1])
     t.links.new(hand.outputs[0], k.inputs[0])
     t.links.new(spots.outputs["Distance"], k.inputs[2])
-    red = t.ramp(k.outputs[0], 0.660, 0.672)
+    red = t.ramp(k.outputs[0], 0.672, 0.676)
     thin = t.noise(at, 5.0, 6, 0.7)
     paint = t.mix(M.srgb("85503c"), M.srgb("9a6a52"), t.ramp(thin.outputs[0], 0.35, 0.70))
     t.links.new(t.mix(under, t.mix(under, paint, 0.88), red), s.inputs["Base Color"])
@@ -94,7 +98,7 @@ def walls():
         for side in (-1, 1):                             # each end of the trench is closed square
             a = radians(axis + 180 + side * SPREAD)
             b = radians(axis + 180 + side * (SPREAD + 2.4))
-            q = Polygon([(c[0] + r * cos(t), c[1] + r * sin(t)) for r, t in ((4.02, a), (5.68, a), (5.68, b), (4.02, b))])
+            q = Polygon([(c[0] + r * cos(t), c[1] + r * sin(t)) for r, t in ((4.02, a), (7.62, a), (7.62, b), (4.02, b))])
             o.trims.slab(q, Z - 1.95, Z + 0.015, "cement", "paint")
         a0 = radians(axis + 180 - SPREAD)
         for k in range(5):                               # irons down into the trench
@@ -141,10 +145,10 @@ def scene(view=None):
     s.level(Point(0, 0).buffer(12.5, 48), Z - 0.03, 7.0, rough=0.05)
     worn = [((10.6 + 1.5 * sin(3 * t + 1) + 1.1 * sin(5 * t)) * cos(t), (10.6 + 1.5 * sin(3 * t + 1) + 1.1 * sin(5 * t)) * sin(t)) for t in np.linspace(0, 2 * np.pi, 60)[:-1]]
     s.level(Polygon(worn), None, 2.2, "trod")
-    s.level(Point(0, 0).buffer(9.7, 48), Z - 0.16, 0.9, "built", rough=0.01)
+    s.level(Point(0, 0).buffer(9.7, 48), Z - 0.13, 0.9, "built", rough=0.045)
     for axis in AXES:
         s.level(sector(axis, 0.0, 3.98, 80), Z + 0.03, 0.6, rough=0.05)     # the earth comes up to the rim, as it does today
-        s.level(sector(axis, 4.12, 7.1, SPREAD), Z - 1.98, 0.04, "built")
+        s.level(sector(axis, 4.12, 7.1, SPREAD + 0.8), Z - 1.98, 0.04, "built")
     s.level(Point(0, 0).buffer(2.35, 40).union(box(-0.7, -4.0, 0.7, 0)), Z - 1.6, 0.05, "built")
     path = Polygon([(-1.8, -8.6), (1.8, -8.6), (4.5, -20), (9.5, -60), (6.5, -60), (1.0, -20)])
     s.level(path, None, 1.2, "trod")

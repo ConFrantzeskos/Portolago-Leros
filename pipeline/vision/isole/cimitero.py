@@ -84,7 +84,7 @@ def scene(view=None):
     s = stage.Stage(AT, TURN, title="Temenia cemetery")
     town.plants()["cypress"] = cypress.make(4)
     inner = view == "chapel"
-    eye = (-2.05, 31.2) if inner else (-5.6, -15.5)
+    eye = (-2.25, 38.2) if inner else (-6.40, -15.5)            # the gate's cross stands clear of the cypresses, and of the cross behind it
     aim = (0.0, IN + 1.0) if inner else (0.1, 0.0)
     s.face(eye, aim, 62)
     plot = Polygon([(-HALF, -1.3), (HALF, -1.3), (HALF, FAR), (-HALF, FAR)])
@@ -152,8 +152,22 @@ def scene(view=None):
         b.soft.cube(sx * 1.05 - 0.003, IN + 2.283, top + 1.62, sx * 1.05 + 0.003, IN + 3.33, top + 2.207, "linen")
     s.put(end(b)[0])
     trees = [(sx * 3.45 + r.uniform(-0.05, 0.05), 7.6 + k * 3.35) for k in range(12) for sx in (-1, 1)]
+    more = [(-9.8, 1.6), (9.8, 1.6), (-13.0, 2.2), (13.0, 2.2), (-6.2, IN + 1.5), (6.2, IN + 1.5), (-9.4, IN + 2.5), (9.4, IN + 2.5)]
     s.plant("cypress", trees, (1.5, 2.3), seed=3)
-    s.plant("cypress", [(-9.8, 1.6), (9.8, 1.6), (-13.0, 2.2), (13.0, 2.2), (-6.2, IN + 1.5), (6.2, IN + 1.5), (-9.4, IN + 2.5), (9.4, IN + 2.5)], (1.7, 2.5), seed=4)
+    s.plant("cypress", more, (1.7, 2.5), seed=4)
+    b = begin("Basins", soil=M.surface("Dug soil", "rocky_gravel", "8d7a61", 0.75, 1.2, 0.012))
+    for x, y in trees + more:                                # each young tree in its watering basin, raked up by hand
+        hit, _ = s.on(x, y)
+        if hit:
+            k = r.uniform(0.85, 1.15)
+            a = [r.uniform(0, 2 * pi) for _ in range(2)]
+            rings = [(0.05, 0.020), (0.24, 0.012), (0.33, 0.055), (0.41, 0.070), (0.50, 0.045), (0.66, -0.05)]
+            turns = np.linspace(0, 2 * pi, 29)
+            p = [[(x + k * q * (1 + 0.09 * sin(2 * w + a[0]) + 0.05 * sin(5 * w + a[1])) * cos(w), y + k * q * (1 + 0.09 * sin(2 * w + a[0]) + 0.05 * sin(5 * w + a[1])) * sin(w), hit.z + h * (1 + 0.35 * sin(3 * w + a[1]))) for w in turns] for q, h in rings]
+            for one, two in zip(p, p[1:]):
+                for j in range(28):
+                    b.soft.face([one[j], two[j], two[j + 1], one[j + 1]], "soil")
+    s.put(end(b)[0])
     s.keep(court, way, walks, *lodges, box(-4.2, IN - 1.8, 4.2, IN + 5), *graves, *[LineString([a, b_]).buffer(0.5) for a, b_, _ in runs], box(-14, -1.7, 14, 0.1))
     s.meadow(40, dense=0.8)
     near = 14 if not inner else 8
@@ -165,7 +179,7 @@ def scene(view=None):
     z = high(*eye)
     lift = 2.6 if inner else 1.7
     return s, dict(main=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=33, day="1938-04-21", hour=15.8, fstop=9),
-                   chapel=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=35, day="1938-04-21", hour=15.0, fstop=8))
+                   chapel=dict(at=(*eye, z + 1.62), to=(*aim, z + 1.62 + lift), lens=25.5, day="1938-04-21", hour=15.0, fstop=8))
 
 
 def coping(o, p, z):

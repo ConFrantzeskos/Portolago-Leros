@@ -88,6 +88,16 @@ class Tree:
         d.inputs[1].default_value = tuple(MEAN[name])
         self.links.new(socket, d.inputs[0])
         out = d.outputs[0]
+        if MEAN[name][0] > 1.9 * MEAN[name][2]:
+            # In a brown scan a grey stone holds more blue than the average does. Divided by that average it would come out
+            # blue, so what is cooler than the average keeps its light and dark and gives up most of its difference in hue.
+            part, over = self.add("ShaderNodeSeparateColor"), self.add("ShaderNodeMath", operation="SUBTRACT")
+            self.links.new(out, part.inputs[0])
+            self.links.new(part.outputs["Blue"], over.inputs[0])
+            self.links.new(part.outputs["Red"], over.inputs[1])
+            even = self.add("ShaderNodeRGBToBW")
+            self.links.new(out, even.inputs[0])
+            out = self.mix(out, self.mix(out, even.outputs[0], 0.75), self.ramp(over.outputs[0], 0.0, 0.6))
         if keep > 1:
             # Above 1 the scan's own light and dark are pushed further apart.
             grey, g = self.add("ShaderNodeRGBToBW"), self.add("ShaderNodeMath", operation="POWER")
@@ -502,7 +512,17 @@ def timber(name, hexa, rough=0.75, knots=1.0):
     t.link(lay(5.0, 14.0), knot.inputs["Vector"])
     colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
     colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
-    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), t.ramp(knot.outputs["Distance"], 0.17 * knots, 0.09 * knots))
+    # A knot in one place out of three, no two of a size
+    chance, size, there = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMath", operation="MULTIPLY_ADD"), t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(knot, chance.inputs[0], "Color")
+    t.links.new(chance.outputs[1], size.inputs[0])
+    size.inputs[1].default_value, size.inputs[2].default_value = 1.5, 0.75
+    apart = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.link(knot, apart.inputs[0], "Distance")
+    t.links.new(size.outputs[0], apart.inputs[1])
+    t.links.new(t.ramp(apart.outputs[0], 0.17 * knots, 0.09 * knots), there.inputs[0])
+    t.links.new(t.ramp(chance.outputs[0], 0.64, 0.66), there.inputs[1])
+    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), there.outputs[0])
     colour = t.mix(colour, t.mix((0.82, 0.80, 0.77, 1), (1.14, 1.12, 1.07, 1), own), 1.0, "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
@@ -532,7 +552,7 @@ def produce(tag):
     """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
     return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dcb63a", "e8cf5c", 0.42, 0.40), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
                 onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
-                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
+                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=fruit(tag + " artichoke", "6f7f4c", "8c9763", 0.55, 0.3), choke2=fruit(tag + " artichoke, violet", "766a5c", "8a7a78", 0.55, 0.3), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 
 
 def water(name="Sea"):

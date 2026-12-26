@@ -14,7 +14,7 @@ What governs each part
   panel below them, the end of the loading platform, and two ship's boats drawn up behind.
 * The maiolica panel photographed on p. 253: 3 by 4 tiles, crown, shield with the Savoy cross, collar, ribbon with
   the motto FERT and the words REGIA DOGANA. The photograph also shows a pair of fasces beside the shield. They are left out here.
-  The sheet draws a flag on the staff. The staff is left bare.
+  The sheet draws a flag on the staff. The model hangs it there (see dress.py).
 
 Inferred: the corner angle (45 degrees), terrace and canopy depth, everything on the north side, colours, the vestibule,
 the plan of the rooms, the stair and all furniture. A later account says the balcony columns were altered after
@@ -711,7 +711,7 @@ def build(key="customs"):
     trims.slab(uvbox(-2.68, 2.52, -0.82, 4.78), ROOF + 0.78, ROOF + 0.86, "trim")
     iron.turned(*uv(1.5, 3.6), [(0, ROOF), (0.62, ROOF), (0.62, ROOF + 0.9), (0.60, ROOF + 0.92), (0, ROOF + 0.94)], "zinc", 36)
 
-    # Flagstaff on its turned foot, bare.
+    # Flagstaff on its turned foot. dress.py hangs the flag.
     x, y = uv(0, 0.20)
     trims.turned(x, y, [(0, 8.79), (0.26, 8.79), (0.26, 8.95), (0.17, 9.02), (0.13, 9.30), (0.16, 9.36), (0.16, 9.42), (0.09, 9.52), (0.075, 9.95), (0.10, 10.0), (0.10, 10.05), (0, 10.06)], "trim", 28)
     wood.turned(x, y, [(0.05, 10.0), (0.045, 11.5), (0.032, 13.0), (0, 13.0)], "boat", 16)

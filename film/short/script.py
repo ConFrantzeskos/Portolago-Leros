@@ -51,6 +51,7 @@ SEEN = {
     "lago-04": "The town from the water, one line of roofs under the hills. The title.",
     "lago-05": "Lepida. A flying boat comes low over the slip and banks away.",
     "lago-06": "One long rise from the surface of the bay, over the sea wall, to the roofs of the square.",
+    "lago-43": "The ground, at the height of a knee. A cement path ends in a ragged tongue on ploughed red earth, with grass standing up through it.",
     "lago-07": "Straight down on the market in the morning, the shadows longer than the walls are high.",
     "lago-08": "The hotel's arcade, walked through, into the light and out of it.",
     "lago-09": "The square, held still. One car.",
@@ -74,7 +75,7 @@ SEEN = {
     "lago-27": "An officers' villa at night. The wireless is on, the coffee is untouched and a cigarette burns by itself.",
     "lago-28": "THE FIXED FRAME. Sandbags, ammunition boxes, a stretcher. September 1943.",
     "lago-29": "A sprig of basil tied with thread, on the sea wall. A destroyer's morning.",
-    "lago-30": "The bay of the first shot, at noon, with nothing on it.",
+    "lago-30": "The bay of the first shot, later that morning, with nothing on it.",
     "lago-31": "A corridor in the naval hospital.",
     "lago-32": "From the tower, the ridge beyond the town.",
     "lago-33": "The barracks as the sun clears the ridge. A flag comes down.",
@@ -94,8 +95,22 @@ def clock(seconds):
     return f"{int(seconds // 60)}:{int(seconds % 60):02d}"
 
 
+def tally(rows, used):
+    """Write into the table of facts which shots each one now serves. What it says of the page is left alone."""
+    for r in rows:
+        rest = [w.strip() for w in r["used_in"].split(";") if w.strip() and not w.strip().startswith(("shot ", "shots ", "not used"))]
+        shots = sorted(used.get(r["id"], ()))
+        film = [("shots " if len(shots) > 1 else "shot ") + ", ".join(shots)] if shots else []
+        r["used_in"] = "; ".join(film + rest) or "not used"
+    with open(HERE / "facts.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main():
-    facts = {r["id"] for r in csv.DictReader(open(HERE / "facts.csv", encoding="utf-8"))}
+    rows, used = list(csv.DictReader(open(HERE / "facts.csv", encoding="utf-8"))), {}
+    facts = {r["id"] for r in rows}
     now, body, shown = 0.0, [], [s for s in lago.FILM if not s.get("under")]
     for s in shown:
         join = s.get("join", 0)
@@ -107,11 +122,14 @@ def main():
             if kind not in ("title", "date"):
                 missing = [f for f in kind.split() if f not in facts]
                 assert kind.split() and not missing, (s["shot"], missing or "no source given")
+                for f in kind.split():
+                    used.setdefault(f, set()).add(s["shot"][5:])
             body.append(f"  \nCaption, {clock(now + start)} to {clock(now + end)}: *{words}*" + ("" if kind in ("title", "date") else f"  \nFacts: {kind}"))
         now += s["seconds"]
     head = TREATMENT.format(long=clock(now + 10), shots=len(shown))
     end = f"\n### End · {clock(now)} · 10 s\n\nBlack.  \n*{lago.LAST_WORDS}*  \n" + "  \n".join(f"*{x}*" for x in lago.CREDITS) + "\n"
     (HERE / "script.md").write_text(head + "\n## Shots\n" + "\n".join(body) + "\n" + end, encoding="utf-8")
+    tally(rows, used)
     print(clock(now + 10), len(shown))
 
 

@@ -259,6 +259,19 @@ function fillStills(box, stills, skip) {
   box.hidden = false
 }
 
+/* The old photographs and drawings of a building, whole, each with its source. */
+function fillOld(p, box) {
+  const old = JSON.parse($('#originals').textContent)[p.key]
+  if (!old) return
+  const all = old.map(o => ({ large: `archive/${o.file}.jpg`, alt: o.alt, caption: o.caption.replace(/<[^>]*>/g, '') }))
+  box.append(make('h2', {}, 'From the archives'), make('div', { class: 'olds' }, ...old.map((o, i) =>
+    make('figure', { style: `--r:${(o.w / o.h).toFixed(3)};--w:${Math.round(o.w * 1.35)}px` },
+      make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${o.alt}`, onclick: () => view(all, i) },
+        make('img', { class: o.kind, src: `archive/${o.file}${o.w > 900 ? '-900' : ''}.jpg`, ...(o.w > 900 && { srcset: `archive/${o.file}-900.jpg 900w, archive/${o.file}.jpg ${o.w}w`, sizes: '(max-width:820px) 100vw, 60vw' }), width: o.w, height: o.h, alt: o.alt, loading: 'lazy' })),
+      make('figcaption', { html: `${o.caption} ` }, make('a', { class: 'credit', href: o.url, target: '_blank', rel: 'noopener' }, o.credit))))))
+  box.hidden = false
+}
+
 /* Two pictures, one over the other, with a handle to uncover the first. */
 function slider(under, over, a, b, label) {
   const frame = make('div', { class: 'pair-frame' }, under, over, make('b', {}, a), make('b', {}, b), make('i'))
@@ -341,6 +354,7 @@ function openEntry(p) {
   const frame = make('div', { class: p.map ? 'frame' : 'frame low' }, locator(p, 9 / 16, 420))
   const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': 'Drawing and reconstruction' })
   const stills = make('section', { class: 'stills wide', hidden: true, 'aria-label': 'Pictures' })
+  const old = make('section', { class: 'originals wide', hidden: true, 'aria-label': 'From the archives' })
   const sources = p.sources.flatMap(({ text, url }, n) => [n ? '; ' : '', make('a', { href: url, target: '_blank', rel: 'noopener' }, text)])
   const turn = (q, text, art) => make('a', { href: '#' + q.key }, ...[art, make('small', {}, text), make('span', { lang: 'it' }, q.it)])
   const heading = make('h1', { lang: 'it', tabindex: -1 }, p.it)
@@ -365,7 +379,7 @@ function openEntry(p) {
             make('div', {}, make('h2', {}, 'What it rests on'), make('p', {}, p.rests)),
             make('div', {}, make('h2', {}, 'What is inferred'), make('p', {}, p.inferred))),
           make('p', { class: 'sources' }, 'Sources: ', ...sources, '.'))),
-      pair, stills,
+      old, pair, stills,
       make('nav', { class: 'turn wide', 'aria-label': 'Other buildings' }, turn(last, 'Previous', art('left')), turn(next, 'Next', art('right')))))
 
   town.hidden = true
@@ -373,6 +387,7 @@ function openEntry(p) {
   document.title = `${p.it} · Portolago`
   scrollTo(0, 0)
   heading.focus({ preventScroll: true })
+  fillOld(p, old)
   fillPair(p, pair)
   const found = stillsOf(p)
   fillStills(stills, found, fillReel(p, frame, found) === true ? 1 : 0)

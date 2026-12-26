@@ -142,6 +142,10 @@ img.ink{mix-blend-mode:multiply;background:none}
 .pull{text-align:center}
 .pull p{font:400 clamp(28px,3.2vw,58px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .pull p[lang=el]{font-size:clamp(18px,1.5vw,26px);font-style:italic;letter-spacing:0;line-height:1.4;color:var(--red);margin-bottom:.9em}
+/* One line with the page to itself */
+.alone{text-align:center;padding-top:clamp(10px,2vw,40px);padding-bottom:clamp(10px,2vw,40px)}
+.alone p{font:400 clamp(30px,3.4vw,62px)/1.18 var(--serif);letter-spacing:-.018em;text-wrap:balance;max-width:22em;margin:0 auto}
+.alone a{display:inline-block;margin-top:26px;font-size:17px}
 .pull footer{font-size:15px;color:var(--muted);margin-top:20px}
 .dark{background:var(--night);color:var(--ivory);--muted:#a9b5ad;--line:#43534b;padding-top:1px;padding-bottom:clamp(76px,8vw,150px);margin-top:clamp(56px,6.4vw,124px)}
 .dark h2 em{color:var(--glow)}
@@ -359,6 +363,13 @@ img.ink{mix-blend-mode:multiply;background:none}
 .pair-frame b:first-of-type{left:0}
 .pair-frame b:last-of-type{right:0}
 figcaption{font-size:15px;color:var(--muted);margin-top:12px}
+.originals{padding-bottom:clamp(50px,6vw,110px)}
+.originals h2{font-size:clamp(32px,3.2vw,58px);letter-spacing:-.025em;line-height:1.05;margin-bottom:clamp(20px,2vw,34px)}
+.olds{display:flex;flex-wrap:wrap;gap:clamp(30px,3vw,56px) var(--gap);align-items:flex-start}
+.olds figure{flex:var(--r) 1 calc(var(--r)*300px);max-width:min(100%,var(--w),82svh*var(--r))}
+.olds .look{display:block;width:100%;padding:0;cursor:zoom-in}
+.olds img{display:block;width:100%;height:auto}
+.olds figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:13px}
 .stills{padding-bottom:clamp(60px,7vw,130px)}
 .row{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
 .row.n2{grid-template-columns:1fr 1fr}
@@ -432,6 +443,9 @@ dialog svg{width:24px;height:24px}
   .isle text{stroke-width:6px}
   .two-up,.two-up.old{grid-template-columns:1fr;padding-left:0;padding-right:0}
   .two-up.old img.ink{padding:0 var(--edge)}
+  .two-up.keep{grid-template-columns:1fr 1fr;gap:3px}
+  .two-up.keep img{aspect-ratio:4/5}
+  .olds figure{flex-basis:100%;max-width:100%}
   .sheet{padding-left:0;padding-right:0}
   .sheet figcaption{padding:0 var(--edge);text-align:left;text-wrap:pretty}
   .sheet.night{padding:26px 0}

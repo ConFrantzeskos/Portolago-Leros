@@ -227,7 +227,8 @@ def agave(name, seed, high, mats, count=20):
         long = high * (0.86 + 0.18 * t) * r.uniform(0.86, 1.1)
         rise = 0.52 + 0.98 * t ** 0.8 + r.uniform(-0.09, 0.09)
         droop = 0.42 * (1 - t) * r.uniform(-0.5, 1.4)
-        broad = 0.074 * high * (1.05 - 0.45 * t)
+        fold = r.uniform(1.0, 2.1) if t < 0.34 and r.random() < 0.55 else 0.0      # an old outer leaf gives way half-way and hangs
+        broad = 0.090 * high * (1.05 - 0.42 * t)
         out, side = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
         n, rows = 12, []
         p, w = Vector((0, 0, -0.02 + 0.10 * t * high)) + out * 0.04 * high, rise
@@ -241,7 +242,8 @@ def agave(name, seed, high, mats, count=20):
             rows.append([p - side * half + up * cup, p - side * half * 0.55 + up * cup * 0.32, p, p + side * half * 0.55 + up * cup * 0.32, p + side * half + up * cup,
                          p + side * half * 0.55 + up * (cup * 0.32 - thick), p - up * thick * 1.4, p - side * half * 0.55 + up * (cup * 0.32 - thick)])
             p = p + d * (long / n)
-            w -= droop / n * (0.4 + 1.6 * s)
+            p.z = max(p.z, 0.03 * high)
+            w -= droop / n * (0.4 + 1.6 * s) + fold / n * (3.0 if 0.42 < s < 0.75 else 0.15)
         first = len(v)
         for row in rows:
             v.extend(row)

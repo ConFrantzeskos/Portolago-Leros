@@ -412,7 +412,7 @@ class House:
         """An open shop with its front and fittings, or one with the shutter down."""
         self.hole(s, z, w, h)
         p, b = self.path, self.b
-        b.block(p, s - w / 2, s + w / 2, -0.05, z, 0.02, -T - 0.02, "step")
+        b.block(p, s - w / 2, s + w / 2, -0.05, z + 0.006, 0.02, -T - 0.02, "step")      # a lip above the floor and the wall, so that no two faces share a height
         if down < 0.99:
             door = door if door is not None else self.rnd.choice((-1, 1))
             shopfront(b, self.g, p, s, z, w, h, self.rnd, mat or self.joinery, d=deep, door=door, blind=blind)
@@ -986,6 +986,7 @@ def fit(st):
         for o in room(trade, w, d, h, st.group, sill=0.55, door=door, way=leaf + 0.12, seed=k):
             o.matrix_world = place @ o.matrix_world
             o.name = f"S • {trade} {k} • {o.name}"
+            o["trade"], o["front"], o["door"], o["leaf"], o["wall"] = trade, w - 0.9, door, leaf, T + 0.01
     # The lamps in the shops are lit. One soft panel under each ceiling stands for the globes, unseen itself.
     v, f = [], []
     for trade, place, w, d, h, door, leaf in st.rooms:

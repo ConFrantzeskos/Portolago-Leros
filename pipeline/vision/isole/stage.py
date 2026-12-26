@@ -264,17 +264,18 @@ class Stage:
         for (q, z, ease, kind, rough), d in zip(self.levels, away):
             wild = np.minimum(wild, smooth((d - 0.5 * ease) / (2.5 * ease + 8)) if z is not None or kind != "trod" else 0.25 + 0.75 * smooth((d + 1.0) / 6.0))
         h, d0, rock, slope = self.natural(x, y, wild)
+        import shore
+        stray = 0.62 * shore.noise(x, y, 2.7, 3, 0.55, False, 23)         # feet do not keep to a line, and grass comes back unevenly
         for (q, z, ease, kind, rough), d in zip(self.levels, away):
             if z is not None:
                 k = 1 - smooth(d / max(ease, 1e-6))
                 to = z(x, y) if callable(z) else z
                 if rough:
-                    import shore
                     to = to + rough * (0.8 * shore.noise(x, y, 5.0, 3, 0.45, False, 21) + 0.25 * shore.noise(x, y, 0.7, 3, 0.5, False, 22))
                 h = h * (1 - k) + to * k
                 rock = np.maximum(rock * (1 - k), k if kind == "crag" else 0)
             if kind == "trod":
-                trod = np.maximum(trod, 1 - smooth((d + 0.5) / 3.0))
+                trod = np.maximum(trod, 1 - smooth((d + stray + 0.5) / 3.0))
             built |= (d < 0.4) & (kind == "built")
         for q, z, fall in self.deep:
             d = self.around(q, x, y, 3.0)

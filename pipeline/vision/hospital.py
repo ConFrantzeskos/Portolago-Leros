@@ -726,36 +726,93 @@ AGAVES = [(-10.48, -42.58, 0.62, 1), (-7.78, -41.77, 0.68, 2), (-5.22, -40.54, 0
           (6.75, -55.0, 1.42, 9), (-2.0, -48.7, 0.55, 10), (11.4, -39.2, 0.9, 11), (18.2, -39.3, 1.05, 12), (21.6, -46.2, 1.25, 13), (15.6, -46.4, 0.7, 14), (27.8, -39.4, 0.8, 15), (9.3, -44.0, 0.45, 16)]
 
 
+def dug(x, y):
+    """Height of the garden's earth above LOW: raked and trodden, heaped along the lines of stones, and dug out round each plant."""
+    n = lambda k, a, b: np.sin(x * k + a + 1.7 * np.sin(y * k * 0.61 + b)) * np.sin(y * k * 1.13 + b + 1.3 * np.sin(x * k * 0.53 + a))
+    z = 0.020 + 0.016 * n(0.9, 0.4, 2.0) + 0.010 * n(2.7, 1.9, 0.3) + 0.011 * n(7.1, 4.0, 1.1) + 0.008 * n(17.3, 2.2, 5.0)
+    for points in STONES:
+        near = np.full(np.shape(x), 9.0)
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            dx, dy = bx - ax, by - ay
+            s = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1)
+            near = np.minimum(near, np.hypot(x - ax - s * dx, y - ay - s * dy))
+        near = near + 0.07 * n(3.1, 0.7, 3.3)
+        z = z + 0.085 * (1 + 0.45 * n(1.9, 2.6, 0.9)) * np.exp(-(near / 0.24) ** 2)
+    for px, py, r in [(t[0], t[1], 0.55) for t in TREES] + [(a[0], a[1], 0.26 + 0.34 * a[2]) for a in AGAVES]:
+        q = np.hypot(x - px, y - py) / r + 0.14 * n(4.3, px, py)
+        z = z - 0.085 * np.exp(-(q / 0.72) ** 4) + 0.050 * np.exp(-((q - 1.12) / 0.26) ** 2)
+    return z
+
+
+def earth(o, walk):
+    """The bare earth itself, in a mesh of 9 cm, its edges carried down under the ground round it."""
+    x0, x1, y0, y1, step = -35.6, 35.6, -58.5, -38.3, 0.09
+    nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
+    x, y = np.meshgrid(np.linspace(x0, x1, nx), np.linspace(y0, y1, ny))
+    edge = np.minimum(np.minimum(x - x0, x1 - x), y - y0) / 1.6
+    ease = np.clip(edge, 0, 1) ** 2 * (3 - 2 * np.clip(edge, 0, 1))
+    z = LOW + dug(x, y) * ease - 0.06 * (1 - ease)
+    grid = np.arange(nx * ny).reshape(ny, nx)
+    faces = np.stack([grid[:-1, :-1], grid[:-1, 1:], grid[1:, 1:], grid[1:, :-1]], -1).reshape(-1, 4)
+    me = bpy.data.meshes.new("Forecourt • earth")
+    me.from_pydata(np.stack([x, y, z], -1).reshape(-1, 3).tolist(), [], faces.tolist())
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.materials.append(M.surface("Garden earth", "rocky_gravel", "b7a488", keep=1.15, relief=1.5, height=0.022, dust=0))
+    ob = bpy.data.objects.new("Forecourt • earth", me)
+    o.group.objects.link(ob)
+    return ob
+
+
 def forecourt(o):
     """The path along the front and the lines of stones in the bare earth before it."""
     rnd = random.Random(36)
+    high = lambda x, y: LOW + float(dug(np.float64(x), np.float64(y)))
     walk = Polygon([(-29.5, -34.60), (WEST + 0.05, -34.60), (WEST + 0.05, -31.2), (EAST - 0.05, -31.2), (EAST - 0.05, -32.25), (31.0, -32.25), (31.0, -38.10), (9.5, -38.25), (5.2, -38.60), (1.66, -39.25), (-1.88, -40.30), (-5.42, -41.35), (-8.0, -42.4), (-12.0, -43.4), (-29.5, -44.6)])
-    o.floors.slab(walk, LOW - 0.3, LOW + 0.035, "walk")
+    o.floors.slab(walk, LOW - 0.3, LOW + 0.075, "walk")
+    earth(o, walk)
     for points in STONES:
         line, s = LineString(points), 0.0
         while s < line.length - 0.05:
-            wide = 0.07 + 0.17 * rnd.random() ** 1.5
+            wide = 0.10 + 0.19 * rnd.random() ** 1.7
             p, q = line.interpolate(s + wide / 2), line.interpolate(s + wide / 2 + 0.02)
-            if rnd.random() > 0.09:                      # a stone is missing here and there
+            if rnd.random() > 0.05:                      # a stone is missing here and there
                 a = np.arctan2(q.y - p.y, q.x - p.x) + rnd.uniform(-0.45, 0.45)
-                rough_stone(o.trims, p.x + rnd.gauss(0, 0.022), p.y + rnd.gauss(0, 0.022), a, wide * 1.08, wide * rnd.uniform(0.55, 0.95), wide * rnd.uniform(0.22, 0.55), rnd)
-            s += wide * rnd.uniform(0.90, 1.25)
+                sx, sy = p.x + rnd.gauss(0, 0.026), p.y + rnd.gauss(0, 0.026)
+                rough_stone(o.trims, sx, sy, a, wide * 1.10, wide * rnd.uniform(0.55, 0.92), wide * rnd.uniform(0.36, 0.68), rnd, high(sx, sy) - 0.16 * wide * rnd.random())
+            s += wide * rnd.uniform(0.78, 1.08)
+    # Small stones that worked up out of the ground and were left
+    for _ in range(1500):
+        sx, sy, wide = rnd.uniform(-33, 33), rnd.uniform(-56.5, -39.4), 0.016 + 0.05 * rnd.random() ** 3
+        rough_stone(o.trims, sx, sy, rnd.uniform(0, 3.1), wide * 1.2, wide * 0.9, wide * 0.55, rnd, high(sx, sy) + 0.004, 7, 3, 0.012)
     # Low tufts on the bare earth, thickest along the stones
     for points in STONES:
         line = LineString(points)
         for _ in range(int(line.length / 2.2)):
             p = line.interpolate(rnd.uniform(0, line.length))
-            o.border(Point(p.x + rnd.gauss(0, 0.4), p.y + rnd.gauss(0, 0.4)).buffer(rnd.uniform(0.10, 0.30)), LOW, dense=16.0, tall=(0.04, 0.13))
+            x, y = p.x + rnd.gauss(0, 0.4), p.y + rnd.gauss(0, 0.4)
+            o.border(Point(x, y).buffer(rnd.uniform(0.10, 0.30)), high(x, y) - 0.01, dense=16.0, tall=(0.04, 0.13))
+    for _ in range(420):                                 # weeds come up everywhere, thinly
+        x, y = rnd.uniform(-33, 33), rnd.uniform(-56.5, -39.4)
+        o.border(Point(x, y).buffer(rnd.uniform(0.05, 0.16)), high(x, y) - 0.012, dense=70.0, tall=(0.02, 0.08))
+    # Last year's grass, dead and thin
+    for _ in range(2600):
+        x, y, tall = rnd.uniform(-33, 33), rnd.uniform(-57.0, -39.4), rnd.uniform(0.03, 0.14)
+        z = high(x, y) - 0.008
+        for _ in range(rnd.randint(5, 13)):
+            a, lean, l = rnd.uniform(0, 2 * pi), rnd.uniform(0.1, 1.3), tall * rnd.uniform(0.6, 1.2)
+            q, w = (x + rnd.gauss(0, 0.022), y + rnd.gauss(0, 0.022)), rnd.uniform(0.0012, 0.0026)
+            up, out = l * cos(lean), l * sin(lean)
+            o.green.face([(q[0] - sin(a) * w, q[1] + cos(a) * w, z), (q[0] + sin(a) * w, q[1] - cos(a) * w, z), (q[0] + cos(a) * out, q[1] + sin(a) * out, z + up)], "straw")
     # Two vats and a cask by the wall, as in the photograph
     for x, y, r, h in ((-4.62, -31.75, 0.43, 1.05), (-3.60, -31.62, 0.31, 0.88), (-5.62, -31.66, 0.33, 0.78)):
-        customs.barrel(o.wood, x, y, LOW + 0.03, r, h)
+        customs.barrel(o.wood, x, y, LOW + 0.07, r, h)
     # The wooden post at the west end
     o.iron.turned(-9.16, -42.18, [(0.0, LOW - 0.1), (0.085, LOW - 0.1), (0.062, 5.05), (0.0, 5.12)], "post", 14)
 
 
-def rough_stone(b, x, y, a, long, wide, high, rnd, n=11, m=5):
+def rough_stone(b, x, y, a, long, wide, high, rnd, low=LOW, n=11, m=5, sunk=0.05):
     """A field stone, half sunk: a lumpy dome with a few flat breaks."""
-    cuts = [(rnd.uniform(0, 2 * pi), rnd.uniform(0.62, 0.95)) for _ in range(4)]
+    cuts = [(rnd.uniform(0, 2 * pi), rnd.uniform(0.55, 0.93)) for _ in range(6)]
     rows = []
     for j in range(m + 1):
         t = pi / 2 * j / m
@@ -766,7 +823,7 @@ def rough_stone(b, x, y, a, long, wide, high, rnd, n=11, m=5):
             for c, d in cuts:
                 r = min(r, d / max(cos(w - c), 1e-3)) if cos(w - c) > 0.2 else r
             u, v = r * long / 2 * cos(w), r * wide / 2 * sin(w)
-            row.append((x + u * cos(a) - v * sin(a), y + u * sin(a) + v * cos(a), LOW - 0.05 + (high + 0.05) * sin(t) ** 0.8 * (1 + 0.28 * cos(w - cuts[2][0]) * cos(t))))
+            row.append((x + u * cos(a) - v * sin(a), y + u * sin(a) + v * cos(a), low - sunk + (high + sunk) * sin(t) ** 0.8 * (1 + 0.28 * cos(w - cuts[2][0]) * cos(t))))
         rows.append(row)
     for j in range(m):
         for i in range(n):
@@ -779,19 +836,19 @@ def trees(group):
     out = []
     for x, y, crown, stems, seed in TREES:
         ob = tamarisk.tree("Forecourt • tamarisk", seed, (bark, plume), crown, stems=stems, early=stems == 1)
-        ob.data.transform(Matrix.Translation((x, y, LOW)))
+        ob.data.transform(Matrix.Translation((x, y, LOW + float(dug(np.float64(x), np.float64(y))) - 0.015)))
         out.append(ob)
     # The bicycles that lean on the base beside the steps
     for x, turn, lady, colour, steer, lean in ((4.15, 4, False, "1b1c1d", 24, -13), (4.75, 176, False, "2f3331", -31, 13), (7.45, 3, False, "1b1c1d", -18, -12)):
         for ob in life.bicycle(lady, colour, steer, lean, None):
             ob.name = "Forecourt • bicycle"
-            ob.data.transform(Matrix.Translation((x, -31.18 - (0.10 if turn < 90 else 0.34), LOW + 0.036)) @ Matrix.Rotation(turn * pi / 180, 4, "Z"))
+            ob.data.transform(Matrix.Translation((x, -31.18 - (0.10 if turn < 90 else 0.34), LOW + 0.076)) @ Matrix.Rotation(turn * pi / 180, 4, "Z"))
             out.append(ob)
     skin, thorn = tamarisk.flesh(), M.paint("Agave thorn", "3a2f26", 0.6)
     for x, y, high, seed in AGAVES:
         ob = tamarisk.agave("Forecourt • agave", seed, high, (skin, thorn), 13 + int(9 * high))
         ob.data.transform(Matrix.Rotation(seed * 1.7, 4, "Z"))
-        ob.data.transform(Matrix.Translation((x, y, LOW)))
+        ob.data.transform(Matrix.Translation((x, y, LOW + float(dug(np.float64(x), np.float64(y))) - 0.015)))
         out.append(ob)
     for ob in out:
         group.objects.link(ob)
@@ -1090,8 +1147,8 @@ def build(key="hospital"):
                 path=M.surface("Court gravel", "stadium_limestone_gravel_floor", "cbb896"),
                 tile=M.plaster("Pale parapet edge", "ddd4c0", 0.8, 0.5, 0), base=M.plaster("Pale base render", "ddd3bd", dust=0.6),
                 cross=M.paint("Red cross red", "9c2a22", 0.5), chalk=M.paint("White enamel", "ece8de", 0.4), laurel=M.paint("Bronzed laurel", "4d5a3a", 0.5, 0.2),
-                rough=M.stone("Whitened garden stones", "d9d2c4", "aa9f8a", rough=0.9), walk=M.surface("Rolled path", "stadium_limestone_gravel_floor", "cfc2a8"), post=M.timber("Tarred post", "4b3d31", 0.8),
-                shutter=M.paint("Shutter green", "66705f", 0.5), cask=M.boards("Cask staves", hexa="7a6248", rough=0.75))
+                rough=M.stone("Garden stones", "c3b8a4", "8d8270", rough=0.95), walk=M.surface("Rolled path", "stadium_limestone_gravel_floor", "cfc2a8"), post=M.timber("Tarred post", "4b3d31", 0.8),
+                shutter=M.paint("Shutter green", "66705f", 0.5), straw=M.paint("Dry grass", "b9a878", 0.9), cask=M.boards("Cask staves", hexa="7a6248", rough=0.75))
     o = Works("Infermeria della Marina", mats)
     middle(o)
     court_bay(o)

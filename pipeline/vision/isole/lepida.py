@@ -43,6 +43,7 @@ LIFT = 1.3
 FIRST, SECOND, SIDE, UPPER, TERRACE, GROUND, FLOOR = 1.60, 3.04, 4.48, 5.92, 8.16, 9.65, 13.86
 DOOR = TERRACE + 0.72
 RISE, TREAD = 0.16, 0.32
+LEVEL = 5.73                                       # under the coping of the side landings, 5.86 at its top
 # Across: half the wings, half the centre bay, the inner edge of the loggias
 WING, BAY, INNER = 13.30, 5.23, 4.66
 DEEP, OUT, LOGGIA = 8.6, 0.45, 2.60          # depth of the house, how far the centre stands forward, and the loggias
@@ -70,30 +71,37 @@ def ball(b, x, y, z, r=0.24, mat="cap", foot=0.30):
     b.turned(x, y, [(r * cos(a), c + r * sin(a)) for a in [-1.15 + (1.15 + pi / 2) * k / 16 for k in range(17)]], mat, 36)
 
 
-def lamp(b, x, y, z, k=1.0, turn=0):
-    """An iron standard on four splayed legs, a lattice shaft, and three opal globes, the middle one higher."""
-    def bar(p, q, r):
-        b.tube([(x + a[0] * k, y + a[1] * k, z + a[2] * k) for a in (p, q)], r * k, "iron", 8)
-    b.slab(box(x - 0.27 * k, y - 0.27 * k, x + 0.27 * k, y + 0.27 * k), z, z + 0.05 * k, "iron")
-    n = 0.075
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            b.tube([(x + sx * k * (n + 0.17 * (1 - t) ** 2.4), y + sy * k * (n + 0.17 * (1 - t) ** 2.4), z + k * (0.05 + 0.36 * t)) for t in [i / 7 for i in range(8)]], 0.016 * k, "iron", 8)
-            bar((sx * n, sy * n, 0.41), (sx * n, sy * n, 1.42), 0.013)
-    for h in (0.41, 0.56, 0.71, 0.86, 1.01, 1.16, 1.31, 1.42):
-        for a, c in (((-n, -n), (n, -n)), ((n, -n), (n, n)), ((n, n), (-n, n)), ((-n, n), (-n, -n))):
-            bar((*a, h), (*c, h), 0.008)
-    b.slab(box(x - 0.12 * k, y - 0.12 * k, x + 0.12 * k, y + 0.12 * k), z + 1.42 * k, z + 1.46 * k, "iron")
-    b.turned(x, y, [(0.11 * k, z + 1.46 * k), (0.045 * k, z + 1.50 * k), (0.035 * k, z + 1.66 * k), (0.07 * k, z + 1.69 * k), (0.07 * k, z + 1.72 * k)], "iron", 20)
-    ends = [(0.0, 1.84)]
+def lamp(b, x, y, z, k=1.0):
+    """The iron standard of 1933, read off the print at a centimetre to the pixel: a flat frame of three uprights, 24 cm across, with nested
+    chevrons at the head and the foot, a thin bar for the ladder, and three opal globes, the middle one higher. The frame is doubled front to
+    back (inferred), as the print shows only its face."""
+    def bar(p, q, r=0.0075, d=(-0.04, 0.04)):
+        for v in d:
+            b.tube([(x + a[0] * k, y + v * k, z + a[1] * k) for a in (p, q)], r * k, "iron", 8)
+    b.slab(box(x - 0.29 * k, y - 0.10 * k, x + 0.29 * k, y + 0.10 * k), z, z + 0.018 * k, "iron")
+    for u in (-0.115, 0.0, 0.115):
+        bar((u, 0.0 if u == 0 else 0.17), (u, 1.51), 0.010)
+    for i in range(5):
+        foot, head = 0.30 - 0.064 * i, 1.19 + 0.062 * i
+        for s in (-1, 1):
+            bar((0, foot), (s * foot * 0.92, 0.012))
+            bar((0, head), (s * (1.51 - head) * 0.95, 1.51))
+    for h in (0.30, 0.417, 0.685, 0.80, 0.91, 1.11, 1.20):
+        bar((-0.115, h), (0.115, h), 0.0065)
+        for u in (-0.115, 0.115):                         # the ties from the front frame to the back
+            b.tube([(x + u * k, y - 0.04 * k, z + h * k), (x + u * k, y + 0.04 * k, z + h * k)], 0.0065 * k, "iron", 6)
+    for u in (-0.0575, 0.0575):                           # the closer panel in the middle
+        for s in (-1, 1):
+            bar((u - 0.0575, 1.01 - s * 0.10), (u + 0.0575, 1.01 + s * 0.10), 0.0065)
+    bar((-0.30, 0.995), (0.30, 0.995), 0.008, (0.0,))
     for s in (-1, 1):
-        b.tube([(x + s * k * a, y, z + k * h) for a, h in ((0.05, 1.44), (0.17, 1.38), (0.29, 1.39), (0.36, 1.46), (0.36, 1.52))], 0.017 * k, "iron", 10)
-        b.tube([(x + s * k * a, y, z + k * h) for a, h in ((0.07, 1.20), (0.16, 1.24), (0.19, 1.32), (0.14, 1.36))], 0.010 * k, "iron", 8)
-        b.turned(x + s * 0.36 * k, y, [(0.03 * k, z + 1.50 * k), (0.075 * k, z + 1.54 * k), (0.075 * k, z + 1.56 * k)], "iron", 20)
-        ends.append((s * 0.36, 1.67))
-    for dx, h in ends:
-        r = 0.127 * k
-        b.turned(x + dx * k, y, [(r * cos(a), z + h * k + r * sin(a)) for a in [-1.2 + (1.2 + pi / 2) * i / 14 for i in range(15)]], "milk", 30)
+        b.turned(x + s * 0.30 * k, y, [(0, z + 0.978 * k), (0.015 * k, z + 0.995 * k), (0, z + 1.012 * k)], "iron", 12)
+        bar((s * 0.10, 1.515), (s * 0.012, 1.70), 0.009)
+    b.slab(box(x - 0.32 * k, y - 0.055 * k, x + 0.32 * k, y + 0.055 * k), z + 1.505 * k, z + 1.528 * k, "iron")
+    for dx, low, mid in ((0.0, 1.69, 1.83), (-0.295, 1.528, 1.70), (0.295, 1.528, 1.70)):
+        r, c = 0.118 * k, x + dx * k
+        b.turned(c, y, [(0.018 * k, z + low * k), (0.018 * k, z + (mid - 0.135) * k), (0.062 * k, z + (mid - 0.118) * k), (0.062 * k, z + (mid - 0.092) * k)], "iron", 20)
+        b.turned(c, y, [(r * cos(a), z + mid * k + r * sin(a)) for a in [-1.2 + (1.2 + pi / 2) * i / 14 for i in range(15)]], "milk", 30)
 
 
 def moulded(o, path, z, out, high, mat="trim", s0=0.0, s1=None):
@@ -335,6 +343,7 @@ def stair():
     clear, thick = 2.50, 0.64
     front, rear = -20.40, -18.40                   # the walls in front of the side flights and behind them
     foot = -29.90
+    mid = 5.70                                     # how far out the middle wall reaches on either hand
     # Two flights up the middle
     one, two = foot + 10 * TREAD, -24.40 + 9 * TREAD
     steps(o.floors, -clear, y(one - TREAD), clear, y(one), "y0", RISE, TREAD, 9, "step", 0.025, 0.0)
@@ -373,34 +382,38 @@ def stair():
         lamp(o.iron, xm, y(at), z + 0.20, 1.0)
 
         # The side flight, out to a landing and back.
-        inner, far, end_ = clear + thick, clear + thick + 8 * TREAD - 0.06, 10.95
+        # Its coping is one straight line on the print, on both hands, from the cheek to 6.65 m out and 5.86 m up, where it turns level.
+        # The banners lie over that corner. The flight behind runs steeper, and a stone ball ends its wall at 5.97 m.
+        inner, far, end_, back = clear + thick, 6.12, 10.95, mid - 0.06
         tread = (far - inner) / 8
         for i in range(8):
             a, b = sorted((k * (inner - 0.02 + i * tread), k * (inner + (i + 1) * tread)))
             o.floors.slab(box(a, y(front + 0.3), b, y(rear)), 0.5, SECOND + RISE * (i + 1), "step")
         a, b = sorted((k * far, k * end_))
         o.floors.slab(box(a, y(front + 0.3), b, y(rear + 2.0)), 0.5, SIDE, "step")
+        a, b = sorted((k * back, k * (far + 0.02)))
+        o.floors.slab(box(a, y(rear + 0.3), b, y(rear + 2.0)), 0.5, SIDE - 0.004, "step")
         a, b = sorted((k * clear, k * inner))
         o.floors.slab(box(a, y(front + 0.24), b, y(rear)), 0.5, SECOND, "step")
         wall = Path.poly([(k * inner, y(front)), (k * end_, y(front))] if k > 0 else [(k * end_, y(front)), (k * inner, y(front))])
         s = (lambda x: abs(x) - inner) if k > 0 else (lambda x: end_ - abs(x))
-        line = [(s(inner), 4.24), (s(5.50), 5.36), (s(end_), 5.36)]
+        line = [(s(inner), 4.24), (s(6.65), LEVEL), (s(end_), LEVEL)]
         line.sort()
         o.walls.panel(wall, Polygon([(0, -0.6), (wall.length, -0.6), *line[::-1]]), 0.0, -0.32, "ashlar", "ashlar", "ashlar", "ashlar")
         sloped(o, wall, line, 0.32)
         edge = Path.poly([(k * end_, y(front)), (k * end_, y(rear + 2.0))] if k > 0 else [(k * end_, y(rear + 2.0)), (k * end_, y(front))])
-        o.walls.wall(edge, 0.32, -0.6, 5.36, (), "ashlar", back="ashlar", ends=(0.32, 0) if k > 0 else (0, 0.32))
-        sloped(o, edge, [(0, 5.36), (edge.length, 5.36)], 0.32)
-        for x in (5.72, end_ - 0.42):
-            o.trims.slab(box(k * x - 0.27, y(front) - 0.06, k * x + 0.27, y(front) + 0.40), 5.2, 5.55, "cap")
-            ball(o.trims, k * x, y(front) + 0.17, 5.55, 0.23, "cap", 0.24)
+        o.walls.wall(edge, 0.32, -0.6, LEVEL, (), "ashlar", back="ashlar", ends=(0.32, 0) if k > 0 else (0, 0.32))
+        sloped(o, edge, [(0, LEVEL), (edge.length, LEVEL)], 0.32)
+        for x, v, foot_, r in ((mid + 0.27, rear, 5.70, 0.21), (end_ - 0.42, front, LEVEL + 0.12, 0.25)):
+            o.trims.slab(box(k * x - 0.27, y(v) - 0.06, k * x + 0.27, y(v) + 0.40), SIDE - 0.1 if v == rear else LEVEL - 0.2, foot_, "cap")
+            ball(o.trims, k * x, y(v) + 0.17, foot_, r, "cap", 0.24)
         # and back up behind the middle wall
         for i in range(8):
-            a, b = sorted((k * (far - (i + 1) * tread), k * (far - i * tread + 0.02)))
+            a, b = sorted((k * (back - (i + 1) * (back - inner) / 8), k * (back - i * (back - inner) / 8 + 0.02)))
             o.floors.slab(box(a, y(rear + 0.3), b, y(rear + 2.0)), 0.5, SIDE + RISE * (i + 1), "step")
     # The middle wall: a doorway and two slits.
-    half, face = clear + 0.32, Path.poly([(-far, y(rear)), (far, y(rear))])
-    c = far
+    half, face = clear + 0.32, Path.poly([(-mid, y(rear)), (mid, y(rear))])
+    c = mid
     holes = [rect(c, SECOND, 1.24, 2.26), *(rect(c + k * 1.78, 3.90, 0.54, 1.45) for k in (-1, 1))]
     cap = [(0, 5.52), (c - half, 6.84), (c + half, 6.84), (2 * c, 5.52)]
     o.walls.panel(face, Polygon([(0, 0.5), (2 * c, 0.5), *cap[::-1]]).difference(unary_union(holes)), 0.0, -0.34, "ashlar", "ashlar", "ashlar", "ashlar")
@@ -450,9 +463,9 @@ def dress(s):
     at = lambda x, y: (c * x - d * (y - WALL), WALL + d * x + c * (y - WALL))
     # On the landings: five metres and a quarter by three, tied to the coping. The inner corner follows the coping down.
     x, y = at(-10.88, -20.45)
-    s.put([banners.hang("savoy", 5.30, 3.02, 3, slope=(4.95, 0.10), name="Banner, left landing")], x, y, LIFT + 5.47, turn=1.5)
-    x, y = at(5.55, -20.45)
-    s.put([banners.hang("savoy", 5.30, 3.02, 8, lead=(1.75, 0.72, 0.55), name="Banner, right landing")], x, y, LIFT + 5.47, turn=1.5)
+    s.put([banners.hang("savoy", 5.30, 3.02, 3, slope=(4.23, 0.46), name="Banner, left landing")], x, y, LIFT + 5.85, turn=1.5)
+    x, y = at(5.36, -20.45)
+    s.put([banners.hang("savoy", 5.30, 3.02, 8, lead=(1.29, 0.55, 0.55), name="Banner, right landing")], x, y, LIFT + 5.85, turn=1.5)
     for k, seed in ((-1, 5), (1, 6)):                             # over the arches of the wings
         s.put([banners.hang("savoy", 4.23, 2.62, seed, slack=0.8, name=f"Banner, wing {k}")], k * 9.04 - 2.115 + (0.33 if k < 0 else -0.05), -LOGGIA - 0.27, LIFT + 14.27)
     x, y = at(-0.86, -18.46)
@@ -472,6 +485,12 @@ def crag(x, y):
     import shore
     up = np.clip((y + 29.0 + 0.10 * np.clip(x - 14, 0, 20)) / 7.5, 0, 1) ** 0.9 * (1 + 0.05 * np.clip(x - 11, 0, 20))
     return LIFT + 0.05 + up * (1.35 + 0.35 * shore.noise(x, y, 3.4, 3, 0.5, False, 31)) + 0.10 * shore.noise(x, y, 0.9, 3, 0.5, False, 32) * (0.3 + up)
+
+
+def bank(x, y):
+    """The pale broken rock behind the side landings, up to the foot of the terrace wall."""
+    import shore
+    return LIFT + 5.25 + 1.9 * np.clip((y + 16.4) / 7.0, 0, 1) ** 0.8 + 0.42 * shore.noise(x, y, 2.3, 3, 0.5, False, 33) + 0.13 * shore.noise(x, y, 0.7, 3, 0.5, False, 34)
 
 
 # The great rounded rocks beside the stair, read off the photograph of 1933: where each lies, how high its head stands above the street
@@ -503,6 +522,8 @@ def scene(view=None):
     s.level(box(-44, -20.5, -11.3, -14.5), LIFT + 4.75, 2.6)
     s.level(box(-11, -20.0, 11, -13.0), LIFT + 3.2, 1.0)
     s.level(box(-WIDE - 0.2, WALL - 1.2, WIDE + 0.2, WALL + 0.1), LIFT + 6.6, 3.0)
+    for k in (-1, 1):
+        s.level(box(min(k * 3.4, k * 13.0), -16.2, max(k * 3.4, k * 13.0), WALL - 0.1), bank, 1.2, "crag")
     s.level(box(-WIDE + 0.2, WALL + 0.3, WIDE - 0.2, 13.5), LIFT + TERRACE - 0.35, 1.5)
     s.level(Polygon([(3.3, -29.3), (46, -29.6), (46, -22), (27, -18), (18, -15), (11.4, -15), (11.3, -20.4), (3.3, -20.6)]), crag, 1.6, "crag")
     s.level(Polygon([(-150, -56.2), (20, -56.6), (87, -39.4), (87, -30), (12, -29.4), (3.2, -29.8), (3.2, -20.1), (-3.2, -20.3), (-11.1, -20.5), (-11.2, -20.7), (-150, -20.7)]), LIFT, 0.3, "trod", rough=0.02)
@@ -521,6 +542,7 @@ def scene(view=None):
     s.keep(box(3.0, -29.6, 15.5, -20.0))                         # nothing tall in front of the landing wall
     s.boulders([(-10.5, -14.0), (-6.0, -13.0), (-4.2, -11.5)], 26, (0.5, 1.5), 1.8, "boulder", seed=6)
     s.boulders([(4.2, -11.5), (7.0, -13.0), (12.0, -14.0), (16.5, -14.5)], 26, (0.5, 1.4), 1.8, "boulder", seed=7)
+    s.keep(box(-13.0, -21.0, 13.0, WALL))                        # on the print it is bare
     s.scatter("rock", 900, 14, 90, (0.25, 0.9), gather=0.9, name="Ledges", lowest=LIFT + 1.5, seed=2)
     s.scatter("lentisk", 1100, 20, 75, (0.8, 2.3), gather=0.5, name="Lentisk", lowest=LIFT + 1.5, seed=3)
     s.scatter("heath", 2600, 18, 80, (0.3, 0.8), gather=0.5, name="Heath", lowest=LIFT + 1.2, seed=4)

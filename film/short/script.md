@@ -1,6 +1,6 @@
 # Portolago
 
-*A short film about Portolago, now Lakki, on Leros. 6:31, 42 shots, 24 fps, 1920 × 1080. Italian, Greek and English captions, no voice.*
+*A short film about Portolago, now Lakki, on Leros. 6:31, 43 shots, 24 fps, 1920 × 1080. Italian, Greek and English captions, no voice.*
 
 ## Treatment
 
@@ -81,112 +81,117 @@ Facts: F10
 Caption, 0:54 to 1:00: *He promised “a small town, military in character, but pleasant and smiling.”*  
 Facts: F11
 
-### 07 · 1:01 · 11 s
+### 43 · 1:01 · 8 s
+
+The ground, at the height of a knee. A cement path ends in a ragged tongue on ploughed red earth, with grass standing up through it.  
+Hour: 7:42. Lens: 50 mm.
+  
+Caption, 1:01 to 1:08: *One local account says farmers were paid to carry cement on to the fields they had lost.*  
+Facts: F112
+
+### 07 · 1:09 · 11 s
 
 Straight down on the market in the morning, the shadows longer than the walls are high.  
 Hour: 7:42. Lens: 35 mm.
   
-Caption, 1:02 to 1:10: *Rodolfo Petracco and Armando Bernabiti designed most of it. The first buildings opened in November 1933.*  
+Caption, 1:10 to 1:18: *Rodolfo Petracco and Armando Bernabiti designed most of it. The first buildings opened in November 1933.*  
 Facts: F14 F77
 
-### 08 · 1:11 · 10 s
+### 08 · 1:19 · 10 s
 
 The hotel's arcade, walked through, into the light and out of it.  
 Hour: 9:24. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 1:12 to 1:20: *The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. Nineteen rooms, six baths, a billiard room.*  
+Caption, 1:20 to 1:28: *The hotel opened on 21 April 1938, which Fascist Italy kept as the birthday of Rome. Nineteen rooms, six baths, a billiard room.*  
 Facts: F26
 
-### 09 · 1:21 · 7 s
+### 09 · 1:29 · 7 s
 
 The square, held still. One car.  
 Hour: 9:42. Lens: 27 mm.
   
-Caption, 1:21 to 1:27: *This is the light of that day. Some of the buildings you will see were still on paper.*  
+Caption, 1:29 to 1:35: *This is the light of that day. Some of the buildings you will see were still on paper.*  
 Facts: F26 F28 F58
 
-### 10 · 1:28 · 13 s
+### 10 · 1:36 · 13 s
 
 Via Querini Stampalia, along the curved shopfronts.  
 Hour: 10:06. Lens: 30 mm.
   
-Caption, 1:29 to 1:37: *Of the seven buildings on the shopping street, Greeks owned all but one. The exception was the Fascist club.*  
+Caption, 1:37 to 1:45: *Of the seven buildings on the shopping street, Greeks owned all but one. The exception was the Fascist club.*  
 Facts: F21
 
-### 11 · 1:41 · 6 s
+### 11 · 1:49 · 6 s
 
 A curved window, close.  
 Hour: 16:24. Lens: 75 mm.
 
-### 12 · 1:47 · 8 s
+### 12 · 1:55 · 8 s
 
 The clock and water tower, from the ground.  
 Hour: 10:18. Lens: 24 mm.
   
-Caption, 1:48 to 1:53: *The market was finished in 1936. Its clock tower holds a water tank.*  
+Caption, 1:56 to 2:01: *The market was finished in 1936. Its clock tower holds a water tank.*  
 Facts: F22
 
-### 13 · 1:55 · 12 s
+### 13 · 2:03 · 12 s
 
 Round the ring of the market between the columns and the stalls.  
 Hour: 10:54. Lens: 22 mm.
   
-Caption, 1:56 to 2:03: *Sixteen columns stand round a garden and a circle of sky twelve metres across.*  
+Caption, 2:04 to 2:11: *Sixteen columns stand round a garden and a circle of sky twelve metres across.*  
 Facts: F25
 
-### 14 · 2:07 · 7 s
+### 14 · 2:15 · 7 s
 
 THE FIXED FRAME: the ring, the garden, the arch of light, the morning's fruit. 1938.  
 Hour: 11:36. Lens: 27 mm.
   
-Caption, 2:07 to 2:13: *1938*
+Caption, 2:15 to 2:21: *1938*
 
-### 15 · 2:14 · 11 s
+### 15 · 2:22 · 11 s
 
 The round court of the school, and up to the sky.  
 Hour: 9:24. Lens: 20 mm.
   
-Caption, 2:15 to 2:23: *Where the school court opens to the sky, the church of Panagia Limniotissa once stood.*  
+Caption, 2:23 to 2:31: *Where the school court opens to the sky, the church of Panagia Limniotissa once stood.*  
 Facts: F30
 
-### 16 · 2:25 · 8 s
+### 16 · 2:33 · 8 s
 
 The town hall and the Party's house, under one roof.  
 Hour: 14:36. Lens: 26 mm.
   
-Caption, 2:26 to 2:31: *The town hall and the Fascist Party shared a roof.*  
+Caption, 2:34 to 2:39: *The town hall and the Fascist Party shared a roof.*  
 Facts: F114
 
-### 17 · 2:33 · 7 s
+### 17 · 2:41 · 7 s
 
 A villa on the officers' avenue.  
 Hour: 8:24. Lens: 32 mm.
   
-Caption, 2:33 to 2:39: *Two flats to an officers’ villa. Four to a block on Viale Impero.*  
+Caption, 2:41 to 2:47: *Two flats to an officers’ villa. Four to a block on Viale Impero.*  
 Facts: F16
 
-### 18 · 2:39 · 9 s
+### 18 · 2:47 · 7 s
 
 Above the villas, their gardens and the trees between them.  
 Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 2:40 to 2:47: *Military rules kept the houses small, and far enough apart for trees to hide them.*  
+Caption, 2:48 to 2:53: *The houses were spaced so that trees could hide them.*  
 Facts: F17
 
-### 19 · 2:48 · 6 s
+### 19 · 2:54 · 6 s
 
 A kitchen in the workers' houses in the afternoon.  
 Hour: 15:30. Lens: 20 mm.
 
-### 20 · 2:54 · 11 s
+### 20 · 3:00 · 6 s
 
 The sailors' barracks, seen from the quay.  
-Hour: 14:36. Lens: 28 mm. Comes up from black.
-  
-Caption, 2:55 to 3:03: *Some eight hundred airmen came with their families in 1933. Over half the people in Lago’s plan were civilians.*  
-Facts: F07 F95
+Hour: 14:36. Lens: 28 mm.
 
-### 21 · 3:05 · 6 s
+### 21 · 3:06 · 5 s
 
 A dormitory, beds made, morning.  
 Hour: 9:36. Lens: 24 mm.
@@ -241,20 +246,20 @@ Hour: 10:12. Lens: 27 mm.
 Caption, 4:06 to 4:13: *September 1943. British troops land, and for two months they and the Italians hold the island together.*  
 Facts: F31 F82
 
-### 29 · 4:14 · 9 s
+### 29 · 4:14 · 7.791666666666667 s
 
 A sprig of basil tied with thread, on the sea wall. A destroyer's morning.  
 Hour: 8:24. Lens: 50 mm.
   
-Caption, 4:15 to 4:22: *A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.*  
+Caption, 4:14 to 4:21: *A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.*  
 Facts: F83
 
 ### 30 · 4:21 · 10 s
 
-The bay of the first shot, at noon, with nothing on it.  
-Hour: 13:54. Lens: 35 mm. Dissolve, 1.2 s.
+The bay of the first shot, later that morning, with nothing on it.  
+Hour: 10:30. Lens: 35 mm.
   
-Caption, 4:23 to 4:29: *26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.*  
+Caption, 4:23 to 4:29: *26 September 1943. The ship sank. He swam ashore with a burnt hand.*  
 Facts: F33 F83
 
 ### 31 · 4:31 · 9 s
@@ -262,7 +267,7 @@ Facts: F33 F83
 A corridor in the naval hospital.  
 Hour: 14:48. Lens: 24 mm.
   
-Caption, 4:32 to 4:39: *When bombs hit the hospital, the wounded went into a tunnel about 150 metres long.*  
+Caption, 4:32 to 4:39: *That autumn, after the hospital was bombed, the wounded were moved into a tunnel.*  
 Facts: F84
 
 ### 32 · 4:39 · 9 s

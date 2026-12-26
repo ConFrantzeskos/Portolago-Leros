@@ -27,8 +27,6 @@ TIN = [(0.001, 0), (0.044, 0), (0.044, 0.108), (0.001, 0.108)]
 LOAF = [(0.001, 0), (0.066, 0), (0.060, 0.050), (0.036, 0.170), (0.014, 0.265), (0.001, 0.285)]
 CHEESE = [(0.001, 0), (0.125, 0), (0.137, 0.012), (0.137, 0.072), (0.125, 0.084), (0.001, 0.084)]
 CHURN = [(0.001, 0), (0.150, 0), (0.156, 0.02), (0.156, 0.34), (0.120, 0.42), (0.085, 0.45), (0.085, 0.50), (0.105, 0.505), (0.105, 0.545), (0.03, 0.56), (0.03, 0.585), (0.001, 0.585)]
-SACK = [(0.001, 0), (0.17, 0), (0.215, 0.05), (0.225, 0.20), (0.205, 0.36), (0.200, 0.41), (0.225, 0.43), (0.222, 0.47), (0.190, 0.455), (0.185, 0.42)]
-FILL = [(0.187, 0.425), (0.12, 0.45), (0.001, 0.465)]
 DEMIJOHN = [(0.001, 0), (0.16, 0.0), (0.195, 0.10), (0.200, 0.22), (0.165, 0.34), (0.080, 0.40)]
 SPOUT = [(0.080, 0.40), (0.034, 0.43), (0.030, 0.50), (0.040, 0.505), (0.038, 0.52), (0.001, 0.52)]
 JUG = [(0.001, 0), (0.075, 0.0), (0.130, 0.10), (0.142, 0.20), (0.115, 0.31), (0.050, 0.37), (0.045, 0.43), (0.062, 0.45), (0.055, 0.455), (0.040, 0.42)]
@@ -611,6 +609,54 @@ def head(st, r, x, y, z, size, looks):
         st.add([tuple(e) for e in v], [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m - 1) for j in range(n - 1)], looks[0] if t > r.uniform(0.25, 0.6) else looks[1], True)
 
 
+def sack(st, r, x, y, z, fill, k=1.0):
+    """A full sack, its mouth rolled down: slumped to one side, creased where it was gathered and where it stands on its own weight."""
+    n, m = 72, 40
+    a, h = np.meshgrid(np.arange(n) * 2 * pi / n, np.linspace(0, 1, m))
+    p = [r.uniform(0, 2 * pi) for _ in range(8)]
+    body = np.interp(h, [0, 0.03, 0.12, 0.35, 0.62, 0.86, 0.93, 0.965, 1], [0.150, 0.190, 0.222, 0.232, 0.222, 0.196, 0.204, 0.200, 0.176])
+    up = np.interp(h, [0, 0.03, 0.12, 0.35, 0.62, 0.86, 0.93, 0.965, 1], [0.0, 0.004, 0.050, 0.180, 0.330, 0.445, 0.452, 0.478, 0.470])
+    lump_ = 0.016 * np.sin(2 * a + p[0] + 2 * h) + 0.010 * np.sin(3 * a + p[1] - 4 * h)
+    # Creases run down from the mouth and up from the foot, and die out where the sack is full
+    fold = lambda many, q, w: np.abs(np.sin(many * a / 2 + q + w * np.sin(3 * a + q))) ** 0.6 - 0.6
+    top, foot = np.clip((h - 0.55) / 0.35, 0, 1), np.clip((0.30 - h) / 0.25, 0, 1)
+    crease = 0.011 * top * fold(17, p[2], 0.5) + 0.009 * foot * fold(13, p[3], 0.6) + 0.004 * np.sin(9 * a + 14 * h + p[4]) * np.sin(11 * h + p[5])
+    rad = (body + lump_ * np.sin(pi * np.clip(h, 0, 0.9)) + crease) * k
+    lean = 0.030 * h ** 1.5
+    X, Y = x + rad * np.cos(a) + lean * np.cos(p[6]), y + rad * np.sin(a) + lean * np.sin(p[6])
+    Z = z + (up + 0.010 * h * np.sin(2 * a + p[7])) * k
+    f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m - 1) for j in range(n)]
+    st.add(np.stack([X, Y, Z], -1).reshape(-1, 3), f, "sack", True)
+    e, g = np.meshgrid(np.arange(n) * 2 * pi / n, np.linspace(1, 0.001, 12))
+    q = 0.188 * k * g
+    V = np.stack([x + q * np.cos(e) + 0.028 * np.cos(p[6]), y + q * np.sin(e) + 0.028 * np.sin(p[6]), z + (0.448 + 0.045 * (1 - g ** 2) + 0.004 * np.sin(5 * e + 9 * g)) * k], -1).reshape(-1, 3)
+    st.add(V, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(11) for j in range(n)], fill, True)
+
+
+def artichoke(st, r, x, y, z, size):
+    """A head of overlapping scales on a cut stalk, lying as it was thrown in."""
+    n, m = 5, 6
+    u, w = np.meshgrid(np.linspace(0, 1, m), np.linspace(-1, 1, n), indexing="ij")
+    q = np.array(Matrix.Rotation(r.uniform(0, 2 * pi), 3, "Z") @ Matrix.Rotation(r.uniform(0.2, 1.35), 3, "X"))
+    put = lambda v: [tuple(e) for e in v @ q.T + (x, y, z)]
+    f = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m - 1) for j in range(n - 1)]
+    for k in range(46):
+        t = k / 45
+        turn = k * 2.39996 + r.uniform(-0.08, 0.08)
+        low, long = 0.10 + 0.52 * t, 0.36 + 0.10 * sin(pi * t)             # where a scale springs from, and how far up it reaches
+        a = pi * np.clip(low + long * u, 0, 0.985)                          # its way up the side, from the stalk to the crown
+        out = size * (1.0 + 0.10 * (1 - t) + 0.055 * u ** 3 * (1.3 - t))
+        away, up = out * np.sin(a) ** 0.85, -out * 1.16 * np.cos(a)
+        wide = (0.62 - 0.12 * t) * np.sin(pi * np.clip(0.30 + 0.70 * u, 0, 1)) ** 0.6 * (1 - 0.15 * u)
+        side = turn + w * wide / np.maximum(np.sin(a) ** 0.85, 0.45)
+        away = away - size * 0.045 * w ** 2 * (0.4 + u)
+        v = np.stack([away * np.cos(side), away * np.sin(side), up], -1).reshape(-1, 3)
+        st.add(put(v), f, "choke" if r.random() < 0.78 - 0.35 * t else "choke2", True)
+    ring = np.arange(8) * pi / 4
+    v = np.concatenate([np.column_stack([size * g * np.cos(ring), size * g * np.sin(ring), np.full(8, -size * h)]) for g, h in ((0.20, 0.95), (0.17, 1.75))] + [np.array([[0, 0, -size * 1.76]])])
+    st.add(put(v), [(j, 8 + j, 8 + (j + 1) % 8, (j + 1) % 8) for j in range(8)] + [(8 + j, 16, 8 + (j + 1) % 8) for j in range(8)], "stalk", True)
+
+
 FRUIT = dict(orange=(0.036, 1.0, 0.0, 0.97), lemon=(0.029, 1.22, 0.16, 1.0), tomato=(0.035, 0.80, 0.0, 1.0), onion=(0.033, 0.90, 0.12, 1.0), potato=(0.031, 1.35, 0.0, 0.86), artichoke=(0.044, 1.05, 0.06, 1.0))
 
 
@@ -653,7 +699,11 @@ def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
                 if h == 2 and r.random() < 0.35:
                     continue
                 cx, cy = x + (i - (n - 1) / 2 + 0.25 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005), y + (j - (m - 1) / 2 + 0.2 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005)
-                lump(st, cx, cy, z + 0.010 + size + h * size * 1.38 + r.uniform(-0.004, 0.004), size * r.uniform(0.90, 1.08), fruit if fruit != "artichoke" else "leaf2", r, long, tip, flat, None if fruit == "potato" else "stalk")
+                at = cx, cy, z + 0.010 + size + h * size * 1.38 + r.uniform(-0.004, 0.004), size * r.uniform(0.90, 1.08)
+                if fruit == "artichoke":
+                    artichoke(st, r, *at)
+                else:
+                    lump(st, *at, fruit, r, long, tip, flat, None if fruit == "potato" else "stalk")
 
 
 def shell(st, x0, x1, y0, y1, z, top, dado):
@@ -827,8 +877,7 @@ def furnish(st, r, kind, x0, x1, y1, z, top, windows, sign=True, y0=0.06):
             for i in range(3 if deep > 3.2 else 2):
                 yy = y0 + 1.15 + 0.50 * i
                 if yy < y1 - (0.7 if side else 1.6):
-                    st.turned(right - 0.27, yy, 0, SACK, "sack", r.uniform(0.95, 1.05), 22)
-                    st.turned(right - 0.27, yy, 0, FILL, ("bean", "cheese", "rind")[i % 3] if kind != "panificio" else "white", 0.98, 22)
+                    sack(st, r, right - 0.28, yy, 0, ("bean", "cheese", "rind")[i % 3] if kind != "panificio" else "white", r.uniform(0.94, 1.02))
         elif kind == "latteria":
             for i in range(3):
                 yy = y0 + 1.1 + 0.42 * i
@@ -919,28 +968,109 @@ def fit_out(objects, pane, clear, centre, signs, floor, group, deep=2.5):
     return made
 
 
-def outside(signs, group, ground):
-    """What the shopkeepers carried out in the morning. signs are (trade, point, way along, way out)."""
-    mats, r = paints(), random.Random(12)
-    for trade, p, along, out in signs:
-        st = Store(p - UP * p.z, along, out)
-        z = ground(p + out * 0.6)
-        t = trade.split()[0]
-        if t == "DROGHERIA":
-            st.box(-1.05, 0.15, 0.28, 0.62, z, z + 0.32, "oak")
-            basket(st, -0.82, 0.45, z + 0.32, r, 1.0, "orange")
-            basket(st, -0.34, 0.46, z + 0.32, r, 0.92, "lemon")
-            st.turned(0.45, 0.46, z, SACK, "sack", 1, 22)
-            st.turned(0.45, 0.46, z, FILL, "bean", 1, 22)
-        elif t == "MESCITA":
-            st.turned(-1.35, 0.42, z, CASK, "oak", 1, 28)
-            for h in (0.10, 0.24, 0.55, 0.69):
-                st.turned(-1.35, 0.42, z + h, [(0.262 if h in (0.24, 0.55) else 0.245, 0), (0.284 if h in (0.24, 0.55) else 0.265, 0.012), (0.282, 0.035), (0.25, 0.04)], "hoop", 0.99, 28)
-        elif t == "LATTERIA":
-            st.turned(1.15, 0.36, z, CHURN, "tin", 1.05, 26)
-            st.turned(1.52, 0.40, z, CHURN, "tin", 0.95, 26)
-        elif t == "ACQUA":
-            for x, y, k in ((-1.2, 0.38, 1.1), (-0.86, 0.46, 0.95), (-1.05, 0.74, 1.0)):
-                st.turned(x, y, z, JUG, "jug", k, 24)
-        if st.v:
-            st.make(f"Shop pavement • {t.title()}", mats, group)
+def outside(trade, wide, door, leaf, wall, ground, k=0):
+    """What the shopkeeper carried out in the morning, as a mesh in the shop's own terms (see room): x along the front, the street at -y.
+
+    wide is the width of the front, door the middle of its door, leaf the width of that, wall how far the street lies before y = 0.
+    ground(x, y) gives the height of the pavement. All of it is inferred from the trade: no photograph shows these fronts in the morning."""
+    r = random.Random(trade + "out" + str(k))
+    st = Store((0, 0, 0), (1, 0, 0), (0, 1, 0))
+    side = -1 if door > 0 else 1                          # the window's side
+    a, b = sorted((door + side * (leaf / 2 + 0.10), side * (wide / 2 + 0.05)))
+    mid, room = (a + b) / 2, b - a
+    y = -wall - 0.36                                      # the middle of a row against the wall, clear of its plinth
+    if trade == "frutta":
+        # Trestles with two steps of crates, tipped towards the street. The kinds are those of April.
+        half = min(room / 2, 1.05)
+        z = max(ground(mid - half, y), ground(mid + half, y))
+        for step, (dy, h) in enumerate(((-0.02, 0.34), (-0.34, 0.16))):
+            for s in (-1, 1):
+                x = mid + s * (half - 0.10)
+                g = ground(x, y + dy)
+                st.box(x - 0.022, x + 0.022, y + dy - 0.15, y + dy - 0.11, g, z + h, "deal")
+                st.box(x - 0.022, x + 0.022, y + dy + 0.11, y + dy + 0.15, g, z + h, "deal")
+            for q in (-0.13, 0.0, 0.13):
+                st.box(mid - half, mid + half, y + dy + q - 0.055, y + dy + q + 0.055, z + h, z + h + 0.020, "deal")
+            n = max(2, int(2 * half / 0.48))
+            kinds = (("orange", "lemon", "artichoke", "orange"), ("greens", "onion", "potato", "greens"))[step]
+            for i in range(n):
+                crate(st, r, mid - half + (i + 0.5) * 2 * half / n + r.uniform(-0.008, 0.008), y + dy + r.uniform(-0.01, 0.01), z + h + 0.021, kinds[(i + k) % 4], 0.45, 0.31)
+    elif trade == "drogheria":
+        x = mid - 0.15 * side
+        z = ground(x, y)
+        for s in (-1, 1):                                  # a plank bench: two boards for a seat, two for legs, a rail between
+            st.box(x + s * 0.42 - 0.014, x + s * 0.42 + 0.014, y - 0.145, y + 0.145, z, z + 0.292, "deal")
+            st.soft(x - 0.54, x + 0.54, y + s * 0.083 - 0.079, y + s * 0.083 + 0.079, z + 0.292, z + 0.320, "deal", 0.003)
+        st.box(x - 0.406, x + 0.406, y - 0.012, y + 0.012, z + 0.150, z + 0.215, "deal")
+        basket(st, x - 0.25, y, z + 0.32, r, 0.98, "lemon")
+        basket(st, x + 0.25, y + 0.01, z + 0.32, r, 0.92, "orange")
+        x = door - side * (leaf / 2 + 0.36)
+        if abs(x) < wide / 2 + 0.55:
+            sack(st, r, x, y, ground(x, y), "bean")
+    elif trade == "mescita":
+        x = mid + 0.12 * side
+        z = ground(x, y)
+        st.turned(x, y, z, CASK, "oak", 1, 32)
+        for h in (0.10, 0.24, 0.55, 0.69):
+            fat = h in (0.24, 0.55)
+            st.turned(x, y, z + h, [(0.262 if fat else 0.245, 0), (0.284 if fat else 0.265, 0.012), (0.282, 0.035), (0.25, 0.04)], "hoop", 0.99, 32)
+        chair_at = x - side * 0.62
+        if a - 0.05 < chair_at - 0.24 and chair_at + 0.24 < b + 0.3:
+            with st.at(chair_at, y - 0.03, r.uniform(-0.25, 0.25)):
+                lift = ground(chair_at, y)
+                st.lift = lift
+                chair(st, 0, 0, 0.0)
+                st.lift = 0.0
+    elif trade == "latteria":
+        for x, kk in ((mid + 0.22 * side, 1.05), (mid - 0.14 * side, 0.95)):
+            st.turned(x, y + 0.05, ground(x, y + 0.05), CHURN, "tin", kk, 28)
+    elif trade == "ghiaccio":
+        for dx, dy, kk in ((-0.34, 0.06, 1.1), (0.0, -0.03, 0.95), (0.33, 0.05, 1.0)):
+            st.turned(mid + dx, y + dy, ground(mid + dx, y + dy), JUG, "jug", kk, 26)
+    elif trade == "emporio":
+        # Zinc pails one inside another, and two brooms in the top one, leaning on the wall.
+        x = mid + 0.1 * side
+        z = ground(x, y)
+        for i in range(4):
+            st.turned(x, y, z + 0.055 * i, [(0.001, 0), (0.098, 0), (0.135, 0.245), (0.143, 0.250), (0.143, 0.258), (0.134, 0.256), (0.095, 0.010), (0.001, 0.010)], "zinc", 1, 28)
+        for dx, lean in ((-0.05, 0.10), (0.04, 0.17)):
+            foot, head_ = Vector((x + dx, y - 0.03, z + 0.20)), Vector((x + dx + lean, y + 0.25, z + 1.36))
+            st.rod([tuple(foot), tuple(head_)], 0.012, "deal")
+            up = (head_ - foot).normalized()
+            across = up.cross(Vector((0, 1, 0))).normalized()
+            flat = up.cross(across)
+            for row in range(3):                                      # the broom of sorghum, stood head up to save its straws
+                for q in range(17):
+                    f = (q - 8) / 8 + r.uniform(-0.05, 0.05)
+                    a0, a1 = head_ - up * 0.05 + across * f * 0.022 + flat * (row - 1) * 0.008, head_ + up * r.uniform(0.27, 0.31) + across * f * 0.118 + flat * ((row - 1) * 0.020 + r.uniform(-0.006, 0.006))
+                    mid_ = a0.lerp(a1, 0.45) + across * f * 0.020
+                    st.rod([tuple(a0), tuple(mid_), tuple(a1)], 0.0028, "straw", 5)
+            for h in (0.045, 0.085, 0.13):
+                c = head_ + up * h
+                k_ = 0.026 + 0.36 * h
+                st.rod([tuple(c + across * k_ * cos(w) + flat * 0.018 * sin(w)) for w in np.linspace(0, 2 * pi, 21)], 0.0024, "red", 6)
+        x2 = x - side * 0.52
+        if a < x2 - 0.2 and x2 + 0.2 < b + 0.2:
+            z = ground(x2, y)
+            for i in range(5):                                       # a coil of rope
+                st.turned(x2, y, z + 0.030 * i, [(0.135, 0.0), (0.185, 0.0), (0.200, 0.015), (0.185, 0.030), (0.135, 0.030), (0.120, 0.015), (0.135, 0.0)], "straw", 1, 30)
+    elif trade in ("calzolaio", "barbiere"):
+        x = mid
+        with st.at(x, y - 0.02, r.uniform(-0.3, 0.3)):
+            st.lift = ground(x, y)
+            chair(st, 0, 0, 0.0)
+            st.lift = 0.0
+    elif trade == "tabacchi":
+        # The enamelled plate of TEMI, the tobacco works on Rhodes. One stood at a tobacconist's here; its wording and pattern are inferred.
+        x, z, y = -side * (wide / 2 + 0.29), ground(0, y), -wall
+        for q in (-0.12, 0.12):
+            for h in (1.86, 2.26):
+                st.rod([(x + q, y + 0.004, z + h), (x + q, y - 0.030, z + h)], 0.006, "tin")
+        st.soft(x - 0.170, x + 0.170, y - 0.046, y - 0.034, z + 1.82, z + 2.30, "lettering", 0.004)
+        st.soft(x - 0.154, x + 0.154, y - 0.049, y - 0.044, z + 1.836, z + 2.284, "enamel", 0.002)
+        for text, h, size in (("TEMI", 2.14, 0.112), ("SIGARETTE", 1.985, 0.043), ("RODI", 1.915, 0.043)):
+            words(st, text, x, y - 0.049, z + h, size, "lettering", 0.0012)
+        st.box(x - 0.11, x + 0.11, y - 0.0498, y - 0.0485, z + 2.042, z + 2.047, "lettering")
+    if not st.v:
+        return None
+    return st.make(f"Before the shop • {trade}", paints(), bpy.context.scene.collection)

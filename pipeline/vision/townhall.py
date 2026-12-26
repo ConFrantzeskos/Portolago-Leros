@@ -77,7 +77,7 @@ VIEWS = dict(
     court=dict(at=(26.9, 37.3, 1.75), to=(18.4, 31.2, 3.9), lens=24, day="1939-04-30", hour=11.0, stops=0.3),
     hall=dict(at=(17.35, 25.35, 1.75), to=(17.75, 30.6, 2.35), lens=22, day="1939-03-21", hour=12.0, stops=4.3),
     stair=dict(at=(16.75, 27.25, 6.10), to=(18.75, 30.9, 3.5), lens=22, day="1939-03-21", hour=12.0, stops=3.2),
-    council=dict(at=(19.6, 39.5, 1.85), to=(15.2, 42.1, 1.35), lens=22, day="1939-03-21", hour=16.1, stops=2.6),
+    council=dict(at=(19.85, 39.50, 1.75), to=(14.9, 40.9, 2.15), lens=25, day="1939-03-21", hour=16.1, stops=2.6, warmth=-0.8),
     pharmacy=dict(at=(34.3, 25.75, 1.80), to=(30.4, 28.6, 1.55), lens=24, day="1939-04-30", hour=6.6, stops=2.4),
     archive=dict(at=(73.1, -19.3, 1.5), to=(46.4, 22.6, 6.7), lens=55.6, day="1939-03-21", hour=11.3),     # the station of the 1930s photograph, by resection
     air=dict(at=(66, -18, 30), to=(26, 27, 3), lens=34, day="1939-03-21", hour=9.0),
@@ -114,7 +114,7 @@ def palette():
     white, rose, yellow = "e6e0d1", "c98d78", "d9b667"
     return dict(
         wall=M.plaster("Town hall white", "ebe5d8"),
-        inside=M.plaster("Room white", "ece7db", grain=0.4, dust=0),
+        inside=M.paint("Room white", "f1ede3", 0.86),
         gallery=M.plaster("Portico cream", "ead9b2", grain=0.7, dust=0.3),
         dado=M.paint("Oil paint dado", "b9b594", 0.42),
         trim=M.plaster("Oxide red line", "7c3628", rough=0.75, dust=0),

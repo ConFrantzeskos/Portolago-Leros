@@ -80,6 +80,17 @@
    "check_note": "The Italian is Lago’s own wording. Is γελαστή natural for a town?"
   },
   {
+   "shot": "lago-43",
+   "start": 0.4,
+   "end": 7.7,
+   "facts": [
+    "F112"
+   ],
+   "en": "One local account says farmers were paid to carry cement on to the fields they had lost.",
+   "it": "Una fonte locale racconta che i contadini erano pagati per portare il cemento sui campi che avevano perduto.",
+   "el": "Σύμφωνα με μια τοπική αφήγηση, οι αγρότες πληρώνονταν για να κουβαλούν τσιμέντο στα χωράφια που είχαν χάσει."
+  },
+  {
    "shot": "lago-07",
    "start": 1.5,
    "end": 9.5,
@@ -193,25 +204,13 @@
   {
    "shot": "lago-18",
    "start": 1,
-   "end": 8,
+   "end": 6.2,
    "facts": [
     "F17"
    ],
-   "en": "Military rules kept the houses small, and far enough apart for trees to hide them.",
-   "it": "Le norme militari volevano case piccole, e abbastanza distanti perché gli alberi le nascondessero.",
-   "el": "Οι στρατιωτικοί κανόνες ήθελαν τα σπίτια μικρά, και αρκετά μακριά το ένα από το άλλο ώστε να τα κρύβουν τα δέντρα."
-  },
-  {
-   "shot": "lago-20",
-   "start": 1,
-   "end": 9.5,
-   "facts": [
-    "F07",
-    "F95"
-   ],
-   "en": "Some eight hundred airmen came with their families in 1933. Over half the people in Lago’s plan were civilians.",
-   "it": "Nel 1933 arrivarono circa ottocento avieri con le famiglie. Nel piano di Lago più di metà degli abitanti erano civili.",
-   "el": "Το 1933 έφτασαν περίπου οκτακόσιοι αεροπόροι με τις οικογένειές τους. Στο σχέδιο του Λάγκο, πάνω από τους μισούς κατοίκους ήταν πολίτες."
+   "en": "The houses were spaced so that trees could hide them.",
+   "it": "Le case erano distanziate perché gli alberi potessero nasconderle.",
+   "el": "Τα σπίτια απείχαν μεταξύ τους ώστε να μπορούν να τα κρύβουν τα δέντρα."
   },
   {
    "shot": "lago-22",
@@ -272,26 +271,26 @@
   },
   {
    "shot": "lago-29",
-   "start": 1,
-   "end": 8,
+   "start": 0.8,
+   "end": 7.5,
    "facts": [
     "F83"
    ],
    "en": "A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.",
-   "it": "Un bambino di nove anni ricordava di aver portato del basilico al cacciatorpediniere Vasilissa Olga, per la sua bandiera.",
+   "it": "Un bambino di nove anni ricordava di aver portato basilico al cacciatorpediniere Vasilissa Olga, per la bandiera.",
    "el": "Ένα αγόρι εννέα χρονών θυμόταν πως πήγε βασιλικό στο αντιτορπιλικό «Βασίλισσα Όλγα», για τη σημαία του."
   },
   {
    "shot": "lago-30",
-   "start": 1.5,
-   "end": 7.5,
+   "start": 2,
+   "end": 8,
    "facts": [
     "F33",
     "F83"
    ],
-   "en": "26 September 1943. The ship sank in the raid. He swam ashore with a burnt hand.",
-   "it": "26 settembre 1943. La nave affondò nell’incursione. Il bambino tornò a riva a nuoto con una mano bruciata.",
-   "el": "26 Σεπτεμβρίου 1943. Το πλοίο βυθίστηκε στην επιδρομή. Εκείνος βγήκε κολυμπώντας, με καμένο χέρι."
+   "en": "26 September 1943. The ship sank. He swam ashore with a burnt hand.",
+   "it": "26 settembre 1943. La nave affondò. Il bambino raggiunse la riva a nuoto con una mano bruciata.",
+   "el": "26 Σεπτεμβρίου 1943. Το πλοίο βυθίστηκε. Εκείνος βγήκε κολυμπώντας, με καμένο χέρι."
   },
   {
    "shot": "lago-31",
@@ -300,9 +299,9 @@
    "facts": [
     "F84"
    ],
-   "en": "When bombs hit the hospital, the wounded went into a tunnel about 150 metres long.",
-   "it": "Quando le bombe colpirono l’ospedale, i feriti furono portati in una galleria lunga circa 150 metri.",
-   "el": "Όταν οι βόμβες χτύπησαν το νοσοκομείο, οι τραυματίες μεταφέρθηκαν σε μια σήραγγα περίπου 150 μέτρων."
+   "en": "That autumn, after the hospital was bombed, the wounded were moved into a tunnel.",
+   "it": "Quell’autunno, dopo il bombardamento dell’ospedale, i feriti furono portati in una galleria.",
+   "el": "Εκείνο το φθινόπωρο, μετά τον βομβαρδισμό του νοσοκομείου, οι τραυματίες μεταφέρθηκαν σε μια σήραγγα."
   },
   {
    "shot": "lago-32",

@@ -196,7 +196,11 @@ def house(w, d, kind, seed, floors=2, fine=True, deep=3.0):
     for f in range(floors + 1):
         o.floors.slab(clear, 0.0 + each * f, 0.22 + each * f, "roof" if f == floors else "inside", under="inside")
     if deep > 4:
-        o.plinth.slab(rect(0, -1.6, w * 0.8, 1.7), -deep, 0.0, "wall")       # the terrace before the door
+        # the street before the door, on a wall of field stone that runs on past the house to either side
+        out = 1.5 + 0.35 * rnd.random()
+        a, b = w * (0.62 + 0.30 * rnd.random()), w * (0.62 + 0.30 * rnd.random())
+        o.plinth.slab(box(-a, -out, b, 0.1), -deep, -0.02, "rubble")
+        o.plinth.slab(box(-a - 0.05, -out - 0.05, b + 0.05, -out + 0.38), -0.05, 0.34 if rnd.random() < 0.5 else 0.06, "rubble")
     o.plinth.slab(rect(0, -1.05, 1.5, 1.05), -2.0, 0.12, "stone")
     if kind == "town":
         # Strips at the corners, a string course between the floors, a cornice under the eave.

@@ -2,7 +2,8 @@
 
 Sheet axes: x runs along the main front from its middle, y runs away from it into the building. z = 0 is the ground at the front.
 
-warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
+warehouse-25, Il Grande Magazzino. The Ministry of Culture dates it to 1939. A photograph that the AIAL dates to 4 November 1935 shows its east side
+in scaffolding, up to the eaves and without a roof. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
   (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
@@ -542,28 +543,31 @@ def warehouse():
         for z in (0.5, 3.0, 5.6):
             c = leaf.map(0 if k < 0 else L2, z, 0)
             o.iron.tube([(c.x, c.y, z - 0.09), (c.x, c.y, z + 0.09)], 0.028, "iron", 10)
-    # Long sides with wedge-shaped buttresses and high lights in every second bay.
-    bay = (L - 4.6) / 21
+    # Long sides with wedge-shaped buttresses and high lights in every second bay. Two photographs give the same measures: one of 4 November 1935,
+    # in which this wall stands in scaffolding beyond the parade ground (its camera is solved from the barracks), and one of recent years taken from
+    # above. Front block 4.6 m deep, a bay with the small door, then nineteen of about 3.55 m.
+    first, bays = 7.60, 19
+    bay = (L - 0.17 - first) / bays
     for side in (1, -1):
         path = Path.poly([(W, 0.0), (W, L)] if side > 0 else [(-W, L), (-W, 0.0)])
         u = (lambda y: y) if side > 0 else (lambda y: L - y)
-        holes = [rect(u(4.6 + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(1, 21, 2)]
-        door = rect(u(5.9), 0.02, 1.25, 2.35)
+        holes = [rect(u(first + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(0, bays, 2)]
+        door = rect(u(6.10), 0.02, 1.25, 2.35)
         o.walls.wall(path, 0.40, -0.2, E, holes + ([door] if side > 0 else []), back="inside", ends=(0.5, 0.4) if side > 0 else (0.4, 0.5))
-        a, b = sorted((u(4.2), u(L - 0.4)))
+        a, b = sorted((u(4.6), u(L - 0.4)))
         o.walls.block(path, a, b, E, E + 0.135, 0.0, -0.40, "wall")
-        o.walls.wall(Path.poly([(W, 0.5), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
-        cap = Path.poly([(W, 0.55), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.55)])
+        o.walls.wall(Path.poly([(W, 0.5), (W, 4.6)] if side > 0 else [(-W, 4.6), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
+        cap = Path.poly([(W, 0.55), (W, 4.6)] if side > 0 else [(-W, 4.6), (-W, 0.55)])
         o.trims.profile(cap, [(-0.50, 7.86), (0.07, 7.86), (0.12, 7.93), (0.19, 7.97), (0.19, 8.07), (-0.50, 8.07)], "trim")
-        o.foot(path, 1.30, "base", 0.03, gaps=[(u(5.9) - 0.63, u(5.9) + 0.63)] if side > 0 else ())
+        o.foot(path, 1.30, "base", 0.03, gaps=[(u(6.10) - 0.63, u(6.10) + 0.63)] if side > 0 else ())
         for q in holes:
             s = (q.bounds[0] + q.bounds[2]) / 2
             steel(o, path, s, 3.95, 2.05, 1.95, 4, 4, -0.2)
             ledge(o.trims, path, s - 1.12, s + 1.12, 3.86, 0.08, 0.09, "trim", into=0.16)
         if side > 0:
-            o.door(path, u(5.9), 0.02, 1.25, 2.35, 2.3, 1, d=-0.18, mat="timber", glazed=False, rows=2)
-        for i in range(22):
-            y = 4.6 + bay * i
+            o.door(path, u(6.10), 0.02, 1.25, 2.35, 2.3, 1, d=-0.18, mat="timber", glazed=False, rows=2)
+        for i in range(bays + 1):
+            y = first + bay * i
             for lo, hi in ((y - 0.17, y + 0.17),):
                 pts = [(W - 0.01, -0.2), (W + 0.86, -0.2), (W + 0.84, 0.0), (W + 0.12, 6.35), (W + 0.05, 6.55), (W - 0.01, 6.55)]
                 v0, v1 = [(side * x, lo, z) for x, z in pts], [(side * x, hi, z) for x, z in pts]
@@ -584,8 +588,8 @@ def warehouse():
     over = 0.95
     z_at = lambda x: R + 0.16 - abs(x) * k
     for s in (-1, 1):
-        n = int((L - 4.3) / 0.19)
-        y0, step = 4.25, (L + 0.25 - 4.25) / n
+        n = int((L - 4.7) / 0.19)
+        y0, step = 4.65, (L + 0.25 - 4.65) / n
         prof = [(0, 0), (0.28, 0.0), (0.42, 0.035), (0.86, 0.035)]
         ys = [(y0 + step * (i + f), h) for i in range(n) for f, h in prof]
         for (a, ha), (b, hb) in zip(ys, ys[1:]):
@@ -593,20 +597,20 @@ def warehouse():
             o.tiles.face(q if s > 0 else q[::-1], "sheet")
         q = [(s * 0.02, 0.45, z_at(0) - 0.01), (s * W, 0.45, z_at(W) - 0.01), (s * W, L, z_at(W) - 0.01), (s * 0.02, L, z_at(0) - 0.01)]
         o.tiles.face(q[::-1] if s > 0 else q, "inside")
-        q = [(s * (W - 0.05), 4.25, z_at(W) - 0.012), (s * (W + over), 4.25, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
+        q = [(s * (W - 0.05), 4.65, z_at(W) - 0.012), (s * (W + over), 4.65, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
         o.tiles.face(q[::-1] if s > 0 else q, "eaves")
         for i in range(7):
             x = s * (0.35 + (W - 0.5) * i / 6)
             o.inner.slab(box(min(x - 0.05, x + 0.05), 0.5, max(x - 0.05, x + 0.05), L - 0.4), z_at(x) - 0.15, z_at(x) - 0.014, "crate")
-        for i in range(22):
-            y = 4.6 + bay * i
+        for i in range(bays + 1):
+            y = first + bay * i
             g = Path.poly([(s * (W - 0.1), y), (s * (W + over - 0.05), y)])
             o.tiles.panel(g, Polygon([(0, z_at(W) - 0.20), (0, z_at(W) - 0.02), (g.length, z_at(W + over) - 0.02), (g.length, z_at(W + over) - 0.10)]), 0.035, -0.035, "eaves", "eaves", "eaves", "eaves")
-        fl = Path.poly([(W + over, 4.25), (W + over, L + 0.25)] if s > 0 else [(-W - over, L + 0.25), (-W - over, 4.25)])
+        fl = Path.poly([(W + over, 4.65), (W + over, L + 0.25)] if s > 0 else [(-W - over, L + 0.25), (-W - over, 4.65)])
         gutter(o, fl, z_at(W + over) - 0.03, 0.05)
-    o.tiles.slab(box(-0.30, 4.25, 0.30, L + 0.25), R + 0.16, R + 0.25, "sheet")
-    for i in range(22):
-        y = 4.6 + bay * i
+    o.tiles.slab(box(-0.30, 4.65, 0.30, L + 0.25), R + 0.16, R + 0.25, "sheet")
+    for i in range(bays + 1):
+        y = first + bay * i
         bar = lambda p, q, w=0.05: o.inner.tube([(p[0], y, p[1]), (q[0], y, q[1])], w, "metal", 4)
         bar((-W + 0.3, E - 0.35), (W - 0.3, E - 0.35), 0.055)
         for s in (-1, 1):

@@ -27,10 +27,11 @@ PLACES = [
     ("marsh", (2960, -4330, 2.2), 6.3, "clear low", 2048, None, "marsh"),
     ("marshfar", (2960, -4330, 2.2), 6.3, "clear low", 8192, (0.42, 0.66, 0.456, 0.622), "marsh"),
     ("basil", (2752, -3943.2, 2.3), 8.4, "blue", 2048, None, "lago-29"),
+    ("cement", (2742, -3862, 2.1), 7.7, "clear", 4096, None, "before"),  # where the ring of the market will stand
     ("loaf", (2716, -3940.8, 2.6), 15.2, "clear", 2048, None, "lago-35"),
 ]
 # The shot each of these places belongs to, so that a shot taken again by name finds its background too.
-FOR = {"marsh": "lago-02", "marshfar": "lago-02", "basil": "lago-29", "loaf": "lago-35"}
+FOR = {"marsh": "lago-02", "marshfar": "lago-02", "basil": "lago-29", "loaf": "lago-35", "cement": "lago-43"}
 
 
 def before(scene):
@@ -123,7 +124,7 @@ def make(scene, samples=64, say=print, only=None):
         try:
             shoot.quality(scene, 512, samples)
             shoot.show(spec["shot"], spec.get("place", "grid"))
-            if spec["shot"] == "marsh":
+            if spec["shot"] in ("marsh", "before"):
                 gone = before(scene)
             light.light(scene, spec.get("day", "1938-04-21"), spec["hour"], spec.get("sky", "blue"), sun=1.0)
             shoot.lamps(scene, 0.0)

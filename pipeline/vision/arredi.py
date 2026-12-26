@@ -407,6 +407,43 @@ def desk_things(seed=1):
     return k.object("Furniture and fittings • Desk things", 35)
 
 
+def telephone():
+    """A desk set of black Bakelite for a manual exchange: no dial, a blank plate where it would go, and a crank at the side to ring the operator.
+
+    It is not known what exchange Portolago had in 1938. A crank is the safer guess for an island base."""
+    k = Kit()
+    black = pick("Bakelite", lambda f: M.paint(f, "14110f", 0.16, 0.0))
+    bright, cloth = CHROME(), dull("Telephone cord", "3a2f26", 0.9)
+    q = np.linspace(0, 2 * pi, 73)[:-1]
+    e = 2.0 / 4.6
+    unit = np.c_[np.sign(np.cos(q)) * np.abs(np.cos(q)) ** e, np.sign(np.sin(q)) * np.abs(np.sin(q)) ** e] / 2
+    # width, depth, middle and height of the body, from the foot up: a skirt, a hollow sweep, a waist and the table of the cradle
+    rows = [(0.0002, 0.0002, 0.0, 0.004), (0.206, 0.186, 0.0, 0.004), (0.214, 0.194, 0.0, 0.010), (0.212, 0.192, 0.0, 0.026)]
+    for a in np.linspace(0, 1, 14)[1:]:
+        s = 1 - (1 - a) ** 1.9
+        rows.append((0.212 - 0.074 * s, 0.192 - 0.118 * s, 0.036 * s, 0.026 + 0.066 * a))
+    rows += [(0.142, 0.076, 0.036, 0.097), (0.150, 0.080, 0.036, 0.102), (0.150, 0.080, 0.036, 0.108), (0.144, 0.074, 0.036, 0.111), (0.0002, 0.0002, 0.036, 0.1112)]
+    k.grid(np.array([np.c_[unit[:, 0] * w, unit[:, 1] * d + y, np.full(len(q), z)] for w, d, y, z in rows]), black, True)
+    slope = Vector((0, -0.62, 0.785)).normalized()
+    k.turned([(0, 0), (0.040, 0), (0.041, 0.004), (0.037, 0.007), (0, 0.008)], black, Vector((0, -0.046, 0.050)), slope, 56)
+    k.turned([(0.0335, 0.0072), (0.0350, 0.0086), (0.0365, 0.0072)], bright, Vector((0, -0.046, 0.050)), slope, 56)
+    for x in (-1, 1):                                       # the fork
+        for y in (0.012, 0.060):
+            k.tube(spline([(x * 0.050, 0.036, 0.108), (x * 0.052, y, 0.118), (x * 0.053, y - (0.036 - y) * 0.15, 0.138)], 14), 0.0052, black, 12)
+        k.tube([(x * 0.050, 0.014, 0.117), (x * 0.050, 0.058, 0.117)], 0.0050, black, 12)
+    grip = spline([(-0.093, 0.036, 0.140), (-0.078, 0.036, 0.152), (-0.040, 0.036, 0.1585), (0, 0.036, 0.160), (0.040, 0.036, 0.1585), (0.078, 0.036, 0.152), (0.093, 0.036, 0.140)], 40)
+    k.tube(grip, 0.0125, black, 20)
+    for x, long in ((-0.095, 0.034), (0.095, 0.040)):       # the ear and the mouth
+        lean = Vector((-0.20 if x > 0 else 0.20, 0, -1)).normalized()
+        k.turned([(0, -0.016), (0.014, -0.014), (0.022, -0.004), (0.0285, 0.006), (0.0295, long - 0.008), (0.0270, long), (0.020, long - 0.002), (0, long - 0.004)], black, Vector((x, 0.036, 0.142)), lean, 40)
+    k.tube([(0.070, 0.018, 0.050), (0.121, 0.018, 0.050)], 0.0035, bright, 10)
+    k.tube([(0.120, 0.018, 0.048), (0.120, 0.004, 0.078)], 0.0042, bright, 10, flat=0.6)
+    k.turned([(0, 0), (0.007, 0.001), (0.0085, 0.012), (0.006, 0.026), (0, 0.028)], black, Vector((0.121, 0.004, 0.078)), (1, 0, 0), 20)
+    k.tube(spline([(-0.093, 0.052, 0.128), (-0.128, 0.075, 0.050), (-0.150, 0.095, 0.006), (-0.120, 0.128, 0.0035), (-0.060, 0.112, 0.006), (-0.040, 0.088, 0.014)], 70), 0.0030, cloth, 8)
+    k.tube(spline([(0.030, 0.090, 0.012), (0.050, 0.125, 0.0035), (0.020, 0.180, 0.0035), (0.045, 0.250, 0.0035)], 50), 0.0030, cloth, 8)
+    return k.object("Furniture and fittings • Telephone", 35)
+
+
 # ---------------------------------------------------------------- lamps
 
 def luminator():
@@ -874,6 +911,7 @@ def worked(room, x, y, turn, machine=True, seat="1d1b1a"):
     room(desk_lamp, *at(-0.58, -0.16), turn + 200, 0.7545)
     if machine:
         room(office_typewriter, *at(0.46, 0.04), turn + 4, 0.7545)
+        room(telephone, *at(-0.62, 0.22), turn + 168, 0.7545)
     room(lariana, *at(0.05, 0.72), turn - 9, 0.0, seat)
 
 
@@ -926,6 +964,7 @@ def hotel(group, ground, first, console, chairs=()):
             room(ponti, x, y, 0, 4.46 - ground, 0.56)
     room(aspidistra, 27.72, -3.62, 30, 0.0, 2, "e3ddcb")
     room = Room(group, first)
+    room(settee, 40.2, 0.66, 180, 0.011, 3, "2f463a")
     room(ponti, 40.17, 2.15, 0, 9.55 - first, 0.72)
     room(luminator, 42.05, 5.62, 0)
     room(bilia, 40.62, console, 0, 0.831)
@@ -990,6 +1029,11 @@ def regina(group, level):
     room(kentia, -4.80, 0.02, 15, 0.0, 3, 2.1, "8d4a30")
     room(aspidistra, 2.18, -4.08, 0, 0.0, 1, "e3ddcb")
     room(aspidistra, -2.18, -4.08, 120, 0.0, 2, "e3ddcb")
+    # In the rooms off the passage, on the walls that the open doors show: pegs, a bench under them, and orders on a board
+    for i, x in enumerate((17.7, 10.6, -10.6, -17.7, -24.2)):
+        room(pegs, x + 0.066, -0.95, 90, 1.66, 6)
+        room(bench, x + 0.08, -0.95, 90, 0.0, 1.60)
+        room(notices, x + 0.066, -2.65, 90, 1.60, 0.90, 0.70, 7 + i)
 
 
 def cinema(group, level, cx, cy, cases=()):

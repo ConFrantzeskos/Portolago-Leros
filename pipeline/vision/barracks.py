@@ -36,7 +36,9 @@ from math import asin, cos, hypot, pi, radians, sin, sqrt
 import random
 
 import bpy
-from mathutils import noise
+import numpy as np
+from mathutils import Vector, noise
+from mathutils.geometry import delaunay_2d_cdt
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -285,26 +287,60 @@ def plinth(b, f, s0, s1, rnd):
     flat(b, p, box(s0, -0.05, s1, 0.965), 0.035, -0.02, "channel")
     for k in range(n):
         a, c = s0 + (s1 - s0) * k / n + 0.006, s0 + (s1 - s0) * (k + 1) / n - 0.006
-        cells = [(rnd.uniform(a, c), rnd.uniform(0, 0.97), rnd.uniform(-0.007, 0.009)) for _ in range(34)]
-        off, lean = rnd.uniform(0, 99), rnd.uniform(-0.012, 0.012)
-        nx, nz = max(3, round((c - a) / 0.027)), 36
+        # The mason cuts a flat margin along the joints, then splits the rest away in a few blows. Each blow leaves a plane, and
+        # the arrises where they meet are sharp. Points are struck at uneven heights, and the planes are stretched between them.
+        m, top, off = 0.019, 0.965, rnd.uniform(0, 99)
+        ring = [(a, 0.0), (c, 0.0), (c, top), (a, top)]
+        spots, high = list(ring), [0.0] * 4
+        corners = [(a + m, m), (c - m, m), (c - m, top - m), (a + m, top - m)]
+        for (x0, z0), (x1, z1) in zip(corners, corners[1:] + corners[:1]):
+            cuts = max(2, round(hypot(x1 - x0, z1 - z0) / 0.17))
+            for q in range(cuts):
+                w = (q + (rnd.uniform(-0.25, 0.25) if q else 0)) / cuts
+                spots.append((x0 + (x1 - x0) * w + (rnd.uniform(-0.004, 0.004) if q else 0), z0 + (z1 - z0) * w + (rnd.uniform(-0.004, 0.004) if q else 0)))
+                high.append(0.0)
+        struck = []
 
-        def lift(s, z):
-            # Shallow scoops left by the point, wider than high, with ridges where they meet.
-            near = sorted((((s - u) * 0.72) ** 2 + (z - v) ** 2, w) for u, v, w in cells)[:2]
-            d, ridge = sqrt(near[0][0]), sqrt(near[1][0]) - sqrt(near[0][0])
-            edge = min(1.0, min(s - a, c - s, z + 0.03, 0.97 - z) / 0.045)
-            rough = 0.010 * noise.fractal((s * 9 + off, z * 9, off), 1.0, 2.1, 4)
-            return 0.046 + edge * (0.022 + near[0][1] + 0.022 * min(1.0, (d / 0.10) ** 1.7) - 0.004 * (ridge < 0.012) + rough + lean * (s - (a + c) / 2))
+        def strike(x, z, h, gap):
+            if a + 0.045 < x < c - 0.045 and all((x - u) ** 2 + (z - v) ** 2 > gap * gap for u, v in struck):
+                struck.append((x, z))
+                spots.append((x, z))
+                high.append(h)
 
-        g = [[p.map(a + (c - a) * i / nx, 0.965 * j / nz, lift(a + (c - a) * i / nx, 0.965 * j / nz)) for j in range(nz + 1)] for i in range(nx + 1)]
-        for i in range(nx):
-            for j in range(nz):
-                b.face([g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]], "rock")
-        for i, e in ((0, a), (nx, c)):
-            for j in range(nz):
-                q = [p.map(e, 0.965 * j / nz, 0.03), g[i][j], g[i][j + 1], p.map(e, 0.965 * (j + 1) / nz, 0.03)]
-                b.face(q if i else q[::-1], "rock")
+        for _ in range(60):                               # a steep edge first
+            d, along = m + rnd.uniform(0.035, 0.075), rnd.uniform(0.07, top - 0.07)
+            across = rnd.uniform(a + 0.07, max(a + 0.071, c - 0.07))
+            strike(*((a + d, along), (c - d, along), (across, d), (across, top - d))[rnd.randrange(4)], rnd.uniform(0.022, 0.060), 0.13)
+        for _ in range(60):                               # then the broad planes
+            strike(rnd.uniform(a, c), rnd.uniform(0.14, top - 0.14), rnd.uniform(0.034, 0.088), 0.16)
+        where, _, planes, _, _, _ = delaunay_2d_cdt([Vector(q) for q in spots], [], [], 0, 1e-6)
+
+        # Stone does not break like glass. The arrises wander, the planes are grained, and small flakes have come away along them.
+        nx, nz = max(4, round((c - a) / 0.017)), round(top / 0.017)
+        S, Z = np.meshgrid(np.linspace(a, c, nx + 1), np.linspace(0.0, top, nz + 1))
+        edge = np.minimum(np.minimum(S - a, c - S), np.minimum(Z, top - Z))
+        free = np.clip((edge - m) / 0.05, 0.0, 1.0)
+        waves = np.array([[(noise.noise((s * 8 + off, z * 8, 0.0)) * 0.020 + noise.noise((s * 27, z * 27 + off, 3.0)) * 0.009,
+                            noise.noise((s * 8, z * 8 + off, 7.0)) * 0.020 + noise.noise((s * 27 + off, z * 27, 11.0)) * 0.009,
+                            noise.fractal((s * 16 + off, z * 16, off), 0.9, 2.1, 4)) for s, z in zip(*row)] for row in zip(S, Z)])
+        U, V, H = S + waves[..., 0] * free, Z + waves[..., 1] * free, np.zeros(S.shape)
+        for tri in planes:
+            (x0, y0), (x1, y1), (x2, y2) = (where[q] for q in tri)
+            area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+            if abs(area) < 1e-9:
+                continue
+            u = ((U - x0) * (y2 - y0) - (x2 - x0) * (V - y0)) / area
+            v = ((x1 - x0) * (V - y0) - (U - x0) * (y1 - y0)) / area
+            inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+            H = np.where(inside, high[tri[0]] * (1 - u - v) + high[tri[1]] * u + high[tri[2]] * v, H)
+        H = 0.046 + 0.80 * H + waves[..., 2] * np.where(H < 0.002, 0.0006, 0.0052 * np.clip(H / 0.014, 0.0, 1.0))
+        at = [[p.map(S[e, g], Z[e, g], H[e, g]) for g in range(nx + 1)] for e in range(nz + 1)]
+        for e in range(nz):
+            for g in range(nx):
+                b.face([at[e][g], at[e][g + 1], at[e + 1][g + 1], at[e + 1][g]], "rock")
+        for x, turn in ((a, 1), (c, -1)):                 # the sides, down into the joint
+            q = [p.map(x, 0.0, 0.03), p.map(x, 0.0, 0.046), p.map(x, top, 0.046), p.map(x, top, 0.03)]
+            b.face(q[::-turn], "rock")
 
 
 def portal(f, B, s, half, spring, tube, hood, foot, high, end=False, opened=0):
@@ -518,7 +554,7 @@ def build(key="barracks"):
     interiors(main["inner"], lost["inner"], main["wood"], main["panes"], main["iron"], lost["wood"], floors)
     forecourt(ground, main["wood"], main["iron"], centre, F, west, east, C, E, back)
     present = roof_storey(group, rnd)
-    objects = [b.make(mats) for b in [*main.values(), *lost.values(), floors, base, ground, present] if b.f]
+    objects = [b.make(mats, 20 if b is base else 32) for b in [*main.values(), *lost.values(), floors, base, ground, present] if b.f]      # the planes of split stone meet in sharp lines
     for o in objects:
         if o.name.startswith("Later • "):
             o.hide_render = o.hide_viewport = True

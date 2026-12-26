@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCENES = {"lago-02": "marsh", "lago-29": "basil", "lago-35": "loaf"}
+SCENES = {"lago-02": "marsh", "lago-29": "basil", "lago-35": "loaf", "lago-43": "cement"}
 LAYERS = ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
 
 

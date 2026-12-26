@@ -42,7 +42,7 @@ import shoot
 
 # Shots with something alive in them are finished by alive/. The first three are made from nothing else. Beside these, every moving shot in
 # which one of the town's flags can be seen is found by alive/flags.py and finished the same way.
-SCENES, LAYERS = ("lago-02", "lago-29", "lago-35"), ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
+SCENES, LAYERS = ("lago-02", "lago-29", "lago-35", "lago-43"), ("lago-05", "lago-06", "lago-09", "lago-18", "lago-33")
 STILLS = ("film-13@3.5", "film-14@5.0", "film-35@4.0", "film-21@4.0", "film-34@4.0", "film-33@10.0", "film-18@1.0")
 INSIDE = ("living", "lobby", "corridor", "stair", "hall", "foyer", "salone", "restaurant", "nave", "inside", "kitchen", "court", "loggia")
 TEST = ("lago-26@0", "lago-06@8", "lago-14@2", "lago-24@0", "lago-27@4", "cinema-5-hall@2", "querini-1-street@3")

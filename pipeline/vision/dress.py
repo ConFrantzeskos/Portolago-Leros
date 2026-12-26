@@ -177,6 +177,7 @@ def dress(sites, top, put, scene):
             px, py, faces = wall(key, x, y)
             flag("kingdom", wide, 0.14 + 0.03 * (seed % 3), 1.85, 50, seed, px, py, base + z, radians(faces + 90))
         cafe(top, group, put, held)
+        morning(top, group)
     if "hotel" in sites:
         terrace(sites["hotel"], top, group, put, held)
     scene["flags"] = json.dumps(flying)
@@ -201,6 +202,20 @@ def cafe(top, group, put, held):
             put(made[k % len(made)], group, x, y, top(x, y), 1.9 * k)
             k += 1
             s += gap + 0.18 * sin(2.3 * k)
+
+
+def morning(top, group):
+    """The shops of Via Querini that stand open put some of their stock before the door (see shops.outside)."""
+    import shops
+    for o in [o for o in bpy.data.objects if o.get("trade")]:
+        m = o.matrix_world.copy()
+        near = lambda x, y: top(*(m @ Vector((x, y, 0))).xy) - m.translation.z
+        made = shops.outside(o["trade"], o["front"], o["door"], o["leaf"], o["wall"], near, int(o.name.split(" • ")[1].split()[-1]))
+        if made:
+            for c in list(made.users_collection):
+                c.objects.unlink(made)
+            group.objects.link(made)
+            made.matrix_world = m
 
 
 def terrace(site, top, group, put, held):

@@ -195,7 +195,7 @@ def hang(kind, wide, high, seed=1, slope=None, slack=1.0, ties=None, name=None, 
     if slope:
         top = top - slope[1] * np.clip((u * wide - slope[0]) / (wide - slope[0]), 0, 1)
     if lead:
-        top = top - lead[1] * np.clip(1 - u * wide / lead[0], 0, 1) ** 1.15
+        top = top - lead[1] * np.clip(1 - u * wide / lead[0], 0, 1)
     k = slack * (0.25 + 0.75 * v ** 0.7)
     fold = 0.030 * np.sin(u * wide * 5.1 + a[0] + 0.7 * v) + 0.018 * np.sin(u * wide * 9.7 + a[1] - 1.3 * v) + 0.045 * np.sin(u * wide * 1.7 + a[2] + 0.5 * v)
     belly = 0.10 * slack * np.sin(pi * np.clip(v, 0, 1) ** 1.3 * 0.82) * (0.6 + 0.4 * np.sin(u * 3.0 + a[3]))

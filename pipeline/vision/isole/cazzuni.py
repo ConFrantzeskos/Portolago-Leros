@@ -197,7 +197,9 @@ def parapet(group, mat, seed=5):
     """Field stones laid dry on the lining, for one pit about its own middle; the way in lies towards -y."""
     turns = np.radians(np.linspace(-90 + 347, -90 + 13, 120))
     line = [((R + 0.05) * cos(t), (R + 0.05) * sin(t)) for t in turns]
-    walls = [drystone.build("Parapet", group, mat, line[::-1], base=0.47, courses=3, thick=0.62, seed=seed)]
+    wide = [((R - 0.04) * cos(t), (R - 0.04) * sin(t)) for t in turns]
+    walls = [drystone.build("Parapet", group, mat, line[::-1], base=0.50, courses=3, thick=0.62, seed=seed, tilt=0.45),
+             drystone.build("Footing", group, mat, wide[::-1], base=0.36, courses=1, thick=0.86, high=0.24, seed=seed + 9, cope=False, long=(0.42, 0.78), tilt=0.4)]
     for n, side in enumerate((((0.78, -R - 1.55), (0.78, -R - 0.02)), ((-0.78, -R - 0.02), (-0.78, -R - 1.55)))):
         walls.append(drystone.build(f"Way in {n}", group, mat, side, base=-0.10, courses=6, thick=0.50, seed=seed + 1 + n))
     return walls

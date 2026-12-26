@@ -380,4 +380,4 @@ def scene(view=None):
     s.scatter("grass", 16000, 15, 150, (0.15, 0.4), gather=0.5, name="Grass", seed=7)
     s.scatter("olive", 220, 45, 700, (2.6, 4.6), gather=1.0, name="Olives", steepest=0.9, seed=6)
     z = high(*eye)
-    return s, dict(main=dict(at=(*eye, z + 1.66), to=(*aim, z + 1.66 + 3.4), lens=30, day="1938-04-21", hour=9.6, fstop=9))
+    return s, dict(main=dict(at=(*eye, z + 1.77), to=(*aim, z + 1.77 + 3.75), lens=30, day="1938-04-21", hour=9.6, fstop=9))

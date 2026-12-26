@@ -1705,6 +1705,7 @@ VIEWS = {
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),
     "a1-door": dict(site="villa-01", at=(-1.6, -1.4, 1.6), to=(7.0, 6.6, 2.3), lens=45, **PM),
+    "a1-threshold": dict(site="villa-01", at=(1.444, 2.399, 1.6), to=(4.539, 7.540, 1.68), lens=32, **PM),       # its pair is workers 2-threshold: six metres back, one eye height, one lens
     "a1-side": dict(site="villa-01", at=(-10.5, 6.0, 1.6), to=(3.5, 19.0, 2.4), lens=32, **PM),
     # Type B, villa-02
     "b-front": dict(site="villa-02", at=(-2.0, -14.5, 1.6), to=(14.0, 2.0, 2.4), lens=32, **PM),

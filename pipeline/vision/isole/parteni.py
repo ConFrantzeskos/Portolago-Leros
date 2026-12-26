@@ -304,6 +304,40 @@ def fence(o, line, up):
             o.iron.tube([(a[0], a[1], a[2] + h), m, (b[0], b[1], b[2] + h)], 0.0022, "galv", 4)
 
 
+def railhead(o, line, up, seed):
+    """Where the line stops for the time being: the ballast runs out past the rails, with the next sleepers laid on it and spare ones stacked."""
+    r = random.Random(seed)
+    (x0, y0), (x1, y1) = line[-2], line[-1]
+    a = np.arctan2(y1 - y0, x1 - x0)
+    at = lambda s, v: (x1 + s * cos(a) - v * sin(a), y1 + s * sin(a) + v * cos(a))
+    cols, rows = 26, 9
+    grid = []
+    for i in range(cols + 1):
+        s = -1.2 + 5.6 * i / cols
+        half = 1.02 * (1 + 0.10 * sin(2.1 * s + seed)) * max(0.0, min(1.0, (4.4 - s) / 2.2)) ** 0.5
+        row = []
+        for j in range(rows + 1):
+            v = -1 + 2 * j / rows
+            p = at(s, v * half)
+            row.append((*p, up(*p) - 0.16 + 0.165 * (1 - abs(v) ** 3) * min(1.0, (4.4 - s) / 1.6) + r.uniform(-0.008, 0.008)))
+        grid.append(row)
+    for i in range(cols):
+        for j in range(rows):
+            o.soft.face([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]], "ballast")
+
+    def sleeper(s, v, z, turn):
+        c = at(s, v)
+        w = a + turn
+        quad = [(c[0] + p * cos(w) - q * sin(w), c[1] + p * sin(w) + q * cos(w)) for p, q in ((-0.065, -0.48), (0.065, -0.48), (0.065, 0.48), (-0.065, 0.48))]
+        o.iron.slab(Polygon(quad), z - 0.05, z + 0.004, "rail")
+    for k in range(4):
+        s = 0.30 + 0.62 * k + r.uniform(-0.03, 0.03)
+        sleeper(s, r.uniform(-0.03, 0.03), up(*at(s, 0)) + 0.012, r.uniform(-0.05, 0.05) * (1 + k))
+    for k in range(9):                                       # the stack beside the line
+        s, v = 1.6 + 0.17 * (k % 3), 1.75
+        sleeper(s, v + r.uniform(-0.03, 0.03), up(*at(1.7, v)) + 0.055 * (k // 3 + 1), r.uniform(-0.05, 0.05))
+
+
 def scene(view=None):
     import life
     s = stage.Stage(AT, TURN, title="Parteni")
@@ -315,7 +349,7 @@ def scene(view=None):
     floor = {g["number"]: box(g["x"] - 1.6, g["y"] - 1.6, g["x"] + g["l"] + 1.6, g["y"] + g["d"] + 1.6) for g in stores}
     ground = Polygon([(-104, 30), (-88, 0), (-70, -26), (-30, -33), (30, -31), (62, -12), (90, -8), (90, 36), (56, 33), (-40, 33), (-70, 30)])
     s.level(ground, yard, 9.0, rough=0.02)
-    worn = unary_union([LineString([(-86, 10), (-66, 0), (-30, 1.4), (60, 1.6)]).buffer(5.2), box(-46, -20, -30, 24), LineString([(-46, -14), (-68, -14)]).buffer(4)])
+    worn = unary_union([LineString([(-86, 10), (-66, 0), (-30, 1.4), (60, 1.6)]).buffer(5.2), box(-46, -20, -30, 24), LineString([(-46, -14), (-68, -14)]).buffer(4), box(-62.5, -12.5, -41.5, 10.5).buffer(1.5)])     # and where the floats and chains are laid out
     s.level(worn, None, 2.6, "trod")
     for g in stores:
         s.level(floor[g["number"]], g["z"] - 0.14, 1.6, "built")
@@ -333,6 +367,8 @@ def scene(view=None):
     o = begin("Yard", **concrete(), rail=M.paint("Rail brown", "6a5646", 0.8, 0.3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "rocky_gravel", "8c8270", 0.25, 1.6, 0.02), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
     track(o, RAIL, up)
     track(o, BRANCH, up)
+    railhead(o, RAIL, up, 5)
+    railhead(o, BRANCH, up, 9)
     for x, y in ((-22.0, -4.4), (-6.0, 5.9), (24.0, -2.6), (56.0, 6.0)):
         lamp(o, x, y, float(yard(x, y)), 4.6)
     high = lambda x, y: float(s.height(np.array([x]), np.array([y]))[0][0])

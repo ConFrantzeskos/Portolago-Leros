@@ -332,6 +332,7 @@ VIEWS = {
     "2-front": dict(site="workers-13", at=(-5.5, -13.0, 1.6), to=(9.4, 1.0, 4.3), lens=28, **WEST),
     "2-square": dict(site="workers-13", at=(11.3, -21.5, 1.7), to=(11.3, 0, 4.4), lens=28, **WEST),
     "2-door": dict(site="workers-13", at=(4.8, -6.4, 1.6), to=(5.7, 1.5, 2.6), lens=42, **WEST),
+    "2-threshold": dict(site="workers-13", at=(5.9, -4.5, 1.6), to=(5.9, 1.5, 1.68), lens=32, **WEST),            # its pair is villas a1-threshold
     "2-kitchen": dict(site="workers-13", at=(4.18, 4.42, 2.42), to=(1.0, 2.35, 1.72), lens=20, trim=3.4, **WEST),
     "2-range": dict(site="workers-13", at=(4.15, 2.15, 2.42), to=(0.9, 4.35, 1.72), lens=20, trim=3.4, **WEST),
     "2b-front": dict(site="workers-14", at=(28.0, -13.0, 1.6), to=(13.0, 1.0, 4.3), lens=28, **WEST),

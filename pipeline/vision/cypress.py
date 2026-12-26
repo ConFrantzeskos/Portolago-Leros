@@ -76,12 +76,12 @@ def tree(name, seed, high, mats):
     r = random.Random(seed)
     v, f, m = [], [], []
     wide = high * r.uniform(0.085, 0.105) + 0.10         # the widest half-breadth
-    foot = 0.16
+    foot = r.uniform(0.20, 0.30)
 
     def girth(t):                                        # t runs from the lowest shoots to the tip
-        return wide * min(1.0, (t / 0.16) ** 0.6) * (1 - max(0, (t - 0.25) / 0.75) ** 1.7) ** 0.9 + 0.015
+        return wide * min(1.0, 0.50 + 0.50 * (t / 0.20) ** 0.7) * (1 - max(0, (t - 0.25) / 0.75) ** 1.7) ** 0.9 + 0.015
     ring = 9
-    levels = [(0.0, 0.055 + high * 0.006), (foot, 0.04 + high * 0.005), (high * 0.5, 0.03), (high * 0.92, 0.008)]
+    levels = [(0.0, 0.062 + high * 0.007), (0.12, 0.040 + high * 0.006), (foot, 0.036 + high * 0.005), (high * 0.5, 0.03), (high * 0.92, 0.008)]
     for z, q in levels:
         v.extend(Vector((q * cos(2 * pi * k / ring), q * sin(2 * pi * k / ring), z - 0.1)) for k in range(ring))
     for j in range(len(levels) - 1):
@@ -92,7 +92,7 @@ def tree(name, seed, high, mats):
     n, tall = len(v), high - foot
     for j in range(15):
         t = j / 14
-        q = girth(t) * 0.66 if t < 1 else 0.004
+        q = girth(t) * (0.30 + 0.36 * min(1, t / 0.12)) if t < 1 else 0.004
         v.extend(Vector((q * (1 + 0.12 * sin(3 * k + j)) * cos(2 * pi * k / 14), q * (1 + 0.12 * cos(2 * k - j)) * sin(2 * pi * k / 14), foot + 0.10 + t * tall * 0.95)) for k in range(14))
     for j in range(14):
         for k in range(14):
@@ -100,7 +100,7 @@ def tree(name, seed, high, mats):
             m.append(1)
     kinds = [spray(r) for _ in range(6)]
     # Lobes: the upright boughs bulge a little here and there
-    lobes = [(r.uniform(0, 2 * pi), r.uniform(0.05, 0.9), r.uniform(0.04, 0.14)) for _ in range(16)]
+    lobes = [(r.uniform(0, 2 * pi), r.uniform(0.02, 0.92), r.uniform(-0.16, 0.24)) for _ in range(22)]
     count = int(3600 * (high / 4) ** 1.5)
     done = 0
     while done < count:
@@ -113,7 +113,8 @@ def tree(name, seed, high, mats):
         out = Vector((cos(w), sin(w), 0))
         axis = (Vector((0, 0, 1)) + out * r.uniform(0.12, 0.55) + Vector((r.gauss(0, 0.13), r.gauss(0, 0.13), 0))).normalized()
         turn = Vector((0, 0, 1)).rotation_difference(axis).to_matrix().to_4x4() @ Matrix.Rotation(r.uniform(0, 2 * pi), 4, "Z")
-        place = Matrix.Translation(out * q + Vector((0, 0, foot + t * tall * 0.97 - 0.06))) @ turn @ Matrix.Scale(r.uniform(0.8, 1.4), 4)
+        low = 0.10 * max(0, 1 - t / 0.10) * sin(3 * w + seed) if t < 0.10 else 0          # the lowest boughs start unevenly
+        place = Matrix.Translation(out * q + Vector((0, 0, foot + t * tall * 0.97 - 0.06 + low))) @ turn @ Matrix.Scale(r.uniform(0.8, 1.4), 4)
         a, b = kinds[r.randrange(6)]
         n = len(v)
         v.extend(place @ p for p in a)

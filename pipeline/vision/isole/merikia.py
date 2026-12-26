@@ -256,16 +256,20 @@ def lamp(o, x, y, z, high=3.9):
     o.iron.turned(x, y, [(0.215, t + 0.67), (0.215, t + 0.69), (0.15, t + 0.80), (0.075, t + 0.86), (0.06, t + 0.90), (0.02, t + 0.93), (0, t + 0.93)], "galv", 28)
 
 
-def ballast(o, p, up):
-    """The bed of broken stone under a line of rails."""
+def ballast(o, p, up, beds=()):
+    """The bed of broken stone under a line of rails. Where it lies within the bed of a line laid before it, it dips under that one."""
     d = np.gradient(p, axis=0)
     d /= np.hypot(*d.T)[:, None]
     n = np.stack([-d[:, 1], d[:, 0]], 1)
     r = np.random.default_rng(7)
+    under = np.zeros(len(p))
+    for q in beds:
+        far = np.array([np.hypot(*(np.asarray(q) - c).T).min() for c in p])
+        under = np.maximum(under, 0.05 * np.clip((0.75 - far) / 0.35, 0, 1))
     rows = []
     for a, h in ((-1.02, -0.16), (-0.80, -0.045), (-0.60, -0.006), (-0.30, 0.004), (0.0, -0.004), (0.30, 0.004), (0.60, -0.006), (0.80, -0.045), (1.02, -0.16)):
         q = p + n * (a + r.uniform(-0.03, 0.03, len(p)) * (abs(a) > 0.5))[:, None]
-        rows.append([(x, y, up(x, y) + h + g) for (x, y), g in zip(q, r.uniform(-0.007, 0.007, len(p)))])
+        rows.append([(x, y, up(x, y) + h + g - u) for (x, y), g, u in zip(q, r.uniform(-0.007, 0.007, len(p)), under)])
     for one, two in zip(rows, rows[1:]):
         for i in range(len(p) - 1):
             o.soft.face([one[i], two[i], two[i + 1], one[i + 1]], "ballast")
@@ -310,7 +314,7 @@ def kept(p, d, n, k, gauge, others, later):
 def track(o, line, up, gauge=0.60, others=(), later=()):
     """Light rails on pressed steel sleepers, half sunk in ballast. others are the middle lines of the tracks it meets; later says which of them were laid first."""
     p = smooth(line, 0.35)
-    ballast(o, p, up)
+    ballast(o, p, up, [w for w, after in zip(others, later) if after])
     d = np.gradient(p, axis=0)
     d /= np.hypot(*d.T)[:, None]
     n = np.stack([-d[:, 1], d[:, 0]], 1)
@@ -445,7 +449,7 @@ def scene(view=None):
     def shoulder(x, y):
         """The ground behind the wing walls: level with their tops, and up the hill behind the face."""
         out = d * (x - MOUTH[0]) - c * (y - MOUTH[1])
-        return zm + np.where(out > 0, np.clip(3.45 - out * 2.55 / 6.2, 0.55, 3.45), 3.55 + np.clip(-out, 0, 20) * 0.55)
+        return zm + np.where(out > 0, np.clip(3.45 - out * 2.55 / 6.2, 0.55, 3.45), 3.52 + np.clip(-out - 1.80, 0, 20) * 0.62)          # the hill begins to climb behind the coping, which covers the first 1.7 m
     s.level(Polygon(spin([(-5.6, 9.0), (5.6, 9.0), (5.6, -6.6), (-5.6, -6.6)], MOUTH, turn)), shoulder, 4.0)
     cut = Polygon(spin([(-2.1, 0.12), (2.1, 0.12), (4.05, -6.3), (-4.05, -6.3)], MOUTH, turn))
     s.level(cut, lambda x, y: zm - 0.04 + 0 * x, 0.36, "trod")
@@ -526,9 +530,10 @@ def scene(view=None):
     s.keep(grassy)
     s.scatter("rock", 5200, 25, 420, (0.25, 1.1), gather=0.9, name="Rocks", seed=2)
     s.scatter("lentisk", 9000, 26, 620, (0.5, 1.5), gather=0.95, name="Lentisk", seed=3)
-    s.scatter("heath", 26000, 22, 600, (0.25, 0.6), gather=0.6, name="Heath", seed=4)
-    s.scatter("spurge", 7000, 20, 260, (0.3, 0.7), gather=0.8, name="Spurge", seed=5)
-    s.scatter("grass", 16000, 20, 160, (0.15, 0.4), gather=0.5, name="Hill grass", seed=7)
+    s.scatter("lentisk", 15000, 95, 640, (0.30, 0.85), gather=0.75, name="Low mastic", seed=14)
+    s.scatter("heath", 9000, 22, 60, (0.25, 0.6), gather=0.6, name="Heath", seed=4)
+    s.scatter("spurge", 2000, 20, 58, (0.3, 0.7), gather=0.8, name="Spurge", seed=5)
+    s.scatter("grass", 12000, 20, 75, (0.15, 0.4), gather=0.5, name="Hill grass", seed=7)
     s.scatter("olive", 120, 45, 700, (2.8, 5.0), gather=1.0, name="Wild olives", steepest=0.9, seed=6)
     s.plant("olive", [(-1.0, 12.5), (20.6, 47.0), (22.0, 58.0), (49.0, 8.5), (52.5, 20.0), (53.5, 33.0)], (3.6, 5.2), seed=9)
     return s, dict(main=dict(at=(*eye, float(fall(*eye)) + 0.32 + 1.62), to=(look[0], look[1], float(fall(*eye)) + 0.32 + 1.62 + 2.6), lens=28, day="1938-04-21", hour=8.9, fstop=9),
