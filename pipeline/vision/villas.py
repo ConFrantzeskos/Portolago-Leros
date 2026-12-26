@@ -1165,15 +1165,15 @@ def type_a(h):
     h.oculus(r, A(8.36, 5.4), 3.79, 0.40, 1, 2)
     h.door(r, A(7.5, 0.95), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.35)
     # North flat. Under the canopy every opening reaches up to it
-    light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0, ajar=[(0, 62)])
-    light(A(14.50, 5.4), 1.60, 1.20, 1.50, leaves=2, rows=3, bars=1, blind=0.0)
+    light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0)
+    light(A(14.50, 5.4), 1.60, 1.20, 1.50, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 38)])
     h.door(r, A(15.48, 5.4), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
     # Sitting and dining room
     h.corner(r, A(18.40, 0), 1.99, 1.45, 1.60, 1.30, 2, 2, inset=0.33, rows=3, bars=1, blind=0.0, trim=None, curtain="none", shade=-0.235)
     h.sill(r.path, A(18.40, 0) - 0.27, 1.60, 3.44, -0.33)
     k = A(18.40, 0)
     h.trim.block(r.path, k - 1.99 - 0.13, k + 1.45 + 0.13, 2.904, 2.955, 0.15, -0.05, "wall")
-    light(A(24.28, 0), 1.60, 3.00, 1.30, hood=True, leaves=2, rows=3, bars=2, blind=0.0, ajar=[(0, 58)])
+    light(A(24.28, 0), 1.60, 3.00, 1.30, hood=True, leaves=2, rows=3, bars=2, blind=0.0)
     h.arched(r, A(26.7, 3.79), 1.85, 0.60, 1.90, 5, 2, d=-0.25, sill=False)
     h.sill(r.path, A(26.7, 3.79), 1.85, 0.60, -0.25)
     # Kitchen, bath and bedrooms, to the yard
@@ -1181,7 +1181,7 @@ def type_a(h):
     light(A(23.76, 8.7), 1.60, 0.80, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 82)])
     h.door(r, A(24.60, 8.7), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
     light(A(19.62, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.24)
-    light(A(16.27, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 75), (1, 60)])
+    light(A(16.27, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0)
     h.oculus(r, A(14.34, 10.9), 2.34, 0.40, 1, 2, wide=0, d=-0.25)
     light(A(11.98, 10.7), 1.60, 2.00, 1.30, hood=True, leaves=2, rows=3, bars=2, blind=0.38)
     # South flat, round to the garden door
@@ -1912,8 +1912,8 @@ VIEWS = {
     "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, **PM),
     "an-yard-2": dict(site="villa-03", at=(22.62, 10.62, 2.15), to=(25.4, 8.5, 1.75), lens=24, **PM),
     "an-yard-3": dict(site="villa-03", at=(28.6, 9.6, 0.4), to=(27.0, 0.0, 1.0), lens=28, **PM),
-    "an-hall": dict(site="villa-03", at=(19.25, 6.66, 2.1), to=(13.5, 6.05, 1.95), lens=18, trim=1.2, **AM),
-    "an-hall-2": dict(site="villa-03", at=(17.35, 6.72, 2.12), to=(17.25, 3.4, 1.85), lens=18, trim=1.0, **AM),
+    "an-hall": dict(site="villa-03", at=(16.62, 6.70, 2.12), to=(17.75, 3.4, 1.80), lens=18, trim=1.1, **AM),
+    "an-hall-2": dict(site="villa-03", at=(18.95, 6.62, 2.1), to=(13.5, 5.95, 1.95), lens=20, trim=0.8, **AM),
     "an-hall-3": dict(site="villa-03", at=(13.85, 6.40, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.2, **AM),
     "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.7, **AM),
     "an-living-2": dict(site="villa-03", at=(19.15, 5.08, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=1.5, **AM),
