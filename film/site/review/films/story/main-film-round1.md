@@ -1,6 +1,6 @@
-# Portolago — Main Film Storylines (Round 1)
+# Portolago — Main Film Storylines (Round 1 · Expanded to 4 Candidates)
 
-*Three genuinely different storylines for the main film (`Portolago`, 5 to 8 minutes), written independently before reading Codex's Round 1 boards. Every storyline works with zero people and zero music, carried by 1930s cinema framing, movement of wind, sea, light, flags, boats, aircraft, and vehicles, and real diegetic sound.*
+*Four genuinely different storylines for the main film (`Portolago`, 5 to 8 minutes), developed independently before reading Codex's Round 1 boards. Every storyline works with zero people and zero music, carried by 1930s cinema framing, movement of wind, sea, light, flags, boats, aircraft, and vehicles, and real diegetic sound. Each candidate includes Codex's three captions-off tests and our strongest honest self-objection.*
 
 ---
 
@@ -26,6 +26,13 @@
 
 **Act IV · What Outlasted Empire (5:10–6:30).** After German surrender in May 1945 and union with Greece on 7 March 1948, Portolago resumes its Greek name, Lakki. Mayor Georgios Valsamis and islanders halt a 1947–48 order to demolish the bombed cinema. After one golden-hour glimpse of the unbuilt 1938 *Ginnasio*, dusk settles on 2026: the cinema screening, the restored hotel returned to the municipality, and Lakki Bay reflecting a town that outlived every flag raised over it.
 
+### Codex's Three Captions-Off Tests & Strongest Self-Objection
+
+- **Image that makes a stranger want to go to Leros (captions off):** The single noon-to-dusk swoop dropping straight through the open sixteen-column sky ring of the Market, gliding under the west arch past Piazza Roma's lone palm, and climbing the ocean-liner curve of *Cinema-Teatro Roma* as its lamps warm at dusk.
+- **Turn that makes them stay to the end (captions off):** Rising slowly above the quiet curved villas of Viale del Re until the camera reveals how widely they are dispersed among eucalyptus trees—cutting straight across the perimeter wall to Gonià's steel-trussed naval storehouse and grey warship masts.
+- **What can only happen here:** A 1930s Italian modernist seafront of continuous curves planted inside a closed Greek island bay that looks like a lake, where war sheared *only* the Fascist Party wing off the Town Hall and left the civil town standing.
+- **Strongest honest self-objection:** **With captions off and no score, you cannot see a letter, a budget, or three ministries saying no.** The film's titular engine—Lago's fifteen-million-lire wager—exists in prose, not optics, so without captions the opening risks playing as a handsome architectural tour waiting for words to explain its premise.
+
 ---
 
 ## Storyline 2: *The Water in the Tower*
@@ -50,6 +57,13 @@
 
 **Movement IV · Returning to the Shore (4:55–6:15).** The sky clears into March 1948. On the warm quay wall rest a sprig of basil and a wrapped loaf, quiet tokens of the boy who swam ashore and the islanders who fed hungry Italian prisoners. Morning light fills Caserma Regina's tiled passage and the naval hospital's arches. Gliding past the unbuilt 1938 *Ginnasio*'s curved prow in evening sun and the waiting Market, the camera slips back onto Lakki Bay at blue hour as calm water holds the warm lights of a Greek town at peace with its Italian stone.
 
+### Codex's Three Captions-Off Tests & Strongest Self-Objection
+
+- **Image that makes a stranger want to go to Leros (captions off):** The pre-dawn mirror of Lakki Bay with overlapping headlands sealing out the sea—followed by the match-cut from sunlight shivering inside the fourth-floor cistern down through the sixteen-column circular oculus and out onto the seaplane's silver wake.
+- **Turn that makes them stay to the end (captions off):** After three minutes of calm, engineered water—cisterns, marble wash-down, serene bay—forty-metre white water plumes erupt in total visual silence two and a half seconds before the shockwave shivers the moored boats ashore.
+- **What can only happen here:** Nowhere else do an almost landlocked Aegean lake-bay, Italian drainage eucalyptus, a fourth-floor water tank atop a circular rationalist market, and a 1943 destroyer sinking share a single 850-metre bowl of water.
+- **Strongest honest self-objection:** **It may be too elliptical for a first-time viewer who has never heard of Leros.** With captions off, the sensory arc is unmistakable, yet a stranger watching water move from a roof tank to bomb columns to rain inside a cinema could leave mesmerised without ever understanding *why* Italy built here or how the town passed into Greek hands.
+
 ---
 
 ## Storyline 3: *The Buildings That Never Were*
@@ -73,6 +87,46 @@
 **Chapter III · Subtraction (3:25–5:10).** War edits harder than any architect. British bombs hit San Francesco in October 1940. After Italy's September 1943 armistice, British and Italian forces hold Leros together until German bombers strike the bay on 26 September (two shore-bound shots of *Vasilissa Olga* and *Intrepid* under delayed thunder) and German landings force surrender on 16 November. Subtraction sweeps the frame: Villa Apostolidi's three-tiered officers' club vanishes into open waterfront square; *Casa Littoria* shears cleanly off the Town Hall in one sideways track; the Naval Hospital's glazed wards drop into the dark mouth of its rock-cut shelter tunnel; and in the 1970s *Casa del Balilla*, having survived every bomb, disappears into indifference.
 
 **Chapter IV · The Open Drawing (5:10–6:45).** Subtraction is not the end. In 1947–48 Mayor Georgios Valsamis and islanders halt the demolition of the bombed cinema; the roofless shell screens summer films before reopening restored in 2009. In 1951 San Francesco reopens as the Orthodox cathedral of Agios Nikolaos. In July 2026 the restored *Albergo Roma* returns to the municipality. Beside the clamped, waiting arch of the Market, Bernabiti's unbuilt 1938 *Ginnasio* stands for five golden-hour seconds before dissolving back to Lakki's real harbour lights: some buildings were lost, some were saved, and some are still waiting to be imagined.
+
+### Codex's Three Captions-Off Tests & Strongest Self-Objection
+
+- **Image that makes a stranger want to go to Leros (captions off):** Warm evening sun beside the real curved seafront as the unbuilt 1938 *Ginnasio*'s crisp ocean-liner prow and single porthole materialise beside the waiting Market, then dissolve back into Lakki's real dusk harbour lights.
+- **Turn that makes them stay to the end (captions off):** The continuous sideways track across the Town Hall at noon where crossing the corner joint turns sky to November overcast and erases the entire *Casa Littoria* wing cleanly into open water—answered later when the cinema's blown-open ceiling closes overhead and a projector beam wakes in the dark.
+- **What can only happen here:** Only on Leros does a real 1930s rationalist harbour town sit alongside archival blueprints for an unbuilt 1923 Venetian seaplane village and an unbuilt 1938 ocean-liner secondary school drawn for the very same bay.
+- **Strongest honest self-objection:** **Dissolving buildings into and out of thin air risks looking like a clever architectural visual-effects trick instead of a real island you want to book a ferry to.** With captions off, viewers can also lose track of which buildings actually exist in Lakki today and which are paper ghosts.
+
+---
+
+## Storyline 4: *The Most Beautiful Town in the World*
+
+*(Built directly around the owner's core prompt: making strangers across the world fall in love with Leros—the dream of a new Italian empire, the extraordinary promise of Portolago as it grew, the war that took it away, and Lakki in Greek hands: could this still be the most beautiful town in the world, despite its history?)*
+
+### The Seven Lines
+
+1. **The question:** Could a small, half-forgotten Greek harbour built out of an Italian empire's marsh still become the most beautiful town in the world, despite its history?
+2. **Who or what we follow:** One unbroken sweep of Aegean light crossing Lakki Bay from dawn to dusk—and across a century from 1912 to 2026—showing who dreamed the town, how extraordinarily it grew, how war broke its grip, and what shines again now that Lakki lies in Greek hands.
+3. **The turn:** After three luminous minutes of falling utterly in love with Portolago's 1938 promise—curved canopies, white linen curtains, sixteen columns open to the sky—the light slams cold into autumn 1943: the same sheltered bay traps two Allied destroyers under silent bomb columns, war strips the town of its empire, and decades of empty barracks leave Greece holding a bruised masterpiece the world forgot.
+4. **First picture and last picture:** First, a breathtaking Malick sunrise glide skimming low across Lakki's mirror-still closed bay—hills overlapping so no open sea shows, young eucalyptus silver in first light, and the pale curved rim of the waterfront catching pink morning sun. Last, a long slow climb starting inside the sunlit circular courtyard of the Primary School (where Greek children still learn island dances), rising over the five tall arches, the curved canopy of Via Querini Stampalia, the waiting sixteen-column Market ring, and the glowing restored *Albergo Roma* and *Cinema-Teatro Roma* until the entire bay shines in warm 2026 golden hour. The last picture can only follow the rest because a stranger falls truly in love with Lakki only after watching its beauty survive both imperial pride and wartime ruin.
+5. **The one shot people will remember:** A sumptuous *Vogue*-meets-Fellini late-afternoon glide along the curved seafront and into Piazza Roma—sheer white curtains breathing from *Albergo Roma*'s rounded balconies, the lone palm swaying against pale stone, warm dusk lamps catching along the ocean-liner curve of the cinema—followed by a direct match-cut across eighty-eight years to the same restored lamps glowing over a calm Greek harbour in 2026.
+6. **The sound that carries it:** One island day expanding across history: calm dawn swell and dry eucalyptus breeze, Italian flying-boat engines banking over Lepida, sunlit 1938 street life in pure objects (canvas awnings snapping on Via Querini Stampalia, clockwork ticking in the Market tower, shutters clacking, launches idling), then the abrupt chill of the 1943 Raid's silent plumes and 2.5-second delayed blast, bronze church bells bridging Catholic 1939 to Orthodox 1951, and finally warm Greek harbour evening—cicadas, gentle tide against stone, and a ferry horn echoing softly off Leros's hills.
+7. **What the viewer feels at the end:** **Love.**
+
+### The Narrative Arc (7:00)
+
+**Act I · The Dream of an Empire (0:00–1:30).** Dawn over Lakki Bay: water flat as glass, hills locking out the Aegean, winter marsh reeds giving way to slender eucalyptus trees brought by Italy to dry the shore. Across at Lepida, where Italy began its seaplane base in 1923 after formalising rule over the Dodecanese, a flying boat skims the slipway and banks above the enclosed basin; we catch one brief sunlit breath of Florestano Di Fausto's unbuilt Venetian airmen's village before reality pivots west. At Gonià's naval base and behind the 1929 Florentine-styled sailors' barracks, an empire is digging in—and in November 1932 Governor Mario Lago asks Mussolini for fifteen million lire to raise a new town on the marsh opposite, *"military in character, but pleasant and smiling."*
+
+**Act II · Extraordinary Promise (1:30–3:45).** Morning brightens into 1938, and the film lets a stranger fall completely in love with what Rodolfo Petracco and Armando Bernabiti built in just six years. Every camera move celebrates Mediterranean poise: the brick-cornered Customs House; the curved shopfronts and striped corner awnings of Via Querini Stampalia where Italian signs hung over Greek-owned roofs; the sixteen-column ring of the Market opening straight to the Aegean sky beneath its clock-and-water tower; the five tall arches and four round nursery grilles of the Primary School; the clean outside staircases of Viale Impero where handrails sweep straight into balconies; and Piazza Roma on 21 April 1938, when *Albergo Roma*'s nineteen rooms opened beside the curving prow of *Cinema-Teatro Roma*. Linen curtains lift toward the bay, light slices clean terrazzo, and the architecture feels impossibly generous for a remote military garrison.
+
+**Act III · The War That Took It Away (3:45–5:25).** The air turns brittle. San Francesco, finished in May 1939, takes British bombs in October 1940. On the evening of 8 September 1943, an untouched villa wireless hums while Greek church bells ring out across the dark water: armistice. British and Italian forces hold the island together until Sunday morning, 26 September, when two shore-bound cuts from the Raid break the film's heart: forty-metre white columns rising in silence beside *Vasilissa Olga* and *HMS Intrepid* two and a half seconds before the blast hits Lakki's quay, then *Olga*'s vertical bow sliding under black smoke. On 12 November German troops land; on 16 November the garrison surrenders; at dawn an Italian flag comes down a barracks roof while a wrapped loaf rests on a stone wall. Across Piazza Roma, *Casa Littoria* shears cleanly off the Town Hall into empty sky; inside the Naval Hospital, glazed wards drop into the shadow of its rock-cut tunnel; empty barracks corridors stretch into the long, difficult decades after the war.
+
+**Act IV · Lakki in Greek Hands (5:25–7:00).** After German surrender in May 1945 and union with Greece on 7 March 1948, the town reclaims its Greek name, Lakki. When an order comes down in 1947–48 to pull down the roofless cinema, Mayor Georgios Valsamis and islanders stop full demolition and turn the shell into an open-air summer cinema; in 1951 San Francesco reopens as the Orthodox cathedral of Agios Nikolaos. In 2009 the restored cinema reopens; in July 2026 the restored hotel returns to the municipality; only the Market's clamped brick arch still waits. From the sunlit round courtyard of the Primary School, the camera climbs in one long Malick rise over every curved roof—glimpsing the unbuilt 1938 *Ginnasio* for three luminous seconds before returning to real 2026 golden hour—leaving the whole curved bay glowing beneath a quiet question: could this still be the most beautiful town in the world?
+
+### Codex's Three Captions-Off Tests & Strongest Self-Objection
+
+- **Image that makes a stranger want to go to Leros (captions off):** The pink-gold dawn glide across the mirror-calm enclosed bay, followed by the late-afternoon *Vogue* swoop past *Albergo Roma*'s billowing linen curtains, Via Querini Stampalia's curved canopies, and the sixteen-column Market open to a blinding blue Aegean sky.
+- **Turn that makes them stay to the end (captions off):** Just as the town hits peak Mediterranean radiance, two grey destroyers lie trapped inside the same closed lake, silent white water plumes erupt forty metres high, and the camera watches a paradise stripped bare by war—making the return of warm evening light to the restored cinema, hotel, and school courtyard feel deeply earned.
+- **What can only happen here:** Only on Leros did a 1930s Italian imperial naval dream leave behind a complete curved rationalist harbour town that survived the Battle of Leros, passed into Greek hands, endured decades of empty-barracks stigma, and is visibly waking back into beauty in 2026.
+- **Strongest honest self-objection:** **Because it walks the full chronological arc (empire → promise → war → Greek Lakki), it faces the sharpest risk of feeling like a conventional travel-and-history showcase unless every single shot is formally ruthless.** With captions off, the transition from Italian Portolago to post-war Greek Lakki depends heavily on crisp visual cues (the lowered flag, the permanent empty gap of *Casa Littoria*, the rebuilt church bells, and the warm 2026 return of the hotel and cinema) so the ownership change registers cleanly in images alone.
 
 ---
 

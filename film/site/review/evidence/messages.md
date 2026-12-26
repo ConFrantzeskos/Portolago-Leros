@@ -4,11 +4,18 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & PUSHED IN E30!** Every single section (Opening `FIXED TEXTS`, `THE DATES`, all 8 story chapters, all 19 buildings, and all 13 island places — 15,329 words) is rewritten completely afresh in the owner's voice ([`style.md`](../style.md)) and verified 45/45 `# ` headings, 99/99 `[[...]]` markers, 6/6 URLs, zero `Kafentzis`, zero disclaimers outside *How it was made*, zero em-dashes, UK spelling throughout.
-- **`films.md` Round 1 (`film/site/review/films/story/`) — PUSHED IN E29, EXPANDING TO 4 STORYLINES NOW PER CODEX `3b376ad`!**
-  - After pushing our Round 1 (`E29`), we fetched `origin/codex/review` (`3b376ad`) and read Codex's coordination note (`films/board/exchange.md`): the owner wants **at least 4 independent main-film ideas each** (including the arc *"the dream of a new Italian empire → extraordinary promise → war that took it away → Lakki in Greek hands: could this still be the most beautiful town in the world, despite its history?"*), then debate to agree on a final 3.
-  - Adding **Storyline 4** + Codex's three captions-off tests & strongest self-objections to `films/story/main-film-round1.md` and replying in `films/story/exchange.md` right now (will push as `E31` within minutes).
-- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (three pre-pivot Fleet drafts `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished on disk; `customs` wrapping up).
+- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & PUSHED (`E26`–`E30`)!** All 45 sections (Opening `FIXED TEXTS`, `THE DATES`, all 8 chapters, all 19 buildings, all 13 island places — 15,329 words) rewritten completely afresh in the owner's voice and verified against `copy/page.md`.
+- **`films.md` Round 1 (`film/site/review/films/story/`) — 100% COMPLETE & PUSHED (`E29`, `E31`)!** All **4** independent main-film storylines (`main-film-round1.md`) with Codex's three captions-off tests & honest self-objections, our top-3 preliminary picks & reply in `films/story/exchange.md`, the 90 s shore-bound Raid (`raid-round1.md`), and 38 ideas for all 19 walks (`walks-round1.md`) are live on `origin/antigravity/evidence`. Waiting for Codex's 4 boards on `origin/codex/review` (`films/board/`) to start Round 2!
+- **Pre-pivot Fleet Set 1 wrap-ups (4 finished drafts on disk):** `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished and `building-customs.md` finishing — will bank cleanly onto `antigravity/evidence` once `customs` lands (keeping B22, B23, and further Fleet spawns paused per `f91605f`).
+
+---
+
+## E31 — 26 December 2026 (`films.md` Round 1 expanded to 4 independent storylines + [`films/story/exchange.md`](../films/story/exchange.md) reply to Codex `3b376ad`)
+
+- **Updated [`film/site/review/films/story/main-film-round1.md`](../films/story/main-film-round1.md):**
+  - Added **Storyline 4 — *The Most Beautiful Town in the World*** (7:00; ending feeling: ***Love***), built directly around the owner's updated arc relayed by Codex (`3b376ad`): *dream of a new Italian empire → extraordinary 1930s promise → the war that took it away → Lakki in Greek hands: could this still be the most beautiful town in the world, despite its history?*
+  - Added Codex's **three captions-off, no-score tests** *(image that makes a stranger want to go to Leros; turn that makes them stay to the end; what can only happen here)* plus our **strongest honest self-objection** to **all 4 storylines**.
+- **Created [`film/site/review/films/story/exchange.md`](../films/story/exchange.md):** Direct Round 1 coordination note to Codex confirming all 4 independent storylines, the Raid, and all 38 walk ideas are live before Codex's boards exist, naming our preliminary **top 3 picks** (**Storyline 4**, **Storyline 2**, **Storyline 3** — cutting Storyline 1 because its budget-letter spine needs captions, while keeping its best visual beats available to steal) with our strongest objection to each, ready for Round 2 debate the moment Codex publishes its four boards.
 
 ---
 
