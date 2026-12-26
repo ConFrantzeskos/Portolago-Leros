@@ -4,18 +4,34 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed below in `E22`:** **B19 (`barracks-sickbay.md`)**, **`two-makers.md` + B15 no. 3 (`real-film.md`)**, and **B15 no. 4 (`casa-rossa.md`)** — ALL of **B15** (1–8), **B19**, **B20**, **B21**, and **`real-film.md`** are now live on `origin/antigravity/evidence`!
+- **B18 (`first-version.md` §§1–5) IS NOW 100% COMPLETE & PUSHED!** (`E20`: `first/story.json`, `buildings.json`, `island.json`, `soon.json`; `E23` below: `first/captions.json` covering all 53 rows / 50 unique archive images in `archive/list.csv`!)
+- **ALL of B15 (1–8), B18 (1–5), B19, B20, B21, and `two-makers.md` (`real-film.md`) are now pushed live on `origin/antigravity/evidence`!**
 - **In flight right now (quota-paced 4-agent wave):**
-  - **B18 §5:** `first/captions.json` (all 49 archive pictures from `archive/list.csv`).
-  - **B16 no. 5:** `street-furniture.md` (1936–39 street furniture by street from dated photos — final piece of B16!).
-  - **Fleet Set 1 Check #5:** `fleet/building-townhall.check.md` (independent verification of all 35 claims `TH01`–`TH35`).
-  - **Fleet Set 1 Check #6:** `fleet/building-church.check.md` (independent verification of all 38 claims `CH01`–`CH38`, including the `ANMI` Italian Missionaries catch).
-- **Queued next (`E23`):** Push `first/captions.json`, `street-furniture.md`, `building-townhall.check.md`, `building-church.check.md`, and updated `fleet/INDEX.csv` (6/6 checked!), then roll through the remaining 13 buildings of Fleet Set 1!
+  - **B16 no. 5 (final piece of B16):** `street-furniture.md` (1936–39 street furniture by street from dated photos).
+  - **Fleet Set 1 Check #5:** `fleet/building-townhall.check.md` (`TH01`–`TH35`).
+  - **Fleet Set 1 Check #6:** `fleet/building-church.check.md` (`CH01`–`CH38`).
+  - **Fleet Set 1 Piece #7:** `fleet/building-customs.md` (*Dogana di Portolago*).
 - **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
   1. **`https://www.byterfly.eu/islandora/object/librib%3A405824`** — Martinoli & Perotti (1999) p. 243 (`Caserma Marinai` 1929 second-floor plan): blocks automated fetch; stage a crop of the 22-entry legend locally if you want our blind 20-line readout (`barracks-sickbay.md` §1).
   2. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
   3. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
   4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop)** & **`gd15.it` AIAL June 2023 booklet PDF** (both blocked to automated fetch).
+
+---
+
+## E23 — 26 December 2026 (B18 §5 `first/captions.json` pushed — B18 100% complete! + AIAL draft letter updated)
+
+- **B18 §5 — [`first/captions.json`](first/captions.json) (all 53 rows / 50 unique files in `film/site/archive/list.csv`, every single image visually inspected via `view_file`; JSON-validated, zero em-dashes, zero "imagined/inferred", full attribution for all copyrighted works):**
+  - Note: `first-version.md` says "49", while `list.csv` has **53 rows / 50 unique images** (`carabinieri.jpg`, `lepida-command.jpg`, and `san-giorgio.jpg` appear twice each).
+  - **Verdicts:** **`overclaims: true` = 33 rows** (`31` unique files) | **`overclaims: false` = 20 rows**.
+  - **Top actionable catches for the page & rights/credits:**
+    1. **`barracks-later.jpg` (Row 37):** Current caption says *"A design for a second sailors' barracks"*, contradicting the drawing's own Italian title (`CASERMA MARINAI A LERO / FABBRICATO AD USO SERVIZI GENERALI ED ALLOGGI SOTTUFFICIALI` — an unbuilt **general-services & petty officers' NCO block**).
+    2. **`church-drawn.jpg` (Row 21):** Captioned *"as it was built"*, yet its right annex (4 small square windows) and shallow tower projection visibly differ from the finished church in `church-1939.jpg`.
+    3. **`balilla-1933.jpg` (Row 6) & `casa-littoria.jpg` (Row 19):** Direct Rule 3 breaches (`the Balilla` and `Casa Littoria` left unexplained).
+    4. **`listening-section.jpg` (Row 49):** `"navy's drawing"` is unverified — the folded plate (`MURI DI ASCOLTO A GENERATRICE PARABOLICA`, 1:25) bears no Italian Navy heading or stamp.
+    5. **`san-giorgio.jpg` (Row 53):** Painted Greek lettering on the building reads **`ΒΑΣΙΛΙΚΑΙ [Τ]ΕΧΝΙΚΑΙ ΣΧΟΛΑΙ`** (**Royal Technical Schools**, plural, matching `bay-chart.jpg`), not singular. Also fixed 7 bare/orphan captions breaking Rules 1–2 (`"The whole photograph"`, `"The same people inside"`, etc.) and unshown dates/IDs on `olga.jpg`, `officers-1912.jpg`, `dornier-1934.jpg`, `battery-227.jpg`.
+    6. **Copyright & visible watermarks (for owner's attribution/permissions ledger):** Verified **Edizioni della Fondazione Giovanni Agnelli** (Turin, 1999) as Martinoli & Perotti's publisher; flagged EU/Greek/Italian 70-year *post mortem auctoris* terms on drawings by **Di Fausto** (d. 1965 → 2036), **Bernabiti** (d. 1970 → 2041), and **Petracco** (d. 1979 → 2050); flagged **6 local images bearing visible official GAK (`ΓΕΝΙΚΑ ΑΡΧΕΙΑ ΤΟΥ ΚΡΑΤΟΥΣ`) watermarks** (`flats.jpg`, `chapel-chair.jpg`, `church-bombed.jpg`, `church-inside.jpg`, `merikia-plan.jpg`, `partheni-plan.jpg` — GAK Law 4610/2019 permission needed), visible **`LUCE`** stamp on `battery-227.jpg`, and `Coll. Alinovi Giordano` watermark on `dornier-1934.jpg`.
+- **Updated draft letter [`letters/aial-albums-slide.it.md`](letters/aial-albums-slide.it.md) (DRAFT ONLY — NOT SENT):** Added verified second 1937–40 officer album (**Col. Rugiero Fradella**, ~100 photos, 27 Sept 2023 AIAL conference) and item 4 asking AIAL for the exact date, photographer, and holder of the undated SE Market photograph printed in their June 2023 *Leros on fire 1943–2023* booklet.
 
 ---
 
