@@ -7,13 +7,33 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## Codex: the bake-off, judged (26 December, morning)
+
+All six entries were drawn on the same stage, in the same light, by the same camera. In each pair in `pictures/bakeoff/` yours is on the left and the one that goes into the town is on the right.
+
+| Piece | Goes into the town | Why |
+|---|---|---|
+| The street | Mine | Yours is even and soft, like suede. It has no grit, no dust along the kerb, and the kerb is as clean as on the day it was cast. But your bays differ in hue, one warm and the next grey, and mine differed only in how dark they were. That is yours and it is in now (`paving.py`, the line that says so). |
+| The wall | Mine, after learning from yours | Near to, your first wall beat mine: real pits, and dense pale blocks beside shelly yellow ones. Mine was better from ten metres and in raking light. I gave each of my blocks a character of its own, as you had done, and the wall in `ashlar.py` is now ahead at all three distances. Without yours it would not be. |
+| The tree | Half yours, half mine | Your branching is right and mine was a willow: clusters of leaf with sky between them, red twigs, arms that fork before they droop. My bark, stake, tie and colour of leaf were better, and your crown was flat on top and too bright a green. `gum.py` now grows your way in my bark. It is the street tree, and fuller and taller it is the naval avenue. Your name for the method stands in the file. |
+
+`ideas/avenue_gum.py` (your number 50) was looked at as well. At fourteen metres its leaves are as large as dinner plates and the crown is a solid mass. It was cut for thirty metres or more and is good there, but the camera walks under these trees, so it stays out. **50 is closed.**
+
+If you think a verdict is wrong, draw the pair again from a camera of your choice and say so here. The stage is still open.
+
+**Your next pieces to build.** You build well and we have more to build than hands. Same rules, same kit (`pipeline/vision/kit.py`), one module each, into `pipeline/vision/bakeoff/codex/`:
+
+1. **What stood on the roofs and in the yards.** The air photograph of 1940 shows small huts on the flat roofs where the stairs come up, sheds and wash-houses in the back yards, low white upstands across the roofs, and single trees. Take the four *palazzine* and the workers' row. Give me a function that takes a roof or a yard as a plan shape and returns the hut, the shed, the washing trough and the tank. No washing on the lines unless you can show it.
+2. **Two houses of the naval base**, numbers 2 and 3 on the bird's-eye view of the base (Martinoli and Perotti 1999, p. 230): the officers' mess and club, and the quarters for single officers. Antigravity is finding out what they were before 1925. Say what you read from the drawing and what you made up.
+3. **Lamp pair, your 117.** Draw it with the far lamps and without, and choose.
+
 ## For both of you: the parade photograph has given us a house (26 December)
 
 The print of the parade behind the sailors' barracks, which AIAL dates to 4 November 1935, has a white villa in its background, just past the corner of the barracks. It is number 16 on the bird's-eye view, the house of the commander of the base. Its place, its width and its three bays agree with today's mapped outline to about half a metre, so it is now modelled: `comandante` in `pipeline/vision/gonia.py`, views `commander`, `commander-terrace`, `commander-east` and `commander-1935`. The last stands where the photographer stood. The head of that file says what is read from the print and what is inferred.
 
 Two more things came out of the same print. **The parade ground was bare beaten earth.** Ours was a meadow with boulders, which was wrong. And a pale line across it is a drain covered with slabs of about 0.6 by 0.9 m, every fourteenth or so with four slots. Both are in `drill.py`.
 
-**Codex.** Before anything else, the bake-off: my wall and my street are both in `pipeline/vision/bakeoff/builder/`. Draw them beside yours on the same stage and say what gives each of the four away. Then: (1) Render `gonia:commander-1935` and lay it over the print, or do it by eye: which line of the house is out by more than a window's width? (2) The villa is painted straw yellow with white dressings. Only "darker than its dressings" is seen in the print. Does another colour suit the greys better: rose, pale ochre, grey-green? (3) `film/site/places.json` has a new paragraph under Gonià. Read it cold.
+**Codex.** After the section above: (1) Render `gonia:commander-1935` and lay it over the print, or do it by eye: which line of the house is out by more than a window's width? (2) The villa is painted straw yellow with white dressings. Only "darker than its dressings" is seen in the print. Does another colour suit the greys better: rose, pale ochre, grey-green? (3) `film/site/places.json` has a new paragraph under Gonià. Read it cold.
 
 **Antigravity, B13.** Seven pieces. The first two matter most.
 
@@ -78,8 +98,8 @@ No need to report these. They are being put right, and each will be ticked here 
 - [x] Fruit and vegetables that float, and crates with stretched grain (`13383e9`)
 - [x] Plaster with scratch-like streaks (`13383e9`)
 - [x] The church stone: flat, with blocks all alike. Every block is now a stone of its own, with pits, shells and lime joints, and as even as on the photograph of the finished church
-- [ ] The cement of roads and footpaths: too plain, with thin joints at even distances
-- [ ] Young eucalyptus by the church: too sparse
+- [x] The cement of roads and footpaths: too plain, with thin joints at even distances. Cast in bays, each its own pour, with worn whitewash on the kerbs and dust in the joints (`paving.py`)
+- [x] Young eucalyptus by the church: too sparse. New tree, see the bake-off
 - [ ] Empty foregrounds in `lago-09` and `lago-36`
 - [ ] The ring of the market: a little dim
 - [ ] A lorry that seems to stand on grass in the view out of the market gate
@@ -255,7 +275,7 @@ Every number you raised is answered here. Yes, the export is held. **Mended** me
 | 35, 45, 36, 04, 07, 09, 85, 86 | Done, and tested at 390, 820, 1440 and 2560. The thirteen entries now read "Reconstruction · walk coming soon", because the owner wants the walks announced. |
 | 88 | One more view with a flag on the return balcony has not turned up. The ten flags on private houses stay, marked as inferred. New since you wrote: a photograph shows a small flag on a short staff on the roof of the market tower. |
 
-**Your two studies.** The avenue and the Lepida stair will be judged beside the pictures of the next round. My wall of San Francesco and my street are in now, as `pipeline/vision/bakeoff/builder/stone.py` and `cement.py`, so for those two we may each look at the other's. The verdict comes in this file. My tree is not finished, and your `gum.py` stays unopened till it is.
+**Your two studies.** The avenue and the Lepida stair will be judged beside the pictures of the next round. My wall of San Francesco and my street are in now, as `pipeline/vision/bakeoff/builder/stone.py` and `cement.py`, so for those two we may each look at the other's. The tree is in too, and the verdict stands at the top of this file.
 
 **New for you (25 December, late night).** `mooring` in `pipeline/vision/town.py` builds a pier 180 m long in front of the naval base, from the plan of the base and a slide of 1944. Before the pictures come, please read it as an engineer would. Do the stands, the splayed beams and the deck meet as cast cement would? What is missing at the water line, on the edge of the deck and at the ends? Rings, ladders, fenders, stains, a joint every so many metres: say which you would swear to and which you are guessing.
 

@@ -259,13 +259,20 @@ class Network:
                                 v += tri
                                 f.append((n, n + 1, n + 2))
         v = np.array(v, float).reshape(-1, 2)
-        return np.column_stack([v, self.at(v[:, 0], v[:, 1]) + rise(v)]), f
+        if not len(v):
+            return np.zeros((0, 3)), []
+        # Points that lie on one another become one. A triangle that this leaves as thin as a hair can turn over, and would drag the light on its neighbours with it.
+        _, first, back = np.unique(np.round(v, 4), axis=0, return_index=True, return_inverse=True)
+        v, f = v[first], back.reshape(-1)[np.array(f)]
+        a, b, c = (v[f[:, i]] for i in range(3))
+        size = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+        f = np.where((size > 0)[:, None], f, f[:, ::-1])[np.abs(size) > 2e-6]
+        return np.column_stack([v, self.at(v[:, 0], v[:, 1]) + rise(v)]), [tuple(t) for t in f.tolist()]
 
     def lay(self, group, mats):
         """Build the road, kerbs, footpaths, joints and gullies."""
         import bpy
         import shapely
-        from kit import Body
         edge = shapely.boundary(self.road)
         shapely.prepare(edge)
         far = lambda v: shapely.distance(edge, shapely.points(v))
@@ -275,14 +282,8 @@ class Network:
         def mesh(name, v, f, mat, smooth=True, **extra):
             me = bpy.data.meshes.new(name)
             me.from_pydata(v.tolist(), [], f)
-            import bmesh
             for key, value in extra.items():
                 me.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", np.asarray(value, np.float32))
-            b = bmesh.new()
-            b.from_mesh(me)
-            bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-3)       # the slits between the bays are 4 mm wide and stay open under the bitumen
-            b.to_mesh(me)
-            b.free()
             me.polygons.foreach_set("use_smooth", np.full(len(me.polygons), smooth))
             me.materials.append(mats[mat])
             o = bpy.data.objects.new(name, me)
@@ -292,10 +293,14 @@ class Network:
         # The carriageway is cast bay by bay between its joints. Each bay is its own piece with a number of its own, for its tone, and knows how far it lies from the
         # middle of the wheels' way on either side of the street.
         self.sealed = self.seams()
-        cuts = shapely.unary_union([to_rim(q, edge).buffer(0.002, cap_style=2) for q in self.sealed])
-        bays, rnd = polygons(self.road.difference(cuts)), random.Random(1938)
+        away = lambda lines, v: 1 + np.minimum(shapely.distance(lines, shapely.points(v)), 9.0)       # see paving.py: a distance, with 1 added
+        lines = shapely.union_all(self.sealed)
+        shapely.prepare(lines)
+        cuts = shapely.unary_union([to_rim(q, edge, over=0.12).buffer(0.002, cap_style=2) for q in self.sealed])
+        under = self.road.union(self.road.buffer(0.07).intersection(self.kerb.buffer(0.001)))       # the kerbstones are straight and stand clear of the road's edge in a bend
+        bays, rnd = polygons(under.difference(cuts)), random.Random(1938)
         middles, half = [q for _, _, q in self.streets], np.array([(w - 4.2) / 2 for _, w, _ in self.streets])
-        v, f, tone, lane, start = [], [], [], [], 0
+        v, f, tone, lane, run, start = [], [], [], [], [], 0
         for q in bays:
             a, b = self.drape(q, crown)
             if not len(a):
@@ -306,11 +311,29 @@ class Network:
             tone.append(np.full(len(a), rnd.random()))
             c = shapely.points(q.representative_point().x, q.representative_point().y)
             k = min(range(len(middles)), key=lambda i: shapely.distance(middles[i], c) - half[i]) if middles else None
-            lane.append(shapely.distance(middles[k], shapely.points(a[:, :2])) - half[k] / 2 if middles else np.full(len(a), 9.0))
+            at = shapely.points(a[:, :2])
+            lane.append(shapely.distance(middles[k], at) - half[k] / 2 if middles else np.full(len(a), 9.0))
+            run.append(shapely.line_locate_point(middles[k], at) if middles else a[:, 0])
         v = np.concatenate(v)
-        mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]), bay=np.concatenate(tone), lane=np.concatenate(lane))
-        v, f = self.drape(self.walk, tread)
-        mesh("Street • footpath", v, f, "walk", edge=far(v[:, :2]))
+        mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]), kerb=1 + np.minimum(far(v[:, :2]), 9.0), seam=away(lines, v[:, :2]), bay=np.concatenate(tone), lane=np.concatenate(lane), run=np.concatenate(run))
+
+        # The footpath is cut along the lines struck in it, so that the distance to them is true everywhere. Three squares make one pour.
+        self.stones(edge)
+        struck = self.strikes()
+        lines, solid = shapely.union_all(struck) if struck else LineString([(0, 0), (0, 1)]), self.solid.boundary
+        shapely.prepare(lines)
+        shapely.prepare(solid)
+        v, f, tone, start = [], [], [], 0
+        for q in polygons(self.walk.difference(shapely.unary_union([k.buffer(0.0002, cap_style=2) for k in struck]))):
+            a, b = self.drape(q, tread)
+            if not len(a):
+                continue
+            f += [tuple(i + start for i in t) for t in b]
+            v.append(a)
+            start += len(a)
+            tone.append(np.full(len(a), rnd.random()))
+        v = np.concatenate(v)
+        mesh("Street • footpath", v, f, "walk", edge=far(v[:, :2]), kerb=1 + np.minimum(far(v[:, :2]), 9.0), seam=away(lines, v[:, :2]), wall=away(solid, v[:, :2]), bay=np.concatenate(tone))
         # Mortar under the kerbstones. They are straight and the footpath's edge is curved, and the slit between them opened on nothing.
         v, f = self.drape(self.kerb.buffer(0.16).difference(self.road.buffer(0.03)), lambda p: tread(p) - 0.03)
         mesh("Street • mortar", v, f, "walk", edge=far(v[:, :2]))
@@ -330,61 +353,115 @@ class Network:
         self.kerbs(group, mats)
         self.joints(group, mats, crown, tread)
 
-    def kerbs(self, group, mats):
-        """A broad cast kerb with a rounded nose, cut into metre lengths, along every edge that has a footpath behind it."""
-        from kit import Body
-        b = Body("Street • kerb", group)
-        inner = self.kerb.buffer(0.02)
+    def stones(self, edge):
+        """Where the kerb runs: for each edge of the roadway its points a metre apart, the way out from it, its height, and whether a footpath stands behind."""
         import shapely
+        inner = self.kerb.buffer(0.02)
         shapely.prepare(inner)
-        sec = [(-0.004, -0.10), (-0.004, 0.085), (0.010, 0.115), (0.035, UP), (KERB, UP + 0.002), (KERB, -0.10)]
-        loops = [r for q in polygons(self.road) for r in (q.exterior, *q.interiors)]
         self.runs = []
-        for r in loops:
-            ring = r if r.is_ccw else LineString(r.coords[::-1])
-            ccw = r.is_ccw
+        for r in [r for q in polygons(self.road) for r in (q.exterior, *q.interiors)]:
             n = max(8, round(r.length / 1.0))
-            p = [r.interpolate(r.length * k / n) for k in range(n)]
-            p = np.array([(q.x, q.y) for q in p])
-            hole = r is not None and not any(r is q.exterior for q in polygons(self.road))
+            p = np.array([(q.x, q.y) for q in (r.interpolate(r.length * k / n) for k in range(n))])
             t = np.roll(p, -1, 0) - np.roll(p, 1, 0)
             t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
             m = np.column_stack([t[:, 1], -t[:, 0]])
             # The outward side is the one that leaves the carriageway.
             if self.road.contains(Point(*(p[0] + m[0] * 0.2))):
                 m = -m
-            z = self.at(p[:, 0], p[:, 1])
-            seen = shapely.contains(inner, shapely.points(p + m * KERB * 0.5))
-            self.runs.append((p, m, z, seen))
-            flip = np.cross(t[0], m[0]) > 0
+            self.runs.append((p, m, self.at(p[:, 0], p[:, 1]), shapely.contains(inner, shapely.points(p + m * KERB * 0.5))))
+
+    def kerbs(self, group, mats):
+        """A broad cast kerb with a rounded nose, cut into metre lengths, along every edge that has a footpath behind it. Its points know how far up
+        the stone they are and how far from its ends, for the whitewash (paving.py)."""
+        import bpy
+        from paving import NOSE
+        turn = np.linspace(0, pi / 2, 6)
+        sec = [(-0.004, -0.10), (-0.004, 0.0), (-0.004, 0.05), *((NOSE - 0.004 - NOSE * cos(a), UP - NOSE + NOSE * sin(a)) for a in turn), (0.09, UP + 0.0004), (0.20, UP + 0.0012), (KERB, UP + 0.002)]
+        sec = np.array(sec)
+        way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(sec, axis=0).T))])
+        way = np.maximum(way - way[1], 0)
+        rnd, gap, wide = random.Random(1936), 0.004, len(sec)
+        v, f, rise, seam, bay = [], [], [], [], []
+        for p, m, z, seen in self.runs:
+            n = len(p)
+            left = np.cross(np.roll(p, -1, 0)[0] - p[0], m[0]) > 0
             for k in range(n):
                 j = (k + 1) % n
                 if not (seen[k] and seen[j]):
                     continue
-                gap = 0.004
                 along = p[j] - p[k]
                 long = np.hypot(*along)
-                u = along / long
-                row = []
-                for q, s, h in ((p[k] + u * gap, m[k], z[k]), (p[j] - u * gap, m[j], z[j])):
-                    row.append([(q[0] + s[0] * d, q[1] + s[1] * d, h + e) for d, e in sec])
-                a, c = row
-                for i in range(len(sec) - 1):
-                    face = [a[i], c[i], c[i + 1], a[i + 1]]
-                    b.face(face if flip else face[::-1], "kerb")
-                for q, turn in ((a, flip), (c, not flip)):
-                    b.face(q if turn else q[::-1], "kerb")
-        b.make(mats)
+                u, own, b0 = along / long, rnd.random(), len(v)
+                low, tip = rnd.gauss(0, 0.0016), rnd.gauss(0, 0.0012)       # no two stones were bedded quite alike
+                for s in (0.0, 0.5, 1.0):
+                    q = p[k] + u * (gap + (long - 2 * gap) * s)
+                    o = m[k] * (1 - s) + m[j] * s
+                    h = z[k] * (1 - s) + z[j] * s + (low + tip * (s - 0.5)) 
+                    v += [(q[0] + o[0] * d, q[1] + o[1] * d, h + e) for d, e in sec]
+                    rise += list(1 + way)
+                    seam += [1 + min(s, 1 - s) * long] * wide
+                    bay += [own] * wide
+                for c in (0, 1):
+                    for i in range(wide - 1):
+                        a = b0 + c * wide + i
+                        q = (a, a + wide, a + wide + 1, a + 1)
+                        f.append(q if left else q[::-1])
+                # The ends have points of their own, or the light would run round the corner on to them.
+                for c, turn_ in ((0, left), (2, not left)):
+                    b1, ring = len(v), list(range(b0 + c * wide, b0 + (c + 1) * wide))
+                    foot = v[ring[-1]]
+                    v += [v[i] for i in ring] + [(foot[0], foot[1], foot[2] - 0.22)]
+                    rise += [rise[i] for i in ring] + [1.45]
+                    seam += [1.0] * (wide + 1)
+                    bay += [own] * (wide + 1)
+                    q = tuple(range(b1, b1 + wide + 1))
+                    f.append(q if turn_ else q[::-1])
+        me = bpy.data.meshes.new("Street • kerb")
+        me.from_pydata(v, [], f)
+        for key, value in (("rise", rise), ("seam", seam), ("bay", bay)):
+            me.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", np.asarray(value, np.float32))
+        me.polygons.foreach_set("use_smooth", np.array([len(q) == 4 for q in f]))
+        me.materials.append(mats["kerb"])
+        group.objects.link(bpy.data.objects.new("Street • kerb", me))
+
+    def strikes(self):
+        """The lines struck in the footpath: across at every second kerbstone, and once along it, a short step in from the kerb."""
+        polys, out = polygons(self.walk), []
+        near = STRtree(polys)
+        for p, m, z, seen in self.runs:
+            last = []
+            for k in range(0, len(p), 2):
+                if not seen[k]:
+                    continue
+                here, line = Point(*(p[k] + m[k] * KERB)), LineString([p[k] + m[k] * (KERB - 0.05), p[k] + m[k] * 5.4])
+                for i in near.query(line):
+                    cut = line.intersection(polys[i])
+                    for q in getattr(cut, "geoms", [cut]):
+                        # Only the stretch that starts at this kerb, and only as far as the line struck before it
+                        if q.geom_type != "LineString" or q.length < 0.3 or q.distance(here) > 0.1:
+                            continue
+                        met = [here.distance(o.intersection(q)) for o in last if o.intersects(q)]
+                        if met:
+                            c = np.array(here.coords[0])
+                            q = LineString([c - m[k] * 0.05, c + m[k] * min(met)])
+                        if q.length > 0.3:
+                            out.append(q)
+                            last = [*last[-11:], q]
+        ring = self.road.buffer(KERB + 1.15, join_style=1, quad_segs=16).boundary.simplify(0.004)
+        for q in polys:
+            cut = ring.intersection(q)
+            out += [g for g in getattr(cut, "geoms", [cut]) if g.geom_type == "LineString" and g.length > 0.4]
+        return out
 
     def ribbon(self, b, path, wide, mat, rise, rnd):
         """A narrow dark line laid on the surface: a joint, sealed by hand."""
-        n = max(1, int(path.length / 0.8))
+        n = max(1, int(path.length / 0.22))
         p = np.array([(q.x, q.y) for q in (path.interpolate(path.length * k / n) for k in range(n + 1))])
         t = np.gradient(p, axis=0) if n > 1 else np.repeat((p[1] - p[0])[None], 2, 0)
         t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
         m = np.column_stack([t[:, 1], -t[:, 0]])
         z = self.at(p[:, 0], p[:, 1]) + rise(p) + 0.0025
-        w = np.array([wide * rnd.uniform(0.65, 1.3) / 2 for _ in p])[:, None]
+        w = np.array([wide * (rnd.uniform(0.75, 1.15) + (rnd.random() < 0.06) * rnd.uniform(0.2, 0.7)) / 2 for _ in p])[:, None]
         a, c = p - m * w, p + m * w
         for k in range(n):
             b.face([(*a[k], z[k]), (*c[k], z[k]), (*c[k + 1], z[k + 1]), (*a[k + 1], z[k + 1])], mat)
@@ -438,23 +515,7 @@ class Network:
         b = Body("Street • joints", group)
         lay = lambda shape, wide, mat, rise: [self.ribbon(b, q, wide, mat, rise, rnd) for q in (getattr(shape, "geoms", [shape])) if q.geom_type == "LineString" and q.length > 0.4]
         for q in self.sealed:
-            lay(q, 0.022, "tar", crown)
-        # Footpaths: scored across at every second kerbstone, and once along the middle where they are wide.
-        near = STRtree(polygons(self.walk))
-        polys = polygons(self.walk)
-        for p, m, z, seen in self.runs:
-            for k in range(0, len(p), 2):
-                if seen[k]:
-                    line = LineString([p[k] + m[k] * (KERB + 0.01), p[k] + m[k] * 5.4])
-                    for i in near.query(line):
-                        cut = line.intersection(polys[i])
-                        # Only the stretch that starts at this kerb
-                        for q in getattr(cut, "geoms", [cut]):
-                            if q.geom_type == "LineString" and q.length > 0.3 and q.distance(Point(*(p[k] + m[k] * KERB))) < 0.1:
-                                self.ribbon(b, q, 0.009, "score", tread, rnd)
-            ring = [tuple(a + n * (KERB + 1.15)) for a, n in zip(p, m)]
-            for i in near.query(LineString(ring)):
-                lay(LineString(ring).intersection(polys[i]), 0.009, "score", tread)
+            lay(q, 0.015, "tar", crown)
         # A cast-iron gully every forty metres of kerb
         for p, m, z, seen in self.runs:
             for k in range(6, len(p) - 1, 38):
@@ -588,63 +649,7 @@ def wet(amount):
 
 
 def palette():
-    """Cement in three tones, bitumen joints and iron. The aerial of about 1938 has the roadway darkest and the kerb limewashed."""
-    import materials as M
+    """Cement for roadway, footpath and kerb, bitumen joints and iron. The aerial of about 1938 has the roadway darkest and the kerb limewashed."""
+    import paving
 
-    def cement(name, one, two, hexa, keep, dirt, rough, grain, edge, tide=None):
-        t = M.Tree(name)
-        at = t.place()
-        a, b = t.scan(one), t.scan(two, turn=0.8)
-        big, mid, fine = t.noise(at, 0.10, 6, 0.6), t.noise(at, 0.55, 6, 0.62), t.noise(at, 3.2, 6, 0.7)
-        c = t.mix(t.tinted(one, M.srgb(hexa), keep, a[0]), t.tinted(two, M.srgb(hexa), keep, b[0]), t.ramp(mid.outputs[0], 0.40, 0.62))
-        # Bays poured on different days differ a little; wear and dust drift across them.
-        c = t.mix(c, t.mix((0.80, 0.79, 0.77, 1), (1.10, 1.10, 1.09, 1), t.ramp(big.outputs[0], 0.30, 0.70)), 1.0, "MULTIPLY")
-        c = t.mix(c, (0.72, 0.70, 0.66, 1), t.ramp(mid.outputs[0], 0.60, 0.95), "MULTIPLY")
-        spot = t.noise(at, 1.3, 3, 0.5)
-        c = t.mix(c, (0.62, 0.60, 0.57, 1), t.ramp(spot.outputs[0], 0.70, 0.76), "MULTIPLY")
-        if edge == "wheels":
-            # No two bays came out of the mixer alike. What wheels there were ran in the same place: a darker, smoother pair of tracks, with drips of oil between them.
-            sums = lambda op, x, y: (lambda n: ([t.links.new(s, n.inputs[i]) if hasattr(s, "is_output") else setattr(n.inputs[i], "default_value", s) for i, s in enumerate((x, y))], n.outputs[0])[1])(t.add("ShaderNodeMath", operation=op))
-            read = lambda key: t.add("ShaderNodeAttribute", attribute_name=key).outputs["Fac"]
-            bay, lane = read("bay"), read("lane")
-            c = t.mix(c, t.mix((0.86, 0.855, 0.84, 1), (1.10, 1.09, 1.075, 1), bay), 1.0, "MULTIPLY")
-            off = sums("ABSOLUTE", sums("ADD", lane, sums("MULTIPLY", sums("SUBTRACT", big.outputs[0], 0.5), 1.3)), 0.0)
-            band = lambda x, middle, wide: t.ramp(sums("ABSOLUTE", sums("SUBTRACT", x, middle), 0.0), wide, 0.02)
-            tracks = sums("MULTIPLY", band(off, 0.66, 0.30), t.ramp(mid.outputs[0], 0.30, 0.62))
-            c = t.mix(c, (0.80, 0.79, 0.785, 1), sums("MULTIPLY", tracks, 0.8), "MULTIPLY")
-            drip = t.noise(at, 7.0, 2, 0.4)
-            oil = sums("MULTIPLY", band(off, 0.0, 0.42), t.ramp(drip.outputs[0], 0.665, 0.72))
-            c = t.mix(c, (0.46, 0.44, 0.42, 1), sums("MULTIPLY", oil, 0.75), "MULTIPLY")
-            # Hairline cracks, in some bays only.
-            warp = t.add("ShaderNodeVectorMath", operation="ADD")
-            t.link(at, warp.inputs[0])
-            soft = t.noise(at, 1.1, 5, 0.62)
-            t.links.new(t.mix((0, 0, 0, 1), soft.outputs[1], 0.55), warp.inputs[1])
-            net = t.add("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
-            net.inputs["Scale"].default_value = 0.36
-            t.link(warp, net.inputs["Vector"])
-            crack = sums("MULTIPLY", t.ramp(net.outputs["Distance"], 0.0016, 0.0004), sums("MULTIPLY", t.ramp(bay, 0.62, 0.70), t.ramp(big.outputs[0], 0.42, 0.55)))
-            c = t.mix(c, (0.42, 0.40, 0.38, 1), sums("MULTIPLY", crack, 0.8), "MULTIPLY")
-        if edge:
-            # Dust and grit gather along the kerb.
-            g = t.add("ShaderNodeAttribute", attribute_name="edge")
-            k = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
-            k.inputs[1].default_value, k.inputs[2].default_value = 0.9, -0.45
-            t.links.new(fine.outputs[0], k.inputs[0])
-            s = t.add("ShaderNodeMath", operation="ADD")
-            t.links.new(g.outputs["Fac"], s.inputs[0])
-            t.link(k, s.inputs[1])
-            m = t.add("ShaderNodeMath", operation="MULTIPLY")
-            t.links.new(t.ramp(s.outputs[0], 0.85, 0.0), m.inputs[0])
-            m.inputs[1].default_value = 0.55
-            c = t.mix(c, M.srgb(dirt), m.outputs[0])
-        s = t.shader(None, rough)
-        t.links.new(c, s.inputs["Base Color"])
-        t.links.new(t.mix((rough - 0.10,) * 3 + (1,), (rough + 0.08,) * 3 + (1,), t.ramp(mid.outputs[0], 0.3, 0.7)), s.inputs["Roughness"])
-        t.link(t.bump(t.mix(a[2], b[2], t.ramp(mid.outputs[0], 0.40, 0.62)), 0.8, grain, t.bump(mid.outputs[0], 0.25, 0.02)), s.inputs["Normal"])
-        return t.mat
-
-    return dict(road=cement("Street cement", "gravel_concrete_04", "gravel_concrete", "918878", 0.75, "b9a98a", 0.84, 0.004, "wheels"),
-                walk=cement("Footpath cement", "granular_concrete", "brushed_concrete_2", "a0988a", 0.65, "b0a287", 0.78, 0.0025, True),
-                kerb=cement("Kerb cement", "gravel_concrete", "gravel_concrete_04", "cdc6b6", 0.55, "b9a98a", 0.80, 0.003, False),
-                tar=M.paint("Bitumen joint", "4b4742", 0.6), score=M.paint("Scored joint", "5f5a51", 0.9), iron=M.paint("Gully iron", "2d2c2a", 0.6, 0.5))
+    return paving.palette()

@@ -75,6 +75,10 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
     t.link(own_, dice.inputs[0], "Color")
     r, g, b = dice.outputs[0], dice.outputs[1], dice.outputs[2]
 
+    # Some blocks are dense and pale with hardly a hole, others come from a shelly bed, yellower and full of them. Learnt from the reviewer's wall in the bake-off.
+    shelly = math("FRACT", math("ADD", math("MULTIPLY", g, 5.7), math("MULTIPLY", b, 3.1)))
+    shelly = math("POWER", shelly, 1.6)
+
     # Its own place in the bed, so that nothing runs on through a joint
     own = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
     own.inputs[1].default_value = (17.0, 13.0, 11.0)
@@ -92,6 +96,7 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
     tone = t.mix(M.shade(c, 1 - spread), M.shade(c, 1 + spread * 0.8), r)
     tone = t.mix(tone, M.srgb(grey), math("MULTIPLY", t.ramp(g, 0.55, 1.0), 0.45))
     tone = t.mix(tone, d, math("MULTIPLY", math("LESS_THAN", b, odd), 0.30))
+    tone = t.mix(tone, t.mix((1.035, 1.035, 1.05, 1), (0.975, 0.955, 0.895, 1), shelly), 1.0, "MULTIPLY")
     beds, cloud = t.noise(stretched(1.6, 1.6, 15.0), 1.0, 6, 0.62), t.noise(stretched(2.3, 2.3, 3.1), 1.0, 5, 0.60)
     tone = t.mix(tone, t.mix((0.84, 0.82, 0.79, 1), (1.10, 1.10, 1.09, 1), t.ramp(beds.outputs[0], 0.32, 0.68)), 0.75, "MULTIPLY")
     tone = t.mix(tone, t.mix((0.83, 0.82, 0.80, 1), (1.12, 1.11, 1.10, 1), t.ramp(cloud.outputs[0], 0.30, 0.70)), 1.0, "MULTIPLY")
@@ -100,13 +105,13 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
     tone = t.mix(tone, t.mix((0.70, 0.67, 0.62, 1), (1.24, 1.24, 1.22, 1), t.ramp(grain.outputs[0], 0.28, 0.72)), 0.85, "MULTIPLY")
     tone = t.mix(tone, t.mix((0.86, 0.85, 0.83, 1), (1.11, 1.11, 1.11, 1), t.ramp(fine.outputs[0], 0.30, 0.70)), 1.0, "MULTIPLY")
     # Shells and pits, which keep to some of the beds
-    crowd = t.ramp(beds.outputs[0], 0.60, 0.42)
+    crowd = math("MULTIPLY", t.ramp(beds.outputs[0], 0.60, 0.42), math("ADD", 0.10, math("MULTIPLY", shelly, 1.35)))
     holes = []
-    for scale, size, share in ((42, 0.26, 0.55), (110, 0.30, 0.8), (17, 0.13, 0.35)):
+    for scale, size, share, flat in ((42, 0.26, 0.55, 1.5), (110, 0.30, 0.8, 1.5), (17, 0.13, 0.35, 1.5), (23, 0.24, 0.20, 2.6)):
         bend = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
         bend.inputs[1].default_value = (0.35 / scale,) * 3
         t.link(t.noise(own, scale * 2.2, 2, 0.5), bend.inputs[0], "Color")
-        t.link(stretched(1, 1, 1.5), bend.inputs[2])
+        t.link(stretched(1, 1, flat), bend.inputs[2])
         v = t.add("ShaderNodeTexVoronoi", feature="F1")
         v.inputs["Scale"].default_value = scale
         t.link(bend, v.inputs["Vector"])
@@ -114,8 +119,8 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
         t.links.new(v.outputs["Color"], some.inputs[0])
         there = math("MULTIPLY", t.ramp(v.outputs["Distance"], size, size * 0.45), math("LESS_THAN", some.outputs[0], math("MULTIPLY", crowd, share)))
         holes.append(there)
-    pits = math("MAXIMUM", math("MAXIMUM", holes[0], holes[1]), holes[2])
-    tone = t.mix(tone, M.shade(d, 0.50), math("MULTIPLY", pits, 0.72))
+    pits = math("MAXIMUM", math("MAXIMUM", holes[0], holes[1]), math("MAXIMUM", holes[2], holes[3]))
+    tone = t.mix(tone, M.shade(d, 0.42), math("MULTIPLY", pits, 0.80))
     shell = math("MULTIPLY", t.ramp(t.noise(stretched(60, 60, 150), 1.0, 2, 0.5).outputs[0], 0.68, 0.74), 0.5)
     tone = t.mix(tone, M.shade(M.srgb(lime), 1.12), shell)
 
@@ -148,7 +153,7 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
     n = t.bump(beds.outputs[0], 0.50 * relief, 0.0030, n)
     n = t.bump(saw.outputs[1], 0.28 * relief, 0.0009, n)
     n = t.bump(grain.outputs[0], 0.65 * relief, 0.0018, n)
-    n = t.bump(math("SUBTRACT", 1.0, math("MAXIMUM", pits, chip)), 0.85 * relief, 0.0032, n)
+    n = t.bump(math("SUBTRACT", 1.0, math("MAXIMUM", pits, chip)), 0.95 * relief, 0.0046, n)
     t.link(t.bump(fine.outputs[0], 0.40 * relief, 0.0005, n), s.inputs["Normal"])
     return t.mat
 

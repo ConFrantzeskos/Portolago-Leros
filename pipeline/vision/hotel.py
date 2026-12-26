@@ -101,7 +101,8 @@ VIEWS = dict(
 )
 SHOTS = [
     dict(shot="hotel-1-square", site="hotel", ease=0.4, light=SUN, keys=[
-        (0, (67.0, 17.0, 1.68), (39.5, -0.5, 6.4), 30), (4.5, (63.4, 15.2, 1.66), (39.2, -0.3, 6.6), 30), (10, (59.0, 13.6, 1.65), (38.8, 0.0, 6.9), 30)]),
+        # The palm stands before the tower at first and slides off it as the camera comes round, so that door, balcony and flag are uncovered.
+        (0, (53.4, 32.0, 1.68), (39.5, -0.3, 6.4), 30), (4.5, (49.0, 30.9, 1.66), (39.2, -0.1, 6.8), 30), (10, (45.6, 29.6, 1.65), (38.9, 0.0, 7.5), 30)]),
     dict(shot="hotel-2-porch", site="hotel", ease=0.4, light=dict(SUN, exposure=0.5), keys=[
         (0, (42.6, 11.2, 1.66), (39.6, 4.4, 3.2), 28), (4.5, (40.9, 7.4, 1.65), (38.0, 0.6, 2.5), 28), (9, (39.9, 3.4, 1.65), (36.4, -1.3, 1.9), 28)]),
     dict(shot="hotel-3-portico", site="hotel", ease=0.4, light=dict(SUN, exposure=0.4), keys=[

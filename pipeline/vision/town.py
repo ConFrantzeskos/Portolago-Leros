@@ -36,6 +36,7 @@ import palm
 import phrygana
 import shore
 import gum
+import olive
 import life
 import mastic
 import stones
@@ -630,13 +631,13 @@ def market():
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
         "Ivory": wall("ivory", "ebe3d2"), "Stucco": wall("stucco", "e9e0cd"), "Honey": wall("honey", "ebddbd"), "Ochre": wall("ochre", "d3a962"),
-        "Corn silk": wall("columns", "dfc084"), "Roof membrane": wall("roof", "a89d8c", rough=0.95, dust=0), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
+        "Corn silk": wall("columns", "dfc084"), "Roof membrane": M.roofing("Market roof", "a39886"), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
         "Pale": M.paint("Market pale paint", "e9e2d3", 0.45), "Oxblood": M.paint("Market oxblood", "6a2a22", 0.42), "Timber": M.paint("Market timber", "57301f", 0.36),
         "Pane": dark, "Frost": M.paint("Market frosted glass", "d9d2bd", 0.3), "Dark": M.paint("Market dark metal", "24201e", 0.42), "Shutter": M.paint("Market shutter", "d8d1c1", 0.5),
         "Bronze": M.paint("Market bronze", "6b4730", 0.32, 1.0), "Steel": M.paint("Market steel", "8a9092", 0.35, 1.0), "Clock": M.paint("Market clock", "1b1c1c", 0.35),
         "Plaza": M.ground("Market gravel", "b9af9c", "978b75"), "Soil": M.ground("Market soil", "6f5a43", "4f3f2f"),
         "Mortar": wall("mortar", "8b745b", dust=0), "Warm joint": wall("joint", "8f7253", dust=0), "Grout": wall("grout", "857a6c", dust=0),
-        "blue": dark, "glass": dark, "shadow": dark, "plaster": wall("house", "ece2cd"), "ground": wall("house reveals", "e4d9c2"), "roof": wall("house roof", "bcae96", rough=0.95, dust=0),
+        "blue": dark, "glass": dark, "shadow": dark, "plaster": wall("house", "ece2cd"), "ground": wall("house reveals", "e4d9c2"), "roof": M.roofing("House roof", "9a907f"),
         "trim": wall("house trim", "ede6d6"), "ochre": wall("house ochre", "cda15f"), "terracotta": wall("house terracotta", "b56a4f"), "stone": M.stone("House stone", "c9b795", "a89676"),
         "paving": M.stone("House paving", "cdbfa5", "aa9b80"), "tile": M.stone("House red tile", "9c4630", "7d3522", 0.5), "wood": M.paint("House wood", "643a2c", 0.4), "metal": M.paint("House metal", "2f4a4b", 0.4),
     }
@@ -1304,7 +1305,7 @@ def camp(count=30):
 # Planting -------------------------------------------------------------------
 
 PLANTS = dict(
-    olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), 
+    young=("tree_small_02", r"^tree_small_02_LOD1$"),      # the file holds loose leaves as well, which once stood in the streets as trees
     bush=("shrub_02", r"_LOD1$"),
     grass=("grass_medium_02", r"_[a-e]$"), stem=("shrub_03", r"_LOD2$"), broad=("shrub_04", r"_LOD2$"), dock=("weed_plant_02", r"_LOD1$"),
     dandelion=("dandelion_01", r"_LOD1$"), nettle=("nettle_plant", r"_LOD1$"), flower=("flower_heliophila", r"(small|medium)_LOD3$"),
@@ -1327,10 +1328,24 @@ def plants():
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
     out["sapling"] = gum.young(4)
+    out["olive"] = olive.make(3)
+    out["young"] += [kin(out["young"][0], k, *v) for k, v in enumerate(((True, 1.10, 0.92), (False, 0.90, 1.08), (True, 0.98, 1.05)), 1)]
     out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
     # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
     out["heath"], out["spurge"] = phrygana.heath(6), phrygana.spurge(4)
     return out
+
+
+def kin(o, k, mirror, tall, wide):
+    """Another tree from the same scan: its mirror image, or a taller or a broader one."""
+    m = Matrix.Diagonal((-wide if mirror else wide, wide, tall, 1))
+    me = o.data.copy()
+    me.transform(m)
+    if mirror:
+        me.flip_normals()
+    q = bpy.data.objects.new(f"{o.name} {k}", me)
+    q["tall"] = o["tall"] * tall
+    return q
 
 
 def limestone(m, light=0.60, warm=(1.0, 0.95, 0.84)):
@@ -1459,7 +1474,7 @@ def plant_town(garden):
     count = {}
     verge = grow(road | walk, 3) & ~grow(road | walk, 1) & open_ground
     pick = g.cells(verge)
-    count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 8.5)
+    count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 21)
     # Eucalyptus was planted to drain the marsh: a grove behind the shore, and young trees along the avenues.
     grove, firm = [], grow(built, 2) | grow(road | walk, 1)
     for k in range(56):
@@ -1473,7 +1488,7 @@ def plant_town(garden):
     pick = g.cells(verge)
     count["gums"] = g.trees("Avenue gums", "sapling", [q for q in (pick() for _ in range(4000)) if q], (0.80, 1.15), 11)
     pick = g.cells(open_ground & ~grow(road, 4))
-    count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(700)) if q], (0.7, 1.25), 11)
+    count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(110)) if q], (0.8, 1.35), 11)
     # Growth at the foot of walls and along kerbs, where nobody sweeps.
     foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road & ~walk
     for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
@@ -1503,7 +1518,7 @@ def plant_town(garden):
         for k in range(r.randrange(4, 13) if q else 0):
             spots.append((q[0] + r.gauss(0, 6.5), q[1] + r.gauss(0, 6.5)))
     spots = [q for q in spots if (c := f.cell(*q)) and open_ground[c]]
-    count["clumps"] = g.trees("Clump gums", "gum", spots[::2], (0.7, 1.2), 3.2) + g.trees("Clump olives", "olive", spots[1::2], (0.8, 1.35), 3.2)
+    count["clumps"] = g.trees("Clump gums", "gum", spots[::2], (0.7, 1.2), 3.2) + g.trees("Clump olives", "olive", spots[1::6], (0.8, 1.35), 4.0)
     count["litter"] = g.spread("Forecourt stones", "stone", 9000, g.cells(plot & ~built & ~walk & ~road), (0.05, 0.22), 0.3)
     # The ground a viewer stands on needs every stone and blade.
     near = np.zeros_like(built)
@@ -1518,6 +1533,14 @@ def plant_town(garden):
     wild = near & open_ground
     for key, n, s in (("stem", 0.16, (0.6, 1.2)), ("stone", 2.2, (0.05, 0.5)), ("heath", 0.08, (0.6, 1.2)), ("grass", 0.9, (0.25, 0.9)), ("dock", 0.12, (0.5, 1.0))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(320000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
+    # Bare open ground close by: a crust of small stones, dead stalks and starved weeds. Without them a bank looks like a dune.
+    beside = np.zeros_like(built)
+    for x, y in g.eyes:
+        beside |= f.cells(Point(x, y).buffer(20, 12))
+    gx, gy = np.meshgrid(f.x, f.y)
+    poor = beside & open_ground & (fallow(gx, gy) > -0.08)
+    for key, n, s in (("stone", 16, (0.02, 0.13)), ("stone", 1.6, (0.12, 0.42)), ("grass", 2.2, (0.14, 0.42)), ("dandelion", 0.7, (0.25, 0.7)), ("dock", 0.18, (0.3, 0.6)), ("heath", 0.10, (0.3, 0.8)), ("twig", 0.05, (0.2, 0.5))):
+        count[f"poor {key} {n}"] = g.spread("Poor ground", key, int(min(300000, n * poor.sum() * STEP ** 2)), g.cells(poor), s, 0.25 if key == "stone" else 0.12, sink=0.02)
     for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.30, 0.85)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
                                     ("heath", 150000, 220, 1300, (0.6, 1.5)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
@@ -1557,7 +1580,8 @@ def plant_court(g):
 def shrubs(g, key, site):
     """Single shrubs and trees where a photograph shows them. SHRUBS in a building's module gives what, where in its own plan, and how high in metres."""
     import sys
-    module = next((m for m in list(sys.modules.values()) if key in getattr(m, "SHRUBS", {})), None)
+    # Some of Blender's own modules answer to any name with another module, so ask for a dictionary.
+    module = next((m for m in list(sys.modules.values()) if isinstance(getattr(m, "SHRUBS", None), dict) and key in m.SHRUBS), None)
     m, count = Matrix(site["matrix"]), 0
     for k, (what, x, y, high) in enumerate(module.SHRUBS[key] if module else ()):
         plant = g.p[what][k % len(g.p[what])]
@@ -1635,16 +1659,16 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
                     if name or f.kind["bed"][c] or f.moss[c] < 0.86 or r.random() > 0.35:
                         continue
                     kind = "thin"
-                elif fallow(x, y) > r.uniform(-0.12, 0.12):
-                    # Fallow ground is as much bare earth and stones as growth.
-                    if name or r.random() > 0.42:
+                elif fallow(x, y) > r.uniform(-0.25, 0.25):
+                    # Fallow ground is as much bare earth and stones as growth, and the meadow frays out into it.
+                    if name or r.random() > 0.55:
                         continue
                     kind = "thin"
                 elif name:
                     kind = name
                 else:
                     q = 0.6 * drift(x, y, 4.3, 0.0) + 0.4 * drift(x, y, 1.7, 2.0) + r.uniform(-0.15, 0.15)
-                    kind = "tall" if q > 0.74 else "flowers" if q > 0.60 else "sward" if q > 0.32 else "mayweed" if q > 0.22 else "thin"
+                    kind = "tall" if q > 0.74 and fallow(x, y) < -0.12 else "flowers" if q > 0.60 else "sward" if q > 0.32 else "mayweed" if q > 0.22 else "thin"
                     if rim[c]:
                         kind = "thin"
                 hit, up, *_ = ground.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))
@@ -1742,7 +1766,7 @@ def build(names):
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts = [], []
-    sites, sight, eyes, looks, keep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
+    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -1777,6 +1801,8 @@ def build(names):
                 ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
             if not made.get("only"):
                 floors.append((plan, ground))
+                if p.get("sunk"):
+                    deep.append(plan)            # a terrace with walls of its own that go down to the lower ground
             ground = ground - p.get("sunk", 0.0)        # earth that must stay well below a paved terrace
             foot = np.zeros_like(field.dry)
             for o in objects:
@@ -1891,7 +1917,7 @@ def build(names):
         skirt(o)
     before = set(bpy.data.objects)
     net.lay(group, mats)
-    footings(field, group, mats, [q for q in floors if np.isscalar(q[1])], tree_of([o for o in set(bpy.data.objects) - before if o.type == "MESH"]))
+    footings(field, group, mats, [q for q in floors if np.isscalar(q[1]) and not any(q[0] is d for d in deep)], tree_of([o for o in set(bpy.data.objects) - before if o.type == "MESH"]))
     field.z = np.where(brink, -3.0, field.z)
     earth = field.mesh(group, town_earth())
     houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]
