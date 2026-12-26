@@ -45,7 +45,7 @@ def device(scene):
     return "CPU"
 
 
-def quality(scene, width, samples, high=None):
+def quality(scene, width, samples, high=None, stops=0.0):
     r, c = scene.render, scene.cycles
     # Setting the engine, even to what it already is, makes Blender rebuild the whole scene.
     if r.engine != "CYCLES":
@@ -54,7 +54,9 @@ def quality(scene, width, samples, high=None):
     r.resolution_x, r.resolution_y, r.resolution_percentage = width, high or width * 9 // 16, 100
     r.use_persistent_data, r.use_motion_blur = True, False
     # A pixel stops when its noise falls below the threshold. Left alone, that would cut the finest settings short, so it tightens with them.
-    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01 * min(1, (128 / samples) ** 0.5)
+    # The test sees the picture before it is developed. In the dark the noise it allows grows with the square root of the brightening,
+    # so a room that will be opened by some stops gets a threshold that much finer.
+    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01 * min(1, (128 / samples) ** 0.5) * 2 ** (-max(0, stops) / 2)
     c.use_denoising, c.denoiser, c.denoising_input_passes = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
     # Pale rooms are lit by light that has bounced many times. The final pictures follow it further.
@@ -62,8 +64,10 @@ def quality(scene, width, samples, high=None):
     c.sample_clamp_direct, c.sample_clamp_indirect = 0, 20
     c.caustics_reflective = c.caustics_refractive = False
     c.use_light_tree = True
+    # The noise remover runs on the processor. Its makers mended "corrupted output on Apple M5 Pro/Max GPUs using Metal" only in
+    # version 2.5.0, and this Blender carries 2.3.3.
     if hasattr(c, "denoising_use_gpu"):
-        c.denoising_use_gpu = c.device == "GPU"
+        c.denoising_use_gpu = False
     r.image_settings.file_format, r.image_settings.color_depth, r.image_settings.exr_codec = "OPEN_EXR", "16", "ZIP"
 
 

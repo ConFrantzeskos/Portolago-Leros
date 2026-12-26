@@ -26,7 +26,9 @@
     {"text": "Graziano Pellicciari, Armando Bernabiti, architetto in Dodecaneso, 2014, p. 108", "url": "https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet"},
     {"text": "Greek archaeological register, monument 157438", "url": "https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument"},
     {"text": "Amalie Elfallah, Society of Architectural Historians, 5 November 2025", "url": "https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/"},
-    {"text": "Leros News, 1 May 2019, on the plan for the market (in Greek)", "url": "https://lerosnews.gr/ta-nea-tis-lerou/leros-pos-tha-ginei-i-apokatastasi-tis-ypaithrias-agoras-sto-lakki/"}
+    {"text": "Leros News, 1 May 2019, on the plan for the market (in Greek)", "url": "https://lerosnews.gr/ta-nea-tis-lerou/leros-pos-tha-ginei-i-apokatastasi-tis-ypaithrias-agoras-sto-lakki/"},
+    {"text": "KAAF Architects, CICLOS project note", "url": "https://www.kaaf.gr/work/ciclos"},
+    {"text": "Municipality of Leros (lerosisland.gr), Municipal Market listing", "url": "https://lerosisland.gr/listings/%CE%BA%CF%84%CE%AE%CF%81%CE%B9%CE%BF-%CE%B4%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%B1%CE%B3%CE%BF%CF%81%CE%AC%CF%82-mercato-di-portolago/"}
    ],
    "more": {"text": "Watch the two-minute film of the market and read its essay", "url": "https://thefrant.com/ai-lab/mercato-di-portolago/"},
    "pair": {
@@ -56,7 +58,12 @@
     {"view": "shops", "alt": "Shopfronts following the curve of the street"},
     {"view": "gate", "alt": "An iron gate between the street and the court"},
     {"view": "stair", "alt": "The small round canopy over the stair at the corner"}
-   ]
+   ],
+   "tale": {
+    "title": "A museum for the market",
+    "text": "On 1 May 2019 the Municipality of Leros presented a plan to restore the market, with a budget of 2,014,800 euros from a national programme for bringing municipal buildings back into use. The building would become a museum and cultural centre on five levels, with a garden of 200 square metres on the second floor and a library and archive of the island’s history on the third floor of the tower. The architects found the old water tank still in place inside the tower. At the meeting the mayor promised the shopkeepers that none of them would be forced out."
+   },
+   "walk": "Past the brick clock tower into the covered walk, then round the open ring of columns."
   },
   {
    "key": "cinema",
@@ -74,7 +81,10 @@
    "rests": "The original ground plan, a postcard of about 1938, a wartime photograph and four recent photographs.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 250–251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=276"},
-    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
+    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+    {"text": "Neilos G. Pitsinos, 4th Panhellenic Restoration Congress (Thessaloniki, Nov 2015), pp. 1–2", "url": "https://issuu.com/aial.leros/docs/n._u_"},
+    {"text": "Municipality of Leros (lerosisland.gr), Albergo Roma and Cinema listing", "url": "https://lerosisland.gr/listings/%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CE%BC%CE%B1-%CE%BE%CE%B5%CE%BD%CE%BF%CE%B4%CE%BF%CF%87%CE%B5%CE%AF%CE%BF-albergo-roma-%CE%BA%CE%B9%CE%BD%CE%B7%CE%BC%CE%B1%CF%84%CE%BF%CE%B8/"},
+    {"text": "Leros Military History, Porto Lago", "url": "https://lerosmilitaryhistory.com/porto-lago/"}
    ],
    "pair": {
     "caption": "The original ground plan and the plan of our model.",
@@ -100,7 +110,12 @@
     {"view": "grille", "alt": "A honeycomb grille beside the entrance"},
     {"view": "exits", "alt": "The side of the cinema with its exit doors"},
     {"view": "air", "alt": "The cinema from above, with its rounded end to the bay"}
-   ]
+   ],
+   "tale": {
+    "title": "The demolition order that failed",
+    "text": "In July 1933, Mario Lago, the Italian governor of the Dodecanese, defended the planned cinema and hotel at Portolago to Italy’s Foreign Ministry by telegraphing that “they look like luxuries, and they are not”. The cinema opened in October 1938, when Lago’s successor, Cesare Maria De Vecchi, spoke from the balcony of the hotel next door. Five years later, in October 1943, German air raids tore away the roof and upper walls. Under the Greek Military Administration of 1947 to 1948, an order came down to pull the damaged hall down completely. The mayor, Georgios Valsamis, and local residents stopped full demolition. Workers removed only the unsafe upper sections and walled up the openings, salvaging steel rods and copper wire to earn a living. The roofless shell later served as an open-air summer cinema before reopening restored in 2009."
+   },
+   "walk": "Up the curved steps under the canopy, through the round foyer and into the hall."
   },
   {
    "key": "hotel",
@@ -112,14 +127,18 @@
    "dates": "Designed 1935–37, opened 21 April 1938",
    "today": "Restored. In July 2026 the local press reported that it had been handed over to the municipality.",
    "text": [
-    "The hotel and the cinema share one block, and a covered walk connects them. The entrance is at the foot of the corner tower, up three steps, with two rounded balconies above it.",
+    "The hotel and the cinema share one block, and a covered walk connects them. The entrance is at the foot of the corner tower, with two rounded balconies above it.",
     "The hotel opened on 21 April 1938, the day Fascist Italy celebrated the founding of Rome. It had 19 rooms, 29 beds, six bathrooms and a billiard room."
    ],
    "rests": "The original ground plan, a drawing of the tower rooms, and two photographs from the late 1930s.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 226–227", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=252"},
     {"text": "Martinoli and Perotti 1999, p. 251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=277"},
-    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
+    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+    {"text": "Municipality of Leros (lerosisland.gr), Albergo Roma listing", "url": "https://lerosisland.gr/listings/%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CE%BC%CE%B1-%CE%BE%CE%B5%CE%BD%CE%BF%CE%B4%CE%BF%CF%87%CE%B5%CE%AF%CE%BF-albergo-roma-%CE%BA%CE%B9%CE%BD%CE%B7%CE%BC%CE%B1%CF%84%CE%BF%CE%B8/"},
+    {"text": "Diana Artus, BauNetz-Woche #540 (29 Aug 2019), Italian translation, p. 3", "url": "https://www.aial.gr/wp-content/uploads/2018/02/68_baunetz_ita.pdf"},
+    {"text": "Hellenic Ministry of Culture press release, 18 April 2022", "url": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=4174"},
+    {"text": "Leros News English Edition, 31 July 2026", "url": "https://lerosnews.gr/leros-news-english-edition/historic-leros-hotel-in-lakki-begins-a-new-life-as-cultural-venue-and-guesthouse/"}
    ],
    "pair": {
     "caption": "The tower rooms, drawn in pencil, and the same rooms in our model.",
@@ -150,7 +169,12 @@
     {"view": "desk", "alt": "The reception desk"},
     {"view": "air", "alt": "The hotel from above"},
     {"view": "back", "alt": "The plain rear of the hotel"}
-   ]
+   ],
+   "tale": {
+    "title": "Built for officers’ visiting families",
+    "text": "In November 1932, Mario Lago, the Italian governor of the Dodecanese, wrote to Benito Mussolini proposing a small hotel alongside the cinema at Portolago. He argued that the two together would bring servicemen and civilians together and soon pay for itself. Builders started work in mid-1935, and Lago inspected the rising hotel that December. It opened on 21 April 1938, Italy’s annual founding-of-Rome holiday, with 19 rooms and 29 beds. Under Italian rule it lodged mainly the wives and relatives of servicemen stationed on Leros. Bombed in 1943 and repaired in 1954 and 1955, it passed to the municipality in 1955 and operated as Hotel Leros until the mid-1980s. An earlier restoration ran out of money, leaving only an outer shell, before a 2,197,323-euro European Recovery Fund restoration returned the building to the municipality in July 2026."
+   },
+   "walk": "From the square along the arcade into the lobby, then through the drawing room and the dining room."
   },
   {
    "key": "school",
@@ -162,14 +186,17 @@
    "dates": "Drawings dated November 1934",
    "today": "Still a school. Children learn Greek dances in the court.",
    "text": [
-    "Five tall arches face the sea and shade a deep walkway in front of the classrooms. Next to them is the nursery, which has a rounded end with four round windows. The classrooms are arranged around a small open courtyard.",
+    "Five tall arches face the sea and shade a deep walkway in front of the classrooms. Next to them is the nursery, which has a rounded end with four round grilles. The classrooms are arranged around a small open courtyard.",
     "The school was built on the site of a Greek Orthodox church, Panagia Limniotissa, or Our Lady of the Lake. Martinoli and Perotti write that the church was demolished. Another historian, Dafni Aslanidi, writes that part of it was built into the upper floor."
    ],
    "rests": "The drawings of November 1934 and photographs.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 268–270", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=294"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
-    {"text": "Hughes and Issaias 2023, p. 1250", "url": "https://doi.org/10.1080/13602365.2024.2309902"}
+    {"text": "Hughes and Issaias 2023, p. 1250", "url": "https://doi.org/10.1080/13602365.2024.2309902"},
+    {"text": "Memoir published on I Love Leros, 30 October 2022 (in Greek)", "url": "https://iloveleros.com/2022/10/30/%CE%AE%CE%BC%CE%BF%CF%85%CE%BD-%CE%BA%CE%B9-%CE%B5%CE%B3%CF%8E-%CE%BC%CE%B1%CE%B8%CE%AE%CF%84%CF%81%CE%B9%CE%B1-%CF%83%CF%84%CE%BF-%CE%B4%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CF%8C-%CF%83%CF%87/"},
+    {"text": "Lakki Elementary School official history page", "url": "https://lakkischool.weebly.com/"},
+    {"text": "AIAL, Il cimitero di Portolago", "url": "https://www.aial.gr/il-cimitero-di-portolago/"}
    ],
    "pair": {
     "caption": "The front to the sea as drawn in 1934, and as rebuilt here.",
@@ -197,7 +224,12 @@
     {"view": "close", "alt": "A blue window frame with its stone sill"},
     {"view": "door", "alt": "The chapel door, seen from the upper landing"},
     {"view": "air", "alt": "The school from above, with its round court"}
-   ]
+   ],
+   "tale": {
+    "title": "A nursery pupil in 1974",
+    "text": "Italian authorities opened a school at Portolago in 1929 and built this permanent school and nursery in the mid-1930s, staffed by Catholic nuns of the Sacred Heart. After the Second World War it became the Greek primary school of Lakki. A former pupil wrote in 2022 that her mother brought her to the nursery in September 1974 wearing a pink pinafore and carrying a red checked basket. The nursery had its own tall outer door, kept closed so older children could not enter its round pebble-paved court. Inside the main building, teachers’ offices stood by the front hall to watch everyone arriving, while upstairs a staff member lit the oil lamp in the small chapel each morning before opening the canteen. Behind the nursery lay two large tunnels; the children invented stories of witches and treasure inside until they learnt they were wartime air-raid shelters for the nuns and pupils."
+   },
+   "walk": "Under the five tall arches into the round court, then along the front of the classrooms."
   },
   {
    "key": "townhall",
@@ -215,7 +247,10 @@
    "rests": "Four original drawings, a postcard, a photograph from the 1930s and an aerial view from the late 1930s.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 261", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=287"},
-    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
+    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+    {"text": "Municipality of Leros (lerosisland.gr), Italian Town Hall listing", "url": "https://lerosisland.gr/en/listings/%CE%B9%CF%84%CE%B1%CE%BB%CE%B9%CE%BA%CE%AE-%CE%B4%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%AF%CE%B1-%CE%BB%CE%B1%CE%BA%CE%BA%CE%B9%CE%BF%CF%8D/"},
+    {"text": "Leros Military History, Porto Lago", "url": "https://lerosmilitaryhistory.com/porto-lago/"},
+    {"text": "AIAL, Portolago e dintorni abstract (ETPbooks, 2022), p. 1", "url": "https://issuu.com/aial.leros/docs/portolago.e.dintorni_text_cover"}
    ],
    "pair": {
     "caption": "The front to the square as drawn, and as rebuilt here.",
@@ -243,7 +278,12 @@
     {"view": "window", "alt": "A strip window and the red line below it"},
     {"view": "lane", "alt": "The back of the building from the lane"},
     {"view": "air", "alt": "The town hall from above, with both wings"}
-   ]
+   ],
+   "tale": {
+    "title": "The wing that was bombed",
+    "text": "Across Portolago’s main square from the hotel, this single block combined town administration with Fascist Party offices. It held the municipality and tax office alongside the post office and Italian pharmacy, while the Fascist militia moved into a new extension in 1936. The wing facing the harbour was the Casa Littoria, the local headquarters of Fascist Party associations. During the autumn 1943 Battle of Leros, aerial bombing destroyed that seaward wing completely, and it was never rebuilt. After the war, the surviving corner block passed into private ownership and was turned into cafés and shops. Its glazed ceramic coat of arms, marked Municipio di Portolago, still hangs beside the former ground-floor municipal offices."
+   },
+   "walk": "Across the square into the arcade, past the wing that was lost, to the curved glass stair."
   },
   {
    "key": "church",
@@ -261,7 +301,9 @@
    "rests": "The original drawings, and a photograph taken soon after the church was finished.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 246–247", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=272"},
-    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
+    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+    {"text": "George Trampoulis, I Love Leros, 3 August 2025, citing GAK Leros ABE 434 and 461 (in Greek)", "url": "https://iloveleros.com/2025/08/03/chiesa-di-san-francesco-a-lero-%CE%BF-%CE%B2%CE%BF%CE%BC%CE%B2%CE%B1%CF%81%CE%B4%CE%B9%CF%83%CE%BC%CF%8C%CF%82-%CE%BF%CE%B9-%CE%B5%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AD%CF%82-%CE%BF-%CE%BA/"},
+    {"text": "Italian Wikipedia, Igino Lega (quoting Presidential Gold Medal for Military Valour citation)", "url": "https://it.wikipedia.org/wiki/Igino_Lega"}
    ],
    "pair": {
     "caption": "The front as drawn, and as built.",
@@ -284,7 +326,12 @@
     {"view": "apse", "alt": "The rounded apse from behind"},
     {"view": "canonica", "alt": "The door of the priest’s house"},
     {"view": "rail", "alt": "The marble communion rail"}
-   ]
+   ],
+   "tale": {
+    "title": "Last Mass after the surrender",
+    "text": "Finished in May 1939 as Portolago’s Roman Catholic church, San Francesco was hit by German bombs during the autumn 1943 Battle of Leros, bringing down its eastern wall and part of its roof. When the island fell on 16 November 1943, the Italian military chaplain Don Igino Lega gathered surviving soldiers awaiting German reprisals around the altar and held a final religious service. After the Dodecanese joined Greece, a committee to rebuild the church was formed in 1950 under Metropolitan Isidoros and the parish priest. Its papers are kept at the General State Archives on Leros. Repairs finished in 1951, when the damaged Catholic church reopened as the Greek Orthodox cathedral of Agios Nikolaos."
+   },
+   "walk": "Past the open bell tower and through the door into the plain nave, then on to the priest’s house."
   },
   {
    "key": "customs",
@@ -326,7 +373,8 @@
     {"view": "brick", "alt": "A green window frame set in brick"},
     {"view": "rear", "alt": "The back of the customs house, with two ship’s boats"},
     {"view": "air", "alt": "The customs house from above"}
-   ]
+   ],
+   "walk": "Round the brick corner to the loading platform by the sea, then inside to the scales and the tiled coat of arms."
   },
   {
    "key": "barracks",
@@ -368,7 +416,8 @@
     {"view": "plinth", "alt": "The rock-faced base and a stone ball by the door"},
     {"view": "end", "alt": "The end door with its fan of bars"},
     {"view": "air", "alt": "The barracks from above"}
-   ]
+   ],
+   "walk": "Along the quay to the main door, through the middle corridor and up to the sick bay on the top floor."
   },
   {
    "key": "hospital",
@@ -390,7 +439,10 @@
     {"text": "Municipality of Leros, on the hospital", "url": "https://lerosisland.gr/en/listings/κτήριο-ναυτικού-νοσοκομείου/"},
     {"text": "Αθέατη Λέρος, on the hospital", "url": "https://atheatileros.com/to-nosokomeio-tes-lerou"},
     {"text": "Martinoli and Perotti 1999, p. 262", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=288"},
-    {"text": "Italian navy official history, vol. XVI, pp. 319–320 and 327", "url": "https://archive.org/stream/usmm-16-events-in-the-aegean-after-the-armistice/USMM16_Events%20in%20the%20Aegean%20after%20the%20Armistice_djvu.txt"}
+    {"text": "Italian navy official history, vol. XVI, pp. 319–320 and 327", "url": "https://archive.org/stream/usmm-16-events-in-the-aegean-after-the-armistice/USMM16_Events%20in%20the%20Aegean%20after%20the%20Armistice_djvu.txt"},
+    {"text": "The Leros Way, Leros’ underground hospital", "url": "https://the-leros-way.com/about_leros/leros-underground-hospital-a-wartime-secret-yet-to-be-fully-revealed-2/"},
+    {"text": "AIAL, Il cimitero di Portolago", "url": "https://www.aial.gr/il-cimitero-di-portolago/"},
+    {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"}
    ],
    "map": {
     "x": 175,
@@ -412,7 +464,12 @@
     {"view": "floor", "alt": "A key pattern in the terrazzo floor"},
     {"view": "window", "alt": "A tall window with a low rail"},
     {"view": "rail", "alt": "Four thin bars of a balcony rail"}
-   ]
+   ],
+   "tale": {
+    "title": "Into the tunnel in 1943",
+    "text": "Built in 1935 and 1936 on the site of an older naval radio station, Portolago’s naval hospital was staffed by Italian military doctors and Catholic nuns of the Sacred Heart. It opened its doors to local civilians as well as servicemen, recording 1,161 civilian visits between January and June 1936. During the 52-day German air offensive in autumn 1943, bombs hit the main building despite its Red Cross markings and forced it to stop operating. Staff moved the wounded into a 150-metre tunnel shelter beside the hospital, equipped with steel doors and concrete handwashing troughs. As casualties mounted in November 1943, craftsmen hastily built 150 double-decker wooden beds inside the gallery. Lieutenant Colonel Salvatore Saitta and surgeon Emanuele Repetto operated on a surgical table marked “Turin, Italy”, while one Sacred Heart nurse, 26-year-old Sister Irene Oddi, died of heart disease on Leros in February 1944."
+   },
+   "walk": "Through the garden of agaves to the green entrance door, past the glass stair and out to the court behind."
   },
   {
    "key": "regina",
@@ -432,7 +489,10 @@
     {"text": "Postcard, “Porto Lago (Egeo), Caserma 10° R.to Fanteria”, about 1936, in AIAL’s booklet for the eightieth anniversary of the battle, 2023", "url": "https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf"},
     {"text": "Martinoli and Perotti 1999, pp. 242–244", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268"},
     {"text": "Αθέατη Λέρος, on the Caserma Regina", "url": "https://atheatileros.com/stratonas-caserma-regina"},
-    {"text": "Presenza italiana a Leros, 1996, the drawings of 1934 with their measurements (AIAL)", "url": "https://issuu.com/aial.leros"}
+    {"text": "Presenza italiana a Leros, 1996, the drawings of 1934 with their measurements (AIAL)", "url": "https://issuu.com/aial.leros"},
+    {"text": "Beth Hughes and Platon Issaias, The Journal of Architecture 28(7), 2023/24, pp. 1257–1258", "url": "https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf"},
+    {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
+    {"text": "AIAL, Evoluzione post-bellica di Leros (2017)", "url": "https://www.aial.gr/evoluzione-post-bellica-di-leros/"}
    ],
    "pair": {
     "was": "postcard",
@@ -456,7 +516,12 @@
     {"view": "hall", "alt": "The hall behind the doors, tiled in red, cream and black"},
     {"view": "passage", "alt": "The long passage, its tiles set cornerwise between black borders"},
     {"view": "end", "alt": "The south end, a storey lower at the edge"}
-   ]
+   ],
+   "tale": {
+    "title": "From barracks to children’s home",
+    "text": "Built between 1934 and 1936 for a machine-gun battalion of Italy’s 10th Infantry Regiment, the Caserma Regina changed hands after the Second World War. In 1961, Greek authorities converted the former barracks into the Leros Child Care Centre, known by its Greek acronym PIKPA, to house children with severe disabilities. Over thirty years the institution admitted 914 children. The old military building was never properly adapted for them. It stood several storeys high without lifts or ramps, so children who could not walk remained confined to ground-floor rooms for their entire lives. Because the kitchen stood in a separate building, staff carried meals across in buckets. In 1993 the centre was folded into the state hospital, and in 2015 part of the complex housed refugees."
+   },
+   "walk": "Past the two flag masts to the three iron doors, along the bands of windows and down the tiled passage."
   },
   {
    "key": "gonia",
@@ -475,10 +540,10 @@
    "rests": "The official survey of 2021, a drawing of the base made before 1934, a photograph of 1935 and later photographs.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 228–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
-   {
-    "text": "AIAL, the parade of 4 November 1935",
-    "url": "https://www.aial.gr/ledilizia-militare-a-leros/"
-   }
+    {"text": "AIAL, the parade of 4 November 1935", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
+    {"text": "Italian Navy (Marina Militare), Luigi Mascherpa Gold Medal biography", "url": "https://www.marina.difesa.it/cosa-facciamo/storia/la-nostra-storia/medaglie/Pagine/MascherpaLuigi.aspx"},
+    {"text": "Ufficio Storico della Marina Militare, Uomini della Marina 1861–1946, p. 478", "url": "https://musei.difesa.it/allegati/Uomini%20della%20Marina%201861-1946/files/basic-html/page478.html"},
+    {"text": "Atheati Leros, Casa Rossa (in Greek)", "url": "https://atheatileros.com/ksenonas-axiomatikon-casa-rossa"}
    ],
    "map": {
     "x": 258,
@@ -503,7 +568,12 @@
     {"view": "ice-dock", "alt": "The loading platform of the ice works"},
     {"view": "shutter", "alt": "Louvred shutters on the customs office"},
     {"view": "commander-east", "alt": "The harbour side of the commander’s villa"}
-   ]
+   ],
+   "tale": {
+    "title": "The commander who defended Leros",
+    "text": "At Gonià, beside the western quay of Portolago, the Italian Navy expropriated two older Greek neoclassical houses and remodelled them as its headquarters, known as the Casa Rossa, and the base commander’s residence. Captain Ugo Salvadori commanded the naval base there in 1938 and 1939. In April 1942, Captain Luigi Mascherpa took over the post. When Italy announced its armistice with the Allies on 8 September 1943, Mascherpa, by then a rear admiral, refused German demands to surrender and directed the defence of Leros for fifty days alongside British troops. Captured when the island fell on 16 November 1943, he was handed over to Italy’s pro-German Fascist regime and executed by firing squad at Parma on 24 May 1944. The Casa Rossa passed to the Greek Navy in 1953 and reopened restored in June 2017."
+   },
+   "walk": "Along the naval quay past the porch of the Casa Rossa and the ice works, then into the long warehouse."
   },
   {
    "key": "villas",
@@ -550,7 +620,8 @@
     {"view": "b1-window", "alt": "A window on villa type B.1"},
     {"view": "a-window", "alt": "A window on villa type A"},
     {"view": "a1-side", "alt": "The side of villa type A.1"}
-   ]
+   ],
+   "walk": "Along the street of the officers’ villas, past garden gates and a round window, and into a living room."
   },
   {
    "key": "palazzine",
@@ -593,7 +664,8 @@
     {"view": "11-front", "alt": "A type 1.1 block from the street"},
     {"view": "31-front", "alt": "The type 3.1 block turned to follow the junction"},
     {"view": "12-back", "alt": "The back of a type 1.2 block"}
-   ]
+   ],
+   "walk": "Along the street past six blocks of flats, with their curved balconies and long bands of windows."
   },
   {
    "key": "workers",
@@ -635,7 +707,8 @@
     {"view": "a-back", "alt": "The back of a type A block"},
     {"view": "a2-front", "alt": "The second type A block"},
     {"view": "2b-front", "alt": "The second type 2 block"}
-   ]
+   ],
+   "walk": "Past the red blocks and their front porches, then into the kitchen of one of the flats."
   },
   {
    "key": "querini",
@@ -652,7 +725,8 @@
    "rests": "An aerial photograph from the 1930s, and photographs of the street, the seafront and one of the shops.",
    "sources": [
     {"text": "The Leros Way, “The commercial housing area of Portolago”", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
-    {"text": "Royal College of Art study of Lakki, 2018", "url": "https://researchonline.rca.ac.uk/3578/"}
+    {"text": "Royal College of Art study of Lakki, 2018", "url": "https://researchonline.rca.ac.uk/3578/"},
+    {"text": "Diana Artus, BauNetz-Woche #540 (29 Aug 2019), Italian translation, p. 2", "url": "https://www.aial.gr/wp-content/uploads/2018/02/68_baunetz_ita.pdf"}
    ],
    "map": {
     "x": 772,
@@ -666,7 +740,12 @@
     {"view": "sea", "alt": "The curved block on the sea front, with ribbon windows over the shops"},
     {"view": "round", "alt": "The rounded corner of the shop block"},
     {"view": "row", "alt": "Under the canopy, along the shop windows"}
-   ]
+   ],
+   "tale": {
+    "title": "Family shops along the curved street",
+    "text": "Portolago’s commercial zone ran along two parallel streets, Via Querini Stampalia and Via dei Veneziani. Local Lerians ran the ground-floor shops alongside Italian traders, and most shopkeepers lived directly above their premises. One local resident’s account published online traces Via Querini Stampalia door by door from family memory and old business cards. Opposite the general store, marked Emporio, stood the tailor’s shop, or Sartoria, run by the writer’s great-grandmother, Luise Schludt-Iacovidis. Further down the right-hand row stood the salt and tobacco shop, Tabacchi e Sali, beside the bakery. Outside that tobacconist hung a sign for TEMI, the Rhodes tobacco monopoly, in the exact spot where a local smoking shop continued to trade decades after Italian rule ended."
+   },
+   "walk": "Along the curving street of shops under its deep canopy, then round the corner on the seafront."
   },
   {
    "key": "balilla",
@@ -684,7 +763,10 @@
    ],
    "rests": "A perspective drawing of 1933 and an aerial view from the late 1930s.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, p. 232", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258"}
+    {"text": "Martinoli and Perotti 1999, p. 232", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258"},
+    {"text": "Municipality of Leros (lerosisland.gr), Historical Tourism", "url": "https://lerosisland.gr/en/listings/istorikos-tourismos/"},
+    {"text": "AIAL, Evoluzione post-bellica di Leros (2017)", "url": "https://www.aial.gr/evoluzione-post-bellica-di-leros/"},
+    {"text": "Municipality of Leros (lerosisland.gr), Architecture (in Greek)", "url": "https://lerosisland.gr/arxitektoniki/"}
    ],
    "pair": {
     "caption": "The drawing of 1933 and our model from the same side.",
@@ -702,7 +784,12 @@
     {"view": "back", "alt": "The stepped rear of the hall"},
     {"view": "arches", "alt": "Under the three arches"},
     {"view": "air", "alt": "The Casa del Balilla from above"}
-   ]
+   ],
+   "tale": {
+    "title": "The town’s first church",
+    "text": "Built from 1933 to Armando Bernabiti’s design as the hall for the Balilla, Italy’s Fascist youth organisation, this waterfront building started with an unexpected duty. Before the permanent Catholic church of San Francesco was finished in May 1939, the youth hall doubled as Portolago’s temporary church of St Francis. Unlike the naval officers’ club and the seaward wing of the town hall, the Casa del Balilla survived the autumn 1943 bombings. Yet after the war, many residents regarded Italian rationalist buildings with indifference as remnants of occupation. During the 1970s, Bernabiti’s hall was demolished to make way for a plain three-storey building."
+   },
+   "walk": "Through the three tall arches to the porch and the raised letters on the wall, then round to the back."
   },
   {
    "key": "club",
@@ -721,7 +808,9 @@
    "rests": "One original drawing, and a description of the garden and tennis court.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 252", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=278"},
-    {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"}
+    {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"},
+    {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
+    {"text": "AIAL, Evoluzione post-bellica di Leros (2017), note 10", "url": "https://www.aial.gr/evoluzione-post-bellica-di-leros/"}
    ],
    "pair": {
     "caption": "The original drawing of the side and our model.",
@@ -740,7 +829,12 @@
     {"view": "corner", "alt": "The club from the corner, under its tiled roof"},
     {"view": "stair", "alt": "The outside stair at the end of the house"},
     {"view": "court", "alt": "The club across its garden"}
-   ]
+   ],
+   "tale": {
+    "title": "Taken by decree, lost to bombs",
+    "text": "Before Italy turned Lakki Bay into a naval base, a Greek-Egyptian merchant named Apostolidis built a seaside mansion there during Ottoman rule. A 1934 Italian Government Decree expropriated the house with compensation and brought it inside the fenced naval perimeter. Navy engineers converted it into a three-storey officers’ club with a tennis court and planted garden, adding a low hall with five arched doors for dances. On the water’s edge they built a circular landing stage, called the Officers’ Circle, where naval launches ferried officers across the bay from the San Giorgio base and the Lepida seaplane station. German bombing destroyed the mansion in 1943. After the war, the Greek Navy moved its officers’ club into the Casa Rossa, and the empty plot became the open square holding the memorial to the Greek destroyer Vasilissa Olga."
+   },
+   "walk": "From the round landing stage in evening light, past the five arched doors to the stair at the end."
   },
   {
    "key": "ginnasio",
@@ -770,7 +864,8 @@
     {"view": "garden", "alt": "The pergola and round refectory from the garden"},
     {"view": "gallery", "alt": "The upper gallery"},
     {"view": "air", "alt": "The school from above"}
-   ]
+   ],
+   "walk": "Round the curved end of the school that was never built, then along its street front."
   },
   {
    "key": "airmen",
@@ -788,7 +883,10 @@
    ],
    "rests": "Two original elevations and the plans.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, pp. 228–229", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"}
+    {"text": "Martinoli and Perotti 1999, pp. 228–229", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
+    {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
+    {"text": "Andrea Zambelli, East Journal, 5 January 2023 (in Italian)", "url": "https://www.eastjournal.net/archives/123841"},
+    {"text": "The Leros Way, quoting Foni tis Dodecanisou, 1 September 1923", "url": "https://the-leros-way.com/about_leros/the-hangars-of-the-air-base-of-leros-regio-aeroport-gianni-rossetti/"}
    ],
    "pair": {
     "caption": "The elevation of 1923 and the building it describes.",
@@ -800,7 +898,12 @@
     {"view": "balcony", "alt": "The long balcony of the officers’ house"},
     {"view": "stair", "alt": "The recessed stair of the command building"},
     {"view": "air", "alt": "Both buildings from above"}
-   ]
+   ],
+   "tale": {
+    "title": "Two styles drawn, neither built",
+    "text": "In May 1923, Italy began building a seaplane base at Lepida, on the southern shore of Lakki Bay. That September, the Dodecanese newspaper Foni tis Dodecanisou reported three transport ships unloading military supplies and twelve seaplanes, alongside 100 officers and 300 soldiers and engineers billeted in requisitioned private houses. Following the 1923 Treaty of Lausanne, Governor Mario Lago visited Lepida with the architect Florestano Di Fausto to plan permanent quarters for the base. Di Fausto drew a general layout and two full series of designs for the command house and officers’ quarters, one neoclassical with pitched roofs and the other Venetian Gothic. In 1927, Di Fausto’s work across the Dodecanese ended in a legal dispute with Lago. When Lepida was built between 1928 and 1930, military engineers followed the rocky coastline instead, leaving both of Di Fausto’s designs on paper."
+   },
+   "walk": "Past the five arches of the command building to the officers’ house with its low arches and long balcony."
   }
  ]
 }

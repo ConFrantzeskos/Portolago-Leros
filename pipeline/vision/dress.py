@@ -133,7 +133,7 @@ def dress(sites, top, put, scene):
         import townhall
         p = townhall.DRUM.map(townhall.drum(-45), 0.0, 0.19)
         mast("townhall", p.x, p.y, 12.9, 16.27, 0.034, "kingdom", 1.80, 3)
-    mast("school", 50.4, 11.45, 11.9, 15.36, 0.035, "state", 1.95, 4)
+    mast("school", 43.45, 15.17, 12.5, 15.90, 0.035, "state", 1.95, 4)
     if "customs" in sites:
         import customs
         mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)

@@ -84,9 +84,10 @@ def stage(scene, sites):
     shoot.show = show
 
 
-def one(scene, spec, t, width, samples, to):
-    """One picture, saved as light in .npz. shape is height over width, for one that has to lie over an old print."""
-    shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None)
+def place(scene, spec, t):
+    """Set the scene, the light and the camera for one picture."""
+    if scene.render.engine != "CYCLES":             # before the passes: only Cycles knows them all
+        scene.render.engine = "CYCLES"
     shoot.show(spec["name"], spec["place"])
     light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     shoot.lamps(scene, spec.get("lamps", 0.0))
@@ -95,8 +96,29 @@ def one(scene, spec, t, width, samples, to):
     o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
     o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, spec.get("slide", 0.0), c[13]
     shoot.focus(o, spec)
-    far = shoot.passes(scene, to.parent)
     scene.frame_set(1 + round(t * 24))
+
+
+def glimpse(scene, spec, folder):
+    """How many stops the finished picture will be opened by, from a small quick one."""
+    shape = spec.get("shape") or 9 / 16
+    shoot.quality(scene, 480, 16, round(480 * shape / 2) * 2)
+    scene.cycles.use_denoising = False
+    exr = folder / "glimpse.exr"
+    scene.render.filepath = str(exr)
+    bpy.ops.render.render(write_still=True)
+    a = shoot.read(exr)
+    exr.unlink()
+    trim = spec.get("trim", 0.0)
+    return develop.meter(a) + (trim[0] if isinstance(trim, list) else trim)
+
+
+def one(scene, spec, t, width, samples, to):
+    """One picture, saved as light in .npz. shape is height over width, for one that has to lie over an old print."""
+    place(scene, spec, t)
+    far = shoot.passes(scene, to.parent)
+    stops = glimpse(scene, spec, to.parent) if samples >= 256 else 0.0
+    shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None, stops)
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
     # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture

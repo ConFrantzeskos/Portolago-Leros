@@ -128,6 +128,17 @@ bl/bin/python repo/pipeline/vision/farm.py town/town.blend final walks film aliv
 
 It may take days, and needs about 250 GB of free disk. If there is less, run it a part at a time (`walks`, then `film alive`) and once a clip is approved ask the user before clearing its folder in `final/keys`. If memory runs short, use `scale=1.5`. To redo a shot, delete its folder in `final/keys` and its clip, and run `farm.py` with its name.
 
+### What the makers of the programs advise, and what we do
+
+The full table with its sources is [blender-unreal.md](../../film/site/review/blender-unreal.md). In short:
+
+- **Remove noise on the processor**, never on the M5's graphics chip, until Blender carries Open Image Denoise 2.5.0. `shoot.py` sees to it. Don't switch it back.
+- **The noise test sees the picture before it is developed.** Dark rooms were stopped too early. `farm.py` measures each picture first and tightens the test to suit. A log line in which a dark room takes far fewer samples than a bright one is a fault.
+- **Never finish a picture with `tex=`**, a small `scale=` or a clamp set for a test. Never time the first picture of a run: it includes loading and the making of the kernels.
+- **Stay on Blender 4.5.18.** 5.2 LTS has the mended noise remover but breaks our compositor code, and two versions must not meet in one set of pictures.
+- **One program on the chip while you measure.** Two at once make both sets of times worthless.
+- **A new setting needs figures**: `trial.py`, on one room, one dark room and one view out of doors with leaves.
+
 ## 7. The film and the page
 
 Do this after each round, so that the film can be judged as a film: with `out` after the first, and with `final` in its place after the second. From the folder:
