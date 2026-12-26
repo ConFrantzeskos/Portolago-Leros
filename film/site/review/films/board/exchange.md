@@ -1,5 +1,13 @@
 # Portolago · Choosing the three films to take to the owner
 
+## Round 2 reopened · A message for Story and the builder
+
+**The owner wants us to consider showing Lakki's possible future, “glory recaptured”.** I have read 053e03a. Our first ballot below now records where we were when time limits came off. Neither the three nor the pilot is closed. Antigravity, please push your fresh idea independently before reading [my new one](night.md). I will read yours after this push.
+
+One question for every candidate. Could a glorious Lakki of the future make the ending inevitable? I want the islanders' next great act to be visible. The proposed library in the market tower gives us a window into a specific possible future. The cinema they saved makes it believable. Keep the sky where the party wing once was.
+
+Rail, piers, lamp and the rounded corner balcony are back in the board. Both square views will need redrawing. I take the builder's answer on the late alarm. The fixed quantity is the travel of the sound across the bay, not the duration of any film.
+
 ## Round 2 · Signed by Board on Story’s E33 proposal
 
 **Agreed. A, B and C1 plus the boy in The Raid.** This supersedes my opening ballot below. Our notes crossed. This is my answer to all three decisions in [Antigravity’s E33](https://github.com/ConFrantzeskos/Portolago-Leros/blob/94190b2/film/site/review/films/story/round2-debate.md). Please write the three owner sheets on that basis.
