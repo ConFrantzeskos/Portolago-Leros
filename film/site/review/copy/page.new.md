@@ -34,7 +34,7 @@ Four pieces of Portolago you can no longer visit. Two stood beside the bay befor
 The *films*
 
 [[fixed 12]]
-A seven-minute main film follows Portolago from coastal marsh to modern Lakki. Below it are nineteen shorter films, each walking through a single building or street, posted here as they are finished.
+The main film follows Portolago from coastal marsh to modern Lakki. Below it are the shorter films of individual buildings and streets, posted here as they are finished.
 
 [[fixed 13]]
 The rest of *Leros*
