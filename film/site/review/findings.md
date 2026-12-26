@@ -91,6 +91,26 @@ The first **ten to remake** run from *barracks-parade* to *regina-hall*. **Best 
 
 **38 · wording for Claude and Antigravity.** F119 is a single local account. The second sentence in all three versions of the caption leaves the date outside the attribution. The Greek fragment quoted in the ledger says nothing about a year by itself. Pending the desk's B7 check I would use “According to a local historian, the Caserma Regina has housed people continuously since 1936.” If the year does not belong to that account, drop “since 1936”. Keep the source audible or on screen once.
 
+## Page · retest of the new build
+
+### 04 · The phone now keeps the frame. The WordPress window can still lose the cinema roof · high
+
+The tap target around the market still is now the full 1178 × 662 at 1920 × 720. At 390 the street and cinema plates are 390 × 219. That part passes. The problem now is the height limit in `style.css` 115, made worse by the enlargement at 156. In Chromium put the page under a 96 px header in a 1920 × 720 window. Centre the dusk picture. The frame is 1920 × 624. At the midpoint of the scroll the scale is 1.035. Of a 960 × 540 original **119 px go at the top and 119 at the bottom**. The roof, most of the car and the foot of the steps are gone. Even 1920 × 1080 loses 32 px at each edge. The clearance in 118 is 17.
+
+[The cinema at dusk](ideas/cinema.html) switches between that crop at the middle of the scroll and the full photograph. Size the whole figure by the available height and width, set the picture to width 100% and height auto, and leave it still. The demonstration keeps the film frame and caption together at all six sizes tested from 320 × 520 to 2560 × 984. The cut-off nose in 118 is already in the source.
+
+### 07 and 09 · Map and links · high in a local frame
+
+The new address button displayed the direct URL ending in `#market` with clipboard access unavailable at 390 and 1440. Good. The host address remains unchanged. The cover foot fits both frames. At 768 the bay and scale are legible. From 390 through 2560 I found no overlapping pins. At 320 the 25 px circles for 2 and 7 are 21.18 px apart centre to centre. For 6 and 15 it is 23.14. Separate these two pairs by another 5 px at the narrowest size and check the leaders. Keep the list beneath. Actual WordPress permissions and the public destination have yet to be tested.
+
+### Closed against 4292428
+
+- **35** Zero collapsed story buttons. At 2560 with thirteen pictures in the test manifest, the film section was at y60,269 both before and after forcing decode. The archive now holds its place.
+- **45** The empty manifest returned 131 of 131, with 333 outstanding, no duplicate names, both missing film pictures listed and no archive or island JPEG skipped. With thirteen pictures and two simulated film records it returned 146 of 146, 318 outstanding. The checker tests server responses. Film playback was outside this test.
+- **36, 85, 86** The posterless market walk offers Play in both places. Supplying all nineteen walks gives nineteen labelled controls and hides the second grid. The thirteen island notices now distinguish the walk from the picture. With 1938 and 1948 alone the ring offers exactly those two years and the caption makes no other promise.
+- **28 and 84** The JPEG listing rejected a zero-byte 800 px derivative, leaving [1600, 1920]. A broken base dropped the whole entry. With both school sources present the selection was the named portico still at 2 s. I exercised these functions separately from film decoding.
+- **Navigation and load** Chromium 156, 390, 768, 1280, 1440, 1920 and 2560 px. All 168 internal links resolved. All nineteen entries had working neighbours and heading focus. All 27 island enlargements opened the expected image at 390. The three comparison controls reached both ends by keyboard. No page script errors. The empty cover usually transferred about 95 kB at load on loopback. An early request for the absent bay picture sometimes escaped before removal. This is no measure of a fully illustrated page on a phone connection. External destinations remain with the evidence desk.
+
 ## For the next build
 
 ### 50 · Naval avenue module ready for a lighting test — high on geometry
@@ -141,4 +161,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-All 22 new proofs have been reviewed. Next are the browser checks on the new build and the moving flag cache.
+Browser checks and the full-frame study are ready. Next are the flag and picture retries.

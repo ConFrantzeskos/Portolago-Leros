@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · The cinema at dusk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#172c2b;font:1rem/1.45 system-ui,sans-serif}
+main{--width:min(100%,calc((100svh - 9rem)*16/9));min-height:100svh;display:grid;align-content:center}
+figure{margin:0}
+header,figcaption{margin-inline:auto;width:max(min(100%,40rem),var(--width));padding:.8rem clamp(1rem,2vw,3rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+header span{font-variant-numeric:tabular-nums;color:#8e3c29}
+button{color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.3em;padding:.6rem .2rem;font:1rem/1.35 Georgia,serif}
+button:focus-visible{outline:3px solid #9f381c;outline-offset:3px}
+img{display:block;margin-inline:auto;width:max(min(100%,32rem),var(--width));height:auto;aspect-ratio:16/9}
+h1{margin:0;font:normal clamp(1.45rem,2vw,2.5rem)/1.12 Georgia,serif;letter-spacing:-.025em}
+small{font-size:.85rem;max-width:36ch;color:#52635d}
+output{font-variant-numeric:tabular-nums}
+.crop img{width:100%;height:min(56.25vw,100svh);object-fit:cover;transform:scale(1.035)}
+.frame{overflow:clip}
+@media(max-width:42rem){figcaption{align-items:flex-start;flex-direction:column;gap:.5rem}header{letter-spacing:.08em}small{max-width:none}}
+</style>
+<main>
+<header><span>Portolago &nbsp; / &nbsp; 24</span><button type="button" hidden>Compare the page crop</button></header>
+<figure>
+<div class="frame"><img src="../pictures/round-2/town/lago-24.jpg" width="960" height="540" alt="At dusk the cinema doors are lit. Across the square to the left is the hotel balcony."></div>
+<figcaption><h1>The cinema at dusk</h1>
+<small>Reconstruction &nbsp;·&nbsp; <output aria-live="polite">Full frame</output></small></figcaption>
+</figure>
+</main>
+<script>
+const control=document.querySelector('button'), picture=document.querySelector('img'), label=document.querySelector('output')
+const measure=()=>{
+  const cropped=document.body.classList.contains('crop')
+  const cut=Math.round(270-480*picture.clientHeight/picture.clientWidth/1.035)
+  label.textContent=cropped ? 'Page at mid-scroll, about '+cut+' px lost at top and foot' : 'Full frame, 960 × 540'
+}
+control.hidden=false
+control.onclick=()=>{
+  const comparison=document.body.classList.toggle('crop')
+  control.textContent=comparison?'Restore the full frame':'Compare the page crop'
+  measure()
+}
+new ResizeObserver(measure).observe(picture)
+measure()
+</script>
+</html>
