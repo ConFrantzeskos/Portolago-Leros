@@ -27,6 +27,10 @@ scene.render.threads_mode, scene.render.threads = "FIXED", args.threads
 scene.cycles.device = 'CPU'
 scene.render.compositor_device = 'CPU'
 sites = json.loads(scene['sites'])
+# Extra angle for inspecting the corner where two hems meet.
+views = sites['villa-03']['views']
+views['cloth'] = dict(views['an-living'], at=(22.57, 1.27, 1.57),
+                      to=(23.51, 2.10, 1.21), lens=36, trim=.65, level=False)
 for name in args.views:
     start = time.monotonic()
     path = out / name

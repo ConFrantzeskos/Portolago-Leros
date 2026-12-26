@@ -1,4 +1,4 @@
-"""Unreal Python commandlet for the two A North views. Run inside the BUSY guard.
+"""Unreal Python commandlet for the two A North views. Run with -nullrhi.
 
 ANORTH must be the absolute path of the export. The default destination is
 /Game/ANorth. A repeat uses the saved meshes and scenes. For a new trial give
@@ -48,7 +48,7 @@ def get_mesh(key):
     previous = OUT / "previous.json"
     old = json.loads(previous.read_text()) if previous.is_file() else {}
     revision = "" if old.get(key) == digest else "_" + digest[:12]
-    target = f"{ROOT}/Meshes/{key}{revision}"
+    target = f"/Game/ANorth/Meshes/{key}{revision}"
     start = time.monotonic()
     if not LIB.does_directory_exist(target):
         task = unreal.AssetImportTask()

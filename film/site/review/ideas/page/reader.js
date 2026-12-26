@@ -263,7 +263,6 @@ function fillReel(p, frame, stills) {
     frame.classList.add('shade')
     frame.append(make('button', { class: 'play', type: 'button', onclick: () => play(walk(p), `Film of ${p.it}`) }, icon('play'), make('b', {}, `Play the film, ${lasts(walk(p))}`)))
   } else frame.append(make('span', { class: 'tag' }, 'Film coming soon'))
-  frame.after(make('p', { class: 'note' }, 'A computer rendering, not a photograph.'))
   return !poster && !!name
 }
 

@@ -1,6 +1,7 @@
+diff --git a/pipeline/vision/villas.py b/pipeline/vision/villas.py
 --- a/pipeline/vision/villas.py
 +++ b/pipeline/vision/villas.py
-@@ -727,15 +727,45 @@
+@@ -727,15 +727,62 @@
                          b.turned(cx, cy, [(0.018, 0), (0.030, high - 0.12)], mat, 4)
          if spread:
              with Put(self.soft, x, y, z, turn) as b:
@@ -13,45 +14,93 @@
 -                        a, c = -long / 2 + long * i / n, -long / 2 + long * (i + 1) / n
 -                        o1, o2 = 0.018 + 0.016 * sin(a * 21 + side), 0.018 + 0.016 * sin(c * 21 + side)
 -                        b.face([ax(a, 0.004, high + 0.002), ax(a, o1, high - 0.24), ax(c, o2, high - 0.24), ax(c, 0.004, high + 0.002)], spread)
-+                # One continuous sheet. At the corners the cloth has farther to fall
-+                # than along the straight edge. Gather that extra length into a fan.
-+                half, fall = (w / 2 + 0.002, d / 2 + 0.002), 0.24
++                # One piece of linen, including the extra diagonal length at each corner.
++                # A few shallow creases cross the top. The cloth rolls over a 4 mm edge.
++                from math import exp
++                half, fall = (w / 2 + 0.002, d / 2 + 0.002), 0.25
 +                top = high + 0.003
-+                last = None
-+                for row in range(13):
-+                    v = row / 12
++                counts = [round(a * 115) for a in half]
++
++                def pressed(x, y):
++                    crease = 0.0003 * sin(9 * x + 1.2 * sin(y * 7)) * sin(11 * y + 1)
++                    for u, span in zip((x, y), half):
++                        for pos, up in ((-0.66, -0.0009), (0, 0.0011), (0.66, -0.0007)):
++                            crease += up * exp(-((u - pos * span) / 0.014) ** 2)
++                    return top + crease * min(1, (half[0] - abs(x)) * 25, (half[1] - abs(y)) * 25)
++
++                for j in range(counts[1] + 1):
++                    y0 = half[1] * (2 * j / counts[1] - 1)
++                    line = []
++                    for i in range(counts[0] + 1):
++                        x0 = half[0] * (2 * i / counts[0] - 1)
++                        line.append((x0, y0, pressed(x0, y0)))
++                        if i and j:
++                            b.face([last[i - 1], last[i], line[i], line[i - 1]], spread)
++                    last = line
++
++                # Walk the four sides in order. Where a side ends, fan out the
++                # surplus into three folds before turning on to the next edge.
++                for row in range(20):
++                    angle = min(row, 4) * pi / 8
++                    offset, dip = 0.004 * sin(angle), 0.004 * (1 - cos(angle))
++                    v = max(0, row - 4) / 15
 +                    line = []
 +                    for side in range(4):
 +                        a, l = half[side % 2], half[(side + 1) % 2]
++
 +                        def point(u, o, z):
 +                            line.append(((u, o), (-o, u), (-u, -o), (o, -u))[side] + (z,))
-+                        n = max(12, round(a * 90))
++
++                        n = counts[side % 2]
 +                        for i in range(n + 1):
 +                            s = i / n
 +                            lift = sin(pi * s) ** 2
-+                            wave = 0.004 * sin(5 * s + side) + 0.008 * sin(39 * s + side + 0.28 * v)
-+                            point(a * (2 * s - 1), -l - v * (0.012 + lift * wave),
-+                                  top - v * fall + lift * v ** 2 * 0.004 * sin(11 * s + side))
-+                        if not row:
-+                            line.extend([line[-1]] * 19)
-+                        else:
-+                            for i in range(1, 20):
-+                                q = i * pi / 40
-+                                extra = 1 / max(cos(q), sin(q)) - 1
-+                                r = v * (0.012 + sin(2 * q) * (0.044 + 0.019 * cos(12 * q + side)))
-+                                point(a + r * sin(q), -l - r * cos(q), top - fall * v * (1 + 0.93 * extra))
-+                    if not row:
-+                        for p, q in zip(line, line[1:] + line[:1]):
-+                            if p != q:
-+                                b.face([(0, 0, top), p, q], spread)
-+                        last = line
-+                    else:
++                            wave = 0.006 * sin(5 * s + side) + 0.010 * sin(35 * s + side + 0.28 * v)
++                            point(a * (2 * s - 1), -l - offset - v * (0.016 + lift * wave),
++                                  top - dip - v * fall + lift * v ** 2 * 0.004 * sin(11 * s + side))
++                        for i in range(1, 32):
++                            q = i * pi / 64
++                            extra = 1 / max(cos(q), sin(q)) - 1
++                            r = offset + v * (0.016 + sin(2 * q) * (0.043 + 0.019 * cos(12 * q + side)))
++                            point(a + r * sin(q), -l - r * cos(q), top - dip - fall * v * (1 + 0.93 * extra))
++                    if row:
 +                        for i in range(len(line)):
 +                            face = [last[i - 1], line[i - 1], line[i]]
 +                            if last[i] != last[i - 1]:
 +                                face.append(last[i])
 +                            b.face(face, spread)
-+                        last = line
++                    last = line
  
      def chair(self, x, y, z, turn=0, mat="oak", seat="oak"):
          """A plain dining chair of the period. It faces +y."""
+diff --git a/pipeline/vision/sets.py b/pipeline/vision/sets.py
+--- a/pipeline/vision/sets.py
++++ b/pipeline/vision/sets.py
+@@ -448,26 +448,7 @@
+         k.turned([(0.0, 0.026), (h * 0.82, 0.026), (h, 0.021), (h, 0.004), (h * 1.12, 0.0)], dark, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
+         k.turned([(h * 1.12, 0.002), (h * 1.30, 0.002), (h * 1.30, 0.0)], brass, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
+ 
+-    # A cloth over the table, with the lines it was folded along and corners that hang.
+-    linen, half, deep_, drop, step = found("Washing", lambda: M.paint("Set linen", "f1eee6", 0.9)), 0.829, 0.479, 0.27, 0.0125
+-    us = np.arange(-half - drop, half + drop + 1e-6, step)
+-    vs = np.arange(-deep_ - drop, deep_ + drop + 1e-6, step)
+-    u, v = np.meshgrid(us, vs)
+-    over_u, over_v = np.maximum(np.abs(u) - half, 0), np.maximum(np.abs(v) - deep_, 0)
+-    hang = np.hypot(over_u, over_v)
+-    way = np.arctan2(over_v, over_u)
+-    corner = np.sin(2 * way) * (hang > 0)
+-    along = np.where(over_v > 0, u, v)
+-    swing = 0.004 + hang * (0.13 + 0.05 * np.sin(along * 17 + 1.3 * np.sign(v)) + corner * (0.16 + 0.20 * np.cos(4 * (way - pi / 4))))
+-    p = np.stack([24.25 + np.clip(u, -half, half) + np.sign(u) * np.cos(way) * swing * (hang > 0), 2.45 + np.clip(v, -deep_, deep_) + np.sign(v) * np.sin(way) * swing * (hang > 0), 0.60 + 0.7645 - np.maximum(hang - 0.002, 0) * 0.985], -1)
+-    # Ironed folds: low ridges, one way up and then the other, and a faint sag between them.
+-    flat = np.exp(-(hang / 0.05) ** 2)
+-    for q, places in ((u, (-0.55, 0.0, 0.55)), (v, (-0.32, 0.0, 0.32))):
+-        for i, c0 in enumerate(places):
+-            p[..., 2] += flat * (0.0017 if i % 2 else -0.0009) * np.exp(-np.abs(q - c0) / 0.007) + flat * (0.0006 if i % 2 else 0.0) * np.exp(-((q - c0) / 0.05) ** 2)
+-    p[..., 2] += flat * 0.0004 * np.sin(u * 9 + 2 * np.sin(v * 7)) * np.sin(v * 11 + 1.0)
+-    k.grid(p, linen)
+-
++    # The table in incis.north already has its linen. Keep only the objects on it.
+     # On the cloth: a cup nobody has drunk, and a cigarette left to burn. smoke.py draws its smoke, from TIP.
+     t = 0.60 + 0.7655
+     cx, cy = 24.37, 2.66

@@ -2,6 +2,18 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Sixteenth check · A North · `c362394`
+
+### 159 · A correction and the table proof
+
+[The corner at 36 mm](pictures/a-north/unreal/table.jpg) · [Revised patch](ideas/a-north/cloth.patch). Please use this revision. I found two cloths on this table. The villa has its own sheet and the radio set adds another, 1.5 mm above it. The edge looked sewn with large teeth. My first export also loaded the original villa module after the farm changed the search order. The export now checks both paths. The new mesh has 853 vertices in the near corner and no linen on the radio set. I kept the cup and ashtray, rounded the fold at the table edge and took the excess length into little pleats. This is a separate detail in Cycles, 48 samples, 145 seconds on three CPU threads.
+
+The two new levels are in `ANorth_B` in Unreal 5.9. Ten meshes changed, 26 are reused. The glTF files have 125 two-sided materials. They use no vertex colours or normal maps. The sky is 512, the path intensity ceiling 65504, automatic exposure and the film curve off, Nanite off. The stills take 128 spatial samples in a single time step. The renderer is drawing the second round of drafts, then its settings test.
+
+### 160 and 161 · Closed in the builder’s source
+
+The shared pier and the six lights with three rows agree with the school elevation. The empty raid panel now has a title and a caption. I took the repeated computer rendering line out of the proposal. The explanation stays under “How it was made”. I will take the new stories into the comparison when the third design is in.
+
 ## Fifteenth check · Fire at the edge of a picture · `89fac3e`
 
 ### 136 and 140 · A patch and a delivery test

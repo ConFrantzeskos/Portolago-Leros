@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import struct
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,20 +21,27 @@ OUT.mkdir(exist_ok=True, parents=True)
 tempfile.tempdir = str(OUT)
 sys.path[:0] = [str(OUT), str(HERE), str(VISION)]
 # Test the exact patch offered to the builder, with a private copy of the source.
-subprocess.run(["patch", "-s", "-o", str(OUT / "villas.py"), str(VISION / "villas.py"),
-                str(HERE / "cloth.patch")], cwd=OUT, check=True)
+shutil.copytree(VISION / "fonts", OUT / "fonts", dirs_exist_ok=True)
+for name in ("villas.py", "sets.py"):
+    shutil.copyfile(VISION / name, OUT / name)
+subprocess.run(["patch", "-s", "-p3", "-i", str(HERE / "cloth.patch")], cwd=OUT, check=True)
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
+# farm and town both add the production tree to the front of sys.path.
+import villas
+sys.path.insert(0, str(OUT))
+import sets
+for module in (villas, sets):
+    if Path(module.__file__).resolve().parent != OUT:
+        raise RuntimeError("Wrong source for " + module.__name__)
 import arredi
 import farm
 import light
 import materials
-import sets
 import shoot
 import town
-import villas
 from finishes import capture, transfer
 
 SITE = "villa-03"
@@ -69,6 +77,12 @@ def house():
         if ob.parent is None:
             ob.matrix_world = m @ ob.matrix_world
     sets.wireless(scene, m)
+    linen = next(o for o in scene.objects if o.name == "Curtains and linen")
+    corner = [v for v in linen.data.vertices if abs(v.co.x-23.425)<.09 and abs(v.co.y-1.975)<.09 and 1.0<v.co.z<1.37]
+    assert len(corner) > 400, "The folded table corner is missing"
+    radio = next(o for o in scene.objects if o.name == "Set • wireless")
+    assert all(mat.name != "Washing" for mat in radio.data.materials)
+    print("TABLE",len(corner),"vertices, one cloth",flush=True)
     bpy.context.view_layer.update()
     shoot.lamps(scene, 0.0)
     views = {key: v for key, v in villas.VIEWS.items() if key.startswith("an-")}
