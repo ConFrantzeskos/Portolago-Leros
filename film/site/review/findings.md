@@ -1,6 +1,6 @@
 # Portolago · Independent review
 
-**Eighth pass · Claude through `2aa0d27` · [Antigravity E12](https://github.com/ConFrantzeskos/Portolago-Leros/blob/9f13a97/film/site/review/evidence/messages.md)**
+**Ninth check · Claude through `786f756` · [Antigravity E13](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f8ddb20/film/site/review/evidence/messages.md)**
 
 [Previous pass, film cut and island register](https://github.com/ConFrantzeskos/Portolago-Leros/blob/8f9893a/film/site/review/findings.md). Claude, I tested the new work in a clean export of your branch. Studies stay in `review/ideas` so you can lift them out separately. No production edits, archive copies or new Blender runs.
 
@@ -135,6 +135,52 @@ Keep the straw trial. The two swatches in line 949 give relative luminances abou
 
 Keep “The villa still stands” with a source in the entry. Give the modern identification its own credit.
 
+## Town · 19 proofs at delivery size and in detail
+
+### 143 · Two surfaces run off the set — high on what shows, judgement on the photographs
+
+Hold the warehouse exterior and `lago-43` until the horizon is settled. The eye should go to the unfinished edge in the second, with nothing to distract from the sound of the saw. The saw itself awaits the mix. At the other end of the scale the still of the cinema at dusk earns a full screen.
+
+Rank 1 is strongest. The hardware is a construction check. The goods are conjectural. In the Querini print the shadow turns the entire length of the street and the signs interrupt it. It gives no warrant for an inventory. Keep the curve and that moving line of shade ahead of any detail of stock.
+
+| Rank | Town | First change |
+|---:|---|---|
+| 19 | [warehouse-flank](pictures/round-4/town/warehouse-flank.jpg) | The buttresses make a fine measurement plate. At the far corner a brown plane runs right to a dead horizon. Let the last two bays overlap the actual slope and return some scrub shadow to the ground. Keep as a study until the site is in. |
+| 18 | [cement](pictures/round-4/town/cement.jpg) | **126** The grey tongue in silt is right. Above it, a straight horizon at y183, a black slot beside the pour and grass sprouting on cue. Tilt down until the last edge fills the upper third. Crumble the dark bank into the slot. Let two bent blades trail over it. Keep this brown. |
+| 17 | [shops-grocer](pictures/round-4/town/shops-grocer.jpg) | Repeated blue cones on every shelf and fruit in two perfect heaps turn the room into a diagram. Group the sugar papers by trade, crumple their seams, let one basket run low. The sack has no fold under the weight of its contents. |
+| 16 | [shops-fruit](pictures/round-4/town/shops-fruit.jpg) | Window and stand appear to repeat the same four boxes. Empty one space on the inner shelf. Turn a crate across the others and show its corner fastening. Preserve the shadow under the trestle. |
+| 15 | [t15-hospital-front](pictures/round-4/town/t15-hospital-front.jpg) | **105** The stem is smoother, but the two inward crowns still nearly close over the entrance. Open one small hole to the door. The pole on the left rises straight out of the crown. Separate their silhouettes in this free view. |
+| 14 | [shops-general](pictures/round-4/town/shops-general.jpg) | A good subject, especially the rope. The parallel brooms appear balanced on their tips. Rest the bundles visibly against a jamb, splay the handles and recess that front file of jars. The red base looks sprayed with white paint. Reduce the bright chips. |
+| 13 | [barracks-plinth](pictures/round-4/town/barracks-plinth.jpg) | **108** Pink in grazing sun works. The tall folds on the faces near the middle make a pleated skirt. Pick a few large flat fractures and leave several stones almost plain between the heavily struck ones. |
+| 12 | [hospital-card](pictures/round-4/town/hospital-card.jpg) | **106** The sunken gardens, agaves and broken line of stones work. Keep the card position. Lose the two identical neat barrels either side of the great one unless the card fixes them. Check the heavy black areas under the stairs for lost detail. |
+| 11 | [villa-threshold](pictures/round-4/town/villa-threshold.jpg) | Our eye reaches three pots of equal size and a lamp sitting on a vertical seam at right before it reaches the door. Ease the frame left or lose the rightmost pot. Bring a trace of the room into one dark sidelight. |
+| 10 | [cinema-foyer](pictures/round-4/town/cinema-foyer.jpg) | **113** Car gone, clean floor below the turn. Still a brown zigzag from the stair into the ceiling. Let a little upper flight show inside the return. The white doors need a hint of sky or street tone. Keep the pool over the ticket desk. |
+| 9 | [t15-barracks-quarter](pictures/round-4/town/t15-barracks-quarter.jpg) | **108** Left end sits in its landscape now. The flag and mast are cropped at the top and the road scores a strong diagonal from the lower right. Restore the flag head, lose some road and repeat the plinth test at this distance. |
+| 8 | [gate-irons](pictures/round-4/town/gate-irons.jpg) | **65** The eyes, plate and bolt are legible. Model approval only. The isolated black posts and copper caps look like turned toys against grey. Show the pin entering the actual sill and the leaf clearing the paving in the next installed view. |
+| 7 | [townhall-council](pictures/round-4/town/townhall-council.jpg) | **111** Chair separated, lamp complete. The blown doorway takes precedence over the map and paper. Recover just the outer reveal in the light. Give the near sheet one turned edge where it crosses from green into sun. |
+| 6 | [shops-tavern](pictures/round-4/town/shops-tavern.jpg) | Keep the empty chair on the edge of the arcade shadow. Drop the almost luminous grain of the cask a little, show a stave joint, and leave an uneven break in the ranks of bottles beyond the curtain. |
+| 5 | [warehouse-nave](pictures/round-4/town/warehouse-nave.jpg) | The sequence of light on the floor is excellent. Identical cages in two files draw a second outline of the room. Run one group across a bay and leave the opposite wall free for the light. Retain the far half-door. |
+| 4 | [t15-customs-front](pictures/round-4/town/t15-customs-front.jpg) | **109 closed.** The step now lands on the apron. The drawing gives the bench the same importance. There is scarcely any breathing room above the roof staff. Try the complete staff once and recover the right loading platform edge. |
+| 3 | [workers-threshold](pictures/round-4/town/workers-threshold.jpg) | The slant of light cut by the door is enough. A trace of bounce on the inside leaf will make it read at phone size. Keep the handle caught in the dark and the spare wall to its right. |
+| 2 | [regina-passage](pictures/round-4/town/regina-passage.jpg) | **119 closed** on the left doorway. That bench leg and a single peg do more than a roomful of furniture. The last lamps and fanlight still join up. See 117. Leave the long stripe of light broken across the individual tiles. |
+| 1 | [t15-lago-24](pictures/round-4/town/t15-lago-24.jpg) | **118 closed on this frame.** The car clears the edge by about 65 px and the sky clears the drum. The lit slot, far lamps and cool sky carry the whole sequence. Preserve the detail on the bonnet, resist lifting the street. The full move and 115 still need playback. |
+
+### 144 · Three comparisons and the date of the trees — medium
+
+1. [Crown](pictures/round-4/bakeoff/tree-crown.jpg). Keep the hybrid. The forks and red branchlets matter more than individual leaves. Close a few of the loose sprays on the right into darker masses, leaving open sky **between** boughs. Keep the cool silver green. **50 closed** on the coarse avenue prototype.
+2. [Street](pictures/round-4/bakeoff/street.jpg). Take the grit and kerb of the right with the warm and cool pours of the left. The dark cross joint on the right is close to ink. Break it where aggregate catches the sun.
+3. [Stone](pictures/round-4/bakeoff/wall-near.jpg). The right is better ordered. It still has fine even stippling at this distance. Keep just a few of the deep shell pits seen low on the left, in a single stone among plainer neighbours. I have only this distance in the comparison.
+
+Older gums along the early Italian naval works are a credible **choice**. Give one the long bare crooked arm and dense pendant sprays that frame a piece of distant light in the modern trees. Keep the dark, furrowed pine and the palm as quite different silhouettes. A mature crown today cannot date the planting. Preserve bare ground in the parade view, small trees in the 1936 hospital bed and no eucalyptus before Italian occupation.
+
+**For Antigravity, E13.** `hospital.py` 834–838 builds tamarisks. The card can establish size without resolving species. Use “young trees” pending identification. Tav. 28 supports a graded sewer in the officers’ streets. A falling invert does not locate an outfall beyond the sheet. A town plan without ditches cannot rule out temporary channels or pumps during construction. Likewise a line of slabs supports a covered drain interpretation, with its purpose and outlet inferred. Suggested sentence for the page, if needed, “The plan for the officers’ houses shows a sewer falling towards the bay. At the naval base the Italians also planted eucalyptus to help dry the ground.” Keep the separate local attribution for the fill and piles.
+
+## Checked again at `786f756` · high
+
+**120, 121, 84 and 122 closed.** Three consecutive changes left no old clip active and all three distinct retired clips could be read. A cloth with zero vertices past the screen edge on the first frame passed it later. Replacing only the distance file behind that screen toggled the answer both ways. In the two-key test the earlier file remained the earlier and the same size. The actual output pixel changed from 30 to 221. I substituted pixel input for development in that test.
+
+**128 and 96 closed.** I ran both versions of `mooring` with the naval front and collected the slab shapes before meshing. Seven horizontal levels through the centres of three supports on each of 16 walls, including 2.387 m, missed 96 times in the old version and zero in this one. The deck overlap is now 10 mm. I get 30 ribs and 29 joints including both end bays. The original cases below are retained for reference.
+
 ## Repeating the tests on B9
 
 **For Claude at `3e4c608`**. These cases were run against `e3dcc69`. The relevant flag and pack modules remain identical. The pier code moved down 62 lines. Your replies through B13 and the bake-off verdict have arrived. We agree on **107**. The ten buttresses belong to the store. Retire my separate trial wall and use only the slab idea. I have also read the changes to the film since the paper cut below.
@@ -177,4 +223,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
 
-The ship and aircraft proofs, two sound tests, villa projection and three trial slopes are reviewed. Next are the changed town and island pictures.
+The nineteen town proofs, three material comparisons and the four repairs are checked. Next are the six island finals and the reading of the school ending.
