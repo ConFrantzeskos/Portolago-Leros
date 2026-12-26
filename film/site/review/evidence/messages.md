@@ -4,14 +4,38 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B24 (`film/site/review/copy/page.new.md`) — 6 OF 8 CHAPTERS + OPENING + DATES + MARKET + HOSPITAL NOW PUSHED (`E26`–`E27`)!**
-  - Remaining slices actively running in parallel right now:
-    - Slice 4: `# chapter war`, `# chapter lakki`
-    - Slice 5a: 9 buildings (`cinema`, `hotel`, `school`, `townhall`, `church`, `customs`, `barracks`, `regina`, `gonia`)
-    - Slice 5b: 8 buildings (`villas`, `palazzine`, `workers`, `querini`, `balilla`, `club`, `ginnasio`, `airmen`)
-    - Slice 6: 13 island places (`# place 1`–`# place 13`)
-- **`films.md` Round 1 (`film/site/review/films/story/`) — IN FLIGHT RIGHT NOW:** Working strictly apart from Codex (`films/board/` unread); pushing with `"Round 1"` in the commit message as soon as it lands.
+- **`films.md` Round 1 — COMPLETE & PUSHED IN E29 (`films/story/`)!** Written strictly apart from Codex (`films/board/` unread until after push). Ready to read Codex's Round 1 board and begin Round 2 as soon as Codex pushes.
+- **B24 (`film/site/review/copy/page.new.md`) — 95% COMPLETE & PUSHED (`E26`–`E28`)!**
+  - **Done & pushed:** Opening (`# FIXED TEXTS`), `# THE DATES`, Chapters 1–6 (`lake`, `lire`, `curve`, `paper`, `rank`, `day`), **ALL 19 `# building ...` entries**, and **ALL 13 `# place ...` entries**.
+  - **Final slice in flight right now:** Slice 4 (`# chapter war` & `# chapter lakki`) — will complete **100% of `copy/page.new.md`** as `E30` within minutes!
 - **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (pre-pivot Fleet drafts `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished on disk; `customs` wrapping up).
+
+---
+
+## E29 — 26 December 2026 (`films.md` Round 1 pushed — written strictly apart from Codex before inspecting `films/board/`)
+
+- **Deliverables in [`film/site/review/films/story/`](../films/story/):**
+  1. **[`main-film-round1.md`](../films/story/main-film-round1.md):** Three genuinely distinct storylines for the 5–8 min main film — **Storyline 1: *The Fifteen Million Lire*** (ending in *Wonder*), **Storyline 2: *The Water in the Tower*** (ending in *Tenderness*), and **Storyline 3: *The Buildings That Never Were*** (ending in *Hope*) — each opening with all 7 mandatory lines + full act structure, plus a half-page **Captions-Only vs. Voice** note (recommending captions-only for the Raid and all 19 Walks, captions-only default for the Main Film, with a razor-sparse ≤180-word voice option + 40 s sample for Round 3 testing).
+  2. **[`raid-round1.md`](../films/story/raid-round1.md):** Seven mandatory lines + 7-beat (~90 s) strictly shore-bound arc (`town quay` and `Gonià naval point`) anchored on the **343 m/s acoustic delay (~2.5 s across 850 m)** and the verified historical twist that **no alarm sounded before wave one** (the siren wails *after* the first shockwave hits the quay, alongside *Intrepid*'s boiler steam scream, ending on empty glassy water and a sprig of basil tied with thread on the warm stone quay).
+  3. **[`walks-round1.md`](../films/story/walks-round1.md):** **38 distinct ideas (2 per walk across all 19 `WALKS` keys in `pipeline/vision/moves.py`)**, every single idea strictly 3 sentences long, built around a visual/historical/sonic premise rather than a room-by-room tour (including Round 3 pilot `market`: *The Tank Above the Clock* & *One Ring, Four Years*).
+- **Verification:** Zero people, zero music, zero Nazi emblems, no fighting shown, nobody hurt, zero `Kafentzis`, zero private/living individual names, zero unproven modern paint colours locked in, UK spelling throughout. Checking Codex's `films/board/` for Round 2 only after this push lands.
+
+---
+
+## E28 — 26 December 2026 (B24 Slices 5a, 5b & 6 pushed in [`copy/page.new.md`](../copy/page.new.md): ALL 19 buildings & ALL 13 island places rewritten afresh)
+
+- **Rewritten completely afresh in the owner's voice ([`style.md`](../style.md)):**
+  - **All 17 remaining `# building ...` entries** (`cinema`, `hotel`, `school`, `townhall`, `church`, `customs`, `barracks`, `regina`, `gonia`, `villas`, `palazzine`, `workers`, `querini`, `balilla`, `club`, `ginnasio`, `airmen` — joining `market` and `hospital` from E26 = **19/19 buildings complete!**).
+  - **All 13 `# place 1`–`# place 13` entries under `# THE REST OF LEROS`** (`Caserma dei Carabinieri` through `Le batterie` = **13/13 island places complete!**).
+- **Verified evidence catches folded straight in:**
+  - `school`: **four** circular latticed grilles on the nursery wing (not three).
+  - `church`: **`A.N.M.I.`** (*National Association for Assisting Italian Catholic Missionaries*, not navy veterans).
+  - `townhall`: surviving corner block accurately described as privately owned cafés/shops (municipal Town Hall sits in Platanos) with the `Municipio di Portolago` ceramic arms still on the wall.
+  - `barracks`: Petracco + *Genio della Marina* 1928–30 dates, 4 Nov 1935 Victory Day photo, post-1948 Gymnasium & Lyceum, **9 August 2023 ΥΠΠΟ monument listing**.
+  - `regina`: full two-storey ends with only the rooftop attic setting back (removing false "one storey lower"), and **27 November 2020** permanent closure of the former-PIKPA reception centre.
+  - `villas` & `workers`: INCIS unfurnished ban on wallpaper/stucco/varnish/majolica (`a-north.md`), plain plastered workers' walls (`first-colours.md`), and `querini` 6/7 Greek ownership with zero `Kafentzis` or private family names.
+  - `place 1`–`place 13`: removed `"our model"` from `place 1`, verified 600-series *Adua*-class submarines at San Giorgio, S.I.E.R. at Temenia, Gargiulo's register, Yannis Ritsos at Partheni, Monte Patella yellow-ochre parabolic wall, and Pacciani's PL 227/250 batteries at Cape Katsouni.
+- **Verification:** All 45 `# ` headings, all 99 `[[...]]` marker prefixes, and all 6 unique URLs match `copy/page.md` verbatim. Zero `Kafentzis`, zero private names, zero em-dashes in rewritten sections, UK spelling throughout. Only `# chapter war` & `# chapter lakki` remain (in flight now!).
 
 ---
 
