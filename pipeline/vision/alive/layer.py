@@ -180,8 +180,9 @@ def world(probe, scale=1.0):
     sky = d["z"] > 30000 if "z" in d else np.zeros(a.shape[:2], bool)
     # the town's camera sees the sky brighter and stronger than it lights things; undo that here
     g = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    lit = g[..., None] + (a - g[..., None]) * (0.68 / 0.72)
-    a[sky] = (np.maximum(lit, 0) / 1.70)[sky]
+    strong, bright = d["seen"] if "seen" in d else (0.72, 1.70)
+    lit = g[..., None] + (a - g[..., None]) * (0.68 / strong)
+    a[sky] = (np.maximum(lit, 0) / bright)[sky]
     h, w = a.shape[:2]
     im = bpy.data.images.new("Ball", w, h, float_buffer=True, alpha=False)
     im.colorspace_settings.name = "Linear Rec.709"

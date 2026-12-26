@@ -276,7 +276,8 @@ class Stage:
         b = d["rgb"].astype(np.float64).copy()
         sky = d["z"] > 30000
         g = b @ np.array([0.2126, 0.7152, 0.0722])
-        b[sky] = (np.maximum(g[..., None] + (b - g[..., None]) * (0.68 / 0.72), 0) / 1.70)[sky]
+        strong, bright = d["seen"] if "seen" in d else (0.72, 1.70)      # what light.seen() did to the sky for the camera's sake is undone
+        b[sky] = (np.maximum(g[..., None] + (b - g[..., None]) * (0.68 / strong), 0) / bright)[sky]
         self.sh = harmonics(b)
         self.way = np.array(d["sun_way"], float)
         self.sun = np.array(d["sun_light"], float)

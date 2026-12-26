@@ -30,13 +30,13 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.
 
-**Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading.
+**Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading. The balcony that turns the corner of the wing, and its door, come from photographs of the 1930s.
 
 ## Chiesa di San Francesco
 
 **Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com.
 
-**Inferred.** Benches, floor, lamps, curtains and candlesticks, the tint of the window glass, the marble of the altar, and the rooms of the priest’s house beyond the walls shown on the foundation plan.
+**Inferred.** Benches, floor, lamps, curtains and candlesticks, the tint of the window glass, the marble of the altar, and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
 
 ## Dogana
 
@@ -74,6 +74,8 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Inferred.** Paint, furniture, curtains and planting throughout, and small gaps between the sheets.
 
+**Type A, the northern flat, in detail.** From the sheets: plan, sizes and openings, where the bath, basin, water closet and range stand, the beds, the curtain between the two living rooms, and doors of three panels (June 1935). The 1:100 sheet writes 3.80 m for the clear height of the raised floor. It does not add up with the sheet's own levels, which give 4.00, so 4.00 is built. From papers of other buildings in the Dodecanese: floor tiles 20 by 20 cm, white and red with a border, white and yellow in the kitchen, yellow in the bathroom (schedule for post-office flats, about 1935); lamps (schedule for a hotel on Rhodes, February 1937); no wall tiles, stucco or wallpaper, which the contract forbids. From Italian catalogues and manuals of 1930 to 1939: the loose bath on feet, the high cistern with its chain, cross-head taps, porcelain switches, the range and the marble sink. The pale green of the joinery and the fence follow sister houses. The tile that was really laid, the skirtings, the handles and the first colours are not known.
+
 ## Palazzine per sottufficiali
 
 **Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3.
@@ -90,7 +92,7 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** An aerial photograph of the 1930s, from which the camera position and the building corners were worked out to about a metre. One photograph shows the street, another the seafront, and a third the shop called Al Sovrano dei Profumi. We have found no drawings.
 
-**Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours.
+**Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours. The awnings on the east side follow the air photograph for their places and their reach. Their cloth and colour are ours.
 
 ## Casa del Balilla
 
@@ -115,3 +117,9 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 **Rests on.** Two elevations at 1:50 and plans at 1:100, as printed in the book.
 
 **Inferred.** The conversion to metres, the backs and the roofs. Both buildings are shown in bare white plaster, without glass, and on open ground, because no exact site is known.
+
+## Lungomare: lamps, railing and wall
+
+**Rests on.** Photographs of 1935 to 1937 of the seafront, the town and the ferry's landing, and the stretch of railing and the lamps that still stand. Piers 4.5 m apart (within 0.3), 0.56 m across and 0.86 m to the crown, one pipe at 0.52 m, an iron standard halfway with a scroll on either side. The lamps stand in the row in place of a pier. In the streets the arm is shaped in three tiers, like the feathers of a wing, with a glass globe hung from its tip. Rock lies at the foot of the wall before the town only. Everywhere else the wall drops straight into the water.
+
+**Inferred.** The colour of the ironwork, the glass and the strength of the bulb. The red caps of the piers came later and are left out.

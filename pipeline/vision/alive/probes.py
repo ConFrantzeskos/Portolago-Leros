@@ -137,7 +137,8 @@ def make(scene, samples=64, say=print, only=None):
             turn = sun.matrix_world.to_3x3().normalized()
             scene.render.filepath = str(folder / "p.exr")
             if kind == "ball":
-                note = ball(scene, out, at, n, more) | dict(sun_way=list(turn @ Vector((0, 0, 1))), sun_light=[sun.data.energy * x for x in sun.data.color])
+                note = ball(scene, out, at, n, more) | dict(sun_way=list(turn @ Vector((0, 0, 1))), sun_light=[sun.data.energy * x for x in sun.data.color],
+                                                              seen=light.seen(light.sun_at(spec.get("day", "1938-04-21"), spec["hour"])[0]))
             else:
                 note = sunward(scene, out, at, n, more, turn)
             np.savez_compressed(out, **note)
