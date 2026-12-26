@@ -72,11 +72,11 @@ if future:
 if not future:
     shops={trade:matrix for trade,matrix,*_ in street.rooms}
     for name,key,at,to,lens,f,trim in [
-        ('tailor','sartoria',(-1.12,1.04,1.52),(.69,1.85,1.23),38,2.1,-.98),
+        ('tailor','sartoria',(-1.12,1.04,1.52),(.69,1.85,1.23),38,2.1,-1.32),
         ('cobbler','calzolaio',(.36,.56,1.17),(1.27,1.74,.72),39,3.0,-.84),
         ('barber','barbiere',(-1.4,1.32,1.28),(.28,3.84,1.24),34,2.4,-.72),
         ('grocer','frutta',(.02,.74,1.09),(1.33,1.67,.7),42,2.8,-.61),
-        ('bakery','panificio',(-1.18,.31,1.47),(-.15,3.26,1.29),35,2.5,-.75),
+        ('bakery','panificio',(-1.18,.31,1.47),(-.15,3.26,1.29),35,2.5,-1.25),
     ]:
         k=shops[key]
         lamp(k@Vector((-.8,1.,2.56)),3.2,.48,(1,.73,.42))

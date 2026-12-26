@@ -92,4 +92,3 @@ if __name__ == "__main__":
             layer(**args)
     except (ValueError, OSError) as exc:
         sys.exit("REJECT • " + str(exc))
-

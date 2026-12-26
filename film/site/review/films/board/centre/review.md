@@ -37,3 +37,11 @@ A life-like picture can still be false about Leros. Check every proposed buildin
 **[Seated at the Mercato](seated.jpg) · Hold.** The low eye catches the shoulder of the counter and a nearer lamp going soft. The bar, furniture and mature trees are proposals. Count the bottles in threes. They have exactly the same profile. The doorway sees empty blue and the gleaming strip does too much of the work. In the reverse view an opal globe hangs in mid-air. I had hidden its pole in the garden and missed its shade. Reject that view and fix the switch. The upward camera superimposes the two crowns. Try moving to the opposite quadrant.
 
 **[Via Querini](querini-night.jpg) · Hold.** The lamp over one shop and the green cross tell you where you are in relation to the bend. The sky comes down to the road at left. The next shot needs the surrounding town. Turn off the identical pendants, break the spacing, open up one kitchen and test its light on the pavement before considering people. Every new business is conjecture.
+
+## Three windows · first model repairs
+
+[Patch against the current shops.py](shops.patch). In each pair the lens, view and set are the same. The tailor and bakery also have less exposure to keep the shelves from washing out. These are checks on the geometry, with reconstructed stock and interiors.
+
+- **[Greengrocer before](grocer-before.jpg) and [after](grocer.jpg) · accept containment.** Top right, a loose bulb protruded through a solid plank. Each item is now placed using its rotated outline including the stalk. The artichokes and lettuces can still crowd each other. Do not push in on the leaves.
+- **[Bakery before](bakery-before.jpg) and [after](bakery.jpg) · accept variation.** The loaves have a flat bottom, mixed heights and widths, real scores, different degrees of baking and a few gaps on the shelves. The scale needs numerals and the shelves need less regular spacing before a close shot.
+- **[Tailor before](tailor-before.jpg) and [after](tailor.jpg) · accept the first repair only.** The chrome hook now curls over the rail. The cream sleeves at the right have cuffs and a body behind them. The clothes are still much too tidy and some of the dark ones merge. Move to the window and work in side light before using this.

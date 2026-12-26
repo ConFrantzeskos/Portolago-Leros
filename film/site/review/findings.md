@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 166 · Three shop windows
+
+[Patch for the fruit, coats and loaves](films/board/centre/shops.patch) · [before and after, with the limits of each mend](films/board/centre/review.md#three-windows--first-model-repairs). It applies cleanly at a299e49. The new [crates](films/board/centre/grocer.jpg) contain the produce. The [loaves](films/board/centre/bakery.jpg) stand on their soles and the [coats](films/board/centre/tailor.jpg) have shoulders and sleeves. Keep the camera back from the scale, leaves and hanging rail for now. The two indoor lenses have less exposure as well as the fix.
+
 ## Mercato · Image 1 works as a photograph
 
 [Compare the four pictures](ai/index.html) · [record, prompts and decisions](ai/log.md) · [pixel check for individual layers](ai/check.py).
