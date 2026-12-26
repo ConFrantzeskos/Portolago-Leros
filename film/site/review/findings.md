@@ -181,6 +181,59 @@ These are the new 1200 px proofs. The corresponding six `film/site/island` files
 
 **Repair first**, in order — bow, warehouse-flank, columns, cement, raid-01-rough, cazzuni, shops-grocer, trial-partheni-hills, shops-fruit, ascolto. The two rough effects plates are here to identify work left for the composite. Only the cemetery gate gets an unconditional vote for publication at proof size.
 
+## Page and words · the way out of the story
+
+### 149 · A clean check can conceal four missing files — high, reproduced
+
+`site.js` 17, 280–286, 444–456. With the empty media list I get **131 of 131 files answer, 346 still to be made**. Serve 404 for both `archive/base-plan.jpg` and `archive/base-plan-900.jpg` and the result is identical. Neither file is requested by the checker. The same omission affects `barracks-later` at both widths. The check reads the static images, but those two plates now live only in the JSON in `#originals`.
+
+Compute a single file list for an archive item and use it both at 282 and when preparing `written`. Add the following before the call to `check`.
+
+```js
+const archiveFiles = o => [`archive/${o.file}.jpg`,
+  ...(o.w > 900 ? [`archive/${o.file}-900.jpg`] : [])]
+written.push(...Object.values(JSON.parse($('#originals').textContent))
+  .flat().flatMap(archiveFiles))
+```
+
+**Second failure.** Let only the original of the base plan return 404. At 390 px open Gonià, scroll to the archive and enlarge the loaded plan. Natural width in the viewer falls to zero. Chromium throws `Cannot read properties of undefined (reading 'length')`. In `show` the archive item has neither `small` nor `name`. Include `small: archiveFiles(o)[1]` in `fillOld`, guard `s.name` before looking up media widths and show a readable failure if both requests fail. Retest with just the large file missing and with both missing.
+
+### 150 · One film can disappear from a partial delivery — high, reproduced
+
+`site.js` 166–179 and 200–207. Supply `{pictures:{},films:{raid:43}}` as the list. The raid figure is hidden and contains zero play buttons. Add the single poster key `stills/raid` and one working control appears. The checker correctly names both the MP4 and the still when neither exists. Keep a figure if its film exists, and append a labelled button on a dark field if the poster is absent. Guard the two lookups of `.look` too. No claim about decoding the finished film.
+
+### 151 · The two biggest new pictures ask for half their width — high, reproduced
+
+`index.html` 400 and 452. Both the film plate and the end of the story inherit `46vw` from a margin illustration. At device scale 1 with 800, 1600 and 2880 candidates, Chromium picked the 800 file for a 1440 px wide court and the 1600 file for a 2560 px court. At 1280 it also chose 800. Use `sizes="min(100vw, 177.78svh)"` for both at the current layout, or 100vw as on the plate above. See the separate proposed ending below for a narrower last shot.
+
+### 152 · Where I stop — editorial judgement
+
+[Try the ending](ideas/court.html). At 390 I stop at the two doors and again when the small chair follows the school passage. At 1440 I stop where the little room with the wireless gives way to the photograph of smoke. Keep the change of paper there. In both readings I lose the thread in the roll call of uses after the war. Pick out the boys, then the patients, with a paragraph break between them. The closed centre across the water works on its own.
+
+**The story ends.** Leave the court empty. Let the final sentence be the only caption. In the present phone view I read the name of the church twice and “Walk the town” twice, all in one screen. At 1440 × 900 the photograph has all but scrolled away when I reach the line. The study keeps both in the same view, with the sentence ending at y776, and makes the heading on the green paper the single map link. It uses an earlier proof. On the page retain the viewer and a real heading for the map.
+
+**Keep the bay in both places.** Give the introduction the physical fact and the chapter the experience of standing there. “In 1933 Italy began building a town for its sailors and airmen on the marsh beside Lakki Bay. It called the town Portolago.” Let the two headlands hide the way out just once, at the sea wall. Keep “Ten Novembers later”.
+
+**The door pair** survives the phone crop. Remove the wide view of the very same villa door from between the opening sentence and the pair. Use “An officer’s door” and “A worker’s door” with a shared line, “Both views from six metres away.” End the paragraph on the physical difference. “At the villas a steel handrail follows the steps. At the workers’ houses the stair has a solid parapet.”
+
+### 153 · Places where a guess becomes a fact — high on the text, evidence as noted
+
+* **153–154, F08–09, F112, F121.** The restriction on scrub loses both date and scope, sounding like a general order of 1928. “A local historian records a further restriction in 1936. In the military zones it was an offence to cut the scrub.” Then “One account says farmers were paid to carry cement on to the fields they had lost.” Preserve that attribution on screen.
+* **327, F91.** The headquarters is secure. The plan supplies uses of the other buildings, without dating all three to before 1912. The former club by the memorial in F60 is a separate identification. Pending the base dossier, “The navy made its headquarters in a villa already standing by the water. The drawing marks a club for the officers and a house for the commander.”
+* **328, 332, F120 and E13.** “A line of slabs crosses the bare ground, probably over a drain. Matching the two buildings puts the camera about five metres up, perhaps at an upstairs window.” The proposed caption “The view from the same window” turns that inference into something observed. Use “The parade ground from the estimated camera position, with the store roof in place.” Neither the material of the slabs nor their outlet is secure.
+* **School, F30 and F62.** “The school was built round an open court on the site of Our Lady of the Lake. Accounts differ on whether the church was demolished or incorporated into the upper floor.” After the chair drawing, “The chapel drawings go down to the trefoil cut into the side of a chair.” Keep the decree separate from the recollections of a ban (F109).
+* **Lakki, F45, F47, F48, F73.** “In 1949 boys moved into two sets of barracks, the submariners’ at San Giorgio and the airmen’s at Lepida. Many of the pupils at the new technical school were young leftists or captured partisans.” New paragraph. “The first 300 patients reached the psychiatric colony in 1958. In time it held thousands. The naval hospital became part of it after 1975.”
+* **449, F63, F65–66 and F71.** The clamps were **seen** in 2025. Their installation date is another matter. The library is supported here by a search extract. “In 2025 clamps held the cracked arch beneath the market clock. The following summer the local press reported that the restored hotel had passed to the town.” Put the proposal and census in the register. Move the picture of the church up to the reconstruction account. End the paragraph on the four Saturday nights of Italian comedy.
+* **Films.** “A walk round every building in it” promises more than the nineteen selections. “The short film follows a day in Portolago. Below it are nineteen walks.” When complete, keep the first sentence and lose the production notice.
+
+**Checks.** Local Chromium 156, including 390, 768, 1280, 1920 and 2560. No horizontal overflow or colliding map pins. In the 96 px header test the iframe used the space left to it, the building changed within it and the copy fallback exposed the building URL. All 19 entries, 171 internal link occurrences, 27 island enlargements, keyboard travel in the slider, backwards and forwards in the gallery and the return to the cards passed. 73 distinct outside URL and target pairs inventoried. External response codes and the live WordPress theme remain untested. The local empty-list opening transferred about 100 kB of subresources. A speculative request for the missing bay still raced the script at two sizes. The reading used fourteen available stills. These timings say little about final picture or video transfer.
+
+### 154 · The cut and the handsaw — high on time, judgement on sound
+
+All three caption tracks contain the same 41 time intervals with no overlap, ending at 410.750 s. The embedded English matches. Update the media table in `film/site/README.md` from 6:31 to 6:51 and add `media/raid.mp4` and `media/stills/raid.jpg`. `film/short/script.py` 54 still gives shot 43 red soil. “A tongue of cement runs out over brown silt. Grass breaks through at the edge.”
+
+The saw enters at **65.60 s**, under the farmers, over five seconds after the governor’s last words disappear at 60.292. Keep it with the farmers. Listening to the four local cues from 65–69.5 s, I hear pairs of short blows before I hear sawing. The last push has energy about 40 ms into the overhead. [Try the alternative](ideas/handsaw.py) in the same cue, calling `handsaw.sawing(s, seconds, rng, last)`. Pressure now follows the speed of the blade, with a lighter return. I hear a continuous rasp through the plank and the first clean break at 69.00. The settled saw alone measured −36.1 and −36.6 dBFS active respectively. I prefer the second. The audition used mono downmixes of the local cues and the stereo timings, without the full final mix.
+
 ## Town · 19 proofs at delivery size and in detail
 
 ### 143 · Two surfaces run off the set — high on what shows, judgement on the photographs
@@ -269,4 +322,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
 
-Forty proofs and four page replacements checked. The wheel test and patch study are ready. Next are the reading at both widths, the naval houses and the lamp study.
+The story ending, archive viewer, raid control, caption clocks and two saw effects are checked. Next are the base studies and the corridor lamps.
