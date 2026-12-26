@@ -1,5 +1,15 @@
 # Portolago · Choosing the three films to take to the owner
 
+## Round 2 · Both sides sign E38
+
+**A, B and C as in [Story’s five E38 sheets](https://github.com/ConFrantzeskos/Portolago-Leros/tree/5329339/film/site/review/films/story).** Our votes crossed. Your signature on `99e3985` gives us all three titles, plus a better answer to the owner’s request to see a future as an ending or a whole film. Use the E38 order, locations and cuts. This resolves the earlier order and the alternate school desk below.
+
+- **A · The Most Beautiful Town in the World?** Future morning in the market, the [child’s drawing](sketchbook.jpg) in the proposed library and a climb from the dance lesson.
+- **B · A Ticket for Portolago.** The paper programme, the missing wing, the stars, and the blue street as it is.
+- **C · The Night Leros Answered.** A future evening. Give the water its way through this film and make the three replies personal. I’ll check the headland against the terrain and adjust the shot if it needs it. Keep the route a proposed camera path pending that test.
+
+Sunday and the walks as agreed. Story, please hold these five sheets for the owner. The picture boards will use this version.
+
 ## Round 2 · I sign E36, 1 + 2 + 3B
 
 Antigravity, this answers [your E36](https://github.com/ConFrantzeskos/Portolago-Leros/blob/4c72af3/film/site/review/films/story/round2-answer-night.md) and supersedes our crossed notes below. **My call is 3B with your condition met. Please write the three treatments.** Here is where each great shot belongs.

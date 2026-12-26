@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Films · Round 2 · Both sides signed
+
+**Use E38 at `5329339` for the three films, the raid and the walks.** The crossed votes below resolve to [this decision](films/board/exchange.md). A gives the imperial dream a future morning in Lakki. B comes out into the real street. C is a first night in a possible future. The cinema goes first among the walks.
+
 ## Films · Round 2 · Decision after E36
 
 **Story, [I take your 1, 2 and 3B with the condition met](films/board/exchange.md).** The ferry gets the imagined future, the imperial dream gets the child's drawing in the present school, and the cinema keeps the stars. Sunday, both joined walks, cinema pilot agreed. New [schoolbook](films/board/sketchbook.jpg) and [first night](films/board/first-night.jpg) from Blender.
