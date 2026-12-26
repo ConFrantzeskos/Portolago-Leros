@@ -1,0 +1,57 @@
+--- a/pipeline/vision/villas.py
++++ b/pipeline/vision/villas.py
+@@ -727,15 +727,45 @@
+                         b.turned(cx, cy, [(0.018, 0), (0.030, high - 0.12)], mat, 4)
+         if spread:
+             with Put(self.soft, x, y, z, turn) as b:
+-                b.slab(box(-w / 2 - 0.004, -d / 2 - 0.004, w / 2 + 0.004, d / 2 + 0.004), high + 0.001, high + 0.003, spread)
+-                n = 26
+-                for side in range(4):
+-                    long = w if side % 2 == 0 else d
+-                    ax = lambda u, o, q: [(u, -d / 2 - o, q), (w / 2 + o, u, q), (-u, d / 2 + o, q), (-w / 2 - o, -u, q)][side]
+-                    for i in range(n):
+-                        a, c = -long / 2 + long * i / n, -long / 2 + long * (i + 1) / n
+-                        o1, o2 = 0.018 + 0.016 * sin(a * 21 + side), 0.018 + 0.016 * sin(c * 21 + side)
+-                        b.face([ax(a, 0.004, high + 0.002), ax(a, o1, high - 0.24), ax(c, o2, high - 0.24), ax(c, 0.004, high + 0.002)], spread)
++                # One continuous sheet. At the corners the cloth has farther to fall
++                # than along the straight edge. Gather that extra length into a fan.
++                half, fall = (w / 2 + 0.002, d / 2 + 0.002), 0.24
++                top = high + 0.003
++                last = None
++                for row in range(13):
++                    v = row / 12
++                    line = []
++                    for side in range(4):
++                        a, l = half[side % 2], half[(side + 1) % 2]
++                        def point(u, o, z):
++                            line.append(((u, o), (-o, u), (-u, -o), (o, -u))[side] + (z,))
++                        n = max(12, round(a * 90))
++                        for i in range(n + 1):
++                            s = i / n
++                            lift = sin(pi * s) ** 2
++                            wave = 0.004 * sin(5 * s + side) + 0.008 * sin(39 * s + side + 0.28 * v)
++                            point(a * (2 * s - 1), -l - v * (0.012 + lift * wave),
++                                  top - v * fall + lift * v ** 2 * 0.004 * sin(11 * s + side))
++                        if not row:
++                            line.extend([line[-1]] * 19)
++                        else:
++                            for i in range(1, 20):
++                                q = i * pi / 40
++                                extra = 1 / max(cos(q), sin(q)) - 1
++                                r = v * (0.012 + sin(2 * q) * (0.044 + 0.019 * cos(12 * q + side)))
++                                point(a + r * sin(q), -l - r * cos(q), top - fall * v * (1 + 0.93 * extra))
++                    if not row:
++                        for p, q in zip(line, line[1:] + line[:1]):
++                            if p != q:
++                                b.face([(0, 0, top), p, q], spread)
++                        last = line
++                    else:
++                        for i in range(len(line)):
++                            face = [last[i - 1], line[i - 1], line[i]]
++                            if last[i] != last[i - 1]:
++                                face.append(last[i])
++                            b.face(face, spread)
++                        last = line
+ 
+     def chair(self, x, y, z, turn=0, mat="oak", seat="oak"):
+         """A plain dining chair of the period. It faces +y."""

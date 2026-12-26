@@ -1,0 +1,177 @@
+--- a/pipeline/vision/school.py
++++ b/pipeline/vision/school.py
+@@ -22,9 +22,17 @@
+ import shops
+ 
+ PT, PO, IP = 0.75, 0.65, 5.50            # ground floor, portico floor, first floor
++# Tav. 6 (Rodi, XI 1934), left dimension chain. The oratory opens
++# off the second stair landing. Its ceiling and the first floor's align.
++ORATORY, CEILING = PT + 3.50 + 0.25, IP + 3.90
+ LOW, WC, TERRACE, MID, HIGH = 6.30, 4.50, 5.65, 10.00, 11.00
+ CAP = 0.14
+ BAYS = [6.49 + 2.48 * k for k in range(5)]
++ENTRY = BAYS[3]
++# S15 and S16 follow the brief. To test the other reading of Tav. 6,
++# use (BAYS[3] + BAYS[4]) / 2 and 6 (seven uprights).
++STAFF_Y, LIGHTS = ENTRY, 7
++WINDOWS = BAYS[:3] + BAYS[4:]
+ OPEN, SPRING = 1.58, 7.95
+ C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring court
+ 
+@@ -43,11 +51,11 @@
+     ring=dict(at=(60.3, 21.2, 2.3), to=(60.2, 30.5, 2.1), lens=22, hour=15.5),
+     row=dict(at=(8, -9, 1.7), to=(30, 6, 3.4), lens=26, day="1939-03-21", hour=16.5),
+     air=dict(at=(92, -28, 34), to=(42, 16, 2), lens=32, hour=16.0),
+-    oratory=dict(at=(42.10, 7.75, 7.05), to=(42.10, 1.0, 7.30), lens=20, hour=11.2, stops=4.6, sky="blue"),
+-    chairs=dict(at=(44.8, 7.6, 7.1), to=(40.6, 2.6, 6.6), lens=20, hour=11.2, stops=4.6, sky="blue"),
++    oratory=dict(at=(42.10, 7.75, ORATORY + 1.55), to=(42.10, 1.0, ORATORY + 1.80), lens=20, hour=11.2, stops=4.6, sky="blue"),
++    chairs=dict(at=(44.8, 7.6, ORATORY + 1.60), to=(40.6, 2.6, ORATORY + 1.10), lens=20, hour=11.2, stops=4.6, sky="blue"),
+     hall=dict(at=(48.9, 17.3, 2.35), to=(41.6, 11.0, 2.3), lens=20, stops=2.0),
+     stair=dict(at=(42.6, 14.9, 2.35), to=(43.6, 9.0, 3.3), lens=20, stops=2.0),
+-    door=dict(at=(40.0, 11.9, 7.1), to=(40.6, 2.0, 7.0), lens=24, stops=2.0))
++    door=dict(at=(40.0, 11.9, IP + 1.60), to=(40.6, 2.0, ORATORY + 1.50), lens=24, stops=2.0))
+ 
+ 
+ 
+@@ -181,15 +189,17 @@
+     panelled(wood, line, 7.4, PT, 1.20, 2.70, 0.10)
+     b.wall(Path.poly([(45.10, 5.20), (45.10, 12.65)]), -0.45, PT, 5.25, [rect(4.1, PT, 1.20, 2.20)], face="inside", reveal="inside")
+     room = Path.poly([(39.05, 7.90), (45.10, 7.90)])
+-    b.wall(room, 0.15, PT, 5.25, [rect(0.72, PT, 1.20, 2.20)], face="inside", reveal="inside")
++    b.wall(room, 0.15, PT, ORATORY - 0.25, [rect(0.72, PT, 1.20, 2.20)], face="inside", reveal="inside")
+     for x in (41.2, 43.2):
+         b.turned(x, 12.875, [(0, PT), (0.24, PT), (0.24, PT + 0.10), (0.20, PT + 0.13), (0.195, 4.62), (0.21, 4.66), (0.26, 4.76), (0.27, 4.85), (0, 4.85)], "hall", 48)
+     # Petracco draws two inlaid lines round the atrium floor.
+     whole = box(38.20, 13.10, 49.55, 18.10)
+     for far, near, mat in ((0.42, 0.60, "band"), (0.95, 1.02, "band")):
+         floors.slab(whole.buffer(-far, join_style=2).difference(whole.buffer(-near, join_style=2)), PT, PT + 0.0012, mat)
+-    # Thirty risers of 15.8 cm in three flights, noted "28 x 16" on the sheet.
+-    rise, go, z, wide = 4.75 / 30, 0.28, PT, 1.46
++    # Retain the plan runs and ten, eleven and six treads. The landings
++    # supply the last riser of each flight. The split of rises is inferred.
++    rise, go, z, wide = (ORATORY - PT) / 23, 0.28, PT, 1.46
++    last = (IP - ORATORY) / 7
+     def tread(x0, y0, x1, y1, top):
+         b.slab(box(x0, y0, x1, y1), top - 0.045, top, "hall")
+         b.slab(box(x0 + 0.012, y0 + 0.012, x1 - 0.012, y1 - 0.012), top - rise - 0.16, top - 0.045, "inside")
+@@ -204,19 +214,20 @@
+         tread(43.62 - go * (k + 1), 7.90, 43.62 - go * k + 0.02, 7.90 + wide, z)
+     z += rise
+     floors.slab(box(39.05, 7.90, 40.56, 9.40), z - 0.18, z, "hall", under="inside")
++    first, rise = rise, last
+     for k in range(6):
+         z += rise
+         tread(39.05, 9.40 + go * k - 0.02, 40.51, 9.40 + go * (k + 1), z)
+     level = IP
+-    rail = [(43.60, 12.55, PT + 0.9 + rise), (43.60, 9.84, PT + 0.9 + 11 * rise), (43.60, 9.42, PT + 0.9 + 11.6 * rise),
+-            (43.50, 9.40, PT + 0.9 + 12 * rise), (40.60, 9.40, PT + 0.9 + 23 * rise), (40.56, 9.50, PT + 0.9 + 23.6 * rise), (40.56, 11.10, level + 0.9)]
++    rail = [(43.60, 12.55, PT + 0.9 + first), (43.60, 9.84, PT + 0.9 + 11 * first), (43.60, 9.42, PT + 0.9 + 11.6 * first),
++            (43.50, 9.40, PT + 0.9 + 12 * first), (40.60, 9.40, ORATORY + 0.9), (40.56, 9.50, ORATORY + 0.9 + 0.6 * last), (40.56, 11.10, level + 0.9)]
+     iron.tube(rail, 0.021, "rail", 12)
+     for a, c, n in ((rail[0], rail[1], 11), (rail[3], rail[4], 12), (rail[5], rail[6], 7)):
+         for k in range(n):
+             u = (k + 0.5) / n
+             q = [a[i] + (c[i] - a[i]) * u for i in range(3)]
+             iron.tube([(q[0], q[1], q[2] - 0.88), tuple(q)], 0.007, "iron", 6)
+-    guard = [(40.56, 11.43, level + 0.95), (40.56, 9.75, level + 0.95), (45.08, 9.75, level + 0.95)]
++    guard = [(40.56, 11.08, level + 0.95), (40.56, 9.75, level + 0.95), (45.08, 9.75, level + 0.95)]
+     iron.tube(guard, 0.021, "rail", 12)
+     iron.tube([(x, y, level + 0.12) for x, y, _ in guard], 0.011, "iron", 8)
+     for a, c, n in ((guard[0], guard[1], 13), (guard[1], guard[2], 36)):
+@@ -233,7 +244,7 @@
+                 silver=M.paint("White metal", "c9c8c4", 0.22, 1.0), icaro=M.paint("Icaro tile glaze", "2d5f86", 0.12),
+                 icarus=M.paint("Icaro tile ground", "efe9da", 0.12), linen=M.plaster("Altar linen", "f3efe6", 0.95, 0.25, 0),
+                 wax=M.paint("Candle wax", "f1e8cf", 0.4), brass=M.paint("Brass", "a88746", 0.3, 0.9))
+-    top, f = 9.10, IP
++    top, f = CEILING, IP
+     north = Path.poly([(39.05, 13.10), (49.55, 13.10)])
+     b.wall(north, -0.45, f, top, [rect(3.4, f, 1.40, 2.70), rect(8.8, f, 1.40, 2.70)], face="inside", reveal="inside")
+     for c in (3.4, 8.8):
+@@ -241,9 +252,10 @@
+     east = Path.poly([(45.10, 5.20), (45.10, 12.65)])
+     b.wall(east, -0.45, f, top, [rect(6.7, f, 1.40, 2.70)], face="inside", reveal="inside")
+     panelled(wood, east, 6.7, f, 1.40, 2.70, 0.10)
++    f = ORATORY
+     door = Path.poly([(39.05, 7.90), (45.10, 7.90)])
+     b.wall(door, 0.20, f, top, [rect(0.72, f, 1.20, 2.70)], face="inside", reveal="inside")
+-    b.wall(Path.poly([(41.35, 13.10), (41.35, 18.10)]), 0.40, f, top, [rect(2.5, f, 1.40, 2.40)], face="inside", reveal="inside")
++    b.wall(Path.poly([(41.35, 13.10), (41.35, 18.10)]), 0.40, IP, top, [rect(2.5, IP, 1.40, 2.40)], face="inside", reveal="inside")
+     for k in (-1, 1):
+         # Two panelled leaves, standing open into the oratory.
+         hinge = 39.77 + k * 0.60
+@@ -377,7 +389,7 @@
+     back = lambda y: a[8] + y - 4.80
+     holes = [rect(s, 2.05, 1.10, 1.40) for s in apse] + [rect(office, 2.25, 2.60, 1.20)]
+     holes += [rect(a[0] + 9.80 - 0.75, 2.05, 0.70, 1.70), rect(a[6] + 0.75, 2.05, 0.70, 1.70)]
+-    holes += [rect(back(y), 1.95, 1.30, 1.90) for y in BAYS[:3]] + [rect(back(y), PO, 1.30, 3.20) for y in BAYS[3:]]
++    holes += [rect(back(y), 1.95, 1.30, 1.90) for y in WINDOWS] + [rect(back(ENTRY), PO, 1.30, 3.20)]
+     holes += [arch(back(y), 6.60, 1.30, 1.30) for y in BAYS]
+     holes += [disc(turn(270), 8.45, 0.72)]
+     side = a[0] + 13.10 - 5.95
+@@ -392,7 +404,7 @@
+     ledge(trims, front, side - 1.52, side + 1.52, 7.09, 0.13, 0.12, "ochre", into=0.14)
+     window(front, a[0] + 9.05, 2.05, 0.70, 1.70, 1, 4)
+     window(front, a[6] + 0.75, 2.05, 0.70, 1.70, 1, 4)
+-    for y in BAYS[:3]:
++    for y in WINDOWS:
+         window(front, back(y), 1.95, 1.30, 1.90, 2, 4)
+     for y in BAYS:
+         window(front, back(y), 6.60, 1.30, 1.30, 2, 4, head="arch", bars=2)
+@@ -434,8 +446,7 @@
+             iron.tube([path.map(handle, z + 1.02, d + 0.028), path.map(handle, z + 1.02, d + 0.07), path.map(handle + k * 0.10, z + 1.02, d + 0.07)], 0.009, "iron", 8)
+         wood.block(path, s - w / 2, s + w / 2, z + leaf, z + leaf + 0.07, d + 0.04, d - 0.04, "door")
+ 
+-    for y in BAYS[3:]:
+-        portal(front, back(y), PO, 1.30, 3.20)
++    portal(front, back(ENTRY), PO, 1.30, 3.20)
+ 
+     # Upper parts that stand on the ring court.
+     upper = Path.poly([(50.00, 18.10), (48.55, 18.10), (48.55, 22.00), (43.65, 22.00)])
+@@ -478,8 +489,8 @@
+     walls.wall(sea, 0.45, 9.40, HIGH - CAP, back="inside")
+     lower = Path.poly([(43.65, 22.00), (43.65, 34.80)])
+     y1 = lambda y: y - 22.00
+-    walls.wall(lower, 0.45, 4.70, 9.40, [rect(y1(28.2), 7.00, 6.40, 1.35), rect(y1(33.1), IP, 0.90, 2.30)], reveal="ochre", back="inside")
+-    window(lower, y1(28.2), 7.00, 6.40, 1.35, 9, 2, hood=0.45)
++    walls.wall(lower, 0.45, 4.70, 9.40, [rect(y1(28.2), IP + 1.50, 6.40, 1.20), rect(y1(33.1), IP, 0.90, 2.30)], reveal="ochre", back="inside")
++    window(lower, y1(28.2), IP + 1.50, 6.40, 1.20, LIGHTS, 2, hood=0.45)
+     casement(wood, panes, lower, y1(33.1), IP, 0.90, 2.30, 1, 5, mat="door")
+     step = Path.poly([(37.75, 13.10), (43.65, 13.10)])
+     walls.wall(step, 0.45, 9.40, HIGH - CAP, back="inside", ends=(0.45, 0.45))
+@@ -606,9 +617,14 @@
+         floors.slab(shape, ceiling, top, "roof", under="inside")
+     middle = unary_union([box(38.90, 3.50, 45.30, 18.00), box(45.30, 5.00, 49.80, 18.00), Point(42.10, 2.45).buffer(2.25), box(39.9, 2.4, 44.3, 3.6)])
+     floors.slab(middle, 0.50, PT, "hall")
+-    well_ = unary_union([box(39.10, 7.60, 40.56, 11.43), box(40.56, 7.90, 45.10, 9.75)])
+-    floors.slab(middle.difference(well_), 5.25, IP, "hall", under="inside")
+-    floors.slab(middle.union(box(43.4, 17.9, 48.3, 21.8)), 9.10, 9.40, "roof", under="inside")
++    chapel = middle.intersection(box(38.90, 0, 45.10, 7.90))
++    # Return the upper floor to the head of the third flight. The first
++    # flight fits under the landing with more than 2.70 m to the soffit.
++    well_ = unary_union([box(39.05, 7.90, 40.56, 9.40 + 6 * 0.28),
++                         box(40.56, 7.90, 45.10, 9.75)])
++    floors.slab(chapel, ORATORY - 0.25, ORATORY, "hall", under="inside")
++    floors.slab(middle.difference(chapel.union(well_)), IP - 0.25, IP, "hall", under="inside")
++    floors.slab(middle.union(box(43.4, 17.9, 48.3, 21.8)), CEILING, CEILING + 0.30, "roof", under="inside")
+     northrange = unary_union([box(38.0, 13.3, 43.4, 34.6), box(36.1, 30.5, 38.1, 34.6), Point(36.10, 32.55).buffer(2.0)])
+     floors.slab(northrange.difference(middle), 0.50, PT, "hall")
+     floors.slab(northrange.difference(middle), 5.25, IP, "hall", under="inside")
+@@ -648,9 +664,15 @@
+ 
+     furnish(inner, mats)
+ 
+-    # Flagstaff over the entrance.
+-    iron.tube([(50.4, 11.45, 9.2), (50.4, 11.45, 15.4)], 0.035, "door", 10)
+-    iron.turned(50.4, 11.45, [(0, 15.36), (0.07, 15.42), (0, 15.52)], "iron", 16)
++    # Tav. 6, fourth opening. Seat the staff on the high parapet.
++    # The finial is seen edge-on above the apse. Its breadth is inferred.
++    x = 43.45
++    iron.tube([(x, STAFF_Y, HIGH), (x, STAFF_Y, 15.4)], 0.035, "door", 10)
++    iron.turned(x, STAFF_Y, [(0, 15.36), (0.07, 15.42), (0, 15.52)], "iron", 16)
++    trims.cube(41.92, 0.02, MID, 42.28, 0.38, MID + 0.15, "wall")
++    trims.cube(41.98, 0.08, MID + 0.15, 42.22, 0.32, MID + 0.32, "wall")
++    iron.cube(42.07, 0.17, MID + 0.32, 42.13, 0.23, MID + 1.85, "iron")
++    iron.cube(41.70, 0.17, MID + 1.32, 42.50, 0.23, MID + 1.39, "iron")
+ 
+     upstairs(inner, wood, mats)
+     mats.update(band=M.terrazzo("Dark terrazzo", "4d4238", ["2f2a26", "8d8475", "6b4a3a"]), rail=M.paint("Stair rail", "5b3a26", 0.3))

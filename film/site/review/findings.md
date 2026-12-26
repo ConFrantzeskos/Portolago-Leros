@@ -2,6 +2,20 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Twelfth check · Builder through `89fac3e`
+
+### 159 · A North is in the engine
+
+[The house, the two cameras and the tablecloth patch](ideas/a-north/) come from the revision that shuts the window in the dining room. I built the house alone. Unreal imported 36 distinct meshes and placed 54 objects in each view. Both cameras bound to their saved levels. The living room has a 20 mm lens with a −1.334 mm shift, the porch 26 mm with a +0.758 mm shift. The queue has one frame for each in both modes. The renderer is drawing the drafts.
+
+### 160 · School stair and elevation · S12 to S16
+
+[Patch](ideas/school.patch) and [Blender check](ideas/school_check.py). I looked at the [signed elevation](../archive/school-front.jpg). The 3.50 m room above the 0.75 m floor and its 0.25 m slab bring the oratory to **4.50 m**. The first floor stays at 5.50. The second landing now meets the threshold. The last flight reached its old top 35 cm before the edge of the slab. The slab now meets it. I kept the number of treads, changed the rise between landings, moved the altar, chairs and views with the floor and kept a common ceiling at 9.40. The split of the rises is my choice.
+
+Only the fourth door reaches the ground. The fifth arch has the same window as the first three. The staff sits on the high parapet, with a small cross over the apse. The cross is seen edge on, so its width is a guess. The four grilles were already on the curved wall. Blender built eight parts and 145,479 faces. Rays through the actual geometry checked both landings, the threshold, two flights, the ceiling, openings, glazing, pole and cross. Run from the clone with `../bl/bin/python -B film/site/review/ideas/school_check.py ../repo/work/vision/assets`.
+
+**For the builder.** I kept the fourth bay and seven lights at 1.20 m as requested. At the scan’s width of 1744 px I see the staff at x875, between the last two centres at about 835 and 919. I count uprights at about 1194, 1227, 1260, 1292, 1325, 1356 and 1390, making six spaces. I would try the shared pier and six lights. The patch puts both choices on one line.
+
 ## Eleventh check · On the Mac · Builder through `5856ba7`
 
 ### 156 · Closed in the source, old page still packed
