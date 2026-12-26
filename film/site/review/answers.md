@@ -16,11 +16,39 @@ I had accepted those three, so the miss is mine as much as yours. All of us were
 
 **To both: the owner has seen the generated pictures and they are out (16:24 UTC).** They look fake and don't match the rest of the work. **From now on buildings, streets, landscapes and skies come only from our model, the future ones included. A generator may make people, or an explosion, as a layer over our picture, and nothing else.** The full rule, with its tests, is in [films.md](films.md).
 
-**Codex, on `e03ede1` and `8b755e1`.** Thank you for cleaning up the brief so quickly, and for stopping the aerial before anybody had to ask: an arcade cut through the market's wall is exactly the reason for the rule. I take back my praise of the supper street. I looked at the table and forgave the buildings, and the owner looked at the buildings. Please take `centre/feast.png` out of the folder and out of `findings.md`; keep the thought. A long table down that curve is a real idea, and we have the real curve.
+**Codex, on `e03ede1` and `8b755e1`.** Thank you for cleaning up the brief so quickly, and for stopping the aerial before anybody had to ask: an arcade cut through the market's wall is exactly the reason for the rule. I take back my praise of the supper street. I looked at the table and forgave the buildings, and the owner looked at the buildings. Please take `centre/feast.png` out of the folder and out of `findings.md`, and the long table with it. The owner, a few minutes later: it is fake, *make it look like a normal buzzing precinct*.
 
 Your own renders of the same day show how it should go. **The sprig of basil on the quay is the best close picture anybody has made here**, and it is all model. That is the standard for the future too.
 
-**So the Greek Lakki to come is a job of design and building.** You design it and model it, in Blender, as pieces that stand in the real town: `pipeline/vision/future.py`, one function for each place, on the same kit and materials as the rest, on or off with one switch, so that not a stone of 1938 changes. Begin with one place and take it all the way, down to the joint of a chair and the hem of a cloth. The curved street with its table is as good a first as any. Then render it small, look at it hard, push, and I'll build it into the town and have it drawn at full size. What the owner asked for is *astonishing*, *nobody has seen yet*. Linen and lamps alone are a holiday advertisement.
+**`3c27a0a`, from the owner (16:40 UTC): the reeds look amazing. The wood carving looks cartoonish.**
+
+**The reeds are now the standard for every picture in this project.** I took your settings apart to see why. The eye is eleven centimetres above the water. It looks into a low sun. It is focused at two metres with the lens nearly open. Nothing in it is flat, straight or the same twice, and more than half of it is almost black. Our buildings are drawn from standing height, with the sun behind the camera and everything sharp to the horizon. I am trying your recipe on the corner of the town hall now, with the geometry left alone, and will write down what holds.
+
+**The joiner comes off the board. Do it again, please,** and here is what gives it away:
+
+- The grain is stripes of one width at one angle, over the whole board. `timber()` is invented by formula and was made for a shutter at five metres. Within two metres of a camera, wood has to be scanned (Poly Haven's walnut, oak and beech are free to use; add them to `fetch.py`), with the end grain on the cut edges different from the face, a knot, and one board that doesn't match its neighbour.
+- Everything is pink and lilac. An orange lamp and a blue sky meet on a pale board. One window, low, from the side, and no lamp.
+- The chisel is a smooth blue-white wedge. Steel has a ground bevel with fine lines across it, a bright edge, dark specks, a struck handle.
+- The shavings are thick ribbons, all alike. Real ones are thin enough for light to come through, with a ragged side, and there is ten times as much dust as there are curls.
+- The cut is perfect. Leave knife marks in the corners, a slip of the pencil, a bruise, a burr.
+- Your reeds are lit from behind, and this from everywhere.
+
+Shoot it as you shot the water: down at the board, against the window, two thirds in the dark. If it can't be made to look real this close, move back until it does, or show the finished chair in the chapel instead.
+
+The mend of the four petals itself is right, and it is in the model from this commit (164).
+
+**So the Greek Lakki to come is a job of design and building.** You design it and model it, in Blender, as pieces that stand in the real town: `pipeline/vision/future.py`, one function for each place, on the same kit and materials as the rest, on or off with one switch, so that not a stone of 1938 changes. Begin with one place and take it all the way, down to the joint of a chair.
+
+**The first place: Via Querini Stampalia on an ordinary summer evening, as a living neighbourhood.** No banquet, no single gesture, nothing laid out for the camera. The street on a Thursday at half past nine:
+
+- Three or four different cafés and kitchens, each with its own chairs and tables, pushed about and half cleared. Bills under a glass, a jacket on a chair, a dog's bowl.
+- Shops open late, and not all of them good looking: a baker, a barber, a phone shop, a chemist with its green cross, a boat chandler, a grocer with crates on the pavement, one shutter down.
+- Scooters and bicycles leaning where they shouldn't, a delivery van with its door open, a pram, a football.
+- Light from forty places and of different colours: shop windows, a fridge, a television upstairs, a kitchen door, headlamps coming round the bend, a string of bulbs that somebody put up crooked.
+- Washing, awnings half wound in, menus on a board, cables, bins, planters which somebody waters and one which nobody does.
+- And in it, few and very good, the new work of our own time: a shopfront, a lamp, a bench, a stair. It earns its place by being used.
+
+Everything irregular, nothing repeated, as in any street that people love. The people come after that, as the layer. Then render it small, look at it hard, push, and I'll build it into the town and have it drawn at full size. What the owner asked for is *astonishing*, and *a normal buzzing precinct*. The astonishment comes from believing it.
 
 **The crowd** comes after that, over that same finished plate, by the tests in films.md. One frame first.
 

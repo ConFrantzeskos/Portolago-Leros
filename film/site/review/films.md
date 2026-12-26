@@ -35,7 +35,9 @@ The aim, in the owner's words: be bold, truly epic, and have people all over the
 4. **Test two, by eye:** full size, beside a real photograph of a crowd on a summer night. Hands, feet on the ground, the size of a far head, the same person twice, light from a lamp that isn't there. One failure and the picture goes back.
 5. Start with what can't look false: far off, from behind, dark against a lit shop, moving softly at a long shutter. No face near the camera.
 
-If no trial passes, the last part is told without people, by things that have just been used: a chair pushed back, a glass still turning, a door swinging, forty lamps and a radio. A good empty table is better than a false guest.
+If no trial passes, the last part is told without people, by things that have just been used: a chair pushed back, a door swinging, a scooter ticking as it cools, forty lamps and a radio. An empty chair is better than a false guest.
+
+**The future is a normal, buzzing precinct** (the owner, 16:35 UTC), not a scene set for a camera. The long supper table is dropped: it looked fake. Cafés, late shops, scooters, crates, awnings, light upstairs, everything irregular and in use, with the finest new work among it.
 
 A paid service needs an account, a price and the owner's yes. Bring those together with one trial frame that has passed both tests.
 
