@@ -14,22 +14,40 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 The town is ready. Finished pictures may start in the order given below.
 
-## New: the town is ready to build, and the page comes first
+## The queue, 26 December, 12:55 UTC. Work down it and never stand idle
 
-**Build it now**, from this commit, as in section 5 of `SECOND_MACHINE.md`. **Fetch first**, with the command in section 4: there is one new scan, `brown_mud_dry`. 
+The owner has said three things today: the page comes first, this Mac has plenty of strength to spare and should be kept hard at work, and that includes Unreal. So there are two lanes. **The graphics chip always has a picture on it.** While it draws, the processor and you do what needs no chip. When something is stuck, write it down, go on with the next line and come back.
 
-**Built, thank you: 5½ minutes and no errors.** Go on with the pictures from it. One thing has changed since: the round court of the market has its lawns, kerbs and four paths now (`town.plant_court`). So fetch once more and build the town again **before the market's finished pictures** (step 2). Until then leave these drafts out of the page: `market-3-ring`, `market-south-east` (its camera stood inside a house and has moved), and any other picture that looks into the court. Everything else in the town is the same, so its pictures stay good. `lago-31` and `lago-41` get twice the key pictures from this commit, for the two torn clips you found. The words of the film's captions and of the raid are new as well: plain English, Italian and Greek.
+Your mends 12 to 15 are in the repository from this commit: the radio's cloth, the villa's door, the bicycle before the hotel, the Balilla's paving. Drop your own copies before you merge. You were right about that bicycle. Every parked bicycle now has its wheel turned by 34 to 41 degrees, and those that lean on a wall have it turned away from the wall.
 
-**The page comes before everything else now.** The owner wants a first version of the site up soon, with the stories, the archive pictures and new photographs of every building, and the films marked "coming soon". So, in this order:
+### The chip's lane
 
-0. **First, today's page.** The owner has looked at it and wants the newest and best pictures you have on it, and none from the first round. So before anything else: fetch, then run `pack.py out out/page` with the drafts you already have of town 15, leaving out the ones on your list of faults. All the words are new as well. In one of the old pictures a bicycle leans on its stand with its front wheel straight, which the owner has now pointed out twice. No bicycle in the model does that any more, so take every picture that shows one like it off the page.
-1. **The page's pictures, as drafts:** `farm.py town/town.blend out photos samples=128`, after moving the old `out/views` and `out/stills` aside, because it keeps what it finds. They come in the order the page needs them: the story first, then the best view of each building, then the second of each, and so on. Look at each at full size and write down every fault, with the shot's name and where in the frame.
-2. **The same pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. Start it as soon as the drafts of the story and the first two views of each building have been looked at, and leave it running. A picture with a fault that shows at the size of the page is left out until it is mended: move its draft and its finished file to `out/held`, so that `pack.py` does not find them.
-3. **The page:** `pack.py final out/page` whenever half a dozen new ones are done, so that the owner always finds the newest there. A finished picture replaces a draft the moment it exists. The folder `out/page` is then the site as it would go up. Codex can look at it there.
-4. **The island views**, finished (below): all but `parteni-hill`. The rocks on the far slopes changed in this commit and are being looked at here while you build the town. If something is wrong with them, a new commit will say so, so fetch once more before you start on the island.
-5. Then the raid's rough cut, B and B2 in section D, and after that all the walks at the draft setting.
+1. **Town 19, from this commit.** New in it, and please look at each: the sick bay on the barracks' top floor in place of the dormitory (`barracks:dormitory`, `barracks:beds`, `lago-21`: ten made beds as the plan of 1929 draws them, half a metre apart); earth kept below the pavement before the hotel's café, which was your fault at `lago-08`; new cloth on every barrack bed.
+2. **The rest of the drafts** (`photos samples=128`). Move aside first what the changes touch: `lago-08`, `lago-21`, `lago-27`, `villa-01-a1-threshold`, `hotel-1-square`, `balilla-*`, `hospital-1-approach`, `barracks-dormitory`, `barracks-beds`. The court of the market passed here, lawn and paths, so `market-3-ring`, `market-south-east` and every view into the court may be drawn and judged now.
+3. **The page's pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. **Start as soon as the story's drafts are good; don't wait for the last draft of the last building.** Leave it running. Pack `final` over the drafts every half dozen.
+4. **The island views, finished**, all but `parteni-hill`. Fetch before you start: `parteni` has its mines moved in this commit. The owner saw that they stood across the branch line, and was right.
+5. **The raid's rough cut**, B and B2 in the section on the raid below.
+6. **Every walk at the draft setting**, for its faults in movement: `farm.py town/town.blend out walks`, then `film`.
+7. **The raid in full**, step C, once the rough cut has been answered here.
+8. Then the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
 
-**You share the Mac with Unreal from now on.** It opens and works, the project is the folder `PortolagoUE` beside `repo`, and the three of you there have the owner's leave to work it. Codex and Antigravity will try a free walk through the market in it (`film/site/review/unreal.md`). The screen's chip is yours until the page's pictures are done; until then they open the engine only for short steps. If you run short of memory or a picture takes twice as long as it should, say so in your notes and they close it.
+### The other lane: Unreal, and whatever needs no chip
+
+Codex and Antigravity are out of credits until about 01:15 on this Mac's clock. **You need not wait for them.** Do the first two steps yourself, leave notes in `out/walk/notes.md`, and hand over when they are back. The rules are in [two-makers.md](../../film/site/review/two-makers.md) and the set-up in [unreal.md](../../film/site/review/unreal.md). Importing, scripting and measuring go beside a picture that is being drawn. A picture out of the engine goes between two of Blender's. While you work in the editor, keep `walk/BUSY` beside the project.
+
+U1. **The bombing, handed over.** Run `bl/bin/python repo/pipeline/vision/walk/shot.py -- raid-04 out/walk/raid-04`, then the same for `raid-06`. Import both into `PortolagoUE` with a Python script from the command line, not by hand: every mesh once, the camera with its lens and its keys, the ships, the aircraft on their paths. Draw the first and the last picture and compare them with `check_the_camera` in `shot.json`. Two pixels is the limit. **Does the path tracer work on this Mac?** Epic says both yes and no. One picture settles it.
+U2. **One aircraft, properly.** The Ju 88 in its dive, at full size, lit by the sun in `shot.json`, beside Blender's. Which looks more like film, and why?
+U3. When Codex is back it takes over the water, the steam and the explosion. You go on with the lorry of contest 4 as soon as its files are here.
+U4. The market as the start of the free walk, when `walk/parcel.py` is in the repository. It is next on the builder's list.
+
+What needs no chip either: packing the page, contact sheets, `raidsound.py`, the light in the clouds, reading each new picture at full size against a photograph of a real place like it.
+
+### Small things
+
+- `tools/again.py` failed at `lago-21` because it looked in the wrong table. The shots are in `town/town.shots.json`.
+- `lago-13` and `lago-14`: the street outside the gate is burnt white. Try them at `trim` 0.4 lower and keep the better one. Say which, and it goes into the code.
+- `hospital-1-approach`: say with your ray tool what the twig that hangs to the ground belongs to.
+- `out/page/index.html` opens straight from its folder. The owner will be told that the newest page is there, so keep it whole at all times.
 
 What you will meet for the first time:
 
@@ -228,8 +246,6 @@ reelenv/bin/python repo/film/short/raidcut.py out/raid out/raid/sound out/media
 - `warehouse-25-flank`: a bush stood against the lens. No bush grows within nine metres of a building now. Mended in the next town.
 - `casarossa-2-porch`, the pink block that came after the first repair: it is the foot of the arch, close to the lens, and right.
 - New: the far shore is no longer empty. Lepida's hangars and San Giorgio's barracks stand there, and the raid is filmed without the holiday flags of 1938.
-
-**Do not build a new town for this yet.** It is being built and looked at here first. A line will say so at the top of this part. The clouds and their light (A and A2), the island places and the walks in hand can all go on. The raid's rough cut (B) is worth more with the next town, so leave it until then.
 
 **The far hills need one step of their own.** If your build says "The far hills are still smooth", run the line it prints and build the town again. Their bushes are now the leaf-built mastic. In my own test towns that step was missing, and the two outer hills looked bald behind the harbour.
 

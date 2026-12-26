@@ -838,8 +838,8 @@ def trees(group):
         ob = tamarisk.tree("Forecourt • tamarisk", seed, (bark, plume), crown, stems=stems, early=stems == 1)
         ob.data.transform(Matrix.Translation((x, y, LOW + float(dug(np.float64(x), np.float64(y))) - 0.015)))
         out.append(ob)
-    # The bicycles that lean on the base beside the steps
-    for x, turn, lady, colour, steer, lean in ((4.15, 4, False, "1b1c1d", 24, -13), (4.75, 176, False, "2f3331", -31, 13), (7.45, 3, False, "1b1c1d", -18, -12)):
+    # The bicycles that lean on the base beside the steps, their front wheels fallen away from the wall
+    for x, turn, lady, colour, steer, lean in ((4.15, 4, False, "1b1c1d", -38, -13), (4.75, 176, False, "2f3331", 41, 13), (7.45, 3, False, "1b1c1d", -35, -12)):
         for ob in life.bicycle(lady, colour, steer, lean, None):
             ob.name = "Forecourt • bicycle"
             ob.data.transform(Matrix.Translation((x, -31.18 - (0.10 if turn < 90 else 0.34), LOW + 0.076)) @ Matrix.Rotation(turn * pi / 180, 4, "Z"))

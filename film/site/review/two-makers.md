@@ -17,7 +17,7 @@ So nobody argues about engines. The same shot is made in both, put beside real f
 | 5 | The market gate in evening sun, still camera, 6 s, nothing moves but flag and leaves | Light, plaster, stone, leaves. The honest test of the thing Blender is thought to be best at | `market:gate` | From the market's parcel |
 | 6 | One man in working clothes of 1936 walks through the market gate, 40 m away, then 12 m | Whether anyone believes him | None | MetaHuman |
 
-**Contest 6 is a study and nothing else.** The owner has ruled people out of the pictures because they looked false. That stands until the owner has seen this one and says otherwise. Nobody real is copied, no uniform, no face nearer than 12 m.
+**Contest 6 is a study and nothing else.** The owner has ruled people out of the pictures because they looked false. That stands until the owner has seen this one and says otherwise. Nobody real is copied, no uniform, no face nearer than 12 m. MetaHuman Creator runs [on a Mac since 5.7](https://www.metahuman.com/releases/metahuman-5-7-is-now-available); its tool for filmed performances did not at that time. A film made with it needs [no further licence and pays no royalty](https://www.metahuman.com/license), and nothing made with it may be used to train an AI model.
 
 ## What Unreal gets
 

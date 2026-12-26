@@ -66,7 +66,7 @@ SEEN = {
     "lago-18": "Above the villas, their gardens and the trees between them.",
     "lago-19": "A kitchen in the workers' houses in the afternoon.",
     "lago-20": "The sailors' barracks, seen from the quay.",
-    "lago-21": "A dormitory, beds made, morning.",
+    "lago-21": "The sick bay of the sailors’ barracks, beds made, morning.",
     "lago-22": "The evening walk. The camera goes along the promenade, lamps and palms passing in front of the sea.",
     "lago-23": "The sea wall, looking out.",
     "lago-24": "The cinema with its lamps on.",

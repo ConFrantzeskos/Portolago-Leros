@@ -215,6 +215,6 @@ def scene(view=None):
     for x, seed in ((-7.35, 51), (5.9, 52)):
         s.put(link(life.flag("kingdom", 1.50, 1.00, 0.55, seed, 2.7, 0)), x, 0.62, LIFT + TOP - 0.2)
     s.put(link(life.handcart()), -5.0, -3.9, LIFT + ROAD, turn=14)
-    s.put(link(life.bicycle(False, "1b1c1d", 31.0, 0.0, "rear")), 5.5, -2.15, LIFT + ROAD, turn=183)
+    s.put(link(life.bicycle(False, "1b1c1d", 41.0, 0.0, "rear")), 5.5, -2.15, LIFT + ROAD, turn=183)
     return s, dict(main=dict(at=(*eye, LIFT + ROAD + 1.62), to=(eye[0] - 4.1, eye[1] + 16.0, LIFT + 3.75), lens=30, day="1936-06-07", hour=6.75, fstop=9))
 

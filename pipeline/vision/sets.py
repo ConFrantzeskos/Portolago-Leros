@@ -263,7 +263,7 @@ def ring(scene, matrix):
     c.objects.link(o)
     o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
-    lay(c, "1938", kinds(life.bicycle(False, "1b1c1d", -21, 12, None)), home @ at(x, y, FLOOR, t))
+    lay(c, "1938", kinds(life.bicycle(False, "1b1c1d", 37, 12, None)), home @ at(x, y, FLOOR, t))
 
     # September 1943: British and Italians hold the town together.
     c, k = year("lago-28")
@@ -330,7 +330,7 @@ def ring(scene, matrix):
     c.objects.link(o)
     o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
-    lay(c, "1948", kinds(life.bicycle(True, "4d5b4a", 27, -12, None)), home @ at(x, y, FLOOR, t + 180))
+    lay(c, "1948", kinds(life.bicycle(True, "4d5b4a", -39, -12, None)), home @ at(x, y, FLOOR, t + 180))
     print("SETS", [len(q.objects) for q in bpy.data.collections if q.name.startswith("Set • ")], flush=True)
 
 
@@ -437,8 +437,8 @@ def wireless(scene, matrix, watts=90.0):
     # The cloth is stretched on a frame and slackens a little between the bars, which stand well off it and throw a shadow on it.
     k.box(x - 0.250, x + 0.075, f - 0.0012, f + 0.004, z + 0.075, z + 0.350, dark, 0.001)
     e, h = np.meshgrid(np.linspace(-0.250, 0.075, 40), np.linspace(0.075, 0.350, 60))
-    slack = 0.0035 * np.abs(np.sin(pi * (h - 0.0675) / 0.0725)) * np.sin(pi * (e + 0.250) / 0.325) ** 0.5 + 0.0012 * np.sin(e * 41 + 3 * np.sin(h * 23))
-    k.grid(np.stack([x + e, f - 0.0045 + slack, z + h], -1), cloth)
+    slack = 0.0028 * np.abs(np.sin(pi * (h - 0.0675) / 0.0725)) * np.sin(pi * (e + 0.250) / 0.325) ** 0.5 + 0.0012 * np.sin(e * 41 + 3 * np.sin(h * 23))
+    k.grid(np.stack([x + e, f - 0.0060 + slack, z + h], -1), cloth)
     for h in (0.140, 0.2125, 0.285):
         k.box(x - 0.258, x + 0.083, f - 0.021, f - 0.006, z + h - 0.0075, z + h + 0.0075, walnut, 0.003)
     for a, b, p, q in ((-0.260, 0.085, 0.062, 0.076), (-0.260, 0.085, 0.349, 0.363), (-0.262, -0.248, 0.062, 0.363), (0.073, 0.087, 0.062, 0.363)):

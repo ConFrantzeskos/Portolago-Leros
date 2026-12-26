@@ -1004,8 +1004,8 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
 CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.1, -3818.35, 10.5), ("balilla black", 2845.0, -3850.6, 184)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
-CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 38, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -27, 0, "rear"),
-          (2819.0, -3889.3, 176, False, "3b3f44", 22, -8, "side"), (2716.4, -3908.9, 12, False, "1b1c1d", -44, 0, "rear")]
+CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
+          (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
 PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
 
@@ -1908,6 +1908,11 @@ def build(names):
                 # Clay with nothing growing on it, and the ground kept below its base.
                 c = field.cells(on([(x, y) for x, y in box(*p["court"]).buffer(0.6).exterior.coords]))
                 field.level(c, p["level"] - 0.12)
+                field.kind["built"] |= c
+            for q in getattr(model, "PAVED", {}).get(key, []):
+                # A pavement of the building's own: rough ground a finger too high would come through it.
+                c = field.cells(on(q.exterior.coords).buffer(0.7)) & ~paved
+                field.level(c, p["level"] - 0.09)
                 field.kind["built"] |= c
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)

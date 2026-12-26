@@ -19,7 +19,7 @@ Every piece stands on z = 0 and looks towards -y. A piece for a wall has the wal
 """
 
 import random
-from math import atan2, cos, degrees, pi, radians, sin
+from math import atan2, cos, degrees, exp, pi, radians, sin
 from pathlib import Path
 
 import bpy
@@ -1101,16 +1101,129 @@ def villa(group, level, ceiling):
     room(aspidistra, 22.62, 4.10, 40, 0.004, 1, "e3ddcb")
 
 
-def dormitory(group, places, wall, shelf):
-    """On the shelf over each bed a folded blanket and a cap, on its middle peg a towel. places are the middles of the beds, wall the y of the wall."""
-    room = Room(group, 0.0)
-    for k, x in enumerate(places):
-        room(folded, x + 0.12 + 0.012 * (-1) ** k, wall - 0.122, 1.5 * (-1) ** k, shelf, 0.36, 0.20, 0.105, "8f9598", 1 + k % 3)
-        room(folded, x + 0.12, wall - 0.120, -1.0, shelf + 0.106, 0.33, 0.185, 0.045, "e4dfd0", 4)
-        if k != 4:
-            room(cap, x - 0.195, wall - 0.125, 180 + 14 * (k % 3 - 1), shelf)
-        if k not in (2, 5):
-            room(towel, x + 0.2 * (k % 3 - 1), wall - 0.075, 0, shelf - 0.05, "e8e3d4", 1 + k % 3)
+def bedside(seed=1):
+    """A white cabinet beside a bed: a drawer, a door, a slab of marble, and what a man in bed keeps by him."""
+    k, rnd = Kit(), random.Random(seed)
+    w, d = 0.17, 0.16
+    look, brass, stone = white(), BRASS(), enamel("Cabinet marble", "d9d6cf", 0.10, 0.0, 0.3, 0.22, 0.5)
+    k.box(-w, w, -d, d, 0.13, 0.735, look, 0.004)
+    for x in (-w + 0.016, w - 0.016):
+        for y in (-d + 0.016, d - 0.016):
+            k.turned([(0, 0), (0.011, 0), (0.015, 0.13), (0, 0.13)], look, (x, y, 0), n=16)
+    k.box(-w - 0.010, w + 0.010, -d - 0.012, d + 0.004, 0.736, 0.754, stone, 0.004)
+    k.box(-w + 0.014, w - 0.014, -d - 0.008, -d + 0.004, 0.590, 0.715, look, 0.003)
+    k.box(-w + 0.014, w - 0.014, -d - 0.008, -d + 0.004, 0.150, 0.572, look, 0.003)
+    knob = [(0, 0), (0.006, 0), (0.006, 0.010), (0.012, 0.016), (0.012, 0.022), (0, 0.026)]
+    k.turned(knob, brass, (0, -d - 0.007, 0.652), (0, -1, 0), 20)
+    k.turned(knob, brass, (w - 0.040, -d - 0.007, 0.400), (0, -1, 0), 20)
+    # An enamelled mug with a blue rim, and for some of them a book.
+    x, y = rnd.uniform(-0.09, 0.09), rnd.uniform(0.0, 0.06)
+    blue = enamel("Enamel blue", "26406e", 0.05, 0, 0.3, 0.18)
+    k.turned([(0, 0.755), (0.036, 0.755), (0.040, 0.762), (0.040, 0.835), (0.037, 0.835), (0.037, 0.765), (0, 0.762)], look, (x, y, 0), n=40)
+    k.turned([(0.0405, 0.829), (0.0425, 0.834), (0.0405, 0.838), (0.0365, 0.837)], blue, (x, y, 0), n=40)
+    a = rnd.uniform(-0.6, 0.6)
+    k.tube(spline([(x + r * cos(a), y - r * sin(a), z) for r, z in ((0.040, 0.822), (0.062, 0.818), (0.066, 0.795), (0.056, 0.775), (0.040, 0.772))], 24), 0.0042, look, 8)
+    if seed % 3 != 0:
+        x, y, a = -x * 0.8, -0.075, rnd.uniform(-0.35, 0.35)
+        turn = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(a, 4, "Z")
+        k.box(-0.060, 0.060, -0.085, 0.085, 0.7550, 0.7575, dull("Cloth book " + "ab"[seed % 2], ("6d2f28", "3a4a5a")[seed % 2], 0.7, 0.08), 0.001, turn)
+        k.box(-0.057, 0.057, -0.082, 0.082, 0.7575, 0.7745, dull("Book pages", "d9cfb4", 0.9, 0.06), 0.001, turn)
+        k.box(-0.060, 0.060, -0.085, 0.085, 0.7745, 0.7770, dull("Cloth book " + "ab"[seed % 2], ("6d2f28", "3a4a5a")[seed % 2], 0.7, 0.08), 0.001, turn)
+    return k.object("Furniture and fittings • Bedside cabinet", 40)
+
+
+def folding_screen(leaves=3, wide=0.62, high=1.72, open_=13.0, seed=1):
+    """A ward screen: white cotton gathered on rods between enamelled tubes, its leaves a little folded so that it stands. Runs along x from the origin."""
+    k, rnd = Kit(), random.Random(seed)
+    tube, cotton_ = white(), canvas("Screen cotton", "f0ece1")
+    p, at = np.zeros(2), [np.zeros(2)]
+    for i in range(leaves):
+        a = radians(open_) * (1 if i % 2 == 0 else -1)
+        p = p + np.array((cos(a), sin(a))) * wide
+        at.append(p)
+    for i, (a, c) in enumerate(zip(at, at[1:])):
+        e = (c - a) / wide
+        n = np.array((-e[1], e[0]))
+        q = lambda s, z, o=0.0: (*(a + e * s + n * o), z)
+        g = 0.013
+        k.tube(spline([q(g, 0.02), q(g, high - 0.09), q(g + 0.02, high - 0.02), q(g + 0.09, high), q(wide - g - 0.09, high), q(wide - g - 0.02, high - 0.02), q(wide - g, high - 0.09), q(wide - g, 0.02)], 60), 0.0095, tube, 10)
+        for z in (0.17, high - 0.13):
+            k.tube([q(g, z), q(wide - g, z)], 0.005, tube, 8)
+        for s in (g, wide - g):
+            k.turned([(0, 0), (0.014, 0), (0.016, 0.012), (0.011, 0.026), (0, 0.026)], tube, q(s, 0), n=18)
+        f, h = rnd.uniform(0, 6), rnd.uniform(0, 6)
+        rows = []
+        for z in np.linspace(0.145, high - 0.105, 40):
+            t = (z - 0.145) / (high - 0.25)
+            amp = 0.0075 * (0.75 + 0.5 * sin(pi * t)) * (1 - 0.5 * exp(-((t - 0.985) / 0.02) ** 2))
+            rows.append([q(s, z, amp * sin(2 * pi * s / 0.037 + f + 0.6 * sin(3.1 * t + h) + 0.9 * sin(9 * s + h)) + 0.004 * sin(5 * s + 4 * t)) for s in np.linspace(g + 0.014, wide - g - 0.014, 190)])
+        k.grid(np.array(rows), cotton_)
+    return k.object("Furniture and fittings • Ward screen", 50)
+
+
+def fever_chart(seed=1):
+    """The card at the foot of a bed: squared paper on a black board, a line for the temperature. Faces -y, hangs from the origin."""
+    k, rnd = Kit(), random.Random(seed)
+    board, sheet, ink, red = enamel("Chart board", "1b1c1c", 0.06, 0, 0.3, 0.3), dull("Chart paper", "efe9d8", 0.9, 0.04), dull("Chart ink", "20242e", 0.8, 0.0), dull("Chart red", "96302a", 0.8, 0.0)
+    k.box(-0.105, 0.105, -0.004, 0.0, -0.275, 0.0, board, 0.0015)
+    k.box(-0.095, 0.095, -0.0052, -0.004, -0.262, -0.020, sheet)
+    k.box(-0.030, 0.030, -0.0085, -0.004, -0.026, -0.006, CHROME(), 0.002)
+    k.tube(spline([(0.0, -0.002, -0.002), (0.0, -0.008, 0.018), (0.0, 0.006, 0.028), (0.0, 0.016, 0.012)], 16), 0.0022, CHROME(), 6)
+    for i in range(12):
+        k.box(-0.085, 0.085, -0.00555, -0.0052, -0.245 + 0.0145 * i, -0.2446 + 0.0145 * i, ink)
+    for i in range(15):
+        k.box(-0.085 + 0.0121 * i, -0.0846 + 0.0121 * i, -0.00555, -0.0052, -0.245, -0.085, ink)
+    for i in range(3):
+        k.box(-0.085, rnd.uniform(-0.01, 0.07), -0.00555, -0.0052, -0.045 - 0.012 * i, -0.0435 - 0.012 * i, ink)
+    z, line = rnd.uniform(-0.20, -0.14), []
+    for i in range(9 + seed % 5):
+        line.append((-0.082 + 0.0121 * i, -0.0058, z))
+        z = min(-0.10, max(-0.235, z + rnd.uniform(-0.028, 0.024)))
+    k.tube(line, 0.0007, red, 5)
+    return k.object("Furniture and fittings • Fever chart", 35)
+
+
+def washing_stand():
+    """An enamelled basin in a ring on three legs, with a jug under it and a towel over the rail."""
+    k = Kit()
+    look, blue = white(), enamel("Enamel blue", "26406e", 0.05, 0, 0.3, 0.18)
+    ring = [(0.185 * cos(t), 0.185 * sin(t), 0.80) for t in np.linspace(0, 2 * pi, 49)[:-1]]
+    k.tube(ring, 0.007, look, 8, True)
+    for i in range(3):
+        t = radians(90 + 120 * i)
+        c, s = cos(t), sin(t)
+        k.tube(spline([(0.185 * c, 0.185 * s, 0.80), (0.180 * c, 0.180 * s, 0.55), (0.165 * c, 0.165 * s, 0.28), (0.215 * c, 0.215 * s, 0.01)], 30), 0.007, look, 8)
+    k.tube([(0.168 * cos(t), 0.168 * sin(t), 0.285) for t in np.linspace(0, 2 * pi, 49)[:-1]], 0.005, look, 8, True)
+    k.turned([(0, 0.288), (0.166, 0.288), (0.166, 0.293), (0, 0.293)], look, n=48)
+    k.turned([(0, 0.715), (0.085, 0.715), (0.150, 0.760), (0.188, 0.812), (0.212, 0.818), (0.213, 0.822), (0.186, 0.819), (0.146, 0.766), (0.083, 0.721), (0, 0.721)], look, n=72)
+    k.turned([(0.2115, 0.8165), (0.2145, 0.8195), (0.2115, 0.8230), (0.2085, 0.8220)], blue, n=72)
+    k.turned([(0, 0.294), (0.074, 0.294), (0.088, 0.330), (0.092, 0.400), (0.076, 0.480), (0.056, 0.530), (0.060, 0.575), (0.057, 0.575), (0.053, 0.530), (0, 0.45)], look, (0.01, 0.0, 0), n=56)
+    k.turned([(0.0585, 0.571), (0.0620, 0.5755), (0.0565, 0.5775)], blue, (0.01, 0.0, 0), n=56)
+    k.tube(spline([(0.066, 0, 0.555), (0.115, 0, 0.560), (0.142, 0, 0.500), (0.126, 0, 0.420), (0.098, 0, 0.385)], 30), 0.0065, look, 8)
+    return k.object("Furniture and fittings • Washing stand", 45)
+
+
+def ward(group, level, beds, wall, front):
+    """The sick bay of the barracks. beds are (x, y, turn) at their heads: six along the wall at y = wall, one alone behind a screen, three in the alcove. front is the window wall."""
+    room = Room(group, level)
+    row, alone, alcove = beds[:6], beds[6], beds[7:]
+    pitch = row[1][0] - row[0][0]
+    for k, (x, y, turn) in enumerate(row):
+        room(bedside, x + pitch / 2 + 0.006 * (-1) ** k, wall - 0.185, 1.2 * (-1) ** k, 0.0, 1 + k % 4)
+        room(fever_chart, x - 0.10 + 0.05 * (k % 3), y - 1.88 - 0.017, 0, 0.735, 1 + k)
+        if k in (1, 4):
+            room(towel, x + 0.27, y - 0.012, 0, 1.015, "e8e3d4", 1 + k % 3)
+    room(bedside, alone[0] + 0.10, alone[1] + 0.60, 90, 0.0, 3)
+    room(fever_chart, alone[0] + 1.88 + 0.017, alone[1], 90, 0.735, 8)
+    for k, (x, y, turn) in enumerate(alcove):
+        if k < 2:
+            room(bedside, x - 0.10, y - 0.60, 270, 0.0, 2 + k)
+        room(fever_chart, x - 1.88 - 0.017, y + 0.05, 270, 0.735, 9 + k)
+    # The two screens of the drawing: one keeps the door from the row, one the single bed from the door.
+    room(folding_screen, -10.05, wall - 0.06, 270, 0.0)
+    room(folding_screen, -11.93, front + 1.60, 0, 0.0, 3, 0.62, 1.72, 11.0, 2)
+    room(washing_stand, -8.42, front + 0.34, 20)
+    room(bench, -5.36, front + 0.24, 0, 0.0, 1.40, False)
 
 
 def barracks(group, level, south, north, seats, rooms):

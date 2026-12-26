@@ -368,9 +368,9 @@
     {"view": "windows", "alt": "Three pointed windows under one sill"},
     {"view": "wing", "alt": "The end wing with its triple windows"},
     {"view": "frieze", "alt": "The stepped corbels under the cornice"},
-    {"view": "dormitory", "alt": "A dormitory with beds along the wall"},
+    {"view": "dormitory", "alt": "The sick bay on the top floor, beds along the wall"},
     {"view": "corridor", "alt": "The corridor through the middle of the building"},
-    {"view": "beds", "alt": "Beds beside the dormitory windows"},
+    {"view": "beds", "alt": "White iron beds and bedside cabinets in the sick bay"},
     {"view": "plinth", "alt": "The rock-faced base and a stone ball by the door"},
     {"view": "end", "alt": "The end door with its fan of bars"},
     {"view": "air", "alt": "The barracks from above"}

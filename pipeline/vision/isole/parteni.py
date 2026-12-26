@@ -41,6 +41,11 @@ BRANCH = [(-68.10, 0.73), (-65.17, 0.20), (-62.19, 0.16), (-59.24, 0.61), (-56.4
           (-15.83, 17.40), (-12.92, 17.40), (-10.00, 17.40)]
 
 
+# Where the mines stand before the doors: five by three between the tracks, on a strip of cement
+PARK = {(i, j): (-42.6 + 1.45 * i, 4.55 + 1.45 * j) for i in range(5) for j in range(3)}
+STRIP = (-43.5, 3.65, -35.9, 8.35)
+
+
 def yard(x, y):
     """The yard's floor, falling to the south-west as the neck does."""
     return np.interp(y, [-26, -14, 0, 9, 26], [3.9, 4.0, 4.75, 5.55, 5.75]) + np.interp(x, [-120, -75, -35, 50, 100], [-2.9, -2.2, 0.0, 0.35, 1.2])
@@ -371,7 +376,16 @@ def scene(view=None):
     o = begin("Yard", **concrete(), rail=M.paint("Rail brown", "6a5646", 0.8, 0.3), worn=M.paint("Rail top", "8d8a84", 0.28, 0.95), ballast=M.surface("Ballast", "stadium_limestone_gravel_floor", "8a8071", 1.2, 1.6, 0.015, 1.4), opal=M.paint("Unlit glass", "dfe2dc", 0.15))
     drawn = [smooth(q, 0.35) for q in (RAIL, BRANCH)]
     main = track(o, RAIL, up, others=[drawn[1]], later=[False])
-    track(o, BRANCH, up, others=[drawn[0]], later=[True])
+    spur = track(o, BRANCH, up, others=[drawn[0]], later=[True])
+    # The strip the mines stand on, poured in bays that follow the fall of the yard
+    stand_up = lambda x, y: float(yard(x, y)) + 0.075
+    xs, ys = np.linspace(STRIP[0], STRIP[2], 4), np.linspace(STRIP[1], STRIP[3], 3)
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip(ys, ys[1:]):
+            top = [(x, y, stand_up(x, y)) for x, y in ((a + 0.008, c + 0.008), (b - 0.008, c + 0.008), (b - 0.008, d - 0.008), (a + 0.008, d - 0.008))]
+            o.plinth.face(top, "floor")
+            for q, w in zip(top, top[1:] + top[:1]):
+                o.walls.face([q, (q[0], q[1], q[2] - 0.4), (w[0], w[1], w[2] - 0.4), w], "floor")
     railhead(o, RAIL, up, 5)
     railhead(o, BRANCH, up, 9)
     for x, y in ((-22.0, -4.4), (-6.0, 5.9), (24.0, -2.6), (56.0, 6.0)):
@@ -382,13 +396,9 @@ def scene(view=None):
     fence(o, [(-80.5, -4.5), (-70, -24.5), (-30, -29.0), (30, -28), (62, -12), (91, -8)], high)
     s.put(end(o)[0])
     r = random.Random(41)
-    # Mines on their sinkers, drawn up in ranks before the doors
-    for i in range(7):
-        for j in range(3):
-            x, y = -48.5 + i * 1.75, 6.4 + j * 1.55 - 0.45 * (i > 3)
-            if x > -36.5 or (i, j) == (6, 2):
-                continue
-            lay(s, "primed" if (i, j) in ((5, 2), (6, 1), (6, 0)) else "mine", x + r.uniform(-0.05, 0.05), y + r.uniform(-0.05, 0.05), up(x, y) + 0.02, r.uniform(-4, 4) + 90)
+    # Mines on their sinkers, drawn up on a strip of cement between the two tracks, and none nearer to a track than a loaded truck needs
+    for (i, j), (x, y) in PARK.items():
+        lay(s, "primed" if i == 4 and j < 2 else "mine", x + r.uniform(-0.02, 0.02), y + r.uniform(-0.02, 0.02), stand_up(x, y), r.uniform(-1.5, 1.5) + 90)
     # The chain park: floats, chain, anchors and drums on the near side
     for i in range(9):
         for j in range(3):
@@ -403,8 +413,8 @@ def scene(view=None):
         lay(s, "anchor", -48.6 + i * 1.75, -10.6, up(-47, -10.6), 90 + r.uniform(-5, 5))
     for x, y, t in ((-42.2, -6.4, 14), (-40.6, -6.0, 8), (-41.3, -8.0, 95)):
         lay(s, "drum", x, y, up(x, y) - 0.01, t)
-    for x, load, seed in ((-49.0, 0, 3), (-46.4, 0, 5), (14.0, 1, 7)):
-        stand = pose(*main, main[0][int(np.abs(main[0][:, 0] - x).argmin())])
+    for line, x, load, seed in ((main, -49.0, 0, 3), (main, -46.4, 0, 5), (main, 14.0, 1, 7), (spur, -46.8, 0, 9), (spur, -44.9, 0, 11), (spur, -43.0, 0, 13)):
+        stand = pose(*line, line[0][int(np.abs(line[0][:, 0] - x).argmin())])
         s.put(wagon(load, seed)[0], pose=stand)
         if not load:                                         # a mine on the boards of the truck
             lay(s, "mine", 0, 0, 0.492, on=stand)

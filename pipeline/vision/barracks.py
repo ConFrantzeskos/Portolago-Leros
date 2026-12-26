@@ -5,7 +5,9 @@ What governs each part
 * The sheets "Progetto per la costruzione di una Caserma Marinai, Base Navale di Portolago - Lero", facade and second
   floor, 1:100, by the Genio della Marina (Martinoli and Perotti 1999, p. 243). They give the division into wings and a
   centre with a full second storey under the same frieze, the depth of the setback, the
-  corridor through the middle, and a dormitory drawn with a row of beds against the corridor wall.
+  corridor through the middle, and the second floor as the sick bay: the legend, read from the library's full scan, has "Infermeria per
+  7 letti" (22) and "Infermeria per 3 letti" (2), rooms for the doctors, for dressings, for the orderlies and for petty officers. The ten beds
+  and two screens are drawn, and stand here where they are drawn.
 * The building as it stands: a frontal photograph (Politecnico di Torino thesis 16504, PDF page 66) measured at
   62.7 px to the metre, three photographs of the end and the front (2010), and p. 243 of the book. They give what
   was really built: single windows in the centre, triple windows in the wings, a pair over the door and on the end walls,
@@ -44,6 +46,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
+import bedding
 from kit import Body, Path, arch, pieces
 import materials as M
 import rooms as R
@@ -87,7 +90,7 @@ VIEWS = dict(
     end=dict(_am, at=(43.0, 6.0, 1.65), to=(30.6, 7.7, 4.6), lens=32, hour=7.75),
     corridor=dict(_am, at=(10.4, 7.30, 2.38), to=(30.0, 7.62, 2.12), lens=26, stops=2.8, day="1939-02-10", hour=11.0),
     dormitory=dict(_am, at=(-2.75, 2.35, 13.0), to=(-10.2, 5.2, 12.55), lens=22, stops=1.9, day="1939-02-10", hour=12.25),
-    beds=dict(_am, at=(-10.6, 2.6, 12.75), to=(-5.2, 5.4, 12.2), lens=28, stops=1.9, day="1939-02-10", hour=12.25),
+    beds=dict(_am, at=(-9.75, 2.25, 12.95), to=(-4.4, 5.2, 12.15), lens=26, stops=1.9, day="1939-02-10", hour=12.25),
     back=dict(_am, at=(38.0, 62.0, 4.2), to=(2.0, 14.7, 7.4), lens=30, hour=17.6, day="1938-06-10"),
     # The camera of the parade photograph, solved, falls inside house no. 29 (gonia.py) at the height of its upper windows, so the photographer probably stood at one.
     # Ours stands 7.55 m further on, just outside that wall, with the lens shortened to match.
@@ -107,7 +110,7 @@ SHOTS = [
     dict(shot="barracks-4-corridor", site="barracks", light=dict(day="1939-02-10", hour=11.0, sky="blue", exposure=2.8), keys=[
         (0, (4.0, 7.35, 2.4), (30.0, 7.6, 2.15), 26), (4.5, (8.0, 7.35, 2.4), (30.0, 7.6, 2.15), 26), (9, (12.0, 7.38, 2.4), (30.0, 7.6, 2.15), 26)]),
     dict(shot="barracks-5-dormitory", site="barracks", light=dict(day="1939-02-10", hour=12.25, sky="blue", exposure=1.9), keys=[
-        (0, (-2.8, 2.5, 13.05), (-9.0, 5.1, 12.5), 24), (4.5, (-4.6, 2.55, 13.05), (-10.6, 4.4, 12.6), 24), (9, (-6.4, 2.6, 13.05), (-11.2, 2.2, 13.2), 24)]),
+        (0, (-2.75, 2.35, 13.0), (-10.2, 5.2, 12.55), 22), (9, (-3.85, 2.45, 13.0), (-11.2, 5.2, 12.55), 22)]),
 ]
 
 
@@ -126,7 +129,7 @@ def palette():
         door=M.paint("Barracks doors", "2f4136", 0.3),
         iron=M.paint("Barracks iron", "1d2022", 0.45, 0.4),
         brass=M.paint("Barracks brass", "a88746", 0.3, 0.9),
-        milk=R.opal("Barracks lit globe"),
+        milk=M.paint("Barracks opal globe", "f4f0e4", 0.14),
         glass=M.glass(),
         roof=M.roofing("Barracks roof screed"),
         hall=R.octagon("Corridor tile"),
@@ -135,8 +138,10 @@ def palette():
         dado=R.oil("Barrack dado", "b7c9b4"),
         stripe=M.paint("Dado line", "2f4a40", 0.4),
         cloth=M.plaster("Barrack curtains", "ece6d6", 0.95, 0.3, 0),
-        linen=M.plaster("Barrack linen", "ebe6da", 0.95, 0.4, 0),
-        blanket=M.plaster("Navy blanket", "8f9598", 0.98, 0.7, 0),
+        linen=bedding.cotton("Barrack linen", "f1ede3"),
+        blanket=bedding.wool("Navy blanket", "858c90"),
+        cover=bedding.cotton("Ward cover", "ece9df"),
+        bed=M.paint("Bed enamel", "e6e3d8", 0.32),
         ledger=M.paint("Bound register", "4b3a2c", 0.7),
         paper=M.plaster("Register paper", "ddd3b8", 0.95, 0.2, 0),
         mast=M.paint("Mast paint", "e2ddcf", 0.35),
@@ -588,7 +593,7 @@ def roof_storey(group, rnd):
 
 
 def interiors(b, up, wood, panes, iron, upwood, floors):
-    """The corridor from end to end, rooms on either side of it, and the second-floor dormitory of the 1929 plan."""
+    """The corridor from end to end, rooms on either side of it, and the second-floor sick bay of the 1929 plan."""
     outline = Polygon(RING)
     inside = outline.buffer(-T, join_style=2)
     y0, y1, w = 6.24, 8.84, 0.40
@@ -671,62 +676,54 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
     for x in (-12, -5.2, 5.2, 12):
         globe(b, x, 3.7, C1, 1.3, 0.14)
 
-    # Second floor: the dormitory in front of the corridor, beds with their heads to the corridor wall.
+    # Second floor: the sick bay in front of the corridor, set out as the sheet of 1929 draws it. Its beds are 77 cm wide and stand 1.264 m from
+    # middle to middle, so half a metre lies between them, as the Enciclopedia Italiana gives it for barracks (s.v. Caserma, 1931).
     deck = box(-X1, SET, X1, BACK).buffer(-T, join_style=2)
-    dorm = box(-11.55, 0, -2.25, y0 - w)
-    front = [box(-99, 0, -11.75, y0 - w), dorm, box(-2.05, 0, 2.05, y0 - w), box(2.25, 0, 8.45, y0 - w), box(8.65, 0, 99, y0 - w)]
+    ward, alcove = box(-11.98, 0, -2.13, y0 - w), box(-1.79, 0, 1.88, y0 - w)
+    front = [box(-99, 0, -13.45, y0 - w), box(-13.25, 0, -12.18, y0 - w), ward, alcove, box(2.25, 0, 8.45, y0 - w), box(8.65, 0, 99, y0 - w)]
     rest = [box(a + 0.1, y1 + w, c - 0.1, 99) for a, c in zip([-99, -9.2, -3.0, 3.0, 9.2], [-9.2, -3.0, 3.0, 9.2, 99])]
     across = box(-99, y0, 99, y1)
-    ways = [way(x, y0 - w) for x in (-13.2, -10.6, 0.0, 5.2, 12.0)] + [way(x, y1) for x in (-12.4, -6.0, 0.0, 6.0, 12.4)]
+    gate = box(-2.18, 1.86, -1.74, 2.96)
+    ways = [way(x, y0 - w) for x in (-14.25, -12.72, -10.81, -0.98, 5.2, 12.0)] + [way(x, y1) for x in (-12.4, -6.0, 0.0, 6.0, 12.4)] + [gate]
     poche(up, deck, [r.intersection(deck) for r in front + rest + [across]], ways, F2, C2, F2 + 2.65)
     up.slab(deck.buffer(0.001), 11.405, F2 - 0.02, "inside")
     # Cement tiles with a dark margin, as in the corridor below. Tiles upstairs are inferred.
     x0, x1 = -X1 + T, X1 - T
-    middle = box(-11.55, SET + T, -2.25, y0 - w).buffer(-0.40, join_style=2)
+    middle = unary_union([box(a, SET + T, c, y0 - w).buffer(-0.40, join_style=2) for a, c in ((-11.98, -2.13), (-1.79, 1.88))])
     up.slab(box(x0, SET + T, x1, BACK - T).difference(middle.buffer(0.20, join_style=2)), F2 - 0.02, F2, "hall")
     up.slab(middle.buffer(0.20, join_style=2).difference(middle), F2 - 0.02, F2, "border")
     up.slab(middle, F2 - 0.02, F2, "hall")
     up.slab(deck.buffer(0.001), C2, 16.35, "roof", under="inside")
-    for x in (-9.2, -4.6, 4.0, 9.0):
+    for x in (-8.60, -5.36, 4.0, 9.0):
         up.slab(box(x - 0.15, SET + T + 0.001, x + 0.15, y0 - w - 0.001), C2 - 0.30, C2 - 0.001, "inside")
-    # The corridor wall, read from the room, west to east.
-    heads = Path.poly([(-11.55, y0 - w), (-2.25, y0 - w)])
-    s = -10.6 + 11.55
-    for a, c in ((0, s - 0.60), (s + 0.60, heads.length)):
-        up.block(heads, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
-        up.block(heads, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
-        up.block(heads, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
-    flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.516, F2 - 1, s + 0.516, F2 + 2.646)), 0.022, -0.02, "door")
-    door_leaf(upwood, heads, s - 0.515, s + 0.515, F2 + 0.01, F2 + 2.645, -0.05, [(0.5, 0.15, 0.66, 0.18), (0.5, 0.42, 0.66, 0.26), (0.5, 0.77, 0.66, 0.34)])
-    handle(up, heads, s + 0.44, F2 + 1.03, -0.024, -1)
-    for x, k in ((-11.55, 1), (-2.25, -1)):
-        q = Path.poly([(x, SET + T), (x, y0 - w)] if k > 0 else [(x, y0 - w), (x, SET + T)])
-        up.block(q, 0, q.length, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
-        up.block(q, 0, q.length, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
-        up.block(q, 0, q.length, F2, F2 + 0.14, 0.018, -0.02, "oak")
-    for k in range(7):
-        x = -9.25 + 1.02 * k
-        bed(up, x, y0 - w - 0.05, F2, 180, k)
-        # A shelf with pegs over each bed, and a kit chest at its foot.
-        a = x + 11.55
-        up.block(heads, a - 0.34, a + 0.34, F2 + 1.70, F2 + 1.725, 0.24, 0.0, "oak")
-        up.block(heads, a - 0.34, a + 0.34, F2 + 1.60, F2 + 1.70, 0.02, 0.0, "oak")
-        for j in (-0.30, 0.27):
-            up.block(heads, a + j, a + j + 0.03, F2 + 1.52, F2 + 1.70, 0.12, 0.0, "oak")
-        for j in (-0.2, 0, 0.2):
-            up.tube([heads.map(a + j, F2 + 1.65, 0.01), heads.map(a + j, F2 + 1.65, 0.07), heads.map(a + j, F2 + 1.68, 0.09)], 0.009, "oak", 8)
-        y = y0 - w - 2.44
-        up.slab(box(x - 0.36, y, x + 0.36, y + 0.36), F2 + 0.001, F2 + 0.362, "oak")
-        up.slab(box(x - 0.375, y - 0.012, x + 0.375, y + 0.372), F2 + 0.362, F2 + 0.392, "oak")
-        up.slab(box(x - 0.03, y - 0.022, x + 0.03, y - 0.012), F2 + 0.30, F2 + 0.37, "brass")
-    arredi.dormitory(up.collection, [-9.25 + 1.02 * k for k in range(7)], y0 - w, F2 + 1.7255)
-    for x in (-8.9, -4.9):
+
+    # Oil paint to the height of a shoulder with a dark line over it, and a skirting, on every wall that has no window.
+    def lined(points, gaps=()):
+        q = Path.poly(points)
+        edges = [0] + [e for g in gaps for e in g] + [q.length]
+        for a, c in zip(edges[::2], edges[1::2]):
+            up.block(q, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
+            up.block(q, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
+            up.block(q, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
+        return q
+    top, sill = y0 - w, SET + T
+    for a, c, x in ((-11.98, -2.13, -10.81), (-1.79, 1.88, -0.98)):
+        s = x - a
+        heads = lined([(a, top), (c, top)], [(s - 0.60, s + 0.60)])
+        flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.516, F2 - 1, s + 0.516, F2 + 2.646)), 0.022, -0.02, "door")
+        door_leaf(upwood, heads, s - 0.515, s + 0.515, F2 + 0.01, F2 + 2.645, -0.05, [(0.5, 0.15, 0.66, 0.18), (0.5, 0.42, 0.66, 0.26), (0.5, 0.77, 0.66, 0.34)])
+        handle(up, heads, s + 0.44, F2 + 1.03, -0.024, -1)
+    lined([(-11.98, sill), (-11.98, top)])
+    lined([(-2.13, top), (-2.13, sill)], [(top - gate.bounds[3], top - gate.bounds[1])])
+    lined([(-1.79, sill), (-1.79, top)], [(gate.bounds[1] - sill, gate.bounds[3] - sill)])
+    lined([(1.88, top), (1.88, sill)])
+    # Six beds in the row, one by itself behind a screen, three in the alcove.
+    beds = [(-9.26 + 1.264 * k, top - 0.09, 180) for k in range(6)] + [(-11.98 + 0.09, sill + 0.80, -90)] + [(1.88 - 0.09, top - 0.95 - 1.20 * k, 90) for k in range(3)]
+    for k, (x, y, turn) in enumerate(beds):
+        bed(up, x, y, F2, turn, k, "cover", 0.77, 1.88, "bed", "blanket")
+    arredi.ward(up.collection, F2, beds, top, sill)
+    for x in (-8.60 + 1.62, -3.75, 0.05):
         globe(up, x, 3.6, C2, 1.35, 0.15)
-    up.slab(box(-3.35, 1.72, -2.45, 2.12), F2 + 0.70, F2 + 0.73, "oak")
-    for x in (-3.30, -2.54):
-        for y in (1.76, 2.04):
-            up.slab(box(x, y, x + 0.04, y + 0.04), F2, F2 + 0.70, "oak")
-    up.turned(-2.9, 1.92, [(0, F2 + 0.731), (0.13, F2 + 0.731), (0.19, F2 + 0.80), (0.20, F2 + 0.85), (0.19, F2 + 0.85), (0.12, F2 + 0.745), (0, F2 + 0.745)], "dress", 28)
 
 
 def forecourt(b, wood, iron, centre, F, west, east, C, E, back):

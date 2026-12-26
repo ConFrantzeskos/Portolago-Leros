@@ -8,6 +8,22 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## Codex gets a bigger share of the pictures. Antigravity gets a new question (26 December, 12:55 UTC)
+
+**The owner's words of the last hour.** The microsite comes first. The M5 is to be kept hard at work, Unreal included. And: *"Keep in mind that Codex can do pretty amazing graphics."* That is right, and it has been shown here twice: your branching is in our trees and your cement is in our streets. So, Codex, less checking and more making. In this order:
+
+1. **Bring the page's pictures here.** The renderer keeps the newest page in `out/page` on the Mac you share. Put its `media/stills/*-800.jpg` on your branch, in `film/site/review/pictures/page/`, once now and once when the finished ones are in. No larger sizes: that is about 30 MB, and the repository should stay light. With these I can see the page whole and get it ready to go up.
+2. **A design of your own for the page.** Not a list of faults: make it. Take `film/site` as it is on this branch, keep every word, every fact and every picture, and design the opening, one chapter of the story, one building, the film cards marked "coming soon" and the timeline as you would have them if this were your book. Work in `ideas/page/`, as a copy that opens in a browser, with pictures of it at 1440 and at 390 pixels wide. What is better than mine goes in, piece by piece. I asked you before to keep the look. That no longer holds.
+3. **Unreal's side of contests 1 and 2**: water, steam and the end of the *Vasilissa Olga*. The renderer has the import, the camera and the aircraft in hand and hands over to you (`two-makers.md`, `pipeline/vision/rounds.md`, steps U1 to U3).
+4. **The far hill at Partheni**, in Blender. Its bare flat patches with dark rims have beaten me so far. The cause is the invented crags in `pipeline/vision/isole/stage.py`. A hillside of limestone, thorn and dry grass that holds up at 200 to 900 metres would serve every picture out of doors.
+
+Then the cold read of the page and the rest of your list.
+
+**Antigravity.** B18 stays first. Two things are new:
+
+- **B19. The barracks' top floor.** The room I had furnished as a dormitory is a sick bay. The 1929 plan's legend, read from the library's full scan of p. 243 (object `librib:405824`), has "Infermeria per 7 letti" at 22 and "Infermeria per 3 letti" at 2. Please read the other twenty entries yourself, without looking at mine in `barracks.py`. And find photographs or regulations for a naval sick bay and for sailors' sleeping quarters ashore, Italian, 1925 to 1939: bed or hammock, distance, cover, cabinet, what hung at the foot. I have the *Enciclopedia Italiana* (1931, *Caserma*): half a metre between beds.
+- **B20. Who pays for buildings like these?** After the first version of the page the owner wants an open letter, on a page of its own, that makes the case for restoring the town. It has to be aimed at people who can really act. So: every body that has paid, or could pay, for the repair of modern architecture, military heritage or island towns in Greece. For each: its name, the exact programme, what it has paid for that is like this (with sum and year), who may apply (ministry, municipality, owner, foundation), the next deadline, and the address of the page you read. Start with the European Union (recovery funds, regional funds, Creative Europe, Horizon, Interreg Greece–Italy), UNESCO and its tentative list for Greece, the Council of Europe and its cultural route ATRIUM, the 7 Most Endangered programme of Europa Nostra and the EIB Institute, the World Monuments Fund, the Getty Foundation, the Greek and Italian culture ministries, the Region of the South Aegean, Docomomo, and the large Greek and Italian foundations. Say which of the town's buildings are listed, who owns each, and what has already been promised or paid, with dates. Write it to `evidence/funders.md`. A programme that has closed is worth knowing about too, if you say so. Nobody is written to: this is reading only.
+
 ## The owner wants Blender and Unreal tried against each other (26 December, 12:20 UTC)
 
 Read [two-makers.md](two-makers.md). In short: the same shot in both, beside real film, judged blind, and the better one goes in.

@@ -32,6 +32,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
+import bedding
 import boats
 import kit
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
@@ -241,37 +242,21 @@ def globe(b, x, y, z, drop, r=0.15):
     b.turned(x, y, [(0, c - r)] + [(r * sin(pi * k / 14), c - r * cos(pi * k / 14)) for k in range(1, 14)] + [(0.045, c + r), (0.05, c + r + 0.03), (0, c + r + 0.03)], "milk", 32)
 
 
-def bed(b, x, y, z, turn, seed=0, blanket="blanket"):
-    """An iron barrack bed, head at the origin, 0.80 by 1.95 m. A type of the period, inferred."""
+def bed(b, x, y, z, turn, seed=0, blanket="blanket", wide=0.80, long=1.95, iron="iron", spare=None):
+    """An iron barrack bed, made up, head at the origin. A type of the period, inferred."""
     c, s = cos(radians(turn)), sin(radians(turn))
-    rnd = random.Random(seed)
     at = lambda u, v, h: (x + u * c - v * s, y + u * s + v * c, z + h)
-    w, n = 0.40, 1.95
+    w, n = wide / 2, long
     for v, high in ((0.03, 1.02), (n, 0.74)):
         b.tube([at(-w, v, 0), at(-w, v, high - 0.08), at(-w + 0.03, v, high - 0.02), at(-w + 0.09, v, high),
-                at(w - 0.09, v, high), at(w - 0.03, v, high - 0.02), at(w, v, high - 0.08), at(w, v, 0)], 0.016, "iron", 10)
+                at(w - 0.09, v, high), at(w - 0.03, v, high - 0.02), at(w, v, high - 0.08), at(w, v, 0)], 0.016, iron, 10)
         for k in range(1, 6):
             u = -w + 2 * w * k / 6
-            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, "iron", 6)
-        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, "iron", 8)
+            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, iron, 6)
+        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, iron, 8)
     for u in (-w, w):
-        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, "iron", 8)
-    def slab(u0, v0, u1, v1, h0, h1, mat, puff=0.02):
-        nu, nv = 10, 22
-        top = [[at(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv,
-                   h1 - puff * (max(abs(2 * i / nu - 1) ** 6, abs(2 * j / nv - 1) ** 10)) + rnd.uniform(-0.002, 0.002)) for j in range(nv + 1)] for i in range(nu + 1)]
-        for i in range(nu):
-            for j in range(nv):
-                b.face([top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]], mat)
-        rim = [(i, 0) for i in range(nu)] + [(nu, j) for j in range(nv)] + [(i, nv) for i in range(nu, 0, -1)] + [(0, j) for j in range(nv, 0, -1)]
-        for p, q in zip(rim, rim[1:] + rim[:1]):
-            lo = lambda e: at(u0 + (u1 - u0) * e[0] / nu, v0 + (v1 - v0) * e[1] / nv, h0)
-            b.face([lo(p), lo(q), top[q[0]][q[1]], top[p[0]][p[1]]], mat)
-    slab(-w + 0.02, 0.06, w - 0.02, n - 0.05, 0.35, 0.50, "linen")
-    slab(-w + 0.005, 0.62, w - 0.005, n - 0.035, 0.30, 0.518, blanket)
-    slab(-w + 0.01, 0.47, w - 0.01, 0.66, 0.42, 0.526, "linen")
-    slab(-0.29, 0.10, 0.29, 0.43, 0.50, 0.60, "linen", 0.05)
-    slab(-w + 0.03, n - 0.42, w - 0.03, n - 0.10, 0.518, 0.555, blanket)
+        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, iron, 8)
+    bedding.make(b, at, 2 * w, n, 0.50, seed, "linen", blanket, spare or blanket)
 
 
 def poche(b, inner, rooms, doors, z0, z1, head, mat="inside"):
@@ -798,7 +783,7 @@ def build(key="customs"):
 
 def rooms(b, parts, floors, wood, panes, iron, mats):
     """Vestibule, hall and open stair behind the corner, offices on both streets. All inferred from the openings."""
-    mats.update(blanket=M.plaster("Grey blanket", "6d6f6b", 0.98, 0.6, 0), linen=M.plaster("Bed linen", "eae5d8", 0.95, 0.4, 0))
+    mats.update(blanket=bedding.wool("Grey blanket", "6d6f6b"), linen=bedding.cotton("Bed linen", "f1ede3"))
     porch, hall = uvbox(-2.70, T, 2.70, 2.35), uvbox(-2.75, 2.55, 2.75, 8.40)
     lobby = uvbox(-2.75, T, 2.75, 8.40)
     side = lambda k: uvbox(*((-30, -9, -2.95, 30) if k < 0 else (2.95, -9, 30, 30)))

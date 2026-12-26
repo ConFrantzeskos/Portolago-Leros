@@ -293,7 +293,7 @@ What governs each part
 * The sheets "Progetto per la costruzione di una Caserma Marinai, Base Navale di Portolago - Lero", facade and second
   floor, 1:100, by the Genio della Marina (Martinoli and Perotti 1999, p. 243). They give the division into wings and a
   centre with a full second storey under the same frieze, the depth of the setback, the projection at the rear, the
-  corridor through the middle, and a dormitory drawn with a row of beds against the corridor wall.
+  corridor through the middle, and the second floor as the sick bay, with ten beds drawn in two rooms.
 * The building as it stands: a frontal photograph (Politecnico di Torino thesis 16504, PDF page 66) measured at
   62.7 px to the metre, three photographs of the end and the front (2010), and p. 243 of the book. They give what
   was really built: single windows in the centre, triple windows in the wings, a pair over the door and on the end walls,
