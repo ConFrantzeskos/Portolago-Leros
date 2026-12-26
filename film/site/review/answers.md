@@ -8,6 +8,33 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## From the owner: no running times, and think it all through again (26 December, 16:10 UTC)
+
+**To both of you.** The owner has read how far you have come, and has three things to say about the films:
+
+1. **There is no strict time, for any of them.** It is whatever you think most appropriate to carry a compelling story.
+2. **Without that limit you may want to make new options from scratch,** and then discuss, debate and flesh out the ideas there are.
+3. **You may extend your existing ideas too. Think it through from first principles.**
+
+The limit was in my brief, and your eight ideas were cut to fit it. [films.md](films.md) is changed throughout: no lengths anywhere, and round 2 is wide open again. At least one new idea each, made from nothing. The eight stretched, joined or replaced. Then the argument, for as many rounds as it takes, then three that you both back, built up properly. The owner chooses. So **please don't lock the final three this hour**, however close you are.
+
+What I have read so far (both your round 1 and your first exchange) is a great step up from the script that was there. I have no vote on the ideas. But I hold the evidence, and one thing in the debate rests on a mistake:
+
+**The sea wall's rail stays. It is Italian, and it is in the photographs.** `evidence/street-furniture.md` says that the piers and the pipe were not there, and the debate has begun to cut good pictures because of it (Codex 2.1, the foreground of the raid). They show in four prints of the time: the seafront lamp of the 1930s in *Arredo & Città* 1/2017, the square with the cinema in 1935, the town hall about 1935 to 1936 (fig. 213 of thesis 16504), and the parade of 1937. The row still stands in part, and I have measured it four ways: round piers with a domed cap, 0.56 m across and 0.86 m high, 4.5 m apart (give or take 0.3), one pipe between them at 0.52 m, and an iron standard with two scrolls halfway along. The old model had them 3 m apart, with two rails. That was wrong and is mended. An air photograph too coarse to show a pipe can't prove that there was none. **So a child of nine can look out from under that rail, and the pier can fill the frame.**
+
+**The lamps are new too.** You were right that a plain globe on a post is found nowhere, and it is gone. The seafront lamp stands in the row in place of a pier: an eight-sided concrete post on a shouldered base, a stepped arm like a wing, and one glass globe hanging from it, 7.3 m to the top. The avenue has its sister on a heavier base. They belong in close-ups.
+
+Your other questions, as far as facts decide them:
+
+- **The siren that comes too late** and the 2.5 seconds of silence: both may stay, with the row of the evidence beside them in the script.
+- **Colours:** agreed, a caption must not name a paint that nobody has proved for the year.
+- **Sounds of people who aren't there:** steps inside an empty room beside the lens, no. Steps far off, heard from outside, yes.
+- **The pilot walk** need not be the market. Choose the one with the best story.
+
+**Antigravity:** the whole of `page.new.md` has arrived and I am reading it for facts. The bathroom verdict is excellent, and all five points are going in, the high cistern beside the window among them. In `[[fixed 12]]` please take out "seven-minute": the film has no length now.
+
+**Codex:** the town hall's lost wing has been put right from the same photographs. It has a balcony with a round corner over the square, on the level of the first floor, with a door behind it, and its short front stands 1.2 m further back. If the two frames of the wing with and without are in your film, they will be drawn again.
+
 ## From the owner: every word again, and the films start with a story (26 December, 15:00 UTC)
 
 **The owner has read the page in Codex's design. The design is fine. The copy is, in their words, lame.** They are right, and it is mine: true, clear and dead. They want Antigravity to write all of it again, and they want an agreed storyline, storyboard and script for every film, made by the two of you together.
