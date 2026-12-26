@@ -69,6 +69,10 @@ SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), t
 # The bed drawn beside the front in the navy's bird's-eye view. Its twin on the west made way for the store.
 GARDENS = {"barracks": [[(36.0, -7.0), (54.0, -7.0), (54.0, 3.0), (36.0, 3.0)], [(-46.0, -7.0), (-36.0, -7.0), (-36.0, 1.0), (-46.0, 1.0)]]}
 
+# Six small trees along the front, as on the navy's plan drawn after 1934. The colour slide of 1944 still shows two of them, west of the door and nine metres
+# apart. The plan has them four to six metres from the wall, the slide one to two; three is between. What kind they were is not known.
+SHRUBS = {"barracks": [("young", x, -3.0, high) for x, high in ((-24.6, 3.1), (-15.6, 3.5), (-6.8, 2.7), (6.8, 3.2), (17.0, 2.9), (25.5, 3.4))]}
+
 _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
 VIEWS = dict(
     front=dict(_am, at=(0.0, -33.5, 1.7), to=(0.0, 0, 6.6), lens=24),
@@ -121,7 +125,7 @@ def palette():
         brass=M.paint("Barracks brass", "a88746", 0.3, 0.9),
         milk=R.opal("Barracks lit globe"),
         glass=M.glass(),
-        roof=M.surface("Barracks roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Barracks roof screed"),
         hall=R.octagon("Corridor tile"),
         border=R.terrazzo("Corridor border", R.BLACKS, 0.20, 0.006, 0.2),
         oak=R.veneer("Barrack oak", "a47b4e", 0.34),

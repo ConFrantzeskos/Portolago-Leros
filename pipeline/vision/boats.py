@@ -122,8 +122,8 @@ class Shell:
 HULL, TRIM, BOTTOM, INSIDE, WOOD, ROPE, CLOTH, DARK = range(8)
 
 
-def build(name, long, wide, coat, decked=False, seed=1):
-    """One boat, bow towards +x. The waterline is at z = 0."""
+def build(name, long, wide, coat, decked=False, seed=1, stowed=False):
+    """One boat, bow towards +x. The waterline is at z = 0. stowed: laid up ashore, with its oars and ropes taken out and its keel to be seen."""
     r, s = random.Random(seed), Shell()
     draft, rail = 0.11 * wide + 0.10, 0.30 * wide
     u = np.linspace(-1, 1, 41)
@@ -170,19 +170,21 @@ def build(name, long, wide, coat, decked=False, seed=1):
         i = int(np.argmin(np.abs(u - q * 2)))
         for m in (np.array([1, 1, 1]), mirror):
             s.bar((inner[2:, i] * m), 0.028, 0.022, INSIDE, up=Vector((1, 0, 0)))
+    if stowed:
+        s.bar([(a, 0, b - 0.022) for a, b in zip(x[2:-2], keel[2:-2])], 0.045, 0.06, BOTTOM)
     if not decked:
         for q in (-0.30, -0.02, 0.24):
             at = q * long
             w = width_at(at)
             z = float(np.interp(at, x, sheer)) - 0.17
             s.bar([(at, -w, z), (at, w, z)], 0.24, 0.03, WOOD, up=Vector((0, 0, 1)))
-        for side in (1, -1):
+        for side in () if stowed else (1, -1):
             y = side * 0.13 * wide
             a, b = Vector((-0.30 * long, y, rail - 0.10)), Vector((0.24 * long, y * 1.5, rail + 0.10))
             s.rod(a, b, 0.024, 0.020, WOOD)
             s.bar([b, b + (b - a).normalized() * 0.55], 0.12, 0.014, WOOD)
         # Coiled rope and a basket's worth of net in the bow.
-        for k in range(5):
+        for k in range(0 if stowed else 5):
             c, q = Vector((0.36 * long, 0.02, floor + 0.05 + 0.028 * k)), 0.13 - 0.006 * k
             for i in range(14):
                 a, b = 2 * pi * i / 14, 2 * pi * (i + 1) / 14
@@ -247,6 +249,16 @@ def ring(at, towards, group):
 
 
 SORTS = [("varka", 4.6, 1.72, 0, False), ("skiff", 3.9, 1.50, 1, False), ("blue", 5.2, 1.85, 2, False), ("caique", 7.8, 2.65, 3, True), ("sakoleva", 9.6, 3.10, 0, True), ("ochre", 4.4, 1.62, 4, False)]
+
+
+def ashore(name, group, x, y, z, way, long, wide, coat, over=False, lean=0.0):
+    """Lay a small boat up on land, upright on its keel or, with over, turned bottom up on its rail. z is the ground, way where the bow points."""
+    o = bpy.data.objects.new(f"Boat ashore {name}", build(name, long, wide, COATS[coat], False, 7, True))
+    group.objects.link(o)
+    turn = Matrix.Rotation(way, 4, "Z") @ Matrix.Rotation((pi if over else 0) + lean, 4, "X")
+    foot = min((turn @ v.co).z for v in o.data.vertices)
+    o.matrix_world = Matrix.Translation((x, y, z - foot)) @ turn
+    return o
 
 
 def fleet(places, sea, group, seed=9):

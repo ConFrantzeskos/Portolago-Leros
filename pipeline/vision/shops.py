@@ -14,6 +14,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+import labels
 import materials as M
 import rooms as R
 
@@ -42,6 +43,7 @@ class Store:
         self.o, self.a, self.b = origin, along, back
         self.v, self.f, self.m, self.s, self.slots, self.n = [], [], [], [], [], 0
         self.frames, self.lift = [], 0.0
+        self.prints = []        # (first corner, places on the sheet of labels)
 
     @contextmanager
     def at(self, x, y, turn=0.0):
@@ -62,6 +64,25 @@ class Store:
         self.m += [self.slots.index(mat)] * len(f)
         self.s += [smooth] * len(f)
         self.n += len(v)
+
+    def label(self, kind, x0, x1, y, z0, z1):
+        """A printed label on a flat front."""
+        a, b, c, d = labels.at(kind, self.pick(x0, z0))
+        self.prints.append((self.n, [(a, b), (c, b), (c, d), (a, d)]))
+        self.add([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], [(0, 1, 2, 3)], "print", False)
+
+    def wrap(self, kind, x, y, z, profile, z0, z1, k=1.0, arc=2.3, steps=9):
+        """A printed label round the front of something turned, following its profile between two heights."""
+        a, b, c, d = labels.at(kind, self.pick(x, z))
+        r = [k * float(np.interp(h, [q[1] for q in profile[1:-1]], [q[0] for q in profile[1:-1]])) + 0.0007 for h in (z0, z1)]
+        turn = [arc * (i / steps - 0.5) for i in range(steps + 1)]
+        self.prints.append((self.n, [(a + (c - a) * i / steps, v) for v in (b, d) for i in range(steps + 1)]))
+        self.add([(x + s * sin(q), y - s * cos(q), z + h * k) for s, h in zip(r, (z0, z1)) for q in turn], [(i, i + 1, i + steps + 2, i + steps + 1) for i in range(steps)], "print", True)
+
+    @staticmethod
+    def pick(x, z):
+        """Which label. It hangs on the place alone, so that nothing else in the shop moves when a label is added. Neighbours of a kind often match, as on a real shelf."""
+        return int(abs(round(x / 0.31) * 5 + round(z / 0.09) * 3))
 
     def turned(self, x, y, z, profile, mat, k=1.0, sides=18, tall=1.0, flat=1.0):
         q = np.arange(sides) * 2 * pi / sides
@@ -160,6 +181,13 @@ class Store:
             me.materials.append(mats[m])
         me.polygons.foreach_set("material_index", np.array(self.m, np.int32))
         me.polygons.foreach_set("use_smooth", np.array(self.s, bool))
+        if self.prints:
+            uv = np.zeros((self.n, 2), np.float32)
+            for first, places in self.prints:
+                uv[first:first + len(places)] = places
+            corner = np.empty(len(me.loops), np.int32)
+            me.loops.foreach_get("vertex_index", corner)
+            me.uv_layers.new(name="print").data.foreach_set("uv", uv[corner].ravel())
         me.update()
         o = bpy.data.objects.new(name, me)
         group.objects.link(o)
@@ -185,16 +213,21 @@ def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
             return
         c, q = x + wide, y + r.uniform(-0.012, 0.012)
         if k == "bottle":
-            st.turned(c, q, z, BOTTLE, r.choice(("green", "green", "brown", "clear")), r.uniform(0.93, 1.05), 14)
+            tall = r.uniform(0.93, 1.05)
+            st.turned(c, q, z, BOTTLE, r.choice(("green", "green", "brown", "clear")), tall, 14)
+            st.wrap("bottle", c, q, z, BOTTLE, 0.050, 0.135, tall, 2.6)
         elif k == "flask":
             st.turned(c, q, z, FLASK, "straw", 1, 16)
             st.turned(c, q, z, NECK, "green", 1, 14)
         elif k == "jar":
-            st.turned(c, q, z, JAR, r.choice(("clear", "olive", "amber")), r.uniform(0.9, 1.1), 16)
+            tall = r.uniform(0.9, 1.1)
+            st.turned(c, q, z, JAR, r.choice(("clear", "olive", "amber")), tall, 16)
+            st.wrap("jar", c, q, z, JAR, 0.050, 0.102, tall, 1.75)
             st.turned(c, q, z, LID, "tin", 1, 16)
         elif k == "tin":
             for i in range(r.randint(1, 3)):
                 st.turned(c, q, z + 0.109 * i, TIN, r.choice(("red", "cream", "blue", "tin")), 1, 16)
+                st.wrap("tin", c, q, z + 0.109 * i, TIN, 0.006, 0.102, 1.0, 2.75, 11)
         elif k == "loaf":
             st.turned(c, q, z, LOAF, "blue", r.uniform(0.9, 1.1), 16)
         elif k == "cheese":
@@ -203,11 +236,14 @@ def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
         elif k == "bread":
             st.ball(c, q, z + 0.05, 0.072, "bread", 0.70, 2.0, r.uniform(-0.2, 0.2))
         elif k == "box":
-            st.box(c - 0.07, c + 0.07, q - 0.05, q + 0.05, z, z + r.choice((0.10, 0.16, 0.2)), r.choice(("red", "cream", "card", "blue")))
+            tall = r.choice((0.10, 0.16, 0.2))
+            st.box(c - 0.07, c + 0.07, q - 0.05, q + 0.05, z, z + tall, r.choice(("red", "cream", "card", "blue")))
+            st.label("box", c - 0.068, c + 0.068, q - 0.0507, z + 0.002, z + tall - 0.002)
         elif k in WIDE:
             item(st, r, k, c, q, z)
         else:
             st.box(c - 0.08, c + 0.08, q - 0.055, q + 0.055, z, z + 0.29, r.choice(("cream", "olive", "tin")))
+            st.label("can", c - 0.077, c + 0.077, q - 0.0557, z + 0.012, z + 0.278)
         x += 2 * wide + r.uniform(*gap)
 
 
@@ -272,7 +308,7 @@ def paints():
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
         **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
-        cloth=lit("curtain", "eee7d6", rough=0.95), navy=lit("navy cloth", "2f3a50", rough=0.95), grey=lit("grey cloth", "87898a", rough=0.95), brown2=lit("brown cloth", "6d5140", rough=0.95), leather=lit("leather", "7a4a2c", rough=0.30))
+        print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), navy=lit("navy cloth", "2f3a50", rough=0.95), grey=lit("grey cloth", "87898a", rough=0.95), brown2=lit("brown cloth", "6d5140", rough=0.95), leather=lit("leather", "7a4a2c", rough=0.30))
     KEPT.clear()
     KEPT.update({k: m.name for k, m in out.items()})
     return out
@@ -421,6 +457,8 @@ def item(st, r, k, c, q, z):
             t = r.choice(("white", "cream", "card", "cream"))
             st.box(c - w, c + w, q - 0.085, q + 0.08, z + h * i, z + h * i + h * 0.97, t)
             st.box(c - 0.045, c + 0.045, q - 0.087, q - 0.084, z + h * (i + 0.28), z + h * (i + 0.72), "white" if t != "white" else "blue")
+            st.rod([(c - 0.030, q - 0.0872, z + h * (i + 0.56)), (c + 0.030, q - 0.0872, z + h * (i + 0.56))], 0.0011, "dark", 4)      # a line of handwriting: size and number
+            st.rod([(c - 0.030, q - 0.0872, z + h * (i + 0.42)), (c + 0.008, q - 0.0872, z + h * (i + 0.42))], 0.0011, "dark", 4)
     elif k == "reel":
         t = r.choice(("red", "blue", "green2", "rose", "cream", "gold", "white"))
         for i in range(r.randint(1, 3)):

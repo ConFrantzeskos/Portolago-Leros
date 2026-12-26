@@ -131,7 +131,7 @@ def palette():
     return dict(
         ivory=M.plaster("Shops ivory", "e9dfc9"), cream=M.plaster("Shops cream", "e0d0a8"), ochre=M.plaster("Shops ochre", "d0ae78"), rose=M.plaster("Shops pompeian", "a86f58"), sand=M.plaster("Shops sand", "d8c6a0"),
         trim=M.plaster("Shops trim", "f0e8d6", dust=0.2), inside=M.plaster("Shops interior", "f1e8d3", grain=0.5, dust=0), dado=M.paint("Shops dado", "a4643f", 0.42), grey=M.plaster("Shops cement base", "b4ab9a"),
-        roof=M.surface("Shops roof gravel", "sandy_gravel", "8f8775", 0.8, 0.6, 0.006), screed=M.surface("Shops canopy screed", "sandy_gravel", "c9c0ac", 0.4, 0.4, 0.004),
+        roof=M.roofing("Shops roof"), screed=M.surface("Shops canopy screed", "sandy_gravel", "c9c0ac", 0.4, 0.4, 0.004),
         green=M.paint("Shops green joinery", "465a4b", 0.36), brown=M.paint("Shops brown joinery", "553a2a", 0.36), white=M.paint("Shops white joinery", "e6dfcd", 0.36), louvre=M.paint("Shops louvres", "5c7060", 0.45), lath=M.paint("Shops roller shutter", "9aa39b", 0.42, 0.2),
         iron=M.paint("Shops iron", "25282a", 0.45, 0.4), zinc=M.paint("Shops zinc", "85847c", 0.5, 0.4), glass=M.glass(), floor=M.tiles("Shops floor", "d8ccb2", "a5553c", 0.20, 0.28),
         stone=M.stone("Shops sills", "d8cfbc", "bdb19a", 0.7), step=M.terrazzo("Shops steps", "cfc6b4", ["8d8475", "ece7dc", "ad6643", "5b5a55"]), marble=M.terrazzo("Shops stall riser", "7d3a2a", ["b0765a", "e6d9c4", "3c2620"], 0.12),

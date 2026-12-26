@@ -294,7 +294,7 @@ def palette():
         sconce=lamp("Wall lamp", "ffe6c2", 3.0),
         polished=M.surface("Foyer stone", "marble_01", "e2d8c4", 0.55, 0.05, 0.001, rough=0.10),
         terrazzo=rooms.terrazzo("Foyer terrazzo", rough=0.16),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         tile=M.tiles("Portico tile", "d2c3a4", "b89c74", 0.20, 0.4),
         boards=M.boards("Stage boards", hexa="8a6440", rough=0.5),
         lino=rooms.oil("Hall linoleum", "a99574", 0.30),

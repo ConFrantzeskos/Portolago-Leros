@@ -27,6 +27,8 @@ def take(name, out, wide=1200, samples=64, only=None, threads=0, shape=0.75, vie
     import veil
     t = time.time()
     s, views = importlib.import_module(name).scene(**({"view": only} if only else {}))
+    if only and only not in views:
+        sys.exit(f"{name} has no view called {only}. It has: {', '.join(views)}")
     scene = s.scene
     shoot.device(scene)
     if threads:

@@ -45,7 +45,7 @@ WALKS = {
     "querini-street": ("querini-1-street", 3.0), "querini-row": ("querini-2-under-the-canopy", 3.0), "querini-sea": ("querini-3-sea-front", 3.0), "querini-round": ("querini-4-round-corner", 3.0),
 }
 NAMES = {"balilla-facade": "balilla-front"}
-GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia"}
+GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia", "comandante": "gonia"}
 
 
 def called(stem):

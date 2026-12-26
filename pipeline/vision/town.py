@@ -278,8 +278,9 @@ class Field:
         drift = soft(r.normal(0, 1, self.z.shape), 5)
         drift = drift / drift.std() + 0.8 * (lambda q: q / q.std())(soft(r.normal(0, 1, self.z.shape), 40))
         rim = soft((~(self.kind["plot"] | self.kind["walk"]) | self.kind["built"]).astype(float), 6)
-        self.moss = np.clip((drift + 2.2 * rim - 1.0) * 0.9, 0, 1) * ~self.kind["road"] * ~self.kind["built"]
-        for name, v in (("bare", bare), ("road", road), ("near", near), ("moss", self.moss)):
+        self.moss = np.clip((drift + 2.2 * rim - 1.0) * 0.9, 0, 1) * ~self.kind["road"] * ~self.kind["built"] * ~self.kind.get("drill", self.kind["road"])
+        poor = np.clip(0.5 + fallow(gx, gy) / 0.32, 0, 1)
+        for name, v in (("bare", bare), ("road", road), ("near", near), ("moss", self.moss), ("fallow", poor)):
             mesh.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", v.ravel().astype(np.float32))
         mesh.materials.append(mat)
         o = bpy.data.objects.new("Town ground", mesh)
@@ -388,6 +389,11 @@ def meadow(t, at, wide):
     return c, t.mix(h1, h2, 0.4)
 
 
+def close_by(t, near=22.0, far=110.0):
+    """1 for ground at the camera's feet, 0 for ground a good way off."""
+    return t.ramp(t.add("ShaderNodeCameraData").outputs["View Distance"], far, near)
+
+
 def hillside():
     """Leros in spring: thin green over pale rock, with stone showing on the steeper ground."""
     t = M.Tree("Hillside")
@@ -414,8 +420,11 @@ def hill_look(t, at):
     stony = t.ramp(s.outputs[0], 0.97, 0.86)
     c = t.mix(turf, rock, stony)
     # Low scrub too distant to plant one by one.
-    c = t.mix(c, t.mix(M.srgb("5f6048"), M.srgb("757150"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
-    return c, t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
+    away = t.ramp(close_by(t), 1.0, 0.0)
+    c = t.mix(c, t.mix(M.srgb("5f6048"), M.srgb("757150"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), times(t, away, 0.72)))
+    humps = t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
+    t.links.new(times(t, away, 0.8), humps.inputs["Strength"])
+    return c, humps
 
 
 def town_earth():
@@ -448,10 +457,9 @@ def town_earth():
     # Grass creeps back over the earth in patches.
     beaten = times(t, beaten, t.ramp(mid.outputs[0], 0.72, 0.50))
     # The vacant plots were rough fallow, as the aerial shows them: scrub and pale trodden earth in drifts of ten or twenty metres.
-    drift = t.noise(at, 0.075, 7, 0.68)
     turf = t.mix(turf, t.mix(M.srgb("5d6242"), M.srgb("86805b"), t.ramp(mid.outputs[0], 0.35, 0.65)), 0.45)
-    fallow = t.ramp(drift.outputs[0], 0.47, 0.60)
-    c, h = t.mix(turf, t.mix(earth, turf, 0.18), fallow), t.mix(h0, h1, fallow)
+    poor = edge("fallow", 0.30, 0.66, 0.8)
+    c, h = t.mix(turf, t.mix(earth, turf, 0.14), poor), t.mix(h0, h1, poor)
     c, h = t.mix(c, earth, beaten), t.mix(h, h1, beaten)
     c, h = t.mix(c, gravel, raked), t.mix(h, h3, raked)
     sward = edge("moss", 0.45, 0.80, 0.9)
@@ -714,7 +722,9 @@ JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
 # and Perotti 1999, pp. 230 and 231) both show one wall without a break or a stone at its foot: past the Casa Rossa and the sailors' barracks, round a small
 # round head, and on to the town. Set on the barracks and the head, the plan falls on today's quay to within a few metres. The wide ferry quay beyond the pier is later.
 # A colour slide taken in 1944 from the balcony of the commander's villa shows the west side. Its camera has been solved on the front of the barracks (22 points, 1.5 pixels
-# in 1496), and it puts the edge of the west quay 3.5 m further out than the plan does. The slide is followed there.
+# in 1496), and with the camera taken as ten metres above the sea it puts the edge of the west quay 3.5 m further out than the plan does. That is followed here. The slide fits as
+# well from any height between 8 and 14 m, and the wall and pier move out and in with it, by some 1.5 m for each metre. A Greek harbour chart of after the war (Laskaridis Foundation,
+# CC BY 4.0), set on nine known buildings to 4 m, draws the pier's outer edge 15 m from the quay: that speaks for this line, or for one slightly nearer, and against any farther out.
 NAVAL = [(2280.0, -4295.0), (2264.4, -4209.0), (2248.6, -4131.0), (2257.0, -4113.0), (2301.0, -4082.0), (2490.0, -4062.0), (2494.2, -4064.6), (2499.0, -4065.2), (2503.3, -4063.2), (2506.0, -4059.6),
          (2506.2, -4055.4), (2504.8, -4052.0), (2503.0, -4049.8), (2529.0, -4020.0), (2562.0, -3987.0), (2588.0, -3971.0)]
 # The headland at the east end of the front. The street plan ("Strade, I lotto") draws its whole outline: the wall runs straight down the west side to a square
@@ -976,7 +986,7 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
 CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
-        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
+        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.1, -3818.35, 10.5), ("balilla black", 2845.0, -3850.6, 184)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
 CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 38, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -27, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 22, -8, "side"), (2716.4, -3908.9, 12, False, "1b1c1d", -44, 0, "rear")]
@@ -1316,6 +1326,7 @@ def plants():
         for o in out[key]:
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
+    out["sapling"] = gum.young(4)
     out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
     # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
     out["heath"], out["spurge"] = phrygana.heath(6), phrygana.spurge(4)
@@ -1460,7 +1471,7 @@ def plant_town(garden):
         sow(f"Grove {k}", plant, grove[k::4], g.group)
     count["grove"] = len(grove)
     pick = g.cells(verge)
-    count["gums"] = g.trees("Avenue gums", "gum", [q for q in (pick() for _ in range(4000)) if q], (0.45, 0.80), 11)
+    count["gums"] = g.trees("Avenue gums", "sapling", [q for q in (pick() for _ in range(4000)) if q], (0.80, 1.15), 11)
     pick = g.cells(open_ground & ~grow(road, 4))
     count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(700)) if q], (0.7, 1.25), 11)
     # Growth at the foot of walls and along kerbs, where nobody sweeps.
@@ -1472,6 +1483,11 @@ def plant_town(garden):
                          ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 5200, (0.6, 1.4)), ("bush", 2600, (0.4, 1.1)), ("stone", 14000, (0.3, 1.3)),
                          ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
         count["rough " + key] = g.spread("Rough ground", key, n, g.cells(swept if key in ("stem", "broad", "heath", "bush", "rock", "twig", "spurge") else rough), size, 0.10)
+    # Where the town's own ground rises it is grazed hill like the rest: thorn and thyme close together, sown by the square metre.
+    dy, dx = np.gradient(f.z, STEP)
+    slope = swept & (np.hypot(dx, dy) > 0.10) & (f.z > 4)
+    for key, n, size in (("heath", 0.42, (0.6, 1.35)), ("spurge", 0.035, (0.5, 1.0)), ("stone", 0.30, (0.4, 1.5)), ("lentisk", 0.002, (0.25, 0.5))):
+        count["slope " + key] = g.spread("Rough ground slope", key, int(min(150000, n * slope.sum() * STEP ** 2)), g.cells(slope), size, 0.10)
     # Scrub closes up into thickets away from the kerbs, and a few clumps of trees stand in the empty blocks.
     away = swept & ~grow(road | walk, 5)
     pick, wave = g.cells(away), lambda x, y: 0.5 + 0.5 * sin(x / 9.1 + 1.7 * sin(y / 13.0)) * cos(y / 8.3 + sin(x / 21.0))
@@ -1479,7 +1495,7 @@ def plant_town(garden):
     def thicket():
         q = pick()
         return q if q and r.random() < wave(*q) ** 3 else None
-    for key, n, size in (("bush", 26000, (0.7, 1.7)), ("lentisk", 9000, (0.45, 1.05)), ("heath", 14000, (0.8, 1.8)), ("stem", 9000, (0.8, 1.5))):
+    for key, n, size in (("bush", 26000, (0.7, 1.7)), ("lentisk", 6000, (0.30, 0.75)), ("heath", 14000, (0.8, 1.5)), ("stem", 9000, (0.8, 1.5))):
         count["thicket " + key] = g.spread("Thicket", key, n, thicket, size, 0.10)
     spots = []
     for _ in range(46):
@@ -1502,7 +1518,7 @@ def plant_town(garden):
     wild = near & open_ground
     for key, n, s in (("stem", 0.16, (0.6, 1.2)), ("stone", 2.2, (0.05, 0.5)), ("heath", 0.08, (0.6, 1.2)), ("grass", 0.9, (0.25, 0.9)), ("dock", 0.12, (0.5, 1.0))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(320000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
-    for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.45, 1.3)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
+    for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.30, 0.85)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
                                     ("heath", 150000, 220, 1300, (0.6, 1.5)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
     print("PLANTED", count, flush=True)
@@ -1538,6 +1554,20 @@ def plant_court(g):
         bpy.data.objects.remove(o, do_unlink=True)
 
 
+def shrubs(g, key, site):
+    """Single shrubs and trees where a photograph shows them. SHRUBS in a building's module gives what, where in its own plan, and how high in metres."""
+    import sys
+    module = next((m for m in list(sys.modules.values()) if key in getattr(m, "SHRUBS", {})), None)
+    m, count = Matrix(site["matrix"]), 0
+    for k, (what, x, y, high) in enumerate(module.SHRUBS[key] if module else ()):
+        plant = g.p[what][k % len(g.p[what])]
+        q = m @ Vector((x, y, 0))
+        sow(f"Shrub {key} {k}", plant, [(q.x, q.y, g.height(q.x, q.y) - 0.06, 2.4 * k, high / plant["tall"], 0.02 * (-1) ** k)], g.group)
+        count += 1
+    if count:
+        print("SHRUBS", key, count, flush=True)
+
+
 def plant_beds(g, beds):
     """Garden beds: low shrubs at the back, leaf and flower between, and very little bare soil."""
     r, made = g.rnd, 0
@@ -1561,6 +1591,17 @@ def plant_beds(g, beds):
     print("BEDS", len(beds), made, flush=True)
 
 
+def drift(x, y, s, o):
+    """Waves of growth over open ground, from 0 to 1. x and y may be arrays."""
+    return 0.5 + 0.5 * np.sin(x / s + o + 1.2 * np.sin(y / s * 1.3 + o)) * np.cos(y / s * 0.9 + 0.7 * o)
+
+
+def fallow(x, y):
+    """How bare open ground is: above 0 it is earth and stones with a tuft here and there. The meadow is sown and the soil coloured by the same rule. When they went by
+    two, slopes were left green with nothing growing on them."""
+    return 0.92 - drift(x, y, 6.7, 1.1) - 0.5 * drift(x, y, 2.9, 0.4)
+
+
 def meadows(g, ground, looks, near=46.0, far=150.0):
     """Lay the spring meadow over open ground wherever a camera at eye level can see it.
 
@@ -1581,9 +1622,6 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
             cones.append(Polygon([a - n * 2 - w * 2, a - n * 2 + w * 2, a + n * reach + w * (2 + reach * wide), a + n * reach - w * (2 + reach * wide)]))
         return f.cells(unary_union(cones))
 
-    def drift(x, y, s, o):
-        return 0.5 + 0.5 * sin(x / s + o + 1.2 * sin(y / s * 1.3 + o)) * cos(y / s * 0.9 + 0.7 * o)
-
     close = wedge(near)
     for step, mask, name in ((0.95, close, None), (2.1, wedge(far) & ~close, "far")):
         for i in range(int((X1 - X0) / step)):
@@ -1597,9 +1635,9 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
                     if name or f.kind["bed"][c] or f.moss[c] < 0.86 or r.random() > 0.35:
                         continue
                     kind = "thin"
-                elif drift(x, y, 6.7, 1.1) + 0.5 * drift(x, y, 2.9, 0.4) < 0.92 + r.uniform(-0.12, 0.12):
+                elif fallow(x, y) > r.uniform(-0.12, 0.12):
                     # Fallow ground is as much bare earth and stones as growth.
-                    if name or r.random() > 0.30:
+                    if name or r.random() > 0.42:
                         continue
                     kind = "thin"
                 elif name:
@@ -1739,6 +1777,7 @@ def build(names):
                 ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
             if not made.get("only"):
                 floors.append((plan, ground))
+            ground = ground - p.get("sunk", 0.0)        # earth that must stay well below a paved terrace
             foot = np.zeros_like(field.dry)
             for o in objects:
                 v = np.empty(len(o.data.vertices) * 3, np.float32)
@@ -1759,16 +1798,20 @@ def build(names):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 3) & ~paved, ground - 0.02)
+            field.level(grow(filled, 1 if p.get("bank") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
                 field.level(c & ~seen & ~paved, ground - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
-            if p.get("front"):
+            for x0, y0, x1, y1, low in p.get("front") and (p["front"] if isinstance(p["front"], list) else [p["front"]]) or ():
                 # Ground before a front that lies lower than the rest of the plot.
-                x0, y0, x1, y1, low = p["front"]
                 field.level(field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved, p["level"] + low - 0.01)
+            for corners in p.get("bank", ()):
+                # A bank of earth laid at an even slope through three or four given points of the building's own plan.
+                q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
+                a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
+                field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~filled & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
             for x0, y0, x1, y1, low, high in p.get("grade", ()):
                 # Ground that a plan of the time shows evenly graded: a street and what lies across it.
                 c = field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved & ~field.fixed
@@ -1813,6 +1856,10 @@ def build(names):
             w = Vector((-n.y, n.x))
             side = 3 + 0.27 * (b - a).length
             sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
+    if "barracks" in sites:
+        import drill
+        yard_ = Matrix(sites["barracks"]["matrix"])
+        drill.ground(field, lambda pts: Polygon([(yard_ @ Vector((x, y, 0))).to_2d() for x, y in pts]), seen | paved | field.kind["built"])
     field.kind["plot"] &= ~field.kind["bed"]
     field.settle()
     import querini
@@ -1856,12 +1903,16 @@ def build(names):
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden)
     plant_beds(garden, beds)
+    for key, site in sites.items():
+        shrubs(garden, key, site)
     plant_court(garden)
     meadows(garden, ground, looks)
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
     before = set(bpy.data.objects)
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
     harbour(group)
+    if "barracks" in sites:
+        drill.drain(Matrix(sites["barracks"]["matrix"]), group)
     came(before)
     import dress
     near = [o for c in bpy.data.collections if c.name.endswith(("as designed • hotel", "as designed • querini")) for o in c.all_objects if o.type == "MESH" and o.data.polygons and min((o.matrix_world @ Vector(q)).z for q in o.bound_box) < 3.0]
@@ -1895,7 +1946,7 @@ if __name__ == "__main__":
     import sets
     import shoot
     hills.measure(scene, shots, here)
-    if (here / "hills.npz").exists():
+    if hills.ready(here):
         hills.build(scene, here / "hills.npz", bpy.data.collections["Setting"])
     else:
         print("The far hills are still smooth. In", here, "run: python", File(hills.__file__).resolve(), "ground.npz footprints.npy eyes.json hills.npz, then build again", flush=True)

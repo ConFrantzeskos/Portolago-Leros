@@ -358,7 +358,6 @@ class Stage:
     def scatter(self, key, count, near=6.0, far=900.0, size=(0.7, 1.7), gather=1.0, name=None, where=None, lowest=0.4, trodden=False, steepest=1.2, arc=None, seed=0, spread=1.6, dense=None):
         """Sow plants or stones over the open land, thinning with distance and gathering in drifts. size is their height in metres.
         dense: sow by the ground instead, so many to a square metre near by, fewer and larger farther off, and count is only the most there may be."""
-        import hills
         import shore
         r = np.random.default_rng(self.seed + seed + sum(map(ord, key)))
         d = near + (far - near) * r.random(count) ** spread
@@ -384,26 +383,56 @@ class Stage:
         h, coast, rock, trod, built, slope = self.height(x, y)
         ok = (h > lowest) & ~built & (slope < steepest) & ((trod < 0.25) | trodden) & (coast > 1.0)
         x, y, d, h, slope = x[ok], y[ok], d[ok], h[ok], slope[ok]
-        z = np.array([(lambda p: p.z if p else -99)(self.on(a, b)[0]) for a, b in zip(x, y)]) if len(x) else np.zeros(0)
+        met = [self.on(a, b) for a, b in zip(x, y)]
+        z = np.array([p.z if p else -99 for p, _ in met])
+        up = np.array([tuple(q) if q else (0, 0, 1) for _, q in met]).reshape(-1, 3)
+        self.set_down(key, name, size, x, y, z, up, slope, d if dense else None, r)
+
+    def along(self, key, lines, step, wide, size, name, seed=0):
+        """Sow along lines on the ground: one plant to every step metres, strayed up to wide metres to either side."""
+        r = np.random.default_rng(self.seed + seed)
+        x, y = [], []
+        for line in lines:
+            s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line, axis=0).T))])
+            at = r.uniform(0, s[-1], r.poisson(s[-1] / step))
+            x.append(np.interp(at, s, line[:, 0]) + r.uniform(-wide, wide, len(at)))
+            y.append(np.interp(at, s, line[:, 1]) + r.uniform(-wide, wide, len(at)))
+        if not x:
+            return
+        x, y = np.concatenate(x), np.concatenate(y)
+        ok = self.free(x, y)
+        x, y = x[ok], y[ok]
+        met = [self.on(a, b) for a, b in zip(x, y)]
+        z = np.array([p.z if p else -99 for p, _ in met])
+        up = np.array([tuple(q) if q else (0, 0, 1) for _, q in met]).reshape(-1, 3)
+        slope = np.hypot(up[:, 0], up[:, 1]) / np.maximum(up[:, 2], 0.1)
+        self.set_down(key, name, size, x, y, z, up, slope, None, r)
+
+    def set_down(self, key, name, size, x, y, z, up, slope, d, r):
+        """Stand plants or stones of one kind at chosen places. d: how far off each is, if those far off are to be larger."""
+        import hills
         kinds = growing(key, size[1])
         who = r.integers(0, len(kinds), len(x))
         for k, plant in enumerate(kinds):
             m = (who == k) & (z > -50)
-            high = r.uniform(*size, m.sum()) / max(plant["tall"], 0.05) * (1 + d[m] / 900 if dense else 1)
+            high = r.uniform(*size, m.sum()) / max(plant["tall"], 0.05) * (1 + d[m] / 900 if d is not None else 1)
             # The scale of the plant itself is kept by its own matrix when it is copied, so the squares carry the rest.
             # A bush leafs from the ground up, and on a slope its lower side hangs over nothing, so it is bedded in by a share of its height.
             bare, hang = dict(lentisk=(0.04, 0.45), spurge=(0.05, 0.25), heath=(0.05, 0.25), olive=(0.0, 0.10), rock=(0.10, 0.30), boulder=(0.10, 0.30)).get(key, (0.0, 0.1))
-            sink = high * plant["tall"] * (bare + hang * np.minimum(slope[m], 0.8))
+            # Cushions lie on the slope as moss does on a stone, so little of them hangs. A bush rights itself.
+            lean = dict(heath=0.85, spurge=0.85, rock=0.9, stone=1.0, boulder=0.7, lentisk=0.35, grass=0.3).get(key, 0.0)
+            sink = high * plant["tall"] * (bare + hang * (1 - lean) * np.minimum(slope[m], 0.8))
             p = np.stack([x[m], y[m], z[m] - 0.02 - sink, high, r.uniform(0, 2 * pi, m.sum())], 1)
             if len(p):
-                hills.sow(bpy, f"{name or key} {k}", plant, p, high, self.group)
+                hills.sow(bpy, f"{name or key} {k}", plant, p, high, self.group, up[m], lean)
         print("SOWN", name or key, len(x), flush=True)
 
     def carpet(self, near=8.0, far=700.0, dense=0.8, limit=200000, where=None, lowest=0.4, steepest=1.5, arc=None, seed=0, name="Hill", stones=0.25):
         """What covers every grazed hill of Leros: thorn and thyme cushions, close together, with spiny spurge in drifts and stones between."""
         more = dict(where=where, lowest=lowest, steepest=steepest, arc=arc)
         self.scatter("heath", limit, near, far, (0.22, 0.52), gather=0.35, name=f"{name} thorn and thyme", seed=seed + 41, dense=dense, **more)
-        self.scatter("spurge", limit // 10, near, min(far, 450), (0.24, 0.50), gather=0.9, name=f"{name} spurge", seed=seed + 42, dense=dense * 0.10, **more)
+        if near < 450:                                         # farther off spurge cannot be told from thyme
+            self.scatter("spurge", limit // 10, near, min(far, 450), (0.24, 0.50), gather=0.9, name=f"{name} spurge", seed=seed + 42, dense=dense * 0.10, **more)
         self.scatter("rock", limit // 8, near, far, (0.12, 0.55), gather=0.5, name=f"{name} stones", seed=seed + 43, dense=dense * stones * 0.45, **more)
 
     def plant(self, key, spots, high, seed=0):

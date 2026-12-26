@@ -376,12 +376,20 @@ def terraces(s, seed=3, low=11.0, high=92.0):
         s0 = np.concatenate([[0], np.cumsum(seg)])
         wave = r.uniform(0, 6, 3)
         tall = r.uniform(0.75, 1.35)
+        # The foot of each wall stands on the hill as it is drawn, at its lower face. The smoothed height it was laid out on can be a metre off.
+        foot = []
+        for x, y in way:
+            g = np.array([at(dx, x, y), at(dy, x, y)])
+            g /= np.hypot(*g) + 1e-9
+            spots = [s.on(float(x - g[0] * d), float(y - g[1] * d)) for d in (0.0, 0.5)]
+            foot.append(min([q[0].z for q in spots if q and q[0]] or [float(at(h, x, y))]))
         for row in range(6):
             u = r.uniform(0, 0.4)
             while u < s0[-1] - 0.6:
                 wide, up = r.uniform(0.28, 0.66), 0.235
                 m = u + wide / 2
                 keep = tall * (0.72 + 0.34 * sin(m / 5.3 + wave[0]) + 0.22 * sin(m / 1.9 + wave[1])) * min(1, 0.25 + m / 3, 0.25 + (s0[-1] - m) / 3)
+                keep *= min(1.0, max(0.0, 1.35 + 1.5 * sin(m / 4.1 + wave[2]) + 0.8 * sin(m / 1.7 + wave[0])))       # fallen here and there
                 if row * up < keep:
                     x, y = np.interp(m, s0, way[:, 0]), np.interp(m, s0, way[:, 1])
                     k = min(np.searchsorted(s0, m), len(way) - 1)
@@ -389,7 +397,7 @@ def terraces(s, seed=3, low=11.0, high=92.0):
                     g = np.array([at(dx, x, y), at(dy, x, y)])
                     down = -g / (np.hypot(*g) + 1e-9)
                     q = box8 - (0.5, 0.5, 0) + r.uniform(-0.13, 0.13, (8, 3))
-                    z = float(at(h, x, y)) - 0.35 + row * up
+                    z = float(np.interp(m, s0, foot)) - 0.15 + row * up
                     out = 0.10 * r.uniform(-1, 1) - 0.05 * row
                     pts = np.column_stack([x + q[:, 0] * wide * 1.02 * t[0] + (q[:, 1] * 0.5 + out) * down[0], y + q[:, 0] * wide * 1.02 * t[1] + (q[:, 1] * 0.5 + out) * down[1], z + q[:, 2] * up * 1.12])
                     n = 8 * len(V)
@@ -401,9 +409,13 @@ def terraces(s, seed=3, low=11.0, high=92.0):
         return
     me = bpy.data.meshes.new("Terrace walls")
     me.from_pydata(np.concatenate(V).tolist(), [], F)
-    me.materials.append(drystone.fieldstone("Terrace stone", "a9a08e", "7d7565"))
+    me.materials.append(drystone.fieldstone("Terrace stone", "8f8674", "655e50"))      # a century of lichen: no paler than the rock they were gathered from
     o = bpy.data.objects.new("Terrace walls", me)
     s.group.objects.link(o)
+    # Thorn and mastic have seeded themselves in the walls and along the strips above them.
+    ways = [w for w, _ in lines]
+    s.along("heath", ways, 0.62, 1.1, (0.25, 0.62), "Terrace thorn", seed=71)
+    s.along("lentisk", ways, 6.5, 1.0, (0.5, 1.2), "Terrace mastic", seed=72)
     print("TERRACES", len(lines), "walls,", len(V), "stones", flush=True)
 
 

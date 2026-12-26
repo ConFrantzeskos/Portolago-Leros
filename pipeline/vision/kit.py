@@ -445,7 +445,7 @@ def ashlar(b, path, z0, z1, mat, seed=1, out=0.045, joint=0.014, holes=(), swell
         z += high
 
 
-def quoins(b, path, z0, z1, mat, thick=0.45, start=False, seed=1, proud=0.018):
+def quoins(b, path, z0, z1, mat, thick=0.45, start=False, seed=1, proud=0.008, joint=None):
     """Corner stones where a rubble wall stops: squared blocks that turn round its free end, long and short by turns. The end is the
     last of the path, or the first with start."""
     s = 0.0 if start else path.length
@@ -459,8 +459,11 @@ def quoins(b, path, z0, z1, mat, thick=0.45, start=False, seed=1, proud=0.018):
         high = z1 - z if z1 - z - high < 0.14 else high
         wall, side = (rnd.uniform(0.46, 0.62), rnd.uniform(0.20, 0.27)) if k % 2 else (rnd.uniform(0.24, 0.32), thick)
         a, c = (turn - side, turn + wall) if start else (turn - wall, turn + side)
-        b.block(round_, max(0.0, a), min(round_.length, c), z + 0.007, z + high - 0.007, proud + rnd.uniform(-0.007, 0.007), -0.12, mat)
+        b.block(round_, max(0.0, a), min(round_.length, c), z + 0.004, z + high - 0.004, proud + rnd.uniform(-0.004, 0.005), -0.12, mat)
         z, k = z + high, k + 1
+    # Mortar, nearly flush: without it the joints are black slots and the stones look merely piled.
+    a, c = (0.195, 0.235) if start else (0.235, 0.195)
+    b.block(round_, max(0.0, turn - a), min(round_.length, turn + c), z0, z1, proud - 0.007, -0.10, joint or mat)
 
 
 def arc_points(c, r, a0, a1, n=12):

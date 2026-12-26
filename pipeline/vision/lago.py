@@ -207,9 +207,9 @@ FILM = [
          text=[(1, 8, "At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.", "F86")]),
     dict(shot="lago-35", join=1.0, site="grid", scene="loaf", seconds=9, day="1943-11-20", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=15.2, sky="clear", count=1,
          text=[(1, 8, "Italian prisoners recalled about five days without rations. Islanders brought them food.", "F88")]),
-    dict(shot="lago-36", join=1.0, into=("lago-36b", 4.0, 7.0), site="grid", seconds=9, keys=[(0, (2700.5, -3934.5, 2.6), (2664, -3903, 5.4), 26)], hour=15.6, sky="high", trim=0.5, count=1, **COOL,
+    dict(shot="lago-36", join=1.0, into=("lago-36b", 4.0, 7.0), site="grid", seconds=9, keys=[(0, (2700.5, -3934.5, 2.6), (2664, -3903, 7.4), 26)], hour=10.8, sky="high", trim=-0.15, count=1, **COOL,
          text=[(1, 6.5, "The seaward wing of the town hall was never rebuilt.", "F36")]),
-    dict(shot="lago-36b", under=True, site="grid", seconds=9, keys=[(0, (2700.5, -3934.5, 2.6), (2664, -3903, 5.4), 26)], hour=15.6, sky="high", trim=0.5, count=1, **COOL),
+    dict(shot="lago-36b", under=True, site="grid", seconds=9, keys=[(0, (2700.5, -3934.5, 2.6), (2664, -3903, 7.4), 26)], hour=10.8, sky="high", trim=-0.15, count=1, **COOL),
     # After -------------------------------------------------------------------------------------------------------------
     dict(shot="lago-37", join="dip", site="market", like="lago-14", seconds=8, keys=RING, hour=11.9, sky="high", trim=0.85, count=1, floor=2.12, gloss=0.6,
          cast=[dict(who="boy", take="09_01", path=[(-1.6, -23.0), (-1.4, -13.0), (-1.0, -8.6), (0.6, -4.0), (3.5, -1.5)], rate=0.9), dict(who="girl", take="09_03", path=[(-1.0, -24.6), (-0.8, -13.2), (-0.4, -8.9), (1.2, -4.6), (4.0, -2.4)], start=.4, rate=0.9),

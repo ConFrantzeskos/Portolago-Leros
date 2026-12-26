@@ -11,6 +11,8 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `materials.py`, `gum.py`, `fetch.py`, `quilt.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences; wide sheets of masonry out of small scans |
 | `phrygana.py`, `mastic.py` | What the hills carry: cushions of thorny burnet, thyme and spiny spurge, and the darker mastic, made leaf by leaf |
 | `veil.py` | The air between the camera and everything solid, in the colour of the sky that is set |
+| `labels.py` | Printed labels for the goods in the shops, drawn here in two or three flat inks, with no maker's name |
+| `drill.py` | The parade ground behind the sailors' barracks, bare and level, with the slabs of its covered drain. Read from a photograph of 1935 |
 | `ruin.py` | What was left where the town hall's seaward wing had stood. Inferred, and seen in one shot of the film |
 | `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
 | `sets.py` | What stands in the market ring in the four years the film looks along it, and the wireless of 8 September 1943. All of it is inferred |

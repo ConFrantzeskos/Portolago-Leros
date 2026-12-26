@@ -32,6 +32,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
+import boats
 import kit
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
 import materials as M
@@ -112,7 +113,7 @@ def palette():
         glass=M.glass(),
         coppo=M.stone("Canopy tiles", "b8775a", "8a5541", rough=0.85, scale=1.4),
         timber=M.boards("Canopy timber", hexa="6d4a30", rough=0.55),
-        roof=M.surface("Customs roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Customs roof screed"),
         terrace=M.tiles("Customs terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763", turn=pi / 4),
         hall=M.tiles("Customs hall tile", "d9ccb0", "7c4a3b", 0.20, 0.25, turn=pi / 4),
         step=M.terrazzo("Customs stair terrazzo", "cfc5b2", ["8d8475", "ece7dc", "ad6643", "5b5a55"]),
@@ -484,54 +485,14 @@ def canopy(roof, wood, walls):
     walls.block(beam, 0, beam.length, 6.34, 6.40, 0.02, -0.28, "trim")
 
 
-def boat(b, x, y, z, turn, long, beam, deep, seed=1):
-    """A clinker ship's boat on chocks, lofted from seven strakes a side."""
+def boat(b, x, y, z, turn, long, beam, coat):
+    """A ship's boat laid up on two chocks, its stern at x, y."""
     c, s = cos(radians(turn)), sin(radians(turn))
-    at = lambda u, v, h: (x + u * c - v * s, y + u * s + v * c, z + h)
-    n, m = 22, 7
-    half = lambda t: (1 - abs(2 * t - 0.96) ** 2.6) ** 0.72 if abs(2 * t - 0.96) < 1 else 0.0
-    sheer = lambda t: deep * (1 + 0.32 * (2 * t - 1) ** 2)
-    keel = lambda t: 0.10 * deep * abs(2 * t - 1) ** 3
-    def ring(t, inset=0.0):
-        w = max(beam / 2 * half(t) - inset, 0.012)
-        pts = []
-        for k in range(m + 1):
-            f = k / m
-            v = w * min(1, sin(f * pi / 2) ** 0.62)
-            h = keel(t) + (sheer(t) - keel(t)) * (1 - cos(f * pi / 2)) ** 0.9
-            pts.append((v, h))
-        return pts
-    ts = [0.005 + 0.985 * k / n for k in range(n + 1)]
-    for inset, mat, way in ((0.0, "boat", 1), (0.018, "deal", -1)):
-        R = [ring(t, inset) for t in ts]
-        for i in range(n):
-            for k in range(m):
-                lap = 0.007 if way > 0 else 0
-                for sign in (-1, 1):
-                    q = [at(long * ts[i], sign * (R[i][k][0] + lap), R[i][k][1]), at(long * ts[i + 1], sign * (R[i + 1][k][0] + lap), R[i + 1][k][1]),
-                         at(long * ts[i + 1], sign * R[i + 1][k + 1][0], R[i + 1][k + 1][1]), at(long * ts[i], sign * R[i][k + 1][0], R[i][k + 1][1])]
-                    b.face(q if sign * way < 0 else q[::-1], mat)
-                    if lap and k:
-                        b.face([at(long * ts[i], sign * R[i][k][0], R[i][k][1]), at(long * ts[i + 1], sign * R[i + 1][k][0], R[i + 1][k][1]), q[1], q[0]], mat)
-    for sign in (-1, 1):
-        b.tube([at(long * t, sign * ring(t)[-1][0], sheer(t) + 0.01) for t in ts], 0.024, "oak", 8)
-    b.tube([at(long * t, 0, keel(t) - 0.02) for t in ts], 0.03, "oak", 8)
-    b.tube([at(0.01 * long, 0, 0), at(-0.01 * long, 0, deep * 0.7), at(-0.012 * long, 0, sheer(0) + 0.08)], 0.028, "oak", 8)
-    for t in (0.25, 0.42, 0.59, 0.76):
-        w = beam / 2 * half(t) - 0.03
-        p = [(long * t - 0.11, -w), (long * t + 0.11, -w), (long * t + 0.11, w), (long * t - 0.11, w)]
-        h = sheer(t) - 0.17
-        for z0, flip in ((h, False), (h - 0.03, True)):
-            q = [at(u, v, z0) for u, v in p]
-            b.face(q[::-1] if flip else q, "deal")
-        for i in range(4):
-            j = (i + 1) % 4
-            b.face([at(*p[i], h - 0.03), at(*p[j], h - 0.03), at(*p[j], h), at(*p[i], h)], "deal")
-    for t in (0.24, 0.74):
-        for v in (-0.35, 0.35):
-            u = long * t
+    for u in (0.24 * long, 0.74 * long):
+        for v in (-0.24 * beam, 0.24 * beam):
             q = [(u - 0.06, v - 0.16), (u + 0.06, v - 0.16), (u + 0.06, v + 0.16), (u - 0.06, v + 0.16)]
-            b.slab(Polygon([at(*p, 0)[:2] for p in q]), 0.0, z + 0.10, "oak")
+            b.slab(Polygon([(x + p * c - r * s, y + p * s + r * c) for p, r in q]), 0.0, z + 0.13, "oak")
+    return boats.ashore(f"laid up {round(long * 10)}", b.collection, x + long / 2 * c, y + long / 2 * s, z, radians(turn), long, beam, coat)
 
 
 def crate(b, x, y, z, w, d, h, turn=0):
@@ -999,8 +960,8 @@ def yard(floors, goods, walls):
                 if p.area > 0.004:
                     floors.slab(p, 0.0, 0.017 + 0.0015 * ((i * 7 + j * 13) % 3 - 1), "pave")
     walls.slab(box(WIDE - 0.30, DEEP + 0.001, WIDE, DEEP + 1.7), 0, 1.0, "wall")
-    boat(goods, 24.0, 2.9, 0.14, 88, 4.9, 1.65, 0.62)
-    boat(goods, 24.3, 9.4, 0.14, 91, 5.9, 1.85, 0.70)
+    boat(goods, 24.0, 2.9, 0.14, 88, 4.9, 1.65, 0)
+    boat(goods, 24.3, 9.4, 0.14, 91, 5.9, 1.85, 3)
     crate(goods, 17.25, -0.95, 1.20, 0.62, 0.46, 0.44, 4)
     crate(goods, 17.32, -0.90, 1.648, 0.46, 0.34, 0.32, 13)
     crate(goods, 21.35, -0.80, 1.20, 0.80, 0.52, 0.50, -6)

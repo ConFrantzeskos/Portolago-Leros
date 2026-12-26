@@ -20,7 +20,7 @@ import light
 import shoot
 
 # Before the town: no buildings, streets, lamps or planting, and neither eucalyptus nor the palms of the streets, which came with the Italians.
-LATER = re.compile(r"Red gum|Street|Grove|[Gg]arden|Avenue|Life •|Lamp|Phoenix|^Palm \d|Hedge|Boat|Set •|Lost|Unbuilt")
+LATER = re.compile(r"Red gum|Young gum|Street|Grove|[Gg]arden|Avenue|Life •|Lamp|Phoenix|^Palm \d|Hedge|Boat|Set •|Lost|Unbuilt")
 
 # Name, where from, hour, sky, pixels round the horizon, the part of the picture wanted, and the shot whose rules on what is shown, and whose day, apply.
 PLACES = [

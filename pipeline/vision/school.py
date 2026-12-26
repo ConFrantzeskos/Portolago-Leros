@@ -67,7 +67,7 @@ def palette():
         blind=M.paint("Roller blind", "c3ae84", 0.5),
         glass=M.glass(),
         yellow=M.cathedral("Yellow church glass", "f2dda0"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         terrace=M.tiles("Terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763"),
         portico=bright.terrazzo("Portico tile white", bright.WHITES, chip=0.006), step=bright.terrazzo("Portico tile ochre", ("c9ad86", ("d8c19c", "b8986f", "e2d2b6", "c3a47b", "a98a63")), chip=0.006),
         roll=M.plaster("Cream rolls", "eadfc3", rough=0.6, grain=0.5, dust=0.1), bent=bright.veneer("Bentwood", "8a5230", 0.28),

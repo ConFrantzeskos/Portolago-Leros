@@ -79,6 +79,9 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
     """Colours are inferred. White walls and tubular metal rails are documented for all ten INCIS houses."""
     return dict(
         wall=M.plaster("House render", wall),
+        # Cast in smooth moulds, and a shade darker than the house: a white pier before a white wall cannot be seen (inferred).
+        fence=M.cast(M.surface("Precast fence", "plastered_wall_04", "d8cfbd", 0.55, 0.45, 0.0015, 2.2, dust="c6b796"), 0.05, 0.4),
+        cap=M.surface("Precast cap", "plastered_wall_04", "c3b9a5", 0.55, 0.35, 0.002, 2.2),
         coping=M.plaster("Cement coping", coping, rough=0.85, dust=0),
         plinth=M.plaster("Cement plinth", plinth, rough=0.85, dust=0.6),
         chip=M.terrazzo("Graniglia", "cdc5b5", ["8b8375", "efe9dc", "a99a86", "6d675d"], 0.42, 210),
@@ -96,7 +99,7 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         steel=M.paint("Nickel handle", "b9b6ae", 0.25, 1.0),
         zinc=M.paint("Zinc", "9b9d9b", 0.5, 0.8),
         glass=M.glass(),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.5, 0.4, 0.003),
+        roof=M.roofing("Roof screed"),
         tile=bright.terrazzo("Cement tile", bright.WARM, 0.20),
         tile_red=bright.terrazzo("Ochre cement tile", bright.OCHRES, 0.20),
         tile_grey=bright.terrazzo("Grey cement tile", bright.PALE, 0.20),
@@ -835,7 +838,7 @@ class Home:
                 self.green.face([p + q for q in w], "petal")
 
     # Gardens --------------------------------------------------------------------
-    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="wall"):
+    def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence"):
         """A low rendered wall with a comb of precast slats between piers, as beside types 1, 1.3 and 3.
 
         gates are (distance along the line, width). Returns the centre of each gate and its direction."""
@@ -853,7 +856,7 @@ class Home:
                 for k in range(n):
                     u, v = p + (q - p) * k / n, p + (q - p) * (k + 1) / n
                     y.block(path, u + 0.001, v - 0.001, -0.15, base, 0.09, -0.09, mat)
-                    y.block(path, u + 0.001, v - 0.001, base, base + 0.045, 0.115, -0.115, "coping")
+                    y.block(path, u + 0.001, v - 0.001, base, base + 0.045, 0.115, -0.115, "cap")
                     if comb:
                         # As photographed: broad slats between two rails, the panel standing clear of the wall on small feet
                         foot = base + 0.045
@@ -876,11 +879,11 @@ class Home:
             found.append((p, m))
         return found
 
-    def pier(self, path, s, high, wide, mat="wall"):
+    def pier(self, path, s, high, wide, mat="fence"):
         p, m = path.frame(s)
         with Put(self.yard, p[0], p[1], 0, degrees(atan2(m[1], m[0]))) as b:
             b.cube(-wide / 2, -wide / 2, -0.15, wide / 2, wide / 2, high - 0.06, mat)
-            b.cube(-wide / 2 - 0.03, -wide / 2 - 0.03, high - 0.0599, wide / 2 + 0.03, wide / 2 + 0.03, high, "coping")
+            b.cube(-wide / 2 - 0.03, -wide / 2 - 0.03, high - 0.0599, wide / 2 + 0.03, wide / 2 + 0.03, high, "cap")
 
     def gate(self, path, s, w, high=1.05, ajar=None):
         """A tubular iron gate of two leaves for wide openings, one for narrow."""
@@ -1662,11 +1665,11 @@ def garden(h, key):
     plot, foot = Polygon(g["plot"]), g["foot"]()
     pts = g["fence"]
     line = LineString(pts)
-    h.fence(pts, [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], mat=g.get("mat", "wall"), **g.get("style", {}))
+    h.fence(pts, [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], mat=g.get("mat", "fence"), **g.get("style", {}))
     for w in g["walls"]:
-        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, mat=g.get("mat", "wall"))
+        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, mat=g.get("mat", "fence"))
     for w in g["backs"]:
-        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, mat=g.get("mat", "wall"))
+        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, mat=g.get("mat", "fence"))
     walk = foot.buffer(0.95, join_style=1).difference(foot.buffer(-0.02)).intersection(plot)
     h.yard.slab(walk, -0.10, 0.045, "pave")
     for p in g["paths"]:

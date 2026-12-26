@@ -104,7 +104,7 @@ def common():
         blind=M.paint("Slatted blind", "b39c72", 0.55),
         cloth=M.plaster("Linen curtain", "ece5d4", 0.95, 0.25, 0),
         glass=M.glass(),
-        roof=M.surface("Roof gravel", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof gravel"),
         hall=R.terrazzo("Terrazzo tile"), laid=R.terrazzo("Terrazzo tile laid", gap=0),
         black=R.terrazzo("Black terrazzo", R.BLACKS, chip=0.006, rough=0.16, gap=0),
         cream=R.terrazzo("Cream terrazzo", R.WHITES, chip=0.006, gap=0),

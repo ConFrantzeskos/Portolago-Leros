@@ -281,8 +281,8 @@ def quay(s):
     e = LineString(EDGE)
     strip = lambda a, b: e.buffer(b, cap_style=2, join_style=2, single_sided=True).difference(e.buffer(a, cap_style=2, join_style=2, single_sided=True)) if a else e.buffer(b, cap_style=2, join_style=2, single_sided=True)
     group = s.group
-    mats = dict(cut=M.harbour("Quay ashlar", "9f927b", "7d7260"), mortar=M.harbour("Quay joints", "7b705e", "5d5446"), kerb=M.harbour("Quay kerb", "a89c86", "867b68"), cement=M.surface("Quay cement", "brushed_concrete_2", "a99e8a", 0.75, 0.7, 0.004),
-                yard=M.surface("Yard cement", "brushed_concrete_2", "b3a892", 0.7, 0.6, 0.004, turn=0.4),
+    mats = dict(cut=M.harbour("Quay ashlar", "9f927b", "7d7260"), mortar=M.harbour("Quay joints", "7b705e", "5d5446"), kerb=M.harbour("Quay kerb", "a89c86", "867b68"), cement=M.cast(M.surface("Quay cement", "brushed_concrete_2", "a99e8a", 0.75, 0.7, 0.004)),
+                yard=M.cast(M.surface("Yard cement", "brushed_concrete_2", "aea38e", 0.7, 0.6, 0.004, turn=0.4)),
                 iron=M.paint("Ring iron", "33302c", 0.6, 0.5), rope=M.paint("Hemp", "9c8a66", 0.95))
     b = Body("Quay • core", group, 0.0)
     b.slab(strip(0, 5.2), -6.0, LIFT - 0.36, "mortar")
@@ -440,8 +440,10 @@ def scene(view=None):
     s.keep(box(-HALF - 1.5, -34, HALF + 1.5, 28), box(HALF, -34, 99.5, 34), Polygon(EDGE + [(190, 4), (-62, 0), (-120, -26)]))
     s.scatter("rock", 5200, 18, 420, (0.4, 1.9), gather=0.9, name="Rocks", lowest=LIFT + 0.6, seed=2)
     s.scatter("lentisk", 6500, 20, 620, (0.7, 2.1), gather=0.85, name="Lentisk", lowest=LIFT + 0.4, seed=3)
-    s.carpet(20, 750, 0.7, 180000, lowest=LIFT + 0.4, seed=4)
-    s.scatter("lentisk", 2500, 500, 1500, (1.0, 2.4), gather=0.9, name="Far lentisk", seed=5)
+    s.carpet(20, 480, 0.7, 120000, lowest=LIFT + 0.4, name="Near", seed=4)
+    # From the quay the hill is seen between 500 m and 1,400 m off.
+    s.carpet(480, 1450, 0.9, 210000, name="Far", stones=0.35, seed=14)
+    s.scatter("lentisk", 3500, 500, 1450, (0.5, 1.5), gather=0.95, name="Far lentisk", seed=5)
     s.scatter("olive", 90, 60, 700, (2.8, 5.0), gather=1.0, name="Wild olives", steepest=0.9, seed=6)
     s.plant("gum", [(66.0, -5.5), (71.5, -4.8), (90.0, -5.0)], (3.6, 5.2), seed=9)
     turn = radians(42.03)

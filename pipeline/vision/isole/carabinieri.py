@@ -344,18 +344,16 @@ def battlements():
 
 def beach_things(s):
     """Barrels, an upturned boat and a trestle, where the photograph has them."""
-    from customs import barrel, boat, palette
+    import boats
+    from customs import barrel, palette
     group = s.group
     b = Body("Barrels on the shingle", group, 0.004)
     for x, y, r in ((34.4, -2.0, 0.42), (35.95, -1.9, 0.44), (36.1, -0.55, 0.42)):
         hit, _ = s.on(x, y)
         barrel(b, x, y, hit.z - 0.04, r, 1.05)
     b.make(palette())
-    b = Body("Upturned boat", group, 0.003)
-    boat(b, 0, 0, 0, 0, 2.8, 1.10, 0.48, 3)
-    o = b.make(palette())
-    hit, _ = s.on(41.1, -3.75)   # seen from its end
-    o.matrix_world = Matrix.Translation((41.1, -3.75, hit.z + 0.50)) @ Matrix.Rotation(-0.84, 4, "Z") @ Matrix.Rotation(pi + 0.12, 4, "X")
+    hit, _ = s.on(42.0, -4.8)   # seen from its end
+    boats.ashore("upturned", group, 42.0, -4.8, hit.z - 0.03, -0.84, 2.9, 1.16, 0, over=True, lean=0.10)
     b = Body("Trestle", group, 0.004)
     hit, _ = s.on(43.4, -2.8)
     b.slab(box(-1.05, -0.20, 1.05, 0.20), 0.52, 0.58, "deal")

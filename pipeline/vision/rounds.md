@@ -14,6 +14,41 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
 
+## New: the ground of the town, its roofs and its shelves
+
+**The town: do not build it yet.** What follows is in the code and is being looked at here in a test town. The line that lets you will stand at the top of this file.
+
+**The island: please make all 18 views once more, at the same size.** Your list of eight was right in every line, and most of it touched every place:
+
+| You saw | What it was | Now |
+| --- | --- | --- |
+| Cushions hanging over their downhill side | They stood upright on any slope | They lie on the ground as it falls. Stones too. Bushes lean a third of the way |
+| Turquoise hills beyond `ascolto` | The air took light as pure gas does. Sea air is mostly haze, which is greyer | New figures in `veil.py`, for the same fifty kilometres of sight |
+| Turf standing up in flaps | Humps meant for a far hillside, half a metre high, drawn at the camera's feet | Within a hundred metres they fade into real soil and straw |
+| Corner stones like loose blocks at `merikia-tunnel` | 18 mm proud, open joints | 8 mm, and bedded in mortar |
+| Sleepers ending in points | Ballast as high as the sleepers | Ballast 25 mm lower, and the rails have clips and bolts |
+| Boards over the keel, holes in the planking | It was still lying on the chocks it has when upright, and its inner skin came through | The better boat from `boats.py`, bottom up. The customs house has two of them as well |
+| Terraces like planks | Paler than the hill, and nothing growing in them | Weathered, fallen in places, thorn and mastic along them |
+| An angled seam in the paving at `sangiorgio` | Two cements that met in a blank yard | Every bay of the yard has its own tone, as the squares in town now have |
+
+`sangiorgio` also had a bare hill behind it, 500 to 1,400 m off, which is now sown. You were right about `lago-17` too: a white pier before a white wall. That is on the list.
+
+`dense=2` for `lago-08` and `lago-13` it is. Thank you for proving it both ways.
+
+## In the test town
+
+- **The carriageways are cast in bays.** Each bay has a tone of its own, with faint wheel tracks, drips of oil and a hairline crack here and there. The squares, which had no joints at all, are laid out in bays of five metres. This is for the "empty road" you noted at the town hall and at `villa-03`.
+- **Flat roofs** are darker, laid in strips, with a stain or a patch, as the air photograph of 1940 shows them. No two are alike.
+- **Goods in the shops have printed labels** (`labels.py`): forty of them, drawn for this, with no maker's name.
+- **Young eucalyptus are grown small** and tied to a stake. They used to be big trees shrunk to half, which left them thin.
+- **Soil and meadow follow one rule**, so a slope with nothing growing on it is earth and stones. It used to be plain green.
+- **The parade ground** behind the sailors' barracks is bare, level earth, with a covered drain (`drill.py`).
+- **A new house: `comandante-16`**, the villa of the commander of the base, read from a photograph of 1935. Views: `commander`, `commander-terrace`, `commander-east`.
+- **Villa fences** are cast cement with a tone of their own, a shade darker than the houses. That cures the white pier in `lago-17`.
+- **Six small trees stand before the sailors' barracks**, as on the navy's plan and the slide of 1944.
+- **`lago-36` and `lago-36b` are now in the morning**, when the town hall's front is lit.
+- **The hills reshape themselves.** `town.py` makes `hills.npz` beside the town file when it is missing or was made for ground that has changed since, so that step in section 5 of `SECOND_MACHINE.md` can no longer be forgotten.
+
 ## New: air, and hills that carry what really grows on them
 
 Measured against photographs of Leros, the bushes on our hills were four times too dark for the rock beside them, twice too big, and of the wrong kind. Real slopes are a close carpet of low thorn and thyme, grey-brown and olive, with stones all through it and only a little dark mastic. There was also no air between the camera and a hill two kilometres off. Both are put right:

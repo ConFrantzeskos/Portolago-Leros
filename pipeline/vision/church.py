@@ -216,7 +216,7 @@ def palette():
         glass=M.glass(),
         yellow=M.cathedral("Pale yellow church glass", "f5ead0"),
         curtain=cloth("House curtain", "f1ece0"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         floor=M.tiles("House tile", "b8a588", "8c5c48", 0.20, 0.3),
         rope=M.paint("Bell rope", "a08a62", 0.9),
         water=M.water("Holy water"),

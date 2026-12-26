@@ -208,7 +208,7 @@ def portal():
         wing = Path.poly([a, b] if k > 0 else [b, a])
         l = wing.length
         steps_ = 9
-        quoins(o.trims, wing, -0.45, high - 0.10 - 2.55 * 8 / 9, "quoin", 0.45, k < 0, 4 + k)
+        quoins(o.trims, wing, -0.45, high - 0.10 - 2.55 * 8 / 9, "quoin", 0.45, k < 0, 4 + k, joint="fair")
         for j in range(steps_):
             f0, f1 = j / steps_, (j + 1) / steps_
             z = high - 0.10 - 2.55 * (f0 if k > 0 else 1 - f1)
@@ -268,7 +268,7 @@ def ballast(o, p, up, beds=()):
         far = np.array([np.hypot(*(np.asarray(q) - c).T).min() for c in p])
         under = np.maximum(under, 0.05 * np.clip((0.75 - far) / 0.35, 0, 1))
     rows = []
-    for a, h in ((-1.02, -0.16), (-0.80, -0.045), (-0.60, -0.006), (-0.30, 0.004), (0.0, -0.004), (0.30, 0.004), (0.60, -0.006), (0.80, -0.045), (1.02, -0.16)):
+    for a, h in ((-1.02, -0.17), (-0.82, -0.070), (-0.62, -0.030), (-0.30, -0.022), (0.0, -0.028), (0.30, -0.022), (0.62, -0.030), (0.82, -0.070), (1.02, -0.17)):
         q = p + n * (a + r.uniform(-0.03, 0.03, len(p)) * (abs(a) > 0.5))[:, None]
         rows.append([(x, y, up(x, y) + h + g - u) for (x, y), g, u in zip(q, r.uniform(-0.007, 0.007, len(p)), under)])
     for one, two in zip(rows, rows[1:]):
@@ -345,7 +345,12 @@ def track(o, line, up, gauge=0.60, others=(), later=()):
         i = min(int(np.searchsorted(run, s)), len(p) - 1)
         c, t, m = p[i], d[i], n[i]
         quad = [c + m * a + t * b for a, b in ((-0.48, -0.065), (0.48, -0.065), (0.48, 0.065), (-0.48, 0.065))]
-        o.iron.slab(Polygon([tuple(v) for v in quad]), z[i] - 0.05, z[i] + 0.004, "rail")
+        o.iron.slab(Polygon([tuple(v) for v in quad]), z[i] - 0.06, z[i] + 0.004, "rail")
+        for a in (-gauge / 2, gauge / 2):                      # a clip and a bolt on each side of each rail
+            for k in (-0.048, 0.048):
+                e = c + m * (a + k)
+                o.iron.slab(Polygon([tuple(e + m * u + t * v) for u, v in ((-0.020, -0.022), (0.020, -0.022), (0.020, 0.022), (-0.020, 0.022))]), z[i], z[i] + 0.018, "rail")
+                o.iron.slab(Polygon([tuple(e + m * 0.012 * cos(w * pi / 3) + t * 0.012 * sin(w * pi / 3)) for w in range(6)]), z[i] + 0.016, z[i] + 0.034, "rail")
     return p, z
 
 
@@ -410,7 +415,7 @@ def walls(o, m, z, gap):
         path = Path.poly(spin(q[::-1] if x0 < x1 else q, m["mid"], m["turn"]))
         inner = abs(x1 - x0)
         l = path.length
-        quoins(o.trims, path, z - 1.6, z + BANK + 0.05 - (BANK - 0.35) * (1 - l / 30 / (l - inner)), "quoin", 0.50, x0 < x1, 11)
+        quoins(o.trims, path, z - 1.6, z + BANK + 0.05 - (BANK - 0.35) * (1 - l / 30 / (l - inner)), "quoin", 0.50, x0 < x1, 11, joint="fair")
         cuts = np.linspace(0, l, 16)
         for u, v in zip(cuts, cuts[1:]):
             far = ((u + v) / 2 if x0 < x1 else l - (u + v) / 2)

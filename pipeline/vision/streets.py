@@ -132,6 +132,15 @@ def bonded(lines, rim, reach=7.0):
     return lines
 
 
+def to_rim(line, rim, near=0.05, over=0.06):
+    """Carry the ends of a joint that stop just short of the kerb on to it, so that it parts the cement from edge to edge."""
+    c = [np.array(p) for p in line.coords]
+    for i, j in ((0, 1), (-1, -2)):
+        if rim.distance(Point(*c[i])) < near:
+            c[i] = c[i] + (c[i] - c[j]) / max(np.hypot(*(c[i] - c[j])), 1e-9) * over
+    return LineString(c)
+
+
 def eased(road, hard, deep=1.3):
     """The road with its kerbs drawn in easy lines.
 
@@ -271,7 +280,7 @@ class Network:
                 me.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", np.asarray(value, np.float32))
             b = bmesh.new()
             b.from_mesh(me)
-            bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-3)
+            bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-3)       # the slits between the bays are 4 mm wide and stay open under the bitumen
             b.to_mesh(me)
             b.free()
             me.polygons.foreach_set("use_smooth", np.full(len(me.polygons), smooth))
@@ -280,8 +289,26 @@ class Network:
             group.objects.link(o)
             return o
 
-        v, f = self.drape(self.road, crown)
-        mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]))
+        # The carriageway is cast bay by bay between its joints. Each bay is its own piece with a number of its own, for its tone, and knows how far it lies from the
+        # middle of the wheels' way on either side of the street.
+        self.sealed = self.seams()
+        cuts = shapely.unary_union([to_rim(q, edge).buffer(0.002, cap_style=2) for q in self.sealed])
+        bays, rnd = polygons(self.road.difference(cuts)), random.Random(1938)
+        middles, half = [q for _, _, q in self.streets], np.array([(w - 4.2) / 2 for _, w, _ in self.streets])
+        v, f, tone, lane, start = [], [], [], [], 0
+        for q in bays:
+            a, b = self.drape(q, crown)
+            if not len(a):
+                continue
+            f += [tuple(i + start for i in t) for t in b]
+            v.append(a)
+            start += len(a)
+            tone.append(np.full(len(a), rnd.random()))
+            c = shapely.points(q.representative_point().x, q.representative_point().y)
+            k = min(range(len(middles)), key=lambda i: shapely.distance(middles[i], c) - half[i]) if middles else None
+            lane.append(shapely.distance(middles[k], shapely.points(a[:, :2])) - half[k] / 2 if middles else np.full(len(a), 9.0))
+        v = np.concatenate(v)
+        mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]), bay=np.concatenate(tone), lane=np.concatenate(lane))
         v, f = self.drape(self.walk, tread)
         mesh("Street • footpath", v, f, "walk", edge=far(v[:, :2]))
         # Mortar under the kerbstones. They are straight and the footpath's edge is curved, and the slit between them opened on nothing.
@@ -362,13 +389,9 @@ class Network:
         for k in range(n):
             b.face([(*a[k], z[k]), (*c[k], z[k]), (*c[k + 1], z[k + 1]), (*a[k + 1], z[k + 1])], mat)
 
-    def joints(self, group, mats, crown, tread):
-        from kit import Body
-        rnd = random.Random(1935)
-        b, done = Body("Street • joints", group), Polygon()
-        core = self.road.buffer(-0.02)
-        lay = lambda shape, wide, mat, rise: [self.ribbon(b, q, wide, mat, rise, rnd) for q in (getattr(shape, "geoms", [shape])) if q.geom_type == "LineString" and q.length > 0.4]
-        sealed = []
+    def seams(self):
+        """The lines along which the carriageway was cast: down the middle, and across every five metres."""
+        rnd, done, core, sealed = random.Random(1935), Polygon(), self.road.buffer(-0.02), []
         keep = lambda shape: sealed.extend(q for q in getattr(shape, "geoms", [shape]) if q.geom_type == "LineString" and q.length > 0.8)
         for _, w, q in self.streets:
             strip = q.buffer((w - 4.2) / 2 + 0.6, cap_style=2).intersection(core).difference(done)
@@ -394,7 +417,27 @@ class Network:
                     n = (-(r.y - p.y) / d, (r.x - p.x) / d)
                     keep(LineString([(p.x - n[0] * w / 2, p.y - n[1] * w / 2), (p.x + n[0] * w / 2, p.y + n[1] * w / 2)]).intersection(open_))
                 s += 5.0
-        for q in bonded(sealed, core.boundary):
+            done = done.union(q.buffer(w / 2 + 0.6, cap_style=2))
+        # Squares and the wide mouths of streets, which no middle line reaches: cast in bays of five metres, square to their own longest side.
+        for q in polygons(core.difference(done).buffer(-0.8, join_style=2).buffer(0.8, join_style=2).intersection(core)):
+            if q.area < 40:
+                continue
+            c = list(q.minimum_rotated_rectangle.exterior.coords)[:3]
+            o, u, w = np.array(c[0]), np.array(c[1]) - np.array(c[0]), np.array(c[2]) - np.array(c[1])
+            for a, b in ((u, w), (w, u)):
+                long = float(np.hypot(*a))
+                n = max(1, round(long / 5.0))
+                for k in range(1, n):
+                    m = o + a * (k + rnd.uniform(-0.03, 0.03)) / n
+                    keep(LineString([m - b * 0.1, m + b * 1.1]).intersection(q))
+        return bonded(sealed, core.boundary)
+
+    def joints(self, group, mats, crown, tread):
+        from kit import Body
+        rnd = random.Random(1935)
+        b = Body("Street • joints", group)
+        lay = lambda shape, wide, mat, rise: [self.ribbon(b, q, wide, mat, rise, rnd) for q in (getattr(shape, "geoms", [shape])) if q.geom_type == "LineString" and q.length > 0.4]
+        for q in self.sealed:
             lay(q, 0.022, "tar", crown)
         # Footpaths: scored across at every second kerbstone, and once along the middle where they are wide.
         near = STRtree(polygons(self.walk))
@@ -559,6 +602,29 @@ def palette():
         c = t.mix(c, (0.72, 0.70, 0.66, 1), t.ramp(mid.outputs[0], 0.60, 0.95), "MULTIPLY")
         spot = t.noise(at, 1.3, 3, 0.5)
         c = t.mix(c, (0.62, 0.60, 0.57, 1), t.ramp(spot.outputs[0], 0.70, 0.76), "MULTIPLY")
+        if edge == "wheels":
+            # No two bays came out of the mixer alike. What wheels there were ran in the same place: a darker, smoother pair of tracks, with drips of oil between them.
+            sums = lambda op, x, y: (lambda n: ([t.links.new(s, n.inputs[i]) if hasattr(s, "is_output") else setattr(n.inputs[i], "default_value", s) for i, s in enumerate((x, y))], n.outputs[0])[1])(t.add("ShaderNodeMath", operation=op))
+            read = lambda key: t.add("ShaderNodeAttribute", attribute_name=key).outputs["Fac"]
+            bay, lane = read("bay"), read("lane")
+            c = t.mix(c, t.mix((0.86, 0.855, 0.84, 1), (1.10, 1.09, 1.075, 1), bay), 1.0, "MULTIPLY")
+            off = sums("ABSOLUTE", sums("ADD", lane, sums("MULTIPLY", sums("SUBTRACT", big.outputs[0], 0.5), 1.3)), 0.0)
+            band = lambda x, middle, wide: t.ramp(sums("ABSOLUTE", sums("SUBTRACT", x, middle), 0.0), wide, 0.02)
+            tracks = sums("MULTIPLY", band(off, 0.66, 0.30), t.ramp(mid.outputs[0], 0.30, 0.62))
+            c = t.mix(c, (0.80, 0.79, 0.785, 1), sums("MULTIPLY", tracks, 0.8), "MULTIPLY")
+            drip = t.noise(at, 7.0, 2, 0.4)
+            oil = sums("MULTIPLY", band(off, 0.0, 0.42), t.ramp(drip.outputs[0], 0.665, 0.72))
+            c = t.mix(c, (0.46, 0.44, 0.42, 1), sums("MULTIPLY", oil, 0.75), "MULTIPLY")
+            # Hairline cracks, in some bays only.
+            warp = t.add("ShaderNodeVectorMath", operation="ADD")
+            t.link(at, warp.inputs[0])
+            soft = t.noise(at, 1.1, 5, 0.62)
+            t.links.new(t.mix((0, 0, 0, 1), soft.outputs[1], 0.55), warp.inputs[1])
+            net = t.add("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+            net.inputs["Scale"].default_value = 0.36
+            t.link(warp, net.inputs["Vector"])
+            crack = sums("MULTIPLY", t.ramp(net.outputs["Distance"], 0.0016, 0.0004), sums("MULTIPLY", t.ramp(bay, 0.62, 0.70), t.ramp(big.outputs[0], 0.42, 0.55)))
+            c = t.mix(c, (0.42, 0.40, 0.38, 1), sums("MULTIPLY", crack, 0.8), "MULTIPLY")
         if edge:
             # Dust and grit gather along the kerb.
             g = t.add("ShaderNodeAttribute", attribute_name="edge")
@@ -578,7 +644,7 @@ def palette():
         t.link(t.bump(t.mix(a[2], b[2], t.ramp(mid.outputs[0], 0.40, 0.62)), 0.8, grain, t.bump(mid.outputs[0], 0.25, 0.02)), s.inputs["Normal"])
         return t.mat
 
-    return dict(road=cement("Street cement", "gravel_concrete_04", "gravel_concrete", "9a9182", 0.75, "b9a98a", 0.84, 0.004, True),
+    return dict(road=cement("Street cement", "gravel_concrete_04", "gravel_concrete", "918878", 0.75, "b9a98a", 0.84, 0.004, "wheels"),
                 walk=cement("Footpath cement", "granular_concrete", "brushed_concrete_2", "a0988a", 0.65, "b0a287", 0.78, 0.0025, True),
                 kerb=cement("Kerb cement", "gravel_concrete", "gravel_concrete_04", "cdc6b6", 0.55, "b9a98a", 0.80, 0.003, False),
                 tar=M.paint("Bitumen joint", "4b4742", 0.6), score=M.paint("Scored joint", "5f5a51", 0.9), iron=M.paint("Gully iron", "2d2c2a", 0.6, 0.5))

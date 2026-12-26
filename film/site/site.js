@@ -189,6 +189,13 @@ function buildStory() {
     img.replaceWith(button)
     button.append(img)
   }
+  // The numbered drawing: a name lights its numbers, and a number its name.
+  for (const f of $$('.keyed')) {
+    const light = e => { const n = e?.target.closest?.('[data-n]')?.dataset.n; $$('[data-n]', f).forEach(x => x.classList.toggle('on', x.dataset.n === n)) }
+    f.addEventListener('pointerover', light)
+    f.addEventListener('focusin', light)
+    f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') light() })
+  }
   // A figure that is the opening of a film says so, and plays it once it is made.
   for (const figure of $$('#story figure[data-film]:not([hidden])')) {
     const name = figure.dataset.film, frame = make('div', { class: 'opening shade' })

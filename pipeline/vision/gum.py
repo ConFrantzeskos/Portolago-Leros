@@ -51,11 +51,11 @@ def leaf():
 
 
 class Gum:
-    def __init__(self, seed, high=9.0):
+    def __init__(self, seed, high=9.0, girth=0.017):
         self.r, self.own, self.v, self.f, self.which = random.Random(seed), random.Random(seed + 1000), [], [], []
         self.high = high
         lean = Vector((self.r.gauss(0, 0.07), self.r.gauss(0, 0.07), 1)).normalized()
-        self.limb(Vector((0, 0, -0.25)), lean, 0.017 * high, high * self.r.uniform(0.62, 0.74), 0)
+        self.limb(Vector((0, 0, -0.25)), lean, girth * high, high * self.r.uniform(0.62, 0.74), 0)
 
     def tube(self, path, radii, sides):
         base, side = len(self.v), None
@@ -166,6 +166,28 @@ class Gum:
 
 def grown(k, seed=7, high=9.0):
     return Gum(seed + k, high * (0.9 + 0.12 * k))
+
+
+def young(count=4, seed=31, high=4.4):
+    """Trees two or three years in the ground, each tied to its stake. They are grown small, not shrunk: a young tree has leaves as long as an old one's, so its crown is close."""
+    mats = [bpy.data.materials.get("Gum bark") or bark(), bpy.data.materials.get("Gum leaf") or leaf(), M.timber("Tree stake", "8d7a5e"), M.paint("Tree tie", "a08a63", 0.95)]
+    out = []
+    for k in range(count):
+        g = Gum(seed + k, high * (0.88 + 0.10 * k), 0.0115)
+        a = 0.9 + 1.7 * k
+        foot, sides = Vector((0.17 * cos(a), 0.17 * sin(a), 0)), len(g.which)
+        g.tube([foot + UP * z for z in (-0.4, 0.5, 1.75, 1.80)], [0.030, 0.030, 0.027, 0.016], 10)
+        g.which[sides:] = [2] * (len(g.which) - sides)
+        near, sides = min((v for v in g.v[:14 * 12]), key=lambda v: abs(v.z - 1.45)), len(g.which)
+        trunk = sum((v for v in g.v[:14 * 12] if abs(v.z - near.z) < 0.03), Vector()) / max(1, sum(abs(v.z - near.z) < 0.03 for v in g.v[:14 * 12]))
+        post = foot + UP * 1.45
+        for h in (0.0, 0.03):
+            g.tube([post + UP * h - (trunk - post) * 0.25, trunk + UP * (1.45 - trunk.z + h) + (trunk - post) * 0.20], [0.034, 0.042], 8)
+        g.which[sides:] = [3] * (len(g.which) - sides)
+        o = bpy.data.objects.new(f"Young gum {k}", g.mesh(f"Young gum {k}", mats))
+        o["tall"] = max(v.z for v in g.v)
+        out.append(o)
+    return out
 
 
 def make(count=3, seed=7, high=9.0):

@@ -18,7 +18,9 @@ import bpy
 import numpy as np
 
 NAME = "Air between"
-TAKES = np.array([5.7e-5, 7.5e-5, 10.7e-5])        # what a metre takes of red, green and blue
+# What a metre takes of red, green and blue. Fifty kilometres of sight means 7.5e-5 of green. Clean air alone accounts for 1.2e-5 of that and favours blue by the
+# fourth power; the rest is sea haze, which favours it by little more than the first. With too much blue in it, hills six kilometres off came out turquoise.
+TAKES = np.array([6.5e-5, 7.5e-5, 10.0e-5])
 
 
 def group():

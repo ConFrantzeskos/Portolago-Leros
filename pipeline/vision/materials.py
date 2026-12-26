@@ -219,6 +219,66 @@ def surface(name, scan, hexa=None, keep=0.8, relief=0.8, height=0.008, size=None
     return t.mat
 
 
+def cast(mat, spread=0.13, stains=0.5):
+    """Cement laid bay by bay: each bay, being a piece of its own, gets its own tone, and water has left wide soft stains across them. mat is a surface()."""
+    t = Tree.__new__(Tree)
+    t.mat, t.nodes, t.links = mat, mat.node_tree.nodes, mat.node_tree.links
+    s = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+    was, g, at = s.links[0].from_socket, t.add("ShaderNodeNewGeometry"), t.place()
+    lo, hi = 1 - spread, 1 + spread
+    tone = t.mix(was, t.mix((lo, lo * 0.99, lo * 0.97, 1), (hi, hi, hi * 1.01, 1), g.outputs["Random Per Island"]), 1.0, "MULTIPLY")
+    wet, spot = t.noise(at, 0.16, 6, 0.62), t.noise(at, 0.9, 6, 0.7)
+    tone = t.mix(tone, t.mix((0.80, 0.78, 0.74, 1), (1.05, 1.05, 1.05, 1), t.ramp(wet.outputs[0], 0.36, 0.60)), stains, "MULTIPLY")
+    t.links.new(t.mix(tone, t.mix((0.72, 0.69, 0.64, 1), (1, 1, 1, 1), t.ramp(spot.outputs[0], 0.27, 0.37)), stains, "MULTIPLY"), s)
+    return mat
+
+
+def roofing(name, hexa="877f70", scan="sandy_gravel", lift=4.2, wide=2.6):
+    """A flat roof of cement screed after a few summers. The air photograph of 1940 shows the roofs of the town as dark as its streets, blotched, and no two alike.
+
+    It was laid by the lift, so each strip has its own tone. Rain stood in the hollows and left rims. Leaks were stopped with bitumen, and now and then with lime."""
+    m, t = surface(name, scan, hexa, 0.6, 0.5, 0.004), Tree.__new__(Tree)
+    t.mat, t.nodes, t.links = m, m.node_tree.nodes, m.node_tree.links
+    s = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+    colour = s.inputs["Base Color"].links[0].from_socket
+    who = t.add("ShaderNodeObjectInfo").outputs["Random"]
+    at = t.place()
+    op = lambda kind, x, y: (lambda n: ([t.links.new(v, n.inputs[i]) if hasattr(v, "is_output") else setattr(n.inputs[i], "default_value", v) for i, v in enumerate((x, y))], n.outputs[0])[1])(t.add("ShaderNodeMath", operation=kind))
+    # Strips, staggered from row to row
+    part = t.add("ShaderNodeSeparateXYZ")
+    t.link(at, part.inputs[0])
+    row = op("FLOOR", op("DIVIDE", part.outputs["Y"], wide), 0.0)
+    cell = op("FLOOR", op("ADD", op("DIVIDE", part.outputs["X"], lift), op("MULTIPLY", row, 0.37)), 0.0)
+    where = t.add("ShaderNodeCombineXYZ")
+    for v, i in ((row, 0), (cell, 1), (op("MULTIPLY", who, 91.0), 2)):
+        t.links.new(v, where.inputs[i])
+    tone = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
+    t.link(where, tone.inputs["Vector"])
+    colour = t.mix(colour, t.mix((0.86, 0.855, 0.85, 1), (1.09, 1.085, 1.07, 1), tone.outputs["Value"]), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.80, 0.80, 0.80, 1), (1.12, 1.11, 1.09, 1), who), 1.0, "MULTIPLY")
+    # Hollows where water stood: dark silt inside, a pale rim of lime
+    pond = t.noise(at, 0.42, 4, 0.55).outputs[0]
+    colour = t.mix(colour, (0.70, 0.685, 0.66, 1), op("MULTIPLY", t.ramp(pond, 0.53, 0.68), 0.55), "MULTIPLY")
+    rim = op("MULTIPLY", t.ramp(pond, 0.515, 0.535), t.ramp(pond, 0.560, 0.540))
+    colour = t.mix(colour, (1.20, 1.18, 1.13, 1), op("MULTIPLY", rim, 0.25), "MULTIPLY")
+    # Repairs
+    patch = t.add("ShaderNodeTexVoronoi", feature="F1", distance="CHEBYCHEV")
+    patch.inputs["Scale"].default_value = 0.55
+    bent = t.add("ShaderNodeVectorMath", operation="ADD")
+    t.link(at, bent.inputs[0])
+    t.links.new(t.mix((0, 0, 0, 1), t.noise(at, 1.6, 4, 0.6).outputs[1], 0.35), bent.inputs[1])
+    t.link(bent, patch.inputs["Vector"])
+    lot = t.add("ShaderNodeSeparateColor")
+    t.links.new(patch.outputs["Color"], lot.inputs[0])
+    inside = t.ramp(patch.outputs["Distance"], 0.31, 0.29)
+    bitumen = op("MULTIPLY", inside, t.ramp(lot.outputs["Red"], 0.955, 0.960))
+    lime = op("MULTIPLY", inside, t.ramp(lot.outputs["Green"], 0.970, 0.975))
+    colour = t.mix(colour, srgb("4a4640"), op("MULTIPLY", bitumen, 0.50))
+    colour = t.mix(colour, srgb("bdb5a4"), op("MULTIPLY", lime, 0.35))
+    t.links.new(colour, s.inputs["Base Color"])
+    return m
+
+
 def paint(name, hexa, rough=0.38, metal=0.0):
     t = Tree(name)
     c, at = srgb(hexa), t.place()

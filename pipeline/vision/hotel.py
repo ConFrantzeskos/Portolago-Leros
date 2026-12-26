@@ -274,7 +274,7 @@ def palette():
         mirror=M.paint("Mirror", "e8ebea", 0.02, 1.0),
         glass=M.glass(),
         blocks=blockglass("Glass block"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         lead=M.paint("Zinc sheet", "8f918f", 0.45, 0.8),
         portico=M.tiles("Portico tile", "d3c8b2", "b7a688", 0.20, 0.36),
         band=rooms.terrazzo("Border tile", rooms.REDS, 0.20),

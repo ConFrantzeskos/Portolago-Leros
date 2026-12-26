@@ -478,11 +478,12 @@
    "dates": "Several dates. For the great store the sources give 1935 and 1939",
    "today": "The store has lost part of its roof. The ice works became the Isidoreio home.",
    "text": [
-    "These five buildings belong to the naval base, west of the town. The great store has a stepped gable, a lintel raised over its gate, and wedge-shaped buttresses down its sides. The Greek Ministry of Culture dates it to 1939. But in a photograph of a parade behind the sailors’ barracks, dated 4 November 1935, a long wall with buttresses stands in scaffolding, and when our model is laid over the picture the wall is the side of the store. The Casa Rossa is older, a mansion that the navy took over as a guest house for officers.",
-    "The ice works had one storey. By the time the Isidoreio home moved in, in October 1978, it had three. A customs office and the Mattantou house, with its many-sided stair tower, complete the group."
+    "These six buildings belong to the naval base, west of the town. The great store has a stepped gable, a lintel raised over its gate, and wedge-shaped buttresses down its sides. The Greek Ministry of Culture dates it to 1939. But in a photograph of a parade behind the sailors’ barracks, dated 4 November 1935, a long wall with buttresses stands in scaffolding, and when our model is laid over the picture the wall is the side of the store. The Casa Rossa is older, a mansion that the navy took over as a guest house for officers.",
+    "The ice works had one storey. By the time the Isidoreio home moved in, in October 1978, it had three. A customs office and the Mattantou house, with its many-sided stair tower, stand among them.",
+    "The commander of the base lived in an older villa on a terrace above the west quay. It is in the background of the same parade photograph: one tall storey, white corner strips, an iron rail between piers. A bird’s-eye view of the base gives it the number 16, “Alloggio Comandante la Base Navale”. The villa still stands."
    ],
    "rests": "The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.",
-   "inferred": "All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. No source shows an interior, so there are plain rooms behind the windows.",
+   "inferred": "All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 228–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
    {
@@ -503,6 +504,7 @@
     {"view": "mansion", "alt": "The Casa Rossa and its arched terrace"},
     {"view": "customs", "alt": "The old customs office with its bracketed balcony"},
     {"view": "house", "alt": "The Mattantou house and its many-sided stair tower"},
+    {"view": "commander", "alt": "The commander’s villa on its terrace, early on a June morning"},
     {"view": "ice", "alt": "The single-storey ice works"},
     {"view": "mansion-front", "alt": "The Casa Rossa head on, with a lantern on the roof"},
     {"view": "arcade", "alt": "Under the arches of the Casa Rossa"},
@@ -510,9 +512,11 @@
     {"view": "balcony", "alt": "The curved balcony rail of the customs office"},
     {"view": "corbel", "alt": "A half-round corbel beside the store gate"},
     {"view": "flank", "alt": "The buttressed side of the store"},
+    {"view": "commander-terrace", "alt": "The commander’s terrace, with its scrolled iron rail"},
     {"view": "tower", "alt": "Three doorways at the foot of the stair tower"},
     {"view": "ice-dock", "alt": "The loading platform of the ice works"},
-    {"view": "shutter", "alt": "Louvred shutters on the customs office"}
+    {"view": "shutter", "alt": "Louvred shutters on the customs office"},
+    {"view": "commander-east", "alt": "The harbour side of the commander’s villa"}
    ]
   },
   {

@@ -13,12 +13,13 @@ The large form, the shore and every place where something is built stay as surve
 
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 
 CELL = 3.0
 MIDDLE = 2760.0, -3950.0   # the quay
-BOX = 700.0, -7900.0, 5200.0, -2000.0
+BOX = 700.0, -7900.0, 5200.0, -500.0
 
 
 def shape(ground, stands, eyes, out):
@@ -189,7 +190,7 @@ def shape(ground, stands, eyes, out):
     j, i = q // W + rng.uniform(-0.5, 0.5, len(q)), q % W + rng.uniform(-0.5, 0.5, len(q))
     stone = np.stack([x0 + i * CELL, y0 + j * CELL, nd.map_coordinates(h, [j, i], order=1), np.exp(rng.normal(0.1, 0.5, len(j))), rng.uniform(0, 2 * np.pi, len(j))], 1).astype(np.float32)
     print("fine", len(A[1]), "coarse", len(B[1]), "bushes", len(bush), "rocks", len(stone), flush=True)
-    np.savez(out, d=d.astype(np.float16), open=np.packbits(lie_open), bush=bush, stone=stone, **{f"{k}{n}": v for k, s in (("a", A), ("b", B)) for n, v in zip("vfrwo", s)})
+    np.savez(out, of=mark(ground), d=d.astype(np.float16), open=np.packbits(lie_open), bush=bush, stone=stone, **{f"{k}{n}": v for k, s in (("a", A), ("b", B)) for n, v in zip("vfrwo", s)})
 
 
 def move(points, d):
@@ -207,7 +208,7 @@ def move(points, d):
 def surface():
     """Spring on a limestone hill: grey rock with lichen, thin green and straw between, thorny cushions everywhere."""
     import materials as M
-    from town import attribute, hill_look, times
+    from town import attribute, close_by, hill_look, times
 
     t = M.Tree("Highland")
     at = t.place()
@@ -225,6 +226,14 @@ def surface():
         t.link(warp, v.inputs["Vector"])
         spot = t.ramp(v.outputs["Distance"], 0.42, 0.26)
         land = t.mix(land, M.srgb(colour), times(t, spot, times(t, t.ramp(mid.outputs[0], 0.40, 0.56), keep * 2)))
+    # At one's feet it is stony soil with last year's straw on it, in the same colours.
+    near = close_by(t)
+    one, _, low = t.scan("sandy_gravel", 2.3, 0.4)
+    two, _, high_ = t.scan("rocky_gravel", 3.1, 1.1)
+    some = t.ramp(grit.outputs[0], 0.44, 0.58)
+    soil = t.mix(t.tinted("sandy_gravel", M.srgb("9c8a66"), 1.0, one), t.tinted("rocky_gravel", M.srgb("8c7c5a"), 1.3, two), some)
+    soil = t.mix(soil, t.mix((0.74, 0.78, 0.58, 1), (1.08, 1.06, 1.0, 1), t.ramp(fine.outputs[0], 0.36, 0.60)), 1.0, "MULTIPLY")
+    land = t.mix(land, t.mix(soil, land, 0.18), near)
     stone = t.mix(M.srgb("a79c88"), M.srgb("857c6b"), t.ramp(fine.outputs[0], 0.40, 0.60))
     stone = t.mix(stone, M.srgb("655e4e"), t.ramp(grit.outputs[0], 0.56, 0.68))
     # Limestone is never smooth: broken faces from a scanned shore, cracks along the beds, lichen in grey and rust.
@@ -251,7 +260,17 @@ def surface():
     b = t.shader(None, 0.95)
     t.links.new(colour, b.inputs["Base Color"])
     broken = t.bump(times(t, crack.outputs[0], bare), 1.0, 1.5, t.bump(times(t, high, bare), 1.0, 0.45, bump))
-    t.link(t.bump(grit.outputs[0], 0.5, 0.5, t.bump(fine.outputs[0], 0.8, 1.6, broken)), b.inputs["Normal"])
+    # Humps a metre across tell from afar. Near by they would stand up like torn turf, and the soil's own grain takes their place.
+    away = t.ramp(near, 1.0, 0.0)
+    hump, knob = t.bump(fine.outputs[0], 0.8, 1.6, broken), t.add("ShaderNodeBump")
+    t.links.new(times(t, away, 0.7), hump.inputs["Strength"])
+    knob.inputs["Distance"].default_value = 0.5
+    t.links.new(times(t, away, 0.5), knob.inputs["Strength"])
+    t.links.new(grit.outputs[0], knob.inputs["Height"])
+    t.link(hump, knob.inputs["Normal"], "Normal")
+    grain = t.bump(t.mix(low, high_, some), 0.9, 0.016, t.bump(fine.outputs[0], 0.5, 0.10, knob))
+    t.links.new(times(t, near, 0.9), grain.inputs["Strength"])
+    t.link(grain, b.inputs["Normal"])
     return t.mat
 
 
@@ -297,9 +316,43 @@ def measure(scene, shots, folder):
     print("GROUND", n, "points;", sum(map(len, feet)), "footprints;", len(eyes), "camera places", flush=True)
 
 
+def mark(ground):
+    """A name for this ground, to the nearest ten centimetres. Shaped hills carry it, so that they are not laid on a town whose slopes have changed since."""
+    import hashlib
+
+    return hashlib.sha1(np.round(np.load(ground)["v"], 1).astype(np.float32).tobytes()).hexdigest()
+
+
+def ready(folder):
+    """True if folder holds hills.npz for this piece of ground. If it is missing, or was made for other ground, work it out now: about four minutes.
+    It needs a Python with NumPy, Numba and SciPy, which Blender's has not: REEL says where one is, or reelenv/bin/python is looked for."""
+    import os
+    import subprocess
+
+    made, size = Path(folder) / "hills.npz", tuple(int((BOX[k + 2] - BOX[k]) / CELL) + 1 for k in (1, 0))
+    want = mark(Path(folder) / "ground.npz")
+
+    def fits():
+        if not made.exists():
+            return False
+        q = np.load(made)
+        return q["d"].shape == size and "of" in q and str(q["of"]) == want
+
+    if fits():
+        return True
+    tries = [os.environ.get("REEL")] + [str(p / "reelenv" / "bin" / "python") for p in (Path.cwd(), Path(folder).parent, Path(folder).parent.parent)]
+    python = next((p for p in tries if p and Path(p).exists()), None)
+    if python:
+        print("HILLS are being shaped", flush=True)
+        clean = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHONPATH", "PYTHONHOME"))}
+        subprocess.run([python, str(Path(__file__).resolve()), "ground.npz", "footprints.npy", "eyes.json", "hills.npz"], cwd=folder, env=clean)
+    return fits()
+
+
 def build(scene, path, group=None):
     """Lay the shaped ground over the old, move what grows on it, and sow the scrub."""
     import bpy
+    import shore
 
     q = np.load(path)
     d = q["d"].astype(np.float32)
@@ -377,32 +430,42 @@ def build(scene, path, group=None):
     r = np.random.default_rng(7)
     on_hills = lambda *names: [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith(names)]
     shrubs, low = on_hills("Mastic"), on_hills("Burnet", "Thyme", "Spurge 1")
-    # Goats and ovens kept these hills low: one place in six has a dark mastic, and all the others carry thorn and thyme.
+    # Goats and ovens kept these hills low: one place in six has a dark mastic, and thorn and thyme cover the rest.
     bush = q["bush"]
     dark = r.random(len(bush)) < 0.10 + 0.22 * (bush[:, 3] > 1.8)
-    near = np.hypot(bush[:, 0] - MIDDLE[0], bush[:, 1] - MIDDLE[1]) < 1900
-    level = np.full((H, W), np.nan, np.float32)
-    for k in "ba":
-        v = q[k + "v"]
-        j, i = np.rint((v[:, 1] - BOX[1]) / CELL).astype(int), np.rint((v[:, 0] - BOX[0]) / CELL).astype(int)
-        level[np.clip(j, 0, H - 1), np.clip(i, 0, W - 1)] = v[:, 2]
-    thorn = np.concatenate([bush[~dark], bush[~dark & near], bush[~dark & near]])
-    thorn[:, :2] += r.normal(0, 1.9, (len(thorn), 2))
-    i, j = (thorn[:, 0] - BOX[0]) / CELL, (thorn[:, 1] - BOX[1]) / CELL
-    a, b = np.clip(i.astype(int), 0, W - 2), np.clip(j.astype(int), 0, H - 2)
-    p, s = i - a, j - b
-    thorn[:, 2] = (level[b, a] * (1 - p) + level[b, a + 1] * p) * (1 - s) + (level[b + 1, a] * (1 - p) + level[b + 1, a + 1] * p) * s - 0.03
-    thorn[:, 3], thorn[:, 4] = r.uniform(0.7, 1.5, len(thorn)) * np.where(np.hypot(thorn[:, 0] - MIDDLE[0], thorn[:, 1] - MIDDLE[1]) < 1900, 1, 1.5), r.uniform(0, 2 * np.pi, len(thorn))
-    thorn = thorn[np.isfinite(thorn[:, 2])]
+    # The thorn is sown by the ground: as thick as on the real hills where a camera comes near, thinner and larger where none does.
+    v, f = q["av"], q["af"]
+    e, w = v[f[:, 1]] - v[f[:, 0]], v[f[:, 3]] - v[f[:, 0]]
+    up = np.cross(e, w)
+    size, middle = np.abs(up[:, 2]), v[f].mean(1)
+    facing = up * np.sign(up[:, 2:]) / np.maximum(np.linalg.norm(up, axis=1), 1e-9)[:, None]
+    slope = np.hypot(up[:, 0], up[:, 1]) / np.maximum(size, 1e-6)
+    stands, far = Path(path).parent / "eyes.json", np.full(len(f), 1e9, np.float32)
+    for x, y in {(round(p[0], -1), round(p[1], -1)) for p in json.loads(stands.read_text())} if stands.exists() else [MIDDLE]:
+        far = np.minimum(far, np.hypot(middle[:, 0] - x, middle[:, 1] - y))
+    drift = np.clip(0.5 + 0.55 * shore.noise(middle[:, 0].astype(float), middle[:, 1].astype(float), 38, 3, 0.6, False, 31), 0, 1)
+    thick = 0.55 * np.minimum(1, 80 / np.maximum(far, 1)) ** 0.75 * np.minimum(1, 400 / np.maximum(far, 1)) * (0.6 + 0.4 * drift)
+    thick *= (1 - 0.7 * q["ar"][f].mean(1)) * np.clip((slope - 0.02) / 0.10, 0.05, 1) * (middle[:, 2] > 1.8)
+
+    def sown(share):
+        """So many to a square metre, laid on the faces themselves: x, y, z, how much larger for being far off, turn."""
+        k = np.repeat(np.arange(len(f)), r.poisson(thick * size * share))
+        s, u = r.random((2, len(k), 1))
+        p = v[f[k, 0]] + s * e[k] + u * w[k] + s * u * (v[f[k, 2]] - v[f[k, 1]] - w[k])
+        return np.column_stack([p[:, :2], p[:, 2] - 0.02 - 0.03 * np.minimum(slope[k], 0.8), 1 + np.minimum(far[k], 1400) / 900, r.uniform(0, 2 * np.pi, len(k)), facing[k]])
+
+    thorn, spine, loose = sown(1.0), sown(0.08), sown(0.12)
     rocks = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("namaqualand")]
-    for what, plants, places, tall in (("Scrub", shrubs, bush[dark], (0.8, 1.8)), ("Thorn", low, thorn, (0.40, 0.55)), ("Scree", rocks, q["stone"], (0.7, 1.6))):
+    spurge, low = [o for o in low if o.name.startswith("Spurge")], [o for o in low if not o.name.startswith("Spurge")]
+    for what, plants, places, tall in (("Scrub", shrubs, bush[dark], (0.5, 1.1)), ("Thorn", low, thorn, (0.22, 0.54)), ("Spurge", spurge, spine, (0.24, 0.50)),
+                                       ("Scree", rocks, q["stone"], (0.7, 1.6)), ("Loose stone", rocks, loose, (0.12, 0.50))):
         who = r.integers(0, len(plants), len(places))
         for n, plant in enumerate(plants):
             p = places[who == n]
             height = max(0.05, max(c[2] for c in plant.bound_box) * plant.matrix_basis[2][2])
-            k = np.minimum(p[:, 3], 3.0) * (tall[0] + tall[1]) / 2 / height
-            sow(bpy, f"{what} on the hills {n}", plant, p, k, group)
-    print("HILLS", len(q["af"]), len(q["bf"]), int(dark.sum()), "mastic", len(thorn), "cushions", len(q["stone"]), "stones;", len(shrubs), len(low), len(rocks), "kinds", flush=True)
+            k = np.minimum(p[:, 3], 3.0) * r.uniform(*tall, len(p)) / height
+            sow(bpy, f"{what} on the hills {n}", plant, p, k, group, p[:, 5:8] if p.shape[1] > 5 else None, 0.85)      # cushions lie on the slope as moss does on a stone
+    print("HILLS", len(q["af"]), len(q["bf"]), int(dark.sum()), "mastic", len(thorn) + len(spine), "cushions", len(q["stone"]) + len(loose), "stones;", len(shrubs), len(low), len(spurge), len(rocks), "kinds", flush=True)
 
 
 def drop(mesh, faces, what):
@@ -418,13 +481,20 @@ def drop(mesh, faces, what):
     g.free()
 
 
-def sow(bpy, name, plant, p, k, group):
-    """One small square to a plant: Blender stands a copy on each, turned and scaled as the square is."""
+def sow(bpy, name, plant, p, k, group, up=None, lean=0.0):
+    """One small square to a plant: Blender stands a copy on each, turned and scaled as the square is.
+    up: which way the ground faces at each. lean: how far the plant follows it, from 0 for a tree to 1 for a stone."""
     a = p[:, 4]
-    side = k / 2
-    c, s = np.cos(a) * side, np.sin(a) * side
     at = np.stack([p[:, 0], p[:, 1], p[:, 2] - 0.05 * k], 1)
-    v = np.stack([at + np.stack([u * c - w * s, u * s + w * c, 0 * c], 1) for u, w in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1).reshape(-1, 3).astype(np.float32)
+    n = np.zeros((len(p), 3)) + (0, 0, 1.0)
+    if up is not None and lean:
+        n = n * (1 - lean) + up * lean
+        n /= np.linalg.norm(n, axis=1)[:, None]
+    c = np.stack([np.cos(a), np.sin(a), 0 * a], 1)
+    c -= n * (c * n).sum(1)[:, None]
+    c *= (k / 2 / np.linalg.norm(c, axis=1))[:, None]
+    s = np.cross(n, c)
+    v = np.stack([at + u * c + w * s for u, w in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1).reshape(-1, 3).astype(np.float32)
     me = bpy.data.meshes.new(name)
     n = len(p)
     me.vertices.add(4 * n)

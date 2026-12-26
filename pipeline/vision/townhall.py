@@ -131,7 +131,7 @@ def palette():
         glass=M.glass("Town hall glass"), cloth=linen("Linen curtain", "f1ead9"),
         seawash=M.plaster("Sea front wash", "b9966a", grain=1.1, dust=0.5), slats=M.paint("Slatted blinds", "d9c9a0", 0.5),
         pillar=M.stone("Banded pillar, pale", "a08d6a", "8a7756", rough=0.85), pillardark=M.stone("Banded pillar, dark", "85735a", "6f604a", rough=0.88),
-        roof=M.surface("Town hall roof", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Town hall roof"),
         terrace=M.tiles("Corner terrace", "b06b4c", "a66145", 0.20, 0.6, "8b7763"),
         gallerytile=M.tiles("Portico field", "d8ccb1", "cbb995", 0.20, 0.36),
         band=M.tiles("White band", white, white, 0.20, 0.3, plain=True),
