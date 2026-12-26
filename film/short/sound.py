@@ -847,21 +847,24 @@ def pigeon(rng):
 
 
 def sawing(seconds, rng, last):
-    """A handsaw going through a plank. Its last stroke is a push, and ends `last` seconds in."""
+    """A handsaw going through a plank, by the reviewer: one moving blade, whose last cutting stroke ends `last` seconds in."""
     bed = Bed(seconds)
-    t, k = last, 0
-    while t > 0.35:
-        push = k % 2 == 0
-        d = rng.uniform(0.31, 0.37) if push else rng.uniform(0.22, 0.27)
-        t -= d
-        n = d + 0.04
-        x = clock(n)
-        teeth = 0.62 + 0.38 * np.sign(np.sin(TAU * np.cumsum((88 if push else 104) * np.sin(np.pi * np.clip(x / n, 0, 1)) ** 0.5) / FS))
-        y = burst(rng, n, 520 if push else 700, 2600, 0.05, d * 0.7) * teeth
-        wood = burst(rng, n, 190, 420, 0.05, d * 0.6)
-        bed.put(max(t, 0), (y + 0.5 * wood).astype("f"), 0.25, 0.10 if push else 0.055)
-        t -= rng.uniform(0.02, 0.05)
-        k += 1
+    end, cutting = last, True
+    while end > 0.32:
+        d = rng.uniform(0.31, 0.40) if cutting else rng.uniform(0.24, 0.31)
+        start = max(0.0, end - d)
+        x = clock(end - start)
+        speed = np.sin(np.pi * x / (end - start)).clip(0, 1) ** 0.65
+        rate = rng.uniform(112, 136) if cutting else rng.uniform(145, 165)
+        rough = rng.standard_normal(len(x), dtype="f")
+        # A tooth catches in the cut. Only the wood keeps ringing on the return.
+        teeth = (0.5 + 0.5 * np.sin(np.cumsum(speed * rate) * TAU / FS)) ** 3
+        blade = tone(rough, [(110, -35), (400, -9), (1150, 0), (3100, -1), (7900, -25)])
+        plank = tone(rough, [(90, -40), (240, -6), (325, 4), (415, -8), (620, -5), (940, -34)])
+        y = (blade * (0.16 + 1.4 * teeth) + 0.55 * plank) * speed ** (1.05 if cutting else 1.6)
+        bed.put(start, y.astype("f"), 0.25, 0.11 if cutting else 0.054)
+        end = start - rng.uniform(0.008, 0.026)
+        cutting = not cutting
     return bed.dry
 
 
