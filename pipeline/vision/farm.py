@@ -37,6 +37,7 @@ sys.path.append(str(HERE / "alive"))
 import develop
 import lago
 import light
+import lightcheck
 import moves
 import pictures
 import shoot
@@ -139,6 +140,9 @@ def one(scene, spec, t, width, samples, to):
 
 
 def develop_to(a, spec, path):
+    if lightcheck.kind(a, spec) == "room":               # the exposure and the balance are the room's own, and trim, which served the old meter, is left alone
+        Image.fromarray(develop.develop(develop.room(a), 0.0, colour=spec.get("colour", 0.95))).save(path)
+        return
     trim = spec.get("trim", 0.0)
     im = develop.develop(a.astype(np.float32), None, spec.get("warmth", 0.0), trim=trim[0] if isinstance(trim, list) else trim, colour=spec.get("colour", 0.95))
     Image.fromarray(im).save(path)
@@ -197,6 +201,13 @@ def note(out, text):
     print(text, flush=True)
     with open(out / "farm.log", "a") as f:
         f.write(time.strftime("%H:%M:%S ") + text + "\n")
+
+
+def checked(png, a, spec):
+    """One line on a finished picture's light and colour, held against genuine photographs of the same hour (lightcheck.py, standards/light.md)."""
+    which = lightcheck.kind(a, spec)
+    back, n, miss = lightcheck.judge(lightcheck.load(png), which)
+    return f"LIGHT {'BACK  ' if back else 'passes'} {png.stem} as {which}, {len(miss)} of {n} outside" + "".join(f"; {'* ' if q[4] else ''}{q[0]} {q[1]:.2f} ({q[2]:.2f} to {q[3]:.2f})" for q in miss)
 
 
 def view(sites, key, name):
@@ -344,13 +355,14 @@ def main():
                     os.replace(folder / "now.npz", f"{to}.npz")
                 # A run stopped between the light and the print leaves the light alone, so each is looked for by itself.
                 if kind == "view" and (fresh or not Path(f"{to}.json").exists()):
-                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "hour", "sky", "warmth") if k in spec}))
+                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "day", "hour", "sky", "warmth") if k in spec}))
                 if fresh or not Path(f"{to}.png").exists():
                     develop_to(np.load(f"{to}.npz")["rgb"], spec, folder / "now.png")
                     os.replace(folder / "now.png", f"{to}.png")
                 if not fresh:
                     continue
                 note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
+                note(out, checked(Path(f"{to}.png"), np.load(f"{to}.npz")["rgb"], spec))
             made += 1
         except Exception as e:
             note(out, f"FAILED {kind} {name} {e!r}")

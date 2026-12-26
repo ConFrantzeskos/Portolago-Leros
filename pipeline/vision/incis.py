@@ -221,7 +221,7 @@ def bolt(h, path, s, z, high, d):
     f.tube([at(0, mid, 0.018), at(0, mid, 0.036), at(0.006, mid - 0.010, 0.043), at(0.008, mid - 0.085, 0.046)], 0.0062, "steel", 12)
 
 
-def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, hang=0.17, mat="linen", folds=7, share=0.21, glass=-0.17, drop=0.10):
+def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, hang=0.17, mat="linen", folds=7, share=0.21, glass=-0.17, drop=0.10, over=0.20):
     """What a window has on the room's side: a ground terrazzo board, the box of the roller shutter with its strap, the bolts, and curtains on a brass rod."""
     path, f, face = run.path, h.fine, -run.t
     f.block(path, s - w / 2 - 0.055, s + w / 2 + 0.055, z - 0.036, z + 0.003, glass - 0.024, face - 0.042, "counter")
@@ -244,7 +244,7 @@ def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, ha
     if curtain == "none":
         return
     rod, d = top + (0.225 if box_ else 0.11), face - (hang + (0.05 if box_ else -0.07))
-    a, c = s - w / 2 - 0.20, s + w / 2 + 0.20
+    a, c = s - w / 2 - over, s + w / 2 + over
     h.fine.tube([tuple(path.map(q, rod, d)) for q in path.cuts(a, c, 12)], 0.0095, "brass", 14)
     for q, k in ((a, -1), (c, 1)):
         p = path.map(q, rod, d)
@@ -870,7 +870,7 @@ def north(h, r, T, L):
     gear(h, r, A(24.28, 0), 1.60, 3.00, 1.30, (A(24.28, 0),), "pair", 1, True, 0.17, "linen", 9, 0.15, d, 0.985)
     gear(h, r, A(11.98, 5.4), 1.80, 2.00, 1.30, (A(11.98, 5.4),), "pair", 1, True, 0.17, "linen", 7, 0.20, d, 0.14)
     gear(h, r, A(14.50, 5.4), 1.60, 1.20, 1.50, (A(14.50, 5.4),), "none", -1, True, glass=d)
-    gear(h, r, A(23.76, 8.7), 1.60, 0.80, 1.30, (), "left", 1, True, 0.17, "check", 4, 0.20, d, 0.02)
+    gear(h, r, A(23.76, 8.7), 1.60, 0.80, 1.30, (), "left", 1, True, 0.17, "check", 4, 0.24, d, 0.02, over=0.015)       # the yard door stands 4 cm beside it, so the rod ends with the window
     gear(h, r, A(19.62, 10.9), 1.60, 1.40, 1.30, (A(19.62, 10.9),), "pair", 1, True, 0.17, "linen", 6, 0.22, d, 0.12)
     gear(h, r, A(16.27, 10.9), 1.60, 1.40, 1.30, (), "pair", -1, True, 0.17, "linen", 6, 0.22, d, 0.12)
     gear(h, r, A(11.98, 10.7), 1.60, 2.00, 1.30, (A(11.98, 10.7),), "pair", 1, True, 0.17, "linen", 7, 0.20, d, 0.14)

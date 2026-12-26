@@ -134,6 +134,48 @@ def meter(a, bright=0.71, contrast=1.12, share=0.97, shade=0.055, open_up=0.8):
     return float(np.clip(stops, -3.0, 8.0))
 
 
+def box(a, r):
+    """The mean of a flat picture over a square of 2 r + 1 points."""
+    for k in (0, 1):
+        n = a.shape[k]
+        q = min(r, n - 1)
+        c = np.pad(a, [(q + 1, q) if i == k else (0, 0) for i in (0, 1)], mode="edge").astype(np.float64).cumsum(k)
+        a = ((np.take(c, range(2 * q + 1, 2 * q + 1 + n), k) - np.take(c, range(n), k)) / (2 * q + 1)).astype(np.float32)
+    return a
+
+
+def room(a, hold=0.35, share=0.8, white=0.58, middle=0.20):
+    """A room by day, printed as an architectural photographer prints it. Give the light as rendered; it comes back exposed, for develop(a, 0.0).
+
+    The balance is set on the walls, so that sun on a terracotta floor does not turn a cream room orange; a fifth of the warmth is left. The exposure is for the room,
+    a little lower where there is little light to see by. The window and the patches of sun are held back and the corners opened by the share hold, along the edges
+    of things and never across them, which is what two exposures laid over each other do. Found against genuine photographs of rooms: standards/light.md."""
+    a = np.maximum(a[..., :3].astype(np.float32), 0)
+    lum = LUM.astype(np.float32)
+    y = a[::4, ::4] @ lum
+    lo, hi = np.percentile(y, (60, 95))
+    wall = np.maximum(a[::4, ::4][(y >= lo) & (y <= hi)].mean(0), 1e-6)
+    warm = float(np.clip(wall[0] / wall[2] / 1.35, 0.8, 2.8)) ** share                     # a cream wall in white light gives 1.35 and 1.04
+    green = float(np.clip(wall[1] / np.sqrt(wall[0] * wall[2]) / 1.04, 0.85, 1.2)) ** share
+    gain = np.array([warm ** -0.5, 1 / green, warm ** 0.5], np.float32)
+    a = a * (gain / (gain @ lum))
+    l = np.log2(np.maximum(a @ lum, 1e-5))
+    r = max(2, round(a.shape[1] / 28))
+    mean = box(l, r)
+    spread = box(l * l, r) - mean * mean
+    k = spread / (spread + 0.35)
+    base = box(k, r) * l + box(mean - k * mean, r)
+    base -= np.median(base)
+    a = a * np.exp2(-hold * (np.maximum(base, 0) + 0.55 * np.minimum(base, 0)))[..., None]
+    y = np.sort((a[::4, ::4] @ lum).ravel())
+    n = len(y)
+    here = float(np.exp(np.log(np.maximum(y[n // 4: 3 * n // 4], 1e-6)).mean()))
+    dim = float(np.clip(here / 0.02, 0.05, 1.0)) ** 0.2
+    # The palest broad surface goes just under white, and the middle of the room is never left in the dark for it.
+    stops = np.clip(white / max(float(y[int(0.95 * n)]), 1e-6), middle * dim / here, 2.4 * middle / here)
+    return a * np.float32(stops)
+
+
 def encode(a):
     return np.where(a <= 0.0031308, 12.92 * a, 1.055 * np.maximum(a, 1e-9) ** (1 / 2.4) - 0.055)
 

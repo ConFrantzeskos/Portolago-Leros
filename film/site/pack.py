@@ -26,8 +26,9 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
+import lightcheck
 import reel
-from develop import develop, meter
+from develop import develop, meter, room
 from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called
 
 # What goes to the server besides media/.
@@ -164,6 +165,8 @@ def picture(path, note, t=0.0):
     a, trim = np.load(path)["rgb"].astype(np.float32), note.get("trim") or 0
     if isinstance(trim, list):
         trim = trim[0] + (trim[1] - trim[0]) * t / note["seconds"]
+    if lightcheck.kind(a, note) == "room":
+        return Image.fromarray(develop(room(a), 0.0, colour=note.get("colour") or 0.95))
     stops = meter(a) + trim
     return Image.fromarray(develop(a, stops, note.get("warmth", 0.0), colour=note.get("colour", 0.95)))
 
@@ -230,7 +233,7 @@ def sources(renders):
     before any file is compared with another, so that the same renders always give the same pictures."""
     out, path = {}, renders / "shots.json"
     shots = json.loads(path.read_text()) if path.exists() else {}
-    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds")} | {"t": t}
+    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour")} | {"t": t}
 
     def offer(name, source, how, make):
         if source.exists() and source.stat().st_mtime >= FIRST:

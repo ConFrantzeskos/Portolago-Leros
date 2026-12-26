@@ -664,7 +664,7 @@ def fruit(name, one, two, rough=0.42, pits=0.0, spots=None):
     return t.mat
 
 
-def suiting(name, hexa, mottle=0.08, sheen=0.22, rough=0.95):
+def suiting(name, hexa, mottle=0.08, sheen=0.10, rough=0.95):
     """Woven wool for coats and suits: threads a hair lighter and darker than each other, a nap that pales at the edge of a fold, no shine. mottle is how far the
     threads differ: little in a navy serge, much in a tweed."""
     t = Tree(name)

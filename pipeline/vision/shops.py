@@ -373,7 +373,7 @@ def paints():
         tin=lit("tin", "b4b6b1", rough=0.30, metal=0.9), red=lit("label red", "a3352a", rough=0.40), cream=lit("cream lacquer", "ece2c8", rough=0.25), white=lit("white enamel", "f2efe6", rough=0.14),
         blue=lit("sugar paper", "4a6a92", rough=0.75), green2=lit("label green", "4f7a5c", rough=0.45), rose=lit("rose paper", "d9a596", rough=0.6), card=lit("card", "b89c74", rough=0.85),
         crust=M.crust("Shop crust", "a9794a", "7c5230"),
-        rye=M.crust("Shop rye", "7d5b3c", "573c27", 0.8),
+        rye=M.crust("Shop rye", "86643f", "68492f", 0.9),
         crumb=M.crust("Shop crust, opened", "c49a68", "b08150", 0.3),
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
         **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),

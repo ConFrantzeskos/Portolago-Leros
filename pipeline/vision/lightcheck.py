@@ -10,6 +10,8 @@ Three, or any one marked with a star, send the picture back."""
 
 import json
 import sys
+from datetime import date
+from math import asin, cos, degrees, radians, sin
 from pathlib import Path
 
 import numpy as np
@@ -77,23 +79,42 @@ def spot(a, x, y):
     return m, float((lin(q) @ LUM).mean()), float(m[0] / max(m[1], 1)), float(m[2] / max(m[1], 1))
 
 
+def hour(up, middle):
+    """Which light a picture is to be held to: the sun's height in degrees, and the middle brightness of the scene in the renderer's own light. Under a roof by
+    day the middle lies far below anything the open air gives. Measured on twenty-six pictures of rooms, porches, streets and squares."""
+    if up > 3 and middle < (0.12 if up > 20 else 0.06):
+        return "room"
+    return "high" if up > 20 else "low" if up > 3 else "dusk" if up > -3 else "blue" if up > -9 else "night"
+
+
+def kind(a, note):
+    """The same for a picture as rendered, from the day and hour (local solar time) that its camera asks for. Farm and page both go by this."""
+    d = radians(23.45) * sin(radians(360 * (284 + date.fromisoformat(note.get("day") or "1939-03-28").timetuple().tm_yday) / 365))
+    lat, h = radians(37.13), radians(15 * ((note["hour"] if note.get("hour") is not None else 16.25) - 12))
+    return hour(degrees(asin(sin(lat) * sin(d) + cos(lat) * cos(d) * cos(h))), float(np.median(a[..., :3].astype(np.float32).mean(-1))))
+
+
+def judge(a, light, std=None):
+    """(sent back, how many measures were taken, [(measure, value, lowest, highest, starred)] for those outside) of an sRGB picture, 0 to 255."""
+    std = std or json.loads(RANGES.read_text())
+    want, got, out = std["lights"][light], measure(a), []
+    for k, v in got.items():
+        if k in want and not want[k][0] <= v <= want[k][1]:
+            out.append((k, v, *want[k], k in std["must"].get(light, [])))
+    return len(out) >= 3 or any(q[4] for q in out), sum(k in want for k in got), out
+
+
 def main():
     std = json.loads(RANGES.read_text())
     light, rest = {"day": "high"}.get(sys.argv[1], sys.argv[1]), sys.argv[2:]
     if light not in std["lights"]:
         raise SystemExit(f"{light}: the lights are {', '.join(std['lights'])}")
-    want, spots = std["lights"][light], std["materials"].get(light, {})
+    spots = std["materials"].get(light, {})
     pictures, places = [p for p in rest if "=" not in p], [p.split("=") for p in rest if "=" in p]
     bad = 0
     for p in pictures:
-        got, out, star = measure(load(p)), [], False
-        for k, v in got.items():
-            if k in want:
-                lo, hi = want[k]
-                if not lo <= v <= hi:
-                    must = k in std["must"].get(light, [])
-                    star |= must
-                    out.append(f"   {'* ' if must else '  '}{k:32s} {v:7.2f}   photographs {lo:.2f} to {hi:.2f}")
+        star, n, miss = judge(load(p), light, std)
+        out = [f"   {'* ' if must else '  '}{k:32s} {v:7.2f}   photographs {lo:.2f} to {hi:.2f}" for k, v, lo, hi, must in miss]
         big = load(p, 1600)
         seen = {}
         for name, at in places:
@@ -112,9 +133,9 @@ def main():
                 q = seen[f"{s}_shade"] / seen[f"{s}_sun"]
                 star |= not lo <= q <= hi
                 print(f"      {s}: shade is {q:.2f} of the sun, photographs {lo:.2f} to {hi:.2f}")
-        back = star or len(out) >= 3
+        back = star
         bad += back
-        print(("BACK   " if back else "PASSES ") + f"{Path(p).name}   {len(out)} of {sum(k in want for k in got)} measures outside")
+        print(("BACK   " if back else "PASSES ") + f"{Path(p).name}   {len(out)} of {n} measures outside")
         print("\n".join(out), end="\n" if out else "")
     sys.exit(1 if bad else 0)
 
