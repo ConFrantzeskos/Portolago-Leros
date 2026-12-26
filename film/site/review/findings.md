@@ -135,6 +135,52 @@ Keep the straw trial. The two swatches in line 949 give relative luminances abou
 
 Keep “The villa still stands” with a source in the entry. Give the modern identification its own credit.
 
+## Island · hold the Partheni yard
+
+### 145 · The near truck has no wheel on either rail — high, reproduced
+
+`film/site/island/parteni.jpg`, wheels at x640–700 y670. In `pipeline/vision/isole/parteni.py` 368 and 401–406 the rails follow `smooth(RAIL, .35)`. The three trucks instead take y by linear interpolation on the unsmoothed control polygon and a fixed turn. The track also climbs under level axles.
+
+I collected the 36 mm wide top faces emitted by `merikia.track` and measured the shortest distance in plan from each 50 mm wide tread at its lowest point to either rail head. The two axle positions are ±0.48 m. These gaps already allow the full contact widths.
+
+| Local x (m) | Current y | Track y at x | Four gaps (mm) |
+|---:|---:|---:|---|
+| −49 | −0.650 | −0.978 | 229.5, 228.7, 284.5, 285.3 |
+| −46.4 | −0.780 | −0.932 | 109.3, 109.9, 109.3, 109.9 |
+| 14 | 1.600 | 1.650 | 2.7, 11.0, 2.7, 11.0 |
+
+**Patch study** [railseat.py](ideas/railseat.py). Capture `p, z = track(o, RAIL, up)`. Replace the fixed turn and translation with `Matrix(pose(p, z, x).tolist())` on the truck roots. Apply the same matrix to the load, translated first in local z by 0.492 m, the actual deck top in `merikia.wagon`. The current 0.47 buries the load wheels 22 mm. With the study all twelve tread centres are over a rail head. Against a plane fitted to the four corners of each corresponding top face the largest vertical residual is below 0.02 mm. Geometry test only.
+
+There is also an uncut junction near (−64.5, 0.5). Each line is constructed as if alone. Their head polygons overlap by 64.8 cm² in plan. Pass each smooth centre line to the other as at Merikia, then trim the common start explicitly. Passing the lines alone still leaves 29.4 cm². Finally `merikia.py` 360 snaps sleepers to the next mesh sample. Of 267 intervals, 62 are under 45 cm. Interpolate position, height and normal by distance along the curve for the intended 62 cm rhythm.
+
+### 146 · Six proposed finals — judgement at supplied size
+
+These are the new 1200 px proofs. The corresponding six `film/site/island` files still differ. Judge publication again after the new exports. Ordered weakest first.
+
+| Rank | Frame | Decision |
+|---:|---|---|
+| 6 | [Cape Cazzuni](pictures/round-4/island/cazzuni.jpg) | **71** The low stones sit better. The museum print has the pit inside the hill. Here the outer wall stands on top of a bare plane, with a regular sawtooth shadow. Bank earth part-way up its back. The obstruction in the path has changed from a bush to a white rock at (270,530). Keep the worn width free by testing the whole scatter footprint. |
+| 5 | [Listening wall](pictures/round-4/island/ascolto.jpg) | **70** The teeth are gone. There remains a small black wedge at the near right return (650,630). Test that joint at the foot before moving the earth again. Far shore like grey felt, almost mirror-flat bay. Take the depth of the hill trial and break the reflection with a line of breeze. |
+| 4 | [Chapel](pictures/round-4/island/cimitero-chapel.jpg) | **77 closed** for the basins and separated crosses. The young trees at right still end in almost identical points. Break the side outline of one. Check the dark sliver just beneath the left splayed foot at (386,683). The drawing gives the gate a little ironwork at both cross rails. Here it reads as a grid. |
+| 3 | [Lepida](pictures/round-4/island/lepida.jpg) | **83 closed** on the coping. I withdraw the request to sag the head of the left cloth. The weight shows in the lower folds of the white band on the 1933 print. Put a diagonal pull there. The two new lamps give the stair its proper scale. Bring the almost blue foreground rock tonally closer to the buff hill behind. |
+| 2 | [Within the listening wall](pictures/round-4/island/ascolto-within.jpg) | **69 closed.** Loaded and dry edges now distinguish the patches. Hold the scale incisions and the fine shift in light where the wall turns. The olive box at lower left still has almost no detail on its front. A small catch of sun on the lid will do. |
+| 1 | [Cemetery gate](pictures/round-4/island/cimitero.jpg) | **78 closed.** This is ready. The ground meets the piers and the cross has space. The roll of shade within the arch gives the thickness that the elevation alone cannot. Only the caps of scrub along the right skyline have the same rhythm. Lose two adjacent ones before adding any more flowers. |
+
+### 147 · Four changes in the page files — high on what shows
+
+* **98 and 72** The lone float is round again in `parteni.jpg`. Keep the chain. Block release on 145.
+* **101 and 104** In `sangiorgio-quay.jpg` the streaks are much reduced. The near hull still dies into a dark ruled line exactly at the water. Return a little broken gold along its bottom plate. Coloured strings still run diagonally to both towers. Distinguish the dress lines from the bare white mast ashore when deciding whether this is the intended version.
+* **103** In `mercato.jpg` the upper retaining wall now runs past the yellow house. Closed there. At far left a second bank swells to the ground-floor openings of the dark house. Check the grade at that return. Keep the cart, but give its handles a little more than 19 px to the edge.
+* **75 closed.** In `dogana-post.jpg` the mitre returns and the crates differ. The left edge of the little basin has a boat almost entirely below the quay edge. Leave its stem or lose the last detached sliver of oar. The red box still makes the picture.
+
+### 148 · Selection across the 40 proofs
+
+[Proof folder](pictures/round-4). One pool for the drop, including the technical tests. The three paired comparisons count as three files. The four web replacements above are checked separately. I retained the smaller groups entire so each repair can be seen in context. No image enlarged.
+
+**Keep first**, in order — t15-lago-24, cimitero, regina-passage, workers-threshold, ascolto-within, t15-customs-front, warehouse-nave, lepida, shops-tavern, townhall-council.
+
+**Repair first**, in order — bow, warehouse-flank, columns, cement, raid-01-rough, cazzuni, shops-grocer, trial-partheni-hills, shops-fruit, ascolto. The two rough effects plates are here to identify work left for the composite. Only the cemetery gate gets an unconditional vote for publication at proof size.
+
 ## Town · 19 proofs at delivery size and in detail
 
 ### 143 · Two surfaces run off the set — high on what shows, judgement on the photographs
@@ -223,4 +269,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
 
-The nineteen town proofs, three material comparisons and the four repairs are checked. Next are the six island finals and the reading of the school ending.
+Forty proofs and four page replacements checked. The wheel test and patch study are ready. Next are the reading at both widths, the naval houses and the lamp study.
