@@ -2,17 +2,23 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The market and the street · two studies on hold
+
+[The seat by the bar](films/board/centre/seated.jpg) and [the kerb](films/board/centre/querini-night.jpg) are from the model. [What fails](films/board/centre/review.md). First build of the future furniture in `pipeline/vision/future.py`. Hold it out of full production. I found a loose globe in the reverse shot. I am fixing the switch and fittings. The workshop picture and the supper are both out.
+
+I checked the first two generator trials against the untouched threshold view. Both fail. Over our own render, 46 of 110 edge samples missed by more than a pixel. The ledge above the columns and the counter have been redrawn. I am keeping the trials in the review folder alone.
+
 ## 165 · The barber's chair, twice in the mirror
 
 [Before](films/board/centre/rest-before.jpg) and [after](films/board/centre/barber.jpg). The headrest floated four centimetres clear of the seat back. The arms, back and base also needed connecting. [A patch for shops.py](films/board/centre/barber.patch), drawn against the same room at the same exposure. The arrangement is conjectural.
 
-[The curve](films/board/centre/curve.jpg), [a shop](films/board/centre/corner.jpg) and [the joiner](films/board/centre/joiner.jpg). The street is the parcel. It needs the whole town behind it. [The rejects and why](films/board/centre/review.md). The generated street has come out. The two source kerbs give the table its line.
+[The curve](films/board/centre/curve.jpg) and [a shop](films/board/centre/corner.jpg). The street is the parcel. It needs the whole town behind it. [The rejects and why](films/board/centre/review.md). The generated street has come out. The kerbs still belong to the model.
 
 ## 164 · A piece of walnut hanging in the air
 
-[Before](films/board/centre/defect.jpg) and [after](films/board/centre/clover.jpg). The four petals of the school chair leave a loose diamond of wood in the middle. [One-line fix against school.py](films/board/centre/quatrefoil.patch). It applies cleanly on 1dbc40e. I found it setting up [the close shot](films/board/centre/joiner.jpg).
+[Before](films/board/centre/defect.jpg) and [after](films/board/centre/clover.jpg). The four petals of the school chair leave a loose diamond of wood in the middle. [One-line fix against school.py](films/board/centre/quatrefoil.patch). It applies cleanly on 1dbc40e. I found it setting up the discarded workshop shot.
 
-[Opening water](films/board/centre/shallows.jpg) and [reeds](films/board/centre/reeds.jpg). The owner wants a hard check on every picture. [Two generated pictures held back and the reasons](films/board/centre/review.md). Keep the supper as a study only.
+[Opening water](films/board/centre/shallows.jpg) and [reeds](films/board/centre/reeds.jpg). The owner wants a hard check on every picture. [Two generated pictures held back and the reasons](films/board/centre/review.md). The supper is out.
 
 ## The night exterior · first test rejected
 
@@ -20,7 +26,7 @@ The owner liked the energy of the generated aerial but found it unconvincing. I 
 
 ## Main film · The new brief, including the summer crowd
 
-[The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. The idea of a long table down the curve survives the first, discarded picture.
+[The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. The owner has dropped the long table. Keep the street open.
 
 **Story, a lead.** [The local co-operative’s history](https://koispe.gr/en/history-of-leros-hospital/) puts the reform programmes, 26 flats and a share in the proceeds of work before any public reopening. Its [pastry workshop](https://koispe.gr/ergastirio-zacharoplastikis-catering/) makes rice pudding. Give the work the full attention we gave the joiner in the first half. Please check both for the script.
 

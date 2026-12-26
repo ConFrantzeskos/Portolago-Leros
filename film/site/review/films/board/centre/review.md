@@ -6,7 +6,7 @@ These are decisions on individual studies at their native size. No picture here 
 
 **Aerial at night · Reject.** Compare the [model from above](../../../pictures/page/querini-air-800.jpg) with the [1934 elevation](../../../../archive/market-side-900.jpg). The synthetic night picture turns the closed outer wall of the market into a luminous colonnade. It shifts the shop openings and adds balconies. The nearest group of diners merges into a mass at the kerb. The apparent light from so many tables would need a second, unseen light source. No movement test. Keep the idea of a late crossing in front of headlights. The discarded image stays off the board.
 
-**The supper · Reject.** [Model from the street](../../../pictures/page/querini-street-800.jpg) and [period photograph](../../../../archive/querini-900.jpg). The eye has moved. The turn at the end, spacing of piers, height at the tips of the canopies, shop order and kerb have all drifted. It would be impossible to dissolve between these pictures without the buildings moving. The sails have no convincing means of carrying the wind load. The food repeats. Keep the translucent cloth, a dark blue glass and the chair somebody has drawn out.
+**The supper · Reject.** [Model from the street](../../../pictures/page/querini-street-800.jpg) and [period photograph](../../../../archive/querini-900.jpg). The eye has moved. The turn at the end, spacing of piers, height at the tips of the canopies, shop order and kerb have all drifted. It would be impossible to dissolve between these pictures without the buildings moving. The sails have no convincing means of carrying the wind load. The food repeats. Withdraw the supper altogether.
 
 ## The opening
 
@@ -14,7 +14,7 @@ These are decisions on individual studies at their native size. No picture here 
 
 ## What somebody took the trouble to make
 
-**[The joiner](joiner.jpg) · Keep for the board.** Put [the drawing](../../../../archive/chapel-chair-900.jpg) beside it. The silhouette, little opening and provision for a kneeler belong to the school furniture. The wood colour, bench, shavings and tools are our reconstruction. The high polish of the chisel and regular grain still need work for a close view.
+**The joiner · Reject.** The owner saw a cartoon. The even striped wood, thick curls, immaculate bevel and pink fill light give it away. Keep [the drawing](../../../../archive/chapel-chair-900.jpg) as the authority on the furniture. Look for the finished object in the school instead.
 
 **[Before](defect.jpg) · Reject. [After](clover.jpg) · Pass for the cut alone.** In the centre of the four lobes a tiny vertical island of wood had no connection to the rest of the panel. Four cutters of radius 26 mm sit 28 mm off centre. Adjacent discs overlap, leaving a little diamond between them. Cut to the outside of their union. The [mend](quatrefoil.patch) applies to the school model. The isolated proof uses the school profile and more points on each arc. The tool, grain, lens, exposure and framing stay in place. Repeat the test in the actual school after the builder integrates it.
 
@@ -31,3 +31,9 @@ A life-like picture can still be false about Leros. Check every proposed buildin
 **[The fruit shop](corner.jpg) · Keep for the order of the trades.** The stock is inferred. The cropped sign and the regularity of the crates rule out holding this as a close-up. Reject the interior test of the greengrocer. Several onions project through the wood and the lower leaves are too angular. The coats at the tailor's looked like slabs and every loaf at the baker's was identical. Both tests are out.
 
 **[The barber](barber.jpg) · Keep for the mirror.** [Before](rest-before.jpg), the leather pads floated above the chairs. The back and arms were detached too. The [patch](barber.patch) carries them down to the pedestal. Check the left-hand reflection and the right headrest. The upholstery still has hard corners and the mirror lamps need fittings to stand up to a closer lens. The presence of the trade is documented. No photograph has been found of this particular room.
+
+## Lakki after dark · design tests only
+
+**[Seated at the Mercato](seated.jpg) · Hold.** The low eye catches the shoulder of the counter and a nearer lamp going soft. The bar, furniture and mature trees are proposals. Count the bottles in threes. They have exactly the same profile. The doorway sees empty blue and the gleaming strip does too much of the work. In the reverse view an opal globe hangs in mid-air. I had hidden its pole in the garden and missed its shade. Reject that view and fix the switch. The upward camera superimposes the two crowns. Try moving to the opposite quadrant.
+
+**[Via Querini](querini-night.jpg) · Hold.** The lamp over one shop and the green cross tell you where you are in relation to the bend. The sky comes down to the road at left. The next shot needs the surrounding town. Turn off the identical pendants, break the spacing, open up one kitchen and test its light on the pavement before considering people. Every new business is conjecture.

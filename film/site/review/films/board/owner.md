@@ -19,3 +19,7 @@ Think of the range of Terrence Malick’s direction. A great sweep, massed milit
 For the future, consider hundreds or thousands of people out on a dark summer night, with glowing lamps, candles and passing headlights. Keep them optional. The early Blender people failed. Try another way, including Unreal or a generator such as FAL. The first generated aerial had energy but looked artificial. Keep the energy. It needs to look real.
 
 Assess every picture critically. A convincing piece of the film must withstand comparison with the evidence and with a real scene. Leave the architecture, land and sky to the model in every period. Keep any trials of people or fire separate.
+
+The Mercato is the heart of the last act. Imagine dinner round a central bar. Two palms rise through the opening over it. Outside, give us the ordinary life of a busy Greek neighbourhood. The long table is out.
+
+The reeds set the standard. The wood carving looked like a cartoon. Judge even the smallest part that way. Compare experiments side by side with the untouched render and a real photograph. Separate each contribution so it can come out. A test belongs in review until the owner has approved it.

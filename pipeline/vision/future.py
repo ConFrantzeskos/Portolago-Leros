@@ -1,0 +1,455 @@
+"""Lakki one summer, imagined. Additive scenery, in its own removable collection.
+
+Call querini(sites['querini']['matrix'], top=top) from a build.
+top(x,y) returns the surveyed road in town coordinates.
+Omit the matrix for the individual parcel. No property of an original object,
+camera, light, material, sky or drawing is set here. Call show(False) for 1938.
+"""
+from math import atan2, sin, cos, pi
+import random
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+import life
+import materials as M
+
+GROUP = 'Lakki • possible summer • Via Querini'
+COURT = 'Lakki • possible summer • Mercato'
+
+
+def show(on=True):
+    """Show or hide all new furniture and night lights, leaving the building alone."""
+    for key in (COURT, GROUP):
+        c = bpy.data.collections.get(key)
+        if c is not None:
+            c.hide_render = c.hide_viewport = not on
+
+
+def lit(name, rgb, strength):
+    mat = bpy.data.materials.new('Evening • '+name)
+    mat.use_nodes = True
+    p = mat.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (*rgb, 1)
+    p.inputs['Emission Color'].default_value = (*rgb, 1)
+    p.inputs['Emission Strength'].default_value = strength
+    return mat
+
+
+def palette():
+    return dict(
+        wood=M.surface('Summer ash', 'wood_table_001', '875036', .24, .28, .00021, rough=.32),
+        top=M.surface('Honey oak', 'wood_table_001', '9d643e', .30, .24, .00024, rough=.33),
+        brass=life.metal('Spun bronze', 'ca9453', .31, .05),
+        light=lit('opal lip', (1., .64, .29), 3.8),
+        glow=lit('wick', (1., .53, .18), 28.),
+        frame=M.paint('Burnished bronze', '483928', .28, .71),
+        cable=M.paint('Wire', '43433c', .51, .59),
+        bone=M.paint('Oyster glaze', 'e4d8be', .16),
+        blue=M.paint('Dark slip', '194561', .25),
+        slip=M.paint('Green slip', '507266', .25),
+        cord=life.canvas('Flax', 'b79768'),
+        linen=life.canvas('Woven napkin', 'f3e5cb'),
+        ribbon=M.paint('Selvedge', '2b555c', .72),
+        glass=M.glass('Lakki • blown tumbler', '6099bd'),
+        silver=life.metal('Supper silver', 'd2d2cc', .21, .08),
+        candle=M.paint('Beeswax', 'eee0a1', .42),
+        leaf=M.paint('Lemon leaves', '4c6729', .44),
+        fruit=M.paint('Lemons', 'e7b422', .41))
+
+
+def chair(p):
+    """A bent solid back, turned shoulders, two brass pins and a cord seat."""
+    k = life.Kit()
+    for a in (-1, 1):
+        for b in (-1, 1):
+            x, y = a*.19, b*.18
+            shaft = [(x*1.085, y*1.15, .0), (x, y, .405), (x, y, .464)]
+            if b == 1:
+                shaft.extend([(x, .186, .52), (x, .213, .698), (x, .215, .735)])
+            k.tube(shaft, .018, p['wood'], 14)
+        k.tube([(a*.19, -.182, .417), (a*.19, .182, .417)], .021, p['wood'], 14)
+        k.tube([(-.19, a*.18, .432), (.19, a*.18, .432)], .021, p['wood'], 14)
+        k.turned([(0, 0), (.006, 0), (.006, .015), (0, .015)], p['brass'],
+                 (a*.19, .218, .706), (0, 1, 0), 12)
+    # A closed veneer band, rounded across both long edges.
+    section = [(-.012, .005), (-.011, .002), (0, 0), (.011, .003),
+               (.012, .006), (.012, .102), (0, .107), (-.012, .103)]
+    k.grid([[(.25*u, .24-.058*u*u+d+.09*z, .654+z-.012*u*u) for d, z in section]
+            for u in np.linspace(-1, 1, 29)], p['wood'], round=True)
+    for i, x in enumerate(np.linspace(-.176, .176, 34)):
+        k.tube([(x, y, .455-.016*(1-(y/.18)**2)*(1-(x/.19)**2))
+                for y in np.linspace(-.18, .18, 8)], .00565, p['cord'], 6)
+    return k.mesh('One more seat')
+
+
+def setting(p, variant):
+    """Thin thrown rims, a hand hemmed cloth with two coloured threads and a beaker."""
+    k = life.Kit()
+    glaze = p[('bone', 'bone', 'blue', 'slip')[variant % 4]]
+    k.turned([(0, .004), (.058, .004), (.058, 0), (.065, 0), (.065, .005),
+              (.095, .013), (.125, .025), (.124, .029), (.119, .029), (.077, .012), (0, .01)],
+             lambda j: p['blue'] if j == 6 else glaze, n=44)
+    # A small water glass, with a rolled lip and a thicker foot.
+    k.turned([(0, 0), (.031, 0), (.033, .005), (.039, .089), (.037, .09),
+              (.035, .088), (.029, .009), (0, .009)], p['glass'], (-.127, -.128, 0), n=32)
+    def fold(u, v):
+        return (.157+.092*u+.003*sin(5*v), .036+.208*v,
+                .004+.005*sin(u*3.2*pi+.43*v)**2+.002*sin(6*v)**2)
+    k.grid([[fold(u,v) for u in np.linspace(0,1,20)] for v in np.linspace(-.5,.5,20)],p['linen'])
+    for v in (.425,.452,.495):
+        k.tube([fold(u,v) for u in np.linspace(0,1,24)],.00085,p['ribbon'] if v<.49 else p['linen'],5)
+    k.box(-.171, -.159, -.052, .13, 0, .005, p['silver'], .002)
+    k.box(-.171, -.152, -.104, -.038, .001, .003, p['silver'], .001)
+    k.box(-.208, -.195, -.045, .127, .0, .005, p['silver'], .002)
+    for x in (-.211, -.205, -.199, -.193):
+        k.box(x, x+.0026, -.096, -.04, .002, .004, p['silver'])
+    return k.mesh('A place at supper')
+
+
+def wick(p):
+    k=life.Kit()
+    k.turned([(0,0),(.061,0),(.06,.009),(.026,.019),(.028,.064),(.044,.075),
+              (.044,.08),(.016,.08),(0,.08)],p['brass'],n=28)
+    k.turned([(0,.08),(.016,.08),(.016,.136),(0,.136)],p['candle'],n=22)
+    k.turned([(0,.136),(.005,.143),(.004,.154),(0,.168)],p['glow'],n=12)
+    k.turned([(.045,.062),(.053,.103),(.055,.172),(.053,.195),(.051,.197),
+              (.05,.195),(.052,.171),(.05,.101),(.043,.069)], p['light'],n=24)
+    return k.mesh('Wind light')
+
+
+def pedestal(p, style):
+    k=life.Kit()
+    k.turned([(0,0),(.243,0),(.245,.011),(.224,.023),(.05,.04),(.03,.115),
+              (.03,.666),(.12,.705),(.24,.714),(0,.714)],p['frame'],n=28)
+    if style==0:
+        for j in range(5):
+            k.box(-.41,.41,-.36+.144*j,-.218+.144*j,.71,.75,p['top'],.004)
+    elif style==1:
+        k.turned([(0,.704),(.34,.705),(.35,.724),(.349,.746),(.343,.75),(0,.75)],p['bone'],n=42)
+        k.turned([(.35,.727),(.35,.738)],p['brass'],n=42)
+    else:
+        k.box(-.344,.344,-.33,.33,.706,.75,p['slip'],.011)
+    return k.mesh('Kerbside table')
+
+
+def bill(p):
+    k=life.Kit()
+    k.box(-.037,.037,-.055,.05,0,.00055,p['linen'])
+    for i in range(10):
+        y=.038-.006*i
+        for a,b in [(-.025,-.019+.005*(i%6)),(.017,.027)]:
+            k.box(a,b,y,y+.0009,.00055,.00075,p['cable'])
+    k.turned([(0,0),(.034,0),(.035,.003),(.035,.103),(.032,.104),(.031,.011),(0,.011)],
+             p['glass'],(.021,.037,.00058),n=28)
+    return k.mesh('The bill under a glass')
+
+
+def half_cleared(p):
+    k=life.Kit()
+    for i in range(3):
+        k.turned([(0,0),(.08,0),(.106,.019),(.105,.024),(.065,.009),(0,.009)],
+                 p[('bone','blue','bone')[i]],(-.07+.005*i,0,.011*i),n=32)
+    k.turned([(0,0),(.024,0),(.033,.02),(.037,.074),(.033,.077),(.022,.007),(0,.007)],
+             p['bone'],(.08,.047,0),n=24)
+    k.tube([(.113+.019*sin(a),.047,.041+.029*cos(a)) for a in np.linspace(0,pi,16)],.003,p['bone'])
+    k.tube([(-.153,-.116,.006),(-.012,.009,.047)],.004,p['silver'])
+    return k.mesh('Coffee left on the table')
+
+
+def seats(p):
+    k=life.Kit()
+    for j in (-1,1):
+        x=j*.193
+        k.tube(life.spline([(x,.222,.776),(x,.176,.444),(x,.127,.435),
+                            (x,-.141,.435),(x,-.193,.404),(x,-.207,.015),(x,-.15,.012),(x,.22,.012)],44),
+               .012,p['frame'],8)
+    k.box(-.194,.194,-.179,.168,.436,.464,p['slip'],.01)
+    k.box(-.205,.205,.196,.222,.622,.774,p['slip'],.01)
+    return k.mesh('Green seats')
+
+
+def shop_lights(p):
+    k=life.Kit()
+    k.turned([(0,0),(.045,0),(.045,-.038),(.009,-.044),(.006,-.621)],p['frame'],n=12)
+    k.turned([(.017,-.62),(.074,-.655),(.174,-.710),(.173,-.715),(.127,-.721),(.064,-.72)],
+             lambda i:p['brass'] if i<3 else p['light'],n=34)
+    k.turned([(0,-.685),(.046,-.712),(.04,-.748),(0,-.758)],p['light'],n=22)
+    return k.mesh('Spun pendants')
+
+
+def querini(matrix=None, top=None, enabled=True, rooms=None):
+    """Origin is the Via Querini drawing. The table positions are individual.
+    Ground is in metres. In the standalone view kerbs and road share one level
+    each, as set below. For the town pass its surface sampler instead.
+    """
+    import dress
+    if GROUP in bpy.data.collections:
+        show(enabled)
+        return bpy.data.collections[GROUP]
+    if not enabled:
+        return None
+    base=Matrix(matrix) if matrix is not None else Matrix.Identity(4)
+    group=bpy.data.collections.new(GROUP)
+    bpy.context.scene.collection.children.link(group)
+    rng=random.Random(229)
+    def floor(x,y,road=False):
+        if top is None:
+            return -.132 if road else 0.
+        at=base@Vector((x,y,0))
+        return top(at.x,at.y)-at.z
+    def put(data,x,y,z=0.,angle=0.,road=False,absolute=False):
+        obj=data if isinstance(data,bpy.types.Object) else bpy.data.objects.new(data.name,data)
+        pos=Matrix.Translation((x,y,z+(0 if absolute else floor(x,y,road))))
+        obj.matrix_world=base@pos@Matrix.Rotation(angle,4,'Z')@obj.matrix_world
+        group.objects.link(obj)
+        return obj
+    def bulb(x,y,z,w,r=.2,colour=(1,.52,.22)):
+        lamp=bpy.data.lights.new('Evening pool','POINT')
+        lamp.energy,lamp.color,lamp.shadow_soft_size=w,colour,r
+        put(lamp,x,y,z,absolute=True)
+    p=palette()
+    chairs=(chair(p),seats(p))
+    tables=[pedestal(p,i) for i in range(3)]
+    slip,lit_wick,plates,shade=bill(p),wick(p),half_cleared(p),shop_lights(p)
+    service=[setting(p,i) for i in range(4)]
+
+    # Singly laid tables, some used and some still to be laid. Vary the turn of
+    # every chair and keep the gap at each doorway, especially opposite the ice shop.
+    layouts=[
+        # x y, variation, state, angle
+        (19.79,6.61,0,'for two',-.15),(18.05,6.92,0,'bill',-.10),
+        (16.13,6.80,0,'coffee',-.09),(14.45,6.96,0,'for two',-.18),
+        (12.66,-2.32,1,'coffee',.08),(10.94,-2.68,1,'bill',-.14),
+        (8.72,-2.39,1,'bare',.15),(7.01,-2.23,1,'coffee',-.02),
+        (-3.83,6.91,2,'for two',.17),(-5.51,6.48,2,'coffee',-.07),
+        (-7.91,6.57,2,'bill',.18),(-9.78,6.17,2,'bare',.07),
+        (-16.6,-3.57,0,'for two',.14),(-18.79,-3.96,0,'coffee',.08),
+    ]
+    for i,(x,y,v,state,a) in enumerate(layouts):
+        h=floor(x,y)+.75
+        put(tables[v],x,y,0,a)
+        def relative(u,w):
+            return (x+u*cos(a)-w*sin(a),y+u*sin(a)+w*cos(a))
+        for j in (-1,1):
+            if j==1 and i in (2,5,10,13):continue
+            turn=a-j*pi/2
+            cx,cy=relative(j*rng.uniform(.48,.55),rng.uniform(-.104,.11))
+            put(chairs[v%2],cx,cy,0,turn+rng.uniform(-.29,.29))
+            if state=='for two':
+                put(service[(i+j)%4],*relative(j*.194,0),h,turn,absolute=True)
+        if state=='coffee':
+            put(plates,*relative(-.06,.055),h,rng.random(),absolute=True)
+        if state=='bill':
+            put(slip,*relative(-.122,-.08),h,rng.random(),absolute=True)
+        if v!=1 and state!='bare':
+            xx,yy=relative(.018,.228)
+            put(lit_wick,xx,yy,h,absolute=True)
+            bulb(xx,yy,h+.206,.58,.068,(1,.47,.135))
+
+    # Vary the open shops and colour temperatures. The pendants are clipped
+    # beneath existing canopies. Throw the light into the rooms and onto the walk.
+    warm,day,cool=(1,.56,.26),(1,.82,.64),(.62,.82,1.)
+    shopfronts=[
+        (19.,8.62,1,18,warm),(14.,9.12,1,15,warm),(9.05,9.32,1,18,day),
+        (4.1,9.54,1,0,warm),(-.88,9.46,1,6,cool),(-5.86,9.24,1,18,warm),
+        (-10.7,8.96,1,11,warm),(-15.8,8.27,1,7,day),(-20.67,7.31,1,17,warm),
+        (12.4,-4.72,-1,21,warm),(7.38,-4.63,-1,8,warm),(2.37,-4.67,-1,19,day),
+        (-2.62,-4.82,-1,10,cool),(-7.62,-5.,-1,9,day),(-12.59,-5.36,-1,14,warm),
+        (-17.5,-5.98,-1,21,warm)]
+    for x,y,side,power,col in shopfronts:
+        if not power:continue
+        bulb(x,y+side*1.25,2.21,power,.43,col)
+        if power>10:
+            put(shade,x,y-side*1.70,3.315,absolute=True)
+            bulb(x,y-side*1.70,2.47,.31*power,.20,col)
+    # Interior spill, a couple of lit rooms at the bend, a television in the distance.
+    for x,y,z,power,col in [(-35.6,1.45,2.18,17,warm),(-36.15,3.7,5.8,18,cool),
+                            (-36.48,8.67,5.9,25,warm),(-27,6.,1.63,7,day)]:
+        bulb(x,y,z,power,.38,col)
+
+    # The night chemist. A blade sign projecting into the path, normal along x.
+    cross=lit('Chemist',(.029,1.,.25),2.0)
+    k=life.Kit()
+    k.box(-.017,.017,-.025,.025,.3,.846,p['frame'])
+    for d,mat in [(0.,p['frame']),(.012,cross)]:
+        k.box(-.04-d,.04+d,-.103+d,.103-d,-.305+d,.305-d,mat,.006)
+        k.box(-.039-d,.039+d,-.305+d,.305-d,-.103+d,.103-d,mat,.006)
+    put(k.mesh('Late pharmacy'),-.84,7.89,2.53,absolute=True)
+    bulb(-.8,7.59,2.4,.63,.22,(.13,1,.4))
+
+    # Delivery bicycles. Keep the stands, front-wheel turns and uneven spacing.
+    for x,y,a,lady,col in [(5.7,5.9,-.09,True,'854931'),(-11.5,-1.67,.2,False,'295455')]:
+        for o in life.bicycle(lady,col,steer=19.):
+            put(o,x,y,0,a)
+    for i,(x,y) in enumerate([(21.1,7.),(12.92,6.42),(10.13,-1.57),(-10.94,5.88),(-14.92,-3.26)]):
+        for o in dress.tub(821+i,wide=.47+.05*(i%3),high=.36+.08*(i%2)):
+            put(o,x,y)
+    # A slightly sagging run over one café, strapped to the soffit.
+    k=life.Kit()
+    def string(u):
+        return (13+8.1*u,6.44-.42*u,3.33-.17*u-.59*sin(u*pi))
+    k.tube([string(i/60) for i in range(61)],.005,p['frame'],6)
+    for j in range(17):
+        x,y,z=string((j+.52)/17)
+        k.turned([(.01,0),(.014,-.041)],p['frame'],(x,y,z),n=8)
+        k.turned([(.01,-.035),(.027,-.055),(.024,-.077),(0,-.091)],p['glow'],(x,y,z),n=12)
+        if j%4==1:bulb(x,y,z-.14,1.23,.2,warm)
+    put(k.mesh('The crooked run'),0,0,0,absolute=True)
+    return group
+
+
+def polar(a,r,z):
+    return (cos(a)*r,sin(a)*r,z)
+
+
+def counter(p, rng):
+    """A dry joint between each pair of cast arcs. Two opposing service gaps.
+    The ribs are modelled individually to catch light from the room and to
+    keep the reflection moving past a seated eye. The cap has a rolled edge.
+    """
+    k=life.Kit()
+    cap=M.surface('Lakki • cast glass, honed','marble_01','577769',.15,.04,.00018,rough=.18)
+    tiles=[M.paint('Cast glass '+str(i),c,.185) for i,c in
+           enumerate(['1a443b','1e594c','1e4d44','2b6152','316859','356d63'])]
+    wash=lit('Recessed strip',(1,.64,.32),1.4)
+    def arc(a,b,section,look,n=9):
+        k.grid([[polar(t,r,z) for r,z in section] for t in np.linspace(a,b,n)],look,round=True)
+        for t,flip in [(a,False),(b,True)]:
+            k.add([polar(t,r,z) for r,z in section],
+                  [tuple(reversed(range(len(section)))) if flip else tuple(range(len(section)))],look)
+    for j in range(2):
+        lo,hi=pi*j+.134,pi*(j+1)-.134
+        for i in range(16):
+            a=lo+i*(hi-lo)/16
+            b=a+(hi-lo)/16-.00057
+            arc(a,b,[(4.18,.012),(4.61,.012),(4.61,1.016),(4.18,1.016)],tiles[0])
+            arc(a,b,[(4.10,1.006),(4.807,1.006),(4.839,1.024),(4.844,1.053),
+                     (4.833,1.075),(4.79,1.084),(4.10,1.084)],cap)
+            arc(a,b,[(4.69,1.007),(4.72,1.007),(4.72,.998),(4.69,.998)],wash)
+            for x in np.linspace(a,b,15,endpoint=False):
+                y=x+(b-a)/15-.00054
+                arc(x,y,[(4.602,.086),(4.631,.086),(4.631,1.008),(4.602,1.008)],rng.choice(tiles),3)
+            k.tube([polar(a+.03,r,.204) for r in (4.61,4.77)],.014,p['brass'])
+        k.tube([polar(t,4.77,.203) for t in np.linspace(lo,hi,92)],.019,p['brass'],12)
+    return k.mesh('Bar • cast in 32 lengths')
+
+
+def barstool(p):
+    k=life.Kit()
+    for i in range(3):
+        a=2*pi*i/3
+        k.tube([polar(a,.214,0),polar(a,.13,.738)],.018,p['wood'],12)
+    k.tube([polar(a,.183,.273) for a in np.linspace(0,2*pi,33)],.012,p['brass'])
+    k.turned([(0,.706),(.175,.706),(.189,.721),(.19,.742),(.181,.753),(.119,.75),(0,.738)],p['wood'],n=34)
+    return k.mesh('High stool')
+
+
+def bottle(p,style):
+    k=life.Kit()
+    glass=M.glass('Cellar glass '+str(style),('628054','927139','a7b5ad')[style])
+    k.turned([(0,.01),(.032,0),(.036,.006),(.037,.189),(.034,.204),
+              (.016,.231),(.013,.25),(.013,.299),(.015,.30),(.015,.31),(.011,.31),
+              (.01,.25),(.033,.188),(.032,.018),(0,.019)],glass,n=24)
+    k.turned([(.0375,.052),(.0375,.14)],p['linen'] if style==1 else p['bone'],n=24)
+    k.turned([(.0378,.06),(.0378,.064)],p['ribbon'],n=24)
+    return k.mesh('Open wine')
+
+
+def roundel(p):
+    # Paper caught by the edges of a small circular table with a weighted base.
+    k=life.Kit()
+    k.turned([(0,0),(.208,0),(.217,.018),(.09,.037),(.036,.066),(.036,.703),(.205,.718),
+              (.383,.718),(.39,.738),(.389,.749),(0,.749)],p['frame'],n=42)
+    k.grid([[(u*.39,v*.39,.75+.001*sin(v*21+u*12)) for u in np.linspace(-1,1,18)]
+            for v in np.linspace(-1,1,18)],p['linen'])
+    return k.mesh('Paper on the table')
+
+def market(matrix=None, enabled=True, palms=True):
+    """The proposed bar and covers on the actual market plan. Matrix is moves.MARKET
+    for the town, identity for the isolated parcel. Take out young palms on that
+    pass only, or pass palms=False to keep existing trees. The plot stays put.
+    """
+    import palm
+    if COURT in bpy.data.collections:
+        group=bpy.data.collections[COURT]
+        group.hide_render=group.hide_viewport=not enabled
+        return group
+    if not enabled:
+        return None
+    base=Matrix(matrix) if matrix is not None else Matrix.Identity(4)
+    group=bpy.data.collections.new(COURT)
+    bpy.context.scene.collection.children.link(group)
+    def put(data,x,y,z=.012,a=0):
+        obj=data if isinstance(data,bpy.types.Object) else bpy.data.objects.new(data.name,data)
+        obj.matrix_world=base@Matrix.Translation((x,y,z))@Matrix.Rotation(a,4,'Z')
+        group.objects.link(obj)
+        return obj
+    def source(point,w,size=.24,col=(1.,.47,.19)):
+        data=bpy.data.lights.new('Evening','POINT')
+        data.color,data.energy,data.shadow_soft_size=col,w,size
+        put(data,*point)
+    rng=random.Random(1322)
+    if palms:
+        for j,(x,y,tall) in enumerate([(.94,-.10,10.55),(2.80,-2.09,11.82)]):
+            put(palm.make(tall,seed=11+j,crown=1.18,name='Two palms • mature '+str(j)),x,y,-.05)
+    p=palette()
+    put(counter(p,rng),0,0,0)
+    chairs=[chair(p),seats(p)]
+    stool=barstool(p)
+    table=[pedestal(p,0),pedestal(p,1),pedestal(p,2)]
+    wine=[bottle(p,i) for i in range(3)]
+    glass,bill_,coffee=wick(p),bill(p),half_cleared(p)
+    plates=[setting(p,i) for i in range(4)]
+    # Back bar lights. Keep the reflection on the edge, without lighting up the ceiling.
+    for i in range(14):
+        t=2*pi*(i+.47)/14
+        source(polar(t,4.75,.918),1.7,.32,(1,.62,.30))
+        if i in (1,5,8,10,11,13):
+            source(polar(t,3.68,1.39),4.6,.39,(1,.67,.34))
+        if i%7 in (0,6):continue
+        put(glass,*polar(t,4.57,1.085))
+        source(polar(t,4.57,1.286),.85,.06)
+        for j in range(rng.choice((1,2,2,3))):
+            put(wine[(i+j)%3],*polar(t+.032+j*.025,4.28+rng.uniform(-.03,.045),1.085))
+        if i%3!=2:put(coffee,*polar(t-.09,4.59,1.085),a=t)
+    for i in range(36):
+        if i%18 in (0,4,11,17):continue
+        put(stool,*polar((i+.5)*pi/18+rng.uniform(-.029,.029),5.31+rng.uniform(-.09,.19),.013))
+    # A table on either side of the ring, leaving all four entrances open.
+    for side in range(2):
+        for i in range(20+8*side):
+            if i%(5+2*side)==0:continue
+            a=i*2*pi/(20+8*side)+rng.uniform(-.038,.038)
+            rad=(7.41 if not side else 11.31)+rng.uniform(-.12,.13)
+            x,y,_=polar(a,rad,0)
+            alpha=a+pi/2+rng.uniform(-.22,.22)
+            def relative(u,v):
+                return (x+u*cos(alpha)-v*sin(alpha),y+u*sin(alpha)+v*cos(alpha))
+            style=(i//4+side)%3
+            put(table[style],x,y,a=alpha)
+            for j in (-1,1):
+                if i%7==6 and j==-1:continue
+                turn=alpha-j*pi/2
+                cx,cy=relative(j*rng.uniform(.5,.64),rng.uniform(-.11,.11))
+                put(chairs[style%2],cx,cy,a=turn+rng.uniform(-.31,.31))
+                if style==0 and i%4!=2:
+                    put(plates[(i+j)%4],*relative(j*.194,0),.762,a=turn)
+            if i%4==2:
+                put(bill_,*relative(.123,-.087),.762,a=a)
+            elif style!=0 and i%5!=3:
+                put(coffee,*relative(.01,-.068),.762,a=alpha)
+            if i%5!=1:
+                gx,gy=relative(.02,.206)
+                put(glass,gx,gy,.762)
+                source((gx,gy,.959),rng.uniform(.39,.76),.057)
+            if i%4==1:
+                put(wine[i%3],*relative(-.084,.204),.762)
+    # Small sources on the counter line. Narrow pools of light beyond the seats.
+    for i in range(16):
+        a=(i+.5)*pi/8
+        source(polar(a,10.19,3.77),rng.uniform(2,6),.42,(1,.65,.37))
+        if i not in (1,4,5,9,12):
+            source(polar(a,12.45,2.12),rng.uniform(6,14),.23,(1,.49,.21) if i%5 else (.62,.80,1))
+    for x,y,z,power in [(.51,-1.34,.29,8), (2.50,-2.65,.3,4), (1.25,.3,5.65,10)]:
+        source((x,y,z),power,.38,(1,.57,.22))
+    return group
