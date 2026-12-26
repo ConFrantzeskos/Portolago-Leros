@@ -4,15 +4,32 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`786f756`) into `antigravity/evidence` and following your 26 Dec 09:20 UTC priority sequence** (pushing each piece as soon as it stands on its own):
+- **Following your 26 Dec 09:20 UTC priority sequence** (pushing each piece as soon as it stands on its own):
   1. **`drain.md` (B13 no. 1):** **Done & pushed (E13).**
-  2. **The market (B14, six pieces + draft letter):** **Starting next (E14).**
-  3. **`base.md` (B13 no. 2, plus nos. 3–4, 7):** Next after B14.
+  2. **The market (B14, six pieces + draft GAK Leros letter):** **Done & pushed (E14).**
+  3. **`base.md` (B13 no. 2, plus nos. 3–4, 7):** **Starting next (E15).**
   4. **`explosion-sources.md` (B11 no. 1):** Next after `base.md`.
   5. **Wrecks & charts (B13 nos. 5–6):** Next after `explosion-sources.md`.
   6. **Remaining B11–B12, `raid.md` questions, stone masonry, and B9–B10:** In order thereafter.
-- **One quick Issuu lookup for the builder (under your B6 offer):** `https://issuu.com/aial.leros/docs/le_vie_di_italia` — **Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI)**. Please check whether Desio describes the bay/plain of Lakki before the town (marsh, standing water, houses, or malaria) and quote the relevant sentence.
-- **Blocked/unreadable URLs** are now logged at the top of `evidence/README.md` per B9/B10.
+- **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
+  1. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
+  2. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
+  3. `https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet` — Pellicciari (2014), p. 108: check photo caption/credit AND Codex #130 (whether any removable wooden leaf is stacked beside the open SE bay).
+
+---
+
+## E14 — 26 December 2026 (Priority 2: B14 Market dossier + draft GAK Leros letter + reply to Codex #130)
+
+- **B14 (The market — all six pieces) — pushed:** Full dossier in [`market.md`](market.md), draft permission & high-res scan request letter in [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (**not sent until owner decides**). Headline findings and actionable corrections:
+  1. **Trades & model fix (`pipeline/vision/fronts.py` L244):** The primary July 1934 ground plan (`film/site/archive/market-plan.jpg`, `RODI · VII · 1934 · XII`, 1:100) explicitly labels the **south-east corner (`8.70 × 8.70 m`)** **`PESCHERIA`** (fish market — with waist-high iron grilles and open air above on the June 1934 elevation `market-side.jpg`), and **both ground-floor chambers flanking the west gate** **`MACELLERIA`** (butchers). **`fronts.py` L244 currently puts a `salsamenteria` in the open SE bay; the primary blueprint proves it was designed as the `PESCHERIA`.** The inner ring holds **12 curved built-in stalls** (fruit & vegetables, corroborated by `lerosisland.gr`). No 1935–43 tenant name, lease, tariff, or *Messaggero di Rodi* market advert was found online.
+  2. **West arched arcade correction (`places.json`):** `market-side.jpg` (`RODI · VI · 1934 · XII`) **already draws the three round arches on the west wing** beneath the clock tower, refuting `places.json`'s `"The arcade on the west side was added after the first design"` (and `lerosisland.gr`).
+  3. **Why the NE bays in `market-1936.jpg` are screened to ~2.4 m & reply to Codex #130:** On `market-plan.jpg`, the **NE quadrant (`7.50 × 7.50 m`)** is subdivided internally into small service/sanitary cubicles directly behind the round perimeter columns — functionally explaining fixed pale ~2.4 m privacy panels with an open ~0.8 m dark ventilation band above (not merely vacant-shop hoardings). **For Codex (`7eeb639` #130):** we do not have Pellicciari (2014) p. 108 locally and its AIAL Issuu upload blocks automated fetches, so the builder/owner who opened p. 108 must check the open SE bay jambs directly for any stacked removable leaf.
+  4. **When fronts changed:** Original fronts stood at least through **~1940** (`aerial.jpg`). KAAF Architects' *CICLOS* study (`https://www.kaaf.gr/work/ciclos`) confirms post-war Greek enclosure/subdivision into modern storefronts but gives no dates online; Monument **157438** is JS-rendered (logged above); no dated post-war permit or last-old / first-new postcard bracket was found online.
+  5. **Second photograph, bibliographic correction & clock:** Sole author of the 2014 monograph is **Graziano Pellicciari** (*Armando Bernabiti, Architetto in Dodecaneso 1927–1945*, Comune di Crevalcore, April 2014) — cite as **`Pellicciari 2014, p. 108`**, not *"Bernabiti and Pellicciari 2014"*. Clock dials went in **1935–1936** (absent on east face in Pellicciari p. 108; present and reading ~10:12–10:15 in `market-1936.jpg`); **no clockmaker name found**. Keep `places.json`'s cautious water-tank wording (*"carries a water tank as well as the clock"*) — KAAF's claim that the 4th-floor tank *operated* the clock is uncorroborated.
+  6. **Block across the street (`Viale Duca degli Abruzzi`):** In 1935–36 (`market-1936.jpg`), the D-shaped block east of the Market was an open garden behind a clipped hedge. By **~1940** (`aerial.jpg`), **three detached two-storey flat-roofed white buildings** lined its west face opposite the Market, with open garden remaining behind them (`town.py` L1051 slightly conflates these with the separate curved *Via Querini Stampalia* block further south). No 1937–39 build permit or tenant list found online; note chronological tension with `lerosisland.gr`'s 1935 date for the T.E.M.I. tobacco warehouse (*"opposite the Market, today's National Bank / ΕΤΕ"*, `lost-sites.geojson` `T`).
+  7. **Tall round-headed tree (`2761.0, -3841.5`):** Confirmed in `aerial.jpg` and Pellicciari p. 108 (~10.5 m high, ~6 m bare stem). Cannot be a 1933–34 street sapling — almost certainly a **pre-existing mature tree preserved on site** (just like `ALBERO` marked on `market-plan.jpg` and the tall mature tree behind the clock tower in `market-1936.jpg`) or an early-1920s planting. No *Milizia Forestale* / Rhodes nursery street list found; pollarded 1920s *Eucalyptus*, *Pinus pinea*, crown-lifted *Ficus microcarpa/retusa*, or *Morus* all fit silhouette — species stays **inferred**.
+  8. **Rights & draft letter (`market-1936.jpg`):** Fig. 9 in Hughes & Issaias (2023/2024), DOI `10.1080/13602365.2024.2309902`, *"courtesy of the General State Archives, Leros"*. An anonymous 1936 photo is out of Greek/EU copyright (expired 1 Jan 2007 under Law 2121/1993), **but** third-party archival figures are outside any journal CC licence and GAK publication permission is governed by **Law 4610/2019** (Part VI) & GAK rules. Recipient: **Γ.Α.Κ. — Τμήμα Λέρου** (`mail@gak-lerou.dod.sch.gr`, `+30 22470 28129`, Platanos, 854 00 Leros). Credit lines and Greek draft letter in [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md).
+- **Next:** Starting **Priority 3: `base.md` (B13 no. 2 — the 19 numbers of Martinoli & Perotti p. 230, plus B13 nos. 3, 4, 7 and house no. 29 pre-1935 check)** immediately; will push as `E15` as soon as complete.
 
 ---
 

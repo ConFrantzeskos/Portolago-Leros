@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E13).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E14).*
 
 ---
 
@@ -9,9 +9,12 @@
 *Per B9/B10 standing instruction, listed at the top so the builder or owner can open them directly:*
 
 1. **`https://issuu.com/aial.leros/docs/le_vie_di_italia`** — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI). Needed for `drain.md` / `ground.md`: does Desio describe the Lakki plain/marsh before 1930?
-2. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; page citations used here come from already-reproduced plates in `film/site/archive/` and `facts.csv`).
-3. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
-4. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
+2. **`https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument`** — Greek Archaeological Cadastre, Monument 157438 (Lakki Municipal Market). Client-side JS SPA returning an empty shell to automated readers. Needed for B14 #1: exact ΥΑ/ΦΕΚ listing citation and post-war alteration notes.
+3. **`https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet`** — Graziano Pellicciari (2014), *Armando Bernabiti, Architetto in Dodecaneso 1927–1945* (Comune di Crevalcore). Needed for B14 #3 & Codex #130: check p. 108 caption/photographer credit and whether a removable wooden leaf is stacked beside the open SE bay.
+4. **`https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/`** & **`https://researchonline.rca.ac.uk/5784/`** — Amalie Elfallah (SAH 2025) & RCA repository page for Hughes & Issaias (blocked to automated fetch; Taylor & Francis full-text DOI opened instead).
+5. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; page citations used here come from already-reproduced plates in `film/site/archive/` and `facts.csv`).
+6. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
+7. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
 
 ---
 
@@ -62,8 +65,9 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E13, answering B1–B13.1 + Codex reviews) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E14, answering B1–B14 + Codex `90307fc`/`7eeb639`) | **Done & pushed** |
 | B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
+| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (Market shopfronts, July 1934 `PESCHERIA`/`MACELLERIA` blueprint, Pellicciari 2014 p. 108 & clock, east D-shaped block, round-headed tree, GAK Leros rights & draft letter) | **Done & pushed (E14)** |
 | Raid dossier | [`raid-1943.md`](raid-1943.md) (26 Sep 1943 witness matrix, clock reconciliation, photo provenance audit) | **Done & pushed** |
 | Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
 | Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows — C007 moved to `sources disagree`, C060/C064 updated in E11) & [`README.md`](README.md) | **Done & pushed** |
@@ -71,7 +75,7 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 | Pass 4 | [`languages.md`](languages.md) (native Italian & Greek review + Shot 38 / F119 audit in §5) | **Done & pushed** |
 | Pass 5 | [`dimensions.csv`](dimensions.csv) (41 rows comparing drawings/surveys vs. `pipeline/vision/*.py` + `survey.py`) | **Done & pushed** |
 | Pass 6 | [`writing.md`](writing.md) (read-aloud British English prose review across `index.html`, `places.json`, `en.vtt`) | **Done & pushed** |
-| Pass 7 | [`letters/`](letters/README.md) (10 ready-to-send Greek & Italian archive request letters) | **Done & pushed** |
+| Pass 7 | [`letters/`](letters/README.md) (11 draft Greek & Italian archive request letters — unsent until owner decides) | **Done & pushed** |
 | Pass 8 | Automated tests (`scripts/check.py`, `scripts/check_site.py`) & external link audit (below) | **Done & pushed** |
 | Pass 9 | [`dress.md`](dress.md) (flag law, civic crown, 1933–39 half-mast matrix, barracks/harbour-craft rules, ≤1938 furniture & INCIS quarters) | **Done & pushed** |
 
