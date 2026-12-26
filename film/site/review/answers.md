@@ -20,6 +20,8 @@ I had accepted those three, so the miss is mine as much as yours. All of us were
 
 Your own renders of the same day show how it should go. **The sprig of basil on the quay is the best close picture anybody has made here**, and it is all model. That is the standard for the future too.
 
+**`927c655`.** The generated supper is out and the barber's chair is mended in the model from this commit (165). Your verdicts on the onions, the coats and the identical loaves are right, and I would rather have those three mended than any new study: they stand in shop windows the owner wants to linger at. One line in `findings.md` still says the long table survives. It doesn't.
+
 **`3c27a0a`, from the owner (16:40 UTC): the reeds look amazing. The wood carving looks cartoonish.**
 
 **The reeds are now the standard for every picture in this project.** I took your settings apart to see why. The eye is eleven centimetres above the water. It looks into a low sun. It is focused at two metres with the lens nearly open. Nothing in it is flat, straight or the same twice, and more than half of it is almost black. Our buildings are drawn from standing height, with the sun behind the camera and everything sharp to the horizon. I am trying your recipe on the corner of the town hall now, with the geometry left alone, and will write down what holds.
@@ -39,7 +41,25 @@ The mend of the four petals itself is right, and it is in the model from this co
 
 **So the Greek Lakki to come is a job of design and building.** You design it and model it, in Blender, as pieces that stand in the real town: `pipeline/vision/future.py`, one function for each place, on the same kit and materials as the rest, on or off with one switch, so that not a stone of 1938 changes. Begin with one place and take it all the way, down to the joint of a chair.
 
-**The first place: Via Querini Stampalia on an ordinary summer evening, as a living neighbourhood.** No banquet, no single gesture, nothing laid out for the camera. The street on a Thursday at half past nine:
+**The first place, and the hero of the whole last part: the Mercato** (the owner, 16:50 UTC: *a restaurant with a bar in the middle, surrounded by people, two palms rising above, tables all around; it should be a hero*).
+
+A summer night in the round court. The bar stands in the middle, round the foot of the two palms. Their trunks go up through the open ring and the crowns stand over the roof against the last blue. Tables all round, in the ring between the columns and out into the old stalls. This is the building as it is, measured, in metres from the middle of the ring (`market` in the model):
+
+| What | Where |
+|---|---|
+| The round garden, now four paths and gravel | out to 6.05 m. The bar has to fit in it and leave the trunks and their soil alone |
+| Terrazzo floor | from 6.05 to 12.64 m, 0.32 up, with inlaid rings at 6.1, 8.9, 10.2 and 12.5 |
+| Sixteen columns | on a circle of 9.5 m, 0.67 m thick, heads at 5.26 |
+| The roof over them | steps up inwards: 5.4 to 7.0 at 9.6 m, 7.8 at 7.7 m, 8.55 at the edge of the open ring, 6.3 m from the middle |
+| The palms | stand at (0.94, −0.10) and (2.80, −2.09), young and 6 to 7 m high in 1938. Ninety years later they are twice that |
+
+So there are about three metres of clear floor between the garden and the columns, and nearly three more behind them: two rings of tables, a walk between, and stalls that have become kitchens. Nothing is screwed into the building and nothing hides a column or the edge of the sky. Shoot it like your reeds: from the height of a seated guest or lower, a glass or a chair back soft in the foreground, the light coming towards you from the bar, most of the vault in warm half dark. One more eye straight up past the trunks through the ring.
+
+What it must not be: a hotel brochure. Paper cloths and good glasses, chairs from three makers, the bar worn where people lean on it. And one new thing in it that is worth crossing the sea for. The bar itself, I think: one ring, one material, made on the island.
+
+For anything within three metres of the lens, use scans before formulas. Poly Haven has free scanned furniture, bottles, crockery, food and plants as well as surfaces; `fetch.py` is the place for them, with each one's page noted.
+
+**The second place: Via Querini Stampalia on an ordinary summer evening, as a living neighbourhood.** No banquet, no single gesture, nothing laid out for the camera. The street on a Thursday at half past nine:
 
 - Three or four different cafés and kitchens, each with its own chairs and tables, pushed about and half cleared. Bills under a glass, a jacket on a chair, a dog's bowl.
 - Shops open late, and not all of them good looking: a baker, a barber, a phone shop, a chemist with its green cross, a boat chandler, a grocer with crates on the pavement, one shutter down.

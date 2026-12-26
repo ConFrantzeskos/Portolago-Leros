@@ -596,6 +596,13 @@ def barber(st, x, y, turn=0.0):
     """A barber's chair of white enamel, bright metal and leather."""
     with st.at(x, y, turn):
         st.turned(0, 0, 0, [(0.001, 0), (0.29, 0), (0.29, 0.03), (0.10, 0.075), (0.065, 0.11), (0.065, 0.40), (0.12, 0.42), (0.001, 0.42)], "white", 1, 28)
+        # The trimming has to be carried by the frame, even in the mirror.
+        st.soft(-0.245, 0.245, -0.244, 0.27, 0.404, 0.455, "white", 0.018)
+        for side in (-1, 1):
+            st.rod([(0.18*side, 0.19, 0.432), (0.18*side, 0.292, 0.46), (0.18*side, 0.292, 0.65)], 0.014, "chrome", 12)
+            st.rod([(0.21*side, 0.20, 0.43), (0.29*side, 0.22, 0.45)], 0.014, "chrome", 12)
+            st.rod([(0.21*side, -0.22, 0.43), (0.29*side, -0.23, 0.45)], 0.014, "chrome", 12)
+        st.rod([(0, 0.28, 1.035), (0, 0.28, 1.163)], 0.016, "chrome", 16)
         st.soft(-0.25, 0.25, -0.25, 0.22, 0.43, 0.55, "leather", 0.045)
         with st.at(0, 0.24, 0.0):
             st.soft(-0.23, 0.23, -0.02, 0.09, 0.57, 1.08, "leather", 0.045)
