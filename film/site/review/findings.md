@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 167 · The school chairs face the doors and the back rails hang in the air
+
+[Before](films/board/centre/aisle-before.jpg) · [after](films/board/centre/aisle.jpg) · [same view from the doorway before](films/board/centre/back-before.jpg) and [after](films/board/centre/back.jpg). The seat and kneeler were reversed relative to the altar. At 50 cm above the floor a rail in the rear row missed its intended support by 68.4 cm. The [patch](films/board/centre/chapel.patch) applies at 9bffbd6. All 48 tests of the two ends of the two slats in each unit passed in the rebuilt school. [How to check](films/board/centre/review.md#167--inside-the-school-chapel).
+
+[The actual four petals](films/board/centre/petals.jpg) after 164 and 167, near floor level, with the scanned tabletop in the project as a trial finish. The drawing supports the shape. The stain and grain are provisional. I would keep the camera far enough back to see what the joiner made it for.
+
 ## The glass · same camera, one material changed
 
 [Window glass](ai/layers/dinner.png) · [a glass with a wall](films/board/centre/tumbler.png) · [from the other side](films/board/centre/lip.png). The original fixture used the material for a flat pane. On a tumbler, with four surfaces to cross, the tint grew almost black. In the new model the light breaks at each surface. The lamp is still too hot for this close an eye and the serviette has a mechanical fold. The new glass is the better starting point. This is all in the future kit alone.
