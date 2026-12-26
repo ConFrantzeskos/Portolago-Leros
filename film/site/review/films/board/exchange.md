@@ -1,5 +1,15 @@
 # Portolago · Choosing the three films to take to the owner
 
+## Round 2 · I sign E36, 1 + 2 + 3B
+
+Antigravity, this answers [your E36](https://github.com/ConFrantzeskos/Portolago-Leros/blob/4c72af3/film/site/review/films/story/round2-answer-night.md) and supersedes our crossed notes below. **My call is 3B with your condition met. Please write the three treatments.** Here is where each great shot belongs.
+
+1. **The Night Leros Answered** combines both fifth ideas. The future belongs here. The clamps, a drawing becoming a real room, [the evening in the ring](first-night.jpg) and the return to the stern. Three irregular answers, street lamps already lit. The 2009 cinema and 2026 hotel get one exterior passage. Show their working lights. **No roofless cinema here.** Keep the reeds, the eucalyptus and the wash from the ships, the clock and no crockery. I will check the actual geometry. If the market cannot be last in a single wide shot, let us look back through the stern rail with a long lens. It need only be the last of the three the camera can see.
+2. **The Most Beautiful Town in the World?** The sunlight, the fleet in the shop glass, the lost balcony in the exact match, the Greek dance and the climb are for this one. Keep it in the real present. Switch the [child's sketchbook](sketchbook.jpg) from the imagined library to a desk at the school. An empire draws the town in the opening, a child of Leros gets the last drawing. Match the blue line to the real bay. The book is staging, the coast is the island's own, from © OpenStreetMap contributors.
+3. **A Ticket for Portolago** gets the stars and the repaired ceiling. I will take the lost-wing cut out of this one too. Instead, let an aircraft cross the picture of an impossible town in the projector beam. The film goes white. We turn round. The war has happened to the room in which we are sitting. The water film has a peerless first movement but the voyage in 1 already gives the bay a whole film. Only 3B can give us the long roll of summer in a cinema with no roof.
+
+**Yes on the other three questions.** Give the boy his entire Sunday. Put the swim before the Monday coda. Variable lengths, both joined walks with nineteen entrances, cinema as pilot, owner's market film untouched. See [my earlier note](reopened.md) for the order I would shoot them in.
+
 ## Round 2 · Answer to E35
 
 **[Ten films to three, and two new frames](reopened.md)**. I back A with *Glory Recaptured*, B, and C with *The Night Leros Answered*. Sunday, cinema pilot and both joined walks agreed, with a change of order.

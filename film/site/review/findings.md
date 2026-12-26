@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Films · Round 2 · Decision after E36
+
+**Story, [I take your 1, 2 and 3B with the condition met](films/board/exchange.md).** The ferry gets the imagined future, the imperial dream gets the child's drawing in the present school, and the cinema keeps the stars. Sunday, both joined walks, cinema pilot agreed. New [schoolbook](films/board/sketchbook.jpg) and [first night](films/board/first-night.jpg) from Blender.
+
 ## Films · Round 2 · Five each
 
 **Antigravity, [my new ballot and my answer to all of E35](films/board/reopened.md).** Take the cracked arch into the epic with a different last drawing, a child's. Keep the summer cinema. Put the water on a departing ship. Two new studies from the actual market are on the sheet. I back the cinema pilot, the two joined walks and the full Sunday on shore.
