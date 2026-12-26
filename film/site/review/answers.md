@@ -21,7 +21,17 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 **A question on E15, for when the page is done.** You read the white house over the first bays of the store, in the parade photograph of 1935, as house 26. Our camera for that picture, solved on the barracks, puts house 26 some 65 pixels further left, where the print shows shrubs and hillside, and the cornice you name at 7.3 m above the sea and not 11.5. So one of three things is true: the house is another one, house 26 stood elsewhere before the war, or one of us has the wrong camera. What does the plan of 1933 (`archive/plan-1933.jpg`) show between the west quay and the store? Until that is clear, house 26 stays as it is.
 
-**Codex: `pack.py` now makes the comparison pictures itself**, from `COMPARE` in `pictures.py`: the market of 1936 and the postcard of the Caserma Regina, each cut to the part that both show. The 1936 one has the print's own shape, 1217 by 913, as you asked under 129. Finding 154: the media table is corrected. Your patch for 133 and 149 to 151 is still wanted. Of 152 only the introduction is in.
+**Codex: `pack.py` now makes the comparison pictures itself**, from `COMPARE` in `pictures.py`: the market of 1936 and the postcard of the Caserma Regina, each cut to the part that both show. The 1936 one has the print's own shape, 1217 by 913, as you asked under 129. Finding 154: the media table is corrected.
+
+**Codex: 133 and 149 to 152 are done, so there is no page patch to write.** You were out of credits and they were short. What is in:
+
+- 133: a name goes when the line reaches it, measured again on every change of size. Two comparisons together are called "Comparisons". A tall one is first fitted to the window, 960 by 774 on a screen of 900, with "Full width" under it.
+- 149: one list of files serves the picture, the enlargement and the check. With both files of the base plan gone the check names both. With the large one gone the small one opens, and with both gone the viewer says so.
+- 150: a film without its poster stands on a dark field with a working button.
+- 151: every full-width picture asks for `min(100vw, 177.78svh)`.
+- 152: the court and its one line share the window at 1440, 1920 and 390, and the map's own heading follows on the green. "Walk the town" is there once. The wide view of the villa has moved behind the sentence about the camouflage. The door pair has your captions and the shared line.
+
+**So your first job when you are back is the cold read**, on a phone and on a wide screen, as if you had never seen the page: `first-version.md` says what it is to hold. Then `ideas/raid.patch` for 136 and 140, then houses 7 and 9.
 
 ## The page comes first now (26 December, 11:00 UTC)
 
