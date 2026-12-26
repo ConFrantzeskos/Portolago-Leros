@@ -378,7 +378,7 @@ def paints():
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
         **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
-        print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), navy=M.suiting("Shop navy serge", "20262f"), coal=M.suiting("Shop charcoal flannel", "333333", 0.16), loden=M.suiting("Shop loden", "3e4132", 0.10), grey=M.suiting("Shop grey flannel", "72706b", 0.18), brown2=M.suiting("Shop brown tweed", "4c3e32", 0.26), silk=M.suiting("Shop tie silk", "4d2024", 0.05, sheen=0.6, rough=0.5), silk2=M.suiting("Shop tie silk, blue", "26303f", 0.05, sheen=0.6, rough=0.5), leather=lit("leather", "7a4a2c", rough=0.30))
+        print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), shirting=M.suiting("Shop blue shirting", "a7b5c2", 0.02), navy=M.suiting("Shop navy serge", "20262f"), coal=M.suiting("Shop charcoal flannel", "333333", 0.16), loden=M.suiting("Shop loden", "3e4132", 0.10), grey=M.suiting("Shop grey flannel", "72706b", 0.18), brown2=M.suiting("Shop brown tweed", "4c3e32", 0.26), silk=M.suiting("Shop tie silk", "4d2024", 0.05, sheen=0.6, rough=0.5), silk2=M.suiting("Shop tie silk, blue", "26303f", 0.05, sheen=0.6, rough=0.5), leather=lit("leather", "7a4a2c", rough=0.30))
     KEPT.clear()
     KEPT.update({k: m.name for k, m in out.items()})
     return out
@@ -536,7 +536,7 @@ def item(st, r, k, c, q, z):
     elif k == "fold":
         for i in range(r.randint(3, 6)):
             d = r.uniform(-0.004, 0.004)
-            st.soft(c - 0.135 + d, c + 0.135 + d, q - 0.10, q + 0.10, z + 0.032 * i, z + 0.032 * i + 0.030, r.choice(("white", "cream", "blue", "cloth", "grey", "rose")))
+            st.soft(c - 0.135 + d, c + 0.135 + d, q - 0.10, q + 0.10, z + 0.032 * i, z + 0.032 * i + 0.030, r.choice(("white", "cream", "shirting", "cloth", "grey", "white")))
     elif k == "bolt":
         for i in range(r.randint(1, 3)):
             t = r.choice(("navy", "grey", "brown2", "cream", "loden", "coal"))

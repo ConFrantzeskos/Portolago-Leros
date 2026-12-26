@@ -56,6 +56,12 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Inferred.** The right half of the front repeats the left, because a tree hides it in 1936. The north and east sides, the wards, the furniture and every colour. The colours indoors follow paint of a later date.
 
+## The hospital's rock shelter
+
+**Rests on.** Five photographs published by The Leros Way in 2023 with its article on the underground hospital, measured off the wall tiles (they are used for measuring and are not shown here). They give the gallery 2.40 m wide with upright walls to 1.50 m and a crown at 2.43 m, the boarded double door with the round hole beside it, and the operating room: 2.39 m wide, crown 2.15 m, white 20 cm tiles seven rows high over a red skirting, red floor tiles, cupboards let into the walls in blue-green frames, a green table on a round foot. The article also gives three mouths and an escape shaft, steel doors against gas a few metres in, concrete troughs with taps, a trough in the floor for shoes, and 150 double wooden bunks put together in November 1943. The Italian navy's history (USMM XVI) gives about 150 m of gallery, partly lined with tiles and timber, and the start of the fitting out early in 1943 under Captain Pasquale Morello.
+
+**Inferred.** The order of the parts along the gallery. The bunks along both walls: head to foot on two sides they fill 150 m, which agrees with the 300 beds. Their joinery, mattresses and blankets, the lamps, the steel door's pattern, the enamelled things on wheels, the unlined side gallery on timber props, and every colour the photographs do not show. The room is shown clean and ready, before it was needed.
+
 ## Caserma Regina
 
 **Rests on.** The postcard, a photograph from the late 1930s, and photographs of the entrance and the corridor as they are now. The length comes from the map, and the storey heights and the slope from drawings of 1934.

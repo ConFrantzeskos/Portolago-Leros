@@ -7,7 +7,7 @@ UTM zone 35N less E 484248.950 and N 4113389.371, in metres, x east, y north, he
 ## The ground
 
 - **Large form from the survey, small form ours.** The height data has a point about every 25 m. Hills, valleys and shore stay where it puts them. Gullies, crags and single rocks between the points are shaped after photographs (`hills.py`).
-- **The town is flat and low.** By the officers' houses the streets fall from +4.78 m in the west to +2.22 m in the east, and finished floors stand at +5.38 (A.1), +4.70 (B), +3.29 (B.1) and +4.29 m (A).
+- **The town is flat and low.** By the officers' houses the streets fall towards the sea, from +4.78 m at the north end to +2.22 m at the south, and finished floors stand at +5.38 (A.1), +4.70 (B), +3.29 (B.1) and +4.29 m (A).
 - A building stands **in** the ground, never on it. No daylight under a wall, no step that ends in the air, no heap against a fence unless a source shows one.
 - Ground beside a new building is swept or raked. An empty plot is rough: stones, stalks, a path that people have worn.
 

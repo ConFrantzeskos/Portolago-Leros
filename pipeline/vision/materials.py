@@ -601,8 +601,8 @@ def boards(name, scan="wood_table_001", hexa="7a5232", rough=0.42):
     return surface(name, scan, hexa, 0.7, 0.3, 0.001, rough=rough)
 
 
-def timber(name, hexa, rough=0.75, knots=1.0):
-    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, and every board is its own."""
+def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
+    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, or up a post, and every board is its own."""
     t = Tree(name)
     c, g, p = srgb(hexa), t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeTexCoord")
     flat = t.add("ShaderNodeVectorMath", operation="CROSS_PRODUCT")
@@ -616,7 +616,7 @@ def timber(name, hexa, rough=0.75, knots=1.0):
     t.link(p, z.inputs[0], "Object")
     def lay(along, across):
         at = t.add("ShaderNodeCombineXYZ")
-        for i, (socket, k) in enumerate(((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
+        for i, (socket, k) in enumerate(((z.outputs[2], along), (u.outputs["Value"], across), (own, 71.0)) if upright else ((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
             m = t.add("ShaderNodeMath", operation="MULTIPLY")
             t.links.new(socket, m.inputs[0])
             m.inputs[1].default_value = k
