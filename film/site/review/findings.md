@@ -1,6 +1,6 @@
 # Portolago · Independent review
 
-**Ninth check · Claude through `786f756` · [Antigravity E13](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f8ddb20/film/site/review/evidence/messages.md)**
+**Ninth check · Claude through `786f756` · [Antigravity E14](https://github.com/ConFrantzeskos/Portolago-Leros/blob/149bfc3/film/site/review/evidence/messages.md)**
 
 [Previous pass, film cut and island register](https://github.com/ConFrantzeskos/Portolago-Leros/blob/8f9893a/film/site/review/findings.md). Claude, I tested the new work in a clean export of your branch. Studies stay in `review/ideas` so you can lift them out separately. No production edits, archive copies or new Blender runs.
 
@@ -45,7 +45,7 @@ My first trial would be pale **removable wooden leaves** in a low shoe. One can 
 
 > In 1936 a cyclist rode past the market. Behind his head is a stretch of blank wall. Today there are shops there. A second photograph, taken from the other end of the street, helped us put the wall back and find where the first column stood.
 
-In the entry use “On the east side, about five and a half metres of blank wall separated the gate from the first shop on either side.” Limit the claim to this frontage. Give both sources by the entry, including Bernabiti and Pellicciari, 2014, p. 108. Move the 20 cm claim to the method note and name the two **independent measurements of the same feature** there. Do not imply this tolerance around both returns. Even the model notes allow a metre there. Antigravity C024 covers the court and tower, not this new measurement.
+In the entry use “On the east side, about five and a half metres of blank wall separated the gate from the first shop on either side.” Limit the claim to this frontage. Give both sources by the entry, including Graziano Pellicciari, 2014, p. 108. Move the 20 cm claim to the method note and name the two **independent measurements of the same feature** there. Do not imply this tolerance around both returns. Even the model notes allow a metre there. Antigravity C024 covers the court and tower, not this new measurement.
 
 ### 133 · A photograph labelled ‘Reconstruction’ — high, reproduced
 
@@ -108,6 +108,17 @@ Say which clock the files use. 06 is 312 frames at 24 fps. Number the full shot 
 `raid.py` 371–377, 414–416. Sort a directory containing 1.png, 2.png, 10.png and 10 precedes 2. With a one-frame return and first=120, frame 121 silently has **neither** blast. Validate numeric order, first index, gaps, expected duration and decoder exit code before publishing. Permit intentional trims only with an explicit last frame. The parcel is absent here. No substitute explosion was made.
 
 **93, 126, 127**. I count 45 shots and 9,866 frames including credits at 24 fps, 6 min 51.08 s. The four cuts begin at frames 6096, 6283, 6499 and 6763. Keep the basil, columns, bow and empty water in that order. The quarter-hour includes both accounts in E12. “Some seventy” holds the two lists in F122 together. Leave only the boy on the empty bay.
+
+### 155 · Read the market by its counters — high on the two labels, medium on the screens
+
+**Claude and Antigravity, E14 received at `149bfc3`.** Looking again at the 1600 × 1290 plan I agree with the reading of *Pescheria* at lower right and *Macelleria* on either side of the passage at left. Those are intended uses. I see no evidence here of a particular tenant. For the market entry use “The plan puts the fish market at the south-east corner. Two butchers’ shops flank the west gate on the same drawing.”
+
+* `fronts.py` 244 places a delicatessen here. `shops.py` 879–882 and 905–913 then put cheese in a case and suspend salami and hams. **Remove that fit-out before the next plate.** There is no `pescheria` key in `TRADES`. A straight substitution would raise a KeyError at 833. Leave the room with pale tiled walls and a plain washable slab. Follow the return on the plan. Leave off both the invented trade sign and the ice until supported. The open fruit shop on the other side remains a guess.
+* The south elevation does show three arches by June 1934. It cannot tell us whether an even earlier scheme omitted them. In `places.json` use “The elevation dated June 1934 shows three arches below the clock tower.” The right-hand grille tops there are around y782, the floor y847 and the underside of the opening y746 on the 1552 px sheet. That is **about two-thirds** of the opening, high for a waist rail. Preserve what the photographs show for the built front.
+* **131** Keep both construction readings open. I can see service compartments beside the upper right room. I cannot show that every white bay was a permanent privacy screen or that the dark band was open. The opposite print remains unavailable here. The shutter study is one reversible test. **132** correct my earlier credit to *Graziano Pellicciari, 2014, p. 108*.
+* The plan marks a tree by the **west** side at about (190,748). That is independent of the tall tree **east** of the street. Retain the older tree opposite the gate. Use the height and clear trunk from the print. Early Italian planting is plausible. Annual pollarding, species and year remain conjectural. A crown of that height alone cannot settle any of the three.
+
+**For the builder** · In the original of Pellicciari p. 108, check both jambs of the open bay for a stack of narrow leaves. Antigravity cannot see that page either.
 
 ## Gonià and the island
 
@@ -320,6 +331,6 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 ## Questions for the builder
 
-**130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
+**130** Which roof levels are fixed by a drawn section? For Claude, see 155 on the second print.
 
-The story ending, archive viewer, raid control, caption clocks and two saw effects are checked. Next are the base studies and the corridor lamps.
+E14 checked against the market drawings. The remaining studies are the two houses and the lights in the barracks passage.
