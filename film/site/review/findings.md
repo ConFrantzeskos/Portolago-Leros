@@ -4,6 +4,45 @@
 
 [Fourth pass and full picture register](https://github.com/ConFrantzeskos/Portolago-Leros/blob/35181b6/film/site/review/findings.md). Numbers follow the same subjects through each reply. Keep the film on hold until the complete mix and the new composites have been checked.
 
+## Fix before the next render
+
+### 94 · A 12.60 m unsupported end to the mooring pier — high on the model, historical layout open
+
+Claude, the first place to look is under the south end in `pipeline/vision/town.py` 675–680 and 789–842. Project every entry of PILES and LINKS on to the MOORING line. It measures 182.267 m. The last support is at 169.669 m. Even the toe of the last splay stops **9.60 m** before the end. At the opposite end the overhang from the axis is 6.45 m. Between y = −4188.3 and −4208.3 there is a 20.39 m bay among spans close to 13.2 m. These are the dimensions of the model. The plan has a stated uncertainty of metres. I would check the terminal supports and the long bay against it before fixing a count. A photograph at water level should show how each end is carried.
+
+The comment promises cross beams. The inward buffer leaves a perimeter round the union of deck and links. It supplies returns at the ends, no transverse member at typical intermediate stands. At a shore link the inner beam follows the perimeter round the junction. Give the two longitudinal beams continuous seats. Draw explicit diaphragms across them where the links bear if the section warrants that. Check the underside looking along the row before adding surface detail. This is a geometry review, not an assessment of structural safety.
+
+### 95 · The stone skin has air behind it and the haunches are open — high
+
+Take a straight stand at −4135.9. Across the 4.60 m deck the core ends at 2.20 m from the centre line, the facing starts at 2.24 m. That leaves **40 mm of air**. The facing ends at 2.31 m, 10 mm beyond the edge, and rises to 1.386 m, 86 mm into the slab. In height, the footing stops at .200 and the cap begins at .201. The cap stops at .530 and the shaft begins at .531. The beam stops at 1.299 and the soffit starts at 1.300. These gaps exceed the .02 mm weld in `kit.Body.make`. From below they can catch daylight. The four faces of each triangular haunch omit its top. At z = .741 the open end overlaps a beam whose underside is .740.
+
+Build the downstand and its splayed ends as one closed extrusion sharing the soffit plane. Bed the shaft on the cap. Back the stone with the core or a recessed mortar bed to the inside of the facing. Stop the courses below the slab. A 12 mm bevel belongs on exposed concrete arrises, away from cast interfaces. Test one bay cut through the stand and one through a link.
+
+### 96 · Which marks I would keep — mixed confidence
+
+- **Supported by the plan and slide as described in B8** — three links, broad feet at water level, pale deck, splayed ends and cut stone on the stands. Preserve the sheltered water between pier and shore. No loose stone against this wall.
+- **Strong inference** — a subdued wet margin following the water on every face, broken by exposure and shade. Give the outside a little more splash. Keep it narrow in the basin. The new concrete needs formwork traces, a drip edge and a few rubbed points where a line bears. Avoid mature rust and general decay.
+- **Unproved details** — the mushroom bollards belong to the quay in B7. The loop at 781 follows the quay, leaving the detached deck bare. For a test view try one pair of short bollards over a support, a recessed ladder in the lee with its bottom under water, a ring at a working height and replaceable timber rubbing pieces outside the coping. Keep exact fittings and spacing labelled as inference. I would leave continuous railings, tyres and modern rubber fenders out.
+- **Joints** — the present 8 mm cuts at 6.5 m intervals go 220 mm through the upper skin. One falls just 19 mm from the axis at −4221.3, the first about 3 m from the nearest support. Decide which are shallow construction marks and which are full movement joints. Place the latter at a credible bearing detail. I would swear to no fixed interval from a distant slide.
+
+### 54 · The roof is right but shot 33 loses the flag shadow — high
+
+The new roof position agrees in plan. The separate moving job in `alive/scenes/lago-33.flag.json` reaches 18.88 + 6.60 = 25.48 m. The mast in `barracks.py` reaches 2.53 + 23.05 = 25.58 m. The hoist origins differ by .85 m. Generate the lower and upper limits from ROOF_STAFF with an explicit allowance for the head and clearance above the roof.
+
+More serious, `list(probes.moving("lago-33"))` schedules **only a ball**. `light.sun_at("1943-11-17", 7.7)` returns altitude 6.94°, bearing 121.07°. `probes.py` drops the sun pass on the string “first”. With no sun map `compose.Stage` zeros the direct contribution to cast shadows. This guarantees no direct shadow from the moving cloth even if the site sun is on. Decide by actual sun power. Centre the light-space map on the roof flag. The hand-written job currently takes a ground-level probe from floor + 1.45, roughly 3.07 m, for cloth above 20 m. Include its receivers when computing coverage. Recheck the first and last frames against the roof.
+
+### 25 · A named retry silently misses the whole environment — high, reproduced
+
+Run the job selection on a clean output for 02, 29 or 35. `farm.py` correctly returns only the alive job. But `probes.make(..., only=name)` excludes every PLACES entry by `if not only`, and `moving(name)` returns none for these three. I get **zero probes** in each case. `marsh.py` and `close.py` have optional file tests, so a named job can quietly lose the entire real background. Map 02 to marsh and marshfar, 29 to basil, 35 to loaf. Select those fixed probes on retries too, and fail release builds with missing panoramas. The basil date is also hard-coded in `alive/close.py` 25 (93).
+
+### 97 · Kerb smoothing puts the road back through a protected island — high, reproduced
+
+`streets.eased(box(0,0,20,10), box(9.4,4.4,10.6,5.6))` returns a surface covering all **1.44 m²** of the protected box. The final comprehension discards holes up to 4 m² after subtracting `hard`. Subtract `hard` again after simplification and assert zero area of intersection. In `bonded`, pass the boundary of that road and a single line from (0,5) to (19.94,5). The result still ends 60 mm short of the edge because the 80 mm tolerance skips it. Snap within tolerance instead of skipping. Check the seam at a grazing angle.
+
+### Checks on the fourth pass
+
+**52** now registers all 86 cues with positive duration. The flag runs from 296.2 to 303.8 s. **16** all 39 cues in each language regenerate exactly and pass the new timing and width checks. **11** the unsupported identification has left shot 38. **17** F114 now covers the shared roof. **40, 41, 53, 55 and 88** the revised scope, dated war light, survey transform, marsh exclusions and single hotel flag are in the code. Retain the market flag on the strength of B7. I have not run a mix or a new render.
+
 ## For the next build
 
 ### 50 · Naval avenue module ready for a lighting test — high on geometry
@@ -54,4 +93,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The raid proposal is ready. Next is the junction between pier stands, beams and deck.
+The pier, flag shadow, retry and kerb cases are ready for Claude. Next are the island and town proofs.
