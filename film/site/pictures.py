@@ -19,6 +19,12 @@ STORY = {
     "story-wireless": ("lago-27", 4.0), "ring-1938": ("lago-14", 0.0), "ring-1943-september": ("lago-28", 0.0), "ring-1943-november": ("lago-34", 0.0), "ring-1948": ("lago-37", 0.0), "story-flag": ("lago-33", 2.0), "story-loaf": ("lago-35", 4.0),
     "raid": ("raid-04", 7.0), "story-corridor": ("lago-38", 0.0), "wing-without": ("lago-36b", 0.0), "wing-with": ("lago-36", 0.0), "story-climb": ("lago-41", 16.0), "film": ("lago-40", 4.0),
 }
+# Old photographs on the page that ours can be laid over: the building and its view, the picture in archive/, and the part of each that both show, as
+# shares of its width and height. The views stand where the photographers stood.
+COMPARE = {
+    "market-1936": ("market", "print-1936", "market-1936", (0, 0, 1, 1), (0, 0, 1, 1)),
+    "regina": ("regina", "card", "regina-card", (0, 0.1, 1, 0.947), (0.0052, 0, 1, 1)),
+}
 # Something in these moves by itself and is laid in afterwards, so the picture is taken from the finished clip.
 ALIVE = ("lago-02", "lago-05", "lago-33", "lago-35", "raid-04")
 # Shot, time in seconds, and the picture on the page that it becomes: views no building's own camera list has.
@@ -62,6 +68,9 @@ def wanted(sites):
     for name, (source, which) in STORY.items():
         if source not in ALIVE:
             yield (name, source, which)
+    for name, (site, which, *_) in COMPARE.items():
+        if site in sites:
+            yield (name, site, which)
     views = {}
     for key, site in sites.items():
         for v in site["views"]:

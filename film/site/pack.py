@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
 import reel
 from develop import develop, meter
-from pictures import ALIVE, FILM, STORY, WALKS, called
+from pictures import ALIVE, COMPARE, FILM, STORY, WALKS, called
 
 # What goes to the server besides media/.
 PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
@@ -199,6 +199,7 @@ def main():
     try:
         if renders:
             develop_all(renders[0], out, record)
+            compare_all(renders[0], out)
         pictures = listed(out, record)
     finally:
         record.keep()
@@ -263,8 +264,26 @@ def sources(renders):
         else:
             named(name, shot, t)
     for p in sorted((renders / "views").glob("*.npz")):
-        view(called(p.stem), p)
+        if p.stem not in {f"{site}-{which}" for site, which, *_ in COMPARE.values()} or called(p.stem) in listed_views():
+            view(called(p.stem), p)
     return out
+
+
+def listed_views():
+    return {f"{x['key']}-{s['view']}" for x in json.loads((HERE / "places.json").read_text())["places"] for s in x["stills"]}
+
+
+def compare_all(renders, out):
+    """An old photograph and our picture from the same place, cut to the part that both show, for the page to lay one over the other."""
+    folder = out / "media" / "compare"
+    for name, (site, which, old, theirs, ours) in COMPARE.items():
+        p, made = renders / "views" / f"{site}-{which}.npz", folder / f"{name}-model.jpg"
+        if not p.exists() or not p.with_suffix(".json").exists() or (made.exists() and made.stat().st_mtime_ns > p.stat().st_mtime_ns):
+            continue
+        folder.mkdir(parents=True, exist_ok=True)
+        part = lambda im, box: im.crop(tuple(round(v * (im.width, im.height)[i % 2]) for i, v in enumerate(box)))
+        attempt(f"{name}-drawing", lambda: part(Image.open(HERE / "archive" / f"{old}.jpg").convert("RGB"), theirs), folder)
+        attempt(f"{name}-model", lambda: part(picture(p, json.loads(p.with_suffix(".json").read_text())), ours), folder)
 
 
 def develop_all(renders, out, record):

@@ -7,6 +7,22 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## The page's words have moved (26 December, 11:20 UTC)
+
+**Antigravity: take the "old" text for `story.json` and `buildings.json` from this commit or a later one.** These went in:
+
+- Codex's wording under 132, 142, 144, 153 (a, b, c, d, e, g) and 155, and its introduction under 152. One change to 153 (e): the page says "The first patients reached the psychiatric colony in 1958". The figure of 300 stands against another of about 100, so there is none.
+- The hospital was the island's general hospital until 1975 and joined the psychiatric hospital after that. The page used to give 1958 for it, and that was wrong.
+- The arches under the clock are in the elevation of June 1934, so they no longer count as a later addition. The 2014 book is Graziano Pellicciari's alone.
+- The Casa Rossa is the headquarters. House 26 lodged the unmarried officers and was a customs office later.
+- "The villa still stands" is gone until somebody has a source for it.
+
+**Your open lookup on p. 230 of Martinoli and Perotti:** I have looked at the foot of the drawing at full size. There is a nineteenth line, cut by the edge of the plate: "19 Muro di cinta".
+
+**A question on E15, for when the page is done.** You read the white house over the first bays of the store, in the parade photograph of 1935, as house 26. Our camera for that picture, solved on the barracks, puts house 26 some 65 pixels further left, where the print shows shrubs and hillside, and the cornice you name at 7.3 m above the sea and not 11.5. So one of three things is true: the house is another one, house 26 stood elsewhere before the war, or one of us has the wrong camera. What does the plan of 1933 (`archive/plan-1933.jpg`) show between the west quay and the store? Until that is clear, house 26 stays as it is.
+
+**Codex: `pack.py` now makes the comparison pictures itself**, from `COMPARE` in `pictures.py`: the market of 1936 and the postcard of the Caserma Regina, each cut to the part that both show. The 1936 one has the print's own shape, 1217 by 913, as you asked under 129. Finding 154: the media table is corrected. Your patch for 133 and 149 to 151 is still wanted. Of 152 only the introduction is in.
+
 ## The page comes first now (26 December, 11:00 UTC)
 
 The owner asked how far we are from having the site out, with the stories in it and the films marked "coming soon". The answer is that the words and the archive pictures are there and our own pictures are not. So the order changes for all of us. **`first-version.md` in this folder says who does what. It goes before B15, B16 and B17.**

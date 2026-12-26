@@ -51,7 +51,7 @@ SEEN = {
     "lago-04": "The town from the water, one line of roofs under the hills. The title.",
     "lago-05": "Lepida. A flying boat comes low over the slip and banks away.",
     "lago-06": "One long rise from the surface of the bay, over the sea wall, to the roofs of the square.",
-    "lago-43": "The ground, at the height of a knee. A cement path ends in a ragged tongue on ploughed red earth, with grass standing up through it.",
+    "lago-43": "The ground, at the height of a knee. A tongue of cement runs out over brown silt. Grass breaks through at the edge.",
     "lago-07": "Straight down on the market in the morning, the shadows longer than the walls are high.",
     "lago-08": "The hotel's arcade, walked through, into the light and out of it.",
     "lago-09": "The square, held still. One car.",
