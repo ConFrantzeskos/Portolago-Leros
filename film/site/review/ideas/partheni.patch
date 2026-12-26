@@ -1,0 +1,105 @@
+diff --git a/pipeline/vision/hills.py b/pipeline/vision/hills.py
+--- a/pipeline/vision/hills.py
++++ b/pipeline/vision/hills.py
+@@ -259,7 +259,11 @@
+     colour = t.mix(old, colour, attribute(t, "open"))
+     b = t.shader(None, 0.95)
+     t.links.new(colour, b.inputs["Base Color"])
+-    broken = t.bump(times(t, crack.outputs[0], bare), 1.0, 1.5, t.bump(times(t, high, bare), 1.0, 0.45, bump))
++    # The mask controls strength. If it multiplies height, its own edge stands up as a dark lip around the stone.
++    slab = t.bump(high, 1.0, 0.45, bump)
++    broken = t.bump(crack.outputs[0], 1.0, 0.32, slab)
++    t.links.new(bare, slab.inputs["Strength"])
++    t.links.new(bare, broken.inputs["Strength"])
+     # Humps a metre across tell from afar. Near by they would stand up like torn turf, and the soil's own grain takes their place.
+     away = t.ramp(near, 1.0, 0.0)
+     hump, knob = t.bump(fine.outputs[0], 0.8, 1.6, broken), t.add("ShaderNodeBump")
+diff --git a/pipeline/vision/isole/stage.py b/pipeline/vision/isole/stage.py
+--- a/pipeline/vision/isole/stage.py
++++ b/pipeline/vision/isole/stage.py
+@@ -638,37 +638,46 @@
+     pale = t.mix(pale, M.srgb("8a7350"), times(t, t.ramp(mid.outputs[0], 0.55, 0.72), 0.45))
+     bare = times(t, t.ramp(crag.outputs[0], 0.55, 0.64), t.ramp(attribute(t, "rock"), 0.05, 0.45))
+     colour = t.mix(colour, pale, bare)
+-    # From half a kilometre off, single bushes run together: dark drifts of scrub, straw and thin green between them, bare
+-    # ribs of limestone, walled fields where the land lies flat, and a pale washed edge along the sea.
+-    remote = attribute(t, "remote")
++    # Fade from the planted thorn to groups of low crowns on the surface between 350 and about 740 m.
++    remote = t.ramp(attribute(t, "remote"), 0.0, 0.40)
+     drift, field = t.noise(at, 0.021, 9, 0.74), t.add("ShaderNodeTexVoronoi", feature="F1")
+     broad = t.noise(at, 0.0055, 5, 0.6)
+     field.inputs["Scale"].default_value = 0.016
+     t.link(at, field.inputs["Vector"])
+-    hill = t.mix(M.srgb("7a7259"), M.srgb("6a6a4d"), t.ramp(broad.outputs[0], 0.40, 0.60))
++    hill = t.mix(M.srgb("978663"), M.srgb("77774f"), t.ramp(broad.outputs[0], 0.38, 0.60))
+     plot = t.mix(M.srgb("687041"), M.srgb("8c7c56"), t.ramp(field.outputs["Color"], 0.35, 0.65))
+     hill = t.mix(hill, plot, times(t, t.ramp(attribute(t, "flat"), 0.15, 0.85), 0.55))
+-    # Limestone comes through in long broken ribs, more of it where the slope is steep, and thins out without an edge.
+-    ribs = t.noise(at, 0.030, 8, 0.72)
++    # Turn the axes before scaling them to cut broken limestone beds obliquely across the slope.
++    beds = t.add("ShaderNodeMapping", vector_type="TEXTURE")
++    beds.inputs["Scale"].default_value = (1.25, 1.0, 0.26)
++    beds.inputs["Rotation"].default_value = (0.12, -0.08, 0.0)
++    t.link(at, beds.inputs[0])
++    ribs = t.noise(beds, 0.045, 6, 0.64)
+     speck = t.noise(at, 0.55, 5, 0.70)
+-    stony = times(t, t.ramp(ribs.outputs[0], 0.46, 0.70), t.ramp(speck.outputs[0], 0.40, 0.62))
+-    hill = t.mix(hill, t.mix(M.srgb("8f8675"), M.srgb("736b5b"), t.ramp(speck.outputs[0], 0.50, 0.68)), times(t, stony, 0.8))
++    ledges = times(t, t.ramp(ribs.outputs[0], 0.43, 0.63), t.ramp(attribute(t, "flat"), 1.1, 0.25))
++    stony = times(t, ledges, t.ramp(speck.outputs[0], 0.34, 0.56))
++    hill = t.mix(hill, t.mix(M.srgb("b1a895"), M.srgb("776e5e"), t.ramp(speck.outputs[0], 0.50, 0.68)), stony)
+     # The scrub stands in single bushes at any distance. Each cell holds one bush or none, by its own lot against how thick the
+     # scrub is there, so that it thickens into the gullies and thins on the ribs and no patch of it ends in a line.
+     dense = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+-    dense.inputs[1].default_value, dense.inputs[2].default_value = 2.3, -0.68
++    dense.inputs[1].default_value, dense.inputs[2].default_value = 3.9, -1.40
+     t.links.new(drift.outputs[0], dense.inputs[0])
+-    for size_, less, a_, b_ in ((0.62, 0.00, "6b6a4f", "595b42"), (0.34, 0.08, "5f6047", "4d5139"), (0.17, 0.30, "545740", "424733")):
++    roots = times(t, dense.outputs[0], t.ramp(ledges, 1.28, 0.14))
++    thickets = []
++    for size_, less, a_, b_ in ((0.62, 0.00, "6b6a4f", "595b42"), (0.36, 0.04, "616141", "41432e"), (0.24, 0.17, "57583b", "373926")):
+         one_ = t.add("ShaderNodeTexVoronoi", feature="F1")
+         one_.inputs["Scale"].default_value = size_
+         t.link(sway, one_.inputs["Vector"])
+         lot, stands, own = t.add("ShaderNodeSeparateColor"), t.add("ShaderNodeMath", operation="SUBTRACT"), t.add("ShaderNodeMath", operation="SUBTRACT")
+         own.inputs[1].default_value = less
+         t.links.new(one_.outputs["Color"], lot.inputs[0])
+-        t.links.new(dense.outputs[0], own.inputs[0])
++        t.links.new(roots, own.inputs[0])
+         t.links.new(own.outputs[0], stands.inputs[0])
+         t.links.new(lot.outputs[0], stands.inputs[1])
+-        there = times(t, t.ramp(stands.outputs[0], -0.03, 0.03), t.ramp(one_.outputs["Distance"], 0.56, 0.40))
++        present = t.ramp(stands.outputs[0], -0.04, 0.04)
++        there = times(t, present, t.ramp(one_.outputs["Distance"], 0.57, 0.34))
++        if size_ < 0.5:
++            thickets.append((present, t.ramp(one_.outputs["Distance"], 0.52, 0.09), 0.16 / size_))
+         hill = t.mix(hill, t.mix(M.srgb(a_), M.srgb(b_), t.ramp(lot.outputs[1], 0.2, 0.8)), times(t, there, 0.92))
+     place, high = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeSeparateXYZ")
+     t.link(place, high.inputs[0], "Position")
+@@ -681,13 +690,13 @@
+     edge = t.mix(t.mix(M.srgb("9a8f7c"), M.srgb("6f6656"), t.ramp(ribs.outputs[0], 0.44, 0.60)), M.srgb("b7ab93"), t.ramp(strand_.outputs[0], 0.56, 0.62))
+     hill = t.mix(hill, edge, t.ramp(up.outputs[0], -1.2, -2.6))
+     hill = t.mix(hill, M.srgb("4f4a3f"), t.ramp(high.outputs[2], 0.35, -0.05))
+-    colour = t.mix(colour, hill, times(t, remote, 0.90))
++    colour = t.mix(colour, hill, times(t, remote, 0.86))
+     t.links.new(t.mix(colour, earth, worn), s.inputs["Base Color"])
+     fine = t.bump(t.mix(h1, h2, pick), 0.9, 0.012, t.bump(spot.outputs[0], 0.35, 0.03))
+     both = t.add("ShaderNodeMix", data_type="VECTOR")
+     t.links.new(worn, both.inputs[0])
+     gully = t.add("ShaderNodeBump")
+-    gully.inputs["Distance"].default_value = 6.0
++    gully.inputs["Distance"].default_value = 1.6
+     t.links.new(times(t, remote, 0.55), gully.inputs["Strength"])
+     t.links.new(ribs.outputs[0], gully.inputs["Height"])
+     t.links.new(normal.outputs["Normal"], gully.inputs["Normal"])
+@@ -698,6 +707,10 @@
+         t.link(height, rough.inputs["Height"])
+         t.links.new(gully.outputs["Normal"], rough.inputs["Normal"])
+         gully = rough
++    # Only the two larger kinds have room for a lit crown at this distance.
++    for present, crown, deep in thickets:
++        gully = t.bump(crown, 1.0, deep, gully)
++        t.links.new(times(t, present, remote), gully.inputs["Strength"])
+     t.links.new(gully.outputs["Normal"], both.inputs[4])
+     t.links.new(fine.outputs["Normal"], both.inputs[5])
+     t.links.new(both.outputs[1], s.inputs["Normal"])

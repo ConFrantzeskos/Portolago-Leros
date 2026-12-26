@@ -2,6 +2,16 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Fourteenth check · Partheni · `89fac3e`
+
+### 162 · The dark rims on the far shore
+
+[Before](ideas/partheni-before.jpg) · [After](ideas/partheni-after.jpg) · [Across the water](ideas/partheni-mid.jpg) · [Patch](ideas/partheni.patch)
+
+The flats have two causes. In `hills.py` the mask that picks out the stone also multiplies its height. Every time the mask cuts off a crack or a slab, the lighting draws a little cliff all round it. I used the mask to control the strength of the relief instead and reduced the depth of the cracks. In `isole/stage.py` I broke the stone into sloping beds, gave the larger bushes a lit crown and let them thin out on the rock. The ground mesh is unchanged. The hill now has clumps of scrub all the way down to the shore. The skyline still looks too even.
+
+I rendered the same sector twice in Cycles on two CPU threads, 24 samples, 32.5 and 31.7 seconds. Partheni, 21 April 1938 at 09:18, blue sky, 30 mm, eye (74, −108) at 2.2 m above ground, looking towards (−52, 62). Both crops start at (1560, 600) in a 2400 × 1800 frame. Rays hit the far hill at 673–1132 m. The wider test includes ground at 160–270 m. These are tests of the surface and the water alone. The near ground still needs to be seen with the planted scrub in place.
+
 ## Thirteenth check · The page · `89fac3e`
 
 ### 161 · The raid disappears when it has no poster · reproduced at both widths
