@@ -46,6 +46,21 @@ def lit(name, rgb, strength):
     return mat
 
 
+def tumbler():
+    """The beaker has a real wall and hollow centre. Use refraction at both faces.
+    Like the project panes, preserve light in the shadow ray with caustics off.
+    """
+    t = M.Tree("Lakki • water glass")
+    glass = t.add("ShaderNodeBsdfGlass", Color=(.97,.996,.991,1.), Roughness=.022, IOR=1.505)
+    through = t.add("ShaderNodeBsdfTransparent", Color=(.91,.945,.923,1.))
+    mix = t.add("ShaderNodeMixShader")
+    t.link(t.add("ShaderNodeLightPath"), mix.inputs[0], "Is Shadow Ray")
+    t.link(glass, mix.inputs[1])
+    t.link(through, mix.inputs[2])
+    t.link(mix, t.out.inputs[0])
+    return t.mat
+
+
 def palette():
     return dict(
         wood=M.surface('Summer ash', 'wood_table_001', '875036', .24, .28, .00021, rough=.32),
@@ -61,7 +76,7 @@ def palette():
         cord=life.canvas('Flax', 'b79768'),
         linen=life.canvas('Woven napkin', 'f3e5cb'),
         ribbon=M.paint('Selvedge', '2b555c', .72),
-        glass=M.glass('Lakki • blown tumbler', '6099bd'),
+        glass=tumbler(),
         silver=life.metal('Supper silver', 'd2d2cc', .21, .08),
         candle=M.paint('Beeswax', 'eee0a1', .42),
         leaf=M.paint('Lemon leaves', '4c6729', .44),

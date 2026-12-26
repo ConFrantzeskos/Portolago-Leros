@@ -57,6 +57,8 @@ table=next(o for o in era.objects if o.get('ring')==0 and o.get('place')==13)
 def at(x,y,z):
     return table.matrix_world@Vector((x,y,z))
 views['table']=(at(-.46,-.86,1.15),at(-.01,.06,.842),43,3.6,-1.06)
+views['waterglass']=views['table']
+views['against']=(at(.73,-.44,.983),at(.12,.089,.822),57,2.8,-1.16)
 views['low']=(at(-.30,-.78,.964),at(.045,.95,1.056),31,2.65,-1.08)
 views['west']=((-6.68,-6.48,1.18),(.81,-.13,4.77),14.8,2.1,-1.98)
 views['angle']=((-8.43,-2.56,1.01),(1.64,-1.68,4.42),14.6,2.5,-2.18)

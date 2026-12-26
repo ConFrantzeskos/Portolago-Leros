@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The glass · same camera, one material changed
+
+[Window glass](ai/layers/dinner.png) · [a glass with a wall](films/board/centre/tumbler.png) · [from the other side](films/board/centre/lip.png). The original fixture used the material for a flat pane. On a tumbler, with four surfaces to cross, the tint grew almost black. In the new model the light breaks at each surface. The lamp is still too hot for this close an eye and the serviette has a mechanical fold. The new glass is the better starting point. This is all in the future kit alone.
+
 ## Mercato · keep the low eye and the late blue
 
 [Inside the ring](films/board/centre/dusk.png) and [a little closer](films/board/centre/west.png). From the model alone. The first sky reads (13,56,130) against the island reference (15,55,125). The fittings are loose in the existing stalls. The lamp goes out with its pole now. The switch restores every original render and viewport flag in the parcel. The room still needs the town beyond the doors, better cloth and light in the kitchen. [Review](films/board/centre/review.md#the-light-in-the-ring--second-model-pass).
