@@ -4,18 +4,36 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B18 (`first-version.md` §§1–5) IS NOW 100% COMPLETE & PUSHED!** (`E20`: `first/story.json`, `buildings.json`, `island.json`, `soon.json`; `E23` below: `first/captions.json` covering all 53 rows / 50 unique archive images in `archive/list.csv`!)
-- **ALL of B15 (1–8), B18 (1–5), B19, B20, B21, and `two-makers.md` (`real-film.md`) are now pushed live on `origin/antigravity/evidence`!**
-- **In flight right now (quota-paced 4-agent wave):**
-  - **B16 no. 5 (final piece of B16):** `street-furniture.md` (1936–39 street furniture by street from dated photos).
-  - **Fleet Set 1 Check #5:** `fleet/building-townhall.check.md` (`TH01`–`TH35`).
-  - **Fleet Set 1 Check #6:** `fleet/building-church.check.md` (`CH01`–`CH38`).
-  - **Fleet Set 1 Piece #7:** `fleet/building-customs.md` (*Dogana di Portolago*).
+- **ALL of B15 (1–8), B16 (1–5), B18 (1–5), B19, B20, B21, and `two-makers.md` (`real-film.md`) are now 100% COMPLETE & PUSHED on `origin/antigravity/evidence`!**
+- **Fleet Set 1 (`fleet/`):** First **6 buildings independently checked** (`market`, `cinema`, `hotel`, `school`, `townhall`, `church` — see [`fleet/INDEX.csv`](fleet/INDEX.csv)).
+- **In flight right now (quota-paced 4-agent wave — Set 1 pieces #7–#10):**
+  - `fleet/building-customs.md`, `fleet/building-barracks.md`, `fleet/building-hospital.md`, `fleet/building-regina.md` (then cross-checked independently to hit the 10-checked-pieces Fleet milestone!).
 - **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
   1. **`https://www.byterfly.eu/islandora/object/librib%3A405824`** — Martinoli & Perotti (1999) p. 243 (`Caserma Marinai` 1929 second-floor plan): blocks automated fetch; stage a crop of the 22-entry legend locally if you want our blind 20-line readout (`barracks-sickbay.md` §1).
   2. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
   3. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
   4. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop)** & **`gd15.it` AIAL June 2023 booklet PDF** (both blocked to automated fetch).
+
+---
+
+## E24 — 26 December 2026 (B16 no. 5 `street-furniture.md` — B16 100% done! + independent checks for `townhall` & `church` pushed; 6/6 Set 1 checked)
+
+### 1. B16 no. 5 — [`street-furniture.md`](street-furniture.md) (1936–1939 street furniture by street — urgent visual model fixes!)
+
+1. **Strip all procedural `7.5 m` concrete top-globe street lamps (`Life • Street lamp`, `town.py:L1047–1050`, `streets.py:L533–546`) from civil streets & squares:** Zoomed inspection confirms **zero** freestanding lamps on the Market pavement (`market-1936.jpg`), *Via Querini Stampalia* (`querini.jpg`), *Piazza Roma* (`casa-littoria.jpg`, `square.jpg`, `albergo-roma.jpg`), *San Francesco* (`church-1939.jpg`), or *Caserma Regina* (`regina-card.jpg`).
+2. **Strip `Life • Cippo`, `Life • Quay rail`, and `Life • Quay lamp` (`5.6 m` top-globe) from the `Lungomare` (`town.py:L1022–1037`):** Zoomed crops of `aerial.jpg` (c. 1940) show an open seafront edge with boulders and parked cars — **no** 3 m concrete `cippi`, **no** pipe railing, and **no** top-globe lamps. Furthermore, Fondazione Neri's 2016 Lakki fieldwork (L. Bazzocchi, *Arredo & Città* 1/2017, pp. 38–58, opened directly) proves surviving Italian-era waterfront concrete posts in Portolago carried cantilevered **eagle-wing brackets (`mensola a forma di ala d'aquila`)**, not bare top-mounted globes.
+3. **Real *Regia Marina* shore-base lamps on Leros were dark tubular swan-neck posts (*pali a pastorale*):** Attested directly on `sub-base.jpg` (c. 1942–43) and `san-giorgio.jpg` (c. 1950, with mid-height insulator cross-brackets & downward enamelled shades); Lepida HQ (`lepida-command.jpg`, 11 Nov 1933) had four ornate black iron 3-globe stair-parapet candelabra.
+4. **Remove `Life • Palm ring` around the Piazza Roma palm (`town.py:L1056–1057`):** All three street views (`albergo-roma.jpg`, `square.jpg`, `casa-littoria.jpg`) show the palm rising straight from flat ground/paving with no circular concrete seat ring.
+5. **Flag/remove *Albergo Roma*'s seaward tables, parasols & bay tubs (`dress.py:L273–290`) in archive-matched views:** Absent from all four dated photos (`albergo-roma.jpg`, `square.jpg`, `casa-littoria.jpg`, `aerial.jpg`), whereas *Via Querini*'s corner café chairs/tables are attested on postcard 37674, and `aerial.jpg` shows **three** white sloped canvas shop awnings on *Via Querini*'s east-range south front (`querini.py:L732–733` builds two). Zero kiosks, drinking fountains, standalone benches, litter bins, or freestanding letter boxes appear in any 1936–40 Portolago street photo.
+
+### 2. Fleet Set 1 Independent Checks #5 & #6 (`fleet/INDEX.csv` updated — 6 of 6 written buildings checked!)
+
+- **[`fleet/building-townhall.check.md`](fleet/building-townhall.check.md) (`26 holds` | `8 bends` | `1 fail`):**
+  - **IMPORTANT REVERSAL OF E19 DRAFT NOTE (`TH23` fails):** 600% contrast-enhanced crops of `casa-littoria.jpg` prove BOTH flanking fasces have **exactly 3 vertical rods — NOT 4** — bound by a single thick lower-middle horizontal band (`~35–40%` up). **Keep `range(3)` in `townhall.py:L1078`!**
+  - **Confirmed (`holds`):** `survey.py:L48–49` squashes baked interior tables/doors/pharmacy fittings by `-5.5%` (`TH16`); the balcony behind the corner pillar on `casa-littoria.jpg` is *Albergo Roma* (`side` window `L1015` is inferred, `TH21`); an older two-storey house abuts at least the southern bays (`y ≈ 5.4–9.2`) of the lost wing's west wall (`TH22`). Also verify `townhall.py`'s ground-floor `council()` vs first-floor *Sala riunione* on Sheet A.
+- **[`fleet/building-church.check.md`](fleet/building-church.check.md) (`31 holds` | `6 bends` | `1 fail`):**
+  - **INDEPENDENTLY CONFIRMED (`CH02–03` `holds`):** `ANMI` was **`Associazione Nazionale per Soccorrere i Missionari Cattolici Italiani`** (verified via Nuzzaci *ABE Journal* 2 | 2012 & `lerosisland.gr`), NOT *"navy veterans"* (`facts.csv:F104`, `claims.csv:C030`). Also opened primary `1940_10_15_carlino.pdf` p. 1 confirming Bollettino N. 129 verbatim (`34 morti e 20 feriti`).
+  - **Confirmed updates (`CH17`, `CH37`):** `lerosisland.gr`'s wood/onyx/metal note is verbatim but unfootnoted — treat as a lead to check Raspollini pp. 38–40 (`onice`); `places.json:L262` (`5f27c99`) already added the 1940/1943 bombings & 1951 Orthodox conversion (`CH37` fails against live `places.json`, apply note to `inferred.md:L35–39` instead).
 
 ---
 

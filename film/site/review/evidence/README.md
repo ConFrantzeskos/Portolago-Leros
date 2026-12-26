@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E23).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E24).*
 
 ---
 
@@ -73,18 +73,12 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 | B16 no. 2 | [`captions-audit.md`](captions-audit.md) (41-cue EN/IT/EL audit vs `claims.csv` & Codex #153 against `1d71161`) | **Done & pushed (E19)** |
 | B16 no. 3 | [`numbers-audit.md`](numbers-audit.md) (240-row exhaustive audit of every number on `index.html` & `places.json` against `1d71161`) | **Done & pushed (E19)** |
 | B16 no. 4 | [`first-colours.md`](first-colours.md) (37 building rows: two-witness pre-1940 colour audit + 6 model contradictions) | **Done & pushed (E19)** |
-| B17 (`fleet/`) | [`fleet/INDEX.csv`](fleet/INDEX.csv) + Set 1 first 6 buildings (`market`, `cinema`, `hotel`, `school`, `townhall`, `church`) & 4 independent checks (`.check.md`) | **In progress (4 checked, 2 written — E19)** |
-| B15 no. 1 | [`pescheria.md`](pescheria.md) (1925–40 Italian & Dodecanese fish-market fit-out) | **Done & pushed (E18)** |
-| B13 nos. 5–6 / B15 no. 6 | [`wrecks.md`](wrecks.md) (Harbour charts, `bay-chart.jpg` geodetic audit, mooring pier ±1 m, *Olga*/*Intrepid*) | **Done & pushed (E17)** |
-| B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models, VFX alpha libraries, IWM/NARA wartime films) | **Done & pushed (E16)** |
-| B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` roles, Commander's House, `mattantou-29`) | **Done & pushed (E15)** |
-| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) | **Done & pushed (E14)** |
-| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers) | **Done & pushed (E13)** |
-| Earlier passes | `raid-1943.md`, `questions.md`, `claims.csv`, `island.md`, `languages.md`, `dimensions.csv`, `writing.md`, `dress.md`, Pass 8 tests | **Done & pushed** |
+| B16 no. 5 | [`street-furniture.md`](street-furniture.md) (1936–39 street furniture by street — B16 100% complete!) | **Done & pushed (E24)** |
+| B17 (`fleet/`) | [`fleet/INDEX.csv`](fleet/INDEX.csv) + Set 1 first **6 buildings written & independently checked** (`market`, `cinema`, `hotel`, `school`, `townhall`, `church`) | **6/6 checked (E24)** |
 | **B18 (`first/`)** | [`first/story.json`](first/story.json), [`buildings.json`](first/buildings.json), [`island.json`](first/island.json), [`soon.json`](first/soon.json), [`captions.json`](first/captions.json) (all 53 rows / 50 archive images audited) | **100% Done & pushed (E20, E23)** |
 | **B19, B20, B21** | [`barracks-sickbay.md`](barracks-sickbay.md) (B19, blind), [`funders.md`](funders.md) (B20, 58 URLs), [`a-north.md`](a-north.md) (B21, `villa-03` fit-out) | **All 3 Done & pushed (E21–E22)** |
 | **`two-makers.md` & B15 #3–4** | [`real-film.md`](real-film.md) (13 genuine clips + growth curves & `plume.py` audit) & [`casa-rossa.md`](casa-rossa.md) (B15 #4 — all of B15 1–8 now complete!) | **Done & pushed (E22)** |
-| **In flight** | `street-furniture.md` (B16 #5), `fleet/building-townhall.check.md`, `fleet/building-church.check.md`, `fleet/building-customs.md` | **Running now** |
+| **In flight** | Fleet Set 1 pieces #7–#10 (`building-customs.md`, `building-barracks.md`, `building-hospital.md`, `building-regina.md`) | **Running now** |
 
 ---
 
