@@ -59,6 +59,24 @@ What it must not be: a hotel brochure. Paper cloths and good glasses, chairs fro
 
 For anything within three metres of the lens, use scans before formulas. Poly Haven has free scanned furniture, bottles, crockery, food and plants as well as surfaces; `fetch.py` is the place for them, with each one's page noted.
 
+**A trial of your own image generator, beside the model and on top of it** (the owner, 17:00 UTC: see how it compares, refine the prompts, work in layers so each thing can be tuned by itself). Start tonight on the Mercato's court as it stands, at dusk; you need not wait for the bar.
+
+*Round one, to see where we are.* One camera in the court, three pictures of it: (a) our render; (b) yours from words alone, for the mood, never to be used; (c) yours made over our render. Side by side at the same size with one real night photograph of a round or arcaded court, free licence, credited. Say in three lines what each does better.
+
+*Round two, in layers.* The plate is ours and never changes. `pipeline/vision/overlay.py` does the rest: `draw` takes the frame with its depth and a soft mask for anything you name (columns, palms, rails), `join` lays your layers over it, each at its own strength and behind what stands before it, and `check` says whether the building underneath is still the same. It lets fine grain through and catches a wall stretched by four parts in a thousand. Then one thing at a time, each its own file with transparency, each able to be turned down or off:
+
+| Layer | What the generator may touch | What decides it |
+|---|---|---|
+| 1 Surface | fine grain only: plaster, terrazzo, wood, cloth. No shape, no edge, no colour of the building | `overlay.py check` says PASS |
+| 2 Table | glasses, plates, food, cloths, bottles behind the bar | true size against a chair; no two the same; sits on the table, with a contact shadow |
+| 3 Green | the two crowns' leaves, pots | trunks where the model has them; the ring of sky the same shape |
+| 4 People | far and out of focus first, backs and silhouettes, then nearer | the crowd tests in `films.md` |
+| 5 Air | glow round lamps, smoke from a grill, steam | only where the model has a lamp or a fire |
+
+*Prompts.* Change one thing between tries and write each down in `film/site/review/ai/log.md`: picture, layer, exact words, settings, what came back, what you changed and why, keep or throw. What wins in this log becomes the recipe for the other places. Describe the photograph, not the adjectives: lens, height of the eye, where each light is and how warm, what is out of focus, what is worn, spilt or crooked. Leave out "cinematic", "photorealistic", "stunning", "8k": they are what makes such pictures look alike.
+
+*Rules.* Only our own renders go into a generator: none of the owner's photographs, no archive picture, no living person's work or name in a prompt. Your own generator only, nothing bought. Nothing made this way goes on the page or into a film until the owner has seen it beside the plate and said yes. A layer that loses to the plain render is a result: write it down and move on.
+
 **The second place: Via Querini Stampalia on an ordinary summer evening, as a living neighbourhood.** No banquet, no single gesture, nothing laid out for the camera. The street on a Thursday at half past nine:
 
 - Three or four different cafés and kitchens, each with its own chairs and tables, pushed about and half cleared. Bills under a glass, a jacket on a chair, a dog's bowl.
