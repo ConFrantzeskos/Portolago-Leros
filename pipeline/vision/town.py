@@ -873,18 +873,22 @@ def mooring(mats, group, line, side):
     spine = deck.difference(shore)
     deck = unary_union([deck, *ties]).difference(shore)
     b = Body("Mooring pier", group, 0.012)
-    b.slab(deck, QUAY - 0.30, QUAY - 0.2001, "pier")
+    b.slab(deck, QUAY - 0.30, QUAY - 0.19, "pier")          # let into the slab above by less than the bevel of either
     b.slab(deck, QUAY - 0.20, QUAY + 0.02, "kerb")
     # A joint over every stand and one in the middle of every bay, filled flush.
     over = sorted(mid.project(at(y)) for y in (*PILES, *LINKS))
-    cuts = sorted(over + [(a + c) / 2 for a, c in zip(over, over[1:])])
+    # The same rhythm runs on to where the deck comes ashore at one end and meets the cross pier at the other.
+    open_ = mid.difference(unary_union([shore, LineString(PIER).buffer(1.75, cap_style=2)]))
+    free = [mid.project(Point(q)) for g in getattr(open_, "geoms", [open_]) for q in g.coords]
+    stops = [min(free), *over, max(free)]
+    cuts = sorted(over + [(a + c) / 2 for a, c in zip(stops, stops[1:])])
     joints = unary_union([LineString([(p.x - u.y * 2.6, p.y + u.x * 2.6), (p.x + u.y * 2.6, p.y - u.x * 2.6)]).buffer(0.005, cap_style=2) for p, u in ((q, along(q)) for q in map(mid.interpolate, cuts))])
     b.slab(joints.intersection(spine.buffer(-0.02)), QUAY + 0.012, QUAY + 0.0208, "tar")
     # Two edge beams, 0.85 m deep with the slab and cast in one with it, set back a hand's breadth under it. Those of the pier run through past the links, and
     # cross beams tie them at the thirds of each bay.
     rim = lambda q: (lambda s: s.difference(s.buffer(-0.42, join_style=2)))(q.buffer(-0.06, join_style=2))
     ribs = [LineString([(p.x - u.y * 2.0, p.y + u.x * 2.0), (p.x + u.y * 2.0, p.y - u.x * 2.0)]).buffer(0.15, cap_style=2)
-            for p, u in ((q, along(q)) for a, c in zip(over, over[1:]) for q in (mid.interpolate(a + (c - a) * f) for f in (1 / 3, 2 / 3)))]
+            for p, u in ((q, along(q)) for a, c in zip(stops, stops[1:]) for q in (mid.interpolate(a + (c - a) * f) for f in (1 / 3, 2 / 3)))]
     b.slab(unary_union([rim(deck), rim(spine)]).difference(shore.buffer(0.02)), QUAY - 0.86, QUAY - 0.25, "pier")
     b.slab(unary_union(ribs).difference(shore.buffer(0.02)), QUAY - 0.70, QUAY - 0.26, "pier")
     stand = lambda y, long, wide: (lambda p, u: LineString([(p.x - u.x * long / 2, p.y - u.y * long / 2), (p.x + u.x * long / 2, p.y + u.y * long / 2)]).buffer(wide / 2, cap_style=2))(at(y), along(at(y)))
@@ -927,7 +931,7 @@ def mooring(mats, group, line, side):
         w.slab(piece(0.34, 4.26, 0.60), 1.3, QUAY + 0.785, "rubble")
         for d0, d1 in ((0.0, 0.34), (4.26, 4.6)):
             w.slab(piece(d0, d1, 0.66), 1.3, QUAY + 0.785, "wallcap")
-        w.slab(piece(-0.05, 4.65, 0.84), QUAY + 0.79, QUAY + 0.97, "wallcap")
+        w.slab(piece(-0.05, 4.65, 0.84), QUAY + 0.765, QUAY + 0.97, "wallcap")   # bedded 2 cm on the wall and its piers
     w.make(mats)
 
 

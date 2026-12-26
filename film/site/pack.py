@@ -253,8 +253,9 @@ def sources(renders):
             s = reel.load(path, renders / "keys", shot)
             a, b = reel.expose(renders / "keys", s)
             return Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0), colour=s.get("colour", 0.95)))
-        parts = [p.stat() for p in sorted((renders / "keys" / shot).glob("*.npz"))]
-        offer(name, renders / "keys" / shot / "keys.json", look(note, t) | {"keys": [len(parts), sum(p.st_size for p in parts), max((p.st_mtime_ns for p in parts), default=0)]}, walk)
+        # Each key picture by its own name, size and time: a sum and a latest date can stay the same when one of them is made again.
+        parts = [[p.name, p.stat().st_size, p.stat().st_mtime_ns] for p in sorted((renders / "keys" / shot).glob("*.npz"))]
+        offer(name, renders / "keys" / shot / "keys.json", look(note, t) | {"keys": parts}, walk)
 
     for name, (shot, t) in (STORY | FILM | WALKS).items():
         if isinstance(t, str):

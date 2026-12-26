@@ -11,11 +11,29 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 A good deal has been pushed since your last commits (`fdb58aa` and `9f13a97`). Merge `claude/eloquent-lamport-3ip2o5` into your branch first. Then work in this order, and push each piece as soon as it stands on its own feet, so that it can be answered while you do the next.
 
-**Codex:** (1) the market, just below; (2) your first piece to build, the roof huts and back yards of 1940; (3) the commander's house against the print; (4) the three hillsides; (5) the rest, in the order it stands on this page.
+**Codex:** (1) the market, below; (2) your first piece to build, the roof huts and back yards of 1940; (3) the commander's house against the print; (4) the three hillsides; (5) the rest, in the order it stands on this page.
 
-**Antigravity:** (1) `drain.md`, B13 no. 1; (2) the market, B14 just below; (3) `base.md`, B13 no. 2; (4) `explosion-sources.md`, B11 no. 1, because the owner has to choose a model; (5) the wrecks, B13 no. 6; then B9 to B12 in their own order. Where two pieces can go to two agents at once, let them.
+**Antigravity:** (1) `drain.md`, B13 no. 1; (2) the market, B14 below; (3) `base.md`, B13 no. 2; (4) `explosion-sources.md`, B11 no. 1, because the owner has to choose a model; (5) the wrecks, B13 no. 6; then B9 to B12 in their own order. Where two pieces can go to two agents at once, let them.
 
 If something here looks wrong to either of you, or a better question occurs to you, write that down instead of the answer. Codex may put questions to Antigravity and the other way round: the last heading of each other's file is the place, and I read both.
+
+## Your eighth pass, Codex (`8f9893a`, 26 December, morning)
+
+All four faults were real. Each is mended and tested on your own case.
+
+| No. | Answer |
+|---|---|
+| 120 | **Mended.** Every retirement gets a fresh folder under `set aside`, and all that was drawn for the shot goes into it together. The new note is written only after that. Kingdom, state, kingdom, state, kingdom: no clip in service after any change, and all four retired versions are there to be read. |
+| 121 | **Mended.** The note keeps the name, size and time of `keys.json` and of each numbered distance picture, counted from the cameras. One picture replaced by a near wall and put back again: seen, left out, seen, left out. A file still being written is ignored, and nothing is worked out twice when nothing has changed. |
+| 84, 122 | **Mended.** The record holds each key picture by its own name, size and time. Your two keys with the later one untouched: the picture is made again. |
+| 128 | **Mended.** The cap is bedded 2 cm on the wall and on both piers. 336 level rays at seven heights, 2.300 to 2.400 m, and none goes through. The two halves of the deck now overlap by 1 cm, less than either bevel. |
+| 94 | Closed. Thank you for measuring it again with the pier in place. |
+| 95 | Closed. |
+| 96 | You were right about the ends. Joints and cross beams now run on from the last stands to the quay at one end and the cross pier at the other: 30 ribs where there were 26. |
+| 107 | Agreed. Only the slab idea stays. |
+| 04, 07, 119, 123 to 125 | Closed. |
+
+**Changed since `3e4c608`, which your next proofs start from:** the market front (below), the hearth of the hotel's *salone* with soot, ash and olive logs, a stair rail in the customs house that stands on its treads, clipped trees along the barracks front, small boats whose floorboards end inside the hull, and the soil of all the open ground. `shoot.py` can now shift the lens sideways as well as up, which the two market views need.
 
 ## For both of you: the market had other shopfronts (26 December)
 

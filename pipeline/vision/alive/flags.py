@@ -6,7 +6,9 @@ key pictures and one that moves is laid in afterwards, on the same staff, like t
 
 import hashlib
 import json
+import tempfile
 from math import degrees
+from pathlib import Path
 
 import numpy as np
 
@@ -58,12 +60,16 @@ def wanted(name, spec, flags):
 
 
 def aside(name, old):
-    """Put away everything drawn for a shot with other flags or another camera, so that nothing of it is taken up again. Nothing is deleted."""
+    """Put away everything drawn for a shot with other flags or another camera, so that nothing of it is taken up again. Nothing is deleted:
+    each time has a folder of its own, because a shot can go back to flags it has had before."""
     made = [OUT / "keys" / name, OUT / "keys/clips" / f"{name}.mp4", OUT / "layers" / name, *(OUT / "probes").glob(f"{name}.*"), *(OUT / "alive").glob(f"{name}_*.npz"), *(OUT / "stills").glob(f"{name}@*")]
-    for p in [p for p in made if p.exists()]:
-        to = OUT / "set aside" / f"{name} {old}" / p.relative_to(OUT)
-        to.parent.mkdir(parents=True, exist_ok=True)
-        if not to.exists():
+    there, base = [p for p in made if p.exists()], OUT / "set aside"
+    if there:
+        base.mkdir(parents=True, exist_ok=True)
+        root = Path(tempfile.mkdtemp(prefix=f"{name} {old} ", dir=base))
+        for p in there:
+            to = root / p.relative_to(OUT)
+            to.parent.mkdir(parents=True, exist_ok=True)
             p.rename(to)
 
 
@@ -107,7 +113,11 @@ def left(name):
     f = NOTES / f"{name}.json"
     note = json.loads(f.read_text()) if f.exists() else dict(cast=[])
     every, file = note.get("all", note), OUT / "keys" / name / "keys.json"
-    stamp = [file.stat().st_size, file.stat().st_mtime_ns] if every["cast"] else 0
+    # Every distance picture is named with its size and time, so that one of them made again is noticed whatever its date.
+    stamp = 0
+    if every["cast"]:
+        parts = [file, *(file.parent / f"{k:02d}.npz" for k in range(len(json.loads(file.read_text())["cams"])))]
+        stamp = [[p.name, p.stat().st_size, p.stat().st_mtime_ns] for p in parts]
     if every["cast"] and note.get("struck") != stamp:
         import flag
 
