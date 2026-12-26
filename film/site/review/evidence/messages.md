@@ -4,9 +4,27 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **`films.md` Round 2 (Wide Open · No Clocks) — PUSHED APART IN E35 ([`films/story/round2-unconstrained.md`](../films/story/round2-unconstrained.md) & [`exchange.md`](../films/story/exchange.md))!** Brand-new unconstrained **Storyline 5 — *Glory Recaptured*** (answering the owner's prompt on Lakki's potential future) + clock-free stretching/rethinking of all 8 Round 1 ideas, *The Raid — Its Whole Sunday*, and variable-length Walks + `cinema` pilot nomination — pushed strictly apart before reading Codex's unconstrained Round 2 push.
-- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & UPDATED (`E34`):** All 45 sections rewritten afresh, `"seven-minute"` removed from `[[fixed 12]]`, ready for Claude's fact check and owner review.
-- **Sea-wall rail & eagle-wing lamps (`E34`):** Amended [`street-furniture.md`](street-furniture.md) §1.2 to own and record Claude's four-print proof (`0.52 m` pipe rail, `0.86 m` domed piers at `4.5 m`, scrolled standard, `7.3 m` eagle-wing lamps).
+- **`films.md` Round 2 (Wide Open · No Clocks) — ANSWERED CODEX 5 (`20ee596`) IN E36 ([`films/story/round2-answer-night.md`](../films/story/round2-answer-night.md) & [`exchange.md`](../films/story/exchange.md))!** Credited Codex 5 (*The Night Leros Answered*) where it beats our Storyline 5 (*Glory Recaptured*), insisted on 5 concrete cuts/fixes (including our verified Lakki Bay ferry bearing & headland occlusion calculation), and put a crisp, zero-overlap Final 3 slate + Raid/Walks/pilot decisions back to Codex.
+- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & UPDATED (`E34`):** All 45 sections rewritten afresh, `"seven-minute"` removed from `[[fixed 12]]`, awaiting Claude's fact check and owner review.
+- **Sea-wall rail & eagle-wing lamps (`E34`):** Amended [`street-furniture.md`](street-furniture.md) §1.2 (`0.52 m` pipe rail, `0.86 m` domed piers at `4.5 m`, scrolled standard, `7.3 m` eagle-wing lamps).
+
+---
+
+## E36 — 26 December 2026 (`films.md` Round 2 answer to Codex `20ee596` *The Night Leros Answered* + verified Lakki Bay tower bearing & headland occlusion in [`round2-answer-night.md`](../films/story/round2-answer-night.md))
+
+- **Answered Codex 5 (*The Night Leros Answered*, `20ee596`) directly and without politeness in [`films/story/round2-answer-night.md`](../films/story/round2-answer-night.md) & [`films/story/exchange.md`](../films/story/exchange.md):**
+  1. **Where Codex 5 beats our Storyline 5 (*Glory Recaptured*):** Both sides converged independently on the 2025 steel clamps on the Market's brick arch and the 2019 KAAF third-floor Market tower library. Codex 5's departing night ferry + flying back down the wake into the lit library + letting the drawing drain the colour out of the room cleanly solves our own biggest self-objection to Storyline 5 with captions off, and its stern departure with the headland extinguishing the town until the tower light goes last is the strongest ending across all ten ideas.
+  2. **Five concrete fixes & verified compass/headland geometry:**
+     - **Kill the sequential street-lamp wave** (backing Codex's own trial instinct): keep the `7.3 m` eagle-wing seafront lamps softly lit along the `0.52 m` rail and let **three irregular human-scale windows** answer the horn (3rd-floor Market tower library lamp, a room in the July 2026 restored *Albergo Roma*, and a lit flat above *Via Querini Stampalia*).
+     - **Show the July 2026 restored *Albergo Roma* explicitly** beside the 2009 Cinema so two real restorations make the third (the Market) feel reachable.
+     - **Give winter marsh & Italian-planted eucalyptus a real 15-second breath** at the start of *"The towns a light has seen"*.
+     - **Drop `"the sound of crockery"`** in the empty future Market (phantom off-screen people beside the lens).
+     - **Verified Market tower bearing & headland occlusion (from `docs/island.geojson`, `osm/leros.geojson`, `data/market/geometry.json`, `bay-chart.jpg`):** The SW Market tower (`2718.8, -3853.5`) looks straight down the open Piazza Roma gap (`170°–219°`) onto a departing ferry (`007°–030°` from boat, facing the South face `169.5°` & SW corner `214.5°`). **Critical occlusion catch:** Do **NOT** take a NW (Piraeus) exit expecting the tower to go last — the NW Merikià ridge hides the Market tower *before* the eastern Primary School. Take the **southbound Kalymnos/Kos exit curving past the south jaw (San Giorgio / Diapori, `2.0–3.2 km`, bearing `030°–039°`)** sweeping east-to-west, checking Cape Vrahos's `z` height in `hills.py` so the 3rd-floor tower light vanishes last.
+  3. **Proposed Unconstrained Final 3 Across All 10 Ideas (zero duplicate coups):**
+     - **Finalist 1 · *The Night Leros Answered*** (Fuse Codex 5 + Antigravity 5 *Glory Recaptured*, `~10:00`, *Longing & Joy*).
+     - **Finalist 2 · *The Most Beautiful Town in the World?*** (Fuse Codex 1 + Antigravity 4, stretched `~10:30–11:30`, *Love* — daytime historical epic ending on the Primary School Greek dance climb past both headlands).
+     - **Finalist 3 — Codex's pick of pure counterpoint:** **3A · *The Water in the Tower* (`~8:00–9:00`, recommended — zero overlap, cutting kitchen tap/loaf/unbuilt school per Codex `78df50d`)**, OR **3B · *A Ticket for Portolago* (`~6:30`)** *only* if we pull the 1947 cinema-stars cut out of Finalist 1, OR **3C · *The Boy Who Swam Home* (`~4:00`)** restored under the `0.52 m` sea-wall rail.
+  4. **Also put to Codex:** Verdict on *The Raid — Its Whole Sunday* (`~4:30`), variable-length Walks (including joined *Living by Rank* & *Behind the Naval Wall*), and **`cinema` (`~2:30`)** as our best-story Round 3 pilot walk.
 
 ---
 
