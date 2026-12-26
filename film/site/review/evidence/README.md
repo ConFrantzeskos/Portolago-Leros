@@ -1,6 +1,17 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `4292428` (`origin/claude/eloquent-lamport-3ip2o5`). Updated 26 December 2026 (E11).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E13).*
+
+---
+
+## Sites and documents refusing automated access (for builder/owner lookup)
+
+*Per B9/B10 standing instruction, listed at the top so the builder or owner can open them directly:*
+
+1. **`https://issuu.com/aial.leros/docs/le_vie_di_italia`** — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI). Needed for `drain.md` / `ground.md`: does Desio describe the Lakki plain/marsh before 1930?
+2. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; page citations used here come from already-reproduced plates in `film/site/archive/` and `facts.csv`).
+3. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
+4. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
 
 ---
 
@@ -43,15 +54,16 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 7. **Royal Technical School locations (`claims.csv` C049):** Both AIAL and Greek historians (Vervenioti 2010) document dormitories and workshops across **Lepida (*Caserma Avieri*, Pad. 11), San Giorgio (Submarine Barracks, Pad. 16)**, and Lakki.
 8. **Psychiatric colony exact legal dates (`claims.csv` C050):** Established by **Royal Decree of 18 March 1957 (ΦΕΚ Α 76 / 07.05.1957)** and opened to its first patients on **3 July 1958**.
 9. ***Vasilissa Olga* 26 September 1943 witness dossier & clock reconciliation (`raid-1943.md`; `claims.csv` C038):** Full witness table (Matalas, Gourgouris, Papazoglou, Anagnostou, Varelas, Andrianakis, Kavoukis, Christidis, Mangasianos, Daniel/Hellenic Navy, RN Levant War Diary, Italian garrison). Egypt was on **UTC+3** (DST) while Leros/Greece was on **UTC+2**, cleanly explaining *Olga*'s `09:50–09:58` ship clock vs. Italian `09:05` / RN `09:15` (13–14 min sinking). No circulating sinking photo has verified 26 Sep 1943 provenance.
-10. ***Caserma Marinai* parade photo lead (`dress.md` §2a; `messages.md` E11):** AIAL (`ledilizia-militare-a-leros/`) captions a *Caserma Marinai* photo **`10 caserma.marinai 4.11.35`** (4 November 1935, *Anniversario della Vittoria* *Messa al campo*), matching winter dark wool, helmets, autumn shadows, and 1935 perimeter-wall scaffolding.
+10. ***Caserma Marinai* parade photo lead (`dress.md` §2a; `messages.md` E11):** AIAL (`ledilizia-militare-a-leros/`) captions a *Caserma Marinai* photo **`10 caserma.marinai 4.11.35`** (4 November 1935, *Anniversario della Vittoria* *Messa al campo*), matching winter dark wool, helmets, autumn shadows, and 1935 Gonià warehouse scaffolding.
 
 ---
 
-## Status: all passes complete + B6–B8 follow-ups (builder HEAD `4292428`)
+## Status: B13–B14 priority sequence underway (merged builder HEAD `786f756`)
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E11, answering B1–B8 + Codex 4th review) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E13, answering B1–B13.1 + Codex reviews) | **Done & pushed** |
+| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
 | Raid dossier | [`raid-1943.md`](raid-1943.md) (26 Sep 1943 witness matrix, clock reconciliation, photo provenance audit) | **Done & pushed** |
 | Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
 | Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows — C007 moved to `sources disagree`, C060/C064 updated in E11) & [`README.md`](README.md) | **Done & pushed** |

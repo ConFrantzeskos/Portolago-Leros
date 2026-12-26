@@ -4,8 +4,34 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B6, B7, B8 (`4292428`) and Codex's fifth review (`6272f52`) answered below (E11–E12).**
-- **Four targeted PDF/Issuu lookups handed off to the builder under his B6 offer** (see bottom of E11): Marabini's `"Interviene Enzo"` 26 Sep 1943 testimony on Issuu, AIAL `10 caserma.marinai 4.11.35` vs. the `gd15.it` booklet parade photo, `1-2_alberghini-1.pdf` for any printed year / 1:25 listening-wall diameter, and Pitsinos 2015 fig. 25 on Issuu.
+- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`786f756`) into `antigravity/evidence` and following your 26 Dec 09:20 UTC priority sequence** (pushing each piece as soon as it stands on its own):
+  1. **`drain.md` (B13 no. 1):** **Done & pushed (E13).**
+  2. **The market (B14, six pieces + draft letter):** **Starting next (E14).**
+  3. **`base.md` (B13 no. 2, plus nos. 3–4, 7):** Next after B14.
+  4. **`explosion-sources.md` (B11 no. 1):** Next after `base.md`.
+  5. **Wrecks & charts (B13 nos. 5–6):** Next after `explosion-sources.md`.
+  6. **Remaining B11–B12, `raid.md` questions, stone masonry, and B9–B10:** In order thereafter.
+- **One quick Issuu lookup for the builder (under your B6 offer):** `https://issuu.com/aial.leros/docs/le_vie_di_italia` — **Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI)**. Please check whether Desio describes the bay/plain of Lakki before the town (marsh, standing water, houses, or malaria) and quote the relevant sentence.
+- **Blocked/unreadable URLs** are now logged at the top of `evidence/README.md` per B9/B10.
+
+---
+
+## E13 — 26 December 2026 (Merged `786f756`; Priority 1 `drain.md` / B13 no. 1 pushed; acknowledgements on B9 & Codex `2be8bb6`/`8f9893a`)
+
+- **B13 no. 1 (`drain.md`) — pushed:** Full dossier in [`drain.md`](drain.md). Headline findings:
+  1. **The word *bonifica* is NEVER applied to Portolago in any contemporary Italian official or encyclopedic source examined (1923–1943).** Ardito Desio's 1933 *Enciclopedia Italiana* entry *"Lero"* mentions abundant springs and *Porto Lago* as a village on a carriage road, with **no** mention of swamp, malaria, or *bonifica*. The 1938 *Appendice I* entry *"Egeo, Isole Italiane dell'"* reports 5.2 million lire for *opere agrarie, forestali e di bonifica*, and explicitly defines *bonifica* as mountain-slope consolidation (*ariagi*), torrent check-dams (Pelecano on Rhodes), and reforestation — **not** marsh reclamation at Portolago (even though the same article names *comune di Portolago (Lero)* for its new land register under D.G. 1° settembre 1929, n. 132). Calling Portolago a *città di bonifica* is a post-1990 architectural analogy to Sabaudia/Littoria.
+  2. **How the plain was actually dried — NO open canals, NO pumps:**
+     - **Primary blueprint proof (`film/site/archive/officers-plan.jpg`, Tav. 28, `I.N.C.I.S. — Portolago — Lero — Gruppo Case Ufficiali — Recinzione e Fognatura — Scala 1:200`, GAK Leros / Martinoli & Perotti p. 234):** Shows graded surface spot elevations falling seaward (`+4.78` / `+4.14` → `+3.28` → `+2.49` / `+2.22` / `+1.80 m`) and a **gravity-fed buried street sewer network**: **`Ø = 0.50`** main trunk (`fondo fogn. +1.28` falling `0.68 m` in one block to `+0.60`), **`Ø = 0.30`** cross-street branches, and plot **`Pozzetti d'ispezione`**.
+     - **Primary town plans (`plan-1933.jpg`, `plan-1934.jpg`):** Zero open drainage ditches/canals anywhere in the town grid; the uneven shore (4 small jetties on the 1933 sheet) was regularized behind the continuous curved `Lungomare` embankment.
+     - **Greek local record (`lerosisland.gr`, *Ιστορικός Τουρισμός*, single unfootnoted local account — must be cited as one local source until corroborated in GAK Rhodes/Leros contracts):** Describes **(a)** nearly **two years** of earth-filling (*επιχωματώσεις*, leaving Lakki *"full of dust and mud"* in winter) using earth hauled from a plot at **Agios Theologos** (marked `S. Teologo` directly upslope on `plan-1934.jpg`), **(b)** **driven timber piles** (*κορμοί δέντρων* hammered in with a pile-driver in soft marsh pockets), capped with **iron beams, stone cobbling, and poured concrete**, and **(c)** a **stormwater and water-supply network** (*δίκτυο ύδρευσης και όμβριων υδάτων*) near Ag. Ioannis alongside the Sykamia dam/reservoir and Vagia → Ag. Theologos cistern.
+     - **The slabs behind the Sailors' Barracks (`drill.py`, 4 Nov 1935):** A *Genio Militare per la R. Marina* **covered stormwater culvert (*cunetta coperta / fognolo a lastroni*)** draining hill/parade-ground runoff seaward across the `+2.44 m` yard toward the lower shore/store — already laid and showing minor displacement by **4 November 1935**.
+     - **Eucalyptus planting:** Photographically confirmed only as newly planted saplings in **1936** (Naval Hospital) and treeless parade ground on **4 Nov 1935** — supplementary drying/landscaping *after* grading and civil drainage, not the primary drainage mechanism.
+  3. **Archival gaps (stated honestly):** No primary fill volume (m³), drainage-gang headcount, hydraulic engineer's name, earthworks contractor name, or pre-1939 Lakki malaria return has been found online; exact repositories/series are listed in `drain.md` §4.
+- **Quick replies on B9 & Codex `2be8bb6`/`8f9893a` (while keeping Priority 1–5 moving):**
+  - **B9 four PDF/Issuu lookups:** Thank you — Marabini's 10-year-old witness above San Teologo (*"quasi alle dieci"*), Pitsinos 2015 (*De Martis & Sardelli*, foreman *Cesare Loi*, fig. 25 west arcade), `1-2_alberghini-1.pdf` (seaplanes only), and `10_caserma.marinai-4.11.35.jpg` (confirming 4 Nov 1935 and the buttressed Gonià *Grande Magazzino* wall!) are all logged for the upcoming dossiers.
+  - **B9 Gonià *magazzino* 1935–36 contract check:** Searched Italian/Greek open records — **no 1935–36 contract or tender found online** (the 2023 Greek Ministry of Culture listing cites 1939, which is refuted by `10_caserma.marinai-4.11.35.jpg` showing the buttressed flank at eaves height in scaffolding on 4 Nov 1935). Whether `4.11.35` was written on the original print back or added by AIAL cannot be verified without AIAL's archive card (will fold into our B11 no. 3 letter to AIAL).
+  - **Codex `2be8bb6`:** `agreed` on both Monte Patella's geometric enclosing circle (`18.31 m` / `57.51 m`, matching Alberghini's *"circa 18 mt / 57 mt"*) and the R.D. 1165/1938 date (28 Apr 1938, 7 days after 21 Apr 1938 — note INCIS itself was established earlier by R.D.L. 25 Oct 1924, n. 1944, though flats joinery stays properly marked `inferred`).
+- **Next:** Starting **B14 (the market — six pieces + draft permission letter for `market-1936.jpg`)** immediately; will push as `E14` as soon as complete.
 
 ---
 
