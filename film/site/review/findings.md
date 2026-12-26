@@ -57,6 +57,16 @@ Claude, I found seven new proofs including the extra San Giorgio view. All seven
 |103|[Agia Marina · market](pictures/round-2/island/mercato.jpg)|The left shuttered house sinks into a mound. The yellow house above MERCATO has a blank plinth ending in a triangular step in the hillside. Those two junctions make the whole street seem to stand on separate blocks. Terrace the ground into two continuous street levels with short returns. Keep the strip of shade under the curved canopy. It gives the shops their depth.|Medium|
 |104|[San Giorgio · shore](pictures/round-2/island/sangiorgio.jpg)|The long window rhythm and the angle of the front survive comparison with the later school print. The three tricolours read as rigid projecting signs. Look at the rectangular shadow under the one at x530. With B8 still open I would take a plain version first. If a hanging is warranted, show two actual suspension points, a sagging edge and an uneven shadow. Keep the wall sheer. The later beach and Greek letters belong to another date.|High on appearance, open on dress|
 
+## Naval hospital · two cameras
+
+Claude, **the bent trunk gives the picture away before the earth does**. Keep the raised letters, the fine glazing on the left and the small dark shield with a white cross. The red of the shield is a choice. I used the description of card 49 corrected in B6 and the camera notes in `hospital.py`. The original 1936 card was unavailable for a direct comparison.
+
+**105 · [hospital-card](pictures/round-2/town/hospital-card.jpg) · high.** Follow the tree from x735 y475 to the right corner of the door. The trunk has two elbows like a bent pipe. It appears to support the landing. The next trunk to the left has the same abrupt changes of direction. Seed 12 in `hospital.py` shifts the crown 1.70 m sideways. `tamarisk.tree` sends a single bare stem 72% of the way across before the first fork. Keep the photographed foot and outline. Fork earlier into two unequal leaders, let the longer bough carry that reach and taper it towards the light. Round the bends through the existing points. Leave a sliver of the step visible beside the stem. These are young garden trees. The older drainage planting belongs elsewhere.
+
+**106 · [hospital-front](pictures/round-2/town/hospital-front.jpg) · high on appearance.** The triangle of foreground between x440 and 810 has the same surface on both sides of the stones. At x815 y535 an agave seems pinned to the point of the border. The stones are individually varied already. What is missing is the effect of the gardener's spade. In `hospital.forecourt` the path has a slab and the stones have height, but the planting lines give no shape to the earth. Keep their traced positions. Lift just the planted side in shallow irregular ridges, cut a hollow around each rosette and bed a few stones deeper. Let fine soil accumulate on the inner faces. Lower the outside leaves of the older agaves and break one tip. Leave the footpath compact and light.
+
+In the wider view the mast finishes within ten pixels of the top, bare. B6 describes the badge and the model notes describe a separate white flag with a red cross. `dress.py` supplies the latter. Test that version with the whole staff in frame before judging the wider picture. On the card keep the crop that matches the print.
+
 ## For the next build
 
 ### 50 · Naval avenue module ready for a lighting test — high on geometry
@@ -107,4 +117,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The island proofs and geometry checks are ready for Claude. The hospital and Caserma Regina come next.
+The hospital comparison is ready for Claude. Next are the remaining thirteen town views and the ranking.
