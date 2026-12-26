@@ -1,6 +1,12 @@
 """The raid of Sunday 26 September 1943, on one clock.
 
-"$BLENDER" -b -P raid.py -- <town.blend> <folder> [shot ...] [width=1920 samples=96 step=1 clouds=<folder> ffmpeg=<path>]
+"$BLENDER" -b -P raid.py -- <town.blend> <folder> [shot ...] [width=1920 samples=96 step=1 at=<seconds,…> clouds=<folder> ffmpeg=<path>]
+"$BLENDER" -b -P raid.py -- join <folder> <shot> [clouds=<folder>] [without=blast] [with=<film or folder>] [how=alpha|key|over] [key=0,1,0] [first=0] [to=<folder>]
+"$BLENDER" -b -P raid.py -- pack <folder> <shot> [clouds=<folder>]
+
+The first takes the plates: bay, ships and aircraft with the clouds' shadow, reflection and firelight. The clouds themselves are a layer, laid over
+each plate as it is done (layers.py). join lays them again without new plates, and can put an explosion made elsewhere in the place of ours.
+pack writes what the maker of such an explosion needs: see film/site/review/explosion.md.
 
 T = 0 is the first bomb in the water: just after nine by the island's clock, shortly before ten by the Greek ship's, 9.0 by the sun.
 
@@ -25,7 +31,7 @@ from mathutils import Matrix, Vector
 
 import bombers
 import destroyers
-import volumes
+import layers
 from raidplan import BOW, DAY, FIRST, HEAD, HOUR, INTREPID, OLGA, SEA, SHOTS, THIRD, WIND, dive, lying, row, strikes
 
 
@@ -142,8 +148,8 @@ class Raid:
     """Everything that moves in the raid, put into a scene. at(T) sets it to a moment. With blur, what flies or falls is keyed from that moment to the next
     picture, so that the shutter sees it move."""
 
-    def __init__(self, scene, clouds, fps=24, blur=False):
-        self.scene, self.clouds, self.fps, self.blur = scene, Path(clouds), fps, blur
+    def __init__(self, scene, fps=24, blur=False):
+        self.scene, self.fps, self.blur = scene, fps, blur
         if blur:                                                      # half a picture's time, from the moment itself
             bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
             scene.render.use_motion_blur, scene.render.motion_blur_shutter, scene.render.motion_blur_position = True, 0.5, "START"
@@ -185,29 +191,12 @@ class Raid:
                 o = put(bpy.data.objects.new(f"Foam {n}", sheet))
                 o.visible_shadow = False
                 self.spots.append((o, s))
-        self.volumes = []
 
     def put(self, o, at=None):
         self.group.objects.link(o)
         if at is not None:
             o.matrix_world = at
         return o
-
-    def cloud(self, name, kind, start, at, turn=WIND, size=1.0, thick=1.0, shift=0):
-        """A run of pictures that begins at raid time start. Only clouds within the shot are loaded."""
-        self.volumes.append(dict(name=name, kind=kind, start=start, at=at, turn=turn, size=size, thick=thick, shift=shift, object=None, file=None))
-
-    def load(self):
-        for n, s in enumerate(self.strikes):
-            if not s["hit"]:
-                self.cloud(f"column{n % 4}", "column", s["t"], (*s["at"], SEA), turn=WIND, size=s["size"])
-        p = berth("intrepid") @ Vector((-11.0, 0.5, 0))
-        self.cloud("steam", "steam", FIRST[2][0], tuple(p))
-        p = berth("olga") @ Vector((-26.0, 0.0, 0))
-        self.cloud("blast", "oil", THIRD, tuple(p))
-        for ahead, port, name, size, late in ((-31.0, 3.5, "column1", 1.15, 0.05), (-19.0, -4.5, "column3", 0.8, 0.09), (-40.0, -2.0, "column2", 0.9, 0.14)):       # the water it flings up round her stern
-            self.cloud(name, "column", THIRD + late, tuple(berth("olga") @ Vector((ahead, port, 0))), size=size)
-        self.cloud("pall", "oil", BOW, tuple(p))
 
     def fly(self, o, path, k, at, course):
         """Put a thing on its path at its own second k, and with blur give it a key there and one at the next picture."""
@@ -257,29 +246,39 @@ class Raid:
         for o, shape, late, ship in self.flags:
             shape(T + late)
             o.hide_render = o.hide_viewport = torn and ship == "olga"
-        for v in self.volumes:
-            self.follow(v, T)
 
-    def follow(self, v, T):
-        folder = self.clouds / v["name"]
-        files = v["file"] if v["file"] is not None else sorted(folder.glob("[0-9]*.npz"))
-        v["file"] = files
-        k = int(round((T - v["start"]) * self.fps)) + v["shift"]
-        on = 0 <= k < len(files)
-        if v["object"] is None:
-            if not on:
-                return
-            d = bpy.data.volumes.new(v["name"])
-            d.materials.append(volumes.substance(v["kind"], v["thick"]))
-            v["object"] = self.put(bpy.data.objects.new("Cloud • " + v["name"], d), Matrix.Translation(v["at"]) @ Matrix.Rotation(radians(v["turn"]), 4, "Z") @ Matrix.Scale(v["size"], 4))
-        o = v["object"]
-        o.hide_render = o.hide_viewport = not on
-        if on:
-            now = volumes.write(files[k])
-            o.data.filepath = str(now)
-            if v.get("last") not in (None, now):                      # a run of these would fill the disk
-                v["last"].unlink(missing_ok=True)
-            v["last"] = now
+    def things(self, lens):
+        """How far off each ship, aircraft, bomb and flag in sight is, by name: whatever a cloud may stand behind."""
+        out = {}
+        for o in self.group.objects:
+            if o.type == "MESH" and not o.hide_render and not o.name.startswith("Foam"):
+                out[o.name] = float((np.array(o.matrix_world.translation) - lens.at) @ lens.ahead)
+        return out
+
+
+# ---------------------------------------------------------------- the clouds
+
+def clouds_of():
+    """Every cloud of the raid: what it is called, its folder of pictures, its substance, when it begins, where its source is, how large it is."""
+    out = [dict(what="water", name=f"column{n % 4}", kind="column", start=s["t"], at=(*s["at"], SEA), size=s["size"]) for n, s in enumerate(strikes()) if not s["hit"]]
+    stands = lambda ship, ahead, port: tuple(berth(ship) @ Vector((ahead, port, 0)))
+    out.append(dict(what="steam", name="steam", kind="steam", start=FIRST[2][0], at=stands("intrepid", -11.0, 0.5), size=1.0))
+    out.append(dict(what="blast", name="blast", kind="oil", start=THIRD, at=stands("olga", -26.0, 0.0), size=1.0))
+    for ahead, port, name, size, late in ((-33.0, 5.5, "column1", 0.70, 0.05), (-17.0, -5.5, "column3", 0.50, 0.09), (-42.0, -3.0, "column2", 0.60, 0.14)):       # the water it flings up round her stern
+        out.append(dict(what="blast", name=name, kind="column", start=THIRD + late, at=stands("olga", ahead, port), size=size))
+    out.append(dict(what="pall", name="pall", kind="oil", start=BOW, at=stands("olga", -26.0, 0.0), size=1.0))
+    return out
+
+
+def sky(folder, T, without=(), fps=24):
+    """The clouds that hang over the bay at raid time T."""
+    out = []
+    for v in clouds_of():
+        k = int(round((T - v["start"]) * fps))
+        f = Path(folder) / v["name"] / f"{k:04d}.npz"
+        if k >= 0 and v["what"] not in without and f.exists():
+            out.append(layers.Cloud(f, v["kind"], v["at"], WIND, v["size"], name=v["what"]))
+    return [c for c in out if not c.empty]
 
 
 def clip(folder, q, out, tool="ffmpeg", skip=0.0):
@@ -319,33 +318,147 @@ def main(argv):
     s = bpy.context.scene
     shoot.device(s)
     shoot.quality(s, int(o["width"]), int(o["samples"]))
-    volumes.ready(s)
     light.light(s, DAY, HOUR, "blue")
-    raid = Raid(s, o["clouds"], blur=True)
-    raid.load()
-    cam = shoot.camera(s)
+    raid, touch, cam = Raid(s, blur=True), layers.Touch(s, SEA), shoot.camera(s)
     for q in SHOTS:
         if names and q["shot"] not in names:
             continue
         folder = Path(out) / q["shot"]
-        folder.mkdir(parents=True, exist_ok=True)
-        for f in range(0, int(q["seconds"] * 24), int(o["step"])):
+        for part in ("plate", "deep"):
+            (folder / part).mkdir(parents=True, exist_ok=True)
+        last = layers.passes(s, folder / "deep")
+        for f in [round(float(k) * 24) for k in o["at"].split(",")] if "at" in o else range(0, int(q["seconds"] * 24), int(o["step"])):
             path = folder / f"{f:04d}.exr"
             if path.exists():
                 continue
-            raid.at(q["start"] + f / 24)
+            T = q["start"] + f / 24
+            raid.at(T)
             s.frame_set(0)
             at, to, lens = row(q, f / 24)
             shoot.aim(cam, Matrix.Identity(4), at, to, lens, 8, abs(to[2] - at[2]) < 60)
-            s.render.filepath = str(path)
+            bpy.context.view_layer.update()
+            eye, clouds = layers.Lens(cam), sky(o["clouds"], T)
+            touch.at(clouds, eye)
+            plate = folder / "plate" / f"{f:04d}.exr"
+            s.render.filepath = str(plate)
             bpy.ops.render.render(write_still=True)
+            z, mattes = last()
+            deep = layers.Deep(z, mattes, raid.things(eye))
+            deep.save(folder / "deep" / f"{f:04d}.npz", eye)
+            layers.write(path, layers.over(shoot.read(str(plate)), deep, eye, clouds, seed=f)[0])
         print("RAID", q["shot"], flush=True)
-        if int(o["step"]) == 1:
+        if int(o["step"]) == 1 and "at" not in o:
             clip(folder, q, Path(out) / f"{q['shot']}.mp4", o["ffmpeg"])
             for part in lago.FILM:                                    # and the piece of it that the short film uses
                 if part.get("of") == q["shot"]:
                     clip(folder, {**q, **{k: part[k] for k in ("shot", "seconds")}}, Path(out) / f"{part['shot']}.mp4", o["ffmpeg"], part["skip"])
 
 
+# ---------------------------------------------------------------- the clouds again, or another maker's
+
+FRONT = 8.0                                                           # a fire amidships hides what stands less than so many metres before its source
+
+
+def film(path, w, h, tool):
+    """The pictures of a film or of a folder, as numbers 0 to 1, four to a pixel, at our size."""
+    import subprocess
+
+    path = Path(path)
+    if path.is_dir():
+        from PIL import Image
+
+        for f in sorted(p for p in path.iterdir() if p.suffix.lower() in (".png", ".tif", ".tiff", ".jpg", ".jpeg", ".webp")):
+            yield np.asarray(Image.open(f).convert("RGBA").resize((w, h), Image.LANCZOS), np.float32) / 255
+        return
+    run = subprocess.Popen([tool, "-v", "error", "-i", str(path), "-vf", f"fps=24,scale={w}:{h}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE)
+    while len(b := run.stdout.read(w * h * 4)) == w * h * 4:
+        yield np.frombuffer(b, np.uint8).reshape(h, w, 4).astype(np.float32) / 255
+    run.wait()
+
+
+def taken(folder, name):
+    """A shot's plates that are done, with its row in the plan."""
+    q = next(v for v in SHOTS if v["shot"] == name)
+    return q, sorted((Path(folder) / name / "plate").glob("*.exr"))
+
+
+def printed(q, files):
+    """The exposure at which a shot is printed, as clip() finds it."""
+    import develop
+    import shoot
+
+    return float(np.median([develop.meter(shoot.read(str(files[i]))) for i in (0, len(files) // 3, 2 * len(files) // 3, len(files) - 1)])) + q.get("trim", 0.0)
+
+
+def join(argv):
+    import develop
+    import shoot
+
+    folder, name, *rest = argv
+    o = {**dict(clouds=str(Path(folder) / "clouds"), without="", how="alpha", key="0,1,0", first=0, to=str(Path(folder) / (name + "-joined")), ffmpeg=shutil.which("ffmpeg") or "ffmpeg"), **dict(a.split("=", 1) for a in rest)}
+    q, plates = taken(folder, name)
+    out, without = Path(o["to"]), set(filter(None, o["without"].split(",")))
+    out.mkdir(parents=True, exist_ok=True)
+    other = None
+    if "with" in o:
+        without.add("blast")
+        h, w = shoot.read(str(plates[0])).shape[:2]
+        other, stops = film(o["with"], w, h, o["ffmpeg"]), printed(q, [Path(folder) / name / p.name for p in plates])
+        back, key = layers.curve(stops, q.get("warmth", 0.0), q.get("colour", 0.95)), [float(v) for v in o["key"].split(",")]
+        off = next(v["at"] for v in clouds_of() if v["name"] == "blast")
+    for p in plates:
+        f = int(p.stem)
+        plate, deep = shoot.read(str(p)), layers.Deep(path=p.parent.parent / "deep" / f"{p.stem}.npz")
+        clouds = sky(o["clouds"], q["start"] + f / 24, without)
+        a = next(other, None) if other is not None and f >= int(o["first"]) else None
+        if a is None:
+            picture = layers.over(plate, deep, deep.lens, clouds, seed=f)[0]
+        else:
+            shown = develop.develop(layers.over(plate, deep, deep.lens, clouds, seed=f)[0], stops, q.get("warmth", 0.0), seed=f, colour=q.get("colour", 0.95)) / 255 if o["how"] == "over" else None
+            light, cover = layers.theirs(a, o["how"], key, back, shown)
+            picture = layers.between(plate, deep, deep.lens, clouds, light, cover, float((np.array(off) - deep.lens.at) @ deep.lens.ahead) - FRONT, seed=f, whole=o["how"] == "over")
+        layers.write(out / p.name, picture)
+    print("JOINED", name, len(plates), "pictures", flush=True)
+    if len(plates) == int(q["seconds"] * 24):
+        clip(out, q, Path(str(out) + ".mp4"), o["ffmpeg"])
+
+
+def pack(argv):
+    """For another maker: the shot without its explosion, with it, what stands before it, and the numbers."""
+    import json
+
+    import develop
+    import shoot
+    from PIL import Image
+
+    folder, name, *rest = argv
+    o = {**dict(clouds=str(Path(folder) / "clouds"), to=str(Path(folder) / "for others" / name)), **dict(a.split("=", 1) for a in rest)}
+    q, plates = taken(folder, name)
+    out, stops = Path(o["to"]), printed(q, [Path(folder) / name / p.name for p in plates])
+    look = lambda a, f: develop.develop(a, stops, q.get("warmth", 0.0), seed=f, colour=q.get("colour", 0.95))
+    source = next(v["at"] for v in clouds_of() if v["name"] == "blast")
+    rows = []
+    for part in ("plate", "ours", "front"):
+        (out / part).mkdir(parents=True, exist_ok=True)
+    for p in plates:
+        f = int(p.stem)
+        T = q["start"] + f / 24
+        plate, deep = shoot.read(str(p)), layers.Deep(path=p.parent.parent / "deep" / f"{p.stem}.npz")
+        h, w = plate.shape[:2]
+        off = float((np.array(source) - deep.lens.at) @ deep.lens.ahead) - FRONT
+        bare = layers.over(plate, deep, deep.lens, sky(o["clouds"], T, {"blast"}), seed=f)[0]
+        front = deep.mine * (deep.near < off) + (1 - deep.mine) * (deep.far < off)
+        Image.fromarray(look(bare, f)).save(out / "plate" / f"{p.stem}.png")
+        Image.fromarray(look(shoot.read(str(Path(folder) / name / p.name)), f)).save(out / "ours" / f"{p.stem}.png")
+        Image.fromarray((np.clip(front, 0, 1) * 255).astype(np.uint8)).save(out / "front" / f"{p.stem}.png")
+        x, y, size = deep.lens.spot(source, w, h)
+        sun = np.array(source) + layers.cloudlight.towards() * 100
+        sx, sy, _ = deep.lens.spot(sun, w, h)
+        rows.append(dict(picture=f, seconds_after_the_magazine=round(T - THIRD, 3), foot_of_the_explosion=[round(x, 1), round(y, 1)], pixels_to_the_metre=round(size, 3), sun_comes_from=[round(float(sx - x), 1), round(float(sy - y), 1)], camera=deep.lens.saved))
+    (out / "numbers.json").write_text(json.dumps(dict(shot=name, size=[w, h], pictures_a_second=24, begins_at_picture=round((THIRD - q["start"]) * 24), pictures=rows), indent=1))
+    print("PACKED", name, len(plates), "pictures", flush=True)
+
+
 if __name__ == "__main__" and "--" in sys.argv:
-    main(sys.argv[sys.argv.index("--") + 1:])
+    given = sys.argv[sys.argv.index("--") + 1:]
+    {"join": join, "pack": pack}.get(given[0], lambda a: main(given))(given[1:])

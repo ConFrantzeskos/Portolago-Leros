@@ -58,15 +58,41 @@ The film shows it from the quay and from the water: two destroyers, aircraft, bo
 NUMBA_NUM_THREADS=12 reelenv/bin/python repo/pipeline/vision/plume.py finished out/raid/clouds
 ```
 
+**Changed on 26 December: the clouds are now a layer of their own.** If a picture of `raid-04` or `raid-06` has been taking you a long time, stop, fetch this commit and start step B again. Blender followed light through the water and smoke at four to seven seconds a sample. Now it takes only ships, sea and hills, and a small program of our own lays the clouds over the picture in a second or two. The clouds you worked out in step A stay as they are.
+
+This needs one package more:
+
+```bash
+bl/bin/python -m pip install numba
+```
+
+**A2. The light in the clouds**, worked out once for each cloud picture and kept in its file. About five to ten seconds a picture on two cores. It goes on where it stopped.
+
+```bash
+NUMBA_NUM_THREADS=12 reelenv/bin/python repo/pipeline/vision/cloudlight.py all out/raid/clouds
+```
+
 **B. A rough cut of all seven shots**, every sixth picture, to be looked at before anything is made in full. Build the town first if yours is older than this commit.
 
 ```bash
 bl/bin/python repo/pipeline/vision/raid.py -- town/town.blend out/raid/rough width=960 samples=32 step=6 clouds=out/raid/clouds
 ```
 
+Each shot's folder now holds `plate` (without clouds) and `deep` (how far everything is), beside the joined pictures. **Keep both.** With them the clouds can be changed and laid again without Blender:
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- join out/raid/rough raid-06 clouds=out/raid/clouds
+```
+
+**B2. A parcel for another maker's explosion.** After the rough cut, make this, put its folder `for others` into a zip, and say where it is. `film/site/review/explosion.md` explains it.
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- pack out/raid/rough raid-06 clouds=out/raid/clouds
+```
+
 Say, shot by shot: does anything on the quay stand in front of the ships, do the ships sit in the water, does the smoke look like burning oil or like a balloon, does any cloud jump from one picture to the next. Give the time and memory for a picture of `raid-04` and one of `raid-06`. Put a sheet of each shot in your report.
 
-**C. The seven shots in full**, only when a line here says so: `width=2880 samples=256 step=1`. With `step=1` each shot is also joined into a clip.
+**C. The seven shots in full**, only when a line here says so: `width=2880 samples=256 step=1`. Allow some 45 GB of disk for the plates. With `step=1` each shot is also joined into a clip.
 
 `raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. The film now has 45 shots and is 6:51.
 

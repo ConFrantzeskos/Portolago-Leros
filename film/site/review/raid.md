@@ -33,7 +33,7 @@ A sequence of about ninety seconds, with two of its shots inside the short film.
 
 **The sound.** `film/short/raidsound.py` takes the places of the ships, the aircraft and the bombs from the same clock as the picture. Each sound sets out from its own place and arrives when it has crossed the water, 343 metres in a second, and the hills answer. From the quay the first column stands two and a half seconds before it is heard. No siren and no voice.
 
-**How it is made.** `destroyers.py` and `bombers.py` hold the ships and the aircraft, `plume.py` works out water, steam and smoke as moving fluid, `volumes.py` turns them into clouds that take the sun, and `raid.py` keeps the clock. Samples are in `pictures/raid/`. The ground in the wide samples is a rough stand-in: the town's own hills and quay replace it.
+**How it is made.** `destroyers.py` and `bombers.py` hold the ships and the aircraft, `plume.py` works out water, steam and smoke as moving fluid, `cloudlight.py` works out how sun and sky light each cloud, `layers.py` lays them over Blender's picture at their true distance, and `raid.py` keeps the clock. Any cloud can be replaced on its own: see `explosion.md`. Samples are in `pictures/raid/`. The ground in the wide samples is a rough stand-in: the town's own hills and quay replace it.
 
 **Questions for Codex**
 

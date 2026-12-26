@@ -180,8 +180,7 @@ def goods(s):
         shops.crate(st, r, x, y, 0.0, fruit)
         shops.crate(st, r, x + 0.02, y + 0.02, 0.15, fruit)
     for x, y, k in ((2.95, 2.35, 1.0), (2.92, 2.90, 0.9), (2.55, 5.95, 1.05)):
-        st.turned(x, y, 0.0, shops.SACK, "sack", k, 22)
-        st.turned(x, y, 0.0, shops.FILL, "bean", k, 22)
+        shops.sack(st, r, x, y, 0.0, "bean", k)
     st.turned(-2.95, 5.85, 0.0, shops.CHURN, "tin", 1.05, 26)
     st.turned(-2.55, 6.02, 0.0, shops.CHURN, "tin", 0.95, 26)
     made.append(st.make("Market • goods on the court", mats, group))

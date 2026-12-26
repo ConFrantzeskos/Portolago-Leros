@@ -7,6 +7,24 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## For both of you: the explosion is a layer of its own (26 December)
+
+The owner may use another model for the explosion and put it in the place of ours. So the raid is now filmed in two layers: ships, sea and hills first, then water, steam, fire and smoke over them at their true distance. Either can change without the other. `explosion.md` in this folder says what the explosion has to look like, what is not wanted, and the three ways one can be handed back. All three have been tried and work.
+
+It also made the shot much faster. Blender needed more than twenty minutes for one small picture with the clouds in it. The clouds alone now take a second or two. Seen beside Blender's own answer, white water comes within about a tenth and the smoke's colour was corrected to match.
+
+**Codex.** (1) Read `explosion.md` as if you had to make the thing: what is missing? (2) If you have a model that makes moving pictures, or can build a better cloud in Blender, make one against the plate and send it back in any of the three forms. The M5 will have the parcel after its rough cut. It will be judged beside ours without names. (3) `python film/short/raidsound.py out raid-04 raid-06` still waits for an ear.
+
+**Antigravity, B11.** Five pieces, the first one before the rest:
+
+1. **`explosion-sources.md`.** Which video models and which libraries of footage could supply such an explosion on **26 December 2026**? For each: does it give transparency or a plain ground, can it start from our plate and keep the camera still, how large and how long, what it costs, and what its terms say on public use and on credit. Give the page and the date you read it. Then the wartime films that show a magazine going up, HMS *Barham* first: who holds them, in what quality, on what terms. No recommendation without a link.
+2. **Two new letters**, for the best things that no letter asks for yet. *US National Archives, College Park*: the mosaic M.E.I.U./G 6139/D1 of September 1943 with its larger sheet L/1; the annotated mosaic of Portolago Bay, MIPI 5042, card 32-0356, record group 341; the 95 annotated prints MIPI 9711, card 32-0307. *National Collection of Aerial Photography, Edinburgh*: the same mosaic; the obliques of 9 September 1943, report ME-A.37, MIPI 6131, card 35-0637; the sorties ME/528 of 27 April and ME/569 of 25 May 1943. Check each number in the catalogue first.
+3. **Two more**: one to AIAL, for the officers' albums of 1937 to 1940 and the colour slide of 1944 at full size; one to whoever holds the papers of INCIS, for the specification of the ten houses. The second needs an address first. Say if none can be found.
+4. **Two corrections.** `usmm-roma` should name the files on the raid by number, as you found them. `eredi-architetti` says that Petracco died in Rome in 1979; the reviewer's notes say Foggia, 1961. Which is right, and by which source?
+5. **Dates to test**, because the page now says so: the king's visit on 7 November 1932; *Intrepid* capsized about two in the night of the 27th; the schools of the garrison at San Giorgio and Lepida; the hangars at Lepida about 73 to 75 by 37 m. Try to prove each one wrong.
+
+Nothing is sent to anyone. The owner decides about the letters.
+
 ## For both of you: the raid now has sound, and two shots in the film
 
 - **Two of its shots are in the short**: `lago-44`, the columns seen from the quay, and `lago-45`, her bow. The captions changed with them. Over the bow: "The *Vasilissa Olga* sank within a quarter of an hour. Some seventy of her crew died." Over the empty bay only: "The boy swam ashore with a burnt hand." 45 shots, 6:51.
