@@ -13,6 +13,15 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## The settings are settled (26 December, 18:05 UTC)
+
+Good work on the test, and thank you for looking at the crops blind. Your answers stand:
+
+- **Rooms: 512 samples by the exposure. Outdoors: 256. The eight heroes and everything that goes into `final`: 512 by the exposure, indoors and out.** Full kernels stay on if they work together with that; if they don't, leave them out and don't look into it.
+- **If town 22 was begun from `820bc6f`, let the heroes of A North that hang on nothing new finish** (living room, bedroom, hall, porch, front, yard). The kitchen has a shorter curtain rod since `5fe9ca8`, and every room is printed differently since `929d115`: no second drawing, only the `.png` made again. For the page's own pictures build the next town from the newest commit first, because the shops, the letter box, the leaves and the chapel are only in that one.
+- **Your two mends of patch 19b** (`incis.doorset`, `incis.north`) are in the repository since `5fe9ca8`. Drop your copy when you merge.
+- **An hour lost to a test that ran on** is no harm. Put a limit of 45 minutes on any test, though, and look at it when half of that is gone.
+
 ## New, 26 December, 17:20 UTC: merge before town 22
 
 1. **Read `standards/README.md` once, and the sheets that it names for pictures: `light.md`, `camera.md`, `nature.md`, `materials.md`.** The owner asked for them. They say what is fixed, what photographs measure at each hour, and what sends a picture back.

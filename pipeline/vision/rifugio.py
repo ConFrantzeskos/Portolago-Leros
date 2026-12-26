@@ -36,7 +36,11 @@ import rooms as R
 
 HALF, SPRING, CROWN, LOW_CROWN = 1.20, 1.50, 2.43, 2.15
 GAS, WARD, TAPS, SHOES, SIDE, DOOR, ROOM = 5.6, (7.2, 23.4), (25.0, 27.4), (28.6, 29.7), (30.3, 31.5), 33.0, 37.45
-SITES = {"rifugio": dict(site="20b", sheet=(0, 0), grid=(2186.9, -3683.7), turn=28.4, level=13.0, plot=[(-3, -3), (3, -3), (3, 38), (-3, 38)])}
+LEFT, RIGHT, WALL = ((-9.0, -3.7), (-1.02, 0.0)), ((1.02, 0.0), (9.0, 0.0)), 1.90       # the walls that hold the slope, one on each side of the mouth
+SITES = {"rifugio": dict(site="20b", grid=(2189.9, -3689.2), turn=28.4, level=12.64, bank=(), street=[(-9, -7.5), (9, -6.5), (9, 0), (-9, -3.7)],
+                         terrace=[([(-9.0, -3.45), (-1.02, 0.25), (9.0, 0.25), (9.0, -6.5), (-9.0, -7.5)], -0.01)],
+                         over=[([(-9.0, -3.45, 1.80), (-1.02, 0.25, 1.80), (9.0, 0.25, 1.80), (9.0, 8.0, 4.7), (-9.0, 7.0, 5.3)], True),
+                               ([(-2.3, 0.26, 2.95), (2.3, 0.26, 2.95), (2.3, 3.6, 4.0), (-2.3, 3.6, 4.0)], False)])}
 AUTUMN = dict(day="1943-11-10", hour=11.0, sky="blue", lamps=1.0)
 VIEWS = dict(
     ward=dict(at=(0.10, 6.6, 1.58), to=(-0.05, 18.0, 1.32), lens=26, **AUTUMN),
@@ -45,6 +49,8 @@ VIEWS = dict(
     door=dict(at=(0.10, 27.3, 1.90), to=(-0.02, 33.0, 1.32), lens=25, **AUTUMN),
     table=dict(at=(0.10, 33.45, 1.50), to=(0.02, 37.4, 1.12), lens=24, **AUTUMN),
     out=dict(at=(0.25, 5.2, 1.55), to=(0.0, 0.0, 1.35), lens=30, **AUTUMN),
+    mouth=dict(at=(4.4, -8.2, 1.60), to=(-0.5, 0.2, 1.62), lens=30, day="1943-11-10", hour=13.4, sky="blue", lamps=1.0),
+    step=dict(at=(0.9, -3.6, 1.55), to=(-0.05, 1.5, 1.30), lens=30, day="1943-11-10", hour=13.4, sky="blue", lamps=1.0),
 )
 
 
@@ -399,7 +405,7 @@ def palette():
     lit["glow"] = 26.0
     return {"lime": M.cast(M.plaster("Shelter limewash", "e4dfd1", 0.94, 1.5, 0), 0.05, 0.30), "floor": M.plaster("Shelter cement floor", "a49b8a", 0.72, 1.2, 0.15), "concrete": M.cast(M.plaster("Shelter concrete", "b0a895", 0.88, 1.2, 0.2)),
             "tile": R.glazed("Shelter white tiles", "eeeade", 0.20, 0.16), "skirting": R.glazed("Shelter red skirting", "6b2a20", 0.20, 0.22), "red tile": clay("Shelter red floor", "8f4532", "a8604a"),
-            "joint": M.plaster("Shelter floor joints", "8c8271", 0.95, 1.0, 0), "blue": M.paint("Shelter cupboard frames", "5f8f8c", 0.42), "wood": M.timber("Shelter stained boards", "5a3a26", 0.48, 0.4),
+            "block": M.cast(M.plaster("Shelter cement blocks", "bdb4a2", 0.9, 1.3, 0.2), 0.10, 0.4), "joint": M.plaster("Shelter floor joints", "8c8271", 0.95, 1.0, 0), "blue": M.paint("Shelter cupboard frames", "5f8f8c", 0.42), "wood": M.timber("Shelter stained boards", "5a3a26", 0.48, 0.4),
             "lit": lit, "rock": M.surface("Shelter bare rock", "sandy_gravel", "8f8272", 0.7, 1.4, 0.03)}
 
 
@@ -414,10 +420,41 @@ def lamp(group, x, y, z, watts, size, down=False):
     group.objects.link(o)
 
 
+def portal(group, mats):
+    """The mouth, as the photograph of 2023 shows it without its later paint: two concrete piers and a lintel that stand out of the slope, an arched opening set back
+    between them, a slab upright above that holds the earth, and a wall of cement blocks on either side. The one on the left comes forward at an angle."""
+    b = Body("Shelter mouth", group, 0.006)
+    for s in (-1, 1):
+        b.cube(min(s * 0.62, s * 1.02), -0.30, -0.3, max(s * 0.62, s * 1.02), 0.62, 2.26, "concrete")
+    b.cube(-1.10, -0.36, 2.255, 1.10, 0.62, 2.47, "concrete")
+    b.cube(-1.05, 0.10, 2.46, 1.05, 0.27, 3.06, "concrete")
+    b.cube(-0.625, -0.30, -0.12, 0.625, -0.004, 0.0, "concrete")
+    r = random.Random(43)
+    for p0, p1 in (LEFT, RIGHT):
+        path = Path(("line", p0, p1))
+        long, high = 0.62, 0.38
+        rows = round(WALL / high)
+        for i in range(rows):
+            s = -long * (0.5 * (i % 2))
+            while s < path.length - 0.02:
+                a, c = max(0.0, s) + 0.004, min(path.length, s + long) - 0.004
+                if c - a > 0.05:
+                    d = r.uniform(-0.004, 0.004)
+                    b.block(path, a, c, i * high + 0.003, (i + 1) * high - 0.003, d, -0.24, "block")
+                s += long
+        b.block(path, 0.0, path.length, -0.5, WALL - 0.01, -0.012, -0.235, "joint")
+        b.block(path, 0.0, path.length, WALL, WALL + 0.07, 0.03, -0.27, "concrete")
+    return b.make(mats)
+
+
 def build(key="rifugio"):
-    group = bpy.data.collections.new("Rifugio dell'ospedale")
-    bpy.context.scene.collection.children.link(group)
+    """The mouth goes into the first collection, which the town treats as a building. The gallery is a second one, under the hill, and the town leaves its ground alone."""
+    front = bpy.data.collections.new("Rifugio, the mouth")
+    group = bpy.data.collections.new("Rifugio under the hill")
+    for c in (front, group):
+        bpy.context.scene.collection.children.link(c)
     mats = palette()
+    mouth = portal(front, mats)
     put = lambda k, name, sharp=38: group.objects.link(k.object(name, sharp))
     white, green = enamel("Shelter white enamel", "e6e3d8", 0.12, 0, 0.6, 0.24), enamel("Operating table enamel", "8fa893", 0.12, 0, 0.6, 0.30)
     chrome, brass = metal("Chrome", "cfcbc2", 0.16, 0.10), metal("Brass tap", "a98a4c", 0.30, 0.25)
@@ -434,8 +471,8 @@ def build(key="rifugio"):
     put(shell, "Shelter vault", 60)
     # The hill closes round it, so that no daylight finds a way in behind the lining.
     hill = Kit()
-    for q in ((-7.6, 2.0, 0.66, ROOM + 1, -0.9, -0.3), (-7.6, 2.0, 0.66, ROOM + 1, 3.0, 3.3), (-7.9, -7.6, 0.66, ROOM + 1, -0.9, 3.3), (2.0, 2.3, 0.66, ROOM + 1, -0.9, 3.3),
-              (-7.6, 2.0, ROOM + 0.7, ROOM + 1, -0.9, 3.3), (-7.6, -1.22, 0.66, 0.90, -0.9, 3.3), (1.22, 2.0, 0.66, 0.90, -0.9, 3.3), (-1.3, 1.3, 0.66, 0.90, 2.46, 3.3), (-1.3, 1.3, 0.66, 0.90, -0.9, -0.125)):
+    for q in ((-7.6, 2.0, 5.0, ROOM + 1, -0.9, -0.3), (-7.6, 2.0, 5.0, ROOM + 1, 3.0, 3.3), (-7.9, -7.6, 5.0, ROOM + 1, -0.9, 3.3), (2.0, 2.3, 5.0, ROOM + 1, -0.9, 3.3),
+              (-7.6, 2.0, ROOM + 0.7, ROOM + 1, -0.9, 3.3), (-7.6, -1.22, 5.0, 5.2, -0.9, 3.3), (1.22, 2.0, 5.0, 5.2, -0.9, 3.3), (-1.3, 1.3, 5.0, 5.2, 2.46, 3.3), (-1.3, 1.3, 5.0, 5.2, -0.9, -0.125)):
         hill.box(*q, mats["rock"], 0)
     put(hill, "Shelter hill")
     b = Body("Shelter walls", group)                # no bevel: it tears a wall beside a door
@@ -477,7 +514,7 @@ def build(key="rifugio"):
     red_tiles(room, -HALF, DOOR + 0.24, HALF, ROOM)
     floor = Body("Shelter floor", group, 0.004)
     a, c = SHOES
-    for x0, y0, x1, y1 in ((-HALF - 0.02, 0.0, HALF + 0.02, a), (-HALF - 0.02, a, -0.62, c), (0.62, a, HALF + 0.02, c), (-HALF - 0.02, c, HALF + 0.02, DOOR + 0.24)):
+    for x0, y0, x1, y1 in ((-HALF - 0.02, -0.004, HALF + 0.02, a), (-HALF - 0.02, a, -0.62, c), (0.62, a, HALF + 0.02, c), (-HALF - 0.02, c, HALF + 0.02, DOOR + 0.24)):
         floor.cube(x0, y0, -0.12, x1, y1, 0.0, "floor")
     floor.cube(-0.62, a, -0.14, 0.62, c, -0.055, "concrete")
     for body in (b, room, floor):
@@ -535,7 +572,7 @@ def build(key="rifugio"):
         lamp(group, 0, y, CROWN - 0.17, 9.0, 0.06)
     lamp(group, 0.04, 35.5, 1.845, 26.0, 0.05, True)
     lamp(group, -HALF - 4.7, (SIDE[0] + SIDE[1]) / 2, 1.45, 0.8, 0.03)
-    return group
+    return front, mats, [mouth]
 
 
 def room_wall(b, shape, mat, proud):
