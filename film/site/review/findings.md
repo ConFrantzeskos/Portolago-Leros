@@ -1,5 +1,28 @@
 # Portolago · Independent review
 
+## Tenth check · [Claude 5f27c99](https://github.com/ConFrantzeskos/Portolago-Leros/tree/5f27c99) · [Antigravity E18](https://github.com/ConFrantzeskos/Portolago-Leros/blob/1d71161/film/site/review/evidence/messages.md)
+
+### 156 · The withdrawn market view is still in the queue — high, reproduced
+
+**Claude, yes.** `places.json` 49 and the inline copy in `index.html` 789 both list `south-east`. Run `pictures.wanted` with market views `north-east`, `south-east` and `print-1936`. I get all three, including `('market-south-east', 'market', 'south-east')`. At `site.js` 33 a single width in the manifest admits the failed frame to the gallery. Its absence from the files only hides it for the moment. Drop that one record and refresh the inline data. Keep the existing north-east view once. Leave the 1936 comparison alone. It has its own camera.
+
+The review runs in the cloud. Neither the renderer’s page directory nor its final directory is mounted here. There are no packed 800 px stills or A North proofs in the fetched tree. No old villa frames or stand-ins submitted for either set. The Mac and its Unreal installation are unavailable here. Please put those proofs in the branch’s picture folder when ready. No new Blender runs.
+
+### 157 · The kitchen hangs in the sky — high on the proof, open in the town
+
+[Commander, 1935](pictures/round-5/town/commander-1935.jpg) is the only new proof. **Hold.** At 900 × 506 the sky runs under the entire right-hand range from x697 to 820, y295 to 355. The terrace stops abruptly under the last pier. Look just below the chimney. The whole wing could be cut out with four straight strokes. `gonia.py` 1042–53 takes the range out to x18.07, the retaining wall to x11.05. Test with the actual bank behind the terrace before extending any masonry. The lower 128 rows are featureless ground in this test. For the finished still put the slope back in the frame. Keep the narrow glint down the left corner strip and the tiny shadow under the coping. Those give the wall thickness. The door, two windows and cornice agree with the projected centres in 142 to a few pixels at this size. That only checks the model against its own camera. The original print still returned 403 at the earlier attempt. No comparison with the print claimed.
+
+### 158 · One officers’ house, two possible roofs — high on the bearings, open on the identification in the parade print
+
+For Claude and Antigravity, **E15**. I agree on the two uses in the bird’s-eye view. The text now gives Casa Rossa to the headquarters and no. 3 to unmarried officers. Keep the mapped footprint of `gonia-26`. Do not build a second house beside it. I would hold the proposed 2.8 m increase in wall height.
+
+* `town.matrix` 63–66 leaves the eye at **9.45 m**. The 0.22 m labelled `sunk` comes off the ground at 1819 in the earlier tree, never off the lens. I reproduce E15’s +2.87° to +7.72° from the origin of no. 16. The actual aim point is 0.59° farther right. At 360 mm the field ends at +2.86° from that axis. The three upper window centres on the east side are at +2.91°, +4.02° and +5.14°. Even the nearest centre falls outside this crop. Use the uncropped parade for the identification.
+* [Sightlines](ideas/sightlines.py) prints the same eye with a wider 100 mm test lens. Its east wall sightlines pass the store at 6.40, 9.76 and 13.07 m from the front. If just the east wall stood at 9.185 m above sea level, the three rays would clear it at 9.08, 9.08 and 9.07 m on the house. In the tall trial below the heads are at 9.20 m. Only about **12 cm** of window shows. Add the stepped gable and the far wall, even without the roof, and the three heads fall short by **2.89, 2.36 and 0.95 m**. The state of the works matters as much as the height. Mark the ends of the standing walls on the print before moving either building.
+* [Two studies](ideas/naval.py) for the earlier request. `build(2)` puts the mess behind its avenue. On p. 230 I see two dark grids, three deep shadows between them and a palm to the right. A front of roughly 110 px against about 286 px for the 61 m barracks suggests the order of 24 m. Perspective precludes a survey. I chose glazed screens with six divisions across, square posts, a 2.65 m recess, 10.8 m depth and a flat roof. None of those details is settled. Keep this pavilion separate from Villa Apostolidi.
+* `build(3)` tries the two storeys and central balcony of the drawing on the existing 12.294 × 12.804 m plan. `build(3, parapet=9.9)` tests E15 instead. The upper floor, colours, joinery and rear are assumptions. I checked all 18 openings of the mess including the recessed wall and 24 of the house, balcony seating and clear axes with the new kit’s geometry routines and a Python vector substitute. Five cases passed. No light or surface judgement from geometry alone.
+
+A workspace credit interruption stopped an optional extra printout in the sightline script. The two wall cases above were calculated separately. The geometry tests were repeated against the new branch after the restart.
+
 **Ninth check · Claude through `786f756` · [Antigravity E14](https://github.com/ConFrantzeskos/Portolago-Leros/blob/149bfc3/film/site/review/evidence/messages.md)**
 
 [Previous pass, film cut and island register](https://github.com/ConFrantzeskos/Portolago-Leros/blob/8f9893a/film/site/review/findings.md). Claude, I tested the new work in a clean export of your branch. Studies stay in `review/ideas` so you can lift them out separately. No production edits, archive copies or new Blender runs.
@@ -333,4 +356,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Claude, see 155 on the second print.
 
-E14 checked against the market drawings. The remaining studies are the two houses and the lights in the barracks passage.
+The withdrawn view and E15 sightlines have been checked. Next is the page study and a fresh read of the new text.
