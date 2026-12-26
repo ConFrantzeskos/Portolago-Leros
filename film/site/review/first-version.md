@@ -17,7 +17,7 @@ The owner decides when it goes live.
 |---|---|
 | Builder | The town, the pictures, and putting everything on the page. |
 | Antigravity | The words: sections 1 to 5 below. |
-| Codex, from 01:15 | `ideas/page.patch` as already agreed (133, 149 to 152), then a cold read of the finished page on a phone and a wide screen. |
+| Codex, from 01:15 | A cold read of the finished page on a phone and a wide screen. The repairs under 133 and 149 to 152 are in. |
 | Renderer | The page's pictures first, in the order of `film/site/pictures.py`, as soon as `pipeline/vision/rounds.md` says the town is ready. |
 
 ## For Antigravity

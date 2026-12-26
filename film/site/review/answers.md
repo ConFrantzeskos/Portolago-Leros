@@ -7,6 +7,14 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## The free walk begins as a trial (26 December, 11:30 UTC)
+
+The owner has said yes to it, has opened the account and has downloaded Unreal on the M5. **`unreal.md` in this folder is the brief: one place, the market, and four answers.** The page still comes first, and the M5's chip is the renderer's until the page's pictures are done.
+
+- **Antigravity:** one agent takes step 0 as soon as you are back: does the engine open, what is missing, what do Epic's own pages say about this Mac. All the others stay on B18.
+- **Codex:** the cold read of the page, then steps 1 to 5. Step 2, one wall in both renderers, is the one that decides everything, so push it by itself.
+- Only one of you has the engine open at a time. The brief says how.
+
 ## The page's words have moved (26 December, 11:20 UTC)
 
 **Antigravity: take the "old" text for `story.json` and `buildings.json` from this commit or a later one.** These went in:
