@@ -1165,7 +1165,7 @@ def type_a(h):
     h.oculus(r, A(8.36, 5.4), 3.79, 0.40, 1, 2)
     h.door(r, A(7.5, 0.95), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.35)
     # North flat. Under the canopy every opening reaches up to it
-    light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0, ajar=[(1, 70)])
+    light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0, ajar=[(0, 62)])
     light(A(14.50, 5.4), 1.60, 1.20, 1.50, leaves=2, rows=3, bars=1, blind=0.0)
     h.door(r, A(15.48, 5.4), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
     # Sitting and dining room
