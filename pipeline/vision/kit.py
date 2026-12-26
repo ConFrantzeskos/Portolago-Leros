@@ -193,6 +193,8 @@ class Body:
                     self.face([path.map(s, z, d1) for s, z in reversed(tri)], back, bent and [s for s, _ in reversed(tri)])
                 for i, r in enumerate([q.exterior, *q.interiors]):
                     pts = ring(r)
+                    if len(pts) < 3:
+                        continue        # a splinter, where an opening ends a hair from a joint of the curve
                     if Polygon(pts).exterior.is_ccw != (i == 0):
                         pts.reverse()
                     for (s0, y0, *_), (s1, y1, *_) in zip(pts, pts[1:] + pts[:1]):

@@ -114,13 +114,13 @@ def lying(T):
 
 # start = raid time at the first picture. Cameras stand in the grid. The town file is needed for all of them.
 SHOTS = [
-    dict(shot="raid-01", start=-900.0, seconds=11, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 9.0), 40)], text=[(1.2, 6.2, "Sunday, 26 September 1943."), (6.6, 10.6, "The feast of Saint John the Theologian.")]),
-    dict(shot="raid-02", start=-840.0, seconds=11, keys=[(0, (2516.0, -4806.0, 1.3), (2452.0, -4727.0, 9.0), 48), (11, (2509.0, -4811.0, 1.3), (2450.0, -4727.0, 9.0), 48)], text=[(1.0, 10.0, "Two destroyers had come in at seven, the Greek Vasilissa Olga and the British Intrepid.")]),
-    dict(shot="raid-03", start=-14.0, seconds=9, keys=[(0, (2806.0, -3951.5, 3.2), (1542.1, -5109.7, 1033.3), 110), (4, (2806.0, -3951.5, 3.2), (1571.0, -5103.2, 1074.9), 110), (6, (2806.0, -3951.5, 3.2), (1580.9, -5142.9, 1042.2), 110), (9, (2806.0, -3951.5, 3.2), (1597.0, -5275.5, 889.3), 110)], text=[(3.5, 8.0, "Nobody sounded an alarm.")]),
+    dict(shot="raid-01", start=-900.0, seconds=11, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 9.0), 40)], text=[(1.2, 6.2, "Sunday, 26 September 1943.")]),
+    dict(shot="raid-02", start=-840.0, seconds=11, keys=[(0, (2516.0, -4806.0, 1.3), (2452.0, -4727.0, 9.0), 48), (11, (2509.0, -4811.0, 1.3), (2450.0, -4727.0, 9.0), 48)], text=[(1.0, 10.0, "Two Allied destroyers had arrived in Lakki Bay early that morning: the Greek ship Vasilissa Olga and the British ship Intrepid.")]),
+    dict(shot="raid-03", start=-14.0, seconds=9, keys=[(0, (2806.0, -3951.5, 3.2), (1542.1, -5109.7, 1033.3), 110), (4, (2806.0, -3951.5, 3.2), (1571.0, -5103.2, 1074.9), 110), (6, (2806.0, -3951.5, 3.2), (1580.9, -5142.9, 1042.2), 110), (9, (2806.0, -3951.5, 3.2), (1597.0, -5275.5, 889.3), 110)], text=[(3.5, 8.0, "German bombers reached the bay before any alarm was given.")]),
     dict(shot="raid-04", start=-4.0, seconds=14, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)]),
-    dict(shot="raid-05", start=6.4, seconds=8, keys=[(0, (2716.0, -4585.0, 2.4), (2686.0, -4700.0, 15.0), 35)], text=[(1.5, 7.5, "One bomb opened Intrepid’s boiler room. Men on the other ship remembered the scream of her steam.")]),
+    dict(shot="raid-05", start=6.4, seconds=8, keys=[(0, (2716.0, -4585.0, 2.4), (2686.0, -4700.0, 15.0), 35)], text=[(1.5, 7.5, "A bomb hit Intrepid’s boiler room. Men on the other ship remembered the noise of her steam.")]),
     dict(shot="raid-06", start=THIRD - 5.0, seconds=13, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)]),
-    dict(shot="raid-07", start=BOW, seconds=12, keys=[(0, (2412.0, -4290.0, 3.4), (2448.0, -4712.0, 14.0), 100)], text=[(1.5, 10.5, "Her bow stood up out of the water, and went.")]),
+    dict(shot="raid-07", start=BOW, seconds=12, keys=[(0, (2412.0, -4290.0, 3.4), (2448.0, -4712.0, 14.0), 100)], text=[(1.5, 10.5, "The Vasilissa Olga broke up and sank within fifteen minutes. Her bow was the last part to go under.")]),
 ]
 
 

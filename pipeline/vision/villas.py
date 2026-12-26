@@ -1293,14 +1293,17 @@ def type_a1(h):
         h.oculus(r, A(10.8, 18.5), 2.57, 0.40, 2, 2, wide=0.13)
         cut(A(10.8, 20.08), 1.45, 1.10, 1.45, leaves=2, rows=5, blind=(0.0, 0.12)[k], curtain="none", ajar=[((1, 80), (0, 0))[k]])
         # Glazed entrance: three narrow lights between four piers, the middle one the door
+        piers = []
         for a, w, door in ((67.0, 0.60, 0), (58.95, 1.02, 1), (51.2, 0.60, 0)):
             s = A(*ring(a))
             if door:
                 h.door(r, s, Z, w, 2.35, leaves=1, rows=7, bars=1, kick=0.22, stile=0.20, d=-0.24)
             else:
                 cut(s, Z + 0.12, w, 2.23, leaves=1, rows=7, bars=1, trim=None, blind=False, curtain="none", d=-0.24)
-            for e in (-1, 1):
-                h.trim.block(P, s + e * (w / 2 + 0.17) - 0.13, s + e * (w / 2 + 0.17) + 0.13, 0.50, 2.95, 0.055, -0.02, "wall")
+            piers += [(s + e * (w / 2 + 0.17) - 0.13, s + e * (w / 2 + 0.17) + 0.13) for e in (-1, 1)]
+        # Two lights share the pier between them: drawn twice, its faces lie in one another.
+        for q in unary_union([box(u, 0, v, 1) for u, v in piers]).geoms:
+            h.trim.block(P, q.bounds[0], q.bounds[2], 0.50, 2.95, 0.055, -0.02, "wall")
         # Steps with rounded ends in front of the door, and the kitchen step
         x, y = ring(58.95)
         n = side.heading(58.95 + 180)

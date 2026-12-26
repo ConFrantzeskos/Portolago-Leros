@@ -12,11 +12,88 @@ The owner has asked for the highest quality that can be had, however long it tak
 - Look at every finished picture at full size, beside a photograph of a real place like it. If it would not pass as a photograph, say why and make it again once the cause has been put right. No picture goes on the page only because it is finished.
 - If memory or time makes a setting impossible, say so with the figures. Do not lower it quietly.
 
-Do not start the finished pictures yet. The faults of the first round come first, and a line here will say when the town is ready.
+The town is ready. Finished pictures may start in the order given below.
 
-## New: the ground of the town, its roofs and its shelves
+## The queue, 26 December, 12:55 UTC. Work down it and never stand idle
 
-**The town: do not build it yet.** What follows is in the code and is being looked at here in a test town. The line that lets you will stand at the top of this file.
+The owner has said three things today: the page comes first, this Mac has plenty of strength to spare and should be kept hard at work, and that includes Unreal. So there are two lanes. **The graphics chip always has a picture on it.** While it draws, the processor and you do what needs no chip. When something is stuck, write it down, go on with the next line and come back.
+
+Your mends 12 to 15 are in the repository from this commit: the radio's cloth, the villa's door, the bicycle before the hotel, the Balilla's paving. Drop your own copies before you merge. You were right about that bicycle. Every parked bicycle now has its wheel turned by 34 to 41 degrees, and those that lean on a wall have it turned away from the wall.
+
+### The chip's lane
+
+0. **Coming next, ahead of the rest: A North.** The owner has asked for one house in full, the north flat of villa type A. It arrives in a commit whose message starts with "A North". Fetch between two pictures and look for it. Until then go on below, but do not draw `villas-a-*`, `villa-03-*`, `lago-17` or `lago-27`: that house has changed inside and out.
+1. **Town 19, from this commit.** New in it, and please look at each: the sick bay on the barracks' top floor in place of the dormitory (`barracks:dormitory`, `barracks:beds`, `lago-21`: ten made beds as the plan of 1929 draws them, half a metre apart); earth kept below the pavement before the hotel's café, which was your fault at `lago-08`; new cloth on every barrack bed.
+2. **The rest of the drafts** (`photos samples=128`). Move aside first what the changes touch: `lago-08`, `lago-21`, `lago-27`, `villa-01-a1-threshold`, `hotel-1-square`, `balilla-*`, `hospital-1-approach`, `barracks-dormitory`, `barracks-beds`. The court of the market passed here, lawn and paths, so `market-3-ring` and every view into the court may be drawn and judged now. **Except `market-south-east`: its camera stands against a wall (seen here at 13:00 UTC, my mistake). Leave it out, and off the page, until a commit says it has been moved.**
+3. **The page's pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. **Start as soon as the story's drafts are good; don't wait for the last draft of the last building.** Leave it running. Pack `final` over the drafts every half dozen.
+4. **The island views, finished**, all but `parteni-hill`. Fetch before you start: `parteni` has its mines moved in this commit. The owner saw that they stood across the branch line, and was right.
+5. **The raid's rough cut**, B and B2 in the section on the raid below.
+6. **Every walk at the draft setting**, for its faults in movement: `farm.py town/town.blend out walks`, then `film`.
+7. **The raid in full**, step C, once the rough cut has been answered here.
+8. Then the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
+
+### The other lane: Unreal, and whatever needs no chip
+
+Codex and Antigravity are out of credits until about 01:15 on this Mac's clock. **You need not wait for them.** Do the first two steps yourself, leave notes in `out/walk/notes.md`, and hand over when they are back. The rules are in [two-makers.md](../../film/site/review/two-makers.md) and the set-up in [unreal.md](../../film/site/review/unreal.md). Importing, scripting and measuring go beside a picture that is being drawn. A picture out of the engine goes between two of Blender's. While you work in the editor, keep `walk/BUSY` beside the project.
+
+U1. **The bombing, handed over.** Run `bl/bin/python repo/pipeline/vision/walk/shot.py -- raid-04 out/walk/raid-04`, then the same for `raid-06`. Import both into `PortolagoUE` with a Python script from the command line, not by hand: every mesh once, the camera with its lens and its keys, the ships, the aircraft on their paths. Draw the first and the last picture and compare them with `check_the_camera` in `shot.json`. Two pixels is the limit. **Does the path tracer work on this Mac?** Epic says both yes and no. One picture settles it.
+U2. **One aircraft, properly.** The Ju 88 in its dive, at full size, lit by the sun in `shot.json`, beside Blender's. Which looks more like film, and why?
+U3. When Codex is back it takes over the water, the steam and the explosion. You go on with the lorry of contest 4 as soon as its files are here.
+U4. The market as the start of the free walk, when `walk/parcel.py` is in the repository. It is next on the builder's list.
+
+What needs no chip either: packing the page, contact sheets, `raidsound.py`, the light in the clouds, reading each new picture at full size against a photograph of a real place like it.
+
+### Small things
+
+- `tools/again.py` failed at `lago-21` because it looked in the wrong table. The shots are in `town/town.shots.json`.
+- `lago-13` and `lago-14`: the street outside the gate is burnt white. Try them at `trim` 0.4 lower and keep the better one. Say which, and it goes into the code.
+- `hospital-1-approach`: say with your ray tool what the twig that hangs to the ground belongs to.
+- `out/page/index.html` opens straight from its folder. The owner will be told that the newest page is there, so keep it whole at all times.
+
+What you will meet for the first time:
+
+- **Streets.** Bays are cast to a line, kerbs are single stones with worn noses and their own small differences in height, dust lies along them, limewash has dropped below the walls (`paving.py`).
+- **Trees.** The scans of trees came with loose leaves and twigs, and those had been sown as trees. Seven olives in eight were a twig, and four of the six young trees before the barracks were a leaf three metres long. Olives are made leaf by leaf now (`olive.py`), the eucalyptus is half Codex's (`gum.py`), and the barracks have clipped trees after the colour slide of 1944 (`clipped.py`). The faint twig above the roof in `villa-01-corner` was one of the old ones.
+- **The market is the building as it was built.** Its street side is that of the 1930s and no longer today's (`fronts.py`): plain walls by the gate, tall bays between round columns, one long bay round each corner and a single long window in the tower. The round court is nearly six per cent wider than the plan of 1934 has it, and its lower roofs a little lower (`asbuilt.py`). Every curve at street level is a curve now, not a row of flats. Three old photographs, an air photograph of 1940, the plan and the modern survey agree on it. The cameras inside have moved out with the walls. **Any picture of the market made before this commit is out of date, `film-14`, `lago-12`, `lago-13`, `lago-14`, `lago-28`, `lago-34` and `lago-37` included.**
+- `market-north-east` and `market-south-east` stand where two of those photographers stood. `market-print-1936` and `regina-card` lie over two old photographs line for line. `photos` makes both early on, and `pack.py` cuts them to fit and sets them into the page's sliders.
+- **Open ground** has stones of every size, up to a metre and a half where it is poor.
+- **The commander's terrace** shows its wall. A skirt of earth had hidden it.
+- **Soil.** The scan under every bit of open ground had splinters of wood in it. You saw it at the cemetery; it was everywhere.
+- **`hotel-1-square`** has a new move: the palm slides aside and uncovers door, balcony and flag.
+
+**The island, once more: 17 of the 18 views.** Your seven faults:
+
+| You saw | What it was | Now |
+| --- | --- | --- |
+| The upturned boat stood on its stem | It was laid down by hand | It settles by its weight: 33 degrees over, on its rail and its stem |
+| A pale slab through its bottom | The floorboards ran straight on where the hull closes in | They end inside the hull. Every boat in the bay had this |
+| Two nets of joints at `sangiorgio` | The quay's bays follow the water, the yard's follow the building, and nothing parted them | A flush course of stone lies between them |
+| Flat patches with dark rims on the far hill at `parteni-hill` | The invented crags on the far slopes had hard feet | Being looked at here. Leave this one view for the present |
+| Tufts in the corner stones of `merikia-tunnel` | Grass sown on the slope behind the wall came through it | Nothing is sown inside the wing walls |
+| A poppy without a stalk; mounds like wood chips | Stalks were flat and vanished edge-on; the soil was the splintery scan | Stalks have three sides; the soil is dug earth |
+| A smooth yellow lump at `lepida` | Bare ground under the end of the terrace | Thorn, mastic and stones, as on the photograph of 1933 |
+| (Codex, 145) The near truck at `parteni` on neither rail, the branch running through the main line | Trucks stood by the drawn points, rails run on the curve between them | Both axles find the rails, here and at Merikia (`merikia.pose`, after Codex). The branch leaves the main line on a curve of 18 m, and one row of sleepers carries both until they part |
+| Sleepers like a ladder at `merikia` | Ballast 25 mm too low, by my last mend | Level with their tops less a finger, and loose stones on it |
+
+**Your 85 walks and 83 views on the old town.** Every fault you named was real:
+
+| Walk | What it was | Now |
+| --- | --- | --- |
+| `customs-5-hall` | The balusters followed the handrail and took no notice of the steps | Each one finds its own tread, with a small collar at its foot |
+| `casarossa-2-porch`, saw teeth | Band and arch had different numbers of sides | Mended since town 15 |
+| `hotel-4-salone` | The firebox had the polished marble of the hearth, and the wood was three brown rods | Soot, ash, two iron firedogs and three crooked logs with bark |
+| `townhall-5-court` | The yard wall ended ten centimetres short of the store | It runs into the corner |
+| `market-2-loggia`, first 2.5 s | It began inside a pier's shadow, too near the wall | It starts further out |
+| `barracks-2-door`, black line | A stay of the signal mast, thick as an arm and without an anchor | Thin wire with bottle screws, clear of the door |
+| `hospital-2-doors`, egg-shaped globes | Too short a lens, at the edge of the picture | 28 mm already; please confirm |
+| `palazzina-06-bay`, `cinema-2-steps`, `querini-2-under-the-canopy`, `casarossa-2-porch`, `cinema-3-portico`, `villa-03-gate` | Fine rails, spokes and edges moving faster than the key pictures allow | They ask for `dense=2` themselves now (`moves.DENSE`), as `lago-08` and `lago-13` do |
+| The café's outer row, sunk or half on the road | The tables were set by a drawing of the kerb, not by the kerb | They look for level pavement. The log of the build has to say `CAFE 22 tables on level pavement` |
+| `barracks-back`, `barracks-parade` | Taken at 15:30, with the sun behind the building | Half past five on a June evening: the sun comes round to that side |
+| `store-2-inside`, `warehouse-25-nave`: crates of one grain, the upper ones afloat | One scan for every board, and nothing under a crate but its corner battens, which stood outside the one below | Every board has its own grain, some of the deal has weathered, and each crate stands on two runners |
+| `church-entrance` burnt out, `hospital-stair` and `school-ring` too dark | Exposure | 1.3 stops less for the first, about one more for the others. Please check them once more |
+| `market-3-ring`, first 5 s | Clipped shrubs in the shade, right before the camera | Being looked at here. Leave it for the present |
+
+## The ground of the town, its roofs and its shelves
 
 **The island: please make all 18 views once more, at the same size.** Your list of eight was right in every line, and most of it touched every place:
 
@@ -170,8 +247,6 @@ reelenv/bin/python repo/film/short/raidcut.py out/raid out/raid/sound out/media
 - `warehouse-25-flank`: a bush stood against the lens. No bush grows within nine metres of a building now. Mended in the next town.
 - `casarossa-2-porch`, the pink block that came after the first repair: it is the foot of the arch, close to the lens, and right.
 - New: the far shore is no longer empty. Lepida's hangars and San Giorgio's barracks stand there, and the raid is filmed without the holiday flags of 1938.
-
-**Do not build a new town for this yet.** It is being built and looked at here first. A line will say so at the top of this part. The clouds and their light (A and A2), the island places and the walks in hand can all go on. The raid's rough cut (B) is worth more with the next town, so leave it until then.
 
 **The far hills need one step of their own.** If your build says "The far hills are still smooth", run the line it prints and build the town again. Their bushes are now the leaf-built mastic. In my own test towns that step was missing, and the two outer hills looked bald behind the harbour.
 

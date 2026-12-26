@@ -358,7 +358,7 @@ def scene(view=None):
         if not q.users_collection:
             s.group.objects.link(q)
     s.put(car, 18.6, -5.6, high(18.6, -5.6) + 0.01, turn=128)
-    bike = life.bicycle(False, "1d211f", 26.0, 0.0, "rear")
+    bike = life.bicycle(False, "1d211f", 39.0, 0.0, "rear")
     for q in bike:
         if not q.users_collection:
             s.group.objects.link(q)

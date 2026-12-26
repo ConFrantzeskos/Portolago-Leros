@@ -146,11 +146,11 @@ def dress(sites, top, put, scene):
         import hospital
         mast("hospital", *hospital.MAST, 0.038, "redcross", 3.0, 10, 0.5)
 
-    # The market flew a small flag from the roof of its tower, as a photograph shows. That of 1936, solved, has the staff on the north edge
-    # and at least 3.2 m high, where the picture ends.
+    # The market flew a small flag from the roof of its tower. The lines of sight of two old photographs, both solved, cross at the west edge by the
+    # north-west corner, where the elevation of June 1934 draws a tall staff too. Its top stands four metres above the roof.
     import moves
-    p = Matrix(moves.PLACES["market"]) @ Vector((-16.85, -2.02, 19.80))
-    flag("kingdom", 0.95, 0.42, 3.60, 0, 13, *p, radians(WIND))
+    p = Matrix(moves.MARKET) @ Vector((-20.55, -3.19, 19.84))
+    flag("kingdom", 0.95, 0.42, 4.05, 0, 13, *p, radians(WIND))
 
     # Short staffs on walls ------------------------------------------------------------------------------------------
     import hotel

@@ -16,6 +16,11 @@ const nameOf = url => url?.match(/^media\/(.*?)(-800|-1600)?\.jpg$/)?.[1]
 /* Every picture the page itself names, read before anything is changed. check() goes by it. */
 const written = $$('img, [data-large]').flatMap(n => [n.getAttribute('src'), n.dataset.large, ...(n.getAttribute('srcset') || '').split(',').map(c => c.trim().split(' ')[0])]).filter(Boolean)
 
+/* The old photographs and drawings of the buildings, and the files of one of them, the largest first. */
+const originals = JSON.parse($('#originals').textContent)
+const archiveFiles = o => [`archive/${o.file}.jpg`, ...(o.w > 900 ? [`archive/${o.file}-900.jpg`] : [])]
+written.push(...Object.values(originals).flat().flatMap(archiveFiles))
+
 /* A picture is named as in media/, without its ending. made.pictures gives its widths. The widest is the plain file. */
 const widths = name => made.pictures[name]
 const src = (name, i) => `media/${name}${i === widths(name).length - 1 ? '' : '-' + widths(name)[i]}.jpg`
@@ -173,7 +178,8 @@ function buildStory() {
       if (widths(name)) supply(img, name); else img.remove()
     }
     const left = $$('img', figure).length
-    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1)
+    // A film that is made is shown even without its picture, and the last sentence of the story stands without one.
+    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !made.films[figure.dataset.film] && !figure.matches('.last')
     const pair = figure.closest('.two-up')
     if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
   }
@@ -201,9 +207,10 @@ function buildStory() {
     const name = figure.dataset.film, frame = make('div', { class: 'opening shade' })
     figure.prepend(frame)
     if (!made.films[name]) { frame.append($('.look', figure), make('span', { class: 'tag' }, 'Film coming soon')); continue }
-    const look = $('.look', figure), img = $('img', look)
-    look.remove()
-    frame.append(img, make('button', { class: 'play', type: 'button', onclick: () => play(name, figure.dataset.title) }, icon('play'), make('b', {}, `Play the film, ${lasts(name)}`)))
+    const look = $('.look', figure), img = look && $('img', look)
+    frame.classList.toggle('bare', !img)
+    look?.remove()
+    frame.append(...(img ? [img] : []), make('button', { class: 'play', type: 'button', onclick: () => play(name, figure.dataset.title) }, icon('play'), make('b', {}, `Play the film, ${lasts(name)}`)))
   }
   setYears($('#years'), $$('#years img'))
   const before = $('.before'), [without, whole] = $$('img', before)
@@ -277,9 +284,9 @@ function fillStills(box, stills, skip) {
 
 /* The old photographs and drawings of a building, whole, each with its source. */
 function fillOld(p, box) {
-  const old = JSON.parse($('#originals').textContent)[p.key]
+  const old = originals[p.key]
   if (!old) return
-  const all = old.map(o => ({ large: `archive/${o.file}.jpg`, alt: o.alt, caption: o.caption.replace(/<[^>]*>/g, '') }))
+  const all = old.map(o => ({ large: archiveFiles(o)[0], small: archiveFiles(o)[1], alt: o.alt, caption: o.caption.replace(/<[^>]*>/g, '') }))
   box.append(make('h2', {}, 'From the archives'), make('div', { class: 'olds' }, ...old.map((o, i) =>
     make('figure', { style: `--r:${(o.w / o.h).toFixed(3)};--w:${Math.round(o.w * 1.35)}px` },
       make('button', { class: 'look', type: 'button', 'aria-label': `Enlarge: ${o.alt}`, onclick: () => view(all, i) },
@@ -294,7 +301,19 @@ function slider(under, over, a, b, label) {
   const range = make('input', { type: 'range', min: 0, max: 100, value: 50, 'aria-label': label })
   range.addEventListener('input', () => frame.style.setProperty('--at', range.value + '%'))
   frame.append(range)
+  tagged(frame, range)
   return frame
+}
+/* Each of the two pictures carries its name in a lower corner. A name goes when the line reaches it, because the other picture then lies under it. */
+function tagged(frame, range) {
+  const [left, right] = $$('b', frame)
+  const look = () => {
+    const x = frame.clientWidth * range.value / 100
+    left.style.visibility = x < left.offsetWidth ? 'hidden' : ''
+    right.style.visibility = x > frame.clientWidth - right.offsetWidth ? 'hidden' : ''
+  }
+  range.addEventListener('input', look)
+  new ResizeObserver(look).observe(frame)
 }
 
 /* Drawing or old photograph, and reconstruction. Each is shown only when both its files are there. */
@@ -306,10 +325,13 @@ function onePair(q, box) {
   const was = q.was || 'drawing', Was = was[0].toUpperCase() + was.slice(1)
   const frame = slider(
     make('img', { src: large(drawing), alt: `Original ${was}. ${q.caption}`, loading: 'lazy' }),
-    make('img', { src: large(model), alt: `The same view of the reconstruction.`, loading: 'lazy' }),
-    Was, 'Reconstruction', `How much of the ${was} is uncovered, in per cent`)
-  $('img', frame).addEventListener('load', e => { frame.style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}` })
-  box.append(make('h2', {}, `${Was} and reconstruction`), make('figure', {}, frame, make('figcaption', {}, `${q.caption} ${q.credit}.`)))
+    make('img', { src: large(model), alt: `The same view of our model.`, loading: 'lazy' }),
+    Was, 'Our model', `How much of the ${was} is uncovered, in per cent`)
+  $('img', frame).addEventListener('load', e => { frame.style.setProperty('--r', e.target.naturalWidth / e.target.naturalHeight) })
+  // First whole in the window, clock and kerb together. Then, for whoever wants it, as wide as the page.
+  const wider = make('button', { class: 'wider', type: 'button', onclick: () => { wider.textContent = frame.classList.toggle('full') ? 'Fit to the window' : 'Full width' } }, 'Full width')
+  box.append(make('h2', {}, `${Was} and model`), make('figure', {}, frame, make('figcaption', {}, `${q.caption} ${q.credit}. `, wider)))
+  box.setAttribute('aria-label', $$('.pair-frame', box).length > 1 ? 'Comparisons' : `${Was} and model`)
   box.hidden = false
 }
 
@@ -319,10 +341,13 @@ let set = [], now = 0
 function show(i) {
   now = (i + set.length) % set.length
   const s = set[now], img = $('img', viewer)
-  img.onerror = () => { img.onerror = null; img.src = s.small || small(s.name) }
+  const words = (s.caption || s.alt) + (set.length > 1 ? ` (${now + 1} of ${set.length})` : '')
+  const less = s.small || (s.name && widths(s.name) ? small(s.name) : '')
+  const lost = () => { img.onerror = null; $('figcaption', viewer).textContent = `This picture could not be loaded. ${words}` }
+  img.onerror = () => { if (!less) return lost(); img.onerror = lost; img.src = less }
   img.src = s.large || large(s.name)
   img.alt = s.alt
-  $('figcaption', viewer).textContent = (s.caption || s.alt) + (set.length > 1 ? ` (${now + 1} of ${set.length})` : '')
+  $('figcaption', viewer).textContent = words
 }
 function view(stills, i) {
   set = stills
@@ -370,7 +395,7 @@ function openEntry(p) {
   const i = places.indexOf(p), last = places[(i + places.length - 1) % places.length], next = places[(i + 1) % places.length]
   const fact = (t, d) => d && make('div', {}, make('dt', {}, t), make('dd', {}, d))
   const frame = make('div', { class: p.map ? 'frame' : 'frame low' }, locator(p, 9 / 16, 420))
-  const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': 'Drawing and reconstruction' })
+  const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': 'Drawing and model' })
   const stills = make('section', { class: 'stills wide', hidden: true, 'aria-label': 'Pictures' })
   const old = make('section', { class: 'originals wide', hidden: true, 'aria-label': 'From the archives' })
   const sources = p.sources.flatMap(({ text, url }, n) => [n ? '; ' : '', make('a', { href: url, target: '_blank', rel: 'noopener' }, text)])
@@ -394,8 +419,7 @@ function openEntry(p) {
           make('div', { class: 'prose' }, ...p.text.map(t => make('p', {}, t))),
           p.more && make('p', { class: 'more' }, make('a', { href: p.more.url, target: '_top' }, p.more.text)),
           make('div', { class: 'basis' },
-            make('div', {}, make('h2', {}, 'What it rests on'), make('p', {}, p.rests)),
-            make('div', {}, make('h2', {}, 'What is inferred'), make('p', {}, p.inferred))),
+            make('div', {}, make('h2', {}, 'Drawings and photographs used'), make('p', {}, p.rests))),
           make('p', { class: 'sources' }, 'Sources: ', ...sources, '.'))),
       old, pair, stills,
       make('nav', { class: 'turn wide', 'aria-label': 'Other buildings' }, turn(last, 'Previous', art('left')), turn(next, 'Next', art('right')))))

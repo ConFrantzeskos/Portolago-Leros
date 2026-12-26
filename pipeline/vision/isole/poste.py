@@ -117,5 +117,5 @@ def furnish(s, x0, y0, z, turn):
                 s.group.objects.link(o)
         s.put(objects, *at(x, y), z + up, turn=turn + more)
     put(life.flag("state", 1.50, 1.00, 0.62, 41, 2.3, 40), 3.42, -0.02, 3.30)
-    put(life.bicycle(False, "2f4a38", 30.0, 0.0, "rear"), 3.3, -0.85, 0.0, 78)
-    put(life.bicycle(False, "1b1c1d", -28.0, 0.0, "rear"), 4.1, -0.80, 0.0, 83)
+    put(life.bicycle(False, "2f4a38", 40.0, 0.0, "rear"), 3.3, -0.85, 0.0, 78)
+    put(life.bicycle(False, "1b1c1d", -38.0, 0.0, "rear"), 4.1, -0.80, 0.0, 83)

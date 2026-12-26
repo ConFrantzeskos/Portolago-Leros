@@ -290,6 +290,19 @@ def patches(seed=38):
     return out
 
 
+def lawn(versions=4, seed=7):
+    """Mown grass: round pieces 30 cm in radius, thick and four or five centimetres high, for beds with a kerb."""
+    mat, out = material(), []
+    for k in range(versions):
+        r, h = np.random.default_rng((seed, k)), Heap()
+        grass(h, r, 0.30, 15000, 0.042, 0.0030, 0.9, 150, 0.05, 0.07)
+        clover(h, r, 0.30, 22)
+        if k == 0:
+            daisies(h, r, 0.30, 3, 0.05, 0.008, 9, WHITE)
+        out.append(h.mesh(f"Turf lawn {k}", mat))
+    return out
+
+
 def lay(name, thing, places, group):
     """Repeat an object at (point, normal, turn, scale), one small face for each."""
     if not places:

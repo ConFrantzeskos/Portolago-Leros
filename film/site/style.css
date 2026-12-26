@@ -123,6 +123,11 @@ h2 em{color:var(--red)}
 .opening:has(.play)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c161200 55%,#0c1612b8);pointer-events:none}
 .opening .play{position:absolute;left:clamp(16px,2.6vw,44px);bottom:clamp(16px,2.6vw,44px);z-index:1}
 .opening .play b{font-size:clamp(19px,1.7vw,26px)}
+/* The end of the story: the court and its one line in the same view. */
+.plate.last{--w:min(100%,106svh,1600px)}
+.plate.last figcaption{font:400 clamp(28px,min(3.1vw,5.2svh),64px)/1.2 var(--serif);letter-spacing:-.016em;color:inherit;max-width:min(25em,90vw);margin:clamp(30px,5svh,76px) auto 0;padding:0;text-wrap:balance;text-align:center}
+.opening.bare{aspect-ratio:16/9;background:var(--night)}
+.two-up .both{grid-column:1/-1;font-size:15px;line-height:1.5;color:var(--muted)}
 .plate+.plate{margin-top:clamp(30px,3vw,56px)}
 .two-up{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3vw,56px) var(--gap)}
 .two-up img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4dfd1}
@@ -357,12 +362,15 @@ img.ink{mix-blend-mode:multiply;background:none}
 .entry-text .prose p+p{margin-top:1em}
 .more{margin-top:1.3em;font-size:17px}
 .more a{color:var(--red)}
-.basis{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap);margin-top:clamp(36px,3.6vw,64px);max-width:62em}
+.basis{display:grid;grid-template-columns:1fr;gap:28px var(--gap);margin-top:clamp(36px,3.6vw,64px);max-width:62em}
 .basis h2{font-size:25px;line-height:1.2;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:8px}
 .basis p{max-width:34em}
 .sources{margin-top:30px;font-size:14px;color:var(--muted);max-width:62em}
 .pair{padding-bottom:clamp(56px,6vw,110px)}
 .pair h2,.stills h2{font-size:clamp(32px,3.2vw,58px);letter-spacing:-.025em;line-height:1.05;margin-bottom:clamp(20px,2vw,34px)}
+.pair .pair-frame{aspect-ratio:var(--r,16/9);width:min(100%,86svh*var(--r,16/9))}
+.pair .pair-frame.full{width:100%}
+.pair .wider{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .pair-frame{position:relative;aspect-ratio:16/9;background:#fff;overflow:hidden;touch-action:pan-y;--at:50%}
 .pair-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pair-frame img+img{clip-path:inset(0 0 0 var(--at));background:var(--paper)}

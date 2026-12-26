@@ -80,6 +80,8 @@ BAYS = [(-8.20, -3.66), (-13.93, -9.39), (-19.70, -15.14)]
 SITES = {"hotel": dict(site="17", sheet=(0, 0), grid=(2748, -3896), turn=191.8, level=1.75,
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
+PAVED = {}         # the pavement round the building, filled by build(): the earth is kept below it
+
 SUN = dict(day="1939-02-21", hour=14.5, sky="blue")
 VIEWS = dict(
     square=dict(at=(62.5, 22.0, 1.65), to=(38.0, 0.0, 7.0), lens=29, **SUN),
@@ -1014,6 +1016,7 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
     apron = unary_union([walk, wings_]).buffer(2.6, join_style=2).difference(unary_union([walk.buffer(0.36, join_style=2), wings_])).difference(box(-9, -40, 4.6, 40))
     apron = apron.difference(box(4, -15.4, 30.9, -7.6)).difference(box(4, -40, 23.7, -7.6))
     floors.slab(apron, -0.30, 0.0, "pave")
+    PAVED["hotel"] = [q for q in getattr(apron, "geoms", [apron])]
     trims.slab(walk.buffer(-0.02).union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.0)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
     for x in (33.15, 23.0, 12.7):
         drum(small, x, 2.5, 4.45)

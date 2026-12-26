@@ -21,7 +21,7 @@ A film or picture appears when it is in the list. Until then the page shows a ma
 
 | File | Size |
 | --- | --- |
-| `media/film/portolago-film.mp4` | 1920 × 1080, 6:31, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
+| `media/film/portolago-film.mp4` | 1920 × 1080, 6:51, H.264 and AAC, saved for streaming (`-movflags +faststart`) |
 | `media/film/portolago-film.jpg` | 1920 × 1080, shown until the film starts |
 | `media/stills/cover.jpg` | The opening screen, with the title at lower left |
 | `media/stills/story-<name>.jpg`, `ring-<year>.jpg`, `wing-<with or without>.jpg`, `film.jpg` | The pictures of the story, listed in `pictures.py` |

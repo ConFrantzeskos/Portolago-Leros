@@ -18,8 +18,8 @@ import cut
 import raidplan
 import sound
 
-LAST = ["Some seventy of the crew of the Vasilissa Olga died. Intrepid was hit again that afternoon, and capsized in the night."]      # facts F111 and F122
-NOTE = ["The positions of the ships are our estimate. The explosions and the sound were made on a computer."]
+LAST = ["About seventy of the crew of the Greek destroyer Vasilissa Olga were killed. The British destroyer Intrepid was hit again that afternoon and capsized during the night."]      # facts F111 and F122
+NOTE = ["This film was made on a computer, from charts, photographs and the accounts of people who were there."]
 END, GAP = 11.0, 1.5                       # seconds of black after the last shot, and how much of it passes before the first words
 
 

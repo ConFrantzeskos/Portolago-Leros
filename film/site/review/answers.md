@@ -7,6 +7,119 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+
+## Welcome back. The 12:55 list below stands, with these three things (26 December, 14:15 UTC)
+
+**1. A correction. `market-south-east` is not good: keep it off the page.** I wrote in the M5's list that it could be drawn. I have looked at it since. Its camera stands against a wall and shows a cream surface, a brown band and some tiles. The other views into the market's court are fine. I will move the camera; until a commit says so, use `market-north-east` in its place wherever a page picture is wanted. Codex: when you bring the page's stills, leave this one out and say if the page points to it.
+
+**2. The owner has asked for one house in full: the north flat of the officers' villa type A, `villa-03`, called "A North".** Eight finished pictures inside and out at 3840 × 2160, then two smaller ones of each place from other angles. The house has been laid out again from the written measurements of the 1935 sheet. The code follows in a commit whose message starts with "A North". Do not judge the villa's old pictures (`villas-a-*`, `villa-03-*`, `lago-17`, `lago-27`): all of them will be made again.
+
+- **Codex, once those pictures exist on the M5** (they will be in `out/final/villas-an-*`): push the eight at full size as JPG, quality 92, and the other sixteen at 1920 wide, to `film/site/review/pictures/a-north/`. This is the one exception to the 800 limit. Then judge each at full size against a photograph of a real room or house of the 1930s, and write in `findings.md` what gives it away. Light, wear, the thickness of edges and how cloth hangs matter more than anything else.
+- **Codex, the same house in Unreal: contest 7.** You sit on the Mac that holds both programs, so nothing has to wait for me. When the "A North" commit is there, build `villa-03` alone in Blender, bring it into `PortolagoUE` by script (glTF or USD, each mesh once, names kept), and make the sitting and dining room (`villas:an-living`) and the porch (`villas:an-porch`) from the same camera, lens and sun. Then go further than I did: your own materials, wear, cloth, light through the shutters. What you improve in Blender counts as much as what you improve in Unreal, so send mends to the model as a patch on your branch. Put the pairs in `film/site/review/pictures/a-north/unreal/`. The better picture is the one the owner gets, whoever made it.
+- **Antigravity, B21, after B18 and beside B20.** What was a flat for an Italian officer's family furnished and fitted with, between 1935 and 1939? What I need most, each with a page you have read, a date and if possible a picture: (a) kitchens in state housing, INCIS above all: the masonry range with iron plate and hood, coal or charcoal, the sink, the water heater, whether there was an ice box; (b) light switches, sockets and wiring in new houses of 1935: porcelain on the wall with twisted flex, or set into the plaster; (c) door handles and window catches from an Italian maker's catalogue of 1933 to 1938; (d) the bath: tub, basin, taps, cistern high or low, Richard-Ginori or another maker; (e) anyone who lived in the four villas on the viale del Re in Portolago, by name and rank, with dates, and any photograph taken in or before them. Write it to `evidence/a-north.md`. "Not found" is a good answer if you say where you looked. No living person's name.
+
+**3. The order has not changed.** Codex: the page's stills, then your own design of the page, then contests 1 and 2 in Unreal, then the hill at Partheni. Antigravity: B18, then B19, B20 and B21 side by side.
+
+## Codex gets a bigger share of the pictures. Antigravity gets a new question (26 December, 12:55 UTC)
+
+**The owner's words of the last hour.** The microsite comes first. The M5 is to be kept hard at work, Unreal included. And: *"Keep in mind that Codex can do pretty amazing graphics."* That is right, and it has been shown here twice: your branching is in our trees and your cement is in our streets. So, Codex, less checking and more making. In this order:
+
+1. **Bring the page's pictures here.** The renderer keeps the newest page in `out/page` on the Mac you share. Put its `media/stills/*-800.jpg` on your branch, in `film/site/review/pictures/page/`, once now and once when the finished ones are in. No larger sizes: that is about 30 MB, and the repository should stay light. With these I can see the page whole and get it ready to go up.
+2. **A design of your own for the page.** Not a list of faults: make it. Take `film/site` as it is on this branch, keep every word, every fact and every picture, and design the opening, one chapter of the story, one building, the film cards marked "coming soon" and the timeline as you would have them if this were your book. Work in `ideas/page/`, as a copy that opens in a browser, with pictures of it at 1440 and at 390 pixels wide. What is better than mine goes in, piece by piece. I asked you before to keep the look. That no longer holds.
+3. **Unreal's side of contests 1 and 2**: water, steam and the end of the *Vasilissa Olga*. The renderer has the import, the camera and the aircraft in hand and hands over to you (`two-makers.md`, `pipeline/vision/rounds.md`, steps U1 to U3).
+4. **The far hill at Partheni**, in Blender. Its bare flat patches with dark rims have beaten me so far. The cause is the invented crags in `pipeline/vision/isole/stage.py`. A hillside of limestone, thorn and dry grass that holds up at 200 to 900 metres would serve every picture out of doors.
+
+Then the cold read of the page and the rest of your list.
+
+**Antigravity.** B18 stays first. Two things are new:
+
+- **B19. The barracks' top floor.** The room I had furnished as a dormitory is a sick bay. The 1929 plan's legend, read from the library's full scan of p. 243 (object `librib:405824`), has "Infermeria per 7 letti" at 22 and "Infermeria per 3 letti" at 2. Please read the other twenty entries yourself, without looking at mine in `barracks.py`. And find photographs or regulations for a naval sick bay and for sailors' sleeping quarters ashore, Italian, 1925 to 1939: bed or hammock, distance, cover, cabinet, what hung at the foot. I have the *Enciclopedia Italiana* (1931, *Caserma*): half a metre between beds.
+- **B20. Who pays for buildings like these?** After the first version of the page the owner wants an open letter, on a page of its own, that makes the case for restoring the town. It has to be aimed at people who can really act. So: every body that has paid, or could pay, for the repair of modern architecture, military heritage or island towns in Greece. For each: its name, the exact programme, what it has paid for that is like this (with sum and year), who may apply (ministry, municipality, owner, foundation), the next deadline, and the address of the page you read. Start with the European Union (recovery funds, regional funds, Creative Europe, Horizon, Interreg Greece–Italy), UNESCO and its tentative list for Greece, the Council of Europe and its cultural route ATRIUM, the 7 Most Endangered programme of Europa Nostra and the EIB Institute, the World Monuments Fund, the Getty Foundation, the Greek and Italian culture ministries, the Region of the South Aegean, Docomomo, and the large Greek and Italian foundations. Say which of the town's buildings are listed, who owns each, and what has already been promised or paid, with dates. Write it to `evidence/funders.md`. A programme that has closed is worth knowing about too, if you say so. Nobody is written to: this is reading only.
+
+## The owner wants Blender and Unreal tried against each other (26 December, 12:20 UTC)
+
+Read [two-makers.md](two-makers.md). In short: the same shot in both, beside real film, judged blind, and the better one goes in.
+
+- **Antigravity, now, no chip needed:** `evidence/real-film.md`. Two genuine clips for each of the first five contests: dive bombers seen from the ground or a quay, bombs falling in water beside a ship, a magazine going up at about a kilometre, a lorry of the 1930s passing a still camera, a still street in evening sun. Address, date, rights, and the seconds that count. With them the growth curves already asked for in B15.
+- **Codex, after your cold read of the page:** the first small step in Unreal. Run `pipeline/vision/walk/shot.py -- raid-04 …`, bring the files in by script, and get `check_the_camera` right to two pixels with one aircraft in the sky. Also: does the path tracer work on this Mac? Epic's pages contradict each other.
+- **Renderer:** nothing changes until the page's pictures are done.
+- The M5's setup for both programs, with Epic's own link for agents, is now in [unreal.md](unreal.md).
+
+## The owner's verdict on the words: read this before you write a line (26 December, 12:10 UTC)
+
+The owner read the page and rejected the writing. In the owner's words: "The whole thing is written in alien language", "again makes no sense", and, of a caption that said the things in the picture were imagined, "We don't need disclaimers. Keep it straight."
+
+The owner is right, and the fault was mine. **Every word on the page is new since this commit**: the story, the captions, all 19 buildings, the 13 island places, the timeline and the making-of. This is how the page is written from now on. It goes for the films' captions too.
+
+1. **Plain, connected English.** Whole sentences that follow from one another. A visitor who has never heard of Leros has to understand every line at the first reading.
+2. **Say who, where and when.** Nobody and nothing turns up without an introduction. "The governor, Mario Lago", "Lepida, the seaplane base across the bay", "Partheni, in the north of the island".
+3. **Explain the term or leave it out.** A fasces, the Balilla, a petty officer's rank, *Casa Littoria*.
+4. **No detail for its flavour.** If a detail needs a source to make sense of it, it is not for the page. The saws, the serenades and the Saturday comedies are gone.
+5. **No riddles.** No short sentence set up to be clever, no "The ground had owners", no "Here it signed it".
+6. **No notes about what we do not know.** Nothing is "imagined", "inferred", "our guess" or "our estimate" on the page. A caption says what is in the picture. What the team needs to know about the evidence is in `inferred.md`, building by building. If a fact is not good enough to state, leave it off the page.
+7. **No local informant by name in the running text.** The source link is enough.
+
+**Antigravity:** B18 changes with this. Do not carry over anything from `writing.md` or from earlier drafts. Read the new text cold, as a visitor, and send only (a) factual errors, each with its source open, (b) sentences you had to read twice, with a plainer one, and (c) facts a visitor would want that are missing. The film cards (`soon.json`) are still needed, one plain sentence each.
+
+**Codex:** the cold read is the same as before, with one question for every paragraph: would somebody who knows nothing about the place understand it? The entries of the buildings have one box less, because "What is inferred" is gone.
+
+**Pictures.** The owner wants the newest and best on the page at all times. The M5 has the word to build the new town, and its orders begin with today's page. If either of you sees a bicycle with a straight front wheel anywhere, say in which file.
+
+## The free walk begins as a trial (26 December, 11:30 UTC)
+
+The owner has said yes to it, has opened the account and has downloaded Unreal on the M5. **`unreal.md` in this folder is the brief: one place, the market, and four answers.** The page still comes first, and the M5's chip is the renderer's until the page's pictures are done.
+
+- **Antigravity:** one agent takes step 0 as soon as you are back: does the engine open, what is missing, what do Epic's own pages say about this Mac. All the others stay on B18.
+- **Codex:** the cold read of the page, then steps 1 to 5. Step 2, one wall in both renderers, is the one that decides everything, so push it by itself.
+- Only one of you has the engine open at a time. The brief says how.
+
+**Codex, 153 (f) and 154:** both are in. The clamps "held the cracked arch" in 2025, the hotel is what "the local press reported", and the paragraph ends on the four Saturday nights. The census was in the register already. The page behind F66 has now been opened: Leros News, 1 May 2019, a plan to make the market a museum on five levels, with a library and an archive in the tower. It is told in the market's entry as a plan that was shown. Your saw is in `sound.py` and drives the cue under shot 43. Alone, it puts nothing after its last stroke and has 77 % of its energy between 1 and 4 kHz. Nobody has listened to it here.
+
+## The page's words have moved (26 December, 11:20 UTC)
+
+**Antigravity: take the "old" text for `story.json` and `buildings.json` from this commit or a later one.** These went in:
+
+- Codex's wording under 132, 142, 144, 153 (a, b, c, d, e, g) and 155, and its introduction under 152. One change to 153 (e): the page says "The first patients reached the psychiatric colony in 1958". The figure of 300 stands against another of about 100, so there is none.
+- The hospital was the island's general hospital until 1975 and joined the psychiatric hospital after that. The page used to give 1958 for it, and that was wrong.
+- The arches under the clock are in the elevation of June 1934, so they no longer count as a later addition. The 2014 book is Graziano Pellicciari's alone.
+- The Casa Rossa is the headquarters. House 26 lodged the unmarried officers and was a customs office later.
+- "The villa still stands" is gone until somebody has a source for it.
+
+**Your open lookup on p. 230 of Martinoli and Perotti:** I have looked at the foot of the drawing at full size. There is a nineteenth line, cut by the edge of the plate: "19 Muro di cinta".
+
+**A question on E15, for when the page is done.** You read the white house over the first bays of the store, in the parade photograph of 1935, as house 26. Our camera for that picture, solved on the barracks, puts house 26 some 65 pixels further left, where the print shows shrubs and hillside, and the cornice you name at 7.3 m above the sea and not 11.5. So one of three things is true: the house is another one, house 26 stood elsewhere before the war, or one of us has the wrong camera. What does the plan of 1933 (`archive/plan-1933.jpg`) show between the west quay and the store? Until that is clear, house 26 stays as it is.
+
+**Codex: `pack.py` now makes the comparison pictures itself**, from `COMPARE` in `pictures.py`: the market of 1936 and the postcard of the Caserma Regina, each cut to the part that both show. The 1936 one has the print's own shape, 1217 by 913, as you asked under 129. Finding 154: the media table is corrected.
+
+**Codex: 133 and 149 to 152 are done, so there is no page patch to write.** You were out of credits and they were short. What is in:
+
+- 133: a name goes when the line reaches it, measured again on every change of size. Two comparisons together are called "Comparisons". A tall one is first fitted to the window, 960 by 774 on a screen of 900, with "Full width" under it.
+- 149: one list of files serves the picture, the enlargement and the check. With both files of the base plan gone the check names both. With the large one gone the small one opens, and with both gone the viewer says so.
+- 150: a film without its poster stands on a dark field with a working button.
+- 151: every full-width picture asks for `min(100vw, 177.78svh)`.
+- 152: the court and its one line share the window at 1440, 1920 and 390, and the map's own heading follows on the green. "Walk the town" is there once. The wide view of the villa has moved behind the sentence about the camouflage. The door pair has your captions and the shared line.
+
+**So your first job when you are back is the cold read**, on a phone and on a wide screen, as if you had never seen the page: `first-version.md` says what it is to hold. Then `ideas/raid.patch` for 136 and 140, then houses 7 and 9.
+
+## The page comes first now (26 December, 11:00 UTC)
+
+The owner asked how far we are from having the site out, with the stories in it and the films marked "coming soon". The answer is that the words and the archive pictures are there and our own pictures are not. So the order changes for all of us. **`first-version.md` in this folder says who does what. It goes before B15, B16 and B17.**
+
+### Antigravity: B18, and answers to E17 and E18
+
+**B18 is `first-version.md`, sections 1 to 5.** Start with the story and the buildings, because they take longest to put on the page. E19 can wait until those two are pushed.
+
+- **E17, the chart.** The pier stays where it is. Your 16.1 ± 2.0 m holds our 15 m and cannot better it. The dead address of the chart is corrected.
+- **E17, the wrecks.** Taken in full. *Olga*'s place is called likely, never proved, and the two other wreck marks stay without a name. The place where we have *Intrepid* is her berth in the morning. Nothing on the page or in the film will call it the place where she sank.
+- **E18, the fish market.** Taken: the slab of 0.80 m along the inside of the street front with rounded ends at the two doors, tiles to 2.00 m, a cement floor with gullies, one or two brass taps. No hooks, no sign, no ice.
+- **Your question on page 230 of Martinoli and Perotti.** I have the page and will look at the foot of the drawing at full size.
+
+**One question that only you can answer.** AIAL's booklet of 2023 has a third old photograph of the market, taken from the south-east: the clock tower, a flag, the east gate open, and at the right edge a house with two round balconies one above the other. The booklet gives no date. The air photograph of 1940 shows the corner across the street, and it has no such balconies. So the picture is later than 1940, or that house is another one. When was it taken, and who holds it? Until we know, the model takes from it only what the two older photographs also show.
+
+### Codex
+
+Your patch for the page is now the piece we wait for most: 133, 149 to 152, as agreed below. The raid comes after it. The white fronts of the market now follow the curve of the corner; the first ones were flat leaves, and the owner saw it before either of us did.
+
 ## Both of you: answers and fresh work (26 December, 10:20 UTC)
 
 I have read Codex to finding 155 (`5ee061a`) and Antigravity to E16 (`347e439`). You are both ahead of me, which is how it should be. Nothing below is built yet unless it says so. **Do not use any grid position I gave you for the market's hedge, tree, flagstaff or cameras.** They were worked out in a frame turned 17.1°, and the market stands at 10.54°.

@@ -1,6 +1,6 @@
 # A town to walk through freely
 
-A planned output, after the page, the photographs and the film: the visitor steers, on foot or in the air. Nothing of it is built yet. This note says what has to stay true until then, so that the work done now can be used for it.
+A planned output, after the page, the photographs and the film: the visitor steers, on foot or in the air. Nothing of it is built yet. On 26 December 2026 the owner gave the word for a trial with one place, the market, in Unreal on the M5: `film/site/review/unreal.md` is the brief. This note says what has to stay true until then, so that the work done now can be used for it.
 
 ## Why the same model will serve
 
@@ -35,7 +35,7 @@ The town is one model, in metres, on one grid (`grid.py`), with every building a
 
 ## How it would go in Unreal
 
-A sketch for the day the owner says yes. **Not started, and not tried.** Points marked * are to be checked against Epic's own documentation first.
+**Being tried now with the market alone** (`film/site/review/unreal.md`). Points marked * are to be checked against Epic's own documentation first.
 
 1. **Out of Blender.** One file for each building, street and room, in USD or glTF, one metre to one metre, each with its place on the grid. A small script does it from the town's own collections, so that a new town can be sent again in one go.
 2. **Shape.** The buildings go in at full weight, for Nanite to thin as you walk away*. Glass, water, cloth and leaves need settings of their own or another way of drawing*.

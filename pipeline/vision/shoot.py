@@ -131,7 +131,8 @@ def still(scene, sites, line, out):
     done = out / f"{name}.png"
     if done.exists():
         return
-    quality(scene, int(width), int(samples))
+    # shape: height over width, for a picture that has to lie over an old print.
+    quality(scene, int(width), int(samples), round(int(width) * spec["shape"] / 2) * 2 if "shape" in spec else None)
     light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"), air=spec.get("air", 1.0))
     show(key, spec.get("name", ""))
     lamps(scene, spec.get("lamps", 0.0))
@@ -303,7 +304,7 @@ def moving_one(scene, sites, name, spec, out):
         if done.exists():
             continue
         o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
-        o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, 0, c[13]
+        o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, spec.get("slide", 0.0) / wide, c[13]
         focus(o, spec)
         scene.frame_set(1 + round(t * 24))
         light_file, deep_file = folder / f"c{i:02d}.exr", folder / f"z{i:02d}.exr"
