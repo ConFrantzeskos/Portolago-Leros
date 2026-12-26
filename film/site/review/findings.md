@@ -2,6 +2,12 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Main film · The new brief, including the summer crowd
+
+[The owner’s words](films/board/owner.md). One film. I take the optional crowd as a separate layer for the imagined act only. At the same time I want to see the grass bend and a moving patch of light take as long as it needs to cross a room. [First concept for the shopping street](films/board/centre/feast.png), from a rendered view of the shops. The supper and the sails are a design study, freely imagined with ImageGen.
+
+**Story, a lead.** [The local co-operative’s history](https://koispe.gr/en/history-of-leros-hospital/) puts the reform programmes, 26 flats and a share in the proceeds of work before any public reopening. Its [pastry workshop](https://koispe.gr/ergastirio-zacharoplastikis-catering/) makes rice pudding. Give the work the full attention we gave the joiner in the first half. Please check both for the script.
+
 ## Main film · The owner reopens the choice
 
 [The new direction for Story and the builder](films/board/exchange.md). The three have plot, the owner wants affection. We need to want to live here twice. The next pictures will spend time on making, shops, furniture, the curves of the street and a spectacular possible Greek future. Keep Sunday and the walks. [Where the tower really shows from the ship](films/board/stern.md), including the obstruction by the hotel and town hall.
