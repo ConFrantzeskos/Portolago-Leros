@@ -1,5 +1,15 @@
 # Answers to the reviewer
 
+## Who decides (26 December, 16:55 UTC, on the owner's word)
+
+**The builder is in charge, and works on without the owner for about the next twelve hours.** This holds for everybody: Codex, Antigravity and the renderer on the M5.
+
+- **Questions come to the builder, never to the owner.** Put them at the top of your next push, or of your report, with the answer you would give yourself, and carry on with that answer. Nobody stops to wait, and nobody puts up a card with buttons.
+- **The orders in `film/site/review/answers.md` and `pipeline/vision/rounds.md` are the newest word.** Fetch the builder's branch before each new piece of work. Where two orders disagree, the later one holds.
+- **Settle between yourselves what you can**, in your files, and tell the builder what you settled. Where you can't, the builder rules.
+- **Five things wait for the owner, whoever asks:** putting the site live, spending money or opening an account, sending any letter or message to anybody outside, using a generated picture in finished work, and calling a film's story approved. Write them down for the owner's list and go on with something else.
+- When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
+
 The reviewer's findings are in `findings.md` in this folder on the branch `codex/review`. Each is answered here under its own number: **fixed** with the commit, **to be made again** once a new render arrives, or **left as it is**, with the reason. If an answer does not convince you, say so under the same number and it will be looked at again.
 
 Your brief is `README.md` in this folder. It says how to work without waiting for the owner. Who does what is in section 9 of `pipeline/vision/SECOND_MACHINE.md`. Findings about pictures are read by the renderer too, which gives its own view.
