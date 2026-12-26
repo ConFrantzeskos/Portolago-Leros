@@ -17,7 +17,7 @@ SINCE = "2026-12-26T15:40+00:00"
 LATER = {
     "2026-12-26T18:49+00:00": "gonia-mansion gonia-mansion-front gonia-porch gonia-arcade gonia-customs gonia-balcony gonia-shutter "      # the Casa Rossa and the unmarried officers' house
                               "story-lepida story-promenade story-arcade",                                                               # the sky beside a low sun; the hotel portico's ceiling
-    "2026-12-26T20:08+00:00": "school-* story-school palazzine-* story-flats workers-* story-door-worker "         # the school's colours, drum and arches; white frames; ribbed stair guards
+    "2026-12-26T20:04+00:00": "school-* story-school palazzine-* story-flats workers-* story-door-worker "         # the school's colours, drum and arches; white frames; ribbed stair guards
                               "hotel-lobby hotel-desk church-altar church-rail church-nave church-entrance",                                 # the reception desk; the church's marble
 }
 
