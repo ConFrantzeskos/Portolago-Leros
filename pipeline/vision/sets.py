@@ -24,32 +24,27 @@ CEILING_A = 4.60           # the living room of the type A villas, from its shee
 TIP = [24.598, 2.684, 1.402]   # the lit end of the cigarette, in the villa's own metres
 
 
-class Shelf:
-    """Lets the shop's crates be built into a Kit, turned and moved to where they stand."""
+class Shelf(shops.Store):
+    """Lets the shop's crates be built into a Kit, turned and moved to where they stand. The boards go in as they come, with their edges eased. The fruit is gathered
+    first, because the shop settles it once it lies in the crate, and goes in with put()."""
 
     def __init__(self, kit, looks, place):
+        super().__init__((0, 0, 0), (1, 0, 0), (0, 1, 0))
         self.k, self.looks, self.place = kit, looks, place
 
-    def add(self, v, f, look, smooth=False):
-        self.k.add([(self.place @ Vector(p))[:] for p in v], f, self.looks[look])
-
     def box(self, x0, x1, y0, y1, z0, z1, look):
-        self.k.box(x0, x1, y0, y1, z0, z1, self.looks[look], 0.002, self.place)
+        self.k.box(x0, x1, y0, y1, z0, z1, self.looks[look], 0.002 if look != "nail" else 0, self.place)
 
-    def ball(self, x, y, z, r, look, flat=1.0, long=1.0, turn=0.0):
-        v, f = [], []
-        n, m = 14, 8
-        for j in range(m + 1):
-            a = pi * j / m
-            for i in range(n):
-                b = 2 * pi * i / n
-                p = Vector((r * sin(a) * cos(b) * long, r * sin(a) * sin(b), r * cos(a) * flat))
-                p.rotate(Matrix.Rotation(turn, 3, "Z"))
-                v.append((p.x + x, p.y + y, p.z + z))
-        for j in range(m):
-            for i in range(n):
-                f.append((j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n))
-        self.add(v, f, look, True)
+    def put(self):
+        if not self.n:
+            return
+        v, by = np.concatenate(self.v), {}
+        for face, m in zip(self.f, self.m):
+            by.setdefault(m, []).append(face)
+        for m, faces in by.items():
+            used = sorted({i for q in faces for i in q})
+            at = {i: k for k, i in enumerate(used)}
+            self.k.add([(self.place @ Vector(v[i]))[:] for i in used], [tuple(at[i] for i in q) for q in faces], self.looks[self.slots[m]])
 
 
 def looks():
@@ -247,7 +242,9 @@ def ring(scene, matrix):
         return c, life.Kit()
 
     def fruit(k, kind, x, y, z, turn):
-        shops.crate(Shelf(k, m, at(x, y, z, turn)), r, 0, 0, 0, kind)
+        shelf = Shelf(k, m, at(x, y, z, turn))
+        shops.crate(shelf, r, 0, 0, 0, kind)
+        shelf.put()
 
     # 1938: a market morning.
     c, k = year("lago-14")
