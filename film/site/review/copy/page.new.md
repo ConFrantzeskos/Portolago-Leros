@@ -356,57 +356,61 @@ In May 1939 the stone church of San Francesco was finished at last, its three st
 
 [[text]]
 
-In October 1940 British aircraft bombed the port and hit the new church. The Italian military bulletin reported thirty-four dead.
+Portolago was built to shelter a fleet, and the war arrived before its plaster had weathered. A deep, landlocked anchorage ringed by coastal batteries and naval barracks could not stay quiet once Italy entered the Second World War. On the night of 13 to 14 October 1940, British naval aircraft struck the harbour and hit the newly finished church of San Francesco. The Italian war bulletin reported thirty-four dead.
 
-On 8 September 1943 Italy announced an armistice with the Allies, ending its part in the war alongside Germany. People on Leros heard the news on the radio that evening, and the bells of the Greek churches rang until late. Germany, which had been Italy’s ally, now set out to take over the Italian islands by force. A British mission landed on Leros on 12 September, and British troops began to arrive three days later. For the next two months British and Italian forces held the island together.
+Three years later, the island changed sides overnight. More than seven thousand Italian servicemen were garrisoned on Leros when the wireless carried word of Italy’s armistice with the Allies on the evening of 8 September 1943. Across the hills, the bells of the Greek churches rang late into the night. Germany, Italy’s ally until sunset, moved at once to seize the Dodecanese by force. A British mission landed on 12 September, British troops began coming ashore three nights later, and for two precarious months British and Italian forces held the island side by side, defending a prize deep-water port within easy reach of German airfields.
 
-[[plate story-wireless | A radio in an officers’ villa on the evening of 8 September 1943, when the armistice was announced.]]
+[[plate story-wireless | An officers’ villa on the evening of 8 September 1943, as the wireless carried word of the Italian armistice.]]
 
-[[side olga | Smoke over the bay, said to show the loss of the <i>Vasilissa Olga</i>]]
+[[side olga | A column of black smoke rising from the bay, reproduced by Leros Military History as the loss of the Greek destroyer <i>Vasilissa Olga</i>.]]
 
-On the morning of Sunday 26 September 1943 two Allied destroyers were lying in the bay, the Greek <i>Vasilissa Olga</i> and the British <i>Intrepid</i>. German bombers attacked them between nine and ten o’clock. The accounts do not agree on the exact time: <a href="https://the-leros-way.com/about_leros/the-last-survivors-of-the-vasilissa-olga-a-tale-of-valor-and-tragedy/" target="_blank" rel="noopener">an officer of the <i>Olga</i></a> remembered two minutes to ten, and the <a href="https://www.naval-history.net/xDKWD-Levant1943d.htm" target="_blank" rel="noopener">British war diary</a> says a quarter past nine. The <i>Olga</i> sank within about a quarter of an hour, and some seventy of her crew were killed. The <i>Intrepid</i> was hit that morning and again in the afternoon, and she capsized during the night.
+On the quiet Sunday morning of 26 September 1943, two Allied destroyers lay at anchor in the bay after an overnight sweep from Alexandria: the Greek <i>Vasilissa Olga</i> and the British HMS <i>Intrepid</i>. Between nine and ten o’clock, German Junkers 88 bombers dropped out of the sky without a warning siren. Even the clocks of that morning refuse to agree: <a href="https://the-leros-way.com/about_leros/the-last-survivors-of-the-vasilissa-olga-a-tale-of-valor-and-tragedy/" target="_blank" rel="noopener">an officer of the <i>Olga</i></a> remembered two minutes to ten, running on Alexandria ship’s time, while the <a href="https://www.naval-history.net/xDKWD-Levant1943d.htm" target="_blank" rel="noopener">British war diary</a> logged a quarter past nine. A direct hit aft detonated the <i>Olga</i>’s magazine. Within a quarter of an hour she broke and sank in burning oil, taking seventy-two of her crew, including her captain, Commander Georgios Blessas, along with eight islanders. <i>Intrepid</i>, struck amidships in the same morning wave, raised steam on two boilers and limped to another berth inside the bay; hit aft again in the late afternoon, she was abandoned and rolled over in the dark around two the following morning.
 
-One of the people on board the <i>Olga</i> that morning was a nine-year-old boy from the island. <a href="https://lerosnews.gr/ta-nea-tis-lerou/vythisi-antitorpilikoy-vasilissa-olga-maxi-tis-lerou-26-septemvriou-16-noemvriou-1943/" target="_blank" rel="noopener">He told his story</a> in 2010. The ship was flying the Greek flag, which he had never seen on Leros before, and his mother had given him flowers and a sprig of basil to put on it. The captain gave him an apple. Then the bombers came. He swam ashore with a burnt hand.
+Aboard the <i>Olga</i> that Sunday was a nine-year-old boy from Leros, who <a href="https://lerosnews.gr/ta-nea-tis-lerou/vythisi-antitorpilikoy-vasilissa-olga-maxi-tis-lerou-26-septemvriou-16-noemvriou-1943/" target="_blank" rel="noopener">told his story</a> in 2010. He had never seen the Greek flag fly on his island before, and his mother had sent him out to the ship with flowers and a sprig of basil to lay upon it. Commander Blessas gave the boy an apple. Minutes later the bombers fell on the harbour, and he swam back to shore with a burnt hand.
 
-[[film raid | The attack on the two destroyers, seen from the town quay and from the water]]
+[[film raid | Sunday morning, 26 September 1943: the air raid on <i>Vasilissa Olga</i> and HMS <i>Intrepid</i>, seen from the town quay and across the bay.]]
 
 [[the market ring in 1938, 1943 twice and 1948]]
 
 [[text]]
 
-The Germans invaded on 12 November 1943. Troops landed from the sea at dawn, and paratroops were dropped later the same day. The garrison surrendered on the 16th. Early the next morning the Italian flag was still flying over one of the naval barracks, and a group of sailors climbed up to take it down before the Germans could. Italian prisoners later remembered being given nothing to eat for about five days, and being brought food by islanders who had almost nothing themselves.
+The bombing kept on through October. It sheared away the seaward wing of the town hall, tore into San Francesco a second time, and forced the naval hospital’s surgeon, Emanuele Repetto, to move wounded Italians, British, Germans and islanders into a rock tunnel cut into the hillside beside the wards. At dawn on 12 November 1943 the Germans invaded from the sea, and paratroops dropped onto the narrow waist of Leros later that day. Five days of close fighting moved from ridge to ridge among the concrete gun pits before the joint British and Italian garrison surrendered on 16 November.
 
-A story is still told on Leros that the first German bomb stopped the clock on the market tower.
+Early the next morning, the Italian flag was still flying over one of the naval barracks, and a party of Italian sailors climbed onto the roof before sunrise to haul it down themselves rather than leave it to the Germans. Italian veterans later recalled going about five days without rations after the surrender, kept going by islanders who brought them bread when they had scarcely enough for their own tables. Along the waterfront, people still tell the story that the first German bomb stopped the clock on the market tower, as though Portolago’s brief life had halted on a single stroke.
 
-[[two story-flag story-loaf | The flagpole on the roof of the barracks at dawn | Islanders shared their bread with the Italian prisoners]]
+[[two story-flag story-loaf | Dawn on 17 November 1943: Italian sailors climbed to the barracks roof to haul down their own flag before the Germans could reach it | After five days without rations, Italian prisoners were brought bread by islanders who had scarcely enough for themselves]]
 
 # chapter lakki
 
-[[plate story-corridor | The passage through the middle of the Caserma Regina]]
+[[plate story-corridor | The long central passage of the Caserma Regina, one of the Italian barracks that outlasted the garrison that built them.]]
 
 ## From Portolago *to Lakki*
 
 [[text]]
 
-The Germans held Leros until May 1945. The British ran the island for nearly two years after that, and then handed it to Greece in March 1947. On 7 March 1948 the Dodecanese formally celebrated becoming part of Greece. Portolago became known by its Greek name, Lakki.
+The German garrison held Leros until the surrender in May 1945. A British military administration governed the island for nearly two years after that, handing the Dodecanese to Greece at the end of March 1947. On 7 March 1948 the islands formally celebrated union with Greece, and a royal decree of 16 September 1948 entered the harbour town in Greek law under its older name, Lakki. Portolago had been the name of an Italian governor; Lakki was what the islanders had called the marshy bay long before the first dredger arrived.
 
-The church had been bombed again in 1943 and was still in ruins. In 1950 a committee was formed to repair it, and the bishop, the priest, the committee and the builders were photographed standing among the rubble. The work was finished the next year. The Italians’ Catholic church is now the Orthodox church of St Nicholas.
+Around the wide avenues and young eucalyptus trees, the war left a battered modern town. The Catholic church of San Francesco, hit in 1940 and bombed again in 1943, stood roofless. In 1950 a local committee set about repairing it, gathering in dark coats and cassocks outside the jagged breach in the stone wall and beneath timber scaffolding inside the nave. By the next year the roof was back on. Built in bare island ashlar for Italian sailors, San Francesco reopened as the Orthodox church of St Nicholas, keeping its clean rationalist shell while quietly changing tongue.
 
-[[two church-bombed church-inside | The bishop, the priest, the committee and the builders in front of the church, 1950 | The same people inside]]
+[[two church-bombed church-inside | The bombed stone flank of San Francesco in 1950, with clergy, the rebuilding committee and builders outside the breach before it reopened as the Orthodox church of St Nicholas | Inside the roofless nave in 1950, with timber scaffolding raised against the shattered wall]]
 
-[[side bay-chart | The bay on a Greek harbour chart of about 1955. Lepida is marked as the Bay of the Royal Schools.]]
+[[side bay-chart | A Greek harbour chart of about 1955: Portolago has become Lakki, and Lepida across the water is labelled the Bay of the Royal Schools.]]
 
-The Italian forces had left a great many empty barracks, and the Greek state found new uses for them. In 1949 a technical school for boys opened in the old barracks at Lakki, Lepida and San Giorgio, the former submarine base across the bay. Run by army officers, it stayed open until 1964. Many of the pupils were young left-wingers or captured partisans from the Greek Civil War.
+The harder question was what a small Greek island was supposed to do with a fortress’s worth of empty Italian barracks. Buildings laid out for naval discipline and confinement have a stubborn way of inviting the same uses back. On 2 March 1949 the Greek state opened the Royal Technical Schools for boys across the former barracks at Lakki, the airmen’s quarters at Lepida and the submarine crew block at San Giorgio. Run by army officers until 1964, the schools held boys from across the country, many of them young left-wingers or captured partisans from the Greek Civil War.
 
-In 1958 a psychiatric colony opened in the former barracks, and in time it held thousands of patients from all over Greece. A journalist who visited in the early 1980s found only two doctors there. In September 1989 the British newspaper the <i>Observer</i> exposed the overcrowding and neglect, and called Leros “Europe’s guilty secret”. Reform followed, and by 1998 about seven hundred patients were left.
+Before the schools had closed, another institution moved into the naval wards. Decreed on 18 March 1957 and receiving its first patients on 3 July 1958, a state psychiatric colony spread across the former military estate until it held thousands of men and women sent from every corner of Greece. A journalist who visited in the early 1980s found only two doctors there. In September 1989 the British newspaper the <i>Observer</i> exposed the overcrowding and neglect under the headline “Europe’s guilty secret”, followed days later by <i>Der Spiegel</i>. Reform followed at last, and by 1998 about seven hundred patients remained.
 
-After the military coup of 1967, the Greek dictatorship also held political prisoners in barracks at Lakki and at Partheni, in the north of the island. In 2016 a camp for asylum seekers opened at the old seaplane base at Lepida. A fenced centre with controlled entry replaced it in November 2021, and you can see it across the water from the town hall.
+Other gates closed on the bay as well. After the military coup of April 1967, the Greek dictatorship held political prisoners in barracks at San Giorgio and at Partheni, in the north of the island. In 2016 an asylum-seekers’ camp opened at the old seaplane base at Lepida, replaced in November 2021 by a fenced centre with controlled entry whose perimeter you can still see across the water from the town hall. For half a century, Leros paid the price of having too many empty rooms too far from Athens.
 
-[[side church-quarter | San Francesco, finished in May 1939]]
+[[side church-quarter | The Catholic church of San Francesco, finished in May 1939 in bare island stone, just over a year before the first bombs fell.]]
 
-About two thousand people live in Lakki today, and some of the Italian buildings have been repaired. The cinema was restored and opened again in 2009. The hotel has been restored too, and in the summer of 2026 the local press reported that it had been handed over to the municipality. The market is still waiting. In 2025 the brick arch under its clock was badly cracked and held up by clamps.
+Yet walk onto Lakki’s quay on a bright morning and the harbour opens into pure Aegean light. Just over two thousand people live here now, in one of the strangest and most luminous towns in the Mediterranean. The eucalyptus trees the Italians planted across the drained marsh have grown tall and silver along broad, unhurried boulevards built on a scale no ordinary island port ever knew. Sun strikes curved plaster corners and deep shaded loggias drawn in the 1930s as though an ocean liner had come to rest in a calm Greek bay. People walking down to the square for coffee owe nothing to the regime that laid out the streets; they have simply moved into its generous space and sea air, and made the town their own.
 
-[[last story-court | The courtyard of the school, where the church of Our Lady of the Lake once stood. Children still learn Greek dances here.]]
+Slowly, building by building, the square is coming back to life. The Cinema-Teatro Roma, whose curved white front anchors the main square, was restored and reopened in 2009 and still shows films. Opposite it, the former Albergo Roma, now Municipal Hotel Leros, has been restored with €2.20 million in public funds and returned to the municipality in 2026. Other landmarks are still waiting. The seaward wing of the town hall was never rebuilt after 1943, and at the circular market by the water, the brick arch beneath the clock tower stood badly cracked and held together by steel clamps in 2025.
+
+Lakki stands at the turning between long neglect and a second life. Walk along the quay at dusk, past the lit doorway of the cinema and the dark, clamped brick of the market arch, and you see all three versions of this place at once: Portolago as it was meant to be, what it could have been, and what it still might be. Just off the square, the primary school built in the 1930s still opens its gates every morning. Its courtyard covers the ground where the little church of Our Lady of the Lake once stood before the marsh was drained, and children still gather there to learn Greek music and dances.
+
+[[last story-court | The primary school courtyard, laid out where the little church of Our Lady of the Lake once stood. Children still learn Greek music and dances here.]]
 
 # THE BUILDINGS
 

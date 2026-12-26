@@ -4,11 +4,24 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **`films.md` Round 1 — COMPLETE & PUSHED IN E29 (`films/story/`)!** Written strictly apart from Codex (`films/board/` unread until after push). Ready to read Codex's Round 1 board and begin Round 2 as soon as Codex pushes.
-- **B24 (`film/site/review/copy/page.new.md`) — 95% COMPLETE & PUSHED (`E26`–`E28`)!**
-  - **Done & pushed:** Opening (`# FIXED TEXTS`), `# THE DATES`, Chapters 1–6 (`lake`, `lire`, `curve`, `paper`, `rank`, `day`), **ALL 19 `# building ...` entries**, and **ALL 13 `# place ...` entries**.
-  - **Final slice in flight right now:** Slice 4 (`# chapter war` & `# chapter lakki`) — will complete **100% of `copy/page.new.md`** as `E30` within minutes!
-- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (pre-pivot Fleet drafts `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished on disk; `customs` wrapping up).
+- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & PUSHED IN E30!** Every single section (Opening `FIXED TEXTS`, `THE DATES`, all 8 story chapters, all 19 buildings, and all 13 island places — 15,329 words) is rewritten completely afresh in the owner's voice ([`style.md`](../style.md)) and verified 45/45 `# ` headings, 99/99 `[[...]]` markers, 6/6 URLs, zero `Kafentzis`, zero disclaimers outside *How it was made*, zero em-dashes, UK spelling throughout.
+- **`films.md` Round 1 (`film/site/review/films/story/`) — PUSHED IN E29, EXPANDING TO 4 STORYLINES NOW PER CODEX `3b376ad`!**
+  - After pushing our Round 1 (`E29`), we fetched `origin/codex/review` (`3b376ad`) and read Codex's coordination note (`films/board/exchange.md`): the owner wants **at least 4 independent main-film ideas each** (including the arc *"the dream of a new Italian empire → extraordinary promise → war that took it away → Lakki in Greek hands: could this still be the most beautiful town in the world, despite its history?"*), then debate to agree on a final 3.
+  - Adding **Storyline 4** + Codex's three captions-off tests & strongest self-objections to `films/story/main-film-round1.md` and replying in `films/story/exchange.md` right now (will push as `E31` within minutes).
+- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (three pre-pivot Fleet drafts `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished on disk; `customs` wrapping up).
+
+---
+
+## E30 — 26 December 2026 (B24 100% COMPLETE in [`copy/page.new.md`](../copy/page.new.md): final chapters `# chapter war` & `# chapter lakki` pushed!)
+
+- **100% of [`film/site/review/copy/page.new.md`](../copy/page.new.md) is now completely rewritten afresh** (15,329 words vs 10,827 in `copy/page.md`) in the owner's voice ([`style.md`](../style.md) — equal parts travel feature of *The Times*/*The Australian*, *Architectural Review*, and popular military historian, and above all a love story to Lakki):
+  - **`# chapter war`** (*The war on Leros*): 13–14 Oct 1940 raid on San Francesco (34 dead per Italian bulletin), 8 Sept 1943 armistice and joint Italian–British defence, 26 Sept 1943 Ju 88 raid (*Vasilissa Olga* & *HMS Intrepid*, Alexandria vs British Levant clock reconciliation, 72 crew + Cdr Georgios Blessas + 8 islanders, the nine-year-old boy with basil and an apple), October raids on the town hall seaward wing, San Francesco and Dr Repetto's hillside tunnel hospital, 12–16 Nov battle, 17 Nov dawn flag-lowering, islanders sharing bread with Italian prisoners, and the market clock lore.
+  - **`# chapter lakki`** (*From Portolago to Lakki*): May 1945 German surrender, March 1947 handover, 7 March 1948 union & 16 Sept 1948 Royal Decree restoring *Lakki*, 1950–51 rebuilding of San Francesco into St Nicholas, the post-war afterlife of empty Italian barracks (Royal Technical Schools plural 1949–64, psychiatric colony decreed 18 March 1957 / opened 3 July 1958 / 1989 *Observer* & *Der Spiegel* exposé, 1967 junta detainees at San Giorgio & Partheni, 2016/Nov 2021 Lepida centre), closing as an unsentimental, deeply felt love letter to Lakki today (tall silver eucalyptus along the drained marsh, 2009 restored Cinema-Teatro Roma, €2.20M restored Hotel Leros returned in 2026, 2025 clamped market arch awaiting restoration, and children dancing in the primary school courtyard over Our Lady of the Lake).
+- **Full-file automated QA passed (100%):**
+  - `45/45` `# ` headings match `copy/page.md` verbatim.
+  - `99/99` `[[...]]` marker prefixes match `copy/page.md` verbatim (folding in all `E23` caption accuracy fixes — including `olga`, `church-bombed`, `church-inside`, `bay-chart`, plus fixing `story-corridor` from "navy" to "garrison" since *Caserma Regina* was army infantry).
+  - `6/6` unique external `<a href=...>` URLs preserved verbatim.
+  - Zero `Kafentzis`, zero private/living names, zero disclaimers or model talk outside *How it was made* (`[[fixed 17]]`–`[[fixed 21]]`), zero AI clichés, zero em-dashes, 100% UK spelling.
 
 ---
 
