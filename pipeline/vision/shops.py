@@ -1075,8 +1075,9 @@ def furnish(st, r, kind, x0, x1, y1, z, top, windows, sign=True, y0=0.06):
     for i in range(n):
         y = y0 + deep * ((0.34, 0.68)[i] if n == 2 else 0.45)
         for x in ((x0 + x1) / 2,) if wide < 4.4 else (x0 + wide * 0.28, x0 + wide * 0.72):
-            globe(st, x, y, top, max(0.35, high - 2.75))
-            lamps.append((x, y, top - max(0.35, high - 2.75) - 0.15))
+            drop = max(0.35, high - 3.10)          # clear of the name over the shelves, seen from the street
+            globe(st, x, y, top, drop)
+            lamps.append((x, y, top - drop - 0.15))
     return lamps
 
 

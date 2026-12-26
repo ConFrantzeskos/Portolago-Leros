@@ -74,6 +74,9 @@ VIEWS = dict(
     corner=dict(at=(41.2, 17.6, 1.75), to=(35.0, 25.0, 2.1), lens=35, day="1939-03-21", hour=8.4),
     window=dict(at=(30.8, 14.6, 1.72), to=(27.2, 20.0, 6.0), lens=50, day="1939-03-21", hour=9.0),
     portico=dict(at=(37.9, 43.4, 1.75), to=(37.4, 26.0, 1.95), lens=28, day="1939-03-21", hour=8.4, stops=0.9),
+    # Seven in the morning in early March: the sun comes in low under the portico and reaches along the floor.
+    letters=dict(at=(36.30, 42.45, 1.50), to=(35.88, 38.0, 1.38), lens=35, day="1939-03-05", hour=7.9, sky="clear low", focus=(2.8, 1.85), trim=0.15),
+    bicycle=dict(at=(37.60, 43.25, 1.42), to=(36.05, 36.0, 1.45), lens=32, day="1939-03-05", hour=7.9, sky="clear low", focus=(4.0, 3.3), trim=0.15),
     door=dict(at=(39.2, 21.4, 1.75), to=(34.6, 25.3, 1.80), lens=40, day="1939-03-21", hour=8.4, stops=0.7),
     court=dict(at=(26.9, 37.3, 1.75), to=(18.4, 31.2, 3.9), lens=24, day="1939-04-30", hour=11.0, stops=0.3),
     hall=dict(at=(17.35, 25.35, 1.75), to=(17.75, 30.6, 2.35), lens=22, day="1939-03-21", hour=12.0, stops=4.3),

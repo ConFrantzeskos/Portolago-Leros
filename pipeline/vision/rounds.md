@@ -23,6 +23,10 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 
 `farm.py` now writes `towns.csv` beside the pictures: which town each run drew from, and from which commit. `pack.py` reads it, so a picture drawn late from an old town stays off the page by itself. There is nothing for you to do; keep the file.
 
+**Two new views of the town hall, `letters` and `bicycle`,** with a real lens: `farm.py` now takes `focus` from a view. They need the new town (the bicycle is in `dress.py`). Take them first among the page's pictures, `scale=2 samples=512`: they are to be the best pictures of the whole set. The reason is in `standards/camera.md`, "The close picture". More of the kind follow, one to each building.
+
+The globes in the shops hang 35 cm higher where the ceiling allows, so that the name over the shelves can be read from the street (`querini-4-round-corner`, DROGHERIA).
+
 ## The settings are settled (26 December, 18:05 UTC)
 
 Good work on the test, and thank you for looking at the crops blind. Your answers stand:

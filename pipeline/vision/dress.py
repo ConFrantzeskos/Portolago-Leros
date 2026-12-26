@@ -258,6 +258,10 @@ def cafe(top, group, put, held):
 
 def morning(top, group):
     """The shops of Via Querini that stand open put some of their stock before the door (see shops.outside)."""
+    if "townhall" in sites:
+        # A lady's bicycle against the wall of the portico, between the letter box and the first window.
+        m = sites["townhall"]["matrix"]
+        put(held(life.bicycle(True, "39463c", -28, 9, None)), group, *spot("townhall", 35.888, 39.45, 0.274), atan2(m[1][0], m[0][0]) - pi / 2)
     import shops
     for o in [o for o in bpy.data.objects if o.get("trade")]:
         m = o.matrix_world.copy()

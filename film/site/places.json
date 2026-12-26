@@ -233,6 +233,8 @@
         {"view": "corner", "alt": "The rounded corner of the arcade"},
         {"view": "door", "alt": "A doorway under the arcade"},
         {"view": "window", "alt": "A strip window and the red line below it"},
+        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter"},
+        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall"},
         {"view": "lane", "alt": "The back of the building from the lane"},
         {"view": "air", "alt": "The town hall from above, with both wings"}
       ],

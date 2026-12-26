@@ -10,6 +10,18 @@
 - Don't move a camera that has a source: a view that repeats an old photograph stays where that photographer stood.
 - Finished pictures are 3840 wide, finished clips likewise (`rounds.md` has the settings). A draft is never shown as finished.
 
+## The close picture
+
+The town hall's letter box (`townhall`, views `letters` and `bicycle`) came nearer to a photograph than anything of ours but the reeds. What made it:
+
+- **One thing within two metres that you could touch**, sharp to its screws, with its own thickness and wear. The building falls away behind it, out of focus but still telling you where you are.
+- An open lens: f/2.8 to f/4, 35 to 45 mm, focused by the metre (`focus=(f-number, metres)` in a view).
+- **Light from one side only,** low, reaching along a floor. Most of the picture is in shade.
+- The shade is neutral. Gold belongs where the sun touches. No warmth is added in the print.
+- A bicycle, a chair or a broom leans on something. Nothing stands by itself in the middle of a floor.
+
+Every building gets one. It is drawn at 512 samples, since a blurred background shows noise first.
+
 ## What makes a set
 
 Each building gets its front, one side at a slant, one detail that you could touch, and one room, at the hour that suits it. No two pictures side by side with the same lens, height and light.
