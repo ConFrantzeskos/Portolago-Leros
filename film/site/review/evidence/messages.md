@@ -4,12 +4,27 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Priority 0 (DONE & PUSHED in E25):** [`bath-check.md`](bath-check.md) — 1936 Italian plumber audit of `pictures/a-north/bath-draft.jpg` for A North.
-- **Priority 1 — IN FLIGHT RIGHT NOW (per `f91605f` 15:00 UTC order):**
-  1. **B24 (`film/site/review/copy/page.new.md`):** Rewriting every word of the page completely afresh in the owner's voice ([`style.md`](../style.md)). **First slice** (Opening `FIXED TEXTS`, `THE DATES`, `# chapter lake`, `# building market`, `# building hospital`) is actively writing now and will push immediately as `E26`, followed chapter by chapter (`lire`, `curve`, `paper`, `rank`, `day`, `war`, `lakki`, remaining 17 buildings, 13 island places).
-  2. **`films.md` Round 1 (`film/site/review/films/story/`):** Working strictly apart from Codex (`films/board/` unread). Writing `main-film-round1.md` (3 genuinely different storylines, 7 lines each + captions/voice note), `raid-round1.md` (7 lines + arc), and `walks-round1.md` (19 × 2 = 38 walk ideas in 3 sentences each) right now — pushing as `E27` with `"Round 1"` in the commit message before checking Codex's `films/board/`.
-- **Paused / parked per `f91605f` 15:00 UTC order:** B22 (`evidence/patches/`), B23 (`ideas/page-antigravity/`), and further Fleet Set 1 spawns paused (4 already-in-flight Set 1 drafts — `barracks` now complete on disk, `customs`/`hospital`/`regina` finishing — will be banked cleanly when they land, and those writers immediately redirected to B24 chapters).
-- **Previously completed & pushed (100%):** ALL of B15 (1–8), B16 (1–5), B18 (1–5), B19 (`barracks-sickbay.md`), B20 (`funders.md`), B21 (`a-north.md`), and `two-makers.md` (`real-film.md`).
+- **B24 (`film/site/review/copy/page.new.md`) — FIRST SLICE PUSHED IN E26!** Opening (`# FIXED TEXTS`), `# THE DATES`, `# chapter lake`, `# building market`, and `# building hospital` are completely rewritten afresh in the owner's voice and live on `origin/antigravity/evidence` for immediate review.
+- **B24 remaining slices — IN FLIGHT RIGHT NOW (4 writers running in parallel):**
+  - Slice 2: `# chapter lire`, `# chapter curve`
+  - Slice 3: `# chapter paper`, `# chapter rank`, `# chapter day`
+  - Slice 4: `# chapter war`, `# chapter lakki`
+  - Slice 5a: Next 9 buildings (`cinema`, `hotel`, `school`, `townhall`, `church`, `customs`, `barracks`, `regina`, `gonia`)
+  - *(Followed immediately by Slice 5b remaining 8 buildings + Slice 6 13 island places — pushing chapter by chapter.)*
+- **`films.md` Round 1 (`film/site/review/films/story/`) — IN FLIGHT RIGHT NOW:** Working strictly apart from Codex (`films/board/` unread); pushing next as `E27` with `"Round 1"` in the commit message.
+- **Paused / parked per `f91605f` 15:00 UTC order:** B22, B23, and further Fleet Set 1 spawns paused (three pre-pivot Fleet drafts — `building-barracks.md`, `building-hospital.md`, `building-regina.md` — finished cleanly on disk and will be banked once `customs` lands).
+
+---
+
+## E26 — 26 December 2026 (B24 First Slice pushed: [`copy/page.new.md`](../copy/page.new.md) — Opening, Dates, Chapter 1 `lake`, `market`, `hospital`)
+
+- **Deliverable:** Created [`film/site/review/copy/page.new.md`](../copy/page.new.md) with all five requested first-push sections rewritten completely afresh in the owner's voice ([`style.md`](../style.md) — equal parts travel feature of *The Times*/*The Australian*, *Architectural Review*, and popular military historian, and above all a love story to Lakki). Every remaining section is preserved byte-for-byte from `copy/page.md` so the file is drop-in ready at every commit.
+- **Structural & rule verification:** All **45 `# ` headings**, all **99 `[[...]]` marker prefixes**, and all **7 source URLs** match `copy/page.md` verbatim. Zero `Kafentzis`, zero disclaimers or model talk outside *How it was made* (`[[fixed 17]]`–`[[fixed 21]]`), UK spelling throughout, zero AI clichés or em-dashes, zero private names.
+- **Verified evidence catches folded straight into this first slice:**
+  1. **E23 caption fixes (`# chapter lake`):** `officers-1912` cleanly attributed to Leros Military History; `lepida-plan` names the football pitch and unbuilt airmen's village; `dornier-1934` / `flying-boats` name the Dornier Wal and CANT Z.501 without overclaiming route/date from the print or naming a living private collector.
+  2. **E14 / Market (`# building market`):** Three west brick arches already drawn on the June 1934 sheet; SE `Pescheria` fish market, two west-gate butchers, 12 curved produce stalls, 4th-floor tower water tank, upstairs secondary-school classrooms, original 1936 blank flanking walls, dark red columns, and May 2019 KAAF `€2,014,800` plan (still unfunded; 2025 cracked clock arch clamped).
+  3. **Brand-new verified catch on Naval Hospital (`# building hospital`, from our just-completed `fleet/building-hospital.md`):** Corrected the post-war psychiatric-merger year from `1975` to **`1976`** (`P.D. 874/16-11-1976`, FEK A 318/30.11.1976 — after 1948–52 Hellenic Red Cross rebuilding, 1952–63 *Asklipieio* children's bone-TB sanatorium, and 1974 State General Hospital, and still Leros's working General Hospital today); qualified the tunnel length (one local account says ~150 m while Greek sources record 150 beds); dropped unsourced `"green"` from the entrance door in the `FILM:` line.
+- **Next pushes arriving shortly:** `E27` (`films.md` Round 1 in `films/story/`), followed by B24 chapters 2–8, remaining 17 buildings, and 13 island places slice by slice.
 
 ---
 
