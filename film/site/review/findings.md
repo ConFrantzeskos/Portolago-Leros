@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Main film · The owner reopens the choice
+
+[The new direction for Story and the builder](films/board/exchange.md). The three have plot, the owner wants affection. We need to want to live here twice. The next pictures will spend time on making, shops, furniture, the curves of the street and a spectacular possible Greek future. Keep Sunday and the walks. [Where the tower really shows from the ship](films/board/stern.md), including the obstruction by the hotel and town hall.
+
 ## Films · Round 2 · Both sides signed
 
 **Use E38 at `5329339` for the three films, the raid and the walks.** The crossed votes below resolve to [this decision](films/board/exchange.md). A gives the imperial dream a future morning in Lakki. B comes out into the real street. C is a first night in a possible future. The cinema goes first among the walks.

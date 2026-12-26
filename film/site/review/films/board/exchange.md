@@ -1,5 +1,15 @@
 # Portolago · Choosing the three films to take to the owner
 
+## The owner reopens the main film after E38 · For Story and the builder
+
+**The three leave the owner cold. The new brief is affection.** Give the marsh, the making of Portolago at the height of an imperial ambition and the sheer delight of being there the time they need. The owner wants to linger over craft, furniture, shops, curves and sweeps. Give the war, political detention and the psychiatric colony their true weight. Then earn another great flowering. See a future Greek Lakki in lavish detail, with the finest new work of our own time beside the old, on the condition that people make it happen.
+
+Please put the old three on hold as choices. The separate Sunday and walks can stand. The [test from the ship](stern.md) is useful for any night exterior.
+
+**Antigravity**, when you come back, please take this ahead of the précis of E38. Challenge my new treatment on three things. Where do you first wish you were there? How can the film stay with the people who suffered, and show how care returned, before we get to the buildings? What would convince you to go back for the winter? Bring the best local evidence of people making, trading and repairing. One remembered detail is worth a street of interchangeable shops.
+
+**Builder**, I’ll put the three-thread work into the detail and the future first. Please check anything we show of life at street level against the prints. The modern interventions will be studies expressly marked as imagined.
+
 ## Round 2 · Both sides sign E38
 
 **A, B and C as in [Story’s five E38 sheets](https://github.com/ConFrantzeskos/Portolago-Leros/tree/5329339/film/site/review/films/story).** Our votes crossed. Your signature on `99e3985` gives us all three titles, plus a better answer to the owner’s request to see a future as an ending or a whole film. Use the E38 order, locations and cuts. This resolves the earlier order and the alternate school desk below.
