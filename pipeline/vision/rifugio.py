@@ -177,21 +177,26 @@ def bunk(seed, looks):
                 k.turned([(0, 0.0006), (0.0032, 0.0004), (0.0036, -0.001)], nail, (x, y + j(0.003), z + 0.055 + j(0.03)), (-1 if x < 0 else 1, 0, 0), 8)
         # The sack: full in the middle, thin at the seams, pressed where somebody has lain.
         nu, nv, top, under = 30, 64, [], []
-        ph = [r.uniform(0, 6) for _ in range(5)]
+        ph = r.uniform(0, 6)
+        heaps = [(r.uniform(-0.9, 0.9), r.uniform(-0.95, 0.95), r.uniform(0.22, 0.5), r.uniform(0.07, 0.16), r.uniform(-0.010, 0.012)) for _ in range(26)]
         for i in range(nu + 1):
             u = 2 * i / nu - 1
             a, b = [], []
             for q in range(nv + 1):
                 v = 2 * q / nv - 1
                 edge = max(0.0, (1 - abs(u) ** 5) * (1 - abs(v) ** 9)) ** 0.5
-                lump = 0.010 * sin(7 * u + 5 * v + ph[0]) + 0.008 * sin(17 * v + ph[1] + 3 * u) + 0.005 * sin(23 * u + 9 * v + ph[2])
+                lump = sum(h * np.exp(-((u - p) / du) ** 2 - ((v - q_) / dv) ** 2) for p, q_, du, dv, h in heaps)          # straw lies in heaps, not in waves
                 lie = -0.022 * np.exp(-(u / 0.55) ** 2 - ((v + 0.1) / 0.6) ** 2)
-                x, y = wide / 2 + u * (wide / 2 - 0.035) * (1 - 0.02 * cos(3 * v + ph[3])), long / 2 + v * (long / 2 - 0.045)
+                x, y = wide / 2 + u * (wide / 2 - 0.035) * (1 - 0.02 * cos(3 * v + ph)), long / 2 + v * (long / 2 - 0.045)
                 a.append((x, y, z + 0.092 + edge * (0.115 + lump + lie)))
                 b.append((x, y, z + 0.091 + 0.004 * (1 - edge)))
             top.append(a)
             under.append(b)
-        k.grid(np.array(top), sack)
+        cloth = np.array(top)
+        girth = np.concatenate([np.zeros((1, nv + 1)), np.cumsum(np.linalg.norm(np.diff(cloth, axis=0), axis=2), 0)])
+        girth -= girth[nu // 2]
+        k.laid.append((k.n, np.stack([girth + 1.0, cloth[:, :, 1], cloth[:, :, 2]], -1).reshape(-1, 3)))
+        k.grid(cloth, sack)
         k.grid(np.array(under), sack, False, True)
         for s in (0, -1):
             k.tube(np.array(top)[s, ::2] + (0, 0, 0.0), 0.006, sack, 6)
@@ -542,11 +547,11 @@ def build(key="rifugio"):
     things.turned([(0.030, 0.045), (0.044, 0.010), (0.047, -0.018), (0.034, -0.046), (0.0, -0.056)], mats["lit"], (0.04, 35.5, z), n=32)
     put(things, "Furniture and fittings • Shelter fittings", 40)
 
-    sack = canvas("Straw sack", "cfc6ae", "8b909a", 0.019)
+    sack = canvas("Straw sack", "cbc2ab", "8b8f97", 0.0125, True)
     beds = [bunk(s, (pine, post, sack, black)) for s in (1, 2, 3, 4)]
     r = random.Random(1943)
     n = int((WARD[1] - WARD[0]) / 2.02)
-    rest = [arredi.folded(0.50, 0.32, 0.085, c, s) for s, c in enumerate(("6f6a60", "7a766b", "5f6257", "857b69"), 3)]
+    rest = [arredi.folded(0.50, 0.34, 0.100, c, s, True) for s, c in enumerate(("6f6a60", "7a766b", "5f6257", "857b69"), 3)]
     for o in rest:
         for q in list(o.users_collection):
             q.objects.unlink(o)
