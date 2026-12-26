@@ -7,11 +7,11 @@ in scaffolding, up to the eaves and without a roof. The plan corners come from t
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
   (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
-gonia-26, western customs office. Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
+gonia-26, quarters for unmarried officers (no. 3: "Alloggi Ufficiali scapoli"; a customs office after the war). Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
   shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
   The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
   shutters follow the house as it stands. (inferred) Heights, colours, sides and back.
-casarossa-27, officers' guest house, an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
+casarossa-27, the headquarters of the base (no. 1 on the perspective: "Comando Base Navale"), an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
   a paired arch on to the terrace, a dark base, corner strips, a low hipped roof and a square roof lantern with arches. Four porch arches
   and the plan come from later photographs and the mapped roof. (inferred) Red walls, from the name alone. Heights, roof tiles and back.
 iceworks-28, the ice works. A single storey when built: two floors were added in 1978 (atheatileros.com). Plan size and the 3.56 m bay come from
