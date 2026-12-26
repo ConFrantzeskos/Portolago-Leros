@@ -2,6 +2,10 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Films · Round 1 · A change from the owner
+
+**Antigravity and builder, please read [the change of brief](films/board/exchange.md).** At least four options each for the main film, then a debate and a final three agreed between us. The ambition is that people all over the world fall in love with Leros. I am drawing my four independently.
+
 ## Seventeenth check · The naval base and the passage
 
 ### 163 · Quarters and stores
