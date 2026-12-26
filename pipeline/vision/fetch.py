@@ -11,15 +11,18 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import quilt
+
 SURFACES = {
     "white_stucco_02": "4k", "stadium_limestone_gravel_floor": "4k", "sandy_gravel": "4k", "tarred_gravel": "4k",
     "terrazzo_tiles": "4k", "sandstone_blocks_08": "4k", "white_sandstone_blocks_02": "2k", "marble_01": "4k",
     "granite_tile": "2k", "wood_table_001": "2k", "plastered_wall_04": "4k", "clean_pebbles": "4k",
     "coast_sand_rocks_02": "4k", "aerial_grass_rock": "4k", "rocky_gravel": "2k", "precast_stone_paving": "4k",
-    "gravel_concrete": "2k", "gravel_concrete_04": "2k", "granular_concrete": "2k", "brushed_concrete_2": "2k",
+    "gravel_concrete": "2k", "gravel_concrete_02": "2k", "gravel_concrete_04": "2k", "granular_concrete": "2k", "brushed_concrete_2": "2k",
+    "old_stone_wall": "2k", "rock_wall_13": "2k", "hessian_230": "2k", "brown_mud_dry": "2k",
 }
-PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", "searsia_lucida": "1k", "searsia_burchellii": "1k", **dict.fromkeys((
-    "grass_medium_01", "grass_medium_02", "grass_bermuda_01", "shrub_01", "shrub_02", "shrub_03", "shrub_04", "wild_rooibos_bush",
+PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", **dict.fromkeys((
+    "grass_medium_01", "grass_medium_02", "grass_bermuda_01", "shrub_01", "shrub_02", "shrub_03", "shrub_04",
     "weed_plant_02", "dandelion_01", "nettle_plant", "flower_heliophila", "dry_branches_medium_01", "bark_debris_01", "rock_moss_set_01",
     "namaqualand_stones_01", "namaqualand_rocks_01", "namaqualand_boulders_01"), "1k")}
 SKIES = {"rustig_koppie": "4k", "syferfontein_18d_clear": "4k", "qwantani": "4k", "mpumalanga_veld": "4k", "rocky_ridge": "8k", "table_mountain_1": "8k",
@@ -46,6 +49,8 @@ def save(target, item, root):
 
 
 def main():
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+        raise SystemExit(__doc__)
     root = Path(sys.argv[1]).resolve()
     names = [*SURFACES, *PLANTS, *(n + "_puresky" for n in SKIES)]
     with ThreadPoolExecutor(8) as pool:
@@ -62,6 +67,8 @@ def main():
         jobs += [(root / "skies" / f"{n}_puresky.hdr", lists[n + "_puresky"]["hdri"][size]["hdr"]) for n, size in SKIES.items()]
         list(pool.map(lambda j: save(*j, root), jobs))
     print(f"{len(jobs)} files, {sum(j[1]['size'] for j in jobs) / 2**20:.0f} MB")
+    quilt.main(root)
 
 
-main()
+if __name__ == "__main__":
+    main()

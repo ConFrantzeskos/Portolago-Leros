@@ -1,9 +1,8 @@
 {
  "film": {
   "title": "Portolago",
-  "length": "6:31",
-  "video": "media/film/portolago-film.mp4",
-  "poster": "media/film/portolago-film.jpg",
+  "length": "6:51",
+  "name": "film/portolago-film",
   "alt": "Portolago from above in early sunlight, with the bay behind it"
  },
  "places": [
@@ -13,23 +12,30 @@
    "part": "town",
    "it": "Mercato di Portolago",
    "en": "Municipal market",
-   "architect": "Rodolfo Petracco, by attribution. The island’s own building record names nobody.",
+   "architect": "Attributed to Rodolfo Petracco",
    "dates": "Plan of 1934, built 1934–36",
-   "today": "Listed. In 2025 the brick arch under the clock was badly cracked and held by temporary clamps.",
+   "today": "Listed. In 2025 the brick arch under the clock was badly cracked and held up by clamps. A plan announced in 2019 would turn the building into a museum of the island’s history.",
    "text": [
-    "From the street it is a block of shops with a clock tower on the corner. Four passages lead through the shops into a round court, where sixteen columns stand on a circle eighteen metres across and the roof stops short to leave a twelve-metre opening to the sky.",
-    "The tower carries a water tank as well as the clock. Secondary-school classes were held on the upper floor."
+    "From the street the market looks like a block of shops with a clock tower at one corner. Four entrances lead through the shops into a round courtyard, about nineteen metres across. Sixteen columns stand in a circle and hold up the roof over the stalls. The roof stops short of the middle, so the centre of the courtyard is open to the sky.",
+    "The tower holds a water tank as well as the clock. The fish market was in the south-east corner, and there were two butchers’ shops beside the west entrance. Rooms on the upper floor were used as classrooms for the island’s secondary school.",
+    "The shopfronts have been altered since the 1930s. When the market was new, long stretches of the outside wall were blank, and the shop windows were tall and set between round, dark red columns. That is how it is shown here."
    ],
-   "rests": "The ground plan of 1934, two elevations from the same set, and photographs of the tower and the arches.",
-   "inferred": "One radius on the plan cannot be read for certain. Paint, fittings and planting follow photographs of several dates. The arcade on the west side was added after the first design and is included.",
+   "rests": "The ground plan and elevations of 1934, a survey of the building, and two photographs from the 1930s.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, pp. 258–259", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=284"}
+    {"text": "Martinoli and Perotti 1999, pp. 258–259", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=284"},
+    {"text": "Graziano Pellicciari, Armando Bernabiti, architetto in Dodecaneso, 2014, p. 108", "url": "https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet"},
+    {"text": "Greek archaeological register, monument 157438", "url": "https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument"},
+    {"text": "Amalie Elfallah, Society of Architectural Historians, 5 November 2025", "url": "https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/"},
+    {"text": "Leros News, 1 May 2019, on the plan for the market (in Greek)", "url": "https://lerosnews.gr/ta-nea-tis-lerou/leros-pos-tha-ginei-i-apokatastasi-tis-ypaithrias-agoras-sto-lakki/"}
    ],
    "more": {"text": "Watch the two-minute film of the market and read its essay", "url": "https://thefrant.com/ai-lab/mercato-di-portolago/"},
    "pair": {
     "caption": "The ground plan of 1934 and the same plan as built in the model.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 259"
    },
+   "pairs": [
+    {"name": "market-1936", "was": "photograph", "caption": "The market in 1936, and our model from where the photographer stood.", "credit": "Photograph: General State Archives, Leros"}
+   ],
    "map": {
     "x": 683,
     "y": 326,
@@ -39,6 +45,7 @@
    "stills": [
     {"view": "square", "alt": "The clock tower and its brick arches seen across the west square"},
     {"view": "air", "alt": "The whole market from above, with the round opening in its roof"},
+    {"view": "north-east", "alt": "The market across a clipped hedge, from the place where a photographer stood in 1936"},
     {"view": "court", "alt": "The round court and its ring of sixteen columns"},
     {"view": "oculus", "alt": "Looking up from the court through the circular opening to the clock tower"},
     {"view": "arches", "alt": "The brick arches at the foot of the clock tower"},
@@ -55,30 +62,29 @@
    "key": "cinema",
    "label": "2",
    "part": "town",
-   "it": "Cinema-Teatro",
+   "it": "Cinema-Teatro Roma",
    "en": "Cinema and theatre",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Opened October 1938",
-   "today": "Restored, and showing films again.",
+   "today": "Restored. It opened again in 2009.",
    "text": [
-    "The front takes the corner of the square in one sweep, and a thin canopy on two round columns repeats the curve lower down. Above it stands a tall, narrow portal. The portal restored in 2009 is 0.7 m lower than the one on a postcard of about 1938, so here it goes back to its first height.",
-    "Inside, a pair of curved stairs climbs out of the foyer. Governor De Vecchi opened the building with a speech from the balcony of the hotel next door."
+    "The front of the cinema turns the corner of the square in one long curve. A thin canopy on two round columns follows the same curve above the entrance, and a tall, narrow frame rises from the doors to the top of the wall.",
+    "Inside, two curved staircases lead up from the foyer to the balcony. The governor, Cesare Maria De Vecchi, opened the cinema in October 1938 with a speech from the balcony of the hotel next door."
    ],
-   "rests": "The original ground plan, a postcard of about 1938, a wartime photograph that shows the honeycomb grilles, and four photographs of 2010 to 2021 measured together against the plan.",
-   "inferred": "Every dimension indoors, along with the seats, lamps, curtains and decoration of the auditorium. The stage house, the north front and the exact shades of cream and red. The roof and the side portico were destroyed in the war and are rebuilt here.",
+   "rests": "The original ground plan, a postcard of about 1938, a wartime photograph and four recent photographs.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 250–251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=276"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
    ],
    "pair": {
-    "caption": "The original ground plan and the plan of the reconstruction.",
+    "caption": "The original ground plan and the plan of our model.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 251"
    },
    "map": {
     "x": 710,
     "y": 382,
     "pin": [26, 56],
-    "pinSmall": [22, 34]
+    "pinSmall": [19, 36]
    },
    "stills": [
     {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
@@ -103,29 +109,28 @@
    "part": "town",
    "it": "Albergo Roma",
    "en": "Hotel Roma",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Designed 1935–37, opened 21 April 1938",
-   "today": "Reported restored in July 2026.",
+   "today": "Restored. In July 2026 the local press reported that it had been handed over to the municipality.",
    "text": [
-    "Hotel and cinema share one block, and you can walk from one to the other under cover. The tower on the corner has two balconies with rounded fronts and a door set across the angle below them, three steps up.",
-    "It opened on 21 April, which the regime kept as the birthday of Rome. The press counted 19 rooms, 29 beds and six baths. There was also a billiard room."
+    "The hotel and the cinema share one block, and a covered walk connects them. The entrance is at the foot of the corner tower, up three steps, with two rounded balconies above it.",
+    "The hotel opened on 21 April 1938, the day Fascist Italy celebrated the founding of Rome. It had 19 rooms, 29 beds, six bathrooms and a billiard room."
    ],
-   "rests": "A pencil sheet of the tower rooms in the State Archives, the original ground plan, and two photographs of the late 1930s.",
-   "inferred": "The lobby stair, the partitions, the courtyard fronts, the tile patterns and all the furniture. Heights carry about 0.3 m of doubt. The segmental arches and the flat white tower of 1954–55 are left out. The bars above the tower doors are shown plain, without an emblem.",
+   "rests": "The original ground plan, a drawing of the tower rooms, and two photographs from the late 1930s.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 226–227", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=252"},
     {"text": "Martinoli and Perotti 1999, p. 251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=277"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
    ],
    "pair": {
-    "caption": "The tower rooms, drawn in pencil, and the same rooms in the reconstruction.",
+    "caption": "The tower rooms, drawn in pencil, and the same rooms in our model.",
     "credit": "Drawing: General State Archives of Greece"
    },
    "map": {
     "x": 677,
     "y": 372,
     "pin": [-6, 62],
-    "pinSmall": [-2, 38]
+    "pinSmall": [-5, 38]
    },
    "stills": [
     {"view": "square", "alt": "The corner tower of the hotel, white with two ochre fields, from the square"},
@@ -152,20 +157,20 @@
    "key": "school",
    "label": "4",
    "part": "town",
-   "it": "Scuola-asilo",
+   "it": "Scuola elementare e asilo",
    "en": "School and nursery",
-   "architect": "Rodolfo Petracco",
+   "architect": "Attributed to Rodolfo Petracco",
    "dates": "Drawings dated November 1934",
    "today": "Still a school. Children learn Greek dances in the court.",
    "text": [
-    "Five tall arches face the sea, far enough in front of the wall to make a room out of the shade. Beside them the nursery ends in a curve with three round grilles. Behind is a small ring-shaped court, open to the sky.",
-    "The Orthodox church of Panagia Limniotissa stood where the court was made. One account has it demolished for the school. Another has it taken into the upper floor."
+    "Five tall arches face the sea and shade a deep walkway in front of the classrooms. Next to them is the nursery, which has a rounded end with three round windows. The classrooms are arranged around a small open courtyard.",
+    "The school was built on the site of a Greek Orthodox church, Panagia Limniotissa, or Our Lady of the Lake. Martinoli and Perotti write that the church was demolished. Another historian, Dafni Aslanidi, writes that part of it was built into the upper floor."
    ],
-   "rests": "The sheets of November 1934: the ground floor, the first floor, the front to the sea, and the street front at 1:20.",
-   "inferred": "Dimensions that fall in the gaps between those sheets are read from photographs.",
+   "rests": "The drawings of November 1934 and photographs.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 268–270", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=294"},
-    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
+    {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+    {"text": "Hughes and Issaias 2023, p. 1250", "url": "https://doi.org/10.1080/13602365.2024.2309902"}
    ],
    "pair": {
     "caption": "The front to the sea as drawn in 1934, and as rebuilt here.",
@@ -201,15 +206,14 @@
    "part": "town",
    "it": "Municipio e Casa del Fascio",
    "en": "Town hall and Fascist party offices",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "1935–38",
-   "today": "The corner and tower stand, without the seaward wing.",
+   "today": "The corner and the tower are still standing. The wing towards the sea is gone.",
    "text": [
-    "Town hall, post office, pharmacy and party offices shared one building. An arcade runs along the pavement, and where the fronts meet a round tower rises to 13 metres.",
-    "The wing towards the sea was destroyed in the war and never rebuilt. It is back in place here, under the lettering CASA LITTORIA that the drawings give it."
+    "The town hall, the post office, a pharmacy and the offices of the Fascist Party all shared this building. An arcade runs along the pavement, and a round tower about twelve and a half metres high stands at the corner.",
+    "A second wing faced the sea, with the words CASA LITTORIA, the name for the party’s offices, in capital letters across the top. It was destroyed in the war and never rebuilt."
    ],
-   "rests": "Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.",
-   "inferred": "The lost wing is drawn only in part. Its length, one third of its south front, its west front and its rooms are worked out from what survives on the sheets. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading.",
+   "rests": "Four original drawings, a postcard, a photograph from the 1930s and an aerial view from the late 1930s.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 261", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=287"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
@@ -249,15 +253,14 @@
    "part": "town",
    "it": "Chiesa di San Francesco",
    "en": "Church of St Francis, now St Nicholas",
-   "architect": "Armando Bernabiti",
+   "architect": "Attributed to Armando Bernabiti",
    "dates": "Finished May 1939",
-   "today": "The Orthodox church of Agios Nikolaos. Street photographs show six bells.",
+   "today": "The Orthodox church of Agios Nikolaos, St Nicholas.",
    "text": [
-    "The bell tower is also the way in. Three bells hang one above another in a tall opening straight over the door, and a wall of cut stone steps back on either side.",
-    "Measured against a photograph taken soon after it was finished, the church came out about 45 cm taller than its drawings. The render and the entrance block with three openings that you see today were added later and are left out here."
+    "The church of San Francesco was built for the Italian Catholics of the town. You enter through the bell tower, a tall open frame with three bells hanging one above another over the door. The walls on either side are faced with pale cut stone.",
+    "It was finished in May 1939. British aircraft hit it in October 1940, and it was bombed again in 1943. It was repaired in 1951 and became an Orthodox church."
    ],
-   "rests": "The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939.",
-   "inferred": "Benches, floor, lamps, curtains and candlesticks, the tint of the window glass, the marble of the altar, and the rooms of the priest’s house beyond the walls shown on the foundation plan.",
+   "rests": "The original drawings, and a photograph taken soon after the church was finished.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 246–247", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=272"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
@@ -270,7 +273,7 @@
     "x": 801,
     "y": 247,
     "pin": [-46, -14],
-    "pinSmall": [-22, -10]
+    "pinSmall": [-24, -13]
    },
    "stills": [
     {"view": "quarter", "alt": "The stone bell tower and nave of San Francesco from the south-west"},
@@ -296,23 +299,22 @@
    "dates": "Drawn in 1933, opening reported on 28 November 1933",
    "today": "Still standing.",
    "text": [
-    "With the Casa del Balilla next door this was the first building of the new town. Customs, harbour office and finance guard shared it. Petracco cut off the corner and put the door where it had been, under a tiled canopy.",
-    "His drawing unfolds the three public faces into one long elevation, so folding it up again means guessing the angle. A maiolica panel on the avenue side carries the Savoy arms and the words REGIA DOGANA."
+    "The customs house and the Casa del Balilla next door were the first two buildings of the new town. Both opened in November 1933. The customs office, the harbour office and the customs police shared this one.",
+    "Petracco cut off the corner of the building and put the entrance there, under a tiled canopy. On the avenue side a panel of painted tiles shows the arms of the Italian royal family and the words REGIA DOGANA, meaning Royal Customs."
    ],
-   "rests": "The sheet “Prospetto sviluppato” at 1:100, a period photograph, a photograph of the maiolica panel, and an aerial view that one source dates to 1938 and another to 1940.",
-   "inferred": "The 45-degree corner, the depth of terrace and canopy, the north side, the colours and all the rooms. The sheet draws shutters. The photograph shows brick between the openings, and we have followed the photograph. The panel’s fasces are left out.",
+   "rests": "The original drawing of the front, a photograph of the period, a photograph of the tile panel and an aerial view.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 253", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=279"}
    ],
    "pair": {
-    "caption": "The unfolded elevation of 1933 and the same three faces in the reconstruction.",
+    "caption": "The drawing of 1933 shows all three sides in one line. Below are the same three sides of our model.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 253"
    },
    "map": {
     "x": 825,
     "y": 418,
     "pin": [-24, 48],
-    "pinSmall": [-2, 34]
+    "pinSmall": [4, 36]
    },
    "stills": [
     {"view": "corner", "alt": "The customs house from the corner, with its tiled canopy"},
@@ -340,14 +342,12 @@
    "dates": "1929",
    "today": "Known as the Poseidonio.",
    "text": [
-    "Nothing here is Rationalist. The barracks belong to the older naval base and have pointed window hoods, stepped corbels and a stone ball on either side of the main door, along a front 61 metres long.",
-    "The design gave the centre a full extra storey. The building was bombed in 1943 and repaired, and a smaller roof storey stands back from the front today. From 1949 to 1964 it was a technical school for boys, many of them young leftists or captured partisans."
+    "The sailors’ barracks belong to the naval base and are older than the town. That is why they look so different from it. The front is 61 metres long, with pointed hoods over the windows, stone brackets under the roof and a stone ball on either side of the main door.",
+    "The middle of the building originally had an extra floor. The barracks were bombed in 1943 and later repaired, and today a smaller top floor is set back from the front."
    ],
-   "rests": "The facade and second-floor sheets of 1929, the official survey of 2021, and photographs of the building as it stands.",
-   "inferred": "The colours, which are taken from the building today. The rear openings, the floors, the ground-floor rooms and all furniture. The windows of the lost storey repeat those below, as the drawing does.",
+   "rests": "The drawings of 1929, the official survey of 2021 and photographs.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, p. 243", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=269"},
-    {"text": "Hughes and Issaias 2023, p. 1256", "url": "https://doi.org/10.1080/13602365.2024.2309902"}
+    {"text": "Martinoli and Perotti 1999, p. 243", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=269"}
    ],
    "pair": {
     "caption": "The facade sheet of 1929 and the front as rebuilt here.",
@@ -367,9 +367,9 @@
     {"view": "windows", "alt": "Three pointed windows under one sill"},
     {"view": "wing", "alt": "The end wing with its triple windows"},
     {"view": "frieze", "alt": "The stepped corbels under the cornice"},
-    {"view": "dormitory", "alt": "A dormitory with beds along the wall"},
+    {"view": "dormitory", "alt": "The sick bay on the top floor, beds along the wall"},
     {"view": "corridor", "alt": "The corridor through the middle of the building"},
-    {"view": "beds", "alt": "Beds beside the dormitory windows"},
+    {"view": "beds", "alt": "White iron beds and bedside cabinets in the sick bay"},
     {"view": "plinth", "alt": "The rock-faced base and a stone ball by the door"},
     {"view": "end", "alt": "The end door with its fan of bars"},
     {"view": "air", "alt": "The barracks from above"}
@@ -379,19 +379,23 @@
    "key": "hospital",
    "label": "9",
    "part": "town",
-   "it": "Ospedale della Marina",
-   "en": "Naval hospital",
-   "architect": "Not named in the sources used here",
-   "dates": "1935–36",
-   "today": "Rebuilt after the war.",
+   "it": "Infermeria Autonoma R. Marina",
+   "en": "Naval infirmary, later the Naval Hospital",
+   "architect": "Not named in the sources used here. The builder was the Impresa Urban",
+   "dates": "Plans of 1935, working by January 1936",
+   "today": "Still standing, but much altered.",
    "text": [
-    "Four ranges enclose a court of 34 by 28 metres with a round garden in it, and a many-sided bay pushes into the court from the entrance side. A glazed storey over the porch lights the stairs.",
-    "It was damaged in the war and rebuilt. From 1958 it was part of the psychiatric hospital, which held thousands of patients in the years that followed."
+    "The naval hospital is shown here as it looked in a photograph of 1936. The middle part has two storeys, with steps up to the door, the name of the hospital in raised letters and a shield with a white cross. On either side is a porch on round columns with a glazed room above it.",
+    "Behind the front, four wings surround a courtyard with a round garden in the middle.",
+    "The hospital was bombed in the autumn of 1943. The wounded were moved into a tunnel about 150 metres long beside the building, where Italian, British and German soldiers and local people were treated together. After the war it was repaired and became the island’s general hospital. In 1975 it became part of the psychiatric hospital."
    ],
-   "rests": "The general plan of the base, drawn after 1934, a photograph of the west side, and photographs of 2010 and later that agree with the plan.",
-   "inferred": "Every height and window size is scaled from photographs. The left half of the front, the north and east sides and all the wards. The colours indoors follow later paint.",
+   "rests": "A photograph of the front from 1936, the plan of the naval base, and later photographs.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, p. 262", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=288"}
+    {"text": "The Leros Way, “Leros Then & Now”, card 49, 1936", "url": "https://the-leros-way.com"},
+    {"text": "Municipality of Leros, on the hospital", "url": "https://lerosisland.gr/en/listings/κτήριο-ναυτικού-νοσοκομείου/"},
+    {"text": "Αθέατη Λέρος, on the hospital", "url": "https://atheatileros.com/to-nosokomeio-tes-lerou"},
+    {"text": "Martinoli and Perotti 1999, p. 262", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=288"},
+    {"text": "Italian navy official history, vol. XVI, pp. 319–320 and 327", "url": "https://archive.org/stream/usmm-16-events-in-the-aegean-after-the-armistice/USMM16_Events%20in%20the%20Aegean%20after%20the%20Armistice_djvu.txt"}
    ],
    "map": {
     "x": 175,
@@ -400,13 +404,15 @@
     "pinSmall": [22, -18]
    },
    "stills": [
-    {"view": "front", "alt": "The entrance front, with a glazed storey over the porch"},
+    {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees"},
+    {"view": "card", "alt": "The front seen from where the photographer stood in 1936"},
     {"view": "court", "alt": "The round garden in the court"},
-    {"view": "entrance", "alt": "The porch and its row of windows, head on"},
+    {"view": "door", "alt": "The steps and the green door under the shield with its cross"},
+    {"view": "entrance", "alt": "The middle block head on, with its steps, shutters and shield"},
     {"view": "bay", "alt": "The many-sided bay that pushes into the court"},
     {"view": "stair", "alt": "The double stair behind the glazed storey"},
-    {"view": "porch", "alt": "The columns of the entrance porch"},
-    {"view": "hall", "alt": "The entrance hall, looking back to the doors"},
+    {"view": "porch", "alt": "The porch on round columns to the right of the middle block"},
+    {"view": "hall", "alt": "The stair hall behind the right-hand porch, looking back to the doors"},
     {"view": "west", "alt": "The stepped blocks of the west side"},
     {"view": "corner", "alt": "A glazed corner over a doorway on the west side"},
     {"view": "floor", "alt": "A key pattern in the terrazzo floor"},
@@ -421,20 +427,23 @@
    "it": "Caserma Regina",
    "en": "Infantry barracks",
    "architect": "Rodolfo Petracco",
-   "dates": "Drawn in 1934. A local historian dates it 1934–36.",
+   "dates": "Designed in 1934, finished by 1936",
    "today": "The main range still stands.",
    "text": [
-    "The design gathers itself around the entrance: three deep bays in dark stone under a single heavy lintel, at the top of broad low steps. Two thin bands run along the front and turn the rounded corners on either side. The two low ends do not match in the drawing of 1934, so they do not match here.",
-    "The 10th Infantry Regiment was quartered in it, and a bronze Unknown Soldier stood outside."
+    "The Caserma Regina was the army’s barracks in Portolago, home of the 10th Infantry Regiment. Petracco’s first design, in 1934, had portholes, two ends that did not match and the name in large letters over the door.",
+    "The building that went up by 1936 is plainer. Two even rows of windows run along the front. In the middle is a recess with rounded corners, where three doors are set in one heavy concrete frame. Two flagpoles stand above it. A bronze statue of the Unknown Soldier stood in the square in front."
    ],
-   "rests": "The drawn elevation and the 1:500 site plan of 1934, and a photograph of the entrance as built.",
-   "inferred": "Everything behind the front, the depth of the portal, the rooms and the colours. The long side ranges that the plan draws round a football field are not built. The figure of the soldier has not been traced and is not shown.",
+   "rests": "A postcard of about 1936, a photograph from the late 1930s, the drawings of 1934 and photographs of the building today.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, pp. 242–244", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268"}
+    {"text": "Postcard, “Porto Lago (Egeo), Caserma 10° R.to Fanteria”, about 1936, in AIAL’s booklet for the eightieth anniversary of the battle, 2023", "url": "https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf"},
+    {"text": "Martinoli and Perotti 1999, pp. 242–244", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268"},
+    {"text": "Αθέατη Λέρος, on the Caserma Regina", "url": "https://atheatileros.com/stratonas-caserma-regina"},
+    {"text": "Presenza italiana a Leros, 1996, the drawings of 1934 with their measurements (AIAL)", "url": "https://issuu.com/aial.leros"}
    ],
    "pair": {
-    "caption": "The proposal of 1934 and the front as rebuilt here.",
-    "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 242"
+    "was": "postcard",
+    "caption": "The barracks on a postcard of about 1936, and our model from the same spot.",
+    "credit": "Postcard reproduced by AIAL, 2023"
    },
    "map": {
     "x": 528,
@@ -443,36 +452,39 @@
     "pinSmall": [-28, 2]
    },
    "stills": [
-    {"view": "front", "alt": "The Regina barracks from the forecourt"},
-    {"view": "frontal", "alt": "The barracks head on, with the letters over the entrance"},
-    {"view": "portal", "alt": "Three deep bays of dark stone under one lintel"},
-    {"view": "corner", "alt": "Two thin bands turning a rounded corner"},
-    {"view": "ribbon", "alt": "A strip window on the main floor"},
-    {"view": "curve", "alt": "The rounded inner end of a low wing"},
-    {"view": "hall", "alt": "The entrance hall, looking out through the three doors"},
-    {"view": "gate", "alt": "The side passage and its gate"},
-    {"view": "vents", "alt": "Three portholes above a strip window"},
-    {"view": "stone", "alt": "The dark stone of the portal, close to"},
-    {"view": "back", "alt": "The rounded bays at the back"}
+    {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky"},
+    {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood"},
+    {"view": "frontal", "alt": "The recess head on, three doors under three windows between rounded corners"},
+    {"view": "portal", "alt": "Half-round piers and iron doors with bent bars"},
+    {"view": "corner", "alt": "A rounded corner rising from the pavement to the parapet"},
+    {"view": "ribbon", "alt": "Two rows of windows between thin white bands"},
+    {"view": "niche", "alt": "A small window at the bottom of a deep splayed opening"},
+    {"view": "hall", "alt": "The hall behind the doors, tiled in red, cream and black"},
+    {"view": "passage", "alt": "The long passage, its tiles set cornerwise between black borders"},
+    {"view": "end", "alt": "The south end, a storey lower at the edge"}
    ]
   },
   {
    "key": "gonia",
    "label": "11",
    "part": "town",
-   "it": "Gonia",
+   "it": "Gonià",
    "en": "The naval waterfront",
    "architect": "Not named in the sources used here",
-   "dates": "Several dates. The great store is of 1939",
+   "dates": "1920s to 1939",
    "today": "The store has lost part of its roof. The ice works became the Isidoreio home.",
    "text": [
-    "These five buildings belong to the naval base, west of the town. The great store has a stepped gable, a lintel raised over its gate, and wedge-shaped buttresses down its sides. The Casa Rossa is older, a mansion that the navy took over as a guest house for officers.",
-    "The ice works had a single storey until 1978, when two more were added. A customs office and the Mattantou house, with its many-sided stair tower, complete the group."
+    "These buildings belonged to the naval base, just west of the town. The largest is a long warehouse with a stepped gable and sloping buttresses along its sides. The Greek Ministry of Culture dates it to 1939, but it already appears, in scaffolding, in a photograph of November 1935.",
+    "The Casa Rossa, or Red House, is an older villa by the water that the navy used as its headquarters. The ice works stand nearby. So does a house with a balcony on stone brackets where unmarried officers lived.",
+    "The commander of the base lived in another older villa, on a terrace above the west quay. It has one tall storey, white corners and an iron railing."
    ],
-   "rests": "The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.",
-   "inferred": "All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. No source shows an interior, so there are plain rooms behind the windows.",
+   "rests": "The official survey of 2021, a drawing of the base made before 1934, a photograph of 1935 and later photographs.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, pp. 228–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"}
+    {"text": "Martinoli and Perotti 1999, pp. 228–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
+   {
+    "text": "AIAL, the parade of 4 November 1935",
+    "url": "https://www.aial.gr/ledilizia-militare-a-leros/"
+   }
    ],
    "map": {
     "x": 258,
@@ -481,12 +493,13 @@
     "pinSmall": [-16, -24]
    },
    "stills": [
-    {"view": "store", "alt": "The great store of 1939 from the quay"},
+    {"view": "store", "alt": "The great store from the quay"},
     {"view": "gate", "alt": "The full-height gate of the store"},
     {"view": "nave", "alt": "Inside the store, under its steel trusses"},
     {"view": "mansion", "alt": "The Casa Rossa and its arched terrace"},
     {"view": "customs", "alt": "The old customs office with its bracketed balcony"},
     {"view": "house", "alt": "The Mattantou house and its many-sided stair tower"},
+    {"view": "commander", "alt": "The commander’s villa on its terrace, early on a June morning"},
     {"view": "ice", "alt": "The single-storey ice works"},
     {"view": "mansion-front", "alt": "The Casa Rossa head on, with a lantern on the roof"},
     {"view": "arcade", "alt": "Under the arches of the Casa Rossa"},
@@ -494,25 +507,26 @@
     {"view": "balcony", "alt": "The curved balcony rail of the customs office"},
     {"view": "corbel", "alt": "A half-round corbel beside the store gate"},
     {"view": "flank", "alt": "The buttressed side of the store"},
+    {"view": "commander-terrace", "alt": "The commander’s terrace, with its scrolled iron rail"},
     {"view": "tower", "alt": "Three doorways at the foot of the stair tower"},
     {"view": "ice-dock", "alt": "The loading platform of the ice works"},
-    {"view": "shutter", "alt": "Louvred shutters on the customs office"}
+    {"view": "shutter", "alt": "Louvred shutters on the customs office"},
+    {"view": "commander-east", "alt": "The harbour side of the commander’s villa"}
    ]
   },
   {
    "key": "villas",
    "label": "12",
    "part": "town",
-   "it": "Ville per gli ufficiali",
+   "it": "Ville per ufficiali",
    "en": "Officers’ villas",
    "architect": "Rodolfo Petracco, by attribution",
    "dates": "Drawings of 1935",
    "text": [
-    "Four villas stand along Viale del Re, and each of them is two homes with two front doors. The contract asked for plain limewash indoors and ruled out wallpaper, stucco, majolica and varnish. That left the shape: rounded corners, a loggia, a round window.",
-    "The military wanted houses that were small and well apart, so that trees could hide them."
+    "Four villas for officers stand along Viale del Re. Each was divided into two flats with separate front doors. They have rounded corners, a covered balcony and a round window.",
+    "The building contract asked for plain whitewashed walls inside, with no wallpaper, stucco or decorative tiles. The military wanted the houses small and well apart, with trees between them to hide them."
    ],
-   "rests": "The 1:100 sheets of the state housing institute, INCIS, with plans, elevations and sections, and its 1:200 sheet of fences, gates, paths and levels.",
-   "inferred": "Paint, furniture, curtains, fences and flower beds throughout, and small gaps between the sheets.",
+   "rests": "The original plans, elevations and sections, and a site plan showing the fences, gates and paths.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 234–235", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=260"}
    ],
@@ -557,13 +571,13 @@
    "architect": "Armando Bernabiti, suggested by Martinoli and Perotti",
    "dates": "Drawings of 1935–36",
    "text": [
-    "Six blocks stand around Viale Impero, each with two flats upstairs and two down. The upstairs flats have their own stairs out of doors, so nobody shares a front door.",
-    "On type 3 the handrail climbs, levels off and turns round the curved bay, and the stair becomes the balcony."
+    "Six blocks of flats for petty officers and sergeants stand around Viale Impero. Each has two flats downstairs and two upstairs. The upstairs flats have their own outside staircases, so every family had its own front door.",
+    "In one type, the handrail of the staircase curves round at the top and continues as the railing of the balcony."
    ],
-   "rests": "INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3.",
-   "inferred": "Types 1 and 1.1 survive only as outlines, so their windows, heights and rooms are borrowed from type 1.3. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours.",
+   "rests": "A site plan of all six blocks, the original plans and elevations of three types, and photographs.",
    "sources": [
-    {"text": "Martinoli and Perotti 1999, pp. 236–237", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=262"}
+    {"text": "Martinoli and Perotti 1999, pp. 236–237", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=262"},
+    {"text": "Amalie Elfallah, Society of Architectural Historians, 5 November 2025, fig. 25", "url": "https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/"}
    ],
    "map": {
     "x": 878,
@@ -601,11 +615,9 @@
    "architect": "Not named in the sources used here",
    "dates": "Designed 1938–39",
    "text": [
-    "Five blocks of four flats stand at the west end of the town. Tubular handrails had cost too much, so the outside stairs and balconies have solid walls instead, in reddish render with few openings.",
-    "On one of the blocks two portholes sit one above the other beside the stair."
+    "Five blocks of four flats were built for workers at the west end of the town. They were designed in 1938–39, and building began in 1939. They are plainer than the officers’ villas, with reddish walls, fewer windows, and solid walls instead of railings on the stairs and balconies."
    ],
-   "rests": "The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details.",
-   "inferred": "The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing.",
+   "rests": "The site plan and the original drawings.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 233", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=259"},
     {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"}
@@ -633,7 +645,8 @@
     {"view": "2-square", "alt": "Type 2 head on"},
     {"view": "2-door", "alt": "The entrance of a type 2 block"},
     {"view": "a-back", "alt": "The back of a type A block"},
-    {"view": "a2-front", "alt": "The second type A block"}, {"view": "a2-porch", "alt": "The columned porch of the second type A block"},
+    {"view": "a2-front", "alt": "The second type A block"},
+    {"view": "a2-porch", "alt": "The columned porch of the second type A block"},
     {"view": "2b-front", "alt": "The second type 2 block"}
    ]
   },
@@ -646,16 +659,20 @@
    "architect": "Not named in the sources used here",
    "dates": "Standing by 1938",
    "text": [
-    "Two low rows of shops face each other across a street that bends. Each row has a single thin canopy which starts deep, narrows and swings out again at the corner. Towards the bay a taller block follows the curve of the sea front, with shops below and long ribbon windows above.",
-    "Nikos Kafentzis has written down the trades in the order you would have passed them. On one side stood a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. Across the street you could buy milk, clothes and ice, get a shave, or be measured for a suit."
+    "Via Querini Stampalia was the main shopping street. Two low rows of shops face each other across a street that curves, each under one long, thin canopy. Nearer the bay is a taller block that follows the curve of the seafront, with shops at street level and long rows of windows above.",
+    "On one side of the street there was a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. On the other side you could buy milk, ice and clothes, get a shave, or have a suit made."
    ],
-   "rests": "An aerial photograph of the 1930s, from which the camera position and the building corners were worked out to about a metre. One photograph shows the street, another the sea front, and a third the shop called Al Sovrano dei Profumi. We have found no drawings.",
-   "inferred": "Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours.",
+   "rests": "An aerial photograph from the 1930s, and photographs of the street, the seafront and one of the shops.",
    "sources": [
-    {"text": "Nikos Kafentzis, The commercial housing area of Portolago", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
+    {"text": "The Leros Way, “The commercial housing area of Portolago”", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
     {"text": "Royal College of Art study of Lakki, 2018", "url": "https://researchonline.rca.ac.uk/3578/"}
    ],
-   "map": {"x": 772, "y": 334, "pin": [10, -44], "pinSmall": [6, -26]},
+   "map": {
+    "x": 772,
+    "y": 334,
+    "pin": [10, -44],
+    "pinSmall": [8, -27]
+   },
    "stills": [
     {"view": "canopy", "alt": "A curved row of shops under one deep canopy, with a bicycle at the kerb"},
     {"view": "street", "alt": "Via Querini Stampalia, with shops on both sides of the bend"},
@@ -675,16 +692,15 @@
    "status": "Built, then demolished",
    "where": "Beside the customs house",
    "text": [
-    "It went up beside the customs house, and the two were ready in the same month. Three arches faced west, with a rounded room at one side of them and a tall hall with a glazed corner at the other.",
-    "After the union with Greece it was pulled down, and a bank took its place."
+    "This was the local hall of the Balilla, the Fascist youth organisation. It stood beside the customs house, and the two buildings opened in the same month. It had three arches on the west side, a rounded room at one end and a hall about 17 metres long, with a glass corner, at the other.",
+    "It was demolished after the island became part of Greece, and a bank was built in its place."
    ],
-   "rests": "One perspective drawing, which has no scale, and photographs that happen to show the back. The width comes from the plot of the bank and an aerial view of 1938.",
-   "inferred": "The size, which could be some way out. The rear, the roofs, the rooms and the colours. The drawing has a fascio at the corner, and this shows a plain banded shaft.",
+   "rests": "A perspective drawing of 1933 and an aerial view from the late 1930s.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 232", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258"}
    ],
    "pair": {
-    "caption": "The perspective of 1933 and the reconstruction from the same side.",
+    "caption": "The drawing of 1933 and our model from the same side.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 232"
    },
    "map": {
@@ -705,24 +721,23 @@
    "key": "club",
    "label": "B",
    "part": "lost",
-   "it": "Circolo degli ufficiali della Marina",
+   "it": "Circolo Ufficiali della Regia Marina",
    "en": "Naval officers’ club, Villa Apostolidi",
    "architect": "Not named in the sources used here",
    "dates": "An older house, extended on paper after 1933, destroyed in 1943",
    "status": "Destroyed in the war",
    "where": "By the round landing",
    "text": [
-    "The navy took over a three-storey house by the round landing. Its loggias change at every floor: two low spans at the bottom, a gallery of bracketed columns, then three small arches beside a wider one.",
-    "After 1933 a low wing with five fanlit doors was drawn next to it, possibly a ballroom. The book knows the wing only as a project. A local historian describes a real hall with five arched doors. The memorial to the destroyer Vasilissa Olga stands there now."
+    "The navy took over an older three-storey house, the Villa Apostolidi, as a club for its officers. Each floor had a different kind of balcony: two low arches at the bottom, a gallery on columns above, and three small arches beside a larger one at the top.",
+    "A long, low hall with five arched doors was designed next to it after 1933, probably as a ballroom. The house was destroyed in 1943. The memorial to the destroyer <i>Vasilissa Olga</i> stands there now."
    ],
-   "rests": "One side elevation at 1:100. The book also describes a garden of geometric paths and beds, and a tennis court.",
-   "inferred": "The whole depth, the other long side, which repeats the drawn one, both ends, the colours and the layout of the garden. Whether the wing was ever built.",
+   "rests": "One original drawing, and a description of the garden and tennis court.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, p. 252", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=278"},
     {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"}
    ],
    "pair": {
-    "caption": "The side elevation and the reconstruction.",
+    "caption": "The original drawing of the side and our model.",
     "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 252"
    },
    "map": {
@@ -751,11 +766,10 @@
    "status": "Never built",
    "where": "Site not known",
    "text": [
-    "Three classrooms of seven metres by five stand in a row, with a pergola behind them and a round refectory at the end. The prow to the street has a porthole.",
-    "The school stayed on paper, and its classes were held above the market."
+    "This secondary school was designed in 1938 and never built. The plan has three classrooms in a row, a covered walk behind them and a round dining hall at the end. The end facing the street has a porthole.",
+    "The pupils had their lessons in rooms above the market instead."
    ],
-   "rests": "The plan and the four fronts at 1:100, with some of the sizes written on.",
-   "inferred": "The heights, which are read off the elevations. No source names the site. The building is shown in bare white plaster, without glass or paint.",
+   "rests": "The original plan and elevations.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 256–257", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=282"}
    ],
@@ -777,22 +791,21 @@
    "part": "lost",
    "it": "Lepida",
    "en": "Buildings for the airmen",
-   "architect": "Florestano Di Fausto, by attribution",
+   "architect": "Attributed to Florestano Di Fausto",
    "dates": "1923",
    "status": "Never built",
    "where": "Lepida, across the bay",
    "text": [
-    "Nearly ten years before the town, Di Fausto was asked for a village for the airmen of the new seaplane base across the bay. He drew it twice, changing style in between, and neither scheme was built.",
-    "Two of its buildings are shown here. The officers’ house has three low arches and one long balcony. The command building has five arches, a recessed stair and three separate balconies."
+    "In 1923, ten years before Portolago, two different designs were drawn for a village for the airmen at Lepida, the seaplane base across the bay. Both are attributed to Florestano Di Fausto, and neither was built.",
+    "Two of the buildings are shown here. The officers’ house has three low arches and one long balcony. The headquarters has five arches, a recessed staircase and three separate balconies."
    ],
-   "rests": "Two elevations at 1:50 and plans at 1:100, as printed in the book.",
-   "inferred": "The conversion to metres, the backs and the roofs. Both buildings are shown in bare white plaster, without glass, and on open ground, because no exact site is known.",
+   "rests": "Two original elevations and the plans.",
    "sources": [
     {"text": "Martinoli and Perotti 1999, pp. 228–229", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"}
    ],
    "pair": {
     "caption": "The elevation of 1923 and the building it describes.",
-    "credit": "Drawing by F. Di Fausto, reproduced in Martinoli and Perotti 1999, p. 229"
+    "credit": "Drawing attributed to F. Di Fausto, reproduced in Martinoli and Perotti 1999, p. 229"
    },
    "stills": [
     {"view": "front", "alt": "The officers’ house designed for Lepida, with three low arches"},

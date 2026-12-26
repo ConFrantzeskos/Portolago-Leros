@@ -4,42 +4,58 @@ What governs each part
 * The survey of July 2021 in the Government Gazette (D 433, 25 May 2023): 61.25 m along the quay, wings 15.07 m deep.
 * The sheets "Progetto per la costruzione di una Caserma Marinai, Base Navale di Portolago - Lero", facade and second
   floor, 1:100, by the Genio della Marina (Martinoli and Perotti 1999, p. 243). They give the division into wings and a
-  centre with a full second storey under the same frieze, the depth of the setback, the projection at the rear, the
-  corridor through the middle, and a dormitory drawn with a row of beds against the corridor wall.
+  centre with a full second storey under the same frieze, the depth of the setback, the
+  corridor through the middle, and the second floor as the sick bay: the legend, read from the library's full scan, has "Infermeria per
+  7 letti" (22) and "Infermeria per 3 letti" (2), rooms for the doctors, for dressings, for the orderlies and for petty officers. The ten beds
+  and two screens are drawn, and stand here where they are drawn.
 * The building as it stands: a frontal photograph (Politecnico di Torino thesis 16504, PDF page 66) measured at
   62.7 px to the metre, three photographs of the end and the front (2010), and p. 243 of the book. They give what
   was really built: single windows in the centre, triple windows in the wings, a pair over the door and on the end walls,
   pointed hoods with cut voussoirs, stepped corbels, channelled ground floor, rock-faced plinth, round stone moulding
   and stone balls at the main door, panelled end doors with a fan of bars, square downpipes, stone steps.
+* The parade on the ground behind the building, about 1935 (AIAL's booklet of 2023). The camera has been solved on the
+  back wall: with the sizes below, sixteen of its corners and sills fall within two pixels in seventeen hundred. It governs the back (one flat
+  wall, five pairs of windows on each floor, doors under the second and fourth, a door at either end of each
+  wing), the windows of the second storey, which have a plain surround and no hood, and the roof staff, which stands over the main door and rises to
+  23 m.
+* The colour slide of the front taken by a German serviceman in 1944 (Schenk). It governs the colour: walls of a pale rose, dressings of much the same tone, no ochre.
 
 The second storey of the centre. The 1929 sheet and the bird's-eye view of the base from before 1934 (p. 230) both show
 it across the whole centre, and the book says the volumes of the project were kept. A small roof storey set back
 from the front stands there now. The building was bombed in 1943 and repaired. The storey is rebuilt here in objects named
-"Lost • ...", with the windows repeating the rhythm of the floor below (inferred). The present roof storey is in
+"Lost • ...", with the windows repeating the rhythm of the floor below, as they do in the parade photograph. In the slide of 1944 its eastern bay has gone. The present roof storey is in
 "Later • Roof storey as it stands", hidden from renders. show_present(True) swaps the two.
 
-Inferred: all colours (white with ochre dressings and green joinery, after the building today), the rear openings, storey
-floors, room divisions on the ground floor, every interior finish and all furniture. A signal mast stands before the front in later photographs.
-
+Inferred: the exact tint, and that the slide shows the first paint and not the repainting of 1940, when Allied intelligence reported buildings coloured
+to match the earth. The green joinery follows the building today. Also inferred: whatever stood behind the hangings in the middle of the back, storey
+floors, room divisions on the ground floor, every interior finish and all furniture. The flag in the parade photograph flies 1.7 m below the
+head of its staff, the hangings are dark, and men in white stand under a royal crown between two garlands: a Mass in mourning, it seems, so none of it is copied. A signal mast stands before the front in later photographs. The flag's own staff is on the roof, where the navy's history has sailors climb for it at dawn on
+17 November 1943 (USMM XVI, p. 274, which does not say which of the barracks it was). 
 Sheet axes: x runs along the front, east positive, from the middle of the door. y runs inland from the face of the wings. z = 0 is the forecourt.
 """
 
-from math import asin, atan2, cos, degrees, hypot, pi, radians, sin, sqrt
+from math import asin, cos, hypot, pi, radians, sin, sqrt
 import random
 
 import bpy
-from mathutils import noise
+import numpy as np
+from mathutils import Vector, noise
+from mathutils.geometry import delaunay_2d_cdt
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-import kit
-from kit import Body, Path, arch, ledge, pieces, rect
+import arredi
+import bedding
+from kit import Body, Path, arch, pieces
 import materials as M
 import rooms as R
-from customs import bed, chair, curtain, desk, door_leaf, flat, globe, handle, leaf, poche, swung
+from customs import bed, curtain, door_leaf, flat, globe, handle, leaf, poche, swung
 
-X0, X1, SET, DEEP, BACK, TAIL, BAY = 30.625, 15.475, 1.10, 15.07, 14.75, 15.70, 6.40
+X0, X1, SET, DEEP, BACK = 30.625, 15.475, 1.10, 15.07, 14.75
+# The outline, anticlockwise from the back of the west wing, so that outside is on the right.
+RING = [(-X0, DEEP), (-X0, 0), (-X1, 0), (-X1, SET), (X1, SET), (X1, 0), (X0, 0), (X0, DEEP), (X1, DEEP), (X1, BACK), (-X1, BACK), (-X1, DEEP)]
+PAIRS = (-12.06, -4.85, 0.0, 4.85, 12.06)  # the windows of the back, from the parade photograph
 T = 0.55
 F0, F1, F2 = 0.72, 6.20, 11.45             # floors
 C0, C1, C2 = 5.80, 11.00, 15.75            # ceilings
@@ -48,9 +64,18 @@ SILL = (1.80, 7.22, 12.35)
 SPRING = 2.09                              # height from sill to spring of the arch
 SINGLE, GROUP = 0.465, 0.375               # radii of the openings
 STRING = 6.27
+ROOF_STAFF = (0.0, 2.35, 17.2, 23.05)       # place of the staff on the roof, foot of its free part, head
 
 SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), turn=6.464, level=2.53,
-                          plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
+                          plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], grade=[(-54, -7.5, 54, 30, 2.42, 2.42)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
+
+# The bed drawn beside the front in the navy's bird's-eye view. Its twin on the west made way for the store.
+GARDENS = {"barracks": [[(36.0, -7.0), (54.0, -7.0), (54.0, 3.0), (36.0, 3.0)], [(-46.0, -7.0), (-36.0, -7.0), (-36.0, 1.0), (-46.0, 1.0)]]}
+
+# Six small trees along the front, as on the navy's plan drawn after 1934. The colour slide of 1944 still shows two of them, west of the door and nine metres
+# apart: a bare stem and a narrow clipped crown, some four metres to the top. The plan has them four to six metres from the wall, the slide one to two;
+# three is between. What kind they were is not known (clipped.py).
+SHRUBS = {"barracks": [("clipped", x, -3.0, high) for x, high in ((-24.6, 3.1), (-15.6, 3.5), (-6.8, 2.7), (6.8, 3.2), (17.0, 2.9), (25.5, 3.4))]}
 
 _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
 VIEWS = dict(
@@ -65,7 +90,13 @@ VIEWS = dict(
     end=dict(_am, at=(43.0, 6.0, 1.65), to=(30.6, 7.7, 4.6), lens=32, hour=7.75),
     corridor=dict(_am, at=(10.4, 7.30, 2.38), to=(30.0, 7.62, 2.12), lens=26, stops=2.8, day="1939-02-10", hour=11.0),
     dormitory=dict(_am, at=(-2.75, 2.35, 13.0), to=(-10.2, 5.2, 12.55), lens=22, stops=1.9, day="1939-02-10", hour=12.25),
-    beds=dict(_am, at=(-10.6, 2.6, 12.75), to=(-5.2, 5.4, 12.2), lens=28, stops=1.9, day="1939-02-10", hour=12.25),
+    beds=dict(_am, at=(-9.75, 2.25, 12.95), to=(-4.4, 5.2, 12.15), lens=26, stops=1.9, day="1939-02-10", hour=12.25),
+    back=dict(_am, at=(38.0, 62.0, 4.2), to=(2.0, 14.7, 7.4), lens=30, hour=17.6, day="1938-06-10"),
+    # The camera of the parade photograph, solved, falls inside house no. 29 (gonia.py) at the height of its upper windows, so the photographer probably stood at one.
+    # Ours stands 7.55 m further on, just outside that wall, with the lens shortened to match.
+    parade=dict(_am, at=(50.71, 107.19, 6.75), to=(-1.66, 49.1, 4.96), lens=45.4, hour=17.6, day="1938-06-10"),
+    # The same outlook for the page, clear of that house's own roof, wide enough to take in the drain, and in the early sun that reaches the back of the barracks in June.
+    window=dict(_am, at=(48.2, 104.4, 6.9), to=(4.0, 49.0, 4.7), lens=32, hour=7.0, day="1938-06-10"),
     air=dict(_am, at=(52, -52, 34), to=(0, 6, 5), lens=35),
 )
 _l = dict(day="1939-03-21", sky="blue")
@@ -79,18 +110,18 @@ SHOTS = [
     dict(shot="barracks-4-corridor", site="barracks", light=dict(day="1939-02-10", hour=11.0, sky="blue", exposure=2.8), keys=[
         (0, (4.0, 7.35, 2.4), (30.0, 7.6, 2.15), 26), (4.5, (8.0, 7.35, 2.4), (30.0, 7.6, 2.15), 26), (9, (12.0, 7.38, 2.4), (30.0, 7.6, 2.15), 26)]),
     dict(shot="barracks-5-dormitory", site="barracks", light=dict(day="1939-02-10", hour=12.25, sky="blue", exposure=1.9), keys=[
-        (0, (-2.8, 2.5, 13.05), (-9.0, 5.1, 12.5), 24), (4.5, (-4.6, 2.55, 13.05), (-10.6, 4.4, 12.6), 24), (9, (-6.4, 2.6, 13.05), (-11.2, 2.2, 13.2), 24)]),
+        (0, (-2.75, 2.35, 13.0), (-10.2, 5.2, 12.55), 22), (9, (-3.85, 2.45, 13.0), (-11.2, 5.2, 12.55), 22)]),
 ]
 
 
 def palette():
     return dict(
-        wall=M.plaster("Barracks white", "f0ede5"),
-        dress=M.plaster("White dressings", "f3f0e8", rough=0.8, grain=0.6, dust=0),
+        wall=M.plaster("Barracks pale rose", "ebded6"),
+        dress=M.plaster("Pale dressings", "f1e8df", rough=0.8, grain=0.6, dust=0),
         inside=R.wall("Barracks interior"),
-        ochre=M.plaster("Ochre dressings", "e1be8d", rough=0.85, grain=0.8, dust=0.15),
-        channel=M.plaster("Ochre channels", "d2af80", rough=0.9, grain=0.6, dust=0),
-        rock=M.plaster("Rock-faced plinth", "dfbb8a", rough=0.92, grain=1.2, dust=0.6),
+        trim=M.plaster("Rose dressings", "ebdfd5", rough=0.85, grain=0.8, dust=0.15),
+        channel=M.plaster("Sunk joints", "dccdc3", rough=0.9, grain=0.6, dust=0),
+        rock=M.plaster("Rock-faced plinth", "ddcfc4", rough=0.92, grain=1.2, dust=0.6),
         grey=M.stone("Grey island stone", "a5a49b", "7f7e77", rough=0.75),
         ball=M.stone("Turned limestone", "d9d3c4", "bdb6a5", rough=0.7),
         roll=M.plaster("Grey stone roll", "c4c2ba", rough=0.75, grain=0.6, dust=0),
@@ -98,17 +129,19 @@ def palette():
         door=M.paint("Barracks doors", "2f4136", 0.3),
         iron=M.paint("Barracks iron", "1d2022", 0.45, 0.4),
         brass=M.paint("Barracks brass", "a88746", 0.3, 0.9),
-        milk=R.opal("Barracks lit globe"),
+        milk=M.paint("Barracks opal globe", "f4f0e4", 0.14),
         glass=M.glass(),
-        roof=M.surface("Barracks roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Barracks roof screed"),
         hall=R.octagon("Corridor tile"),
         border=R.terrazzo("Corridor border", R.BLACKS, 0.20, 0.006, 0.2),
         oak=R.veneer("Barrack oak", "a47b4e", 0.34),
         dado=R.oil("Barrack dado", "b7c9b4"),
         stripe=M.paint("Dado line", "2f4a40", 0.4),
         cloth=M.plaster("Barrack curtains", "ece6d6", 0.95, 0.3, 0),
-        linen=M.plaster("Barrack linen", "ebe6da", 0.95, 0.4, 0),
-        blanket=M.plaster("Navy blanket", "8f9598", 0.98, 0.7, 0),
+        linen=bedding.cotton("Barrack linen", "f1ede3"),
+        blanket=bedding.wool("Navy blanket", "858c90"),
+        cover=bedding.cotton("Ward cover", "ece9df"),
+        bed=M.paint("Bed enamel", "e6e3d8", 0.32),
         ledger=M.paint("Bound register", "4b3a2c", 0.7),
         paper=M.plaster("Register paper", "ddd3b8", 0.95, 0.2, 0),
         mast=M.paint("Mast paint", "e2ddcf", 0.35),
@@ -154,15 +187,29 @@ def dressing(f, B, xs, sill, r, level, rnd, clear=False):
     walls, trims, wood, panes, iron, inner = (B[k] for k in ("walls", "trims", "wood", "panes", "iron", "inner"))
     p, spring = f.path, sill + SPRING + (SINGLE - r) * 0.6
     ring = 0.150 if r < SINGLE else 0.165
+    plain = level == 2
+    if plain:
+        ring += 0.05
     a, h = (0.70, 1.02) if r < SINGLE else (0.85, 1.19)
-    if level == 2:
-        h *= 0.86
     foot = spring - 0.10
     opening = [arch(s, sill, 2 * r, spring - sill, 28) for s in xs]
     f.holes += opening
     band = unary_union([arch(s, sill, 2 * (r + ring), spring - sill, 28) for s in xs])
     cut = unary_union(opening)
     flat(trims, p, band.difference(cut.buffer(-0.004)), 0.045, -0.02, "dress")
+    if plain:
+        flat(trims, p, band.difference(band.buffer(-0.045)).difference(box(-9, 0, 99, sill + 0.02)), 0.075, 0.03, "trim")
+    else:
+        hoods(f, trims, xs, spring, foot, a, h, band, rnd)
+    lo, hi = min(xs) - r - 0.25, max(xs) + r + 0.25
+    trims.profile(p, [(-0.30, sill - 0.13), (0.13, sill - 0.13), (0.13, sill - 0.115), (0.145, sill - 0.115), (0.145, sill - 0.13), (0.165, sill - 0.13), (0.165, sill - 0.015), (-0.30, sill + 0.006)], "trim", lo, hi)
+    f.relief.append(box(lo - 0.012, sill - 0.142, hi + 0.012, sill + 0.01))
+    sashes(p, wood, panes, iron, inner, xs, sill, spring, r, rnd, clear)
+
+
+def hoods(f, trims, xs, spring, foot, a, h, band, rnd):
+    """The pointed hoods of the two lower floors: a raised edge, cut voussoirs, and stepped imposts at the foot."""
+    p = f.path
     hood = unary_union([pointed(s, foot, a, h) for s in xs])
     fillet = unary_union([pointed(s, foot, a - 0.042, h - 0.055) for s in xs])
     body = fillet.difference(band.buffer(0.004)).intersection(box(-9, foot, 99, 99))
@@ -178,7 +225,7 @@ def dressing(f, B, xs, sill, r, level, rnd, clear=False):
             w = Polygon([(s, spring)] + [(s + 3 * cos(t), spring + 3 * sin(t)) for t in (t0, (t0 + t1) / 2, t1)])
             for q in pieces(mine.intersection(w).buffer(-0.0055, join_style=2)):
                 if q.area > 0.002:
-                    flat(trims, p, q, 0.050 + rnd.uniform(-0.003, 0.003), 0.0, "ochre")
+                    flat(trims, p, q, 0.050 + rnd.uniform(-0.003, 0.003), 0.0, "trim")
     # Imposts at the foot of each hood.
     feet = sorted({round(s + k * (a - 0.03), 3) for s in xs for k in (-1, 1)})
     merged = []
@@ -191,9 +238,10 @@ def dressing(f, B, xs, sill, r, level, rnd, clear=False):
         for w, lo, hi, d in ((0.115, 0.0, 0.055, 0.135), (0.09, -0.05, 0.0, 0.105), (0.065, -0.10, -0.05, 0.075)):
             trims.block(p, q - w, q + w, foot + lo, foot + hi, d, -0.02, "dress")
         f.relief.append(box(q - 0.12, foot - 0.11, q + 0.12, foot + 0.06))
-    lo, hi = min(xs) - r - 0.25, max(xs) + r + 0.25
-    trims.profile(p, [(-0.30, sill - 0.13), (0.13, sill - 0.13), (0.13, sill - 0.115), (0.145, sill - 0.115), (0.145, sill - 0.13), (0.165, sill - 0.13), (0.165, sill - 0.015), (-0.30, sill + 0.006)], "ochre", lo, hi)
-    f.relief.append(box(lo - 0.012, sill - 0.142, hi + 0.012, sill + 0.01))
+
+
+def sashes(p, wood, panes, iron, inner, xs, sill, spring, r, rnd, clear):
+    """The round-headed casements, with their curtains."""
     d = -0.235
     for i, s in enumerate(xs):
         shape = arch(s, sill, 2 * r, spring - sill, 28)
@@ -225,23 +273,23 @@ def dressing(f, B, xs, sill, r, level, rnd, clear=False):
 
 
 def frieze(trims, path, z0, top, n, s0=0.0, s1=None, seed=0):
-    """Small pointed arches on stepped corbels, a plain ochre band and a moulded cornice."""
+    """Small pointed arches on stepped corbels, a plain band and a moulded cornice."""
     s1 = path.length if s1 is None else s1
     pitch = (s1 - s0) / n
     a = pitch / 2 - 0.055
     niche = unary_union([pointed(s0 + pitch * (k + 0.5), z0 + 0.20, a, a * 1.55, steps=8).union(box(s0 + pitch * (k + 0.5) - a, z0 + 0.10, s0 + pitch * (k + 0.5) + a, z0 + 0.201)) for k in range(n)])
     plate = box(s0, z0 + 0.19, s1, top - 0.20).difference(niche)
-    trims.panel(path, plate, 0.115, -0.02, "ochre", "ochre", "dress", "ochre")
+    trims.panel(path, plate, 0.115, -0.02, "trim", "trim", "dress", "trim")
     for k in range(n + 1):
         s = s0 + pitch * k
         for w, lo, hi, d in ((0.085, 0.13, 0.19, 0.150), (0.062, 0.065, 0.13, 0.110), (0.040, 0.0, 0.065, 0.065)):
             lo_, hi_ = max(s - w, s0), min(s + w, s1)
-            trims.block(path, lo_, hi_, z0 + lo, z0 + hi, d, -0.02, "ochre" if lo > 0.1 else "dress")
+            trims.block(path, lo_, hi_, z0 + lo, z0 + hi, d, -0.02, "trim" if lo > 0.1 else "dress")
     cornice(trims, path, top, s0, s1)
 
 
 def cornice(trims, path, top, s0=0.0, s1=None, t=0.40):
-    trims.profile(path, [(-t, top - 0.20), (0.13, top - 0.20), (0.135, top - 0.165), (0.175, top - 0.13), (0.185, top - 0.095), (0.235, top - 0.075), (0.245, top - 0.02), (0.235, top), (-t, top)], "ochre", s0, s1)
+    trims.profile(path, [(-t, top - 0.20), (0.13, top - 0.20), (0.135, top - 0.165), (0.175, top - 0.13), (0.185, top - 0.095), (0.235, top - 0.075), (0.245, top - 0.02), (0.235, top), (-t, top)], "trim", s0, s1)
 
 
 def plinth(b, f, s0, s1, rnd):
@@ -253,26 +301,60 @@ def plinth(b, f, s0, s1, rnd):
     flat(b, p, box(s0, -0.05, s1, 0.965), 0.035, -0.02, "channel")
     for k in range(n):
         a, c = s0 + (s1 - s0) * k / n + 0.006, s0 + (s1 - s0) * (k + 1) / n - 0.006
-        cells = [(rnd.uniform(a, c), rnd.uniform(0, 0.97), rnd.uniform(-0.007, 0.009)) for _ in range(34)]
-        off, lean = rnd.uniform(0, 99), rnd.uniform(-0.012, 0.012)
-        nx, nz = max(3, round((c - a) / 0.027)), 36
+        # The mason cuts a flat margin along the joints, then splits the rest away in a few blows. Each blow leaves a plane, and
+        # the arrises where they meet are sharp. Points are struck at uneven heights, and the planes are stretched between them.
+        m, top, off = 0.019, 0.965, rnd.uniform(0, 99)
+        ring = [(a, 0.0), (c, 0.0), (c, top), (a, top)]
+        spots, high = list(ring), [0.0] * 4
+        corners = [(a + m, m), (c - m, m), (c - m, top - m), (a + m, top - m)]
+        for (x0, z0), (x1, z1) in zip(corners, corners[1:] + corners[:1]):
+            cuts = max(2, round(hypot(x1 - x0, z1 - z0) / 0.17))
+            for q in range(cuts):
+                w = (q + (rnd.uniform(-0.25, 0.25) if q else 0)) / cuts
+                spots.append((x0 + (x1 - x0) * w + (rnd.uniform(-0.004, 0.004) if q else 0), z0 + (z1 - z0) * w + (rnd.uniform(-0.004, 0.004) if q else 0)))
+                high.append(0.0)
+        struck = []
 
-        def lift(s, z):
-            # Shallow scoops left by the point, wider than high, with ridges where they meet.
-            near = sorted((((s - u) * 0.72) ** 2 + (z - v) ** 2, w) for u, v, w in cells)[:2]
-            d, ridge = sqrt(near[0][0]), sqrt(near[1][0]) - sqrt(near[0][0])
-            edge = min(1.0, min(s - a, c - s, z + 0.03, 0.97 - z) / 0.045)
-            rough = 0.010 * noise.fractal((s * 9 + off, z * 9, off), 1.0, 2.1, 4)
-            return 0.046 + edge * (0.022 + near[0][1] + 0.022 * min(1.0, (d / 0.10) ** 1.7) - 0.004 * (ridge < 0.012) + rough + lean * (s - (a + c) / 2))
+        def strike(x, z, h, gap):
+            if a + 0.045 < x < c - 0.045 and all((x - u) ** 2 + (z - v) ** 2 > gap * gap for u, v in struck):
+                struck.append((x, z))
+                spots.append((x, z))
+                high.append(h)
 
-        g = [[p.map(a + (c - a) * i / nx, 0.965 * j / nz, lift(a + (c - a) * i / nx, 0.965 * j / nz)) for j in range(nz + 1)] for i in range(nx + 1)]
-        for i in range(nx):
-            for j in range(nz):
-                b.face([g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]], "rock")
-        for i, e in ((0, a), (nx, c)):
-            for j in range(nz):
-                q = [p.map(e, 0.965 * j / nz, 0.03), g[i][j], g[i][j + 1], p.map(e, 0.965 * (j + 1) / nz, 0.03)]
-                b.face(q if i else q[::-1], "rock")
+        for _ in range(60):                               # a steep edge first
+            d, along = m + rnd.uniform(0.035, 0.075), rnd.uniform(0.07, top - 0.07)
+            across = rnd.uniform(a + 0.07, max(a + 0.071, c - 0.07))
+            strike(*((a + d, along), (c - d, along), (across, d), (across, top - d))[rnd.randrange(4)], rnd.uniform(0.022, 0.060), 0.13)
+        for _ in range(60):                               # then the broad planes
+            strike(rnd.uniform(a, c), rnd.uniform(0.14, top - 0.14), rnd.uniform(0.034, 0.088), 0.16)
+        where, _, planes, _, _, _ = delaunay_2d_cdt([Vector(q) for q in spots], [], [], 0, 1e-6)
+
+        # Stone does not break like glass. The arrises wander, the planes are grained, and small flakes have come away along them.
+        nx, nz = max(4, round((c - a) / 0.017)), round(top / 0.017)
+        S, Z = np.meshgrid(np.linspace(a, c, nx + 1), np.linspace(0.0, top, nz + 1))
+        edge = np.minimum(np.minimum(S - a, c - S), np.minimum(Z, top - Z))
+        free = np.clip((edge - m) / 0.05, 0.0, 1.0)
+        waves = np.array([[(noise.noise((s * 8 + off, z * 8, 0.0)) * 0.020 + noise.noise((s * 27, z * 27 + off, 3.0)) * 0.009,
+                            noise.noise((s * 8, z * 8 + off, 7.0)) * 0.020 + noise.noise((s * 27 + off, z * 27, 11.0)) * 0.009,
+                            noise.fractal((s * 16 + off, z * 16, off), 0.9, 2.1, 4)) for s, z in zip(*row)] for row in zip(S, Z)])
+        U, V, H = S + waves[..., 0] * free, Z + waves[..., 1] * free, np.zeros(S.shape)
+        for tri in planes:
+            (x0, y0), (x1, y1), (x2, y2) = (where[q] for q in tri)
+            area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+            if abs(area) < 1e-9:
+                continue
+            u = ((U - x0) * (y2 - y0) - (x2 - x0) * (V - y0)) / area
+            v = ((x1 - x0) * (V - y0) - (U - x0) * (y1 - y0)) / area
+            inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+            H = np.where(inside, high[tri[0]] * (1 - u - v) + high[tri[1]] * u + high[tri[2]] * v, H)
+        H = 0.046 + 0.80 * H + waves[..., 2] * np.where(H < 0.002, 0.0006, 0.0052 * np.clip(H / 0.014, 0.0, 1.0))
+        at = [[p.map(S[e, g], Z[e, g], H[e, g]) for g in range(nx + 1)] for e in range(nz + 1)]
+        for e in range(nz):
+            for g in range(nx):
+                b.face([at[e][g], at[e][g + 1], at[e + 1][g + 1], at[e + 1][g]], "rock")
+        for x, turn in ((a, 1), (c, -1)):                 # the sides, down into the joint
+            q = [p.map(x, 0.0, 0.03), p.map(x, 0.0, 0.046), p.map(x, top, 0.046), p.map(x, top, 0.03)]
+            b.face(q[::-turn], "rock")
 
 
 def portal(f, B, s, half, spring, tube, hood, foot, high, end=False, opened=0):
@@ -290,8 +372,8 @@ def portal(f, B, s, half, spring, tube, hood, foot, high, end=False, opened=0):
     f.relief.append(outer.buffer(0.012))
     fillet = pointed(s, foot, hood - 0.07, high - 0.085, 0.62)
     core = arch(s, F0, 2 * (r + tube * 0.75), spring - F0, 40)
-    flat(trims, p, outer.difference(fillet).difference(core), 0.13, -0.02, "dress" if end else "ochre")
-    flat(trims, p, outer.difference(fillet).difference(core).buffer(-0.02), 0.15, 0.12, "dress" if end else "ochre")
+    flat(trims, p, outer.difference(fillet).difference(core), 0.13, -0.02, "dress" if end else "trim")
+    flat(trims, p, outer.difference(fillet).difference(core).buffer(-0.02), 0.15, 0.12, "dress" if end else "trim")
     body = fillet.difference(core).intersection(box(-9, foot, 99, 99))
     flat(trims, p, body, 0.04, -0.02, "channel")
     n = 11
@@ -300,15 +382,15 @@ def portal(f, B, s, half, spring, tube, hood, foot, high, end=False, opened=0):
         w = Polygon([(s, spring)] + [(s + 9 * cos(t), spring + 9 * sin(t)) for t in (t0, (t0 + t1) / 2, t1)])
         for q in pieces(body.intersection(w).buffer(-0.007, join_style=2)):
             if q.area > 0.003:
-                flat(trims, p, q, 0.082, 0.0, "ochre")
+                flat(trims, p, q, 0.082, 0.0, "trim")
     for k in (-1, 1):
         q = s + k * (hood - 0.12)
         for w, lo, hi, d in ((0.20, 0.0, 0.07, 0.19), (0.16, -0.07, 0.0, 0.15), (0.12, -0.14, -0.07, 0.10)):
-            trims.block(p, q - w, q + w, foot + lo, foot + hi, d, -0.02, "dress" if end else "ochre")
+            trims.block(p, q - w, q + w, foot + lo, foot + hi, d, -0.02, "dress" if end else "trim")
         f.relief.append(box(q - 0.21, foot - 0.15, q + 0.21, foot + 0.08))
         # The moulding stands on a plain block in the plinth.
         a, c = sorted((s + k * (half - 0.008), s + k * (r + tube + 0.10)))
-        trims.block(p, a, c, 0.0, 1.13, tube + 0.07, -T + 0.12, "ochre")
+        trims.block(p, a, c, 0.0, 1.13, tube + 0.07, -T + 0.12, "trim")
         trims.block(p, a, c, 1.131, 1.17, tube + 0.035, -T + 0.14, "dress" if end else "roll")
     # Frame, fanlight and two leaves of four raised panels.
     d = -0.36
@@ -379,32 +461,26 @@ def build(key="barracks"):
     ground = Body("Barracks steps and forecourt", group, 0.006)
     rnd = random.Random(1929)
 
-    # The outline, anticlockwise from the back of the west wing, so that outside is on the right.
-    ring = [(-X0, DEEP), (-X0, 0), (-X1, 0), (-X1, SET), (X1, SET), (X1, 0), (X0, 0), (X0, DEEP), (X1, DEEP), (X1, BACK),
-            (BAY, BACK), (BAY, TAIL), (-BAY, TAIL), (-BAY, BACK), (-X1, BACK), (-X1, DEEP)]
+    ring = RING
     around = Path.poly(ring, closed=True)
     F = [Face(a, c, s) for a, c, s in zip(ring, ring[1:] + ring[:1], around.at)]
-    west, wing_w, centre, wing_e, east = F[0], F[1], F[3], F[5], F[7 - 1]
-    rear_e, rear_a, rear_b, rear_c, rear_w = F[7], F[9], F[11], F[13], F[15]
-    east = F[6]
+    west, wing_w, centre, wing_e, east, rear_e, rear, rear_w = (F[i] for i in (0, 1, 3, 5, 6, 7, 9, 11))
 
-    # Windows. The groups in the wings and centre are measured on the photographs, the rear is inferred.
+    # Windows, all measured on the photographs.
     W, C = wing_w.path.length / 2, centre.path.length / 2
     three, ones = (-1.29, 0, 1.29), (3.80, 6.92, 10.0, 13.08)
     for level in (0, 1):
         for f in (wing_w, wing_e, rear_e, rear_w):
             dressing(f, main, [W + q for q in three], SILL[level], GROUP, level, rnd)
             for q in (-5.08, 5.08):
-                dressing(f, main, [W + q], SILL[level], SINGLE, level, rnd)
+                if level or f in (wing_w, wing_e):
+                    dressing(f, main, [W + q], SILL[level], SINGLE, level, rnd)
         for q in ones:
             for k in (-1, 1):
                 dressing(centre, main, [C + k * q], SILL[level], SINGLE, level, rnd)
-        for f, qs in ((rear_a, (2.0, 5.1, 7.5)), (rear_c, (1.6, 4.0, 7.1))):
-            for q in qs:
-                dressing(f, main, [q], SILL[level], SINGLE, level, rnd)
-        for q in (2.4, 2 * BAY - 2.4):
-            dressing(rear_b, main, [q], SILL[level], SINGLE, level, rnd)
-        dressing(rear_b, main, [BAY - 0.645, BAY + 0.645], SILL[level], GROUP, level, rnd)
+        for q in PAIRS:
+            if level or abs(q) != 4.85:
+                dressing(rear, main, [C + q - 0.69, C + q + 0.69], SILL[level], GROUP, level, rnd)
     dressing(centre, main, [C - 0.67, C + 0.67], SILL[1], GROUP, 1, rnd)
     E = DEEP / 2
     for f in (west, east):
@@ -414,14 +490,17 @@ def build(key="barracks"):
     portal(centre, main, C, 1.165, 3.71, 0.245, 2.04, 3.75, 2.47)
     for f in (west, east):
         portal(f, main, E, 0.575, 3.72, 0.13, 1.13, 3.60, 1.72, end=True, opened=0)
+    back = [(rear, C - 4.85), (rear, C + 4.85)] + [(f, W + q) for f in (rear_e, rear_w) for q in (-5.08, 5.08)]
+    for f, q in back:
+        portal(f, main, q, 0.575, 3.72, 0.13, 1.13, 3.60, 1.72, end=True, opened=0)
 
     # The wall itself, up to the frieze of the wings and the string under the second storey.
     holes = [affinity.translate(h, f.start, 0) for f in F for h in f.holes]
     low, tall = 11.42, WING - 0.15
-    top = [(0, tall), (F[2].start, tall), (F[2].start, low), (F[5].start, low), (F[5].start, tall), (F[8].start, tall), (F[8].start, low), (F[14].start, low), (F[14].start, tall), (around.length, tall)]
+    top = [(0, tall), (F[2].start, tall), (F[2].start, low), (F[5].start, low), (F[5].start, tall), (F[8].start, tall), (F[8].start, low), (F[10].start, low), (F[10].start, tall), (around.length, tall)]
     main["walls"].wall(around, T, 0.0, top, holes, back="inside", cap="wall")
 
-    # Channelled ground floor: bands 18 mm proud, with ochre joints between them, carried round every corner.
+    # Channelled ground floor: bands 18 mm proud, with sunk joints between them, carried round every corner.
     joints = [1.83 + 0.49 * k for k in range(9)]
     clear = unary_union([affinity.translate(q, f.start, 0) for f in F for q in f.relief + f.holes])
     for a, c in zip([1.12] + joints, joints + [STRING + 0.02]):
@@ -432,11 +511,13 @@ def build(key="barracks"):
         flat(main["walls"], around, box(0, z - 0.0141, around.length, z + 0.0141).difference(clear), 0.004, -0.01, "channel")
 
     # Plinth, string course, frieze, cornice and downpipes. Outer corners have a smooth pier.
-    turns, arm = {0, 1, 2, 5, 6, 7, 8, 11, 12, 15}, 0.52
+    turns, arm = {0, 1, 2, 5, 6, 7, 8, 11}, 0.52
+    breaks = []
     for i, f in enumerate(F):
         L = f.path.length
         a, c = (arm if i in turns else 0.0), (arm if (i + 1) % len(F) in turns else 0.0)
-        gap = [(C - 1.80, C + 1.80)] if f is centre else [(E - 0.95, E + 0.95)] if f in (west, east) else []
+        gap = [(C - 1.80, C + 1.80)] if f is centre else [(E - 0.95, E + 0.95)] if f in (west, east) else sorted((q - 0.95, q + 0.95) for g, q in back if g is f)
+        breaks += [(f.start + q0, f.start + q1) for q0, q1 in gap]
         marks = [a] + [q for g in gap for q in g] + [L - c]
         for s0, s1 in zip(marks[::2], marks[1::2]):
             plinth(base, f, s0, s1, rnd)
@@ -445,11 +526,11 @@ def build(key="barracks"):
         la, lb = hypot(x - ax, y - ay), hypot(bx - x, by - y)
         ta, tb = min(arm, la) / la, min(arm, lb) / lb
         p = Path.poly([(x + (ax - x) * ta, y + (ay - y) * ta), (x, y), (x + (bx - x) * tb, y + (by - y) * tb)])
-        main["trims"].block(p, 0, p.length, -0.05, 0.969, 0.075, -0.02, "ochre")
-    for pts in ([(-X0, E - 0.95), (-X0, 0), (-X1, 0), (-X1, SET), (-1.80, SET)], [(1.80, SET), (X1, SET), (X1, 0), (X0, 0), (X0, E - 0.95)],
-                [(X0, E + 0.95), *ring[7:], ring[0], (-X0, E + 0.95)]):
-        main["trims"].profile(Path.poly(pts), [(-0.02, 0.97), (0.10, 0.97), (0.12, 1.0), (0.12, 1.06), (0.085, 1.10), (0.03, 1.125), (-0.02, 1.13)], "ochre")
-    main["trims"].profile(around, [(-0.02, STRING), (0.055, STRING), (0.06, STRING + 0.05), (0.095, STRING + 0.075), (0.125, STRING + 0.085), (0.125, STRING + 0.15), (0.05, STRING + 0.175), (-0.02, STRING + 0.185)], "ochre")
+        main["trims"].block(p, 0, p.length, -0.05, 0.969, 0.075, -0.02, "trim")
+    edges = [0.0] + [q for g in sorted(breaks) for q in g] + [around.length]
+    for s0, s1 in zip(edges[::2], edges[1::2]):
+        main["trims"].profile(around, [(-0.02, 0.97), (0.10, 0.97), (0.12, 1.0), (0.12, 1.06), (0.085, 1.10), (0.03, 1.125), (-0.02, 1.13)], "trim", s0, s1)
+    main["trims"].profile(around, [(-0.02, STRING), (0.055, STRING), (0.06, STRING + 0.05), (0.095, STRING + 0.075), (0.125, STRING + 0.085), (0.125, STRING + 0.15), (0.05, STRING + 0.175), (-0.02, STRING + 0.185)], "trim")
     for pts in ([(-X1, DEEP), (-X0, DEEP), (-X0, 0), (-X1, 0)], [(X1, 0), (X0, 0), (X0, DEEP), (X1, DEEP)]):
         p = Path.poly(pts)
         for i in range(3):
@@ -466,29 +547,28 @@ def build(key="barracks"):
     for q in (0.22, centre.path.length - 0.22):
         pipe(main["iron"], main["trims"], centre.path, q, 11.30)
 
-    # The second storey of the centre, from the 1929 sheet.
-    up = [(-X1, SET), (X1, SET), (X1, BACK), (BAY, BACK), (BAY, TAIL), (-BAY, TAIL), (-BAY, BACK), (-X1, BACK)]
+    # The second storey of the centre, from the 1929 sheet and the parade photograph.
+    up = [(-X1, SET), (X1, SET), (X1, BACK), (-X1, BACK)]
     high = Path.poly(up, closed=True)
     H = [Face(a, c, s) for a, c, s in zip(up, up[1:] + up[:1], high.at)]
     for q in ones:
         for k in (-1, 1):
             dressing(H[0], lost, [C + k * q], SILL[2], SINGLE, 2, rnd, clear=True)
     dressing(H[0], lost, [C - 0.67, C + 0.67], SILL[2], GROUP, 2, rnd)
-    for f, qs in ((H[2], (2.0, 5.1, 7.5)), (H[6], (1.6, 4.0, 7.1))):
-        for q in qs:
-            dressing(f, lost, [q], SILL[2], SINGLE, 2, rnd)
-    for q in (2.4, 2 * BAY - 2.4):
-        dressing(H[4], lost, [q], SILL[2], SINGLE, 2, rnd)
-    dressing(H[4], lost, [BAY - 0.645, BAY + 0.645], SILL[2], GROUP, 2, rnd)
+    for q in PAIRS:
+        dressing(H[2], lost, [C + q - 0.69, C + q + 0.69], SILL[2], GROUP, 2, rnd)
+    # Three vent pipes behind the parapet, near the north-west corner.
+    for x in (-13.6, -14.1, -14.7):
+        lost["trims"].turned(x, BACK - 0.30, [(0.062, CROWN - 0.05), (0.062, CROWN + 0.30), (0.085, CROWN + 0.31), (0.085, CROWN + 0.36), (0, CROWN + 0.40)], "roll", 16)
     lost["walls"].wall(high, T, low, CROWN - 0.15, [affinity.translate(h, f.start, 0) for f in H for h in f.holes], back="inside", cap="wall")
-    lost["trims"].profile(high, [(-0.02, 11.36), (0.055, 11.36), (0.06, 11.41), (0.095, 11.435), (0.125, 11.445), (0.125, 11.51), (0.05, 11.535), (-0.02, 11.545)], "ochre")
+    lost["trims"].profile(high, [(-0.02, 11.36), (0.055, 11.36), (0.06, 11.41), (0.095, 11.435), (0.125, 11.445), (0.125, 11.51), (0.05, 11.535), (-0.02, 11.545)], "trim")
     for i, f in enumerate(H):
         frieze(lost["trims"], high, CROWN - 1.11, CROWN, max(2, round(f.path.length / 0.489)), high.at[i], high.at[i + 1])
 
     interiors(main["inner"], lost["inner"], main["wood"], main["panes"], main["iron"], lost["wood"], floors)
-    forecourt(ground, main["wood"], main["iron"], centre, F, west, east, C, E)
+    forecourt(ground, main["wood"], main["iron"], centre, F, west, east, C, E, back)
     present = roof_storey(group, rnd)
-    objects = [b.make(mats) for b in [*main.values(), *lost.values(), floors, base, ground, present] if b.f]
+    objects = [b.make(mats, 20 if b is base else 32) for b in [*main.values(), *lost.values(), floors, base, ground, present] if b.f]      # the planes of split stone meet in sharp lines
     for o in objects:
         if o.name.startswith("Later • "):
             o.hide_render = o.hide_viewport = True
@@ -499,8 +579,7 @@ def roof_storey(group, rnd):
     """The band and the set-back roof storey seen in the photographs, seven lights grouped 3, 1, 3. Hidden by default."""
     b = Body("Later • Roof storey as it stands", group, 0.006)
     up = Path.poly([(-X1, SET), (X1, SET)])
-    b.profile(up, [(-0.4, 11.42), (0.06, 11.42), (0.10, 11.50), (0.10, 11.56), (0.05, 11.60), (0.05, 12.36), (0.20, 12.42), (0.20, 12.55), (-0.4, 12.55)], "ochre")
-    front = Path.poly([(-7.45, 5.0), (7.45, 5.0)])
+    b.profile(up, [(-0.4, 11.42), (0.06, 11.42), (0.10, 11.50), (0.10, 11.56), (0.05, 11.60), (0.05, 12.36), (0.20, 12.42), (0.20, 12.55), (-0.4, 12.55)], "trim")
     f = Face((-7.45, 5.0), (7.45, 5.0), 0)
     B = dict(walls=b, trims=b, wood=b, panes=b, iron=b, inner=b)
     for q in (-4.15, 4.15):
@@ -514,15 +593,15 @@ def roof_storey(group, rnd):
 
 
 def interiors(b, up, wood, panes, iron, upwood, floors):
-    """The corridor from end to end, rooms on either side of it, and the second-floor dormitory of the 1929 plan."""
-    outline = Polygon([(-X0, 0), (-X1, 0), (-X1, SET), (X1, SET), (X1, 0), (X0, 0), (X0, DEEP), (X1, DEEP), (X1, BACK), (BAY, BACK), (BAY, TAIL), (-BAY, TAIL), (-BAY, BACK), (-X1, BACK), (-X1, DEEP), (-X0, DEEP)])
+    """The corridor from end to end, rooms on either side of it, and the second-floor sick bay of the 1929 plan."""
+    outline = Polygon(RING)
     inside = outline.buffer(-T, join_style=2)
     y0, y1, w = 6.24, 8.84, 0.40
     corridor = box(-X0 + T, y0, X0 - T, y1)
     hall = box(-1.95, SET + T, 1.95, y0 + 0.01)
     divide = lambda cuts, lo, hi: [box(a + 0.1, lo, c - 0.1, hi) for a, c in zip(cuts, cuts[1:])]
     south = [box(-X0, 0, -X0 + 5.0, y0 - w), box(-X0 + 5.2, 0, -X1 - 0.3, y0 - w)] + divide([-X1 - 0.2, -8.45, -2.15], 0, y0 - w) + divide([2.15, 8.45, X1 + 0.2], 0, y0 - w) + [box(X1 + 0.3, 0, X0 - 5.2, y0 - w), box(X0 - 5.0, 0, X0, y0 - w)]
-    north = divide([-X0 - 1, -20.2, -X1, -9.2, -BAY + 0.1, 0.0, BAY - 0.1, 9.2, X1, 20.2, X0 + 1], y1 + w, 20)
+    north = divide([-X0 - 1, -20.2, -X1, -9.2, -2.3, 2.3, 9.2, X1, 20.2, X0 + 1], y1 + w, 20)
     clip = lambda rooms: [r.intersection(inside) for r in rooms]
     south, north = clip(south), clip(north)
     doors = []
@@ -586,9 +665,8 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
             s = 0.16 + 0.28 * k
             b.tube([n.map(s, F0 + 1.77, 0.02), n.map(s, F0 + 1.77, 0.09), n.map(s, F0 + 1.80, 0.12)], 0.011, "oak", 8)
     # Rooms that show through open doors and windows.
+    arredi.barracks(b.collection, F0, y0, y1, (8.8, -9.0, 16.2, -16.6), [(x, 3.15, 180) for x in (-12.4, -5.0, 5.6, 12.6)])
     for x in (-12.4, -5.0, 5.6, 12.6):
-        desk(b, x - 0.7, 4.0, F0, 0)
-        chair(b, x, 3.45, F0, 175)
         globe(b, x, 3.7, C0, 1.3, 0.14)
         globe(b, x, 11.6, C0, 1.3, 0.14)
     for x in (-23.0, 23.0):
@@ -598,88 +676,88 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
     for x in (-12, -5.2, 5.2, 12):
         globe(b, x, 3.7, C1, 1.3, 0.14)
 
-    # Second floor: the dormitory in front of the corridor, beds with their heads to the corridor wall.
-    deck = Polygon([(-X1, SET), (X1, SET), (X1, BACK), (BAY, BACK), (BAY, TAIL), (-BAY, TAIL), (-BAY, BACK), (-X1, BACK)]).buffer(-T, join_style=2)
-    dorm = box(-11.55, 0, -2.25, y0 - w)
-    front = [box(-99, 0, -11.75, y0 - w), dorm, box(-2.05, 0, 2.05, y0 - w), box(2.25, 0, 8.45, y0 - w), box(8.65, 0, 99, y0 - w)]
+    # Second floor: the sick bay in front of the corridor, set out as the sheet of 1929 draws it. Its beds are 77 cm wide and stand 1.264 m from
+    # middle to middle, so half a metre lies between them, as the Enciclopedia Italiana gives it for barracks (s.v. Caserma, 1931).
+    deck = box(-X1, SET, X1, BACK).buffer(-T, join_style=2)
+    ward, alcove = box(-11.98, 0, -2.13, y0 - w), box(-1.79, 0, 1.88, y0 - w)
+    front = [box(-99, 0, -13.45, y0 - w), box(-13.25, 0, -12.18, y0 - w), ward, alcove, box(2.25, 0, 8.45, y0 - w), box(8.65, 0, 99, y0 - w)]
     rest = [box(a + 0.1, y1 + w, c - 0.1, 99) for a, c in zip([-99, -9.2, -3.0, 3.0, 9.2], [-9.2, -3.0, 3.0, 9.2, 99])]
     across = box(-99, y0, 99, y1)
-    ways = [way(x, y0 - w) for x in (-13.2, -10.6, 0.0, 5.2, 12.0)] + [way(x, y1) for x in (-12.4, -6.0, 0.0, 6.0, 12.4)]
+    gate = box(-2.18, 1.86, -1.74, 2.96)
+    ways = [way(x, y0 - w) for x in (-14.25, -12.72, -10.81, -0.98, 5.2, 12.0)] + [way(x, y1) for x in (-12.4, -6.0, 0.0, 6.0, 12.4)] + [gate]
     poche(up, deck, [r.intersection(deck) for r in front + rest + [across]], ways, F2, C2, F2 + 2.65)
     up.slab(deck.buffer(0.001), 11.405, F2 - 0.02, "inside")
     # Cement tiles with a dark margin, as in the corridor below. Tiles upstairs are inferred.
     x0, x1 = -X1 + T, X1 - T
-    middle = box(-11.55, SET + T, -2.25, y0 - w).buffer(-0.40, join_style=2)
+    middle = unary_union([box(a, SET + T, c, y0 - w).buffer(-0.40, join_style=2) for a, c in ((-11.98, -2.13), (-1.79, 1.88))])
     up.slab(box(x0, SET + T, x1, BACK - T).difference(middle.buffer(0.20, join_style=2)), F2 - 0.02, F2, "hall")
     up.slab(middle.buffer(0.20, join_style=2).difference(middle), F2 - 0.02, F2, "border")
     up.slab(middle, F2 - 0.02, F2, "hall")
     up.slab(deck.buffer(0.001), C2, 16.35, "roof", under="inside")
-    for x in (-9.2, -4.6, 4.0, 9.0):
+    for x in (-8.60, -5.36, 4.0, 9.0):
         up.slab(box(x - 0.15, SET + T + 0.001, x + 0.15, y0 - w - 0.001), C2 - 0.30, C2 - 0.001, "inside")
-    # The corridor wall, read from the room, west to east.
-    heads = Path.poly([(-11.55, y0 - w), (-2.25, y0 - w)])
-    s = -10.6 + 11.55
-    for a, c in ((0, s - 0.60), (s + 0.60, heads.length)):
-        up.block(heads, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
-        up.block(heads, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
-        up.block(heads, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
-    flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.516, F2 - 1, s + 0.516, F2 + 2.646)), 0.022, -0.02, "door")
-    door_leaf(upwood, heads, s - 0.515, s + 0.515, F2 + 0.01, F2 + 2.645, -0.05, [(0.5, 0.15, 0.66, 0.18), (0.5, 0.42, 0.66, 0.26), (0.5, 0.77, 0.66, 0.34)])
-    handle(up, heads, s + 0.44, F2 + 1.03, -0.024, -1)
-    for x, k in ((-11.55, 1), (-2.25, -1)):
-        q = Path.poly([(x, SET + T), (x, y0 - w)] if k > 0 else [(x, y0 - w), (x, SET + T)])
-        up.block(q, 0, q.length, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
-        up.block(q, 0, q.length, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
-        up.block(q, 0, q.length, F2, F2 + 0.14, 0.018, -0.02, "oak")
-    for k in range(7):
-        x = -9.25 + 1.02 * k
-        bed(up, x, y0 - w - 0.05, F2, 180, k)
-        # A shelf with pegs over each bed, and a kit chest at its foot.
-        a = x + 11.55
-        up.block(heads, a - 0.34, a + 0.34, F2 + 1.70, F2 + 1.725, 0.24, 0.0, "oak")
-        up.block(heads, a - 0.34, a + 0.34, F2 + 1.60, F2 + 1.70, 0.02, 0.0, "oak")
-        for j in (-0.30, 0.27):
-            up.block(heads, a + j, a + j + 0.03, F2 + 1.52, F2 + 1.70, 0.12, 0.0, "oak")
-        # Kit folded square on the shelf.
-        up.block(heads, a - 0.30, a + 0.06, F2 + 1.726, F2 + 1.80, 0.225, 0.02, "blanket")
-        up.block(heads, a - 0.28, a + 0.05, F2 + 1.801, F2 + 1.85, 0.215, 0.03, "linen")
-        for j in (-0.2, 0, 0.2):
-            up.tube([heads.map(a + j, F2 + 1.65, 0.01), heads.map(a + j, F2 + 1.65, 0.07), heads.map(a + j, F2 + 1.68, 0.09)], 0.009, "oak", 8)
-        y = y0 - w - 2.44
-        up.slab(box(x - 0.36, y, x + 0.36, y + 0.36), F2 + 0.02, F2 + 0.36, "oak")
-        up.slab(box(x - 0.375, y - 0.012, x + 0.375, y + 0.372), F2 + 0.362, F2 + 0.392, "oak")
-        up.slab(box(x - 0.03, y - 0.022, x + 0.03, y - 0.012), F2 + 0.30, F2 + 0.37, "brass")
-    for x in (-8.9, -4.9):
+
+    # Oil paint to the height of a shoulder with a dark line over it, and a skirting, on every wall that has no window.
+    def lined(points, gaps=()):
+        q = Path.poly(points)
+        edges = [0] + [e for g in gaps for e in g] + [q.length]
+        for a, c in zip(edges[::2], edges[1::2]):
+            up.block(q, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
+            up.block(q, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
+            up.block(q, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
+        return q
+    top, sill = y0 - w, SET + T
+    for a, c, x in ((-11.98, -2.13, -10.81), (-1.79, 1.88, -0.98)):
+        s = x - a
+        heads = lined([(a, top), (c, top)], [(s - 0.60, s + 0.60)])
+        flat(upwood, heads, box(s - 0.60, F2, s + 0.60, F2 + 2.74).difference(box(s - 0.516, F2 - 1, s + 0.516, F2 + 2.646)), 0.022, -0.02, "door")
+        door_leaf(upwood, heads, s - 0.515, s + 0.515, F2 + 0.01, F2 + 2.645, -0.05, [(0.5, 0.15, 0.66, 0.18), (0.5, 0.42, 0.66, 0.26), (0.5, 0.77, 0.66, 0.34)])
+        handle(up, heads, s + 0.44, F2 + 1.03, -0.024, -1)
+    lined([(-11.98, sill), (-11.98, top)])
+    lined([(-2.13, top), (-2.13, sill)], [(top - gate.bounds[3], top - gate.bounds[1])])
+    lined([(-1.79, sill), (-1.79, top)], [(gate.bounds[1] - sill, gate.bounds[3] - sill)])
+    lined([(1.88, top), (1.88, sill)])
+    # Six beds in the row, one by itself behind a screen, three in the alcove.
+    beds = [(-9.26 + 1.264 * k, top - 0.09, 180) for k in range(6)] + [(-11.98 + 0.09, sill + 0.80, -90)] + [(1.88 - 0.09, top - 0.95 - 1.20 * k, 90) for k in range(3)]
+    for k, (x, y, turn) in enumerate(beds):
+        bed(up, x, y, F2, turn, k, "cover", 0.77, 1.88, "bed", "blanket")
+    arredi.ward(up.collection, F2, beds, top, sill)
+    for x in (-8.60 + 1.62, -3.75, 0.05):
         globe(up, x, 3.6, C2, 1.35, 0.15)
-    up.slab(box(-3.35, 1.72, -2.45, 2.12), F2 + 0.70, F2 + 0.73, "oak")
-    for x in (-3.30, -2.54):
-        for y in (1.76, 2.04):
-            up.slab(box(x, y, x + 0.04, y + 0.04), F2, F2 + 0.70, "oak")
-    up.turned(-2.9, 1.92, [(0, F2 + 0.731), (0.13, F2 + 0.731), (0.19, F2 + 0.80), (0.20, F2 + 0.85), (0.19, F2 + 0.85), (0.12, F2 + 0.745), (0, F2 + 0.745)], "dress", 28)
 
 
-def forecourt(b, wood, iron, centre, F, west, east, C, E):
+def forecourt(b, wood, iron, centre, F, west, east, C, E, back):
     """Steps, stone balls, the paved strip and the signal mast."""
     steps(b, centre, C, F0 - 0.002, 5, 0.31, 2.35)
     for f in (west, east):
         steps(b, f, E, F0 - 0.002, 4, 0.31, 1.25)
+    for f, q in back:
+        steps(b, f, q, F0 - 0.002, 4, 0.31, 1.25)
     for k in (-1, 1):
         x, y, r, z = k * 2.05, SET - 0.40, 0.29, F0
         b.turned(x, y, [(0, z - 0.004), (0.20, z - 0.004), (0.20, z + 0.05), (0.13, z + 0.075)] + [(r * sin(t), z + 0.05 + r - r * cos(t)) for t in (pi * (0.14 + 0.86 * j / 18) for j in range(19))], "ball", 40)
-    ring = Polygon([p for p in [(-X0, 0), (-X1, 0), (-X1, SET), (X1, SET), (X1, 0), (X0, 0), (X0, DEEP), (-X0, DEEP)]])
-    walk = ring.buffer(2.0, join_style=2).difference(ring.buffer(0.03, join_style=2)).difference(box(-99, DEEP - 0.5, 99, 99))
+    ring = Polygon(RING)
+    walk = box(-X0 - 2, -2, X0 + 2, DEEP + 2).difference(ring.buffer(0.03, join_style=2)).difference(box(-X1 + 1.97, -3, X1 - 1.97, SET - 2))
     walk = walk.union(box(-4.2, -7.4, 4.2, -1.9)).difference(ring.buffer(0.03, join_style=2))
-    clear = unary_union([box(-3.65, SET - 1.92, 3.65, SET + 1)] + [box(k * (X0 + 0.8) - 0.85, E - 2.25, k * (X0 + 0.8) + 0.85, E + 2.25) for k in (-1, 1)])
+    clear = unary_union([box(-3.65, SET - 1.92, 3.65, SET + 1)] + [box(k * (X0 + 0.8) - 0.85, E - 2.25, k * (X0 + 0.8) + 0.85, E + 2.25) for k in (-1, 1)] + [Polygon([(o.x + s, o.y + t) for s, t in ((-2.25, -0.3), (2.25, -0.3), (2.25, 1.62), (-2.25, 1.62))]) for o in (f.path.map(q, 0, 0) for f, q in back)])
     inside = walk.buffer(-0.15, join_style=2).union(walk.intersection(ring.buffer(0.3, join_style=2))).intersection(walk)
     b.slab(walk.difference(inside), -0.15, 0.09, "kerb")
     b.slab(inside, -0.15, 0.066, "joint")
     size, x0, y0 = 0.60, -34, -8
     for i in range(int(68 / size)):
-        for j in range(int(24 / size)):
+        for j in range(int(26 / size)):
             q = box(x0 + size * i + 0.004, y0 + size * j + 0.004, x0 + size * (i + 1) - 0.004, y0 + size * (j + 1) - 0.004)
             for p in pieces(q.intersection(inside)):
                 if p.area > 0.01 and not clear.contains(p):
                     b.slab(p, 0.0, 0.082 + 0.0015 * ((i * 7 + j * 13) % 3 - 1), "pave")
+    # The flagstaff on the roof, over the door: a cement foot on the screed, an iron shoe, a painted pole with a button and a halyard.
+    x, y, _, head = ROOF_STAFF
+    b.slab(box(x - 0.34, y - 0.34, x + 0.34, y + 0.34), 16.34, 16.72, "kerb")
+    b.slab(box(x - 0.26, y - 0.26, x + 0.26, y + 0.26), 16.721, 16.86, "kerb")
+    iron.turned(x, y, [(0, 16.85), (0.095, 16.85), (0.095, 16.88), (0.066, 16.90), (0.066, 17.20), (0.05, 17.20)], "iron", 20)
+    wood.turned(x, y, [(0.052, 16.88), (0.050, 18.6), (0.032, head), (0, head)], "mast", 18)
+    iron.turned(x, y, [(0, head), (0.062, head + 0.005), (0.062, head + 0.045), (0.02, head + 0.075), (0, head + 0.08)], "brass", 18)
+    iron.tube([(x + 0.058, y - 0.02, head + 0.01), (x + 0.075, y - 0.03, 20.1), (x + 0.062, y - 0.02, 17.35)], 0.004, "rope", 5)
     # The mast: a lower mast, a topmast and one yard, with stays and halyards.
     x, y = 7.4, -4.9
     b.slab(box(x - 0.55, y - 0.55, x + 0.55, y + 0.55), -0.1, 0.28, "kerb")
@@ -692,5 +770,13 @@ def forecourt(b, wood, iron, centre, F, west, east, C, E):
     for dx in (-1.9, 2.2):
         iron.tube([(x + dx, y - 0.08, 10.17), (x + dx * 0.12, y - 0.13, 1.2)], 0.004, "rope", 5)
         iron.tube([(x + dx, y - 0.08, 10.2), (x + 0.15, y, 12.0)], 0.005, "iron", 5)
-    for dx, dy in ((-3.0, 1.2), (3.2, 1.2), (0.2, -2.3)):
-        iron.tube([(x + 0.13, y, 9.4), (x + dx, y + dy, 0.05)], 0.006, "iron", 6)
+    # Three stays of wire. Each comes down to a bottle screw, and that to a ring in a block of cement.
+    for dx, dy in ((-1.45, 1.35), (1.75, 1.35), (0.2, -2.3)):
+        a, e = Vector((x + 0.13, y, 9.4)), Vector((x + dx, y + dy, 0.16))
+        way = (e - a).normalized()
+        iron.tube([a, e - way * 0.55], 0.005, "iron", 6)
+        iron.tube([e - way * 0.56, e - way * 0.40], 0.008, "iron", 8)
+        iron.tube([e - way * 0.42, e - way * 0.18], 0.017, "iron", 10)
+        iron.tube([e - way * 0.20, e - way * 0.03], 0.008, "iron", 8)
+        iron.tube([e + Vector((0.042 * cos(q), 0, 0.042 * sin(q) - 0.01)) for q in (pi * k / 6 for k in range(13))], 0.008, "iron", 6)
+        b.slab(box(e.x - 0.19, e.y - 0.19, e.x + 0.19, e.y + 0.19), -0.15, 0.10, "kerb")

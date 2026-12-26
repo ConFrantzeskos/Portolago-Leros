@@ -12,7 +12,7 @@ the page in film/site looks for, so OUT can be its media folder.
 Each clip is read one frame at a time and passed to the encoder untouched, except under a title, a fade or a
 dissolve. Needs numpy, Pillow and any ffmpeg with x264.
 
-The typeface in fonts/ is the page's Baskervville, saved as a plain TTF, with its licence and its letter spacing table.
+The typefaces in fonts/ are the page's Baskervville and, for Greek, GFS Didot, saved as plain TTF with their licences and letter spacing tables.
 """
 
 import argparse
@@ -32,6 +32,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = Path(__file__).resolve().parent
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 FONT = HERE / "fonts" / "Baskervville-Regular.ttf"
+GREEK = HERE / "fonts" / "LagoGreek-Regular.ttf"  # Baskervville has no Greek. This is GFS Didot, joined into one file and renamed as its licence asks
+GREEK_SIZE = 1.03  # brings its capitals to the height of the other's
 FPS, RATE = 24, 48000
 
 # The film's shots, their joins and their words come from lago.py, where the cameras are.
@@ -59,6 +61,7 @@ for _spec in lago.FILM:
         CUTS.append(Cut(_spec, CUTS[-1].start + CUTS[-1].n if CUTS else 0))
 BLACK = CUTS[-1].start + CUTS[-1].n
 TOTAL = BLACK + round(CREDITS * FPS)
+ENDS = [(BLACK + 8, BLACK + 116), (BLACK + 124, BLACK + 232)]  # the last words, then the credit: first and last frame of each card. vtt.py uses them too
 FADE_UP, FADE_OUT = 72, 48  # the first three seconds, and the last two before the credits
 HOLD = 12  # a clip may be this many frames short, and its last frame is held
 
@@ -172,6 +175,8 @@ def exactly(source, n, name):
             return
     if x is None:
         sys.exit(f"{name} gave no pictures")
+    if n - i > HOLD:
+        print(f"{name} is {n - i} frames short, and its last picture is held", flush=True)
     for _ in range(n - i):
         yield x
 
@@ -179,14 +184,26 @@ def exactly(source, n, name):
 # Titles.
 
 @cache
-def face(px):
-    return ImageFont.truetype(str(FONT), px, layout_engine=ImageFont.Layout.BASIC)
+def face(px, greek=False):
+    return ImageFont.truetype(str(GREEK if greek else FONT), round(px * GREEK_SIZE) if greek else px, layout_engine=ImageFont.Layout.BASIC)
 
 
 @cache
-def kerning():
+def kerning(greek=False):
     """Spacing of letter pairs, in thousandths of an em, copied from the font. Pillow alone does not apply it everywhere."""
-    return json.loads((FONT.parent / "kerning.json").read_text(encoding="utf-8"))
+    return json.loads((FONT.parent / ("kerning.el.json" if greek else "kerning.json")).read_text(encoding="utf-8"))
+
+
+@cache
+def letters_of(greek=False):
+    """Every letter the typeface really has."""
+    from fontTools.ttLib import TTFont
+
+    return frozenset(map(chr, TTFont(str(GREEK if greek else FONT)).getBestCmap()))
+
+
+def is_greek(line):
+    return any("\u0370" <= ch <= "\u03ff" or "\u1f00" <= ch <= "\u1fff" for ch in line)
 
 
 def typeset(text):
@@ -201,12 +218,15 @@ def typeset(text):
 
 def set_line(line):
     """Letters with their places along the line, in ems."""
-    out, x = [], 0.0
+    out, x, greek = [], 0.0, is_greek(line)
+    lost = sorted(set(line) - letters_of(greek))
+    if lost:
+        raise SystemExit(f"The typeface has no {' '.join(lost)} for: {line}")
     for i, ch in enumerate(line):
         if i:
-            x += kerning().get(line[i - 1] + ch, 0) / 1000 + TRACKING
+            x += kerning(greek).get(line[i - 1] + ch, 0) / 1000 + TRACKING
         out.append((ch, x))
-        x += face(1000).getlength(ch) / 1000
+        x += face(1000, greek).getlength(ch) / 1000
     if line[:1] in "“‘«":  # an opening quote hangs outside the margin
         out = [(ch, p - out[1][1]) for ch, p in out]
     return out
@@ -227,15 +247,15 @@ class Title:
         for i, (text, scale) in enumerate(lines):
             if i:
                 y += LEADING * em * scale + (0.32 * em if lines[i - 1][0].endswith(("”", "»")) else 0)
-            places.append((set_line(text), scale, y))
+            places.append((set_line(text), scale, y, is_greek(text)))
         left, foot = LEFT * size.h, size.h * (1 - BASE)
-        wide = max(p[-1][1] * s for p, s, _ in places) * em + em
+        wide = max(p[-1][1] * s for p, s, *_ in places) * em + em
         top = foot - y - em  # of the first line
         self.y0 = y0 = max(0, int(top - 0.36 * size.h) // 2 * 2)  # all that changes lies below this row
         big = Image.new("L", (size.w * over, (size.h - y0) * over))
         draw = ImageDraw.Draw(big)
-        for letters, scale, line in places:
-            font = face(round(em * scale * over))
+        for letters, scale, line, greek in places:
+            font = face(round(em * scale * over), greek)
             for ch, x in letters:
                 draw.text((round((left + x * em * scale) * over), round((foot - y + line - y0) * over)), ch, fill=255, font=font, anchor="ls")
         text = big.reduce(over)
@@ -313,8 +333,9 @@ def film_titles(size, tongue="en"):
             scale = 2.1 if kind and kind[0] == "title" else 1.0
             out.append(Title([(typeset(line), scale) for line in ([words] if scale > 1 else wrap(words))], a, b, size))
     say = lambda words: other.get(words, words)
-    last = [(typeset(line), s) for text, s in ((say(lago.LAST_WORDS), 1.0), *((say(x), 0.62) for x in lago.CREDITS)) for line in wrap(text, 58 if s == 1 else 100)]
-    out.append(Title(last, BLACK + 12, TOTAL - 24, size))
+    cards = [(lago.LAST_WORDS, 1.0), *((x, 0.8) for x in lago.CREDITS)]
+    for (words, scale), (a, b) in zip(cards, ENDS, strict=True):
+        out.append(Title([(typeset(line), scale) for line in wrap(say(words))], a, b, size))
     return out
 
 
@@ -483,24 +504,27 @@ def encode(source, total, size, titles, up, out_at, outputs, wav, poster, args):
 
 
 def survey(clips):
-    """What is wrong with the film's clips: shot number, frames found and a few words."""
+    """What is wrong with the film's clips: shot number, whether it stops the film, and a few words."""
     found, wrong = [], []
     for i, c in enumerate(CUTS):
-        path = clips / f"{c.name}.mp4"
-        got = probe(path) if path.exists() else None
-        found.append(got)
-        if not got:
-            wrong.append((i, 0, "cannot be read" if path.exists() else "missing"))
-            continue
-        words = []
-        if got[0] != c.n:
-            words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
-        if got[1] < 1920 or got[1] * 9 != got[2] * 16:
-            words.append(f"{got[1]} x {got[2]}")
-        if abs(got[3] - FPS) > 0.01:
-            words.append(f"{got[3]:g} frames a second")
-        if words:
-            wrong.append((i, got[0], ", ".join(words)))
+        # A shot that turns into another needs both.
+        for name in [c.name] + ([c.spec["into"][0]] if c.spec.get("into") else []):
+            path = clips / f"{name}.mp4"
+            got = probe(path) if path.exists() else None
+            if name == c.name:
+                found.append(got)
+            if not got:
+                wrong.append((i, True, f"{name} {'cannot be read' if path.exists() else 'is missing'}"))
+                continue
+            words = []
+            if got[0] != c.n:
+                words.append(f"{got[0]} frames, needs {c.n} ({abs(got[0] - c.n)} {'over' if got[0] > c.n else 'short'})")
+            if got[1] < 1920 or got[1] * 9 != got[2] * 16:
+                words.append(f"{got[1]} x {got[2]}")
+            if abs(got[3] - FPS) > 0.01:
+                words.append(f"{got[3]:g} frames a second")
+            if words:
+                wrong.append((i, got[0] < c.n - HOLD or abs(got[3] - FPS) > 0.01, f"{name}: {', '.join(words)}"))
     return found, wrong
 
 
@@ -539,7 +563,7 @@ def main():
     if args.job == "check":
         found, wrong = survey(args.clips)
         tell(wrong)
-        print(f"{len(CUTS) - len(wrong)} of {len(CUTS)} shots are ready, {TOTAL / FPS:.1f} s in all")
+        print(f"{len(CUTS) - len({i for i, *_ in wrong})} of {len(CUTS)} shots are ready, {TOTAL / FPS:.1f} s in all")
         sys.exit(1 if wrong else 0)
 
     size = Size(args.size)
@@ -548,15 +572,16 @@ def main():
     if args.job == "film":
         found, wrong = survey(args.clips)
         tell(wrong)
-        if not args.draft and any(n < CUTS[i].n - HOLD for i, n, _ in wrong):
-            sys.exit("Some shots are missing or too short. Render them, or use --draft to see the film with grey cards.")
+        if not args.draft and any(stop for _, stop, _ in wrong):
+            sys.exit("Some shots are missing, too short or at the wrong speed. Render them, or use --draft to see the film with grey cards.")
         folder, total = args.out / "film", TOTAL
         poster = round(next(c.start + c.n * 0.6 for c in CUTS if c.name == lago.POSTER) if args.poster is None else args.poster * FPS), folder / "portolago-film.jpg"
         titles = film_titles(size, args.tongue)
         up, out_at = FADE_UP, (BLACK - FADE_OUT, BLACK)
         outputs = sizes(folder / "portolago-film.mp4", size, args.crf)
         outputs.append((folder / "portolago-film-720.mp4", min(size.w, 1920) // 3 // 2 * 4, min(size.h, 1080) // 3 // 2 * 4, args.crf + 3))
-        start = max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) if args.poster_only else 0
+        # One shot early, so that a poster taken inside a dissolve is the same as the film's own picture there.
+        start = max(0, max(i for i, c in enumerate(CUTS) if c.start <= poster[0]) - 1) if args.poster_only else 0
         source, first = film_frames(args.clips, size, found, start), CUTS[start].start
     else:
         paths = [args.clips / f"{name.strip().removesuffix('.mp4')}.mp4" for name in args.shots.split(",") if name.strip()]

@@ -2,21 +2,30 @@
 
 Sheet axes: x runs along the main front from its middle, y runs away from it into the building. z = 0 is the ground at the front.
 
-warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
+warehouse-25, Il Grande Magazzino. The Ministry of Culture dates it to 1939. A photograph that the AIAL dates to 4 November 1935 shows its east side
+in scaffolding, up to the eaves and without a roof. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
-  (inferred) All heights. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
-gonia-26, western customs office. Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
+  (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
+gonia-26, quarters for unmarried officers (no. 3: "Alloggi Ufficiali scapoli"; a customs office after the war). Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
   shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
   The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
   shutters follow the house as it stands. (inferred) Heights, colours, sides and back.
-casarossa-27, officers' guest house, an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
+casarossa-27, the headquarters of the base (no. 1 on the perspective: "Comando Base Navale"), an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
   a paired arch on to the terrace, a dark base, corner strips, a low hipped roof and a square roof lantern with arches. Four porch arches
   and the plan come from later photographs and the mapped roof. (inferred) Red walls, from the name alone. Heights, roof tiles and back.
 iceworks-28, the ice works. A single storey when built: two floors were added in 1978 (atheatileros.com). Plan size and the 3.56 m bay come from
   the present building. (inferred) Everything else: a plain rendered plant with steel windows, a loading platform and a flat canopy.
-mattantou-29. Plan size from the mapped roof. Front, many-sided stair tower with three doorways, shuttered windows, ribbed corner strips and
+mattantou-29. The parade photograph of 4 November 1935 seems to have been taken from an upper window at its back (barracks.py), so it stood by then.
+Plan size from the mapped roof. Front, many-sided stair tower with three doorways, shuttered windows, ribbed corner strips and
   blue bands from the later photographs and study by G. Dellas (fig. 10). (inferred) Heights, sides, back wing and colours.
+comandante-16, the house of the commander of the base (no. 16 on the perspective: "Alloggio Comandante la Base Navale"), an older villa on a terrace above
+  the west quay. The parade photograph of 4 November 1935 shows its north side 300 m off, over the roofs of the boat yard. Read from it: one tall storey between
+  white corner strips; window, tall middle door and window; a frieze under a flat cornice with no roof above it; a lower side wing set back, with a door and a window; a
+  lower kitchen range with one chimney; a terrace on a rendered wall with a cellar door and small square openings; an iron rail between piers. The outline is
+  today's mapped roof, and the photograph agrees with it to half a metre. The perspective shows the door and window of the east side, three small windows on the south,
+  the rail and a palm. It also draws a hipped tile roof, which the photograph rules out for 1935. The rail's scrolls and pale green are from a colour slide of 1944.
+  (inferred) Wall colour, the back, the steps down from the terrace, how far the terrace goes round.
 No source shows any interior here, so each window has a plain room behind it.
 """
 
@@ -32,7 +41,7 @@ from kit import Body, Path, arch, casement, disc, ledge, rect, steps
 import materials as M
 
 SITES = {
-    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=3.61,
+    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=1.95,
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
     "gonia-26": dict(site="26", sheet=(0, 0), grid=(2272.659, -4068.959), turn=23.73, level=1.592,
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
@@ -41,7 +50,17 @@ SITES = {
     "iceworks-28": dict(site="28", sheet=(0, 0), grid=(2408.932, -3959.155), turn=8.11, level=2.812,
                         plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
     "mattantou-29": dict(site="29", sheet=(0, 0), grid=(2410.583, -3928.769), turn=156.813, level=4.442,
-                         plot=[(-10, -12), (10, -12), (10, 12), (-10, 12)])}
+                         plot=[(-10, -12), (10, -12), (10, 12), (-10, 12)]),
+    # Its floor is the terrace; the ground before the terrace wall is a storey lower.
+    "comandante-16": dict(site="A16", sheet=(0, 0), grid=(2219.05, -4167.95), turn=163.66, level=11.40, sunk=0.22, plot=[(-12.2, -1.6), (11.0, -1.6), (11.0, 1.0), (19.4, 1.0), (19.4, 12.2), (7.6, 12.2), (7.6, 16.4), (-2.0, 16.4), (-2.0, 18.6), (-12.2, 18.6)],
+                          front=[(-17.0, -8.0, 11.0, -1.6, -3.30), (-17.0, -8.0, -10.4, 14.0, -3.30)],
+                          # Beyond the terrace the hill comes up to the kitchen's door, and behind the yard to the level of the garden.
+                          bank=[[(11.0, -8.0, -3.3), (20.0, -8.0, -2.4), (20.0, 1.4, -0.24), (11.0, 1.4, -0.24)], [(-17.0, 14.0, -3.3), (-12.2, 14.0, -3.3), (-12.2, 20.0, -0.24), (-17.0, 20.0, -0.4)]])}
+
+# Dark bushes stand along the foot of the terrace wall in the photograph of 1935, thick at its west end, with one taller tree behind them. Their kinds are a guess.
+SHRUBS = {"comandante-16": [("lentisk", -0.9, -4.7, 1.25), ("lentisk", 0.8, -4.9, 1.0), ("lentisk", 3.2, -4.8, 1.75), ("lentisk", 4.4, -5.3, 1.3), ("lentisk", 7.3, -4.9, 1.6), ("lentisk", 8.6, -5.4, 2.0),
+                            ("lentisk", 10.2, -5.0, 2.3), ("lentisk", 12.3, -4.4, 2.4), ("lentisk", 13.8, -5.6, 1.9), ("olive", 15.6, -4.6, 3.9), ("lentisk", 12.6, -1.4, 1.5), ("lentisk", 17.4, -2.2, 1.8),
+                            ("lentisk", 19.6, -4.6, 2.1), ("olive", 21.5, 3.6, 4.6), ("olive", -14.6, 17.4, 4.2), ("lentisk", -13.4, 15.6, 1.4)]}
 AM = dict(day="1939-03-21", hour=8.5, sky="blue")
 MID = dict(day="1939-03-21", hour=9.5, sky="high")
 VIEWS = {
@@ -60,6 +79,10 @@ VIEWS = {
     "ice": dict(site="iceworks-28", at=(20.0, -27.0, 1.65), to=(1.0, -9, 2.0), lens=30, **MID),
     "ice-dock": dict(site="iceworks-28", at=(9.4, -21.6, 1.65), to=(1.6, -14.2, 1.9), lens=36, **MID),
     "house": dict(site="mattantou-29", at=(11.5, -21.0, 1.65), to=(0, -6, 4.1), lens=32, day="1939-05-21", hour=6.75, sky="clear"),
+    "commander": dict(site="comandante-16", at=(-17.5, -16.5, -2.35), to=(-1.2, 0.0, 0.9), lens=30, day="1939-06-04", hour=6.9, sky="clear"),
+    "commander-terrace": dict(site="comandante-16", at=(9.4, -1.5, 1.62), to=(-6.0, -1.9, 1.45), lens=28, day="1939-06-04", hour=6.9, sky="clear"),
+    "commander-east": dict(site="comandante-16", at=(-27.0, -3.0, -2.3), to=(-9.0, 7.6, 0.7), lens=32, day="1939-06-04", hour=6.9, sky="clear"),
+    "commander-1935": dict(site="comandante-16", at=(-111.9, -285.2, -1.95), to=(3.4, 0.0, 0.9), lens=360, day="1935-11-04", hour=9.3, sky="high"),
     "tower": dict(site="mattantou-29", at=(-4.8, -16.0, 1.65), to=(0, -7.6, 3.6), lens=36, day="1939-05-21", hour=6.75, sky="clear"),
 }
 SHOTS = [
@@ -383,7 +406,7 @@ def casa_rossa():
     for k in range(4):
         s = front + (k - 1.5) * bay
         r = (bay - 0.62) / 2
-        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 36).difference(arch(s, 1.0, 2 * r, 0.92, 36)).intersection(box(-9, 1.92, 99, 9))
+        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 32).difference(arch(s, 1.0, 2 * r + 0.008, 0.92, 32)).intersection(box(-9, 1.92, 99, 9))      # as many sides as the opening, or teeth show between them
         o.trims.panel(porch, ring, 0.035, -0.01, "trim", "trim", "trim", "trim")
     for k in range(5):
         s = front + (k - 2) * bay
@@ -472,7 +495,7 @@ def door_arch(o, path, s, z, w, spring):
 
 def warehouse():
     o = begin("Il Grande Magazzino", metal=M.paint("Grey steelwork", "5b6466", 0.5, 0.5), sheet=M.paint("Zinc roof sheet", "a3a59f", 0.5, 0.75), timber=M.boards("Gate boards", "wood_table_001", "5f6f66", 0.55),
-              crate=M.boards("Crate boards", "wood_table_001", "a98a5e", 0.7), cement=M.surface("Cement floor", "plastered_wall_04", "a9a292", 0.6, 0.3, 0.003))
+              crate=M.boards("Crate boards", "wood_table_001", "a98a5e", 0.7), new=M.timber("Packing deal, new", "b3966a"), old=M.timber("Packing deal, weathered", "94836a", 0.85), cement=M.surface("Cement floor", "plastered_wall_04", "a9a292", 0.6, 0.3, 0.003))
     o.mats.update(wall=M.plaster("Store render", "e9e1cf"), trim=M.plaster("Store dressings", "ddd0b4", grain=0.6, dust=0.35), base=M.plaster("Store dado", "cdbd9b", dust=0.7), ochre=M.plaster("Ochre lintel", "d9bf8c", grain=0.6, dust=0.3))
     W, L, E, R = 8.0, 75.0, 7.10, 8.75
     front = Path.poly([(-W, 0), (W, 0)])
@@ -542,28 +565,31 @@ def warehouse():
         for z in (0.5, 3.0, 5.6):
             c = leaf.map(0 if k < 0 else L2, z, 0)
             o.iron.tube([(c.x, c.y, z - 0.09), (c.x, c.y, z + 0.09)], 0.028, "iron", 10)
-    # Long sides with wedge-shaped buttresses and high lights in every second bay.
-    bay = (L - 4.6) / 21
+    # Long sides with wedge-shaped buttresses and high lights in every second bay. Two photographs give the same measures: one of 4 November 1935,
+    # in which this wall stands in scaffolding beyond the parade ground (its camera is solved from the barracks), and one of recent years taken from
+    # above. Front block 4.6 m deep, a bay with the small door, then nineteen of about 3.55 m.
+    first, bays = 7.60, 19
+    bay = (L - 0.17 - first) / bays
     for side in (1, -1):
         path = Path.poly([(W, 0.0), (W, L)] if side > 0 else [(-W, L), (-W, 0.0)])
         u = (lambda y: y) if side > 0 else (lambda y: L - y)
-        holes = [rect(u(4.6 + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(1, 21, 2)]
-        door = rect(u(5.9), 0.02, 1.25, 2.35)
+        holes = [rect(u(first + bay * (i + 0.5)), 3.95, 2.05, 1.95) for i in range(0, bays, 2)]
+        door = rect(u(6.10), 0.02, 1.25, 2.35)
         o.walls.wall(path, 0.40, -0.2, E, holes + ([door] if side > 0 else []), back="inside", ends=(0.5, 0.4) if side > 0 else (0.4, 0.5))
-        a, b = sorted((u(4.2), u(L - 0.4)))
+        a, b = sorted((u(4.6), u(L - 0.4)))
         o.walls.block(path, a, b, E, E + 0.135, 0.0, -0.40, "wall")
-        o.walls.wall(Path.poly([(W, 0.5), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
-        cap = Path.poly([(W, 0.55), (W, 4.2)] if side > 0 else [(-W, 4.2), (-W, 0.55)])
+        o.walls.wall(Path.poly([(W, 0.5), (W, 4.6)] if side > 0 else [(-W, 4.6), (-W, 0.5)]), 0.40, E, 7.86, back="inside")
+        cap = Path.poly([(W, 0.55), (W, 4.6)] if side > 0 else [(-W, 4.6), (-W, 0.55)])
         o.trims.profile(cap, [(-0.50, 7.86), (0.07, 7.86), (0.12, 7.93), (0.19, 7.97), (0.19, 8.07), (-0.50, 8.07)], "trim")
-        o.foot(path, 1.30, "base", 0.03, gaps=[(u(5.9) - 0.63, u(5.9) + 0.63)] if side > 0 else ())
+        o.foot(path, 1.30, "base", 0.03, gaps=[(u(6.10) - 0.63, u(6.10) + 0.63)] if side > 0 else ())
         for q in holes:
             s = (q.bounds[0] + q.bounds[2]) / 2
             steel(o, path, s, 3.95, 2.05, 1.95, 4, 4, -0.2)
             ledge(o.trims, path, s - 1.12, s + 1.12, 3.86, 0.08, 0.09, "trim", into=0.16)
         if side > 0:
-            o.door(path, u(5.9), 0.02, 1.25, 2.35, 2.3, 1, d=-0.18, mat="timber", glazed=False, rows=2)
-        for i in range(22):
-            y = 4.6 + bay * i
+            o.door(path, u(6.10), 0.02, 1.25, 2.35, 2.3, 1, d=-0.18, mat="timber", glazed=False, rows=2)
+        for i in range(bays + 1):
+            y = first + bay * i
             for lo, hi in ((y - 0.17, y + 0.17),):
                 pts = [(W - 0.01, -0.2), (W + 0.86, -0.2), (W + 0.84, 0.0), (W + 0.12, 6.35), (W + 0.05, 6.55), (W - 0.01, 6.55)]
                 v0, v1 = [(side * x, lo, z) for x, z in pts], [(side * x, hi, z) for x, z in pts]
@@ -584,8 +610,8 @@ def warehouse():
     over = 0.95
     z_at = lambda x: R + 0.16 - abs(x) * k
     for s in (-1, 1):
-        n = int((L - 4.3) / 0.19)
-        y0, step = 4.25, (L + 0.25 - 4.25) / n
+        n = int((L - 4.7) / 0.19)
+        y0, step = 4.65, (L + 0.25 - 4.65) / n
         prof = [(0, 0), (0.28, 0.0), (0.42, 0.035), (0.86, 0.035)]
         ys = [(y0 + step * (i + f), h) for i in range(n) for f, h in prof]
         for (a, ha), (b, hb) in zip(ys, ys[1:]):
@@ -593,20 +619,20 @@ def warehouse():
             o.tiles.face(q if s > 0 else q[::-1], "sheet")
         q = [(s * 0.02, 0.45, z_at(0) - 0.01), (s * W, 0.45, z_at(W) - 0.01), (s * W, L, z_at(W) - 0.01), (s * 0.02, L, z_at(0) - 0.01)]
         o.tiles.face(q[::-1] if s > 0 else q, "inside")
-        q = [(s * (W - 0.05), 4.25, z_at(W) - 0.012), (s * (W + over), 4.25, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
+        q = [(s * (W - 0.05), 4.65, z_at(W) - 0.012), (s * (W + over), 4.65, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
         o.tiles.face(q[::-1] if s > 0 else q, "eaves")
         for i in range(7):
             x = s * (0.35 + (W - 0.5) * i / 6)
             o.inner.slab(box(min(x - 0.05, x + 0.05), 0.5, max(x - 0.05, x + 0.05), L - 0.4), z_at(x) - 0.15, z_at(x) - 0.014, "crate")
-        for i in range(22):
-            y = 4.6 + bay * i
+        for i in range(bays + 1):
+            y = first + bay * i
             g = Path.poly([(s * (W - 0.1), y), (s * (W + over - 0.05), y)])
             o.tiles.panel(g, Polygon([(0, z_at(W) - 0.20), (0, z_at(W) - 0.02), (g.length, z_at(W + over) - 0.02), (g.length, z_at(W + over) - 0.10)]), 0.035, -0.035, "eaves", "eaves", "eaves", "eaves")
-        fl = Path.poly([(W + over, 4.25), (W + over, L + 0.25)] if s > 0 else [(-W - over, L + 0.25), (-W - over, 4.25)])
+        fl = Path.poly([(W + over, 4.65), (W + over, L + 0.25)] if s > 0 else [(-W - over, L + 0.25), (-W - over, 4.65)])
         gutter(o, fl, z_at(W + over) - 0.03, 0.05)
-    o.tiles.slab(box(-0.30, 4.25, 0.30, L + 0.25), R + 0.16, R + 0.25, "sheet")
-    for i in range(22):
-        y = 4.6 + bay * i
+    o.tiles.slab(box(-0.30, 4.65, 0.30, L + 0.25), R + 0.16, R + 0.25, "sheet")
+    for i in range(bays + 1):
+        y = first + bay * i
         bar = lambda p, q, w=0.05: o.inner.tube([(p[0], y, p[1]), (q[0], y, q[1])], w, "metal", 4)
         bar((-W + 0.3, E - 0.35), (W - 0.3, E - 0.35), 0.055)
         for s in (-1, 1):
@@ -627,31 +653,34 @@ def warehouse():
         while y < L - 5:
             w, d, h = rnd.uniform(1.0, 1.5), rnd.uniform(0.8, 1.2), rnd.uniform(0.6, 0.9)
             for t in range(rnd.choice((1, 2, 2, 3))):
-                crate(o, s * (W - 1.6) + rnd.uniform(-0.12, 0.12), y + rnd.uniform(-0.04, 0.04), 0.013 + t * (h + 0.004), w, d, h)
+                crate(o, s * (W - 1.6) + rnd.uniform(-0.12, 0.12), y + rnd.uniform(-0.04, 0.04), 0.013 + t * (h + 0.001), w, d, h, rnd.choice(("new", "new", "old")))
             y += d + (rnd.uniform(0.15, 0.5) if rnd.random() < 0.7 else rnd.uniform(1.8, 3.5))
     # Paved apron towards the quay.
     o.plinth.slab(box(-W - 1.0, -2.2, W + 1.0, -0.05), -0.2, 0.0, "stone")
     return end(o)
 
 
-def crate(o, x, y, z, w, d, h):
-    """A boarded crate with corner battens."""
+def crate(o, x, y, z, w, d, h, wood):
+    """A boarded crate with corner battens, on two runners."""
     b = o.inner
     b.cube(x - w / 2 + 0.02, y - d / 2 + 0.02, z + 0.03, x + w / 2 - 0.02, y + d / 2 - 0.02, z + h - 0.025, "eaves")
     n = max(3, int(h / 0.16))
     for i in range(n):
         a, c = z + 0.03 + (h - 0.055) * i / n + 0.005, z + 0.03 + (h - 0.055) * (i + 1) / n - 0.005
-        b.cube(x - w / 2, y - d / 2, a, x + w / 2, y - d / 2 + 0.019, c, "crate")
-        b.cube(x - w / 2, y + d / 2 - 0.019, a, x + w / 2, y + d / 2, c, "crate")
-        b.cube(x - w / 2, y - d / 2 + 0.02, a, x - w / 2 + 0.019, y + d / 2 - 0.02, c, "crate")
-        b.cube(x + w / 2 - 0.019, y - d / 2 + 0.02, a, x + w / 2, y + d / 2 - 0.02, c, "crate")
+        b.cube(x - w / 2, y - d / 2, a, x + w / 2, y - d / 2 + 0.019, c, wood)
+        b.cube(x - w / 2, y + d / 2 - 0.019, a, x + w / 2, y + d / 2, c, wood)
+        b.cube(x - w / 2, y - d / 2 + 0.02, a, x - w / 2 + 0.019, y + d / 2 - 0.02, c, wood)
+        b.cube(x + w / 2 - 0.019, y - d / 2 + 0.02, a, x + w / 2, y + d / 2 - 0.02, c, wood)
     m = max(4, int(d / 0.17))
     for i in range(m):
-        b.cube(x - w / 2, y - d / 2 + d * i / m + 0.004, z + h - 0.024, x + w / 2, y - d / 2 + d * (i + 1) / m - 0.004, z + h, "crate")
+        b.cube(x - w / 2, y - d / 2 + d * i / m + 0.004, z + h - 0.024, x + w / 2, y - d / 2 + d * (i + 1) / m - 0.004, z + h, wood)
     for i in (-1, 1):
         for j in (-1, 1):
             cx, cy = x + i * (w / 2 - 0.05), y + j * (d / 2 + 0.011)
-            b.cube(cx - 0.045, cy - 0.010, z, cx + 0.045, cy + 0.010, z + h - 0.03, "crate")
+            b.cube(cx - 0.045, cy - 0.010, z, cx + 0.045, cy + 0.010, z + h - 0.03, wood)
+    for i in (-1, 1):
+        cx = x + i * (w / 2 - 0.16)
+        b.cube(cx - 0.04, y - d / 2, z, cx + 0.04, y + d / 2, z + 0.034, wood)
 
 
 def steel(o, path, s, z, w, h, cols, rows, d=-0.2, mat="steelbar"):
@@ -890,7 +919,187 @@ def stair(o, y):
         o.trims.slab(plan.buffer(0.04, join_style=2).difference(box(-9, y, 9, y + 9)), z1 + 0.005, z1 + 0.05, "trim")
 
 
-BUILD = {"warehouse-25": warehouse, "gonia-26": customs, "casarossa-27": casa_rossa, "iceworks-28": ice_works, "mattantou-29": mattantou}
+# Commander's house -------------------------------------------------------------
+
+def scroll(o, p, q, z0, z1, mat="rail"):
+    """A panel of iron rail from p to q: bars, and in every field one S with a curl at either end, turned the other way in the next."""
+    long = hypot(q[0] - p[0], q[1] - p[1])
+    ux, uy = (q[0] - p[0]) / long, (q[1] - p[1]) / long
+    at = lambda s, z: (p[0] + ux * s, p[1] + uy * s, z)
+    for z, r in ((z1, 0.016), (z1 - 0.13, 0.009), (z0, 0.012)):
+        o.iron.tube([at(0, z), at(long, z)], r, mat, 8)
+    n = max(1, round(long / 0.44))
+    wide, high = long / n, z1 - 0.13 - z0
+    big = min(0.36 * wide, 0.21 * high)
+    curl = []
+    for k in range(27):
+        f = k / 26
+        w = radians(410 - 450 * f)
+        r = big * (0.22 + 0.78 * f)
+        curl.append((r * cos(w), 0.25 * high + r * sin(w)))
+    for i in range(n + 1):
+        o.iron.tube([at(i * wide, z0), at(i * wide, z1)], 0.008, mat, 6)
+    for i in range(n):
+        side = 1 if i % 2 else -1
+        o.iron.tube([at((i + 0.5) * wide + side * x, z0 + high / 2 + z) for x, z in curl + [(-x, -z) for x, z in reversed(curl)]], 0.007, mat, 6)
+    for i in range(n * 3):
+        s = (i + 0.5) * wide / 3
+        o.iron.tube([at(s, z1 - 0.13), at(s, z1)], 0.005, mat, 6)
+
+
+def comandante():
+    o = begin("Commander's house")
+    o.mats.update(wall=M.plaster("Straw limewash", "dcc9a0", dust=0.3), trim=M.plaster("White dressings", "f0e8d8", grain=0.6, dust=0.25), frieze=M.plaster("Pale frieze", "ede2ca", grain=0.7, dust=0.3),
+                  green=M.paint("Dark green shutters", "3d4f41", 0.42), rail=M.paint("Pale green iron", "93a690", 0.5), wood=M.paint("Cellar door", "5a4a38", 0.6))
+    T, FOOT, OUT = 5.70, -3.30, -3.60
+    pts = [(-6.93, 0), (6.93, 0), (6.93, 9.62), (4.87, 9.62), (4.87, 13.78), (-8.99, 13.78), (-8.99, 4.79), (-6.93, 4.79)]
+    path = Path.poly(pts, closed=True)
+    holes, doors = [], []
+
+    def light(way, s, w=1.15, z=0.92, h=2.26, leaves=(172, 172), wide=0.20, curtain=None, into=None):
+        (holes if into is None else into).append(rect(s, z, w, h))
+        o.window(way, s, z, w, h, 2, 4 if h > 2 else 2, d=-0.22, sill=None, curtain=curtain)
+        architrave(o, way, s, z, w, h, wide, 0.05, "trim")
+        if leaves:
+            shutters(o, way, s, z, w, h, leaves, "green", 0.085)
+
+    def french(way, s, w=1.30, h=3.0, wide=0.30, hood=None, into=None):
+        (holes if into is None else into).append(rect(s, 0.0, w, h))
+        o.door(way, s, 0.0, w, h, 2.42, d=-0.22, mat="joinery", rows=4)
+        architrave(o, way, s, 0.0, w, h, wide, 0.06, "trim", sill=False, hood=hood)
+        o.curtain(way, s - w * 0.28, 0.1, w * 0.36, h - 0.2, -0.46)
+        o.curtain(way, s + w * 0.28, 0.1, w * 0.36, h - 0.2, -0.46)
+        o.plinth.block(way, s - w / 2 - 0.12, s + w / 2 + 0.12, -0.06, 0.035, 0.16, -0.24, "stone")
+        doors.append((way, s, w / 2 + wide + 0.03))
+    # North: shutters closed at the window by the corner, open at the other, as on the day of the photograph.
+    mid = path.at[0] + 6.93
+    light(path, mid - 4.45, leaves=(0, 0))
+    french(path, mid)
+    light(path, mid + 4.42, leaves=(172, 168), curtain=0.5)
+    o.trims.panel(path, disc(mid, 3.98, 0.17).difference(disc(mid, 3.98, 0.10)), 0.03, -0.01, "trim", "trim", "trim", "trim")
+    o.iron.panel(path, disc(mid, 3.98, 0.11), 0.012, -0.01, "iron", "iron", "iron", "iron")
+    # East, towards the harbour; south, three small ones; west, the room behind.
+    light(path, path.at[7] + 2.45, leaves=(172, 172), curtain=0.5)
+    french(path, path.at[5] + 3.60, hood="trim")
+    light(path, path.at[5] + 6.95, leaves=(170, 172), curtain=0.5)
+    for u in (3.0, 6.93, 10.86):
+        light(path, path.at[4] + u, 0.92, 1.45, 1.45, leaves=(172, 172) if u != 6.93 else (0, 0), wide=0.16)
+    light(path, path.at[3] + 2.1, 0.92, 1.45, 1.45, leaves=None, wide=0.16)
+    o.walls.wall(path, 0.55, -0.5, T - 0.10, holes, back="inside")
+
+    def crown(way, top, s0=0.0, s1=None):
+        """Lower band, frieze with a row of blocks, cornice and coping."""
+        s1 = way.length if s1 is None else s1
+        course(o, way, top - 1.22, 0.09, 0.28, "trim", s0, s1)
+        o.trims.block(way, s0, s1, top - 0.94, top - 0.42, 0.028, -0.01, "frieze")
+        course(o, way, top - 0.42, 0.27, 0.32, "trim", s0, s1)
+        o.trims.profile(way, [(-0.60, top - 0.104), (0.10, top - 0.104), (0.13, top - 0.07), (0.13, top - 0.02), (-0.60, top)], "trim", s0, s1)
+        for a, b in zip(way.at, list(way.at[1:])):
+            a, b = max(a, s0), min(b, s1)
+            n = int((b - a - 0.1) / 0.31)
+            for i in range(n if b - a > 1 else 0):
+                s = a + (b - a) * (i + 0.5) / n
+                o.trims.block(way, s - 0.055, s + 0.055, top - 0.58, top - 0.415, 0.12, 0.0, "trim")
+
+    def strip(way, s, k, top):
+        """A white corner strip with foot and head; k says on which side of the corner it lies."""
+        for wide, z0, z1, d in ((0.72, 0.0, 0.42, 0.085), (0.62, 0.42, top - 1.44, 0.05), (0.72, top - 1.44, top - 1.22, 0.085)):
+            o.trims.block(way, min(s, s + k * wide), max(s, s + k * wide), z0, z1, d, -0.01, "trim")
+    crown(path, T)
+    ends = list(path.at[:8]) + [path.length]
+    for e, a, b in ((0, 1, 1), (1, 1, 0), (3, 0, 1), (4, 1, 1), (5, 1, 1), (6, 1, 0), (7, 0, 1)):
+        if a:
+            strip(path, ends[e], 1, T)
+        if b:
+            strip(path, ends[e + 1], -1, T)
+    o.foot(path, 0.36, "stone", 0.045, gaps=sorted((s - w, s + w) for q, s, w in doors if q is path), z0=-0.3)
+    # Side wing.
+    low, T2 = [], T - 0.17
+    side = Path.poly([(6.80, 1.58), (11.23, 1.58), (11.23, 9.62), (6.80, 9.62)])
+    low.append(rect(0.82, 0.0, 0.90, 2.72))
+    o.door(side, 0.82, 0.0, 0.90, 2.72, 2.12, leaves=1, d=-0.20, mat="green", glazed=False, rows=2)
+    architrave(o, side, 0.82, 0.0, 0.90, 2.72, 0.10, 0.03, "wall", sill=False)
+    light(side, 2.44, 1.10, 0.92, 2.20, leaves=(0, 0), wide=0.08, into=low)
+    light(side, side.at[2] + 2.2, 0.92, 1.45, 1.45, leaves=(172, 172), wide=0.16, into=low)
+    o.walls.wall(side, 0.50, -0.5, T2 - 0.10, low, back="inside")
+    crown(side, T2, 0.14, side.length - 0.14)
+    strip(side, side.at[1], -1, T2)
+    strip(side, side.at[1], 1, T2)
+    o.foot(side, 0.36, "stone", 0.045, gaps=[(0.0, 1.40)], z0=-0.3)
+    # Kitchen range, with a chimney.
+    small, T3 = [], 3.05
+    rear = Path.poly([(11.10, 1.80), (18.07, 1.80), (18.07, 9.55), (11.10, 9.55)])
+    small.append(rect(1.70, 0.0, 0.95, 2.10))
+    o.door(rear, 1.70, 0.0, 0.95, 2.10, 2.06, leaves=1, d=-0.18, mat="green", glazed=False, rows=2)
+    for s in (3.70, 5.50, rear.at[1] + 2.4, rear.at[1] + 5.4):
+        small.append(rect(s, 1.05, 0.85, 1.0))
+        o.window(rear, s, 1.05, 0.85, 1.0, 2, 2, d=-0.18, sill="stone")
+    o.walls.wall(rear, 0.42, -1.4, T3 - 0.12, small, back="inside")
+    o.trims.profile(rear, [(-0.46, T3 - 0.12), (0.05, T3 - 0.12), (0.07, T3 - 0.08), (0.07, T3 - 0.02), (-0.46, T3)], "trim")
+    o.trims.slab(box(16.05, 3.0, 16.55, 3.55), T3 - 0.4, T3 + 1.12, "trim")
+    o.trims.slab(box(15.97, 2.92, 16.63, 3.63), T3 + 1.12, T3 + 1.22, "trim")
+    # Roofs and rooms.
+    plan, wing, range_ = Polygon(pts), box(6.80, 1.58, 11.23, 9.62), box(11.10, 1.80, 18.07, 9.55)
+    o.floors.slab(plan.buffer(-0.5, join_style=2), T - 0.62, T - 0.50, "roof")
+    o.floors.slab(wing.buffer(-0.45, join_style=2), T2 - 0.62, T2 - 0.50, "roof")
+    o.floors.slab(range_.buffer(-0.37, join_style=2), T3 - 0.42, T3 - 0.30, "roof", under="inside")
+    rooms(o, plan, [(0.0, 4.25)], [((-2.2, 0.56), (-2.2, 9.0)), ((2.3, 9.0), (2.3, 0.56)), ((-6.3, 5.2), (-2.33, 5.2)), ((2.43, 5.2), (6.3, 5.2)), ((-8.4, 9.12), (4.3, 9.12))])
+    rooms(o, wing, [(0.0, 4.1)])
+    rooms(o, range_, [(0.0, 2.55)])
+    # Terrace: a rendered wall with a cellar door and small square openings, paved behind a moulded edge.
+    west, east = 11.05, -12.20
+    ret = Path.poly([(east, 18.6), (east, OUT), (west, OUT), (west, 1.70)])
+    on = lambda x: ret.at[1] + x - east
+    gaps = [rect(on(-4.5), FOOT + 0.05, 1.10, 2.07)] + [rect(on(x), -1.58, 0.36, 0.36) for x in (-6.1, -2.9, 2.6, 8.9)]
+    o.walls.wall(ret, 0.45, FOOT - 0.7, -0.13, gaps, back="inside")
+    o.wood.panel(ret, gaps[0], -0.12, -0.17, "wood", "wood", "wood", "wood")
+    for i in range(1, 8):
+        o.wood.block(ret, on(-4.5) - 0.55 + 1.1 * i / 8 - 0.006, on(-4.5) - 0.55 + 1.1 * i / 8 + 0.006, FOOT + 0.05, FOOT + 2.12, -0.116, -0.125, "iron")
+    for q in gaps[1:]:
+        c = (q.bounds[0] + q.bounds[2]) / 2
+        for i in range(3):
+            o.iron.tube([ret.map(c - 0.10 + 0.10 * i, -1.58, -0.08), ret.map(c - 0.10 + 0.10 * i, -1.22, -0.08)], 0.008, "iron", 6)
+        o.inner.panel(ret, q, -0.40, -0.42, "iron", "iron", "iron", "iron")
+    # A battered buttress, as the pale leaning strip in the photograph.
+    o.walls.profile(ret, [(-0.02, FOOT - 0.7), (0.92, FOOT - 0.7), (0.16, -0.95), (-0.02, -0.62)], "wall", on(5.7) - 0.45, on(5.7) + 0.45)
+    course(o, ret, -0.17, 0.09, 0.17, "trim")
+    flat = box(east + 0.02, OUT + 0.02, west - 0.02, 14.4).difference(unary_union([plan, wing.buffer(0.001), range_])).intersection(unary_union([box(east, OUT, west, 1.75), box(east, OUT, -6.9, 14.4)]))
+    o.floors.slab(flat, -0.20, -0.034, "stone")
+    o.paving(flat, -0.012, 0.25, "cream")
+    # Steps down along the harbour side: one flight between the terrace and the yard.
+    top, n = 9.35, 19
+    flight = Path.poly([(east - 1.28, top + 1.35), (east - 1.28, top - 0.30 * n)])
+    mass = unary_union([box(0, FOOT - 0.6, 1.35, -0.052)] + [box(0.5, FOOT - 0.6, 1.35 + 0.30 * (i + 1), -0.165 * (i + 1) - 0.045) for i in range(n)])
+    o.walls.panel(flight, mass, 0.0, -1.285, "wall", "wall", "wall", "wall")
+    for i in range(n):
+        o.plinth.slab(box(east - 1.32, top - 0.30 * (i + 1) - 0.025, east + 0.003, top - 0.30 * i - 0.001 * (i % 2)), -0.165 * (i + 1) - 0.045, -0.165 * (i + 1), "stone")
+    o.plinth.slab(box(east - 1.32, top - 0.025, east + 0.003, top + 1.35), -0.052, -0.012, "stone")
+    # Piers and iron rail.
+    e, f = east + 0.27, OUT + 0.27
+    north = [(x, f) for x in (-8.35, -5.1, -1.9, 1.3, 4.5, 7.7, west - 0.27)]
+    line = [[(e, 14.1), (e, top + 1.62)], [(e, top - 0.27), (e, 6.1), (e, 2.85), (e, -0.35), (e, f)] + north]
+    for run in line:
+        for x, y in run:
+            o.trims.slab(box(x - 0.24, y - 0.24, x + 0.24, y + 0.24), -0.02, 1.00, "trim")
+            o.trims.slab(box(x - 0.29, y - 0.29, x + 0.29, y + 0.29), 1.00, 1.05, "trim")
+            o.trims.slab(box(x - 0.25, y - 0.25, x + 0.25, y + 0.25), 1.05, 1.09, "trim")
+        for p, q in zip(run, run[1:]):
+            d = hypot(q[0] - p[0], q[1] - p[1])
+            u = ((q[0] - p[0]) / d, (q[1] - p[1]) / d)
+            scroll(o, (p[0] + u[0] * 0.23, p[1] + u[1] * 0.23), (q[0] - u[0] * 0.23, q[1] - u[1] * 0.23), 0.10, 0.93)
+    # The rail of the steps.
+    x = east - 1.26
+    rake = lambda y: -0.165 * (top - y) / 0.30
+    o.iron.tube([(x, top + 1.3, 0.92), (x, top, 0.92)] + [(x, top - 6.0, rake(top - 6.0) + 0.92)], 0.017, "rail", 8)
+    o.iron.tube([(east - 0.02, top + 1.3, 0.92), (x, top + 1.3, 0.92)], 0.017, "rail", 8)
+    for y in [top + 1.3, top + 0.65] + [top - 0.30 * i - 0.15 for i in range(0, 19, 2)]:
+        o.iron.tube([(x, y, min(0.0, rake(y)) - 0.05), (x, y, min(0.0, rake(y)) + 0.92)], 0.010, "rail", 6)
+    for s in (path.at[1] + 0.85, path.at[6] + 1.6):
+        o.pipe(path, s, 0, T - 1.25)
+    return end(o)
+
+
+BUILD = {"warehouse-25": warehouse, "gonia-26": customs, "casarossa-27": casa_rossa, "iceworks-28": ice_works, "mattantou-29": mattantou, "comandante-16": comandante}
 
 
 def build(key="warehouse-25"):

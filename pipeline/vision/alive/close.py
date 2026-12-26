@@ -1,4 +1,4 @@
-"""Close pictures of small things by the water: basil on the quay, a loaf on a wall, coffee on a café table. Real lens blur, the real bay behind, the wind.
+"""Close pictures of small things: basil on the quay, a loaf on a wall, coffee on a café table, the end of a cement path in a field. Real lens blur, the real place behind, the wind.
 
 BL close.py what first last [w=1920] [samples=48] [step=1] [out=folder]"""
 
@@ -12,6 +12,7 @@ import random
 from mathutils import Matrix, Vector
 from pathlib import Path
 import light
+import cement
 import life
 import machines
 import shoot
@@ -19,16 +20,22 @@ import materials as M
 
 FPS = 24
 
-# what, seconds, hour, sky, the way the lens looks on the map, where it stands and looks (metres from the thing), lens, stop, drift over the shot
+# what, seconds, day, hour, sky, the way the lens looks on the map, where it stands and looks (metres from the thing), lens, stop, drift over the shot
 WHAT = dict(
     basil=dict(
-        sec=9, hour=8.4, sky="blue", face=205, at=(-0.10, -0.55, 0.074), to=(0.030, 0.02, 0.036), lens=62, stop=2.8, by=(0.07, 0.035, 0.012), top="stone", pano="basil"
+        sec=9, day="1943-09-26", hour=8.4, sky="blue", face=205, at=(-0.10, -0.55, 0.074), to=(0.030, 0.02, 0.036), lens=62, stop=2.8, by=(0.07, 0.035, 0.012), top="stone", pano="basil"
     ),
-    loaf=dict(sec=9, hour=16.8, sky="clear", face=196, at=(0.16, -0.92, 0.27), to=(0.0, 0.02, 0.050), lens=70, stop=2.8, by=(-0.09, 0.03, 0.0), top="wall", pano="loaf"),
+    loaf=dict(sec=9, day="1943-11-20", hour=15.2, sky="clear", face=196, at=(0.16, -0.92, 0.27), to=(0.0, 0.02, 0.050), lens=70, stop=2.8, by=(-0.09, 0.03, 0.0), top="wall", pano="loaf"),
+    cement=dict(
+        sec=8, hour=7.7, sky="clear", face=197, at=(-0.42, -1.00, 0.36), to=(0.06, 0.52, 0.085), lens=30, stop=3.2, by=(0.07, 0.14, -0.04), top=None, pano="cement"
+    ),
     cafe=dict(
         sec=6, hour=17.2, sky="clear low", face=235, at=(-0.30, -1.05, 0.27), to=(0.02, 0.0, 0.085), lens=75, stop=2.4, by=(0.08, 0.02, 0.015), top="marble", pano="cafe"
     ),
 )
+
+
+MOVES = dict(cafe="Paper", cement="Grass")  # where not everything stirs in the wind
 
 
 def coping(kind):
@@ -185,7 +192,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     light.setup(sc)
-    light.light(sc, "1938-04-21", q["hour"], q["sky"], turn=-face)
+    light.light(sc, q.get("day", "1938-04-21"), q["hour"], q["sky"], turn=-face)
     pano = OUT / f"probes/{q['pano']}.ball.npz"
     if pano.exists():
         d = np.load(pano)
@@ -208,12 +215,12 @@ def main():
         l.new(tc.outputs["Generated"], mp_.inputs[0])
         l.new(mp_.outputs[0], t.inputs[0])
         sc.world = wd
-    thing = dict(basil=machines.basil, loaf=machines.loaf, cafe=cafe)[what]()
-    for o in coping(q["top"]) + thing:
+    thing = dict(basil=machines.basil, loaf=machines.loaf, cafe=cafe, cement=cement.cement)[what]()
+    for o in (coping(q["top"]) if q["top"] else []) + thing:
         sc.collection.objects.link(o)
     # the sea beyond, for the light that moves on it
     me = bpy.data.meshes.new("Sea")
-    y0 = 0.5 if q["top"] == "stone" else 5
+    y0 = 0.5 if q["top"] == "stone" else 5 if q["top"] else 59  # the field has none
     me.from_pydata([(-300, y0, -2.0), (300, y0, -2.0), (300, 60, -2.0), (-300, 60, -2.0)], [], [(0, 1, 2, 3)])
     m = bpy.data.materials.new("Sea")
     m.use_nodes = True
@@ -271,7 +278,7 @@ def main():
             ch = f.channels()
             return np.stack([np.array(ch[x].pixels) for x in "RGB"], 2)
 
-    move = {o.name: (o, np.array([v.co for v in o.data.vertices])) for o in thing if what != "cafe" or o.name.startswith("Paper")}
+    move = {o.name: (o, np.array([v.co for v in o.data.vertices])) for o in thing if what not in MOVES or o.name.startswith(MOVES[what])}
     at0, to0, by = (np.array(q[k], float) for k in ("at", "to", "by"))
     T = q["sec"]
     for f in range(first, last, int(opt.get("step", 1))):
@@ -289,6 +296,10 @@ def main():
                 ph = X * 31 + Y * 47 + Z * 29
                 Q[:, 1] += k * gust * (0.0050 * np.sin(t * 7.3 + ph) + 0.0035 * np.sin(t * 8.6 + ph * 1.7) + 0.0028 * np.sin(t * 2.6))
                 Q[:, 2] += k * gust * (0.0060 * np.sin(t * 6.1 + ph * 0.8 + 1) + 0.0038 * np.sin(t * 9.4 + ph * 1.3) + 0.0030)
+            elif what == "cement":
+                k = np.clip(Z / 0.10, 0, 1.6) ** 1.8
+                Q[:, 0] += k * gust * (0.0065 + 0.0045 * np.sin(t * 5.2 + X * 4 + Y * 7) + 0.0018 * np.sin(t * 11.3 + X * 61 + Y * 37))
+                Q[:, 1] += k * gust * 0.0030 * np.sin(t * 6.3 + X * 5 + Y * 9 + 1)
             else:
                 R_ = np.hypot(X, Y)
                 k = (
@@ -304,7 +315,7 @@ def main():
         look = to0 + by * e * 0.35
         eye.location = Vector(p)
         eye.rotation_euler = (Vector(look) - Vector(p)).to_track_quat("-Z", "Y").to_euler()
-        c.dof.focus_distance = float(np.linalg.norm(p - np.array([*(to0 + ([0.0, -0.02, 0.0] if what != "loaf" else [0, -0.12, 0.02]))])))
+        c.dof.focus_distance = float(np.linalg.norm(p - np.array([*(to0 + dict(loaf=[0, -0.12, 0.02], cement=[-0.02, -0.46, -0.06]).get(what, [0.0, -0.02, 0.0]))])))
         sc.frame_set(f + 1)
         r.filepath = str(out / f"{f:04d}")
         bpy.ops.render.render(write_still=True)

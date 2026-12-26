@@ -1,0 +1,117 @@
+# What is known and what is inferred
+
+Taken off the page on 26 December because the owner wants the entries kept straight. The team still needs them, so they are kept here, building by building.
+
+## Mercato di Portolago
+
+**Rests on.** The ground plan of 1934, two elevations from the same set, and photographs of the tower and the arches. The east side follows two photographs of the 1930s, one of them reproduced by Graziano Pellicciari. We worked out where each photographer stood. On the model the two put the columns within about 25 centimetres of the building as surveyed. They also show that the round court was built nearly six per cent larger than it was drawn, so the model has the size as built.
+
+**Inferred.** One radius on the plan cannot be read for certain. Paint, fittings and planting follow photographs of several dates. The elevation dated June 1934 already shows the three arches below the clock tower. What closed the bays of the shops, and what the open ones sold, is our guess.
+
+## Cinema-Teatro Roma
+
+**Rests on.** The original ground plan, a postcard of about 1938, a wartime photograph that shows the honeycomb grilles, and four photographs of 2010 to 2021 measured together against the plan.
+
+**Inferred.** The plan gives the staircases, the stage and the blocks of seats. The heights indoors are ours, and so are the seats, curtains, lamps and decoration. The stage house, the north front and the exact shades of cream and red are inferred. The roof and the side portico were destroyed in the war and are rebuilt here.
+
+## Albergo Roma
+
+**Rests on.** A pencil sheet of the tower rooms in the State Archives, the original ground plan, and two photographs of the late 1930s.
+
+**Inferred.** The lobby stair, the partitions, the courtyard fronts, the tile patterns and all the furniture. The heights may be out by about 30 cm. The segmental arches and the flat white tower of 1954–55 are left out. The bars above the tower doors are shown plain, without an emblem.
+
+## Scuola elementare e asilo
+
+**Rests on.** The sheets of November 1934: the ground floor (Tav. 1), the first floor (Tav. 2), the front to the sea (Tav. 6), and an unnumbered street front at 1:20.
+
+**Inferred.** Dimensions that fall in the gaps between those sheets are read from photographs.
+
+## Municipio e Casa del Fascio
+
+**Rests on.** Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.
+
+**Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading.
+
+## Chiesa di San Francesco
+
+**Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com.
+
+**Inferred.** Benches, floor, lamps, curtains and candlesticks, the tint of the window glass, the marble of the altar, and the rooms of the priest’s house beyond the walls shown on the foundation plan.
+
+## Dogana
+
+**Rests on.** The sheet “Prospetto sviluppato” at 1:100, a period photograph, a photograph of the maiolica panel, and an aerial view that one source dates to 1938 and another to 1940.
+
+**Inferred.** The 45-degree corner, the depth of terrace and canopy, the north side, the colours and all the rooms. The drawing shows shutters. The photograph shows brick panels between the openings, and we have followed the photograph. The panel’s fasces are left out.
+
+## Caserma Marinai
+
+**Rests on.** The facade and second-floor sheets of 1929, the official survey of 2021, and photographs of the building as it stands.
+
+**Inferred.** The colours are taken from the building today. The rear openings, the floors, the ground-floor rooms and all the furniture are inferred. The drawing gives the extra storey. We repeated the windows of the floor below.
+
+## Infermeria Autonoma R. Marina
+
+**Rests on.** A photograph of the front dated 1936, measured together with a modern one until both agreed. The general plan of the base, drawn after 1934, a photograph of the west side, and photographs of 2010 and later that agree with the plan.
+
+**Inferred.** The right half of the front repeats the left, because a tree hides it in 1936. The north and east sides, the wards, the furniture and every colour. The colours indoors follow paint of a later date.
+
+## Caserma Regina
+
+**Rests on.** The postcard, a photograph from the late 1930s, and photographs of the entrance and the corridor as they are now. The length comes from the map, and the storey heights and the slope from drawings of 1934.
+
+**Inferred.** The colours, the back, the rooms behind the front, and the trees in the square. A photograph of the bronze soldier survives, but we have not made him. The football pitch behind, with buildings round it, is left out.
+
+## Gonià
+
+**Rests on.** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.
+
+**Inferred.** All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows.
+
+## Ville per ufficiali
+
+**Rests on.** The 1:100 sheets of the state housing institute, INCIS, with plans, elevations and sections, and its 1:200 sheet of fences, gates, paths and levels.
+
+**Inferred.** Paint, furniture, curtains and planting throughout, and small gaps between the sheets.
+
+## Palazzine per sottufficiali
+
+**Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3.
+
+**Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours.
+
+## Case operaie
+
+**Rests on.** The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details.
+
+**Inferred.** The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing are inferred.
+
+## Via Querini Stampalia
+
+**Rests on.** An aerial photograph of the 1930s, from which the camera position and the building corners were worked out to about a metre. One photograph shows the street, another the seafront, and a third the shop called Al Sovrano dei Profumi. We have found no drawings.
+
+**Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours.
+
+## Casa del Balilla
+
+**Rests on.** One perspective drawing, which has no scale, for the three arches. An aerial view of the late 1930s gives the length of the hall and the loggia behind it.
+
+**Inferred.** The depth of the porch, the rooms and the colours. The drawing has a fascio at the corner, and this shows a plain banded shaft.
+
+## Circolo Ufficiali della Regia Marina
+
+**Rests on.** One side elevation at 1:100. The book also describes a garden of geometric paths and beds, and a tennis court.
+
+**Inferred.** The whole depth, the other long side, which repeats the drawn one, both ends, the colours and the layout of the garden. We do not know whether the wing was ever built.
+
+## Ginnasio
+
+**Rests on.** The plan and the four fronts at 1:100, with some of the sizes written on.
+
+**Inferred.** The heights, which are read off the elevations. No source names the site, so the ground around it is invented. The building is shown in bare white plaster, without glass or paint.
+
+## Lepida
+
+**Rests on.** Two elevations at 1:50 and plans at 1:100, as printed in the book.
+
+**Inferred.** The conversion to metres, the backs and the roofs. Both buildings are shown in bare white plaster, without glass, and on open ground, because no exact site is known.

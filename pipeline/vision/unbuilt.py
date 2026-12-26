@@ -628,6 +628,9 @@ def grounds(group, mats):
     walks = box(-26.0, -17.2, 16.6, 12.4).difference(unary_union(BEDS).buffer(0.02)).difference(apron)
     g.slab(walks, -0.06, 0.004, "path")
     g.slab(apron.difference(house), -0.05, 0.012, "pave")
+    # Its edge is a course of stone that goes down past the street, which lies lower than the garden.
+    whole = unary_union([walks, apron, *BEDS]).buffer(0.03)
+    g.slab(whole.difference(whole.buffer(-0.24)).difference(unary_union(BEDS).buffer(0.03)).difference(house), -0.75, -0.008, "kerb")
     # Court of 23.77 by 10.97 m on red clay, lines in tape.
     x0, y0, x1, y1 = COURT
     g.slab(box(x0, y0, x1, y1), -0.08, 0.010, "clay")
@@ -1087,7 +1090,7 @@ def balilla():
     iron.tube([(XL - 0.07, 9.0, TER - 0.1), (XL - 0.07, 9.0, 0.2)], 0.045, "zinc", 12)
     # A narrow pavement round the front.
     body = unary_union([lowin.buffer(0.55), box(X0, F, X1, V), box(X2, V, X3, E1), box(XL, B, XR, E1)])
-    floors.slab(body.buffer(1.3, join_style=1).difference(body.buffer(0.04, join_style=2)).difference(box(X1 - 0.3, s0 - 0.25, X1 + 1.75, s1 + 0.25)).difference(box(14.2, E1, 18.4, E1 + 1.25)), -0.05, 0.03, "pave")
+    floors.slab(body.buffer(1.3, join_style=1).difference(body.buffer(0.04, join_style=2)).difference(box(X1 - 0.3, s0 - 0.25, X1 + 1.75, s1 + 0.25)).difference(box(14.2, E1, 18.4, E1 + 1.25)), -0.40, 0.03, "pave")
     return group, mats, [b.make(mats) for b in (walls, trims, wood, panes, iron, floors, inner)]
 
 

@@ -7,10 +7,12 @@ module keep their earlier study.
 """
 
 import json
+import os
 import random
 import re
 import subprocess
 import sys
+from functools import cache
 from math import atan2, cos, pi, radians, sin
 from pathlib import Path as File
 
@@ -25,28 +27,36 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import arredi
 import boats
+import clipped
+import fronts
 import light
 import materials as M
 import moves
 import palm
+import phrygana
+import shore
 import gum
+import olive
 import life
+import mastic
 import stones
 import streets
 import survey
 import turf
+import veil
 from hospital import settle
-from kit import Body
+from kit import Body, Path as Route
 
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "work" / "vision" / "assets"
 ALL = ["school", "townhall", "cinema", "hotel", "querini", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia", "unbuilt"]
 # Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
 LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |P  |H  |G \| ")
-X0, Y0, X1, Y1, STEP = 2170.0, -4150.0, 3020.0, -3550.0, 1.25
+X0, Y0, X1, Y1, STEP = 2170.0, -4330.0, 3020.0, -3550.0, 1.25
 # The shore from the town hall past the hotel and cinema, then round to the point south of the school.
-SHORE = [(2588.0, -3971.0), (2614.0, -3959.0), (2640.0, -3949.6), (2668.0, -3943.0), (2700.0, -3939.4), (2730.0, -3939.4), (2760.0, -3943.2), (2790.0, -3949.8), (2822.0, -3958.2), (2857.0, -3971.2), (2900.3, -3997.5), (2914.5, -4014.5), (2918.8, -4027.0), (2921.5, -4045.0), (2921.0, -4062.0)]
+SHORE = [(2588.0, -3971.0), (2614.0, -3959.0), (2640.0, -3949.6), (2668.0, -3943.0), (2700.0, -3939.4), (2730.0, -3939.4), (2760.0, -3943.2), (2790.0, -3949.8), (2822.0, -3958.2), (2857.0, -3971.2), (2900.3, -3997.5), (2914.5, -4014.5), (2918.8, -4027.0), (2921.5, -4045.0), (2918.8, -4058.0)]
 OUT, WALK, ROAD, QUAY = 0.6, 4.2, 9.0, 1.60   # how far the quay stands out from the surveyed shore, then its footpath, the carriageway behind it, and its level
 
 
@@ -217,8 +227,25 @@ class Field:
         edge = np.ones_like(rise)
         ramp = np.minimum.reduce([np.arange(self.nx)[None] * np.ones((self.ny, 1)), np.arange(self.nx)[::-1][None] * np.ones((self.ny, 1)),
                                   np.arange(self.ny)[:, None] * np.ones((1, self.nx)), np.arange(self.ny)[::-1][:, None] * np.ones((1, self.nx))])
-        self.z = self.natural + rise * np.clip(ramp / 12, 0, 1) * edge + 0.03
+        self.z = self.ease(self.natural + rise * np.clip(ramp / 12, 0, 1) * edge + 0.03)
         self.ramp = ramp
+
+    def ease(self, z, fall=0.55, turns=36):
+        """Lay back every bank beside a levelled place to no more than about 29 degrees, as loose earth lies."""
+        near, free = grow(self.fixed, 22), ~self.fixed & self.dry
+        free &= near
+        before = z.copy()
+        for _ in range(turns):
+            p = np.pad(z, 1, "edge")
+            wet = np.pad(~self.dry & ~self.fixed, 1, "edge")
+            around = [(p[1:-1, :-2], wet[1:-1, :-2], 1), (p[1:-1, 2:], wet[1:-1, 2:], 1), (p[:-2, 1:-1], wet[:-2, 1:-1], 1), (p[2:, 1:-1], wet[2:, 1:-1], 1),
+                      (p[:-2, :-2], wet[:-2, :-2], 1.41), (p[2:, 2:], wet[2:, 2:], 1.41), (p[:-2, 2:], wet[:-2, 2:], 1.41), (p[2:, :-2], wet[2:, :-2], 1.41)]
+            low = np.max([np.where(w, -1e9, q - fall * STEP * d) for q, w, d in around], 0)
+            high = np.min([np.where(w, 1e9, q + fall * STEP * d) for q, w, d in around], 0)
+            z = np.where(free, np.where(low > high, (low + high) / 2, np.clip(z, low, high)), z)
+        moved = np.abs(z - before)
+        print("BANKS LAID BACK", int((moved > 0.15).sum() * STEP ** 2), "m2, at most", round(float(moved.max()), 1), "m", flush=True)
+        return z
 
     def at(self, x, y):
         u, v = (x - X0) / STEP, (y - Y0) / STEP
@@ -254,8 +281,9 @@ class Field:
         drift = soft(r.normal(0, 1, self.z.shape), 5)
         drift = drift / drift.std() + 0.8 * (lambda q: q / q.std())(soft(r.normal(0, 1, self.z.shape), 40))
         rim = soft((~(self.kind["plot"] | self.kind["walk"]) | self.kind["built"]).astype(float), 6)
-        self.moss = np.clip((drift + 2.2 * rim - 1.0) * 0.9, 0, 1) * ~self.kind["road"] * ~self.kind["built"]
-        for name, v in (("bare", bare), ("road", road), ("near", near), ("moss", self.moss)):
+        self.moss = np.clip((drift + 2.2 * rim - 1.0) * 0.9, 0, 1) * ~self.kind["road"] * ~self.kind["built"] * ~self.kind.get("drill", self.kind["road"])
+        poor = np.clip(0.5 + fallow(gx, gy) / 0.32, 0, 1)
+        for name, v in (("bare", bare), ("road", road), ("near", near), ("moss", self.moss), ("fallow", poor)):
             mesh.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", v.ravel().astype(np.float32))
         mesh.materials.append(mat)
         o = bpy.data.objects.new("Town ground", mesh)
@@ -335,20 +363,6 @@ def tuck(field, earth, houses):
 
 # Surfaces -------------------------------------------------------------------
 
-def air(t, colour, far=11000):
-    """Fade distant ground towards the horizon colour."""
-    d = t.add("ShaderNodeCameraData")
-    k = t.add("ShaderNodeMath", operation="MULTIPLY")
-    k.inputs[1].default_value = -1 / far
-    t.link(d, k.inputs[0], "View Distance")
-    e = t.add("ShaderNodeMath", operation="EXPONENT")
-    t.link(k, e.inputs[0])
-    f = t.add("ShaderNodeMath", operation="SUBTRACT")
-    f.inputs[0].default_value = 1
-    t.link(e, f.inputs[1])
-    return t.mix(colour, M.srgb("a9bccb"), f.outputs[0])
-
-
 def attribute(t, name):
     a = t.add("ShaderNodeAttribute", attribute_name=name)
     return a.outputs["Fac"]
@@ -378,12 +392,17 @@ def meadow(t, at, wide):
     return c, t.mix(h1, h2, 0.4)
 
 
+def close_by(t, near=22.0, far=110.0):
+    """1 for ground at the camera's feet, 0 for ground a good way off."""
+    return t.ramp(t.add("ShaderNodeCameraData").outputs["View Distance"], far, near)
+
+
 def hillside():
     """Leros in spring: thin green over pale rock, with stone showing on the steeper ground."""
     t = M.Tree("Hillside")
     c, bump = hill_look(t, t.place())
     s = t.shader(None, 0.95)
-    t.links.new(air(t, c), s.inputs["Base Color"])
+    t.links.new(c, s.inputs["Base Color"])
     t.link(bump, s.inputs["Normal"])
     return t.mat
 
@@ -404,8 +423,11 @@ def hill_look(t, at):
     stony = t.ramp(s.outputs[0], 0.97, 0.86)
     c = t.mix(turf, rock, stony)
     # Low scrub too distant to plant one by one.
-    c = t.mix(c, t.mix(M.srgb("4b5434"), M.srgb("6a6b45"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), 0.72))
-    return c, t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
+    away = t.ramp(close_by(t), 1.0, 0.0)
+    c = t.mix(c, t.mix(M.srgb("5f6048"), M.srgb("757150"), t.ramp(patch.outputs[0], 0.35, 0.65)), times(t, t.ramp(scrub.outputs[0], 0.50, 0.60), times(t, away, 0.72)))
+    humps = t.bump(scrub.outputs[0], 0.8, 0.8, t.bump(t.mix(h, h3, stony), 0.9, 0.35))
+    t.links.new(times(t, away, 0.8), humps.inputs["Strength"])
+    return c, humps
 
 
 def town_earth():
@@ -415,14 +437,14 @@ def town_earth():
     wide, mid, spot = t.noise(at, 0.03, 6, 0.6), t.noise(at, 0.35, 6, 0.65), t.noise(at, 2.6, 6, 0.7)
     turf, h0 = meadow(t, at, wide)
     earth, _, h1 = t.scan("sandy_gravel", 2.3)
-    earth2, _, h2 = t.scan("rocky_gravel", 3.1, 0.7)
+    earth2, _, h2 = t.scan("brown_mud_dry", 2.6, 0.7)
     pick = t.ramp(mid.outputs[0], 0.42, 0.58)
     earth, h1 = t.mix(earth, earth2, pick), t.mix(h1, h2, pick)
-    earth = t.mix(earth, t.tinted("rocky_gravel", M.srgb("a8977a"), 1.25, earth2), 0.6)
+    earth = t.mix(earth, t.tinted("brown_mud_dry", M.srgb("a8977a"), 1.25, earth2), 0.6)
     gravel, _, h3 = t.scan("stadium_limestone_gravel_floor", 2.0, 0.3)
     gravel = t.tinted("stadium_limestone_gravel_floor", M.srgb("b9ac93"), 1.7, gravel)
     # Rain and feet leave gravel uneven: thin places show the earth beneath.
-    gravel = t.mix(gravel, t.tinted("rocky_gravel", M.srgb("a3937a"), 1.3, earth2), t.ramp(mid.outputs[0], 0.50, 0.66))
+    gravel = t.mix(gravel, t.tinted("brown_mud_dry", M.srgb("a3937a"), 1.3, earth2), t.ramp(mid.outputs[0], 0.50, 0.66))
 
     def edge(name, lo, hi, amount=0.55):
         """Break up the border between two kinds of ground."""
@@ -438,10 +460,9 @@ def town_earth():
     # Grass creeps back over the earth in patches.
     beaten = times(t, beaten, t.ramp(mid.outputs[0], 0.72, 0.50))
     # The vacant plots were rough fallow, as the aerial shows them: scrub and pale trodden earth in drifts of ten or twenty metres.
-    drift = t.noise(at, 0.075, 7, 0.68)
     turf = t.mix(turf, t.mix(M.srgb("5d6242"), M.srgb("86805b"), t.ramp(mid.outputs[0], 0.35, 0.65)), 0.45)
-    fallow = t.ramp(drift.outputs[0], 0.47, 0.60)
-    c, h = t.mix(turf, t.mix(earth, turf, 0.18), fallow), t.mix(h0, h1, fallow)
+    poor = edge("fallow", 0.30, 0.66, 0.8)
+    c, h = t.mix(turf, t.mix(earth, turf, 0.14), poor), t.mix(h0, h1, poor)
     c, h = t.mix(c, earth, beaten), t.mix(h, h1, beaten)
     c, h = t.mix(c, gravel, raked), t.mix(h, h3, raked)
     sward = edge("moss", 0.45, 0.80, 0.9)
@@ -455,13 +476,13 @@ def town_earth():
     return t.mat
 
 
-def sea():
-    """The bay on a light breeze, moving slowly."""
+def sea(chop=1.0):
+    """The bay on a light breeze, moving slowly. chop raises the waves of a metre or so."""
     t = M.Tree("Sea")
     s = t.shader(M.srgb("0a2b36"), 0.05, IOR=1.33)
     at = t.place()
     last = None
-    for scale, depth, detail, speed in ((0.22, 0.30, 5, 0.10), (0.9, 0.10, 6, 0.24), (4.5, 0.022, 5, 0.5)):
+    for scale, depth, detail, speed in ((0.22, 0.30, 5, 0.10), (0.9, 0.10 * chop, 6, 0.24), (4.5, 0.022 * chop ** 0.5, 5, 0.5)):
         n = t.noise(at, scale, detail, 0.62)
         n.noise_dimensions = "4D"
         w = n.inputs["W"]
@@ -536,29 +557,91 @@ def lines():
                 me.materials[i] = bpy.data.materials.get(name) or bpy.data.materials.new(name)
             group.objects.link(bpy.data.objects.new("16 • Line • " + o.name, me))
         bpy.data.objects.remove(o, do_unlink=True)
+    group.objects.link(irons(turn, move))
+    return Matrix.Translation(move) @ Matrix(turn.tolist()).to_4x4()
+
+
+def irons(turn, move):
+    """What the market's gates hang on and close with: two hooks and eyes to a leaf, a lock with its handle, a bolt into the floor.
+
+    The leaves in the market's file touch nothing. No photograph shows their ironwork close to, so its pattern is the usual one (inferred)."""
+    v, f, k = [], [], []
+
+    def box(at, a, b, mat=0):
+        n = len(v)
+        v.extend(at(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2]))
+        f.extend(tuple(n + i for i in q) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)))
+        k.extend([mat] * 6)
+
+    def rod(at, points, r, mat=0, n=10):
+        p = [Vector(q) for q in points]
+        base = len(v)
+        for i, q in enumerate(p):
+            way = (p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]).normalized()
+            one = way.cross(Vector((0, 0, 1)) if abs(way.z) < 0.9 else Vector((1, 0, 0))).normalized()
+            two = way.cross(one)
+            v.extend(at(*(q + r * (cos(2 * pi * j / n) * one + sin(2 * pi * j / n) * two))) for j in range(n))
+        for i in range(len(p) - 1):
+            f.extend((base + i * n + j, base + i * n + (j + 1) % n, base + (i + 1) * n + (j + 1) % n, base + (i + 1) * n + j) for j in range(n))
+        f.extend((tuple(base + j for j in range(n))[::-1], tuple(base + (len(p) - 1) * n + j for j in range(n))))
+        k.extend([mat] * ((len(p) - 1) * n + 2))
+
+    # For each leaf: the middle of the stile it hangs on, the way to the jamb, the way along the leaf, and how far its other stile stands.
+    leaves = [((q * 1.945, w * 13.78), (q, 0), (0, -w), 1.948) for q in (-1, 1) for w in (-1, 1)]
+    leaves += [((w * 13.84, q * 1.445), (0, q), (-w, 0), 1.448) for q in (-1, 1) for w in (-1, 1)]
+    for (x0, y0), d, a, far in leaves:
+        def at(out, along, z, x0=x0, y0=y0, d=d, a=a):
+            return tuple(turn @ np.array([x0 + d[0] * out + a[0] * along, y0 + d[1] * out + a[1] * along, z]) + move)
+        for z in (0.36, 1.68):
+            box(at, (0.053, -0.032, z - 0.085), (0.066, 0.032, z + 0.065))                                   # the plate on the jamb
+            for h in (-0.062, 0.042):
+                rod(at, [(0.054, 0, z + h), (0.049, 0, z + h), (0.0465, 0, z + h)], 0.0085)
+            box(at, (0.030, -0.009, z - 0.036), (0.055, 0.009, z - 0.016))                                   # the hook, and its pin through the eye
+            rod(at, [(0.039, 0, z - 0.040), (0.039, 0, z + 0.052), (0.039, 0, z + 0.058)], 0.0080, 1, 12)
+            rod(at, [(0.039, 0, z - 0.013), (0.039, 0, z + 0.022)], 0.0165, 0, 16)
+            box(at, (-0.0265, -0.0265, z - 0.012), (0.0275, 0.0265, z + 0.021))                              # the strap round the stile
+        box(at, (-0.031, far - 0.030, 0.985), (0.031, far + 0.030, 1.150))                                   # the lock
+        for side in (-1, 1):
+            rod(at, [(side * 0.028, far - 0.004, 1.09), (side * 0.060, far - 0.004, 1.09), (side * 0.068, far - 0.014, 1.09), (side * 0.068, far - 0.115, 1.084)], 0.0075, 1)
+        rod(at, [(-0.036, far - 0.045, 0.012), (-0.036, far - 0.045, 0.44), (-0.043, far - 0.045, 0.452), (-0.085, far - 0.045, 0.452)], 0.0075, 1)      # the bolt
+        for z in (0.16, 0.36):
+            box(at, (-0.047, far - 0.057, z - 0.012), (-0.020, far - 0.012, z + 0.012))
+        box(at, (-0.056, far - 0.066, 0.0), (-0.016, far - 0.024, 0.006))
+    me = bpy.data.meshes.new("16 • Gate irons")
+    me.from_pydata(v, [], f)
+    for name in ("Dark", "Steel"):
+        me.materials.append(bpy.data.materials.get("Market • " + name) or bpy.data.materials.new("Market • " + name))
+    me.polygons.foreach_set("material_index", k)
+    g = bmesh.new()
+    g.from_mesh(me)
+    bmesh.ops.recalc_face_normals(g, faces=g.faces)
+    g.to_mesh(me)
+    g.free()
+    return bpy.data.objects.new("16 • Gate irons", me)
 
 
 CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
 
 
-MARKET_PLAN = [(2708.3, -3862.4), (2724.4, -3862.4), (2737.9, -3856.6), (2751.4, -3853.0), (2747.8, -3828.2), (2744.8, -3826.0), (2732.8, -3828.4), (2719.4, -3829.4), (2706.9, -3833.2)]
+MARKET_PLAN = [(2708.6, -3831.2), (2725.8, -3828.2), (2741.6, -3825.0), (2744.1, -3825.4), (2745.8, -3827.5), (2749.0, -3838.4), (2752.8, -3853.1), (2752.5, -3855.6), (2751.4, -3856.7), (2750.1, -3857.2),
+               (2729.3, -3859.6), (2723.2, -3861.4), (2712.5, -3862.5), (2709.0, -3851.0), (2707.0, -3843.0), (2707.3, -3833.0)]
 MARKET_WAS = 4.10   # its level in the island file, taken from the satellite
 
 
 def market():
     """The market and its neighbours came from an earlier study with flat colours. Give each one a real surface."""
-    lines()
+    place = lines()
     old = {m.name: m for m in bpy.data.materials if m.name.startswith(("Market • ", "Portolago • ", "Island • ground"))}
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
         "Ivory": wall("ivory", "ebe3d2"), "Stucco": wall("stucco", "e9e0cd"), "Honey": wall("honey", "ebddbd"), "Ochre": wall("ochre", "d3a962"),
-        "Corn silk": wall("columns", "dfc084"), "Roof membrane": wall("roof", "a89d8c", rough=0.95, dust=0), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
+        "Corn silk": wall("columns", "dfc084"), "Roof membrane": M.roofing("Market roof", "a39886"), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
         "Pale": M.paint("Market pale paint", "e9e2d3", 0.45), "Oxblood": M.paint("Market oxblood", "6a2a22", 0.42), "Timber": M.paint("Market timber", "57301f", 0.36),
         "Pane": dark, "Frost": M.paint("Market frosted glass", "d9d2bd", 0.3), "Dark": M.paint("Market dark metal", "24201e", 0.42), "Shutter": M.paint("Market shutter", "d8d1c1", 0.5),
         "Bronze": M.paint("Market bronze", "6b4730", 0.32, 1.0), "Steel": M.paint("Market steel", "8a9092", 0.35, 1.0), "Clock": M.paint("Market clock", "1b1c1c", 0.35),
         "Plaza": M.ground("Market gravel", "b9af9c", "978b75"), "Soil": M.ground("Market soil", "6f5a43", "4f3f2f"),
         "Mortar": wall("mortar", "8b745b", dust=0), "Warm joint": wall("joint", "8f7253", dust=0), "Grout": wall("grout", "857a6c", dust=0),
-        "blue": dark, "glass": dark, "shadow": dark, "plaster": wall("house", "ece2cd"), "ground": wall("house reveals", "e4d9c2"), "roof": wall("house roof", "bcae96", rough=0.95, dust=0),
+        "blue": dark, "glass": dark, "shadow": dark, "plaster": wall("house", "ece2cd"), "ground": wall("house reveals", "e4d9c2"), "roof": M.roofing("House roof", "9a907f"),
         "trim": wall("house trim", "ede6d6"), "ochre": wall("house ochre", "cda15f"), "terracotta": wall("house terracotta", "b56a4f"), "stone": M.stone("House stone", "c9b795", "a89676"),
         "paving": M.stone("House paving", "cdbfa5", "aa9b80"), "tile": M.stone("House red tile", "9c4630", "7d3522", 0.5), "wood": M.paint("House wood", "643a2c", 0.4), "metal": M.paint("House metal", "2f4a4b", 0.4),
     }
@@ -579,7 +662,23 @@ def market():
     for o in group.all_objects:
         if o.parent is None:
             o.matrix_world = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ o.matrix_world
+    # Its plinth and steps were drawn on level ground, 30 cm deep. The street falls away further than that, so carry them down.
+    for o in group.all_objects:
+        if o.type == "MESH" and re.search(r"stone steps and end-on|exterior thresholds|corner plinth|ground_plinth|entrance . stone pavement", o.name):
+            v = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.vertices.foreach_get("co", v)
+            v = v.reshape(-1, 3)
+            v[v[:, 2] < v[:, 2].min() + 0.012, 2] -= 0.60 / o.matrix_world.to_scale().z
+            o.data.vertices.foreach_set("co", v.ravel())
+            o.data.update()
     bpy.context.view_layer.update()
+    # From its own plan to the map, down to the street with the rest. The cameras, the flag and the photographs all rely on moves.MARKET being the same.
+    place = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ place
+    off = max((place @ Vector(p) - Matrix(moves.MARKET) @ Vector(p)).length for p in ((0, 0, 0), (-22, -15, 20), (15, 15, 0)))
+    print("MARKET stands", round(off, 4), "m from where the photographs have it", flush=True)
+    if off > 0.02:
+        raise SystemExit("The market has moved. Solve moves.MARKET again before building on it.")
+    fronts.build(group, place, fronts.looks(new))
     whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -621,7 +720,8 @@ def finish():
         for o in bpy.data.collections[name].all_objects:
             o.data.materials.clear()
             o.data.materials.append(road)
-    return dict(streets.palette(), quay=M.harbour("Quay stone", "b9ad93", "8f836d"), jetty=M.harbour("Jetty cement", "a59c8b", "81796b"))
+    return dict(streets.palette(), quay=M.harbour("Quay stone", "b9ad93", "8f836d"), jetty=M.harbour("Jetty cement", "a59c8b", "81796b"), rubble=M.rubble("Quay rubble", ("9c8c7e", "7f7166", "b09f90", "6b5f56", "baa999", "8d7e71"), "8f8172", 0.20),
+                pier=M.harbour("Pier cement", "cdc7ba", "aca598"), wallcap=M.plaster("Low wall cap", "e4d4c6", 0.8, 1.0, 0.5), footing=M.plaster("Footing cement", "b3a890"))
 
 
 # Seafront -------------------------------------------------------------------
@@ -630,13 +730,225 @@ def finish():
 JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
 
 
-def seafront():
+# The naval base, from the root of its pier round to the town. The navy's bird's-eye view, drawn before 1934, and the general plan of after 1934 (Martinoli
+# and Perotti 1999, pp. 230 and 231) both show one wall without a break or a stone at its foot: past the Casa Rossa and the sailors' barracks, round a small
+# round head, and on to the town. Set on the barracks and the head, the plan falls on today's quay to within a few metres. The wide ferry quay beyond the pier is later.
+# A colour slide taken in 1944 from the balcony of the commander's villa shows the west side. Its camera has been solved on the front of the barracks (22 points, 1.5 pixels
+# in 1496), and with the camera taken as ten metres above the sea it puts the edge of the west quay 3.5 m further out than the plan does. That is followed here. The slide fits as
+# well from any height between 8 and 14 m, and the wall and pier move out and in with it, by some 1.5 m for each metre. A Greek harbour chart of after the war (Laskaridis Foundation,
+# CC BY 4.0), set on nine known buildings to 4 m, draws the pier's outer edge 15 m from the quay: that speaks for this line, or for one slightly nearer, and against any farther out.
+NAVAL = [(2280.0, -4295.0), (2264.4, -4209.0), (2248.6, -4131.0), (2257.0, -4113.0), (2301.0, -4082.0), (2490.0, -4062.0), (2494.2, -4064.6), (2499.0, -4065.2), (2503.3, -4063.2), (2506.0, -4059.6),
+         (2506.2, -4055.4), (2504.8, -4052.0), (2503.0, -4049.8), (2529.0, -4020.0), (2562.0, -3987.0), (2588.0, -3971.0)]
+# The headland at the east end of the front. The street plan ("Strade, I lotto") draws its whole outline: the wall runs straight down the west side to a square
+# end and turns back, and beyond that the line is the ragged one of a natural shore. The plan of 1933 draws the same straight wall, and that of 1934 carries it
+# off the sheet. Today's edge has the same shape and lies within some 20 m of both, so it is taken as theirs. The promenade stops where the coloured road does.
+HEAD = [(2918.8, -4058.0), (2916.5, -4069.1), (2888.2, -4126.6), (2914.0, -4128.4), (2930.6, -4097.4)]
+EDGE = 1.2                                     # its coping and the strip behind it, flush with each other
+PIER = [(2279.5, -4296.6), (2360.0, -4298.4)]  # "Pontile ormeggio navi locali": 80 m long and narrow, with a small square end
+# The mooring pier that runs before the west quay from the corner by the Casa Rossa to the pier above. The general plan of after 1934 draws it with three short links to the quay,
+# and the slide of 1944 shows it built: a white cement deck on beams with splayed ends, standing on piers faced with cut stone, thirteen metres apart, with broad footings
+# at the water. Its middle line, width, links and the first of its piers are measured on the slide between -4126 and -4161 and on the plan beyond. On the plan both ends are
+# carried by something solid: the north end springs from the corner of the quay, where its outer edge meets the line of the front, and the south end lies on the pier above.
+# The three stands between the first two links are set out evenly, which is inferred.
+MOORING = [(2260.0, -4107.4), (2265.2, -4131.0), (2272.3, -4161.5), (2281.5, -4208.0), (2297.2, -4295.4)]
+LINKS, DECK = (-4162.3, -4208.3, -4257.0), 4.6
+PILES = (-4122.9, -4135.9, -4148.9, -4173.8, -4185.3, -4196.8, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
+FERRY = [(2250.0, -4317.0), (2283.0, -4299.6), (2420.0, -4284.0), (2420.0, -4392.0), (2252.0, -4392.0)]
+
+
+def eased(points, reach=7.0, n=6):
+    """The same line with its corners rounded off."""
+    out = [Vector(points[0])]
+    for a, b, c in zip(points, points[1:], points[2:]):
+        a, b, c = Vector(a), Vector(b), Vector(c)
+        u, w = a - b, c - b
+        p, q = b + u.normalized() * min(reach, u.length * 0.45), b + w.normalized() * min(reach, w.length * 0.45)
+        out += [p.lerp(b, t).lerp(b.lerp(q, t), t) for t in (k / n for k in range(n + 1))]
+    return [tuple(p) for p in out + [Vector(points[-1])]]
+
+
+def footings(field, group, mats, plans, paving=None, step=0.5):
+    """Carry the edge of every plot, terrace and garden wall down to the pavement where the street has fallen away from it, as a builder would.
+    paving is a tree of the streets as laid, which can lie lower than the ground beside them."""
+    b, made = Body("Footings", group, 0.004), 0
+    for plan, level in plans:
+        for q in getattr(plan, "geoms", [plan]):
+            if q.is_empty:
+                continue
+            q = q.buffer(0.10, join_style=2)
+            ring, low = q.exterior, {}
+            for k in range(int(ring.length / step)):
+                p, r = ring.interpolate(k * step), ring.interpolate((k + 0.2) * step)
+                n = Vector((r.y - p.y, p.x - r.x)).normalized() * (1 if ring.is_ccw else -1)
+                z = field.at(p.x + n.x * 0.9, p.y + n.y * 0.9)
+                for out in (0.06, 0.35) if paving else ():
+                    hit = paving.ray_cast(Vector((p.x + n.x * out, p.y + n.y * out, level + 0.03)), Vector((0, 0, -1)), 3.0)[0]
+                    z = hit.z if hit and (z is None or hit.z < z) else z
+                gap = level - z if z is not None else 0
+                if 0.05 < gap < 3.5:
+                    low.setdefault(round(z * 2) / 2 - 0.75, []).append(LineString([ring.interpolate(k * step - 0.02), ring.interpolate((k + 1) * step + 0.02)]).buffer(0.30, cap_style=2))
+            for z, parts in low.items():
+                foot = unary_union(parts).intersection(q)
+                made += foot.area / 0.3
+                b.slab(foot, z, level - 0.006, "footing")
+    b.make(mats)
+    print("FOOTINGS", int(made), "m", flush=True)
+
+
+def seafront(points=None, inland=(2720, -3930)):
     """The edge of the quay, and strips of ground measured inland from it."""
-    line = LineString(SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
+    line = LineString(points or SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
     land = lambda d: line.buffer(d, single_sided=True, join_style=1)
-    side = 1 if land(26).contains(Point(2720, -3930)) else -1
+    side = 1 if land(26).contains(Point(*inland)) else -1
     strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
     return line, side, strip
+
+
+def naval_front():
+    """The same for the naval base, with the ground its cement covers."""
+    line, side, strip = seafront(eased(NAVAL), (2364, -4060))
+    parade = strip(EDGE, 23.0).intersection(Polygon([(2306, -4100), (2446, -4085), (2452, -4030), (2312, -4030)]))
+    apron = unary_union([strip(EDGE, 9.6), parade]).buffer(-3.0).buffer(3.0)
+    return line, side, strip, apron
+
+
+def headland():
+    """The same for the headland east of the town."""
+    line, side, strip = seafront(eased(HEAD, 1.6, 4), (2912, -4108))
+    return line, side, strip, strip(EDGE, 9.6).buffer(-1.0).buffer(1.0)
+
+
+def working_quays():
+    """Both together: their edge, strips measured inland from it, and the cement behind it."""
+    a, b = naval_front(), headland()
+    strip = lambda p, q: unary_union([a[2](p, q), b[2](p, q)])
+    return unary_union([a[0], b[0]]), strip, unary_union([a[3], b[3]]), [(a[0], a[1]), (b[0], b[1])]
+
+
+def base(mats, group):
+    """The sheer walls where ships tie up, their coping and bollards, and the pier of the naval base."""
+    post = life.mushroom()
+    for o in post:
+        for c0 in list(o.users_collection):
+            c0.objects.unlink(o)
+    a, c = Vector(PIER[0]), Vector(PIER[1])
+    u = (c - a).normalized()
+    pier = LineString(PIER).buffer(1.75, cap_style=2)
+    whole = unary_union([pier, LineString([c - u * 4.4, c]).buffer(2.3, cap_style=2)])
+    for name, (line, side, strip, _) in (("Naval quay", naval_front()), ("Headland quay", headland())):
+        joints = []
+        for k in range(int(line.length / 5.0)):
+            p, q = line.interpolate(5.0 * k + 1.2), line.interpolate(5.0 * k + 1.7)
+            n = (-(q.y - p.y) * 2 * side, (q.x - p.x) * 2 * side)
+            joints.append(LineString([(p.x - n[0], p.y - n[1]), (p.x + n[0] * 2, p.y + n[1] * 2)]).buffer(0.0035, cap_style=2))
+        joints = unary_union(joints)
+        b = Body(f"{name} • wall", group, 0.012)
+        b.slab(unary_union([strip(0, EDGE + 1.6), line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
+        b.slab(unary_union([strip(0, EDGE), line.buffer(0.6, cap_style=2, join_style=1)]), 0.2, QUAY - 0.30, "quay")
+        b.slab(unary_union([strip(0, EDGE), line.buffer(0.66, cap_style=2, join_style=1)]).difference(joints), QUAY - 0.2999, QUAY + 0.02, "kerb")
+        if name.startswith("Naval"):
+            q = whole.difference(strip(0, EDGE))
+            b.slab(q, -3.0, QUAY - 0.55, "quay")
+            b.slab(q.buffer(0.06, join_style=2).difference(strip(0, EDGE)), QUAY - 0.5499, QUAY - 0.25, "kerb")
+        b.make(mats)
+        if name.startswith("Naval"):
+            mooring(mats, group, line, side)
+        for k in range(int(line.length / BOLLARDS)):
+            p, q = line.interpolate(bollard(k)), line.interpolate(bollard(k) + 0.1)
+            put(post, group, p.x - (q.y - p.y) * 10 * side * 0.55, p.y + (q.x - p.x) * 10 * side * 0.55, QUAY + 0.02)
+    for k in range(4):
+        p = a + u * (14 + 20 * k)
+        put(post, group, p.x - u.y * 1.2, p.y + u.x * 1.2, QUAY - 0.25)
+
+
+def mooring(mats, group, line, side):
+    """The pier on stands before the west quay, its links to the shore, and the low walls that divide the quay from the road behind it."""
+    mid, half = LineString(MOORING), DECK / 2
+    at = lambda y: mid.intersection(LineString([(2200, y), (2400, y)]))
+    def along(p):
+        s = mid.project(p)
+        a, c = mid.interpolate(s - 0.5), mid.interpolate(s + 0.5)
+        return Vector((c.x - a.x, c.y - a.y)).normalized()
+    deck = mid.buffer(half, cap_style=2, join_style=1)
+    quay_ = line.buffer(0.60, cap_style=2, join_style=1)
+    ties = []
+    for y in LINKS:
+        p = at(y)
+        u = along(p)
+        n = Vector((u.y, -u.x)) if (line.distance(Point(p.x + u.y, p.y - u.x)) < line.distance(p)) else Vector((-u.y, u.x))
+        ties.append(LineString([(p.x, p.y), (p.x + n.x * (line.distance(p) + 0.2), p.y + n.y * (line.distance(p) + 0.2))]).buffer(1.25, cap_style=2))
+    shore = unary_union([line.buffer(side * 12, single_sided=True, join_style=1), quay_])
+    spine = deck.difference(shore)
+    deck = unary_union([deck, *ties]).difference(shore)
+    b = Body("Mooring pier", group, 0.012)
+    b.slab(deck, QUAY - 0.30, QUAY - 0.19, "pier")          # let into the slab above by less than the bevel of either
+    b.slab(deck, QUAY - 0.20, QUAY + 0.02, "kerb")
+    # A joint over every stand and one in the middle of every bay, filled flush.
+    over = sorted(mid.project(at(y)) for y in (*PILES, *LINKS))
+    # The same rhythm runs on to where the deck comes ashore at one end and meets the cross pier at the other.
+    open_ = mid.difference(unary_union([shore, LineString(PIER).buffer(1.75, cap_style=2)]))
+    free = [mid.project(Point(q)) for g in getattr(open_, "geoms", [open_]) for q in g.coords]
+    stops = [min(free), *over, max(free)]
+    cuts = sorted(over + [(a + c) / 2 for a, c in zip(stops, stops[1:])])
+    joints = unary_union([LineString([(p.x - u.y * 2.6, p.y + u.x * 2.6), (p.x + u.y * 2.6, p.y - u.x * 2.6)]).buffer(0.005, cap_style=2) for p, u in ((q, along(q)) for q in map(mid.interpolate, cuts))])
+    b.slab(joints.intersection(spine.buffer(-0.02)), QUAY + 0.012, QUAY + 0.0208, "tar")
+    # Two edge beams, 0.85 m deep with the slab and cast in one with it, set back a hand's breadth under it. Those of the pier run through past the links, and
+    # cross beams tie them at the thirds of each bay.
+    rim = lambda q: (lambda s: s.difference(s.buffer(-0.42, join_style=2)))(q.buffer(-0.06, join_style=2))
+    ribs = [LineString([(p.x - u.y * 2.0, p.y + u.x * 2.0), (p.x + u.y * 2.0, p.y - u.x * 2.0)]).buffer(0.15, cap_style=2)
+            for p, u in ((q, along(q)) for a, c in zip(stops, stops[1:]) for q in (mid.interpolate(a + (c - a) * f) for f in (1 / 3, 2 / 3)))]
+    b.slab(unary_union([rim(deck), rim(spine)]).difference(shore.buffer(0.02)), QUAY - 0.86, QUAY - 0.25, "pier")
+    b.slab(unary_union(ribs).difference(shore.buffer(0.02)), QUAY - 0.70, QUAY - 0.26, "pier")
+    stand = lambda y, long, wide: (lambda p, u: LineString([(p.x - u.x * long / 2, p.y - u.y * long / 2), (p.x + u.x * long / 2, p.y + u.y * long / 2)]).buffer(wide / 2, cap_style=2))(at(y), along(at(y)))
+    for y in (*PILES, *LINKS):
+        p, u = at(y), along(at(y))
+        n = Vector((-u.y, u.x))
+        b.slab(stand(y, 4.55, DECK + 0.10), -3.0, 0.20, "quay")
+        # Each part is bedded in the one below it, so that no light comes through.
+        b.slab(stand(y, 4.80, DECK + 0.36), 0.17, 0.53, "pier")
+        b.slab(stand(y, 2.42, DECK - 0.20), 0.45, QUAY - 0.24, "quay")
+        # The splayed ends of the beams, where they come down on the stand.
+        for k in (-1, 1):
+            for e in (-1, 1):
+                q = [(p.x + u.x * e * d + n.x * k * w, p.y + u.y * e * d + n.y * k * w) for d, w in ((1.20, half - 0.07), (3.00, half - 0.07), (3.00, half - 0.47), (1.20, half - 0.47))]
+                top, low = QUAY - 0.80, 0.50
+                P = [(*q[0], top), (*q[1], top), (*q[2], top), (*q[3], top), (*q[0], low), (*q[3], low)]
+                for f in ((0, 1, 4), (3, 5, 2), (4, 1, 2, 5), (0, 4, 5, 3), (0, 3, 2, 1)):
+                    f = f if e * k > 0 else f[::-1]
+                    b.face([P[i] for i in f], "pier")
+        # Three courses of cut stone on each long face, from the footing up to the slab, their backs let into the core.
+        z, seed = 0.532, int(abs(y))
+        for c in range(3):
+            tall = (QUAY - 0.303 - z) / 3
+            cut = (0.38, 0.72, 0.25, 0.55)[(c + seed) % 4]
+            for k in (-1, 1):
+                for a, d in ((-1.25, -1.25 + 2.5 * cut), (-1.25 + 2.5 * cut, 1.25)):
+                    r = [(p.x + u.x * s + n.x * k * w, p.y + u.y * s + n.y * k * w) for s, w in ((a + 0.004, half - 0.20), (d - 0.004, half - 0.20), (d - 0.004, half - 0.02), (a + 0.004, half - 0.02))]
+                    b.slab(Polygon(r).buffer(0), z + tall * c + 0.004, z + tall * (c + 1) - 0.004, "pier")
+    b.make(mats)
+    # The low walls: dark rough stone under a cement slab, with a rendered pier at either end, 4.6 m long and 1.9 m apart, 6.4 m back from the edge. Their extent is inferred.
+    run = line.offset_curve(side * 6.7, join_style=1)
+    w, s = Body("Quay • low walls", group, 0.008), 0.0
+    for k in range(int(run.length / 6.5)):
+        s = 6.5 * k + 2.43
+        a, c = run.interpolate(s), run.interpolate(s + 4.6)
+        if not (-4236 < (a.y + c.y) / 2 < -4136) or a.x > 2300 or c.x > 2300:
+            continue
+        u = Vector((c.x - a.x, c.y - a.y)).normalized()
+        piece = lambda d0, d1, wide: LineString([(a.x + u.x * d0, a.y + u.y * d0), (a.x + u.x * d1, a.y + u.y * d1)]).buffer(wide / 2, cap_style=2)
+        w.slab(piece(0.34, 4.26, 0.60), 1.3, QUAY + 0.785, "rubble")
+        for d0, d1 in ((0.0, 0.34), (4.26, 4.6)):
+            w.slab(piece(d0, d1, 0.66), 1.3, QUAY + 0.785, "wallcap")
+        w.slab(piece(-0.05, 4.65, 0.84), QUAY + 0.765, QUAY + 0.97, "wallcap")   # bedded 2 cm on the wall and its piers
+    w.make(mats)
+
+
+BOLLARDS = 16.0                                # metres between them, inferred
+
+
+def bollard(k):
+    """How far along a quay the bollard k stands. The slide of 1944 fixes one of them on the west quay of the base."""
+    return BOLLARDS * (k + 0.5) - 5.0
 
 
 def quay(mats, group):
@@ -668,8 +980,15 @@ def quay(mats, group):
     b.make(mats)
     heap = ROOT / "work" / "vision" / "stones.npz"
     if not heap.exists():
-        subprocess.run([sys.executable, str(Path(stones.__file__)), str(heap)], check=True)
+        subprocess.run([sys.executable, str(File(stones.__file__)), str(heap)], check=True)
     stones.bank(line, side, group, heap)
+
+
+
+def came(before, but=()):
+    """Mark everything made since as having come with the town, so that the bay can be shown as it lay before 1923 (alive/probes.py)."""
+    for o in set(bpy.data.objects) - before - set(but):
+        o["since"] = 1923
 
 
 def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
@@ -682,9 +1001,11 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
 
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
-CARS = [("balilla black", 2741.5, -3930.6, 8), ("millecento black", 2759.0, -3931.8, 190), ("balilla green", 2777.0, -3941.0, -13), ("millecento cream", 2803.0, -3942.6, 164),
-        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.0, -3816.6, 12), ("balilla black", 2845.0, -3850.6, 184)]
-CYCLES = [(2741.2, -3860.3, 14), (2795.0, -3893.2, 192), (2819.0, -3890.8, 180), (2708.4, -3905.4, 12)]
+CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
+        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.1, -3818.35, 10.5), ("balilla black", 2845.0, -3850.6, 184)]
+# Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
+CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
+          (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
 PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
 
@@ -730,16 +1051,21 @@ def furnish(net, top, group, sights=(), walks=()):
     made = life.cars({c[0] for c in CARS})
     for name, x, y, turn in CARS:
         put(held(made[name]), group, x, y, top(x, y), radians(turn))
-    cycle = held(life.bicycle())
-    for x, y, turn in CYCLES:
-        put(cycle, group, x, y, top(x, y), radians(turn), radians(12))
+    for x, y, turn, *how in CYCLES:
+        put(held(life.bicycle(*how)), group, x, y, top(x, y), radians(turn))
     ring = held(life.palm_ring())
     put(ring, group, *PALMS[0][:2], top(*PALMS[0][:2]))
-    # The clipped hedge before the market's north front, as photographed.
-    a, b = Vector((2712.5, -3828.7)), Vector((2736.0, -3824.3))
-    for k in range(6):
-        p = a.lerp(b, k / 6)
-        put(held(life.hedge(3.9, seed=3 + k)), group, p.x, p.y, top(p.x, p.y), atan2(b.y - a.y, b.x - a.x))
+    # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden behind clipped hedges. By the air
+    # photograph of 1940 three houses stand on its south and west sides, and both hedges are gone. The houses are given, and the hedge along the north,
+    # where the picture of 1936 has it. That this one still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
+    way = [Vector(q) for q in ((2768.2, -3824.4), (2771.9, -3823.3), (2776.3, -3822.75), (2789.0, -3820.0))]
+    for k, (a, b) in enumerate(zip(way, way[1:])):
+        p = a - (b - a).normalized() * 0.45
+        put(held(life.hedge((b - p).length + 0.45, 1.17, 0.95, seed=3 + 7 * k)), group, p.x, p.y, top(a.x, a.y), atan2(b.y - a.y, b.x - a.x))
+    put(held(life.hedge(1.50, 1.36, 1.40, seed=61, bend=0.42)), group, 2766.8, -3824.9, top(2766.8, -3824.9), 0.29)
+    # The tall tree with the round head stands in the same garden, opposite the east gate. The lines of sight of three photographs, two from the street and
+    # one from the air, pass within a metre of this place. It is 9.3 m high there, with 5.4 m of bare stem.
+    put(held([clipped.headed()]), group, 2766.1, -3847.4, top(2766.1, -3847.4), size=(0.886,) * 3)
     palms(top, group)
     print("FURNISHED", len(spots), "drums", len(shine), "lamps", len(CARS), "cars", flush=True)
     return shine
@@ -752,14 +1078,14 @@ def clear_of_market(court=None):
     tree = tree_of([o for o in market if o.type == "MESH" and "canopy" in o.name and "Line" not in o.name])
 
     def outside(p):
-        hit = (np.hypot(*(p[:, :2] - centre).T) < 14.45) & (p[:, 2] < 8.5)
+        hit = (np.hypot(*(p[:, :2] - centre).T) < 14.45 * moves.RING) & (p[:, 2] < 8.5)
         for i in np.flatnonzero(~hit & (p[:, 2] < 6.2)):
             x, y = p[i, :2]
             hit[i] = any(tree.ray_cast(Vector((x + a, y + b, 6.6)), Vector((0, 0, -1)), 1.6)[0] for a, b in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
         return hit
 
-    def inside(p):   # the opening in the roof is twelve metres across, and the roof lies about three and a half to six metres up
-        return (np.hypot(*(p[:, :2] - centre).T) > 5.75) & (p[:, 2] < court[2] + 7.0)
+    def inside(p):   # the opening in the roof was drawn twelve metres across, and the roof lies about three and a half to six metres up
+        return (np.hypot(*(p[:, :2] - centre).T) > 5.75 * moves.RING) & (p[:, 2] < court[2] + 7.0)
 
     return inside if court is not None else outside
 
@@ -780,6 +1106,40 @@ def weed(scene, spots=((2491.06, -3762.94), (2495.68, -3767.08), (2486.85, -3783
                     me.vertices[v].co.z -= 6
                 n += 1
     print("WEEDED", n, flush=True)
+
+
+def weed_floors(scene, sown=("Near weeds", "Near wild", "Wall foot", "Rough ground", "Thicket", "Meadow"), leave=("earth", "Hillside", "sea", "Hedges", "Street lamp")):
+    """Take out the wild plants that come up through a floor, a step or a path. The open floor of a portico does not count as built when the
+    ground is sown, so weeds stood in its tiles. Gardens, and beds of earth, are left as they are."""
+    graph, real, lost = bpy.context.evaluated_depsgraph_get(), [], 0
+    for o in scene.objects:
+        if o.type == "MESH" and o.instance_type != "FACES" and not (o.parent and o.parent.instance_type == "FACES") and not o.hide_render and len(o.data.polygons):
+            b = np.array([o.matrix_world @ Vector(c) for c in o.bound_box])
+            if (b.max(0) - b.min(0))[:2].max() < 400 and not any(w in o.name for w in leave):
+                real.append((o, b.min(0), b.max(0)))
+    for bed in [o for o in scene.objects if o.type == "MESH" and o.instance_type == "FACES" and o.name.startswith(sown) and len(o.data.polygons)]:
+        me, m = bed.data, np.array(bed.matrix_world)
+        c, area = np.empty(len(me.polygons) * 3, np.float32), np.empty(len(me.polygons), np.float32)
+        me.polygons.foreach_get("center", c)
+        me.polygons.foreach_get("area", area)
+        c = c.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+        tall = np.minimum(np.sqrt(area) * max([v[2] for q in bed.children for v in q.bound_box] or [0]), 1.5)
+        gone = set()
+        for o, lo, hi in real:
+            near = np.flatnonzero((c[:, :2] > lo[:2]).all(1) & (c[:, :2] < hi[:2]).all(1) & (c[:, 2] + 0.05 < hi[2]) & (c[:, 2] + tall > lo[2]))
+            if not len(near):
+                continue
+            solid, back = o.evaluated_get(graph) if o.modifiers else o, o.matrix_world.inverted()
+            down = (back.to_3x3() @ Vector((0, 0, -1))).normalized()
+            for i in near:
+                hit, at, face, _ = solid.ray_cast(back @ Vector((c[i, 0], c[i, 1], c[i, 2] + tall[i])), down)
+                if hit and (o.matrix_world @ at).z > c[i, 2] + 0.04 and (o.matrix_world.to_3x3() @ face).normalized().z > 0.7:
+                    gone.add(int(i))
+        for i in gone:
+            for v in me.polygons[i].vertices:
+                me.vertices[v].co.z -= 6
+        lost += len(gone)
+    print("WEEDED FLOORS", lost, flush=True)
 
 
 def palms(top, group):
@@ -813,6 +1173,18 @@ ANCHORED = [("caique", 2877.0, -4012.0, 143), ("varka", 2851.5, -3996.0, 126), (
 SEA = -0.4
 
 
+NAVAL_BOATS = [("skiff", 60, 1), ("varka", 92, -1), ("caique", 216, 1), ("sakoleva", 392, 1), ("varka", 408, -1), ("skiff", 474, 1), ("caique", 497, 1), ("ochre", 509, -1), ("varka", 560, 1)]
+
+
+def over_edge(line, side, tie, back, lip):
+    """A line ashore bends over the edge of the coping. Two points on the wall's own normal: where it is made fast, and where it crosses the edge."""
+    s = line.project(tie)
+    p, q = line.interpolate(s - 0.25), line.interpolate(s + 0.25)
+    u = Vector((q.x - p.x, q.y - p.y)).normalized()
+    out = Vector((u.y, -u.x)) * side
+    return tuple((tie.x + out.x * d, tie.y + out.y * d) for d in (back, lip))
+
+
 def harbour(group):
     """The boats at the jetties, at the landing and along the sheer wall, and those lying to their anchors in the bay."""
     line, side, _ = seafront()
@@ -826,7 +1198,19 @@ def harbour(group):
         long, wide = sizes[sort]
         x, y = Vector((p.x, p.y)) + out * (0.68 + wide / 2 + 0.55)
         tie = line.interpolate(s + way * (long / 2 + 2.6))
-        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (tie.x, tie.y, QUAY + 0.03)))
+        ring, lip = over_edge(line, side, tie, 0.30, 0.692)
+        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (*ring, QUAY + 0.05), (*lip, QUAY + 0.034), "ring"))
+    line, side, *_ = naval_front()
+    for sort, s, way in NAVAL_BOATS:
+        p, q = line.interpolate(s), line.interpolate(s + 0.5)
+        along = Vector((q.x - p.x, q.y - p.y)).normalized()
+        out = Vector((along.y, -along.x)) * side
+        long, wide = sizes[sort]
+        x, y = Vector((p.x, p.y)) + out * (0.66 + wide / 2 + 0.55)
+        ahead = s + way * (long / 2 + 1.5)
+        tie = line.interpolate(bollard(round((ahead + 5.0) / BOLLARDS - 0.5 + 0.35 * way)))
+        post, lip = over_edge(line, side, tie, -0.55, 0.672)
+        places.append((sort, x, y, atan2(along.y * way, along.x * way) + 0.04 * side * way, (*post, QUAY + 0.24), (*lip, QUAY + 0.034)))
     print("BOATS", boats.fleet(places, SEA, group), flush=True)
 
 
@@ -836,7 +1220,7 @@ LIGHTS = dict(
     cinema=[(-7.0, 33.4, 4.2, 1900, 0.2), (-10.8, 33.0, 4.2, 1500, 0.2), (-7.9, 37.6, 4.6, 700, 0.2), (2.1, 30.0, 3.4, 130, 0.15), (2.0, 20.0, 3.4, 130, 0.15)],
     hotel=[(39.5, 2.4, 8.7, 320, 0.2), (33.0, -3.2, 3.3, 300, 0.2), (21.0, -4.0, 3.3, 420, 0.2), (39.6, 2.6, 3.2, 180, 0.15), (28.0, 3.0, 3.1, 120, 0.15), (17.0, 3.0, 3.1, 120, 0.15), (40.0, -11.0, 7.6, 160, 0.12), (24.0, -3.0, 7.4, 150, 0.12)],
     townhall=[(36.6, 26.0, 3.3, 260, 0.2), (31.0, 25.5, 7.6, 220, 0.2)],
-    market=[(-20.5, -9.2, 3.7, 420, 0.12), (-14.4, -11.4, 3.7, 380, 0.12), (-17.4, -4.7, 13.4, 900, 0.12)],
+    market=[(-21.1, -9.6, 3.7, 420, 0.12), (-15.0, -11.8, 3.7, 380, 0.12), (-18.0, -5.1, 13.4, 900, 0.12)],
 )
 
 
@@ -923,13 +1307,13 @@ def camp(count=30):
     s = t.shader((0.8, 0.8, 0.8, 1), 0.5)
     s.inputs["Emission Color"].default_value, s.inputs["Emission Strength"].default_value = (0.92, 0.97, 1.0, 1), 25.0
     b, rnd, made = Body("Lights across the bay", group, 0), random.Random(5), 0
-    shore = tree_of([o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects])
+    land = tree_of([o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects])
     eye = Vector(moves.BAY[0][1])
     for k in range(count):
         w = radians(158.0 + 0.32 * k + rnd.uniform(-0.05, 0.05))
         for rise in (0.0052, 0.0060, 0.0070, 0.0085, 0.0100):
             way = Vector((sin(w), cos(w), rise + rnd.uniform(-0.0002, 0.0002))).normalized()
-            hit, _, _, far = shore.ray_cast(eye + way * 30, way)
+            hit, _, _, far = land.ray_cast(eye + way * 30, way)
             if hit and far > 700:
                 p, z = hit - way * 2.0, hit.z + 1.2
                 b.turned(p.x, p.y, [(0, z - 0.42)] + [(0.42 * sin(pi * i / 6), z - 0.42 * cos(pi * i / 6)) for i in range(1, 6)] + [(0, z + 0.42)], "white", 8)
@@ -942,14 +1326,15 @@ def camp(count=30):
 # Planting -------------------------------------------------------------------
 
 PLANTS = dict(
-    olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), lentisk=("searsia_burchellii", r"(small|medium|large)_LOD2$"),
-    spurge=("searsia_lucida", r"_[ace]_LOD2$"), bush=("shrub_02", r"_LOD1$"), heath=("wild_rooibos_bush", r"_LOD3$"),
+    young=("tree_small_02", r"^tree_small_02_LOD1$"),      # the file holds loose leaves as well, which once stood in the streets as trees
+    bush=("shrub_02", r"_LOD1$"),
     grass=("grass_medium_02", r"_[a-e]$"), stem=("shrub_03", r"_LOD2$"), broad=("shrub_04", r"_LOD2$"), dock=("weed_plant_02", r"_LOD1$"),
     dandelion=("dandelion_01", r"_LOD1$"), nettle=("nettle_plant", r"_LOD1$"), flower=("flower_heliophila", r"(small|medium)_LOD3$"),
     stone=("namaqualand_stones_01", r"_LOD3$"), rock=("namaqualand_rocks_01", r"_LOD3$"), boulder=("namaqualand_boulders_01", r"_LOD3$"),
     twig=("dry_branches_medium_01", r"_[a-c]$"))
 
 
+@cache
 def plants():
     """Load Poly Haven plants and stones (CC0)."""
     out = {}
@@ -959,23 +1344,42 @@ def plants():
         out[key] = [o for o in dst.objects if o and o.type == "MESH"]
         if key in ("stone", "rock", "boulder"):
             for m in {s.material for o in out[key] for s in o.material_slots if s.material}:
-                limestone(m)
+                limestone(m, *((0.90, (1.0, 0.885, 0.70)) if key == "stone" else (0.60, (1.0, 0.95, 0.84))))      # small stones are pale and take the colour of the soil
         for o in out[key]:
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
+    out["sapling"] = gum.young(4)
+    out["olive"] = olive.make(3)
+    out["clipped"] = clipped.make(6)
+    out["young"] += [kin(out["young"][0], k, *v) for k, v in enumerate(((True, 1.10, 0.92), (False, 0.90, 1.08), (True, 0.98, 1.05)), 1)]
+    out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
+    # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
+    out["heath"], out["spurge"] = phrygana.heath(6), phrygana.spurge(4)
     return out
 
 
-def limestone(m):
-    """The scanned stones are red desert quartz. Leros is grey limestone."""
+def kin(o, k, mirror, tall, wide):
+    """Another tree from the same scan: its mirror image, or a taller or a broader one."""
+    m = Matrix.Diagonal((-wide if mirror else wide, wide, tall, 1))
+    me = o.data.copy()
+    me.transform(m)
+    if mirror:
+        me.flip_normals()
+    q = bpy.data.objects.new(f"{o.name} {k}", me)
+    q["tall"] = o["tall"] * tall
+    return q
+
+
+def limestone(m, light=0.60, warm=(1.0, 0.95, 0.84)):
+    """The scanned stones are red desert quartz. Leros is grey limestone, warmer where the soil has stained it."""
     n, l = m.node_tree.nodes, m.node_tree.links
     for b in [x for x in n if x.type == "BSDF_PRINCIPLED"]:
         into = b.inputs["Base Color"]
         if into.is_linked:
             grey, tint = n.new("ShaderNodeHueSaturation"), n.new("ShaderNodeMix")
-            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.16, 1.05
+            grey.inputs["Saturation"].default_value, grey.inputs["Value"].default_value = 0.05, light
             tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
-            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (1.0, 0.95, 0.86, 1)
+            tint.inputs[0].default_value, tint.inputs[7].default_value = 1, (*warm, 1)
             l.new(into.links[0].from_socket, grey.inputs["Color"])
             l.new(grey.outputs[0], tint.inputs[6])
             l.new(tint.outputs[2], into)
@@ -1092,7 +1496,7 @@ def plant_town(garden):
     count = {}
     verge = grow(road | walk, 3) & ~grow(road | walk, 1) & open_ground
     pick = g.cells(verge)
-    count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 8.5)
+    count["street trees"] = g.trees("Street trees", "young", [q for q in (pick() for _ in range(5000)) if q], (0.75, 1.15), 21)
     # Eucalyptus was planted to drain the marsh: a grove behind the shore, and young trees along the avenues.
     grove, firm = [], grow(built, 2) | grow(road | walk, 1)
     for k in range(56):
@@ -1104,26 +1508,31 @@ def plant_town(garden):
         sow(f"Grove {k}", plant, grove[k::4], g.group)
     count["grove"] = len(grove)
     pick = g.cells(verge)
-    count["gums"] = g.trees("Avenue gums", "gum", [q for q in (pick() for _ in range(4000)) if q], (0.45, 0.80), 11)
+    count["gums"] = g.trees("Avenue gums", "sapling", [q for q in (pick() for _ in range(4000)) if q], (0.80, 1.15), 11)
     pick = g.cells(open_ground & ~grow(road, 4))
-    count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(700)) if q], (0.7, 1.25), 11)
+    count["olives"] = g.trees("Olives", "olive", [q for q in (pick() for _ in range(110)) if q], (0.8, 1.35), 11)
     # Growth at the foot of walls and along kerbs, where nobody sweeps.
     foot = grow(built, 2) & ~grow(built, 1) & f.dry & ~road & ~walk
     for key, n, size in (("grass", 900, (0.5, 1.1)), ("dock", 260, (0.7, 1.4)), ("dandelion", 300, (0.6, 1.2)), ("nettle", 160, (0.6, 1.2)), ("stone", 500, (0.2, 0.7))):
         count["foot " + key] = g.spread("Wall foot", key, n, g.cells(foot), size, 0.12)
-    rough = open_ground
+    rough, swept = open_ground, open_ground & ~grow(built, 7)     # nobody lets bushes stand against new walls and doors
     for key, n, size in (("grass", 16000, (0.6, 1.5)), ("stem", 4000, (0.7, 1.4)), ("broad", 2500, (0.7, 1.5)), ("flower", 1600, (0.6, 1.2)), ("dandelion", 2600, (0.6, 1.2)),
                          ("dock", 1500, (0.7, 1.5)), ("spurge", 3500, (0.4, 0.95)), ("heath", 5200, (0.6, 1.4)), ("bush", 2600, (0.4, 1.1)), ("stone", 14000, (0.3, 1.3)),
                          ("rock", 1500, (0.6, 1.8)), ("twig", 160, (0.4, 0.9))):
-        count["rough " + key] = g.spread("Rough ground", key, n, g.cells(rough), size, 0.10)
+        count["rough " + key] = g.spread("Rough ground", key, n, g.cells(swept if key in ("stem", "broad", "heath", "bush", "rock", "twig", "spurge") else rough), size, 0.10)
+    # Where the town's own ground rises it is grazed hill like the rest: thorn and thyme close together, sown by the square metre.
+    dy, dx = np.gradient(f.z, STEP)
+    slope = swept & (np.hypot(dx, dy) > 0.10) & (f.z > 4)
+    for key, n, size in (("heath", 0.42, (0.6, 1.35)), ("spurge", 0.035, (0.5, 1.0)), ("stone", 0.30, (0.4, 1.5)), ("lentisk", 0.002, (0.25, 0.5))):
+        count["slope " + key] = g.spread("Rough ground slope", key, int(min(150000, n * slope.sum() * STEP ** 2)), g.cells(slope), size, 0.10)
     # Scrub closes up into thickets away from the kerbs, and a few clumps of trees stand in the empty blocks.
-    away = open_ground & ~grow(road | walk, 5)
+    away = swept & ~grow(road | walk, 5)
     pick, wave = g.cells(away), lambda x, y: 0.5 + 0.5 * sin(x / 9.1 + 1.7 * sin(y / 13.0)) * cos(y / 8.3 + sin(x / 21.0))
 
     def thicket():
         q = pick()
         return q if q and r.random() < wave(*q) ** 3 else None
-    for key, n, size in (("bush", 26000, (0.7, 1.7)), ("lentisk", 9000, (0.45, 1.05)), ("heath", 14000, (0.8, 1.8)), ("stem", 9000, (0.8, 1.5))):
+    for key, n, size in (("bush", 26000, (0.7, 1.7)), ("lentisk", 6000, (0.30, 0.75)), ("heath", 14000, (0.8, 1.5)), ("stem", 9000, (0.8, 1.5))):
         count["thicket " + key] = g.spread("Thicket", key, n, thicket, size, 0.10)
     spots = []
     for _ in range(46):
@@ -1131,7 +1540,7 @@ def plant_town(garden):
         for k in range(r.randrange(4, 13) if q else 0):
             spots.append((q[0] + r.gauss(0, 6.5), q[1] + r.gauss(0, 6.5)))
     spots = [q for q in spots if (c := f.cell(*q)) and open_ground[c]]
-    count["clumps"] = g.trees("Clump gums", "gum", spots[::2], (0.7, 1.2), 3.2) + g.trees("Clump olives", "olive", spots[1::2], (0.8, 1.35), 3.2)
+    count["clumps"] = g.trees("Clump gums", "gum", spots[::2], (0.7, 1.2), 3.2) + g.trees("Clump olives", "olive", spots[1::6], (0.8, 1.35), 4.0)
     count["litter"] = g.spread("Forecourt stones", "stone", 9000, g.cells(plot & ~built & ~walk & ~road), (0.05, 0.22), 0.3)
     # The ground a viewer stands on needs every stone and blade.
     near = np.zeros_like(built)
@@ -1146,40 +1555,95 @@ def plant_town(garden):
     wild = near & open_ground
     for key, n, s in (("stem", 0.16, (0.6, 1.2)), ("stone", 2.2, (0.05, 0.5)), ("heath", 0.08, (0.6, 1.2)), ("grass", 0.9, (0.25, 0.9)), ("dock", 0.12, (0.5, 1.0))):
         count["near wild " + key] = g.spread("Near wild", key, int(min(320000, n * wild.sum() * STEP ** 2)), g.cells(wild), s, 0.12)
-    for key, n, near, far, size in (("lentisk", 60000, 250, 1500, (0.55, 1.4)), ("spurge", 60000, 220, 900, (0.6, 1.4)), ("bush", 50000, 220, 1700, (0.6, 1.4)),
-                                    ("heath", 26000, 220, 1100, (0.9, 2.2)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
+    # Bare open ground close by: a crust of small stones, dead stalks and starved weeds. Without them a bank looks like a dune.
+    beside = np.zeros_like(built)
+    for x, y in g.eyes:
+        beside |= f.cells(Point(x, y).buffer(20, 12))
+    gx, gy = np.meshgrid(f.x, f.y)
+    poor = beside & open_ground & (fallow(gx, gy) > -0.08)
+    for key, n, s in (("stone", 11, (0.08, 0.34)), ("stone", 1.5, (0.4, 1.5)), ("rock", 0.05, (0.5, 1.7)), ("grass", 2.2, (0.14, 0.42)), ("dandelion", 0.7, (0.25, 0.7)), ("dock", 0.18, (0.3, 0.6)), ("heath", 0.10, (0.3, 0.8)), ("twig", 0.05, (0.2, 0.5))):
+        count[f"poor {key} {n}"] = g.spread("Poor ground", key, int(min(300000, n * poor.sum() * STEP ** 2)), g.cells(poor), s, 0.25 if key in ("stone", "rock") else 0.12, sink=0.02)       # the scans of stones are 8 to 15 cm across
+    for key, n, near, far, size in (("lentisk", 13000, 250, 1500, (0.30, 0.85)), ("spurge", 22000, 220, 900, (0.6, 1.4)), ("bush", 12000, 220, 1700, (0.6, 1.4)),
+                                    ("heath", 150000, 220, 1300, (0.6, 1.5)), ("boulder", 14000, 250, 1300, (1.2, 4.5)), ("rock", 12000, 220, 900, (1.0, 4.0))):
         count["hill " + key] = g.spread("Hills", key, n, g.slopes(near, far), size, 0.10, sink=0.08, low=1.6)
     print("PLANTED", count, flush=True)
 
 
 def plant_court(g):
-    """The market file has five clumps of folded cards under the palms. Put scanned shrubs in their place."""
-    for o in [o for o in bpy.data.objects if "broadleaf understory" in o.name]:
-        v = np.empty(len(o.data.vertices) * 3, np.float32)
-        o.data.vertices.foreach_get("co", v)
-        v = v.reshape(-1, 3)[::23] @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
-        clumps = []
-        for p in v:
-            near = [c for c in clumps if np.hypot(*(np.mean(c, 0)[:2] - p[:2])) < 1.5]
-            near[0].append(p) if near else clumps.append([p])
-        places = {}
-        for c in clumps:
-            if len(c) < 60:
-                continue
-            x, y, _ = np.mean(c, 0)
-            low = np.min(c, 0)[2]
-            for n, key, far, tall in ((1, "lentisk", 0.0, 1.15), (3, "broad", 0.55, 0.80)):
-                turn = g.rnd.uniform(0, 2 * pi)
-                for i in range(n):
-                    kinds = g.p[key]
-                    plant = kinds[g.rnd.randrange(len(kinds))]
-                    a = turn + 2 * pi * i / n + g.rnd.uniform(-0.4, 0.4)
-                    k = tall * g.rnd.uniform(0.8, 1.1) / plant["tall"]
-                    places.setdefault(plant.name, (plant, []))[1].append((x + far * cos(a), y + far * sin(a), low, g.rnd.uniform(0, 2 * pi), k, g.rnd.gauss(0, 0.05)))
-        for name, (plant, at) in places.items():
-            sow(f"Court {name}", plant, at, g.group)
-        print("COURT", len(clumps), sum(len(a) for _, a in places.values()), flush=True)
+    """The round bed in the middle of the market's court: four quarters of lawn inside one kerb each, the paths of the drawing between them,
+    and low leaf round the feet of the two palms. The market file had loose stones for a kerb, bare gravel, and five clumps of folded cards."""
+    for o in [o for o in bpy.data.objects if "broadleaf understory" in o.name or "planting bed" in o.name]:
         bpy.data.objects.remove(o, do_unlink=True)
+    old = next((o for o in bpy.data.objects if "four paths and stone edging" in o.name), None)
+    if not old:
+        print("COURT missing", flush=True)
+        return
+    stones = {i for i, s in enumerate(old.material_slots) if s.material and "imestone" in s.material.name}
+    b = bmesh.new()
+    b.from_mesh(old.data)
+    gone = [f for f in b.faces if f.material_index in stones]
+    bmesh.ops.delete(b, geom=gone, context="FACES")
+    b.to_mesh(old.data)
+    b.free()
+    k, place = moves.RING, Matrix(moves.MARKET)
+    way, rim = 0.47 * k, 5.36 * k                       # half a path, and the outside of the bed
+    o, beds = Body("Court • beds", g.group, 0.006), []
+    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        quarter = Point(0, 0).buffer(rim, 64).intersection(box(min(sx * way, sx * 9), min(sy * way, sy * 9), max(sx * way, sx * 9), max(sy * way, sy * 9)))
+        bed = quarter.buffer(-0.30).buffer(0.30, 12)
+        inner = bed.buffer(-0.11)
+        path = Route.poly(list(bed.exterior.coords)[:-1] if bed.exterior.is_ccw else list(bed.exterior.coords)[:0:-1], closed=True)
+        # A cast kerb eleven centimetres wide and as high, its upper edges rounded.
+        o.profile(path, [(0, 0.0), (0, 0.095), (-0.012, 0.11), (-0.098, 0.11), (-0.11, 0.095), (-0.11, 0.0)], "kerb", step=0.4)
+        o.slab(inner, 0.0, 0.065, "soil")
+        beds.append(inner)
+    made = o.make({"kerb": M.plaster("Court kerb", "b9b09e"), "soil": bpy.data.materials.get("Market soil") or M.ground("Market soil", "6f5a43", "4f3f2f")})
+    for q in made if isinstance(made, (list, tuple)) else [made]:
+        if q:
+            q.matrix_world = place @ q.matrix_world
+    out = lambda x, y, z=0.06: place @ Vector((x, y, z))
+    lawn, r, feet = turf.lawn(), g.rnd, []
+    for q in bpy.data.objects:
+        if q.name.startswith("16 • Phoenix") and "Trunk" in q.name and q.name.endswith((".003", ".004")):
+            c = place.inverted() @ (sum((q.matrix_world @ Vector(v) for v in q.bound_box), Vector()) / 8)
+            feet.append((c.x, c.y))
+    put, low = [[] for _ in lawn], {}
+    for bed in beds:
+        x0, y0, x1, y1 = bed.bounds
+        for size, step, edge in ((1.0, 0.27, 0.29), (0.5, 0.15, 0.14)):
+            # Whole pieces inside, half ones along the kerb.
+            inside, strip = bed.buffer(-edge), bed.buffer(-0.30)
+            for i in range(int((x1 - x0) / step) + 1):
+                for j in range(int((y1 - y0) / step) + 1):
+                    x, y = x0 + step * (i + r.random()), y0 + step * (j + r.random())
+                    if inside.contains(Point(x, y)) and (size == 1.0 or not strip.contains(Point(x, y))) and all(np.hypot(x - a, y - c) > 0.62 for a, c in feet):
+                        put[r.randrange(len(lawn))].append((out(x, y), Vector((0, 0, 1)), r.uniform(0, 2 * pi), size * r.uniform(0.92, 1.12)))
+    for n, thing in enumerate(lawn):
+        turf.lay(f"Court lawn {n}", thing, put[n], g.group)
+    for a, c in feet:
+        for i in range(7):
+            plant, w = r.choice(g.p["broad"]), 2 * pi * (i + r.uniform(-0.2, 0.2)) / 7
+            p = out(a + 0.50 * cos(w), c + 0.50 * sin(w))
+            if any(bed.contains(Point(a + 0.50 * cos(w), c + 0.50 * sin(w))) for bed in beds):
+                low.setdefault(plant.name, (plant, []))[1].append((*p, r.uniform(0, 2 * pi), r.uniform(0.30, 0.42) / plant["tall"], r.gauss(0, 0.06)))
+    for name, (plant, at) in low.items():
+        sow(f"Court {name}", plant, at, g.group)
+    print("COURT", len(gone), "stones out,", sum(map(len, put)), "pieces of lawn,", sum(len(at) for _, at in low.values()), "plants at", [(round(a, 2), round(c, 2)) for a, c in feet], flush=True)
+
+
+def shrubs(g, key, site):
+    """Single shrubs and trees where a photograph shows them. SHRUBS in a building's module gives what, where in its own plan, and how high in metres."""
+    import sys
+    # Some of Blender's own modules answer to any name with another module, so ask for a dictionary.
+    module = next((m for m in list(sys.modules.values()) if isinstance(getattr(m, "SHRUBS", None), dict) and key in m.SHRUBS), None)
+    m, count = Matrix(site["matrix"]), 0
+    for k, (what, x, y, high) in enumerate(module.SHRUBS[key] if module else ()):
+        plant = g.p[what][k % len(g.p[what])]
+        q = m @ Vector((x, y, 0))
+        sow(f"Shrub {key} {k}", plant, [(q.x, q.y, g.height(q.x, q.y) - 0.06, 2.4 * k, high / plant["tall"], 0.02 * (-1) ** k)], g.group)
+        count += 1
+    if count:
+        print("SHRUBS", key, count, flush=True)
 
 
 def plant_beds(g, beds):
@@ -1205,6 +1669,17 @@ def plant_beds(g, beds):
     print("BEDS", len(beds), made, flush=True)
 
 
+def drift(x, y, s, o):
+    """Waves of growth over open ground, from 0 to 1. x and y may be arrays."""
+    return 0.5 + 0.5 * np.sin(x / s + o + 1.2 * np.sin(y / s * 1.3 + o)) * np.cos(y / s * 0.9 + 0.7 * o)
+
+
+def fallow(x, y):
+    """How bare open ground is: above 0 it is earth and stones with a tuft here and there. The meadow is sown and the soil coloured by the same rule. When they went by
+    two, slopes were left green with nothing growing on them."""
+    return 0.92 - drift(x, y, 6.7, 1.1) - 0.5 * drift(x, y, 2.9, 0.4)
+
+
 def meadows(g, ground, looks, near=46.0, far=150.0):
     """Lay the spring meadow over open ground wherever a camera at eye level can see it.
 
@@ -1225,9 +1700,6 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
             cones.append(Polygon([a - n * 2 - w * 2, a - n * 2 + w * 2, a + n * reach + w * (2 + reach * wide), a + n * reach - w * (2 + reach * wide)]))
         return f.cells(unary_union(cones))
 
-    def drift(x, y, s, o):
-        return 0.5 + 0.5 * sin(x / s + o + 1.2 * sin(y / s * 1.3 + o)) * cos(y / s * 0.9 + 0.7 * o)
-
     close = wedge(near)
     for step, mask, name in ((0.95, close, None), (2.1, wedge(far) & ~close, "far")):
         for i in range(int((X1 - X0) / step)):
@@ -1241,16 +1713,16 @@ def meadows(g, ground, looks, near=46.0, far=150.0):
                     if name or f.kind["bed"][c] or f.moss[c] < 0.86 or r.random() > 0.35:
                         continue
                     kind = "thin"
-                elif drift(x, y, 6.7, 1.1) + 0.5 * drift(x, y, 2.9, 0.4) < 0.92 + r.uniform(-0.12, 0.12):
-                    # Fallow ground is as much bare earth and stones as growth.
-                    if name or r.random() > 0.30:
+                elif fallow(x, y) > r.uniform(-0.25, 0.25):
+                    # Fallow ground is as much bare earth and stones as growth, and the meadow frays out into it.
+                    if name or r.random() > 0.55:
                         continue
                     kind = "thin"
                 elif name:
                     kind = name
                 else:
                     q = 0.6 * drift(x, y, 4.3, 0.0) + 0.4 * drift(x, y, 1.7, 2.0) + r.uniform(-0.15, 0.15)
-                    kind = "tall" if q > 0.74 else "flowers" if q > 0.60 else "sward" if q > 0.32 else "mayweed" if q > 0.22 else "thin"
+                    kind = "tall" if q > 0.74 and fallow(x, y) < -0.12 else "flowers" if q > 0.60 else "sward" if q > 0.32 else "mayweed" if q > 0.22 else "thin"
                     if rim[c]:
                         kind = "thin"
                 hit, up, *_ = ground.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))
@@ -1285,17 +1757,24 @@ def build(names):
     mats = finish()
     market()
     hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
+    shore.restore(hills)
+    isle = shore.land()
     field = Field(hills)
     close_gap(group, hills, 2180, -4200, 2240, -4160)   # south of the Casa Rossa
+    before = set(bpy.data.objects)
     quay(mats, group)
+    base(mats, group)
+    came(before)
     line, side, strip = seafront()
-    front, bay, yard = strip(0, WALK), strip(0, -26), strip(0, 45)
+    rim, inland, apron, edges = working_quays()
+    front, bay = unary_union([strip(0, WALK), inland(0, EDGE)]), unary_union([strip(0, -26), inland(0, -26), Polygon(FERRY)]).difference(unary_union([strip(0, 14), inland(0, 14)]))
+    yard = unary_union([strip(0, 45).intersection(isle.buffer(6)), inland(0, 26)])
     # The ground ends well inside the sea wall: where it stood level with the footpath it showed green through the stone.
-    brink = field.cells(unary_union([strip(0, -26), line.buffer(2.2, cap_style=2, join_style=1)]))
+    brink = field.cells(unary_union([strip(0, -26), line.buffer(2.2, cap_style=2, join_style=1), inland(0, -26), rim.buffer(2.2, cap_style=2, join_style=1)]))
     paved = field.cells(front.buffer(1.3)) & ~brink
-    # The streets are laid afresh, and the ground stops at the sea wall.
+    # The streets are laid afresh, and the ground stops at the sea rim.
     window = box(X0, Y0, X1, Y1)
-    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.HUB), Polygon(streets.SQUARE), strip(0, WALK + ROAD)]).buffer(6)
+    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.HUB), Polygon(streets.SQUARE), strip(0, WALK + ROAD), apron]).buffer(6)
     for o in bpy.data.collections["13 Town streets"].all_objects:
         g = bmesh.new()
         g.from_mesh(o.data)
@@ -1310,6 +1789,17 @@ def build(names):
     field.dry |= behind
     field.natural = np.where(behind, np.maximum(field.natural, QUAY - 0.2), field.natural)
     field.level(paved, QUAY - 0.45)
+    # The cement of the naval base falls gently from the buildings to the water.
+    j, i = np.nonzero(field.cells(apron.buffer(1.2)) & ~paved & ~wet)
+    off = np.array([rim.distance(Point(field.x[a], field.y[b])) for a, b in zip(i, j)])
+    fall = np.zeros_like(field.dry), np.zeros_like(field.natural)
+    fall[0][j, i], fall[1][j, i] = True, QUAY - 0.14 + 0.034 * np.maximum(off - EDGE, 0)
+    field.level(*fall)
+    field.dry |= fall[0]
+    # Behind the cement of the headland the ground is trodden bare, as on any quay where goods are set down.
+    back = field.cells(headland()[2](8.0, 21.0).intersection(isle.buffer(-5))) & ~fall[0] & ~paved
+    field.level(back, QUAY + 0.16)
+    field.kind["plot"] |= back
     field.kind["walk"] |= field.cells(front) & ~wet
 
     old = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
@@ -1329,8 +1819,8 @@ def build(names):
     field.level(block, moves.PLACES["market"][2][3] - 0.16)
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
-    beds = []
-    sites, sight, eyes, looks, keep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
+    beds, courts = [], []
+    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -1341,6 +1831,7 @@ def build(names):
             objects = [settle(o) for o in objects if o.type == "MESH"]   # bevels can bend the shading of large walls
             if key in survey.FIT:
                 survey.refit(key, set(bpy.data.objects) - before)
+            arredi.fold_back(set(bpy.data.objects) - before)
             made.name = f"{p['site']} as designed • {key}"
             if GROUNDED.match(key):
                 j, i = field.cell(*p["grid"])
@@ -1358,7 +1849,15 @@ def build(names):
             if not made.get("only"):
                 if key != "querini":
                     keep.append(plan)
-                floors.append((plan, p["level"]))
+            ground = p["level"]
+            if p.get("climb"):
+                # The street climbs along the front of this one, and the pavement at its foot climbs with it.
+                ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
+            if not made.get("only"):
+                floors.append((plan, ground))
+                if p.get("sunk") or p.get("founded"):
+                    deep.append(plan)            # its own walls go down to the lower ground
+            ground = ground - p.get("sunk", 0.0)        # earth that must stay well below a paved terrace
             foot = np.zeros_like(field.dry)
             for o in objects:
                 v = np.empty(len(o.data.vertices) * 3, np.float32)
@@ -1379,12 +1878,30 @@ def build(names):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 3) & ~paved, p["level"] - 0.02)
+            field.level(grow(filled, 1 if p.get("bank") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
-                field.level(c & ~seen & ~paved, p["level"] - 0.02)
+                field.level(c & ~seen & ~paved, ground - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
+            for x0, y0, x1, y1, low in p.get("front") and (p["front"] if isinstance(p["front"], list) else [p["front"]]) or ():
+                # Ground before a front that lies lower than the rest of the plot.
+                field.level(field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved, p["level"] + low - 0.01)
+            for corners in p.get("bank", ()):
+                # A bank of earth laid at an even slope through three or four given points of the building's own plan.
+                q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
+                a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
+                field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~filled & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
+            for x0, y0, x1, y1, low, high in p.get("grade", ()):
+                # Ground that a plan of the time shows evenly graded: a street and what lies across it.
+                c = field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved & ~field.fixed
+                j, i = np.nonzero(c)
+                run = (np.stack([field.x[i], field.y[j]], 1) - np.array(m.translation)[:2]) @ np.array(m.to_3x3())[:2, 0]
+                fall = np.zeros_like(field.natural)
+                fall[j, i] = low + (high - low) * np.clip((run - x0) / (x1 - x0), 0, 1)
+                field.level(c, fall)
+            if p.get("fore"):
+                courts.append(on(p["fore"]))
             if p.get("street"):
                 field.kind["plot"] |= field.cells(on(p["street"])) & ~seen & ~paved
             if p.get("court"):
@@ -1392,10 +1909,17 @@ def build(names):
                 c = field.cells(on([(x, y) for x, y in box(*p["court"]).buffer(0.6).exterior.coords]))
                 field.level(c, p["level"] - 0.12)
                 field.kind["built"] |= c
+            for q in getattr(model, "PAVED", {}).get(key, []):
+                # A pavement of the building's own: rough ground a finger too high would come through it.
+                c = field.cells(on(q.exterior.coords).buffer(0.7)) & ~paved
+                field.level(c, p["level"] - 0.09)
+                field.kind["built"] |= c
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
                 field.kind["bed"] |= field.cells(q)
-                beds.append((q, p["level"] + 0.03))
+                c, fall = q.representative_point(), getattr(model, "fall", None)
+                c = m.inverted() @ Vector((c.x, c.y, 0))
+                beds.append((q, p["level"] + 0.03 + (fall(key, c.x, c.y) if fall else 0.0)))
             views = {k: dict(v, at=survey.eye(key, v["at"]), to=survey.true(key, v["to"])) for k, v in model.VIEWS.items() if v.get("site", key) == key}
             own = [dict(s, keys=[(k[0], survey.eye(key, k[1]), survey.true(key, k[2]), *k[3:]) for k in s["keys"]]) for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
             sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)
@@ -1419,13 +1943,19 @@ def build(names):
             w = Vector((-n.y, n.x))
             side = 3 + 0.27 * (b - a).length
             sight.append(Polygon([a - n * 3 - w * 2.5, a - n * 3 + w * 2.5, b + w * side, b - w * side]))
+    if "barracks" in sites:
+        import drill
+        yard_ = Matrix(sites["barracks"]["matrix"])
+        drill.ground(field, lambda pts: Polygon([(yard_ @ Vector((x, y, 0))).to_2d() for x, y in pts]), seen | paved | field.kind["built"])
     field.kind["plot"] &= ~field.kind["bed"]
     field.settle()
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
-    net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40)]), strip(WALK + streets.KERB, WALK + streets.KERB + ROAD))
+    net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
+                          [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
     net.level(field, soft, [(front, QUAY), *floors])
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
+    shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])
     # The surveyed ground sinks out of sight under the finer grid.
     for o in hills:
         n = len(o.data.vertices)
@@ -1435,27 +1965,51 @@ def build(names):
         r, t = np.array(o.matrix_world.to_3x3()), np.array(o.matrix_world.translation)
         w = v @ r.T + t
         w[prepared(front.buffer(34), w), 2] -= 6.0
+        w[prepared(Polygon(FERRY), w), 2] = -6.0
         inside = (w[:, 0] > X0 + 22) & (w[:, 0] < X1 - 22) & (w[:, 1] > Y0 + 22) & (w[:, 1] < Y1 - 22)
         w[inside, 2] -= 8.0
+        # Near the edge of the grid the two lie close together. Where a street was graded below the old ground, that ground stood over it like a cut bank.
+        i, j = np.rint((w[:, 0] - X0) / STEP).astype(int), np.rint((w[:, 1] - Y0) / STEP).astype(int)
+        rim_ = np.flatnonzero(~inside & (i > 2) & (j > 2) & (i < field.nx - 3) & (j < field.ny - 3))
+        rim_ = rim_[field.dry[j[rim_], i[rim_]]]
+        w[rim_, 2] = np.minimum(w[rim_, 2], field.z[j[rim_], i[rim_]] - 0.35)
         o.data.vertices.foreach_set("co", ((w - t) @ np.linalg.inv(r).T).astype(np.float32).ravel())
         o.data.update()
         skirt(o)
+    before = set(bpy.data.objects)
     net.lay(group, mats)
+    footings(field, group, mats, [q for q in floors if np.isscalar(q[1]) and not any(q[0] is d for d in deep)], tree_of([o for o in set(bpy.data.objects) - before if o.type == "MESH"]))
     field.z = np.where(brink, -3.0, field.z)
     earth = field.mesh(group, town_earth())
     houses = [[o for o in c.all_objects if o.type == "MESH" and o.data.polygons] for c in bpy.data.collections if " as designed • " in c.name]
     for i, j in tuck(field, earth, houses):
         field.kind["built"][j, i] = True
+    came(before, but=[earth])
     ground = tree_of([earth])
     skirt(earth)
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden)
     plant_beds(garden, beds)
+    for key, site in sites.items():
+        shrubs(garden, key, site)
     plant_court(garden)
     meadows(garden, ground, looks)
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
+    before = set(bpy.data.objects)
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
     harbour(group)
+    if "barracks" in sites:
+        drill.drain(Matrix(sites["barracks"]["matrix"]), group)
+    came(before)
+    import dress
+    near = [o for c in bpy.data.collections if c.name.endswith(("as designed • hotel", "as designed • querini")) for o in c.all_objects if o.type == "MESH" and o.data.polygons and min((o.matrix_world @ Vector(q)).z for q in o.bound_box) < 3.0]
+    steps = tree_of(near) if near else None
+
+    def floor(x, y):
+        """The height a chair would stand at: the paving, or a building's own step or slab where that is higher."""
+        hits = [t.ray_cast(Vector((x, y, z)), Vector((0, 0, -1)))[0] for t, z in ((paving, 90), (steps, 2.9)) if t]
+        return max((h.z for h in hits if h), default=QUAY)
+    dress.dress(sites, floor, put, scene)
     light.setup(scene)
     evening(sites, group, posts)
     scene["sites"] = json.dumps(moves.with_stills(sites))
@@ -1479,15 +2033,20 @@ if __name__ == "__main__":
     import sets
     import shoot
     hills.measure(scene, shots, here)
-    if (here / "hills.npz").exists():
+    if hills.ready(here):
         hills.build(scene, here / "hills.npz", bpy.data.collections["Setting"])
     else:
         print("The far hills are still smooth. In", here, "run: python", File(hills.__file__).resolve(), "ground.npz footprints.npy eyes.json hills.npz, then build again", flush=True)
+    import farshore
+    farshore.build(scene)
     weed(scene)
+    weed_floors(scene)
     sets.ring(scene, moves.PLACES["market"])
     if "villa-03" in sites:
         sets.wireless(scene, sites["villa-03"]["matrix"])
     shoot.mark(bpy.data.materials)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
+    print("AIR before", veil.wrap(), "materials", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
-    print("SAVED", len(bpy.data.objects), "objects")
+    print("SAVED", len(bpy.data.objects), "objects", flush=True)
+    os._exit(0)          # Blender's own way out can hang for good, with seven gigabytes in its hands

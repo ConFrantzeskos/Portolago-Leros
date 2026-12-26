@@ -16,6 +16,8 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+import veil
+
 LAT = 37.13
 LUM = np.array([0.2126, 0.7152, 0.0722])
 DAY = "1939-03-28"
@@ -143,12 +145,12 @@ def setup(scene, folder=None):
     scene.collection.objects.link(sun)
 
 
-def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0):
+def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0, air=1.0):
     """Set the day and hour, using the named photographed sky.
 
     Brightness is scaled so that a level white card in the open reads 1.0, which is
     how an incident light meter would set the camera. Exposure is then in stops.
-    turn is the angle in degrees from the scene's x axis to its true east."""
+    turn is the angle in degrees from the scene's x axis to its true east. air is how much haze lies between the camera and far things."""
     up, bearing = sun_at(day, hour)
     name = SKIES.get(sky, sky)
     info, clean = prepare(name, scene.world["folder"])
@@ -174,6 +176,7 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
     o.rotation_euler = Vector((sin(r) * cos(a), cos(r) * cos(a), sin(a))).to_track_quat("Z", "Y").to_euler()
     o.data.color = tuple(colour / colour.max())
     o.data.energy = float(k * ratio * e_sky / sin(a) * colour.max())
+    veil.tune(scene, name, air)
     v = scene.view_settings
     v.view_transform, v.look, v.exposure = "AgX", "AgX - Medium High Contrast", exposure
     return up, bearing

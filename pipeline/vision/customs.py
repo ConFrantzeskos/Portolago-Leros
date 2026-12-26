@@ -5,7 +5,8 @@ What governs each part
   three public faces into one: the avenue (west), the splayed corner and the sea front (south). Its figures are
   0.15 + 3.50 + 0.15 + 3.50 + 0.40 + 0.30 = 8.00 m on the left and 1.35 + 3.25 + 1.60 + 1.80 = 8.00 m on the right.
   Positions along the wall are read from the print at 32 px to the metre, which closes on 8.00 m in height and on the
-  detected roof outline (21.9 by 16.9 m) in plan. The print gives them to about 5 cm.
+  detected roof outline (21.9 by 16.9 m) in plan. The print gives them to about 5 cm, and makes the sea front 22.4 m.
+  The outline is good to about half a metre, so the print is followed.
 * The text beside it: a period photograph shows brick fields between the openings and no shutters. The sheet draws
   shutters. The brick follows the photograph, so it fills the bands where the shutters are drawn.
 * The aerial view of 1938 (Isychos 1989, p. 154, in Aslanidi, NTUA, fig. 6.6): flat roof with white parapets, the
@@ -13,7 +14,7 @@ What governs each part
   panel below them, the end of the loading platform, and two ship's boats drawn up behind.
 * The maiolica panel photographed on p. 253: 3 by 4 tiles, crown, shield with the Savoy cross, collar, ribbon with
   the motto FERT and the words REGIA DOGANA. The photograph also shows a pair of fasces beside the shield. They are left out here.
-  The sheet draws a flag on the staff. The staff is left bare.
+  The sheet draws a flag on the staff. The model hangs it there (see dress.py).
 
 Inferred: the corner angle (45 degrees), terrace and canopy depth, everything on the north side, colours, the vestibule,
 the plan of the rooms, the stair and all furniture. A later account says the balcony columns were altered after
@@ -30,6 +31,9 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
+import bedding
+import boats
 import kit
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
 import materials as M
@@ -48,6 +52,7 @@ K = sqrt(0.5)
 
 SITES = {"customs": dict(site="23", sheet=(11.2, 8.45), grid=(2873.05, -3936.68), turn=-11.5, level=1.75,
                          plot=[(-2.6, 24), (-2.6, 6.2), (6.2, -2.6), (30, -2.6), (30, 24)],
+                         fore=[(-5.0, 18.5), (0.2, 18.5), (0.2, 7.4), (7.4, 0.2), (24.0, 0.2), (24.0, -4.6), (10.5, -4.6), (1.6, -12.4), (-2.6, -9.0), (-5.0, 5.0)],     # cement from the step to the footpath
                          street=[(-12, 30), (-12, -2), (-2, -12), (40, -12), (40, -2.6), (6.2, -2.6), (-2.6, 6.2), (-2.6, 30)])}
 
 
@@ -81,9 +86,9 @@ for _v in VIEWS.values():
 _day = dict(day="1939-03-21", sky="blue")
 SHOTS = [
     dict(shot="customs-1-approach", site="customs", light=dict(hour=16.0, **_day), keys=[
-        (0, (*uv(-7.5, -17.0), 1.65), (*uv(0.4, 0), 4.0), 32), (4.5, (*uv(-5.6, -13.0), 1.65), (*uv(0.2, 0), 3.9), 32), (9, (*uv(-3.6, -9.2), 1.65), (*uv(0, 0), 3.7), 32)]),
+        (0, (*uv(-8.6, -19.4), 1.65), (*uv(0.4, 0), 6.7), 24), (4.5, (*uv(-6.2, -14.4), 1.65), (*uv(0.2, 0), 5.7), 25), (9, (*uv(-3.9, -9.8), 1.65), (*uv(0, 0), 3.5), 27)]),
     dict(shot="customs-2-sea-front", site="customs", light=dict(hour=16.25, **_day), keys=[
-        (0, (24.5, -8.6, 1.65), (15.0, 0, 3.4), 32), (4, (20.8, -8.0, 1.65), (12.0, 0, 3.4), 32), (8, (17.0, -7.4, 1.65), (7.6, 1.2, 3.7), 32)]),
+        (0, (25.2, -9.8, 1.65), (15.0, 0, 4.3), 28), (4, (21.8, -9.6, 1.65), (12.0, 0, 4.7), 28), (8, (18.2, -9.2, 1.65), (7.6, 1.2, 5.1), 28)]),
     dict(shot="customs-3-entrance", site="customs", light=dict(hour=16.0, **_day), keys=[
         (0, (*uv(0.6, -7.6), 1.65), (*uv(0.1, 0), 2.7), 30), (4, (*uv(0.4, -4.6), 1.65), (*uv(0.0, 1.5), 2.0), 30), (8, (*uv(0.2, -2.1), 1.65), (*uv(-0.2, 2.4), 1.45), 30)]),
     dict(shot="customs-4-arms", site="customs", light=dict(hour=15.5, **_day), keys=[
@@ -109,14 +114,14 @@ def palette():
         glass=M.glass(),
         coppo=M.stone("Canopy tiles", "b8775a", "8a5541", rough=0.85, scale=1.4),
         timber=M.boards("Canopy timber", hexa="6d4a30", rough=0.55),
-        roof=M.surface("Customs roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Customs roof screed"),
         terrace=M.tiles("Customs terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763", turn=pi / 4),
         hall=M.tiles("Customs hall tile", "d9ccb0", "7c4a3b", 0.20, 0.25, turn=pi / 4),
         step=M.terrazzo("Customs stair terrazzo", "cfc5b2", ["8d8475", "ece7dc", "ad6643", "5b5a55"]),
         boards=M.boards("Deal floor", hexa="95693f", rough=0.5),
         pave=M.surface("Customs pavement", "marble_01", "cbbfa6", 0.7, 0.5, 0.004),
         oak=M.boards("Customs oak", hexa="7f5836", rough=0.42),
-        deal=M.boards("Packing deal", hexa="a58c68", rough=0.8),
+        deal=M.timber("Packing deal", "ab9470", 0.85),
         cask=M.boards("Cask staves", hexa="7a6248", rough=0.75),
         cloth=M.plaster("Curtain cotton", "e9e2d0", 0.95, 0.3, 0),
         milk=M.paint("Opal glass", "f4f0e4", 0.2),
@@ -237,37 +242,21 @@ def globe(b, x, y, z, drop, r=0.15):
     b.turned(x, y, [(0, c - r)] + [(r * sin(pi * k / 14), c - r * cos(pi * k / 14)) for k in range(1, 14)] + [(0.045, c + r), (0.05, c + r + 0.03), (0, c + r + 0.03)], "milk", 32)
 
 
-def bed(b, x, y, z, turn, seed=0, blanket="blanket"):
-    """An iron barrack bed, head at the origin, 0.80 by 1.95 m. A type of the period, inferred."""
+def bed(b, x, y, z, turn, seed=0, blanket="blanket", wide=0.80, long=1.95, iron="iron", spare=None):
+    """An iron barrack bed, made up, head at the origin. A type of the period, inferred."""
     c, s = cos(radians(turn)), sin(radians(turn))
-    rnd = random.Random(seed)
     at = lambda u, v, h: (x + u * c - v * s, y + u * s + v * c, z + h)
-    w, n = 0.40, 1.95
+    w, n = wide / 2, long
     for v, high in ((0.03, 1.02), (n, 0.74)):
         b.tube([at(-w, v, 0), at(-w, v, high - 0.08), at(-w + 0.03, v, high - 0.02), at(-w + 0.09, v, high),
-                at(w - 0.09, v, high), at(w - 0.03, v, high - 0.02), at(w, v, high - 0.08), at(w, v, 0)], 0.016, "iron", 10)
+                at(w - 0.09, v, high), at(w - 0.03, v, high - 0.02), at(w, v, high - 0.08), at(w, v, 0)], 0.016, iron, 10)
         for k in range(1, 6):
             u = -w + 2 * w * k / 6
-            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, "iron", 6)
-        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, "iron", 8)
+            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, iron, 6)
+        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, iron, 8)
     for u in (-w, w):
-        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, "iron", 8)
-    def slab(u0, v0, u1, v1, h0, h1, mat, puff=0.02):
-        nu, nv = 10, 22
-        top = [[at(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv,
-                   h1 - puff * (max(abs(2 * i / nu - 1) ** 6, abs(2 * j / nv - 1) ** 10)) + rnd.uniform(-0.002, 0.002)) for j in range(nv + 1)] for i in range(nu + 1)]
-        for i in range(nu):
-            for j in range(nv):
-                b.face([top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]], mat)
-        rim = [(i, 0) for i in range(nu)] + [(nu, j) for j in range(nv)] + [(i, nv) for i in range(nu, 0, -1)] + [(0, j) for j in range(nv, 0, -1)]
-        for p, q in zip(rim, rim[1:] + rim[:1]):
-            lo = lambda e: at(u0 + (u1 - u0) * e[0] / nu, v0 + (v1 - v0) * e[1] / nv, h0)
-            b.face([lo(p), lo(q), top[q[0]][q[1]], top[p[0]][p[1]]], mat)
-    slab(-w + 0.02, 0.06, w - 0.02, n - 0.05, 0.35, 0.50, "linen")
-    slab(-w + 0.005, 0.62, w - 0.005, n - 0.035, 0.30, 0.518, blanket)
-    slab(-w + 0.01, 0.47, w - 0.01, 0.66, 0.42, 0.526, "linen")
-    slab(-0.29, 0.10, 0.29, 0.43, 0.50, 0.60, "linen", 0.05)
-    slab(-w + 0.03, n - 0.42, w - 0.03, n - 0.10, 0.518, 0.555, blanket)
+        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, iron, 8)
+    bedding.make(b, at, 2 * w, n, 0.50, seed, "linen", blanket, spare or blanket)
 
 
 def poche(b, inner, rooms, doors, z0, z1, head, mat="inside"):
@@ -481,54 +470,14 @@ def canopy(roof, wood, walls):
     walls.block(beam, 0, beam.length, 6.34, 6.40, 0.02, -0.28, "trim")
 
 
-def boat(b, x, y, z, turn, long, beam, deep, seed=1):
-    """A clinker ship's boat on chocks, lofted from seven strakes a side."""
+def boat(b, x, y, z, turn, long, beam, coat):
+    """A ship's boat laid up on two chocks, its stern at x, y."""
     c, s = cos(radians(turn)), sin(radians(turn))
-    at = lambda u, v, h: (x + u * c - v * s, y + u * s + v * c, z + h)
-    n, m = 22, 7
-    half = lambda t: (1 - abs(2 * t - 0.96) ** 2.6) ** 0.72 if abs(2 * t - 0.96) < 1 else 0.0
-    sheer = lambda t: deep * (1 + 0.32 * (2 * t - 1) ** 2)
-    keel = lambda t: 0.10 * deep * abs(2 * t - 1) ** 3
-    def ring(t, inset=0.0):
-        w = max(beam / 2 * half(t) - inset, 0.012)
-        pts = []
-        for k in range(m + 1):
-            f = k / m
-            v = w * min(1, sin(f * pi / 2) ** 0.62)
-            h = keel(t) + (sheer(t) - keel(t)) * (1 - cos(f * pi / 2)) ** 0.9
-            pts.append((v, h))
-        return pts
-    ts = [0.005 + 0.985 * k / n for k in range(n + 1)]
-    for inset, mat, way in ((0.0, "boat", 1), (0.018, "deal", -1)):
-        R = [ring(t, inset) for t in ts]
-        for i in range(n):
-            for k in range(m):
-                lap = 0.007 if way > 0 else 0
-                for sign in (-1, 1):
-                    q = [at(long * ts[i], sign * (R[i][k][0] + lap), R[i][k][1]), at(long * ts[i + 1], sign * (R[i + 1][k][0] + lap), R[i + 1][k][1]),
-                         at(long * ts[i + 1], sign * R[i + 1][k + 1][0], R[i + 1][k + 1][1]), at(long * ts[i], sign * R[i][k + 1][0], R[i][k + 1][1])]
-                    b.face(q if sign * way < 0 else q[::-1], mat)
-                    if lap and k:
-                        b.face([at(long * ts[i], sign * R[i][k][0], R[i][k][1]), at(long * ts[i + 1], sign * R[i + 1][k][0], R[i + 1][k][1]), q[1], q[0]], mat)
-    for sign in (-1, 1):
-        b.tube([at(long * t, sign * ring(t)[-1][0], sheer(t) + 0.01) for t in ts], 0.024, "oak", 8)
-    b.tube([at(long * t, 0, keel(t) - 0.02) for t in ts], 0.03, "oak", 8)
-    b.tube([at(0.01 * long, 0, 0), at(-0.01 * long, 0, deep * 0.7), at(-0.012 * long, 0, sheer(0) + 0.08)], 0.028, "oak", 8)
-    for t in (0.25, 0.42, 0.59, 0.76):
-        w = beam / 2 * half(t) - 0.03
-        p = [(long * t - 0.11, -w), (long * t + 0.11, -w), (long * t + 0.11, w), (long * t - 0.11, w)]
-        h = sheer(t) - 0.17
-        for z0, flip in ((h, False), (h - 0.03, True)):
-            q = [at(u, v, z0) for u, v in p]
-            b.face(q[::-1] if flip else q, "deal")
-        for i in range(4):
-            j = (i + 1) % 4
-            b.face([at(*p[i], h - 0.03), at(*p[j], h - 0.03), at(*p[j], h), at(*p[i], h)], "deal")
-    for t in (0.24, 0.74):
-        for v in (-0.35, 0.35):
-            u = long * t
+    for u in (0.24 * long, 0.74 * long):
+        for v in (-0.24 * beam, 0.24 * beam):
             q = [(u - 0.06, v - 0.16), (u + 0.06, v - 0.16), (u + 0.06, v + 0.16), (u - 0.06, v + 0.16)]
-            b.slab(Polygon([at(*p, 0)[:2] for p in q]), 0.0, z + 0.10, "oak")
+            b.slab(Polygon([(x + p * c - r * s, y + p * s + r * c) for p, r in q]), 0.0, z + 0.13, "oak")
+    return boats.ashore(f"laid up {round(long * 10)}", b.collection, x + long / 2 * c, y + long / 2 * s, z, radians(turn), long, beam, coat)
 
 
 def crate(b, x, y, z, w, d, h, turn=0):
@@ -708,7 +657,7 @@ def build(key="customs"):
     trims.slab(uvbox(-2.68, 2.52, -0.82, 4.78), ROOF + 0.78, ROOF + 0.86, "trim")
     iron.turned(*uv(1.5, 3.6), [(0, ROOF), (0.62, ROOF), (0.62, ROOF + 0.9), (0.60, ROOF + 0.92), (0, ROOF + 0.94)], "zinc", 36)
 
-    # Flagstaff on its turned foot, bare.
+    # Flagstaff on its turned foot. dress.py hangs the flag.
     x, y = uv(0, 0.20)
     trims.turned(x, y, [(0, 8.79), (0.26, 8.79), (0.26, 8.95), (0.17, 9.02), (0.13, 9.30), (0.16, 9.36), (0.16, 9.42), (0.09, 9.52), (0.075, 9.95), (0.10, 10.0), (0.10, 10.05), (0, 10.06)], "trim", 28)
     wood.turned(x, y, [(0.05, 10.0), (0.045, 11.5), (0.032, 13.0), (0, 13.0)], "boat", 16)
@@ -828,12 +777,13 @@ def build(key="customs"):
     rooms(inner, parts, floors, wood, panes, iron, mats)
     yard(floors, goods, walls)
     objects = [b.make(mats) for b in (walls, trims, bricks, wood, panes, iron, floors, inner, parts, tiles, beams, plaque, goods)]
+    arredi.customs(group, uv, GF)
     return group, mats, objects
 
 
 def rooms(b, parts, floors, wood, panes, iron, mats):
     """Vestibule, hall and open stair behind the corner, offices on both streets. All inferred from the openings."""
-    mats.update(blanket=M.plaster("Grey blanket", "6d6f6b", 0.98, 0.6, 0), linen=M.plaster("Bed linen", "eae5d8", 0.95, 0.4, 0))
+    mats.update(blanket=bedding.wool("Grey blanket", "6d6f6b"), linen=bedding.cotton("Bed linen", "f1ede3"))
     porch, hall = uvbox(-2.70, T, 2.70, 2.35), uvbox(-2.75, 2.55, 2.75, 8.40)
     lobby = uvbox(-2.75, T, 2.75, 8.40)
     side = lambda k: uvbox(*((-30, -9, -2.95, 30) if k < 0 else (2.95, -9, 30, 30)))
@@ -857,7 +807,10 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
     # Stair: 6 + 10 + 6 risers round an open well.
     rise, go, wide = (FF - GF) / 22, 0.30, 1.20
     z, v = GF, 5.35 + 0.25
+    laid = []           # every step, so that a baluster can find the one it stands on
+
     def tread(u0, v0, u1, v1, top, nose):
+        laid.append((u0, v0, u1, v1, top))
         b.slab(uvbox(u0, v0, u1, v1), GF, top - 0.045, "inside")
         n = {"v0": (0, -0.02, 0, 0), "u0": (-0.02, 0, 0, 0), "v1": (0, 0, 0, 0.02)}[nose]
         b.slab(uvbox(u0 + n[0], v0 + n[1], u1 + n[2], v1 + n[3]), top - 0.0449, top, "step")
@@ -886,9 +839,10 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
     for (p0, q0, h0), (p1, q1, h1), n in ((rail[0], rail[1], 12), (rail[3], rail[4], 24), (rail[5], rail[6], 14)):
         for k in range(n):
             t = (k + 0.5) / n
-            x, y = uv(p0 + (p1 - p0) * t, q0 + (q1 - q0) * t)
-            h = h0 + (h1 - h0) * t
-            iron.tube([(x, y, h - H + 0.02), (x, y, h)], 0.0075, "iron", 6)
+            p, q, h = p0 + (p1 - p0) * t, q0 + (q1 - q0) * t, h0 + (h1 - h0) * t
+            foot = max([GF] + [e[4] for e in laid if e[0] - 1e-6 <= p <= e[2] + 1e-6 and e[1] - 1e-6 <= q <= e[3] + 1e-6])
+            iron.tube([(*uv(p, q), foot - 0.004), (*uv(p, q), h)], 0.0075, "iron", 6)
+            iron.turned(*uv(p, q), [(0, foot), (0.017, foot), (0.016, foot + 0.004), (0, foot + 0.0045)], "iron", 10)
     guard = [(-2.70, 5.42), (1.50, 5.42)]
     iron.tube([(*uv(*q), FF + 0.95) for q in guard], 0.024, "timber", 12)
     iron.tube([(*uv(*q), FF + 0.10) for q in guard], 0.010, "iron", 8)
@@ -995,8 +949,8 @@ def yard(floors, goods, walls):
                 if p.area > 0.004:
                     floors.slab(p, 0.0, 0.017 + 0.0015 * ((i * 7 + j * 13) % 3 - 1), "pave")
     walls.slab(box(WIDE - 0.30, DEEP + 0.001, WIDE, DEEP + 1.7), 0, 1.0, "wall")
-    boat(goods, 24.0, 2.9, 0.14, 88, 4.9, 1.65, 0.62)
-    boat(goods, 24.3, 9.4, 0.14, 91, 5.9, 1.85, 0.70)
+    boat(goods, 24.0, 2.9, 0.14, 88, 4.9, 1.65, 0)
+    boat(goods, 24.3, 9.4, 0.14, 91, 5.9, 1.85, 3)
     crate(goods, 17.25, -0.95, 1.20, 0.62, 0.46, 0.44, 4)
     crate(goods, 17.32, -0.90, 1.648, 0.46, 0.34, 0.32, 13)
     crate(goods, 21.35, -0.80, 1.20, 0.80, 0.52, 0.50, -6)

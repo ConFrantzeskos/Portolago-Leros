@@ -35,6 +35,7 @@ from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+import ashlar
 import materials as M
 from kit import Body, Path, arch, disc, rect, ring, triangles
 
@@ -68,7 +69,7 @@ VIEWS = dict(
     apse=dict(at=(-12.5, 36.0, 1.65), to=(0.5, 22.0, 4.7), lens=28, day="1939-04-21", hour=17.0, sky="blue"),
     nave=dict(at=(0.55, 4.7, 2.5), to=(-0.15, 22.0, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
     altar=dict(at=(-1.1, 16.6, 2.5), to=(0.15, 24.0, 2.75), lens=40, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
-    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=3.5),
+    entrance=dict(at=(-0.5, 18.9, 2.5), to=(0.35, 4.2, 3.7), lens=20, day="1939-03-21", hour=8.5, sky="blue", stops=4.0, trim=2.2),
     rail=dict(at=(-2.6, 17.6, 2.35), to=(-0.55, 20.8, 1.55), lens=50, day="1939-03-21", hour=8.5, sky="blue", stops=4.0),
 )
 SHOTS = [
@@ -86,61 +87,6 @@ SHOTS = [
 
 
 # Materials ------------------------------------------------------------------
-
-def poros(name, hexa, dark, spread=0.055, odd=0.10, relief=1.0):
-    """Sawn poros, the shelly limestone of Rhodes. Each block differs a little; a few come from a darker bed."""
-    t = M.Tree(name)
-    at, c = t.place(), M.srgb(hexa)
-    g = t.add("ShaderNodeNewGeometry")
-    pick = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
-    t.links.new(g.outputs["Random Per Island"], pick.inputs["W"])
-    part = t.add("ShaderNodeSeparateColor")
-    t.link(pick, part.inputs[0], "Color")
-    tone = t.mix(M.shade(c, 1 - spread), M.shade(c, 1 + spread), g.outputs["Random Per Island"])
-    tone = t.mix(tone, (0.97, 1.0, 1.045, 1), t.mix((0,) * 3 + (1,), (1,) * 3 + (1,), part.outputs[1]), "MULTIPLY")
-    few = t.add("ShaderNodeMath", operation="LESS_THAN")
-    few.inputs[1].default_value = odd
-    t.link(part, few.inputs[0])
-    weight = t.add("ShaderNodeMath", operation="MULTIPLY")
-    weight.inputs[1].default_value = 0.34
-    t.link(few, weight.inputs[0])
-    tone = t.mix(tone, M.srgb(dark), weight.outputs[0])
-    # Each block is cut from its own piece of the bed, so the grain never runs on through a joint.
-    own = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
-    own.inputs[1].default_value = (7.0, 5.0, 3.0)
-    t.link(pick, own.inputs[0], "Color")
-    t.link(at, own.inputs[2])
-    bed = t.add("ShaderNodeMapping")
-    bed.inputs["Scale"].default_value = (2.0, 2.0, 3.4)
-    t.link(own, bed.inputs[0])
-    cloud, grain, fine = t.noise(bed, 1.0, 6, 0.62), t.noise(own, 34, 5, 0.7), t.noise(own, 210, 3, 0.7)
-    tone = t.mix(tone, t.mix((0.86, 0.85, 0.82, 1), (1.09, 1.09, 1.09, 1), t.ramp(cloud.outputs[0], 0.28, 0.72)), 1.0, "MULTIPLY")
-    tone = t.mix(tone, t.mix((0.76, 0.74, 0.71, 1), (1.15, 1.15, 1.15, 1), t.ramp(grain.outputs[0], 0.25, 0.75)), 1.0, "MULTIPLY")
-    pit = t.add("ShaderNodeTexVoronoi", feature="F1")
-    pit.inputs["Scale"].default_value = 60
-    t.link(own, pit.inputs["Vector"])
-    hole = t.ramp(pit.outputs["Distance"], 0.24, 0.08)
-    where = t.add("ShaderNodeMath", operation="MULTIPLY")
-    t.links.new(hole, where.inputs[0])
-    t.links.new(t.ramp(grain.outputs[0], 0.47, 0.60), where.inputs[1])
-    tone = t.mix(tone, M.shade(M.srgb(dark), 0.42), where.outputs[0])
-    # Rain and dust: slow runs down the wall, and a little soil thrown up at the foot.
-    fall = t.add("ShaderNodeMapping")
-    fall.inputs["Scale"].default_value = (3.5, 3.5, 0.14)
-    t.link(at, fall.inputs[0])
-    run = t.noise(fall, 1.0, 5, 0.6)
-    tone = t.mix(tone, (0.80, 0.78, 0.75, 1), t.ramp(run.outputs[0], 0.55, 1.15), "MULTIPLY")
-    s = t.shader(None, 0.88)
-    t.links.new(tone, s.inputs["Base Color"])
-    inv = t.add("ShaderNodeMath", operation="SUBTRACT")
-    inv.inputs[0].default_value = 1
-    t.link(where, inv.inputs[1])
-    a = t.bump(cloud.outputs[0], 0.30 * relief, 0.006)
-    a = t.bump(grain.outputs[0], 0.50 * relief, 0.0025, a)
-    a = t.bump(inv.outputs[0], 0.7 * relief, 0.0016, a)
-    t.link(t.bump(fine.outputs[0], 0.35 * relief, 0.0006, a), s.inputs["Normal"])
-    return t.mat
-
 
 def marble(name, base, vein, rough=0.28, scale=1.0, share=0.55):
     """Honed marble with soft veins that bend with a slow noise."""
@@ -233,9 +179,9 @@ def flame(name, hexa, power):
 
 def palette():
     return dict(
-        poros=poros("Rhodian poros", "c6af8d", "a48a69"),
-        base=poros("Poros plinth", "a28b6b", "887254", 0.06, 0.25),
-        joint=M.surface("Lime joint", "white_stucco_02", "e6dcc4", 0.3, 0.3, 0.002, dust=None, rough=0.95),
+        poros=ashlar.poros("Rhodian poros"),
+        base=ashlar.poros("Poros plinth", "a8936f", "86714f", "938668", "c4b593", 0.055, 0.12, smear=0.35),
+        joint=M.surface("Lime joint", "white_stucco_02", "cfc1a2", 0.3, 0.3, 0.002, dust=None, rough=0.95),
         cross=M.plaster("Cast stone", "c4ab81", 0.85, 0.6, 0),
         cap=M.stone("Pale coping stone", "ddd2b8", "c6b796", 0.8),
         step=marble("White step marble", "e9e6df", "b9b9b6", 0.42, 1.0, 0.35),
@@ -270,7 +216,7 @@ def palette():
         glass=M.glass(),
         yellow=M.cathedral("Pale yellow church glass", "f5ead0"),
         curtain=cloth("House curtain", "f1ece0"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        roof=M.roofing("Roof screed"),
         floor=M.tiles("House tile", "b8a588", "8c5c48", 0.20, 0.3),
         rope=M.paint("Bell rope", "a08a62", 0.9),
         water=M.water("Holy water"),
@@ -290,48 +236,13 @@ def outward(path):
     return out
 
 
-def block(b, path, s0, s1, z0, z1, mat, proud=0.0, arris=0.0018, back=0.014, deep=None):
-    """One sawn block with softened arrises. It may turn a corner. deep gives the depth of a
-    side that shows, as {"l", "r", "b", "t"}: depth."""
-    deep = deep or {}
-    turn = outward(path)
-    s = {(s0 + arris, 0), (s1 - arris, 0)}
-    for c in path.cuts(s0, s1, 3.0):
-        if s0 + 0.02 < c < s1 - 0.02:
-            s |= {(c, -1), (c, 1)} if any(abs(c - q) < 1e-5 for q in turn) else {(c, 0)}
-    s = [(s0, 0)] + sorted(s) + [(s1, 0)]
-    z = [z0, z0 + arris, z1 - arris, z1]
-
-    def spot(i, height, d):
-        """A point on the block. At a corner the arris is taken off the corner of the projecting face."""
-        c, way = s[i]
-        q = path.map(c, height, d)
-        if way:
-            u = path.map(c + way * 0.01, height) - path.map(c, height)
-            q = q + u.normalized() * arris
-        return q
-
-    n = len(s) - 1
-    p = [[spot(i, c, proud - (arris if i in (0, n) or j in (0, 3) else 0)) for j, c in enumerate(z)] for i in range(n + 1)]
-    for i in range(n):
-        for j in range(3):
-            b.face([p[i][j], p[i + 1][j], p[i + 1][j + 1], p[i][j + 1]], mat)
-    at = lambda i, j, side: spot(i, z[j], -deep.get(side, back))
-    for i in range(n):
-        b.face([p[i + 1][0], p[i][0], at(i, 0, "b"), at(i + 1, 0, "b")], mat)
-        b.face([p[i][3], p[i + 1][3], at(i + 1, 3, "t"), at(i, 3, "t")], mat)
-    for j in range(3):
-        b.face([p[0][j], p[0][j + 1], at(0, j + 1, "l"), at(0, j, "l")], mat)
-        b.face([p[n][j + 1], p[n][j], at(n, j, "r"), at(n, j + 1, "r")], mat)
-
-
 def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), joint=0.006, proud=0.0, quoin=(0.30, 0.62), split=0.05, low=None):
     """Lay regular courses of sawn stone on a wall: quoins turn the outside corners, vertical
     joints break over the course below, and blocks beside an opening return into it.
 
     holes are (s0, s1, z0, z1, reveal). top is the depth of the last course when it caps
     the wall. low, if given, is (s0, s1, z): no stone below z between those stations."""
-    rnd = random.Random(seed)
+    rnd, hand = random.Random(seed), random.Random(seed + 1000)
     turn = outward(path)
     marks = [0.0] + sorted(turn) + [path.length]
     below = []
@@ -393,15 +304,15 @@ def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), j
             jut = proud + rnd.uniform(-0.0014, 0.0014)
             if split and not deep and s1 - s0 < 0.75 and z1 - z0 > 0.36 and rnd.random() < split:
                 m = z0 + (z1 - z0) * rnd.choice((0.42, 0.5, 0.58))
-                block(b, path, a, c, lo, m - g, mat, jut)
-                block(b, path, a, c, m + g, hi, mat, jut + 0.0008)
+                ashlar.block(b, path, a, c, lo, m - g, mat, jut, turn=turn, rnd=hand)
+                ashlar.block(b, path, a, c, m + g, hi, mat, jut + 0.0008, turn=turn, rnd=hand)
             else:
-                block(b, path, a, c, lo, hi, mat, jut, deep=deep)
+                ashlar.block(b, path, a, c, lo, hi, mat, jut, deep=deep, turn=turn, rnd=hand)
 
 
 def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=()):
     """The plinth: upright slabs that stand a little proud of the wall."""
-    rnd = random.Random(seed)
+    rnd, hand = random.Random(seed), random.Random(seed + 1000)
     turn = outward(path)
     cuts = {0.0, path.length} | {c for c, out in turn.items() if not out} | {x for g in gaps for x in g}
     marks = sorted(cuts | set(turn))
@@ -423,7 +334,7 @@ def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=()):
         a = s0 + (0.0 if s0 in turn or s0 == 0 else 0.003)
         c = s1 - (0.0 if s1 in turn or s1 == path.length else 0.003)
         side = {"t": 0.0, "l": 0.0, "r": 0.0}
-        block(b, path, a, c, z0, z1, mat, out + rnd.uniform(-0.0012, 0.0012), 0.004, 0.0, deep=side)
+        ashlar.block(b, path, a, c, z0, z1, mat, out + rnd.uniform(-0.0012, 0.0012), 0.004, 0.0, deep=side, turn=turn, rnd=hand)
     for g0, g1 in zip([0.0] + [g[1] for g in gaps], [g[0] for g in gaps] + [path.length]):
         b.block(path, g0 + 0.002, g1 - 0.002, z0 + 0.001, z1 - 0.004, out - 0.004, 0.001, "joint")
 
@@ -1082,7 +993,7 @@ def build(key="church"):
     group = bpy.data.collections.new("San Francesco")
     scene.collection.children.link(group)
     mats = palette()
-    stones = Body("Poros facing, platform and steps", group)
+    stones = ashlar.Stones("Poros facing, platform and steps", group)
     core = Body("Walls", group)
     trim = Body("Copings, cross and sills", group, 0.006)
     iron = Body("Ironwork", group)

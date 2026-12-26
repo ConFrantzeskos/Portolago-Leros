@@ -293,7 +293,7 @@ What governs each part
 * The sheets "Progetto per la costruzione di una Caserma Marinai, Base Navale di Portolago - Lero", facade and second
   floor, 1:100, by the Genio della Marina (Martinoli and Perotti 1999, p. 243). They give the division into wings and a
   centre with a full second storey under the same frieze, the depth of the setback, the projection at the rear, the
-  corridor through the middle, and a dormitory drawn with a row of beds against the corridor wall.
+  corridor through the middle, and the second floor as the sick bay, with ten beds drawn in two rooms.
 * The building as it stands: a frontal photograph (Politecnico di Torino thesis 16504, PDF page 66) measured at
   62.7 px to the metre, three photographs of the end and the front (2010), and p. 243 of the book. They give what
   was really built: single windows in the centre, triple windows in the wings, a pair over the door and on the end walls,
@@ -353,7 +353,7 @@ colours follow later paint: ochre dado, white above, oxide red rails.
 **Architect:** Rodolfo Petracco  
 **Dates:** Drawn in 1934. A local historian dates it 1934–36.  
 **Rests on:** The drawn elevation and the 1:500 site plan of 1934, and a photograph of the entrance as built.  
-**Inferred:** Everything behind the front, the depth of the portal, the rooms and the colours. The long side ranges that the plan draws round a football field are not built. The figure of the soldier has not been traced and is not shown.  
+**Inferred:** Everything behind the front, the depth of the portal, the rooms and the colours, and the level of the ground, which is worked out from two spot heights on the town plan of 1934. The long side ranges that the plan draws round a football field are not built. The figure of the soldier has not been traced and is not shown.  
 **Published sources:** [Martinoli and Perotti 1999, pp. 242–244](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268)
 
 <details><summary>Notes from the model</summary>
@@ -370,6 +370,8 @@ What governs each part
 - The plan: the 1:500 site plan on the same sheet (dated Rodi 1934): low front ranges about 3 m ahead of the main block with rounded
   inner ends, two passages, three rounded bays at the back, end wings with rounded backs, and planted beds in front.
   It gives the 67.5 x 14 m of the mapped building.
+- The ground: the town plan of 1934 crosses the whole block with one contour line and gives spot heights of 4.70 and 5.90 m, so it was close to level. The present
+  survey rises to 8.5 m at the north end, over trees and later building. The front looks east over a street to the square with the monument to the fallen.
 - Portal, steps and rounded corners: the photograph of the building as built (same book, PDF 270). Dark smooth stone in three
   deep bays under one heavy moulded lintel, a broad flight of low steps, two thin bands that wrap the corners.
 Not built here: the long side ranges round the football field, which the plan draws as additions.
@@ -384,7 +386,7 @@ divisions in the low ranges, where the drawing shows sashes only at the ends. Re
 ## The naval waterfront · Gonia
 
 **Architect:** Not named in the sources used here  
-**Dates:** Several dates. The great store is of 1939  
+**Dates:** Several dates. For the great store the sources give 1935 and 1939  
 **Rests on:** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.  
 **Inferred:** All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. No source shows an interior, so there are plain rooms behind the windows.  
 **Published sources:** [Martinoli and Perotti 1999, pp. 228–231](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254)
@@ -396,10 +398,10 @@ The naval base at Gonià: store, customs office, Casa Rossa, ice works and the M
 
 Sheet axes: x runs along the main front from its middle, y runs away from it into the building. z = 0 is the ground at the front.
 
-warehouse-25, Il Grande Magazzino, 1939. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
+warehouse-25, Il Grande Magazzino, dated 1939 by the Ministry of Culture, and shown half built in a photograph dated 4 November 1935. The plan corners come from the 2021 survey in Government Gazette D 433/2023. The south front follows
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
-  (inferred) All heights. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
+  (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
 gonia-26, western customs office. Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
   shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
   The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
@@ -420,8 +422,8 @@ No source shows any interior here, so each window has a plain room behind it.
 
 **Architect:** Not named in the sources used here  
 **Dates:** In place by about 1940, when it was photographed from the air. The date of building is not known  
-**Rests on:** An aerial view of about 1940, seen in two prints, a parade photograph taken from the promenade, the Italian naval chart 372 surveyed in 1924, a view of the naval quay at Lepida, a present-day photograph of the stone, and the recollection of the author of this study.  
-**Inferred:** The size and colour of the stones, which follow the bank there today. The boats, their number and where they lie. How far the first jetty runs, because the print cuts it off.  
+**Rests on:** The town plans of 1933 and 1934 and a street plan of the same years, an aerial view of about 1940, seen in two prints, a parade photograph taken from the promenade, the Italian naval chart 372 surveyed in 1924, an Italian map of the island's anti-aircraft defences, a view of the naval quay at Lepida, a present-day photograph of the stone, and the recollection of the author of this study.  
+**Inferred:** The size and colour of the stones, which follow the bank there today. The boats, their number and where they lie. How far the first jetty runs, because the print cuts it off. The rocks and sand of the natural shore, whose line comes from the 1924 chart. The cement and the ground behind the quay of the headland.  
 **Published sources:** [Journal of Architecture 28 (2023), author’s copy at the Royal College of Art, figs 1, 2, 3 and 7](https://researchonline.rca.ac.uk/5784/)
 
 <details><summary>Notes from the model</summary>
@@ -437,10 +439,26 @@ The wall in front of the town had loose stone at its foot. Quays for boats lay o
 * Chart 372 gives between 0.1 and 0.8 m of water along the town front, over sand. Nothing larger than a rowing boat could have lain against
   this wall. That would explain the jetties.
 * The naval quay at Lepida, photographed in the Italian years, is a clean vertical wall. Deep water and a sheer face went together.
-* The author of this study, who knows the harbour, remembers sheer wall where the marina now is and grey rock in front of the town only.
-  The prints agree with that. The model has stone from opposite the town hall to the second jetty and sheer wall on either side.
+* The naval base has the same kind of wall. The navy's own perspective of before 1934 draws a clean quay in front of the sailors' barracks
+  with boats lying against it (Martinoli and Perotti 1999, pp. 230-231).
+* The author of this study, who knows the harbour, remembers no rock along the front of the sailors' barracks, round the head or for a
+  way east of it, and grey rock in front of the town only. The prints agree with that. The model has stone from opposite the town hall
+  to the second jetty and sheer wall everywhere else.
 
 No written source found so far mentions the stone or says when it was put there.
+
+The headland east of the town, where the marina is today:
+
+* The wall goes on past the school and straight down the west side of the headland to a squared-off end. Three Italian plans draw it so.
+  The street plan "Strade, I lotto" (Hughes and Issaias) gives the whole outline: straight wall, square end, then a ragged natural shore.
+  The town plan of 1933 (Martinoli and Perotti 1999, p. 263), fitted to the shop blocks to within 2 to 6 m, has the wall about 80 m long
+  here, and natural shore from its corner eastwards. The plan of 1934 (p. 264), fitted to within 7 m, carries the promenade wall south
+  off the edge of the sheet. The end of the headland today has the same shape, within about 20 m, and the model follows it.
+* None of these plans has a marina, a breakwater or a boatyard. Nor does the wartime map of the anti-aircraft batteries, which marks what
+  was in the harbour. So all three are left out, and the shore goes back to the line of 1924: open water, rock along the south side of the
+  corner and sand at its head.
+* (inferred) The profile of the natural shore, its boulders and their weathering. The cement strip along the headland, about 9 m wide as at the
+  naval base, and the trodden ground behind it. When the headland wall was finished is not known: the plans show what was meant.
 ```
 
 </details>

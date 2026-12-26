@@ -61,13 +61,20 @@ def curve(root, high, way, bend, s):
 
 
 def ribbon(heap, r, root, high, wide, bend, tone, part=LEAF, taper=(1.0, 0.92, 0.62), s=(0, 0.36, 0.72, 1.0)):
-    """A flat leaf or stalk that narrows to a point."""
+    """A flat leaf that narrows to a point, or a stalk. A stalk has three sides: a flat one vanishes when it is seen from its edge."""
     n = len(root)
     way, twist = r.uniform(0, 2 * pi, n), r.uniform(0, 2 * pi, n)
     c = curve(root, high, way, bend, s)
     across = np.stack([np.cos(twist), np.sin(twist), np.zeros(n)], -1)[:, None]
     half = (wide[:, None] * np.array(taper)[None])[..., None] / 2
     k = len(taper)
+    if part == STEM:
+        rib = [np.stack([np.cos(twist + q), np.sin(twist + q), np.zeros(n)], -1)[:, None] * half for q in (0, 2 * pi / 3, 4 * pi / 3)]
+        v = np.concatenate([c[:, :k] + q for q in rib] + [c[:, k:]], 1)
+        f = [t for a, b in ((0, k), (k, 2 * k), (2 * k, 0)) for i in range(k - 1) for t in ((a + i, b + i, b + i + 1), (a + i, b + i + 1, a + i + 1))]
+        f += [(a + k - 1, b + k - 1, 3 * k) for a, b in ((0, k), (k, 2 * k), (2 * k, 0))]
+        heap.add(v, f, tone, np.array([*s[:k]] * 3 + [1.0]), part)
+        return c[:, -1], way
     v = np.concatenate([c[:, :k] - across * half, c[:, :k] + across * half, c[:, k:]], 1)
     f = [t for i in range(k - 1) for t in ((i, k + i, k + i + 1), (i, k + i + 1, i + 1))] + [(k - 1, 2 * k - 1, 2 * k)]
     heap.add(v, f, tone, np.array([*s[:k], *s[:k], 1.0]), part)
@@ -280,6 +287,19 @@ def patches(seed=38):
 
     for kind, n, fill in (("sward", 5, sward), ("tall", 4, tall), ("flowers", 5, flowers), ("mayweed", 3, mayweed), ("thin", 4, thin), ("far", 5, far)):
         make(kind, n, fill)
+    return out
+
+
+def lawn(versions=4, seed=7):
+    """Mown grass: round pieces 30 cm in radius, thick and four or five centimetres high, for beds with a kerb."""
+    mat, out = material(), []
+    for k in range(versions):
+        r, h = np.random.default_rng((seed, k)), Heap()
+        grass(h, r, 0.30, 15000, 0.042, 0.0030, 0.9, 150, 0.05, 0.07)
+        clover(h, r, 0.30, 22)
+        if k == 0:
+            daisies(h, r, 0.30, 3, 0.05, 0.008, 9, WHITE)
+        out.append(h.mesh(f"Turf lawn {k}", mat))
     return out
 
 

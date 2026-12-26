@@ -14,6 +14,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import arredi
 import kit
 from kit import Body, Path, arch, ashlar, casement, coping, disc, ledge, rect, roller, rosette
 import materials as M
@@ -42,8 +43,8 @@ VIEWS = dict(
     ring=dict(at=(60.3, 21.2, 2.3), to=(60.2, 30.5, 2.1), lens=22, hour=15.5),
     row=dict(at=(8, -9, 1.7), to=(30, 6, 3.4), lens=26, day="1939-03-21", hour=16.5),
     air=dict(at=(92, -28, 34), to=(42, 16, 2), lens=32, hour=16.0),
-    oratory=dict(at=(42.10, 7.75, 7.05), to=(42.10, 1.0, 7.30), lens=20, hour=17.3, stops=4.6, sky="clear low"),
-    chairs=dict(at=(44.8, 7.6, 7.1), to=(40.6, 2.6, 6.6), lens=20, hour=17.3, stops=4.6, sky="clear low"),
+    oratory=dict(at=(42.10, 7.75, 7.05), to=(42.10, 1.0, 7.30), lens=20, hour=11.2, stops=4.6, sky="blue"),
+    chairs=dict(at=(44.8, 7.6, 7.1), to=(40.6, 2.6, 6.6), lens=20, hour=11.2, stops=4.6, sky="blue"),
     hall=dict(at=(48.9, 17.3, 2.35), to=(41.6, 11.0, 2.3), lens=20, stops=2.0),
     stair=dict(at=(42.6, 14.9, 2.35), to=(43.6, 9.0, 3.3), lens=20, stops=2.0),
     door=dict(at=(40.0, 11.9, 7.1), to=(40.6, 2.0, 7.0), lens=24, stops=2.0))
@@ -65,8 +66,8 @@ def palette():
         zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
         blind=M.paint("Roller blind", "c3ae84", 0.5),
         glass=M.glass(),
-        yellow=M.cathedral("Yellow church glass", "f0cd6a"),
-        roof=M.surface("Roof screed", "sandy_gravel", "918877", 0.6, 0.5, 0.004),
+        yellow=M.cathedral("Yellow church glass", "f2dda0"),
+        roof=M.roofing("Roof screed"),
         terrace=M.tiles("Terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763"),
         portico=bright.terrazzo("Portico tile white", bright.WHITES, chip=0.006), step=bright.terrazzo("Portico tile ochre", ("c9ad86", ("d8c19c", "b8986f", "e2d2b6", "c3a47b", "a98a63")), chip=0.006),
         roll=M.plaster("Cream rolls", "eadfc3", rough=0.6, grain=0.5, dust=0.1), bent=bright.veneer("Bentwood", "8a5230", 0.28),
@@ -655,6 +656,7 @@ def build(key="school"):
     mats.update(band=M.terrazzo("Dark terrazzo", "4d4238", ["2f2a26", "8d8475", "6b4a3a"]), rail=M.paint("Stair rail", "5b3a26", 0.3))
 
     objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
+    arredi.school(group, PT)
     return group, mats, objects
 
 

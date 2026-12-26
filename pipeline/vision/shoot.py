@@ -53,10 +53,12 @@ def quality(scene, width, samples, high=None):
     r.fps = 24
     r.resolution_x, r.resolution_y, r.resolution_percentage = width, high or width * 9 // 16, 100
     r.use_persistent_data, r.use_motion_blur = True, False
-    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01
+    # A pixel stops when its noise falls below the threshold. Left alone, that would cut the finest settings short, so it tightens with them.
+    c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, 0.01 * min(1, (128 / samples) ** 0.5)
     c.use_denoising, c.denoiser, c.denoising_input_passes = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 10, 6, 4, 6, 24
+    # Pale rooms are lit by light that has bounced many times. The final pictures follow it further.
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = (16, 12, 6, 10, 32) if samples >= 512 else (10, 6, 4, 6, 24)
     c.sample_clamp_direct, c.sample_clamp_indirect = 0, 20
     c.caustics_reflective = c.caustics_refractive = False
     c.use_light_tree = True
@@ -94,11 +96,12 @@ def camera(scene):
     return o
 
 
-def aim(o, m, at, to, lens, fstop=8.0, level=False):
-    """Point the camera from one sheet position to another. level keeps upright lines upright, as a shift lens does."""
+def aim(o, m, at, to, lens, fstop=8.0, level=False, slide=0.0):
+    """Point the camera from one sheet position to another. level keeps upright lines upright, as a shift lens does.
+    slide moves the picture sideways by that share of its width, for an old photograph that is only part of its negative."""
     a, b = m @ Vector(at), m @ Vector(to)
     d = b - a
-    o.location, o.data.lens = a, lens
+    o.location, o.data.lens, o.data.shift_x = a, lens, slide
     if level:
         flat = Vector((d.x, d.y, 0))
         o.rotation_euler = flat.to_track_quat("-Z", "Y").to_euler()
@@ -128,12 +131,13 @@ def still(scene, sites, line, out):
     done = out / f"{name}.png"
     if done.exists():
         return
-    quality(scene, int(width), int(samples))
-    light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"))
+    # shape: height over width, for a picture that has to lie over an old print.
+    quality(scene, int(width), int(samples), round(int(width) * spec["shape"] / 2) * 2 if "shape" in spec else None)
+    light.light(scene, spec.get("day", light.DAY), spec.get("hour", 16.25), spec.get("sky", "blue"), air=spec.get("air", 1.0))
     show(key, spec.get("name", ""))
     lamps(scene, spec.get("lamps", 0.0))
     streets.wet(spec.get("wet", 0.0))
-    aim(camera(scene), Matrix(sites[key]["matrix"]), spec["at"], spec["to"], spec.get("lens", 35), spec.get("fstop", 8), spec.get("level", abs(spec["to"][2] - spec["at"][2]) < 6))
+    aim(camera(scene), Matrix(sites[key]["matrix"]), spec["at"], spec["to"], spec.get("lens", 35), spec.get("fstop", 8), spec.get("level", abs(spec["to"][2] - spec["at"][2]) < 6), spec.get("slide", 0.0))
     scene.frame_set(int(spec.get("frame", 1)))
     raw = out / f"{name}.exr"
     scene.render.filepath = str(raw)
@@ -156,6 +160,9 @@ def lamps(scene, on):
                 strength.default_value = m["glow"] * on
 
 
+FLYING = {}         # shot: the flags whose still cloth is out of the way while its key pictures are taken
+
+
 def show(*names):
     """Some buildings and lights belong to one shot or one site alone. Hide them everywhere else."""
     for c in bpy.data.collections:
@@ -163,6 +170,12 @@ def show(*names):
             hide = not set(c["only"].split()) & set(names)
             if c.hide_render != hide:
                 c.hide_render = hide
+        elif "not" in c:             # and some belong everywhere but in a few shots, such as holiday flags in the years after
+            c.hide_render = bool(set(c["not"].split()) & set(names))
+    away = set().union(*(FLYING.get(n, ()) for n in names))
+    for o in bpy.data.collections["Dressed"].objects if "Dressed" in bpy.data.collections else ():
+        if "flies" in o and o.hide_render != (o["flies"] in away):
+            o.hide_render = o["flies"] in away
 
 
 INDOORS = re.compile(r"^(Interior|Barracks interior|Customs interior|Furniture and fittings|Lamps, chairs|Lost • Second storey interior|Wardrobe • )| • Shop • ")
@@ -190,8 +203,8 @@ def unseen(scene, spec):
                 near = min(near, np.linalg.norm(np.maximum(0, np.maximum(lo - c[9:12], c[9:12] - hi))))
                 d = middle - c[9:12]
                 x, y, z = d @ c[0:3], d @ c[3:6], -(d @ c[6:9])
-                tx = 0.55 / c[12]
-                ty = tx * 9 / 16 + abs(c[13]) / c[12]
+                tx = (0.55 + abs(spec.get("slide", 0.0))) / c[12]
+                ty = 0.55 / c[12] * 9 / 16 + abs(c[13]) / c[12]
                 seen = seen or (z > -radius and (abs(x) - tx * z) / np.hypot(1, tx) < radius and (abs(y) - ty * z) / np.hypot(1, ty) < radius)
             if INDOORS.search(o.name):
                 gone = near > (400 if lit else 70) or (near > 40 and not seen)
@@ -200,6 +213,15 @@ def unseen(scene, spec):
             if gone:
                 out.add(o.name)
     return out
+
+
+def forget(scene, specs):
+    """For tests on a small machine: throw away for good, from memory only, what none of these shots can show."""
+    names = set.intersection(*(unseen(scene, s) for s in specs)) if specs else set()
+    bpy.data.batch_remove([scene.objects[n] for n in names if n in scene.objects])
+    for _ in range(4):
+        bpy.data.orphans_purge(do_recursive=True)
+    return len(names)
 
 
 def leave_out(scene, spec):
@@ -264,7 +286,7 @@ def moving_one(scene, sites, name, spec, out):
     width, high = spec.get("size", [1920, 1080])
     quality(scene, width, spec.get("samples", 64), high)
     show(name, spec.get("place", ""))
-    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0))
+    light.light(scene, spec.get("day", light.DAY), spec["hour"], spec.get("sky", "blue"), sun=spec.get("sun", 1.0), air=spec.get("air", 1.0))
     lamps(scene, spec.get("lamps", 0.0))
     streets.wet(spec.get("wet", 0.0))
     n = len(spec["times"]) if spec.get("times") else spec.get("count", 5)
@@ -282,7 +304,7 @@ def moving_one(scene, sites, name, spec, out):
         if done.exists():
             continue
         o.matrix_world = Matrix(((c[0], c[3], c[6], c[9]), (c[1], c[4], c[7], c[10]), (c[2], c[5], c[8], c[11]), (0, 0, 0, 1)))
-        o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, 0, c[13]
+        o.data.lens, o.data.shift_x, o.data.shift_y = c[12] * 36, spec.get("slide", 0.0) / wide, c[13]
         focus(o, spec)
         scene.frame_set(1 + round(t * 24))
         light_file, deep_file = folder / f"c{i:02d}.exr", folder / f"z{i:02d}.exr"
@@ -348,13 +370,13 @@ def main():
     scene = bpy.context.scene
     sites = json.loads(scene["sites"])
     print("DEVICE", device(scene), "SITES", {k: [*v["views"]] for k, v in sites.items()}, flush=True)
-    seen = 0
+    seen, failed = 0, 0
     while True:
         lines = [x.strip() for x in jobs.read_text().splitlines() if x.strip() and not x.startswith("#")]
         for line in lines[seen:]:
             seen += 1
             if line == "stop":
-                return
+                return failed
             try:
                 if line.startswith("shot "):
                     name = line.split()[1]
@@ -362,11 +384,12 @@ def main():
                     continue
                 still(scene, sites, line, out)
             except Exception as e:
+                failed += 1
                 print("FAILED", line, repr(e), flush=True)
         if not wait:
-            return
+            return failed
         time.sleep(2)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

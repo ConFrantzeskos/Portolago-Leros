@@ -9,6 +9,7 @@ from math import atan2, cos, degrees, hypot, pi, radians, sin
 import random
 
 import bmesh
+import numpy as np
 import bpy
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
@@ -36,6 +37,9 @@ class Path:
             self.parts.append((p, n))
             self.at.append(self.at[-1] + n)
         self.length = self.at[-1]
+        # Curved, or a curve drawn as many short straights
+        way = [atan2(p[2][1] - p[1][1], p[2][0] - p[1][0]) for p, _ in self.parts if p[0] == "line"]
+        self.bent = len(way) < len(self.parts) or any(0.2 < abs(degrees(atan2(sin(v - u), cos(v - u)))) < 30 for u, v in zip(way, way[1:]))
 
     @classmethod
     def poly(cls, points, closed=False):
@@ -149,15 +153,18 @@ class Body:
 
     def __init__(self, name, collection, bevel=0.0):
         self.name, self.collection, self.bevel = name, collection, bevel
-        self.v, self.f, self.m, self.slots = [], [], [], []
+        self.v, self.f, self.m, self.slots, self.runs = [], [], [], [], {}
 
     def slot(self, mat):
         if mat not in self.slots:
             self.slots.append(mat)
         return self.slots.index(mat)
 
-    def face(self, pts, mat):
+    def face(self, pts, mat, run=None):
+        """run is how far along a curved wall each corner lies, for masonry that must follow the curve."""
         mat = self.slot(mat)
+        if run:
+            self.runs[len(self.f)] = run
         n = len(self.v)
         self.v += [tuple(p) for p in pts]
         self.f.append(tuple(range(n, n + len(pts))))
@@ -178,14 +185,16 @@ class Body:
     def panel(self, path, shape, d0, d1, face, back, reveal, cap, step=2.5, outer=None):
         """Extrude a shape drawn in (s, z) between two depths."""
         cuts = path.cuts(step=step)
-        outer = (outer or shape).boundary
+        outer, bent = (outer or shape).boundary, getattr(path, "bent", False)
         for a, b in zip(cuts, cuts[1:]):
-            for q in pieces(shape.intersection(box(a, -99, b, 99))):
+            for q in pieces(shape.intersection(box(a, -999, b, 999))):
                 for tri in triangles(q):
-                    self.face([path.map(s, z, d0) for s, z in tri], face)
-                    self.face([path.map(s, z, d1) for s, z in reversed(tri)], back)
+                    self.face([path.map(s, z, d0) for s, z in tri], face, bent and [s for s, _ in tri])
+                    self.face([path.map(s, z, d1) for s, z in reversed(tri)], back, bent and [s for s, _ in reversed(tri)])
                 for i, r in enumerate([q.exterior, *q.interiors]):
                     pts = ring(r)
+                    if len(pts) < 3:
+                        continue        # a splinter, where an opening ends a hair from a joint of the curve
                     if Polygon(pts).exterior.is_ccw != (i == 0):
                         pts.reverse()
                     for (s0, y0, *_), (s1, y1, *_) in zip(pts, pts[1:] + pts[:1]):
@@ -206,10 +215,10 @@ class Body:
         d0, d1 = max(d0, d1), min(d0, d1)
         cuts = path.cuts(s0, s1, step)
         p = [[path.map(s, z, d) for z, d in ((z0, d0), (z1, d0), (z1, d1), (z0, d1))] for s in cuts]
-        for a, b in zip(p, p[1:]):
+        for a, b, u, w in zip(p, p[1:], cuts, cuts[1:]):
             for i in range(4):
                 j = (i + 1) % 4
-                self.face([a[i], b[i], b[j], a[j]], mat)
+                self.face([a[i], b[i], b[j], a[j]], mat, getattr(path, "bent", False) and [u, w, w, u])
         if not (path.closed and s0 < EPS and s1 > path.length - EPS):
             self.face([p[0][i] for i in range(4)], mat)
             self.face([p[-1][i] for i in reversed(range(4))], mat)
@@ -220,10 +229,10 @@ class Body:
         cuts = path.cuts(s0, s1, step)
         p = [[path.map(s, z, d) for d, z in pts] for s in cuts]
         n = len(pts)
-        for a, b in zip(p, p[1:]):
+        for a, b, u, w in zip(p, p[1:], cuts, cuts[1:]):
             for i in range(n):
                 j = (i + 1) % n
-                self.face([a[i], b[i], b[j], a[j]], mat)
+                self.face([a[i], b[i], b[j], a[j]], mat, getattr(path, "bent", False) and [u, w, w, u])
         if not (path.closed and s0 < EPS and s1 > path.length - EPS):
             for tri in triangles(Polygon(pts)):
                 self.face([path.map(s0, z, d) for d, z in tri], mat)
@@ -304,6 +313,13 @@ class Body:
         for s in self.slots:
             mesh.materials.append(mats[s])
         mesh.polygons.foreach_set("material_index", self.m)
+        if self.runs:
+            # The way along a curved wall, corner by corner. materials.rubble lays its stones by it.
+            laid = np.zeros((len(mesh.loops), 3), "f")
+            for i, run in self.runs.items():
+                a = mesh.polygons[i].loop_start
+                laid[a:a + len(run), 0], laid[a:a + len(run), 2] = run, 1.0
+            mesh.attributes.new("laid", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", laid.ravel())
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-5)
@@ -429,6 +445,27 @@ def ashlar(b, path, z0, z1, mat, seed=1, out=0.045, joint=0.014, holes=(), swell
             for lo, hi in ([(z, z + high / 2), (z + high / 2, z + high)] if split else [(z, z + high)]):
                 stone(b, path, a, c, lo + joint / 2, hi - joint / 2, proud, mat, rnd, swell)
         z += high
+
+
+def quoins(b, path, z0, z1, mat, thick=0.45, start=False, seed=1, proud=0.008, joint=None):
+    """Corner stones where a rubble wall stops: squared blocks that turn round its free end, long and short by turns. The end is the
+    last of the path, or the first with start."""
+    s = 0.0 if start else path.length
+    (x, y), n = path.frame(s)
+    (u, v), _ = path.frame(min(1.0, path.length) if start else max(0.0, path.length - 1.0))
+    back = (x - n[0] * thick, y - n[1] * thick)
+    round_ = Path.poly([back, (x, y), (u, v)] if start else [(u, v), (x, y), back])
+    rnd, z, k, turn = random.Random(seed), z0, 0, round_.at[1]
+    while z < z1 - 0.02:
+        high = rnd.uniform(0.20, 0.31)
+        high = z1 - z if z1 - z - high < 0.14 else high
+        wall, side = (rnd.uniform(0.46, 0.62), rnd.uniform(0.20, 0.27)) if k % 2 else (rnd.uniform(0.24, 0.32), thick)
+        a, c = (turn - side, turn + wall) if start else (turn - wall, turn + side)
+        b.block(round_, max(0.0, a), min(round_.length, c), z + 0.004, z + high - 0.004, proud + rnd.uniform(-0.004, 0.005), -0.12, mat)
+        z, k = z + high, k + 1
+    # Mortar, nearly flush: without it the joints are black slots and the stones look merely piled.
+    a, c = (0.195, 0.235) if start else (0.235, 0.195)
+    b.block(round_, max(0.0, turn - a), min(round_.length, turn + c), z0, z1, proud - 0.007, -0.10, joint or mat)
 
 
 def arc_points(c, r, a0, a1, n=12):

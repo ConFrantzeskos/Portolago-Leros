@@ -6,7 +6,7 @@ import sys
 import json
 import os
 import subprocess
-from place import HERE, OUT  # first: it says where the others are
+from place import HERE, OUT, scene  # first: it says where the others are
 import numpy as np
 from numba import njit, prange
 from pathlib import Path
@@ -270,7 +270,7 @@ class Stage:
 
     def __init__(self, name):
         self.name = name
-        self.note = json.loads((HERE / "scenes" / (name + ".json")).read_text())
+        self.note = scene(name)
         pr = self.note.get("probe", name)
         d = np.load(OUT / "probes" / (pr + ".ball.npz"))
         b = d["rgb"].astype(np.float64).copy()
@@ -321,6 +321,7 @@ class Stage:
                     at={k: q["at_" + k] + sh for k in ("root", "head", "foot.L", "foot.R") if "at_" + k in q},
                     off=c.get("offset", 0),
                     n=int(q["n"]),
+                    air=c.get("air", False),
                 )
             )
 

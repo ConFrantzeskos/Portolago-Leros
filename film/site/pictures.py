@@ -8,6 +8,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.
+STORY = {
+    "cover": ("lago-06", 8.0), "story-bay": ("lago-42", 2.0), "story-reeds": ("lago-02", 7.0), "story-gum": ("lago-03", 6.0),
+    "story-lepida": ("lago-05", 5.0), "story-front": ("lago-04", 6.0),
+    "story-above": ("lago-07", 0.0), "story-school": ("school", "sea"), "story-arcade": ("lago-08", 5.0), "story-window": ("querini-4-round-corner", 1.0), "story-ring": ("lago-13", 6.0), "story-townhall": ("lago-16", 8.0),
+    "story-villa": ("lago-17", 6.0), "story-door-officer": ("villa-01", "a1-threshold"), "story-door-worker": ("workers-13", "2-threshold"), "story-flats": ("palazzina-06", "3-stair"),
+    "story-parade": ("barracks", "window"), "story-commander": ("comandante-16", "commander"), "story-kitchen": ("lago-19", 3.0), "story-regina": ("regina", "front"),
+    "story-shops": ("lago-10", 6.0), "story-court": ("lago-15", 4.0), "story-dormitory": ("lago-21", 1.0), "story-promenade": ("lago-23", 4.0), "story-dusk": ("lago-24", 0.0),
+    "story-wireless": ("lago-27", 4.0), "ring-1938": ("lago-14", 0.0), "ring-1943-september": ("lago-28", 0.0), "ring-1943-november": ("lago-34", 0.0), "ring-1948": ("lago-37", 0.0), "story-flag": ("lago-33", 2.0), "story-loaf": ("lago-35", 4.0),
+    "raid": ("raid-04", 7.0), "story-corridor": ("lago-38", 0.0), "wing-without": ("lago-36b", 0.0), "wing-with": ("lago-36", 0.0), "story-climb": ("lago-41", 16.0), "film": ("lago-40", 4.0),
+}
+# Old photographs on the page that ours can be laid over: the building and its view, the picture in archive/, and the part of each that both show, as
+# shares of its width and height. The views stand where the photographers stood.
+COMPARE = {
+    "market-1936": ("market", "print-1936", "market-1936", (0, 0, 1, 1), (0, 0, 1, 1)),
+    "regina": ("regina", "card", "regina-card", (0, 0.1, 1, 0.947), (0.0052, 0, 1, 1)),
+}
+# Something in these moves by itself and is laid in afterwards, so the picture is taken from the finished clip.
+ALIVE = ("lago-02", "lago-05", "lago-33", "lago-35", "raid-04")
 # Shot, time in seconds, and the picture on the page that it becomes: views no building's own camera list has.
 FILM = {
     "market-tower": ("film-13", 3.5), "market-court": ("film-14", 5.0), "market-arches": ("film-35", 4.0), "market-clock": ("film-21", 4.0),
@@ -24,7 +43,7 @@ WALKS = {
     "customs-avenue": ("customs-1-approach", 3.0), "customs-entrance": ("customs-3-entrance", 3.0), "customs-sea": ("customs-2-sea-front", 3.0), "customs-hall": ("customs-5-hall", 3.0),
     "barracks-front": ("barracks-1-quay", 3.0), "barracks-door": ("barracks-2-door", 5.0),
     "hospital-front": ("hospital-1-approach", 3.0), "hospital-entrance": ("hospital-2-doors", 3.0), "hospital-stair": ("hospital-3-stair", 2.0), "hospital-court": ("hospital-4-court", 3.0),
-    "regina-corner": ("regina-1-approach", 3.0), "regina-portal": ("regina-2-portal", 5.0), "regina-curve": ("regina-3-curve", 3.0),
+    "regina-corner": ("regina-1-approach", 3.0), "regina-portal": ("regina-2-portal", 5.0), "regina-ribbon": ("regina-3-ribbon", 3.0),
     "gonia-gate": ("store-1-gate", 3.0), "gonia-mansion": ("casarossa-1-front", 4.0), "gonia-porch": ("casarossa-2-porch", 3.0), "gonia-customs": ("gonia-1-customs", 3.0), "gonia-nave": ("store-2-inside", 2.0), "gonia-ice": ("iceworks-1", 3.0), "gonia-tower": ("mattantou-1", 3.0),
     "villas-a-corner": ("villa-03-street", 3.0), "villas-a-living": ("villa-03-living", 2.0), "villas-a1-corner": ("villa-01-corner", 3.0), "villas-b-front": ("villa-02-street", 3.0), "villas-b1-door": ("villa-04-street", 5.0),
     "palazzine-12-front": ("palazzina-05-walk", 3.0), "palazzine-3-bay": ("palazzina-06-bay", 3.0), "palazzine-1-curve": ("palazzina-09-curve", 3.0), "palazzine-13-ribbon": ("palazzina-10-ribbon", 3.0),
@@ -33,7 +52,7 @@ WALKS = {
     "querini-street": ("querini-1-street", 3.0), "querini-row": ("querini-2-under-the-canopy", 3.0), "querini-sea": ("querini-3-sea-front", 3.0), "querini-round": ("querini-4-round-corner", 3.0),
 }
 NAMES = {"balilla-facade": "balilla-front"}
-GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia"}
+GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia", "comandante": "gonia"}
 
 
 def called(stem):
@@ -45,7 +64,13 @@ def called(stem):
 
 
 def wanted(sites):
-    """(picture, shot, seconds) or (picture, site, view) for all that the page lists: the best of each building, then the second of each, and so on."""
+    """(picture, shot, seconds) or (picture, site, view) for all that the page lists: the story, then the best of each building, the second of each, and so on."""
+    for name, (source, which) in STORY.items():
+        if source not in ALIVE:
+            yield (name, source, which)
+    for name, (site, which, *_) in COMPARE.items():
+        if site in sites:
+            yield (name, site, which)
     views = {}
     for key, site in sites.items():
         for v in site["views"]:

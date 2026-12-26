@@ -846,14 +846,26 @@ def pigeon(rng):
     return bed.dry
 
 
-def siren(seconds, rng):
-    t = clock(seconds)
-    f = 180 * (480 / 180) ** (t / 6) * (1 + 0.002 * drift(t, 4, rng))
-    step = f / FS
-    y = 0.6 * saw(np.cumsum(step), step) + 0.4 * saw(np.cumsum(step * 1.0043) + 0.3, step)
-    y = lowpass(y, 1200, 2) * ramp((t + 0.05) / 1.3) ** 1.4
-    x = np.stack([0.8 * y, y]).astype("f")
-    return tone(distance(x, 400, rng), [(100, 0), (700, 0), (1400, -12), (5000, -40)])
+def sawing(seconds, rng, last):
+    """A handsaw going through a plank, by the reviewer: one moving blade, whose last cutting stroke ends `last` seconds in."""
+    bed = Bed(seconds)
+    end, cutting = last, True
+    while end > 0.32:
+        d = rng.uniform(0.31, 0.40) if cutting else rng.uniform(0.24, 0.31)
+        start = max(0.0, end - d)
+        x = clock(end - start)
+        speed = np.sin(np.pi * x / (end - start)).clip(0, 1) ** 0.65
+        rate = rng.uniform(112, 136) if cutting else rng.uniform(145, 165)
+        rough = rng.standard_normal(len(x), dtype="f")
+        # A tooth catches in the cut. Only the wood keeps ringing on the return.
+        teeth = (0.5 + 0.5 * np.sin(np.cumsum(speed * rate) * TAU / FS)) ** 3
+        blade = tone(rough, [(110, -35), (400, -9), (1150, 0), (3100, -1), (7900, -25)])
+        plank = tone(rough, [(90, -40), (240, -6), (325, 4), (415, -8), (620, -5), (940, -34)])
+        y = (blade * (0.16 + 1.4 * teeth) + 0.55 * plank) * speed ** (1.05 if cutting else 1.6)
+        bed.put(start, y.astype("f"), 0.25, 0.11 if cutting else 0.054)
+        end = start - rng.uniform(0.008, 0.026)
+        cutting = not cutting
+    return bed.dry
 
 
 # The film
@@ -862,7 +874,13 @@ CUES = []
 
 
 def cue(name, stem, start, end, make, level, edge=(0.03, 0.03)):
-    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes."""
+    """level is one figure in dBFS, or points (film second, dBFS) for a part that changes.
+
+    Times come from the cut. When shots change places a cue can end before it starts, or its level can run backwards: say so here."""
+    if not 0 <= start < end:
+        raise ValueError(f"{name}: starts at {start:.2f} s and ends at {end:.2f} s")
+    if isinstance(level, list) and any(b[0] <= a[0] for a, b in zip(level, level[1:])):
+        raise ValueError(f"{name}: its level runs backwards, at {[round(p[0], 2) for p in level]} s")
     CUES.append((name, stem, start, end, make, level, edge))
 
 
