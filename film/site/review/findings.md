@@ -2,6 +2,16 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Fifteenth check · Fire at the edge of a picture · `89fac3e`
+
+### 136 and 140 · A patch and a delivery test
+
+[Patch](ideas/raid.patch) · [Test](ideas/raid_check.py). Run `../bl/bin/python -B film/site/review/ideas/raid_check.py` from the clone with FFmpeg and ffprobe on the path. It applies the patch in a temporary folder.
+
+Ask for straight alpha for fire. If the fire already sits on green or blue, ask for a white-on-black matte made at the same time. Use `how=key key=0,1,0 matte=path` when green was mixed in the supplied colour space. With the matte, the orange pixel came back as (1, .4, 0) at 50% cover on both grounds. I also tested five opacities over black, white and a foreground mast. A single coloured ground still has the old fallback for neutral spray.
+
+For shot 06 use `first=0` with 312 pictures or `first=120` with 192. The first filename can carry zero or the first picture’s number. A shorter return needs an inclusive `last`. I checked a replacement at 120 with the original blast still enabled at 119 and 121. The test rejects gaps, duplicate numbers, a bad PNG, missing alpha, short and long movies and a decoder failure before writing joined plates. It reads movies at 24 fps into temporary storage, about 2.6 GB at full length and size per stream. These tests use generated colours, a tiny lossless film and stand-ins for the bay. I still need the plates to check the reflection, light and shadow.
+
 ## Fourteenth check · Partheni · `89fac3e`
 
 ### 162 · The dark rims on the far shore

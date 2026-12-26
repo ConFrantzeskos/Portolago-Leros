@@ -1,0 +1,161 @@
+diff --git a/pipeline/vision/layers.py b/pipeline/vision/layers.py
+--- a/pipeline/vision/layers.py
++++ b/pipeline/vision/layers.py
+@@ -602,10 +602,16 @@
+     return np.maximum.accumulate(y) + np.arange(len(x)) * 1e-7, x
+ 
+ 
+-def theirs(a, how, key, back, shown):
++def theirs(a, how, key, back, shown, matte=None):
+     """(light, cover) of one picture made elsewhere. a = its numbers 0 to 1, three or four of them; shown = our plate as they had it."""
+     if how == "alpha":
+         cover = a[..., 3]
++    elif how == "key" and matte is not None:
++        # Remove the background before undoing the print curve, in the space used to lay it in.
++        cover = np.clip(matte, 0, 1)
++        opacity = cover[..., None]
++        a = (a[..., :3] - (1 - opacity) * np.asarray(key, np.float32)) / np.maximum(opacity, 1e-6)
++        a[cover == 0] = 0
+     elif how == "key":                                                # a plain ground of one colour
+         k = int(np.argmax(key))
+         spill = a[..., k] - np.delete(a[..., :3], k, 2).max(2)
+diff --git a/pipeline/vision/raid.py b/pipeline/vision/raid.py
+--- a/pipeline/vision/raid.py
++++ b/pipeline/vision/raid.py
+@@ -1,7 +1,7 @@
+ """The raid of Sunday 26 September 1943, on one clock.
+ 
+ "$BLENDER" -b -P raid.py -- <town.blend> <folder> [shot ...] [width=1920 samples=96 step=1 at=<seconds,…> clouds=<folder> ffmpeg=<path>]
+-"$BLENDER" -b -P raid.py -- join <folder> <shot> [clouds=<folder>] [without=blast] [with=<film or folder>] [how=alpha|key|over] [key=0,1,0] [first=0] [to=<folder>]
++"$BLENDER" -b -P raid.py -- join <folder> <shot> [clouds=<folder>] [without=blast] [with=<film or folder>] [how=alpha|key|over] [key=0,1,0] [matte=<white on black>] [first=0] [last=<inclusive>] [to=<folder>]
+ "$BLENDER" -b -P raid.py -- pack <folder> <shot> [clouds=<folder>]
+ 
+ The first takes the plates: bay, ships and aircraft with the clouds' shadow, reflection and firelight. The clouds themselves are a layer, laid over
+@@ -360,21 +360,86 @@
+ FRONT = 8.0                                                           # a fire amidships hides what stands less than so many metres before its source
+ 
+ 
+-def film(path, w, h, tool):
+-    """The pictures of a film or of a folder, as numbers 0 to 1, four to a pixel, at our size."""
++def film(path, w, h, tool, first, last, alpha=False):
++    """Return decoded RGBA bytes, indexed from first. Validate before emitting a single joined plate."""
++    import json
++    import re
+     import subprocess
++    import tempfile
++
++    def size(width, height):
++        if width < w or height < h or width*h != height*w:
++            raise ValueError(f"{path}: expected at least {w}x{h} at the same aspect")
+ 
+     path = Path(path)
++    count = last - first + 1
+     if path.is_dir():
+         from PIL import Image
+ 
+-        for f in sorted(p for p in path.iterdir() if p.suffix.lower() in (".png", ".tif", ".tiff", ".jpg", ".jpeg", ".webp")):
+-            yield np.asarray(Image.open(f).convert("RGBA").resize((w, h), Image.LANCZOS), np.float32) / 255
+-        return
+-    run = subprocess.Popen([tool, "-v", "error", "-i", str(path), "-vf", f"fps=24,scale={w}:{h}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE)
+-    while len(b := run.stdout.read(w * h * 4)) == w * h * 4:
+-        yield np.frombuffer(b, np.uint8).reshape(h, w, 4).astype(np.float32) / 255
+-    run.wait()
++        files = {}
++        for p in path.iterdir():
++            if p.suffix.lower() not in (".png", ".tif", ".tiff", ".jpg", ".jpeg", ".webp"):
++                continue
++            number = re.search(r"(\d+)$", p.stem)
++            if not number or int(number[1]) in files:
++                raise ValueError(f"Missing or duplicate frame number at {p}")
++            files[int(number[1])] = p
++        # A return may use its own zero or the shot clock. Apply the offset once.
++        base = min(files, default=-1)
++        if base not in (0, first) or sorted(files) != list(range(base, base + count)):
++            raise ValueError(f"{path}: expected {count} consecutive frames starting at 0 or {first}")
++
++        def read(index):
++            with Image.open(files[index + base]) as im:
++                size(*im.size)
++                if alpha and 'A' not in im.getbands() and 'transparency' not in im.info:
++                    raise ValueError(f"{im.filename} needs straight alpha")
++                return np.asarray(im.convert("RGBA").resize((w, h), Image.Resampling.LANCZOS))
++
++        for i in range(count):
++            read(i)                                                   # force the decoder through the last pixel
++        return read
++
++    # Decode a movie once to a temporary file. Never stretch time or discard a failed decoder's exit code.
++    probe = Path(tool).with_name("ffprobe")
++    if not probe.is_file():
++        probe = shutil.which("ffprobe") or "ffprobe"
++    info = subprocess.check_output([str(probe), "-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", str(path)])
++    stream = json.loads(info)["streams"][0]
++    size(stream["width"], stream["height"])
++    if stream["avg_frame_rate"] != "24/1" or stream["r_frame_rate"] != "24/1":
++        raise ValueError(f"{path}: expected 24 fps")
++    if alpha and not stream["pix_fmt"].startswith(("rgba", "bgra", "argb", "abgr", "yuva", "gbrap", "ya", "ayuv")):
++        raise ValueError(f"{path}: expected a movie with alpha")
++    with tempfile.TemporaryFile() as raw:
++        subprocess.run([tool, "-v", "error", "-xerror", "-i", str(path), "-map", "0:v:0", "-vf", f"scale={w}:{h}:flags=lanczos",
++                        "-fps_mode", "passthrough", "-frames:v", str(count + 1), "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=raw, check=True)
++        if raw.tell() != w * h * 4 * count:
++            raise ValueError(f"{path}: expected exactly {count} frames")
++        decoded = np.memmap(raw, dtype=np.uint8, mode="r", shape=(count, h, w, 4))
++    return decoded.__getitem__
++
++
++def delivery(o, q, w, h):
++    """Last is inclusive. A shorter return needs an explicit end on the shot clock."""
++    total = round(q["seconds"] * 24)
++    first, last = int(o["first"]), int(o.get("last", total - 1))
++    if not 0 <= first <= last < total or o["how"] not in ("alpha", "key", "over"):
++        raise ValueError("Invalid return range or compositing mode")
++    if q["shot"] == "raid-06" and first not in (0, 120) and "last" not in o:
++        raise ValueError("Use first=0 for the whole shot, first=120 from impact, or specify both ends")
++    if "matte" in o and o["how"] != "key":
++        raise ValueError("A separate white-on-black matte goes with how=key")
++    read = film(o["with"], w, h, o["ffmpeg"], first, last, o["how"] == "alpha")
++    mask = film(o["matte"], w, h, o["ffmpeg"], first, last) if "matte" in o else None
++
++    def frame(f):
++        if not first <= f <= last:
++            return None, None
++        i = f - first
++        return read(i).astype(np.float32) / 255, mask(i)[..., 0].astype(np.float32) / 255 if mask else None
++
++    return frame
+ 
+ 
+ def taken(folder, name):
+@@ -399,24 +464,25 @@
+     o = {**dict(clouds=str(Path(folder) / "clouds"), without="", how="alpha", key="0,1,0", first=0, to=str(Path(folder) / (name + "-joined")), ffmpeg=shutil.which("ffmpeg") or "ffmpeg"), **dict(a.split("=", 1) for a in rest)}
+     q, plates = taken(folder, name)
+     out, without = Path(o["to"]), set(filter(None, o["without"].split(",")))
+-    out.mkdir(parents=True, exist_ok=True)
+     other = None
+     if "with" in o:
+-        without.add("blast")
++        if not plates:
++            raise ValueError("No plates for " + name)
+         h, w = shoot.read(str(plates[0])).shape[:2]
+-        other, stops = film(o["with"], w, h, o["ffmpeg"]), printed(q, [Path(folder) / name / p.name for p in plates])
++        other, stops = delivery(o, q, w, h), printed(q, [Path(folder) / name / p.name for p in plates])
+         back, key = layers.curve(stops, q.get("warmth", 0.0), q.get("colour", 0.95)), [float(v) for v in o["key"].split(",")]
+         off = next(v["at"] for v in clouds_of() if v["name"] == "blast")
++    out.mkdir(parents=True, exist_ok=True)
+     for p in plates:
+         f = int(p.stem)
+         plate, deep = shoot.read(str(p)), layers.Deep(path=p.parent.parent / "deep" / f"{p.stem}.npz")
+-        clouds = sky(o["clouds"], q["start"] + f / 24, without)
+-        a = next(other, None) if other is not None and f >= int(o["first"]) else None
++        a, matte = other(f) if other else (None, None)
++        clouds = sky(o["clouds"], q["start"] + f / 24, without if a is None else without | {"blast"})
+         if a is None:
+             picture = layers.over(plate, deep, deep.lens, clouds, seed=f)[0]
+         else:
+             shown = develop.develop(layers.over(plate, deep, deep.lens, clouds, seed=f)[0], stops, q.get("warmth", 0.0), seed=f, colour=q.get("colour", 0.95)) / 255 if o["how"] == "over" else None
+-            light, cover = layers.theirs(a, o["how"], key, back, shown)
++            light, cover = layers.theirs(a, o["how"], key, back, shown, matte)
+             picture = layers.between(plate, deep, deep.lens, clouds, light, cover, float((np.array(off) - deep.lens.at) @ deep.lens.ahead) - FRONT, seed=f, whole=o["how"] == "over")
+         layers.write(out / p.name, picture)
+     print("JOINED", name, len(plates), "pictures", flush=True)
