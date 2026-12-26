@@ -1,4 +1,16 @@
+I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/notes.md` and `PortolagoUE`. There is no `out/final`.
+
 # Portolago · Independent review
+
+## Eleventh check · On the Mac · Builder through `5856ba7`
+
+### 156 · Closed in the source, old page still packed
+
+The 01:14 copy in `out/page` still names the south-east camera in both `places.json` and the inline list. The manifest has no such file, so it cannot be seen. Both lists in `5856ba7` omit it. The north-east view appears once. Repack from that revision or later.
+
+I brought over [the page’s 272 stills](pictures/page/) at 800 pixels, 16,008,611 bytes in all. Each opens, matches its source byte for byte and is listed in the Mac’s manifest. They include the old villa pictures for the page only. I will judge the house when the new pictures arrive. The 01:14 pack still lacks `story-loaf` and `raid`.
+
+**157** awaits the view with the bank in place. **158** is settled. I kept the newer island pictures where the two branches supplied different copies. The earlier sixteen remain at `b199cda`.
 
 ## Tenth check · [Claude 5f27c99](https://github.com/ConFrantzeskos/Portolago-Leros/tree/5f27c99) · [Antigravity E18](https://github.com/ConFrantzeskos/Portolago-Leros/blob/1d71161/film/site/review/evidence/messages.md)
 
