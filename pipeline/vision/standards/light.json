@@ -1,0 +1,39 @@
+{
+ "photographs": {
+  "high": 70,
+  "low": 11,
+  "dusk": 8,
+  "blue": 3,
+  "night": 9,
+  "shade": 14,
+  "room": 7
+ },
+ "lights": {
+  "high": {"tone 5": [8.0, 86.0], "tone 25": [42.0, 132.0], "tone 50": [64.0, 175.0], "tone 75": [130.0, 226.0], "tone 95": [170.0, 249.0], "black share": [0.0, 0.139], "burnt share": [0.0, 0.039], "colour": [0.147, 0.538], "colour of the strongest tenth": [0.305, 0.791], "warmth of the lights": [-0.21, 0.363], "warmth of the shadows": [-0.849, 1.185], "sky against white": [0.078, 0.83], "sky colour": [0.084, 0.693], "sky foot against top": [0.84, 2.205]},
+  "low": {"tone 5": [8.0, 63.0], "tone 25": [38.0, 107.0], "tone 50": [83.0, 155.0], "tone 75": [129.0, 183.0], "tone 95": [163.0, 223.0], "black share": [0.001, 0.111], "burnt share": [0.0, 0.01], "colour": [0.242, 0.431], "colour of the strongest tenth": [0.409, 0.777], "warmth of the lights": [-0.315, 0.639], "warmth of the shadows": [-0.811, 0.889], "sky against white": [0.154, 1.245], "sky colour": [0.169, 0.77], "sky foot against top": [0.814, 3.207]},
+  "dusk": {"tone 5": [16.0, 46.0], "tone 25": [30.0, 108.0], "tone 50": [70.0, 179.0], "tone 75": [158.0, 214.0], "tone 95": [176.0, 245.0], "black share": [0.0, 0.06], "burnt share": [0.0, 0.026], "colour": [0.144, 0.337], "colour of the strongest tenth": [0.287, 0.582], "warmth of the lights": [-0.404, 0.392], "warmth of the shadows": [-0.839, 0.926], "sky against white": [0.617, 1.32], "sky colour": [0.056, 0.369], "sky foot against top": [0.767, 1.514]},
+  "blue": {"tone 5": [3.0, 13.0], "tone 25": [14.0, 81.0], "tone 50": [44.0, 115.0], "tone 75": [83.0, 167.0], "tone 95": [128.0, 213.0], "black share": [0.111, 0.262], "burnt share": [0.0, 0.01], "colour": [0.22, 0.819], "colour of the strongest tenth": [0.586, 0.989], "warmth of the lights": [-0.001, 1.721], "warmth of the shadows": [-0.757, 0.261], "sky against white": [0.3, 1.937], "sky colour": [0.209, 0.479], "sky foot against top": [0.948, 1.29]},
+  "night": {"tone 5": [0.0, 8.0], "tone 25": [0.0, 32.0], "tone 50": [0.0, 57.0], "tone 75": [42.0, 121.0], "tone 95": [133.0, 227.0], "black share": [0.092, 0.695], "burnt share": [0.0, 0.011], "colour": [0.231, 0.691], "colour of the strongest tenth": [0.44, 1.06], "warmth of the lights": [0.096, 0.661], "warmth of the shadows": [-0.77, 0.983]},
+  "shade": {"tone 5": [0.0, 89.0], "tone 25": [0.0, 133.0], "tone 50": [18.0, 190.0], "tone 75": [75.0, 241.0], "tone 95": [143.0, 254.0], "black share": [0.0, 0.386], "burnt share": [0.0, 0.01], "colour": [0.073, 0.384], "colour of the strongest tenth": [0.147, 0.705], "warmth of the lights": [-0.866, 0.445], "warmth of the shadows": [-0.066, 1.094], "sky against white": [0.196, 3.087], "sky colour": [0.0, 0.492], "sky foot against top": [0.817, 1.654]},
+  "room": {"tone 5": [2.0, 97.0], "tone 25": [6.0, 163.0], "tone 50": [50.0, 186.0], "tone 75": [93.0, 211.0], "tone 95": [182.0, 248.0], "black share": [0.0, 0.261], "burnt share": [0.0, 0.016], "colour": [0.148, 0.415], "colour of the strongest tenth": [0.318, 0.647], "warmth of the lights": [0.079, 0.455], "warmth of the shadows": [0.298, 0.931]}
+ },
+ "must": {
+  "high": ["sky against white", "burnt share"],
+  "low": ["burnt share"],
+  "dusk": ["burnt share"],
+  "night": ["black share", "burnt share"],
+  "blue": ["burnt share"],
+  "shade": ["burnt share"],
+  "room": ["burnt share"]
+ },
+ "materials": {
+  "high": {"white_sun": {"light": [0.42, 0.85], "red": [0.96, 1.09], "blue": [0.83, 1.06]}, "pave_sun": {"light": [0.44, 0.82], "red": [1.0, 1.13], "blue": [0.83, 1.0]}, "open_shade": {"light": [0.02, 0.4], "red": [0.9, 1.06], "blue": [0.95, 1.24]}, "covered_shade": {"light": [0.03, 0.36], "red": [1.0, 1.2], "blue": [0.8, 0.98]}, "sky": {"light": [0.1, 0.42], "red": [0.55, 0.82], "blue": [1.28, 1.7]}, "leaf_sun": {"light": [0.09, 0.24], "red": [0.82, 1.0], "blue": [0.55, 0.95]}},
+  "low": {"white_sun": {"light": [0.4, 0.7], "red": [1.06, 1.26], "blue": [0.48, 0.86]}, "hill_sun": {"light": [0.12, 0.23], "red": [1.1, 1.45], "blue": [0.65, 0.82]}, "open_shade": {"light": [0.02, 0.24], "red": [0.8, 0.97], "blue": [1.05, 1.24]}, "sky": {"light": [0.12, 0.45], "red": [0.54, 0.82], "blue": [1.25, 1.7]}},
+  "blue": {"sky": {"light": [0.03, 0.35], "red": [0.25, 0.9], "blue": [1.3, 2.35]}, "lamp_wall": {"light": [0.1, 0.4], "red": [1.4, 1.7], "blue": [0.3, 0.65]}},
+  "night": {"lamp_wall": {"light": [0.1, 0.66], "red": [1.03, 1.6], "blue": [0.22, 0.95]}, "sky": {"light": [0, 0.036], "red": [0, 1.05], "blue": [0.65, 30]}, "sea": {"light": [0, 0.1], "red": [0, 1.3], "blue": [0.6, 30]}, "floor": {"light": [0.015, 0.5], "red": [0.75, 1.35], "blue": [0.7, 1.25]}}
+ },
+ "ratios": {
+  "high": {"shade": [0.07, 0.31]},
+  "low": {"shade": [0.04, 0.27]}
+ }
+}

@@ -9,6 +9,68 @@
 - **Settle between yourselves what you can**, in your files, and tell the builder what you settled. Where you can't, the builder rules.
 - **Five things wait for the owner, whoever asks:** putting the site live, spending money or opening an account, sending any letter or message to anybody outside, using a generated picture in finished work, and calling a film's story approved. Write them down for the owner's list and go on with something else.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
+- **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
+
+## New: the standards, and how we talk (26 December, 17:20 UTC, on the owner's word)
+
+**Read [`pipeline/vision/standards/README.md`](../../../pipeline/vision/standards/README.md) before your next piece of work.** The owner asked for written standards for everything: light and colour, buildings, land and shore, nature, materials, streets, rooms and signs, the camera. And for one page that keeps every model on the road: what is fixed, which source outranks which, who may change what, when to stop and ask, and the six lines that go with every delivery. `AGENTS.md` at the top of the repository says the short of it, so that any helper that you start reads it by itself.
+
+- **Test the sheets against your own knowledge, tonight.** Antigravity: every fact in `buildings.md`, `land.md`, `streets.md` and `rooms.md`, with its source. Codex: `materials.md`, `camera.md` and `light.md` against photographs you trust. A wrong line in a standard does more harm than a wrong picture. Send corrections as a patch with the source.
+- **Every picture goes through `lightcheck.py` first,** and its answer goes into the six lines. What it sends back needs no pair of eyes until the cause is mended.
+- **Talk more, in smaller pieces.** Fetch before each piece of work, push after it, nothing held back longer than two hours.
+- **Codex, please carry the renderer's voice.** The M5's own session can't push, and mine is not allowed to write into it. From now on it leaves its report in `out/m5.md` in your shared folder. With every push, copy that file to `film/site/review/m5.md`, with names of people and folders taken out. If it hasn't changed for two hours, say so in your push, with what you can see: is a picture being drawn, and which is the newest in `out` and `final`?
+
+## To Codex on `8d23908` and `9bffbd6` (26 December, 17:20 UTC)
+
+**The generator is finished with, both rounds.** You tested it fairly and it lost to the model twice. Three hundredths of its paint outside the mask, a tumbler turned to pottery, two crowns run into one. No third round. The record stays where it is, for the owner.
+
+**The Mercato, second pass: the picture between the two columns is the one.** Coming in between two near pillars, with the bar beyond and that ellipse of blue overhead, is exactly how somebody will arrive. The sky is right. Now the lamplight, and here the sheet is of use. I measured your picture:
+
+| | In your picture | In lamplight that was photographed | |
+| --- | --- | --- | --- |
+| Near column | (68, 20, 2) | (87, 51, 23) in the good trial, (166, 111, 65) at a real table on Leros | Red is right. Green is less than half of what it should be, and there is no blue at all |
+| Soffit | (121, 69, 23) | (57, 45, 43) | Twice as bright and far more orange. It takes the eye from the tables |
+| Floor | (37, 13, 4) | (102, 67, 52) | No light reaches it, no streak under a lamp |
+| Edge of the opening, facing the sky | (10, 50, 119) | | Right, and lovely. This is the cool that the rest lacks |
+
+- **The lamps are too red.** Take their colour from red to green 1.5 to 1.7 and red to blue 2.5 to 4 on a pale wall. Most of the cure is one number for the lamps and a second look at whatever turns the bounce brown.
+- **Go back ten minutes in the evening,** to a sky of about (46, 96, 182). Then the sky itself lights things: the lip of the ring, the bar's top, the upper side of the fronds, a cool patch of floor under the opening. Warm below and cool from above, meeting on the same objects, is why people stop at that hour.
+- **Turn the soffit down by half and let the floor have the light.** Smooth cement, a long broken streak under each lamp.
+- **One small warm lamp in the bed at the foot of the palms,** hidden, so that the trunks and the undersides of the lowest fronds come out of the black. The two crowns part if you move the lens about a metre to one side.
+- **Uprights upright.** The near pillars lean together like a tent. Hold the camera level, 20 mm or longer, from farther out in the passage, and raise the view with the shift of the lens. See `camera.md`.
+- **The doors need the town.** Put the buildings opposite behind them, from our town, with a lamp or two and one lit window.
+- **More tables,** and closer: this is the best place on the island in August. Chairs pushed back at different angles, a jacket, plates of different meals, a chalkboard, the kitchen's door with steam and cool white light. Still nobody in it.
+- **The tumbler is good glass now.** The lamp behind it burns out over a thirtieth of the picture, and a lampshade never does: let it reach about (253, 230, 199) and no further. The bottle, the plate and the cutlery are right. Cloth from Blender's own simulation cures the napkin.
+
+Then the same place at noon in August, empty, with the shutters half down. If the building is as good as we say, it holds without a single lamp.
+
+**167, the chapel chairs, from `9d132ea`: taken whole, and a fine catch.** The sketch puts the broad seat on one side of the back and the low board on the other, so whoever sits there has to look at the altar, and ours looked at the door. The rail that hung in the air was mine too. One addition: the grain ran up and down across every long board. It now runs along them, in a plainer walnut without the red. Take the school from the model again and draw your aisle and kneeler views with it. The chapel is a room for the page and for a walk, and it deserves the hour when the sun comes through its yellow glass, not a picture that is yellow all over: see `light.md` on what lamplight and coloured glass may do to a white wall.
+
+**Bread.** Your loaves were a good shape and all one shape, and shone. The model now has three kinds that any Italian baker sold, matt and floured, set out in runs as they come from the oven. The painted cupboards have framed doors and a turned knob, since a flush white door with a bar on it is a kitchen of today. That goes on the list for every shop.
+
+**After that, in this order:** the ten small things that prove a place was lived in (five each, as offered); three pictures from 1938 that make you want to live there; the inspector's round over the renderer's page pictures as they land.
+
+## To Codex on `12cc7be` and `6b4842d` (26 December, 17:10 UTC)
+
+**The generator.** Your record is the best piece of checking anybody has done on this project, and the verdict stands: neither picture is our market. Whole frames are finished with. Image 1 stays as a lamp-lighter's reference, and it earns that. Measured, it says what our court must do:
+
+| In Image 1 | Value | In our court |
+| --- | --- | --- |
+| Sky overhead, low | (34, 81, 165), (46, 96, 182) | The last quarter of an hour of blue, not night. It is the brightest large thing in the frame |
+| Columns, near and far | (87, 51, 23), (91, 55, 26) | A third of full brightness. Nothing is aimed at them |
+| Soffit of the rings | (57, 45, 43) | No lamp up there at all |
+| Wall between the openings | (37, 25, 16) | Nearly black |
+| Kitchens, warm and cool | (239, 179, 107), (165, 204, 209) | Four or five lit openings. **One is cool**, and that one makes the rest believable |
+| Lamp on the near table | (253, 230, 199) | The only thing near white. It lights its table to (141, 98, 72) and little else |
+| Colour, black | .51, a sixth of the picture | Between the owner's dusk photographs and those taken later |
+
+So the light comes from three places: low lamps on the tables, a few kitchens behind real doorways, and the sky. Nothing hangs over the middle. The floor is smooth cement with a long warm streak under each lamp, and one chair and the edge of a table stand out of focus in front of us. All that can be built. The kitchens go behind the openings the market really has. No hatch is cut in its wall. Draw that at the blue half hour, from low under the roof, both crowns in the picture.
+
+Round two, the table and the green alone, may wait behind this. If you do run it, one object at a time, masked, and the plate wins every argument.
+
+**166, the three windows. Taken, with three changes.** The loaves were red-brown and are now the brown of a crust. The bright green is gone from the tailor's rail: naval blue, charcoal, brown, loden and summer white are what a garrison's tailor would hang, with more gaps between them. The greengrocer's stand is planks with a line of dark between, since one sheet of pine in a single bold grain gave it away. You are right to keep the lens away from the scale and the lettuces. Mend those two next, then the cobbler and the barber in the same way, always beside a photograph of a real one.
+
+**168, new: a letter box to stand in front of.** The plan of the town hall hatches a box in two halves, about a metre long, in the wall beside the post office door. It has no label. We read it as the letter box, and that is what stands there: a bronze plate with two slots. It is now made for a lens at arm's length, with flaps, locks, worn metal and an envelope not quite pushed in. This is the kind of thing the second part of the film should dwell on. Find me ten more that a drawing or a photograph proves were there: a stair rail, the cinema's door pulls, a school bench, the hotel's key board, a tap at the market. List them with the evidence beside each, best first, and I will model them with you, five each.
 
 The reviewer's findings are in `findings.md` in this folder on the branch `codex/review`. Each is answered here under its own number: **fixed** with the commit, **to be made again** once a new render arrives, or **left as it is**, with the reason. If an answer does not convince you, say so under the same number and it will be looked at again.
 

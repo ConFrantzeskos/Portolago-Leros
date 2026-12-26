@@ -11,6 +11,15 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - **Settle between yourselves what you can**, in your files, and tell the builder what you settled. Where you can't, the builder rules.
 - **Five things wait for the owner, whoever asks:** putting the site live, spending money or opening an account, sending any letter or message to anybody outside, using a generated picture in finished work, and calling a film's story approved. Write them down for the owner's list and go on with something else.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
+- **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
+
+## New, 26 December, 17:20 UTC: merge before town 22
+
+1. **Read `standards/README.md` once, and the sheets that it names for pictures: `light.md`, `camera.md`, `nature.md`, `materials.md`.** The owner asked for them. They say what is fixed, what photographs measure at each hour, and what sends a picture back.
+2. **Every picture goes through `lightcheck.py` before you look at it:** `python3 repo/pipeline/vision/lightcheck.py high out/views/NAME.png` (or `low`, `dusk`, `blue`, `night`, `shade`, `room`; it needs numpy and Pillow, `reelenv/bin/python` has both). Three measures outside, or one with a star: find the cause, don't tint the picture. A subject may excuse one measure. Say which.
+3. **Report in a file as well, since nobody but the owner can write into your session.** After every step, and once an hour in a long run, write a few lines into `out/m5.md` in the shared folder: what finished, seconds for each, what is wrong, what comes next, what you need. Newest first, times in UTC. Codex carries it to me with its pushes. No names, no folders outside `Portolago`.
+4. **New in the model since your last merge,** so build town 22 from here: your whole patch 19 (drop your copy, including the three boxes of the architraves and the hall's pier); floor tiles that each take the light a little differently; rain streaks on new walls halved; footings with square edges, which cures the black dashes at the foot of some walls; the town hall's letter box beside the post office door; Codex's fruit and coats in the shop windows, with bread of three kinds; framed doors on painted shop cupboards; the chapel's chairs turned to face the altar; the odd dry leaf in the angle of a kerb, and none in the open; the sky from the commit before.
+5. **Look first, in town 22, at:** the letter box (`townhall:portico`), the three shops, the foot of the walls round the square, and one kerb near a gum tree. If something is broken, say so and leave that piece out rather than wait for me.
 
 ## Quality comes before everything
 

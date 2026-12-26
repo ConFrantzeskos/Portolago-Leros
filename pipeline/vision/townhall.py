@@ -126,7 +126,8 @@ def palette():
         joinery=M.paint("Cream joinery", "e9e2cd", 0.35),
         door=M.paint("Varnished doors", "6d4326", 0.28),
         oak=M.paint("Oak", "93663c", 0.42), walnut=M.boards("Town hall walnut", hexa="60401f", rough=0.33),
-        iron=M.paint("Dark iron", "23282a", 0.45, 0.5), bronze=M.paint("Bronze", "4c3b24", 0.38, 0.85),
+        iron=M.paint("Dark iron", "23282a", 0.45, 0.5), bronze=M.paint("Bronze", "4c3b24", 0.38, 0.85), cast=bronze(), handled=bronze("Letter box bronze, handled", "7a5c38", "c79c63", 0.55),
+        pitch=M.paint("Inside of the letter box", "0d0b09", 0.8),
         brass=M.paint("Lacquered brass", "a98a48", 0.28, 0.9), milk=M.paint("Opal glass", "f4f0e4", 0.16),
         blind=M.paint("Wood blind", "c9b68e", 0.5), zinc=M.paint("Zinc", "8f979a", 0.42, 0.7),
         glass=M.glass("Town hall glass"), cloth=linen("Linen curtain", "f1ead9"),
@@ -320,14 +321,96 @@ GLYPHS = {
     "F": (0.50, [[(0.06, 0.0), (0.06, 0.94), (0.52, 0.94)], [(0.06, 0.5), (0.46, 0.5)]]),
     "I": (0.12, [[(0.06, 0), (0.06, 1)]]), "L": (0.50, [[(0.06, 1), (0.06, 0.06), (0.50, 0.06)]]),
     "O": (0.96, [arcline((0.48, 0.5), 0.44, 0.44, 0, 360, 40)]),
+    "M": (0.86, [[(0.06, 0), (0.06, 1)], [(0.06, 0.94), (0.43, 0.30), (0.80, 0.94)], [(0.80, 1), (0.80, 0)]]),
+    "P": (0.58, [[(0.06, 0), (0.06, 0.94), (0.30, 0.94)] + arcline((0.30, 0.70), 0.24, 0.24, 90, -90)[1:] + [(0.06, 0.46)]]),
     "R": (0.62, [[(0.06, 0), (0.06, 0.94), (0.32, 0.94)] + arcline((0.32, 0.70), 0.24, 0.24, 90, -90)[1:] + [(0.06, 0.46)], [(0.30, 0.46), (0.60, 0.0)]]),
     "S": (0.56, [arcline((0.28, 0.715), 0.22, 0.225, 30, 270, 16) + arcline((0.28, 0.275), 0.22, 0.215, 90, -150, 16)[1:]]),
     "T": (0.64, [[(0.32, 0), (0.32, 0.94)], [(0, 0.94), (0.64, 0.94)]]),
 }
 
 
+def bronze(name="Letter box bronze", hexa="5f4a31", rubbed="b18a56", hands=0.0):
+    """Cast bronze under years of wax and cloths: an even brown that hardly varies across the plate, darker where a cloth cannot reach, bright along the
+    edges that wear. hands is how far fingers have polished the whole of the piece."""
+    t = M.Tree(name)
+    at = t.place()
+    cloud, grain = t.noise(at, 5.0, 3, 0.5), t.noise(at, 420.0, 3, 0.55)
+
+    def round_about(reach, inside):
+        o = t.add("ShaderNodeAmbientOcclusion", samples=6, inside=inside, only_local=True)
+        o.inputs["Distance"].default_value = reach
+        return o.outputs["AO"]
+    worn, deep = t.ramp(round_about(0.004, True), 0.78, 0.45), t.ramp(round_about(0.016, False), 0.92, 0.40)
+    plain = t.mix(M.srgb(hexa), M.srgb(rubbed), hands)
+    c = t.mix(plain, t.mix((0.90, 0.91, 0.92, 1), (1.07, 1.05, 1.02, 1), t.ramp(cloud.outputs[0], 0.35, 0.65)), 1.0, "MULTIPLY")
+    c = t.mix(c, M.srgb(rubbed), t.mix((0, 0, 0, 1), (0.75, 0.75, 0.75, 1), worn))
+    c = t.mix(c, M.srgb("2f2a20"), t.mix((0, 0, 0, 1), (0.70, 0.70, 0.70, 1), deep))
+    s = t.shader(None, 0.35, Metallic=1.0)
+    t.links.new(c, s.inputs["Base Color"])
+    dull = t.mix((0.40 - 0.10 * hands,) * 3 + (1,), (0.47 - 0.10 * hands,) * 3 + (1,), t.ramp(cloud.outputs[0], 0.35, 0.65))
+    t.links.new(t.mix(dull, (0.62, 0.62, 0.62, 1), deep), s.inputs["Roughness"])
+    t.link(t.bump(grain.outputs[0], 0.22, 0.00025), s.inputs["Normal"])
+    return t.mat
+
+
+def letterbox(b, path, c):
+    """Two slots under their flaps and two doors to empty them, on one cast plate, 0.78 by 0.62 m. The plan gives the place
+    and the two halves. The rest is inferred: the plate, the words, the hinges, the locks, and the letter that somebody has not pushed right in."""
+    def ring(shape, by):
+        return shape.difference(shape.buffer(-by, join_style=2))
+    plate, mouths = rect(c, 1.02, 0.78, 0.62), [rect(c + q, 1.440, 0.262, 0.030) for q in (-0.18, 0.18)]
+    b.panel(path, plate.difference(unary_union(mouths)), 0.014, -0.01, *["cast"] * 4)
+    b.panel(path, unary_union(mouths).buffer(0.01), 0.0015, -0.01, *["pitch"] * 4)
+    b.panel(path, ring(plate, 0.030), 0.032, 0.010, *["cast"] * 4)
+    b.panel(path, ring(plate.buffer(-0.030, join_style=2), 0.009), 0.022, 0.010, *["cast"] * 4)
+    b.panel(path, rect(c, 1.05, 0.016, 0.56), 0.022, 0.010, *["cast"] * 4)
+    for k, q in enumerate((-0.18, 0.18)):
+        s = c + q
+        # The lip round the slot, a rod for a hinge, and the flap: thick at the hinge, thin and turned out at the edge that fingers lift.
+        b.panel(path, rect(s, 1.428, 0.306, 0.058).difference(rect(s, 1.440, 0.262, 0.030)), 0.020, 0.012, *["cast"] * 4)
+        b.tube([path.map(s - 0.150, 1.488, 0.026), path.map(s + 0.150, 1.488, 0.026)], 0.0048, "handled", 14)
+        for e in (-0.146, 0.146):
+            b.panel(path, rect(s + e, 1.480, 0.012, 0.018), 0.031, 0.012, *["cast"] * 4)
+        out = 0.020 if k else 0.0
+        hang = [(0.024, 1.484), (0.0270 + 0.45 * out, 1.462), (0.0300 + 0.90 * out, 1.440), (0.0350 + 1.15 * out, 1.430), (0.0425 + 1.25 * out, 1.4245), (0.0440 + 1.25 * out, 1.4262),
+                (0.0375 + 1.15 * out, 1.4325), (0.0335 + 0.90 * out, 1.442), (0.0305 + 0.45 * out, 1.463), (0.0290, 1.484)]
+        b.profile(path, hang, "handled", s - 0.138, s + 0.138)
+        word, wide = ("LETTERE", 0.150) if not k else ("STAMPE", 0.140)
+        lettering(b, path, word, s - wide / 2, s + wide / 2, 1.528, 0.026, "handled", 0.0185, 0.16, 0.006)
+        # The door below, on two hinges at its outer edge, with a lock towards the middle.
+        door = rect(s, 1.085, 0.300, 0.300)
+        b.panel(path, door, 0.0215, 0.012, *["cast"] * 4)
+        b.panel(path, ring(door.buffer(-0.022, join_style=2), 0.006), 0.0245, 0.020, *["cast"] * 4)
+        edge = s + (0.156 if k else -0.156)
+        for z in (1.130, 1.300):
+            b.tube([path.map(edge, z, 0.022), path.map(edge, z + 0.045, 0.022)], 0.0055, "cast", 14)
+            for y in (-0.0012, 0.0452):
+                b.tube([path.map(edge, z + y - 0.0015, 0.022), path.map(edge, z + y + 0.0025, 0.022)], 0.0068, "cast", 14)
+        lock = s + (-0.112 if k else 0.112)
+        b.panel(path, disc(lock, 1.236, 0.0150, 30).difference(unary_union([disc(lock, 1.2385, 0.0028, 12), rect(lock, 1.2290, 0.0026, 0.009)])), 0.0262, 0.020, *["handled"] * 4)
+        b.panel(path, disc(lock, 1.236, 0.0060, 12), 0.0222, 0.020, *["pitch"] * 4)
+        for x in (-0.375, -0.005) if not k else (0.005, 0.375):
+            for z in (1.036, 1.330, 1.624):
+                if abs(x) > 0.1:
+                    b.panel(path, disc(c + x, z, 0.0065, 16).difference(rect(c + x, z - 0.0007, 0.013, 0.0014)), 0.0345, 0.030, *["handled"] * 4)
+    # A letter left half way in: an envelope of cream paper, back uppermost, resting on the lip and lifting the flap.
+    s, w = c + 0.205, 0.150
+    m = lambda u, v, up=0.0: path.map(s + u, 1.4425 + 0.30 * (0.045 - v) + up + 0.0010 * cos(u * 21), v + u * 0.05)
+    U, V = [w * (k / 10 - 0.5) for k in range(11)], [0.004 + 0.0125 * k for k in range(6)]
+    for i in range(10):
+        for j in range(5):
+            top = [m(U[i], V[j]), m(U[i + 1], V[j]), m(U[i + 1], V[j + 1]), m(U[i], V[j + 1])]
+            b.face(top, "paper")
+            b.face([m(*q, -0.0011) for q in ((U[i], V[j]), (U[i], V[j + 1]), (U[i + 1], V[j + 1]), (U[i + 1], V[j]))], "paper")
+    for i in range(10):
+        b.face([m(U[i], V[5]), m(U[i + 1], V[5]), m(U[i + 1], V[5], -0.0011), m(U[i], V[5], -0.0011)], "paper")
+    for u in (U[0], U[-1]):
+        for j in range(5):
+            b.face([m(u, V[j]), m(u, V[j + 1]), m(u, V[j + 1], -0.0011), m(u, V[j], -0.0011)], "paper")
+
+
 def lettering(b, path, text, s0, s1, z, high, mat="bronze", out=0.055, stroke=0.12, thick=0.030):
-    """Cut-out capitals standing just off the wall, spaced to fill s0 to s1."""
+    """Cut-out capitals standing just off the wall, spaced to fill s0 to s1. Small ones, cast in one piece with their plate, have no pins."""
     wide = [GLYPHS[c][0] * high if c != " " else 0.45 * high for c in text]
     gap = (s1 - s0 - sum(wide)) / (len(text) - 1)
     s = s0
@@ -337,7 +420,7 @@ def lettering(b, path, text, s0, s1, z, high, mat="bronze", out=0.055, stroke=0.
             shape = affinity.translate(affinity.scale(shape, high, high, origin=(0, 0)), s, z)
             b.panel(path, shape, out, out - thick, mat, mat, mat, mat)
             x0, y0, x1, y1 = shape.bounds
-            for q in (y0 + high * 0.2, y1 - high * 0.2):
+            for q in (y0 + high * 0.2, y1 - high * 0.2) if high > 0.1 else ():
                 hit = [p for p in kit.pieces(shape.intersection(box(x0 - 1, q - 0.01, x1 + 1, q + 0.01)))]
                 for p in hit[:2]:
                     b.tube([path.map(p.centroid.x, q, out - 0.02), path.map(p.centroid.x, q, -0.02)], 0.006, mat, 6)
@@ -802,15 +885,9 @@ def shopfronts(o):
         doors(o, INNER, s, FL, w, 3.15, 2 if w > 1.12 else 1, 2.25, -0.16, "glass", "door", opened={0: 78} if k in (0, 4) else None)
         around(trims, INNER, s, FL, w, 3.15, 0.16, 0.035, "frame", foot=True)
         trims.block(INNER, s - w / 2 + 0.002, s + w / 2 - 0.002, 0.0, FL + 0.012, 0.02, -0.49, "marble")
-    # Hatched on sheet A beside the post office door: the letter box, a bronze plate with two slots.
+    # Sheet A hatches a box in two halves, about a metre long, in the wall beside the post office door. It has no label: we read it as the letter box.
     c = inE(40.75)
-    plate = rect(c, 1.02, 0.78, 0.62)
-    wood.panel(INNER, plate.difference(unary_union([rect(c - 0.18, 1.44, 0.26, 0.035), rect(c + 0.18, 1.44, 0.26, 0.035)])), 0.045, -0.01, "bronze", "bronze", "bronze", "bronze")
-    for q in (-0.18, 0.18):
-        wood.panel(INNER, rect(c + q, 1.435, 0.30, 0.045), 0.012, 0.008, "iron", "iron", "iron", "iron")
-        wood.profile(INNER, [(0.043, 1.475), (0.075, 1.465), (0.078, 1.472), (0.046, 1.492)], "bronze", c + q - 0.15, c + q + 0.15)
-        wood.panel(INNER, rect(c + q, 1.08, 0.30, 0.28), 0.052, 0.04, "bronze", "bronze", "bronze", "bronze")
-        wood.panel(INNER, disc(c + q + 0.10, 1.22, 0.014, 14), 0.058, 0.05, "brass", "brass", "brass", "brass")
+    letterbox(o["post"], INNER, c)
     around(trims, INNER, c, 1.02, 0.78, 0.62, 0.08, 0.03, "slabs")
     # Skirting of the portico between the doors.
     gaps = sorted((s - w / 2 - 0.16, s + w / 2 + 0.16) for s, w, _ in entries)
@@ -1215,7 +1292,7 @@ def build(key="townhall"):
     scene.collection.children.link(group)
     mats = palette()
     names = dict(walls=("Walls", 0.010), trims=("Frames, strings and copings", 0.005), wood=("Joinery", 0.0025), panes=("Glazing", 0), iron=("Metalwork", 0),
-                 floors=("Floors and roofs", 0.004), inner=("Interior", 0.003))
+                 floors=("Floors and roofs", 0.004), inner=("Interior", 0.003), post=("Post office letter box", 0.0008))
     o = {k: Body(n, group, b) for k, (n, b) in names.items()}
     o.update({"wing": Body("Lost • Seaward wing", group, 0.005), "wing wood": Body("Lost • Seaward wing, joinery", group, 0.0025), "wing glass": Body("Lost • Seaward wing, glazing", group)})
     main(o, mats)
@@ -1225,6 +1302,8 @@ def build(key="townhall"):
         lettering(sign, WEST_BLOCK, "FASCIO", 27.12 - WEND, 29.38 - WEND, 6.52, 0.40)
         rods(sign, WEST_BLOCK, 26.56 - WEND, 6.52, 8.18, 0.58)
     wing(o)
+    import survey                                         # it brings every height down by a twentieth. Round locks must stay round, so the letter box is made taller first
+    o["post"].v = [(x, y, 1.33 + (z - 1.33) / survey.townhall(0, 0, 1)[2]) for x, y, z in o["post"].v]
     for b in o.values():
         b.v = [(x, y, z + LIFT) for x, y, z in b.v]
     made = [b.make(mats) for b in o.values()]

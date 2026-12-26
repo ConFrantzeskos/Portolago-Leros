@@ -30,7 +30,7 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.
 
-**Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading. The balcony that turns the corner of the wing, and its door, come from photographs of the 1930s.
+**Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading. The balcony that turns the corner of the wing, and its door, come from photographs of the 1930s. The plan hatches a box in two halves in the wall beside the post office door. We read it as the letter box. Letters and printed matter had slots of their own in Italian post offices of those years, as at Ferrara (Angiolo Mazzoni, 1927–29). The plate, its locks and the envelope are ours.
 
 ## Chiesa di San Francesco
 
@@ -92,7 +92,7 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Rests on.** An aerial photograph of the 1930s, from which the camera position and the building corners were worked out to about a metre. One photograph shows the street, another the seafront, and a third the shop called Al Sovrano dei Profumi. We have found no drawings.
 
-**Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours. The awnings on the east side follow the air photograph for their places and their reach. Their cloth and colour are ours.
+**Inferred.** Every front those photographs do not show, along with the joinery, the colours, the goods in the windows and all the rooms. The trades come from memory, and the lettering of most signs is ours. The awnings on the east side follow the air photograph for their places and their reach. Their cloth and colour are ours. So is the odd leaf caught in the angle of a kerb, since no photograph is sharp enough to show one.
 
 ## Casa del Balilla
 

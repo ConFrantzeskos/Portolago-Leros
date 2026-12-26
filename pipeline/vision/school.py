@@ -240,7 +240,7 @@ def hallway(b, iron, wood, floors):
 
 def upstairs(b, wood, mats):
     """First-floor walls from Tav. 2, and the oratory fitted out from the 1:20 altar sheet."""
-    mats.update(floorboard=M.boards("Predella boards"), walnut=M.boards("Walnut", hexa="6b4527", rough=0.34),
+    mats.update(floorboard=M.boards("Predella boards"), walnut=bright.veneer("Walnut", "76522f", 0.34), **{"walnut long": bright.veneer("Walnut, along the board", "76522f", 0.34, lying=True)},
                 silver=M.paint("White metal", "c9c8c4", 0.22, 1.0), icaro=M.paint("Icaro tile glaze", "2d5f86", 0.12),
                 icarus=M.paint("Icaro tile ground", "efe9da", 0.12), linen=M.plaster("Altar linen", "f3efe6", 0.95, 0.25, 0),
                 wax=M.paint("Candle wax", "f1e8cf", 0.4), brass=M.paint("Brass", "a88746", 0.3, 0.9))
@@ -307,17 +307,23 @@ def upstairs(b, wood, mats):
     panel = Polygon(side).buffer(0).difference(Polygon(flower.exterior))
     for row in range(3):
         for x0 in (40.02, 42.55):
-            y0, wide = 7.02 - 0.98 * row, 1.95
+            # Preserve the footprint [y0 - .80, y0 + .02]. Seat towards
+            # the altar (small y), kneeler behind the back (large y).
+            start, wide = 7.02 - 0.98 * row - 0.80, 1.95
             for x in (x0, x0 + wide):
-                run = Path.poly([(x, y0 + 0.02), (x, y0 - 0.98)])
+                run = Path.poly([(x, start), (x, start + 1.0)])
                 b.panel(run, affinity.translate(panel, 0, f), 0.016, -0.016, "walnut", "walnut", "walnut", "walnut")
-            b.cube(x0, y0 - 0.36, f + 0.41, x0 + wide, y0 + 0.02, f + 0.435, "walnut")
-            b.slab(box(x0, y0 - 0.79, x0 + wide, y0 - 0.595), f + 0.205, f + 0.232, "walnut")
-            seat = Path.poly([(x0, y0), (x0 + wide, y0)])
-            for lo, hi in ((0.50, 0.60), (0.66, 0.78)):
-                d = -(0.355 + 0.075 * (lo - 0.41) / 0.45)
-                b.profile(seat, [(-d * -1 - 0.0, f + lo), (d - 0.0, f + lo), (d - 0.02, f + hi), (d - 0.04, f + hi), (d - 0.022, f + lo)][1:], "walnut")
-            b.cube(x0 - 0.02, y0 - 0.565, f + 0.85, x0 + wide + 0.02, y0 - 0.38, f + 0.872, "walnut")
+            b.cube(x0 - .016, start + .02, f + .41, x0 + wide + .016, start + .32, f + .435, "walnut long")
+            # Every board uses the same stations as the two end panels.
+            # kit.Path runs along +x, so a positive station is negative depth.
+            seat = Path.poly([(x0, start), (x0 + wide, start)])
+            def board(points):
+                b.profile(seat, [(-station, f + h) for station, h in points], "walnut long")
+            board([(.790, .198), (.600, .228), (.600, .250), (.790, .220)])
+            for lo, hi in ((.50, .60), (.66, .78)):
+                a, c1 = (.320 + .070 * (z - .410) / .455 for z in (lo, hi))
+                board([(a + .026, lo), (a + .004, lo), (c1 + .004, hi), (c1 + .026, hi)])
+            board([(.565, .837), (.390, .862), (.390, .884), (.565, .859)])
     b.tube([(c, 5.9, top), (c, 5.9, f + 2.75)], 0.006, "brass", 6)
     b.turned(c, 5.9, [(0, f + 2.4)] + [(0.16 * sin(pi * k / 12), f + 2.56 - 0.16 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.05, f + 2.73), (0, f + 2.74)], "milk", 28)
 

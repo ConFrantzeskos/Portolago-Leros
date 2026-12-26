@@ -177,8 +177,9 @@ def doorset(h, path, t, s, w, z0, high, angle=0.0, mat="door", out=False, key=Tr
     b.panel(path, box(a - 0.002, z0, c + 0.002, z0 + high + 0.002).difference(box(a + j, z0 - 1, c - j, z0 + high - j)), d1 + 0.001, d0 - 0.001, mat, mat, mat, mat)
     faces = [(d0, -1)] + ([(d1, 1)] if t < 0.2 else [])
     for d, way in faces:                                                                     # a flat architrave with a half-round along its outer edge
-        whole, inner = box(a - 0.074, z0, c + 0.074, z0 + high + 0.074), box(a + 0.012, z0 - 1, c - 0.012, z0 + high - 0.012)
-        for shape, up in ((whole.difference(inner), 0.015), (whole.difference(box(a - 0.052, z0 - 1, c + 0.052, z0 + high + 0.052)), 0.026), (whole.difference(box(a - 0.067, z0 - 1, c + 0.067, z0 + high + 0.067)), 0.020)):
+        inner = box(a + 0.012, z0 - 1, c - 0.012, z0 + high - 0.012)
+        whole, low, mid = (box(a - e, z0, c + e, z0 + high + e) for e in (0.0740, 0.0730, 0.0735))      # no two edges in one plane, or shadows break up along them
+        for shape, up in ((low.difference(inner), 0.015), (mid.difference(box(a - 0.052, z0 - 1, c + 0.052, z0 + high + 0.052)), 0.026), (whole.difference(box(a - 0.067, z0 - 1, c + 0.067, z0 + high + 0.067)), 0.020)):
             lo, hi = sorted((d, d + way * up))
             b.panel(path, shape, hi, lo, "lining", "lining", "lining", "lining")
     tall = min(high - j, 2.10)
@@ -835,8 +836,8 @@ def north(h, r, T, L):
     partition(h, (18.80, 6.98), (18.80, 10.52), z, L, 0.10, (), "inside_b", "inside_d")
     h.inner.slab(box(14.92, 6.98, 15.22, 7.15), z, L, "inside")                                    # the thickened corner of the lobby
     # Hall: an opening 1.94 m wide to the corridor, between two piers
-    path = Path.poly([(16.18, 5.40), (18.80, 5.40)])
-    h.inner.wall(path, 0.40, z, L, [rect(16.334 + 0.968 - 16.18, z, 1.936, 2.60)], face="inside", back="inside", reveal="inside")
+    path = Path.poly([(16.18, 5.398), (18.80, 5.398)])                                             # two millimetres proud of the outer wall's end, which stands in the same place
+    h.inner.wall(path, 0.404, z, L, [rect(16.334 + 0.968 - 16.18, z, 1.936, 2.60)], face="inside", back="inside", reveal="inside")
     partition(h, (18.80, 3.40), (18.80, 5.795), z, T, 0.40, [(1.21, 0.90, 2.60, how(86, -1, True))], "inside_a", "inside")
     partition(h, (18.78, 5.40), (21.82, 5.40), z, T, 0.40, [(2.36, 0.80, 2.60, how(0, -1, True))], "inside_a", "inside")
     partition(h, (22.20, 4.40), (22.20, 8.32), z, [(0, T), (1.40, T), (1.40, L), (3.92, L)], 0.40, [(1.97, 0.80, 2.60, how(72, 1, True))], "inside", "inside")

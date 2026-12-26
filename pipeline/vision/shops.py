@@ -150,8 +150,35 @@ class Store:
 
     def coat(self, x, y, z, long, mat):
         """A coat on a hanger, seen from its side or its front."""
-        self.turned(x, y, z - 0.06 - long, [(0.185, 0.0), (0.195, 0.25 * long), (0.200, 0.70 * long), (0.205, 0.90 * long), (0.12, 0.98 * long), (0.03, long)], mat, 1, 20, 1, 0.17)
-        self.rod([(x, y, z - 0.07), (x, y, z), (x, y + 0.01, z + 0.02)], 0.0025, "chrome", 5)
+        # Thin flannel over wood, cut away below the buttons. The rail runs along y.
+        phase = 79 * long
+        with self.at(x, y, 0.025 * sin(phase)):
+            self.rod([(0, 0, z - 0.095), (0, 0, z + 0.038), (0.021, 0, z + 0.042),
+                      (0.026, 0, z + 0.013)], 0.0024, "chrome", 6)
+            self.rod([(-0.17, 0, z - 0.125), (0, 0, z - 0.064), (0.17, 0, z - 0.125)], 0.009, "bent")
+            top = z - 0.061
+            def cloth(t, u, side):
+                w = np.interp(t, (0, .055, .14, .48, .83, 1), (.052, .184, .186, .15, .174, .185))
+                fold = .007 * sin(14*u + phase + 2*t) + .004 * sin(19*u + phase - 2*t)
+                return (w*u + .017*t*sin(phase), side*(.027 + fold) + .004*t*sin(7*t+phase),
+                        top - t*long + .013*t**4*sin(7*u+phase))
+            ts = (0, .055, .087, .14, .24, .37, .48, .61, .74, .83, .945, 1)
+            us = np.linspace(-1, 1, 19)
+            n = len(us)*2
+            rings = [cloth(t, u, side) for t in ts for side in (-1, 1) for u in us*(-side)]
+            self.add(rings, [(j, j+n, j-i+(i+1)%n+n, j-i+(i+1)%n) for j in range(len(rings)-n)
+                             for i in (j%n,)] + [tuple(range(n))], mat, True)
+            for side in (-1, 1):
+                # Sleeve seam, hanging cuff and narrow lapel.
+                end = min(.82, long*.87)
+                self.rod([(side*u, -.005, top-d) for u,d in ((.14,.068),(.193,.096),(.194,.23),
+                          (.185,.36),(.202,end-.1),(.207,end))], (.019,.034,.036,.032,.031,.032), mat, 12)
+                self.rod([(side*.207,-.005,top-end), (side*.207,-.005,top-end+.008)], .0325, mat, 12)
+                for vs in [[(.018,.01),(.074,.012),(.106,.118),(.065,.109)],
+                           [(.018,.018),(.12,.128),(.013,.382),(.004,.32)]]:
+                    self.add([(side*u,-.038,top-d) for u,d in vs], [(0,1,2,3)], mat, False)
+            for d in (.39,.473,.556):
+                self.ball(.006, -.034, top-d, .007, "dark")
 
     def ball(self, x, y, z, r, mat, flat=1.0, long=1.0, turn=0.0):
         p = []
@@ -203,12 +230,54 @@ def basket(st, x, y, z, r, k, fruit):
             st.ball(x + ring * k * cos(a), y + ring * k * sin(a), z + (up + r.uniform(-0.006, 0.006)) * k, 0.037 * k * r.uniform(0.9, 1.1), fruit if not isinstance(fruit, tuple) else r.choice(fruit), 0.95)
 
 
+def loaf(st, x, y, z, turn, kind="round"):
+    """Hand formed, flat where it met the oven floor. Three kinds that any Italian baker had: a round loaf of about a kilo slashed crosswise, a long one slashed
+    on the slant, and a small one with a single cut. Each slash is an actual dip in the crust, and paler, as it is where the dough opened last."""
+    r = random.Random(str((round(x, 3), round(y, 3), round(z, 3), kind)))
+    rx, ry, high = {"round": (0.122, 0.116, 0.098), "long": (0.126, 0.050, 0.066), "small": (0.064, 0.044, 0.050)}[kind]
+    rx, ry, high = rx * r.uniform(0.92, 1.06), ry * r.uniform(0.94, 1.08), high * r.uniform(0.88, 1.10)
+    phase, tilt, bend = r.random() * 6, r.uniform(0.22, 0.38), r.uniform(-0.09, 0.09)
+    n, m = 48, 71 if kind != "small" else 41
+    t, a = np.meshgrid(np.linspace(-1.52, 1.52, m), np.arange(n) * 2 * pi / n, indexing="ij")
+    u, v, h = np.sin(t), np.cos(t) * np.cos(a), np.cos(t) * np.sin(a)
+    if kind == "round":
+        k = r.uniform(-0.5, 0.5)
+        lines = [np.abs((u * cos(k + q) + v * sin(k + q)) - c) for q in (0, pi / 2) for c in (r.uniform(-0.06, 0.06),)]
+    elif kind == "long":
+        lines = [np.abs(u - tilt * v - c) for c in np.linspace(-0.62, 0.62, r.choice((4, 5))) + r.uniform(-0.03, 0.03)]
+    else:
+        lines = [np.abs(v - r.uniform(-0.1, 0.1)) + np.maximum(0, np.abs(u) - 0.6)]
+    broad = {"round": 0.050, "long": 0.055, "small": 0.12}[kind]
+    cut = np.exp(-(np.min(lines, axis=0) / broad) ** 2) * np.clip(h * 2.2 - 0.5, 0, 1)
+    lump = 0.020 * np.sin(5 * u + 3 * v + phase) + 0.012 * np.sin(11 * u - 7 * v + 2 * phase)
+    p = np.stack((rx * u * (1 + lump), ry * v * (1 + 1.5 * lump) + bend * rx * (u * u - 0.4), high * np.maximum(0, 0.24 + 0.76 * h + lump * np.clip(h * 3, 0, 1) - 0.13 * cut)), -1).reshape(-1, 3)
+    with st.at(x, y, turn):
+        start = len(st.m)
+        st.add(p + (0, 0, z), [(j, j - i + (i + 1) % n, j - i + (i + 1) % n + n, j + n) for j in range(len(p) - n)
+               for i in (j % n,)] + [tuple(range(n))[::-1], tuple(range(len(p) - n, len(p)))], r.choice(("crust", "crust", "crust", "rye")), True)
+        if "crumb" not in st.slots:
+            st.slots.append("crumb")
+        for j in np.flatnonzero((cut[1:] + cut[:-1]) * 0.5 > 0.55):
+            st.m[start + j] = st.slots.index("crumb")
+
+
 def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
     """Stand goods side by side along a shelf."""
     x = x0
     while True:
         k = r.choice(kinds)
-        wide = {"bottle": 0.037, "flask": 0.066, "jar": 0.054, "tin": 0.045, "loaf": 0.066, "cheese": 0.137, "box": 0.075, "can": 0.085, "bread": 0.15, **WIDE}[k]
+        if k == "bread":        # bread is baked by the trayful: a run of one kind close together, then a run of another, the long ones end to the front
+            kind = r.choice(("round", "round", "long", "small"))
+            half = {"round": 0.133, "long": 0.060, "small": 0.049}[kind]
+            for _ in range({"round": r.randint(2, 4), "long": r.randint(3, 6), "small": r.randint(4, 8)}[kind]):
+                if x + 2 * half > x1:
+                    return
+                for back in ((0.0,) if kind != "small" else (-0.055, 0.060)):
+                    loaf(st, x + half, y + back + r.uniform(-0.010, 0.010), z, (pi / 2 if kind != "round" else 0) + r.gauss(0, 0.05 if kind != "round" else 1.5), kind)
+                x += 2 * half + r.uniform(0.001, 0.010)
+            x += r.uniform(0.03, 0.16)
+            continue
+        wide = {"bottle": 0.037, "flask": 0.066, "jar": 0.054, "tin": 0.045, "loaf": 0.066, "cheese": 0.137, "box": 0.075, "can": 0.085, **WIDE}[k]
         if x + 2 * wide > x1:
             return
         c, q = x + wide, y + r.uniform(-0.012, 0.012)
@@ -233,8 +302,6 @@ def row(st, r, x0, x1, y, z, kinds, gap=(0.012, 0.05)):
         elif k == "cheese":
             for i in range(r.randint(1, 3)):
                 st.turned(c + r.uniform(-0.01, 0.01), q, z + 0.085 * i, CHEESE, r.choice(("rind", "cheese")), 1, 24)
-        elif k == "bread":
-            st.ball(c, q, z + 0.05, 0.072, "bread", 0.70, 2.0, r.uniform(-0.2, 0.2))
         elif k == "box":
             tall = r.choice((0.10, 0.16, 0.2))
             st.box(c - 0.07, c + 0.07, q - 0.05, q + 0.05, z, z + tall, r.choice(("red", "cream", "card", "blue")))
@@ -298,17 +365,20 @@ def paints():
         veneer=R.veneer("Shop walnut", "9a7048"), maple=R.veneer("Shop maple", "d6b386"), lacquer=lit("green lacquer", "6f9080", rough=0.12), black=lit("black glass", "17181b", rough=0.05),
         marble=R.marble("Shop marble"), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
         brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.02, metal=1.0),
-        bent=R.veneer("Shop bentwood", "8a5a34", 0.28), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
+        bent=R.veneer("Shop bentwood", "755539", 0.34), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
         lettering=lit("lettering", "24443c", rough=0.3), enamel=lit("enamel", "eeebe1", rough=0.16),
         # Goods.
         green=lit("bottle green", "33704a", rough=0.05), brown=lit("bottle brown", "7a4a22", rough=0.05), clear=glass("pale", "dbe8e0"), blue2=glass("blue", "8fb7cf"), rose2=glass("rose", "e6b7a8"),
         olive=lit("jar olive", "7c7a3c", rough=0.12), amber=glass("amber", "e2ae5a"), straw=M.pebbles("Shop straw", "cfb173", "967a44", 60, 0.5), wicker=M.pebbles("Shop wicker", "b8935a", "775a34", 45, 0.5),
         tin=lit("tin", "b4b6b1", rough=0.30, metal=0.9), red=lit("label red", "a3352a", rough=0.40), cream=lit("cream lacquer", "ece2c8", rough=0.25), white=lit("white enamel", "f2efe6", rough=0.14),
         blue=lit("sugar paper", "4a6a92", rough=0.75), green2=lit("label green", "4f7a5c", rough=0.45), rose=lit("rose paper", "d9a596", rough=0.6), card=lit("card", "b89c74", rough=0.85),
+        crust=M.crust("Shop crust", "a9794a", "7c5230"),
+        rye=M.crust("Shop rye", "7d5b3c", "573c27", 0.8),
+        crumb=M.crust("Shop crust, opened", "c49a68", "b08150", 0.3),
         rind=lit("rind", "b58a45", rough=0.55), cheese=lit("cheese", "e3cd94", rough=0.5), bread=lit("bread", "bd8245", rough=0.75), salami=lit("salami skin", "8f4a3c", rough=0.6), ham=lit("ham", "b87f58", rough=0.55),
         **M.produce("Shop"), sack=lit("sack", "b8a279", rough=0.95), bean=M.pebbles("Shop beans", "ddcfa8", "b09967", 60, 0.5),
         jug=lit("water jug", "c07d55", rough=0.85), hoop=lit("hoop", "3b3a38", rough=0.5, metal=0.8), ice=lit("ice", "d9e8ea", rough=0.06), dark=lit("dark", "26231f", rough=0.6),
-        print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), navy=lit("navy cloth", "2f3a50", rough=0.95), grey=lit("grey cloth", "87898a", rough=0.95), brown2=lit("brown cloth", "6d5140", rough=0.95), leather=lit("leather", "7a4a2c", rough=0.30))
+        print=labels.material(), cloth=lit("curtain", "eee7d6", rough=0.95), navy=M.suiting("Shop navy serge", "20262f"), coal=M.suiting("Shop charcoal flannel", "333333", 0.16), loden=M.suiting("Shop loden", "3e4132", 0.10), grey=M.suiting("Shop grey flannel", "72706b", 0.18), brown2=M.suiting("Shop brown tweed", "4c3e32", 0.26), silk=M.suiting("Shop tie silk", "4d2024", 0.05, sheen=0.6, rough=0.5), silk2=M.suiting("Shop tie silk, blue", "26303f", 0.05, sheen=0.6, rough=0.5), leather=lit("leather", "7a4a2c", rough=0.30))
     KEPT.clear()
     KEPT.update({k: m.name for k, m in out.items()})
     return out
@@ -416,7 +486,7 @@ def torso(st, x, y, z, coat, high=0.62):
         up = np.linspace(0.27, 0.605, 14)
         gape = np.interp(up, (0.27, 0.605), (0.001, 0.047))
         patch(up, -gape - 0.01, gape + 0.01, 0.0015, "cloth", False)
-        patch(up[4:], np.interp(up[4:], (0.36, 0.57, 0.605), (-0.024, -0.013, -0.017)), np.interp(up[4:], (0.36, 0.57, 0.605), (0.024, 0.013, 0.017)), 0.006, "blue" if coat == "brown2" else "red")
+        patch(up[4:], np.interp(up[4:], (0.36, 0.57, 0.605), (-0.024, -0.013, -0.017)), np.interp(up[4:], (0.36, 0.57, 0.605), (0.024, 0.013, 0.017)), 0.006, "silk2" if coat == "brown2" else "silk")
         for k in (-1, 1):
             low = np.array([0.255, 0.30, 0.35, 0.40, 0.44, 0.462, 0.468])
             patch(low, k * np.interp(low, up, gape), k * (np.interp(low, up, gape) + np.array([0.004, 0.028, 0.045, 0.058, 0.068, 0.073, 0.045])), 0.0075, coat)
@@ -469,7 +539,7 @@ def item(st, r, k, c, q, z):
             st.soft(c - 0.135 + d, c + 0.135 + d, q - 0.10, q + 0.10, z + 0.032 * i, z + 0.032 * i + 0.030, r.choice(("white", "cream", "blue", "cloth", "grey", "rose")))
     elif k == "bolt":
         for i in range(r.randint(1, 3)):
-            t = r.choice(("navy", "grey", "brown2", "cream", "green2", "grey"))
+            t = r.choice(("navy", "grey", "brown2", "cream", "loden", "coal"))
             st.soft(c - 0.30, c + 0.30, q - 0.09, q + 0.09, z + 0.078 * i, z + 0.078 * i + 0.074, t, 0.03)
     elif k == "pan":
         t = r.choice(("white", "blue", "white", "cream"))
@@ -518,9 +588,19 @@ def fitment(st, r, long, high, finish, goods, sign, trade, drawers=False):
     else:
         for i in range(n):
             a, b = long * i / n, long * (i + 1) / n
-            st.box(a + 0.004, b - 0.004, -0.458, -0.44, 0.10, 0.83, finish)
             h = a + 0.05 if i % 2 else b - 0.05
-            st.rod([(h, -0.462, 0.62), (h, -0.485, 0.62), (h, -0.485, 0.76), (h, -0.462, 0.76)], 0.006, pull)
+            if finish in ("veneer", "black"):
+                st.box(a + 0.004, b - 0.004, -0.458, -0.44, 0.10, 0.83, finish)
+                st.rod([(h, -0.462, 0.62), (h, -0.485, 0.62), (h, -0.485, 0.76), (h, -0.462, 0.76)], 0.006, pull)
+                continue
+            # Painted doors are framed, with a panel set back in them and a turned knob. A flush white door with a bar on it is a kitchen of today.
+            u, v, w = a + 0.004, b - 0.004, 0.058
+            st.box(u + 0.01, v - 0.01, -0.4475, -0.44, 0.11, 0.82, finish)
+            for q in ((u, u + w, 0.10, 0.83), (v - w, v, 0.10, 0.83), (u + w - 0.0005, v - w + 0.0005, 0.10, 0.10 + 1.35 * w), (u + w - 0.0005, v - w + 0.0005, 0.83 - w, 0.83)):
+                st.box(q[0], q[1], -0.460, -0.441, q[2], q[3], finish)
+            h = a + 0.034 if i % 2 else b - 0.034
+            st.rod([(h, -0.460, 0.60), (h, -0.474, 0.60)], 0.005, "dark")
+            st.rod([(h, -0.474, 0.60), (h, -0.480, 0.60), (h, -0.490, 0.60), (h, -0.494, 0.60)], 0.0135, "dark", 16)
     st.box(-0.01, long + 0.01, -0.47, -0.002, 0.84, 0.87, "marble" if finish in ("white", "cream") else "dark" if finish == "black" else finish)
     back = "mirror" if trade in ("mescita", "profumi", "barbiere") else "cream"
     st.box(0.0, long, -0.012, -0.002, 0.87, top, back)
@@ -634,7 +714,7 @@ def lump(st, x, y, z, size, look, r, long=1.0, tip=0.0, flat=1.0, eye="stalk"):
 
 def head(st, r, x, y, z, size, looks):
     """A lettuce: whorls of cupped leaves with frilled edges, tight in the middle and open outside."""
-    m, n = 6, 9
+    m, n = 10, 15
     u, w = np.meshgrid(np.linspace(0, 1, m), np.linspace(-1, 1, n), indexing="ij")
     lean, tilt = r.uniform(0, 2 * pi), r.uniform(0.0, 0.5)
     q = np.array(Matrix.Rotation(lean, 3, "Z") @ Matrix.Rotation(tilt, 3, "X"))
@@ -728,12 +808,35 @@ def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
     for i in range(4):   # the floor of the crate
         a = y - deep / 2 + 0.012 + i * (deep - 0.024) / 4
         st.box(x - wide / 2 + 0.012, x + wide / 2 - 0.012, a, a + (deep - 0.024) / 4 - 0.006, z + 0.001, z + 0.008, "deal")
+    # Measure each rotated head, including stalks, in the frame of the crate.
+    # A nominal radius misses the stem and the outer leaves. Translate the whole
+    # head together, preserving the gaps, outline and rung of the wooden box.
+    c, s = 1., 0.
+    ox, oy = x, y
+    for tx, ty, co, si in reversed(st.frames):
+        ox, oy = tx + co*ox - si*oy, ty + si*ox + co*oy
+        c, s = c*co - s*si, c*si + s*co
+    turn = np.array([[c, -s], [s, c]])
+    def settle(first, bottom=False):
+        parts = st.v[first:]
+        points = np.concatenate(parts)
+        uv = (points[:,:2] - (ox, oy)) @ turn
+        low, high = uv.min(axis=0), uv.max(axis=0)
+        bound = np.array([wide, deep]) * .5
+        limit = bound - (.032, .010)
+        shift = np.clip(np.zeros(2), -limit-low, limit-high) @ turn.T
+        dz = z + st.lift + .008 - points[:,2].min()
+        for part in parts:
+            part[:,:2] += shift
+            part[:,2] += dz if bottom else max(0., dz)
     if fruit == "greens":
         size = 0.105
         n, m = max(2, round(wide / 0.165)), max(1, round(deep / 0.17))
         for i in range(n):
             for j in range(m):
-                head(st, r, x + (i + 0.5) * wide / n - wide / 2 + r.uniform(-0.012, 0.012), y + (j + 0.5) * deep / m - deep / 2 + r.uniform(-0.012, 0.012), z + 0.075 + r.uniform(-0.01, 0.015), size * r.uniform(0.9, 1.1), ("leaf", "leaf2"))
+                first = len(st.v)
+                head(st, r, x + (i + 0.5) * wide / n - wide / 2 + r.uniform(-0.012, 0.012), y + (j + 0.5) * deep / m - deep / 2 + r.uniform(-0.012, 0.012), z + 0.075 + r.uniform(-0.01, 0.015), size * r.uniform(0.78, .89), ("leaf", "leaf2"))
+                settle(first)
         return
     size, long, tip, flat = FRUIT[fruit]
     step = size * (1.93 if long < 1.1 else 2.12)
@@ -745,10 +848,12 @@ def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
                     continue
                 cx, cy = x + (i - (n - 1) / 2 + 0.25 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005), y + (j - (m - 1) / 2 + 0.2 * (-1) ** h * (h < 2)) * step + r.uniform(-0.005, 0.005)
                 at = cx, cy, z + 0.010 + size + h * size * 1.38 + r.uniform(-0.004, 0.004), size * r.uniform(0.90, 1.08)
+                first = len(st.v)
                 if fruit == "artichoke":
                     artichoke(st, r, *at)
                 else:
                     lump(st, *at, fruit, r, long, tip, flat, None if fruit == "potato" else "stalk")
+                settle(first, h == 0)
 
 
 def shell(st, x0, x1, y0, y1, z, top, dado):
@@ -942,14 +1047,18 @@ def furnish(st, r, kind, x0, x1, y1, z, top, windows, sign=True, y0=0.06):
             for i in range(2 if deep > 3.4 else 1):
                 for j, h in enumerate((0.30, 0.62, 0.94)):
                     yy = y0 + 1.25 + 0.62 * i
-                    st.box(right - 0.98 + 0.31 * j, right - 0.67 + 0.31 * j, yy - 0.30, yy + 0.30, 0, h, "deal")
+                    n = round(h / 0.105)                       # the stand: planks nailed to a frame, with a hair of dark between them
+                    for b in range(n):
+                        st.box(right - 0.98 + 0.31 * j, right - 0.67 + 0.31 * j, yy - 0.30, yy + 0.30, h * b / n, h * (b + 1) / n - 0.003, "deal")
+                    st.box(right - 0.976 + 0.31 * j, right - 0.674 + 0.31 * j, yy - 0.296, yy + 0.296, 0.0, h - 0.004, "dark")
                     with st.at(right - 0.825 + 0.31 * j, yy, pi / 2):
                         crate(st, r, 0, 0, h, ("greens", "orange", "potato", "artichoke", "lemon", "onion")[(j + 3 * i) % 6], 0.56, 0.30)
         elif kind in ("abbigliamento", "sartoria"):
             st.rod([(right - 0.05, y0 + 0.95, 1.72), (right - 0.42, y0 + 0.95, 1.72), (right - 0.42, y1 - (0.75 if side else 1.7), 1.72), (right - 0.05, y1 - (0.75 if side else 1.7), 1.72)], 0.012, "chrome", 10)
             for q in np.arange(y0 + 1.05, y1 - (0.85 if side else 1.8), 0.095):
-                m, l = r.choice(("navy", "grey", "brown2", "cream", "green2", "grey")), r.uniform(0.78, 1.05)
-                st.coat(right - 0.42, q, 1.70, l, m)
+                m, l = r.choice(("navy", "coal", "brown2", "cream", "navy", "grey", "loden")), r.uniform(0.78, 1.05)     # sober cloth; naval blue and summer white in a naval town
+                if l < 0.94:
+                    st.coat(right - 0.42, q, 1.70, l, m)
             if kind == "sartoria" and deep > 3.0:
                 torso(st, (x0 + x1) / 2 + 0.35, y0 + 1.55, 0, "navy", 0.80)
         elif kind in ("calzolaio", "modista", "profumi", "merceria", "tabacchi"):

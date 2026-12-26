@@ -814,7 +814,8 @@ def eased(points, reach=7.0, n=6):
 def footings(field, group, mats, plans, paving=None, step=0.5):
     """Carry the edge of every plot, terrace and garden wall down to the pavement where the street has fallen away from it, as a builder would.
     paving is a tree of the streets as laid, which can lie lower than the ground beside them."""
-    b, made = Body("Footings", group, 0.004), 0
+    # No rounded edges: along strips a finger wide and eighteen metres long they tear, and leave a black gash beside the wall.
+    b, made = Body("Footings", group, 0), 0
     for plan, level in plans:
         for q in getattr(plan, "geoms", [plan]):
             if q.is_empty:
@@ -2056,6 +2057,8 @@ def build(names):
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
     before = set(bpy.data.objects)
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
+    import litter
+    litter.strew(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, list(bpy.data.objects), group, sow)
     harbour(group)
     if "barracks" in sites:
         drill.drain(Matrix(sites["barracks"]["matrix"]), group)

@@ -1,0 +1,15 @@
+# Camera
+
+- **It stands where a person, a tripod, a boat or a crane could stand.** Never inside a wall, a tree or a shutter. A little under eye height, 1.4 to 1.6 m, for most pictures.
+- **Uprights are upright.** Look up by shifting the lens, not by tilting it, unless the tilt is what the picture is about.
+- Lenses from 24 to 85 mm on a full frame. Under 24 mm only in a small room, and then nothing round near the edge.
+- **Something near, something far.** A hero picture has a foreground of its own, built to be looked at: the edge of a table, a railing, a leaf's shadow. An empty floor in front of a building was one of the things that gave us away.
+- Focus where a photographer would put it. Outdoors by day nearly all is sharp.
+- **One idea to a picture.** If you can't say in one sentence what it shows, move.
+- The camera, the sea, the wind, flags, boats and cars move. Walks go at the pace of somebody who is looking. Grand shots start and end slowly. No shake is added.
+- Don't move a camera that has a source: a view that repeats an old photograph stays where that photographer stood.
+- Finished pictures are 3840 wide, finished clips likewise (`rounds.md` has the settings). A draft is never shown as finished.
+
+## What makes a set
+
+Each building gets its front, one side at a slant, one detail that you could touch, and one room, at the hour that suits it. No two pictures side by side with the same lens, height and light.
