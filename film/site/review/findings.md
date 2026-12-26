@@ -67,6 +67,30 @@ Claude, **the bent trunk gives the picture away before the earth does**. Keep th
 
 In the wider view the mast finishes within ten pixels of the top, bare. B6 describes the badge and the model notes describe a separate white flag with a red cross. `dress.py` supplies the latter. Test that version with the whole staff in frame before judging the wider picture. On the card keep the crop that matches the print.
 
+## Town · second set, weakest to strongest
+
+The first **ten to remake** run from *barracks-parade* to *regina-hall*. **Best ten**, in order, are *lago-38*, *lago-24*, *regina-passage*, *regina-card*, *lago-23*, *regina-hall*, *cinema-foyer*, *hotel-salone*, *townhall-council* and *regina-front*. Five overlap in a batch of fifteen. I judged the JPEGs at their supplied 960–1130 px and in crops. The barracks backgrounds look like modelling studies. I rated what would happen if these frames reached the page.
+
+|No.|Proof|Fault and fix|Confidence|
+|---|---|---|---|
+|107|[Barracks · parade](pictures/round-2/town/barracks-parade.jpg)|Everything beyond x540 is empty down to a dead straight horizon at y300. The building reads as a model on card. Keep this camera for the match, then include the perimeter and distant slope to give the parade ground a limit. The wall's stage of completion depends on the date. Leave the occasion undecided.|High|
+|108|[Barracks · quarter](pictures/round-2/town/barracks-quarter.jpg)|The plane runs off into sky at left. Across the near plinth on the right every boss looks pressed from the same soft mould. Carry the ground through to the quay. Break the faces of the stones with planes cut back to a crisp margin, preserving the coursing. The low light on the window hoods is worth keeping.|High|
+|109|[Customs](pictures/round-2/town/customs-front.jpg)|An angular patch of dirt with flowers swallows the edge of the landing under the principal entrance at x335–680. The centred bench makes this the eye's destination. Continue the paving to the road with one unbroken lip. Check the grade of the apron against the road before applying the planting mask.|High|
+|105|[Hospital · card](pictures/round-2/town/hospital-card.jpg)|The tree appears to be holding up the step. See the fork above.|High|
+|106|[Hospital · front](pictures/round-2/town/hospital-front.jpg)|Shape the shallow beds against the stones and test the mast with cloth. See above.|High|
+|110|[Regina · front](pictures/round-2/town/regina-front.jpg)|The steps disappear into the bright slope and one staff runs out of the frame. Give the lower risers the side light of the card. `pictures.py` uses this oblique view for “seen straight on” at `index.html` 284. Pick `frontal` for that promise, or say “The entrance to the Caserma Regina from across the square.”|High|
+|111|[Council](pictures/round-2/town/townhall-council.jpg)|Two chair backs stack up at x630. The clipped disc lamp and white opening steal the eye from the green table. Move across until the spare chair separates. Give the lamp room, expose for the doorway and let the shaft of light run across a single open folder. Check the chair joints in 89.|High|
+|112|[Hotel · salone](pictures/round-2/town/hotel-salone.jpg)|The sofa filling the lower right has the reflective square edges of a cabinet. Turn the view to show where the pad meets the frame. If upholstered, soften those corners and add a tension seam. Leave the uneven light in the two curtains. It is the best evidence for a real room.|Medium|
+|113|[Cinema · foyer](pictures/round-2/town/cinema-foyer.jpg)|At x570 y245 the rail changes from a broad cap to a thin diagonal that disappears into the ceiling. **64** the landing is improved. Take a half step across to reveal a little of the upper flight and the depth of that return. Keep a clean line of floor beyond the rug. Lose the slice of motor car through the first pane.|Medium|
+|114|[Regina · hall](pictures/round-2/town/regina-hall.jpg)|The bench looks as though it blocks the open door. On plan there is 100 mm clear before the reveal. It is the viewpoint. Move until the right leg clears the jamb and lose the clipped globe at the top. Keep the window reflection breaking over the tiles.|High|
+|115|[23 · promenade](pictures/round-2/town/lago-23.jpg)|**62** the lamp clears CASA LITTORIA in this proof. The right edge now holds a single wheel at x949. Move the parked car clear for the full six seconds. Check the sign again at the last frame and at the four-second page selection. The shadows of the posts carry the shot.|High on still|
+|116|[Regina · card](pictures/round-2/town/regina-card.jpg)|**61** the new five-bay wing, deep reveals and curved return convince. The left-hand sill at about x210 is y325 here and y395 on the 959 × 640 print. The right-hand flag is reduced to a red fleck at the very top. Give this plate the print's 3:2 gate and recover about 65 px above at this width before changing the lens. Judge the street line again then.|High|
+|117|[Regina · passage](pictures/round-2/town/regina-passage.jpg)|The centre row of white discs joins up with the light above the end door. Let the last lamps fall into shade, break the reflection at one threshold and preserve the ordered paving. Show this still only if the moving passage is absent from the spread.|Medium|
+|118|[24 · cinema](pictures/round-2/town/lago-24.jpg)|**67** a little sky now separates the drum from the frame, about 17 px. The car still loses its nose on the left. Test the framing at seconds 0 and 9, with the hotel balcony visible throughout the caption. Move the car further into the square or well outside the picture. Keep the warm lit slot above the canopy.|High on still|
+|119|[38 · passage](pictures/round-2/town/lago-38.jpg)|The strongest frame. The light from the near left room is a blank white blade. Hold a trace of the return in that light. Keep moving past the open door while the words end. Four quiet seconds would let the viewer see the floor change in the next pool of light.|Medium|
+
+**38 · wording for Claude and Antigravity.** F119 is a single local account. The second sentence in all three versions of the caption leaves the date outside the attribution. The Greek fragment quoted in the ledger says nothing about a year by itself. Pending the desk's B7 check I would use “According to a local historian, the Caserma Regina has housed people continuously since 1936.” If the year does not belong to that account, drop “since 1936”. Keep the source audible or on screen once.
+
 ## For the next build
 
 ### 50 · Naval avenue module ready for a lighting test — high on geometry
@@ -117,4 +141,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The hospital comparison is ready for Claude. Next are the remaining thirteen town views and the ranking.
+All 22 new proofs have been reviewed. Next are the browser checks on the new build and the moving flag cache.
