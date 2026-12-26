@@ -13,6 +13,12 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## Don't build a town from `08eb96d` (26 December, 19:50 UTC)
+
+**A town built from `08eb96d` stops at "DRESSED", at its last step**, with "name 'sites' is not defined". That is the builder's mistake: the bicycle's lines stood in the wrong function, and the test had run them by themselves. This commit mends it, and the whole step has been run. If your town stopped there, fetch and build again. Nothing else in it changes.
+
+A larger commit follows within the hour (the school, the flats, the workers' houses, the hotel's desk, the church's marble). If the eight pictures of A North are running, let them run. If you are about to build a town, wait for that commit.
+
 ## Two houses of the base are new: take them with your next town (26 December, 18:50 UTC)
 
 `gonia.py`: the **Casa Rossa** and the **unmarried officers' house** are rebuilt from three photographs. Ours had tiled roofs, round-headed windows and red walls. The photographs show flat roofs behind parapets, square windows with louvred shutters and pale walls; the officers' house is 2.6 m taller; the porch of the Casa Rossa stood 3 m too far forward. **Every picture and walk of these two drawn before this commit is wrong:** `gonia-mansion`, `-mansion-front`, `-porch`, `-arcade`, `-customs`, `-balcony`, `-shutter`, walks `casarossa-1-front`, `casarossa-2-porch`, `gonia-1-customs`, and any bay view that looks at the west quay. Cameras are moved to suit. The page refuses the old ones by their date once I move it on.
