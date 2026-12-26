@@ -736,8 +736,8 @@ def north(h, r, T, L):
     h.inner.slab(box(14.92, 6.98, 15.22, 7.15), z, L, "inside")                                    # the thickened corner of the lobby
     # Hall: an opening 1.94 m wide to the corridor, between two piers
     path = Path.poly([(16.18, 5.40), (18.80, 5.40)])
-    h.inner.wall(path, 0.40, z, L, [rect(16.33 + 0.97 - 16.18, z, 1.94, 2.60)], face="inside", back="inside", reveal="inside")
-    partition(h, (18.80, 3.40), (18.80, 5.80), z, T, 0.40, [(1.21, 0.90, 2.60, how(86, -1, True))], "inside_a", "inside")
+    h.inner.wall(path, 0.40, z, L, [rect(16.334 + 0.968 - 16.18, z, 1.936, 2.60)], face="inside", back="inside", reveal="inside")
+    partition(h, (18.80, 3.40), (18.80, 5.795), z, T, 0.40, [(1.21, 0.90, 2.60, how(86, -1, True))], "inside_a", "inside")
     partition(h, (18.78, 5.40), (21.82, 5.40), z, T, 0.40, [(2.36, 0.80, 2.60, how(0, -1, True))], "inside_a", "inside")
     partition(h, (22.20, 4.40), (22.20, 8.32), z, [(0, T), (1.40, T), (1.40, L), (3.92, L)], 0.40, [(1.97, 0.80, 2.60, how(72, 1, True))], "inside", "inside")
     h.inner.slab(box(21.7985, 6.95, 21.80, 10.5), z, L, "inside_b")
@@ -769,7 +769,7 @@ def north(h, r, T, L):
     gear(h, r, A(24.28, 0), 1.60, 3.00, 1.30, (A(24.28, 0),), "pair", 1, True, 0.17, "linen", 9, 0.15, d, 0.985)
     gear(h, r, A(11.98, 5.4), 1.80, 2.00, 1.30, (A(11.98, 5.4),), "pair", 1, True, 0.17, "linen", 7, 0.20, d, 0.14)
     gear(h, r, A(14.50, 5.4), 1.60, 1.20, 1.50, (A(14.50, 5.4),), "none", -1, True, glass=d)
-    gear(h, r, A(23.76, 8.7), 1.60, 0.80, 1.30, (), "pair", 1, True, 0.17, "check", 4, 0.20, d, 0.02)
+    gear(h, r, A(23.76, 8.7), 1.60, 0.80, 1.30, (), "left", 1, True, 0.17, "check", 4, 0.20, d, 0.02)
     gear(h, r, A(19.62, 10.9), 1.60, 1.40, 1.30, (A(19.62, 10.9),), "pair", 1, True, 0.17, "linen", 6, 0.22, d, 0.12)
     gear(h, r, A(16.27, 10.9), 1.60, 1.40, 1.30, (), "pair", -1, True, 0.17, "linen", 6, 0.22, d, 0.12)
     gear(h, r, A(11.98, 10.7), 1.60, 2.00, 1.30, (A(11.98, 10.7),), "pair", 1, True, 0.17, "linen", 7, 0.20, d, 0.14)
@@ -882,5 +882,5 @@ def furnish(h, z, T, L):
     h.table(12.3, 4.45, z, 0.7, 0.7, round_=True, mat="joinery", high=0.72)
     h.chair(11.65, 4.50, z, -80, "joinery", "joinery")
     h.chair(13.0, 4.40, z, 100, "joinery", "joinery")
-    for x, y, q in ((15.95, 4.98, 0.15), (16.35, 0.41, 0.105), (18.14, 3.16, 0.17), (10.1, 5.08, 0.17)):
+    for x, y, q in ((15.74, 4.98, 0.15), (16.35, 0.41, 0.105), (18.14, 3.16, 0.17), (10.1, 5.08, 0.17)):
         h.pot(x, y, z - 0.004, q)

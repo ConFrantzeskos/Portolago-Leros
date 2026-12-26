@@ -31,6 +31,7 @@ Your mends 12 to 15 are in the repository from this commit: the radio's cloth, t
    *It draws each view once with 8192 samples, which is the truth, and then with eleven settings, and writes `out/trial/trial.md` with seconds and errors, and a sheet of crops in shuffled order. If it takes more than half an hour, give it `best=4096`. Then:*
    *- **The first two rows** are one picture with its noise removed on the chip and on the processor. If they differ by more than a shade, say so at once with the picture: every finished picture so far then needs a second look, `lago-04` with its dead straight line first.*
    *- **Choose the fastest row whose crops you cannot tell from the truth without looking at the key**, draw the heroes with it, and write in your report which it was and why. If all of them can be told, use 2048 samples. No setting is chosen because it is quicker if anyone can see it.*
+   *Your fixes 19 (mirror, pot, piers, curtain, the strips over the door joints, exposures and four cameras) are in the repository from this commit, word for word, so drop your own copy of them before you merge. The heap of earth at the plot's corner, (33.4, −4.5), is with me and is not worth waiting for.*
    3. The eight heroes, finished: `scale=2 samples=1024` for `an-front an-porch an-yard an-hall an-living an-kitchen an-bedroom an-bath`. Look at each at full size, all over.
    4. The other sixteen at 1920, `samples=512`.
    5. **Hand them over.** Put JPGs (quality 92; heroes full size, the rest 1920 wide) in `out/a-north/`. Codex, once it works on this Mac, pushes them. If it is not here when the first hero is done, push them yourself, and only them: a new branch `m5/pictures`, made from this one, with the files in `film/site/review/pictures/a-north/`. This lifts the rule against pushing for that one branch and those files, and only if git on this Mac can already push without a new login. If it asks for one, leave it and say so.
@@ -40,9 +41,9 @@ Your mends 12 to 15 are in the repository from this commit: the radio's cloth, t
 3. **The page's pictures, finished:** `farm.py town/town.blend final photos scale=2 samples=1024`. **Start as soon as the story's drafts are good; don't wait for the last draft of the last building.** Leave it running. Pack `final` over the drafts every half dozen.
 4. **The island views, finished**, all but `parteni-hill`. Fetch before you start: `parteni` has its mines moved in this commit. The owner saw that they stood across the branch line, and was right.
 5. **The raid's rough cut**, B and B2 in the section on the raid below.
-6. **Every walk at the draft setting**, for its faults in movement: `farm.py town/town.blend out walks`, then `film`.
-7. **The raid in full**, step C, once the rough cut has been answered here.
-8. Then the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
+6. **Every walk at the draft setting** is struck off, and so are 7 and 8, for now. The owner wants an agreed storyline, storyboard and script for every film first ([films.md](../../film/site/review/films.md)): Antigravity writes, Codex draws the boards, the owner approves. The shots will change, so drawing them now is work thrown away. **What takes their place on the chip:** more of the page's photographs, then Codex's boards and rough cuts when it asks for them. It may use this machine for them after A North.
+7. *On hold:* **the raid in full**, step C. Only the five shots that the page takes a still from are wanted, finished: `lago-02 lago-05 lago-33 lago-35 raid-04` (`ALIVE` in `film/site/pictures.py`). If one picture of each is quicker than the clip, make the one picture.
+8. *On hold:* the finished walks and the film, `scale=2 dense=2 samples=512`, by night and by day, until a commit says otherwise.
 
 ### The other lane: Unreal, and whatever needs no chip
 

@@ -68,9 +68,9 @@ Read every Italian and Greek line on the page and in the captions as an educated
 
 For each building, compare what the drawings in Martinoli and Perotti, *Architettura coloniale italiana nel Dodecaneso 1912–1943* (1999, free to read at byterfly.eu), and any other plan you find say about length, width, height, storeys and bays with what `pipeline/vision/<building>.py` builds. One row a measurement: drawing, model, difference, page. Anything over three per cent or half a metre goes at the top of `evidence/README.md`.
 
-### 6. `writing.md`: the words
+### 6. The words. Everything is to be written again
 
-Read the whole page aloud, so to speak. The voice is that of someone who knows the place well and is talking to a friend: plain, sure, specific, British spelling, short on adjectives, with no slogans. Propose better lines where a sentence is dull, vague, over-dressed or could have been written about anywhere. Give the line as it is and the line as you would have it. Facts come from the evidence, never from the wish for a better sentence.
+**[style.md](style.md) is the guide, and it stands in place of the paragraph that used to be here.** You are the writer of the page and of the films, not their proof-reader. The task, the order and the form are at the top of [answers.md](answers.md) under 26 December, 15:00 UTC. The films are in [films.md](films.md).
 
 ### 7. `letters/`: requests to archives
 

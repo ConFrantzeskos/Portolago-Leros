@@ -518,6 +518,15 @@ class Home:
                 self.swing(path, a, each - 0.004, d, -free, turned[k], z + 0.012, high, **how)
             else:
                 self.leaf(path, a + 0.002, a + each - 0.002, z + 0.012, high - 0.002, d, free=free, **how)
+        # Rebates: a strip over each joint, outside, or daylight shows between the leaves and beside them
+        shut = [k for k in range(leaves) if not turned.get(k)]
+        for k in shut:
+            a = start + k * each
+            for q, by in ((a, k > 0 and k - 1 in shut), (a + each, k < leaves - 1)):
+                if by and q > a:
+                    continue                                      # the next leaf lays the strip they share
+                b.block(path, q - 0.012, q + 0.012, z + 0.012, high, d + 0.034, d + 0.0215, mat)
+            b.block(path, a, a + each, high - 0.012, high + 0.012, d + 0.034, d + 0.0215, mat)
         self.floors.block(path, s - w / 2, s + w / 2, z - 0.05, z + 0.008, 0.035, -run.t - 0.01, "chip")
         if trim == "band":
             self.surround(path, box(s - w / 2, z - 0.02, s + w / 2, z + h), 0.13, 0.045)
@@ -1914,17 +1923,17 @@ VIEWS = {
     "an-yard-3": dict(site="villa-03", at=(28.6, 9.6, 0.4), to=(27.0, 0.0, 1.0), lens=28, **PM),
     "an-hall": dict(site="villa-03", at=(16.62, 6.70, 2.12), to=(17.75, 3.4, 1.80), lens=18, trim=1.1, **AM),
     "an-hall-2": dict(site="villa-03", at=(18.95, 6.38, 2.1), to=(13.5, 6.18, 1.95), lens=20, trim=0.5, **AM),
-    "an-hall-3": dict(site="villa-03", at=(13.85, 6.40, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.2, **AM),
-    "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.7, **AM),
-    "an-living-2": dict(site="villa-03", at=(19.15, 5.08, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=1.0, **AM),
+    "an-hall-3": dict(site="villa-03", at=(14.33, 6.30, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.8, **AM),
+    "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.3, **AM),
+    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=0.5, **AM),
     "an-living-3": dict(site="villa-03", at=(25.95, 4.1, 2.12), to=(20.4, 0.7, 1.65), lens=22, trim=1.5, **AM),
-    "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.5, **PM),
-    "an-kitchen-2": dict(site="villa-03", at=(22.45, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=1.5, **PM),
+    "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.3, **PM),
+    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=0.6, **PM),
     "an-kitchen-3": dict(site="villa-03", at=(24.6, 7.95, 2.12), to=(22.9, 4.9, 1.70), lens=20, trim=1.5, **PM),
     "an-bedroom": dict(site="villa-03", at=(13.22, 6.52, 2.12), to=(9.9, 9.0, 1.35), lens=18, trim=1.3, **PM),
     "an-bedroom-2": dict(site="villa-03", at=(9.75, 10.0, 2.12), to=(13.2, 7.0, 1.60), lens=20, trim=1.3, **PM),
-    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=1.3, **PM),
-    "an-bath": dict(site="villa-03", at=(13.85, 8.52, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=1.4, **PM),
+    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=0.9, **PM),
+    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=1.4, **PM),
     "an-bath-2": dict(site="villa-03", at=(13.75, 10.3, 2.10), to=(15.0, 8.5, 1.30), lens=17, trim=1.5, **PM),
     "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=1.3, **PM),
     # Type A.1, villa-01
