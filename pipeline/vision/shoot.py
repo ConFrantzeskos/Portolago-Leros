@@ -309,6 +309,28 @@ MOVES = ((r"Date palm (leaflets|dead|ribs|stalks)|Palm Leaf|Palm Phoenix • (bl
          (r"^Meadow|^grass_|^dandelion|^weed_|^nettle|^flower_|[Ff]lower|Geranium leaf", 3), (r"awning canvas", 4), (r"^Boat ", 5), (r"^Gum (bark|limb|twig)", 6))
 
 
+class Lost(SystemExit):
+    """The graphics chip has lost part of the town. Only a new process brings it back, so this ends the run, and farm.py is started again."""
+
+
+def whole(a, name, folder):
+    """In a long run on a Mac short of memory the hills turned perfectly black and stayed so for every picture after. Of 19 such pictures the
+    worst had 2.3 per cent of black points and six had 0.01 to 0.09. The most in a sound one was 0.004, in the gap under a floor.
+    The first time, end the process. In a new one a little black is taken as real, and more than 0.1 per cent is a failure."""
+    share = float((a[..., :3].max(-1) <= 0).mean())
+    if share > 6e-5:
+        note = Path(folder) / "lost.json"
+        seen = json.loads(note.read_text()) if note.exists() else {}
+        seen[name] = seen.get(name, 0) + 1
+        note.write_text(json.dumps(seen))
+        print(f"LOST {name} {100 * share:.3f}% of it is black, time {seen[name]}", flush=True)
+        if seen[name] < 2:
+            raise Lost(75)
+        if share > 0.001:
+            raise RuntimeError(f"{100 * share:.2f}% of {name} is perfectly black in a new process too")
+    return a
+
+
 def mark(materials):
     """Number the materials that move in the wind. Do it before the first picture."""
     for m in materials:
@@ -358,6 +380,7 @@ def moving_one(scene, sites, name, spec, out):
         if not light_file.exists():
             r.filepath = str(light_file.with_suffix(".part.exr"))
             draw(scene)
+            whole(read(light_file.with_suffix(".part.exr")), f"{name} {i:02d}", out)
             os.replace(light_file.with_suffix(".part.exr"), light_file)
         focus(o, {})
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.

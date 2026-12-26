@@ -19,6 +19,8 @@ LATER = {
                               "story-lepida story-promenade story-arcade",                                                               # the sky beside a low sun; the hotel portico's ceiling
     "2026-12-26T20:04+00:00": "school-* story-school palazzine-* story-flats workers-* story-door-worker "         # the school's colours, drum and arches; white frames; ribbed stair guards
                               "hotel-lobby hotel-desk church-altar church-rail church-nave church-entrance",                                 # the reception desk; the church's marble
+    "2026-12-26T20:56+00:00": "market-* story-ring ring-1938 ring-1943-* ring-1948 "      # the stalls laid out, the court's columns cream, two props gone
+                              "cinema-foyer customs-arms customs-avenue customs-front villas-*",                                             # the walnut rail; the maiolica; geraniums, mirrors, lamps off by day
 }
 
 # The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.

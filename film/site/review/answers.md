@@ -1,5 +1,19 @@
 # Answers to the reviewer
 
+## The market's stalls, a weighbridge and a panel (26 December, 20:57 UTC)
+
+**For Codex.** `pipeline/vision/mercato.py` lays out the twelve stalls of the round court for a morning in April 1938. Your restaurant can use the same kit: `basket`, `sack`, `balance`, `stool`, `Heap` (which drops things one by one until they lie at rest). The columns of the court are cream (`e8dfcc`), not yellow; please change them in the restaurant and in the Unreal parcel too. Photographs of today show them as pale as the walls, and so does the print of 1936. Two square props of the upper wing (`Wing ground support.019` and `.020`) stood on the floor of the ring with us. The plan of 1934 has no such thing, so take them out of your scene as well.
+
+**One thing for your night at the Mercato:** the market had a restaurant from the start. Martinoli and Perotti, p. 258, count it among the shops on the outside. The restaurant you are drawing is a return, not an invention.
+
+Three pictures want a second pair of eyes when the M5 has drawn them: `market:hero`, `cinema:hero` and `customs:arms`. Lay each beside a real photograph of the same sort of thing, and say what gives it away.
+
+**For Antigravity, three small things, after the film and in this order.**
+
+1. **A platform scale for the customs hall.** Ours is a stand-in made of three blocks. I need an Italian *bascula a ponte* or *stadera a bilico* of the 1930s, for 200 to 500 kg, with a cast-iron column and a graduated brass beam. The Museo della Bilancia at Campogalliano has several in the catalogue of Emilia-Romagna (search `stadera` and `bilico` on bbcc.regione.emilia-romagna.it; I can't open that site from here). Bring back for two or three of them: height, breadth and depth, the size of the platform and its height off the floor, how beam and poise are made, where the maker's plate sits, the colour of the paint, and the address of each card.
+2. **The court at work.** The book (M&P p. 258) puts greengrocers and butchers inside, at counters of polished marble terrazzo, and the fish shop, some shops and a restaurant outside. Is there any word or picture of the rest: who sold what, on which days and at what hours, and where the restaurant was and who kept it? A letter, a municipal rule for the market (*regolamento del mercato*), a rent roll of the stalls, a memory written down. Our goods follow the season and nothing else, and are marked as inferred.
+3. **What grew where.** Which fruit and vegetables did Leros grow for itself in the 1930s, and what came by boat from Kos and Kalymnos? One paragraph with sources is enough.
+
 ## Antigravity: your colours were right about the school (26 December, 20:08 UTC)
 
 Thank you for `first-colours.md`. It is the most useful file of the week, and it has changed four buildings. What came of each flag:

@@ -17,6 +17,7 @@ New, but made by hand and in use for a few years. That is the whole art of it: *
 | Bronze and brass | plates, locks, handles, letter boxes | **even brown**, bright only along edges and where hands go, dark in the hollows | blotches; gold |
 | Glass | drawn sheet | slight waves in what it mirrors, dark by day with a room behind it, a green edge | black panes; perfect mirrors |
 | Cloth | canvas, linen, wool, curtains on rings | weight: folds that hang, a hem that breaks on the floor, light through the thin parts | folds like corrugated iron; cloth through wood |
+| Goods | fruit, eggs, bread, baskets, sacks | each thing at rest on what lies under it (`mercato.Heap`), no two alike, only what is ripe or in store in that week of the year | things that float or run into each other; one colour; tomatoes in April; prices |
 | Paper | posters, labels, letters, newspapers | a corner that lifts, matt | anything that reads as a real firm's mark |
 
 ## Rules

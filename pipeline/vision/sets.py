@@ -246,19 +246,8 @@ def ring(scene, matrix):
         shops.crate(shelf, r, 0, 0, 0, kind)
         shelf.put()
 
-    # 1938: a market morning.
+    # 1938: a market morning. What lies on the stalls is in mercato.py.
     c, k = year("lago-14")
-    x, y, t = round_wall(251, 12.45)
-    fruit(k, "lemon", x, y, TOP, t)
-    x, y, t = round_wall(248.4, 12.40)
-    fruit(k, "orange", x, y, TOP, t + 6)
-    x, y, t = round_wall(279.0, 12.3)
-    fruit(k, "greens", x, y, TOP - 0.05, t)
-    x, y, t = round_wall(281.4, 12.3)
-    fruit(k, "onion", x, y, TOP - 0.05, t - 4)
-    o = k.object("Set • 1938")
-    c.objects.link(o)
-    o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
     lay(c, "1938", kinds(life.bicycle(False, "1b1c1d", 37, 12, None)), home @ at(x, y, FLOOR, t))
 

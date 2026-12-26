@@ -756,11 +756,25 @@ def crust(name, one, two, flour=1.0):
     return t.mat
 
 
+def artichoke(name, low, high):
+    """The scales of an artichoke: a dull green bloom, flushed with violet in soft patches."""
+    t = Tree(name)
+    g, at = t.add("ShaderNodeNewGeometry"), t.place()
+    own, flush, fine = g.outputs["Random Per Island"], t.noise(at, 26.0, 4, 0.55), t.noise(at, 260.0, 3, 0.6)
+    colour = t.mix(t.mix(srgb("5b6d36"), srgb("76854a"), own), t.mix(srgb("524048"), srgb("66545a"), own), t.ramp(flush.outputs[0], low, high))
+    colour = t.mix(colour, t.mix((0.86, 0.86, 0.84, 1), (1.10, 1.10, 1.08, 1), fine.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.58)
+    s.inputs["Subsurface Weight"].default_value, s.inputs["Subsurface Radius"].default_value, s.inputs["Subsurface Scale"].default_value = 0.08, (0.6, 0.8, 0.2), 0.003
+    t.links.new(colour, s.inputs["Base Color"])
+    t.link(t.bump(fine.outputs[0], 0.25, 0.0008), s.inputs["Normal"])
+    return t.mat
+
+
 def produce(tag):
     """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
-    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dcb63a", "e8cf5c", 0.42, 0.40), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
+    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dfae2c", "e8c44a", 0.40, 0.45), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
                 onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
-                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=fruit(tag + " artichoke", "6f7f4c", "8c9763", 0.55, 0.3), choke2=fruit(tag + " artichoke, violet", "766a5c", "8a7a78", 0.55, 0.3), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
+                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=artichoke(tag + " artichoke", 0.52, 0.74), choke2=artichoke(tag + " artichoke, violet", 0.44, 0.68), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 
 
 def water(name="Sea"):

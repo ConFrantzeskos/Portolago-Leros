@@ -128,19 +128,11 @@ def one(scene, spec, t, width, samples, to):
     shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None, stops)
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
-    # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture
-    # has had more than 0.007 per cent of such points, and the bad ones had over two per cent.
-    for turn in range(2):
-        shoot.draw(scene)
-        a = shoot.read(exr)
-        exr.unlink()
-        far().unlink(missing_ok=True)
-        black = float((a[..., :3] == 0).all(-1).mean())
-        if black < 0.001:
-            break
-        print(f"BLACK {spec['name']} {black:.1%}, turn {turn + 1}", flush=True)
-    else:
-        raise RuntimeError(f"{black:.1%} of the picture is perfectly black: close Blender and start again")
+    shoot.draw(scene)
+    a = shoot.read(exr)
+    exr.unlink()
+    far().unlink(missing_ok=True)
+    shoot.whole(a, f"{spec['name']}@{t}", to.parent.parent)
     np.savez_compressed(to.with_suffix(".npz"), rgb=a.astype(np.float16))
     return a
 
@@ -375,6 +367,11 @@ def main():
                 note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s{' as a room' if spec.get('seen') == 'room' else ''}")
                 note(out, checked(Path(f"{to}.png"), np.load(f"{to}.npz")["rgb"], spec))
             made += 1
+        except shoot.Lost:
+            note(out, f"LOST {kind} {name}: part of the town went black. Start again")
+            if clips.run:
+                clips.run.wait()
+            raise
         except Exception as e:
             note(out, f"FAILED {kind} {name} {e!r}")
             failed.append(f"{kind} {name}")

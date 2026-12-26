@@ -20,7 +20,7 @@ This module also holds the parts shared by palazzine.py and workers.py.
 """
 
 import random
-from math import atan2, cos, degrees, hypot, pi, radians, sin
+from math import atan2, cos, degrees, exp, hypot, pi, radians, sin
 
 import bpy
 from mathutils import Vector
@@ -125,6 +125,7 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         rug=cloth("Rug field", "8c3f31", 0.0),
         rug_edge=cloth("Rug border", "d9c79c", 0.0),
         oak=bright.veneer("Oiled oak", "a88459", 0.40),
+        oak_along=bright.veneer("Oiled oak along", "a88459", 0.40, True),
         walnut=bright.veneer("Walnut furniture", "84583a", 0.28),
         brass=M.paint("Brass", "a88746", 0.3, 0.9),
         milk=M.paint("Opal shade", "f4f0e4", 0.18),
@@ -743,8 +744,9 @@ class Home:
                 b.turned(0, 0, [(0, high), (w / 2 - 0.01, high), (w / 2, high - 0.012), (w / 2 - 0.015, high - 0.032), (0, high - 0.032)], mat, 48)
                 b.turned(0, 0, [(0.30, 0), (0.30, 0.03), (0.07, 0.07), (0.055, 0.35), (0.075, high - 0.10), (0.20, high - 0.032)], mat, 24)
             else:
-                b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, mat)
-                b.cube(-w / 2 + 0.05, -d / 2 + 0.05, high - 0.12, w / 2 - 0.05, d / 2 - 0.05, high - 0.0301, mat)
+                top = "oak_along" if mat == "oak" else mat                # the grain of the top and its rail runs along the table, on the edges too
+                b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, top)
+                b.cube(-w / 2 + 0.05, -d / 2 + 0.05, high - 0.12, w / 2 - 0.05, d / 2 - 0.05, high - 0.0301, top)
                 for i in (-1, 1):
                     for j in (-1, 1):
                         cx, cy = i * (w / 2 - 0.075), j * (d / 2 - 0.075)
@@ -1046,29 +1048,52 @@ class Home:
         f.turned(x, y, [(0, z), (r * 0.66, z), (r * 0.92, z + h * 0.82), (r * 1.06, z + h * 0.82), (r * 1.08, z + h), (r * 0.94, z + h), (r * 0.88, z + h * 0.86), (0, z + h * 0.86)], "pot", 28)
         if not plant:
             return
-        rnd, top = self.rnd, z + h * 0.86
+        # A zonal geranium: round leaves of nine shallow lobes, notched where the stalk joins, and flowers of five petals in a ball on a long stalk
+        rnd, top, foot = self.rnd, z + h * 0.86, Vector((x, y, z + h * 0.86))
         for _ in range(int(90 + 260 * r)):
             a, e, q = rnd.uniform(0, 2 * pi), rnd.uniform(0.05, 1.45), rnd.uniform(0.55, 1.0)
-            reach = r * 1.65 * q
-            cx, cy, cz = x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)
-            s = r * rnd.uniform(0.16, 0.30)
-            n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5))
-            u = n.orthogonal().normalized()
-            v = n.cross(u).normalized()
-            c0 = Vector((cx, cy, cz))
-            rim = [c0 + (u * cos(2 * pi * k / 7) + v * sin(2 * pi * k / 7)) * s * (1 if k else 0.55) + n.normalized() * s * 0.22 for k in range(7)]
-            for k in range(7):
-                self.green.face([c0, rim[k], rim[(k + 1) % 7]], "leaf")
+            reach, s = r * 1.65 * q, r * rnd.uniform(0.17, 0.31)
+            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)))
+            n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5)).normalized()
+            u = (c - foot) - n * (c - foot).dot(n)                    # from the stalk to the leaf's tip
+            u = (u if u.length > 1e-4 else n.orthogonal()).normalized()
+            v, wave, cup = n.cross(u), rnd.uniform(0, 2 * pi), rnd.uniform(0.10, 0.28)
+            rows = []
+            for part in (0.5, 1.0):
+                rows.append([])
+                for k in range(36):
+                    t = -pi + 2 * pi * (k + 0.5) / 36
+                    d = part * s * (1 + part * 0.055 * cos(9 * t)) * (1 - 0.72 * exp(-((pi - abs(t)) / 0.30) ** 2))
+                    up = s * (cup * part ** 2 + 0.045 * part ** 2 * cos(9 * t) + 0.07 * part ** 2 * sin(2 * t + wave))
+                    rows[-1].append(c + u * d * cos(t) + v * d * sin(t) + n * up)
+            for k in range(35):                                       # open between the last and the first: the notch
+                self.green.face([c, rows[0][k], rows[0][k + 1]], "leaf")
+                self.green.face([rows[0][k], rows[1][k], rows[1][k + 1], rows[0][k + 1]], "leaf")
+            low = foot + Vector((c.x - x, c.y - y, 0)) * 0.25
+            self.green.tube([low, low.lerp(c, 0.55) + Vector((0, 0, -0.06 * reach)), c - n * 0.0008], 0.0011, "leaf", 4)
         for _ in range(rnd.randint(4, 9)):
             a, e = rnd.uniform(0, 2 * pi), rnd.uniform(0.4, 1.4)
             reach = r * 1.95
-            cx, cy, cz = x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)
-            self.green.tube([(x + 0.3 * (cx - x), y + 0.3 * (cy - y), top + 0.02), (cx, cy, cz)], 0.0022, "leaf", 4)
-            for _ in range(16):
-                p = Vector((cx, cy, cz)) + Vector([rnd.gauss(0, r * 0.10) for _ in range(3)])
-                s = r * 0.075
-                w = [Vector([rnd.uniform(-1, 1) for _ in range(3)]) * s for _ in range(3)]
-                self.green.face([p + q for q in w], "petal")
+            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)))
+            self.green.tube([(x + 0.3 * (c.x - x), y + 0.3 * (c.y - y), top + 0.02), tuple(foot.lerp(c, 0.6) + Vector((0, 0, 0.012))), tuple(c)], 0.0017, "leaf", 6)
+            many, ball, turn = rnd.randint(16, 24), r * rnd.uniform(0.15, 0.20), rnd.uniform(0, 2 * pi)
+            for i in range(many):                                     # spread evenly over the ball, but for its underside
+                high = 1 - 1.62 * (i + 0.5) / many
+                w = turn + i * 2.39996
+                d = (Vector((cos(w) * (1 - high * high) ** 0.5, sin(w) * (1 - high * high) ** 0.5, high)) + Vector([rnd.uniform(-0.13, 0.13) for _ in range(3)])).normalized()
+                if rnd.random() < 0.14:                               # some have dropped, or are not out yet
+                    continue
+                m = c + d * ball * rnd.uniform(0.74, 1.14)
+                self.green.tube([tuple(c), tuple(m)], 0.0005, "leaf", 3)
+                u, size, spin = d.orthogonal().normalized(), r * rnd.uniform(0.070, 0.090), rnd.uniform(0, 2 * pi)
+                v, back = d.cross(u), rnd.uniform(0.02, 0.35)
+                for k in range(5):
+                    f = spin + 2 * pi * k / 5
+                    along, over = u * cos(f) + v * sin(f), v * cos(f) - u * sin(f)
+                    at = lambda g, o: m + (along * g + over * o + d * (0.30 * g - (0.30 + back) * g * g)) * size
+                    self.green.face([m, at(0.45, -0.26), at(0.80, -0.36), at(1.0, -0.17)], "petal")
+                    self.green.face([m, at(1.0, -0.17), at(1.05, 0), at(1.0, 0.17)], "petal")
+                    self.green.face([m, at(1.0, 0.17), at(0.80, 0.36), at(0.45, 0.26)], "petal")
 
     # Gardens --------------------------------------------------------------------
     def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence", foot=-0.15, pitch=0.235):

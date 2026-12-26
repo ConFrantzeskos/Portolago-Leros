@@ -280,7 +280,7 @@ def palette():
         china=M.paint("White china", "f3f1ea", 0.12),
         bottle=M.paint("Green bottle", "20382a", 0.08),
         amber=M.paint("Amber bottle", "6a3a14", 0.08),
-        mirror=M.paint("Mirror", "e8ebea", 0.02, 1.0),
+        mirror=M.paint("Mirror", "e8ebea", 0.0, 1.0),
         glass=M.glass(),
         blocks=blockglass("Glass block"),
         roof=M.roofing("Roof screed"),

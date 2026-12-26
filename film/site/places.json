@@ -38,6 +38,7 @@
       "map": {"x": 683, "y": 326, "pin": [-56, -22], "pinSmall": [-26, -16]},
       "stills": [
         {"view": "square", "alt": "The clock tower and its brick arches seen across the west square"},
+        {"view": "hero", "alt": "A stall in the round court on an April morning, brass scales and lemons before the garden and its palms"},
         {"view": "air", "alt": "The whole market from above, with the round opening in its roof"},
         {"view": "north-east", "alt": "The market across a clipped hedge, from the place where a photographer stood in 1936"},
         {"view": "court", "alt": "The round court and its ring of sixteen columns"},
@@ -79,6 +80,7 @@
       "map": {"x": 710, "y": 382, "pin": [26, 56], "pinSmall": [19, 36]},
       "stills": [
         {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
+        {"view": "hero", "alt": "The walnut rail curling up beside the marble stairs of the foyer"},
         {"view": "corner", "alt": "The drum of the cinema turning the corner of the square"},
         {"view": "postcard", "alt": "The cinema from the angle of a postcard of about 1938"},
         {"view": "steps", "alt": "Curved steps and round columns below the canopy"},
@@ -306,11 +308,11 @@
       "map": {"x": 825, "y": 418, "pin": [-24, 48], "pinSmall": [4, 36]},
       "stills": [
         {"view": "front", "alt": "The cut-off corner and the main door, head on"},
+        {"view": "arms", "alt": "The maiolica panel with the Savoy arms"},
         {"view": "sea", "alt": "The side facing the sea, with the loading platform"},
         {"view": "avenue", "alt": "The brick and white side along the avenue"},
         {"view": "canopy", "alt": "The tiled canopy over the first-floor terrace"},
         {"view": "entrance", "alt": "The entrance vestibule, with a bench and a chequered floor"},
-        {"view": "arms", "alt": "The maiolica panel with the Savoy arms"},
         {"view": "landing", "alt": "The first-floor room that opens on the terrace"},
         {"view": "hall", "alt": "The stair and the scales in the hall"},
         {"view": "dock", "alt": "Barrels and crates on the loading platform"},

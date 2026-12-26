@@ -12,8 +12,9 @@ What governs each part
 * The aerial view of 1938 (Isychos 1989, p. 154, in Aslanidi, NTUA, fig. 6.6): flat roof with white parapets, the
   walled roof enclosure behind the corner, the rear with a brick band, three small lights and three downpipes, a brick
   panel below them, the end of the loading platform, and two ship's boats drawn up behind.
-* The maiolica panel photographed on p. 253: 3 by 4 tiles, crown, shield with the Savoy cross, collar, ribbon with
-  the motto FERT and the words REGIA DOGANA. The photograph also shows a pair of fasces beside the shield. They are left out here.
+* The maiolica panel photographed on p. 253: 3 by 4 tiles of 20 cm, crown, shield with the Savoy cross, collar, ribbon with
+  the motto FERT and the words REGIA DOGANA. It is drawn again line by line in maiolica.py; its colours are those of the twin panel
+  that still hangs at Agia Marina. The photograph also shows a pair of fasces beside the shield. They are left out here.
   The sheet draws a flag on the staff. The model hangs it there (see dress.py).
 
 Inferred: the corner angle (45 degrees), terrace and canopy depth, everything on the north side, colours, the vestibule,
@@ -35,6 +36,7 @@ import arredi
 import bedding
 import boats
 import kit
+import maiolica
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
 import materials as M
 
@@ -72,7 +74,7 @@ VIEWS = dict(
     avenue=dict(at=(-9.8, 20.5, 1.65), to=(0.6, 5.5, 4.0), lens=32, day="1939-03-21", hour=15.5, sky="blue"),
     entrance=dict(at=(*uv(-1.9, -6.2), 1.6), to=(*uv(0.3, 1.0), 1.95), lens=35, day="1939-03-21", hour=16.0, sky="blue", stops=0.0),
     canopy=dict(at=(*uv(-6.4, -7.4), 1.6), to=(*uv(-0.6, -0.8), 5.9), lens=55, day="1939-03-21", hour=16.0, sky="blue"),
-    arms=dict(at=(-4.6, 11.0, 2.6), to=(0.0, 10.35, 5.1), lens=70, day="1939-03-21", hour=15.0, sky="blue"),
+    arms=dict(at=(-5.6, 12.7, 1.65), to=(0.0, 10.55, 5.32), lens=85, day="1939-03-21", hour=15.0, sky="blue", level=False, focus=(5.6, 7.0)),       # from the pavement, looking up
     dock=dict(at=(15.2, -6.6, 1.6), to=(20.2, 0.0, 2.35), lens=38, day="1939-03-21", hour=16.0, sky="blue"),
     brick=dict(at=(-2.3, 6.9, 1.6), to=(0.0, 9.1, 2.25), lens=50, day="1939-03-21", hour=15.5, sky="blue"),
     rear=dict(at=(36.0, 24.0, 1.7), to=(20.0, 7.0, 3.6), lens=30, day="1939-05-21", hour=7.0, sky="blue soft"),
@@ -335,49 +337,17 @@ def lettering(b, path, text, s, z, r, d, size, mat, middle=-90, step=1.0, font=N
 
 # The customs house ----------------------------------------------------------
 
-def arms(b, path, s, z):
-    """The maiolica panel, 3 by 4 tiles, as photographed. The two fasces are left out."""
-    rnd = random.Random(4)
+ARMS = (6.23, 5.43)                      # the middle of the maiolica panel on the avenue's front
+
+
+def arms(b, path, s, z, group):
+    """The maiolica panel over the avenue's door, three tiles by four, in a plain raised border (the border is inferred)."""
     w, h = 0.60, 0.80
-    flat(b, path, rect(s, z - h / 2 - 0.05, w + 0.10, h + 0.10).difference(rect(s, z - h / 2, w, h)), 0.055, 0, "trim")
-    for i in range(3):
-        for j in range(4):
-            flat(b, path, box(s - w / 2 + 0.2 * i + 0.0012, z - h / 2 + 0.2 * j + 0.0012, s - w / 2 + 0.2 * (i + 1) - 0.0012, z - h / 2 + 0.2 * (j + 1) - 0.0012),
-                 0.022 + rnd.uniform(-0.0008, 0.0008), 0.0, "glaze")
-    U = 0.30
-    at = lambda q: affinity.translate(affinity.scale(q, U, U, origin=(0, 0)), s, z)
-    put = lambda q, mat, lift=0.0: flat(b, path, at(q), 0.0245 + lift, 0.018, mat)
-    edge = box(-0.93, -1.26, 0.93, 1.26)
-    put(edge.difference(edge.buffer(-0.018, join_style=2)), "ink")
-    side = [(0.36 * cos(t), 0.02 - 0.36 * sin(t) * 0.98) for t in (pi * k / 24 for k in range(25))]
-    shield = Polygon([(0.36, 0.50), (0.36, 0.02)] + side[1:-1] + [(-0.36, 0.02), (-0.36, 0.50)]).union(Polygon([(-0.10, -0.28), (0.10, -0.28), (0, -0.42)]))
-    put(shield.buffer(0.022, join_style=1), "ink")
-    put(shield, "red", 0.0012)
-    put(shield.intersection(box(-0.085, -2, 0.085, 2).union(box(-2, 0.085, 2, 0.255))), "glaze", 0.0024)
-    crown = unary_union([box(-0.30, 0.60, 0.30, 0.70), Point(0, 0.70).buffer(0.30, 24).intersection(box(-1, 0.70, 1, 1.2))])
-    gaps = unary_union([Point(k * 0.13, 0.78).buffer(0.052, 12) for k in (-1.25, 0, 1.25)] + [box(-0.27, 0.632, 0.27, 0.668)])
-    put(crown.buffer(0.014), "ink")
-    put(crown.difference(gaps), "gold", 0.0012)
-    put(unary_union([Point(k * 0.12, 0.715).buffer(0.028, 10) for k in range(-2, 3)] + [Point(0, 1.03).buffer(0.045, 12), box(-0.012, 1.05, 0.012, 1.16), box(-0.045, 1.10, 0.045, 1.124)]), "gold", 0.0022)
-    for k in range(23):
-        t = pi * k / 22
-        put(Point(0.52 * cos(t), 0.20 - 0.80 * sin(t) ** 0.8).buffer(0.034 if k % 2 else 0.024, 10), "gold" if k % 2 else "blue")
-    put(Point(0, -0.68).buffer(0.065, 14).difference(Point(0, -0.68).buffer(0.035, 14)), "gold", 0.001)
-    swag = [(0.86 * cos(t), -0.10 - 0.68 * sin(t)) for t in (radians(w) for w in range(8, 173, 4))]
-    ribbon = LineString(swag).buffer(0.075, cap_style=2)
-    put(ribbon.buffer(0.012), "ink", -0.0004)
-    put(ribbon, "blue", 0.0008)
-    for k in (-1, 1):
-        tail = Polygon([(k * 0.86, -0.06), (k * 0.80, 0.16), (k * 0.66, 0.22), (k * 0.60, 0.12), (k * 0.72, 0.06), (k * 0.74, -0.10)])
-        put(tail.buffer(0.012), "ink", -0.0004)
-        put(tail, "blue", 0.0008)
-    for t in (radians(w) for w in (38, 90, 142)):
-        p, q = 0.86, 0.68
-        n = hypot(q * cos(t), p * sin(t))
-        R, x, y = n ** 3 / (p * q), p * cos(t), -0.10 - q * sin(t)
-        nx, ny = -q * cos(t) / n, p * sin(t) / n
-        lettering(b, path, "FERT", s + U * (x + (R + 0.0) * nx), z + U * (y + R * ny), U * (R + 0.03), 0.0268, 0.030, "glaze", middle=degrees(atan2(-ny, -nx)), step=1.6)
-    lettering(b, path, "REGIA DOGANA", s, z + 0.16 * U, 1.24 * U, 0.0262, 0.052, "ink")
+    flat(b, path, rect(s, z - h / 2 - 0.055, w + 0.11, h + 0.11).difference(rect(s, z - h / 2 - 0.004, w + 0.008, h + 0.008)), 0.055, 0, "trim")
+    made = maiolica.hang(lambda u, v, d: path.map(s + u, z + v, d), "Customs maiolica arms")
+    for o in made:
+        group.objects.link(o)
+    return made
 
 
 def canopy(roof, wood, walls):
@@ -584,7 +554,7 @@ def build(key="customs"):
     parts = Body("Customs partitions", group)
     tiles = Body("Customs canopy", group)
     beams = Body("Customs canopy timber", group, 0.003)
-    plaque = Body("Customs maiolica arms", group)
+    plaque = Body("Customs border of the arms", group, 0.006)
     goods = Body("Customs yard and dock", group, 0.003)
 
     around = Path.poly([(0, DEEP), (0, CUT), (CUT, 0), (WIDE, 0), (WIDE, DEEP)], closed=True)
@@ -613,7 +583,7 @@ def build(key="customs"):
     margin = lambda q, m=0.09: q.buffer(m, join_style=2)
     ground = [box(0.12, LOW[0], A - 0.10, LOW[1]), box(B + 0.10, LOW[0], 29.5, LOW[1])]
     above = [box(0.12, UP[0], around.length - 0.12, UP[1])]
-    cut = unary_union([margin(q) for q in holes])
+    cut = unary_union([margin(q) for q in holes] + [rect(ARMS[0], ARMS[1] - 0.44, 0.68, 0.88)])      # and none behind the arms
     for i, band in enumerate(ground + above):
         for j, q in enumerate(pieces(band.difference(cut))):
             brickwork(bricks, around, q, seed=10 * i + j)
@@ -733,7 +703,7 @@ def build(key="customs"):
         q0, q1 = around.map(s - w / 2 - 0.14, 0, -0.10), around.map(s + w / 2 + 0.14, 0, -0.10)
         floors.slab(Polygon([p.to_2d() for p in (p0, p1, q1, q0)]), -0.02, GF, "kerb")
 
-    arms(plaque, around, 6.23, 5.43)
+    panel = arms(plaque, around, *ARMS, group)
 
     # Loading door: twenty panels, a roll 15 cm wide at the jambs (detail C) and a louvre over it.
     s, w, z0, z1 = dock
@@ -776,7 +746,7 @@ def build(key="customs"):
 
     rooms(inner, parts, floors, wood, panes, iron, mats)
     yard(floors, goods, walls)
-    objects = [b.make(mats) for b in (walls, trims, bricks, wood, panes, iron, floors, inner, parts, tiles, beams, plaque, goods)]
+    objects = [b.make(mats) for b in (walls, trims, bricks, wood, panes, iron, floors, inner, parts, tiles, beams, plaque, goods)] + panel
     arredi.customs(group, uv, GF)
     return group, mats, objects
 

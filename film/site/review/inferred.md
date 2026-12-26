@@ -8,11 +8,15 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 **Inferred.** One radius on the plan cannot be read for certain. Paint, fittings and planting follow photographs of several dates. The elevation dated June 1934 already shows the three arches below the clock tower. What closed the bays of the shops, and what the open ones sold, is our guess.
 
+**The stalls.** Greengrocers and butchers stood inside, at counters of polished marble terrazzo; outside were the fish shop, some shops and a restaurant (M&P 1999, p. 258). The plan of July 1934 draws twelve built stalls round the court, three to a quarter and 1.60 m deep, and puts the butchers by the west gate, so the twelve are the greengrocers'. No photograph of the court at work is known, so everything that lies on the stalls is inferred: the crates, baskets, sacks and scales, and what is in them. The choice is what is ripe or in store on an Aegean island in the third week of April, on Thursday 21 April 1938, three days before the Orthodox Easter. No prices and no names are shown.
+
+**The columns of the court** are cream since 26 December. They used to be yellow with us, after an earlier study. Photographs of today show them as pale as the walls, and in the print of 1936 the market's columns are pale too.
+
 ## Cinema-Teatro Roma
 
 **Rests on.** The original ground plan, a postcard of about 1938, a wartime photograph that shows the honeycomb grilles, and four photographs of 2010 to 2021 measured together against the plan.
 
-**Inferred.** The plan gives the staircases, the stage and the blocks of seats. The heights indoors are ours, and so are the seats, curtains, lamps and decoration. The stage house, the north front and the exact shades of cream and red are inferred. The roof and the side portico were destroyed in the war and are rebuilt here.
+**Inferred.** The plan gives the staircases, the stage and the blocks of seats. The heights indoors are ours, and so are the seats, curtains, lamps and decoration. The stage house, the north front and the exact shades of cream and red are inferred. So are the walnut rail on the parapet of the foyer's stairs, its shape and its wood, and the marble of the treads. The roof and the side portico were destroyed in the war and are rebuilt here.
 
 ## Albergo Roma
 
@@ -46,7 +50,7 @@ Four photographs, too: the street front in the 1930s, the sea front of about 193
 
 **Rests on.** The sheet “Prospetto sviluppato” at 1:100, a period photograph, a photograph of the maiolica panel, and an aerial view that one source dates to 1938 and another to 1940.
 
-**Inferred.** The 45-degree corner, the depth of terrace and canopy, the north side, the colours and all the rooms. The drawing shows shutters. The photograph shows brick panels between the openings, and we have followed the photograph. The panel’s fasces are left out.
+**Inferred.** The 45-degree corner, the depth of terrace and canopy, the north side, the colours and all the rooms. The drawing shows shutters. The photograph shows brick panels between the openings, and we have followed the photograph. The panel’s fasces are left out. It is drawn again by hand, line by line, from the photograph of Portolago’s own panel in Martinoli and Perotti, p. 253, which is black and white. Its colours are those of its twin, from the same stencil, on the customs house at Agia Marina, which survives. The plain border round it is inferred, and so is the scale in the hall.
 
 ## Caserma Marinai
 

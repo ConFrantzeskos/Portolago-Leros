@@ -364,7 +364,7 @@ def paints():
         # Joinery and counters.
         veneer=R.veneer("Shop walnut", "9a7048"), maple=R.veneer("Shop maple", "d6b386"), lacquer=lit("green lacquer", "6f9080", rough=0.12), black=lit("black glass", "17181b", rough=0.05),
         marble=R.marble("Shop marble"), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
-        brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.02, metal=1.0),
+        brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.0, metal=1.0),
         bent=R.veneer("Shop bentwood", "755539", 0.34), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
         lettering=lit("lettering", "24443c", rough=0.3), enamel=lit("enamel", "eeebe1", rough=0.16),
         # Goods.
@@ -696,11 +696,11 @@ def barber(st, x, y, turn=0.0):
 
 def lump(st, x, y, z, size, look, r, long=1.0, tip=0.0, flat=1.0, eye="stalk"):
     """One fruit lying as it fell: slightly out of round, pointed at the ends if tip is given, with the scar where its stalk was."""
-    m, n = 13, 16
+    m, n = 17, 20
     a, b = np.meshgrid(np.linspace(0, pi, m), np.arange(n) * 2 * pi / n, indexing="ij")
     out = np.sin(a) * (1 + 0.025 * np.sin(2 * b + r.uniform(0, 6)) + 0.015 * np.sin(3 * b + r.uniform(0, 6)))
     along = np.cos(a) * long
-    along = along + tip * np.sign(np.cos(a)) * np.exp(-((np.sin(a) / 0.24) ** 2))
+    along = along + tip * np.where(np.cos(a) > 0, 0.55, 1.25) * np.sign(np.cos(a)) * np.exp(-((np.sin(a) / np.where(np.cos(a) > 0, 0.20, 0.30)) ** 2))    # the neck, and the nipple at the other end
     if not tip:
         along = along - 0.10 * np.exp(-((a / 0.22) ** 2))
     p = np.stack([out * np.cos(b), out * np.sin(b) * flat, along], -1).reshape(-1, 3) * size
@@ -708,7 +708,7 @@ def lump(st, x, y, z, size, look, r, long=1.0, tip=0.0, flat=1.0, eye="stalk"):
     q = np.array(q)
     st.add([tuple(v) for v in p @ q.T + (x, y, z)], [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(m - 1) for j in range(n)], look, True)
     if eye:
-        c = np.array([(0.085 * size * np.cos(k), 0.085 * size * np.sin(k), h * size) for h in (long + tip - (0 if tip else 0.115), long + tip + 0.035 - (0 if tip else 0.10)) for k in np.arange(6) * pi / 3])
+        c = np.array([(0.085 * size * np.cos(k), 0.085 * size * np.sin(k), h * size) for h in (long + 0.55 * tip - (0 if tip else 0.115), long + 0.55 * tip + 0.035 - (0 if tip else 0.10)) for k in np.arange(6) * pi / 3])
         st.add([tuple(v) for v in c @ q.T + (x, y, z)], [(j, (j + 1) % 6, 6 + (j + 1) % 6, 6 + j) for j in range(6)] + [(6, 7, 8, 9, 10, 11)], eye, False)
 
 
@@ -759,30 +759,34 @@ def sack(st, r, x, y, z, fill, k=1.0):
 
 
 def artichoke(st, r, x, y, z, size):
-    """A head of overlapping scales on a cut stalk, lying as it was thrown in."""
-    n, m = 5, 6
+    """A head of thick pointed scales, each standing a little off the one above, on a cut length of stalk; lying as it was thrown in."""
+    n, m = 7, 8
     u, w = np.meshgrid(np.linspace(0, 1, m), np.linspace(-1, 1, n), indexing="ij")
     q = np.array(Matrix.Rotation(r.uniform(0, 2 * pi), 3, "Z") @ Matrix.Rotation(r.uniform(0.2, 1.35), 3, "X"))
     put = lambda v: [tuple(e) for e in v @ q.T + (x, y, z)]
     f = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m - 1) for j in range(n - 1)]
-    for k in range(46):
-        t = k / 45
-        turn = k * 2.39996 + r.uniform(-0.08, 0.08)
-        low, long = 0.10 + 0.52 * t, 0.36 + 0.10 * sin(pi * t)             # where a scale springs from, and how far up it reaches
-        a = pi * np.clip(low + long * u, 0, 0.985)                          # its way up the side, from the stalk to the crown
-        out = size * (1.0 + 0.10 * (1 - t) + 0.055 * u ** 3 * (1.3 - t))
-        away, up = out * np.sin(a) ** 0.85, -out * 1.16 * np.cos(a)
-        wide = (0.62 - 0.12 * t) * np.sin(pi * np.clip(0.30 + 0.70 * u, 0, 1)) ** 0.6 * (1 - 0.15 * u)
-        side = turn + w * wide / np.maximum(np.sin(a) ** 0.85, 0.45)
-        away = away - size * 0.045 * w ** 2 * (0.4 + u)
-        v = np.stack([away * np.cos(side), away * np.sin(side), up], -1).reshape(-1, 3)
-        st.add(put(v), f, "choke" if r.random() < 0.78 - 0.35 * t else "choke2", True)
-    ring = np.arange(8) * pi / 4
-    v = np.concatenate([np.column_stack([size * g * np.cos(ring), size * g * np.sin(ring), np.full(8, -size * h)]) for g, h in ((0.20, 0.95), (0.17, 1.75))] + [np.array([[0, 0, -size * 1.76]])])
-    st.add(put(v), [(j, 8 + j, 8 + (j + 1) % 8, (j + 1) % 8) for j in range(8)] + [(8 + j, 16, 8 + (j + 1) % 8) for j in range(8)], "stalk", True)
+    body = lambda h: np.interp(h, [0, 0.06, 0.18, 0.36, 0.55, 0.74, 0.90, 1.0], [0.24, 0.62, 0.90, 1.0, 0.93, 0.70, 0.34, 0.02])     # half its thickness on the way up
+    rise = np.linspace(0.02, 1.0, 12)                                       # the heart, seen between the scales
+    v = np.concatenate([np.column_stack([size * 0.95 * body(h) * np.cos(np.arange(16) * pi / 8), size * 0.95 * body(h) * np.sin(np.arange(16) * pi / 8), np.full(16, size * (2.42 * h - 1.10))]) for h in rise])
+    st.add(put(v), [(16 * i + j, 16 * i + (j + 1) % 16, 16 * i + 16 + (j + 1) % 16, 16 * i + 16 + j) for i in range(11) for j in range(16)], "choke2", True)
+    for k in range(58):
+        t = k / 57
+        turn = k * 2.39996 + r.uniform(-0.10, 0.10)
+        low, long = 0.02 + 0.65 * t ** 0.9, 0.34 + 0.09 * sin(pi * t)       # where a scale springs from, and how far up it reaches
+        h = np.clip(low + long * u, 0, 1.02)
+        off = (0.040 + 0.115 * u ** 2.4 * (1.15 - t)) * r.uniform(0.75, 1.3)      # its tip stands clear of the head
+        wide = 0.53 * (1 - 0.30 * t) * np.interp(u, [0, 0.35, 0.62, 0.84, 0.95, 1], [0.74, 1.0, 0.90, 0.52, 0.22, 0.03])
+        away = np.maximum(body(h) + off - 0.10 * w ** 2 * (0.35 + 0.65 * u) + 0.020 * (1 - np.abs(w)) ** 2, 0.02)
+        side = turn + w * wide / np.maximum(away, 0.42)
+        v = np.stack([away * np.cos(side), away * np.sin(side), 2.42 * h - 1.10], -1).reshape(-1, 3) * size
+        st.add(put(v), f, "choke" if r.random() < 0.80 else "choke2", True)
+    ring = np.arange(12) * pi / 6
+    stem = [(0.25, 1.02), (0.185, 1.25), (0.165, 1.75), (0.175, 2.20 + r.uniform(0, 0.5))]
+    v = np.concatenate([np.column_stack([size * g * (1 + 0.07 * np.cos(6 * ring)) * np.cos(ring) + size * 0.05 * (h - 1) ** 2, size * g * (1 + 0.07 * np.cos(6 * ring)) * np.sin(ring), np.full(12, -size * h)]) for g, h in stem])
+    st.add(put(v), [(12 * i + j, 12 * i + 12 + j, 12 * i + 12 + (j + 1) % 12, 12 * i + (j + 1) % 12) for i in range(3) for j in range(12)] + [tuple(range(36, 48))[::-1]], "stalk", True)
 
 
-FRUIT = dict(orange=(0.036, 1.0, 0.0, 0.97), lemon=(0.029, 1.22, 0.16, 1.0), tomato=(0.035, 0.80, 0.0, 1.0), onion=(0.033, 0.90, 0.12, 1.0), potato=(0.031, 1.35, 0.0, 0.86), artichoke=(0.044, 1.05, 0.06, 1.0))
+FRUIT = dict(orange=(0.036, 1.0, 0.0, 0.97), lemon=(0.0280, 1.24, 0.22, 1.0), tomato=(0.035, 0.80, 0.0, 1.0), onion=(0.033, 0.90, 0.12, 1.0), potato=(0.031, 1.35, 0.0, 0.86), artichoke=(0.044, 1.05, 0.06, 1.0))
 
 
 def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
@@ -829,6 +833,8 @@ def crate(st, r, x, y, z, fruit, wide=0.46, deep=0.32, lean=0.0):
         for part in parts:
             part[:,:2] += shift
             part[:,2] += dz if bottom else max(0., dz)
+    if not fruit:                                                       # an empty one
+        return
     if fruit == "greens":
         size = 0.105
         n, m = max(2, round(wide / 0.165)), max(1, round(deep / 0.17))

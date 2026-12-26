@@ -62,7 +62,7 @@ def palette():
         blue_rim=M.paint("Blue enamel rim", "27406d", 0.16), straw=M.paint("Rush seat", "b89a5e", 0.8), soap=M.paint("Soap", "c9b07a", 0.45),
         strap=M.paint("Shutter strap", "a59a80", 0.9), dark=M.paint("Key hole", "0c0b0a", 0.9), bakelite=M.paint("Brown bakelite", "2a1710", 0.20),
         spread_a=bedding.cotton("Bedspread blue", "8d9ca6"), spread_b=bedding.cotton("Bedspread straw", "c9b078"), spread_c=bedding.cotton("Bedspread rose", "b98a78"),
-        line=M.paint("Painted line", "8b6f58", 0.8), silver=M.paint("Mirror glass", "eef0ee", 0.02, 1.0), towel_w=M.paint("Towel", "e9e4d6", 0.95),
+        line=M.paint("Painted line", "8b6f58", 0.8), silver=M.paint("Mirror glass", "eef0ee", 0.0, 1.0), towel_w=M.paint("Towel", "e9e4d6", 0.95),
     )
 
 
@@ -856,7 +856,8 @@ def north(h, r, T, L):
     h.inner.wall(path, 0.404, z, L, [rect(16.334 + 0.968 - 16.18, z, 1.936, 2.60)], face="inside", back="inside", reveal="inside")
     partition(h, (18.80, 3.40), (18.80, 5.795), z, T, 0.40, [(1.21, 0.90, 2.60, how(86, -1, True))], "inside_a", "inside")
     partition(h, (18.78, 5.40), (21.82, 5.40), z, T, 0.40, [(2.36, 0.80, 2.60, how(0, -1, True))], "inside_a", "inside")
-    partition(h, (22.20, 4.40), (22.20, 8.32), z, [(0, T), (1.40, T), (1.40, L), (3.92, L)], 0.40, [(1.97, 0.80, 2.60, how(72, 1, True))], "inside", "inside")
+    # Its end stands 2 mm behind the face of the next wall, which laps over it; in one plane the two make a dark line
+    partition(h, (22.20, 4.402), (22.20, 8.32), z, [(0, T), (1.398, T), (1.398, L), (3.918, L)], 0.40, [(1.968, 0.80, 2.60, how(72, 1, True))], "inside", "inside")
     h.inner.slab(box(21.7985, 6.95, 21.80, 10.5), z, L, "inside_b")
     h.inner.slab(box(21.797, 4.38, 21.80, 5.42), z, T, "inside_a")
     partition(h, (22.18, 4.40), (26.32, 4.40), z, T, 0.40, (), "inside_a", "inside")               # the sheet draws no door here

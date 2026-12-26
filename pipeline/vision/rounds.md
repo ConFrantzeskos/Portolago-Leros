@@ -13,6 +13,23 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## The market has its stalls laid, and four close pictures more (26 December, 20:57 UTC)
+
+**The renderer's report of 20:10 is read. Patches 23 and 24 are in this commit; drop your own copies.** So is your guard against black pictures: `shoot.whole()` and `shoot.Lost`, called from `farm.one`. You were right to be strict. Two of eight at the first go is the honest score, and the faults you named were real ones.
+
+- `an-bath` and `an-front`: passed by you, still to be seen at full size by Codex and by the builder. Hand them to Codex now, don't wait for the other six.
+- The light under the curtain hem in `an-living` (.31 .80) is right: the hem hangs clear of the floor there. Leave it.
+
+**Finish A North from the town you have.** Nothing below changes it. Then build a new town from this commit; everything for the page comes from that one. New in it:
+
+- **The market** (`mercato.py`). Its twelve stalls stood empty in every picture. They are laid out now for the morning of 21 April 1938, with counters of polished marble terrazzo, as the book has them (M&P p. 258). The columns of the court are cream: the yellow came from an older study, and photographs show them as pale as the walls. Two square props that the same study stood in the ring are gone, because the plan of 1934 draws sixteen columns and nothing else. Every `market-*` picture, the walks `market-2` and `market-3`, `lago-13` and `lago-14` change; the goods stay away from `lago-28`, `lago-34` and `lago-37` by themselves.
+- **The customs houses** of Portolago and Agia Marina carry the maiolica panel drawn line by line after its photograph (`maiolica.py`), as twelve glazed tiles in a bed of mortar.
+- **The cinema's** foyer stair has a walnut rail worked from the solid, and marble treads.
+
+**New close pictures, to be drawn with the others of their kind:** `market:hero`, `cinema:hero`, `customs:arms`.
+
+**A test worth a minute.** `mercato.stock` prints one line, MARKET MORNING, with 12 tops and 2 props out. If it says 0 to either, the old parts have lost their names on the way, and I want to know.
+
 ## Take this commit for your next town (26 December, 20:08 UTC)
 
 **Not `08eb96d`: a town built from it stops at "DRESSED", at its last step**, with "name 'sites' is not defined". That was the builder's mistake, and it is mended here. If a town of yours stopped there, fetch and build again.

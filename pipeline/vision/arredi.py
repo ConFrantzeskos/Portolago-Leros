@@ -477,7 +477,7 @@ def ponti(drop=0.9):
     k.turned([(0, 0), (0.055, 0), (0.050, -0.030), (0.012, -0.040), (0, -0.040)], bright, n=40)
     top = -drop
     k.turned([(0, top + 0.010), (0.075, top + 0.004), (0.075, top - 0.030), (0, top - 0.030)], bright, n=48)
-    k.turned([(0, top - 0.030), (0.060, top - 0.030), (0.060, top - 0.490), (0, top - 0.490)], milk(), n=48)
+    k.turned([(0, top - 0.030), (0.060, top - 0.030), (0.060, top - 0.490), (0, top - 0.490)], pick("Table lamp opal", lambda f: R.opal(f, 0.06)), n=48)        # off by day
     k.turned([(0, top - 0.490), (0.072, top - 0.490), (0.072, top - 0.515), (0, top - 0.530)], bright, n=48)
     for i in range(9):          # wider in the middle, so that the stack draws a sphere
         z = top - 0.055 - i * 0.0513
@@ -767,7 +767,7 @@ def carpet(wide=2.9, deep=2.0, ground="b9a27a", colours=("2f463a", "7a2f28", "2a
 def mirror(r=0.36):
     """A round looking-glass with a ground edge, held off the wall by four studs. Its middle is at z = 0."""
     k = Kit()
-    glass, edge, stud = metal("Looking-glass", "e6e9e6", 0.015, 0.0), pick("Mirror edge", lambda f: M.paint(f, "8fa39b", 0.08)), CHROME()
+    glass, edge, stud = metal("Looking-glass", "e6e9e6", 0.0, 0.0), pick("Mirror edge", lambda f: M.paint(f, "8fa39b", 0.08)), CHROME()
     out = (0, -1, 0)
     k.turned([(0, 0.020), (r - 0.016, 0.020), (r - 0.016, 0.0202)], glass, (0, 0, 0), out, 96)
     k.turned([(r - 0.016, 0.0201), (r, 0.0165), (r, 0.013), (0, 0.013)], edge, (0, 0, 0), out, 96)
