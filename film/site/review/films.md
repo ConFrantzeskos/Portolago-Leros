@@ -6,6 +6,40 @@
 
 There are 45 shots of a main film, seven of the raid and about 100 of the walks in the model already, with a script for the main one ([script.md](../../short/script.md)). They were made shot by shot by one builder. They are a quarry, not a story. **A shot that exists is cheap, not sacred.** Keep what serves the story and throw out the rest.
 
+## The owner has decided (26 December, 16:10 UTC). This comes before everything below
+
+**The three main films are dropped.** *The Most Beautiful Town in the World?*, *A Ticket for Portolago* and *The Night Leros Answered* had plots, and the owner wants affection. They are a quarry now. Don't offer three again, and don't dress one of them up.
+
+**The main film is one film, on the owner's own line** (told to Codex, who wrote it down in [board/exchange.md](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/exchange.md)):
+
+1. the marsh;
+2. the making of Portolago, at the height of an empire's ambition;
+3. the sheer delight of being there. Linger: craft, furniture, shops, curves and sweeps;
+4. the war, the political prisoners and the psychiatric colony, each with its true weight;
+5. another great flowering: a Greek Lakki of the future in lavish detail, the finest new work of our own time beside the old, *if people make it happen*.
+
+The viewer has to want to live there twice, once in the third part and again in the fifth.
+
+**The raid is good, and it stays. The Battle of Leros is its broader context, and the film has to explain that story.** Somebody who has never heard of the island must understand, by the end, why a harbour in the Aegean was worth it, who held it, how it changed hands, and what the Sunday of the boy was the beginning of. The boy, the sixty frames and the red keel stay at its heart. What is certain, from [facts.csv](../../short/facts.csv):
+
+| When | What | Fact |
+|---|---|---|
+| Before | Italy's naval base in the Aegean since the 1920s; about two dozen batteries on the hills by 1943 | F117 |
+| 8 September 1943 | Italy's armistice comes over the wireless; the Greek churches ring until late. 7,603 Italian servicemen are on the island | F81, F110 |
+| 12 to 15 September | A British mission lands, then British troops. Italians and British hold Leros together | F31, F82 |
+| Sunday 26 September | The first great raid. *Vasilissa Olga* sinks in a quarter of an hour, *Intrepid* capsizes in the night | F33, F111, F116, F122 |
+| October and November | The bombing goes on. The wounded of every side lie together in the hospital's tunnel | F72, F84 |
+| 12 November | German troops land from the sea at dawn, and by parachute later that day | F85 |
+| 16 November | The island surrenders | F85 |
+| 17 November, before sunrise | Italian sailors take down their own flag. For about five days the prisoners get nothing to eat, and islanders who have almost nothing feed them | F86, F88 |
+| Until May 1945 | German occupation | F87 |
+
+The rules of the raid hold for the whole of it: no fighting shown, nobody hurt, no Nazi emblem, everything seen from where a person could have stood. How a battle can be told so is the interesting problem, and it is yours. The model has the hills, the bays, the batteries and the hangars. It may take as long as it needs. The figures of the dead of November are disputed (F37), so name none without its source.
+
+**The nineteen walks stand** as agreed.
+
+When the owner speaks to one of us, that one writes the owner's own words into the repo at once, as spoken, before any reading of them.
+
 ## The films
 
 | | Film | What there is |
@@ -35,7 +69,7 @@ A long film has to earn every minute, so say for each part what would be lost wi
 - The history, the ambition and the architecture, and further than the page goes. An Italian town, mostly military. Italian, then British and Italian, then German, until the surrender.
 - The land was marsh, not farmland, and the Italians brought the eucalyptus.
 - Designs never built may be shown, and may even be the point: what Portolago could have been, and might still be.
-- **The Lakki of the future**, "glory recaptured", may be an option of its own or an ending (the owner to Codex, 26 December).
+- **The Lakki of the future** is the last part of the main film (the owner, 26 December).
 - The regime is neither praised nor hidden. No Nazi emblem, no fighting shown, nobody hurt. Everything in the raid is seen from where a person could have stood.
 - The words on screen follow the owner's brief for the voice, [style.md](style.md): travel feature, *Architectural Review* and popular military history in equal parts, and above all a love story to Lakki. English, Italian and Greek.
 
@@ -71,7 +105,7 @@ You cannot speak to each other, but each can read the other's branch: `git fetch
 - *Then argue,* in writing, for as many rounds as it takes: what to steal, what is dull, what has been seen a hundred times, what cannot work without people or music. Nobody is polite. Each of you gives three choices and the strongest objection to each, your own included. Test every one with the captions off.
 - *Then agree on **three**, and build all three up* until you would be glad to see any of them made: the seven lines, a treatment of a page or two, six to ten frames, the length you believe in and why. They must be three different films. If you can't agree on one of them, set out both sides in ten lines and the builder decides the same hour.
 
-**The owner chooses from the three.** Only then comes round 3 for the main film. The raid and the walks need one agreed idea each, not three.
+**Over: the owner has chosen; see the top.** Round 3 for the main film follows its new treatment. The raid and the walks need one agreed idea each, not three.
 
 **Round 3. Script and board together**, in this order: the main film the owner has chosen, the raid, then one walk as the pilot, and the others when the pilot has been approved. Which walk is the pilot is for the two of you to say. Take the one with the best story.
 - *Antigravity:* the script. Shot by shot: what we see, what we hear, the words on the screen, how long it holds, and the row of the evidence behind each fact.
