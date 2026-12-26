@@ -182,6 +182,10 @@ class Network:
         band = unary_union([south, centre, market, island.difference(island.buffer(-2.3)), shopping.intersection(island)])
         self.road = road.intersection(window).difference(tidy.buffer(KERB + 0.1, join_style=1)).difference(quay.buffer(KERB, join_style=1)).buffer(-0.9).buffer(0.9)
         self.road = eased(MultiPolygon([q for q in polygons(self.road) if q.area > 60]), tidy.buffer(KERB + 0.04, join_style=1))
+        # Two streets that nearly meet leave scraps between them. Unless something stands there, that is all road.
+        held = unary_union([tidy, blocks, quay, isles, fore])
+        scrap = lambda r: Polygon(r).area < 40 and not Polygon(r).buffer(-0.2).intersects(held)
+        self.road = MultiPolygon([Polygon(q.exterior, [r for r in q.interiors if not scrap(r)]) for q in polygons(self.road)])
         self.kerb = self.road.buffer(KERB, join_style=1).difference(self.road)
         self.walk = unary_union([whole, band, fore, courts]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(self.road.buffer(KERB, join_style=1)).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
         self.walk = MultiPolygon([q for q in polygons(self.walk.buffer(-0.15).buffer(0.15)) if q.area > 3])

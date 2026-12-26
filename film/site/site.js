@@ -189,6 +189,15 @@ function buildStory() {
     img.replaceWith(button)
     button.append(img)
   }
+  // A figure that is the opening of a film says so, and plays it once it is made.
+  for (const figure of $$('#story figure[data-film]:not([hidden])')) {
+    const name = figure.dataset.film, frame = make('div', { class: 'opening shade' })
+    figure.prepend(frame)
+    if (!made.films[name]) { frame.append($('.look', figure), make('span', { class: 'tag' }, 'Film coming soon')); continue }
+    const look = $('.look', figure), img = $('img', look)
+    look.remove()
+    frame.append(img, make('button', { class: 'play', type: 'button', onclick: () => play(name, figure.dataset.title) }, icon('play'), make('b', {}, `Play the film, ${lasts(name)}`)))
+  }
   setYears($('#years'), $$('#years img'))
   const before = $('.before'), [without, whole] = $$('img', before)
   if (whole) before.prepend(slider(without, whole, before.dataset.a, before.dataset.b, 'How much of the picture without the wing is uncovered, in per cent'))
@@ -426,7 +435,7 @@ function route() {
 async function check() {
   // What is wanted, by name, and what is there, by address. The sizes in the page are replaced by those in media/files.js, so they are not asked for.
   const wanted = new Set([...written.map(nameOf).filter(Boolean), 'stills/cover', 'stills/film', film.name, ...places.flatMap(p => [walk(p), ...p.stills.map(s => `stills/${p.key}-${s.view}`), ...(p.pair ? ['drawing', 'model'].map(k => `compare/${p.key}-${k}`) : [])])])
-  const films = new Set([film.name, ...places.map(walk)])
+  const films = new Set([film.name, ...$$('#story figure[data-film]').map(f => f.dataset.film), ...places.map(walk)])
   const files = [...new Set([...Object.keys(made.pictures).flatMap(n => widths(n).map((_, i) => src(n, i))), ...Object.keys(made.films).map(n => `media/${n}.mp4`), ...written.filter(u => !nameOf(u)), ...['en', 'it', 'el'].map(c => `captions/portolago-film.${c}.vtt`)])]
   const wait = [...[...wanted].filter(n => !widths(n)), ...[...films].filter(n => !made.films[n]).map(n => n + '.mp4')]
   const bad = [], queue = web ? [...files] : []

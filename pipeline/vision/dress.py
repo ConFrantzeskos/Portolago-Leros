@@ -22,7 +22,7 @@ from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import bpy
 from mathutils import Matrix, Vector
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, MultiPoint, Point, Polygon
 
 import life
 import querini
@@ -184,24 +184,75 @@ def dress(sites, top, put, scene):
     print("DRESSED", len(group.objects), "pieces,", len(flying), "flags", flush=True)
 
 
+class Tables:
+    """Sets a table with its chairs down only where every foot has pavement under it, no kerb and no step, and nobody else is in the way."""
+
+    def __init__(self, top, group, put, clear=()):
+        self.top, self.group, self.put, self.taken, self.set = top, group, put, list(clear), 0
+        self.known = {}
+
+    def shape(self, made):
+        """The points in which a set touches the ground, and all the room it takes."""
+        k = made[0].name
+        if k not in self.known:
+            v = [o.matrix_world @ w.co for o in made for w in o.data.vertices]
+            low = MultiPoint([(p.x, p.y) for p in v if p.z < 0.03])
+            ring = [q for g in getattr(low.buffer(0.03).simplify(0.01), "geoms", [low.buffer(0.03).simplify(0.01)]) for q in g.exterior.coords]
+            self.known[k] = ring, list(MultiPoint([(p.x, p.y) for p in v]).convex_hull.exterior.coords)
+        return self.known[k]
+
+    def fits(self, made, x, y, turn):
+        c, s = cos(turn), sin(turn)
+        go = lambda P: [(x + c * a - s * b, y + s * a + c * b) for a, b in P]
+        feet, room = self.shape(made)
+        whole = Polygon(go(room))
+        if any(whole.intersects(q) for q in self.taken):
+            return None
+        z = self.top(x, y)
+        return whole if all(abs(self.top(*q) - z) < 0.012 for q in go(feet)) else None
+
+    def try_(self, made, x, y, turn, moves=((0, 0),)):
+        """Turn it, then shift it, until it fits. True if it stands."""
+        for dx, dy in moves:
+            for k in range(12):
+                a = turn + k * pi / 6
+                whole = self.fits(made, x + dx, y + dy, a)
+                if whole:
+                    self.put(made, self.group, x + dx, y + dy, self.top(x + dx, y + dy), a)
+                    self.taken.append(whole.buffer(0.10))
+                    self.set += 1
+                    return True
+        return False
+
+
 def cafe(top, group, put, held):
-    """The tables of the postcard: two loose rows along the end of the seafront block and the corner house."""
+    """The tables of the postcard: two loose rows along the end of the seafront block and the corner house, a way left free along the wall."""
     path = [(2842.9, -3926.0), (2844.5, -3923.3), (2845.6, -3920.8), (2846.6, -3917.2), (2847.6, -3912.3), (2848.6, -3907.5), (2849.4, -3903.6)]
     line = LineString(path)
     tones = ("7a5a3a", "4d5a4a", "8c7656")
-    made = [held(life.cafe_table(n, tones[k % 3], 40 + k, k % 4 == 1)) for k, n in enumerate((4, 3, 4, 2, 3, 4))]
+    made = [held(life.cafe_table(n, tones[k % 3], 40 + k, k % 4 == 1)) for k, n in enumerate((4, 3, 4, 2, 3, 2, 3, 2))]
+    # Free: a way along the wall, and the last steps to the house door and the café's two doors (querini.corner)
+    home, doors = line.project(Point(2846.6, -3917.2)), []
+    for q in (2.75, 9.10, 12.30):
+        a, b = line.interpolate(home + q), line.interpolate(home + q + 0.05)
+        u = hypot(b.x - a.x, b.y - a.y)
+        doors.append(LineString([(a.x, a.y), (a.x + 1.9 * (b.y - a.y) / u, a.y - 1.9 * (b.x - a.x) / u)]).buffer(0.45, cap_style=2))
+    tables = Tables(top, group, put, [line.buffer(0.30), *doors])
     k = 0
-    for row, (out, start, gap) in enumerate(((1.25, 0.7, 1.95), (2.95, 1.6, 2.05))):
+    for row, (out, start, gap) in enumerate(((2.45, 0.9, 1.75), (1.20, 0.5, 1.75))):       # the row by the kerb first, as it has the least choice
         s = start
-        while s < line.length - 0.5:
+        while s < line.length - 0.4:
             a, b = line.interpolate(s), line.interpolate(s + 0.05)
             u = hypot(b.x - a.x, b.y - a.y)
             nx, ny = (b.y - a.y) / u, -(b.x - a.x) / u
-            jig = 0.16 * sin(3.7 * k + row)
-            x, y = a.x + nx * (out + jig), a.y + ny * (out + jig)
-            put(made[k % len(made)], group, x, y, top(x, y), 1.9 * k)
-            k += 1
-            s += gap + 0.18 * sin(2.3 * k)
+            jig = out + 0.12 * sin(3.7 * k + row)
+            for n in range(len(made)):                                                       # another set if this one has no room here
+                if tables.try_(made[(k + n) % len(made)], a.x + nx * jig, a.y + ny * jig, 1.9 * k, [(nx * d, ny * d) for d in (0.0, -0.12, 0.12, -0.24, 0.24)]):
+                    k += 1
+                    s += gap - 0.25 + 0.18 * sin(2.3 * k)
+                    break
+            s += 0.25
+    print("CAFE", tables.set, "tables on level pavement", flush=True)
 
 
 def morning(top, group):
@@ -225,9 +276,11 @@ def terrace(site, top, group, put, held):
     made = [held(life.cafe_table(n, "6f7f6a", 70 + k, k == 1)) for k, n in enumerate((3, 4, 3, 2))]
     shade = [held(parasol(seed=k)) for k in range(1)]
     green = [held(tub(k)) for k in (1, 2)]
+    tables, back = Tables(top, group, put), (m.to_3x3() @ Vector((0, 1, 0))).xy
     for k, x in enumerate((13.6, 16.3, 19.0, 21.7, 24.4, 27.1)):
         p = m @ Vector(survey.true("hotel", (x, 6.75 + 0.14 * sin(5 * k), 0)))
-        put(made[k % 4], group, p.x, p.y, top(p.x, p.y), 2.1 * k)
+        if not any(tables.try_(made[(k + n) % 4], p.x, p.y, 2.1 * k, [(back.x * d, back.y * d) for d in (0.0, -0.15, 0.15, -0.3, 0.3)]) for n in range(4)):
+            print("NO ROOM for the hotel's table", k, flush=True)
         if k % 2 == 0:
             q = m @ Vector(survey.true("hotel", (x + 1.35, 6.95 + 0.05 * sin(5 * k), 0)))
             put(shade[0], group, q.x, q.y, top(q.x, q.y) + 0.0, 0.35 * k)

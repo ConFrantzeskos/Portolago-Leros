@@ -323,6 +323,7 @@ def main(argv):
     for q in SHOTS:
         if names and q["shot"] not in names:
             continue
+        shoot.show(q["shot"], "lago-30")                                 # the bay as on that day: no holiday flags of 1938, the hangars in war paint
         folder = Path(out) / q["shot"]
         for part in ("plate", "deep"):
             (folder / part).mkdir(parents=True, exist_ok=True)

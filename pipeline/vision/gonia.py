@@ -385,7 +385,7 @@ def casa_rossa():
     for k in range(4):
         s = front + (k - 1.5) * bay
         r = (bay - 0.62) / 2
-        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 36).difference(arch(s, 1.0, 2 * r, 0.92, 36)).intersection(box(-9, 1.92, 99, 9))
+        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 32).difference(arch(s, 1.0, 2 * r + 0.008, 0.92, 32)).intersection(box(-9, 1.92, 99, 9))      # as many sides as the opening, or teeth show between them
         o.trims.panel(porch, ring, 0.035, -0.01, "trim", "trim", "trim", "trim")
     for k in range(5):
         s = front + (k - 2) * bay

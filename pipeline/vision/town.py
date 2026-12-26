@@ -1807,6 +1807,11 @@ def build(names):
         w[prepared(Polygon(FERRY), w), 2] = -6.0
         inside = (w[:, 0] > X0 + 22) & (w[:, 0] < X1 - 22) & (w[:, 1] > Y0 + 22) & (w[:, 1] < Y1 - 22)
         w[inside, 2] -= 8.0
+        # Near the edge of the grid the two lie close together. Where a street was graded below the old ground, that ground stood over it like a cut bank.
+        i, j = np.rint((w[:, 0] - X0) / STEP).astype(int), np.rint((w[:, 1] - Y0) / STEP).astype(int)
+        rim_ = np.flatnonzero(~inside & (i > 2) & (j > 2) & (i < field.nx - 3) & (j < field.ny - 3))
+        rim_ = rim_[field.dry[j[rim_], i[rim_]]]
+        w[rim_, 2] = np.minimum(w[rim_, 2], field.z[j[rim_], i[rim_]] - 0.35)
         o.data.vertices.foreach_set("co", ((w - t) @ np.linalg.inv(r).T).astype(np.float32).ravel())
         o.data.update()
         skirt(o)
@@ -1867,6 +1872,8 @@ if __name__ == "__main__":
         hills.build(scene, here / "hills.npz", bpy.data.collections["Setting"])
     else:
         print("The far hills are still smooth. In", here, "run: python", File(hills.__file__).resolve(), "ground.npz footprints.npy eyes.json hills.npz, then build again", flush=True)
+    import farshore
+    farshore.build(scene)
     weed(scene)
     sets.ring(scene, moves.PLACES["market"])
     if "villa-03" in sites:

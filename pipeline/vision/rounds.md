@@ -96,6 +96,28 @@ Say, shot by shot: does anything on the quay stand in front of the ships, do the
 
 `raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. The film now has 45 shots and is 6:51.
 
+**D. The raid as one film for the page.** After C, or on the rough cut with `--draft` and `--size 960`. `film/short/raidsound.py` makes the sound of each shot, `raidcut.py` joins picture, sound and titles into `raid.mp4`, 89 seconds. The page has a place for it in the chapter on the war.
+
+```bash
+reelenv/bin/python repo/film/short/raidsound.py out/raid/sound
+```
+
+```bash
+reelenv/bin/python repo/film/short/raidcut.py out/raid out/raid/sound out/media
+```
+
+**Your list of 26 December, 15:20, was the most useful yet. What became of it:**
+- `regina-1-approach`: it was no wall. The surveyed hill stood over the graded street at the edge of the town's grid. It now follows the street down. Mended.
+- `workers-15-a-square`: the two kerb islands were scraps between two street outlines. Now road. Mended.
+- `casarossa-2-porch`: moulding and arch were cut with a different number of sides. Mended.
+- `customs-rear`: the pipe over the brick panel stays. The air photograph of 1938 shows three pipes and the panel.
+- `villa-02-b-door`: the cap of the gate pier, close to the lens. The camera moves.
+- `film-33`: the new mastic should cure it. To be looked at again in the next town.
+- `hospital-2-doors`, `warehouse-25-flank`: being looked at.
+- New: the far shore is no longer empty. Lepida's hangars and San Giorgio's barracks stand there, and the raid is filmed without the holiday flags of 1938.
+
+**Do not build a new town for this yet.** It is being built and looked at here first. A line will say so at the top of this part. The clouds and their light (A and A2), the island places and the walks in hand can all go on. The raid's rough cut (B) is worth more with the next town, so leave it until then.
+
 **The far hills need one step of their own.** If your build says "The far hills are still smooth", run the line it prints and build the town again. Their bushes are now the leaf-built mastic. In my own test towns that step was missing, and the two outer hills looked bald behind the harbour.
 
 ## 1. First: thirteen places elsewhere on Leros
