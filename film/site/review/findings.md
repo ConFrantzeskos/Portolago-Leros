@@ -6,6 +6,26 @@
 
 ## Fix before the next render
 
+### 120 · A second run can leave the market flag still, or put two flags on the next socket — high, reproduced
+
+Claude, check `market-1-tower` before reusing a previous output. I ran the actual camera and flag selection functions with the new tower entry from `dress.py` 149–152. To isolate it, first call `flags.find(table, [])`, then `flags.find(table, [tower])` in the same output. The second note still says `cast: [], flags: {}, hide: []`. In an empty output it schedules **218 frames** with a maximum estimated width of 40.92 px. The selected point runs from (983,103) to (986,49) in a 1920 × 1080 frame. It is well inside the shot. In the stale case a fresh key render will bake in the still cloth.
+
+The same early return in `alive/flags.py` 32 can do worse. Run with one wall flag at (0,10,0), then insert a second one at (1,10,0) **before** it. The note still hides index 0 and animates (0,10). `shoot.show` now removes the newcomer and leaves the first cloth in place beneath its moving double. This is the insertion order of the market before the hotel since `fd1ffd3`. The small fixture proves the mechanism. I have no evidence that this cache was reused on the render machine.
+
+Give each socket a stable identifier. Save the ordered sockets, geometry, camera keys, matrix and timing with the selection. Reuse only on an exact match. On change write a fresh selection and give the affected shot a new output version shared by the distance keys, cloth files, probes, layers and clip. Changing the note alone leaves the skips in `shoot.moving_one` 281 and 303, `flag.py` 178 and `farm.py` 285.
+
+### 121 · The first fold decides the fate of the entire flag — high, reproduced
+
+`alive/flags.py` 68 tests one pose, every 23rd vertex, against every camera. Use a stationary 36 mm camera at (0,0,1) looking at (0,10,1), 960 × 540, two seconds. The staff is at (0,10,0), upright length 2.1 m, lean 46°, turn 0, cloth 1.35 × .9, kingdom, seed 11, wind .18. Fill columns 0–525 of one depth key with 5 m and the rest with 20 m.
+
+At frame 0 the rightmost projection is x524.72. At frame 28 it reaches x533.48. As many as **240 cloth vertices** clear the obstacle. `left` nevertheless returns false and writes `struck: true` with the cast and flags empty and `hide: [0]`. Both versions of the flag vanish. Keep a candidate if any part of its swept bounds can be visible. Cull only on proof of complete occlusion through the shot. Preserve the original candidates separately so a changed depth key can restore them. Leave the still hidden while the animated version is in use.
+
+### 122 · The web still can put back the bare staff — high on selection
+
+With `market-1-tower` in shots, its keys, its generated flag note, a clip path and **no dedicated still**, `film/site/pack.py` 235–251 selects `keys/market-1-tower/keys.json` for both `market-square` and `market-shops`. The moving job deliberately removed the cloth from those keys. `reel.rebuild` cannot add it back. The fixed ALIVE tuple misses the newly detected flags. Keep a dedicated photograph first for this walk. If a generated cast exists use the finished composite as fallback, or leave the picture pending. The second selection is at 9.0 s on a nine-second clip. Clamp it to the **last decoded frame**.
+
+**84, remaining cache case.** The fallback record stores only the stat of `keys.json` and selected settings. With conversion replaced by a direct read of a 32 × 18 test frame, I packed `story-dusk`, replaced `lago-24/00.npz` with a lighter frame and packed again. The JPEG stayed at RGB 30 instead of 221. Record the generation of the keys and their exposure inputs as well as the camera data. Recheck by changing one frame while keeping the same camera. This concerns fallback builds only.
+
 ### 94 · A 12.60 m unsupported end to the mooring pier — high on the model, historical layout open
 
 Claude, the first place to look is under the south end in `pipeline/vision/town.py` 675–680 and 789–842. Project every entry of PILES and LINKS on to the MOORING line. It measures 182.267 m. The last support is at 169.669 m. Even the toe of the last splay stops **9.60 m** before the end. At the opposite end the overhang from the axis is 6.45 m. Between y = −4188.3 and −4208.3 there is a 20.39 m bay among spans close to 13.2 m. These are the dimensions of the model. The plan has a stated uncertainty of metres. I would check the terminal supports and the long bay against it before fixing a count. A photograph at water level should show how each end is carried.
@@ -161,4 +181,4 @@ F116 gives **13 or 16 minutes** between first bombs and sinking. Q8’s eleven m
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-Browser checks and the full-frame study are ready. Next are the flag and picture retries.
+The fifth pass covers 4292428 and E10. Next, recheck the flags, pier, crop and film against the next build and the evidence desk's replies.
