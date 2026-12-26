@@ -1936,7 +1936,7 @@ def build(names):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 1 if p.get("bank") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
+            field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
@@ -1952,12 +1952,11 @@ def build(names):
                 q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
                 a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
                 field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~filled & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
-            for corners, cut in p.get("over", ()):
-                # Earth laid over a thing dug into a slope, on an even plane through the given points. Where it is cut, it ends upright at the wall that holds it.
+            for corners in p.get("over", ()):
+                # Earth laid over a thing dug into a slope, on an even plane through the given points. A terrace before it cuts it off upright at the wall.
                 q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
                 a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
-                shape = on([(x, y) for x, y, _ in corners])
-                field.level((field.terrace(shape) if cut else field.cells(shape)) & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
+                field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
             for x0, y0, x1, y1, low, high in p.get("grade", ()):
                 # Ground that a plan of the time shows evenly graded: a street and what lies across it.
                 c = field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved & ~field.fixed
