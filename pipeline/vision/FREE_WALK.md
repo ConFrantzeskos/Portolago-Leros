@@ -32,3 +32,18 @@ The town is one model, in metres, on one grid (`grid.py`), with every building a
 1. One place as a trial, the market with its court and the street before it, in three forms: an engine on a good computer; the browser with baked pictures; the browser with a cloud of points made from several hundred rendered views, which keeps the light of the renders.
 2. Look at all three beside a rendered photograph and choose.
 3. The town centre by streets, then the naval base, then the rooms.
+
+## How it would go in Unreal
+
+A sketch for the day the owner says yes. **Not started, and not tried.** Points marked * are to be checked against Epic's own documentation first.
+
+1. **Out of Blender.** One file for each building, street and room, in USD or glTF, one metre to one metre, each with its place on the grid. A small script does it from the town's own collections, so that a new town can be sent again in one go.
+2. **Shape.** The buildings go in at full weight, for Nanite to thin as you walk away*. Glass, water, cloth and leaves need settings of their own or another way of drawing*.
+3. **Surfaces.** Each material from `materials.py` is baked once to colour, relief, roughness and metal, on a tile where it repeats. Stains, joints and dust that depend on place are kept as a second layer.
+4. **Light.** Lumen, with the sun of 21 April 1938 at the place and hour of the films. Exposure is fixed by day, as a camera's would be, and opened up indoors. Our own renders of the same views are the test: the two are laid side by side.
+5. **What does not carry over.** Trees, scrub, sea, flags and smoke are made again with the engine's own tools, from the same plans of where they stand.
+6. **Walking.** A person's height and pace, steps that can be climbed, doors on their hinges, and a second way of moving, from the air. Collision comes from simple copies of the walls.
+7. **What is known and what is not.** Look at a thing and ask: the drawing or photograph behind it, or the word *inferred*.
+8. **Out to people.** A program to download for Windows and Mac, or the engine on a server that sends video to the browser. A town of this weight does not run inside a web page.
+
+The trial is the market, its court and the street before it. It answers the three questions that decide the rest: whether the light holds up beside our renders, how large the download is, and how fast it runs on the owner's own machines.

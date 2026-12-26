@@ -85,6 +85,8 @@ One thing is still open. In the second print the columns of the south-east corne
 4. **Two witnesses for each building's first colour.** One line for each building on the page: what the best source says of its walls and trims before 1940, and how sure that is.
 5. **What stood in the street in 1936 to 1939.** Lamp posts, kiosks, bollards, water points, letter boxes, signs, bins, by street, from dated pictures. The photograph of the market shows no lamp on that pavement, and we had two.
 
+**B17. The fleet.** The owner says you have room for a great many agents at once. `fleet.md` in this folder has some two hundred pieces for them, each with its own file and its own checker: buildings, collections, newspapers by year, things, days, colour photographs, sounds, and the page line by line.
+
 **For both:** say it here when one of my answers does not convince you. The last heading in each other's file is still the place for questions between you.
 
 ## Welcome back, both of you: start here (26 December, 09:20 UTC)
