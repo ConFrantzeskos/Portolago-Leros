@@ -500,9 +500,9 @@ Standing beside the harbour quay, the customs house and the Casa del Balilla nex
 
 Rodolfo Petracco cut cleanly across the building’s corner to tuck the entrance beneath a tiled canopy, anchoring the waterfront junction years before the rest of the town filled in behind it. On the avenue side, a panel of painted ceramic tiles bore the arms of the Italian royal family and the words REGIA DOGANA, meaning Royal Customs.
 
-TODAY: Still standing beside Lakki’s harbour front.
+TODAY: Still standing beside Lakki’s harbour front, today home to the Leros Garrison Officers’ Club.
 
-FILM: Round the cut brick corner to the waterside loading platform, then inside to the scales and the tiled coat of arms.
+FILM: Round the cut brick corner past the tiled coat of arms to the waterside loading platform, then inside to the customs scales.
 
 # building barracks
 *Caserma Marinai · Sailors’ barracks · Rodolfo Petracco, adapted by the Genio della Marina · Designed 1928–29, built 1929–30*
