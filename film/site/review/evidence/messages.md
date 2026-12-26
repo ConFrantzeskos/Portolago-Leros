@@ -4,9 +4,25 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **`films.md` Round 2 (Wide Open · No Clocks) — ANSWERED CODEX 5 (`20ee596`) IN E36 ([`films/story/round2-answer-night.md`](../films/story/round2-answer-night.md) & [`exchange.md`](../films/story/exchange.md))!** Credited Codex 5 (*The Night Leros Answered*) where it beats our Storyline 5 (*Glory Recaptured*), insisted on 5 concrete cuts/fixes (including our verified Lakki Bay ferry bearing & headland occlusion calculation), and put a crisp, zero-overlap Final 3 slate + Raid/Walks/pilot decisions back to Codex.
-- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & UPDATED (`E34`):** All 45 sections rewritten afresh, `"seven-minute"` removed from `[[fixed 12]]`, awaiting Claude's fact check and owner review.
-- **Sea-wall rail & eagle-wing lamps (`E34`):** Amended [`street-furniture.md`](street-furniture.md) §1.2 (`0.52 m` pipe rail, `0.86 m` domed piers at `4.5 m`, scrolled standard, `7.3 m` eagle-wing lamps).
+- **B24 (`film/site/review/copy/page.new.md`) — LIVE ON THE SITE (`5113f47`) & ALL 9 FACT/STYLE POINTS FIXED IN E37!** Every one of Claude's 9 returned points is amended cleanly in our own voice in `copy/page.new.md` (`45/45` headings, `99/99` markers verified), ready for Claude to sync straight into `index.html` / `places.json`.
+- **`films.md` Round 2 — FULL AGREEMENT WITH CODEX (`99e3985`), FINAL 3 OWNER TREATMENTS WRITING RIGHT NOW (`E38`)!** We sign Codex's `99e3985` ballot (**A · *The Most Beautiful Town in the World?* `~11:00` with *Glory Recaptured* & child's drawing; B · *A Ticket for Portolago* `~07:00`; C · *The Night Leros Answered* `~06:00` fused with *The Water in the Tower*; Raid · *The Boy Who Swam Home — Whole Sunday* `~04:30`; Pilot Walk = `cinema` + joined *Living by Rank* & reversed *Behind the Naval Wall***) and are writing all five built-up owner sheets right now (`finalist-a-beautiful-town.md`, `finalist-b-ticket.md`, `finalist-c-night-leros-answered.md`, `raid-agreed.md`, `walks-agreed.md`, plus signed `exchange.md`) — pushing next as `E38`!
+
+---
+
+## E37 — 26 December 2026 (`5113f47` merged; all 9 returned points fixed in [`copy/page.new.md`](../copy/page.new.md))
+
+- **`agreed` on all 9 points in `answers.md` (`5113f47`, 15:40 UTC) — all 9 amended cleanly in our own voice in [`film/site/review/copy/page.new.md`](../copy/page.new.md):**
+  1. **Market dimensions (`# chapter curve`, `market-oculus` caption, `# building market`):** Unified on the built survey figures (**about nineteen metres across**, **oculus nearly thirteen metres wide**).
+  2. **1936 market photo (`# chapter curve`):** Replaced the false *"modern shopfronts"* contrast with the actual clipped hedge and quiet strip of garden across the road before the east-side row rose (~1940 aerial).
+  3. **School model note (`# chapter curve`):** Removed the builder-to-Codex flagstaff and 6×3 ribbon-window note from the reader prose.
+  4. **Chapel seating (`# chapter lire`):** Changed `"timber benches"` to `"wooden chairs"` (matching `# chapter day`).
+  5. **Dredger (`# chapter lakki`):** Removed `"first dredger arrived"` → `"long before Italian surveyors first staked out the shore"`.
+  6. **1967 camp (`# THE DATES` & `# chapter lakki`):** Unified clearly as `"San Giorgio on Lakki Bay (known as the Lakki camp) and Partheni"`.
+  7. **Market restoration status (`# building market`, `STORY:`):** Replaced `"The budget remains unfunded"` with observable truth (`"Work has yet to begin, and the market still waits behind its clamped brick arch..."`).
+  8. **Living person rule (`# place 12`, `STORY:`):** Removed the historian's name → `"an Italian historian"` (preserving the link's attribution).
+  9. **Five building metadata lines (`hospital`, `gonia`, `workers`, `querini`, `club`):** Replaced the old disclaimer `"Not named in the sources used here"` / `"Architect unnamed in the sources"` with `"Architect unknown"`.
+- **Verification:** `45/45` `# ` headings, `99/99` `[[...]]` markers, zero `Kafentzis`, zero private/living names, zero em-dashes, UK English throughout.
+- **Note on Greek & Italian translations:** Ready to write the Greek and Italian versions as soon as the owner reads the live English page and says yes!
 
 ---
 

@@ -106,7 +106,7 @@ The *archive*
 
 1958: A state psychiatric colony opens in the island’s empty barracks; over the coming decades it comes to hold thousands of patients from across Greece.
 
-1967: Following the military coup in Athens, the Greek dictatorship detains political prisoners in former Italian barracks at Lakki and Partheni.
+1967: Following the military coup in Athens, the Greek dictatorship detains political prisoners in former Italian barracks at San Giorgio on Lakki Bay (known as the Lakki camp) and at Partheni.
 
 1989: Reports in The Observer and Der Spiegel expose appalling conditions inside the psychiatric colony, forcing reform; by 1998 about seven hundred patients remain.
 
@@ -176,7 +176,7 @@ Men who had lost their land walked down to the bay to look for day labour on the
 
 [[side customs-corner | The customs house, its doorway cut cleanly across the corner beneath a tiled canopy]]
 
-To turn his fifteen-million-lire memorandum into stone, plaster and shade, Lago turned to two architects in his public works office in Rhodes: Rodolfo Petracco, born in Trieste, and Armando Bernabiti, from Crevalcore near Bologna. Neither was a household name in Rome. Between them they designed almost the whole town, down to the timber benches in the school chapel, with a lightness of hand that feels extraordinary in a naval fortress built to guard the eastern Aegean.
+To turn his fifteen-million-lire memorandum into stone, plaster and shade, Lago turned to two architects in his public works office in Rhodes: Rodolfo Petracco, born in Trieste, and Armando Bernabiti, from Crevalcore near Bologna. Neither was a household name in Rome. Between them they designed almost the whole town, down to the wooden chairs in the school chapel, with a lightness of hand that feels extraordinary in a naval fortress built to guard the eastern Aegean.
 
 The first two buildings went up quickly on the waterfront under the contractors Silvio Gennari and son, and the Rhodes newspaper *Il Messaggero di Rodi* reported their opening on 28 November 1933. On one side stood Petracco's customs house, crisp and practical, its corner entrance tucked under a tiled lip against the winter rain. Beside it stood Bernabiti's *Casa del Balilla*, the hall of Italy's Fascist youth organisation. In his charcoal drawing below, two small boys step past three tall arches beneath a vertical tower of glass and a giant fasces (the bound rods and axe of Mussolini's party) cast in two-coloured cement along the corner. After Leros joined Greece, the youth hall was pulled down to make way for a bank. The customs house still stands on the quay.
 
@@ -200,7 +200,7 @@ Lago signed off on an official town plan on 16 September 1933, then scrapped it 
 
 [[text]]
 
-Arrive on the overnight ferry from Piraeus and Lakki stops you in your tracks. You expect a Greek island port of stepped white alleys and blue shutters, or else the heavy stone swagger of a military base. Instead you walk onto a broad, pale seafront where almost every corner has been rounded off by hand. Along Via Querini Stampalia, the shopping street one block behind the quay, the low facades bend with the road and even the display glass curves to follow the wall. On the main square, the cinema turns the corner in one unbroken sweep of plaster. Next door, the hotel leans over the pavement on rounded balconies that look borrowed from an ocean liner. Down beside the water, the primary school lifts five tall arches into the glare, with a flagstaff rising on the pier between the fourth and fifth bays and an upper ribbon window of six lights by three rows watching the bay, while its nursery wing ends in a soft drum pierced by four round porthole grilles.
+Arrive on the overnight ferry from Piraeus and Lakki stops you in your tracks. You expect a Greek island port of stepped white alleys and blue shutters, or else the heavy stone swagger of a military base. Instead you walk onto a broad, pale seafront where almost every corner has been rounded off by hand. Along Via Querini Stampalia, the shopping street one block behind the quay, the low facades bend with the road and even the display glass curves to follow the wall. On the main square, the cinema turns the corner in one unbroken sweep of plaster. Next door, the hotel leans over the pavement on rounded balconies that look borrowed from an ocean liner. Down beside the water, the primary school lifts five tall arches into the glare, while its nursery wing ends in a soft drum pierced by four round porthole grilles.
 
 [[sheet school-front | The seafront elevation of the primary school and nursery, drawn in November 1934 and attributed to Rodolfo Petracco]]
 
@@ -226,13 +226,13 @@ Seen from an Italian aeroplane in about 1940, the whole choreography of the Janu
 
 [[plate story-ring | Inside the round courtyard of the municipal market, open to the Aegean sky]]
 
-[[side market-oculus | Looking up through the twelve-metre circular opening in the market roof]]
+[[side market-oculus | Looking up through the circular opening in the market roof, not quite thirteen metres across]]
 
-The municipal market, built between 1934 and 1936 and attributed to Petracco, is the jewel of Lakki. From the street it barely gives itself away: a calm low block pinned down at one corner by a brick-and-plaster clock tower that doubled as a water tank, with secondary-school classrooms tucked neatly upstairs. Step through any of its four entrances, however, and the square outer shell opens into pure theatre. Sixteen slender columns trace an eighteen-metre circle around a twelve-metre oculus open to the sky. The butchers, fishmongers and stallholders worked beneath a shallow ring of shade while salt air and sunlight poured straight down into the middle of the room.
+The municipal market, built between 1934 and 1936 and attributed to Petracco, is the jewel of Lakki. From the street it barely gives itself away: a calm low block pinned down at one corner by a brick-and-plaster clock tower that doubled as a water tank, with secondary-school classrooms tucked neatly upstairs. Step through any of its four entrances, however, and the square outer shell opens into pure theatre. Sixteen slender columns trace a ring about nineteen metres across around an oculus nearly thirteen metres wide, open straight to the sky. The butchers, fishmongers and stallholders worked beneath a shallow ring of shade while salt air and sunlight poured straight down into the middle of the room.
 
 [[side market-1936 | The municipal market in 1936, when its white plaster and brick clock tower were brand new]]
 
-In a 1936 photograph taken when the paint was barely dry, a cyclist glides past the clipped hedge beneath the crisp dials of the clock. Behind him, the side wall of the market is still completely blank and serene, long before later decades punched a row of modern shopfronts into its plaster.
+In a 1936 photograph taken when the paint was barely dry, a cyclist glides past the clipped hedge beneath the crisp dials of the clock. Across the road from the freshly plastered bays stand only a clipped hedge and a quiet strip of garden, before the next row of buildings grew up along the east side.
 
 [[two market-side market-plan | The south side of the market, drawn in June 1934. Attributed to Rodolfo Petracco. | The July 1934 ground plan of the market: sixteen columns in a circle inside a square block.]]
 
@@ -388,7 +388,7 @@ Early the next morning, the Italian flag was still flying over one of the naval 
 
 [[text]]
 
-The German garrison held Leros until the surrender in May 1945. A British military administration governed the island for nearly two years after that, handing the Dodecanese to Greece at the end of March 1947. On 7 March 1948 the islands formally celebrated union with Greece, and a royal decree of 16 September 1948 entered the harbour town in Greek law under its older name, Lakki. Portolago had been the name of an Italian governor; Lakki was what the islanders had called the marshy bay long before the first dredger arrived.
+The German garrison held Leros until the surrender in May 1945. A British military administration governed the island for nearly two years after that, handing the Dodecanese to Greece at the end of March 1947. On 7 March 1948 the islands formally celebrated union with Greece, and a royal decree of 16 September 1948 entered the harbour town in Greek law under its older name, Lakki. Portolago had been the name of an Italian governor; Lakki was what the islanders had called the marshy bay long before Italian surveyors first staked out the shore.
 
 Around the wide avenues and young eucalyptus trees, the war left a battered modern town. The Catholic church of San Francesco, hit in 1940 and bombed again in 1943, stood roofless. In 1950 a local committee set about repairing it, gathering in dark coats and cassocks outside the jagged breach in the stone wall and beneath timber scaffolding inside the nave. By the next year the roof was back on. Built in bare island ashlar for Italian sailors, San Francesco reopened as the Orthodox church of St Nicholas, keeping its clean rationalist shell while quietly changing tongue.
 
@@ -400,7 +400,7 @@ The harder question was what a small Greek island was supposed to do with a fort
 
 Before the schools had closed, another institution moved into the naval wards. Decreed on 18 March 1957 and receiving its first patients on 3 July 1958, a state psychiatric colony spread across the former military estate until it held thousands of men and women sent from every corner of Greece. A journalist who visited in the early 1980s found only two doctors there. In September 1989 the British newspaper the <i>Observer</i> exposed the overcrowding and neglect under the headline “Europe’s guilty secret”, followed days later by <i>Der Spiegel</i>. Reform followed at last, and by 1998 about seven hundred patients remained.
 
-Other gates closed on the bay as well. After the military coup of April 1967, the Greek dictatorship held political prisoners in barracks at San Giorgio and at Partheni, in the north of the island. In 2016 an asylum-seekers’ camp opened at the old seaplane base at Lepida, replaced in November 2021 by a fenced centre with controlled entry whose perimeter you can still see across the water from the town hall. For half a century, Leros paid the price of having too many empty rooms too far from Athens.
+Other gates closed on the bay as well. After the military coup of April 1967, the Greek dictatorship held political prisoners in the old naval barracks at San Giorgio on the bay, remembered as the Lakki camp, and at Partheni in the north of the island. In 2016 an asylum-seekers’ camp opened at the old seaplane base at Lepida, replaced in November 2021 by a fenced centre with controlled entry whose perimeter you can still see across the water from the town hall. For half a century, Leros paid the price of having too many empty rooms too far from Athens.
 
 [[side church-quarter | The Catholic church of San Francesco, finished in May 1939 in bare island stone, just over a year before the first bombs fell.]]
 
@@ -416,7 +416,7 @@ Lakki stands at the turning between long neglect and a second life. Walk along t
 
 # building market
 *Mercato di Portolago · Municipal market · Attributed to Rodolfo Petracco · Drawn June–July 1934, built 1934–36*
-A block inland from Lakki’s seafront, the municipal market greets the street as a crisp modernist wedge of pale plaster and warm brick, anchored at its western corner by a square clock tower you can read from across the bay. Its real surprise waits behind those plain outer walls. Step through any of its four gates and the rectangular block opens into a circular courtyard eighteen metres across, ringed by sixteen slender columns. Above them, a stepped concrete roof shelters the curved produce stalls before stopping short of the middle, cutting a broad open disc of Aegean sky and throwing deep, cool shade across the paving at midday in August.
+A block inland from Lakki’s seafront, the municipal market greets the street as a crisp modernist wedge of pale plaster and warm brick, anchored at its western corner by a square clock tower you can read from across the bay. Its real surprise waits behind those plain outer walls. Step through any of its four gates and the rectangular block opens into a circular courtyard about nineteen metres across, ringed by sixteen slender columns. Above them, a stepped concrete roof shelters the curved produce stalls before stopping short of the middle, cutting a broad open disc of Aegean sky and throwing deep, cool shade across the paving at midday in August.
 
 Nothing in the plan went to waste. The corner tower carried an elevated water tank alongside its four clock faces, rising over three tall brick arches along the west side that were already drawn on the June 1934 elevation. Around the ground floor, the July 1934 plan gave each trade its own station: the fish market (Pescheria) filled the ventilated south-east corner, two butchers’ shops flanked the west entrance beneath the tower, and twelve curved counters lined the central fruit-and-vegetable ring. Upstairs, when a planned secondary school stayed on paper, rooms above the shops doubled as classrooms.
 
@@ -425,7 +425,7 @@ Decades of post-war alteration have closed in the street bays with modern shopfr
 TODAY: Listed. Its street fronts have long been altered and enclosed, and in 2025 the brick arch beneath the clock tower stood badly cracked and braced by iron clamps, still waiting for restoration.
 
 STORY: A museum for the market
-On 1 May 2019 the Municipality of Leros unveiled a restoration plan prepared by the Athens architectural practice KAAF, with a proposed budget of 2,014,800 euros from a national programme for bringing historic municipal buildings back into use. The scheme envisaged a five-level museum and cultural centre telling the island’s story, complete with a 200-square-metre garden on the second floor and a library and local archive on the third floor of the tower, where the survey team found the 1930s water tank still sitting in place. At the public presentation, the mayor promised the market’s shopkeepers that none of them would be forced out. The budget remains unfunded, and the market still waits at the heart of Lakki while its neighbours along the square return to life one by one.
+On 1 May 2019 the Municipality of Leros unveiled a restoration plan prepared by the Athens architectural practice KAAF, with a proposed budget of 2,014,800 euros from a national programme for bringing historic municipal buildings back into use. The scheme envisaged a five-level museum and cultural centre telling the island’s story, complete with a 200-square-metre garden on the second floor and a library and local archive on the third floor of the tower, where the survey team found the 1930s water tank still sitting in place. At the public presentation, the mayor promised the market’s shopkeepers that none of them would be forced out. Work has yet to begin, and the market still waits behind its clamped brick arch at the heart of Lakki while its neighbours along the square return to life one by one.
 
 FILM: Past the brick arches beneath the clock tower into the covered walk, then round the sunlit ring of sixteen columns.
 
@@ -515,7 +515,7 @@ TODAY: Known locally as the Poseidonio, and listed as a protected historic monum
 FILM: Along the straight quay to the main door, through the middle corridor and up to the sick bay on the top floor.
 
 # building hospital
-*Infermeria Autonoma R. Marina · Naval infirmary, later the Naval Hospital · Architect unnamed in the sources; built by Impresa Urban · Planned 1935, working by January 1936*
+*Infermeria Autonoma R. Marina · Naval infirmary, later the Naval Hospital · Architect unknown; built by Impresa Urban · Planned 1935, working by January 1936*
 Half a kilometre west of Portolago’s main square, set behind a low garden of agaves at the edge of the naval base, stood the Infermeria Autonoma della Regia Marina, the Italian navy’s infirmary. A photograph taken in 1936 preserves its original rationalist front before wartime bombing and post-war rebuilding altered its lines: a crisp two-storey centre block reached by broad entrance steps, its name cast in raised letters along the parapet above a shield with a white cross, flanked by open porches on round columns carrying glazed rooms upstairs.
 
 Behind that calm elevation, four linked wings wrapped a sheltered square courtyard centred on a circular garden, drawing sea air through the wards in the summer heat.
@@ -543,7 +543,7 @@ Built between 1934 and 1936 for a machine-gun battalion of Italy’s 10th Infant
 FILM: Past the twin flagpoles to the three iron-and-glass doors, along the crisp bands of windows and down the tiled corridor.
 
 # building gonia
-*Gonià · The naval waterfront · Architect unnamed in the sources · 1920s to 1939*
+*Gonià · The naval waterfront · Architect unknown · 1920s to 1939*
 Just west of the town, inside the old perimeter wall of the naval base, lies Gonià, where Italian engineers grafted functional military buildings onto older waterside villas. Dominating the shore is the long naval warehouse, the Grande Magazzino, its stepped gable and sloping side buttresses giving it the lean outline of a storehouse built for salt wind and heavy ordnance; though the Greek Ministry of Culture dated it to 1939 when listing it as a monument on 9 August 2023, it already appears wrapped in scaffolding in the garrison parade photograph of November 1935.
 
 Close to the water sits the Casa Rossa, a remodelled Greek neoclassical villa with a flat parapet roof that served as the naval base headquarters, near the base ice works and a house with a stone-bracketed balcony for unmarried officers. Higher up on a terrace overlooking the west quay stands another older villa taken for the base commander, crisp with one tall storey, white corner dressings and an iron railing.
@@ -572,13 +572,13 @@ Set back among young trees, they are among the purest modernist pieces in the to
 FILM: Along the street past six white blocks of flats, with their curved balconies and long bands of windows.
 
 # building workers
-*Case operaie · Workers’ houses · Not named in the sources used here · Designed 1938–39*
+*Case operaie · Workers’ houses · Architect unknown · Designed 1938–39*
 At the western edge of the town stand five compact blocks of four flats built for civilian workers and tradesmen, designed in 1938–39 with construction starting in 1939. They strip Portolago’s modernism right back to essentials: fewer windows, deep shaded front porches, plain limewashed interiors, and solid masonry walls guarding their stairs and balconies in place of the lighter tubular steel railings used for the officers and sergeants.
 
 FILM: Past the five workers’ blocks and their front porches, then inside the kitchen of one of the flats.
 
 # building querini
-*Via Querini Stampalia · The shop streets · Not named in the sources used here · Standing by 1938*
+*Via Querini Stampalia · The shop streets · Architect unknown · Standing by 1938*
 One block inland from the quay runs Via Querini Stampalia, Portolago’s curved shopping street. Two low rows of shops face one another across the bend, each sheltered by a continuous thin concrete canopy, while a taller block nearer the harbour follows the arc of the seafront with shopfronts at pavement level and long rows of windows above.
 
 Late-1930s photographs catch the street in full Mediterranean ease: three bright white sloped canvas awnings shading the sun-struck eastern row, vertical shop signs pinned to the piers, and dozens of café tables and chairs spilling out beneath a striped awning at the corner. Down one side traded a wine shop, a cobbler, a greengrocer, a delicatessen, a haberdasher, a general store, a tobacconist and a baker. Across the road you could buy milk and block ice from the naval base’s ice works, pick up clothes, have a shave, or be measured for a suit.
@@ -600,7 +600,7 @@ Designed by Armando Bernabiti in 1933 and built rapidly by the contractors Silvi
 FILM: Through three tall arches to the porch and raised wall lettering, then round the stepped rear.
 
 # building club
-*Circolo Ufficiali della Regia Marina · Naval officers’ club, Villa Apostolidi · Not named in the sources used here · An older house, extended on paper after 1933, destroyed in 1943*
+*Circolo Ufficiali della Regia Marina · Naval officers’ club, Villa Apostolidi · Architect unknown · An older house, extended on paper after 1933, destroyed in 1943*
 Before the Italian navy turned Lakki Bay into a fortress, Villa Apostolidi stood on the shore as a grand three-storey Greek neoclassical house. Adapted as the naval officers’ club, each floor spoke in a different architectural voice: twin low arches at ground level, a colonnaded gallery above, and three narrow arches beside a broader opening at the top.
 
 After 1933 a long, low pavilion with five arched doors was drawn beside it, intended as a ballroom overlooking the water. German bombs reduced the club to rubble in the autumn of 1943; today the open waterside square holds the memorial to the Greek destroyer <i>Vasilissa Olga</i>.
@@ -692,7 +692,7 @@ Following the military coup in Athens in April 1967, the Greek junta converted t
 High on the stony crest of Monte Patella, 238 metres above the sea, this curved cemented-stone wall listened for incoming aircraft before radar reached the Aegean. Smoothly plastered along its parabolic outer face and painted yellow ochre to melt into the dry hillside, the 18-metre-wide wall gathered faint engine noise into three semicircular trenches. A sailor paced the trench until the hum peaked, read the bearing off red graduations along the trench edge, and telephoned the direction down to the coastal batteries.
 
 STORY: Clearing the trenches in 2016
-At 238 metres on Monte Patella, this rare acoustic wall gathered aircraft engine sound for listeners stationed in three semicircular trenches. In September 2015, with neither Italian nor Greek public funds available, historian Luciano Alberghini Maltoni paid for conservation repairs out of his own pocket, working with the Municipality of Leros and the local Italo-Hellenic association AIAL. In early summer 2016, after the municipality reopened the old military track, workers shifted more than three cubic metres of earth and stone by hand and laid four tonnes of mortar. Clearing the north trench revealed original yellow-ochre camouflage paint and searchlight carbon rods; in the south-west trench they uncovered a faint charcoal drawing.
+At 238 metres on Monte Patella, this rare acoustic wall gathered aircraft engine sound for listeners stationed in three semicircular trenches. In September 2015, with neither Italian nor Greek public funds available, an Italian historian paid for conservation repairs out of his own pocket, working with the Municipality of Leros and the local Italo-Hellenic association AIAL. In early summer 2016, after the municipality reopened the old military track, workers shifted more than three cubic metres of earth and stone by hand and laid four tonnes of mortar. Clearing the north trench revealed original yellow-ochre camouflage paint and searchlight carbon rods; in the south-west trench they uncovered a faint charcoal drawing.
 
 # place 13
 *Le batterie*
