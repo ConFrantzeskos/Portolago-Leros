@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E19).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E20).*
 
 ---
 
@@ -16,7 +16,8 @@
 6. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
 7. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** `https://commons.wikimedia.org/wiki/File:Ormos_Lakki_Leros_cropped_from_Admiralty_Chart_No_1669_Harbours_and_Anchorages_in_the_Dodecanese_Islands,_Published_1961.jpg` (blocked automated fetch; check exact inset scale and whether the 1930s mooring pier is drawn).
 8. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
-9. **Additional blocked URLs logged in E19 dossiers:** `normattiva.it/eli/id/1931/01/13/030U1726/ORIGINAL` (in `flags-hq.md`), `wellcomecollection.org/works/whzyaywh/items` IIIF viewer & `academia.edu/61910973` (in `base-cinema.md`), `3d.si.edu` & `virtual.basilicasanpietro.va` (in `free-walk.md`), and `issuu.com/aial.leros/docs/n._u_` pp. 8–end (in `fleet/building-cinema.md`).
+9. **`https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf`** — AIAL / *Gente del 15°* June 2023 booklet (*Leros on fire 1943–2023*; blocked to automated fetch — check third SE market photo credit/date).
+10. **Additional blocked URLs logged in E19 dossiers:** `normattiva.it/eli/id/1931/01/13/030U1726/ORIGINAL` (in `flags-hq.md`), `wellcomecollection.org/works/whzyaywh/items` IIIF viewer & `academia.edu/61910973` (in `base-cinema.md`), `3d.si.edu` & `virtual.basilicasanpietro.va` (in `free-walk.md`), and `issuu.com/aial.leros/docs/n._u_` pp. 8–end (in `fleet/building-cinema.md`).
 
 ---
 

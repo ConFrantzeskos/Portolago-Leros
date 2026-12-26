@@ -1,0 +1,250 @@
+[
+  {
+    "number": 1,
+    "key": "carabinieri",
+    "name": "Caserma dei Carabinieri",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "AIAL 80th Battle of Leros conference abstracts (https://www.aial.gr/convegno-80th-battle-of-leros/): Luca Pignataro covers Italian Carabinieri on Leros under German occupation in 1944-1945 and Beppe Moscatelli covers his father at San Giorgio-Portolago (1938-1943), neither tying a specific event to the Agia Marina barracks",
+      "AIAL military architecture survey (https://www.aial.gr/ledilizia-militare-a-leros/)",
+      "Leros Military History (https://lerosmilitaryhistory.com/)",
+      "Repository evidence files (film/site/review/evidence/island.md, claims.csv, questions.md)",
+      "Italian and English web searches for Agia Marina / Santa Marina Carabinieri barracks events (1933-1945)"
+    ],
+    "checked": "Opened AIAL conference abstracts and military architecture pages directly; no event tied specifically to the Agia Marina barracks was found."
+  },
+  {
+    "number": 2,
+    "key": "dogana",
+    "name": "Dogana",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "Repository evidence files (film/site/review/evidence/island.md, claims.csv, questions.md): notes Martinoli & Perotti (1999), p. 255, recording only Petracco's 1932-1933 alteration and an unbuilt larger scheme",
+      "AIAL conference abstracts (https://www.aial.gr/convegno-80th-battle-of-leros/)",
+      "AIAL military architecture survey (https://www.aial.gr/ledilizia-militare-a-leros/)",
+      "Italian, Greek, and English web searches for Santa Marina / Agia Marina customs house (Dogana) incidents"
+    ],
+    "checked": "Checked repository notes and opened AIAL pages; no documented event tied to the Agia Marina customs house was found."
+  },
+  {
+    "number": 3,
+    "key": "poste",
+    "name": "Regie Poste",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "Alfred F. Kugel, 'The Italians in the Aegean Islands 1912-1945' (https://www.militaryphs.org/KUGEL/exhibits/ItalAeg/itale04m.pdf, pp. 10-11): records only that the Santa Marina branch post office opened in early 1934 with standard and airmail postmarks ('Lero Santa Marina/(Egeo)') used into the 1940s, and a philatelic cover dated 29 August 1938; too thin for a full narrative",
+      "Hellenic Philatelic Society exhibit search (perin-italian-dodecanese.pdf)",
+      "Repository evidence files (film/site/review/evidence/island.md, claims.csv)"
+    ],
+    "checked": "Opened Kugel PDF directly; postal-marking notes alone were judged too thin to constitute a standalone story."
+  },
+  {
+    "number": 4,
+    "key": "mercato",
+    "name": "Mercato di Santa Marina",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "AIAL 80th Battle of Leros conference abstracts (https://www.aial.gr/convegno-80th-battle-of-leros/): Tassos Dallaris's memory of Nikolas's butcher shop concerns the market at Portolago (Lakki), not Agia Marina",
+      "Repository evidence files (film/site/review/evidence/island.md, claims.csv, questions.md)",
+      "Italian and English web searches for Mercato di Santa Marina / Agia Marina market events"
+    ],
+    "checked": "Opened AIAL conference abstracts and searched Italian and English sources; no event tied specifically to the Agia Marina market was found."
+  },
+  {
+    "number": 5,
+    "key": "lepida",
+    "name": "Idroscalo di Lepida",
+    "heading": "The hangars shipped to Athens",
+    "word_count": 100,
+    "story": "Italy began building its seaplane base at Lepida, on the sheltered bay south of Portolago, in early 1923. On 24 May 1929 the King of Italy inspected the station. Its large steel seaplane hangars survived the Second World War. Soon after the war, the Hellenic Air Force dismantled two of the hangars on Leros and shipped them to mainland Greece. One was rebuilt at Elefsina and the other at Dekelia air base near Athens, where it still houses the Hellenic Air Force Museum and is called Hangar Leros. After union with Greece in 1948, the headquarters became a psychiatric ward.",
+    "sources": [
+      {
+        "citation": "Hellenic Air Force General Staff, 'Αεροπορική Συλλογή' (Hellenic Air Force Museum)",
+        "url": "https://www.haf.gr/history/museum/collection/",
+        "quote": "δύο από τα υπόστεγα της Λέρου μεταφέρθηκαν αποσυναρμολογημένα στην ηπειρωτική Ελλάδα, από τα οποία το ένα στήθηκε στην Δεκέλεια και το άλλο στην Ελευσίνα."
+      },
+      {
+        "citation": "Hellenic Air Force General Staff, 'Αεροπορική Συλλογή' (Hellenic Air Force Museum)",
+        "url": "https://www.haf.gr/history/museum/collection/",
+        "quote": "Η αεροπορική συλλογή του Μουσείου στεγάζεται κατά το μεγαλύτερο μέρος στο υπόστεγο “Λέρος”."
+      },
+      {
+        "citation": "Frantsesko DiPierro, 'Aeroporto G. Rosseti', Leros Military History (31 August 2023)",
+        "url": "https://lerosmilitaryhistory.com/aeroporto-g-rosseti/",
+        "quote": "On 24/5/1929, the building as well as Leros as a strategic base received a visit from the then King of Italy."
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://www.haf.gr/history/museum/collection/, https://www.haf.gr/en/history/museum/, and https://lerosmilitaryhistory.com/aeroporto-g-rosseti/ directly."
+  },
+  {
+    "number": 6,
+    "key": "centrale",
+    "name": "Centrale elettrica",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "Leros Military History, 'The floating dry dock of St. George and its unfair destruction' (https://lerosmilitaryhistory.com/the-floating-dry-dock-of-st-george-and-its-unfair-destruction/): passing reference only to the post-war removal of old Greek Public Power Corporation generators from Temenia",
+      "SearchCulture / Technical Chamber of Greece (https://www.searchculture.gr/aggregator/edm/Dig_TEE/000170-15736?language=en): verified to be the S.I.E.R. power station in Rhodes, not Leros",
+      "Greek web searches for Temenia power station (Τεμένια ΔΕΗ Λέρος)",
+      "Repository evidence files (film/site/review/evidence/island.md, claims.csv)"
+    ],
+    "checked": "Opened Leros Military History and SearchCulture pages directly; no concrete dated event tied to the Temenia power station was found."
+  },
+  {
+    "number": 7,
+    "key": "cimitero",
+    "name": "Cimitero cattolico",
+    "heading": "The wine merchant’s nine-page register",
+    "word_count": 100,
+    "story": "After the Second World War, Francesco Gargiulo, a wine merchant from near Naples born in 1899, remained as the only Italian resident on Leros. At the Catholic cemetery in Temenia, he tended the graves until the Italian military dead were exhumed and moved to Bari in 1954. Between 1945 and 1954 he kept a nine-page ink register with two drawn plans of the plots. It records 506 burials in 431 graves, including 198 servicemen killed during the 1943 fighting, 125 of them unidentified, and 97 civilians and children buried since 1916. His daughter later found the pages in a storeroom.",
+    "sources": [
+      {
+        "citation": "AIAL (Associazione Culturale Italo-Ellenica), 'Il Cimitero di Portolago'",
+        "url": "https://www.aial.gr/il-cimitero-di-portolago/",
+        "quote": "Il documento registra la presenza all'atto della compilazione di 431 tombe e di 506 salme inumate"
+      },
+      {
+        "citation": "Dodecaneso, 'Elenco nominativo e sistemazione topografica delle salme inumate nel Cimitero cattolico di Portolago in contrada Temenia' (22 November 2025)",
+        "url": "https://www.dodecaneso.org/content/elenco-nominativo-e-sistemazione-topografica-delle-salme-inumate-nel-cimitero-cattolico-di-portolago-in-contrada-temenia/",
+        "quote": "prima che i resti venissero riesumati e traslati nel 1954 presso il Sacrario dei Caduti d'Oltremare di Bari."
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://www.aial.gr/il-cimitero-di-portolago/ and https://www.dodecaneso.org/content/elenco-nominativo-e-sistemazione-topografica-delle-salme-inumate-nel-cimitero-cattolico-di-portolago-in-contrada-temenia/ directly; omitted living daughter's name per privacy rule."
+  },
+  {
+    "number": 8,
+    "key": "cappella",
+    "name": "Cappella",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "AIAL, 'Il Cimitero di Portolago' (https://www.aial.gr/il-cimitero-di-portolago/): Gargiulo's register cites the chapel only as a landmark for grave rows ('A destra della Cappella lungo il muro'); Sister Irene Oddi's 1944 grave was found beside a newer private family chapel",
+      "Dodecaneso cemetery register report (https://www.dodecaneso.org/content/elenco-nominativo-e-sistemazione-topografica-delle-salme-inumate-nel-cimitero-cattolico-di-portolago-in-contrada-temenia/)",
+      "Italian web searches for Temenia cemetery chapel events"
+    ],
+    "checked": "Opened both cemetery register sources directly; no standalone event inside or at the cemetery chapel was found."
+  },
+  {
+    "number": 9,
+    "key": "sangiorgio",
+    "name": "San Giorgio",
+    "heading": "A broken submarine hidden under canvas",
+    "word_count": 95,
+    "story": "At 21:00 on 9 December 1941, the Italian submarine Scirè moored at the submarine quay in Portolago Bay, home to Italy’s 5th Submarine Group. Commanded by Junio Valerio Borghese, it was bound for Alexandria, but its port engine compressor had failed on passage. Next morning, base staff hid the deck cylinders holding its manned torpedoes under canvas hoods and masked another submarine beside it to suggest routine repairs. Technicians stripped the compressor and replaced the damaged parts. Ten naval frogmen arrived from Rhodes by torpedo boat at 02:00 on 12 December before Scirè sailed south.",
+    "sources": [
+      {
+        "citation": "Emanuele Bianchi, '9 dicembre 1941, il sommergibile Scirè raggiunge Lero', Marina Militare (9 December 2020), citing Cernuschi & Tirondola and Borghese's December 1941 mission report",
+        "url": "https://www.marina.difesa.it/media-cultura/Notiziario-online/Pagine/20201209_9_dicembre_1941_il_sommergibile_Scire_raggiunge_Lero.aspx",
+        "quote": "I cilindri del Smg. vengono nascosti sotto cappe e sferzi per la tutela del segreto. Altro Smg. del V° Gruppo viene egualmente mascherato"
+      },
+      {
+        "citation": "Emanuele Bianchi, '9 dicembre 1941, il sommergibile Scirè raggiunge Lero', Marina Militare (9 December 2020)",
+        "url": "https://www.marina.difesa.it/media-cultura/Notiziario-online/Pagine/20201209_9_dicembre_1941_il_sommergibile_Scire_raggiunge_Lero.aspx",
+        "quote": "presero il mare a bordo di una torpediniera, alla volta di Porto Lago, dove arrivarono alle 02.00 del 12 dicembre"
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://www.marina.difesa.it/media-cultura/Notiziario-online/Pagine/20201209_9_dicembre_1941_il_sommergibile_Scire_raggiunge_Lero.aspx directly."
+  },
+  {
+    "number": 10,
+    "key": "merikia",
+    "name": "Merikià",
+    "heading": "",
+    "word_count": 0,
+    "story": "none found",
+    "sources": [],
+    "looked_in": [
+      "Greek National Tourism Organisation, 'Merikia Tunnel' (https://www.visitgreece.gr/experiences/culture/museums/merikia-tunnel): describes the restored 1930s ammunition tunnel now housing the War Museum without recording a specific wartime or opening incident",
+      "Leros Island guide, 'The War museum of Leros' (https://www.lerosisland.com/war-museum-of-leros.html)",
+      "Municipality of Leros War Museum listing (https://lerosisland.gr/en/listings/polemiko-mouseio/)",
+      "AIAL military architecture survey (https://www.aial.gr/ledilizia-militare-a-leros/) and 2023 conference abstracts (https://www.aial.gr/convegno-80th-battle-of-leros/)",
+      "English, Italian, and Greek web searches for Merikià wartime incidents and 2005 museum opening records"
+    ],
+    "checked": "Opened official tourism, municipal, and AIAL pages directly; tourist guides disagree on the 2005 opening month and no specific dated wartime or restoration event was found."
+  },
+  {
+    "number": 11,
+    "key": "parteni",
+    "name": "Partheni",
+    "heading": "The poet held in the barracks",
+    "word_count": 95,
+    "story": "After the military coup in Athens in April 1967, the Greek dictatorship turned the former Italian military buildings at Partheni, in northern Leros, into a camp for political prisoners. Arrested after the coup and first exiled to the island of Gyaros, the Greek poet Yannis Ritsos was transferred to Partheni in September 1967. In August 1968 he was admitted to Agios Savvas hospital in Athens with signs of bladder cancer. He returned briefly to the Leros camp before being moved under house arrest to Karlovasi on Samos, a restriction lifted in 1970 after international protests.",
+    "sources": [
+      {
+        "citation": "Yiannis Ritsos Museum, 'Biography'",
+        "url": "https://www.ritsosmuseum.gr/en/biography/",
+        "quote": "In April 1967, the military coup took place, and Ritsos was arrested and exiled to Gyaros. In September, he was transferred to Partheni, Leros."
+      },
+      {
+        "citation": "The Leros Way, 'November 17: A Milestone for Democracy in Greece'",
+        "url": "https://the-leros-way.com/about_leros/november-17-a-milestone-for-democracy-in-greece/",
+        "quote": "Old Italian military installations that were used as deportation camp."
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://www.ritsosmuseum.gr/en/biography/ and https://the-leros-way.com/about_leros/november-17-a-milestone-for-democracy-in-greece/ directly."
+  },
+  {
+    "number": 12,
+    "key": "ascolto",
+    "name": "Muro d’ascolto",
+    "heading": "Clearing the trenches in 2016",
+    "word_count": 105,
+    "story": "At 238 metres on Monte Patella, this curved stone wall focused aircraft engine noise for sailors in three semicircular trenches. In September 2015, with no Italian or Greek public funds available, historian Luciano Alberghini Maltoni paid for a conservation repair himself, arranged with the Municipality of Leros and the local Italo-Hellenic association AIAL. In early summer 2016, after the municipality reopened the military track, workers shifted over three cubic metres of earth and stone by hand and laid four tonnes of mortar. Clearing the north trench exposed original yellow-ochre camouflage paint and searchlight carbon rods. In the south-west trench, they found a faint charcoal drawing.",
+    "sources": [
+      {
+        "citation": "Luciano Alberghini Maltoni, 'Il Muro d'ascolto, una rarità di archeologia militare', Giano Public History APS",
+        "url": "https://gianophaps.it/il-muro-dascolto-una-rarita-di-archeologia-militare/",
+        "quote": "Furono impiegate circa 4 tonnellate di malta, movimentati a mano oltre 3 mc di terreno e pietre, spese circa 80 ore uomo."
+      },
+      {
+        "citation": "Luciano Alberghini Maltoni, 'Il Muro d'ascolto, una rarità di archeologia militare', Giano Public History APS",
+        "url": "https://gianophaps.it/il-muro-dascolto-una-rarita-di-archeologia-militare/",
+        "quote": "Nella fossa del QUADRANTE SUD OVEST sono state scoperte tracce di un disegno forse a carboncino non interpretabile"
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://gianophaps.it/il-muro-dascolto-una-rarita-di-archeologia-militare/ directly; named only author Luciano Alberghini Maltoni who published the report under his own name."
+  },
+  {
+    "number": 13,
+    "key": "cazzuni",
+    "name": "Le batterie",
+    "heading": "Spiking the guns at the narrows",
+    "word_count": 107,
+    "story": "On Cape Katsouni, at the northern jaw of the 400-metre entrance to Lakki Bay, Italian Artillery Captain Roberto Pacciani commanded two coastal batteries: four 102 mm guns at Battery PL 227 at 66 metres, and three 76 mm guns below at Battery PL 250 near the shore. With underwater barriers across the mouth, they kept German ships out of the harbour in 1943. According to local military history records, when the surrender order arrived, the crew of lower Battery PL 250 disabled their guns by throwing their shells into the sea, then escaped by speedboat to Turkey. After the war, the guns were cut up for scrap.",
+    "sources": [
+      {
+        "citation": "Frantsesko DiPierro, 'Cape Katsouni, PL 250 & PL 227', Leros Military History",
+        "url": "https://lerosmilitaryhistory.com/cape-katsouni-pl-250/",
+        "quote": "The fighters of Pl 250 immediately after the surrender order rendered the artillery useless by throwing the shells into the sea"
+      },
+      {
+        "citation": "Frantsesko DiPierro, 'Cape Katsouni, PL 250 & PL 227', Leros Military History",
+        "url": "https://lerosmilitaryhistory.com/cape-katsouni-pl-250/",
+        "quote": "then boarded a speedboat that took them to the shores of Turkey."
+      }
+    ],
+    "looked_in": [],
+    "checked": "Opened https://lerosmilitaryhistory.com/cape-katsouni-pl-250/ directly; attributed in text to local military history records without naming the local author in running prose."
+  }
+]

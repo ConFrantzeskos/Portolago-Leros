@@ -1,0 +1,149 @@
+[
+  {
+    "id": "short",
+    "title": "Portolago",
+    "word_count": 17,
+    "line": "From drained marshland to the sunlit town at dusk, through the 1943 raid to the quiet bay.",
+    "source_ref": "film/site/captions/portolago-film.en.vtt; pipeline/vision/lago.py:L116-227"
+  },
+  {
+    "id": "raid",
+    "title": "26 September 1943",
+    "word_count": 16,
+    "line": "Morning over Lakki Bay as German bombers arrive, hitting Intrepid and sinking Vasilissa Olga bow last.",
+    "source_ref": "pipeline/vision/raidplan.py:L116-124"
+  },
+  {
+    "id": "school",
+    "title": "Scuola elementare e asilo",
+    "word_count": 17,
+    "line": "Under five tall arches across fanning floor tiles into the round court, then along the classroom front.",
+    "source_ref": "pipeline/vision/moves.py:L135-140,L177"
+  },
+  {
+    "id": "market",
+    "title": "Mercato di Portolago",
+    "word_count": 16,
+    "line": "Past the brick clock tower into the covered walk, then round the open ring of columns.",
+    "source_ref": "pipeline/vision/moves.py:L141-143,L178"
+  },
+  {
+    "id": "cinema",
+    "title": "Cinema-Teatro Roma",
+    "word_count": 16,
+    "line": "Up the curved steps under the canopy, through the round foyer and into the seated hall.",
+    "source_ref": "pipeline/vision/moves.py:L179; pipeline/vision/cinema.py:L101-109"
+  },
+  {
+    "id": "hotel",
+    "title": "Albergo Roma",
+    "word_count": 17,
+    "line": "From the square along the seafront portico into the lobby, then through the drawing and dining rooms.",
+    "source_ref": "pipeline/vision/moves.py:L180; pipeline/vision/hotel.py:L106-115"
+  },
+  {
+    "id": "townhall",
+    "title": "Municipio e Casa del Fascio",
+    "word_count": 16,
+    "line": "Across the square into the arcade, past the lost seaward wing to the curved glazed stair.",
+    "source_ref": "pipeline/vision/moves.py:L181; pipeline/vision/townhall.py:L88-96"
+  },
+  {
+    "id": "church",
+    "title": "Chiesa di San Francesco",
+    "word_count": 17,
+    "line": "Past the open stone bell tower through the door into the plain nave, and the priest’s house.",
+    "source_ref": "pipeline/vision/moves.py:L182; pipeline/vision/church.py:L76-84"
+  },
+  {
+    "id": "customs",
+    "title": "Dogana",
+    "word_count": 17,
+    "line": "Round the tiled corner to the seafront loading platform, then inside to the scales and tiled crest.",
+    "source_ref": "pipeline/vision/moves.py:L183; pipeline/vision/customs.py:L88-96"
+  },
+  {
+    "id": "barracks",
+    "title": "Caserma Marinai",
+    "word_count": 16,
+    "line": "Along the quay to the hooded door, through the middle corridor to the top-floor sick bay.",
+    "source_ref": "pipeline/vision/moves.py:L184; pipeline/vision/barracks.py:L104-112"
+  },
+  {
+    "id": "hospital",
+    "title": "Infermeria Autonoma R. Marina",
+    "word_count": 17,
+    "line": "Through the agave garden to the green entrance door, past the glazed stair to the round court.",
+    "source_ref": "pipeline/vision/moves.py:L185; pipeline/vision/hospital.py:L71-79"
+  },
+  {
+    "id": "regina",
+    "title": "Caserma Regina",
+    "word_count": 16,
+    "line": "Past two flag masts to three iron doors, along banded windows and down the tiled passage.",
+    "source_ref": "pipeline/vision/moves.py:L186; pipeline/vision/regina.py:L59-67"
+  },
+  {
+    "id": "gonia",
+    "title": "Gonià",
+    "word_count": 17,
+    "line": "Along the naval quay past the Casa Rossa porch and ice works, then inside the steel-trussed store.",
+    "source_ref": "pipeline/vision/moves.py:L187; pipeline/vision/gonia.py:L89-101"
+  },
+  {
+    "id": "villas",
+    "title": "Ville per ufficiali",
+    "word_count": 18,
+    "line": "Along the street of four officers’ villas, past garden gates and a round window into a living room.",
+    "source_ref": "pipeline/vision/moves.py:L188; pipeline/vision/villas.py:L1729-1738"
+  },
+  {
+    "id": "palazzine",
+    "title": "Palazzine per sottufficiali",
+    "word_count": 16,
+    "line": "Along the street past six blocks of flats, following their curved balconies and long window bands.",
+    "source_ref": "pipeline/vision/moves.py:L189; pipeline/vision/palazzine.py:L462-468"
+  },
+  {
+    "id": "workers",
+    "title": "Case operaie",
+    "word_count": 15,
+    "line": "From the seafront road past reddish-rendered blocks and front porches, then inside a flat’s kitchen.",
+    "source_ref": "pipeline/vision/moves.py:L190; pipeline/vision/workers.py:L342-348"
+  },
+  {
+    "id": "club",
+    "title": "Circolo Ufficiali della Regia Marina",
+    "word_count": 16,
+    "line": "From the round landing in evening light past five fanlit doors to the outside end stair.",
+    "source_ref": "pipeline/vision/moves.py:L130-131,L191; pipeline/vision/unbuilt.py:L1369-1370"
+  },
+  {
+    "id": "ginnasio",
+    "title": "Ginnasio",
+    "word_count": 14,
+    "line": "Round the portholed prow of the unbuilt secondary school, then along its street front.",
+    "source_ref": "pipeline/vision/moves.py:L192; pipeline/vision/unbuilt.py:L1372-1373"
+  },
+  {
+    "id": "balilla",
+    "title": "Casa del Balilla",
+    "word_count": 16,
+    "line": "Through three tall arches to the porch and raised wall lettering, then round the stepped rear.",
+    "source_ref": "pipeline/vision/moves.py:L127-129,L193; pipeline/vision/unbuilt.py:L1374"
+  },
+  {
+    "id": "airmen",
+    "title": "Lepida",
+    "word_count": 16,
+    "line": "Past the five-arched command building to the officers’ house with its low arches and long balcony.",
+    "source_ref": "pipeline/vision/moves.py:L124-126,L194; pipeline/vision/unbuilt.py:L1376"
+  },
+  {
+    "id": "querini",
+    "title": "Via Querini Stampalia",
+    "word_count": 15,
+    "line": "Along the bending shop street under its deep canopy, then round the curved seafront corner.",
+    "source_ref": "pipeline/vision/moves.py:L195; pipeline/vision/querini.py:L123-126"
+  }
+]

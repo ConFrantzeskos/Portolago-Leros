@@ -1,0 +1,330 @@
+[
+  {
+    "file": "index.html",
+    "old": "Before the Italians came, most of the land where the town now stands was marsh, and in winter it lay under water.",
+    "new": "Before the Italians came, the flat ground where the town now stands was a mix of small fields, gardens and marshy hollows that lay under water in winter.",
+    "why": "[clarity] Reconciles the opening description of marsh with Greek farmers later losing their fields on the same ground.",
+    "source": "film/site/review/evidence/claims.csv (C002, C011); Martinoli and Perotti 1999, p. 263",
+    "checked": "Evidence Desk checked C002 and C011; Raspollini p. 10, Aslanidi p. 71 and Martinoli and Perotti p. 263 document both winter standing water and pre-existing fields and houses."
+  },
+  {
+    "file": "index.html",
+    "old": "Italy took Leros from the Ottoman Empire in 1912, along with the other islands of the Dodecanese. The photograph shows Italian officers at Lakki that year.",
+    "new": "Italy took Leros from the Ottoman Empire in May 1912, along with the rest of the Dodecanese, a group of Greek-speaking islands in the south-eastern Aegean near the Turkish coast. Italy held them provisionally until the Treaty of Lausanne in 1923 gave it formal control. The photograph shows Italian officers at Lakki in 1912.",
+    "why": "[missing] Tells a first-time visitor where the Dodecanese are and explains the eleven-year gap between 1912 and base construction in 1923.",
+    "source": "https://rosa.uniroma1.it/rosa01/eurostudium/article/view/2301/2087; film/site/review/evidence/claims.csv (C005)",
+    "checked": "Evidence Desk checked C005 (Battaglia 2010 and lerosmilitaryhistory.com); Italian landing was 12 May 1912 and sovereignty was formalised by the Treaty of Lausanne on 24 July 1923."
+  },
+  {
+    "file": "index.html",
+    "old": "On 1 September three ships landed cement, twelve seaplanes, a hundred officers and three hundred men. A newspaper reported that autumn that private homes had been taken over to house them.",
+    "new": "A Greek newspaper reported that autumn that on 1 September three ships had landed cement, twelve seaplanes, a hundred officers and three hundred men, and that private homes had been taken over to house them.",
+    "why": "[fact] The exact landing counts come from the same single newspaper report (Foni tis Dodecanisou, 16 October 1923) as the house requisitions.",
+    "source": "film/site/review/evidence/claims.csv (C008); film/site/review/evidence/numbers-audit.md (N009)",
+    "checked": "Evidence Desk checked C008 and N009; the 1 September counts rest on a secondary quotation of Foni tis Dodecanisou via The Leros Way, not an independent military log."
+  },
+  {
+    "file": "index.html",
+    "old": "There was no town for them, only a small settlement that one Italian report called a miserable village.",
+    "new": "There was no town on the bay for them, only a small settlement that one Italian report dismissed as “a miserable village”.",
+    "why": "[clarity] Clarifies that Leros already had towns inland (Platanos and Agia Marina), and puts the regime's phrase in quotation marks.",
+    "source": "Martinoli and Perotti 1999, p. 263 (via film/site/review/evidence/claims.csv C011)",
+    "checked": "Evidence Desk checked C011 and first-version.md voice rules; \"miserabile villaggio\" is an Italian official's phrase and needs quotation marks."
+  },
+  {
+    "file": "index.html",
+    "old": "The Air Ministry agreed to help pay. The Navy, the Army and the Treasury all refused. In the end the town was built more or less as Lago had planned it.",
+    "new": "The Air Ministry agreed to help pay, while the Navy, the Army and the Treasury all refused. Even so, the Dodecanese government built most of Lago’s town in stages between 1933 and 1939, piecing the cost together from Air Ministry funds, state housing loans and the islands’ own budget.",
+    "why": "[missing] Explains how the town was funded after three ministries refused instead of leaving an unexplained leap.",
+    "source": "Martinoli and Perotti 1999, pp. 263-267 (via film/site/review/evidence/claims.csv C012, C016)",
+    "checked": "Evidence Desk checked C012, C016 and against.md; Portolago was built in stages from 1933 to 1939 using Air Ministry funds, state housing loans and local Dodecanese revenues."
+  },
+  {
+    "file": "index.html",
+    "old": "In 1924 a decree banned Greek landowners in the Dodecanese from sowing or farming their fields. Four years later another decree gave the state any land that had not been farmed for more than three years.",
+    "new": "According to the architectural historians Beth Hughes and Platon Issaias, a 1924 decree barred Greek landowners in the Dodecanese from sowing or farming their fields, and a second decree four years later gave the state any land left unfarmed for more than three years.",
+    "why": "[fact] No primary Bollettino Ufficiale decree text has been verified online; claims.csv C009 requires attributing this to Hughes and Issaias.",
+    "source": "https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (p. 1251); film/site/review/evidence/claims.csv (C009)",
+    "checked": "Evidence Desk opened Hughes and Issaias (2023) p. 1251; the 1924 and 1928 decrees rest on their article, with primary Rhodes decree numbers unverified."
+  },
+  {
+    "file": "index.html",
+    "old": "Lago gave the job of designing the town to two architects in the government’s public works office in Rhodes, Rodolfo Petracco and Armando Bernabiti.",
+    "new": "Lago gave the job of designing the town to two architects in the government’s public works office in Rhodes, the capital of the Italian Dodecanese: Rodolfo Petracco and Armando Bernabiti.",
+    "why": "[clarity] Rule 2: tells a visitor who does not know the Dodecanese why the architects' office for Leros was in Rhodes.",
+    "source": "",
+    "checked": "Cold read of index.html L161; Rhodes appears as an administrative seat without explaining it was the colonial capital."
+  },
+  {
+    "file": "index.html",
+    "old": "The first two buildings opened in November 1933. They stood side by side near the water. One was the customs house, by Petracco. The other was the Casa del Balilla, by Bernabiti, a hall for the Fascist youth organisation. His drawing of it, below, shows two small boys marching past. The tall column at the corner is a fasces, a bundle of rods that was the emblem of Mussolini’s party.",
+    "new": "The first two buildings stood side by side near the water, and their opening was reported in the local Italian press on 28 November 1933. One was the customs house, by Petracco. The other was the Casa del Balilla, by Bernabiti, a hall for the Fascist youth organisation. His drawing of it, below, shows two small boys marching past. The tall column at the corner is a fasces, a bundle of rods bound round an axe that was the emblem of Mussolini’s party.",
+    "why": "[fact] 28 November 1933 is the press report date in Il Messaggero di Rodi rather than a proved ceremony date, and a fasces includes an axe.",
+    "source": "Martinoli and Perotti 1999, pp. 232, 253 (via film/site/review/evidence/claims.csv C017); film/site/review/evidence/numbers-audit.md (N004)",
+    "checked": "Evidence Desk verified C017 and N004; Martinoli and Perotti cite Il Messaggero di Rodi of 28 November 1933 reporting the opening, matching places.json."
+  },
+  {
+    "file": "index.html",
+    "old": "It has fewer streets, larger blocks and a curved seafront. By 1939 Portolago had a market, a school, a town hall, a hotel, a cinema and a church.",
+    "new": "It has fewer streets, larger blocks and a curved seafront, and most of the town’s public buildings were finished along it by 1939.",
+    "why": "[clarity] Removes verbatim repetition of the six-building list already stated in the opening paragraph at line 81.",
+    "source": "",
+    "checked": "Cold read of index.html; L171 repeats L81's list ('a market, a school, a town hall, a hotel, a cinema and a church') word for word."
+  },
+  {
+    "file": "index.html",
+    "old": "The school has five tall arches on the side facing the sea, and next to them a nursery with a rounded end and three round windows like portholes.",
+    "new": "The school has five tall arches on the side facing the sea, and next to them a nursery with a rounded end and four round grilles like portholes.",
+    "why": "[fact] Petracco's November 1934 drawing (shown immediately below) and the 3D model have four round grilles on the curved nursery wall, not three.",
+    "source": "film/site/archive/school-front.jpg (General State Archives, Leros; Martinoli and Perotti 1999, p. 269); pipeline/vision/school.py",
+    "checked": "Evidence Desk inspected archive/school-front.jpg directly and verified school.py L535; four 0.90 m circular diamond-latticed grilles span the curved nursery wall."
+  },
+  {
+    "file": "index.html",
+    "old": "In 1923 the houses planned for the airmen at Lepida, probably by Florestano Di Fausto, had Venetian windows. In 1929 Petracco drew the sailors’ barracks with pointed gables and a stone porch topped by an anchor and a crown. The navy’s engineers then built a different design, in a style borrowed from old Florence. Five years later, if the school is his, Petracco was working in a completely different style.",
+    "new": "In 1923 Florestano Di Fausto, Italy’s chief architect in the Aegean at the time, probably designed the houses planned for the airmen at Lepida, and gave them arched Venetian windows. In 1929 Petracco drew the sailors’ barracks with pointed gables and a stone porch topped by an anchor and a crown. The navy’s engineers then built a different design, in a style borrowed from old Florence. Five years later, the school was drawn in a completely different style. Its drawings are unsigned, though historians attribute them to Petracco.",
+    "why": "[clarity] Rule 2: introduces Florestano Di Fausto and explains why the school's authorship is uncertain (the drawings are unsigned).",
+    "source": "Martinoli and Perotti 1999, pp. 229, 241, 269 (via film/site/review/evidence/claims.csv C019, C028, C034)",
+    "checked": "Evidence Desk checked C019, C028, C034 and archive/school-front.jpg; Di Fausto was chief architect in the 1920s, and the 1934 school sheet bears no signature."
+  },
+  {
+    "file": "index.html",
+    "old": "<figcaption>The arcade of the Albergo Roma</figcaption>",
+    "new": "<figcaption>The arcade of the hotel, the Albergo Roma</figcaption>",
+    "why": "[clarity] Rule 2: Albergo Roma first appears here unexplained; the story does not identify it as the hotel until line 363.",
+    "source": "",
+    "checked": "Cold read of index.html; L199 is the first occurrence of 'Albergo Roma', 164 lines before its introduction at L363."
+  },
+  {
+    "file": "index.html",
+    "old": "<figcaption>The market from Via dei Veneziani, 1934. Attributed to Rodolfo Petracco.",
+    "new": "<figcaption>The market from the side street, Via dei Veneziani, 1934. Attributed to Rodolfo Petracco.",
+    "why": "[clarity] Rule 2: Via dei Veneziani appears nowhere else on the page, so a visitor needs to know it is the side street.",
+    "source": "",
+    "checked": "Cold read of index.html; verified Via dei Veneziani occurs only at L227 with no prior explanation."
+  },
+  {
+    "file": "index.html",
+    "old": "The words CASA LITTORIA, the name used for the party’s offices all over Italy, ran across the front in capital letters.",
+    "new": "The words CASA LITTORIA, the name used for the party’s offices all over Italy, ran in capital letters across the front of the wing facing the sea.",
+    "why": "[clarity] Connects the postcard to the next plate ('The wing of the town hall that faced the sea, destroyed in the war').",
+    "source": "film/site/archive/casa-littoria.jpg; film/site/places.json (townhall)",
+    "checked": "Evidence Desk inspected archive/casa-littoria.jpg directly; CASA LITTORIA ran across the parapet of the projecting seaward wing destroyed in the war."
+  },
+  {
+    "file": "index.html",
+    "old": "The money was not found until five years later, and the church that was built, San Francesco, is much simpler.",
+    "new": "Money from an Italian Catholic missionary association was not found until late 1935, and the church that was built, San Francesco, is much simpler.",
+    "why": "[missing] Names who funded San Francesco (ANMI, the National Association for Italian Missionaries, not navy veterans as an earlier note misread).",
+    "source": "Martinoli and Perotti 1999, pp. 246-247; https://doi.org/10.4000/abe.355; film/site/review/evidence/fleet/building-church.md",
+    "checked": "Evidence Desk verified building-church.md §2 and lerosisland.gr; Lago appealed to ANMI (Associazione Nazionale per Soccorrere i Missionari Italiani) in 1930, securing funds in late 1935."
+  },
+  {
+    "file": "index.html",
+    "old": "      <p>In 1938 a secondary school was designed, with a round dining hall and a covered walk behind the classrooms. It was never built, and the pupils had their lessons in rooms above the market instead.</p>\n      <p>The town hall did once have another wing, on the side facing the sea. It was bombed during the war and never rebuilt. The two pictures below show the building with and without it.</p>",
+    "new": "      <p>A separate nursery school drawn by Bernabiti in 1931 was never built either; a nursery was added to one end of the primary school instead. In 1938 a secondary school was designed, with a round dining hall and a covered walk behind the classrooms. That too stayed on paper, and the pupils had their lessons in rooms above the market.</p>\n      <p>The seaward wing of the town hall, bombed during the war, was never rebuilt. Drag the slider below to see the building with and without it.</p>",
+    "why": "[clarity] Explains the 1931 nursery drawing directly above (which the prose ignored) and avoids re-introducing the bombed town hall wing from line 242.",
+    "source": "film/site/archive/nursery.jpg (Martinoli and Perotti 1999, p. 271)",
+    "checked": "Cold read of index.html L242, L257 and L262-263; archive/nursery.jpg had no prose explanation, and L242 had already introduced the bombed seaward wing."
+  },
+  {
+    "file": "index.html",
+    "old": "<figcaption>The town from above, with every building that was planned</figcaption>",
+    "new": "<figcaption>The town and the bay from above the school, as they looked in the late 1930s</figcaption>",
+    "why": "[fact] This still (lago-41) shows the built town of the late 1930s, not unbuilt schemes such as the 1930 church, 1931 nursery or 1938 secondary school.",
+    "source": "film/site/pictures.py; pipeline/vision/lago.py; film/short/script.py",
+    "checked": "Evidence Desk inspected pictures.py L20, lago.py L225 and script.py L91; story-climb is shot lago-41 rising over the built school and town, omitting unbuilt designs."
+  },
+  {
+    "file": "index.html",
+    "old": "Petty officers and sergeants lived around Viale Impero, in blocks of four flats.",
+    "new": "Petty officers (senior sailors below officer rank) and sergeants lived around Viale Impero, in blocks of four flats.",
+    "why": "[clarity] Rule 3 explicitly requires explaining a petty officer's rank rather than leaving it unexplained.",
+    "source": "",
+    "checked": "Cold read of index.html L278 against answers.md Rule 3 (L56), which names a petty officer's rank as a term to explain."
+  },
+  {
+    "file": "index.html",
+    "old": "In Lago’s plan more than half of the people living in the town were to be civilians.",
+    "new": "Lago’s July 1933 plan was drawn for a little over 1,200 Italian residents, more than half of them civilians.",
+    "why": "[missing] Gives the planned population size so a visitor can gauge the town's scale before the 1943 garrison figure of 7,000.",
+    "source": "Martinoli and Perotti 1999, pp. 265-267 (via film/site/review/evidence/claims.csv C014)",
+    "checked": "Evidence Desk verified C014 and numbers-audit.md N143; Lago's 15 July 1933 dispatch planned for a little over 1,200 Italians, more than half civilians."
+  },
+  {
+    "file": "index.html",
+    "old": "Three of the houses in it are older than the base itself. One was a villa by the water that became the headquarters (1). The others became the officers’ club (2) and the commander’s house (16).",
+    "new": "Three of the houses in it are older than the base itself. One was a villa by the water that became the headquarters (1). The others became the quarters for unmarried officers (3) and the commander’s house (16).",
+    "why": "[fact] Building 2 was an Italian navy pavilion built behind the headquarters; building 3 (gonia-26) was the third pre-existing Greek house inside the base.",
+    "source": "https://www.aial.gr/ledilizia-militare-a-leros/; film/site/archive/base-view.jpg (Martinoli and Perotti 1999, p. 230)",
+    "checked": "Evidence Desk opened aial.gr and inspected archive/base-view.jpg; AIAL confirms building 3 was a pre-existing house used for officers' quarters, while building 2 was a new navy pavilion."
+  },
+  {
+    "file": "index.html",
+    "old": "The cinema next door opened in October. Cesare Maria De Vecchi, who had replaced Lago as governor, gave a speech from the balcony of the hotel.",
+    "new": "The cinema next door, the Cinema-Teatro Roma, opened in October. Cesare Maria De Vecchi, who had replaced Lago as governor in 1936, gave a speech from the balcony of the hotel.",
+    "why": "[missing] Gives the cinema's 1938 name (matching its building card) and tells the visitor when De Vecchi replaced Lago.",
+    "source": "Martinoli and Perotti 1999, p. 250; https://cineportal.gr/leros/cine-leros/; film/site/review/evidence/claims.csv (C026)",
+    "checked": "Evidence Desk verified C026, languages.md §2 and cineportal.gr; the cinema opened in October 1938 as Cinema-Teatro Roma under Governor De Vecchi (governor 1936-40)."
+  },
+  {
+    "file": "index.html",
+    "old": "On 8 September 1943 Italy announced that it had made peace with the Allies.",
+    "new": "On 8 September 1943 Italy announced an armistice with the Allies, ending its part in the war alongside Germany.",
+    "why": "[fact] Italy signed an armistice in September 1943, not a peace treaty (which came in 1947), and line 384 already calls it 'the armistice'.",
+    "source": "film/site/review/evidence/claims.csv (C037); https://foundation.parliament.gr/en/turmoil-war-1939-1945",
+    "checked": "Evidence Desk verified C037 and Hellenic Parliament Foundation; Italy announced the Armistice of Cassibile on 8 September 1943, not a peace treaty."
+  },
+  {
+    "file": "index.html",
+    "old": "Italian prisoners later remembered being given nothing to eat for about five days. The people of the island had almost nothing themselves, but they shared their food with them.",
+    "new": "Italian prisoners later remembered being given nothing to eat for about five days, and being brought food by islanders who had almost nothing themselves.",
+    "why": "[fact] Both clauses rest solely on Italian veteran memories in USMM Vol. XVI; splitting them puts the second sentence outside the attribution.",
+    "source": "USMM Vol. XVI, Avvenimenti in Egeo dopo l'armistizio, pp. 336-337 (via film/site/review/evidence/claims.csv C044)",
+    "checked": "Evidence Desk verified C044; no independent non-Italian primary source has been opened online for this episode, so both clauses require veteran-memory framing."
+  },
+  {
+    "file": "index.html",
+    "old": "In 1949 a technical school for boys opened in the old barracks at Lepida and at San Giorgio, the former submarine base. It was run by army officers.",
+    "new": "In 1949 a technical school for boys opened in the old barracks at Lakki, Lepida and San Giorgio, the former submarine base across the bay. Run by army officers, it stayed open until 1964.",
+    "why": "[fact] The Royal Technical Schools occupied former barracks at Lakki as well as Lepida and San Giorgio, and closed in 1964.",
+    "source": "https://www.aial.gr/ledilizia-militare-a-leros/; https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (p. 1256)",
+    "checked": "Evidence Desk opened Hughes and Issaias p. 1256 and aial.gr; the Royal Technical Schools operated in former barracks at Lakki, Lepida and San Giorgio from March 1949 to 1964."
+  },
+  {
+    "file": "index.html",
+    "old": "      <p>In 1958 a psychiatric colony opened on the island, and in time it held thousands of patients. A journalist who visited in the early 1980s found only two doctors there. In September 1989 the <i>Observer</i> newspaper called Leros “Europe’s guilty secret”. By 1998 about seven hundred patients were left.</p>\n      <p>After the military coup of 1967, the Greek dictatorship also held political prisoners in barracks at Lakki and at Partheni, in the north of the island. In 2016 a camp for asylum seekers opened at the old seaplane base at Lepida. A closed centre replaced it in 2021, and you can see it across the water from the town hall.</p>",
+    "new": "      <p>In 1958 a psychiatric colony opened in the former barracks, and in time it held thousands of patients from across Greece. A journalist who visited in the early 1980s found only two doctors there. In September 1989 the British newspaper the <i>Observer</i> exposed the overcrowding and neglect, calling Leros “Europe’s guilty secret”. Reform followed, and by 1998 about seven hundred patients were left.</p>\n      <p>After the military coup of 1967, the Greek dictatorship also held political prisoners in barracks at Lakki and at Partheni, in the north of the island. In 2016 a camp for asylum seekers opened at the old seaplane base at Lepida. A fenced, closed-access centre replaced it in November 2021, and you can see it across the water from the town hall.</p>",
+    "why": "[missing] Connects the asylum to the empty barracks, explains why the Observer called it 'Europe's guilty secret', and clarifies what a 'closed centre' is.",
+    "source": "https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (pp. 1241, 1257-1260); https://www.globaldetentionproject.org/countries/europe/greece/detention-centres/2537/closed-controlled-access-center-of-leros",
+    "checked": "Evidence Desk checked C050, C052 and C053; Hughes and Issaias document the barracks asylum and 1989 Observer exposé, and Global Detention Project documents the Nov 2021 Closed Controlled Access Centre."
+  },
+  {
+    "file": "index.html",
+    "old": "<figcaption><span class=\"state\">Film coming soon</span><h3 lang=\"it\"><i>4</i>Mercato di Santa Marina</h3><p>A second, smaller market, built for the old town from 1934.",
+    "new": "<figcaption><span class=\"state\">Film coming soon</span><h3 lang=\"it\"><i>4</i>Mercato di Santa Marina</h3><p>A second, smaller market, built from 1934 for Agia Marina (which the Italians called Santa Marina).",
+    "why": "[clarity] Rule 2: a visitor who does not read Greek and Italian may think Santa Marina is a different village from Agia Marina.",
+    "source": "film/site/review/evidence/languages.md (§2)",
+    "checked": "Evidence Desk checked languages.md §2; Santa Marina was the official Italian toponym for Agia Marina."
+  },
+  {
+    "file": "index.html",
+    "old": "The base was begun in 1923, ten years before Portolago, and this building dates from 1929–30. The photograph was taken on 11 November 1933, when it was decorated with flags for the king’s birthday. Our picture shows it on another national holiday, in June 1934.",
+    "new": "The base was begun in 1923, ten years before Portolago, and this building dates from about 1929. The photograph was taken on 11 November 1933, when it was decorated with flags for the king’s birthday. Our picture shows it on Constitution Day, the first Sunday in June 1934.",
+    "why": "[fact] Sources disagree on 1929-30 vs May 1929 (when King Victor Emmanuel III visited the headquarters), and naming the June 1934 holiday removes vagueness.",
+    "source": "https://lerosmilitaryhistory.com/aeroporto-g-rosseti/; https://www.aial.gr/ledilizia-militare-a-leros/; film/site/review/evidence/dress.md",
+    "checked": "Evidence Desk checked C007, N114 and dress.md; lerosmilitaryhistory.com records the King's visit on 24 May 1929, aial.gr dates base works 1928-30, and 3 June 1934 was Festa dello Statuto."
+  },
+  {
+    "file": "index.html",
+    "old": "aria-label=\"Enlarge: The white power station at Temenia, its corner tower marked with two round electric sockets, a car and a bicycle at the door\"><img src=\"island/centrale-900.jpg\" srcset=\"island/centrale-900.jpg 900w, island/centrale.jpg 1600w\" sizes=\"(max-width:560px) 100vw, 30vw\" width=\"1600\" height=\"1200\" loading=\"lazy\" alt=\"The white power station at Temenia, its corner tower marked with two round electric sockets, a car and a bicycle at the door\">",
+    "new": "aria-label=\"Enlarge: The white power station at Temenia, two of its three round electric sockets visible on the corner tower, with a car and a bicycle at the door\"><img src=\"island/centrale-900.jpg\" srcset=\"island/centrale-900.jpg 900w, island/centrale.jpg 1600w\" sizes=\"(max-width:560px) 100vw, 30vw\" width=\"1600\" height=\"1200\" loading=\"lazy\" alt=\"The white power station at Temenia, two of its three round electric sockets visible on the corner tower, with a car and a bicycle at the door\">",
+    "why": "[fact] Contradicts the caption immediately below ('three giant electric sockets'); only two of the three sockets face this camera.",
+    "source": "Martinoli and Perotti 1999, p. 245; film/site/review/evidence/numbers-audit.md (N117)",
+    "checked": "Evidence Desk checked N117 and centrale.py L224; the tower carried three giant sockets, two visible from this angle."
+  },
+  {
+    "file": "index.html",
+    "old": "A narrow railway carried the ammunition to the pier. The tunnel is now the island’s war museum.",
+    "new": "A narrow railway carried the ammunition to the pier. A four-entrance tunnel cut into the hillside held further stores and is now the island’s war museum.",
+    "why": "[clarity] Rule 2: 'The tunnel' appears abruptly without any earlier mention of a tunnel in the paragraph.",
+    "source": "https://www.aial.gr/ledilizia-militare-a-leros/; https://lerosmilitaryhistory.com/tunnels/; film/site/review/evidence/claims.csv (C062)",
+    "checked": "Evidence Desk checked C062 and aial.gr; Merikia included a four-entrance rock-cut storage tunnel, now the Leros War Museum."
+  },
+  {
+    "file": "index.html",
+    "old": "The photograph below shows its crew training in 1942.",
+    "new": "The black and white photograph shows its crew training in 1942.",
+    "why": "[clarity] In the page layout (.spot), both images sit above the caption, so 'below' points in the wrong direction.",
+    "source": "film/site/index.html (L592-594); film/site/style.css (L254-259)",
+    "checked": "Evidence Desk inspected index.html L592-594 and style.css L254-259; the archival photograph precedes figcaption in normal vertical flow."
+  },
+  {
+    "file": "index.html",
+    "old": "Buildings from <a href=\"https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=266\" target=\"_blank\" rel=\"noopener\">Martinoli and Perotti, 1999</a>, and from the studies of <a href=\"https://www.aial.gr/ledilizia-militare-a-leros/\" target=\"_blank\" rel=\"noopener\">AIAL</a>.",
+    "new": "Buildings from <a href=\"https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=266\" target=\"_blank\" rel=\"noopener\">Martinoli and Perotti, 1999</a>, and from the Italian Association of Friends of Leros (<a href=\"https://www.aial.gr/ledilizia-militare-a-leros/\" target=\"_blank\" rel=\"noopener\">AIAL</a>), including Yangos Voutsinas’s 2023 study of engineer Filippo Cerenzia’s works at San Giorgio.",
+    "why": "[fact] The linked aial.gr page omits San Giorgio's 12 submarines and 500 men (which come from Voutsinas/Cerenzia, AIAL 2023), and AIAL is never expanded.",
+    "source": "pipeline/vision/isole/sangiorgio.py (L15-16); film/site/review/evidence/numbers-audit.md (N124)",
+    "checked": "Evidence Desk checked sangiorgio.py L15-16 and aial.gr; the 12-submarine quay and 500-man barracks come from Cerenzia's works list (Voutsinas, AIAL 2023 proceedings)."
+  },
+  {
+    "file": "index.html",
+    "old": "<div><dt>1924</dt><dd>A decree bans Greek landowners in the Dodecanese from farming their land. Four years later another gives the state any land left unfarmed for more than three years.</dd></div>",
+    "new": "<div><dt>1924</dt><dd>According to Beth Hughes and Platon Issaias, a decree bans Greek landowners in the Dodecanese from farming their land, and another four years later gives the state land left unfarmed for more than three years.</dd></div>",
+    "why": "[fact] Keeps the timeline consistent with the story by attributing the 1924 and 1928 decrees, whose primary texts are unverified.",
+    "source": "https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (p. 1251); film/site/review/evidence/claims.csv (C009)",
+    "checked": "Evidence Desk opened Hughes and Issaias (2023) p. 1251; primary Bollettino Ufficiale decree numbers have not been verified online."
+  },
+  {
+    "file": "index.html",
+    "old": "<div><dt>1933</dt><dd>The plan of the town is approved in September and replaced four months later. In November the first two buildings open, the customs house and the Casa del Balilla.</dd></div>",
+    "new": "<div><dt>1933</dt><dd>The plan of the town is approved in September and replaced four months later. In November the local press reports the opening of the first two buildings, the customs house and the Casa del Balilla.</dd></div>",
+    "why": "[fact] 28 November 1933 is the press report date in Il Messaggero di Rodi rather than a proved ceremony date.",
+    "source": "Martinoli and Perotti 1999, pp. 232, 253 (via film/site/review/evidence/claims.csv C017)",
+    "checked": "Evidence Desk verified C017 and N004; Martinoli and Perotti cite Il Messaggero di Rodi of 28 November 1933 reporting the opening."
+  },
+  {
+    "file": "index.html",
+    "old": "On 26 September German aircraft sink the Greek destroyer <i>Vasilissa Olga</i> in the bay.",
+    "new": "On 26 September German aircraft sink the Greek destroyer <i>Vasilissa Olga</i> in the bay and fatally damage the British destroyer <i>Intrepid</i>, which capsizes overnight.",
+    "why": "[missing] The story covers the loss of both destroyers on 26 September 1943, but the timeline omits HMS Intrepid.",
+    "source": "https://www.naval-history.net/xDKWD-Levant1943d.htm; film/site/review/evidence/wrecks.md (§2.4)",
+    "checked": "Evidence Desk opened the Admiralty Levant War Diary on naval-history.net; HMS Intrepid was hit on 26 September 1943 and capsized about 02:00 on 27 September."
+  },
+  {
+    "file": "index.html",
+    "old": "<div><dt>1945</dt><dd>The Germans leave in May, and the British run the island until March 1947.</dd></div>",
+    "new": "<div><dt>1945</dt><dd>The German garrison surrenders in May, and the British run the island until March 1947.</dd></div>",
+    "why": "[fact] German forces in the Dodecanese formally surrendered at Symi on 8 May 1945 rather than simply leaving.",
+    "source": "https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (p. 1252); film/site/review/evidence/claims.csv (C046)",
+    "checked": "Evidence Desk checked C046; the German surrender of the Dodecanese was signed at Symi on 8 May 1945 and handed over on 9 May."
+  },
+  {
+    "file": "index.html",
+    "old": "<div><dt>1949</dt><dd>A technical school for boys, run by army officers, opens in the old barracks at San Giorgio and Lepida. It closes in 1964.</dd></div>",
+    "new": "<div><dt>1949</dt><dd>A technical school for boys, run by army officers, opens in the old barracks at Lakki, Lepida and San Giorgio. It closes in 1964.</dd></div>",
+    "why": "[fact] Matches claims.csv C049 and the story text by including the former Italian barracks at Lakki.",
+    "source": "https://www.aial.gr/ledilizia-militare-a-leros/; https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf (p. 1256)",
+    "checked": "Evidence Desk verified Hughes and Issaias p. 1256 and aial.gr; the school occupied former barracks at Lakki, Lepida and San Giorgio."
+  },
+  {
+    "file": "index.html",
+    "old": "They show every building clean and new, as its architect meant it to look.",
+    "new": "They show the buildings clean and new, as they stood when first built in the late 1930s.",
+    "why": "[fact] Contradicts the next paragraph ('Where a building was changed as it went up, we followed the oldest photographs'), as at the Caserma Regina and sailors' barracks.",
+    "source": "film/site/index.html (L685, L689)",
+    "checked": "Evidence Desk compared index.html L685 and L689; built deviations in Caserma Regina, Caserma Marinai and the Market follow period photographs, not initial architect drawings."
+  },
+  {
+    "file": "index.html",
+    "old": "<div><dt>Original photographs</dt><dd><a href=\"https://lerosmilitaryhistory.com/\" target=\"_blank\" rel=\"noopener\">Leros Military History</a>, <a href=\"https://www.dodecaneso.org/\" target=\"_blank\" rel=\"noopener\">Dodecaneso.org</a>, <a href=\"https://iloveleros.com/\" target=\"_blank\" rel=\"noopener\">I ♥ Leros</a> and <cite lang=\"it\">L’Italia a Rodi</cite> (1946). Each is credited under the picture</dd></div>",
+    "new": "<div><dt>Original photographs</dt><dd><a href=\"https://lerosmilitaryhistory.com/\" target=\"_blank\" rel=\"noopener\">Leros Military History</a>, <a href=\"https://www.dodecaneso.org/\" target=\"_blank\" rel=\"noopener\">Dodecaneso.org</a>, <a href=\"https://iloveleros.com/\" target=\"_blank\" rel=\"noopener\">I ♥ Leros</a>, <a href=\"https://www.aial.gr/\" target=\"_blank\" rel=\"noopener\">AIAL</a> and <cite lang=\"it\">L’Italia a Rodi</cite> (1946), among others. Each is credited under the picture</dd></div>",
+    "why": "[missing] Credits AIAL and acknowledges the other archives (Fondazione Neri, Laskaridis Foundation, RCA, Narodowe Archiwum Cyfrowe) shown on the page.",
+    "source": "film/site/archive/list.csv",
+    "checked": "Evidence Desk checked archive/list.csv; AIAL, Fondazione Neri, Laskaridis Foundation, RCA and Narodowe Archiwum Cyfrowe all supply archival images shown on the page."
+  },
+  {
+    "file": "index.html",
+    "old": "the local historians of <a href=\"https://atheatileros.com/stratonas-caserma-regina\" target=\"_blank\" rel=\"noopener\" lang=\"el\">Αθέατη Λέρος</a>",
+    "new": "the local history site <a href=\"https://atheatileros.com/stratonas-caserma-regina\" target=\"_blank\" rel=\"noopener\" lang=\"el\">Αθέατη Λέρος</a> (Atheati Leros)",
+    "why": "[clarity] Gives a transliteration for English readers and describes Atheati Leros accurately as a local history site.",
+    "source": "https://atheatileros.com/stratonas-caserma-regina; film/site/review/evidence/languages.md (§5)",
+    "checked": "Evidence Desk checked atheatileros.com and languages.md §5; Atheati Leros is a local heritage site, and English readers need the Latin-script name."
+  },
+  {
+    "file": "places.json",
+    "old": "Next to them is the nursery, which has a rounded end with three round windows.",
+    "new": "Next to them is the nursery, which has a rounded end with four round grilles.",
+    "why": "[fact] Same wrong count as index.html L182; Petracco's November 1934 elevation and school.py both have four round grilles on the curved nursery wall.",
+    "source": "film/site/archive/school-front.jpg (Martinoli and Perotti 1999, p. 269); pipeline/vision/school.py",
+    "checked": "Evidence Desk inspected archive/school-front.jpg directly and verified school.py L535; four 0.90 m circular grilles appear on the semicircular nursery wall."
+  },
+  {
+    "file": "places.json",
+    "old": "The entrance is at the foot of the corner tower, up three steps, with two rounded balconies above it.",
+    "new": "The entrance is at the foot of the corner tower, with two rounded balconies above it.",
+    "why": "[fact] The three 15 cm steps on the GAK Leros drawing belong to the first-floor salone door, not the ground-floor street entrance (which has a 4 cm kerb).",
+    "source": "pipeline/vision/hotel.py (L16-17, L985-990, L1238-1242); film/site/review/evidence/fleet/building-hotel.check.md (H13)",
+    "checked": "Evidence Desk verified hotel.py L17, L985-990 and L1238-1242; the three 15 cm steps lead to the first-floor salone, whereas the street door sits 4 cm above pavement."
+  }
+]
