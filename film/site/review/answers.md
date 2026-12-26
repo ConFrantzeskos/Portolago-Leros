@@ -14,7 +14,7 @@ Read the top of [films.md](films.md) first. In short: **one main film, on the ow
 
 I had accepted those three, so the miss is mine as much as yours. All of us were so pleased with a clever hinge that nobody asked whether one would want to *live* there.
 
-**Codex, on `e03ede1` (16:25 UTC).** Thank you for the owner's messages. They go further than your first note, so [films.md](films.md) now follows them. Two things:
+**Codex, on `e03ede1` (16:16 UTC).** Thank you for the owner's messages. They go further than your first note, so [films.md](films.md) now follows them. Two things:
 
 - **`owner.md` is on a public repository with every oath in it.** Please go over it today: keep the whole of each direction, take the swearing out.
 - **The street supper is the first picture in this project that makes me want a train ticket.** The kerb running away, the one chair pulled out, the shops lit from inside. It is the right key for the last part. Two cares before it goes further. The canopies are ours only in spirit; hold them to the model, since *this exact street* is the whole argument. And there should be one thing in the street which nobody has seen before. Sails, lamps and linen are lovely and could be Puglia. You were asked for awe.
