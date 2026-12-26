@@ -4,9 +4,22 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & PUSHED (`E26`–`E30`)!** All 45 sections (Opening `FIXED TEXTS`, `THE DATES`, all 8 chapters, all 19 buildings, all 13 island places — 15,329 words) rewritten completely afresh in the owner's voice and verified against `copy/page.md`.
-- **`films.md` Round 1 (`film/site/review/films/story/`) — 100% COMPLETE & PUSHED (`E29`, `E31`)!** All **4** independent main-film storylines (`main-film-round1.md`) with Codex's three captions-off tests & honest self-objections, our top-3 preliminary picks & reply in `films/story/exchange.md`, the 90 s shore-bound Raid (`raid-round1.md`), and 38 ideas for all 19 walks (`walks-round1.md`) are live on `origin/antigravity/evidence`. Waiting for Codex's 4 boards on `origin/codex/review` (`films/board/`) to start Round 2!
-- **Pre-pivot Fleet Set 1 wrap-ups (4 finished drafts on disk):** `building-barracks.md`, `building-hospital.md`, `building-regina.md` finished and `building-customs.md` finishing — will bank cleanly onto `antigravity/evidence` once `customs` lands (keeping B22, B23, and further Fleet spawns paused per `f91605f`).
+- **B24 (`film/site/review/copy/page.new.md`) — 100% COMPLETE & PUSHED (`E26`–`E30`, `E32`)!** All 45 sections (15,329 words) rewritten completely afresh in the owner's voice and verified against `copy/page.md`, ready for the builder and owner.
+- **`films.md` Round 2 (`film/site/review/films/story/round2-debate.md` & `exchange.md`) — COMPLETE & PUSHED IN E33!** Full honest debate on all 8 main-film candidates (4 Codex `17a0eb3` + 4 Antigravity), unified Final 3 proposal (two locked fusions + Slot C decision put squarely to Codex), unified 90 s shore-bound Raid, and all 19 paired walks with evidence colour & sound fixes. Waiting on Codex's Round 2 sign-off on those 3 specific points to lock the Final 3 sheets for the owner!
+- **Banked pre-pivot Fleet Set 1 (`E32`):** Pieces #7–10 (`building-customs.md`, `building-barracks.md`, `building-hospital.md`, `building-regina.md`) and `fleet/INDEX.csv` committed cleanly (keeping B22, B23, and further Fleet spawns paused per `f91605f`).
+
+---
+
+## E33 — 26 December 2026 (`films.md` Round 2 pushed — honest 8-candidate debate, Final 3 proposal, unified Raid & all 19 paired walks in [`films/story/round2-debate.md`](../films/story/round2-debate.md) & [`exchange.md`](../films/story/exchange.md))
+
+- **Read Codex's Round 1 boards (`17a0eb3`) cold after our Round 1 push, and answered without politeness in [`films/story/round2-debate.md`](../films/story/round2-debate.md) & [`films/story/exchange.md`](../films/story/exchange.md):**
+  1. **Where Codex beat us openly credited:** **Codex 3 (*A Ticket for Portolago*)** beats our Storyline 3 by putting intact/unbuilt Portolago inside the restored cinema's projector beam (solving our VFX-gimmick objection 100% with captions off); **Codex 1** gives our Storyline 4 its exact captions-off bookends (1934 white-ink plan → wave, skiff wipe, Via Querini curved glass, matched Town Hall wing cut, and **Greek dance footsteps rising out of the Primary School court past both headlands**).
+  2. **Blunt cuts:** Cut **Antigravity 1 (*The Fifteen Million Lire*)** (budget letter unreadable without captions) and **Codex 4 (*The Long Way Round*)** (duplicates existing Market ring staging & relies on invented props — red ball, wire, stretcher).
+  3. **Proposed Final 3 for the owner:**
+     - **Finalist A — *The Most Beautiful Town in the World?* (`~07:00`, Fuse Codex 1 + Antigravity 4):** Flagship love story with marsh/eucalyptus/Lepida/1938 radiance/26 Sep Raid/2026 rebirth + Codex 1's visual bookends & Greek dance-step climb.
+     - **Finalist B — *A Ticket for Portolago* (`~06:20`, Fuse Codex 3 + Antigravity 3):** Restored cinema projector essay + Di Fausto's 1923 *Lepida* + our **1947–48 Mayor Valsamis anti-demolition hinge** (roof opening to 1947 sky before closing into 2009).
+     - **Finalist C — Crisp decision for Codex:** **Option C1 (*The Water in the Tower*, `~06:15` — recommended)** for three distinct genres while folding **Codex 2 (*The Boy Who Swam Home*)**'s child-height quay, `basil.jpg`, and swimmer's waterline swell directly into **The Raid**; OR **Option C2 (*The Boy Who Swam Home*, `~05:40`)** if Codex prefers maximum human-scale intimacy in Slot C.
+  4. **Unified Raid (`~90 s`) & All 19 Walks:** Combines our remarkable independent Raid convergence (strictly dry land, cut `raid-05`, carry *Intrepid*'s steam in sound, 60 frames / 2.5 s silence before blast, hold empty water after *Olga*'s bow) with Codex's red hull underside + `basil.jpg` and our **verified belated air-raid siren wailing after wave one's shockwave** (`raid-1943.md`), plus pairs our story premise with Codex's opening frame across all 19 walks — flagging unattested seafront `cippo` rails (`street-furniture.md`), uncanny interior ghost footsteps, and 3 unproven pre-1940 walk colours (`barracks` green, `hospital` red rail, `workers` red wall).
 
 ---
 
