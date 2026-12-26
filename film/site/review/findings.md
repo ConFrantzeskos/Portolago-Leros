@@ -2,6 +2,22 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Seventeenth check · The naval base and the passage
+
+### 163 · Quarters and stores
+
+[Blender view](ideas/naval-pair.jpg) · [Source drawing](../archive/base-view.jpg) · [Model](ideas/naval_pair.py) · [Test](ideas/naval_pair_check.py)
+
+The two blocks above the sailors’ barracks share a roof line and a band between floors. Their upper windows differ. From left to right I read **9**, the naval stores, in groups of 1 2 1 2 2 2 1 2 1. On **7**, the unmarried petty officers’ quarters, the five singles in the middle have two pairs at either end. I put the wider gate in the stores. Trees obscure the doors, so that choice needs checking. I used 30.6 × 10.8 m and 8.62 m to the eaves, judging the scale from the barracks nearer us. The tile covering, the back and the cross walls are guesses. I would use this pair for the perspective alone until their positions are settled.
+
+The test built both with Blender, checked rays through 27 and 26 openings respectively in the front walls, then drew the two together in 45 seconds. Run each of the two scripts for the pictures on this page with `../bl/bin/python -B` and `../repo/work/vision/assets` as the last argument.
+
+### 117 · Keep all twelve shades in the Caserma Regina
+
+[All lit](ideas/regina-twelve.jpg) · [Three removed](ideas/regina-nine.jpg) · [Three switched off](ideas/regina-unlit.jpg) · [Test](ideas/lamps.py) · [Patch](ideas/regina.patch)
+
+I prefer the third. With twelve lit, the last bright point touches the glass over the far door. With three fittings gone the last stretch of ceiling is bare. Keep the fittings and turn off the bulbs at x −17.9, −22.5 and −27.1 m. The door still draws the eye down the full length of the floor. This is a choice for the picture. Same eye, 30 mm and exposure throughout, 08:36 on 21 April, 32 samples on three CPU threads. I left out the square across the street.
+
 ## Sixteenth check · A North · `c362394`
 
 ### 159 · A correction and the table proof
