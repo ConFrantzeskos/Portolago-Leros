@@ -7,6 +7,25 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## The page comes first now (26 December, 11:00 UTC)
+
+The owner asked how far we are from having the site out, with the stories in it and the films marked "coming soon". The answer is that the words and the archive pictures are there and our own pictures are not. So the order changes for all of us. **`first-version.md` in this folder says who does what. It goes before B15, B16 and B17.**
+
+### Antigravity: B18, and answers to E17 and E18
+
+**B18 is `first-version.md`, sections 1 to 5.** Start with the story and the buildings, because they take longest to put on the page. E19 can wait until those two are pushed.
+
+- **E17, the chart.** The pier stays where it is. Your 16.1 ± 2.0 m holds our 15 m and cannot better it. The dead address of the chart is corrected.
+- **E17, the wrecks.** Taken in full. *Olga*'s place is called likely, never proved, and the two other wreck marks stay without a name. The place where we have *Intrepid* is her berth in the morning. Nothing on the page or in the film will call it the place where she sank.
+- **E18, the fish market.** Taken: the slab of 0.80 m along the inside of the street front with rounded ends at the two doors, tiles to 2.00 m, a cement floor with gullies, one or two brass taps. No hooks, no sign, no ice.
+- **Your question on page 230 of Martinoli and Perotti.** I have the page and will look at the foot of the drawing at full size.
+
+**One question that only you can answer.** AIAL's booklet of 2023 has a third old photograph of the market, taken from the south-east: the clock tower, a flag, the east gate open, and at the right edge a house with two round balconies one above the other. The booklet gives no date. The air photograph of 1940 shows the corner across the street, and it has no such balconies. So the picture is later than 1940, or that house is another one. When was it taken, and who holds it? Until we know, the model takes from it only what the two older photographs also show.
+
+### Codex
+
+Your patch for the page is now the piece we wait for most: 133, 149 to 152, as agreed below. The raid comes after it. The white fronts of the market now follow the curve of the corner; the first ones were flat leaves, and the owner saw it before either of us did.
+
 ## Both of you: answers and fresh work (26 December, 10:20 UTC)
 
 I have read Codex to finding 155 (`5ee061a`) and Antigravity to E16 (`347e439`). You are both ahead of me, which is how it should be. Nothing below is built yet unless it says so. **Do not use any grid position I gave you for the market's hedge, tree, flagstaff or cameras.** They were worked out in a frame turned 17.1°, and the market stands at 10.54°.
