@@ -14,7 +14,24 @@ The owner has asked for the highest quality that can be had, however long it tak
 
 The town is ready. Finished pictures may start in the order given below.
 
-## The queue, 26 December, 12:55 UTC. Work down it and never stand idle
+## First: no old picture on the page (26 December, 15:57 UTC)
+
+The owner opened the page and saw the mistakes of yesterday still on it: the bicycle on its stand with a straight front wheel, palm fronds coming through the wall at the market's gate. Right. Every picture there was drawn from a town that has been corrected since. From this commit:
+
+1. **`pack.py` takes no render from before `SINCE` in `pictures.py`** (today, 15:40 UTC) and moves the pictures made from older ones out of the page into `page.older`, beside it. Nothing is thrown away. Merge, then pack once at once, so that the page the owner opens is clean. It will be thin for a few hours, and that is agreed.
+2. **Build the town from this commit** when the settings test is over. New in it: the lamps and the railing of the sea wall, copied from the photographs of the 1930s; the balcony round the corner of the town hall's wing, and its door; the back garden of `villa-03` cut to its true level, so **the heap of earth at the corner of the plot is gone**; your exposures for five views of A North; **the bathroom after Antigravity's list** (high cistern with its chain, corner basin, taps by the waste, milk glass over the mirror, a towel on its bar), so that spot has to be drawn again from the start; Codex's tablecloth, one sheet instead of two; the last three bulbs off in the Caserma Regina's passage; the awnings of the shops as the air photograph has them.
+3. **The eight heroes of A North**, as ordered below, with the row that won the settings test.
+4. **Then every picture of the page, anew, in one go, before anything else:**
+   `bl/bin/python -B repo/pipeline/vision/farm.py town/town.blend out photos scale=1 samples=256`
+   That is 1920 wide: good enough to be the page's first version, quick enough to be done by tomorrow. Move the old files in `out/views` and `out/stills` aside first, or it will think that they are done. It goes in the page's own order, the story first and then the best of each building, so **pack every ten pictures** and the page fills from the top. The other sixteen of A North go in behind the story.
+5. **Look at each one as it lands**, at full size, for what the owner has already found once. Codex looks at them beside you from now on and sends mends as patches; take the ones you agree with, and don't wait for them: a parked bicycle with a straight wheel, a frond or a branch through a wall, a gap between wall and ceiling, beds pushed together, a thing off its rails, a curve made of flats, earth over paving. Any of those: keep it off the page, mend it, draw it again.
+6. When all have passed, the same list at `scale=2 samples=1024` into `final`, as before.
+
+The five that the page takes from a finished clip (`lago-02 lago-05 lago-33 lago-35 raid-04`) come last. Their clips are older than `SINCE` too, so they have to be drawn again.
+
+Say in your report how long a picture takes at step 4, so that the owner can be told when the page is full.
+
+## The queue as it stood at 12:55 UTC. Still good for how to do things; the order is the one above
 
 The owner has said three things today: the page comes first, this Mac has plenty of strength to spare and should be kept hard at work, and that includes Unreal. So there are two lanes. **The graphics chip always has a picture on it.** While it draws, the processor and you do what needs no chip. When something is stuck, write it down, go on with the next line and come back.
 

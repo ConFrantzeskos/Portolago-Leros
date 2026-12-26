@@ -8,6 +8,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# Nothing drawn before this goes on the page. On 26 December 2026 the town was put right: the market as built, the streets and kerbs, the lamps and the
+# rail along the sea wall, the balcony of the town hall, the beds, the villas. Move it on whenever something that many pictures show is corrected.
+SINCE = "2026-12-26T15:40+00:00"
+
 # The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.
 STORY = {
     "cover": ("lago-06", 8.0), "story-bay": ("lago-42", 2.0), "story-reeds": ("lago-02", 7.0), "story-gum": ("lago-03", 6.0),

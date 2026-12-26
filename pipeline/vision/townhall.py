@@ -21,7 +21,8 @@ The lost seaward wing was not built as sheet D draws it. It is modelled from thr
 another: a postcard of its sea front lettered CASA LITTORIA, the square at eye level, and the town aerial of the
 later 1930s. The aerial gives a front of 18.75 m to the square, 2 m longer than the sheet, with three plain bays at
 5.6 m; the first floor above them has two portholes one over the other, a framed group of three tall lights, and a
-porthole over a low window. Cross-ratios along the postcard give the sea front, a shallow block set 2 m west of the wing and 2.4 m before it: a stone portal round two openings,
+porthole over a low window. A balcony wraps the corner towards the square, on the level of the first floor, round at its outer corner,
+with a tall framed door behind it and an opening of the portico below: the picture from the bay (about 1935), the crowd of 1935 and the parade of 1937. Cross-ratios along the postcard give the sea front, a shallow block set 2 m west of the wing and 2.4 m before it: a stone portal round two openings,
 the closed end of the portico, a loggia of three bays bordered with dentils, raised pale letters 1.1 m high, and a
 round banded pillar on the corner that carries the flagpole. The depth of the recesses and the deeper wash of the
 sea front, which reads darker than its stone, are (inferred). Its west front, all rooms inside it, and the court fronts above
@@ -55,7 +56,7 @@ DRAWN_SIGN = False                                # sheet C letters the piazza f
 C, R, TOWER = (32.5, 27.85), 4.08, 13.0          # plan of the drum corrected on two photographs taken from the piazza
 S, EAST, NORTH, WEND = 20.0, 40.0, 48.0, 12.2
 RC = 5.2                                          # portico corner
-WX0, WX1, WY = 6.5, 21.0, 0.6                     # the lost wing, as it stands on the 1930s aerial
+WX0, WX1, WY = 6.5, 21.0, 1.77                    # the lost wing on the 1930s aerial; its short south front from three solved photographs of 1935 to 1937 (within 0.15 m)
 SX0, SX1, SY, SN = 4.5, 17.8, -1.8, 2.3           # its shallow block on the bay, lettered CASA LITTORIA
 WING = unary_union([box(WX0, WY, WX1, S), box(SX0, SY, SX1, SN)])
 EW = 28.3                                         # court face of the post office range
@@ -1000,6 +1001,26 @@ def beads(b, path, s0, s1, z, mat="frame", pitch=0.21, size=0.085, out=0.12):
         b.block(path, c - size / 2, c + size / 2, z, z + size, -0.01, out, mat, step=9)
 
 
+def balcony(w):
+    """The balcony at the corner of the wing. Its outline comes from three photographs; the pattern of the iron, thin uprights and three rails, from the one
+    taken on the bay."""
+    corner = arcline((20.70, 1.40), 1.40, 1.40, -90, 0)[1:-1]
+    rim = [(17.6, 0.0), (20.70, 0.0)] + corner + [(22.10, 1.40), (22.10, 3.25)]
+    plan = Polygon(rim + [(WX1 - 0.02, 3.25), (WX1 - 0.02, WY + 0.02), (17.6, WY + 0.02)]).difference(Point(SX1 + 0.92, SY + 0.50).buffer(1.07, 32))
+    w.slab(plan, UP - 0.20, UP - 0.012, "wall", under="wall")
+    w.slab(plan.buffer(0.045, join_style=1).difference(box(WX0, WY - 0.001, WX1 - 0.001, S)), UP - 0.075, UP - 0.004, "trim", under="trim")
+    foot = LineString([p for p in rim if Point(p).distance(Point(SX1 + 0.92, SY + 0.50)) > 1.09]).offset_curve(0.06)
+    a = LineString([(19.76, foot.coords[0][1])] + list(foot.coords)[(1 if foot.coords[0][0] < 19.76 else 0):] + [(WX1 + 0.01, 3.19)])
+    run = lambda z: [(x, y, z) for x, y in a.segmentize(0.12).coords]
+    for z, r in ((UP + 1.02, 0.019), (UP + 0.68, 0.010), (UP + 0.36, 0.010)):
+        w.tube(run(z), r, "iron", 10)
+    n = round(a.length / 0.92)
+    for k in range(n + 1):
+        p = a.interpolate(min(max(k / n, 0.01), 0.985), normalized=True)
+        w.tube([(p.x, p.y, UP - 0.02), (p.x, p.y, UP + 1.02)], 0.013, "iron", 8)
+        w.turned(p.x, p.y, [(0.034, UP - 0.005), (0.034, UP + 0.008), (0.013, UP + 0.014)], "iron", 12)
+
+
 def wing(o):
     """The lost seaward wing as it stood: the Casa Littoria postcard for the sea front, the square at eye level and the 1930s aerial for the east."""
     w, wood, g = o["wing"], o["wing wood"], o["wing glass"]
@@ -1011,13 +1032,14 @@ def wing(o):
     portal, low_sill, head = (SX0, 14.0), 0.42, 3.58
     seaside = [(7.40, 3.50), (11.51, 3.62), (16.01, 2.10)]
     loggia, posts = (5.43, 17.20, 5.26, 7.74), (9.265, 13.375)
-    ground_west = [(y, 1.3) for y in (5.4, 9.2, 13.0, 16.8)]
-    side = (lambda x: front.at[5] + x - SX1)(19.55)               # framed light on the short front beside the pillar, seen from the square
+    ground_west = [(y, 1.3) for y in (13.0, 16.8)]             # further south an older house stood against this wall
+    short = lambda x: front.at[5] + x - SX1
+    side, under = short(18.82), short(19.00)      # on the short front beside the pillar: the door to the balcony, and the end of the portico beneath it
     slots = [11.02 + 1.70 * k for k in (-1, 0, 1)]
     eyes = [(5.27, 7.92, 0.47), (5.27, 6.38, 0.47), (16.52, 7.94, 0.45)]
     low = [rect(east(y), FL, wide, HEAD - FL) for y in bays] + [rect(sea(x), FL, a, head - FL) for x, a in seaside] + [rect(west(y), 1.30, a, 1.5) for y, a in ground_west]
-    high = [rect(east(y), 5.22, 0.86, 2.92) for y in slots] + [disc(east(y), z, r) for y, z, r in eyes] + [rect(east(16.45), 5.22, 2.25, 1.18), rect(side, 5.26, 1.70, 2.48)]
-    low += [rect(east(1.95), 2.35, 1.80, HEAD - 2.35)]
+    high = [rect(east(y), 5.22, 0.86, 2.92) for y in slots] + [disc(east(y), z, r) for y, z, r in eyes] + [rect(east(16.45), 5.22, 2.25, 1.18), rect(side, UP + 0.01, 1.20, 3.00)]
+    low += [rect(under, FL, 2.25, HEAD - FL)]
     high += [box(sea(loggia[0]), loggia[2], sea(loggia[1]), loggia[3])] + [rect(west(y), STR1, 1.3, 1.6) for y, _ in ground_west]
     w.wall(front, 0.60, -0.4, PAR - CAP, low + high, back="inside")
     # The sea front was washed a deeper colour than its stone, its letters and the white fronts to the square.
@@ -1027,13 +1049,14 @@ def wing(o):
     # East front: plain openings on low plinths, a string at the first-floor sills, and the windows of the 1930s photograph.
     for y in bays:
         w.block(front, east(y) - wide / 2 + 0.002, east(y) + wide / 2 - 0.002, -0.02, FL + 0.005, 0.035, -0.61, "kerb")
-    ends = sorted([(east(y) - wide / 2, east(y) + wide / 2) for y in bays])
+    w.block(front, under - 1.123, under + 1.123, -0.02, FL + 0.005, 0.035, -0.61, "kerb")
+    ends = sorted([(east(y) - wide / 2, east(y) + wide / 2) for y in bays] + [(under - 1.125, under + 1.125)])
     marks = [front.at[4] + 0.05] + [v for e in ends for v in e] + [front.length]
     for a, c in zip(marks[::2], marks[1::2]):
         w.block(front, a - 0.02, c + (0.02 if c < front.length else 0), -0.02, FL + 0.20, 0.06, -0.62, "plinth")
     line = [(-0.02, STR0), (0.075, STR0), (0.075, STR0 + 0.035), (0.10, STR0 + 0.05), (0.10, STR1 - 0.03), (0.085, STR1 - 0.005), (-0.02, STR1 + 0.004)]
     w.profile(front, line, "trim", 0.0, front.at[1] - 0.002)
-    w.profile(front, line, "trim", front.at[5] + 0.12, front.length - 0.005)
+    w.profile(front, line, "trim", east(3.25), front.length - 0.005)          # begins at the end of the balcony
     for k, y in enumerate(slots):
         window(q, front, east(y), 5.22, 0.86, 2.92, 1, 6, blind=(0.0, 0.0, 0.28)[k], opened={0: 38} if k == 0 else None, curtain=(0.22, 0.18))
     trio = box(east(slots[0]) - 0.82, 5.02, east(slots[2]) + 0.82, 8.42)
@@ -1043,8 +1066,11 @@ def wing(o):
         porthole(q, w, front, east(y), z, r, 0.14)
     window(q, front, east(16.45), 5.22, 2.25, 1.18, 3, 3, opened={2: 30}, curtain=(0.2, 0.2))
     around(w, front, east(16.45), 5.22, 2.25, 1.18, 0.10, 0.05)
-    window(q, front, side, 5.26, 1.70, 2.48, 2, 5, curtain=(0.2, 0.2))
-    around(w, front, side, 5.26, 1.70, 2.48, 0.12, 0.05)
+    doors(q, front, side, UP + 0.01, 1.20, 2.99, 2, 2.34, -0.16, "glass", "door", opened={0: 62})
+    lintel = box(side - 0.60, UP, side + 0.60, UP + 3.01)
+    w.panel(front, lintel.buffer(0.14, join_style=2).difference(lintel).intersection(box(0, UP + 0.002, 99, 9)), 0.055, -0.03, "frame", "frame", "frame", "frame")
+    w.panel(front, lintel.buffer(0.195, join_style=2).difference(lintel.buffer(0.138, join_style=2)).intersection(box(0, UP + 0.002, 99, 9)), 0.075, -0.03, "trim", "trim", "trim", "trim")
+    balcony(w)
     # Sea front, ground storey: a smooth stone portal round two openings, each closed below by a low wall.
     gaps = unary_union([rect(sea(x), -1, a, head + 1) for x, a in seaside[:2]])
     out, top = 0.16, 4.40

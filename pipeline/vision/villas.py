@@ -736,15 +736,62 @@ class Home:
                         b.turned(cx, cy, [(0.018, 0), (0.030, high - 0.12)], mat, 4)
         if spread:
             with Put(self.soft, x, y, z, turn) as b:
-                b.slab(box(-w / 2 - 0.004, -d / 2 - 0.004, w / 2 + 0.004, d / 2 + 0.004), high + 0.001, high + 0.003, spread)
-                n = 26
-                for side in range(4):
-                    long = w if side % 2 == 0 else d
-                    ax = lambda u, o, q: [(u, -d / 2 - o, q), (w / 2 + o, u, q), (-u, d / 2 + o, q), (-w / 2 - o, -u, q)][side]
-                    for i in range(n):
-                        a, c = -long / 2 + long * i / n, -long / 2 + long * (i + 1) / n
-                        o1, o2 = 0.018 + 0.016 * sin(a * 21 + side), 0.018 + 0.016 * sin(c * 21 + side)
-                        b.face([ax(a, 0.004, high + 0.002), ax(a, o1, high - 0.24), ax(c, o2, high - 0.24), ax(c, 0.004, high + 0.002)], spread)
+                # One piece of linen, including the extra diagonal length at each corner.
+                # A few shallow creases cross the top. The cloth rolls over a 4 mm edge.
+                from math import exp
+                half, fall = (w / 2 + 0.002, d / 2 + 0.002), 0.25
+                top = high + 0.003
+                counts = [round(a * 115) for a in half]
+
+                def pressed(x, y):
+                    crease = 0.0003 * sin(9 * x + 1.2 * sin(y * 7)) * sin(11 * y + 1)
+                    for u, span in zip((x, y), half):
+                        for pos, up in ((-0.66, -0.0009), (0, 0.0011), (0.66, -0.0007)):
+                            crease += up * exp(-((u - pos * span) / 0.014) ** 2)
+                    return top + crease * min(1, (half[0] - abs(x)) * 25, (half[1] - abs(y)) * 25)
+
+                for j in range(counts[1] + 1):
+                    y0 = half[1] * (2 * j / counts[1] - 1)
+                    line = []
+                    for i in range(counts[0] + 1):
+                        x0 = half[0] * (2 * i / counts[0] - 1)
+                        line.append((x0, y0, pressed(x0, y0)))
+                        if i and j:
+                            b.face([last[i - 1], last[i], line[i], line[i - 1]], spread)
+                    last = line
+
+                # Walk the four sides in order. Where a side ends, fan out the
+                # surplus into three folds before turning on to the next edge.
+                for row in range(20):
+                    angle = min(row, 4) * pi / 8
+                    offset, dip = 0.004 * sin(angle), 0.004 * (1 - cos(angle))
+                    v = max(0, row - 4) / 15
+                    line = []
+                    for side in range(4):
+                        a, l = half[side % 2], half[(side + 1) % 2]
+
+                        def point(u, o, z):
+                            line.append(((u, o), (-o, u), (-u, -o), (o, -u))[side] + (z,))
+
+                        n = counts[side % 2]
+                        for i in range(n + 1):
+                            s = i / n
+                            lift = sin(pi * s) ** 2
+                            wave = 0.006 * sin(5 * s + side) + 0.010 * sin(35 * s + side + 0.28 * v)
+                            point(a * (2 * s - 1), -l - offset - v * (0.016 + lift * wave),
+                                  top - dip - v * fall + lift * v ** 2 * 0.004 * sin(11 * s + side))
+                        for i in range(1, 32):
+                            q = i * pi / 64
+                            extra = 1 / max(cos(q), sin(q)) - 1
+                            r = offset + v * (0.016 + sin(2 * q) * (0.043 + 0.019 * cos(12 * q + side)))
+                            point(a + r * sin(q), -l - r * cos(q), top - dip - fall * v * (1 + 0.93 * extra))
+                    if row:
+                        for i in range(len(line)):
+                            face = [last[i - 1], line[i - 1], line[i]]
+                            if last[i] != last[i - 1]:
+                                face.append(last[i])
+                            b.face(face, spread)
+                    last = line
 
     def chair(self, x, y, z, turn=0, mat="oak", seat="oak"):
         """A plain dining chair of the period. It faces +y."""
@@ -1896,7 +1943,7 @@ SITES = {
     "villa-04": site("villa-04", "04", (16.5, 5.45), (2690.382, -3796.004), -76.387, 4.4198, -5.4, 39.3, -5.0),
 }
 # The ground behind type A lies lower. These boxes reach in under the house and under the front garden, which stand on walls of their own.
-SITES["villa-03"].update(founded=True, front=[(8.0, 9.3, 39.0, 34.0, LOW_A), (20.8, 7.3, 39.0, 34.0, LOW_A), (25.0, -1.3, 39.0, 34.0, LOW_A), (26.6, -5.0, 39.0, 0.2, LOW_A), (-6.0, 15.8, 9.5, 34.0, LOW_A)])
+SITES["villa-03"].update(founded=True, terrace=[(list(Polygon(LAND["villa-03"]["plot"]).difference(Polygon(UPPER_A)).buffer(-0.07, join_style=2).exterior.coords)[:-1], LOW_A)])
 GARDENS = {key: garden_shapes(key) for key in LAND}
 AM = dict(day="1939-03-21", hour=8.25, sky="clear", stops=-0.7)       # lights the front of villa-03
 PM = dict(day="1939-05-21", hour=17.6, sky="clear", stops=-0.7)       # lights the fronts of the other three
@@ -1925,17 +1972,17 @@ VIEWS = {
     "an-hall-2": dict(site="villa-03", at=(18.95, 6.38, 2.1), to=(13.5, 6.18, 1.95), lens=20, trim=0.5, **AM),
     "an-hall-3": dict(site="villa-03", at=(14.33, 6.30, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.8, **AM),
     "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.3, **AM),
-    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=0.5, **AM),
+    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(23.6, 0.9, 1.60), lens=20, trim=0.3, **AM),
     "an-living-3": dict(site="villa-03", at=(25.95, 4.1, 2.12), to=(20.4, 0.7, 1.65), lens=22, trim=1.5, **AM),
     "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.3, **PM),
-    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=0.6, **PM),
+    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=1.3, **PM),
     "an-kitchen-3": dict(site="villa-03", at=(24.6, 7.95, 2.12), to=(22.9, 4.9, 1.70), lens=20, trim=1.5, **PM),
     "an-bedroom": dict(site="villa-03", at=(13.22, 6.52, 2.12), to=(9.9, 9.0, 1.35), lens=18, trim=1.3, **PM),
     "an-bedroom-2": dict(site="villa-03", at=(9.75, 10.0, 2.12), to=(13.2, 7.0, 1.60), lens=20, trim=1.3, **PM),
-    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=0.9, **PM),
-    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=1.4, **PM),
+    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=1.1, **PM),
+    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=0.3, **PM),
     "an-bath-2": dict(site="villa-03", at=(13.75, 10.3, 2.10), to=(15.0, 8.5, 1.30), lens=17, trim=1.5, **PM),
-    "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=1.3, **PM),
+    "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=0.2, **PM),
     # Type A.1, villa-01
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),

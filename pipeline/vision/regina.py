@@ -32,6 +32,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
+import rooms as fittings
 import tamarisk
 from hospital import settle, Works, common
 from kit import Body, Path, casement, rect, roller
@@ -416,13 +417,13 @@ def architrave(q, wide):
     return box(x0 - wide, y0, x1 + wide, y1 + wide).difference(box(x0, y0 - 1, x1, y1))
 
 
-def lamp(o, x, y, ceiling, drop=1.25):
+def lamp(o, x, y, ceiling, drop=1.25, bulb="milk"):
     """A white enamel cone on a cord."""
     z = ceiling - drop
     o.iron.turned(x, y, [(0, ceiling), (0.05, ceiling), (0.045, ceiling - 0.035), (0, ceiling - 0.04)], "white", 20)
     o.iron.tube([(x, y, ceiling - 0.03), (x, y, z + 0.17)], 0.004, "iron", 6)
     o.iron.turned(x, y, [(0.018, z + 0.18), (0.028, z + 0.16), (0.032, z + 0.10), (0.21, z), (0.216, z - 0.008), (0.205, z - 0.004), (0.028, z + 0.092), (0.0, z + 0.092)], "white", 32)
-    o.soft.turned(x, y, [(0, z - 0.035)] + [(0.045 * sin(pi * k / 10), z + 0.01 - 0.045 * cos(pi * k / 10)) for k in range(1, 9)] + [(0.018, z + 0.085)], "milk", 20)
+    o.soft.turned(x, y, [(0, z - 0.035)] + [(0.045 * sin(pi * k / 10), z + 0.01 - 0.045 * cos(pi * k / 10)) for k in range(1, 9)] + [(0.018, z + 0.085)], bulb, 20)
 
 
 def rooms(o, path):
@@ -485,7 +486,8 @@ def rooms(o, path):
     for x in [k * (6.4 + 4.6 * i) for i in range(5) for k in (-1, 1)] + [0.0]:
         o.inner.slab(box(x - 0.15, p0 - 0.02, x + 0.15, p1 + 0.02), c - 0.36, c + 0.01, "inside")
     for x in [k * (8.7 + 4.6 * i) for i in range(5) for k in (-1, 1)] + [-3.2, 3.2]:
-        lamp(o, x, (p0 + p1) / 2, c)
+        # Keep the last three shades. The unlit bulbs leave the fanlight visible from the east end.
+        lamp(o, x, (p0 + p1) / 2, c, bulb="off" if x < -17 else "milk")
     for k in (-1, 1):
         x = k * (HIGH - 0.35)
         line = Path.poly([(x, p0 - 0.1), (x, p1 + 0.1)] if k < 0 else [(x, p1 + 0.1), (x, p0 - 0.1)])
@@ -577,6 +579,7 @@ def build(key="regina"):
                 tread=M.plaster("Cement tread", "b4aa97", rough=0.86, grain=1.2, dust=0.5), staff=M.paint("Varnished staff", "62564a", 0.4),
                 door=M.paint("Barracks door green", "7f9384", 0.36), white=M.paint("White enamel", "efece2", 0.18),
                 redtile=tile("Red cement tile", "61302a"), creamtile=tile("Cream cement tile", "cbbd9c"), blacktile=tile("Black cement tile", "2a2826"))
+    mats["off"] = fittings.opal("Bulb in daylight", day=0.)
     o = Works("Caserma Regina", mats)
     o.reveals = Body("Splayed reveals", o.group, 0.004)
     o.cast = Body("Portal of cement stone", o.group, 0.004)
