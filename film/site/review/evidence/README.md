@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `cfe280f` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E18).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `5f27c99` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E19).*
 
 ---
 
@@ -10,41 +10,35 @@
 
 1. **`https://issuu.com/aial.leros/docs/le_vie_di_italia`** — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (TCI). Needed for `drain.md` / `ground.md`: does Desio describe the Lakki plain/marsh before 1930?
 2. **`https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument`** — Greek Archaeological Cadastre, Monument 157438 (Lakki Municipal Market). Client-side JS SPA returning an empty shell to automated readers. Needed for B14 #1: exact ΥΑ/ΦΕΚ listing citation and post-war alteration notes.
-3. **`https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet`** — Graziano Pellicciari (2014), *Armando Bernabiti, Architetto in Dodecaneso 1927–1945* (Comune di Crevalcore). *(Builder already read p. 108 visually in `f5173f2`; caption/photographer credit still useful if visible.)*
-4. **`https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/`** & **`https://researchonline.rca.ac.uk/5784/`** — Amalie Elfallah (SAH 2025) & RCA repository page for Hughes & Issaias (blocked to automated fetch; Taylor & Francis full-text DOI opened instead).
-5. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; check p. 230 bottom margin for whether a 19th legend line exists below `18` on `base-view.jpg`).
+3. **`https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet`** — Graziano Pellicciari (2014), *Rassegna storica crevalcorese* no. 10 (ed. Lorena Beghelli), *Armando Bernabiti, Architetto in Dodecaneso 1927–1945* (pp. 1–55 opened in `building-market.check.md`; p. 108 visual read done by builder in `f5173f2`).
+4. **`https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/`** & **`https://researchonline.rca.ac.uk/5784/`** — Amalie Elfallah (SAH 2025) & RCA repository page for Hughes & Issaias (blocked to automated fetch; Taylor & Francis full-text DOI & direct RCA PDF opened instead).
+5. **`https://www.byterfly.eu/islandora/object/librib%3A405510`** — Martinoli & Perotti (1999) full PDF (blocks automated fetches; p. 230 line 19 confirmed by builder as `19 Muro di cinta`).
 6. **`https://www.et.gr` (National Printing House of Greece)** — Verbatim PDF of **ΦΕΚ Α 248 / 28.09.1948** (Royal Decree 16 Sep 1948 constituting Municipality of Leros; requested in `letters/et-fek-greece.el.md`).
 7. **Wikimedia Commons Admiralty Chart `1669` (*Ormos Lakki* 1961 crop):** `https://commons.wikimedia.org/wiki/File:Ormos_Lakki_Leros_cropped_from_Admiralty_Chart_No_1669_Harbours_and_Anchorages_in_the_Dodecanese_Islands,_Published_1961.jpg` (blocked automated fetch; check exact inset scale and whether the 1930s mooring pier is drawn).
 8. **Digitized *Il Messaggero di Rodi* (1923–1940) and *Bollettino Ufficiale del Governo delle Isole Italiane dell'Egeo*** — Not open online (GAK Rhodes / Biblioteca Nazionale Centrale di Firenze / Biblioteca della Camera dei Deputati).
+9. **Additional blocked URLs logged in E19 dossiers:** `normattiva.it/eli/id/1931/01/13/030U1726/ORIGINAL` (in `flags-hq.md`), `wellcomecollection.org/works/whzyaywh/items` IIIF viewer & `academia.edu/61910973` (in `base-cinema.md`), `3d.si.edu` & `virtual.basilicasanpietro.va` (in `free-walk.md`), and `issuu.com/aial.leros/docs/n._u_` pp. 8–end (in `fleet/building-cinema.md`).
 
 ---
 
 ## Wrong claims and urgent corrections (fix first)
 
-1. **NEW (`wrecks.md`, E17) — `film/site/archive/list.csv` L37 broken Laskaridis URL:** Change `/archives/41250` to live catalogue URL `https://laskaridisfoundationarchives.org/archives/ntounis/profile/41250`. Also note `bay-chart.jpg` (`1.07 m/px`, `2.6%` scan aspect distortion) bounds the mooring-pier outer edge to `16.1 ± 2.0 m` (consistent with `town.py`'s `15 m`, cannot resolve to ±1 m).
-2. **`base.md` (E15) — Gonià building roles & `gonia-26` geometry (`gonia.py`, `places.json`):** `base-view.jpg` (Martinoli & Perotti p. 230) and AIAL confirm **`casarossa-27` (#1)** was **`Comando Base Navale`** (Naval Base HQ), **not** an *"officers' guest house"*, and **`gonia-26` (#3)** was **`Alloggi Ufficiali scapoli`** (single officers' quarters; customs office only post-WWII). Projective geometry from the 4 Nov 1935 parade print identifies `gonia-26` as the "second white house" over warehouse bays 1–5 (~9.5–10.0 m tall with a flat parapet roof, not `T = 7.10 m` hipped). *(Both role corrections adopted in `f5173f2`; `gonia-26` height test underway by builder.)*
-3. **`market.md` (E14) — Market SE corner trade & west arcade (`fronts.py` L244, `places.json`):** July 1934 ground plan (`market-plan.jpg`) labels the open SE corner **`PESCHERIA`** (fish market), not a `salsamenteria`; June 1934 elevation (`market-side.jpg`) already draws the west arched arcade. *(Adopted in `f5173f2`.)*
-4. **`places.json` L384–414 — Naval Hospital front & 1938 name (`claims.csv` C032, verdict: `wrong`):** Still describes the post-war rebuilt front (*"Its front is later than the rest, a rebuilding after the war"*), contradicting the builder's own B5/B6 model update from the 1936 photograph (*The Leros Way*, card 49 — raised pale parapet letters `INFERMERIA AUTONOMA R. MARINA` and white cross on a darker shield between two sprays over the door). Also omits contractor **Impresa Urban** (1935 plans, operational January 1936). **Fix:** Update `places.json` name, front description, and builder note to match the 1936 photograph.
-5. **`captions/portolago-film.el.vtt` C1 — Greek caveat mistranslation (`claims.csv` C073, verdict: `wrong`):** Translates *"What stands in the streets is imagined"* as **`Όσα στέκονται στους δρόμους είναι φανταστικά`**. In modern Greek, `φανταστικά` means *"fantastic / wonderful"*, inverting the scholarly caveat. *(Applied per B6 — verify on next site export.)*
-6. **`facts.csv` F24 — "7,500 people lived in the new township by 1936" (`claims.csv` C015, verdict: `wrong`):** Correctly excluded from the film and page; disproven from primary statistics. ISTAT's *VIII Censimento Generale della Popolazione (21 aprile 1936)*, Vol. V, p. 11 records **13,657** *popolazione presente* across the **entire island of Leros** (up **+7,499** from 6,158 in 1931, overwhelmingly military personnel).
-7. **Moved to `sources disagree` in E11 (`claims.csv` C007):** Lepida headquarters build date (*Leros on Fire* `"tra il 1929 e il 1930"` vs. King Victor Emmanuel III's 24 May 1929 visit / AIAL 1928–30 — builder's `"about 1929"` in B6 is sound).
-8. **Visual & model bugs flagged in `messages.md` E3 (status updated in B6/E11):**
-   - `lepida.jpg` right flag: settled in B6 (follows 11 Nov 1933 print).
-   - `cazzuni.jpg`: 3–4 loose limestone boulders on beaten-earth path (still to verify).
-   - `cimitero-chapel.jpg`: cypresses shrunk per B6 *(note E11 retraction: our earlier E3/E6 citation of Capt. Aldo Cocchia July 1941 is retracted — neither Cocchia nor cypresses appear on `aial.gr/il-cimitero-di-portolago/`; young trees remain horticulturally appropriate for a cemetery drawn Oct 1936)*.
-   - `ascolto.jpg` / `ascolto-within.jpg`: yellow-ochre plaster with **red azimuth graduations** along the corner edge of the trench (*al bordo angolare della fossa*); Galilei horn on central chamber documented only for the Messina twin (`recorded for one like it`); no written primary source found for 1939.
-   - `merikia.jpg` / `merikia-tunnel.jpg`: sentry box updated per B6.
+1. **NEW (`fleet/building-church.md` `CH02–03`, E19 — unchecked draft):** `facts.csv:F104` / `claims.csv:C030` misread **`ANMI`** as *"navy veterans"*; it was **`A.N.M.I.`** (*Associazione Nazionale per Soccorrere i Missionari Italiani*, today ANSMI — Nuzzaci *ABE Journal* 2 | 2012; `lerosisland.gr`).
+2. **NEW (`fleet/building-school.check.md` `S11–16` & `numbers-audit.md` `N032, N173`, E19 — checked):** Elementary School curved sea wall has **4** round grilles (6 total), not 3; `school.py:L236` sets Oratory floor at `5.50 m` instead of drawn `P. ORATORIO = 4.50 m`; `BAYS[4]` is a window, flagstaff belongs at Bay 4 (`+11.00 m` step) + apse roof cross, upper sea ribbon window is 7 lights (`1.20 m`), not 9.
+3. **NEW (`fleet/building-hotel.check.md` & `building-cinema.check.md`, E19 — checked):** `hotel.py` should use **roller shutters (`ρολά`)** on main/portico fronts and **French shutters (`γαλλικά σκούρα`)** on rear courtyard windows, plus combed artificial stone (not natural `poros`) and bedroom perforated-cement channels; `cinema.py` should add curved side balcony boxes, raked stage + catwalk, combed artificial stone, and party-wall doorway to *Albergo Roma* (verify Pitsinos figs. 25–34 before changing west exits from 3 to 5).
+4. **NEW (`first-colours.md`, E19):** Six pre-1940 colour contradictions / post-war anachronisms flagged in `pipeline/vision/` (`ascolto.py` mottled red vs uniform yellow ochre + trench-edge red ticks; `workers.py` unsourced red; `palazzine.py` ochre bands vs uniform white on `aerial.jpg`; `school.py` blue frames/red coping; `casarossa-27` unsourced red; `balilla` ochre/red vs white on `aerial.jpg`).
+5. **NEW (`fleet/building-market.check.md`, E19 — checked):** Remove unattested vertical transom rods in `fronts.py:L84–87`; review `frutta` in NE WC/service corner (`fronts.py:L243`); south gate threshold on `market-plan.jpg` is `-0.26 m` (north `+0.26 m`).
+6. **Resolved / adopted by builder in `f5173f2`–`5f27c99`:** Laskaridis chart URL (`wrecks.md`), Naval Hospital 1975 psychiatric-colony date, Market west arcade June 1934 & Pellicciari credit, Casa Rossa = HQ & house #26 = unmarried officers, C1 Greek `φανταστικά` fixed, `pescheria` fit-out adopted.
 
 ### Dimension discrepancies over 3% or 0.5 m (Pass 5, [`dimensions.csv`](dimensions.csv))
 
 Most discrepancies below are deliberate photogrammetric corrections in `pipeline/vision/survey.py` (where the built town differed from printed plans). Both internal conflicts spotted in Pass 5 were resolved by the builder in B6:
 
-1. **Albergo Roma (`hotel.py` vs. `survey.py`) — RESOLVED in B6:** West wing setback unified at **1.2 m** behind the tower.
+1. **Albergo Roma (`hotel.py` vs. `survey.py`) — RESOLVED in B6:** West wing setback unified at **1.2 m** behind the tower. *(Note: `hotel.py:L8` docstring still says `z = 0 is 2.65 m` vs `L80` `level=1.75`.)*
 2. **Customs House (`customs.py`) — RESOLVED in B6:** Plan width confirmed at **22.4 m** along the sea (following the sheet, documented in `customs.py`).
 3. **Deliberate as-built / photogrammetric divergences from drawings (>3% or >0.5 m, documented in `survey.md` and `dimensions.csv`):**
    - **Albergo Roma (`survey.py`):** West wing `17.80 m` vs. `19.50 m` traced plan (**−1.70 m / −8.7%**); east wing `34.90 m` vs. `35.80 m` (**−0.90 m / −2.5%**); heights scaled `×0.945` (**−5.5%**: parapet `9.73 m` vs. `10.30 m`, tower `13.19 m` vs. `13.96 m`).
-   - **Cinema-Teatro Roma (`survey.py` & `cinema.py`):** Coping height `10.60 m` vs. `11.40 m` on Bernabiti's 1:50 sheet (**−0.80 m / −7.0%**); **5** street exits built vs. **3** drawn on p. 251 (**+66.7%**). (Hall width `14.95 m` matches Bernabiti's figured `15.00 m` within 5 cm.)
-   - **Town Hall (`survey.py` & `townhall.py`):** Heights scaled `×0.945` (**−5.5%**: parapet `9.07 m` vs. `9.60 m` figured section, tower `12.29 m` vs. `13.00 m`); lost seaward wing built `18.75 m` vs. `16.75 m` on sheet D (**+2.00 m / +11.9%**).
+   - **Cinema-Teatro Roma (`survey.py` & `cinema.py`):** Coping height `10.60 m` vs. `11.40 m` on Bernabiti's 1:50 sheet (**−0.80 m / −7.0%**); Pitsinos (2015) pre-demolition survey = `41.10 × 15.15 m`, `11 m` avg. height.
+   - **Town Hall (`survey.py` & `townhall.py`):** Heights scaled `×0.945` (**−5.5%**: parapet `9.07 m` vs. `9.60 m` figured section, tower `12.29 m` vs. `13.00 m`; note uniform Z-scaling also squashes built-in interior tables/doors in `townhall.py` by `-5.5%`); lost seaward wing built `18.75 m` vs. `16.75 m` on sheet D (**+2.00 m / +11.9%**).
    - **Church of San Francesco (`church.py`):** Built `+0.45 m` (**+5.0%**) taller than drawn sheets (`NAVE = 9.38 m`, `TOWER = 16.45 m`); foundation plan is `~3.50 m` (**−21.9%**) shorter than the 16.00 m interior nave section (model follows section + satellite).
    - **Casa del Balilla (`unbuilt.py` vs. `drawings.json` D3):** 1938 aerial solve gives hall `17.20 × 9.00 × 9.30 m` vs. earlier D3 study `10.10 m` long / `10.40 m` high (**+7.10 m / +70.3%** length; **−1.10 m / −10.6%** height).
 
@@ -52,40 +46,42 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 ## Top 10 findings that matter most
 
-1. **Statutory renaming of Portolago → Lakki (`claims.csv` C048; `questions.md` Q3):** `index.html` L641 says *"we have found no act renaming it."* Greek law never recognised the Italian name *Portolago*; **Royal Decree of 16 September 1948 (ΦΕΚ Α 248 / 28.09.1948)** is widely cited as constituting `Δήμος Λέρου` with `Λακκίον` (*Lakki*), restoring the pre-Italian toponym after Law 518/1948 (ΦΕΚ Α 7 / 09.01.1948; union ceremony 7 March 1948). *(Full verbatim ΦΕΚ Α 248/1948 scan not readable online; requested in `letters/et-fek-greece.el.md`.)*
-2. **Flag law, crown rule & civic arms (`dress.md`; `messages.md` E1–E2, E11):** Verified against **Legge 24 dicembre 1925, n. 2264** (converting R.D.L. 2072/1923) and **Legge 24 giugno 1929, n. 1085**. Crowned Savoy shield = Royal/State/Armed Forces offices (*uffici governativi*, Arts. 1–2); uncrowned shield = municipalities (*enti pubblici locali*, Art. 3 — even when a municipal civic plaque bears a crown), private citizens, and commercial/hotel premises (Albergo Roma, Cinema-Teatro Roma).
-3. **Lepida 1933 badge & 1 October 1937 disbandment (`questions.md` Q13; `messages.md` E1):** The diagonal shield on the *Palazzina Comando* in the 11 November 1933 (King's Birthday) photo is the **V° Stormo Misto Egeo** (Maltese cross + `F.E.R.T.` + three eagles), disbanded on **1 October 1937** (already acted on by builder in B2, moving Lepida to 3 June 1934).
-4. **San Giorgio 1938–39 submarines (`questions.md` Q14; `messages.md` E1):** Submarines stationed at Leros in 1938–39 were **600-series *Adua*-class** (60.18 × 6.45 m, dark blue-black hull), not the June 1940 wartime boats (already acted on by builder in B2).
-5. **1938 office vs. private typewriters & quarters furniture (`dress.md`; `messages.md` E2, E4, E11):** Public/military desks used the standard **Olivetti *M40*** (1930), not the semi-portable *Studio 42* (1935). I.N.C.I.S. and ordinary military family quarters were let **unfurnished** (R.D. 1165/1938), favouring vernacular joinery over Milanese steel in ordinary flats.
-6. **Battery count disagreement (`claims.csv` C065):** `index.html` L568 states *"Twenty-four gun batteries"* (matching AIAL / USMM: 24 artillery batteries, 102 guns), whereas *Leros Military History* counts **25 batteries (103 guns)**.
-7. **Royal Technical School locations (`claims.csv` C049):** Both AIAL and Greek historians (Vervenioti 2010) document dormitories and workshops across **Lepida (*Caserma Avieri*, Pad. 11), San Giorgio (Submarine Barracks, Pad. 16)**, and Lakki.
-8. **Psychiatric colony exact legal dates (`claims.csv` C050):** Established by **Royal Decree of 18 March 1957 (ΦΕΚ Α 76 / 07.05.1957)** and opened to its first patients on **3 July 1958**.
-9. ***Vasilissa Olga* 26 September 1943 witness dossier & clock reconciliation (`raid-1943.md`; `claims.csv` C038):** Full witness table (Matalas, Gourgouris, Papazoglou, Anagnostou, Varelas, Andrianakis, Kavoukis, Christidis, Mangasianos, Daniel/Hellenic Navy, RN Levant War Diary, Italian garrison). Egypt was on **UTC+3** (DST) while Leros/Greece was on **UTC+2**, cleanly explaining *Olga*'s `09:50–09:58` ship clock vs. Italian `09:05` / RN `09:15` (13–14 min sinking). No circulating sinking photo has verified 26 Sep 1943 provenance.
-10. ***Caserma Marinai* 4 Nov 1935 print & Gonià base identifications (`base.md`, E15):** AIAL's `10_caserma.marinai-4.11.35.jpg` dates the Gonià *Grande Magazzino* scaffolding to **4 November 1935**, proves `mattantou-29` existed pre-1933 (`plan-1933.jpg`), identifies `gonia-26` (#3, *Alloggi Ufficiali scapoli*) as the flat-roofed white house over warehouse bays 1–5 (~9.5–10 m tall), and confirms `casarossa-27` (#1) was *Comando Base Navale* while *C.V.* **Ugo Salvadori** commanded the base in 1938–39 (USMM p. 478).
+1. **Statutory renaming of Portolago → Lakki (`claims.csv` C048; `questions.md` Q3):** Greek law never recognised the Italian name *Portolago*; **Royal Decree of 16 September 1948 (ΦΕΚ Α 248 / 28.09.1948)** is widely cited as constituting `Δήμος Λέρου` with `Λακκίον` (*Lakki*), restoring the pre-Italian toponym after Law 518/1948 (ΦΕΚ Α 7 / 09.01.1948; union ceremony 7 March 1948).
+2. **Flag law, naval HQ flags & 21 Apr vs 11 Nov 1938 (`dress.md`; `flags-hq.md`, E19):** Crowned 2:3 *Bandiera navale / da guerra* ashore 08:00–sunset (21 Apr: 08:00–18:52 EET; 11 Nov: 08:00–17:06 EET); no *C.V.* personal flag ashore in 1938 (*C.V.* Ugo Salvadori); no roof-lantern staff on Casa Rossa (`#15 Albero dei segnali` is the base mast); 11 Nov (King's Birthday) outranked 21 Apr.
+3. **Lepida 1933 badge & 1 October 1937 disbandment (`questions.md` Q13; `messages.md` E1):** The diagonal shield on the *Palazzina Comando* in the 11 November 1933 (King's Birthday) photo is the **V° Stormo Misto Egeo**, disbanded on **1 October 1937**.
+4. **San Giorgio 1938–39 submarines (`questions.md` Q14; `messages.md` E1):** Submarines stationed at Leros in 1938–39 were **600-series *Adua*-class** (60.18 × 6.45 m, dark blue-black hull).
+5. **1938 office vs. private typewriters & quarters furniture (`dress.md`):** Public/military desks used the **Olivetti *M40*** (1930); I.N.C.I.S. quarters were let **unfurnished** (R.D. 1165/1938).
+6. **ANMI acronym & School/Hotel/Cinema/Market blueprint catches (`fleet/` Set 1, E19):** `ANMI` = *Associazione Nazionale per Soccorrere i Missionari Italiani* (not navy veterans); School 4 round grilles & `4.50 m` Oratory floor; Hotel roller shutters (`ρολά`), French shutters (`γαλλικά σκούρα`) & combed artificial stone; Cinema curved side boxes & Pitsinos (2015) pre-demolition survey; Market `PESCHERIA` `0.80 m` curved slab & unbarred vent band.
+7. **Royal Technical School locations (`claims.csv` C049) & Psychiatric colony legal dates (`C050`):** Royal Technical School across Lepida, San Giorgio, and Lakki; Psychiatric colony established by **Royal Decree of 18 March 1957 (ΦΕΚ Α 76 / 07.05.1957)**, first patients **3 July 1958** (Naval Hospital joined only after 1975).
+8. ***Vasilissa Olga* 26 September 1943 witness dossier & clock reconciliation (`raid-1943.md`; `wrecks.md`):** Egypt UTC+3 vs Leros UTC+2 reconciles `09:50–09:58` vs `09:05/09:15`; `30 'Ακαθ.` matches 1952–58 O.A.N. salvage & 2013 Patras sonar; *Intrepid* shifted anchorage on 2 boilers before capsizing ~02:00 27 Sep.
+9. ***Caserma Marinai* 4 Nov 1935 print & Gonià base identifications (`base.md`, `base-cinema.md`):** `#1` Casa Rossa = HQ; `#2` *Mensa e Circolo Ufficiali* = `MS 4459` behind `#1`; `#3` `gonia-26` = single officers' quarters; `mattantou-29` pre-1933 outside base wall; *C.V.* Ugo Salvadori commanded base in 1938–39 (USMM p. 478).
+10. **Archive letters & Petracco death resolution (`letters/`, E19):** 15 complete draft archive letters (NONE SENT), verifying **ACS Roma Fondo IGED** as central INCIS custodian (D.P.R. 1036/1972) and resolving **Rodolfo Petracco's death as Rome, 1979** (Pellicciari 2014 pp. 141–149 & GND `1174635312`, refuting unsourced `it.wikipedia` Foggia 1961).
 
 ---
 
-## Status: B15 sequence underway (merged builder HEAD `f5173f2`)
+## Status: Pivoting to B18 (`first-version.md`) after pushing E19 (merged builder HEAD `5f27c99`)
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E18, answering B1–B15 nos. 1 & 6 + Codex `5ee061a`) | **Done & pushed** |
-| B15 no. 1 | [`pescheria.md`](pescheria.md) (1925–40 Italian & Dodecanese fish-market fit-out: Portolago `0.80 m` counter, R.D. 3298/1928, Treccani 1934, Salerno/Trieste/Genoa/Rhodes/Kos comparanda) | **Done & pushed (E18)** |
-| B13 nos. 5–6 / B15 no. 6 | [`wrecks.md`](wrecks.md) (Port Laki/Portolago charts catalogue, geodetic audit of `bay-chart.jpg`, mooring pier ±1 m verdict, *Olga* 1952–58 salvage & Patras sonar, 15 m/16 m wrecks & *Intrepid*) | **Done & pushed (E17)** |
-| B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models & VFX alpha libraries as of 26 Dec 2026; Sora 2 shutdown; LTX-2.5 AlphaGen, Runway Aleph 2.0, Veo 3.1, ProductionCrate/ActionVFX; IWM `ADM 490` *Barham* & NARA films) | **Done & pushed (E16)** |
-| B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` corrections, Commander's House residents 1928–43, 1935 second white house = `gonia-26`, barracks 1943 damage, pre-1933 `mattantou-29`) | **Done & pushed (E15)** |
-| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (Market shopfronts, July 1934 `PESCHERIA`/`MACELLERIA` blueprint, Pellicciari 2014 p. 108 & clock, east D-shaped block, round-headed tree, GAK Leros rights & draft letter) | **Done & pushed (E14)** |
-| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
-| Raid dossier | [`raid-1943.md`](raid-1943.md) (26 Sep 1943 witness matrix, clock reconciliation, photo provenance audit) | **Done & pushed** |
-| Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
-| Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows — C007 moved to `sources disagree`, C060/C064 updated in E11) & [`README.md`](README.md) | **Done & pushed** |
-| Pass 3 | [`island.md`](island.md) (all 13 places outside Portolago + Base Commander's residence #16 + B8 #5 12-domain audit) | **Done & pushed** |
-| Pass 4 | [`languages.md`](languages.md) (native Italian & Greek review + Shot 38 / F119 audit in §5) | **Done & pushed** |
-| Pass 5 | [`dimensions.csv`](dimensions.csv) (41 rows comparing drawings/surveys vs. `pipeline/vision/*.py` + `survey.py`) | **Done & pushed** |
-| Pass 6 | [`writing.md`](writing.md) (read-aloud British English prose review across `index.html`, `places.json`, `en.vtt`) | **Done & pushed** |
-| Pass 7 | [`letters/`](letters/README.md) (11 draft Greek & Italian archive request letters — unsent until owner decides) | **Done & pushed** |
-| Pass 8 | Automated tests (`scripts/check.py`, `scripts/check_site.py`) & external link audit (below) | **Done & pushed** |
-| Pass 9 | [`dress.md`](dress.md) (flag law, civic crown, 1933–39 half-mast matrix, barracks/harbour-craft rules, ≤1938 furniture & INCIS quarters) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E19, answering B1–B21 + Codex `5ee061a`) | **Done & pushed** |
+| B15 no. 2 | [`flags-hq.md`](flags-hq.md) (Naval HQ flags ashore, 08:00–sunset EET, 21 Apr vs 11 Nov 1938, Casa Rossa roof lantern) | **Done & pushed (E19)** |
+| B15 no. 5 | [`base-cinema.md`](base-cinema.md) (Nov 1940 I.S.I.S. officers' club & cinema behind HQ; `#2` affine fit to `MS 4459`, Spigai) | **Done & pushed (E19)** |
+| B15 no. 7 | [`against.md`](against.md) (Round 2: 10 hostile-historian + 10 dispossessed-Lerian strikes against `1d71161`) | **Done & pushed (E19)** |
+| B15 no. 8 | [`letters/`](letters/README.md) (15 draft letters — 4 new: NARA RG 341, NCAP, INCIS/ACS IGED, AIAL; 2 fixed: USMM raid fonds, Petracco 1979 Rome — **DRAFTS ONLY, NOT SENT**) | **Done & pushed (E19)** |
+| B16 no. 1 | [`free-walk.md`](free-walk.md) (UE 5.9 Nanite/Lumen, Pixel Streaming, WebGL/WebGPU glTF, 3DGS licence trap + `kit.py`/`materials.py` audit) | **Done & pushed (E19)** |
+| B16 no. 2 | [`captions-audit.md`](captions-audit.md) (41-cue EN/IT/EL audit vs `claims.csv` & Codex #153 against `1d71161`) | **Done & pushed (E19)** |
+| B16 no. 3 | [`numbers-audit.md`](numbers-audit.md) (240-row exhaustive audit of every number on `index.html` & `places.json` against `1d71161`) | **Done & pushed (E19)** |
+| B16 no. 4 | [`first-colours.md`](first-colours.md) (37 building rows: two-witness pre-1940 colour audit + 6 model contradictions) | **Done & pushed (E19)** |
+| B17 (`fleet/`) | [`fleet/INDEX.csv`](fleet/INDEX.csv) + Set 1 first 6 buildings (`market`, `cinema`, `hotel`, `school`, `townhall`, `church`) & 4 independent checks (`.check.md`) | **In progress (4 checked, 2 written — E19)** |
+| B15 no. 1 | [`pescheria.md`](pescheria.md) (1925–40 Italian & Dodecanese fish-market fit-out) | **Done & pushed (E18)** |
+| B13 nos. 5–6 / B15 no. 6 | [`wrecks.md`](wrecks.md) (Harbour charts, `bay-chart.jpg` geodetic audit, mooring pier ±1 m, *Olga*/*Intrepid*) | **Done & pushed (E17)** |
+| B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models, VFX alpha libraries, IWM/NARA wartime films) | **Done & pushed (E16)** |
+| B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` roles, Commander's House, `mattantou-29`) | **Done & pushed (E15)** |
+| B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) | **Done & pushed (E14)** |
+| B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers) | **Done & pushed (E13)** |
+| Earlier passes | `raid-1943.md`, `questions.md`, `claims.csv`, `island.md`, `languages.md`, `dimensions.csv`, `writing.md`, `dress.md`, Pass 8 tests | **Done & pushed** |
+| **NEXT (B18)** | `first/story.json`, `first/buildings.json`, `first/island.json`, `first/soon.json`, `first/captions.json` (plain-English `5f27c99` page) | **Starting now** |
+| **NEXT (B19–B21)** | `barracks-sickbay.md` (B19), `funders.md` (B20), `a-north.md` (B21), `real-film.md` + B15 #3 | **Queued immediately after B18** |
 
 ---
 
