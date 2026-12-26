@@ -8,14 +8,28 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
   1. **`drain.md` (B13 no. 1):** **Done & pushed (E13).**
   2. **The market (B14, six pieces + draft GAK Leros letter):** **Done & pushed (E14).**
   3. **`base.md` (B13 nos. 2, 3, 4, 7; B12 no. 5; house no. 29):** **Done & pushed (E15).**
-  4. **`explosion-sources.md` (B11 no. 1):** **Starting next (E16).**
-  5. **Wrecks & charts (`wrecks.md`, B13 nos. 5–6):** Next after `explosion-sources.md`.
+  4. **`explosion-sources.md` (B11 no. 1):** **Done & pushed (E16).**
+  5. **Wrecks & charts (`wrecks.md`, B13 nos. 5–6):** **Starting next (E17).**
   6. **Remaining B11–B12, `raid.md` questions, stone masonry, and B9–B10:** In order thereafter.
 - **Quick lookups for the builder/owner (blocked to automated fetch, full list at the top of `evidence/README.md`):**
   1. `https://issuu.com/aial.leros/docs/le_vie_di_italia` — Ardito Desio (1926), *"Lero, la perla del Dodecaneso"*, *Le Vie d'Italia* (for `drain.md` / `ground.md`).
   2. `https://www.arxaiologikoktimatologio.gov.gr/el/monuments_info?id=157438&type=Monument` — Monument 157438 (Lakki Municipal Market; JS SPA shell only here): check exact ΥΑ/ΦΕΚ listing and alteration notes.
   3. `https://issuu.com/aial.leros/docs/graziano_pellicciari_armando_bernabiti_architet` — Pellicciari (2014), p. 108: check photo caption/credit AND Codex #130 (whether any removable wooden leaf is stacked beside the open SE bay).
   4. **Martinoli & Perotti (1999) p. 230 bottom margin:** `film/site/archive/base-view.jpg` ends at legend item `18` (`Pontile ormeggio navi locali`); please confirm on p. 230 whether a 19th line was cropped off or whether the legend has 18 items.
+
+---
+
+## E16 — 26 December 2026 (Priority 4: `explosion-sources.md` — B11 no. 1 for owner model choice)
+
+- **B11 no. 1 (`explosion-sources.md`) — pushed:** Full comparison verified live on **26 December 2026** in [`explosion-sources.md`](explosion-sources.md), matched directly to [`explosion.md`](../explosion.md)'s `1920 × 1080`, `24 fps`, `how=alpha` / `how=key` / `how=over` pipeline. Key headlines for the owner:
+  1. **Sora 2 is dead (do not plan around it):** OpenAI closed the Sora consumer app on **26 April 2026** and permanently shut down the `sora-2` / `sora-2-pro` API on **24 September 2026** with no named successor (`fastlane.ai/models/sora-2`, opened 26 Dec 2026).
+  2. **Only verified production AI model with native smoke alpha-matte generation (`how=alpha` / `how=key`):** **LTX-2.5** (`ltx.io/model/ltx-2-5`, opened 26 Dec 2026) ships **`AlphaGen` (beta IC-LoRA)** for soft alpha mattes retaining fine smoke details, plus `Layout to Render` and 16-bit EXR (`HDR Native`). Open weights are **free under \$10M ARR** (no mandatory branding; ≥16 GB VRAM locally), or LTX API at `\$0.13–\$0.17/s` at 1080p (**\$1.04–\$1.36** per 8 s clip).
+  3. **Best `how=over` (video-to-video over `plate/`) AI models on one pay-as-you-go API (`Runway Dev`, `\$0.01/credit`, opened 26 Dec 2026):** **Runway `Aleph 2.0`** (`\$0.28/s` = **\$2.24 / 8 s**, `+5 cr/s` for `prores` / `png_sequence`; full commercial rights, no credit required), **Google `Gemini Omni Flash 1.2`** (`10 cr/s + 1 cr/s` input at 1080p = **\$0.88 / 8 s**), and **`Kling 4.0`** (`14.1 + 14.1 cr/s` at 1080p = **\$2.26 / 8 s**). **Google `Veo 3.1`** (`docs.cloud.google.com/.../veo/3-1-generate`, updated 23 Dec 2026) supports exact **24 fps** 1080p/4K image-to-video (4/6/8 s, `\$0.12/s` Fast / `\$0.40/s` Standard; SynthID + C2PA), but is **image-to-video only** (*"Video: Output only"*), not plate video-to-video. *Warning:* all `how=over` models must be tested against `explosion.md`'s 1-in-500 background-stability threshold.
+  4. **Best guaranteed `how=alpha` path (zero background drift, no petrol fireball):** Pre-keyed **4K ProRes 4444 / PNG-sequence** real filmed water-explosion + large-scale dark smoke plumes (or Blender **OpenVDB** volumes) from **ProductionCrate** (Pro **\$39/mo** or \$299/yr, keep forever, commercial license, **no credit required** — opened directly 26 Dec 2026) or **ActionVFX** (10-bit ProRes 4444 / OpenEXR, royalty-free, individual clips or AVFX+ from \$288/yr), plus **AEJuice** 4K 12-bit 20 s smoke plumes and **FX Elements**.
+  5. **Wartime archival magazine-explosion films (visual reference — HMS *Barham* first):**
+     - **HMS *Barham* (25 Nov 1941, P. J. Turner / Gaumont British):** Verified directly at **IWM Film `ADM 490`** (`https://film.iwmcollections.org.uk/record/672`, 35mm B&W silent, 171 ft / 1:54, **HD** master, `© IWM`, commercial licence required via `filmcommercial@iwm.org.uk` since IWM OGL excludes film) and **British Pathé** (`youtube.com/watch?v=YdrISbwy_zI`, SD/HD/2K/4K available, rights-managed per second with 60 s minimum charge, credit `British Pathé`).
+     - **Public-domain U.S. NARA films (zero licensing fee):** **USS *Arizona*** (7 Dec 1941, rare **16mm Kodachrome colour** ~7 s detonation from USS *Solace*, still `80-G-K-13513`), **SS *John Burke*** (28 Dec 1944, **NARA RG 428 `428-NPC-6862`**, verified directly on `thearchiveproject.com/video/428-npc-6862_1`), **SS *Robert Rowan*** (11 Jul 1943 off Sicily, Ju 88 bombing in Mediterranean daylight, NARA `80-G-322639`), plus **USS *Shaw*** (DD-373, 104 m destroyer — closest scale match to *Olga*'s 98 m). **Negative finding:** **No motion-picture film exists of HMS *Hood* exploding** (the *Prinz Eugen* film shows *Bismarck* firing, not *Hood*'s blast).
+- **Next:** Starting **Priority 5: `wrecks.md` (B13 nos. 5–6 — charts of Port Laki/Portolago & trying to prove the builder wrong on the Laskaridis 41250 wrecks, *Olga* salvage, 15 m/16 m wrecks, and *Intrepid*)** immediately; will push as `E17` once complete.
 
 ---
 

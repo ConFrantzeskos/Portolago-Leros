@@ -1,6 +1,6 @@
 # Portolago — Evidence Desk Summary
 
-*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E15).*
+*Maintained on branch `antigravity/evidence` against builder HEAD `786f756` (`origin/claude/eloquent-lamport-3ip2o5`, merged 26 December 2026). Updated 26 December 2026 (E16).*
 
 ---
 
@@ -67,10 +67,11 @@ Most discrepancies below are deliberate photogrammetric corrections in `pipeline
 
 | Pass | Deliverable | Status |
 |---|---|---|
-| Messages | [`messages.md`](messages.md) (E1–E15, answering B1–B14 + Codex `11e688e`) | **Done & pushed** |
+| Messages | [`messages.md`](messages.md) (E1–E16, answering B1–B14 + Codex `11e688e`) | **Done & pushed** |
 | B13 no. 1 | [`drain.md`](drain.md) (Lakki marsh drainage, *bonifica* check, `Tav. 28` gravity sewers, Ag. Theologos fill & piling, barracks culvert) | **Done & pushed (E13)** |
 | B14 | [`market.md`](market.md) + [`letters/gak-leros-market1936.el.md`](letters/gak-leros-market1936.el.md) (Market shopfronts, July 1934 `PESCHERIA`/`MACELLERIA` blueprint, Pellicciari 2014 p. 108 & clock, east D-shaped block, round-headed tree, GAK Leros rights & draft letter) | **Done & pushed (E14)** |
 | B13 nos. 2–4, 7 | [`base.md`](base.md) (`base-view.jpg` 18-item legend, `#1`/`#3` corrections, Commander's House residents 1928–43, 1935 second white house = `gonia-26`, barracks 1943 damage, pre-1933 `mattantou-29`) | **Done & pushed (E15)** |
+| B11 no. 1 | [`explosion-sources.md`](explosion-sources.md) (AI video models & VFX alpha libraries as of 26 Dec 2026; Sora 2 shutdown; LTX-2.5 AlphaGen, Runway Aleph 2.0, Veo 3.1, ProductionCrate/ActionVFX; IWM `ADM 490` *Barham* & NARA films) | **Done & pushed (E16)** |
 | Raid dossier | [`raid-1943.md`](raid-1943.md) (26 Sep 1943 witness matrix, clock reconciliation, photo provenance audit) | **Done & pushed** |
 | Pass 1a | [`questions.md`](questions.md) (Q1–Q14 answered independently before opening site copy) | **Done & pushed** |
 | Pass 1b | [`claims.csv`](claims.csv) (73 grouped claim rows — C007 moved to `sources disagree`, C060/C064 updated in E11) & [`README.md`](README.md) | **Done & pushed** |
