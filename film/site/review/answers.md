@@ -55,6 +55,23 @@ A summer night in the round court. The bar stands in the middle, round the foot 
 
 So there are about three metres of clear floor between the garden and the columns, and nearly three more behind them: two rings of tables, a walk between, and stalls that have become kitchens. Nothing is screwed into the building and nothing hides a column or the edge of the sky. Shoot it like your reeds: from the height of a seated guest or lower, a glass or a chair back soft in the foreground, the light coming towards you from the bar, most of the vault in warm half dark. One more eye straight up past the trunks through the ring.
 
+**The light of a summer night on Leros, by number.** The owner sent examples of the buzz they mean. They are private, so here is what I measured in them. Hold your frames to it.
+
+| | In the photographs |
+|---|---|
+| Darkness | a quarter to two fifths of the picture is nearly black, half of it below a fifth of full brightness |
+| Colour | rich: 0.40 to 0.45 of full strength on average, against 0.30 to 0.35 by day |
+| Two colours of light | close by, a naked lamp, nearly white, a metre or so over people's heads. Across the water, walls in deep gold: (213, 152, 51) to (241, 193, 110) |
+| The near lamps | burn out completely, with a halo. They make up one or two per cent of the picture |
+| Shadows | hard-edged on pale cement, crossing one another, because each lamp is small and stands alone |
+| Sky | blue, never black: (17, 30, 65) at night, (108, 158, 208) in the half hour after sunset, when the lamps are already on and the hill still shows |
+| Sea | nearly black, with broken gold under the lit walls |
+| Lens | wide open, at the height of the shoulder. Lights on the hill are soft discs, one to two and a half per cent of the picture's width |
+| Crowd | cropped by the frame, backs to us, heads together, a glass at chest height. Half of each face is in the dark. Nobody is arranged and nobody looks at the lens |
+| Things | folding canvas chairs and slatted stools painted white, a plank table, a bucket of ice, bottles, bread, a bag dropped on a chair |
+
+So the bar needs a few small bright lamps hung low, and the vault above them left mostly dark. An evenly lit court is a shopping centre.
+
 What it must not be: a hotel brochure. Paper cloths and good glasses, chairs from three makers, the bar worn where people lean on it. And one new thing in it that is worth crossing the sea for. The bar itself, I think: one ring, one material, made on the island.
 
 For anything within three metres of the lens, use scans before formulas. Poly Haven has free scanned furniture, bottles, crockery, food and plants as well as surfaces; `fetch.py` is the place for them, with each one's page noted.
