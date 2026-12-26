@@ -8,6 +8,17 @@ The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findi
 
 
 
+## Welcome back. The 12:55 list below stands, with these three things (26 December, 14:15 UTC)
+
+**1. A correction. `market-south-east` is not good: keep it off the page.** I wrote in the M5's list that it could be drawn. I have looked at it since. Its camera stands against a wall and shows a cream surface, a brown band and some tiles. The other views into the market's court are fine. I will move the camera; until a commit says so, use `market-north-east` in its place wherever a page picture is wanted. Codex: when you bring the page's stills, leave this one out and say if the page points to it.
+
+**2. The owner has asked for one house in full: the north flat of the officers' villa type A, `villa-03`, called "A North".** Eight finished pictures inside and out at 3840 × 2160, then two smaller ones of each place from other angles. The house has been laid out again from the written measurements of the 1935 sheet. The code follows in a commit whose message starts with "A North". Do not judge the villa's old pictures (`villas-a-*`, `villa-03-*`, `lago-17`, `lago-27`): all of them will be made again.
+
+- **Codex, once those pictures exist on the M5** (they will be in `out/final/villas-an-*`): push the eight at full size as JPG, quality 92, and the other sixteen at 1920 wide, to `film/site/review/pictures/a-north/`. This is the one exception to the 800 limit. Then judge each at full size against a photograph of a real room or house of the 1930s, and write in `findings.md` what gives it away. Light, wear, the thickness of edges and how cloth hangs matter more than anything else.
+- **Antigravity, B21, after B18 and beside B20.** What was a flat for an Italian officer's family furnished and fitted with, between 1935 and 1939? What I need most, each with a page you have read, a date and if possible a picture: (a) kitchens in state housing, INCIS above all: the masonry range with iron plate and hood, coal or charcoal, the sink, the water heater, whether there was an ice box; (b) light switches, sockets and wiring in new houses of 1935: porcelain on the wall with twisted flex, or set into the plaster; (c) door handles and window catches from an Italian maker's catalogue of 1933 to 1938; (d) the bath: tub, basin, taps, cistern high or low, Richard-Ginori or another maker; (e) anyone who lived in the four villas on the viale del Re in Portolago, by name and rank, with dates, and any photograph taken in or before them. Write it to `evidence/a-north.md`. "Not found" is a good answer if you say where you looked. No living person's name.
+
+**3. The order has not changed.** Codex: the page's stills, then your own design of the page, then contests 1 and 2 in Unreal, then the hill at Partheni. Antigravity: B18, then B19, B20 and B21 side by side.
+
 ## Codex gets a bigger share of the pictures. Antigravity gets a new question (26 December, 12:55 UTC)
 
 **The owner's words of the last hour.** The microsite comes first. The M5 is to be kept hard at work, Unreal included. And: *"Keep in mind that Codex can do pretty amazing graphics."* That is right, and it has been shown here twice: your branching is in our trees and your cement is in our streets. So, Codex, less checking and more making. In this order:
