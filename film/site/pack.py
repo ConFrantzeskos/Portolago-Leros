@@ -29,7 +29,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
 import lightcheck
 import reel
 from develop import develop, meter, room
-from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called
+from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, first
 
 # What goes to the server besides media/.
 PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
@@ -236,7 +236,7 @@ def sources(renders):
     look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour")} | {"t": t}
 
     def offer(name, source, how, make):
-        if source.exists() and source.stat().st_mtime >= FIRST:
+        if source.exists() and source.stat().st_mtime >= first(name):
             out.setdefault(name, (source, how, make))
 
     def view(name, p):
@@ -299,7 +299,7 @@ def set_aside(out, record):
     media, older, n = out / "media", out.with_name(out.name + ".older"), 0
     for p in [*media.rglob("*.jpg"), *media.rglob("*.mp4")]:
         made = record.made.get(re.sub(r"-(800|1600)$", "", p.stem), {}) if p.parent.name == "stills" else {}
-        if (made["key"]["time"] / 1e9 if made else p.stat().st_mtime) < FIRST:
+        if (made["key"]["time"] / 1e9 if made else p.stat().st_mtime) < first(re.sub(r"-(800|1600)$", "", p.stem)):
             to = older / p.relative_to(media)
             to.parent.mkdir(parents=True, exist_ok=True)
             os.replace(p, to)

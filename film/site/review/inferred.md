@@ -70,9 +70,9 @@ Taken off the page on 26 December because the owner wants the entries kept strai
 
 ## Gonià
 
-**Rests on.** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs.
+**Rests on.** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs. For the Casa Rossa and the unmarried officers’ house, three photographs with solved cameras: the postcard “Lero - Un saluto da Portolago” of the early 1920s, the parade print of 4 November 1935, and a recent one from the water. They give the Casa Rossa its plan (the front edge of the mapped roof is the porch, 3 m before the wall), 7.6 m to the top of its parapet, square-headed windows, a flat roof and four openings on to the terrace; and the officers’ house 9.7 m, three upper windows on its east side, a cornice and a plain parapet. An undated photograph of sailors on parade gives the impost blocks and the stone balls on the garden wall.
 
-**Inferred.** All heights, and nearly everything about the ice works beyond its size. The red of the Casa Rossa comes from its name alone. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows.
+**Inferred.** All other heights, and nearly everything about the ice works beyond its size. The Casa Rossa’s walls are pale in every photograph, no darker than the houses round it; the parapet band prints darker, and only its red comes from the name. The lantern in the navy’s drawing is in no photograph, and is left out. So is a low shed that stood before the south-west end on the postcard. The doors under its porch, its north-east end, its back, the length of its garden wall, and how high it stands above the sea (1.6 to 4.2 m by different readings, built at 2.4). The ochre of the officers’ house. The straw colour of the commander’s villa, its back and its steps. No source shows an interior, so there are plain rooms behind the windows.
 
 ## Ville per ufficiali
 

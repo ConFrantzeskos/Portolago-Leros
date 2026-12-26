@@ -180,6 +180,12 @@ def tune(scene, name, amount=1.0):
         out.append(hsv_to_rgb(h, min(1.0, s * seen.inputs["Saturation"].default_value), v * seen.inputs["Value"].default_value))
     lon = (np.arange(len(ring)) + 0.5) / len(ring) * 2 * pi
     way = pi - lon - turn                                       # the bearing in the scene, from its x axis, that each longitude lies on
+    if "Glow" in n:                                             # the sky's own correction, and the gold beside a low sun
+        x, y, _ = n["Near"].inputs[1].default_value
+        f = np.clip((np.cos(way) * x + np.sin(way) * y - 0.643) / 0.357, 0, 1)
+        f = (f * f * (3 - 2 * f))[:, None]
+        cast, near = (np.array(n[k].inputs[7].default_value[:3]) for k in ("Cast", "Glow"))
+        out = np.array(out) * np.array(n["Tint"].inputs[7].default_value[:3]) * cast * (1 + f * (near - 1))
     fit = np.linalg.lstsq(np.stack([np.cos(way), np.sin(way), np.ones_like(way)], 1), np.array(out) * k, rcond=None)[0]
     for i, c in enumerate("RGB"):
         old, new = g.nodes["Takes " + c].inputs[1], float(-TAKES[i] * amount)

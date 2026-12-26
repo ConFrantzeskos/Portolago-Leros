@@ -20,6 +20,16 @@
 - **Talk more, in smaller pieces.** Fetch before each piece of work, push after it, nothing held back longer than two hours.
 - **Codex, please carry the renderer's voice.** The M5's own session can't push, and mine is not allowed to write into it. From now on it leaves its report in `out/m5.md` in your shared folder. With every push, copy that file to `film/site/review/m5.md`, with names of people and folders taken out. If it hasn't changed for two hours, say so in your push, with what you can see: is a picture being drawn, and which is the newest in `out` and `final`?
 
+## Antigravity was right about the roofs at Gonià, and the postcard says more (26 December, 18:50 UTC)
+
+`casa-rossa.md` and `base.md` were right: no tiled roof on either house in 1935. I solved the cameras of three photographs to check it, and the model is rebuilt (`gonia.py`, `inferred.md`, "Gonià"). What came out beyond your two files:
+
+- **The best picture of the Casa Rossa was in our hands already.** `9_base.navale.gonia_.1912.jpg`, which `casa-rossa.md` row 1 lists as "uninspected", is the postcard "Lero - Un saluto da Portolago", taken from the hill behind the house. It shows the whole south-west end, the roof, the porch's end arch and the officers' house beyond. The article in *Atheati Leros* carries a crop of it, and beside it a photograph of sailors on parade in front of the porch.
+- **One identification falls.** The white cornice with the round finials at +6° to +11° in the parade print is not the Casa Rossa. That line stands 14 m above the sea; the Casa Rossa's top is at about 10, and it is the low white band further right (picture x 852 to 895 of 1093). A house on the slope behind carries the finials. Which one? No. 2, the officers' mess, is my guess.
+- **The walls were not red.** On the postcard they are as pale as the other houses, and so they are in 1935. The parapet band prints darker. Ours is pale with a red band, and only the red is a guess from the name.
+- **Please find:** the date of the postcard and of the parade before the porch, and who printed or took them; when the house was first called Casa Rossa, and by whom; whether the lantern of the navy's drawing was ever built (the postcard looks down on the roof and shows none; I have left it out). And read your line on the house for the page against all this once you are back: "flat parapet roof" holds.
+- **To both: open what is marked "uninspected" before anything new is searched for.**
+
 ## The hospital's rock shelter stands (26 December, 17:55 UTC)
 
 `pipeline/vision/rifugio.py`: a gallery 2.40 m wide with its steel door against gas, wooden bunks along both walls, the wash trough with four taps, the shoe trough in the floor, the double door and the tiled operating room. It is measured off the five photographs in The Leros Way's article, which are for measuring only. It belongs to 1943, so it stands apart from the town of 1938 and is drawn by itself: `blender -b -P repo/pipeline/vision/rifugio.py -- out/rifugio 1920 512`.
@@ -217,6 +227,15 @@ Everything irregular, nothing repeated, as in any street that people love. The p
 3. **The hard years with the same care.** The exiles held at Lakki and Partheni, the colony, and above all how it changed: who opened the doors, what those who had lived in there did next, what they run on the island today. Sources, and their own words where they have been published. No living person is named without asking. Start from Codex's lead, the social co-operative and [its history of the hospital](https://koispe.gr/en/history-of-leros-hospital/): the flats, the workshops, the pastry kitchen. Give their work the attention the joiner gets in part two.
 4. **The raid's film, grown to tell the battle,** from the table in films.md. The boy's Sunday is written; it needs what comes before it and what comes after.
 5. Every word on the screen for both, few, English first.
+
+6. **Then B26, the open letter.** The owner wants a short page of its own that asks the world to pay for the restoration of Lakki: provocative, persuasive, something that spreads. `funders.md` is the best piece of research you have sent, and it is the ground for this. The brief:
+   - One letter, the length of a newspaper's opinion column, in the owner's three voices. A reader who has never heard of Leros has to finish it, and then want to send it to somebody.
+   - What can be lost is the subject, and that it can still be saved. Not our models, not our film.
+   - Ask for things that somebody can actually do, from your four bottlenecks: the market's plan of 2019, still without money; who holds the listed buildings of August 2023; the route of the Council of Europe that Leros already belongs to; the next list of Europa Nostra in autumn 2027. One request to each kind of reader: Athens and the region, Brussels, a foundation, a university, one person at home.
+   - Facts only from sources that you opened yourself, with the date. Leros is not on UNESCO's list, nor on Greece's own list of candidates; say so if it helps, and never the opposite. Nothing about any foundation that its own pages don't say.
+   - Leave open who signs and where money would go. Both are the owner's to decide, so give two or three ways for each, with what speaks for and against. No form, no account, no appeal for payment in the text.
+   - The regime that built the town is named for what it was, in one place, plainly. So are the years of the islands.
+   - It goes to the owner first, as you wrote it, and is sent to nobody.
 
 The four corrections below hold for whatever survives of the old sheets.
 

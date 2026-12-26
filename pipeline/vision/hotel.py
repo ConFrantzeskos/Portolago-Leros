@@ -1017,7 +1017,8 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
     apron = apron.difference(box(4, -15.4, 30.9, -7.6)).difference(box(4, -40, 23.7, -7.6))
     floors.slab(apron, -0.30, 0.0, "pave")
     PAVED["hotel"] = [q for q in getattr(apron, "geoms", [apron])]
-    trims.slab(walk.buffer(-0.02).union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.0)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
+    soffit = walk.union(behind).buffer(-0.02, join_style=2).intersection(walk.buffer(0.06, join_style=2))      # runs 6 cm into the walls behind, or a black line shows along the top of them
+    trims.slab(soffit.union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.06, join_style=2)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
     for x in (33.15, 23.0, 12.7):
         drum(small, x, 2.5, 4.45)
     for y in PAIRS:

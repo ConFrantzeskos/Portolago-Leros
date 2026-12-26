@@ -26,7 +26,12 @@ SKIES = {
     "blue soft": "qwantani_puresky", "high": "drakensberg_solitary_mountain_puresky", "cirrus": "rocky_ridge_puresky",
     "cloud low": "table_mountain_1_puresky", "cloud": "kloofendal_48d_partly_cloudy_puresky",
     "first": "syferfontein_6d_clear_puresky", "sunset": "qwantani_sunset_puresky", "dusk": "qwantani_dusk_2_puresky",
+    "marsh": "mpumalanga_veld_puresky",       # "clear low" as it was photographed, for the reeds of lago-02, which the owner has passed
 }
+# "clear low" was photographed with a cold white balance: 90 degrees from a sun at 9 its blue stands at 2.1 of its green. A computed clear sky has 1.0 to 1.2
+# there, "first" 1.5. And beside the sun it is white and too bright, where a clear evening sky is gold. So: a little less blue in what it lights, less again
+# as the camera sees it, and gold and held back within 40 degrees of the sun.
+RIGHT = {"clear low": dict(lit=(1.08, 1.0, 0.85), seen=(1.0, 1.0, 0.80), near=(0.84, 0.62, 0.46))}
 
 
 def sun_at(day, hour):
@@ -146,7 +151,19 @@ def setup(scene, folder=None):
     pale = n.new("ShaderNodeHueSaturation")
     pale.name, pale.inputs["Saturation"].default_value, pale.inputs["Value"].default_value = "Seen", *seen(90)
     l.new(tint.outputs[2], pale.inputs["Color"])
-    l.new(pale.outputs[0], see.inputs[7])
+    cast, glow = n.new("ShaderNodeMix"), n.new("ShaderNodeMix")
+    for node, name in ((cast, "Cast"), (glow, "Glow")):
+        node.name, node.data_type, node.blend_type = name, "RGBA", "MULTIPLY"
+        node.inputs[0].default_value, node.inputs[7].default_value = 1, (1, 1, 1, 1)
+    near, ease = n.new("ShaderNodeVectorMath"), n.new("ShaderNodeMapRange")
+    near.name, near.operation, ease.interpolation_type = "Near", "DOT_PRODUCT", "SMOOTHSTEP"
+    ease.inputs["From Min"].default_value, ease.inputs["From Max"].default_value = 0.643, 1.0      # 50 degrees from the sun, and the sun
+    l.new(at.outputs["Generated"], near.inputs[0])
+    l.new(near.outputs["Value"], ease.inputs["Value"])
+    l.new(ease.outputs["Result"], glow.inputs[0])
+    l.new(pale.outputs[0], cast.inputs[6])
+    l.new(cast.outputs[2], glow.inputs[6])
+    l.new(glow.outputs[2], see.inputs[7])
     l.new(see.outputs[2], n["Background"].inputs[0])
     w["folder"] = str(folder or Path(__file__).resolve().parents[2] / "work" / "vision" / "assets" / "skies")
     scene.world = w
@@ -185,6 +202,10 @@ def light(scene, day=DAY, hour=16.5, sky="blue", exposure=0.0, turn=0.0, sun=1.0
     o = next(o for o in scene.objects if o.name.startswith("Sun") and o.type == "LIGHT")
     a, r = radians(max(up, 0.2)), radians(b)
     o.rotation_euler = Vector((sin(r) * cos(a), cos(r) * cos(a), sin(a))).to_track_quat("Z", "Y").to_euler()
+    if "Glow" in n:      # towns built before 26 December have none
+        n["Near"].inputs[1].default_value = (sin(r) * cos(a), cos(r) * cos(a), sin(a))
+        for node, key in (("Tint", "lit"), ("Cast", "seen"), ("Glow", "near")):
+            n[node].inputs[7].default_value = (*RIGHT.get(sky, {}).get(key, (1, 1, 1)), 1)
     o.data.color = tuple(colour / colour.max())
     o.data.energy = float(k * ratio * e_sky / sin(a) * colour.max())
     for key, value in zip(("Saturation", "Value"), seen(up)):

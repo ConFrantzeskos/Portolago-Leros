@@ -7,13 +7,20 @@ in scaffolding, up to the eaves and without a roof. The plan corners come from t
   the photograph in Martinoli and Perotti 1999, PDF 257: stepped gable, one lintel raised over the gate, two half-round corbels, tall
   windows, wedge-shaped buttresses under a deep eave. Restored: the full-height gate, since filled in, and the whole roof.
   (inferred) All heights. Its floor is set level with the yard before it, because goods came in from the quay by the gate. Gate leaves. High windows between the buttresses. Steel trusses, ribbed sheets, the cement floor and the crates.
-gonia-26, quarters for unmarried officers (no. 3: "Alloggi Ufficiali scapoli"; a customs office after the war). Plan size from the mapped roof. The perspective of the base drawn before 1934 (same book, "Veduta prospettica")
-  shows the house right of the Casa Rossa with two storeys, three bays, a balcony over the door and a low hipped roof with deep eaves.
-  The later parapet is therefore left out. Architraves, string courses, bracketed balcony with its curved rail and louvred
-  shutters follow the house as it stands. (inferred) Heights, colours, sides and back.
-casarossa-27, the headquarters of the base (no. 1 on the perspective: "Comando Base Navale"), an older mansion taken over by the navy. The same perspective shows arched windows in pairs on the wings,
-  a paired arch on to the terrace, a dark base, corner strips, a low hipped roof and a square roof lantern with arches. Four porch arches
-  and the plan come from later photographs and the mapped roof. (inferred) Red walls, from the name alone. Heights, roof tiles and back.
+gonia-26, quarters for unmarried officers (no. 3: "Alloggi Ufficiali scapoli"; a customs office after the war). Plan size from the mapped roof. Two photographs give its
+  height: the parade photograph of 4 November 1935, which shows its east side over the unfinished store with three upper windows under a cornice and a plain darker parapet, and the
+  postcard "Lero - Un saluto da Portolago" (early 1920s, file name of the AIAL "1912"), which shows its west side. Both cameras are solved: 9.7 m to the top of the parapet, 0.85 m of
+  parapet, window heads 0.9 m under the cornice. No tiled roof in either. Three bays and the balcony over the door are in the perspective of the base drawn before 1934 (Martinoli and
+  Perotti 1999, "Veduta prospettica"). Architraves, string courses, bracketed balcony with its curved rail and louvred shutters follow the house as it stands. On the postcard the back
+  half is narrower on the west than today; today's outline is kept. (inferred) Colours, ground-floor heights, sides and back.
+casarossa-27, the headquarters of the base (no. 1 on the perspective: "Comando Base Navale"), an older mansion taken over by the navy. Plan and heights are solved from two photographs at once,
+  the postcard above and one of recent years taken from the water (atheatileros.com), with the mapped roof as a start: the front edge of the mapped roof is the porch, not the wall. Seen in them: flat roof
+  behind a band over two white mouldings, the band darker than the wall, with eight short white stacks; square-headed windows with flat white frames, hoods and louvred shutters; on the
+  south-west end three of them close together upstairs, one below, and no string course; one to a floor in each return; four openings on to the terrace; a porch of four arches with a sill under
+  the arch at its end; balusters in groups between posts. A third photograph, with sailors on parade (same page, no date), shows the impost blocks, the stone balls on the piers of the garden
+  wall and the moulding under the balustrade. The navy's own perspective puts a square lantern on the roof and rounds the window heads. Neither is in any photograph, before or since, so neither
+  is here. A low shed with a flat roof stood before the south-west end on the postcard; left out, since nothing says that it was there in 1938. Walls as pale as the other houses on the
+  postcard and in 1935. (inferred) The red of the band, from the name alone. Doors under the porch, the north-east end, the back, the garden wall's length.
 iceworks-28, the ice works. A single storey when built: two floors were added in 1978 (atheatileros.com). Plan size and the 3.56 m bay come from
   the present building. (inferred) Everything else: a plain rendered plant with steel windows, a loading platform and a flat canopy.
 mattantou-29. The parade photograph of 4 November 1935 seems to have been taken from an upper window at its back (barracks.py), so it stood by then.
@@ -45,7 +52,7 @@ SITES = {
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
     "gonia-26": dict(site="26", sheet=(0, 0), grid=(2272.659, -4068.959), turn=23.73, level=1.592,
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
-    "casarossa-27": dict(site="27", sheet=(0, 0), grid=(2218.985, -4105.149), turn=39.45, level=4.172,
+    "casarossa-27": dict(site="27", sheet=(0, 0), grid=(2218.985, -4105.149), turn=39.45, level=2.4,
                          plot=[(-16, -19), (18, -19), (18, 15), (-16, 15)]),
     "iceworks-28": dict(site="28", sheet=(0, 0), grid=(2408.932, -3959.155), turn=8.11, level=2.812,
                         plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
@@ -69,13 +76,13 @@ VIEWS = {
     "corbel": dict(site="warehouse-25", at=(-0.6, -7.0, 1.65), to=(3.6, 0, 5.4), lens=50, **AM),
     "flank": dict(site="warehouse-25", at=(14.6, -3.0, 1.65), to=(8.4, 16, 3.6), lens=32, **AM),
     "nave": dict(site="warehouse-25", at=(1.4, 3.2, 1.65), to=(-0.3, 40, 3.6), lens=24, stops=2.2, **AM),
-    "customs": dict(site="gonia-26", at=(9.5, -18.0, 1.65), to=(0.2, -5, 3.5), lens=33, **AM),
-    "balcony": dict(site="gonia-26", at=(4.4, -12.6, 1.65), to=(-0.2, -6.4, 4.1), lens=42, **AM),
+    "customs": dict(site="gonia-26", at=(12.0, -23.4, 1.65), to=(0.3, -5, 5.0), lens=33, **AM),
+    "balcony": dict(site="gonia-26", at=(4.8, -14.4, 1.65), to=(-0.2, -6.4, 5.3), lens=42, **AM),
     "shutter": dict(site="gonia-26", at=(5.4, -10.8, 1.65), to=(3.6, -6.4, 2.0), lens=55, **AM),
-    "mansion": dict(site="casarossa-27", at=(18.0, -31.0, 1.65), to=(3.6, -8, 4.3), lens=30, **AM),
-    "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -9, 4.8), lens=32, **AM),
-    "porch": dict(site="casarossa-27", at=(12.6, -17.6, 1.65), to=(4.0, -10.5, 2.6), lens=36, **AM),
-    "arcade": dict(site="casarossa-27", at=(7.6, -10.6, 1.95), to=(-6.0, -11.0, 2.0), lens=26, stops=0.2, **AM),
+    "mansion": dict(site="casarossa-27", at=(18.0, -31.0, 1.65), to=(3.2, -7, 4.0), lens=30, **AM),
+    "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -7, 4.6), lens=32, **AM),
+    "porch": dict(site="casarossa-27", at=(12.2, -16.4, 1.65), to=(3.6, -8.0, 2.7), lens=36, **AM),
+    "arcade": dict(site="casarossa-27", at=(6.5, -7.6, 1.85), to=(-6.0, -8.05, 1.85), lens=26, stops=0.2, **AM),
     "ice": dict(site="iceworks-28", at=(20.0, -27.0, 1.65), to=(1.0, -9, 2.0), lens=30, **MID),
     "ice-dock": dict(site="iceworks-28", at=(9.4, -21.6, 1.65), to=(1.6, -14.2, 1.9), lens=36, **MID),
     "house": dict(site="mattantou-29", at=(11.5, -21.0, 1.65), to=(0, -6, 4.1), lens=32, day="1939-05-21", hour=6.75, sky="clear"),
@@ -93,9 +100,9 @@ SHOTS = [
     dict(shot="casarossa-1-front", site="casarossa-27", light=dict(AM), keys=[
         (0, (14.0, -29.0, -0.8), (1.0, -9, 4.0), 30), (4.5, (9.6, -26.6, -0.1), (1.0, -9, 4.2), 30), (9, (5.0, -24.6, 0.4), (1.0, -9, 4.4), 31)]),
     dict(shot="casarossa-2-porch", site="casarossa-27", light=dict(AM), keys=[
-        (0, (7.4, -10.7, 1.95), (-6, -11.0, 2.1), 26), (7, (3.4, -10.75, 1.95), (-6, -11.0, 2.0), 26)]),
+        (0, (6.5, -7.65, 1.85), (-6, -8.0, 1.95), 26), (7, (2.6, -7.7, 1.85), (-6, -8.0, 1.85), 26)]),
     dict(shot="gonia-1-customs", site="gonia-26", light=dict(AM), keys=[
-        (0, (8.5, -17.0, 1.0), (0.4, -6, 3.5), 32), (7, (5.2, -14.0, 1.1), (0, -6, 3.7), 32)]),
+        (0, (9.6, -19.6, 1.3), (0.4, -6, 4.7), 32), (7, (6.2, -16.4, 1.35), (0, -6, 4.8), 32)]),
     dict(shot="iceworks-1", site="iceworks-28", light=dict(MID), keys=[
         (0, (15.0, -24.5, 1.7), (1.0, -12, 2.0), 32), (7, (10.8, -20.8, 1.7), (1.4, -14, 1.9), 33)]),
     dict(shot="mattantou-1", site="mattantou-29", light=dict(day="1939-05-21", hour=6.75, sky="clear"), keys=[
@@ -226,6 +233,13 @@ def hip(o, x0, y0, x1, y1, z, rise=0.36, over=0.45, seed=1, boards=True):
     return top
 
 
+def flat(o, path, plan, z, top, face="band", thick=0.30):
+    """A flat roof behind a parapet: z is the top of the cornice, top the top of the coping."""
+    o.walls.wall(path, thick, z - 0.02, top - 0.06, [], face=face, back="wall")
+    o.trims.profile(path, [(-thick - 0.03, top - 0.07), (0.035, top - 0.07), (0.045, top - 0.055), (0.045, top - 0.015), (0.03, top), (-thick - 0.03, top)], "trim")
+    o.floors.slab(plan.buffer(-thick - 0.005, join_style=2), z - 0.24, z - 0.10, "roof")
+
+
 def gutter(o, path, z, d=0.52, s0=0.0, s1=None):
     pts = [(d + 0.062 * cos(radians(w)), z + 0.062 * sin(radians(w))) for w in range(180, 361, 20)]
     inner = [(d + 0.054 * cos(radians(w)), z + 0.054 * sin(radians(w))) for w in range(360, 179, -20)]
@@ -260,39 +274,39 @@ def rooms(o, plan, levels, cross=(), ceiling="inside"):
 
 def customs():
     o = begin("Western customs office", )
-    o.mats.update(wall=M.plaster("Pale cream render", "ead9b4"), trim=M.plaster("White dressings", "efe6d3", grain=0.6, dust=0.25), ochre=M.plaster("Ochre dressings", "cf9f5a", grain=0.7, dust=0.25))
+    o.mats.update(wall=M.plaster("Pale cream render", "ead9b4"), trim=M.plaster("White dressings", "efe6d3", grain=0.6, dust=0.25), ochre=M.plaster("Ochre dressings", "cf9f5a", grain=0.7, dust=0.25), band=M.plaster("Ochre parapet", "c79a5f", grain=0.7, dust=0.4))
     a, b = 6.147, 6.402
     path = Path.poly([(-a, -b), (a, -b), (a, b), (-a, b)], closed=True)
-    F, G, T = 0.38, 3.86, 7.10
+    F, G, T, TOP = 0.45, 4.85, 8.85, 9.70
     fr = path.at[0] + a
     holes = []
     rnd = random.Random(26)
     windows = [(fr - 3.78, 0), (fr + 3.78, 0)] + [(path.at[1] + u, 1) for u in (2.35, 6.40, 10.45)] + [(path.at[2] + u, 2) for u in (2.35, 6.15, 9.95)] + [(path.at[3] + u, 3) for u in (2.35, 6.40, 10.45)]
     for n, (s, side) in enumerate(windows):
-        for z, h in ((1.18, 1.82), (4.62, 1.72)):
+        for z, h in ((1.35, 2.20), (5.72, 2.20)):
             holes.append(rect(s, z, 1.18, h))
-            o.window(path, s, z, 1.18, h, 2, 3, d=-0.20, sill=None, curtain=0.45 if rnd.random() < 0.6 else None)
+            o.window(path, s, z, 1.18, h, 2, 4, d=-0.20, sill=None, curtain=0.45 if rnd.random() < 0.6 else None)
             architrave(o, path, s, z, 1.18, h, 0.15, 0.05, "ochre", hood="trim")
             pair = rnd.choice(((172, 172), (172, 172), (150, 172), (0, 0), (172, 28)))
             shutters(o, path, s, z, 1.18, h, pair, "blue", 0.085)
-    holes += [rect(fr, F, 1.46, 2.72), rect(fr, G, 1.36, 2.56)]
-    o.door(path, fr, F, 1.46, 2.72, 2.12, d=-0.22, mat="blue", glazed=False, rows=2)
-    architrave(o, path, fr, F, 1.46, 2.72, 0.17, 0.06, "ochre", sill=False)
-    o.door(path, fr, G, 1.36, 2.56, 2.10, d=-0.20, mat="blue")
-    architrave(o, path, fr, G, 1.36, 2.56, 0.15, 0.05, "ochre", hood="trim", sill=False)
-    shutters(o, path, fr, G + 0.02, 1.36, 2.5, (172, 172), "blue", 0.085)
+    holes += [rect(fr, F, 1.46, 3.10), rect(fr, G, 1.36, 3.07)]
+    o.door(path, fr, F, 1.46, 3.10, 2.42, d=-0.22, mat="blue", glazed=False, rows=2)
+    architrave(o, path, fr, F, 1.46, 3.10, 0.17, 0.06, "ochre", sill=False)
+    o.door(path, fr, G, 1.36, 3.07, 2.42, d=-0.20, mat="blue")
+    architrave(o, path, fr, G, 1.36, 3.07, 0.15, 0.05, "ochre", hood="trim", sill=False)
+    shutters(o, path, fr, G + 0.02, 1.36, 3.01, (172, 172), "blue", 0.085)
     o.walls.wall(path, 0.45, -0.2, T, holes, back="inside")
     o.foot(path, 0.55, "stone", 0.05, gaps=[(fr - 0.92, fr + 0.92)])
     course(o, path, 0.55, 0.07, 0.07, "trim", fr + 0.92, path.length)
     course(o, path, 0.55, 0.07, 0.07, "trim", 0, fr - 0.92)
-    course(o, path, 3.52, 0.10, 0.12, "ochre")
-    course(o, path, 3.64, 0.15, 0.09, "trim")
-    course(o, path, 6.70, 0.10, 0.16, "ochre")
-    course(o, path, 6.86, 0.22, 0.20, "trim")
+    course(o, path, 4.44, 0.10, 0.12, "ochre")
+    course(o, path, 4.56, 0.15, 0.09, "trim")
+    course(o, path, 8.46, 0.10, 0.16, "ochre")
+    course(o, path, 8.62, 0.24, 0.23, "trim")
     for c in range(4):
         for k in (-1, 1):
             s = path.at[c] + (0.21 if k > 0 else 0) if k > 0 else (path.at[c] if c else path.length) - 0.21
-            o.trims.block(path, s - 0.21, s + 0.21, 0.63, 6.70, 0.035, -0.01, "trim")
+            o.trims.block(path, s - 0.21, s + 0.21, 0.63, 8.46, 0.035, -0.01, "trim")
     steps(o.plinth, -1.25, -b, 1.25, -b, "y0", F / 2, 0.34, 2, "stone")
     # Balcony on two pairs of scrolled brackets.
     out = 1.16
@@ -317,13 +331,11 @@ def customs():
         o.iron.tube([(x, -b - 1.08, G + 0.06), (x, -b - 1.08, G + 0.07 + 0.70 * (1 - (x / 1.16) ** 2) ** 0.5)], 0.007, "blue", 6)
     lamp(o, 0.0, -b - 0.42, G - 0.22)
     plan = box(-a, -b, a, b)
-    rooms(o, plan.buffer(-0.02), [(F, 3.45), (G, 6.75)], [((-1.6, -b + 0.46), (-1.6, b - 0.46)), ((1.6, b - 0.46), (1.6, -b + 0.46)), ((-a + 0.46, 0.3), (-1.62, 0.3)), ((1.72, 0.3), (a - 0.46, 0.3))])
-    top = hip(o, -a, -b, a, b, T - 0.03, 0.34, 0.55, 26)
-    ring = Path.poly([(-a, -b), (a, -b), (a, b), (-a, b)], closed=True)
-    gutter(o, ring, T - 0.02, 0.62)
+    rooms(o, plan.buffer(-0.02), [(F, 4.45), (G, 8.50)], [((-1.6, -b + 0.46), (-1.6, b - 0.46)), ((1.6, b - 0.46), (1.6, -b + 0.46)), ((-a + 0.46, 0.3), (-1.62, 0.3)), ((1.72, 0.3), (a - 0.46, 0.3))])
+    flat(o, path, plan, T, TOP)
     for s in (path.at[1] + 0.35, path.at[3] - 0.35):
-        o.pipe(path, s, 0, T + 0.05)
-    chimney(o, 2.4, 1.6, T + 0.6, top + 0.75)
+        o.pipe(path, s, 0, T - 0.45)
+    chimney(o, 2.4, 1.6, T - 0.12, TOP + 0.55)
     return end(o)
 
 
@@ -346,120 +358,121 @@ def chimney(o, x, y, z0, z1):
 
 def casa_rossa():
     o = begin("Casa Rossa")
-    o.mats.update(wall=M.plaster("Red limewash", "a96350", dust=0.35), trim=M.plaster("White dressings", "efe6d6", grain=0.6, dust=0.25), dark=M.plaster("Dark base render", "7d4438", dust=0.7))
-    pts = [(-9.83, 12.54), (-9.83, 4.68), (-12.57, 4.68), (-12.57, -5.05), (-6.315, -5.05), (-6.315, -9.365), (8.365, -9.365), (8.365, -4.92), (14.405, -4.92), (14.405, 4.98), (5.95, 4.98), (5.95, 12.54)]
-    path = Path.poly(pts, closed=True)
-    F, G, T, mid = 0.42, 3.98, 7.25, 1.025
+    o.mats.update(wall=M.plaster("Pale limewash", "e6d7bb", dust=0.35), trim=M.plaster("White dressings", "f1e9da", grain=0.6, dust=0.25), band=M.plaster("Faded red limewash", "c48a74", grain=0.7, dust=0.4),
+                  green=M.paint("Dark green shutters", "3d4f41", 0.42))
+    pts = [(-9.83, 12.54), (-9.83, 4.68), (-12.43, 4.68), (-12.43, -3.90), (-6.45, -3.90), (-6.45, -6.35), (8.38, -6.35), (8.38, -3.90), (14.35, -3.90), (14.35, 4.98), (5.95, 4.98), (5.95, 12.54)]
+    path, plan = Path.poly(pts, closed=True), Polygon(pts)
+    F, G, T, TOP, mid = 0.32, 3.60, 6.86, 7.62, 0.825
     rnd, holes = random.Random(27), []
 
-    def light(e, u, pair=None):
+    def light(e, u, floors=(0, 1), w=1.05, opened=None):
         s = path.at[e] + u
-        for z, h in ((1.22, 1.28), (4.72, 1.22)):
-            holes.append(arch(s, z, 1.06, h, 24))
-            o.window(path, s, z, 1.06, h, 2, 4, d=-0.20, sill=None, head="arch", curtain=0.5 if rnd.random() < 0.6 else None)
-            architrave(o, path, s, z, 1.06, h, 0.15, 0.05, "trim", head=True)
-            if z > 3 or e != 5:
-                blind = rnd.choice(((172, 172), (172, 172), (165, 172), (172, 60)))
-                shutters(o, path, s, z, 1.06, h, blind, "blue", 0.085)
-    for e, spots in ((3, (1.75, 4.45)), (7, (1.60, 4.35)), (2, (2.2, 5.0, 7.7)), (8, (2.2, 5.0, 7.7)), (0, (2.2, 5.6)), (10, (2.0, 5.4)), (11, (2.4, 6.4, 10.6, 13.6))):
+        for k in floors:
+            z, h = ((0.92, 1.62), (4.12, 1.75))[k]
+            holes.append(rect(s, z, w, h))
+            o.window(path, s, z, w, h, 2, 4, d=-0.20, sill=None, curtain=0.5 if rnd.random() < 0.6 else None)
+            architrave(o, path, s, z, w, h, 0.15, 0.045, "trim", hood="trim")
+            shutters(o, path, s, z, w, h, opened or rnd.choice(((174, 174), (174, 174), (166, 174), (174, 60))), "green", 0.085)
+    # The end wall on the postcard: three windows close together upstairs, the outer two half shut, and one in the middle below. The other end follows it.
+    for e in (2, 8):
+        for u, opened in ((-1.38, (174, 0)), (0.0, (174, 174)), (1.38, (0, 174))):
+            light(e, 4.36 + u, (1,), 0.90, opened)
+        light(e, 4.36, (0,), 0.96, (174, 174))
+    for e, spots in ((3, (2.20, 4.75)), (7, (1.45, 4.10)), (0, (2.2, 5.6)), (10, (2.0, 5.4)), (11, (2.4, 6.4, 10.6, 13.6))):
         for u in spots:
             light(e, u)
-    # Centre: three tall arched doors under the porch, and windows either side of a paired arch on the terrace.
-    c = path.at[5] + mid + 6.315
-    for x in (-4.70, -1.57, 1.57, 4.70):
-        holes.append(arch(c + x, F, 1.30, 2.02, 24))
-        door_arch(o, path, c + x, F, 1.30, 2.02)
-        architrave(o, path, c + x, F, 1.30, 2.02, 0.15, 0.05, "trim", head=True, sill=False)
-    for x in (-4.70, 4.70):
-        holes.append(arch(c + x, 4.72, 1.06, 1.22, 24))
-        o.window(path, c + x, 4.72, 1.06, 1.22, 2, 4, d=-0.20, sill=None, head="arch", curtain=0.5)
-        architrave(o, path, c + x, 4.72, 1.06, 1.22, 0.15, 0.05, "trim", head=True)
-        shutters(o, path, c + x, 4.72, 1.06, 1.22, (172, 172), "blue", 0.085)
-    for x in (-0.68, 0.68):
-        holes.append(arch(c + x, G, 1.08, 2.04, 24))
-        door_arch(o, path, c + x, G, 1.08, 2.04)
-    frame = unary_union([arch(c + x, G, 1.08 + 0.28, 2.04, 28) for x in (-0.68, 0.68)] + [box(c - 0.3, G, c + 0.3, G + 2.04)]).difference(unary_union([arch(c + x, G - 1, 1.072, 3.04, 28) for x in (-0.68, 0.68)]))
-    o.trims.panel(path, frame, 0.06, -0.01, "trim", "trim", "trim", "trim")
-    o.walls.wall(path, 0.45, -0.2, T, holes, back="inside")
-    o.foot(path, 0.72, "dark", 0.055, gaps=[(path.at[5] + 0.3, path.at[6] - 0.3)])
-    course(o, path, 3.72, 0.10, 0.16, "trim")
-    course(o, path, 6.78, 0.08, 0.14, "trim")
-    course(o, path, 6.98, 0.26, 0.24, "trim")
-    for i in range(12):
-        a, b = path.at[i], path.at[i + 1]
-        for s in (a + 0.24, b - 0.24):
-            if i == 5 or b - a < 3:
-                continue
-            for z0, z1 in ((0.72, 3.72), (3.88, 6.78)):
-                o.trims.block(path, s - 0.235, s + 0.235, z0, z1, 0.04, -0.01, "trim")
-    # Porch of four arches with an open arch at each end.
-    y0, y1, half = -12.225, -9.365, 7.34
+    # One to a floor in each return, nearer the inner corner.
+    for e, u, up in ((4, 1.00, (174, 0)), (6, 1.45, (0, 174))):
+        light(e, u, (0,), 0.96, (174, 174))
+        light(e, u, (1,), 0.96, up)
+    # Four tall windows on to the terrace; under them two doors between two windows.
+    c = path.at[5] + mid + 6.45
+    for k, x in enumerate((-4.785, -1.565, 1.665, 4.855)):
+        s = c + x
+        holes.append(rect(s, G, 1.06, 2.35))
+        o.door(path, s, G, 1.06, 2.35, 1.88, d=-0.20, mat="joinery")
+        architrave(o, path, s, G, 1.06, 2.35, 0.15, 0.045, "trim", hood="trim", sill=False)
+        shutters(o, path, s, G + 0.02, 1.06, 2.30, ((174, 174), (174, 174), (168, 174), (174, 174))[k], "green", 0.085)
+        if k in (1, 2):
+            holes.append(rect(s, F, 1.30, 2.36))
+            o.door(path, s, F, 1.30, 2.36, 1.94, d=-0.20, mat="joinery")
+            architrave(o, path, s, F, 1.30, 2.36, 0.15, 0.045, "trim", sill=False)
+        else:
+            holes.append(rect(s, 0.98, 1.05, 1.66))
+            o.window(path, s, 0.98, 1.05, 1.66, 2, 4, d=-0.20, sill=None, curtain=0.5)
+            architrave(o, path, s, 0.98, 1.05, 1.66, 0.15, 0.045, "trim")
+    o.walls.wall(path, 0.45, -0.6, T, holes, back="inside")
+    y0, y1, half = -9.365, -6.35, 6.525
+    for s0, s1 in ((0.0, path.at[2]), (path.at[3], c - half - 0.001), (c + half + 0.001, path.length)):      # none on the end wall of the postcard
+        o.trims.profile(path, [(-0.02, 3.30), (0.03, 3.30), (0.05, 3.35), (0.09, 3.37), (0.09, 3.43), (-0.02, 3.46)], "trim", s0, s1)
+    course(o, path, 6.52, 0.09, 0.12, "trim")
+    course(o, path, 6.69, 0.17, 0.17, "trim")
+    flat(o, path, plan, T, TOP)
+    # Porch of four arches. The arch at each end stands on a sill.
     porch = Path.poly([(mid - half, y1 + 0.02), (mid - half, y0), (mid + half, y0), (mid + half, y1 + 0.02)])
-    bay = (2 * half - 0.62) / 4
-    cut, front = [], porch.at[1] + half
-    for k in range(4):
-        cut.append(arch(front + (k - 1.5) * bay, 0.20, bay - 0.62, 1.72, 32))
-    for k in (0, 2):
-        cut.append(arch(porch.at[k] + 1.44, 0.20, 1.72, 2.02, 28))
-    cut = [q.intersection(box(-9, -9, 99, 3.36)) for q in cut]
-    o.walls.wall(porch, 0.46, 0.28, 3.80, cut, back="wall")
-    for k in range(4):
-        s = front + (k - 1.5) * bay
-        r = (bay - 0.62) / 2
-        ring = arch(s, 1.92, 2 * r + 0.24, 0.0, 32).difference(arch(s, 1.0, 2 * r + 0.008, 0.92, 32)).intersection(box(-9, 1.92, 99, 9))      # as many sides as the opening, or teeth show between them
-        o.trims.panel(porch, ring, 0.035, -0.01, "trim", "trim", "trim", "trim")
-    for k in range(5):
-        s = front + (k - 2) * bay
-        lo, hi = max(porch.at[1] + 0.001, s - 0.31), min(porch.at[2] - 0.001, s + 0.31)
-        for z, h, d in ((0.30, 0.22, 0.05), (1.84, 0.10, 0.055)):
-            o.trims.block(porch, lo - (0.05 if k else -0.001), hi + (0.05 if k < 4 else -0.001), z, z + h, d, -0.02 if k in (0, 4) else -0.51, "trim")
-    o.plinth.slab(box(mid - half - 0.06, y0 - 0.06, mid + half + 0.06, y1 + 0.02), -0.2, 0.30, "stone")
+    bay, wide, spring = 3.0, 2.10, 1.99      # crowns at 3.04
+    front = porch.at[1] + half
+    cut = [arch(front + (k - 1.5) * bay, 0.20, wide, spring - 0.20, 40) for k in range(4)]
+    ends = (1.50, porch.at[2] + 1.52)
+    cut += [arch(s, 0.76, 1.72, 2.00 - 0.76, 32) for s in ends]
+    o.walls.wall(porch, 0.46, -0.6, 3.36, cut, back="wall")
+    for s in ends:
+        o.plinth.block(porch, s - 0.92, s + 0.92, 0.70, 0.765, 0.05, -0.51, "stone")
+    # Impost blocks: two thin mouldings with a plain strip between them.
+    edges = [porch.at[1]] + [front + (k - 1.5) * bay + j * wide / 2 for k in range(4) for j in (-1, 1)] + [porch.at[2]]
+    for i in range(0, len(edges), 2):
+        lo, hi = edges[i], edges[i + 1]
+        a, b = lo - (0.05 if i else -0.001), hi + (0.05 if i < 8 else -0.001)
+        for z, h, d in ((1.83, 0.05, 0.045), (1.88, 0.07, 0.025), (1.95, 0.05, 0.06)):
+            o.trims.block(porch, a, b, z, z + h, d, -0.02 if i in (0, 8) else -0.46 - d, "trim")
+    for e, s in enumerate(ends):
+        for lo, hi in ((porch.at[2 * e] + 0.03, s - 0.86), (s + 0.86, porch.at[2 * e + 1])):
+            o.trims.block(porch, lo, hi, 1.94, 2.00, 0.05, -0.02, "trim")
+    o.plinth.slab(box(mid - half - 0.05, y0 - 0.05, mid + half + 0.05, y1 + 0.02), -0.6, 0.285, "stone")
     for k in range(2):
-        o.plinth.slab(box(mid - 2.9 + 0.3 * k, y0 - 0.72 + 0.33 * k, mid + 2.9 - 0.3 * k, y0 - 0.05), -0.2, 0.145 * (k + 1) - 0.003, "stone")
-    o.paving(box(mid - half + 0.47, y0 + 0.47, mid + half - 0.47, y1 - 0.001), 0.312, 0.30, "cream")
-    o.floors.slab(box(mid - half + 0.45, y0 + 0.45, mid + half - 0.45, y1 + 0.01), 3.52, 3.79, "hall", under="inside")
-    course(o, porch, 3.58, 0.13, 0.21, "trim")
-    for x in (-3.1, 3.1):
-        o.globe(mid + x, (y0 + y1) / 2 + 0.2, 3.52, 0.55, 0.13)
-    # Balustrade round the terrace.
+        o.plinth.slab(box(mid - 2.9 + 0.3 * k, y0 - 0.72 + 0.33 * k, mid + 2.9 - 0.3 * k, y0 - 0.04), -0.6, 0.143 * (k + 1) - 0.003, "stone")
+    o.paving(box(mid - half + 0.47, y0 + 0.47, mid + half - 0.47, y1 - 0.001), 0.297, 0.30, "cream")
+    o.floors.slab(box(mid - half + 0.44, y0 + 0.44, mid + half - 0.44, y1 + 0.03), 3.20, 3.57, "hall", under="inside")
+    o.trims.profile(porch, [(-0.02, 3.18), (0.03, 3.18), (0.05, 3.24), (0.13, 3.29), (0.13, 3.36), (0.17, 3.38), (0.17, 3.45), (-0.02, 3.47)], "trim")
+    for x in (-3.0, 3.0):
+        o.globe(mid + x, (y0 + y1) / 2 + 0.1, 3.20, 0.42, 0.12)
+    # Balustrade round the terrace, in groups between posts that stand over the piers.
     base = Path.poly([(mid - half + 0.15, y1), (mid - half + 0.15, y0 + 0.15), (mid + half - 0.15, y0 + 0.15), (mid + half - 0.15, y1)])
-    for z, h, d in ((3.80, 0.12, 0.13), (4.58, 0.10, 0.14)):
+    for z, h, d in ((3.46, 0.14, 0.14), (4.22, 0.10, 0.14)):
         o.trims.profile(base, [(-d, z), (d, z), (d, z + h * 0.6), (d - 0.025, z + h), (-d + 0.025, z + h), (-d, z + h * 0.6)], "trim")
-    turned = [(0.052, 3.92), (0.052, 3.95), (0.034, 3.97), (0.062, 4.09), (0.064, 4.14), (0.032, 4.33), (0.030, 4.44), (0.050, 4.50), (0.050, 4.58)]
-    posts = [base.at[1], base.at[2]] + [base.at[1] + (base.at[2] - base.at[1]) * k / 4 for k in (1, 2, 3)] + [0.12, base.length - 0.12]
-    for s in posts:
+    turned = [(0.052, 3.60), (0.052, 3.63), (0.034, 3.65), (0.062, 3.76), (0.064, 3.81), (0.032, 3.98), (0.030, 4.09), (0.050, 4.15), (0.050, 4.22)]
+    middle = (base.at[1] + base.at[2]) / 2
+    posts = [(base.at[1], 0.15), (base.at[2], 0.15), (0.12, 0.13), (base.length - 0.12, 0.13)] + [(middle + k * bay, 0.24) for k in (-1, 0, 1)]
+    for s, r in posts:
         p = base.map(s, 0, 0)
-        o.trims.slab(box(p.x - 0.13, p.y - 0.13, p.x + 0.13, p.y + 0.13), 3.90, 4.72, "trim")
-        o.trims.slab(box(p.x - 0.17, p.y - 0.17, p.x + 0.17, p.y + 0.17), 4.72, 4.79, "trim")
+        rx, ry = (r, 0.14) if abs(s - middle) < half - 1 else (0.15, r)
+        o.trims.slab(box(p.x - rx, p.y - ry, p.x + rx, p.y + ry), 3.58, 4.30, "trim")
+        o.trims.slab(box(p.x - rx - 0.035, p.y - ry - 0.035, p.x + rx + 0.035, p.y + ry + 0.035), 4.30, 4.36, "trim")
     ps = sorted(posts)
-    for a, b in zip(ps, ps[1:]):
-        n = int((b - a - 0.3) / 0.185)
+    for (a, ra), (b, rb) in zip(ps, ps[1:]):
+        lo, hi = a + ra + 0.02, b - rb - 0.02
+        n = round((hi - lo) / 0.21)
         for i in range(n):
-            p = base.map(a + 0.15 + (b - a - 0.3) * (i + 0.5) / n, 0, 0)
+            p = base.map(lo + (hi - lo) * (i + 0.5) / n, 0, 0)
             o.trims.turned(p.x, p.y, turned, "trim", 14)
-    # Rooms, roofs and the lantern.
-    plan = Polygon(pts)
-    rooms(o, plan, [(F, 3.62), (G, 6.85)], [((-6.1, -4.6), (-6.1, 4.6)), ((8.2, 4.6), (8.2, -4.6)), ((-6.0, -3.6), (8.1, -3.6)), ((-9.4, 4.8), (5.5, 4.8))])
-    hip(o, -12.57, -5.05, 14.405, 4.83, T - 0.02, 0.24, 0.42, 1)
-    hip(o, -6.315, -9.365, 8.365, 3.0, T - 0.012, 0.24, 0.42, 2)
-    hip(o, -9.83, 0.0, 5.95, 12.54, T - 0.008, 0.24, 0.42, 3)
-    cx, cy, w, d = mid, -1.6, 2.35, 2.0
-    box_ = Path.poly([(cx - w, cy - d), (cx + w, cy - d), (cx + w, cy + d), (cx - w, cy + d)], closed=True)
-    ups = [arch(box_.at[i] + (box_.at[i + 1] - box_.at[i]) * (0.5 + 0.3 * k), 8.62, 0.92 if i % 2 == 0 else 0.78, 1.15, 20) for i in range(4) for k in (-1, 0, 1)]
-    o.walls.wall(box_, 0.28, 7.3, 10.35, ups, back="inside")
-    for q in ups:
-        a, z0, b, z1 = q.bounds
-        o.window(box_, (a + b) / 2, z0, b - a, 1.15, 2, 4, d=-0.14, sill=None, head="arch")
-        architrave(o, box_, (a + b) / 2, z0, b - a, 1.15, 0.09, 0.03, "trim", head=True, sill=False)
-    course(o, box_, 8.42, 0.08, 0.14, "trim")
-    course(o, box_, 10.13, 0.12, 0.20, "trim")
-    o.floors.slab(box(cx - w + 0.2, cy - d + 0.2, cx + w - 0.2, cy + d - 0.2), 7.9, 8.0, "planks")
-    o.floors.slab(box(cx - w + 0.2, cy - d + 0.2, cx + w - 0.2, cy + d - 0.2), 10.12, 10.2, "inside")
-    hip(o, cx - w, cy - d, cx + w, cy + d, 10.34, 0.22, 0.60, 4)
-    for x, y in ((-10.6, 0.8), (12.2, 0.6)):
-        chimney(o, x, y, T + 0.3, 9.1)
-    for s in (path.at[3] + 0.6, path.at[8] - 0.6):
-        o.pipe(path, s, 0, T - 0.12, 0.12)
+    rooms(o, plan, [(F, 3.24), (G, 6.45)], [((-6.1, -3.4), (-6.1, 4.6)), ((8.0, 4.6), (8.0, -3.4)), ((-6.0, -1.4), (7.9, -1.4)), ((-9.4, 4.8), (5.5, 4.8))])
+    # Eight short white stacks in three rows, where the postcard shows them.
+    for x, y in ((-7.2, 5.6), (-3.5, 6.0), (-0.1, 2.9), (5.9, 3.1), (12.0, 3.3), (-7.3, -2.3), (-3.7, -2.1), (1.5, -1.6)):
+        o.walls.slab(box(x - 0.19, y - 0.19, x + 0.19, y + 0.19), T - 0.14, 7.82, "trim")
+        o.trims.slab(box(x - 0.23, y - 0.23, x + 0.23, y + 0.23), 7.82, 7.89, "trim")
+    for s in (path.at[3] + 0.42, path.at[8] - 0.42):
+        o.pipe(path, s, 0, 6.45, 0.12)
+    # Garden wall with stone balls on its piers, open before the middle of the porch.
+    y = y0 - 2.75
+    for k in (-1, 1):
+        near, far = mid + k * 3.5, mid + k * 9.4
+        run = Path.poly([(min(near, far), y - 0.16), (max(near, far), y - 0.16)])
+        o.walls.wall(run, 0.32, -0.9, 0.60, [], back="wall")
+        o.plinth.profile(run, [(-0.36, 0.59), (0.04, 0.59), (0.04, 0.655), (0.02, 0.68), (-0.34, 0.68), (-0.36, 0.655)], "stone")
+        for x, r, z in ((near, 0.27, 1.02), (far, 0.27, 1.02)):
+            o.walls.slab(box(x - r, y - r, x + r, y + r), -0.9, z, "wall")
+            o.plinth.slab(box(x - r - 0.04, y - r - 0.04, x + r + 0.04, y + r + 0.04), z, z + 0.07, "stone")
+            o.plinth.turned(x, y, [(0.0, z + 0.07), (0.10, z + 0.07), (0.10, z + 0.10)] + [(0.24 * sin(pi * i / 16), z + 0.335 - 0.24 * cos(pi * i / 16)) for i in range(3, 17)], "stone", 28)
     return end(o)
 
 
