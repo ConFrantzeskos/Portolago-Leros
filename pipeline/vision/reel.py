@@ -22,7 +22,8 @@ from numba import njit
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from develop import develop, meter
+import lightcheck
+from develop import develop, meter, reading, room
 
 FPS = 24
 RUN = 48                    # frames built and kept at a time
@@ -868,6 +869,50 @@ def expose(folder, shot):
     return s[0] + trim[0], s[1] + trim[1]
 
 
+def prints(folder, shot, frames):
+    """How each frame of a shot that goes into a room by day is to be printed: the six numbers of develop.reading(), and how far the camera is inside, 0 to 1.
+    None for a shot that never does. Small frames are read twice a second along the way, and between them the numbers glide, as an eye settles when it comes in
+    from the sun. Worked out once for a shot and kept beside its key pictures."""
+    kept = folder / shot["name"] / "prints.npy"
+    if not kept.exists() or kept.stat().st_mtime < (folder / shot["name"] / "keys.json").stat().st_mtime:
+        n = max(2, round(shot["seconds"] * 2) + 1)
+        few = [rebuild(folder, shot, shot["seconds"] * k / (n - 1), 640) for k in range(n)] if shot.get("hour") is not None else []
+        inside = [lightcheck.kind(a, shot) == "room" for a in few]
+        rows, trim = [], shot.get("trim", 0.0)
+        trim = trim if isinstance(trim, list) else [trim, trim]
+        for k, a in enumerate(few if any(inside) else []):
+            r = reading(a)
+            if not inside[k]:
+                stops = shot["stops"] if shot.get("stops") is not None else meter(a)
+                r = np.array([0, 0, 0, 0, r[4], stops + trim[0] + (trim[1] - trim[0]) * k / (n - 1)], np.float32)
+            rows.append([*r, float(inside[k])])
+        temp = kept.with_name(f"prints.{os.getpid()}.npy")
+        np.save(temp, np.array(rows, np.float32))
+        os.replace(temp, kept)
+    rows = np.load(kept)
+    if not len(rows):
+        return None
+    x = np.linspace(0, len(rows) - 1, frames)
+    r = FPS                                      # smoothed over a second or so
+    g = np.exp(-0.5 * (np.arange(-r, r + 1) / (0.45 * r)) ** 2)
+    way = [np.pad(np.interp(x, np.arange(len(rows)), rows[:, c]), r, "edge") for c in range(7)]
+    return np.stack([np.convolve(w, g / g.sum(), "valid") for w in way], 1).astype(np.float32)
+
+
+def printer(folder, shot):
+    """What turns the light of frame f of this shot into a picture."""
+    total = max(1, round(shot["seconds"] * FPS) - 1)
+    a, b = expose(folder, shot)
+    indoors, warmth, colour = prints(folder, shot, total + 1), shot.get("warmth", 0.0), shot.get("colour", 0.95)
+
+    def go(lin, f):
+        if indoors is None:
+            return develop(lin, a + (b - a) * f / total, warmth, seed=f, colour=colour)
+        q = indoors[min(f, total)]
+        return develop(room(lin, q), 0.0, warmth * (1 - float(q[6])), seed=f, colour=colour)
+    return go
+
+
 def load(path, folder, name):
     shot = json.loads(Path(path).read_text())[name]
     note = json.loads((Path(folder) / name / "keys.json").read_text())
@@ -881,8 +926,7 @@ def segment(job):
         return str(out)
     temp = out.with_name(out.name.replace(".part.", ".temp."))
     shot = load(path, folder, name)
-    a, b = expose(folder, shot)
-    total = max(1, round(shot["seconds"] * FPS) - 1)
+    total, picture = max(1, round(shot["seconds"] * FPS) - 1), printer(folder, shot)
     height = width * shot["size"][1] // shot["size"][0]
     pipe = subprocess.Popen([FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
                              "-vf", "scale=out_color_matrix=bt709:out_range=tv",
@@ -899,7 +943,7 @@ def segment(job):
             still = lin   # a camera on its tripod with no water in view: only the grain moves
         if plume:
             lin = smoke.lay(lin, plume, f, camera(shot, t), shot)
-        pipe.stdin.write(develop(lin, a + (b - a) * f / total, shot.get("warmth", 0.0), seed=f, colour=shot.get("colour", 0.95)).tobytes())
+        pipe.stdin.write(picture(lin, f).tobytes())
     pipe.stdin.close()
     if pipe.wait():
         raise RuntimeError(f"encoding failed for {out}")
@@ -927,6 +971,7 @@ def main():
             if p.stat().st_mtime < fresh:
                 p.unlink()
         work = [(path, folder, name, int(a), int(b), width, p) for a, b, p in zip(cuts, cuts[1:], parts)]
+        prints(folder, load(path, folder, name), n)          # once, before the runs share the work out
         if min(jobs, len(work)) == 1:
             for w in work:
                 segment(w)
