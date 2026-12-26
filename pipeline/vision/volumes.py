@@ -39,6 +39,7 @@ def write(path):
             g.transform = vdb.createLinearTransform([[cell, 0, 0, 0], [0, cell, 0, 0], [0, 0, cell, 0], [*(corner + cell / 2), 1]])
             g.name = name
             g.gridClass = vdb.GridClass.FOG_VOLUME
+            g.saveFloatAsHalf = True
             grids.append(g)
     vdb.write(str(out), grids=grids)
     return out
@@ -57,10 +58,10 @@ def substance(kind, thick=1.0):
     v.inputs["Density Attribute"].default_value = ""
     k = t.nodes.new("ShaderNodeMath")
     k.operation = "MULTIPLY"
-    k.inputs[1].default_value = {"oil": 1.6, "steam": 0.55, "column": 0.010}[kind] * thick       # per metre, for one unit
+    k.inputs[1].default_value = {"oil": 1.6, "steam": 0.9, "column": 0.010}[kind] * thick       # per metre, for one unit
     t.links.new(a.outputs["Fac"], k.inputs[0])
     t.links.new(k.outputs[0], v.inputs["Density"])
-    v.inputs["Color"].default_value = {"oil": (0.30, 0.265, 0.235, 1), "steam": (0.992, 0.994, 0.996, 1), "column": (0.985, 0.991, 0.994, 1)}[kind]
+    v.inputs["Color"].default_value = {"oil": (0.225, 0.203, 0.185, 1), "steam": (0.992, 0.994, 0.996, 1), "column": (0.985, 0.991, 0.994, 1)}[kind]
     v.inputs["Anisotropy"].default_value = {"oil": 0.25, "steam": 0.2, "column": 0.3}[kind]
     if kind == "oil":                                                 # flame: soot as hot as this shines as a black body does
         h = t.nodes.new("ShaderNodeAttribute")

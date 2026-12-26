@@ -34,6 +34,7 @@ import palm
 import shore
 import gum
 import life
+import mastic
 import stones
 import streets
 import survey
@@ -1269,7 +1270,7 @@ def camp(count=30):
 # Planting -------------------------------------------------------------------
 
 PLANTS = dict(
-    olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), lentisk=("searsia_burchellii", r"(small|medium|large)_LOD2$"),
+    olive=("island_tree_02", r"_LOD1$"), young=("tree_small_02", r"_LOD1$"), 
     spurge=("searsia_lucida", r"_[ace]_LOD2$"), bush=("shrub_02", r"_LOD1$"), heath=("wild_rooibos_bush", r"_LOD3$"),
     grass=("grass_medium_02", r"_[a-e]$"), stem=("shrub_03", r"_LOD2$"), broad=("shrub_04", r"_LOD2$"), dock=("weed_plant_02", r"_LOD1$"),
     dandelion=("dandelion_01", r"_LOD1$"), nettle=("nettle_plant", r"_LOD1$"), flower=("flower_heliophila", r"(small|medium)_LOD3$"),
@@ -1291,6 +1292,7 @@ def plants():
         for o in out[key]:
             o["tall"] = max(v.co.z for v in o.data.vertices) * o.scale.z if o.data.vertices else 1
     out["gum"] = gum.make(4)
+    out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
     return out
 
 

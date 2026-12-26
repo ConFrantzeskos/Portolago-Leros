@@ -1,8 +1,10 @@
 """Smoke, steam and thrown water for the raid of 26 September 1943, worked out as moving fluid.
 
-    python plume.py <kind> <folder> [cell=2.0] [until=30] [fps=24] [first=0] [fine=2]
+    python plume.py finished <folder> [name ...]             every cloud the raid needs, at its finished size; goes on where it stopped
+    python plume.py <kind> <folder> [cell=2.0] [until=30] [fps=24] [skip=0] [fine=2]
 
-kind: "oil" (the magazine, then burning fuel oil), "steam" (a burst main), "column" (a bomb in the water).
+kind: "blast" (the magazine, then her fuel oil alight), "pall" (the same oil some minutes on), "steam" (a burst main), "column" (a bomb in the water).
+skip = seconds worked out before the first picture is kept, so that a pall is already standing when it is first seen.
 Needs numpy, scipy and numba, and no Blender. Each picture is saved as NNNN.npz: whole-number density and heat with their scale, their
 corner in metres from the source at the waterline, and the cell. volumes.py turns them into clouds that Cycles can light.
 
@@ -42,6 +44,17 @@ def pick(a, x, y, z):
     a10 = a[i + 1, j, k] * (1 - fz) + a[i + 1, j, k + 1] * fz
     a11 = a[i + 1, j + 1, k] * (1 - fz) + a[i + 1, j + 1, k + 1] * fz
     return (a00 * (1 - fy) + a01 * fy) * (1 - fx) + (a10 * (1 - fy) + a11 * fy) * fx
+
+
+@njit(inline="always")
+def wrap(a, x, y, z, n):
+    """Value of a tile that repeats every n cells."""
+    i, j, k = int(np.floor(x)), int(np.floor(y)), int(np.floor(z))
+    fx, fy, fz = x - i, y - j, z - k
+    i, j, k = i % n, j % n, k % n
+    p, q, r = (i + 1) % n, (j + 1) % n, (k + 1) % n
+    return ((a[i, j, k] * (1 - fz) + a[i, j, r] * fz) * (1 - fy) + (a[i, q, k] * (1 - fz) + a[i, q, r] * fz) * fy) * (1 - fx) + (
+        (a[p, j, k] * (1 - fz) + a[p, j, r] * fz) * (1 - fy) + (a[p, q, k] * (1 - fz) + a[p, q, r] * fz) * fy) * fx
 
 
 @njit(inline="always")
@@ -199,22 +212,98 @@ def carry_fine(a, b, u, v, w, wind, wild, busy, tile, where, blend, m, k, outa, 
 
 
 @njit(parallel=True, fastmath=True, cache=True)
-def carry_place(q, u, v, w, k, out):
-    """Carry the co-ordinates that the added curls are read at."""
+def carry_place(q, u, v, w, wind, k, out):
+    """Carry the co-ordinates that the added curls and the creases are read at. They go with the breeze as well."""
     for c in range(3):
         nx, ny, nz = q[c].shape
         for i in prange(nx):
             for j in range(ny):
                 for l in range(nz):
                     a, b, d = flow(u, v, w, i, j, l)
+                    a += wind[l]
                     out[c, i, j, l] = pick(q[c], i - k * a, j - k * b, l - k * d)
+
+
+def creases(n=96, seed=11):
+    """A tile of plain noise with features about eight cells across, mean 0 and spread 1. Its zero lines become the creases between billows."""
+    rnd = np.random.default_rng(seed)
+    k = np.fft.fftfreq(n) * n
+    kx, ky, kz = np.meshgrid(k, k, k[: n // 2 + 1], indexing="ij")
+    r = np.sqrt(kx * kx + ky * ky + kz * kz)
+    a = np.fft.irfftn(np.fft.rfftn(rnd.standard_normal((n, n, n))) * np.exp(-(((np.log2(np.maximum(r, 1e-3) / (n / 8))) / 0.5) ** 2)), s=(n, n, n), axes=(0, 1, 2))
+    return (a / a.std()).astype(np.float32)
+
+
+@njit(parallel=True, fastmath=True, cache=True)
+def skin(a, b, lo, where, tile, blend, m, up, across, solid, depth, outa, outb):
+    """Draw a cloud `up` times finer, with creases cut into its surface at three sizes. They are read at co-ordinates that travel with the smoke.
+
+    across = the widest billow in coarse cells; solid = the density at which the cloud counts as half solid; depth = how far a crease cuts, 0 to 1.
+    Only the outside changes: well inside, the density stays as it was."""
+    nx, ny, nz = outa.shape
+    n = tile.shape[0]
+    for i in prange(nx):
+        for j in range(ny):
+            for l in range(nz):
+                x, y, z = (i + 0.5) / up - 0.5 + lo[0], (j + 0.5) / up - 0.5 + lo[1], (l + 0.5) / up - 0.5 + lo[2]
+                d = pick(a, x, y, z)
+                if d < solid * 0.02:
+                    outa[i, j, l] = 0.0
+                    outb[i, j, l] = 0.0
+                    continue
+                cx, cy, cz = (x + 0.5) / m - 0.5, (y + 0.5) / m - 0.5, (z + 0.5) / m - 0.5
+                cut = 0.0
+                much = 1.0
+                for octave in range(3):
+                    s = 8.0 / across * 2.15**octave
+                    g = 0.0
+                    for c in range(2):
+                        t = blend if c else 1 - blend
+                        if t > 0:
+                            g += t * wrap(tile, pick(where[c, 0], cx, cy, cz) * s + 17.3 * octave, pick(where[c, 1], cx, cy, cz) * s + 5.1 * octave, pick(where[c, 2], cx, cy, cz) * s, n)
+                    g /= sqrt(blend * blend + (1 - blend) * (1 - blend))
+                    cut += much * max(0.0, 1 - abs(g) * 1.1)
+                    much *= 0.62
+                e = depth * min(cut / 1.35, 1.0)
+                f = d / (d + solid)
+                f = max(0.0, (f - e) / (1 - e))
+                outa[i, j, l] = solid * f / (1 - min(f, 0.999))
+                outb[i, j, l] = pick(b, x, y, z) * min(1.0, f * 6)
+
+
+@njit(cache=True)
+def trail(soot, heat, corner, h, pieces, t, dt):
+    """Smoke along the path of every flying piece for one step, thinning as it burns out."""
+    nx, ny, nz = soot.shape
+    for q in range(len(pieces)):
+        px, py, vx, vy, vz, r, long, drag = pieces[q]
+        if not 0.06 < t < long:
+            continue
+        w = max(r * (1 - 0.55 * t / long) * 1.5, 0.75 * h)
+        steps = 1 + int(sqrt(vx * vx + vy * vy + vz * vz) * dt / (0.5 * w))
+        for m in range(steps):
+            a = t + dt * m / steps
+            k = (1 - np.exp(-drag * a)) / drag                        # its way through the air, slowed
+            x, y, z = px + vx * k, py + vy * k, 5 + vz * k - 0.5 * G * a * a * 0.85
+            if z < 0.5:
+                continue
+            i0, j0, l0 = (x - corner[0]) / h - 0.5, (y - corner[1]) / h - 0.5, (z - corner[2]) / h - 0.5
+            n = int(w / h) + 1
+            for i in range(max(0, int(i0) - n), min(nx, int(i0) + n + 2)):
+                for j in range(max(0, int(j0) - n), min(ny, int(j0) + n + 2)):
+                    for l in range(max(0, int(l0) - n), min(nz, int(l0) + n + 2)):
+                        d = sqrt((i - i0) ** 2 + (j - j0) ** 2 + (l - l0) ** 2) * h / w
+                        b = min(max((1 - d) / 0.8, 0.0), 1.0) * (1 - (t / long) ** 2)
+                        soot[i, j, l] += b * dt / steps * 15
+                        heat[i, j, l] = max(heat[i, j, l], b * 1300 * min(max(1 - t / 0.5, 0.0), 1.0))
 
 
 class Air:
     """A box of air over the sea. size in metres (down wind, across, up); start = how far up wind the box begins."""
 
-    def __init__(self, size, cell, wind=3.0, start=60.0, fine=2, seed=1, keep=0.35):
-        self.h, self.fine, self.keep = cell, fine, keep
+    def __init__(self, size, cell, wind=3.0, start=60.0, fine=2, seed=1, keep=0.35, reach=((-40, -30, 0), (40, 30, 40)), pieces=()):
+        """reach = the box in which the source is worked out. pieces = what flies off and smokes as it goes, see thrown()."""
+        self.h, self.fine, self.keep, self.pieces = cell, fine, keep, np.array(pieces, float).reshape(-1, 8)
         n = [int(round(s / cell / 8)) * 8 for s in size]
         self.n = n
         self.corner = np.array([-start, -n[1] * cell / 2, 0.0])
@@ -232,7 +321,11 @@ class Air:
         self.fs = np.zeros([m * fine for m in n], f) if fine > 1 else None
         self.fh = np.zeros_like(self.fs) if fine > 1 else None
         self.fx, self.fy, self.fz = np.meshgrid(*[(np.arange(m * fine) + 0.5) * cell / fine + c for m, c in zip(n, self.corner)], indexing="ij", sparse=True)
-        self.tile = curls(seed=seed)
+        box = lambda h: tuple(slice(max(0, int((a - c) / h)), min(m * round(cell / h), int((b - c) / h) + 1)) for a, b, c, m in zip(*reach, self.corner, n))
+        self.sub, self.fsub = box(cell), box(cell / fine) if fine > 1 else None
+        part = lambda g, s: tuple(a[tuple(q if k == c else slice(None) for k in range(3))] for c, (a, q) in enumerate(zip(g, s)))
+        self.near_, self.fnear = part((self.x, self.y, self.z), self.sub), part((self.fx, self.fy, self.fz), self.fsub) if fine > 1 else None
+        self.tile, self.tile2, self.blend = curls(seed=seed), creases(seed=seed + 10), 0.0
         g = np.stack(np.meshgrid(*[np.arange(m, dtype=f) for m in n], indexing="ij"))
         self.rest, self.where, self.age, self.t = g, np.stack([g.copy(), g.copy() + 21.0]), 0.0, 0.0
 
@@ -273,7 +366,7 @@ class Air:
             wild[self.soot < 1e-4] *= 0.3
             for c in range(2):
                 out = np.empty_like(self.rest)
-                carry_place(self.where[c], self.u, self.v, self.w, k, out)
+                carry_place(self.where[c], self.u, self.v, self.w, self.wind, k, out)
                 self.where[c] = out
             life = 3.0                                                # each set of co-ordinates is renewed while the other one shows
             a = self.age / life
@@ -285,19 +378,23 @@ class Air:
                 self.where[c] = self.rest + 13.0 * before
             fs, fh = np.empty_like(self.fs), np.empty_like(self.fh)
             busy = near(np.maximum(self.soot, self.heat * 1e-3), 0.002, 3)
+            self.blend = float(1 - blend)
             carry_fine(self.fs, self.fh, self.u, self.v, self.w, self.wind, wild, busy, self.tile, self.where, np.float32(1 - blend), self.fine, k, fs, fh)
             self.fs, self.fh = fs, fh
         self.u, self.v, self.w, self.soot, self.heat = u, v, w, soot, heat
         self.swell[:] = 0
-        s, q = source(self, self.x, self.y, self.z, self.t, dt)
-        self.soot += s
-        self.heat = np.maximum(self.heat, q)
+        s, q = source(self, *self.near_, self.t, dt)
+        self.soot[self.sub] += s
+        self.heat[self.sub] = np.maximum(self.heat[self.sub], q)
+        trail(self.soot, self.heat, self.corner, self.h, self.pieces, self.t, dt)
         fade = lambda a: a / np.cbrt(1 + 3 * cool * dt * (a / 900.0) ** 3) * (1 - 0.055 * dt)      # hot gas glows its heat away; the rest mixes
         self.heat = fade(self.heat).astype(np.float32)
         if self.fine > 1:
-            s, q = source(self, self.fx, self.fy, self.fz, self.t, dt, True)
-            self.fs += s
-            self.fh = fade(np.maximum(self.fh, q)).astype(np.float32)
+            s, q = source(self, *self.fnear, self.t, dt, True)
+            self.fs[self.fsub] += s
+            self.fh[self.fsub] = np.maximum(self.fh[self.fsub], q)
+            trail(self.fs, self.fh, self.corner, self.h / self.fine, self.pieces, self.t, dt)
+            self.fh = fade(self.fh).astype(np.float32)
             if thin:
                 self.fs *= 1 - thin * dt
         if thin:
@@ -308,8 +405,18 @@ class Air:
         self.press(dt)
         self.t += dt
 
-    def seen(self):
-        return (self.fs, self.fh, self.h / self.fine) if self.fine > 1 else (self.soot, self.heat, self.h)
+    def seen(self, up=1, across=8.0, solid=0.05, depth=0.7):
+        """(density, heat, corner, cell) as they are to be drawn: only the box that holds something, and `up` times finer with its creases cut."""
+        if self.fine == 1:
+            return self.soot, self.heat, self.corner, self.h
+        h = self.h / self.fine
+        on = np.argwhere(self.fs > solid * 0.02)
+        if up <= 1 or not len(on):
+            return self.fs, self.fh, self.corner, h
+        lo, hi = on.min(0), on.max(0) + 1
+        a, b = (np.empty((hi - lo) * int(up), np.float32) for _ in range(2))
+        skin(self.fs, self.fh, lo.astype(np.float64), self.where, self.tile2, self.blend, self.fine, int(up), across / self.h, solid, depth, a, b)
+        return a, b, self.corner + lo * h, h / int(up)
 
 
 @njit(parallel=True, cache=True)
@@ -354,55 +461,93 @@ def ball(x, y, z, at, r, soft=0.35):
     return np.clip((1 - d) / soft, 0, 1)
 
 
-def oil(cell, fine):
-    """A magazine goes up under the after deck. Then her oil burns on the water."""
-    a = Air((230, 150, 230), cell, wind=2.6, start=70, fine=fine, seed=5)
+POOLS = ((0, 0, 9), (9, 5, 6), (-8, -4, 6), (17, -5, 7), (4, -11, 5))
+
+
+def pools(x, y, z, t, burn, late, pools=POOLS):
+    """Oil alight on the water in several patches: (soot a second, heat). The patches drift a little down the wind."""
+    soot = heat = np.float32(0)
+    for n, (px, py, r) in enumerate(pools):
+        g = np.clip(t / 2.5 - n * 0.7, 0, 1) * burn if late else burn
+        if g <= 0:
+            continue
+        d = np.sqrt((x - px - (min(t * 0.12, 6) if late else 6)) ** 2 + (y - py) ** 2) / r
+        flat = np.clip((1 - d) / 0.4, 0, 1) * np.clip(1.6 - z / 2.2, 0, 1) * lumps(x, y, z, 5.0, t * 1.3, 60 + n) * g
+        soot = soot + flat * 1.25
+        heat = np.maximum(heat, np.clip(flat - 0.25, 0, 1.1) * 560)
+    return soot, heat
+
+
+def thrown(n=34, seed=26):
+    """Wreckage flung out of the magazine: for each piece where it starts, how fast, how big, how long it smokes."""
+    r = np.random.default_rng(seed)
+    out = []
+    for _ in range(n):
+        up, round_ = np.radians(r.uniform(28, 86)), r.uniform(0, 2 * pi)
+        v = r.uniform(26, 74)
+        out.append((r.uniform(-7, 7), r.uniform(-3, 3), v * np.cos(up) * np.cos(round_), v * np.cos(up) * np.sin(round_), v * np.sin(up), r.uniform(1.1, 2.5), r.uniform(0.9, 2.8), r.uniform(0.25, 0.6)))
+    return out
+
+
+def blast(cell, fine):
+    """A magazine goes up under the after deck. The flash is gone in half a second; what stays is dark smoke, thrown out in fingers by the pieces
+    that fly. Then her oil burns on the water."""
+    a = Air((230, 160, 230), cell, wind=2.6, start=80, fine=fine, seed=5, reach=((-32, -28, 0), (40, 28, 48)), pieces=thrown())
 
     def source(air, x, y, z, t, dt, only=False):
         soot = heat = np.float32(0)
-        if t < 0.55:                                                  # the blast: hot gas driven up and out in lobes
+        if t < 0.55:                                                  # hot gas driven up and out in lobes
             g = 1 - t / 0.55
             for n, (px, py, up, r) in enumerate(((0, 0, 9, 12), (-6, 3, 7, 8), (7, -2, 8, 9), (1, 5, 16, 9), (-3, -5, 20, 7))):
                 b = ball(x, y, z, (px, py, up * (0.6 + t)), r) * lumps(x, y, z, 9.0, t, 20 + n)
                 soot = np.maximum(soot, b * 1.4)
-                heat = np.maximum(heat, b * 2300 * (0.5 + 0.5 * g))
+                heat = np.maximum(heat, b * 2100 * g)
                 if not only:
-                    air.swell += (np.clip(b, 0, 1) * 6.5 * g).astype(np.float32)
+                    air.swell[air.sub] += (np.clip(b, 0, 1) * 6.5 * g).astype(np.float32)
             if not only:
                 push = ball(x, y, z, (0, 0, 9), 15) * 60 * g * lumps(x, y, z, 11.0, 0, 41)
-                air.w[:, :, 1:] += (push * dt * 4.5).astype(np.float32)
-            soot = soot * dt * 7
+                air.w[:, :, 1:][air.sub] += (push * dt * 4.5).astype(np.float32)
+            soot = soot * dt * 9
         burn = np.clip((t - 0.4) / 3.0, 0, 1)
-        if burn > 0:                                                  # pools of burning oil, drifting a little down the wind
-            for n, (px, py, r) in enumerate(((0, 0, 9), (9, 5, 6), (-8, -4, 6), (17, -5, 7), (4, -11, 5))):
-                g = np.clip(t / 2.5 - n * 0.7, 0, 1) * burn
-                if g <= 0:
-                    continue
-                d = np.sqrt((x - px - min(t * 0.12, 6)) ** 2 + (y - py) ** 2) / r
-                flat = np.clip((1 - d) / 0.4, 0, 1) * np.clip(1.6 - z / 2.2, 0, 1) * lumps(x, y, z, 5.0, t * 1.3, 60 + n) * g
-                soot = soot + flat * dt * 1.25
-                heat = np.maximum(heat, np.clip(flat - 0.25, 0, 1.1) * 560)
+        if burn > 0:
+            s, h = pools(x, y, z, t, burn, True)
+            soot, heat = soot + s * dt, np.maximum(heat, h)
         return np.asarray(soot, np.float32), np.asarray(heat, np.float32)
 
-    return a, source, dict(lift=1.0, weight=0.03, cool=0.9, thin=0.004)
+    return a, source, dict(lift=1.0, weight=0.05, cool=9.0, thin=0.004)
+
+
+def pall(cell, fine):
+    """Six minutes later: a wider fire, and smoke that has long been standing."""
+    a = Air((420, 230, 330), cell, wind=2.6, start=70, fine=fine, seed=6, reach=((-22, -28, 0), (66, 28, 6)))
+    wide = POOLS + ((26, 6, 9), (34, -8, 8), (14, 14, 6), (45, 2, 7))
+
+    def source(air, x, y, z, t, dt, only=False):
+        s, h = pools(x, y, z, t, float(np.clip(t / 3.0, 0, 1)), False, wide)
+        return np.asarray(s * dt, np.float32), np.asarray(h, np.float32)
+
+    return a, source, dict(lift=1.0, weight=0.02, cool=0.9, thin=0.002)
 
 
 def steam(cell, fine):
-    """A main bursts abaft the after funnel. The jet is fast and narrow, then white and slow."""
-    a = Air((130, 76, 100), cell, wind=2.6, start=34, fine=fine, seed=9)
+    """A main bursts abaft the after funnel. The jet is fast and narrow, then white and slow, and it comes out by more than one hole."""
+    a = Air((120, 72, 96), cell, wind=2.6, start=30, fine=fine, seed=9, keep=0.55, reach=((-9, -8, 0), (9, 8, 13)))
+    holes = (((0, 0, 6.0), 2.3, (2.0, 0.0, 34.0), 1.0), ((-3.4, 1.6, 5.0), 1.9, (-7.0, 11.0, 17.0), 0.8), ((2.6, -2.2, 4.6), 1.6, (6.0, -12.0, 12.0), 0.6))
 
     def source(air, x, y, z, t, dt, only=False):
-        g = np.clip(t / 0.5, 0, 1) * (0.86 + 0.14 * np.sin(t * 5.1) * np.sin(t * 2.3))
-        b = ball(x, y, z, (0, 0, 6.5), 3.0, 0.6) * lumps(x, y, z, 2.6, t * 2, 71) * g
-        c = ball(x, y, z, (-2.5, 1.0, 5.2), 2.4, 0.6) * lumps(x, y, z, 2.2, t * 2, 72) * g * 0.7
-        if not only:
-            push = (ball(x, y, z, (0, 0, 7), 2.8, 0.7) * 30 * g).astype(np.float32)
-            air.w[:, :, 1:] = np.maximum(air.w[:, :, 1:], push)
-            side = (ball(x, y, z, (-3.2, 1.5, 5.4), 2.2, 0.7) * 13 * g).astype(np.float32)
-            air.v[:, 1:, :] = np.maximum(air.v[:, 1:, :], side)
-        return np.asarray((b + c) * dt * 5.0, np.float32), np.asarray(np.clip(b + c, 0, 1) * 75, np.float32)
+        g = float(np.clip(t / 0.4, 0, 1))
+        total = np.float32(0)
+        for n, (at, r, v, much) in enumerate(holes):
+            beat = 0.8 + 0.35 * np.sin(t * (7.3 + n) + n) * np.sin(t * (2.9 + 0.7 * n))
+            b = ball(x, y, z, at, r, 0.6) * lumps(x, y, z, 2.2, t * 3, 71 + n) * g * much * beat
+            total = total + b
+            if not only:
+                k = np.clip(ball(x, y, z, at, r * 1.05, 0.7) * g * beat, 0, 1).astype(np.float32)
+                for part, speed in ((air.u[1:, :, :], v[0]), (air.v[:, 1:, :], v[1]), (air.w[:, :, 1:], v[2])):
+                    part[air.sub] += k * (speed - part[air.sub])
+        return np.asarray(total * dt * 26.0, np.float32), np.asarray(np.clip(total, 0, 1) * 85, np.float32)
 
-    return a, source, dict(lift=1.0, weight=0.01, cool=0.0, thin=0.10)
+    return a, source, dict(lift=1.0, weight=0.004, cool=0.0, thin=0.13)
 
 
 @njit(parallel=True, fastmath=True, cache=True)
@@ -508,7 +653,7 @@ def save(path, soot, heat, corner, h, floor):
     return len(on)
 
 
-def main(kind, folder, cell=2.0, until=30.0, fps=24, fine=2, seed=1, every=1, high=1.0, many=1_600_000):
+def main(kind, folder, cell=2.0, until=30.0, fps=24, fine=2, seed=1, every=1, high=1.0, many=1_600_000, skip=0.0, up=2, across=0.0, depth=0.0):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     began = time.time()
@@ -525,21 +670,36 @@ def main(kind, folder, cell=2.0, until=30.0, fps=24, fine=2, seed=1, every=1, hi
                 save(folder / f"{f:04d}.npz", a, np.zeros_like(a), corner, cell, 0.05)
         print(kind, int(until * fps), "pictures", round(time.time() - began), "s")
         return
-    air, source, rest = dict(oil=oil, steam=steam)[kind](cell, fine)
+    air, source, rest = dict(blast=blast, pall=pall, steam=steam)[kind](cell, fine)
     f = 0
     while f < until * fps:
         now = f / fps
         while air.t < now - 1e-6:
             fast = max(np.abs(air.u).max(), np.abs(air.w).max(), np.abs(air.v).max(), 4.0)
             air.step(min(now - air.t, 3.2 * air.h / fast), source, **rest)
-        if f % every == 0:
-            a, b, h = air.seen()
-            save(folder / f"{f:04d}.npz", a, b, air.corner, h, 0.004)
+        k = f - round(skip * fps)
+        if k >= 0 and k % every == 0:
+            look = dict(blast=(9.0, 0.05, 0.72), pall=(9.0, 0.05, 0.66), steam=(3.4, 0.10, 0.55))[kind]
+            a, b, corner, h = air.seen(up, across or look[0], look[1], depth or look[2])
+            save(folder / f"{k:04d}.npz", a, b, corner, h, 0.004)
         if f % 24 == 0:
             print(kind, f / fps, "s, top", round(float(air.w.max()), 1), "m/s,", round(time.time() - began), "s of work", flush=True)
         f += 1
 
 
-if __name__ == "__main__":
+# What the film needs: the settings of the finished clouds. columns 1 minute each on a fast desktop, steam and blast about 10, pall about an hour.
+FINISHED = dict(
+    column0=("column", dict(cell=0.5, until=8.5, seed=1, high=1.0, many=4_000_000)), column1=("column", dict(cell=0.5, until=8.5, seed=2, high=1.15, many=4_000_000)),
+    column2=("column", dict(cell=0.5, until=8.5, seed=3, high=0.9, many=4_000_000)), column3=("column", dict(cell=0.5, until=8.5, seed=4, high=1.05, many=4_000_000)),
+    steam=("steam", dict(cell=0.9, until=11.0)), blast=("blast", dict(cell=1.5, until=8.5)), pall=("pall", dict(cell=2.0, until=53.0, skip=40.0)))
+
+
+if __name__ == "__main__" and sys.argv[1] == "finished":
+    for name in sys.argv[3:] or FINISHED:
+        kind, how = FINISHED[name]
+        if not (Path(sys.argv[2]) / name / "done").exists():
+            main(kind, Path(sys.argv[2]) / name, **how)
+            (Path(sys.argv[2]) / name / "done").touch()
+elif __name__ == "__main__":
     opts = {k: float(v) if "." in v else int(v) for k, v in (a.split("=") for a in sys.argv[3:])}
     main(sys.argv[1], sys.argv[2], **opts)

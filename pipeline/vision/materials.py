@@ -243,50 +243,64 @@ def stone(name, hexa, dark, rough=0.86, scale=1.0):
     return t.mat
 
 
-def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21):
-    """Field stones of many sizes laid in pale mortar, brought nearly flush."""
+def rubble(name="Rubble wall", hexes=("a6977d", "8f8069", "b9ab90", "776a58", "9c8466", "665a4b"), mortar="cbbfa7", size=0.21, kind="wide_rubble"):
+    """Real masonry: a scanned wall, widened by quilt.py so that it does not repeat, in the colours of this stone and this mortar. kind
+    "wide_rubble" is field stone in mortar brought nearly flush, "wide_incerta" is split stone fitted together, with sunk joints. size is
+    the breadth of a common stone in metres. The picture runs along each wall, whichever way the wall faces."""
+    if not (ASSETS / kind).exists():
+        raise SystemExit(f"{kind} is missing. Run fetch.py again: it now makes two wide sheets of masonry.")
     t = Tree(name)
-    at = t.place(1.0)
-    bend = t.noise(at, 3.0, 3, 0.5)
-    push = t.add("ShaderNodeVectorMath")
-    push.operation = "MULTIPLY_ADD"
-    t.link(bend, push.inputs[0], 1)
-    push.inputs[1].default_value = (0.24, 0.24, 0.10)
-    t.links.new(at.outputs[0] if hasattr(at, "outputs") else at, push.inputs[2])
-    squash = t.add("ShaderNodeMapping")
-    squash.inputs["Scale"].default_value = (1 / size, 1 / size, 1.45 / size)
-    t.links.new(push.outputs[0], squash.inputs[0])
-    cell, gap = t.add("ShaderNodeTexVoronoi"), t.add("ShaderNodeTexVoronoi")
-    gap.feature = "DISTANCE_TO_EDGE"
-    for n in (cell, gap):
-        n.inputs["Scale"].default_value = 1.0
-        n.inputs["Randomness"].default_value = 0.95
-        t.links.new(squash.outputs[0], n.inputs["Vector"])
-    pick = t.add("ShaderNodeValToRGB")
-    pick.color_ramp.interpolation = "CONSTANT"
-    while len(pick.color_ramp.elements) < len(hexes):
-        pick.color_ramp.elements.new(0.5)
-    for k, (e, h) in enumerate(zip(pick.color_ramp.elements, hexes)):
-        e.position, e.color = k / len(hexes), srgb(h)
-    split = t.add("ShaderNodeSeparateColor")
-    t.links.new(cell.outputs["Color"], split.inputs[0])
-    t.links.new(split.outputs[0], pick.inputs[0])
-    fine = t.noise(at, 28, 6, 0.65)
-    joint = t.ramp(gap.outputs["Distance"], 0.05, 0.16)
-    tone = t.mix(pick.outputs[0], srgb("6f6353"), t.ramp(fine.outputs[0], 0.45, 0.95))
-    colour = t.mix(srgb(mortar), tone, joint)
+    at = t.place()
+    # Along the wall, and up. The way along is the level line in the face itself.
+    geo, turn = t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeVectorTransform", vector_type="NORMAL", convert_from="WORLD", convert_to="OBJECT")
+    t.links.new(geo.outputs["True Normal"], turn.inputs[0])
+    n = t.add("ShaderNodeSeparateXYZ")
+    t.links.new(turn.outputs[0], n.inputs[0])
+    level = t.add("ShaderNodeCombineXYZ")
+    minus = t.add("ShaderNodeMath", operation="MULTIPLY")
+    minus.inputs[1].default_value = -1.0
+    t.links.new(n.outputs["Y"], minus.inputs[0])
+    t.links.new(minus.outputs[0], level.inputs["X"])
+    t.links.new(n.outputs["X"], level.inputs["Y"])
+    unit, along = t.add("ShaderNodeVectorMath", operation="NORMALIZE"), t.add("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    t.links.new(level.outputs[0], unit.inputs[0])
+    t.links.new(unit.outputs[0], along.inputs[0])
+    t.link(at, along.inputs[1])
+    xyz, wall = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeCombineXYZ")
+    t.link(at, xyz.inputs[0])
+    t.links.new(along.outputs["Value"], wall.inputs["X"])
+    t.links.new(xyz.outputs["Z"], wall.inputs["Y"])
+    steep, lying = t.add("ShaderNodeMath", operation="ABSOLUTE"), t.add("ShaderNodeMath", operation="GREATER_THAN")
+    t.links.new(n.outputs["Z"], steep.inputs[0])
+    t.links.new(steep.outputs[0], lying.inputs[0])
+    lying.inputs[1].default_value = 0.75
+    where = t.add("ShaderNodeMix", data_type="VECTOR")
+    t.links.new(lying.outputs[0], where.inputs["Factor"])
+    vectors = [s for s in where.inputs if s.type == "VECTOR"]
+    t.links.new(wall.outputs[0], vectors[-2])
+    t.link(at, vectors[-1])
+    fit = t.add("ShaderNodeMapping")
+    fit.inputs["Scale"].default_value = (0.24 / size / 4.0,) * 3
+    t.links.new(next(s for s in where.outputs if s.type == "VECTOR"), fit.inputs[0])
+    out = []
+    for key in ("diff", "rough", "disp"):
+        im = bpy.data.images.load(str(next((ASSETS / kind).glob(key + ".*"))), check_existing=True)
+        im.colorspace_settings.name = "sRGB" if key == "diff" else "Non-Color"
+        pic = t.add("ShaderNodeTexImage", interpolation="Cubic")
+        pic.image = im
+        t.links.new(fit.outputs[0], pic.inputs[0])
+        out.append(pic.outputs[0])
+    diff, ro, disp = out
+    mean = np.mean([srgb(h)[:3] for h in hexes], axis=0) * 0.72 + np.array(srgb(mortar)[:3]) * 0.28
+    colour = t.tinted(kind, (*mean, 1.0), 0.95 if kind == "wide_rubble" else 0.42, diff)
+    # Damp and dust: darker and greener low down in patches, paler where the rain has washed.
+    wide = t.noise(at, 0.45, 6, 0.62)
+    colour = t.mix(colour, t.mix((0.80, 0.79, 0.75, 1), (1.10, 1.09, 1.07, 1), t.ramp(wide.outputs[0], 0.32, 0.68)), 1.0, "MULTIPLY")
     s = t.shader(None, 0.9)
     t.links.new(colour, s.inputs["Base Color"])
-    bump = t.add("ShaderNodeBump")
-    bump.inputs["Distance"].default_value = 0.022
-    bump.inputs["Strength"].default_value = 0.9
-    total = t.add("ShaderNodeMath")
-    total.operation = "MULTIPLY_ADD"
-    t.links.new(fine.outputs[0], total.inputs[0])
-    total.inputs[1].default_value = 0.25
-    t.links.new(joint, total.inputs[2])
-    t.links.new(total.outputs[0], bump.inputs["Height"])
-    t.links.new(bump.outputs[0], s.inputs["Normal"])
+    t.links.new(ro, s.inputs["Roughness"])
+    fine = t.noise(at, 90, 5, 0.7)
+    t.link(t.bump(fine.outputs[0], 0.35, 0.002, t.bump(disp, 1.0, 0.035 * size / 0.24)), s.inputs["Normal"])
     return t.mat
 
 

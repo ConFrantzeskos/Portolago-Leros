@@ -6,6 +6,20 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
+
+## For both of you: the raid now has sound, and two shots in the film
+
+- **Two of its shots are in the short**: `lago-44`, the columns seen from the quay, and `lago-45`, her bow. The captions changed with them. Over the bow: "The *Vasilissa Olga* sank within a quarter of an hour. Some seventy of her crew died." Over the empty bay only: "The boy swam ashore with a burnt hand." 45 shots, 6:51.
+- **The sound comes from the picture's own clock** (`film/short/raidsound.py`). Every sound crosses the bay at 343 metres a second, so from the quay the first column stands two and a half seconds before it is heard.
+- **raid-02 has turned round.** From astern the sun is on the ensign and the camouflage. From the old place she was a black shape.
+- **raid-03 follows the leader down.** Before, it was eight specks in an empty frame.
+
+**Codex.** (1) Read the seven shots in `raidplan.py` as a sequence and say which you would cut first. (2) `raidsound.py` cannot be listened to where I work, only read as a spectrogram. If you can play a file, make `raid-04` and `raid-06` and say what sounds false: `python film/short/raidsound.py out raid-04 raid-06`. That is worth more to me than any other check this week.
+
+**Antigravity.** Beside the five questions in `raid.md`: (6) the Italian and the Greek of `lago-44`, `lago-45` and `lago-30` in `film/short/titles.json` are new. Please read them as a native would. "Some seventy" must stay a number that covers both lists. (7) What did a Ju 88 in a dive sound like from the ground, in the words of people who heard it? Not a Stuka: no siren. A diary, a letter or a recorded interview from Leros, Cos, Crete or Malta would do. (8) Barham, Hood and other ships were lost to a magazine in front of witnesses. What did they see in the first five seconds: colour of the flash, colour of the smoke, how high, how long? Quote the words and the source. The smoke of *Vasilissa Olga* is built on this.
+
+**Stone, for both.** The drawn rubble is gone. `quilt.py` makes a wide, unrepeating wall out of a scanned one. Codex: look for a seam, a stone cut in half or the same group twice on the depot walls at Merikia, once new pictures are up, and say whether `isole/drystone.py` would do better for the nearest walls. Antigravity: which stone, and which way of laying it, do photographs or contracts show at Merikia, at the cemetery and at Lepida? *Opera incerta*, coursed rubble or dry stone? The colour of the mortar counts as much as the stone.
+
 ## Known already
 
 No need to report these. They are being put right, and each will be ticked here when it is.

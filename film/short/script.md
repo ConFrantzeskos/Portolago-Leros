@@ -1,6 +1,6 @@
 # Portolago
 
-*A short film about Portolago, now Lakki, on Leros. 6:31, 43 shots, 24 fps, 1920 × 1080. Italian, Greek and English captions, no voice.*
+*A short film about Portolago, now Lakki, on Leros. 6:51, 45 shots, 24 fps, 1920 × 1080. Italian, Greek and English captions, no voice.*
 
 ## Treatment
 
@@ -254,108 +254,124 @@ Hour: 8:24. Lens: 50 mm.
 Caption, 4:14 to 4:21: *A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.*  
 Facts: F83
 
-### 30 · 4:21 · 10 s
+### 44 · 4:21 · 9 s
+
+The two destroyers at their buoys, from the town quay. Columns of water stand up round them, and the sound comes two seconds later.  
+Hour: 9:00. Lens: 50 mm.
+  
+Caption, 4:22 to 4:27: *Sunday, 26 September 1943.*  
+Facts: F33
+
+### 45 · 4:30 · 11 s
+
+Her bow, upright in the water, and the water closing.  
+Hour: 9:12. Lens: 100 mm.
+  
+Caption, 4:31 to 4:38: *The Vasilissa Olga sank within a quarter of an hour. Some seventy of her crew died.*  
+Facts: F116 F122
+
+### 30 · 4:41 · 10 s
 
 The bay of the first shot, later that morning, with nothing on it.  
 Hour: 10:30. Lens: 35 mm.
   
-Caption, 4:23 to 4:29: *26 September 1943. The ship sank. He swam ashore with a burnt hand.*  
-Facts: F33 F83
+Caption, 4:44 to 4:49: *The boy swam ashore with a burnt hand.*  
+Facts: F83
 
-### 31 · 4:31 · 9 s
+### 31 · 4:51 · 9 s
 
 A corridor in the naval hospital.  
 Hour: 14:48. Lens: 24 mm.
   
-Caption, 4:32 to 4:39: *That autumn, after the hospital was bombed, the wounded were moved into a tunnel.*  
+Caption, 4:52 to 4:59: *That autumn, after the hospital was bombed, the wounded were moved into a tunnel.*  
 Facts: F84
 
-### 32 · 4:39 · 9 s
+### 32 · 4:59 · 9 s
 
 From the tower, the ridge beyond the town.  
 Hour: 7:30. Lens: 35 mm. Dissolve, 1.0 s.
   
-Caption, 4:40 to 4:47: *12 November. German troops landed at dawn. The parachutists came later that day.*  
+Caption, 5:00 to 5:07: *12 November. German troops landed at dawn. The parachutists came later that day.*  
 Facts: F85
 
-### 34 · 4:48 · 8 s
+### 34 · 5:08 · 8 s
 
 THE FIXED FRAME. Wire across the gate, a broken crate, dead leaves. November 1943.  
 Hour: 15:36. Lens: 27 mm.
   
-Caption, 4:49 to 4:54: *16 November 1943. The garrison surrendered.*  
+Caption, 5:09 to 5:14: *16 November 1943. The garrison surrendered.*  
 Facts: F85
 
-### 33 · 4:55 · 9 s
+### 33 · 5:15 · 9 s
 
 The barracks as the sun clears the ridge. A flag comes down.  
 Hour: 7:42. Lens: 60 mm. Dissolve, 1.0 s.
   
-Caption, 4:56 to 5:03: *At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.*  
+Caption, 5:16 to 5:23: *At dawn next day, sailors climbed onto a barracks roof to haul down the Italian flag.*  
 Facts: F86
 
-### 35 · 5:03 · 9 s
+### 35 · 5:23 · 9 s
 
 A loaf in a cloth on a wall.  
 Hour: 15:12. Lens: 50 mm. Dissolve, 1.0 s.
   
-Caption, 5:04 to 5:11: *Italian prisoners recalled about five days without rations. Islanders brought them food.*  
+Caption, 5:24 to 5:31: *Italian prisoners recalled about five days without rations. Islanders brought them food.*  
 Facts: F88
 
-### 36 · 5:11 · 9 s
+### 36 · 5:31 · 9 s
 
 The town hall with its seaward wing, and then without it.  
 Hour: 15:36. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:12 to 5:18: *The seaward wing of the town hall was never rebuilt.*  
+Caption, 5:32 to 5:38: *The seaward wing of the town hall was never rebuilt.*  
 Facts: F36
 
-### 37 · 5:20 · 8 s
+### 37 · 5:40 · 8 s
 
 THE FIXED FRAME. Oranges, a lady's bicycle, a red ball. 1948.  
 Hour: 11:54. Lens: 27 mm. Comes up from black.
   
-Caption, 5:21 to 5:28: *7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.*  
+Caption, 5:41 to 5:48: *7 March 1948. The Dodecanese celebrated union with Greece. Portolago is now called Lakki.*  
 Facts: F41 F42
 
-### 38 · 5:27 · 11 s
+### 38 · 5:47 · 11 s
 
 The tiled passage of the Caserma Regina, with the morning coming in through the open doors.  
 Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:28 to 5:35: *According to a local history site, the Caserma Regina has housed people continuously since 1936.*  
+Caption, 5:48 to 5:55: *According to a local history site, the Caserma Regina has housed people continuously since 1936.*  
 Facts: F119
 
-### 39 · 5:37 · 9 s
+### 39 · 5:57 · 9 s
 
 An empty plot, then the school that was never built, standing on it.  
 Hour: 17:12. Lens: 26 mm. Dissolve, 1.2 s.
   
-Caption, 5:38 to 5:45: *The secondary school stayed on paper. Its classes met above the market.*  
+Caption, 5:58 to 6:05: *The secondary school stayed on paper. Its classes met above the market.*  
 Facts: F58
 
-### 40 · 5:45 · 9 s
+### 40 · 6:05 · 9 s
 
 The hotel and the cinema at dusk, lit.  
 Hour: 18:27. Lens: 28 mm. Dissolve, 1.0 s.
   
-Caption, 5:46 to 5:53: *The cinema has been restored. In 2026 the local press reported that the hotel had passed to the municipality.*  
+Caption, 6:06 to 6:13: *The cinema has been restored. In 2026 the local press reported that the hotel had passed to the municipality.*  
 Facts: F63 F67
 
-### 41 · 5:54 · 17 s
+### 41 · 6:14 · 17 s
 
 The round court of the school from above, empty. The camera climbs until the town and the bay are in the picture.  
 Hour: 13:18. Lens: 20 mm. Comes up from black.
   
-Caption, 5:56 to 6:02: *In the school court, children learn Greek dances.*  
+Caption, 6:16 to 6:22: *In the school court, children learn Greek dances.*  
 Facts: F62
 
-### 42 · 6:10 · 11 s
+### 42 · 6:30 · 11 s
 
 The bay of the first shot at night.  
 Hour: 19:06. Lens: 35 mm. Dissolve, 1.5 s.
 
-### End · 6:21 · 10 s
+### End · 6:41 · 10 s
 
 Black.  
 *Rebuilt from plans and photographs. What stands in the streets is imagined.*  

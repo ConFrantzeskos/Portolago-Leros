@@ -201,7 +201,7 @@ def jobs(words, table, sites, samples):
         elif word == "film":
             for s in lago.FILM:
                 n = s["shot"]
-                if n in table and n not in SCENES:
+                if n in table and n not in SCENES and "of" not in s:            # a shot "of" the raid is cut from raid.py's pictures
                     yield "key", n, None, 2400 if table[n]["count"] == 1 else 2240, samples
         elif word == "alive":
             yield "alive", "", None, 1920, samples

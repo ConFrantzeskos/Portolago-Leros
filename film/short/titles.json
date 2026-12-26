@@ -281,16 +281,38 @@
    "el": "Ένα αγόρι εννέα χρονών θυμόταν πως πήγε βασιλικό στο αντιτορπιλικό «Βασίλισσα Όλγα», για τη σημαία του."
   },
   {
-   "shot": "lago-30",
-   "start": 2,
-   "end": 8,
+   "shot": "lago-44",
+   "start": 1.0,
+   "end": 5.5,
    "facts": [
-    "F33",
+    "F33"
+   ],
+   "en": "Sunday, 26 September 1943.",
+   "it": "Domenica 26 settembre 1943.",
+   "el": "Κυριακή, 26 Σεπτεμβρίου 1943."
+  },
+  {
+   "shot": "lago-45",
+   "start": 1.2,
+   "end": 8.2,
+   "facts": [
+    "F116",
+    "F122"
+   ],
+   "en": "The Vasilissa Olga sank within a quarter of an hour. Some seventy of her crew died.",
+   "it": "La Vasilissa Olga affondò in un quarto d’ora. Morirono circa settanta uomini dell’equipaggio.",
+   "el": "Το «Βασίλισσα Όλγα» βυθίστηκε μέσα σε ένα τέταρτο. Χάθηκαν περίπου εβδομήντα από το πλήρωμα."
+  },
+  {
+   "shot": "lago-30",
+   "start": 2.6,
+   "end": 7.6,
+   "facts": [
     "F83"
    ],
-   "en": "26 September 1943. The ship sank. He swam ashore with a burnt hand.",
-   "it": "26 settembre 1943. La nave affondò. Il bambino raggiunse la riva a nuoto con una mano bruciata.",
-   "el": "26 Σεπτεμβρίου 1943. Το πλοίο βυθίστηκε. Εκείνος βγήκε κολυμπώντας, με καμένο χέρι."
+   "en": "The boy swam ashore with a burnt hand.",
+   "it": "Il bambino raggiunse la riva a nuoto con una mano bruciata.",
+   "el": "Το αγόρι βγήκε στη στεριά κολυμπώντας, με καμένο χέρι."
   },
   {
    "shot": "lago-31",

@@ -1,6 +1,6 @@
 """The raid of Sunday 26 September 1943, on one clock.
 
-"$BLENDER" -b -P raid.py -- <town.blend> <folder> [shot ...] [width=1920 samples=96 step=1 clouds=<folder>]
+"$BLENDER" -b -P raid.py -- <town.blend> <folder> [shot ...] [width=1920 samples=96 step=1 clouds=<folder> ffmpeg=<path>]
 
 T = 0 is the first bomb in the water: just after nine by the island's clock, shortly before ten by the Greek ship's, 9.0 by the sun.
 
@@ -12,9 +12,9 @@ Inferred: the exact berths, the headings (the bombing came from her port side, s
 where each near miss fell, the number of columns, the shape of the smoke. No emblem, number or unit is shown, and no person.
 """
 
+import shutil
 import sys
-from functools import cache
-from math import atan2, cos, exp, pi, radians, sin, sqrt
+from math import cos, exp, pi, radians, sin
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,59 +26,11 @@ from mathutils import Matrix, Vector
 import bombers
 import destroyers
 import volumes
-
-DAY, HOUR, SEA = "1943-09-26", 9.0, -0.4
-OLGA, INTREPID = (2440.0, -4720.0), (2690.0, -4700.0)                # near the middle of the bay
-HEAD = 135.0                                                         # both bows to the north-west, as an angle from the grid's x axis
-WIND = -45.0                                                         # and the smoke goes the other way
-COURSE = 30.0                                                        # the aircraft fly up the bay, bearing 060
-THIRD = 420.0                                                        # the third wave
-BOW = 780.0                                                          # when the bow goes
-G = 9.81
-
-# Where each stick of the first wave falls: seconds, metres ahead of the ship's middle and to port, which ship. None = the hit on Intrepid.
-FIRST = [(0.0, 62, 34, "olga"), (1.9, -20, 58, "olga"), (4.4, -9, 0, "intrepid"), (6.0, 14, -46, "olga"), (8.3, 70, 52, "intrepid"), (10.1, -66, 26, "olga"), (12.6, 38, -72, "olga"), (14.9, -58, -44, "intrepid")]
-LAST = [(-7.5, 58, 48, "olga"), (-4.9, 24, -52, "olga"), (-2.2, -6, 41, "olga"), (0.0, -26, 0, "olga"), (3.4, -64, 66, "olga")]
+from raidplan import BOW, DAY, FIRST, HEAD, HOUR, INTREPID, OLGA, SEA, SHOTS, THIRD, WIND, dive, lying, row, strikes
 
 
 def berth(ship):
     return Matrix.Translation((*(OLGA if ship == "olga" else INTREPID), SEA)) @ Matrix.Rotation(radians(HEAD), 4, "Z")
-
-
-@cache
-def dive(angle=52.0, high=1500.0, release=350.0, turn=0.0, away=None):
-    """One aircraft's path in its own plane: rows of time, metres along, height, climb angle, bank, heading. Time 0 and place 0 are where its bomb strikes.
-
-    turn = degrees a second to the left once it is climbing. It pulls out at about four g."""
-    dt, v, s, y, z, g, h, bank = 1 / 120, 112.0, 0.0, 0.0, high, 0.0, 0.0, 0.0
-    rows, t, phase, drop = [], 0.0, 0, None
-    while t < 60:
-        if phase == 0 and t > 14:
-            phase = 1
-        if phase == 1:                                                # over the top and down
-            g = max(g - radians(11.5) * dt * min(1, (t - 14) / 0.8), -radians(angle))
-        if phase == 1 and z < release and drop is None:
-            drop, phase = (t, s, z, v * cos(g), v * sin(g)), 2
-            pulled = t
-        if phase == 2:
-            rate = 3.6 * G / v * min(1, (t - pulled) / 0.7)
-            g = min(g + rate * dt, radians(9))
-            if g > radians(-6):
-                phase = 3
-        if phase == 3:
-            g = min(g + radians(4) * dt, radians(9))
-            bank += (radians(38 if turn > 0 else -38 if turn < 0 else 0) - bank) * dt * 1.4
-            h += radians(turn) * dt * min(1, abs(bank) / radians(38) if turn else 0)
-        v += (-G * sin(g) * 0.55 - (v - 112) * 0.012) * dt
-        s, y, z, t = s + v * cos(g) * cos(h) * dt, y + v * cos(g) * sin(h) * dt, z + v * sin(g) * dt, t + dt
-        rows.append((t, s, y, z, g, bank, h))
-    t0, s0, z0, vs, vz = drop
-    fall = (vz + sqrt(vz * vz + 2 * G * z0)) / G                      # the bomb, without drag: it falls for two seconds or so
-    a = np.array(rows)
-    a[:, 0] -= t0 + fall
-    a[:, 1] -= s0 + vs * fall
-    bomb = np.array([(k - fall, s0 + vs * k - s0 - vs * fall, 0.0, z0 + vz * k - G * k * k / 2, atan2(vz - G * k, vs), 0.0, 0.0) for k in np.linspace(0, fall, 40)])
-    return a, bomb
 
 
 def flight(row, target, course):
@@ -86,38 +38,6 @@ def flight(row, target, course):
     _, s, y, z, g, bank, h = row
     turn = Matrix.Rotation(radians(course), 4, "Z")
     return Matrix.Translation((*target, SEA)) @ turn @ Matrix.Translation((s, y, z)) @ Matrix.Rotation(h, 4, "Z") @ Matrix.Rotation(-g, 4, "Y") @ Matrix.Rotation(-bank, 4, "X")
-
-
-def strikes():
-    """Every bomb: when, where in the grid, and what it does."""
-    out = []
-    r = np.random.default_rng(1943)
-    for base, wave in ((0.0, FIRST), (THIRD, LAST)):
-        for n, (t, ahead, port, ship) in enumerate(wave):
-            p = berth(ship) @ Vector((ahead, port, 0))
-            hit = port == 0
-            side = Vector((cos(radians(COURSE + 90)), sin(radians(COURSE + 90)), 0))
-            course = COURSE + r.uniform(-7, 7)
-            out.append(dict(t=base + t, at=(p.x, p.y), ship=ship, hit=hit, course=course, turn=r.choice([0, 0, 3.5, -4.0]), angle=r.uniform(48, 56), size=r.uniform(0.85, 1.2)))
-            if not hit:                                               # the second bomb of the pair
-                q = p + side * r.uniform(-14, 14) + Vector((cos(radians(course)), sin(radians(course)), 0)) * r.uniform(16, 26)
-                out.append(dict(t=base + t + 0.16, at=(q.x, q.y), ship=ship, hit=False, course=None, size=r.uniform(0.8, 1.1)))
-    return out
-
-
-def lying(T):
-    """How the two parts of Vasilissa Olga lie after the magazine: (pitch, list, depth) of the fore part, then of the after part, in degrees and metres.
-
-    On record: the stern went at once, the fore part listed to starboard, stood on its broken end and was gone about thirteen minutes after the
-    first bombs. The curve between those moments is inferred."""
-    k = T - THIRD
-    ease = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(min(max((x - a) / (b - a), 0.0), 1.0))
-    settle = 1 - exp(-max(k, 0) / 55.0)
-    rock = 2.2 * exp(-max(k, 0) / 9.0) * sin(2 * pi * max(k, 0) / 6.5)
-    late = T - BOW
-    fore = (5.5 * settle + 52 * ease(-26, 4, late) + 24 * ease(4, 15, late), 13 * settle + rock + 9 * ease(-60, -8, late), 1.3 * settle + 3.0 * ease(-26, 4, late) + 62 * ease(3, 21, late) ** 1.35)
-    aft = (24 * ease(0, 26, k) + rock * 0.5, 30 * ease(2, 24, k), 0.6 * ease(0, 3, k) + 30 * ease(5, 44, k))
-    return fore, aft
 
 
 # ---------------------------------------------------------------- things that move
@@ -219,10 +139,15 @@ def foam():
 
 
 class Raid:
-    """Everything that moves in the raid, put into a scene. at(T) sets it to a moment; frames(start) sets keys so that things blur as they move."""
+    """Everything that moves in the raid, put into a scene. at(T) sets it to a moment. With blur, what flies or falls is keyed from that moment to the next
+    picture, so that the shutter sees it move."""
 
-    def __init__(self, scene, clouds, fps=24):
-        self.scene, self.clouds, self.fps = scene, Path(clouds), fps
+    def __init__(self, scene, clouds, fps=24, blur=False):
+        self.scene, self.clouds, self.fps, self.blur = scene, Path(clouds), fps, blur
+        if blur:                                                      # half a picture's time, from the moment itself
+            bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
+            scene.render.use_motion_blur, scene.render.motion_blur_shutter, scene.render.motion_blur_position = True, 0.5, "START"
+            scene.frame_set(0)
         self.group = bpy.data.collections.new("Raid")
         scene.collection.children.link(self.group)
         put = self.put
@@ -280,7 +205,24 @@ class Raid:
         self.cloud("steam", "steam", FIRST[2][0], tuple(p))
         p = berth("olga") @ Vector((-26.0, 0.0, 0))
         self.cloud("blast", "oil", THIRD, tuple(p))
-        self.cloud("smoke", "oil", THIRD + 60, tuple(p))
+        for ahead, port, name, size, late in ((-31.0, 3.5, "column1", 1.15, 0.05), (-19.0, -4.5, "column3", 0.8, 0.09), (-40.0, -2.0, "column2", 0.9, 0.14)):       # the water it flings up round her stern
+            self.cloud(name, "column", THIRD + late, tuple(berth("olga") @ Vector((ahead, port, 0))), size=size)
+        self.cloud("pall", "oil", BOW, tuple(p))
+
+    def fly(self, o, path, k, at, course):
+        """Put a thing on its path at its own second k, and with blur give it a key there and one at the next picture."""
+        place = lambda k: flight([np.interp(k, path[:, 0], path[:, c]) for c in range(7)], at, course)
+        if not self.blur:
+            o.matrix_world = place(k)
+            return
+        o.rotation_mode, last = "QUATERNION", None
+        for frame in (0, 1):
+            where, turn, _ = place(k + frame / self.fps).decompose()
+            if last is not None:
+                turn.make_compatible(last)
+            o.location, o.rotation_quaternion, last = where, turn, turn
+            o.keyframe_insert("location", frame=frame)
+            o.keyframe_insert("rotation_quaternion", frame=frame)
 
     def at(self, T):
         """Set the scene to a moment of the raid. Things that are not there yet are hidden."""
@@ -289,13 +231,13 @@ class Raid:
             on = path[0, 0] < k < path[-1, 0]
             o.hide_render = o.hide_viewport = not on
             if on:
-                o.matrix_world = flight([np.interp(k, path[:, 0], path[:, c]) for c in range(7)], s["at"], s["course"])
+                self.fly(o, path, k, s["at"], s["course"])
         for o, s, path, lead in self.bombs:
             k = T - s["t"]
             on = path[0, 0] < k < 0
             o.hide_render = o.hide_viewport = not on
             if on:
-                o.matrix_world = flight([np.interp(k, path[:, 0], path[:, c]) for c in range(7)], s["at"], lead)
+                self.fly(o, path, k, s["at"], lead)
         for o, s in self.spots:
             k = T - s["t"]
             on = 0.1 < k < 150
@@ -333,47 +275,53 @@ class Raid:
         o = v["object"]
         o.hide_render = o.hide_viewport = not on
         if on:
-            o.data.filepath = str(volumes.write(files[k]))
+            now = volumes.write(files[k])
+            o.data.filepath = str(now)
+            if v.get("last") not in (None, now):                      # a run of these would fill the disk
+                v["last"].unlink(missing_ok=True)
+            v["last"] = now
 
 
-# ---------------------------------------------------------------- the shots
+def clip(folder, q, out, tool="ffmpeg", skip=0.0):
+    """Join a shot's pictures at one exposure, as the rest of the film is joined. skip = seconds left off its beginning."""
+    import subprocess
 
-# start = raid time at the first picture. Cameras stand in the grid. The town file is needed for all of them.
-SHOTS = [
-    dict(shot="raid-01", start=-900.0, seconds=11, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 9.0), 40)], text=[(1.2, 6.2, "Sunday, 26 September 1943."), (6.6, 10.6, "The feast of Saint John the Theologian.")]),
-    dict(shot="raid-02", start=-840.0, seconds=11, keys=[(0, (2474.0, -4662.0, 0.9), (2446.0, -4716.0, 5.0), 32), (11, (2461.0, -4649.0, 0.9), (2433.0, -4703.0, 5.0), 32)], text=[(1.0, 10.0, "Two destroyers had come in at seven, the Greek Vasilissa Olga and the British Intrepid.")]),
-    dict(shot="raid-03", start=-13.0, seconds=9, keys=[(0, (2806.0, -3951.5, 3.2), (1560.0, -5180.0, 1330.0), 135)], text=[(3.5, 8.0, "Nobody sounded an alarm.")]),
-    dict(shot="raid-04", start=-4.0, seconds=14, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)]),
-    dict(shot="raid-05", start=6.4, seconds=8, keys=[(0, (2716.0, -4585.0, 2.4), (2686.0, -4700.0, 15.0), 35)], text=[(1.5, 7.5, "One bomb opened Intrepid’s boiler room. Her steam could be heard all over the bay.")]),
-    dict(shot="raid-06", start=THIRD - 5.0, seconds=13, keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)]),
-    dict(shot="raid-07", start=BOW, seconds=12, keys=[(0, (2412.0, -4290.0, 3.4), (2448.0, -4712.0, 14.0), 100)], text=[(1.5, 10.5, "Her bow stood up out of the water, and went.")]),
-]
+    import develop
+    import shoot
 
-
-def row(spec, t):
-    """Camera place, aim and lens at a second of the shot."""
-    k = spec["keys"]
-    if len(k) == 1:
-        return k[0][1], k[0][2], k[0][3]
-    T = [q[0] for q in k]
-    mix = lambda i: tuple(float(np.interp(t, T, [q[i][c] for q in k])) for c in range(3))
-    return mix(1), mix(2), float(np.interp(t, T, [q[3] for q in k]))
+    wanted = [folder / f"{f:04d}.exr" for f in range(round(skip * 24), round((skip + q["seconds"]) * 24))]
+    files = [f for f in wanted if f.exists()]
+    if len(files) < len(wanted):
+        print("NOT YET", q["shot"], len(files), "of", len(wanted), "pictures", flush=True)
+        return
+    metered = [develop.meter(shoot.read(str(files[i]))) for i in (0, len(files) // 3, 2 * len(files) // 3, len(files) - 1)]
+    stops = float(np.median(metered)) + q.get("trim", 0.0)            # the flash itself must not darken the shot
+    first = shoot.read(str(files[0]))
+    pipe = subprocess.Popen([tool, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{first.shape[1]}x{first.shape[0]}", "-r", "24", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(out)], stdin=subprocess.PIPE)
+    for f, path in enumerate(files):
+        pipe.stdin.write(develop.develop(shoot.read(str(path)), stops, q.get("warmth", 0.0), seed=f, colour=q.get("colour", 0.95)).tobytes())
+    pipe.stdin.close()
+    if pipe.wait():
+        raise RuntimeError(f"encoding failed for {out}")
+    print("CLIP", out, round(stops, 2), "stops", flush=True)
 
 
 def main(argv):
+    import lago
     import light
     import shoot
 
     blend, out, *rest = argv
     names = [a for a in rest if "=" not in a]
-    o = {**dict(width=1920, samples=96, step=1, clouds=str(Path(out) / "clouds")), **dict(a.split("=", 1) for a in rest if "=" in a)}
+    o = {**dict(width=1920, samples=96, step=1, clouds=str(Path(out) / "clouds"), ffmpeg=shutil.which("ffmpeg") or "ffmpeg"), **dict(a.split("=", 1) for a in rest if "=" in a)}
     bpy.ops.wm.open_mainfile(filepath=blend)
     s = bpy.context.scene
     shoot.device(s)
     shoot.quality(s, int(o["width"]), int(o["samples"]))
     volumes.ready(s)
     light.light(s, DAY, HOUR, "blue")
-    raid = Raid(s, o["clouds"])
+    raid = Raid(s, o["clouds"], blur=True)
     raid.load()
     cam = shoot.camera(s)
     for q in SHOTS:
@@ -386,11 +334,17 @@ def main(argv):
             if path.exists():
                 continue
             raid.at(q["start"] + f / 24)
+            s.frame_set(0)
             at, to, lens = row(q, f / 24)
             shoot.aim(cam, Matrix.Identity(4), at, to, lens, 8, abs(to[2] - at[2]) < 60)
             s.render.filepath = str(path)
             bpy.ops.render.render(write_still=True)
         print("RAID", q["shot"], flush=True)
+        if int(o["step"]) == 1:
+            clip(folder, q, Path(out) / f"{q['shot']}.mp4", o["ffmpeg"])
+            for part in lago.FILM:                                    # and the piece of it that the short film uses
+                if part.get("of") == q["shot"]:
+                    clip(folder, {**q, **{k: part[k] for k in ("shot", "seconds")}}, Path(out) / f"{part['shot']}.mp4", o["ffmpeg"], part["skip"])
 
 
 if __name__ == "__main__" and "--" in sys.argv:

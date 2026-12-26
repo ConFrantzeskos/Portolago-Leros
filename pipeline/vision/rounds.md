@@ -44,6 +44,34 @@ This arrived after the build you may be working from. Pull, and build the town a
 
 Then make again, at first round settings: all views of `regina`, `hospital`, `hotel`, `cinema`, `customs`, `townhall`, `querini` and `school`, and every walk of the town that shows a flag.
 
+## New: stone walls are real masonry
+
+Every rubble wall was a drawn pattern, and at full size it looked like cracked mud. `materials.rubble` now uses two scanned walls, and `quilt.py` widens each so that it does not repeat. **Fetch once more** before the next picture, with the command in section 4 of `SECOND_MACHINE.md`. It brings two scans and makes the wide sheets by itself, in under a minute. Then take these island places again, because their old pictures show the old stone: `merikia` (both), `cimitero` (both), `lepida`, `cazzuni`, `centrale`, `carabinieri`.
+
+## New: the raid of 26 September 1943
+
+The film shows it from the quay and from the water: two destroyers, aircraft, bombs, steam, smoke. `film/site/review/raid.md` has the plan, `raidplan.py` the clock and the cameras. It is asked of this machine because the moving clouds are heavy work and this is the only fast one. After the thirteen places, in this order.
+
+**A. The clouds.** Fluid worked out on the processor, no Blender. Give it most of the cores and keep the screen's chip for pictures. About a minute for each `column`, a few for `steam` and `blast`, the longest for `pall`, perhaps an hour. It goes on where it stopped, cloud by cloud.
+
+```bash
+NUMBA_NUM_THREADS=12 reelenv/bin/python repo/pipeline/vision/plume.py finished out/raid/clouds
+```
+
+**B. A rough cut of all seven shots**, every sixth picture, to be looked at before anything is made in full. Build the town first if yours is older than this commit.
+
+```bash
+bl/bin/python repo/pipeline/vision/raid.py -- town/town.blend out/raid/rough width=960 samples=32 step=6 clouds=out/raid/clouds
+```
+
+Say, shot by shot: does anything on the quay stand in front of the ships, do the ships sit in the water, does the smoke look like burning oil or like a balloon, does any cloud jump from one picture to the next. Give the time and memory for a picture of `raid-04` and one of `raid-06`. Put a sheet of each shot in your report.
+
+**C. The seven shots in full**, only when a line here says so: `width=2880 samples=256 step=1`. With `step=1` each shot is also joined into a clip.
+
+`raid.py` also cuts the two pieces that the short film uses, `lago-44.mp4` and `lago-45.mp4`. Put them with the other clips, in `keys/clips`. The film now has 45 shots and is 6:51.
+
+**The far hills need one step of their own.** If your build says "The far hills are still smooth", run the line it prints and build the town again. Their bushes are now the leaf-built mastic. In my own test towns that step was missing, and the two outer hills looked bald behind the harbour.
+
 ## 1. First: thirteen places elsewhere on Leros
 
 **Changed again on 26 December, twice.** Make all thirteen again. `merikia` has a new turnout, new walls to the tunnel and no loose herbs on the ridge. `parteni` has floats on the ground and an end to its rails. `carabinieri` has level ground and a rail of slender bars. `lepida` has a new stair, lamps and hangings. `ascolto` has square ends to its trenches and paint with two kinds of edge. `cazzuni` has a bedded foot to its wall. `cimitero` has basins under the trees and both cameras moved. `dogana` has one unbroken edge to its quay. `mercato` has streets held up by field stone. `centrale` is seen from a little higher. `sangiorgio` has submarines in almost black over green.

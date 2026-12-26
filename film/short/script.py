@@ -75,6 +75,8 @@ SEEN = {
     "lago-27": "An officers' villa at night. The wireless is on, the coffee is untouched and a cigarette burns by itself.",
     "lago-28": "THE FIXED FRAME. Sandbags, ammunition boxes, a stretcher. September 1943.",
     "lago-29": "A sprig of basil tied with thread, on the sea wall. A destroyer's morning.",
+    "lago-44": "The two destroyers at their buoys, from the town quay. Columns of water stand up round them, and the sound comes two seconds later.",
+    "lago-45": "Her bow, upright in the water, and the water closing.",
     "lago-30": "The bay of the first shot, later that morning, with nothing on it.",
     "lago-31": "A corridor in the naval hospital.",
     "lago-32": "From the tower, the ridge beyond the town.",

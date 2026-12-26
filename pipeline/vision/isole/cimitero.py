@@ -39,7 +39,7 @@ def floor(x, y):
 def coats():
     return dict(plaster=M.plaster("Cemetery white", "ebe5d8", rough=0.93, grain=1.3, dust=0.3), trim=M.plaster("Cemetery mouldings", "ddd3bf", rough=0.9, grain=0.9, dust=0.3), stone=M.stone("Grey steps", "a39b8c", "837b6d", 0.8, 1.4), paving=M.surface("Cement paving", "gravel_concrete_02", "b3a791", 0.45, 0.6, 0.003),
                 metal=M.paint("Wrought iron", "23241f", 0.5, 0.6), wood=M.paint("Lodge doors", "46543f", 0.4), roof=M.surface("Lodge roof", "granular_concrete", "b5aa96", 0.5, 0.6, 0.004), ochre=M.paint("Altar brass", "a88a4a", 0.28, 0.9),
-                rubble=stage.rubble("Plinth stone", ("9c9280", "8b8272", "aca291", "7d7465", "958975", "857b6a"), "aaa08d", 0.30), marble=M.paint("White marble", "e4e1da", 0.22), earth=M.surface("Raked gravel", "rocky_gravel", "a89c86", 0.35, 1.2, 0.01), wax=M.paint("Candle wax", "efe7d2", 0.4), linen=M.paint("Altar linen", "eeeae0", 0.75))
+                rubble=stage.rubble("Plinth stone", ("9c9280", "8b8272", "aca291", "7d7465", "958975", "857b6a"), "aaa08d", 0.27, "wide_incerta"), marble=M.paint("White marble", "e4e1da", 0.22), earth=M.surface("Raked gravel", "rocky_gravel", "a89c86", 0.35, 1.2, 0.01), wax=M.paint("Candle wax", "efe7d2", 0.4), linen=M.paint("Altar linen", "eeeae0", 0.75))
 
 
 def drawn(which):

@@ -8,7 +8,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `regina34.py` | The first design for the Caserma Regina, which was set aside. It is built by itself and does not stand in the town |
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
-| `materials.py`, `gum.py`, `fetch.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences |
+| `materials.py`, `gum.py`, `fetch.py`, `quilt.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences; wide sheets of masonry out of small scans |
 | `wardrobe.py` | Clothes and washing, cut from patterns and draped as cloth. All of it is inferred |
 | `sets.py` | What stands in the market ring in the four years the film looks along it, and the wireless of 8 September 1943. All of it is inferred |
 | `stones.py` | Drops and settles the loose stone at the foot of the sea wall in front of the town |
@@ -19,6 +19,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `farm.py` | Works through every picture on one fast machine and builds each clip as it goes; [how to set one up](SECOND_MACHINE.md) |
 | `alive/` | What moves by itself: the reeds of the marsh, a bunch of basil and a loaf at the water's edge, a flying boat, two small cars, and every flag in every moving shot, each lit by the town's own light and laid into its shot |
 | `dress.py`, `arredi.py` | The town dressed for a public holiday in April 1938, and the furniture of its rooms, with what is recorded and what is inferred |
+| `raidplan.py`, `raid.py`, `plume.py`, `volumes.py`, `destroyers.py`, `bombers.py` | The raid of 26 September 1943: its clock and cameras, the two ships and the aircraft, and the water, steam and smoke worked out as moving fluid. Its sound is in `film/short/raidsound.py` |
 | `smoke.py` | The smoke of a cigarette left burning, carried by air that is never quite still |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |
 | `develop.py` | Meters and prints the picture as a photographer would |

@@ -364,7 +364,7 @@ def build(scene, path, group=None):
                     drop(me, np.flatnonzero(gone), "VERTS")
                 me.update()
     r = np.random.default_rng(7)
-    shrubs = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith(("shrub_02", "searsia_lucida", "searsia_burchellii_small"))]
+    shrubs = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("Mastic")]
     rocks = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("namaqualand")]
     for what, plants, places, tall in (("Scrub", shrubs, q["bush"], (1.1, 2.6)), ("Scree", rocks, q["stone"], (0.7, 1.6))):
         who = r.integers(0, len(plants), len(places))

@@ -5,7 +5,7 @@ and the words with the seconds at which they show. text is a list of (from, to, 
 
 from math import cos, pi, radians, sin
 
-NOT_CAMERA = ("gloss", "cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under")
+NOT_CAMERA = ("gloss", "cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under", "of", "skip")
 
 
 def round_ring(radius, start, end, look, z, up, lens, seconds, n, ahead=None):
@@ -187,9 +187,14 @@ FILM = [
          text=[(0.8, 7.4, "September 1943. British troops land, and for two months they and the Italians hold the island together.", "F31 F82")]),
     dict(shot="lago-29", site="grid", scene="basil", seconds=187 / 24, day="1943-09-26", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=8.4, sky="blue", count=1,
          text=[(0.8, 7.5, "A boy of nine remembered taking basil out to the destroyer Vasilissa Olga, for her flag.", "F83")]),
-    # No warning: the basil is cut off, and the first moments of the empty bay are silent. The hour is ours, not a witness's.
+    # No warning: the basil is cut off by the raid. Both pictures are parts of longer shots in raidplan.py, made by raid.py on the same clock.
+    dict(shot="lago-44", site="grid", scene="raid", of="raid-04", skip=4.0, seconds=9, day="1943-09-26", keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)], hour=9.0, sky="blue", count=1,
+         text=[(1.0, 5.5, "Sunday, 26 September 1943.", "F33")]),
+    dict(shot="lago-45", site="grid", scene="raid", of="raid-07", skip=1.0, seconds=11, day="1943-09-26", keys=[(0, (2412.0, -4290.0, 3.4), (2448.0, -4712.0, 14.0), 100)], hour=9.2, sky="blue", count=1,
+         text=[(1.2, 8.2, "The Vasilissa Olga sank within a quarter of an hour. Some seventy of her crew died.", "F116 F122")]),
+    # The first moments of the empty bay are silent. The hour is ours, not a witness's.
     dict(shot="lago-30", site="grid", seconds=10, day="1943-09-26", keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=10.5, sky="high", trim=0.35, colour=0.55, warmth=-1.0, sea=0.006, count=1,
-         text=[(2, 8, "26 September 1943. The ship sank. He swam ashore with a burnt hand.", "F33 F83")]),
+         text=[(2.6, 7.6, "The boy swam ashore with a burnt hand.", "F83")]),
     dict(shot="lago-31", site="hospital", seconds=9, day="1943-11-10", keys=[(0, (18.75, -12.6, 5.55), (18.68, 14.0, 5.5), 24), (9, (18.75, -7.6, 5.55), (18.68, 16.0, 5.5), 24)], hour=14.8, sky="high", trim=0.6, count=5, **{**COOL, "warmth": -2.8}, cast=[dict(who="nurse", take="16_31", path=[(18.9, -7.0), (18.5, 6.0)], ground=16.95)],
          text=[(1, 7.5, "That autumn, after the hospital was bombed, the wounded were moved into a tunnel.", "F84")]),
     dict(shot="lago-32", join=1.0, site="grid", seconds=9, day="1943-11-12", keys=[(0, (2708.5, -3846.0, 17.5), (2672, -3700, 25.0), 35), (9, (2707.0, -3845.6, 17.9), (2670.5, -3700, 25.6), 35)], hour=7.5, sky="first", trim=-0.3, count=2, cast=[], **COOL,

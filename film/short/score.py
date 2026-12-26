@@ -162,7 +162,9 @@ def score():
     steps("two armies in the ring", 28, 0.1, 7.8, -33, (-0.5, 0.4), "tile", ring, (1, 1), 118, 1.5)
     steps("two armies in the ring, others", 28, 0.5, 7.6, -37, (0.5, -0.3), "tile", ring, (1, 0.7), 111, 1.3)
     air("wind in the ring", at(28), at(29), lambda n, r: s.wind(n, r, 0.8, 0.5), -44, (0.3, 0.3))
-    air("quay, a fine morning", at(29), at(30, 0.1), lambda n, r: s.surf(n, r, 1.0, 0.5, (2.6, 4.2)), -36, (0.3, 0.01))
+    air("quay, a fine morning", at(29), at(44, 0.1), lambda n, r: s.surf(n, r, 1.0, 0.5, (2.6, 4.2)), -36, (0.3, 0.01))
+    do("the raid, from the quay", at(44), at(45), lambda r: _of("lago-44"), -26, (0.004, 0.03))
+    do("her bow", at(45), at(30), lambda r: _of("lago-45"), -32, (0.03, 0.9))
     air("the same water, with nothing on it", at(30, 1.7), at(31), lambda n, r: s.surf(n, r, 0.6, 0.5, (3.2, 5.4)), -43, (0.8, 0.3))
     do("one halyard", at(30, 2.6), at(30, 9.0), lambda r: s.halyards(6.4, r, [(0.5, 2, 1.0), (4.1, 1, 0.7)], 0.985, 0.25, 22), -38, (0.01, 0.6))
     steps("a nurse", 31, 0.3, 8.6, -33, (0, 0), "tile", corridor, (1.0, 0.45), 112, 0.6)
@@ -260,6 +262,17 @@ def _crowd(seconds, rng, people, pace=106):
         a = rng.uniform(-0.8, 0.8)
         s.walk(bed, rng, rng.uniform(0, 0.8), seconds - 0.3, (a, np.clip(a + rng.uniform(-0.6, 0.6), -0.9, 0.9)), pace * rng.uniform(0.9, 1.1), "tile", rng.uniform(0.6, 1.2), rng.uniform(0.4, 1.0))
     return nearby(bed.dry, 12, 0.35, 0.1)
+
+
+def _of(name):
+    """The part of a raid shot that the film uses, heard from where its camera stands."""
+    import raidplan
+    import raidsound
+
+    spec = next(q for q in lago.FILM if q["shot"] == name)
+    whole = next(q for q in raidplan.SHOTS if q["shot"] == spec["of"])
+    a = round(spec["skip"] * FS)
+    return raidsound.shot(whole)[:, a : a + round(spec["seconds"] * FS)]
 
 
 def _raid(seconds, rng):
