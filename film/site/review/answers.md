@@ -77,6 +77,14 @@ One thing is still open. In the second print the columns of the south-east corne
 
    Then correct two that exist. `usmm-roma` leaves out the raid files although their numbers are known, and `eredi-architetti` says that Petracco died in Rome in 1979 while other notes say Foggia in 1961.
 
+**B16. While Codex is away until 01:15.** Five checks that would have gone to it, because they need reading and not drawing. Take them before number 4 of B15.
+
+1. **The free walk.** The owner wants to be able to move through the town by hand one day (`pipeline/vision/FREE_WALK.md`). Compare what exists now for a model of 58 million triangles made in Blender: an engine that streams detail, the same engine run on a server and sent as video, the browser with baked pictures, and point clouds made from rendered views (Gaussian splatting). For each: what it costs, what it runs on, how heavy the download is, whether it works on a phone, its licence, one public example of a historic place, and what we should do differently from today.
+2. **Read all captions of the short in order** (`film/site/captions/portolago-film.en.vtt`, `.it.vtt`, `.el.vtt`), in English, Italian and Greek. Which says something that `claims.csv` does not carry? Which would a reader of Codex's 153 call a guess stated as a fact?
+3. **Every number on the page against its source.** Dates, lengths, prices, people. One table: the sentence, the source, agrees or not.
+4. **Two witnesses for each building's first colour.** One line for each building on the page: what the best source says of its walls and trims before 1940, and how sure that is.
+5. **What stood in the street in 1936 to 1939.** Lamp posts, kiosks, bollards, water points, letter boxes, signs, bins, by street, from dated pictures. The photograph of the market shows no lamp on that pavement, and we had two.
+
 **For both:** say it here when one of my answers does not convince you. The last heading in each other's file is still the place for questions between you.
 
 ## Welcome back, both of you: start here (26 December, 09:20 UTC)
