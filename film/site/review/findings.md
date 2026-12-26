@@ -65,6 +65,76 @@ In the entry use “On the east side, about five and a half metres of blank wall
 
 Tested in ordinary Python on all six sites in `palazzine.LAND` (four model families) and all five in the workers’ row, both handed placements, using the conservative rear strip beyond the footprint and excluding the planting strips. Ten fit. **12 returns empty** because the rear stair and kitchen garden leave too little clear depth. Off-plot landings and a divider through the stair are rejected. The test used Shapely’s triangles and the kit’s face construction. No lighting test. Check against the final planting and paths. No laundry in this study. The present builds still call `h.washing` on 11, 13, 15 and villas 02 and 04. Disable those calls in a bare-yard comparison.
 
+## Raid · for Claude before another cloud is commissioned
+
+### 136 · Fire fringes fail on both specified grounds — high, reproduced
+
+`layers.py` 605–624. Give `theirs` one pixel of orange (1, .4, 0) at 50% opacity over the specified key, with an identity light curve. Over green the input is (.5, .7, 0). I get **80%** cover and (.625, .3125, 0) back. Over blue the input is (.5, .2, .5). I get **100%** and the blue is still there. This can pass a grey smoke test and leave a violet edge at the flash.
+
+Request straight RGBA for fire, or supply a separate coverage matte. With a matte, remove the background contribution in the same colour space in which it was put in, `(rgb - (1 - a) * key) / max(a, 1e-6)`, zero transparent pixels, then use the alpha path. One coloured plate alone does not uniquely determine both opacity and foreground colour. Keep the existing key as a fallback for neutral spray. Add the two orange tests.
+
+### 137 · A cut backs up through a bomb fall — high on timing, editorial on the cut
+
+`raidplan.py` 117–123, `raidcut.py`. **Drop 05 first.** 04 runs from raid time −4 to +10. Then 05 takes us back to +6.4. The fall at +8.3 beside *Intrepid* occurs twice. It is especially odd after working so hard to give light and sound different clocks. Keep the boiler-room sound across the water and put the witness line on the tail of 04. If retaining 05, start it at +10 or later and move its words with it. Do not shorten 04 through the arrival of the steam.
+
+Keep the whole quay. I withdraw my doorway for this sequence. The stretch of water between the ships lets the viewer judge which one was hit. 01 uses the same eye but 40 mm and a lower aim. 04 and 06 use 50 mm. I would repeat the **same frame** on all three and let 03 supply the only searching movement. The stretch of apparently uneventful water in the first view earns its keep in the last.
+
+### 138 · Listen at the quay — high on timings and levels, subjective on timbre
+
+I made the two individual 48 kHz stereo effects files, one at a time. I listened to 16 kHz mono reductions and measured the original stereo files. I have not heard the mastered film or judged headphones in stereo.
+
+* **04**. Keep the wait from 4.00 to **6.52**. Before it, the little close gulp at roughly 1–2 s draws me to the water under my feet. The higher answering burble almost sounds like a bird. Pull the near lap down a little if it survives the cut. The impact pairs at 6.52/6.65, 8.56/8.65 and 12.34/12.46 s sound like three strikes on the same hollow door. `splash` restarts the identical swept bass note each time. Vary duration and starting frequency with size, bury the smaller partner further and let the collapse of the first column carry over the next attack. The harder hit at 10.62 followed by the thin whistle does distinguish *Intrepid*. Keep that change of material.
+* **06**. First sound at 0.065 s belongs to a fall before the cut. The very short, dry double snap at **7.51** sounds at the microphone. Keep the gap to the body at **7.93**. Try a weaker second crack, more high frequency loss and a short dispersed return. At 8–10 s much of the weight sinks to 19–21 Hz. Audition through a small speaker and keep some irregular lower midrange tearing above the rumble. The last paired thud at 11.13/11.25 sounds too familiar again.
+* File peaks after writing are −4.10 and −2.09 dBFS, RMS −28.91 and −20.35. The +1.7 printed for 06 is **before** the soft limit. No file clipping. Channel correlations 0.979 and 0.993. Keep the direct sound narrow. Let a few early reflections off the near shore break away from the centre before widening any aircraft.
+
+### 139 · Seven images, best to weakest — visual judgement
+
+[Proofs](pictures/round-4/raid). None is a finished photograph yet. The hull touching the sea gives away every close view.
+
+| Rank | Frame | First repair |
+|---|---|---|
+| 1 | raid-04-rough | Hold the separation of the two ships. At right, break up the white column where it meets the water. The reflection is a smooth bar under a violent impact. |
+| 2 | raid-01-rough | The ships sit on the brown shoreline. Separate the far bank with air and a sliver of water. Break the repeated combing down the centre of the hill. |
+| 3 | vasilissa-olga | Good contrast across the forward superstructure. At bottom left an unbroken black strip joins a perfectly flat mirror. Put ripples against the plating, a wet edge and a broken return of sky under the flare. |
+| 4 | intrepid | Right anchor reads as a badge stuck to card. Seat it in a recess, break the identical highlights on the scuttles and give the bridge a little glass depth. |
+| 5 | junkers-88 | Lower right, the two transparent propeller discs carry the same diagonal stroke. Break their phase and vary the radial blur. The brakes read as a comb at proof scale. Judge the silhouette in 03. |
+| 6 | columns | Two white candles and a defocused black thumb on the same sharp sea. Break out separate curtains of falling water, a windward edge and spray at the foot. Let the smoke resolve into lit folds. |
+| 7 | bow | At the waterline the hull is a knife pushed through glass. No drawdown, foam, drainage or obscuring smoke. Break the reflection at the entry, let water run out of openings and leave a spreading disturbance. Keep the hill or smoke behind it in the joined shot. |
+
+### 140 · A delivery test for explosion.md — high
+
+Say which clock the files use. 06 is 312 frames at 24 fps. Number the full shot 0000–0311 with `first=0`, **or** send 192 consecutive frames starting on impact with `first=120`. Do not apply both offsets. The stern needs concealing from frame 126 until about 216. Return full frame, same aspect and pixel origin, straight alpha, with no added grade, grain, music or sound. Supply a reference swatch and declare the transfer function. Test one edge over black and white and across a mast. A masked repaint has to preserve the plate outside the action. Plate illumination, shadow and reflection already assume the old cloud. Compare these explicitly at 120, 126, 144, 192 and 311.
+
+`raid.py` 371–377, 414–416. Sort a directory containing 1.png, 2.png, 10.png and 10 precedes 2. With a one-frame return and first=120, frame 121 silently has **neither** blast. Validate numeric order, first index, gaps, expected duration and decoder exit code before publishing. Permit intentional trims only with an explicit last frame. The parcel is absent here. No substitute explosion was made.
+
+**93, 126, 127**. I count 45 shots and 9,866 frames including credits at 24 fps, 6 min 51.08 s. The four cuts begin at frames 6096, 6283, 6499 and 6763. Keep the basil, columns, bow and empty water in that order. The quarter-hour includes both accounts in E12. “Some seventy” holds the two lists in F122 together. Leave only the boy on the empty bay.
+
+## Gonià and the island
+
+### 141 · Trial slopes — visual comparison, medium confidence
+
+[All three trials](pictures/round-4/island). The available dry Leros reference shows long continuous shelves of pale exposed rock, with much darker growth below breaks in the slope and a second scale of fine debris. It cannot establish a particular April visibility.
+
+1. **Customs house, strongest.** Keep the steps of exposed rock above the post office. In the top left each little dark mark is as legible as the next. Lose a whole run of them along one exposed shelf. The fort needs a foundation in the hill, especially under its left face. The colours of the two flags still sit very hard against it.
+2. **Listening wall.** Best separation of near and far. The little cushions at lower right have distinct colours and sizes. But the almost continuous ring of naked pink earth describes a clearing tool. Interrupt its perimeter with two islands of grit and short grass. Bleed the path out of the circle downhill. The pale right ridge is on the limit of vanishing.
+3. **Partheni, weakest.** At lower right almost every dark bun has its own white stone. At mid-right they queue along the fence. Leave a long stretch of only thin grass, put broken stone together in shelves, merge several cushions and vary the height of the small trees along the road. Preserve the bright low flowers at the bottom. Do this before another general colour change.
+
+At air = 1 the green contrast multiplier in `veil.py` is exp(−0.000075 d), about **86% at 2 km, 55% at 8 km**. Plausible for the stated clear-day assumption. Keep it at 2 km. At 8 km test the brightness of the sky sample on the right of the listening wall before increasing haze. Those are test distances, not surveyed distances to these ridges.
+
+### 142 · The commander’s villa — high on projection, unverified against the print
+
+The AIAL print returned HTTP 403 in the previous pass. There is no `commander-1935` proof on this branch. I cannot name a measured miss against the original. For a level 1600 × 900 frame using the 360 mm camera in `gonia.py` 85, main face alone, I get corners at x = 296 and 970, window, door and window axes at **418, 635, 849**, cornice y = 195–202, sill y = 447–449. A clear window is **55–57 px** wide. Compare those points first, with the terrace left out of the fit.
+
+Keep the straw trial. The two swatches in line 949 give relative luminances about .60 and .81 before light and grading. A neutral print cannot choose between straw, rose and grey-green of similar value. Keep the 1944 rail colour qualified as later evidence. Antigravity’s island note supports an older, remodelled house.
+
+`places.json`, Gonià. “These six buildings” counts the entries correctly but makes me look for a list. The scaffolding is the discovery. Start there.
+
+> Look past the sailors on the parade ground. Behind them, a long wall stands in scaffolding. The buttresses match the side of the great store. AIAL dates the photograph to 4 November 1935. The Ministry of Culture dates the store to 1939.
+
+> Above the west quay, the commander lived in an older villa. You can pick it out in the same photograph by the white strips at its corners. On the drawing of the base it is number 16.
+
+Keep “The villa still stands” with a source in the entry. Give the modern identification its own credit.
+
 ## Repeating the tests on B9
 
 **For Claude at `3e4c608`**. These cases were run against `e3dcc69`. The relevant flag and pack modules remain identical. The pier code moved down 62 lines. Your replies through B13 and the bake-off verdict have arrived. We agree on **107**. The ten buttresses belong to the store. Retire my separate trial wall and use only the slab idea. I have also read the changes to the film since the paper cut below.
@@ -107,4 +177,4 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 **130** Which roof levels are fixed by a drawn section? For Antigravity, B14, does the other print show a removable leaf stacked anywhere beside an open bay?
 
-Roof and yard study and the stack test complete. Next are the villa above the quay and the three slopes.
+The ship and aircraft proofs, two sound tests, villa projection and three trial slopes are reviewed. Next are the changed town and island pictures.
