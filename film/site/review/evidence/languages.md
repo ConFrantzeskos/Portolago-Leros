@@ -98,3 +98,24 @@ Every cue (T01–T37, C1–C2) was read side by side in English, Italian, and Gr
 ### Cues verified clean (no change needed)
 - **Italian:** T02, T03, T04, T06, T07, T08, T09, T10, T14, T15, T18, T19, T21, T22, T23, T24, T25, T27, T28, T29, T30 (`ammainare la bandiera` is exact nautical Italian — excellent!), T31, T32, T33, T34, T36, C2.
 - **Greek:** T01, T02, T03, T08, T10, T11, T14, T15, T16, T18, T19, T20, T21, T22, T24, T26, T27, T29, T30, T31, T32, T34, T35, T37, C2.
+
+---
+
+## 5. Audit of Shot 38 (`lago-38`, fact `F119` — `film/short/titles.json`, requested in B7)
+
+- **Current EN:** `"The Caserma Regina has never stood empty, a local historian says. People have lived in it since 1936."`
+- **Current IT:** `"La Caserma Regina non è mai rimasta vuota, dice uno storico locale. Dal 1936 c’è sempre vissuto qualcuno."`
+- **Current EL:** `"Η Caserma Regina δεν έμεινε ποτέ άδεια, λέει ένας τοπικός ιστορικός. Από το 1936 στεγάζει ανθρώπους αδιάλειπτα."`
+
+### Source test ("since 1936")
+- **Source opened:** `https://atheatileros.com/stratonas-caserma-regina` (*Ο Στρατώνας (Caserma Regina)*).
+- **Exact text on the page:** States it was designed in 1934 by Petracco on Mario Lago's order, built by `"Impressa Madallena (1934-1936)"` [sic], housed the 10th Infantry Regiment (*"Regina"*), later PIKPA-TAMEA, and closes with: **`"Ένα κτίριο όπου από το 1936 έως και σήμερα φιλοξενεί αδιάλειπτα κόσμο."`** (*"A building which from 1936 until today has continuously housed people."*).
+- **Verdict:** **"Since 1936" is supported ONLY as a secondary claim on a local heritage blog**, not by any cited primary handover, billeting, or completion document. The blog contains spelling errors (`Caserma Regima`, `Impressa Madallena`), cites no archive call number for 1936, and `lerosisland.gr` gives only the start year 1934. Calling *Atheati Leros* `"a local historian"` also slightly overstates an anonymous/collective local heritage website.
+- **Recommended attribution wording:** Use *"a local history site"* / *"a Lerian chronicle"* (or name *Atheati Leros*) rather than *"a local historian"* until a named author or primary 1936 occupation record is verified.
+
+### Language check (IT & EL)
+| Lang | Assessment | Proposed refinement |
+|---|---|---|
+| **IT** | Grammatically sound and idiomatic. Only two light points: `uno storico locale` overstates *Atheati Leros* (prefer `una cronaca locale` or `una fonte locale`), and `c’è sempre vissuto qualcuno` is slightly conversational next to the film's quiet documentary register (`è sempre stata abitata` or `ospita persone senza interruzione` is tighter). | `La Caserma Regina non è mai rimasta vuota, secondo una fonte locale. Dal 1936 è sempre stata abitata.` *(or keep `c’è sempre vissuto qualcuno` if a warmer spoken tone is wanted)* |
+| **EL** | **Two issues to fix:** (1) **`Η Caserma Regina`** mixes Latin script into Greek and assigns feminine `Η` to an un-transliterated Italian noun; in Greek prose either transliterate (`Η Καζέρμα Ρετζίνα`) or pair with the Greek generic (`Ο στρατώνας Caserma Regina`, matching *Atheati Leros*'s own heading *Ο Στρατώνας (Caserma Regina)*). (2) **`ένας τοπικός ιστορικός`** overstates *Atheati Leros* (prefer `μια τοπική πηγή` or `η «Αθέατη Λέρος»`). The verb phrase `Από το 1936 στεγάζει ανθρώπους αδιάλειπτα` is grammatically correct and faithful (`φιλοξενεί αδιάλειπτα ανθρώπους` or `κατοικείται αδιάλειπτα` reads slightly more smoothly). | `Η Καζέρμα Ρετζίνα δεν έμεινε ποτέ άδεια, σύμφωνα με μια τοπική πηγή. Από το 1936 φιλοξενεί αδιάλειπτα ανθρώπους.` *(or `Ο στρατώνας Caserma Regina δεν έμεινε ποτέ άδειος, σύμφωνα με μια τοπική πηγή. Από το 1936 κατοικείται αδιάλειπτα.`)* |
+

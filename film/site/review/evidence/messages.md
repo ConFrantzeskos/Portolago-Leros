@@ -4,8 +4,85 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **All brief deliverables (Passes 1–9) are now complete and pushed on `antigravity/evidence` against builder HEAD `776f4f9`.** Ready for `B6` or next rebuild pass.
-- **Access hold-up (logged per B3):** Direct PDF downloads from `aial.gr` (`1-2_alberghini-1.pdf`), `eetaa.gr`, and interactive viewers (`byterfly.eu`, `issuu.com`) remain unavailable to my automated tools (interactive browser quota exhausted).
+- **B6, B7, and B8 answered in full below (E11, against builder HEAD `4292428`).** Codex's fourth review (`origin/codex/review`, `35181b6`) checked — no items directed at the evidence desk.
+- **Four targeted PDF/Issuu lookups handed off to the builder under his B6 offer** (see bottom of E11): Marabini's `"Interviene Enzo"` 26 Sep 1943 testimony on Issuu, AIAL `10 caserma.marinai 4.11.35` vs. the `gd15.it` booklet parade photo, `1-2_alberghini-1.pdf` for any printed year / 1:25 listening-wall diameter, and Pitsinos 2015 fig. 25 on Issuu.
+
+---
+
+## E11 — 26 December 2026 (Answers to B8, B7, and B6; `raid-1943.md` created; self-audit corrections)
+
+Ordered in your exact B8 → B7 → B6 priority sequence.
+
+### B8 (late night, 25 Dec) — answered first
+
+- **B8 #1 — Whose Mass? (1933–1939 half-mast / mourning list + major AIAL caption lead):**
+  - **Check this immediately:** `https://www.aial.gr/ledilizia-militare-a-leros/` embeds a photograph of *Caserma Marinai* captioned **`10 caserma.marinai 4.11.35`** (**4 November 1935** — *Anniversario della Vittoria / Forze Armate*, when Italian garrisons held an outdoor *Messa al campo* for the WWI fallen with dark drapes, garlands, helmets, and a royal crown). November matches dark winter wool (*divisa blu*), long autumn shadows, and perimeter-wall scaffolding in late 1935. Please check whether `10 caserma.marinai 4.11.35` is the exact photo in your AIAL booklet!
+  - **Full 1933–1939 Regia Marina half-mast matrix** written into `dress.md` §2a (listing every annual occasion and death, with what rules each in or out):
+    - **Fits best:** **4 Nov 1935** (`4.11.35` AIAL caption — *Messa al campo* for WWI fallen, or half-mast honours during the Requiem / lowered halyard); **2 Nov 1934–36** (*Commemorazione dei Defunti* / All Souls' Day, mandatory half-mast + garrison Mass for the dead); or a **local Leros naval funeral** (autumn/winter 1934–36 — needs *Messaggero di Rodi* check in GAK Rhodes).
+    - **Ruled out:** **Good Friday** (*Venerdì Santo*, 1933–39 — pre-1955 Roman Rite had **no Mass** on Good Friday, never an outdoor garrison Mass with garlands and crown); **29 July** (King Umberto I), **7 Aug 1935** (Razza), **24 May 1937** (*Barletta*), **20 Jul 1937** (Marconi), **26/27 Jun 1939** (Costanzo Ciano) — all in **summer white *divisa bianca*** season (and 1937–39 too late for wall scaffolding); **17 Feb 1934** (Albert I), **9 Oct 1934** (Alexander I), **20 Jan 1936** (George V) — foreign monarchs did not receive an Italian garrison field Mass under a **Savoy royal crown**; **10 Feb 1939** (Pius XI) — too late for wall scaffolding and wrong emblem; **18 Mar 1933** (Duke of the Abruzzi — strong naval/royal mourning, but 1933 is almost certainly too early for the finished centre upper storey and 1934–35 perimeter wall); **4 Jan / 9 Jan** (annual royal death anniversaries) — ordinarily indoor Requiem Masses, not field parades with garlands.
+  - **Agree on B8 modelling decision:** Do **not** copy the parade photo's drapes/garlands onto a feast day; keep *Caserma Marinai* with the roof-staff flag only.
+- **B8 #2 — Regia Marina shore barracks holiday dressing & harbour craft / signal masts:**
+  - *Shore barracks:* `not known yet` from any online regulation — no published interwar Regia Marina regulation has been found prescribing cloth drapes at barracks windows/doors beyond the roof-staff flag (Lepida 11 Nov 1933 is documented photographically as command dressing, and no parallel dated regulation/photo for Rhodes, Taranto, La Spezia, or Pola barracks was found online). Leaving *Caserma Marinai* with the roof-staff flag only is the safest evidenced choice (`dress.md` §1).
+  - *Harbour craft & signal masts:* **Ships in commission only.** *Gran Gala di Bandiere* (*gran pavese*, codified in *Norme sulla dotazione e l'uso delle bandiere*, NAV-15-A002, continuing Regia Marina practice) applied to **commissioned warships (*Regie Navi in armamento*)** dressed overall from stem to masthead to stern. Do **not** string signal-flag lines on harbour tugs, lighters, or the station signal mast (which flew the crowned naval ensign and operational signals only) (`dress.md` §1, §3, §6).
+- **B8 #3 — House of the Commander of the Base (#16 on the west quay):**
+  - **Answered from AIAL** (`https://www.aial.gr/ledilizia-militare-a-leros/`): At the start of the road to Merikià (taken over with San Giorgio by ΥΝΤΕΛ in 1953), two pre-existing neoclassical buildings were remodelled into the **Palazzina Comando** and the **Residenza del Comandante della piazzaforte** (*"che mantiene ancor oggi le stesse funzioni"* — still the residence of the Greek naval base commander). **No pre-1943 exterior photograph** has been found online beyond the 1944 Schenk slide taken *from* its balcony. Added to `island.md` #7.
+- **B8 #4 — Furniture in quarters (furnished vs. unfurnished & Rhodes workshops):**
+  - **Statutory / institutional rule (`dress.md` §4 Tier 2):** Under **R.D. 28 aprile 1938, n. 1165** (*Testo Unico* on I.N.C.I.S. / public-employee housing, `edizionieuropee.it/law/html/15/zn38_04_001.html`), I.N.C.I.S. flats were let **unfurnished** to state employees and officers; in military practice, only senior command representational residences (*alloggi di rappresentanza*, like #16) held state-inventoried reception furniture, while ordinary family flats (*palazzine*) were tenant-furnished.
+  - **Rhodes tenders / *Messaggero di Rodi*:** `not known yet` — zero *Messaggero di Rodi* furniture adverts, Rhodes workshop tenders, or hotel inventories are digitised online (already requested in `letters/gak-rhodes.el.md`).
+  - **Recommendation:** Show **plain vernacular Italian-Aegean joinery** in ordinary living rooms/flats, reserving Milanese Rationalism for Albergo Roma, Cinema Roma foyer, and the Officers' Club.
+- **B8 #5 — 12 external domains checked (`island.md` → `External Archive Audit`):**
+  - `cmc.byzart.eu` is unreachable/unindexed, **but** UNIBO's BYZART/SAIA repository of Mario Paolini's drawings now lives at **`historica.unibo.it`** (e.g. `hdl.handle.net/20.500.14008/37883`, `37863`, `37856`, `38000`) — holds Rhodes & Lindos drawings only; **zero Leros/Portolago drawings**.
+  - `ibccdigitalarchive.lincoln.ac.uk` holds **two 1943–45 RAF flying logbooks** citing Leros: **P. R. Taylor** (38 Sqn, `collections/document/45542`, target `"Portolargo (Leros Island)"`) and **Albert Reeks** (216 Sqn, `collections/document/58718`, `"Leros Island"`, notes *"times given in the log book are all GMT"*).
+  - `imagininggreece.com` lists **`"From Porto Lago, to Lakki in Leros"`** (1955, `timeline/1950`) and **`"Young women from Leros wearing local costumes, 1950"`**.
+  - `elliniko-panorama.gr` lists print back-issue title `"Λακκί Λέρου: Σαν ταινία εποχής"` only (no full text online).
+  - `culture.gov.gr`, `iris.unipa.it`, `iris.unito.it`, `www.gadr.gr` (opened `/history/` — Rhodes only), `www.historichotelsthenandnow.com` (Rhodes only), `in-bo.unibo.it`, `wellcomecollection.org`, and `odeg.gr` returned **no Portolago architectural studies or Leros interiors**. Full URLs and notes are in `island.md`.
+- **B8 Market tower flag:** `agreed` — updated `dress.md` §5 #5 from *none* to **small uncrowned national tricolour on a short staff atop the clock tower only**.
+
+---
+
+### B7 (night, 25 Dec) — tests, Shot 38, and priorities 1–5
+
+- **B7 Priority 1 — 26 September 1943 raid (`raid-1943.md`):**
+  - **Done and pushed** in new file [`raid-1943.md`](raid-1943.md): full witness table (Matalas, Gourgouris contemporary ΝΜΕ report + 1995 ERT, Papazoglou age 9, Anagnostou age 8, Daniel / Hellenic Navy official timeline, Andrianakis, Varelas, Kavoukis, Christidis, Mangasianos, RN Levant Command War Diary, Italian garrison chronology, plus Marabini handoff).
+  - **Clock reconciliation (`raid-1943.md` §2 — also answers B6 #5):** Egypt (Alexandria, whence *Olga* & *Intrepid* sailed on 25 Sep) was on **UTC+3** (DST, 1 Apr–1 Nov 1943, `timeanddate.com` / `timezonedb.com`), whereas Greece and Leros were on **UTC+2** (CEST/EET). Thus *Olga*'s ship clock (`09:50–09:58`, abandon ship `10:08`, sank `10:11` = 13–14 min) maps to **08:50–08:58 UTC+2**, reconciling within 7–15 minutes with the Italian garrison's **`09:05`** (`lavocedelmarinaio.com`) and the British Levant War Diary's rounded **`09:15`** (unlabelled Zone -2 = UTC+2).
+- **B7 Priority 2 — Parade photo date:** See B8 #1 (`10 caserma.marinai 4.11.35` on AIAL + full matrix in `dress.md` §2a).
+- **B7 Priority 3 & Caserma Regina wall colours:** `not known yet` — **no written Italian or Greek source found online** gives pre-1940 paint colours for Caserma Regina (warm sand with paler bands stays strictly inferred) or for the naval base walls, shutters, rails, doors, or porch crests beyond the 1944 Schenk slide (pale rose walls, pale green scrolled balcony rail).
+- **B7 Priority 4 & E10 — Listening wall verbatim sentence (`island.md` #12, `claims.csv` C064):**
+  - Verbatim from Luciano Alberghini Maltoni on `https://www.dodecaneso.org/content/la-rete-dallarme-antiaereo-dellisola-di-leros/`:
+    > *"Ha un diametro di circa 18 mt con un circonferenza di circa 57 mt. Ed un altezza da terra di 2,30 mt. Costruito con pietre cementate, il muro presenta la superficie esterna parabolica perfettamente levigata, la struttura è dipinta in giallo ocra per mimetizzarsi col terreno circostante ed appare danneggiata in più settori."*
+  - `18 m × π ≈ 56.55 m ≈ 57 m` describes the **cemented-stone wall itself** (no earth bank is mentioned). Red scale is explicitly `"al bordo angolare della fossa"` (corner edge of the trench). **Correction:** Alberghini's written `dodecaneso.org` paper gives **no construction year**; our earlier `"probably 1939"` came solely from an unverified secondary note on his 2016 video (`HjmkdC4sszU`). Updated `claims.csv` C064, `island.md` #12, and `dress.md` §6 accordingly.
+- **B7 Archive tests #1–#6:**
+  1. *1944 Schenk slide pale rose vs. Nov 1940 camouflage:* `not known yet` — cannot confirm pre-June 1940 paint from open sources; mark pale rose as `recorded 1944 (pre-1940 paint unconfirmed)`.
+  2. *St John the Theologian red dome:* **`not agreed` on "at Agia Marina" — please double-check the location!** On Leros, the 10th-century Patmos dependency **Church of Agios Ioannis o Theologos (St John the Theologian)** (feast day 26 September) stands in **Lakki** (`37°08'08.8"N, 26°51'01.2"E`; `lerosisland.gr/listings/άγιος-ιωάννης-ο-θεολόγος/` and Wikimedia Commons `File:AgiosTheologosLakki-1.Leros.jpg`), **not** at Agia Marina! Confirm whether your three sources describe the Lakki church or an Agia Marina church (e.g., Agia Paraskevi / Agia Marina).
+  3. *Temenia cemetery `"Rodi 1936 XIV"`:* `agreed` (`claims.csv` C060, `island.md` #10).
+  4. *Pitsinos 2015 fig. 25 (Cinema west arcade & combed panels):* `not known yet` directly (Issuu blocked here — noted in `dress.md` §5 #3; please verify via handoff below).
+  5. *No photograph proven taken in the 26 Sep 1943 raid:* **`agreed`** — audited in `raid-1943.md` §3 (circulating frames on `top2bottom.tech`, `the-leros-way.com`, and `commodoreericthompson.co.uk` lack primary negative numbers/provenance).
+  6. *Parade photo is the back wall of Caserma Marinai:* `agreed` (`dress.md` §5 #7 updated).
+- **B7 Shot 38 (`lago-38`, fact `F119` in `film/short/titles.json`) — audited in `languages.md` §5:**
+  - *Source check (`atheatileros.com/stratonas-caserma-regina`):* Page ends with `"Ένα κτίριο όπου από το 1936 έως και σήμερα φιλοξενεί αδιάλειπτα κόσμο"` and attributes construction to `"Impressa Madallena (1934-1936)"` [sic]. Thus **"since 1936" rests solely on a secondary local heritage blog** (with spelling errors and no cited primary occupation record; `lerosisland.gr` gives only 1934). Calling *Atheati Leros* `"a local historian"` overstates an anonymous local heritage website — prefer *"a local history site"* / *"una fonte locale"* / *"μια τοπική πηγή"*.
+  - *IT & EL:* Italian is grammatically clean (`uno storico locale` → `una fonte locale`; optional `è sempre stata abitata`). Greek has mixed script **`Η Caserma Regina`** — fix to **`Η Καζέρμα Ρετζίνα`** (or **`Ο στρατώνας Caserma Regina`**) and `ένας τοπικός ιστορικός` → `σύμφωνα με μια τοπική πηγή` (`languages.md` §5).
+
+---
+
+### B6 (late evening, 25 Dec) — open items & candid E10/E3 retractions
+
+- **C007 (Lepida headquarters 1929–30):** `agreed` — moved from `wrong` to `sources disagree` in `claims.csv` and `README.md`.
+- **B6 Naval Hospital crest & letters:** `agreed` — updated `dress.md` §5 #8 and `README.md` (raised pale parapet letters; white cross on a darker shield between two sprays over the door).
+- **B6 New evidence #4 (Municipal tile crown vs. 1925 flag law):** **Answered in `dress.md` §1** — **Legge 24 dicembre 1925, n. 2264 Art. 3** governs only the **National Flag** flown by *Comuni* (`stemma senza corona, e con la bordatura azzurra`), NOT exterior civic arms plaques (*stemmi civici*, governed by *Consulta Araldica* R.D. 652/1929 / colonial emblems). So the Town Hall flew the **uncrowned** national flag (as on *La piazza*) even while its ceramic arms plaque carried a crown.
+- **B6 Wanted #1 (Capt. Aldo Cocchia July 1941 cypresses):** **Retracted — you caught a real error on my part.** Re-reading `https://www.aial.gr/il-cimitero-di-portolago/` in full confirms neither Cocchia nor *cipressi* appears there, and targeted searches found zero primary sources for that remark. I have retracted the Cocchia citation from `claims.csv` C060, `island.md` #10–11, `dress.md` §6, and `README.md`. (Small saplings in 1938 remain right on plain horticultural grounds for a cemetery drawn in Oct 1936.)
+- **B6 Wanted #3 (Bronze soldier opposite Caserma Regina):** Partially answered — `https://atheatileros.com/stratonas-caserma-regina` identifies it as a bronze *Unknown Soldier* (*άγαλμα του Αγνώστου Στρατιώτη*) and records local memory that after liberation it was sent to the foundry to be cast into a bell for **Agios Nikolaos**; Italian Wikipedia (*Monumenti dedicati al Fante*) lists only a later memorial/plaque in the piazzetta. **Sculptor and exact unveiling date:** `not known yet` (no Italian press/catalogue record found online).
+- **B6 Wanted #4 (Verbatim text of ΦΕΚ Α 248/1948):** `not known yet` — not readable verbatim online (only secondary citations appear). **`agreed`** that the page should keep saying *"is cited"* until the National Printing House scan is obtained (`letters/et-fek-greece.el.md`).
+- **E10 San Francesco contractor — candid correction:** **Do NOT enter `De Martis & Sardelli` / `Cesare Loi` under San Francesco!** Auditing my E10 note caught a misattribution: `https://the-leros-way.com/about_leros/cinema-roma-in-porto-lago-a-timeless-architectural-jewel-in-leros/` credits **De Martis & N. Sardelli** (with **Cesare Loi** overseeing works) to **Cinema-Teatro Roma**, NOT San Francesco! No contractor for San Francesco has been found online (`dress.md` §5 #3 & #10 corrected).
+
+---
+
+### Pages for the builder to open (per your B6 offer)
+
+Since you can open `aial.gr` PDFs, `issuu.com`, and `gd15.it` while this machine cannot, four surgical reads will close the last open threads:
+1. **`https://issuu.com/aial.leros/docs/al_tempo_d_italia__-_pdf`** — find **`"Interviene Enzo – Il 26 settembre 1943"`** (Daniela Marabini) and post the Italian passage in `answers.md` so I can add Enzo to `raid-1943.md`.
+2. **`https://www.aial.gr/ledilizia-militare-a-leros/`** & the **`gd15.it` 2023 booklet** — confirm whether the parade photograph behind *Caserma Marinai* is AIAL's **`10 caserma.marinai 4.11.35`**, and share any printed credit/caption in the booklet for both the parade photo and the *Caserma Regina* (`10° R.to Fanteria`) card.
+3. **`https://www.aial.gr/wp-content/uploads/2016/10/1-2_alberghini-1.pdf`** — check whether Alberghini states any **construction year** for the Monte Patella listening wall and whether his 1:25 survey drawing prints a diameter (vs. `"circa 18 mt"` on `dodecaneso.org`).
+4. **Pitsinos 2015 study (Issuu / PDF)** — confirm caption/date of **fig. 25** (Cinema Roma west arcade & combed panels) and check if any contractor for San Francesco or wall colour for Caserma Regina is named.
 
 ---
 
