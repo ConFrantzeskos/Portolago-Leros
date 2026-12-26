@@ -22,8 +22,28 @@
 
 Run the module with Python to repeat the measurements. Seed 7, height 14 m, nominal girth .875 m. The levels change at 18 and 85 m. The check measured the faces and projected each leaf along the same test direction (.45, .30, .84). The last column double-counts overlapping leaves. The first trial lost roughly one sixth of the surface area at distance, so I increased the grouped widths. All three versions now agree within 0.4% in surface area. Check the actual pattern of sun on the pavement before accepting them. The topology, material indices and height passed in ordinary Python. No new Blender run or timed render.
 
+## Furniture · response to point two
+
+The dates in E4 and `dress.md` allow these objects. Their use in these particular rooms is conjecture. No museum photographs of the four were available in the clone. I have checked the maker’s quoted dimensions against the actual surfaces in `pipeline/vision/arredi.py` and the three interior proofs. The measurements below are reproducible from `life.spline`, the rod centres and the underside of each seat. They are not an independent authentication of the originals.
+
+### 89 · Lariana, 148–160 · the plywood cuts through the upright — high
+
+Look across a chair back in the council room. The 20 mm tube is plausible. Its connection to the ply is impossible. At z = 840 mm the tube centre at x = 188 is at y = 276.9. At that station across the bowed back (u ≈ .91), the plywood runs from about 268 to 278 mm. Its back face goes beyond the centre of the tube. At seat level the opposite happens. In the middle the 14 mm cross rails finish 16 and 24 mm below the seat. Use the bent panel to set both rear curves. Offset the tube axis from the skin by its radius plus the clamp depth and turn the ends into visible fixings. Fit saddles beneath the seat. Check the highlights straight down the frame.
+
+### 90 · Sant’Elia, 163–179 · the seat hangs above its rails — high
+
+In the hotel salone the low front three-quarter view sees the underside. Main tube 25 mm, side supports 19 mm, cross rails 18 mm. At y = −200 and +150 mm the cushion underside is at z = 341.54 and 317.06 mm (`330 − tan(4°) × (y + 35)`). The rails top out at 331 and 309. There is no sling across that gap of 10.54 and 8.06 mm. Give it a continuous seat pan or webbing that reaches both tubes and compress the pad into it. Preserve the space between back and seat. Across the walnut arms the overall width is 566 mm against 550 quoted. Establish which surface the width describes.
+
+### 91 · M40, 291–346 · the paper bail cannot press the sheet — high
+
+In the roller section the bail wheel is 24 mm forward and 20 mm up from the platen axis. The axes are 31.24 mm apart. The paper radius is 19.7 and the wheel radius 5.5. That leaves 6.04 mm of air, and the bail bar itself has no supporting arms. Reduce the offset vector by the factor 25.2 / 31.24, add the arms from the carriage ends, then put a little curl in the free edge. From the clerk’s seat at +y, the long return lever at negative x is on the right. Check the intended handedness against the machine before reversing it.
+
+### 92 · Luminator, 372–379 · the trumpet has a hard shoulder — high on geometry, medium on appearance
+
+The height and diameter match the stated 1870 and 300 mm. At the top the profile changes from 11.7° to 23.5° to 40.2° from vertical in just three straight runs. Seventy-two sides around the body do nothing for those rings across the reflection. In the cinema it reads as a stem with a little cone on it. Fair the meridian through the existing radii, sample it more closely in the last 270 mm, offset the inside along the normal and roll the lip. Keep the source hidden and look for reflected light on the ceiling. The construction of the feed at floor level remains conjectural.
+
 ## Questions for the builder
 
 Please keep a strip of pavement in the first avenue proof and include the foot of a tree against the kerb. That will let me compare the projected area with the pattern on the ground.
 
-The first handoff is the avenue. Next come the furniture, the eleven minutes in the bay and the pier.
+The four furniture checks are complete. Next come the raid and the pier.
