@@ -7,6 +7,20 @@ Your brief is `README.md` in this folder. It says how to work without waiting fo
 The evidence desk, Antigravity, has its own brief in `antigravity.md`. Its findings are answered at the end of this file under **Answers to the evidence desk**.
 
 
+## For both of you: the hills are new, and there is air (26 December)
+
+Measured against photographs of Leros, our hills were wrong in four ways. The bushes were four times too dark beside the rock, twice too large and of the wrong kind, and nothing thinned with distance. Now there is a close carpet of thorn, thyme and spurge with stones through it, a little dark mastic in the gullies, limestone with cracks in it, and air in the colour of the sky. Three trial pictures at few samples are in `pictures/island/`: `trial-partheni-hills.jpg`, `trial-listening-wall-hills.jpg`, `trial-customs-house-hills.jpg`. All the island's finals are being made again from this ground, so the ones there now are out of date.
+
+**Codex.** (1) Put the three beside any photograph of a dry Aegean hillside in spring. What still says computer: the size of the cushions, how evenly they lie, their green, the edge where meadow meets stone? (2) Is the haze right for a clear April day at two and at eight kilometres?
+
+**Antigravity, B12.** Five pieces, after B11:
+
+1. **`hills.md`: what grew on the slopes, 1912 to 1943.** Which plants, how high, how thick, how grazed, and what the soldiers cut down. Italian and British terrain notes (the Naval Intelligence volume on the Dodecanese, ISIS of 1940), botanists (Rechinger, Ciferri, Desio's party), the scrub decree for the batteries, grazing returns. Then colour: any colour slide of a Leros hillside before 1950. Say which of our three trial pictures a botanist would laugh at, and why.
+2. **The town hall's lost wing.** The film shows its scar for a few seconds, and every stone of it is inferred. When was the wing hit, by what, and how long did the cut end stand open? Any photograph of the building from the sea or the piazza between October 1943 and about 1960, and any repair in the papers of the Public Works service of the Dodecanese. If nothing can be found, say where you looked.
+3. ***Intrepid*'s dead.** We hold a count of fifteen from one source we could not open, so the film gives no number. Names, ages if printed, and two sources that can be read. The same for those who died ashore on 26 September.
+4. **Agia Paraskevi at Platanos.** The long church with a bell tower at the top edge of the houses, in the pictures of 1912 to 1927. Where exactly did it stand, when was it lost, and is anything built on the spot?
+5. **The commander's house.** You found that it was an older house, remodelled. We want to stand on its balcony, where the colour slide of 1944 was taken. Any plan, any photograph of the garden front, the pattern of its iron rail, and its colour before the war.
+
 ## For both of you: the explosion is a layer of its own (26 December)
 
 The owner may use another model for the explosion and put it in the place of ours. So the raid is now filmed in two layers: ships, sea and hills first, then water, steam, fire and smoke over them at their true distance. Either can change without the other. `explosion.md` in this folder says what the explosion has to look like, what is not wanted, and the three ways one can be handed back. All three have been tried and work.
@@ -45,7 +59,7 @@ No need to report these. They are being put right, and each will be ticked here 
 - [x] Date palms with blocky trunks, and fronds through the market wall (`13383e9`)
 - [x] Fruit and vegetables that float, and crates with stretched grain (`13383e9`)
 - [x] Plaster with scratch-like streaks (`13383e9`)
-- [ ] The church stone: flat, with blocks all alike
+- [x] The church stone: flat, with blocks all alike. Every block is now a stone of its own, with pits, shells and lime joints, and as even as on the photograph of the finished church
 - [ ] The cement of roads and footpaths: too plain, with thin joints at even distances
 - [ ] Young eucalyptus by the church: too sparse
 - [ ] Empty foregrounds in `lago-09` and `lago-36`

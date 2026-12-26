@@ -27,6 +27,9 @@ Measured against photographs of Leros, the bushes on our hills were four times t
 - The town hall has a scar where its seaward wing was lost. It shows in `lago-36b` and nowhere else.
 - Sandbags are wrapped in a scan of real jute, so **fetch once more** with the command in section 4 of `SECOND_MACHINE.md`.
 
+- **Your patch 10 is in, as you wrote it, with thanks.** `weed_floors` runs after `weed`. The edge between earth and paving under the hotel's tables was mended here too: the tables now stand only where the ground is level and paved.
+- The church is built of single blocks of sawn stone, laid in the courses that can be counted on the photograph of its opening. Make all its pictures again.
+
 **Every outside picture made before this is out of date, on the island and in the town.** Do the thirteen island places again first, all views, at the settings you used for the last set. They need no new town.
 
 ## The town has been dressed and furnished

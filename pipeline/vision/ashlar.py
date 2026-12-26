@@ -62,8 +62,9 @@ class Stones(Body):
         return ob
 
 
-def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spread=0.075, odd=0.13, relief=1.0, smear=0.55):
-    """The stone itself. light and dark are the ends of what one quarry sends; grey is a cooler bed that turns up in some blocks."""
+def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spread=0.042, odd=0.08, relief=1.0, smear=0.55):
+    """The stone itself. light and dark are the ends of what one quarry sends; grey is a cooler bed that turns up in some blocks.
+    On the photograph of the finished church one block differs from the next by about a tenth of a stop, print and all: keep it so."""
     t = M.Tree(name)
     math = lambda op, a, b=None, c=None: _math(t, op, a, b, c)
     at = t.place()
@@ -89,8 +90,8 @@ def poros(name, light="c7b594", dark="a48e6d", grey="b1a58d", lime="d6cab1", spr
     # Colour of the block, then clouds and level beds inside it
     c, d = M.srgb(light), M.srgb(dark)
     tone = t.mix(M.shade(c, 1 - spread), M.shade(c, 1 + spread * 0.8), r)
-    tone = t.mix(tone, M.srgb(grey), math("MULTIPLY", t.ramp(g, 0.55, 1.0), 0.65))
-    tone = t.mix(tone, d, math("MULTIPLY", math("LESS_THAN", b, odd), 0.52))
+    tone = t.mix(tone, M.srgb(grey), math("MULTIPLY", t.ramp(g, 0.55, 1.0), 0.45))
+    tone = t.mix(tone, d, math("MULTIPLY", math("LESS_THAN", b, odd), 0.30))
     beds, cloud = t.noise(stretched(1.6, 1.6, 15.0), 1.0, 6, 0.62), t.noise(stretched(2.3, 2.3, 3.1), 1.0, 5, 0.60)
     tone = t.mix(tone, t.mix((0.84, 0.82, 0.79, 1), (1.10, 1.10, 1.09, 1), t.ramp(beds.outputs[0], 0.32, 0.68)), 0.75, "MULTIPLY")
     tone = t.mix(tone, t.mix((0.83, 0.82, 0.80, 1), (1.12, 1.11, 1.10, 1), t.ramp(cloud.outputs[0], 0.30, 0.70)), 1.0, "MULTIPLY")
@@ -175,8 +176,8 @@ def block(b, path, s0, s1, z0, z1, mat, proud=0.0, arris=0.0022, back=0.014, dee
             s |= {(c, -1), (c, 1)} if any(abs(c - q) < 1e-5 for q in turn) else {(c, 0)}
     s = [(s0, 0)] + sorted(s) + [(s1, 0)]
     z = [z0, z0 + arris, z1 - arris, z1]
-    lean, tip = (0, 0) if corners else (rnd.uniform(-0.0016, 0.0016), rnd.uniform(-0.0014, 0.0014))
-    proud += abs(lean) + abs(tip) - 0.0016          # however it leans, no corner sinks behind the mortar
+    lean, tip = (0, 0) if corners else (rnd.uniform(-0.0009, 0.0009), rnd.uniform(-0.0008, 0.0008))
+    proud += abs(lean) + abs(tip) - 0.0009          # however it leans, no corner sinks behind the mortar
     wide, high = max(s1 - s0, 0.01), max(z1 - z0, 0.01)
 
     def spot(i, height, d):

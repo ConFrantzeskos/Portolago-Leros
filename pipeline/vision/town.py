@@ -7,6 +7,7 @@ module keep their earlier study.
 """
 
 import json
+import os
 import random
 import re
 import subprocess
@@ -1075,6 +1076,40 @@ def weed(scene, spots=((2491.06, -3762.94), (2495.68, -3767.08), (2486.85, -3783
     print("WEEDED", n, flush=True)
 
 
+def weed_floors(scene, sown=("Near weeds", "Near wild", "Wall foot", "Rough ground", "Thicket", "Meadow"), leave=("earth", "Hillside", "sea", "Hedges", "Street lamp")):
+    """Take out the wild plants that come up through a floor, a step or a path. The open floor of a portico does not count as built when the
+    ground is sown, so weeds stood in its tiles. Gardens, and beds of earth, are left as they are."""
+    graph, real, lost = bpy.context.evaluated_depsgraph_get(), [], 0
+    for o in scene.objects:
+        if o.type == "MESH" and o.instance_type != "FACES" and not (o.parent and o.parent.instance_type == "FACES") and not o.hide_render and len(o.data.polygons):
+            b = np.array([o.matrix_world @ Vector(c) for c in o.bound_box])
+            if (b.max(0) - b.min(0))[:2].max() < 400 and not any(w in o.name for w in leave):
+                real.append((o, b.min(0), b.max(0)))
+    for bed in [o for o in scene.objects if o.type == "MESH" and o.instance_type == "FACES" and o.name.startswith(sown) and len(o.data.polygons)]:
+        me, m = bed.data, np.array(bed.matrix_world)
+        c, area = np.empty(len(me.polygons) * 3, np.float32), np.empty(len(me.polygons), np.float32)
+        me.polygons.foreach_get("center", c)
+        me.polygons.foreach_get("area", area)
+        c = c.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+        tall = np.minimum(np.sqrt(area) * max([v[2] for q in bed.children for v in q.bound_box] or [0]), 1.5)
+        gone = set()
+        for o, lo, hi in real:
+            near = np.flatnonzero((c[:, :2] > lo[:2]).all(1) & (c[:, :2] < hi[:2]).all(1) & (c[:, 2] + 0.05 < hi[2]) & (c[:, 2] + tall > lo[2]))
+            if not len(near):
+                continue
+            solid, back = o.evaluated_get(graph) if o.modifiers else o, o.matrix_world.inverted()
+            down = (back.to_3x3() @ Vector((0, 0, -1))).normalized()
+            for i in near:
+                hit, at, face, _ = solid.ray_cast(back @ Vector((c[i, 0], c[i, 1], c[i, 2] + tall[i])), down)
+                if hit and (o.matrix_world @ at).z > c[i, 2] + 0.04 and (o.matrix_world.to_3x3() @ face).normalized().z > 0.7:
+                    gone.add(int(i))
+        for i in gone:
+            for v in me.polygons[i].vertices:
+                me.vertices[v].co.z -= 6
+        lost += len(gone)
+    print("WEEDED FLOORS", lost, flush=True)
+
+
 def palms(top, group):
     """Four palms in the streets, and the two of the market's court, which the aerial print of the 1930s shows still low."""
     old = [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix")]
@@ -1867,6 +1902,7 @@ if __name__ == "__main__":
     import farshore
     farshore.build(scene)
     weed(scene)
+    weed_floors(scene)
     sets.ring(scene, moves.PLACES["market"])
     if "villa-03" in sites:
         sets.wireless(scene, sites["villa-03"]["matrix"])
@@ -1874,4 +1910,5 @@ if __name__ == "__main__":
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     print("AIR before", veil.wrap(), "materials", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
-    print("SAVED", len(bpy.data.objects), "objects")
+    print("SAVED", len(bpy.data.objects), "objects", flush=True)
+    os._exit(0)          # Blender's own way out can hang for good, with seven gigabytes in its hands

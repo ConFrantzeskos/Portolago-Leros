@@ -180,7 +180,7 @@ def flame(name, hexa, power):
 def palette():
     return dict(
         poros=ashlar.poros("Rhodian poros"),
-        base=ashlar.poros("Poros plinth", "a8936f", "86714f", "938668", "c4b593", 0.08, 0.22, smear=0.35),
+        base=ashlar.poros("Poros plinth", "a8936f", "86714f", "938668", "c4b593", 0.055, 0.12, smear=0.35),
         joint=M.surface("Lime joint", "white_stucco_02", "cfc1a2", 0.3, 0.3, 0.002, dust=None, rough=0.95),
         cross=M.plaster("Cast stone", "c4ab81", 0.85, 0.6, 0),
         cap=M.stone("Pale coping stone", "ddd2b8", "c6b796", 0.8),
