@@ -165,7 +165,7 @@ This section applies only if the user has told you, in your own session, to carr
 
 Four hands work on this at once, each in its own place, and they meet in the repository.
 
-**One graphics chip, one program at a time.** Blender's pictures have it by default. Codex puts a file `walk/BUSY` beside the project while the engine is open, and you start no new picture until it is gone; it waits for the picture you are drawing. Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
+**One graphics chip, one program at a time.** Blender's pictures have it by default. Codex puts a file `walk/BUSY` beside the project only while Unreal is drawing a picture or compiling, and you start no new picture until it is gone; it waits for the picture you are drawing. An open editor with nothing running does not hold you up, and a marker older than 30 minutes with no picture being drawn counts for nothing: delete it and go on. **A North's pictures come before anything of Unreal's.** Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
 
 | Who | Where | Does | Leaves alone |
 | --- | --- | --- | --- |

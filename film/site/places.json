@@ -90,7 +90,6 @@
     {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
     {"view": "corner", "alt": "The drum of the cinema turning the corner of the square"},
     {"view": "postcard", "alt": "The cinema from the angle of a postcard of about 1938"},
-    {"view": "portico", "alt": "The covered walk along the side of the cinema, from the square"},
     {"view": "steps", "alt": "Curved steps and round columns below the canopy"},
     {"view": "portal", "alt": "The tall narrow portal above the canopy"},
     {"view": "foyer", "alt": "The round foyer, with glazed doors to the square and a curved stair"},
@@ -230,7 +229,6 @@
    },
    "stills": [
     {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower"},
-    {"view": "sea", "alt": "The lost seaward wing, lettered Casa Littoria"},
     {"view": "front", "alt": "The long front to the square"},
     {"view": "tower", "alt": "The round tower above the corner"},
     {"view": "portico", "alt": "Inside the arcade, looking along the shop windows"},
@@ -282,7 +280,6 @@
     {"view": "nave", "alt": "The plain plastered nave, looking to the altar"},
     {"view": "altar", "alt": "The altar and communion rail"},
     {"view": "bells", "alt": "The three bells in the open tower"},
-    {"view": "porch", "alt": "The doorway at the foot of the tower"},
     {"view": "entrance", "alt": "The nave seen from the altar, looking back to the door"},
     {"view": "apse", "alt": "The rounded apse from behind"},
     {"view": "canonica", "alt": "The door of the priest’s house"},
@@ -317,7 +314,6 @@
     "pinSmall": [4, 36]
    },
    "stills": [
-    {"view": "corner", "alt": "The customs house from the corner, with its tiled canopy"},
     {"view": "front", "alt": "The cut-off corner and the main door, head on"},
     {"view": "sea", "alt": "The side facing the sea, with the loading platform"},
     {"view": "avenue", "alt": "The brick and white side along the avenue"},
@@ -360,7 +356,6 @@
     "pinSmall": [14, 26]
    },
    "stills": [
-    {"view": "quarter", "alt": "The long front of the sailors’ barracks from the quay"},
     {"view": "front", "alt": "The barracks head on, with the full storey over the centre"},
     {"view": "door", "alt": "The main door under its pointed hood, with stone balls on the steps"},
     {"view": "along", "alt": "The front seen along the wall, with the signal mast"},
@@ -409,7 +404,6 @@
     {"view": "court", "alt": "The round garden in the court"},
     {"view": "door", "alt": "The steps and the green door under the shield with its cross"},
     {"view": "entrance", "alt": "The middle block head on, with its steps, shutters and shield"},
-    {"view": "bay", "alt": "The many-sided bay that pushes into the court"},
     {"view": "stair", "alt": "The double stair behind the glazed storey"},
     {"view": "porch", "alt": "The porch on round columns to the right of the middle block"},
     {"view": "hall", "alt": "The stair hall behind the right-hand porch, looking back to the doors"},
@@ -494,13 +488,11 @@
    },
    "stills": [
     {"view": "store", "alt": "The great store from the quay"},
-    {"view": "gate", "alt": "The full-height gate of the store"},
     {"view": "nave", "alt": "Inside the store, under its steel trusses"},
     {"view": "mansion", "alt": "The Casa Rossa and its arched terrace"},
     {"view": "customs", "alt": "The old customs office with its bracketed balcony"},
     {"view": "house", "alt": "The Mattantou house and its many-sided stair tower"},
     {"view": "commander", "alt": "The commander’s villa on its terrace, early on a June morning"},
-    {"view": "ice", "alt": "The single-storey ice works"},
     {"view": "mansion-front", "alt": "The Casa Rossa head on, with a lantern on the roof"},
     {"view": "arcade", "alt": "Under the arches of the Casa Rossa"},
     {"view": "porch", "alt": "The four arches of the Casa Rossa porch"},
@@ -508,7 +500,6 @@
     {"view": "corbel", "alt": "A half-round corbel beside the store gate"},
     {"view": "flank", "alt": "The buttressed side of the store"},
     {"view": "commander-terrace", "alt": "The commander’s terrace, with its scrolled iron rail"},
-    {"view": "tower", "alt": "Three doorways at the foot of the stair tower"},
     {"view": "ice-dock", "alt": "The loading platform of the ice works"},
     {"view": "shutter", "alt": "Louvred shutters on the customs office"},
     {"view": "commander-east", "alt": "The harbour side of the commander’s villa"}
@@ -556,7 +547,6 @@
     {"view": "b-door", "alt": "A front door on villa type B"},
     {"view": "b-curve", "alt": "A deep rounded corner on villa type B"},
     {"view": "b1-square", "alt": "Villa type B.1 head on"},
-    {"view": "b1-door", "alt": "The porch of villa type B.1"},
     {"view": "b1-window", "alt": "A window on villa type B.1"},
     {"view": "a-window", "alt": "A window on villa type A"},
     {"view": "a1-side", "alt": "The side of villa type A.1"}
@@ -597,7 +587,6 @@
     {"view": "3-living", "alt": "A living room on the upper floor"},
     {"view": "12-balcony", "alt": "A balcony on type 1.2"},
     {"view": "13-ribbon", "alt": "The band of windows on type 1.3"},
-    {"view": "1-curve", "alt": "A rounded corner on type 1"},
     {"view": "12-square", "alt": "Type 1.2 head on"},
     {"view": "13-square", "alt": "Type 1.3 head on"},
     {"view": "13-balcony", "alt": "A balcony on type 1.3"},
@@ -643,10 +632,8 @@
     {"view": "a-square", "alt": "Type A head on"},
     {"view": "1-square", "alt": "Type 1 head on"},
     {"view": "2-square", "alt": "Type 2 head on"},
-    {"view": "2-door", "alt": "The entrance of a type 2 block"},
     {"view": "a-back", "alt": "The back of a type A block"},
     {"view": "a2-front", "alt": "The second type A block"},
-    {"view": "a2-porch", "alt": "The columned porch of the second type A block"},
     {"view": "2b-front", "alt": "The second type 2 block"}
    ]
   },
