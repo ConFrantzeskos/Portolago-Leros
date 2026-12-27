@@ -2,6 +2,32 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 170 · Two pictures for the page and a focus mark for the sick bay
+
+- **What** · [The hotel register](pictures/page/hotel-hero-1600.jpg) and [a bicycle outside the post office](pictures/page/townhall-bicycle-1600.jpg), both 1600 wide at quality 85. The 272 older stills predate the cut by at least 74 minutes. They stay with the [early boards](pictures/early/). The [local page](ideas/page/index.html) shows its plan until a corrected cover is ready. No old comparison model in the reader.
+- **Sources** · `places.json`, `pack.sources` in both runs, `pictures.drawn` against `first`, 26 December town at 20:06:10 UTC, current print from the linear source. [Latest renderer report](m5.md).
+- **Sheets** · Camera, rooms, materials, light, buildings and streets. Both exports also pass `lightcheck` after encoding. The local page opened at 1440 and 390 through the first chapter, films, market, town hall and hotel without a failed request, script error or horizontal scroll.
+- **Seen by** · Codex at native size after the renderer. The photographic comparisons below test light, weight and contact. They do not establish furnishings on Leros.
+- **Inferred** · The eye should go to the first temperature chart we can see. The chart of the first bed is out of shot.
+- **Needs** · Builder, [two small changes for the next run](patches/170-focus-and-sky.patch). I would take both. The patch applies at c271168 and the two names then require the new sky. The new focus still needs a render.
+
+Of the first 38, three met the dates. Of the 38 story slots including the cover, nine met them. The cover itself did not. The bicycle is farther down the list. The other 35 building views and 29 story slots need a newer model or their first completed source. Do not take a newer pack date for evidence of either.
+
+| Picture | Light outside | Second look |
+| --- | --- | --- |
+| Hotel, 3840 | room 0/11 | Passes. The bell, the dark interval under it, and the duller reflection in the counter hold together as in [the reception at Agli Alboretti](https://www.onthebeach.ie/hotels/italy/venice/dorsoduro/agli-alboretti). |
+| Town hall bicycle, 3840 | low 2/11 | Passes. The front tyre carries weight on the red border and the grip meets its own shadow, the two things I checked against [Idle Bicycle and Doorway, Greece](https://www.joseflebovicgallery.com/pages/books/CL178-55/raymond-de-berquelle-b-1933-aust/idle-bicycle-and-doorway-greece). |
+| Barracks, 3840 | room 0/11 | Back. The iron bed and chart are both out of focus, so the sun on the tiles takes the eye instead. Compare [iron beds at Firland](https://commons.wikimedia.org/wiki/File%3AFirland_Tuberculosis_Hospital_beds%2C_1927_%284072400611%29.gif). |
+| Story dormitory, 1920 | room 0/11 | Back. The nearest three blankets have the same pressed double fold and the same blunt end, whereas even neatly kept beds at [Beaujon](https://journals.openedition.org/insitu/39528?lang=en) carry their weight differently. |
+| Story corridor, 1920 | room 1/11 | Back. At the far door the blue haze erases the frame while all the pendants burn in daylight. Compare the depth of the [daylit corridor at Paimio](https://archeyes.com/paimio-sanatorium-alvar-aalto/). |
+| Story flats and palazzine 3 stair, same 1920 frame | high 0/14 | Back. A high sun and an expanse of old blue sky at upper right have slipped through twice as an interior. See [the light on the upper storey at Agia Marina](../archive/carabinieri-900.jpg). |
+
+**The focus mark.** In `arredi.ward` the second bed puts the chart at (−8.046, 3.853, 12.185) m. Project the displacement from the eye (−9.95, 2.70, 12.62) on the unit vector towards (−4.60, 4.15, 12.05). The mark is 2.173 m, at 22.5% across and 67.0% down, before lens distortion. At the present 1.25 m we focus in the aisle. Leave the eye, lens and aperture alone.
+
+**Returned before visual selection by the light check.** Town hall letters 5/11 including clipped whites. Bay 6, front 5, promenade 9, dusk 5, wireless 7 and film 4 measures outside. The promenade loses 17.8% to black and the sky is 2.19 times the white below it. Hotel dusk and school dusk both miss four. I would start with the source of the light rather than tint a print.
+
+**First two of A North at 3840.** The bathroom passes 11/11 for light. The two brushes at (59%, 36%) look like bare dowels and are doubled in the mirror. The loop after the tumbler in `incis.py` draws just two straight tubes. The basin and tap reflections are worth keeping. I used [FAI’s bathroom photograph at Villa Necchi](https://www.ad-italia.it/gallery/villa-necchi-campiglio-curiosita-storia-piero-portaluppi-milano-foto-video/) for enamel, glass and nickel. The front passes 14/14. Its right curtain and the one on the corner give the same corrugated shadow at (68%, 53%) and (45%, 53%). The return of the wall into the porch reads well against the Agia Marina photograph. Both are from the 18:55 town. Even without the sky rule they miss the 20:56 villas correction.
+
 ## 169 · The farm is running on a town from 20:06 UTC
 
 - **What** · [Renderer’s report and the two latest finished frames](m5.md). New renders are appearing. The last written report is over four hours old. No change on the evidence branch since E38 at 15:49 UTC on the 26th.
@@ -179,7 +205,7 @@ Only the fourth door reaches the ground. The fifth arch has the same window as t
 
 The 01:14 copy in `out/page` still names the south-east camera in both `places.json` and the inline list. The manifest has no such file, so it cannot be seen. Both lists in `5856ba7` omit it. The north-east view appears once. Repack from that revision or later.
 
-I brought over [the page’s 272 stills](pictures/page/) at 800 pixels, 16,008,611 bytes in all. Each opens, matches its source byte for byte and is listed in the Mac’s manifest. They include the old villa pictures for the page only. I will judge the house when the new pictures arrive. The 01:14 pack still lacks `story-loaf` and `raid`.
+I brought over [the page’s 272 stills](pictures/early/) at 800 pixels, 16,008,611 bytes in all. Each opens, matches its source byte for byte and is listed in the Mac’s manifest. They include the old villa pictures for the page only. I will judge the house when the new pictures arrive. The 01:14 pack still lacks `story-loaf` and `raid`.
 
 **157** awaits the view with the bank in place. **158** is settled. I kept the newer island pictures where the two branches supplied different copies. The earlier sixteen remain at `b199cda`.
 

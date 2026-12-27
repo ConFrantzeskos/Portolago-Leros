@@ -4,9 +4,9 @@ These are decisions on individual studies at their native size. No picture here 
 
 ## The two generated pictures
 
-**Aerial at night · Reject.** Compare the [model from above](../../../pictures/page/querini-air-800.jpg) with the [1934 elevation](../../../../archive/market-side-900.jpg). The synthetic night picture turns the closed outer wall of the market into a luminous colonnade. It shifts the shop openings and adds balconies. The nearest group of diners merges into a mass at the kerb. The apparent light from so many tables would need a second, unseen light source. No movement test. Keep the idea of a late crossing in front of headlights. The discarded image stays off the board.
+**Aerial at night · Reject.** Compare the [model from above](../../../pictures/early/querini-air-800.jpg) with the [1934 elevation](../../../../archive/market-side-900.jpg). The synthetic night picture turns the closed outer wall of the market into a luminous colonnade. It shifts the shop openings and adds balconies. The nearest group of diners merges into a mass at the kerb. The apparent light from so many tables would need a second, unseen light source. No movement test. Keep the idea of a late crossing in front of headlights. The discarded image stays off the board.
 
-**The supper · Reject.** [Model from the street](../../../pictures/page/querini-street-800.jpg) and [period photograph](../../../../archive/querini-900.jpg). The eye has moved. The turn at the end, spacing of piers, height at the tips of the canopies, shop order and kerb have all drifted. It would be impossible to dissolve between these pictures without the buildings moving. The sails have no convincing means of carrying the wind load. The food repeats. Withdraw the supper altogether.
+**The supper · Reject.** [Model from the street](../../../pictures/early/querini-street-800.jpg) and [period photograph](../../../../archive/querini-900.jpg). The eye has moved. The turn at the end, spacing of piers, height at the tips of the canopies, shop order and kerb have all drifted. It would be impossible to dissolve between these pictures without the buildings moving. The sails have no convincing means of carrying the wind load. The food repeats. Withdraw the supper altogether.
 
 ## The opening
 

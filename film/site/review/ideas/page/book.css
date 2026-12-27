@@ -12,7 +12,7 @@
 .brand [lang=el]{font-size:17px;letter-spacing:0;padding-left:10px;border-left:1px solid var(--line)}
 .top nav a {font-weight:500}
 .top nav a:hover {color:var(--red)}
-.index-toggle,.cover.pictured::after,.panorama .cover-plan {display:none}
+.index-toggle,.cover.pictured::after,.pictured .panorama .cover-plan {display:none}
 .panorama {isolation:isolate;position:relative;overflow:hidden;background:var(--sky);text-align:center}
 .panorama img {object-position:53% 45%}
 .cover h1 {margin:0;position:absolute;top:16%;transform:translateY(-50%);width:100%;font-size:clamp(90px,min(14vw,20svh),275px);letter-spacing:-.07em;line-height:1}
@@ -139,3 +139,11 @@ h2 em {font-style:inherit}
 @media(min-width:681px) and (max-height:760px) {
   .cover h1 {font-size:min(12vw,15svh);top:14%}
 }
+
+/* Use the town plan until a new cover clears the photographic review. */
+.cover:not(.pictured) .panorama {background:var(--ink);color:var(--paper)}
+.cover:not(.pictured) .cover-plan {--m-streets:#30546a;--m-roofs:#41657a;opacity:.6}
+.cover:not(.pictured) .cover-plan .m-named {fill:#83a3af}
+.cover:not(.pictured) h1 {top:50%}
+.spread:has(> .plate[hidden]) {grid-template-columns:minmax(0,1fr)}
+.spread:has(> .plate[hidden]) .telling {max-width:46rem;margin-inline:auto}

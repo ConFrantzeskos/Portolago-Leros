@@ -8,7 +8,7 @@
 - The same lamp recurs and the bottles form little picket fences. The garden lamp was hidden without its globe. The view out of the market has no town behind it.
 - Keep this as a fixed control. Do the next design pass with an open kitchen, much darker overhead, with the light falling on things people actually use.
 
-[1934 plan](../../archive/market-plan-900.jpg) · [elevation](../../archive/market-side-900.jpg) · [model of the empty court](../pictures/page/market-court-800.jpg) · [what was inferred](../inferred.md). The model follows the surveyed size. The court was built larger than the drawing. Neither the drawing nor the old photograph can establish the future use. The trees at maturity, bar, stock and light are proposals.
+[1934 plan](../../archive/market-plan-900.jpg) · [elevation](../../archive/market-side-900.jpg) · [model of the empty court](../pictures/early/market-court-800.jpg) · [what was inferred](../inferred.md). The model follows the surveyed size. The court was built larger than the drawing. Neither the drawing nor the old photograph can establish the future use. The trees at maturity, bar, stock and light are proposals.
 
 The one camera is `threshold` in [mercato.py](../films/board/mercato.py) at b58b60d. The imported market alone, 21.4 mm, f/2.4, eye (−0.76, −10.05, 1.35) m and aim (1.03, 0.23, 2.82) in local coordinates. July 23, dusk sky, sun off. Cycles CPU, 48 samples at 640 × 360, trim −0.52. The checked file, including its JPEG encoding, stays fixed. Use a lossless plate and matching depth for any production layers.
 

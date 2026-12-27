@@ -12,7 +12,7 @@ const web = location.protocol.startsWith('http')
 const town = $('#town'), entry = $('#entry')
 const titleOfPage = document.title
 /* The name of a picture from an address in the page, or nothing for one that is not in media/. */
-const nameOf = url => url?.match(/(?:pictures[/]page|compare)[/]([^/]+)-800[.]jpg$/) ? url.replace('../../pictures/page/', 'stills/').slice(0,-8) : null
+const nameOf = url => url?.match(/pictures[/]page[/]([^/]+)-1600[.]jpg$/) ? url.replace('../../pictures/page/', 'stills/').slice(0,-9) : null
 /* Every picture the page itself names, read before anything is changed. check() goes by it. */
 const written = $$('img, [data-large]').flatMap(n => [n.getAttribute('src'), n.dataset.large, ...(n.getAttribute('srcset') || '').split(',').map(c => c.trim().split(' ')[0])]).filter(Boolean)
 
@@ -23,7 +23,7 @@ written.push(...Object.values(originals).flat().flatMap(archiveFiles))
 
 /* A picture is named as in media/, without its ending. made.pictures gives its widths. The widest is the plain file. */
 const widths = name => made.pictures[name]
-const src = name => name.replace(/^stills[/]/, '../../pictures/page/') + '-800.jpg'
+const src = name => name.replace(/^stills[/]/, '../../pictures/page/') + '-1600.jpg'
 const small = name => src(name, 0)
 const large = name => src(name, widths(name).length - 1)
 const srcset = name => widths(name).map((w, i) => `${src(name, i)} ${w}w`).join(', ')
@@ -166,6 +166,7 @@ function buildCover() {
   link.classList.add('soon')
   link.removeAttribute('href')
   $('small', link).textContent = 'Film coming soon'
+  $('time', link)?.remove()
 }
 
 /* The story. A picture that has not been made yet takes its frame and caption away with it. */
@@ -179,7 +180,7 @@ function buildStory() {
     }
     const left = $$('img', figure).length
     // A film that is made is shown even without its picture, and the last sentence of the story stands without one.
-    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !made.films[figure.dataset.film] && !figure.matches('.last')
+    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !figure.dataset.film && !figure.matches('.last')
     const pair = figure.closest('.two-up')
     if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
   }
@@ -206,7 +207,12 @@ function buildStory() {
   for (const figure of $$('#story figure[data-film]:not([hidden])')) {
     const name = figure.dataset.film, frame = make('div', { class: 'opening shade' })
     figure.prepend(frame)
-    if (!made.films[name]) { frame.append($('.look', figure), make('span', { class: 'tag' }, 'Film coming soon')); continue }
+    if (!made.films[name]) {
+      const still = $('.look', figure)
+      frame.classList.toggle('bare', !still)
+      frame.append(...(still ? [still] : [make('strong', {}, figure.dataset.title)]), make('span', { class: 'tag' }, 'Film coming soon'))
+      continue
+    }
     const look = $('.look', figure), img = look && $('img', look)
     frame.classList.toggle('bare', !img)
     look?.remove()
@@ -230,14 +236,14 @@ function setYears(figure, images) {
 
 /* The films: the long one, then a walk for each building. */
 function buildFilms() {
-  const ready = made.films[film.name], length = $('#play-film time').textContent
+  const ready = made.films[film.name], length = $('#play-film time')?.textContent
   const frame = make('div', { class: 'film-frame shade' }, widths('stills/film') && picture('stills/film', '', '(max-width:820px) 100vw, 66vw'),
     ready ? make('button', { class: 'play', type: 'button', onclick: playFilm }, icon('play'), make('b', {}, 'Play the film')) : make('span', { class: 'tag' }, 'Coming soon'))
   const index = places.every(p => made.films[walk(p)])
   $('#film-lead').append(frame, make('div', {},
     make('h3', { lang: 'it' }, film.title),
     make('p', {}, 'From the marsh before sunrise to the lamps along the sea wall. It has no actors and no music, only the wind, the water, the wireless and the town.'),
-    make('small', {}, `${length}. Titles in English, with captions in Italian and Greek.`),
+    make('small', {}, `${length ? length + '. ' : ''}Titles in English, with captions in Italian and Greek.`),
     // With every walk made, the names and lengths are enough. The pictures stand further down, with the buildings.
     index && make('ul', { class: 'film-index' }, ...places.map(p => make('li', {}, make('button', { type: 'button', 'aria-label': `Play the film of ${p.it}, ${lasts(walk(p))}`, onclick: () => play(walk(p), `Film of ${p.it}`) }, make('span', { lang: 'it' }, p.it), make('small', {}, lasts(walk(p)))))))))
   $('#film-list').hidden = index
@@ -263,6 +269,7 @@ function fillReel(p, frame, stills) {
     frame.classList.add('shade')
     frame.append(make('button', { class: 'play', type: 'button', onclick: () => play(walk(p), `Film of ${p.it}`) }, icon('play'), make('b', {}, `Play the film, ${lasts(walk(p))}`)))
   } else frame.append(make('span', { class: 'tag' }, 'Film coming soon'))
+  if (p.walk) frame.after(make('p', { class: 'note' }, make('b', {}, film ? 'The film: ' : 'The film to come: '), p.walk[0].toLowerCase() + p.walk.slice(1)))
   return !poster && !!name
 }
 
@@ -416,6 +423,7 @@ function openEntry(p) {
           p.map && make('div', { class: 'shot', hidden: true }, locator(p, 9 / 16, 620))),
         make('div', { class: 'entry-text' },
           make('div', { class: 'prose' }, ...p.text.map(t => make('p', {}, t))),
+          p.tale && make('section', { class: 'tale' }, make('h2', {}, p.tale.title), make('p', {}, p.tale.text)),
           p.more && make('p', { class: 'more' }, make('a', { href: p.more.url, target: '_top' }, p.more.text)),
           make('div', { class: 'basis' },
             make('div', {}, make('h2', {}, 'Drawings and photographs used'), make('p', {}, p.rests))),

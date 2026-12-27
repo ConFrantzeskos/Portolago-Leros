@@ -11,7 +11,7 @@ def image(name):
             'villa':'../../pictures/a-north/unreal/an-living-cycles.jpg',
             'regina':'../../ideas/regina-unlit.jpg'}.get(name)
     if not path:
-        path = '../../pictures/' + (name + '.jpg' if '/' in name else 'page/' + name + '-800.jpg')
+        path = '../../pictures/' + (name + '.jpg' if '/' in name else 'early/' + name + '-800.jpg')
     assert (here/path).is_file(), path
     return path
 

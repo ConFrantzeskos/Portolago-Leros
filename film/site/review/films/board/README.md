@@ -24,7 +24,7 @@ Start so close that the white stroke could be phosphorescence on water. Pull bac
 
 ### 1.2 · A town in six years · lago-06 · waterline
 
-![A town in six years](../../pictures/page/cover-800.jpg)
+![A town in six years](../../pictures/early/cover-800.jpg)
 
 Run level with the water. The hotel, the clock and the cinema slide clear of one another. At the height of the rush, let a skiff cross and briefly hide the entire town.
 
@@ -32,7 +32,7 @@ Run level with the water. The hotel, the clock and the cinema slide clear of one
 
 ### 1.3 · Whose street? · Via Querini Stampalia
 
-![Whose street?](../../pictures/page/story-window-800.jpg)
+![Whose street?](../../pictures/early/story-window-800.jpg)
 
 Land under the shop awnings. Reflections of the grand façades run backwards in curved glass. Here we learn who owned the shops and whose land was taken to build the town.
 
@@ -40,7 +40,7 @@ Land under the shop awnings. Reflections of the grand façades run backwards in 
 
 ### 1.4 · A piece of sky · lago-36b · matched cut
 
-![A piece of sky](../../pictures/page/wing-without-800.jpg)
+![A piece of sky](../../pictures/early/wing-without-800.jpg)
 
 Hold on the town hall before and after the loss of its wing. Carry the crack across the cut from the September raid. Leave the gap open through the German occupation and the British administration that followed.
 
@@ -48,7 +48,7 @@ Hold on the town hall before and after the loss of its wing. Carry the crack acr
 
 ### 1.5 · A lesson in Greek · lago-15 · low in the court
 
-![A lesson in Greek](../../pictures/page/story-court-800.jpg)
+![A lesson in Greek](../../pictures/early/story-court-800.jpg)
 
 After the handover to Greece, stay with the islanders. Follow the rebuilding of the church and the reopening of the cinema. At the school, fall from a high circle of sky to the worn edge of a step.
 
@@ -56,7 +56,7 @@ After the handover to Greece, stay with the islanders. Follow the rebuilding of 
 
 ### 1.6 · Lakki · lago-41 · extend the rise
 
-![Lakki](../../pictures/page/story-climb-800.jpg)
+![Lakki](../../pictures/early/story-climb-800.jpg)
 
 Reverse the opening. Rise through the school roofline. Let the streets become a drawing again, then go higher than the drawing ever went, past both headlands to the open Aegean. Leave the question to the viewer.
 
@@ -78,7 +78,7 @@ The last minute belongs to Greek Lakki. Give the restored cinema and the church 
 
 ### 2.1 · Small enough to see under the rail · Quay · height study
 
-![Small enough to see under the rail](../../pictures/page/story-promenade-800.jpg)
+![Small enough to see under the rail](../../pictures/early/story-promenade-800.jpg)
 
 Descend from the mountains until a single pier of the rail blocks the view. Run at a child’s height along the openings. Give us the Greek island, the Italian garrison and that September’s change of sides on the way down.
 
@@ -118,7 +118,7 @@ Move once, to the naval point. The bow comes up, stays upright long enough to re
 
 ### 2.6 · The distance home · Shoreline · new low eye
 
-![The distance home](../../pictures/page/story-front-800.jpg)
+![The distance home](../../pictures/early/story-front-800.jpg)
 
 Find the same pale waterline through a swell. Stay low. Lose the entire town behind one small wave. When the roofs come back, tell us the boy swam ashore with a burnt hand. Keep the last approach uncaptioned.
 
@@ -140,7 +140,7 @@ The boy’s account gives us the flag, basil, apple and swim. The shore and the 
 
 ### 3.1 · Take your seat · Cinema · upper circle
 
-![Take your seat](../../pictures/page/cinema-balcony-800.jpg)
+![Take your seat](../../pictures/early/cinema-balcony-800.jpg)
 
 In the restored theatre, go down through rows of seat backs. Project the bay onto the blank screen until its edges pass outside the frame. The entry into the past should feel utterly ordinary.
 
@@ -148,7 +148,7 @@ In the restored theatre, go down through rows of seat backs. Project the bay ont
 
 ### 3.2 · The school on paper · Ginnasio · proposed
 
-![The school on paper](../../pictures/page/ginnasio-prow-800.jpg)
+![The school on paper](../../pictures/early/ginnasio-prow-800.jpg)
 
 Follow a blade of sun around the curved end of the unbuilt secondary school. Let a ruled line and the architect’s date remain on the ground long enough to understand what we have entered.
 
@@ -156,7 +156,7 @@ Follow a blade of sun around the curved end of the unbuilt secondary school. Let
 
 ### 3.3 · The full square · lago-36 · fixed eye
 
-![The full square](../../pictures/page/wing-with-800.jpg)
+![The full square](../../pictures/early/wing-with-800.jpg)
 
 Sweep the arcades and come to rest opposite the intact town hall. Name the Fascist offices in the wing. Give its last window a full breath of screen time.
 
@@ -164,7 +164,7 @@ Sweep the arcades and come to rest opposite the intact town hall. Name the Fasci
 
 ### 3.4 · The missing frames · lago-36b · same eye
 
-![The missing frames](../../pictures/page/wing-without-800.jpg)
+![The missing frames](../../pictures/early/wing-without-800.jpg)
 
 Cut straight across the loss of the wing. Register the surviving corner to the pixel. Now take the camera through the space that was solid a moment ago. Hold on what was lost in the war.
 
@@ -172,7 +172,7 @@ Cut straight across the loss of the wing. Register the surviving corner to the p
 
 ### 3.5 · The house lights · Cinema · circular stair
 
-![The house lights](../../pictures/page/cinema-foyer-800.jpg)
+![The house lights](../../pictures/early/cinema-foyer-800.jpg)
 
 Come back into the hall as the lights rise. Pass the little settee on the landing, then let the street fall into view through the doors. Tell us that the island reopened the cinema in 2009.
 
@@ -180,7 +180,7 @@ Come back into the hall as the lights rise. Pass the little settee on the landin
 
 ### 3.6 · Outside · lago-24 · reverse angle
 
-![Outside](../../pictures/page/story-dusk-800.jpg)
+![Outside](../../pictures/early/story-dusk-800.jpg)
 
 Turn and look back. From the square, the cinema itself is the screen, its doorway still glowing. Hold long enough for a car to turn the corner and carry its light across the curve.
 
@@ -202,7 +202,7 @@ Match a present-day exterior to the model for the last cut. This needs a new vie
 
 ### 4.1 · A hole in the sky · Market · look up
 
-![A hole in the sky](../../pictures/page/market-oculus-800.jpg)
+![A hole in the sky](../../pictures/early/market-oculus-800.jpg)
 
 Begin staring straight up. Take in a palm tip, the lip of the roof, then the whole circle. Roll down a column until a dark line in the floor leads us away.
 
@@ -210,7 +210,7 @@ Begin staring straight up. Take in a palm tip, the lip of the roof, then the who
 
 ### 4.2 · The first crossing · lago-14 · April 1938
 
-![The first crossing](../../pictures/page/ring-1938-800.jpg)
+![The first crossing](../../pictures/early/ring-1938-800.jpg)
 
 Follow the dark line past the fruit. Use a column to hide a cut to the curving street of Greek-owned shops. Each excursion must come back to precisely the same gate.
 
@@ -218,7 +218,7 @@ Follow the dark line past the fruit. Use a column to hide a cut to the curving s
 
 ### 4.3 · The stretcher · lago-28 · September 1943
 
-![The stretcher](../../pictures/page/ring-1943-september-800.jpg)
+![The stretcher](../../pictures/early/ring-1943-september-800.jpg)
 
 The same movement brings us past sandbags and a stretcher. The next gap takes us out to the quay on the Sunday the destroyers were attacked. Come back before the echo dies.
 
@@ -226,7 +226,7 @@ The same movement brings us past sandbags and a stretcher. The next gap takes us
 
 ### 4.4 · The broken circuit · lago-34 · November 1943
 
-![The broken circuit](../../pictures/page/ring-1943-november-800.jpg)
+![The broken circuit](../../pictures/early/ring-1943-november-800.jpg)
 
 German forces take the island. Wire stops the shortcut. Let the camera come to a complete halt for the first time. Let a dead leaf move farther than we can.
 
@@ -234,7 +234,7 @@ German forces take the island. Wire stops the shortcut. Let the camera come to a
 
 ### 4.5 · The ball · lago-37 · March 1948
 
-![The ball](../../pictures/page/ring-1948-800.jpg)
+![The ball](../../pictures/early/ring-1948-800.jpg)
 
 Keep the same column in the same place for the cut. The oranges have come back. Give the little ball one uneven bounce, let it hesitate and begin to roll towards the light.
 
@@ -242,7 +242,7 @@ Keep the same column in the same place for the cut. The oranges have come back. 
 
 ### 4.6 · The fourth gate · lago-42 · the sea wall
 
-![The fourth gate](../../pictures/page/story-bay-800.jpg)
+![The fourth gate](../../pictures/early/story-bay-800.jpg)
 
 Take the exit. Stay just above the paving all the way to the sea. When the rail fills the frame tip up, as at the start. This time there is no roof to tell us where the sky ends.
 

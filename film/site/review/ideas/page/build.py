@@ -6,8 +6,8 @@ import re
 here = Path(__file__).resolve().parent
 site = here.parents[2]
 pictures = here.parents[1] / 'pictures/page'
-images = {f'stills/{p.name[:-8]}': [800] for p in pictures.glob('*-800.jpg')}
-images.update({f'compare/{p.name[:-8]}': [800] for p in (here/'compare').glob('*-800.jpg')})
+images = {f'stills/{p.stem.removesuffix('-1600')}': [1600] for p in pictures.glob('*-1600.jpg')}
+# The first model comparisons predate the new town. Keep them out of the reader.
 assert 'stills/market-south-east' not in images
 page = (site / 'index.html').read_text()
 page = page.replace('href="style.css?v=9"', 'href="../../../style.css"')
@@ -19,13 +19,13 @@ page = re.sub(r'(?<=[" ,])((?:island|archive|models)/[\w-]+\.jpg)', r'../../../\
 def plate(match):
     tag, key = match.group(), match.group(1)
     tag = re.sub(r' srcset="[^"]+"', '', tag)
-    path = '../../pictures/page/' + key + '-800.jpg'
+    path = '../../pictures/page/' + key + '-1600.jpg'
     attr = 'src="'+path+'"' if 'stills/'+key in images else 'data-wait="'+key+'"'
     return re.sub('src="[^"]+"', attr, tag, count=1)
 page = re.sub(r'<img [^>]*?src="media/stills/([^"]+?)(?:-800|-1600)?\.jpg"[^>]*>', plate, page)
 reader = (site / 'site.js').read_text().replace('archive/${o.file}', '../../../archive/${o.file}').replace('captions/portolago-film','../../../captions/portolago-film')
-reader = re.sub(r'^const src = .*$', "const src = name => name.replace(/^stills[/]/, '../../pictures/page/') + '-800.jpg'", reader, flags=re.M)
-reader = re.sub('^const nameOf = .*$', """const nameOf = url => url?.match(/(?:pictures[/]page|compare)[/]([^/]+)-800[.]jpg$/) ? url.replace('../../pictures/page/', 'stills/').slice(0,-8) : null""", reader,flags=re.M)
+reader = re.sub(r'^const src = .*$', "const src = name => name.replace(/^stills[/]/, '../../pictures/page/') + '-1600.jpg'", reader, flags=re.M)
+reader = re.sub('^const nameOf = .*$', """const nameOf = url => url?.match(/pictures[/]page[/]([^/]+)-1600[.]jpg$/) ? url.replace('../../pictures/page/', 'stills/').slice(0,-9) : null""", reader,flags=re.M)
 reader = reader.replace("const name = nameOf(img.getAttribute('src'))", "const name = img.dataset.wait ? 'stills/' + img.dataset.wait : nameOf(img.getAttribute('src'))")
 assert 'src="reader.js"' in page and 'href="../../../style.css"' in page
 (here/'index.html').write_text(page)

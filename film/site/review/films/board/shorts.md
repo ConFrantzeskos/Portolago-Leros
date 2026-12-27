@@ -32,7 +32,7 @@ These are the frames I would put on the film cards. Each line describes what the
 
 ### 1 · Mercato di Portolago
 
-![The missing roof](../../pictures/page/market-oculus-800.jpg)
+![The missing roof](../../pictures/early/market-oculus-800.jpg)
 
 **The missing roof**
 
@@ -42,7 +42,7 @@ A palm frond brushes the bright rim of a circle overhead. Turn with it until we 
 
 ### 2 · Cinema-Teatro Roma
 
-![The view from the stage](../../pictures/page/cinema-stage-800.jpg)
+![The view from the stage](../../pictures/early/cinema-stage-800.jpg)
 
 **The view from the stage**
 
@@ -52,7 +52,7 @@ Give every empty seat a view straight back at us. A thin strip of light travels 
 
 ### 3 · Albergo Roma
 
-![The keys](../../pictures/page/hotel-desk-800.jpg)
+![The keys](../../pictures/early/hotel-desk-800.jpg)
 
 **The keys**
 
@@ -62,7 +62,7 @@ Come in low over the brass bell. The keys hang in their little wooden rooms, and
 
 ### 4 · Scuola elementare e asilo
 
-![The small chair](../../pictures/page/school-ring-800.jpg)
+![The small chair](../../pictures/early/school-ring-800.jpg)
 
 **The small chair**
 
@@ -72,7 +72,7 @@ Track along the curve of the pegs until a chair tells us how far to lower the ca
 
 ### 5 · Municipio e Casa del Fascio
 
-![The glass stair](../../pictures/page/townhall-stair-800.jpg)
+![The glass stair](../../pictures/early/townhall-stair-800.jpg)
 
 **The glass stair**
 
@@ -82,7 +82,7 @@ Climb close to the glass. The town outside breaks into bright vertical strips wh
 
 ### 6 · Chiesa di San Francesco
 
-![The gap in the tower](../../pictures/page/church-bells-800.jpg)
+![The gap in the tower](../../pictures/early/church-bells-800.jpg)
 
 **The gap in the tower**
 
@@ -92,7 +92,7 @@ From the foot of the tower, look straight up between two walls of stone. Three b
 
 ### 7 · Dogana
 
-![The harbour indoors](../../pictures/page/customs-landing-800.jpg)
+![The harbour indoors](../../pictures/early/customs-landing-800.jpg)
 
 **The harbour indoors**
 
@@ -102,7 +102,7 @@ A checkerboard of red and white tiles runs straight up to a rectangle of dazzlin
 
 ### 8 · Caserma Marinai
 
-![Behind the green doors](../../pictures/page/barracks-corridor-800.jpg)
+![Behind the green doors](../../pictures/early/barracks-corridor-800.jpg)
 
 **Behind the green doors**
 
@@ -112,7 +112,7 @@ Come down the centre of the long green passage. One door stands open just far en
 
 ### 9 · Infermeria Autonoma R. Marina
 
-![The red rail](../../pictures/page/hospital-stair-800.jpg)
+![The red rail](../../pictures/early/hospital-stair-800.jpg)
 
 **The red rail**
 
@@ -152,7 +152,7 @@ From the overexposed window, turn until the shadow of the sash crosses the folde
 
 ### 13 · Palazzine per sottufficiali
 
-![The bay window](../../pictures/page/palazzine-3-living-800.jpg)
+![The bay window](../../pictures/early/palazzine-3-living-800.jpg)
 
 **The bay window**
 
@@ -162,7 +162,7 @@ Circle the little round table. The windows turn with it and the street appears t
 
 ### 14 · Case operaie
 
-![The outside stair](../../pictures/page/workers-a-back-800.jpg)
+![The outside stair](../../pictures/early/workers-a-back-800.jpg)
 
 **The outside stair**
 
@@ -172,7 +172,7 @@ A white stair climbs diagonally across a red wall. Start with its shadow. Let th
 
 ### 15 · Via Querini Stampalia
 
-![The bend](../../pictures/page/querini-canopy-800.jpg)
+![The bend](../../pictures/early/querini-canopy-800.jpg)
 
 **The bend**
 
@@ -182,7 +182,7 @@ Travel just below the shop awnings. The two sides of the street almost touch in 
 
 ### 16 · Casa del Balilla
 
-![The height of a child](../../pictures/page/balilla-porch-800.jpg)
+![The height of a child](../../pictures/early/balilla-porch-800.jpg)
 
 **The height of a child**
 
@@ -192,7 +192,7 @@ Look up from knee height into three immense arches. Turn to reveal the lettering
 
 ### 17 · Circolo Ufficiali della Regia Marina
 
-![Five doors onto the bay](../../pictures/page/club-doors-800.jpg)
+![Five doors onto the bay](../../pictures/early/club-doors-800.jpg)
 
 **Five doors onto the bay**
 
@@ -202,7 +202,7 @@ Skim the water until all five arched doors fit across the frame. Let the sun cat
 
 ### 18 · Ginnasio
 
-![The street that nearly was](../../pictures/page/ginnasio-prow-800.jpg)
+![The street that nearly was](../../pictures/early/ginnasio-prow-800.jpg)
 
 **The street that nearly was**
 
@@ -212,7 +212,7 @@ Keep one line of the original drawing on screen while the curved wall rises out 
 
 ### 19 · Lepida
 
-![Across the bay](../../pictures/page/airmen-balcony-800.jpg)
+![Across the bay](../../pictures/early/airmen-balcony-800.jpg)
 
 **Across the bay**
 

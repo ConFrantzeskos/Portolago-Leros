@@ -1,0 +1,21 @@
+--- a/pipeline/vision/barracks.py
++++ b/pipeline/vision/barracks.py
+@@ -80,5 +80,5 @@
+ _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
+ VIEWS = dict(
+-    hero=dict(at=(-9.95, 2.7, 12.62), to=(-4.6, 4.15, 12.05), lens=35, day="1939-02-10", hour=12.25, sky="blue", focus=(2.8, 1.25)),
++    hero=dict(at=(-9.95, 2.7, 12.62), to=(-4.6, 4.15, 12.05), lens=35, day="1939-02-10", hour=12.25, sky="blue", focus=(2.8, 2.17)),
+     front=dict(_am, at=(0.0, -33.5, 1.7), to=(0.0, 0, 6.6), lens=24),
+     quarter=dict(_am, at=(41.5, -21.0, 1.65), to=(9.0, 1.0, 5.6), lens=30, sky="blue soft"),
+--- a/film/site/pictures.py
++++ b/film/site/pictures.py
+@@ -38,7 +38,7 @@
+     school-copybook school-hall school-stair townhall-stair townhall-hall townhall-council church-altar church-apse church-rail church-hero church-nave customs-hall
+     customs-arms barracks-hero barracks-dormitory barracks-corridor barracks-beds hospital-hero hospital-hall hospital-stair hospital-window hospital-rail regina-hall regina-hero
+-    gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-stair palazzine-3-passage workers-hero workers-1-stair
++    gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-passage workers-hero workers-1-stair
+     workers-2-kitchen workers-2-range querini-hero balilla-hero club-racket club-stair ginnasio-refectory ginnasio-gallery story-kitchen story-dormitory story-corridor
+-    story-loaf story-flats story-window
++    story-loaf story-window
+     story-reeds story-lepida story-promenade story-bay story-front story-dusk story-wireless story-flag film market-arches hotel-dusk school-dusk townhall-letters townhall-bicycle
+ """.split())
