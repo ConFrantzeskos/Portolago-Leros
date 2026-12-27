@@ -74,8 +74,8 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 | | In hand | Next |
 | --- | --- | --- |
 | **Builder** | The measured ground into the model | The Mercato's shell |
-| **Codex** | The three readings asked for on 27 December: the wall, the turn of every wing, the height of the quay | The Mercato's shell, checked against sheets and photographs before anything goes into it |
-| **Antigravity** | The blind survey for layers 0 to 4. It is the only thing that keeps the ground from being locked | The English page, once through, then the evidence for the Mercato |
+| **Codex** | Its three blind readings are in. Now the photographer of the square, and the hole in layer 2 if there is one | The Mercato's shell, checked against sheets and photographs before anything goes into it |
+| **Antigravity** | Its survey is in. Now its answer to this page, then three corrections | The English page, once through, then the evidence for the Mercato |
 | **M5** | Nothing drawn | The grey town over the old photographs, then the pilot's timings |
 
 ## How we keep to it
@@ -85,7 +85,8 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 3. **A new wish of the owner** is placed in the list the same day, and the builder says what moves back for it.
 4. **Research serves the building in hand,** one wave ahead of the model, and answers a question that somebody has asked.
 5. **Anything sent back twice stops.** Find the cause before a third try.
-6. **Two looks before the owner's:** Codex asks whether it is a photograph, Antigravity whether it is true. At full size, beside a real one.
+6. **A photograph is a surveyor.** No building's shell passes until the bare model has been laid over a real photograph of it from the photographer's own standpoint, with points held back for the test. The rule is in [layers.md](pipeline/vision/standards/layers.md), the list of pictures in [photographs.md](pipeline/vision/canon/photographs.md).
+7. **Two looks before the owner's:** Codex asks whether it is a photograph, Antigravity whether it is true. At full size, beside a real one.
 
 ## Parked, and what brings each back
 
