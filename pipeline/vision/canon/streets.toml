@@ -79,22 +79,18 @@ parts = [
 holds = ["market"]
 name = "The block of the market and its court"
 kind = "block"
-grade = "A"
+grade = "B"
 state = "built"
 closed = true
-sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
-roots = ["oblique-1940", "esri-2024"]
-note = "South and east seen in 1940. North from the edge of a shadow today. West and the corner to the north-west inferred"
-may_be_out = 1.2
+sources = ["KAAF's survey, its two drawings of the ground floor", "air photograph of 1940", "Esri World Imagery, 10 August 2024", "Three prints of the 1930s"]
+roots = ["kaaf-survey", "oblique-1940", "esri-2024"]
+note = "The foot of the lower step round the shops, and west of the tower the kerb of the open court. By the survey, which is the finest of the four. The line drawn before from the air photograph and the satellite alone lay 0.2 to 1.0 m outside it on the north, east and south and up to 2 m inside it at the south-west corner. The west side and its two corners are today's"
+may_be_out = 0.5
 parts = [
-  { arc = [2697.546, -3863.576, 1.600, -81.9635, -170.1291] },
-  { to = [2689.990, -3833.410] },
-  { arc = [2691.957, -3833.046, 2.000, -169.5239, -261.1800] },
-  { to = [2737.770, -3824.450] },
-  { arc = [2739.009, -3833.263, 8.900, 98.0051, 14.1339] },
-  { to = [2752.730, -3851.410] },
-  { arc = [2746.825, -3852.941, 6.100, 14.5343, -83.3653] },
-  { to = [2697.770, -3865.160] },
+  { arc = [2747.916, -3854.229, 4.400, -83.3387, 15.6828] },
+  { arc = [2740.717, -3827.846, 4.200, 15.6828, 100.5400] },
+  { arc = [2691.413, -3836.206, 3.400, 100.5400, 195.5179] },
+  { arc = [2698.306, -3861.029, 3.400, -164.4821, -83.3387] },
 ]
 
 [lines.hotel_and_cinema]

@@ -29,7 +29,7 @@ def network():
         else:
             keep.append(g)
     kerb, walk, road = streets.KERB, town.WALK, town.ROAD
-    return streets.Network(box(town.X0, town.Y0, town.X1, town.Y1), unary_union(keep), shops, unary_union([front, strip(0, -40), inland(0, -40)]),
+    return streets.Network(box(town.X0, town.Y0, town.X1, town.Y1), unary_union(keep), shops.union(Polygon(town.MARKET_PLAN)), unary_union([front, strip(0, -40), inland(0, -40)]),
                            unary_union([strip(walk + kerb, walk + kerb + road), apron.difference(inland(0, town.EDGE + kerb))]))
 
 

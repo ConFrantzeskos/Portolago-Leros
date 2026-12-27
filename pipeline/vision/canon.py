@@ -27,6 +27,7 @@ FINE = 0.002                               # no built line may leave its true cu
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
+KERB_HIGH = 0.13      # the top of a pavement above the road beside it
 KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
 ENDS = 0.6                                 # a house is turned wrong when its ends stand further out than this
 LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
@@ -147,6 +148,13 @@ def on_grid(key, points):
     return [(d["grid"][0] + (x - d["sheet"][0]) * c - (y - d["sheet"][1]) * s, d["grid"][1] + (x - d["sheet"][0]) * s + (y - d["sheet"][1]) * c) for x, y in points]
 
 
+def on_sheet(key, points):
+    """Points of the grid on a building's own drawing."""
+    d = settled(key)
+    c, s = cos(radians(d["turn"])), sin(radians(d["turn"]))
+    return [(d["sheet"][0] + (e - d["grid"][0]) * c + (n - d["grid"][1]) * s, d["sheet"][1] - (e - d["grid"][0]) * s + (n - d["grid"][1]) * c) for e, n in points]
+
+
 # Ground -------------------------------------------------------------------------------------------------------------------------------------------
 
 def ground(e, n):
@@ -227,24 +235,31 @@ def test_lines(name):
 
 def pavement(e, n, reach=22.0, floor=0.15):
     """The top of the pavement about 1938 in the flat town: the natural ground, raised as the streets were, and drawn to every level that somebody wrote down,
-    to the foot of every building that has a measured level, and to the quay. Numbers or NumPy arrays; NaN outside the survey."""
+    to the foot of every building that has a measured level, and to the quay. A building may give the street round it point by point (`street`: x and y on its
+    own sheet, and how far below its floor the road lies, whose kerb is KERB_HIGH). There the pavement keeps to those points within a few metres. Numbers or NumPy arrays; NaN outside."""
     import numpy as np
     from shapely.geometry import LineString
     if "pavement" not in _read:
-        d, pts = layer("land"), []
+        d, pts, near = layer("land"), [], []
         pts += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"]]
         for k, g in outlines().items():
-            if (z := settled(k).get("level")) is not None and z < 6:
+            z, round_ = settled(k).get("level"), settled(k).get("street")
+            if round_:
+                near += [(*q, z + p[2] + KERB_HIGH, 1.0) for q, p in zip(on_grid(k, [p[:2] for p in round_]), round_)]
+            elif z is not None and z < 6:
                 for q in getattr(g, "geoms", [g]):
                     pts += [(*q.exterior.interpolate(s).coords[0], z, 0.5) for s in np.arange(0, q.exterior.length, 8.0)]
         for k in ("town_wall", "naval_quay"):
             q = LineString(line(layer("edge")["lines"][k]))
             pts += [(*q.interpolate(s).coords[0], d["quay"]["level"], 1.0) for s in np.arange(0, q.length, 6.0)]
-        pts = np.array(pts)
+        pts = np.array(pts + near)
         base = ground(pts[:, 0], pts[:, 1])
         base = np.where(np.isnan(base), d["quay"]["level"] - d["ground"]["streets_above_gardens"], base)
-        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"]
-    pts, off = _read["pavement"]
+        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"], None
+        if near:                                            # a level written on a plan close by holds as well
+            near += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"] if min(hypot(q[1] - p[0], q[2] - p[1]) for p in near) < 30]
+            _read["pavement"] = pts, _read["pavement"][1], (np.array(near), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in near]))
+    pts, off, near = _read["pavement"]
     e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
     out = ground(e, n) + layer("land")["ground"]["streets_above_gardens"]
     flat, add = np.column_stack([e.ravel(), n.ravel()]), []
@@ -252,6 +267,10 @@ def pavement(e, n, reach=22.0, floor=0.15):
         w = np.exp(-((q[:, None] - pts[None, :, :2]) ** 2).sum(2) / (2 * reach ** 2)) * pts[:, 3]
         add.append(w @ off / (w.sum(1) + floor))
     out = out + np.concatenate(add).reshape(e.shape)
+    if near is not None:
+        d2 = ((flat[:, None] - near[0][None, :, :2]) ** 2).sum(2)
+        w = np.exp(-d2 / (2 * 4.0 ** 2)) + 1e-9
+        out = out + ((w @ near[1]) / w.sum(1) * np.exp(-np.clip(np.sqrt(d2.min(1)) - 4.0, 0, None) ** 2 / (2 * 8.0 ** 2))).reshape(e.shape)
     return out if out.ndim else float(out)
 
 

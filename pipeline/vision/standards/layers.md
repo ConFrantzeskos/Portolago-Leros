@@ -50,10 +50,11 @@
 2. **Hold points back.** At least a third of the points, and never fewer than four, are kept out of the fit and named before it is run. Only they count as the test.
 3. **Lay the bare model over the picture** at the photograph's own size: grey, no materials, edges as thin lines. Whoever judges it isn't the one who fitted it.
 4. **Write down the misses** in pixels, and in metres at that distance. The limits are those of the table above. A miss of three times the limit is a mistake in the model, in the camera or in the date of the picture, and it is explained in one line.
-5. **Ask what year it is.** A picture of 1944 shows the damage, one of 1933 a town half built. The sheet of the building says what had changed.
-6. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
-7. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
-8. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
+5. **Then mend the model and draw it again, until the lines fall on the building.** A miss that is written down and left isn't a check. The one who drew the overlay looks at it whole and at full size, and doesn't call it close while anybody can see a gap.
+6. **Ask what year it is.** A picture of 1944 shows the damage, one of 1933 a town half built. The sheet of the building says what had changed.
+7. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
+8. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
+9. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
 
 Which picture tests which building is listed in [canon/photographs.md](../canon/photographs.md). The cameras we have already found are used again, not found again.
 

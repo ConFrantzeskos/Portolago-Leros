@@ -32,9 +32,10 @@ sheet = [0.0, 0.0]
 grid = [2732.0, -3843.2]
 turn = 10.54
 allowed = 0.8
-level = 2.2
-level_may_be_out = 0.35
-level_from = "0.15 to 0.30 above the streets round it (2.15 written in the north, 1.75 in the south), by the drawing of July 1934"
+level = 1.93
+level_may_be_out = 0.2
+level_from = "The road lies 0.22 to 0.65 below the floor round the building, by the three prints of 1935 to about 1940. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement"
+street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.0, -13.6, -0.54], [17.8, -10.6, -0.53], [17.5, -7.4, -0.51], [17.2, -4.5, -0.45], [17.0, -1.7, -0.375], [16.6, 1.4, -0.365], [16.3, 4.5, -0.36], [16.2, 7.2, -0.36], [15.8, 9.9, -0.33], [15.6, 12.7, -0.27], [15.0, 16.2, -0.25], [8.2, 18.0, -0.22], [1.8, 18.0, -0.25], [-10.0, 18.0, -0.30], [-22.0, 18.0, -0.35], [-26.0, 0.0, -0.45], [-26.5, -10.0, -0.49], [-10.0, -18.0, -0.60]]
 sources = ["Esri picture of 10 August 2024", "Town plan of about 1934", "Two photographs of the 1930s", "KAAF's survey"]
 note = "The turn is from two photographs of the 1930s. The town plan draws a rectangular block here, no round hall"
 points = { "middle of the ring" = [0.0, 0.0] }
