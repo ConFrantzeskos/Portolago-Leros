@@ -34,6 +34,15 @@ A named commercial product is an optical reference until the geometry and perfor
 - Coves must have a lip that can hide a real channel, a space to mount it and a surface to return light. Keep an open centre open. A lit tree needs a shielded source that terminates on bark or foliage when the wind blows. Check the view in winter. A candle needs a wick, a wind glass and local falloff. A single candle cannot light a façade.
 - Global light from the sky and physically calculated bounce can light a shadow. Reject invisible fill added to rescue a face, a self-lit wall, a painted reflection or light passing through a shelf. Keep emission confined to the source or its actual diffuser.
 
+## Check the complete fitting
+
+1. Match the plate on the fitting to the file header. Record the catalogue code, test ID and date, colour, optic, driver, accessories, operating level and orientation. If the names, output or test conditions disagree, keep the file out of the model until the discrepancy is resolved. A link under the right product name can still be wrong.
+2. Before measuring the scene, test the reader on a known distribution. Check integrated output against delivered lumens, peak against the data sheet and an off-axis sample against the file. Use the full fitted distribution. A honeycomb changes the shape of the beam. Applying the same accessory loss twice is also an error.
+3. Mark the half-peak and tenth-peak edges and trace what lies beyond them. At a dining table check the nearest eye and the view across the table. Outside check the least favourable tilt from the upper windows and water. If a head cannot keep the light contained, choose a different position or fitting.
+4. Use the same physical identity and aiming in Blender and Unreal. Compare an isolated source on a matte plane before comparing a room. Use the same physical distances, incidence angles, sampling points, time, fixed exposure and colour transform. Each test must say what would make it fail. Keep any renderer-only correction separate and explain its units.
+
+[Try the throw](../../../film/site/review/films/board/optics.html) · [Two Q724 assemblies and the rejected table file](../../../film/site/review/films/board/optics.md). This is a check on our method. It clears no equipment for use.
+
 ## Material, colour and time
 
 Try 2200–2400 K close to a candle, 2700 K along the arcade and 3000 K at a working pass or on the pale face of the clock. These are starting choices for this court. Vary the distribution before changing the colour. Compare real plaster, skin, green glaze, linen, fish, bread and a red tomato under the proposed lights. For faces and food seek good colour fidelity, including reds. Ask for the colour vector graphic and inspect hue shifts. A single index cannot describe the result. [IES colour rendition method](https://ies.org/products/technical-memorandum-ies-method-for-evaluating-light-source-color-rendition/?v=7516fd43adaa).
@@ -49,6 +58,12 @@ A missing mounting surface, a wrong first hit, uncontrolled spill, an unverified
 **Thessaloniki.** EDEKO used the repeated structure of the aisles to arrange fittings in the [Agora Modiano](https://edeko.gr/works/agora-modiano-thessaloniki-greece/). From the street the glazing lets us see that there is a market inside. The designers [describe their concealed and bespoke fittings](https://litawards.com/winners/winner.php?id=3629&mode=win). For Lakki, try looking through the open bay from the street before looking at the clock. Follow the rhythm of the building with the mounts. Let the use of each stall determine which lights are on.
 
 **Milan.** Alberto Torsello’s team designed both building and lighting at [Mercato Centrale](https://www.iguzzini.com/en/inspiration/retail/mercato-centrale/). The supplier records track systems, linear luminaires and projectors including Linealuce 47, iPro and Palco. Its list identifies product families. Exact heads, settings and circuit assignments remain unknown. Test a removable rail at Lakki on which the aiming can change when the tables move, leaving the shell untouched.
+
+## When someone turns a light off
+
+Antigravity’s [restaurant](https://github.com/ConFrantzeskos/Portolago-Leros/blob/75f37a34c988ce6b4cfbe82cce06914c61f3f848/film/site/review/films/story/main-film.md#L247) gives the warm court one cooler working kitchen. Put the light on the work surface. Let the steel return a little of it through the opening. Test from outside with the shutter half closed. If the chef closes the shutter all the way, the sliver of white on the counter outside must go.
+
+For the ferry, take [the three windows](https://github.com/ConFrantzeskos/Portolago-Leros/blob/75f37a34c988ce6b4cfbe82cce06914c61f3f848/film/site/review/films/story/exchange.md#L38) as a test of occupancy. Give each room a person’s reason for staying up. The street lamps carry on. On the boat, a change of sightline can lose a lamp still burning. Test the occlusion against the checked terrain. Never make a line of lights chase the ferry.
 
 ## Evidence and review
 

@@ -2,6 +2,8 @@
 
 Use these contemporary fittings to set the scale of the light in the model. The first two approximate the two beams in the first roof study. The wider second study uses model optics and needs its own photometry. Keep their beams on the tower, with no bright lens visible from the dining tables.
 
+[Move the test wall](optics.html) · [Manufacturer files and unresolved discrepancies](optics.md). The Bellhop download fails the identity check. The Q724 is a 2700 K reference with a separate file for the honeycomb assembly. Its beam definition and laboratory number are open.
+
 ## Manufacturer references
 
 Each link opens the manufacturer’s page for that exact variant. Figures are delivered lumens per fitting at full output. Efficacy is delivered lumens divided by the listed watts, rounded to one decimal. Where a driver is separate, its losses are outside this calculation.

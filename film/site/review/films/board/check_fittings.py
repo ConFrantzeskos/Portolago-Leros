@@ -41,7 +41,22 @@ def check(rows):
         yield 0, 'missing circuit '+missing
 
 
+def self_test():
+    """A 3–4–5 throw on each circuit plus deliberately bad inputs."""
+    rows = [dict(circuit=key, support='test', x=0, y=0, z=0, aimX=3, aimY=4, aimZ=0,
+                 throwM=5, hitM=5, cyclesPower=1, receiver='target', firstHit=hits[0])
+            for key, hits in families.items()]
+    if list(check(rows)) or not list(check(rows[1:])):
+        raise ValueError('Circuit coverage test failed')
+    for key, value in (('throwM', 8), ('support', ''), ('receiver', ''),
+                       ('cyclesPower', 'nan'), ('hitM', 6), ('firstHit', 'wrong window')):
+        bad = [dict(rows[0], **{key: value}), *rows[1:]]
+        if not list(check(bad)):
+            raise ValueError('Failed to reject bad ' + key)
+
+
 if __name__ == '__main__':
+    self_test()
     with Path(sys.argv[1]).open(encoding='utf8',newline='') as source:
         rows = list(csv.DictReader(source))
     faults = list(check(rows))

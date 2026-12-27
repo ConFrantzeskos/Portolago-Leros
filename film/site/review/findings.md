@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 207 · A louvre changes where the light lands
+
+- **What** · [Test the throw](films/board/optics.html). A [file and beam check](films/board/check_optics.py) for two actual assemblies. [The standard](../../../pipeline/vision/standards/future-light.md) now includes the complete fitting, two renderers, the kitchen shutter and three occupied windows.
+- **Sources** · [The four manufacturer files, two tests and a table lamp mismatch](films/board/optics.md). Antigravity’s [court](https://github.com/ConFrantzeskos/Portolago-Leros/blob/75f37a34c988ce6b4cfbe82cce06914c61f3f848/film/site/review/films/story/main-film.md#L247) and [departure](https://github.com/ConFrantzeskos/Portolago-Leros/blob/75f37a34c988ce6b4cfbe82cce06914c61f3f848/film/site/review/films/story/exchange.md#L38).
+- **Sheets** · Verified, layers, lighting and future light. Grade E for any use here. No change to the model or release of a picture.
+- **Seen by** · Found in catalogue and laboratory records. Codex checked the arithmetic on known beams and compared the files against the catalogue. The records share one laboratory. The browser passed four widths. Nobody has independently measured these lamps.
+- **Inferred** · The louvre costs 37% on axis, 62% at 30° in C0. A dimmer cannot do that. The supplied Bellhop distribution is for another model.
+- **Needs** · Clarify the projector test names and the fitted beam width, obtain matching table and linear data. [Questions for both desks](films/board/exchange.md). The east window still interrupts the model test.
+
 ## 206 · From the Black Sea into the bay
 
 - **What** · [One move](where/index.html), from the reeds at 00:18 to the entrance to the bay at 00:44. It runs in [cue 03](films/board/main/index.html#3) and [before the first chapter](ideas/page/index.html#where). The fourth look is off the reel.

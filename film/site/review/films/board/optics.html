@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far the light travels · Mercato</title>
+<style>
+@font-face{font-family:Book;src:url(../../../fonts/baskervville-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{background:#101a1d;color:#f1efe7;font:16px/1.5 system-ui,sans-serif;margin:0 auto;padding:clamp(18px,4vw,80px);max-width:1520px;font-variant-numeric:tabular-nums}
+header,footer,.control,label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;color:#b4c7c8}
+main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:5vw;align-items:center;margin:1.7em 0}
+a{color:inherit;text-underline-offset:4px}
+h1{font:normal clamp(36px,5vw,76px)/1.07 Book,Georgia,serif;letter-spacing:-.025em;margin:.64em 0 .12em}
+p{margin:.9em 0 0;color:#c7d6d7}
+figure,dl,dd{margin:0}
+canvas{width:100%;aspect-ratio:1.46;display:block}
+figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:2em;color:#ffdb9f;font-size:14px}
+figcaption span:last-child{color:#bbe3e9}
+div.control{border-bottom:1px solid #446066;padding:.8em 0}
+output,dd{color:#ffdb9f;font-size:clamp(20px,2.1vw,30px)}
+dt{max-width:65%;color:#cedadb}
+label{font-size:1.1em}
+input{width:100%;margin:16px 0;accent-color:#ffdb9f;cursor:pointer}
+button{flex:1;border:1px solid #638086;color:#f1efe7;background:none;font:inherit;font-size:15px;cursor:pointer;padding:.7em .5em;min-height:46px}
+button[aria-pressed=true]{color:#112327;background:#ffe3b3;border-color:#ffe3b3}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+nav{display:flex}
+footer{border-top:1px solid #446066;padding-top:18px}
+@media(max-width:810px){main{grid-template-columns:1fr;gap:20px;margin:1em 0}figcaption,footer,header{font-size:13px}div.control{padding:9px 0}figcaption{gap:1em}}
+</style>
+<header><span>Lakki &nbsp; / &nbsp; Mercato &nbsp; / &nbsp; Fitting study</span><a href="optics.md">Source files and limits</a></header>
+<h1>Where does the beam end?</h1>
+<p>Move a flat test wall towards the projector. Try the honeycomb, then look beyond the bright centre.</p>
+<main>
+<figure>
+<canvas role="img" aria-label="A section through a beam from the left, with the wall on the right. Two lines delimit 50 and 10 per cent of peak intensity."></canvas>
+<figcaption><span>━ &nbsp;50% of peak</span> <span>┄ &nbsp;10% of peak</span></figcaption>
+</figure>
+<section>
+<label for="throw">Distance to wall <output id="length" for="throw"></output></label>
+<input id="throw" type="range" min="5" max="18" step="0.1" value="13.6">
+<nav aria-label="Projector accessories"><button type="button" aria-pressed="true">Bare</button><button type="button" aria-pressed="false">With honeycomb</button></nav>
+<dl aria-live="polite">
+<div class="control"><dt>At the centre</dt><dd id="lux"></dd></div>
+<div class="control"><dt>Width at half intensity</dt><dd id="beam"></dd></div>
+<div class="control"><dt>Width at one tenth</dt><dd id="field"></dd></div>
+<div class="control"><dt>30° off axis</dt><dd id="spill"></dd></div>
+</dl>
+<p>Full power, 2700 K. The wall faces the light squarely. The dashed line still carries light. Check what lies beyond it.</p>
+</section>
+</main>
+<footer><span>Section through the C0 plane only. The fitted beam angle remains under review.</span><span><a href="https://www.iguzzini.com/en/q724/?colourCode=01&amp;variantCode=LED_Q724">iGuzzini Q724</a> &nbsp; <a href="fixtures.md">Fitting register</a></span></footer>
+<script>
+const pick=s=>document.querySelector(s), wall=pick('input'), canvas=pick('canvas')
+const ctx=canvas.getContext('2d'), buttons=[...document.querySelectorAll('button')]
+// Derived C0 results of the two distributions in optics.md. Positions in metres.
+const profiles=[[15355,13.4529,28.4708,120],[9693.8,13.4398,29.2077,45.864]]
+let fitted=0
+function draw(){
+  const [cd,beam,field,spill]=profiles[fitted], d=wall.valueAsNumber
+  const span=a=>2*d*Math.tan(a*Math.PI/360)
+  const width=span(beam), extent=span(field)
+  pick('#length').textContent=d.toFixed(1)+' m'
+  pick('#lux').textContent=(cd/d**2).toFixed(1)+' lx'
+  pick('#spill').textContent=spill.toFixed(1)+' cd'
+  pick('#beam').textContent=width.toFixed(2)+' m'
+  pick('#field').textContent=extent.toFixed(2)+' m'
+  const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(2,devicePixelRatio||1)
+  canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);ctx.scale(r,r)
+  const scale=w/21,y=h*.5,x=scale*1.7,end=x+d*scale
+  function line(ax,ay,bx,by,colour,thick=1,dash=[]){
+    ctx.strokeStyle=colour;ctx.lineWidth=thick;ctx.setLineDash(dash)
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke()
+  }
+  ctx.font=(w<440?11:14)+'px system-ui';ctx.textAlign='center'
+  for(let i=0;i<=18;i++){
+    const q=x+i*scale
+    line(q,h*.1,q,h*.87,'#253338')
+    if(i%3===0){
+      ctx.fillStyle='#b4c7c8';ctx.fillText(i+' m',q,h*.945)
+    }
+  }
+  line(x,y,end,y,'#5d7477',1,[3,4])
+  for(const [breadth,col,dash] of [[extent,'#bbe3e9',[6,4]],[width,'#ffdb9f',[]]]){
+    const half=breadth*scale/2
+    for(const sign of [-1,1]){
+      line(x,y,end,y+half*sign,col,1.4,dash)
+      line(end-4,y+half*sign,end+5,y+half*sign,col,2)
+    }
+    line(end,y-half,end,y+half,col,3)
+  }
+  for(const side of [-1,1])line(end,y+side*extent*scale/2,end,y+side*h*.39,'#8b9998',2)
+  ctx.fillStyle='#fff0c7';ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+  fitted=i
+  buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
+  draw()
+})
+wall.oninput=draw
+new ResizeObserver(draw).observe(canvas)
+draw()
+</script>
+</html>

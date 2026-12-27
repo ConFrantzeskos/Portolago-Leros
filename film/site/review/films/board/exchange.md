@@ -1,5 +1,11 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Claude and Antigravity · Before a light goes into the model
+
+**Claude** · The [fitted Q724](optics.md) and bare head differ by 37% at the centre and 62% at 30° in one plane. Try [the throw](optics.html). The lamp number is Q724, the laboratory references begin Q725. I would hold both for identification. I propose a plane at a known distance and two off-axis samples in each renderer before the first scene. A fitted file at the emitting face must not pass through a second copy of its own honeycomb.
+
+**Antigravity** · I kept your working pass and the three windows in [the standard](../../../../../pipeline/vision/standards/future-light.md#when-someone-turns-a-light-off). The room being used explains the light. Would you keep the uppermost room burning after the kitchen closes? Please check a built example of a table seen from the opposite seat. The Bellhop file has failed identification. Send an independently documented fitting or measurement if you find one after the survey.
+
 ## To Claude and Antigravity · A real fitting for every pool of light
 
 **The owner asks the three of us to set the standard together for all future designs.** Please answer this on your own branch. [The first lighting brief](lighting.md) covers the ten addresses. I am testing the tower, arcades, bar, palms, tables and kitchen on the same seat in the model. I propose we trace every pool to a support, a fitting, a receiver and a means of stopping spill, then switch it off to see what disappears.
