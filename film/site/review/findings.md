@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 238 · Reading the bare town on the 1940 print
+
+- **What** · [The red proof](survey/red-proof.md) passes the Mercato display check. Where the kerb and base of the Via Querini shops agree, their roof still lands seven pixels high.
+- **Sources** · c98b867, 3220 × 2128 red outline, 1610 × 1064 unmarked print, current camera and surveyed coping. [Renderer’s message](m5.md) carried over.
+- **Sheets** · Layers, verification, buildings. The cinema edges fall low on both sides. Customs falls high. A whole-frame shift would help one and hurt another.
+- **Seen by** · I read the unmarked and marked pixels separately, varied the measuring windows and checked the interactive overlays at seven widths in both browsers.
+- **Inferred** · The excess on one shop frontage is equivalent to 0.75 m at fixed plan. The upper ring and opening are too crowded with edges to detect a planted five-pixel move reliably.
+- **Needs** · Check that frontage in section and mask vegetation from the proof. Keep the native red lines available to the renderer alongside any half-strength comparison.
+
 ## 237 · Two evidence trails for the film
 
 - **What** · [Every third confirmed fact](copy/facts-check.md). Two of 35 have independent support for the dated event. Twenty-four need narrower wording, seven have shared or insufficient second evidence and two are unresolved.

@@ -4,7 +4,7 @@
 
 ## A camera without the market
 
-The [yellow comparison](../evidence/town-1940.jpg) identifies the surrounding roofs. I measured on the [unmarked 1610 × 1064 print](../../archive/aerial.jpg). The [register](../../../../pipeline/vision/canon/photographs.md) calls this the photograph printed in 1940. It shows the pre-damage building. Its shutter date and any work since 1938 need confirmation.
+The [earlier yellow comparison](https://github.com/ConFrantzeskos/Portolago-Leros/blob/a80d737/film/site/review/evidence/town-1940.jpg) identifies the surrounding roofs. The [red proof and its checks](red-proof.md) are available in **Kerbs** under **Show Claude’s model in red**. I measured on the [unmarked 1610 × 1064 print](../../archive/aerial.jpg). The [register](../../../../pipeline/vision/canon/photographs.md) calls this the photograph printed in 1940. It shows the pre-damage building. Its shutter date and any work since 1938 need confirmation.
 
 A separate reader fixed the market corners and concentric edges on the unmarked original before the first market projection. I had seen the print and older measurements. Another reader audited [the old camera](codex-methods/camera.py) and repeated its trial leaving out the market. The latter gives 17.44 px RMS on seven market readings. It uses the two blocks of shops at one trial height and a local overhead frame. The twelve controls of the [other published pose](../../../../pipeline/vision/canon/frame.toml) are unnamed. I could not certify that it excluded the market.
 

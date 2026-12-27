@@ -445,9 +445,25 @@ def overlay(p, layers, bases):
         hashlib.sha256(photo.read_bytes()).hexdigest()
         == "38f44097d52d252eae9fa8b14779e6e81b81262afebb88a3714a6d8d09e5e425"
     )
+    proof = ROOT / "film/site/review/evidence/town-1940.jpg"
+    # Keep the optional red overlay pinned to the proof for this camera.
+    # A later plate must be reviewed before its marks enter the comparison.
+    checked = (
+        proof.exists()
+        and hashlib.sha256(proof.read_bytes()).hexdigest()
+        == "7cf9ff76b7d4f096c2fe4231bf8d3a19ff39d98067e5b82c85a0196dbe39b222"
+    )
     out = ROOT / "work/market-edges"
     out.mkdir(parents=True, exist_ok=True)
-    rows = {}
+    rows = dict(
+        proof_image=(
+            '<image id="builder" x="-.5" y="-.5" width="1610" height="1064" '
+            f'href="{os.path.relpath(proof, out)}"/>'
+            if checked
+            else ""
+        ),
+        proof_controls="" if checked else "hidden",
+    )
     paths = ""
     for name, params, values, drawing in views:
         paths += f'<g id="{name}" class="view">{drawing}</g>'

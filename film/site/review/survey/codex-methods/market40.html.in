@@ -33,6 +33,14 @@ polyline{stroke-width:1.35px;stroke:#103438}
 .foot{stroke-width:1px}
 .back{stroke-dasharray:4 5;opacity:.85}
 #picks{stroke:#b42d00;stroke-width:1.9px}
+#builder,caption,.other-copy,body.other .wide-copy,body.other .tools label{display:none}
+body.other caption{text-align:left;display:table-caption;font-size:14px;margin-bottom:6px;font-weight:600}
+body.other .other-copy{display:block}body.other .tools{justify-content:flex-start}body.other .tools button{margin-left:0}
+body.proof[data-mode="kerb"]:not(.peek) #builder{display:block}
+.proof-controls{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.proof-controls small{margin-block:6px 10px}
+.stations{display:flex;flex-wrap:wrap;gap:4px}
+.stations button{font-size:13px;min-height:35px;padding:5px 9px;border:1px solid var(--line)}
 #overlay{fill:none;filter:drop-shadow(0 0 1px white)}
 .tools{gap:3px 19px;min-height:50px;border-bottom:1px solid var(--line)}
 .tools label{padding:9px 0}
@@ -83,6 +91,7 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <figure>
 <svg id="stage" viewBox="747.5 16.5 394 301" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Mercato tower and concentric roof edges on the photograph printed in 1940">
 <image x="-.5" y="-.5" width="1610" height="1064" href="$photo"/>
+$proof_image
 <g id="overlay">$paths<g id="picks">$marks</g>
 <g id="corner" aria-label="Two readings of the northwest corner and the intersection measured on the photograph">
 <path class="guide check" d="M820 56.71 L873.39 47.44 L893.34 59"/>
@@ -104,6 +113,7 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <button id="zoom" aria-pressed="false">Full photograph</button>
 </div>
 <figcaption class="wide-copy">Hold the picture to hide the lines. Red circles mark the corners and heights read on the print. Dashed arcs complete the circles behind the roof.</figcaption>
+<figcaption class="other-copy">Hold the photograph to see the original. Each red line comes from the same camera.</figcaption>
 <figcaption class="detail-copy">The purple diamond and red circle show where two readers placed the corner. The dashed lines follow the measured roof edges. They meet at x873.4, y47.4. Hold the photograph to hide all marks.</figcaption>
 </figure>
 <aside>
@@ -132,6 +142,16 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <h2>From the harbour wall</h2>
 <p>This camera uses the sea wall, street kerbs and other rooftops. It puts the tower three pixels right and five high. The outer ring falls farther right.</p>
 <small>The market building was left out. The street beside it helped set the camera. The photograph and drawing have no local adjustment.</small>
+<div class="proof-controls" $proof_controls>
+<label><input type="checkbox" id="proof">Show Claude’s model in red</label>
+<small id="inspection">Compare the model with the dark outlines of the Mercato. Hold the photograph to see the original.</small>
+<div class="stations" role="group" aria-label="Check another roof">
+<button data-station="market" aria-pressed="true">Mercato</button>
+<button data-station="cinema" aria-pressed="false">Cinema</button>
+<button data-station="shops" aria-pressed="false">Shops</button>
+<button data-station="customs" aria-pressed="false">Customs</button>
+</div>
+</div>
 </section>
 <section class="note photo">
 <h2>The original photograph</h2>
@@ -139,12 +159,13 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <small>Source image · 1,610 × 1,064 pixels. The year refers to publication.</small>
 </section>
 </div>
-<table aria-label="Errors in pixels of the original photograph">
+<table aria-label="Mercato errors in pixels of the original photograph">
+<caption>Mercato measurements</caption>
 <thead><tr><th>Miss in px</th><th class="col-local">Local</th><th class="col-rim">Rim</th><th class="col-town">Town</th><th class="col-survey">Survey</th><th class="col-kerb">Kerbs</th></tr></thead>
 <tbody>$table</tbody>
 </table>
 <small>Tower readings give the root mean square distance across four corners. Other rows give the largest error along either measured axis, in original pixels.</small>
-<footer>The position and clear width of the opening remain open. <a href="$photo">View the source print</a></footer>
+<footer>The position and clear width of the opening remain open. <a href="$photo">View the source print</a><span $proof_controls> · <a href="#view-kerb" id="whole">Check the whole town</a></span></footer>
 </aside>
 </div>
 </main>
@@ -153,7 +174,16 @@ const body=document.body, svg=document.getElementById('stage'), zoom=document.ge
 const crop=svg.getAttribute('viewBox')
 const views=document.querySelectorAll('[data-view]')
 const switches=document.querySelectorAll('input')
+const proof=document.getElementById('proof'), info=document.getElementById('inspection')
+const stations=document.querySelectorAll('[data-station]'), guide=info.textContent
+const places={
+  cinema:['292.5 147.5 443 285','The red lines fall below the roof on both long edges. Follow them from the round end towards the rear.'],
+  shops:['615.5 596.5 417 245','The roofline sits about seven pixels high. Compare the base of the shops and the street kerb, which are much closer.'],
+  customs:['-.5 768.5 380 295','The red line runs about eight pixels above the front edge of the white roof band.'],
+}
+let active='market'
 function changeView(view) {
+  if(view!=='kerb' && places[active])frame('market')
   body.dataset.mode=view
   views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)))
   switches.forEach(box=>box.disabled=view==='photo'||(box.id==='marks'&&body.classList.contains('detail')))
@@ -183,11 +213,27 @@ function frame(view){
   detail.setAttribute('aria-pressed',String(tower))
   zoom.textContent=full?'Mercato close-up':'Full photograph'
   detail.textContent=tower?'Show market':'Tower detail'
-  svg.setAttribute('viewBox',full?'-.5 -.5 1610 1064':tower?'799.5 18.5 110 78':crop)
+  body.classList.toggle('other',Boolean(places[view]))
+  active=view
+  stations.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===view)))
+  if(places[view]){
+    proof.checked=true
+    proof.onchange()
+  }
+  info.textContent=places[view]?.[1]||guide
+  svg.setAttribute('viewBox',places[view]?.[0]||(full?'-.5 -.5 1610 1064':tower?'799.5 18.5 110 78':crop))
   document.getElementById('marks').disabled=tower||body.dataset.mode==='photo'
 }
+stations.forEach(b=>b.onclick=()=>frame(b.dataset.station))
 zoom.onclick=()=>frame(zoom.getAttribute('aria-pressed')==='true'?'market':'full')
 detail.onclick=()=>frame(body.classList.contains('detail')?'market':'tower')
+document.getElementById('whole').onclick=()=>{
+  changeView('kerb')
+  frame('full')
+  proof.checked=true
+  proof.onchange()
+  document.querySelector('header').scrollIntoView()
+}
 function release(){body.classList.remove('peek')}
 svg.onpointerdown=e=>{
   svg.setPointerCapture(e.pointerId)
