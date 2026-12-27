@@ -1,11 +1,41 @@
 """The market in its street, noon and evening. Local model coordinates.
 Use Blender Python august.py --fine nine noon-nine, or august.py spring.
+
+Optional evening lighting study, from the checkout with the prepared skies:
+  ../bl/bin/python -B film/site/review/films/board/august.py --clock-light --fine nine
+  PYTHONPATH=film/site/review/films/board ../reelenv/bin/python -B -c "from pathlib import Path; from print_day import proof; proof(Path('work/whereE/clock-light/summer-nine.exr'))"
+The print is room-summer-nine.jpg beside that negative. No other hour or plate
+can use this switch. The two roof positions and powers are design proposals.
+--fittings --fine nine runs the isolated court test in fixtures.md. Held for
+the survey, the east window and three failed night measures.
 """
-from stage import (root, s, Matrix, Vector, np, bpy, shoot, daylight, draw, sys, lamp)
+import sys
+from os import environ
+fitted='--fittings' in sys.argv
+off=environ.get('COURT_OFF','')
+if fitted:
+    sys.argv.remove('--fittings')
+    if sys.argv[1:] not in (['nine'],['--fine','nine']):
+        raise SystemExit('Use --fittings [--fine] nine for a single night study')
+    if off and off not in ('all','clock','facade','arcade','columns','stalls','tables','gates','palms','tiles','counter','kitchen','posts','candles'):
+        raise SystemExit('Unknown circuit to turn off')
+clock_light='--clock-light' in sys.argv
+if clock_light:
+    sys.argv.remove('--clock-light')
+    if sys.argv[1:] not in (['nine'],['--fine','nine']):
+        raise SystemExit('Use --clock-light [--fine] nine for one small evening study')
+
+from stage import (root, s, Matrix, Vector, np, bpy, shoot, daylight, draw, lamp)
 import stage
 import moves, future, mercato
 from day import ring
 from math import atan2, degrees
+if clock_light:
+    stage.out=root/'work/whereE/clock-light'
+    stage.out.mkdir(parents=True,exist_ok=True)
+if fitted:
+    stage.out=root/'work/mercato-night'/('model' if not off else 'off-'+off)
+    stage.out.mkdir(parents=True,exist_ok=True)
 # A full-size job is always one mark. A renderer can put it between two page pictures.
 plate='--plate' in sys.argv
 if plate:
@@ -171,6 +201,7 @@ def hands_at(hour,minute):
         ob.data.vertices.foreach_get('co',data)
         return data.reshape(-1,3)@np.array(ob.matrix_world.to_3x3()).T+np.array(ob.matrix_world.translation)
     count=0
+    dials={}
     for dial in group.all_objects:
         if 'applied hour batons' not in dial.name:continue
         face=dial.name.split(' • ')[1]
@@ -179,6 +210,7 @@ def hands_at(hour,minute):
         _,_,v=np.linalg.svd(pts-pts.mean(0),full_matrices=False)
         normal=v[-1]
         if normal@(hub-[-17.,-6.6,hub[2]])<0:normal=-normal
+        dials[face]=Vector(hub),Vector(normal),float(np.ptp(pts[:,2]))/2
         axis=Vector(-normal)
         right=np.cross(-normal,[0.,0.,1.])
         for j,angle in ((1,6*minute),(2,30*(hour%12)+.5*minute)):
@@ -196,13 +228,58 @@ def hands_at(hour,minute):
     print('DIALS',count,hour,minute,flush=True)
     assert count==8
     bpy.context.view_layer.update()
+    return dials
 
-hands_at(21,10)
+def light_dials(dials):
+    """Two shielded spots in the future collection. Leave the plaster and hands alone."""
+    deps=bpy.context.evaluated_depsgraph_get()
+    up=Vector((0,0,1))
+    # Below the inner lip on the stepped ring, then behind the north wing parapet.
+    # Match incident light at the two hubs for distance, angle and colour before
+    # taking the warmer north return down one stop.
+    for face,x,y,colour,share in (
+            ('East',-6.34,-3.06,(1.,.61,.30),1.),
+            ('North',-16.,9.45,(1.,.54,.23),.5)):
+        hub,normal,radius=dials[face]
+        hit,roof,_,_,support,_=s.ray_cast(deps,Vector((x,y,20)), -up, distance=14)
+        if not hit or not support.name.startswith('16 •') or not 7<roof.z<10:
+            raise RuntimeError('Check roof under '+face+' clock light')
+        source=roof+.16*up
+        ray=hub-source
+        incidence=-normal.dot(ray.normalized())
+        if incidence<.6 or s.ray_cast(deps,source,ray.normalized(),distance=ray.length-.4)[0]:
+            raise RuntimeError('Check throw to '+face+' clock')
+        # Aim a little beyond the hub along the face. The near edge below the
+        # hands then falls into the feather instead of getting the strongest light.
+        tangent=ray-normal*ray.dot(normal)
+        aim=ray+.30*radius*tangent.normalized()
+        spot=bpy.data.lights.new('Clock • '+face,'SPOT')
+        spot.color,spot.shadow_soft_size=colour,.065
+        spot.spot_size,spot.spot_blend=2*atan2(1.4*radius,aim.length),.99
+        spot.energy=4*pi*ray.length_squared*.10*share/(incidence*(stage.light.LUM@colour))
+        lamp_=bpy.data.objects.new(spot.name,spot)
+        lamp_.location=source
+        lamp_.rotation_euler=aim.to_track_quat('-Z','Y').to_euler()
+        era.objects.link(lamp_)
+        print('CLOCK LIGHT',face,support.name,tuple(source),tuple(hub),
+              round(degrees(spot.spot_size),2),round(spot.energy,2),flush=True)
+
+dials=hands_at(21,10)
+if clock_light:
+    light_dials(dials)
 
 screen=shutters()
 screen.hide_render=True
 bpy.context.view_layer.update()
-street()
+if fitted:
+    import fittings
+    # Only mounted sources within the new layer. Keep the existing daylight
+    # and blue-hour trials independent. Use a darker sky for the later hour.
+    n['Background'].inputs[1].default_value*=.14
+    n['Seen'].inputs['Value'].default_value=.128
+    fittings.install(era,dials,stage.out,off)
+else:
+    street()
 
 s.render.use_persistent_data=True
 views={

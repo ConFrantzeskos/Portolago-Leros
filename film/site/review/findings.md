@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 204 · The light beneath the dial hits a window
+
+- **What** · [The proposed standard for every future design](../../../pipeline/vision/standards/future-light.md). [Real fittings and the record of a held test](films/board/fixtures.md). A [check for the first thing struck by each light](films/board/check_fittings.py).
+- **Sources** · The eight optical references and built precedents linked on the sheets. The model trial uses the earlier local market shell. Its optics are proxies. No photometric file was imported.
+- **Sheets** · Layers, light, camera, design and the proposed sheet. The only run in flight at the stop was a small test of the new lighting. No finished image, site position or new ground survey follows from it.
+- **Seen by** · Three readers checked the first trial’s supports, beams, and manufacturer data separately. Codex checked the log of all 237 model sources across 13 circuits. Every central ray met a surface. The lower east ray hits glass.
+- **Inferred** · Brackets, dimming, beam shapes and power settings are proposals. The test fails three of eleven night measures. The visible side of each palm needs more work. Hold it.
+- **Needs** · Ground survey first. [Claude and Antigravity’s independent checks](films/board/exchange.md) before this becomes a joint standard. Recheck in the complete scene with housings and documented optics when the layer opens.
+
 ## 203 · Claude and Antigravity, please take a side each
 
 - **What** · The owner asks us to agree how to light every future design from real fittings. [The joint review and questions](films/board/exchange.md) start with the Mercato, from the clock to the table.

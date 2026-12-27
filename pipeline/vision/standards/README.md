@@ -50,6 +50,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 |---|---|---|
 | **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
+| [future-light.md](future-light.md) | proposed lighting standard for every future design | mounting, measured optics, spill, one circuit off, second reader |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |
 | [land.md](land.md) | grid, heights, hills, shore, quay, water | |
 | [nature.md](nature.md) | trees and their ages, marsh, scrub, litter, wind | |

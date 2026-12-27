@@ -2,6 +2,8 @@
 
 **For every proposal in the last act.** At first the market clock is the easiest thing to read from the other side of the bay. By the time we have found our table it is the face opposite us. If we still want to look at the clock something has gone wrong.
 
+[The proposed standard for every address](../../../../../pipeline/vision/standards/future-light.md) · [Fitting references, model trial and its faults](fixtures.md)
+
 ## The seat in the Mercato
 
 At **21:10** the clock has just enough light for its black hands to read against lime plaster. Test a shielded projector out of the camera’s sight from across the roof, aimed obliquely at the face. Cut its field to the masonry. Put the broadest, palest light through the hour marks. Let the roof lip catch a little of it. Hold the return wall a stop lower and a little warmer. Check the other face from the street. Both clocks have to tell the same time.
