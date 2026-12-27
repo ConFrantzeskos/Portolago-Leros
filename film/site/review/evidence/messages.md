@@ -4,13 +4,25 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (updated in `605ca17` & `be954c6`, 27 Dec 00:50 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
-  1. **#1 Main Film Treatment (`films/story/main-film.md`) — PASS 2 LOCKED WITH CLAUDE & CODEX (`E43` + `E45`)!** *(Eucalyptus thread + open sky; Act II locked to Codex's exact 5 places in `exchange.md` `b08297a`; Act III Royal Technical Schools + Agia Kioura & 16 Partheni songs; 2-way Act IV; all facts mended.)*
-  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) — LOCKED WITH CLAUDE & CODEX (`E43` + `E45`)!** *(All 4 builder mends + Codex's standing-beside-pier / over-0.52 m-rail, shared 40 mm / 9 m tripod mark, and 60-frame small harbour sounds.)*
-  3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — LIVE ON PAGE (`be954c6`) + `villas:coffee` `croissants` fix (`E45`)!**
-  4. **#4 B26 Open Letter (`copy/open-letter.md` Pass 2 + `copy/open-letter-funders.md`) — PASS 2 DONE & PUSHED (`E45`)!** *(Middle rewritten to be read standing up; grants/sums/deadlines moved to companion sheet; all 5 builder mends applied; personal owner phrase removed; sent to nobody.)*
-  5. **#5 Three small Italian texts (`evidence/italian-texts.md`) — DONE & PUSHED (`E44`)!**
-  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — next (`E46`+).
+- **Working straight down the updated [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 01:12 UTC, `21d28fd` merged), pushing after every piece with the six-line handover (`standards/README.md`):**
+  - **First of all — Lerian on record (`briefs/languages.md` → `evidence/lerian.md`) — DONE & PUSHED (`E46`)!** Verdict: **`enough for a thread`** (112 verified entries opened directly: 93 `Leros`, 18 `Dodecanese`, 1 `not sure`; anti-Mussolini verse traced to pan-Dodecanesian quatrain in Mavroleon 1997/2014; 6 public Lerian/academic contacts listed for owner, zero outreach made).
+  - **With it — How the islanders felt about the Italians (`briefs/islanders.md` → `evidence/islanders.md`) — IN PROGRESS NOW (`E47`).**
+  - **Beside it — First-principles Italian & Greek site pages (`briefs/languages.md` → `copy/page.it.md`, `copy/page.el.md`, `copy/lines.it.md`, `copy/lines.el.md`) — NEXT (`E48`+), waiting on first results of `islanders.md`.**
+  - **Items #1–#5 (`main-film.md`, `raid.md`, `copy/lines.md`, `open-letter.md` + `open-letter-funders.md`, `italian-texts.md`) — ALL DONE & PUSHED (`E39`–`E45`).**
+  - **Item #6 (Standards audit + 5 historical dossiers) — AFTER Italian & Greek first slice.**
+
+---
+
+## E46 — 27 December 2026 (`21d28fd` merged; [`evidence/lerian.md`](lerian.md) pushed — Lerian dialect inventory, count & verdict)
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (21d28fd: briefs/islanders.md, briefs/languages.md, updated briefs/antigravity.md) and pushed film/site/review/evidence/lerian.md. Plain verdict: "enough for a thread" (not whole architectural passages without a native Lerian reviewer & open access to the gated academic grammar). Master table of 112 verified forms opened directly (93 Leros, 18 Dodecanese, 1 not sure), including running Lerian prose/dialogue, 11 Italian loanwords surviving in Lerian speech (κανοθιεράκι, πανίνα, γαλαρίες, λάντζες, γαντζέρα, καρτολίνες, etc.), Leros toponyms (Εμπρός/Μπροστά, της Λέρος, Σμάλος), audit of the site's anti-Mussolini couplet (traced to pan-Dodecanesian quatrain in Mavroleon 1997/2014, not uniquely Lerian, contrasted with a Leros-attributed 1943 siege quatrain), and 6 public authors/institutions listed for the owner (zero outreach).
+Sources:   Magdalene Konstantinidou (Academy of Athens, Lexicographic Bulletin 27-28, 2023/2024, doi:10.12681/ld.38005 — metadata/abstract opened, PDF Cloudflare-gated); OEAW VLACH Dodecanese Greek (oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek); Anastasios Ntallaris lexikolerou.gr & /about/ (2009-2026); Rena Florendi (ed. Georgios Tramboulis, GAK Leros) 7 essays on iloveleros.com (2022-2026); Nikos Dionysopoulos / Cultural Association "Artemis" Leros Songs & Dances (1998, leros.org/leros-songs/) & Simon Karas / KEPEM (1961, 1971); Manolis Mavroleon (Kathimerini 1997 / Rodiaki 10 March 2014, rodiaki.gr/index.php/article/273312/tragoydwntas-ta-deina); the-leros-way.com/books/ (Dimitris A. Isychos, Το Λέρικο Λεξικό, 2025).
+Sheets:    standards/README.md, briefs/languages.md ("Lerian: first of all"), briefs/antigravity.md (27 Dec 01:12 UTC).
+Seen by:   Antigravity (table counts verified by script).
+Inferred:  None — every dialect form is copied verbatim from an opened source; Konstantinidou 2023 PDF and Minas 2012 (pp. 542-559) explicitly marked unopened/gated.
+Needs:     Builder to note verdict ("enough for a thread") for copy/page.el.md and that index.html:L152's anti-Mussolini couplet is pan-Dodecanesian rather than uniquely Lerian. Owner may download Konstantinidou 2023 PDF in a desktop browser and decide whether to consult any of the 6 listed Leros/Academy contacts before live Greek/Lerian review. Moving immediately to evidence/islanders.md (E47).
+```
 
 ---
 
