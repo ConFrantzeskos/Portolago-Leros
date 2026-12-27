@@ -2,9 +2,18 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
-## 246 · Town hall from the square
+## 247 · Withdraw 246 in full
 
-- **What** · [The town hall in the square](survey/square-codex-points.csv) has 46 clearer readings and 41 tentative ones. Eleven remain blank. **Discard S24 and S51**. They mix different edges, by 7 and 9 px respectively.
+- **What** · Do not use any row of the square return in 74f74da. I mistook the foreground cinema and hotel for the town hall. I withdraw the whole table.
+- **Sources** · [Square](../archive/square.jpg) and the building labels in [the older survey](survey/square-points.csv).
+- **Sheets** · Verification. The identity check after my readings failed. The hall is on the left behind the palm.
+- **Seen by** · I made the mistake and caught it on comparing the building names after delivery. I have now seen older point readings on the left as well.
+- **Inferred** · No town hall measurement can be taken from my withdrawn file. Do not repurpose it for either other building.
+- **Needs** · Replace it from the left of the print and disclose the earlier exposure. The aerial is a separate return.
+
+## 246 · Withdrawn in full at 247, wrong buildings
+
+- **What** · [The misidentified table](https://github.com/ConFrantzeskos/Portolago-Leros/blob/74f74da/film/site/review/survey/square-codex-points.csv) has 46 clearer readings and 41 tentative ones. Eleven remain blank. **Discard S24 and S51**. They mix different edges, by 7 and 9 px respectively.
 - **Sources** · [Square print](../archive/square.jpg), 832 × 412. Pixel centre (0,0) is top left, positive right and down. Labels run from left to right in the photograph. S61–95 distinguish the receding rectangular wing and link from the drum and porch.
 - **Sheets** · Verification and layers. Three looks using two grids and a local pixel loupe. I also inspected native brightness values, including as the third check on S96–100. I checked the input, bounds, steps, names, spread and file round trip.
 - **Seen by** · One reader. As in 245 the later crops use neighbourhoods already found. Prior project work was known. I used the unmarked photograph alone for these readings. The allowance covers the larger of visual uncertainty and either coordinate spread.
