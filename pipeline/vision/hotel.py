@@ -85,7 +85,7 @@ BAYS = [(-8.20, -3.66), (-13.93, -9.39), (-19.70, -15.14)]
 SITES = {"hotel": dict(site="17", **canon.place("hotel"),
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
-PAVED = {}         # the pavement round the building, filled by build(): the earth is kept below it
+PAVED = {}         # the pavement round the building, filled by build(): in the town the street lays it
 
 SUN = dict(day="1939-02-21", hour=14.5, sky="blue")
 VIEWS = dict(
@@ -714,7 +714,7 @@ def build(key="hotel"):
     blinds = Body("Louvred shutters", group)
     panes = Body("Glazing", group)
     tubes = Body("Rails", group)
-    floors = Body("Floors and roofs", group)
+    floors, outside = Body("Floors and roofs", group), Body("Pavement", group)
     inner = Body("Rooms", group, 0.006)
     soft = Body("Curtains and cloth", group)
     fit = Body("Furniture", group, 0.004)
@@ -722,7 +722,7 @@ def build(key="hotel"):
 
     wings(walls, trims, wood, blinds, panes, tubes, soft, rnd)
     tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd)
-    portico(walls, trims, floors, wood, panes, small, soft, rnd)
+    portico(walls, trims, floors, outside, wood, panes, small, soft, rnd)
     decks(walls, trims, floors, panes, wood)
     lobby(inner, fit, small, tubes, rnd)
     salone(inner, wood, fit, small, soft, rnd)
@@ -730,7 +730,7 @@ def build(key="hotel"):
     billiards(inner, fit, small)
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
-    objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, inner, soft, fit, small)]
+    objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, outside, inner, soft, fit, small)]
     arredi.hotel(group, F0, FS, N + THICK + 0.22, SEATS)
     return group, mats, objects
 
@@ -1016,7 +1016,7 @@ def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
     globe(small, 40.10, 2.15, 4.75, 3.95, 0.22)
 
 
-def portico(walls, trims, floors, wood, panes, small, soft, rnd):
+def portico(walls, trims, floors, outside, wood, panes, small, soft, rnd):
     """Ground-floor rooms set back behind the portico, and the paving."""
     front = Path.poly([(E, 0.10), (PARTY + 0.32, 0.10)])
     side = Path.poly([(37.04, -21.6), (37.04, -2.40)])
@@ -1081,7 +1081,7 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
     floors.slab(step.difference(box(20, -30, 37.0, -2)), -0.06, 0.10, "kerb")
     apron = unary_union([walk, wings_]).buffer(2.6, join_style=2).difference(unary_union([walk.buffer(0.36, join_style=2), wings_])).difference(box(-9, -40, 4.6, 40))
     apron = apron.difference(box(4, -15.4, 30.9, -7.6)).difference(box(4, -40, 23.7, -7.6))
-    floors.slab(apron, -0.30, 0.0, "pave")
+    outside.slab(apron, -0.30, 0.0, "pave")
     PAVED["hotel"] = [q for q in getattr(apron, "geoms", [apron])]
     soffit = walk.union(behind).buffer(-0.02, join_style=2).intersection(walk.buffer(0.06, join_style=2))      # runs 6 cm into the walls behind, or a black line shows along the top of them
     trims.slab(soffit.union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.06, join_style=2)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")

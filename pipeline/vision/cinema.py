@@ -1191,6 +1191,9 @@ def stage(b, wood, floors):
         b.cube(x - 0.06, YN + T, STAGE, x + 0.06, -0.26, 10.6, "inside")
 
 
+PAVED = {}         # the footway, filled by build(): in the town the street lays it
+
+
 def footway():
     """Outline of the kerbed footway that rounds the drum. Its width is inferred from the photographs of 2010."""
     shape = unary_union([Point(CX, CY).buffer(R + 2.35, 90).intersection(box(-40, CY, 40, 60)), box(X0 - 1.85, YN - 1.7, X0 + 0.3, CY + 0.5), box(X0, YN - 1.7, X1, YN + 0.3),
@@ -1202,6 +1205,7 @@ def footway():
 def pavement(group):
     b = Body("Pavement", group, 0.012)
     shape = footway()
+    PAVED["cinema"] = [q for q in getattr(shape, "geoms", [shape])]
     solid = unary_union([box(X0 + 0.1, YN + 0.1, X1 - 0.1, CY), Point(CX, CY).buffer(R - 0.2, 60), box(X1 - 0.2, PARTY, PX - 0.1, PY - 0.1)])
     walk = shape.difference(solid)
     edge = walk.difference(shape.buffer(-0.24, join_style=1)).difference(box(X1 - 0.5, PARTY - 1, PX, PARTY + 0.3))
