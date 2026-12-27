@@ -913,15 +913,15 @@ def size(t):
     return np.linalg.norm(t, axis=-1)
 
 
-def plant_test(v):
+def plant_test(v, skip=()):
     # Move one building in *all* its data. Preserve the observed noise,
     # prior wall and camera guesses and all the other buildings.
     at = v.copy()
     at[idx["T"] * 4] += 0.9
     n = len(penalty(v))
-    motion = (residual(at, soften=False) - residual(v, soften=False))[n:]
+    motion = (residual(at, skip, soften=False) - residual(v, skip, soften=False))[n:]
     assert np.count_nonzero(motion) > 40
-    test = fit(v, plant=motion)
+    test = fit(v, skip=skip, plant=motion)
     delta = blocks(test.x)[0][:, :2] - blocks(v)[0][:, :2]
     assert size(delta).argmax() == idx["T"]
     assert size(delta[0] - [0.9, 0]) < 0.12 and max(size(delta[1:])) < 0.12
@@ -1261,6 +1261,22 @@ def report():
     )
     for k, x in zip(B, plant_test(v)):
         row(k, *x)
+    if not first_run:
+        skip = ("ge24", "wv21", "plan34", *sheets)
+        optical = fit(v, skip=skip).x
+        moved = plant_test(optical, skip)
+        relative = moved[0] - moved[1:].mean(0)
+        title(
+            "Planted shift with photographs alone",
+            "House",
+            "Recovered E m",
+            "Recovered N m",
+        )
+        for k, x in zip(B, moved):
+            row(k, *x)
+        print(
+            f"\nRelative to the mean movement of the other five, the hall moves {relative[0]:+.3f} m east and {relative[1]:+.3f} m north. No satellites, town plan or dimension ratios enter this run. Shape and weak datum priors remain."
+        )
     contaminated = fit(v, slip21=0.9).x
     d = blocks(contaminated)[0][:, :2] - pose[:, :2]
     print(

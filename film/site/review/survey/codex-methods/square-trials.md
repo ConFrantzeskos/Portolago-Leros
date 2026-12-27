@@ -145,4 +145,17 @@ January plan at (1300,1150) maps to E2732.64 N-3900.34, 0.43669 m/px, 0.320° af
 | Q | -0.00 | 0.00 |
 | D | -0.00 | 0.00 |
 
+## Planted shift with photographs alone
+
+| House | Recovered E m | Recovered N m |
+| --- | --- | --- |
+| T | 0.80 | -0.03 |
+| H | -0.10 | -0.00 |
+| C | -0.10 | -0.00 |
+| M | -0.12 | -0.01 |
+| Q | -0.09 | 0.02 |
+| D | -0.07 | 0.04 |
+
+Relative to the mean movement of the other five, the hall moves +0.897 m east and -0.041 m north. No satellites, town plan or dimension ratios enter this run. Shape and weak datum priors remain.
+
 With a different error of +0.90 m east in the 2021 town hall picks alone, the hall moves +0.30 m east and -0.03 m north. The largest movement elsewhere is 0.05 m.

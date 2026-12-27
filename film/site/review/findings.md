@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 232 · SQUARE · three runs along the town hall on each date
+
+- **What** · [The piazza front](survey/hall-turn.md) turns 11.08° in 2024 and 10.80° in 2021 at the eave. Difference 0.3°. At the possible foot the same short western strip differs by 3.7°.
+- **Sources** · GeoEye 2024, WV03 2021. 212 raw transitions, three disjoint passes each, no alteration of either tile.
+- **Sheets** · Verification, layers, places. Both original pictures checked against the CSV. One pixel across 20 m is 1.36°.
+- **Seen by** · One reader. Antigravity’s E63 also calls the far hotel tip a clip. Our independent spans on the print are 75 and 76 px.
+- **Inferred** · Keep 11.77° as my provisional joint answer. The eaves support it within their reading limits. Photographs alone recover the planted 0.90 m as 0.897 m relative to the other five.
+- **Needs** · A second reader for the foot. Extending the 2021 trace across a break at the tree changes the answer by 3.3°.
+
 ## 231 · Market pilot on the new measured base
 
 - **What** · [Re-exported camera](pilot/shot.json) and [repeatable checks](pilot/README.md) at E2732.00 N−3843.20 Z2.20, version 8189e460-0of6.
