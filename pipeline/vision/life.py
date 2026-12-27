@@ -555,14 +555,17 @@ def shield(top, bottom, w, low, point, n=64, square=2.6):
     return even(np.stack([(w + (low - w) * a) * head * foot, z], 1), n)
 
 
-def grille(k, x, half, rake, vee, look, chrome, dark, bars=11, mid=0.010, bright=False, lean=0.0, slats=False):
+def grille(k, x, half, rake, vee, look, chrome, dark, bars=11, mid=0.010, bright=False, lean=0.0, slats=False, cross=None):
     """A divided radiator grille. rake moves the top back, vee pushes the middle forward."""
     y, z = half[:, 0], half[:, 1]
     lo, hi = z.min(), z.max()
     at = lambda yy, zz: np.stack([x - (zz - lo) * rake - np.abs(yy) * vee - 0.35 * lean * ((zz - lo) / (hi - lo)) ** 2, yy, zz], -1)
     ring = np.concatenate([half, half[-2:0:-1] * [-1, 1]])
     k.tube(at(ring[:, 0], ring[:, 1]) + V(0.006, 0, 0), 0.011, chrome, 8, True)
-    k.tube(at(ring[:, 0] * 1.07, lo + (ring[:, 1] - lo) * 1.02) - V(0.022, 0, 0), 0.026, look, 10, True)
+    if cross:                                                                  # the bar across, so far down from the top
+        zz = hi - cross * (hi - lo)
+        w = np.interp(zz, z[::-1], y[::-1])
+        k.tube(at(np.linspace(-w, w, 21), np.full(21, zz)) + V(0.007, 0, 0), mid, chrome, 8)
     k.tube(at(np.zeros(24), np.linspace(lo, hi, 24)) + V(0.010, 0, 0), mid, chrome, 8)
     t = np.linspace(0, 1, 28)
     b = np.interp(t, np.linspace(0, 1, len(half)), y), np.interp(t, np.linspace(0, 1, len(half)), z)
@@ -586,6 +589,36 @@ def grille(k, x, half, rake, vee, look, chrome, dark, bars=11, mid=0.010, bright
             for s in (-1, 1):
                 k.tube(at(np.full(9, s * yy), zz) - V(0.004, 0, 0), 0.0030, bar, 4)
     return at
+
+
+def cowl(k, sheet, at, half, look, seam, chrome=None, rim=0.021):
+    """The shell round the grille. It carries the bonnet's line on to the front and rolls over to the bright frame, so nothing stands up above
+    the bonnet: see the 1100 in the postcard of the square (tlwm_portolago3) and any Balilla of 1934."""
+    edge, before = sheet[-1], sheet[-2]
+    down = half[half[:, 1] > edge[0, 2] - 0.03]
+    tangent = np.gradient(down, axis=0)
+    out = np.stack([-tangent[:, 1], tangent[:, 0]], 1)
+    out /= np.linalg.norm(out, axis=1)[:, None]
+    out[0] = 0, 1
+    along = lambda p: np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))] / np.linalg.norm(np.diff(p, axis=0), axis=1).sum()
+    n = len(edge) // 2
+    rows = []
+    for side, half_edge, half_before in ((1, edge[n::-1], before[n::-1]), (-1, edge[n:], before[n:])):
+        t, u = along(half_edge[:, 1:]), along(down)
+        g, d = (np.stack([np.interp(t, u, q[:, i]) for i in (0, 1)], 1) for q in (down, out))
+        frame = at(side * g[:, 0], g[:, 1])
+        lip = at(side * (g[:, 0] + d[:, 0] * rim), g[:, 1] + d[:, 1] * rim)
+        run = half_edge - half_before
+        run /= np.linalg.norm(run, axis=1)[:, None]
+        far = np.linalg.norm(lip - half_edge, axis=1)[:, None]
+        v = np.linspace(0, 1, 15)[:, None, None]
+        rows.append((1 - v) ** 4 * half_edge + 4 * v * (1 - v) ** 3 * (half_edge + run * far * 0.55) + 6 * (v * (1 - v)) ** 2 * lip + 4 * v ** 3 * (1 - v) * lip + v ** 4 * frame)
+    p = np.concatenate([rows[0][:, ::-1], rows[1][:, 1:]], 1)
+    k.grid(p, look)
+    k.tube(edge, 0.0022, seam, 5)
+    if chrome:                                                                 # the bright strip down the middle of the bonnet, into the bar of the grille
+        k.tube(p[:, n] + V(0, 0, 0.001), np.linspace(0.0050, 0.0085, len(p)), chrome, 7)
+    return p
 
 
 def onto(tree, path, axis, side):
@@ -715,13 +748,15 @@ def seat(k, x, y0, y1, z, look, back=0.52, deep=0.46, lean=0.22):
     k.box(-0.055, 0.055, y0, y1, 0, back, look, 0.05, Matrix.Translation((x - deep / 2 + 0.01, 0, z - 0.03)) @ Matrix.Rotation(-lean, 4, "Y"))
 
 
-def plate(k, at, wide, high, face, looks, text="EGEO"):
-    """A number plate that carries only the word for the Aegean possessions, as registration numbers are not known."""
+def plate(k, at, wide, high, face, looks, car):
+    """A number plate of the possession, white on black, with the place before the number as from 1935: in one line in front, in two behind. Which numbers were
+    given out on Leros is not known, so each car has one drawn from the name of its own paint. The fasces and the cross of the real plates are left out."""
+    text = f"RODI{' ' if face > 0 else chr(10)}{random.Random(car.name).randint(104, 896)}"
     dark, white = looks
     m = Matrix.Translation(at) @ Matrix.Rotation(0 if face > 0 else pi, 4, "Z")
     k.box(-0.003, 0.003, -wide / 2, wide / 2, -high / 2, high / 2, dark, 0.002, m)
     c = bpy.data.curves.new("Plate", "FONT")
-    c.body, c.size, c.align_x, c.align_y, c.extrude, c.resolution_u = text, high * 0.62, "CENTER", "CENTER", 0.0006, 3
+    c.body, c.size, c.align_x, c.align_y, c.extrude, c.resolution_u = text, high * (0.62 if face > 0 else 0.44), "CENTER", "CENTER", 0.0006, 3
     o = bpy.data.objects.new("Plate", c)
     t = bpy.data.meshes.new_from_object(o)
     t.transform(m @ Matrix.Translation((0.0035, 0, 0)) @ Matrix.Rotation(pi / 2, 4, "Z") @ Matrix.Rotation(pi / 2, 4, "X"))
@@ -764,7 +799,7 @@ def chassis(k, base, r, track, looks, rear, z=0.30, wide=0.36):
 
 
 def balilla(looks):
-    """A four-door saloon of the 508 Balilla kind, 1934 to 1937: 3.6 m long, 1.40 m wide, 1.57 m high, wheelbase 2.30 m."""
+    """A four-door saloon of the 508 Balilla kind, 1934 to 1937: 3.52 m long, 1.40 m wide, 1.53 m high, wheelbase 2.25 m."""
     k, bench = Kit(), Bench()
     r, a, b, y, tyre = 0.322, 1.15, -1.15, 0.585, 0.112
     front = fillet([(0.300, 1.085), (0.205, 1.405), (-0.300, 1.405), (-0.300, 1.085)], [0.03, 0.05, 0.03, 0.03])
@@ -783,11 +818,12 @@ def balilla(looks):
         grain=(164, 56))
     spec["roof from"] = 1.062 if looks["roof"] is not looks["body"] else 9.0
     coach(k, bench, spec, looks)
-    bonnet(k, [(0.30, 0.603, 0.46, 0.606, 0.93, 1.082, 0), (0.42, 0.592, 0.46, 0.594, 0.93, 1.088, 0), (0.56, 0.548, 0.46, 0.548, 0.92, 1.080, 0), (0.80, 0.425, 0.47, 0.430, 0.89, 1.058, 0.02), (1.08, 0.315, 0.48, 0.325, 0.86, 1.035, 0.06), (1.33, 0.235, 0.48, 0.255, 0.84, 1.012, 0.10)],
+    sheet = bonnet(k, [(0.30, 0.603, 0.46, 0.606, 0.93, 1.082, 0), (0.42, 0.592, 0.46, 0.594, 0.93, 1.088, 0), (0.56, 0.548, 0.46, 0.548, 0.92, 1.080, 0), (0.80, 0.425, 0.47, 0.430, 0.89, 1.058, 0.02), (1.08, 0.315, 0.48, 0.325, 0.86, 1.035, 0.06), (1.33, 0.235, 0.48, 0.255, 0.84, 1.012, 0.10)],
            looks["body"], looks["seam"], (0.50, 0.84, 17, 0.60, 0.84), chrome=looks["trim"], cuts=(0.40,))
-    half = shield(1.030, 0.440, 0.232, 0.150, 0.34)
-    face = grille(k, 1.400, half, 0.115, 0.13, looks["body"], looks["trim"], looks["dark"], 11)
-    k.turned([(0, 0.0), (0.024, 0.0), (0.027, 0.010), (0.022, 0.020), (0.008, 0.030), (0, 0.046)], looks["trim"], (1.325, 0, 1.030), (0, 0, 1), 16)
+    half = shield(0.986, 0.440, 0.228, 0.150, 0.34)
+    at = grille(k, 1.400, half, 0.115, 0.13, looks["body"], looks["trim"], looks["dark"], 11)
+    shell = cowl(k, sheet, at, half, looks["body"], looks["seam"], looks["trim"])
+    k.turned([(0, -0.004), (0.021, -0.003), (0.022, 0.003), (0.012, 0.008), (0, 0.010)], looks["trim"], tuple(shell[6, 20]), (0.12, 0, 1), 18)
     # Wings: over the front wheel and down to the running board; over the back wheel to the tail.
     side = k.mark()
     wing(k, [(1.545, 0.400), (1.555, 0.545), (1.44, 0.700), (1.20, 0.760), (0.93, 0.715), (0.70, 0.520), (0.55, 0.385), (0.40, 0.350)],
@@ -834,8 +870,8 @@ def balilla(looks):
     k.add((np.c_[vv, np.ones(len(vv))] @ turn.T)[:, :3], m.f, [m.looks[i] for i in m.m])
     k.box(-1.70, -1.52, -0.44, 0.44, 0.33, 0.44, looks["wings"], 0.04)
     apron(k, [(1.370, 0.452), (1.43, 0.436), (1.505, 0.425), (1.550, 0.38), (1.535, 0.31), (1.46, 0.28)], 0.36, looks["wings"])
-    plate(k, (1.600, 0.0, 0.440), 0.30, 0.075, 1, (looks["dark"], looks["white"]))
-    plate(k, (-1.735, 0.44, 0.565), 0.24, 0.13, -1, (looks["dark"], looks["white"]))
+    plate(k, (1.600, 0.0, 0.440), 0.30, 0.075, 1, (looks["dark"], looks["white"]), looks["body"])
+    plate(k, (-1.735, 0.44, 0.565), 0.24, 0.13, -1, (looks["dark"], looks["white"]), looks["body"])
     bumper(k, [(1.42, -0.66, 0.42), (1.58, -0.52, 0.42), (1.655, -0.25, 0.42), (1.665, 0, 0.42), (1.655, 0.25, 0.42), (1.58, 0.52, 0.42), (1.42, 0.66, 0.42)], (looks["trim"], looks["dark"]))
     bumper(k, [(-1.72, 0.66, 0.42), (-1.86, 0.50, 0.42), (-1.90, 0.25, 0.42), (-1.905, 0, 0.42), (-1.90, -0.25, 0.42), (-1.86, -0.50, 0.42), (-1.72, -0.66, 0.42)], (looks["trim"], looks["dark"]))
     for s in (-1, 1):
@@ -847,7 +883,9 @@ def balilla(looks):
     inside(k, looks, 0.02, -0.72, 0.74, 0.30, 0.52)
     chassis(k, (a, b), r, 2 * y, looks, -1.75)
     bench.close()
-    return k.object("Car • Balilla type saloon")
+    size = Kit()
+    size.join(k, lambda v: np.asarray(v) * (0.976, 1, 0.976))                # drawn a little large; the wheels stay round
+    return size.object("Car • Balilla type saloon")
 
 
 def inside(k, looks, x1, x2, z, front, w, rhd=False):
@@ -889,11 +927,11 @@ def millecento(looks):
         grain=(164, 56))
     spec["roof from"] = 1.045 if looks["roof"] is not looks["body"] else 9.0
     coach(k, bench, spec, looks)
-    bonnet(k, [(0.32, 0.638, 0.46, 0.640, 0.92, 1.070, 0), (0.45, 0.622, 0.46, 0.624, 0.92, 1.078, 0), (0.62, 0.560, 0.46, 0.562, 0.90, 1.070, 0), (0.92, 0.420, 0.47, 0.430, 0.87, 1.045, 0.05), (1.24, 0.305, 0.48, 0.320, 0.83, 1.005, 0.15), (1.50, 0.215, 0.47, 0.240, 0.79, 0.965, 0.24)],
+    sheet = bonnet(k, [(0.32, 0.638, 0.46, 0.640, 0.92, 1.070, 0), (0.45, 0.622, 0.46, 0.624, 0.92, 1.078, 0), (0.62, 0.560, 0.46, 0.562, 0.90, 1.070, 0), (0.92, 0.420, 0.47, 0.430, 0.87, 1.045, 0.05), (1.24, 0.305, 0.48, 0.320, 0.83, 1.005, 0.15), (1.50, 0.215, 0.47, 0.240, 0.79, 0.965, 0.24)],
            looks["body"], looks["seam"], (0.52, 0.80, 11, 0.68, 0.82), chrome=looks["trim"], cuts=(0.42,))
-    half = shield(0.985, 0.405, 0.215, 0.120, 0.42, square=2.2)
-    grille(k, 1.660, half, 0.30, 0.20, looks["body"], looks["trim"], looks["dark"], 21, 0.009, True, slats=True)
-    k.tube(spline([(1.512, 0, 0.985), (1.485, 0, 1.010), (1.40, 0, 1.012)], 10), [0.004, 0.009, 0.011, 0.011, 0.010, 0.009, 0.008, 0.007, 0.005, 0.003], looks["trim"], 8)
+    half = shield(0.918, 0.405, 0.212, 0.120, 0.42, square=2.2)
+    at = grille(k, 1.640, half, 0.30, 0.20, looks["body"], looks["trim"], looks["dark"], 21, 0.009, True, slats=True, cross=0.24)
+    cowl(k, sheet, at, half, looks["body"], looks["seam"], looks["trim"], 0.026)
     side = k.mark()
     wing(k, [(1.690, 0.390), (1.715, 0.545), (1.60, 0.715), (1.33, 0.785), (1.03, 0.745), (0.78, 0.560), (0.62, 0.395), (0.46, 0.345)],
          [[(0.22, -0.04), (0.36, -0.005), (0.52, 0.020), (0.68, -0.015), (0.735, -0.075), (0.738, -0.110), (0.728, -0.125)],
@@ -935,8 +973,8 @@ def millecento(looks):
     k.add((np.c_[vv, np.ones(len(vv))] @ turn.T)[:, :3], m.f, [m.looks[i] for i in m.m])
     k.box(-1.93, -1.70, -0.46, 0.46, 0.32, 0.43, looks["wings"], 0.045)
     apron(k, [(1.60, 0.425), (1.67, 0.412), (1.735, 0.395), (1.765, 0.35), (1.74, 0.29), (1.66, 0.26)], 0.36, looks["wings"])
-    plate(k, (1.775, 0.0, 0.420), 0.30, 0.075, 1, (looks["dark"], looks["white"]))
-    plate(k, (-1.985, 0.46, 0.565), 0.24, 0.13, -1, (looks["dark"], looks["white"]))
+    plate(k, (1.775, 0.0, 0.420), 0.30, 0.075, 1, (looks["dark"], looks["white"]), looks["body"])
+    plate(k, (-1.985, 0.46, 0.565), 0.24, 0.13, -1, (looks["dark"], looks["white"]), looks["body"])
     bumper(k, [(1.56, -0.71, 0.41), (1.75, -0.56, 0.41), (1.825, -0.27, 0.41), (1.835, 0, 0.41), (1.825, 0.27, 0.41), (1.75, 0.56, 0.41), (1.56, 0.71, 0.41)], (looks["trim"], looks["dark"]), 0.034)
     bumper(k, [(-1.93, 0.71, 0.41), (-2.10, 0.54, 0.41), (-2.145, 0.27, 0.41), (-2.15, 0, 0.41), (-2.145, -0.27, 0.41), (-2.10, -0.54, 0.41), (-1.93, -0.71, 0.41)], (looks["trim"], looks["dark"]), 0.034)
     for s in (-1, 1):
@@ -966,10 +1004,11 @@ def truck(looks):
         doors=[(fillet([(0.655, 0.70), (0.655, 1.40), (0.545, 1.905), (-0.110, 1.905), (-0.110, 0.70)], [0.04, 0, 0.06, 0.04, 0.04]), True)],
         mouldings=[((1.385, 1.385), 0.67, None, 0.009, "body"), ((1.360, 1.360), 0.68, None, 0.004, "seam"), ((1.945, 1.95), 0.52, -0.22, 0.008, "body")], grain=(150, 56))
     coach(k, bench, spec, looks)
-    bonnet(k, [(0.55, 0.715, 0.74, 0.718, 1.24, 1.408, 0), (0.70, 0.690, 0.74, 0.692, 1.24, 1.415, 0), (0.88, 0.610, 0.74, 0.614, 1.22, 1.408, 0), (1.22, 0.450, 0.74, 0.462, 1.18, 1.385, 0.02), (1.60, 0.335, 0.72, 0.350, 1.15, 1.360, 0.05), (1.96, 0.262, 0.70, 0.282, 1.12, 1.335, 0.08)],
+    sheet = bonnet(k, [(0.55, 0.715, 0.74, 0.718, 1.24, 1.408, 0), (0.70, 0.690, 0.74, 0.692, 1.24, 1.415, 0), (0.88, 0.610, 0.74, 0.614, 1.22, 1.408, 0), (1.22, 0.450, 0.74, 0.462, 1.18, 1.385, 0.02), (1.60, 0.335, 0.72, 0.350, 1.15, 1.360, 0.05), (1.96, 0.262, 0.70, 0.282, 1.12, 1.335, 0.08)],
            looks["body"], looks["seam"], (0.48, 0.82, 12, 0.84, 1.10), cuts=(0.38,))
-    half = shield(1.362, 0.520, 0.250, 0.165, 0.24)
-    grille(k, 2.055, half, 0.095, 0.16, looks["body"], looks["trim"], looks["dark"], 12, 0.013)
+    half = shield(1.306, 0.520, 0.250, 0.165, 0.24)
+    at = grille(k, 2.055, half, 0.095, 0.16, looks["body"], looks["trim"], looks["dark"], 12, 0.013)
+    cowl(k, sheet, at, half, looks["body"], looks["seam"])
     side = k.mark()
     wing(k, [(2.085, 0.560), (2.110, 0.690), (2.00, 0.880), (1.70, 0.965), (1.36, 0.920), (1.10, 0.745), (0.93, 0.590), (0.76, 0.540)],
          [[(0.30, -0.03), (0.45, 0.0), (0.62, 0.012), (0.76, 0.0), (0.830, -0.035), (0.833, -0.065), (0.824, -0.078)],

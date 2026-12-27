@@ -22,13 +22,13 @@ The power company had a network and a transformer cabin in the town. Poles and w
 ## Vehicles
 
 - **Few.** Five dark closed cars on the front in about 1939 is the most that a photograph shows. An ordinary street has one or two, a van, some bicycles, a handcart, a mule.
-- What we have: the Balilla (3.60 × 1.40 × 1.57 m), the 1100 (4.03 × 1.48 × 1.55), a light truck (4.85 × 1.86 × 2.06). Plates read EGEO and no number, since none is known. No maker's badge.
+- What we have: the Balilla (3.52 × 1.40 × 1.53 m), the 1100 (4.03 × 1.48 × 1.55), a light truck (4.85 × 1.86 × 2.06). Number plates of the possession are white on black and name Rhodes: `RODI`, `RD` and `R` are on record, with the place before the number from 1935. Ours read RODI and a number that is invented. EGEO was never on a plate; it is the word on the postmark. State and military vehicles had plates of their own (E49). No maker's badge.
 - **A parked bicycle's front wheel turns,** by 34 to 41 degrees, and the bicycle leans on its stand or on something. Tyres press flat where they meet the road.
 - Wheels stand on the ground. Trucks stand on their rails, on both of them.
 
 ## Boats and ships
 
-Caiques with a mast and a curved stem at the jetty, rowing boats, naval launches with crews' covers on. Warships are as they were in that year: `film/site/review/fleet.md`. Submarines dark over green until early 1941. Ropes hang in a curve.
+Caiques with a mast and a curved stem at the jetty, rowing boats, naval launches with crews' covers on. Warships are as they were in that year: `film/site/review/fleet.md`. Submarines dark blue-grey above the water and green below it until early 1941. Ropes hang in a curve.
 
 ## The life that nobody is in
 

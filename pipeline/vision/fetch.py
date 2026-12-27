@@ -19,7 +19,7 @@ SURFACES = {
     "granite_tile": "2k", "wood_table_001": "2k", "plastered_wall_04": "4k", "clean_pebbles": "4k",
     "coast_sand_rocks_02": "4k", "aerial_grass_rock": "4k", "rocky_gravel": "2k", "precast_stone_paving": "4k",
     "gravel_concrete": "2k", "gravel_concrete_02": "2k", "gravel_concrete_04": "2k", "granular_concrete": "2k", "brushed_concrete_2": "2k",
-    "old_stone_wall": "2k", "rock_wall_13": "2k", "hessian_230": "2k", "brown_mud_dry": "2k",
+    "old_stone_wall": "2k", "rock_wall_13": "2k", "hessian_230": "2k", "brown_mud_dry": "2k", "broken_wall": "2k",
 }
 PLANTS = {"island_tree_02": "2k", "tree_small_02": "2k", **dict.fromkeys((
     "grass_medium_01", "grass_medium_02", "grass_bermuda_01", "shrub_01", "shrub_02", "shrub_03", "shrub_04",
@@ -55,6 +55,19 @@ def scan(name, root):
     root = Path(root).resolve()
     for k, v in {f"{name}.blend": b, **b.get("include", {})}.items():
         save(root / name / k, v, root)
+    print("FETCHED", name, flush=True)
+
+
+def surface(name, root):
+    """One scanned surface, if it is not here yet."""
+    root = Path(root).resolve()
+    if len(list((root / name).glob("*.*"))) >= len(MAPS):
+        return
+    b = json.loads(get(f"https://api.polyhaven.com/files/{name}"))
+    for key, short in MAPS:
+        r = b[key].get(SURFACES[name]) or b[key]["2k"]
+        kind = "jpg" if "jpg" in r else "png"
+        save(root / name / f"{short}.{kind}", r[kind], root)
     print("FETCHED", name, flush=True)
 
 

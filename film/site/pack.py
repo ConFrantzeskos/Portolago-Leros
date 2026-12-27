@@ -9,7 +9,7 @@ that the page goes by. A picture that exists already is kept if it was made from
 sizes can still be read. What each was made from is written down in out.pack.json, beside the folder and not in it.
 
 Renders older than SINCE in pictures.py show a town that has been corrected since. They are passed over, and pictures and films already made from
-them are moved to out.older, beside the folder.
+them them are moved to out.older, beside the folder. So is a picture that somebody has sent back (looks.py), until it is drawn again.
 """
 
 import json
@@ -29,6 +29,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
 import lightcheck
 import reel
 from develop import develop, meter, room
+from looks import everybody, sent_back
 from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, drawn, first
 
 # What goes to the server besides media/.
@@ -232,12 +233,12 @@ def sources(renders):
     A moment named in pictures.py comes first: its own still, or until there is one the same moment of the finished walk. A view
     from a building's camera list is used where no moment is named, or while neither of those exists. This is settled by name,
     before any file is compared with another, so that the same renders always give the same pictures."""
-    out, path = {}, renders / "shots.json"
+    out, path, eyes = {}, renders / "shots.json", everybody()
     shots = json.loads(path.read_text()) if path.exists() else {}
     look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour", "roof")} | {"t": t}
 
     def offer(name, source, how, make):
-        if source.exists() and drawn(source, renders) >= first(name):
+        if source.exists() and (t := drawn(source, renders)) >= first(name) and not sent_back(name, t, eyes):
             out.setdefault(name, (source, how, make))
 
     def view(name, p):
@@ -296,17 +297,19 @@ def compare_all(renders, out):
 
 
 def set_aside(out, record):
-    """Take from the page whatever was drawn before SINCE. A picture goes by the time of its render, or by its own if that is not known."""
-    media, older, n = out / "media", out.with_name(out.name + ".older"), 0
+    """Take from the page whatever was drawn before SINCE, or has been sent back. A picture goes by the time of its render, or by its own if that is not known."""
+    media, older, n, eyes = out / "media", out.with_name(out.name + ".older"), 0, everybody()
     for p in [*media.rglob("*.jpg"), *media.rglob("*.mp4")]:
         made = record.made.get(re.sub(r"-(800|1600)$", "", p.stem), {}) if p.parent.name == "stills" else {}
-        if (made.get("drawn", made["key"]["time"] / 1e9) if made else p.stat().st_mtime) < first(re.sub(r"-(800|1600)$", "", p.stem)):
+        name = re.sub(r"-(800|1600)$", "", p.stem)
+        t = made.get("drawn", made["key"]["time"] / 1e9) if made else p.stat().st_mtime
+        if t < first(name) or (p.parent.name == "stills" and sent_back(name, t, eyes)):
             to = older / p.relative_to(media)
             to.parent.mkdir(parents=True, exist_ok=True)
             os.replace(p, to)
             n += 1
     if n:
-        print(n, "FILES FROM BEFORE", SINCE, "SET ASIDE IN", older.name, flush=True)
+        print(n, "FILES FROM BEFORE", SINCE, "OR SENT BACK, SET ASIDE IN", older.name, flush=True)
 
 
 def develop_all(renders, out, record):
