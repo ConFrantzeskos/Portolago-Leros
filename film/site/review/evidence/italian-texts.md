@@ -19,22 +19,22 @@ sul tavolo e la finestra aperta. Dal     [36]
 mare entra un po' d'aria che muove gli   [38]
 eucalipti giù lungo il viale. Domenica   [38]
 è Pasqua, e ti mando da qui i miei       [34]
-auguri più cari; quest'anno coincide     [36]
-con quella del posto. Stamattina sono    [37]
-passato al mercato rotondo a prendere    [37]
-le arance e il pane caldo, poi ho fatto  [39]
-due passi sulla riva. Se tu vedessi      [35]
-quest'acqua ferma come un lago, non      [35]
+auguri più cari; quest'anno cade         [32]
+insieme a quella dei greci. Stamattina   [38]
+sono passato al mercato rotondo a        [33]
+prendere le arance e il pane caldo, poi  [39]
+ho fatto due passi sulla riva. Se tu     [36]
+vedessi quest'acqua ferma come un lago,  [39]
 ```
 
-*(Checked against `pipeline/vision/mano.py`: uses only standard lowercase/uppercase Italian letters, grave accents `è ù`, digits `6 1 9 3`, and standard punctuation `, . ; '`.)*
+*(Checked against `pipeline/vision/mano.py`: 11 body lines, max 39 chars; uses only standard lowercase/uppercase Italian letters, grave accents `è ù`, digits `6 1 9 3`, and standard punctuation `, . ; '`. Updated from `coincide con quella del posto` to `cade insieme a quella dei greci` per `answers.md` 02:24 UTC: `coincide` is bureaucratic and `quella del posto` evasive, whereas real 1930s Italian servicemen's letters home spoke plainly of `i greci` and of a feast that `cade insieme`.)*
 
 ### English Translation (For the Team Only — Not on the Sheet)
 
 > Portolago, 6 April 1939
 > Dear Mother,
 >
-> I am writing to you in the afternoon, with the sun on the table and the window open. From the sea a little air comes in and stirs the eucalyptus trees down along the avenue. Sunday is Easter, and I send you from here my warmest wishes; this year it falls on the same day as the local one. This morning I went by the round market to buy oranges and warm bread, then I took a short walk along the shore. If you could see this water, still as a lake, you would not
+> I am writing to you in the afternoon, with the sun on the table and the window open. From the sea a little air comes in and stirs the eucalyptus trees down along the avenue. Sunday is Easter, and I send you from here my warmest wishes; this year it falls together with the Greeks' Easter. This morning I went by the round market to buy oranges and warm bread, then I took a short walk along the shore. If you could see this water, still as a lake,
 
 ---
 
