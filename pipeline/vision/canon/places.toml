@@ -12,6 +12,8 @@
 #              left free; the roof is then moved, at the height the photograph gives it, until there is an edge along it. It looks west, so it reads north
 #              and south well, and east and west less well. (A first camera, fitted on roofs at our own heights, was 2 to 5 m out on the ground: withdrawn)
 #   roofs21    corners that Codex read blind on the picture of 2021, brought down to the ground by the lean he had measured along the wall. Good to about 1.5 m
+#   air43      the vertical air photograph of 1943: a light roof and the dark shadow west of it, fitted together. Fifteen houses of known place say how far the
+#              print is out where they stand, and the house is read against them. Good to 3 m, so it can only say that a house doesn't stand somewhere else
 #   gazette    the State's own ground survey of July 2021 of warehouse and barracks, brought on to our grid. The step between the two nets is known to 1 m, so
 #              it is taken from the barracks and tried on the warehouse
 #   square     photographs of the square of 1935 to 1949 in one solution, by two builders with two programs (film/site/review/survey/square.md)
@@ -442,6 +444,7 @@ walls24 = [111.8, 0.5]
 [palazzina-09.measured]
 fit = [["middle", 2891.13, -3647.7]]
 roofs21 = [["other end", 2887.98, -3636.8, 9.0]]
+air43 = [["middle", 2889.1, -3646.7]]
 
 [palazzina-10]
 name = "Petty officers' flats"
@@ -794,6 +797,7 @@ walls24 = [-157.9, 1.4]
 [workers-12.measured]
 fit = [["middle", 2478.31, -3902.91]]
 roofs21 = [["middle", 2479.38, -3903.15, 8.0]]
+air43 = [["middle", 2476.6, -3902.6]]
 
 [workers-13]
 name = "Workers' houses"

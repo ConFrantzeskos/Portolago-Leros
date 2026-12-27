@@ -106,6 +106,12 @@ root = "photographs-of-the-square"
 reading = 0.4
 common = 0.5
 
+[surveys.air43]
+name = "Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north"
+root = "air-1943"
+reading = 2.8
+common = 1.0
+
 [surveys.gazette]
 name = "The State's ground survey of July 2021, warehouse and barracks: Government Gazette D 433, 25 May 2023, p. 4648. The step from the Greek grid is good to 1 m: the barracks come out 0.86 m east and 0.59 m north of ours and right in length and turn, so that much is taken off and the warehouse is the test"
 root = "state-survey-2021"
