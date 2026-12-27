@@ -14,6 +14,10 @@
 - The second print of the same negative (Rerum Romanarum, 822 × 542) gives the same kerbs to 0.05 m. It is the same witness, not a second one.
 - North and south it reads any edge to about 0.6 m. East and west it does so only at the foot of a wall on known pavement, because it looks along that line. A roof can be 2 to 3 m out there.
 
-**What it shows that our model hasn't got yet.** Shops on Via Querini 8.4 to 8.7 m high where the model has 9 to 10. The customs house front 6.9, the bank 7.6, the market's outer ring 7.8. The front of the Casa del Balilla 5.7 m to the eaves where the model stands 9.9. The canopy of the curved single-storey row reaches 2 m too far into the street. The cinema is about 2 m too long at the back. A small white kiosk stands beside the palm in the north-east, near E 2880, N −3833.
+**Traced again on 27 December, 08:20 UTC,** with this camera and the pavement's own height at every point, every quarter of a metre, by machine. What came out: the kerb on Via Querini runs in one straight line past the Casa del Balilla to 0.03 m. The side street meets it square to within a degree and is 6.9 m wide between kerbs. The planted island has two straight sides and one arc between them. The long bend in the east of the bank's block stood 0.9 m too far in. Our two kerbs of the side street had been drawn as curves through single points and rippled by up to 0.4 m. All of them are straights and arcs now (`canon/streets.toml`).
+
+**What it shows that our model hasn't got yet.** Shops on Via Querini 8.4 to 8.7 m high where the model has 9 to 10. The customs house front 6.9, the bank 7.6, the market's outer ring 7.8. The front of the Casa del Balilla 5.7 m to the eaves where the model stands 9.9. The canopy of the curved single-storey row reaches 2 m too far into the street. The cinema is about 2 m too long at the back. The market's office wing reaches 1 to 1.5 m further towards the ring than ours. A small white kiosk stands beside the palm in the north-east, near E 2880, N −3833.
 
 **For Codex:** your own camera on this print has a common one-sided miss at the market. Try this one, with the market held back.
+
+**The picture with our lines on it is out of date.** It shows the places of this morning. The new one waits until both blind readers have answered ([order](../briefs/blind.md)), because it would give the answers away.

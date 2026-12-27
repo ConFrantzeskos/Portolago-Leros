@@ -177,12 +177,12 @@ def bare(z, dry, x, y):
     gx, gy = np.meshgrid(x, y)
     town = smooth(gx, 2430, 2475) * smooth(-gx, -2990, -2950) * smooth(-gy, 3565, 3640)
     seen = np.where(dry, z + town * np.minimum(true - z, 0.0), z)
-    # On the flat the architects' levels rule (canon/land.toml). On the slopes nobody wrote any down, and the satellite is all there is. At the rim both meet.
-    rim = np.minimum.reduce([gx - x[0], x[-1] - gx, gy - y[0], y[-1] - gy])
-    flat = (1 - smooth(true, 7.0, 12.0)) * smooth(rim, 5.0, 45.0)
+    # The measured ground (canon/land.toml) rules wherever it reaches, on the slopes as on the flat, and eases into the island's own at the rim. The slopes had been
+    # left to the bare satellite until 27 December 2026, trees and roofs and all: 2 to 3 m too high round the hospital, 9 m on the wooded hill west of the base.
+    rim = smooth(np.minimum.reduce([gx - x[0], x[-1] - gx, gy - y[0], y[-1] - gy]), 5.0, 45.0)
     known = canon.ground(gx, gy)
-    flat = np.where(dry & ~np.isnan(known), flat, 0.0)
-    return seen + flat * (np.nan_to_num(known) - seen), flat
+    ruled = np.where(dry & ~np.isnan(known), rim, 0.0)
+    return seen + ruled * (np.nan_to_num(known) - seen), ruled * (1 - smooth(true, 7.0, 12.0))      # the second: where streets were measured too
 
 
 class Field:
@@ -682,11 +682,17 @@ def irons(turn, move):
 CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "coloured drop", "undercroft cable", "oxide bead", "red coping", "white drip", "lower bullnose", "rolled coping", "half-round fascia", "drip bead", "fine drip"
 
 
-MARKET_PLAN = [(2708.6, -3831.2), (2725.8, -3828.2), (2741.6, -3825.0), (2744.1, -3825.4), (2745.8, -3827.5), (2749.0, -3838.4), (2752.8, -3853.1), (2752.5, -3855.6), (2751.4, -3856.7), (2750.1, -3857.2),
-               (2729.3, -3859.6), (2723.2, -3861.4), (2712.5, -3862.5), (2709.0, -3851.0), (2707.0, -3843.0), (2707.3, -3833.0)]
+# The market's outline on the ground, walk and steps included, from the building as fronts.py and asbuilt.py make it: x and y on its own plan.
+# The outline of the market on the ground, in its own plan: the lower step on the three shopping sides, the loggia's plinth, the steps of the west terrace.
+MARKET_FOOT = [
+    (-24.20, 17.70), (11.46, 17.70), (12.84, 17.44), (14.06, 16.73), (14.62, 16.17), (15.06, 15.52), (15.37, 14.80), (15.54, 14.03), (18.01, -13.35), (18.01, -14.19),
+    (17.83, -15.07), (17.51, -15.84), (17.00, -16.59), (16.28, -17.27), (15.50, -17.74), (14.56, -18.05), (13.54, -18.15), (-13.40, -16.33), (-14.31, -16.15),
+    (-20.79, -15.69), (-23.93, -15.40), (-23.92, -14.46), (-24.30, -11.45), (-24.54, -9.16), (-24.78, -6.05), (-24.99, -5.09), (-24.94, -5.01), (-23.82, -4.94),
+    (-21.11, -4.42), (-20.54, -4.22), (-21.24, -3.87), (-21.43, -2.94), (-22.41, -3.09), (-22.79, -0.39), (-24.26, -0.37), (-24.46, -0.26), (-24.56, -0.07),
+    (-24.57, 12.52), (-24.86, 14.64), (-24.77, 14.86), (-24.58, 15.01), (-24.57, 15.15), (-24.20, 15.20)]
+MARKET_PLAN = canon.on_grid("market", MARKET_FOOT)
 MARKET_WAS = 2733.4265, -3842.8369, 4.4163   # the middle of its ring in the island file, whose level was taken from the satellite
 MARKET_MOVE = tuple(moves.MARKET[i][3] - MARKET_WAS[i] for i in range(3))
-MARKET_PLAN = [(x + MARKET_MOVE[0], y + MARKET_MOVE[1]) for x, y in MARKET_PLAN]
 
 
 def market():
@@ -2007,14 +2013,15 @@ def build(names, grey=False):
     field.fixed |= seen
     field.kind["road"] |= seen
     print("OLD ROADS LEFT", int(seen.sum() * STEP ** 2), "m2", flush=True)
-    # The market and the blocks round it stand on level ground.
+    # The street round the market falls half a metre from north to south, and the walk and its steps fall with it.
     court = streets.measured()["market"]
     block = field.cells(court.buffer(1.0))
-    field.level(block, moves.PLACES["market"][2][3] - 0.16)
+    paving = field.paved(np.ones_like(block))
+    field.level(block, paving - 0.16)
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts = [], []
-    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, moves.PLACES["market"][2][3])]
+    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving + 0.04)]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -2148,6 +2155,7 @@ def build(names, grey=False):
     field.kind["plot"] &= ~field.kind["bed"]
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
+    blocks = blocks.union(Polygon(MARKET_PLAN))          # its own walk and steps come down to the road: no kerb and no footpath before them
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
                           [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
     # The streets keep their own levels, and the ground eases into them.
@@ -2232,7 +2240,10 @@ def version():
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     grey = "bare" in a
-    sites = build([n for n in a[1:] if n != "bare"] or ALL, grey)
+    parts = [n for n in a[1:] if n != "bare"] or ALL
+    if set(parts) - set(ALL):
+        sys.exit(f"no part called {', '.join(sorted(set(parts) - set(ALL)))}. There are: {', '.join(ALL)}")
+    sites = build(parts, grey)
     File(a[0]).with_suffix(".sites.json").write_text(json.dumps(sites))
     if grey:
         File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))

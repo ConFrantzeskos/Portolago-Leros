@@ -27,7 +27,10 @@ FINE = 0.002                               # no built line may leave its true cu
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
+KERB_HIGH = 0.13      # the top of a pavement above the road beside it
 KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
+ENDS = 0.6                                 # a house is turned wrong when its ends stand further out than this
+LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
 STREET = 0.9                               # further over the kerb than this and the whole house is in the wrong place, not a wall of it
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
@@ -43,6 +46,11 @@ def layer(name):
         f = CANON / f"{name}.toml"
         _read[name] = tomllib.loads(f.read_text(encoding="utf8")) if f.exists() else {}
     return _read[name]
+
+
+def about(name):
+    """The test from outside and the list of what isn't known, which every layer needs before it is locked."""
+    return layer("about").get(name, {})
 
 
 # Lines --------------------------------------------------------------------------------------------------------------------------------------------
@@ -140,6 +148,13 @@ def on_grid(key, points):
     return [(d["grid"][0] + (x - d["sheet"][0]) * c - (y - d["sheet"][1]) * s, d["grid"][1] + (x - d["sheet"][0]) * s + (y - d["sheet"][1]) * c) for x, y in points]
 
 
+def on_sheet(key, points):
+    """Points of the grid on a building's own drawing."""
+    d = settled(key)
+    c, s = cos(radians(d["turn"])), sin(radians(d["turn"]))
+    return [(d["sheet"][0] + (e - d["grid"][0]) * c + (n - d["grid"][1]) * s, d["sheet"][1] - (e - d["grid"][0]) * s + (n - d["grid"][1]) * c) for e, n in points]
+
+
 # Ground -------------------------------------------------------------------------------------------------------------------------------------------
 
 def ground(e, n):
@@ -188,9 +203,12 @@ def test_land():
             bad.append(f"{(np.abs(v) > 0.9).sum()} of {len(v)} written levels of the {k} lie more than 0.9 m from the ground")
     if len({r[5] for _, r in rows}) < 2:
         bad.append("one root only")
-    if d["zero"]["may_be_out"] > 0.15:
+    if d["zero"]["may_be_out"] > 0.15 and len(d["zero"].get("not_known", "")) < 40:
         bad.append(f"the zero may be out by {d['zero']['may_be_out']} m, and no bench mark ties it to the sea")
     return bad
+
+
+INFERRED = "and that doesn't place anything"
 
 
 def labels(k, d):
@@ -198,16 +216,18 @@ def labels(k, d):
     out = [] if d.get("grade") in GRADES else [f"{k}: no grade"]
     out += [] if d.get("state") in STATES else [f"{k}: not said whether it was built"]
     if d.get("grade") in ("D", "E") and d.get("state") in ("built", "altered", "lost"):
-        out.append(f"{k}: {GRADES[d['grade']]} only, and that doesn't place anything")
+        out.append(f"{k}: {GRADES[d['grade']]} only, {INFERRED}")
     return out
 
 
 def test_lines(name):
     bad = []
     for k, d in layer(name).get("lines", {}).items():
-        bad += labels(k, d)
+        told = labels(k, d)
+        few = list(told)
         if len(set(d.get("roots", []))) < 2:
-            bad.append(f"{k}: rests on {len(set(d.get('roots', [])))} root, two that don't depend on each other are needed")
+            few.append(f"{k}: rests on {len(set(d.get('roots', [])))} root, two that don't depend on each other are needed")
+        bad += written(k, d, few, told)
         for a, b, n, bend, gap in facets(line(d)):
             bad.append(f"{k}: {n} straight pieces for a curve between ({a[0]:.1f}, {a[1]:.1f}) and ({b[0]:.1f}, {b[1]:.1f}), {bend:.1f} degrees at a corner")
     return bad if layer(name).get("lines") else ["nothing in it yet"]
@@ -215,24 +235,31 @@ def test_lines(name):
 
 def pavement(e, n, reach=22.0, floor=0.15):
     """The top of the pavement about 1938 in the flat town: the natural ground, raised as the streets were, and drawn to every level that somebody wrote down,
-    to the foot of every building that has a measured level, and to the quay. Numbers or NumPy arrays; NaN outside the survey."""
+    to the foot of every building that has a measured level, and to the quay. A building may give the street round it point by point (`street`: x and y on its
+    own sheet, and how far below its floor the road lies, whose kerb is KERB_HIGH). There the pavement keeps to those points within a few metres. Numbers or NumPy arrays; NaN outside."""
     import numpy as np
     from shapely.geometry import LineString
     if "pavement" not in _read:
-        d, pts = layer("land"), []
+        d, pts, near = layer("land"), [], []
         pts += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"]]
         for k, g in outlines().items():
-            if (z := settled(k).get("level")) is not None and z < 6:
+            z, round_ = settled(k).get("level"), settled(k).get("street")
+            if round_:
+                near += [(*q, z + p[2] + KERB_HIGH, 1.0) for q, p in zip(on_grid(k, [p[:2] for p in round_]), round_)]
+            elif z is not None and z < 6:
                 for q in getattr(g, "geoms", [g]):
                     pts += [(*q.exterior.interpolate(s).coords[0], z, 0.5) for s in np.arange(0, q.exterior.length, 8.0)]
         for k in ("town_wall", "naval_quay"):
             q = LineString(line(layer("edge")["lines"][k]))
             pts += [(*q.interpolate(s).coords[0], d["quay"]["level"], 1.0) for s in np.arange(0, q.length, 6.0)]
-        pts = np.array(pts)
+        pts = np.array(pts + near)
         base = ground(pts[:, 0], pts[:, 1])
         base = np.where(np.isnan(base), d["quay"]["level"] - d["ground"]["streets_above_gardens"], base)
-        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"]
-    pts, off = _read["pavement"]
+        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"], None
+        if near:                                            # a level written on a plan close by holds as well
+            near += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"] if min(hypot(q[1] - p[0], q[2] - p[1]) for p in near) < 30]
+            _read["pavement"] = pts, _read["pavement"][1], (np.array(near), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in near]))
+    pts, off, near = _read["pavement"]
     e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
     out = ground(e, n) + layer("land")["ground"]["streets_above_gardens"]
     flat, add = np.column_stack([e.ravel(), n.ravel()]), []
@@ -240,6 +267,10 @@ def pavement(e, n, reach=22.0, floor=0.15):
         w = np.exp(-((q[:, None] - pts[None, :, :2]) ** 2).sum(2) / (2 * reach ** 2)) * pts[:, 3]
         add.append(w @ off / (w.sum(1) + floor))
     out = out + np.concatenate(add).reshape(e.shape)
+    if near is not None:
+        d2 = ((flat[:, None] - near[0][None, :, :2]) ** 2).sum(2)
+        w = np.exp(-d2 / (2 * 4.0 ** 2)) + 1e-9
+        out = out + ((w @ near[1]) / w.sum(1) * np.exp(-np.clip(np.sqrt(d2.min(1)) - 4.0, 0, None) ** 2 / (2 * 8.0 ** 2))).reshape(e.shape)
     return out if out.ndim else float(out)
 
 
@@ -274,6 +305,19 @@ def misses(k, v, who, ours=None):
             x, y = edge.interpolate(edge.project(Point(e, n))).coords[0]
         out.append((name, e - x, n - y))
     return out
+
+
+def written(k, v, few, more=()):
+    """What to do about a thing with too few witnesses (`few`, the faults that say so). It passes only with its gap in writing (PLAN.md, rule 8): graded C or D and never
+    better, a margin that is honest, and a sentence in `not_known` that goes with it onto the page. A witness who contradicts it is never waived."""
+    plain = [x for x in few if INFERRED not in x and x in more]                                  # no grade, no state: no sentence makes up for that
+    said = v.get("not_known", "")
+    if not said:
+        return few
+    margin = v.get("allowed", v.get("may_be_out", 0.0))
+    out = [f"{k}: its gap is written down, and still it is graded {v.get('grade')}. Only C or D may have one"] if v.get("grade") not in ("C", "D") else []
+    out += [f"{k}: a place with a gap and a margin of only {margin} m, at least {COARSE} is honest"] if margin < COARSE else []
+    return plain + out + ([f"{k}: the gap isn't said in a sentence that a visitor could read"] if len(said) < 40 else [])
 
 
 def against(k, v, ours):
@@ -318,6 +362,23 @@ def against(k, v, ours):
     return bad + ([] if good else dim), good, also | good, walls
 
 
+def askew(k, v, ours):
+    """A house turned about its own middle passes every test of its middle. So its turn is held against the directions of its walls, each source by itself, and
+    what counts is where the turn puts its ends. Walls stand square to each other as a rule, so a direction is good only to a quarter of a circle."""
+    surveys, bad = layer("frame").get("surveys", {}), []
+    box = list(ours.minimum_rotated_rectangle.exterior.coords)
+    half = max(hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(box, box[1:])) / 2
+    for who, (turn, margin) in v.get("turned", {}).items():
+        if not surveys.get(who, {}).get("root"):
+            bad.append(f"{k}: survey '{who}' isn't registered with its root in frame.toml")
+            continue
+        off = (turn - v["turn"] + 45) % 90 - 45
+        sure = abs(off) - margin - LINES                                     # what is left when the reading is as wrong as it may be
+        if sure > 0 and half * sin(radians(sure)) > ENDS:
+            bad.append(f"{k}: {who} finds its walls turned by {off:+.1f} degrees from ours, which puts its ends {half * sin(radians(abs(off))):.1f} m out")
+    return bad
+
+
 def together(d):
     """A shift that all buildings share is a fault of the frame. It hides in every single one of them because each is still within what is allowed."""
     way = {}
@@ -348,19 +409,22 @@ def test_places(shapes=False):
         if not stands(v):
             bad += [] if v.get("state") in ("never built", "proposed") else [f"{k}: it stands nowhere, and still it is called {v.get('state')}"]
             continue
-        bad += labels(k, v)
+        told = labels(k, v)
+        few = list(told)
         if not (v.get("foot") or v.get("feet")):
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
         found, good, also, walls = against(k, v, ours[k])
+        found = found + askew(k, v, ours[k])
         bad += found
         later += walls
         if good and len(also) > 1 and not found:
             sure.add(k)
         if not good:
-            bad.append(f"{k}: nothing fine enough places it")
+            few.append(f"{k}: nothing fine enough places it")
         elif len(also) < 2:
-            bad.append(f"{k}: placed by {', '.join(good)} alone, and a source that doesn't depend on it is needed")
+            few.append(f"{k}: placed by {', '.join(good)} alone, and a source that doesn't depend on it is needed")
+        bad += written(k, v, few, told)
     bad += together(d)
     names = list(ours)
     for i, a in enumerate(names):
@@ -391,7 +455,7 @@ TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), 
 
 def mark(name):
     f = CANON / f"{name}.toml"
-    return hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else ""
+    return hashlib.sha256(f.read_bytes() + json.dumps(about(name), sort_keys=True).encode()).hexdigest() if f.exists() else ""
 
 
 def seals():
@@ -432,10 +496,10 @@ def seal(number, names):
         raise SystemExit(f"layer {number - 1} is still open")
     prove()
     bad = TESTS[name]()
-    if "not_known" not in layer(name):
-        bad.append("no list of what isn't known (`not_known`), and it may only be empty if somebody says so")
-    if not layer(name).get("outside"):
-        bad.append("no test of an agreed point against something that none of the readers used (`outside`)")
+    if "not_known" not in about(name):
+        bad.append("no list of what isn't known (`not_known` in about.toml), and it may only be empty if somebody says so")
+    if not about(name).get("outside"):
+        bad.append("no test of an agreed point against something that none of the readers used (`outside` in about.toml)")
     if bad:
         raise SystemExit("not sealed:\n  " + "\n  ".join(bad))
     known = seals()
@@ -505,6 +569,17 @@ def prove():
             houses["h2"]["measured"]["y"] = [[*m, high] for m in houses["h2"]["measured"]["y"]]
             found = [b for b in against("h2", houses["h2"], outlines()["h2"])[0] if "undecided" not in b]
             turned[name] = bool(found) == bool(want)
+        # A long house turned about its own middle: its middle is right and its ends aren't
+        for name, long_, off, margin, want in (("a long house turned by 4.6 degrees", 60, 4.6, 0.2, 1), ("the same read a quarter round", 60, 94.6, 0.2, 1), ("a long house turned by half a degree", 60, 0.5, 0.2, 0),
+                                               ("the same 4.6 degrees by a reader who isn't sure", 60, 4.6, 5.0, 0), ("a short house turned by 4.6 degrees", 12, 4.6, 0.2, 0), ("a turn without its source", 60, 0.0, None, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            h = houses["h2"]
+            h["foot"] = dict(parts=[dict(to=[[0, 0], [long_, 0], [long_, 8], [0, 8]])], closed=True)
+            read(houses)
+            _read["frame"]["surveys"]["w"] = dict(root="sky" if margin is not None else "")
+            h["turned"] = dict(w=[h["turn"] + off, margin or 0.2])
+            turned[name] = bool(askew("h2", h, outlines()["h2"])) == bool(want)
         # A house in its place with a canopy 0.8 m over the kerb goes to the next layer. The same house 0.8 m over the kerb with one source stays in this one.
         for name, roots, want in (("a canopy over the kerb", ("sky", "paper"), (False, True)), ("the same with one source", ("sky", "sky"), (True, False))):
             _read = {n: {} for n, _ in LAYERS}
@@ -513,6 +588,20 @@ def prove():
             read(houses, roots=roots)
             over = [any("over the kerb" in b for b in test_places(shapes)) for shapes in (False, True)]
             turned[name] = tuple(over) == want
+        # One witness and the gap in writing: it passes as what it is, and as nothing better
+        wrong = lambda k, c, e, n: (e + 4 * (k == "h2"), n)
+        text = "Its place rests on one picture, and it may stand 2 m from here"
+        for name, more, off, want in (("one witness, the gap in writing", dict(grade="C", allowed=2.0, not_known=text), None, 0), ("the same, called measured", dict(grade="B", allowed=2.0, not_known=text), None, 1),
+                                      ("the same with a margin that flatters", dict(grade="C", allowed=0.5, not_known=text), None, 1), ("the same with a word for a sentence", dict(grade="C", allowed=2.0, not_known="Unsure"), None, 1),
+                                      ("the same, and a witness against it", dict(grade="C", allowed=2.0, not_known=text), wrong, 1), ("the same without its state", dict(grade="C", allowed=2.0, not_known=text, state=""), None, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            houses["h2"].update(more)
+            read(houses, other=off)
+            _read["frame"]["surveys"]["z"] = dict(_read["frame"]["surveys"]["y"], root="sky")
+            if not off:
+                houses["h2"]["measured"]["z"] = houses["h2"]["measured"].pop("y")
+            turned[name] = any(b.startswith("h2:") for b in test_places()) == bool(want)
         for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
             turned[name] = bool(facets(points)) == bool(want)
     finally:

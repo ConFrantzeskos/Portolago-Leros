@@ -1,9 +1,10 @@
 """The bare town laid over an old photograph, seen from where the photographer stood.
 
-    <Blender's python> proof.py town.blend out/ [source ...] [times=2]
+    <Blender's python> proof.py town.blend out/ [source ...] [times=2] [picture=/somewhere/print.jpg]
 
 Every source in canon/frame.toml that has a camera and a picture can be asked for by name; without a name all of them are drawn. For each it writes
-<source>-grey.png (the model in clay), <source>-lines.png (its edges alone, black on white) and <source>-over.jpg (the edges in red on the photograph).
+<source>-grey.png (the model in clay), <source>-lines.png (its edges alone, black on white) and <source>-over.jpg (the edges on the photograph: buildings in red, ground, kerbs and walls of the quay in yellow). Trees and plants stay out of it: they hide what is
+to be measured and stood elsewhere. A photograph that we may not print has a camera and no picture; give its place with picture=, for one source at a time.
 The camera is never fitted here. If the lines miss, the model or the camera is wrong, and the points held back say which (standards/verified.md).
 
 Before anything is drawn the camera is proved: points of the ground go through Blender's lens and through the formula, and have to meet to 0.05 pixel."""
@@ -95,7 +96,8 @@ def dress(plane):
         return m
     m.cycles.emission_sampling = "NONE"         # it shines only for the eye: as a lamp every triangle of the town would be listed, and that takes 14 GB
     shine, end = t.nodes.new("ShaderNodeEmission"), next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL")
-    source = t.nodes.new("ShaderNodeNewGeometry").outputs["True Normal"] if plane == "normal" else t.nodes.new("ShaderNodeCameraData").outputs["View Z Depth"]
+    made, socket = {"normal": ("NewGeometry", "True Normal"), "depth": ("CameraData", "View Z Depth"), "kind": ("ObjectInfo", "Color")}[plane]
+    source = t.nodes.new(f"ShaderNode{made}").outputs[socket]
     if plane == "normal":                       # light can't be less than nothing: the direction is halved and moved up
         half = t.nodes.new("ShaderNodeVectorMath")
         half.operation, half.inputs[1].default_value, half.inputs[2].default_value = "MULTIPLY_ADD", (0.5,) * 3, (0.5,) * 3
@@ -106,6 +108,11 @@ def dress(plane):
     return m
 
 
+GROWS = ("Tree", "Palm", "Olive", "Pine", "Cypress", "Tamarisk", "Oleander", "Shrub", "Scrub", "Reed", "Grass", "Hedge", "Plant", "Vine", "Flower", "Gum", "Leaf", "Weed", "Crown", "Frond", "Trunk", "eranium", "Phoenix", "Aspidistra", "nderstory")
+GROUND = ("Street", "Seafront", "Town ground", "Town streets", "Ground", "Naval quay", "Headland quay", "Quay", "Mooring pier", "Jetty", "Landing", "Earth", "Sea", "Water", "Shore", "Natural shore", "Bank st",
+          "Terrain", "Southern terrain", "South roads", "Hillside", "Footings", "Scar")
+
+
 def lighten(scene, c, wide, high):
     """Leave out what the photograph can't show: whatever lies outside its frame, and things smaller than six of its pixels. A town with all its rooms
     needs more memory than most machines have."""
@@ -113,7 +120,9 @@ def lighten(scene, c, wide, high):
     at, kept, gone = np.array([c["east"], c["north"], c["height"]]), 0, 0
     slope_x, slope_y = 0.75 * wide / c["focal"], 0.75 * high / c["focal"]                  # half as much again on every side, for a lens off its centre
     for o in list(scene.objects):
-        if o.type == "MESH" and o.data.polygons:
+        grows = any(w in o.name for w in GROWS)
+        o.color = (1, 0, 0, 1) if o.name.startswith(GROUND) else (0, 1, 0, 1)
+        if o.type == "MESH" and o.data.polygons and not grows:
             b = np.array([o.matrix_world @ Vector(q) for q in o.bound_box]) - at
             z, x, y = b @ f, b @ right, b @ up
             near = max(z.min(), 1.0)
@@ -135,12 +144,16 @@ def lighten(scene, c, wide, high):
     print(f"{kept} things can be seen from here, {gone} left out, {sum(len(m.polygons) for m in bpy.data.meshes) / 1e6:.1f} million faces", flush=True)
 
 
+def printed(spec):
+    return Path(os.environ["PROOF_PICTURE"]) if os.environ.get("PROOF_PICTURE") else HERE.parents[1] / spec["picture"]
+
+
 def lighter(town, name, spec, out, times):
     """The town as this photograph could see it, with the eye, the sun and the sky in place, saved as a small file of its own."""
     from PIL import Image
     bpy.ops.wm.open_mainfile(filepath=str(town), load_ui=False)
     scene, c = bpy.context.scene, spec["camera"]
-    wide, high = Image.open(HERE.parents[1] / spec["picture"]).size
+    wide, high = Image.open(printed(spec)).size
     miss = proved(scene, stand(scene, c, wide, high, times), c, wide, high)
     print(f"{name}: lens and formula meet to {miss:.3f} pixel", flush=True)
     if miss > 0.05:
@@ -160,7 +173,7 @@ def lighter(town, name, spec, out, times):
     return True
 
 
-PLANES = {"clay": (16, (0.8, 0.85, 0.9, 1)), "normal": (1, (0, 0, 0, 1)), "depth": (1, (9e3, 9e3, 9e3, 1))}
+PLANES = {"clay": (16, (0.8, 0.85, 0.9, 1)), "normal": (1, (0, 0, 0, 1)), "depth": (1, (9e3, 9e3, 9e3, 1)), "kind": (1, (0, 0, 0, 1))}
 
 
 def plane(name, which, out):
@@ -183,7 +196,7 @@ def draw(town, name, spec, out, times):
     from PIL import Image
     if not (alone("lighter", town, name, out, times) and all(alone(k, town, name, out, times) for k in PLANES)):
         return False
-    photo = Image.open(HERE.parents[1] / spec["picture"]).convert("RGB")
+    photo = Image.open(printed(spec)).convert("RGB")
     wide, high = photo.size
     planes = {k: read(out / f"{name}-{k}.exr") for k in PLANES}
     grey = np.clip(planes["clay"], 0, 1) ** (1 / 2.2)
@@ -191,8 +204,13 @@ def draw(town, name, spec, out, times):
     Image.fromarray((grey * 255).astype(np.uint8)).save(out / f"{name}-grey.png")
     Image.fromarray(np.where(line, 0, 255).astype(np.uint8)).save(out / f"{name}-lines.png")
     big = np.asarray(photo.resize((wide * times, high * times), Image.BICUBIC)).copy()
-    big[line] = (235, 40, 30)
+    built = planes["kind"][..., 1] > 0.5
+    for a in (0, 1):                            # an edge belongs to the house as soon as the house is on one side of it
+        built |= np.roll(built, 1, a) | np.roll(built, -1, a)
+    big[line & ~built] = (255, 214, 0)
+    big[line & built] = (235, 40, 30)
     Image.fromarray(big).save(out / f"{name}-over.jpg", quality=92)
+    np.savez_compressed(out / f"{name}-planes.npz", depth=planes["depth"][..., 0], normal=np.round((planes["normal"] * 2 - 1) * 127).astype(np.int8), built=built, times=times)   # for landed.py
     for k in PLANES:
         (out / f"{name}-{k}.exr").unlink()
     (out / f"{name}.blend").unlink()
@@ -213,14 +231,18 @@ def read(path):
 
 
 if __name__ == "__main__":
-    words = [w for w in sys.argv[1:] if "=" not in w and w != "--"]
-    have = {k: v for k, v in canon.layer("frame")["sources"].items() if v.get("camera") and v.get("picture")}
+    words, said = [w for w in sys.argv[1:] if "=" not in w and w != "--"], dict(w.split("=", 1) for w in sys.argv[1:] if "=" in w)
+    if said.get("picture"):
+        if len(words) != 3:
+            sys.exit("a picture goes with one source")
+        os.environ["PROOF_PICTURE"] = str(Path(said["picture"]).resolve())
+    have = {k: v for k, v in canon.layer("frame")["sources"].items() if v.get("camera") and (v.get("picture") or os.environ.get("PROOF_PICTURE"))}
     if words[0] == "step":
         _, which, town, name, out, times = words
         done = lighter(town, name, have[name], Path(out), int(times)) if which == "lighter" else plane(name, which, Path(out))
         sys.stdout.flush()
         os._exit(0 if done else 1)
-    times = int(dict(w.split("=") for w in sys.argv[1:] if "=" in w).get("times", 2))
+    times = int(said.get("times", 2))
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
     unknown = [w for w in words[2:] if w not in have]

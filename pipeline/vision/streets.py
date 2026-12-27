@@ -29,7 +29,7 @@ import canon
 
 ROOT = File(__file__).resolve().parents[2]
 E0, N0 = 484248.950103, 4113389.371344
-KERB, UP, FALL, CAMBER = 0.32, 0.13, 0.012, 0.018
+KERB, UP, FALL, CAMBER = 0.32, canon.KERB_HIGH, 0.012, 0.018
 # OpenStreetMap way: whole width in metres, wall to wall
 WIDTH = {569134401: 16, 303513042: 14, 303513038: 14, 569134451: 14, 303513047: 11, 303513050: 11, 303513049: 11, 303513052: 11, 360599166: 11, 360599167: 11,
          303513037: 9, 303513045: 9, 303513046: 9, 303513051: 9, 360599171: 9, 569134450: 9, 976319991: 13.6, 976319992: 9, 976319995: 9, 569134462: 11, 619555362: 12, 1534646932: 9}
@@ -94,11 +94,11 @@ def verges():
         return b[0] + (b[0] - a[0]) / n * d, b[1] + (b[1] - a[1]) / n * d
     post, north, south = row("post_office"), row("side_street_north"), row("side_street_south")
     side, sea, isle, back, west = (row(k) for k in ("customs_north", "customs_sea", "planted_island", "north_street", "north_street_west"))
-    return [Polygon([on(post[9], post[0], 4.0), *post, (2676.4, -3908.0), (2664.0, -3905.0), (2646.0, -3911.0)]).buffer(0),
-            Polygon([on(north[9], north[0], 3.0), *north, on(north[-10], north[-1], 6.0), (2894.0, -3850.0), (2902.0, -3870.0)]).buffer(0),
-            Polygon([on(south[-10], south[-1], 3.0), *reversed(south), *reversed(side), *CUSTOMS, *sea, (2882.0, -3957.0), (2890.0, -3930.0), (2897.0, -3900.0)]).buffer(0),
-            Polygon([on(isle[9], isle[0], 5.0), *isle, on(isle[-10], isle[-1], 3.0), (2856.0, -3806.0), (2866.0, -3812.0)]).buffer(0),
-            Polygon([*back, (2828.0, -3785.0), (2760.0, -3800.0)]).buffer(0), Polygon([on(west[9], west[0], 8.0), *west, (2735.0, -3808.0), (2697.0, -3814.0)]).buffer(0)]
+    return [Polygon([on(post[1], post[0], 4.0), *post, (2676.4, -3908.0), (2664.0, -3905.0), (2646.0, -3911.0)]).buffer(0),
+            Polygon([on(north[1], north[0], 3.0), *north, on(north[-2], north[-1], 6.0), (2894.0, -3850.0), (2902.0, -3870.0)]).buffer(0),
+            Polygon([on(south[-2], south[-1], 3.0), *reversed(south), *reversed(side), *CUSTOMS, *sea, (2882.0, -3957.0), (2890.0, -3930.0), (2897.0, -3900.0)]).buffer(0),
+            Polygon([on(isle[1], isle[0], 5.0), *isle, on(isle[-2], isle[-1], 3.0), (2856.0, -3806.0), (2866.0, -3812.0)]).buffer(0),
+            Polygon([*back, (2828.0, -3785.0), (2760.0, -3800.0)]).buffer(0), Polygon([on(west[1], west[0], 8.0), *west, (2735.0, -3808.0), (2697.0, -3814.0)]).buffer(0)]
 
 
 def utm(lon, lat):
@@ -300,7 +300,7 @@ class Network:
         hub = unary_union([Polygon(MIDDLE), Polygon(BEHIND), shore])
         # Buildings with steps and porches of their own: the kerb runs round them in an easy line.
         tidy = unary_union([unary_union([Polygon(q.exterior) for q in polygons(k.buffer(3.0, join_style=1).buffer(-3.0, join_style=1))]) if k.intersects(hub) else k for k in polygons(keep)])
-        fore = unary_union([verge[0], *(k.buffer(1.4, join_style=1) for k in polygons(tidy) if k.intersects(verge[0].buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
+        fore = unary_union([verge[0], *(k.buffer(1.0, join_style=1) for k in polygons(tidy) if k.intersects(verge[0].buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
         isles, verge = unary_union(self.islands), unary_union([fore, *verge[1:]])
         kerbs = runs()
         # A measured kerb holds back the open ground altogether, and a street of the map for the first two metres behind it.
@@ -665,7 +665,7 @@ class Network:
         """Places for street lamps, just behind the kerb and clear of shops and corners."""
         out = []
         for p, m, z, seen in self.runs:
-            k, last = int(first), None
+            k = int(first)
             while k < len(p) - 2:
                 q = p[k] + m[k] * (KERB + off)
                 turn = abs(np.cross(m[k - 2], m[(k + 2) % len(p)]))

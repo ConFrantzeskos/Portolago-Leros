@@ -115,7 +115,7 @@ def lying(T):
 
 # start = raid time at the first picture. Cameras stand in the grid. The town file is needed for all of them.
 # One view for the quiet water, first strike and the empty Monday morning.
-QUAY_EYE = (2805.46, -3950.65, 2.73)
+QUAY_EYE = (2805.46, -3950.65, 1.93)
 QUAY_WIDE = (0, QUAY_EYE, (2566.0, -4720.0, 9.0), 40)
 
 SHOTS = [

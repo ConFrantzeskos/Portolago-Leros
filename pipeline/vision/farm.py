@@ -5,6 +5,8 @@ BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [li
 BL is the Python that holds bpy. what is any of: test photos film alive walks views stills, or the names of single shots, or views as <site>:<view>
 (villa-03:an-* takes every view that starts so); all of the first, in that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
+It draws nothing but `test` until the ground and the places are locked (canon.py). trial=1 lets it draw on open layers, for a picture that nobody will show.
+
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
 dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun. moves.DENSE names the shots that always have it.
 
@@ -34,6 +36,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "film" / "site")]
 sys.path.append(str(HERE / "alive"))
+import canon
 import develop
 import lago
 import light
@@ -301,6 +304,8 @@ def jobs(words, table, sites, samples):
 def main():
     words = [a for a in sys.argv[1:] if "=" not in a]
     opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+    if words[2:] != ["test"] and "trial" not in opts:
+        canon.require("places")
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
     global ROOMS
     ROOMS = int(opts.get("rooms", 0))
