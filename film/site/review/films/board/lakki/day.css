@@ -1,0 +1,54 @@
+@font-face{font-family:Book;src:url(../../../../fonts/baskervville-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sign;src:url(../../../../../../pipeline/vision/fonts/JosefinSans-SemiBold.ttf) format("truetype");font-display:swap}
+:root{--paper:#f6f0df;--ink:#152f32;--rust:#963820;--line:#bab9a9;--serif:Book,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1392px);background:var(--paper);color:var(--ink);font:16px/1.35 Sign,system-ui,sans-serif}
+header,footer,.heading,nav,.caption,.moment,#hours{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:21px 0 15px;border-bottom:1px solid var(--line)}
+header span,.label,h3,.caption,.moment{font-size:13px;line-height:1.3;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3,p{margin:0;font-weight:400}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:.25em}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #ca6434;outline-offset:3px}
+.heading{padding:24px 0 26px;align-items:end}
+h1,h2{font-family:var(--serif);line-height:1.04;letter-spacing:-.047em}
+h1{font-size:clamp(40px,4.5vw,72px)}
+.label,h3,.moment{color:var(--rust)}
+nav{gap:7px}
+button,select{font:inherit;min-height:44px;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:0}
+button{font:23px system-ui;width:46px}button:hover{background:var(--ink);color:var(--paper)}
+select{padding:4px 7px 0;width:259px}
+article{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:clamp(25px,4.4vw,71px);align-items:start}
+.print>a{display:block}
+.print img{width:100%;height:auto;display:block}
+.caption{margin:13px 0 0;font-size:12px;letter-spacing:.07em}
+.words{padding-top:6px}
+.moment{justify-content:start;gap:20px}
+.moment time{font-size:20px;letter-spacing:.01em}
+h2{font-size:clamp(38px,3.65vw,58px);margin:14px 0 18px;text-wrap:balance}
+.action{font:clamp(21px,1.7vw,29px)/1.35 var(--serif);text-wrap:pretty;margin-bottom:25px}
+.detail,.reference{display:grid;grid-template-columns:91px 1fr;gap:15px;border-top:1px solid var(--line);padding:15px 0}
+.detail h3{padding-top:5px;letter-spacing:.055em}
+.detail p{font:clamp(17px,1.24vw,21px)/1.35 var(--serif)}
+.reference{align-items:center;padding-bottom:0}
+.reference img{display:block;width:91px;height:68px;object-fit:contain;background:#e8e1cf}
+.reference p{font:14px/1.4 system-ui,sans-serif;margin-top:4px}
+#hours{margin-top:28px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+#hours a{border-top:2px solid var(--line);padding:13px 0;height:49px;text-align:center}
+#hours a[aria-current],#hours a:hover{border-color:var(--rust);color:var(--rust)}
+footer{font:14px/1.45 system-ui,sans-serif;flex-wrap:wrap;padding:14px 0 30px;gap:10px}
+footer a{font:18px/1.35 Sign,system-ui,sans-serif;color:var(--rust)}
+[hidden]{display:none!important}
+@media(max-width:1080px){article{grid-template-columns:1fr 1fr}.heading{padding:20px 0}.print{position:sticky;top:8px}.caption{font-size:11px}.detail{grid-template-columns:1fr;gap:5px}.detail h3{padding:0}.words{padding:0}}
+@media(max-width:840px){.heading{align-items:start;flex-direction:column;gap:14px}.heading nav{width:100%}select{flex:1;min-width:0;width:0}body{max-width:680px}.print{position:static}article{display:block}.words{margin-top:25px}#hours{grid-template-columns:repeat(5,1fr)}.action{font-size:24px}.detail p{font-size:19px}.detail{grid-template-columns:92px 1fr;gap:15px}h2{font-size:46px}.caption{font-size:12px}}
+@media(max-width:520px){header{font-size:14px;gap:6px}header span,.label,.caption{font-size:11px;letter-spacing:.05em}h1{font-size:10.2vw}.heading{padding:15px 0}.detail{display:block}.detail h3{margin-bottom:7px}.action{font-size:22px}h2{font-size:39px}.moment{gap:14px}.moment span{letter-spacing:.045em}select{font-size:15px}.caption{gap:6px}#hours{font-size:15px}#hours a{height:44px}.reference p{font-size:13px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ article,article[hidden]{display:grid!important;grid-template-columns:1.24fr 1fr;gap:8mm;break-after:page;break-inside:avoid}
+ article:last-child{break-after:auto}
+ header,nav,footer,.heading,#hours,.caption a{display:none!important}
+ .print{position:static}.words{margin:0}.detail{display:block}.action{font-size:15pt}.detail p{font-size:12pt}
+ .detail h3{margin-bottom:4px}
+ .print:before{content:"Lakki, August 2040";display:block;font:22pt var(--serif);margin:0 0 10px}
+}

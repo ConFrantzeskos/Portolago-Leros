@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 197 · A summer day in ten places
+
+- **What** · [Lakki, August 2040](films/board/lakki/index.html). Ten new vector drawings, one at each address. First the cloth comes down over the windows. The last plate leaves the hotel kitchen for someone working the ferry.
+- **Sources** · Nine archive items, the hospital section, the page inventory and [photographs of how the objects work](films/board/lakki/README.md#construction-checks). The old image can be opened separately at each address.
+- **Sheets** · Design, drawings, page and camera. Original work in drawing units. The screen shows the selected hour. Print mode reveals the ten boards.
+- **Seen by** · Codex and three independent readers. Revised the blind, juice bowl, bench fixings, stack of stools, pedestal, folding chair and supper catches. All ten tested at six widths down to 320, with keyboard controls and links to the originals.
+- **Inferred** · One possible summer, including every action, fitment and use. The pictures are illustrations. The hospital still works, the schoolyard opens for dancing and the market needs its floor clear by dawn.
+- **Needs** · Check the stack and hinges on full-size samples if any of these designs is taken. [The last act](films/board/main/index.html#71) remains a silent board.
+
 ## 196 · Read the same passage in two voices
 
 - **What** · [Italian](ideas/page/editions/index.html#it-opening) and [Greek](ideas/page/editions/index.html#el-opening). Switch at the market, a hospital passage or a single year and keep your place. [The screening room](screening.html) links both. The English reader and proposed stylesheet now use the latest menu.
