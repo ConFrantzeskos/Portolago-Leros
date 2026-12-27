@@ -1,0 +1,277 @@
+# Layer 1: land. The ground of about 1938 and the natural shore round the bay.
+#
+# STATE: OPEN. Measured blind by one surveyor (D). Codex read the same two sheets blind and found that no single shift mends the satellite's ground.
+# Antigravity still to come.
+#
+# Levels are metres above the zero of the architects' drawings. That zero is mean sea level to within about 0.4 m: fairly sure and not proved. The doubt is common to
+# every level here and stands in none of them.
+
+not_known = [
+  "Which level of the sea the drawings call zero. No bench mark has been found",
+  "Any written level south of N -3832 or west of E 2615 below N -3690. There the even slope is carried on to the shore",
+  "The floors of the hotel, the curved shops, the customs house, both barracks and the Casa Rossa",
+  "The state of the quays at Lepida and San Giorgio in 1938. They stood by November 1942",
+]
+
+[zero]
+name = "the zero of the I.N.C.I.S. sheets of 1934"
+above_mean_sea = 0.0
+may_be_out = 0.4
+why = "The quay stood 0.85 m above the water in photographs of 1935 and 1936 and 0.55 to 0.7 m in 1944 to 1949. The drawings alone, carried on to the shore, put the ground there at 0.61 to 0.67 m. Antigravity: the sewer in the avenue lies at 0.60 a hundred metres from the bay and runs to it by its own fall, so the sea cannot stand much above the zero"
+
+[ground]
+file = "ground.npz"            # the natural ground every 10 m over E 2160 to 3040, N -4340 to -3540: `canon.ground(e, n)`
+mark = "5f824dcd3046fbd3"
+shore = 0.77          # level where the beach of 1924 was
+rise = 0.0122          # for each metre inland
+streets_above_gardens = 0.64   # median of 24 pairs, half of them between 0.3 and 0.9
+tested = "81 written levels, hidden in blocks of 60 m and found again: 0.42 m scatter, 95 of 100 within 0.79 m. On the slopes 1.0 m scatter"
+satellite = "Copernicus reads 2.0 m too high in the town, 0.9 m scatter. It is used on the slopes only, corrected for roofs and trees"
+
+[quay]
+level = 0.80
+may_be_out = 0.3
+root = "quay-photographs"
+sources = ["photograph of the town hall from the water, 1935 or 1936", "photograph from the timber jetty, 1944 to 1949"]
+tested = "The first photograph was solved again with the quay held at one height after another. It fits best at 0.8 m, as well between 0.6 and 1.0, and above 1.1 the rock at the foot of the wall would need a width of less than nothing. In the second a post of the railing stands beside its own image in the water: with a post of 0.86 m the wall is 0.62 to 0.69 m above that day's sea, whatever the height of the camera"
+against = "1.60, which stood in our own model without a source. It went from there into evidence/drain.md, by way of drill.py, and came back as if it were evidence. Codex, blind, found no height in two other pictures that it would build on"
+
+# What the drawings write: [what, east, north, level, may be out by, root]. East and north to about 2 m.
+
+[written]
+streets = [
+  ["pavement E side road NE of A1", 2703, -3682, 4.63, 0.03, "incis-28"],
+  ["pavement corner at main square", 2657, -3686, 4.78, 0.03, "incis-28"],
+  ["pavement avenue E side between A1 and B", 2662, -3720, 4.10, 0.03, "incis-28"],
+  ["pavement side street N side", 2704, -3759, 3.29, 0.03, "incis-28"],
+  ["pavement corner avenue/side street NE", 2671, -3762, 3.29, 0.03, "incis-28"],
+  ["pavement side street S side", 2706, -3768, 3.30, 0.03, "incis-28"],
+  ["pavement corner avenue/side street SE", 2673, -3774, 3.19, 0.03, "incis-28"],
+  ["pavement avenue at B1", 2677, -3799, 2.69, 0.03, "incis-28"],
+  ["pavement corner avenue/second street NE", 2684, -3824, 2.22, 0.03, "incis-28"],
+  ["pavement second street N side (2.15 to 2.18)", 2716, -3821, 2.15, 0.03, "incis-28"],
+  ["pavement avenue W side", 2650, -3720, 4.14, 0.03, "incis-28"],
+  ["pavement corner avenue/side street NW", 2658, -3764, 3.29, 0.03, "incis-28"],
+  ["pavement side street W, 2.20 to 3.30 read; 3.30 by comparison of figures", 2620, -3771, 3.30, 0.30, "incis-28"],
+  ["pavement E side, N corner", 2922, -3636, 5.29, 0.03, "incis-29"],
+  ["pavement E side", 2917, -3661, 4.89, 0.03, "incis-29"],
+  ["pavement E side", 2912, -3687, 4.49, 0.03, "incis-29"],
+  ["pavement E side, S corner", 2907, -3717, 4.07, 0.03, "incis-29"],
+  ["pavement corner N of type 3a", 2905, -3727, 3.84, 0.03, "incis-29"],
+  ["pavement W side N of type 1c", 2901, -3690, 4.43, 0.03, "incis-29"],
+  ["pavement W side corner (3.885 or 3.985)", 2894, -3721, 3.88, 0.10, "incis-29"],
+  ["pavement side street S", 2876, -3724, 3.76, 0.03, "incis-29"],
+  ["pavement W side corner at type 1 (4.84 or 4.89)", 2908, -3647, 4.84, 0.05, "incis-29"],
+  ["pavement W side N end", 2888, -3611, 5.48, 0.03, "incis-29"],
+  ["pavement side street N (4.65 or 4.95)", 2874, -3656, 4.65, 0.30, "incis-29"],
+  ["Town hall, pavement on the quay front", 2690, -3925, 1.00, 0.35, "quay-photographs"],
+  ["Town hall, pavement at the inner corner", 2675, -3904, 1.30, 0.40, "quay-photographs"],
+]
+gardens = [
+  ["A1 plot NE corner", 2701, -3685, 3.73, 0.03, "incis-28"],
+  ["A1 rear", 2690, -3690, 3.65, 0.05, "incis-28"],
+  ["A1 N side", 2682, -3684, 3.62, 0.10, "incis-28"],
+  ["A1 terrace N", 2676, -3684, 4.78, 0.03, "incis-28"],
+  ["A1 terrace front", 2665, -3691, 4.78, 0.03, "incis-28"],
+  ["A1 terrace S", 2663, -3703, 4.78, 0.03, "incis-28"],
+  ["A1 S garden", 2664, -3709, 3.50, 0.20, "incis-28"],
+  ["A1 S end", 2669, -3716, 3.18, 0.10, "incis-28"],
+  ["A1/B plot corner rear", 2694, -3714, 3.39, 0.03, "incis-28"],
+  ["B N side", 2670, -3722, 2.76, 0.10, "incis-28"],
+  ["B rear N", 2686, -3729, 2.64, 0.03, "incis-28"],
+  ["B rear S", 2690, -3747, 2.57, 0.03, "incis-28"],
+  ["B plot rear SE corner", 2701, -3756, 2.57, 0.03, "incis-28"],
+  ["B front N", 2668, -3731, 4.00, 0.03, "incis-28"],
+  ["B front S", 2672, -3750, 3.60, 0.03, "incis-28"],
+  ["B S side", 2676, -3757, 2.60, 0.03, "incis-28"],
+  ["B1 plot rear N", 2704, -3771, 2.27, 0.03, "incis-28"],
+  ["B1 rear N", 2694, -3784, 1.96, 0.03, "incis-28"],
+  ["B1 N garden", 2681, -3777, 2.69, 0.03, "incis-28"],
+  ["B1 S garden", 2690, -3818, 2.22, 0.03, "incis-28"],
+  ["B1 rear S", 2697, -3807, 1.47, 0.03, "incis-28"],
+  ["B1 plot rear S (1.50 or 1.80)", 2714, -3817, 1.80, 0.30, "incis-28"],
+  ["A plot N corner, ground below street", 2646, -3721, 2.66, 0.03, "incis-28"],
+  ["A front N", 2648, -3732, 3.70, 0.03, "incis-28"],
+  ["A front S", 2653, -3761, 3.30, 0.05, "incis-28"],
+  ["A rear", 2633, -3748, 2.47, 0.03, "incis-28"],
+  ["A side entrance (3.15 to 3.35)", 2637, -3765, 3.25, 0.10, "incis-28"],
+  ["A SW", 2630, -3765, 2.28, 0.05, "incis-28"],
+  ["A plot W corner N", 2615, -3729, 2.94, 0.03, "incis-28"],
+  ["A plot W corner S (2.27 or 2.37)", 2621, -3768, 2.37, 0.10, "incis-28"],
+  ["rear plot corner N, type 1b", 2959, -3638, 4.03, 0.05, "incis-29"],
+  ["rear plot corner", 2952, -3666, 3.81, 0.05, "incis-29"],
+  ["rear plot corner", 2944, -3692, 3.65, 0.05, "incis-29"],
+  ["rear plot corner S (3.36 or 3.38)", 2940, -3706, 3.36, 0.05, "incis-29"],
+  ["type 1b rear", 2940, -3644, 4.20, 0.05, "incis-29"],
+  ["type 1b N side (4.18 or 4.48)", 2932, -3639, 4.48, 0.20, "incis-29"],
+  ["type 1b S side (4.16 or 4.26)", 2926, -3660, 4.16, 0.10, "incis-29"],
+  ["type 1b front (4.25 or 4.35)", 2924, -3649, 4.35, 0.10, "incis-29"],
+  ["type 3 N side (4.18 or 4.48)", 2925, -3665, 4.18, 0.20, "incis-29"],
+  ["type 3 front (4.12 or 4.18)", 2919, -3674, 4.12, 0.06, "incis-29"],
+  ["type 3 S side", 2921, -3688, 4.08, 0.05, "incis-29"],
+  ["type 1a N side (3.83 or 3.53)", 2921, -3691, 3.83, 0.20, "incis-29"],
+  ["type 1a front (3.86 or 3.66)", 2914, -3699, 3.86, 0.20, "incis-29"],
+  ["type 1a S side (3.48 or 3.68)", 2918, -3711, 3.48, 0.20, "incis-29"],
+  ["type 1a rear S (3.37 or 3.57)", 2927, -3710, 3.37, 0.20, "incis-29"],
+  ["type 3a plot corner NE", 2932, -3724, 3.12, 0.05, "incis-29"],
+  ["type 3a plot corner E", 2937, -3746, 3.25, 0.05, "incis-29"],
+  ["type 3a S side (3.20 or 3.30)", 2921, -3753, 3.30, 0.10, "incis-29"],
+  ["type 1c plot corner (4.27 or 4.37)", 2897, -3692, 4.27, 0.10, "incis-29"],
+  ["type 1c front S", 2892, -3718, 3.84, 0.05, "incis-29"],
+  ["type 1c plot corner SW", 2877, -3720, 3.85, 0.05, "incis-29"],
+  ["type 1c plot corner W", 2872, -3697, 4.07, 0.05, "incis-29"],
+  ["type 1 front S", 2905, -3646, 4.84, 0.05, "incis-29"],
+  ["type 1 S side", 2896, -3648, 4.78, 0.05, "incis-29"],
+  ["type 1 plot corner N (5.14 or 5.44)", 2886, -3614, 5.44, 0.30, "incis-29"],
+  ["type 1 plot corner W", 2868, -3627, 5.04, 0.05, "incis-29"],
+  ["type 1 plot corner SW (4.17 or 4.47)", 2874, -3654, 4.17, 0.30, "incis-29"],
+  ["point on contour line c1", 2499, -3688, 5.00, 1.20, "plan-1934"],
+  ["point on contour line c1", 2511, -3639, 5.00, 1.20, "plan-1934"],
+  ["point on contour line c1", 2532, -3595, 5.00, 1.20, "plan-1934"],
+  ["point on contour line c1", 2581, -3592, 5.00, 1.20, "plan-1934"],
+  ["point on contour line w1", 2362, -3570, 10.00, 1.20, "plan-1934"],
+  ["point on contour line w1", 2332, -3607, 10.00, 1.20, "plan-1934"],
+  ["point on contour line w1", 2284, -3621, 10.00, 1.20, "plan-1934"],
+  ["point on contour line w1", 2247, -3652, 10.00, 1.20, "plan-1934"],
+  ["point on contour line w1", 2227, -3697, 10.00, 1.20, "plan-1934"],
+  ["point on contour line w2", 2213, -3622, 15.00, 1.20, "plan-1934"],
+  ["point on contour line w3", 2172, -3658, 20.00, 1.20, "plan-1934"],
+  ["spot height read 8.20", 2387, -3558, 8.20, 0.50, "plan-1934"],
+  ["spot height read 6.80", 2459, -3568, 6.80, 0.30, "plan-1934"],
+  ["spot height read 4.80, barracks yard", 2534, -3620, 4.80, 0.40, "plan-1934"],
+  ["spot height read 5.?0, barracks street front", 2476, -3674, 5.30, 0.50, "plan-1934"],
+  ["spot height read 10.?0", 2284, -3620, 10.10, 0.60, "plan-1934"],
+  ["spot height read 13.40 or 13.90", 2224, -3630, 13.50, 0.70, "plan-1934"],
+  ["spot height read 16.70", 2454, -3454, 16.70, 0.70, "plan-1934"],
+  ["spot height read 17.60", 2181, -3507, 17.60, 1.00, "plan-1934"],
+  ["spot height read 13.4?", 2217, -3432, 13.40, 0.70, "plan-1934"],
+  ["spot height read 13.55 or 17.55", 2374, -3390, 13.50, 2.00, "plan-1934"],
+  ["spot height read 12.55 or 15.55", 2387, -3457, 12.50, 2.00, "plan-1934"],
+  ["spot height read 15.40 or 18.40", 2559, -3476, 15.40, 2.00, "plan-1934"],
+]
+floors = [
+  ["villa type A1 raised floor", 2669, -3698, 5.38, 0.03, "incis-28"],
+  ["villa type B raised floor", 2674, -3738, 4.70, 0.03, "incis-28"],
+  ["villa type B1 raised floor", 2686, -3797, 3.29, 0.05, "incis-28"],
+  ["villa type A raised floor", 2640, -3759, 4.29, 0.03, "incis-28"],
+  ["petty officers type 1b floor (last figure 9 sure, middle 5 or 4)", 2928, -3650, 5.59, 0.10, "incis-29"],
+  ["petty officers type 3 floor", 2922, -3675, 5.19, 0.05, "incis-29"],
+  ["petty officers type 1a floor", 2918, -3699, 4.79, 0.05, "incis-29"],
+  ["petty officers type 3a floor (4.14 or 4.44)", 2916, -3741, 4.14, 0.30, "incis-29"],
+  ["petty officers type 1c floor (4.64 or 4.84)", 2889, -3707, 4.64, 0.20, "incis-29"],
+  ["petty officers type 1 floor (5.x1, 5.51 or 5.81)", 2894, -3636, 5.51, 0.30, "incis-29"],
+]
+sewers = [
+  ["bottom of sewer, avenue/side street", 2665, -3769, 1.28, 0.03, "incis-28"],
+  ["bottom of sewer, avenue/second street", 2678, -3832, 0.60, 0.05, "incis-28"],
+  ["bottom of sewer, main road N", 2900, -3630, 3.35, 0.03, "incis-29"],
+  ["bottom of sewer (3.04, last figures poor)", 2907, -3654, 3.04, 0.10, "incis-29"],
+  ["bottom of house drain at main", 2899, -3699, 2.68, 0.05, "incis-29"],
+  ["bottom of sewer at crossing (1.90 or 1.99)", 2894, -3726, 1.90, 0.10, "incis-29"],
+]
+
+# The shore away from the town, about 1938. Layer 2 has the town's own wall and the naval quay. ----------------------------------------------------------------
+
+[shore.punta_cazzuni_to_merikia_rock]
+name = "Punta Cazzuni to Merikia, rock"
+kind = "natural"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924; air mosaic Aug 1943"
+may_be_out = 8
+points = [[467.0, -5814.4], [421.5, -5825.0], [304.6, -5823.2], [297.9, -5811.9], [336.1, -5765.0], [335.1, -5745.4], [316.5, -5718.1], [336.2, -5672.8], [305.3, -5660.2], [287.2, -5635.7], [293.4, -5605.2], [282.2, -5579.2], [284.1, -5563.8], [311.9, -5542.6], [324.9, -5524.6], [337.2, -5477.7], [400.1, -5525.1], [409.2, -5484.9], [408.0, -5435.1], [414.2, -5407.5], [459.8, -5368.0], [434.0, -5332.0], [423.7, -5292.8], [492.2, -5246.6], [752.8, -5193.1], [839.1, -5114.2], [884.7, -5098.2], [891.5, -5068.3], [858.7, -5021.0], [871.2, -5007.3], [889.1, -4979.5], [903.1, -4966.4], [924.9, -4959.5], [951.3, -4972.7], [969.9, -4972.7], [967.6, -4963.4], [955.2, -4944.1], [970.8, -4935.4], [996.4, -4941.8], [1020.6, -4937.2], [1033.3, -4933.0], [993.1, -4874.5], [1008.0, -4846.4], [1045.9, -4809.5], [1080.3, -4811.6], [1132.5, -4830.9], [1155.8, -4829.6], [1184.0, -4817.3], [1204.7, -4796.1], [1225.1, -4735.3], [1255.0, -4680.6], [1259.8, -4637.4], [1278.6, -4622.6], [1288.7, -4620.5]]
+
+[shore.merikia_beach_and_rocks]
+name = "Merikia beach and rocks"
+kind = "natural, pier added after 1924"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924 (median 10 m inland); air mosaic Aug 1943 (median 3 m)"
+may_be_out = 12
+points = [[1288.7, -4620.5], [1318.9, -4614.0], [1355.1, -4614.4], [1424.1, -4629.6], [1466.7, -4636.5], [1584.8, -4668.4], [1606.1, -4681.7], [1626.0, -4746.6], [1633.1, -4745.8], [1628.4, -4721.0], [1688.4, -4709.0], [1740.0, -4734.1], [1775.3, -4730.8], [1836.9, -4746.6]]
+
+[shore.merikia_to_gonia_rock]
+name = "Merikia to Gonia, rock"
+kind = "natural"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924; air mosaic Aug 1943"
+may_be_out = 8
+points = [[1836.9, -4746.6], [1845.2, -4685.7], [1855.1, -4679.3], [1883.8, -4683.7], [1929.9, -4664.9], [1951.9, -4644.7], [1946.7, -4604.2], [1924.6, -4596.7], [1923.0, -4565.6], [1948.4, -4528.1], [1950.8, -4471.6], [1960.4, -4458.6], [1979.8, -4445.9], [2023.6, -4448.1], [2040.5, -4441.7], [2062.0, -4414.9], [2064.4, -4354.9], [2078.8, -4339.5], [2180.9, -4307.6]]
+
+[shore.gonia_west_quay]
+name = "Gonia, west quay"
+kind = "built"
+taken_from = "today's coast (OpenStreetMap), without today's quay arm"
+checked_with = "air mosaic Aug 1943; Greek chart, about 1955. 1924 shore up to 30 m further west"
+may_be_out = 10
+points = [[2180.9, -4307.6], [2214.9, -4307.7], [2229.8, -4313.6], [2284.0, -4303.0], [2284.9, -4300.1], [2279.9, -4295.3], [2260.2, -4211.2], [2244.8, -4128.7], [2256.9, -4113.4], [2261.4, -4110.3]]
+
+[shore.gonia_north_quay]
+name = "Gonia, north quay"
+kind = "built"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "air mosaic Aug 1943; Greek chart, about 1955"
+may_be_out = 8
+points = [[2261.4, -4110.3], [2301.2, -4082.4], [2490.5, -4062.1], [2494.4, -4064.8], [2499.0, -4065.2], [2502.9, -4063.2]]
+
+[shore.town_mole_on_the_east_horn]
+name = "Town, mole on the east horn"
+kind = "built on a natural spit"
+taken_from = "today's coast (OpenStreetMap) (ferry quay)"
+checked_with = "a mole is there on air mosaic Aug 1943 and Greek chart, about 1955, spit already on naval chart 372, surveyed 1924"
+may_be_out = 20
+points = [[2917.7, -4063.1], [2916.5, -4069.1], [2888.1, -4126.5], [2914.1, -4128.4], [2931.5, -4096.6], [2949.8, -4091.9]]
+
+[shore.temenia_bight]
+name = "Temenia bight"
+kind = "natural"
+taken_from = "naval chart 372, surveyed 1924"
+checked_with = "Greek chart, about 1955: median 3 m apart, but possibly copied from the Italian chart; air mosaic Aug 1943: no marina, no fill"
+may_be_out = 15
+points = [[2950.8, -4104.5], [2975.9, -4104.2], [2995.4, -4093.2], [3012.2, -4089.9], [3023.3, -4085.6], [3040.1, -4074.0], [3062.4, -4061.3], [3104.3, -4043.2], [3121.0, -4022.7], [3129.4, -4018.4], [3140.6, -4016.8], [3162.9, -4022.5], [3174.1, -4022.6], [3193.6, -4017.1], [3229.9, -4016.8], [3238.3, -4012.4], [3249.4, -3998.0], [3260.6, -3987.0], [3271.7, -3981.5], [3285.7, -3984.9], [3319.2, -4007.5], [3349.4, -4048.9], [3362.2, -4082.4], [3366.7, -4107.5], [3366.7, -4152.1], [3363.9, -4166.0], [3363.9, -4213.3], [3370.6, -4255.2], [3376.7, -4269.1], [3374.5, -4276.9], [3369.5, -4280.8], [3361.1, -4283.0], [3336.0, -4282.8], [3322.0, -4280.5], [3309.7, -4287.6], [3305.3, -4285.4], [3294.1, -4274.7], [3277.4, -4266.2], [3246.7, -4261.0], [3213.2, -4251.3], [3188.0, -4250.0], [3168.5, -4242.6], [3146.2, -4245.2], [3135.0, -4250.2], [3123.8, -4259.0], [3092.0, -4300.5], [3079.2, -4322.7], [3075.9, -4336.6], [3068.0, -4353.3], [3068.6, -4378.4], [3079.8, -4406.3], [3106.0, -4445.5], [3137.8, -4479.7], [3140.6, -4490.3]]
+
+[shore.east_shore_rock]
+name = "East shore, rock"
+kind = "natural"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924; US vertical 27 Nov 1942; air mosaic Aug 1943"
+may_be_out = 8
+points = [[3135.1, -4498.9], [3137.9, -4504.3], [3135.9, -4512.4], [3129.1, -4521.3], [3120.4, -4527.7], [3109.4, -4521.7], [3097.8, -4508.5], [3083.0, -4514.8], [3076.6, -4520.8], [3071.8, -4532.5], [3077.3, -4557.8], [3029.9, -4622.5], [3004.0, -4618.8], [2998.6, -4621.6], [3006.3, -4628.6], [2985.6, -4637.8], [2965.1, -4637.1], [2958.6, -4640.1], [2954.3, -4676.1], [2963.9, -4704.4], [2981.7, -4715.7], [3009.8, -4717.3], [3040.1, -4716.6], [3050.1, -4721.6], [3052.0, -4729.9], [3035.5, -4750.4], [3014.8, -4789.3], [3010.3, -4808.9], [3016.1, -4853.8], [3027.3, -4873.2], [3065.0, -4915.3], [3086.1, -4931.0], [3126.2, -4943.4], [3187.5, -4972.4], [3198.2, -4999.2]]
+
+[shore.lepida_head_of_the_bay]
+name = "Lepida, head of the bay"
+kind = "partly built"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924"
+may_be_out = 20
+points = [[3198.2, -4999.2], [3200.4, -5004.6], [3195.8, -5036.1], [3236.9, -5054.4], [3279.1, -5053.9], [3310.0, -5064.8], [3331.9, -5085.4], [3344.5, -5110.8], [3360.8, -5190.6], [3434.3, -5301.2], [3416.3, -5334.3]]
+
+[shore.lepida_north_quay]
+name = "Lepida, north quay"
+kind = "built"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "US vertical 27 Nov 1942; air mosaic Aug 1943. 1924 shore 25 to 35 m further inland"
+may_be_out = 8
+points = [[3416.3, -5334.3], [3406.1, -5353.2], [3357.0, -5383.4], [3162.0, -5290.5], [3093.1, -5286.9], [2873.5, -5232.1], [2858.0, -5222.8], [2817.7, -5207.3], [2795.4, -5210.2]]
+
+[shore.lepida_point_to_san_giorgio]
+name = "Lepida point to San Giorgio"
+kind = "natural, partly filled"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "US vertical 27 Nov 1942; air mosaic Aug 1943"
+may_be_out = 12
+points = [[2795.4, -5210.2], [2774.1, -5242.0], [2748.7, -5339.0], [2727.4, -5379.1], [2697.5, -5407.7], [2658.5, -5432.0], [2651.7, -5452.9], [2675.8, -5517.2], [2674.2, -5547.8], [2654.5, -5553.5], [2651.9, -5600.5]]
+
+[shore.san_giorgio_quays]
+name = "San Giorgio quays"
+kind = "built"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "US vertical 27 Nov 1942 (2 to 7 m). 1924 shore 30 to 75 m further inland"
+may_be_out = 8
+points = [[2651.9, -5600.5], [2649.8, -5637.1], [2634.6, -5657.0], [2599.1, -5669.8], [2450.9, -5676.6], [2446.4, -5668.2], [2324.7, -5730.4], [2324.6, -5759.3]]
+
+[shore.san_giorgio_to_punta_angistro_rock]
+name = "San Giorgio to Punta Angistro, rock"
+kind = "natural"
+taken_from = "today's coast (OpenStreetMap)"
+checked_with = "naval chart 372, surveyed 1924"
+may_be_out = 8
+points = [[2324.6, -5759.3], [2324.6, -5765.1], [2269.4, -5789.1], [2228.7, -5793.2], [2192.8, -5775.9], [2142.6, -5760.3], [2084.1, -5763.1], [1966.6, -5783.8], [1936.3, -5777.3], [1820.2, -5701.0], [1776.3, -5711.2], [1741.1, -5726.9], [1731.4, -5711.4], [1702.7, -5692.8], [1649.8, -5697.2], [1589.0, -5775.5], [1541.1, -5825.2], [1477.2, -5856.9], [1394.8, -5878.3], [1358.0, -5900.8], [1320.7, -5975.6], [1091.2, -6187.0], [1040.8, -6218.7], [1019.1, -6225.4], [1004.6, -6220.3], [939.6, -6130.5], [805.9, -6167.2], [761.0, -6170.0], [743.0, -6213.3]]

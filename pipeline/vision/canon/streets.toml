@@ -1,0 +1,135 @@
+# Layer 3: streets.
+#
+# STATE: OPEN. Measured blind by one surveyor (B) on the air photograph of 1940, with a camera fitted without these kerbs, and compared with today's picture.
+# Codex has five widths of his own. Antigravity still to come.
+#
+# Every closed line is the outer edge of the kerb of one block. What lies between the blocks is carriageway. Straight runs and true arcs only.
+# `holds` names the buildings that have to stand inside that kerb.
+
+not_known = [
+  "Kerbs of the streets north of the market and west of the square: no photograph of the time shows them. They follow today's street lines with the widths of the street plan of 1934",
+  "Whether the carriageways were cement or rolled stone. The photographs show a pale, smooth, evenly graded surface with kerbs",
+]
+
+[lines.north_block]
+name = "The block north of the shops"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "All its sides are seen in 1940"
+may_be_out = 0.7
+parts = [
+  { arc = [2763.594, -3854.338, 3.000, -85.8619, -164.6889] },
+  { to = [2753.120, -3827.150] },
+  { arc = [2757.163, -3826.012, 4.200, -164.2786, -259.6735] },
+  { to = [2802.090, -3812.980] },
+  { arc = [2811.174, -3859.705, 47.600, 101.0024, 21.4090] },
+  { to = [2856.730, -3845.500] },
+  { arc = [2853.010, -3846.970, 4.000, 21.5588, -85.9837] },
+  { to = [2763.810, -3857.330] },
+]
+
+[lines.upper_shops]
+name = "The block of the upper curved shops, Via Querini"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "South and east seen in 1940. West from today's picture, beside parked cars. North in the shade of 1940: inferred"
+may_be_out = 0.8
+parts = [
+  { arc = [2773.680, -3897.161, 1.400, -71.6756, -168.0865] },
+  { to = [2764.510, -3866.310] },
+  { arc = [2767.421, -3865.583, 3.000, -165.9813, -266.1650] },
+  { to = [2848.910, -3857.190] },
+  { arc = [2849.775, -3869.760, 12.600, 93.9349, -14.0070] },
+  { to = [2856.960, -3893.300] },
+  { arc = [2853.667, -3892.455, 3.400, -14.3910, -104.9424] },
+  { to = [2848.030, -3894.410] },
+  { arc = [2818.183, -4001.841, 111.500, 74.4732, 106.0369] },
+  { to = [2774.120, -3898.490] },
+]
+
+[lines.lower_shops]
+name = "The block of the lower curved shops, towards the sea"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "South-east, east and the eastern half of the north seen in 1940. West and the rest of the north inferred"
+may_be_out = 0.8
+parts = [
+  { arc = [2774.205, -3902.817, 1.500, -165.9933, -254.7162] },
+  { to = [2781.460, -3899.260] },
+  { arc = [2810.626, -4005.323, 110.000, 105.3754, 77.0750] },
+  { to = [2851.040, -3901.730] },
+  { arc = [2850.263, -3905.245, 3.600, 77.5369, -16.2077] },
+  { to = [2849.860, -3919.850] },
+  { arc = [2825.622, -3912.954, 25.200, -15.8824, -94.6707] },
+  { to = [2796.260, -3935.800] },
+  { arc = [2798.101, -3913.877, 22.000, -94.8012, -165.9449] },
+  { to = [2772.750, -3903.180] },
+]
+
+[lines.market]
+name = "The block of the market and its court"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "South and east seen in 1940. North from the edge of a shadow today. West and the corner to the north-west inferred"
+may_be_out = 1.2
+parts = [
+  { arc = [2697.546, -3863.576, 1.600, -81.9635, -170.1291] },
+  { to = [2689.990, -3833.410] },
+  { arc = [2691.957, -3833.046, 2.000, -169.5239, -261.1800] },
+  { to = [2737.770, -3824.450] },
+  { arc = [2739.009, -3833.263, 8.900, 98.0051, 14.1339] },
+  { to = [2752.730, -3851.410] },
+  { arc = [2746.825, -3852.941, 6.100, 14.5343, -83.3653] },
+  { to = [2697.770, -3865.160] },
+]
+
+[lines.hotel_and_cinema]
+name = "The block of hotel, court and cinema, with the terrace to the square"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "The kerb round the cinema's nose is seen in both years. The line to the south-west is a change of paving, not a kerb that anybody has seen"
+may_be_out = 1.5
+parts = [
+  { arc = [2703.451, -3904.367, 0.500, -157.3080, -169.2935] },
+  { to = [2697.150, -3873.860] },
+  { arc = [2697.643, -3873.775, 0.500, -170.1763, -261.6432] },
+  { to = [2753.100, -3865.510] },
+  { arc = [2753.373, -3867.491, 2.000, 97.8322, 17.4979] },
+  { to = [2770.070, -3913.200] },
+  { arc = [2760.873, -3916.284, 9.700, 18.5370, -126.0127] },
+  { to = [2753.010, -3922.600] },
+  { arc = [2749.248, -3927.901, 6.500, 54.6407, 133.5503] },
+  { arc = [2742.715, -3921.005, 3.000, -46.7599, -93.1496] },
+  { to = [2721.230, -3922.800] },
+  { arc = [2722.207, -3905.427, 17.400, -93.2197, -157.3437] },
+  { to = [2702.990, -3904.560] },
+]
+
+# The road along the water, 1940: from the inner edge of the promenade to the kerb of the block, square to the sea wall.
+
+[shore_road]
+source = "air photograph of 1940"
+root = "oblique-1940"
+widths = [[2666, 10.4], [2716, 15.6], [2761, 15.2], [2806, 13.9], [2868, 18.9]]       # east on the grid, metres
+may_be_out = 1.5
+note = "Codex measured 9.9 to 10.9 m below the town hall, blind, in the same photograph"
