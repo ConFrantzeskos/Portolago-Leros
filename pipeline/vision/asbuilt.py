@@ -65,6 +65,7 @@ SLAB, RAIL, RAILS = (1.89, -1.03, 6.67, 2.70), (1.97, -0.94, 6.58, 2.62), (13.11
 BANDS, UNDER, TOP = (12.575, 12.775), 12.50, 12.83
 POSTS = [(2.40, -0.94), (2.78, -0.94), (4.42, -0.94), (5.92, -0.94), (6.58, -0.28), (6.58, 0.90), (6.58, 2.00), (6.58, 2.29)]     # the fourth is hidden in every print: placed like the fifth
 NOON = 3.27, 15.65              # the middle of the north dial, across and up, fitted to its twelve marks on the print of 1936. The other three hang at the same height within 6 cm
+SOUTH = 0.40                    # the south dial hangs this much further east than in the market's file: 2.17 across from the corner, by its twelve marks on the print with the flag (2.19) and by the view from the jetty of 1944-49 (2.10)
 RIM = 0.13                      # the tower's roof runs this much further north than the file has it, flush with the wall
 DIAL = re.compile(r"applied hour batons|openwork hand")
 BROAD = re.compile(r"Complete upper wing|[Uu]pper wing  /|Far (bay|curved)|Bow  /|Stair bay|Wing ground|northern stair . rounded|west plaza . lintel")
@@ -351,9 +352,10 @@ def fine(group, away):
             continue
         cap = re.search(r"T1  /  projecting|Terracotta •|Tower roof • deep|Roof  /  mineral", o.name)
         dial = "North • roof" in o.name and DIAL.search(o.name)
+        south = "South • street" in o.name and DIAL.search(o.name)
         lintel, light = re.search(r"(East • court|South • street)  /  frames", o.name), "North crown  /" in o.name
         roof = re.search(r"North • roof  /  (frames|shaft core)", o.name)
-        if not (cap or dial or lintel or light or roof):
+        if not (cap or dial or south or lintel or light or roof):
             continue
         to = away @ o.matrix_world
         back = to.inverted()
@@ -370,6 +372,8 @@ def fine(group, away):
                 q.y += RIM
             elif dial:
                 q.x, q.z = NOON[0] + (q.x - hub[0]) * size, NOON[1] + (q.z - hub[1]) * size
+            elif south:
+                q.x += SOUTH
             elif roof and 4.2 < q.x < 5.45 and 8.7 < q.z < 11.1:   # the door on to the roof of the wing, by today's photograph from the north-east: the old print can't tell
                 q.x, q.z = q.x - 0.46, 11.41 if q.z > 10.94 else q.z + 0.42 * max(0, q.z - 8.90) / 2.09
             elif lintel and 15.40 < q.z < 15.50:               # the white band over the corner opening, 22 cm deep

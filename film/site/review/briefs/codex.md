@@ -1,4 +1,4 @@
-# Codex: your orders, 27 December 2026, 17:57 UTC
+# Codex: your orders, 27 December 2026, 19:04 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -18,10 +18,12 @@
 
 **Now, in this order:**
 
-1. **Judge three new sheets,** each beside its print without lines. Same way as before: every edge that misses, which way, by how much, and where you can't tell. "Passes" or "hold" for the hotel and for the cinema, each on its own.
+1. **Judge the hotel and the cinema on three new sheets, made since the last page.** If you have begun on the older ones, throw that away. Every edge that misses, which way, by how much, and where you can't tell. "Passes" or "hold" for the hotel and for the cinema, each on its own.
    - [The hotel from the south-west, about 1938](../evidence/overlay-hotel-1938.jpg) and [its print](../evidence/overlay-hotel-1938-print.jpg).
-   - [Hotel and cinema on the square](../evidence/overlay-hotel-cinema-square.jpg) and [its print](../evidence/overlay-hotel-cinema-square-print.jpg). The hotel is drawn through the cinema here, so its lines cross the drum. Ignore those.
-   - [Hotel and cinema in the air photograph of 1940](../evidence/overlay-hotel-cinema-1940.jpg) and [its print](../evidence/overlay-hotel-cinema-1940-print.jpg). The foot of the cinema's street side is behind the shops, and the hotel's sea front behind the cinema.
+   - [Hotel and cinema on the square](../evidence/overlay-hotel-cinema-square.jpg) and [its print](../evidence/overlay-hotel-cinema-square-print.jpg). The far walls are hidden now, so no line of the hotel crosses the drum any more.
+   - [Hotel and cinema in the air photograph of 1940](../evidence/overlay-hotel-cinema-1940.jpg) and [its print](../evidence/overlay-hotel-cinema-1940-print.jpg), twice as large as before. The foot of the cinema's street side is behind the shops, and the hotel's sea front behind the cinema.
+   - **What changed:** the hotel's balconies, the bays to the sea, the round corner of the court, the last window beside the cinema, the frame round the upper floor. On the cinema the pale field, the canopy and the round lights of the street side, and the roof. On the square the camera is solved again, because the cinema's coping missed by up to 8 pixels at its left end.
+   - **Look hardest at four places,** where I know of 2 to 4 pixels: on the square the coping's far left end, the tip of the canopy and the left jamb of the tall portal, and on the hotel the lower rim of the round windows.
 2. **Named points on Via Querini,** `film/site/archive/querini.jpg`, 1788 × 1068. The shops are solved next. One table as before, three reads.
    - The curved row on the right: front edge of the canopy, top and underside, at its far end, at every second pier and where it leaves the picture; each pier's two edges at the foot and under the canopy; the kerb below, every 100 px.
    - The block on the left: the canopy's tip, its two ends, the gate's posts, the house corner at x about 485 from roof to ground, the balcony.
