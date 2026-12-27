@@ -32,8 +32,9 @@ from shapely.ops import unary_union
 from hospital import settle, Works, common
 from kit import Body, Path, ashlar, casement, disc, ledge, rect
 import materials as M
+import canon
 
-SITES = {"regina-1934": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), turn=101.841, level=5.05,
+SITES = {"regina-1934": dict(site="24", **canon.place("regina-1934"),
                         plot=[(-36, -18), (36, -18), (36, 9), (-36, 9)], grade=[(-54, -48, 50, 34, 4.70, 5.40)])}
 AM = dict(day="1939-03-21", hour=9.25, sky="blue")
 VIEWS = dict(

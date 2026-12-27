@@ -39,6 +39,7 @@ import kit
 import maiolica
 from kit import Body, Path, coping, ledge, pieces, rect, triangles
 import materials as M
+import canon
 
 DEEP, WIDE, CUT = 16.90, 22.40, 7.25
 A, B, END = DEEP - CUT, DEEP - CUT + CUT * sqrt(2), DEEP - CUT + CUT * sqrt(2) + WIDE - CUT
@@ -52,7 +53,7 @@ OUT = Polygon([(0, DEEP), (0, CUT), (CUT, 0), (WIDE, 0), (WIDE, DEEP)])
 IN = OUT.buffer(-T, join_style=2)
 K = sqrt(0.5)
 
-SITES = {"customs": dict(site="23", sheet=(11.2, 8.45), grid=(2873.05, -3936.68), turn=-11.5, level=1.75,
+SITES = {"customs": dict(site="23", **canon.place("customs"),
                          plot=[(-2.6, 24), (-2.6, 6.2), (6.2, -2.6), (30, -2.6), (30, 24)],
                          fore=[(-5.0, 18.5), (0.2, 18.5), (0.2, 7.4), (7.4, 0.2), (24.0, 0.2), (24.0, -4.6), (10.5, -4.6), (1.6, -12.4), (-2.6, -9.0), (-5.0, 5.0)],     # cement from the step to the footpath
                          street=[(-12, 30), (-12, -2), (-2, -12), (40, -12), (40, -2.6), (6.2, -2.6), (-2.6, 6.2), (-2.6, 30)])}
@@ -199,23 +200,31 @@ def window(b, g, path, s, z, w, h, d=-0.17, rows=3, cols=2, opened=(0, 0), mat="
 
 
 def curtain(b, path, s0, s1, z0, z1, d, mat="cloth", folds=7, seed=1, gather=1.0):
-    """Cotton hanging in uneven folds from a rod."""
+    """Cotton hanging from a rod: small even folds where it is gathered, which grow wide and narrow below, lean, run together and open towards the hem."""
     rnd = random.Random(seed)
-    phase = [rnd.uniform(0, 6.28) for _ in range(3)]
-    n, m = folds * 10, 10
-    grid = []
+    folds = max(folds, round(abs(s1 - s0) / 0.062))
+    wide = [rnd.uniform(0.6, 1.5) for _ in range(folds)]
+    edge = [sum(wide[:k]) / sum(wide) for k in range(folds + 1)]
+    fade = [rnd.choice((0.0, 0.0, 0.35, 0.8)) for _ in range(folds)]
+    way = [(rnd.uniform(0.12, 0.30), rnd.uniform(0.6, 2.2), rnd.uniform(0, 6.28)) for _ in range(3)]
+    each, m, pitch = 10, 18, abs(s1 - s0) / folds
+    deep, grid = min(0.030, 0.55 * pitch), []
     for j in range(m + 1):
         v = j / m
+        loose = min(1.0, v / 0.25) ** 0.7
         row = []
-        for i in range(n + 1):
-            u = i / n
-            s = s0 + (s1 - s0) * (u if gather == 1.0 else 0.5 + (u - 0.5) * (1 - (1 - gather) * sin(pi * min(v * 1.4, 1)) * 0.5))
-            wave = sin(2 * pi * folds * u + phase[0] + 0.5 * v) + 0.35 * sin(2 * pi * folds * 1.7 * u + phase[1]) + 0.3 * sin(2 * pi * u + phase[2])
-            row.append(path.map(s, z1 + (z0 - z1) * v + 0.004 * sin(7 * u + phase[0]), d + 0.020 * wave * (0.5 + 0.5 * v)))
+        for i in range(folds * each + 1):
+            k = min(i // each, folds - 1)
+            t = i / each - k
+            u = (k + t) / folds * (1 - loose) + (edge[k] + (edge[k + 1] - edge[k]) * t) * loose
+            u += v * sum(a * sin(q * (k + t) + c + 1.1 * v) for a, q, c in way) / folds * min(1, 4 * min(u, 1 - u))
+            out = deep * (0.45 + 0.55 * loose * wide[k] ** 0.5) * (1 - fade[k] * v * 0.8) * -cos(2 * pi * t) + 0.004 * sin(6 * v + 1.3 * k)
+            u = 0.5 + (u - 0.5) * (1 - (1 - gather) * sin(pi * min(v * 1.4, 1)) * 0.5)
+            row.append(path.map(s0 + (s1 - s0) * u, z1 + (z0 - z1) * v, d + out))
         grid.append(row)
-    for j in range(m):
-        for i in range(n):
-            b.face([grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1]], mat)
+    for p, q in zip(grid, grid[1:]):
+        for i in range(folds * each):
+            b.face([p[i], q[i], q[i + 1], p[i + 1]], mat)
     b.tube([path.map(s0 - 0.05, z1 + 0.01, d), path.map(s1 + 0.05, z1 + 0.01, d)], 0.008, "brass", 8)
 
 
@@ -250,14 +259,16 @@ def bed(b, x, y, z, turn, seed=0, blanket="blanket", wide=0.80, long=1.95, iron=
     at = lambda u, v, h: (x + u * c - v * s, y + u * s + v * c, z + h)
     w, n = wide / 2, long
     for v, high in ((0.03, 1.02), (n, 0.74)):
-        b.tube([at(-w, v, 0), at(-w, v, high - 0.08), at(-w + 0.03, v, high - 0.02), at(-w + 0.09, v, high),
-                at(w - 0.09, v, high), at(w - 0.03, v, high - 0.02), at(w, v, high - 0.08), at(w, v, 0)], 0.016, iron, 10)
+        b.tube(kit.bent([at(-w, v, 0.004), at(-w, v, high), at(w, v, high), at(w, v, 0.004)], 0.105, 9), 0.016, iron, 18)
         for k in range(1, 6):
             u = -w + 2 * w * k / 6
-            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, iron, 6)
-        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, iron, 8)
+            b.tube([at(u, v, 0.34), at(u, v, high)], 0.007, iron, 10)
+        b.tube([at(-w, v, 0.34), at(w, v, 0.34)], 0.012, iron, 14)
+        for u in (-w, w):                                        # a cast foot, and the cast knuckle in which the rails meet the leg
+            b.turned(*at(u, v, 0)[:2], [(0, z), (0.024, z), (0.026, z + 0.006), (0.021, z + 0.020), (0.0165, z + 0.030), (0, z + 0.030)], iron, 20)
+            b.turned(*at(u, v, 0)[:2], [(0, z + 0.300), (0.017, z + 0.300), (0.0235, z + 0.312), (0.0245, z + 0.340), (0.0235, z + 0.368), (0.017, z + 0.380), (0, z + 0.380)], iron, 20)
     for u in (-w, w):
-        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, iron, 8)
+        b.tube([at(u, 0.03, 0.34), at(u, n, 0.34)], 0.014, iron, 14)
     bedding.make(b, at, 2 * w, n, 0.50, seed, "linen", blanket, spare or blanket)
 
 

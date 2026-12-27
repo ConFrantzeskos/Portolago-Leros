@@ -147,7 +147,7 @@ REDS = ("8d4934", ("b06a4c", "7a3c2b", "c48a68", "96513a"))
 GREENS = ("6f8268", ("a5b397", "566a52", "c8ceb8", "7f9176"))
 
 
-def terrazzo(name, mix=PALE, size=0.25, chip=0.0085, rough=0.20, wear=0.07, joint="6f6656", gap=0.0016, turn=0.0):
+def terrazzo(name, mix=PALE, size=0.25, chip=0.0085, rough=0.20, wear=0.07, joint="6f6656", gap=0.0030, turn=0.0):
     """Ground and polished terrazzo tiles, as on the floors of the naval hospital."""
     t = M.Tree(name)
     at = t.place()

@@ -51,6 +51,7 @@ from kit import Body, Path, arch, pieces
 import materials as M
 import rooms as R
 from customs import bed, curtain, door_leaf, flat, globe, handle, leaf, poche, swung
+import canon
 
 X0, X1, SET, DEEP, BACK = 30.625, 15.475, 1.10, 15.07, 14.75
 # The outline, anticlockwise from the back of the west wing, so that outside is on the right.
@@ -66,7 +67,7 @@ SINGLE, GROUP = 0.465, 0.375               # radii of the openings
 STRING = 6.27
 ROOF_STAFF = (0.0, 2.35, 17.2, 23.05)       # place of the staff on the roof, foot of its free part, head
 
-SITES = {"barracks": dict(site="21", sheet=(0, 0), grid=(2364.045, -4044.178), turn=6.464, level=2.53,
+SITES = {"barracks": dict(site="21", **canon.place("barracks"),
                           plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], grade=[(-54, -7.5, 54, 30, 2.42, 2.42)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
 
 # The bed drawn beside the front in the navy's bird's-eye view. Its twin on the west made way for the store.
@@ -138,7 +139,7 @@ def palette():
         oak=R.veneer("Barrack oak", "a47b4e", 0.34),
         dado=R.oil("Barrack dado", "b7c9b4"),
         stripe=M.paint("Dado line", "2f4a40", 0.4),
-        cloth=M.plaster("Barrack curtains", "ece6d6", 0.95, 0.3, 0),
+        cloth=M.curtain("Barrack curtains", "efe9da", 0.42),
         linen=bedding.cotton("Barrack linen", "f1ede3"),
         blanket=bedding.wool("Navy blanket", "858c90"),
         cover=bedding.cotton("Ward cover", "ece9df"),
@@ -705,9 +706,18 @@ def interiors(b, up, wood, panes, iron, upwood, floors):
         for a, c in zip(edges[::2], edges[1::2]):
             up.block(q, a, c, F2 + 0.14, F2 + 1.40, 0.004, -0.02, "dado")
             up.block(q, a, c, F2 + 1.40, F2 + 1.43, 0.005, -0.02, "stripe")
-            up.block(q, a, c, F2, F2 + 0.14, 0.018, -0.02, "oak")
+            up.block(q, a, c, F2, F2 + 0.14, 0.018, -0.02, "border")
         return q
     top, sill = y0 - w, SET + T
+    for a, c in ((-11.98, -2.13), (-1.79, 1.88)):                # the window wall: the paint runs on under the sills and up between the windows
+        q = Path.poly([(c, sill), (a, sill)])
+        seen = [(c - x, r) for x, r in [(k * v, SINGLE) for v in (3.80, 6.92, 10.0) for k in (-1, 1)] + [(-0.67, GROUP), (0.67, GROUP)] if a < x < c]
+        holes = unary_union([box(s - r, SILL[2] - 0.035, s + r, 99) for s, r in seen])
+        flat(up, q, box(0, F2 + 0.14, c - a, F2 + 1.40).difference(holes), 0.004, -0.02, "dado")
+        flat(up, q, box(0, F2 + 1.40, c - a, F2 + 1.43).difference(holes), 0.005, -0.02, "stripe")
+        up.block(q, 0, c - a, F2, F2 + 0.14, 0.018, -0.02, "border")
+        for s, r in seen:
+            up.block(q, s - r - 0.05, s + r + 0.05, SILL[2] - 0.035, SILL[2] - 0.001, 0.045, -0.10, "ball")
     for a, c, x in ((-11.98, -2.13, -10.81), (-1.79, 1.88, -0.98)):
         s = x - a
         heads = lined([(a, top), (c, top)], [(s - 0.60, s + 0.60)])

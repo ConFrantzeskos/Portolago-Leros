@@ -20,7 +20,8 @@ import random
 import numpy as np
 from shapely.affinity import translate
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.geometry.polygon import orient
+from shapely.ops import linemerge, polygonize, unary_union
 from shapely.strtree import STRtree
 
 ROOT = File(__file__).resolve().parents[2]
@@ -141,6 +142,72 @@ def to_rim(line, rim, near=0.05, over=0.06):
     return LineString(c)
 
 
+def poured(lines, road, least=9.0, narrow=0.95, sharp=38.0, most=58.0, cell=6.0):
+    """The joints of a paving that somebody could have poured. Where streets meet, two sets of bays leave slivers, stubs and pointed wedges between them.
+    Each of those is joined to the neighbour with which it makes the squarest bay, and only the joints between the bays that remain are cut."""
+    noded = unary_union([road.boundary, *(to_rim(q, road.boundary, near=0.12, over=0.15) for q in lines)])
+    bays = {k: orient(q) for k, q in enumerate(q for q in polygonize(noded) if road.contains(q.representative_point()))}
+
+    def corner(q):
+        """The sharpest corner of a bay between two sides of more than a stride."""
+        c = np.array(q.simplify(0.05).exterior.coords)[:-1]
+        a, b = np.roll(c, 1, 0) - c, np.roll(c, -1, 0) - c
+        m, n = np.hypot(*a.T), np.hypot(*b.T)
+        turn = np.degrees(np.arccos(np.clip((a * b).sum(1) / (m * n + 1e-9), -1, 1)))
+        turn = turn[(m > 0.9) & (n > 0.9)]
+        return turn.min() if len(turn) else 180.0
+
+    def fault(q):
+        if q.area < least or q.buffer(-narrow).is_empty:
+            return 1
+        return 2 if corner(q) < sharp else 0
+    def cells(q):
+        x0, y0, x1, y1 = q.bounds
+        return [(i, j) for i in range(int(x0 // cell), int(x1 // cell) + 1) for j in range(int(y0 // cell), int(y1 // cell) + 1)]
+    place = {}
+    for k, q in bays.items():
+        for c in cells(q):
+            place.setdefault(c, set()).add(k)
+    square = lambda q: q.area / q.convex_hull.area
+    left, tried = {k for k, q in bays.items() if fault(q)}, set()
+    while left - tried:
+        k = min(left - tried, key=lambda i: bays[i].area)
+        q = bays[k]
+        near = {i for c in cells(q) for i in place[c]}
+        best = None
+        for i in sorted(near - {k}):
+            shared = q.boundary.intersection(bays[i].boundary).length
+            if shared < 0.35:
+                continue
+            both = unary_union([q, bays[i]])
+            if not isinstance(both, Polygon):
+                continue
+            both = Polygon(both.exterior, [r for r in both.interiors if Polygon(r).area > 0.05])
+            worth = square(both) + 0.12 * min(corner(both), 80) / 80 - 0.4 * max(0.0, (both.area - most) / most)
+            if best is None or worth > best[0]:
+                best = worth, i, both
+        if not best or (fault(q) == 2 and (best[0] < 0.80 or best[2].area > 1.4 * most)):
+            tried.add(k)
+            continue
+        _, i, both = best
+        for n in (k, i):
+            for c in cells(bays[n]):
+                place[c].discard(n)
+        del bays[k]
+        bays[i] = both
+        for c in cells(both):
+            place.setdefault(c, set()).add(i)
+        left.discard(k)
+        left.discard(i)
+        tried.discard(i)
+        if fault(both):
+            left.add(i)
+    rim = road.boundary.buffer(0.004)
+    cut = unary_union([q.boundary for q in bays.values()]).difference(rim)
+    cut = linemerge(cut)
+    return [q.simplify(0.02) for q in getattr(cut, "geoms", [cut]) if q.length > 0.3]
+
+
 def eased(road, hard, deep=1.3):
     """The road with its kerbs drawn in easy lines.
 
@@ -171,7 +238,7 @@ class Network:
     courts   cement between a building and the footpath, so that no wedge of earth is left at its door"""
 
     def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=(), courts=Polygon()):
-        self.blocks, self.aprons = blocks, list(aprons)     # aprons: (width, middle line) of open cement that no street crosses, for its joints
+        self.blocks, self.aprons = blocks, list(aprons)     # aprons: (width, middle line) of the quay road and of open cement: their joints are laid out first, and the streets run up to them
         streets = lines(window)
         # A round-headed footpath 2 m wide on each side of every street, and corners eased to a 4 m radius.
         road = unary_union([q.buffer((w - 4.2) / 2, cap_style=2, join_style=1) for _, w, q in streets])
@@ -467,47 +534,47 @@ class Network:
             b.face([(*a[k], z[k]), (*c[k], z[k]), (*c[k + 1], z[k + 1]), (*a[k + 1], z[k + 1])], mat)
 
     def seams(self):
-        """The lines along which the carriageway was cast: down the middle, and across every five metres."""
+        """The lines along which the carriageway was cast: down the middle of every street, and across it every five metres. A strip that no street reaches takes
+        its bays from the street or the quay it lies along. Only an open place with nothing beside it to go by is laid out square to its own longest side."""
         rnd, done, core, sealed = random.Random(1935), Polygon(), self.road.buffer(-0.02), []
         keep = lambda shape: sealed.extend(q for q in getattr(shape, "geoms", [shape]) if q.geom_type == "LineString" and q.length > 0.8)
-        for _, w, q in self.streets:
-            strip = q.buffer((w - 4.2) / 2 + 0.6, cap_style=2).intersection(core).difference(done)
-            keep(q.intersection(strip))
-            s = rnd.uniform(1, 4)
+        laid = []
+        for half, wide, q in [(w / 2 + 0.3, w, q) for w, q in self.aprons] + [((w - 4.2) / 2 + 0.6, 0.0, q) for _, w, q in self.streets]:
+            strip, marks, s = q.buffer(half, cap_style=2).intersection(core).difference(done), [], 2.0 if wide else rnd.uniform(1, 4)
             while s < q.length:
                 p, r = q.interpolate(s), q.interpolate(min(q.length, s + 0.4))
                 d = hypot(r.x - p.x, r.y - p.y)
                 if d > 0.01:
-                    n = (-(r.y - p.y) / d, (r.x - p.x) / d)
-                    keep(LineString([(p.x - n[0] * w, p.y - n[1] * w), (p.x + n[0] * w, p.y + n[1] * w)]).intersection(strip))
+                    marks.append(((p.x, p.y), (-(r.y - p.y) / d, (r.x - p.x) / d)))
                 s += 5.0
-            done = done.union(q.buffer((w - 4.2) / 2 + 0.6, cap_style=2))
-        for w, q in self.aprons:
-            open_ = q.buffer(w / 2 + 0.6, cap_style=2).intersection(core).difference(done)
-            for k in range(-int(w / 10), int(w / 10) + 1):
-                keep(q.offset_curve(5.0 * k, join_style=1).intersection(open_))
-            s = 2.0
-            while s < q.length:
-                p, r = q.interpolate(s), q.interpolate(min(q.length, s + 0.4))
-                d = hypot(r.x - p.x, r.y - p.y)
-                if d > 0.01:
-                    n = (-(r.y - p.y) / d, (r.x - p.x) / d)
-                    keep(LineString([(p.x - n[0] * w / 2, p.y - n[1] * w / 2), (p.x + n[0] * w / 2, p.y + n[1] * w / 2)]).intersection(open_))
-                s += 5.0
-            done = done.union(q.buffer(w / 2 + 0.6, cap_style=2))
-        # Squares and the wide mouths of streets, which no middle line reaches: cast in bays of five metres, square to their own longest side.
+            laid.append((q, half, marks, strip))
+            done = done.union(q.buffer(half, cap_style=2))
+        def cast(q, half, marks, strip, reach):
+            for k in range(-int(reach / 5), int(reach / 5) + 1):
+                if k == 0 or abs(k) * 5.0 > half - 0.6 or half > 8:
+                    line = q.offset_curve(5.0 * k, join_style=1) if k else q
+                    keep(line.intersection(strip))
+            for (x, y), (a, b) in marks:
+                keep(LineString([(x - a * reach, y - b * reach), (x + a * reach, y + b * reach)]).intersection(strip))
+        for q, half, marks, strip in laid:
+            cast(q, half, marks, strip, half + 1.0)
         for q in polygons(core.difference(done).buffer(-0.8, join_style=2).buffer(0.8, join_style=2).intersection(core)):
-            if q.area < 40:
+            if q.area < 12:
                 continue
-            c = list(q.minimum_rotated_rectangle.exterior.coords)[:3]
-            o, u, w = np.array(c[0]), np.array(c[1]) - np.array(c[0]), np.array(c[2]) - np.array(c[1])
-            for a, b in ((u, w), (w, u)):
-                long = float(np.hypot(*a))
-                n = max(1, round(long / 5.0))
-                for k in range(1, n):
-                    m = o + a * (k + rnd.uniform(-0.03, 0.03)) / n
-                    keep(LineString([m - b * 0.1, m + b * 1.1]).intersection(q))
-        return bonded(sealed, core.boundary)
+            along = [(q.boundary.intersection(o[3].buffer(0.05)).length, i) for i, o in enumerate(laid) if o[3].distance(q) < 0.05]
+            far, i = max(along, default=(0, 0))
+            if far > 5.0 and far > 0.18 * q.length:
+                o, half, marks, _ = laid[i]
+                cast(o, half, marks, q, half + max(o.distance(Point(p)) for p in q.exterior.coords))
+            elif q.area >= 40:
+                c = list(q.minimum_rotated_rectangle.exterior.coords)[:3]
+                o, u, w = np.array(c[0]), np.array(c[1]) - np.array(c[0]), np.array(c[2]) - np.array(c[1])
+                for a, b in ((u, w), (w, u)):
+                    n = max(1, round(float(np.hypot(*a)) / 5.0))
+                    for k in range(1, n):
+                        m = o + a * k / n
+                        keep(LineString([m - b * 0.1, m + b * 1.1]).intersection(q))
+        return poured(bonded(sealed, core.boundary), self.road)
 
     def joints(self, group, mats, crown, tread):
         from kit import Body

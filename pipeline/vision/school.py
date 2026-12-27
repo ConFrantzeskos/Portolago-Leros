@@ -21,6 +21,7 @@ import materials as M
 import rooms as bright
 import scuola
 import shops
+import canon
 
 PT, PO, IP = 0.75, 0.65, 5.50            # ground floor, portico floor, first floor
 # Tav. 6 (Rodi, XI 1934), left dimension chain. The oratory opens
@@ -40,7 +41,7 @@ C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring c
 # Where the sheets sit on the island: a sheet point, the same point on the island grid,
 # the turn in degrees from sheet x to grid east, and the ground level. The model matches the
 # surveyed outline at the ring court, both ends of the portico and the far classrooms.
-SITES = {"school": dict(site="18", sheet=(54.40, 26.45), grid=(2939.15, -3984.9), turn=-102.67, level=1.90,
+SITES = {"school": dict(site="18", **canon.place("school"),
                         plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 42), (-7, 42)], street=[(-60, -13.5), (74, -13.5), (74, -4.5), (-60, -4.5)])}
 VIEWS = dict(
     hero=dict(at=(58.4, 15.9, 1.85), to=(52.7, 8.6, 4.35), lens=28, day="1939-03-21", hour=9.6, sky="blue", focus=(4.0, 7.5)),

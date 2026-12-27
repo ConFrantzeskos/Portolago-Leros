@@ -26,6 +26,7 @@ LAYERS = [("frame", "Frame"), ("land", "Land"), ("edge", "Water's edge"), ("stre
 FINE = 0.002                               # no built line may leave its true curve by more than this, in metres
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
 
+COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
 GRADES = dict(A="photographed", B="measured", C="drawn", D="inferred", E="imagined")          # what an element rests on, best first
@@ -137,12 +138,57 @@ def on_grid(key, points):
     return [(d["grid"][0] + (x - d["sheet"][0]) * c - (y - d["sheet"][1]) * s, d["grid"][1] + (x - d["sheet"][0]) * s + (y - d["sheet"][1]) * c) for x, y in points]
 
 
+# Ground -------------------------------------------------------------------------------------------------------------------------------------------
+
+def ground(e, n):
+    """The natural ground of the town about 1938, before anybody built a street on it: metres above the zero of the architects' sheets. NaN outside the survey.
+    Numbers or NumPy arrays."""
+    import numpy as np
+    if "ground" not in _read:
+        d = np.load(CANON / layer("land")["ground"]["file"])
+        _read["ground"] = d["x"], d["y"], d["z"].astype(float)
+    x, y, z = _read["ground"]
+    u, v = np.broadcast_arrays((np.asarray(e, float) - x[0]) / (x[1] - x[0]), (np.asarray(n, float) - y[0]) / (y[1] - y[0]))
+    inside = (u >= 0) & (v >= 0) & (u <= len(x) - 1) & (v <= len(y) - 1)
+    i, j = np.clip(np.nan_to_num(u), 0, len(x) - 1.000001).astype(int), np.clip(np.nan_to_num(v), 0, len(y) - 1.000001).astype(int)
+    f, g = np.clip(u - i, 0, 1), np.clip(v - j, 0, 1)
+    out = (z[j, i] * (1 - f) + z[j, i + 1] * f) * (1 - g) + (z[j + 1, i] * (1 - f) + z[j + 1, i + 1] * f) * g
+    out = np.where(inside, out, np.nan)
+    return out if out.ndim else float(out)
+
+
 # Tests --------------------------------------------------------------------------------------------------------------------------------------------
 
 def test_frame():
     d = layer("frame")
     return ([] if d.get("sources") else ["no source is registered on the grid"]) + \
         [f"{k}: {v['scatter']} m scatter is more than {v['allowed']} m" for k, v in d.get("sources", {}).items() if v.get("scatter", 0) > v.get("allowed", 9e9)]
+
+
+def test_land():
+    """The ground against the levels that the architects wrote, and every written level against a source."""
+    import numpy as np
+    d = layer("land")
+    if not d:
+        return ["nothing in it yet"]
+    bad, m = [], np.load(CANON / d["ground"]["file"])
+    if hashlib.sha256(m["z"].tobytes()).hexdigest()[:16] != d["ground"]["mark"]:
+        bad.append("ground.npz isn't the ground that land.toml describes")
+    rows = [(k, r) for k, rs in d["written"].items() for r in rs]
+    bad += [f"{r[0]}: a level without its source" for _, r in rows if len(r) < 6 or not r[5]]
+    lift = dict(gardens=0.0, streets=d["ground"]["streets_above_gardens"])
+    off = {k: np.array([r[3] - lift[k] - ground(r[1], r[2]) for q, r in rows if q == k]) for k in lift}
+    for k, v in off.items():
+        v = v[np.isfinite(v)]
+        if abs(np.median(v)) > 0.15:
+            bad.append(f"the ground lies {np.median(v):+.2f} m from the {len(v)} written levels of the {k}")
+        if (np.abs(v) > 0.9).sum() > 0.05 * len(v):
+            bad.append(f"{(np.abs(v) > 0.9).sum()} of {len(v)} written levels of the {k} lie more than 0.9 m from the ground")
+    if len({r[5] for _, r in rows}) < 2:
+        bad.append("one root only")
+    if d["zero"]["may_be_out"] > 0.15:
+        bad.append(f"the zero may be out by {d['zero']['may_be_out']} m, and no bench mark ties it to the sea")
+    return bad
 
 
 def labels(k, d):
@@ -192,9 +238,9 @@ def misses(k, v, who, ours=None):
 
 
 def against(k, v, ours):
-    """One building against each survey. Three answers are possible: it stands within what is allowed, it doesn't, or the reading is too coarse to say.
-    Gives the faults, and the roots that confirm the place."""
-    surveys, allowed, bad, good = layer("frame").get("surveys", {}), v.get("allowed", 0.5), [], set()
+    """One building against each survey. A fine one places it: it stands within what is allowed, it doesn't, or the reading can't say. A coarser one from
+    another source can only confirm that it doesn't stand somewhere else. Gives the faults, the roots that place it and the roots that confirm it."""
+    surveys, allowed, bad, good, also, dim = layer("frame").get("surveys", {}), v.get("allowed", 0.5), [], set(), set(), []
     for who in v.get("measured", {}):
         s = surveys.get(who)
         if not s or not s.get("root"):
@@ -209,10 +255,12 @@ def against(k, v, ours):
         elif way - doubt > allowed:
             bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
         elif way + doubt > allowed:
-            bad.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
+            dim.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
+            if doubt <= COARSE:
+                also.add(s["root"])
         else:
             good.add(s["root"])
-    return bad, good
+    return bad + ([] if good else dim), good, also | good
 
 
 def together(d):
@@ -243,10 +291,12 @@ def test_places():
         if v.get("foot") is None:
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
-        found, good = against(k, v, ours[k])
+        found, good, also = against(k, v, ours[k])
         bad += found
-        if len(good) < 2:
-            bad.append(f"{k}: confirmed by {len(good)} root{'' if len(good) == 1 else 's'}, two that don't depend on each other are needed")
+        if not good:
+            bad.append(f"{k}: nothing fine enough places it")
+        elif len(also) < 2:
+            bad.append(f"{k}: placed by {', '.join(good)} alone, and a source that doesn't depend on it is needed")
     bad += together(d)
     names = list(ours)
     for i, a in enumerate(names):
@@ -254,10 +304,14 @@ def test_places():
             both = ours[a].intersection(ours[b]).area
             if both > 0.5 and b not in d[a].get("joined", []) and a not in d[b].get("joined", []):
                 bad.append(f"{a} and {b} stand in one another over {both:.0f} m2")
-    roads = {k: p for k, p in polygons("streets").items() if layer("streets")["lines"][k].get("kind") == "road"}
+    blocks, line_ = polygons("streets"), layer("streets").get("lines", {})
     for a in names:
-        for k, p in roads.items():
-            if ours[a].intersection(p).area > 0.5:
+        for k, p in blocks.items():
+            if a in line_[k].get("holds", []):
+                over = ours[a].difference(p).area
+                if over > 0.5:
+                    bad.append(f"{a} stands {over:.0f} m2 out in the street, over the kerb of {k}")
+            elif ours[a].intersection(p).area > 0.5:
                 bad.append(f"{a} stands {ours[a].intersection(p).area:.0f} m2 deep in {k}")
         for k, w in layer("edge").get("lines", {}).items():
             if ours[a].intersects(LineString(line(w))):
@@ -265,7 +319,7 @@ def test_places():
     return bad
 
 
-TESTS = dict(frame=test_frame, land=lambda: test_lines("land"), edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets"), places=test_places,
+TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets"), places=test_places,
              shells=lambda: ["not opened yet"])
 
 
@@ -341,14 +395,15 @@ def prove():
                                    foot=dict(parts=[dict(to=square)], closed=True))
         return houses
 
-    def read(houses, wrong=lambda k, c, e, n: (e, n), roots=("sky", "paper"), times=1):
+    def read(houses, wrong=lambda k, c, e, n: (e, n), roots=("sky", "paper"), times=1, common=(0.1, 0.1), other=None):
         _read["places"] = houses
         for k, d in houses.items():
             at = on_grid(k, [d["points"][c] for c in "abcd"])
-            d["measured"] = {who: [[c, *wrong(k, c, *p)] for c, p in list(zip("abcd", at)) * times] for who in ("x", "y")}
+            d["measured"] = {who: [[c, *(other if other and who == "y" else wrong)(k, c, *p)] for c, p in list(zip("abcd", at)) * times] for who in ("x", "y")}
             if times > 1:
                 d["measured"]["x"][5][1] += 3 * (k == "h4")
-        _read["frame"] = dict(surveys={w: dict(root=r, reading=0.3, common=0.1) for w, r in zip(("x", "y"), roots)})
+        _read["streets"] = dict(lines=dict(kerb=dict(holds=["h0"], closed=True, parts=[dict(to=[[2498, -3902], [2514, -3902], [2514, -3890], [2498, -3890]])])))
+        _read["frame"] = dict(surveys={w: dict(root=r, reading=0.3, common=c) for w, r, c in zip(("x", "y"), roots, common)})
 
     curve = arc((2500, -3900), 100, 0, 60)
     chords = [(2500 + 100 * cos(radians(a)), -3900 + 100 * sin(radians(a))) for a in range(0, 61, 10)]
@@ -362,7 +417,12 @@ def prove():
         "two readers of one picture": (lambda h: read(h, roots=("sky", "sky")), 1),
         "a reading without its source": (lambda h: read(h, roots=("sky", "")), 1),
         "a house with no grade": (lambda h: (read(h), h["h0"].pop("grade")), 1),
-        "a reader too coarse to say": (lambda h: (read(h), _read["frame"]["surveys"]["x"].update(common=0.6)), 1),
+        "two readers too coarse to say": (lambda h: read(h, common=(0.6, 0.6)), 1),
+        "a fine source and a coarse one that agrees": (lambda h: read(h, common=(0.1, 1.2)), 0),
+        "a fine source and a coarse one that finds it elsewhere": (lambda h: read(h, common=(0.1, 1.2), other=lambda k, c, e, n: (e + 2.5 * (k == "h2"), n)), 1),
+        "a second source that couldn't show a mistake": (lambda h: read(h, common=(0.1, 4.0)), 1),
+        "a house over its own kerb": (lambda h: (h["h0"].update(grid=[2503.0, -3900.0]), read(h)), 1),
+        "a house in another's block": (lambda h: (h["h1"].update(grid=[2513.0, -3899.0], turn=0.0), read(h)), 1),
         "two houses in one another": (lambda h: (h["h1"].update(grid=[2506.0, -3900.0]), read(h)), 1),
     }
     try:

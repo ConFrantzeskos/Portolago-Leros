@@ -17,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
+import terraces
+
 CELL = 3.0
 MIDDLE = 2760.0, -3950.0   # the quay
 BOX = 700.0, -7900.0, 5200.0, -500.0
@@ -189,8 +191,11 @@ def shape(ground, stands, eyes, out):
     q = rng.choice(np.flatnonzero(nd.binary_dilation(view, iterations=4) & (w > 0.3) & (rock > 0.25)), 26000)
     j, i = q // W + rng.uniform(-0.5, 0.5, len(q)), q % W + rng.uniform(-0.5, 0.5, len(q))
     stone = np.stack([x0 + i * CELL, y0 + j * CELL, nd.map_coordinates(h, [j, i], order=1), np.exp(rng.normal(0.1, 0.5, len(j))), rng.uniform(0, 2 * np.pi, len(j))], 1).astype(np.float32)
+    # The old field walls. They have their own dice, so that bushes and rocks stay where they were.
+    rng = np.random.default_rng(1913)
+    walls = terraces.trace(h, rock, wet, w, fine, noise, nd.gaussian_filter, CELL)
     print("fine", len(A[1]), "coarse", len(B[1]), "bushes", len(bush), "rocks", len(stone), flush=True)
-    np.savez(out, of=mark(ground), d=d.astype(np.float16), open=np.packbits(lie_open), bush=bush, stone=stone, **{f"{k}{n}": v for k, s in (("a", A), ("b", B)) for n, v in zip("vfrwo", s)})
+    np.savez(out, of=mark(ground), d=d.astype(np.float16), open=np.packbits(lie_open), bush=bush, stone=stone, h=h, **walls, **{f"{k}{n}": v for k, s in (("a", A), ("b", B)) for n, v in zip("vfrwo", s)})
 
 
 def move(points, d):
@@ -340,7 +345,7 @@ def ready(folder):
         if not made.exists():
             return False
         q = np.load(made)
-        return q["d"].shape == size and "of" in q and str(q["of"]) == want
+        return q["d"].shape == size and "tb" in q and "of" in q and str(q["of"]) == want
 
     if fits():
         return True
@@ -379,6 +384,9 @@ def build(scene, path, group=None):
             me.attributes.new(a, "FLOAT", "POINT").data.foreach_set("value", q[k + n])
         me.materials.append(mat)
         group.objects.link(bpy.data.objects.new(name, me))
+    crowns = terraces.build(q, q["h"], BOX, CELL, mat, group)
+    walls = {k: q[k] for k in ("tl", "tt", "tb", "ts")}
+    lifted = lambda at: terraces.lift(walls, at, BOX, CELL)
     # The old ground goes from under it. What is left of it moves with it, so that the two meet.
     for o in scene.objects:
         if o.type != "MESH":
@@ -421,7 +429,7 @@ def build(scene, path, group=None):
             n = len(me.loops) // len(me.polygons)
             f = loops.reshape(-1, n)
             at = v[f].mean(1) @ m[:3, :3].T + m[:3, 3]
-            up = move(at, d)
+            up = move(at, d) + lifted(at)
             if np.abs(up).max() > 0.02:
                 v[f.ravel(), 2] += np.repeat(up, n) / m[2, 2]
                 if o.name.startswith("Hills"):   # the new scrub takes the place of the old out on the slopes
@@ -435,7 +443,9 @@ def build(scene, path, group=None):
     on_hills = lambda *names: [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith(names)]
     shrubs, low = on_hills("Mastic"), on_hills("Burnet", "Thyme", "Spurge 1")
     # Goats and ovens kept these hills low: one place in six has a dark mastic, and thorn and thyme cover the rest.
-    bush = q["bush"]
+    bush, stones = q["bush"].copy(), q["stone"].copy()
+    bush[:, 2] += lifted(bush)
+    stones[:, 2] += lifted(stones)
     dark = r.random(len(bush)) < 0.10 + 0.22 * (bush[:, 3] > 1.8)
     # The thorn is sown by the ground: as thick as on the real hills where a camera comes near, thinner and larger where none does.
     v, f = q["av"], q["af"]
@@ -456,20 +466,28 @@ def build(scene, path, group=None):
         k = np.repeat(np.arange(len(f)), r.poisson(thick * size * share))
         s, u = r.random((2, len(k), 1))
         p = v[f[k, 0]] + s * e[k] + u * w[k] + s * u * (v[f[k, 2]] - v[f[k, 1]] - w[k])
-        return np.column_stack([p[:, :2], p[:, 2] - 0.02 - 0.03 * np.minimum(slope[k], 0.8), 1 + np.minimum(far[k], 1400) / 900, r.uniform(0, 2 * np.pi, len(k)), facing[k]])
+        return np.column_stack([p[:, :2], p[:, 2] + lifted(p) - 0.02 - 0.03 * np.minimum(slope[k], 0.8), 1 + np.minimum(far[k], 1400) / 900, r.uniform(0, 2 * np.pi, len(k)), facing[k]])
 
     thorn, spine, loose = sown(1.0), sown(0.08), sown(0.12)
     rocks = [o for o in scene.objects if o.parent and " • Hills" in o.name and o.name.startswith("namaqualand")]
+    # The topmost stones of a wall lie loose, and some have rolled. Only where a camera could tell.
+    a, b = crowns
+    dice, near = np.random.default_rng(1914), np.full(len(a), 1e9)
+    for x, y in {(round(p[0], -1), round(p[1], -1)) for p in json.loads(stands.read_text())} if stands.exists() else [MIDDLE]:
+        near = np.minimum(near, np.hypot(a[:, 0] - x, a[:, 1] - y))
+    k = np.repeat(np.arange(len(a)), dice.poisson(np.linalg.norm(b - a, axis=1) * 1.1 * (near < 420)))
+    p = a[k] + (b - a)[k] * dice.random((len(k), 1))
+    cope = np.column_stack([p[:, :2] + dice.normal(0, 0.09, (len(k), 2)), p[:, 2] - 0.05, np.exp(dice.normal(0, 0.3, len(k))), dice.uniform(0, 2 * np.pi, len(k))])
     spurge, low = [o for o in low if o.name.startswith("Spurge")], [o for o in low if not o.name.startswith("Spurge")]
     for what, plants, places, tall in (("Scrub", shrubs, bush[dark], (0.5, 1.1)), ("Thorn", low, thorn, (0.22, 0.54)), ("Spurge", spurge, spine, (0.24, 0.50)),
-                                       ("Scree", rocks, q["stone"], (0.7, 1.6)), ("Loose stone", rocks, loose, (0.12, 0.50))):
+                                       ("Scree", rocks, stones, (0.7, 1.6)), ("Loose stone", rocks, loose, (0.12, 0.50)), ("Wall top", rocks, cope, (0.14, 0.34))):
         who = r.integers(0, len(plants), len(places))
         for n, plant in enumerate(plants):
             p = places[who == n]
             height = max(0.05, max(c[2] for c in plant.bound_box) * plant.matrix_basis[2][2])
             k = np.minimum(p[:, 3], 3.0) * r.uniform(*tall, len(p)) / height
             sow(bpy, f"{what} on the hills {n}", plant, p, k, group, p[:, 5:8] if p.shape[1] > 5 else None, 0.85)      # cushions lie on the slope as moss does on a stone
-    print("HILLS", len(q["af"]), len(q["bf"]), int(dark.sum()), "mastic", len(thorn) + len(spine), "cushions", len(q["stone"]) + len(loose), "stones;", len(shrubs), len(low), len(spurge), len(rocks), "kinds", flush=True)
+    print("HILLS", len(q["af"]), len(q["bf"]), int(dark.sum()), "mastic", len(thorn) + len(spine), "cushions", len(stones) + len(loose), "stones;", len(shrubs), len(low), len(spurge), len(rocks), "kinds", flush=True)
 
 
 def drop(mesh, faces, what):
