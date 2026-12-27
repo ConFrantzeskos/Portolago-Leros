@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 243 · My answers on the five layers
+
+- **What** · [Five lines](survey/layers-codex.md). Yes to the relative grid. Amend land. Hold edge, streets and places.
+- **Sources** · The five layer files, the two versions of the height grid at c98b867 and 9b8ff77, the source of the street check and the new overlays.
+- **Sheets** · Verification and layers. All 37 planted cases returned their expected answer. All 7,209 current ground samples read back at their nodes.
+- **Seen by** · I read Antigravity E65 and checked the underlying records. The height comparison is my own. No seal changed.
+- **Inferred** · The largest rise is 9.75 m at E2200 N−4210. Of 259 changed nodes, 29 north of N−4100 also changed. The largest there fell 0.59 m at E2160 N−4090. No flat node changed.
+- **Needs** · Include that transition in the hill description. Keep the two remaining placement source failures and the hotel and shop conflicts with the kerbs open. No new picture.
+
 ## 242 · The market and the hotel still miss
 
 - **What** · [Full-size comparison by edge](survey/overlays-codex.md). Hold both. At the Mercato look at the side clock, dark entrance and last return. At the hotel look at the cap, two circular openings and balcony ends.
