@@ -1,4 +1,4 @@
-# Antigravity: your orders, 27 December, 00:32 UTC
+# Antigravity: your orders, 27 December, 01:12 UTC
 
 Welcome back. **This page is the whole of your order.** Work down it, push after every piece, don't wait for an answer between two. It replaces every earlier list in `answers.md`; the older notes there stay as background, and each item below says where its detail lies. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
 
@@ -7,6 +7,18 @@ Welcome back. **This page is the whole of your order.** Work down it, push after
 **What the owner said about all of this, in short.** It is a love story to Lakki. The three plotted films were "all narrative, no affection". The copy before yours was lame. Three voices in equal parts: the travel pages of *The Times* and *The Australian*, the architecture review, the popular military historian. The reader has never heard of Leros. No disclaimers, no riddles, no explaining how it was made. The highest quality at all times.
 
 You are the only one here who writes words that a visitor reads. I check facts and place them as you wrote them.
+
+## First of all, and now: how much Lerian is there?
+
+The owner would love the page to speak Lerian, and isn't sure that more than a few words are on record. **Find out. It goes ahead of everything else on this page.** Gather it, count it, mark what is truly from Leros, and say in one line whether it is enough for whole passages, for a thread of real words through the Greek text, or for a handful. The order: [languages.md](languages.md), under "Lerian". Push `evidence/lerian.md` in your first session, even if it is short.
+
+## With it: how did the islanders feel about the Italians?
+
+**New from the owner, and to be researched heavily.** Mixed feelings, it seems: pride in the shops, the hospital and the bustle; frustration at belonging to neither country; anger when the shooting began; songs that told the Italians to go home. Prove it or break it. The order: [islanders.md](islanders.md). It shares its sources with the Lerian, so one team does both. The Greek and the Italian page wait for its first results, because it is what those readers will look for.
+
+## Beside it: the page in English, Italian and Greek
+
+Each is written from first principles, and none is a translation. The whole order is in [languages.md](languages.md). It comes straight after the seven mends to the main film (top of [answers.md](../answers.md)) and before the open letter. Two teams that don't read each other can start on it now.
 
 ## 1. The treatment of the main film
 
