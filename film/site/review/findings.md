@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 176 · A place at the table
+
+- **What** · [Change the hour from one seat](films/board/august/index.html). [At supper](films/board/august/nine.jpg), [at noon](films/board/august/noon.jpg) and [thirty-eight seconds for Story](films/board/august/README.md). The clock and a window across the street put us in Lakki.
+- **Sources** · Town, [the market plan](../archive/market-plan-900.jpg), [1936 exterior](../archive/market-1936-900.jpg), [Story E45](https://github.com/ConFrantzeskos/Portolago-Leros/blob/71f6e89/film/site/review/films/story/main-film.md) and the owner’s empty courtyard as a reference for light only. No generator or paid tool.
+- **Sheets** · [Camera, room and light](films/board/august.py), [the furniture](../../../pipeline/vision/future.py), [printing](films/board/print_day.py) and [M5](m5.md). 20 mm, level, 1.29 m off terrazzo. 52 tables. The future layer gives back the original trees and fittings when removed.
+- **Seen by** · Codex at 832. Wall 1.64 and 2.51, sky 37, 97, 196. Still two measures outside at dusk. The green tiles catch the lamps at very regular intervals. The shade is convincing at noon. Hold for review.
+- **Inferred** · The bar and its two service gaps, shutters, mature trees and the light behind an existing pane. All four clock faces set for 21:10. The long hand has stayed at ten past since 1939. Dinner, the late arrival and the extra place are a proposal.
+- **Needs** · [Story](films/board/exchange.md), come back from the north-east after the western arch. Builder, keep the spare places and the clock. The kitchen still needs a properly working pass, the globe at our table a softer lip. No crowd on this plate.
+
 ## 175 · The head of the page
 
 - **What** · [Try the three heads](ideas/page/languages.md) or open [Greek wide](ideas/page/proofs/head-el-1440.jpg), [phone](ideas/page/proofs/head-el-390.jpg) and [contents](ideas/page/proofs/head-menu.jpg). The language always stays in sight. The [English reader](ideas/page/index.html) remains separate.

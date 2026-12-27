@@ -337,7 +337,7 @@ def counter(p, rng):
     cap=M.surface('Lakki • cast glass, honed','marble_01','577769',.15,.04,.00018,rough=.18)
     tiles=[M.paint('Cast glass '+str(i),c,.128) for i,c in
            enumerate(['1a443b','1e594c','1e4d44','2b6152','316859','356d63'])]
-    wash=lit('Recessed strip',(1,.64,.32),.33)
+    wash=lit('Recessed strip',(1,.64,.32),.023)
     def arc(a,b,section,look,n=9):
         k.grid([[polar(t,r,z) for r,z in section] for t in np.linspace(a,b,n)],look,round=True)
         for t,flip in [(a,False),(b,True)]:
@@ -431,6 +431,90 @@ def pass_shelf(p, cold):
     return k.mesh('Standing pass • open kitchen')
 
 
+def kitchen_steam():
+    """A thin, irregular volume just above the pan on the cold pass."""
+    vapour=bpy.data.materials.new('Steam in sidelight')
+    vapour.use_nodes=True
+    nodes,links=vapour.node_tree.nodes,vapour.node_tree.links
+    nodes.clear()
+    out=nodes.new('ShaderNodeOutputMaterial')
+    scatter=nodes.new('ShaderNodeVolumeScatter')
+    scatter.inputs['Color'].default_value=(.79,.87,.88,1.)
+    tex=nodes.new('ShaderNodeTexNoise')
+    tex.inputs['Scale'].default_value=3.8
+    tex.inputs['Detail'].default_value=3.
+    tex.inputs['Distortion'].default_value=.7
+    remap=nodes.new('ShaderNodeMapRange')
+    remap.inputs['From Min'].default_value=.43
+    remap.inputs['From Max'].default_value=.68
+    remap.inputs['To Max'].default_value=2.5
+    links.new(tex.outputs[0],remap.inputs[0])
+    links.new(remap.outputs[0],scatter.inputs['Density'])
+    links.new(scatter.outputs[0],out.inputs['Volume'])
+    k=life.Kit()
+    # Closed rings with a taper at either end. A free draught under the shelf.
+    rings=[]
+    for t in np.linspace(0,1,26):
+        r=.002+.086*sin(pi*t)**.68
+        rings.append([(.054*t+.028*sin(7*t)+r*cos(w),.036*sin(5*t)+r*sin(w),.32*t)
+                      for w in np.linspace(0,2*pi,18,endpoint=False)])
+    for low,high in zip(rings,rings[1:]):
+        k.add(low+high,[(i,(i+1)%18,18+(i+1)%18,18+i) for i in range(18)],vapour)
+    k.add(rings[0],[tuple(reversed(range(18)))],vapour)
+    k.add(rings[-1],[tuple(range(18))],vapour)
+    return k.mesh('Steam above the stockpot')
+
+
+def supper(p, variant):
+    """The last bites of a shared plate. Off-centre lemon slice, olives and oil."""
+    k=life.Kit()
+    glaze=p['bone'] if variant!=1 else p['blue']
+    k.turned([(0,.003),(.058,.003),(.059,0),(.068,0),(.069,.005),
+              (.117,.020),(.122,.028),(.12,.031),(.108,.027),(.079,.011),(0,.009)],
+             lambda j: p['ribbon'] if j==6 else glaze,n=48)
+    oil=M.paint('Olive oil','ba933f',.097)
+    flesh=M.paint('Lemon flesh','f4e394',.35)
+    pit=M.paint('Olive','453031',.23)
+    crust=M.paint('Crumb','d3af77',.56)
+    for x,y,r in [(-.032,.018,.026),(.016,-.034,.012),(-.009,-.013,.007)]:
+        k.turned([(0,.0106),(r,.0108),(r*.97,.0112),(0,.0112)],oil,(x,y,0),n=28)
+    k.turned([(0,0),(.024,0),(.024,.009),(.021,.009),(.021,.008),(0,.008)],
+             lambda j: flesh if j==4 else p['fruit'],(.021,.033,.011),n=28)
+    for i in range(7):
+        a=i*2*pi/7
+        k.tube([(.021+r*cos(a),.033+r*sin(a),.0191) for r in (.001,.02)],.00042,p['bone'],5)
+    for i in range(variant+1):
+        x=-.04+.02*i
+        k.turned([(0,-.009),(.006,-.007),(.009,0),(.006,.007),(0,.009)],
+                 pit,(x,-.026,.020),(.41,.78,.4),n=18)
+    for i in range(6):
+        a=i*.29-.71
+        k.box(.054*cos(a),.054*cos(a)+.005,.054*sin(a),.054*sin(a)+.004,.010,.014,crust,.001)
+    # A fork down on the rim with the tines touching the dish.
+    k.tube([(-.021,-.05,.014),(-.04,-.093,.031),(-.079,-.181,.012)],
+           .006,p['silver'],10,flat=.38)
+    for i in range(4):
+        x=-.028+.0044*i
+        k.tube([(x,-.05,.014),(x+.012,-.022,.012)],.00097,p['silver'])
+    return k.mesh('Lemon and the last olives')
+
+
+def specials(p):
+    """Oak easel and a slate facing people arriving from outside."""
+    k=life.Kit()
+    slate=M.paint('Slate','283430',.73)
+    for j in (-1,1):
+        x=j*.29
+        for y in (-.24,.24):
+            k.tube([(x,y,.001),(x,0,1.25)],.023,p['top'],8)
+        k.tube([(x,-.16,.41),(x,.16,.41)],.004,p['brass'])
+    k.box(-.3,.3,-.03,.03,.32,1.22,p['top'],.013)
+    k.box(-.252,.252,-.036,.036,.365,1.17,slate,.002)
+    k.box(-.27,.27,-.09,.032,.322,.354,p['top'],.004)
+    k.tube([(.14,-.062,.36),(.213,-.062,.36)],.006,p['bone'])
+    return k.mesh('The board at the door')
+
+
 def market(matrix=None, enabled=True, palms=True):
     """The proposed bar and covers on the actual market plan. Matrix is moves.MARKET
     for the town, identity for the isolated parcel. Take out young palms on that
@@ -449,6 +533,8 @@ def market(matrix=None, enabled=True, palms=True):
     def period(o):
         if palms and re.fullmatch(r'Palm [0-9]+ of the court(?:[.][0-9]+)?', o.name):
             return True
+        if o.name.startswith(('Court lawn ', 'Court shrub_', 'Court • beds', '16 • Context • four paths and stone edging')):
+            return True
         return o.name.startswith('16 • Context • ') and any(
             key in o.name for key in ('garden standard', 'opal globe'))
     group["stood_here"]=json.dumps([(o.name, o.hide_render, o.hide_viewport)
@@ -461,6 +547,9 @@ def market(matrix=None, enabled=True, palms=True):
         return obj
     def source(point,w,size=.24,col=(1.,.47,.19)):
         data=bpy.data.lights.new('Evening','POINT')
+        if col[0]>.9:
+            col=(1.,.568,.224)
+            w*=.46 if point[2]>1.8 else .71 if point[2]<1.0 else .83
         data.color,data.energy,data.shadow_soft_size=col,w,size
         put(data,*point)
     rng=random.Random(1322)
@@ -468,7 +557,8 @@ def market(matrix=None, enabled=True, palms=True):
         for j,(x,y,tall) in enumerate([(.94,-.10,10.55),(2.80,-2.09,11.82)]):
             put(palm.make(tall,seed=11+j,crown=1.18,name='Two palms • mature '+str(j)),x,y,-.05)
     p=palette()
-    p['light'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.25
+    for name,strength in [('light',.078),('glow',1.85)]:
+        p[name].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=strength
     put(counter(p,rng),0,0,0)
     chairs=[chair(p),seats(p)]
     stool=barstool(p)
@@ -533,10 +623,49 @@ def market(matrix=None, enabled=True, palms=True):
     # Place each rack over an existing marble stall at 0.90 m.
     for t,cold,w in [(.296,1,18), (1.20,0,31), (2.37,0,17)]:
         put(pass_shelf(p,cold),*polar(t,13.60,.902),a=t-pi/2)
+        if cold:
+            # On this rack the pot at x = -0.37 m starts at the upper side of the bottom shelf.
+            x,y,z=polar(t,13.60,1.128)
+            put(kitchen_steam(),x-.37*sin(t),y+.37*cos(t),z,a=t-pi/2)
         for j in (-1,1):
             source(polar(t+.044*j,13.36,2.10),w*.50,.165,(.42,.71,1) if cold else (1,.51,.19))
         for i in range(4-cold):
             put(wine[(i+cold)%3], *polar(t-.045+.009*i,13.52,1.488))
-    for x,y,z,power in [(.51,-1.34,.29,13), (2.50,-2.65,.3,9), (1.25,.3,5.65,3)]:
+    for x,y,z,power in [(.51,-1.34,.29,13), (2.50,-2.65,.3,9)]:
         source((x,y,z),power,.28,(1,.54,.19))
+    # Set small tables for two between columns. Leave both axes open to the street.
+    # The centres are one bay apart. The front of a chair faces its own table.
+    suppers=[supper(p,j) for j in range(3)]
+    for i in range(16):
+        if i%4==0:continue
+        a=i*pi/8
+        alpha=a+pi/2
+        x,y,_=polar(a,9.46,0)
+        def place(u,v,z):
+            return (x+u*cos(alpha)-v*sin(alpha),y+u*sin(alpha)+v*cos(alpha),z)
+        desk=put(table[0 if i%3 else 1],x,y,a=alpha)
+        desk['ring'],desk['place']=2,i
+        for j in (-1,1):
+            turn=alpha-j*pi/2
+            point=place(j*rng.uniform(.54,.71),rng.uniform(-.16,.16),.012)
+            put(chairs[(i+j//2)%2],*point,a=turn+rng.uniform(-.46,.46))
+            if j==1 or i%3:
+                put(suppers[(i+j)%3],*place(j*.162,.012,.762),a=turn+rng.uniform(-.18,.18))
+        if i%3!=1:
+            put(glass,*place(.012,-.226,.762))
+            source(place(.012,-.226,.99),.42,.07,(1.,.59,.275))
+        put(wine[i%3],*place(.026,.227,.762))
+    for a in (.596,1.11,2.43,2.81,3.44,3.91,4.55,5.24,5.93):
+        put(suppers[int(a*10)%3],*polar(a,4.664,1.085),a=a+pi/2)
+    put(specials(p),-13.66,1.13,.012,pi*.38)
+    # Warm pools below the lip retain the glaze and the broken reflection under the stools.
+    for j in range(24):
+        a=(j+.5)*pi/12
+        if j%12 in (0,11):continue
+        source(polar(a,4.756,.942),.47,.25,(1.,.74,.51))
+    for a in (.53,1.92,2.88,3.87,4.68,5.52):
+        data=bpy.data.lights.new('Light reflected from the ring','SPOT')
+        data.color,data.energy,data.shadow_soft_size=(1,.568,.224),29.76,.22
+        data.spot_size,data.spot_blend=1.79,.92
+        put(data,*polar(a,8.7,5.01))
     return group

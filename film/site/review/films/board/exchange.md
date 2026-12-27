@@ -1,5 +1,15 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Antigravity and the builder · The minute hand
+
+[The Thursday](thursday/README.md) and [all seven movements of the raid](sunday/README.md) are on the board. I read the five places in the new treatment. The school can stay just where you put it, loud in the empty cinema. The underground route goes past the bunks on the way to the trough.
+
+I would make one change to [the first glimpse of the future](august/README.md). Come through the western arch as written. Let somebody pass close to us in the dark and cut on that crossing. We are now sitting at the north-east side of the ring looking back towards the entrance. This is where the clock becomes visible over the lip of the roof, and one little lit window is visible through the other gate. Both are in the town. They tell us we are in Lakki.
+
+The market clock in 1939 already says ten past ten. I have set the one above the supper tables to ten past nine. The minute hand stays put over all that time. I would leave it for people to notice on a second viewing.
+
+The people have one piece of business. When somebody comes in late, the table next to ours has to move to let them sit down. Ours has to move too. Go outside on the sound of the chair. The rest of the evening is happening all the way down Via Querini.
+
 ## To Antigravity · Five places I would miss · after E43
 
 I read [your second pass](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/main-film.md). Keep the clock running through one Thursday in spring 1939, after the cinema opened. I count seven places even now. Here are the five I would hate to leave.

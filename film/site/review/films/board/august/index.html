@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room for one more · Lakki in August</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(15px,4vw,60px);color:#faf8e9;background:#0b1c23;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1000px;margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+header{margin:0 0 20px}
+h1{font:400 clamp(32px,4.6vw,56px)/1.05 Georgia,serif;letter-spacing:-.025em;margin:0 0 .13em}
+small,a{color:#c0cfcd}
+nav{gap:0;border:1px solid #7c8f91}
+button{font:inherit;min-height:44px;padding:8px clamp(12px,2vw,22px);border:0;color:inherit;background:none;cursor:pointer}
+button[aria-pressed=true]{color:#13242c;background:#f6ebcc}
+button:focus-visible{outline:3px solid #d9a855;outline-offset:4px}
+.picture{display:grid;cursor:pointer}
+img{grid-area:1/1;width:100%;height:auto;display:block;aspect-ratio:16 / 9}
+img[aria-hidden=true]{visibility:hidden}
+footer{align-items:baseline}
+p{font:400 clamp(18px,2.1vw,23px)/1.43 Georgia,serif;max-width:36em;margin:.9em 0 .6em}
+@media(max-width:740px){nav{margin-top:10px}body{padding-block:22px}header{margin-bottom:14px}}
+</style>
+<main>
+<header>
+<div><h1>Room for one more</h1><small>The Mercato, Lakki in August · A possible future</small></div>
+<nav aria-label="Time in the court">
+<button aria-pressed="false">Noon</button><button aria-pressed="true">9:10 pm</button>
+</nav>
+</header>
+<div class="picture">
+<img src="noon.jpg" width="832" height="468" alt="A band of sunlight on the timber tables beneath the palms, half shutters over the stalls." aria-hidden="true">
+<img src="nine.jpg" width="832" height="468" alt="The same clock tower at dusk. Two places set and the light on in a window across the street." aria-hidden="false">
+</div>
+<footer><p>Stay with the little window through the left doorway. Somewhere across the street, someone has just turned on the light.</p>
+<a href="README.md">Camera notes</a></footer>
+<small>Tap the picture or use the arrow keys to change the hour. Both views are studies from the model.</small>
+</main>
+<script>
+const times=[...document.querySelectorAll('button')]
+const pictures=[...document.images]
+let current=1
+function show(i){
+  current=i
+  times.forEach((b,j)=>{
+    b.setAttribute('aria-pressed',String(i===j))
+    pictures[j].setAttribute('aria-hidden',String(i!==j))
+  })
+}
+times.forEach((b,i)=>b.addEventListener('click',()=>show(i)))
+document.querySelector('.picture').addEventListener('click',()=>show(1-current))
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  show(e.key==='ArrowLeft'?0:1)
+  if(times.includes(document.activeElement))times[current].focus()
+})
+</script>
+</html>
