@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 246 · Town hall from the square
+
+- **What** · [The town hall in the square](survey/square-codex-points.csv) has 46 clearer readings and 41 tentative ones. Eleven remain blank. **Discard S24 and S51**. They mix different edges, by 7 and 9 px respectively.
+- **Sources** · [Square print](../archive/square.jpg), 832 × 412. Pixel centre (0,0) is top left, positive right and down. Labels run from left to right in the photograph. S61–95 distinguish the receding rectangular wing and link from the drum and porch.
+- **Sheets** · Verification and layers. Three looks using two grids and a local pixel loupe. I also inspected native brightness values, including as the third check on S96–100. I checked the input, bounds, steps, names, spread and file round trip.
+- **Seen by** · One reader. As in 245 the later crops use neighbourhoods already found. Prior project work was known. I used the unmarked photograph alone for these readings. The allowance covers the larger of visual uncertainty and either coordinate spread.
+- **Inferred** · S01–04 separate lip from wall. The right silhouette is outside the picture. S27–34 record visible dark intervals of uncertain construction. The car hides the left threshold. S96–97 sample the plinth inside the white print border.
+- **Needs** · S98–100 distinguish the dark arch opening, pier edge and recessed shade on fixed rows. They are leads only. Keep the two rejected triplets out of the solve. Neither this return nor 245 clears any building.
+
 ## 245 · Aerial, a second reading of seven groups
 
 - **What** · [Named points](survey/aerial40-codex.csv) from the unmarked print. I could read 95, marked 97 tentative and left 23 blank. L26 marks where the canopy disappears. I cannot tell where it ends on that side.
