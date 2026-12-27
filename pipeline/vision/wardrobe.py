@@ -700,66 +700,37 @@ def turned_back(a, at, r):
     return np.where(b < 0, a, np.where(b < pi * r, at + r * np.sin(q), at - (b - pi * r))), np.where(b < 0, 0, r - r * np.cos(q)), np.cos(q), np.sin(q)
 
 
-def napkin(name="Napkin", wide=0.40, n=61, frames=70, stiff=0.3, calm=3):
-    """A linen napkin ironed, folded twice and laid down by hand. The cloth is folded on paper and let fall the last few millimetres, so that its four leaves settle on
-    one another as they would. It lies on z = 0 about its middle."""
-    u = np.linspace(0, wide, n)
-    a, b = np.meshgrid(u, u, indexing="ij")
-    r1, r2 = 0.0030, 0.0062
-    x, z1, *_ = turned_back(a, 0.197, r1)                      # once across,
-    y, z2, up, out = turned_back(b, 0.203, r2)                 # and once more the other way
-    y, z = y + (z1 - r1) * out, z2 + (z1 - r1) * up + r1
-    z = z + 0.003 + 0.0016 * np.sin(17 * x + 1.1) * np.sin(14 * y + 0.4) + 0.0010 * np.sin(29 * x - 11 * y)
-    face = [(i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1) for i in range(n - 1) for j in range(n - 1)]
-    scene = bpy.context.scene
-    for o in list(scene.objects):
-        bpy.data.objects.remove(o, do_unlink=True)
-    me = bpy.data.meshes.new(name)
-    me.from_pydata(np.stack([x, y, z], -1).reshape(-1, 3).tolist(), [], face)
-    o = bpy.data.objects.new(name, me)
-    table = bpy.data.meshes.new("table")
-    table.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
-    under = bpy.data.objects.new("table", table)
-    for q in (o, under):
-        scene.collection.objects.link(q)
-    under.modifiers.new("hit", "COLLISION")
-    under.collision.thickness_outer, under.collision.cloth_friction = 0.0006, 20
-    c = o.modifiers.new("cloth", "CLOTH")
-    s, k = c.settings, c.collision_settings
-    s.quality, s.mass, s.air_damping = 14, 0.18, 1.0
-    s.tension_stiffness = s.compression_stiffness = 12
-    s.shear_stiffness, s.bending_stiffness, s.bending_damping = 5, stiff, 0.6          # ironed, and used since
-    s.tension_damping = s.compression_damping = s.shear_damping = 6
-    k.use_self_collision, k.self_distance_min, k.self_friction = True, 0.0011, 12
-    k.collision_quality, k.distance_min, k.friction = 6, 0.0006, 14
-    before, scene.render.fps = scene.render.fps, 48
-    c.point_cache.frame_start, c.point_cache.frame_end = 1, frames
-    for f in range(1, frames + 1):
-        scene.frame_set(f)
-    fallen = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
-    p = np.array([v.co[:] for v in fallen.vertices])
-    scene.render.fps = before
-    print("LAID", name, "span", np.round(np.ptp(p, axis=0), 3).tolist(), flush=True)
-    q = p.reshape(n, n, 3)                                      # the iron takes out what is smaller than a thumb
-    for _ in range(calm):
-        q[1:-1] += 0.25 * (q[2:] - 2 * q[1:-1] + q[:-2])
-        q[:, 1:-1] += 0.25 * (q[:, 2:] - 2 * q[:, 1:-1] + q[:, :-2])
-    p = q.reshape(-1, 3)
+def napkin(name="Napkin", wide=0.40):
+    """A linen napkin ironed and folded in four, 20 cm square and half a centimetre high, as it comes from the drawer. The leaves lie a hair apart, round out at the
+    two folds and lift a little at the open corner. It lies on z = 0 about its middle."""
+    r1, r2, one, two = 0.0011, 0.0027, 0.197, 0.203
+    line = lambda at: np.concatenate([np.linspace(0, at - 0.004, 60)[:-1], np.linspace(at - 0.004, at + 0.012, 36)[:-1], np.linspace(at + 0.012, wide, 60)])
+    a, b = np.meshgrid(line(one), line(two), indexing="ij")
+    x, z1, *_ = turned_back(a, one, r1)                        # once across,
+    y, z2, up, out = turned_back(b, two, r2)                   # and once more the other way
+    x = x + 0.0022 * b / wide * (z1 > r1) + 0.0010 * np.sin(31 * b + 0.7) * np.clip(1 - x / 0.05, 0, 1)      # nobody folds a napkin square
+    y, z = y + (z1 - r1) * out + 0.0010 * np.sin(27 * a + 2.0) * np.clip(1 - y / 0.05, 0, 1) + 0.0026 * a / wide * (z2 > r2), z2 + (z1 - r1) * up + r1
+    leaf, s, t = z / (2 * r2), np.clip(1 - y / two, 0, 1), np.clip(1 - x / one, 0, 1)
+    z = z + leaf * (0.0030 * s ** 2 + 0.0055 * (s * t) ** 1.5)
+    z = z + (0.2 + 0.8 * leaf) * (0.0017 * np.sin(21 * x + 1.1) * np.sin(17 * y + 0.4) + 0.0007 * np.sin(47 * x - 31 * y))
+    n, m = a.shape
+    p = np.stack([x, y, z], -1).reshape(-1, 3)
     p -= (*((p.max(0) + p.min(0)) / 2)[:2], p[:, 2].min() - 0.0003)
-    o.modifiers.clear()
-    me.vertices.foreach_set("co", p.ravel())
+    face = [(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(n - 1) for j in range(m - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(p.tolist(), [], face)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.stack([a, b], -1).reshape(-1, 2)[np.array(face).ravel()].ravel())
     me.polygons.foreach_set("use_smooth", [True] * len(face))
     me.materials.append(linen("Table linen", "ece8dd", "3f5f8c", wide))
-    m = o.modifiers.new("smooth", "SUBSURF")
-    m.levels = m.render_levels = 1
-    m = o.modifiers.new("thick", "SOLIDIFY")
-    m.thickness, m.offset = 0.00045, 0.0
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    k = o.modifiers.new("thick", "SOLIDIFY")
+    k.thickness, k.offset = 0.00045, 0.0
     bpy.context.view_layer.update()
     made = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     made.name = name
-    for q in (o, under):
-        bpy.data.objects.remove(q, do_unlink=True)
+    bpy.data.objects.remove(o, do_unlink=True)
+    print("LAID", name, "span", np.round(np.ptp(p, axis=0), 4).tolist(), flush=True)
     return made
 
 
@@ -822,8 +793,8 @@ def places():
     put("hotel", "Straw hat", (13.23, -15.11, 0.227 + 1.80), (14.0, 24.0, 0.0))
     put("hotel", "Felt hat", (12.98, -15.00, 0.227 + 1.80), (-24.0, -8.0, 165.0))
     put("hotel", "Felt hat", (28.64, -12.25, 1.2485), 115)
-    put("villa-03", "Officer's cap", (24.06, 2.125, 1.3638), 110)
-    put("villa-03", "Napkin", (24.56, 2.685, 1.3639), 17)
+    put("villa-03", "Officer's cap", (18.06 + 0.177, 4.10 + 0.060, 0.60 + 1.690), (8.0, 0.0, 200.0))      # on a hook of the stand in the hall
+    put("villa-03", "Napkin", (24.60, 2.735, 1.3639), 17)
     put("palazzina-06", "Officer's cap", (17.10, 3.44, 4.5605), -48)
     # The kitchen door stands open at 28 degrees.
     put("workers-13", "Door hook", (3.905, 3.408, 2.60), -28)

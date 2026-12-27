@@ -47,6 +47,7 @@ from kit import Body, Path, arch, disc, ledge, rect, roller
 import arredi
 import materials as M
 from scuola import spline
+import canon
 
 LIFT = 0.12                                       # pavement above the street (inferred)
 FL, CEIL, UP, TOPC, ROOF, PAR = 0.15, 4.15, 4.35, 8.35, 8.65, 9.60
@@ -63,7 +64,7 @@ WING = unary_union([box(WX0, WY, WX1, S), box(SX0, SY, SX1, SN)])
 EW = 28.3                                         # court face of the post office range
 BAY = (18.25, 30.1, 2.45)                         # stair bay
 
-SITES = {"townhall": dict(site="22", sheet=(27.415, 33.583), grid=(2674.815, -3891.038), turn=7.90, level=1.35,
+SITES = {"townhall": dict(site="22", **canon.place("townhall"),
                           plot=[(-4, -3), (45, -3), (45, 51), (-6, 51)], street=[(45, -3), (55, -3), (55, 62), (45, 62)])}
 VIEWS = dict(
     piazza=dict(at=(53.5, 3.0, 1.72), to=(29.5, 25.0, 6.7), lens=27, day="1939-03-21", hour=7.6, sky="clear", stops=-0.8),
@@ -375,9 +376,15 @@ def letterbox(b, path, c):
         b.tube([path.map(s - 0.150, 1.488, 0.026), path.map(s + 0.150, 1.488, 0.026)], 0.0048, "handled", 14)
         for e in (-0.146, 0.146):
             b.panel(path, rect(s + e, 1.480, 0.012, 0.018), 0.031, 0.012, *["cast"] * 4)
-        out = 0.020 if k else 0.0
-        hang = [(0.024, 1.484), (0.0270 + 0.45 * out, 1.462), (0.0300 + 0.90 * out, 1.440), (0.0350 + 1.15 * out, 1.430), (0.0425 + 1.25 * out, 1.4245), (0.0440 + 1.25 * out, 1.4262),
-                (0.0375 + 1.15 * out, 1.4325), (0.0335 + 0.90 * out, 1.442), (0.0305 + 0.45 * out, 1.463), (0.0290, 1.484)]
+        shut = [(0.024, 1.484), (0.0270, 1.462), (0.0300, 1.440), (0.0350, 1.430), (0.0425, 1.4245), (0.0440, 1.4262), (0.0375, 1.4325), (0.0335, 1.442), (0.0305, 1.463), (0.0290, 1.484)]
+
+        def swung_up(a):
+            """The flap turned out about its rod by an angle a."""
+            return [(0.026 + (d - 0.026) * cos(a) + (1.488 - z) * sin(a), 1.488 - (1.488 - z) * cos(a) + (d - 0.026) * sin(a)) for d, z in shut]
+        lift = 0.0
+        while k and min(z - (1.4425 + 0.30 * (0.045 - d)) for d, z in swung_up(lift) if d > 0.031) < 0.0024:
+            lift += 0.004                                        # until its lip lies on the letter
+        hang = swung_up(lift)
         b.profile(path, hang, "handled", s - 0.138, s + 0.138)
         word, wide = ("LETTERE", 0.150) if not k else ("STAMPE", 0.140)
         lettering(b, path, word, s - wide / 2, s + wide / 2, 1.528, 0.026, "handled", 0.0185, 0.16, 0.006)
@@ -613,7 +620,8 @@ def stairs(b, o, iron):
         z += rise
         whole = unary_union([shape, nose]) if nose is not None else shape
         b.slab(whole, z - 0.04, z, "terrazzo")
-        b.slab(shape.buffer(-0.008, join_style=2), max(FL - 0.1, z - rise - 0.17), z - 0.04, "inside")
+        # The riser stands back under its own nosing and nowhere else: at the wall and at the guard it runs in, so that no slit is left.
+        b.slab(shape.buffer(0.003, join_style=2).difference(nose.buffer(0.004, join_style=2)), max(FL - 0.1, z - rise - 0.17), z - 0.04, "inside")
 
     y = cy - 8 * go + go
     for k in range(7):

@@ -17,7 +17,8 @@ import life
 import materials as M
 from life import Kit, pick
 
-oak = arredi.oak
+def oak(upright=False):
+    return pick("Gym oak upright", lambda f: M.timber(f, "a67c4c", 0.40, 0.0, True)) if upright else arredi.oak()
 
 
 def ash(upright=False):
@@ -88,7 +89,8 @@ def worn_hide(name, hexa, rubbed):
         s = t.shader(None, 0.42)
         base = t.mix(M.shade(c, 0.55), c, t.ramp(cloud.outputs[0], 0.30, 0.62))
         t.links.new(t.mix(base, p, rub.outputs[0]), s.inputs["Base Color"])
-        t.links.new(t.mix((0.30,) * 3 + (1,), (0.56,) * 3 + (1,), fine.outputs[0]), s.inputs["Roughness"])
+        t.links.new(t.mix((0.40,) * 3 + (1,), (0.66,) * 3 + (1,), fine.outputs[0]), s.inputs["Roughness"])
+        s.inputs["Specular IOR Level"].default_value = 0.36
         t.link(t.bump(grain.outputs["Distance"], 0.28, 0.0005), s.inputs["Normal"])
         return t.mat
     return pick(name, make)
@@ -118,7 +120,7 @@ def horse():
         end = (1 - abs(s) ** 7) ** (1 / 2.6)
         w, h = wide * (0.62 + 0.38 * end) * min(1, end * 1.25 + 0.0), tall * (0.70 + 0.30 * end) * min(1, end * 1.25)
         c, q = cos(a), sin(a)
-        e = 0.62 if c < 0 else 0.80
+        e = 0.62
         y = w * np.sign(q) * abs(q) ** e
         z = h * np.sign(c) * abs(c) ** e
         soft = 0.0030 * sin(5.0 * s * half * 2 + 1.2 * a) + 0.0016 * sin(23 * s + 4 * a)                  # stuffing settles unevenly
@@ -128,34 +130,71 @@ def horse():
     ss = np.concatenate([[-1.0, -0.9995, -0.997, -0.99, -0.975, -0.95, -0.92], np.linspace(-0.88, 0.88, 45), [0.92, 0.95, 0.975, 0.99, 0.997, 0.9995, 1.0]])
     aa = np.arange(72) * 2 * pi / 72
     k.grid([[body(s, a) for a in aa] for s in ss], skin, True)
-    # Welts over the two shoulders and round both ends, stitched in the same leather.
+    # Welts over the two shoulders, from the one across this end to the one across the other, all stitched in the same leather.
     for a in (0.62, -0.62):
-        k.tube([body(s, a, 0.0012) for s in np.linspace(-0.985, 0.985, 90)], 0.0042, skin, 8)
+        k.tube([body(s, a, 0.0012) for s in np.linspace(-0.905, 0.905, 90)], 0.0042, skin, 8)
     for s in (-0.905, 0.905):
-        k.tube([body(s, a, 0.0012) for a in np.linspace(-2.18, 2.18, 80)], 0.0042, skin, 8)
-    # The skin is turned under and nailed to the frame, with a strip of leather below the nails.
-    for q in (1, -1):
-        run = [body(s, q * 2.20, 0.0010) for s in np.linspace(-0.955, 0.955, 73)]
-        nails(k, run, [(0, q * 0.95, -0.30)] * len(run), brass)
-        k.tube([p + (0, 0, -0.012) for p in run], 0.0055, skin, 8, flat=0.5)
-    for e in (1, -1):
-        fine = np.array([body(e * (0.955 + 0.022 * min(1.0, (min(a, 2 * pi - a) - 2.20) / 0.35)), a, 0.0010) for a in np.linspace(2.20, 2 * pi - 2.20, 300)])      # on round the end, as closely set as along the sides
-        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(fine, axis=0), axis=1))])
-        many = max(2, round(far[-1] / (0.955 * 2 * half / 72)))
-        run = [np.array([np.interp(u, far, fine[:, i]) for i in range(3)]) for u in np.linspace(0, far[-1], many + 1)[1:-1]]
-        nails(k, run, [(e * 0.9, 0, -0.35)] * len(run), brass)
+        k.tube([body(s, a, 0.0012) for a in np.linspace(-2.20, 2.20, 80)], 0.0042, skin, 8)
+    # The skin is turned under and nailed to the frame, with a strip of leather below the nails: one level line right round the horse.
+    line = body(0.5, 2.20)[2]
+
+    def level(s, z):
+        """Where the skin crosses the height z on the +y side, s of the way along, or None beyond its end."""
+        lo, hi = pi / 2, pi
+        if body(s, hi)[2] > z:
+            return None
+        for _ in range(40):
+            a = (lo + hi) / 2
+            lo, hi = (a, hi) if body(s, a)[2] > z else (lo, a)
+        return body(s, lo, 0.0010)
+
+    def hoop(z):
+        """The closed line round the horse at height z, its points evenly set."""
+        side = [q for q in (level(s, z) for s in np.concatenate([np.linspace(0, 0.9, 46), 1 - 0.1 * np.linspace(1, 0, 120)[1:] ** 2.5])) if q is not None]
+        a = np.array(side)
+        quarter = lambda x, y: a * (x, y, 1)
+        ring = np.concatenate([quarter(1, 1), quarter(1, -1)[::-1], quarter(-1, -1), quarter(-1, 1)[::-1], a[:1]])
+        ring[:, 2] = z
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(ring, axis=0), axis=1))])
+        return lambda n: np.stack([np.interp(np.arange(n) * far[-1] / n, far, ring[:, i]) for i in range(3)], 1)
+    ring = hoop(line)(184)
+    along = np.roll(ring, -1, 0) - np.roll(ring, 1, 0)
+    out = np.cross(along, (0, 0, 1))
+    out /= np.linalg.norm(out, axis=1)[:, None]
+    if (out * ring * (0, 1, 0)).sum() < 0:
+        out = -out
+    nails(k, ring, out + (0, 0, -0.30), brass)
+    k.tube(hoop(line - 0.012)(260), 0.0055, skin, 8, True, flat=0.5)
     k.box(-0.66, 0.66, -0.105, 0.105, low - 0.050, low + 0.030, wood, 0.006)
-    # Two handles across the back, each an arch of ash on an iron plate, with a ring of leather at either foot.
+    # Two handles across the back, each an arch of ash on an iron plate that is bent to the leather, with a ring of leather at either foot.
+    def across(x, y):
+        """The skin over the point x, y of the back, and the way it faces there."""
+        lo, hi = 0.0, pi / 2
+        for _ in range(40):
+            a = (lo + hi) / 2
+            lo, hi = (a, hi) if body(x / half, a)[1] < abs(y) else (lo, a)
+        q, t = body(x / half, lo), body(x / half, lo + 0.02) - body(x / half, max(lo - 0.02, 0.0))
+        n = np.array((0, -t[2], t[1]))
+        m = (1, 1 if y >= 0 else -1, 1)
+        return q * m, n / np.linalg.norm(n) * m
     for x in (-0.225, 0.225):
         t = np.linspace(0, pi, 33)
-        arch = [(x, 0.128 * np.sign(cos(q)) * abs(cos(q)) ** 0.72, top - 0.004 + 0.118 * abs(sin(q)) ** 0.66) for q in t]
+        foot = across(x, 0.120)[0][2]
+        arch = [(x, 0.120 * np.sign(cos(q)) * abs(cos(q)) ** 0.72, foot + (top + 0.112 - foot) * abs(sin(q)) ** 0.60) for q in t]
         k.tube(arch, np.interp(np.arange(33), (0, 5, 16, 27, 32), (0.0205, 0.0172, 0.0162, 0.0172, 0.0205)), wood, 20, up=(1, 0, 0))
-        k.box(x - 0.040, x + 0.040, -0.152, 0.152, top - 0.012, top + 0.0045, iron, 0.003)
-        for y in (-0.128, 0.128):
-            k.turned([(0.0205, 0.0), (0.0275, 0.001), (0.0285, 0.007), (0.0265, 0.013), (0.0200, 0.014)], skin, (x, y, top + 0.004), n=28)
-        for y in (-0.145, 0.145):
+        rows = []
+        for y in np.concatenate([[-0.1525], np.linspace(-0.150, 0.150, 41), [0.1525]]):
+            q, n = across(x, float(np.clip(y, -0.150, 0.150)))
+            tip = 1.0 if abs(y) < 0.151 else 0.0
+            rows.append([q + n * d + np.array((e, 0, 0)) for e, d in ((-0.040, -0.004), (-0.040, 0.0022 * tip - 0.002 * (1 - tip)), (-0.0375, 0.0042 * tip - 0.002 * (1 - tip)), (0.0375, 0.0042 * tip - 0.002 * (1 - tip)), (0.040, 0.0022 * tip - 0.002 * (1 - tip)), (0.040, -0.004))])
+        k.grid(rows, iron, True)
+        for y in (-0.120, 0.120):
+            q, n = across(x, y)
+            k.turned([(0.0205, 0.0), (0.0275, 0.001), (0.0285, 0.007), (0.0265, 0.013), (0.0195, 0.015)], skin, tuple(q + n * 0.003), tuple(n + (0, 0, 1.2)), 28)
+        for y in (-0.143, 0.143):
+            q, n = across(x, y)
             for d in (-0.027, 0.027):
-                k.turned([(0.0062, 0), (0.0056, 0.0022), (0.0022, 0.0034), (0, 0.0035)], iron, (x + d, y * 0.98, top + 0.0045), n=14)
+                k.turned([(0.0062, 0), (0.0056, 0.0022), (0.0022, 0.0034), (0, 0.0035)], iron, tuple(q + n * 0.0040 + (d, 0, 0)), tuple(n), 14)
     # Legs, splayed both ways: a square case above, the sliding foot below with its row of holes, a pin and a rubber shoe.
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -211,7 +250,11 @@ def mattress(long=2.00, wide=1.20, thick=0.075):
     rope = life.dull("Gym hemp", "b39a6a", 0.85, 0.1, 0.0, 0.8)
     for q in (-1, 1):
         for a in (-0.55, 0.55):
-            k.tube([(a - 0.09, q * wide / 2, 0.040), (a - 0.075, q * (wide / 2 + 0.030), 0.030), (a, q * (wide / 2 + 0.055), 0.013), (a + 0.075, q * (wide / 2 + 0.030), 0.028), (a + 0.09, q * wide / 2, 0.040)], 0.0085, rope, 10)
+            # A loop of rope through two eyelets. It has gone soft, and lies on the floor where it reaches it.
+            slack = [(a + 0.092 * cos(t) * (1 + 0.05 * sin(3 * t + a)), q * (wide / 2 - 0.006 + 0.066 * sin(t) ** 0.8), max(0.0092, 0.042 - 0.050 * sin(t) ** 0.7)) for t in np.linspace(0.0, pi, 34)]
+            k.tube(slack, [0.0085 + 0.0007 * sin(9.0 * i) for i in range(34)], rope, 14)
+            for e in (-0.092, 0.092):
+                k.turned([(0.0085, 0.0), (0.0150, 0.0), (0.0155, 0.0015), (0.0125, 0.0026), (0.0085, 0.0018)], pick("Gym eyelet", lambda f: M.paint(f, "8d8468", 0.35, 0.8)), (a + e, q * (wide / 2 + 0.0004), 0.041), (0, q, 0), 22)
     return k.object("Gymnasium • Mat", 50)
 
 
@@ -306,10 +349,10 @@ def rings(high=7.6, at=2.30, apart=0.50):
 def bars(high=2.55, wide=0.90):
     """One bay of wall bars: two shaped uprights and fifteen oval rungs, the topmost standing forward. The wall is at y = 0, the room towards -y."""
     k = Kit()
-    wood, dark = ash(), oak()
+    wood, grown = ash(), oak(True)
     side = [(-0.012, 0.0), (-0.150, 0.0), (-0.150, 0.045), (-0.105, 0.075), (-0.105, high - 0.42), (-0.120, high - 0.34), (-0.190, high - 0.16), (-0.195, high - 0.06), (-0.165, high), (-0.012, high)]
     for x in (0.0, wide):
-        k.slab([(y, z) for y, z in side], x - 0.021, x + 0.021, dark, 0)
+        k.slab([(y, z) for y, z in side], x - 0.021, x + 0.021, grown, 0)
     for i in range(14):
         z = 0.20 + (high - 0.62) * i / 13
         k.tube([(q, -0.075, z) for q in np.linspace(0.010, wide - 0.010, 9)], 0.0205, wood, 18, flat=0.74, up=(0, 1, 0))

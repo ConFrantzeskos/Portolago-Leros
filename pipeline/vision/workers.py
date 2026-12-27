@@ -20,6 +20,7 @@ from math import cos, radians, sin
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
+import canon
 import villas
 from kit import Path, ledge, rect
 from villas import Home, Side, area, mirrored, palette
@@ -308,13 +309,9 @@ g = LAND["workers-15"]
 cut = [(16.0, -3.8), (21.6, -0.9)]
 g.update(plot=[(-3.6, -3.8), *cut, (21.6, 18.5), (-3.6, 18.5)], fence=[(-3.6, -3.8), *cut], backs=[[(21.6, -0.7), (21.6, 18.5), (-3.6, 18.5), (-3.6, -3.6)]])
 villas.LAND.update(LAND)
-SHEET = {"1": (12.03, 5.10), "2": (11.30, 5.05), "A": (9.75, 5.60)}      # centre of each block on the site plan
-GRID = {"workers-11": ("11", (2512.63, -3888.53), -159.116, 4.6456), "workers-12": ("12", (2481.65, -3900.71), -159.116, 5.1445),
-        "workers-13": ("13", (2470.72, -3935.69), -58.801, 3.9870), "workers-14": ("14", (2492.69, -3965.60), -50.255, 3.3696),
-        "workers-15": ("15", (2535.73, -3978.16), 15.122, 2.3334)}
 lane = lambda x0, x1, y: [(x0, y - 6.5), (x1, y - 6.5), (x1, y), (x0, y)]
-SITES = {key: dict(site=n, sheet=SHEET[KIND[key][0]], grid=xy, turn=turn, level=z, plot=LAND[key]["plot"], street=lane(LAND[key]["plot"][0][0], LAND[key]["plot"][1][0], LAND[key]["plot"][0][1]))
-         for key, (n, xy, turn, z) in GRID.items()}
+SITES = {key: dict(site=key[-2:], **canon.place(key), plot=LAND[key]["plot"], street=lane(LAND[key]["plot"][0][0], LAND[key]["plot"][1][0], LAND[key]["plot"][0][1]))
+         for key in ("workers-11", "workers-12", "workers-13", "workers-14", "workers-15")}
 GARDENS = {key: villas.garden_shapes(key) for key in LAND}
 RED = dict(wall="ae8a79", joinery="5a4632", blind="6e7b5e", rail="4a4a46", plinth="a1998f", coping="d2c7b1")
 PAINT = {"workers-11": RED, "workers-12": dict(RED, wall="ab8574", joinery="4f5f4c", blind="7d6a4c"), "workers-13": dict(RED, wall="b0907f", joinery="4f5f4c"),

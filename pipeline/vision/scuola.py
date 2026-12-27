@@ -15,9 +15,11 @@ import random
 import numpy as np
 
 import arredi
+import kit
 import life
 import materials as M
 from life import Kit, pick
+from shapely.geometry import Point, box
 
 WIDE, SLOPE = 1.16, radians(9.5)
 EDGE = 0.655                                    # height of the top at the pupil's edge
@@ -42,10 +44,18 @@ def ebonised(name="School black top"):
         t.links.new(grain.outputs[0], thin.inputs[0])
         t.links.new(wide.outputs[0], thin.inputs[2])
         thin.inputs[1].default_value = 0.30
-        worn = t.ramp(thin.outputs[0], 0.735, 0.83)
+        # Wear belongs to the pupil's edge, where cuffs and forearms go to and fro, and thins out up the slope.
+        away, edge, all_ = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP"), t.add("ShaderNodeMath", operation="ADD")
+        t.link(at, away.inputs[0])
+        t.links.new(away.outputs[1], edge.inputs[0])
+        for i, v in enumerate((-0.115, 0.004, 0.0, 0.30)):
+            edge.inputs[i + 1].default_value = v
+        t.links.new(thin.outputs[0], all_.inputs[0])
+        t.links.new(edge.outputs[0], all_.inputs[1])
+        worn = t.ramp(all_.outputs[0], 0.86, 1.06)
         s = t.shader(None, 0.3)
         black = t.mix(M.srgb("191613"), M.srgb("26211c"), fine.outputs[0])
-        wood = t.mix(M.srgb("6b4a2c"), M.srgb("946b41"), grain.outputs[0])
+        wood = t.mix(M.srgb("4b3827"), M.srgb("7a5f43"), grain.outputs[0])
         t.links.new(t.mix(black, wood, worn), s.inputs["Base Color"])
         t.links.new(t.mix((0.285,) * 3 + (1,), (0.48,) * 3 + (1,), t.ramp(thin.outputs[0], 0.55, 0.80)), s.inputs["Roughness"])
         t.link(t.bump(thin.outputs[0], 0.16, 0.0006), s.inputs["Normal"])
@@ -58,21 +68,30 @@ def lie(y, x=0.0, up=0.0):
     return (x, -y * cos(SLOPE) - up * -sin(SLOPE), EDGE + y * sin(SLOPE) + up * cos(SLOPE))
 
 
-def plank(k, x0, x1, y0, y1, thick, look, r=0.0035, up=0.0):
-    """A board lying in the slope, with softened edges: y0 to y1 up the slope, its face `up` above the top's plane."""
+def plank(k, x0, x1, y0, y1, thick, look, r=0.0035, up=0.0, holes=()):
+    """A board lying in the slope, with softened edges: y0 to y1 up the slope, its face `up` above the top's plane. holes: (x, y, radius) bored right through."""
     n = 5
     a = np.linspace(0, pi / 2, n)
     sec = [(y0 + r - r * sin(q), up - r + r * cos(q)) for q in a] + [(y0, up - thick)] + [(y1, up - thick)] + [(y1 - r + r * cos(q), up - r + r * sin(q)) for q in a]
     left, right = [lie(y, x0, z) for y, z in sec], [lie(y, x1, z) for y, z in sec]
     m = len(sec)
-    k.add(left + right, [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)] + [tuple(range(m))[::-1], tuple(range(m, 2 * m))], look)
+    k.add(left + right, [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m) if not holes or i not in (n, m - 1)] + [tuple(range(m))[::-1], tuple(range(m, 2 * m))], look)
+    if holes:
+        whole = box(x0, y0 + r, x1, y1 - r)
+        for a, b, q in holes:
+            whole = whole.difference(Point(a, b).buffer(q, 20))
+        for z, turned in ((up, False), (up - thick, True)):
+            tris = kit.triangles(whole if not turned else whole.union(box(x0, y0, x1, y0 + r)).union(box(x0, y1 - r, x1, y1)))
+            for t in tris:                                       # x and the way up the slope make a left-handed pair on this top
+                k.add([lie(b, a, z) for a, b in t], [(0, 1, 2) if turned else (0, 2, 1)], look)
 
 
 def bench():
     """A bench for two: the sloping top with its two lids, inkwells and groove for pens, the seat and its back, all on two plank ends."""
     k = Kit()
     wood, up, black = beech(), beech(True), ebonised()
-    china, ink = pick("School china", lambda f: M.paint(f, "f1eee4", 0.12)), pick("School ink dried", lambda f: M.paint(f, "080b16", 0.24))
+    china, ink = pick("School china", lambda f: M.paint(f, "f1eee4", 0.12)), pick("School ink dried", lambda f: M.paint(f, "0d1122", 0.55))
+    wet = pick("School ink", lambda f: M.paint(f, "0d1226", 0.06))
     iron = life.iron("School iron", "26282a", 0.08)
     for x in (-WIDE / 2 + 0.035, WIDE / 2 - 0.035):
         k.box(x - 0.024, x + 0.024, -0.40, 0.47, 0.0, 0.055, beech(way="y"), 0.006)                                             # a runner on the floor
@@ -84,7 +103,7 @@ def bench():
     # The top: a flat strip along the far edge, two lids below it, a thin lip where the pen is stopped.
     half, far = WIDE / 2 + 0.012, 0.400
     plank(k, -half, half, 0.292, 0.3125, 0.020, black)
-    plank(k, -half, half, 0.3265, far, 0.020, black)
+    plank(k, -half, half, 0.3265, far, 0.020, black, holes=[(x, 0.363, 0.0185) for x in (-0.300, 0.300)])
     plank(k, -half, half, 0.3100, 0.3290, 0.0165, black, 0.0005, -0.0052)                                             # the floor of the groove
     for x0, x1 in ((-half, -0.0020), (0.0020, half)):
         plank(k, x0, x1, 0.0, 0.2895, 0.018, black, 0.0055)
@@ -97,8 +116,9 @@ def bench():
                 k.turned([(0.0030, 0), (0.0026, 0.0009), (0, 0.0011)], iron, lie(0.2755, x + s, 0.0008), (0, -sin(-SLOPE), cos(SLOPE)), 12)
     for x in (-0.300, 0.300):                                                                                        # inkwells
         c, n = lie(0.363, x, 0.0), (0, sin(SLOPE), cos(SLOPE))
-        k.turned([(0.0145, -0.018), (0.0150, 0.0010), (0.0165, 0.0032), (0.0215, 0.0036), (0.0238, 0.0022), (0.0240, 0.0002)], china, c, n, 40)
-        k.turned([(0.0149, -0.0040), (0.0150, -0.0145), (0, -0.0146)], ink, c, n, 40)                                 # blue-black ink, and the ring it has left above itself
+        k.turned([(0, -0.0310), (0.0130, -0.0300), (0.0146, -0.0270), (0.0150, 0.0002), (0.0160, 0.0024), (0.0185, 0.0036), (0.0215, 0.0034), (0.0236, 0.0021), (0.0240, 0.0002), (0.0184, -0.0002), (0.0178, -0.0300), (0.0150, -0.0335), (0, -0.0335)], china, c, n, 48)
+        k.turned([(0, -0.0088), (0.0120, -0.0088), (0.0143, -0.0086), (0.01486, -0.0080), (0.01490, -0.0062)], wet, c, n, 48)      # blue-black ink, drawn up a little at the wall
+        k.turned([(0.01488, -0.0064), (0.01494, -0.0030), (0.01494, -0.0028)], ink, c, n, 48)                         # and the ring it has left above itself
     # The box under the lids, open at the front of each place, and the rail that ties the ends together.
     k.box(-WIDE / 2 + 0.045, WIDE / 2 - 0.045, -0.385, -0.020, 0.520, 0.532, wood, 0.002)
     k.box(-WIDE / 2 + 0.045, WIDE / 2 - 0.045, -0.392, -0.378, 0.520, EDGE + 0.040, wood, 0.002)
@@ -184,10 +204,25 @@ def copybook(seed=1, begun=0.62):
     half, wide = 0.1025, 0.150
     flat.box(-wide - 0.002, wide + 0.002, -half - 0.0015, half + 0.0015, 0.0, 0.0011, cover, 0.0004)
     left, right = leaf(flat, 0.0, -wide, half, 0.0034, paper), leaf(flat, 0.0, wide, half, 0.0040, paper, 0.0022)
-    strokes(flat, -wide + 0.010, -0.012, half - 0.018, -half + 0.012, left, ink, line, r, 11)
-    strokes(flat, 0.012, wide - 0.010, half - 0.018, -half + 0.012, right, ink, line, r, 11, begun)
-    x = 0.012 + 0.07
-    pen(flat, (x, half - 0.018 - (2 * half - 0.030) * begun, right(x) + 0.0012), radians(-17), 0.012)
+    if seed == 1:
+        strokes(flat, -wide + 0.010, -0.012, half - 0.018, -half + 0.012, left, ink, line, r, 11)
+        strokes(flat, 0.012, wide - 0.010, half - 0.018, -half + 0.012, right, ink, line, r, 11, begun)
+    else:                                                        # those who have done with strokes write out words, one to a line, over and over
+        import lettera
+        words = (("la vela", "il mare", "la riva"), ("una rosa", "il pane", "la luna"))[seed % 2]
+        step, bright = (2 * half - 0.030) / 11, pick("Copybook ink", lambda f: M.paint(f, "1c2140", 0.45))
+        n = 0
+        for x0, x1, high, share in ((-wide + 0.010, -0.012, left, 1.0), (0.012, wide - 0.010, right, begun)):
+            strokes(flat, x0, x1, half - 0.018, -half + 0.012, high, ink, line, r, 11, 0.0)
+            for i in range(int(11 * share)):
+                y, x = half - 0.018 - step * (i + 0.80), x0 + 0.004
+                over = lambda a, b, high=high: np.array([high(q) for q in a]) + 0.0004 * np.sin(9 * b + 5 * a)
+                while x < x1 - 0.030:
+                    lettera.write(flat, words[n // 4 % 3], x, x1, y, over, r, bright, 0.0052 * r.uniform(0.94, 1.06))
+                    x += 0.037 + r.uniform(-0.002, 0.003)
+                n += 1
+    # The pen has rolled into the fold, the one place on a slope where it stays.
+    pen(flat, (0.0006, 0.096, 0.0047), radians(-90.6), 0.0)
     k = Kit()
     k.join(flat, on_top(k, 0.0, 0.150, radians(7 * r.uniform(-1, 1))))
     return k.object("Classroom • Copybook open", 40)
@@ -365,6 +400,14 @@ def cross():
     return k.object("Classroom • Cross", 34)
 
 
+def flex(line):
+    """The lamp's cable, two wires twisted in brown cotton, and the round socket on the wall it goes to."""
+    k = Kit()
+    p = spline([np.array(q) for q in line], 9)
+    k.tube(p, 0.0030, life.dull("Cotton flex", "5b4632", 0.9, 0.3), 10)
+    return k.object("Classroom • Flex", 40)
+
+
 def dais(wide=2.20, deep=1.35, high=0.16):
     k = Kit()
     wood = pick("School platform", lambda f: M.timber(f, "8d6a45", 0.55, 0.3, way="x"))
@@ -387,6 +430,7 @@ def classroom(group, level, board, seats, turn=-90, seed=0):
     room(dais, *at(0.98, 0.35), turn)
     room(arredi.desk, *at(1.20, 0.45), turn + 180, 0.16, 1.30)
     room(arredi.desk_lamp, *at(1.10, 0.93), turn + 140, 0.16 + 0.7545)
+    room(flex, 0, 0, 0, 0.0, tuple((*at(f, s), z) for f, s, z in ((1.06, 0.985, 0.9225), (1.02, 1.040, 0.9185), (0.99, 1.085, 0.9195), (0.98, 1.118, 0.905), (0.985, 1.128, 0.80), (0.965, 1.124, 0.55), (0.95, 1.135, 0.30), (0.93, 1.150, 0.185), (0.86, 1.165, 0.1645), (0.60, 1.145, 0.1645), (0.35, 1.175, 0.1645), (0.306, 1.18, 0.150), (0.300, 1.18, 0.02), (0.22, 1.19, 0.0045), (0.02, 1.18, 0.0045), (0.008, 1.18, 0.03), (0.007, 1.18, 0.24))))
     room(abacus, *at(0.72, -1.62), turn + 158)
     for n, (x, y) in enumerate(seats):
         room(bench, x, y, turn)

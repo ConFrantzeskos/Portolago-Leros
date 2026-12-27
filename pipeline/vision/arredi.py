@@ -1078,10 +1078,10 @@ def hospital(group, level, cx=0.0):
     room = Room(group, level)
     room(bench, cx - 2.14, -20.4, 90, 0.0, 2.40)
     room(bench, cx + 2.14, -21.5, 270, 0.0, 1.80)
-    room(trolley, cx + 2.08, -18.95, 90)
+    room(trolley, cx + 2.16, -24.05, 90)
     worked(room, cx - 3.25, -24.20, 90, False, "e6dfcd")
-    for x, seed, colour in ((-2.40, 1, "3a4a3e"), (2.40, 2, "3a4a3e")):
-        room(kentia, cx + x, -25.85, 40 * seed, 0.0, seed, 2.15, colour)
+    for x, seed, high in ((-2.40, 1, 2.20), (2.40, 5, 1.72)):
+        room(kentia, cx + x, -25.85, 40 * seed, 0.0, seed, high, "3a4a3e")
     room(clock, cx - 2.495, -22.60, 90, 2.42)
     room(notices, cx + 2.495, -21.70, 270, 1.66, 0.90, 0.62, 5)
     for x, seed in ((-2.12, 3), (2.12, 4)):
@@ -1263,8 +1263,9 @@ def folding_screen(leaves=3, wide=0.62, high=1.72, open_=13.0, seed=1):
     return k.object("Furniture and fittings • Ward screen", 50)
 
 
-def fever_chart(seed=1):
-    """The card at the foot of a bed: squared paper on a black board, a line for the temperature. Faces -y, hangs from the origin."""
+def fever_chart(seed=1, days=0):
+    """The card at the foot of a bed: squared paper on a black board. Faces -y, hangs from the origin. days: how many readings are drawn on it;
+    a bed made up for the next man has a clean sheet."""
     k, rnd = Kit(), random.Random(seed)
     board, sheet, ink, red = enamel("Chart board", "1b1c1c", 0.06, 0, 0.3, 0.3), dull("Chart paper", "efe9d8", 0.9, 0.04), dull("Chart ink", "20242e", 0.8, 0.0), dull("Chart red", "96302a", 0.8, 0.0)
     k.box(-0.105, 0.105, -0.004, 0.0, -0.275, 0.0, board, 0.0015)
@@ -1283,10 +1284,11 @@ def fever_chart(seed=1):
     for i in range(7):
         text(k, str(1 + i), ink, 0.0055, (-0.0729 + 0.0242 * i, -0.00556, -0.0795))
     z, line = rnd.uniform(-0.20, -0.14), []
-    for i in range(9 + seed % 5):
+    for i in range(2 * days):
         line.append((-0.082 + 0.0121 * i, -0.0058, z))
         z = min(-0.10, max(-0.235, z + rnd.uniform(-0.028, 0.024)))
-    k.tube(line, 0.0007, red, 5)
+    if line:
+        k.tube(line, 0.0007, red, 5)
     return k.object("Furniture and fittings • Fever chart", 35)
 
 

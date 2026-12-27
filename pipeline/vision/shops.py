@@ -365,7 +365,7 @@ def paints():
         # Joinery and counters.
         veneer=R.veneer("Shop walnut", "9a7048"), maple=R.veneer("Shop maple", "d6b386"), lacquer=lit("green lacquer", "6f9080", rough=0.12), black=lit("black glass", "17181b", rough=0.05),
         marble=M.marble("Shop marble", ("eae8e2",), 0.09, "pale", 0.8, 0.22), zinc=lit("zinc top", "a9aca9", rough=0.28, metal=0.95), chrome=lit("chrome", "d3d5d4", rough=0.10, metal=1.0), gold=lit("gilt", "bf9343", rough=0.22, metal=1.0),
-        brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), mirror=lit("mirror", "d5dad8", rough=0.0, metal=1.0),
+        brass=lit("brass", "b58a40", rough=0.26, metal=1.0), iron=lit("black iron", "202122", rough=0.45), glass=M.glass("Shop case glass"), tumbler=M.pressed("Pressed glass"), mirror=lit("mirror", "d5dad8", rough=0.0, metal=1.0),
         bent=R.veneer("Shop bentwood", "755539", 0.34), deal=M.timber("Shop deal", "c3a87c"), oak=M.boards("Shop oak", hexa="8a6440"), wood=M.boards("Shop shelving", hexa="8a6440"),
         lettering=lit("lettering", "24443c", rough=0.3), enamel=lit("enamel", "eeebe1", rough=0.16),
         # Goods.

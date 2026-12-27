@@ -29,16 +29,25 @@ def amber(name="Breakfast honey"):
 
 
 def napoletana(st, x, y, z, turn):
-    """The flip pot after it has been turned over. turn: where the spout points."""
+    """The flip pot when the coffee has run through: the boiler and the sieve are lifted off and the lid is on. turn: where the spout points."""
     drum = [(0.0001, 0), (0.0400, 0), (0.0425, 0.0008), (0.0436, 0.0030), (0.0440, 0.0060), (0.0440, 0.0880), (0.0452, 0.0892), (0.0462, 0.0905), (0.0462, 0.0945), (0.0452, 0.0955)]
-    top = [(0.0452, 0.0960), (0.0460, 0.0968), (0.0460, 0.1008), (0.0450, 0.1020), (0.0432, 0.1032), (0.0428, 0.1060), (0.0426, 0.1740), (0.0418, 0.1772), (0.0396, 0.1788), (0.0360, 0.1793), (0.0355, 0.1786), (0.0001, 0.1783)]
+    top = [(0.0456, 0.0958), (0.0466, 0.0962), (0.0470, 0.0972), (0.0468, 0.0984), (0.0456, 0.0992), (0.0430, 0.0997), (0.0390, 0.1016), (0.0300, 0.1044), (0.0190, 0.1062), (0.0080, 0.1069), (0.0062, 0.1072), (0.0058, 0.1080), (0.0056, 0.1096), (0.0001, 0.1096)]
     st.turned(x, y, z, drum + top, "alu", 1, 64)
+    st.turned(x, y, z, bar.eased([(0.0001, 0.1094), (0.0060, 0.1095), (0.0078, 0.1105), (0.0098, 0.1140), (0.0104, 0.1172), (0.0092, 0.1204), (0.0060, 0.1222), (0.0001, 0.1227)]), "bakelite", 1, 48)
     c, s = cos(turn), sin(turn)
     at = lambda r, h, w=0.0: (x + r * c - w * s, y + r * s + w * c, z + h)
-    st.rod([at(0.040, 0.046), at(0.052, 0.055), at(0.062, 0.070), at(0.071, 0.087), at(0.078, 0.094)], (0.0115, 0.0098, 0.0080, 0.0066, 0.0058), "alu", 24)
-    for lo, hi, out in ((0.020, 0.078, 0.034), (0.110, 0.164, 0.032)):                  # two flat handles, one above the other, away from the spout
+    # The spout: a cone of sheet drawn to a curve, its mouth cut level and turned out to a thin lip, open to the coffee inside.
+    axis = life.spline([(0.036, 0.043), (0.052, 0.053), (0.063, 0.069), (0.072, 0.087), (0.080, 0.0965)], 34)
+    d = np.gradient(axis, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    wide = np.interp(np.linspace(0, 1, 34), (0, 0.3, 0.6, 0.93, 1), (0.0135, 0.0100, 0.0076, 0.0060, 0.0066))
+    far, n = np.linspace(0, 1, 34), 40
+    ring = lambda i, r: [at(axis[i][0] - r * cos(q) * d[i][1], axis[i][1] + r * cos(q) * (d[i][0] * (1 - far[i] ** 6) + 0.35 * far[i] ** 6), r * sin(q)) for q in np.arange(n) * 2 * pi / n]
+    rows = [ring(i, wide[i]) for i in range(34)] + [ring(33, wide[33] - 0.0003)] + [ring(i, wide[i] - 0.0008) for i in range(32, 9, -1)]
+    st.add(sum(rows, []), [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n)], "alu", True)
+    for lo, hi, out in ((0.020, 0.078, 0.034),):                                        # one flat handle, away from the spout
         loop = [(-0.0425, hi), (-0.0425 - out * 0.6, hi + 0.001), (-0.0425 - out, hi - 0.010), (-0.0425 - out, (lo + hi) / 2), (-0.0425 - out * 0.92, lo + 0.010), (-0.0425 - out * 0.55, lo + 0.001), (-0.0425, lo)]
-        p = life.spline(loop, 40)
+        p = life.spline(loop, 90)
         d = np.gradient(p, axis=0)
         d /= np.linalg.norm(d, axis=1)[:, None]
         rows = []
@@ -59,9 +68,10 @@ def plate(st, x, y, z, r=0.098):
 
 def honey(st, x, y, z):
     """A low glass jar, two thirds full."""
-    st.turned(x, y, z, [(0.0001, 0), (0.0300, 0), (0.0325, 0.0015), (0.0335, 0.0050), (0.0335, 0.0560), (0.0320, 0.0610), (0.0290, 0.0640), (0.0290, 0.0700), (0.0302, 0.0712), (0.0302, 0.0735), (0.0285, 0.0745),
-                        (0.0262, 0.0735), (0.0262, 0.0640), (0.0288, 0.0600), (0.0305, 0.0550), (0.0305, 0.0070), (0.0290, 0.0050), (0.0001, 0.0048)], "glass", 1, 56)
-    st.turned(x, y, z, [(0.0001, 0.0046), (0.0291, 0.0048), (0.0307, 0.0068), (0.0307, 0.0455), (0.0300, 0.0446), (0.0001, 0.0444)], "honey", 1, 56)
+    st.turned(x, y, z, bar.eased([(0.0001, 0.0016), (0.0230, 0.0014), (0.0290, 0.0), (0.0322, 0.0012), (0.0335, 0.0050), (0.0337, 0.0300), (0.0335, 0.0560), (0.0320, 0.0610), (0.0292, 0.0645), (0.0288, 0.0690), (0.0300, 0.0708), (0.0304, 0.0724),
+                        (0.0298, 0.0742), (0.0280, 0.0748), (0.0264, 0.0736), (0.0261, 0.0690), (0.0265, 0.0640), (0.0294, 0.0600), (0.0311, 0.0550), (0.0313, 0.0300), (0.0311, 0.0090), (0.0285, 0.0056), (0.0001, 0.0050)]), "tumbler", 1, 96)
+    # The honey is a hair wider than the hollow it fills, so that no film of air lies between it and the glass, and climbs the wall a little.
+    st.turned(x, y, z, bar.eased([(0.0001, 0.0048), (0.0286, 0.0054), (0.0312, 0.0090), (0.03145, 0.0300), (0.0314, 0.0452), (0.0310, 0.0456), (0.0296, 0.0443), (0.0260, 0.0438), (0.0001, 0.0437)]), "honey", 1, 96)
 
 
 def orange(k, r, at, size, look):
@@ -96,10 +106,14 @@ def coffee(group, x, y, z):
     honey(st, 0.165, -0.060, 0)
     plate(st, 0.250, 0.075, 0, 0.108)
     for k, (px, py, turn) in enumerate(((0.222, 0.060, 62), (0.277, 0.092, 84))):
-        scans.put(group, "croissant", f"A North • Croissant {k + 1}", (x + px, y + py, z + 0.0052), turn, size=0.70)
+        # One scan, but no two alike: the second is the left-handed one, a little longer and flatter, and lies the other way.
+        o = scans.put(group, "croissant", f"A North • Croissant {k + 1}", (x + px, y + py, z + 0.0052), turn + 180 * k, size=0.70)
+        if k:
+            for q in [o] if hasattr(o, "scale") else o:
+                q.scale = (q.scale[0] * -1.07, q.scale[1] * 0.96, q.scale[2] * 0.93)
     mats = shops.paints()
     mats.update(alu=life.metal("Flip pot aluminium", "cbc9c3", 0.32, 0.03), honey=amber(),
-                cork=life.pick("Table cork", lambda f: M.plaster(f, "b08a5e", 0.9, 1.4, 0.0)))
+                bakelite=life.dull("Pot knob", "17120f", 0.30, 0.0), cork=life.pick("Table cork", lambda f: M.plaster(f, "b08a5e", 0.9, 1.4, 0.0)))
     return st.make("A North • Coffee on the table", mats, group)
 
 

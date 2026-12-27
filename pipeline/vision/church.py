@@ -40,8 +40,10 @@ from shapely.ops import unary_union
 import ashlar
 import bedding
 import materials as M
+import rooms
 import tovaglia
 from kit import Body, Path, arch, rect, ring, triangles
+import canon
 
 PLAT, PLINTH, FLOOR, CHOIR = 0.15, 0.92, 0.90, 1.35
 SOFFIT, NAVE, HEAD, TOWER, REAR = 4.22, 9.38, 15.75, 16.45, 8.61
@@ -57,7 +59,7 @@ HOUSE = [PLINTH, 1.38, 1.84, 2.24, 2.64, 3.03, 3.48, 3.90, 4.32, 4.73, 5.11]
 WINDOWS = [10.45, 12.10, 13.75]           # nave windows, centres
 WC, WR = (20.30, 17.80), 2.76             # round end of the priest's house
 
-SITES = {"church": dict(site="19", sheet=(0, 0), grid=(2852.8, -3779.7), turn=31.26, level=1.72,
+SITES = {"church": dict(site="19", **canon.place("church"),
                         plot=[(-9.0, -9.5), (24.0, -9.5), (24.5, 13.0), (29.0, 26.0), (12.5, 33.5), (-9.0, 29.0)])}
 
 _am = dict(day="1939-04-07", hour=7.5, sky="clear")
@@ -65,7 +67,7 @@ _late = dict(day="1939-03-21", hour=8.75, sky="blue")
 # Inside, the bright windows would lead the meter to a black room. trim and stops open the lens for the walls.
 VIEWS = dict(
     # The church was finished in May 1939. For about an hour on a May afternoon the sun comes through the apse window and crosses the altar.
-    hero=dict(at=(-0.95, 22.55, 3.02), to=(0.16, 24.25, 2.86), lens=36, level=False, day="1939-05-21", hour=17.1, sky="clear", focus=(3.5, 1.8), roof=True),
+    hero=dict(at=(-0.52, 21.85, 3.06), to=(0.06, 24.25, 3.06), lens=30, level=False, day="1939-05-21", hour=17.1, sky="clear", focus=(4.0, 2.3), roof=True),
     apsis=dict(at=(2.05, 19.55, 2.32), to=(0.10, 23.9, 2.52), lens=38, day="1939-03-21", hour=15.0, sky="blue", focus=(2.8, 4.4), trim=0.3),
     quarter=dict(at=(-15.5, -29.5, 1.65), to=(3.4, 2.0, 9.0), lens=30, **_am),
     house=dict(at=(23.0, -20.0, 1.65), to=(5.6, 8.0, 9.2), lens=28, **_late),
@@ -162,7 +164,8 @@ def palette():
         inside=M.plaster("Church plaster", "f0eadc", 0.92, 0.18, 0),
         ceiling=M.plaster("Ceiling plaster", "f1ecdf", 0.92, 0.25, 0),
         rose=M.marble("Rose marble", ("85584c", "b18573", "c69c8b", "d6b5a5", "efe0d3"), 0.17, "dark"),
-        cream=M.marble("Cream marble", ("dccfb8",), 0.20),
+        cream=M.marble("Cream marble", ("dccfb8",), 0.20, keep=0.8, wear=0.2),
+        graniglia=rooms.terrazzo("Altar graniglia", ("d8ccb5", ("eee6d5", "cbbb9d", "e4d9c0", "b7a685", "f4efe2")), chip=0.0042, rough=0.24, wear=0.03, gap=0),
         dark=M.marble("Dark marble", ("5a5250",), 0.14, "dark"),
         tile=M.tiles("Nave tile", "cfc4ae", "b9ab93", 0.25, 0.24, "a59a86"),
         border=M.tiles("Nave border tile", "8a6a58", "8a6a58", 0.25, 0.26, "9a8f7e", plain=True),
@@ -820,18 +823,19 @@ def fittings(b, iron, brass):
         b.slab(twin(s, 0.51, 0.548, y0 + 0.93, y0 + 1.60), t, t + 0.90, "cream")
     hollow = Polygon([(-0.505, y0 + 1.42)] + [(0.505 * -cos(pi * k / 24), y0 + 1.14 + 0.16 * sin(pi * k / 24)) for k in range(25)] + [(0.505, y0 + 1.42)])
     b.slab(hollow, t, t + 0.90, "rose")
-    b.slab(box(-1.00, y0 + 0.85, 1.00, y0 + 1.65), t + 0.9005, t + 1.00, "cream")
-    b.slab(box(-1.30, y0 + 1.25, 1.30, y0 + 1.66), t + 1.0005, t + 1.13, "cream")
+    # The sheet names the material of the table and of the ledge behind it: graniglia, marble chips in white cement, ground and polished.
+    b.slab(box(-1.00, y0 + 0.85, 1.00, y0 + 1.65), t + 0.9005, t + 1.00, "graniglia")
+    b.slab(box(-1.30, y0 + 1.25, 1.30, y0 + 1.66), t + 1.0005, t + 1.13, "graniglia")
     b.slab(box(-1.30, y0 + 1.40, 1.30, y0 + 1.66), t + 1.1305, t + 1.20, "dark")
-    front = Path.poly([(-0.21, y0 + 1.18), (0.21, y0 + 1.18)])
+    front = Path.poly([(-0.21, y0 + 1.29), (0.21, y0 + 1.29)])      # it stands wholly on the ledge, before the candle shelf, as the elevation draws it
     flat(b, front, box(0, t + 1.131, 0.42, t + 1.60).difference(box(0.05, t + 1.18, 0.37, t + 1.565)), 0.0, -0.36, "cream")
     flat(b, front, box(0.05, t + 1.18, 0.37, t + 1.565).difference(box(0.075, t + 1.205, 0.345, t + 1.54)), -0.012, -0.30, "rose")
     flat(brass, front, box(0.075, t + 1.205, 0.345, t + 1.54), -0.024, -0.05, "brass")
-    b.slab(box(-0.235, y0 + 1.155, 0.235, y0 + 1.565), t + 1.6005, t + 1.65, "cream")
+    b.slab(box(-0.235, y0 + 1.265, 0.235, y0 + 1.675), t + 1.6005, t + 1.65, "cream")
     # Cross over the tabernacle, and six candlesticks (inferred).
     cross = lambda x, y, z0, h, w, r, mat: (brass.tube([(x, y, z0), (x, y, z0 + h)], r, mat, 10), brass.tube([(x - w / 2, y, z0 + h * 0.72), (x + w / 2, y, z0 + h * 0.72)], r, mat, 10))
-    brass.turned(0, y0 + 1.36, [(0.075, t + 1.65), (0.07, t + 1.665), (0.03, t + 1.68), (0.014, t + 1.72), (0, t + 1.72)], "brass", 24)
-    cross(0, y0 + 1.36, t + 1.70, 0.50, 0.27, 0.010, "brass")
+    brass.turned(0, y0 + 1.47, [(0.075, t + 1.65), (0.07, t + 1.665), (0.03, t + 1.68), (0.014, t + 1.72), (0, t + 1.72)], "brass", 24)
+    cross(0, y0 + 1.47, t + 1.70, 0.50, 0.27, 0.010, "brass")
     for i, x in enumerate((-1.10, -0.78, -0.46, 0.46, 0.78, 1.10)):
         k = t + 1.20
         # Turned brass: a stepped foot, a collar, a slim baluster with a knop, a drip pan and a socket. Every ring casts its own line of light.
@@ -903,10 +907,10 @@ def dressing(b):
     cross. The linen fell in Blender's cloth; the figure is a small bronze of the plain kind that church furnishers cast. Both are inferred."""
     kept = np.load(File(__file__).with_name("altar.npz"))
     y, t = 22.95 + 0.85, CHOIR + 0.15
-    bedding._add(b, kept["corpus"] / 1e5 + (0, y + 0.4915, t + 1.907), kept["faces"], "brass")
-    front = Path.poly([(-0.024, y + 0.499), (0.024, y + 0.499)])
+    bedding._add(b, kept["corpus"] / 1e5 + (0, y + 0.6015, t + 1.907), kept["faces"], "brass")
+    front = Path.poly([(-0.024, y + 0.609), (0.024, y + 0.609)])
     flat(b, front, box(0, t + 2.115, 0.048, t + 2.137), 0.003, -0.002, "silver")          # the small scroll over the head
-    door(b, (0.0, 22.95 + 1.18 + 0.024, t + 1.205))
+    door(b, (0.0, 22.95 + 1.29 + 0.024, t + 1.205))
 
 
 def altar_cloth(group):
@@ -921,7 +925,7 @@ def altar_cloth(group):
     edge = np.minimum((nu - 1) / 2 * 0.010 - np.abs(flat_[..., 0]), flat_[..., 1])
     me.attributes.new("edge", "FLOAT", "POINT").data.foreach_set("value", edge.astype(np.float32).ravel())
     me.polygons.foreach_set("use_smooth", np.ones(len(f), bool))
-    me.materials.append(tovaglia.woven("Altar linen, hemmed", "f4f1e9", hem=0.038, pressed=0.0))
+    me.materials.append(tovaglia.woven("Altar linen, hemmed", "f4f1e9", hem=0.038, pressed=0.0008))
     o = bpy.data.objects.new("Lost • Altar linen", me)
     m = o.modifiers.new("Soft", "SUBSURF")
     m.levels, m.render_levels = 1, 1

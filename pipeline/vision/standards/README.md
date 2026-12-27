@@ -2,7 +2,7 @@
 
 For everybody who works on Portolago, person or program: the builder, the renderer on the M5, Codex, Antigravity, and any helper that one of them starts. Read this page and the sheets that touch your work. If something you are about to do is not covered here, or goes against it, stop and ask the builder.
 
-> **The founding rule: [verified.md](verified.md).** Nothing carries weight until somebody independent has checked it, in research and analysis as in building and writing. Read that page first.
+> **The founding rule: [verified.md](verified.md).** Nothing carries weight until a second, unrelated source has confirmed it, read by somebody who didn't know the answer, in research and analysis as in building and writing. Read that page first.
 >
 > **Then [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
 

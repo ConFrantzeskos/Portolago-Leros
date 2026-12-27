@@ -33,8 +33,9 @@ from shapely.ops import unary_union
 import kit
 from kit import Body, Path, casement, coping, ledge, rect, triangles
 import materials as M
+import canon
 
-X, Y, PAVE = 2815.0, -3895.0, 1.80
+(X, Y), PAVE = canon.settled("querini")["grid"], canon.settled("querini")["level"]
 HERE = File(__file__).resolve().parent
 T = 0.38
 
@@ -87,7 +88,7 @@ OUTLINE = {
     "island-turret": [(2833.3, -3847.1), (2844.6, -3846.1), (2850.6, -3838.3), (2843.7, -3826.0), (2837.4, -3830.9), (2839.8, -3834.2), (2831.8, -3839.4)],
 }
 
-SITES = {"querini": dict(site="S", sheet=(0.0, 0.0), grid=(X, Y), turn=0.0, level=PAVE,
+SITES = {"querini": dict(site="S", **canon.place("querini"),
                          plot=g((2768, -3937), (2851, -3937), (2858, -3893), (2859, -3856), (2851, -3825), (2772, -3835), (2766, -3897)),
                          street=g((2760, -3940), (2860, -3940), (2866, -3860), (2856, -3820), (2760, -3830)))}
 

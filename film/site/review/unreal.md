@@ -125,7 +125,7 @@ Set the project up as in "How the M5 is set up" above and say what differs on th
 
 **4. The light.** Sun and sky for 21 April 1938 at the hour of each view (`light.sun_at`). Exposure fixed. Five pairs: `gate`, `air`, `oculus`, `stalls`, `print-1936`, and the last of them laid over the photograph as well. The engine's own film look is off for the comparison: compare the light, then the grade.
 
-**5. The walk.** Eye height 1.65 m, about 1.4 m a second, no bobbing head. Kerbs, steps and the spiral stair can be climbed, walls stop you, and nobody falls out of the world. A second way of moving, from the air. Leaves and awnings move a little.
+**5. The walk.** Eye height 1.62 m, about 1.4 m a second, no bobbing head. Kerbs, steps and the spiral stair can be climbed, walls stop you, and nobody falls out of the world. A second way of moving, from the air. Leaves and awnings move a little.
 
 **6. The measurements,** when the page's pictures are done and the chip is free. The four answers above, with the settings and the longest stutter, not only the average. Then a program for the Mac, started once from a clean folder.
 

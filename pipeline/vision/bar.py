@@ -9,7 +9,7 @@ Inferred: the machine's exact shape, which follows the common type and copies no
 
 All of it is drawn into a shops.Store, with the front towards -y, in metres. Coffee of the time ran thin and dark, without the foam that came with the levers.
 """
-from math import cos, pi, radians, sin
+from math import atan2, cos, hypot, pi, radians, sin
 
 import numpy as np
 
@@ -208,8 +208,15 @@ def cup(st, x, y, z, turn=0.0, full=False, over=False, near=False):
     tall = CUP[12][1]
     st.turned(x, y, z, [(r, tall - h) for r, h in CUP[::-1]] if over else eased(CUP) if near else CUP, "china", 1, 112 if near else 44)
     c, s = cos(turn), sin(turn)
-    loop = [(0.0288, 0.0430), (0.0400, 0.0455), (0.0490, 0.0405), (0.0485, 0.0285), (0.0385, 0.0185), (0.0262, 0.0165)]
-    st.rod([(x + r * c, y + r * s, z + (tall - h if over else h)) for r, h in loop], (0.0044, 0.0036, 0.0034, 0.0034, 0.0036, 0.0044), "china", 14)
+    loop = np.array([(0.0288, 0.0430), (0.0400, 0.0455), (0.0490, 0.0405), (0.0485, 0.0285), (0.0385, 0.0185), (0.0262, 0.0165)])
+    size = np.array((0.0044, 0.0036, 0.0034, 0.0034, 0.0036, 0.0044))
+    if near:                                                                # one sweep of clay, thickest where it is luted to the cup
+        p = np.vstack([2 * loop[0] - loop[1], loop, 2 * loop[-1] - loop[-2]])
+        t = np.linspace(0, 1, 9)[:-1]
+        fine = [0.5 * (2 * b + (e - a) * u + (2 * a - 5 * b + 4 * e - d) * u * u + (3 * b - a - 3 * e + d) * u ** 3) for a, b, e, d in zip(p, p[1:], p[2:], p[3:]) for u in t]
+        loop = np.array(fine + [p[-2]])
+        size = np.interp(np.linspace(0, 1, len(loop)), (0, 0.10, 0.25, 0.75, 0.90, 1), (0.0058, 0.0042, 0.0035, 0.0034, 0.0040, 0.0056))
+    st.rod([(x + r * c, y + r * s, z + (tall - h if over else h)) for r, h in loop], size, "china", 28 if near else 14)
     if full == "drunk":                                                     # the last few drops
         st.turned(x, y, z, [(0.0168, 0.0106), (0.0155, 0.0099), (0.0001, 0.0098)], "coffee", 1, 56)
     elif full:
@@ -224,7 +231,7 @@ def saucer(st, x, y, z, near=False):
     st.turned(x, y, z, eased(SAUCER) if near else SAUCER, "china", 1, 112 if near else 52)
 
 
-def spoon(st, x, y, z, turn, tip=0.0, long=0.108, size=1.0, mat=None):
+def spoon(st, x, y, z, turn, tip=0.0, long=0.108, size=1.0, mat=None, roll=0.0):
     """A coffee spoon lying with its bowl at x, y, or standing on it when tip is near a right angle. An egg-shaped bowl, fuller towards the handle, and a handle that
     rises from it, broadens and turns down to a round end. Its rim and its edges are round, as pressed and polished metal is."""
     n, m, deep = 92, 26, 0.0040
@@ -245,6 +252,7 @@ def spoon(st, x, y, z, turn, tip=0.0, long=0.108, size=1.0, mat=None):
     k, t = np.sign(np.cos(w)) * np.abs(np.cos(w)) ** 0.75, np.sign(np.sin(w)) * np.abs(np.sin(w)) ** 0.75
     along, side = np.repeat(a[:, None], m, 1), wide[:, None] * k[None]
     high = up[:, None] - dip[:, None] * (1 - np.abs(k[None]) ** 2.2) + thick[:, None] * t[None]
+    side, high = side * cos(roll) - high * sin(roll), side * sin(roll) + high * cos(roll)
     r, h = along * cos(tip) - high * sin(tip), along * sin(tip) + high * cos(tip)
     v = np.stack([x + size * (r * c - side * s), y + size * (r * s + side * c), z + size * h], -1).reshape(-1, 3)
     f = [(i * m + b, i * m + (b + 1) % m, (i + 1) * m + (b + 1) % m, (i + 1) * m + b) for i in range(n - 1) for b in range(m)]
@@ -261,7 +269,7 @@ def beside(st, x, y, z, turn, hand=1):
 def tumbler(st, x, y, z, over=False):
     """A pressed bar glass with a thick bottom."""
     p = [(0.0001, 0.0), (0.0215, 0.0), (0.0232, 0.0015), (0.0250, 0.020), (0.0312, 0.0900), (0.0305, 0.0912), (0.0296, 0.0900), (0.0238, 0.0220), (0.0205, 0.0125), (0.0001, 0.0110)]
-    st.turned(x, y, z, [(r, 0.0912 - h) for r, h in p[::-1]] if over else p, "glass", 1, 36)
+    st.turned(x, y, z, [(r, 0.0912 - h) for r, h in p[::-1]] if over else p, "tumbler", 1, 72)
 
 
 def sugar(st, x, y, z):
@@ -301,7 +309,10 @@ def service(st, r, x, y, z, room):
         tumbler(st, a + 0.02, y + 0.075, z)
         saucer(st, a + 0.035, y + 0.182, z)
         cup(st, a + 0.035, y + 0.182, z + 0.0058, 2.3, full=True)
-        beside(st, a + 0.035, y + 0.182, z, 1.95)
-        for k in range(7):
-            w = 2 * pi * k / 7 + 0.3
-            spoon(st, a + 0.02 - 0.012 * cos(w), y + 0.075 - 0.012 * sin(w), z + 0.0135, w, radians(76 + 3 * (k % 3)), 0.112)
+        beside(st, a + 0.035, y + 0.182, z, 1.95, -1)
+        # Five spoons in the glass, each with its bowl flat to the wall and its handle on the rim a quarter of the way round, all leaning the one way, so that none goes through another.
+        for k in range(5):
+            w, lean = 2 * pi * k / 5 + 0.3 + r.uniform(-0.05, 0.05), radians(75)
+            p, q = 0.0150 * np.array((cos(w), sin(w))), 0.0281 * np.array((cos(w + lean), sin(w + lean)))
+            d = q - p
+            spoon(st, a + 0.02 + p[0], y + 0.075 + p[1], z + 0.0128, atan2(d[1], d[0]), atan2(0.0905 - 0.0128, hypot(*d)), 0.112, 1.0, None, radians(90))

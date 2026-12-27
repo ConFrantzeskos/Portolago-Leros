@@ -48,20 +48,21 @@ import binocolo
 from kit import Body, Path, arch, casement, disc, ledge, rect, steps
 import life
 import materials as M
+import canon
 
 SITES = {
-    "warehouse-25": dict(site="25", sheet=(0, 0), grid=(2309.292, -4036.575), turn=9.56, level=1.95,
+    "warehouse-25": dict(site="25", **canon.place("warehouse-25"),
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
-    "gonia-26": dict(site="26", sheet=(0, 0), grid=(2272.659, -4068.959), turn=23.73, level=1.592,
+    "gonia-26": dict(site="26", **canon.place("gonia-26"),
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
-    "casarossa-27": dict(site="27", sheet=(0, 0), grid=(2218.985, -4105.149), turn=39.45, level=2.4,
+    "casarossa-27": dict(site="27", **canon.place("casarossa-27"),
                          plot=[(-16, -19), (18, -19), (18, 15), (-16, 15)]),
-    "iceworks-28": dict(site="28", sheet=(0, 0), grid=(2408.932, -3959.155), turn=8.11, level=2.812,
+    "iceworks-28": dict(site="28", **canon.place("iceworks-28"),
                         plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
-    "mattantou-29": dict(site="29", sheet=(0, 0), grid=(2410.583, -3928.769), turn=156.813, level=4.442,
+    "mattantou-29": dict(site="29", **canon.place("mattantou-29"),
                          plot=[(-10, -12), (10, -12), (10, 12), (-10, 12)]),
     # Its floor is the terrace; the ground before the terrace wall is a storey lower.
-    "comandante-16": dict(site="A16", sheet=(0, 0), grid=(2219.05, -4167.95), turn=163.66, level=11.40, sunk=0.22, plot=[(-12.2, -1.6), (11.0, -1.6), (11.0, 1.0), (19.4, 1.0), (19.4, 12.2), (7.6, 12.2), (7.6, 16.4), (-2.0, 16.4), (-2.0, 18.6), (-12.2, 18.6)],
+    "comandante-16": dict(site="A16", **canon.place("comandante-16"), sunk=0.22, plot=[(-12.2, -1.6), (11.0, -1.6), (11.0, 1.0), (19.4, 1.0), (19.4, 12.2), (7.6, 12.2), (7.6, 16.4), (-2.0, 16.4), (-2.0, 18.6), (-12.2, 18.6)],
                           front=[(-17.0, -8.0, 11.0, -1.6, -3.30), (-17.0, -8.0, -10.4, 14.0, -3.30)],
                           # Beyond the terrace the hill comes up to the kitchen's door, and behind the yard to the level of the garden.
                           bank=[[(11.0, -8.0, -3.3), (20.0, -8.0, -2.4), (20.0, 1.4, -0.24), (11.0, 1.4, -0.24)], [(-17.0, 14.0, -3.3), (-12.2, 14.0, -3.3), (-12.2, 20.0, -0.24), (-17.0, 20.0, -0.4)]])}
@@ -82,7 +83,7 @@ VIEWS = {
     "balcony": dict(site="gonia-26", at=(4.8, -14.4, 1.65), to=(-0.2, -6.4, 5.3), lens=42, **AM),
     "shutter": dict(site="gonia-26", at=(5.4, -10.8, 1.65), to=(3.6, -6.4, 2.0), lens=55, **AM),
     "mansion": dict(site="casarossa-27", at=(18.0, -31.0, 1.65), to=(3.2, -7, 4.0), lens=30, **AM),
-    "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -7, 4.6), lens=32, **AM),
+    "mansion-front": dict(site="casarossa-27", at=(1.0, -34.0, 1.65), to=(1.0, -7, 4.6), lens=32, day="1939-03-21", hour=11.9, sky="blue"),
     "porch": dict(site="casarossa-27", at=(12.2, -16.4, 1.65), to=(3.6, -8.0, 2.7), lens=36, **AM),
     "arcade": dict(site="casarossa-27", at=(6.5, -7.6, 1.85), to=(-6.0, -8.05, 1.85), lens=26, stops=0.2, **AM),
     # From the terrace, over the rail to the harbour, with somebody's glasses left standing on it.

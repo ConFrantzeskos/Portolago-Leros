@@ -280,13 +280,25 @@ def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded=
     turn = np.stack([e[1] - e[0], e[2] - e[0], e[3] - e[0]])
     flip = np.linalg.det(turn) * way < 0
     lay = lambda p: (p * grow + (0, 0.06, top)) @ turn + e[0]
+
+    def tucked(p):
+        """What still hangs below the mattress at the corners is pushed in under it, as a nurse does it, before the bed is let go."""
+        p = p.copy()
+        low = np.maximum(0.0, -THICK - 0.012 - p[..., 2])
+        out = np.maximum(np.maximum(np.abs(p[..., 0]) - (w / 2 - 0.02), 0), np.maximum(np.abs(p[..., 1] - n / 2) - (n / 2 - 0.02), 0))
+        side = np.abs(p[..., 0]) - w / 2 > np.abs(p[..., 1] - n / 2) - n / 2
+        inward = low * 0.9 + np.where(low > 0, np.minimum(out, low), 0)
+        p[..., 0] -= np.sign(p[..., 0]) * np.where(side, inward, 0.55 * low)
+        p[..., 1] -= np.sign(p[..., 1] - n / 2) * np.where(side, 0.55 * low, inward)
+        p[..., 2] = np.where(low > 0, -THICK - 0.012 - 0.06 * low, p[..., 2])
+        return p
     for name, mat in (("sheet", sheet), ("blanket", cover)):
         p = _read(f"{size}-{name}-{k}")
         if name == "sheet":
             # The two fell separately, so under the blanket the sheet would come through it here and there. It stops a hand's breadth in.
-            p = _ironed(p, w, n, head=True)[:, : int(np.argmax(p[p.shape[0] // 2, :, 1] > 0.50 + 0.12))]
+            p = tucked(_ironed(p, w, n, head=True))[:, : int(np.argmax(p[p.shape[0] // 2, :, 1] > 0.50 + 0.12))]
         else:
-            p = _ironed(p, w, n)
+            p = tucked(_ironed(p, w, n))
         cloth = p if folded or name == "sheet" else _creased(p, seed)
         _add(b, lay(cloth.reshape(-1, 3)), _quads(*cloth.shape[:2], flip), mat)
     # The sheet turned back over the blanket's edge: the blanket's own first hand's breadths, lifted, with a round fold at the front.
@@ -303,11 +315,16 @@ def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded=
     # Pillows
     f, two = _read("pillow-faces"), wide > 1.2
     for c in ((-0.25, 0.25) if two else (0.0,)):
-        p = _read(f"pillow-{int(rnd.integers(3))}") * (1.0, 1.0, 1.0)
+        # No two pillows alike: turned over left for right or not, plumped a little more or less, and dented where the last head lay.
+        way_ = 1.0 if rnd.random() < 0.5 else -1.0
+        p = _read(f"pillow-{int(rnd.integers(3))}") * (way_ * float(rnd.uniform(0.96, 1.04)), float(rnd.uniform(0.95, 1.05)), float(rnd.uniform(0.88, 1.08)))
+        p = p.copy()
+        dent, off = float(rnd.uniform(0.004, 0.016)), rnd.uniform(-0.07, 0.07, 2)
+        p[:, 2] -= dent * np.exp(-((p[:, 0] - off[0]) / 0.13) ** 2 - ((p[:, 1] - off[1] * 0.5) / 0.09) ** 2) * np.clip(p[:, 2] / 0.06, 0, 1)
         a = radians(float(rnd.uniform(-2.5, 2.5)))
         x = p[:, 0] * cos(a) - p[:, 1] * sin(a) + c * wide + float(rnd.uniform(-0.01, 0.01))
         y = p[:, 0] * sin(a) + p[:, 1] * cos(a) + 0.285
-        _add(b, np.stack([x, y, p[:, 2] + top + 0.006], -1) @ turn + e[0], f if np.linalg.det(turn) > 0 else f[:, ::-1], sheet)
+        _add(b, np.stack([x, y, p[:, 2] + top + 0.006], -1) @ turn + e[0], f if np.linalg.det(turn) * way_ > 0 else f[:, ::-1], sheet)
     if folded:
         spare(b, at, 0, long - 0.27, top + 0.020, wide - 0.14, 0.30, rnd, folded)
 
@@ -338,7 +355,7 @@ def spare(b, at, u, v, z, wide, deep, rnd, mat, layers=6, thick=0.0050):
         c = np.concatenate([line, line[::-1]])
         p = c + (ring - c) * s
         up = np.interp(np.r_[lay, lay[::-1]], np.arange(layers + 1), np.arange(layers + 1)) / layers
-        sag = (0.0035 * np.sin(x * 7 + wave[0] + p[:, 0] * 9) + 0.002 * np.sin(x * 15 + wave[1]) - 0.004 * np.cos(x * 9 + wave[2]) ** 2) * (0.3 + up) - 0.018 * up * max(0, abs(x) / (wide / 2) - 0.80)
+        sag = (0.0035 * np.sin(x * 7 + wave[0] + p[:, 0] * 9) + 0.002 * np.sin(x * 15 + wave[1]) - 0.004 * np.cos(x * 9 + wave[2]) ** 2) * (0.3 + up) - 0.034 * up * max(0, abs(x) / (wide / 2) - 0.62) ** 1.3 + 0.0045 * up * np.sin(p[:, 0] * 24 + 5 * x + wave[3]) * np.cos(x * 6 + wave[1])
         near = max(0.0, abs(x) / (wide / 2) - 0.70) / 0.30
         ends = np.interp(np.r_[lay, lay[::-1]], np.arange(layers + 1), slip[int(x > 0)]) * near ** 2 * (1 if x > 0 else -1)
         row = []
