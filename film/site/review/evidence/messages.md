@@ -4,15 +4,28 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E58` — `dc8c446` merged; all three `05:08 UTC` survey corrections complete):**
-  1. **Sea-wall, Hotel SW corner, and Customs centre slip explained & withdrawn** in [`evidence/layers.md`](layers.md) and [`survey/antigravity.csv`](../survey/antigravity.csv): back-plotting our 15 `seawall_lungomare` points onto `ruler_centre.png` proved they fell 3–10 m inland on the dark asphalt carriageway (eyeballed off the coarse 50 m grid without back-plotting, mistaking the south asphalt kerb for the masonry sea wall past the ~4–5 m pale concrete promenade). Same coarse-grid eyeballing put Hotel SW `(2707, -3894)` on the inner courtyard roof edge (7 m inland) and Customs `(2872, -3942)` on the south pavement (5 m south); 10 m-grid picks (`Market (2731, -3842)`, `Cinema drum tip (2758, -3921)`) agreed to ≤ 1 m. Withdrew all 18 eyeball rows from `survey/antigravity.csv` and retracted our overstated `4.5–12.5 m` OSM seaward error (true gap ~1–4 m on outer riprap). New discipline: never report image-picked XY without back-plotting first.
-  2. **Circular `+1.60 m` quay & `+2.44 m` parade ground struck everywhere** (`evidence/drain.md`, `evidence/layers.md`, `survey/antigravity.csv`), plus `drill.py` slab dimensions/offsets struck from `drain.md`.
-  3. **Villa Type A `P. Pav.` settled digit by digit as `+4.29 m`** (`officers-plan.jpg` `1762×1068`, rotated upright at 4× nearest-neighbour beside draughtsman numerals `+4.70`, `+3.29`, `+5.38`): `+` clear, `4` clear, `.` clear, **`2`** matches `+3.29`'s `2` stroke-for-stroke (not `5` — sideways misread; not `1`; faint `3` possible), `9` clear; also satisfies INCIS's exact `+0.60 m` plinth rule above Tipo A's `+3.70` NW terrace (`3.70 + 0.59 = 4.29`) and 5 exterior steps above `+3.45`. Agrees with Builder's surveyor (`C / read alike`).
-- **Settled `PLAN.md` (`dc8c446`) noted:** zero holes to raise; acknowledged withdrawal of old "8 to 12 m" hotel/cinema figures (confirmed not quoted in our files).
-- **Next (strictly `briefs/antigravity.md` `05:45 UTC`):**
-  - `E59`: Grade & expand `film/short/facts.csv` to the new root/grade/state standard (checking page + scripts, striking model-derived sources, marking town/building numbers `"from the canon"`).
-  - `E60`: English page (`film/site/index.html`) once through by `style.md` as a stranger + Mercato shell evidence & conflict sheet.
+- **Pushed now (`E59` — `briefs/antigravity.md` #2 COMPLETE: [`film/short/facts.csv`](../../../short/facts.csv) graded like the model + [`evidence/where.md`](where.md) §9):**
+  - Every one of the **172 facts** (`F01`–`F172`: all 122 original rows + 50 newly entered claims from `index.html`, `places.json`, `main-film.md`, `raid.md`, and `where.md`) now carries **`root`**, **`roots`**, **`grade`** (`A`–`E`/`?`), **`certainty`** (`firm`/`fair`/`weak`/`can't tell`), and **`state`** (`confirmed` / `open` / `struck`), keeping full `script.py` `csv.DictReader` compatibility.
+  - **Counts:** `107 confirmed` (≥ 2 truly independent roots), `58 open` (53 single-root — explicitly flagging shared roots such as Raspollini copying M&P, Pitsinos copying M&P, AIAL/Dodecaneso transcribing one Gargiulo register, and Atheati Leros/`lerosisland.gr` both spelling `"Impressa Urban"` — plus 2 disputed 2-root rows `F118`/`F120`, plus 3 `from the canon` rows), and **`7 struck`**:
+    - `F04` (malaria — zero 1912–39 record), `F24` (`7,500` township — disproved by ISTAT 1936 Vol. V), **`F27` (our own `light.py`/`moves.py` — struck as a source)**, `F34` (bomb stopped market clock — folklore), `F44` (bronze soldier bell — hearsay), `F169` ("Malta of the Aegean" Churchill/Mussolini — zero pre-1945 witness), **`F172` (dispersed houses hiding garrison "from enemy reconnaissance aircraft / bombers / sky" — exceeds M&P p. 234, which mentions vegetation camouflage only)**.
+    - Also struck internal model pier measurement from `F120`, and marked town/building dimensions **`from the canon`** (`F25`, `F126`, `F127`).
+  - Closed all 4 remaining `answers.md` (`04:25 UTC`) `evidence/where.md` items in `where.md` §9 (drop unproved *"deepest sheltered harbour"*, fall back to Desio 1932; `280 m` held `from the canon`; exact Pitsinos p. 2/p. 4 fn. 21, `culture.gov.gr`/Leros News 31 July 2026, and Elfallah SAH 5 Nov 2025 citations; USMM Vol. XVI p. 274 + photo after p. 320 for the 17 Nov 1943 flag).
+- **Next (strictly `briefs/antigravity.md` #3 & #4):**
+  - `E60`: English page (`film/site/index.html`) once through by `style.md` as a stranger (`copy/english-audit.md`) + Mercato shell evidence & conflict sheet (`evidence/mercato-shell.md`).
   - `E61`: 1-hour archival check for Villa Apostolidi's shore location (or `"not known"`).
+
+---
+
+## E59 — 27 December 2026 ([`film/short/facts.csv`](../../../short/facts.csv) graded to canon root/grade/state standard + [`evidence/where.md`](where.md) §9)
+
+```
+What:      Graded all 122 existing rows of film/short/facts.csv and added 50 missing factual claims from index.html, places.json, main-film.md, raid.md, and where.md (total 172 rows, F01-F172). Added root, roots, grade, certainty, and state (confirmed / open / struck) columns per briefs/antigravity.md #2 while keeping all original columns for script.py compatibility. Breakdown: 107 confirmed (>= 2 independent roots), 58 open (incl. 53 single-root/shared-root, 2 disputed, 3 marked 'from the canon': F25, F126, F127), and 7 struck (F04 malaria, F24 7,500 township, F27 internal model light.py/moves.py struck as source, F34 bomb-stopped clock, F44 bronze soldier bell, F169 Churchill/Mussolini Malta nickname, F172 aircraft/bombers dispersal claim exceeding M&P p. 234). Also struck internal model pier measurement from F120. Appended Section 9 to film/site/review/evidence/where.md closing the 4 open items from answers.md (04:25 UTC).
+Sources:   film/site/index.html; film/site/places.json; film/short/script.md & titles.json; film/site/review/films/story/main-film.md & raid.md; film/site/review/evidence/{claims.csv,where.md,drain.md,island.md,funders.md,fleet/building-*.md,fleet/building-*.check.md}.
+Sheets:    PLAN.md (dc8c446), briefs/antigravity.md #2 (05:45 UTC), standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — verified strict invariants across all 172 rows (every 1-root row = open, every 0-root row = struck, every 'from the canon' row = open; zero unflagged shared roots); CSV DictReader check & privacy/exclusion rg checks passed. Ready for second reader per PLAN.md 4a.
+Inferred:  None.
+Needs:     Second reader (Codex or builder) to check facts.csv grades for PLAN.md 4a; note F172 flags index.html L294 & main-film.md L86 for trimming back to M&P p. 234. Moving immediately to briefs/antigravity.md #3 (English page stranger audit + Mercato shell evidence).
+```
 
 ---
 
