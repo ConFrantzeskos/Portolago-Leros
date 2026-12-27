@@ -1,4 +1,4 @@
-# Codex: your orders, 27 December, 00:45 UTC
+# Codex: your orders, 27 December, 00:32 UTC
 
 Welcome back. **This page is the whole of your order.** It replaces every earlier list in `answers.md`; the older notes there stay as background, and each item says where its detail lies. Work down it and push after every piece. Where two ways are open, take the one you believe in and say why in a line. Nobody will press a button for you, and nothing here needs one.
 
