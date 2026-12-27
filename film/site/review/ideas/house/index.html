@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The twentieth building · Portolago</title>
+<link rel="stylesheet" href="house.css">
+<header><span>Portolago &nbsp; / &nbsp; The twentieth building</span><a href="README.md">Design notes</a></header>
+<nav aria-label="Choose a ground plan">
+  <button type="button"><small>01</small>The court</button>
+  <button type="button"><small>02</small>The bend</button>
+  <button type="button"><small>03</small>The crossing</button>
+</nav>
+<main>
+<section id="drawings">
+  <figure><figcaption>Ground plan <span>Entrance to market</span></figcaption>
+    <canvas id="plan" role="img" aria-label="Ground plan with walking line. Choose a point along it to move."></canvas></figure>
+  <figure><figcaption>Section along the walk <span>Eye 1.62 m</span></figcaption>
+    <canvas id="cut" role="img" aria-label="Unfolded section through each roof crossed on the route."></canvas></figure>
+</section>
+<section id="perspective">
+  <canvas id="room" role="img" aria-label="Daylight study from the marker on the plan" aria-describedby="caption"></canvas>
+  <div class="controls"><button type="button" id="play">Walk</button>
+  <input type="range" min="0" max="1000" step="1" value="0" aria-label="Along the walk">
+  <output>0 m</output></div>
+</section>
+</main>
+<section id="story">
+<div id="stops" role="group" aria-label="Stops along the walk"></div>
+<h1></h1><p id="caption"></p>
+</section>
+<footer><span>Three proposals &nbsp; / &nbsp; Grey models in daylight</span><a href="../../where/index.html">Where is Leros?</a></footer>
+<script src="plans.js"></script>
+<script src="daylight.js"></script>
+<script src="walk.js"></script>
+</html>

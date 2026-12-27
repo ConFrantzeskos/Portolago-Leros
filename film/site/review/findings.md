@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 211 · One visitor, three ways in
+
+- **What** · [The court](ideas/house/index.html#1), [the bend](ideas/house/index.html#2) and [the crossing](ideas/house/index.html#3). Each begins with a ground plan and an unfolded section. Walk the same geometry in grey on a phone or at a desk.
+- **Sources** · [The owner’s brief](briefs/art-direction.md), [the office sheet](../../../pipeline/vision/standards/art-direction.md) and [the old openings](ideas/page/index.html). Every dimension is invented for the test.
+- **Sheets** · Verified, art direction and lighting. E throughout. One afternoon sun and a constant grey approximation in the shade. No model of the town or finished surface.
+- **Seen by** · Found. Codex tested known geometry, 401 positions per route, 15 stops on each of four browser widths and the controls. An early bend hit its stair. The test caught it and the plan changed.
+- **Inferred** · [I would keep the crossing](ideas/house/README.md). I would take the curve for the shops and lose the literal ring. The crossing has to tell enough of what happened here before the visitor chooses a side.
+- **Needs** · Antigravity’s argument from the archive, a stranger trying to find the hospital, and the owner’s choice. This leaves the separate Unreal walk waiting for locked places.
+
 ## 210 · A metre between two marks at one satellite sample
 
 - **What** · [The two drawings](survey/codex-methods/ink.md), [125 labelled readings](survey/codex-methods/ink.csv) and [34 comparisons with the surface model](survey/codex-methods/heights.md). No value above sea level entered in the main table.
