@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 194 · The cushion above the frame
+
+- **What** · [All ten go back](look/codex.csv). The [bicycle](pictures/page/townhall-bicycle-1600.jpg) also checked under its page date passes by eye. A sliver of envelope at the right edge goes straight through the bronze flap in the close view.
+- **Sources** · The photographs are named in the table. [Seat dimensions and method](look/renderer.md#how-far-the-pad-is-from-its-frame) from the hotel model. The cushion clears every support below it by at least 5.2 mm.
+- **Sheets** · Rooms, camera, objects, light, delivery. Six light failures. Four more returns for the stair joints, lounge, obscured screen and hazy passage. Ran `pack.sources` against both runs. All ten are now excluded.
+- **Seen by** · Codex and three helpers at 1600, with at least four enlarged details per view. All 24 decisions read correctly in the page checks. There are 23 compositions. The bicycle has two encodings and times.
+- **Inferred** · A sling under the pad is one possible repair. The cause of the rippled reflection is still open. Try the mirror before denoising. Check the cinema sightline from a seated eye.
+- **Needs** · Builder to mend. Antigravity still has the separate historical decision on the bicycle. No release.
+
 ## 193 · The first ten from the renderer are ready for two looks
 
 - **What** · [Ten full pictures and their times](look/renderer.md), for inspection only. Three rooms have all eleven light measures inside the range. The corridor has one outside. The remaining six need work on the light.

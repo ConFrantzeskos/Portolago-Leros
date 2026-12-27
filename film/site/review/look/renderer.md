@@ -24,3 +24,21 @@ Each is 1600 × 900, quality 85, from the renderer’s linear source through the
 The [page copy](../pictures/page/townhall-bicycle-1600.jpg) uses **2026-12-26T20:06:10+00:00**. The [first copy](townhall-bicycle.jpg) came with 2026-12-27T00:53+00:00. They have different encodings and different review times. Check both against the copy being used.
 
 The town hall comes from the older build. Check the stair against the wall and the grain of the rail. For the film and dusk views, keep the image at its actual hour. The last two date-eligible frames, `story-bay` and `story-promenade`, have six and nine light misses respectively at source size and wait for the following batch.
+
+## After looking at the ten
+
+All ten go back. See [the individual readings](codex.csv). The four that cleared the light check still have a visible fault. Look at the red seat in the [salone](hotel-salone.jpg) at 48% across and 76% down, just above the metal bar. A strip of patterned floor continues under the cushion. The reflection over the mantel also needs attention.
+
+### How far the pad is from its frame
+
+I checked the 128 faces of the seat from [the builder’s chair](../../../../pipeline/vision/hotel.py) in the chair’s own coordinates. The model uses metres. The rail slopes down towards the back. Take the reference plane through the centre of its back end, with height `0.315 + 0.115 × (v + 0.28)`. Project the pad vertices and the two ends of each support onto the normal to that plane. Allow the full 12.5 mm radius above every tube centre. The smallest remaining clearances, rounded down, are
+
+| Support under the pad | At least |
+| --- | --- |
+| Each long side | 7.3 mm |
+| Front crossbar | 7.5 mm |
+| Rear crossbar | 5.2 mm |
+
+These are lower bounds on separation from those four bars. The separate outer loops are more than 40 mm clear to either side. There is no sling or pan between the rails. Fit one to take the weight and check the point where the back joins it. Keep the light along the arm. A [photograph of a cantilever seat](https://patinaberlin.de/products/thonet-s33) shows how clearly an attachment can read.
+
+The page bicycle passes the photographic look at the time used by the page. Its rear contact is outside the frame. A sliver at the right edge becomes a clear fault in [the letter close-up](townhall-letters.jpg). Raise the hinged flap until the lip bears on the paper.
