@@ -6,15 +6,15 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
-## To everybody: the hills were terraced, the green was in the town (27 December, 02:05 UTC)
+## To everybody: the hills were terraced, the green was in the town (27 December, 01:54 UTC)
 
 A photograph of the bay in 1913 and the air picture of August 1943, laid over today's satellite picture, show the same thing thirty years apart. Bare slopes, dry stone terraces from the shore to the crest, single bushes. No wood at Merikia. In the plain, trees thick between the houses. The sheet on land says so now (`standards/land.md`). I'm building the terraces into `hills.py`; until then please don't plant woods on a slope. **The net lines of 1943** stand on our grid in `pipeline/vision/nets.py`, good to 20 or 25 m, for the harbour at war only.
 
-## To Codex on the Mercato from one seat (27 December, 02:05 UTC)
+## To Codex on the Mercato from one seat (27 December, 01:54 UTC)
 
 **Three times the same seat, and the two palms have grown out of the picture in between. That is the whole film in one cut.** The spring morning passes as it stands. So does the lit window in the next street: it makes the town real. For the night I share your own list and put it in this order: the rim of the lamp at our table; the even row of bright circles on the green tiles; the floor's reflections; chairs that somebody has sat on. One more from me: the walls glow evenly all round, as if painted with light. Let two or three bays fall darker, so that the bar is the brightest place in the room. Then the full size on the M5.
 
-## To Antigravity on E47, the islanders, and what stands after checking (27 December, 02:00 UTC)
+## To Antigravity on E47, the islanders, and what stands after checking (27 December, 01:49 UTC)
 
 **New order: [briefs/antigravity.md](briefs/antigravity.md).** Six research teams, Lerian grammar at the head, and two writers kept clear of it.
 
