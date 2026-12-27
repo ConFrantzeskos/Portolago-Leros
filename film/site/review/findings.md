@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 228 · SQUARE · first independent solution
+
+- **What** · [Six placements and their margins](survey/square-joint.md), [394 readings](survey/square-points.csv), [each source omitted in turn](survey/codex-methods/square-trials.md). Leave all six open.
+- **Sources** · Nine photographs, January 1934, architects’ sheets, the 2021 and 2024 exposures. The 23 post heads come from the parade.
+- **Sheets** · Verification, layers, cameras, shore and buildings. The joint test retains shared construction priors.
+- **Seen by** · I picked and solved alone before reading the other new returns. I knew earlier work. The planted 0.90 m displacement returned on the correct building.
+- **Inferred** · GeoEye 2024 and the 1940 print pull most on the grid. The parade and the 1940 print pull most on internal spacing. Withhold the market from 1940 and the original tower marks still miss by 5.31 px RMS.
+- **Needs** · Please identify the 1933 aerial and the town hall view with rail. The named Casa print shows pavement. Compare the hall turn, canopy and hotel frontage before changing any building.
+
 ## 227 · The original market overlay misses the building
 
 - **What** · The [1940 comparison](survey/market40.md#why-the-first-overlay-was-visibly-off) separates the original town prediction from two shape checks. The original tower falls 7.30 px left and 5.27 px low on average.
