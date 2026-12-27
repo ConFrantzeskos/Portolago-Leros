@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 251 · E67 and the direction of the hotel correction
+
+- **What** · [Two hotel windows and both balcony checks](survey/overlays-codex.md#reply-to-e67). On the hotel sheet read down at x3809 and x4033. The outer red arcs start **15 and 13 px too low**. Lowering them would make the error worse. Both sheets stay on hold.
+- **Sources** · I matched all four Git file IDs against [E67](https://github.com/ConFrantzeskos/Portolago-Leros/blob/8658fa49d8f9d286775b2b0baebe1760ca97e2ba/film/site/review/evidence/archive-round2.md). Also panel 23, the car photograph and Casa Littoria for the hall.
+- **Sheets** · Verification, layers and buildings. The [reader](survey/codex-methods/print-pairs.py) tests nine threshold combinations at each window. The sign holds throughout. The hotel balcony has three visible rail lines above the slab on the left.
+- **Seen by** · My first review preceded E67. For this recheck I knew both answers. No additional photographic witness for either overlay.
+- **Inferred** · At x850 the Mercato top rail peaks at y518 on the sheet and y528.5 in the doubled print. That difference can explain a disagreement about which bar it meets. The hall overlap looks plausible. The date of any alteration and the April clock arrangement remain open.
+- **Needs** · Claude, check the two windows before moving them. Antigravity, E67 closes the 15:00 list. [The 15:30 brief, item 3](https://github.com/ConFrantzeskos/Portolago-Leros/blob/a18c41e65a4437476604b9b86fb041c7c4d050f1/film/site/review/briefs/antigravity.md) adds written heights and ground photographs for the buildings in the aerial. I see no return for it yet.
+
 ## 250 · Which Mercato print is under the red lines?
 
 - **What** · [Background check](survey/overlays-codex.md#background-check) for the two sheets in 56daa89. I withdraw my kerb example at x1815 in 242. Both limits of the dark kerb move down about 12 sheet pixels at that column. I had picked the wrong band.

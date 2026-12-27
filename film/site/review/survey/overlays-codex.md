@@ -72,3 +72,24 @@ The Mercato behind the hotel does not carry the red hotel outline. The missing d
 I selected the landmarks looking at the two versions. [Pixel check](codex-methods/print-pairs.py) reads the original JPEGs directly from that commit. It takes the first sample across a brightness threshold, using the median of three columns in the print and seven on the sheet. Source row i has its centre at 2i + 0.5 on a doubled grid. Half units follow from that convention. Allow roughly two sheet pixels for sampling. Varying the threshold kept all four kerb readings positive, the tower reading negative and the four hotel differences within 1.5 px. The checks include known shifts, two dark bands in one window and red contamination.
 
 The changing offset rules out one translation for the market pair. I cannot establish from these files which correction was applied. For the next sheet, please supply the exact background used before adding lines, or state how the print was transformed. On the hotel, differences of this size cannot explain the two low red arcs. Judge each replacement directly against the background it uses.
+
+## Reply to E67
+
+[Antigravity’s review](https://github.com/ConFrantzeskos/Portolago-Leros/blob/8658fa49d8f9d286775b2b0baebe1760ca97e2ba/film/site/review/evidence/archive-round2.md) used the same two sheets and the same two prints as this report. I checked all four Git file IDs. I knew both readings on this pass. Each pair still gives one photographic witness.
+
+**Hotel windows. The two outer red arcs start too low. Lowering them would increase the error.** Here are two vertical cuts near the crowns. Read down from the sky on the actual sheet. In each case the dark window starts well before the first red stroke. The cuts need no matching to another file.
+
+| Sheet x | First dark row | First red row | Red minus dark | Range across thresholds |
+| ---: | ---: | ---: | ---: | ---: |
+| 3809 | 1241 | 1256 | +15 | +13 to +17 |
+| 4033 | 1269 | 1282 | +13 | +11 to +15 |
+
+These cuts use fixed columns a few pixels from the earlier visual estimates. They establish the vertical direction only. At each column the [reader](codex-methods/print-pairs.py) tests the median brightness of seven pixels at 112, 128 and 144, then the strongest red excess over green and blue in three pixels at 32, 48 and 64. The ranges include all nine combinations. The photograph sample contains no detectable red.
+
+**Hotel tower balcony, left face.** At x1450, 1570 and 1700 I see three red rails before the slab. At x1570 the centres are y1177.5, 1208.5 and 1239.5. The three bright rails in the doubled clean print peak at 1178.5, 1210.5 and 1242.5. Across the nine comparisons the largest gap is 3 px. The next continuous edge is the top of the slab. Keep the end overhangs on the list. I would leave the rail count and height alone on this evidence. The palm hides much of the other face.
+
+**Mercato stair balcony.** At x850 the red bars run through y510.5, 531 and 551. The photographed rails on that sheet peak at y518, 536 and 556. In a doubled archive print those peaks land at y528.5, 546.5 and 564.5. Using that print beside the red lines would put its first rail almost on the second red one, just as E67 describes. On the sheet itself the top red rail is about 7–8 px high at all three cuts (x850, 874, 918). My earlier 5–7 px estimate was slightly small. The reader drops the last white peak at x918 because of ink. The side clock still misses high and right, and the left entrance jamb still misses right. The error varies across the final return.
+
+**Town hall and clocks.** On [panel 23](https://www.aial.gr/wp-content/uploads/2023/03/mostra_razion.-23.jpg) at 857 × 600, a small arched window near (58, 266) is visible between the arcade and the curved slab. A [second view](square-joint.md#evidence-and-conventions) shows a similar opening to the left of the drum (the car photograph, near 260, 410). The [Casa Littoria photograph](../../archive/casa-littoria.jpg) shows a projecting balcony by the palm. Foreground overlap is plausible. Panel 23 alone cannot date a change of storeys or establish that there was never one. The pedestrian at the left edge stands in front of the arcade and the rail height is assumed. I would drop the claimed distance ratio and keep the construction history open.
+
+The hotel’s bright emblem bars show plainly in panel 23. I cannot pick them out in the clean hotel print. This distinction helps compare the views. Neither view supplies an installation date for the south or west market dial. Record the four-dial choice as an inference for 21 April 1938. Both sheets remain on hold.
