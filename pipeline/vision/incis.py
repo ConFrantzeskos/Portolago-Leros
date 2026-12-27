@@ -19,6 +19,7 @@ import kit
 import materials as M
 import rooms as bright
 import tavola
+from mathutils import Vector
 from kit import Path, disc, rect
 
 
@@ -64,6 +65,7 @@ def palette():
         strap=M.paint("Shutter strap", "a59a80", 0.9), dark=M.paint("Key hole", "0c0b0a", 0.9), bakelite=M.paint("Brown bakelite", "2a1710", 0.20),
         spread_a=bedding.cotton("Bedspread blue", "8d9ca6"), spread_b=bedding.cotton("Bedspread straw", "c9b078"), spread_c=bedding.cotton("Bedspread rose", "b98a78"),
         line=M.paint("Painted line", "8b6f58", 0.8), silver=M.paint("Mirror glass", "eef0ee", 0.0, 1.0), towel_w=M.paint("Towel", "e9e4d6", 0.95),
+        brush_a=M.paint("Amber celluloid", "8f4a1c", 0.20), brush_b=M.paint("Ivory celluloid", "e3d6b8", 0.24), bristle=M.paint("Bristle", "e8dcc0", 0.7),
     )
 
 
@@ -233,13 +235,13 @@ def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, ha
         f.block(path, a - 0.014, c + 0.014, top + 0.2619, top + 0.284, face, face - 0.172, "door")
         f.panel(path, ring(box(a + 0.03, top + 0.018, c - 0.03, top + 0.232), 0.024), face - 0.1545, face - 0.166, "door", "door", "door", "door")
         e = s + strap * (w / 2 + 0.085)                                                        # the strap leaves the box and winds into a plate at the height of the hand
-        low = min(z - 0.25, 1.62)
+        low = z + 0.05 if z < 1.80 else 1.62                                                    # a metre above the floor: behind the curtain, at an ordinary window
         f.block(path, e - 0.0105, e + 0.0105, low + 0.10, top - 0.011, face - 0.0145, face - 0.0165, "strap")
         plate = unary_union([rect(e, low - 0.055, 0.046, 0.17), Point(e, low + 0.115).buffer(0.023, 10), Point(e, low - 0.055).buffer(0.023, 10)])
-        f.panel(path, plate, face, face - 0.0035, "steel", "steel", "steel", "steel")
-        f.panel(path, rect(e, low + 0.055, 0.028, 0.050), face - 0.0034, face - 0.0150, "steel", "steel", "steel", "steel")
+        f.panel(path, plate, face, face - 0.0035, "brass", "brass", "brass", "brass")          # brass, like the rod and the bolts: it catches the light and explains itself
+        f.panel(path, rect(e, low + 0.055, 0.028, 0.050), face - 0.0034, face - 0.0150, "brass", "brass", "brass", "brass")
         for q in (-0.062, 0.122):
-            f.panel(path, disc(e, low + q, 0.0042, 10), face - 0.0034, face - 0.0050, "brass", "brass", "brass", "brass")
+            f.panel(path, disc(e, low + q, 0.0042, 10), face - 0.0034, face - 0.0050, "steel", "steel", "steel", "steel")
     for q in bolts:
         bolt(h, path, q, z + 0.05, high - 0.10, glass - 0.0215)
     if curtain == "none":
@@ -254,9 +256,9 @@ def gear(h, run, s, z, w, high, bolts=(), curtain="pair", strap=1, box_=True, ha
         h.fine.tube([tuple(path.map(q - 0.05 * k, rod, d)), tuple(path.map(q - 0.05 * k, rod, face - (0.15 if box_ else 0.0)))], 0.006, "brass", 10)
     each = (c - a) * share
     if curtain in ("pair", "left"):
-        h.portiere(path, a + 0.03, a + 0.03 + each, z - drop, rod, d, folds, 0.034, mat)
+        h.portiere(path, a + 0.03, a + 0.03 + each, z - drop, rod, d, folds, 0.034, mat, rod_radius=0.0095)
     if curtain in ("pair", "right"):
-        h.portiere(path, c - 0.03 - each * 0.93, c - 0.03, z - drop - 0.004, rod, d, folds, 0.034, mat)
+        h.portiere(path, c - 0.03 - each * 0.93, c - 0.03, z - drop - 0.004, rod, d, folds, 0.034, mat, rod_radius=0.0095)
 
 
 # Rooms ------------------------------------------------------------------------
@@ -377,8 +379,9 @@ def range_(h, x, y, z, turn=0.0, w=1.15, deep=0.80, ceiling=3.40, mirror=False):
             b.panel(front, disc(0.18 + 0.04 * k, 0.225, 0.0065, 12), 0.0205, 0.014, "dark", "dark", "dark", "dark")
     # The hood: a rendered funnel on a terrazzo shelf, drawn in to a flue that goes up through the roof
     with put(h.inner, x, y, z, turn, mirror) as b:
-        low, neck, u0, u1, v1 = 1.62, 2.55, -w / 2, w / 2 + 0.06, deep + 0.03
-        b.slab(box(u0, 0.0, u1 + 0.02, v1 + 0.02).difference(box(u0 + 0.10, 0.10, u1 - 0.10, v1 - 0.10)), low, low + 0.055, "counter")
+        low, neck, u0, u1, v1 = 1.62, 2.55, -w / 2, w / 2 + 0.06, deep - 0.07
+        # Keep the slab at its old edge. Leave 120 mm of shelf in front of the plaster.
+        b.slab(box(u0, 0.0, u1 + 0.02, v1 + 0.12).difference(box(u0 + 0.10, 0.10, u1 - 0.10, v1 - 0.10)), low, low + 0.055, "counter")
         a = [(u0, 0.0), (u1, 0.0), (u1, v1), (u0, v1)]
         c = [(u0, 0.0), (u0 + 0.52, 0.0), (u0 + 0.52, 0.36), (u0, 0.36)]
         for i in range(4):
@@ -389,9 +392,9 @@ def range_(h, x, y, z, turn=0.0, w=1.15, deep=0.80, ceiling=3.40, mirror=False):
         b.slab(box(u0, 0.0, u0 + 0.52, 0.36), neck - 0.001, ceiling + 0.01, "inside")
     # On the shelf of the hood, and on the range
     with put(h.fine, x, y, z, turn, mirror) as b:
-        s = 1.62 + 0.0555
+        s = low + 0.055
         for u, (r, tall), look in ((-0.40, (0.048, 0.165), "enamel"), (-0.27, (0.043, 0.140), "enamel"), (-0.15, (0.038, 0.115), "enamel")):
-            jar(b, u, deep + 0.005, s, r, tall, look)
+            jar(b, u, v1 + 0.060, s, r, tall, look)
         coffee(b, 0.20, 0.54, t)
         saucepan(b, -0.20, 0.42, t, 0.125, 0.135, "enamel", lid=True, ears=True)
 
@@ -637,6 +640,30 @@ def basin(h, x, y, z, turn=135.0, size=0.48):
             b.turned(u, v, [(0.0105, top - 0.225), (0.0125, top - 0.215), (0.0125, top - 0.195), (0.0105, top - 0.185)], "steel", 18)
 
 
+def toothbrush(body, foot, head, face, look):
+    """A toothbrush of the 1930s, standing: a flat waisted handle and three rows of tufts of pale bristle, which look towards face."""
+    a, b = Vector(foot), Vector(head)
+    way = (b - a).normalized()
+    front = Vector(face)
+    front = (front - way * front.dot(way)).normalized()
+    side, long = way.cross(front), (b - a).length
+    shape = [(0.0, 0.0030, 0.0014), (0.012, 0.0052, 0.0021), (0.12, 0.0058, 0.0024), (0.42, 0.0050, 0.0023), (0.62, 0.0034, 0.0022), (0.735, 0.0030, 0.0022),
+             (0.79, 0.0050, 0.0021), (0.86, 0.0058, 0.0021), (0.95, 0.0054, 0.0020), (0.985, 0.0040, 0.0017), (1.0, 0.0018, 0.0010)]
+    shape = [tuple(p + (q - p) * k / 3 for p, q in zip(u, v)) for u, v in zip(shape, shape[1:]) for k in range(3)] + [shape[-1]]
+    n = 16
+    rings = [[a + way * (t * long) + side * (w * cos(2 * pi * k / n)) + front * (d * sin(2 * pi * k / n)) for k in range(n)] for t, w, d in shape]
+    for p, q in zip(rings, rings[1:]):
+        for k in range(n):
+            body.face([p[k], p[(k + 1) % n], q[(k + 1) % n], q[k]], look)
+    body.face(rings[0][::-1], look)
+    body.face(rings[-1], look)
+    for i in range(11):
+        for j in (-1, 0, 1):
+            root = a + way * (long * (0.805 + 0.0165 * i)) + side * (0.0032 * j) + front * 0.0018
+            tip = root + front * (0.0098 - 0.0006 * abs(j)) + side * (0.0005 * j + 0.0003 * sin(3.7 * i + j)) + way * (0.0005 * sin(2.3 * i + 1.7 * j))
+            body.tube([root, tip], 0.00125, "bristle", 8)
+
+
 def over_basin(h, path, s, z):
     """What hangs over the basin: a round mirror on two clips, a glass shelf with a tumbler and brushes, and a half-globe lamp on a wall plate."""
     f = h.fine
@@ -648,8 +675,8 @@ def over_basin(h, path, s, z):
         f.tube([tuple(path.map(s + e, z + 0.880, 0.0)), tuple(path.map(s + e, z + 0.880, 0.100)), tuple(path.map(s + e, z + 0.896, 0.112))], 0.0052, "steel", 12)
     p = path.map(s - 0.10, 0, 0.060)
     h.panes.turned(p.x, p.y, [(0, z + 0.893), (0.030, z + 0.893), (0.034, z + 0.985), (0.0315, z + 0.985), (0.028, z + 0.900), (0, z + 0.899)], "glass", 36)
-    for k, look in enumerate(("bakelite", "walnut")):
-        f.tube([(p.x - 0.008, p.y + 0.01 * k, z + 0.903), (p.x + 0.022 - 0.03 * k, p.y + 0.018 - 0.03 * k, z + 1.045)], 0.0036, look, 8)
+    toothbrush(f, (p.x - 0.012, p.y + 0.008, z + 0.9025), (p.x + 0.031, p.y + 0.017, z + 1.052), (0.35, -0.94, 0), "brush_a")
+    toothbrush(f, (p.x + 0.010, p.y - 0.010, z + 0.9025), (p.x - 0.036, p.y - 0.006, z + 1.049), (-0.55, -0.83, 0), "brush_b")
     q = path.map(s + 0.11, 0, 0.060)
     f.turned(q.x, q.y, soft([(0, z + 0.893), (0.034, z + 0.893), (0.043, z + 0.906), (0.040, z + 0.915), (0.034, z + 0.908), (0, z + 0.904)]), "glaze", 36)
     f.turned(q.x, q.y, soft([(0, z + 0.905), (0.026, z + 0.906), (0.029, z + 0.913), (0.022, z + 0.921), (0, z + 0.923)]), "soap", 28)

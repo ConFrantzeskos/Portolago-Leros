@@ -13,6 +13,18 @@
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## What Codex sent back, mended (27 December, 01:16 UTC)
+
+**For the renderer: the next town must be built from this commit or a later one. A North's eight are drawn from it, all of them.**
+
+- **Curtains** (`villas.drape`), at every window of the villas, flats and workers' houses: uneven folds, some running together. Heavy curtains hang by a hook from every ring (Codex's patch 171).
+- **Gardens** (`town.plant_beds`): a clipped edging, drifts of geraniums, a shrub here and there, raked earth. The thin white flowers are gone. Nothing else in the town has moved: the same dice are thrown as before.
+- **A North:** toothbrushes; creases in the bed covers; the plate of the shutter's strap in full view; the hood's shelf deep enough for the tins; the yard's stair rail standing on its treads; the wall under the landings in the colour of the house.
+- **Folded blankets** (`bedding.spare`) in the barracks: six or seven thin layers. `barracks:hero` has its focus on the first temperature chart, 2.17 m away.
+- **The racket's grip** is smooth leather in one long strip, and the towel beside it is folded cloth (`club:racket`). Paler rolls in the refectory.
+- `townhall:piazza` looks up a little, so that the flag is whole.
+- **The orderly's sheet** (`regina:hero`) follows the army's rules of 1935, and the typewriter has the keys of a real M40 (Antigravity's E44). It has no 1 and no 0, so the sheet is struck with l and O.
+
 ## Cloths, kitchens and the balance of a room (27 December, 00:36 UTC)
 
 Four mends, found by looking at two finished close pictures at 1600 wide. The order that goes with them is in [briefs/m5.md](../../film/site/review/briefs/m5.md).

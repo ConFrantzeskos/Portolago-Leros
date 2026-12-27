@@ -9,7 +9,6 @@ Inferred: the surface (red clay), the furniture and everything lying on it.
 Each function returns one object standing on z = 0, unless it says otherwise.
 """
 from math import cos, pi, radians, sin
-import random
 
 import numpy as np
 from mathutils import Matrix, Vector
@@ -141,7 +140,7 @@ def frame(pressed=False, thread="1f4a3a"):
     """A racket lying in the plane z = 0, its butt at the origin and its head up y, 0.685 m long. pressed: in its wooden press."""
     k = Kit()
     wood, core, gut = ash(), dark(), pick("Racket gut", lambda f: M.paint(f, "dcc590", 0.22))
-    wound, hide = pick("Racket thread " + thread, lambda f: M.paint(f, thread, 0.5)), life.dull("Racket grip", "5b3a26", 0.62, 0.15, 0.0, 0.5, 0.2)
+    wound, hide = pick("Racket thread " + thread, lambda f: M.paint(f, thread, 0.5)), life.dull("Racket grip", "6b452b", 0.46, 0.10, 0.0, 0.5, 0.00012, 420)
     cy, a, b = 0.545, 0.1085, 0.1415
     arm = [(0.0088, 0.150), (0.0088, 0.24), (0.0092, 0.325), (0.0165, 0.368), (0.0385, 0.402)]
     ring = [(a * cos(q), cy + b * sin(q)) for q in np.radians(np.linspace(-50, 230, 60))]
@@ -182,7 +181,7 @@ def frame(pressed=False, thread="1f4a3a"):
     out = []
     for y in np.linspace(0.0, 0.163, rows):
         seam = ((y / 0.0225 - t / (2 * pi)) % 1.0)
-        r = (0.0162 + 0.0022 * np.exp(-y / 0.010) - 0.0010 * (y / 0.163)) * oct_(t) * (1 - 0.055 * np.exp(-((seam - 0.5) / 0.05) ** 2) + 0.012 * (seam - 0.5))
+        r = (0.0162 + 0.0022 * np.exp(-y / 0.010) - 0.0010 * (y / 0.163)) * oct_(t) * (1 - 0.045 * np.exp(-((seam - 0.5) / 0.035) ** 2) + 0.030 * (seam - 0.5))
         out.append(np.stack([r * np.cos(t) * 1.0, np.full(n, y), r * np.sin(t) * 0.86], 1))
     k.grid(out, hide, True)
     k.add(out[0], [tuple(range(n))], hide)
@@ -366,28 +365,6 @@ def bench(long=1.70):
     return k.object("Tennis • Bench", 34)
 
 
-def towel():
-    """A white towel folded in three and dropped, so that its layers have slid."""
-    k = Kit()
-    look = life.dull("Towel", "eee9dc", 0.95, 0.12, 0.0, 0.9, 0.5, 500)
-    r = random.Random(2)
-    for i in range(4):
-        u, v = np.meshgrid(np.linspace(-1, 1, 44), np.linspace(-1, 1, 30), indexing="ij")
-        dx, dy, a = r.uniform(-0.008, 0.008), r.uniform(-0.006, 0.006), r.uniform(-0.05, 0.05)
-        x, y = 0.170 * u + dx, 0.115 * v + dy
-        edge = np.maximum(np.abs(u), np.abs(v)) ** 8
-        z = 0.0135 * (i + 1) - 0.0050 * edge + 0.0022 * np.sin(5 * u + 2 * i) * np.cos(3.1 * v + i) + 0.0010 * np.sin(13 * u + 3 * v + i)
-        top = np.stack([x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), z], -1)
-        low = top - np.array((0, 0, 0.0115))
-        k.grid(top, look)
-        k.grid(low, look, flip=True)
-        for e, axis, flip in ((0, 0, True), (-1, 0, False), (0, 1, False), (-1, 1, True)):
-            k.grid(np.stack([np.take(low, e, axis), np.take(low, e, axis) * 0.5 + np.take(top, e, axis) * 0.5 + 0.0, np.take(top, e, axis)]), look, flip=flip)
-    for q in (-0.088, -0.080, 0.080, 0.088):
-        k.box(-0.155, 0.155, q - 0.0016, q + 0.0016, 0.0525, 0.0555, pick("Towel stripe", lambda f: M.paint(f, "2f4c7d", 0.9)), 0.0004)
-    return k.object("Tennis • Towel", 60)
-
-
 def set_out(group, middle, level, side):
     """Lay out the court for the next pair. middle: the foot of the net's middle; side: the y of the line on which the benches stand."""
     room = arredi.Room(group, level)
@@ -404,7 +381,7 @@ def set_out(group, middle, level, side):
         o = make()
         group.objects.link(o)
         o.matrix_world = Matrix.Translation((0, 0, level)) @ move
-    room(towel, bx + 0.60, side - 0.05, 186, seat - 0.002)
+    room(arredi.folded, bx + 0.60, side - 0.05, 186, seat - 0.002, 0.36, 0.25, 0.066, "e9e3d5", 5)          # a towel
     c, s = cos(radians(166)), sin(radians(166))
     room(ball, bx + 0.30 + 0.52 * c, side + 0.020 + 0.52 * s, 0, seat + 0.0118, 0)
     for n, (px, py, z) in enumerate(((bx + 0.02, side + 0.010, seat - 0.004), (bx - 0.05, side - 0.012, seat - 0.004), (bx + 0.95, side + 1.35, 0.0), (x - 0.75, y + 2.1, 0.0))):

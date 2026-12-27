@@ -224,6 +224,70 @@ class Put:
         t.m += [t.slot(self.b.slots[m]) for m in self.b.m]
 
 
+def geranium(green, rnd, x, y, top, r):
+    """A zonal geranium growing at (x, y) out of soil at the height top, as wide as a pot of radius r would carry it. green: a kit.Body."""
+    # Round leaves of nine shallow lobes, notched where the stalk joins, and flowers of five petals in a ball on a long stalk
+    foot = Vector((x, y, top))
+    for _ in range(int(90 + 260 * r)):
+        a, e, q = rnd.uniform(0, 2 * pi), rnd.uniform(0.05, 1.45), rnd.uniform(0.55, 1.0)
+        reach, s = r * 1.65 * q, r * rnd.uniform(0.17, 0.31)
+        c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)))
+        n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5)).normalized()
+        u = (c - foot) - n * (c - foot).dot(n)                    # from the stalk to the leaf's tip
+        u = (u if u.length > 1e-4 else n.orthogonal()).normalized()
+        v, wave, cup = n.cross(u), rnd.uniform(0, 2 * pi), rnd.uniform(0.10, 0.28)
+        rows = []
+        for part in (0.5, 1.0):
+            rows.append([])
+            for k in range(36):
+                t = -pi + 2 * pi * (k + 0.5) / 36
+                d = part * s * (1 + part * 0.055 * cos(9 * t)) * (1 - 0.72 * exp(-((pi - abs(t)) / 0.30) ** 2))
+                up = s * (cup * part ** 2 + 0.045 * part ** 2 * cos(9 * t) + 0.07 * part ** 2 * sin(2 * t + wave))
+                rows[-1].append(c + u * d * cos(t) + v * d * sin(t) + n * up)
+        for k in range(35):                                       # open between the last and the first: the notch
+            green.face([c, rows[0][k], rows[0][k + 1]], "leaf")
+            green.face([rows[0][k], rows[1][k], rows[1][k + 1], rows[0][k + 1]], "leaf")
+        low = foot + Vector((c.x - x, c.y - y, 0)) * 0.25
+        green.tube([low, low.lerp(c, 0.55) + Vector((0, 0, -0.06 * reach)), c - n * 0.0008], 0.0011, "leaf", 4)
+    for _ in range(rnd.randint(4, 9)):
+        a, e = rnd.uniform(0, 2 * pi), rnd.uniform(0.4, 1.4)
+        reach = r * 1.95
+        c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)))
+        green.tube([(x + 0.3 * (c.x - x), y + 0.3 * (c.y - y), top + 0.02), tuple(foot.lerp(c, 0.6) + Vector((0, 0, 0.012))), tuple(c)], 0.0017, "leaf", 6)
+        many, ball, turn = rnd.randint(16, 24), r * rnd.uniform(0.15, 0.20), rnd.uniform(0, 2 * pi)
+        for i in range(many):                                     # spread evenly over the ball, but for its underside
+            high = 1 - 1.62 * (i + 0.5) / many
+            w = turn + i * 2.39996
+            d = (Vector((cos(w) * (1 - high * high) ** 0.5, sin(w) * (1 - high * high) ** 0.5, high)) + Vector([rnd.uniform(-0.13, 0.13) for _ in range(3)])).normalized()
+            if rnd.random() < 0.14:                               # some have dropped, or are not out yet
+                continue
+            m = c + d * ball * rnd.uniform(0.74, 1.14)
+            green.tube([tuple(c), tuple(m)], 0.0005, "leaf", 3)
+            u, size, spin = d.orthogonal().normalized(), r * rnd.uniform(0.070, 0.090), rnd.uniform(0, 2 * pi)
+            v, back = d.cross(u), rnd.uniform(0.02, 0.35)
+            for k in range(5):
+                f = spin + 2 * pi * k / 5
+                along, over = u * cos(f) + v * sin(f), v * cos(f) - u * sin(f)
+                at = lambda g, o: m + (along * g + over * o + d * (0.30 * g - (0.30 + back) * g * g)) * size
+                green.face([m, at(0.45, -0.26), at(0.80, -0.36), at(1.0, -0.17)], "petal")
+                green.face([m, at(1.0, -0.17), at(1.05, 0), at(1.0, 0.17)], "petal")
+                green.face([m, at(1.0, 0.17), at(0.80, 0.36), at(0.45, 0.26)], "petal")
+
+
+def geraniums(n=5):
+    """Plants for the garden beds, each about its own foot."""
+    green = dict(leaf=leaf_green("Geranium leaf", "4f7238"), petal=leaf_green("Geranium flower", "c02b24"))
+    out, nursery = [], bpy.data.collections.new("Nursery")
+    for k in range(n):
+        b = Body(f"Bed geranium {k}", nursery)
+        geranium(b, random.Random(400 + k), 0, 0, 0, 0.19 + 0.012 * k)
+        out.append(b.make(green))
+    for o in out:
+        nursery.objects.unlink(o)
+    bpy.data.collections.remove(nursery)
+    return out
+
+
 class Home:
     """One building: its objects, and the joinery, rails and furniture that fill it."""
 
@@ -314,24 +378,36 @@ class Home:
                 self.wood.block(path, e - 0.011, e + 0.011, z + 0.002, z + h - 0.001, a, c, "blind")
 
     def drape(self, path, s0, s1, z0, z1, d, mat="linen", fold=0.055, deep=0.018):
-        """A hanging curtain. The folds loosen towards the hem."""
-        n = max(8, int((s1 - s0) / fold * 7))
-        ph, rows = self.rnd.uniform(0, 6), 5
-        grid = []
+        """A hanging curtain. Small even folds at the rod; below it they are wide and narrow, run together in places, and wander a little on their way to the hem."""
+        ph = self.rnd.uniform(0, 6)
+        rnd, folds, rows = random.Random(int(ph * 1e6)), max(3, round((s1 - s0) / fold)), 14
+        wide = [rnd.uniform(0.55, 1.6) for _ in range(folds)]
+        edge = [sum(wide[:k]) / sum(wide) for k in range(folds + 1)]
+        size = [rnd.uniform(0.45, 1.2) * (w ** 0.5) for w in wide]
+        fade = [rnd.choice((0.0, 0.0, 0.3, 0.9)) for _ in range(folds)]
+        way = [(rnd.uniform(0.15, 0.35), rnd.uniform(0.6, 2.2), rnd.uniform(0, 6.28)) for _ in range(3)]
+        n, each, grid = folds * 10, 10, []
         for j in range(rows + 1):
             v = j / rows
+            loose = min(1.0, v / 0.30) ** 0.8
             row = []
             for i in range(n + 1):
-                u = i / n
-                a = 2 * pi * u * (s1 - s0) / fold + ph + 0.9 * sin(5 * u + ph) * v
+                k = min(i // each, folds - 1)
+                t = i / each - k
+                even, own = (k + t) / folds, edge[k] + (edge[k + 1] - edge[k]) * t
+                u = even + (own - even) * loose
+                u += v * sum(a * sin(b * (k + t) + c + 1.1 * v) for a, b, c in way) / folds * min(1, 4 * min(u, 1 - u))
+                big = min(1.15, size[k]) * (1 - fade[k] * v)
+                rise = 0.5 - 0.5 * cos(2 * pi * t)
+                out = deep * (-0.75 + (0.95 + (2.0 * big - 0.95) * loose) * rise ** 0.85) + 0.003 * sin(7 * v + 1.3 * k)
                 s = s0 + (s1 - s0) * (0.5 + (u - 0.5) * (0.93 + 0.07 * v))
-                row.append(path.map(max(0.0, min(path.length, s)), z1 + (z0 - z1) * v, d + deep * (0.55 + 0.6 * v) * sin(a) + 0.006 * sin(3.1 * a)))
+                row.append(path.map(max(0.0, min(path.length, s)), z1 + (z0 - z1) * v + 0.003 * sin(2.1 * (k + t)) * v ** 6, d + out))
             grid.append(row)
         for a, b in zip(grid, grid[1:]):
             for i in range(n):
                 self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
 
-    def portiere(self, path, s0, s1, z0, rod, d, folds=8, deep=0.050, mat="heavy"):
+    def portiere(self, path, s0, s1, z0, rod, d, folds=8, deep=0.050, mat="heavy", rod_radius=0.014):
         """A heavy curtain on rings, close to the eye. Its folds start even at the rings, swell below them, and wander and run together
         towards the hem, which clears the floor by a finger."""
         rnd, n, rows, top = random.Random(int(s0 * 1000) + folds), folds * 20, 34, rod - 0.030
@@ -357,9 +433,11 @@ class Home:
             for i in range(n):
                 self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
         for k in range(folds + 1):                       # a brass ring behind the head of every fold
-            c = path.map(min(max(s0 + pitch * (k + 0.5 if k < folds else k - 0.02), 0.01), path.length - 0.01), rod - 0.006, d)
+            c = path.map(min(max(s0 + pitch * (k + 0.5 if k < folds else k - 0.02), 0.01), path.length - 0.01), rod - (0.024 - 0.0024 - rod_radius), d)
             e = path.map(1.0, rod, d + 1.0) - path.map(1.0, rod, d)
             self.iron.tube([(c[0] + 0.024 * sin(q) * e[0], c[1] + 0.024 * sin(q) * e[1], c[2] + 0.024 * cos(q)) for q in (2 * pi * m / 20 for m in range(20))], 0.0024, "brass", 6, closed=True)
+            edge = grid[0][min(n, 20 * k + 10)]          # its hook goes into the pleat itself, and into the deeper return at the end
+            self.iron.tube([(c[0], c[1], c[2] - 0.024), tuple(edge)], 0.0018, "brass", 8)
 
     def window(self, run, s, z, w, h, leaves=2, rows=3, bars=1, blind=None, ajar=(), trim="sill", top=0.0, curtain=None, d=-0.17, mat="joinery", mark="chip", joint=None, shade=-0.075):
         """A timber window with roller blind, sill or surround, curtains and, if asked, sashes standing open.
@@ -649,15 +727,16 @@ class Home:
         self.fit.turned(p.x, p.y, [(0, p.z - 0.21)] + [(0.10 * sin(pi * k / 12), p.z - 0.11 - 0.10 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.035, p.z - 0.012), (0.045, p.z), (0, p.z + 0.005)], "milk", 24)
 
     # Rails and steps --------------------------------------------------------
-    def rail(self, pts, high=0.90, bars=4, every=1.35, r=0.021, mat="rail", feet=True, ends=True, low=0.16):
-        """Tubular rail along points (x, y, floor level): horizontal tubes on round posts."""
+    def rail(self, pts, high=0.90, bars=4, every=1.35, r=0.021, mat="rail", feet=True, ends=True, low=0.16, seats=None):
+        """Tubular rail along points (x, y, floor level): horizontal tubes on round posts. seats: beside a flight, the height of the tread under each post; None where
+        the rail it joins already has one."""
         for k in range(bars):
             z = low + (high - low) * k / (bars - 1)
             self.iron.tube([(x, y, q + z) for x, y, q in pts], r if k == bars - 1 else r * 0.72, mat, 10)
         run = [0.0]
         for a, b in zip(pts, pts[1:]):
             run.append(run[-1] + hypot(b[0] - a[0], b[1] - a[1]))
-        n = max(1, round(run[-1] / every))
+        n = len(seats) - 1 if seats is not None else max(1, round(run[-1] / every))
         for k in range(n + 1):
             if not ends and k in (0, n):
                 continue
@@ -665,9 +744,12 @@ class Home:
             i = min(next((j for j in range(len(pts) - 1) if s <= run[j + 1] + 1e-9), len(pts) - 2), len(pts) - 2)
             u = (s - run[i]) / max(run[i + 1] - run[i], 1e-9)
             x, y, q = (pts[i][c] + (pts[i + 1][c] - pts[i][c]) * u for c in range(3))
-            self.iron.tube([(x, y, q - 0.01), (x, y, q + high)], r * 0.95, mat, 10)
+            seat = q if seats is None else seats[k]
+            if seat is None:
+                continue
+            self.iron.tube([(x, y, seat - 0.01), (x, y, q + high)], r * 0.95, mat, 10)
             if feet:
-                self.iron.turned(x, y, [(0, q + 0.012), (0.042, q + 0.012), (0.045, q - 0.002)], mat, 14)
+                self.iron.turned(x, y, [(0, seat + 0.012), (0.042, seat + 0.012), (0.045, seat - 0.002)], mat, 14)
 
     def flight(self, x, y, turn, wide, count, top, tread=0.30, rise=None, mat="chip", side=None, foot=-0.05):
         """Straight steps falling away from the edge at (x, y). turn is the compass angle of descent from +x, in degrees."""
@@ -992,52 +1074,7 @@ class Home:
         f.turned(x, y, [(0, z), (r * 0.66, z), (r * 0.92, z + h * 0.82), (r * 1.06, z + h * 0.82), (r * 1.08, z + h), (r * 0.94, z + h), (r * 0.88, z + h * 0.86), (0, z + h * 0.86)], "pot", 28)
         if not plant:
             return
-        # A zonal geranium: round leaves of nine shallow lobes, notched where the stalk joins, and flowers of five petals in a ball on a long stalk
-        rnd, top, foot = self.rnd, z + h * 0.86, Vector((x, y, z + h * 0.86))
-        for _ in range(int(90 + 260 * r)):
-            a, e, q = rnd.uniform(0, 2 * pi), rnd.uniform(0.05, 1.45), rnd.uniform(0.55, 1.0)
-            reach, s = r * 1.65 * q, r * rnd.uniform(0.17, 0.31)
-            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)))
-            n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5)).normalized()
-            u = (c - foot) - n * (c - foot).dot(n)                    # from the stalk to the leaf's tip
-            u = (u if u.length > 1e-4 else n.orthogonal()).normalized()
-            v, wave, cup = n.cross(u), rnd.uniform(0, 2 * pi), rnd.uniform(0.10, 0.28)
-            rows = []
-            for part in (0.5, 1.0):
-                rows.append([])
-                for k in range(36):
-                    t = -pi + 2 * pi * (k + 0.5) / 36
-                    d = part * s * (1 + part * 0.055 * cos(9 * t)) * (1 - 0.72 * exp(-((pi - abs(t)) / 0.30) ** 2))
-                    up = s * (cup * part ** 2 + 0.045 * part ** 2 * cos(9 * t) + 0.07 * part ** 2 * sin(2 * t + wave))
-                    rows[-1].append(c + u * d * cos(t) + v * d * sin(t) + n * up)
-            for k in range(35):                                       # open between the last and the first: the notch
-                self.green.face([c, rows[0][k], rows[0][k + 1]], "leaf")
-                self.green.face([rows[0][k], rows[1][k], rows[1][k + 1], rows[0][k + 1]], "leaf")
-            low = foot + Vector((c.x - x, c.y - y, 0)) * 0.25
-            self.green.tube([low, low.lerp(c, 0.55) + Vector((0, 0, -0.06 * reach)), c - n * 0.0008], 0.0011, "leaf", 4)
-        for _ in range(rnd.randint(4, 9)):
-            a, e = rnd.uniform(0, 2 * pi), rnd.uniform(0.4, 1.4)
-            reach = r * 1.95
-            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)))
-            self.green.tube([(x + 0.3 * (c.x - x), y + 0.3 * (c.y - y), top + 0.02), tuple(foot.lerp(c, 0.6) + Vector((0, 0, 0.012))), tuple(c)], 0.0017, "leaf", 6)
-            many, ball, turn = rnd.randint(16, 24), r * rnd.uniform(0.15, 0.20), rnd.uniform(0, 2 * pi)
-            for i in range(many):                                     # spread evenly over the ball, but for its underside
-                high = 1 - 1.62 * (i + 0.5) / many
-                w = turn + i * 2.39996
-                d = (Vector((cos(w) * (1 - high * high) ** 0.5, sin(w) * (1 - high * high) ** 0.5, high)) + Vector([rnd.uniform(-0.13, 0.13) for _ in range(3)])).normalized()
-                if rnd.random() < 0.14:                               # some have dropped, or are not out yet
-                    continue
-                m = c + d * ball * rnd.uniform(0.74, 1.14)
-                self.green.tube([tuple(c), tuple(m)], 0.0005, "leaf", 3)
-                u, size, spin = d.orthogonal().normalized(), r * rnd.uniform(0.070, 0.090), rnd.uniform(0, 2 * pi)
-                v, back = d.cross(u), rnd.uniform(0.02, 0.35)
-                for k in range(5):
-                    f = spin + 2 * pi * k / 5
-                    along, over = u * cos(f) + v * sin(f), v * cos(f) - u * sin(f)
-                    at = lambda g, o: m + (along * g + over * o + d * (0.30 * g - (0.30 + back) * g * g)) * size
-                    self.green.face([m, at(0.45, -0.26), at(0.80, -0.36), at(1.0, -0.17)], "petal")
-                    self.green.face([m, at(1.0, -0.17), at(1.05, 0), at(1.0, 0.17)], "petal")
-                    self.green.face([m, at(1.0, 0.17), at(0.80, 0.36), at(0.45, 0.26)], "petal")
+        geranium(self.green, self.rnd, x, y, z + h * 0.86, r)
 
     # Gardens --------------------------------------------------------------------
     def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence", foot=-0.15, pitch=0.235):
@@ -1310,23 +1347,26 @@ def type_a(h):
     # Behind the house the ground lies 1.80 m below the floor (site sheet), so the two sheets' back steps are long: ten risers of 18 cm
     down = lambda x, y, turn, wide: h.flight(x, y, turn, wide, 9, Z, 0.29, rise=0.18, side="wall", foot=deep)
     yard = lambda pts, **k: rail(pts, **{**dict(high=0.68, low=0.20, bars=3), **k})
-    slope = lambda x, y, dx, dy: [(x, y, Z), (x + 2.61 * dx, y + 2.61 * dy, Z - 1.62)]
-    h.bank(box(5.5, 16.9, 7.20, 18.0).difference(whole), Z, foot=deep)
+
+    def slope(x, y, dx, dy):
+        """From the landing's own post, 40 mm before the flight, with the other two on treads five and nine."""
+        h.rail([(x, y, Z), (x + 2.505 * dx, y + 2.505 * dy, Z - 1.62)], high=0.68, low=0.20, bars=3, seats=(None, Z - 0.90, Z - 1.62))
+    h.bank(box(5.5, 16.9, 7.20, 18.0).difference(whole), Z, foot=deep, body="wall")
     down(7.20, 17.45, 0, 1.06)
     yard([(5.56, 17.94), (7.16, 17.94)])
-    h.rail(slope(7.22, 17.94, 1, 0), high=0.68, low=0.20, bars=3)
-    h.bank(box(9.4, 10.7, 10.65, 12.0), Z, foot=deep)
+    slope(7.16, 17.94, 1, 0)
+    h.bank(box(9.4, 10.7, 10.65, 12.0), Z, foot=deep, body="wall")
     down(10.02, 12.0, 90, 1.22)
     yard([(10.59, 10.78), (10.59, 11.96)])
-    h.rail(slope(10.59, 12.02, 0, 1), high=0.68, low=0.20, bars=3)
+    slope(10.59, 11.96, 0, 1)
     # The kitchen yard of the north flat: a landing the width of the kitchen, and the stair along its outer edge
-    h.bank(box(22.2, 8.7, 26.70, 10.18).union(box(22.2, 10.1, 23.40, 10.98)), Z, foot=deep)
+    h.bank(box(22.2, 8.7, 26.70, 10.18).union(box(22.2, 10.1, 23.40, 10.98)), Z, foot=deep, body="wall")
     down(23.40, 10.58, 0, 0.78)
     h.walls.slab(box(26.60, 8.7, 26.72, 10.20), deep, Z + 0.64, "wall")
     h.trim.slab(box(26.575, 8.70, 26.745, 10.225), Z + 0.6399, Z + 0.68, "coping")
     yard([(26.56, 10.12), (23.46, 10.12)])
     yard([(22.26, 10.92), (23.36, 10.92)])
-    h.rail(slope(23.42, 10.92, 1, 0), high=0.68, low=0.20, bars=3)
+    slope(23.36, 10.92, 1, 0)
     for x, y, out in ((13.02, 10.7, (0, 1)), (9.4, 16.55, (1, 0)), (22.40, 8.7, (0, 1))):
         h.downpipe(x, y, lo, out, foot=Z if x > 20 else LOW_A + 0.02)
     h.chimney(22.47, 8.12, lo - 0.28, 0.54, 0.42, 0.95)

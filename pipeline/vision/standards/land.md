@@ -13,7 +13,7 @@ UTM zone 35N less E 484248.950 and N 4113389.371, in metres, x east, y north, he
 
 ## The hills
 
-Grey limestone crags along the crests, brown gullied slopes below, a close carpet of low thorn and thyme with stones between, darker mastic only in the gullies. **No meadow, no forest, no terraces unless a photograph shows them.** On photographs across the bay the ground is 1.7 to 3.6 times as bright as the bush on it; on the castle hill 2.8 to 8.3 times. The castle hill had houses up to about 95 to 106 m before the war, then rock and scrub, and the castle wall's foot at about 155 m.
+Grey limestone crags along the crests, brown gullied slopes below, a close carpet of low thorn and thyme with stones between, darker mastic only in the gullies. **No meadow, no forest.** **Terraces, yes:** a photograph of 1913 and the air picture of August 1943 show dry stone walls on nearly every slope round the bay, from the shore up to the crests, broken in places, with single bushes between them. The woods that stand at Merikia and along the northern shore today were not there in August 1943. The trees of the time stood in the plain, thick between the houses. On photographs across the bay the ground is 1.7 to 3.6 times as bright as the bush on it; on the castle hill 2.8 to 8.3 times. The castle hill had houses up to about 95 to 106 m before the war, then rock and scrub, and the castle wall's foot at about 155 m.
 
 ## Before the town
 
