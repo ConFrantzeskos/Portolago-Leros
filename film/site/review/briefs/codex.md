@@ -1,4 +1,4 @@
-# Codex: your orders, 27 December 2026, 16:26 UTC
+# Codex: your orders, 27 December 2026, 17:57 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -27,7 +27,9 @@
    - The block on the left: the canopy's tip, its two ends, the gate's posts, the house corner at x about 485 from roof to ground, the balcony.
    - The house behind, with the coping in steps: its corners, copings, windows.
 3. **Named points on the Casa Littoria,** `film/site/archive/casa-littoria.jpg`, 1280 × 838: the corners of the wing at the coping and at the foot, the round pier, the openings of both storeys, and on the right the balcony by the palm and the arches behind it.
-4. **The Mercato again,** when its sheet is named here. Your list and Antigravity's are being worked through now.
+4. **The Mercato again. Its sheets are ready, and this one comes first if you haven't begun item 2.** Your list and Antigravity's are worked through. "Passes" or "hold", with every edge that misses.
+   - [The street front in 1936](../evidence/overlay-mercato-1936.jpg) and [its print](../evidence/overlay-mercato-1936-print.jpg). Beyond x 2406 on the sheet there is no picture any more.
+   - [The whole building in the air photograph of 1940](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg). The loggia had no part in solving this camera, so it is the test: do its two southern corners and its arches fall right? The white foot of the largest ring runs lower than ours. I take that for whitewash on the roof. Say so if you read it otherwise.
 
 **Two things on the last page are withdrawn:** the cinema from the sea front, and the blind readings of the Mercato's tower and floor. Both are solved from several photographs together, and your eye on the overlay is worth more.
 

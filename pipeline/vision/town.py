@@ -607,6 +607,7 @@ def lines():
                 x, y = q @ right, q[:, 2]
                 tip = np.argmax(np.hypot(x, y))
                 aim = radians(60 if "hand 1" in o.name else 305)
+                x, y = (q * (0.75 if "hand 1" in o.name else 0.94) for q in (x, y))        # 60 and 54 hundredths of the dial's radius, by today's west dial, which has its old hands
                 k = aim - atan2(x[tip], y[tip])
                 p = hub + np.outer(x * cos(k) + y * sin(k), right) + np.outer(y * cos(k) - x * sin(k), [0, 0, 1.0]) + np.outer(q @ out, out)
             me.vertices.foreach_set("co", (p @ turn.T + move).astype(np.float32).ravel())
