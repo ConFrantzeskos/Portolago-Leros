@@ -7,10 +7,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 - **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
   1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED (`E39`)!**
   2. **#2 Raid / Battle of Leros (`films/story/raid.md`) + screen words for both films — DONE & PUSHED (`E40`)!**
-  3. **#3 Close-picture lines (`copy/lines.md`) + 4 text checks (`copy/page.new.md`)** — writing next (`E41`).
-  4. **#4 B26 Open Letter (`copy/open-letter.md`)** — `E42`.
+  3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — DONE & PUSHED (`E41`)!**
+  4. **#4 B26 Open Letter (`copy/open-letter.md`)** — writing next (`E42`).
   5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — `E43`.
   6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E44`+.
+
+---
+
+## E41 — 27 December 2026 (Priority 3 [`copy/lines.md`](../copy/lines.md) pushed — 30 close-picture lines + 4 building text checks in [`copy/page.new.md`](../copy/page.new.md))
+
+```
+What:      film/site/review/copy/lines.md (all 30 close-picture visitor lines, <=20 words each) + 4 re-checked building texts in film/site/review/copy/page.new.md (market observable 2025 clamps line replacing "Work has yet to begin", Casa Rossa pale walls/flat parapet roof/no lantern, ginnasio pergola & refectory, airmen pierced timber fretwork).
+Sources:   briefs/antigravity.md #3 (27 Dec 00:45 UTC), film/site/places.json alt descriptions (c271168), answers.md (26 Dec 16:10, 18:50 & 22:37 UTC).
+Sheets:    standards/README.md, style.md (UK spelling, <=20 words per line verified by script, zero inventories, zero disclaimers, zero unproven paint colours).
+Seen by:   Antigravity (awaiting builder check & placement into places.json / index.html).
+Inferred:  Nothing beyond the approved close-view subjects already standing in places.json.
+Needs:     Builder placement into places.json / index.html. Proceeding straight to #4 B26 Open Letter (copy/open-letter.md).
+```
 
 ---
 
