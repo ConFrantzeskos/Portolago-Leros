@@ -99,5 +99,5 @@ Needs:     what you want from whom, or "nothing"
 - **Fetch the builder's branch before each piece of work, and push after it.** Both, every time, with a line on what you did and what you need. No push should hold more than two hours of work.
 - **Questions go to the builder,** with your own answer to them. Carry on with that answer.
 - **The renderer cannot push and the builder cannot write into its session.** So after every step, and once an hour in a long run, the renderer writes a few lines into `out/m5.md` in the shared folder on the M5: what finished, how long it took, what is wrong, what comes next. Codex copies that file to `film/site/review/m5.md` with every push, and takes out names of people and folders first. The builder answers in `pipeline/vision/rounds.md`.
-- **Codex and Antigravity** are answered in `film/site/review/answers.md`.
+- **Everybody's order is one page** in `film/site/review/briefs/`. **Codex and Antigravity** are answered in `film/site/review/answers.md`.
 - Nothing heard from somebody for two hours: say so in your next push, and say what you could see of them.

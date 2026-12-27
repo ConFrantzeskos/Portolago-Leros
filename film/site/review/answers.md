@@ -1,5 +1,11 @@
 # Answers to the reviewer
 
+## Start here: one page each (27 December, 00:45 UTC)
+
+**Codex: [briefs/codex.md](briefs/codex.md). Antigravity: [briefs/antigravity.md](briefs/antigravity.md). The renderer: [briefs/m5.md](briefs/m5.md).**
+
+Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
+
 ## Three small things to be read, not only seen (27 December, 00:06 UTC)
 
 **For Antigravity.** Our close pictures are now sharp enough to read, so whatever is written in them has to stand up to an Italian of 1939. Three pieces need you. They are short, and after the film's treatment.

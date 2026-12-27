@@ -9,7 +9,7 @@ The short of it:
 3. **Buildings stand as they were built, new, about 1938.** Nobody moves, invents or improves one.
 4. **Nothing from a picture generator in finished work. No people in the pictures. No music.**
 5. **Private photographs, names, places, times and folders never enter this repository,** a picture generator or an outside service. The repository is public.
-6. **Stay inside your order.** The newest orders are in `pipeline/vision/rounds.md` (rendering) and `film/site/review/answers.md` (Codex and Antigravity). Questions go to the builder with your own answer to them, and you carry on.
+6. **Stay inside your order.** Your order is one page in `film/site/review/briefs/`: `codex.md`, `antigravity.md` or `m5.md` (rendering). Background is in `film/site/review/answers.md` and `pipeline/vision/rounds.md`. Questions go to the builder with your own answer to them, and you carry on.
 7. **Fetch before each piece of work, push after it,** with the six lines that the front page asks for: what, sources, sheets, seen by, inferred, needs.
 8. **These wait for the owner:** putting the site live, spending money or opening an account, writing to anybody outside, a generated picture in finished work, and calling a film's story approved.
 
