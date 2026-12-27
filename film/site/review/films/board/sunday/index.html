@@ -1,0 +1,446 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the water sounded like · Lakki</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e27;color:#efe9db;font:15px/1.4 system-ui}
+main{max-width:1200px;margin:auto;padding:clamp(13px,3vw,38px)}
+header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #52626a;padding-bottom:13px}
+a,small,#part,#lens{color:#b1c7cc}header a{font:22px Georgia;text-decoration:none}
+article{display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:4%;margin:5vh 0}
+img{width:100%;aspect-ratio:16/9;background:#0a1016;object-fit:contain}
+h1{font:normal clamp(28px,3vw,48px)/1.04 Georgia;margin:12px 0}
+p{font:19px/1.4 Georgia;margin:16px 0}
+button,select{color:inherit;border:1px solid #6c7b80;background:#182d39;border-radius:3px;font:inherit;padding:8px 12px;min-height:44px;max-width:100%}
+button{cursor:pointer}button:hover{background:#284653}
+#play{min-width:82px;color:#0a202b;background:#efe9db}
+input{width:100%;accent-color:#d5a16a;margin:0 0 20px}time{font-variant-numeric:tabular-nums}
+footer{margin:16px 0 0;justify-content:space-between}
+@media(max-width:760px){article{display:flex;align-items:stretch;flex-direction:column;gap:16px;margin:20px 0}p{font-size:17px;margin:10px 0}header a{font-size:19px}select{width:100%}nav{gap:6px}button{padding:6px 9px}}
+</style>
+<main>
+<header><a href="README.md">What the water sounded like</a><small>Lakki · Silent storyboard · 24 beats</small></header>
+<article><img id="frame" alt=""><section><span id="part"></span><h1></h1><small id="lens"></small><p id="note"></p></section></article>
+<input type="range" min="0" max="510" value="0" step="0.1" aria-label="Time in seconds">
+<nav><button id="prev" aria-label="Previous beat">←</button><button id="play">Play</button><button id="next" aria-label="Next beat">→</button><time></time><select aria-label="Go to beat"></select></nav>
+<footer><small>Reconstruction studies · space to play or pause · arrows to step</small><a href="../thursday/README.md">The earlier Thursday</a></footer>
+</main>
+<script>
+const beats=[
+ {
+  "start": 0,
+  "part": "I · A harbour",
+  "number": "01",
+  "title": "The mouth of the bay",
+  "shots": [
+   [
+    "Looking out at the open sea",
+    "jaws.jpg"
+   ]
+  ],
+  "glass": "35 mm · 1.52 m above the headland · 07:21",
+  "note": "Find the sliver of open sea. Hold until we hear the wind change. The ray hits bare ground at 63.72 m. Fit the battery stonework here before we move. This is a view check from the cape."
+ },
+ {
+  "start": 25,
+  "part": "I · A harbour",
+  "number": "02",
+  "title": "A wall for listening",
+  "shots": [
+   [
+    "Inside the curved listening wall",
+    "ascolto-within.jpg"
+   ]
+  ],
+  "glass": "26 mm · 1.60 m · 08:42",
+  "note": "Walk the radius on Monte Patella. Where the shadow of our head would be, let a blade of dry grass catch. Cut the instant a distant metallic knock acquires an echo."
+ },
+ {
+  "start": 46,
+  "part": "I · A harbour",
+  "number": "03",
+  "title": "Three tin roofs",
+  "shots": [
+   [
+    "The bay looking in from the cape",
+    "steel.jpg"
+   ],
+   [
+    "Hangars at Lepida",
+    "inlet.jpg"
+   ],
+   [
+    "San Giorgio from the water",
+    "sangiorgio-quay.jpg"
+   ]
+  ],
+  "glass": "72 mm from the cape · 80 mm near the quay · 38 mm at San Giorgio",
+  "note": "Let the knock travel across the water. Find the three great openings and then the prows. Three separate stations. The last has evening light from the island study and needs a morning pass. No invented flight joining them."
+ },
+ {
+  "start": 75,
+  "part": "II · A voice in the house",
+  "number": "04",
+  "title": "The wireless",
+  "shots": [
+   [
+    "The dial above the coffee cup",
+    "story-wireless.jpg"
+   ]
+  ],
+  "glass": "48 mm · 1.52 m on the villa sheet · 18:21 on 8 September",
+  "note": "Stay across the table from the person listening. Let the kitchen sounds die away one by one, until the only thing left in the room is the voice. Reserve the broadcast for a cleared source."
+ },
+ {
+  "start": 97,
+  "part": "II · A voice in the house",
+  "number": "05",
+  "title": "Night",
+  "shots": [
+   [
+    "Dusk from beside the hotel",
+    "dark.jpg"
+   ]
+  ],
+  "glass": "50 mm · 1.60 m · 19:06",
+  "note": "Stay with the near boat. Its rope pulls tight. Something knocks against something else in the dark. Let the water outside the house answer the little square of light on the radio."
+ },
+ {
+  "start": 113,
+  "part": "II · A voice in the house",
+  "number": "06",
+  "title": "A week",
+  "shots": [
+   [
+    "The same side of the quay in first light",
+    "half.jpg"
+   ]
+  ],
+  "glass": "40 mm · 1.60 m · 06:13 on 15 September",
+  "note": "Give the dark a moment to lift. Allow the wider glass to pick up another boat. We can hear the shore waking. No landing staged in the water."
+ },
+ {
+  "start": 130,
+  "part": "III · The errand",
+  "number": "07",
+  "title": "As far as he can see",
+  "shots": [
+   [
+    "The lamp and the end of the rail",
+    "child.jpg"
+   ]
+  ],
+  "glass": "35 mm · 1.16 m · 07:00 on Sunday 26 September",
+  "note": "A boy can stand here beside the white pier and see over the 52 cm pipe. He has all this distance to go to deliver something that fits inside one hand. Leave both ships very small."
+ },
+ {
+  "start": 153,
+  "part": "III · The errand",
+  "number": "08",
+  "title": "A scrap of cotton",
+  "shots": [
+   [
+    "The basil on the stone",
+    "../basil.jpg"
+   ]
+  ],
+  "glass": "62 mm · 74 mm above the coping · 08:24",
+  "note": "Listen to a leaf dragging on stone. Let us see the knot for long enough to work out how to undo it. That is the errand. Save the apple for the words of the witness."
+ },
+ {
+  "start": 181,
+  "part": "III · The errand",
+  "number": "09",
+  "title": "The little boat",
+  "shots": [
+   [
+    "Two destroyers beyond a fishing boat",
+    "quiet.jpg"
+   ]
+  ],
+  "glass": "40 mm · 1.13 m over the pavement · 08:45 by the sequence clock",
+  "note": "Settle by the rounded pier. Watch the reflections of the small hulls stretch and part. Fifteen minutes to go. Use the same nine o’clock light for this test and the first impact so that we can check the framing exactly."
+ },
+ {
+  "start": 210,
+  "part": "IV · Sixty frames",
+  "number": "10",
+  "title": "Hard to see",
+  "shots": [
+   [
+    "Aircraft in the empty light",
+    "sky.jpg"
+   ]
+  ],
+  "glass": "110 mm · 1.13 m · ten seconds before the first splash",
+  "note": "Search the light. The first speck moves far enough for the eye to catch the others. The dots break up in this small print. Check silhouettes at projection size. No alarm."
+ },
+ {
+  "start": 221,
+  "part": "IV · Sixty frames",
+  "number": "11",
+  "title": "The water gets there first",
+  "shots": [
+   [
+    "White plume beyond the little boat",
+    "water.jpg"
+   ]
+  ],
+  "glass": "40 mm · 1.13 m · 2.25 s after impact",
+  "note": "Come back four seconds before the first strike. The first column of water goes up. A rope still taps the mast close to us. Keep every small sound going for sixty more frames. Then let the blast reach the quay. The model gives 865.8 m, or 60.6 frames at 24 fps and 343 m/s."
+ },
+ {
+  "start": 245,
+  "part": "IV · Sixty frames",
+  "number": "12",
+  "title": "Seven minutes",
+  "shots": [
+   [
+    "The third wave from the same tripod",
+    "magazine.jpg"
+   ]
+  ],
+  "glass": "50 mm · 1.13 m · 09:07",
+  "note": "Now go tighter. Let the steam outlast our first breath. This smoke breaks into black beads and the fire is lost inside the spray. Keep the size of the ships, send the effects back."
+ },
+ {
+  "start": 264,
+  "part": "IV · Sixty frames",
+  "number": "13",
+  "title": "The bow",
+  "shots": [
+   [
+    "The bow rising at Gonià",
+    "last.jpg"
+   ]
+  ],
+  "glass": "100 mm · 1.60 m above the end of the pier · 09:13",
+  "note": "Wait on that little triangle of water between the ship and the hill until it has become an unbroken line. The model shows a dark hull here. Hold the proposed red underside for evidence and a new test. The old camera was standing in the sea."
+ },
+ {
+  "start": 289,
+  "part": "IV · Sixty frames",
+  "number": "14",
+  "title": "To get back",
+  "shots": [
+   [
+    "The bright curve beyond the stone",
+    "ledge.jpg"
+   ]
+  ],
+  "glass": "28 mm · 14 cm above the top of the wall · 10:35",
+  "note": "Keep the boy off camera. Let the shore he was trying to reach fill the picture. This ledge is 92 cm over the water. A wave will not wipe the town away from this height. Find the dry lower step before attempting the wipe. Stay on Sunday."
+ },
+ {
+  "start": 312,
+  "part": "IV · Sixty frames",
+  "number": "15",
+  "title": "Monday",
+  "shots": [
+   [
+    "An empty berth in first light",
+    "monday.jpg"
+   ]
+  ],
+  "glass": "40 mm · 1.13 m · 06:27 on 27 September",
+  "note": "The white pier and the little boat take us back to the same place. Keep the whole twenty-three seconds. The boat will need a different swing on its painter overnight."
+ },
+ {
+  "start": 335,
+  "part": "V · Shelter",
+  "number": "16",
+  "title": "Where the wing was",
+  "shots": [
+   [
+    "The town hall before",
+    "wing-with.jpg"
+   ],
+   [
+    "The wing gone",
+    "wing-without.jpg"
+   ]
+  ],
+  "glass": "26 mm · 1 m · 10:48",
+  "note": "Watch the round windows. Change over on a single frame. Leave enough time to count the floors on the raw end wall."
+ },
+ {
+  "start": 352,
+  "part": "V · Shelter",
+  "number": "17",
+  "title": "Open to the sky",
+  "shots": [
+   [
+    "San Francesco before the damage",
+    "church-front.jpg"
+   ]
+  ],
+  "glass": "32 mm · 1.65 m on the church sheet · 07:30",
+  "note": "The front is whole in the model. Use this for the approach only. Take the breach from the archive photograph when cleared. We cannot see it from this mark and have no measured interior rubble."
+ },
+ {
+  "start": 366,
+  "part": "V · Shelter",
+  "number": "18",
+  "title": "The line on the floor",
+  "shots": [
+   [
+    "The ward",
+    "ward.jpg"
+   ],
+   [
+    "Four taps and the lip of the basin",
+    "lip.jpg"
+   ],
+   [
+    "The floor bath between the doors",
+    "taps.jpg"
+   ],
+   [
+    "The operating room",
+    "table.jpg"
+   ]
+  ],
+  "glass": "26 mm at 1.58 m · 43 mm at 0.89 m · 28 mm at 1.52 m · 24 mm at 1.50 m",
+  "note": "Pass the bunks first. At the basin go down to the exact lens and sheet height of the hospital threshold. Follow the lip, distinguish the shallow recess in the floor and go through the double doors. Let the eye find the red tiles on its own. The plan puts the bunks before the four taps walking in."
+ },
+ {
+  "start": 405,
+  "part": "VI · The high ground",
+  "number": "19",
+  "title": "A strip of light",
+  "shots": [
+   [
+    "The far ridge",
+    "hill.jpg"
+   ]
+  ],
+  "glass": "35 mm · 1.60 m · 06:23 on 12 November",
+  "note": "Get down behind the rise and wait for the light on the far side. One line of light is enough to explain why somebody would have to cross the dark. This is terrain only. The exact observation point remains open."
+ },
+ {
+  "start": 422,
+  "part": "VI · The high ground",
+  "number": "20",
+  "title": "Look up",
+  "shots": [
+   [
+    "Open sky over the saddle",
+    "saddle.jpg"
+   ]
+  ],
+  "glass": "32 mm · 1.26 m · 14:33",
+  "note": "Stay on the ground. Look up into wind and dust. The pale seam in the terrain is a modelling fault. We still need the foreground wall and the distant trails. No invented landing positions."
+ },
+ {
+  "start": 437,
+  "part": "VI · The high ground",
+  "number": "21",
+  "title": "Back to the mouth",
+  "shots": [
+   [
+    "The battery while still armed",
+    "cazzuni.jpg"
+   ],
+   [
+    "The light leaving the mouth of the bay",
+    "evening.jpg"
+   ]
+  ],
+  "glass": "28 mm for the pit · 35 mm at 1.42 m for the view · 16:33 on 16 November",
+  "note": "The gun is still in the island study. Use it to find the rim of the pit. The empty emplacement needs a separate build. On the cape the shadow has crossed the exact piece of ground where we began."
+ },
+ {
+  "start": 455,
+  "part": "VII · What one neighbour could do",
+  "number": "22",
+  "title": "One sound from the roof",
+  "shots": [
+   [
+    "Mast above the sailors’ barracks",
+    "story-flag.jpg"
+   ]
+  ],
+  "glass": "60 mm · 1.50 m · 17 November",
+  "note": "Hear the halyard touch the mast. Go down with the flag only as far as the roofline. This reference has the position at 07:42. The requested light before sunrise is still to come."
+ },
+ {
+  "start": 471,
+  "part": "VII · What one neighbour could do",
+  "number": "23",
+  "title": "What they shared",
+  "shots": [
+   [
+    "Bread on a striped cloth",
+    "loaf.jpg"
+   ]
+  ],
+  "glass": "70 mm · 27 cm above the wall · 20 November",
+  "note": "On the same diagonal, find the line of blue through the white cloth. Give an entire twenty-one seconds to a loaf that somebody else was going to have for supper. A hand will have to wrap it. The existing still life has afternoon light and an open cloth."
+ },
+ {
+  "start": 492,
+  "part": "VII · What one neighbour could do",
+  "number": "24",
+  "title": "The afternoon",
+  "shots": [
+   [
+    "The little boats in clear water",
+    "return.jpg"
+   ]
+  ],
+  "glass": "35 mm · 1.60 m · 15:36 on the 1948 light test",
+  "note": "Find the hotel side again, a few paces from the boy. Let the near boat cross its reflection. Leave us here with the sound that held for those first sixty frames. Cut at 08:30."
+ }
+], $=q=>document.querySelector(q), menu=$('select'), bar=$('input')
+let pos=0,index=0,previous='',running=false,epoch
+for(const b of beats)menu.add(new Option(b.number+' · '+b.title,b.start))
+const clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(a=>String(a).padStart(2,'0')).join(':')
+function seek(t){
+  pos=Math.max(0,Math.min(510,t))
+  epoch=performance.now()-pos*1000
+  index=beats.findLastIndex(b=>b.start<=pos)
+  const b=beats[index],end=beats[index+1]?.start??510
+  const phase=(pos-b.start)/(end-b.start)
+  const j=index===15?Number(pos-b.start>=8):Math.min(b.shots.length-1,Math.floor(b.shots.length*phase))
+  const [alt,src]=b.shots[j]
+  if(src!==previous){
+    $('#frame').src=src
+    $('#frame').alt=alt
+    previous=src
+    $('h1').textContent=b.title
+    $('#part').textContent=b.part
+    $('#note').textContent=b.note
+    $('#lens').textContent=b.glass
+    menu.selectedIndex=index
+  }
+  bar.value=pos
+  $('time').textContent=clock(pos)+' / 08:30'
+  if(pos===510)play(false)
+}
+let handle
+function tick(){
+  if(!running)return
+  seek((performance.now()-epoch)/1000)
+  if(running)handle=requestAnimationFrame(tick)
+}
+function play(on){
+  cancelAnimationFrame(handle)
+  running=on
+  $('#play').textContent=on?'Pause':'Play'
+  if(on){seek(pos===510?0:pos);handle=requestAnimationFrame(tick)}
+}
+const step=delta=>seek(beats[Math.max(0,Math.min(index+delta,23))].start)
+$('#play').onclick=()=>play(!running)
+$('#prev').onclick=()=>step(-1)
+$('#next').onclick=()=>step(1)
+menu.onchange=()=>seek(+menu.value)
+bar.oninput=()=>seek(+bar.value)
+document.onkeydown=e=>{
+  if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+  if(e.key===' '&&!e.target.matches('button')){e.preventDefault();play(!running)}
+}
+seek(0)
+</script>
+</html>

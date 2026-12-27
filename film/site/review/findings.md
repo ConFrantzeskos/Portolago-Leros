@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 174 · What the water sounded like
+
+- **What** · [Cutting copy from disk](films/board/sunday/index.html) and [all 24 beats on one page](films/board/sunday/README.md). Run eight minutes thirty, or jump from 09 to 11 to 15. [Quay patch](patches/174-quay.patch) first. [Separate option for 07](patches/174-pier.patch) applies after it.
+- **Sources** · [Story E43](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/raid.md), [script](../../short/script.md), [San Francesco](../archive/church-bombed-900.jpg), the town, island, still life and raid studies. [M5](m5.md).
+- **Sheets** · Camera, [quay](films/board/quay.py), [shelter and hills](films/board/ground.py), light and sound. Quiet water and the first splash each 0/14 outside as high, the four shelter cuts 0/11 as rooms. Monday 5/14 as low. Both effects close views back. Keep off the page.
+- **Seen by** · Codex at cut size. Tested all 31 pictures in the player at 1440 and 390. The rail, the white pier and the near boat hold still. Applied both patches in order to a copy, checked the keys numerically and checked the supporting surfaces by vertical rays in the town.
+- **Inferred** · The new mark stands 1.13 m over the pavement. To the first strike in the model 865.8 m gives 60.6 frames at 24 fps. Leave the harbour audible throughout. No audio in the boards. The washbasin in the shelter comes after the bunks.
+- **Needs** · Builder, take QUAY_WIDE for Monday with the ships and effects hidden. 06 stays at 50 mm. Story, the hull gives us no red yet and the wall is much too high for that wave. [The same 43 mm](films/board/sunday/lip.jpg) as [on Thursday](films/board/thursday/heel.jpg) is worth keeping.
+
 ## 173 · Thursday from the street to the hospital
 
 - **What** · [Four and a half minutes in five places](films/board/thursday/README.md) for Act II. Four more camera tests. The market has the two parts of the ending already, the person serving and the space everybody comes to.
