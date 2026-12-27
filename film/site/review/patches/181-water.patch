@@ -1,0 +1,59 @@
+--- a/pipeline/vision/lightcheck.py
++++ b/pipeline/vision/lightcheck.py
+@@ -106,6 +106,29 @@
+     return len(out) >= 3 or any(q[4] for q in out), sum(k in want for k in got), out
+
+
++def water_break(rgb):
++    """Check only the open water of lago-04, before tone mapping. Return row, ratio, agreeing strips or None.
++    Require a change in the ripple pattern over three quarters of the width. Ignore individual wakes and reflections.
++    """
++    h, w = rgb.shape[:2]
++    if h < 540 or w < 960:
++        return None
++    a, b = round(0.735 * h), round(0.91 * h)
++    band = rgb[a:b, :w - w % 12, :3].astype(np.float32).mean(2)
++    edge = np.abs(np.diff(band, axis=0)).reshape(len(band) - 1, 12, -1).mean(2)
++    span = max(5, round(0.006 * h))
++    left = np.vstack((np.zeros(12), np.cumsum(edge, axis=0, dtype=float)))
++    blocks = (left[span:] - left[:-span]) / span
++    change = np.log((blocks[span + 2:] + 1e-6) / (blocks[:-span - 2] + 1e-6))
++    jump = np.median(change, axis=1)
++    agree = (change * np.sign(jump[:, None]) > np.log(1.55)).sum(1)
++    large = (np.abs(jump) > np.log(1.9)) & (agree >= 9)
++    if not large.any():
++        return None
++    i = int(np.argmax(np.abs(jump) * large))
++    return a + i + span + 1, float(np.exp(abs(jump[i]))), int(agree[i])
++
++
+ def main():
+     std = json.loads(RANGES.read_text())
+     light, rest = {"day": "high"}.get(sys.argv[1], sys.argv[1]), sys.argv[2:]
+--- a/pipeline/vision/farm.py
++++ b/pipeline/vision/farm.py
+@@ -203,6 +203,11 @@
+
+ def checked(png, a, spec):
+     """One line on a finished picture's light and colour, held against genuine photographs of the same hour (lightcheck.py, standards/light.md)."""
++    if png.stem.split("@")[0] == "lago-04":
++        cut = lightcheck.water_break(a)
++        if cut:
++            row, ratio, strips = cut
++            return f"LIGHT BACK   {png.stem} water break at row {row}, {ratio:.2f} times across {strips}/12 strips"
+     which = lightcheck.kind(a, spec)
+     back, n, miss = lightcheck.judge(lightcheck.load(png), which)
+     return f"LIGHT {'BACK  ' if back else 'passes'} {png.stem} as {which}, {len(miss)} of {n} outside" + "".join(f"; {'* ' if q[4] else ''}{q[0]} {q[1]:.2f} ({q[2]:.2f} to {q[3]:.2f})" for q in miss)
+--- a/film/site/pack.py
++++ b/film/site/pack.py
+@@ -238,6 +238,10 @@
+
+     def offer(name, source, how, make):
+         if source.exists() and drawn(source, renders) >= first(name):
++            if source.name.startswith("lago-04@") and source.suffix == ".npz":
++                with np.load(source) as data:
++                    if lightcheck.water_break(data["rgb"]):
++                        return
+             out.setdefault(name, (source, how, make))
+
+     def view(name, p):

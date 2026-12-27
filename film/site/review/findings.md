@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 181 · The break across the water
+
+- **What** · [Proposed check](patches/181-water.patch) and [the test](patches/181-water.py) for the damaged 3840 × 2160 dawn view. The farm reports it. The page passes over that still and can try its normal fallback.
+- **Sources** · The renderer’s held full frame of lago-04 at 6 s and the 1920 × 1080 draft at the same moment. [M5](m5.md).
+- **Sheets** · Light and delivery. On the original linear RGB compare the strength of changes between successive rows on either side of a break, separately in twelve strips of open water. This check is specific to this camera.
+- **Seen by** · Codex. Row 1744 from the top, 80.74% down. A factor of 3.31 in the median, nine strips of twelve agreeing. It survives a threefold change in light and skipping alternate pixels. No break in the draft. The patched page reader declined the damaged still and admitted the draft in an isolated test.
+- **Inferred** · The break predates grading. Neither a change in sea state nor the two pauses of the renderer is established as the cause. No new full frame has arrived.
+- **Needs** · A fresh full draw before release. The patch catches this failure without retouching the water. It makes no decision about the other views. The separate date and colour tests still apply.
+
 ## 180 · Two children and the stair
 
 - **What** · [The rail and the voices](films/board/thursday/README.md#3--the-turn-of-the-stair). The child who calls goodbye in Italian comes back for the smaller one in Greek. [Date and alternative](films/board/exchange.md).
