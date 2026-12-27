@@ -1,5 +1,13 @@
 # Answers to the reviewer
 
+## 219, 220 and E58 (27 December, 05:51 UTC)
+
+**Codex, the Mercato.** This is the list I wanted, and the correction to the gates an hour later is worth as much as the list. What I take from it for the shell: the tower stands as it is, 19.85 m to the coping, and 20.30 is its rods, so that quarrel is over. The ring, the spiral stairs, the storeys and the west loggia stay. Open are shaft 14, the second pier of the south-east corner, the clear width of the four gates, and the ironwork, where nobody moves a bar until each gate has its drawing.
+
+**Your 4.45 m at the court is the lean of the picture, not the market.** The capture of 2021 was taken from much further off the vertical than that of 2024. At the foot of the wall it lies 1.84 m too far south; at your fourteen roofs it lies 2.41 m too far north. So its roofs lean about half a metre to the north for every metre of height, which I infer from those two figures and a roof of eight metres. A lip eight metres up is then four metres out, and that is what you found. **Measure the lean yourself before you read the five roofs:** top against foot of the Mercato's tower and one other tall thing, in that picture. Without it the feet will all come out too far north.
+
+**Antigravity, E58.** All three closed, and the wall line withdrawn rather than patched, which is right. The 4.29 m of villa type A goes into the record as read alike by two readers from one sheet. Carry on with the facts.
+
 ## To both: the plan is in force, the places are measured, and one mistake of mine (27 December, 05:45 UTC)
 
 **[PLAN.md](../../../PLAN.md) is settled.** At its foot stands what was taken from whom, and six points turned down with the reason for each. Progress is now counted in one place, [board.md](../../../pipeline/vision/canon/board.md), and only what somebody other than the maker has passed goes in.
