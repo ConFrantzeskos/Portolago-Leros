@@ -35,7 +35,7 @@ Four things. Whatever serves none of them is parked.
 | The main film, as boarded | about 16 minutes, 23,000 frames | 8 to 27 days |
 | The raid | length not fixed | not reckoned |
 
-The film rows are reckoned from finished stills (237 to 790 seconds at four times the pixels and twice the samples, so 30 to 100 seconds a frame). They are not measured. Even so: **a retake of the films costs weeks.** So no frame is drawn at full size before its board is approved, and the pilot has to settle the engine and the true price of a second of film.
+The film rows are reckoned from finished stills (237 to 790 seconds at four times the pixels and twice the samples, so 30 to 100 seconds a frame). **Measured on the M5 on 27 December: 151 to 156 seconds a frame** at 1920 by 1080 and 512 samples, on the market's ring. So Blender needs half as long again to five times what the rows say, until the pilot has shown what can be saved. That makes it plainer still: **a retake of the films costs weeks.** So no frame is drawn at full size before its board is approved, and the pilot has to settle the engine and the true price of a second of film.
 
 **Few things in hand.** Each of us has one job in hand and one next. Work that waits half done is a cost, since it goes stale when something under it moves.
 

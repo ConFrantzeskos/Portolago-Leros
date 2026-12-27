@@ -11,6 +11,7 @@ import json
 import sys
 from math import cos, hypot, radians, sin
 
+import canon
 import survey
 import lago
 
@@ -23,11 +24,13 @@ def frame(x, y, z, turn):
     return [[c, -s, 0, x], [s, c, 0, y], [0, 0, 1, z], [0, 0, 0, 1]]
 
 
-PLACES = dict(grid=GRID, market=frame(2733.4, -3842.8, 1.80, 17.1))      # the sheet on which the market's cameras were set out by eye
 # Where the building itself stands, from its own plan to the map: solved on two photographs of the 1930s, the survey and the roofs from the air. town.py
 # checks the model against it. RING: how much wider the ring was built than drawn (asbuilt.py). The cameras inside it moved out with it.
-MARKET = [[0.983127, -0.182922, 0, 2733.4265], [0.182922, 0.983127, 0, -3842.8369], [0, 0, 1, 2.1163], [0, 0, 0, 1]]
+_market = canon.settled("market")
+MARKET = frame(*_market["grid"], _market["level"], _market["turn"])
 RING = 1.058
+# The sheet on which the market's cameras were set out by eye. It moves with the building; its zero is the pavement outside, 0.32 m below the floor.
+PLACES = dict(grid=GRID, market=frame(MARKET[0][3] - 0.0265, MARKET[1][3] + 0.0369, MARKET[2][3] - 0.3163, 17.1))
 
 
 def on_sheet(x, y, z):

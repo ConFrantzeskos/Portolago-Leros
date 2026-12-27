@@ -5,6 +5,8 @@ and the words with the seconds at which they show. text is a list of (from, to, 
 
 from math import cos, hypot, pi, radians, sin
 
+import canon
+
 NOT_CAMERA = ("gloss", "cast", "text", "note", "floor", "probe_at", "fill", "sun_tint", "fill_tint", "grade", "like", "scene", "sound", "join", "into", "under", "of", "skip")
 
 
@@ -26,8 +28,8 @@ def file(who, take, a, b, n, gap, rank=0.75, speed=None, **more):
     return out
 
 
-# The sea wall's edge on the map, west to east, for anything that walks beside it.
-QUAY = [(2640, -3949.5), (2660, -3945.5), (2680, -3942), (2700, -3940), (2720, -3939.6), (2740, -3941), (2760, -3944), (2780, -3949), (2800, -3954.3), (2820, -3960), (2840, -3966.5), (2860, -3975), (2880, -3987.5), (2900, -4001.5)]
+# The sea wall's edge as measured, west to east, for anything that walks beside it.
+QUAY = [p for p in canon.line(canon.layer("edge")["lines"]["town_wall"], 1.0) if 2600 < p[0] < 2884]
 
 
 def quay(x, back=1.6):

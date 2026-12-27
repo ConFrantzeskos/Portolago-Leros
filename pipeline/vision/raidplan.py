@@ -14,8 +14,9 @@ from functools import cache
 from math import atan2, cos, exp, pi, radians, sin, sqrt
 
 import numpy as np
+import canon
 
-DAY, HOUR, SEA = "1943-09-26", 9.0, -0.4
+DAY, HOUR, SEA = "1943-09-26", 9.0, canon.layer("land")["zero"]["above_mean_sea"]
 OLGA, INTREPID = (2440.0, -4720.0), (2690.0, -4700.0)                # near the middle of the bay
 HEAD = 135.0                                                         # both bows to the north-west, as an angle from the grid's x axis
 WIND = -45.0                                                         # and the smoke goes the other way

@@ -45,3 +45,11 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 | `places.toml` | Written anew from the measurements. It had been the old table until now | `87261ff4a564c46f29c1a1066f262a34ce6e718cac3628a25367db0751161b8f` |
 
 **How the places were found.** Our own roofs were laid on the picture of 2024 by a program that had first found planted shifts (0.3 m at the worst). Then came the witnesses that don't depend on that picture: Microsoft's footprints, the architects' site sheets 28 and 29, the town plan of about 1934 and the photograph of 1940. `places.toml` says for each building which of them speak. Thirteen points are open and `python canon.py` names them.
+
+## Changed since, 27 December 2026, 06:39 UTC
+
+| File | Changed | SHA-256 now |
+| --- | --- | --- |
+| `frame.toml` | The photograph of 1940 has its new camera; the picture of 2021, the base plan and the plan of 1933 are registered as surveys | `4c8ce0f7ae946553544166e599122fcb002a13540e45a4616a991465d1a4c19b` |
+| `streets.toml` | Eight kerbs of the other side of the street added. No older line moved | `7d84323312bdc4fd1b00dfdb035675bc9cf26841b52f2b53f346f82e3ba04191` |
+| `places.toml` | Casa del Balilla placed by its own feet in the photograph, flat 9 by all sources together, the officers' club by two plans. Readings of 1940 and 2021 added | `0a7d47d94734b289ced35aca006d9fb6e65fa148937b4e344565bccc5cb1b431` |

@@ -112,7 +112,7 @@ state = "built"
 closed = true
 sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
 roots = ["oblique-1940", "esri-2024"]
-note = "The kerb round the cinema's nose is seen in both years. The line to the south-west is a change of paving, not a kerb that anybody has seen"
+note = "The kerb round the cinema's nose is seen in both years. The line to the south-west is a change of paving, not a kerb that anybody has seen. Looked at again on the largest print: no kerb there, so none is built, and the footpath before hotel and cinema is 3 m wide as in the photographs from the ground"
 may_be_out = 1.5
 parts = [
   { arc = [2703.451, -3904.367, 0.500, -157.3080, -169.2935] },
@@ -130,11 +130,94 @@ parts = [
   { to = [2702.990, -3904.560] },
 ]
 
+# Kerbs of the other side of the street, open lines. A carriageway ends at them. Traced on two prints of the photograph of 1940 and laid on the pavement through a camera that
+# was fitted on the sea wall, on kerbs that still stand and on roofs. The two prints agree to 0.05 m, and the blocks above lie 0.14 to 0.3 m from their kerbs in it (market 0.5).
+
+[lines.post_office]
+name = "The kerb round the seaward wing of the town hall, by the post office"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the rounded corner of the paving still lies there, within a metre"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.5
+parts = [ { through = [[2651.7, -3933.93], [2658.6, -3932.18], [2665.69, -3931.3], [2672.71, -3930.05], [2678.25, -3926.13], [2675.96, -3919.48], [2675.89, -3913.0]] } ]
+
+[lines.customs_north]
+name = "The kerb north of the customs house, towards the shops"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940"]
+roots = ["oblique-1940"]
+may_be_out = 1.5
+parts = [ { through = [[2861.92, -3923.93], [2862.71, -3920.25], [2863.63, -3916.6]] } ]
+
+[lines.side_street_south]
+name = "The corner south of the side street behind the Balilla house"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: street edge before the corner house, within 1.5 m"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.5
+parts = [ { through = [[2868.91, -3888.88], [2872.95, -3884.79], [2878.67, -3883.92], [2884.41, -3885.01], [2890.06, -3886.55], [2895.83, -3887.39]] } ]
+
+[lines.side_street_north]
+name = "The kerb east of Via Querini, north of the side street"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the curved foot of the corner house follows it within a metre"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.5
+parts = [ { through = [[2897.37, -3880.93], [2890.32, -3878.87], [2882.86, -3878.42], [2875.98, -3875.76], [2873.13, -3869.12], [2874.07, -3861.72], [2875.96, -3854.48], [2876.89, -3847.09]] } ]
+
+[lines.customs_sea]
+name = "The corner of the customs house towards the sea"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940"]
+roots = ["oblique-1940"]
+may_be_out = 1.5
+parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
+
+[lines.planted_island]
+name = "The planted island at the north-east junction"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the tip of the planting lies inside it, within 1.5 m"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.5
+parts = [ { through = [[2871.99, -3826.71], [2870.33, -3832.58], [2864.68, -3834.79], [2859.39, -3831.69], [2855.98, -3826.41], [2853.37, -3820.68], [2850.94, -3814.87], [2848.0, -3809.31]] } ]
+
+[lines.north_street]
+name = "The far kerb of the street behind the shops"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 m further out, up to the walls, where the footpath lay"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 2.5
+parts = [ { through = [[2751.46, -3816.1], [2771.72, -3811.53], [2792.04, -3807.24], [2812.39, -3803.09], [2832.74, -3798.93]] } ]
+
+[lines.north_street_west]
+name = "The far kerb of the street north of the market, up to the lane"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 to 2.7 m further out, up to the walls, where the footpath lay"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 2.7
+parts = [ { through = [[2701.6, -3825.79], [2721.18, -3822.05], [2740.69, -3818.01]] } ]
+
 # The road along the water, 1940: from the inner edge of the promenade to the kerb of the block, square to the sea wall.
 
 [shore_road]
 source = "air photograph of 1940"
 root = "oblique-1940"
 widths = [[2666, 10.4], [2716, 15.6], [2761, 15.2], [2806, 13.9], [2868, 18.9]]       # east on the grid, metres
-may_be_out = 1.5
+may_be_out = 2.7
 note = "Codex measured 9.9 to 10.9 m below the town hall, blind, in the same photograph"

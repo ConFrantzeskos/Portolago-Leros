@@ -1,6 +1,6 @@
 """Portolago in the spring of 1939: ground, streets, quay, planting and hills, with the finished buildings in place.
 
-"$BLENDER" -b --python-exit-code 1 -P town.py -- out.blend [module ...]
+    "$BLENDER" -b --python-exit-code 1 -P town.py -- out.blend [bare] [module ...]      bare: ground, water, streets and houses only
 The shore, hills and street lines are surveyed. Paving, planting and street
 furniture are inferred from period photographs. Buildings without a finished
 module keep their earlier study.
@@ -29,6 +29,7 @@ from shapely.prepared import prep
 
 import arredi
 import boats
+import canon
 import clipped
 import fronts
 import light
@@ -56,9 +57,11 @@ ALL = ["school", "townhall", "cinema", "hotel", "querini", "church", "customs", 
 # Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
 LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |P  |H  |G \| ")
 X0, Y0, X1, Y1, STEP = 2170.0, -4330.0, 3020.0, -3550.0, 1.25
-# The shore from the town hall past the hotel and cinema, then round to the point south of the school.
-SHORE = [(2588.0, -3971.0), (2614.0, -3959.0), (2640.0, -3949.6), (2668.0, -3943.0), (2700.0, -3939.4), (2730.0, -3939.4), (2760.0, -3943.2), (2790.0, -3949.8), (2822.0, -3958.2), (2857.0, -3971.2), (2900.3, -3997.5), (2914.5, -4014.5), (2918.8, -4027.0), (2921.5, -4045.0), (2918.8, -4058.0)]
-OUT, WALK, ROAD, QUAY = 0.6, 4.2, 9.0, 1.60   # how far the quay stands out from the surveyed shore, then its footpath, the carriageway behind it, and its level
+# The sea wall, the quays and their levels come from the canon (canon/edge.toml and canon/land.toml), as measured. Every line there is the outer top edge of a wall.
+QUAY, SEA = canon.layer("land")["quay"]["level"], canon.layer("land")["zero"]["above_mean_sea"]
+LIP, NAVAL_LIP = 0.68, 0.66                    # how far a coping stands out from the middle line that a wall is built on, before the town and at the base
+WALK = canon.layer("edge")["promenade"]["width_1940"] - LIP - 0.32      # from that line to the back of the footpath: the kerb behind it is streets.KERB wide
+ROAD = min(w for _, w in canon.layer("streets")["shore_road"]["widths"])      # the carriageway along the water at its narrowest. It widens to the kerbs of the blocks
 
 
 def matrix(p):
@@ -148,8 +151,6 @@ def grow(mask, times=1):
 # Copernicus height in the town, opened over 60 m, against the height of the ground there. The satellite saw roofs and trees.
 # Controls: school, customs, hotel, cinema, Balilla, shop blocks and market as triangulated (the market's floor is 1.80 m on its own survey), then the church and apartment block 07 in the drone photograph.
 TRUE = [(0.0, 0.0), (1.5, 1.5), (2.0, 1.70), (3.9, 1.77), (5.04, 1.80), (5.5, 2.25), (6.4, 3.6), (8.0, 6.3), (10.0, 9.2), (12.5, 12.5), (900.0, 900.0)]
-# These stand on the ground as corrected; the others have levels of their own.
-GROUNDED = re.compile(r"villa-|palazzina-|workers-|ginnasio")
 
 
 def bare(z, dry, x, y):
@@ -175,7 +176,13 @@ def bare(z, dry, x, y):
     true = np.interp(floor, *zip(*TRUE)) + smooth(floor, 5.0, 10.0) * (z - floor)
     gx, gy = np.meshgrid(x, y)
     town = smooth(gx, 2430, 2475) * smooth(-gx, -2990, -2950) * smooth(-gy, 3565, 3640)
-    return np.where(dry, z + town * np.minimum(true - z, 0.0), z)
+    seen = np.where(dry, z + town * np.minimum(true - z, 0.0), z)
+    # On the flat the architects' levels rule (canon/land.toml). On the slopes nobody wrote any down, and the satellite is all there is. At the rim both meet.
+    rim = np.minimum.reduce([gx - x[0], x[-1] - gx, gy - y[0], y[-1] - gy])
+    flat = (1 - smooth(true, 7.0, 12.0)) * smooth(rim, 5.0, 45.0)
+    known = canon.ground(gx, gy)
+    flat = np.where(dry & ~np.isnan(known), flat, 0.0)
+    return seen + flat * (np.nan_to_num(known) - seen), flat
 
 
 class Field:
@@ -191,7 +198,7 @@ class Field:
                 hit = tree.ray_cast(Vector((x, y, 900)), down)[0]
                 z[j, i] = hit.z if hit else -3
         self.dry = z > 0.12
-        self.natural = bare(np.where(self.dry, soft(z, 4), z), self.dry, self.x, self.y)
+        self.natural, self.flat = bare(np.where(self.dry, soft(z, 4), z), self.dry, self.x, self.y)
         self.fixed, self.target = np.zeros_like(self.dry), np.zeros_like(z)
         self.kind = {k: np.zeros_like(self.dry) for k in ("plot", "road", "built", "walk", "bed")}
         self.terraces = []                       # (shape, prepared shape, cells inside): ground that ends at a wall and not in a slope
@@ -220,6 +227,14 @@ class Field:
     def level(self, mask, z):
         self.target = np.where(mask, z, self.target)
         self.fixed |= mask
+
+    def paved(self, mask):
+        """Where the top of the pavement lay in the cells asked for: as measured on the flat, and half a pace above the ground on the slopes."""
+        j, i = np.nonzero(mask)
+        out = np.zeros_like(self.natural)
+        share, own = self.flat[j, i], self.natural[j, i]
+        out[j, i] = own + share * (np.nan_to_num(canon.pavement(self.x[i], self.y[j])) - own) + (1 - share) * 0.15
+        return out
 
     def settle(self, turns=90, hold=0.965):
         """Ease the open ground into every level that has been fixed."""
@@ -669,7 +684,9 @@ CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "col
 
 MARKET_PLAN = [(2708.6, -3831.2), (2725.8, -3828.2), (2741.6, -3825.0), (2744.1, -3825.4), (2745.8, -3827.5), (2749.0, -3838.4), (2752.8, -3853.1), (2752.5, -3855.6), (2751.4, -3856.7), (2750.1, -3857.2),
                (2729.3, -3859.6), (2723.2, -3861.4), (2712.5, -3862.5), (2709.0, -3851.0), (2707.0, -3843.0), (2707.3, -3833.0)]
-MARKET_WAS = 4.10   # its level in the island file, taken from the satellite
+MARKET_WAS = 2733.4265, -3842.8369, 4.4163   # the middle of its ring in the island file, whose level was taken from the satellite
+MARKET_MOVE = tuple(moves.MARKET[i][3] - MARKET_WAS[i] for i in range(3))
+MARKET_PLAN = [(x + MARKET_MOVE[0], y + MARKET_MOVE[1]) for x, y in MARKET_PLAN]
 
 
 def market():
@@ -705,7 +722,7 @@ def market():
     group = next(c for c in bpy.data.collections if c.name.startswith("16  "))
     for o in group.all_objects:
         if o.parent is None:
-            o.matrix_world = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ o.matrix_world
+            o.matrix_world = Matrix.Translation(MARKET_MOVE) @ o.matrix_world
     # Its plinth and steps were drawn on level ground, 30 cm deep. The street falls away further than that, so carry them down.
     for o in group.all_objects:
         if o.type == "MESH" and re.search(r"stone steps and end-on|exterior thresholds|corner plinth|ground_plinth|entrance . stone pavement", o.name):
@@ -716,12 +733,12 @@ def market():
             o.data.vertices.foreach_set("co", v.ravel())
             o.data.update()
     bpy.context.view_layer.update()
-    # From its own plan to the map, down to the street with the rest. The cameras, the flag and the photographs all rely on moves.MARKET being the same.
-    place = Matrix.Translation((0, 0, moves.PLACES["market"][2][3] - MARKET_WAS)) @ place
+    # From its own plan to the map, to the place in canon/places.toml. The cameras, the flag and the photographs all rely on moves.MARKET being the same.
+    place = Matrix.Translation(MARKET_MOVE) @ place
     off = max((place @ Vector(p) - Matrix(moves.MARKET) @ Vector(p)).length for p in ((0, 0, 0), (-22, -15, 20), (15, 15, 0)))
-    print("MARKET stands", round(off, 4), "m from where the photographs have it", flush=True)
+    print("MARKET stands", round(off, 4), "m from its measured place", flush=True)
     if off > 0.02:
-        raise SystemExit("The market has moved. Solve moves.MARKET again before building on it.")
+        raise SystemExit("The market in the island file has moved. Set MARKET_WAS again before building on it.")
     fronts.build(group, place, fronts.looks(new))
     whiten(group.all_objects)
     for o in [o for o in bpy.context.scene.objects if "Sign " in o.name and o.name.startswith(("P • ", "S • "))]:
@@ -755,6 +772,8 @@ def finish():
     land = hillside()
     road = M.surface("Macadam", "tarred_gravel", "8d8371", 0.75, 0.8, 0.006, dust="a8997c")
     water = sea()
+    for o in bpy.data.collections["01 Water"].all_objects:       # the study had it at -0.4. The zero of the drawings is the level of the sea, as nearly as anybody can tell
+        o.matrix_world = Matrix.Translation((0, 0, SEA + 0.4)) @ o.matrix_world
     swap = {"01 Water": water, "02 Shoreline": land, "03 Southern terrain": land, "04 Terrain display": land}
     for name, mat in swap.items():
         for o in bpy.data.collections[name].all_objects:
@@ -770,8 +789,26 @@ def finish():
 
 # Seafront -------------------------------------------------------------------
 
-# From the aerial print: west and east side, and how far out. The print cuts the first one off 15 m from the wall; how much further it went is not known.
-JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
+def jetties():
+    """The jetties that stood before the town in 1938, each piece as its middle line and its width."""
+    return [(LineString(q["line"]), q["width"]) for k, d in canon.layer("edge")["piers"].items() if k in ("main", "short") for q in d["pieces"]]
+
+
+def wharf():
+    """The whole edge of the town's wall in three parts: what belongs to the naval base, the promenade, and the headland."""
+    from shapely.ops import substring
+    lines_ = canon.layer("edge")["lines"]
+    wall = LineString(canon.line(lines_["town_wall"]))
+    fine = np.arange(0, wall.length, 0.5)
+    at = np.array([wall.interpolate(d).coords[0] for d in fine])
+    a = fine[np.flatnonzero((at[:, 0] > PROMENADE[0]) & (at[:, 1] > -4030))[0]]
+    b = fine[np.flatnonzero((at[:, 0] > 2900) & (at[:, 1] < PROMENADE[1]))[0]]
+    join = lambda *parts: LineString([q for n, r in enumerate(parts) for q in (r.coords if not n else list(r.coords)[1:])])
+    naval, mole = LineString(canon.line(lines_["naval_quay"])), LineString(canon.line(lines_["mole_end"]))
+    return join(naval, substring(wall, 0, a)), substring(wall, a, b), join(substring(wall, b, wall.length), mole)
+
+
+PROMENADE = 2588.0, -4058.0                    # it begins opposite the town hall and ends in the bend before the headland, where the street plan's coloured road does
 
 
 # The naval base, from the root of its pier round to the town. The navy's bird's-eye view, drawn before 1934, and the general plan of after 1934 (Martinoli
@@ -781,20 +818,18 @@ JETTIES = [(2746.6, 2748.8, -3961.0), (2776.0, 2777.2, -3954.0)]
 # in 1496), and with the camera taken as ten metres above the sea it puts the edge of the west quay 3.5 m further out than the plan does. That is followed here. The slide fits as
 # well from any height between 8 and 14 m, and the wall and pier move out and in with it, by some 1.5 m for each metre. A Greek harbour chart of after the war (Laskaridis Foundation,
 # CC BY 4.0), set on nine known buildings to 4 m, draws the pier's outer edge 15 m from the quay: that speaks for this line, or for one slightly nearer, and against any farther out.
-NAVAL = [(2280.0, -4295.0), (2264.4, -4209.0), (2248.6, -4131.0), (2257.0, -4113.0), (2301.0, -4082.0), (2490.0, -4062.0), (2494.2, -4064.6), (2499.0, -4065.2), (2503.3, -4063.2), (2506.0, -4059.6),
-         (2506.2, -4055.4), (2504.8, -4052.0), (2503.0, -4049.8), (2529.0, -4020.0), (2562.0, -3987.0), (2588.0, -3971.0)]
 # The headland at the east end of the front. The street plan ("Strade, I lotto") draws its whole outline: the wall runs straight down the west side to a square
 # end and turns back, and beyond that the line is the ragged one of a natural shore. The plan of 1933 draws the same straight wall, and that of 1934 carries it
 # off the sheet. Today's edge has the same shape and lies within some 20 m of both, so it is taken as theirs. The promenade stops where the coloured road does.
-HEAD = [(2918.8, -4058.0), (2916.5, -4069.1), (2888.2, -4126.6), (2914.0, -4128.4), (2930.6, -4097.4)]
 EDGE = 1.2                                     # its coping and the strip behind it, flush with each other
-PIER = [(2279.5, -4296.6), (2360.0, -4298.4)]  # "Pontile ormeggio navi locali": 80 m long and narrow, with a small square end
+PIER = canon.layer("edge")["piers"]["south"]["pieces"][0]["line"]
+PIER = [[PIER[0][0] - 12.0, PIER[0][1] - 12.0 * (PIER[1][1] - PIER[0][1]) / (PIER[1][0] - PIER[0][0])], PIER[1]]      # carried back into the quay it springs from  # "Pontile ormeggio navi locali": 80 m long and narrow, with a small square end
 # The mooring pier that runs before the west quay from the corner by the Casa Rossa to the pier above. The general plan of after 1934 draws it with three short links to the quay,
 # and the slide of 1944 shows it built: a white cement deck on beams with splayed ends, standing on piers faced with cut stone, thirteen metres apart, with broad footings
 # at the water. Its middle line, width, links and the first of its piers are measured on the slide between -4126 and -4161 and on the plan beyond. On the plan both ends are
 # carried by something solid: the north end springs from the corner of the quay, where its outer edge meets the line of the front, and the south end lies on the pier above.
 # The three stands between the first two links are set out evenly, which is inferred.
-MOORING = [(2260.0, -4107.4), (2265.2, -4131.0), (2272.3, -4161.5), (2281.5, -4208.0), (2297.2, -4295.4)]
+MOORING = canon.layer("edge")["piers"]["mooring"]["pieces"][0]["line"]
 LINKS, DECK = (-4162.3, -4208.3, -4257.0), 4.6
 PILES = (-4122.9, -4135.9, -4148.9, -4173.8, -4185.3, -4196.8, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
 FERRY = [(2250.0, -4317.0), (2283.0, -4299.6), (2420.0, -4284.0), (2420.0, -4392.0), (2252.0, -4392.0)]
@@ -840,9 +875,9 @@ def footings(field, group, mats, plans, paving=None, step=0.5):
     print("FOOTINGS", int(made), "m", flush=True)
 
 
-def seafront(points=None, inland=(2720, -3930)):
-    """The edge of the quay, and strips of ground measured inland from it."""
-    line = LineString(points or SHORE).offset_curve(-OUT, join_style=1).simplify(0.05)
+def seafront(edge=None, inland=(2720, -3930), lip=LIP):
+    """The middle line of the wall, and strips of ground measured inland from it. edge: the outer top edge, as surveyed, from west to east."""
+    line = (edge or wharf()[1]).offset_curve(lip, join_style=1).simplify(0.002)      # inland is on the left
     land = lambda d: line.buffer(d, single_sided=True, join_style=1)
     side = 1 if land(26).contains(Point(*inland)) else -1
     strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
@@ -854,7 +889,7 @@ FORECOURT = [(2222, -4142), (2262, -4128), (2330, -4100), (2330, -4040), (2262, 
 
 def naval_front():
     """The same for the naval base, with the ground its cement covers."""
-    line, side, strip = seafront(eased(NAVAL), (2364, -4060))
+    line, side, strip = seafront(wharf()[0], (2364, -4060), NAVAL_LIP)
     parade = strip(EDGE, 23.0).intersection(Polygon([(2306, -4100), (2446, -4085), (2452, -4030), (2312, -4030)]))
     apron = unary_union([strip(EDGE, 9.6), parade]).buffer(-3.0).buffer(3.0)
     return line, side, strip, apron
@@ -862,7 +897,7 @@ def naval_front():
 
 def headland():
     """The same for the headland east of the town."""
-    line, side, strip = seafront(eased(HEAD, 1.6, 4), (2912, -4108))
+    line, side, strip = seafront(wharf()[2], (2912, -4108), NAVAL_LIP)
     return line, side, strip, strip(EDGE, 9.6).buffer(-1.0).buffer(1.0)
 
 
@@ -994,6 +1029,9 @@ def mooring(mats, group, line, side):
 BOLLARDS = 16.0                                # metres between them, inferred
 
 
+RAIL = LIP - 0.42                              # the piers of the railing stand on the coping: their middle, out from the wall's middle line. The outer edge is read in 1940 and 1943
+
+
 def bollard(k):
     """How far along a quay the bollard k stands. The slide of 1944 fixes one of them on the west quay of the base."""
     return BOLLARDS * (k + 0.5) - 5.0
@@ -1020,14 +1058,20 @@ def quay(mats, group):
     b.slab(unary_union([strip(0, WALK), line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
     b.slab(line.buffer(0.6, cap_style=2, join_style=1), 0.2, QUAY - 0.22, "quay")
     b.slab(line.buffer(0.68, cap_style=2, join_style=1).difference(joints), QUAY - 0.2199, QUAY + 0.02, "kerb")
-    for x0, x1, y in JETTIES:
-        b.slab(box(x0, y, x1, -3939.0).difference(strip(0, 3)).difference(line.buffer(0.7)), 0.62, 0.92, "jetty")
-        for k in range(int((-3939.0 - y) / 2.9)):
-            for x in (x0 + 0.22, x1 - 0.22):
-                b.slab(box(x - 0.13, y + 0.5 + 2.9 * k - 0.13, x + 0.13, y + 0.5 + 2.9 * k + 0.13).difference(strip(0, 3)), -3.0, 0.63, "jetty")
+    ashore = strip(0, 3).union(line.buffer(0.7))
+    for way, wide in jetties():
+        # A low deck of timber on posts. How high it stood is not known: a photograph of after the war shows it a little below the quay.
+        b.slab(way.buffer(wide / 2, cap_style=2).difference(ashore), QUAY - 0.45, QUAY - 0.15, "jetty")
+        (x0, y0), (x1, y1) = way.coords[0], way.coords[-1]
+        n = int(way.length / 2.9)
+        u, w = ((x1 - x0) / way.length, (y1 - y0) / way.length), wide / 2 - 0.22
+        for k in range(n + 1):
+            q = way.interpolate(min(0.5 + 2.9 * k, way.length - 0.3))
+            for d in (-w, w) if wide < 4 else (-w, 0.0, w):
+                b.slab(Point(q.x - u[1] * d, q.y + u[0] * d).buffer(0.13, 8).difference(ashore), -3.0, QUAY - 0.44, "jetty")
     b.make(mats)
     heap = ROOT / "work" / "vision" / "stones.npz"
-    if not heap.exists():
+    if stones.stale(heap):
         subprocess.run([sys.executable, str(File(stones.__file__)), str(heap)], check=True)
     stones.bank(line, side, group, heap)
 
@@ -1066,12 +1110,12 @@ def stand(objects, group, x, y, turn, top, front, back, half):
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
 CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
-        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.1, -3818.35, 10.5), ("balilla black", 2845.0, -3850.6, 184)]
+        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2727.3, -3822.3, 11.3), ("balilla black", 2845.0, -3852.8, 183.5)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
-CYCLES = [(2746.3, -3856.9, 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
+CYCLES = [(2746.3 + MARKET_MOVE[0], -3856.9 + MARKET_MOVE[1], 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
-PALMS = [(2702.4, -3908.1, 5.0), (2879.0, -3837.0, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
+PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
 
 
 LAMP_1935 = (2743.3, -3942.0)   # the lamp in the photograph of the square with the crowd, by its line of sight and the row of piers
@@ -1091,10 +1135,12 @@ def furnish(net, top, group, sights=(), walks=()):
     drum, lamp, first, tall, pipe = held(life.cippo()), held(life.lamp_quay()), held(life.lamp_quay(box=True)), held(life.lamp_street()), held(life.rail())
     shine, spots = [], []
     n = int((line.length - 2) / life.SPAN)
+    from shapely.affinity import scale
+    roots = [(scale(way, 1.15, 1.15), wide) for way, wide in jetties()]
     for k in range(n + 1):
         p, q = line.interpolate(1 + k * life.SPAN), line.interpolate(1.1 + k * life.SPAN)
         d = ((q.x - p.x) * 10, (q.y - p.y) * 10)
-        spots.append((p.x - d[1] * side * 0.72, p.y + d[0] * side * 0.72))
+        spots.append((p.x + d[1] * side * RAIL, p.y - d[0] * side * RAIL))
     def bars(x, y):
         """Would a lamp post here stand across the middle of a picture?"""
         p = Vector((x, y))
@@ -1120,11 +1166,11 @@ def furnish(net, top, group, sights=(), walks=()):
             shine.append((x + life.LAMP_OUT * cos(inland), y + life.LAMP_OUT * sin(inland), QUAY + life.lamp_glass()))
         else:
             put(drum, group, x, y, QUAY, out)
-        if k < n and not any(a - 0.8 < (x + spots[k + 1][0]) / 2 < b + 0.8 for a, b, _ in JETTIES):
+        if k < n and not any(way.buffer(wide / 2 + 0.8).intersects(LineString([(x, y), spots[k + 1]])) for way, wide in roots):
             u, w = spots[k + 1][0] - x, spots[k + 1][1] - y
             put(pipe, group, x, y, QUAY, atan2(w, u), size=((u * u + w * w) ** 0.5 / life.SPAN, 1, 1))
     for x, y, z, turn in net.spots():
-        if not LineString(SHORE).distance(Point(x, y)) < 15 and not bars(x, y):
+        if not line.distance(Point(x, y)) < 15 and not bars(x, y):
             put(tall, group, x, y, z, turn)
             shine.append((x + life.LAMP_OUT * cos(turn), y + life.LAMP_OUT * sin(turn), z + life.lamp_glass(6.20)))
     made = life.cars({c[0] for c in CARS})
@@ -1277,12 +1323,13 @@ def tree_ring(x, y, top, group, r, seed):
 # boat lies at the first jetty, two off the end of the second and one bow in at the landing: sort, place, heading in degrees, then where the
 # line is made fast. On both sides of the stones the wall drops sheer to the water for boats to dock: sort, metres along the front, which way the bow
 # points. Then boats at anchor. The print does not reach those; their places are chosen here.
-MOORED = [("sakoleva", 2750.9, -3954.6, 91, (2748.5, -3948.2, 0.95)), ("skiff", 2776.7, -3957.6, 84, (2776.6, -3954.1, 0.95)), ("varka", 2775.9, -3964.4, 97, (2776.3, -3954.1, 0.95)), ("skiff", 2701.6, -3947.4, 92, (2700.2, -3940.6, 1.63))]
+DECKED = QUAY - 0.13                           # a line made fast on a jetty
+MOORED = [("sakoleva", 2751.5, -3955.6, 92, (2749.4, -3948.6, DECKED)), ("skiff", 2776.7, -3957.6, 84, (2776.6, -3953.8, DECKED)), ("varka", 2775.9, -3964.4, 97, (2776.3, -3953.8, DECKED)),
+         ("skiff", 2701.6, -3947.8, 92, (2700.2, -3940.0, QUAY + 0.03))]
 ALONGSIDE = [("caique", 8, 1), ("varka", 17.5, -1), ("blue", 25.5, 1), ("ochre", 224, 1), ("varka", 233, -1), ("caique", 262, 1), ("skiff", 272, -1), ("caique", 297, 1), ("varka", 309, 1), ("blue", 317, -1), ("skiff", 324.5, 1), ("caique", 336, -1), ("ochre", 347, 1), ("varka", 353, -1),
              ("sakoleva", 372, -1), ("blue", 384, 1), ("skiff", 390, 1)]
 ANCHORED = [("caique", 2877.0, -4012.0, 143), ("varka", 2851.5, -3996.0, 126), ("sakoleva", 2872.0, -4070.0, 17), ("skiff", 2904.0, -4049.0, 166), ("varka", 2749.0, -4098.0, 23), ("caique", 2724.0, -4052.0, 195),
             ("blue", 2768.0, -4030.0, 160), ("ochre", 2633.0, -3976.0, 28), ("caique", 2652.0, -3984.0, 12), ("blue", 2716.0, -3985.0, 21), ("varka", 2596.0, -3992.0, 34), ("ochre", 2808.0, -3986.0, 9), ("varka", 2829.0, -3981.0, 151), ("blue", 2889.0, -4031.0, 20)]
-SEA = -0.4
 
 
 NAVAL_BOATS = [("skiff", 60, 1), ("varka", 92, -1), ("caique", 216, 1), ("sakoleva", 392, 1), ("varka", 408, -1), ("skiff", 474, 1), ("caique", 497, 1), ("ochre", 509, -1), ("varka", 560, 1)]
@@ -1886,7 +1933,8 @@ def modules(names):
             yield n, __import__(n)
 
 
-def build(names):
+def build(names, grey=False):
+    """The town. A bare one is layers 0 to 5 and nothing on them: ground, water's edge, streets and houses, to be laid over the old photographs before it is locked."""
     bpy.ops.wm.open_mainfile(filepath=str((ROOT / "blender" / "Leros.blend").resolve()))
     for name in [c.name for c in bpy.data.collections if LATER.match(c.name)]:
         c = bpy.data.collections.get(name)
@@ -1918,7 +1966,7 @@ def build(names):
     paved = field.cells(front.buffer(1.3)) & ~brink
     # The streets are laid afresh, and the ground stops at the sea rim.
     window = box(X0, Y0, X1, Y1)
-    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.HUB), Polygon(streets.SQUARE), strip(0, WALK + ROAD), apron]).buffer(6)
+    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.MIDDLE), strip(0, WALK + ROAD), apron]).buffer(6)
     for o in bpy.data.collections["13 Town streets"].all_objects:
         g = bmesh.new()
         g.from_mesh(o.data)
@@ -1934,10 +1982,8 @@ def build(names):
     field.natural = np.where(behind, np.maximum(field.natural, QUAY - 0.2), field.natural)
     field.level(paved, QUAY - 0.45)
     # The cement of the naval base falls gently from the buildings to the water.
-    j, i = np.nonzero(field.cells(apron.buffer(1.2)) & ~paved & ~wet)
-    off = np.array([rim.distance(Point(field.x[a], field.y[b])) for a, b in zip(i, j)])
-    fall = np.zeros_like(field.dry), np.zeros_like(field.natural)
-    fall[0][j, i], fall[1][j, i] = True, QUAY - 0.14 + 0.034 * np.maximum(off - EDGE, 0)
+    fall = field.cells(apron.buffer(1.2)) & ~paved & ~wet, None
+    fall = fall[0], field.paved(fall[0]) - 0.14
     field.level(*fall)
     field.dry |= fall[0]
     # Behind the cement of the headland the ground is trodden bare, as on any quay where goods are set down.
@@ -1962,12 +2008,13 @@ def build(names):
     field.kind["road"] |= seen
     print("OLD ROADS LEFT", int(seen.sum() * STEP ** 2), "m2", flush=True)
     # The market and the blocks round it stand on level ground.
-    block = field.cells(Polygon(streets.MARKET).buffer(1.0))
+    court = streets.measured()["market"]
+    block = field.cells(court.buffer(1.0))
     field.level(block, moves.PLACES["market"][2][3] - 0.16)
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts = [], []
-    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(Polygon(streets.MARKET), moves.PLACES["market"][2][3])]
+    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, moves.PLACES["market"][2][3])]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -1980,9 +2027,6 @@ def build(names):
                 survey.refit(key, set(bpy.data.objects) - before)
             arredi.fold_back(set(bpy.data.objects) - before)
             made.name = f"{p['site']} as designed • {key}"
-            if GROUNDED.match(key):
-                j, i = field.cell(*p["grid"])
-                p = dict(p, level=float(field.natural[j - 6:j + 7, i - 6:i + 7].mean()) + 0.15)
             if key in ("ginnasio", "airmen"):
                 # Drawn and never built, with no known site: seen in their own shots alone.
                 made["only"] = key
@@ -2102,11 +2146,14 @@ def build(names):
         yard_ = Matrix(sites["barracks"]["matrix"])
         drill.ground(field, lambda pts: Polygon([(yard_ @ Vector((x, y, 0))).to_2d() for x, y in pts]), seen | paved | field.kind["built"])
     field.kind["plot"] &= ~field.kind["bed"]
-    field.settle()
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
                           [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
+    # The streets keep their own levels, and the ground eases into them.
+    ways = field.cells(unary_union([net.road, net.kerb, net.walk])) & ~field.fixed
+    field.level(ways, field.paved(ways))
+    field.settle()
     net.level(field, soft, [(front, QUAY), *floors])
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])
@@ -2141,6 +2188,10 @@ def build(names):
     came(before, but=[earth])
     ground = tree_of([earth])
     skirt(earth)
+    if grey:
+        light.setup(scene)
+        scene["sites"] = json.dumps(moves.with_stills(sites))
+        return sites
     garden = Garden(field, tree_of(hills), group, sight, eyes)
     plant_town(garden)
     plant_beds(garden, beds)
@@ -2180,8 +2231,17 @@ def version():
 
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    sites = build(a[1:] or ALL)
+    grey = "bare" in a
+    sites = build([n for n in a[1:] if n != "bare"] or ALL, grey)
     File(a[0]).with_suffix(".sites.json").write_text(json.dumps(sites))
+    if grey:
+        File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))
+        bpy.context.scene["model"] = version()
+        bpy.ops.outliner.orphans_purge(do_recursive=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)
+        print("SAVED", len(bpy.data.objects), "objects, bare", flush=True)
+        sys.stdout.flush()
+        os._exit(0)
     clothes = File(a[0]).resolve().parent / "wardrobe.blend"      # made by wardrobe.py
     if clothes.exists():
         import wardrobe

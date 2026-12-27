@@ -22,6 +22,7 @@ from numba import njit
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import canon
 import lightcheck
 from develop import develop, meter, reading, room
 
@@ -374,7 +375,7 @@ def gather(z, ct, rgb, depth, whole, cams, share, step, out):
             out[oy, ox, 0], out[oy, ox, 1], out[oy, ox, 2] = max(s0 / m, 0), max(s1 / m, 0), max(s2 / m, 0)
 
 
-SEA = -0.4   # the level of the water in the model
+SEA = canon.layer("land")["zero"]["above_mean_sea"]   # the level of the water in the model
 
 
 def ripples(mss, seed=3, n=44):

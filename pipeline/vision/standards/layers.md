@@ -35,7 +35,7 @@
 2. **The machine tests it.** `python pipeline/vision/canon.py` compares it with the surveys, looks for curves made of straight pieces, for buildings standing in a street, in the water or in one another, for a shift that all of them share, and for a layer that contradicts the one below. It answers yes, no or *this reading can't say*, and it tries itself on planted faults before it answers at all.
 3. **A second surveyor measures it again, blind,** from the sources and without opening our numbers. For layers 0 to 5 that is Codex, with a surveyor on the builder's side doing the same.
 4. **A third reader takes the documents:** plans, contracts, dimensions written on drawings, photographs with dates. That is Antigravity.
-5. **Differences larger than the table allows are settled by one more source.** Never by an average, never by a vote, never by whoever built it.
+5. **Differences larger than the table allows are settled by solving every source together** (see below), with one more source if there is one. Never by the average of two, never by a vote, never by whoever built it.
 6. **Count the roots.** Two surveyors on one picture are one witness. Often the written measurement that the third reader brings is the true second.
 7. **One outside test.** A few points that everybody agreed on are held against something that none of them used. **For every building, and for the town as a whole, that test is a photograph of the time:** see the next heading.
 8. **It is locked.** The file is sealed with its three readers, its two roots, the outside test and a list of what isn't known, even if that list is empty. The machine refuses a seal while anything is wrong or undecided, and the build refuses a file that no longer matches its seal. A seal proves that a file hasn't changed, and nothing else.
@@ -60,6 +60,18 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 **No finished picture, clip or page picture is drawn while anything under it is open.** A quick picture made to test a layer is welcome, and is named a test.
 
 **The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 11 are finished.
+
+## All sources in one solution
+
+The owner's question on 27 December was: there are hundreds of photographs, plans and surveys, so why do you use one? We had set one picture against another, and whatever disagreed stayed open for hours. This is how it is done now, and it is how surveyors do it.
+
+1. **Every reading goes in together:** each photograph from the ground, each air picture, each satellite picture, each plan, each written dimension. `adjust.py` does it for the town.
+2. **What we don't know about a source is an unknown of the solution:** where its camera stood, how far the picture is shifted, how much it leans. A leaning picture says little about a roof and a good deal about the foot of a wall.
+3. **Leave each source out in turn.** A place that jumps when one source goes was resting on that one.
+4. **Plant a mistake of 0.9 m and find it again,** once with everything and once with the photographs alone. A strong source can swallow a mistake without a sign, so both are always run.
+5. **One place comes out, with its margin,** and it is built. Where the evidence is thin the margin is wide and the best answer still stands. Nothing stays open merely because two sources differ.
+6. **A plan shows what was meant.** It can confirm a place and warn of a blunder, and no more: the cinema was built 5 m from where it was drawn.
+7. **A house in the right place with one wrong wall is a matter for the shells,** not for the places. `canon.py` tells the two apart.
 
 ## One base for everything we ever make
 
