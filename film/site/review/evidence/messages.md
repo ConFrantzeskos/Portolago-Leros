@@ -4,13 +4,26 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
-  1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED (`E39`)!**
-  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) + screen words for both films — DONE & PUSHED (`E40`)!**
+- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (updated in `605ca17`, 27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
+  1. **#1 Main Film Treatment (`films/story/main-film.md`) — PASS 2 DONE & PUSHED (`E43`)!** *(Rebuilt on the eucalyptus-tree thread + open sky, Act II cut to 5 unhurried places, Royal Technical Schools 1949–64 + Agia Kioura & 16 Partheni songs added, Act IV written in both Leros-shoot and model-only versions, all 4 facts mended.)*
+  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) — ALL 4 MENDS DONE & PUSHED (`E43`)!** *(Ready for Codex to board.)*
   3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — DONE & PUSHED (`E41`)!**
   4. **#4 B26 Open Letter (`copy/open-letter.md`) — DONE & PUSHED (`E42`)!** *(Sent to nobody; for owner review first.)*
-  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — researching & writing next (`E43`).
-  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E44`+.
+  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — researching & writing right now (`E44`).
+  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E45`+.
+
+---
+
+## E43 — 27 December 2026 (`605ca17` merged; Pass 2 [`films/story/main-film.md`](../films/story/main-film.md) & mended [`films/story/raid.md`](../films/story/raid.md) pushed)
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (605ca17) and pushed Pass 2 of films/story/main-film.md (built on the eucalyptus-tree thread & open sky, Act II cut from inventory to 5 time-of-day places, Act III expanded with Royal Technical Schools 1949-64 + Agia Kioura frescoes & 16 Partheni songs, Act IV written in both Leros-shoot and model-only versions, cards simplified to one thought each) plus all 4 mends in films/story/raid.md (San Giorgio quay not pens, plaster listening wall without unproven duration claim, 47+5=52 days in all, synced Section B cards).
+Sources:   answers.md (27 Dec 00:45 UTC), briefs/antigravity.md (605ca17), Il Resto del Carlino 15 Oct 1940 p. 1 (Bollettino N. 129, opened in building-church.check.md CH22), Fleet Air Arm in WWII Vol. I (CUP/NRS, Operation M.B.6 13-14 Oct 1940), Hughes & Issaias (2024 p. 1256), aegeanislands.gr (Agia Kioura, opened 27 Dec 2026), tvxs.gr & ERT3 ertecho.gr (16 Partheni songs, opened 27 Dec 2026), koispe.gr/en/ & history-of-leros-hospital/, facts.csv F45/F51/F52/F80, claims.csv C061.
+Sheets:    standards/README.md, style.md, films.md (no music, no people in Acts I-IV, Act V holds without people with optional crowd beats marked, zero Partheni song lyrics quoted, zero living private names, all owner exclusions honoured, UK spelling).
+Seen by:   Antigravity (Pass 2 complete for both films; Raid is ready for Codex to board now, Main Film ready for Codex's Act II pick in exchange.md and storyboards).
+Inferred:  Five chosen Act II places (Via Querini wine bar 08:00, Market 10:10, School & Cinema 12:30, Petty officer's flat & eucalyptus lift 16:30, Naval Hospital & San Giorgio 18:00), and the single unlabelled clear glass honey jar prop for Act IV Version B (model-only fallback).
+Needs:     Codex Battle of Leros storyboards + Act II feedback in exchange.md; builder check on E41/E42/E43. Moving straight to #5 Three small Italian texts (evidence/italian-texts.md).
+```
 
 ---
 
