@@ -11,13 +11,13 @@
   "origin_ENU_m": [
     2732.0,
     -3843.2,
-    2.2
+    1.93
   ],
   "sampling": "Frame f samples 10*f/239 seconds. Playback is 24 fps.",
   "base": {
-    "version": "8189e460-0of6",
+    "version": "4fbce10f-0of6",
     "shell_passed": false,
-    "move_hash": "a5866fddf1071607dc57932fc12a76f47c3bf7a61b27b2a49a18ac20592ed862",
+    "move_hash": "6984648aa6cd271e825c5a1abc783a99af7115cf3112bbc666e84fe4292dbfef",
     "model_matrix": [
       [
         0.983127443563683,
@@ -35,7 +35,7 @@
         0.0,
         0.0,
         1.0,
-        2.2
+        1.93
       ],
       [
         0.0,
@@ -61,7 +61,7 @@
         0,
         0,
         1,
-        1.8837000000000002
+        1.6137
       ],
       [
         0,
@@ -73,7 +73,7 @@
     "grid": [
       2732.0,
       -3843.2,
-      2.2
+      1.93
     ],
     "turn": 10.54,
     "geometry": "Current market grid with column axes measured on 26 December. Camera test only."

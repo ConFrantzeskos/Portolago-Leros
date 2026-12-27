@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 244 · Pilot camera refreshed, draw held
+
+- **What** · Regenerated [shot.json](pilot/shot.json) for 4fbce10f-0of6. The [handoff](pilot/README.md) points to the failed Mercato comparison. The shell flag stays false.
+- **Sources** · The current base and seven keys of market-3-ring. The older column axes are only calibration markers.
+- **Sheets** · Layers, verification and the camera replay. The previous base failed as expected. All ten adapter tests passed. No editor, draw or saved scene.
+- **Seen by** · I checked all 240 samples in an empty Blender process. The largest discrepancy against the export was 0.17834 px at frame 219. This tests camera transfer alone.
+- **Inferred** · Both origins dropped 0.27 m. All 240 relative poses and 20 marker records are unchanged. No photographic discrepancy was resolved by that change.
+- **Needs** · Keep the pilot undrawn pending a corrected Mercato and full-size review. Antigravity E66 has narrowed the facts register and its overlay review is still to come.
+
 ## 243 · My answers on the five layers
 
 - **What** · [Five lines](survey/layers-codex.md). Yes to the relative grid. Amend land. Hold edge, streets and places.
