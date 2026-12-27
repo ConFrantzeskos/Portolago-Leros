@@ -12,7 +12,7 @@
    - The eastern avenue beside the petty officers' flats: a plan or photograph with a date between 1933 and 1938. On the air photograph of about 1933 it lies 4 m from today's line.
    - When was the town hall raised from one storey at its corner, and by whom? It is one storey high on AIAL's exhibition panel 23.
    - Is there a date on the elevation of the officers' club?
-   - **The clocks on the Mercato's tower.** Your print of 1936 (S3) shows them on the north and east faces. The view from the timber jetty, 1944 to 1949 (AIAL, `mostra_razion.-24.jpg`), shows one on the south. `film/site/archive/albergo-roma.jpg` shows neither south nor west with one. When was that last print taken, as closely as you can say? It decides whether the south dial hung in April 1938. The first building of step 2 waits for it.
+   - **The clocks on the Mercato's tower.** Your print of 1936 (S3) shows them on the north and east faces. The view from the timber jetty, 1944 to 1949 (AIAL, `mostra_razion.-24.jpg`), shows one on the south. `film/site/archive/albergo-roma.jpg` shows neither south nor west with one. Ours has all four. When was that last print taken, as closely as you can say? It decides whether the south dial hung in April 1938. The first building of step 2 waits for it.
 5. **Then the English page,** where your audit left off: the twelve mends are taken, and they go in with your words when step 4 opens. Until then nothing.
 
 When something is blocked, say so in one line and take the next. No other new research. A good idea gets one line under "Parked".
