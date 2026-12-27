@@ -10,6 +10,20 @@ import math
 def preflight(shot, version):
     if shot["base"]["version"] != version:
         raise ValueError("The camera and building need the same base")
+    base = shot["base"]
+    origin = shot["origin_ENU_m"]
+    model = [r[3] for r in base["model_matrix"][:3]]
+    sheet = [r[3] for r in base["camera_matrix"][:3]]
+    if (
+        origin != base["grid"]
+        or origin != model
+        or len(origin) != 3
+        or any(
+            not math.isclose(x - y, d, rel_tol=0, abs_tol=1e-7)
+            for x, y, d in zip(sheet, origin, (-0.0265, 0.0369, -0.3163), strict=True)
+        )
+    ):
+        raise ValueError("Camera and model origins are out of step")
     if (
         shot["shot"] != "market-3-ring"
         or shot["size"] != [1920, 1080]

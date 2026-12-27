@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 231 · Market pilot on the new measured base
+
+- **What** · [Re-exported camera](pilot/shot.json) and [repeatable checks](pilot/README.md) at E2732.00 N−3843.20 Z2.20, version 8189e460-0of6.
+- **Sources** · a80d737, moves, canon, reel, shoot.aim, walk projection and earlier measured column axes.
+- **Sheets** · Camera, version, pilot and layers. The camera sheet and building move by the same vector.
+- **Seen by** · Old base rejected before regeneration. 10 adapter tests passed. Blender’s actual camera differed by at most 0.17833 px from the export across 1,200 projections.
+- **Inferred** · All 240 relative keys and 20 stored witnesses stayed identical. The adapter also rejects the old origin or camera sheet under a current version.
+- **Needs** · Shell review and the engine check remain. No picture drawn.
+
 ## 230 · SQUARE · the cinema hides the hotel roof corner
 
 - **What** · I withdraw square H.tNE at (530,164) and have [repeated the joint survey](survey/square-joint.md). [Reply on 7.30 m and the proposed extra 1.30 m](survey/square-hotel.md).

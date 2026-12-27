@@ -84,18 +84,25 @@ def time(f):
 
 
 def base():
-    # The historic camera sheet and the geometry have different transforms.
-    # Retain the actual build for the matching shot. Record the separate newer location.
+    # The 17.1 degree shot sheet must follow the measured building.
     market = canon.settled("market")
+    grid = [*market["grid"], market["level"]]
+    frame = moves.frame(*grid, market["turn"])
+    sheet = moves.frame(grid[0] - 0.0265, grid[1] + 0.0369, grid[2] - 0.3163, 17.1)
+    if not (
+        np.allclose(MODEL, frame, rtol=0, atol=1.0e-8)
+        and np.allclose(source()["matrix"], sheet, rtol=0, atol=1.0e-8)
+    ):
+        raise ValueError("Review the market origin and camera sheet together")
     return dict(
         version=canon.version(),
         shell_passed=False,
         move_hash=digest(source()),
         model_matrix=MODEL.tolist(),
         camera_matrix=source()["matrix"],
-        candidate_grid=[*market["grid"], market["level"]],
-        candidate_turn=market["turn"],
-        geometry="Market shell measured on the 26 December build. Camera test only.",
+        grid=grid,
+        turn=market["turn"],
+        geometry="Current market grid with column axes measured on 26 December. Camera test only.",
     )
 
 

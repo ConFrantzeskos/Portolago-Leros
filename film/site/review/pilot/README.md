@@ -8,23 +8,23 @@ The test transfers the existing [market-3-ring](../../../../pipeline/vision/move
 
 - [Blender 4.5.18](blender_check.py) used the actual camera creation and aiming functions in an empty scene. A cubic Bézier evaluation at the same times was checked independently against the original Hermite evaluation. The maximum component difference across the 240 samples was 1.07 × 10⁻¹⁴. The test reads the actual camera with `world_to_camera_view`. It saves no scene and draws no picture.
 - [The Unreal projection calculation](../../../../pipeline/vision/walk/check.py) reads the exported centimetres, quaternion, lens and offset. The existing [walk format](../../../../pipeline/vision/walk/shot.py) measures from the image boundary. Add 0.5 to both coordinates from the reel’s pixel-centre convention.
-- **Largest difference over 1,200 projections** · 0.02958 px between reel and exported camera. Blender’s actual camera against the same export gives 0.17397 px at frame 236. These are CPU tests. The two-pixel engine limit from the earlier walk still needs a measured render.
+- **Largest difference over 1,200 projections** · 0.02996 px between reel and exported camera. Blender’s actual camera against the same export gives 0.17833 px at frame 219. These are CPU tests. The two-pixel engine limit from the earlier walk still needs a measured render.
 - Removing the shift misses by about 8.12 px. Sampling f/24 misses by 2.41 px at 120 and 3.98 px at 239. Reversing Y again misses by over 1,100 px. The nearest pair of markers stays 193.74 px apart or more. A planted half-metre camera move, a four-pixel witness error, an invalid coordinate at frame 57 and a stale base all fail.
 
 | Frame | Eye in Unreal cm, east / south / up | Yaw ° | Near test point x,y px | Worst Blender vs export px |
 | ---: | --- | ---: | --- | ---: |
-| 0 | −858.63, −199.73, 128.37 | +14.6741 | 1523.2,139.0 | 0.0267 |
-| 119 | −874.21, 103.58, 128.37 | −5.2423 | 1036.7,91.0 | 0.0256 |
-| 120 | −873.90, 106.12, 128.37 | −5.4094 | 1031.9,90.8 | 0.1270 |
-| 239 | −784.38, 396.34, 128.37 | −25.3259 | 473.0,105.4 | 0.0587 |
+| 0 | −858.63, −199.73, 128.37 | +14.6741 | 1523.2,139.0 | 0.0746 |
+| 119 | −874.21, 103.58, 128.37 | −5.2423 | 1036.7,91.0 | 0.0238 |
+| 120 | −873.90, 106.12, 128.37 | −5.4094 | 1031.9,90.8 | 0.0344 |
+| 239 | −784.38, 396.34, 128.37 | −25.3259 | 473.0,105.4 | 0.0792 |
 
 The five fixed markers use the measured axes of columns 04–07 at alternating heights plus one synthetic near mark at (−5,0,2.60) in market coordinates. Only the axes come from the [survey](../survey/market-shell.md). The heights and near mark are calibration choices. Hide geometry for the marker pass. A 1.5 cm radius gives 0.03 scale on the engine's metre-diameter sphere. Ship-sized markers would overlap.
 
 ## Which origin
 
-The [move](../../../../pipeline/vision/moves.py) uses a sheet turned 17.1°. The measured town of 26 December uses 10.54°. Map the eye from its own sheet to grid metres and each witness from the building to the same grid. Subtract the measured court origin (2733.4265, −3842.8369, 2.1163), reverse north once, and multiply by 100. Quaternion order is x, y, z, w. The origin is the centre of the market at its own zero. The camera is 1.2837 m above that zero.
+The [move](../../../../pipeline/vision/moves.py) uses a sheet turned 17.1°. The market in the [shared grid](../../../../pipeline/vision/canon/places.toml) uses 10.54°. Map the eye from its own sheet to grid metres and each witness from the building to the same grid. Subtract the court origin (2732.00, −3843.20, 2.20), reverse north once, and multiply by 100. Quaternion order is x, y, z, w. The origin is the centre of the market at its own zero. The camera is 1.2837 m above that zero.
 
-**Version boundary** · The open reference at export is `5af93c79-0of6`. The [new table](../../../../pipeline/vision/canon/places.toml) proposes (2732.00, −3843.20, 2.20). Applying it to the shell alone would move the geometry about 1.47 m relative to the camera. Keep the same shot by moving camera, witnesses and shell together, or regenerate from the builder’s corrected move if that changes. The JSON records both origins and the move fingerprint. It approves no geometry. A changed version needs a fresh comparison.
+**Version boundary** · The current base is `8189e460-0of6` from a80d737. The old export on `5af93c79-0of6` failed preflight as intended. The model and camera sheet both moved (−1.4265, −0.3631, +0.0837) m. Relative to the court all 240 exported poses and all 20 witness records match the old ones exactly. The JSON records the origin, both matrices and the move fingerprint. The exporter checks the current origin and the camera sheet’s offset. Engine preflight also rejects displaced origins under an unchanged version. The marker axes still refer to the December 26 measured shell. Their use for calibration approves no geometry.
 
 ## Reproduction and engine handoff
 

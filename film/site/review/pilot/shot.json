@@ -9,33 +9,33 @@
   "film_width_mm": 36.0,
   "axes": "UE X east, Y south, Z up in cm from market centre at local ground zero. Quaternion xyzw.",
   "origin_ENU_m": [
-    2733.4265,
-    -3842.8369,
-    2.1163
+    2732.0,
+    -3843.2,
+    2.2
   ],
   "sampling": "Frame f samples 10*f/239 seconds. Playback is 24 fps.",
   "base": {
-    "version": "5af93c79-0of6",
+    "version": "8189e460-0of6",
     "shell_passed": false,
-    "move_hash": "c854e14e6b4b8a67fff55f81f21f05266be02a364c4e7505cb8ccebdbbe9e2e8",
+    "move_hash": "a5866fddf1071607dc57932fc12a76f47c3bf7a61b27b2a49a18ac20592ed862",
     "model_matrix": [
       [
-        0.983127,
-        -0.182922,
+        0.983127443563683,
+        -0.18292192244763159,
         0.0,
-        2733.4265
+        2732.0
       ],
       [
-        0.182922,
-        0.983127,
+        0.18292192244763159,
+        0.983127443563683,
         0.0,
-        -3842.8369
+        -3843.2
       ],
       [
         0.0,
         0.0,
         1.0,
-        2.1163
+        2.2
       ],
       [
         0.0,
@@ -49,19 +49,19 @@
         0.9557930147983301,
         -0.294040325232304,
         0,
-        2733.4
+        2731.9735
       ],
       [
         0.294040325232304,
         0.9557930147983301,
         0,
-        -3842.8
+        -3843.1630999999998
       ],
       [
         0,
         0,
         1,
-        1.8
+        1.8837000000000002
       ],
       [
         0,
@@ -70,13 +70,13 @@
         1
       ]
     ],
-    "candidate_grid": [
+    "grid": [
       2732.0,
       -3843.2,
       2.2
     ],
-    "candidate_turn": 10.54,
-    "geometry": "Market shell measured on the 26 December build. Camera test only."
+    "turn": 10.54,
+    "geometry": "Current market grid with column axes measured on 26 December. Camera test only."
   },
   "focus": "Depth of field disabled",
   "marker_radius_cm": 1.5,

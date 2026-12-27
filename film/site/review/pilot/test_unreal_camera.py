@@ -103,6 +103,14 @@ class CameraTransfer(unittest.TestCase):
         self.version = "other"
         self.fail_before_edit()
 
+    def test_old_grid_same_version(self):
+        self.data["origin_ENU_m"][0] += 1.4265
+        self.fail_before_edit()
+
+    def test_old_sheet_same_version(self):
+        self.data["base"]["camera_matrix"][1][3] += 0.3631
+        self.fail_before_edit()
+
     def test_invalid_value(self):
         for key in ("place", "turn", "picture_moved_up_mm", "yaw"):
             c = self.data["camera"][57]
