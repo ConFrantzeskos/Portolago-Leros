@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 195 · See where it goes wrong
+
+- **What** · [Open the picture review](look/index.html). Select any reading, click a coordinate or step through the details. Use the arrow keys for pictures, drag an enlargement, Escape for the whole. [The inkwell](look/index.html#school-copybook), [the letter](look/index.html#townhall-letters) and [the chair](look/index.html#hotel-salone) are good places to start.
+- **Sources** · [The decisions](look/codex.csv), original model JPEGs and the photographs named in the panel. Local archive links stay local. Outside photographs open only on request.
+- **Sheets** · Light, pictures, page and delivery. The last two available views, bay and promenade, go back. Six and nine light measures outside, respectively. A spar goes through the mast. Daylight appears under the rear tyre.
+- **Seen by** · Codex with two helpers on these last views, whole and enlarged. Exercised all 89 locations across 26 records, including two copies of one picture. Tested keyboard controls, filter and layout down to 320 pixels. The page packer now leaves only the bicycle among the checked sources.
+- **Inferred** · Eighteen returns and eight photographic passes, including both copies of the bicycle. A circle points to the subject of a reading. It can mark something that works.
+- **Needs** · Repair and historical checks remain separate. Run `python3 look/readings.py` from this directory after changing the table. The viewer never approves, alters or publishes a picture.
+
 ## 194 · The cushion above the frame
 
 - **What** · [All ten go back](look/codex.csv). The [bicycle](pictures/page/townhall-bicycle-1600.jpg) also checked under its page date passes by eye. A sliver of envelope at the right edge goes straight through the bronze flap in the close view.

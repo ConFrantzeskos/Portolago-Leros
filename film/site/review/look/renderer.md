@@ -23,7 +23,16 @@ Each is 1600 × 900, quality 85, from the renderer’s linear source through the
 
 The [page copy](../pictures/page/townhall-bicycle-1600.jpg) uses **2026-12-26T20:06:10+00:00**. The [first copy](townhall-bicycle.jpg) came with 2026-12-27T00:53+00:00. They have different encodings and different review times. Check both against the copy being used.
 
-The town hall comes from the older build. Check the stair against the wall and the grain of the rail. For the film and dusk views, keep the image at its actual hour. The last two date-eligible frames, `story-bay` and `story-promenade`, have six and nine light misses respectively at source size and wait for the following batch.
+The town hall comes from the older build. Check the stair against the wall and the grain of the rail. For the film and dusk views, keep the image at its actual hour. The two further views are recorded below.
+
+## Remainder of this build
+
+Both pictures use **2026-12-26T20:06:10+00:00** for the page. Both go back. They were inspected separately at 1600 and in enlarged details.
+
+| Picture | Finished on 26 Dec UTC | Light | Outside | First repair |
+| --- | --- | --- | --- | --- |
+| [The bay](index.html#story-bay) | 23:04:45 | Blue hour | 6 of 14 | The spar passes through the mast. Set it alongside. |
+| [The promenade](index.html#story-promenade) | 23:31:54 | Low sun | 9 of 14 | Bring the rear tyre down to the road. |
 
 ## After looking at the ten
 
