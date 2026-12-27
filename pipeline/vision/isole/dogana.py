@@ -32,6 +32,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 import stage
+import maiolica as tiles
 import materials as M
 from gonia import begin, end, rooms
 from kit import Body, Path, arch, casement, ledge, rect
@@ -97,111 +98,12 @@ def peaked(o, path, s, z, w, h, seed, wide=0.17, out=0.055):
     return rect(s, z, w, h)
 
 
-def arms():
-    """The maiolica over the door: the arms of Savoy with the collar and ribbon, and the words REGIA DOGANA. Drawn afresh from the photograph."""
-    from PIL import Image, ImageDraw, ImageFont
-    HERE = stage.HERE
-    N = 1200
-    H = int(N * 1.22)
-    im = Image.new("RGB", (N, H), (238, 232, 214))
-    d = ImageDraw.Draw(im)
-    blue, gold, red, white, ink = (34, 52, 112), (201, 152, 62), (166, 40, 34), (240, 236, 222), (30, 32, 44)
-    P = lambda x, y: (x * N, y * N)
-    line = lambda pts, c, w: d.line([P(*p) for p in pts], fill=c, width=int(w * N), joint="curve")
-    d.rectangle([8, 8, N - 9, H - 9], outline=ink, width=5)
-    curve = lambda a, b, c, e, n=30: [tuple((1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * e[i] for i in (0, 1)) for t in np.linspace(0, 1, n)]
-    for m in (0, 1):
-        f = (lambda p: (1 - p[0], p[1])) if m else (lambda p: p)
-        # The ribbon falls from the crown to either side, and rolls up at its ends.
-        for off, w in ((0.0, 0.030), (0.05, 0.022)):
-            line([f(p) for p in curve((0.38, 0.14 + off), (0.20, 0.10 + off), (0.16, 0.24 + off), (0.09, 0.30 + off))], ink, w)
-            line([f(p) for p in curve((0.38, 0.14 + off), (0.20, 0.10 + off), (0.16, 0.24 + off), (0.09, 0.30 + off))], (112, 142, 186), w - 0.009)
-        line([f(p) for p in curve((0.09, 0.30), (0.00, 0.40), (0.02, 0.55), (0.10, 0.58))], ink, 0.024)
-        line([f(p) for p in curve((0.09, 0.30), (0.00, 0.40), (0.02, 0.55), (0.10, 0.58))], (112, 142, 186), 0.015)
-        # Bound rods behind the shield, without blades, as in the photograph
-        x0, x1 = (0.285, 0.365)
-        d.rectangle([P(*f((x0 if not m else x1, 0.24))), P(*f((x1 if not m else x0, 0.82)))], fill=gold, outline=ink, width=4)
-        for k in range(1, 4):
-            line([f((x0 + (x1 - x0) * k / 4, 0.24)), f((x0 + (x1 - x0) * k / 4, 0.82))], ink, 0.0035)
-        for y in (0.27, 0.40, 0.55, 0.68, 0.80):
-            line([f((x0 - 0.008, y)), f((x1 + 0.008, y + 0.012))], red, 0.016)
-        line([f(p) for p in curve((0.10, 0.56), (0.05, 0.72), (0.14, 0.80), (0.26, 0.86))], ink, 0.115)
-        line([f(p) for p in curve((0.10, 0.56), (0.05, 0.72), (0.14, 0.80), (0.26, 0.86))], blue, 0.100)
-    line(curve((0.24, 0.87), (0.40, 0.98), (0.60, 0.98), (0.76, 0.87)), ink, 0.112)
-    line(curve((0.24, 0.87), (0.40, 0.98), (0.60, 0.98), (0.76, 0.87)), blue, 0.098)
-    font = ImageFont.truetype(str(next(iter(sorted((HERE.parent / "fonts").glob("*.ttf"))))), int(0.075 * N))
-    for text, x, y, a in (("FERT", 0.125, 0.70, -52), ("FERT", 0.50, 0.945, 0), ("FERT", 0.875, 0.70, 52)):
-        g = Image.new("L", (int(0.3 * N), int(0.14 * N)))
-        ImageDraw.Draw(g).text((g.width / 2, g.height / 2), text, font=font, fill=255, anchor="mm")
-        g = g.rotate(a, expand=True, resample=Image.BICUBIC)
-        im.paste(gold, (int(x * N - g.width / 2), int(y * N - g.height / 2)), g)
-    ring = [(0.5 + 0.262 * cos(t), 0.545 + 0.315 * sin(t)) for t in np.linspace(0, 2 * pi, 90)]
-    line(ring, ink, 0.052)
-    line(ring, white, 0.042)
-    for k in range(22):
-        t = 2 * pi * k / 22
-        x, y = 0.5 + 0.262 * cos(t), 0.545 + 0.315 * sin(t)
-        d.ellipse([*P(x - 0.013, y - 0.013), *P(x + 0.013, y + 0.013)], fill=gold if k % 2 else red, outline=ink)
-    shield = [(0.30, 0.31), (0.70, 0.31), (0.70, 0.58)] + curve((0.70, 0.58), (0.69, 0.70), (0.58, 0.73), (0.50, 0.77)) + curve((0.50, 0.77), (0.42, 0.73), (0.31, 0.70), (0.30, 0.58))
-    d.polygon([P(*p) for p in shield], fill=red, outline=ink)
-    mask = Image.new("L", im.size)
-    ImageDraw.Draw(mask).polygon([P(*p) for p in shield], fill=255)
-    cross = Image.new("RGB", im.size, red)
-    c = ImageDraw.Draw(cross)
-    c.rectangle([*P(0.435, 0.2), *P(0.565, 0.9)], fill=white)
-    c.rectangle([*P(0.2, 0.455), *P(0.8, 0.585)], fill=white)
-    im.paste(cross, (0, 0), mask)
-    line([*shield, shield[0]], ink, 0.006)
-    # The royal crown
-    d.polygon([P(*p) for p in [(0.355, 0.265), (0.645, 0.265), (0.675, 0.165), (0.60, 0.075), (0.50, 0.105), (0.40, 0.075), (0.325, 0.165)]], fill=gold, outline=ink)
-    for k in range(5):
-        x = 0.36 + 0.07 * k
-        line(curve((0.40 + 0.05 * k, 0.24), (x - 0.02 + 0.01 * k, 0.17), (0.44 + 0.03 * k, 0.09), (0.50, 0.085)), ink, 0.006)
-        d.ellipse([*P(x - 0.014, 0.225), *P(x + 0.014, 0.253)], fill=red if k % 2 else blue)
-    d.ellipse([*P(0.477, 0.045), *P(0.523, 0.091)], fill=gold, outline=ink)
-    line([(0.5, 0.015), (0.5, 0.05)], gold, 0.012)
-    line([(0.482, 0.030), (0.518, 0.030)], gold, 0.012)
-    # The words hang in a bow under the ribbon.
-    word = ImageFont.truetype(str(next(iter(sorted((HERE.parent / "fonts").glob("*.ttf"))))), int(0.105 * N))
-    text, r = "REGIA DOGANA", 0.86
-    for k, ch in enumerate(text):
-        a = (k - (len(text) - 1) / 2) * 0.078
-        g = Image.new("L", (int(0.2 * N), int(0.2 * N)))
-        ImageDraw.Draw(g).text((g.width / 2, g.height / 2), ch, font=word, fill=255, anchor="mm")
-        g = g.rotate(np.degrees(a), resample=Image.BICUBIC)
-        x, y = 0.5 + r * sin(a), 0.235 + r * cos(a) + 0.02
-        im.paste(ink, (int(x * N - g.width / 2), int(y * N - g.height / 2)), g)
-    # Three tiles by four, with their joints
-    for k in (1, 2):
-        d.line([(N * k / 3, 0), (N * k / 3, H)], fill=(120, 112, 96), width=4)
-    for k in (1, 2, 3):
-        d.line([(0, H * k / 4), (N, H * k / 4)], fill=(120, 112, 96), width=4)
-    b = bpy.data.images.new("Arms of the customs house", N, H)
-    b.pixels.foreach_set((np.dstack([np.asarray(im)[::-1] / 255.0, np.ones((H, N))]).astype(np.float32)).ravel())
-    b.pack()
-    return b
-
-
-def maiolica(o, path, s, z, w, h):
-    """The arms, flat on the wall inside a hollow moulded frame."""
-    t = M.Tree("Maiolica arms")
-    im = t.add("ShaderNodeTexImage")
-    im.image = arms()
-    im.extension = "EXTEND"
-    uv = t.add("ShaderNodeUVMap")
-    t.link(uv, im.inputs[0])
-    b = t.shader(None, 0.12)
-    t.link(im, b.inputs["Base Color"])
-    me = bpy.data.meshes.new("Arms of the customs house")
-    q = [path.map(u, v, 0.012) for u, v in ((s - w / 2, z - h / 2), (s + w / 2, z - h / 2), (s + w / 2, z + h / 2), (s - w / 2, z + h / 2))]
-    me.from_pydata([tuple(p) for p in q], [], [(0, 1, 2, 3)])
-    layer = me.uv_layers.new(name="UVMap")
-    for k, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
-        layer.data[k].uv = c
-    me.materials.append(t.mat)
-    o.group.objects.link(bpy.data.objects.new("Arms of the customs house", me))
-    hole = rect(s, z - h / 2, w, h)
-    for grow, deep, last in ((0.05, 0.020, 0.0), (0.09, 0.045, 0.05), (0.125, 0.075, 0.09), (0.16, 0.090, 0.125)):
+def maiolica(o, path, s, z, w=0.60, h=0.80):
+    """The twelve tiles over the door, set back a little inside a hollow moulded frame, as in the photograph (Martinoli and Perotti 1999, p. 254)."""
+    for m in tiles.hang(lambda u, v, d: path.map(s + u, z + v, d), "Arms of the customs house"):
+        o.group.objects.link(m)
+    hole = rect(s, z - h / 2 - 0.003, w + 0.006, h + 0.006)
+    for grow, deep, last in ((0.05, 0.022, 0.0), (0.09, 0.045, 0.05), (0.125, 0.075, 0.09), (0.16, 0.090, 0.125)):
         o.trims.panel(path, hole.buffer(grow, join_style=2).difference(hole.buffer(last, join_style=2)), deep, -0.01, "band", "band", "band", "band")
 
 
@@ -370,7 +272,7 @@ def house():
     for v, r in ((0.20, 0.0),):
         p = path.map(s, 2.48 + 1.01 + 0.10 - 0.16, -0.20)
         o.soft.turned(p.x, p.y, [(0, p.z - 0.075)] + [(0.075 * sin(pi * k / 10), p.z - 0.075 * cos(pi * k / 10)) for k in range(1, 10)] + [(0, p.z + 0.075)], "milk", 20)
-    maiolica(o, path, s, 4.42, 0.66, 0.80)
+    maiolica(o, path, s, 4.42)
     # The portico: its inner wall, floor and flat ceiling
     inner = Path.poly([(PORTICO, DEEP - 0.6), (PORTICO, 0.6)])
     gate = rect(inner.length / 2, 0.06, 1.35, 2.5)

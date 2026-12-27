@@ -234,12 +234,19 @@ def veneer(name, hexa="a9825a", rough=0.22, lying=False):
         t.links.new(flat.outputs[0], pick.inputs[5])
         s = t.add("ShaderNodeVectorMath", operation="ADD")
         t.links.new(pick.outputs[1], s.inputs[0])
-    n, fine = t.noise(s, 1.6, 6, 0.62), t.noise(s, 9.0, 4, 0.6)
-    colour = t.mix(M.shade(c, 0.70), M.shade(c, 1.16), t.ramp(n.outputs[0], 0.3, 0.7))
-    colour = t.mix(colour, t.mix((0.9, 0.88, 0.85, 1), (1.05, 1.05, 1.05, 1), fine.outputs[0]), 1.0, "MULTIPLY")
+    # No tree grows quite straight: the figure wanders a centimetre or two over the length of a board.
+    bent = t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    bent.inputs[1].default_value = (0.55,) * 3
+    t.links.new(t.noise(at, 1.7, 2).outputs["Color"], bent.inputs[0])
+    t.link(s, bent.inputs[2])
+    n, rings, pores = t.noise(bent, 1.6, 5, 0.6), t.noise(bent, 11.0, 3, 0.6), t.noise(bent, 96.0, 1, 0.5)
+    colour = t.mix(M.shade(c, 0.80), M.shade(c, 1.12), t.ramp(n.outputs[0], 0.3, 0.7))
+    colour = t.mix(colour, t.mix((0.80, 0.77, 0.73, 1), (1.10, 1.10, 1.10, 1), t.ramp(rings.outputs[0], 0.32, 0.66)), 1.0, "MULTIPLY")          # the year's growth, two to four millimetres
+    dark = t.ramp(pores.outputs[0], 0.60, 0.74)
+    colour = t.mix(colour, t.mix(colour, (0.42, 0.36, 0.30, 1), 1.0, "MULTIPLY"), dark)                                                       # open pores: dashes a centimetre long
     b = t.shader(None, rough)
     t.links.new(colour, b.inputs["Base Color"])
-    t.link(t.bump(t.noise(at, 6, 2).outputs[0], 0.05, 0.002), b.inputs["Normal"])
+    t.link(t.bump(pores.outputs[0], -0.10, 0.0003, t.bump(t.noise(at, 6, 2).outputs[0], 0.05, 0.002)), b.inputs["Normal"])
     return t.mat
 
 

@@ -72,6 +72,11 @@ def moving(only=None):
             yield "sun", name, (*((way.max(0) + way.min(0)) / 2), floor), spec, min(3600, int(span / 0.02)), span
 
 
+def flat(seen):
+    """What light.seen() did, as one row: the colour kept, the strength, and the coast's air in red, green and blue."""
+    return (*seen[:2], *seen[2])
+
+
 def ball(scene, out, at, n, box):
     r, o = scene.render, shoot.camera(scene)
     # Longitude runs clockwise from -x, as in light.py.
@@ -137,7 +142,8 @@ def make(scene, samples=64, say=print, only=None):
             turn = sun.matrix_world.to_3x3().normalized()
             scene.render.filepath = str(folder / "p.exr")
             if kind == "ball":
-                note = ball(scene, out, at, n, more) | dict(sun_way=list(turn @ Vector((0, 0, 1))), sun_light=[sun.data.energy * x for x in sun.data.color])
+                note = ball(scene, out, at, n, more) | dict(sun_way=list(turn @ Vector((0, 0, 1))), sun_light=[sun.data.energy * x for x in sun.data.color],
+                                                              seen=flat(light.seen(light.sun_at(spec.get("day", "1938-04-21"), spec["hour"])[0], spec.get("sky", "blue"))))
             else:
                 note = sunward(scene, out, at, n, more, turn)
             np.savez_compressed(out, **note)

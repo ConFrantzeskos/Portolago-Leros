@@ -32,6 +32,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 import arredi
+import rooms as fittings
 import tamarisk
 from hospital import settle, Works, common
 from kit import Body, Path, casement, rect, roller
@@ -42,6 +43,8 @@ SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), tur
                         grade=[(-60, -44, 60, 34, 5.30 - 60 * RISE, 5.30 + 60 * RISE)])}
 AM = dict(day="1939-04-21", hour=8.6, sky="blue")
 VIEWS = dict(
+    hero=dict(at=(4.86, -3.44, 1.94), to=(3.48, -2.44, 1.16), lens=33, level=False, day="1939-03-21", hour=8.3, sky="clear", focus=(4.0, 0.95), roof=True),      # the orderly's desk in the hall
+    doors=dict(at=(-2.9, -9.4, 1.45), to=(0.35, -5.0, 1.95), lens=45, day="1939-03-21", hour=8.3, sky="clear", focus=(4.0, 2.4)),
     front=dict(at=(-37.0, -32.0, 1.45), to=(-3.0, -5.4, 6.7), lens=27, **AM),
     card=dict(at=(-58.52, -32.97, 1.20), to=(-37.02, -20.02, 2.56), lens=56.6, level=False, day="1939-03-11", hour=11.1, sky="blue"),
     frontal=dict(at=(0, -30.0, 1.65), to=(0, -5, 5.6), lens=30, **AM),
@@ -416,13 +419,13 @@ def architrave(q, wide):
     return box(x0 - wide, y0, x1 + wide, y1 + wide).difference(box(x0, y0 - 1, x1, y1))
 
 
-def lamp(o, x, y, ceiling, drop=1.25):
+def lamp(o, x, y, ceiling, drop=1.25, bulb="milk"):
     """A white enamel cone on a cord."""
     z = ceiling - drop
     o.iron.turned(x, y, [(0, ceiling), (0.05, ceiling), (0.045, ceiling - 0.035), (0, ceiling - 0.04)], "white", 20)
     o.iron.tube([(x, y, ceiling - 0.03), (x, y, z + 0.17)], 0.004, "iron", 6)
     o.iron.turned(x, y, [(0.018, z + 0.18), (0.028, z + 0.16), (0.032, z + 0.10), (0.21, z), (0.216, z - 0.008), (0.205, z - 0.004), (0.028, z + 0.092), (0.0, z + 0.092)], "white", 32)
-    o.soft.turned(x, y, [(0, z - 0.035)] + [(0.045 * sin(pi * k / 10), z + 0.01 - 0.045 * cos(pi * k / 10)) for k in range(1, 9)] + [(0.018, z + 0.085)], "milk", 20)
+    o.soft.turned(x, y, [(0, z - 0.035)] + [(0.045 * sin(pi * k / 10), z + 0.01 - 0.045 * cos(pi * k / 10)) for k in range(1, 9)] + [(0.018, z + 0.085)], bulb, 20)
 
 
 def rooms(o, path):
@@ -485,7 +488,8 @@ def rooms(o, path):
     for x in [k * (6.4 + 4.6 * i) for i in range(5) for k in (-1, 1)] + [0.0]:
         o.inner.slab(box(x - 0.15, p0 - 0.02, x + 0.15, p1 + 0.02), c - 0.36, c + 0.01, "inside")
     for x in [k * (8.7 + 4.6 * i) for i in range(5) for k in (-1, 1)] + [-3.2, 3.2]:
-        lamp(o, x, (p0 + p1) / 2, c)
+        # Keep the last three shades. The unlit bulbs leave the fanlight visible from the east end.
+        lamp(o, x, (p0 + p1) / 2, c, bulb="off" if x < -17 else "milk")
     for k in (-1, 1):
         x = k * (HIGH - 0.35)
         line = Path.poly([(x, p0 - 0.1), (x, p1 + 0.1)] if k < 0 else [(x, p1 + 0.1), (x, p0 - 0.1)])
@@ -577,6 +581,7 @@ def build(key="regina"):
                 tread=M.plaster("Cement tread", "b4aa97", rough=0.86, grain=1.2, dust=0.5), staff=M.paint("Varnished staff", "62564a", 0.4),
                 door=M.paint("Barracks door green", "7f9384", 0.36), white=M.paint("White enamel", "efece2", 0.18),
                 redtile=tile("Red cement tile", "61302a"), creamtile=tile("Cream cement tile", "cbbd9c"), blacktile=tile("Black cement tile", "2a2826"))
+    mats["off"] = fittings.opal("Bulb in daylight", day=0.)
     o = Works("Caserma Regina", mats)
     o.reveals = Body("Splayed reveals", o.group, 0.004)
     o.cast = Body("Portal of cement stone", o.group, 0.004)

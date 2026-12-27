@@ -9,6 +9,9 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py`, `quilt.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences; wide sheets of masonry out of small scans |
+| `standards/` | **Read `standards/README.md` before anything else.** What is fixed, and what every picture, building, plant, street and room is held to |
+| `lightcheck.py` | Holds a picture's light and colour against genuine photographs of the same hour |
+| `litter.py` | The odd leaf that the wind has trapped in the angle of a kerb or at the foot of a wall near a tree; the open ground is bare |
 | `phrygana.py`, `mastic.py` | What the hills carry: cushions of thorny burnet, thyme and spiny spurge, and the darker mastic, made leaf by leaf |
 | `veil.py` | The air between the camera and everything solid, in the colour of the sky that is set |
 | `labels.py` | Printed labels for the goods in the shops, drawn here in two or three flat inks, with no maker's name |
@@ -25,6 +28,7 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `alive/` | What moves by itself: the reeds of the marsh, a bunch of basil and a loaf at the water's edge, a flying boat, two small cars, and every flag in every moving shot, each lit by the town's own light and laid into its shot |
 | `dress.py`, `arredi.py` | The town dressed for a public holiday in April 1938, and the furniture of its rooms, with what is recorded and what is inferred |
 | `farshore.py` | The two bases across the bay, small and plain: the seaplane harbour of Lepida from the archive's plan and the photographs of 1939 and 1943, and the submarine base of San Giorgio behind the two destroyers. Each part is hidden from the years in which it did not stand. Heights of the cranes and the small houses are inferred |
+| `overlay.py` | People, table settings, leaves or a glow laid over a finished picture as separate layers, each at its own strength and behind whatever stands before it. `check` proves that the building underneath has not moved or changed colour |
 | `raidplan.py`, `raid.py`, `plume.py`, `cloudlight.py`, `layers.py`, `volumes.py`, `destroyers.py`, `bombers.py` | The raid of 26 September 1943: its clock and cameras, the two ships and the aircraft, and the water, steam and smoke worked out as moving fluid. `cloudlight.py` works out how the sun and sky light each cloud. `layers.py` lays the clouds over Blender's picture at their true distance, so that any of them can be changed, or another maker's explosion put in, without rendering again. `volumes.py` is the slow way, kept to test the fast one against. Its sound is in `film/short/raidsound.py` |
 | `smoke.py` | The smoke of a cigarette left burning, carried by air that is never quite still |
 | `reel.py` | Rebuilds every frame between the key pictures, so that a shot needs three renders rather than three hundred |

@@ -16,6 +16,7 @@ from mathutils import Matrix, Vector
 import life
 import materials as M
 import moves
+import scans
 import shops
 
 WIDER = moves.RING
@@ -24,32 +25,39 @@ CEILING_A = 4.60           # the living room of the type A villas, from its shee
 TIP = [24.598, 2.684, 1.402]   # the lit end of the cigarette, in the villa's own metres
 
 
-class Shelf:
-    """Lets the shop's crates be built into a Kit, turned and moved to where they stand."""
+class Shelf(shops.Store):
+    """Lets the shop's crates be built into a Kit, turned and moved to where they stand. The boards go in as they come, with their edges eased. The fruit is gathered
+    first, because the shop settles it once it lies in the crate, and goes in with put()."""
 
     def __init__(self, kit, looks, place):
+        super().__init__((0, 0, 0), (1, 0, 0), (0, 1, 0))
         self.k, self.looks, self.place = kit, looks, place
+        self.real, self.fruit, self.of = (), [], []                     # looks for which a scan stands in (scans.py), where those lie, and the look of each part
 
-    def add(self, v, f, look, smooth=False):
-        self.k.add([(self.place @ Vector(p))[:] for p in v], f, self.looks[look])
+    def add(self, v, f, mat, smooth):
+        self.of.append(mat)
+        super().add(v, f, mat, smooth)
 
     def box(self, x0, x1, y0, y1, z0, z1, look):
-        self.k.box(x0, x1, y0, y1, z0, z1, self.looks[look], 0.002, self.place)
+        self.k.box(x0, x1, y0, y1, z0, z1, self.looks[look], 0.002 if look != "nail" else 0, self.place)
 
-    def ball(self, x, y, z, r, look, flat=1.0, long=1.0, turn=0.0):
-        v, f = [], []
-        n, m = 14, 8
-        for j in range(m + 1):
-            a = pi * j / m
-            for i in range(n):
-                b = 2 * pi * i / n
-                p = Vector((r * sin(a) * cos(b) * long, r * sin(a) * sin(b), r * cos(a) * flat))
-                p.rotate(Matrix.Rotation(turn, 3, "Z"))
-                v.append((p.x + x, p.y + y, p.z + z))
-        for j in range(m):
-            for i in range(n):
-                f.append((j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n))
-        self.add(v, f, look, True)
+    def put(self):
+        if not self.n:
+            return
+        v, by, gone, first = np.concatenate(self.v), {}, set(), 0
+        for i, (part, look) in enumerate(zip(self.v, self.of)):
+            if look in self.real:
+                self.fruit.append(self.place @ scans.lying(part, 20, look, 2.4 * i))
+            if look in self.real or look == "stalk" and i and self.of[i - 1] in self.real:
+                gone.update(range(first, first + len(part)))
+            first += len(part)
+        for face, m in zip(self.f, self.m):
+            if face[0] not in gone:
+                by.setdefault(m, []).append(face)
+        for m, faces in by.items():
+            used = sorted({i for q in faces for i in q})
+            at = {i: k for k, i in enumerate(used)}
+            self.k.add([(self.place @ Vector(v[i]))[:] for i in used], [tuple(at[i] for i in q) for q in faces], self.looks[self.slots[m]])
 
 
 def looks():
@@ -247,21 +255,12 @@ def ring(scene, matrix):
         return c, life.Kit()
 
     def fruit(k, kind, x, y, z, turn):
-        shops.crate(Shelf(k, m, at(x, y, z, turn)), r, 0, 0, 0, kind)
+        shelf = Shelf(k, m, at(x, y, z, turn))
+        shops.crate(shelf, r, 0, 0, 0, kind)
+        shelf.put()
 
-    # 1938: a market morning.
+    # 1938: a market morning. What lies on the stalls is in mercato.py.
     c, k = year("lago-14")
-    x, y, t = round_wall(251, 12.45)
-    fruit(k, "lemon", x, y, TOP, t)
-    x, y, t = round_wall(248.4, 12.40)
-    fruit(k, "orange", x, y, TOP, t + 6)
-    x, y, t = round_wall(279.0, 12.3)
-    fruit(k, "greens", x, y, TOP - 0.05, t)
-    x, y, t = round_wall(281.4, 12.3)
-    fruit(k, "onion", x, y, TOP - 0.05, t - 4)
-    o = k.object("Set • 1938")
-    c.objects.link(o)
-    o.matrix_world = home
     x, y, t = round_wall(284.6, 11.35)
     lay(c, "1938", kinds(life.bicycle(False, "1b1c1d", 37, 12, None)), home @ at(x, y, FLOOR, t))
 
@@ -448,26 +447,7 @@ def wireless(scene, matrix, watts=90.0):
         k.turned([(0.0, 0.026), (h * 0.82, 0.026), (h, 0.021), (h, 0.004), (h * 1.12, 0.0)], dark, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
         k.turned([(h * 1.12, 0.002), (h * 1.30, 0.002), (h * 1.30, 0.0)], brass, at=(x + i, f, z + 0.112), axis=(0, -1, 0), n=40)
 
-    # A cloth over the table, with the lines it was folded along and corners that hang.
-    linen, half, deep_, drop, step = found("Washing", lambda: M.paint("Set linen", "f1eee6", 0.9)), 0.829, 0.479, 0.27, 0.0125
-    us = np.arange(-half - drop, half + drop + 1e-6, step)
-    vs = np.arange(-deep_ - drop, deep_ + drop + 1e-6, step)
-    u, v = np.meshgrid(us, vs)
-    over_u, over_v = np.maximum(np.abs(u) - half, 0), np.maximum(np.abs(v) - deep_, 0)
-    hang = np.hypot(over_u, over_v)
-    way = np.arctan2(over_v, over_u)
-    corner = np.sin(2 * way) * (hang > 0)
-    along = np.where(over_v > 0, u, v)
-    swing = 0.004 + hang * (0.13 + 0.05 * np.sin(along * 17 + 1.3 * np.sign(v)) + corner * (0.16 + 0.20 * np.cos(4 * (way - pi / 4))))
-    p = np.stack([24.25 + np.clip(u, -half, half) + np.sign(u) * np.cos(way) * swing * (hang > 0), 2.45 + np.clip(v, -deep_, deep_) + np.sign(v) * np.sin(way) * swing * (hang > 0), 0.60 + 0.7645 - np.maximum(hang - 0.002, 0) * 0.985], -1)
-    # Ironed folds: low ridges, one way up and then the other, and a faint sag between them.
-    flat = np.exp(-(hang / 0.05) ** 2)
-    for q, places in ((u, (-0.55, 0.0, 0.55)), (v, (-0.32, 0.0, 0.32))):
-        for i, c0 in enumerate(places):
-            p[..., 2] += flat * (0.0017 if i % 2 else -0.0009) * np.exp(-np.abs(q - c0) / 0.007) + flat * (0.0006 if i % 2 else 0.0) * np.exp(-((q - c0) / 0.05) ** 2)
-    p[..., 2] += flat * 0.0004 * np.sin(u * 9 + 2 * np.sin(v * 7)) * np.sin(v * 11 + 1.0)
-    k.grid(p, linen)
-
+    # The table in incis.north already has its linen. Keep only the objects on it.
     # On the cloth: a cup nobody has drunk, and a cigarette left to burn. smoke.py draws its smoke, from TIP.
     t = 0.60 + 0.7655
     cx, cy = 24.37, 2.66

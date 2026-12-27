@@ -115,6 +115,8 @@ VIEWS = dict(
     cafe=dict(at=eye(2857.4, -3921.5, 1.6), to=eye(2847.6, -3909.5, 2.9), lens=28, hour=10.6, **DAY),
     zigzag=dict(at=eye(2852.0, -3936.5, 1.6), to=eye(2842.2, -3925.0, 4.6), lens=32, hour=10.2, **DAY),
     air=dict(at=eye(2892.0, -3960.0, 46.0), to=eye(2816.0, -3890.0, 2.0), lens=35, hour=10.2, **DAY),
+    # Behind the counter of the mescita, the first shop of the north row: the machine, the cups on their rims, and the shops across the street through the door.
+    hero=dict(at=(19.76, 11.26, 1.56), to=(18.27, 10.56, 1.26), lens=28, level=False, focus=(5.6, 1.3), day="1938-04-21", hour=9.6, sky="blue"),
 )
 for _v in VIEWS.values():
     _v["site"] = "querini"
@@ -369,6 +371,17 @@ class House:
     def hole(self, s, z, w, h):
         self.holes.append(rect(s, z, w, h))
 
+    def behind(self, at, out, wide, wanted):
+        """How far back a shop's room can run before it meets the block's own back wall. A wall that only cuts off its last hand's breadth at one side is let be."""
+        inner = self.shape.buffer(-(T + 0.04), join_style=2)
+        clear = []
+        for k in (-0.42, -0.21, 0.0, 0.21, 0.42):
+            x, y = at[0] - out[1] * wide * k - out[0] * (T + 0.06), at[1] + out[0] * wide * k - out[1] * (T + 0.06)
+            run = LineString([(x, y), (x - out[0] * 9, y - out[1] * 9)]).intersection(inner)
+            clear.append(max((q.length for q in getattr(run, "geoms", [run])), default=wanted) + 0.05)
+        clear = sorted(clear)
+        return min(wanted, round((clear[0] if clear[0] > 0.6 * clear[2] else clear[1]) - 0.02, 2))
+
     def window(self, s, z, w, h, leaves=2, rows=3, shutters=None, mat=None, sill=True, dress=True, d=-0.16):
         self.hole(s, z, w, h)
         casement(self.b, self.g, self.path, s, z, w, h, leaves, rows, d, mat or self.joinery)
@@ -418,6 +431,7 @@ class House:
             shopfront(b, self.g, p, s, z, w, h, self.rnd, mat or self.joinery, d=deep, door=door, blind=blind)
             if trade:
                 at, m = p.frame(s)
+                depth = self.behind(at, m, w + 0.9, depth)
                 turn = Matrix((Vector((-m[1], m[0], 0)), Vector((-m[0], -m[1], 0)), Vector((0, 0, 1)))).transposed().to_4x4()
                 self.st.rooms.append((trade, Matrix.Translation((at[0] - m[0] * (T + 0.01), at[1] - m[1] * (T + 0.01), z)) @ turn, w + 0.9, depth, self.floor - 0.35 - z if self.storeys > 1 else self.roof - 0.25 - z, door * (w - min(1.0, w * 0.42)) / 2, min(1.0, w * 0.42)))
         if down:
@@ -727,10 +741,12 @@ def east(st):
     h.french(s, 1.15, 2.55, "half")
     slab(h.b, h.path, h.s(2856.7, -3874.1), h.s(2857.6, -3871.0), 4.05, 1.10, 0.30, 0.10)
     tubes(h.b, h.path, h.s(2856.7, -3874.1) + .06, h.s(2857.6, -3871.0) - .06, 4.05, 1.02, 0.95, (0.30, 0.65, 1.0))
-    # Ground floor: one long awning in two lengths, as the postcard shows it, a door and a small window
+    # Ground floor: a door and a small window at one end, and the awnings as the air photograph of about 1939 shows them, measured back from that door: two
+    # lengths over the first two shops, a gap, and three over the next two
     aw = dict(depth=5.0)
-    for q in (0, 1):
-        awning(h.b, h.path, a + 5.05 + 7.05 * q, 6.98, 3.52, 1.55, 1.15, h.rnd)
+    at = h.s(2857.0, -3873.05)
+    for p, q in ((-20.50, -15.42), (-15.34, -10.35), (-9.95, -8.25), (-8.20, -5.20), (-5.15, -3.45)):
+        awning(h.b, h.path, at + (p + q) / 2, q - p, 3.52, 1.55, 1.15, h.rnd)
     for p, q, t, m in (((2852.1, -3890.7), (2853.1, -3887.1), "tabacchi", "green"), ((2853.3, -3886.4), (2854.3, -3882.8), "mescita", "brown"), ((2854.75, -3881.2), (2855.5, -3878.5), "profumi", "white"), ((2855.8, -3877.5), (2856.4, -3875.3), "modista", "brown")):
         s, w = up(p, q)
         h.shop(s, w, 3.0, t, mat=m, **aw)

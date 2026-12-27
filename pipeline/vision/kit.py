@@ -161,7 +161,7 @@ class Body:
         return self.slots.index(mat)
 
     def face(self, pts, mat, run=None):
-        """run is how far along a curved wall each corner lies, for masonry that must follow the curve."""
+        """run is how far along a curved wall each corner lies, for masonry that must follow the curve; or, for each corner, how far along and how far across, for wood."""
         mat = self.slot(mat)
         if run:
             self.runs[len(self.f)] = run
@@ -318,7 +318,10 @@ class Body:
             laid = np.zeros((len(mesh.loops), 3), "f")
             for i, run in self.runs.items():
                 a = mesh.polygons[i].loop_start
-                laid[a:a + len(run), 0], laid[a:a + len(run), 2] = run, 1.0
+                run = np.asarray(run)
+                laid[a:a + len(run), 0], laid[a:a + len(run), 2] = run if run.ndim == 1 else run[:, 0], 1.0
+                if run.ndim == 2:
+                    laid[a:a + len(run), 1] = run[:, 1]
             mesh.attributes.new("laid", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", laid.ravel())
         bm = bmesh.new()
         bm.from_mesh(mesh)

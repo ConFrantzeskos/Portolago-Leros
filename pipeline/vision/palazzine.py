@@ -7,9 +7,11 @@ Each block holds four flats on two floors, reached at the first floor by outside
 Types 1.2, 1.3 and 3 follow their own 1:100 plans and elevations. Types 1 and 1.1 survive only as outlines on
 sheet 29: rounded front corners, a wide projecting centre and a recessed back. Heights and rooms come from type 1.3
 (inferred). Two photographs of blocks with that outline give the rest. One on travel.gr (M. Spanos, 2021) shows the street
-front: the paired window on the centre line, half-round ochre frames, the roof slab over the balcony, two rails, brown
+front: the paired window on the centre line, half-round frames, the roof slab over the balcony, two rails, brown
 timber blinds, pale green joinery and the fence. One on sah.org (A. Elfallah, 2025, fig. 25) shows the side: a straight
 stair from the back up to the balcony, the upper flat's glazed door at its head, and a round window on each floor.
+In that photograph the frames are ochre. In the two that Martinoli and Perotti print (1999, pp. 236-237) they are as white as
+the walls, so the ochre is a later coat. The frames here are white.
 The same colours are used on the other blocks (inferred). Type 3.1 is set out as type 3 (inferred).
 No front elevation of type 3 is known. Its front follows the plan and a photograph in Martinoli and Perotti 1999.
 That photograph also shows the street fence: precast slats between square piers on a low wall.
@@ -21,6 +23,7 @@ from math import cos, radians, sin
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
+import lettera
 import villas
 from kit import Path, rect
 from villas import Home, Side, area, at, curve, mirrored, palette
@@ -376,6 +379,8 @@ def rooms_3(h, side, whole, k):
         side.place("kitchen", 4.6, 5.50, z, 0, 1.8)
         side.place("cupboard", 8.0, 3.88, z, 180, 1.2)
         h.table(*side.map(3.6, 3.35), z, 1.15, 1.15, round_=True, spread=None)
+        if level and k:                                 # the flat whose master has left his cap on this table (wardrobe.py)
+            lettera.letter(h.group, *side.map(3.43, 3.595), z + 0.7602, 145)
         for w in (35, 125, 215, 305):
             side.place("chair", 3.6 + 0.9 * cos(radians(w)), 3.35 + 0.9 * sin(radians(w)), z, w + 90)
         side.place("sideboard", 5.66, 3.9, z, 90, 1.3)
@@ -422,14 +427,14 @@ SITES = {
     "palazzina-09": place("09", (8.5, 4.90), (2893.35, -3642.58), 108.884, 6.0385, "palazzina-09"),
     "palazzina-10": place("10", (8.5, 4.90), (2885.37, -3712.15), 77.411, 5.9962, "palazzina-10"),
 }
-GREEN, IVORY, TIMBER, OCHRE = "7f9a8d", "ddd6c3", "7d654d", "b89d70"      # as seen on the block in the photograph
+GREEN, IVORY, TIMBER, WHITE = "7f9a8d", "ddd6c3", "7d654d", "f0ebde"      # the green and the brown as seen on the block in the photograph
 PLAN = {
-    "palazzina-05": (lambda h: type_12(h), "Palazzina type 1.2", 21, dict(joinery=GREEN, blind=TIMBER, band=OCHRE)),
-    "palazzina-06": (lambda h: type_3(h, 0), "Palazzina type 3", 22, dict(joinery=GREEN, blind="8d7152", band=OCHRE, wall="efe8da")),
-    "palazzina-07": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=1, twin=True), "Palazzina type 1.1", 23, dict(joinery=GREEN, blind=TIMBER, band=OCHRE, wall="ece4d3")),
-    "palazzina-08": (lambda h: type_3(h, 1), "Palazzina type 3.1", 24, dict(joinery=IVORY, blind=TIMBER, band=OCHRE)),
-    "palazzina-09": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=2, twin=True), "Palazzina type 1", 25, dict(joinery=GREEN, blind="8d7152", band=OCHRE)),
-    "palazzina-10": (lambda h: type_1(h, seed=0), "Palazzina type 1.3", 26, dict(joinery=GREEN, blind=TIMBER, band=OCHRE, wall="efe8da")),
+    "palazzina-05": (lambda h: type_12(h), "Palazzina type 1.2", 21, dict(joinery=GREEN, blind=TIMBER, band=WHITE)),
+    "palazzina-06": (lambda h: type_3(h, 0), "Palazzina type 3", 22, dict(joinery=GREEN, blind="8d7152", band=WHITE, wall="efe8da")),
+    "palazzina-07": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=1, twin=True), "Palazzina type 1.1", 23, dict(joinery=GREEN, blind=TIMBER, band=WHITE, wall="ece4d3")),
+    "palazzina-08": (lambda h: type_3(h, 1), "Palazzina type 3.1", 24, dict(joinery=IVORY, blind=TIMBER, band=WHITE)),
+    "palazzina-09": (lambda h: type_1(h, front=1.8, rear_c=7.8, round_=1.8, seed=2, twin=True), "Palazzina type 1", 25, dict(joinery=GREEN, blind="8d7152", band=WHITE)),
+    "palazzina-10": (lambda h: type_1(h, seed=0), "Palazzina type 1.3", 26, dict(joinery=GREEN, blind=TIMBER, band=WHITE, wall="efe8da")),
 }
 GARDENS = {key: villas.garden_shapes(key) for key in LAND}
 PM = dict(day="1939-03-21", hour=15.5, sky="clear", stops=-0.6)       # 05, 06 and 07 face west by north
@@ -445,6 +450,7 @@ VIEWS = {
     "3-square": dict(site="palazzina-06", at=(10.4, -21.0, 1.7), to=(10.4, 0, 4.0), lens=28, **PM),
     "3-bay": dict(site="palazzina-06", at=(20.5, -8.2, 1.6), to=(17.3, 1.4, 4.2), lens=42, **PM),
     "3-stair": dict(site="palazzina-06", at=(26.5, -3.8, 1.6), to=(21.0, 5.6, 3.3), lens=32, **PM),
+    "letter": dict(site="palazzina-06", at=(17.99, 3.64, 4.89), to=(17.27, 3.49, 4.60), lens=35, level=False, focus=(5.6, 0.62), day="1939-03-21", hour=15.5, sky="clear"),
     "3-living": dict(site="palazzina-06", at=(15.55, 4.72, 5.35), to=(18.7, 1.9, 4.95), lens=19, trim=3.0, **PM),
     "11-front": dict(site="palazzina-07", at=(21.0, -11.5, 1.6), to=(8.6, 1.5, 3.9), lens=30, **PM),
     "11-square": dict(site="palazzina-07", at=(8.5, -16.5, 1.65), to=(8.5, 0, 4.1), lens=27, **PM),

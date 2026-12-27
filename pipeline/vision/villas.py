@@ -10,14 +10,20 @@ In each frame the street is towards -y. Types B and B.1 start at x = 0 on the le
 corner, and type A.1 starts at the centre of the 8.80 m arc. Values marked (inferred) fill gaps in those sheets.
 Paint colours, furniture, fences, curtains and the layout of beds are inferred everywhere.
 
+Type A is built from the sizes written on its sheet, room by room: two flats side by side, the living rooms 4.00 m
+high in the clear and the back rooms 3.40 m. The sheet writes 3.80 for the first, which does not agree with its own
+levels (floor +0.60, ceiling +4.60). The ground behind the house lies 1.20 m lower than the avenue. The doors have
+three panels, after the sheet of June 1935. The fittings of the northern flat, one by one, with what each rests on,
+are in film/site/review/inferred.md.
+
 This module also holds the parts shared by palazzine.py and workers.py.
 """
 
 import random
-from math import atan2, cos, degrees, hypot, pi, radians, sin
+from math import atan2, cos, degrees, exp, hypot, pi, radians, sin
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
@@ -28,6 +34,8 @@ import incis
 import kit
 import materials as M
 import rooms as bright
+import scans
+import tovaglia
 from kit import Body, Path, arch, disc, ledge, rect
 
 Z = 0.60                                  # ground floor above the street side, on every villa sheet
@@ -119,6 +127,7 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         rug=cloth("Rug field", "8c3f31", 0.0),
         rug_edge=cloth("Rug border", "d9c79c", 0.0),
         oak=bright.veneer("Oiled oak", "a88459", 0.40),
+        oak_along=bright.veneer("Oiled oak along", "a88459", 0.40, True),
         walnut=bright.veneer("Walnut furniture", "84583a", 0.28),
         brass=M.paint("Brass", "a88746", 0.3, 0.9),
         milk=M.paint("Opal shade", "f4f0e4", 0.18),
@@ -484,9 +493,9 @@ class Home:
     def oculus(self, run, s, z, r, uprights=1, across=1, wide=0.07, mat="joinery", d=-0.15):
         """A round light with a moulded rim and crossed glazing bars."""
         path, b = run.path, self.wood
-        run.holes.append(disc(s, z, r, 48))
-        ring = disc(s, z, r, 48).difference(disc(s, z, r - 0.06, 48))
-        inner = disc(s, z, r - 0.055, 48)
+        run.holes.append(disc(s, z, r, 128))
+        ring = disc(s, z, r, 128).difference(disc(s, z, r - 0.06, 128))
+        inner = disc(s, z, r - 0.055, 128)
         off = lambda n: [r * 2 * ((i + 1) / (n + 1) - 0.5) for i in range(n)]
         hold = [box(s + o - 0.011, z - 9, s + o + 0.011, z + 9) for o in off(uprights)]
         hold += [box(s - 9, z + o - 0.011, s + 9, z + o + 0.011) for o in off(across)]
@@ -494,7 +503,7 @@ class Home:
         b.panel(path, unary_union(hold).intersection(inner), d + 0.015, d - 0.015, mat, mat, mat, mat)
         self.panes.panel(path, inner, d + 0.0015, d - 0.0015, "glass", "glass", "glass", "glass")
         if wide:
-            self.trim.panel(path, disc(s, z, r + wide, 48).difference(disc(s, z, r + 0.001, 48)), 0.04, -0.015, "band", "band", "band", "band")
+            self.trim.panel(path, disc(s, z, r + wide, 128).difference(disc(s, z, r + 0.001, 128)), 0.04, -0.015, "band", "band", "band", "band")
 
     def door(self, run, s, z, w, h, leaves=2, rows=5, bars=2, kick=0.45, top=0.0, ajar=(), blind=False, trim=None, d=-0.17, mat="joinery", panels=0, curtain="none", light=1, stile=0.085):
         """A glazed or panelled outer door, with its fixed light above if there is one, on a terrazzo threshold."""
@@ -685,12 +694,21 @@ class Home:
                 z = z0 + rise * (k + 1)
                 b.slab(box(k * tread - 0.022, -wide / 2, (k + 1) * tread + (0.0 if k < n - 1 else -0.001), wide / 2), z - 0.0449, z - 0.001 * (k == n - 1), "chip")
 
-    def parapet(self, pts, high=0.90, below=0.20, t=0.12, mat="band", cap="coping", lip=0.03):
-        """A solid guard beside stairs and balconies. pts are (x, y, tread level) along its outer face."""
+    def parapet(self, pts, high=0.90, below=0.20, t=0.12, mat="band", cap="coping", lip=0.03, ribs=0.0, field="wall"):
+        """A solid guard beside stairs and balconies. pts are (x, y, tread level) along its outer face. With ribs, its outer face is a row of
+        sunk panels in the colour of the house, between pale posts about that far apart and over a pale border along the foot."""
         path = Path.poly([p[:2] for p in pts])
         run = [(s, p[2]) for s, p in zip(path.at, pts)]
         band = lambda a, b: Polygon([(s, z + a) for s, z in run] + [(s, z + b) for s, z in reversed(run)]).buffer(0)
-        self.walls.panel(path, band(-below, high - 0.05), 0.0, -t, mat, mat, mat, mat, step=99)
+        self.walls.panel(path, band(-below, high - 0.05), 0.0, -t, field if ribs else mat, mat, mat, mat, step=99)
+        if ribs:
+            self.trim.panel(path, band(-below + 0.0005, 0.06), 0.018, -0.01, mat, mat, mat, mat, step=99)
+            posts = [path.at[0] + 0.05, path.at[-1] - 0.05]
+            for a, b in zip(path.at, path.at[1:]):
+                n = max(1, round((b - a) / ribs))
+                posts += [a + (b - a) * k / n for k in range(n) if k or a > path.at[0]]
+            for s in posts:
+                self.trim.panel(path, band(0.0595, high - 0.0505).intersection(box(s - 0.055, -99, s + 0.055, 99)), 0.018, -0.01, mat, mat, mat, mat, step=99)
         self.trim.panel(path, band(high - 0.0499, high), lip, -t - lip, cap, cap, cap, cap, step=99)
 
     def bank(self, shape, z, mat="chip", body="plinth", lip=0.03, foot=-0.05):
@@ -728,23 +746,16 @@ class Home:
                 b.turned(0, 0, [(0, high), (w / 2 - 0.01, high), (w / 2, high - 0.012), (w / 2 - 0.015, high - 0.032), (0, high - 0.032)], mat, 48)
                 b.turned(0, 0, [(0.30, 0), (0.30, 0.03), (0.07, 0.07), (0.055, 0.35), (0.075, high - 0.10), (0.20, high - 0.032)], mat, 24)
             else:
-                b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, mat)
-                b.cube(-w / 2 + 0.05, -d / 2 + 0.05, high - 0.12, w / 2 - 0.05, d / 2 - 0.05, high - 0.0301, mat)
+                top = "oak_along" if mat == "oak" else mat                # the grain of the top and its rail runs along the table, on the edges too
+                b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, top)
+                b.cube(-w / 2 + 0.05, -d / 2 + 0.05, high - 0.12, w / 2 - 0.05, d / 2 - 0.05, high - 0.0301, top)
                 for i in (-1, 1):
                     for j in (-1, 1):
                         cx, cy = i * (w / 2 - 0.075), j * (d / 2 - 0.075)
                         b.turned(cx, cy, [(0.018, 0), (0.030, high - 0.12)], mat, 4)
-        if spread:
-            with Put(self.soft, x, y, z, turn) as b:
-                b.slab(box(-w / 2 - 0.004, -d / 2 - 0.004, w / 2 + 0.004, d / 2 + 0.004), high + 0.001, high + 0.003, spread)
-                n = 26
-                for side in range(4):
-                    long = w if side % 2 == 0 else d
-                    ax = lambda u, o, q: [(u, -d / 2 - o, q), (w / 2 + o, u, q), (-u, d / 2 + o, q), (-w / 2 - o, -u, q)][side]
-                    for i in range(n):
-                        a, c = -long / 2 + long * i / n, -long / 2 + long * (i + 1) / n
-                        o1, o2 = 0.018 + 0.016 * sin(a * 21 + side), 0.018 + 0.016 * sin(c * 21 + side)
-                        b.face([ax(a, 0.004, high + 0.002), ax(a, o1, high - 0.24), ax(c, o2, high - 0.24), ax(c, 0.004, high + 0.002)], spread)
+        if spread:                                                      # what hangs has fallen as cloth falls (tovaglia.py)
+            look = tovaglia.woven("Table cotton, striped", "ebe3d2", "5b7c9a") if spread == "check" else tovaglia.woven("Table cotton, white", "f1ede3")
+            tovaglia.lay(self.group, x, y, z + high, w, d, turn, look)
 
     def chair(self, x, y, z, turn=0, mat="oak", seat="oak"):
         """A plain dining chair of the period. It faces +y."""
@@ -866,15 +877,37 @@ class Home:
                 b.tube([tuple(q), (q.x, q.y + 0.02, q.z)], 0.016, "stove", 14)
 
     def dishes(self, x, y, z):
-        """A jug, two glasses and a bowl of lemons."""
+        """An enamelled jug, two glasses and a bowl of lemons."""
+        from math import exp
         f = self.fit
-        f.turned(x, y, soft([(0, z), (0.045, z), (0.066, z + 0.04), (0.070, z + 0.08), (0.058, z + 0.13), (0.036, z + 0.18), (0.037, z + 0.205), (0.046, z + 0.22), (0.040, z + 0.221), (0.031, z + 0.19), (0, z + 0.17)]), "glazed_blue", 56)
+        self.mats.setdefault("enamel_cream", M.paint("Cream enamel", "e9e2cf", 0.16))
+        self.mats.setdefault("enamel_blue", M.paint("Blue enamel rim", "2b3f63", 0.18))
+
+        # The jug: a tapered body drawn out at the lip, a strap handle opposite, a dark blue edge.
+        steps, lip = 72, 2.5
+        pull = lambda a, h: 0.021 * exp(-(((a - lip + pi) % (2 * pi) - pi) / 0.36) ** 2) * max(0, min(1, (h - 0.150) / 0.055)) ** 1.5
+        at = lambda r, h, a: (x + (r + pull(a, h)) * cos(a), y + (r + pull(a, h)) * sin(a), z + h + 0.35 * pull(a, h))
+        skin = soft([(0, 0), (0.056, 0), (0.063, 0.004), (0.068, 0.030), (0.066, 0.075), (0.056, 0.130), (0.049, 0.165), (0.051, 0.190), (0.055, 0.205)]) + soft([(0.053, 0.205), (0.048, 0.188), (0.046, 0.165), (0.053, 0.130), (0.063, 0.075), (0.064, 0.030), (0, 0.006)])
+        turn = [2 * pi * k / steps for k in range(steps)]
+        for (r0, h0), (r1, h1) in zip(skin, skin[1:]):
+            for a, c in zip(turn, turn[1:] + [2 * pi]):
+                quad = [at(r0, h0, a), at(r0, h0, c), at(r1, h1, c), at(r1, h1, a)]
+                f.face(quad[1:] if r0 == 0 else quad[:3] if r1 == 0 else quad, "enamel_cream")
+        f.tube([at(0.054, 0.205, a) for a in turn], 0.0028, "enamel_blue", 8, closed=True)
+        u, v = cos(lip + pi), sin(lip + pi)
+        grip = [(0.050, 0.186), (0.074, 0.192), (0.096, 0.176), (0.103, 0.142), (0.098, 0.105), (0.082, 0.074), (0.064, 0.060)]
+        for w in (-0.0045, 0.0, 0.0045):
+            f.tube([(x + r * u - w * v, y + r * v + w * u, z + h) for r, h in soft(grip)], 0.0036, "enamel_blue", 8)
+
         for a, b in ((0.16, 0.05), (0.20, -0.09)):
             self.panes.turned(x + a, y + b, [(0.026, z), (0.032, z + 0.10), (0.030, z + 0.10), (0.024, z + 0.004), (0, z + 0.004)], "glass", 48)
         f.turned(x - 0.24, y + 0.04, soft([(0, z), (0.05, z), (0.055, z + 0.012), (0.10, z + 0.032), (0.13, z + 0.06), (0.126, z + 0.062), (0.05, z + 0.02), (0, z + 0.018)]), "glaze", 64)
-        for a, b, c in ((0, 0, 0.05), (0.055, 0.02, 0.05), (-0.03, 0.05, 0.052), (0.01, -0.055, 0.05)):
-            f.turned(x - 0.24 + a, y + 0.04 + b, [(0, z + c - 0.028)] + [(0.032 * sin(pi * k / 8), z + c - 0.028 * cos(pi * k / 8)) for k in range(1, 8)] + [(0, z + c + 0.030)], "lemon", 12)
-        self.mats.setdefault("lemon", M.paint("Lemon", "e2b92e", 0.4))
+        # Lemons are photographic scans (scans.py). They lie on their sides, each its own way.
+        lie = []
+        for a, b, c, way, tip, big in ((-0.052, -0.016, 0.050, 0.5, 0.06, 1.0), (0.030, 0.048, 0.052, 2.4, -0.10, 0.94), (0.036, -0.040, 0.050, 4.0, 0.12, 1.03), (-0.004, 0.004, 0.092, 1.2, 0.20, 0.97)):
+            along = Vector((cos(way) * cos(tip), sin(way) * cos(tip), sin(tip)))
+            lie.append(Matrix.Translation((x - 0.24 + a, y + 0.04 + b, z + c)) @ along.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Rotation(3.1 * way, 4, "Z") @ Matrix.Scale(0.94 * big, 4))
+        self.group.objects.link(bpy.data.objects.new("Lemons in a bowl", scans.heap("lemon", "Lemons in a bowl", lie, 1.0)))
 
     def books(self, x, y, z, turn=0, n=9):
         with Put(self.fit, x, y, z, turn) as b:
@@ -956,29 +989,52 @@ class Home:
         f.turned(x, y, [(0, z), (r * 0.66, z), (r * 0.92, z + h * 0.82), (r * 1.06, z + h * 0.82), (r * 1.08, z + h), (r * 0.94, z + h), (r * 0.88, z + h * 0.86), (0, z + h * 0.86)], "pot", 28)
         if not plant:
             return
-        rnd, top = self.rnd, z + h * 0.86
+        # A zonal geranium: round leaves of nine shallow lobes, notched where the stalk joins, and flowers of five petals in a ball on a long stalk
+        rnd, top, foot = self.rnd, z + h * 0.86, Vector((x, y, z + h * 0.86))
         for _ in range(int(90 + 260 * r)):
             a, e, q = rnd.uniform(0, 2 * pi), rnd.uniform(0.05, 1.45), rnd.uniform(0.55, 1.0)
-            reach = r * 1.65 * q
-            cx, cy, cz = x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)
-            s = r * rnd.uniform(0.16, 0.30)
-            n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5))
-            u = n.orthogonal().normalized()
-            v = n.cross(u).normalized()
-            c0 = Vector((cx, cy, cz))
-            rim = [c0 + (u * cos(2 * pi * k / 7) + v * sin(2 * pi * k / 7)) * s * (1 if k else 0.55) + n.normalized() * s * 0.22 for k in range(7)]
-            for k in range(7):
-                self.green.face([c0, rim[k], rim[(k + 1) % 7]], "leaf")
+            reach, s = r * 1.65 * q, r * rnd.uniform(0.17, 0.31)
+            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.03 + reach * 1.15 * sin(e)))
+            n = Vector((cos(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(a) * cos(e) + rnd.uniform(-0.4, 0.4), sin(e) + 0.5)).normalized()
+            u = (c - foot) - n * (c - foot).dot(n)                    # from the stalk to the leaf's tip
+            u = (u if u.length > 1e-4 else n.orthogonal()).normalized()
+            v, wave, cup = n.cross(u), rnd.uniform(0, 2 * pi), rnd.uniform(0.10, 0.28)
+            rows = []
+            for part in (0.5, 1.0):
+                rows.append([])
+                for k in range(36):
+                    t = -pi + 2 * pi * (k + 0.5) / 36
+                    d = part * s * (1 + part * 0.055 * cos(9 * t)) * (1 - 0.72 * exp(-((pi - abs(t)) / 0.30) ** 2))
+                    up = s * (cup * part ** 2 + 0.045 * part ** 2 * cos(9 * t) + 0.07 * part ** 2 * sin(2 * t + wave))
+                    rows[-1].append(c + u * d * cos(t) + v * d * sin(t) + n * up)
+            for k in range(35):                                       # open between the last and the first: the notch
+                self.green.face([c, rows[0][k], rows[0][k + 1]], "leaf")
+                self.green.face([rows[0][k], rows[1][k], rows[1][k + 1], rows[0][k + 1]], "leaf")
+            low = foot + Vector((c.x - x, c.y - y, 0)) * 0.25
+            self.green.tube([low, low.lerp(c, 0.55) + Vector((0, 0, -0.06 * reach)), c - n * 0.0008], 0.0011, "leaf", 4)
         for _ in range(rnd.randint(4, 9)):
             a, e = rnd.uniform(0, 2 * pi), rnd.uniform(0.4, 1.4)
             reach = r * 1.95
-            cx, cy, cz = x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)
-            self.green.tube([(x + 0.3 * (cx - x), y + 0.3 * (cy - y), top + 0.02), (cx, cy, cz)], 0.0022, "leaf", 4)
-            for _ in range(16):
-                p = Vector((cx, cy, cz)) + Vector([rnd.gauss(0, r * 0.10) for _ in range(3)])
-                s = r * 0.075
-                w = [Vector([rnd.uniform(-1, 1) for _ in range(3)]) * s for _ in range(3)]
-                self.green.face([p + q for q in w], "petal")
+            c = Vector((x + reach * cos(a) * cos(e), y + reach * sin(a) * cos(e), top + 0.05 + reach * 1.25 * sin(e)))
+            self.green.tube([(x + 0.3 * (c.x - x), y + 0.3 * (c.y - y), top + 0.02), tuple(foot.lerp(c, 0.6) + Vector((0, 0, 0.012))), tuple(c)], 0.0017, "leaf", 6)
+            many, ball, turn = rnd.randint(16, 24), r * rnd.uniform(0.15, 0.20), rnd.uniform(0, 2 * pi)
+            for i in range(many):                                     # spread evenly over the ball, but for its underside
+                high = 1 - 1.62 * (i + 0.5) / many
+                w = turn + i * 2.39996
+                d = (Vector((cos(w) * (1 - high * high) ** 0.5, sin(w) * (1 - high * high) ** 0.5, high)) + Vector([rnd.uniform(-0.13, 0.13) for _ in range(3)])).normalized()
+                if rnd.random() < 0.14:                               # some have dropped, or are not out yet
+                    continue
+                m = c + d * ball * rnd.uniform(0.74, 1.14)
+                self.green.tube([tuple(c), tuple(m)], 0.0005, "leaf", 3)
+                u, size, spin = d.orthogonal().normalized(), r * rnd.uniform(0.070, 0.090), rnd.uniform(0, 2 * pi)
+                v, back = d.cross(u), rnd.uniform(0.02, 0.35)
+                for k in range(5):
+                    f = spin + 2 * pi * k / 5
+                    along, over = u * cos(f) + v * sin(f), v * cos(f) - u * sin(f)
+                    at = lambda g, o: m + (along * g + over * o + d * (0.30 * g - (0.30 + back) * g * g)) * size
+                    self.green.face([m, at(0.45, -0.26), at(0.80, -0.36), at(1.0, -0.17)], "petal")
+                    self.green.face([m, at(1.0, -0.17), at(1.05, 0), at(1.0, 0.17)], "petal")
+                    self.green.face([m, at(1.0, 0.17), at(0.80, 0.36), at(0.45, 0.26)], "petal")
 
     # Gardens --------------------------------------------------------------------
     def fence(self, pts, gates=(), base=0.45, high=1.28, comb=True, post=0.26, mat="fence", foot=-0.15, pitch=0.235):
@@ -1344,8 +1400,8 @@ def garden_a(h):
     for p in g["paths"]:
         h.yard.slab(p.intersection(upper).difference(walk.union(foot).buffer(-0.01)), -0.10, 0.03, "path")
     under = unary_union([house, box(22.2, 8.6, 26.7, 11.0), box(9.4, 10.6, 10.65, 14.7), box(5.5, 16.8, 9.9, 18.0)])
-    apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower)
-    h.yard.slab(apron, low - 0.12, low + 0.03, "pave")
+    apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower).difference(unary_union(beds_of("villa-03")).buffer(-0.03))
+    h.yard.slab(apron, low - 0.12, low + 0.045, "pave")                               # level with the foot of the stair, and clear of the earth
     # The stair beside the north wall, eight risers of 15 cm between two walls
     h.flight(27.27, 0.05, 90, 1.10, 8, 0.045, 0.30, rise=0.15, mat="chip", side="wall", foot=low - 0.4)
     side = Path.poly([(27.84, 0.02), (27.84, 2.50)])
@@ -1896,7 +1952,7 @@ SITES = {
     "villa-04": site("villa-04", "04", (16.5, 5.45), (2690.382, -3796.004), -76.387, 4.4198, -5.4, 39.3, -5.0),
 }
 # The ground behind type A lies lower. These boxes reach in under the house and under the front garden, which stand on walls of their own.
-SITES["villa-03"].update(founded=True, front=[(8.0, 9.3, 39.0, 34.0, LOW_A), (20.8, 7.3, 39.0, 34.0, LOW_A), (25.0, -1.3, 39.0, 34.0, LOW_A), (26.6, -5.0, 39.0, 0.2, LOW_A), (-6.0, 15.8, 9.5, 34.0, LOW_A)])
+SITES["villa-03"].update(founded=True, terrace=[(list(Polygon(LAND["villa-03"]["plot"]).difference(Polygon(UPPER_A)).buffer(-0.07, join_style=2).exterior.coords)[:-1], LOW_A)])
 GARDENS = {key: garden_shapes(key) for key in LAND}
 AM = dict(day="1939-03-21", hour=8.25, sky="clear", stops=-0.7)       # lights the front of villa-03
 PM = dict(day="1939-05-21", hour=17.6, sky="clear", stops=-0.7)       # lights the fronts of the other three
@@ -1912,30 +1968,32 @@ VIEWS = {
     "a-kitchen": dict(site="villa-03", at=(25.12, 5.02, 2.15), to=(22.75, 8.15, 1.62), lens=20, trim=3.0, **AM),
     "a-bedroom": dict(site="villa-03", at=(4.72, 4.86, 2.20), to=(4.30, 0.60, 1.62), lens=18, trim=3.0, **AM),
     # The north flat of type A, room by room: eight views and two more of each place
+    # Coffee for two, twenty to eight on a March morning: the hour at which the sun lies over the whole laid end of the table.
+    "coffee": dict(site="villa-03", at=(24.98, 3.10, 1.72), to=(24.56, 2.50, 1.39), lens=36, level=False, focus=(5.6, 0.80), day="1939-03-21", hour=7.7, sky="clear"),
     "an-front": dict(site="villa-03", at=(12.8, -12.5, 1.6), to=(20.5, 0.0, 2.4), lens=28, **AM),
     "an-front-2": dict(site="villa-03", at=(17.5, -7.8, 1.6), to=(18.3, 3.0, 2.0), lens=24, **AM),
     "an-front-3": dict(site="villa-03", at=(34.0, -10.5, 1.6), to=(22.0, 2.0, 2.2), lens=30, **AM),
     "an-porch": dict(site="villa-03", at=(18.6, -3.6, 1.65), to=(15.8, 4.5, 1.9), lens=26, **AM),
     "an-porch-2": dict(site="villa-03", at=(10.25, 3.95, 2.15), to=(18.2, 4.5, 1.85), lens=22, **AM),
     "an-porch-3": dict(site="villa-03", at=(16.0, -2.9, 1.6), to=(19.3, 0.4, 2.2), lens=40, **AM),
-    "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, **PM),
+    "an-yard": dict(site="villa-03", at=(31.0, 19.0, 0.4), to=(23.0, 9.0, 1.6), lens=30, trim=-0.3, **PM),
     "an-yard-2": dict(site="villa-03", at=(22.62, 10.62, 2.15), to=(25.4, 8.5, 1.75), lens=24, **PM),
     "an-yard-3": dict(site="villa-03", at=(28.6, 9.6, 0.4), to=(27.0, 0.0, 1.0), lens=28, **PM),
     "an-hall": dict(site="villa-03", at=(16.62, 6.70, 2.12), to=(17.75, 3.4, 1.80), lens=18, trim=1.1, **AM),
     "an-hall-2": dict(site="villa-03", at=(18.95, 6.38, 2.1), to=(13.5, 6.18, 1.95), lens=20, trim=0.5, **AM),
     "an-hall-3": dict(site="villa-03", at=(14.33, 6.30, 2.1), to=(19.5, 6.2, 1.9), lens=22, trim=1.8, **AM),
     "an-living": dict(site="villa-03", at=(26.0, 0.80, 2.12), to=(19.6, 3.75, 1.65), lens=20, trim=1.3, **AM),
-    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(24.4, 1.1, 1.60), lens=20, trim=0.5, **AM),
+    "an-living-2": dict(site="villa-03", at=(19.62, 4.93, 2.15), to=(22.75, 0.75, 1.55), lens=20, trim=0.8, **AM),
     "an-living-3": dict(site="villa-03", at=(25.95, 4.1, 2.12), to=(20.4, 0.7, 1.65), lens=22, trim=1.5, **AM),
     "an-kitchen": dict(site="villa-03", at=(24.95, 5.05, 2.15), to=(22.75, 8.10, 1.60), lens=19, trim=1.3, **PM),
-    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=0.6, **PM),
+    "an-kitchen-2": dict(site="villa-03", at=(22.90, 5.45, 2.12), to=(24.9, 8.2, 1.65), lens=20, trim=1.3, **PM),
     "an-kitchen-3": dict(site="villa-03", at=(24.6, 7.95, 2.12), to=(22.9, 4.9, 1.70), lens=20, trim=1.5, **PM),
     "an-bedroom": dict(site="villa-03", at=(13.22, 6.52, 2.12), to=(9.9, 9.0, 1.35), lens=18, trim=1.3, **PM),
     "an-bedroom-2": dict(site="villa-03", at=(9.75, 10.0, 2.12), to=(13.2, 7.0, 1.60), lens=20, trim=1.3, **PM),
-    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=0.9, **PM),
-    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=1.4, **PM),
-    "an-bath-2": dict(site="villa-03", at=(13.75, 10.3, 2.10), to=(15.0, 8.5, 1.30), lens=17, trim=1.5, **PM),
-    "an-bath-3": dict(site="villa-03", at=(14.25, 9.35, 2.05), to=(15.05, 10.35, 1.72), lens=30, trim=1.3, **PM),
+    "an-bedroom-3": dict(site="villa-03", at=(18.35, 7.30, 2.12), to=(15.9, 10.3, 1.50), lens=19, trim=1.1, **PM),
+    "an-bath": dict(site="villa-03", at=(14.10, 8.55, 2.12), to=(14.75, 10.4, 1.30), lens=17, trim=0.3, **PM),
+    "an-bath-2": dict(site="villa-03", at=(14.22, 10.30, 2.05), to=(14.55, 8.5, 1.25), lens=17, trim=1.5, **PM),
+    "an-bath-3": dict(site="villa-03", at=(14.55, 8.53, 1.60), to=(14.18, 10.4, 1.42), lens=17, trim=1.7, **PM),
     # Type A.1, villa-01
     "a1-corner": dict(site="villa-01", at=(-12.5, -10.0, 1.6), to=(7, 6.5, 2.7), lens=30, **PM),
     "a1-front": dict(site="villa-01", at=(-13.0, -13.0, 1.65), to=(4, 4, 2.8), lens=30, **PM),

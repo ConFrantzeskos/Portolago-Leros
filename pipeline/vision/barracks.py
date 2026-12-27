@@ -79,6 +79,7 @@ SHRUBS = {"barracks": [("clipped", x, -3.0, high) for x, high in ((-24.6, 3.1), 
 
 _am = dict(site="barracks", day="1939-03-21", hour=8.0, sky="blue")
 VIEWS = dict(
+    hero=dict(at=(-9.95, 2.7, 12.62), to=(-4.6, 4.15, 12.05), lens=35, day="1939-02-10", hour=12.25, sky="blue", focus=(2.8, 1.25)),
     front=dict(_am, at=(0.0, -33.5, 1.7), to=(0.0, 0, 6.6), lens=24),
     quarter=dict(_am, at=(41.5, -21.0, 1.65), to=(9.0, 1.0, 5.6), lens=30, sky="blue soft"),
     wing=dict(_am, at=(44.0, -9.5, 1.65), to=(27.5, 4.5, 5.9), lens=32),

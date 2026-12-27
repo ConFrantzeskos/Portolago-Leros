@@ -4,9 +4,44 @@ A picture is either a moment of a shot, listed below, or a view from a building'
 """
 
 import json
+from datetime import datetime
+from fnmatch import fnmatch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# Nothing drawn before this goes on the page. On 26 December 2026 the town was put right: the market as built, the streets and kerbs, the lamps and the
+# rail along the sea wall, the balcony of the town hall, the beds, the villas. Move it on whenever something that many pictures show is corrected.
+SINCE = "2026-12-26T15:40+00:00"
+# Corrections since then that only a few pictures show: names as on the page (a star stands for any ending), and the time of the commit. The town must be built from that commit or a later one.
+LATER = {
+    "2026-12-26T18:49+00:00": "gonia-mansion gonia-mansion-front gonia-porch gonia-arcade gonia-customs gonia-balcony gonia-shutter "      # the Casa Rossa and the unmarried officers' house
+                              "story-lepida story-promenade story-arcade",                                                               # the sky beside a low sun; the hotel portico's ceiling
+    "2026-12-26T20:04+00:00": "school-* story-school palazzine-* story-flats workers-* story-door-worker "         # the school's colours, drum and arches; white frames; ribbed stair guards
+                              "hotel-lobby hotel-desk church-altar church-rail church-nave church-entrance",                                 # the reception desk; the church's marble
+    "2026-12-26T20:56+00:00": "market-* story-ring ring-1938 ring-1943-* ring-1948 "      # the stalls laid out, the court's columns cream, two props gone
+                              "cinema-foyer customs-arms customs-avenue customs-front villas-*",                                             # the walnut rail; the maiolica; geraniums, mirrors, lamps off by day
+    "2026-12-26T22:37+00:00": "querini-* story-window story-shops balilla-* club-* ginnasio-* airmen-* "                 # the bar and the true depth of the shops; the gymnasium; the court; two schemes finished
+                              "school-classroom school-copybook market-hero market-stalls customs-arms "                      # benches and copybooks; the lemons; the panel in the middle of its picture
+                              "gonia-* villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living",   # the trodden forecourt, the balusters; the wood of the furniture
+    "2026-12-26T23:14+00:00": "villas-coffee palazzine-letter querini-hero ginnasio-refectory",      # real bread and linen, better spoons and cups, a folded envelope
+    "2026-12-27T00:06+00:00": "hospital-hero hospital-hall hospital-stair hospital-window regina-hero regina-hall church-hero church-altar church-nave church-apse "      # the Greek-key floor; the desk; the altar
+                              "workers-hero workers-2-kitchen workers-2-range villas-coffee villas-a-dining villas-a-living palazzine-3-living story-kitchen "       # tablecloths that hang
+                              "club-racket ginnasio-refectory school-classroom school-copybook balilla-hero",                          # grain along the tops of tables and benches
+}
+
+# Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
+# These are the rooms, which need not, and the pictures under a low sun or at dusk, whose sky was right already.
+SKY = "2026-12-26T23:14+00:00"
+UNDER_ROOF = set("""
+    cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-hero hotel-salone hotel-lobby hotel-restaurant school-classroom
+    school-copybook school-hall school-stair townhall-stair townhall-hall townhall-council church-altar church-apse church-rail church-hero church-nave customs-hall
+    customs-arms barracks-hero barracks-dormitory barracks-corridor barracks-beds hospital-hero hospital-hall hospital-stair hospital-window hospital-rail regina-hall regina-hero
+    gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-stair palazzine-3-passage workers-hero workers-1-stair
+    workers-2-kitchen workers-2-range querini-hero balilla-hero club-racket club-stair ginnasio-refectory ginnasio-gallery story-kitchen story-dormitory story-corridor
+    story-loaf story-flats story-window
+    story-reeds story-lepida story-promenade story-bay story-front story-dusk story-wireless story-flag film market-arches hotel-dusk school-dusk townhall-letters townhall-bicycle
+""".split())
 
 # The pictures of the story, in the order in which it tells them: a shot and a time in seconds, or a building and one of its views.
 STORY = {
@@ -53,6 +88,22 @@ WALKS = {
 }
 NAMES = {"balilla-facade": "balilla-front"}
 GROUP = {"villa": "villas", "palazzina": "palazzine", "workers": "workers", "warehouse": "gonia", "gonia": "gonia", "casarossa": "gonia", "iceworks": "gonia", "mattantou": "gonia", "comandante": "gonia"}
+
+
+def first(name):
+    """The earliest time at which a render of this picture is right, in seconds since 1970."""
+    times = [t for t, names in LATER.items() if any(fnmatch(name, n) for n in names.split())] + [SINCE] + ([] if name in UNDER_ROOF else [SKY])
+    return max(datetime.fromisoformat(t).timestamp() for t in times)
+
+
+def drawn(source, renders):
+    """The time that counts for a render: when it was drawn or, if that is earlier, the version of the model that its town was built from (farm.py, towns.csv)."""
+    t, model, path = source.stat().st_mtime, None, renders / "towns.csv"
+    for line in path.read_text().split() if path.exists() else ():
+        start, version, *_ = line.split(",")
+        if float(start) <= t:
+            model = float(version)
+    return t if model is None else min(t, model)
 
 
 def called(stem):

@@ -459,27 +459,94 @@ def cap(name, white=True):
 
 
 def officer(name="Officer's cap"):
-    """A naval officer's cap with a white cover, a black band, a gilt badge and a black peak."""
+    """A naval peaked cap with its white summer cover: washed cotton drawn over a wire ring, a ribbed black band, a chin strap on two buttons, a bound leather peak.
+
+    The badge is laurel, anchor and crown, as dealers describe an officer's. What a petty officer wore we have not found, so in his flat the cap lies with its front turned away.
+    """
     L = life()
-    top, black = fabric("Cap cover white", "f0ece2", 0.9, 0.15, 0.04), fabric("Cap band", "141416", 0.6, 0.3, 0.03)
-    gold, peak = L.metal("Gilt thread", "c7a24e", 0.45), fabric("Peak leather", "0b0b0c", 0.32, 0.0, 0.05)
+    top, black = fabric("Cap cover white", "ece7da", 0.93, 0.20, 0.04), fabric("Cap band", "141416", 0.6, 0.3, 0.03)
+    gold, peak = L.metal("Gilt thread", "b0904c", 0.45), fabric("Peak leather", "0b0b0c", 0.32, 0.0, 0.05)
+    hide, sweat = fabric("Peak underside", "1d2620", 0.55, 0.0, 0.05), fabric("Cap sweatband", "6b4a2e", 0.6, 0.0, 0.08)
+    r = np.random.default_rng(11)
     k = L.Kit()
-    n = 72
+    n = 420
     t = np.arange(n) * 2 * pi / n
-    # The crown rises at the front.
-    rise = lambda a: 1 + 0.42 * np.clip(np.cos(a + pi / 2), 0, 1) ** 1.5
-    rings = [(0.094, 0.040), (0.112, 0.052), (0.131, 0.064), (0.138, 0.072), (0.136, 0.078), (0.118, 0.080), (0.07, 0.077), (0.0, 0.074)]
-    k.grid([[(r * cos(a), 1.06 * r * sin(a), 0.040 + (z - 0.040) * rise(a) * (1 if r > 0.05 else 1)) for a in t] for r, z in rings], top, True)
-    k.grid([[(r * cos(a), 1.06 * r * sin(a), z) for a in t] for r, z in ((0.0915, 0.0), (0.0935, 0.002), (0.0935, 0.040), (0.0925, 0.043))], black, True)
-    arc = np.linspace(radians(-150), radians(-30), 28)
-    bow = lambda a: max(0.0, sin((a + radians(150)) / radians(120) * pi)) ** 0.6
-    out = lambda a, u: 0.093 + 0.052 * u * bow(a)
-    k.grid([[(out(a, u) * cos(a), 1.06 * out(a, u) * sin(a), 0.004 - 0.030 * u ** 1.3 + 0.004 * v) for a in arc]
-            for u, v in ((0, 0), (0.4, 0), (0.8, 0), (1, 0), (1, 1), (0.8, 1), (0.4, 1), (0, 1))], peak)
-    k.tube([(0.0955 * cos(a), 1.06 * 0.0965 * sin(a), 0.006 + 0.002 * sin(6 * a)) for a in np.linspace(radians(-172), radians(-8), 40)], 0.0035, gold, 6)
-    for x, z, r in ((0, 0.030, 0.012), (-0.012, 0.026, 0.006), (0.012, 0.026, 0.006), (0, 0.045, 0.007)):
-        k.turned([(0, 0.004), (r * 0.6, 0.0032), (r, 0.0)], gold, (x, -1.06 * 0.0935, z), (0, -1, 0), 14)
-    return k.mesh(name)
+    front = np.cos(t + pi / 2)                                          # 1 at the peak, -1 at the back
+    waves = lambda lo, hi, m: sum(np.cos(int(f) * t + q) * w for f, q, w in zip(r.integers(lo, hi, m), r.uniform(0, 6.28, m), r.uniform(0.4, 1.0, m))) / m
+    pulls, soft, ease = waves(17, 46, 9), waves(3, 9, 5), waves(9, 30, 7)
+    seam = sum(np.exp(-((np.angle(np.exp(1j * (t - a)))) / 0.013) ** 2) for a in (radians(-90), radians(90), radians(2), radians(178)))
+    R = 0.1335 + 0.0040 * front + 0.0009 * soft
+    H = 0.0640 + 0.0135 * front + 0.0060 * np.clip(front, 0, 1) ** 2 + 0.0011 * soft
+    ring = lambda rad, z: np.column_stack([rad * np.cos(t), 1.06 * rad * np.sin(t), z])
+    rows = []
+    for u in np.linspace(0, 1, 20):                                      # the four quarters, from the band out to the ring
+        bell = sin(pi * u)
+        rad = 0.0940 + (R - 0.0945) * u ** 1.25 + bell * (0.0021 * pulls * (1 - 0.35 * front) - 0.0011 * seam)
+        rows.append(ring(rad, 0.0395 + (H - 0.0045 - 0.0395) * u ** 0.92 + 0.0010 * bell * soft))
+    for q in np.linspace(-0.9, pi / 2 + 0.25, 9):                        # round the wire
+        rows.append(ring(R + 0.0032 * cos(q) - 0.0004 * seam, H - 0.0016 + 0.0032 * sin(q)))
+    rows.append(ring(R - 0.0030, H + 0.0008))                            # the seam of the round top, a shade lower than the edge
+    level = lambda x, y: 0.0640 - 0.0135 * y / 0.139 + 0.0060 * np.clip(-y / 0.139, 0, 1) ** 2
+    folds = [(0.35, 0.030, 0.00055, -0.050), (1.75, -0.045, 0.00045, 0.040), (2.55, 0.062, 0.00038, 0.010), (1.05, -0.078, 0.00040, -0.020)]           # way, distance from the middle, height, where it is strongest
+    for u in np.concatenate([np.linspace(0.972, 0.925, 12), np.linspace(0.91, 0.02, 70)]):      # the round top: flat cloth, sagging a little, drawn at its edge
+        rad = R * u
+        x, y = rad * np.cos(t), 1.06 * rad * np.sin(t)
+        z = level(x, y) + (0.0011 * soft + 0.0009 * ease * u ** 5) * u ** 3 - 0.0052 * (1 - u ** 2) + 0.0011 * np.sin(41 * x + 0.6) * np.sin(33 * y + 1.1) * (1 - u ** 4)
+        z = z - 0.0007 * np.exp(-((u - 0.949) / 0.0060) ** 2) + 0.0004 * np.exp(-((u - 0.966) / 0.0060) ** 2)                  # the seam that joins top and quarters, and the welt beside it
+        for q, d, w, mid in folds:                                            # creases of a cover that has been washed, folded and put on again
+            along = y * cos(q) - x * sin(q)
+            z = z + w * np.exp(-((x * cos(q) + y * sin(q) - d + 0.005 * np.sin(19 * along + 9 * q)) / 0.0062) ** 2 - ((along - mid) / 0.055) ** 2)
+        rows.append(np.column_stack([x, y, z]))
+    k.grid(rows, top, True)
+    last = rows[-1]
+    k.add([tuple(v) for v in last] + [tuple(last.mean(0))], [(i, (i + 1) % n, n) for i in range(n)], top)
+    ribs = [(0.0918, 0.0)] + [(0.0934 + 0.00045 * (i % 2), 0.0016 + i * 0.00125) for i in range(31)] + [(0.0925, 0.0408)]
+    k.grid([ring(np.full(n, a), np.full(n, z)) for a, z in ribs], black, True)
+    k.grid([ring(np.full(n, a), np.full(n, z)) for a, z in ((0.0918, 0.0), (0.0902, 0.0006), (0.0900, 0.036))], sweat, True)
+    arc = np.linspace(radians(-156), radians(-24), 60)
+    bow = lambda a: max(0.0, sin((a + radians(156)) / radians(132) * pi)) ** 0.62
+    out = lambda a, u: 0.0925 + 0.0500 * u * bow(a)
+    drop = lambda a, u, up: 0.0050 - 0.0270 * u ** 1.25 * (0.55 + 0.45 * bow(a)) - 0.0050 * u * sin(a) ** 6 + up
+    leaf = lambda us, up: [[(out(a, u) * cos(a), 1.06 * out(a, u) * sin(a), drop(a, u, up)) for a in arc] for u in us]
+    k.grid(leaf(np.linspace(0, 1, 12), 0.0011), peak)
+    k.grid(leaf(np.linspace(1, 0, 12), -0.0011), hide)
+    edge = [(out(a, 1.0) * cos(a), 1.06 * out(a, 1.0) * sin(a), drop(a, 1.0, 0.0)) for a in arc]
+    k.tube(edge, 0.0021, peak, 10)
+    strap = np.linspace(radians(-171), radians(-9), 90)
+    lies = lambda a: 0.0105 + 0.0030 * np.cos(2 * (a + pi / 2)) + 0.0012 * np.sin(5 * a)
+    k.grid([[((0.0957 + d) * cos(a), 1.06 * (0.0957 + d) * sin(a), lies(a) + h) for a in strap] for d, h in ((-0.0008, -0.0062), (0.0008, -0.0060), (0.0012, -0.003), (0.0013, 0), (0.0012, 0.003), (0.0008, 0.0060), (-0.0008, 0.0062))], peak)
+    for a in (radians(-171), radians(-9)):
+        d = (cos(a), 1.06 * sin(a), 0.0)
+        k.turned([(0.0062, 0.0), (0.0064, 0.0008), (0.0058, 0.0016), (0.0050, 0.0021), (0.0025, 0.0031), (0, 0.0034)], gold, (0.0962 * d[0], 0.0962 * d[1], float(lies(a))), d, 28)
+    badge(k, gold, -1.06 * 0.0950, 0.0290)
+    # Put down, a cap rests on the edge of its peak and the back of its band.
+    m = k.mesh(name)
+    m.transform(Matrix.Rotation(-radians(7.0), 4, "X"))
+    m.transform(Matrix.Translation((0, 0, -min(v.co.z for v in m.vertices))))
+    return m
+
+
+def badge(k, gold, y, z):
+    """Laurel, anchor and crown in padded gilt thread on the front of the band."""
+    wide = 0.0011
+    at = lambda x, h: (x, y - 0.0006 + 0.5 * x * x / 0.095, z + h)
+    for s in (-1, 1):
+        stem = [at(s * 0.0155 * sin(q), -0.0125 * cos(q) - 0.002) for q in np.linspace(0.05, 2.35, 16)]
+        k.tube(stem, 0.0006, gold, 6)
+        for i, q in enumerate(np.linspace(0.25, 2.25, 9)):
+            for side in (-1, 1):
+                x0, h0 = s * 0.0155 * sin(q), -0.0125 * cos(q) - 0.002
+                turn = q + side * 0.62
+                tip = (x0 + s * 0.0062 * cos(turn), h0 + 0.0062 * sin(turn))
+                k.tube([at(x0 + (tip[0] - x0) * u, h0 + (tip[1] - h0) * u) for u in (0, 0.25, 0.5, 0.75, 1)], [0.0004, 0.0011, 0.0013, 0.0009, 0.0002], gold, 7)
+    k.tube([at(0, -0.0085), at(0, 0.0060)], wide, gold, 8)
+    k.tube([at(-0.0042, 0.0032), at(0.0042, 0.0032)], 0.0009, gold, 8)
+    k.tube([at(0.0072 * sin(q), 0.0008 - 0.0092 * cos(q)) for q in np.linspace(-1.15, 1.15, 15)], [0.0004] + [0.0011] * 13 + [0.0004], gold, 8)
+    k.tube([at(0.0021 * cos(q), 0.0081 + 0.0021 * sin(q)) for q in np.linspace(0, 2 * pi, 15)[:-1]], 0.0006, gold, 6, True)
+    k.tube([at(x, 0.0125) for x in np.linspace(-0.0062, 0.0062, 7)], 0.0011, gold, 8)
+    for x in (-0.0056, -0.0028, 0, 0.0028, 0.0056):
+        k.tube([at(x, 0.0130), at(x * 1.25, 0.0168 - 0.05 * abs(x)), at(x * 0.55, 0.0202 - 0.05 * abs(x)), at(0, 0.0212)], 0.0007, gold, 6)
+    k.turned([(0.0001, 0.0), (0.0013, 0.0008), (0.0015, 0.0016), (0.0008, 0.0026), (0, 0.0028)], gold, at(0, 0.0210), (0, 0, 1), 10)
 
 
 def straw(name="Straw hat"):
@@ -589,6 +656,113 @@ def pegs(name, places):
     return k.mesh(name)
 
 
+# ---------------------------------------------------------------- table linen
+
+def linen(name, hexa, line, wide):
+    """Woven linen seen from close by: threads over and under, thicker here and thinner there, a hem with its row of stitches, and two woven lines inside it."""
+    full = "Wardrobe • " + name
+    if full in bpy.data.materials:
+        return bpy.data.materials[full]
+    t = M.Tree(full)
+    uv, xy = t.add("ShaderNodeUVMap", uv_map="UVMap"), t.add("ShaderNodeSeparateXYZ")
+    t.link(uv, xy.inputs[0])
+
+    def maths(kind, *given):
+        n = t.add("ShaderNodeMath", operation=kind)
+        for v, q in zip(given, n.inputs):
+            if hasattr(v, "is_output"):
+                t.links.new(v, q)
+            else:
+                q.default_value = v
+        return n.outputs[0]
+    x, y = xy.outputs[0], xy.outputs[1]
+    edge = maths("MINIMUM", maths("MINIMUM", x, maths("SUBTRACT", wide, x)), maths("MINIMUM", y, maths("SUBTRACT", wide, y)))
+    slub = maths("MULTIPLY", t.noise(uv, 140.0, 2, 0.5).outputs[0], 0.00025)
+    threads = maths("MULTIPLY", *(maths("SINE", maths("MULTIPLY", maths("ADD", c, slub), 2 * pi / 0.00124)) for c in (x, y)))
+    lines = maths("MAXIMUM", maths("COMPARE", edge, 0.026, 0.0020), maths("COMPARE", edge, 0.0325, 0.0007))
+    c = t.mix(M.srgb(hexa), M.srgb(line), maths("MULTIPLY", lines, 0.86))
+    c = t.mix(t.mix(c, (0.80, 0.79, 0.77, 1), 1.0, "MULTIPLY"), c, maths("ADD", maths("MULTIPLY", threads, 0.5), 0.5))
+    s = t.shader(None, 0.92)
+    t.links.new(c, s.inputs["Base Color"])
+    s.inputs["Sheen Weight"].default_value = 0.15
+    high = maths("ADD", maths("MULTIPLY", threads, 0.0001), maths("MULTIPLY", maths("COMPARE", edge, 0.0095, 0.0004), -0.00025))
+    b = t.add("ShaderNodeBump")
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.55, 1.0
+    t.links.new(high, b.inputs["Height"])
+    t.links.new(b.outputs[0], s.inputs["Normal"])
+    return t.mat
+
+
+def turned_back(a, at, r):
+    """How far along, and how high, a cloth lies that is folded back at a distance at, round a fold of radius r."""
+    b = a - at
+    q = np.clip(b, 0, pi * r) / r
+    return np.where(b < 0, a, np.where(b < pi * r, at + r * np.sin(q), at - (b - pi * r))), np.where(b < 0, 0, r - r * np.cos(q)), np.cos(q), np.sin(q)
+
+
+def napkin(name="Napkin", wide=0.40, n=61, frames=70, stiff=0.3, calm=3):
+    """A linen napkin ironed, folded twice and laid down by hand. The cloth is folded on paper and let fall the last few millimetres, so that its four leaves settle on
+    one another as they would. It lies on z = 0 about its middle."""
+    u = np.linspace(0, wide, n)
+    a, b = np.meshgrid(u, u, indexing="ij")
+    r1, r2 = 0.0030, 0.0062
+    x, z1, *_ = turned_back(a, 0.197, r1)                      # once across,
+    y, z2, up, out = turned_back(b, 0.203, r2)                 # and once more the other way
+    y, z = y + (z1 - r1) * out, z2 + (z1 - r1) * up + r1
+    z = z + 0.003 + 0.0016 * np.sin(17 * x + 1.1) * np.sin(14 * y + 0.4) + 0.0010 * np.sin(29 * x - 11 * y)
+    face = [(i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1) for i in range(n - 1) for j in range(n - 1)]
+    scene = bpy.context.scene
+    for o in list(scene.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.stack([x, y, z], -1).reshape(-1, 3).tolist(), [], face)
+    o = bpy.data.objects.new(name, me)
+    table = bpy.data.meshes.new("table")
+    table.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    under = bpy.data.objects.new("table", table)
+    for q in (o, under):
+        scene.collection.objects.link(q)
+    under.modifiers.new("hit", "COLLISION")
+    under.collision.thickness_outer, under.collision.cloth_friction = 0.0006, 20
+    c = o.modifiers.new("cloth", "CLOTH")
+    s, k = c.settings, c.collision_settings
+    s.quality, s.mass, s.air_damping = 14, 0.18, 1.0
+    s.tension_stiffness = s.compression_stiffness = 12
+    s.shear_stiffness, s.bending_stiffness, s.bending_damping = 5, stiff, 0.6          # ironed, and used since
+    s.tension_damping = s.compression_damping = s.shear_damping = 6
+    k.use_self_collision, k.self_distance_min, k.self_friction = True, 0.0011, 12
+    k.collision_quality, k.distance_min, k.friction = 6, 0.0006, 14
+    before, scene.render.fps = scene.render.fps, 48
+    c.point_cache.frame_start, c.point_cache.frame_end = 1, frames
+    for f in range(1, frames + 1):
+        scene.frame_set(f)
+    fallen = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    p = np.array([v.co[:] for v in fallen.vertices])
+    scene.render.fps = before
+    print("LAID", name, "span", np.round(np.ptp(p, axis=0), 3).tolist(), flush=True)
+    q = p.reshape(n, n, 3)                                      # the iron takes out what is smaller than a thumb
+    for _ in range(calm):
+        q[1:-1] += 0.25 * (q[2:] - 2 * q[1:-1] + q[:-2])
+        q[:, 1:-1] += 0.25 * (q[:, 2:] - 2 * q[:, 1:-1] + q[:, :-2])
+    p = q.reshape(-1, 3)
+    p -= (*((p.max(0) + p.min(0)) / 2)[:2], p[:, 2].min() - 0.0003)
+    o.modifiers.clear()
+    me.vertices.foreach_set("co", p.ravel())
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.stack([a, b], -1).reshape(-1, 2)[np.array(face).ravel()].ravel())
+    me.polygons.foreach_set("use_smooth", [True] * len(face))
+    me.materials.append(linen("Table linen", "ece8dd", "3f5f8c", wide))
+    m = o.modifiers.new("smooth", "SUBSURF")
+    m.levels = m.render_levels = 1
+    m = o.modifiers.new("thick", "SOLIDIFY")
+    m.thickness, m.offset = 0.00045, 0.0
+    bpy.context.view_layer.update()
+    made = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    made.name = name
+    for q in (o, under):
+        bpy.data.objects.remove(q, do_unlink=True)
+    return made
+
+
 # ---------------------------------------------------------------- the library
 
 def make(only=()):
@@ -609,6 +783,7 @@ def make(only=()):
         "Cap white": lambda n: cap(n, True), "Cap blue": lambda n: cap(n, False), "Officer's cap": officer, "Straw hat": straw, "Felt hat": felt,
         "Door hook": hook, "Hat stand": stand, "Peg rail": lambda n: rail(n, 6),
         "Washing line": lambda n: line(n, 4.3),
+        "Napkin": napkin,
     }
     return {n: todo[n](n) for n in only} if only else list(todo)
 
@@ -647,8 +822,9 @@ def places():
     put("hotel", "Straw hat", (13.23, -15.11, 0.227 + 1.80), (14.0, 24.0, 0.0))
     put("hotel", "Felt hat", (12.98, -15.00, 0.227 + 1.80), (-24.0, -8.0, 165.0))
     put("hotel", "Felt hat", (28.64, -12.25, 1.2485), 115)
-    put("villa-03", "Officer's cap", (23.80, 2.16, 1.3645), 245)
-    put("palazzina-06", "Officer's cap", (17.10, 3.44, 4.5615), 60)
+    put("villa-03", "Officer's cap", (24.06, 2.125, 1.3638), 110)
+    put("villa-03", "Napkin", (24.56, 2.685, 1.3639), 17)
+    put("palazzina-06", "Officer's cap", (17.10, 3.44, 4.5605), -48)
     # The kitchen door stands open at 28 degrees.
     put("workers-13", "Door hook", (3.905, 3.408, 2.60), -28)
     put("workers-13", "Apron", (3.905, 3.408, 2.65), -28)
@@ -697,7 +873,7 @@ def main():
         parts.mkdir(exist_ok=True)
         for n in make():
             part = parts / (n + ".blend")
-            if not part.exists():
+            if not part.exists() or part.stat().st_mtime < Path(__file__).stat().st_mtime:      # a piece older than its pattern is cut again
                 blender = [bpy.app.binary_path, "-b", "--python-exit-code", "1", "-P", __file__, "--"] if bpy.app.binary_path else [sys.executable, __file__]
                 subprocess.run([*blender, str(part), n], check=True)
             with bpy.data.libraries.load(str(part)) as (a, b):

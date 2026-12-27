@@ -42,10 +42,11 @@ front, exit door leaves, the roof and the width of the footway.
 The roof and the side portico were destroyed in the war. They are separate objects named Lost.
 """
 
-from math import asin, atan2, ceil, cos, hypot, pi, radians, sin
+from math import asin, atan2, ceil, cos, hypot, pi, radians, sin, tan
 import random
 
 import bpy
+import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
@@ -95,6 +96,7 @@ VIEWS = {
     "hall": dict(at=(-9.4, 27.3, 2.05), to=(-7.2, 10.4, 3.5), lens=21, stops=4.0, warmth=-3.8, **MORNING),
     "balcony": dict(at=(-12.6, 28.9, 6.75), to=(-6.6, 10.4, 3.6), lens=22, stops=4.0, warmth=-3.8, **MORNING),
     "stage": dict(at=(-10.2, 10.6, 2.65), to=(-6.9, 29.0, 3.9), lens=20, stops=4.0, warmth=-3.8, **MORNING),
+    "hero": dict(at=(-3.02, 35.55, 2.80), to=(-2.05, 32.85, 3.28), lens=26, focus=(4.0, 1.2), day="1938-04-21", hour=8.6, sky="blue"),
     "air": dict(at=(-34.0, 66.0, 27.0), to=(-7.0, 20.0, 3.0), lens=32, **MORNING),
 }
 SHOTS = [
@@ -280,6 +282,7 @@ def palette():
         trim=travertine("Pale travertine"),
         plinth=travertine("Plinth stone", "a4906f", "77664d", 0.8),
         marble=M.surface("Step marble", "marble_01", "d9d2c4", 0.6, 0.35, 0.002, rough=0.38),
+        tread=M.marble("Stair marble", ("e2dccf",), 0.24, keep=0.38, wear=0.12), rail=solid_walnut("Stair rail walnut"),
         pave=M.surface("Pavement slabs", "precast_stone_paving", "c6bba5", 0.6, 0.6, 0.006),
         kerb=M.stone("Kerb stone", "cdc3ae", "a99d86", rough=0.75),
         joinery=M.paint("Dark walnut joinery", "4a3020", 0.32),
@@ -746,6 +749,67 @@ def stair_shapes():
         yield k, box(WELL - 0.02, y - 0.30, ro, y)
 
 
+def rail(b, inner, outer, tops, wide=0.205, high=0.074, r=0.026):
+    """A handrail with rounded edges on top of a parapet, given by the parapet's two faces and its height. It is mitred where the parapet turns a
+    corner. Every point carries its way along the rail, for the grain."""
+    inner, outer, tops = (np.array(x, float) for x in (inner, outer, tops))
+    mid = (inner + outer) / 2
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(mid, axis=0).T))])
+    t = np.linspace(0, s[-1], int(s[-1] / 0.035) + 1)
+    turn = np.abs(np.diff(np.arctan2(*np.diff(mid, axis=0).T[::-1])))
+    turn = np.minimum(turn, 2 * pi - turn)
+    for c, w in zip(s[1:-1][turn > 0.2], turn[turn > 0.2]):              # a sharp corner has a ring of its own, and none so near that it would cross the mitre
+        t = np.sort(np.append(t[np.abs(t - c) > (wide / 2 + 0.01) * tan(w / 2) + 0.015], c))
+    lay = lambda p: np.stack([np.interp(t, s, p[:, k]) for k in range(p.shape[1])], 1)
+    p, across = lay(mid), lay((outer - inner) / 0.15)
+    # The knees of its rise are eased out over a hand's breadth; the ends stay.
+    w = np.linspace(-0.3, 0.3, 61)
+    even = lambda u: np.where(u < 0, 2 * tops[0] - np.interp(-u, s, tops), np.where(u > s[-1], 2 * tops[-1] - np.interp(2 * s[-1] - u, s, tops), np.interp(u, s, tops)))
+    k = np.exp(-(w / 0.06) ** 2 / 2)
+    z = (even(t[:, None] + w[None]) * k).sum(1) / k.sum()
+    q = np.column_stack([p, z])
+    across = np.column_stack([across, np.zeros(len(q))])
+    way = np.gradient(q, axis=0)
+    way /= np.linalg.norm(way, axis=1)[:, None]
+    up = np.tile((0.0, 0.0, 1.0), (len(q), 1))
+    a, c = wide / 2 - r, high / 2 - r
+    oval = [(x + r * cos(w), y + r * sin(w)) for x, y, w0 in ((a, c, 0), (-a, c, 90), (-a, -c, 180), (a, -c, 270)) for w in [radians(w0 + 15 * k) for k in range(7)]]
+    girth = np.concatenate([[0], np.cumsum([hypot(oval[(k + 1) % 28][0] - oval[k][0], oval[(k + 1) % 28][1] - oval[k][1]) for k in range(28)])])
+    rings = []
+    nose = [(-0.052 * sin(pi / 2 * k / 7), cos(pi / 2 * k / 7)) for k in range(7, 0, -1)]                 # how far out before the end, and how full there
+    for back, full in nose:
+        rings.append((q[0] + way[0] * back, across[0], up[0], max(full, 0.02), back))
+    rings += [(q[i], across[i], up[i], 1.0, t[i]) for i in range(len(q))]
+    made = [[o + e * u * (0.35 + 0.65 * full if full < 1 else 1) * (full if full < 0.05 else 1) + n * (v * full + high / 2 - 0.016) for u, v in oval] for o, e, n, full, _ in rings]
+    for m in range(len(made) - 1):
+        for k in range(28):
+            n = (k + 1) % 28
+            f, g = [made[m][k], made[m][n], made[m + 1][n], made[m + 1][k]], [(rings[m][4], girth[k]), (rings[m][4], girth[k + 1]), (rings[m + 1][4], girth[k + 1]), (rings[m + 1][4], girth[k])]
+            b.face(f, "rail", g)
+    b.face(made[0][::-1], "rail", [(rings[0][4], girth[k]) for k in range(28)][::-1])
+    b.face(made[-1], "rail", [(rings[-1][4], girth[k]) for k in range(28)])
+
+
+def solid_walnut(name, hexa="75502f"):
+    """Walnut worked from the solid and polished: the grain goes with the rail, whichever way that bends."""
+    t = M.Tree(name)
+    c, a = M.srgb(hexa), t.add("ShaderNodeAttribute", attribute_name="laid")
+    def lay(along, over):
+        m = t.add("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = (along, over, 1)
+        t.link(a, m.inputs[0], "Vector")
+        return m
+    figure, pores, cloud = t.noise(lay(1.3, 34.0), 1.0, 5, 0.62), t.noise(lay(14.0, 620.0), 1.0, 3, 0.6), t.noise(lay(2.2, 6.0), 1.0, 3)
+    tone = t.mix(M.shade(c, 0.58), M.shade(c, 1.22), t.ramp(figure.outputs[0], 0.30, 0.70))
+    tone = t.mix(tone, M.shade(c, 0.45), t.ramp(pores.outputs[0], 0.60, 0.92))
+    tone = t.mix(tone, t.mix((0.86, 0.86, 0.86, 1), (1.10, 1.08, 1.06, 1), cloud.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.36)
+    t.links.new(tone, s.inputs["Base Color"])
+    s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 0.12, 0.24
+    t.link(t.bump(pores.outputs[0], 0.25, 0.0002), s.inputs["Normal"])
+    return t.mat
+
+
 def foyer(b, wood, floors, panes):
     """The round hall of the theatre with its two stairs, and the room over it. The plan gives the layout, the levels are inferred."""
     ro = R - T
@@ -799,48 +863,39 @@ def foyer(b, wood, floors, panes):
             q = flip(p, side)
             if q.is_empty:
                 continue
-            floors.slab(q, z - 0.035, z, "marble")
+            floors.slab(q, z - 0.035, z, "tread")
             base = q.buffer(-0.02) if k < 7 else q.buffer(-0.012)
-            floors.slab(base, LAND if k < 7 else z - rise - 0.20, z - 0.035, "marble" if k < 7 else "inside")
+            floors.slab(base, LAND if k < 7 else z - rise - 0.20, z - 0.035, "tread" if k < 7 else "inside")
         x0, x1 = sorted((CX + side * (WELL - 0.15), CX + side * (ro + 0.005)))
-        floors.slab(box(x0, REAR + 0.29, x1, HEAD_Y), UP - 0.16, UP, "marble", under="soffit")
+        floors.slab(box(x0, REAR + 0.29, x1, HEAD_Y), UP - 0.16, UP, "tread", under="soffit")
         # The solid balustrade.
         h = hypot(SC[0] - SB[0], SC[1] - SB[1])
         ex, ey = (SC[0] - SB[0]) / h, (SC[1] - SB[1]) / h
-        pts = [(SB[0] + ex * t, SB[1] + ey * t, 3 + t / 0.27, (ey, -ex)) for t in (-0.03, 0.0, 0.27, 0.54, 0.81)]
+        pts = [(SB[0] + ex * t, SB[1] + ey * t, 3 + t / 0.27, (ey, -ex)) for t in (-0.03, 0.0, 0.15, 0.27, 0.36, 0.45, 0.54, 0.62, 0.70, 0.76, 0.81)]
+        i = len(pts)                                                      # the corner, where the straight flight meets the round one
         pts += [(WELL * sin(a), CY + WELL * cos(a), 6 + (a - TURN) / ((pi / 2 - TURN) / 13), (-sin(a), -cos(a))) for a in [TURN + 0.012 + (pi / 2 - TURN - 0.012) * i / 26 for i in range(27)]]
         pts += [(WELL, y, 19 + (CY - y) / 0.30, (-1, 0)) for y in (31.7, 31.4, HEAD_Y, 30.6, REAR + 0.29)]
         out, inn, top = [], [], []
-        for i, (x, y, n, (nx, ny)) in enumerate(pts):
+        for x, y, n, (nx, ny) in pts:
             w = 0.15
             out.append((CX + side * x, y))
             inn.append((CX + side * (x + nx * w), y + ny * w))
             top.append(LAND + rise * min(n, 23) + 0.86)
         # At the corner the two faces meet in a mitre.
-        i = 5
         corner = (SC[0] + 0.02, SC[1] - 0.24)
         inn[i] = (CX + side * corner[0], corner[1])
-        inn[4] = (CX + side * (corner[0] - ex * 0.05), corner[1] - ey * 0.05)
+        inn[i - 1] = (CX + side * (corner[0] - ex * 0.05), corner[1] - ey * 0.05)
+        # The top runs level through the corner and is ramped down and up on either side of it, so that the two rails meet at one height.
+        way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff((np.array(out) + np.array(inn)) / 2, axis=0).T))])
+        way, was = way - way[i], np.array(top)
+        top = [float(t) if abs(w) > 0.52 else float(np.interp(w, (-0.52, -0.15, 0.15, 0.52), (np.interp(-0.52, way, was), was[i], was[i], np.interp(0.52, way, was)))) for w, t in zip(way, was)]
         band(b, inn, out, [LAND] * len(pts), [min(t, 4.03) for t in top], "inside")
         n = next(i for i, t in enumerate(top) if t > 4.03)
         band(b, inn[:n + 1], out[:n + 1], [4.0301] * (n + 1), [UP + 0.92] * (n + 1), "inside")
         band(b, inn[n:], out[n:], [4.0301] * (len(pts) - n), [UP + 0.92] * (len(pts) - n), "inside")
-        # Walnut rail along the top.
+        # Walnut rail along the top, worked from the solid: it follows the stair in one easy line and ends in a rounded nose.
         keep = [i for i in range(len(pts)) if top[i] < 3.98]
-        section = [(-0.03, -0.012), (1.03, -0.012), (1.2, 0.02), (0.95, 0.05), (0.05, 0.05), (-0.2, 0.02)]
-        last = None
-        for i in keep:
-            (ax, ay), (cx, cy) = inn[i], out[i]
-            q = [(ax + (cx - ax) * o, ay + (cy - ay) * o, top[i] + e) for o, e in section]
-            if last:
-                for j in range(6):
-                    k = (j + 1) % 6
-                    f = [last[j], last[k], q[k], q[j]]
-                    wood.face(f if side > 0 else f[::-1], "walnut")
-            else:
-                wood.face(q[::-1] if side > 0 else q, "walnut")
-            last = q
-        wood.face(last if side > 0 else last[::-1], "walnut")
+        rail(wood, [inn[i] for i in keep], [out[i] for i in keep], [top[i] for i in keep])
         # The wall between the stair and the porch.
         p, t = SA, 0.0
         while hypot(p[0], p[1] - CY) < ro:

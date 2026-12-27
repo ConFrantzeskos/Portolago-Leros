@@ -203,7 +203,10 @@ STILLS = dict(
     market={
         "air": dict(at=(25.0, -44.0, 29.0), to=(-3.0, -1.5, 5.6), lens=28, hour=10.2, day=DAY, sky="high"),
         "oculus": dict(at=(7.94, 4.23, 1.55), to=(-10.05, -1.8, 11.0), lens=18, level=False, trim=0.5, hour=9.6, day=DAY, sky="high"),
-        "stalls": dict(at=(10.79, 1.80, 1.6), to=(5.50, 11.85, 1.35), lens=28, trim=0.3, **_HIGH),
+        "stalls": dict(at=(11.85, 1.04, 1.62), to=(7.84, 9.35, 1.22), lens=26, level=False, hour=9.6, day="1938-04-21", sky="blue"),
+        # What a stallholder saw (mercato.py): the scale, the fruit, and beyond the columns the garden with its two palms. At this hour the sun comes in over the
+        # east side of the ring and falls on the western stalls.
+        "hero": dict(at=(-12.51, 6.82, 1.70), to=(-9.03, 4.29, 1.06), lens=35, level=False, focus=(5.6, 0.95), hour=8.8, day="1938-04-21", sky="blue"),
         "gate": dict(at=(1.16, 7.19, 1.6), to=(1.69, 14.81, 1.7), lens=35, trim=0.3, **_HIGH),
         "stair": dict(at=(-6.0, -23.5, 1.5), to=(-10.8, -11.6, 4.2), lens=35, hour=10.2, day=DAY, sky="high"),
         # Where two photographers stood in the 1930s, solved from their pictures: place, direction, lens, and which part of the negative is left. The print of

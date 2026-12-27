@@ -486,6 +486,12 @@ In each frame the street is towards -y. Types B and B.1 start at x = 0 on the le
 corner, and type A.1 starts at the centre of the 8.80 m arc. Values marked (inferred) fill gaps in those sheets.
 Paint colours, furniture, fences, curtains and the layout of beds are inferred everywhere.
 
+Type A is built from the sizes written on its sheet, room by room: two flats side by side, the living rooms 4.00 m
+high in the clear and the back rooms 3.40 m. The sheet writes 3.80 for the first, which does not agree with its own
+levels (floor +0.60, ceiling +4.60). The ground behind the house lies 1.20 m lower than the avenue. The doors have
+three panels, after the sheet of June 1935. The fittings of the northern flat, one by one, with what each rests on,
+are in film/site/review/inferred.md.
+
 This module also holds the parts shared by palazzine.py and workers.py.
 ```
 

@@ -7,6 +7,9 @@ renders holds keys/<shot>/NN.npz from the walks, stills/<shot>@<time>.npz and vi
 out becomes the folder to upload. It holds the page, what PAGE names, media/ and media/files.js, the list of finished pictures and films
 that the page goes by. A picture that exists already is kept if it was made from the same render with the same settings and all of its
 sizes can still be read. What each was made from is written down in out.pack.json, beside the folder and not in it.
+
+Renders older than SINCE in pictures.py show a town that has been corrected since. They are passed over, and pictures and films already made from
+them are moved to out.older, beside the folder.
 """
 
 import json
@@ -14,6 +17,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -22,9 +26,10 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "pipeline" / "vision")]
+import lightcheck
 import reel
-from develop import develop, meter
-from pictures import ALIVE, COMPARE, FILM, STORY, WALKS, called
+from develop import develop, meter, room
+from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, drawn, first
 
 # What goes to the server besides media/.
 PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
@@ -33,6 +38,7 @@ SIZES = ((2880, "", 90), (1600, "-1600", 88), (800, "-800", 86))
 
 # Parts of a picture to keep, as shares of its width and height: left, top, right, bottom.
 CROP = {}
+FIRST = datetime.fromisoformat(SINCE).timestamp()
 
 
 class Record:
@@ -159,6 +165,8 @@ def picture(path, note, t=0.0):
     a, trim = np.load(path)["rgb"].astype(np.float32), note.get("trim") or 0
     if isinstance(trim, list):
         trim = trim[0] + (trim[1] - trim[0]) * t / note["seconds"]
+    if lightcheck.kind(a, note) == "room":
+        return Image.fromarray(develop(room(a), 0.0, colour=note.get("colour") or 0.95))
     stops = meter(a) + trim
     return Image.fromarray(develop(a, stops, note.get("warmth", 0.0), colour=note.get("colour", 0.95)))
 
@@ -196,6 +204,7 @@ def main():
         q.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, q)
     record = Record(out)
+    set_aside(out, record)
     try:
         if renders:
             develop_all(renders[0], out, record)
@@ -224,10 +233,10 @@ def sources(renders):
     before any file is compared with another, so that the same renders always give the same pictures."""
     out, path = {}, renders / "shots.json"
     shots = json.loads(path.read_text()) if path.exists() else {}
-    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds")} | {"t": t}
+    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour", "roof")} | {"t": t}
 
     def offer(name, source, how, make):
-        if source.exists():
+        if source.exists() and drawn(source, renders) >= first(name):
             out.setdefault(name, (source, how, make))
 
     def view(name, p):
@@ -252,8 +261,7 @@ def sources(renders):
 
         def walk():
             s = reel.load(path, renders / "keys", shot)
-            a, b = reel.expose(renders / "keys", s)
-            return Image.fromarray(develop(reel.rebuild(renders / "keys", s, t, 1920), a + (b - a) * t / s["seconds"], s.get("warmth", 0.0), colour=s.get("colour", 0.95)))
+            return Image.fromarray(reel.printer(renders / "keys", s)(reel.rebuild(renders / "keys", s, t, 1920), round(t * reel.FPS)))
         # Each key picture by its own name, size and time: a sum and a latest date can stay the same when one of them is made again.
         parts = [[p.name, p.stat().st_size, p.stat().st_mtime_ns] for p in sorted((renders / "keys" / shot).glob("*.npz"))]
         offer(name, renders / "keys" / shot / "keys.json", look(note, t) | {"keys": parts}, walk)
@@ -278,12 +286,26 @@ def compare_all(renders, out):
     folder = out / "media" / "compare"
     for name, (site, which, old, theirs, ours) in COMPARE.items():
         p, made = renders / "views" / f"{site}-{which}.npz", folder / f"{name}-model.jpg"
-        if not p.exists() or not p.with_suffix(".json").exists() or (made.exists() and made.stat().st_mtime_ns > p.stat().st_mtime_ns):
+        if not p.exists() or drawn(p, renders) < FIRST or not p.with_suffix(".json").exists() or (made.exists() and made.stat().st_mtime_ns > p.stat().st_mtime_ns):
             continue
         folder.mkdir(parents=True, exist_ok=True)
         part = lambda im, box: im.crop(tuple(round(v * (im.width, im.height)[i % 2]) for i, v in enumerate(box)))
         attempt(f"{name}-drawing", lambda: part(Image.open(HERE / "archive" / f"{old}.jpg").convert("RGB"), theirs), folder)
         attempt(f"{name}-model", lambda: part(picture(p, json.loads(p.with_suffix(".json").read_text())), ours), folder)
+
+
+def set_aside(out, record):
+    """Take from the page whatever was drawn before SINCE. A picture goes by the time of its render, or by its own if that is not known."""
+    media, older, n = out / "media", out.with_name(out.name + ".older"), 0
+    for p in [*media.rglob("*.jpg"), *media.rglob("*.mp4")]:
+        made = record.made.get(re.sub(r"-(800|1600)$", "", p.stem), {}) if p.parent.name == "stills" else {}
+        if (made.get("drawn", made["key"]["time"] / 1e9) if made else p.stat().st_mtime) < first(re.sub(r"-(800|1600)$", "", p.stem)):
+            to = older / p.relative_to(media)
+            to.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(p, to)
+            n += 1
+    if n:
+        print(n, "FILES FROM BEFORE", SINCE, "SET ASIDE IN", older.name, flush=True)
 
 
 def develop_all(renders, out, record):
@@ -297,7 +319,7 @@ def develop_all(renders, out, record):
             continue
         widths = attempt(name, make, stills)
         if widths:
-            record.made[name] = {"key": key, "widths": widths}
+            record.made[name] = {"key": key, "widths": widths, "drawn": drawn(source, renders)}
 
 
 if __name__ == "__main__":

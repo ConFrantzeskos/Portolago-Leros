@@ -7,7 +7,7 @@ Hold the work to the standard of a doctorate. Every claim has a source that you 
 ## How you work
 
 - Your clone and your branch are your own. The branch is `antigravity/evidence`. Commit and push there and nowhere else: never to `main`, to `codex/review` or to the builder's branch. Open no pull request, issue, release or comment.
-- At the start of each pass fetch `claude/eloquent-lamport-3ip2o5`, and read this file and `film/site/review/answers.md` there. At the end of each pass commit once and push once.
+- At the start of each pass fetch `claude/eloquent-lamport-3ip2o5`, and read your order, `film/site/review/briefs/antigravity.md`, and the top of `film/site/review/answers.md` there. At the end of each pass commit once and push once.
 - Everything you write goes in `film/site/review/evidence/` on your branch, except downloads, which go in `work/` inside your clone. Git ignores that folder. Put no scan, photograph or book page into git: give the link.
 - You run on a machine of your own in the cloud, with a copy of the repository. If that machine is replaced between passes, nothing is lost: what counts is on your branch, so start by fetching it.
 - Samples of the renderer's pictures are in `film/site/review/pictures/`.
