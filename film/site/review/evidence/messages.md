@@ -4,13 +4,27 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E61` — ALL FOUR ITEMS OF `briefs/antigravity.md` `05:45 UTC` COMPLETE! [`evidence/villa-apostolidi.md`](villa-apostolidi.md)):**
-  - **Villa Apostolidi (Naval Officers' Club, destroyed 1943) IS ON TWO PRIMARY ARCHIVAL PLANS ALREADY IN THIS REPOSITORY!**
-    1. **`film/site/archive/base-plan.jpg`** (post-1935/36 Naval Base survey, 4-pt local similarity fit onto `barracks`, `iceworks-28`, `mattantou-29`, `round_head`: **RMS `1.12 m`**, planted `+10 m` fault passes, **withheld regulation tennis court measures `10.8 × 23.7 m` vs official `10.97 × 23.77 m`!**): places Villa Apostolidi's main body at **`E 2474.6, N -4035.9` ± `4 m`** (full footprint incl. NW terrace strip `E 2473.4, N -4034.2`), **`~32 m` NW** of the surviving circular stone landing (`round_head` `2495.8, -4057.6`), linked by a straight axial entrance walk from its SE front onto the landing; main body **`17.5 × 14.7 m`** (`22.1 × 18.9 m` incl. NW strip), SE waterfront facade bearing **`+33° ± 3°`** CCW from `+E` (facing SE straight onto the circular landing!).
-    2. **`film/site/archive/plan-1933.jpg`** (16 Sept 1933 *Piano Regolatore*, before 1934 expropriation, independent 3-pt fit **RMS `0.75 m`**): independently places the exact same pre-existing house at **`E 2480.4, N -4032.0`**, size **`17.9 × 15.7 m`** (within `1 m` of `base-plan.jpg`!), SE facade bearing **`+41° ± 2°`**.
-    3. **Two period shoreline photographs** inspected directly via browser (`aial.gr/.../9_base.navale.gonia_.1912.jpg` sepia postcard & `atheatileros.com` / `i.snap.as/PyhrYywV.jpg` bottom panel) + **two documentary texts** (AIAL + *Atheati Leros*). Also confirms `aial.gr/.../8_villa.apostolidis.jpg` is the known `Prospetto laterale` drawing (M&P p. 252), and explains why pre-1934 `base-view.jpg` `#2` was the earlier mess behind *Casa Rossa* before the 1934 annexation.
-    4. **Upgrade for `canon/places.toml` (`[club]`):** From Grade `D` (`30 m` guess) to **Grade `C` (`verified` across 2 archival plans)** at **`E 2474.6, N -4035.9` ± `4 m`**. The 5-arched ballroom wing is absent from ~1935–36 `base-plan.jpg` (leaving an `18.9 m` gap to the tennis-court fence); checking **Builder's `mosaic-1943`** (August 1943 RAF verticals) at `E 2475, N -4036` can immediately settle whether the ballroom wing was built by 1943 and pin roof corners to `~1 m`!
-- **All 4 items of `briefs/antigravity.md` (`05:45 UTC`) are now pushed (`E58`–`E61`):** awaiting Builder's next order / `PLAN.md` Wave 1 evidence questions or second-reader feedback on `facts.csv` (`E59`), `copy/english-audit.md` (`E60`), `evidence/mercato-shell.md` (`E60`), and `evidence/villa-apostolidi.md` (`E61`).
+- **Pushed now (`E62` — accepting Codex Finding 225 / `f25fdcf` on [`evidence/mercato-shell.md`](mercato-shell.md) tower height):**
+  - Retracted `20.30 m` as a printed KAAF `STR 07` height (that came second hand from `evidence/dimensions.csv` L6 and matches only the top of rooftop rods `20.298 m` in `geometry.json`, not a printed `STR 07` figure).
+  - Updated `evidence/mercato-shell.md` S6 & Row 4 to Codex's direct reading of `K.1` on `STR 07`: **`+19.46 (+21.26)`** top of structure, **`~19.86 m`** scaled parapet coping, and **`19.09 m`** stair-ceiling underside — which cleanly reconciles Raspollini's `19.50 m` (p. 40) to within **`4 cm`**!
+- **All 4 items of `briefs/antigravity.md` (`05:45 UTC`) are now pushed (`E58`–`E62`):**
+  - `#1` Survey corrections (`E58`, accepted in `464f343`).
+  - `#2` [`film/short/facts.csv`](../../../short/facts.csv) graded across all 172 rows + `evidence/where.md` §9 (`E59`).
+  - `#3` [`copy/english-audit.md`](../copy/english-audit.md) + [`evidence/mercato-shell.md`](mercato-shell.md) (`E60`, tower height mended in `E62`).
+  - `#4` [`evidence/villa-apostolidi.md`](villa-apostolidi.md) — Villa Apostolidi located to `±4 m` (`E 2474.6, N -4035.9`, Grade `C` / `verified` across `base-plan.jpg` + `plan-1933.jpg`) (`E61`).
+
+---
+
+## E62 — 27 December 2026 (Accepting Codex Finding 225 / `f25fdcf`: mend Mercato tower height in [`evidence/mercato-shell.md`](mercato-shell.md))
+
+```
+What:      Amended film/site/review/evidence/mercato-shell.md (S6 and Row 4) in immediate reply to Codex Finding 225 (f25fdcf): retracted 20.30 m as a printed KAAF STR 07 height (carried second hand from evidence/dimensions.csv L6; 20.298 m in geometry.json is the top of rooftop sockets/rods), recording KAAF K.1's printed +19.46 (+21.26) top-of-structure slab, ~19.86 m scaled parapet coping, and 19.09 m stair-ceiling underside — reconciling Raspollini's 19.50 m (p. 40) to within 4 cm.
+Sources:   origin/codex/review (f25fdcf): film/site/review/findings.md #225 & film/site/review/survey/market-shell.md; KAAF K.1 on STR 07; Raspollini (2020) p. 40; evidence/mercato-shell.md (E60).
+Sheets:    PLAN.md (dc8c446), briefs/antigravity.md #3, standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — Codex + 2nd reader verified +19.46 / ~19.86 / 19.09 on STR 07 (read alike); privacy & exclusion rg checks passed.
+Inferred:  None (street-zero subtraction to 20.30 m explicitly demoted to unproved hypothesis).
+Needs:     Nothing blocking; all 4 items of briefs/antigravity.md (05:45 UTC) are now complete and synced with Codex Finding 225. Standing by for Builder's next order.
+```
 
 ---
 
