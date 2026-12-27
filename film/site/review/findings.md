@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 187 · Three titles in the lettering of the town
+
+- **What** · [Three coming-soon posters](ideas/posters/index.html). Reeds and a table lamp, a white post and a column of water, a curved roof and the rail on the stairs. The three titles are separate SVGs.
+- **Sources** · [Sign, shop lettering and image credits](ideas/posters/README.md). Six original model frames linked directly, with the raised metal letters of the town hall supplemented from the lettering in the shops.
+- **Sheets** · Films A to C, rooms, camera and style. The same pairs seen at 1440, 820 and 390. All links and outlines checked.
+- **Seen by** · The page helper and Codex. Keep the two views from the quay. The upright bow looked flat and the smoke in the other study had broken up into beads. The small water column is enough.
+- **Inferred** · The P on the letter box, title spacing, colour and the three pairings. Supper is a possible future.
+- **Needs** · Release prints and approval. The smallest current frame is 480 × 270. No live files changed.
+
 ## 186 · A place at the table
 
 - **What** · [The main film](films/board/main/index.html) in five acts, 84 cues from 65 studies, 16 minutes. Go straight to [the table](films/board/main/index.html#74) or [the blast](films/board/main/index.html#41). A silent player with hour, lens, eye height, movement and sound directions for every cue.

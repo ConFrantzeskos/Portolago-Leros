@@ -1,0 +1,54 @@
+@font-face {
+  font-family:Querini;
+  src:url("../../../../../pipeline/vision/fonts/JosefinSans-SemiBold.ttf") format("truetype");
+  font-weight:600;
+  font-display:swap;
+}
+.posters,.posters *{box-sizing:border-box}
+.poster-sheet {margin:0;background:#ede9df}
+.posters {
+  width:min(100%,1650px);margin:auto;min-height:100svh;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;gap:clamp(16px,2.5vw,42px);padding:clamp(20px,4.5vw,80px)
+}
+.bill {
+  --stock:#07332f;--ink:#ffdb9b;
+  display:flex;flex-direction:column;container-type:inline-size;
+  color:var(--ink);background:var(--stock);position:relative;
+  font:600 1rem/1.2 Querini,"Helvetica Neue",sans-serif;
+  aspect-ratio:2/3;box-shadow:0 2px 2px #4f3e2620,0 8px 14px #3e311911;
+  width:100%;max-width:640px;margin:auto;break-inside:avoid
+}
+#raid.bill {--stock:#792922;--ink:#f9e9d3}
+#walks.bill {--stock:#f5c15f;--ink:#112f3d}
+.bill img {display:block;width:100%;height:auto}
+.bill header {
+  flex:1;display:grid;align-content:center;justify-items:center;
+  gap:4.3cqi;width:90%;margin:auto;text-transform:uppercase
+}
+.bill h1,.bill p {padding:0;margin:0}
+.bill h1 {width:100%;line-height:1}
+#raid h1 {width:81%}
+.bill .place {
+  width:100%;display:flex;align-items:center;gap:3.5cqi;
+  font-size:3.72cqi;letter-spacing:.18em;white-space:nowrap
+}
+.bill .place::before,.bill .place::after {content:'';background:currentColor;height:max(1px,.19cqi);flex:1}
+.bill .soon {font-size:3.72cqi;letter-spacing:.28em;text-indent:.28em}
+@media(max-width:900px){
+  .posters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bill:last-child {grid-column:1/-1;width:calc((100% - 2.5vw) / 2)}
+}
+@media(max-width:630px){
+  .posters {grid-template-columns:minmax(0,1fr);gap:28px}
+  .bill:last-child {width:100%}
+}
+.posters:has(.bill:target) {grid-template-columns:minmax(0,1fr);padding:clamp(12px,3vw,40px)}
+.posters:has(.bill:target) .bill:not(:target) {display:none}
+.posters .bill:target {width:100%;max-width:clamp(290px,calc(66.666svh - 36px),640px)}
+@media print {
+  @page {size:200mm 300mm;margin:0}
+  .poster-sheet {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .posters,.posters:has(.bill:target) {width:100%;display:block;padding:0}
+  .posters .bill,.posters .bill:last-child,.posters .bill:target {width:100%;max-width:none;box-shadow:none;break-after:page}
+}
