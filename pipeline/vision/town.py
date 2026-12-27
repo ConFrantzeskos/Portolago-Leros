@@ -679,7 +679,7 @@ def market():
     dark, wall = pane(), lambda n, c, **k: M.plaster(f"Wall {n}", c, **k)
     new = {
         "Ivory": wall("ivory", "ebe3d2"), "Stucco": wall("stucco", "e9e0cd"), "Honey": wall("honey", "ebddbd"), "Ochre": wall("ochre", "d3a962"),
-        "Corn silk": wall("columns", "dfc084"), "Roof membrane": M.roofing("Market roof", "a39886"), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
+        "Corn silk": wall("columns", "e8dfcc"), "Roof membrane": M.roofing("Market roof", "a39886"), "Limestone": M.stone("Market limestone", "cfc4b0", "b5a78e"),
         "Pale": M.paint("Market pale paint", "e9e2d3", 0.45), "Oxblood": M.paint("Market oxblood", "6a2a22", 0.42), "Timber": M.paint("Market timber", "57301f", 0.36),
         "Pane": dark, "Frost": M.paint("Market frosted glass", "d9d2bd", 0.3), "Dark": M.paint("Market dark metal", "24201e", 0.42), "Shutter": M.paint("Market shutter", "d8d1c1", 0.5),
         "Bronze": M.paint("Market bronze", "6b4730", 0.32, 1.0), "Steel": M.paint("Market steel", "8a9092", 0.35, 1.0), "Clock": M.paint("Market clock", "1b1c1c", 0.35),
@@ -814,7 +814,8 @@ def eased(points, reach=7.0, n=6):
 def footings(field, group, mats, plans, paving=None, step=0.5):
     """Carry the edge of every plot, terrace and garden wall down to the pavement where the street has fallen away from it, as a builder would.
     paving is a tree of the streets as laid, which can lie lower than the ground beside them."""
-    b, made = Body("Footings", group, 0.004), 0
+    # No rounded edges: along strips a finger wide and eighteen metres long they tear, and leave a black gash beside the wall.
+    b, made = Body("Footings", group, 0), 0
     for plan, level in plans:
         for q in getattr(plan, "geoms", [plan]):
             if q.is_empty:
@@ -846,6 +847,9 @@ def seafront(points=None, inland=(2720, -3930)):
     side = 1 if land(26).contains(Point(*inland)) else -1
     strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
     return line, side, strip
+
+
+FORECOURT = [(2222, -4142), (2262, -4128), (2330, -4100), (2330, -4040), (2262, -4040), (2196, -4096)]     # before the Casa Rossa and house no. 26
 
 
 def naval_front():
@@ -1532,7 +1536,8 @@ class Garden:
                 continue
             if any(s.contains(Point(x, y)) for s in self.sight):
                 continue
-            out.append((x, y, self.height(x, y) - 0.03, r.uniform(0, 6.28), r.uniform(*size), r.gauss(0, 0.03)))
+            low = min(self.height(x + a, y + b) for a, b in ((0, 0), (0.25, 0), (-0.25, 0), (0, 0.25), (0, -0.25)))      # the foot is covered on the lower side too
+            out.append((x, y, low - 0.03, r.uniform(0, 6.28), r.uniform(*size), r.gauss(0, 0.03)))
         for k, plant in enumerate(self.p[key]):
             sow(f"{name} {k}", plant, out[k::len(self.p[key])], self.group)
         return len(out)
@@ -1857,6 +1862,9 @@ def build(names):
     back = field.cells(headland()[2](8.0, 21.0).intersection(isle.buffer(-5))) & ~fall[0] & ~paved
     field.level(back, QUAY + 0.16)
     field.kind["plot"] |= back
+    # So it is before the houses of the naval base. The navy's bird's-eye view leaves it clear from their garden walls to the water, and the parade print of 4 November 1935
+    # shows the ground beside the barracks as rolled gravel without a weed. The knoll south of the Casa Rossa keeps its scrub.
+    field.kind["plot"] |= field.cells(naval_front()[2](8.0, 34.0).intersection(isle.buffer(-5)).intersection(Polygon(FORECOURT))) & ~fall[0] & ~paved & (field.natural < 3.3)
     field.kind["walk"] |= field.cells(front) & ~wet
 
     old = tree_of([o for o in bpy.data.collections["13 Town streets"].all_objects])
@@ -1935,7 +1943,7 @@ def build(names):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 1 if p.get("bank") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
+            field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
@@ -1951,6 +1959,11 @@ def build(names):
                 q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
                 a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
                 field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~filled & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
+            for corners in p.get("over", ()):
+                # Earth laid over a thing dug into a slope, on an even plane through the given points. A terrace before it cuts it off upright at the wall.
+                q = np.array([(*(m @ Vector(survey.true(key, (x, y, 0)))).to_2d(), p["level"] + z) for x, y, z in corners])
+                a, b_, c_ = np.linalg.lstsq(np.column_stack([q[:, 0] - q[0, 0], q[:, 1] - q[0, 1], np.ones(len(q))]), q[:, 2], rcond=None)[0]
+                field.level(field.cells(on([(x, y) for x, y, _ in corners])) & ~seen & ~paved, a * (field.x[None] - q[0, 0]) + b_ * (field.y[:, None] - q[0, 1]) + c_)
             for x0, y0, x1, y1, low, high in p.get("grade", ()):
                 # Ground that a plan of the time shows evenly graded: a street and what lies across it.
                 c = field.cells(on([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) & ~seen & ~paved & ~field.fixed
@@ -2056,6 +2069,8 @@ def build(names):
     paving = tree_of([earth, *(o for o in group.objects if o.name.startswith(("Street • carriageway", "Street • footpath", "Seafront • footpath")))])
     before = set(bpy.data.objects)
     posts = furnish(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, group, [e[:2] for e in moves.eyes(sites)], list(moves.walks(sites)))
+    import litter
+    litter.strew(net, lambda x, y: paving.ray_cast(Vector((x, y, 90)), Vector((0, 0, -1)))[0].z, list(bpy.data.objects), group, sow)
     harbour(group)
     if "barracks" in sites:
         drill.drain(Matrix(sites["barracks"]["matrix"]), group)
@@ -2073,6 +2088,12 @@ def build(names):
     evening(sites, group, posts)
     scene["sites"] = json.dumps(moves.with_stills(sites))
     return sites
+
+
+def version():
+    """The time of the commit that this town is built from, in seconds since 1970; outside a clone, the time of the newest file."""
+    r = subprocess.run(["git", "-C", str(HERE), "log", "-1", "--format=%ct"], capture_output=True, text=True)
+    return float(r.stdout) if r.returncode == 0 and r.stdout.strip() else max(p.stat().st_mtime for p in HERE.glob("*.py"))
 
 
 if __name__ == "__main__":
@@ -2101,9 +2122,12 @@ if __name__ == "__main__":
     weed(scene)
     weed_floors(scene)
     sets.ring(scene, moves.PLACES["market"])
+    import mercato
+    mercato.stock(scene, moves.PLACES["market"])
     if "villa-03" in sites:
         sets.wireless(scene, sites["villa-03"]["matrix"])
     shoot.mark(bpy.data.materials)
+    scene["model"] = version()
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     print("AIR before", veil.wrap(), "materials", flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(File(a[0]).resolve()), compress=False)

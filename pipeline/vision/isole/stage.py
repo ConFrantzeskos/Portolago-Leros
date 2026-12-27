@@ -443,11 +443,13 @@ class Stage:
         import hills
         r, kinds = np.random.default_rng(self.seed + seed), growing(key, max(high) if isinstance(high, (tuple, list)) else high)
         for n, (x, y) in enumerate(spots):
-            hit, _ = self.on(x, y)
+            hit, up = self.on(x, y)
             if hit:
                 plant = kinds[n % len(kinds)]
                 k = np.array([(high if not isinstance(high, (tuple, list)) else r.uniform(*high)) / max(plant["tall"], 0.05)])
-                hills.sow(bpy, f"One {key} {seed} {n}", plant, np.array([[x, y, hit.z, 1, r.uniform(0, 2 * pi)]]), k, self.group)
+                # On a slope the lower side of the trunk's foot would stand clear of the ground, so the tree goes down until it is covered.
+                sink = 0.03 + 0.10 * plant["tall"] * k[0] * min(np.hypot(up[0], up[1]) / max(up[2], 0.1), 0.8) if up else 0.03
+                hills.sow(bpy, f"One {key} {seed} {n}", plant, np.array([[x, y, hit.z - sink, 1, r.uniform(0, 2 * pi)]]), k, self.group)
 
     def meadow(self, near=45.0, arc=None, dense=1.0, where=None, wild=1.0):
         """Spring grass and flowers at the camera's feet, where the ground is open."""

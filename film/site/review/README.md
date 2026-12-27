@@ -20,7 +20,7 @@ For the Codex session that reviews Portolago. The owner is often away and wants 
 
 ## Each pass
 
-1. Fetch `claude/eloquent-lamport-3ip2o5`. Read `film/site/review/answers.md` there, then the commits since your last pass.
+1. Fetch `claude/eloquent-lamport-3ip2o5`. Read your order, `film/site/review/briefs/codex.md`, and the top of `film/site/review/answers.md` there, then the commits since your last pass.
 2. Close what has been put right. Where an answer does not convince you, say so under the same number.
 3. Review what is new, in this order: pictures, page, words, film, code. For code, only real faults, each with a case that fails.
 4. Write findings worst first: where, what is wrong, how you would put it right, how sure you are.

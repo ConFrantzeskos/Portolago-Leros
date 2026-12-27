@@ -164,6 +164,46 @@ def lamps(scene, on):
                 strength.default_value = m["glow"] * on
 
 
+HOME = {}           # the spot that stands at the middle of the world while a picture is drawn
+
+
+def draw(scene):
+    """Draw with the camera near the middle of the world, and put everything back.
+
+    The town lies 4.6 km from the middle of its map. There a renderer's numbers go in steps of a quarter of a millimetre, and light comes
+    through the edges of fine cloth as a lattice of white lines, or breaks up where two faces nearly meet. Near the middle the steps are
+    a thousandth of that. Found and cured by the renderer on the M5."""
+    bpy.context.view_layer.update()                                   # what was built or moved a moment ago still says it stands at the middle
+    o = scene.camera
+    at = o.matrix_world.translation.copy()
+    if "at" not in HOME or (HOME["at"] - at).length > 150:            # stay where we are for neighbours, so that the town need not be laid out again
+        HOME["at"] = Vector((round(at.x), round(at.y), 0.0))
+    here = HOME["at"]
+    # The few materials that go by the place on the map are told it
+    for tree in [m.node_tree for m in bpy.data.materials if m.use_nodes and m.node_tree] + list(bpy.data.node_groups):
+        if tree.bl_idname != "ShaderNodeTree":
+            continue
+        for n in [n for n in tree.nodes if n.bl_idname == "ShaderNodeNewGeometry" and n.outputs["Position"].is_linked]:
+            for link in list(n.outputs["Position"].links):
+                if link.to_node.name.startswith("On the map"):
+                    link.to_node.inputs[1].default_value = here
+                    continue
+                add, to = tree.nodes.new("ShaderNodeVectorMath"), link.to_socket
+                add.name, add.operation = "On the map", "ADD"
+                add.inputs[1].default_value = here
+                tree.links.new(n.outputs["Position"], add.inputs[0])
+                tree.links.new(add.outputs[0], to)
+    was = [(q, q.matrix_world.copy()) for q in scene.objects if q.parent is None]
+    back = Matrix.Translation(-here)
+    try:
+        for q, m in was:
+            q.matrix_world = back @ m
+        bpy.ops.render.render(write_still=True)
+    finally:
+        for q, m in was:
+            q.matrix_world = m
+
+
 FLYING = {}         # shot: the flags whose still cloth is out of the way while its key pictures are taken
 
 
@@ -269,6 +309,28 @@ MOVES = ((r"Date palm (leaflets|dead|ribs|stalks)|Palm Leaf|Palm Phoenix • (bl
          (r"^Meadow|^grass_|^dandelion|^weed_|^nettle|^flower_|[Ff]lower|Geranium leaf", 3), (r"awning canvas", 4), (r"^Boat ", 5), (r"^Gum (bark|limb|twig)", 6))
 
 
+class Lost(SystemExit):
+    """The graphics chip has lost part of the town. Only a new process brings it back, so this ends the run, and farm.py is started again."""
+
+
+def whole(a, name, folder):
+    """In a long run on a Mac short of memory the hills turned perfectly black and stayed so for every picture after. Of 19 such pictures the
+    worst had 2.3 per cent of black points and six had 0.01 to 0.09. The most in a sound one was 0.004, in the gap under a floor.
+    The first time, end the process. In a new one a little black is taken as real, and more than 0.1 per cent is a failure."""
+    share = float((a[..., :3].max(-1) <= 0).mean())
+    if share > 6e-5:
+        note = Path(folder) / "lost.json"
+        seen = json.loads(note.read_text()) if note.exists() else {}
+        seen[name] = seen.get(name, 0) + 1
+        note.write_text(json.dumps(seen))
+        print(f"LOST {name} {100 * share:.3f}% of it is black, time {seen[name]}", flush=True)
+        if seen[name] < 2:
+            raise Lost(75)
+        if share > 0.001:
+            raise RuntimeError(f"{100 * share:.2f}% of {name} is perfectly black in a new process too")
+    return a
+
+
 def mark(materials):
     """Number the materials that move in the wind. Do it before the first picture."""
     for m in materials:
@@ -317,7 +379,8 @@ def moving_one(scene, sites, name, spec, out):
         # A picture finished before a stop is kept, and only its distances are taken again.
         if not light_file.exists():
             r.filepath = str(light_file.with_suffix(".part.exr"))
-            bpy.ops.render.render(write_still=True)
+            draw(scene)
+            whole(read(light_file.with_suffix(".part.exr")), f"{name} {i:02d}", out)
             os.replace(light_file.with_suffix(".part.exr"), light_file)
         focus(o, {})
         # Distance is taken at twice the size with one ray through the middle of each pixel, so outlines are crisp.
@@ -329,7 +392,7 @@ def moving_one(scene, sites, name, spec, out):
         halves, far, r.use_border, r.use_crop_to_border, r.border_min_x, r.border_max_x = [], [], True, True, 0, 1
         for low in (0.0, 0.5):
             r.border_min_y, r.border_max_y = low, low + 0.5
-            bpy.ops.render.render(write_still=True)
+            draw(scene)
             far.append(distance())
             halves.append(read(far[-1]))
         r.use_border = r.use_crop_to_border = False

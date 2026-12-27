@@ -37,6 +37,7 @@ sys.path.append(str(HERE / "alive"))
 import develop
 import lago
 import light
+import lightcheck
 import moves
 import pictures
 import shoot
@@ -106,11 +107,15 @@ def glimpse(scene, spec, folder):
     scene.cycles.use_denoising = False
     exr = folder / "glimpse.exr"
     scene.render.filepath = str(exr)
-    bpy.ops.render.render(write_still=True)
+    shoot.draw(scene)
     a = shoot.read(exr)
     exr.unlink()
+    spec["seen"] = lightcheck.kind(a, spec)
     trim = spec.get("trim", 0.0)
     return develop.meter(a) + (trim[0] if isinstance(trim, list) else trim)
+
+
+ROOMS = 0           # rooms=512 on the command line: at least so many samples for a room, whatever the rest gets
 
 
 def one(scene, spec, t, width, samples, to):
@@ -118,27 +123,24 @@ def one(scene, spec, t, width, samples, to):
     place(scene, spec, t)
     far = shoot.passes(scene, to.parent)
     stops = glimpse(scene, spec, to.parent) if samples >= 256 else 0.0
+    if spec.get("seen") == "room":
+        samples = max(samples, ROOMS)
     shoot.quality(scene, width, samples, round(width * spec["shape"] / 2) * 2 if spec.get("shape") else None, stops)
     exr = to.with_suffix(".exr")
     scene.render.filepath, scene.render.filter_size = str(exr), 1.5
-    # Now and then the graphics chip loses a surface and leaves it perfectly black, as the far hills once were. No sound picture
-    # has had more than 0.007 per cent of such points, and the bad ones had over two per cent.
-    for turn in range(2):
-        bpy.ops.render.render(write_still=True)
-        a = shoot.read(exr)
-        exr.unlink()
-        far().unlink(missing_ok=True)
-        black = float((a[..., :3] == 0).all(-1).mean())
-        if black < 0.001:
-            break
-        print(f"BLACK {spec['name']} {black:.1%}, turn {turn + 1}", flush=True)
-    else:
-        raise RuntimeError(f"{black:.1%} of the picture is perfectly black: close Blender and start again")
+    shoot.draw(scene)
+    a = shoot.read(exr)
+    exr.unlink()
+    far().unlink(missing_ok=True)
+    shoot.whole(a, f"{spec['name']}@{t}", to.parent.parent)
     np.savez_compressed(to.with_suffix(".npz"), rgb=a.astype(np.float16))
     return a
 
 
 def develop_to(a, spec, path):
+    if lightcheck.kind(a, spec) == "room":               # the exposure and the balance are the room's own, and trim, which served the old meter, is left alone
+        Image.fromarray(develop.develop(develop.room(a), 0.0, colour=spec.get("colour", 0.95))).save(path)
+        return
     trim = spec.get("trim", 0.0)
     im = develop.develop(a.astype(np.float32), None, spec.get("warmth", 0.0), trim=trim[0] if isinstance(trim, list) else trim, colour=spec.get("colour", 0.95))
     Image.fromarray(im).save(path)
@@ -199,11 +201,18 @@ def note(out, text):
         f.write(time.strftime("%H:%M:%S ") + text + "\n")
 
 
+def checked(png, a, spec):
+    """One line on a finished picture's light and colour, held against genuine photographs of the same hour (lightcheck.py, standards/light.md)."""
+    which = lightcheck.kind(a, spec)
+    back, n, miss = lightcheck.judge(lightcheck.load(png), which)
+    return f"LIGHT {'BACK  ' if back else 'passes'} {png.stem} as {which}, {len(miss)} of {n} outside" + "".join(f"; {'* ' if q[4] else ''}{q[0]} {q[1]:.2f} ({q[2]:.2f} to {q[3]:.2f})" for q in miss)
+
+
 def view(sites, key, name):
     q = dict(sites[key]["views"][name])
     level = q.get("level", abs(q["to"][2] - q["at"][2]) < 6)
     return dict(name=f"{key}-{name}", place=key, matrix=sites[key]["matrix"], keys=[(0, tuple(q["at"]), tuple(q["to"]), q.get("lens", 35))], seconds=1, hour=q.get("hour", 16.25), day=q.get("day", light.DAY),
-                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, slide=q.get("slide", 0.0), shape=q.get("shape"), trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0))
+                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, slide=q.get("slide", 0.0), shape=q.get("shape"), trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0), focus=q.get("focus"), roof=q.get("roof", False))
 
 
 def jobs(words, table, sites, samples):
@@ -265,6 +274,8 @@ def main():
     words = [a for a in sys.argv[1:] if "=" not in a]
     opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
+    global ROOMS
+    ROOMS = int(opts.get("rooms", 0))
     out.mkdir(parents=True, exist_ok=True)
     python = opts.get("reel") or str(town.parents[1] / "reelenv/bin/python")
     bpy.ops.wm.open_mainfile(filepath=str(town))
@@ -273,6 +284,9 @@ def main():
     table = moves.table(sites)
     (out / "shots.json").write_text(json.dumps(table, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     note(out, f"DEVICE {shoot.device(scene)}, {len(table)} shots")
+    # Which town each picture comes from: pack.py passes over what was drawn from a town older than a correction, however late it was drawn.
+    with open(out / "towns.csv", "a") as f:
+        f.write(f"{time.time():.0f},{scene.get('model', town.stat().st_mtime):.0f},{town.name}\n")
     if opts.get("tex"):                          # a test on a small machine: no picture on a surface larger than this
         scene.render.use_simplify, scene.cycles.texture_limit_render = True, opts["tex"]
     stage(scene, sites)
@@ -344,14 +358,20 @@ def main():
                     os.replace(folder / "now.npz", f"{to}.npz")
                 # A run stopped between the light and the print leaves the light alone, so each is looked for by itself.
                 if kind == "view" and (fresh or not Path(f"{to}.json").exists()):
-                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "hour", "sky", "warmth") if k in spec}))
+                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "day", "hour", "sky", "warmth", "roof") if k in spec}))
                 if fresh or not Path(f"{to}.png").exists():
                     develop_to(np.load(f"{to}.npz")["rgb"], spec, folder / "now.png")
                     os.replace(folder / "now.png", f"{to}.png")
                 if not fresh:
                     continue
-                note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s")
+                note(out, f"{kind} {name} {width} wide {time.time() - t0:.0f} s{' as a room' if spec.get('seen') == 'room' else ''}")
+                note(out, checked(Path(f"{to}.png"), np.load(f"{to}.npz")["rgb"], spec))
             made += 1
+        except shoot.Lost:
+            note(out, f"LOST {kind} {name}: part of the town went black. Start again")
+            if clips.run:
+                clips.run.wait()
+            raise
         except Exception as e:
             note(out, f"FAILED {kind} {name} {e!r}")
             failed.append(f"{kind} {name}")

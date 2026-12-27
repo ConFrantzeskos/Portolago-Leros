@@ -146,6 +146,54 @@ def shade(c, k):
     return (c[0] * k, c[1] * k, c[2] * k, 1.0)
 
 
+STONE = {"pale": ("pale.jpg", 2.297, 0.244), "dark": ("dark.jpg", 2.109, 0.103)}   # sheets woven from photographed marble (stone/weave.py): width in metres, mean light
+
+
+def marble(name, tones=("e4e1da",), rough=0.16, sheet="pale", keep=0.9, wear=0.4):
+    """Polished marble from a photograph of real slabs. One tone keeps the stone's own light and dark round that colour; several tones, from the
+    darkest seam to the palest vein, colour it afresh along its own drawing. keep is how much of the stone's contrast stays, wear how far the
+    polish has gone dull in the softer parts. Every slab is cut from another part of the block."""
+    t = Tree(name)
+    file, wide, mean = STONE[sheet]
+    at, g = t.add("ShaderNodeTexCoord"), t.add("ShaderNodeNewGeometry")
+    pick, own = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="1D"), t.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    t.links.new(g.outputs["Random Per Island"], pick.inputs["W"])
+    own.inputs[1].default_value = (wide,) * 3
+    t.link(pick, own.inputs[0], "Color")
+    t.link(at, own.inputs[2], "Object")
+    m = t.add("ShaderNodeMapping")
+    m.inputs["Scale"].default_value = (1 / wide,) * 3
+    t.link(own, m.inputs[0])
+    im = bpy.data.images.load(str(Path(__file__).resolve().parent / "stone" / file), check_existing=True)
+    f = t.add("ShaderNodeTexImage", projection="BOX", projection_blend=0.02, interpolation="Cubic")
+    f.image = im
+    t.link(m, f.inputs[0])
+    grey = t.add("ShaderNodeRGBToBW")
+    t.link(f, grey.inputs[0])
+    if len(tones) == 1:
+        d = t.add("ShaderNodeVectorMath", operation="DIVIDE")
+        d.inputs[1].default_value = (mean,) * 3
+        t.links.new(t.mix(f.outputs[0], grey.outputs[0], 0.45), d.inputs[0])
+        colour = t.mix(srgb(tones[0]), t.mix((1, 1, 1, 1), d.outputs[0], keep), 1.0, "MULTIPLY")
+    else:
+        r = t.add("ShaderNodeValToRGB")
+        lo, hi = (0.030, 0.36) if sheet == "dark" else (0.13, 0.42)
+        r.color_ramp.interpolation = "B_SPLINE"
+        while len(r.color_ramp.elements) < len(tones):
+            r.color_ramp.elements.new(0.5)
+        for k, (e, c) in enumerate(zip(r.color_ramp.elements, tones)):
+            e.position, e.color = (k / (len(tones) - 1)) ** 1.6, srgb(c)
+        t.links.new(t.ramp(grey.outputs[0], lo, hi), r.inputs[0])
+        colour = r.outputs[0]
+    s = t.shader(None, rough)
+    t.links.new(colour, s.inputs["Base Color"])
+    dull = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+    dull.inputs[1].default_value, dull.inputs[2].default_value = rough * wear * 2, rough * (1 - wear * 0.5)
+    t.link(t.noise(own, 7.0, 5, 0.6), dull.inputs[0])
+    t.link(dull, s.inputs["Roughness"])
+    return t.mat
+
+
 AGE = 0.35   # how far rain and dust have marked the walls: 0 on the day they were washed, 1 after some twenty winters
 
 
@@ -182,7 +230,7 @@ def plaster(name, hexa, rough=0.9, grain=1.0, dust=0.45):
         s.inputs["Scale"].default_value = (17.0, 17.0, 0.35)
         t.link(at, s.inputs[0])
         thin = t.noise(s, 1.0, 5, 0.65)
-        colour = t.mix(colour, (0.66, 0.63, 0.57, 1), t.ramp(thin.outputs[0], 0.57, 0.57 + 0.41 / AGE), "MULTIPLY")
+        colour = t.mix(colour, (0.66, 0.63, 0.57, 1), t.ramp(thin.outputs[0], 0.57, 0.57 + 0.82 / AGE), "MULTIPLY")
         # Lime wash dries unevenly: each day's work ends in a faint tide line, and hands and rain mottle it.
         blot = t.noise(at, 1.9, 6, 0.68)
         colour = t.mix(colour, (0.86, 0.845, 0.81, 1), t.ramp(blot.outputs[0], 0.50, 0.50 + 0.28 / AGE ** 0.5), "MULTIPLY")
@@ -405,7 +453,10 @@ def harbour(name, hexa, dark, sea=-0.4, rough=0.86):
 
 
 def tiles(name, one, two, size=0.20, rough=0.32, grout="8d867a", plain=False, turn=0.0):
-    """Square cement tiles, laid in two colours, with grout joints."""
+    """Square cement tiles, laid in two colours, with grout joints.
+
+    Each was pressed and set down by hand, so each takes the light a little differently: it leans by up to a third of a degree, it is a shade
+    more or less polished, and feet and the mop have worn the floor in patches. One gives itself away as drawn when all shine alike."""
     t = Tree(name)
     at = t.place()
     if turn:
@@ -429,13 +480,46 @@ def tiles(name, one, two, size=0.20, rough=0.32, grout="8d867a", plain=False, tu
     t.link(at, b.inputs["Vector"])
     fleck = t.noise(at, 130, 2)
     s = t.shader(None, rough)
+
+    def sums(op, *v):
+        m = t.add("ShaderNodeMath", operation=op)
+        for q, x in enumerate(v):
+            if hasattr(x, "is_output"):
+                t.links.new(x, m.inputs[q])
+            else:
+                m.inputs[q].default_value = x
+        return m.outputs[0]
+
+    def vector(op, a, b=None):
+        m = t.add("ShaderNodeVectorMath", operation=op)
+        t.link(a, m.inputs[0])
+        if hasattr(b, "outputs"):
+            t.link(b, m.inputs[1])
+        elif b is not None:
+            m.inputs[1].default_value = b
+        return m
+
+    grid = vector("MULTIPLY", at, (1 / size, 1 / size, 0))
+    own = vector("FLOOR", vector("ADD", grid, (0.0005, 0.0005, 0.5)))
+    inside = vector("SUBTRACT", vector("FRACTION", grid), (0.5, 0.5, 0))
+    dice = t.add("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
+    t.link(own, dice.inputs["Vector"])
+    lean = vector("SUBTRACT", dice, (0.5, 0.5, 0.5))
+    t.links.new(dice.outputs["Color"], lean.inputs[0])
+    slope = vector("DOT_PRODUCT", inside, lean)
     c = t.mix(k.outputs[0], b.outputs[0], 1.0, "MULTIPLY")
     c = t.mix(c, shade(srgb(one), 0.72), t.ramp(fleck.outputs[0], 0.62, 1.3))
     t.links.new(t.mix(c, srgb(grout), b.outputs["Fac"]), s.inputs["Base Color"])
     inv = t.add("ShaderNodeMath", operation="SUBTRACT")
     inv.inputs[0].default_value = 1
     t.links.new(b.outputs["Fac"], inv.inputs[1])
-    t.link(t.bump(inv.outputs[0], 0.5, 0.0015), s.inputs["Normal"])
+    # The lean of each tile, in metres over its own width, and then the joints.
+    laid = t.bump(slope.outputs["Value"], 1.0, size * 0.011)
+    t.link(t.bump(inv.outputs[0], 0.5, 0.0015, laid), s.inputs["Normal"])
+    worn = t.ramp(t.noise(at, 1.1, 5, 0.62).outputs[0], 0.36, 0.66)
+    film = t.ramp(t.noise(at, 7.5, 5, 0.7).outputs[0], 0.35, 0.75)
+    gloss = sums("ADD", rough - 0.10, sums("ADD", sums("MULTIPLY", dice.outputs["Value"], 0.10), sums("ADD", sums("MULTIPLY", worn, 0.09), sums("MULTIPLY", film, 0.07))))
+    t.links.new(sums("MAXIMUM", gloss, sums("MULTIPLY", b.outputs["Fac"], 0.85)), s.inputs["Roughness"])
     return t.mat
 
 
@@ -565,9 +649,21 @@ def boards(name, scan="wood_table_001", hexa="7a5232", rough=0.42):
     return surface(name, scan, hexa, 0.7, 0.3, 0.001, rough=rough)
 
 
-def timber(name, hexa, rough=0.75, knots=1.0):
-    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, and every board is its own."""
+def paper(name, hexa, rough=0.88):
+    """Writing paper: one even tone, with the faint cloud and tooth of the pulp."""
     t = Tree(name)
+    c, at = srgb(hexa), t.place()
+    cloud, tooth = t.noise(at, 260, 3, 0.6), t.noise(at, 2600, 2, 0.5)
+    s = t.shader(None, rough)
+    t.links.new(t.mix(shade(c, 0.975), shade(c, 1.012), cloud.outputs[0]), s.inputs["Base Color"])
+    t.link(t.bump(tooth.outputs[0], 0.18, 0.0001), s.inputs["Normal"])
+    return t.mat
+
+
+def timber(name, hexa, rough=0.75, knots=1.0, upright=False, way=None):
+    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, or up a post, and every board is its own.
+    A level top has no direction of its own and stays plain: give way, "x" or "y" of the object, for anything whose top is seen, and the grain runs that way on every face."""
+    t, set_way = Tree(name), way
     c, g, p = srgb(hexa), t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeTexCoord")
     flat = t.add("ShaderNodeVectorMath", operation="CROSS_PRODUCT")
     flat.inputs[1].default_value = (0.001, 0, 1)
@@ -578,20 +674,25 @@ def timber(name, hexa, rough=0.75, knots=1.0):
     t.link(g, u.inputs[0], "Position")
     t.link(way, u.inputs[1])
     t.link(p, z.inputs[0], "Object")
+    if set_way:                                                                                      # metres along the board, and round it: the other two coordinates together
+        round_ = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        t.links.new(z.outputs[2], round_.inputs[0])
+        round_.inputs[1].default_value = 0.73
+        t.links.new(z.outputs["xy".index(set_way) ^ 1], round_.inputs[2])
+        run, turn = z.outputs["xy".index(set_way)], round_.outputs[0]
+
     def lay(along, across):
         at = t.add("ShaderNodeCombineXYZ")
-        for i, (socket, k) in enumerate(((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
+        for i, (socket, k) in enumerate(((run, along), (turn, across), (own, 71.0)) if set_way else ((z.outputs[2], along), (u.outputs["Value"], across), (own, 71.0)) if upright else ((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
             m = t.add("ShaderNodeMath", operation="MULTIPLY")
             t.links.new(socket, m.inputs[0])
             m.inputs[1].default_value = k
             t.link(m, at.inputs[i])
         return at
-    rings, pores = t.noise(lay(1.1, 62.0), 1.0, 3, 0.55), t.noise(lay(9.0, 900.0), 1.0, 3, 0.6)
+    pores = t.noise(lay(9.0, 900.0), 1.0, 3, 0.6)
     knot = t.add("ShaderNodeTexVoronoi")
     knot.inputs["Scale"].default_value = 1.0
     t.link(lay(5.0, 14.0), knot.inputs["Vector"])
-    colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
-    colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
     # A knot in one place out of three, no two of a size
     chance, size, there = t.add("ShaderNodeSeparateXYZ"), t.add("ShaderNodeMath", operation="MULTIPLY_ADD"), t.add("ShaderNodeMath", operation="MULTIPLY")
     t.link(knot, chance.inputs[0], "Color")
@@ -600,9 +701,33 @@ def timber(name, hexa, rough=0.75, knots=1.0):
     apart = t.add("ShaderNodeMath", operation="MULTIPLY")
     t.link(knot, apart.inputs[0], "Distance")
     t.links.new(size.outputs[0], apart.inputs[1])
-    t.links.new(t.ramp(apart.outputs[0], 0.17 * knots, 0.09 * knots), there.inputs[0])
-    t.links.new(t.ramp(chance.outputs[0], 0.64, 0.66), there.inputs[1])
-    colour = t.mix(colour, (c[0] * 0.36, c[1] * 0.27, c[2] * 0.20, 1), there.outputs[0])
+    here = t.ramp(chance.outputs[0], 0.64, 0.66)
+    t.links.new(t.ramp(apart.outputs[0], 0.140 * knots, 0.126 * knots), there.inputs[0])
+    t.links.new(here, there.inputs[1])
+
+    def both(a, b, kind="MULTIPLY"):
+        n = t.add("ShaderNodeMath", operation=kind)
+        for v, q in zip((a, b), n.inputs):
+            if hasattr(v, "is_output"):
+                t.links.new(v, q)
+            else:
+                q.default_value = v
+        return n.outputs[0]
+    # The grain parts and runs round it.
+    aside, bent = t.add("ShaderNodeCombineXYZ"), t.add("ShaderNodeVectorMath", operation="ADD")
+    t.links.new(both(both(t.ramp(apart.outputs[0], 0.62 * knots, 0.05 * knots), here), 2.4), aside.inputs[1])
+    t.link(lay(1.1, 62.0), bent.inputs[0])
+    t.link(aside, bent.inputs[1])
+    rings = t.noise(bent, 1.0, 3, 0.55)
+    colour = t.mix(shade(c, 0.74), shade(c, 1.12), t.ramp(rings.outputs[0], 0.34, 0.66))
+    colour = t.mix(colour, shade(c, 0.62), t.ramp(pores.outputs[0], 0.58, 0.90))
+    # Red-brown inside with its own close rings, a dark line of bark where it meets the board, and a shade of resin about it.
+    own_rings = both(both(both(apart.outputs[0], 330.0 / max(knots, 0.1)), both(rings.outputs[0], 7.0), "ADD"), 0.0, "SINE")
+    heart = t.mix((c[0] * 0.52, c[1] * 0.38, c[2] * 0.27, 1), (c[0] * 0.70, c[1] * 0.54, c[2] * 0.40, 1), both(both(own_rings, 0.5), 0.5, "ADD"))
+    colour = t.mix(colour, t.mix(colour, (0.80, 0.70, 0.58, 1), 1.0, "MULTIPLY"), both(t.ramp(apart.outputs[0], 0.30 * knots, 0.13 * knots), here))
+    colour = t.mix(colour, heart, there.outputs[0])
+    bark = both(t.ramp(apart.outputs[0], 0.146 * knots, 0.134 * knots), t.ramp(apart.outputs[0], 0.112 * knots, 0.128 * knots))
+    colour = t.mix(colour, (c[0] * 0.20, c[1] * 0.14, c[2] * 0.10, 1), both(both(bark, here), 0.85))
     colour = t.mix(colour, t.mix((0.82, 0.80, 0.77, 1), (1.14, 1.12, 1.07, 1), own), 1.0, "MULTIPLY")
     s = t.shader(None, rough)
     t.links.new(colour, s.inputs["Base Color"])
@@ -628,11 +753,69 @@ def fruit(name, one, two, rough=0.42, pits=0.0, spots=None):
     return t.mat
 
 
+def suiting(name, hexa, mottle=0.08, sheen=0.10, rough=0.95):
+    """Woven wool for coats and suits: threads a hair lighter and darker than each other, a nap that pales at the edge of a fold, no shine. mottle is how far the
+    threads differ: little in a navy serge, much in a tweed."""
+    t = Tree(name)
+    c, at, g = srgb(hexa), t.place(), t.add("ShaderNodeNewGeometry")
+    along, across = t.add("ShaderNodeMapping"), t.add("ShaderNodeMapping")
+    for n, scale in ((along, (900, 900, 60)), (across, (70, 70, 1100))):
+        n.inputs["Scale"].default_value = scale
+        t.link(at, n.inputs[0])
+    warp, weft, wear = t.noise(along, 1.0, 2, 0.5), t.noise(across, 1.0, 2, 0.5), t.noise(at, 7.0, 4, 0.6)
+    thread = t.mix(warp.outputs[0], weft.outputs[0], 0.5)
+    colour = t.mix(shade(c, 1 - 1.6 * mottle), shade(c, 1 + 1.6 * mottle), t.ramp(thread, 0.36, 0.64))
+    colour = t.mix(colour, t.mix((0.90, 0.90, 0.90, 1), (1.08, 1.07, 1.06, 1), t.ramp(wear.outputs[0], 0.3, 0.7)), 1.0, "MULTIPLY")
+    colour = t.mix(colour, t.mix((0.88, 0.88, 0.90, 1), (1.12, 1.11, 1.08, 1), g.outputs["Random Per Island"]), 1.0, "MULTIPLY")
+    s = t.shader(None, rough)
+    s.inputs["Sheen Weight"].default_value, s.inputs["Sheen Roughness"].default_value = sheen, 0.45
+    t.links.new(colour, s.inputs["Base Color"])
+    t.link(t.bump(warp.outputs[0], 0.3, 0.0006, t.bump(wear.outputs[0], 0.25, 0.004)), s.inputs["Normal"])
+    return t.mat
+
+
+def crust(name, one, two, flour=1.0):
+    """Bread from a wood oven: matt, darkest on the crown, paler down its sides, blistered, with flour left on what faces up. No two of one shade."""
+    t = Tree(name)
+    g, at = t.add("ShaderNodeNewGeometry"), t.place()
+    up = t.add("ShaderNodeSeparateXYZ")
+    t.links.new(g.outputs["Normal"], up.inputs[0])
+    broad, fine, dust = t.noise(at, 22.0, 4), t.noise(at, 260.0, 4, 0.6), t.noise(at, 48.0, 6, 0.72)
+    colour = t.mix(srgb(one), srgb(two), g.outputs["Random Per Island"])
+    colour = t.mix(t.mix(colour, (1.35, 1.30, 1.18, 1), 1.0, "MULTIPLY"), colour, t.ramp(up.outputs[2], 0.05, 0.75))
+    colour = t.mix(colour, t.mix((0.62, 0.56, 0.50, 1), (1.10, 1.08, 1.04, 1), t.ramp(broad.outputs[0], 0.30, 0.66)), 1.0, "MULTIPLY")
+    lies = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.links.new(t.ramp(dust.outputs[0], 0.47, 0.70), lies.inputs[0])
+    t.links.new(t.ramp(up.outputs[2], 0.15, 0.85), lies.inputs[1])
+    thin = t.add("ShaderNodeMath", operation="MULTIPLY")
+    t.links.new(lies.outputs[0], thin.inputs[0])
+    thin.inputs[1].default_value = 0.62 * flour
+    colour = t.mix(colour, srgb("e6dccb"), thin.outputs[0])
+    s = t.shader(None, 0.80)
+    t.links.new(colour, s.inputs["Base Color"])
+    t.link(t.bump(fine.outputs[0], 0.5, 0.0016, t.bump(broad.outputs[0], 0.35, 0.004)), s.inputs["Normal"])
+    return t.mat
+
+
+def artichoke(name, low, high):
+    """The scales of an artichoke: a dull green bloom, flushed with violet in soft patches."""
+    t = Tree(name)
+    g, at = t.add("ShaderNodeNewGeometry"), t.place()
+    own, flush, fine = g.outputs["Random Per Island"], t.noise(at, 26.0, 4, 0.55), t.noise(at, 260.0, 3, 0.6)
+    colour = t.mix(t.mix(srgb("5b6d36"), srgb("76854a"), own), t.mix(srgb("524048"), srgb("66545a"), own), t.ramp(flush.outputs[0], low, high))
+    colour = t.mix(colour, t.mix((0.86, 0.86, 0.84, 1), (1.10, 1.10, 1.08, 1), fine.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.58)
+    s.inputs["Subsurface Weight"].default_value, s.inputs["Subsurface Radius"].default_value, s.inputs["Subsurface Scale"].default_value = 0.08, (0.6, 0.8, 0.2), 0.003
+    t.links.new(colour, s.inputs["Base Color"])
+    t.link(t.bump(fine.outputs[0], 0.25, 0.0008), s.inputs["Normal"])
+    return t.mat
+
+
 def produce(tag):
     """Fruit and vegetables, the scars of their stalks, and the nails of the crates they came in."""
-    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "dcb63a", "e8cf5c", 0.42, 0.40), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
+    return dict(orange=fruit(tag + " orange", "d8781f", "e6952f", 0.40, 0.55), lemon=fruit(tag + " lemon", "e6d02e", "f0de5c", 0.40, 0.45), tomato=fruit(tag + " tomato", "a82a1c", "c4472a", 0.22),
                 onion=fruit(tag + " onion", "a8713c", "cf9f62", 0.32, 0.12), potato=fruit(tag + " potato", "94784e", "ad9264", 0.85, 0.5, "6d5638"), leaf=fruit(tag + " greens", "6d8b34", "8aa650", 0.50, 0.7),
-                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=fruit(tag + " artichoke", "6f7f4c", "8c9763", 0.55, 0.3), choke2=fruit(tag + " artichoke, violet", "766a5c", "8a7a78", 0.55, 0.3), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
+                leaf2=fruit(tag + " greens, pale", "a5b765", "c2cd86", 0.50, 0.7), choke=artichoke(tag + " artichoke", 0.52, 0.74), choke2=artichoke(tag + " artichoke, violet", 0.44, 0.68), stalk=paint(tag + " stalk", "5f6a35", 0.7), nail=paint(tag + " nail", "4a4541", 0.5, 0.8))
 
 
 def water(name="Sea"):

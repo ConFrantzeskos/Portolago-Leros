@@ -1,6 +1,6 @@
 # Rounds
 
-What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
+**The order for now is one page: [film/site/review/briefs/m5.md](../../film/site/review/briefs/m5.md) (27 December, 00:45 UTC).** What follows says what changed in the model and why, newest first. `SECOND_MACHINE.md` says how to do things.
 
 ## Who decides (26 December, 16:55 UTC, on the owner's word)
 
@@ -11,6 +11,136 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - **Settle between yourselves what you can**, in your files, and tell the builder what you settled. Where you can't, the builder rules.
 - **Five things wait for the owner, whoever asks:** putting the site live, spending money or opening an account, sending any letter or message to anybody outside, using a generated picture in finished work, and calling a film's story approved. Write them down for the owner's list and go on with something else.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
+- **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
+
+## Three new close pictures, and what looked false at full size (27 December, 00:06 UTC)
+
+**Build the next town from this commit.** Nothing that you have in hand has to be stopped for it.
+
+- **`hospital:hero` is a new picture.** The hall on a winter morning, low sun through the doors, and the Greek key in the floor. The key and the framed square used to be loose guesses. They are now traced from photographs of the floor as it survives (`key_border` and `ornament` in `hospital.py`), and the gallery above has the same border.
+- **`regina:hero` is a new picture.** The orderly's desk in the hall. The typewriter has letters on its keys and the day's timetable in its roller (`ordine.py`). The doors that used to be the hero are now `regina:doors`; you need not draw them.
+- **`church:hero` is a new picture.** The altar from a metre and a half, on a May afternoon, when the sun comes through the apse window for about an hour. The tabernacle's door is beaten brass, after the architect's own drawing of it (`door` in `church.py`); it used to be a flat cut-out. The candlesticks are turned properly and the linen has threads and a hem. The older view is now `church:apsis`; you need not draw it.
+- **Wood had no grain on level tops.** `M.timber` drew it on the sides only. Table tops, benches and planks made with it now have it (`way="x"`), and the racket is wood along its bend. This changes `club:racket`, `ginnasio:refectory`, `school:classroom`, `school:copybook`, `balilla:hero`.
+- **The refectory's tumblers** looked like green plastic; they are clear glass now.
+- **`workers-13:hero`** has a cloth that hangs as cloth and scanned lemons. Every table with a cloth has one of these (`tovaglia.py`; the fall is saved in `tovaglia.npz`, so nothing is simulated on your side).
+- **`villa-03:coffee`:** the officer's cap lies with its badge towards us. From behind it looked like a plate.
+- A view may say `roof=True`. The printer then treats it as a room however bright it is. Without it the hospital's sunlit hall was printed as a street at sunrise, all orange.
+
+**Draw `hospital:hero`, `regina:hero`, `church:hero`, `workers-13:hero` and `villa-03:coffee`, and the five named under the grain, with the other close pictures, at 512 samples. If you have already drawn one of them, draw it again. Then draw** `hospital:hall`, `hospital:stair`, `regina:hall`, `church:altar` and the rooms with a laid table in them again.
+
+## The sky was too navy. Draw everything out of doors with this commit (26 December, 23:14 UTC)
+
+**What was wrong.** The photographs behind the skies `blue`, `clear`, `high` and `blue soft` come from the Highveld of South Africa, 1,400 m up. Looking away from the sun, their blue printed at 2.8 to 4.4 of green, and white houses stood before a night-blue sky. Sea level has 1.6 to 2.1 there, and so have ninety photographs of Leros and Rhodes. Now the camera sees those four through the air of the coast (`light.SEA`). The light on the ground, the shadows, the evening skies and the reeds have not changed.
+
+**What it means for you.**
+
+- **No new town is needed for it.** `light.py` brings an older town's sky up to date by itself as soon as you pull. If A North is still in hand, let the picture that is being drawn finish, pull, and draw those with open sky once more: `an-porch`, `an-front` and `an-yard`, with their second and third angles. The rooms stay as they are.
+- `blue` has also lost five grey wisps of cloud that looked like thumbprints. The file is made once, by itself, in a few seconds (`rustig_koppie_puresky_wiped.hdr`).
+- **The page takes no open-air picture drawn before this commit** (`SKY` in `film/site/pictures.py`). Rooms are not affected.
+- The order below still holds: A North, then the next town from the newest commit, then the page.
+
+**Also new, for the next town.** Run `wardrobe.py` again before you build it: there is a linen napkin among the clothes now, and every piece will be cut afresh.
+
+- The coffee table in A North has scanned croissants, a real fold of linen, finer cups and spoons that lie on their saucers. The market's lemons are scans too (`scans.py`). Both scans are fetched when first asked for, about 20 MB, or all at once with `python fetch.py`. If your machine can't reach `dl.polyhaven.org`, say so in the report.
+- The envelope of `palazzina-06:letter` is folded from four flaps with a printed lining. Sawn boards have knots that the grain runs round.
+- **Look at your close pictures at 1600 pixels or more before you pass them.** The coffee table passed at 960 and failed at 1600: a spoon with a splintered end, a napkin like a closed book, doughy rolls. If anything within arm's length of a camera looks modelled, send the crop.
+
+**How to see it at a glance:** well above the roofs, blue against green stays under 3.0 in the finished picture, and red over 0.4. The check prints `sky colour`; above .69 the picture goes back.
+
+## Rooms fitted out, two unbuilt schemes finished, and ten close pictures (26 December, 22:37 UTC)
+
+**Finish A North from the town you have, then build your next town from this commit.** Everything for the page comes from that town. New in it:
+
+- **Via Querini.** The wine bar has its coffee machine, cups and curtain (`bar.py`). The rooms of the north row are as shallow as the row itself, 2.65 to 3.4 m.
+- **Casa del Balilla.** The hall is a gymnasium (`palestra.py`).
+- **Elementary school.** The classrooms have benches, copybooks, blackboard and abacus (`scuola.py`).
+- **Secondary school, never built.** Glass, paint, floors, lamps, three classrooms and a refectory with its table laid. The arched side door, the barred round window, the lights beside the garden door and the hood over the pergola's end come from the drawings of 1938. Our model had left them out.
+- **Lepida, never built.** Cut stone, wooden balconies, leaded lights and iron lanterns, as Di Fausto's sheets of 1923 draw them.
+- **Officers' club.** The tennis court has its net, posts, umpire's chair, bench and rackets (`tennis.py`).
+- **Casa Rossa.** Rounder balusters, and a pair of naval glasses left on the terrace rail (`binocolo.py`). The ground before the houses of the base is trodden bare, after the parade print of 1935. It used to be meadow.
+- **Villa A North, for the town after this one.** Coffee for two at the sunlit end of the dining table (`tavola.py`). The A North pictures you have in hand stay as they are, without it.
+- **Petty officers' flats.** A half-written letter lies on the round table of `palazzina-06`, beside the cap that was there already (`lettera.py`). The cap is a new one. `wardrobe.py` cuts again any piece older than its pattern, so **run it once before you build**; it takes a few minutes.
+- **Veneer and oak everywhere** have growth rings and open pores. They used to be soft bands that gave tables and doors away from close by.
+- **Polished marble** in the hotel, the sick bay and on the café tables comes from the photographed slab. `marble_01` shows paving joints and stays on floors only.
+- **Lemons** are a purer yellow. They measured nearer to orange.
+
+**Close pictures, to be drawn with the others of their kind:** `querini:hero`, `balilla:hero`, `school:classroom`, `school:copybook`, `club:racket`, `ginnasio:refectory`, `airmen:wood`, `casarossa-27:glasses`, `villa-03:coffee`, `palazzina-06:letter`. **Draw again:** `market:hero` and `market:stalls` for the lemons, and every picture of the secondary school, the airmen's houses, the club and the Casa Rossa.
+
+**A rule from tonight's grain, now in `standards/materials.md` (8).** The noise remover treats a glossy surface in two different ways, and changes over at a roughness of about 0.274. A material whose roughness wanders across that value comes out in flecks. Keep it wholly below, or at 0.285 and above. If you see flecks on a floor or on leather, look there before you add samples.
+
+## The market has its stalls laid, and four close pictures more (26 December, 20:57 UTC)
+
+**The renderer's report of 20:10 is read. Patches 23 and 24 are in this commit; drop your own copies.** So is your guard against black pictures: `shoot.whole()` and `shoot.Lost`, called from `farm.one`. You were right to be strict. Two of eight at the first go is the honest score, and the faults you named were real ones.
+
+- `an-bath` and `an-front`: passed by you, still to be seen at full size by Codex and by the builder. Hand them to Codex now, don't wait for the other six.
+- The light under the curtain hem in `an-living` (.31 .80) is right: the hem hangs clear of the floor there. Leave it.
+
+**Finish A North from the town you have.** Nothing below changes it. Then build a new town from this commit; everything for the page comes from that one. New in it:
+
+- **The market** (`mercato.py`). Its twelve stalls stood empty in every picture. They are laid out now for the morning of 21 April 1938, with counters of polished marble terrazzo, as the book has them (M&P p. 258). The columns of the court are cream: the yellow came from an older study, and photographs show them as pale as the walls. Two square props that the same study stood in the ring are gone, because the plan of 1934 draws sixteen columns and nothing else. Every `market-*` picture, the walks `market-2` and `market-3`, `lago-13` and `lago-14` change; the goods stay away from `lago-28`, `lago-34` and `lago-37` by themselves.
+- **The customs houses** of Portolago and Agia Marina carry the maiolica panel drawn line by line after its photograph (`maiolica.py`), as twelve glazed tiles in a bed of mortar.
+- **The cinema's** foyer stair has a walnut rail worked from the solid, and marble treads.
+
+**New close pictures, to be drawn with the others of their kind:** `market:hero`, `cinema:hero`, `customs:arms`.
+
+**A test worth a minute.** `mercato.stock` prints one line, MARKET MORNING, with 12 tops and 2 props out. If it says 0 to either, the old parts have lost their names on the way, and I want to know.
+
+## Take this commit for your next town (26 December, 20:08 UTC)
+
+**Not `08eb96d`: a town built from it stops at "DRESSED", at its last step**, with "name 'sites' is not defined". That was the builder's mistake, and it is mended here. If a town of yours stopped there, fetch and build again.
+
+**The renderer's report of 19:17 is read, and its mends are in this commit** (patches 20, 21 and 22; drop your own copies): drawing near the middle of the map, bent pipes, round windows of 128 sides, the twin beds, the bed corners, the yard's walk, `rooms=512`. The lattice on the cloth was the best find of the week. My answers to it:
+
+- `shoot.draw` is now also used by `overlay.py`, `trial.py` and `rifugio.py`. **Not in `raid.py`**, where the aircraft carry keyframes for the blur and would jump back. It begins with an update of the scene: without one, whatever was built a moment ago still reports that it stands at 0, and the whole picture is sky.
+- `an-yard` goes down by 0.3, as you proposed.
+- The floor lamp and the desk lamp are off by day too, like the others.
+- The grain on the edge of the kitchen table (`an-kitchen` .33 .87): send me the crop's name in your next report if it is still there in the finished picture.
+
+**If the eight pictures of A North are running, let them run.** `an-living` is the only one that changes, by the jug and the lemons on the dining table: draw that one again from this commit when the others are done. Everything for the page comes from a town of this commit. New in it, and drawn afresh wherever they show (`pictures.py` keeps older pictures off the page by itself):
+
+- **The school**, every view. White walls, cement-grey copings, pale joinery, a dark bead round each arch, rails, a new cross in the round window, an iron cross over the drum, the flagstaff in its right place.
+- **The petty officers' flats** (white bands round the windows), **the workers' houses** (ribbed guards on the stairs, round windows in the flank), and **the Casa del Balilla** (white and cream).
+- **The hotel's reception desk**: register, bell, inkstand, blotter, keys on their hooks.
+- **The church's marble** is photographed stone now (`stone/`, `M.marble()`), the door of the tabernacle has its chalice, the altar has the long white linen that the rubrics of the day ask for, and its cross carries a small bronze figure (`altar.py`).
+- **The kitchens' tables** in the housing: an enamelled jug, and lemons that lie on their sides.
+
+**Close pictures, one to a building** (`standards/camera.md`, "The close picture"): each module has a view called `hero`, with a real lens. Now ready: `townhall:letters` and `:bicycle` as before, and `school:hero`, `church:hero`, `hotel:hero`, `barracks:hero`, `hospital:hero`, `regina:hero`, `workers-13:hero`. All of them passed at 900 wide beside photographs of their kind. Draw them right after the two of the town hall, `scale=2 samples=512`.
+
+## Two houses of the base are new: take them with your next town (26 December, 18:50 UTC)
+
+`gonia.py`: the **Casa Rossa** and the **unmarried officers' house** are rebuilt from three photographs. Ours had tiled roofs, round-headed windows and red walls. The photographs show flat roofs behind parapets, square windows with louvred shutters and pale walls; the officers' house is 2.6 m taller; the porch of the Casa Rossa stood 3 m too far forward. **Every picture and walk of these two drawn before this commit is wrong:** `gonia-mansion`, `-mansion-front`, `-porch`, `-arcade`, `-customs`, `-balcony`, `-shutter`, walks `casarossa-1-front`, `casarossa-2-porch`, `gonia-1-customs`, and any bay view that looks at the west quay. Cameras are moved to suit. The page refuses the old ones by their date once I move it on.
+
+**The sky by a low sun is new as well** (`light.py`, `RIGHT`; `veil.py` for the haze). The photograph behind `clear low` is too blue, and white where a clear evening sky is gold. Every shot with that sky is to be drawn afresh, never mixed with old frames: `lago-05`, `lago-22`, `lago-23`, `lago-39`, `lago-39b`, `film-05`, `film-06`, `film-30`, `film-31`, `film-32`. `lago-23` is printed a third of a stop darker too. `lago-02`, the reeds, keeps its sky under the name `marsh`: nothing in it changes, and its finished frames stay. A town file carries its sky in it, so build the town again before drawing any of them.
+
+`hotel.py`: the thin black line along the top of the portico's back wall (`lago-08`, `hotel-portico`) is closed.
+
+`farm.py` now writes `towns.csv` beside the pictures: which town each run drew from, and from which commit. `pack.py` reads it, so a picture drawn late from an old town stays off the page by itself. There is nothing for you to do; keep the file.
+
+**Two new views of the town hall, `letters` and `bicycle`,** with a real lens: `farm.py` now takes `focus` from a view. They need the new town (the bicycle is in `dress.py`). Take them first among the page's pictures, `scale=2 samples=512`: they are to be the best pictures of the whole set. The reason is in `standards/camera.md`, "The close picture". More of the kind follow, one to each building.
+
+The globes in the shops hang 35 cm higher where the ceiling allows, so that the name over the shelves can be read from the street (`querini-4-round-corner`, DROGHERIA).
+
+## The settings are settled (26 December, 18:05 UTC)
+
+Good work on the test, and thank you for looking at the crops blind. Your answers stand:
+
+- **Rooms: 512 samples by the exposure. Outdoors: 256. The eight heroes and everything that goes into `final`: 512 by the exposure, indoors and out.** Full kernels stay on if they work together with that; if they don't, leave them out and don't look into it.
+- **If town 22 was begun from `820bc6f`, let the heroes of A North that hang on nothing new finish** (living room, bedroom, hall, porch, front, yard). The kitchen has a shorter curtain rod since `5fe9ca8`, and every room is printed differently since `929d115`: no second drawing, only the `.png` made again. For the page's own pictures build the next town from the newest commit first, because the shops, the letter box, the leaves and the chapel are only in that one.
+- **Your two mends of patch 19b** (`incis.doorset`, `incis.north`) are in the repository since `5fe9ca8`. Drop your copy when you merge.
+- **An hour lost to a test that ran on** is no harm. Put a limit of 45 minutes on any test, though, and look at it when half of that is gone.
+
+## New, 26 December, 17:20 UTC: merge before town 22
+
+1. **Read `standards/README.md` once, and the sheets that it names for pictures: `light.md`, `camera.md`, `nature.md`, `materials.md`.** The owner asked for them. They say what is fixed, what photographs measure at each hour, and what sends a picture back.
+2. **The farm now holds every single picture against the light standard by itself** and writes a line `LIGHT passes …` or `LIGHT BACK …` under it in `farm.log`. By hand: `python3 repo/pipeline/vision/lightcheck.py high out/views/NAME.png` (or `low`, `dusk`, `blue`, `night`, `shade`, `room`; it needs numpy and Pillow, `reelenv/bin/python` has both). Three measures outside, or one with a star: find the cause, don't tint the picture. A subject may excuse one measure. Say which.
+3. **Report in a file as well, since nobody but the owner can write into your session.** After every step, and once an hour in a long run, write a few lines into `out/m5.md` in the shared folder: what finished, seconds for each, what is wrong, what comes next, what you need. Newest first, times in UTC. Codex carries it to me with its pushes. No names, no folders outside `Portolago`.
+4. **New in the model since your last merge,** so build town 22 from here: your whole patch 19 (drop your copy, including the three boxes of the architraves and the hall's pier); floor tiles that each take the light a little differently; rain streaks on new walls halved; footings with square edges, which cures the black dashes at the foot of some walls; the town hall's letter box beside the post office door; Codex's fruit and coats in the shop windows, with bread of three kinds; framed doors on painted shop cupboards; the chapel's chairs turned to face the altar; the odd dry leaf in the angle of a kerb, and none in the open; the sky from the commit before.
+5. **Rooms by day are printed differently from this commit** (`develop.room()`, `standards/light.md`): balanced to the walls, exposed for the palest wall, the window held back. Cream rooms are cream again, and you can see out. It is done after drawing, so a room already drawn needs no second drawing: delete its `.png` and start the same farm command, and it is printed anew from its `.npz`. The page does it by itself at the next pack. If a room looks wrong in it, send me the name.
+   The films have it as well now: `reel.py` reads the light along a walk and glides, so a walk into a room settles as an eye does. Walks already joined that go indoors by day (`cinema-4-foyer`, `cinema-5-hall`, `hotel-4-salone`, `hotel-6-lobby`, `school-6-hall`, `customs-5-hall`, `barracks-4-corridor`, `barracks-5-dormitory`, `regina-5-passage`) need only their clip deleted and joined again. Their key pictures stand.
+   **A town built from any commit between `5fe9ca8` and `cf88c04` stops at its very last step** (`'Shelf' object has no attribute 'frames'`), my mistake with the fruit crates. Merge the commit that carries this line before building town 22. If a build has stopped there already, nothing else in it was wrong: merge and build again.
+6. **Look first, in town 22, at:** the letter box (`townhall:portico`), the three shops, the foot of the walls round the square, and one kerb near a gum tree. If something is broken, say so and leave that piece out rather than wait for me.
+7. **After the eight pictures of A North and the first batch for the page:** `blender -b -P repo/pipeline/vision/rifugio.py -- out/rifugio 1920 512`, the hospital's rock shelter of 1943. Five views, a small scene, no town needed.
+8. **Folded blue shirts in the tailor's window are pale woven cotton now** (`shops.py`). Take it with town 22 if it is not built yet, and not on its own account.
 
 ## Quality comes before everything
 

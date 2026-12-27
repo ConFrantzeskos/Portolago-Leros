@@ -2,6 +2,8 @@
 
 That is the only question that matters. Everything below exists to answer it with something firmer than a feeling.
 
+What each thing in the picture is held to stands in [`standards/`](standards/README.md), with light and colour as measured numbers in [`light.md`](standards/light.md) and a program that checks them.
+
 ## The standard
 
 A picture or a shot is finished when all five are true.

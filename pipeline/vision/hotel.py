@@ -84,6 +84,7 @@ PAVED = {}         # the pavement round the building, filled by build(): the ear
 
 SUN = dict(day="1939-02-21", hour=14.5, sky="blue")
 VIEWS = dict(
+    hero=dict(at=(30.62, -1.5, 1.52), to=(28.75, -3.35, 1.36), lens=42, day="1939-04-21", hour=9.0, sky="blue", focus=(2.8, 1.3)),
     square=dict(at=(62.5, 22.0, 1.65), to=(38.0, 0.0, 7.0), lens=29, **SUN),
     sea=dict(at=(21.0, 32.0, 1.65), to=(25.5, 4.0, 5.6), lens=26, **SUN),
     west=dict(at=(68.0, -7.5, 1.65), to=(42.5, -7.5, 5.6), lens=28, day="1939-03-21", hour=15.5, sky="blue"),
@@ -263,7 +264,7 @@ def palette():
         green=M.paint("Green leather", "33473a", 0.42),
         baize=M.paint("Billiard cloth", "1f5a3a", 0.95),
         ivory=M.paint("Ivory", "ece2c8", 0.14),
-        marble=M.surface("White marble", "marble_01", "e6e2d8", 0.5, 0.1, 0.001, rough=0.12),
+        marble=M.marble("White marble", ("e6e2d8",), 0.13, keep=0.75, wear=0.15),
         slate=M.paint("Dark marble", "2c2b2a", 0.14),
         soot=soot(),
         ash=M.plaster("Wood ash", "a39c91", 1.0, 0.8, 0),
@@ -279,7 +280,7 @@ def palette():
         china=M.paint("White china", "f3f1ea", 0.12),
         bottle=M.paint("Green bottle", "20382a", 0.08),
         amber=M.paint("Amber bottle", "6a3a14", 0.08),
-        mirror=M.paint("Mirror", "e8ebea", 0.02, 1.0),
+        mirror=M.paint("Mirror", "e8ebea", 0.0, 1.0),
         glass=M.glass(),
         blocks=blockglass("Glass block"),
         roof=M.roofing("Roof screed"),
@@ -1017,7 +1018,8 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
     apron = apron.difference(box(4, -15.4, 30.9, -7.6)).difference(box(4, -40, 23.7, -7.6))
     floors.slab(apron, -0.30, 0.0, "pave")
     PAVED["hotel"] = [q for q in getattr(apron, "geoms", [apron])]
-    trims.slab(walk.buffer(-0.02).union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.0)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
+    soffit = walk.union(behind).buffer(-0.02, join_style=2).intersection(walk.buffer(0.06, join_style=2))      # runs 6 cm into the walls behind, or a black line shows along the top of them
+    trims.slab(soffit.union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.06, join_style=2)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
     for x in (33.15, 23.0, 12.7):
         drum(small, x, 2.5, 4.45)
     for y in PAIRS:
@@ -1170,21 +1172,10 @@ def lobby(b, fit, small, tubes, rnd):
     cells = [box(a + 0.02 + 0.14 * i, z0 + 0.03 + 0.19 * j, a + 0.02 + 0.14 * i + 0.125, z0 + 0.03 + 0.19 * j + 0.165) for i in range(5) for j in range(5) if i + 5 * j < 25]
     fit.panel(rack, box(a, z0, a + wide, z0 + high).difference(unary_union(cells)), 0.20, 0.0, "walnut", "walnut", "walnut", "walnut")
     fit.panel(rack, box(a, z0, a + wide, z0 + high), 0.012, -0.0, "walnut", "walnut", "walnut", "walnut")
-    for n, c in enumerate(cells[:19]):
-        cx, cz = (c.bounds[0] + c.bounds[2]) / 2, c.bounds[1]
-        if rnd.random() < 0.6:
-            small.tube([rack.map(cx, cz + 0.004, 0.21), rack.map(cx, cz - 0.004, 0.225), rack.map(cx, cz - 0.05, 0.215)], 0.004, "brass", 6)
-            small.panel(rack, disc(cx, cz - 0.065, 0.02, 16), 0.219, 0.213, "brass", "brass", "brass", "brass")
+    # The keys, their hooks and numbers, and all that stands on the desk come from desk.py.
+    for c in cells[:19]:
         if rnd.random() < 0.45:
-            small.panel(rack, box(c.bounds[0] + 0.03, cz + 0.002, c.bounds[0] + 0.036, cz + 0.12), 0.17, 0.05, "paper", "paper", "paper", "paper")
-    # Register, inkstand, bell and lamp.
-    z = F0 + 1.081
-    at = place(29.74, -2.20, z, 90)
-    board(small, at, -0.30, -0.19, 0, 0.30, 0.19, 0.012, "leather")
-    for k in (-1, 1):
-        cushion(small, at, 0.005 * k if k > 0 else -0.285, -0.175, 0.285 if k > 0 else -0.005, 0.175, 0.012, 0.022, "paper", 6, 0.1)
-    small.turned(29.72, -2.70, [(0, z), (0.055, z), (0.055, z + 0.01), (0.045, z + 0.035), (0.02, z + 0.052), (0.006, z + 0.056), (0.006, z + 0.068), (0, z + 0.07)], "brass", 28)
-    small.turned(29.66, -1.75, [(0, z), (0.03, z), (0.032, z + 0.04), (0.014, z + 0.05), (0.014, z + 0.058), (0, z + 0.058)], "bottle", 18)
+            small.panel(rack, box(c.bounds[0] + 0.03, c.bounds[1] + 0.002, c.bounds[0] + 0.036, c.bounds[1] + 0.12), 0.17, 0.05, "paper", "paper", "paper", "paper")
     # Wall clock with plain bars for hours.
     clock = Path.poly([(28.42, -3.2), (28.42, -0.3)])
     small.panel(clock, disc(2.40, 3.42, 0.20), 0.05, 0.0, "ivory", "ivory", "chrome", "chrome")

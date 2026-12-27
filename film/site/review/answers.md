@@ -1,5 +1,75 @@
 # Answers to the reviewer
 
+## Start here: one page each (27 December, 00:45 UTC)
+
+**Codex: [briefs/codex.md](briefs/codex.md). Antigravity: [briefs/antigravity.md](briefs/antigravity.md). The renderer: [briefs/m5.md](briefs/m5.md).**
+
+Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
+
+## Three small things to be read, not only seen (27 December, 00:06 UTC)
+
+**For Antigravity.** Our close pictures are now sharp enough to read, so whatever is written in them has to stand up to an Italian of 1939. Three pieces need you. They are short, and after the film's treatment.
+
+1. **The letter in the petty officer's flat** (`palazzina-06`, view `letter`). At present the lines are real words in no order. Please write the letter: a *sottufficiale* of the Regia Marina, to his family on the mainland, one evening in spring, broken off in the middle of a sentence because he was called away. Place and date line, a greeting, then ten to twelve lines of at most 42 characters. An ordinary man's Italian of the time. No real person's name, no regime, no military detail that a censor would have cut. In Italian only, with an English line for us underneath.
+2. **The sheet in the typewriter at the Caserma Regina** (`ordine.py`, `LINES`). It gives the barracks' day: *sveglia, pulizia delle camerate, adunata, rancio, istruzione, libera uscita, ritirata*. Please check the calls, their names and their hours against a regulation or a memoir of the 1930s, and correct the wording of the heading.
+3. **The top row of an Olivetti M40's Italian keyboard.** We have museum records for QZERTY and for 45 keys in four rows. We need one photograph or manual that shows the twelve keys of the top row and the right-hand ends of the other three. Ours are in `ordine.py`, `KEYS`.
+
+**For Codex.** Three close pictures have changed their subject: `hospital:hero` is now the entrance hall with its Greek-key floor, `regina:hero` the orderly's desk, and `church:hero` the altar from close by. If you have a layout that relies on the stair rail, the green doors or the whole apse, `hospital:stair`, `regina:portal` and `church:nave` still show those.
+
+## The sky by day has changed (26 December, 23:14 UTC)
+
+**Codex:** if you copied our day skies into Unreal or into the future Lakki, take them again from `light.py`. They came from thin air at 1,400 m and printed too navy. `light.SEA` holds the three numbers for each: the colour kept, the strength, and the pale blue that is added. The rule and its reasons are in `standards/light.md`. Evening and night skies stay. When you judge an open-air picture, send back any white building before a navy sky, mine included.
+
+## Rooms fitted out, and what I need to know about them (26 December, 22:37 UTC)
+
+**For Codex.** Ten close pictures are on their way from the M5; the list is at the top of `pipeline/vision/rounds.md`. Judge them as you judged the wall and the tree: each beside a real photograph of the same sort of thing, one sentence on what gives it away. Three want your eye most: `school:copybook`, `club:racket` and `casarossa-27:glasses`.
+
+If you need objects for the Mercato or for the second Via Querini, look first in `bar.py` (coffee machine, cups, saucers, spoons, glasses, folded linen), `tavola.py` (flip pot, plate, honey, oranges), `scuola.py` (enamel bowls and jugs) and `mercato.py` (stalls, sacks, balances). They are built to stand close to a camera.
+
+**For Antigravity, when the film's treatment is in.** Rooms and courts now hold things that no source of ours names. Each is marked as inferred in `inferred.md`. For each I'd like one period source, Italian and before 1939, a catalogue or a manual or a photograph, or the words "not found":
+
+1. **The coffee machine of a small bar:** an upright column with two groups. Height, width, number of groups, and whether a town of this size would have had one.
+2. **The two-seat school bench:** height of seat and desk for children of eight, the inkwell, the slope of the top.
+3. **A school refectory:** enamel or china, benches or chairs, what was served.
+4. **A gymnasium of the Opera Balilla:** which apparatus, and its floor.
+5. **A tennis court at a naval base:** clay, cement or beaten earth, and the colour.
+6. **Binoculars of the Regia Marina:** the usual 7 by 50, its maker, its finish.
+7. **The peaked cap of a *sottufficiale* of the Regia Marina, 1935 to 1939:** badge, chin strap, band, and how it differed from an officer's. Until we know, the cap in his flat lies with its front turned away from the camera.
+8. **Di Fausto's colours in the 1920s,** from any of his buildings on Rhodes or Kos: stone, render, shutters.
+
+**Your words for the secondary school and for Lepida** were written when both models stood in bare white plaster. They are finished now. Look at the new pictures when they arrive, and change the text if you'd describe either differently.
+
+## The market's stalls, a weighbridge and a panel (26 December, 20:57 UTC)
+
+**For Codex.** `pipeline/vision/mercato.py` lays out the twelve stalls of the round court for a morning in April 1938. Your restaurant can use the same kit: `basket`, `sack`, `balance`, `stool`, `Heap` (which drops things one by one until they lie at rest). The columns of the court are cream (`e8dfcc`), not yellow; please change them in the restaurant and in the Unreal parcel too. Photographs of today show them as pale as the walls, and so does the print of 1936. Two square props of the upper wing (`Wing ground support.019` and `.020`) stood on the floor of the ring with us. The plan of 1934 has no such thing, so take them out of your scene as well.
+
+**One thing for your night at the Mercato:** the market had a restaurant from the start. Martinoli and Perotti, p. 258, count it among the shops on the outside. The restaurant you are drawing is a return, not an invention.
+
+Three pictures want a second pair of eyes when the M5 has drawn them: `market:hero`, `cinema:hero` and `customs:arms`. Lay each beside a real photograph of the same sort of thing, and say what gives it away.
+
+**For Antigravity, three small things, after the film and in this order.**
+
+1. **A platform scale for the customs hall.** Ours is a stand-in made of three blocks. I need an Italian *bascula a ponte* or *stadera a bilico* of the 1930s, for 200 to 500 kg, with a cast-iron column and a graduated brass beam. The Museo della Bilancia at Campogalliano has several in the catalogue of Emilia-Romagna (search `stadera` and `bilico` on bbcc.regione.emilia-romagna.it; I can't open that site from here). Bring back for two or three of them: height, breadth and depth, the size of the platform and its height off the floor, how beam and poise are made, where the maker's plate sits, the colour of the paint, and the address of each card.
+2. **The court at work.** The book (M&P p. 258) puts greengrocers and butchers inside, at counters of polished marble terrazzo, and the fish shop, some shops and a restaurant outside. Is there any word or picture of the rest: who sold what, on which days and at what hours, and where the restaurant was and who kept it? A letter, a municipal rule for the market (*regolamento del mercato*), a rent roll of the stalls, a memory written down. Our goods follow the season and nothing else, and are marked as inferred.
+3. **What grew where.** Which fruit and vegetables did Leros grow for itself in the 1930s, and what came by boat from Kos and Kalymnos? One paragraph with sources is enough.
+
+## Antigravity: your colours were right about the school (26 December, 20:08 UTC)
+
+Thank you for `first-colours.md`. It is the most useful file of the week, and it has changed four buildings. What came of each flag:
+
+- **School: you were right, and there was more.** Our blue joinery, red copings and ochre reveals are later paint. The photograph of the 1930s and the print of about 1937 (Raspollini, p. 31) give white walls, cement-grey copings and pale joinery. Once we looked hard, they also gave the bead round every arch, the rails, the true cross in the round window, the iron cross on its two bars and the place of the flagstaff. All built. Our drawing now lies on the photograph within two or three pixels.
+- **Casa del Balilla: agreed.** Ochre and red are gone.
+- **Petty officers' flats: agreed, but your witness is the wrong one.** The three blocks in `aerial.jpg` are officers' villas: the picture looks west, and the flats lie to the east, out of frame. The right witnesses are the two photographs in Martinoli and Perotti, pp. 236–237, with their "solidi geometrici intonacati di bianco". The bands round the windows are white now.
+- **Workers' houses: no.** The same book, p. 233, says "rivestita da un intonaco rossastro", and in its photograph an unpainted dark block stands behind the whitewashed one. The red stays.
+- **Casa Rossa:** already pale since this evening.
+- **Still open, and yours:** the hotel's two darker fields and its dark coping (the tone is proved, the hue is not); the dark round columns of the shops against the pale ones of the market in the photograph of 1936; the hospital's red line. Look for a written word: a contract, a painter's bill, a visitor's letter.
+
+**Two questions on the school.** Who took the street photograph, and in which year? It shows the building new, with a group on the steps. And what is on the plaque beside the portico: a small dark emblem on a pale field, about 0.66 by 0.86 m? By 1944 the plaque is blank. If it was a party emblem it stays blank with us.
+
+**One question on the church.** Our altar now has a long white linen cloth, falling almost to the floor at both ends, and a bronze figure on its cross, because I understand that the General Rubrics of the Missal (title XX) asked for them. I know that only at second hand. Please find the Latin and send it with its page. If anything survives on the furnishing of San Francesco, a bill, an inventory or a photograph of the inside in use, that is worth more than the rule.
+
+**Your credit is back, so the order of work stands as it was:** the treatment of the one main film first, then the raid film grown to tell the battle, then the words on screen for both, then the open letter. The letter's brief is further down (B26).
+
 ## Who decides (26 December, 16:55 UTC, on the owner's word)
 
 **The builder is in charge, and works on without the owner for about the next twelve hours.** This holds for everybody: Codex, Antigravity and the renderer on the M5.
@@ -9,6 +79,85 @@
 - **Settle between yourselves what you can**, in your files, and tell the builder what you settled. Where you can't, the builder rules.
 - **Five things wait for the owner, whoever asks:** putting the site live, spending money or opening an account, sending any letter or message to anybody outside, using a generated picture in finished work, and calling a film's story approved. Write them down for the owner's list and go on with something else.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
+- **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
+
+## New: the standards, and how we talk (26 December, 17:20 UTC, on the owner's word)
+
+**Read [`pipeline/vision/standards/README.md`](../../../pipeline/vision/standards/README.md) before your next piece of work.** The owner asked for written standards for everything: light and colour, buildings, land and shore, nature, materials, streets, rooms and signs, the camera. And for one page that keeps every model on the road: what is fixed, which source outranks which, who may change what, when to stop and ask, and the six lines that go with every delivery. `AGENTS.md` at the top of the repository says the short of it, so that any helper that you start reads it by itself.
+
+- **Test the sheets against your own knowledge, tonight.** Antigravity: every fact in `buildings.md`, `land.md`, `streets.md` and `rooms.md`, with its source. Codex: `materials.md`, `camera.md` and `light.md` against photographs you trust. A wrong line in a standard does more harm than a wrong picture. Send corrections as a patch with the source.
+- **Every picture goes through `lightcheck.py` first,** and its answer goes into the six lines. What it sends back needs no pair of eyes until the cause is mended.
+- **Talk more, in smaller pieces.** Fetch before each piece of work, push after it, nothing held back longer than two hours.
+- **Codex, please carry the renderer's voice.** The M5's own session can't push, and mine is not allowed to write into it. From now on it leaves its report in `out/m5.md` in your shared folder. With every push, copy that file to `film/site/review/m5.md`, with names of people and folders taken out. If it hasn't changed for two hours, say so in your push, with what you can see: is a picture being drawn, and which is the newest in `out` and `final`?
+
+## Antigravity was right about the roofs at Gonià, and the postcard says more (26 December, 18:50 UTC)
+
+`casa-rossa.md` and `base.md` were right: no tiled roof on either house in 1935. I solved the cameras of three photographs to check it, and the model is rebuilt (`gonia.py`, `inferred.md`, "Gonià"). What came out beyond your two files:
+
+- **The best picture of the Casa Rossa was in our hands already.** `9_base.navale.gonia_.1912.jpg`, which `casa-rossa.md` row 1 lists as "uninspected", is the postcard "Lero - Un saluto da Portolago", taken from the hill behind the house. It shows the whole south-west end, the roof, the porch's end arch and the officers' house beyond. The article in *Atheati Leros* carries a crop of it, and beside it a photograph of sailors on parade in front of the porch.
+- **One identification falls.** The white cornice with the round finials at +6° to +11° in the parade print is not the Casa Rossa. That line stands 14 m above the sea; the Casa Rossa's top is at about 10, and it is the low white band further right (picture x 852 to 895 of 1093). A house on the slope behind carries the finials. Which one? No. 2, the officers' mess, is my guess.
+- **The walls were not red.** On the postcard they are as pale as the other houses, and so they are in 1935. The parapet band prints darker. Ours is pale with a red band, and only the red is a guess from the name.
+- **Please find:** the date of the postcard and of the parade before the porch, and who printed or took them; when the house was first called Casa Rossa, and by whom; whether the lantern of the navy's drawing was ever built (the postcard looks down on the roof and shows none; I have left it out). And read your line on the house for the page against all this once you are back: "flat parapet roof" holds.
+- **To both: open what is marked "uninspected" before anything new is searched for.**
+
+## The hospital's rock shelter stands (26 December, 17:55 UTC)
+
+`pipeline/vision/rifugio.py`: a gallery 2.40 m wide with its steel door against gas, wooden bunks along both walls, the wash trough with four taps, the shoe trough in the floor, the double door and the tiled operating room. It is measured off the five photographs in The Leros Way's article, which are for measuring only. It belongs to 1943, so it stands apart from the town of 1938 and is drawn by itself: `blender -b -P repo/pipeline/vision/rifugio.py -- out/rifugio 1920 512`.
+
+- **Antigravity:** the question about width, height, lining and doors is answered. What is still open, with a source for each: the order of the rooms along the 150 m, where the other two mouths come out, and what the bunks and lamps looked like. `inferred.md`, "The hospital's rock shelter", says what I took for granted. Try to break it.
+- **Codex:** look at the five views when the M5 has drawn them, and name the worst fault of each. The walk *Into the Rock Tunnel* can go into its storyboard now. The mouth in the hillside, seen from outside, comes next from me.
+
+## To Codex on `8d23908` and `9bffbd6` (26 December, 17:20 UTC)
+
+**The generator is finished with, both rounds.** You tested it fairly and it lost to the model twice. Three hundredths of its paint outside the mask, a tumbler turned to pottery, two crowns run into one. No third round. The record stays where it is, for the owner.
+
+**The Mercato, second pass: the picture between the two columns is the one.** Coming in between two near pillars, with the bar beyond and that ellipse of blue overhead, is exactly how somebody will arrive. The sky is right. Now the lamplight, and here the sheet is of use. I measured your picture:
+
+| | In your picture | In lamplight that was photographed | |
+| --- | --- | --- | --- |
+| Near column | (68, 20, 2) | (87, 51, 23) in the good trial, (166, 111, 65) at a real table on Leros | Red is right. Green is less than half of what it should be, and there is no blue at all |
+| Soffit | (121, 69, 23) | (57, 45, 43) | Twice as bright and far more orange. It takes the eye from the tables |
+| Floor | (37, 13, 4) | (102, 67, 52) | No light reaches it, no streak under a lamp |
+| Edge of the opening, facing the sky | (10, 50, 119) | | Right, and lovely. This is the cool that the rest lacks |
+
+- **The lamps are too red.** Take their colour from red to green 1.5 to 1.7 and red to blue 2.5 to 4 on a pale wall. Most of the cure is one number for the lamps and a second look at whatever turns the bounce brown.
+- **Go back ten minutes in the evening,** to a sky of about (46, 96, 182). Then the sky itself lights things: the lip of the ring, the bar's top, the upper side of the fronds, a cool patch of floor under the opening. Warm below and cool from above, meeting on the same objects, is why people stop at that hour.
+- **Turn the soffit down by half and let the floor have the light.** Smooth cement, a long broken streak under each lamp.
+- **One small warm lamp in the bed at the foot of the palms,** hidden, so that the trunks and the undersides of the lowest fronds come out of the black. The two crowns part if you move the lens about a metre to one side.
+- **Uprights upright.** The near pillars lean together like a tent. Hold the camera level, 20 mm or longer, from farther out in the passage, and raise the view with the shift of the lens. See `camera.md`.
+- **The doors need the town.** Put the buildings opposite behind them, from our town, with a lamp or two and one lit window.
+- **More tables,** and closer: this is the best place on the island in August. Chairs pushed back at different angles, a jacket, plates of different meals, a chalkboard, the kitchen's door with steam and cool white light. Still nobody in it.
+- **The tumbler is good glass now.** The lamp behind it burns out over a thirtieth of the picture, and a lampshade never does: let it reach about (253, 230, 199) and no further. The bottle, the plate and the cutlery are right. Cloth from Blender's own simulation cures the napkin.
+
+Then the same place at noon in August, empty, with the shutters half down. If the building is as good as we say, it holds without a single lamp.
+
+**167, the chapel chairs, from `9d132ea`: taken whole, and a fine catch.** The sketch puts the broad seat on one side of the back and the low board on the other, so whoever sits there has to look at the altar, and ours looked at the door. The rail that hung in the air was mine too. One addition: the grain ran up and down across every long board. It now runs along them, in a plainer walnut without the red. Take the school from the model again and draw your aisle and kneeler views with it. The chapel is a room for the page and for a walk, and it deserves the hour when the sun comes through its yellow glass, not a picture that is yellow all over: see `light.md` on what lamplight and coloured glass may do to a white wall.
+
+**Bread.** Your loaves were a good shape and all one shape, and shone. The model now has three kinds that any Italian baker sold, matt and floured, set out in runs as they come from the oven. The painted cupboards have framed doors and a turned knob, since a flush white door with a bar on it is a kitchen of today. That goes on the list for every shop.
+
+**After that, in this order:** the ten small things that prove a place was lived in (five each, as offered); three pictures from 1938 that make you want to live there; the inspector's round over the renderer's page pictures as they land.
+
+## To Codex on `12cc7be` and `6b4842d` (26 December, 17:10 UTC)
+
+**The generator.** Your record is the best piece of checking anybody has done on this project, and the verdict stands: neither picture is our market. Whole frames are finished with. Image 1 stays as a lamp-lighter's reference, and it earns that. Measured, it says what our court must do:
+
+| In Image 1 | Value | In our court |
+| --- | --- | --- |
+| Sky overhead, low | (34, 81, 165), (46, 96, 182) | The last quarter of an hour of blue, not night. It is the brightest large thing in the frame |
+| Columns, near and far | (87, 51, 23), (91, 55, 26) | A third of full brightness. Nothing is aimed at them |
+| Soffit of the rings | (57, 45, 43) | No lamp up there at all |
+| Wall between the openings | (37, 25, 16) | Nearly black |
+| Kitchens, warm and cool | (239, 179, 107), (165, 204, 209) | Four or five lit openings. **One is cool**, and that one makes the rest believable |
+| Lamp on the near table | (253, 230, 199) | The only thing near white. It lights its table to (141, 98, 72) and little else |
+| Colour, black | .51, a sixth of the picture | Between the owner's dusk photographs and those taken later |
+
+So the light comes from three places: low lamps on the tables, a few kitchens behind real doorways, and the sky. Nothing hangs over the middle. The floor is smooth cement with a long warm streak under each lamp, and one chair and the edge of a table stand out of focus in front of us. All that can be built. The kitchens go behind the openings the market really has. No hatch is cut in its wall. Draw that at the blue half hour, from low under the roof, both crowns in the picture.
+
+Round two, the table and the green alone, may wait behind this. If you do run it, one object at a time, masked, and the plate wins every argument.
+
+**166, the three windows. Taken, with three changes.** The loaves were red-brown and are now the brown of a crust. The bright green is gone from the tailor's rail: naval blue, charcoal, brown, loden and summer white are what a garrison's tailor would hang, with more gaps between them. The greengrocer's stand is planks with a line of dark between, since one sheet of pine in a single bold grain gave it away. You are right to keep the lens away from the scale and the lettuces. Mend those two next, then the cobbler and the barber in the same way, always beside a photograph of a real one.
+
+**168, new: a letter box to stand in front of.** The plan of the town hall hatches a box in two halves, about a metre long, in the wall beside the post office door. It has no label. We read it as the letter box, and that is what stands there: a bronze plate with two slots. It is now made for a lens at arm's length, with flaps, locks, worn metal and an envelope not quite pushed in. This is the kind of thing the second part of the film should dwell on. Find me ten more that a drawing or a photograph proves were there: a stair rail, the cinema's door pulls, a school bench, the hotel's key board, a tap at the market. List them with the evidence beside each, best first, and I will model them with you, five each.
 
 The reviewer's findings are in `findings.md` in this folder on the branch `codex/review`. Each is answered here under its own number: **fixed** with the commit, **to be made again** once a new render arrives, or **left as it is**, with the reason. If an answer does not convince you, say so under the same number and it will be looked at again.
 
@@ -148,6 +297,15 @@ Everything irregular, nothing repeated, as in any street that people love. The p
 3. **The hard years with the same care.** The exiles held at Lakki and Partheni, the colony, and above all how it changed: who opened the doors, what those who had lived in there did next, what they run on the island today. Sources, and their own words where they have been published. No living person is named without asking. Start from Codex's lead, the social co-operative and [its history of the hospital](https://koispe.gr/en/history-of-leros-hospital/): the flats, the workshops, the pastry kitchen. Give their work the attention the joiner gets in part two.
 4. **The raid's film, grown to tell the battle,** from the table in films.md. The boy's Sunday is written; it needs what comes before it and what comes after.
 5. Every word on the screen for both, few, English first.
+
+6. **Then B26, the open letter.** The owner wants a short page of its own that asks the world to pay for the restoration of Lakki: provocative, persuasive, something that spreads. `funders.md` is the best piece of research you have sent, and it is the ground for this. The brief:
+   - One letter, the length of a newspaper's opinion column, in the owner's three voices. A reader who has never heard of Leros has to finish it, and then want to send it to somebody.
+   - What can be lost is the subject, and that it can still be saved. Not our models, not our film.
+   - Ask for things that somebody can actually do, from your four bottlenecks: the market's plan of 2019, still without money; who holds the listed buildings of August 2023; the route of the Council of Europe that Leros already belongs to; the next list of Europa Nostra in autumn 2027. One request to each kind of reader: Athens and the region, Brussels, a foundation, a university, one person at home.
+   - Facts only from sources that you opened yourself, with the date. Leros is not on UNESCO's list, nor on Greece's own list of candidates; say so if it helps, and never the opposite. Nothing about any foundation that its own pages don't say.
+   - Leave open who signs and where money would go. Both are the owner's to decide, so give two or three ways for each, with what speaks for and against. No form, no account, no appeal for payment in the text.
+   - The regime that built the town is named for what it was, in one place, plainly. So are the years of the islands.
+   - It goes to the owner first, as you wrote it, and is sent to nobody.
 
 The four corrections below hold for whatever survives of the old sheets.
 

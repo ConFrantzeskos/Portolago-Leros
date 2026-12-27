@@ -27,6 +27,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import materials as M
+import ordine
 import rooms as R
 from life import Kit, canvas, dull, enamel, iron, metal, pick, spline
 
@@ -79,7 +80,7 @@ walnut = lambda: pick("Furniture walnut", lambda f: R.veneer(f, "7d5232", 0.24))
 walnut_lying = lambda: pick("Furniture walnut lying", lambda f: R.veneer(f, "7d5232", 0.24, lying=True))
 oak = lambda: pick("Furniture oak", lambda f: R.veneer(f, "a67c4c", 0.36, lying=True))
 lino = lambda c="2f4a3c": dull("Linoleum " + c, c, 0.36, 0.05, scale=140)
-milk = lambda: pick("Furniture opal", lambda f: R.opal(f, 0.55))
+milk = lambda: pick("Lamp opal, off by day", lambda f: R.opal(f, 0.03, "d8d3c7"))
 white = lambda: enamel("White enamel", "e9e6da", 0.06, 0.0, 0.4, 0.24, 0.8)
 
 
@@ -322,10 +323,10 @@ def typewriter():
     return k.object("Furniture and fittings • Studio 42 typewriter", 35)
 
 
-def office_typewriter():
+def office_typewriter(typed=False):
     """Olivetti's M40, the standing machine of offices, with a sheet in the roller. Its keys look towards +y, where the clerk sits.
 
-    The three overall sizes are measured ones; the lines between them are read from pictures of the machine."""
+    The three overall sizes are measured ones; the lines between them are read from pictures of the machine. typed: the sheet carries the garrison's day (ordine.py)."""
     k = Kit()
     shell, dark = enamel("Typewriter black", "151515", 0.05, 0, 0.2, 0.16), dull("Typewriter works", "0d0d0d", 0.5, 0.05)
     keys, rubber, bright = dull("Typewriter keys", "1c1c1c", 0.35, 0.03), dull("Typewriter roller", "161616", 0.6, 0.05), CHROME()
@@ -352,14 +353,17 @@ def office_typewriter():
         k.tube([(0.052 * sin(a), -0.030 + 0.062 * cos(a), 0.152), (0.010 * sin(a), -0.036, 0.172)], 0.0011, bright, 5)
     k.tube([(-0.052, -0.047, 0.186), (0.052, -0.047, 0.186)], 0.0032, dull("Typewriter ribbon", "17151a", 0.9, 0), 6, flat=2.2)
     # Four rows of keys on their stems, and the bar for the spaces
+    glass, tops = pick("Key glass", lambda f: M.paint(f, "101011", 0.09)), [[], [], [], []]
     for r in range(4):
         y, z = 0.154 - 0.0265 * r, 0.066 + 0.0150 * r
         n = (10, 11, 12, 12)[r]
         for i in range(n):
             x = (i - (n - 1) / 2) * 0.0212 + (0.004, -0.004, 0.003, -0.003)[r]
-            k.turned([(0, -0.003), (0.0066, -0.003), (0.0070, 0.0005), (0.0064, 0.0014), (0, 0.0010)], keys, (x, y, z), n=18)
-            k.turned([(0.0066, -0.0034), (0.0080, -0.0034), (0.0080, 0.0014), (0.0070, 0.0020), (0.0066, 0.0010)], bright, (x, y, z), n=18)
+            k.turned([(0, -0.003), (0.0066, -0.003), (0.0070, 0.0005), (0.0066, 0.0009), (0, 0.0010)], glass, (x, y, z), n=28)
+            k.turned([(0.0066, -0.0034), (0.0080, -0.0034), (0.0080, 0.0014), (0.0077, 0.0020), (0.0070, 0.0021), (0.0066, 0.0012)], bright, (x, y, z), n=28)
+            tops[r].append((x, y, z + 0.00112))
             k.tube([(x, y, z - 0.003), (x * 0.98, y - 0.010, z - 0.024), (x * 0.94, y - 0.040, z - 0.030)], 0.0013, dark, 5)
+    ordine.legends(k, tops, pick("Key letters", lambda f: M.paint(f, "e4dfd0", 0.14)))
     k.box(-0.092, 0.092, 0.168, 0.180, 0.052, 0.058, keys, 0.004)
     for s in (-1, 1):
         k.tube([(s * 0.080, 0.172, 0.053), (s * 0.080, 0.150, 0.036)], 0.0016, dark, 5)
@@ -382,6 +386,8 @@ def office_typewriter():
     k.tube([(-0.176, -0.060, 0.222), (-0.186, -0.030, 0.236), (-0.190, 0.012, 0.244), (-0.188, 0.044, 0.243)], [0.0032, 0.0032, 0.0036, 0.0046], bright, 8)
     page = [(-0.088 + 0.0197 * cos(a), 0.216 + 0.0197 * sin(a)) for a in np.linspace(-0.4, 1.9, 9)] 
     page += spline([(-0.1010, 0.2395), (-0.112, 0.268), (-0.127, 0.312), (-0.147, 0.352), (-0.176, 0.384)], 16).tolist()
+    if typed:
+        return [k.object("Furniture and fittings • Office typewriter", 35), ordine.sheet(page)]
     k.grid([[(x, y, z) for x in np.linspace(-0.105, 0.105, 5)] for y, z in page], pick("Typing paper", lambda f: M.paint(f, "f1ecdf", 0.7)))
     return k.object("Furniture and fittings • Office typewriter", 35)
 
@@ -392,11 +398,22 @@ def desk_things(seed=1):
     paper = [pick("Desk paper " + c, lambda f, c=c: M.paint(f, c, 0.75)) for c in ("efe8d6", "e4d9bd", "dfe0d2")]
     k.box(-0.26, 0.26, -0.17, 0.17, 0, 0.004, hide("Hide 3a2a1e", "3a2a1e"), 0.0015)
     k.box(-0.225, 0.225, -0.155, 0.155, 0.004, 0.0052, pick("Blotting paper", lambda f: M.paint(f, "b9c3a7", 0.95)), 0)
+    # What earlier letters have left on it: the ends of wet lines, back to front and at every angle.
+    import lettera
+    old, own, faint = Kit(), random.Random(seed + 90), pick("Blotted ink", lambda f: M.paint(f, "8f9c94", 0.95))
+    for i in range(9):
+        line, at = Kit(), (own.uniform(-0.15, 0.15), own.uniform(-0.10, 0.10))
+        lettera.write(line, 0.0, own.uniform(0.045, 0.11), 0.0, lambda x, y: 0.0 * x, own, faint, own.uniform(0.0026, 0.0036))
+        turn = own.choice((0.0, 0.0, pi, 0.35, -0.28, 1.45)) + own.uniform(-0.12, 0.12)
+        c, s = cos(turn), sin(turn)
+        if line.v:
+            old.join(line, lambda v: np.column_stack([at[0] - v[:, 0] * c - v[:, 1] * s, at[1] - v[:, 0] * s + v[:, 1] * c, np.full(len(v), 0.00526)]))
+    k.join(old)
     for i in range(6):
         m = Matrix.Translation((0.44 + rnd.uniform(-0.01, 0.01), 0.02 + rnd.uniform(-0.01, 0.01), 0.0006 + i * 0.0022)) @ Matrix.Rotation(rnd.uniform(-0.12, 0.12), 4, "Z")
         k.box(-0.105, 0.105, -0.148, 0.148, 0, 0.0020, paper[i % 3], 0, m)
     glass, brass, black = pick("Ink glass", lambda f: M.paint(f, "1b2430", 0.05)), BRASS(), dull("Stamp black", "1b1a19", 0.4, 0.05)
-    k.box(-0.42, -0.30, -0.10, 0.04, 0, 0.018, pick("Inkstand marble", lambda f: R.marble(f, "33332f", "6e6c66")), 0.004)
+    k.box(-0.42, -0.30, -0.10, 0.04, 0, 0.018, pick("Inkstand marble", lambda f: M.marble(f, ("2b2b28", "3a3935", "8a857a"), 0.12, "dark")), 0.004)
     for y in (-0.065, 0.005):
         k.turned([(0, 0.018), (0.021, 0.018), (0.023, 0.026), (0.023, 0.050), (0.014, 0.058), (0.014, 0.064), (0, 0.064)], glass, (-0.36, y, 0), n=28)
         k.turned([(0.015, 0.062), (0.017, 0.062), (0.016, 0.074), (0, 0.077)], brass, (-0.36, y, 0), n=28)
@@ -465,7 +482,7 @@ def bilia():
     """Ponti's table lamp: a sphere of opal glass poised on a cone."""
     k = Kit()
     k.turned([(0, 0), (0.098, 0), (0.100, 0.003), (0.012, 0.262), (0, 0.264)], CHROME(), n=72)
-    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], pick("Table lamp opal", lambda f: R.opal(f, 0.06)), n=72)        # off by day
+    k.turned([(0.1 * sin(a), 0.330 - 0.1 * cos(a)) for a in np.linspace(0.10, pi, 40)], milk(), n=72)
     return k.object("Furniture and fittings • Bilia lamp", 40)
 
 
@@ -477,7 +494,7 @@ def ponti(drop=0.9):
     k.turned([(0, 0), (0.055, 0), (0.050, -0.030), (0.012, -0.040), (0, -0.040)], bright, n=40)
     top = -drop
     k.turned([(0, top + 0.010), (0.075, top + 0.004), (0.075, top - 0.030), (0, top - 0.030)], bright, n=48)
-    k.turned([(0, top - 0.030), (0.060, top - 0.030), (0.060, top - 0.490), (0, top - 0.490)], milk(), n=48)
+    k.turned([(0, top - 0.030), (0.060, top - 0.030), (0.060, top - 0.490), (0, top - 0.490)], pick("Table lamp opal", lambda f: R.opal(f, 0.06)), n=48)        # off by day
     k.turned([(0, top - 0.490), (0.072, top - 0.490), (0.072, top - 0.515), (0, top - 0.530)], bright, n=48)
     for i in range(9):          # wider in the middle, so that the stack draws a sphere
         z = top - 0.055 - i * 0.0513
@@ -767,7 +784,7 @@ def carpet(wide=2.9, deep=2.0, ground="b9a27a", colours=("2f463a", "7a2f28", "2a
 def mirror(r=0.36):
     """A round looking-glass with a ground edge, held off the wall by four studs. Its middle is at z = 0."""
     k = Kit()
-    glass, edge, stud = metal("Looking-glass", "e6e9e6", 0.015, 0.0), pick("Mirror edge", lambda f: M.paint(f, "8fa39b", 0.08)), CHROME()
+    glass, edge, stud = metal("Looking-glass", "e6e9e6", 0.0, 0.0), pick("Mirror edge", lambda f: M.paint(f, "8fa39b", 0.08)), CHROME()
     out = (0, -1, 0)
     k.turned([(0, 0.020), (r - 0.016, 0.020), (r - 0.016, 0.0202)], glass, (0, 0, 0), out, 96)
     k.turned([(r - 0.016, 0.0201), (r, 0.0165), (r, 0.013), (0, 0.013)], edge, (0, 0, 0), out, 96)
@@ -838,27 +855,42 @@ def buckets(n=3, pitch=0.34):
     return k.object("Furniture and fittings • Fire buckets", 40)
 
 
-def folded(wide=0.36, deep=0.20, high=0.11, colour="8f9598", seed=1):
-    """A blanket folded in six, its folds to the front and none of them quite even."""
+def folded(wide=0.50, deep=0.34, high=0.10, colour="6f6a60", seed=1):
+    """A wool blanket folded by hand: each fold a fat roll at the front that has slipped a little on the one below, open at the back, the top one sunk where a hand
+    pressed it."""
     k, rnd = Kit(), random.Random(seed)
-    wool = dull("Wool " + colour, colour, 0.98, 0.15, scale=600, bump=0.0012)
-    n, z = 5, 0.0
-    for i in range(n):
-        h = high / n * rnd.uniform(0.92, 1.08)
-        w, d, dy = wide * rnd.uniform(0.975, 1.0), deep * rnd.uniform(0.96, 1.0), rnd.uniform(-0.004, 0.004)
+    wool = M.suiting("Wool blanket " + colour, colour, 0.13, 0.35, 0.98)
+    z, n = 0.0, 46
+    for i in range(4):
+        h, w, d = high / 4 * rnd.uniform(0.92, 1.12), wide * rnd.uniform(0.95, 1.0), deep * rnd.uniform(0.94, 1.0)
+        dx, dy, turn, ph = rnd.uniform(-0.010, 0.010), rnd.uniform(-0.010, 0.010), radians(rnd.uniform(-2.0, 2.0)), [rnd.uniform(0, 6) for _ in range(4)]
         r = h / 2
-        rows = []
-        for x in np.linspace(-w / 2, w / 2, 14):
-            sag = 0.0020 * sin(9 * x + seed + i)
-            ring = [(x, dy - d / 2 + r - r * sin(a), z + r - r * cos(a) + sag) for a in np.linspace(0, pi, 9)]                  # the rolled front
-            ring += [(x, dy - d / 2 + r + (d - r) * u, z + h + sag) for u in np.linspace(0.2, 1, 6)] + [(x, dy + d / 2, z + sag), (x, dy - d / 2 + r, z + sag)]
-            rows.append(ring)
-        rows = np.array(rows)
-        k.grid(rows, wool, False, True)
-        for row in (rows[0], rows[-1]):
-            c = row.mean(0)
-            k.grid(np.array([row, np.repeat(c[None], len(row), 0)]), wool, False, True)
-        z += h
+        # From the roll at the front to the open edge at the back: how thick the fold is there, and how far its two halves stand apart.
+        run = np.concatenate([r * (1 - np.cos(np.linspace(0, pi / 2, 12))), np.linspace(r, d - r / 2, n - 20)[1:-1], d - r / 2 + r / 2 * np.sin(np.linspace(0, pi / 2, 10))])
+        thick = np.where(run < r, np.sqrt(np.maximum(0, r * r - (r - run) ** 2)), r)
+        tail = np.clip((run - (d - r / 2)) / (r / 2), 0, 1)
+        lip = 0.5 * (1 - np.sqrt(np.maximum(0, 1 - tail ** 2)))
+        gap = 0.0009 * np.clip((run - 0.55 * d) / (0.2 * d), 0, 1)
+        ends = 1 - r * 1.1 / (w / 2) * (1 - np.sin(np.linspace(0, pi / 2, 7)))
+        for side in (-1, 1):
+            outer, inner = [], []
+            for x in (*ends[::-1] * -1, *np.linspace(-ends[0], ends[0], 40)[1:-1], *ends):
+                hem = 0.42 + 0.58 * np.sqrt(max(0.0, 1 - max(0.0, (abs(x) - ends[0]) / (1 - ends[0])) ** 2))      # the end is a turned edge, round and not cut
+                wave = 0.0013 * sin(5 * x + ph[1]) * np.sin(9 * run + ph[2]) + 0.0009 * sin(13 * x + ph[3])
+                sag = -0.0045 * (i / 3) * np.exp(-(x / 0.5) ** 2) * np.sin(pi * run / d) - 0.003 * (i / 3) * abs(x) ** 6
+                mid = z + r + wave + sag
+                px = x * (w / 2 - 0.012 * np.maximum(0, 1 - run / 0.03) ** 2) + 0.003 * np.sin(7 * run + ph[0]) + side * 0.0012
+                py = run - d / 2 + 0.0022 * sin(4 * x + ph[3]) + (0.004 * tail if side > 0 else 0)
+                at = lambda up: np.stack([dx + px * cos(turn) - py * sin(turn), dy + px * sin(turn) + py * cos(turn), up], -1)
+                outer.append(at(mid + side * thick * hem * (1 - lip)))
+                inner.append(at(mid + side * (gap + (thick - gap) * lip * hem)))
+            outer, inner = np.array(outer), np.array(inner)
+            k.grid(outer, wool, False, side < 0)
+            k.grid(inner, wool, False, side > 0)
+            k.grid(np.stack([outer[:, -1], inner[:, -1]], 1), wool, False, side < 0)
+            for e in (0, -1):
+                k.grid(np.stack([outer[e], inner[e]]), wool, False, (side > 0) == (e == 0))
+        z += h * 0.985
     return k.object("Furniture and fittings • Folded blanket", 60)
 
 
@@ -1015,7 +1047,7 @@ def fold_back(objects, near=1.7, skin=0.035):
         plant.data.update()
 
 
-def worked(room, x, y, turn, machine=True, seat="1d1b1a"):
+def worked(room, x, y, turn, machine=True, seat="1d1b1a", typed=False):
     """A desk in use: typewriter, lamp and papers on it, and a chair pushed back a little behind."""
     room(desk, x, y, turn)
     c, s = cos(radians(turn)), sin(radians(turn))
@@ -1023,7 +1055,7 @@ def worked(room, x, y, turn, machine=True, seat="1d1b1a"):
     room(desk_things, *at(-0.18, 0.06), turn + 180, 0.7545)
     room(desk_lamp, *at(-0.58, -0.16), turn + 200, 0.7545)
     if machine:
-        room(office_typewriter, *at(0.46, 0.04), turn + 4, 0.7545)
+        room(office_typewriter, *at(0.46, 0.04), turn + 4, 0.7545, typed)
         room(telephone, *at(-0.62, 0.22), turn + 168, 0.7545)
     room(lariana, *at(0.05, 0.72), turn - 9, 0.0, seat)
 
@@ -1067,6 +1099,14 @@ def hotel(group, ground, first, console, chairs=()):
     room(ponti, 32.6, -1.95, 0, 4.46 - ground, 0.62)
     room(ponti, 35.2, -4.6, 0, 4.46 - ground, 0.62)
     room(bilia, 29.70, -3.20, 0, 1.081)
+    # The desk: register, bell and inkstand towards the guest, the blotter by the clerk's hand, the keys on the rack behind. The rack's face
+    # stands 0.20 from its wall, and its pigeonholes are 0.14 apart and 0.19 high, as hotel.py sets them out.
+    import desk
+    room(desk.register, 29.72, -2.30, 267, 1.081)
+    room(desk.bell, 29.86, -2.76, 0, 1.081)
+    room(desk.inkstand, 29.63, -1.74, 94, 1.081)
+    room(desk.blotter, 29.60, -2.76, 70, 1.081)
+    room(desk.keys, 28.62, -3.75, 90, 1.32, tuple((n + 1, round(0.075 + 0.14 * (n % 5), 3), round(0.018 + 0.19 * (3 - n // 5), 3)) for n in range(19)))
     room(kentia, 36.12, -6.72, 20, 0.0, 2, 2.3, "3a4a3e")
     room(aspidistra, 28.86, -4.15, 60, 0.0, 1, "e3ddcb")
     # The dining room and the reading room: Terragni's chair in green lacquer, Ponti's lamps above the tables.
@@ -1167,7 +1207,7 @@ def bedside(seed=1):
     """A white cabinet beside a bed: a drawer, a door, a slab of marble, and what a man in bed keeps by him."""
     k, rnd = Kit(), random.Random(seed)
     w, d = 0.17, 0.16
-    look, brass, stone = white(), BRASS(), enamel("Cabinet marble", "d9d6cf", 0.10, 0.0, 0.3, 0.22, 0.5)
+    look, brass, stone = white(), BRASS(), pick("Cabinet marble", lambda f: M.marble(f, ("d9d6cf",), 0.12, keep=0.8, wear=0.2))
     k.box(-w, w, -d, d, 0.13, 0.735, look, 0.004)
     for x in (-w + 0.016, w - 0.016):
         for y in (-d + 0.016, d - 0.016):
@@ -1333,7 +1373,7 @@ def regina(group, level):
     room(runner, 0.0, -1.95, 0, 0.0, 4.4, 1.30, "3b4a5e", "cfc6ae")
     room(bench, -4.93, -1.95, 90, 0.0, 2.40)
     room(chart, -5.285, -1.95, 90, 1.78)
-    worked(room, 3.75, -2.55, 270)
+    worked(room, 3.75, -2.55, 270, typed=True)
     room(bench, 1.86, 0.22, 0, 0.0, 1.10)                          # a hand and a half clear of the door beside it
     room(pegs, 1.86, 0.585, 0, 1.62, 5)
     room(notices, -2.05, 0.585, 0, 1.62, 0.90, 0.70, 6)

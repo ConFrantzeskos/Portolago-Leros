@@ -19,6 +19,7 @@ import kit
 from kit import Body, Path, arch, ashlar, casement, coping, disc, ledge, rect, roller, rosette
 import materials as M
 import rooms as bright
+import scuola
 import shops
 
 PT, PO, IP = 0.75, 0.65, 5.50            # ground floor, portico floor, first floor
@@ -31,7 +32,7 @@ BAYS = [6.49 + 2.48 * k for k in range(5)]
 ENTRY = BAYS[3]
 # Tav. 6 stands the flagstaff on the pier between the last two arches and
 # gives the long window six lights in three rows.
-STAFF_Y, LIGHTS = (BAYS[3] + BAYS[4]) / 2, 6
+STAFF_X, STAFF_Y, LIGHTS = 50.30, (BAYS[3] + BAYS[4]) / 2, 6
 WINDOWS = BAYS[:3] + BAYS[4:]
 OPEN, SPRING = 1.58, 7.95
 C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring court
@@ -42,8 +43,13 @@ C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring c
 SITES = {"school": dict(site="18", sheet=(54.40, 26.45), grid=(2939.15, -3984.9), turn=-102.67, level=1.90,
                         plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 42), (-7, 42)], street=[(-60, -13.5), (74, -13.5), (74, -4.5), (-60, -4.5)])}
 VIEWS = dict(
+    hero=dict(at=(58.4, 15.9, 1.85), to=(52.7, 8.6, 4.35), lens=28, day="1939-03-21", hour=9.6, sky="blue", focus=(4.0, 7.5)),
+    # The third classroom in the afternoon, when the sun comes in over the street: the whole room, and one copybook on its bench.
+    classroom=dict(at=(23.75, 9.85, 2.25), to=(18.6, 6.9, 1.75), lens=24, level=False, day="1939-03-21", hour=15.9, sky="blue"),
+    copybook=dict(at=(22.55, 8.42, 1.76), to=(21.30, 7.76, 1.46), lens=32, level=False, day="1939-03-21", hour=15.9, sky="blue", focus=(4.0, 1.02)),
     sea=dict(at=(84, 1, 1.75), to=(52, 15.5, 4.6), lens=28, day="1939-03-21", hour=16.5),
     street=dict(at=(66, -17, 1.75), to=(43, 10, 4.4), lens=28, day="1939-03-21", hour=16.5),
+    arcade=dict(at=(57.6, 3.2, 1.75), to=(52.2, 9.6, 4.0), lens=28, day="1939-03-21", hour=10.2, sky="blue"),
     portico=dict(at=(51.0, -0.4, 1.7), to=(51.0, 12, 2.9), lens=26, hour=16.25),
     close=dict(at=(50.6, 1.2, 1.6), to=(47.6, 5.2, 2.6), lens=45, hour=16.25),
     fan=dict(at=(58.6, 9.6, 1.65), to=(53.3, 17.2, 0.7), lens=28, hour=16.25),
@@ -63,12 +69,15 @@ def palette():
     return dict(
         wall=M.plaster("Wall white", "ece4d3"),
         inside=bright.wall("Interior white", bright.CEILING),
-        ochre=M.plaster("Ochre reveal", "deb878", dust=0.3),
-        trim=M.plaster("Oxide red coping", "7f3d2e", rough=0.75, dust=0),
-        stone=M.stone("Plinth limestone", "c9b795", "96866b"),
+        white=M.plaster("Frame white", "f3eee2", rough=0.8, dust=0.1),
+        # The finished school stands in even light in the photograph of the 1930s: ring, vaults and drum print alike, but the end wall of the
+        # portico gives back only half as much. That is the "alternation of white and cream" that Raspollini 2020 (p. 61) quotes.
+        ochre=M.plaster("Portico cream", "e5d3a9", dust=0.3),
+        trim=M.plaster("Cement coping", "a69f92", rough=0.8, dust=0),
+        stone=M.stone("Plinth limestone", "aba08c", "7e7565"),
         kerb=M.stone("Dressed stone", "d0c6b0", "b3a68c", rough=0.7),
         mortar=M.ground("Mortar", "a89c86", "8d816c", height=0.002),
-        joinery=M.paint("Blue joinery", "2f5a84"),
+        joinery=M.paint("Pale joinery", "b4baa8"),
         door=M.paint("White door", "e6e2d4", 0.34),
         iron=M.paint("Wrought iron", "1d2022", 0.45, 0.4),
         zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
@@ -129,31 +138,12 @@ def windows():
 
 def furnish(b, mats):
     """Classrooms fitted out for their stated use. The furniture itself is inferred."""
-    mats.update(dado=bright.oil("School dado", "b9c6bd"), line=M.paint("School dado line", "5d7a72", 0.4), oak=bright.veneer("Oak", "b08a5c", 0.36), board=M.paint("Blackboard", "1c2422", 0.75),
+    mats.update(dado=bright.oil("School dado", "b9c6bd"), line=M.paint("School dado line", "5d7a72", 0.4), oak=bright.veneer("Oak", "b08a5c", 0.36),
                 milk=bright.opal("Opal lamp"), brass=M.paint("Brass", "a88746", 0.3, 0.9))
     z = PT
 
-    def bench(x, y, wide=1.15):
-        for k in (0.05, wide - 0.05):
-            b.slab(Polygon([(x, y + k - 0.02), (x + 0.78, y + k - 0.02), (x + 0.78, y + k + 0.02), (x, y + k + 0.02)]), z, z + 0.05, "oak")
-            for at, top in ((0.08, 0.66), (0.46, 0.40), (0.74, 0.76)):
-                b.cube(x + at - 0.025, y + k - 0.02, z + 0.05, x + at + 0.025, y + k + 0.02, z + top, "oak")
-        b.cube(x - 0.02, y, z + 0.66, x + 0.36, y + wide, z + 0.69, "oak")
-        b.cube(x + 0.04, y + 0.03, z + 0.52, x + 0.32, y + wide - 0.03, z + 0.54, "oak")
-        b.cube(x + 0.40, y, z + 0.40, x + 0.70, y + wide, z + 0.43, "oak")
-        b.cube(x + 0.725, y, z + 0.52, x + 0.755, y + wide, z + 0.78, "oak")
-
     x = 2.60
     for part in (0.10, 0.40, 0.15, 0.40, 0):
-        for i in range(4):
-            for j in range(3):
-                bench(x + 2.05 + 1.12 * i, 5.55 + 1.52 * j)
-        b.cube(x + 0.012, 6.15, z + 0.85, x + 0.066, 9.35, z + 2.05, "board")
-        for e in ((6.10, z + 0.80, 9.40, z + 0.85), (6.10, z + 2.05, 9.40, z + 2.10)):
-            b.cube(x + 0.012, e[0], e[1], x + 0.09, e[2], e[3], "oak")
-        b.cube(x + 0.75, 7.0, z + 0.72, x + 1.40, 8.4, z + 0.76, "oak")
-        b.cube(x + 0.80, 7.06, z, x + 1.30, 7.42, z + 0.72, "oak")
-        b.cube(x + 0.80, 7.98, z, x + 1.30, 8.34, z + 0.72, "oak")
         # A washable painted dado, its line at the height of the window sills. Its colour is inferred.
         x0, x1 = x + (0.052 if x < 2.7 else 0.002), x + 6.998
         for lo, hi, mat, out in ((z, z + 1.36, "dado", 0.004), (z + 1.36, z + 1.385, "line", 0.006), (z, z + 0.10, "oak", 0.014)):
@@ -240,7 +230,7 @@ def hallway(b, iron, wood, floors):
 
 def upstairs(b, wood, mats):
     """First-floor walls from Tav. 2, and the oratory fitted out from the 1:20 altar sheet."""
-    mats.update(floorboard=M.boards("Predella boards"), walnut=M.boards("Walnut", hexa="6b4527", rough=0.34),
+    mats.update(floorboard=M.boards("Predella boards"), walnut=bright.veneer("Walnut", "76522f", 0.34), **{"walnut long": bright.veneer("Walnut, along the board", "76522f", 0.34, lying=True)},
                 silver=M.paint("White metal", "c9c8c4", 0.22, 1.0), icaro=M.paint("Icaro tile glaze", "2d5f86", 0.12),
                 icarus=M.paint("Icaro tile ground", "efe9da", 0.12), linen=M.plaster("Altar linen", "f3efe6", 0.95, 0.25, 0),
                 wax=M.paint("Candle wax", "f1e8cf", 0.4), brass=M.paint("Brass", "a88746", 0.3, 0.9))
@@ -307,17 +297,23 @@ def upstairs(b, wood, mats):
     panel = Polygon(side).buffer(0).difference(Polygon(flower.exterior))
     for row in range(3):
         for x0 in (40.02, 42.55):
-            y0, wide = 7.02 - 0.98 * row, 1.95
+            # Preserve the footprint [y0 - .80, y0 + .02]. Seat towards
+            # the altar (small y), kneeler behind the back (large y).
+            start, wide = 7.02 - 0.98 * row - 0.80, 1.95
             for x in (x0, x0 + wide):
-                run = Path.poly([(x, y0 + 0.02), (x, y0 - 0.98)])
+                run = Path.poly([(x, start), (x, start + 1.0)])
                 b.panel(run, affinity.translate(panel, 0, f), 0.016, -0.016, "walnut", "walnut", "walnut", "walnut")
-            b.cube(x0, y0 - 0.36, f + 0.41, x0 + wide, y0 + 0.02, f + 0.435, "walnut")
-            b.slab(box(x0, y0 - 0.79, x0 + wide, y0 - 0.595), f + 0.205, f + 0.232, "walnut")
-            seat = Path.poly([(x0, y0), (x0 + wide, y0)])
-            for lo, hi in ((0.50, 0.60), (0.66, 0.78)):
-                d = -(0.355 + 0.075 * (lo - 0.41) / 0.45)
-                b.profile(seat, [(-d * -1 - 0.0, f + lo), (d - 0.0, f + lo), (d - 0.02, f + hi), (d - 0.04, f + hi), (d - 0.022, f + lo)][1:], "walnut")
-            b.cube(x0 - 0.02, y0 - 0.565, f + 0.85, x0 + wide + 0.02, y0 - 0.38, f + 0.872, "walnut")
+            b.cube(x0 - .016, start + .02, f + .41, x0 + wide + .016, start + .32, f + .435, "walnut long")
+            # Every board uses the same stations as the two end panels.
+            # kit.Path runs along +x, so a positive station is negative depth.
+            seat = Path.poly([(x0, start), (x0 + wide, start)])
+            def board(points):
+                b.profile(seat, [(-station, f + h) for station, h in points], "walnut long")
+            board([(.790, .198), (.600, .228), (.600, .250), (.790, .220)])
+            for lo, hi in ((.50, .60), (.66, .78)):
+                a, c1 = (.320 + .070 * (z - .410) / .455 for z in (lo, hi))
+                board([(a + .026, lo), (a + .004, lo), (c1 + .004, hi), (c1 + .026, hi)])
+            board([(.565, .837), (.390, .862), (.390, .884), (.565, .859)])
     b.tube([(c, 5.9, top), (c, 5.9, f + 2.75)], 0.006, "brass", 6)
     b.turned(c, 5.9, [(0, f + 2.4)] + [(0.16 * sin(pi * k / 12), f + 2.56 - 0.16 * cos(pi * k / 12)) for k in range(1, 12)] + [(0.05, f + 2.73), (0, f + 2.74)], "milk", 28)
 
@@ -339,7 +335,7 @@ def build(key="school"):
     def window(path, s, z, w, h, leaves=2, rows=3, sill=True, hood=0.0, blind=0.0, head=None, d=-0.14, bars=1):
         casement(wood, panes, path, s, z, w, h, leaves, rows, d, head=head, bars=bars)
         if sill:
-            ledge(trims, path, s - w / 2 - 0.12, s + w / 2 + 0.12, z - 0.11, 0.13, 0.12, "ochre", into=0.14)
+            ledge(trims, path, s - w / 2 - 0.12, s + w / 2 + 0.12, z - 0.11, 0.13, 0.12, "white", into=0.14)
         if hood:
             ledge(trims, path, s - w / 2 - 0.18, s + w / 2 + 0.18, z + h + 0.0, hood, 0.17, "wall")
         if blind:
@@ -349,7 +345,7 @@ def build(key="school"):
     street = Path.poly([(2.20, 13.10), (2.20, 4.80), (38.65, 4.80)])
     row = [8.30 + r - 2.20 for r in windows()]
     lights = [c + k * 1.785 for c in row for k in (-1, 1)]
-    walls.wall(street, 0.45, 0, LOW - CAP, [rect(s, 2.25, 2.50, 1.40) for s in lights], reveal="ochre", back="inside")
+    walls.wall(street, 0.45, 0, LOW - CAP, [rect(s, 2.25, 2.50, 1.40) for s in lights], reveal="white", back="inside")
     drops = [0.0, 0.0, 0.35, 0.35, 0.0, 0.62, 0.0, 0.0, 0.35, 0.35]
     for s, drop in zip(lights, drops):
         window(street, s, 2.25, 2.50, 1.40, 4, 3, sill=False, blind=drop)
@@ -362,7 +358,7 @@ def build(key="school"):
 
     yard = Path.poly([(37.75, 13.10), (8.30, 13.10)])
     lights = [37.75 - (11.9 + 4.45 * k) for k in range(6)]
-    walls.wall(yard, 0.40, 0, LOW - CAP, [rect(s, 2.35, 2.80, 1.30) for s in lights], reveal="ochre", back="inside")
+    walls.wall(yard, 0.40, 0, LOW - CAP, [rect(s, 2.35, 2.80, 1.30) for s in lights], reveal="white", back="inside")
     for s in lights:
         window(yard, s, 2.35, 2.80, 1.30, 4, 3, hood=0.35)
     coping(trims, yard, 0.40, LOW - CAP, "trim")
@@ -371,7 +367,7 @@ def build(key="school"):
     lav = Path(("line", (8.30, 13.10), (8.30, 14.85)), ("line", (8.30, 14.85), (2.075, 14.85)),
                ("arc", (2.075, 12.775), 2.075, 90, 270))
     small = [1.75 + 1.2 + 1.35 * k for k in range(4)] + [1.75 + 6.225 + 2.075 * radians(a) for a in (35, 90, 145)]
-    walls.wall(lav, 0.40, 0, WC - CAP, [rect(s, 2.80, 0.95, 0.60) for s in small], reveal="ochre", back="inside")
+    walls.wall(lav, 0.40, 0, WC - CAP, [rect(s, 2.80, 0.95, 0.60) for s in small], reveal="white", back="inside")
     for s in small:
         window(lav, s, 2.80, 0.95, 0.60, 2, 2)
     coping(trims, lav, 0.40, WC - CAP, "trim")
@@ -385,26 +381,43 @@ def build(key="school"):
                  ("line", (50.00, 4.80), (50.00, 18.10)))
     a = front.at
     turn = lambda w: a[3] + radians(w - 180) * 2.45
-    apse = [turn(w) for w in (232, 270, 308)]
+    # The drum's windows from the plan (three lights between slim posts) and from the photograph of the finished school: a broad window
+    # of five lights in the middle, a narrow one on each side, one white frame round them and one sill under all.
+    apse = [(turn(270 - 57.6), 1.12, 2), (turn(270), 2.84, 5), (turn(270 + 57.6), 1.12, 2)]
     office = a[7] + 2.2
     back = lambda y: a[8] + y - 4.80
-    holes = [rect(s, 2.05, 1.10, 1.40) for s in apse] + [rect(office, 2.25, 2.60, 1.20)]
+    holes = [rect(s, 2.05, w, 1.40) for s, w, _ in apse] + [rect(office, 2.25, 2.60, 1.20)]
     holes += [rect(a[0] + 9.80 - 0.75, 2.05, 0.70, 1.70), rect(a[6] + 0.75, 2.05, 0.70, 1.70)]
     holes += [rect(back(y), 1.95, 1.30, 1.90) for y in WINDOWS] + [rect(back(ENTRY), PO, 1.30, 3.20)]
     holes += [arch(back(y), 6.60, 1.30, 1.30) for y in BAYS]
     holes += [disc(turn(270), 8.45, 0.72)]
     side = a[0] + 13.10 - 5.95
     holes += [rect(side, 7.20, 2.80, 1.10)]
-    walls.wall(front, 0.45, 0, MID - CAP, holes, reveal="ochre", back="inside")
-    for s in apse:
-        window(front, s, 2.05, 1.10, 1.40, 2, 3)
-    window(front, office, 2.25, 2.60, 1.20, 4, 3)
+    walls.wall(front, 0.45, 0, MID - CAP, holes, reveal="white", back="inside")
+    def surround(lights, wide=0.11):
+        """The raised white frame round one window or round a row of them."""
+        lights = [rect(*q) for q in lights]
+        whole = unary_union(lights).envelope.buffer(wide, join_style=2)
+        trims.panel(front, whole.difference(unary_union(lights)), 0.025, -0.02, "wall", "wall", "wall", "wall")
+
+    for s, w, n in apse:
+        casement(wood, panes, front, s, 2.05, w, 1.40, n, 3, -0.14)
+    surround([(s, 2.05, w, 1.40) for s, w, _ in apse])
+    ledge(trims, front, turn(270 - 77), turn(270 + 77), 1.90, 0.15, 0.13, "white", into=0.02)
+    window(front, office, 2.25, 2.60, 1.20, 4, 3, sill=False)
+    surround([(office, 2.25, 2.60, 1.20)])
+    ledge(trims, front, office - 1.52, office + 1.52, 2.09, 0.17, 0.14, "white", into=0.02)
+    # A framed plaque hung beside the portico. The photograph shows a small dark emblem on it that can't be read, so the field is left plain.
+    plaque = rect(office + 1.36, 3.62, 0.66, 0.86)
+    trims.panel(front, plaque, 0.035, -0.01, "kerb", "kerb", "kerb", "kerb")
+    trims.panel(front, plaque.buffer(-0.075, join_style=2), 0.040, 0.0, "white", "white", "white", "white")
     before = len(panes.m)
     casement(wood, panes, front, side, 7.20, 2.80, 1.10, 4, 2, -0.16)
     panes.m[before:] = [panes.slot("yellow")] * (len(panes.m) - before)
     ledge(trims, front, side - 1.52, side + 1.52, 7.09, 0.13, 0.12, "ochre", into=0.14)
-    window(front, a[0] + 9.05, 2.05, 0.70, 1.70, 1, 4)
-    window(front, a[6] + 0.75, 2.05, 0.70, 1.70, 1, 4)
+    for s in (a[0] + 9.05, a[6] + 0.75):
+        window(front, s, 2.05, 0.70, 1.70, 1, 4)
+        surround([(s, 2.05, 0.70, 1.70)], 0.08)
     for y in WINDOWS:
         window(front, back(y), 1.95, 1.30, 1.90, 2, 4)
     for y in BAYS:
@@ -413,11 +426,28 @@ def build(key="school"):
     trims.block(front, a[1], a[8], PT - 0.06, PT, 0.06, 0, "kerb")
 
     # A cross seen from both sides, with yellow glass between: "traforo croce visibile interno ed esterno".
-    s, z, r = turn(270), 8.45, 0.72
-    cross = unary_union([box(s - 0.09, z - r, s + 0.09, z + r), box(s - r, z - 0.09, s + r, z + 0.09)])
-    ringed = disc(s, z, r).difference(disc(s, z, r - 0.09))
-    walls.panel(front, unary_union([cross.intersection(disc(s, z, r)), ringed]), -0.02, -0.40, "ochre", "ochre", "ochre", "ochre")
+    s, z, r = turn(270), 8.43, 0.69
+    # Its form is in the photograph of the 1930s and, sharper, in an old colour print: a cross whose arms swell into round lobes, a slim
+    # point in each inner angle, a long lower arm that spreads at the foot, and a small disc under each side arm, against the ring.
+    leaf = lambda k: Polygon([(s + 0.08 * cos(k + 1.3), z + 0.08 * sin(k + 1.3)), (s + 0.22 * cos(k + 0.17), z + 0.22 * sin(k + 0.17)), (s + 0.37 * cos(k), z + 0.37 * sin(k)),
+                              (s + 0.22 * cos(k - 0.17), z + 0.22 * sin(k - 0.17)), (s + 0.08 * cos(k - 1.3), z + 0.08 * sin(k - 1.3))])
+    foot = [(0.10, 0.0), (0.10, -0.34), (0.125, -0.44), (0.175, -0.53), (0.26, -0.62), (0.32, -0.72)]
+    cross = unary_union([box(s - 0.10, z, s + 0.10, z + 0.45), box(s - 0.45, z - 0.10, s + 0.45, z + 0.10), Polygon([(s + a, z + c) for a, c in foot] + [(s - a, z + c) for a, c in reversed(foot)]),
+                         disc(s, z + 0.455, 0.178), disc(s - 0.448, z, 0.188), disc(s + 0.448, z, 0.188)] + [leaf(pi / 4 + pi / 2 * k) for k in range(4)])
+    cross = unary_union([cross.buffer(-0.012).buffer(0.024).buffer(-0.012), disc(s - 0.39, z - 0.375, 0.118), disc(s + 0.39, z - 0.375, 0.118)])
+    ringed = disc(s, z, r).difference(disc(s, z, r - 0.045))
+    walls.panel(front, unary_union([cross.intersection(disc(s, z, r)), ringed]), -0.07, -0.38, "ochre", "ochre", "ochre", "ochre")
     panes.panel(front, disc(s, z, r - 0.05), -0.20, -0.215, "yellow", "yellow", "yellow", "yellow")
+
+    # An iron cross over the drum. Two bent bars climb the wall, step out round the coping and hold it from in front.
+    top = MID
+    for k in (-1, 1):
+        rise = [(top - 0.52, -0.02), (top - 0.52, 0.030), (top - 0.49, 0.055), (top - 0.38, 0.135), (top - 0.32, 0.160), (top - 0.08, 0.165), (top + 0.36, 0.165), (top + 0.40, 0.145), (top + 0.40, -0.14)]
+        iron.tube([front.map(s + k * 0.15, q, e) for q, e in rise], 0.021, "iron", 10)
+    iron.tube([front.map(s - 0.17, top + 0.40, -0.14), front.map(s + 0.17, top + 0.40, -0.14)], 0.013, "iron", 8)
+    iron.tube([front.map(s, top - 0.02, -0.14), front.map(s, top + 1.46, -0.14)], 0.021, "iron", 12)
+    iron.tube([front.map(s, top + 0.55, -0.14), front.map(s, top + 0.62, -0.14)], 0.036, "iron", 14)
+    iron.tube([front.map(s - 0.325, top + 1.12, -0.14), front.map(s + 0.325, top + 1.12, -0.14)], 0.021, "iron", 12)
 
     # Glazed doors. The 1:10 sheet draws one iron grille to each leaf. A photograph of the doors as built shows six low
     # panes one above another, each with a bar that ends in two loops, and four small lights to each leaf overhead.
@@ -451,7 +481,7 @@ def build(key="school"):
 
     # Upper parts that stand on the ring court.
     upper = Path.poly([(50.00, 18.10), (48.55, 18.10), (48.55, 22.00), (43.65, 22.00)])
-    walls.wall(upper, 0.40, 4.70, MID - CAP, [rect(3.3, IP, 0.90, 2.30), rect(7.2, 6.70, 1.40, 1.20)], reveal="ochre", back="inside", ends=(0.45, 0))
+    walls.wall(upper, 0.40, 4.70, MID - CAP, [rect(3.3, IP, 0.90, 2.30), rect(7.2, 6.70, 1.40, 1.20)], reveal="white", back="inside", ends=(0.45, 0))
     window(upper, 7.2, 6.70, 1.40, 1.20, 2, 3)
     casement(wood, panes, upper, 3.3, IP, 0.90, 2.30, 1, 5, mat="door")
     brow = Path(*[p for p, _ in front.parts], ("line", (50.00, 18.10), (48.55, 18.10)),
@@ -465,7 +495,7 @@ def build(key="school"):
     first = [(28.1, 2.40), (24.45, 3.80), (21.1, 1.40), (16.2, 2.80)]
     holes = [rect(at(y), 2.25, w, 1.40) for y, w in ground] + [rect(at(y), 7.00, w, 1.20) for y, w in first]
     holes += [rect(at(15.2), PT, 1.70, 3.20)]
-    walls.wall(west, 0.45, 0, HIGH - CAP, holes, reveal="ochre", back="inside")
+    walls.wall(west, 0.45, 0, HIGH - CAP, holes, reveal="white", back="inside")
     for y, w in ground:
         window(west, at(y), 2.25, w, 1.40, 4 if w > 2 else 2, 3, blind=0.35 if w > 3 else 0)
     for y, w in first:
@@ -476,27 +506,30 @@ def build(key="school"):
                  ("line", (36.10, 30.30), (37.75, 30.30)))
     bend = lambda w: 1.65 + radians(w - 90) * 2.25
     holes = [rect(bend(w), z, 1.10, h) for w in (125, 215) for z, h in ((2.55, 0.90), (7.30, 0.90))]
-    walls.wall(tower, 0.40, 0, HIGH - CAP, holes, reveal="ochre", back="inside")
+    walls.wall(tower, 0.40, 0, HIGH - CAP, holes, reveal="white", back="inside")
     for w in (125, 215):
         window(tower, bend(w), 2.55, 1.10, 0.90, 2, 2)
         window(tower, bend(w), 7.30, 1.10, 0.90, 2, 2)
     ashlar(plinth, tower, 0, PT - 0.06, "stone", 8, swell=0.022)
     north = Path.poly([(43.65, 34.80), (37.75, 34.80)])
-    walls.wall(north, 0.45, 0, HIGH - CAP, [rect(3.1, 2.25, 4.00, 1.30), rect(3.1, 7.00, 2.40, 1.20)], reveal="ochre", back="inside", ends=(0.45, 0))
+    walls.wall(north, 0.45, 0, HIGH - CAP, [rect(3.1, 2.25, 4.00, 1.30), rect(3.1, 7.00, 2.40, 1.20)], reveal="white", back="inside", ends=(0.45, 0))
     window(north, 3.1, 2.25, 4.00, 1.30, 5, 3, hood=0.35)
     window(north, 3.1, 7.00, 2.40, 1.20, 3, 3)
-    sea = Path.poly([(43.65, 13.10), (43.65, 34.80)])
-    y0 = lambda y: y - 13.10
-    walls.wall(sea, 0.45, 9.40, HIGH - CAP, back="inside")
+    # The raised block. Tav. 6 carries its left edge down at y 13.10 and its corner at 18.10, and the photograph of the finished school puts
+    # that corner at x 50.0: so the block stands over the atrium, flush with the wall of the portico, and only behind it falls back to
+    # the dormitory. The lower coping runs on across its face.
+    crest_ = Path.poly([(37.75, 13.10), (50.00, 13.10), (50.00, 18.10), (43.65, 18.10), (43.65, 34.80)])
+    walls.wall(crest_, 0.45, MID - 0.01, HIGH - CAP, back="inside", ends=(0.45, 0.45))
+    walls.wall(Path.poly([(37.75, 13.10), (49.55, 13.10)]), 0.45, 9.40, MID - 0.01, back="inside", ends=(0.45, 0))
+    walls.wall(Path.poly([(49.60, 18.10), (43.65, 18.10), (43.65, 34.80)]), 0.45, 9.40, MID - 0.01, back="inside", ends=(0, 0.45))
     lower = Path.poly([(43.65, 22.00), (43.65, 34.80)])
     y1 = lambda y: y - 22.00
-    walls.wall(lower, 0.45, 4.70, 9.40, [rect(y1(28.2), IP + 1.50, 6.40, 1.20), rect(y1(33.1), IP, 0.90, 2.30)], reveal="ochre", back="inside")
+    walls.wall(lower, 0.45, 4.70, 9.40, [rect(y1(28.2), IP + 1.50, 6.40, 1.20), rect(y1(33.1), IP, 0.90, 2.30)], reveal="white", back="inside")
     window(lower, y1(28.2), IP + 1.50, 6.40, 1.20, LIGHTS, 3, hood=0.45)
     casement(wood, panes, lower, y1(33.1), IP, 0.90, 2.30, 1, 5, mat="door")
-    step = Path.poly([(37.75, 13.10), (43.65, 13.10)])
-    walls.wall(step, 0.45, 9.40, HIGH - CAP, back="inside", ends=(0.45, 0.45))
-    crown = Path(("line", (37.75, 30.30), (37.75, 13.10)), ("line", (37.75, 13.10), (43.65, 13.10)),
-                 ("line", (43.65, 13.10), (43.65, 34.80)), ("line", (43.65, 34.80), (36.10, 34.80)),
+    crown = Path(("line", (37.75, 30.30), (37.75, 13.10)), ("line", (37.75, 13.10), (50.00, 13.10)),
+                 ("line", (50.00, 13.10), (50.00, 18.10)), ("line", (50.00, 18.10), (43.65, 18.10)),
+                 ("line", (43.65, 18.10), (43.65, 34.80)), ("line", (43.65, 34.80), (36.10, 34.80)),
                  ("arc", (36.10, 32.55), 2.25, 90, 270), ("line", (36.10, 30.30), (37.75, 30.30)), closed=True)
     coping(trims, crown, 0.45, HIGH - CAP, "trim")
 
@@ -510,7 +543,16 @@ def build(key="school"):
             crest.append((y - 4.80 + wide * cos(u), SPRING + 1.24 * sin(u)))
     outline = Polygon([(0, 0)] + crest + [(13.30, 0)]).buffer(0)
     opening = [arch(y - 4.80, PO, OPEN, SPRING - PO) for y in BAYS]
-    walls.panel(pier, outline.difference(unary_union(opening)), 0, -0.90, "wall", "ochre", "ochre", "wall")
+    walls.panel(pier, outline.difference(unary_union(opening)), 0, -0.90, "wall", "ochre", "wall", "wall")
+
+    def bead(path, s, z, w, spring, d, inwards=-1, r=0.028):
+        """The half-round bead on the edge of an arch. It stops a hand above the floor. In the print of about 1937 it is as dark as the copings."""
+        q, e = w / 2 + 0.019, d + inwards * 0.019
+        pts = [path.map(s - q, z + 0.12, e), path.map(s - q, z + spring, e)] + [path.map(s + q * cos(pi - pi * k / 32), z + spring + q * sin(pi * k / 32), e) for k in range(1, 32)]
+        trims.tube(pts + [path.map(s + q, z + spring, e), path.map(s + q, z + 0.12, e)], r, "trim", 12)
+
+    for y in BAYS:
+        bead(pier, y - 4.80, PO, OPEN, SPRING - PO, 0)
     above = outline.intersection(box(0, 6.20, 14, 12))
     walls.panel(pier, above.difference(unary_union(opening)), -0.90, -2.90, "wall", "ochre", "ochre", "wall")
     # Photographs of the 1930s show the rims in the wall colour under a thin dark coping,
@@ -525,20 +567,26 @@ def build(key="school"):
     for y in [b + 1.24 for b in BAYS[:4]]:
         fin = Path.poly([(50.00, y - 0.45), (52.00, y - 0.45)])
         walls.wall(fin, 0.90, PO, 6.20, [arch(1.0, PO, 1.76, 4.50)], face="ochre", reveal="ochre")
+        bead(fin, 1.0, PO, 1.76, 4.50, 0)
+        bead(fin, 1.0, PO, 1.76, 4.50, -0.90, 1)
     ends = Path.poly([(50.00, 4.80), (52.00, 4.80)])
     walls.wall(ends, 0.90, 0, 6.20, [arch(1.0, PO, 1.90, 4.45)], back="ochre", reveal="ochre")
+    bead(ends, 1.0, PO, 1.90, 4.45, 0.004)
+    bead(ends, 1.0, PO, 1.90, 4.45, -0.90, 1)
+    skin = Path.poly([(50.00, 4.80), (52.90, 4.80)])
+    walls.panel(skin, box(0.002, PT, 2.898, SPRING).difference(arch(1.0, PO, 1.90, 4.45)), 0.004, -0.004, "ochre", "ochre", "ochre", "ochre")
     far = Path.poly([(50.00, 17.20), (52.00, 17.20)])
     walls.wall(far, 0.90, PO, 6.20, [rect(1.0, PO, 1.30, 3.20)], face="ochre", back="inside", reveal="ochre")
     portal(far, 1.0, PO, 1.30, 3.20)
     ashlar(plinth, pier, 0, PO - 0.05, "stone", 9, swell=0.022)
     trims.block(pier, 0, 13.30, PO - 0.05, PO, 0.05, 0, "kerb")
-    for y in BAYS[:3]:
+    # Rails in four of the arches: three bars between posts, 0.90 m high, as in the same print.
+    for y in BAYS[:4]:
         s = y - 4.80
-        for z in (0.72, 1.62):
-            iron.tube([pier.map(s - OPEN / 2, z, -0.30), pier.map(s + OPEN / 2, z, -0.30)], 0.014, "iron")
-        for k in range(11):
-            u = s - OPEN / 2 + OPEN * (k + 0.5) / 11
-            iron.tube([pier.map(u, 0.72, -0.30), pier.map(u, 1.62, -0.30)], 0.007, "iron", 6)
+        for z in (PO + 0.27, PO + 0.585, PO + 0.90):
+            iron.tube([pier.map(s - OPEN / 2 - 0.02, z, -0.30), pier.map(s + OPEN / 2 + 0.02, z, -0.30)], 0.013, "iron", 10)
+        for u in (s - OPEN / 2 + 0.07, s, s + OPEN / 2 - 0.07):
+            iron.tube([pier.map(u, PO - 0.01, -0.30), pier.map(u, PO + 0.90, -0.30)], 0.015, "iron", 10)
 
     # Ring court.
     c, r = C, R
@@ -589,7 +637,7 @@ def build(key="school"):
     for x, y, turn in ((44.55, 25.2, 1.45), (44.60, 25.95, 1.66), (44.52, 27.5, 1.50), (44.66, 28.2, 1.75), (45.5, 26.7, -1.35)):
         shops.chair(st, x, y, turn)
     shops.table(st, 44.95, 26.75)
-    mats.setdefault("marble", bright.marble("School table marble"))
+    mats.setdefault("marble", M.marble("School table marble", ("eae8e2",), 0.12, keep=0.8, wear=0.2))
     st.make("Portico chairs", mats, group)
     floors.slab(ringroof, 4.65, 4.90, "terrace", under="inside")
     raised = box(43.65, 22.00, 48.95, 31.30)
@@ -630,6 +678,7 @@ def build(key="school"):
     floors.slab(northrange.difference(middle), 0.50, PT, "hall")
     floors.slab(northrange.difference(middle), 5.25, IP, "hall", under="inside")
     floors.slab(northrange, 10.00, 10.25, "roof", under="inside")
+    floors.slab(box(43.3, 13.35, 49.75, 17.85), 10.00, 10.25, "roof", under="inside")
     porch = box(49.9, 4.83, 52.87, 17.9)
     floors.slab(porch, 0.45, PO - 0.003, "portico")
     bright.basket(floors.slab, porch, PO + 0.004, "portico", "step", origin=(49.98, 4.83), thick=0.007)
@@ -665,23 +714,25 @@ def build(key="school"):
 
     furnish(inner, mats)
 
-    # Tav. 6: a cast socket 1.4 m tall on the face of the high parapet, the pole 5 m above it.
-    # The finial is seen edge-on above the apse. Its breadth is inferred.
-    x = 43.45
-    iron.tube([(x, STAFF_Y, HIGH - 0.5), (x, STAFF_Y, 15.95)], 0.035, "door", 10)
-    iron.turned(x, STAFF_Y, [(0, 15.90), (0.07, 15.96), (0, 16.06)], "iron", 16)
-    iron.turned(x, STAFF_Y, [(0, HIGH), (0.13, HIGH), (0.13, HIGH + 0.08), (0.085, HIGH + 0.12), (0.075, HIGH + 0.95), (0.10, HIGH + 0.99), (0.10, HIGH + 1.05),
-                             (0.07, HIGH + 1.10), (0.085, HIGH + 1.36), (0.036, HIGH + 1.40), (0, HIGH + 1.40)], "iron", 24)
-    trims.cube(41.92, 0.02, MID, 42.28, 0.38, MID + 0.15, "wall")
-    trims.cube(41.98, 0.08, MID + 0.15, 42.22, 0.32, MID + 0.32, "wall")
-    iron.cube(42.07, 0.17, MID + 0.32, 42.13, 0.23, MID + 1.85, "iron")
-    iron.cube(41.70, 0.17, MID + 1.32, 42.50, 0.23, MID + 1.39, "iron")
+    # The flagstaff. Tav. 6 clamps a cast socket to the face of the high parapet between the last two arches, its foot below the coping and
+    # its collar a metre above. The photograph gives the same collar (12.0) and a head at about 15.2 m, a little lower than the sheet's 16.
+    x = STAFF_X
+    iron.tube([(x, STAFF_Y, HIGH + 0.9), (x, STAFF_Y, 15.20)], 0.030, "door", 10)
+    iron.turned(x, STAFF_Y, [(0, 15.17), (0.06, 15.22), (0, 15.30)], "iron", 16)
+    iron.turned(x, STAFF_Y, [(0, HIGH - 0.58), (0.02, HIGH - 0.55), (0.035, HIGH - 0.42), (0.085, HIGH - 0.34), (0.095, HIGH - 0.10), (0.095, HIGH + 0.10), (0.080, HIGH + 0.14),
+                             (0.070, HIGH + 0.88), (0.10, HIGH + 0.92), (0.10, HIGH + 0.99), (0.062, HIGH + 1.03), (0.078, HIGH + 1.28), (0.034, HIGH + 1.34), (0, HIGH + 1.34)], "iron", 24)
+    for z in (HIGH - 0.26, HIGH + 0.04):
+        iron.cube(49.96, STAFF_Y - 0.13, z - 0.03, x + 0.02, STAFF_Y + 0.13, z + 0.03, "iron")
 
     upstairs(inner, wood, mats)
     mats.update(band=M.terrazzo("Dark terrazzo", "4d4238", ["2f2a26", "8d8475", "6b4a3a"]), rail=M.paint("Stair rail", "5b3a26", 0.3))
 
     objects = [b.make(mats) for b in (walls, trims, plinth, wood, panes, iron, floors, inner)]
     arredi.school(group, PT)
+    x = 2.60
+    for n, part in enumerate((0.10, 0.40, 0.15, 0.40, 0)):         # five classrooms, twelve benches for two in each
+        scuola.classroom(group, PT, (x + (0.057 if n == 0 else 0.007), 7.75), [(x + 2.43 + 1.12 * i, 6.125 + 1.52 * j) for i in range(4) for j in range(3)], seed=n)
+        x += 7.0 + part
     return group, mats, objects
 
 

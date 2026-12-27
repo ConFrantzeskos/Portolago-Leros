@@ -9,6 +9,9 @@ Each Italian building of Portolago has its own file here. It is written in Pytho
 | `unbuilt.py` | The hall of the Balilla, the officers' club with its paper extension, the ginnasio that was never built and the airmen's buildings |
 | `kit.py` | Walls, openings, stairs, roofs and joinery shared by them all |
 | `materials.py`, `gum.py`, `fetch.py`, `quilt.py` | Lime render, stone, brick, glass and ground; the eucalyptus; the scans they are made from, with their licences; wide sheets of masonry out of small scans |
+| `standards/` | **Read `standards/README.md` before anything else.** What is fixed, and what every picture, building, plant, street and room is held to |
+| `lightcheck.py` | Holds a picture's light and colour against genuine photographs of the same hour |
+| `litter.py` | The odd leaf that the wind has trapped in the angle of a kerb or at the foot of a wall near a tree; the open ground is bare |
 | `phrygana.py`, `mastic.py` | What the hills carry: cushions of thorny burnet, thyme and spiny spurge, and the darker mastic, made leaf by leaf |
 | `veil.py` | The air between the camera and everything solid, in the colour of the sky that is set |
 | `labels.py` | Printed labels for the goods in the shops, drawn here in two or three flat inks, with no maker's name |

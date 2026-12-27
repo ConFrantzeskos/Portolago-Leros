@@ -360,8 +360,9 @@ def cement(name="Cement", hexa="bdb3a0", dark="8f8573", scale=1.0):
     return pick(name, make)
 
 
-def canvas(name, hexa="d9cdb2", stripe=None, pitch=0.16):
-    """Woven cotton duck: matt, lit through from behind, bleached along the folds. The stripes run down it, spaced along x."""
+def canvas(name, hexa="d9cdb2", stripe=None, pitch=0.16, laid=False):
+    """Woven cotton duck: matt, lit through from behind, bleached along the folds. The stripes run down it, spaced along x. laid: spaced along the cloth itself, which
+    the mesh gives in its attribute of that name, so that they keep their width where the cloth turns down."""
     def make(full):
         t = M.Tree(full)
         at = t.place()
@@ -371,6 +372,9 @@ def canvas(name, hexa="d9cdb2", stripe=None, pitch=0.16):
         if stripe:
             w = t.add("ShaderNodeMath", operation="PINGPONG")
             w.inputs[1].default_value = pitch
+            if laid:
+                own, part = t.add("ShaderNodeAttribute", attribute_name="laid"), t.add("ShaderNodeSeparateXYZ")
+                t.link(own, part.inputs[0], "Vector")
             t.link(part, w.inputs[0], "X")
             c = t.mix(c, M.srgb(stripe), t.ramp(w.outputs[0], pitch / 2 - 0.002, pitch / 2 + 0.002))
         n, f = t.noise(at, 1.6, 6, 0.65), t.noise(at, 220, 3, 0.6)
@@ -1578,7 +1582,7 @@ def cafe_table(chairs=3, colour="8c7656", seed=1, cloth=False):
     """A round marble café table on an iron foot, with chairs of bent steel tube and woven cane, of the Rationalist kind."""
     rnd = random.Random(seed)
     k = Kit()
-    tube, dark, top = metal("Bent tube", "c4c0b6", 0.20, 0.20), iron("Café iron", "2e302e", 0.3), pick("Café marble", lambda f: M.surface(f, "marble_01", "dedad0", 0.7, 0.05, 0.0005, rough=0.22))
+    tube, dark, top = metal("Bent tube", "c4c0b6", 0.20, 0.20), iron("Café iron", "2e302e", 0.3), pick("Café marble", lambda f: M.marble(f, ("dedad0",), 0.16, keep=0.85, wear=0.2))
     k.turned([(0, 0.722), (0.315, 0.722), (0.325, 0.730), (0.325, 0.742), (0.318, 0.750), (0, 0.750)], top, n=56)
     k.turned([(0.321, 0.720), (0.332, 0.722), (0.332, 0.742), (0.326, 0.744)], tube, n=56)
     k.turned([(0, 0), (0.215, 0.0), (0.220, 0.012), (0.205, 0.024), (0.060, 0.046), (0.034, 0.075), (0.026, 0.12), (0.026, 0.690), (0.040, 0.705), (0.150, 0.722), (0, 0.722)], dark, n=36)

@@ -115,7 +115,7 @@ FILM = [
     # Before ------------------------------------------------------------------------------------------------------------
     dict(shot="lago-01", site="grid", seconds=12, keys=[(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)], hour=5.0, sky="dusk", trim=[-3.0, -0.2], sea=0.006, warmth=-0.5, count=1,
          text=[(3.5, 11, "Lakki is a town on the Greek island of Leros. Its bay is so nearly closed to the sea that it looks like a lake.", "F01")]),
-    dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="clear low", warmth=0.7, trim=0.2, scene="marsh", count=1,
+    dict(shot="lago-02", join=1.5, site="grid", seconds=11, keys=[(0, (2960, -4330, 2.2), (2990, -4338, 3.0), 28)], hour=6.3, sky="marsh", warmth=0.7, trim=0.2, scene="marsh", count=1,
          text=[(1.5, 8.5, "Before the town was built, the land behind the bay was marshy. In winter much of it lay under water.", "F02")]),
     dict(shot="lago-03", join=1.0, site="grid", seconds=8, keys=[(0, (2906.6, -3924.6, 4.2), (2905.39, -3919.75, 12.86), 20), (4, (2906.6, -3924.6, 4.2), (2903.32, -3916.88, 9.65), 20), (8, (2906.6, -3924.6, 4.2), (2901.37, -3916.22, 5.76), 20)], hour=8.6, sky="clear", trim=0.45, level=False, count=4,
          text=[(1, 7.5, "Italy took Leros in 1912 and later built a naval base here. Eucalyptus trees were planted to dry the ground.", "F03 F05")]),
@@ -172,7 +172,7 @@ FILM = [
     dict(shot="lago-21", site="barracks", seconds=5, keys=[(0, (-2.75, 2.35, 13.0), (-10.2, 5.2, 12.55), 22), (5, (-3.35, 2.40, 13.0), (-10.8, 5.2, 12.55), 22)], hour=9.6, sky="clear", trim=0.5, warmth=-1.0, count=3),
     dict(shot="lago-22", join=1.0, site="grid", seconds=18, keys=[(0, (2783, -3933.0, 3.0), (2777, -3951, 3.0), 62), (18, (2757, -3929.0, 3.0), (2750, -3947, 3.0), 62)], hour=17.6, sky="clear low", trim=0.1, sea=0.010, count=10, cast=procession(),
          text=[(2, 10, "Before the Italians came, there was only a small village here and no road along the shore. This promenade was part of the new town.", "F97")]),
-    dict(shot="lago-23", site="grid", seconds=6, keys=[(0, (2797.5, -3947.6, 2.75), (2782, -3946.4, 2.65), 85), (6, (2796.9, -3947.6, 2.75), (2781.4, -3946.4, 2.65), 85)], hour=17.7, sky="clear low", trim=0.55, sea=0.010, count=2, cast=[dict(who="she", take="40_12", hold=True, face=210, path=[quay(2783.5, 1.2)])]),
+    dict(shot="lago-23", site="grid", seconds=6, keys=[(0, (2797.5, -3947.6, 2.75), (2782, -3946.4, 2.65), 85), (6, (2796.9, -3947.6, 2.75), (2781.4, -3946.4, 2.65), 85)], hour=17.7, sky="clear low", trim=0.25, sea=0.010, count=2, cast=[dict(who="she", take="40_12", hold=True, face=210, path=[quay(2783.5, 1.2)])]),
     dict(shot="lago-24", site="cinema", seconds=9, keys=[(0, (-17.6, 58.6, 1.2), (-7.4, 37.0, 5.2), 25), (9, (-16.6, 57.0, 1.2), (-7.4, 37.0, 5.2), 25)], hour=18.75, sky="dusk", lamps=2.2, wet=1.0, trim=0.7, count=5, cast=[],
          text=[(1, 7.5, "The cinema opened in October 1938, with a speech by the governor from the balcony of the hotel.", "F29")]),
     dict(shot="lago-25", join=1.0, site="market", seconds=7, keys=[(0, (-30.0, -20.0, 1.6), (-20.0, -9.0, 3.6), 30), (7, (-29.6, -20.0, 1.6), (-19.6, -9.0, 3.6), 30)], hour=18.55, sky="dusk", lamps=2.2, wet=1.0, trim=-0.1, count=3, cast=[dict(who="evening", take=W3, path=[(-21, -15.5), (-26.0, -12.0)]), dict(who="she", take="16_31", path=[(-20.6, -14.8), (-25.6, -11.3)], start=.5)]),
