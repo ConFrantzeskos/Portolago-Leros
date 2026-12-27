@@ -25,14 +25,41 @@ acts.forEach((act, a) => {
 position.max = duration
 byId('total').textContent = clock(duration)
 const preload = new Image()
+const chart = PortolagoChart.create(byId('passage'))
+let lastLook = -1
+function passage(shot, frame) {
+  const f = Math.min(1, (frame-shot.start)/(shot.frames-1))
+  chart.seek(f)
+  byId('plate').href = new URL('index.html?t='+f.toFixed(5),PortolagoChart.root).href
+  const index = PortolagoChart.look(f)
+  if (index===lastLook) return
+  lastLook=index
+  const [heading,text] = PortolagoChart.scenes[index]
+  byId('day').textContent = 'Leros  ·  1938'
+  byId('title').textContent = heading
+  byId('meta').textContent = 'Chart  ·  '+(index+1)+' of 3  ·  '+(shot.frames/24)+' s'
+  byId('move').textContent = text
+  byId('gap').textContent = [
+    'Sea lanes are indicative. The Dardanelles open the way to the Black Sea. Port Said is at the mouth of the Suez Canal.',
+    'The nearest Turkish coast lies 34 km from the bay.',
+    'The entrance is about 420 m across. Watch the spit just off the southern head.',
+  ][index]
+}
 function paint(frame) {
   const i = cuts.findIndex(c => frame < c.start + c.frames)
   const index = i < 0 ? cuts.length - 1 : i
   position.value = frame
   byId('now').textContent = clock(frame)
-  if (index === current) return
+  if (index === current) {
+    if (cuts[index].chart) passage(cuts[index], frame)
+    return
+  }
   current = index
   const shot = cuts[index], act = acts[shot.a]
+  lastLook = -1
+  byId('passage').hidden = !shot.chart
+  byId('frame').hidden = !!shot.chart
+  byId('plate').title = shot.chart ? 'Open this view on the chart' : 'Open the model study'
   choose.value = index
   byId('marker').href = '#' + (index + 1)
   byId('marker').textContent = 'Shot ' + two(index + 1) + ' ↗'
@@ -45,6 +72,7 @@ function paint(frame) {
   byId('move').textContent = shot.move
   byId('sound').textContent = shot.sound
   byId('gap').textContent = shot.gap ? 'Study only  ·  ' + shot.gap : ''
+  if (shot.chart) passage(shot, frame)
   if (cuts[index+1]) preload.src = cuts[index+1].src
 }
 function tick() {

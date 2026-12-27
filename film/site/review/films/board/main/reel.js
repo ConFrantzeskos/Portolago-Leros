@@ -11,36 +11,37 @@ function shot(seconds, file, lens, eye, hour, title, move, sound, gap = '') {
 }
 
 act('I', 'A swamp', 'Leros  ·  Before the town')
-shot(11, 'centre/shallows', 48, '11 cm over water', '07:27', 'A piece of sky',
+shot(10, 'centre/shallows', 48, '11 cm over water', '07:27', 'A piece of sky',
   'Float so low that the only sky we see at first is caught between two stems in the water. Let the dark take more than half the frame.',
   'Two thicknesses of reed rubbing together. Water just under our ear.')
-shot(9, 'centre/reeds', 40, '29 cm', '07:27', 'Against the light',
+shot(8, 'centre/reeds', 40, '29 cm', '07:27', 'Against the light',
   'Rise a hand’s breadth. A gust passes through the whole bed. Let one heavy head take its time coming back.',
   'The gust moves away from us. One gull, a long way off.')
-shot(11, 'sunday/jaws', 35, '1.52 m', '07:21', 'A lake big enough for a fleet',
-  'Go out to the headland. Ease sideways until the hills overlap and the last strip of open sea disappears.',
-  'The wind blows straight past us now. No town behind us.',
-  'Check the overlap on the ground. The cape still needs its surface.')
-shot(12, '@story-reeds', 28, '2.20 m', '07:35', 'Our Lady of the Lake',
+shot(26, 'sunday/jaws', 35, 'From above', '1938', 'Where is Leros?',
+  'Follow the sea lanes into the Dodecanese. The bay closes round us. Hold the narrow way in.',
+  'Carry the wind from the reeds over the chart. A single long breath of water on the quay takes us back to the pools.',
+  'The town comparison waits for verified building positions.')
+acts[0].shots.at(-1).chart = true
+shot(10, '@story-reeds', 28, '2.20 m', '07:35', 'Our Lady of the Lake',
   'Come back over the pools. Find the few houses on the hill, the villas of Lerian families back from Egypt, then Panagia Limniotissa at the water’s edge.',
   'Rushes brushing the underside of the boat. A dog answers another across the flats.',
   'Wet ground only. Locate the villas and chapel before aiming the glide.')
-shot(10, '@story-gum', 20, '1.40 m', '07:41', 'The thirsty trees',
+shot(8, '@story-gum', 20, '1.40 m', '07:41', 'The thirsty trees',
   'Start tight on the white bark. Follow the first saplings Italy planted to drain the marsh up into the air. Lose a leaf in the sun.',
   'A higher, much drier rattle takes over from the reeds.',
   'Use the leaves. This mature avenue and its houses belong to the next act.')
-shot(9, '@story-lepida', 40, '2.00 m', '07:44', 'The first engine',
+shot(7, '@story-lepida', 40, '2.00 m', '07:44', 'The first engine',
   'Come off the leaves onto a pale wing. Let the flying boat overtake us on its way to Lepida.',
   'Propellers come back from the enclosed hills. The sudden long tear of spray.',
   'The aeroplane is a mark for scale. Its turn needs a flight test.')
-shot(8, 'sunday/inlet', 80, '1.55 m', '07:33', 'Lepida',
+shot(6, 'sunday/inlet', 80, '1.55 m', '07:33', 'Lepida',
   'Let the little hull run into the shadow of the great steel hangars. Stay on the slipways as the wash reaches them.',
   'A second, deeper engine behind the first. Water runs off the concrete.')
-shot(8, '@barracks-front', 35, '1.60 m', '07:45', 'The opposite shore',
+shot(7, '@barracks-front', 35, '1.60 m', '07:45', 'The opposite shore',
   'Track the stone wall at Gonià to the sailors’ barracks. Hold the far end of the line, where the basin opens out.',
   'Boots keep a brisk time on the other side of the wall.',
   'Keep the headquarters out until the pale finish is checked.')
-shot(8, '@story-reeds', 48, '32 cm', '07:47', 'The first straight line',
+shot(7, '@story-reeds', 48, '32 cm', '07:47', 'The first straight line',
   'Pick out a survey peg among the stems. Find another, and a third. As the string pulls taut it drives the water off in beads.',
   'Three blows, nearer each time. A wet cord twangs against wood.',
   'Peg, cord and half-drained flats needed. This is the ground before staking.')
@@ -48,17 +49,17 @@ shot(7, '@story-above', 35, '58 m', '07:48', '20 January 1934',
   'Follow the sea wall on Lago’s plan for Portolago. A naval town for Italy’s empire. Turn inland on a curve wide enough to carry the breeze.',
   'Paper lifting in the draught. Stone dragged against stone.',
   'This later town is a map of the move. Insert the cleared 1934 sheet here.')
-shot(6, 'sunday/ledge', 28, '14 cm over stone', '07:50', 'The line takes a wave',
+shot(5, 'sunday/ledge', 28, '14 cm over stone', '07:50', 'The line takes a wave',
   'Cut from the white line on paper to the pale coping. Look over it as the first wave flattens against the masonry.',
   'A hollow smack. Little stones rushing back.',
   'The step below this mark is needed to see the water strike.')
 shot(5, 'centre/reeds', 40, '29 cm', '07:51', 'When the wind drops',
   'Find the one stem still moving after the others stop. Keep its tip just to the left of centre.',
   'Just enough quiet to hear water knocking against the stem.')
-shot(8, 'raising/shadow', 37, '13 cm', '07:51', 'The plumb line',
+shot(7, 'raising/shadow', 37, '13 cm', '07:51', 'The plumb line',
   'Cut from the stem to the thread. The brass point swings past a pencil mark on a batten. Follow its shadow back across the first white wall.',
   'A man is breathing hard up on the boards. On the last swing he holds his breath.')
-shot(8, 'raising/rungs', 25, '1.10 m', '07:51', 'Seventy-five metres of white',
+shot(7, 'raising/rungs', 25, '1.10 m', '07:51', 'Seventy-five metres of white',
   'Look up the ladder. Let the scaffolding run away from us along the naval store until we lose count of the bays.',
   'A boot lands on a plank. Men hammer at different speeds all along the shore. Our boat starts up.')
 
@@ -67,7 +68,7 @@ shot(15, '@cover', 24, '2.00 m', '08:00', 'All this way for a coffee',
   'Come in fast by boat. Six years of work by Petracco and Bernabiti go by in seconds. Slow at the pipe rail until we can follow one lamp all the way past.',
   'The engine cuts out early. A last pull of the oars. The boat nudges the quay.')
 shot(10, '@story-window', 75, '1.30 m', '08:00', 'Via Querini Stampalia',
-  'Step into the cool shade. Let the curved glass give back a little of the street. Italian signs outside. Greek families own six of the seven blocks.',
+  'Step into the cool shade. Let the curved glass give back a little of the street. Under the Italian signs on Via Querini, find the shopkeeper.',
   'A blind rolls up above our heads. Something is being delivered in the next doorway.')
 shot(8, 'centre/tailor', 38, '1.52 m', '08:00', 'The turn of a cuff',
   'Slide along the tailor’s window. Stay close enough to see where the sleeve turns in at the wrist. Let a line of cream cuffs catch the light.',
@@ -113,8 +114,9 @@ shot(14, 'thursday/letter', 35, '4.89 m on plan', '16:30', 'A draught',
   'Paper skims the tabletop. The shutter is quiet. All that moves now is outside.',
   'Continuous move. This is the starting frame.')
 shot(22, '@story-gum', 20, '4.20 m', '16:30', 'Try to find the house again',
-  'Rise past one real leaf into a whole plantation of silver. Look back. The trees that drank the marsh now hide the garrison.',
-  'One dry rattle grows into a tremendous surf. Even the engines on the bay disappear.')
+  'Rise past one real leaf. For a moment the sun through it turns everything silver. Beyond the young trees the barracks are still in plain sight.',
+  'One dry rattle grows into a tremendous surf. Even the engines on the bay disappear.',
+  'Use the leaf. The avenue in the study is older than the trees of 1939.')
 shot(15, '/town/hospital-front', 32, '1.55 m', '18:00', 'The way in',
   'Come through the agaves towards the naval hospital by the door a frightened islander or a sailor would remember.',
   'Evening hush. The sound of a wheeled trolley coming closer behind a wall.')
@@ -197,7 +199,7 @@ shot(7, 'sunday/story-flag', 60, '1.50 m', '17 Nov · 06:00', 'Before sunrise',
   'Cold canvas snaps once. The halyard touches the mast.',
   'This later light fixes position only. Shoot before dawn.')
 shot(9, 'sunday/loaf', 70, '70 cm over stone', '20 Nov · 07:00', 'Bread',
-  'Move close to the blue stripe in the cloth. For five days without rations, Italian prisoners ate bread islanders could barely spare.',
+  'Move close to the blue stripe in the cloth. Islanders brought bread to Italian prisoners.',
   'The wrapper catches in the breeze.',
   'The cloth still lies open in the afternoon light. Wrap the loaf and try it before breakfast.')
 shot(9, 'sunday/return', 35, '1.60 m', '7 Mar 1948 · 15:36', 'Lakki again',
@@ -205,7 +207,7 @@ shot(9, 'sunday/return', 35, '1.60 m', '7 Mar 1948 · 15:36', 'Lakki again',
   'Bring back exactly the harbour sounds we heard for sixty frames.',
   'Wartime far shore. Check the post-war view.')
 shot(13, 'sunday/sangiorgio-quay', 38, '1.55 m', '1949–64 · 07:00', 'The Royal Technical Schools',
-  'Move along the former submarine barracks at San Giorgio. The military school here and at Lepida took roughly sixteen thousand boys, many young leftists or captured partisans.',
+  'Move along the former submarine barracks at San Giorgio. The Royal Technical Schools took boys here and at Lepida.',
   'A saw at work behind a wall. A whistle cuts it short.',
   'The building before conversion. The workshop sounds are proposed.')
 shot(12, '@airmen-front', 40, '1.55 m', 'From 1958 · 08:00', 'The transfers',
@@ -213,7 +215,7 @@ shot(12, '@airmen-front', 40, '1.55 m', 'From 1958 · 08:00', 'The transfers',
   'Wind works the same loose grille over and over.',
   'Barracks as built. The locked wards have yet to be documented here.')
 shot(14, '/town/regina-passage', 32, '1.20 m', '1961–93 · 08:00', 'Caserma Regina',
-  'Stay on the ground floor. The diagonal tiles go on and on. Here PIKPA housed 914 children with severe disabilities.',
+  'Stay on the ground floor. The diagonal tiles go on and on. This was PIKPA, a separate care centre for children with severe disabilities.',
   'The long echo of one door shutting. Leave the corridor quiet after it.',
   'Separate institution. The model records the building before its conversion.')
 shot(15, '/island/parteni-hill', 45, '1.55 m', '1967–70 · 16:00', 'Partheni',
@@ -227,11 +229,11 @@ shot(21, '/island/parteni-hill', 50, '1.52 m', '1969–70 · 16:10', 'Agia Kiour
   'Let the water die away. Hold in silence for the sixteen songs the prisoners recorded in secret.',
   'Hold this shore until a cleared image of the actual paintings is available. No tape playback.')
 shot(21, '@airmen-square', 35, '1.60 m', 'From 1989 · 07:30', 'An open shutter',
-  'Go back to Lepida. Wait on one window until both shutters swing out. Reform begins in Pavilion 16. Twenty-six community flats follow.',
+  'Go back to Lepida. Wait on one window until both shutters swing out.',
   'Wood jams halfway, then moves. Suddenly we can hear birds behind us.',
   'Use the barracks exterior. No pavilion number can be read from this view.')
 shot(14, '@story-gum', 20, '4.20 m', 'Spring · 08:00', 'The trees flower',
-  'Rise through bright eucalyptus until we lose the wards as we lost the flat. This time come to rest on a single flower.',
+  'Rise through bright eucalyptus until we lose the wards. This time come to rest on a single flower.',
   'Bees close enough to hear one leave.',
   'The canopy fixes the angle. The blossom needs a close study.')
 shot(14, 'thursday/letter', 65, '1.18 m', 'From 2002 · 08:15', 'Light through honey',

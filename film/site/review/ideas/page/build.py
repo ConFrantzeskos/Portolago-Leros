@@ -40,6 +40,8 @@ assert 'src="reader.js"' in page and 'href="../../../style.css"' in page
 drop = here / 'drop-in'
 drop.mkdir(exist_ok=True)
 addition = re.sub(r'  // PREVIEW START.*?  // PREVIEW END', '', (here/'book.js').read_text(), flags=re.S)
+assert addition.count('../../where/index.html?embed=1') == 1
+addition = addition.replace('../../where/index.html?embed=1', 'review/where/index.html?embed=1')
 assert 'proofs' not in addition and 'dataset.version' not in addition
 (drop/'style.css').write_text((site/'style.css').read_text() + '\n' + (here/'book.css').read_text())
 (drop/'site.js').write_text((site/'site.js').read_text() + '\n;\n' + addition)

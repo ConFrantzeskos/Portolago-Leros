@@ -17,6 +17,10 @@ The [full reader](index.html) opens from disk. [build.py](build.py) reads the cu
 | [drop-in/style.css](drop-in/style.css) | `film/site/style.css` |
 | [drop-in/site.js](drop-in/site.js) | `film/site/site.js` |
 
+The [opening chart](index.html#where) follows the cover, before the introduction. The cover’s **Read the story** link starts here. The Contents links to [the first chapter](index.html#lake) and [the town plan](index.html#map) still go straight there.
+
+Include the chart and its local dependencies with the two replacements. The preview loads `../../where/index.html?embed=1`. From the production reader in `film/site/` the script loads `review/where/index.html?embed=1`. Keep the chart at `film/site/review/where/index.html` and preserve its assets’ relative paths. The frame takes the full page width, 660 px high on a wide screen and 730 px high at widths up to 680 px.
+
 Keep the original HTML, data, fonts, captions, archive, island, models and media manifest. The production paths stay unchanged. The comparison controls, alternative designs and sample language openings stay in review. Regenerate after changes to the builder’s scripts or stylesheet. Refresh their published cache keys when releasing.
 
 ## The reader
@@ -36,6 +40,8 @@ The eight chapters use the current English text. Portraits, plans and photograph
 Read the first original [Italian](editions/index.html#it-opening) and [Greek](editions/index.html#el-opening) texts from Antigravity. Switch language at [the market](editions/index.html#el-market), [the hospital](editions/index.html#it-hospital) or [1943](editions/index.html#el-1943) to keep your place. [Text and type notes](languages.md) distinguish the earlier cover tests. The full site still needs the remaining chapters, buildings and interface copy. The two files for the builder use the production language links and labels. The trial texts stay in this folder.
 
 ## Checks
+
+An isolated test of the preview and replacement script used a stand-in control at the chart address in headless Chrome with graphics acceleration and images disabled. At 1440, 820, 681, 680, 390 and 320 px the frame filled the page width without overflow. Enter opened the chart from the cover. Tab reached the control and then the first chapter link. Direct links to the chart, town plan, market and first chapter also worked. The three-view chart itself ran offline in the reader at 1440, 820, 390 and 320 px. Its controls, captions and chart were checked at 18 widths between 320 and 1920 px. The [town comparison](../../where/README.md) waits for layer 4.
 
 Headless Chromium ran without graphics acceleration at 1440 × 900, 820 × 1100 and 390 × 844 with reduced motion. Keyboard checks included the contents, Escape, first chapter, photo enlargement, return to buildings and the comparison controls. All eight chapters and the three entries fit without horizontal scrolling. A fixture used the existing English text and three language links to check that the replacement script retained the market when changing language. That check covers routing only.
 

@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 206 · From the Black Sea into the bay
+
+- **What** · [One move](where/index.html), from the reeds at 00:18 to the entrance to the bay at 00:44. It runs in [cue 03](films/board/main/index.html#3) and [before the first chapter](ideas/page/index.html#where). The fourth look is off the reel.
+- **Sources** · [Chart and measures](briefs/where.md), Natural Earth and the OpenStreetMap outline in [the notes](where/README.md).
+- **Sheets** · Layers and verified. B for the modern outline, D for the indicative links, E for the move. No position of a building or wall in this drawing.
+- **Seen by** · Checked by Codex against the supplied direct distances and the land polygons, then in an offline browser at 18 widths. The player still holds 23,040 frames, 84 cues and five act starts. No independent geographical check yet.
+- **Inferred** · Wind from the reeds carries us through the chart. A single long breath of water takes us back.
+- **Needs** · Antigravity for the words and [the stranger’s list](where/stranger.md). Layer 4 before the tower can be laid beside the centre, a checked aerial view after that.
+
 ## 205 · One plan for each room and hour
 
 - **What** · [The builder’s plan](../../../pipeline/vision/standards/lighting.md) now connects to the physical checks, the register and [ten plans of seven parts](films/board/summer-plans.md), including what goes off and what stays dark.

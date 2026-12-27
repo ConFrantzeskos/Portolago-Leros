@@ -6,6 +6,7 @@
 <style>
 @font-face{font-family:Book;src:url(../../../../fonts/baskervville-latin-400-normal.woff2)}
 @font-face{font-family:Book;src:url(../../../../fonts/gfs-didot-greek-400-normal.woff2);unicode-range:U+0370-03FF}
+@font-face{font-family:Sign;src:url(../../../../../../pipeline/vision/fonts/JosefinSans-SemiBold.ttf)}
 :root{color-scheme:dark;--ink:#f6f0dd;--light:#dfba81;--muted:#b2bfba;--rule:#394742;--paper:#101817}
 *{box-sizing:border-box}body{background:var(--paper);margin:0 auto;padding:0 3vw 2em;max-width:1780px;color:var(--ink);font:17px/1.42 Book,Georgia,serif}
 header,.row,.controls,.time{display:flex;align-items:center;gap:1em}
@@ -24,7 +25,9 @@ nav time{display:block;font-size:12px;margin-top:4px}
 main{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(340px,1fr);gap:2.5vw}
 section{min-width:0}
 #plate{display:block;background:#080d0d}
-img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#frame,#passage{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#frame[hidden],#passage[hidden]{display:none}
+@media(max-width:510px){#passage{aspect-ratio:1.17}}
 .time{margin:.5em 0}time{white-space:nowrap;color:var(--ink)}
 input{width:100%;min-width:0;margin:0;accent-color:var(--light);cursor:pointer}
 .controls{gap:.45em}#play{color:#14201e;background:var(--light);border:1px solid transparent;min-width:6em}
@@ -43,7 +46,7 @@ a{color:var(--light);text-underline-offset:3px}
 <nav aria-label="Acts"></nav>
 <main>
 <section aria-label="Player">
-<a id="plate" target="_blank" rel="noopener" title="Open the model study"><img id="frame" alt=""></a>
+<a id="plate" target="_blank" rel="noopener" title="Open the model study"><img id="frame" alt=""><canvas hidden id="passage" role="img" aria-labelledby="title" aria-describedby="move"></canvas></a>
 <div class="time"><time id="now"></time><input id="position" type="range" min="0" value="0" aria-label="Film position"><time id="total"></time></div>
 <div class="controls">
 <button id="play">Play</button>
@@ -62,7 +65,9 @@ a{color:var(--light);text-underline-offset:3px}
 <p class="gap" id="gap"></p>
 </aside>
 </main>
-<footer><span>Model stills at 24 fps. Movement and sound are directions for the film. Space plays or pauses. Arrow keys change shot.</span><a href="README.md">Production notes</a></footer>
+<footer><span>Silent board at 24 fps. Space plays or pauses. Arrow keys change shot. <a href="../../../where/index.html">Open the chart</a> · Natural Earth &amp; © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><a href="README.md">Production notes</a></footer>
+<script src="../../../where/chart-data.js"></script>
+<script src="../../../where/chart.js"></script>
 <script src="reel.js"></script>
 <script src="player.js"></script>
 </html>

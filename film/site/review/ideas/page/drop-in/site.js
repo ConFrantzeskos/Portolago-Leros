@@ -553,6 +553,18 @@ if (location.search === '?check') check()
   })
 
 
+  // Start the reader at sea. The chapter and the existing town plan keep their own links.
+  const where = document.createElement('section')
+  where.id = 'where'
+  where.tabIndex = -1
+  const chart = document.createElement('iframe')
+  chart.title = (nav.querySelector('a[href="#map"]')?.textContent || 'Map') + ' · Leros · Portolago'
+  chart.loading = 'lazy'
+  chart.src = 'review/where/index.html?embed=1'
+  where.append(chart)
+  $('#content').prepend(where)
+  $('.read').href = '#where'
+
   // When no still has cleared review, retain the complete contemporary photograph,
   // including its credit and the reader's original enlargement control.
   const opening = $('#lake > .plate')
