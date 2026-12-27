@@ -159,6 +159,12 @@ def _mesh(w, d, look):
     return me
 
 
+def board(w, d):
+    """The top of a table that carries a cloth of ours. It never shows."""
+    from shapely.geometry import box
+    return box(-w / 2 + 0.007, -d / 2 + 0.007, w / 2 - 0.007, d / 2 - 0.007).buffer(-0.02).buffer(0.02)
+
+
 def lay(group, x, y, z, w, d, turn, look):
     """A cloth over a table of w by d metres whose top is at z, its middle at (x, y). turn in degrees."""
     import bpy

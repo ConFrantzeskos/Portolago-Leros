@@ -1,4 +1,4 @@
-# Antigravity: your orders, 27 December, 00:45 UTC
+# Antigravity: your orders, 27 December, 00:32 UTC
 
 Welcome back. **This page is the whole of your order.** Work down it, push after every piece, don't wait for an answer between two. It replaces every earlier list in `answers.md`; the older notes there stay as background, and each item below says where its detail lies. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
 
@@ -9,6 +9,8 @@ Welcome back. **This page is the whole of your order.** Work down it, push after
 You are the only one here who writes words that a visitor reads. I check facts and place them as you wrote them.
 
 ## 1. The treatment of the main film
+
+**First pass read (E39). Do the second now:** the thread, fewer things and longer, and the prisoners' own voice. See the top of [answers.md](../answers.md).
 
 One film, in the five parts that the owner set: the swamp; the centre of the universe; war, destruction and the hard years; the turn towards something beautiful again; the Lakki that might just happen. It has no fixed length.
 
@@ -29,6 +31,8 @@ Three questions decide whether it is good. Where do you first wish that you were
 People appear only in part five, as a layer that can be left out. Write it so that it holds without them.
 
 ## 2. The raid film, grown to tell the Battle of Leros
+
+**Read (E40).** Four mends, listed at the top of [answers.md](../answers.md); then it is Codex's to board.
 
 The owner likes the raid: *Raid is good. Battle of Leros is the broader context, explain the story.* The boy's Sunday, the sixty frames of ordinary water and the red keel stay at its heart. It needs what comes before and what comes after, so that somebody who knows nothing understands why this harbour was worth it, who held it, how it changed hands, and what that Sunday was the beginning of. The dates that are certain stand in the table in [films.md](../films.md). Nobody hurt in the picture, no dead, no Nazi emblem, everything from where a person could have stood.
 

@@ -324,7 +324,7 @@ LATE = dict(day="1939-05-07", hour=17.3, sky="clear", stops=-0.4)     # 11 and 1
 WEST = dict(day="1939-05-21", hour=17.5, sky="clear", stops=-0.6)     # 13 and 14 face west
 SEA = dict(day="1939-03-21", hour=8.4, sky="clear", stops=-0.5)       # 15 faces the bay
 VIEWS = {
-    "hero": dict(site="workers-13", at=(3.95, 4.05, 2.12), to=(1.7, 2.55, 1.66), lens=40, day="1939-04-21", hour=16.5, sky="blue", focus=(2.8, 1.3)),
+    "hero": dict(site="workers-13", at=(3.70, 4.25, 2.10), to=(2.35, 2.55, 1.63), lens=40, level=False, day="1939-04-21", hour=16.5, sky="blue", focus=(2.8, 1.2)),
     "1-front": dict(site="workers-11", at=(28.0, -13.0, 1.6), to=(12.8, 1.0, 4.3), lens=28, **LATE),
     "1-square": dict(site="workers-11", at=(12.03, -21.5, 1.7), to=(12.03, 0, 4.4), lens=28, **LATE),
     "1-stair": dict(site="workers-11", at=(27.4, 13.6, 1.6), to=(23.8, 4.0, 2.8), lens=32, day="1939-05-07", hour=17.3, sky="clear", stops=0.0),
@@ -357,7 +357,6 @@ def build(key="workers-11"):
     kind, seed = KIND[key]
     make = MAKE[kind][0]
     h = Home(f"Case operaie type {kind}", palette(**PAINT[key]), 30 + int(key[-2:]))
-    h.splash = "tiled"
     h.whole = None
     make(h) if kind == "1" else make(h, seed)
     villas.garden(h, key)
