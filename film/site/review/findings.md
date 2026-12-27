@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 202 · A level floor and a walk across the town
+
+- **What** · Sheet I, [the court](drawings/mercato.png), now cuts level through the Mercato. Sheet IV, [the waterfront](drawings/portolago.png), names the Scuola elementare and measures the walk to the naval hospital in minutes.
+- **Sources** · [The same meshes and control points](drawings/README.md), the 1936 market photograph, the aerial view and the 760 m span in the chart brief.
+- **Sheets** · Drawings and land. Project the market on the actual section plane. Keep the off-centre eye. The clock tower still measures 19.80 m. The building stays put.
+- **Seen by** · The draughtsman compared both sheets at full size and in four enlargements apiece with the photographs. Codex checked the section, the scale and the school on the revised originals. Both SVGs reproduce their 2880 × 1800 proofs.
+- **Inferred** · Ten divisions along 760 m at the same scale as the metre bar. The walk takes about ten minutes. It depends on the walker and the route.
+- **Needs** · The builder’s check on the hospital stair remains open on sheet II.
+
 ## 201 · The history and the photograph side by side
 
 - **What** · [All 54 readings](look/index.html) are now separate and dated. Open the [customs panel](look/index.html#customs-arms) for the two readings and the builder’s reply.

@@ -172,9 +172,9 @@ def foot(p,left,right):
     letter(p,168,1666,left,23,ink,3.5,.91)
     letter(p,2714,1666,right,23,red,3.85,1,align=1)
 
-def vertical(p,x,top,base,label,wall):
+def vertical(p,x,top,base,label,wall,foot=None):
     p.line(wall,top,x+25,top,pale,1.4)
-    p.line(wall,base,x+25,base,pale,1.4)
+    p.line(wall if foot is None else foot,base,x+25,base,pale,1.4)
     p.line(x,top-22,x,base+22,red,1.7)
     for y in [top,base]:p.line(x-12,y+12,x+12,y-12,red,3.6)
     h=(top+base)/2
@@ -183,38 +183,49 @@ def vertical(p,x,top,base,label,wall):
 def market(proof=False):
     plate=Plate('mercato','Mercato di Portolago')
     head(plate,'I','MERCATO','SEZIONE PROSPETTICA   A - A',110)
-    field=Projection(plate,(205,136,2460,1440),55,2)
+    field=Projection(plate,(205,136,2460,1440),52,2)
     inset=Projection(plate,(974,176,650,570),12.65,3)
     def top(v):
         x,y,z=v.T
         return x+2.6,y,z,1.4-z
     def plan_color(label,v,t,m,n,ns,marks):
         return np.where(ns[:,2]>.76,1,5)
+    # Project onto A-A itself. Its whole cut is now at a constant scale.
+    # Retain the off-axis eye to see both the dial and the stair in depth.
+    slope,intercept=.351,.32
+    norm=np.hypot(1,slope)
+    origin=-5.1
+    def on_plane(x,y):
+        return (origin-x+slope*(origin*slope+intercept-y))/norm,(y-slope*x-intercept)/norm
+    eye,reach=on_plane(68*.23-4,68*.9732)
+    eye_z,shift=13.5,3.05
     def where(v):
         x,y,z=v.T
-        # The section runs through the colonnade, the circular opening and the tower.
-        d=68-(x+4)*.23-y*.9732
-        return (-.9732*(x+4)+.23*y)*68/d,(z-13.5)*68/d+5,4624/d,(.351*x-y+.32)*68/d
+        along,depth=on_plane(x,y)
+        ratio=reach/(reach-depth)
+        return eye+(along-eye)*ratio,(z-eye_z)*ratio+shift,reach*ratio,-depth*ratio
     for o,v,t,mats,names in parcel('market'):
         field.add(o,v,t,mats,names,where)
         inset.add(o,v,t,mats,names,top,plan_color)
     field.output()
     inset.output()
-    cx,cy=1299+2.6*12.65,461-.32*12.65
+    cx,cy=1299+2.6*12.65,461-intercept*12.65
     for d in (-1,1):
-        a,b=cx+d*366,cy-d*366*.351
+        a,b=cx+d*366,cy-d*366*slope
         plate.line(a,b,a,b+43,red,3)
         plate.path(f'M{a-7} {b+30}h14l-7 16Z',red,red)
         letter(plate,a,b-35,'A',19,red,2,1.2,align=.5)
-    plate.dashes(cx-366,cy+366*.351,cx+366,cy-366*.351,[33,9,5,9],red,3)
+    plate.dashes(cx-366,cy+366*slope,cx+366,cy-366*slope,[33,9,5,9],red,3)
     letter(plate,1299,730,'PIANTA DEL PIANOTERRA',17,ink,3,1.1,align=.5)
     # The outboard end of the tower roof on the cutting line is the witness.
     x=-20.25862
-    y=.351*x+.32
-    d=68-(x+4)*.23-y*.9732
-    X=1435+55*(-.9732*(x+4)+.23*y)*68/d
-    Y=lambda height:856-55*((height-13.5)*68/d+5)
-    vertical(plate,2493,Y(19.80),Y(0),'19,80',X+14)
+    y=slope*x+intercept
+    X=field.offset[0]+field.scale*on_plane(x,y)[0]
+    Y=lambda height:field.offset[1]-field.scale*(height-eye_z+shift)
+    # Start the lower witness clear of the outer arcade.
+    left,_,width,_=cv2.boundingRect(field.ink)
+    edge=field.frame[0]+(left+width)/field.K
+    vertical(plate,2595,Y(19.80),Y(0),'19,80',X+14,edge+6)
     foot(plate,"CORTE   /   PORTICO   /   TORRE DELL'OROLOGIO",'QUOTE DEL MODELLO IN METRI')
     plate.save(proof)
 
@@ -546,7 +557,7 @@ def town(proof=False):
     site('CASERMA REGINA',2275,1095,2025,1157)
     site('MERCATO',1482,988,1230,1096)
     site('CINEMA E ALBERGO',880,1376,1045,1072,1,-1)
-    site('SCUOLA',404,1261,617,1155,1,-1)
+    site('SCUOLA ELEMENTARE',467,1261,617,1155,1,-1)
     p.put('<g transform="translate(845 695) rotate(-19)">')
     letter(p,0,0,'BAIA DI PORTOLAGO',25,'#3a6265',4.6,.9,.87,.5)
     p.put('</g>')
@@ -565,6 +576,20 @@ def town(proof=False):
     for n in [0,50,100]:
         letter(p,x+n*k,y-46,str(n),20,ink,1.7,1.1,align=.5)
     letter(p,x+124,y+47,'METRI',16,red,3.3,1.1,align=.5)
+    # The walking scale in the brief spans the same horizontal distance as
+    # 760 m on the metric one. Its ten divisions are approximate minutes.
+    step=760*k/10
+    x,y=500.,1572.
+    letter(p,x-40,y-10,'SCUOLA ELEMENTARE',19,red,2.7,1.04,.87,1)
+    letter(p,x+10*step+40,y-10,'INFERMERIA',19,red,2.7,1.04,.87)
+    p.line(x,y,x+10*step,y,ink,2)
+    for i in range(11):
+        a=x+i*step
+        tick=8 if i%5==0 else 4
+        p.line(a,y-tick,a,y+tick,ink,2.4)
+    for n in [0,5,10]:
+        letter(p,x+n*step,y+15,str(n),17,ink,1.7,1.1,align=.5)
+    letter(p,x+5*step,y-36,'MINUTI A PIEDI',17,red,3.3,1.1,align=.5)
     foot(p,'LERO   /   MAR EGEO','© OPENSTREETMAP CONTRIBUTORS')
     p.save(proof)
 
