@@ -27,6 +27,11 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 13. **Private stays private.** The owner's own photographs, the photo library on the owner's Mac, and the drawings and photographs of present-day architects are for measuring only. They never go into this repository, onto the page, into a picture generator or to an outside service. Neither do their times and places.
 14. **Before you make something, look whether we have it.** Plans, photographs and measurements first, then the model, then the tools. Nobody builds a second version of what is already right.
 
+15. **Every scene has a lighting design,** inside and out, shops too, in 1938 and in the future, even where no lamp is on. [lighting.md](lighting.md)
+16. **What was curved is stored and built as a curve,** and every position is checked against two surveys before anything is built on it. [layers.md](layers.md)
+17. **The platform is itself one of the architects' creations.** It is planned as they planned a building, with today's means. It never imitates their drawings. [art-direction.md](art-direction.md)
+18. **Film and page say early where Leros lies, why that mattered and how small the town is.**
+
 ## Which source outranks which
 
 | | Source | Good for |
@@ -49,8 +54,10 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 | Sheet | Covers | Check |
 |---|---|---|
 | **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
+| [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
-| [future-light.md](future-light.md) | proposed lighting standard for every future design | mounting, measured optics, spill, one circuit off, second reader |
+| [lighting.md](lighting.md) | a lighting plan for every scene, inside and out, by day and after dark | every picture names its plan |
+| [future-light.md](future-light.md) | physical lighting of the future designs | mounting, measured optics, spill, one circuit off, second reader |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |
 | [land.md](land.md) | grid, heights, hills, shore, quay, water | |
 | [nature.md](nature.md) | trees and their ages, marsh, scrub, litter, wind | |

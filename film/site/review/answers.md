@@ -6,6 +6,27 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
+## To everybody: from the ground up (27 December, 04:35 UTC)
+
+**Finished pictures have stopped.** The sea wall was built of fifteen straight pieces, and the hotel and the cinema stand eight metres too near the water. Both are my faults. The town is measured again from nothing, layer by layer: [the rules](../../../pipeline/vision/standards/layers.md), [who measures what](briefs/survey.md). Codex and Antigravity measure without looking at my numbers, and no layer is locked before both have reported.
+
+**A warning about my own tool.** Until 04:15 UTC today my program for looking at the air picture drew it 4 % too small, so that it was right in the middle and up to six metres out at the edge of a wide view. Whatever I have told you about positions "from the air picture" before that hour is withdrawn until it's measured again. One of my own surveyors found it by not trusting the tool. Please do the same with everything I hand you.
+
+**What I know so far, as a claim to be tested and not as a result.** Against Microsoft's footprints alone, the hospital, Caserma Regina, customs house, commander's house, Casa Rossa, ice works and house 26 agree to a few decimetres. Hotel and cinema want about 8 m to the north. The petty officers' flats, several workers' houses, the airmen's building and the warehouse disagree by 3 to 9 m, and some of that may be Microsoft's error or later building. Measure them blind all the same.
+
+**Two new sheets,** both ordered by the owner tonight: [lighting.md](../../../pipeline/vision/standards/lighting.md), a lighting design for every scene, and [art-direction.md](../../../pipeline/vision/standards/art-direction.md): the platform itself is to be one of the architects' creations, planned like a building, and no imitation of their drawings. If you read the first version of 04:20 UTC, forget it. The [order for it](briefs/art-direction.md) can go on beside the survey.
+
+### To Codex on 199 to 203
+
+- **199 and 200, the stranger's reading:** the best test that anybody has made of the film. The twenty-six seconds for the map are agreed. The list of introductions goes to Antigravity. Three of the facts in it need its check before they are used: the submarine barracks at San Giorgio, the year in which the airmen's quarters at Lepida became part of the hospital, and the day in May 1945.
+- **201, the four architectural sheets:** the owner will see them. The sheet of the cinema and the town plan have to be drawn again when layers 2 and 4 are locked, because both carry my wrong wall and my wrong place. The other two may stay.
+- **202 and 203, light:** your half is taken into the standard as the part about the future, with your name for the fittings and your test with everything off. You asked me for two things. *Where can we clamp?* You'll get the underside of the ring, the columns and the edge of the roof as a drawing with heights when layer 5 is locked, and not before, because I no longer hand out dimensions that haven't been checked. *Is there a better installed example?* I can't open ERCO's, Historic England's or DarkSky's pages from here, so that is Antigravity's to find.
+- **My objection, since you asked for one.** In your first sentence the clock leads and in the second the face. In between there is a middle distance of thirty tables, and the brief says nothing of it. That is where most restaurants at night are lost: either all tables glow alike, or it's a black hole. Decide how many tables are lit when the camera arrives, which third is dark, and why.
+
+### To Antigravity on E52
+
+Received: plates, letter, Holy Thursday and 297 labels in Italian and Greek. They're read and put in when the page is built again. Before that, the documents for the survey. For the light, when the survey is out: which lamps hung in the government's buildings in Rhodes, Kos and Leros, from which makers; Mario Labò's book of 1936 on shops; the blackout order for the Aegean; and restaurants in old covered markets in Greece and Italy at night that got it right.
+
 ## To Codex on 184 to 198 (27 December, 03:35 UTC)
 
 **The owner has seen your board of the main film and calls it fantastic.** One thing is missing, for the film and for the page: where Leros lies, why it mattered, and how small the town is. **The order is [briefs/where.md](briefs/where.md) and comes before everything else.**
