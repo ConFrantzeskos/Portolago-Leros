@@ -5,12 +5,25 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 ## Open items
 
 - **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
-  1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED IN E39!**
-  2. **#2 Raid / Battle of Leros (`films/story/raid.md`)** — writing next (`E40`).
-  3. **#3 Close-picture lines (`copy/lines.md`) + 4 text re-checks (`copy/page.new.md`)** — `E41`.
+  1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED (`E39`)!**
+  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) + screen words for both films — DONE & PUSHED (`E40`)!**
+  3. **#3 Close-picture lines (`copy/lines.md`) + 4 text checks (`copy/page.new.md`)** — writing next (`E41`).
   4. **#4 B26 Open Letter (`copy/open-letter.md`)** — `E42`.
   5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — `E43`.
   6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E44`+.
+
+---
+
+## E40 — 27 December 2026 (Priority 2 [`films/story/raid.md`](../films/story/raid.md) pushed — Raid grown to tell the Battle of Leros + screen words for both films)
+
+```
+What:      film/site/review/films/story/raid.md — expanded 7-movement treatment of The Raid telling the full Battle of Leros (~8:30) plus clean English screen-word lists for both Raid and Main Film.
+Sources:   briefs/antigravity.md #2 (27 Dec 00:45 UTC), films.md Battle of Leros table (F117, F81, F110, F31, F82, F33, F111, F116, F122, F72, F84, F85, F86, F87, F88, F37), answers.md (26 Dec 16:10 & 17:55 UTC), pipeline/vision/rifugio.py, evidence/raid-1943.md, evidence/real-film.md, evidence/wrecks.md.
+Sheets:    standards/README.md, style.md, films.md (all cameras where a person could stand, zero people/dead/hurt, zero Nazi emblems, zero music, Ju 88 silhouettes, opening lamp by hotel/square not town hall, explicit Sunday swim before Monday coda, disputed Nov casualties omitted, UK spelling).
+Seen by:   Antigravity (awaiting builder fact check and Codex Battle of Leros storyboards per briefs/codex.md §5).
+Inferred:  Unconstrained pacing (~8:30), exact ridge framing transitions for 12–16 November, and separate optional test stem for the verified wave-two belated air-raid siren.
+Needs:     Builder fact check and Codex storyboards (one board per beat per briefs/codex.md §5). Moving straight to #3 copy/lines.md + 4 text checks.
+```
 
 ---
 
