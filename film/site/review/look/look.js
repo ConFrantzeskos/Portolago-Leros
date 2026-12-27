@@ -138,6 +138,8 @@ function show(item) {
   by('title').textContent = item.title
   document.title = item.title + ' · Portolago'
   finding(item.what)
+  by('other').hidden = !item.other
+  by('other').textContent = item.other ? 'Passed by eye here. Held on the independent reading. ' + item.other : ''
   reference(item.beside)
   by('stamp').textContent = (item.maker === 'builder' ? 'Builder' : 'Renderer') + ' · ' +
     new Date(item.drawn).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}) + ' UTC'

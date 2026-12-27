@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 198 · When two eyes disagree
+
+- **What** · [The viewer](look/index.html) now holds a picture if either reader returns it. [Three corrected decisions](look/renderer.md#three-corrections-after-a-second-look). The [council chamber](look/index.html#townhall-council) arrived and goes back too.
+- **Sources** · [First readings](look/cold.csv), [the photographic readings](look/codex.csv), named photographs, door and spoon geometry. Three teaspoon handles cross the same point about 94 mm above the bar.
+- **Sheets** · Objects, rooms, light and page. The council chamber clears eleven measures at both sizes. Inspect the skirting, cove and discs. The door has a pull on the other face. Check the stop at the jamb.
+- **Seen by** · Codex on four differences with the first reader. One helper on the new room at 1920, 1600 and in nine enlarged parts. The viewer passed all 89 marked points and both filters across 28 records.
+- **Inferred** · The paving in the square looked minor to me. The other return holds it. Twenty-four records go back. Of the four left, two are the bicycle. Only its page copy remains in the current renderer selection.
+- **Needs** · Historical readings on the customs panel, villa front and both bicycle records. The villa front still needs a larger proof. Each new drawing needs its own looks. Nothing here clears the page for publication.
+
 ## 197 · A summer day in ten places
 
 - **What** · [Lakki, August 2040](films/board/lakki/index.html). Ten new vector drawings, one at each address. First the cloth comes down over the windows. The last plate leaves the hotel kitchen for someone working the ferry.

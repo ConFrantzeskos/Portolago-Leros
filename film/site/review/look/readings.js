@@ -9,7 +9,8 @@ const readings = [
     "maker": "renderer",
     "title": "The hotel lounge",
     "src": "hotel-salone.jpg",
-    "slug": "hotel-salone"
+    "slug": "hotel-salone",
+    "reading": "back"
   },
   {
     "picture": "school-copybook",
@@ -20,7 +21,8 @@ const readings = [
     "maker": "builder",
     "title": "The inkwell",
     "src": "school-copybook.jpg",
-    "slug": "school-copybook"
+    "slug": "school-copybook",
+    "reading": "back"
   },
   {
     "picture": "villas-coffee",
@@ -31,7 +33,8 @@ const readings = [
     "maker": "builder",
     "title": "Breakfast at the villa",
     "src": "villas-coffee.jpg",
-    "slug": "villas-coffee"
+    "slug": "villas-coffee",
+    "reading": "back"
   },
   {
     "picture": "townhall-letters",
@@ -42,40 +45,44 @@ const readings = [
     "maker": "renderer",
     "title": "A letter for the post",
     "src": "townhall-letters.jpg",
-    "slug": "townhall-letters"
+    "slug": "townhall-letters",
+    "reading": "back"
   },
   {
     "picture": "querini-hero",
     "drawn": "2026-12-27T01:46+00:00",
-    "verdict": "pass",
+    "verdict": "back",
     "beside": "La Pavoni Ideale, machine photographed with gauge and two groups, H_LaPavoni_Ideale_03.jpg, https://italy-bt.ru/blog/obzory-tovarov/istoriya-espresso-kofemashin-do-segodnyashnego-dnya/",
-    "what": "The filter handles can turn, both spouts are over the grate (.65,.51), and the door turns in the polished dome (.55,.14). The teaspoon almost disappears behind the cup handle (.50,.87). Rotate the saucer a little so the bowl shows.",
+    "what": "The filter handles can turn and both spouts clear the grate. At (.418,.80) the spoons go through one another. Three centre lines meet on the glass axis about 94 mm above the counter. Place the bowls separately, lean the stems out against the rim and restore the kerb across the blank street (.10,.56).",
     "maker": "builder",
     "title": "Coffee on Via Querini",
     "src": "querini-hero.jpg",
-    "slug": "querini-hero"
+    "slug": "querini-hero",
+    "reading": "back"
   },
   {
     "picture": "hospital-hero",
     "drawn": "2026-12-27T00:14+00:00",
-    "verdict": "pass",
+    "verdict": "back",
     "beside": "Mattonelle di graniglia anni 30/40, photograph of terrazzo border tiles, https://www.ebay.it/itm/276503990062",
-    "what": "The caster touches at (.09,.42). The shadow under the bench starts at the foot (.88,.38). Joints run through the meander (.30,.85) and reflected window light washes out a corner of the inset (.40,.36). Vary the size of the pale chips a little more near the camera.",
+    "what": "The caster and bench meet the floor. A continuous white slit beside the closed left door (.305,.12) carries through to the threshold. Fit a stop behind the gap. The model includes a pull on the opposite face. Check what the person leaving can use on this side.",
     "maker": "builder",
     "title": "The hospital floor",
     "src": "hospital-hero.jpg",
-    "slug": "hospital-hero"
+    "slug": "hospital-hero",
+    "reading": "back"
   },
   {
     "picture": "church-hero",
     "drawn": "2026-12-27T01:34+00:00",
-    "verdict": "pass",
+    "verdict": "back",
     "beside": "Henninger’s, St Peter Church, Mansfield, rear altar, https://www.henningers.com/st-peter-church---mansfield-ohio.html",
-    "what": "The door has a narrow reveal and a keyway (.46,.49). Brass feet settle on the ledge at (.16,.66) and (.65,.58), with different reflections. One candle almost touches the window bar (.65,.03). Shift the eye slightly to separate them.",
+    "what": "The brass feet and keyway hold. At (.60,.12) the window bars disappear straight into a bare edge on the left. Give the return enough depth for the frame to read. At (.94,.84) the hanging end of the cloth separates into a rounded lip. Carry the hem continuously over the turn.",
     "maker": "builder",
     "title": "At the altar",
     "src": "church-hero.jpg",
-    "slug": "church-hero"
+    "slug": "church-hero",
+    "reading": "back"
   },
   {
     "picture": "school-sea",
@@ -86,7 +93,8 @@ const readings = [
     "maker": "builder",
     "title": "The school by the sea",
     "src": "school-sea.jpg",
-    "slug": "school-sea"
+    "slug": "school-sea",
+    "reading": "back"
   },
   {
     "picture": "barracks-hero",
@@ -97,7 +105,8 @@ const readings = [
     "maker": "builder",
     "title": "The ward",
     "src": "barracks-hero.jpg",
-    "slug": "barracks-hero"
+    "slug": "barracks-hero",
+    "reading": "back"
   },
   {
     "picture": "balilla-hero",
@@ -108,7 +117,8 @@ const readings = [
     "maker": "builder",
     "title": "The vaulting horse",
     "src": "balilla-hero.jpg",
-    "slug": "balilla-hero"
+    "slug": "balilla-hero",
+    "reading": "back"
   },
   {
     "picture": "gonia-mansion-front",
@@ -119,7 +129,8 @@ const readings = [
     "maker": "builder",
     "title": "Casa Rossa",
     "src": "gonia-mansion-front.jpg",
-    "slug": "gonia-mansion-front"
+    "slug": "gonia-mansion-front",
+    "reading": "back"
   },
   {
     "picture": "villas-a-front",
@@ -130,7 +141,8 @@ const readings = [
     "maker": "builder",
     "title": "The villa gate",
     "src": "villas-a-front.jpg",
-    "slug": "villas-a-front"
+    "slug": "villas-a-front",
+    "reading": "pass"
   },
   {
     "picture": "customs-arms",
@@ -141,18 +153,21 @@ const readings = [
     "maker": "builder",
     "title": "The customs tiles",
     "src": "customs-arms.jpg",
-    "slug": "customs-arms"
+    "slug": "customs-arms",
+    "reading": "pass"
   },
   {
     "picture": "townhall-piazza",
     "drawn": "2026-12-27T00:52+00:00",
-    "verdict": "pass",
+    "verdict": "back",
     "beside": "Portolago’s main square, late 1930s, Eleni Raspollini, Turin, 2020, p. 27, film/site/archive/square.jpg",
     "what": "The staff sits on its brackets (.61,.16). The curved coping runs smoothly above the arcade (.60,.47) and the palm shadow crosses the kerb and step (.51,.76). A short joint cuts off a tiny triangle in the paving (.39,.83). Run the joint to the next bay corner.",
     "maker": "builder",
     "title": "The square",
     "src": "townhall-piazza.jpg",
-    "slug": "townhall-piazza"
+    "slug": "townhall-piazza",
+    "reading": "pass",
+    "other": "Light, the paving only: two grids of joints cross in the empty foreground and leave a long wedge (0.35-0.60,0.82-0.875) with a stray stub of joint in its point (0.40,0.815), another line runs skew to (1.0,0.90). Notes: flag cut by the top edge so that hardly a third shows (0.62,0-0.045); large rounded shadow on the right wing comes from a building not in the picture (0.68-0.86,0.33-0.55); hole-like white specks in the trees (0.95,0.60). Building agrees with the period photograph, no crown on the flag, light agrees with itself"
   },
   {
     "picture": "townhall-bicycle",
@@ -163,7 +178,8 @@ const readings = [
     "maker": "renderer",
     "title": "The bicycle",
     "src": "townhall-bicycle.jpg",
-    "slug": "townhall-bicycle"
+    "slug": "townhall-bicycle",
+    "reading": "pass"
   },
   {
     "picture": "townhall-bicycle",
@@ -174,7 +190,8 @@ const readings = [
     "maker": "renderer",
     "title": "The bicycle · page",
     "src": "../pictures/page/townhall-bicycle-1600.jpg",
-    "slug": "townhall-bicycle-page"
+    "slug": "townhall-bicycle-page",
+    "reading": "pass"
   },
   {
     "picture": "townhall-hall",
@@ -185,7 +202,20 @@ const readings = [
     "maker": "renderer",
     "title": "The town hall stair",
     "src": "townhall-hall.jpg",
-    "slug": "townhall-hall"
+    "slug": "townhall-hall",
+    "reading": "back"
+  },
+  {
+    "picture": "townhall-council",
+    "drawn": "2026-12-26T20:06:10+00:00",
+    "verdict": "back",
+    "beside": "Quadrante 35–36, Casa del Fascio meeting room, Como, https://www.arengario.it/sync/2013/07/terragni-documentario2-116626.jpg and Incanto Casa d’Aste, Gio Ponti 0024, https://api.incanto.auction/api/lotto/immagine/61450.jpg",
+    "what": "The skirting (.23,.97) and ceiling cove (.24,.03) stand clear of the window wall. Bring both back to the plaster. At both sizes the white pad looks balanced on the bronze knob (.845,.86). Slide it sideways to show green cloth between them. Give the glass discs (.71,.15) support rods. The spare chair sits squarely on the tiles and the doors clear their handles. Room light 0/11 outside at both sizes.",
+    "maker": "renderer",
+    "title": "The council chamber",
+    "src": "townhall-council.jpg",
+    "slug": "townhall-council",
+    "reading": "back"
   },
   {
     "picture": "cinema-hall",
@@ -196,7 +226,8 @@ const readings = [
     "maker": "renderer",
     "title": "The back row",
     "src": "cinema-hall.jpg",
-    "slug": "cinema-hall"
+    "slug": "cinema-hall",
+    "reading": "back"
   },
   {
     "picture": "cinema-balcony",
@@ -207,7 +238,8 @@ const readings = [
     "maker": "renderer",
     "title": "From the balcony",
     "src": "cinema-balcony.jpg",
-    "slug": "cinema-balcony"
+    "slug": "cinema-balcony",
+    "reading": "back"
   },
   {
     "picture": "story-corridor",
@@ -218,7 +250,8 @@ const readings = [
     "maker": "renderer",
     "title": "Caserma Regina",
     "src": "story-corridor.jpg",
-    "slug": "story-corridor"
+    "slug": "story-corridor",
+    "reading": "back"
   },
   {
     "picture": "school-dusk",
@@ -229,7 +262,8 @@ const readings = [
     "maker": "renderer",
     "title": "The school at dusk",
     "src": "school-dusk.jpg",
-    "slug": "school-dusk"
+    "slug": "school-dusk",
+    "reading": "back"
   },
   {
     "picture": "hotel-dusk",
@@ -240,7 +274,8 @@ const readings = [
     "maker": "renderer",
     "title": "The hotel at dusk",
     "src": "hotel-dusk.jpg",
-    "slug": "hotel-dusk"
+    "slug": "hotel-dusk",
+    "reading": "back"
   },
   {
     "picture": "film",
@@ -251,7 +286,8 @@ const readings = [
     "maker": "renderer",
     "title": "After the rain",
     "src": "film.jpg",
-    "slug": "film"
+    "slug": "film",
+    "reading": "back"
   },
   {
     "picture": "story-dusk",
@@ -262,7 +298,8 @@ const readings = [
     "maker": "renderer",
     "title": "Outside the cinema",
     "src": "story-dusk.jpg",
-    "slug": "story-dusk"
+    "slug": "story-dusk",
+    "reading": "back"
   },
   {
     "picture": "story-front",
@@ -273,7 +310,8 @@ const readings = [
     "maker": "renderer",
     "title": "The waterfront",
     "src": "story-front.jpg",
-    "slug": "story-front"
+    "slug": "story-front",
+    "reading": "back"
   },
   {
     "picture": "story-bay",
@@ -284,7 +322,8 @@ const readings = [
     "maker": "renderer",
     "title": "The bay",
     "src": "story-bay.jpg",
-    "slug": "story-bay"
+    "slug": "story-bay",
+    "reading": "back"
   },
   {
     "picture": "story-promenade",
@@ -295,6 +334,7 @@ const readings = [
     "maker": "renderer",
     "title": "The promenade",
     "src": "story-promenade.jpg",
-    "slug": "story-promenade"
+    "slug": "story-promenade",
+    "reading": "back"
   }
 ]

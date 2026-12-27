@@ -89,3 +89,4 @@ footer{border-top:1px solid var(--line);padding:20px 0 25px;flex-wrap:wrap;gap:8
   #locator{width:38px;height:38px}
   footer{font-size:13px}
 }
+#other{font:15px/1.45 system-ui,sans-serif;color:var(--red);border-left:2px solid var(--red);padding-left:13px;margin-top:16px}

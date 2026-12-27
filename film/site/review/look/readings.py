@@ -2,15 +2,19 @@
 import csv
 import json
 from pathlib import Path
+from datetime import datetime
+import sys
 
 root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root.parents[1]))
+import looks
 titles = {
     'hotel-salone': 'The hotel lounge', 'school-copybook': 'The inkwell', 'villas-coffee': 'Breakfast at the villa',
     'townhall-letters': 'A letter for the post', 'querini-hero': 'Coffee on Via Querini',
     'hospital-hero': 'The hospital floor', 'church-hero': 'At the altar', 'school-sea': 'The school by the sea',
     'barracks-hero': 'The ward', 'balilla-hero': 'The vaulting horse', 'gonia-mansion-front': 'Casa Rossa',
     'villas-a-front': 'The villa gate', 'customs-arms': 'The customs tiles', 'townhall-piazza': 'The square',
-    'townhall-bicycle': 'The bicycle', 'townhall-hall': 'The town hall stair', 'cinema-hall': 'The back row', 'cinema-balcony': 'From the balcony',
+    'townhall-bicycle': 'The bicycle', 'townhall-hall': 'The town hall stair', 'townhall-council': 'The council chamber', 'cinema-hall': 'The back row', 'cinema-balcony': 'From the balcony',
     'story-corridor': 'Caserma Regina', 'school-dusk': 'The school at dusk', 'hotel-dusk': 'The hotel at dusk',
     'film': 'After the rain', 'story-dusk': 'Outside the cinema', 'story-front': 'The waterfront',
     'story-bay': 'The bay', 'story-promenade': 'The promenade',
@@ -26,6 +30,7 @@ def rows(name):
 
 def build():
     made = {(r['picture'], r['drawn']): r['maker'] for r in rows('made.csv')}
+    eyes = looks.everybody()
     order = list(titles)
     cases = []
     for row in rows('codex.csv'):
@@ -40,7 +45,16 @@ def build():
         slug = key + ('-page' if version in copies else '')
         if any(r['slug'] == slug for r in cases):
             raise ValueError(f'Map each version of {key} to its own photograph and address')
-        cases.append(dict(**row, maker=made.get(version, 'renderer'), title=title, src=path, slug=slug))
+        date = datetime.fromisoformat(row['drawn']).timestamp()
+        holds = looks.sent_back(key, date, eyes)
+        # Keep different judgements legible. Any return prevents release.
+        others = [r['what'] for who in holds if who != 'codex' for r in eyes[who]
+                  if r['picture'] == key and abs(date - r['time']) < looks.NEAR and r['verdict'] == 'back']
+        record = dict(row, maker=made.get(version, 'renderer'), title=title, src=path, slug=slug,
+                      reading=row['verdict'], verdict='back' if holds else row['verdict'])
+        if row['verdict'] == 'pass' and holds:
+            record['other'] = ' '.join(others) or 'Another reader returned a later drawing.'
+        cases.append(record)
     cases.sort(key=lambda r: order.index(r['picture']) if r['picture'] in order else len(order))
     data = json.dumps(cases, indent=2, ensure_ascii=False)
     (root / 'readings.js').write_text('// From codex.csv via readings.py\nconst readings = ' + data + '\n', encoding='utf8')

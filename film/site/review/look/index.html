@@ -18,7 +18,7 @@
   <section aria-label="Picture" class="lightbox">
     <nav aria-label="Choose a picture">
       <div class="picker">
-        <select id="filter" aria-label="Which readings"><option value="all">All</option><option value="back">Returned</option><option value="pass">Passed</option></select>
+        <select id="filter" aria-label="Which readings"><option value="all">All</option><option value="back">Returned</option><option value="pass">Unreturned</option></select>
         <select id="picker" aria-label="Choose a picture"></select>
       </div>
       <div class="step">
@@ -48,6 +48,7 @@
       <h1 id="title"></h1>
     </div>
     <p id="finding"></p>
+    <p id="other" hidden></p>
     <div id="inspect">
       <button id="point">Show detail</button>
       <span id="index"></span>

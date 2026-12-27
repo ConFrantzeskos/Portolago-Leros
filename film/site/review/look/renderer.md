@@ -57,3 +57,15 @@ The page bicycle passes the photographic look at the time used by the page. Its 
 [Inspect the nearest chairs](index.html#cinema-balcony). Made at 02:56:32 UTC on 27 December, drawn for the page at **2026-12-26T20:06:10+00:00**. Two of eleven room measures outside at both 1920 and 1600. The view clears the whole screen, which is reason to keep this camera. It goes back for the seats.
 
 In [the cinema model](../../../../pipeline/vision/cinema.py) the standards stand at 525 mm centres and are 24 mm thick. The plywood back spans 465 mm. That leaves 18 mm clear on each side, with no brackets to take the load. The tipping seat is narrower still. Add its pivots as well. Both levels use the same seats.
+
+## Council chamber · 03:04:45 UTC on 27 December
+
+[Inspect the chamber](index.html#townhall-council). The page uses **2026-12-26T20:06:10+00:00**. None of eleven room measures outside at either size. The skirting and cove both seem to float clear of the wall beside the windows. Show how the glass discs are held. Move the white pad just enough to clear the bronze knob in the view.
+
+## Three corrections after a second look
+
+The [independent readings](cold.csv) caught a continuous line of daylight at the [hospital door](index.html#hospital-hero), the missing edge of the [church window](index.html#church-hero) and the stems in the [glass of spoons](index.html#querini-hero). I had passed all three. The enlarged views bear out the objections, and all three now go back.
+
+The hospital model does have a pull on one face of the leaf. Check the stop at the jamb and the hardware facing the hall. In [the bar](../../../../pipeline/vision/bar.py), the spoons start 12 mm off centre and lean inwards. I averaged each ring of 26 vertices and interpolated the crossing of the glass axis between adjacent rings. At inclinations of 76°, 79° and 82° the centres cross about 94, 105 and 120 mm above the counter. Three spoons share the first inclination. Turn the handles outwards, give the bowls space at the bottom and check against the inner radius of the glass.
+
+I still count the short joint at the [piazza](index.html#townhall-piazza) as minor. The first reader sent it back for the two grids of paving that meet there. The full view stays out. The viewer uses the union of returns in the review folder. A picture without a return still needs its other looks and date checks.
