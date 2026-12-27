@@ -29,8 +29,9 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 15. **Every scene has a lighting design,** inside and out, shops too, in 1938 and in the future, even where no lamp is on. [lighting.md](lighting.md)
 16. **What was curved is stored and built as a curve,** and every position is checked against two surveys before anything is built on it. [layers.md](layers.md)
-17. **The platform is itself one of the architects' creations.** It is planned as they planned a building, with today's means. It never imitates their drawings. [art-direction.md](art-direction.md)
-18. **Film and page say early where Leros lies, why that mattered and how small the town is.**
+17. **One base for every execution,** film, flight, game, page or later change. Every element carries what it rests on, from photographed to imagined, and every output the number of the base it came from. Changes lie on top as sheets of their own. [layers.md](layers.md)
+18. **The platform is itself one of the architects' creations.** It is planned as they planned a building, with today's means. It never imitates their drawings. [art-direction.md](art-direction.md)
+19. **Film and page say early where Leros lies, why that mattered and how small the town is.**
 
 ## Which source outranks which
 

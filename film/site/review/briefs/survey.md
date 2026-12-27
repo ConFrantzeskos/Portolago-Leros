@@ -25,7 +25,7 @@ Start a surveyor of your own for each line, side by side. For every number: the 
 4. **Places of all buildings of the town:** hotel, cinema, town hall, market, the blocks of Via Querini, school, church, customs house, sailors' barracks, hospital, Caserma Regina, Casa Rossa, house no. 26, warehouse, villas, petty officers' flats, workers' houses. At least three corners of each at the foot of the wall, and its turn in degrees.
 5. **One proof by eye.** Take the 1940 photograph, solve its camera from the market and the blocks of Via Querini alone, and say where in the picture the round front of the cinema, the corner of the hotel's tower and the wall must then stand. Do they?
 
-Push `film/site/review/survey/codex.csv` with the columns `layer, object, point, east, north, up, source, may be out by`, and `codex.md` with one page of findings. First state after two hours, then as it grows.
+Push `film/site/review/survey/codex.csv` with the columns `layer, object, point, east, north, up, grade, state, source, may be out by` ([grades and states](../../../../pipeline/vision/standards/layers.md)), and `codex.md` with one page of findings. First state after two hours, then as it grows.
 
 ## Antigravity: the documents
 
