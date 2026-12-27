@@ -5,6 +5,8 @@ BL farm.py town.blend out [what ...] [samples=64] [reel=PATH_TO_REEL_PYTHON] [li
 BL is the Python that holds bpy. what is any of: test photos film alive walks views stills, or the names of single shots, or views as <site>:<view>
 (villa-03:an-* takes every view that starts so); all of the first, in that order, when left out. Run it from anywhere. It can be stopped at any moment and started again: whatever is finished is kept.
 
+It draws nothing but `test` until the ground and the places are locked (canon.py). trial=1 lets it draw on open layers, for a picture that nobody will show.
+
 scale=2 makes everything twice as wide, clips included, for a master in 4K.
 dense=2 puts one more key picture between every two, for cleaner motion, at twice the time. Choose it before a shot is begun. moves.DENSE names the shots that always have it.
 
@@ -34,6 +36,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "film" / "site")]
 sys.path.append(str(HERE / "alive"))
+import canon
 import develop
 import lago
 import light
@@ -201,6 +204,34 @@ def note(out, text):
         f.write(time.strftime("%H:%M:%S ") + text + "\n")
 
 
+class Orders:
+    """New orders end the queue at the next finished picture, not at the end of the night. Asked every ten minutes; without a network it carries on."""
+    PAGES, BRANCH = ("film/site/review/briefs/m5.md", "PLAN.md"), "claude/eloquent-lamport-3ip2o5"
+
+    def __init__(self, out, on=True):
+        self.out, self.on, self.at, self.had = out, on, time.time(), self.read("HEAD")
+
+    def read(self, where):
+        got = subprocess.run(["git", "rev-parse", *(f"{where}:{p}" for p in self.PAGES)], cwd=HERE, capture_output=True, text=True)
+        return got.stdout if got.returncode == 0 else None
+
+    def new(self):
+        if not self.on or time.time() - self.at < 600:
+            return False
+        self.at = time.time()
+        try:
+            if subprocess.run(["git", "fetch", "-q", "origin", self.BRANCH], cwd=HERE, capture_output=True, timeout=60).returncode:
+                return False
+        except (subprocess.TimeoutExpired, OSError):
+            return False
+        now = self.read("FETCH_HEAD")
+        if self.had and now and now != self.had:
+            note(self.out, "NEW ORDERS: pull, read PLAN.md and briefs/m5.md, then start the queue that they ask for")
+            self.on = False
+            return True
+        return False
+
+
 def checked(png, a, spec):
     """One line on a finished picture's light and colour, held against genuine photographs of the same hour (lightcheck.py, standards/light.md)."""
     which = lightcheck.kind(a, spec)
@@ -273,6 +304,8 @@ def jobs(words, table, sites, samples):
 def main():
     words = [a for a in sys.argv[1:] if "=" not in a]
     opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+    if words[2:] != ["test"] and "trial" not in opts:
+        canon.require("places")
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
     global ROOMS
     ROOMS = int(opts.get("rooms", 0))
@@ -297,6 +330,7 @@ def main():
     import probes
     flags.find(table, json.loads(scene.get("flags", "[]")))
     clips, made, failed = Clips(out, python, float(opts.get("scale", 1))), 0, []
+    orders, halted = Orders(out, opts.get("orders") != "off"), False
 
     def moves_in(name, width, samples):
         """Draw what moves in a shot, by the town's own light at that spot. The clip follows, on the processor."""
@@ -313,6 +347,8 @@ def main():
 
     for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
         clips.step()
+        if halted or orders.new():
+            break
         t0, width = time.time(), round(width * float(opts.get("scale", 1)) / 32) * 32
         try:
             if kind == "key":
@@ -324,8 +360,13 @@ def main():
                 try:
                     while not shoot.moving_one(scene, sites, name, spec, out / "keys"):
                         clips.step()
+                        if orders.new():
+                            halted = True
+                            break
                 finally:
                     shoot.FLYING.clear()
+                if halted:
+                    break
                 if (flags.left(name) or name in LAYERS) and not (out / "keys/clips" / f"{name}.mp4").exists():
                     if moves_in(name, round(1920 * float(opts.get("scale", 1))), samples):
                         clips.add(name, True)

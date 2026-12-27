@@ -11,6 +11,7 @@ import json
 import sys
 from math import cos, hypot, radians, sin
 
+import canon
 import survey
 import lago
 
@@ -23,11 +24,13 @@ def frame(x, y, z, turn):
     return [[c, -s, 0, x], [s, c, 0, y], [0, 0, 1, z], [0, 0, 0, 1]]
 
 
-PLACES = dict(grid=GRID, market=frame(2733.4, -3842.8, 1.80, 17.1))      # the sheet on which the market's cameras were set out by eye
 # Where the building itself stands, from its own plan to the map: solved on two photographs of the 1930s, the survey and the roofs from the air. town.py
 # checks the model against it. RING: how much wider the ring was built than drawn (asbuilt.py). The cameras inside it moved out with it.
-MARKET = [[0.983127, -0.182922, 0, 2733.4265], [0.182922, 0.983127, 0, -3842.8369], [0, 0, 1, 2.1163], [0, 0, 0, 1]]
+_market = canon.settled("market")
+MARKET = frame(*_market["grid"], _market["level"], _market["turn"])
 RING = 1.058
+# The sheet on which the market's cameras were set out by eye. It moves with the building; its zero is the pavement outside, 0.32 m below the floor.
+PLACES = dict(grid=GRID, market=frame(MARKET[0][3] - 0.0265, MARKET[1][3] + 0.0369, MARKET[2][3] - 0.3163, 17.1))
 
 
 def on_sheet(x, y, z):
@@ -38,8 +41,8 @@ def on_sheet(x, y, z):
     return tuple(round(sum(m[i][j] * d[i] for i in range(3)), 3) for j in range(3))
 
 
-BAY = [(0, (2839.4, -3962.2, 3.1), (2893.9, -4046.1, -0.4), 35)]
-TOWN = [(0, (2760, -4180, 1.0), (2735, -3900, 9.0), 85)]
+BAY = [(0, (2839.4, -3962.2, 2.3), (2893.9, -4046.1, 0.0), 35)]
+TOWN = [(0, (2760, -4180, 1.4), (2735, -3900, 9.4), 85)]
 
 
 def shot(name, site, seconds, keys, hour, day=DAY, **more):
@@ -69,17 +72,17 @@ def ring(radius, start, end, look, z=1.6, up=1.5, lens=24, seconds=10.0, n=5):
 
 FILM = [
     shot("film-01", "grid", 12, BAY, 5.0, sky="dusk", trim=[-3.0, -0.2], sea=0.006, warmth=-0.5),
-    shot("film-02", "grid", 9, [(0, (2904.0, -3931.0, 3.6), (2910.1, -3925.9, 3.3), 40), (9, (2904.0, -3931.0, 3.6), (2910.1, -3925.9, 10.0), 40)], 5.3, sky="dusk", trim=-0.5, warmth=-0.4, level=False, count=4),
+    shot("film-02", "grid", 9, [(0, (2904.0, -3931.0, 3.21), (2910.1, -3925.9, 2.91), 40), (9, (2904.0, -3931.0, 3.21), (2910.1, -3925.9, 9.61), 40)], 5.3, sky="dusk", trim=-0.5, warmth=-0.4, level=False, count=4),
     shot("film-03", "grid", 9, TOWN, 5.35, sky="dusk", trim=-0.6, sea=0.006, warmth=-0.3),
-    shot("film-04", "grid", 10, drift((3042, -5121, 2.0), (3162.4, -5354, 12.0), 40, (0.25, -0.12, 0), 10), 5.95, sky="first", trim=-0.2, sea=0.007),
-    shot("film-05", "grid", 12, drift((2822.0, -3800.2, 3.2), (2716.0, -3851.0, 5.0), 35, (0.12, 0, 0), 12), 6.35, sky="clear low", trim=0.4),
+    shot("film-04", "grid", 10, drift((3042, -5121, 2.4), (3162.4, -5354, 12.4), 40, (0.25, -0.12, 0), 10), 5.95, sky="first", trim=-0.2, sea=0.007),
+    shot("film-05", "grid", 12, drift((2822.0, -3800.2, 3.74), (2716.0, -3851.0, 5.54), 35, (0.12, 0, 0), 12), 6.35, sky="clear low", trim=0.4),
     shot("film-06", "grid", 10, [(0, (2752, -4085, 92), (2716, -3850, 6), 35), (10, (2750.2, -4073, 92), (2715, -3840, 6), 35)], 6.7, sky="clear low"),
     shot("film-07", "customs", 9, [(0, (-13.7, -3.1, 1.65), (3.9, 3.35, 4.0), 32), (9, (-9.4, -1.6, 1.65), (3.8, 3.5, 3.9), 32)], 16.7, sky="clear"),
     shot("film-08", "villa-03", 5, drift((17.4, -8.6, 1.6), (14.8, 4.0, 2.3), 34, (0, 0.10, 0), 5), 7.5, sky="clear"),
     shot("film-09", "palazzina-06", 6, [(0, (26.5, -3.8, 2.05), (21.0, 5.6, 3.65), 32), (6, (26.3, -3.4, 2.7), (21.0, 5.6, 3.45), 32)], 16.1, sky="clear"),
-    shot("film-10", "grid", 8, [(0, (2655, -3692, 20.8), (2682, -3730, 2.3), 35), (8, (2659.4, -3696, 20.8), (2686, -3734, 2.3), 35)], 8.3, sky="blue"),
+    shot("film-10", "grid", 8, [(0, (2655, -3692, 23.48), (2682, -3730, 4.97), 35), (8, (2659.4, -3696, 23.47), (2686, -3734, 4.97), 35)], 8.3, sky="blue"),
     shot("film-11", "regina", 7, drift((1.5, -17.2, 1.35), (0.1, -5.4, 3.3), 34, (0, 0.10, 0), 7), 8.6, sky="blue"),
-    shot("film-12", "grid", 13, [(0, (2836.0, -3893.3, 3.45), (2825.0, -3887.6, 4.05), 32), (6.5, (2827.2, -3892.2, 3.45), (2816.2, -3886.6, 4.05), 32), (13, (2818.4, -3891.8, 3.45), (2807.4, -3887.3, 4.05), 32)], 10.1, sky="clear", trim=0.3, count=7),
+    shot("film-12", "grid", 13, [(0, (2836.0, -3893.3, 3.05), (2825.0, -3887.6, 3.65), 32), (6.5, (2827.2, -3892.2, 3.05), (2816.2, -3886.6, 3.65), 32), (13, (2818.4, -3891.8, 3.04), (2807.4, -3887.3, 3.64), 32)], 10.1, sky="clear", trim=0.3, count=7),
     shot("film-13", "market", 7, [(0, (-9.0, -34.0, 1.6), (-18.0, -8.0, 6.4), 30), (7, (-9.0, -33.7, 1.6), (-17.6, -6.0, 13.6), 32)], 10.2, sky="high"),
     shot("film-14", "market", 10, ring(8.3, 203, 231, 176, n=7), 11.3, sky="high", trim=0.2, count=7),
     shot("film-15", "hotel", 14, [(0, (34.4, 3.1, 1.6), (20.0, 2.6, 2.1), 30), (14, (30.8, 3.1, 1.6), (16.0, 2.55, 2.0), 30)], 11.8, sky="high"),

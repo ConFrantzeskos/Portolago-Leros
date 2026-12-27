@@ -17,7 +17,9 @@ from math import radians
 
 import numpy as np
 
-LEVEL = 2.44
+import canon
+
+LEVEL = canon.settled("barracks")["level"] - 0.09                 # with the pavement at the barracks, as the photograph shows it
 PLAN = [(-43.0, 14.0), (60.0, 14.0), (60.0, 57.0), (47.0, 57.0), (47.0, 101.5), (-43.0, 101.5)]   # from the middle of the barracks, y inland
 AT, WIDE, LONG = 37.93, 0.60, 0.90
 RUN = 17.0, 101.0

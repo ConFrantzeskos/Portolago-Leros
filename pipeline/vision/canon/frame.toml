@@ -56,7 +56,7 @@ reading = 0.8
 common = 0.5            # two ways of taking off the lean differ by that much at a height of 11 m, by its own report
 
 [surveys.own]
-name = "The builder's readings of hotel and cinema on the picture of 2024. Not blind"
+name = "The builder's readings of hotel, cinema, town hall, hospital and warehouse on the picture of 2024. Not blind"
 root = "esri-2024"
 reading = 0.4
 common = 0.25
@@ -69,23 +69,74 @@ reading = 1.0
 common = 0.6
 
 [surveys.photo40]
-name = "The photograph of 1940 as a surveyor: its camera is fitted on the roofs of all the other buildings, never on the one it reads"
+name = "The photograph of 1940 as a surveyor: its camera is fitted on the sea wall, on kerbs that still stand and on roof corners with their heights left free"
 root = "oblique-1940"
 reads = "north"
 reading = 0.6
 common = 0.6
 
 [surveys.photo40_near]
-name = "The same, for a house that is gone and stood between two that it knows, the customs house and the shops. There it reads both ways"
+name = "The same, for the foot of a wall that stands on pavement of known height. There it reads both ways"
 root = "oblique-1940"
 reading = 0.6
+common = 0.6
+
+[surveys.roofs21]
+name = "Roof corners on the picture of 2021, read blind by Codex and brought down to the ground by the lean measured along the sea wall"
+root = "wv03-2021"
+reading = 0.8
 common = 1.2
+lean = 0.17            # not known better than this, in metres for each metre of height above the ground
+
+[surveys.walls24]
+name = "The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees"
+root = "esri-2024"
+
+[surveys.eaves24]
+name = "Codex: the long south eave of the town hall on the picture of 2024, three passes"
+root = "esri-2024"
+
+[surveys.eaves21]
+name = "Codex: the same eave on the picture of 2021, three passes"
+root = "wv03-2021"
+
+[surveys.square]
+name = "Seven photographs of the square, 1935 to 1949, in one solution. Two programs, three readers, each photograph left out in turn (film/site/review/survey/square.md)"
+root = "photographs-of-the-square"
+reading = 0.4
+common = 0.5
+
+[surveys.air43]
+name = "Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north"
+root = "air-1943"
+reading = 2.8
+common = 1.0
+
+[surveys.gazette]
+name = "The State's ground survey of July 2021, warehouse and barracks: Government Gazette D 433, 25 May 2023, p. 4648. The step from the Greek grid is good to 1 m: the barracks come out 0.86 m east and 0.59 m north of ours and right in length and turn, so that much is taken off and the warehouse is the test"
+root = "state-survey-2021"
+reading = 0.1
+common = 0.6
+shift = [-0.86, -0.59]
 
 [surveys.plan]
 name = "Corners on the town plan of about 1934, laid on the picture by 16 points"
 root = "plan-1934"
 reading = 0.5
 common = 1.3
+reads = "meant"          # drawn before the houses were built: it confirms a place, and accuses only of a blunder
+
+[surveys.base_plan]
+name = "The plan of the naval base, after 1935 (film/site/archive/base-plan.jpg), laid on barracks, ice works, provision store and round landing. A regulation tennis court beside the club comes out right to 0.2 m"
+root = "base-plan-1936"
+reading = 2.0
+common = 1.5
+
+[surveys.plan33]
+name = "The town plan of 16 September 1933 (film/site/archive/plan-1933.jpg), laid on the barracks and the round landing"
+root = "plan-1933"
+reading = 2.5
+common = 2.0
 
 # To lay a source on the picture: add `shift`. `scatter` is what is left at the points that were tried, `allowed` the most that its use can bear.
 
@@ -125,12 +176,40 @@ allowed = 2.0
 use = "what was meant. Hotel, customs house, barracks and sea wall stand as drawn. The cinema was built 5 to 6 m further east, the west ends of the curved shops 3 to 6 m off, and the plan shows no round market"
 
 [sources.oblique_1940]
-name = "The air photograph of 1940 looking west, published by rerumromanarum.com"
-camera = { east = 3082.7, north = -3921.4, height = 141.5, azimuth = 279.7, down = 26.7, roll = 0.4, focal = 1573, centre = [434, 268] }
+name = "The air photograph of 1940 looking west (film/site/archive/aerial.jpg, 1610 x 1064)"
+picture = "film/site/archive/aerial.jpg"
+sun = 250
+camera = { east = 3071.8, north = -3911.99, height = 143.4, azimuth = 280.03, down = 28.48, roll = -1.31, focal = 2831.3, centre = [899.9, 540.38], stretch = 0.99 }
 readings = { a = { points = 12 } }
-scatter = 1.2
+scatter = 0.6
+allowed = 1.0
+use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall and only to 2 or 3 m on a roof. Fitted on the sea wall and the kerbs that still stand, with roofs of free height. Method and test: film/site/review/survey/photo-1940.md"
+
+[sources.oblique_1933]
+name = "The air photograph of about 1933 looking north-east (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)"
+sun = 240
+camera = { east = 2184.97, north = -4304.97, height = 436.76, azimuth = 55.27, down = 27.58, roll = 8.91, focal = 4236.32, centre = [1677.8, 625.3], stretch = 1.0394 }
+readings = { own = { points = 21 } }
+scatter = 0.8
 allowed = 1.5
-use = "what stood in 1940 and its shape. North and south to 1 m, east and west only to 2 to 5 m, because it looks along that line"
+use = "what stood in about 1933, and a second look at every place from the side opposite to 1940. Sea wall, market, customs house, school, three blocks of shops and two jetties in one solution: each left out in turn, the rest put it within 0.2 to 1.3 m. It confirms a place and never makes one. The print may not be shown (film/site/review/survey/photo-1933.md)"
+absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older houses where the hotel and the cinema stand today
+
+[sources.square_front]
+name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
+picture = "film/site/archive/square.jpg"
+sun = 210
+camera = { east = 2793.814, north = -3945.172, height = 2.565, azimuth = 299.859, down = -4.976, roll = 0.232, focal = 1396.4, centre = [458.9, 199.9] }
+scatter = 0.6
+use = "trial: how the buildings of the square stand to one another. Its camera was solved with the town held still, by marks across the line of sight and the horizon only. Hotel and town hall, each left out, lie 0.6 and 0.2 m from where it sees them. It says nothing about where the square lies on the island"
+
+[sources.hotel_front]
+name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
+picture = "film/site/archive/albergo-roma.jpg"
+sun = 200
+camera = { east = 2677.905, north = -3937.574, height = 2.570, azimuth = 37.767, down = -5.840, roll = -0.201, focal = 3506.2, centre = [1029.5, 581.5] }
+scatter = 0.6
+use = "trial: hotel and market against one another. One camera fits both towers to 0.05 m if the hotel's is 8.1 by 7.7 m, and to 0.4 m as it is built. It says nothing about where the pair stands on the island"
 
 [sources.mosaic_1943]
 name = "The vertical air photographs of August 1943, joined"

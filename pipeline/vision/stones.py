@@ -15,6 +15,9 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+import canon
+
+SEA, QUAY = canon.layer("land")["zero"]["above_mean_sea"], canon.layer("land")["quay"]["level"]
 LENGTH, TOE = 14.0, 3.0        # one length of bank, and how far from the wall it meets the water
 # Metres east on the grid, then from the wall to the water's edge.
 WIDTH = [(2624, 1.8), (2633, 2.4), (2650, 2.5), (2668, 2.9), (2682, 3.3), (2694, 3.8), (2712, 3.2), (2730, 2.9), (2740, 3.4), (2756, 3.4), (2766, 3.4), (2770.5, 2.4)]
@@ -47,8 +50,9 @@ def rocks(detail=2):
 
 
 def floor(d):
-    """Height of the packed core under the loose stones, at a distance from the wall."""
-    return np.interp(d, (0, 0.5, TOE, TOE + 1.6, 8), (0.60, 0.48, -0.80, -1.35, -1.35))
+    """Height of the packed core under the loose stones, at a distance from the wall. The loose stones lie about 0.4 m deep on it, so the bank comes up to a hand's breadth
+    under the coping and meets the water at TOE."""
+    return np.interp(d, (0, 0.5, TOE, TOE + 1.6, 8), (QUAY - 0.70, QUAY - 0.78, SEA - 0.40, SEA - 0.95, SEA - 0.95))
 
 
 def settle(out, count=820, seed=3):
@@ -128,12 +132,20 @@ def settle(out, count=820, seed=3):
     kind = np.array([k for k, _ in made])
     place = np.array([np.array(o.evaluated_get(graph).matrix_world) for _, o in made])
     x, y, z = place[:, 0, 3], place[:, 1, 3], place[:, 2, 3]
-    keep = (x > 0) & (x < LENGTH) & (y < 0) & (y > -7) & (z > -2) & (z < 1.9)
+    keep = (x > 0) & (x < LENGTH) & (y < 0) & (y > -7) & (z > SEA - 1.6) & (z < QUAY + 0.3)
     data = dict(kind=kind[keep], place=place[keep].astype(np.float32))
     see = seen(data)
-    np.savez_compressed(out, **{k: v[see] for k, v in data.items()})
+    np.savez_compressed(out, levels=np.array([SEA, QUAY]), **{k: v[see] for k, v in data.items()})
     print("STONES", len(see), "seen of", keep.sum(), "of", count, "top by the wall", np.percentile(z[keep & (y > -0.6)], 90).round(2),
-          "at the water", (-y[keep & (abs(z + 0.4) < 0.15)]).mean().round(2), flush=True)
+          "at the water", (-y[keep & (abs(z - SEA) < 0.15)]).mean().round(2), flush=True)
+
+
+def stale(heap):
+    """Whether a heap was tipped for another height of quay or sea than the canon gives now, or before heaps said so."""
+    if not Path(heap).exists():
+        return True
+    with np.load(heap) as f:
+        return "levels" not in f or not np.allclose(f["levels"], (SEA, QUAY), atol=0.005)
 
 
 def paint(kind):
@@ -179,7 +191,7 @@ def paint(kind):
         r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = 1, 0
         l.new(add.outputs[0], r.inputs["Value"])
         return r.outputs[0]
-    wet, weed = band(-0.42, -0.24), band(-0.66, -0.50)
+    wet, weed = band(SEA - 0.02, SEA + 0.16), band(SEA - 0.26, SEA - 0.10)
     dark = node("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
     dark.inputs[7].default_value = (0.36, 0.33, 0.28, 1)
     l.new(wet, dark.inputs[0])
@@ -299,7 +311,7 @@ def seen(data, step=0.05):
         d = Vector(look).normalized()
         for x in np.arange(-0.5, LENGTH + 0.5, step):
             for y in np.arange(-6.5, 0, step):
-                _, _, i, _ = tree.ray_cast(Vector((x, y, 0.3)) - d * 8, d)
+                _, _, i, _ = tree.ray_cast(Vector((x, y, SEA + 0.4)) - d * 8, d)
                 if i is not None:
                     hit.add(own[i])
     return np.array(sorted(hit))

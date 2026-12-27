@@ -6,27 +6,23 @@
 # Levels are metres above the zero of the architects' drawings. That zero is mean sea level to within about 0.4 m: fairly sure and not proved. The doubt is common to
 # every level here and stands in none of them.
 
-not_known = [
-  "Which level of the sea the drawings call zero. No bench mark has been found",
-  "Any written level south of N -3832 or west of E 2615 below N -3690. There the even slope is carried on to the shore",
-  "The floors of the hotel, the curved shops, the customs house, both barracks and the Casa Rossa",
-  "The state of the quays at Lepida and San Giorgio in 1938. They stood by November 1942",
-]
-
 [zero]
 name = "the zero of the I.N.C.I.S. sheets of 1934"
 above_mean_sea = 0.0
 may_be_out = 0.4
+not_known = "How high the whole town stood above the sea, to better than 0.4 m. No bench mark of the time is known, and the sea itself moved by a hand or two with wind and season. Against one another the heights along the avenue are sure to 0.1 m, by the architects' own sheet"
 why = "The quay stood 0.85 m above the water in photographs of 1935 and 1936 and 0.55 to 0.7 m in 1944 to 1949. The drawings alone, carried on to the shore, put the ground there at 0.61 to 0.67 m. Antigravity: the sewer in the avenue lies at 0.60 a hundred metres from the bay and runs to it by its own fall, so the sea cannot stand much above the zero"
 
 [ground]
 file = "ground.npz"            # the natural ground every 10 m over E 2160 to 3040, N -4340 to -3540: `canon.ground(e, n)`
-mark = "5f824dcd3046fbd3"
+mark = "fdfafeee1b74711c"
 shore = 0.77          # level where the beach of 1924 was
 rise = 0.0122          # for each metre inland
 streets_above_gardens = 0.64   # median of 24 pairs, half of them between 0.3 and 0.9
 tested = "81 written levels, hidden in blocks of 60 m and found again: 0.42 m scatter, 95 of 100 within 0.79 m. On the slopes 1.0 m scatter"
 satellite = "Copernicus reads 2.0 m too high in the town, 0.9 m scatter. It is used on the slopes only, corrected for roofs and trees"
+west_hill = "The hill west of the naval base, south of N -4100 and west of E 2300, has no written level within 440 m. The even slope of the town had been carried over it, 5 to 10 m too low. Since 27 December 2026 it is the satellite less its roofs and trees, sure to about 3 m"
+west_hill_test = "The commander's house stands on it. The photograph of 4 November 1935 puts its terrace 8.9 m above the ground of the barracks, 10.0 on this zero, on a wall 3.3 m high. The hill now runs from 5.7 at the foot of that wall to 10.0 behind the house. The photograph had no part in making it"
 
 [quay]
 level = 0.80

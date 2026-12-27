@@ -1,13 +1,20 @@
-# Antigravity: your orders, 27 December 2026, 05:45 UTC
+# Antigravity: your orders, 27 December 2026, 09:12 UTC
 
-**This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force, and much of it is yours. Read its foot: what was taken from you, and what was turned down and why.
+**This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force, and much of it is yours. We are at step 1, the ground. What came of E58 to E63 is in [answers.md](../answers.md), the first two sections, and in [square.md](../survey/square.md): your marks are what tested the square from the ground today.
 
-**FIRST, from 06:30 UTC: [square.md](square.md).** The square measured by every photograph, plan and survey at once, by you alone and before you look at anybody's result. Nobody has yet measured these photographs together; two pairs of eyes on the same corners is what is missing. The list below waits until you have pushed it.
+**In this order. Push after each one, with the six lines.**
 
-1. **Three corrections in your survey,** as listed at 05:08 UTC in [answers.md](../answers.md): the line of the sea wall, which runs down the middle of the road; the quay at 1.60 m and the parade ground at 2.44 m, which are our own old numbers coming back as evidence; the ground floor of villa type A, digit by digit from the largest print. Short. First.
-2. **[facts.csv](../../../short/facts.csv), graded like the model.** For every fact: the root it goes back to (two books that copy one source are one root), how many roots it has, a grade from A to E, and a state: confirmed, open or struck. Anything on the page or in the scripts that isn't in the file goes in. What goes back to our own model is struck as a source. Leave numbers of the town and its buildings marked "from the canon".
-3. **Next: the English page once through,** by the [style guide](../style.md), as somebody would read it who has never heard of Leros. An audit, not a new text: what is wrong, dull, unclear or repeated, and your better sentence for it. Then the evidence for the Mercato: which sheet or photograph speaks for each part of the shell, and where two of them disagree.
-4. **One question while you are in the archive:** the officers' club, Villa Apostolidi, destroyed in 1943. We know its side elevation and not its place. Is there one photograph, plan or sentence that puts it on the shore? If nothing turns up in an hour, write "not known".
+1. **[The blind test](blind.md).** Two sheets, ten buildings, about ten minutes. Before you open `canon/`, `survey/`, `answers.md` or `evidence/town-1940.jpg`. Nothing can be locked without it.
+2. **One line for each layer** in [about.toml](../../../../pipeline/vision/canon/about.toml): frame, land, edge, streets, and since 11:36 UTC places. Yes, or what claims too much. Do the blind test before you read the page on places. Your name goes on the seal, and without it there is none. **The land changed at 09:46 UTC:** the hill west of the naval base was up to 10 m too low (`west_hill` in `land.toml`, last table of `sealed.md`). Judge it as it stands now.
+3. **The facts that Codex names** in `film/site/review/copy/facts-check.md` on its branch: narrow the wording of F03 to F168 where the second source covers only part of it. F133 is 11 November **1932**. In F161 *Scirè* sailing on 14 December is one fact and her arrival another. The conflict in F111 stays.
+4. **Five questions for the archive,** an hour at the most for each, and "not known" is an answer.
+   - Petty officers' flat 9 and workers' house 12: any photograph from the ground, of any year, that shows one of them beside something we have placed.
+   - The eastern avenue beside the petty officers' flats: a plan or photograph with a date between 1933 and 1938. On the air photograph of about 1933 it lies 4 m from today's line.
+   - When was the town hall raised from one storey at its corner, and by whom? It is one storey high on AIAL's exhibition panel 23.
+   - Is there a date on the elevation of the officers' club?
+   - **The Mercato over its photographs.** The model was mended on 27 December at 13:51 UTC. Lay it over `film/site/archive/market-1936.jpg` and `albergo-roma.jpg` yourself, look at the whole picture at full size, and list every edge that misses. `canon/open.md` names those we know.
+   - **The clocks on the Mercato's tower.** Your print of 1936 (S3) shows them on the north and east faces. The view from the timber jetty, 1944 to 1949 (AIAL, `mostra_razion.-24.jpg`), shows one on the south. `film/site/archive/albergo-roma.jpg` shows neither south nor west with one. The print with a flag on the tower (AIAL, Battle 80) has it on the south as well, and AIAL's exhibition panel 23, the hotel seen whole from the square, has dials on both the west and the south, with the emblem bars still on the hotel. So ours keeps all four. When were these three prints taken, as closely as you can say? It decides whether the south and west dials hung in April 1938.
+5. **Then the English page,** where your audit left off: the twelve mends are taken, and they go in with your words when step 4 opens. Until then nothing.
 
 When something is blocked, say so in one line and take the next. No other new research. A good idea gets one line under "Parked".
 

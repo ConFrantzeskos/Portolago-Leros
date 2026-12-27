@@ -25,6 +25,8 @@
 
 **One fine source places a thing, a second and coarser one confirms it.** The second must be able to show a mistake of 1.5 m, or it confirms nothing.
 
+**A house has a direction as well as a place.** The hospital's middle was right to 0.2 m, and it stood 4 degrees askew with its ends 2.7 m out. Read the walls themselves, with nothing of ours laid over them: our own outline fits best at the angle at which it was once traced, right or wrong. `canon.py` holds the turn against the walls.
+
 **A right angle is a guess too.** Nobody measures a corner that looks square. Every building's turn is measured on its own, and so is every wing. The cinema stands at 96 degrees to the hotel, and we had drawn 90.
 
 **A source that goes back to our own model is no source.** The quay stood at 1.60 m in our code, went from there into a research note and came back as evidence.
@@ -35,7 +37,7 @@
 2. **The machine tests it.** `python pipeline/vision/canon.py` compares it with the surveys, looks for curves made of straight pieces, for buildings standing in a street, in the water or in one another, for a shift that all of them share, and for a layer that contradicts the one below. It answers yes, no or *this reading can't say*, and it tries itself on planted faults before it answers at all.
 3. **A second surveyor measures it again, blind,** from the sources and without opening our numbers. For layers 0 to 5 that is Codex, with a surveyor on the builder's side doing the same.
 4. **A third reader takes the documents:** plans, contracts, dimensions written on drawings, photographs with dates. That is Antigravity.
-5. **Differences larger than the table allows are settled by one more source.** Never by an average, never by a vote, never by whoever built it.
+5. **Differences larger than the table allows are settled by solving every source together** (see below), with one more source if there is one. Never by the average of two, never by a vote, never by whoever built it.
 6. **Count the roots.** Two surveyors on one picture are one witness. Often the written measurement that the third reader brings is the true second.
 7. **One outside test.** A few points that everybody agreed on are held against something that none of them used. **For every building, and for the town as a whole, that test is a photograph of the time:** see the next heading.
 8. **It is locked.** The file is sealed with its three readers, its two roots, the outside test and a list of what isn't known, even if that list is empty. The machine refuses a seal while anything is wrong or undecided, and the build refuses a file that no longer matches its seal. A seal proves that a file hasn't changed, and nothing else.
@@ -48,10 +50,11 @@
 2. **Hold points back.** At least a third of the points, and never fewer than four, are kept out of the fit and named before it is run. Only they count as the test.
 3. **Lay the bare model over the picture** at the photograph's own size: grey, no materials, edges as thin lines. Whoever judges it isn't the one who fitted it.
 4. **Write down the misses** in pixels, and in metres at that distance. The limits are those of the table above. A miss of three times the limit is a mistake in the model, in the camera or in the date of the picture, and it is explained in one line.
-5. **Ask what year it is.** A picture of 1944 shows the damage, one of 1933 a town half built. The sheet of the building says what had changed.
-6. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
-7. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
-8. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
+5. **Then mend the model and draw it again, until the lines fall on the building.** A miss that is written down and left isn't a check. The one who drew the overlay looks at it whole and at full size, and doesn't call it close while anybody can see a gap.
+6. **Ask what year it is.** A picture of 1944 shows the damage, one of 1933 a town half built. The sheet of the building says what had changed.
+7. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
+8. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
+9. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
 
 Which picture tests which building is listed in [canon/photographs.md](../canon/photographs.md). The cameras we have already found are used again, not found again.
 
@@ -60,6 +63,18 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 **No finished picture, clip or page picture is drawn while anything under it is open.** A quick picture made to test a layer is welcome, and is named a test.
 
 **The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 11 are finished.
+
+## All sources in one solution
+
+The owner's question on 27 December was: there are hundreds of photographs, plans and surveys, so why do you use one? We had set one picture against another, and whatever disagreed stayed open for hours. This is how it is done now, and it is how surveyors do it.
+
+1. **Every reading goes in together:** each photograph from the ground, each air picture, each satellite picture, each plan, each written dimension. `adjust.py` does it for the town.
+2. **What we don't know about a source is an unknown of the solution:** where its camera stood, how far the picture is shifted, how much it leans. A leaning picture says little about a roof and a good deal about the foot of a wall.
+3. **Leave each source out in turn.** A place that jumps when one source goes was resting on that one.
+4. **Plant a mistake of 0.9 m and find it again,** once with everything and once with the photographs alone. A strong source can swallow a mistake without a sign, so both are always run.
+5. **One place comes out, with its margin,** and it is built. Where the evidence is thin the margin is wide and the best answer still stands. Nothing stays open merely because two sources differ.
+6. **A plan shows what was meant.** It can confirm a place and warn of a blunder, and no more: the cinema was built 5 m from where it was drawn.
+7. **A house in the right place with one wrong wall is a matter for the shells,** not for the places. `canon.py` tells the two apart.
 
 ## One base for everything we ever make
 
