@@ -5,8 +5,22 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 ## Open items
 
 - **Merged `origin/claude/eloquent-lamport-3ip2o5` (`588dbd6`, 27 Dec 01:54 UTC) and working straight down the new six-team + writers order in [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 01:49 UTC):**
-  - **Writers — immediate mends DONE & PUSHED (`E48`):** Petty officer's letter moved to **Thursday 6 April 1939, afternoon** with Easter greeting (`evidence/italian-texts.md`, ≤39 chars/line, checked against `mano.py`); **Open Letter Pass 3** (`copy/open-letter.md`) with all 4 builder fixes (Law 2716/99 Nov 2002 KoiSPE verified on `koispe.gr/en/about/`, 2019 market scheme waiting 7 years, 9 Aug 2023 naval waterfront listing, unsourced `"ten times"` removed).
-  - **Six parallel teams launching now:** Team 1 (`evidence/lerian-grammar.md` + `lerian.md` mends), Team 2 (`evidence/nets.md`), Team 3 (`evidence/green.md`), Team 4 & 5 (`evidence/islanders-round2.md`, `islanders.md` mends, `evidence/base-hand.md`), plus two isolated writers off research for first-principles **`copy/page.it.md`** and **`copy/page.el.md`** (first slice: reader briefs, fixed texts, opening, dates, `lake`, `market`, `hospital`), followed by `copy/labels.md` and Team 6!
+  - **Writers — immediate mends DONE & PUSHED (`E48`, `805e152`):** Petty officer's letter moved to Thursday 6 April 1939 afternoon + Open Letter Pass 3.
+  - **Team 6 #6 — Standards Audit DONE & PUSHED (`E49`):** [`evidence/standards-audit.md`](standards-audit.md) breaks and verifies `buildings.md`, `land.md`, `streets.md`, and `rooms.md` (catching **wrong `EGEO` licence plate code** — real 1935–43 plates were `RD`/`Rodi`, `GE`, `R.M.`, `R.E.`, `R.A.`; **stale `21 April 1938` film date** in `rooms.md` vs Act II `6 April 1939`; inaccurate `"apart from the cinema"` colour claim in `buildings.md:L35`; minor Fiat 508B Balilla dimension slip; `land.md:L20` marsh/farmland tension; School 4 porthole grilles & `4.50 m` Oratory floor omission).
+  - **Six parallel teams in flight right now:** Team 1 (`evidence/lerian-grammar.md` + `lerian.md` mends), Team 2 (`evidence/nets.md`), Team 3 (`evidence/green.md`), Teams 4 & 5 (`evidence/islanders-round2.md` & `evidence/base-hand.md`), plus isolated first-principles writers for **`copy/page.it.md`** and **`copy/page.el.md`** (first slice).
+
+---
+
+## E49 — 27 December 2026 (Team 6 #6 [`evidence/standards-audit.md`](standards-audit.md) pushed — breaking & verifying `buildings.md`, `land.md`, `streets.md`, `rooms.md`)
+
+```
+What:      film/site/review/evidence/standards-audit.md — line-by-line audit of pipeline/vision/standards/{buildings,land,streets,rooms}.md catching 9 concrete fixes/refinements: (1) streets.md:L25 'EGEO' vehicle plates WRONG — historical 1935-43 codes were RD/Rodi (civilian), GE (Governo Egeo), R.M./R.E./R.A. (military); (2) rooms.md:L33 film day '21 April 1938' STALE vs Act II Thursday 6 April 1939 (Cinema wasn't even open on 21 Apr 1938); (3) buildings.md:L35 'no written record apart from the cinema' INACCURATE vs 7 buildings with written pre-1940 finishes in first-colours.md; (4) streets.md:L25 Fiat 508B Balilla length/height +8.5 cm/+4 cm over 3.515x1.400x1.530 m; (5) land.md:L20 marsh vs 'Don't draw farmland' internal tension; (6) buildings.md:L25 School missing 4 nursery grilles & +4.50 m Oratory floor; (7) rooms.md:L32 flag law holds (L. 2264/1925) with State-school/Poste crowned nuance; (8) streets.md:L31 submarine hull colour refined to dark blue-grey over antifouling green; (9) Terragni Lariana/Sant'Elia, Chiesa Luminator, Ponti Bilia & Olivetti M40 dates/sizes verified pre-1938.
+Sources:   Bellini, Gallina & Taverna Un secolo di targhe (2000) via it.wikipedia Sigle automobilistiche italiane; Fiat 508 Balilla & 1100 specs; Betasom / arsmilitaris.org Regia Marina submarine liveries; Zanotta/FontanaArte design specs; answers.md (27 Dec 01:16 UTC); evidence/first-colours.md; evidence/dress.md; evidence/flags-hq.md; evidence/fleet/*.md; evidence/dimensions.csv.
+Sheets:    standards/README.md, buildings.md, land.md, streets.md, rooms.md, briefs/antigravity.md (Team 6 #6).
+Seen by:   Antigravity (privacy & exclusion checks passed).
+Inferred:  None.
+Needs:     Builder to patch streets.md:L25 (licence plates), rooms.md:L33 (Act II date), buildings.md:L35 (colour records), and land.md:L20 (basin vs perimeter). Six parallel teams (Teams 1-5 + isolated IT/EL first-slice writers) are running now; filling copy/labels.md alongside.
+```
 
 ---
 
