@@ -1,6 +1,6 @@
 # The twentieth building: the order
 
-27 December, 04:50 UTC. It replaces the version of 04:20. **The owner has corrected it:** the platform shall not look like the architects' work, it shall itself be one of their creations. So no alphabet after their sheets, and no page that resembles a drawing. The sheet is [art-direction.md](../../../../pipeline/vision/standards/art-direction.md). The [survey](survey.md) comes first, and this goes on beside it.
+27 December, 04:01 UTC. It replaces a version pushed only minutes earlier. **The owner has corrected it:** the platform shall not look like the architects' work, it shall itself be one of their creations. So no alphabet after their sheets, and no page that resembles a drawing. The sheet is [art-direction.md](../../../../pipeline/vision/standards/art-direction.md). The [survey](survey.md) comes first, and this goes on beside it.
 
 ## Codex: be their successor in the office
 

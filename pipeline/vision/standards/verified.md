@@ -1,5 +1,7 @@
 # Verified layers: how we do everything
 
+*State of this page: found. It was written in one night and is being tested against [how others do it](../../../film/site/review/briefs/how-others.md).*
+
 **The founding rule of this project, by the owner, 27 December.** It holds for research, analysis, tools, building, writing, film and page, for every model and every helper. The other sheets are cases of it.
 
 > **Nothing carries weight until somebody independent has checked it. Nothing is built on what is still open. When something below turns out wrong, everything that rests on it opens again.**

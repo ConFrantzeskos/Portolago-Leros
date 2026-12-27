@@ -1,8 +1,11 @@
 # The survey: layers 0 to 4, measured again from nothing
 
-27 December, 04:00 UTC. The rules are in [layers.md](../../../../pipeline/vision/standards/layers.md). This page says who measures what.
+27 December, 03:53 UTC. The rules are in [layers.md](../../../../pipeline/vision/standards/layers.md). This page says who measures what.
 
 **Blind means blind.** Until your table is pushed, don't open these: `pipeline/vision/town.py`, `streets.py`, `shore.py`, the `SITES` of any building, `pipeline/atlas/build.py`, `pipeline/vision/canon/`, and the notes of the other surveyor. If you have a number from them in your memory, leave that object to a helper who hasn't.
+
+
+**A proven ruler.** `python pipeline/vision/survey.py test` proves it on your own machine, then `python pipeline/vision/survey.py map EAST NORTH HALF out.png` draws today's air picture on the grid. The grid itself agrees with PROJ to 0.1 mm. If you have a ruler of your own, all the better, because then two roads lead to the same place. But prove yours too, on something whose size is known, before you write down a single number.
 
 ## The grid
 
@@ -23,7 +26,8 @@ Start a surveyor of your own for each line, side by side. For every number: the 
 2. **The water's edge, from the quay below the Casa Rossa round the town to the point east of the school.** The outer top edge of the wall, a point every 5 m, from 1940 and 1943 where they show it and from what stands today. Say where it is one curve, where it has a true corner, where there is rock at its foot, where a jetty begins. Give each curve as a curve: its radius, or the few points a draughtsman would need.
 3. **Streets of the centre.** Kerb lines round the blocks of the market, hotel, cinema and Via Querini as they are in the photograph of 1940. The width of the road along the water, in five places.
 4. **Places of all buildings of the town:** hotel, cinema, town hall, market, the blocks of Via Querini, school, church, customs house, sailors' barracks, hospital, Caserma Regina, Casa Rossa, house no. 26, warehouse, villas, petty officers' flats, workers' houses. At least three corners of each at the foot of the wall, and its turn in degrees.
-5. **One proof by eye.** Take the 1940 photograph, solve its camera from the market and the blocks of Via Querini alone, and say where in the picture the round front of the cinema, the corner of the hotel's tower and the wall must then stand. Do they?
+5. **Heights, layer 1.** The ground of the town, its streets and its ground floors in metres above the sea. The best source is on paper: the architects' site plans for the officers' and the petty officers' houses, I.N.C.I.S. sheets 28 and 29, 1:200, with levels written in ([Raspollini](https://webthesis.biblio.polito.it/16504/), p. 44, and [AIAL's gallery](https://www.aial.gr/razionalismogallery2/)). Where is their zero? The satellite height model (`data/island/copernicus/`) sees roofs and tree tops: by how much is it too high in the town?
+6. **One proof by eye.** Take the 1940 photograph, solve its camera from the market and the blocks of Via Querini alone, and say where in the picture the round front of the cinema, the corner of the hotel's tower and the wall must then stand. Do they?
 
 Push `film/site/review/survey/codex.csv` with the columns `layer, object, point, east, north, up, grade, state, source, may be out by` ([grades and states](../../../../pipeline/vision/standards/layers.md)), and `codex.md` with one page of findings. First state after two hours, then as it grows.
 
