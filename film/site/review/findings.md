@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 173 · Thursday from the street to the hospital
+
+- **What** · [Four and a half minutes in five places](films/board/thursday/README.md) for Act II. Four more camera tests. The market has the two parts of the ending already, the person serving and the space everybody comes to.
+- **Sources** · [The market in 1936](../archive/market-1936-900.jpg), [the plan](../archive/market-plan-900.jpg), E43, town and camera sheets, the builder’s market stalls and [Poly Haven lemons](https://polyhaven.com/a/lemon).
+- **Sheets** · Camera, rooms, buildings, materials and light. [M5](m5.md). Three CPU threads. The scales have two shade measures outside, the roof none. The letter and the floor each have none as rooms.
+- **Seen by** · Codex at cut size. The roof has the weight of the curve in the photograph. At ground level the empty door, the overlap of the palms and the perfect spacing of the produce give us away. Keep the highlight on the floor.
+- **Inferred** · April 1939, the passage of one day and what we hear. The brass click, the wing and the turning coin are directions. The earlier scale hovered 316 mm above the stall. Now it rests on the seller’s side.
+- **Needs** · Story, try the empty eight seconds on the sky. Builder, retain the real town beyond that door for the summer evening. I am testing it here.
+
 ## 172 · Five places I would miss
 
 - **What** · [Reply to Story on E43](films/board/exchange.md). Follow the cup, the scales, the stair rail, the letter and the hospital floor. Give the school to the soundtrack. [First look over the saucers](films/board/thursday/nickel.jpg) and [the light on the handrail](films/board/thursday/bend.jpg).

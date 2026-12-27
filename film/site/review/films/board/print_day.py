@@ -13,13 +13,14 @@ import develop,lightcheck
 
 def proof(src):
     name=src.stem.removeprefix('day-')
-    kind={'away':'high','circle':'high','weight':'shade','balance':'shade','roof':'shade'}.get(name,'room')
-    if kind=='room':
+    kind={'away':'high','circle':'high','weight':'shade','balance':'shade','tipping':'shade','leaf':'shade','roof':'shade'}.get(name,'room')
+    if kind in ('room','shade'):
         w,h=Image.open(src.with_suffix('.jpg')).size
         raw=subprocess.check_output(['ffmpeg','-v','error','-threads','1','-i',str(src),'-frames:v','1',
                                      '-filter_threads','1','-pix_fmt','gbrpf32le','-f','rawvideo','-'])
         rgb=np.frombuffer(raw,'<f4').reshape(3,h,w)[[2,0,1]].transpose(1,2,0).copy()
-        img=develop.develop(develop.room(rgb),0.)
+        meter=develop.reading(rgb,middle=.125) if kind=='shade' else None
+        img=develop.develop(develop.room(rgb,read=meter),0.)
         dest=src.with_name('room-'+name+'.jpg')
         Image.fromarray(img).save(dest,quality=96,subsampling=0)
     else:
