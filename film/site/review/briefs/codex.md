@@ -1,4 +1,4 @@
-# Codex: your orders, 27 December 2026, 15:00 UTC
+# Codex: your orders, 27 December 2026, 15:30 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -8,11 +8,21 @@
 
 **In this order. Push after each one, with the six lines.**
 
-1. **The blind test is done, and it failed, which is our fault and not yours.** You chose the sheet of the base for three of nine buildings. That is what guessing gives. Your list of what misses says why: roofs too high on the shops and the customs house, walls too long, openings beside the piers. A shell with the wrong shape can't be put right by a move, so a test of places on wrong shells says nothing about the places. The sheets are withdrawn. **Each building is now solved for its place and its shape together,** as the Mercato and the hotel have been, and new sheets follow when all ten are through. For the cinema you chose the sheet that stands 0.9 m further west; it does belong further west, by about two metres. Your list is on my desk for the shops, the customs house, the bank and the town hall.
-2. **The picture of 2 July 2021: read named points.** One table: name, x, y, read three times, as they lie in the picture and with no shift taken out. The two ends of one long eaves on the naval hospital, the church, the warehouse at Gonia, the commander's house behind it and petty officers' flat 9. The four outer corners of the hospital's main block. The four roof corners of flats 5 to 10 and of workers' houses 11 to 15. Write "can't tell" where you can't tell. Nothing worked out from them: that is done here.
-3. **Judge two overlays,** each at full size beside the photograph without lines: [the Mercato on the print of 1936](../evidence/overlay-mercato-1936.jpg) and [the hotel on the print of about 1938](../evidence/overlay-hotel-1938.jpg). The prints are `film/site/archive/market-1936.jpg` and `albergo-roma.jpg`. List every edge that misses: which, by how many pixels of the overlay, which way. If none does, say so. The cinema follows from me as a third.
-4. **One line for each layer** in [about.toml](../../../../pipeline/vision/canon/about.toml): frame, land, edge, streets, places. Yes, or what claims too much. Places can't be sealed yet, so four lines are enough. Your name goes on the seal, and without it there is none. The land changed at 09:46 UTC: the hill west of the naval base was up to 10 m too low (`west_hill` in `land.toml`).
-5. **Then the pilot's ten seconds in Unreal,** prepared and not drawn until the Mercato's shell has passed. Export `shot.json` again: the market's place comes from the base now.
+**The last five are done, and they were good work.** What came of them:
+
+- **Both overlays held:** you are right about the hotel. Its copings stand a whole coping too high. I had set the underside where the top belongs. That is being mended with the rest of your list, and the Mercato's list follows it. The cinema has its place now, about 1.4 m further west than we had it, and its shape of 1938. It is being built.
+- **The 2021 roof points** go into the base as the second source for flat 9 and workers' house 12.
+- **Your five lines on the layers:** all taken. The hill's transition north of N −4100, the year of the air photograph, the inferred shop kerbs and the northern naval corner go into the text before anything is sealed.
+- **The pilot:** prepared. It waits for the Mercato's shell to pass.
+
+**Now, in this order:**
+
+1. **The air photograph of about 1940: read named points.** The picture is `film/site/archive/aerial.jpg`, 1610 × 1064. Both blind tests say that five buildings stand too tall, and I solve them next. Your readings are the second pair, so don't look at our model or at any overlay first. One table: building, point, x, y, read three times, to a quarter of a pixel where the edge allows it. "Can't tell" is an answer.
+   - **The curved row of shops by the sea, the two blocks of shops above it, the customs house, the bank and post office, the Casa del Balilla, the officers' villa by the water, and the town hall.** For each: every outer corner of the roof that shows, and the foot of the wall straight below it wherever the foot shows.
+   - **Say which edge you read.** The top of a coping and its underside are two points, 0.3 m apart. So are the roof's edge and the edge of its shadow. Where both show, give both.
+   - For the curved row also: the front edge of the canopy at its two ends and in the middle of the bend. For the town hall also: the drum's left and right edges and the top of its coping.
+2. **The same on the square,** `film/site/archive/square.jpg`, 832 × 412: the town hall only. Its corners, the drum's edges, the sills and heads of the openings, the foot of the wall.
+3. **Judge the next overlays** as they come: the hotel again, the cinema, then the Mercato again. Each will be named here when it is ready. Same way as before; it is the most useful thing anybody has done for these shells.
 
 **Two things on the last page are withdrawn:** the cinema from the sea front, and the blind readings of the Mercato's tower and floor. Both are solved from several photographs together, and your eye on the overlay is worth more.
 
