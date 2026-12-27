@@ -2,6 +2,16 @@
 
 **Keep the frame open.** The modern pictures disagree even at the quays. A camera fitted to the market and Via Querini nearly finds the two roofs across the road. It misses the apparent 1940 wall by as much as 55 pixels. There is no case yet for shifting a building or carrying today’s pier back in time.
 
+## Three further readings · 27 December
+
+1. **Coping** · [The separate 2021 trace](codex-2021.md) cuts all 192 sections. The maximum difference from the later line is 2.80 m. Neither capture controls the other to 0.50 m.
+2. **Wing turns** · [119 plan runs](codex-methods/plan-wings.md) and [134 roof runs](codex-methods/roof-wings.md). Compare directions within each source before trying a common north. Look at the angle between the two long sides of the cinema hall. On the January plan it is 1.54° (103.30°, 104.84°), on the 2021 roofs 0.925° (107.728°, 108.653°), on the trial projection of the 1940 image 0.495° (105.779°, 106.274°). The extra decimal lets the reader reproduce the subtraction. Even one endpoint pair has more picking doubt than the apparent discrepancy. No decision to square or taper the hall follows.
+3. **Quay above water** · [Two edges in the parade photograph](codex-methods/quay-height.md) give drops differing by a factor of two. The other view shows a railing and obscures the drop. The height stays blank.
+
+**Limits** · The [plan rows](codex-methods/plan-wings.csv) keep local angles where no meridian survives. The [roof rows](codex-methods/roof-wings.csv) retain endpoints, span, turning doubt and sensitivity to the camera. Their 1940 registration borrows the modern frame. Neither a fitted point nor another reading of the same scan counts as independent control. The required building sheet disclosed a market turn before the readings, so the 12 plan and 8 roof observations of the market are excluded from blind claims. Unidentified or missing wings remain listed in the two method notes. No lock.
+
+## First readings
+
 [631 observations](codex.csv) · [32 camera readings](codex-methods/camera.csv) · [Cubic curve](codex-methods/curve.csv) · [Replay](codex-methods/replay.py)
 
 | Question | What the first readings allow |

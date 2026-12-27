@@ -1,0 +1,120 @@
+sheet,root,source,object,edge,x0,y0,x1,y1,pick_px,span_px,span_m,span_doubt_m,turn_ccw_deg,turn_doubt_deg,north_basis,north_turn_deg,north_doubt_deg,provisional_axis_cw_deg,provisional_doubt_deg,grid_bearing_deg,grade,state,confidence,blind
+P,Rhodes PR,MP p264 Jan 1934,hotel,left end block outer,1229,1092,1240,1153,2.5,61.98,,,100.22,4.63,street sketch transfer,77.18,8.58,156.96,13.20,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,hotel,cross range square side,1240,1153,1318,1139,2.5,79.25,,,10.18,3.62,street sketch transfer,77.18,8.58,67.00,12.19,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,hotel,cross range court side,1275,1109,1350,1100,2.5,75.54,,,6.84,3.80,street sketch transfer,77.18,8.58,70.33,12.37,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,cinema,hall square side before drum,1318,1139,1331,1194,2.5,56.52,,,103.30,5.08,street sketch transfer,77.18,8.58,153.88,13.65,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,cinema,hall street side before drum,1346,1068,1377,1185,2.5,121.04,,,104.84,2.37,street sketch transfer,77.18,8.58,152.34,10.94,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,rear range street side,1102,1112,1183,1096,2.5,82.57,,,11.17,3.47,street sketch transfer,77.18,8.58,66.00,12.05,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,rear range court side,1108,1134,1173,1122,2.5,66.10,,,10.46,4.34,street sketch transfer,77.18,8.58,66.72,12.92,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,square return before bend,1196,1105,1206,1150,2.5,46.10,,,102.53,6.23,street sketch transfer,77.18,8.58,154.65,14.80,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,short return to square,1164,1165,1198,1158,2.5,34.71,,,11.63,8.28,street sketch transfer,77.18,8.58,65.54,16.86,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,lower stem left,1114,1151,1131,1216,2.5,67.19,,,104.66,4.27,street sketch transfer,77.18,8.58,152.52,12.85,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,lower stem right,1164,1165,1170,1200,2.5,35.51,,,99.73,8.09,street sketch transfer,77.18,8.58,157.45,16.67,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,municipal,seaward end,1132,1215,1168,1209,2.5,36.50,,,9.46,7.87,street sketch transfer,77.18,8.58,67.71,16.45,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,market,upper edge,1242,997,1321,981,2,80.60,,,11.45,2.84,street sketch transfer,77.18,8.58,65.73,11.42,,C,found,weak,no
+P,Rhodes PR,MP p264 Jan 1934,market,right edge,1321,981,1337,1046,2,66.94,,,103.83,3.43,street sketch transfer,77.18,8.58,153.35,12.00,,C,found,weak,no
+P,Rhodes PR,MP p264 Jan 1934,market,lower edge,1280,1055,1337,1046,2,57.71,,,8.97,3.97,street sketch transfer,77.18,8.58,68.20,12.55,,C,found,weak,no
+P,Rhodes PR,MP p264 Jan 1934,market,left upper,1242,997,1253,1039,2,43.42,,,104.68,5.29,street sketch transfer,77.18,8.58,152.50,13.86,,C,found,weak,no
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,left return,1373,1072,1389,1136,2,65.97,,,104.04,3.48,street sketch transfer,77.18,8.58,153.14,12.05,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,upper range before corner,1373,1072,1570,1054,2,197.82,,,5.22,1.16,street sketch transfer,77.18,8.58,71.96,9.74,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,right return inner,1553,1132,1560,1090,2,42.58,,,80.54,5.39,street sketch transfer,77.18,8.58,176.64,13.97,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,right return outer,1580,1138,1592,1091,2,48.51,,,75.68,4.73,street sketch transfer,77.18,8.58,1.50,13.31,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,arc chord left,1417,1130,1451,1125,2,34.37,,,8.37,6.68,street sketch transfer,77.18,8.58,68.81,15.26,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,arc chord middle left,1451,1125,1486,1124,2,35.01,,,1.64,6.56,street sketch transfer,77.18,8.58,75.54,15.14,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,arc chord middle right,1486,1124,1521,1126,2,35.06,,,176.73,6.55,street sketch transfer,77.18,8.58,80.45,15.13,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_inland,arc chord right,1521,1126,1553,1132,2,32.56,,,169.38,7.06,street sketch transfer,77.18,8.58,87.80,15.63,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,arc chord left,1395,1160,1439,1150,2,45.12,,,12.80,5.09,street sketch transfer,77.18,8.58,64.37,13.66,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,arc chord middle left,1439,1150,1486,1148,2,47.04,,,2.44,4.88,street sketch transfer,77.18,8.58,74.74,13.46,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,arc chord middle right,1486,1148,1535,1152,2,49.16,,,175.33,4.67,street sketch transfer,77.18,8.58,81.84,13.24,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,arc chord right,1535,1152,1574,1163,2,40.52,,,164.25,5.67,street sketch transfer,77.18,8.58,92.93,14.24,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,left return,1395,1160,1403,1197,2,37.85,,,102.20,6.07,street sketch transfer,77.18,8.58,154.98,14.64,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,right return,1574,1163,1561,1215,2,53.60,,,75.96,4.28,street sketch transfer,77.18,8.58,1.21,12.86,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Querini_seaward,long seaward run,1433,1218,1518,1237,2,87.10,,,167.40,2.63,street sketch transfer,77.18,8.58,89.78,11.21,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,school,long classroom wing,1728,1298,1748,1218,2.5,82.46,,,75.96,3.48,street sketch transfer,77.18,8.58,1.21,12.05,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,school,classroom wing inner,1748,1305,1760,1250,2.5,56.29,,,77.69,5.10,street sketch transfer,77.18,8.58,179.49,13.67,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,school,cross range to round end,1708,1298,1789,1310,3,81.88,,,171.57,4.20,street sketch transfer,77.18,8.58,85.60,12.78,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,church,nave candidate,1527,825,1548,857,3,38.28,,,123.27,9.02,street sketch transfer,77.18,8.58,133.90,17.60,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,church,annex candidate,1548,797,1576,791,3,28.64,,,12.09,12.09,street sketch transfer,77.18,8.58,65.08,20.67,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,upper range,675,472,812,414,2,148.77,,,22.95,1.54,street sketch transfer,77.18,8.58,54.23,10.12,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,lower range,750,653,886,600,2,145.96,,,21.29,1.57,street sketch transfer,77.18,8.58,55.89,10.15,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,left range,631,534,687,671,2,148.00,,,112.23,1.55,street sketch transfer,77.18,8.58,144.94,10.13,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,right range,930,414,972,554,2,146.16,,,106.70,1.57,street sketch transfer,77.18,8.58,150.48,10.15,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,left outbuilding,550,618,566,670,2,54.41,,,107.10,4.22,street sketch transfer,77.18,8.58,150.07,12.79,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,upper left outbuilding,559,522,601,504,2,45.69,,,23.20,5.02,street sketch transfer,77.18,8.58,53.98,13.60,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,lower left outbuilding,636,712,679,696,2,45.88,,,20.41,5.00,street sketch transfer,77.18,8.58,56.77,13.58,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,Regina_group,lower right outbuilding,922,599,980,578,2,61.68,,,19.90,3.72,street sketch transfer,77.18,8.58,57.27,12.30,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,outside row first,1740,557,1734,595,2.5,38.47,,,81.03,7.47,street sketch transfer,77.18,8.58,176.15,16.05,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,outside row second,1733,615,1723,659,2.5,45.12,,,77.20,6.36,street sketch transfer,77.18,8.58,179.98,14.94,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,outside row third,1717,681,1709,716,2.5,35.90,,,77.12,8.01,street sketch transfer,77.18,8.58,0.05,16.58,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,outside row fourth,1701,782,1713,816,2.5,36.06,,,109.44,7.97,street sketch transfer,77.18,8.58,147.74,16.55,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,inside row first,1641,549,1662,585,2.5,41.68,,,120.26,6.89,street sketch transfer,77.18,8.58,136.92,15.47,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,eastern_housing,inside row second,1655,696,1649,727,2.5,31.58,,,79.05,9.11,street sketch transfer,77.18,8.58,178.13,17.69,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,western_housing,upper left,706,1156,748,1139,2,45.31,,,22.04,5.06,street sketch transfer,77.18,8.58,55.14,13.64,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,western_housing,upper right,777,1128,820,1110,2,46.62,,,22.71,4.92,street sketch transfer,77.18,8.58,54.46,13.50,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,western_housing,left,685,1217,707,1254,2,43.05,,,120.74,5.33,street sketch transfer,77.18,8.58,136.44,13.91,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,western_housing,lower left,736,1282,767,1317,2,46.75,,,131.53,4.91,street sketch transfer,77.18,8.58,125.65,13.49,,C,found,weak,yes
+P,Rhodes PR,MP p264 Jan 1934,western_housing,lower right,827,1323,871,1311,2,45.61,,,15.26,5.03,street sketch transfer,77.18,8.58,61.92,13.61,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,hospital,top court range,398,196,478,151,3,91.79,,,29.36,3.75,base symbol,89.55,2.73,60.19,6.48,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,hospital,left court range,398,196,452,288,3,106.68,,,120.41,3.22,base symbol,89.55,2.73,149.13,5.95,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,hospital,right court range,479,151,533,238,3,102.40,,,121.83,3.36,base symbol,89.55,2.73,147.72,6.09,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,hospital,lower court range,451,289,534,239,3,96.90,,,31.07,3.55,base symbol,89.55,2.73,58.48,6.28,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,left long block,575,608,588,736,3,128.66,,,95.80,2.67,base symbol,89.55,2.73,173.75,5.40,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,seafront block,646,727,744,716,3,98.62,,,6.40,3.49,base symbol,89.55,2.73,83.14,6.22,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,upper block left,547,547,617,534,3,71.20,,,10.52,4.83,base symbol,89.55,2.73,79.02,7.56,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,upper block right,645,563,717,551,3,72.99,,,9.46,4.72,base symbol,89.55,2.73,80.08,7.44,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,right oblique block,809,648,845,704,3,66.57,,,122.74,5.17,base symbol,89.55,2.73,146.81,7.90,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,oblique block by bend,469,494,498,542,3,56.08,,,121.14,6.14,base symbol,89.55,2.73,148.41,8.87,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,hospital outbuilding,513,118,547,96,3,40.50,,,32.91,8.52,base symbol,89.55,2.73,56.64,11.25,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,below hospital,435,395,500,356,3,75.80,,,30.96,4.54,base symbol,89.55,2.73,58.58,7.27,,C,found,weak,yes
+N,Rhodes naval base,MP p231 after 1934,base,right short block,759,580,767,630,3,50.64,,,99.09,6.81,base symbol,89.55,2.73,170.46,9.53,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,long classroom outer,164,536,679,539,3,515.01,36.35,0.67,179.67,0.67,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,classroom corridor,251,421,637,426,3,386.03,27.25,0.61,179.26,0.89,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,transverse range left,664,112,664,354,3,242.00,17.08,0.54,90.00,1.42,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,transverse range right,749,114,749,350,3,236.00,16.66,0.54,90.00,1.46,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,curved wing upper tangent run,754,114,905,116,3,151.01,10.66,0.50,179.24,2.28,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,curved wing lower tangent run,754,350,905,349,3,151.00,10.66,0.50,0.38,2.28,unknown,,,,,,C,found,weak,yes
+S,GAK school,R 33 fig24,school,stair face,880,391,878,562,3,171.01,12.07,0.51,89.33,2.01,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,nave left,203,338,215,642,4,304.24,,,92.26,1.51,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,nave right,504,335,512,637,4,302.11,,,91.52,1.52,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,nave head,234,307,472,305,4,238.01,,,0.48,1.93,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,link top,477,253,644,251,4,167.01,,,0.69,2.75,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,canonica main,701,94,1045,235,4,371.78,,,157.71,1.23,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,canonica round return side,816,429,905,196,5,249.42,,,69.09,2.30,unknown,,,,,,C,found,weak,yes
+C,GAK church,R 39 fig40,church,canonica outside return,1045,235,961,439,4,220.62,,,67.62,2.08,unknown,,,,,,C,found,weak,yes
+M,GAK market,R 21 fig2,market,upper left,158,135,527,135,3,369.00,21.11,0.51,0.00,0.93,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,upper right,599,134,760,134,3,161.00,9.21,0.42,0.00,2.14,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,right upper,799,171,817,364,3,193.84,11.09,0.43,95.33,1.77,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,right lower,822,425,839,633,3,208.69,11.94,0.44,94.67,1.65,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,lower right,599,657,798,672,3,199.56,11.42,0.44,175.69,1.72,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,lower left,159,654,328,665,3,169.36,9.69,0.42,176.28,2.03,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,projecting return,139,474,159,654,3,181.11,10.36,0.43,96.34,1.90,unknown,,,,,,C,found,weak,no
+M,GAK market,R 21 fig2,market,left upper,159,136,180,365,3,229.96,13.16,0.45,95.24,1.50,unknown,,,,,,C,found,weak,no
+H,GAK municipal,R 36 fig33,municipal,upper outer trace,287,281,662,282,5,375.00,,,179.85,1.53,unknown,,,,,,C,found,weak,yes
+H,GAK municipal,R 36 fig33,municipal,upper right trace,669,282,666,430,5,148.03,,,88.84,3.87,unknown,,,,,,C,found,weak,yes
+H,GAK municipal,R 36 fig33,municipal,lower left trace,296,515,300,704,5,189.04,,,91.21,3.03,unknown,,,,,,C,found,weak,yes
+H,GAK municipal,R 36 fig33,municipal,lower right trace,706,560,707,740,5,180.00,,,90.32,3.18,unknown,,,,,,C,found,weak,yes
+H,GAK municipal,R 36 fig33,municipal,lower outer trace,331,744,711,740,5,380.02,,,0.60,1.51,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_A1,upright,217,312,217,422,3,110.00,,,90.00,3.13,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_A1,cross arm,217,422,322,422,3,105.00,,,0.00,3.28,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B,central run,512,522,666,522,3,154.00,,,0.00,2.23,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B,left pavilion,435,418,512,418,3,77.00,,,0.00,4.47,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B,right pavilion,665,417,743,417,3,78.00,,,0.00,4.41,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B1,upper run,1038,427,1202,427,3,164.00,,,0.00,2.10,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B1,left shoulder,987,501,1034,501,3,47.00,,,0.00,7.33,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_B1,right shoulder,1208,501,1253,501,3,45.00,,,0.00,7.66,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_A,upright,633,843,633,947,3,104.00,,,90.00,3.31,unknown,,,,,,C,found,weak,yes
+V,INCIS officers,MP p234 sh28,villa_A,cross arm,515,844,633,843,3,118.00,,,0.49,2.91,unknown,,,,,,C,found,weak,yes
+W,GAK workers,R 42 fig46,worker_A,upper left,396,318,456,299,2,62.94,,,17.57,3.64,unknown,,,,,,C,found,weak,yes
+W,GAK workers,R 42 fig46,worker_1,upper right,490,288,549,269,2,61.98,,,17.85,3.70,unknown,,,,,,C,found,weak,yes
+W,GAK workers,R 42 fig46,worker_2,left,386,350,421,414,2,72.95,,,118.67,3.14,unknown,,,,,,C,found,weak,yes
+W,GAK workers,R 42 fig46,worker_2,lower left,438,451,499,499,2,77.62,,,141.80,2.95,unknown,,,,,,C,found,weak,yes
+W,GAK workers,R 42 fig46,worker_A,lower right,532,514,601,504,2,69.72,,,8.25,3.29,unknown,,,,,,C,found,weak,yes
+A,INCIS officers,R 44 fig52,villa_A,upright,269,227,269,413,4,186.00,11.11,0.64,90.00,2.47,unknown,,,,,,C,found,weak,yes
+A,INCIS officers,R 44 fig52,villa_A,cross arm,269,325,476,325,4,207.00,12.36,0.65,0.00,2.21,unknown,,,,,,C,found,weak,yes
+A1,INCIS officers,R 44 fig53,villa_A1,upright,540,111,543,468,4,357.01,11.64,0.46,90.48,1.28,unknown,,,,,,C,found,weak,yes
+A1,INCIS officers,R 44 fig53,villa_A1,cross arm outline,544,468,899,465,4,355.01,11.57,0.46,0.48,1.29,unknown,,,,,,C,found,weak,yes
+B,INCIS officers,R 45 fig55,villa_B,left pavilion,41,275,171,274,3,130.00,9.67,0.56,0.44,2.65,unknown,,,,,,C,found,weak,yes
+Y,GAK workers,R 42 fig48,worker_A,long front,190,896,598,897,4,408.00,19.22,0.66,179.86,1.12,unknown,,,,,,C,found,weak,yes
+T2,GAK petty officers,R 46 fig58,petty_1.2,long front,396,476,849,479,5,453.01,16.53,0.59,179.62,1.26,unknown,,,,,,C,found,weak,yes
+T3,GAK petty officers,R 46 fig59,petty_1.3,central run,429,705,789,709,5,360.02,12.44,0.50,179.36,1.59,unknown,,,,,,C,found,weak,yes
+T4,GAK petty officers,R 46 fig60,petty_3,rear,191,139,749,140,4,558.00,20.51,0.52,179.90,0.82,unknown,,,,,,C,found,weak,yes

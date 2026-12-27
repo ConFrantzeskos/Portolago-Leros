@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 214 · Wings on three records and the drop to the water
+
+- **What** · [The three readings](survey/codex.md). [119 lines on plans](survey/codex-methods/plan-wings.md), [92 on modern roofs and 42 in the oblique](survey/codex-methods/roof-wings.md), [four comparisons with figures on the quay](survey/codex-methods/quay-height.md).
+- **Sources** · C for the design sheets, B for the later roofs, A for visible marks in the old photographs. Identification and transfer of north are D4. Weak. The two edges of the dark band in the parade view share one exposure.
+- **Sheets** · Verified, layers, survey, land, streets, buildings and camera. The smallest picking doubt exceeds 0.5° in each set. The modern frame also underlies the historic projection.
+- **Seen by** · Checked calculations and reproduced the two wing tables. Three separate readers. The compulsory sheet exposed a market angle before the readings. All 20 market rows are excluded from blind claims. Some wing names and spans remain unknown.
+- **Inferred** · The parade would give either 1.36 or 2.72 m for a hypothetical 1.70 m person at equal depth. Neither is a height to build on. The second photograph hides the waterline.
+- **Needs** · A labelled site plan with scale and meridian and an unobscured quay face against a known vertical. Leave both tolerances open. The Mercato shell is next.
+
 ## 213 · One route before nineteen walks
 
 - **What** · [Independent answers to all nine questions](plan/codex.md). Keep the Mercato. Approve routes before interiors are lit, deliver each final walk when its whole route has passed and protect the checks from the fit.

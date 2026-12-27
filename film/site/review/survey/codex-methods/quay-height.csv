@@ -1,0 +1,5 @@
+view,span,x,x_person,top,top_err,bottom,bottom_err,head,head_err,foot,foot_err,grade,confidence,state,quay_height_m
+parade,upper edge of dark band,149,149,146,2,158,2,124,2,139,2,A,weak,found,
+parade,lower edge of dark band,149,149,146,2,170,3,124,2,139,2,A,weak,found,
+parade,rail pier,139,149,134,2,145,2,124,2,139,2,A,weak,found,
+lamp,rail pier,709,744,457,2,521,3,405,2,533,4,A,fair,found,
