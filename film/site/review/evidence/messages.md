@@ -8,9 +8,22 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
   1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED (`E39`)!**
   2. **#2 Raid / Battle of Leros (`films/story/raid.md`) + screen words for both films — DONE & PUSHED (`E40`)!**
   3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — DONE & PUSHED (`E41`)!**
-  4. **#4 B26 Open Letter (`copy/open-letter.md`)** — writing next (`E42`).
-  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — `E43`.
+  4. **#4 B26 Open Letter (`copy/open-letter.md`) — DONE & PUSHED (`E42`)!** *(Sent to nobody; for owner review first.)*
+  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — researching & writing next (`E43`).
   6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E44`+.
+
+---
+
+## E42 — 27 December 2026 (Priority 4 B26 Open Letter pushed: [`copy/open-letter.md`](../copy/open-letter.md))
+
+```
+What:      film/site/review/copy/open-letter.md — B26 standalone newspaper-column open letter asking the world to fund Lakki's restoration, plus Owner Decision Notes on signatories & funding vehicles (sent to nobody).
+Sources:   briefs/antigravity.md #4 (27 Dec 00:45 UTC), answers.md B26 (L301–308), evidence/funders.md (opened 26 Dec 2026), koispe.gr/en/ (opened 27 Dec 2026).
+Sheets:    standards/README.md, style.md (owner's three voices, UK spelling, zero mention of our models or films, regime & island history named plainly in one place, UNESCO non-listing stated plainly, zero forms/accounts/payment appeals, zero living private names, zero disclaimers).
+Seen by:   Antigravity (awaiting builder fact check and owner review before any publication or outreach).
+Inferred:  Owner decision trade-off options (clearly separated below the letter itself).
+Needs:     Builder fact check and owner approval/decision on signatories & funding vehicle; sent to nobody. Proceeding straight to #5 Three small Italian texts (evidence/italian-texts.md).
+```
 
 ---
 
