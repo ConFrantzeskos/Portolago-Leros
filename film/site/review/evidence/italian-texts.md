@@ -4,37 +4,37 @@
 
 ---
 
-## 1. The Petty Officer's Letter (`palazzina-06`, view `letter`, `pipeline/vision/lettera.py`)
+## 1. The Petty Officer's Letter (`palazzina-06`, view `letter`, `pipeline/vision/lettera.py` / `mano.py`)
 
-*A *sottufficiale* of the *Regia Marina* writing home to his mother on the Italian mainland on a spring evening in April 1939, broken off mid-sentence as if called away. Place and date line, greeting, and **11 body lines**, every line **≤ 42 characters** (verified programmatically). Ordinary, warm, plain 1939 Italian; zero real names, zero mention of the regime, zero ship/unit/movement details that a censor would cut.*
+*Updated per `answers.md` (27 December, 01:16 UTC): moved to **Thursday 6 April 1939** (three days before Easter Sunday 9 April 1939, when Catholic and Orthodox Easter fell on the same Sunday) and into the **afternoon** (3:30–4:30 pm sun lying directly across the sheet, matching both the still and Act II of the Main Film). Place and date line, greeting, and **11 body lines**, every line **≤ 39 characters** (verified programmatically). Ordinary, warm, plain 1939 Italian; zero real names, zero mention of the regime, zero ship/unit/movement details that a censor would cut; broken off mid-sentence as if called away.*
 
 ### Italian Text (Exact Line Breaks & Character Counts)
 
 ```text
-Portolago, 14 aprile 1939                  [25]
-Cara mamma,                                [11]
+Portolago, 6 aprile 1939                 [24]
+Cara mamma,                              [11]
 
-ti scrivo di sera, con la finestra aperta. [42]
-Dopo il tramonto viene un poco di vento    [39]
-dal mare e fa muovere gli eucalipti        [35]
-giù lungo il viale. Qui si sta bene,       [36]
-la casa è nuova e ha i muri bianchi,       [36]
-solo che la sera sembra troppo grande.     [38]
-Stamattina sono passato al mercato         [34]
-rotondo a prendere le arance e il pane     [38]
-caldo; poi ho fatto due passi lungo        [35]
-la riva. Se tu vedessi quest'acqua         [34]
-ferma come un lago, non crederesti che     [38]
+ti scrivo di pomeriggio, con il sole     [36]
+sul tavolo e la finestra aperta. Dal     [36]
+mare entra un po' d'aria che muove gli   [38]
+eucalipti giù lungo il viale. Domenica   [38]
+è Pasqua, e ti mando da qui i miei       [34]
+auguri più cari; quest'anno coincide     [36]
+con quella del posto. Stamattina sono    [37]
+passato al mercato rotondo a prendere    [37]
+le arance e il pane caldo, poi ho fatto  [39]
+due passi sulla riva. Se tu vedessi      [35]
+quest'acqua ferma come un lago, non      [35]
 ```
 
-*(Note on `lettera.py:L17–35`: the current procedural cursive table `HAND` defines only 17 lowercase letters `e l i n m u o a t d r s c p g v h`. Rendering this real letter procedurally will require adding lowercase `b f q z`, capitals `P C D Q S`, digits `1 3 4 9`, grave accents `è ù`, and punctuation `, . ; '`—or rendering the lines onto the sheet with a period Italian cursive hand.)*
+*(Checked against `pipeline/vision/mano.py`: uses only standard lowercase/uppercase Italian letters, grave accents `è ù`, digits `6 1 9 3`, and standard punctuation `, . ; '`.)*
 
 ### English Translation (For the Team Only — Not on the Sheet)
 
-> Portolago, 14 April 1939
+> Portolago, 6 April 1939
 > Dear Mother,
 >
-> I am writing to you in the evening, with the window open. After sunset a little wind comes off the sea and stirs the eucalyptus trees down along the avenue. It is good here; the flat is new and has white walls, only in the evening it feels too large. This morning I went by the round market to buy oranges and warm bread; afterwards I took a short walk along the water's edge. If you could see this water, still as a lake, you would not believe that
+> I am writing to you in the afternoon, with the sun on the table and the window open. From the sea a little air comes in and stirs the eucalyptus trees down along the avenue. Sunday is Easter, and I send you from here my warmest wishes; this year it falls on the same day as the local one. This morning I went by the round market to buy oranges and warm bread, then I took a short walk along the shore. If you could see this water, still as a lake, you would not
 
 ---
 

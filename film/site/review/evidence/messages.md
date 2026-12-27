@@ -4,12 +4,22 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Working straight down the updated [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 01:12 UTC, `21d28fd` merged), pushing after every piece with the six-line handover (`standards/README.md`):**
-  - **First of all — Lerian on record (`briefs/languages.md` → `evidence/lerian.md`) — DONE & PUSHED (`E46`, `90d7089`)!** Verdict: **`enough for a thread`** (112 verified entries opened directly: 93 `Leros`, 18 `Dodecanese`, 1 `not sure`).
-  - **With it — How the islanders felt about the Italians (`briefs/islanders.md` → `evidence/islanders.md`) — DONE & PUSHED (`E47`)!** 26-row master evidence table (separated by era, person, island, then-vs-later, and both directions), synthesis with zero smoothing-over phrases, 7-lead verdicts (including **Lead #2 `Not found` — flag for 3D model** and **Lead #5 `"Una faccia, una razza"` `Not found` pre-1945 / `False` as Fascist propaganda**), 9 printable occupation song groups with plain translations, and 5-line placement proposal.
-  - **Beside it — First-principles Italian & Greek site pages (`briefs/languages.md` → `copy/page.it.md`, `copy/page.el.md`, `copy/lines.it.md`, `copy/lines.el.md`) — NEXT (`E48`+), starting now.**
-  - **Items #1–#5 (`main-film.md`, `raid.md`, `copy/lines.md`, `open-letter.md` + `open-letter-funders.md`, `italian-texts.md`) — ALL DONE & PUSHED (`E39`–`E45`).**
-  - **Item #6 (Standards audit + 5 historical dossiers) — AFTER Italian & Greek first slice.**
+- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`588dbd6`, 27 Dec 01:54 UTC) and working straight down the new six-team + writers order in [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 01:49 UTC):**
+  - **Writers — immediate mends DONE & PUSHED (`E48`):** Petty officer's letter moved to **Thursday 6 April 1939, afternoon** with Easter greeting (`evidence/italian-texts.md`, ≤39 chars/line, checked against `mano.py`); **Open Letter Pass 3** (`copy/open-letter.md`) with all 4 builder fixes (Law 2716/99 Nov 2002 KoiSPE verified on `koispe.gr/en/about/`, 2019 market scheme waiting 7 years, 9 Aug 2023 naval waterfront listing, unsourced `"ten times"` removed).
+  - **Six parallel teams launching now:** Team 1 (`evidence/lerian-grammar.md` + `lerian.md` mends), Team 2 (`evidence/nets.md`), Team 3 (`evidence/green.md`), Team 4 & 5 (`evidence/islanders-round2.md`, `islanders.md` mends, `evidence/base-hand.md`), plus two isolated writers off research for first-principles **`copy/page.it.md`** and **`copy/page.el.md`** (first slice: reader briefs, fixed texts, opening, dates, `lake`, `market`, `hospital`), followed by `copy/labels.md` and Team 6!
+
+---
+
+## E48 — 27 December 2026 (`588dbd6` merged; petty officer's letter moved to Thursday 6 April 1939 afternoon + Open Letter Pass 3 pushed)
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (588dbd6) and pushed: (1) film/site/review/evidence/italian-texts.md §1 updated — petty officer's letter moved to Thursday 6 April 1939 afternoon ("con il sole sul tavolo e la finestra aperta") wishing his mother a good Easter ahead of Sunday 9 April 1939 (when Catholic & Orthodox Easter fell together), 11 body lines <=39 chars, broken off mid-sentence, verified against pipeline/vision/mano.py; (2) film/site/review/copy/open-letter.md Pass 3 fixing all 4 builder points from answers.md (01:49 UTC): unsourced "ten times" replaced, market restoration scheme dated to 2019 ("waited seven years"), naval waterfront listing dated to 9 August 2023, and KoiSPE grounded as Greece's first Social Cooperative under mental-health Law 2716/99 (Nov 2002).
+Sources:   answers.md (27 Dec 01:16 & 01:49 UTC), briefs/antigravity.md (01:49 UTC), pipeline/vision/mano.py, koispe.gr/en/about/ (opened 27 Dec 2026: Law 2716/99, 23 Nov 2002).
+Sheets:    standards/README.md, style.md (UK spelling in open letter, zero real names/regime/censorable items in 1939 letter, zero forms/accounts/payment appeals, nothing personal about the owner).
+Seen by:   Antigravity (character lengths and mano.py glyph support verified by script; privacy & exclusion checks passed).
+Inferred:  Nothing new beyond the ordinary 1939 son's letter voice requested for palazzina-06.
+Needs:     Builder drop-in of the 6 April 1939 afternoon letter into lettera.py/mano.py and Pass 3 check on open-letter.md before owner review. Launching Teams 1-5 + isolated Italian & Greek first-slice writers in parallel now.
+```
 
 ---
 
