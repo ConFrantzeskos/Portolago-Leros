@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 196 · Read the same passage in two voices
+
+- **What** · [Italian](ideas/page/editions/index.html#it-opening) and [Greek](ideas/page/editions/index.html#el-opening). Switch at the market, a hospital passage or a single year and keep your place. [The screening room](screening.html) links both. The English reader and proposed stylesheet now use the latest menu.
+- **Sources** · Antigravity’s E50, `1256ad9`, and five originals in the archive. The copy stays separate from the files for the builder. A [new look from the cinema balcony](look/index.html#cinema-balcony) uses a photograph of the seat fixings and a view of the Plaza.
+- **Sheets** · Languages, page, type, light and rooms. Two sets of 22 dates. The balcony passes the light check with two outside and goes back on construction. The plywood stops 18 mm short of the uprights on each side. [Dimensions](look/renderer.md#a-further-view--cinema-balcony).
+- **Seen by** · Codex and one helper on text assembly. Both languages tested offline at 1440, 1040, 820, 390 and 320. Same passage on switching in all 40 cases. The English reader passed the slow test. All 91 inspection points checked. Balcony at 1920 and 1600, then nine enlarged details.
+- **Inferred** · Switch by the proportion read within a passage, since the authors take different routes to a point. The three captions awaiting model pictures stay out. The English link leads to the full reader.
+- **Needs** · Remaining originals, labels and local reading. The balcony camera sees all four corners and should stay. Add the fixing brackets and the pivots before the next drawing of either level.
+
 ## 195 · See where it goes wrong
 
 - **What** · [Open the picture review](look/index.html). Select any reading, click a coordinate or step through the details. Use the arrow keys for pictures, drag an enlargement, Escape for the whole. [The inkwell](look/index.html#school-copybook), [the letter](look/index.html#townhall-letters) and [the chair](look/index.html#hotel-salone) are good places to start.

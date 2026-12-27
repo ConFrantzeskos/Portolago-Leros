@@ -51,3 +51,9 @@ I checked the 128 faces of the seat from [the builder’s chair](../../../../pip
 These are lower bounds on separation from those four bars. The separate outer loops are more than 40 mm clear to either side. There is no sling or pan between the rails. Fit one to take the weight and check the point where the back joins it. Keep the light along the arm. A [photograph of a cantilever seat](https://patinaberlin.de/products/thonet-s33) shows how clearly an attachment can read.
 
 The page bicycle passes the photographic look at the time used by the page. Its rear contact is outside the frame. A sliver at the right edge becomes a clear fault in [the letter close-up](townhall-letters.jpg). Raise the hinged flap until the lip bears on the paper.
+
+## A further view · cinema balcony
+
+[Inspect the nearest chairs](index.html#cinema-balcony). Made at 02:56:32 UTC on 27 December, drawn for the page at **2026-12-26T20:06:10+00:00**. Two of eleven room measures outside at both 1920 and 1600. The view clears the whole screen, which is reason to keep this camera. It goes back for the seats.
+
+In [the cinema model](../../../../pipeline/vision/cinema.py) the standards stand at 525 mm centres and are 24 mm thick. The plywood back spans 465 mm. That leaves 18 mm clear on each side, with no brackets to take the load. The tipping seat is narrower still. Add its pivots as well. Both levels use the same seats.

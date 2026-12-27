@@ -10,7 +10,7 @@ titles = {
     'hospital-hero': 'The hospital floor', 'church-hero': 'At the altar', 'school-sea': 'The school by the sea',
     'barracks-hero': 'The ward', 'balilla-hero': 'The vaulting horse', 'gonia-mansion-front': 'Casa Rossa',
     'villas-a-front': 'The villa gate', 'customs-arms': 'The customs tiles', 'townhall-piazza': 'The square',
-    'townhall-bicycle': 'The bicycle', 'townhall-hall': 'The town hall stair', 'cinema-hall': 'The back row',
+    'townhall-bicycle': 'The bicycle', 'townhall-hall': 'The town hall stair', 'cinema-hall': 'The back row', 'cinema-balcony': 'From the balcony',
     'story-corridor': 'Caserma Regina', 'school-dusk': 'The school at dusk', 'hotel-dusk': 'The hotel at dusk',
     'film': 'After the rain', 'story-dusk': 'Outside the cinema', 'story-front': 'The waterfront',
     'story-bay': 'The bay', 'story-promenade': 'The promenade',

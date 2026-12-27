@@ -1,4 +1,14 @@
-# The head of the page in three languages
+# Portolago · Three readings
+
+[English site](index.html) · [Italian reading](editions/index.html#it-opening) · [Greek reading](editions/index.html#el-opening)
+
+Antigravity’s E50 manuscripts supply the two new originals. The [bay](editions/index.html#el-lake), [market](editions/index.html#it-market), [hospital](editions/index.html#el-hospital), opening, fixed passages and 22 dates are ready to read. The switch follows a passage or year between Italian and Greek. English opens the full reader. The rest of the two editions is still in preparation.
+
+These readings use the four archival images named in the first chapter and the market photograph already paired in the site. The three captions for missing model views stay with their originals. Each numbered credit returns to its photograph. Historical claims and local usage still need editorial review.
+
+The [builder for the reading proof](editions/build.py) reads both manuscripts at commit `1256ad9` on `antigravity/evidence`. Only a rebuild needs access to the commit. The reading pages work directly from disk. Checked both languages at 1440, 1040, 820, 390 and 320, including changes at the lake, market, hospital and 1943, plus Back.
+
+## Earlier cover specimens
 
 Open the [English](index.html?head=en), [Italian](index.html?head=it) or [Greek](index.html?head=el) head from disk. The three names stay in the same order. The thin red line marks the current language. On a phone, readers can change language without opening the contents. Back and Forward restore the choice.
 

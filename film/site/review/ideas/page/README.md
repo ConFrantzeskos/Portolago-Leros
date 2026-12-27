@@ -33,7 +33,7 @@ Keep the original HTML, data, fonts, captions, archive, island, models and media
 
 The eight chapters use the current English text. Portraits, plans and photographs keep their captions, sources and enlargement controls. The market opens on the 1936 photograph, the cinema on the entrance drawing. The hospital has no original in its entry, so its plan locates it. A finished film or still takes priority as soon as the builder supplies one. The films section links to the raid and all nineteen walks. The island section holds thirteen sites.
 
-[Language specimens](languages.md) show the existing sample openings. The production switch uses the builder’s `.tongues` links, the document language and the `#labels` dictionary. Italian and Greek originals and the finished labels are pending. Neither the specimens nor invented translations appear in the replacement files.
+Read the first original [Italian](editions/index.html#it-opening) and [Greek](editions/index.html#el-opening) texts from Antigravity. Switch language at [the market](editions/index.html#el-market), [the hospital](editions/index.html#it-hospital) or [1943](editions/index.html#el-1943) to keep your place. [Text and type notes](languages.md) distinguish the earlier cover tests. The full site still needs the remaining chapters, buildings and interface copy. The two files for the builder use the production language links and labels. The trial texts stay in this folder.
 
 ## Checks
 

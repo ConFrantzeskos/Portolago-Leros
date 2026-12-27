@@ -1,0 +1,108 @@
+/* The type, ink and paper come from the English reader. */
+:root {--bar:69px; --space:clamp(42px,5.4vw,96px)}
+main [id] {scroll-margin-top:var(--bar)}
+.edition-bar {
+  position:sticky; top:0; z-index:4; display:flex; align-items:center;
+  justify-content:space-between; gap:12px; padding-block:12px;
+  background:var(--paper); border-bottom:1px solid var(--line)
+}
+.edition-bar .brand {white-space:nowrap}
+.edition-bar .languages {gap:clamp(14px,1.6vw,30px); border:0}
+.edition-bar .languages a[aria-current]::after {bottom:5px}
+article:lang(el) {--serif:"GFS Didot",Baskervville,"Times New Roman",serif}
+.mast {
+  text-align:center; background:var(--ink); color:var(--paper);
+  padding-block:clamp(54px,9svh,120px)
+}
+.mast h1 {letter-spacing:-.057em; font-size:clamp(48px,min(15vw,22svh),244px); line-height:1.05}
+.mast h1:lang(el) {font-size:clamp(55px,min(18vw,22svh),244px);letter-spacing:-.018em}
+.mast p {
+  font:400 clamp(20px,1.92vw,33px)/1.35 var(--serif); text-wrap:balance;
+  max-width:33em; margin:clamp(20px,2.8vw,48px) auto 0
+}
+.pointers {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px var(--gap); padding-block:18px; font:500 16px/1.35 var(--sans);
+}
+.pointers a {display:flex; align-items:center; min-height:44px; text-decoration:none; color:var(--red)}
+.pointers a:hover,.credits a:hover {text-decoration:underline}
+.pointers em {font-style:normal}
+.intro {padding-block:var(--space)}
+.intro blockquote {align-self:start; padding-left:.72em}
+.intro blockquote p.parallel {margin:0 0 22px; font:italic 400 clamp(20px,1.7vw,30px)/1.4 Baskervville,serif}
+.intro .prose {max-width:34em}
+.spread + .spread {padding-top:0}
+.spread h2 {line-height:1.04}
+.spread h2:lang(el),.place h2:lang(el),.brief h2:lang(el) {letter-spacing:-.012em;line-height:1.13}
+.spread .folio {margin-bottom:22px}
+.original {max-width:100%; align-self:start}
+.original img {width:100%;height:auto}
+.original>a {display:block; cursor:zoom-in}
+.original figcaption {line-height:1.45; text-wrap:pretty}
+.citation,.credits a:first-child {color:var(--red);text-decoration:none}
+.citation:hover,.citation:focus-visible {text-decoration:underline}
+.air,.columns {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,4vw,80px); align-items:start
+}
+.air {padding-bottom:var(--space); background:var(--sky)}
+.brief {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); align-items:start;
+  gap:var(--gap) 6vw; padding-block:clamp(32px,3.4vw,68px); border-top:1px solid var(--line)
+}
+.brief h2,.place h2 {font-size:clamp(42px,4.6vw,88px); line-height:1.07; letter-spacing:-.044em}
+.brief .prose {max-width:34em}
+.place,.history {padding-block:var(--space)}
+.place {border-top:1px solid var(--line)}
+.place header {margin-bottom:clamp(26px,3vw,54px)}
+.place h2 {font-size:clamp(43px,6.5vw,114px)}
+.place header p {font:400 clamp(18px,1.5vw,27px)/1.4 var(--serif); color:var(--red); margin-top:16px}
+.place .prose {max-width:35em}
+.place .current {border-top:1px solid var(--line);padding-top:1em}
+.place h3 {font-size:clamp(29px,2.55vw,50px); line-height:1.14; margin:1.3em 0 .6em}
+.place .walk {font-style:italic; color:var(--red)}
+.columns:has(>.prose:only-child) {grid-template-columns:minmax(0,45em); justify-content:center}
+.era h3 {top:calc(var(--bar) + 12px)}
+.era h3:lang(el) {font-style:normal}
+.credits {display:grid; gap:14px}
+.credits li {display:grid; grid-template-columns:2em 1fr; gap:10px; align-items:baseline; font:400 16px/1.45 var(--sans)}
+.credits a:nth-child(2) {justify-self:start}
+.credits li:target {color:var(--red)}
+@media(min-width:821px) and (min-height:760px) {
+  .spread .original,.columns .original {position:sticky; top:calc(var(--bar) + 24px);width:min(100%,84svh);justify-self:center}
+}
+@media(max-width:1000px) {
+  .pointers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--gap)}
+  .pointers a {font-size:15px}
+}
+@media(max-width:820px) {
+  .columns,.brief {grid-template-columns:minmax(0,1fr)}
+  .brief .prose,.place .prose,.intro .prose,.telling .prose {max-width:none}
+  .spread .original,.columns .original {width:min(100%,560px);justify-self:center}
+  .mast h1 {font-size:19vw}
+  .mast h1:lang(el) {font-size:23vw}
+}
+@media(max-width:600px) {
+  .edition-bar {padding-block:4px}
+  .edition-bar .brand span {display:none}
+  .edition-bar .languages {gap:12px}
+  .edition-bar .languages a {font-size:14px}
+  .mast {padding-block:42px}
+  .mast p {font-size:clamp(18px,5.1vw,23px)}
+  .pointers {gap:0 18px; padding-block:12px}
+  .pointers a {font-size:14px; padding-block:7px}
+  .prose {font-size:19px}
+  .air {grid-template-columns:minmax(0,1fr)}
+  .brief h2,.place h2,.spread h2 {font-size:clamp(36px,10vw,52px)}
+}
+@media(max-width:360px) {
+  .edition-bar .brand {font-size:17px}
+  .edition-bar .languages {gap:9px}
+  .edition-bar .languages a {font-size:13px}
+}
+@media print {
+  .edition-bar,.pointers,.jump {display:none}
+  .original,.era h3 {position:static!important}
+  .mast {color:var(--ink);background:none}
+  .mast h1,.mast h1:lang(el) {font-size:78pt}
+  .original,.era dl>div {break-inside:avoid}
+}

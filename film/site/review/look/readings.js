@@ -199,6 +199,17 @@ const readings = [
     "slug": "cinema-hall"
   },
   {
+    "picture": "cinema-balcony",
+    "drawn": "2026-12-26T20:06:10+00:00",
+    "verdict": "back",
+    "beside": "Cast iron and bentwood cinema seats, rear attachments, https://www.chairish.com/product/34131667/cast-iron-and-bentwood-cinema-seats-1930s and Stockport Plaza, Visit Manchester, https://www.visitmanchester.com/event/stockport-operatic-society-anything-goes/101486101/",
+    "what": "All four corners of the screen clear the rail. Keep this view. There is daylight between the near plywood backs and the iron uprights (.47,.94). The backs stop 18 mm short on each side in the model. Add the missing brackets and pivots. Two of eleven light measures outside. Ease the amber in the shadows and the saturated red of the curtain (.65,.47).",
+    "maker": "renderer",
+    "title": "From the balcony",
+    "src": "cinema-balcony.jpg",
+    "slug": "cinema-balcony"
+  },
+  {
     "picture": "story-corridor",
     "drawn": "2026-12-26T20:06:10+00:00",
     "verdict": "back",
