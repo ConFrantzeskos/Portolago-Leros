@@ -1,0 +1,125 @@
+# Layer 2: the water's edge.
+#
+# STATE: OPEN, ready to be locked. Measured blind by one surveyor (B), tested against a second (A) and read again by Codex, blind, at 129 places every 5 m:
+# 0.32 m off on the average, 0.85 m at the worst. All three read the picture of 2024. Codex then read the same wall on a picture of another satellite, of
+# 2 July 2021. That picture lies 0.36 m west and 1.84 m south of the other. With this one shift taken out, 0.6 m is left over 192 places and 900 m of wall, the
+# scale is the same to 0.02 % and the turn to 0.08 degrees; the town's wall below lies 0.36 m from it at the median. The photograph of 1940 shows the same curve.
+# Antigravity's fifteen points lie 3 to 10 m inland, in the middle of the road: a mistake in reading its map, looked at on the picture and set aside.
+#
+# Every line here is the OUTER TOP EDGE of the wall, the line that an airman or a man with a tape finds. What is curved in truth stands here as arcs that run into
+# one another without a corner. `may_be_out` is in metres. `width` belongs to a pier or path whose middle line this is.
+
+[lines.town_wall]
+name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1933", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024"]
+measured = "86 readings, one every 5 m, on the picture of 2024. Off this line 0.31 m on the average and 1.0 m at the worst, where rock hides the edge. The photographs of 1940 and 1943 fall on the same curve within 1 to 1.4 m"
+second = "Surveyor A's six points of today lie 0.4 to 1.4 m from it. Codex, blind, 129 places: 0.41 m root mean square"
+roots = ["esri-2024", "esri-2021", "oblique-1940", "oblique-1933", "mosaic-1943"]
+may_be_out = 0.5
+parts = [
+  { arc = [2495.8, -4057.6, 8.8, 218.066, 409.299] },          # the round head
+  { arc = [2757.592, -4232.244, 313.749, 144.6971, 128.4262] },
+  { arc = [2660.216, -4109.501, 157.071, 128.4262, 114.5647] },
+  { arc = [2718.862, -4237.804, 298.142, 114.5647, 80.9672] },
+  { arc = [2713.190, -4273.479, 334.265, 80.9672, 57.8997] },
+  { arc = [2857.416, -4043.566, 62.859, 57.8997, -28.2725] },
+  { to = [2885.08, -4124.84] },               # the mole, straight
+]
+
+[lines.mole_end]
+name = "The end of the mole and its eastern side"
+grade = "B"
+state = "altered"
+sources = ["vertical photographs of August 1943", "Esri World Imagery, 10 August 2024", "street plan, Strade, I lotto", "plan of 1933"]
+note = "The end is broken off today. In 1943 it ran to about N -4136, square"
+roots = ["esri-2024", "mosaic-1943"]
+may_be_out = 4.0
+parts = [ { to = [[2885.08, -4124.84], [2902.9, -4135.6], [2908.6, -4135.6], [2927.5, -4100.2]] } ]
+
+[lines.naval_quay]
+name = "The quay of the naval base, from the root of its pier to the round head"
+grade = "A"
+state = "built"
+sources = ["vertical photographs of August 1943", "Esri World Imagery, 10 August 2024", "general plan of after 1934, Martinoli and Perotti 1999, p. 231", "navy's bird's-eye view, p. 230"]
+note = "Straight walls with two true corners today. In August 1943 the northern corner looks round, with a radius of 130 to 150 m, which would move the wall by up to 3.5 m there: to be settled. Codex, blind, has the northern wall 0.75 m further out on the average over 56 places on the picture of 2024; its own reading of 2021 sides with this line, 0.36 m at the median over 53 places"
+roots = ["esri-2024", "esri-2021", "mosaic-1943"]
+may_be_out = 1.0
+parts = [ { to = [[2277.87, -4292.0], [2244.3, -4129.9], [2257.0, -4112.6], [2297.79, -4086.48], [2488.872, -4063.026]] } ]
+
+# Piers and jetties: the middle line, and how wide. -------------------------------------------------------------------------------------------------------------
+
+[piers.main]
+name = "The main jetty before the town"
+grade = "A"
+state = "lost"
+sources = ["air photograph of 1933", "air photograph of 1940", "vertical photographs of August 1943"]
+note = "84 m long, narrow at first and broad for its second half. Today's pier at E 2707 is another one, and later"
+may_be_out = 2.5
+pieces = [ { line = [[2749.0, -3942.4], [2747.0, -3985.0]], width = 2.2 }, { line = [[2747.0, -3985.0], [2743.5, -4026.0]], width = 6.3 } ]
+
+[piers.short]
+name = "The short jetty before the shops"
+grade = "A"
+state = "lost"
+sources = ["air photograph of 1940"]
+note = "Surveyor B's report leaves it out. It is plain in the photograph: a low platform reaching some 10 m from the wall, with two boats at it"
+may_be_out = 2.0
+pieces = [ { line = [[2776.6, -3945.0], [2776.6, -3954.0]], width = 1.2 } ]
+
+[piers.thin]
+name = "The thin jetty of 1933"
+grade = "A"
+state = "lost"
+until = "gone by 1940"
+sources = ["air photograph of 1933"]
+may_be_out = 2.5
+pieces = [ { line = [[2684.5, -3943.0], [2687.5, -3981.0]], width = 1.3 } ]
+
+[piers.mooring]
+name = "The long mooring pier before the west quay of the base"
+grade = "A"
+state = "altered"
+sources = ["vertical photographs of August 1943", "Esri World Imagery, 10 August 2024", "general plan of after 1934", "colour slide of 1944"]
+note = "Broken in three today, whole in 1943"
+may_be_out = 1.0
+pieces = [ { line = [[2256.0, -4113.0], [2265.8, -4162.5], [2277.5, -4222.5], [2293.0, -4302.0]], width = 4.3 } ]
+
+[piers.stub]
+name = "The stub east of the mooring pier"
+grade = "A"
+state = "lost"
+sources = ["vertical photographs of August 1943"]
+may_be_out = 7.0
+pieces = [ { line = [[2278.0, -4200.0], [2303.0, -4200.0]], width = 6.0 } ]
+
+[piers.south]
+name = "The pier for local craft"
+grade = "A"
+state = "built"
+sources = ["vertical photographs of August 1943", "general plan of after 1934"]
+may_be_out = 7.0
+pieces = [ { line = [[2290.0, -4298.0], [2362.0, -4303.0]], width = 5.0 } ]
+
+[piers.north]
+name = "The jetty on the north quay"
+grade = "A"
+state = "lost"
+sources = ["vertical photographs of August 1943"]
+note = "Its head is about 7 m wide. Whether it stood in 1938 is not known"
+may_be_out = 5.0
+pieces = [ { line = [[2460.0, -4066.0], [2468.4, -4112.0]], width = 4.0 } ]
+
+# The promenade and the rock ------------------------------------------------------------------------------------------------------------------------------------
+
+[promenade]
+width_1940 = 2.6                   # from the outer edge of the wall to the kerb of the road, read between E 2668 and E 2792, 0.6 m either way
+width_today = 3.7
+posts = "at its outer edge, 1940"
+
+[rock]                             # stone laid at the foot of the wall, before the town and nowhere else
+sources = ["air photograph of 1933", "air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+seen_1933 = [[2583, 2910]]
+seen_1940 = [[2668, 2698], [2703, 2743], [2753, 2772]]          # the photograph shows no more of the wall than this, and there are gaps
+width = [2.0, 3.0]

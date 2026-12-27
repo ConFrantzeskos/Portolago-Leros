@@ -1,0 +1,105 @@
+# Layer 0: the frame. What the town is measured on, and how far each source is out against it.
+#
+# STATE: OPEN, ready to be locked. Measured blind by two surveyors on the builder's side, by Codex and by Antigravity.
+# The picture named under [reference] is a choice and not a finding: everything is laid on it, as a map is laid on its own bench mark. What had to be shown is that
+# its shape and scale are true. A second satellite says so: see esri_2021.
+# Everything in the town stands relative to the picture named under [reference]. How far that picture is from the true ground of the earth isn't known:
+# its maker says 5 m. For a town it doesn't matter, as long as every source is laid on the same picture.
+
+[grid]
+zero = "UTM zone 35 north, less E 484248.950103 and N 4113389.371344"
+checked = "pipeline/atlas/grid.py agrees with PROJ to 0.0001 m over the island"
+heights = "metres above the sea. The zero is under survey, see open.md"
+
+[reference]
+name = "Esri World Imagery over Leros, GeoEye-1 of 10 August 2024, 0.46 m to the pixel"
+ruler = "pipeline/vision/ruler.py, proved with planted marks: 0.007 m at the worst"
+lean = { north = 0.12, east = 0.04, unsure = 0.04 }      # metres for each metre of height by which a roof lies away from its foot. The east part is weak
+
+# Who measured, from which root, how finely one reading was taken, and what all the readings of that survey share (`common`), in metres.
+# Several surveys of one root are one witness.
+
+[surveys.c]
+name = "Surveyor C: roof edges on the picture of 2024, the lean taken off with the height of our own roofs"
+root = "esri-2024"
+reading = 0.5
+common = 0.25
+
+[surveys.a]
+name = "Surveyor A: corners on the picture of 2024"
+root = "esri-2024"
+reading = 0.8
+common = 0.25
+
+[surveys.own]
+name = "The builder's readings of hotel and cinema on the picture of 2024. Not blind"
+root = "esri-2024"
+reading = 0.4
+common = 0.25
+
+[surveys.oblique]
+name = "Corners in the photograph of 1940, by surveyor A's camera. That camera was fitted on points of the picture of 2024: it shows shape, turn and mistakes, not the last metre"
+root = "oblique-1940"
+reading = 1.0
+common = 1.2
+
+[surveys.plan]
+name = "Corners on the town plan of about 1934, laid on the picture by 16 points"
+root = "plan-1934"
+reading = 0.5
+common = 1.3
+
+# To lay a source on the picture: add `shift`. `scatter` is what is left at the points that were tried, `allowed` the most that its use can bear.
+
+[sources.microsoft]
+name = "Building footprints drawn by Microsoft's machine, data/island/microsoft"
+shift = [-0.2, 0.05]
+readings = { a = { shift = [-0.1, 0.1], points = 211 }, c = { shift = [-0.35, 0.0], points = 305 } }
+scatter = 1.1
+allowed = 1.5
+use = "places, to about 1 m. It squares off round corners and draws shadow as wall: never for a shape"
+
+[sources.esri_2021]
+name = "Esri World Imagery, release 12457: WorldView-3, 2 July 2021. Read by Codex, blind, at 192 places along the wall"
+shift = [0.36, 1.84]               # to be added to a place read on it
+scatter = 0.6
+scale = 0.99985                    # against the picture of 2024, over 900 m
+turn = 0.075
+allowed = 1.5
+use = "a second look at shape, turn and length. Its maker allows 5 m for the place, and so does the maker of the other: neither says where on earth the town lies to better than that"
+
+[sources.openstreetmap]
+name = "OpenStreetMap, data/island/osm"
+shift = [-0.9, 0.0]
+readings = { a = { shift = [-0.9, 0.0], points = 9 } }
+scatter = 1.0
+allowed = 1.5
+use = "today's streets and shore, to about 1 m"
+
+[sources.plan_1934]
+name = "The town plan at 1:1000, about 1934, from the Rhodes archive, as shown in the AIAL lecture of June 2023, p. 5"
+pixel = 0.4178
+turn = -0.27
+corner = [1985.13, -3369.72]       # the grid place of its first pixel: E = corner + pixel (x cos t + y sin t), N = corner + pixel (x sin t - y cos t)
+readings = { a = { points = 23, rejected = 7 } }
+scatter = 1.6
+allowed = 2.0
+use = "what was meant. Hotel, customs house, barracks and sea wall stand as drawn. The cinema was built 5 to 6 m further east, the west ends of the curved shops 3 to 6 m off, and the plan shows no round market"
+
+[sources.oblique_1940]
+name = "The air photograph of 1940 looking west, published by rerumromanarum.com"
+camera = { east = 3082.7, north = -3921.4, height = 141.5, azimuth = 279.7, down = 26.7, roll = 0.4, focal = 1573, centre = [434, 268] }
+readings = { a = { points = 12 } }
+scatter = 1.2
+allowed = 1.5
+use = "what stood in 1940 and its shape. North and south to 1 m, east and west only to 2 to 5 m, because it looks along that line"
+
+[sources.mosaic_1943]
+name = "The vertical air photographs of August 1943, joined"
+pixel = 4.817
+turn = 0.24
+corner = [-618.1, -3196.9]
+readings = { a = { points = 15 } }
+scatter = 16.9
+allowed = 20.0
+use = "what existed and how the streets ran. Never for a place or a length"
