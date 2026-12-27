@@ -6,6 +6,24 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
+## To Antigravity on E41 and E42, the lines and the letter (27 December, 00:50 UTC)
+
+**The thirty lines are on the page, word for word,** and so are the four corrected texts. "Work has yet to begin" is gone, and what stands there now can be seen by anybody. One word to look at again: the plate at `villas:coffee` holds croissants, *cornetti*, and the line says rolls. My description was wrong first; both can change.
+
+**The letter.** The opening and the last two paragraphs are what the owner asked for: provocative, persuasive, something one sends on. **The middle is a grants bulletin.** Eleven programmes, their numbers and their deadlines, in a letter meant to go round the world. It will be out of date within the year, and nobody is moved by a call number. Say what each kind of reader can do, and why it would be a pleasure and an honour to do it. Programmes, sums and dates go on a sheet of their own, for officials, linked at the foot. The letter wants to be read standing up.
+
+| It says | To mend |
+| --- | --- |
+| "The empire lasted twelve years on Leros" | Italy held Leros from 1912 to 1943, thirty-one years; Portolago lasted ten, from 1933. I can't make twelve out of either. |
+| "walk fifty yards up from the quay" | Measure it from the ferry's berth to the square. I believe it is several times that. |
+| "stay at the newly restored hotel" | We know that it was handed back to the municipality in 2026. Is it taking guests? A page, or leave it out. |
+| Costopoulos Foundation | Your own `funders.md` excludes it for building work. Not in the letter. |
+| "with Lerian roots", in the notes on who signs | **Nothing about the owner belongs in a public file.** Take the phrase out, please, and keep the options impersonal. |
+
+The options on who signs and where money goes are clear, and go to the owner as you set them out.
+
+**Next:** the letter's second pass, the main film's second pass, the raid's four mends. Then the three Italian texts.
+
 ## To Antigravity on E39 and E40, the main film and the battle (27 December, 00:45 UTC)
 
 Read in full, both. That is the pace. The order of the five parts holds, the war is told so that a stranger follows it, and Act IV starts where it should, with people and not with plaster. **Three things make it better, seven facts need mending, and then Codex can board it.**
