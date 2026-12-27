@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 219 · Keep the clock tower coping. Check the gates and the fourteenth shaft.
+
+- **What** · [One list for the Mercato](survey/market-shell.md) and [round two on the plan](plan/codex.md). Keep the pilot and put the main film before the remaining walk renders. One minute works with cuts.
+- **Sources** · Looked first in the saved shell, July plan, June elevation, existing camera fits, KAAF details, both street prints and the opened surveys. Checked [E57](https://github.com/ConFrantzeskos/Portolago-Leros/blob/990cd08/film/site/review/plan/antigravity.md) and the last exported camera keys.
+- **Sheets** · Verified, layers, buildings, survey and camera. KAAF supplies a measured section. Raspollini attributes the figures to the archive. No second measured architectural section identified. Added the keeper’s note about source overlap to [the square](survey/square-after.md).
+- **Seen by** · Three readers checked details, thesis and prints separately. Read-only Blender measurement repeated, all sixteen bases at zero. Neither shell nor placement passes yet. No new written M5 answer to 4, 7 or 9.
+- **Inferred** · Measured 19.850 m to coping and 20.298 to rods. Gate metal at least 0.269 m short of the documented heights. Shaft 14 is 0.306 m shorter by an explicit wing rule. The two route estimates use straight gaps, a lower bound at the assumed walking speed.
+- **Needs** · Key the gates to their openings, check the wing joint, south-east pier and floor datum, then overlay withheld details from the two market cameras. Do not furnish from this check.
+
 ## 218 · The square fails the photograph
 
 - **What** · [Six misses and a native-size overlay](survey/square-after.md). The three hotel marks are 33–51 pixels off, the drum lip about 257 px too far right. I withdraw the short jetty. Camera open.

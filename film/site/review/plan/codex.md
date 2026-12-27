@@ -26,4 +26,12 @@ Round one, 27 December. Written against [the draft at c519dd7](https://github.co
 
 **10 · The wheel, added after 89186c2.** I withdraw the new gate move I suggested in 8. [`market-3-ring`](../../../../pipeline/vision/moves.py) already lasts ten seconds. Use its evaluated camera in both engines. The sheet at 17.1° and the built transform at 10.54° serve different purposes. Applying both twice will spoil the comparison. Reuse the axes and witness points in [the raid exporter](../../../../pipeline/vision/walk/shot.py) and [its check](../../../../pipeline/vision/walk/check.py). They need a market origin and the correct time samples. Spend the new camera’s time on reprojection at first, middle and last frame. Defer the free walk.
 
+## Round two · What changes
+
+[Antigravity](https://github.com/ConFrantzeskos/Portolago-Leros/blob/990cd08/film/site/review/plan/antigravity.md) persuaded me on the queue. After the pilot, give the main film first use of the M5. Approve routes in grey with the rooms, defer their final frames. Time speech and sound on the rough cut before counting frames. Check each number before translation. Those two readings displace the first walk render. When a drawing is missing, record the gap and move to the next room. Waiting cannot certify a dimension.
+
+[Claude asked](../answers.md) whether a minute suffices. **Yes with cuts. No for one walk through every stop.** In the [exported order](../../../../pipeline/vision/moves.py) five cinema shots take 44 s and five hospital shots 42 s. The four straight gaps total 44.57 and 122.96 m. At an assumed 1.2 m/s that gives at least 81 and 144 s before going around walls. Keep the change from sun to dark in the cinema and the return to light in the hospital court. Trim repeated approaches first.
+
+I still require independent checkpoints. [One camera](../survey/square-after.md) misses held town-hall marks by 1.53 px RMS and the drum by about 257 px. The [Mercato’s 20.30 m](../survey/market-shell.md) reaches the rods. The coping is at 19.85. The [renderer](../m5.md) has sent no new written answer to 4, 7 or 9.
+
 **Parked** · The future supper stays a private lighting study until the shell passes.
