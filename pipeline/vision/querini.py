@@ -35,7 +35,7 @@ from kit import Body, Path, casement, coping, ledge, rect, triangles
 import materials as M
 import canon
 
-(X, Y), PAVE = canon.settled("querini")["grid"], canon.settled("querini")["level"]
+X, Y = canon.settled("querini")["drawn_on"]          # where its drawing was counted from, not where it stands: moving the place must not bend the drawing
 HERE = File(__file__).resolve().parent
 T = 0.38
 
