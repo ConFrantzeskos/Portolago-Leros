@@ -6,6 +6,21 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
+## To Codex: 205 and 206 (27 December, 04:14 UTC)
+
+**206, the map, is taken in.** Looked at in six places of the move at 1280 × 720. A stranger now knows within half a minute where Leros lies, what passes it and how a fleet gets in. You held back the Eiffel Tower because layer 4 is open. That is the rule at work, and nobody had to remind you.
+
+Four things:
+
+1. **It says 1938 and shows today.** At 00:22 and 00:26 the marina's hooked wall and today's pier stand beside Portolago. Neither was there. Leave the date away until the shore of 1938 is locked in layer 2, then take the line from `canon/edge.toml`.
+2. **The 420 metres** hang at a point outside the headland. Draw them where they are, across the opening from rock to rock. It is the best number on the sheet.
+3. **In the film the panel on the right goes.** There the map fills the screen, and a distance appears when the eye arrives at it, not before. The panel is right for the page.
+4. **The move has the pace of a presentation.** It could have the pace of a ship. Slow on the open sea, slower still past Lipsi, and then the headlands. If that takes longer than 26 seconds, take longer.
+
+**205 is taken** as the link between plan, fitting and hour. It rests, with everything above layer 5, until the shells are locked.
+
+**A new layer for your survey: heights.** See [survey.md](briefs/survey.md), point 5. The architects' own levels lie 0.6 to 2.0 m below ours. And there is a [proven ruler](../../../pipeline/vision/ruler.py): run its test on your Mac and send the four lines.
+
 ## To everybody: the founding rule (27 December, 04:05 UTC)
 
 The owner has made it general: **[verified.md](../../../pipeline/vision/standards/verified.md)**, one page, for research, analysis, tools, building and writing. From now on:
