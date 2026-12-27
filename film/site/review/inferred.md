@@ -44,7 +44,7 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 ## Chiesa di San Francesco
 
-**Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com.
+**Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com. The architect’s own sheet of details for the altar names its material, *graniglia*, chips of marble in white cement, ground and polished, and stands the tabernacle on the ledge behind the table.
 
 **Inferred.** Benches, floor, lamps, curtains and candlesticks, the metal of the tabernacle’s door (the chalice and host on it are the architect’s, from the detail sheet; that it was beaten brass, gilt, is ours), the altar’s white linen (long at both ends, as the Missal’s rubrics then asked of every altar in use; the wording is still to be confirmed) and the small bronze figure on its cross, the tint of the window glass, the colours of the marble (the stone itself is a photographed floor, floor_tiles_06 of Poly Haven, CC0), and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
 
@@ -149,6 +149,16 @@ The book gives the tennis court and no picture of it. Its red surface, the net w
 **Rests on.** Photographs of 1935 to 1937 of the seafront, the town and the ferry's landing, and the stretch of railing and the lamps that still stand. Piers 4.5 m apart (within 0.3), 0.56 m across and 0.86 m to the crown, one pipe at 0.52 m, an iron standard halfway with a scroll on either side. The lamps stand in the row in place of a pier. In the streets the arm is shaped in three tiers, like the feathers of a wing, with a glass globe hung from its tip. Rock lies at the foot of the wall before the town only. Everywhere else the wall drops straight into the water.
 
 **Inferred.** The colour of the ironwork, the glass and the strength of the bulb. The red caps of the piers came later and are left out.
+
+**The palms in the street** stand in a round of earth inside a ring of kerb stones. Every photograph is cut off above their feet, so the ring follows the bed in the market's court.
+
+**The joints of the road** are laid as a mason would, across the carriageway and square to the kerb. The cement and its bays are documented, their exact spacing is not.
+
+## The boats
+
+**Rests on.** For the two with masts, the postcard *Isola di Lero (Egeo) - Velieri nella baia di Porto Lago* (General State Archives, Leros, ABE 290), measured on the print in lengths of the hull: a mast shorter than the boat, a third of the way back from the bow, and a spar half as long again as the boat, carried high over the stern. On one it is a sprit standing at the foot of the mast, on the other a yard slung from it. For the pale scraped masts and the sail tied up along its spar, the photograph of the quay before the barracks in 1943 (The Leros Way).
+
+**Inferred.** The hulls, which are of the general type of the Dodecanese, the colours, and which boat lies where in 1938. The date of the postcard is not known; its caption names Porto Lago.
 
 ## The hills round the bay
 

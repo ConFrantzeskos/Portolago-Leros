@@ -2,7 +2,7 @@
 
 **For every proposal in the last act.** At first the market clock is the easiest thing to read from the other side of the bay. By the time we have found our table it is the face opposite us. If we still want to look at the clock something has gone wrong.
 
-[The proposed standard for every address](../../../../../pipeline/vision/standards/future-light.md) · [Fitting references, model trial and its faults](fixtures.md)
+[The standard for every address](../../../../../pipeline/vision/standards/future-light.md) · [Fitting references, model trial and its faults](fixtures.md)
 
 ## The seat in the Mercato
 

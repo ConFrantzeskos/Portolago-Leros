@@ -32,6 +32,46 @@
 
 **No finished picture, clip or page picture is drawn while anything under it is open.** A quick picture made to test a layer is welcome, and is named a test.
 
+## One base for everything we ever make
+
+**The owner's order of 27 December: whatever the execution, a film, a flight, a still, a game, the page, a map, a later change, it stands on these layers.**
+
+```
+ what people see     stills · films · flights · the free walk · the page · maps and drawings · a printed model
+ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ light and camera    layers 10 and 11, chosen anew for each
+ time and change     1933 · 1938 · 1943 · after 1949 · today · the future: thin sheets laid over the base
+ the base            layers 0 to 9 as they stood in 1938, locked
+```
+
+1. **Nobody keeps a town of their own.** Blender, Unreal, the page and any game read the base through one export. A film may leave something out of its picture. It may not move it.
+2. **Every change of the town is a sheet laid over the base,** with a name, a year and a list of what it adds, hides or replaces. The bomb damage of 1943 is one, the ward beds after 1957 another, the restaurant in the Mercato a third. Take the sheet away and 1938 is there again, untouched.
+3. **Every output carries the number of the base it was made from.** `canon.py version` gives it. A picture, clip or build with an older number is out of date, and the page refuses it.
+4. **The same control points are tested in every medium.** After an export twenty points of the town are measured in the new program and compared with the canon. A centimetre is allowed.
+
+## How far to trust each thing
+
+Every element carries two labels, and they go with it into every version, as a property of the object that Blender, Unreal and the page can all read.
+
+**What it rests on**
+
+| Grade | Name | Means |
+|---|---|---|
+| A | photographed | a photograph of its own time shows it |
+| B | measured | measured on what still stands |
+| C | drawn | the architects' sheet or a document of the time says so |
+| D | inferred | taken from their nearest other work or from the practice of the time |
+| E | imagined | ours |
+
+**What it was:** `built`, `altered`, `lost`, `never built`, `proposed`.
+
+- The best grade that is truly earned counts, and the source stands beside it. A wall may be A while the colour of its paint is D.
+- **A thing never borrows the grade of the thing it stands on.** A chair of grade D in a room of grade B is D.
+- Nothing below C may be used to place something of a lower layer. A palm in a painting doesn't move a kerb.
+- **Grade E stays out of 1938** and lives on the sheet of the future alone.
+- Before the war at most a detail is D, never the thing that the picture is about. If the subject itself is D, the picture isn't made until something better has been found, or the caption tells what is known.
+- The labels can be shown. The town coloured by grade is a tool for us, and later perhaps one of the most honest things that a visitor to the page can switch on.
+
 ## Opening it again
 
 Whoever finds a fault in a locked layer writes it into `canon/open.md`, with the picture that shows it. The layer opens that minute, and so do all pictures that rest on it. Mending round a fault from the layer above is not allowed: a road narrowed to make a cinema fit is how eight metres stayed hidden.

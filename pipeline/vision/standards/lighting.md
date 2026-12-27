@@ -91,7 +91,7 @@ No street has all its windows lit. Beside a lit one, two are dark. Nobody lights
 6. Nothing is lit. The butcher at the west gate may have one lamp in the depth of his shop.
 7. The hall behind the stalls falls away by two to three stops, and so do the shops along the outer wall.
 
-**The future, a night in August, 21.10.** The design is Codex's: [How the lights come on in Lakki](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/lighting.md) and the [three hours from one chair](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/README.md). In short:
+**The future, a night in August, 21.10.** The design is Codex's: [How the lights come on in Lakki](../../../film/site/review/films/board/lighting.md) and the [three hours from one chair](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/README.md). In short:
 1. The last blue has just gone.
 2. The eye lands on the table opposite, and on the clock only when one looks for it.
 3. Flame and a small warm lamp on the cloth, 2200 to 2400 K, within reach of the diners and no further.
@@ -102,7 +102,7 @@ No street has all its windows lit. Beside a lit one, two are dark. Nobody lights
 
 ## The future in general
 
-Use the [physical checks for every future design](future-light.md), the [fitting register](../../../film/site/review/films/board/fixtures.md) and [the plans for ten places](../../../film/site/review/films/board/summer-plans.md) with this sheet. The ring, columns and roof fixings await the checked section at layer 5. The current restaurant test is held. None of its brackets or powers is approved.
+**[The physical lighting sheet](future-light.md) governs every future design. Where these sheets differ, follow that one.** Use the [fitting register](../../../film/site/review/films/board/fixtures.md) and [plans for ten places](../../../film/site/review/films/board/summer-plans.md). The ring, columns and roof fixings await the checked section at layer 5. The current restaurant test is held. None of its brackets or powers is approved.
 
 - The fabric is lit from what is new and can be taken away. No cable is cut into old plaster.
 - Warm, low, shielded. Nothing shines into a bedroom, on to the sea or into the sky.
