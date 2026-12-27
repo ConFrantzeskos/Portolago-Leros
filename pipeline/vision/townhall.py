@@ -46,6 +46,7 @@ import kit
 from kit import Body, Path, arch, disc, ledge, rect, roller
 import arredi
 import materials as M
+from scuola import spline
 
 LIFT = 0.12                                       # pavement above the street (inferred)
 FL, CEIL, UP, TOPC, ROOF, PAR = 0.15, 4.15, 4.35, 8.35, 8.65, 9.60
@@ -128,7 +129,7 @@ def palette():
         kerb=M.stone("Kerb stone", "cfc5af", "b1a48b", rough=0.75),
         joinery=M.paint("Cream joinery", "e9e2cd", 0.35),
         door=M.paint("Varnished doors", "6d4326", 0.28),
-        oak=M.paint("Oak", "93663c", 0.42), walnut=M.boards("Town hall walnut", hexa="60401f", rough=0.33),
+        oak=M.paint("Oak", "93663c", 0.42), walnut=M.boards("Town hall walnut", hexa="60401f", rough=0.33), rail=M.solid_walnut("Town hall rail", "60401f"),
         iron=M.paint("Dark iron", "23282a", 0.45, 0.5), bronze=M.paint("Bronze", "4c3b24", 0.38, 0.85), cast=bronze(), handled=bronze("Letter box bronze, handled", "7a5c38", "c79c63", 0.55),
         pitch=M.paint("Inside of the letter box", "0d0b09", 0.8),
         brass=M.paint("Lacquered brass", "a98a48", 0.28, 0.9), milk=M.paint("Opal glass", "f4f0e4", 0.16),
@@ -660,7 +661,7 @@ def stairs(b, o, iron):
         b.face(f if i == 0 else f[::-1], "inside")
     rail = [Vector(((s[0].x + s[1].x) / 2, (s[0].y + s[1].y) / 2, p[2] + 0.865)) for s, p in zip(side, pts)]
     rail += [Vector((cx + r0 - 0.05, cy - 8 * go - 0.02, UP + 0.885)), Vector((cx + r0 - 0.35, cy - 8 * go - 0.05, UP + 0.90)), Vector((w0 + 0.02, cy - 8 * go - 0.05, UP + 0.90))]
-    b.tube(rail, 0.027, "walnut", 14)
+    b.tube([tuple(q) for q in spline([tuple(q) for q in rail], 5)], 0.027, "rail", 20, grain=True)
     b.cube(w0, cy - 8 * go - 0.10, UP - 0.2, cx + r0 - 0.10, cy - 8 * go, UP + 0.855, "inside")
     for k in range(0, len(rail), 4):
         b.tube([rail[k], rail[k] - Vector((0, 0, 0.06))], 0.008, "brass", 6)

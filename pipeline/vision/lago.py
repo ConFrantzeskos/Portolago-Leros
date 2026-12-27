@@ -188,7 +188,7 @@ FILM = [
     dict(shot="lago-29", site="grid", scene="basil", seconds=187 / 24, day="1943-09-26", keys=[(0, (2745, -3942.0, 2.6), (2752, -3960.0, 2.2), 50)], hour=8.4, sky="blue", count=1,
          text=[(0.8, 7.5, "The Greek destroyer Vasilissa Olga was in the bay. A boy of nine was sent out to her with basil for her flag.", "F83")]),
     # No warning: the basil is cut off by the raid. Both pictures are parts of longer shots in raidplan.py, made by raid.py on the same clock.
-    dict(shot="lago-44", site="grid", scene="raid", of="raid-04", skip=4.0, seconds=9, day="1943-09-26", keys=[(0, (2806.0, -3951.5, 3.2), (2566.0, -4720.0, 40.0), 50)], hour=9.0, sky="blue", count=1,
+    dict(shot="lago-44", site="grid", scene="raid", of="raid-04", skip=4.0, seconds=9, day="1943-09-26", keys=[(0, (2805.46, -3950.65, 2.73), (2566.0, -4720.0, 9.0), 40)], hour=9.0, sky="blue", count=1,
          text=[(1.0, 5.5, "Sunday, 26 September 1943. German bombers attacked the bay.", "F33")]),
     dict(shot="lago-45", site="grid", scene="raid", of="raid-07", skip=1.0, seconds=11, day="1943-09-26", keys=[(0, (2412.0, -4290.0, 3.4), (2448.0, -4712.0, 14.0), 100)], hour=9.2, sky="blue", count=1,
          text=[(1.2, 8.2, "The Vasilissa Olga sank within fifteen minutes. About seventy of her crew were killed.", "F116 F122")]),

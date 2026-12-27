@@ -15,10 +15,10 @@ import mano
 import materials as M
 from scuola import pen, spline
 
-DATE, GREETING = "Portolago, 14 aprile 1939", "Cara mamma,"
-LINES = ["ti scrivo di sera, con la finestra aperta.", "Dopo il tramonto viene un poco di vento", "dal mare e fa muovere gli eucalipti", "giù lungo il viale. Qui si sta bene,",
-         "la casa è nuova e ha i muri bianchi,", "solo che la sera sembra troppo grande.", "Stamattina sono passato al mercato", "rotondo a prendere le arance e il pane",
-         "caldo; poi ho fatto due passi lungo", "la riva. Se tu vedessi quest'acqua", "ferma come un lago, non crederesti che"]                        # and there he was called away
+DATE, GREETING = "Portolago, 6 aprile 1939", "Cara mamma,"
+LINES = ["ti scrivo di pomeriggio, con il sole", "sul tavolo e la finestra aperta. Dal", "mare entra un po' d'aria che muove gli", "eucalipti giù lungo il viale. Domenica", "è Pasqua, e ti mando da qui i miei",
+         "auguri più cari; quest'anno coincide", "con quella del posto. Stamattina sono", "passato al mercato rotondo a prendere", "le arance e il pane caldo, poi ho fatto", "due passi sulla riva. Se tu vedessi",
+         "quest'acqua ferma come un lago, non"]                        # and there he was called away
 
 
 def write(k, text, x0, x1, y, high, r, ink, size):

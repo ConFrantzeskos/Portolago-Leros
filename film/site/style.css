@@ -451,6 +451,12 @@ dialog svg{width:24px;height:24px}
   #legend-town{columns:2}
   .credits>div{grid-template-columns:1fr;gap:2px}
 }
+/* Brand and languages on the first line, the menu on a line of its own. */
+@media (min-width:561px) and (max-width:1040px){
+  .top:has(.tongues){flex-wrap:wrap;gap:6px 24px}
+  .top .tongues{order:1;margin-left:auto;padding:0;border:0}
+  .top:has(.tongues) .menu{order:2;flex-basis:100%;margin-left:0}
+}
 @media (max-width:820px){
   body{font-size:16px}
   .intro,.heading,.era,.made-grid,.archive,.entry-body,.basis,.telling,.chapters,.film-lead{grid-template-columns:1fr}

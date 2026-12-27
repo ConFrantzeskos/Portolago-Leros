@@ -130,6 +130,9 @@
 | Map of Leros with twenty-four Italian gun batteries and the places on this list |  |  |
 | Portolago, back to top |  |  |
 | Close the film |  |  |
+| Close |  |  |
+| Film |  |  |
+| Drawn, lost, never built |  |  |
 | Picture viewer |  |  |
 | Previous picture |  |  |
 | Next picture |  |  |
@@ -172,7 +175,7 @@
 | The same book; Beth Hughes and Platon Issaias, {“Rationalising violence: Leros”} (2023); Eleni Raspollini, {Politecnico di Torino thesis} (2019/20); the local history site {Αθέατη Λέρος} (Atheati Leros) |  |  |
 | A rhyme of the Dodecanese, printed in {Leros News} in 2012. Our translation. |  |  |
 | Coast and streets © {OpenStreetMap contributors}, ODbL. Outlines of buildings from Microsoft, CDLA Permissive 2.0. |  |  |
-| Buildings from {Martinoli and Perotti, 1999}, and from the studies of {AIAL}. The mines and the twenty-four batteries come from the Italian navy’s official history. {Luciano Alberghini Maltoni} counts twenty-five. The listening wall is from {Leros Military History}. Coast © OpenStreetMap contributors, heights from Copernicus. |  |  |
+| Buildings from {Martinoli and Perotti, 1999}, and from the studies of {AIAL}. The mines and the twenty-four batteries come from the Italian navy’s official history. {Leros Military History} counts twenty-five. The listening wall is from {Luciano Alberghini Maltoni}. Coast © OpenStreetMap contributors, heights from Copernicus. |  |  |
 | Lakki / Leros, Greece |  |  |
 | Aikaterini Laskaridis Foundation, Ch. Dounis archive, CC BY 4.0 |  |  |
 
@@ -190,6 +193,8 @@
 
 | English | Italiano | Ελληνικά |
 | --- | --- | --- |
+| {0}, in {1} |  |  |
+| {0}, from {1} |  |  |
 | Historical Archive of the Dodecanese, Rhodes |  |  |
 | Martinoli and Perotti |  |  |
 | Collection of Giordano Alinovi |  |  |

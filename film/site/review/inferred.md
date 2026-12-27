@@ -149,3 +149,17 @@ The book gives the tennis court and no picture of it. Its red surface, the net w
 **Rests on.** Photographs of 1935 to 1937 of the seafront, the town and the ferry's landing, and the stretch of railing and the lamps that still stand. Piers 4.5 m apart (within 0.3), 0.56 m across and 0.86 m to the crown, one pipe at 0.52 m, an iron standard halfway with a scroll on either side. The lamps stand in the row in place of a pier. In the streets the arm is shaped in three tiers, like the feathers of a wing, with a glass globe hung from its tip. Rock lies at the foot of the wall before the town only. Everywhere else the wall drops straight into the water.
 
 **Inferred.** The colour of the ironwork, the glass and the strength of the bulb. The red caps of the piers came later and are left out.
+
+## The hills round the bay
+
+**Rests on.** The survey of heights, the air picture of August 1943 laid over the map by 24 points, and two photographs captioned Lakki, 1912 and 1913. Along the lit slopes of the air picture we measured where lines run with the level. There the model has terraces, and where the picture shows none it has none.
+
+**Inferred.** The height of a wall, about waist to chest high, and the 3 m of rise from one wall to the next. How far a strip runs before it breaks. The slopes that the picture leaves in shadow or out of the frame, five sixths of the hill model, follow the measured ones. The stone is a scanned rubble wall from elsewhere, tinted to the grey of these hills.
+
+**Doubt.** The photograph of 1913 agrees with the skyline of this bay, and with the same hills turned half round as well. Its place rests on three captions.
+
+## Cars
+
+**Rests on.** The postcard of the square with a dark 1100 in it (`tlwm_portolago3`), which gives the fall of the bonnet, the bright strip and the bar across the grille; a photograph of a Balilla of 1934; the published sizes of both. Plates of the possession were white on black and named Rhodes, with the place before the number from 1935.
+
+**Inferred.** The paint, which car stands where, and every number. No maker's badge is shown, and the emblem on the real plates is left out.

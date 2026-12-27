@@ -30,7 +30,8 @@ Italian, in capitals, of the kind that Bernabiti and Petracco drew: plain, even,
 ## Flags and feast days
 
 - The Italian tricolour, two high to three long, with the arms of Savoy on the white. **With the crown on the state's own and the forces' buildings, without it on the town hall, shops and houses** (law of 24 December 1925).
-- The film's day is 21 April 1938, when the hotel opened: flags out, awnings down, tables set. On an ordinary day only the staffs of the state's buildings carry one.
+- The photographs' feast day is 21 April 1938, when the hotel opened: flags out, awnings down, tables set. The main film's second act is **Thursday 6 April 1939**, an ordinary working day before Easter: no bunting, and only the staffs of the state's buildings carry a flag.
+- The school and the post office belonged to the government of the islands, so their flag has the crown. The town hall and the market flew it without.
 - The hospital flies a white flag with a red cross (photograph of 1936).
 - Great cloths hang from the coping straight down, a little slack between their ties, as at Lepida on 11 November 1933.
 - Garlands, bunting, flowers and lamps on wires are welcome on a feast day. Party emblems, portraits and slogans are not, on any day.

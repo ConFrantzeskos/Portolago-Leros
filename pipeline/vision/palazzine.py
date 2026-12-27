@@ -450,7 +450,7 @@ VIEWS = {
     "3-square": dict(site="palazzina-06", at=(10.4, -21.0, 1.7), to=(10.4, 0, 4.0), lens=28, **PM),
     "3-bay": dict(site="palazzina-06", at=(20.5, -8.2, 1.6), to=(17.3, 1.4, 4.2), lens=42, **PM),
     "3-stair": dict(site="palazzina-06", at=(26.5, -3.8, 1.6), to=(21.0, 5.6, 3.3), lens=32, **PM),
-    "letter": dict(site="palazzina-06", at=(17.99, 3.64, 4.89), to=(17.27, 3.49, 4.60), lens=35, level=False, focus=(5.6, 0.62), day="1939-03-21", hour=15.5, sky="clear"),
+    "letter": dict(site="palazzina-06", at=(17.99, 3.64, 4.89), to=(17.27, 3.49, 4.60), lens=35, level=False, focus=(5.6, 0.62), day="1939-04-06", hour=15.5, sky="clear"),
     "3-living": dict(site="palazzina-06", at=(15.55, 4.72, 5.35), to=(18.7, 1.9, 4.95), lens=19, trim=3.0, **PM),
     "11-front": dict(site="palazzina-07", at=(21.0, -11.5, 1.6), to=(8.6, 1.5, 3.9), lens=30, **PM),
     "11-square": dict(site="palazzina-07", at=(8.5, -16.5, 1.65), to=(8.5, 0, 4.1), lens=27, **PM),

@@ -6,7 +6,7 @@ import bpy
 import numpy as np
 
 ASSETS = Path(__file__).resolve().parents[2] / "work" / "vision" / "assets"
-SIZE = dict(white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
+SIZE = dict(broken_wall=3.0, white_stucco_02=1.8, stadium_limestone_gravel_floor=2.0, sandy_gravel=2.1, tarred_gravel=2.2, terrazzo_tiles=2.0,
             sandstone_blocks_08=3.0, white_sandstone_blocks_02=2.0, marble_01=1.5, granite_tile=2.25, wood_table_001=1.5,
             plastered_wall_04=3.2, clean_pebbles=2.0, coast_sand_rocks_02=15.0, aerial_grass_rock=15.0, rocky_gravel=1.81,
             precast_stone_paving=2.2, gravel_concrete=2.12, gravel_concrete_02=2.0, gravel_concrete_04=2.0, granular_concrete=2.4, brushed_concrete_2=2.5, hessian_230=0.27, brown_mud_dry=1.3)
@@ -657,6 +657,26 @@ def paper(name, hexa, rough=0.88):
     s = t.shader(None, rough)
     t.links.new(t.mix(shade(c, 0.975), shade(c, 1.012), cloud.outputs[0]), s.inputs["Base Color"])
     t.link(t.bump(tooth.outputs[0], 0.18, 0.0001), s.inputs["Normal"])
+    return t.mat
+
+
+def solid_walnut(name, hexa="75502f"):
+    """Walnut worked from the solid and polished: the grain goes with the rail, whichever way that bends."""
+    t = Tree(name)
+    c, a = srgb(hexa), t.add("ShaderNodeAttribute", attribute_name="laid")
+    def lay(along, over):
+        m = t.add("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = (along, over, 1)
+        t.link(a, m.inputs[0], "Vector")
+        return m
+    figure, pores, cloud = t.noise(lay(1.3, 34.0), 1.0, 5, 0.62), t.noise(lay(14.0, 620.0), 1.0, 3, 0.6), t.noise(lay(2.2, 6.0), 1.0, 3)
+    tone = t.mix(shade(c, 0.58), shade(c, 1.22), t.ramp(figure.outputs[0], 0.30, 0.70))
+    tone = t.mix(tone, shade(c, 0.45), t.ramp(pores.outputs[0], 0.60, 0.92))
+    tone = t.mix(tone, t.mix((0.86, 0.86, 0.86, 1), (1.10, 1.08, 1.06, 1), cloud.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.36)
+    t.links.new(tone, s.inputs["Base Color"])
+    s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 0.12, 0.24
+    t.link(t.bump(pores.outputs[0], 0.25, 0.0002), s.inputs["Normal"])
     return t.mat
 
 

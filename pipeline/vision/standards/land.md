@@ -13,11 +13,11 @@ UTM zone 35N less E 484248.950 and N 4113389.371, in metres, x east, y north, he
 
 ## The hills
 
-Grey limestone crags along the crests, brown gullied slopes below, a close carpet of low thorn and thyme with stones between, darker mastic only in the gullies. **No meadow, no forest.** **Terraces, yes:** a photograph of 1913 and the air picture of August 1943 show dry stone walls on nearly every slope round the bay, from the shore up to the crests, broken in places, with single bushes between them. The woods that stand at Merikia and along the northern shore today were not there in August 1943. The trees of the time stood in the plain, thick between the houses. On photographs across the bay the ground is 1.7 to 3.6 times as bright as the bush on it; on the castle hill 2.8 to 8.3 times. The castle hill had houses up to about 95 to 106 m before the war, then rock and scrub, and the castle wall's foot at about 155 m.
+Grey limestone crags along the crests, brown gullied slopes below, a close carpet of low thorn and thyme with stones between, darker mastic only in the gullies. **No meadow, no forest.** **Terraces, yes:** the air picture of August 1943, laid over the map by 24 points, and a photograph captioned Lakki, 1913 show dry stone walls on nearly every slope round the bay, from the shore up to the crests, broken in places, with single bushes between them. The woods that stand at Merikia and along the northern shore today were not there in August 1943. The trees of the time stood in the plain, thick between the houses. Walls follow the level, about waist to chest high, one above the other every 3 m of rise, level along the top, a stone or two fallen here and there; where the picture shows none, none are built (`terraces.py`). On photographs across the bay the ground is 1.7 to 3.6 times as bright as the bush on it; on the castle hill 2.8 to 8.3 times. The castle hill had houses up to about 95 to 106 m before the war, then rock and scrub, and the castle wall's foot at about 155 m.
 
 ## Before the town
 
-Wet low ground behind the shore, marshy in winter, with reeds and channels. A few low white houses, walled orchards and vines on the drier land round it, and no road along the water. No eucalyptus. **It was largely marsh. Don't draw farmland.**
+Wet low ground behind the shore, marshy in winter, with reeds and channels. A few low white houses, walled orchards and vines on the drier land round it, and no road along the water. No eucalyptus. **The low basin behind the shore was marsh: no ploughed fields and no meadow there.** Orchards, vines and walled gardens stand on the drier rim, terraces on the slopes above it.
 
 ## The shore of the bay
 

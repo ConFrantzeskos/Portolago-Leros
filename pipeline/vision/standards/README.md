@@ -81,6 +81,10 @@ Stop and ask the builder if you are about to:
 - start on something bigger than your order, or build a tool that already exists;
 - call something finished that only its maker has seen.
 
+## Two looks for every picture
+
+**Nobody passes a picture of their own.** A finished picture is looked at by two others, at full size and in enlarged parts, beside a named photograph: **Codex** asks whether it is a photograph, **Antigravity** whether it is true. Where one of them made it, the builder takes that place. The looks are written into [film/site/review/look](../../../film/site/review/look/README.md), a picture that is sent back leaves the page until it is drawn again, and the page does not go live while one look is missing. The same goes for each scene of a film before it is drawn at full size.
+
 ## How work is handed over
 
 Every delivery carries these six lines, in the push or beside the picture. Without them it goes back unread.

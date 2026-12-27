@@ -32,6 +32,8 @@ LATER = {
     "2026-12-27T01:16+00:00": "villas-a* villas-b* palazzine-[0-9]* workers-[0-9a]* story-flats story-kitchen story-wireless story-villa story-door-* "          # curtains, gardens, stair rails, beds
                               "barracks-hero barracks-dormitory barracks-beds story-dormitory club-* ginnasio-refectory townhall-piazza hotel-hero regina-hero",      # blankets, the focus on the chart, the racket, the flag
     "2026-12-27T01:30+00:00": "palazzine-letter palazzine-3-living",      # the letter can be read
+    "2026-12-27T02:37+00:00": "cinema-hero cinema-foyer townhall-stair customs-hall customs-landing palazzine-letter school-classroom school-hero "      # clean steps, grain round the rails; the letter of 6 April; the blackboard
+                              "cinema-postcard cinema-portal cinema-front cinema-corner querini-front querini-turret querini-lane hotel-tower hotel-sea market-gate townhall-piazza story-townhall story-shops",      # the cars: grille level with the bonnet, plates of Rhodes
 }
 
 # Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
