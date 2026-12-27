@@ -36,7 +36,12 @@ The answers differ, and so the texts will. A few starting points, to be tested a
 
 The owner isn't sure that there is a lot of Lerian, "maybe a couple of words here or there, but worth checking". So the first answer is a plain one: **is there enough on record to write whole passages, or only a handful of words?** Either answer is a good one, and neither may be guessed.
 
-**1. Gather, and count.** `evidence/lerian.md`, one table: word, phrase, verse or proverb as it is written in the source; its meaning in common Greek and in English; the page you opened; who collected it, where and when; and one of three marks: *Leros* (the source says so), *Dodecanese* (shared with Kalymnos, Kos, Rhodes and the rest), *not sure*. Places to look, none of them checked by us:
+**1. Gather, and count.** `evidence/lerian.md`, one table: word, phrase, verse or proverb as it is written in the source; its meaning in common Greek and in English; the page you opened; who collected it, where and when; and one of three marks: *Leros* (the source says so), *Dodecanese* (shared with Kalymnos, Kos, Rhodes and the rest), *not sure*. Begin with these two. The builder found them in a search and hasn't been able to open either:
+
+- **M. Konstantinidou, "Το ιδίωμα της νήσου Λέρου (Δωδεκανήσου)"**, Λεξικογραφικόν Δελτίον 27–28 (Academy of Athens, 2023): the sounds, forms and syntax of Lerian, compared with its neighbours, free to read at https://ejournals.epublishing.ekt.gr/index.php/lexdelt/article/download/38005/28416/132356. Its bibliography is probably the best map we shall get.
+- **K. Minas, "Διαλεκτικά της Λέρου"** (2012, pp. 542–559), cited there. Check the initial and the book it stands in.
+
+So the grammar is on record, thoroughly. What isn't known yet is how much *running* Lerian there is: tales, songs, letters, transcribed speech. Take every example sentence that the study prints, and look for the texts behind them. The other places, none of them checked by us:
 
 - the Academy of Athens: the archive of the Historical Dictionary of Modern Greek, and the Folklore Research Centre; the student folklore collections of the University of Athens;
 - journals of the Dodecanese and its folklore, and whatever the island's own societies have printed, at home, in Athens, in Egypt and in Australia;
