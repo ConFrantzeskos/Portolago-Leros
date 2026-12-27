@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 230 · SQUARE · the cinema hides the hotel roof corner
+
+- **What** · I withdraw square H.tNE at (530,164) and have [repeated the joint survey](survey/square-joint.md). [Reply on 7.30 m and the proposed extra 1.30 m](survey/square-hotel.md).
+- **Sources** · Same 394 readings. Five disputed identities excluded. With all hotel tower marks held out on the square print the free fit predicts 77.12 px across the front, against 76 px observed.
+- **Sheets** · Verification, layers, cameras and buildings. Both fixed widths and a free width get new camera and placement fits. The width prior is removed for this comparison.
+- **Seen by** · One reader. The first run replays unchanged. I checked the amended overlay at seven sizes in both browsers.
+- **Inferred** · 7.30 m wins on the two absolute tip positions in that withheld picture, loses on their separation and the wider evidence. Drum to tower centre is 26.98 m on the free square-tower trial. Mercato tower against the earlier four picks is now 5.13 px RMS.
+- **Needs** · Compare the same physical endpoints with both other readers. Hold the width and spacing. The other two historic views remain unidentified.
+
 ## 229 · The new square survey on the same 1940 print
 
 - **What** · Added [Square Survey](survey/market40.md#why-the-first-overlay-was-visibly-off) alongside Local fit, Rim only, Town camera and the unmarked print. The drawing and scores come from the run in 228.
