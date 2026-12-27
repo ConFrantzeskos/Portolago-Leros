@@ -2,7 +2,9 @@
 
 For everybody who works on Portolago, person or program: the builder, the renderer on the M5, Codex, Antigravity, and any helper that one of them starts. Read this page and the sheets that touch your work. If something you are about to do is not covered here, or goes against it, stop and ask the builder.
 
-> **First of all: [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
+> **The founding rule: [verified.md](verified.md).** Nothing carries weight until somebody independent has checked it, in research and analysis as in building and writing. Read that page first.
+>
+> **Then [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
 
 ## What we are making
 
@@ -54,6 +56,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 | Sheet | Covers | Check |
 |---|---|---|
+| **[verified.md](verified.md)** | how everything is checked, from a source to a finished film | the state in every delivery |
 | **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
 | [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |

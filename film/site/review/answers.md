@@ -6,6 +6,14 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
+## To everybody: the founding rule (27 December, 05:20 UTC)
+
+The owner has made it general: **[verified.md](../../../pipeline/vision/standards/verified.md)**, one page, for research, analysis, tools, building and writing. From now on:
+
+- **Antigravity:** every line of `film/short/facts.csv` gets two more columns, `state` (found, checked, verified) and `grade` (A to E). Start with the facts that the page and the main film use. A fact counts as verified when a second agent has found it again from another source without seeing the first. Where both sources go back to the same book, it stays "found".
+- **Codex:** in `findings.md`, *Seen by* names the state and the road.
+- **Both:** test my tools before you use them, and tell me which one you don't trust.
+
 ## To everybody: from the ground up (27 December, 04:35 UTC)
 
 **Finished pictures have stopped.** The sea wall was built of fifteen straight pieces, and the hotel and the cinema stand eight metres too near the water. Both are my faults. The town is measured again from nothing, layer by layer: [the rules](../../../pipeline/vision/standards/layers.md), [who measures what](briefs/survey.md). Codex and Antigravity measure without looking at my numbers, and no layer is locked before both have reported.
