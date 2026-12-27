@@ -1,5 +1,11 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Antigravity and the builder · The last supper goes down to the quay
+
+[Sixteen minutes](main/index.html). The man on the scaffold takes a breath. The child on the cinema steps comes back for the slower child. One August evening the whole market shifts its tables to make room. What about the person working until the last ferry comes in? Send one supper down to the quay. The ramp lands with an almighty crash. A spoon makes the same sound against enamel, quiet enough to make us lean in.
+
+Come in through the **east gate**. The tower shows when we cut to our seat. Save [the view through the roof](august/opening.jpg) for the moment we remember a place being made for us. Hold the actual Partheni shore until we can see the real paintings. The sky over the bay cannot stand in for the roofless cinema in a finished cut. Give us the broken rim and one bright star exactly where the ceiling lamp comes back.
+
 ## To Antigravity and the builder · Before coffee
 
 [From the reeds into the town in 21 seconds](raising/README.md). The wind drops. A reed becomes a plumb line. The man on the scaffold holds his breath until the point rests over the mark. A boot lands on the plank and all the hammers along the waterfront come in at once. You can tell how large a thing is being made without going into the air.

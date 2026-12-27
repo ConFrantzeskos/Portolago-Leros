@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · The main film</title>
+<style>
+@font-face{font-family:Book;src:url(../../../../fonts/baskervville-latin-400-normal.woff2)}
+@font-face{font-family:Book;src:url(../../../../fonts/gfs-didot-greek-400-normal.woff2);unicode-range:U+0370-03FF}
+:root{color-scheme:dark;--ink:#f6f0dd;--light:#dfba81;--muted:#b2bfba;--rule:#394742;--paper:#101817}
+*{box-sizing:border-box}body{background:var(--paper);margin:0 auto;padding:0 3vw 2em;max-width:1780px;color:var(--ink);font:17px/1.42 Book,Georgia,serif}
+header,.row,.controls,.time{display:flex;align-items:center;gap:1em}
+header{justify-content:space-between;padding:1em 0}
+h1,h2,p{margin:0;font-weight:400}h1{font-size:1.65em}h2{font-size:clamp(26px,2.4vw,48px);line-height:1.12;margin:12px 0}
+small,.caps,button,select,label,time,.gap,footer{font:13px/1.4 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+small,.caps,label{text-transform:uppercase;font-size:11px;letter-spacing:.13em}
+small,label{color:var(--light)}#marker{display:inline-block;margin-left:8px;color:var(--light)}
+button,select{font-size:14px;cursor:pointer;min-height:42px;padding:6px 11px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:2px}
+button:hover,select:hover{border-color:var(--light)}
+:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 1.4em}
+nav button{text-align:left;border:none;border-top:1px solid var(--rule);color:var(--muted);padding:10px 0 0}
+nav button[aria-current=true]{color:var(--light);border-top:2px solid;padding-top:9px}
+nav time{display:block;font-size:12px;margin-top:4px}
+main{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(340px,1fr);gap:2.5vw}
+section{min-width:0}
+#plate{display:block;background:#080d0d}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.time{margin:.5em 0}time{white-space:nowrap;color:var(--ink)}
+input{width:100%;min-width:0;margin:0;accent-color:var(--light);cursor:pointer}
+.controls{gap:.45em}#play{color:#14201e;background:var(--light);border:1px solid transparent;min-width:6em}
+#choose{margin-left:auto;max-width:46%;min-width:0;text-overflow:ellipsis}
+aside{font-size:clamp(16px,1.32vw,22px)}
+aside div{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+aside p{margin-top:6px}#meta{font:14px/1.55 system-ui,sans-serif;color:var(--muted)}
+.gap{margin:1.2em 0 0;color:var(--muted);line-height:1.55}
+footer{display:flex;gap:1em;justify-content:space-between;border-top:1px solid var(--rule);margin-top:2em;padding-top:1em}
+a{color:var(--light);text-underline-offset:3px}
+@media(max-width:960px){main{grid-template-columns:1fr}header{padding:.65em 0}nav{margin-bottom:.8em}nav button{font-size:12px}h1{font-size:1.35em}aside div{margin-top:12px;padding-top:8px}}
+@media(max-width:680px){header span{max-width:48%;text-align:right}nav span{display:none}nav button{text-align:center;font-size:17px;padding-top:5px}nav button[aria-current=true]{padding-top:4px}nav time{font-size:11px;margin-top:0}
+#choose{max-width:none;grid-column:1/-1;width:100%}.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px}.controls>*{min-width:0;padding:4px}#play{min-width:0}.time{gap:.5em}footer{display:block}footer a{display:inline-block;margin-top:1em}.caps,small,label{font-size:10px}aside{margin-top:.35em}h2{margin:7px 0}}
+</style>
+<header><h1>Portolago</h1><span class="caps">Main film &nbsp; / &nbsp; Silent storyboard</span></header>
+<nav aria-label="Acts"></nav>
+<main>
+<section aria-label="Player">
+<a id="plate" target="_blank" rel="noopener" title="Open the model study"><img id="frame" alt=""></a>
+<div class="time"><time id="now"></time><input id="position" type="range" min="0" value="0" aria-label="Film position"><time id="total"></time></div>
+<div class="controls">
+<button id="play">Play</button>
+<button id="prev" aria-label="Previous shot">←</button>
+<button id="next" aria-label="Next shot">→</button>
+<select id="speed" aria-label="Review speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+<select id="choose" aria-label="Go to shot"></select>
+</div>
+</section>
+<aside aria-label="Shot directions">
+<small id="day"></small> <a id="marker" class="caps" target="_blank" rel="noopener" title="Open this shot by itself or copy its link"></a>
+<h2 id="title"></h2>
+<p id="meta"></p>
+<div><label>Camera move</label><p id="move"></p></div>
+<div><label>What we hear</label><p id="sound"></p></div>
+<p class="gap" id="gap"></p>
+</aside>
+</main>
+<footer><span>Model stills at 24 fps. Movement and sound are directions for the film. Space plays or pauses. Arrow keys change shot.</span><a href="README.md">Production notes</a></footer>
+<script src="reel.js"></script>
+<script src="player.js"></script>
+</html>

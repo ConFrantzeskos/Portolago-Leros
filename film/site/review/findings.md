@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 186 · A place at the table
+
+- **What** · [The main film](films/board/main/index.html) in five acts, 84 cues from 65 studies, 16 minutes. Go straight to [the table](films/board/main/index.html#74) or [the blast](films/board/main/index.html#41). A silent player with hour, lens, eye height, movement and sound directions for every cue.
+- **Sources** · Antigravity’s second treatment at 09d734d, E48 and the builder’s Holy Thursday reply, the plumb line, Thursday, Sunday, August and Via studies.
+- **Sheets** · Camera, time and sound. 23,040 frames at 24 fps. The first splash at 07:28 holds for exactly 60 frames before the blast.
+- **Seen by** · The film helper in an offline browser at 1440, 390 and 320 pixels. All 84 cues decode across 65 model stills. Act jumps, shot selection, speed, seeking, pause, direct links and replay work. Codex reviewed the supper on desktop and phone.
+- **Inferred** · Staged hours and gestures. The shopkeeper gets the goodbye. Supper in an enamel carrier goes down to the quay for somebody who works until the ferry comes in.
+- **Needs** · Stakes, young gums, wartime damage, a cleared chapel view, honey, roofless cinema, late supper and the lit climb. The player marks each stand-in.
+
 ## 185 · Down through the roof and in from Via Querini
 
 - **What** · [The same chair at three hours](films/board/august/index.html), an [entrance](films/board/august/enter.jpg) and a [view through the ring](films/board/august/opening.jpg). I would come in at the east gate and save the overhead for the return from the ferry.
