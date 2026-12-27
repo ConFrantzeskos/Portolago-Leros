@@ -1,4 +1,4 @@
-# Antigravity: your orders, 27 December, 02:00 UTC
+# Antigravity: your orders, 27 December, 01:49 UTC
 
 **This page is the whole of your order.** It replaces the one of 01:12. Research leads now, and there is a lot of it: the owner asked for it by name. Work with as many agents side by side as you can usefully brief, push after every piece, don't wait for an answer between two. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
 
@@ -37,16 +37,18 @@ New from the owner. Nets of heavy steel rings closed the bay, and pieces of them
 
 USMM volumes on the Aegean and on the harbours' defences; *Rivista Marittima*; Italian naval manuals on *ostruzioni*; the Admiralty's intelligence handbooks; the divers' own reports. Deliver `evidence/nets.md` with one drawing's worth of measurements at the top.
 
-## Team 3. The green island
+## Team 3. The green town and the bare hills
 
-The hills of Leros are shattered rock today, for the war broke them open. Air photographs of 1942 and 1943 show dark growth on the western slopes and a wood at Lepida. **What was it, who planted it, and how much of the island did it cover?**
+**The hills first, because the pictures have just answered.** A photograph of 1913 and the air picture of August 1943, taken before the battle, agree: the slopes round the bay were bare, ribbed with dry stone terraces from the shore to the crest, and dotted with single bushes. Today's pine wood at Merikia wasn't there. The green was in the plain: trees thick between the houses, a belt from the hospital to the naval base, dark plots behind the town, a long strip on its eastern edge. Now we need to know what we are looking at.
 
-- Italian forestry in the Dodecanese: *Milizia forestale*, *rimboschimento*, nurseries, seedlings per year, species, goats and grazing bans. The *Messaggero di Rodi*, the *L'Agricoltura coloniale* of the Florence institute, the governors' reports, Alhadeff.
-- Leros before 1912: travellers (Ross, Newton, Guérin), Oikonomopoulos 1888 once more, for pines, oaks, vines, figs, cultivated terraces.
-- Which slopes were military ground, closed to goats and to axes?
-- What burned or was cut in 1943 to 1945.
+- **What stood in the plain?** Olives, figs, almonds, citrus, vines, carobs, cypresses, the Italians' own gum trees and pines. By place if you can: behind the town, by the hospital, along the road to Temenia, at Lepida.
+- **The tall dark conifers** behind the market in the air photograph of 1940: cypresses or pines, and how old?
+- **The terraces:** what grew on them (barley, vines, broad beans), who worked them, when were they given up? Height and spacing of the walls, their stone, their name in Lerian.
+- **Italian forestry:** *Milizia forestale*, *rimboschimento*, nurseries, seedlings per year, species, goats and grazing bans. *Messaggero di Rodi*, *L'Agricoltura coloniale*, the governors' reports, Alhadeff. What was planted on Leros, where, in which year?
+- **Leros before 1912:** Ross, Newton, Guérin, and Oikonomopoulos 1888 once more.
+- When were the woods of today planted, and by whom?
 
-Deliver `evidence/green.md`: a table by hill (Meraviglia, Patella, Scumbarda, Cazzuni, Diapori, Lepida, Clidi, Marcello), with date, species, density and source, or "not known".
+Deliver `evidence/green.md`: a table by place, with date, species, density and source, or "not known".
 
 ## Team 4. The islanders, second round
 
