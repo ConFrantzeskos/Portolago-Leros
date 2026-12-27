@@ -347,6 +347,47 @@ def lines(curves, params):
     return "".join(result)
 
 
+def kerb_view(survey):
+    # Fixed registration in the builder's frame. No camera fit or alignment
+    # in this pass. World and sheet both use the current Mercato origin.
+    frame = tomllib.loads((ROOT / "pipeline/vision/canon/frame.toml").read_text())
+    c = frame["sources"]["oblique_1940"]["camera"]
+    assert frame["sources"]["oblique_1940"]["picture"] == "film/site/archive/aerial.jpg"
+    pose = np.array(
+        [
+            c["east"],
+            c["north"],
+            c["height"],
+            c["azimuth"],
+            -c["down"],
+            c["roll"],
+            c["focal"],
+        ]
+    )
+    centre = np.array(c["centre"])
+
+    def direct(pts, delta=0.0):
+        xyz = world("market", np.array(pts)) + ZERO
+        xyz[:, 2] += delta
+        uv, d = survey["project"](pose, xyz, centre)
+        assert min(d) > 0
+        uv[:, 1] = centre[1] + (uv[:, 1] - centre[1]) * c["stretch"]
+        return uv
+
+    cap = [M[name] for name, *_ in CAP]
+    curves = [direct(cap)]
+    phase = np.linspace(0.0, 2 * np.pi, 1441)
+    for _, r, h, *_ in RIMS + BASES:
+        curves.append(
+            direct(np.c_[r * np.cos(phase), r * np.sin(phase), phase * 0 + h])
+        )
+    print(
+        "kerb height sensitivity per metre",
+        np.mean(direct(cap, 1.0) - curves[0], axis=0).round(3),
+    )
+    return curves
+
+
 def view_data(p, layers, bases):
     curves = [uv for _, uv, _ in layers + bases]
     obs = observations()
@@ -363,6 +404,7 @@ def view_data(p, layers, bases):
         ("rim", curves, fit_outline(curves, obs, True)),
         ("town", curves, IDENTITY),
         ("survey", predicted, IDENTITY),
+        ("kerb", kerb_view(survey), IDENTITY),
     ):
         diff = readings(profile, params) - obs
         errors = diff[:8].reshape(-1, 2)

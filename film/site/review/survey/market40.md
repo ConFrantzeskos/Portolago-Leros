@@ -48,11 +48,30 @@ Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` 
 | --- | --- | ---: | ---: | ---: |
 | Town camera | 16 points away from the Mercato, original prediction above | 9.04 | 7.45 | 6.43 |
 | Square Survey | [Joint survey](square-joint.md). All six aerial Mercato marks withheld, no 2D adjustment | 5.13 | 4.37 | 8.56 |
+| Kerbs | Published camera from a80d737, sea wall and kerbs, unadjusted | 6.23 | 10.91 | 12.07 |
 | Rim only | Outer left, right and near extremes. Scale 1.02058 and shift, no turn | 3.18 | 1.43 | 3.29 |
 | Local fit | Same three coordinates plus four tower corners. One scale 1.01831, rotation 1.009° clockwise and shift for the entire drawing | 0.54 fitted | 1.57 | 3.60 |
 
-The local fit puts equal weight on eleven coordinates. It remeasures the silhouette extrema after turning. At the print centre the drawing shifts 1.94 px left and 2.42 down. All four comparisons leave the two intermediate lips, opening and three lower edges out of the aerial fit. The two step widths in the local fit differ by +0.44 px and −0.17 px. The opening projects **3.99 px wider** than the dark oval. The coping and the white band across the interior are different edges. Use the local fits for proportions alone. They establish neither absolute size nor placement. A full bare model comparison with a secure pose remains due.
+The local fit puts equal weight on eleven coordinates. It remeasures the silhouette extrema after turning. At the print centre the drawing shifts 1.94 px left and 2.42 down. All five comparisons leave the two intermediate lips, opening and three lower edges out of the aerial fit. The two step widths in the local fit differ by +0.44 px and −0.17 px. The opening projects **3.99 px wider** than the dark oval. The coping and the white band across the interior are different edges. Use the local fits for proportions alone. They establish neither absolute size nor placement. A full bare model comparison with a secure pose remains due.
 
 **Square Survey** projects the [revised square solution with the market omitted on this print](codex-methods/square-trials.md#aerial-prediction-with-all-market-readings-on-that-print-excluded) through its own camera. Photographs of the market from other angles still contribute. The tower is 3.76 px left and 3.47 px high after [withdrawing the obscured hotel corner](square-hotel.md). The first square run gave 5.31 px RMS. The middle and upper lips are also high. The tower test improves while the far edge of the opening gets worse. The sign reversal makes the case for withholding a move even clearer. The four original tower picks and measured edges stay the same in every column. The viewer can reopen directly in this mode with the fragment `#view-survey`.
 
 A second reader reproduced the fitted measurements separately on the same print. The script recovers planted similarities with displaced check points, tests the original camera and a metre of northing, and checks the source digest. The controls and common scale were checked offline in Chromium and WebKit from 320 to 1470 px.
+
+## The sea wall and kerbs
+
+**The new camera misses in a different direction.** With the [a80d737 registration](photo-1940.md), the tower projects 3.05 px right and 5.32 px high on average. Its RMS error is 6.23 px, compared with 9.04 on the original town camera and 5.13 on the square survey. The ring is farther right. I would keep the current origin. This evidence cannot justify a rigid move or a new tower height.
+
+The **Kerbs** button uses the exact centre, stretch, lens and pose in [the camera entry](../../../../pipeline/vision/canon/frame.toml). No Mercato mark on this print adjusted the projection. The builder did use the kerb beside the market. The surrounding ground therefore forms part of the calibration. I used the measured shell in the current frame E2732.00 N−3843.20, Z2.20, turn 10.54°. The projection agrees with [proof.seen](../../../../pipeline/vision/proof.py) within 0.00000001 px across 10,091 vertices.
+
+| Feature | Horizontal miss on print, px | Vertical miss, px |
+| --- | --- | --- |
+| Cap, SW / NW / NE / SE | +1.94 / +3.37 / +4.18 / +2.69 | −4.18 / −5.70 / −6.09 / −5.32 |
+| Outer rim, left / right | +6.66 / +10.23 | −6.32 near |
+| Middle step | +7.85 / +10.91 | −5.43 near |
+| Upper step | +7.33 / +9.26 | −5.76 near |
+| Aperture | +6.38 / +12.07 | −5.03 near, −9.98 far |
+
+Changing cap height by +1 m moves its image (−0.21, −7.20) px. Lowering the tower alone would leave the error on the rest of the roof. Antigravity’s [independent E63 readings](https://github.com/ConFrantzeskos/Portolago-Leros/blob/4c6caa2/film/site/review/survey/square-points-antigravity.csv) put the NW corner at (862,49), against (876,47.5) here. Identify where the coping ends before using either point as a ruler.
+
+**Version check.** The available saved mesh still carries the former origin (2733.4265, −3842.8369, 2.1163). [The shell reader](codex-methods/market-shell.py) now distinguishes it from a rebuilt file by all four clock centres, measured in the local axes. An ambiguous or unrecognised frame stops the measurement. Both frame choices were tested, including a displaced north clock. The new camera test uses the surveyed origin explicitly. No model was moved.

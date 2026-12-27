@@ -2,6 +2,24 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 234 · The warehouse gable is the second band
+
+- **What** · [Three wall-foot checks](survey/feet21.md). The Gazette gives 29.21 m of covered warehouse from the partition. The first band gives 23.99 m and the second 28.70 m.
+- **Sources** · Gazette Δ 433/2023 pp. 4646–48, GNSS corners 1–4 and four original WV03 tiles. The published plan and its aerial are one survey.
+- **Sheets** · Verification, layers and placements. The second band’s 0.88 m miss is to the model’s wall centre. The distance to the converted Gazette midpoint is 2.39 m.
+- **Seen by** · A separate reader checked the original strokes and tiles. I repeated the grid, planted normal shift and source checks.
+- **Inferred** · The dark transition onto the yard lies 1.28 m inside the model wall. It is weak evidence at grade. Trees and the stair compromise the two housing marks.
+- **Needs** · Use the second band for the gable test. Do not treat the housing marks as second ground contacts.
+
+## 233 · Mercato on the new ground camera
+
+- **What** · [The same unaltered print, fixed sea-wall camera](survey/market40.md#the-sea-wall-and-kerbs) under Kerbs. The tower falls 3.05 px right and 5.32 high. RMS 6.23 px.
+- **Sources** · a80d737, frame.toml, proof.seen, the original reader’s 24 coordinates. No 2D adjustment in this trial.
+- **Sheets** · Verification, version, layers, buildings. New placement for projection, actual file frame detected independently by all four dials for mesh inspection.
+- **Seen by** · I compared 10,091 vertices against proof.seen, tested both file origins and a planted displaced clock. The switches passed at seven widths in two browsers.
+- **Inferred** · The ring falls still farther right. A change to height cannot explain those differences. The saved file measured here is on the earlier base.
+- **Needs** · Resolve the 14 px NW cap pick discrepancy with E63. Also correct the reply on K.1. [19.46 marks structure, 19.09 is the underside](survey/market-shell.md#which-face-of-the-tower--answer-to-e60).
+
 ## 232 · SQUARE · three runs along the town hall on each date
 
 - **What** · [The piazza front](survey/hall-turn.md) turns 11.08° in 2024 and 10.80° in 2021 at the eave. Difference 0.3°. At the possible foot the same short western strip differs by 3.7°.

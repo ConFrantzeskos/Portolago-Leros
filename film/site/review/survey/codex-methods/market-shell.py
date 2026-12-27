@@ -3,7 +3,7 @@ Run with Blender's Python and a town .blend as the single argument.
 Without arguments run the arithmetic tests only. No saving or rendering.
 """
 
-import ast
+import tomllib
 from math import atan2, degrees
 from pathlib import Path
 import re
@@ -101,24 +101,50 @@ def compare():
         print(photo, "fraction pale", round(infill(head, seam, foot), 3))
 
 
+def identify_frame(axes):
+    # Whole baton assemblies, not the face of the bronze material alone.
+    expected = {
+        "South": (-17.96773, -11.56703, 15.65003),
+        "East": (-14.59736, -6.39825, 15.69003),
+        "North": (-18.06570, -2.26827, 15.90003),
+        "West": (-20.27117, -7.20735, 15.58003),
+    }
+    if set(axes) != set(expected):
+        raise ValueError("Recheck all four clock faces")
+    entries = Path(__file__).resolve().parents[5] / "pipeline/vision/canon/places.toml"
+    market = tomllib.loads(entries.read_text())["market"]
+
+    def matrix(e, n, h, angle):
+        c, s = np.cos(np.deg2rad(angle)), np.sin(np.deg2rad(angle))
+        return np.array([[c, -s, 0, e], [s, c, 0, n], [0, 0, 1, h], [0, 0, 0, 1.0]])
+
+    choices = [
+        matrix(*market["grid"], market["level"], market["turn"]),
+        matrix(2733.4265, -3842.8369, 2.1163, 10.54),
+    ]
+    matches = []
+    for m in choices:
+        # Take extents *after* undoing yaw. On an asymmetric assembly
+        # the centre of the bounding box changes when the axes turn.
+        errors = []
+        for k, v in expected.items():
+            lo, hi = extent(np.einsum("ij,jk->ik", axes[k] - m[:3, 3], m[:3, :3]))
+            errors.append(np.linalg.norm(0.5 * (lo + hi) - v))
+        residual = max(errors)
+        if residual < 0.02:
+            matches.append(m)
+    if len(matches) != 1:
+        raise ValueError(
+            "Unrecognised or ambiguous market frame. Check the shell before measuring."
+        )
+    return matches[0]
+
+
 def load_market(path):
     import bpy
 
-    file = Path(__file__).resolve().parents[5] / "pipeline/vision/moves.py"
-    frame = next(
-        ast.literal_eval(n.value)
-        for n in ast.parse(file.read_text()).body
-        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "MARKET"
-    )
-    local = np.linalg.inv(frame)
-    print(
-        "Frame",
-        frame[0][3],
-        frame[1][3],
-        frame[2][3],
-        "angle",
-        round(degrees(atan2(frame[1][0], frame[0][0])), 4),
-    )
+    # Measure in world coordinates before choosing the build's local frame.
+    local = np.eye(4)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with bpy.data.libraries.load(str(path.resolve()), link=False) as (source, loaded):
         loaded.collections = [
@@ -140,6 +166,24 @@ def load_market(path):
         finally:
             ev.to_mesh_clear()
 
+    # The old calibration file and a rebuilt model can be present together.
+    # A version inferred from the current moves.py would silently misplace
+    # one of them. Match measured clock axes to one of the two known bases.
+    axes = {}
+    for obj in market.all_objects:
+        if "applied hour batons" in obj.name and obj.type == "MESH":
+            key = obj.name.split(" • ")[1]
+            if key in axes:
+                raise ValueError("Duplicate clock face")
+            axes[key] = vertices(obj)
+    frame = identify_frame(axes)
+    local = np.linalg.inv(frame)
+    print(
+        "Frame",
+        *frame[:3, 3],
+        "angle",
+        round(degrees(atan2(frame[1, 0], frame[0, 0])), 4),
+    )
     return market, deps, vertices
 
 
