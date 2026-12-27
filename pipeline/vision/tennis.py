@@ -22,12 +22,41 @@ from life import Kit, pick
 WINGS = 6.40                                    # half the net's length, post to middle
 
 
+def varnished(name, hexa, deep=0.62):
+    """Varnished hardwood whose grain follows the piece, bend and all. It reads the place on the lath from the attribute "laid": metres along, metres across, which lath."""
+    t = M.Tree(name)
+    c, at = M.srgb(hexa), t.add("ShaderNodeAttribute", attribute_name="laid")
+
+    def lay(along, across):
+        m = t.add("ShaderNodeVectorMath", operation="MULTIPLY")
+        m.inputs[1].default_value = (along, across, 37.0)
+        t.link(at, m.inputs[0], "Vector")
+        return m
+    rings, pores, cloud = t.noise(lay(3.2, 420.0), 1.0, 3, 0.55), t.noise(lay(60.0, 3200.0), 1.0, 2, 0.6), t.noise(lay(9.0, 40.0), 1.0, 3, 0.5)
+    dim = lambda k: tuple(v * k for v in c[:3]) + (1,)
+    tone = t.mix(dim(deep), dim(1.16), t.ramp(rings.outputs[0], 0.34, 0.62))
+    tone = t.mix(tone, dim(deep * 0.66), t.mix((0, 0, 0, 1), (0.7, 0.7, 0.7, 1), t.ramp(pores.outputs[0], 0.60, 0.72)))
+    tone = t.mix(tone, t.mix((0.90, 0.88, 0.84, 1), (1.06, 1.05, 1.04, 1), cloud.outputs[0]), 1.0, "MULTIPLY")
+    s = t.shader(None, 0.46)
+    t.links.new(tone, s.inputs["Base Color"])
+    s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value, s.inputs["Coat Tint"].default_value = 0.55, 0.16, (1.0, 0.95, 0.86, 1)
+    t.link(t.bump(pores.outputs[0], 0.10, 0.0002), s.inputs["Normal"])
+    return t.mat
+
+
 def ash():
-    return pick("Racket ash", lambda f: M.timber(f, "c79f68", 0.30, 0.0))
+    return pick("Racket ash", lambda f: varnished(f, "cdaa74"))
 
 
 def dark():
-    return pick("Racket walnut", lambda f: M.timber(f, "6e4428", 0.30, 0.0))
+    return pick("Racket walnut", lambda f: varnished(f, "74492c", 0.55))
+
+
+def grain(k, start, way, seed):
+    """Tell everything added to a kit since point number start how its grain runs: along way, a bearing in the plane z = 0."""
+    p = np.concatenate(k.v)[start:]
+    c, s = cos(way), sin(way)
+    k.laid.append((start, np.stack([p[:, 0] * c + p[:, 1] * s, p[:, 1] * c - p[:, 0] * s + 0.7 * p[:, 2], np.full(len(p), seed)], 1)))
 
 
 def felt(name="Tennis flannel"):
@@ -71,8 +100,10 @@ def clay(name="Tennis clay"):
     return t.mat
 
 
-def strip(k, path, wide, thick, look, inner=None):
-    """A bent lath along a run of points in the racket's plane: wide across the run, thick through the plane."""
+def strip(k, path, wide, thick, look, inner=None, plies=0):
+    """A bent lath along a run of points in the racket's plane: wide across the run, thick through the plane. plies: the thin strips it is glued up from,
+    which show as fine dark lines on both flats."""
+    start = k.n
     p = np.asarray(path, float)
     d = np.gradient(p, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
@@ -85,6 +116,15 @@ def strip(k, path, wide, thick, look, inner=None):
     k.grid(grid, (lambda i, j: inner if 4 <= j <= 6 else look) if inner else look, True)
     for e in (0, -1):
         k.add(grid[e], [tuple(range(len(sec)))[::1 if e else -1]], look)
+    run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+    lie = np.array([[a + 0.7 * b, 0.0] for a, b in sec])
+    laid = np.concatenate([np.stack([np.full(len(sec), u), lie[:, 0], np.zeros(len(sec))], 1) for u in [*run, run[0], run[-1]]])
+    k.laid.append((start, laid))
+    glue = pick("Racket glue line", lambda f: M.paint(f, "5a3a20", 0.42)) if plies else None
+    for q in range(1, plies):
+        a = -w + wide * q / plies
+        for z in (1, -1):
+            k.grid(np.stack([np.stack([p[:, 0] + n[:, 0] * (a + e), p[:, 1] + n[:, 1] * (a + e), np.full(len(p), z * (h + 0.00003))], 1) for e in (-0.00016 * z, 0.00016 * z)], 1), glue)
 
 
 def whip(k, at, way, wide, thick, turns, look):
@@ -111,11 +151,13 @@ def frame(pressed=False, thread="1f4a3a"):
     path = np.stack([np.interp(fine, s, path[:, 0]), np.interp(fine, s, path[:, 1])], 1)
     for _ in range(3):
         path[1:-1] = (path[:-2] + 2 * path[1:-1] + path[2:]) / 4
-    strip(k, path, 0.0125, 0.0180, wood, core)
+    strip(k, path, 0.0125, 0.0180, wood, core, 4)
+    start = k.n
     # The wedge that closes the head and runs down between the two arms.
     low = [((a - 0.006) * cos(q), cy + (b - 0.006) * sin(q)) for q in np.radians(np.linspace(-52, -128, 17))]
     k.slab(low + [(-0.030, 0.398), (-0.010, 0.366), (-0.0035, 0.330), (0.0035, 0.330), (0.010, 0.366), (0.030, 0.398)], -0.0082, 0.0082, core, 2)
     k.box(-0.004, 0.004, 0.150, 0.335, -0.0084, 0.0084, core)
+    grain(k, start, pi / 2, 5.0)
     # Strings, woven over and under.
     ia, ib = a - 0.004, b - 0.004
     xs, ys = (np.arange(18) - 8.5) * 0.0108, cy + (np.arange(21) - 10) * 0.0124
@@ -151,9 +193,13 @@ def frame(pressed=False, thread="1f4a3a"):
         for z in (0.0172, -0.0172):
             lo, hi = z - 0.0072, z + 0.0072
             for x in (-1, 1):
+                start = k.n
                 k.slab([(x * w0 - 0.0165, y0 - 0.02), (x * w0 + 0.0165, y0 - 0.02), (x * w1 + 0.0165, y1 + 0.02), (x * w1 - 0.0165, y1 + 0.02)], lo, hi, wood, 2)
+                grain(k, start, pi / 2 - x * 0.095, 11.0 + x + 40 * z)
             for y, w in ((y0, w0), (y1, w1)):
+                start = k.n
                 k.box(-w + 0.0168, w - 0.0168, y - 0.0165, y + 0.0165, lo + 0.0006, hi - 0.0006, wood, 0.002)
+                grain(k, start, 0.0, 21.0 + 13 * y + 40 * z)
         for x, y in ((w0, y0), (-w0, y0), (w1, y1), (-w1, y1)):
             k.tube([(x, y, -0.030), (x, y, 0.045)], 0.0028, iron, 12)
             k.turned([(0.0095, 0.0246), (0.0095, 0.0258), (0, 0.0259)], iron, (x, y, 0), n=20)
@@ -185,6 +231,19 @@ def ball(seed=0):
     R = r0 * (1 - 0.050 * np.exp(-(near / 0.050) ** 2))
     k = Kit()
     k.grid(U * R[..., None], felt(), True)
+    # The nap: short wool fibres standing off the cloth, which soften the outline and the edge of the shadow.
+    g = np.random.default_rng(100 + seed)
+    many = 16000
+    d = g.normal(size=(many, 3))
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    d = d[np.max(d @ seam.T, 1) < cos(0.045)]
+    side = np.cross(d, g.normal(size=d.shape))
+    side /= np.linalg.norm(side, axis=1)[:, None]
+    lean, long, broad = np.cross(side, d), g.uniform(0.0008, 0.0024, len(d))[:, None], 0.000035
+    a, b, c_ = d * (r0 - 0.0002), d * (r0 + 0.38 * long) + lean * 0.25 * long, d * (r0 + 0.60 * long) + lean * 0.95 * long
+    hair = np.stack([a - side * broad, a + side * broad, b - side * broad, b + side * broad, c_], 1).reshape(-1, 3)
+    i = np.arange(len(d)) * 5
+    k.add(hair, [tuple(q) for q in np.stack([i, i + 1, i + 3, i + 2], 1).tolist()] + [tuple(q) for q in np.stack([i + 2, i + 3, i + 4], 1).tolist()], felt())
     o = k.object("Tennis • Ball", 60)
     turn = Matrix.Rotation(0.9 + 1.7 * seed, 4, Vector((0.3, 0.8, 0.5 + 0.2 * seed)).normalized())
     o.data.transform(Matrix.Translation((0, 0, r0)) @ turn)

@@ -23,7 +23,7 @@ import random
 from math import atan2, cos, degrees, exp, hypot, pi, radians, sin
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
@@ -34,6 +34,8 @@ import incis
 import kit
 import materials as M
 import rooms as bright
+import scans
+import tovaglia
 from kit import Body, Path, arch, disc, ledge, rect
 
 Z = 0.60                                  # ground floor above the street side, on every villa sheet
@@ -751,64 +753,9 @@ class Home:
                     for j in (-1, 1):
                         cx, cy = i * (w / 2 - 0.075), j * (d / 2 - 0.075)
                         b.turned(cx, cy, [(0.018, 0), (0.030, high - 0.12)], mat, 4)
-        if spread:
-            with Put(self.soft, x, y, z, turn) as b:
-                # One piece of linen, including the extra diagonal length at each corner.
-                # A few shallow creases cross the top. The cloth rolls over a 4 mm edge.
-                from math import exp
-                half, fall = (w / 2 + 0.002, d / 2 + 0.002), 0.25
-                top = high + 0.003
-                counts = [round(a * 115) for a in half]
-
-                def pressed(x, y):
-                    crease = 0.0003 * sin(9 * x + 1.2 * sin(y * 7)) * sin(11 * y + 1)
-                    for u, span in zip((x, y), half):
-                        for pos, up in ((-0.66, -0.0009), (0, 0.0011), (0.66, -0.0007)):
-                            crease += up * exp(-((u - pos * span) / 0.014) ** 2)
-                    return top + crease * min(1, (half[0] - abs(x)) * 25, (half[1] - abs(y)) * 25)
-
-                for j in range(counts[1] + 1):
-                    y0 = half[1] * (2 * j / counts[1] - 1)
-                    line = []
-                    for i in range(counts[0] + 1):
-                        x0 = half[0] * (2 * i / counts[0] - 1)
-                        line.append((x0, y0, pressed(x0, y0)))
-                        if i and j:
-                            b.face([last[i - 1], last[i], line[i], line[i - 1]], spread)
-                    last = line
-
-                # Walk the four sides in order. Where a side ends, fan out the
-                # surplus into three folds before turning on to the next edge.
-                for row in range(20):
-                    angle = min(row, 4) * pi / 8
-                    offset, dip = 0.004 * sin(angle), 0.004 * (1 - cos(angle))
-                    v = max(0, row - 4) / 15
-                    line = []
-                    for side in range(4):
-                        a, l = half[side % 2], half[(side + 1) % 2]
-
-                        def point(u, o, z):
-                            line.append(((u, o), (-o, u), (-u, -o), (o, -u))[side] + (z,))
-
-                        n = counts[side % 2]
-                        for i in range(n + 1):
-                            s = i / n
-                            lift = sin(pi * s) ** 2
-                            wave = 0.006 * sin(5 * s + side) + 0.010 * sin(35 * s + side + 0.28 * v)
-                            point(a * (2 * s - 1), -l - offset - v * (0.016 + lift * wave),
-                                  top - dip - v * fall + lift * v ** 2 * 0.004 * sin(11 * s + side))
-                        for i in range(1, 32):
-                            q = i * pi / 64
-                            extra = 1 / max(cos(q), sin(q)) - 1
-                            r = offset + v * (0.016 + sin(2 * q) * (0.043 + 0.019 * cos(12 * q + side)))
-                            point(a + r * sin(q), -l - r * cos(q), top - dip - fall * v * (1 + 0.93 * extra))
-                    if row:
-                        for i in range(len(line)):
-                            face = [last[i - 1], line[i - 1], line[i]]
-                            if last[i] != last[i - 1]:
-                                face.append(last[i])
-                            b.face(face, spread)
-                    last = line
+        if spread:                                                      # what hangs has fallen as cloth falls (tovaglia.py)
+            look = tovaglia.woven("Table cotton, striped", "ebe3d2", "5b7c9a") if spread == "check" else tovaglia.woven("Table cotton, white", "f1ede3")
+            tovaglia.lay(self.group, x, y, z + high, w, d, turn, look)
 
     def chair(self, x, y, z, turn=0, mat="oak", seat="oak"):
         """A plain dining chair of the period. It faces +y."""
@@ -933,7 +880,6 @@ class Home:
         """An enamelled jug, two glasses and a bowl of lemons."""
         from math import exp
         f = self.fit
-        self.mats.setdefault("lemon", M.paint("Lemon", "dcb233", 0.42))
         self.mats.setdefault("enamel_cream", M.paint("Cream enamel", "e9e2cf", 0.16))
         self.mats.setdefault("enamel_blue", M.paint("Blue enamel rim", "2b3f63", 0.18))
 
@@ -956,17 +902,12 @@ class Home:
         for a, b in ((0.16, 0.05), (0.20, -0.09)):
             self.panes.turned(x + a, y + b, [(0.026, z), (0.032, z + 0.10), (0.030, z + 0.10), (0.024, z + 0.004), (0, z + 0.004)], "glass", 48)
         f.turned(x - 0.24, y + 0.04, soft([(0, z), (0.05, z), (0.055, z + 0.012), (0.10, z + 0.032), (0.13, z + 0.06), (0.126, z + 0.062), (0.05, z + 0.02), (0, z + 0.018)]), "glaze", 64)
-        # Lemons lie on their sides, each its own way, with a nipple at one end and the stalk's dimple at the other.
-        body = [(-0.040, 0.0), (-0.0395, 0.004), (-0.036, 0.014), (-0.026, 0.024), (-0.012, 0.0295), (0.002, 0.0305), (0.016, 0.0275), (0.027, 0.020), (0.034, 0.0115), (0.039, 0.0062), (0.043, 0.0040), (0.0445, 0.0)]
+        # Lemons are photographic scans (scans.py). They lie on their sides, each its own way.
+        lie = []
         for a, b, c, way, tip, big in ((-0.052, -0.016, 0.050, 0.5, 0.06, 1.0), (0.030, 0.048, 0.052, 2.4, -0.10, 0.94), (0.036, -0.040, 0.050, 4.0, 0.12, 1.03), (-0.004, 0.004, 0.092, 1.2, 0.20, 0.97)):
-            along, side = Vector((cos(way) * cos(tip), sin(way) * cos(tip), sin(tip))), Vector((-sin(way), cos(way), 0))
-            up, mid = along.cross(side), Vector((x - 0.24 + a, y + 0.04 + b, z + c))
-            spot = lambda t, r, q: tuple(mid + big * (along * t + side * (r * cos(q)) + up * (r * sin(q))))
-            for (t0, r0), (t1, r1) in zip(body, body[1:]):
-                for k in range(28):
-                    q0, q1 = 2 * pi * k / 28, 2 * pi * (k + 1) / 28
-                    quad = [spot(t0, r0, q0), spot(t0, r0, q1), spot(t1, r1, q1), spot(t1, r1, q0)]
-                    f.face(quad[1:] if r0 == 0 else quad[:3] if r1 == 0 else quad, "lemon")
+            along = Vector((cos(way) * cos(tip), sin(way) * cos(tip), sin(tip)))
+            lie.append(Matrix.Translation((x - 0.24 + a, y + 0.04 + b, z + c)) @ along.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Rotation(3.1 * way, 4, "Z") @ Matrix.Scale(0.94 * big, 4))
+        self.group.objects.link(bpy.data.objects.new("Lemons in a bowl", scans.heap("lemon", "Lemons in a bowl", lie, 1.0)))
 
     def books(self, x, y, z, turn=0, n=9):
         with Put(self.fit, x, y, z, turn) as b:

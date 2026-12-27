@@ -43,7 +43,8 @@ SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), tur
                         grade=[(-60, -44, 60, 34, 5.30 - 60 * RISE, 5.30 + 60 * RISE)])}
 AM = dict(day="1939-04-21", hour=8.6, sky="blue")
 VIEWS = dict(
-    hero=dict(at=(-2.9, -9.4, 1.45), to=(0.35, -5.0, 1.95), lens=45, day="1939-03-21", hour=8.3, sky="clear", focus=(4.0, 2.4)),
+    hero=dict(at=(4.86, -3.44, 1.94), to=(3.48, -2.44, 1.16), lens=33, level=False, day="1939-03-21", hour=8.3, sky="clear", focus=(4.0, 0.95), roof=True),      # the orderly's desk in the hall
+    doors=dict(at=(-2.9, -9.4, 1.45), to=(0.35, -5.0, 1.95), lens=45, day="1939-03-21", hour=8.3, sky="clear", focus=(4.0, 2.4)),
     front=dict(at=(-37.0, -32.0, 1.45), to=(-3.0, -5.4, 6.7), lens=27, **AM),
     card=dict(at=(-58.52, -32.97, 1.20), to=(-37.02, -20.02, 2.56), lens=56.6, level=False, day="1939-03-11", hour=11.1, sky="blue"),
     frontal=dict(at=(0, -30.0, 1.65), to=(0, -5, 5.6), lens=30, **AM),

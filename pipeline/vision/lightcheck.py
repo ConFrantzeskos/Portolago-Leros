@@ -88,10 +88,12 @@ def hour(up, middle):
 
 
 def kind(a, note):
-    """The same for a picture as rendered, from the day and hour (local solar time) that its camera asks for. Farm and page both go by this."""
+    """The same for a picture as rendered, from the day and hour (local solar time) that its camera asks for. Farm and page both go by this. A view may say roof=True:
+    a hall that a low sun looks into can be as bright as a street at that hour."""
     d = radians(23.45) * sin(radians(360 * (284 + date.fromisoformat(note.get("day") or "1939-03-28").timetuple().tm_yday) / 365))
     lat, h = radians(37.13), radians(15 * ((note["hour"] if note.get("hour") is not None else 16.25) - 12))
-    return hour(degrees(asin(sin(lat) * sin(d) + cos(lat) * cos(d) * cos(h))), float(np.median(a[..., :3].astype(np.float32).mean(-1))))
+    up = degrees(asin(sin(lat) * sin(d) + cos(lat) * cos(d) * cos(h)))
+    return hour(up, 0.0 if note.get("roof") else float(np.median(a[..., :3].astype(np.float32).mean(-1))))
 
 
 def judge(a, light, std=None):

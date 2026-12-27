@@ -660,9 +660,10 @@ def paper(name, hexa, rough=0.88):
     return t.mat
 
 
-def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
-    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, or up a post, and every board is its own."""
-    t = Tree(name)
+def timber(name, hexa, rough=0.75, knots=1.0, upright=False, way=None):
+    """Sawn boards for boxes, crates and battens. The grain runs level along each side, whichever way the thing is turned, or up a post, and every board is its own.
+    A level top has no direction of its own and stays plain: give way, "x" or "y" of the object, for anything whose top is seen, and the grain runs that way on every face."""
+    t, set_way = Tree(name), way
     c, g, p = srgb(hexa), t.add("ShaderNodeNewGeometry"), t.add("ShaderNodeTexCoord")
     flat = t.add("ShaderNodeVectorMath", operation="CROSS_PRODUCT")
     flat.inputs[1].default_value = (0.001, 0, 1)
@@ -673,9 +674,16 @@ def timber(name, hexa, rough=0.75, knots=1.0, upright=False):
     t.link(g, u.inputs[0], "Position")
     t.link(way, u.inputs[1])
     t.link(p, z.inputs[0], "Object")
+    if set_way:                                                                                      # metres along the board, and round it: the other two coordinates together
+        round_ = t.add("ShaderNodeMath", operation="MULTIPLY_ADD")
+        t.links.new(z.outputs[2], round_.inputs[0])
+        round_.inputs[1].default_value = 0.73
+        t.links.new(z.outputs["xy".index(set_way) ^ 1], round_.inputs[2])
+        run, turn = z.outputs["xy".index(set_way)], round_.outputs[0]
+
     def lay(along, across):
         at = t.add("ShaderNodeCombineXYZ")
-        for i, (socket, k) in enumerate(((z.outputs[2], along), (u.outputs["Value"], across), (own, 71.0)) if upright else ((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
+        for i, (socket, k) in enumerate(((run, along), (turn, across), (own, 71.0)) if set_way else ((z.outputs[2], along), (u.outputs["Value"], across), (own, 71.0)) if upright else ((u.outputs["Value"], along), (z.outputs[2], across), (own, 71.0))):
             m = t.add("ShaderNodeMath", operation="MULTIPLY")
             t.links.new(socket, m.inputs[0])
             m.inputs[1].default_value = k

@@ -26,6 +26,7 @@ The animated scene, film, setting mesh and draft town study interpret the source
 - [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), Greece, [CDLA Permissive 2.0](data/island/microsoft/CDLA-Permissive-2.0.txt).
 - [Copernicus DEM GLO-30](data/island/README.md#surface-elevations), cropped and used to model the landscape. The underlying surface model does not establish individual building heights.
 - Town furniture includes [Outdoor Table Chair Set 01](https://polyhaven.com/a/outdoor_table_chair_set_01) from [Poly Haven](https://polyhaven.com/license), CC0. The public town scene uses simple material colours.
+- The typed sheet at the Caserma Regina and the letters on the typewriter's keys are drawn from [Cutive Mono](https://github.com/googlefonts/cutivemono) by The Cutive Project Authors, SIL Open Font Licence 1.1; the font and its licence are in `pipeline/vision/fonts/typed`.
 - The close pictures use photographic scans from Poly Haven, CC0: [croissant](https://polyhaven.com/a/croissant) by Greg Zaal and Dario Barresi, and [lemon](https://polyhaven.com/a/lemon) by Kuutti Siitonen. We corrected the lemon's colour.
 
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved

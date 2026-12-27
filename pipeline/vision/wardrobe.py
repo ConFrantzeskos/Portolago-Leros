@@ -822,7 +822,7 @@ def places():
     put("hotel", "Straw hat", (13.23, -15.11, 0.227 + 1.80), (14.0, 24.0, 0.0))
     put("hotel", "Felt hat", (12.98, -15.00, 0.227 + 1.80), (-24.0, -8.0, 165.0))
     put("hotel", "Felt hat", (28.64, -12.25, 1.2485), 115)
-    put("villa-03", "Officer's cap", (23.80, 2.16, 1.3638), 245)
+    put("villa-03", "Officer's cap", (24.06, 2.125, 1.3638), 110)
     put("villa-03", "Napkin", (24.56, 2.685, 1.3639), 17)
     put("palazzina-06", "Officer's cap", (17.10, 3.44, 4.5605), -48)
     # The kitchen door stands open at 28 degrees.

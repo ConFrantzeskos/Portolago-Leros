@@ -23,8 +23,8 @@ WIDE, SLOPE = 1.16, radians(9.5)
 EDGE = 0.655                                    # height of the top at the pupil's edge
 
 
-def beech(upright=False):
-    return pick("School beech upright" if upright else "School beech", lambda f: M.timber(f, "a87b4c", 0.40, 0.0, upright))
+def beech(upright=False, way="x"):
+    return pick("School beech " + ("upright" if upright else way), lambda f: M.timber(f, "a87b4c", 0.40, 0.0, upright, None if upright else way))
 
 
 def ebonised(name="School black top"):
@@ -72,10 +72,10 @@ def bench():
     """A bench for two: the sloping top with its two lids, inkwells and groove for pens, the seat and its back, all on two plank ends."""
     k = Kit()
     wood, up, black = beech(), beech(True), ebonised()
-    china, ink = pick("School china", lambda f: M.paint(f, "f1eee4", 0.12)), pick("School ink", lambda f: M.paint(f, "0d1226", 0.06))
+    china, ink = pick("School china", lambda f: M.paint(f, "f1eee4", 0.12)), pick("School ink dried", lambda f: M.paint(f, "080b16", 0.24))
     iron = life.iron("School iron", "26282a", 0.08)
     for x in (-WIDE / 2 + 0.035, WIDE / 2 - 0.035):
-        k.box(x - 0.024, x + 0.024, -0.40, 0.47, 0.0, 0.055, wood, 0.006)                                             # a runner on the floor
+        k.box(x - 0.024, x + 0.024, -0.40, 0.47, 0.0, 0.055, beech(way="y"), 0.006)                                             # a runner on the floor
         k.slab([(-0.345, 0.05), (-0.055, 0.05), (-0.055, 0.20), (-0.020, 0.44), (-0.004, EDGE - 0.018), (-0.395, EDGE - 0.018 + 0.391 * sin(SLOPE)), (-0.395, 0.44), (-0.345, 0.24)], x - 0.013, x + 0.013, up, 0)
         k.slab([(0.175, 0.05), (0.355, 0.05), (0.345, 0.20), (0.395, 0.375), (0.115, 0.375), (0.185, 0.20)], x - 0.013, x + 0.013, up, 0)
         k.slab([(0.385, 0.05), (0.425, 0.05), (0.490, 0.775), (0.456, 0.780), (0.395, 0.38)], x - 0.014, x + 0.014, up, 0)
@@ -98,7 +98,7 @@ def bench():
     for x in (-0.300, 0.300):                                                                                        # inkwells
         c, n = lie(0.363, x, 0.0), (0, sin(SLOPE), cos(SLOPE))
         k.turned([(0.0145, -0.018), (0.0150, 0.0010), (0.0165, 0.0032), (0.0215, 0.0036), (0.0238, 0.0022), (0.0240, 0.0002)], china, c, n, 40)
-        k.turned([(0.0148, -0.0080), (0, -0.0080)], ink, c, n, 32)
+        k.turned([(0.0149, -0.0040), (0.0150, -0.0145), (0, -0.0146)], ink, c, n, 40)                                 # blue-black ink, and the ring it has left above itself
     # The box under the lids, open at the front of each place, and the rail that ties the ends together.
     k.box(-WIDE / 2 + 0.045, WIDE / 2 - 0.045, -0.385, -0.020, 0.520, 0.532, wood, 0.002)
     k.box(-WIDE / 2 + 0.045, WIDE / 2 - 0.045, -0.392, -0.378, 0.520, EDGE + 0.040, wood, 0.002)
@@ -339,7 +339,7 @@ def abacus():
     wide, low, high = 0.84, 0.70, 1.42
     for x in (-wide / 2, wide / 2):
         k.box(x - 0.019, x + 0.019, -0.014, 0.014, 0.045, high + 0.03, up, 0.004)
-        k.box(x - 0.024, x + 0.024, -0.21, 0.21, 0.0, 0.048, wood, 0.008)
+        k.box(x - 0.024, x + 0.024, -0.21, 0.21, 0.0, 0.048, beech(way="y"), 0.008)
     for z in (low - 0.045, high):
         k.box(-wide / 2 + 0.018, wide / 2 - 0.018, -0.013, 0.013, z, z + 0.040, wood, 0.004)
     k.box(-wide / 2 + 0.018, wide / 2 - 0.018, -0.012, 0.012, 0.20, 0.245, wood, 0.004)
@@ -367,7 +367,7 @@ def cross():
 
 def dais(wide=2.20, deep=1.35, high=0.16):
     k = Kit()
-    wood = pick("School platform", lambda f: M.timber(f, "8d6a45", 0.55, 0.3))
+    wood = pick("School platform", lambda f: M.timber(f, "8d6a45", 0.55, 0.3, way="x"))
     n = 9
     for i in range(n):
         a = -deep / 2 + deep * i / n
@@ -504,6 +504,6 @@ def refectory(group, level, a, b, seed=4):
         if i < n:
             jug(st, x0 + 0.15 + (x1 - x0 - 0.30) * i / n, y + r.uniform(-0.03, 0.03), top, turn)
     mats = shops.paints()
-    mats.update(beech=pick("Refectory beech", lambda f: M.timber(f, "c9ae86", 0.50, 0.0)), upright=pick("Refectory beech upright", lambda f: M.timber(f, "bf9f74", 0.50, 0.0, True)),
-                enamel=ware("Refectory enamel", "f0ede4"), rim=ware("Refectory rim", "23407c", 1.0), crust=M.crust("Refectory rolls", "c39a62", "9a6c3c"), tin=life.metal("Refectory tin", "c4c2bb", 0.26, 0.18), glass=M.glass("Refectory glass", "eef3ee"))
+    mats.update(beech=pick("Refectory beech", lambda f: M.timber(f, "c9ae86", 0.50, 0.0, way="x")), upright=pick("Refectory beech upright", lambda f: M.timber(f, "bf9f74", 0.50, 0.0, True)),
+                enamel=ware("Refectory enamel", "f0ede4"), rim=ware("Refectory rim", "23407c", 1.0), crust=M.crust("Refectory rolls", "c39a62", "9a6c3c"), tin=life.metal("Refectory tin", "c4c2bb", 0.26, 0.18), glass=M.glass("Refectory glass", "f9fbf9"))
     return st.make("Ginnasio • Refectory table", mats, group)

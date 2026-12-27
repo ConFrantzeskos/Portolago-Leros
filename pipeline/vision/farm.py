@@ -212,7 +212,7 @@ def view(sites, key, name):
     q = dict(sites[key]["views"][name])
     level = q.get("level", abs(q["to"][2] - q["at"][2]) < 6)
     return dict(name=f"{key}-{name}", place=key, matrix=sites[key]["matrix"], keys=[(0, tuple(q["at"]), tuple(q["to"]), q.get("lens", 35))], seconds=1, hour=q.get("hour", 16.25), day=q.get("day", light.DAY),
-                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, slide=q.get("slide", 0.0), shape=q.get("shape"), trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0), focus=q.get("focus"))
+                sky=q.get("sky", "blue"), lamps=q.get("lamps", 0.0), level=level, slide=q.get("slide", 0.0), shape=q.get("shape"), trim=q.get("trim", 0.0), sun=q.get("sun", 1.0), warmth=q.get("warmth", 0.0), focus=q.get("focus"), roof=q.get("roof", False))
 
 
 def jobs(words, table, sites, samples):
@@ -358,7 +358,7 @@ def main():
                     os.replace(folder / "now.npz", f"{to}.npz")
                 # A run stopped between the light and the print leaves the light alone, so each is looked for by itself.
                 if kind == "view" and (fresh or not Path(f"{to}.json").exists()):
-                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "day", "hour", "sky", "warmth") if k in spec}))
+                    Path(f"{to}.json").write_text(json.dumps({k: spec[k] for k in ("trim", "day", "hour", "sky", "warmth", "roof") if k in spec}))
                 if fresh or not Path(f"{to}.png").exists():
                     develop_to(np.load(f"{to}.npz")["rgb"], spec, folder / "now.png")
                     os.replace(folder / "now.png", f"{to}.png")

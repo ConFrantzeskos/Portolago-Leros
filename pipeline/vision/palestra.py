@@ -21,7 +21,7 @@ oak = arredi.oak
 
 
 def ash(upright=False):
-    return pick("Gym ash upright" if upright else "Gym ash", lambda f: M.timber(f, "c39a63", 0.42, 0.0, upright))
+    return pick("Gym ash upright" if upright else "Gym ash", lambda f: M.timber(f, "c39a63", 0.42, 0.0, upright, None if upright else "x"))
 
 
 def floor(name="Gym floor", hexa="a8794a"):
@@ -139,7 +139,10 @@ def horse():
         nails(k, run, [(0, q * 0.95, -0.30)] * len(run), brass)
         k.tube([p + (0, 0, -0.012) for p in run], 0.0055, skin, 8, flat=0.5)
     for e in (1, -1):
-        run = [body(e * 0.968, a, 0.0010) for a in np.linspace(1.75, 2 * pi - 1.75, 13)]
+        fine = np.array([body(e * (0.955 + 0.022 * min(1.0, (min(a, 2 * pi - a) - 2.20) / 0.35)), a, 0.0010) for a in np.linspace(2.20, 2 * pi - 2.20, 300)])      # on round the end, as closely set as along the sides
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(fine, axis=0), axis=1))])
+        many = max(2, round(far[-1] / (0.955 * 2 * half / 72)))
+        run = [np.array([np.interp(u, far, fine[:, i]) for i in range(3)]) for u in np.linspace(0, far[-1], many + 1)[1:-1]]
         nails(k, run, [(e * 0.9, 0, -0.35)] * len(run), brass)
     k.box(-0.66, 0.66, -0.105, 0.105, low - 0.050, low + 0.030, wood, 0.006)
     # Two handles across the back, each an arch of ash on an iron plate, with a ring of leather at either foot.

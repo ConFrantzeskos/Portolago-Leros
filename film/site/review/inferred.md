@@ -46,7 +46,7 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Rests on.** The undated sheets “Chiesa a Lero” in the State Archives on Leros, with elevations, sections and foundations at 1:100, and a photograph of the finished front of about 1938 or 1939, published by iloveleros.com.
 
-**Inferred.** Benches, floor, lamps, curtains and candlesticks, the altar’s white linen (long at both ends, as the Missal’s rubrics then asked of every altar in use; the wording is still to be confirmed) and the small bronze figure on its cross, the tint of the window glass, the colours of the marble (the stone itself is a photographed floor, floor_tiles_06 of Poly Haven, CC0), and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
+**Inferred.** Benches, floor, lamps, curtains and candlesticks, the metal of the tabernacle’s door (the chalice and host on it are the architect’s, from the detail sheet; that it was beaten brass, gilt, is ours), the altar’s white linen (long at both ends, as the Missal’s rubrics then asked of every altar in use; the wording is still to be confirmed) and the small bronze figure on its cross, the tint of the window glass, the colours of the marble (the stone itself is a photographed floor, floor_tiles_06 of Poly Haven, CC0), and the rooms of the priest’s house beyond the walls shown on the foundation plan. The number of steps before the altar cannot be read from the photograph of the interior.
 
 ## Dogana
 
@@ -66,17 +66,15 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Inferred.** The right half of the front repeats the left, because a tree hides it in 1936. The north and east sides, the wards, the furniture and every colour. The colours indoors follow paint of a later date.
 
-## The hospital's rock shelter
-
-**Rests on.** Five photographs published by The Leros Way in 2023 with its article on the underground hospital, measured off the wall tiles (they are used for measuring and are not shown here). They give the gallery 2.40 m wide with upright walls to 1.50 m and a crown at 2.43 m, the boarded double door with the round hole beside it, and the operating room: 2.39 m wide, crown 2.15 m, white 20 cm tiles seven rows high over a red skirting, red floor tiles, cupboards let into the walls in blue-green frames, a green table on a round foot. The article also gives three mouths and an escape shaft, steel doors against gas a few metres in, concrete troughs with taps, a trough in the floor for shoes, and 150 double wooden bunks put together in November 1943. The Italian navy's history (USMM XVI) gives about 150 m of gallery, partly lined with tiles and timber, and the start of the fitting out early in 1943 under Captain Pasquale Morello.
-
-**Inferred.** The order of the parts along the gallery. The bunks along both walls: head to foot on two sides they fill 150 m, which agrees with the 300 beds. Their joinery, mattresses and blankets, the lamps, the steel door's pattern, the enamelled things on wheels, the unlined side gallery on timber props, and every colour the photographs do not show. The room is shown clean and ready, before it was needed.
+**The floor.** The Greek key and the framed square with scrolls are traced from photographs of the floor as it survives, straightened and measured in tiles: one turn of the key to a tile, black on cream, laid flush, across the threshold of a passage. The photographs do not say which passage. We lay the key where the passage meets the stair hall, and again at both ends of the gallery above, with the square in the middle of the hall. The tile is taken as a third of a metre.
 
 ## Caserma Regina
 
 **Rests on.** The postcard, a photograph from the late 1930s, and photographs of the entrance and the corridor as they are now. The length comes from the map, and the storey heights and the slope from drawings of 1934.
 
 **Inferred.** The colours, the back, the rooms behind the front, and the trees in the square. A photograph of the bronze soldier survives, but we have not made him. The football pitch behind, with buildings round it, is left out.
+
+**The orderly's desk.** Nobody has left us a picture of one. The typewriter is Olivetti's M40, whose Italian keyboard is described by museums as QZERTY, 45 round black keys in four rows; the signs on its top row are inferred. The sheet in it gives a barracks' day by its usual calls, from *sveglia* to *ritirata*. The calls are real ones, the hours and the sheet are ours, and there is no name on it.
 
 ## Gonià
 
@@ -103,6 +101,8 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 **Rests on.** The site plan, which names the type of each block, 1:100 sheets for types 2 and A, and a sheet of details. The reddish render is in Martinoli and Perotti 1999, p. 233, and their photograph on the same page shows the ribbed guard of the stair and the round windows in the flank of type 1. We use the ribbed guard on types 2 and A as well.
 
 **Inferred.** The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing are inferred.
+
+**On the tables.** The cloths are simulated: let fall over a table of the right size, with corners that fold as they like. Blue stripes for the workers and white for the officers are our choice. The lemons are photographic scans.
 
 ## Via Querini Stampalia
 

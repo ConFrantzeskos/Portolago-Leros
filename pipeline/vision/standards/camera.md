@@ -22,6 +22,9 @@ The town hall's letter box (`townhall`, views `letters` and `bicycle`) came near
 
 - **What lies within arm's length is a photographic scan or simulated cloth, never a modelled lump.** Bread, fruit and linen modelled by hand passed at 960 pixels and failed at 1600. `scans.py` fetches free scans (CC0) by name and mends their colour, and `wardrobe.py` lets cloth fall. Things made on a lathe or folded from a sheet can be modelled: cups, spoons, scales, an envelope.
 - **Judge it at 1600 pixels or more.** A small draft flatters.
+- **Nothing in it may need explaining.** An officer's cap seen from behind looked like a plate. Turn a thing until anybody would know it, or take it out.
+- What carries writing has to have it: keys on a typewriter, a sheet in its roller, the scale on a weighing machine. Blank ones give the picture away. The words must be plain, in the right language, and noted as inferred.
+- A room that a low sun looks into says `roof=True` in its view. Otherwise it may be printed as a street at sunrise and come out orange.
 
 Every building gets one. It is drawn at 512 samples, since a blurred background shows noise first.
 

@@ -275,7 +275,7 @@
       "map": {"x": 801, "y": 247, "pin": [-46, -14], "pinSmall": [-24, -13]},
       "stills": [
         {"view": "quarter", "alt": "The stone bell tower and nave of San Francesco from the south-west"},
-        {"view": "hero", "alt": "The altar, its white linen and the tabernacle, in the afternoon sun"},
+        {"view": "hero", "alt": "The altar on a May afternoon, with the shadow of a candlestick across the marble tabernacle and its gilt door"},
         {"view": "front", "alt": "The front of the church, with three bells over the door"},
         {"view": "house", "alt": "The church with the priest’s house beside it"},
         {"view": "nave", "alt": "The plain plastered nave, looking to the altar"},
@@ -388,7 +388,7 @@
       "map": {"x": 175, "y": 203, "pin": [46, -34], "pinSmall": [22, -18]},
       "stills": [
         {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees"},
-        {"view": "hero", "alt": "The outside stair and its thin rails in morning light"},
+        {"view": "hero", "alt": "The entrance hall on a winter morning: a Greek key inlaid in the terrazzo, and low sun across a slatted bench"},
         {"view": "card", "alt": "The front seen from where the photographer stood in 1936"},
         {"view": "court", "alt": "The round garden in the court"},
         {"view": "door", "alt": "The steps and the green door under the shield with its cross"},
@@ -435,7 +435,7 @@
       "map": {"x": 528, "y": 88, "pin": [-46, -8], "pinSmall": [-28, 2]},
       "stills": [
         {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky"},
-        {"view": "hero", "alt": "The green iron doors and the half-round piers of the portal"},
+        {"view": "hero", "alt": "The orderly’s desk in the hall, with the day’s timetable in the typewriter, a telephone and a lamp"},
         {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood"},
         {"view": "frontal", "alt": "The recess head on, three doors under three windows between rounded corners"},
         {"view": "portal", "alt": "Half-round piers and iron doors with bent bars"},

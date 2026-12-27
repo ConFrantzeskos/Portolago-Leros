@@ -30,16 +30,17 @@ photograph of 1936 shows only that walls, posts and mouldings were equally pale.
 dado, white above, oxide red rails.
 """
 
-from math import cos, hypot, pi, radians, sin
+from math import ceil, cos, hypot, pi, sin
 import random
 
 import bpy
 import numpy as np
 from mathutils import Matrix
+from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from kit import Body, Path, casement, disc, ledge, rect, roller, steps
+from kit import Body, Path, casement, ledge, pieces, rect, roller, steps
 import arredi
 import customs
 import life
@@ -52,7 +53,7 @@ SITES = {"hospital": dict(site="20", sheet=(0, 0), grid=(2222.865, -3719.658), t
                           plot=[(-36, -62), (37, -62), (37, 38), (-36, 38)], front=(-36, -62, 37, -29.6, LOW))}
 AM = dict(day="1939-03-21", hour=8.5, sky="blue")
 VIEWS = dict(
-    hero=dict(at=(17.35, -16.0, 2.05), to=(16.9, -22.0, 2.95), lens=38, day="1939-03-21", hour=9.0, sky="blue", focus=(2.8, 1.8)),
+    hero=dict(at=(14.20, -15.75, 1.38), to=(13.68, -18.35, 0.58), lens=30, level=False, day="1939-01-07", hour=8.3, sky="clear", focus=(5.6, 1.9), roof=True),      # the low sun of a winter morning comes in through the doors
     front=dict(at=(12.6, -58.5, 1.65), to=(-1.6, -30, 4.2), lens=33, **AM),
     entrance=dict(at=(0.5, -58.0, 1.65), to=(0.5, -30.8, 4.6), lens=42, **AM),
     porch=dict(at=(19.6, -36.4, 1.6), to=(12.2, -26.8, 2.9), lens=30, **AM),
@@ -395,10 +396,12 @@ class Works:
                     r = rnd.uniform(0.010, 0.018)
                     self.green.face([(c[0] + r * cos(t * pi / 3), c[1] + r * sin(t * pi / 3), c[2] + 0.004 * (t % 2)) for t in range(6)], "bloom")
 
-    def paving(self, shape, z, size=0.333, mat="laid", joint=0.003):
-        """Square terrazzo tiles with fine joints, laid over a slab."""
+    def paving(self, shape, z, size=0.333, mat="laid", joint=0.003, start=None):
+        """Square terrazzo tiles with fine joints, laid over a slab. start: a point where four of them meet."""
         self.floors.slab(shape.buffer(-0.004, join_style=2), z - 0.02, z - 0.0015, "joint")
         x0, y0, x1, y1 = shape.bounds
+        if start:
+            x0, y0 = start[0] - ceil((start[0] - x0) / size) * size, start[1] - ceil((start[1] - y0) / size) * size
         for i in range(int((x1 - x0) / size) + 2):
             for j in range(int((y1 - y0) / size) + 2):
                 cell = box(x0 + i * size + joint / 2, y0 + j * size + joint / 2, x0 + (i + 1) * size - joint / 2, y0 + (j + 1) * size - joint / 2)
@@ -419,42 +422,60 @@ RIGHT, LEFT = AX + HALF + HALL, AX - HALF - HALL
 MAST = (AX - 0.2, -28.8, 9.1, 13.70)     # the mast over the middle block: place, foot of its slim part, head
 
 
-def key_border(o, x0, x1, y, z, unit=0.333):
-    """The black Greek key between two lines set in the threshold tiles."""
-    bars = []
-    line = lambda a, b, c, d: bars.append(box(a, c, b, d))
-    o.floors.slab(box(x0, y, x1, y + unit), z - 0.01, z + 0.0004, "cream")
-    line(x0, x1, y, y + 0.030)
-    line(x0, x1, y + unit - 0.030, y + unit)
-    n = int((x1 - x0) / unit)
-    a = (x1 - x0) / n
-    for k in range(n):
-        x = x0 + k * a
-        lo, hi, w = y + 0.066, y + unit - 0.066, 0.034
-        # One unit: a bracket standing on the lower line and a bar that hooks to the next.
-        for q in ((x + 0.02, x + a - 0.06, lo, lo + w), (x + 0.02, x + 0.02 + w, lo, y + 0.196), (x + a - 0.06 - w, x + a - 0.06, lo, y + 0.196),
-                  (x + 0.02, x + 0.115, y + 0.162, y + 0.196), (x + a - 0.155, x + a - 0.06, y + 0.162, y + 0.196),
-                  (x + 0.081, x + 0.115, y + 0.162, hi), (x + a - 0.155, x + a - 0.121, y + 0.162, hi),
-                  (x - 0.121 if k else x, x + 0.115, hi - w, hi), (x + a - 0.155, x + a, hi - w, hi)):
-            line(*q)
-    o.floors.slab(unary_union(bars), z - 0.01, z + 0.0008, "black")
+def inlay(o, x0, y0, n, m, z, black, unit=0.333, joint=0.0022):
+    """n by m patterned tiles from the corner (x0, y0): black and pale terrazzo ground down to one face, with the joints of the floor running through both."""
+    o.floors.slab(box(x0, y0, x0 + n * unit, y0 + m * unit), z - 0.02, z - 0.0015, "joint")
+    for i in range(n):
+        for j in range(m):
+            cell = box(x0 + i * unit, y0 + j * unit, x0 + (i + 1) * unit, y0 + (j + 1) * unit).buffer(-joint / 2, join_style=2)
+            for shape, mat in ((cell.difference(black), "cream"), (cell.intersection(black), "black")):
+                for q in pieces(shape):
+                    if q.area > 2e-6:
+                        o.floors.slab(q, z - 0.012, z, mat)
+
+
+def key_border(o, x, y, n, z, unit=0.333):
+    """A Greek key between two lines, n tiles long from x, the threshold on its lower side. Measured from a straightened photograph of the hospital's own floor:
+    one turn of the key to a tile, the band of the key a tenth of a tile wide."""
+    bar = lambda a, b, c, d: box(x + a * unit, y + c * unit, x + b * unit, y + d * unit)
+    bars = [bar(0, n, 0, 0.12), bar(0, n, 0.89, 1)]
+    for k in range(-1, n + 1):
+        low, top = (0.0675, 0.9325), (0.5475, 1.4525)                              # the lower bar of this tile, and the upper one over the joint to the next
+        bars += [bar(k + low[0], k + low[1], 0.25, 0.35), bar(k + top[0], k + top[1], 0.68, 0.78)]
+        for a, b in ((low[0], low[0] + 0.105), (low[1] - 0.105, low[1])):
+            bars.append(bar(k + a, k + b, 0.25, 0.565))
+        for a, b in ((top[0], top[0] + 0.105), (top[1] - 0.105, top[1])):
+            bars.append(bar(k + a, k + b, 0.465, 0.78))
+        bars += [bar(k + low[0], k + 0.4525, 0.465, 0.565), bar(k + 0.5475, k + low[1], 0.465, 0.565)]
+    inlay(o, x, y, n, 1, z, unary_union(bars).intersection(box(x, y, x + n * unit, y + unit)), unit)
+
+
+def eased(points, each=6):
+    """A closed outline drawn through points given by hand."""
+    p, out = np.array(points, float), []
+    for k in range(len(p)):
+        a, b, c, d = p[k - 1], p[k], p[(k + 1) % len(p)], p[(k + 2) % len(p)]
+        for t in np.linspace(0, 1, each, endpoint=False):
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3))
+    return out
 
 
 def ornament(o, x, y, z, unit=0.333):
-    """The framed square with scrolled corners, three tiles wide."""
-    h = 1.5 * unit
-    o.floors.slab(box(x - h, y - h, x + h, y + h), z - 0.01, z + 0.0004, "cream")
-    ring = lambda a, b: box(x - a, y - a, x + a, y + a).difference(box(x - b, y - b, x + b, y + b))
-    bars = [ring(h, h - 0.075)]
+    """The framed square, three tiles wide, its bars ending in scrolls. Traced from a straightened photograph of the hospital's own floor, 300 dots to a tile."""
+    curl = [(352, 320), (322, 309), (298, 291), (280, 271), (269, 247), (271, 224), (286, 207), (310, 200), (333, 206), (347, 221), (351, 239), (345, 254), (333, 262), (320, 264), (336, 267.5)]
+    curl = eased(curl)[:-5] + [(356, 268), (551, 268), (551, 322), (380, 322)]
+    leaf = []
+    for (ax, ay), (bx, by), (cx, cy) in (((210, 213), (236, 224), (258, 207)), ((258, 207), (247, 229), (250, 250)), ((250, 250), (229, 247), (207, 258)), ((207, 258), (224, 236), (210, 213))):
+        leaf += [((1 - t) ** 2 * ax + 2 * t * (1 - t) * bx + t * t * cx, (1 - t) ** 2 * ay + 2 * t * (1 - t) * by + t * t * cy) for t in np.linspace(0, 1, 7)[:-1]]
+    square = lambda a: box(550 - a, 550 - a, 550 + a, 550 + a)
+    corner = [Polygon(curl).buffer(0), Polygon([(b, a) for a, b in curl]).buffer(0), Polygon(leaf).buffer(0), box(342, 342, 368, 368)]
+    parts = [square(450).difference(square(365))]
     for k in range(4):
-        w = k * pi / 2
-        turn = lambda px, py: (x + px * cos(w) - py * sin(w), y + px * sin(w) + py * cos(w))
-        bars.append(Polygon([turn(*p) for p in ((-0.21, -0.315), (0.21, -0.315), (0.21, -0.27), (-0.21, -0.27))]))
-        for sx in (-1, 1):
-            bars.append(Point(turn(sx * 0.225, -0.322)).buffer(0.046).difference(Point(turn(sx * 0.225, -0.338)).buffer(0.013)))
-        bars.append(Polygon([turn(*p) for p in ((-0.335, -0.375), (-0.375, -0.335), (-0.345, -0.325), (-0.325, -0.345))]))
-        bars.append(Polygon([turn(*p) for p in ((-0.205, -0.225), (-0.185, -0.225), (-0.185, -0.205), (-0.205, -0.205))]))
-    o.floors.slab(unary_union(bars), z - 0.008, z + 0.0008, "black")
+        parts += [affinity.rotate(q, 90 * k, origin=(550, 550)) for q in corner]
+    black = affinity.affine_transform(unary_union(parts), (unit / 300, 0, 0, unit / 300, x - 550 * unit / 300, y - 550 * unit / 300))
+    middle = box(x - unit / 2, y - unit / 2, x + unit / 2, y + unit / 2)
+    inlay(o, x - 1.5 * unit, y - 1.5 * unit, 3, 3, z, black, unit)
+    return middle
 
 
 def tall_window(o, path, s):
@@ -695,9 +716,12 @@ def bay(o, side, stairs):
     floor = box(-inside, front + 0.30, inside, -14.37)
     o.floors.slab(box(-2.02, front - 0.01, 2.02, front + 0.305), F - 0.03, F + 0.008, "stone")
     o.floors.slab(floor, F - 0.25, F - 0.025, "hall")
-    o.paving(floor, F)
-    key_border(o, -1.7, 1.7, back - 0.533, F + 0.001)
-    ornament(o, 0.0, -20.0, F + 0.001)
+    unit, foot = 0.333, back - 0.20 - 0.333                        # a tile lies in the middle of the hall, and the joints of the patterns are those of the floor
+    rows = round((foot + 20.0) / unit - 1.5)
+    centre = foot - (rows + 1.5) * unit
+    o.paving(floor.difference(box(-5.5 * unit, foot, 5.5 * unit, foot + unit)).difference(box(-1.5 * unit, centre - 1.5 * unit, 1.5 * unit, centre + 1.5 * unit)), F, unit, "laid", 0.0022, (0.5 * unit, foot))
+    key_border(o, -5.5 * unit, foot, 11, F)
+    ornament(o, 0.0, centre, F)
     for y in (-24.2, -21.2, -18.2):
         o.inner.slab(box(-inside - 0.01, y - 0.16, inside + 0.01, y + 0.16), 7.52, 7.81, "inside")
     for x in (-2.315, 2.315):
@@ -1008,10 +1032,12 @@ def gallery(o, z=G + 0.23, top=7.35):
     # Polished floor with a border, and the Greek key before each end.
     f = z + 0.004
     plan = box(x0, y0, x1, y1)
-    o.floors.slab(plan, z - 0.01, f, "hall")
+    tiles = int((x1 - x0 - 0.66) / 0.333)
+    ends = [box((x0 + x1 - tiles * 0.333) / 2, y, (x0 + x1 + tiles * 0.333) / 2, y + 0.333) for y in (y0 + 0.62, y1 - 0.62 - 0.333)]
+    o.floors.slab(plan.difference(unary_union(ends)), z - 0.01, f, "hall")
     o.floors.slab(plan.buffer(-0.25, join_style=2).difference(plan.buffer(-0.32, join_style=2)), f - 0.004, f + 0.0006, "black")
     for y in (y0 + 0.62, y1 - 0.62 - 0.333):
-        key_border(o, x0 + 0.33, x1 - 0.33, y, f)
+        key_border(o, (x0 + x1 - tiles * 0.333) / 2, y, tiles, f)
     # Beams from wall to wall, a globe in every other bay, and radiators under the windows.
     for k in range(1, n):
         y = y0 + (y1 - y0) * k / n

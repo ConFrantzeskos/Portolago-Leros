@@ -31,3 +31,5 @@ New, but made by hand and in use for a few years. That is the whole art of it: *
 7. Colours indoors and out are listed with their sources in each module. Don't add one that isn't there.
 8. **Keep a surface's roughness on one side of 0.274.** Cycles hands the noise remover a different description of a surface above and below that number, so a varnish that wanders across it comes out in flecks at any
    ordinary number of samples (found on the gymnasium's floor, 26 December). Polished: all of it below. Satin and worn: all of it above, 0.285 or more.
+9. **Grain runs along the piece, on every face of it, tops as well.** `M.timber` leaves a level top plain unless it is told `way="x"` or `"y"`. For anything bent, such as a racket or a chair rail, `varnished` in `tennis.py` reads the direction from the object itself (attribute `laid`).
+10. **Nothing in relief is a cut-out.** A badge, a shield or a door plate has its own rise and fall, as `door` in `church.py` has; a flat shape with a thickness looks like plastic from two metres.

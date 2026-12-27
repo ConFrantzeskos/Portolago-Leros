@@ -233,7 +233,7 @@ def sources(renders):
     before any file is compared with another, so that the same renders always give the same pictures."""
     out, path = {}, renders / "shots.json"
     shots = json.loads(path.read_text()) if path.exists() else {}
-    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour")} | {"t": t}
+    look = lambda note, t=0.0: {k: note.get(k) for k in ("trim", "warmth", "colour", "stops", "seconds", "day", "hour", "roof")} | {"t": t}
 
     def offer(name, source, how, make):
         if source.exists() and drawn(source, renders) >= first(name):

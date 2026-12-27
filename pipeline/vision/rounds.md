@@ -13,6 +13,21 @@ What the renderer should make next, newest first. `SECOND_MACHINE.md` says how.
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## Three new close pictures, and what looked false at full size (27 December, 00:06 UTC)
+
+**Build the next town from this commit.** Nothing that you have in hand has to be stopped for it.
+
+- **`hospital:hero` is a new picture.** The hall on a winter morning, low sun through the doors, and the Greek key in the floor. The key and the framed square used to be loose guesses. They are now traced from photographs of the floor as it survives (`key_border` and `ornament` in `hospital.py`), and the gallery above has the same border.
+- **`regina:hero` is a new picture.** The orderly's desk in the hall. The typewriter has letters on its keys and the day's timetable in its roller (`ordine.py`). The doors that used to be the hero are now `regina:doors`; you need not draw them.
+- **`church:hero` is a new picture.** The altar from a metre and a half, on a May afternoon, when the sun comes through the apse window for about an hour. The tabernacle's door is beaten brass, after the architect's own drawing of it (`door` in `church.py`); it used to be a flat cut-out. The candlesticks are turned properly and the linen has threads and a hem. The older view is now `church:apsis`; you need not draw it.
+- **Wood had no grain on level tops.** `M.timber` drew it on the sides only. Table tops, benches and planks made with it now have it (`way="x"`), and the racket is wood along its bend. This changes `club:racket`, `ginnasio:refectory`, `school:classroom`, `school:copybook`, `balilla:hero`.
+- **The refectory's tumblers** looked like green plastic; they are clear glass now.
+- **`workers-13:hero`** has a cloth that hangs as cloth and scanned lemons. Every table with a cloth has one of these (`tovaglia.py`; the fall is saved in `tovaglia.npz`, so nothing is simulated on your side).
+- **`villa-03:coffee`:** the officer's cap lies with its badge towards us. From behind it looked like a plate.
+- A view may say `roof=True`. The printer then treats it as a room however bright it is. Without it the hospital's sunlit hall was printed as a street at sunrise, all orange.
+
+**Draw `hospital:hero`, `regina:hero`, `church:hero`, `workers-13:hero` and `villa-03:coffee`, and the five named under the grain, with the other close pictures, at 512 samples. If you have already drawn one of them, draw it again. Then draw** `hospital:hall`, `hospital:stair`, `regina:hall`, `church:altar` and the rooms with a laid table in them again.
+
 ## The sky was too navy. Draw everything out of doors with this commit (26 December, 23:14 UTC)
 
 **What was wrong.** The photographs behind the skies `blue`, `clear`, `high` and `blue soft` come from the Highveld of South Africa, 1,400 m up. Looking away from the sun, their blue printed at 2.8 to 4.4 of green, and white houses stood before a night-blue sky. Sea level has 1.6 to 2.1 there, and so have ninety photographs of Leros and Rhodes. Now the camera sees those four through the air of the coast (`light.SEA`). The light on the ground, the shadows, the evening skies and the reeds have not changed.

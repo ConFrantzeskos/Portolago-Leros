@@ -25,6 +25,9 @@ LATER = {
                               "school-classroom school-copybook market-hero market-stalls customs-arms "                      # benches and copybooks; the lemons; the panel in the middle of its picture
                               "gonia-* villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living",   # the trodden forecourt, the balusters; the wood of the furniture
     "2026-12-26T23:14+00:00": "villas-coffee palazzine-letter querini-hero ginnasio-refectory",      # real bread and linen, better spoons and cups, a folded envelope
+    "2026-12-27T00:06+00:00": "hospital-hero hospital-hall hospital-stair hospital-window regina-hero regina-hall church-hero church-altar church-nave church-apse "      # the Greek-key floor; the desk; the altar
+                              "workers-hero workers-2-kitchen workers-2-range villas-coffee villas-a-dining villas-a-living palazzine-3-living story-kitchen "       # tablecloths that hang
+                              "club-racket ginnasio-refectory school-classroom school-copybook balilla-hero",                          # grain along the tops of tables and benches
 }
 
 # Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
@@ -33,7 +36,7 @@ SKY = "2026-12-26T23:14+00:00"
 UNDER_ROOF = set("""
     cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-hero hotel-salone hotel-lobby hotel-restaurant school-classroom
     school-copybook school-hall school-stair townhall-stair townhall-hall townhall-council church-altar church-apse church-rail church-hero church-nave customs-hall
-    customs-arms barracks-hero barracks-dormitory barracks-corridor barracks-beds hospital-hero hospital-hall hospital-stair hospital-window hospital-rail regina-hall
+    customs-arms barracks-hero barracks-dormitory barracks-corridor barracks-beds hospital-hero hospital-hall hospital-stair hospital-window hospital-rail regina-hall regina-hero
     gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-stair palazzine-3-passage workers-hero workers-1-stair
     workers-2-kitchen workers-2-range querini-hero balilla-hero club-racket club-stair ginnasio-refectory ginnasio-gallery story-kitchen story-dormitory story-corridor
     story-loaf story-flats story-window
