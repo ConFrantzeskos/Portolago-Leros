@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 208 · The roofs almost agree and the wall does not
+
+- **What** · [631 readings](survey/codex.csv), [first findings](survey/codex.md), [camera](survey/codex-methods/camera.md) and [replay](survey/codex-methods/replay.py). Keep the whole frame open.
+- **Sources** · A for the 1940 and 1943 images, B for present outlines and views, D for the projection and width interpretations. The two modern captures share one provider. Neither confirms the old edge.
+- **Sheets** · Verified, layers and the survey order. The ruler found nine marks on each square. Worst reported error at 60 m was 0.000 m, at 120 m 0.001 m, at 300 and 800 m 0.007 m. Projection compared with PROJ to 0.10 mm.
+- **Seen by** · Found by five fresh readers. Codex reproduced the three tables after known cases. No independent confirmation yet. Withheld sectors miss by 1.35–1.90 m even with turn and scale.
+- **Inferred** · The trial camera misses the cinema rim by 4.12 px, the hotel corner by 8.62 px and the apparent waterfront by 18.55–55.07 px. The two edges may be different. No ground shift follows from this.
+- **Needs** · Dated control and observed levels. Two fresh readings of the printed levels are under way. The upper layers stay open. No changes to positions or images.
+
 ## 207 · A louvre changes where the light lands
 
 - **What** · [Test the throw](films/board/optics.html). A [file and beam check](films/board/check_optics.py) for two actual assemblies. [The standard](../../../pipeline/vision/standards/future-light.md) now includes the complete fitting, two renderers, the kitchen shutter and three occupied windows.

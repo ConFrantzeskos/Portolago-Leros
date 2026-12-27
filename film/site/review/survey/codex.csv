@@ -1,0 +1,632 @@
+layer,object,point,east,north,up,grade,state,source,may be out by
+0,modern frame / West quay SW corner,F779,2351.65,-4369.62,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 779,absolute unknown (OSM shoreline)
+0,modern frame / West quay SW corner,F779,2349.38,-4370.07,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150621/101915 pixel 496/779,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / West quay SW corner,F779,2348.90,-4370.55,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150621/101915 pixel 495/780,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / West quay SE corner,F780,2359.35,-4372.49,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 780,absolute unknown (OSM shoreline)
+0,modern frame / West quay SE corner,F780,2357.00,-4374.36,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150621/101915 pixel 512/788,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / West quay SE corner,F780,2356.99,-4375.30,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150621/101915 pixel 512/790,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / West quay NE corner,F782,2400.62,-4306.41,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 782,absolute unknown (OSM shoreline)
+0,modern frame / West quay NE corner,F782,2399.03,-4307.05,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150621/101915 pixel 600/646,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / West quay NE corner,F782,2398.55,-4309.89,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150621/101915 pixel 599/652,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier W root,F807,2704.85,-3939.33,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 807,absolute unknown (OSM shoreline)
+0,modern frame / Town pier W root,F807,2705.04,-3939.82,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150623/101913 pixel 729/383,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier W root,F807,2705.04,-3940.77,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150623/101913 pixel 729/385,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier SW tip,F808,2708.40,-3974.21,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 808,absolute unknown (OSM shoreline)
+0,modern frame / Town pier SW tip,F808,2705.95,-3971.61,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150623/101913 pixel 731/450,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier SW tip,F808,2705.94,-3973.03,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150623/101913 pixel 731/453,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier SE tip,F809,2713.34,-3973.52,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 809,absolute unknown (OSM shoreline)
+0,modern frame / Town pier SE tip,F809,2710.24,-3971.61,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150623/101913 pixel 740/450,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier SE tip,F809,2709.76,-3973.04,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150623/101913 pixel 739/453,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier E root,F810,2711.98,-3936.94,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 810,absolute unknown (OSM shoreline)
+0,modern frame / Town pier E root,F810,2709.33,-3939.82,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150623/101913 pixel 738/383,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Town pier E root,F810,2708.85,-3940.77,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150623/101913 pixel 737/385,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / East landing E end,F820,2914.09,-4128.38,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 820,absolute unknown (OSM shoreline)
+0,modern frame / East landing E end,F820,2911.55,-4129.44,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101915 pixel 139/270,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / East landing E end,F820,2911.55,-4128.97,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101915 pixel 139/269,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / Lift recess outer corner,F904,3165.70,-4169.42,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 904,absolute unknown (OSM shoreline)
+0,modern frame / Lift recess outer corner,F904,3164.51,-4169.21,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 670/97,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift recess outer corner,F904,3164.03,-4169.20,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 669/97,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift recess east shoulder,F905,3168.94,-4191.79,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 905,absolute unknown (OSM shoreline)
+0,modern frame / Lift recess east shoulder,F905,3167.81,-4191.51,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 677/144,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift recess east shoulder,F905,3167.81,-4191.04,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 677/143,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift recess inner shoulder,F906,3166.63,-4192.05,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 906,absolute unknown (OSM shoreline)
+0,modern frame / Lift recess inner shoulder,F906,3165.43,-4191.51,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 672/144,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift recess inner shoulder,F906,3165.43,-4191.51,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 672/144,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift bay NE corner,F912,3139.39,-4174.10,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 912,absolute unknown (OSM shoreline)
+0,modern frame / Lift bay NE corner,F912,3139.24,-4174.86,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 617/109,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift bay NE corner,F912,3139.25,-4173.91,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 617/107,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Lift bay NW corner,F913,3136.06,-4176.11,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 913,absolute unknown (OSM shoreline)
+0,modern frame / Lift bay NW corner,F913,3135.43,-4175.80,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 609/111,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / Lift bay NW corner,F913,3134.48,-4174.85,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 607/109,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / Yard main elbow,F922,3048.71,-4389.27,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 922,absolute unknown (OSM shoreline)
+0,modern frame / Yard main elbow,F922,3048.39,-4390.13,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 427/563,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Yard main elbow,F922,3048.39,-4389.19,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 427/561,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Yard west elbow,F923,3024.48,-4381.99,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 923,absolute unknown (OSM shoreline)
+0,modern frame / Yard west elbow,F923,3021.71,-4382.98,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 371/548,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / Yard west elbow,F923,3021.71,-4382.50,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 371/547,"5 m source accuracy, ~1.4 m pick"
+0,modern frame / Outer quay south elbow,F962,3052.31,-4463.63,,B,found,OSM contributors (ODbL) leros.geojson ring 0 vertex 962,absolute unknown (OSM shoreline)
+0,modern frame / Outer quay south elbow,F962,3051.61,-4462.73,,B,found,Esri World Imagery z18 GE01 Vantor 2024-08-10 tile origin 150627/101916 pixel 434/716,"5 m source accuracy, ~1.0 m pick"
+0,modern frame / Outer quay south elbow,F962,3051.61,-4462.73,,B,found,Esri Wayback 12457 z18 WV03 Maxar 2021-07-02 tile origin 150627/101916 pixel 434/716,"5 m source accuracy, ~1.0 m pick"
+2,W0 west quay,s0000.00 start,2243.90,-4129.07,,B,found,A24,7 m
+2,W0 west quay,s0005.00,2246.39,-4124.74,,B,found,A24,7 m
+2,W0 west quay,s0010.00,2248.88,-4120.40,,B,found,A24,7 m
+2,W0 west quay,s0013.42 junction,2250.58,-4117.44,,B,found,A24,7 m
+2,W1 west quay,s0015.00,2251.89,-4116.55,,B,found,A24,6 m
+2,W1 west quay,s0020.00,2256.03,-4113.76,,B,found,A24,6 m
+2,W1 west quay,s0025.00,2260.18,-4110.96,,B,found,A24,6 m
+2,W1 west quay,s0030.00,2264.32,-4108.16,,B,found,A24,6 m
+2,W1 west quay,s0035.00,2268.47,-4105.37,,B,found,A24,6 m
+2,W1 west quay,s0040.00,2272.61,-4102.57,,B,found,A24,6 m
+2,W1 west quay,s0045.00,2276.76,-4099.77,,B,found,A24,6 m
+2,W1 west quay,s0050.00,2280.90,-4096.98,,B,found,A24,6 m
+2,W1 west quay,s0055.00,2285.05,-4094.18,,B,found,A24,6 m
+2,W1 west quay,s0060.00,2289.19,-4091.39,,B,found,A24,6 m
+2,W1 west quay,s0065.00,2293.34,-4088.59,,B,found,A24,6 m
+2,W1 west quay,s0070.00,2297.48,-4085.79,,B,found,A24,6 m
+2,W1 west quay,s0070.81 junction,2298.15,-4085.34,,B,found,A24,6 m
+2,W2 long quay,s0075.00,2302.32,-4084.84,,B,found,A24,6 m
+2,W2 long quay,s0080.00,2307.28,-4084.24,,B,found,A24,6 m
+2,W2 long quay,s0085.00,2312.24,-4083.64,,B,found,A24,6 m
+2,W2 long quay,s0090.00,2317.21,-4083.04,,B,found,A24,6 m
+2,W2 long quay,s0095.00,2322.17,-4082.44,,B,found,A24,6 m
+2,W2 long quay,s0100.00,2327.14,-4081.84,,B,found,A24,6 m
+2,W2 long quay,s0105.00,2332.10,-4081.25,,B,found,A24,6 m
+2,W2 long quay,s0110.00,2337.06,-4080.65,,B,found,A24,6 m
+2,W2 long quay,s0115.00,2342.03,-4080.05,,B,found,A24,6 m
+2,W2 long quay,s0120.00,2346.99,-4079.45,,B,found,A24,6 m
+2,W2 long quay,s0125.00,2351.96,-4078.85,,B,found,A24,6 m
+2,W2 long quay,s0130.00,2356.92,-4078.25,,B,found,A24,6 m
+2,W2 long quay,s0135.00,2361.88,-4077.65,,B,found,A24,6 m
+2,W2 long quay,s0140.00,2366.85,-4077.05,,B,found,A24,6 m
+2,W2 long quay,s0145.00,2371.81,-4076.45,,B,found,A24,6 m
+2,W2 long quay,s0150.00,2376.78,-4075.85,,B,found,A24,6 m
+2,W2 long quay,s0155.00,2381.74,-4075.26,,B,found,A24,6 m
+2,W2 long quay,s0160.00,2386.70,-4074.66,,B,found,A24,6 m
+2,W2 long quay,s0165.00,2391.67,-4074.06,,B,found,A24,6 m
+2,W2 long quay,s0170.00,2396.63,-4073.46,,B,found,A24,6 m
+2,W2 long quay,s0175.00,2401.60,-4072.86,,B,found,A24,6 m
+2,W2 long quay,s0180.00,2406.56,-4072.26,,B,found,A24,6 m
+2,W2 long quay,s0185.00,2411.52,-4071.66,,B,found,A24,6 m
+2,W2 long quay,s0190.00,2416.49,-4071.06,,B,found,A24,6 m
+2,W2 long quay,s0195.00,2421.45,-4070.46,,B,found,A24,6 m
+2,W2 long quay,s0200.00,2426.41,-4069.86,,B,found,A24,6 m
+2,W2 long quay,s0205.00,2431.38,-4069.27,,B,found,A24,6 m
+2,W2 long quay,s0210.00,2436.34,-4068.67,,B,found,A24,6 m
+2,W2 long quay,s0215.00,2441.31,-4068.07,,B,found,A24,6 m
+2,W2 long quay,s0220.00,2446.27,-4067.47,,B,found,A24,6 m
+2,W2 long quay,s0225.00,2451.23,-4066.87,,B,found,A24,6 m
+2,W2 long quay,s0230.00,2456.20,-4066.27,,B,found,A24,6 m
+2,W2 long quay,s0235.00,2461.16,-4065.67,,B,found,A24,6 m
+2,W2 long quay,s0240.00,2466.13,-4065.07,,B,found,A24,6 m
+2,W2 long quay,s0245.00,2471.09,-4064.47,,B,found,A24,6 m
+2,W2 long quay,s0250.00,2476.05,-4063.87,,B,found,A24,6 m
+2,W2 long quay,s0255.00,2481.02,-4063.28,,B,found,A24,6 m
+2,W2 long quay,s0260.00,2485.98,-4062.68,,B,found,A24,6 m
+2,W2 long quay,s0262.75 junction,2488.72,-4062.35,,B,found,A24,6 m
+2,L24 lookout modern only,s0265.00,2490.41,-4063.82,,B,found,A24,7 m
+2,L24 lookout modern only,s0270.00,2494.92,-4065.84,,B,found,A24,7 m
+2,L24 lookout modern only,s0275.00,2499.70,-4064.72,,B,found,A24,7 m
+2,L24 lookout modern only,s0280.00,2503.29,-4061.30,,B,found,A24,7 m
+2,L24 lookout modern only,s0285.00,2504.47,-4056.54,,B,found,A24,7 m
+2,L24 lookout modern only,s0290.00,2502.77,-4051.88,,B,found,A24,7 m
+2,L24 lookout modern only,s0292.07 junction,2501.61,-4050.16,,B,found,A24,7 m
+2,C24 coping candidate,s0295.00,2503.31,-4047.78,,B,found,A24,7 m
+2,C24 coping candidate,s0300.00,2506.28,-4043.75,,B,found,A24,7 m
+2,C24 coping candidate,s0305.00,2509.33,-4039.79,,B,found,A24,7 m
+2,C24 coping candidate,s0310.00,2512.46,-4035.90,,B,found,A24,7 m
+2,C24 coping candidate,s0315.00,2515.67,-4032.06,,B,found,A24,7 m
+2,C24 coping candidate,s0320.00,2518.95,-4028.29,,B,found,A24,7 m
+2,C24 coping candidate,s0325.00,2522.29,-4024.57,,B,found,A24,7 m
+2,C24 coping candidate,s0330.00,2525.69,-4020.90,,B,found,A24,7 m
+2,C24 coping candidate,s0335.00,2529.14,-4017.28,,B,found,A24,7 m
+2,C24 coping candidate,s0340.00,2532.63,-4013.70,,B,found,A24,7 m
+2,C24 coping candidate,s0345.00,2536.17,-4010.17,,B,found,A24,7 m
+2,C24 coping candidate,s0350.00,2539.74,-4006.67,,B,found,A24,7 m
+2,C24 coping candidate,s0355.00,2543.35,-4003.21,,B,found,A24,7 m
+2,C24 coping candidate,s0360.00,2547.00,-3999.79,,B,found,A24,7 m
+2,C24 coping candidate,s0365.00,2550.70,-3996.43,,B,found,A24,7 m
+2,C24 coping candidate,s0370.00,2554.45,-3993.13,,B,found,A24,7 m
+2,C24 coping candidate,s0375.00,2558.27,-3989.89,,B,found,A24,7 m
+2,C24 coping candidate,s0380.00,2562.15,-3986.74,,B,found,A24,7 m
+2,C24 coping candidate,s0385.00,2566.09,-3983.67,,B,found,A24,7 m
+2,C24 coping candidate,s0390.00,2570.11,-3980.70,,B,found,A24,7 m
+2,C24 coping candidate,s0395.00,2574.21,-3977.83,,B,found,A24,7 m
+2,C24 coping candidate,s0400.00,2578.38,-3975.08,,B,found,A24,7 m
+2,C24 coping candidate,s0405.00,2582.64,-3972.45,,B,found,A24,7 m
+2,C24 coping candidate,s0410.00,2586.98,-3969.97,,B,found,A24,7 m
+2,C24 coping candidate,s0415.00,2591.39,-3967.62,,B,found,A24,7 m
+2,C24 coping candidate,s0420.00,2595.87,-3965.40,,B,found,A24,7 m
+2,C24 coping candidate,s0425.00,2600.41,-3963.31,,B,found,A24,7 m
+2,C24 coping candidate,s0430.00,2605.01,-3961.34,,B,found,A24,7 m
+2,C24 coping candidate,s0435.00,2609.65,-3959.49,,B,found,A24,7 m
+2,C24 coping candidate,s0440.00,2614.34,-3957.75,,B,found,A24,7 m
+2,C24 coping candidate,s0445.00,2619.07,-3956.11,,B,found,A24,7 m
+2,C24 coping candidate,s0450.00,2623.83,-3954.58,,B,found,A24,7 m
+2,C24 coping candidate,s0455.00,2628.61,-3953.14,,B,found,A24,7 m
+2,C24 coping candidate,s0460.00,2633.43,-3951.79,,B,found,A24,7 m
+2,C24 coping candidate,s0465.00,2638.26,-3950.52,,B,found,A24,7 m
+2,C24 coping candidate,s0470.00,2643.12,-3949.33,,B,found,A24,7 m
+2,C24 coping candidate,s0475.00,2647.99,-3948.22,,B,found,A24,7 m
+2,C24 coping candidate,s0480.00,2652.88,-3947.17,,B,found,A24,7 m
+2,C24 coping candidate,s0485.00,2657.79,-3946.19,,B,found,A24,7 m
+2,C24 coping candidate,s0490.00,2662.70,-3945.27,,B,found,A24,7 m
+2,C24 coping candidate,s0495.00,2667.63,-3944.41,,B,found,A24,7 m
+2,C24 coping candidate,s0500.00,2672.56,-3943.62,,B,found,A24,7 m
+2,C24 coping candidate,s0505.00,2677.51,-3942.89,,B,found,A24,7 m
+2,C24 coping candidate,s0510.00,2682.47,-3942.25,,B,found,A24,7 m
+2,C24 coping candidate,s0515.00,2687.44,-3941.67,,B,found,A24,7 m
+2,C24 coping candidate,s0520.00,2692.41,-3941.18,,B,found,A24,7 m
+2,C24 coping candidate,s0525.00,2697.39,-3940.76,,B,found,A24,7 m
+2,C24 coping candidate,s0530.00,2702.38,-3940.43,,B,found,A24,7 m
+2,C24 coping candidate,s0535.00,2707.38,-3940.18,,B,found,A24,7 m
+2,C24 coping candidate,s0540.00,2712.37,-3940.02,,B,found,A24,7 m
+2,C24 coping candidate,s0545.00,2717.37,-3939.95,,B,found,A24,7 m
+2,C24 coping candidate,s0550.00,2722.37,-3939.98,,B,found,A24,7 m
+2,C24 coping candidate,s0555.00,2727.37,-3940.09,,B,found,A24,7 m
+2,C24 coping candidate,s0560.00,2732.37,-3940.30,,B,found,A24,7 m
+2,C24 coping candidate,s0565.00,2737.36,-3940.61,,B,found,A24,7 m
+2,C24 coping candidate,s0570.00,2742.34,-3941.00,,B,found,A24,7 m
+2,C24 coping candidate,s0575.00,2747.32,-3941.48,,B,found,A24,7 m
+2,C24 coping candidate,s0580.00,2752.29,-3942.05,,B,found,A24,7 m
+2,C24 coping candidate,s0585.00,2757.24,-3942.69,,B,found,A24,7 m
+2,C24 coping candidate,s0590.00,2762.19,-3943.42,,B,found,A24,7 m
+2,C24 coping candidate,s0595.00,2767.13,-3944.22,,B,found,A24,7 m
+2,C24 coping candidate,s0600.00,2772.05,-3945.09,,B,found,A24,7 m
+2,C24 coping candidate,s0605.00,2776.96,-3946.04,,B,found,A24,7 m
+2,C24 coping candidate,s0610.00,2781.86,-3947.05,,B,found,A24,7 m
+2,C24 coping candidate,s0615.00,2786.74,-3948.13,,B,found,A24,7 m
+2,C24 coping candidate,s0620.00,2791.61,-3949.27,,B,found,A24,7 m
+2,C24 coping candidate,s0625.00,2796.46,-3950.47,,B,found,A24,7 m
+2,C24 coping candidate,s0630.00,2801.30,-3951.73,,B,found,A24,7 m
+2,C24 coping candidate,s0635.00,2806.12,-3953.05,,B,found,A24,7 m
+2,C24 coping candidate,s0640.00,2810.93,-3954.43,,B,found,A24,7 m
+2,C24 coping candidate,s0645.00,2815.72,-3955.87,,B,found,A24,7 m
+2,C24 coping candidate,s0650.00,2820.48,-3957.37,,B,found,A24,7 m
+2,C24 coping candidate,s0655.00,2825.23,-3958.94,,B,found,A24,7 m
+2,C24 coping candidate,s0660.00,2829.96,-3960.57,,B,found,A24,7 m
+2,C24 coping candidate,s0665.00,2834.66,-3962.27,,B,found,A24,7 m
+2,C24 coping candidate,s0670.00,2839.34,-3964.04,,B,found,A24,7 m
+2,C24 coping candidate,s0675.00,2843.98,-3965.89,,B,found,A24,7 m
+2,C24 coping candidate,s0680.00,2848.60,-3967.81,,B,found,A24,7 m
+2,C24 coping candidate,s0685.00,2853.19,-3969.80,,B,found,A24,7 m
+2,C24 coping candidate,s0690.00,2857.74,-3971.87,,B,found,A24,7 m
+2,C24 coping candidate,s0695.00,2862.25,-3974.03,,B,found,A24,7 m
+2,C24 coping candidate,s0700.00,2866.72,-3976.26,,B,found,A24,7 m
+2,C24 coping candidate,s0705.00,2871.14,-3978.59,,B,found,A24,7 m
+2,C24 coping candidate,s0710.00,2875.51,-3981.03,,B,found,A24,7 m
+2,C24 coping candidate,s0715.00,2879.81,-3983.58,,B,found,A24,7 m
+2,C24 coping candidate,s0720.00,2884.04,-3986.25,,B,found,A24,7 m
+2,C24 coping candidate,s0725.00,2888.17,-3989.06,,B,found,A24,7 m
+2,C24 coping candidate,s0730.00,2892.21,-3992.01,,B,found,A24,7 m
+2,C24 coping candidate,s0735.00,2896.14,-3995.10,,B,found,A24,7 m
+2,C24 coping candidate,s0740.00,2899.92,-3998.37,,B,found,A24,7 m
+2,C24 coping candidate,s0745.00,2903.52,-4001.84,,B,found,A24,7 m
+2,C24 coping candidate,s0750.00,2906.90,-4005.52,,B,found,A24,7 m
+2,C24 coping candidate,s0755.00,2910.00,-4009.44,,B,found,A24,7 m
+2,C24 coping candidate,s0760.00,2912.75,-4013.62,,B,found,A24,7 m
+2,C24 coping candidate,s0765.00,2915.08,-4018.04,,B,found,A24,7 m
+2,C24 coping candidate,s0770.00,2916.94,-4022.68,,B,found,A24,7 m
+2,C24 coping candidate,s0775.00,2918.34,-4027.47,,B,found,A24,7 m
+2,C24 coping candidate,s0780.00,2919.31,-4032.38,,B,found,A24,7 m
+2,C24 coping candidate,s0785.00,2919.87,-4037.35,,B,found,A24,7 m
+2,C24 coping candidate,s0790.00,2920.04,-4042.34,,B,found,A24,7 m
+2,C24 coping candidate,s0795.00,2919.83,-4047.34,,B,found,A24,7 m
+2,C24 coping candidate,s0800.00,2919.28,-4052.31,,B,found,A24,7 m
+2,C24 coping candidate,s0805.00,2918.38,-4057.22,,B,found,A24,7 m
+2,C24 coping candidate,s0810.00,2917.15,-4062.07,,B,found,A24,7 m
+2,C24 coping candidate,s0815.00,2915.58,-4066.81,,B,found,A24,7 m
+2,C24 coping candidate,s0820.00,2913.68,-4071.44,,B,found,A24,7 m
+2,C24 coping candidate,s0825.00,2911.43,-4075.90,,B,found,A24,7 m
+2,C24 coping candidate,s0830.00,2908.84,-4080.18,,B,found,A24,7 m
+2,C24 coping candidate,s0830.02 junction,2908.83,-4080.19,,B,found,A24,7 m
+2,T1 point west face,s0835.00,2906.44,-4084.56,,B,found,A24,7 m
+2,T1 point west face,s0840.00,2904.05,-4088.95,,B,found,A24,7 m
+2,T1 point west face,s0845.00,2901.65,-4093.34,,B,found,A24,7 m
+2,T1 point west face,s0850.00,2899.26,-4097.73,,B,found,A24,7 m
+2,T1 point west face,s0855.00,2896.86,-4102.12,,B,found,A24,7 m
+2,T1 point west face,s0860.00,2894.47,-4106.51,,B,found,A24,7 m
+2,T1 point west face,s0865.00,2892.07,-4110.90,,B,found,A24,7 m
+2,T1 point west face,s0870.00,2889.68,-4115.29,,B,found,A24,7 m
+2,T1 point west face,s0875.00,2887.28,-4119.68,,B,found,A24,7 m
+2,T1 point west face,s0880.00,2884.89,-4124.07,,B,found,A24,7 m
+2,T1 point west face,s0881.16 junction,2884.33,-4125.08,,B,found,A24,7 m
+2,T2 point end,s0885.00,2887.74,-4126.86,,B,found,A24,7 m
+2,T2 point end,s0890.00,2892.17,-4129.18,,B,found,A24,7 m
+2,T2 point end,s0893.17 junction,2894.98,-4130.65,,B,found,A24,7 m
+2,T3 rough tip proxy,s0895.00,2896.79,-4130.41,,B,found,A24,8 m
+2,T3 rough tip proxy,s0900.00,2901.75,-4129.77,,B,found,A24,8 m
+2,T3 rough tip proxy,s0905.00,2906.71,-4129.12,,B,found,A24,8 m
+2,T3 rough tip proxy,s0910.00,2911.67,-4128.48,,B,found,A24,8 m
+2,T3 rough tip proxy,s0910.20 junction,2911.86,-4128.45,,B,found,A24,8 m
+2,T4 point east face,s0915.00,2914.15,-4124.23,,B,found,A24,7 m
+2,T4 point east face,s0920.00,2916.53,-4119.83,,B,found,A24,7 m
+2,T4 point east face,s0925.00,2918.91,-4115.43,,B,found,A24,7 m
+2,T4 point east face,s0930.00,2921.29,-4111.04,,B,found,A24,7 m
+2,T4 point east face,s0935.00,2923.66,-4106.64,,B,found,A24,7 m
+2,T4 point east face,s0940.00,2926.04,-4102.24,,B,found,A24,7 m
+2,T4 point east face,s0942.96 junction,2927.45,-4099.63,,B,found,A24,7 m
+2,T5 east shoulder,s0945.00,2928.51,-4097.90,,B,found,A24,7 m
+2,T5 east shoulder,s0950.00,2932.51,-4094.98,,B,found,A24,7 m
+2,T5 east shoulder,s0955.00,2937.32,-4093.66,,B,found,A24,7 m
+2,T5 east shoulder,s0955.81 junction,2938.12,-4093.55,,B,found,A24,7 m
+2,J24a short pier,root s0390.52,2570.53,-3980.39,,B,found,A24,7 m
+2,J24a short pier,outer centre,2574.11,-3986.49,,B,found,A24,7 m
+2,J24b long pier,root s0534.62,2707.00,-3940.20,,B,found,A24,7 m
+2,J24b long pier,outer centre,2708.25,-3971.72,,B,found,A24,7 m
+2,M40 shore proxy,uv 135/40 nearest A24 s433.7,2602.22,-3944.12,,A,found,M40,50 m
+2,M40 shore proxy,uv 163/75 nearest A24 s452.9,2622.42,-3939.87,,A,found,M40,50 m
+2,M40 shore proxy,uv 177/100 nearest A24 s465.7,2635.76,-3937.88,,A,found,M40,50 m
+2,M40 shore proxy,uv 194/150 nearest A24 s489.3,2660.25,-3935.70,,A,found,M40,50 m
+2,M40 shore proxy,uv 210/200 nearest A24 s511.3,2682.75,-3933.83,,A,found,M40,35 m
+2,M40 shore proxy,uv 216/240 nearest A24 s527.3,2699.24,-3933.33,,A,found,M40,35 m
+2,M40 shore proxy,uv 211/275 nearest A24 s540.2,2712.49,-3934.22,,A,found,M40,35 m
+2,M40 shore proxy,uv 207/300 nearest A24 s549.1,2721.54,-3934.89,,A,found,M40,35 m
+2,M40 shore proxy,uv 199/325 nearest A24 s557.6,2730.14,-3936.02,,A,found,M40,35 m
+2,M40 long root,uv 181/365 nearest A24 s570.6,2743.14,-3938.39,,A,found,M40,35 m
+2,M40 shore proxy,uv 175/390 nearest A24 s578.5,2751.09,-3939.18,,A,found,M40,35 m
+2,M40 shore proxy,uv 155/425 nearest A24 s589.0,2761.45,-3941.60,,A,found,M40,35 m
+2,M40 short root,uv 130/478 nearest A24 s604.2,2776.46,-3944.47,,A,found,M40,35 m
+2,M40 shore proxy,uv 110/505 nearest A24 s611.6,2783.55,-3946.67,,A,found,M40,35 m
+2,M40 shore proxy,uv 93/530 nearest A24 s618.2,2789.95,-3948.48,,A,found,M40,35 m
+2,M40 shore proxy,uv 60/570 nearest A24 s628.5,2799.69,-3951.89,,A,found,M40,35 m
+2,M40 shore proxy,uv 25/601 nearest A24 s636.2,2806.72,-3955.43,,A,found,M40,35 m
+2,M40 shore proxy,uv 8/620 nearest A24 s640.8,2811.02,-3957.07,,A,found,M40,35 m
+2,G43 land-water proxy,p01 nearest A24 s0.0,2233.24,-4124.76,,A,found,G43,40 m
+2,G43 land-water proxy,p02 nearest A24 s53.9,2283.49,-4093.76,,A,found,G43,40 m
+2,G43 land-water proxy,p03 nearest A24 s99.6,2326.91,-4083.48,,A,found,G43,40 m
+2,G43 land-water proxy,p04 nearest A24 s165.7,2392.36,-4073.69,,A,found,G43,40 m
+2,G43 land-water proxy,p05 nearest A24 s228.0,2454.48,-4068.65,,A,found,G43,40 m
+2,G43 land-water proxy,p06 nearest A24 s271.3,2496.16,-4065.56,,A,found,G43,40 m
+2,G43 land-water proxy,p07 nearest A24 s302.8,2507.14,-4040.91,,A,found,G43,40 m
+2,G43 land-water proxy,p08 nearest A24 s338.1,2532.80,-4016.59,,A,found,G43,40 m
+2,G43 land-water proxy,p09 nearest A24 s395.2,2577.39,-3982.24,,A,found,G43,40 m
+2,G43 land-water proxy,p10 nearest A24 s434.1,2610.32,-3963.70,,A,found,G43,40 m
+2,G43 land-water proxy,p11 nearest A24 s471.5,2644.81,-3950.02,,A,found,G43,40 m
+2,G43 land-water proxy,p12 nearest A24 s507.4,2680.01,-3943.57,,A,found,G43,40 m
+2,G43 land-water proxy,p13 nearest A24 s541.9,2714.32,-3941.93,,A,found,G43,40 m
+2,G43 land-water proxy,p14 nearest A24 s577.5,2749.37,-3945.11,,A,found,G43,40 m
+2,G43 land-water proxy,p15 nearest A24 s619.1,2790.09,-3951.64,,A,found,G43,40 m
+2,G43 land-water proxy,p16 nearest A24 s661.6,2830.74,-3962.98,,A,found,G43,40 m
+2,G43 land-water proxy,p17 nearest A24 s705.1,2870.49,-3979.93,,A,found,G43,40 m
+2,G43 land-water proxy,p18 nearest A24 s739.2,2899.62,-3997.44,,A,found,G43,40 m
+2,G43 land-water proxy,p19 nearest A24 s758.6,2912.46,-4012.18,,A,found,G43,40 m
+2,G43 land-water proxy,p20 nearest A24 s780.9,2919.50,-4033.22,,A,found,G43,40 m
+2,G43 land-water proxy,p21 nearest A24 s803.3,2919.16,-4055.69,,A,found,G43,40 m
+2,G43 land-water proxy,p22 nearest A24 s823.9,2914.78,-4076.48,,A,found,G43,40 m
+2,G43 land-water proxy,p23 nearest A24 s883.5,2885.44,-4128.02,,A,found,G43,40 m
+2,G43 land-water proxy,p24 nearest A24 s910.2,2917.89,-4141.59,,A,found,G43,40 m
+2,G43 jetty west,root,2454.48,-4068.65,,A,found,G43,40 m
+2,G43 jetty west,head,2461.12,-4116.18,,A,found,G43,40 m
+2,G43 jetty centre,root,2750.19,-3945.13,,A,found,G43,40 m
+2,G43 jetty centre,head,2736.82,-4021.12,,A,found,G43,40 m
+3,hall.front,01,2664.87,-3927.96,,A,found,"1940 aerial.jpg (264, 83) kerb candidate / registration H",15.7 m
+3,hall.front,02,2671.04,-3927.01,,A,found,"1940 aerial.jpg (272, 98) kerb candidate / registration H",15.1 m
+3,hall.front,03,2678.23,-3926.11,,A,found,"1940 aerial.jpg (280, 116) kerb candidate / registration H",14.5 m
+3,hall.front,04,2684.06,-3925.47,,A,found,"1940 aerial.jpg (286, 131) kerb candidate / registration H",14.0 m
+3,hall.front,05,2688.65,-3924.81,,A,found,"1940 aerial.jpg (292, 143) kerb candidate / registration H",13.6 m
+3,hall.front,06,2690.57,-3924.34,,A,found,"1940 aerial.jpg (296, 148) kerb candidate / registration H",13.5 m
+3,hall.front,07,2691.43,-3923.44,,A,found,"1940 aerial.jpg (303, 150) kerb candidate / registration H",13.3 m
+3,hall.front,08,2691.68,-3921.74,,A,found,"1940 aerial.jpg (316, 150) kerb candidate / registration H",13.2 m
+3,hall.front,09,2691.20,-3920.01,,A,found,"1940 aerial.jpg (329, 148) kerb candidate / registration H",13.1 m
+3,hall.front,10,2689.92,-3916.12,,A,found,"1940 aerial.jpg (358, 143) kerb candidate / registration H",13.0 m
+3,hall.front,11,2687.94,-3911.75,,A,found,"1940 aerial.jpg (390, 136) kerb candidate / registration H",13.0 m
+3,hall.front,12,2685.33,-3906.21,,A,found,"1940 aerial.jpg (430, 127) kerb candidate / registration H",13.0 m
+3,hotel.piazza,01,2710.96,-3902.03,,A,found,"1940 aerial.jpg (476, 196) kerb candidate / registration H",13.0 m
+3,hotel.piazza,02,2714.48,-3901.42,,A,found,"1940 aerial.jpg (483, 206) kerb candidate / registration H",13.0 m
+3,hotel.piazza,03,2719.64,-3900.58,,A,found,"1940 aerial.jpg (493, 221) kerb candidate / registration H",13.0 m
+3,hotel.piazza,04,2725.04,-3899.66,,A,found,"1940 aerial.jpg (504, 237) kerb candidate / registration H",13.0 m
+3,cinema.east.partial,01,2769.03,-3902.38,,A,found,"1940 aerial.jpg (514, 388) kerb candidate / registration H",13.0 m
+3,cinema.east.partial,02,2768.65,-3901.44,,A,found,"1940 aerial.jpg (522, 386) kerb candidate / registration H",13.0 m
+3,cinema.east.partial,03,2768.35,-3899.93,,A,found,"1940 aerial.jpg (535, 384) kerb candidate / registration H",13.0 m
+3,cinema.east.partial,04,2767.77,-3898.51,,A,found,"1940 aerial.jpg (547, 381) kerb candidate / registration H",13.0 m
+3,cinema.east.partial,05,2767.36,-3897.67,,A,found,"1940 aerial.jpg (554, 379) kerb candidate / registration H",13.0 m
+3,market.south,01,2700.27,-3860.57,,A,found,"1940 aerial.jpg (779, 149) kerb candidate / registration H",10.0 m
+3,market.south,02,2701.46,-3862.53,,A,found,"1940 aerial.jpg (766, 153) kerb candidate / registration H",10.0 m
+3,market.south,03,2702.38,-3863.76,,A,found,"1940 aerial.jpg (758, 156) kerb candidate / registration H",10.0 m
+3,market.south,04,2704.43,-3864.76,,A,found,"1940 aerial.jpg (753, 162) kerb candidate / registration H",10.0 m
+3,market.south,05,2707.36,-3864.55,,A,found,"1940 aerial.jpg (758, 170) kerb candidate / registration H",10.0 m
+3,market.south,06,2712.76,-3864.08,,A,found,"1940 aerial.jpg (768, 185) kerb candidate / registration H",10.0 m
+3,market.south,07,2717.73,-3863.44,,A,found,"1940 aerial.jpg (779, 199) kerb candidate / registration H",10.0 m
+3,market.south,08,2722.96,-3862.74,,A,found,"1940 aerial.jpg (791, 214) kerb candidate / registration H",10.0 m
+3,market.southeast,01,2737.77,-3860.05,,A,found,"1940 aerial.jpg (832, 258) kerb candidate / registration H",10.0 m
+3,market.southeast,02,2744.73,-3859.55,,A,found,"1940 aerial.jpg (846, 280) kerb candidate / registration H",10.0 m
+3,market.southeast,03,2749.38,-3859.05,,A,found,"1940 aerial.jpg (857, 295) kerb candidate / registration H",10.0 m
+3,market.southeast,04,2751.57,-3858.47,,A,found,"1940 aerial.jpg (865, 302) kerb candidate / registration H",10.0 m
+3,market.southeast,05,2752.64,-3857.32,,A,found,"1940 aerial.jpg (876, 305) kerb candidate / registration H",10.0 m
+3,market.southeast,06,2753.19,-3855.71,,A,found,"1940 aerial.jpg (890, 306) kerb candidate / registration H",10.0 m
+3,market.southeast,07,2752.59,-3853.74,,A,found,"1940 aerial.jpg (905, 303) kerb candidate / registration H",10.0 m
+3,market.southeast,08,2751.36,-3850.02,,A,found,"1940 aerial.jpg (933, 297) kerb candidate / registration H",10.0 m
+3,market.east,01,2748.75,-3841.21,,A,found,"1940 aerial.jpg (999, 284) kerb candidate / registration H",10.0 m
+3,market.east,02,2747.02,-3836.38,,A,found,"1940 aerial.jpg (1034, 276) kerb candidate / registration H",10.0 m
+3,market.east,03,2745.03,-3830.92,,A,found,"1940 aerial.jpg (1073, 267) kerb candidate / registration H",10.0 m
+3,market.east,04,2743.40,-3827.04,,A,found,"1940 aerial.jpg (1100, 260) kerb candidate / registration H",10.0 m
+3,market.east,05,2742.07,-3825.28,,A,found,"1940 aerial.jpg (1111, 255) kerb candidate / registration H",10.0 m
+3,market.east,06,2740.62,-3824.25,,A,found,"1940 aerial.jpg (1116, 250) kerb candidate / registration H",10.0 m
+3,market.east,07,2738.09,-3823.85,,A,found,"1940 aerial.jpg (1114, 242) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,01,2776.26,-3898.01,,A,found,"1940 aerial.jpg (559, 413) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,02,2781.39,-3896.21,,A,found,"1940 aerial.jpg (580, 432) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,03,2786.73,-3893.95,,A,found,"1940 aerial.jpg (606, 452) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,04,2791.57,-3892.55,,A,found,"1940 aerial.jpg (624, 471) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,05,2797.45,-3891.34,,A,found,"1940 aerial.jpg (642, 495) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,06,2803.08,-3890.68,,A,found,"1940 aerial.jpg (655, 519) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,07,2808.96,-3890.29,,A,found,"1940 aerial.jpg (666, 545) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,08,2816.94,-3890.33,,A,found,"1940 aerial.jpg (676, 582) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.W,09,2823.72,-3890.75,,A,found,"1940 aerial.jpg (681, 615) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,01,2828.63,-3891.42,,A,found,"1940 aerial.jpg (681, 640) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,02,2834.63,-3892.82,,A,found,"1940 aerial.jpg (675, 672) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,03,2841.31,-3894.39,,A,found,"1940 aerial.jpg (668, 709) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,04,2848.06,-3896.03,,A,found,"1940 aerial.jpg (660, 748) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,05,2851.44,-3896.75,,A,found,"1940 aerial.jpg (657, 768) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,06,2853.14,-3896.88,,A,found,"1940 aerial.jpg (658, 778) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,07,2854.36,-3896.68,,A,found,"1940 aerial.jpg (662, 785) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,08,2854.97,-3896.12,,A,found,"1940 aerial.jpg (669, 788) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,09,2855.58,-3894.46,,A,found,"1940 aerial.jpg (688, 790) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,10,2856.75,-3889.51,,A,found,"1940 aerial.jpg (744, 792) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,11,2858.03,-3883.94,,A,found,"1940 aerial.jpg (807, 794) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,12,2859.35,-3877.08,,A,found,"1940 aerial.jpg (884, 795) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,13,2860.03,-3872.03,,A,found,"1940 aerial.jpg (940, 794) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,14,2859.81,-3869.29,,A,found,"1940 aerial.jpg (969, 790) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,15,2859.20,-3866.81,,A,found,"1940 aerial.jpg (994, 784) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,16,2858.35,-3864.74,,A,found,"1940 aerial.jpg (1014, 777) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,17,2856.66,-3862.45,,A,found,"1940 aerial.jpg (1034, 765) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,18,2854.72,-3860.37,,A,found,"1940 aerial.jpg (1051, 752) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,19,2852.67,-3858.81,,A,found,"1940 aerial.jpg (1062, 739) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,20,2850.50,-3857.79,,A,found,"1940 aerial.jpg (1067, 726) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,21,2848.74,-3857.36,,A,found,"1940 aerial.jpg (1067, 716) kerb candidate / registration H",10.0 m
+3,Querini.north.inner.E,22,2846.16,-3857.31,,A,found,"1940 aerial.jpg (1061, 702) kerb candidate / registration H",10.0 m
+3,Querini.south.east,01,2825.94,-3937.38,,A,found,"1940 aerial.jpg (203, 665) kerb candidate / registration H",10.0 m
+3,Querini.south.east,02,2828.72,-3937.77,,A,found,"1940 aerial.jpg (199, 680) kerb candidate / registration H",10.0 m
+3,Querini.south.east,03,2831.54,-3937.70,,A,found,"1940 aerial.jpg (200, 695) kerb candidate / registration H",10.0 m
+3,Querini.south.east,04,2834.04,-3937.07,,A,found,"1940 aerial.jpg (207, 708) kerb candidate / registration H",10.0 m
+3,Querini.south.east,05,2836.96,-3935.90,,A,found,"1940 aerial.jpg (220, 723) kerb candidate / registration H",10.0 m
+3,Querini.south.east,06,2839.94,-3934.11,,A,found,"1940 aerial.jpg (240, 738) kerb candidate / registration H",10.0 m
+3,Querini.south.east,07,2842.84,-3931.54,,A,found,"1940 aerial.jpg (269, 752) kerb candidate / registration H",10.0 m
+3,Querini.south.east,08,2845.15,-3929.16,,A,found,"1940 aerial.jpg (296, 763) kerb candidate / registration H",10.0 m
+3,Querini.south.east,09,2847.12,-3926.62,,A,found,"1940 aerial.jpg (325, 772) kerb candidate / registration H",10.0 m
+3,Querini.south.east,10,2848.88,-3923.28,,A,found,"1940 aerial.jpg (363, 779) kerb candidate / registration H",10.0 m
+3,Querini.south.east,11,2850.18,-3919.58,,A,found,"1940 aerial.jpg (405, 783) kerb candidate / registration H",10.0 m
+3,Querini.south.east,12,2851.46,-3914.99,,A,found,"1940 aerial.jpg (457, 786) kerb candidate / registration H",10.0 m
+3,Querini.south.east,13,2852.45,-3910.10,,A,found,"1940 aerial.jpg (512, 787) kerb candidate / registration H",10.0 m
+3,Querini.south.east,14,2852.75,-3906.33,,A,found,"1940 aerial.jpg (554, 785) kerb candidate / registration H",10.0 m
+3,Querini.south.east,15,2852.70,-3904.60,,A,found,"1940 aerial.jpg (573, 783) kerb candidate / registration H",10.0 m
+3,Querini.south.east,16,2852.05,-3903.34,,A,found,"1940 aerial.jpg (586, 778) kerb candidate / registration H",10.0 m
+3,Querini.south.east,17,2850.63,-3902.63,,A,found,"1940 aerial.jpg (592, 769) kerb candidate / registration H",10.0 m
+3,Querini.south.east,18,2846.77,-3901.65,,A,found,"1940 aerial.jpg (598, 746) kerb candidate / registration H",10.0 m
+3,Querini.south.east,19,2841.07,-3900.24,,A,found,"1940 aerial.jpg (606, 713) kerb candidate / registration H",10.0 m
+3,Querini.south.east,20,2834.79,-3898.74,,A,found,"1940 aerial.jpg (614, 678) kerb candidate / registration H",10.0 m
+3,Querini.south.east,21,2828.63,-3897.43,,A,found,"1940 aerial.jpg (620, 645) kerb candidate / registration H",10.0 m
+3,north.block.south,01,2758.31,-3849.27,,A,found,"1940 aerial.jpg (951, 320) kerb candidate / registration H",10.0 m
+3,north.block.south,02,2759.44,-3853.29,,A,found,"1940 aerial.jpg (920, 326) kerb candidate / registration H",10.0 m
+3,north.block.south,03,2760.74,-3856.10,,A,found,"1940 aerial.jpg (899, 332) kerb candidate / registration H",10.0 m
+3,north.block.south,04,2761.98,-3857.31,,A,found,"1940 aerial.jpg (891, 337) kerb candidate / registration H",10.0 m
+3,north.block.south,05,2763.91,-3857.69,,A,found,"1940 aerial.jpg (891, 344) kerb candidate / registration H",10.0 m
+3,north.block.south,06,2770.12,-3857.25,,A,found,"1940 aerial.jpg (905, 366) kerb candidate / registration H",10.0 m
+3,north.block.south,07,2780.66,-3856.83,,A,found,"1940 aerial.jpg (927, 405) kerb candidate / registration H",10.0 m
+3,north.block.south,08,2793.78,-3855.73,,A,found,"1940 aerial.jpg (961, 456) kerb candidate / registration H",10.0 m
+3,north.block.south,09,2805.16,-3854.81,,A,found,"1940 aerial.jpg (992, 503) kerb candidate / registration H",10.0 m
+3,north.block.south,10,2817.94,-3853.78,,A,found,"1940 aerial.jpg (1029, 559) kerb candidate / registration H",10.0 m
+3,north.block.south,11,2828.89,-3852.86,,A,found,"1940 aerial.jpg (1063, 610) kerb candidate / registration H",10.0 m
+3,north.block.south,12,2840.22,-3851.94,,A,found,"1940 aerial.jpg (1100, 666) kerb candidate / registration H",10.0 m
+3,north.block.south,13,2849.05,-3851.08,,A,found,"1940 aerial.jpg (1132, 712) kerb candidate / registration H",10.0 m
+3,north.block.south,14,2851.47,-3850.84,,A,found,"1940 aerial.jpg (1141, 725) kerb candidate / registration H",10.0 m
+3,north.block.south,15,2852.50,-3850.14,,A,found,"1940 aerial.jpg (1151, 730) kerb candidate / registration H",10.0 m
+3,north.block.south,16,2853.25,-3848.89,,A,found,"1940 aerial.jpg (1166, 733) kerb candidate / registration H",10.0 m
+3,north.block.south,17,2853.68,-3847.36,,A,found,"1940 aerial.jpg (1183, 734) kerb candidate / registration H",10.0 m
+3,north.block.south,18,2853.32,-3845.20,,A,found,"1940 aerial.jpg (1204, 730) kerb candidate / registration H",10.0 m
+3,north.block.south,19,2852.43,-3842.88,,A,found,"1940 aerial.jpg (1225, 723) kerb candidate / registration H",10.0 m
+3,north.block.south,20,2850.73,-3838.72,,A,found,"1940 aerial.jpg (1262, 710) kerb candidate / registration H",10.0 m
+3,north.block.south,21,2848.49,-3834.23,,A,found,"1940 aerial.jpg (1300, 694) kerb candidate / registration H",10.0 m
+3,north.block.south,22,2846.06,-3830.52,,A,found,"1940 aerial.jpg (1329, 678) kerb candidate / registration H",10.1 m
+3,north.block.south,23,2843.02,-3826.66,,A,found,"1940 aerial.jpg (1357, 659) kerb candidate / registration H",10.1 m
+3,north.block.south,24,2839.61,-3823.34,,A,found,"1940 aerial.jpg (1378, 639) kerb candidate / registration H",10.1 m
+3,north.block.south,25,2835.11,-3819.81,,A,found,"1940 aerial.jpg (1397, 614) kerb candidate / registration H",10.1 m
+3,north.block.south,26,2830.39,-3816.78,,A,found,"1940 aerial.jpg (1410, 589) kerb candidate / registration H",10.1 m
+3,north.block.south,27,2825.05,-3813.93,,A,found,"1940 aerial.jpg (1419, 562) kerb candidate / registration H",10.0 m
+3,north.block.south,28,2820.50,-3811.99,,A,found,"1940 aerial.jpg (1422, 540) kerb candidate / registration H",10.0 m
+3,north.block.south,29,2815.30,-3810.37,,A,found,"1940 aerial.jpg (1420, 516) kerb candidate / registration H",10.0 m
+3,north.block.south,30,2810.79,-3809.46,,A,found,"1940 aerial.jpg (1414, 496) kerb candidate / registration H",10.0 m
+3,north.block.south,31,2806.80,-3809.09,,A,found,"1940 aerial.jpg (1405, 479) kerb candidate / registration H",10.0 m
+3,north.block.south,32,2802.37,-3809.39,,A,found,"1940 aerial.jpg (1389, 461) kerb candidate / registration H",10.0 m
+3,north.block.south,33,2797.24,-3810.32,,A,found,"1940 aerial.jpg (1366, 441) kerb candidate / registration H",10.0 m
+3,north.block.south,34,2791.92,-3811.72,,A,found,"1940 aerial.jpg (1339, 421) kerb candidate / registration H",10.0 m
+3,north.block.south,35,2786.37,-3813.72,,A,found,"1940 aerial.jpg (1307, 401) kerb candidate / registration H",10.0 m
+3,north.block.south,36,2777.36,-3816.07,,A,found,"1940 aerial.jpg (1264, 369) kerb candidate / registration H",10.0 m
+3,north.block.south,37,2768.87,-3818.30,,A,found,"1940 aerial.jpg (1225, 340) kerb candidate / registration H",10.0 m
+3,north.block.south,38,2762.19,-3820.21,,A,found,"1940 aerial.jpg (1194, 318) kerb candidate / registration H",10.0 m
+3,north.block.south,39,2755.30,-3822.30,,A,found,"1940 aerial.jpg (1162, 296) kerb candidate / registration H",10.0 m
+3,north.block.south,40,2751.72,-3823.73,,A,found,"1940 aerial.jpg (1143, 285) kerb candidate / registration H",10.0 m
+3,north.block.south,41,2751.19,-3825.24,,A,found,"1940 aerial.jpg (1130, 284) kerb candidate / registration H",10.0 m
+3,north.block.south,42,2751.42,-3827.71,,A,found,"1940 aerial.jpg (1111, 286) kerb candidate / registration H",10.0 m
+3,north.block.south,43,2752.71,-3831.33,,A,found,"1940 aerial.jpg (1085, 292) kerb candidate / registration H",10.0 m
+3,hotel.modern.west,01,2696.26,-3867.85,,B,found,"Esri Vantor 2024-08-10 z18 (595, 694) present paving edge candidate",7.0 m
+3,hotel.modern.west,02,2698.31,-3876.71,,B,found,"Esri Vantor 2024-08-10 z18 (608, 750) present paving edge candidate",7.0 m
+3,hotel.modern.west,03,2699.88,-3886.36,,B,found,"Esri Vantor 2024-08-10 z18 (618, 811) present paving edge candidate",7.0 m
+3,hotel.modern.west,04,2700.98,-3895.37,,B,found,"Esri Vantor 2024-08-10 z18 (625, 868) present paving edge candidate",7.0 m
+3,hotel.modern.west,05,2703.51,-3900.91,,B,found,"Esri Vantor 2024-08-10 z18 (641, 903) present paving edge candidate",7.0 m
+3,hotel.modern.west,06,2707.48,-3906.45,,B,found,"Esri Vantor 2024-08-10 z18 (666, 938) present paving edge candidate",7.0 m
+3,hotel.modern.north,01,2696.74,-3867.37,,B,found,"Esri Vantor 2024-08-10 z18 (598, 691) present paving edge candidate",7.0 m
+3,hotel.modern.north,02,2699.12,-3866.43,,B,found,"Esri Vantor 2024-08-10 z18 (613, 685) present paving edge candidate",7.0 m
+3,hotel.modern.north,03,2707.70,-3865.18,,B,found,"Esri Vantor 2024-08-10 z18 (667, 677) present paving edge candidate",7.0 m
+3,hotel.modern.north,04,2716.44,-3863.92,,B,found,"Esri Vantor 2024-08-10 z18 (722, 669) present paving edge candidate",7.0 m
+3,hotel.modern.north,05,2725.49,-3862.83,,B,found,"Esri Vantor 2024-08-10 z18 (779, 662) present paving edge candidate",7.0 m
+3,cinema.modern.east,01,2759.77,-3880.75,,B,found,"Esri Vantor 2024-08-10 z18 (995, 775) present paving edge candidate",7.0 m
+3,cinema.modern.east,02,2762.77,-3890.09,,B,found,"Esri Vantor 2024-08-10 z18 (1014, 834) present paving edge candidate",7.0 m
+3,cinema.modern.east,03,2765.94,-3899.58,,B,found,"Esri Vantor 2024-08-10 z18 (1034, 894) present paving edge candidate",7.0 m
+3,cinema.modern.east,04,2768.62,-3908.29,,B,found,"Esri Vantor 2024-08-10 z18 (1051, 949) present paving edge candidate",7.0 m
+3,cinema.modern.east,05,2770.52,-3915.72,,B,found,"Esri Vantor 2024-08-10 z18 (1063, 996) present paving edge candidate",7.0 m
+3,cinema.modern.round,01,2770.52,-3916.99,,B,found,"Esri Vantor 2024-08-10 z18 (1063, 1004) present paving edge candidate",7.0 m
+3,cinema.modern.round,02,2770.19,-3918.73,,B,found,"Esri Vantor 2024-08-10 z18 (1061, 1015) present paving edge candidate",7.0 m
+3,cinema.modern.round,03,2769.08,-3920.78,,B,found,"Esri Vantor 2024-08-10 z18 (1054, 1028) present paving edge candidate",7.0 m
+3,cinema.modern.round,04,2767.33,-3922.83,,B,found,"Esri Vantor 2024-08-10 z18 (1043, 1041) present paving edge candidate",7.0 m
+3,cinema.modern.round,05,2764.95,-3924.25,,B,found,"Esri Vantor 2024-08-10 z18 (1028, 1050) present paving edge candidate",7.0 m
+3,cinema.modern.round,06,2761.77,-3925.20,,B,found,"Esri Vantor 2024-08-10 z18 (1008, 1056) present paving edge candidate",7.0 m
+3,cinema.modern.round,07,2758.75,-3925.35,,B,found,"Esri Vantor 2024-08-10 z18 (989, 1057) present paving edge candidate",7.0 m
+3,cinema.modern.round,08,2755.73,-3924.87,,B,found,"Esri Vantor 2024-08-10 z18 (970, 1054) present paving edge candidate",7.0 m
+3,cinema.modern.round,09,2753.19,-3923.60,,B,found,"Esri Vantor 2024-08-10 z18 (954, 1046) present paving edge candidate",7.0 m
+3,cinema.modern.round,10,2750.97,-3922.02,,B,found,"Esri Vantor 2024-08-10 z18 (940, 1036) present paving edge candidate",7.0 m
+3,cinema.modern.round,11,2749.07,-3919.80,,B,found,"Esri Vantor 2024-08-10 z18 (928, 1022) present paving edge candidate",7.0 m
+3,Querini.modern.south,01,2795.58,-3933.47,,B,found,"Esri Vantor 2024-08-10 z18 (1221, 1108) present paving edge candidate",7.0 m
+3,Querini.modern.south,02,2802.73,-3934.91,,B,found,"Esri Vantor 2024-08-10 z18 (1266, 1117) present paving edge candidate",7.0 m
+3,Querini.modern.south,03,2812.42,-3936.03,,B,found,"Esri Vantor 2024-08-10 z18 (1327, 1124) present paving edge candidate",7.0 m
+3,Querini.modern.south,04,2823.21,-3937.31,,B,found,"Esri Vantor 2024-08-10 z18 (1395, 1132) present paving edge candidate",7.0 m
+3,Querini.modern.south,05,2829.09,-3937.79,,B,found,"Esri Vantor 2024-08-10 z18 (1432, 1135) present paving edge candidate",7.0 m
+3,Querini.modern.south,06,2834.17,-3937.17,,B,found,"Esri Vantor 2024-08-10 z18 (1464, 1131) present paving edge candidate",7.0 m
+3,Querini.modern.south,07,2838.94,-3934.96,,B,found,"Esri Vantor 2024-08-10 z18 (1494, 1117) present paving edge candidate",7.0 m
+3,Querini.modern.south,08,2843.08,-3932.12,,B,found,"Esri Vantor 2024-08-10 z18 (1520, 1099) present paving edge candidate",7.0 m
+3,Querini.modern.south,09,2847.05,-3927.70,,B,found,"Esri Vantor 2024-08-10 z18 (1545, 1071) present paving edge candidate",7.0 m
+3,waterfront.1940.proxy.1,land,2664.87,-3927.96,,D,found,"1940 aerial.jpg (264, 83) to pale band 10.9 m +/- 2.0 m",15.7 m
+3,waterfront.1940.proxy.1,band,2667.55,-3938.56,,D,found,"1940 aerial.jpg (264, 83) to pale band 10.9 m +/- 2.0 m",15.7 m
+3,waterfront.1940.proxy.2,land,2671.04,-3927.01,,D,found,"1940 aerial.jpg (272, 98) to pale band 10.5 m +/- 2.0 m",15.1 m
+3,waterfront.1940.proxy.2,band,2673.09,-3937.31,,D,found,"1940 aerial.jpg (272, 98) to pale band 10.5 m +/- 2.0 m",15.1 m
+3,waterfront.1940.proxy.3,land,2678.23,-3926.11,,D,found,"1940 aerial.jpg (280, 116) to pale band 10.1 m +/- 2.0 m",14.5 m
+3,waterfront.1940.proxy.3,band,2679.64,-3936.13,,D,found,"1940 aerial.jpg (280, 116) to pale band 10.1 m +/- 2.0 m",14.5 m
+3,waterfront.1940.proxy.4,land,2684.06,-3925.47,,D,found,"1940 aerial.jpg (286, 131) to pale band 9.9 m +/- 2.0 m",14.0 m
+3,waterfront.1940.proxy.4,band,2685.45,-3935.31,,D,found,"1940 aerial.jpg (286, 131) to pale band 9.9 m +/- 2.0 m",14.0 m
+3,waterfront.1940.proxy.5,land,2688.65,-3924.81,,D,found,"1940 aerial.jpg (292, 143) to pale band 10.0 m +/- 2.0 m",13.6 m
+3,waterfront.1940.proxy.5,band,2689.93,-3934.71,,D,found,"1940 aerial.jpg (292, 143) to pale band 10.0 m +/- 2.0 m",13.6 m
+3,waterfront.modern.proxy.1,land,2669.16,-3932.17,,B,found,"Esri Vantor 2024-08-10 z18 (425, 1101) visible pavement 6.7 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.1,seaward,2671.21,-3938.50,,B,found,"Esri Vantor 2024-08-10 z18 (438, 1141) visible pavement 6.7 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.2,land,2713.33,-3923.70,,B,found,"Esri Vantor 2024-08-10 z18 (703, 1047) visible pavement 11.9 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.2,seaward,2712.99,-3935.56,,B,found,"Esri Vantor 2024-08-10 z18 (701, 1122) visible pavement 11.9 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.3,land,2756.84,-3925.66,,B,found,"Esri Vantor 2024-08-10 z18 (977, 1059) visible pavement 12.4 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.3,seaward,2756.03,-3938.00,,B,found,"Esri Vantor 2024-08-10 z18 (972, 1137) visible pavement 12.4 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.4,land,2795.58,-3933.47,,B,found,"Esri Vantor 2024-08-10 z18 (1221, 1108) visible pavement 11.7 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.4,seaward,2792.71,-3944.86,,B,found,"Esri Vantor 2024-08-10 z18 (1203, 1180) visible pavement 11.7 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.5,land,2829.09,-3937.79,,B,found,"Esri Vantor 2024-08-10 z18 (1432, 1135) visible pavement 16.3 m +/- 3 m",7.0 m
+3,waterfront.modern.proxy.5,seaward,2824.62,-3953.45,,B,found,"Esri Vantor 2024-08-10 z18 (1404, 1234) visible pavement 16.3 m +/- 3 m",7.0 m
+4,hotel,outline v14,2706.25,-3900.57,,B,found,"Microsoft 19266 ID MP265 R33,58",wall error unknown; 2.24 m RMS roof-centre check only
+4,hotel,outline v15,2743.32,-3892.79,,B,found,"Microsoft 19266 ID MP265 R33,58",wall error unknown; 2.24 m RMS roof-centre check only
+4,hotel,outline v11,2701.75,-3875.30,,B,found,"Microsoft 19266 ID MP265 R33,58",wall error unknown; 2.24 m RMS roof-centre check only
+4,hotel,outline v8,2717.55,-3870.08,,B,found,"Microsoft 19266 ID MP265 R33,58",wall error unknown; 2.24 m RMS roof-centre check only
+4,cinema,outline v19,2768.84,-3916.61,,B,found,Microsoft 19266 ID MP265 R50,wall error unknown; 2.24 m RMS roof-centre check only
+4,cinema,outline v0,2761.07,-3879.92,,B,found,Microsoft 19266 ID MP265 R50,wall error unknown; 2.24 m RMS roof-centre check only
+4,cinema,outline v1,2745.80,-3883.13,,B,found,Microsoft 19266 ID MP265 R50,wall error unknown; 2.24 m RMS roof-centre check only
+4,cinema,outline v18,2752.98,-3919.93,,B,found,Microsoft 19266 ID MP265 R50,wall error unknown; 2.24 m RMS roof-centre check only
+4,market west,outline v1,2712.37,-3855.36,,B,found,Microsoft 3222 ID MP265 R37,wall error unknown; 2.24 m RMS roof-centre check only
+4,market west,outline v0,2708.16,-3832.16,,B,found,Microsoft 3222 ID MP265 R37,wall error unknown; 2.24 m RMS roof-centre check only
+4,market west,outline v7,2720.38,-3829.96,,B,found,Microsoft 3222 ID MP265 R37,wall error unknown; 2.24 m RMS roof-centre check only
+4,market west,outline v3,2711.43,-3861.45,,B,found,Microsoft 3222 ID MP265 R37,wall error unknown; 2.24 m RMS roof-centre check only
+4,market west,outline v4,2721.71,-3859.60,,B,found,Microsoft 3222 ID MP265 R37,wall error unknown; 2.24 m RMS roof-centre check only
+4,school,outline v4,2921.94,-3965.82,,B,found,"Microsoft 42540 ID R33,59 MP264",wall error unknown; 2.24 m RMS roof-centre check only
+4,school,outline v3,2930.22,-3929.23,,B,found,"Microsoft 42540 ID R33,59 MP264",wall error unknown; 2.24 m RMS roof-centre check only
+4,school,outline v2,2939.17,-3931.24,,B,found,"Microsoft 42540 ID R33,59 MP264",wall error unknown; 2.24 m RMS roof-centre check only
+4,school,outline v1,2931.10,-3966.92,,B,found,"Microsoft 42540 ID R33,59 MP264",wall error unknown; 2.24 m RMS roof-centre check only
+4,school,outline v0,2949.92,-3971.14,,B,found,"Microsoft 42540 ID R33,59 MP264",wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland west,outline v0,2773.49,-3895.30,,B,found,Microsoft 37943 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland west,outline v3,2767.55,-3867.00,,B,found,Microsoft 37943 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland west,outline v2,2776.45,-3865.15,,B,found,Microsoft 37943 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland west,outline v1,2782.39,-3893.45,,B,found,Microsoft 37943 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland main,outline v0,2775.92,-3862.70,,B,found,Microsoft 15697 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland main,outline v17,2856.89,-3861.27,,B,found,Microsoft 15697 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland main,outline v16,2857.44,-3892.10,,B,found,Microsoft 15697 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini inland main,outline v13,2823.83,-3890.92,,B,found,Microsoft 15697 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward west,outline v0,2796.36,-3929.30,,B,found,Microsoft 10459 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward west,outline v1,2791.13,-3911.11,,B,found,Microsoft 10459 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward west,outline v2,2779.56,-3914.41,,B,found,Microsoft 10459 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward west,outline v3,2784.80,-3932.60,,B,found,Microsoft 10459 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward centre,outline v0,2798.41,-3897.67,,B,found,Microsoft 41316 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward centre,outline v7,2831.50,-3898.66,,B,found,Microsoft 41316 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward centre,outline v3,2802.33,-3913.31,,B,found,Microsoft 41316 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward centre,outline v4,2821.85,-3913.90,,B,found,Microsoft 41316 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward east,outline v1,2848.61,-3916.76,,B,found,Microsoft 9712 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward east,outline v2,2849.36,-3902.69,,B,found,Microsoft 9712 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward east,outline v3,2839.99,-3902.20,,B,found,Microsoft 9712 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward east,outline v0,2839.24,-3916.27,,B,found,Microsoft 9712 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward quay,outline v0,2800.19,-3932.38,,B,found,Microsoft 501 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward quay,outline v1,2840.04,-3934.99,,B,found,Microsoft 501 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward quay,outline v2,2840.91,-3921.76,,B,found,Microsoft 501 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,Via Querini seaward quay,outline v9,2800.66,-3925.19,,B,found,Microsoft 501 ID MP265 R79,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall centre,outline v0,2661.88,-3906.83,,B,found,Microsoft 31266 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall centre,outline v1,2688.76,-3902.38,,B,found,Microsoft 31266 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall centre,outline v2,2686.94,-3891.44,,B,found,Microsoft 31266 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall centre,outline v7,2660.21,-3896.81,,B,found,Microsoft 31266 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall north,outline v1,2661.13,-3887.43,,B,found,Microsoft 41315 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall north,outline v2,2681.09,-3885.06,,B,found,Microsoft 41315 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall north,outline v3,2680.03,-3876.17,,B,found,Microsoft 41315 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,town hall north,outline v0,2660.07,-3878.54,,B,found,Microsoft 41315 ID MP265 R68,wall error unknown; 2.24 m RMS roof-centre check only
+4,church,outline v5,2847.44,-3781.98,,B,found,"Microsoft 3712 ID R33,74,77",wall error unknown; 2.24 m RMS roof-centre check only
+4,church,outline v4,2834.67,-3761.01,,B,found,"Microsoft 3712 ID R33,74,77",wall error unknown; 2.24 m RMS roof-centre check only
+4,church,outline v0,2856.77,-3776.35,,B,found,"Microsoft 3712 ID R33,74,77",wall error unknown; 2.24 m RMS roof-centre check only
+4,church,outline v1,2843.16,-3753.99,,B,found,"Microsoft 3712 ID R33,74,77",wall error unknown; 2.24 m RMS roof-centre check only
+4,customs house,outline v2,2860.60,-3942.76,,B,found,Microsoft 36514 ID MP264 Island-D,wall error unknown; 2.24 m RMS roof-centre check only
+4,customs house,outline v3,2882.11,-3947.14,,B,found,Microsoft 36514 ID MP264 Island-D,wall error unknown; 2.24 m RMS roof-centre check only
+4,customs house,outline v0,2885.50,-3930.62,,B,found,Microsoft 36514 ID MP264 Island-D,wall error unknown; 2.24 m RMS roof-centre check only
+4,customs house,outline v1,2864.00,-3926.24,,B,found,Microsoft 36514 ID MP264 Island-D,wall error unknown; 2.24 m RMS roof-centre check only
+4,Caserma Regina,outline v1,2576.30,-3640.71,,B,found,Microsoft 47294 ID Island-R,wall error unknown; 2.24 m RMS roof-centre check only
+4,Caserma Regina,outline v0,2562.44,-3574.58,,B,found,Microsoft 47294 ID Island-R,wall error unknown; 2.24 m RMS roof-centre check only
+4,Caserma Regina,outline v3,2576.13,-3571.73,,B,found,Microsoft 47294 ID Island-R,wall error unknown; 2.24 m RMS roof-centre check only
+4,Caserma Regina,outline v2,2589.99,-3637.86,,B,found,Microsoft 47294 ID Island-R,wall error unknown; 2.24 m RMS roof-centre check only
+4,hospital,outline v28,2205.75,-3752.07,,B,found,Microsoft 24493 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,hospital,outline v27,2181.94,-3708.11,,B,found,Microsoft 24493 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,hospital,outline v14,2231.18,-3677.88,,B,found,Microsoft 24493 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,hospital,outline v7,2264.72,-3733.68,,B,found,Microsoft 24493 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,hospital,outline v0,2214.43,-3763.43,,B,found,Microsoft 24493 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,sailors barracks,outline v0,2333.12,-4045.91,,B,found,Microsoft 25003 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,sailors barracks,outline v1,2394.74,-4039.52,,B,found,Microsoft 25003 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,sailors barracks,outline v2,2393.23,-4025.11,,B,found,Microsoft 25003 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,sailors barracks,outline v3,2331.61,-4031.51,,B,found,Microsoft 25003 ID MP231,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A1,outline v5,2665.07,-3714.97,,B,found,Microsoft 23755 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A1,outline v4,2662.61,-3701.17,,B,found,Microsoft 23755 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A1,outline v1,2683.06,-3686.28,,B,found,Microsoft 23755 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A1,outline v2,2666.20,-3689.25,,B,found,Microsoft 23755 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A1,outline v6,2676.15,-3713.01,,B,found,Microsoft 23755 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A,outline v2,2630.48,-3764.99,,B,found,Microsoft 31265 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A,outline v3,2650.23,-3761.20,,B,found,Microsoft 31265 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A,outline v4,2648.23,-3750.91,,B,found,Microsoft 31265 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa A,outline v1,2628.71,-3755.85,,B,found,Microsoft 31265 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B north part,outline v0,2670.90,-3739.41,,B,found,Microsoft 38569 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B north part,outline v9,2668.34,-3724.81,,B,found,Microsoft 38569 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B north part,outline v1,2683.38,-3737.25,,B,found,Microsoft 38569 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B north part,outline v2,2681.83,-3728.40,,B,found,Microsoft 38569 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B south part,outline v1,2675.66,-3756.65,,B,found,Microsoft 41793 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B south part,outline v0,2672.17,-3740.91,,B,found,Microsoft 41793 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B south part,outline v2,2687.47,-3754.06,,B,found,Microsoft 41793 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B south part,outline v3,2683.98,-3738.32,,B,found,Microsoft 41793 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B1,outline v0,2689.99,-3813.41,,B,found,Microsoft 31730 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B1,outline v11,2684.95,-3788.08,,B,found,Microsoft 31730 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B1,outline v4,2695.26,-3786.76,,B,found,Microsoft 31730 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,villa B1,outline v3,2699.67,-3808.89,,B,found,Microsoft 31730 ID R85 MP234,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north west,outline v0,2470.86,-3910.96,,B,found,Microsoft 32694 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north west,outline v1,2484.64,-3906.15,,B,found,Microsoft 32694 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north west,outline v4,2480.23,-3894.97,,B,found,Microsoft 32694 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north west,outline v5,2466.87,-3899.63,,B,found,Microsoft 32694 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north east,outline v0,2500.71,-3896.32,,B,found,Microsoft 1761 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north east,outline v1,2523.84,-3889.53,,B,found,Microsoft 1761 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north east,outline v2,2521.34,-3881.10,,B,found,Microsoft 1761 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers north east,outline v3,2498.21,-3887.89,,B,found,Microsoft 1761 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers west,outline v1,2468.73,-3943.65,,B,found,Microsoft 12163 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers west,outline v0,2458.01,-3922.48,,B,found,Microsoft 12163 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers west,outline v2,2477.92,-3939.03,,B,found,Microsoft 12163 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers west,outline v3,2467.20,-3917.87,,B,found,Microsoft 12163 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south west,outline v10,2493.96,-3974.87,,B,found,Microsoft 6332 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south west,outline v9,2482.60,-3962.95,,B,found,Microsoft 6332 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south west,outline v11,2502.03,-3967.25,,B,found,Microsoft 6332 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south west,outline v4,2486.07,-3947.50,,B,found,Microsoft 6332 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south east,outline v3,2520.48,-3980.58,,B,found,Microsoft 43265 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south east,outline v0,2540.41,-3978.57,,B,found,Microsoft 43265 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south east,outline v1,2539.21,-3966.69,,B,found,Microsoft 43265 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,workers south east,outline v2,2519.27,-3968.70,,B,found,Microsoft 43265 ID R81 MP264,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north west,outline v3,2883.31,-3637.21,,B,found,Microsoft 28174 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north west,outline v2,2893.73,-3636.39,,B,found,Microsoft 28174 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north west,outline v11,2902.29,-3653.15,,B,found,Microsoft 28174 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north west,outline v10,2892.59,-3653.92,,B,found,Microsoft 28174 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north east,outline v7,2925.65,-3657.11,,B,found,Microsoft 14498 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north east,outline v6,2928.80,-3639.64,,B,found,Microsoft 14498 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north east,outline v5,2938.04,-3641.29,,B,found,Microsoft 14498 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers north east,outline v0,2935.12,-3658.80,,B,found,Microsoft 14498 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle east,outline v1,2929.22,-3685.55,,B,found,Microsoft 16678 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle east,outline v2,2931.21,-3665.46,,B,found,Microsoft 16678 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle east,outline v3,2923.04,-3664.65,,B,found,Microsoft 16678 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle east,outline v0,2921.05,-3684.74,,B,found,Microsoft 16678 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south east,outline v0,2927.00,-3710.47,,B,found,Microsoft 4933 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south east,outline v1,2928.90,-3693.36,,B,found,Microsoft 4933 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south east,outline v2,2917.69,-3692.12,,B,found,Microsoft 4933 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south east,outline v3,2915.79,-3709.23,,B,found,Microsoft 4933 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle west,outline v0,2888.38,-3717.72,,B,found,Microsoft 14974 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle west,outline v1,2890.57,-3699.71,,B,found,Microsoft 14974 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle west,outline v2,2882.35,-3698.72,,B,found,Microsoft 14974 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers middle west,outline v3,2880.16,-3716.73,,B,found,Microsoft 14974 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south,outline v5,2915.99,-3754.88,,B,found,Microsoft 28176 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south,outline v4,2911.39,-3735.95,,B,found,Microsoft 28176 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south,outline v3,2919.35,-3734.03,,B,found,Microsoft 28176 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
+4,petty officers south,outline v0,2928.59,-3751.84,,B,found,Microsoft 28176 ID R89,wall error unknown; 2.24 m RMS roof-centre check only
