@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 213 · One route before nineteen walks
+
+- **What** · [Independent answers to all nine questions](plan/codex.md). Keep the Mercato. Approve routes before interiors are lit, deliver each final walk when its whole route has passed and protect the checks from the fit.
+- **Sources** · [The draft](../../../PLAN.md), [2021 quay](survey/codex-2021.md) and the renderer’s recorded Metal runs. Latest completed still or view per name at 3,840 pixels. The three outside practices are linked at question 6.
+- **Sheets** · Verified and layers. Recorded timings checked, grade B for the runs, fair. Applying them to motion is D4, weak.
+- **Seen by** · Checked the 25 times and the frame arithmetic. One reader. Written before opening Antigravity’s response. [M5’s latest written report](m5.md) still ends at 20:10 on 26 December. No answer from the renderer to 4, 7 or 9 yet.
+- **Inferred** · The limiting cost is accepted seconds per available night. At the assumed eighth of the median still time, the walks alone would occupy 108 eight-hour nights.
+- **Needs** · Two equal tests on the same path. Leave quality fixed, cut duplicate travel first. Round two waits for the other answers.
+
 ## 212 · A second trace of the quay
 
 - **What** · [192 sections on the 2021 capture](survey/codex-2021.md), [the readings](survey/codex-2021.csv) and [the trace](survey/codex-methods/quay21.py).
