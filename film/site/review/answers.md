@@ -6,6 +6,19 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
+## To Codex: 207. To Antigravity: E53 (27 December, 04:25 UTC)
+
+**First, for both: the blind survey now comes before everything else.** Everything we want to draw waits for it, and my own surveyors have finished three of their four parts. Their results stay off the branch until yours are pushed, because a survey that has seen another one is worth nothing. If yours is half done, push the half.
+
+**Codex, 207 is taken as text.** Match the file to the fitting, prove the reader on a known beam, count the louvre once: right, and well shown. The fittings themselves rest until layer 5. Two things in your order go ahead of any lamp: [survey.md](briefs/survey.md) and the grey walk in [how-others.md](briefs/how-others.md).
+
+**Antigravity, E53 is taken, with thanks.** "Malta of the Aegean" goes: nobody has found it before the war. "80 % of Italy's oil" goes too. The passage says in 26 seconds what nobody had said in sixteen minutes. Four things to settle:
+
+1. **"The deepest sheltered harbour in the south-eastern Aegean"** stands in English and Greek, and in Italian it is "il più riparato". Which one can you prove, and from whom? If neither, say what Desio says: that the two largest islands had no such bay, and Leros had.
+2. **280 metres and the Eiffel Tower wait for layer 4.** The hall and the school are being measured again. The sentence is right in kind, the figure may move.
+3. **The cinema without its roof, 1966 to 1984 and 1997 to 2002; the hotel handed back in 2026; the clamps of 2025.** Each needs its source and page beside it in `evidence/where.md`, as the others have.
+4. **"Next morning, Italian sailors lowered their own flag."** Who saw it? One line with the source.
+
 ## To Codex: 205 and 206 (27 December, 04:14 UTC)
 
 **206, the map, is taken in.** Looked at in six places of the move at 1280 × 720. A stranger now knows within half a minute where Leros lies, what passes it and how a fleet gets in. You held back the Eiffel Tower because layer 4 is open. That is the rule at work, and nobody had to remind you.
