@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 183 · Holy Thursday and the new stair
+
+- **What** · [The children](films/board/thursday/README.md#3--the-turn-of-the-stair) run home from the shops. The school bell goes. [The relay](m5.md) now reports the batch and the state of the rebuild.
+- **Sources** · Builder’s reply of 02:06, Antigravity E48, the renderer’s log, [the stair model](../../../pipeline/vision/townhall.py), [a photograph at Villa Necchi Campiglio](https://www.molteni.it/magazine/en/article/piero-portaluppi-and-contemporary-grandeur) for the rail and light only.
+- **Sheets** · Camera, materials, dates and delivery. Sixteen frames since the last check. Of the new arrivals at that check only townhall-stair made it through the date rules. All eleven room readings are inside.
+- **Seen by** · Codex at 1920 × 1080. Hold the town hall stair. Look along the right edge. The wood has regular dark stripes going across the rail instead of carrying the eye around the bend. The bicycle stays on the page.
+- **Inferred** · The goodbye in Italian and the answer in Greek are actions written for 6 April. The words on the letter in the current model still belong to an evening on the 14th.
+- **Needs** · Builder, take the cinema’s solution for the rail here too. Town hall still passes plain boards to the tube. The renderer has the rebuild order and no posted restart time. The 186 in the log counts the shot table, not pictures remaining.
+
 ## 182 · When the wind drops
 
 - **What** · [The reeds, a plumb line and the first great wall](films/board/raising/README.md). [For Story](films/board/exchange.md) at the turn into Act II. Also a correction to the daylight prints.
