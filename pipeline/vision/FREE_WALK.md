@@ -42,8 +42,26 @@ The town is one model, in metres, on one grid (`grid.py`), with every building a
 3. **Surfaces.** Each material from `materials.py` is baked once to colour, relief, roughness and metal, on a tile where it repeats. Stains, joints and dust that depend on place are kept as a second layer.
 4. **Light.** Lumen, with the sun of 21 April 1938 at the place and hour of the films. Exposure is fixed by day, as a camera's would be, and opened up indoors. Our own renders of the same views are the test: the two are laid side by side.
 5. **What does not carry over.** Trees, scrub, sea, flags and smoke are made again with the engine's own tools, from the same plans of where they stand.
-6. **Walking.** A person's height and pace, steps that can be climbed, doors on their hinges, and a second way of moving, from the air. Collision comes from simple copies of the walls.
+6. **Walking.** A person's height and pace, steps that can be climbed, doors on their hinges, and a second way of moving, from the air. What stops you is the wall that you see, not a simpler copy of it.
 7. **What is known and what is not.** Look at a thing and ask: the drawing or photograph behind it, or the word *inferred*.
 8. **Out to people.** A program to download for Windows and Mac, or the engine on a server that sends video to the browser. A town of this weight does not run inside a web page.
 
 The trial is the market, its court and the street before it. It answers the three questions that decide the rest: whether the light holds up beside our renders, how large the download is, and how fast it runs on the owner's own machines.
+
+## Seven gates, one after the other
+
+From [what others have learnt](../../film/site/review/evidence/how-others-verify.md). A failed gate may change where one starts, the way that is offered, the pace, the angle of view, the words, and light within what is documented. **It never changes a building.** If a building looks wrong, its layer opens.
+
+| Gate | What has to be proven | Who passes it | Not before it |
+|---|---|---|---|
+| 1. The base arrives | Twenty points of the town within a centimetre inside Unreal. No object missing, none too many. A planted fault is caught | a second program and a second reader | anything else |
+| 2. The body | Eyes 1.62 m above the ground, a real shoulder's width, a true step and pace go through the narrowest door, up the steepest stair and over the highest kerb | a person walking | the whole town |
+| 3. The grey walk | What we expect is written down first. Strangers, watched in silence, find the market from the quay without a sign | five people at least who don't know Lakki, then the owner | materials, planting, furniture |
+| 4. One building right through | Its labels and sources arrive with it. 1938 and 1943 never show together | a second reader, by the written steps | the rest of the buildings |
+| 5. The finished corner | Ten metres that hold their own beside a real photograph, and ten minutes on the Mac without slowing | the owner, beside the photograph | that finish anywhere else |
+| 6. The whole way | Plain and complete, then lit, its shadows checked against a dated photograph | new strangers | detail in the rooms |
+| 7. Out | The daily tests are clean and nothing private is inside | the owner | publishing |
+
+**With nobody in the streets, the town itself has to lead.** Long views, open doors, awnings and lit shop windows do it, wherever a photograph shows them. **The pace is a person's,** about 1.4 m a second, with a brisker one to choose. At that pace one crosses the centre in under three minutes, and we say so instead of speeding the visitor up in secret.
+
+Models can test walls, sources and words. They can't get lost for somebody.

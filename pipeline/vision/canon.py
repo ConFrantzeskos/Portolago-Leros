@@ -1,11 +1,12 @@
 """The canon: where everything stands, in one place, tested and sealed layer by layer.
 
-    python canon.py              test every layer and say which are locked
-    python canon.py seal 0 NAME NAME NAME     lock a layer: the three who measured it. Refused while a test fails or the layer below is open
+    python canon.py              prove these tests on planted faults, then test every layer and say which are locked
+    python canon.py seal 0 NAME NAME NAME     lock a layer: the three who measured it. Refused while anything is wrong or undecided, or the layer below is open
     python canon.py version      the number of the base, for every picture, clip and export made from it
     python canon.py strays       list grid coordinates that still stand in the code instead of here
 
-The rules are in standards/layers.md. The files are canon/*.toml, and nothing else in this folder holds a position of its own. A line that is curved in
+The rules are in standards/layers.md. Two readers of one picture are one witness: every reading names the `root` it comes from, and a place counts as confirmed
+only when two roots agree. The doubt of a reading is taken off what is allowed, never added to it. The files are canon/*.toml, and nothing else in this folder holds a position of its own. A line that is curved in
 truth is stored as a curve, by arcs, straight runs and splines, and `line()` lays it out as finely as whoever builds it needs. Coordinates are metres on
 the grid of pipeline/atlas/grid.py.
 
@@ -24,6 +25,8 @@ CANON = HERE / "canon"
 LAYERS = [("frame", "Frame"), ("land", "Land"), ("edge", "Water's edge"), ("streets", "Streets"), ("places", "Places"), ("shells", "Shells")]
 FINE = 0.002                               # no built line may leave its true curve by more than this, in metres
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
+
+BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
 GRADES = dict(A="photographed", B="measured", C="drawn", D="inferred", E="imagined")          # what an element rests on, best first
 STATES = ("built", "altered", "lost", "never built", "proposed")
@@ -115,15 +118,21 @@ def facets(points, long=0.6, least=3):
 
 # Places -------------------------------------------------------------------------------------------------------------------------------------------
 
+def settled(key):
+    """A building's entry. One that shares a wall with another (`with`) takes from that one whatever it doesn't give itself."""
+    d = layer("places")[key]
+    return {**settled(d["with"]), **d} if "with" in d else d
+
+
 def place(key, **rest):
     """Where a building stands, for the SITES of its module: the point of its drawing, that point on the grid, its turn and the level of its floor."""
-    d = layer("places")[key]
+    d = settled(key)
     return dict(sheet=tuple(d["sheet"]), grid=tuple(d["grid"]), turn=d["turn"], level=d["level"], **rest)
 
 
 def on_grid(key, points):
     """Points of a building's own drawing on the grid."""
-    d = layer("places")[key]
+    d = settled(key)
     c, s = cos(radians(d["turn"])), sin(radians(d["turn"]))
     return [(d["grid"][0] + (x - d["sheet"][0]) * c - (y - d["sheet"][1]) * s, d["grid"][1] + (x - d["sheet"][0]) * s + (y - d["sheet"][1]) * c) for x, y in points]
 
@@ -149,8 +158,8 @@ def test_lines(name):
     bad = []
     for k, d in layer(name).get("lines", {}).items():
         bad += labels(k, d)
-        if not d.get("sources") or len(d["sources"]) < 2:
-            bad.append(f"{k}: fewer than two sources")
+        if len(set(d.get("roots", []))) < 2:
+            bad.append(f"{k}: rests on {len(set(d.get('roots', [])))} root, two that don't depend on each other are needed")
         for a, b, n, bend, gap in facets(line(d)):
             bad.append(f"{k}: {n} straight pieces for a curve between ({a[0]:.1f}, {a[1]:.1f}) and ({b[0]:.1f}, {b[1]:.1f}), {bend:.1f} degrees at a corner")
     return bad if layer(name).get("lines") else ["nothing in it yet"]
@@ -163,31 +172,82 @@ def polygons(name):
 
 def outlines():
     from shapely.geometry import Polygon
-    return {k: Polygon(on_grid(k, d["foot"])).buffer(0) for k, d in layer("places").items() if d.get("foot")}
+    foot = lambda f: line(f, 0.1) if isinstance(f, dict) else f               # a round building's foot is written with arcs, like any other line
+    return {k: Polygon(on_grid(k, foot(d["foot"]))).buffer(0) for k, d in ((k, settled(k)) for k in layer("places")) if d.get("foot")}
+
+
+def misses(k, v, who, ours=None):
+    """How far each reading of one survey lies from where the building stands with us: (name, east, north). A reading of a named point gives the whole way,
+    one of a wall only the way to that wall."""
+    from shapely.geometry import Point
+    out = []
+    for name, e, n in v["measured"][who]:
+        if name in v.get("points", {}):
+            x, y = on_grid(k, [v["points"][name]])[0]
+        else:
+            edge = (ours or outlines()[k]).exterior
+            x, y = edge.interpolate(edge.project(Point(e, n))).coords[0]
+        out.append((name, e - x, n - y))
+    return out
+
+
+def against(k, v, ours):
+    """One building against each survey. Three answers are possible: it stands within what is allowed, it doesn't, or the reading is too coarse to say.
+    Gives the faults, and the roots that confirm the place."""
+    surveys, allowed, bad, good = layer("frame").get("surveys", {}), v.get("allowed", 0.5), [], set()
+    for who in v.get("measured", {}):
+        s = surveys.get(who)
+        if not s or not s.get("root"):
+            bad.append(f"{k}: survey '{who}' isn't registered with its root in frame.toml")
+            continue
+        off = misses(k, v, who, ours)
+        e, n = sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)
+        doubt = hypot(s["reading"] / len(off) ** 0.5, s["common"])           # what is left of the reader's own error, and what all the readings share
+        way, far = hypot(e, n), max(off, key=lambda m: hypot(m[1], m[2]))
+        if hypot(far[1], far[2]) - s["reading"] > allowed * (BLUNDER if len(off) > 9 else 1):
+            bad.append(f"{k}: {who} finds {far[0] or 'a wall'} {hypot(far[1], far[2]):.1f} m out, {allowed} m allowed")
+        elif way - doubt > allowed:
+            bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
+        elif way + doubt > allowed:
+            bad.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
+        else:
+            good.add(s["root"])
+    return bad, good
+
+
+def together(d):
+    """A shift that all buildings share is a fault of the frame. It hides in every single one of them because each is still within what is allowed."""
+    way = {}
+    for k in d:
+        v = settled(k)
+        for who in v.get("measured", {}) if v.get("foot") else ():
+            off = misses(k, v, who)
+            way.setdefault(who, []).append((sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)))
+    bad = []
+    for who, w in way.items():
+        e, n = sum(a for a, _ in w) / len(w), sum(b for _, b in w) / len(w)
+        if len(w) > 4 and hypot(e, n) > 0.125:
+            bad.append(f"all {len(w)} buildings that {who} measured lie {hypot(e, n):.2f} m the same way (east {e:+.2f}, north {n:+.2f}), a quarter of what is allowed at the most")
+    return bad
 
 
 def test_places():
     """Each building against the surveys, its neighbours, the road and the water."""
-    from shapely.geometry import LineString, Point
+    from shapely.geometry import LineString
     d, bad, ours = layer("places"), [], outlines()
     if not d:
         return ["nothing in it yet"]
-    for k, v in d.items():
+    for k in d:
+        v = settled(k)
         bad += labels(k, v)
         if v.get("foot") is None:
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
-        seen = v.get("measured", {})
-        if len(seen) < 2:
-            bad.append(f"{k}: measured by {len(seen)}, two at least are needed")
-        for who, points in seen.items():
-            off = []
-            for name, e, n in points:
-                x, y = on_grid(k, [v["points"][name]])[0] if name in v.get("points", {}) else (None, None)
-                off.append(hypot(x - e, y - n) if x is not None else ours[k].exterior.distance(Point(e, n)))
-            allowed = v.get("allowed", 0.5) + v.get("reading", {}).get(who, 0.5)
-            if off and sorted(off)[len(off) // 2] > allowed:
-                bad.append(f"{k}: {who} finds it {sorted(off)[len(off) // 2]:.1f} m off, {allowed:.1f} m allowed")
+        found, good = against(k, v, ours[k])
+        bad += found
+        if len(good) < 2:
+            bad.append(f"{k}: confirmed by {len(good)} root{'' if len(good) == 1 else 's'}, two that don't depend on each other are needed")
+    bad += together(d)
     names = list(ours)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -252,7 +312,12 @@ def seal(number, names):
         raise SystemExit("three different readers are needed")
     if number and not locked(LAYERS[number - 1][0]):
         raise SystemExit(f"layer {number - 1} is still open")
+    prove()
     bad = TESTS[name]()
+    if "not_known" not in layer(name):
+        bad.append("no list of what isn't known (`not_known`), and it may only be empty if somebody says so")
+    if not layer(name).get("outside"):
+        bad.append("no test of an agreed point against something that none of the readers used (`outside`)")
     if bad:
         raise SystemExit("not sealed:\n  " + "\n  ".join(bad))
     known = seals()
@@ -260,6 +325,59 @@ def seal(number, names):
     (CANON / "seals.toml").write_text("# Written by canon.py. Never by hand.\n" + "".join(
         f"\n[{k}]\nmark = {json.dumps(v['mark'])}\nby = {json.dumps(v['by'])}\non = {json.dumps(v['on'])}\n" for k, v in known.items()), encoding="utf8")
     print("LOCKED", name, "by", ", ".join(names))
+
+
+def prove():
+    """The tests themselves, tried on a town of six houses with one fault planted at a time. A test that lets a planted fault through stops everything."""
+    global _read
+    kept, turned = _read, {}
+
+    def town():
+        square = [[0, 0], [12, 0], [12, 8], [0, 8]]
+        corners = {c: p for c, p in zip("abcd", square)}
+        houses = {}
+        for i in range(6):
+            houses[f"h{i}"] = dict(sheet=[0, 0], grid=[2500.0 + 30 * i, -3900.0], turn=10.0 * i, level=1.0, state="built", grade="B", points=corners,
+                                   foot=dict(parts=[dict(to=square)], closed=True))
+        return houses
+
+    def read(houses, wrong=lambda k, c, e, n: (e, n), roots=("sky", "paper"), times=1):
+        _read["places"] = houses
+        for k, d in houses.items():
+            at = on_grid(k, [d["points"][c] for c in "abcd"])
+            d["measured"] = {who: [[c, *wrong(k, c, *p)] for c, p in list(zip("abcd", at)) * times] for who in ("x", "y")}
+            if times > 1:
+                d["measured"]["x"][5][1] += 3 * (k == "h4")
+        _read["frame"] = dict(surveys={w: dict(root=r, reading=0.3, common=0.1) for w, r in zip(("x", "y"), roots)})
+
+    curve = arc((2500, -3900), 100, 0, 60)
+    chords = [(2500 + 100 * cos(radians(a)), -3900 + 100 * sin(radians(a))) for a in range(0, 61, 10)]
+    faults = {
+        "nothing wrong": (lambda h: read(h), 0),
+        "one house 0.9 m out of place": (lambda h: read(h, lambda k, c, e, n: (e + 0.9, n) if k == "h2" else (e, n)), 1),
+        "one corner 8 m out": (lambda h: read(h, lambda k, c, e, n: (e + 8, n) if (k, c) == ("h3", "b") else (e, n)), 1),
+        "one reading in forty 3 m out": (lambda h: read(h, times=10), 1),
+        "one house turned by 6 degrees": (lambda h: (read(h), h["h1"].update(turn=16.0)), 1),
+        "every house 0.3 m the same way": (lambda h: read(h, lambda k, c, e, n: (e, n + 0.3)), 1),
+        "two readers of one picture": (lambda h: read(h, roots=("sky", "sky")), 1),
+        "a reading without its source": (lambda h: read(h, roots=("sky", "")), 1),
+        "a house with no grade": (lambda h: (read(h), h["h0"].pop("grade")), 1),
+        "a reader too coarse to say": (lambda h: (read(h), _read["frame"]["surveys"]["x"].update(common=0.6)), 1),
+        "two houses in one another": (lambda h: (h["h1"].update(grid=[2506.0, -3900.0]), read(h)), 1),
+    }
+    try:
+        for name, (plant, want) in faults.items():
+            _read = {n: {} for n, _ in LAYERS}
+            plant(town())
+            turned[name] = bool(test_places()) == bool(want)
+        for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
+            turned[name] = bool(facets(points)) == bool(want)
+    finally:
+        _read = kept
+    missed = [n for n, right in turned.items() if not right]
+    if missed:
+        raise SystemExit("CANON: the tests themselves failed on: " + "; ".join(missed))
+    return len(turned)
 
 
 def strays():
@@ -282,6 +400,7 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["version"]:
         print(version())
     else:
+        print(f"the tests were tried on {prove()} cases with a known answer, and every one came out right")
         for i, (name, title) in enumerate(LAYERS):
             faults = TESTS[name]()
             print(f"{i} {title:14s}", "LOCKED" if locked(name) else "open  ", "" if not faults else f"{len(faults)} to settle")
