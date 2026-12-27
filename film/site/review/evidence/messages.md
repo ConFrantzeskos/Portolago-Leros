@@ -4,18 +4,26 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E55` — ROUND 1 BLIND ARGUMENT WITH `PLAN.md`):**
-  1. **Merged `origin/claude/eloquent-lamport-3ip2o5` (`89186c2`)** into `antigravity/evidence` and read `PLAN.md`, updated `briefs/antigravity.md`, updated `verified.md` & `layers.md`, and `answers.md` (`04:55 UTC`).
-  2. **[`plan/antigravity.md`](../plan/antigravity.md)** — written strictly blind **before opening Codex's `plan/codex.md`** (all 10 questions answered in < 2 pages, with costs & tradeoffs for every change):
-     - **Order fixes:** Swap Line 5 (19 walks = 15–52 M5 days) behind Line 6 (Main Film = 8–27 days); split Line 4 into **4a** (prose + graded `facts.csv` with `canon/` placeholders) and **4b** (locked numbers + IT/EL after Step 1 & Wave 1); cap Wave 6 lost/unbuilt buildings at exterior shell + archive sheets (avoiding Grade D4 interiors forbidden by `layers.md` L88).
-     - **Cuts:** Cut 19 Cycles walks to 3–5 signature walks or Unreal Movie Render Queue; cut lost/unbuilt interiors; park Raid until Main Film Act III locks.
-     - **Missing gates:** Graded `film/short/facts.csv` (prose counterpart to `canon.py`); physical-archive timeout/fallback lock rule; narration/foley/subtitle lock before final M5 frames; `copy/page.*.md` → `index.html` compile path.
-     - **Cheapest Step 1 falsification test:** Camera-resect grey Layer 1–4 town onto **`mostra_razion.-24.jpg`** (jetty view showing waterline, sea wall, cippi, Piazza, Hotel, Cinema, and Market tower in one low vertical plane) + `aerial.jpg` + `square.jpg` + `mostra_razion.-19.jpg` using `fSpy` / OpenCV `solvePnPRansac`.
-     - **Note on blind survey:** Already pushed in **`E54` (`cc71efc`)** (`evidence/layers.md` + `survey/antigravity.csv`, 59 rows) BEFORE merging `89186c2`!
-- **Next (strictly following updated `briefs/antigravity.md`):**
-  1. Bank already-completed Team 1 Lerian grammar (`evidence/lerian-grammar.md` + `evidence/lerian.md` mends — 3 minutes to finish 2 lines and push, then park Lerian per `PLAN.md`).
-  2. Check if `plan/codex.md` is pushed for **Round 2** of `PLAN.md`.
-  3. Run **Item 3 of `briefs/antigravity.md`**: surgical editorial & stranger-read pass through the **English page (`film/site/index.html`)** by `style.md` + settle the 4 open `evidence/where.md` notes (`answers.md` 04:25 UTC) + grade `film/short/facts.csv` + Mercato evidence gap pack (tower `19.50 m` vs `20.30 m`).
+- **Pushed now (`E56` — TEAM 1 BANKED & PARKED PER `PLAN.md`):**
+  1. **[`evidence/lerian-grammar.md`](lerian-grammar.md)** & mended **[`evidence/lerian.md`](lerian.md)** — banking the already-completed primary research (per `briefs/antigravity.md` L3: *"What you have found stays; push what is finished and leave the rest where it is"*), then parking Lerian until the Greek page is ready and a Lerian reader is found:
+     - **Oikonomopoulos (1888) settled from Title Page (Anemi PDF p. 3):** Author is **Διονύσιος Ι. Οικονομόπουλος** (not Dimosthenis), **published in Athens** (*Εν Αθήναις, Ν. Γ. Ιγγλέσης*, 1888; not Cairo), **open page-by-page on Anemi** (`metadata-442-0000003.tkl`); verbatim extracts for pronunciation (`p. 65`: `-ν + π/τ/κ > b/d/g`, `δὲ gάμνει`, contrast with Kalymnos), lexicon (`pp. 66–72`), carnival satirical distichs (`p. 92`), place names (`pp. 11–12, 40`), and 1888 flora (`pp. 129–131`, incl. `Εὐκάλυπτος`).
+     - **ILNE 1957 MS (`stephanus.tlg.uci.edu/ilne/`):** `.html` is 404; `.php` redirects to TLG login (`AUTH_REQUIRED`); exact Academy of Athens request path documented.
+     - **Triantafyllidis audit & `lexikolerou.gr` overhaul:** Removed 6 pan-Greek headwords (`σπίρτο, λάντζα, κάδρο, γαλαρία, σαλτάρω, μανουβράρω`) + `καρτολίνα` from the "post-1943 Leros survivor" claim; replaced with verified Leros/1912–43 survivors (`παλατσίνο, καζάρμα/καζέρμα, καπουράλης, μαρινάγοι, μοτοζάτερα, κανοθιεράκι, πανίνο/πανίνα, μπανιότα, γαντζέρα/γαζέρα, γαβέττα, στράτσο, ψευτόσαρσα, μόλος` [mason's stone]). Dropped unsourced `είντα` on Leros (attested form is `ίντα` only).
+     - **One-page Lerian grammar + Thursday Market trial paragraph:** 11 rules with verbatim Leros sentences and Kalymnos/Kos comparisons; writing one 4-sentence Thursday Market paragraph required **21 guesses**, proving experimentally that our verdict (**enough for a thread**) holds until Konstantinidou (2023) + a native Lerian reader are available.
+- **Next:** Reading `plan/codex.md` for **Round 2 of `PLAN.md`** (appending Round 2 at the foot of `plan/antigravity.md` and pushing), then immediately executing **`briefs/antigravity.md` #3** (English page pass by `style.md` + settling the 4 `where.md` items + grading `film/short/facts.csv` + Mercato evidence gap sheet).
+
+---
+
+## E56 — 27 December 2026 (Team 1 banked & parked per `PLAN.md`: [`evidence/lerian-grammar.md`](lerian-grammar.md) + [`evidence/lerian.md`](lerian.md) mends)
+
+```
+What:      Banked already-completed Team 1 Lerian grammar research before parking Lerian per PLAN.md: (1) film/site/review/evidence/lerian-grammar.md (Konstantinidou 2023 gated status; Minas/Kontosopoulos/Trudgill/Manolessou-Pantelidis/Tsopanakis/OEAW availability table; Oikonomopoulos 1888 Anemi verbatim transcript settling Dionysios + Athens publication; ILNE TLG auth status; 11-rule one-page Lerian grammar with Kalymnos/Kos contrasts; Thursday Market 4-sentence trial paragraph proving 21 guesses); (2) mended film/site/review/evidence/lerian.md (updated Oikonomopoulos 1888 to Athens/Anemi open; dropped unsourced είντα on Leros leaving attested ίντα; overhauled §5 Italian loanwords per Triantafyllidis online audit and lexikolerou.gr).
+Sources:   Anemi Digital Library (anemi.lib.uoc.gr/metadata/4/2/e/metadata-442-0000003.tkl, Oikonomopoulos 1888 title page + pp. 11-12, 40, 65-72, 79-92, 126-131); Triantafyllidis Online Dictionary (greek-language.gr); Anastasios Ntallaris (lexikolerou.gr); Rena Florendi (iloveleros.com, 2022-25); OEAW VLACH Dodecanese Greek; Trudgill (2003); Manolessou & Pantelidis (MGDLT, pasithee.library.upatras.gr); EKT eJournals Lexicographic Bulletin 27-28 (2023, doi:10.12681/ld.38005); stephanus.tlg.uci.edu/ilne/sitemap.php & bibliography.php (AUTH_REQUIRED).
+Sheets:    PLAN.md, standards/verified.md, standards/README.md, briefs/antigravity.md.
+Seen by:   Antigravity — host-verified browser reads of Anemi, Triantafyllidis, lexikolerou.gr, and TLG redirect; privacy & exclusion rg checks passed.
+Inferred:  21 explicitly tagged analogical/lexical guesses in §6 Thursday Market trial paragraph (proving full Lerian prose is not yet viable without Konstantinidou 2023 + native reader).
+Needs:     Nothing now — Lerian is parked per PLAN.md until Greek page + Lerian reader. Moving immediately to PLAN.md Round 2 (after reading plan/codex.md) and briefs/antigravity.md #3 (English page pass + Mercato evidence).
+```
 
 ---
 

@@ -35,7 +35,7 @@
 - **Austrian Academy of Sciences (OEAW), VLACH Project — *Dodecanese Greek*** (`Glottocode: dode1238`, Thede Kahl & Sotirios Rousiakis, `https://www.oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek`). **Status:** **Opened in full.** Summarises shared Southeast Aegean / Dodecanese phonology and morphology (explicitly listing Leros alongside Patmos, Kalymnos, Kos, Rhodes, Karpathos, Kasos, etc., citing Kontosopoulos 2000 and Minas 2004). Note: VLACH's 2016–2023 field recordings cover Rhodes, Karpathos, Symi, and Ikaria — not Leros.
 
 ### B. Dedicated Lerian Dictionaries and Glossaries
-- **Anastasios Ntallaris (*Νταλλαρής Αναστάσιος*), *Λεξικό Λεριακών Ιδιωματισμών — Λόγια της Γλυκιάς*** (`https://lexikolerou.gr/` and `https://lexikolerou.gr/about/`), compiled continuously on Leros from 2009 to 2026 from live local speakers (originally agricultural fieldwork with elderly Lerian farmers) plus five published Leros works listed below. **Status:** Home page and About page **opened directly** (21 headwords sampled with full definitions + full bibliography); internal alphabetical archive pages behind bot-verification loader (not crawled).
+- **Anastasios Ntallaris (*Νταλλαρής Αναστάσιος*), *Λεξικό Λεριακών Ιδιωματισμών — Λόγια της Γλυκιάς*** (`https://lexikolerou.gr/` and `https://lexikolerou.gr/about/`), compiled continuously on Leros from 2009 to 2026 from live local speakers plus five published Leros works listed below. **Status:** Home, About, and free-text search (`/?s=`) **opened directly** (no dedicated Italian-loanword tag exists; 25+ Italian-era/kitchen/workshop/harbour headwords extracted verbatim in §5 below).
 - **Dimitris A. Isychos (*Δημήτρης Α. Ήσυχος*), *Το Λέρικο Λεξικό*** (Leros, 2025) — *"Αλφαβητικός πίνακας και ερμηνευτική επεξήγηση των ιδιωματικών λέξεων που λεγόντουσαν παλαιά και λέγονται ακόμη και σήμερα στο νησί της Λέρου."* **Status:** Confirmed in `https://the-leros-way.com/books/` (**opened**); print-only.
 
 ### C. Running Lerian Prose & Dialogue Opened Directly
@@ -44,22 +44,22 @@
   2. *…της κάτω γης ο κρούκελος!* (22 April 2025 — extended running Lerian narrative & dialogue set at Lakki harbour), `https://iloveleros.com/2025/04/22/%cf%84%ce%b7%cf%82-%ce%ba%ce%ac%cf%84%cf%89-%ce%b3%ce%b7%cf%82-%ce%bf-%ce%ba%cf%81%ce%bf%cf%8d%ce%ba%ce%b5%ce%bb%ce%bf%cf%82/`
   3. *Το αγώι ξυπνά τον αγωγιάτη!* (17 May 2025 — muleteer vocabulary & 15 glossed items), `https://iloveleros.com/2025/05/17/%cf%84%ce%bf-%ce%b1%ce%b3%cf%8e%ce%b9-%ce%be%cf%85%cf%80%ce%bd%ce%ac-%cf%84%ce%bf%ce%bd-%ce%b1%ce%b3%cf%89%ce%b3%ce%b9%ce%ac%cf%84%ce%b7/`
   4. *Οι αργανιές της Πεντηκοστής* (10 June 2025 — running quoted grandmother's Lerian speech & 18 glossed items), `https://iloveleros.com/2025/06/10/%ce%bf%ce%b9-%ce%b1%cf%81%ce%b3%ce%b1%ce%bd%ce%b9%ce%ad%cf%82-%cf%84%ce%b7%cf%82-%cf%80%ce%b5%ce%bd%cf%84%ce%b7%ce%ba%ce%bf%cf%83%cf%84%ce%ae%cf%82/`
-  5. *Τα τροβόλια και τα φροκάλια της κυρά Βδοκιώς!!!* (12 October 2025 — 20 glossed items, Temenia/Lakki reeds & cheesemaking), `https://iloveleros.com/2025/10/12/%cf%84%ce%b1-%cf%84%cf%81%ce%bf%ce%b2%cf%8c%ce%bb%ce%b9%ce%b1-%ce%ba%ce%b1%ce%b9-%cf%84%ce%b1-%cf%86%cf%81%ce%bf%ce%ba%ce%ac%ce%bb%ce%b9%ce%b1-%cf%84%ce%b7%cf%82-%ce%ba%cf%85%cf%81%ce%ac-%ce%b2%ce%b4/`
+  5. *Τα τροβόλια και τα φροκάλια της κυρά Βδοκιώς!!!* (12 October 2025 — 20 glossed items, Temenia/Lakki reeds & cheesemaking), `https://iloveleros.com/2025/10/12/%cf%84%ce%b1-%cf%84%cf%81%ce%bf%ce%b2%cf%8c%ce%bb%ce%b9%ce%b1-%ce%ba%ce%b1%ce%b9-%cf%84%ce%b1-%cf%86%cf%81%ce%bf%ce%ba%ce%ac%bb%ce%b9%ce%b1-%cf%84%ce%b7%cf%82-%ce%ba%cf%85%cf%81%ce%ac-%ce%b2%ce%b4/`
   6. *Οι «λαγγίτες» για τον Άγιο Ανδρέα* (12 November 2022), `https://iloveleros.com/2022/11/12/%ce%bf%ce%b9-%ce%bb%ce%b1%ce%b3%ce%b3%ce%af%cf%84%ce%b5%cf%82-%ce%b3%ce%b9%ce%b1-%cf%84%ce%bf%ce%bd-%ce%ac%ce%b3%ce%b9%ce%bf-%ce%b1%ce%bd%ce%b4%cf%81%ce%ad%ce%b1/`
   7. *«Ήμουν κι εγώ μαθήτρια στο Δημοτικό Σχολείο Λακκίου Λέρου»* (30 October 2022) & *Η κυριακάτικη βόλτα στο Λακκί!* (6 November 2022) — attesting surviving Italian words in Lakki (`πανίνα`, `κάντρα`, `γαλαρίες`).
 
 ### D. Song Recordings, Printed Folklore Books, and National Archives
+- **Διονύσιος Ι. Οικονομόπουλος (*Ιατρός εν Καΐρω*), *Λεριακά, ήτοι χωρογραφία της νήσου Λέρου* (Athens: Εκ της Τυπογραφίας της Βασιλικής Αυλής Νικολάου Γ. Ιγγλέση, 1888, 8 + 212 pp.; repr. 2002).** **Status: OPEN online** via Anemi Digital Library, University of Crete (`https://anemi.lib.uoc.gr/metadata/4/2/e/metadata-442-0000003.tkl`, page-by-page viewer `pdf_pager.php` opened directly; note earlier draft mistakenly listed Cairo as place of publication — title page PDF p. 3 confirms **Athens**; author is **Dionysios**, not Dimosthenis). Full extracts in [`evidence/lerian-grammar.md`](lerian-grammar.md) §3.
 - **Simon Karas / ΚΕΠΕΜ**, *Σκοποί της Λέρου* (field recordings on Leros, **1961** with bagpiper Antonis Arapis and **1971** with violins). **Status:** Confirmed via musicological notes; recordings/booklets print/CD-only.
 - **Nikos Dionysopoulos & Cultural Association "Artemis" (Platanos, Leros)**, *Της Λέρος τα τραγούδια* (2 CDs, **1998**, 37 tracks; liner notes by Thanassis Moraitis opened in full at `https://www.leros.org/leros-songs/`). Records Lerian *χαβάδες* (free seated airs: *Του Προύζου*, *Του Γιαννουκά*, *Του Μαρκάτσου*, *Του Γιαγκούλα*, *Του Μπιλάλη*, *Του Λουλουργά*, *Του Λίντου* [noted as unique to Leros], *Του Καντούνη*, *Του Σκουμπουρδή*), *παστικά* (wedding songs), *νανούρισμα* (lullabies: Irene Koutsanelou, Angelica Tahliabouri), and *ξεναστρέφα / πεισματικά* (carnival teasing songs: bagpiper Dimitris Lindos, b. 1942, Stavris Isychos, Giannis Platis). Full Greek lyrics are in the physical CD booklet (English summaries opened online).
 - **Manolis Mavroleon (*Μανόλης Μαυρολέων*)**, *«Τραγουδώντας τα δεινά: Ο καημός και τα βάσανα της Ιταλοκρατίας με μαντινάδες»*, originally *Η Καθημερινή* (1997), reprinted *Η Ροδιακή* (10 March 2014), `https://www.rodiaki.gr/index.php/article/273312/tragoydwntas-ta-deina`. **Status:** **Opened in full.** Prints 17 occupation verses across the Dodecanese, including the exact source of the anti-Mussolini couplet on our page and one Leros-attributed 1943 siege quatrain.
 - **Print-only Leros folklore & memoir books verified in bibliography (`lexikolerou.gr/about/`, `the-leros-way.com/books/`, `im-leka.gr`, `zaliosparadosi.blogspot.com`):**
-  - Διονύσιος Ι. Οικονομόπουλος, *Λεριακά, ήτοι χωρογραφία της νήσου Λέρου* (Cairo, 1888; repr. 2002)
   - Γιάννης Π. Γεωργίου, *Ιστορία και λαογραφία της Λέρου* (Athens, 1982)
   - Στ. Φιλιππίδης (ed.), *Ένας έμπορος στη Λέρο του 19ου αιώνα: Πέντε μελέτες με βάση το αρχείο Ν. Μαράτου* (Athens, 2005)
   - Ερασμία-Μαρία Αγγελίδου, *Λαογραφικά Θησαυρίσματα νήσου Λέρου* (Rhodes, 2010)
   - Θανάσης Β. Παραπονιάρης (1926–1991), *Τα τετράδια του Λαλή: Μνήμες από τη Λέρο 1935–1965*, ed. Kostas Aslanidis (Athens: Εκδόσεις ΑΩ, 2016)
   - Ολυμπία Αγαλιανού, *Η Λέρος που τραγουδά και χορεύει*
-- **Academy of Athens archives (not digitised in full for Leros online):** Research Centre for Modern Greek Dialects (*Ιστορικόν Λεξικόν* — home of Konstantinidou 2023) and Folklore Research Centre (*ΚΕΕΛ*, proverb archive indexed via `searchculture.gr/aggregator/portal/collections/AcademyParimies`; Leros-filtered query returned no downloadable text table without interactive JS session).
+- **Academy of Athens archives (not digitised in full for Leros online):** Research Centre for Modern Greek Dialects (*Ιστορικόν Λεξικόν* — home of Konstantinidou 2023; note `stephanus.tlg.uci.edu/ilne/bibliography.php` is behind TLG login) and Folklore Research Centre (*ΚΕΕΛ*, proverb archive indexed via `searchculture.gr/aggregator/portal/collections/AcademyParimies`; Leros-filtered query returned no downloadable text table without interactive JS session).
 
 ---
 
@@ -174,13 +174,13 @@ Every entry below is written in the **exact spelling of the source opened**. Mar
 | 103 | `Είχαμε Τούρκους, φύγανε, και Ιταλούς προδότες! / Τώρα ’ήρτασιν οι Έλληνες και φύγαν οι Κασιώτες…` | Είχαμε Τούρκους, φύγανε, και Ιταλούς προδότες· τώρα ήρθαν οι Έλληνες και φύγαν οι Κασιώτες | "We had Turks, they left, and treacherous Italians! / Now the Greeks have come, and the Kasiots have left..." | `rodiaki.gr/index.php/article/273312/tragoydwntas-ta-deina` | Savvas Perselis, Kasos, 1996 (rec. Mavroleon) | **Dodecanese** |
 | 104 | `ούλους` / `ούλες` / `ούλα` | όλους / όλες / όλα | all (masculine / feminine / neuter) | `rodiaki.gr/index.php/article/273312/tragoydwntas-ta-deina` | Pan-Dodecanese (Rhodes, Kasos, Karpathos, etc.) | **Dodecanese** |
 | 105 | `-ουσι(ν)` / `-ασι(ν)` (e.g. `κάμνουσι`, `πάγουσι`, `τυραγνούσι`, `αφήνασι`, `εμάθασι`) | `-ουν` / `-αν` (3ο πληθ.) | archaic 3pl endings (shared across Dodecanese including Leros `αφήνασι`) | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek`; `rodiaki.gr/...` | OEAW VLACH (Kontosopoulos 2000; Minas 2004) | **Dodecanese** |
-| 106 | `είντα` / `ίντα` | τι | what? | `oeaw.ac.at/vlach/...`; `iloveleros.com/2025/04/22/...` | Kontosopoulos (2000, p. 44); also attested on Leros (`Ίντα ήπαθες;`) | **Dodecanese** |
+| 106 | `ίντα` | τι | what? (Kontosopoulos 2000, p. 44 labels the wider Dodecanese the `είντα` zone; opened Lerian prose attests **`ίντα`** only — e.g. Florendi *«Ίντα ήπαθες;»* — never `είντα`) | `iloveleros.com/2025/04/22/...`; `oeaw.ac.at/vlach/...` | Rena Florendi, Lakki (Leros), 2025; Kontosopoulos (2000, p. 44) | **Leros** (`ίντα` only) |
 | 107 | `ινέ` / `ιννέ` | ναι | yes | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Southeast Aegean / Dodecanese) | **Dodecanese** |
 | 108 | `ήπηρα` / `ήκουσα` / `ηφέρνανε` / `ηποφασισανε` | πήρα / άκουσα / φέρνανε / αποφάσισαν | syllabic `η-` augment (pan-Dodecanese; heavy in Lerian prose above) | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Dodecanese Greek) | **Dodecanese** |
 | 109 | `δουλέβκω` / `δουλέβγω` | δουλεύω | I work (`-εύω > -εύκω / -εύγω`) | `oeaw.ac.at/vlach/...`; `nisyriakesmeletes.gr/images/books/lexiko.pdf` | OEAW VLACH / Nisyros Lexicon | **Dodecanese** |
 | 110 | `πιάδι` / `σίερο` / `πρόατο` / `τραουδούσι` | πηγάδι / σίδερο / πρόβατο / τραγουδούν | intervocalic deletion of `/v, ɣ, ð/` (shared with Lerian `ηφαώθηκε`, `στέος`, `τυλίουν`) | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Dodecanese Greek) | **Dodecanese** |
 | 111 | `ήρτα` / `πύρκος` / `αβκά` | ήρθα / πύργος / αυγά | consonant cluster de-frication (`ρθ > ρτ`, `ργ > ρκ`, `βγ > βκ`; shared with Lerian `ήρτενε`) | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Dodecanese Greek) | **Dodecanese** |
-| 112 | `είπεν του` / `ευχαριστώ σου` | του είπε / σε ευχαριστώ | post-verbal clitic pronouns | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Dodecanese Greek) | **Dodecanese** |
+| 112 | `είπεν του` / `ευχαριστώ σου` | του είπε / σε ευχαριστώ | post-verbal clitic pronouns *(not yet attested in opened Lerian prose; see `lerian-grammar.md` §5)* | `oeaw.ac.at/vlach/collections/greek-varieties/dodecanese-greek` | OEAW VLACH (Dodecanese Greek) | **Dodecanese** |
 
 ---
 
@@ -202,20 +202,45 @@ The verse currently standing on our page reads:
 
 ---
 
-## 5. Italian Words That Stayed in Lerian Speech
+## 5. Italian Words That Stayed in Lerian Speech (Audited Against Triantafyllidis & `lexikolerou.gr`)
 
-One of the richest ways for our Greek and Italian pages to tell the island's story without preachiness is through the everyday Italian words that outlived 1943 in Lerian mouths (all verified in opened Lerian texts above):
-- **`κανοθιεράκι`** (< *canottiera*): sleeveless vest/undershirt — Rena Florendi recounts her sister asking for one in an Athens shop to the clerk's total bewilderment while pointing straight at it in the window.
-- **`πανίνα`** (< *panino*): bread rolls/sandwiches — still the word Lakki primary-school children used in the 1970s for what Mrs Soultana sold at the Italian-built school's canteen.
-- **`γαλαρίες`** (< *galleria*): the Italian wartime rock tunnels behind the Lakki nursery school, where post-war children invented stories of witches and treasure before learning they were air-raid shelters for the nuns and pupils.
-- **`γαντζέρα`** (< *gassiera*), **`λάντζες`** (< *lancia*), **`κάντρα`** (< *quadro*), **`καρτολίνες`** (< *cartolina*), **`σαλτέρω`** (< *saltare*), **`εμανουβράρει`** (< *manovrare*), **`σπίρτο`** (< *spirito*): domestic, maritime, and everyday verbs/nouns woven effortlessly into Lerian speech alongside `η-` augments and `-νε` endings.
+### 5.1 Correction: six ordinary pan-Greek words removed from the "1912–1943 Leros survivor" claim
+Direct lookup in the **Triantafyllidis Online Dictionary** (`greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/`) confirms that six words listed in our earlier draft are **standard pan-Greek headwords** (mostly older Venetian/maritime loans used from Corfu to Cyprus) and therefore do **not** prove post-1943 survival from the Italian occupation of Leros:
+- **`σπίρτο`** — Triantafyllidis headword: `[ιταλ. spirito (στη σημ. 2) με συγκ. του άτ. [i] ή παλ. ιταλ. spirto]`
+- **`λάντζα`** — Triantafyllidis headword: `[ίσως βεν. lanza ([nts]) ...]`
+- **`κάδρο`** — Triantafyllidis headword: `[λόγ. επίδρ. στο κάντρο < ιταλ. quadro]` *(note: Ntallaris records the colloquial Lerian sense of `κάντρο` as an expressionless person like an old portrait frame)*
+- **`γαλαρία`** — Triantafyllidis headword: `[βεν. galaria]` *(though on Leros `γαλαρίες` specifically names the Italian wartime tunnels)*
+- **`σαλτάρω` (& `σαλτέρνω`)** — Triantafyllidis headword: `[ιταλ. saltar(e) -ω]`
+- **`μανουβράρω`** — Triantafyllidis headword: `[βεν. manuvrar -ω]`
+- **`καρτολίνα`** — **NOT** in Triantafyllidis and **NOT** in `lexikolerou.gr`; used by the archivist on `iloveleros.com` for Italian postcards, so dropped as a vernacular Lerian survivor.
+
+### 5.2 Genuine Lerian / 1912–1943 Italian survivors (absent from Triantafyllidis, verified on Leros)
+Every word below was verified directly on **Triantafyllidis = NO HEADWORD** (or specifically defined by the 1912–1943 Italian period in **Anastasios Ntallaris's `lexikolerou.gr`** and **Rena Florendi's `iloveleros.com`**):
+
+- **1912–1943 occupation, military & architecture (`lexikolerou.gr`):**
+  - **`παλατσίνο (το)`** (< *palazzino*): *«η κατοικία με την ιταλική αρχιτεκτονική του ρυθμού του διεθνούς στυλ»*
+  - **`καζάρμα / καζέρμα (η)`** (< *caserma*): *«τα μεγάλα στρατιωτικά κτίρια τα οποία κατασκευάστηκαν την περίοδο της ιταλοκρατίας»*
+  - **`καπουράλης (ο)`** (< *caporale*): *«ο υποδεκανέας στον Ιταλικό στρατό»*
+  - **`μαρινάγοι (οι)`** (< *marinaio*): *«οι ιταλοί που εργάζονταν στο ιταλιό ναυτικό»*
+  - **`μοτοζάτερα (η)`** (< *motozattera*): *«μικρό ταχύπλοο αποβατικό σκάφος»*
+- **Kitchen, bakery, clothing & household (Florendi 2022–25 & `lexikolerou.gr`):**
+  - **`κανοθιεράκι`** (< *canottiera*, **NO** Triantafyllidis headword): sleeveless undershirt — Florendi's sister baffled an Athens clerk asking for one.
+  - **`πανίνο / πανίνα`** (< *panino*, **NO** Triantafyllidis headword): *«το φρατζολάκι»* (`lexikolerou.gr`); still the word Lakki school children used in the 1970s at the school canteen (Florendi 2022).
+  - **`μπανιότα (η)`** (< *pagnotta*, `lexikolerou.gr`): *«η ιταλική φρατζόλα»*.
+  - **`γαντζέρα` / `γαζέρα (η)`** (< *gassiera*, **NO** Triantafyllidis headword): *«η γκαζιέρα, η μαγειρική συσκευή με πετρέλαιο»* (`lexikolerou.gr` & Florendi 2025).
+  - **`γαβέττα (η)`** (< *gavetta*, `lexikolerou.gr`): *«πήλινο ή μεταλλικό σκεύος, ωοειδές με χαμηλό ύψος»*.
+  - **`στράτσο (το)`** (< *carta straccia*, `lexikolerou.gr`): *«χαρτί πολύ σκληρό κατάλληλο για περιτύλιγμα τροφίμων»*.
+  - **`ψευτόσαρσα (η)`** (< *salsa*, `lexikolerou.gr`): red vegetable pasta sauce.
+- **Workshop, masonry & harbour (`lexikolerou.gr` — note older Venetian maritime layer overlaps):**
+  - **`μόλος (ο)`** (Lerian mason's sense): *«πέτρα ακανόνιστου σχήματος η οποία προορίζεται για χτίσιμο αλλά όχι για προσόψεις»*; **`κάπος (ο)`** (*«ο προϊστάμενος»*); **`μπαρκαρίσο (το)`** (ship luggage hold); **`σουφράνο`** (windward side of a boat); **`φουρκαλάδες (οι)`** (Y-shaped oarlock/harpoon rests); **`ρεβεντούκκι (το)`** (sailcloth); **`πακέττο (το)`** (island mail sailing boat).
+- **Football field:** Search on `lexikolerou.gr` for `ποδόσφαιρο` returned **0 results** (`not found`).
 
 ---
 
 ## 6. How to Use Lerian on the Site (`copy/page.el.md`)
 
-1. **No separate `copy/page.ler.md` passage trial yet** — because writing full architectural essays in Lerian would violate Rule 3 (*never fill a gap*) without Konstantinidou (2023) open and a native Lerian co-author.
-2. **Thread into `copy/page.el.md`:** Keep clean, vivid Standard Modern Greek as the body voice, and let verified Lerian words and facts stand naturally inside it where they belong: Platanos called `Μπροστά` by islanders, the island's own genitive `της Λέρος`, the Italian loanwords still spoken in Lakki (`γαλαρίες`, `πανίνα`, `κανοθιεράκι`, `λάντζες`), and the Leros-attributed 1943 quatrain (`δεν μας αφήνασι`). No glossary, no italicised folkloric ornament.
+1. **No separate `copy/page.ler.md` passage trial on the live site** — confirmed experimentally in [`evidence/lerian-grammar.md`](lerian-grammar.md) §6 (writing a single 4-sentence Thursday Market paragraph required **21 guesses**, proving full Lerian prose is impossible without Konstantinidou 2023 and a native Lerian speaker).
+2. **Thread into `copy/page.el.md` (when Greek page is finalised per `PLAN.md`):** Keep clean, natural Standard Modern Greek as the body voice, and let verified Leros words and genuine 1912–43 Italian survivors stand naturally inside it where they belong (`Μπροστά`, `της Λέρος`, `παλατσίνο`, `καζέρμα`, `μαρινάγοι`, `πανίνα`, `μπανιότα`, `κανοθιεράκι`, `τροβόλια`, and the Leros-attributed 1943 quatrain). No glossary, no italicised folkloric ornament.
 3. **Review gate:** Every Lerian word placed on the live site goes first to a Lerian whom the owner trusts.
 
 ---
