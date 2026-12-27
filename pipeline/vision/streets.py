@@ -665,7 +665,7 @@ class Network:
         """Places for street lamps, just behind the kerb and clear of shops and corners."""
         out = []
         for p, m, z, seen in self.runs:
-            k, last = int(first), None
+            k = int(first)
             while k < len(p) - 2:
                 q = p[k] + m[k] * (KERB + off)
                 turn = abs(np.cross(m[k - 2], m[(k + 2) % len(p)]))
