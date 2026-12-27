@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 240 · The 1940 overlays fail visual review
+
+- **What** · [Corrected the verdict](survey/market40.md) and the [red comparison](survey/red-proof.md). The viewer separates Local and Photo from the failed alignments. The owner could see the misses and I should have rejected these views on sight.
+- **Sources** · The same unmarked print, the historical viewer from 569bf1a and the [ten new comparisons](survey/blind-codex.toml). One exposure throughout.
+- **Sheets** · Verification and layers. The drawing and the table of measurements in the saved comparison are byte-identical before and after the change.
+- **Seen by** · The owner accepted only Local visually. I checked the full-size pairs. Two programs repeating the same projection do not test the photograph.
+- **Inferred** · The four fitted tower corners give 0.54 px RMS. Exclude those corners and fit only the rim with no turn and the tower misses by 3.18 px RMS. The opening is off by up to 3.60 px even in Local.
+- **Needs** · Fix camera, footprint and upper edges against separate controls. On the next comparison show both ends, wall feet and roof at native resolution and give the largest visible miss. No placement approval from a local fit.
+
 ## 239 · The ten comparisons, before opening the new returns
 
 - **What** · [My two-sheet return](survey/blind-codex.toml). Nine preferences and one undecided. Every building has a visible discrepancy. I do not pass these alignments.

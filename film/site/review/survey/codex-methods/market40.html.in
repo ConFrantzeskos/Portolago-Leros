@@ -73,12 +73,19 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 @media(max-width:580px){.modes{display:grid;width:100%;grid-template-columns:repeat(6,auto)}.modes button{font-size:12px;padding:6px 2px}.long{display:none}
   table{font-size:12px}th,td{padding:7px 2px}
   header{margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 10px}.tools button,#detail{margin:0;text-align:left;padding:6px 4px}}
+body:not(.inspect) :is([data-view=rim],[data-view=town],[data-view=survey],[data-view=kerb],.col-town,.col-rim,.col-survey,.col-kerb,.rejected,#whole-link){display:none}
+body:not(.inspect) .modes{grid-template-columns:1fr 1fr}
+#inspect{padding:6px 0;color:#96351d;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.rejected{color:#8d3016;font-weight:600;border-left:3px solid #96351d;padding-left:10px}
+tbody tr:nth-child(-n+2) th::after{content:" · fitted";color:#586b66;font-size:12px}
+body.inspect tbody tr:nth-child(-n+2) th::after{content:none}
+body:not(.inspect) tbody tr:nth-child(3) th,body:not(.inspect) tbody tr:nth-child(3) td{border-top:2px solid #828e88}
 </style>
 <body data-mode="local">
 <main>
 <header>
 <h1>Mercato<span>Lakki · 1940 print</span></h1>
-<div class="modes" role="group" aria-label="Comparison">
+<div class="modes" id="modes" role="group" aria-label="Comparison">
 <button data-view="local" aria-pressed="true">Local<span class="long"> fit</span></button>
 <button data-view="rim" aria-pressed="false">Rim<span class="long"> only</span></button>
 <button data-view="town" aria-pressed="false">Town<span class="long"> camera</span></button>
@@ -118,28 +125,29 @@ $proof_image
 </figure>
 <aside>
 <div aria-live="polite">
+<p class="rejected">Failed alignments · These comparisons show where the outlines miss. No building has been signed off.</p>
 <section class="note local">
-<h2>Comparing the shapes</h2>
-<p>Four tower corners and the outside rim set the fit. The two steps and central opening were left out. Look at the right edge of the opening.</p>
+<h2>Local shape comparison</h2>
+<p>Four tower corners and the outside rim set the fit. The steps, opening and lower edges test it. Look at the right side of the opening.</p>
 <small>All outlines move together at $local_scale × and $local_turn° clockwise. This view cannot establish the building’s position or size.</small>
 </section>
 <section class="note rim">
-<h2>Predicting the tower</h2>
+<h2>Rim alone · tower misses</h2>
 <p>Only the left, right and front edges of the largest ring set the fit. The tower is free to miss. Its outline falls a little left and low.</p>
 <small>The whole drawing shifts and scales to $rim_scale × without turning. The palm partly covers the left edge.</small>
 </section>
 <section class="note town">
-<h2>The original projection</h2>
+<h2>Town camera · failed</h2>
 <p>The camera uses 16 points on other buildings. Every part of the Mercato was left out. The tower outline falls left and low.</p>
 <small>Compare Survey to see what changes when other photographs help locate the camera and the buildings.</small>
 </section>
 <section class="note survey">
-<h2>Where the survey puts it</h2>
+<h2>Square survey · failed</h2>
 <p>The tower lands about four pixels left and four too high. Look along the near edge of each ring. The whole roof sits high too.</p>
 <small>Nine photographs, two satellite views, the plan and architectural drawings set the position. All six Mercato marks on this print were withheld. No outlines were shifted to fit.</small>
 </section>
 <section class="note kerb">
-<h2>From the harbour wall</h2>
+<h2>Harbour wall · failed</h2>
 <p>This camera uses the sea wall, street kerbs and other rooftops. It puts the tower three pixels right and five high. The outer ring falls farther right.</p>
 <small>The market building was left out. The street beside it helped set the camera. The photograph and drawing have no local adjustment.</small>
 <div class="proof-controls" $proof_controls>
@@ -159,13 +167,15 @@ $proof_image
 <small>Source image · 1,610 × 1,064 pixels. The year refers to publication.</small>
 </section>
 </div>
-<table aria-label="Mercato errors in pixels of the original photograph">
+<table id="errors" aria-label="Mercato errors in pixels of the original photograph">
 <caption>Mercato measurements</caption>
 <thead><tr><th>Miss in px</th><th class="col-local">Local</th><th class="col-rim">Rim</th><th class="col-town">Town</th><th class="col-survey">Survey</th><th class="col-kerb">Kerbs</th></tr></thead>
 <tbody>$table</tbody>
 </table>
 <small>Tower readings give the root mean square distance across four corners. Other rows give the largest error along either measured axis, in original pixels.</small>
-<footer>The position and clear width of the opening remain open. <a href="$photo">View the source print</a><span $proof_controls> · <a href="#view-kerb" id="whole">Check the whole town</a></span></footer>
+<footer><strong>Town placement failed.</strong> The tower and rim were fitted to this print in Local. A camera set from elsewhere puts them visibly off the building.
+<br><button id="inspect" aria-expanded="false" aria-controls="errors modes">Inspect failed alignments</button>
+<br><a href="$photo">View the source print</a><span id="whole-link" $proof_controls> · <a href="#view-kerb" id="whole">Inspect town errors</a></span></footer>
 </aside>
 </div>
 </main>
@@ -182,7 +192,9 @@ const places={
   customs:['-.5 768.5 380 295','The red line runs about eight pixels above the front edge of the white roof band.'],
 }
 let active='market'
+const inspect=document.getElementById('inspect')
 function changeView(view) {
+  if(!body.classList.contains('inspect') && view!=='photo') view='local'
   if(view!=='kerb' && places[active])frame('market')
   body.dataset.mode=view
   views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)))
@@ -190,7 +202,9 @@ function changeView(view) {
 }
 function fromHash(){
   const target=location.hash.replace(/^#view-/,'')
-  changeView(Array.from(views).some(button=>button.dataset.view===target)?target:'local')
+  const known=Array.from(views).some(button=>button.dataset.view===target)
+  changeView(known?target:'local')
+  if(known && target!==body.dataset.mode) location.replace('#view-local')
 }
 views.forEach(button=>button.onclick=()=>{
   const target=button.dataset.view
@@ -223,6 +237,19 @@ function frame(view){
   info.textContent=places[view]?.[1]||guide
   svg.setAttribute('viewBox',places[view]?.[0]||(full?'-.5 -.5 1610 1064':tower?'799.5 18.5 110 78':crop))
   document.getElementById('marks').disabled=tower||body.dataset.mode==='photo'
+}
+inspect.onclick=()=>{
+  const show=body.classList.toggle('inspect')
+  inspect.setAttribute('aria-expanded',String(show))
+  inspect.textContent=show?'Close failed alignments':'Inspect failed alignments'
+  if(!show){
+    proof.checked=false
+    proof.onchange()
+    frame('market')
+    changeView('local')
+    location.replace('#view-local')
+  }
+  document.querySelector('header').scrollIntoView()
 }
 stations.forEach(b=>b.onclick=()=>frame(b.dataset.station))
 zoom.onclick=()=>frame(zoom.getAttribute('aria-pressed')==='true'?'market':'full')

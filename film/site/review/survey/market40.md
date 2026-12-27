@@ -1,6 +1,12 @@
 # The market from the air · 1940
 
-**Keep the proportions of the two steps. Leave the clear opening, height test and placement open.** If the outer ring fills the same width on the print, the middle and upper steps differ by only 0.54% and 0.10%. The dark opening is about 4.6% narrower in proportion than the model’s inside coping. This is the next edge to identify. [One list for the builder](market-shell.md) · [Measurements and replay](codex-methods/market40.py).
+**Photographic registration failed.** These are measurements of the earlier drawing and camera (through c98b867). The owner accepted only Local visually. Town, Survey and Kerbs miss the building. The rim-only test misses the tower. The [ten full-size comparisons](blind-codex.toml) also have visible errors.
+
+**Local is a check on proportions.** Four corners and three rim coordinates set a common shift, turn and scale. The apparent 0.54 px accuracy at those corners reuses the answer. On edges excluded from the fit the opening misses by up to 3.60 px and the lower faces by 2.50 px. Keep Local and the photograph available together. Use **Inspect failed alignments** to diagnose the errors.
+
+Before presenting another alignment, compare every visible wall foot, opposing end and roof against the unmarked print at full resolution. Record the largest coherent miss and its direction, including the least convincing edge. Withhold the proposed building from camera calibration, distinguish uncertain landmarks from visible misses and check another exposure. An unresolved mismatch blocks acceptance even if the rest of the drawing agrees.
+
+**Earlier measurements** If the outer ring fills the same width on the print, the middle and upper steps differ by only 0.54% and 0.10%. The dark opening is about 4.6% narrower in proportion than the model’s inside coping. This is the next edge to identify. [One list for the builder](market-shell.md) · [Measurements and replay](codex-methods/market40.py).
 
 ## A camera without the market
 
@@ -42,7 +48,7 @@ Allow about 1–2 px on the tower, 1–1.5 on central heights, and up to 3 on th
 
 The owner spotted the displacement. I presented a prediction from other buildings without making its failure clear in the viewer. The town camera puts the tower an average **7.30 px left and 5.27 px low**. At three viewport widths the browser put both layers at exactly the same origin and size. The error is in the prediction. The data cannot separate a pose error from a position error here. No building or photographic reading has been moved.
 
-Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` on this revision to make the [viewer's](codex-methods/market40.html.in) local comparison in work/market-edges/market40.html. The print and outlines share one coordinate system. Hold the picture for the unmarked source. Lower edges and schematic back arcs have separate switches. Three comparisons use the same outlines.
+Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` with the inputs from 569bf1a to make the [viewer's](codex-methods/market40.html.in) local comparison in work/market-edges/market40.html. The print and outlines share one coordinate system. Hold the picture for the unmarked source. Lower edges and schematic back arcs have separate switches. The five modes below show the original tests.
 
 | View | What sets the fit | Tower corner RMS px | Two steps, largest miss px | Opening, largest miss px |
 | --- | --- | ---: | ---: | ---: |
@@ -54,7 +60,7 @@ Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` 
 
 The local fit puts equal weight on eleven coordinates. It remeasures the silhouette extrema after turning. At the print centre the drawing shifts 1.94 px left and 2.42 down. All five comparisons leave the two intermediate lips, opening and three lower edges out of the aerial fit. The two step widths in the local fit differ by +0.44 px and −0.17 px. The opening projects **3.99 px wider** than the dark oval. The coping and the white band across the interior are different edges. Use the local fits for proportions alone. They establish neither absolute size nor placement. A full bare model comparison with a secure pose remains due.
 
-**Square Survey** projects the [revised square solution with the market omitted on this print](codex-methods/square-trials.md#aerial-prediction-with-all-market-readings-on-that-print-excluded) through its own camera. Photographs of the market from other angles still contribute. The tower is 3.76 px left and 3.47 px high after [withdrawing the obscured hotel corner](square-hotel.md). The first square run gave 5.31 px RMS. The middle and upper lips are also high. The tower test improves while the far edge of the opening gets worse. The sign reversal makes the case for withholding a move even clearer. The four original tower picks and measured edges stay the same in every column. The viewer can reopen directly in this mode with the fragment `#view-survey`.
+**Square Survey** projects the [revised square solution with the market omitted on this print](codex-methods/square-trials.md#aerial-prediction-with-all-market-readings-on-that-print-excluded) through its own camera. Photographs of the market from other angles still contribute. The tower is 3.76 px left and 3.47 px high after [withdrawing the obscured hotel corner](square-hotel.md). The first square run gave 5.31 px RMS. The middle and upper lips are also high. The tower test improves while the far edge of the opening gets worse. The sign reversal makes the case for withholding a move even clearer. The four original tower picks and measured edges stay the same in every column. A saved link to a rejected comparison now opens Local until the reader chooses to inspect the failed alignments.
 
 A second reader reproduced the fitted measurements separately on the same print. The script recovers planted similarities with displaced check points, tests the original camera and a metre of northing, and checks the source digest. The controls and common scale were checked offline in Chromium and WebKit from 320 to 1470 px.
 

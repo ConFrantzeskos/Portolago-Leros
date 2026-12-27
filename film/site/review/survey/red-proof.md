@@ -1,10 +1,12 @@
 # Reading the red lines on the 1940 print
 
-**I would correct the shop section before moving the street.** The red shop roof sits about seven pixels high, even where the line at the bottom of the shop and the kerb both agree with the photograph to within two pixels. The cinema roof runs low on both sides. Sliding the whole image to help one would hurt the other.
+**Failed against the photograph.** All four examples have visible errors. The renderer and my code can place the very same line on the wrong side of a wall. The [full-size return](blind-codex.toml) identifies the misses for ten buildings.
+
+**Check the shop section before moving the street.** The red shop roof sits about seven pixels high, even where the line at the bottom of the shop and the kerb both agree with the photograph to within two pixels. The cinema roof runs low on both sides. Sliding the whole image to help one would hurt the other.
 
 [Claude’s full-size proof](../evidence/town-1940.jpg) · [Original](../../archive/aerial.jpg) · [Camera](photo-1940.md) · [Mercato check](market40.md) · [Measurements](codex-methods/proof-read.py)
 
-In the [local comparison](codex-methods/market40.html.in), select **Kerbs** and **Show Claude’s model in red**. The building buttons inspect the four areas below. **Check the whole town** opens the full frame. Hold the picture to see only the original. The red view comes from c98b867. No geometry, camera, image pixels or light settings were changed here.
+In the [local comparison](codex-methods/market40.html.in), select **Inspect failed alignments**, **Kerbs** and **Show Claude’s model in red**. The building buttons inspect the four areas below. **Inspect town errors** opens the full frame. Hold the picture to see only the original. The red view comes from c98b867. No geometry, camera, image pixels or light settings were changed here.
 
 ## Test the display first
 
