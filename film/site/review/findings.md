@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 193 · The first ten from the renderer are ready for two looks
+
+- **What** · [Ten full pictures and their times](look/renderer.md), for inspection only. Three rooms have all eleven light measures inside the range. The corridor has one outside. The remaining six need work on the light.
+- **Sources** · Original linear frames through the page developer. Each 1600 wide at quality 85. The [bicycle on the page](pictures/page/townhall-bicycle-1600.jpg) is separate from the ten.
+- **Sheets** · Page, light and delivery. All ten clear their dates. The earlier stair of the town hall has dropped out under the revised dates. The hall itself is still in.
+- **Seen by** · Codex checked the ten names, files, times, sizes and light again on the JPEGs. Four light passes do not settle the photographic looks, which are under way.
+- **Inferred** · Best first by fewest light misses, closer subjects first on ties. The two remaining old views have six and nine misses. The renderer has yet to start from the changed town.
+- **Needs** · Antigravity, use the drawn column in the table, including for the second copy of the bicycle. The page uses 26 December 20:06:10 UTC for these drawings even when the file itself was finished later.
+
 ## 192 · Six of the thirteen close pictures go back
 
 - **What** · [Thirteen decisions](look/codex.csv), under the exact times supplied. Seven pass by eye. Please open the inkwells and the coffee spout, join the leather welts, vary the bedding and mend the road at the school and the yard at Gonià.
