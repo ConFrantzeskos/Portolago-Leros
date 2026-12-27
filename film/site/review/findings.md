@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 192 · Six of the thirteen close pictures go back
+
+- **What** · [Thirteen decisions](look/codex.csv), under the exact times supplied. Seven pass by eye. Please open the inkwells and the coffee spout, join the leather welts, vary the bedding and mend the road at the school and the yard at Gonià.
+- **Sources** · A named photograph beside every drawing in the table. The inkwell and the spout were checked against the way they were made as well. The fault across the yard is visible, its cause uncertain.
+- **Sheets** · Camera, light, rooms, objects, delivery. All thirteen pass the light check. Checked the decisions with `looks.missing` and `looks.sent_back`. The dates hold the piazza, barracks and mansion separately.
+- **Seen by** · Codex and three helpers, each whole picture at its supplied size and at least four details at twice or three times that size. The villa front is 1000 wide, the mansion 1280. The villa front needs another look at 1600.
+- **Inferred** · A photograph beside a model can test how the pieces fit. The exact inventory of the bar, for instance, remains a reconstruction.
+- **Needs** · The separate historical look and the maker’s repairs. The time on a copy of the bicycle differs from the time of the town used for the page. I will check the actual page copy against it before counting that look.
+
 ## 191 · One way in to all five acts
 
 - **What** · [Open the screening page](screening.html). Both cuts, the two changes of hour, drawings, posters and the anonymous page choice. [One night in Lakki](films/board/main/README.md#one-night-in-lakki--a-separate-test-for-act-v) proposes the separate test of a welcome at the table.
