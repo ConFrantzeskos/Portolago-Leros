@@ -8,6 +8,7 @@ The camera is never fitted here. If the lines miss, the model or the camera is w
 
 Before anything is drawn the camera is proved: points of the ground go through Blender's lens and through the formula, and have to meet to 0.05 pixel."""
 import os
+import subprocess
 import sys
 from math import cos, radians, sin
 from pathlib import Path
@@ -92,6 +93,7 @@ def dress(plane):
     if plane == "clay":
         next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (0.55, 0.55, 0.53, 1)
         return m
+    m.cycles.emission_sampling = "NONE"         # it shines only for the eye: as a lamp every triangle of the town would be listed, and that takes 14 GB
     shine, end = t.nodes.new("ShaderNodeEmission"), next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL")
     source = t.nodes.new("ShaderNodeNewGeometry").outputs["True Normal"] if plane == "normal" else t.nodes.new("ShaderNodeCameraData").outputs["View Z Depth"]
     if plane == "normal":                       # light can't be less than nothing: the direction is halved and moved up
@@ -104,32 +106,86 @@ def dress(plane):
     return m
 
 
-def draw(scene, name, spec, out, times):
+def lighten(scene, c, wide, high):
+    """Leave out what the photograph can't show: whatever lies outside its frame, and things smaller than six of its pixels. A town with all its rooms
+    needs more memory than most machines have."""
+    f, right, up = axes(c)
+    at, kept, gone = np.array([c["east"], c["north"], c["height"]]), 0, 0
+    slope_x, slope_y = 0.75 * wide / c["focal"], 0.75 * high / c["focal"]                  # half as much again on every side, for a lens off its centre
+    for o in list(scene.objects):
+        if o.type == "MESH" and o.data.polygons:
+            b = np.array([o.matrix_world @ Vector(q) for q in o.bound_box]) - at
+            z, x, y = b @ f, b @ right, b @ up
+            near = max(z.min(), 1.0)
+            outside = z.max() < 1 or (z.min() > 1 and ((x > slope_x * z).all() or (x < -slope_x * z).all() or (y > slope_y * z).all() or (y < -slope_y * z).all()))
+            if not outside and np.linalg.norm(b.max(0) - b.min(0)) * c["focal"] / near >= 6:
+                kept += 1
+                continue
+        elif o.type not in ("CURVE", "FONT", "MESH", "SURFACE"):
+            continue
+        bpy.data.objects.remove(o, do_unlink=True)
+        gone += 1
+    bpy.data.orphans_purge(do_recursive=True)
+    for m in bpy.data.meshes:
+        m.materials.clear()
+        for layers in (m.uv_layers, m.color_attributes):
+            while layers:
+                layers.remove(layers[0])
+    bpy.data.orphans_purge(do_recursive=True)
+    print(f"{kept} things can be seen from here, {gone} left out, {sum(len(m.polygons) for m in bpy.data.meshes) / 1e6:.1f} million faces", flush=True)
+
+
+def lighter(town, name, spec, out, times):
+    """The town as this photograph could see it, with the eye, the sun and the sky in place, saved as a small file of its own."""
     from PIL import Image
-    c, photo = spec["camera"], Image.open(HERE.parents[1] / spec["picture"]).convert("RGB")
-    wide, high = photo.size
-    eye = stand(scene, c, wide, high, times)
-    miss = proved(scene, eye, c, wide, high)
+    bpy.ops.wm.open_mainfile(filepath=str(town), load_ui=False)
+    scene, c = bpy.context.scene, spec["camera"]
+    wide, high = Image.open(HERE.parents[1] / spec["picture"]).size
+    miss = proved(scene, stand(scene, c, wide, high, times), c, wide, high)
     print(f"{name}: lens and formula meet to {miss:.3f} pixel", flush=True)
     if miss > 0.05:
         return False
-    r, layer = scene.render, bpy.context.view_layer
+    lighten(scene, c, wide, high)
+    r = scene.render
     r.engine, r.use_compositing, r.use_sequencer = "CYCLES", False, False
     r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.color_depth = "OPEN_EXR", "RGB", "32"
     cy = scene.cycles
     cy.use_denoising, cy.use_adaptive_sampling, cy.max_bounces, cy.pixel_filter_type, cy.filter_width = False, False, 1, "BOX", 0.01
     scene.world = bpy.data.worlds.new("Proof sky")
     scene.world.use_nodes = True
-    sky = scene.world.node_tree.nodes["Background"]
     lamp = bpy.data.objects.new("Proof sun", bpy.data.lights.new("Proof sun", "SUN"))
     lamp.data.energy, lamp.rotation_euler = 2.5, (radians(50), 0, radians(spec.get("sun", 60)))
     scene.collection.objects.link(lamp)
-    planes = {}
-    for plane, samples, ground in (("clay", 16, (0.8, 0.85, 0.9, 1)), ("normal", 1, (0, 0, 0, 1)), ("depth", 1, (9e3, 9e3, 9e3, 1))):
-        layer.material_override, cy.samples, sky.inputs[0].default_value = dress(plane), samples, ground
-        r.filepath = str(out / "proof.exr")
-        bpy.ops.render.render(write_still=True)
-        planes[plane] = read(out / "proof.exr")
+    bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"), copy=True)
+    return True
+
+
+PLANES = {"clay": (16, (0.8, 0.85, 0.9, 1)), "normal": (1, (0, 0, 0, 1)), "depth": (1, (9e3, 9e3, 9e3, 1))}
+
+
+def plane(name, which, out):
+    bpy.ops.wm.open_mainfile(filepath=str(out / f"{name}.blend"), load_ui=False)
+    scene = bpy.context.scene
+    scene.cycles.samples, ground = PLANES[which]
+    scene.world.node_tree.nodes["Background"].inputs[0].default_value = ground
+    bpy.context.view_layer.material_override = dress(which)
+    scene.render.filepath = str(out / f"{name}-{which}.exr")
+    bpy.ops.render.render(write_still=True)
+    return True
+
+
+def alone(*words):
+    """Each step in a process of its own: a town drawn twice in one process holds the memory of both."""
+    return subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "step", *map(str, words)]).returncode == 0
+
+
+def draw(town, name, spec, out, times):
+    from PIL import Image
+    if not (alone("lighter", town, name, out, times) and all(alone(k, town, name, out, times) for k in PLANES)):
+        return False
+    photo = Image.open(HERE.parents[1] / spec["picture"]).convert("RGB")
+    wide, high = photo.size
+    planes = {k: read(out / f"{name}-{k}.exr") for k in PLANES}
     grey = np.clip(planes["clay"], 0, 1) ** (1 / 2.2)
     line = edges(planes["depth"][..., 0], planes["normal"] * 2 - 1)
     Image.fromarray((grey * 255).astype(np.uint8)).save(out / f"{name}-grey.png")
@@ -137,7 +193,9 @@ def draw(scene, name, spec, out, times):
     big = np.asarray(photo.resize((wide * times, high * times), Image.BICUBIC)).copy()
     big[line] = (235, 40, 30)
     Image.fromarray(big).save(out / f"{name}-over.jpg", quality=92)
-    (out / "proof.exr").unlink()
+    for k in PLANES:
+        (out / f"{name}-{k}.exr").unlink()
+    (out / f"{name}.blend").unlink()
     print(f"{name}: drawn", flush=True)
     return True
 
@@ -156,14 +214,18 @@ def read(path):
 
 if __name__ == "__main__":
     words = [w for w in sys.argv[1:] if "=" not in w and w != "--"]
+    have = {k: v for k, v in canon.layer("frame")["sources"].items() if v.get("camera") and v.get("picture")}
+    if words[0] == "step":
+        _, which, town, name, out, times = words
+        done = lighter(town, name, have[name], Path(out), int(times)) if which == "lighter" else plane(name, which, Path(out))
+        sys.stdout.flush()
+        os._exit(0 if done else 1)
     times = int(dict(w.split("=") for w in sys.argv[1:] if "=" in w).get("times", 2))
     town, out = Path(words[0]).resolve(), Path(words[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    have = {k: v for k, v in canon.layer("frame")["sources"].items() if v.get("camera") and v.get("picture")}
     unknown = [w for w in words[2:] if w not in have]
     if unknown:
         sys.exit(f"no camera for {', '.join(unknown)}. There are: {', '.join(have)}")
-    bpy.ops.wm.open_mainfile(filepath=str(town), load_ui=False)
-    good = [draw(bpy.context.scene, k, have[k], out, times) for k in (words[2:] or have)]
+    good = [draw(town, k, have[k], out, times) for k in words[2:] or have]
     sys.stdout.flush()
     os._exit(0 if all(good) else 1)
