@@ -102,6 +102,8 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Inferred.** The sheet for type 1 is cut off at the front, so its front rooms and steps come from the elevation and section. The exact red, the pale trim, the fences, paths, furniture and washing are inferred.
 
+**Behind the range.** Terrazzo cast on the wall, half a metre high, as in the officers' kitchens. The book only says what was not there: no wallpaper, no stucco work, no glazed tiles. What was there instead is our guess.
+
 **On the tables.** The cloths are simulated: let fall over a table of the right size, with corners that fold as they like. Blue stripes for the workers and white for the officers are our choice. The lemons are photographic scans.
 
 ## Via Querini Stampalia

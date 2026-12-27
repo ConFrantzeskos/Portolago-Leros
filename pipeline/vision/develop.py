@@ -170,7 +170,9 @@ def reading(a, hold=0.35, share=0.8, white=0.58, middle=0.20):
     lum = LUM.astype(np.float32)
     y = a[::4, ::4] @ lum
     lo, hi = np.percentile(y, (60, 95))
-    wall = np.maximum(a[::4, ::4][(y >= lo) & (y <= hi)].mean(0), 1e-6)
+    pale = a[::4, ::4][(y >= lo) & (y <= hi)]
+    walls = pale[pale[:, 0] > pale[:, 2]]                                                  # neither the sky in the window nor a blue cloth in the sun is the colour of the wall
+    wall = np.maximum((walls if len(walls) > 0.05 * len(pale) else pale).mean(0), 1e-6)
     warm = float(np.clip(wall[0] / wall[2] / 1.35, 0.8, 2.8)) ** share                     # a cream wall in white light gives 1.35 and 1.04
     green = float(np.clip(wall[1] / np.sqrt(wall[0] * wall[2]) / 1.04, 0.85, 1.2)) ** share
     gain = np.array([warm ** -0.5, 1 / green, warm ** 0.5], np.float32)

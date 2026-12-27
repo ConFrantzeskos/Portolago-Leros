@@ -1108,7 +1108,6 @@ def hotel(group, ground, first, console, chairs=()):
     room(desk.blotter, 29.60, -2.76, 70, 1.081)
     room(desk.keys, 28.62, -3.75, 90, 1.32, tuple((n + 1, round(0.075 + 0.14 * (n % 5), 3), round(0.018 + 0.19 * (3 - n // 5), 3)) for n in range(19)))
     room(kentia, 36.12, -6.72, 20, 0.0, 2, 2.3, "3a4a3e")
-    room(aspidistra, 28.86, -4.15, 60, 0.0, 1, "e3ddcb")
     # The dining room and the reading room: Terragni's chair in green lacquer, Ponti's lamps above the tables.
     for x, y, turn, z in chairs:
         room(lariana, x, y, turn, z - ground, "2c3b31")

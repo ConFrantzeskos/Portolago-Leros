@@ -28,6 +28,7 @@ LATER = {
     "2026-12-27T00:06+00:00": "hospital-hero hospital-hall hospital-stair hospital-window regina-hero regina-hall church-hero church-altar church-nave church-apse "      # the Greek-key floor; the desk; the altar
                               "workers-hero workers-2-kitchen workers-2-range villas-coffee villas-a-dining villas-a-living palazzine-3-living story-kitchen "       # tablecloths that hang
                               "club-racket ginnasio-refectory school-classroom school-copybook balilla-hero",                          # grain along the tops of tables and benches
+    "2026-12-27T00:36+00:00": "workers-hero workers-2-kitchen workers-2-range story-kitchen villas-a-dining villas-a-living palazzine-3-living hotel-hero",      # no wood through the cloth; no tiles; no leaf behind the desk
 }
 
 # Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
