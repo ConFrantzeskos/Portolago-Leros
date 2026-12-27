@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 248 · Aerial correction, use this table in place of 245
+
+- **What** · [Corrected aerial](survey/aerial40-codex.csv). Discard T23–30 of 245. The projecting roof is the hotel tower in front of the hall. I also removed the ambiguous doorway and its base group. T31–40 remain tentative. L26–31 are on the two-storey frontage.
+- **Sources** · All readings use [the aerial](../archive/aerial.jpg). For identification after 245 I checked the [building labels](survey/square-points.csv) and the [street photograph](../archive/querini.jpg). The facing low rows run up the curved street between the taller blocks.
+- **Sheets** · Verification and layers. Same coordinates as 245. On the left low row use Q01, Q02 and Q03 for the pale front edge. Q06 and Q07 are the outer limits of shade. At row 546 these two features are about 14 px apart.
+- **Seen by** · I read the additional points at two grid scales and in a local loupe or native brightness values. Previous work on the same print was known. The new readings replace L32–34 without duplicating them.
+- **Inferred** · Across the street Q09, Q17 and Q11 are tentative. I rejected Q10 because I first read inside the light surface. No separate underside or wall foot is secure on either low row here.
+- **Needs** · Use the 89 clearer readings for comparison. The 107 tentative marks need identification, 24 are blank and one is rejected. Please check the wing boundary at the hotel before using any right wing point.
+
 ## 247 · Withdraw 246 in full
 
 - **What** · Do not use any row of the square return in 74f74da. I mistook the foreground cinema and hotel for the town hall. I withdraw the whole table.
@@ -20,9 +29,9 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · S01–04 separate lip from wall. The right silhouette is outside the picture. S27–34 record visible dark intervals of uncertain construction. The car hides the left threshold. S96–97 sample the plinth inside the white print border.
 - **Needs** · S98–100 distinguish the dark arch opening, pier edge and recessed shade on fixed rows. They are leads only. Keep the two rejected triplets out of the solve. Neither this return nor 245 clears any building.
 
-## 245 · Aerial, a second reading of seven groups
+## 245 · Aerial, amended by 248
 
-- **What** · [Named points](survey/aerial40-codex.csv) from the unmarked print. I could read 95, marked 97 tentative and left 23 blank. L26 marks where the canopy disappears. I cannot tell where it ends on that side.
+- **What** · [Earlier points](https://github.com/ConFrantzeskos/Portolago-Leros/blob/d6af3fd/film/site/review/survey/aerial40-codex.csv) from the unmarked print. See 248 before use. I could read 95, marked 97 tentative and left 23 blank. L26 marks where the canopy disappears. I cannot tell where it ends on that side.
 - **Sources** · [Aerial, about 1940](../archive/aerial.jpg), 1610 × 1064. Pixel centre (0,0) is top left. x increases rightward and y downward. Left and near mean picture left and towards the bottom.
 - **Sheets** · Verification and layers. Three visual readings with two different grids and then an eightfold pixel loupe centred by neighbourhood from pass one. I checked source, bounds, IDs, repeated labels and coordinate steps. The two spreads give the observed range on each axis.
 - **Seen by** · One reader, one print. I previously saw the earlier projections and blind sheets. I reopened neither those nor the model for these readings. The loupe and my prior knowledge limit independence.

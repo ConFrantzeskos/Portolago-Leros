@@ -24,15 +24,12 @@ Curved shops by sea,right return,coping top,580,615,579,616,580,615,L22,read,1.0
 Curved shops by sea,right return,wall foot,,,,,,,L23,can't tell,,,,Lost in shade,aerial.jpg
 Curved shops by sea,near block back left,roof edge,422,643,422,644,422,644,L24,tentative,0.0,1.0,2.0,Light junction just beyond curved strip,aerial.jpg
 Curved shops by sea,near block back left,wall foot,,,,,,,L25,can't tell,,,,Concealed,aerial.jpg
-Curved shops by sea,canopy left visible limit,front lip,216,660,216,663,216,661,L26,tentative,0.0,3.0,3.0,Curve fades against wall. Physical endpoint cannot be established,aerial.jpg
-Curved shops by sea,canopy bend,front lip,275,715,275,716,275,717.25,L27,tentative,0.0,2.25,2.25,On the bend below narrow opening. Approximate middle only,aerial.jpg
-Curved shops by sea,canopy right end,front lip,413,743,413.5,743.5,413.25,743.25,L28,read,0.5,0.5,1.0,Bottom of white strip,aerial.jpg
-Curved shops by sea,canopy right end,top,413,735,412.5,735,413,734.5,L29,read,0.5,0.5,1.0,Dark line over white strip,aerial.jpg
-Curved shops by sea,front joint left,pier foot,406.5,764,407,765,407,765,L30,read,0.5,1.0,1.5,Light end support under canopy,aerial.jpg
-Curved shops by sea,canopy bend,pier foot,274,739,275,739,275,738,L31,tentative,1.0,1.0,2.0,First clear support to left of paired opening,aerial.jpg
-Curved shops by sea,right return,cast shadow,628,641,629,642,628,642,L32,tentative,1.0,1.0,2.0,Dark outer turn at street,aerial.jpg
-Curved shops by sea,rear right pale strip near,outer edge,614,627,612,629,610.5,628.5,L33,tentative,3.5,2.0,3.5,End before black shadow. Level uncertain,aerial.jpg
-Curved shops by sea,rear right pale strip far,outer edge,569,464,568,464,569,464.5,L34,tentative,1.0,0.5,2.0,Far tip against black shadow,aerial.jpg
+Curved shops by sea,two-storey curved front band left visible limit,front lip,216,660,216,663,216,661,L26,tentative,0.0,3.0,3.0,Curve fades against wall. Physical endpoint cannot be established,aerial.jpg
+Curved shops by sea,two-storey curved front band bend,front lip,275,715,275,716,275,717.25,L27,tentative,0.0,2.25,2.25,On the bend below narrow opening. Approximate middle only,aerial.jpg
+Curved shops by sea,two-storey curved front band right end,front lip,413,743,413.5,743.5,413.25,743.25,L28,read,0.5,0.5,1.0,Bottom of white strip,aerial.jpg
+Curved shops by sea,two-storey curved front band right end,top,413,735,412.5,735,413,734.5,L29,read,0.5,0.5,1.0,Dark line over white strip,aerial.jpg
+Curved shops by sea,front joint left,pier foot,406.5,764,407,765,407,765,L30,read,0.5,1.0,1.5,Light end support under band,aerial.jpg
+Curved shops by sea,two-storey curved front band bend,pier foot,274,739,275,739,275,738,L31,tentative,1.0,1.0,2.0,First clear support to left of paired opening,aerial.jpg
 Upper shops,upper rear left back,coping top,574.5,341,575,340,574.5,341,U01,read,0.5,1.0,1.0,Against dark edge,aerial.jpg
 Upper shops,upper rear left back,wall foot,582,393,582,395,581,394,U02,tentative,1.0,2.0,2.0,At narrow white kerb. Soft,aerial.jpg
 Upper shops,upper rear left front,roof edge,603,366.5,604,366,603.5,366,U03,read,1.0,0.5,1.0,Sharp turn above pale wall,aerial.jpg
@@ -196,17 +193,9 @@ Town hall and Casa del Fascio,drum right,wall silhouette,540,75,540,75,540,75,T1
 Town hall and Casa del Fascio,drum left,foot on roof,487,87,488,87,487,87,T20,read,1.0,0.0,1.0,Dark toe,aerial.jpg
 Town hall and Casa del Fascio,drum right,foot on roof,537,87,537,88,536,88,T21,tentative,1.0,1.0,1.5,Dark toe blends with shade,aerial.jpg
 Town hall and Casa del Fascio,drum right,shadow,547,86,549,85,548,85,T22,tentative,2.0,1.0,2.0,Tip beyond drum,aerial.jpg
-Town hall and Casa del Fascio,forward porch left,coping top,497.5,125,498,124.5,498,124.5,T23,read,0.5,0.5,1.0,Bright lip,aerial.jpg
-Town hall and Casa del Fascio,forward porch left,underside,499,128,500,127,499,127,T24,read,1.0,1.0,1.0,Thin dark line,aerial.jpg
-Town hall and Casa del Fascio,forward porch right,coping top,556,118,555,118,555,117,T25,read,1.0,1.0,1.5,Corner above openings,aerial.jpg
-Town hall and Casa del Fascio,forward porch rear right,coping top,543,102,542,102,543,102,T26,read,1.0,0.0,1.5,Rim below drum,aerial.jpg
-Town hall and Casa del Fascio,forward porch rear left,roof edge,489,105,490,106,490,106,T27,tentative,1.0,1.0,2.0,Blends with wall,aerial.jpg
-Town hall and Casa del Fascio,forward porch right,visible base,556,149,557,150,556,151,T28,tentative,1.0,2.0,2.0,Overlapping roof,aerial.jpg
-Town hall and Casa del Fascio,forward doorway,left jamb foot,475,158,475,159,475,158,T29,tentative,0.0,1.0,1.5,Bottom of dark rectangle,aerial.jpg
-Town hall and Casa del Fascio,forward porch,other wall feet,,,,,,,T30,can't tell,,,,Roof in front,aerial.jpg
-Town hall and Casa del Fascio,right wing rear left,coping top,564,29,564,29,565,29,T31,read,1.0,0.0,1.5,Against higher block,aerial.jpg
-Town hall and Casa del Fascio,right wing rear right,coping top,616,24,616,25,616,24,T32,read,0.0,1.0,1.5,Turn into long diagonal,aerial.jpg
-Town hall and Casa del Fascio,right wing outer front,coping top,651,64,651,64.5,651,64,T33,read,0.0,0.5,1.0,White point over dark side,aerial.jpg
+Town hall and Casa del Fascio,right wing rear left,coping top,564,29,564,29,565,29,T31,tentative,1.0,0.0,1.5,Against higher block. Right wing affiliation provisional for T31–40,aerial.jpg
+Town hall and Casa del Fascio,right wing rear right,coping top,616,24,616,25,616,24,T32,tentative,0.0,1.0,1.5,Turn into long diagonal,aerial.jpg
+Town hall and Casa del Fascio,right wing outer front,coping top,651,64,651,64.5,651,64,T33,tentative,0.0,0.5,1.0,White point over dark side,aerial.jpg
 Town hall and Casa del Fascio,right wing outer front,bottom of band,644,77,645,76,645,77,T34,tentative,1.0,1.0,1.5,At top of dark vertical,aerial.jpg
 Town hall and Casa del Fascio,right wing outer front,visible base,644,111,644,113,645,112,T35,tentative,1.0,2.0,2.0,Roof obscures street,aerial.jpg
 Town hall and Casa del Fascio,right wing inner front,roof junction,567,90,568,90,567,91,T36,tentative,1.0,1.0,2.0,To right of drum,aerial.jpg
@@ -214,3 +203,20 @@ Town hall and Casa del Fascio,right wing,other wall feet,,,,,,,T37,can't tell,,,
 Town hall and Casa del Fascio,small rear rise left,roof edge,532,32,533,32,532,32,T38,tentative,1.0,0.0,2.0,Above drum,aerial.jpg
 Town hall and Casa del Fascio,small rear rise right,roof edge,556,31,556,30,556,30,T39,tentative,0.0,1.0,2.0,Short lip,aerial.jpg
 Town hall and Casa del Fascio,small rear rise near right,roof edge,579,60,580,61,579,61,T40,tentative,1.0,1.0,2.0,End of pale projection,aerial.jpg
+Via Querini facing low rows,street left canopy far end,front lip,569,464.5,568,464,568.5,464,Q01,tentative,1.0,0.5,1.5,Bright tip before the narrow dark band. Replaces L34,aerial.jpg
+Via Querini facing low rows,street left canopy middle,front lip,606,546,605,546,605,546,Q02,read,1.0,0.0,1.5,At row 546 where white meets black,aerial.jpg
+Via Querini facing low rows,street left canopy near end,front lip,611,628,611.5,628.5,610.5,628,Q03,tentative,1.0,0.5,1.5,Light corner before dark notch. Replaces L33,aerial.jpg
+Via Querini facing low rows,street left far short end,rear junction,543,471,544,472,543,472,Q04,tentative,1.0,1.0,2.0,White band against palm,aerial.jpg
+Via Querini facing low rows,street left near short end,rear junction,584,630,585,629,584,629,Q05,tentative,1.0,1.0,2.0,Next to end of diagonal,aerial.jpg
+Via Querini facing low rows,street left middle,outer limit of shade,621,546,619,546,619.5,546,Q06,tentative,2.0,0.0,2.0,At row 546 on street,aerial.jpg
+Via Querini facing low rows,street left near end,outer limit of shade,629,642,629,643,629,643,Q07,tentative,0.0,1.0,1.5,Tip at road. Replaces L32,aerial.jpg
+Via Querini facing low rows,street left front,underside and wall feet,,,,,,,Q08,can't tell,,,,Merged in dark band,aerial.jpg
+Via Querini facing low rows,street right canopy far end,front lip,617,434,614,435,613,435,Q09,tentative,4.0,1.0,4.0,Light spur near first dark gap. Corner uncertain. End partly hidden,aerial.jpg
+Via Querini facing low rows,street right canopy middle,front lip,677,534,671.5,534,671.75,534,Q10,reject,5.5,0.0,5.5,At row 534 where white meets grey. First read inside pale strip. Light transition at x 672 to 674. Discard triplet,aerial.jpg
+Via Querini facing low rows,street right canopy near end,front lip,682,641,683,642,683,642,Q11,tentative,1.0,1.0,2.0,Light return at steps,aerial.jpg
+Via Querini facing low rows,street right far short end,rear junction,631,423,630,422,631,423,Q12,tentative,1.0,1.0,2.0,Light changes to dark roof,aerial.jpg
+Via Querini facing low rows,street right near short end,rear junction,719,614,717,613,717,613,Q13,tentative,2.0,1.0,2.0,Above steps,aerial.jpg
+Via Querini facing low rows,street right front,underside and wall feet,,,,,,,Q14,can't tell,,,,No separate line at street,aerial.jpg
+Via Querini facing low rows,street right dark roof far end,coping top,664,418,662,418,663,418,Q15,tentative,2.0,0.0,2.0,Thin light rim begins by higher block,aerial.jpg
+Via Querini facing low rows,street right dark roof near end,coping top,756,608,757,608,756,609,Q16,tentative,1.0,1.0,1.5,Thin light rim meets small raised room,aerial.jpg
+Via Querini facing low rows,street right canopy middle at row 540,front lip,673.5,540,674,540,673.5,540,Q17,tentative,0.5,0.0,1.5,At grey to pale change. Replacement for Q10,aerial.jpg
