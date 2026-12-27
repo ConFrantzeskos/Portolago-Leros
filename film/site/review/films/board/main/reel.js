@@ -282,11 +282,11 @@ shot(11, 'august/nine', 20, '1.29 m', '21:10', 'A little oil and a cut lemon',
   'Starting frame. Test the close pass, the bill and the plate at table height.')
 shot(9, 'august/nine', 20, '1.29 m', '21:10', 'The whole court shifts',
   'A table beside ours moves a few inches to make room. We have to move ours too. Let that little negotiation travel all the way round the court.',
-  'Two more chairs dragged over cement. Cut outside on the scrape of the last one.')
-shot(18, 'via/crossing', 36, '1.56 m', '21:30', 'Who has arrived',
+  'Two more chairs dragged over terrazzo. Cut outside on the scrape of the last one.')
+shot(18, 'via/crossing', 36, '1.58 m', '21:30', 'Who has arrived',
   'Wait under the bend of Via Querini. A pram threads between the tables on our right. By the time it reaches the kerb the whole café knows who has arrived.',
-  'A conversation carries on across the road. A scooter waits with its engine running.')
-shot(12, 'via/crossing', 36, '1.56 m', '21:31', 'An upstairs kitchen',
+  'A conversation carries on across the road. A scooter waits out of shot with its engine running.')
+shot(12, 'via/crossing', 36, '1.58 m', '21:31', 'An upstairs kitchen',
   'Follow a pair of headlights round the curve, up over the green cross and onto an open shutter. Stop before we can see into the flat.',
   'The engine cuts out. For half a second we hear somebody washing dishes upstairs.',
   'The street fixes the turn. Headlights, pram and upstairs action need motion tests.')

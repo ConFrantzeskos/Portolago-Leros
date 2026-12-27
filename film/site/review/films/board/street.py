@@ -10,13 +10,24 @@ from shapely.geometry import Polygon
 
 future=sys.argv[1]=='future'
 names=sys.argv[2:]
+fitted='--town' in names
+if fitted:
+    names.remove('--town')
+    import via_fit
+    top=via_fit.pavement(future)
+else:
+    top=lambda x,y:0.
 if future:
     # Remove period signs, and head lettering on the goods, in the contemporary test.
     querini.lettering=lambda *a,**k:None
 street=querini.Street()
 querini.corner(street)
 querini.rows(street)
-querini.west(street)
+if future and fitted:
+    window=via_fit.open_window(street)
+else:
+    window=None
+    querini.west(street)
 querini.east(street)
 querini.fit(street)
 if future:
@@ -24,24 +35,27 @@ if future:
         if o.type=='FONT':o.hide_render=True
 print('Shops',len(street.group.all_objects),flush=True)
 # Carry the two actual kerbs through all the lenses, old and new.
-edge=kit.Body('Two kerbs',s.collection,.006)
-for raw in (streets.CENTRE,streets.SOUTH):
-    foot=Polygon(querini.g(*streets.bend(raw))).buffer(0)
-    edge.slab(foot,-.19,0,'pave')
-    edge.slab(foot.buffer(.10).difference(foot),-.19,-.003,'stone')
-edge.make(dict(pave=m.stone('Limestone','dcceb7','ba9f87',.86),
-               stone=m.paint('Stone','eadfc6')))
-k=life.Kit()
-k.box(-175,175,-180,180,-.4,-.132,m.surface('Road','brushed_concrete_2','827c6e',.55,.57,.002))
-link(k.object('Roadbed'))
+if not fitted:
+    edge=kit.Body('Two kerbs',s.collection,.006)
+    for raw in (streets.CENTRE,streets.SOUTH):
+        foot=Polygon(querini.g(*streets.bend(raw))).buffer(0)
+        edge.slab(foot,-.19,0,'pave')
+        edge.slab(foot.buffer(.10).difference(foot),-.19,-.003,'stone')
+    edge.make(dict(pave=m.stone('Limestone','dcceb7','ba9f87',.86),
+                   stone=m.paint('Stone','eadfc6')))
+    k=life.Kit()
+    k.box(-175,175,-180,180,-.4,-.132,m.surface('Road','brushed_concrete_2','827c6e',.55,.57,.002))
+    link(k.object('Roadbed'))
 if future:
     import future as next_summer
     import vialife
+    if fitted:
+        print('CEMENT',streets.wet(.605),flush=True)
     for o in street.group.all_objects:
         if 'Shop lamp light' in o.name: o.hide_render=True
-    dress.morning(lambda x,y:0.,street.group)
-    era=next_summer.querini(rooms=street.rooms)
-    vialife.build(era,street.rooms)
+    dress.morning(top,street.group)
+    era=next_summer.querini(top=top if fitted else None,rooms=street.rooms)
+    vialife.build(era,street.rooms,top if fitted else None,window)
     next_summer.show(False)
     assert era.hide_render
     next_summer.show(True)
@@ -56,17 +70,23 @@ if future:
         shoot.quality(s,640,18)
     assert s.cycles.device=='CPU' and s.render.threads==3
 else:
-    dress.morning(lambda x,y:0.,street.group)
-for j,o in enumerate(gum.make(3,31,8.2)):
+    dress.morning(top,street.group)
+for j,o in enumerate([] if fitted else gum.make(3,31,8.2)):
     link(o).location=[(-40.9,-3.72,-.03),(-50.4,-6.3,-.06),(-47.6,.3,-.03)][j]
 if future:
     daylight(19.92,day='2026-08-06',skyname='dusk',sun=0)
     nodes=s.world.node_tree.nodes
-    nodes["Background"].inputs[1].default_value *= .045
+    nodes["Background"].inputs[1].default_value *= .028 if fitted else .045
     nodes["Tint"].inputs[7].default_value=(.15,.32,1.,1.)
-    nodes['Seen'].inputs['Value'].default_value*=.21
+    nodes['Seen'].inputs['Value'].default_value*=.365 if fitted else .21
+    if fitted:
+        nodes['Cast'].inputs[7].default_value=(.81,.97,1.,1.)
+        nodes['Seen'].inputs['Saturation'].default_value=.61
 else:
-    daylight(10.6,day='1938-04-21')
+    if '--fine' in names:
+        names.remove('--fine')
+        shoot.quality(s,832,28)
+    daylight(10.6,day='1939-04-06' if fitted else '1938-04-21')
 views={
   'curve':((42.,-.47,1.44),(10.3,1.49,2.06),62.,5.6,-.21),
   'bend':((24.17,.42,1.61),(-8.13,3.35,1.85),43.,4.5,-.23),
@@ -102,4 +122,10 @@ if not future:
         k=shops[key]
         lamp(k@Vector((-.8,1.,2.56)),3.2,.48,(1,.73,.42))
         views[name]=(k@Vector(at), k@Vector(to),lens,f,trim)
+if fitted:
+    # Keep the historical and proposed views on precisely the same mark.
+    crossing=((17.5,1.95,1.43),(-2.6,2.13,2.17),36,4)
+    views['crossing' if future else 'crossing-1939']=(*crossing,-1. if future else -.21,.0,True)
+    print('CROSSING',crossing,'eye over road',1.43-top(17.5,1.95),flush=True)
+assert s.cycles.device=='CPU' and s.render.threads==3
 for name in names: draw(name,*views[name])

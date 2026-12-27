@@ -30,11 +30,10 @@ def proof(src):
                 'white-rungs':(-.30,.75,1.08,-2.0),
             }[name]
             img=develop.develop(rgb,trim=trim,contrast=contrast,colour=colour,warmth=warmth)
-        elif name=='crossing':
-            img=develop.develop(rgb,develop.meter(rgb)-1.32,contrast=1.20,colour=1.05)
         elif kind=='blue':
             # Let the glass keep its colour. Use the same shoulder on the entire negative.
             trim,contrast,tint,colour={
+                'crossing':(-1.47,1.44,-.08,.96),
                 'summer-nine':(-1.62,1.31,-.08,1.01),
                 'summer-enter':(-1.34,1.37,-.10,1.),
                 'summer-from-road':(-1.34,1.37,-.10,1.),

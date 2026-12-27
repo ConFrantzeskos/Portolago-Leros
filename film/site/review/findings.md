@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 190 · When the last scooter cuts its engine
+
+- **What** · [Change the hour at the bend](films/board/via/index.html). Thursday morning in 1939 and an imagined August evening. The same 36 mm lens, 1.58 m above the measured road. [Shot 77](films/board/main/index.html#77) now uses the fitted street.
+- **Sources** · [The shopping street photograph](../archive/querini-900.jpg), [the survey and lamps](films/board/via_fit.py), [the model’s paving](../../../pipeline/vision/streets.py), [the fittings](../../../pipeline/vision/vialife.py). The morning shadow gives the bend back to us at night.
+- **Sheets** · Camera, streets, materials and [light](films/board/via/README.md#for-the-builder). All fourteen inside in the morning, twelve in the evening. 832 × 468, 28 samples, CPU in sequence. Ten pendants under the actual canopies. Three pairs of wheels checked on the road.
+- **Seen by** · Codex at native size against the street photograph. The horizon is gone. Keep the cast kerb, lamp on the road, quieter cross and open upstairs window. The two near scooters still overlap. Offline browser tested at 1440, 820, 390 and 320 including the link to the cut.
+- **Inferred** · The crates, bowl, washing, wet patches, vehicles and businesses. The washing now hangs from the second storey at the bend. The two shop rows have no upstairs.
+- **Needs** · A separate look at the washing as we turn up towards the sound of dishes. Give the headlights a vehicle. The sky gradient and the warmth of the shadows still miss. Both views are boards.
+
 ## 189 · Two more rooms that pass the meter
 
 - **What** · Two new frames passed the date tests. Both go into [the held proofs](pictures/page/held/) with [the stair from 183](pictures/page/held/townhall-stair-1600.jpg). The reader only picks up cleared pictures in the directory above.

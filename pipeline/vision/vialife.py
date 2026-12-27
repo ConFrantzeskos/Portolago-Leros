@@ -77,9 +77,13 @@ def scooter(p,colour):
     k.turned([(0,0),(.066,.002),(.07,.013)],p['pane'],(-.482,0,1.),(1,0,0))
     for j in (-1,1):
         k.tube([(-.34,j*.22,.98),(-.37,j*.26,1.16),(-.382,j*.295,1.19)],.006,p['silver'])
-        k.turned([(0,0),(.042,.011),(.055,.03),(0,.031)],lambda i:black if i<2 else p['silver'],
-                 (-.403,j*.308,1.215),(1,0,0),n=24)
-        k.tube([(.041,j*.082,.209),(.128,j*.167,.007)],.009,black)
+        axis=(.92,-j*.32,.21 if j==1 else .33)
+        hub=(-.403,j*.308,1.215)
+        k.turned([(0,0),(.042,.011),(.055,.03),(.055,.039),(.049,.039),(.048,.032)],black,
+                 hub,axis,n=36)
+        k.turned([(.049,.034),(.033,.037),(0,.039)],p['mirror'],hub,axis,n=36)
+        k.tube([(.041,j*.082,.209),(.128,j*.167,.013)],.012,black)
+        k.box(.076,.149,j*.167-.02,j*.167+.02,0,.013,black,.004)
     k.box(.798,.842,-.089,.089,.591,.652,p['rear'],.015)
     return k.mesh('Scooter at the kerb')
 
@@ -113,12 +117,12 @@ def clothes(p):
     for t in (0.,1.):
         x,y,z=wire(t)
         k.tube([(x,y,z),(x,.89,z-.04)],.014,p['frame'])
-    for j,(start,w,drop) in enumerate([(.07,.53,.87),(.24,.66,.69),(.5,.42,.49),(.66,.81,1.04)]):
+    for j,(start,w,drop) in enumerate([(.041,.63,.61),(.265,.48,.78),(.59,.51,.63),(.753,.73,.98)]):
         def hem(u,v):
             x,_,z=wire(start+u*w/4.24)
             return (x+.06*v*v,.03*cos(17*u+j)+.16*v**2,z-drop*v-.037*sin(pi*u)*v)
         k.grid([[hem(u,v) for v in np.linspace(0,1,11)] for u in np.linspace(0,1,21)],
-               p[['linen','ribbon','bone','cord'][j]])
+               p[['linen','ribbon','linen','cord'][j]])
         for u in (.04,.96):
             x,_,z=hem(u,0)
             k.box(x-.009,x+.009,-.02,.02,z-.055,z+.04,p['wood'],.002)
@@ -151,13 +155,13 @@ def seat_lamps(scene,group):
     bpy.context.view_layer.update()
 
 
-def build(group,rooms):
+def build(group,rooms,top=None,window=None):
     """The loose part of the street, on the local standalone sheet."""
     import future
     p=future.palette()
-    p.update(tyre=M.paint('Rubber','282727',.62),enamel=M.paint('Dairy white','e1decc',.31,.17),
+    p.update(mirror=M.paint('Convex silvered glass','cfdbde',.041,1.),tyre=M.paint('Rubber','282727',.62),enamel=M.paint('Dairy white','e1decc',.31,.17),
              dust=M.paint('Service panel','bfc6be',.34),pane=M.paint('Smoked pane','293643',.099,.35),
-             rear=future.lit('Rear reflector',(.91,.04,.006),.14))
+             rear=M.paint('Red reflector','922116',.207,.26))
     import bpy
     def put(mesh,where,turn=0):
         ob=bpy.data.objects.new(mesh.name,mesh)
@@ -168,12 +172,27 @@ def build(group,rooms):
         data=bpy.data.lights.new('Sidelight','POINT')
         data.energy,data.shadow_soft_size,data.color=w,size,col
         return put(data,where)
-    put(van(p),(-9.74,.52,-.132),.115)
+    def ground(x,y,road=False):
+        return top(x,y) if top is not None else (-.132 if road else 0.)
+    put(van(p),(-9.74,.52,ground(-9.74,.52,True)),.115)
     bulb((-7.87,1.03,1.55),1.65,.085,(1.,.79,.56))
-    for x,y,a,tone in [(13.7,3.16,-.28,'365763'),(11.43,3.45,.22,'d3cbbc'),(-18.26,2.40,.76,'803f32')]:
-        put(scooter(p,tone),(x,y,-.132),a)
-    put(pram(p),(10.42,6.75,.002),1.06)
-    put(clothes(p),(5.48,9.11,.02),-.06)
+    for x,y,a,tone in [(11.68,3.99,-.12,'365763'),(9.36,4.19,.064,'d3cbbc'),(-18.26,3.026,.28,'803f32')]:
+        road=ground(x,y,True)
+        falls=[ground(x+k*cos(a),y+k*sin(a),True) for k in (-.618,.66)]
+        if top:assert all(q<-.11 for q in falls) and ground(x,y+.72)>-.1,(x,falls)
+        ob=put(scooter(p,tone),(x,y,road),a)
+        ob.matrix_world=ob.matrix_world@Matrix.Rotation((falls[0]-falls[1])/1.278,4,'Y')
+        print('PARKED',x,y,round(road,3),[round(v,3) for v in falls],flush=True)
+    put(pram(p),(10.42,6.75,ground(10.42,6.75)),1.06)
+    if window:
+        from math import atan2
+        centre,tangent=window
+        out=Vector((tangent.y,-tangent.x,0))
+        # The brackets land on the upper storey at the bend. Both low rows are single storey.
+        start=centre+out*1.022-tangent*1.91
+        put(clothes(p),(start.x,start.y,-.087),atan2(tangent.y,tangent.x))
+        bulb(centre-out*1.46+Vector((.0,.0,1.17)),9.,.32,(1.,.635,.358))
+        # Only the lamp inside the room lights the linen.
     # One unwatered pot at the far end of the walk, under the lip of the awning.
     pot=life.Kit()
     clay=M.paint('Fired terracotta','a75c40',.75)
@@ -182,7 +201,7 @@ def build(group,rooms):
         a=x*2.44
         pot.tube([(0,0,.29),(.093*cos(a),.093*sin(a),.49),
                   (.159*cos(a),.159*sin(a),.51+.07*sin(3*a))],.004,p['wood'])
-    put(pot.mesh('Last pot under the eaves'),(-9.14,5.58,.002))
+    put(pot.mesh('Last pot under the eaves'),(-9.14,5.58,ground(-9.14,5.58)))
     # Cable sags between four spans of shopfront.
     line=life.Kit()
     line.tube([(-7+19*t,9.18+.22*sin(t*3.8),3.28-.174*abs(sin(t*4*pi)))
@@ -194,23 +213,43 @@ def build(group,rooms):
     # The two pools of white arrive just before the vehicle rounding the bend.
     for j in (-1,1):
         eye=Vector((-27.9,-.34+j*.69,.56))
-        light=bulb(eye,82,.09,(.84,.92,1.))
+        light=bulb(eye,36,.105,(.84,.92,1.))
         light.data.type='SPOT'
         light.data.spot_size,light.data.spot_blend=1.02,.76
         light.rotation_euler=Vector((1.,.25,-.14)).to_track_quat('-Z','Y').to_euler()
     k=life.Kit()
-    # A bowl for water and a ball against the foot of a planter.
+    # A water bowl beside the bench and a ball across the street.
     k.turned([(.102,0),(.11,.004),(.088,.059),(.082,.06),(.074,.015),(0,.015)],p['silver'])
     k.turned([(0,.03),(.079,.03)],p['pane'])
-    put(k.mesh('Bowl for a dog'),(12.42,6.15,.001))
+    put(k.mesh('Bowl for a dog'),(6.82,5.52,ground(6.82,5.52)))
     k=life.Kit()
     k.turned([(.109*sin(t),.109-.109*cos(t)) for t in np.linspace(0,pi,20)],
              lambda j:p['ribbon'] if j in (4,5,14) else p['dust'])
-    put(k.mesh('Football'),(10.4,-1.82,.003))
+    put(k.mesh('Football'),(10.4,-1.82,ground(10.4,-1.82)))
+    # A stack outside the café, just back from the kerb. Slats and handle gaps show against the light.
+    k=life.Kit()
+    for ix in range(5):
+        x=-.29+.119*ix
+        k.box(x,x+.104,-.196,.196,.002,.021,p['wood'],.003)
+    for j in (-1,1):
+        y=.181*j
+        for side in (-1,1):
+            x=side*.268
+            k.box(x-.018,x+.018,y-.016,y+.016,.012,.218,p['wood'],.004)
+        for v in range(3):
+            z=.028+.066*v
+            k.box(-.292,.292,y-.009,y+.009,z,z+.055,p['wood'] if v<2 else p['ribbon'],.003)
+            x=.282*j
+            for lo,hi in ([(-.18,-.075),(.075,.18)] if v==2 else [(-.18,.18)]):
+                k.box(x-.008,x+.008,lo,hi,z,z+.055,p['wood'],.003)
+        k.box(x-.009,x+.009,-.18,.18,.215,.236,p['wood'],.003)
+    empty=k.mesh('Empties for the morning')
+    for level,angle in enumerate([-.127,-.035]):
+        put(empty,(-1.94,5.46,ground(-1.94,5.46)+level*.236),angle)
     put(future.specials(p),(19.38,7.79,.006),-.12)
     for bench in life.bench(1.58):
         group.objects.link(bench)
-        bench.matrix_world=Matrix.Translation((2.2,5.85,0))@Matrix.Rotation(.13,4,'Z')
+        bench.matrix_world=Matrix.Translation((2.2,5.85,ground(2.2,5.85)))@Matrix.Rotation(.13,4,'Z')
     # Fit small additions to the openings themselves. Preserve the baker and barber.
     seen=set()
     for key,home,w,d,h,door,leaf in rooms:

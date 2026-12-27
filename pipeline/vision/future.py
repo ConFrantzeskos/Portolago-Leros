@@ -294,14 +294,14 @@ def querini(matrix=None, top=None, enabled=True, rooms=None):
         bulb(x,y,z,power,.38,col)
 
     # The night chemist. A blade sign projecting into the path, normal along x.
-    cross=lit('Chemist',(.029,1.,.25),2.0)
+    cross=lit('Chemist',(.029,1.,.25),.046)
     k=life.Kit()
     k.box(-.017,.017,-.025,.025,.3,.846,p['frame'])
     for d,mat in [(0.,p['frame']),(.012,cross)]:
         k.box(-.04-d,.04+d,-.103+d,.103-d,-.305+d,.305-d,mat,.006)
         k.box(-.039-d,.039+d,-.305+d,.305-d,-.103+d,.103-d,mat,.006)
     put(k.mesh('Late pharmacy'),-.84,7.89,2.53,absolute=True)
-    bulb(-.8,7.59,2.4,.63,.22,(.13,1,.4))
+    bulb(-.8,7.59,2.4,.315,.22,(.13,1,.4))
 
     # Delivery bicycles. Keep the stands, front-wheel turns and uneven spacing.
     for x,y,a,lady,col in [(5.7,5.9,-.09,True,'854931'),(-11.5,-1.67,.2,False,'295455')]:

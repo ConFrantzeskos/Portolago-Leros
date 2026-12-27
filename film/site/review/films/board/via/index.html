@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Around the bend · Via Querini Stampalia, Lakki</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(15px,4vw,60px);color:#faf8e9;background:#0b1c23;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1000px;margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+header{margin:0 0 20px}
+h1{font:400 clamp(32px,4.6vw,56px)/1.05 Georgia,serif;letter-spacing:-.025em;margin:0 0 .13em}
+small,a{color:#c0cfcd}
+nav{gap:0;max-width:100%;border:1px solid #7c8f91}
+button{font:inherit;text-align:center;flex:1 1 auto;min-height:44px;padding:8px clamp(12px,2vw,22px);border:0;color:inherit;background:none;cursor:pointer}
+button[aria-pressed=true]{color:#13242c;background:#f6ebcc}
+button:focus-visible{outline:3px solid #d9a855;outline-offset:4px}
+.picture{display:grid;cursor:pointer}
+img{grid-area:1/1;width:100%;height:auto;display:block;aspect-ratio:16 / 9}
+img[aria-hidden=true]{visibility:hidden}
+footer{align-items:baseline}
+p{font:400 clamp(18px,2.1vw,23px)/1.43 Georgia,serif;max-width:36em;margin:.9em 0 .6em}
+@media(max-width:740px){nav{margin-top:10px;font-size:14px;width:100%}button{padding-inline:5px}body{padding-block:22px}header{margin-bottom:14px}}
+@media(max-width:355px){button{font-size:13px;padding-inline:3px}}
+</style>
+<main>
+<header>
+<div><h1>Around the bend</h1><small>Via Querini Stampalia · One place on the road</small></div>
+<nav aria-label="Time in the street">
+<button aria-pressed="false">1939 · Morning</button><button aria-pressed="true">A future August · 9:30 pm</button>
+</nav>
+</header>
+<div class="picture">
+<img src="morning.jpg" width="832" height="468" alt="Morning light on the street. The left canopy casts a second curve across the road." aria-hidden="true">
+<img src="crossing.jpg" width="832" height="468" alt="The same street after dark with a van, café tables and a light in the upstairs window." aria-hidden="false">
+</div>
+<footer><p>When the last scooter cuts its engine, we can hear somebody washing dishes upstairs.</p>
+<div><a href="../main/index.html#77">Shot 77</a> &nbsp;·&nbsp; <a href="../august/index.html">The market</a> &nbsp;·&nbsp; <a href="README.md">Camera notes</a></div></footer>
+<small>Tap the picture or use the arrow keys. Both views are studies from the model.</small>
+</main>
+<script>
+const times=[...document.querySelectorAll('button')]
+const pictures=[...document.images]
+let current=1
+function show(i){
+  current=i
+  times.forEach((b,j)=>{
+    b.setAttribute('aria-pressed',String(i===j))
+    pictures[j].setAttribute('aria-hidden',String(i!==j))
+  })
+}
+times.forEach((b,i)=>b.addEventListener('click',()=>show(i)))
+document.querySelector('.picture').addEventListener('click',()=>show((current+1)%times.length))
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  show((current+(e.key==='ArrowLeft'?-1:1)+times.length)%times.length)
+  if(times.includes(document.activeElement))times[current].focus()
+})
+</script>
+</html>
