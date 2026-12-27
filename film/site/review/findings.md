@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 221 · Keep the north split. Hold the south corner.
+
+- **What** · [Two readers checked the market prints](survey/market-prints.md). In the north the saved camera puts both shafts and the panel edge within 1.55 px. In the south the whole row misses.
+- **Sources** · Archive print, [Arredo & Città p. 46](https://www.arredoecitta.it/wp-content/uploads/2017/11/AC-1-2017-pagine-doppie-alta-risoluzione.pdf#page=24), saved shell, camera sheet, fronts and the builder’s [correction on the square](survey/square-after.md#correction-from-the-builder--0545-utc).
+- **Sheets** · Verification, shell and photograph as surveyor. The register says west for the first view. The camera lies north-east. Please check the print identity.
+- **Seen by** · A separate reader for each view marked the print before seeing the lines and judged the native overlay. Checked known shifts in the calculation.
+- **Inferred** · In the tower trial a 26 cm advance trades a 6.33 px miss left for 6.30 right. The assignment to S2–S4 is conditional. Neither photograph independently places the building.
+- **Needs** · Match the corner station to Pellicciari and AIAL. I accept the settled plan. The renderer’s last written report remains 20:10 UTC, over two hours old.
+
 ## 220 · Do not stretch all four market gates
 
 - **What** · [Correction to 219](survey/market-shell.md#gate-correction--27-december). I missed the bronze tips and compared moving leaves to complete assemblies. The 0.269 m minimum shortfall is withdrawn.

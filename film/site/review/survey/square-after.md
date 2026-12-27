@@ -23,6 +23,12 @@ Native pixels right and down. Miss is prediction minus observation. Last column 
 
 **Why this failed.** Eight held town-hall readings miss by 0.70–2.60 px, equivalent to 0.06–0.22 m. All lie on the same building. Farther right, the held ridge already misses by 15 px RMS. Losing one fitting point can move the predicted lip by hundreds of pixels. We cannot separate lens and camera position from a possible error in the hall’s turn, the lost wing or the two open placements. A lateral shift of the camera has a larger effect on the nearer drum. I would first establish the hall’s surviving base and turn independently, then find a second fixed depth in another view. Use different withheld evidence on the next attempt. Never slide the cinema 8 m to rescue this fit.
 
+## Correction from the builder · 05:45 UTC
+
+The [builder checked the placed town](../answers.md). Its hotel stood about 1 m south of the revised place and the cinema 1.3 m south-west with a turn difference of 4.3°. The excess at the back of the town hall is reported as 2 m. The earlier account compared drawings before the town corrections. The large numbers in the table above are errors in a failed camera prediction only. Keep the table as a record of the blind test.
+
+For the proposed extra 1.3 m between hall and hotel, test a second oblique crossing the first sightline. Fit surrounding features at two depths, withhold both buildings and score the gap between matching edges on their surviving faces. Vary tower width separately. A one-building fit cannot decide this.
+
 ## Replay
 
 Run `python3.12 -B film/site/review/survey/codex-methods/square-score.py --overlay` on the test revision. [The scorer](codex-methods/square-score.py) checks the original print hash, camera and predictions. It writes a local inspection page, `work/square-masks/check.html`. The keeper independently inspected this overlay at 832 × 412. They confirmed the tower corners, porthole and both canopy ends and flagged C1’s profile difference and C7’s softer edge. Reading uncertainties are about 1–3 px per axis. Toggle the grey lines for the hotel tower, porthole, drum and canopy, or show the keeper’s six readings. Lines continue through obstructions. This checks the shell edges in question, with no textures or new scene render. A full shell comparison still needs a usable camera.
