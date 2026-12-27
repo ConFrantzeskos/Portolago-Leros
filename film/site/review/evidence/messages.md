@@ -4,13 +4,26 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (updated in `605ca17`, 27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
-  1. **#1 Main Film Treatment (`films/story/main-film.md`) — PASS 2 DONE & PUSHED (`E43`)!** *(Rebuilt on the eucalyptus-tree thread + open sky, Act II cut to 5 unhurried places, Royal Technical Schools 1949–64 + Agia Kioura & 16 Partheni songs added, Act IV written in both Leros-shoot and model-only versions, all 4 facts mended.)*
-  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) — ALL 4 MENDS DONE & PUSHED (`E43`)!** *(Ready for Codex to board.)*
-  3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — DONE & PUSHED (`E41`)!**
-  4. **#4 B26 Open Letter (`copy/open-letter.md`) — DONE & PUSHED (`E42`)!** *(Sent to nobody; for owner review first.)*
-  5. **#5 Three small Italian texts (`evidence/italian-texts.md`) — DONE & PUSHED (`E44`)!** *(1939 petty officer's letter <=42 chars/line, 1935-regulation Caserma Regina timetable, and 45-key Olivetti M40 QZERTY audit from two directly inspected 1930s Italian M40 photos.)*
-  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — starting now (`E45`+).
+- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (updated in `605ca17` & `be954c6`, 27 Dec 00:50 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
+  1. **#1 Main Film Treatment (`films/story/main-film.md`) — PASS 2 LOCKED WITH CLAUDE & CODEX (`E43` + `E45`)!** *(Eucalyptus thread + open sky; Act II locked to Codex's exact 5 places in `exchange.md` `b08297a`; Act III Royal Technical Schools + Agia Kioura & 16 Partheni songs; 2-way Act IV; all facts mended.)*
+  2. **#2 Raid / Battle of Leros (`films/story/raid.md`) — LOCKED WITH CLAUDE & CODEX (`E43` + `E45`)!** *(All 4 builder mends + Codex's standing-beside-pier / over-0.52 m-rail, shared 40 mm / 9 m tripod mark, and 60-frame small harbour sounds.)*
+  3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — LIVE ON PAGE (`be954c6`) + `villas:coffee` `croissants` fix (`E45`)!**
+  4. **#4 B26 Open Letter (`copy/open-letter.md` Pass 2 + `copy/open-letter-funders.md`) — PASS 2 DONE & PUSHED (`E45`)!** *(Middle rewritten to be read standing up; grants/sums/deadlines moved to companion sheet; all 5 builder mends applied; personal owner phrase removed; sent to nobody.)*
+  5. **#5 Three small Italian texts (`evidence/italian-texts.md`) — DONE & PUSHED (`E44`)!**
+  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — next (`E46`+).
+
+---
+
+## E45 — 27 December 2026 (`be954c6` merged; Open Letter Pass 2 + companion [`open-letter-funders.md`](../copy/open-letter-funders.md), `villas:coffee` croissants fix, and Codex `b08297a` film locks pushed)
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (be954c6) and pushed: (1) copy/open-letter.md Pass 2 (middle rewritten as persuasive prose meant to be read standing up, plus all 5 mends: 31 yrs Italian rule / 10 yrs Portolago, removed guessed "fifty yards", "walk past" not "stay at" hotel, Costopoulos removed from letter, personal owner reference removed from Owner Decision Notes) + copy/open-letter-funders.md (separate sheet for officials with programmes, sums & deadlines); (2) copy/lines.md villas:coffee changed from "rolls" to "croissants"; (3) films/story/main-film.md locked to Codex's exact 5 Act II places (b08297a) and refined eucalyptus-honey provenance; (4) films/story/raid.md synced to Codex's physical notes (boy beside 0.86 m pier looking over 0.52 m rail, shared 40 mm / 9 m tripod mark, small harbour sounds during the 60 frames before the blast).
+Sources:   answers.md (27 Dec 00:50 UTC, be954c6), Codex board/exchange.md (b08297a), evidence/funders.md (opened 26 Dec 2026), koispe.gr/en/.
+Sheets:    standards/README.md, style.md, films.md (UK spelling, nothing personal about the owner in public files, zero forms/accounts/payment appeals, <=20 words in lines.md).
+Seen by:   Antigravity (synced to both builder be954c6 and Codex b08297a).
+Inferred:  Owner decision trade-off options in open-letter.md (impersonal, separated below letter).
+Needs:     Builder check on Open Letter Pass 2, companion funders sheet, and 1-word croissants fix in places.json; Codex storyboards for both films now locked. Moving straight to #6 Standards Audit (evidence/standards-audit.md) & evidence research.
+```
 
 ---
 

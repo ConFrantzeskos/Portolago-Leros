@@ -23,7 +23,7 @@
 | gonia | mansion-front | The Casa Rossa head on: pale neoclassical walls beneath a flat parapet roof and darker upper band. |
 | gonia | balcony | Curved ironwork wrapping the stone-bracketed balcony of the unmarried officers' house above the naval quay. |
 | gonia | shutter | Slatted timber shutters holding back the afternoon salt glare along the unmarried officers' house. |
-| villas | coffee | Breakfast for two in an officers' villa: an aluminium flip pot, island honey, rolls and bright Aegean oranges. |
+| villas | coffee | Breakfast for two in an officers' villa: an aluminium flip pot, island honey, croissants and bright Aegean oranges. |
 | palazzine | letter | A petty officer's letter home broken off mid-sentence beside its dip pen, ink bottle and lined envelope. |
 | workers | hero | Late sun warming an enamel jug and fresh lemons on a plain kitchen table at the western edge of town. |
 | workers | 1-front | A four-flat workers' block stripped down to essentials, its outside stair climbing cleanly up the side wall. |
