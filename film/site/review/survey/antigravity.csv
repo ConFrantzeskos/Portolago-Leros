@@ -1,0 +1,60 @@
+layer,object,point,east,north,up,grade,state,source,may be out by
+0,grid,ruler_py_self_test_800m,2680.0,-3850.0,,B,verified,"pipeline/vision/ruler.py test + pyproj (worst mark 0.007 m; PROJ 0.10 mm)",0.01 m
+0,dsm,open_water_self_test_bay_centre,2426.5,-4639.7,0.00,B,checked,"data/island/copernicus/leros-dsm.tif (nearest & bilinear = 0.000 m)",0.10 m
+0,dsm,open_water_self_test_off_seawall,2560.5,-4196.1,0.00,B,checked,"data/island/copernicus/leros-dsm.tif (nearest & bilinear = 0.000 m)",0.10 m
+1,viale_del_re,piazza_roma_corner_w_of_tipo_a1,2652.0,-3700.0,4.78,C,checked,"I.N.C.I.S. Tav. 28 (film/site/archive/officers-plan.jpg, 1:200); XY from ruler.py; DSM=5.28 m (+0.50 m)",2.0 m XY / 0.10 m Z
+1,officers_villa_tipo_a1,ground_floor_p_pav,2668.0,-3705.0,5.38,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +5.38 = P. Pav.); XY from ruler.py; DSM=5.08 m",2.0 m XY / 0.10 m Z
+1,viale_del_re,kerb_between_tipo_a1_and_tipo_b,2659.0,-3726.0,4.10,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +4.10); XY from ruler.py; DSM=5.25 m (+1.15 m)",2.0 m XY / 0.10 m Z
+1,viale_del_re,west_kerb_nw_of_tipo_a,2646.0,-3729.0,4.14,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +4.14); XY from ruler.py; DSM=5.02 m (+0.88 m)",2.0 m XY / 0.10 m Z
+1,officers_villa_tipo_a,ground_floor_p_pav,2636.0,-3752.0,4.59,C,found,"I.N.C.I.S. Tav. 28 (officers-plan.jpg reads +4.59; lower-res Raspollini Fig. 51 reads +4.19); DSM=5.32 m",2.0 m XY / 0.40 m Z
+1,officers_villa_tipo_b,ground_floor_p_pav,2675.0,-3745.0,4.70,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, P. Pav. = +4.70); XY from ruler.py; DSM=7.01 m",2.0 m XY / 0.10 m Z
+1,viale_del_re,junction_via_cav_rodi_se_corner_b,2667.0,-3766.0,3.285,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +3.285); XY from ruler.py; DSM=5.24 m (+1.95 m)",2.0 m XY / 0.10 m Z
+1,viale_del_re,junction_via_cav_rodi_ne_corner_a,2654.0,-3768.0,3.295,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +3.295); XY from ruler.py; DSM=5.05 m (+1.76 m)",2.0 m XY / 0.10 m Z
+1,viale_del_re,sewer_invert_via_cav_rodi_manhole,2661.0,-3772.0,1.28,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, fondo fogna +1.28, pipe D=0.50 m); proves 0.00 = sea level",2.0 m XY / 0.10 m Z
+1,viale_del_re,junction_via_cav_rodi_nw_corner_b1,2670.0,-3777.0,3.185,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +3.185); XY from ruler.py; DSM=4.46 m (+1.28 m)",2.0 m XY / 0.10 m Z
+1,officers_villa_tipo_b1,ground_floor_p_pav,2689.0,-3798.0,3.29,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, P. Pav. = +3.29); XY from ruler.py; DSM=4.47 m",2.0 m XY / 0.10 m Z
+1,viale_del_re,mid_front_kerb_tipo_b1,2676.0,-3800.0,2.69,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +2.69); XY from ruler.py; DSM=4.15 m (+1.46 m)",2.0 m XY / 0.10 m Z
+1,viale_del_re,junction_via_genovesi_se_corner_b1,2683.0,-3823.0,2.32,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +2.32, opposite Market NW); DSM=4.76 m (+2.44 m)",2.0 m XY / 0.10 m Z
+1,viale_del_re,sewer_invert_via_genovesi_manhole,2678.0,-3828.0,0.60,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, fondo fogna +0.60, pipe D=0.50 m seaward); proves 0.00 = sea level",2.0 m XY / 0.10 m Z
+1,via_dei_genovesi,kerb_east_of_tipo_b1,2705.0,-3817.0,2.16,C,checked,"I.N.C.I.S. Tav. 28 (officers-plan.jpg, +2.16, N of Market); DSM=4.63 m (+2.47 m)",2.5 m XY / 0.10 m Z
+1,market,ground_floor_tied_datum,2731.0,-3842.0,2.13,D,found,"market-plan.jpg (July 1934, floor +-0.00 vs N street +0.11) tied to Tav. 28 Via dei Genovesi (+2.16..+2.32); DSM=4.66 m",2.0 m XY / 0.30 m Z
+1,via_dei_veneziani,carriageway_south_of_market,2735.0,-3864.0,1.72,D,found,"market-plan.jpg (STRADA -0.41 below floor, 0.52 m below N street) tied to Tav. 28; DSM=4.71 m",2.0 m XY / 0.35 m Z
+1,sailors_barracks,parade_ground_behind_barracks,2363.0,-4010.0,2.44,C,found,"evidence/drain.md (4 Nov 1935 covered-drain level +2.44 m behind Caserma Marinai)",5.0 m XY / 0.25 m Z
+1,naval_base_quay,gonia_quay_deck,2363.0,-4055.0,1.60,C,found,"evidence/drain.md (naval base quay deck +1.60 m)",5.0 m XY / 0.25 m Z
+2,seawall_lungomare,arc_pt_01_west,2550.0,-3993.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall, 15-pt arc fit R=295.9 m, mean resid 0.60 m)",1.0 m
+2,seawall_lungomare,arc_pt_02,2575.0,-3976.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_03,2600.0,-3962.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 1.9 m seaward)",1.0 m
+2,seawall_lungomare,arc_pt_04,2625.0,-3951.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_05,2650.0,-3942.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 3.9 m seaward)",1.0 m
+2,seawall_lungomare,arc_pt_06_s_of_townhall,2675.0,-3936.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_07_piazza_littoria,2700.0,-3932.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 5.1 m seaward)",1.0 m
+2,seawall_lungomare,arc_pt_08_arc_apex,2725.0,-3931.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_09_s_of_cinema,2750.0,-3933.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 9.7 m seaward at E=2762)",1.0 m
+2,seawall_lungomare,arc_pt_10,2775.0,-3936.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_11_s_of_querini,2800.0,-3941.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 12.5 m seaward at E=2806)",1.0 m
+2,seawall_lungomare,arc_pt_12,2825.0,-3948.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_13_s_of_customs,2850.0,-3958.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 9.7 m seaward at E=2856)",1.0 m
+2,seawall_lungomare,arc_pt_14,2875.0,-3970.0,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall)",1.0 m
+2,seawall_lungomare,arc_pt_15_east,2900.0,-3984.5,,B,checked,"ruler.py Esri imagery (outer top edge of sea wall; OSM lies 9.4 m seaward)",1.0 m
+2,seawall_lungomare,circle_arc_centre_R295.9m,2729.5,-4227.8,,B,checked,"Kasa circle fit to 15 ruler.py sea-wall points (R=295.9 m, max resid 1.22 m; plan-1934.jpg R=337+-14 m)",2.5 m
+2,seawall_corner_bastion,gonia_junction_round_corner,2515.0,-4035.0,,B,checked,"ruler_town.png + plan-1933.jpg + base-plan.jpg (rounded bastion joining naval quay to Lungomare)",3.0 m
+2,jetty_1934_1940,root_opposite_cinema_querini,2756.0,-3934.0,,A,checked,"plan-1934.jpg (x=1320) & aerial.jpg (~1940); 1930s wooden/masonry jetty sat ~49 m E of today's concrete pier",5.0 m
+2,jetty_modern,concrete_pier_root_today,2707.0,-3932.0,,B,checked,"ruler_centre.png (modern pier off Viale del Re; NOT present in 1934-1940)",1.0 m
+3,lungomare_duce,planned_width_16m_and_measured_cinema,2759.0,-3928.0,,C,verified,"Raspollini (2020) Fig. 4 (LARGH. m. 16.00); ruler_core_10m.png Cinema drum to sea wall = 13.5 m (Querini = 19.0 m)",1.0 m
+3,via_dei_veneziani,planned_width_11m_and_market_axes,2731.0,-3865.0,,C,verified,"Raspollini (2020) Fig. 4 (m. 11.00) + market-plan.jpg (42.45 - 31.00 = 11.45 m); ruler_core_10m.png = 11.0 m",0.5 m
+3,viale_del_re,planned_width_16m_between_villas,2660.0,-3767.0,,C,verified,"Raspollini (2020) Fig. 4 (LARGH. m. 16.00); Tav. 28 kerb-to-kerb matches ~13 m between kerbs / ~16 m block-to-block",1.0 m
+4,market,court_centre,2731.0,-3842.0,2.13,B,verified,"ruler_core_10m.png (36.90 x 31.00 m on market-plan.jpg; MS footprint missed circular ring)",1.0 m XY / 0.30 m Z
+4,market,sw_clock_tower_corner,2709.0,-3861.0,,B,checked,"ruler_core_10m.png (tower height conflict: 19.50 m Raspollini p. 40 vs 20.30 m KAAF)",1.0 m
+4,albergo_roma,sw_tower_corner,2707.0,-3894.0,,B,checked,"ruler_core_10m.png + MS#2895 (tower 8.50 m sq on M&P p. 251)",1.0 m
+4,albergo_roma,nw_corner_on_via_veneziani,2702.0,-3871.0,,B,checked,"ruler_core_10m.png + MS#2895",1.0 m
+4,cinema_teatro_roma,north_wall_centre,2750.0,-3878.0,,B,checked,"ruler_core_10m.png + MS#2895 (hall width 15.00 m on M&P p. 251; 5 exits built vs 3 drawn)",1.0 m
+4,cinema_teatro_roma,south_drum_tip,2758.0,-3921.0,,B,checked,"ruler_core_10m.png (13.5 m N of sea wall outer edge; 18.8 m on plan-1934.jpg)",1.0 m
+4,town_hall,surviving_se_corner_on_viale_re,2689.0,-3903.0,,B,checked,"ruler_core_10m.png (parapet 9.60 m & drum 13.00 m on GAK sheets C-D)",1.0 m
+4,town_hall,lost_seaward_wing_approx_s_edge,2675.0,-3924.0,,A,found,"aerial.jpg (~1940) + paved terrace on ruler_core_10m.png (16.75 m on sheet D vs ~18.75 m built)",2.5 m
+4,via_querini_south_block,south_curved_facade_mid,2815.0,-3927.0,,B,checked,"ruler_core_10m.png (19.0 m N of sea wall; AIAL mostra_razion.-18.jpg 1:200)",1.0 m
+4,customs_house_portolago,centre_footprint,2872.0,-3942.0,,B,checked,"ruler_town.png (8.00 m H on M&P p. 253; NOTE archive dogana-plan.jpg is Agia Marina not Portolago)",1.5 m
+4,primary_school_nursery,ring_court_centre,2940.0,-3975.0,,B,checked,"ruler_town.png + MS#6352 (62.75 x 34.80 m on Nov 1934 sheets; 62 x 34 m Raspollini p. 60)",1.5 m
+4,church_san_francesco,nave_centre,2845.0,-3775.0,,B,checked,"ruler_town.png (16.00 m section vs ~12.50 m foundation conflict in Raspollini pp. 38-40)",1.5 m
+4,sailors_barracks,centre_along_quay,2363.2,-4035.5,,B,verified,"MS#3721 + ruler_town.png + FEK D 433 (25 May 2023) 61.25 x 15.07 m",1.0 m
+4,naval_hospital,courtyard_centre,2224.4,-3715.2,,B,checked,"MS#283 + base-plan.jpg (court 34.0 x 28.0 m on M&P pp. 257, 288)",1.5 m
+4,caserma_regina,front_block_centre,2523.5,-3667.2,,B,checked,"MS#3308 + ruler_town.png (67.50 x 14.00 m on M&P pp. 243-244)",1.5 m
