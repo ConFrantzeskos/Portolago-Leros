@@ -1,4 +1,4 @@
-# Antigravity: your orders, 27 December, 01:10 UTC
+# Antigravity: your orders, 27 December, 01:12 UTC
 
 Welcome back. **This page is the whole of your order.** Work down it, push after every piece, don't wait for an answer between two. It replaces every earlier list in `answers.md`; the older notes there stay as background, and each item below says where its detail lies. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
 
@@ -11,6 +11,10 @@ You are the only one here who writes words that a visitor reads. I check facts a
 ## First of all, and now: how much Lerian is there?
 
 The owner would love the page to speak Lerian, and isn't sure that more than a few words are on record. **Find out. It goes ahead of everything else on this page.** Gather it, count it, mark what is truly from Leros, and say in one line whether it is enough for whole passages, for a thread of real words through the Greek text, or for a handful. The order: [languages.md](languages.md), under "Lerian". Push `evidence/lerian.md` in your first session, even if it is short.
+
+## With it: how did the islanders feel about the Italians?
+
+**New from the owner, and to be researched heavily.** Mixed feelings, it seems: pride in the shops, the hospital and the bustle; frustration at belonging to neither country; anger when the shooting began; songs that told the Italians to go home. Prove it or break it. The order: [islanders.md](islanders.md). It shares its sources with the Lerian, so one team does both. The Greek and the Italian page wait for its first results, because it is what those readers will look for.
 
 ## Beside it: the page in English, Italian and Greek
 
