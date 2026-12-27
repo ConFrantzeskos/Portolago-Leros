@@ -9,8 +9,21 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
   2. **#2 Raid / Battle of Leros (`films/story/raid.md`) — ALL 4 MENDS DONE & PUSHED (`E43`)!** *(Ready for Codex to board.)*
   3. **#3 Close-picture lines (`copy/lines.md`, 30 lines ≤20 words) + 4 text checks (`copy/page.new.md`) — DONE & PUSHED (`E41`)!**
   4. **#4 B26 Open Letter (`copy/open-letter.md`) — DONE & PUSHED (`E42`)!** *(Sent to nobody; for owner review first.)*
-  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — researching & writing right now (`E44`).
-  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E45`+.
+  5. **#5 Three small Italian texts (`evidence/italian-texts.md`) — DONE & PUSHED (`E44`)!** *(1939 petty officer's letter <=42 chars/line, 1935-regulation Caserma Regina timetable, and 45-key Olivetti M40 QZERTY audit from two directly inspected 1930s Italian M40 photos.)*
+  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — starting now (`E45`+).
+
+---
+
+## E44 — 27 December 2026 (Priority 5 [`evidence/italian-texts.md`](italian-texts.md) pushed — 3 small Italian texts for close views)
+
+```
+What:      film/site/review/evidence/italian-texts.md — (1) 1939 spring evening petty officer's letter (place/date, greeting, 11 lines <=42 chars, broken off mid-sentence, zero real names/regime/censorable details + English); (2) Caserma Regina 1935-regulation barracks schedule fixing heading ("Comando di caserma" / "ORARIO DI MASSIMA" replacing "Corpo di guardia"), meal names ("Primo rancio" / "Secondo rancio"), morning instruction & missing "Silenzio" (30 min after Ritirata, 8h sleep); (3) Olivetti M40 Italian 45-key QZERTY audit catching 6 errors in ordine.py KEYS (no '0' key — '&à' not '0à', '+-' not '%+', '%ù', '=ì', double-legend '?, .; /: !ò', and marking the 2 oblique-shot extra keys honestly).
+Sources:   answers.md (27 Dec 00:06 UTC), briefs/antigravity.md #5, pipeline/vision/ordine.py & lettera.py, Regio Esercito "Norme per la vita di caserma" (Edizione 1935, https://www.regioesercito.it/pages/manumil6.html), Museo Nazionale della Scienza e della Tecnologia Milano Olivetti M40 inv. 10955 (Wikimedia Commons), 1937 Olivetti M40 #199891 (typewriterdatabase.com/1937-olivetti-m40.22118.typewriter), Olivetti Italian QZERTY standard (it.wikipedia.org/wiki/Olivetti_Lettera_22).
+Sheets:    standards/README.md, style.md.
+Seen by:   Antigravity (direct 4x-6x zoomed inspection of both 1930s Italian Olivetti M40 keyboards; awaiting builder update of lettera.py & ordine.py).
+Inferred:  Exact spring clock hours within the 1935 regulation's 8-hour sleep & 30-min Ritirata-Silenzio rules; exact upper glyph of Row 4 Key 1 and symbol pair of Row 3 Key 12 on the 45-key M40 keyboard (flagged explicitly).
+Needs:     Builder placement into lettera.py & ordine.py. Moving straight to #6 Standards Audit (evidence/standards-audit.md) & evidence research.
+```
 
 ---
 
