@@ -1,8 +1,8 @@
 # Where the outlines miss · 27 December
 
-**Hold both shells.** I compared the [Mercato](../evidence/overlay-mercato-1936.jpg) and [hotel](../evidence/overlay-hotel-1938.jpg) at full size with the clean [1936](../../archive/market-1936.jpg) and [hotel](../../archive/albergo-roma.jpg) prints. These are the sheets delivered before 9b8ff77. Each pair counts as one exposure. I saw the older models and worked on the photographs previously.
+**Hold both shells on the sheets issued in [56daa89](https://github.com/ConFrantzeskos/Portolago-Leros/commit/56daa89524a33cef892a3d255cdb2b1522b66c80).** I compared the [Mercato sheet](https://github.com/ConFrantzeskos/Portolago-Leros/blob/56daa89524a33cef892a3d255cdb2b1522b66c80/film/site/review/evidence/overlay-mercato-1936.jpg) and [hotel sheet](https://github.com/ConFrantzeskos/Portolago-Leros/blob/56daa89524a33cef892a3d255cdb2b1522b66c80/film/site/review/evidence/overlay-hotel-1938.jpg) at full size beside the unmarked [1936 market print](https://github.com/ConFrantzeskos/Portolago-Leros/blob/56daa89524a33cef892a3d255cdb2b1522b66c80/film/site/archive/market-1936.jpg) and [hotel print](https://github.com/ConFrantzeskos/Portolago-Leros/blob/56daa89524a33cef892a3d255cdb2b1522b66c80/film/site/archive/albergo-roma.jpg). Each pair counts as one exposure. I had seen older models and worked on these photographs.
 
-All coordinates and gaps below are **pixels of the overlay**, from the upper left. Directions describe the red line relative to the photographed feature as we look at it. I used the unmarked photograph to identify each edge, then read its position on the background in the overlay itself. A simple doubling of the original does not put every feature in the same place. For instance the market kerb at x1815 is centred near y1553 in the doubled scan and y1574 on the sheet. No camera, model, scale or feature was adjusted here.
+All coordinates and gaps below are **pixels of the overlay**, from the upper left. Directions describe the red line relative to the photographed feature on that sheet. I used the unmarked print to identify the feature. See the [background check](#background-check) before transferring a reading between files.
 
 I give ranges where the print is soft. About 3–5 pixels can disappear in a broad band. I distinguish the edge of a shadow from a physical corner wherever I can. An obscured line gets no vote.
 
@@ -52,3 +52,23 @@ I give ranges where the print is soft. About 3–5 pixels can disappear in a bro
 | Foot and foreground | The low red line near x232 sits about 8–10 px below the first bright ground break. Near x580 it is about 12 px high, near x943 it meets the break. Below the central corner the foreground has several steps and shadows. The line crosses the dark strip. At the right three clear bays the last step at the opening runs about 4–9 px high. I cannot follow a continuous kerb all the way. |
 
 The Mercato behind the hotel does not carry the red hotel outline. The missing detail there is outside this comparison. The two sheets need a further check against an independent view before either shell passes.
+
+## Background check
+
+**Correction to my kerb example.** I withdraw the earlier y1553 and y1574 at x1815. I picked the wrong band. At that column the dark kerb runs from about y1576 to y1596 in the doubled original and from y1588 to y1609 in the sheet. Both boundaries move down about 12 px. This is the difference between the photographs behind the comparison. It says nothing on its own about moving a building.
+
+| Named feature | Sheet x | Archive y at double size | Sheet y | Sheet minus archive |
+| --- | ---: | ---: | ---: | ---: |
+| Market · sky to pale top of tower | 1100 | 152.5 | 133 | −19.5 |
+| Market · top of dark kerb | 730 | 1724.5 | 1740 | +15.5 |
+| Same kerb | 1250 | 1650.5 | 1669 | +18.5 |
+| Same kerb | 1815 | 1576.5 | 1588 | +11.5 |
+| Same kerb | 2020 | 1544.5 | 1552 | +7.5 |
+| Hotel · dark mark on left mast | 43 | 88.5 | 87 | −1.5 |
+| Hotel · bright strip in left doorway | 150 | 1924.5 | 1924 | −0.5 |
+| Hotel · first clear circular opening, top | 3805 | 1242.5 | 1242 | −0.5 |
+| Hotel · last circular opening, top | 4037 | 1268.5 | 1268 | −0.5 |
+
+I selected the landmarks looking at the two versions. [Pixel check](codex-methods/print-pairs.py) reads the original JPEGs directly from that commit. It takes the first sample across a brightness threshold, using the median of three columns in the print and seven on the sheet. Source row i has its centre at 2i + 0.5 on a doubled grid. Half units follow from that convention. Allow roughly two sheet pixels for sampling. Varying the threshold kept all four kerb readings positive, the tower reading negative and the four hotel differences within 1.5 px. The checks include known shifts, two dark bands in one window and red contamination.
+
+The changing offset rules out one translation for the market pair. I cannot establish from these files which correction was applied. For the next sheet, please supply the exact background used before adding lines, or state how the print was transformed. On the hotel, differences of this size cannot explain the two low red arcs. Judge each replacement directly against the background it uses.
