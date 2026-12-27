@@ -16,7 +16,7 @@ Curved shops by sea,court projection,wall feet,,,,,,,L14,can't tell,,,,Roof belo
 Curved shops by sea,bend left extreme,outer roof lip,215,600,215,597,215,600,L15,tentative,0.0,3.0,3.0,Long side rolls into bend,aerial.jpg
 Curved shops by sea,bend over broad opening,roof lip,247,648.5,248,649,247,649,L16,read,1.0,0.5,1.5,Where dark surface begins,aerial.jpg
 Curved shops by sea,front joint left,coping top,406.5,685.5,406,685,406.5,685.5,L17,read,0.5,0.5,1.0,Curved strip reaches straight block,aerial.jpg
-Curved shops by sea,front joint left,underside,407.5,690,407,689,407,690,L18,read,0.5,1.0,1.0,Dark line against white front,aerial.jpg
+Curved shops by sea,front joint left,lower limit of rim or shade,407.5,690,407,689,407,690,L18,tentative,0.5,1.0,1.0,Dark line against white front. Underside cannot be separated reliably from shade,aerial.jpg
 Curved shops by sea,front right,coping top,561,686,559,686,559.5,686,L19,tentative,2.0,0.0,2.0,White outer corner above dark band,aerial.jpg
 Curved shops by sea,front right,bottom of dark band,560.5,704.5,561,705,560,705,L20,read,1.0,0.5,1.5,Broad strip above end window,aerial.jpg
 Curved shops by sea,front right,wall foot,562,766,564,766,562,766,L21,tentative,2.0,0.0,2.0,At pavement beside dark side,aerial.jpg
@@ -44,12 +44,12 @@ Upper shops,upper long wing first division,top of lip,868,367.5,869,368,868,367,
 Upper shops,upper long wing second division outer,coping top,904,425,905,425.5,905,425.5,U12,read,1.0,0.5,1.0,Outer white T,aerial.jpg
 Upper shops,upper long wing second division inner,coping top,853,432,853,433,852,433,U13,read,1.0,1.0,1.5,Inside white T,aerial.jpg
 Upper shops,upper long wing third division outer,coping top,940,483,940,484,941,483,U14,read,1.0,1.0,1.5,Wide band outer,aerial.jpg
-Upper shops,upper long wing third division inner,coping top,870.5,491,870,492,871,492,U15,read,1.0,1.0,1.5,Inner end wide band,aerial.jpg
-Upper shops,upper long wing last division outer,coping top,986,555.5,985,555,986,555,U16,read,1.0,0.5,1.5,White strip outer,aerial.jpg
+Upper shops,upper long wing third division inner,coping top,870.5,491,870,492,871,492,U15,tentative,1.0,1.0,1.5,Inner end wide band. Pale junction. Corner position uncertain,aerial.jpg
+Upper shops,upper long wing last division outer,coping top,986,555.5,985,555,986,555,U16,tentative,1.0,0.5,1.5,White strip outer. Pale junction. Corner position uncertain,aerial.jpg
 Upper shops,upper long wing last division inner,coping top,910,562,909,562,910,562,U17,read,1.0,0.0,1.0,Left turn at white wall,aerial.jpg
 Upper shops,upper long wing,wall feet,,,,,,,U18,can't tell,,,,Roofs overlap on left. Street side in deep shade,aerial.jpg
 Upper shops,upper court tower rear left,roof edge,746,354,747,354,746,355,U19,tentative,1.0,1.0,2.0,Projects beside row of windows,aerial.jpg
-Upper shops,upper court tower front left,roof edge,760,380,759,379,759,380,U20,read,1.0,1.0,1.0,Above pale wall,aerial.jpg
+Upper shops,upper court tower front left,roof edge,760,380,759,379,759,380,U20,tentative,1.0,1.0,1.0,Above pale wall. Pale junction. Corner position uncertain,aerial.jpg
 Upper shops,upper court tower front right,roof edge,798,379,797,379,798,379,U21,read,1.0,0.0,1.5,At shaded return,aerial.jpg
 Upper shops,upper court tower front left,visible base,760,441,761,440,761,439,U22,tentative,1.0,2.0,2.0,Possible lower deck,aerial.jpg
 Upper shops,upper court tower,wall feet,,,,,,,U23,can't tell,,,,At least one lower roof in front,aerial.jpg
@@ -60,10 +60,10 @@ Upper shops,upper front raised block near right,coping top,803,636.5,803,637,804
 Upper shops,upper front raised block near right,foot on roof,804,661,805,660,805,660,U28,read,1.0,1.0,1.5,End next to low parapet,aerial.jpg
 Upper shops,upper front left return,roof junction,697,632,698,633,697,633,U29,tentative,1.0,1.0,2.0,Against pale curved strip,aerial.jpg
 Upper shops,upper front left corner,coping top,678,690,679,690,678,690,U30,read,1.0,0.0,1.0,Bright point,aerial.jpg
-Upper shops,upper front left corner,underside,677.5,694,679,694,678,693.5,U31,read,1.5,0.5,1.5,Dark border below,aerial.jpg
+Upper shops,upper front left corner,lower limit of rim or shade,677.5,694,679,694,678,693.5,U31,tentative,1.5,0.5,1.5,Dark border below. Underside cannot be separated reliably from shade,aerial.jpg
 Upper shops,upper front left corner,wall foot,,,,,,,U32,can't tell,,,,Awning obscures corner,aerial.jpg
 Upper shops,upper front right seam,coping top,932,697,931,696.5,932,696,U33,read,1.0,1.0,1.0,Straight meets curve,aerial.jpg
-Upper shops,upper front right seam,underside,933,701,932,700.5,932,700.5,U34,read,1.0,0.5,1.0,Line under lip,aerial.jpg
+Upper shops,upper front right seam,lower limit of rim or shade,933,701,932,700.5,932,700.5,U34,tentative,1.0,0.5,1.0,Line under lip. Underside cannot be separated reliably from shade,aerial.jpg
 Upper shops,upper front right seam,visible plinth,944,772,942,771,944,771,U35,tentative,2.0,1.0,2.0,At paving below white pier. Offset uncertain,aerial.jpg
 Upper shops,upper curved corner,rightmost roof lip,1042,648,1042.5,649,1042.5,648,U36,tentative,0.5,1.0,2.0,Outside bend,aerial.jpg
 Upper shops,upper curved corner,rightmost canopy lip,1053,692,1054,691,1053,690,U37,tentative,1.0,2.0,2.0,Bright limit against shadow,aerial.jpg
@@ -95,7 +95,7 @@ Bank and post office block,far roof left back,coping top,957,319,956,320,957,319
 Bank and post office block,far roof right back,coping top,1067,291.5,1066,290.5,1066.5,291,B02,read,1.0,1.0,1.0,White apex,aerial.jpg
 Bank and post office block,far roof left shoulder,coping top,950,330,949,331,949.5,330,B03,read,1.0,1.0,1.5,End of small diagonal,aerial.jpg
 Bank and post office block,far roof left front,coping top,972,361,970,359.5,971,360,B04,tentative,2.0,1.5,2.0,At white lip,aerial.jpg
-Bank and post office block,far roof left front,underside,973,364,971.5,363,972,363,B05,read,1.5,1.0,1.5,Dark edge,aerial.jpg
+Bank and post office block,far roof left front,lower limit of rim or shade,973,364,971.5,363,972,363,B05,tentative,1.5,1.0,1.5,Dark edge. Underside cannot be separated reliably from shade,aerial.jpg
 Bank and post office block,far roof left front,visible base,974,420,974,419,975,421,B06,tentative,1.0,2.0,2.0,At street. Partly obscured by next block,aerial.jpg
 Bank and post office block,far roof inner front,roof junction,1035,355,1036,353,1036,354,B07,tentative,1.0,2.0,2.0,At raised end,aerial.jpg
 Bank and post office block,far roof right,roof edge,1100,324,1099,325,1099,325,B08,read,1.0,1.0,1.5,Outer rim,aerial.jpg
@@ -118,14 +118,14 @@ Bank and post office block,middle front wing right front,visible base,1172,525,1
 Bank and post office block,middle,other wall feet,,,,,,,B25,can't tell,,,,Occluded,aerial.jpg
 Bank and post office block,near polygon left rear,coping top,1098,547,1098,546,1097,546,B26,tentative,1.0,1.0,2.0,White start against pale wall,aerial.jpg
 Bank and post office block,near polygon left front,coping top,1136,601,1135,600,1137,601,B27,tentative,2.0,1.0,2.0,Outer turn,aerial.jpg
-Bank and post office block,near polygon left front,underside,1137,606,1136,605,1137,605,B28,read,1.0,1.0,1.0,Dark under white,aerial.jpg
+Bank and post office block,near polygon left front,lower limit of rim or shade,1137,606,1136,605,1137,605,B28,tentative,1.0,1.0,1.0,Dark under white. Underside cannot be separated reliably from shade,aerial.jpg
 Bank and post office block,near polygon left front,visible wall foot,1134,674,1136,673,1135,674,B29,tentative,2.0,1.0,2.0,White pier. Setback unclear,aerial.jpg
 Bank and post office block,near polygon front bend,coping top,1237,619,1235,618.5,1236,619.25,B30,tentative,2.0,0.75,2.0,Low point,aerial.jpg
 Bank and post office block,near polygon front bend,underside,1238,624,1236,623,1236,623.25,B31,tentative,2.0,1.0,2.0,Dark band,aerial.jpg
 Bank and post office block,near polygon front bend,lower overhang,1235,670,1236,670,1237,670,B32,tentative,2.0,0.0,2.0,Shadow above white base,aerial.jpg
 Bank and post office block,near polygon front bend,wall foot,1231,695,1231,694,1231,694,B33,tentative,0.0,1.0,2.0,Soft corner above street,aerial.jpg
 Bank and post office block,near polygon right,coping top,1330,574,1329,573,1330,573.5,B34,read,1.0,1.0,1.0,White apex against trees,aerial.jpg
-Bank and post office block,near polygon right,underside,1331,578,1330,578,1330,577,B35,read,1.0,1.0,1.0,Thin line,aerial.jpg
+Bank and post office block,near polygon right,lower limit of rim or shade,1331,578,1330,578,1330,577,B35,tentative,1.0,1.0,1.0,Thin line. Underside cannot be separated reliably from shade,aerial.jpg
 Bank and post office block,near polygon right,wall foot,1326,644,1325,645,1325,645,B36,read,1.0,1.0,1.5,At path,aerial.jpg
 Bank and post office block,near polygon right rear,coping top,1268,547,1269,547,1268,547,B37,read,1.0,0.0,1.5,Outer obtuse turn,aerial.jpg
 Bank and post office block,near polygon rear,wall feet,,,,,,,B38,can't tell,,,,Behind roof,aerial.jpg
@@ -138,15 +138,15 @@ Casa del Balilla,high block front left,roof edge,439,857.5,440,858,440,858,D03,r
 Casa del Balilla,high block front right,roof edge,639,861,639,862,640,862.5,D04,read,1.0,1.5,1.5,Start of shaded right wall,aerial.jpg
 Casa del Balilla,high block,wall feet,,,,,,,D05,can't tell,,,,Hidden by lower roofs,aerial.jpg
 Casa del Balilla,low left rear,roof junction,441,897,443,900,442,899,D06,tentative,2.0,3.0,3.0,Wall meets lower roof,aerial.jpg
-Casa del Balilla,low left rear right,roof junction,578.5,899,577,900,578,899.5,D07,read,1.5,1.0,1.5,Top end of narrow projecting strip,aerial.jpg
+Casa del Balilla,low left rear right,roof junction,578.5,899,577,900,578,899.5,D07,tentative,1.5,1.0,1.5,Top end of narrow projecting strip. Pale junction. Corner position uncertain,aerial.jpg
 Casa del Balilla,low left front left,coping top,433.5,931,434,930,434.75,929.75,D08,read,1.25,1.25,1.25,White lip above front,aerial.jpg
 Casa del Balilla,low left front left,wall foot,442,986,441,985,441.5,986,D09,tentative,1.0,1.0,2.0,At bright paving,aerial.jpg
-Casa del Balilla,low left front right,coping top,570.5,932.5,570,933,569,933,D10,read,1.5,0.5,1.5,Lower end of narrow strip,aerial.jpg
+Casa del Balilla,low left front right,coping top,570.5,932.5,570,933,569,933,D10,tentative,1.5,0.5,1.5,Lower end of narrow strip. Pale junction. Corner position uncertain,aerial.jpg
 Casa del Balilla,low left front right,wall foot,570,988,571,989,571,989,D11,tentative,1.0,1.0,2.0,Beside left open bay,aerial.jpg
-Casa del Balilla,porch left,top of front lip,571,945.5,572,946.5,572,946.5,D12,read,1.0,1.0,1.0,Thin band above first opening,aerial.jpg
+Casa del Balilla,porch left,top of front lip,571,945.5,572,946.5,572,946.5,D12,tentative,1.0,1.0,1.0,Thin band above first opening. Pale junction. Corner position uncertain,aerial.jpg
 Casa del Balilla,porch left,underside,572,950,574,950,574,949.5,D13,tentative,2.0,0.5,2.0,Top of dark opening,aerial.jpg
 Casa del Balilla,porch left,pier foot,577,985,575,984,576,984,D14,tentative,2.0,1.0,2.0,At platform top,aerial.jpg
-Casa del Balilla,porch right,top of front lip,708,946,706,947,708,946.5,D15,tentative,2.0,1.0,2.0,End above outer pier,aerial.jpg
+Casa del Balilla,porch right,top of front lip,708,946,706,947,708,946.5,D15,tentative,2.0,1.0,2.0,End above outer pier. Pale junction. Corner position uncertain,aerial.jpg
 Casa del Balilla,porch right,underside,707,950.5,704.5,951,706,950.5,D16,tentative,2.5,0.5,2.5,Top of dark opening,aerial.jpg
 Casa del Balilla,porch right,pier foot,705,987,704,985,704,984.5,D17,tentative,1.0,2.5,2.5,Top of platform,aerial.jpg
 Casa del Balilla,porch right,bottom of step,708,990.5,707,991,708,990.5,D18,read,1.0,0.5,1.0,Dark line below pier,aerial.jpg

@@ -2,16 +2,25 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
-## 248 · Aerial correction, use this table in place of 245
+## 249 · Town hall behind the palm, replacement for 246
+
+- **What** · [Town hall from the square](survey/square-hall-codex.csv) replaces the withdrawn table. The 80 clearer points, 57 tentative and 37 unreadable all belong to the left side of this view. A covers the lost wing, B the arcade, D the drum and high return.
+- **Sources** · [Square](../archive/square.jpg), 832 × 412. Pixel centre (0,0) is top left. x increases rightward, y downward. Three readings per visible point using magnified crops, grids and native grey values. Spreads are ranges on each axis. Allowances are estimates in pixels.
+- **Sheets** · Verification and layers. I checked the building against the [earlier identifications](survey/square-points.csv), each section at full size, overlapping readings at both joins and nine light transitions. A location check rejected the withdrawn table. I removed five duplicate marks.
+- **Seen by** · I saw the prior measurements during the identity check. Three fresh readers each measured one section without those values, any model or overlays. They knew the building identification and general standards. Each section has one reader, all share one photograph.
+- **Inferred** · At column 282 the dark coping band spans about y 196 to 198.5. D13 and D23 sample the wall on row 217. The right edge fades into the return. D20 is the projecting rim. Fronds hide the left slot sill. The base stripe may be a step.
+- **Needs** · Keep 246 out of all comparisons. On the [aerial](survey/aerial40-codex.csv) I downgraded 12 more marks after checking pale junctions and ambiguous shade. Use the current 77 clearer readings for comparison only. 119 are tentative, 24 blank and Q10 rejected. No shell passes here.
+
+## 248 · Aerial correction, use the final grades in 249
 
 - **What** · [Corrected aerial](survey/aerial40-codex.csv). Discard T23–30 of 245. The projecting roof is the hotel tower in front of the hall. I also removed the ambiguous doorway and its base group. T31–40 remain tentative. L26–31 are on the two-storey frontage.
 - **Sources** · All readings use [the aerial](../archive/aerial.jpg). For identification after 245 I checked the [building labels](survey/square-points.csv) and the [street photograph](../archive/querini.jpg). The facing low rows run up the curved street between the taller blocks.
 - **Sheets** · Verification and layers. Same coordinates as 245. On the left low row use Q01, Q02 and Q03 for the pale front edge. Q06 and Q07 are the outer limits of shade. At row 546 these two features are about 14 px apart.
 - **Seen by** · I read the additional points at two grid scales and in a local loupe or native brightness values. Previous work on the same print was known. The new readings replace L32–34 without duplicating them.
 - **Inferred** · Across the street Q09, Q17 and Q11 are tentative. I rejected Q10 because I first read inside the light surface. No separate underside or wall foot is secure on either low row here.
-- **Needs** · Use the 89 clearer readings for comparison. The 107 tentative marks need identification, 24 are blank and one is rejected. Please check the wing boundary at the hotel before using any right wing point.
+- **Needs** · Use the grades in 249 after the pixel check. Please check the wing boundary at the hotel before using any right wing point.
 
-## 247 · Withdraw 246 in full
+## 247 · Withdraw 246 in full, replacement at 249
 
 - **What** · Do not use any row of the square return in 74f74da. I mistook the foreground cinema and hotel for the town hall. I withdraw the whole table.
 - **Sources** · [Square](../archive/square.jpg) and the building labels in [the older survey](survey/square-points.csv).

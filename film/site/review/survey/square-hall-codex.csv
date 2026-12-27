@@ -1,0 +1,175 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Town hall and Casa del Fascio,Wing left end,Coping top,,,,,,,A01,can't tell,,,,Roof continues out of the left frame.,square.jpg
+Town hall and Casa del Fascio,Wing left end,Coping underside,,,,,,,A02,can't tell,,,,Roof continues out of the left frame.,square.jpg
+Town hall and Casa del Fascio,Wing left end,Wall foot,,,,,,,A03,can't tell,,,,True left corner lies beyond the photograph.,square.jpg
+Town hall and Casa del Fascio,Left frame cut,Coping top,,,,,,,A04,can't tell,,,,Light band merges with sky. An initial estimate of 219.5 did not repeat.,square.jpg
+Town hall and Casa del Fascio,Left frame cut,Coping underside,0,223.5,0,223,0,223,A05,tentative,0.0,0.5,1.5,Lower edge of dark band at crop. Underside and shade blend.,square.jpg
+Town hall and Casa del Fascio,First turn,Coping top,149.5,231,149.5,231.5,149.5,231,A06,read,0.0,0.5,1.0,Bright strip against hillside at the first change of face.,square.jpg
+Town hall and Casa del Fascio,First turn,Wall foot,,,,,,,A08,can't tell,,,,Car covers the foot of the joint.,square.jpg
+Town hall and Casa del Fascio,First turn,Edge of coping shadow,,,,,,,A09,can't tell,,,,No separate shadow edge clear beneath the dark band.,square.jpg
+Town hall and Casa del Fascio,Upper surround,Top left,28.5,236.5,28.5,237.5,28.5,237,A10,tentative,0.0,1.0,1.5,Centre of fine outline round three slits.,square.jpg
+Town hall and Casa del Fascio,Upper surround,Top right,82.5,240.5,82,241.5,82,241,A11,tentative,0.5,1.0,1.5,Centre of fine outline round three slits.,square.jpg
+Town hall and Casa del Fascio,Upper surround,Low end left,27.5,273,27.5,272,27.5,271.5,A12,tentative,0.0,1.5,1.5,Left upright fades above the storey band.,square.jpg
+Town hall and Casa del Fascio,Upper surround,Low end right,81.5,275.5,81.5,275,81.5,274.5,A13,tentative,0.0,1.0,1.5,Right upright fades above the storey band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 1,Head left,32.5,240.5,32,241,32.25,241,A14,read,0.5,0.5,0.75,Dark opening inside the shared surround.,square.jpg
+Town hall and Casa del Fascio,Upper slit 1,Head right,41.5,241.5,41,241.5,41.5,241.5,A15,read,0.5,0.0,1.0,Dark opening where the right side begins to taper.,square.jpg
+Town hall and Casa del Fascio,Upper slit 1,Sill left,31.5,272,31.5,272,31.5,272,A16,read,0.0,0.0,0.75,Bottom of opening above the band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 1,Sill right,38.5,272.5,38.5,272.25,38.5,272,A17,read,0.0,0.5,0.75,Bottom of opening above the band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 2,Head left,49.5,242,50,242.5,50,242,A18,read,0.5,0.5,1.0,Middle dark opening inside the surround.,square.jpg
+Town hall and Casa del Fascio,Upper slit 2,Head right,61.5,242.5,61.25,243,61.5,243,A19,read,0.25,0.5,0.75,Middle dark opening at the right taper.,square.jpg
+Town hall and Casa del Fascio,Upper slit 2,Sill left,49.25,273,49.5,273,49.5,273,A20,read,0.25,0.0,1.0,Little pale gap between opening and storey band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 2,Sill right,57.5,273.5,58,273.5,58,273.5,A21,read,0.5,0.0,0.75,Bottom of opening above the band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 3,Head left,68.5,243.5,69,243.5,69,243.5,A22,read,0.5,0.0,1.0,Third dark opening inside the surround.,square.jpg
+Town hall and Casa del Fascio,Upper slit 3,Head right,77.5,243.5,78,244,78,244,A23,read,0.5,0.5,1.0,Third dark opening at the right taper.,square.jpg
+Town hall and Casa del Fascio,Upper slit 3,Sill left,67.5,273,68,273.25,68,273,A24,read,0.5,0.25,0.75,Bottom of opening above the band.,square.jpg
+Town hall and Casa del Fascio,Upper slit 3,Sill right,74.5,273.5,74.75,273.75,74.5,273.5,A25,read,0.25,0.25,0.75,Bottom of opening above the band.,square.jpg
+Town hall and Casa del Fascio,Upper oval,Top of dark opening,114.5,242,114,242,114,242,A26,read,0.5,0.0,0.75,Highest dark rim. Oval leans to the right at its top.,square.jpg
+Town hall and Casa del Fascio,Upper oval,Bottom of dark opening,112.5,252.5,112.5,252.5,112.5,252.5,A27,read,0.0,0.0,0.75,Lowest dark rim. Fainter arc below excluded.,square.jpg
+Town hall and Casa del Fascio,Below oval,Head left,101.5,262.5,101.75,263,101.5,263,A28,read,0.25,0.5,0.75,Top of horizontal dark opening below the oval.,square.jpg
+Town hall and Casa del Fascio,Below oval,Head right,124.5,263.5,124.75,264,124.5,264,A29,read,0.25,0.5,0.75,Right end of horizontal opening at head.,square.jpg
+Town hall and Casa del Fascio,Below oval,Sill left,101.5,275.5,101.5,275.5,101.5,275.5,A30,read,0.0,0.0,0.75,Sill above pale gap and storey band.,square.jpg
+Town hall and Casa del Fascio,Below oval,Sill right,122.5,276.5,123,276.5,123,276.5,A31,read,0.5,0.0,0.75,Sill at the inset right side.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1,Head left,,,,,,,A32,can't tell,,,,Left jamb beyond the frame.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1,Head right,13,292.5,12.75,293.25,13,293,A33,read,0.25,0.75,1.0,Head meets sloping edge of dark bay.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1,Lower edge left,,,,,,,A34,can't tell,,,,Left jamb beyond the frame.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1,Lower edge right,6.5,333.5,6.5,333.5,6.5,333.5,A35,read,0.0,0.0,1.0,Bottom of dark bay beside the first light pier.,square.jpg
+Town hall and Casa del Fascio,Lower bay 2,Head left,30.5,294,31,294.5,31,294.5,A36,read,0.5,0.5,1.0,Head beside the first light pier.,square.jpg
+Town hall and Casa del Fascio,Lower bay 2,Head right,74.5,296,74,296.25,74,296,A37,read,0.5,0.25,0.75,Head at the outer end of the slope.,square.jpg
+Town hall and Casa del Fascio,Lower bay 2,Lower edge left,29.5,334.5,30.25,334.5,30,334.5,A38,read,0.75,0.0,1.0,Bottom of dark bay. No separate sill lip resolved.,square.jpg
+Town hall and Casa del Fascio,Lower bay 2,Lower edge right,68.5,334.5,68,334.75,68,335,A39,read,0.5,0.5,1.0,Bottom of dark bay beside the next pier.,square.jpg
+Town hall and Casa del Fascio,Lower bay 3,Head left,90.5,296.5,91.25,297.25,91,297,A40,read,0.75,0.75,1.0,Head at the last full pier before the car.,square.jpg
+Town hall and Casa del Fascio,Lower bay 3,Head right,131.5,299,132,299,132,299,A41,read,0.5,0.0,0.75,Head at the outer end of the slope above the car.,square.jpg
+Town hall and Casa del Fascio,Lower bay 3,Lower edge left,90.5,335,91,335,90.5,334.5,A42,read,0.5,0.5,1.0,Bottom of dark bay clear left of the car.,square.jpg
+Town hall and Casa del Fascio,Lower bay 3,Lower edge right,,,,,,,A43,can't tell,,,,Car hides that corner.,square.jpg
+Town hall and Casa del Fascio,Below pier 1,Wall foot,19,337,20,336,19.5,336.5,A44,tentative,1.0,1.0,2.0,Faint band below first light pier. Step and foot may blend.,square.jpg
+Town hall and Casa del Fascio,Below pier 2,Wall foot,81,337.5,80,337,80.5,337.5,A45,tentative,1.0,0.5,2.0,Faint band below second light pier. Step and foot may blend.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1 at frame cut,Head at left crop,0,292,0,292,0,292,A46,read,0.0,0.0,0.75,Head at crop only. No jamb here.,square.jpg
+Town hall and Casa del Fascio,Lower bay 1 at frame cut,Lower edge at left crop,,,,,,,A47,can't tell,,,,Dark foreground shape crosses lower edge at crop.,square.jpg
+Town hall and Casa del Fascio,Upper wall at left wing joint,upper edge of dark band,151,234.5,150,233.5,150,233.5,B02,tentative,1.0,1.0,1.5,Pale stripe ends over joint. Coping underside uncertain.,square.jpg
+Town hall and Casa del Fascio,Upper wall at left wing joint,lower edge of dark band,151,237,150,236.5,150.5,236.5,B03,tentative,1.0,0.5,1.5,Shade fades into wall. The adjacent reader also picked this boundary. A separate shadow edge is unclear.,square.jpg
+Town hall and Casa del Fascio,Upper wall at left turn under drum,coping top against hill,216.5,227.5,217.5,227.5,217,227.5,B04,read,1.0,0.0,1.5,High bend over transition to bright face,square.jpg
+Town hall and Casa del Fascio,Upper wall at left turn under drum,coping underside at top of dark band,216.5,229.5,217.5,229.5,217,229.5,B05,read,1.0,0.0,1.5,Thin light strip over dark return,square.jpg
+Town hall and Casa del Fascio,Upper wall at left turn under drum,lower edge of shade,216,231.5,217,231.5,217,231.5,B06,tentative,1.0,0.0,1.5,Band tapers at change of face,square.jpg
+Town hall and Casa del Fascio,Upper wall at right turn under drum,coping top,,,,,,,B07,can't tell,,,,Pale face blends with pale background above dark band,square.jpg
+Town hall and Casa del Fascio,Upper wall at right turn under drum,upper edge of dark band,328,233.5,327.5,233.5,328,233,B08,tentative,0.5,0.5,1.0,Likely coping underside above vertical change of tone,square.jpg
+Town hall and Casa del Fascio,Upper wall at right turn under drum,lower edge of shade,328,237,328,237.5,328,237.5,B09,tentative,0.0,0.5,1.5,Dark wedge fades on shaded face,square.jpg
+Town hall and Casa del Fascio,Upper wall below high dark patch at x 353,coping top,,,,,,,B10,can't tell,,,,White on white,square.jpg
+Town hall and Casa del Fascio,Upper wall below high dark patch at x 353,upper edge of dark band,353,232.5,353,232.5,353,232.5,B11,tentative,0.0,0.0,1.0,Likely coping underside at high part of strip,square.jpg
+Town hall and Casa del Fascio,Upper wall below high dark patch at x 353,lower edge of dark band,353,235,353,234.5,353,235,B12,tentative,0.0,0.5,1.0,No separate shadow edge,square.jpg
+Town hall and Casa del Fascio,Upper wall at right end beside hotel,coping top,,,,,,,B13,can't tell,,,,Upright and pale surfaces merge,square.jpg
+Town hall and Casa del Fascio,Upper wall at right end beside hotel,upper edge of dark band,374,234,373.5,233.5,373,233.5,B14,tentative,1.0,0.5,1.5,Possible coping underside where dark line meets upright,square.jpg
+Town hall and Casa del Fascio,Upper wall at right end beside hotel,lower edge of dark band,374,236,373,236,373,236,B15,tentative,1.0,0.0,1.5,Below upright at same end,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at left joint,upper limit of dark strip,148,280,147.5,280,148,279.5,B16,read,0.5,0.5,1.0,Dark strip begins left of shaded upper face,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at left joint,lower limit of dark strip,149,283,148.5,282.5,148.5,282.5,B17,read,0.5,0.5,1.0,Lower edge at bright pier,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at x 216,upper limit of dark strip,216,279.5,216,279.5,216,279.5,B18,read,0.0,0.0,1.0,Station below left turn,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at x 216,lower limit of dark strip,216,282.5,216,282.5,216,282.5,B19,read,0.0,0.0,1.0,Station below left turn,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at x 328,upper limit of dark strip,328,281.5,328,281.5,328,281.5,B20,tentative,0.0,0.0,1.5,Short gap between palm leaves,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at x 328,lower limit of dark strip,328,284.5,328,284.5,328,284.5,B21,tentative,0.0,0.0,1.0,Short gap over white pier,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at right end,upper limit of dark strip,374,284.5,373.5,285,374,284.5,B22,tentative,0.5,0.5,1.5,Strip meets deep shadow by hotel,square.jpg
+Town hall and Casa del Fascio,Arcade ledge at right end,lower limit of dark strip,,,,,,,B23,can't tell,,,,Dark return merges with adjacent shadow,square.jpg
+Town hall and Casa del Fascio,Wall foot at x 216,upper edge of base stripe,216,344,216,344,216,344,B25,tentative,0.0,0.0,1.5,Low contrast stripe may be a step,square.jpg
+Town hall and Casa del Fascio,Wall foot below right turn,wall to paving,,,,,,,B26,can't tell,,,,Vehicle across base,square.jpg
+Town hall and Casa del Fascio,Wall foot at right end,upright meets base stripe,377,346.5,378,346,378,346,B27,tentative,1.0,0.5,2.0,Upright fades into pale area near ground,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,head left,167,265,167,264.5,167,264.5,B28,read,0.0,0.5,1.0,Dark aperture inside thin raised border,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,head right,198,264.5,198,264,197.5,264,B29,read,0.5,0.5,1.0,Inside edge below upper trim,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,sill left,170,278.5,170,278.5,170,278.5,B30,tentative,0.0,0.0,1.5,Aperture fades into ledge,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,sill right,197.5,278,197.5,278,197,277.5,B31,tentative,0.5,0.5,1.0,Narrow pale gap to ledge,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,outer trim top left,164,261,165,260.5,164.5,260.5,B32,tentative,1.0,0.5,1.5,Faint upper edge of projecting strip,square.jpg
+Town hall and Casa del Fascio,Upper broad opening left of palm,outer trim top right,200,260,200.5,260,200.5,260,B33,tentative,0.5,0.0,1.5,Faint strip turns down at right,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm,head left,,,,,,,B34,can't tell,,,,Frond crosses upper end,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm,head right,,,,,,,B35,can't tell,,,,Frond crosses upper end,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm,sill left,,,,,,,B36,can't tell,,,,Leaves cover lower end,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm,sill right,,,,,,,B37,can't tell,,,,Leaves cover lower end,square.jpg
+Town hall and Casa del Fascio,Arcade 1 from left joint,head left,155.5,299.5,155,299.5,155,299.5,B38,read,0.5,0.0,0.75,Dark opening starts at flared head,square.jpg
+Town hall and Casa del Fascio,Arcade 1 from left joint,head right,175.5,299.5,175.5,299.5,175.5,299.5,B39,read,0.0,0.0,0.75,Dark opening meets narrow pier,square.jpg
+Town hall and Casa del Fascio,Arcade 1 from left joint,sill left,161,337,162,336.5,162,336.5,B40,tentative,1.0,0.5,1.5,Rounded transition above pale strip,square.jpg
+Town hall and Casa del Fascio,Arcade 1 from left joint,sill right,173.5,337,172.5,336.75,172.5,337,B41,tentative,1.0,0.25,1.5,Rounded transition above pale strip,square.jpg
+Town hall and Casa del Fascio,Arcade 2 from left joint,head left,185,299.5,185.25,299.5,185.5,299.5,B42,read,0.5,0.0,0.75,Flared head,square.jpg
+Town hall and Casa del Fascio,Arcade 2 from left joint,head right,205.5,299.5,206,299.75,206,299.5,B43,read,0.5,0.25,0.75,Dark opening meets white pier,square.jpg
+Town hall and Casa del Fascio,Arcade 2 from left joint,sill left,190,338,190.5,337.75,190.5,337.5,B44,read,0.5,0.5,1.0,Lower limit above pale strip,square.jpg
+Town hall and Casa del Fascio,Arcade 2 from left joint,sill right,202.5,338,203.5,338,203.5,338,B45,tentative,1.0,0.0,1.5,Soft lower corner,square.jpg
+Town hall and Casa del Fascio,Arcade 3 from left joint,head left,216,300,216,300,216,300,B46,read,0.0,0.0,0.75,Visible short section before frond,square.jpg
+Town hall and Casa del Fascio,Arcade 3 from left joint,head right,,,,,,,B47,can't tell,,,,Palm crosses right end of head,square.jpg
+Town hall and Casa del Fascio,Arcade 3 from left joint,sill left,221.5,338.5,221.5,338.5,221.5,338.5,B48,read,0.0,0.0,1.0,Visible short section beside figure,square.jpg
+Town hall and Casa del Fascio,Arcade 3 from left joint,sill right,,,,,,,B49,can't tell,,,,Figure covers lower corner,square.jpg
+Town hall and Casa del Fascio,Arcade 4 beneath palm trunk,head left,261.5,300.5,260.75,300.5,261,300.5,B50,read,0.75,0.0,1.0,Short stretch between leaves,square.jpg
+Town hall and Casa del Fascio,Arcade 4 beneath palm trunk,head right,303.5,301.5,304,301.75,304,301.5,B51,read,0.5,0.25,0.75,Open stretch right of trunk,square.jpg
+Town hall and Casa del Fascio,Arcade 4 beneath palm trunk,sill left,262,340,262,340.25,262,340,B52,read,0.0,0.25,1.0,Lower limit above narrow bright strip,square.jpg
+Town hall and Casa del Fascio,Arcade 4 beneath palm trunk,sill right,302.5,341.5,302,341.75,302,341.5,B53,read,0.5,0.25,1.0,Lower limit above narrow bright strip,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at right end,head left,,,,,,,B54,can't tell,,,,Palm frond runs into top corner,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at right end,head right,368,304.5,368,304.25,368,304.5,B55,read,0.0,0.25,0.75,Bright pier beyond dark opening,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at right end,sill left,,,,,,,B56,can't tell,,,,Car covers lower corner,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at right end,sill right,362,342,361.5,342.5,361.5,342.5,B57,read,0.5,0.5,1.0,Lower limit above bright strip,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at x 345,head,345,303,345,303,345,303,B58,read,0.0,0.0,0.75,Clear of frond,square.jpg
+Town hall and Casa del Fascio,Arcade 3 at y 312,right jamb,237.75,312,237.5,312,238,312,B59,read,0.5,0.0,0.75,Visible below frond,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at y 320,left jamb,333.5,320,333,320,333,320,B60,read,0.5,0.0,1.0,Visible above car,square.jpg
+Town hall and Casa del Fascio,Wall foot at x 176,upper edge of base stripe,176,345,176,344,176,344.5,B61,tentative,0.0,1.0,2.0,Faint stripe below first pier may be step,square.jpg
+Town hall and Casa del Fascio,Wall foot at x 262,upper edge of base stripe,262,345,262,344.5,262,344.5,B62,tentative,0.0,0.5,1.0,Distinct stripe under left end of wide opening,square.jpg
+Town hall and Casa del Fascio,Wall foot at x 302,upper edge of base stripe,302,346,302,345.5,302,345.5,B63,tentative,0.0,0.5,1.5,Stripe under right end of wide opening,square.jpg
+Town hall and Casa del Fascio,Wall foot at x 362,upper edge of base stripe,362,346.5,362,346,362,346.5,B64,tentative,0.0,0.5,1.5,Stripe below rightmost sill,square.jpg
+Town hall and Casa del Fascio,Arcade 3 at x 225,head,225,300,225,300,225,300,B65,read,0.0,0.0,0.75,Short exposed stretch left of frond,square.jpg
+Town hall and Casa del Fascio,Arcade 3 at x 225,sill,225,339,225,339,225,339,B66,read,0.0,0.0,0.75,Short exposed stretch left of figure,square.jpg
+Town hall and Casa del Fascio,Arcade 5 at x 351,sill,351,342.5,351,342.5,351,342.5,B67,read,0.0,0.0,0.75,Clear of car,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm at y 266,left limit,245,266,245,266,245,266,B68,tentative,0.0,0.0,1.0,Possible jamb between fronds,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical left of palm at y 266,right limit,252,266,252,266,252,266,B69,tentative,0.0,0.0,1.0,Possible jamb in short clear gap,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical right of palm,head left,,,,,,,B70,can't tell,,,,Leaf overlaps top,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical right of palm,head right,341,259,340.5,258.5,340.5,258.5,B71,tentative,0.5,0.5,1.5,Possible narrow opening behind leaves,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical right of palm,sill left,,,,,,,B72,can't tell,,,,Diagonal leaf obscures lower corner,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical right of palm,sill right,341,276,341,276,340.5,276,B73,tentative,0.5,0.0,1.0,Dark vertical ends in bright gap above ledge,square.jpg
+Town hall and Casa del Fascio,Upper dark vertical right of palm at x 339,sill,339,276.5,339,276,339,276.5,B74,tentative,0.0,0.5,1.0,Brief gap above diagonal leaf,square.jpg
+Town hall and Casa del Fascio,Upper dark patch just right of palm at x 315,lower limit,315,276.5,315,276.5,315,276.5,B75,tentative,0.0,0.0,1.5,Possible sill visible through leaves,square.jpg
+Town hall and Casa del Fascio,Upper dark patch just right of palm,head left,,,,,,,B76,can't tell,,,,Leaves mask upper edge,square.jpg
+Town hall and Casa del Fascio,Upper dark patch just right of palm,head right,,,,,,,B77,can't tell,,,,Leaves mask upper edge,square.jpg
+Town hall and Casa del Fascio,Upper dark patch just right of palm,sill left,,,,,,,B78,can't tell,,,,Cannot separate jamb from leaf,square.jpg
+Town hall and Casa del Fascio,Upper dark patch just right of palm,sill right,,,,,,,B79,can't tell,,,,Cannot separate jamb from leaf,square.jpg
+Town hall and Casa del Fascio,Upper wall behind palm crown,opening heads and sills,,,,,,,B80,can't tell,,,,Opening count and boundaries concealed,square.jpg
+Town hall and Casa del Fascio,Flagstaff tip,highest point,,,,,,,D01,can't tell,,,,A faint streak above the dark mark dies into sky grain.,square.jpg
+Town hall and Casa del Fascio,Flagstaff dark mark,upper edge,296.5,165.5,296.5,165.75,296.5,165.5,D02,read,0.0,0.25,1.0,The shaft may continue higher.,square.jpg
+Town hall and Casa del Fascio,Flagstaff dark mark,lower edge,297,176,297.25,176,297,176,D03,read,0.25,0.0,1.0,The thin shaft continues below the mark.,square.jpg
+Town hall and Casa del Fascio,Flagstaff above coping,shaft centre at row 184,297,184,297,184,297,184,D04,tentative,0.0,0.0,1.5,The narrow grey streak is faint.,square.jpg
+Town hall and Casa del Fascio,Flagstaff at drum,top of dark coping band at shaft,297,195.5,297,195.75,297,196,D05,tentative,0.0,0.5,1.0,The shaft fades where the band starts. Its fixing is hidden.,square.jpg
+Town hall and Casa del Fascio,Drum below flagstaff,lower edge of dark coping band at column 297,297,198.5,297,198.5,297,198.5,D06,read,0.0,0.0,0.75,Dark band against white wall.,square.jpg
+Town hall and Casa del Fascio,Drum crown,coping top at column 282,282,195.5,282,195.75,282,196,D07,read,0.0,0.5,0.75,A clear high point on the broad crest. No unique summit shows.,square.jpg
+Town hall and Casa del Fascio,Drum crown,coping underside at column 282,282,198.5,282,198.5,282,198.5,D08,read,0.0,0.0,0.75,Dark band against white wall.,square.jpg
+Town hall and Casa del Fascio,Drum over left slot,coping top at column 266,266,195.5,266,196.5,266,196.5,D09,tentative,0.0,1.0,1.5,A small dark spot touches the upper edge.,square.jpg
+Town hall and Casa del Fascio,Drum over left slot,coping underside at column 266,266,199.5,266,199.5,266,199.5,D10,read,0.0,0.0,1.0,Lower edge clearer than the top.,square.jpg
+Town hall and Casa del Fascio,Drum left end,outer turn of coping,,,,,,,D11,can't tell,,,,The dark rim merges into the hill.,square.jpg
+Town hall and Casa del Fascio,Drum left high,wall edge at row 206,255,206,255.5,206,255.5,206,D12,tentative,0.5,0.0,1.5,The rim and hill meet above it. This is the light wall boundary.,square.jpg
+Town hall and Casa del Fascio,Drum left,wall edge at row 217,253.5,217,253,217,253,217,D13,read,0.5,0.0,0.75,White face against the dark hill.,square.jpg
+Town hall and Casa del Fascio,Drum left low,visible limit above pale band,252.5,228,252.5,228,252.5,228,D14,tentative,0.0,0.0,1.0,The wall and the lower roof merge below this point.,square.jpg
+Town hall and Casa del Fascio,Drum left foot,bottom of wall,,,,,,,D15,can't tell,,,,White roof in front hides the contact.,square.jpg
+Town hall and Casa del Fascio,Drum over right slot,coping top at column 331,331,198.5,331,198.25,331,198.5,D16,read,0.0,0.25,0.75,Sky meets dark rim.,square.jpg
+Town hall and Casa del Fascio,Drum over right slot,coping underside at column 331,331,201.5,331,201.25,331,201,D17,read,0.0,0.5,0.75,Dark band against pale wall.,square.jpg
+Town hall and Casa del Fascio,Drum right turn,coping top at column 352,352,201,352,201,352,201,D18,read,0.0,0.0,1.0,Dark band against sky.,square.jpg
+Town hall and Casa del Fascio,Drum right turn,lower edge of dark band at column 352,352,206,352,206.5,352,206,D19,tentative,0.0,0.5,1.5,The band thickens here. Shade may darken the wall below the lip.,square.jpg
+Town hall and Casa del Fascio,Drum rightmost lip,outer edge at row 203,355.5,203,355.5,203,355.5,203,D20,read,0.0,0.0,0.75,The lip stands beyond the pale wall.,square.jpg
+Town hall and Casa del Fascio,Drum rightmost lip,underside at outermost end,,,,,,,D21,can't tell,,,,The dark end turns down into shade. No separate bottom corner shows.,square.jpg
+Town hall and Casa del Fascio,Drum right high,wall edge at row 208,354.5,208,354.5,208,354.5,208,D22,tentative,0.0,0.0,1.0,A short edge remains between rim and lower return.,square.jpg
+Town hall and Casa del Fascio,Drum right,wall edge at row 217,354.5,217,353.5,217,353.5,217,D23,tentative,1.0,0.0,1.5,Only a slight change between two pale faces.,square.jpg
+Town hall and Casa del Fascio,Drum right low and dark patch on return,left edge of patch at row 228,353.5,228,354.25,228,354,228,D24,tentative,0.75,0.0,1.0,The patch may end at the drum. Its left boundary is visible.,square.jpg
+Town hall and Casa del Fascio,Drum right foot,bottom of wall,,,,,,,D25,can't tell,,,,The pale wall meets the lower roof without a separate foot.,square.jpg
+Town hall and Casa del Fascio,Small mark above left rim,upper edge,267,193,267,193,267,193,D26,tentative,0.0,0.0,1.5,No clear separation from the rim at its base. Identity uncertain.,square.jpg
+Town hall and Casa del Fascio,Small mark above right rim,upper edge,351,193.5,351,193.25,351,193,D27,tentative,0.0,0.5,1.0,A faint streak continues down to the rim. Identity uncertain.,square.jpg
+Town hall and Casa del Fascio,Drum left slot,head at rounded top,265,206.5,265,206.25,265,206.25,D28,read,0.0,0.25,0.75,Dark opening against white wall.,square.jpg
+Town hall and Casa del Fascio,Drum left slot,left edge at row 214,262.5,214,263,214,263.25,214,D29,read,0.75,0.0,1.0,The side narrows below the head.,square.jpg
+Town hall and Casa del Fascio,Drum left slot,right edge at row 214,268,214,268.5,214,268.5,214,D30,read,0.5,0.0,0.75,Dark edge against white wall.,square.jpg
+Town hall and Casa del Fascio,Drum left slot,last clear dark centre before palm,266,225,266,224.5,266,225,D31,tentative,0.0,0.5,1.5,The slot runs into a frond below this point.,square.jpg
+Town hall and Casa del Fascio,Drum left slot,sill,,,,,,,D32,can't tell,,,,A palm frond covers the lower end.,square.jpg
+Town hall and Casa del Fascio,Drum oculus,head at column 296,296,206.5,296,206.25,296,206.5,D33,read,0.0,0.25,0.75,Upper edge of round dark opening.,square.jpg
+Town hall and Casa del Fascio,Drum oculus,sill at column 296,296,215,296,215,296,215,D34,read,0.0,0.0,0.75,Lower edge of round dark opening.,square.jpg
+Town hall and Casa del Fascio,Drum oculus,left edge at row 211,291,211,290.75,211,290.5,211,D35,read,0.5,0.0,0.75,Dark opening against pale wall.,square.jpg
+Town hall and Casa del Fascio,Drum oculus,right edge at row 211,301,211,301,211,301,211,D36,read,0.0,0.0,0.75,Dark opening against pale wall.,square.jpg
+Town hall and Casa del Fascio,Drum right slot,head at rounded top,330,208.5,330.5,208,330.5,208,D37,read,0.5,0.5,0.75,Upper edge of dark opening.,square.jpg
+Town hall and Casa del Fascio,Drum right slot,sill at column 331,331,225.5,331,226,331,226,D38,read,0.0,0.5,0.75,Pale wall separates the sill from the roof below.,square.jpg
+Town hall and Casa del Fascio,Drum right slot,left edge at row 214,326.5,214,326,214,326.25,214,D39,read,0.5,0.0,0.75,The side narrows below the head.,square.jpg
+Town hall and Casa del Fascio,Drum right slot,right edge at row 214,335.5,214,335,214,335,214,D40,read,0.5,0.0,0.75,Dark edge against white wall.,square.jpg
+Town hall and Casa del Fascio,High return at drum,coping top at first visible end,354,209.5,354.5,209.5,354,209.5,D41,tentative,0.5,0.0,1.0,The return emerges from behind the drum.,square.jpg
+Town hall and Casa del Fascio,High return at drum,coping underside at first visible end,354,212,354.5,212,354,212,D42,tentative,0.5,0.0,1.0,The band ends against the pale drum.,square.jpg
+Town hall and Casa del Fascio,High return far right,coping top at outer turn,371,211.5,371.5,211.5,371,211.5,D43,read,0.5,0.0,1.0,The dark band stops just short of the taller building.,square.jpg
+Town hall and Casa del Fascio,High return far right,coping underside at outer turn,371,214.5,371.5,214,371,214,D44,read,0.5,0.5,1.0,The lower edge turns against a pale strip.,square.jpg
+Town hall and Casa del Fascio,High return dark patch,possible head at column 359,359,226.5,359,226.5,359,226.5,D45,tentative,0.0,0.0,1.5,The patch slants down to the right. It may be shade.,square.jpg
+Town hall and Casa del Fascio,High return dark patch,possible sill at column 359,359,230.5,359,230.5,359,230.5,D46,tentative,0.0,0.0,1.5,A narrow pale gap separates it from the lower roof.,square.jpg
+Town hall and Casa del Fascio,High return dark patch,right edge at row 228,363.5,228,363.75,228,363.75,228,D47,tentative,0.25,0.0,1.0,Clear edge of an uncertain feature.,square.jpg
+Town hall and Casa del Fascio,High return far right strip,top of dark strip,373,220,373,220,373,220,D48,tentative,0.0,0.0,1.5,The narrow mark could be an opening or shade.,square.jpg
+Town hall and Casa del Fascio,High return far right strip,lower limit of dark strip,372.5,232,372.5,232,372.5,232.5,D49,tentative,0.0,0.5,1.5,The mark fades into the roof band.,square.jpg
+Town hall and Casa del Fascio,High return foot,bottom of wall,,,,,,,D52,can't tell,,,,The near roof covers the base of the upper return.,square.jpg
