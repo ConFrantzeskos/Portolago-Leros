@@ -425,7 +425,7 @@ Decades of post-war alteration have closed in the street bays with modern shopfr
 TODAY: Listed. Its street fronts have long been altered and enclosed, and in 2025 the brick arch beneath the clock tower stood badly cracked and braced by iron clamps, still waiting for restoration.
 
 STORY: A museum for the market
-On 1 May 2019 the Municipality of Leros unveiled a restoration plan prepared by the Athens architectural practice KAAF, with a proposed budget of 2,014,800 euros from a national programme for bringing historic municipal buildings back into use. The scheme envisaged a five-level museum and cultural centre telling the island’s story, complete with a 200-square-metre garden on the second floor and a library and local archive on the third floor of the tower, where the survey team found the 1930s water tank still sitting in place. At the public presentation, the mayor promised the market’s shopkeepers that none of them would be forced out. Work has yet to begin, and the market still waits behind its clamped brick arch at the heart of Lakki while its neighbours along the square return to life one by one.
+On 1 May 2019 the Municipality of Leros unveiled a restoration plan prepared by the Athens architectural practice KAAF, with a proposed budget of 2,014,800 euros from a national programme for bringing historic municipal buildings back into use. The scheme envisaged a five-level museum and cultural centre telling the island’s story, complete with a 200-square-metre garden on the second floor and a library and local archive on the third floor of the tower, where the survey team found the 1930s water tank still sitting in place. At the public presentation, the mayor promised the market’s shopkeepers that none of them would be forced out. Six years later, in 2025, the brick arch beneath the clock tower still stood braced by steel clamps at the heart of Lakki while its neighbours along the square returned to life one by one.
 
 FILM: Past the brick arches beneath the clock tower into the covered walk, then round the sunlit ring of sixteen columns.
 
@@ -546,7 +546,7 @@ FILM: Past the twin flagpoles to the three iron-and-glass doors, along the crisp
 *Gonià · The naval waterfront · Not named in the sources used here · 1920s to 1939*
 Just west of the town, inside the old perimeter wall of the naval base, lies Gonià, where Italian engineers grafted functional military buildings onto older waterside villas. Dominating the shore is the long naval warehouse, the Grande Magazzino, its stepped gable and sloping side buttresses giving it the lean outline of a storehouse built for salt wind and heavy ordnance; though the Greek Ministry of Culture dated it to 1939 when listing it as a monument on 9 August 2023, it already appears wrapped in scaffolding in the garrison parade photograph of November 1935.
 
-Close to the water sits the Casa Rossa, a remodelled Greek neoclassical villa with a flat parapet roof that served as the naval base headquarters, near the base ice works and a house with a stone-bracketed balcony for unmarried officers. Higher up on a terrace overlooking the west quay stands another older villa taken for the base commander, crisp with one tall storey, white corner dressings and an iron railing.
+Close to the water sits the Casa Rossa, a remodelled Greek neoclassical villa with pale walls and a flat parapet roof that served as the naval base headquarters, near the base ice works and a house with a stone-bracketed balcony for unmarried officers. Higher up on a terrace overlooking the west quay stands another older villa taken for the base commander, crisp with one tall storey, white corner dressings and an iron railing.
 
 TODAY: The long warehouse, listed as a historic monument in August 2023, has lost part of its roof; the ice works became the Isidoreio home, and the restored Casa Rossa serves as a Greek Navy guesthouse.
 
@@ -612,7 +612,7 @@ FILM: From the round landing stage in evening light, past five arched doors to t
 
 # building ginnasio
 *Ginnasio · Secondary school · Armando Bernabiti, by attribution · Designed 1938*
-Designed in 1938 and never built, Portolago’s secondary school shows how effortlessly Bernabiti could turn a small civic brief into nautical theatre. His drawings line up three classrooms behind a cool covered walk and finish the block with a rounded dining hall pushing towards the street, its curved prow pierced by a single round porthole.
+Designed in 1938 and never built, Portolago’s secondary school shows how effortlessly Bernabiti could turn a small civic brief into nautical theatre. His drawings line up three classrooms behind a shaded garden pergola and covered walk, finishing the block with a rounded refectory pushing towards the street, its curved prow pierced by a single round porthole.
 
 The building never left the drawing board, and the town’s older pupils took their lessons in upstairs rooms above the municipal market instead.
 
@@ -622,7 +622,7 @@ FILM: Round the portholed curved end of the school that was never built, then al
 *Lepida · Buildings for the airmen · Attributed to Florestano Di Fausto · 1923*
 Ten years before Portolago was staked out across the marsh, Florestano Di Fausto, then Italy’s leading architect in the Aegean, drew two complete schemes for an airmen’s village at Lepida, the seaplane base on the southern shore of the bay. Neither was ever built, yet the sheets preserve an earlier, romantic dream of Italian Leros before Rationalism arrived.
 
-Two of his buildings stand out: an officers’ house resting on three low arches beneath one long timber balcony, and a command headquarters with five arches, a recessed staircase and three separate balconies overlooking the water.
+Two of his buildings stand out: an officers’ house resting on three low stone arches beneath one long timber balcony, and a command headquarters with five arches, a recessed staircase and three balconies of pierced timber fretwork overlooking the water.
 
 STORY: Two styles drawn, neither built
 Work on the Italian seaplane base at Lepida began in May 1923. That September, the Dodecanese newspaper Foni tis Dodecanisou reported three transport ships landing cement and twelve seaplanes alongside a hundred officers and three hundred soldiers and engineers billeted in requisitioned local houses. Once the Treaty of Lausanne confirmed Italian rule in July 1923, Governor Mario Lago visited Lepida with Florestano Di Fausto to plan permanent quarters for the garrison. Di Fausto drew a landscaped village layout and two full architectural series for the command house and officers’ flats, one classical with pitched roofs and the other Venetian Gothic. In 1927 his work in the Dodecanese ended in a legal dispute with Lago, and when Lepida was finally built between 1928 and 1930, military engineers lined the rocky shore with plainer stone buildings instead, leaving both of Di Fausto’s designs on paper.
