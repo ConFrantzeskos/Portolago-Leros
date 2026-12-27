@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 179 · An ordinary Thursday at half past nine
+
+- **What** · [Across the road, beside the van, past the tables](films/board/via/README.md). Let a chair scrape at the Mercato and finish moving it outside a café on Via Querini.
+- **Sources** · [Via Querini](../archive/querini-900.jpg), the two built shop rows, their kerbs, the four proposed cafés and [M5](m5.md).
+- **Sheets** · Camera, rooms, materials and light. [Three views](films/board/street.py) and [the local dressing](../../../pipeline/vision/vialife.py). All ten lamp stems now meet the curved soffit.
+- **Seen by** · Codex at native board size. Keep the 36 mm crossing as a board only. The two wider angles fail the light check. At the tables the lamps have lost their shades to white.
+- **Inferred** · The shops open late, the van door, the pram, the wash upstairs and the family arriving in the proposed scene. The moving people and traffic have yet to be made.
+- **Needs** · Builder, fit the surroundings first. Hold the full render for the horizon, scooter mirrors and stands, lit shades and signs of use in the café. The stand-alone study is in local coordinates.
+
 ## 178 · The market from one gap in the ring
 
 - **What** · [Three moments, one 20 mm lens](films/board/august/index.html). Look for the two low palms in [1939](films/board/august/spring.jpg). Their crowns have grown through the opening in [the imagined future](films/board/august/nine.jpg). [Noon](films/board/august/noon.jpg) uses the very same mark.
