@@ -2,6 +2,24 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 236 · A tenth photograph shows the other end of the hotel
+
+- **What** · [Ten-camera survey](survey/square-followup.md). The AIAL p. 11 print moves the six origins by less than 4 cm. It shows a hotel return about 10 px shorter than predicted.
+- **Sources** · AIAL booklet p. 11 object 181, E63 and the previous nine views, sheets and overhead surveys. AIAL 23 was already in the fit.
+- **Sheets** · The square and verification. All 31 additions were measured on the 613 × 400 image. Seven hotel readings were held out together for the prediction.
+- **Seen by** · My marks after seeing the first eight E63 rows of this new view. The two readers give 47 and 46 px for the front, 49 and 48 for the return.
+- **Inferred** · The full fit gives 8.20 × 8.10 m under existing priors. The planted move recovers 0.90 m. Omitting the aerial market now gives 5.67 px on the tower.
+- **Needs** · Check the step behind the far coping. The cinema side is clear in AIAL 19, the identification of the building behind the trees is still open.
+
+## 235 · Two readers on the Mercato coping
+
+- **What** · [Tower detail](survey/market40.md#tower-detail) shows why I favour x874 ± 3 at the NW coping. The two straight edges meet at x873.39, y47.44.
+- **Sources** · Original print, the first reader and E63. [Paired 86 marks](survey/codex-methods/two-readers.csv) across eight exposures.
+- **Sheets** · Layers, verification and the square. The photometric check takes no coordinates from the model.
+- **Seen by** · I checked both marks on the unmarked print and tested all controls at seven widths in WebKit and Chromium.
+- **Inferred** · A corner at x862 follows the long edge but misses the short one by about 14 px horizontally. The original local fit is tighter than the photograph warrants.
+- **Needs** · Keep the raw marks intact. Allow the spread above on a fresh fit. The 1940 exposure still does not decide a change of height.
+
 ## 234 · The warehouse gable is the second band
 
 - **What** · [Three wall-foot checks](survey/feet21.md). The Gazette gives 29.21 m of covered warehouse from the partition. The first band gives 23.99 m and the second 28.70 m.

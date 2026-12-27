@@ -36,7 +36,18 @@ polyline{stroke-width:1.35px;stroke:#103438}
 #overlay{fill:none;filter:drop-shadow(0 0 1px white)}
 .tools{gap:3px 19px;min-height:50px;border-bottom:1px solid var(--line)}
 .tools label{padding:9px 0}
-.tools button{margin-left:auto;padding-inline:8px}
+.tools button{padding-inline:8px}
+#detail{margin-left:auto}
+#corner,.detail-copy,body.detail #picks,body.detail .wide-copy{display:none}
+body.detail #corner,body.detail .detail-copy{display:block}
+#corner path,#corner .guide{stroke-width:1.75px;vector-effect:non-scaling-stroke}
+#corner .reader{stroke:#a0300e}
+#corner .second{stroke:#482680}
+#corner .check{stroke:#00746c}
+#corner .guide{stroke-dasharray:3 3}
+#corner text{font:600 2.55px system-ui;fill:#0a1e24;stroke:#f8f5ec;stroke-width:.65px;paint-order:stroke}
+[data-mode=photo] .detail-copy{display:none!important}
+[data-mode=photo].detail .wide-copy{display:block}
 input{margin:0 6px 0 0;vertical-align:-1px;accent-color:var(--sea);width:15px;height:15px}
 aside{border-top:2px solid var(--ink)}
 h2{font:400 26px/1.15 Georgia,serif;letter-spacing:-.02em;margin:15px 0 8px}
@@ -53,7 +64,7 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 @media(max-width:930px){.layout{grid-template-columns:1fr}main{max-width:820px}.note h2{margin-top:12px}.layout{gap:14px}}
 @media(max-width:580px){.modes{display:grid;width:100%;grid-template-columns:repeat(6,auto)}.modes button{font-size:12px;padding:6px 2px}.long{display:none}
   table{font-size:12px}th,td{padding:7px 2px}
-  header{margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 10px}.tools button{margin:0;text-align:left;padding-left:0}}
+  header{margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 10px}.tools button,#detail{margin:0;text-align:left;padding:6px 4px}}
 </style>
 <body data-mode="local">
 <main>
@@ -72,15 +83,28 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <figure>
 <svg id="stage" viewBox="747.5 16.5 394 301" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Mercato tower and concentric roof edges on the photograph printed in 1940">
 <image x="-.5" y="-.5" width="1610" height="1064" href="$photo"/>
-<g id="overlay">$paths<g id="picks">$marks</g></g>
+<g id="overlay">$paths<g id="picks">$marks</g>
+<g id="corner" aria-label="Two readings of the northwest corner and the intersection measured on the photograph">
+<path class="guide check" d="M820 56.71 L873.39 47.44 L893.34 59"/>
+<path class="second" d="M852 37 L862 47.3 M860.5 49 L862 47.5 L863.5 49 L862 50.5 Z"/>
+<text x="851" y="36" text-anchor="middle">862</text>
+<path class="reader" d="M876.8 46.3 L886 36"/>
+<circle class="reader" cx="876" cy="47.5" r="1.3"/>
+<text x="887" y="35" text-anchor="middle">876</text>
+<path class="check" d="M873.39 30 L873.39 45.4 M872.3 47.44 h2.18 M873.39 46.35 v2.18"/>
+<text x="873.39" y="28" text-anchor="middle">Edges · 873.4</text>
+</g>
+</g>
 </svg>
 <div class="tools">
 <label><input type="checkbox" id="marks">Photo marks</label>
 <label><input type="checkbox" id="bases">Lower edges</label>
 <label><input type="checkbox" id="backs">Back arcs</label>
+<button id="detail" aria-pressed="false">Tower detail</button>
 <button id="zoom" aria-pressed="false">Full photograph</button>
 </div>
-<figcaption>Hold the picture to hide the lines. Red circles mark the corners and heights read on the print. Dashed arcs complete the circles behind the roof.</figcaption>
+<figcaption class="wide-copy">Hold the picture to hide the lines. Red circles mark the corners and heights read on the print. Dashed arcs complete the circles behind the roof.</figcaption>
+<figcaption class="detail-copy">The purple diamond and red circle show where two readers placed the corner. The dashed lines follow the measured roof edges. They meet at x873.4, y47.4. Hold the photograph to hide all marks.</figcaption>
 </figure>
 <aside>
 <div aria-live="polite">
@@ -132,7 +156,7 @@ const switches=document.querySelectorAll('input')
 function changeView(view) {
   body.dataset.mode=view
   views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)))
-  switches.forEach(box=>box.disabled=view==='photo')
+  switches.forEach(box=>box.disabled=view==='photo'||(box.id==='marks'&&body.classList.contains('detail')))
 }
 function fromHash(){
   const target=location.hash.replace(/^#view-/,'')
@@ -151,12 +175,19 @@ switches.forEach(box=>{
   box.onchange=()=>body.classList.toggle(box.id,box.checked)
   box.onchange()
 })
-zoom.onclick=()=>{
-  const full=zoom.getAttribute('aria-pressed')!=='true'
+const detail=document.getElementById('detail')
+function frame(view){
+  const full=view==='full', tower=view==='tower'
+  body.classList.toggle('detail',tower)
   zoom.setAttribute('aria-pressed',String(full))
+  detail.setAttribute('aria-pressed',String(tower))
   zoom.textContent=full?'Mercato close-up':'Full photograph'
-  svg.setAttribute('viewBox',full?'-.5 -.5 1610 1064':crop)
+  detail.textContent=tower?'Show market':'Tower detail'
+  svg.setAttribute('viewBox',full?'-.5 -.5 1610 1064':tower?'799.5 18.5 110 78':crop)
+  document.getElementById('marks').disabled=tower||body.dataset.mode==='photo'
 }
+zoom.onclick=()=>frame(zoom.getAttribute('aria-pressed')==='true'?'market':'full')
+detail.onclick=()=>frame(body.classList.contains('detail')?'market':'tower')
 function release(){body.classList.remove('peek')}
 svg.onpointerdown=e=>{
   svg.setPointerCapture(e.pointerId)

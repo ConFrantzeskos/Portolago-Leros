@@ -219,8 +219,8 @@ def R(a):
 P = HERE.parent.parent / "square-points.csv"
 
 
-def load():
-    with P.open() as f:
+def load(path=P):
+    with path.open() as f:
         return [
             (r["picture"], r["point"], float(r["x"]), float(r["y"]), float(r["error"]))
             for r in csv.DictReader(f)
@@ -228,6 +228,11 @@ def load():
 
 
 data = load()
+piazza = "--piazza" in sys.argv
+if piazza and "--first" in sys.argv:
+    raise ValueError("--first is the archived nine-camera solution")
+if piazza:
+    data += load(HERE.with_name("piazza11.csv"))
 
 
 def numbers(pic):
@@ -252,6 +257,8 @@ cameras = {
     "parade": (1217, 768, 2870, -3951, 10, 292, -7, 1, 1370),
     "air40": (1610, 1064, 3046.5, -3913.06, 133.91, 279.04, -28.88, -1.12, 2529.77),
 }
+if piazza:
+    cameras["piazza"] = (613, 400, 2792, -3950, 2.7, 303, 6, 0, 900)
 names = list(cameras)
 pointnames = list(G)
 B = list(sites)
@@ -1066,6 +1073,8 @@ def report():
     print(
         "# Square trials · first independent run\n"
         if first_run
+        else "# Square trials · AIAL Piazza added (--piazza)\n"
+        if piazza
         else "# Square trials · excluding the obscured hotel corner\n"
     )
     print(
