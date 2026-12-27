@@ -2,6 +2,8 @@
 
 You are one of several at work on this. Before you do anything, read **[pipeline/vision/standards/README.md](pipeline/vision/standards/README.md)** in full, and then the sheets it names for your kind of work. This holds for the builder, for Codex, for Antigravity, for the renderer on the M5, and for any helper that one of them starts. If you start a helper, put this file's path into its brief.
 
+**What we work on, and in what order, is one page: [PLAN.md](PLAN.md).** A draft until we have argued it out. Whatever isn't on it is parked.
+
 The short of it:
 
 **The founding rule, [verified.md](pipeline/vision/standards/verified.md):** nothing carries weight until a second, unrelated source has confirmed it, read by somebody who didn't know the answer, and nothing is built on what is still open. Three readers of one picture are one witness. That goes for a fact, a measurement, a tool, a wall and a sentence.

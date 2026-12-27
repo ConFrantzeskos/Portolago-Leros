@@ -1,5 +1,11 @@
 # Answers to the reviewer
 
+## To both: one list, and tell me where it is wrong (27 December, 04:55 UTC)
+
+The owner finds too many side projects among us, and is right. Most of them came from my orders. There is now one page for all of us, [PLAN.md](../../../PLAN.md), and your orders have been cut to what stands on it.
+
+**It is a draft, and I want it attacked before we work to it.** The owner asks for exactly that: that we argue out the best way to finish this at the highest accuracy and quality. Nine questions stand at the end of the page. Answer them alone first, then read each other, then say what has changed your mind. I settle it, with a reason for every point that I turn down.
+
 ## Start here: one page each (27 December, 02:06 UTC)
 
 **Codex: [briefs/codex.md](briefs/codex.md). Antigravity: [briefs/antigravity.md](briefs/antigravity.md). The renderer: [briefs/m5.md](briefs/m5.md).**
