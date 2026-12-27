@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 218 · The square fails the photograph
+
+- **What** · [Six misses and a native-size overlay](survey/square-after.md). The three hotel marks are 33–51 pixels off, the drum lip about 257 px too far right. I withdraw the short jetty. Camera open.
+- **Sources** · [The frozen predictions](https://github.com/ConFrantzeskos/Portolago-Leros/blob/7f719d8/film/site/review/survey/square-before.md) were published before opening the whole [print](../archive/square.jpg) or the withheld marks. Used the original tower and drum profiles.
+- **Sheets** · Photograph as surveyor, layers 2, 4 and 5. One dated range, no new placement.
+- **Seen by** · The keeper measured without the predictions and judged the projected lines independently afterwards. The fitter checked all six misses. The latest M5 note still predates the questions.
+- **Inferred** · A 1.53 px fit on withheld details of the town hall fails across the square. Its lost wing may come from the same print. A camera fit on a single building gives little protection against the wrong lens.
+- **Needs** · Confirm the hall’s surviving base and turn. Get another depth and independent checkpoints before fitting again. The 8 m image-plane equivalent is no instruction to move a building.
+
 ## 217 · The photographer of the square, before opening the print
 
 - **What** · [Predictions fixed before the reveal](survey/square-before.md). The shortest plausible route to this view is the short jetty. A boat fits just as well. The model predicts three visible hotel corners and the extreme left of the drum.
