@@ -26,7 +26,7 @@ These are starting points for photography. Tune the model with the same exposure
 
 ## A day’s work
 
-[Ten addresses](lakki/index.html#market) each have a light cue. In daylight let the blind, the tree and the thickness of a window reveal do the work. At dusk let the clothes shop come on before the pavement has lost its blue. Hold the ferry kitchen a few minutes after the street has begun to close. Give the cinema and the shop windows separate controls from the route to the boat. At closing time the display and decorative light can fade while people still see to go home. Keep light out of bedroom windows. Leave navigation and emergency lighting alone.
+[Ten addresses](lakki/index.html#market) each have a light cue and a [seven-part plan](summer-plans.md). In daylight let the blind, the tree and the thickness of a window reveal do the work. At dusk let the clothes shop come on before the pavement has lost its blue. Hold the ferry kitchen a few minutes after the street has begun to close. Give the cinema and the shop windows separate controls from the route to the boat. At closing time the display and decorative light can fade while people still see to go home. Keep light out of bedroom windows. Leave navigation and emergency lighting alone.
 
 For each new future design mark the source, what receives the light and the first surface that stops it. Check it from a chair, the next doorway, the water and above. Then check the fittings by day. A reversible fixing in a recess is preferable to a cable cut into old work. Try the lights one circuit at a time. Move a light if it glares, projects beyond its wall or makes a false reflection on the water.
 

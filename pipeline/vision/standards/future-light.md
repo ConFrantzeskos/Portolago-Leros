@@ -1,6 +1,6 @@
 # Lighting the future of Lakki
 
-**Proposed standard for the film, page, Blender and Unreal.** The first test is the Mercato. Apply it to every future design, from a stair at breakfast to the last ship leaving at night. [The earlier layers](layers.md) must be locked before approval. The [light and colour sheet](light.md) still applies. Modern equipment belongs only to the imagined future.
+**Use with [the scene lighting standard](lighting.md) for the film, page, Blender and Unreal.** Start with its seven lines for the room and the hour. The first test is the Mercato. Apply it to every future design, from a stair at breakfast to the last ship leaving at night. [The earlier layers](layers.md) must be locked before approval. The [light and colour sheet](light.md) still applies. Modern equipment belongs only to the imagined future.
 
 **Show what makes the light.** A lamp can be invisible to the camera. It must have somewhere to stand, a way of throwing the light and something for the light to fall on. If we switch it off, its pool, glints, secondary bounce and reflections must go with it.
 
@@ -44,8 +44,14 @@ Try the intended frame rate and shutter with the actual driver at every dimming 
 
 A missing mounting surface, a wrong first hit, uncontrolled spill, an unverified fitting passed off as measured, a false reflection, a missed step, a changed opening or a failed photographic check each holds the shot. Run the right hour through the existing checker. Examine the frame at full size and in enlargements beside a named real example. Mark unknowns. A lighting simulation alone cannot settle installation, safety or conservation decisions.
 
+## Two markets to visit before the next test
+
+**Thessaloniki.** EDEKO used the repeated structure of the aisles to arrange fittings in the [Agora Modiano](https://edeko.gr/works/agora-modiano-thessaloniki-greece/). From the street the glazing lets us see that there is a market inside. The designers [describe their concealed and bespoke fittings](https://litawards.com/winners/winner.php?id=3629&mode=win). For Lakki, try looking through the open bay from the street before looking at the clock. Follow the rhythm of the building with the mounts. Let the use of each stall determine which lights are on.
+
+**Milan.** Alberto Torsello’s team designed both building and lighting at [Mercato Centrale](https://www.iguzzini.com/en/inspiration/retail/mercato-centrale/). The supplier records track systems, linear luminaires and projectors including Linealuce 47, iPro and Palco. Its list identifies product families. Exact heads, settings and circuit assignments remain unknown. Test a removable rail at Lakki on which the aiming can change when the tables move, leaving the shell untouched.
+
 ## Evidence and review
 
 - For the change of scale, see the different whites and controlled directions on [EDEKO’s White Tower of Thessaloniki](https://edeko.gr/works/lefkos-pyrgos/). For the design of a repeated arcade, see [San Severino Marche](https://www.iguzzini.com/it/inspiration/culture/il-chiostro-del-castello_sanseverino/). For the balance between walls and tables see [ERCO’s restaurant trials](https://www.erco.com/en/knowledge/hospitality/situations-in-the-hotel-restaurant/).
 - For selective lighting, daytime appearance and limiting spill see [Historic England](https://historicengland.org.uk/advice/technical-advice/building-services-engineering/external-lighting-of-historic-buildings). For keeping outdoor light purposeful, directed, low, controlled and warm see [DarkSky and the IES](https://darksky.org/resources/guides-and-how-%20tos/lighting-principles/). These are design references. Greek permissions and requirements must be checked separately.
-- [Fittings and measured examples](../../../film/site/review/films/board/fixtures.md) · [Ten lighting directions](../../../film/site/review/films/board/lighting.md) · [Questions for Claude and Antigravity](../../../film/site/review/films/board/exchange.md). Claude has the mounting and geometry check. Antigravity has the built precedents and the view from the boat. Both responses are outstanding. No layer is locked by this sheet.
+- [Fittings and measured examples](../../../film/site/review/films/board/fixtures.md) · [Ten lighting directions](../../../film/site/review/films/board/lighting.md) · [Questions for Claude and Antigravity](../../../film/site/review/films/board/exchange.md). Claude adopted the future lighting plan and switch test. The [builder’s reply](../../../film/site/review/answers.md) holds the fitting positions for the layer 5 section. Antigravity’s independent evidence is outstanding. No layer is locked by this sheet.

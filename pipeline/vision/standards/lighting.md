@@ -102,6 +102,8 @@ No street has all its windows lit. Beside a lit one, two are dark. Nobody lights
 
 ## The future in general
 
+Use the [physical checks for every future design](future-light.md), the [fitting register](../../../film/site/review/films/board/fixtures.md) and [the plans for ten places](../../../film/site/review/films/board/summer-plans.md) with this sheet. The ring, columns and roof fixings await the checked section at layer 5. The current restaurant test is held. None of its brackets or powers is approved.
+
 - The fabric is lit from what is new and can be taken away. No cable is cut into old plaster.
 - Warm, low, shielded. Nothing shines into a bedroom, on to the sea or into the sky.
 - The way home stays lit when the last shop closes. Shop lights and the way home hang on separate circuits.

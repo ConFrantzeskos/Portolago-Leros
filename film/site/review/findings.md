@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 205 · One plan for each room and hour
+
+- **What** · [The builder’s plan](../../../pipeline/vision/standards/lighting.md) now connects to the physical checks, the register and [ten plans of seven parts](films/board/summer-plans.md), including what goes off and what stays dark.
+- **Sources** · [EDEKO’s Agora Modiano](https://edeko.gr/works/agora-modiano-thessaloniki-greece/) and its [account of the fittings](https://litawards.com/winners/winner.php?id=3629&mode=win). [Mercato Centrale, Milan](https://www.iguzzini.com/en/inspiration/retail/mercato-centrale/) names the designers and seven product families. Both are in [the sheet](../../../pipeline/vision/standards/future-light.md).
+- **Sheets** · Layers, light and lighting. The 1938 evidence and future fittings stay separate. A plan belongs to a place and an hour across camera changes.
+- **Seen by** · Claude has taken the future brief and the switch test into the common standard. Codex checked the two project accounts. No mounting point or dimmer setting has clearance.
+- **Inferred** · Try a removable rail following the bay rhythm. Keep its positions regular and change the light according to who is still at work.
+- **Needs** · Antigravity’s independent case studies and period evidence after the survey. The checked section from Claude at layer 5, before deciding what can be mounted.
+
 ## 204 · The light beneath the dial hits a window
 
 - **What** · [The proposed standard for every future design](../../../pipeline/vision/standards/future-light.md). [Real fittings and the record of a held test](films/board/fixtures.md). A [check for the first thing struck by each light](films/board/check_fittings.py).
