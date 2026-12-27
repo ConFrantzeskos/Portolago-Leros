@@ -38,11 +38,23 @@ From the scales, cut once to the view between these two columns. The low fronds 
 - The sixteen columns, terraces and stalls come from the town. Twelve extra tables stand between the columns, with the four axial bays open. There are 52 tables in all. The green ribbed bar, the two mature palms, shutters, easel, kitchen equipment and lighting are designs for an imagined summer. The model has no new opening through the old wall. Steam rises from a pot on a free-standing pass. It is too slight to read at this distance.
 - All three prints are 832 × 468 with three CPU threads, 24 samples in 1939 and 28 in the future. Run `august.py spring` and print with `print_day.py spring` for the historical study. The young palms come directly from the town. The future layer takes their horizontal coordinates before hiding them and checks the replacement feet to within a millimetre. Run Blender Python on `august.py --fine nine noon-nine`, then use the print interpreter on `print_day.py summer-nine summer-noon-nine`. Read the two prints named `room-summer-…` from the working directory. No change to the town file.
 
+## On the way in
+
+![Two near columns and the lit kitchen, seen from the east passage](enter.jpg)
+
+**Keep the east passage.** 24 mm at f/4, eye 1.42 m on plan, 21:10. Pass close enough to the left column to lose the bar behind it. Hear the first laugh in the shade. Find the two trunks on the other side. Save the clock for the cut to the chair. The brass light in the gap and the pale horizon through the far gate still call too much attention to themselves. [Coming up from the south](from-road.jpg) gives the doorway more weight than the room.
+
+## On the way home
+
+![A crescent of tables and two palms through the three rings of the roof](opening.jpg)
+
+**Keep the wider opening for the cut only.** 29 mm at f/5.6, 26.13 m on plan. After the ferry, go back to the instant when the last chair slipped in. Seen from here, the invitation went all the way round a circle. The voices can come up through the leaves. At [21.66 m on a 23 mm lens](crowns.jpg) we lose most of the tables. Both views miss six of eleven blue-hour measures. The roof needs real evening light and the two overlapping crowns still read as one.
+
 ## What I would keep and what I would send back
 
-Keep the two clear trunks, the almost hidden light across the street, the clock at the edge of the sky and the shadows falling on the bare tables. The lamp in front is still too white at the rim. The green tiles catch bright circles at regular intervals. The floor wants longer, broken reflections and more evidence of feet. The spare chairs look freshly delivered. The slate faces arrivals and still needs the cook’s words.
+Keep the amber lip, the two trunks and the small window visible through the left gate. A bill and glass remain on the near table. Several empty chairs have been pushed away, one at an angle across the next place. The floor carries a broken streak of lamplight in the entrance. Three wall bays fall away into shade. Each glass rib can lean up to a degree. Seven short strips under the counter replace the regular string of spots.
 
-Hold the views for the cut. None is a photograph of Lakki today. The test of the people comes separately, on a removable layer. First prove one party making room at one table, with a chair back passing in front of a sleeve, feet on the floor, a shadow crossing the brass footrest and the right reflection in the glass. If we cannot make those few seconds believable at projection size, stay with the empty picture and let us hear the guests.
+The bar still has two conspicuous green pools. At this size the linen, jacket and steam are hard to tell apart from the furniture and light. The slate needs the cook’s words. These views are studies of an imagined summer. Test the guests separately, on a removable layer. First prove one party making room at one table, with a chair back passing in front of a sleeve, feet on the floor, a shadow crossing the brass footrest and the right reflection in the glass. If that fails at projection size, stay with the empty picture and let us hear the guests.
 
 ## Measurements
 
@@ -50,10 +62,22 @@ Medians over nine by nine pixels of the evening JPEG. Positions start at the top
 
 | Spot | Pixel | RGB | Reading |
 | --- | --- | --- | --- |
-| Pale plaster between the palms | 308, 245 | 128, 75, 44 | Red to green 1.71, red to blue 2.91 |
-| Plaster above the bar | 470, 272 | 129, 79, 52 | 1.63 and 2.48 |
-| Sky beside the left palm | 208, 51 | 39, 96, 193 | A little more blue than the proposed 46, 96, 182 |
-| Face of the lamp at our table | 395, 432 | 244, 221, 156 | Warm glass |
-| Upper rim of that lamp | 390, 417 | 254, 252, 232 | Still too white |
+| Pale plaster between the palms | 308, 245 | 106, 63, 43 | Red to green 1.68, red to blue 2.47 |
+| Plaster above the bar | 470, 272 | 122, 76, 55 | 1.61 and 2.22 |
+| Sky beside the left palm | 208, 51 | 38, 89, 189 | A little bluer than the proposed 46, 96, 182 |
+| Face of the lamp at our table | 395, 432 | 237, 204, 109 | Warm glass |
+| Upper rim of that lamp | 390, 417 | 242, 224, 124 | Peak channel 252 over x 382–402, y 416–427 |
 
-Two of eleven measures outside the blue-hour range. The share of blacks is low at 0.08 and the shadows are warm at 1.23. At noon all eleven sit inside the range for shade under an open roof. All fourteen measures are inside for the morning in 1939. The test can turn a print back. It cannot tell us the tables look lived in.
+Two of eleven measures outside the blue-hour range. The share of blacks is low at 0.08 and the shadows are warm at 1.10. The east entry misses one and the south two. At noon all eleven sit inside the range for shade under an open roof. All fourteen measures are inside for the morning in 1939. A light reading cannot tell us the tables look lived in.
+
+## Large negatives
+
+The marks below are for one 2880 × 1620 frame at a time at 512 samples. Use the same prepared skies and the same two interpreters as for the small pictures. Schedule each in a free interval on the renderer. The camera script stays on three CPU threads and puts each negative in a separate plates directory alongside the small studies. The printer checks the size. The large pictures still need drawing and a second pair of eyes.
+
+| Hour | Blender Python | Print interpreter |
+| --- | --- | --- |
+| Morning | `august.py --plate spring` | `print_day.py --plate spring` |
+| Noon | `august.py --plate noon-nine` | `print_day.py --plate summer-noon-nine` |
+| Evening | `august.py --plate nine` | `print_day.py --plate summer-nine` |
+
+For the small approaches, use `august.py --fine enter from-road opening crowns` and `print_day.py summer-enter summer-from-road summer-opening summer-crowns`.

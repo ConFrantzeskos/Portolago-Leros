@@ -15,7 +15,7 @@ def proof(src):
     name=src.stem.removeprefix('day-')
     kind={'spring':'shade','away':'high','circle':'high','weight':'shade','balance':'shade','tipping':'shade','leaf':'shade','roof':'shade'}.get(name,'room')
     if name.startswith('summer-noon-'):kind='shade'
-    if name in ('summer-nine','crossing'):kind='blue'
+    if name in ('summer-nine','summer-enter','summer-from-road','summer-opening','summer-crowns','crossing'):kind='blue'
     if name.startswith('white-'):kind='low'
     if kind in ('room','shade','blue','low'):
         w,h=Image.open(src.with_suffix('.jpg')).size
@@ -30,10 +30,21 @@ def proof(src):
                 'white-rungs':(-.30,.75,1.08,-2.0),
             }[name]
             img=develop.develop(rgb,trim=trim,contrast=contrast,colour=colour,warmth=warmth)
+        elif name=='crossing':
+            img=develop.develop(rgb,develop.meter(rgb)-1.32,contrast=1.20,colour=1.05)
         elif kind=='blue':
-            # Retain the measured exposure of the low lamp, give the tile a deeper black.
-            trim,contrast=(-1.32,1.20) if name=='crossing' else (-1.51,1.24)
-            img=develop.develop(rgb,develop.meter(rgb)+trim,contrast=contrast,colour=1.05)
+            # Let the glass keep its colour. Use the same shoulder on the entire negative.
+            trim,contrast,tint,colour={
+                'summer-nine':(-1.62,1.31,-.08,1.01),
+                'summer-enter':(-1.34,1.37,-.10,1.),
+                'summer-from-road':(-1.34,1.37,-.10,1.),
+                'summer-opening':(-2.02,1.35,.14,1.07),
+                'summer-crowns':(-2.02,1.35,.14,1.07),
+            }[name]
+            light=rgb*2**(develop.meter(rgb)+trim)
+            over=np.maximum(light-.78,0)
+            rolled=light-over+over/(1+over/.80)
+            img=develop.develop(rolled,0,contrast=contrast,warmth=tint,colour=colour)
         else:
             meter=develop.reading(rgb,middle=.125) if kind=='shade' else None
             img=develop.develop(develop.room(rgb,read=meter),0.)
@@ -45,9 +56,20 @@ def proof(src):
     print(dest.name,kind,'back' if bad else 'ok',len(outside),n,[(q[0],round(q[1],2)) for q in outside], flush=True)
 
 if __name__=='__main__':
+    folder=root/'work/tower'
+    if '--plate' in sys.argv:
+        sys.argv.remove('--plate')
+        folder=folder/'plates'
+        if len(sys.argv)!=2 or sys.argv[1] not in ('spring','summer-nine','summer-noon-nine'):
+            raise SystemExit('Use --plate with just one of spring, summer-nine, summer-noon-nine')
+        rawname='day-spring' if sys.argv[1]=='spring' else sys.argv[1]
+        if not (folder/(rawname+'.exr')).is_file():
+            raise SystemExit('No negative for '+rawname)
+        if Image.open(folder/(rawname+'.jpg')).size!=(2880,1620):
+            raise SystemExit('Unexpected plate dimensions')
     for name in sys.argv[1:]:
-        if name.startswith(('summer-noon-','white-')) or name in ('summer-nine','crossing'):
-            proof(root/'work/tower'/(name+'.exr'))
-    for src in sorted((root/'work/tower').glob('day-*.exr')):
+        if name.startswith(('summer-','white-')) or name=='crossing':
+            proof(folder/(name+'.exr'))
+    for src in sorted(folder.glob('day-*.exr')):
         if not sys.argv[1:] or src.stem[4:] in sys.argv[1:]:
             proof(src)

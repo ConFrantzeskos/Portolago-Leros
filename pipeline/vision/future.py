@@ -335,13 +335,20 @@ def counter(p, rng):
     """
     k=life.Kit()
     cap=M.surface('Lakki • cast glass, honed','marble_01','577769',.15,.04,.00018,rough=.18)
-    tiles=[M.paint('Cast glass '+str(i),c,.128) for i,c in
+    tiles=[M.paint('Cast glass '+str(i),c,.188+.018*(i%3)) for i,c in
            enumerate(['1a443b','1e594c','1e4d44','2b6152','316859','356d63'])]
-    wash=lit('Recessed strip',(1,.64,.32),.023)
-    def arc(a,b,section,look,n=9):
-        k.grid([[polar(t,r,z) for r,z in section] for t in np.linspace(a,b,n)],look,round=True)
+    wash=lit('Recessed strip',(1,.63,.30),.102)
+    tilt=random.Random(1936)
+    def arc(a,b,section,look,n=9,angle=0):
+        # Set each narrow rib independently about its centre, a fraction of a degree either way.
+        cx,cy,_=polar((a+b)*.5,4.6165,0)
+        def point(t,r,z):
+            x,y,_=polar(t,r,z)
+            dx,dy=x-cx,y-cy
+            return cx+dx*cos(angle)-dy*sin(angle),cy+dx*sin(angle)+dy*cos(angle),z
+        k.grid([[point(t,r,z) for r,z in section] for t in np.linspace(a,b,n)],look,round=True)
         for t,flip in [(a,False),(b,True)]:
-            k.add([polar(t,r,z) for r,z in section],
+            k.add([point(t,r,z) for r,z in section],
                   [tuple(reversed(range(len(section)))) if flip else tuple(range(len(section)))],look)
     for j in range(2):
         lo,hi=pi*j+.134,pi*(j+1)-.134
@@ -354,7 +361,7 @@ def counter(p, rng):
             arc(a,b,[(4.69,1.007),(4.72,1.007),(4.72,.998),(4.69,.998)],wash)
             for x in np.linspace(a,b,15,endpoint=False):
                 y=x+(b-a)/15-.00054
-                arc(x,y,[(4.602,.086),(4.631,.086),(4.631,1.008),(4.602,1.008)],rng.choice(tiles),3)
+                arc(x,y,[(4.602,.086),(4.631,.086),(4.631,1.008),(4.602,1.008)],rng.choice(tiles),3,tilt.uniform(-pi/180,pi/180))
             k.tube([polar(a+.03,r,.204) for r in (4.61,4.77)],.014,p['brass'])
         k.tube([polar(t,4.77,.203) for t in np.linspace(lo,hi,92)],.019,p['brass'],12)
     return k.mesh('Bar • cast in 32 lengths')
@@ -447,7 +454,7 @@ def kitchen_steam():
     remap=nodes.new('ShaderNodeMapRange')
     remap.inputs['From Min'].default_value=.43
     remap.inputs['From Max'].default_value=.68
-    remap.inputs['To Max'].default_value=2.5
+    remap.inputs['To Max'].default_value=3.4
     links.new(tex.outputs[0],remap.inputs[0])
     links.new(remap.outputs[0],scatter.inputs['Density'])
     links.new(scatter.outputs[0],out.inputs['Volume'])
@@ -455,7 +462,7 @@ def kitchen_steam():
     # Closed rings with a taper at either end. A free draught under the shelf.
     rings=[]
     for t in np.linspace(0,1,26):
-        r=.002+.086*sin(pi*t)**.68
+        r=.002+.092*sin(pi*t)**.68
         rings.append([(.054*t+.028*sin(7*t)+r*cos(w),.036*sin(5*t)+r*sin(w),.32*t)
                       for w in np.linspace(0,2*pi,18,endpoint=False)])
     for low,high in zip(rings,rings[1:]):
@@ -515,6 +522,24 @@ def specials(p):
     return k.mesh('The board at the door')
 
 
+def chair_linen(p):
+    """Washed linen caught over one end of the chair back. Folds tighten over the rail."""
+    k=life.Kit()
+    def fold(u,v):
+        x=.085+.117*u+.018*sin(v*6)
+        y=.244-.049*(x/.25)**2
+        d=.017*sin(6.2*u+.8*v)+.007*sin(13*u+v)
+        if v<0: return (x,y-.043+d,.777+v*.26)
+        if v<.21:
+            a=pi*v/.21
+            return (x,y-.043*cos(a)+d,.777+.034*sin(a))
+        return (x,y+.043+d+.023*(v-.21),.777-(v-.21)*(.53+.048*u))
+    for a,b,mat in ((-1,-.94,p['ribbon']),(-.94,1,p['linen'])):
+        k.grid([[fold(u,v) for u in np.linspace(a,b,24)] for v in np.linspace(-1,1,71)],mat)
+    k.tube([fold(u,1) for u in np.linspace(-1,1,33)],.002,p['linen'])
+    return k.mesh('Table linen on a chair')
+
+
 def market(matrix=None, enabled=True, palms=True):
     """The proposed bar and covers on the actual market plan. Matrix is moves.MARKET
     for the town, identity for the isolated parcel. Take out young palms on that
@@ -551,7 +576,7 @@ def market(matrix=None, enabled=True, palms=True):
             col=(1.,.568,.224)
             w*=.46 if point[2]>1.8 else .71 if point[2]<1.0 else .83
         data.color,data.energy,data.shadow_soft_size=col,w,size
-        put(data,*point)
+        return put(data,*point)
     rng=random.Random(1322)
     if palms:
         # Grow each palm on the surveyed root. The isolated parcel does not include the garden.
@@ -563,8 +588,12 @@ def market(matrix=None, enabled=True, palms=True):
                 x,y,_=base.inverted()@original.matrix_world.translation
             put(palm.make(tall,seed=11+j,crown=1.18,name='Two palms • mature '+str(j)),x,y,-.05)
     p=palette()
-    for name,strength in [('light',.078),('glow',1.85)]:
+    for name,strength in [('light',.059),('glow',.94)]:
         p[name].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=strength
+    opal=p['light'].node_tree.nodes['Principled BSDF']
+    opal.inputs['Base Color'].default_value=(.67,.33,.098,1.)
+    opal.inputs['Emission Color'].default_value=(1.,.555,.18,1.)
+    opal.inputs['Roughness'].default_value=.49
     put(counter(p,rng),0,0,0)
     chairs=[chair(p),seats(p)]
     stool=barstool(p)
@@ -574,13 +603,11 @@ def market(matrix=None, enabled=True, palms=True):
     plates=[setting(p,i) for i in range(4)]
     # The lamps on poles and the glow around the edge do different jobs.
     post=lamp_post(p)
-    for t,w in [(1.92,14.),(3.77,21.),(5.42,11.)]:
+    for t,w in [(1.92,12.),(3.77,24.),(5.42,12.)]:
         put(post,*polar(t,4.26,1.084),a=t)
         source(polar(t,4.26,2.21),w,.106,(1.,.64,.32))
     for i in range(14):
         t=2*pi*(i+.47)/14
-        if i not in (0,4,9,12):
-            source(polar(t,4.75,.918),.43,.24,(1,.62,.30))
         if i%7 in (0,6) or i in (3,8,11):continue
         put(glass,*polar(t,4.57,1.085))
         source(polar(t,4.57,1.286),.42,.06)
@@ -589,12 +616,13 @@ def market(matrix=None, enabled=True, palms=True):
             obj.scale=(1,1,rng.uniform(.66,1.07))
         if i%3!=2:put(coffee,*polar(t-.09,4.59,1.085),a=t)
     jacket=linen_jacket(p)
+    cloth=chair_linen(p)
     # The gap at either end of each arc must remain open.
     for i,t in enumerate((.28,.40,.516,1.,1.47,1.69,1.85,2.42,2.55,2.87,
                           3.41,3.76,3.91,4.04,4.47,4.88,5.06,5.21,5.7,5.97)):
         pos=polar(t,5.15+rng.uniform(.03,.31),.013)
         put(stool,*pos,a=rng.uniform(0,pi))
-        if i==12:
+        if i in (2,12):
             put(jacket,*pos,a=t-pi/2)
     # A table on either side of the ring, leaving all four entrances open.
     for side in range(2):
@@ -613,7 +641,13 @@ def market(matrix=None, enabled=True, palms=True):
                 if i%7==6 and j==-1:continue
                 turn=alpha-j*pi/2
                 cx,cy=relative(j*rng.uniform(.5,.64),rng.uniform(-.11,.11))
-                put(chairs[style%2],cx,cy,a=turn+rng.uniform(-.31,.31))
+                turn+=rng.uniform(-.31,.31)
+                if (side,i,j) in ((0,2,1),(0,3,-1),(1,11,1),(1,18,1)):
+                    cx,cy=relative(j*.87,-.21)
+                    turn+=.68*j
+                put(chairs[style%2],cx,cy,a=turn)
+                if (side,i,j) in ((0,2,-1),(1,11,1),(1,18,1)):
+                    put(cloth,cx,cy,a=turn)
                 if style==0 and i%4!=2:
                     put(plates[(i+j)%4],*relative(j*.194,0),.762,a=turn)
             if i%4==2:
@@ -623,7 +657,9 @@ def market(matrix=None, enabled=True, palms=True):
             if i%5 not in (1,4):
                 gx,gy=relative(.02,.206)
                 put(glass,gx,gy,.762)
-                source((gx,gy,.959),rng.uniform(.22,.6),.057)
+                strength=rng.uniform(.22,.6)
+                quiet=side and i in (13,15,16,17,18,19)
+                source((gx,gy,1.009),strength*(.14 if quiet else .69),.081)
             if i%4==1:
                 put(wine[i%3],*relative(-.084,.204),.762)
     # Place each rack over an existing marble stall at 0.90 m.
@@ -654,24 +690,33 @@ def market(matrix=None, enabled=True, palms=True):
         for j in (-1,1):
             turn=alpha-j*pi/2
             point=place(j*rng.uniform(.54,.71),rng.uniform(-.16,.16),.012)
-            put(chairs[(i+j//2)%2],*point,a=turn+rng.uniform(-.46,.46))
+            turn+=rng.uniform(-.46,.46)
+            if (i,j) in ((2,1),(11,1),(9,-1)):
+                point=place(j*.825,.205,.012)
+                turn-=.59*j
+            put(chairs[(i+j//2)%2],*point,a=turn)
+            if (i,j)==(2,1): put(cloth,*point,a=turn)
             if j==1 or i%3:
                 put(suppers[(i+j)%3],*place(j*.162,.012,.762),a=turn+rng.uniform(-.18,.18))
         if i%3!=1:
             put(glass,*place(.012,-.226,.762))
-            source(place(.012,-.226,1.025),.29,.112,(1.,.59,.275))
+            source(place(.012,-.226,1.032),.046 if i==2 else .21,.075,(1.,.59,.275))
+        if i==2:
+            put(bill_,*place(-.196,.204,.762),a=alpha-.47)
         put(wine[i%3],*place(.026,.227,.762))
     for a in (.596,1.11,2.43,2.81,3.44,3.91,4.55,5.24,5.93):
         put(suppers[int(a*10)%3],*polar(a,4.664,1.085),a=a+pi/2)
     put(specials(p),-13.66,1.13,.012,pi*.38)
-    # Warm pools below the lip retain the glaze and the broken reflection under the stools.
-    for j in range(24):
-        a=(j+.5)*pi/12
-        if j%12 in (0,11):continue
-        source(polar(a,4.756,.942),rng.uniform(.18,.45),.31,(1.,.74,.51))
-    for a in (.53,1.92,2.88,3.87,4.68,5.52):
+    # Short continuous runs concealed below the lip. No ring of point reflections.
+    for a,length in ((.43,1.18),(1.27,.74),(1.76,1.28),(2.6,.84),(3.62,.92),(4.11,1.21),(5.5,1.32)):
+        strip=bpy.data.lights.new('Under the counter','AREA')
+        strip.shape,strip.size,strip.size_y='RECTANGLE',length,.075
+        strip.color,strip.energy=(1.,.61,.27),.64*length
+        put(strip,*polar(a,4.748,.994),a=a+pi/2)
+    # A dark run opposite our table, with more light inside the bar.
+    for a,power in ((.53,22.),(1.92,19.),(2.88,5.),(3.87,1.5),(4.68,4.),(5.52,19.)):
         data=bpy.data.lights.new('Light reflected from the ring','SPOT')
-        data.color,data.energy,data.shadow_soft_size=(1,.568,.224),29.76,.22
+        data.color,data.energy,data.shadow_soft_size=(1,.568,.224),power,.22
         data.spot_size,data.spot_blend=1.79,.92
         put(data,*polar(a,8.7,5.01))
     return group

@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 185 · Down through the roof and in from Via Querini
+
+- **What** · [The same chair at three hours](films/board/august/index.html), an [entrance](films/board/august/enter.jpg) and a [view through the ring](films/board/august/opening.jpg). I would come in at the east gate and save the overhead for the return from the ferry.
+- **Sources** · Fitted market, streets and palms, 1936 photograph and plan linked in [the camera record](films/board/august/README.md). The summer fittings, food, steam, lighting and use are proposals.
+- **Sheets** · Camera, materials, light and [measurements](films/board/august/README.md#measurements). 832 × 468. Six new CPU renders in sequence. Both palm feet stayed put. Eight hands checked at each modern hour. Evening two readings out of eleven outside, noon none, morning none of fourteen.
+- **Seen by** · Codex at native size. The rim holds amber, peak 252. The entrance catches the floor. Three dark bays and a broken line of green under the counter. I still see two bright pools. The steam is too slight. Both overheads fail six light checks. Keep the wider one for timing.
+- **Inferred** · A bill, glass and the remains of a meal. A chair has turned. The story is that the last guest can still sit down. We have yet to test that movement.
+- **Needs** · [A clear interval on the M5 for each large picture](films/board/august/README.md#large-negatives). All three 2880 × 1620 marks checked at 512 samples with the render call disabled. The page renderer is still drawing. No large picture passed or claimed.
+
 ## 184 · Three ways into Portolago
 
 - **What** · [Compare I, II and III](ideas/page/choices.html) on the opening, the first chapter and the market. [Two files for the builder](ideas/page/README.md#files-for-the-builder) replace the stylesheet and the script together. The published site is unchanged.

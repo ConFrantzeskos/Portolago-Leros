@@ -2,9 +2,23 @@
 Use Blender Python august.py --fine nine noon-nine, or august.py spring.
 """
 from stage import (root, s, Matrix, Vector, np, bpy, shoot, daylight, draw, sys, lamp)
+import stage
 import moves, future, mercato
 from day import ring
 from math import atan2, degrees
+# A full-size job is always one mark. A renderer can put it between two page pictures.
+plate='--plate' in sys.argv
+if plate:
+    sys.argv.remove('--plate')
+    if len(sys.argv)!=2 or sys.argv[1] not in ('spring','nine','noon-nine'):
+        raise SystemExit('Use --plate with just one of spring, nine, noon-nine')
+    # Sky stays in the original folder. No large negative replaces a small one.
+    stage.out=stage.out/'plates'
+    stage.out.mkdir(exist_ok=True)
+def size(width,samples):
+    shoot.quality(s,2880 if plate else width,512 if plate else samples)
+    assert s.cycles.device=='CPU' and s.render.threads==3
+    if plate: assert (s.render.resolution_x,s.render.resolution_y,s.cycles.samples)==(2880,1620,512)
 market=Matrix(moves.MARKET)
 local=market.inverted()
 with bpy.data.libraries.load(str(root.parent/'town/town.blend')) as (a,b):
@@ -37,8 +51,7 @@ palms=[o for o in s.objects if ' of the court' in o.name and o.name.startswith('
 for palm in palms:
     print('ROOT',palm.name,tuple(round(q,4) for q in palm.matrix_world.translation),flush=True)
 if 'spring' in sys.argv:
-    shoot.quality(s,832,24)
-    assert s.cycles.device=='CPU' and s.render.threads==3
+    size(832,24)
     stock=mercato.stock(s,local@Matrix(moves.PLACES['market']))
     print('MORNING',len(stock.objects),len(palms),flush=True)
     daylight(10+1/6,turn=degrees(atan2(market[1][0],market[0][0])),day='1939-04-06',skyname='high')
@@ -60,17 +73,16 @@ for i in range(2):
 print('LIGHTS',sum(o.type=='LIGHT' for o in era.objects),'MODELS',len(era.objects),flush=True)
 if '--fine' in sys.argv:
     sys.argv.remove('--fine')
-    shoot.quality(s,832,28)
+    size(832,28)
 else:
-    shoot.quality(s,576,16)
-assert s.cycles.device=='CPU' and s.render.threads==3
+    size(576,16)
 daylight(19+44/60,turn=degrees(atan2(market[1][0],market[0][0])),day='2026-08-06',skyname='dusk',sun=0)
 n=s.world.node_tree.nodes
-n['Background'].inputs[1].default_value*=.053
-n['Tint'].inputs[7].default_value=(.218,.476,.952,1.)
+n['Background'].inputs[1].default_value*=.045
+n['Tint'].inputs[7].default_value=(.231,.462,.924,1.)
 n['Shade'].inputs['Saturation'].default_value=.88
 n['Seen'].inputs['Saturation'].default_value=1.
-n['Seen'].inputs['Value'].default_value=.70
+n['Seen'].inputs['Value'].default_value=.69
 for o in group.all_objects:
     if 'Court • terrazzo paving' in o.name:
         mat=o.active_material.copy()
@@ -79,7 +91,17 @@ for o in group.all_objects:
         if bsdf:
             r=bsdf.inputs['Roughness']
             for c in list(r.links): mat.node_tree.links.remove(c)
-            r.default_value=.305
+            # The terrazzo takes a higher polish where chairs and shoes keep crossing.
+            nodes,links=mat.node_tree.nodes,mat.node_tree.links
+            foot=nodes.new('ShaderNodeTexNoise')
+            foot.inputs['Scale'].default_value=1.82
+            foot.inputs['Detail'].default_value=4.
+            links.new(nodes.new('ShaderNodeTexCoord').outputs['Object'],foot.inputs[0])
+            worn=nodes.new('ShaderNodeMapRange')
+            for key,val in [('From Min',.24),('From Max',.76),('To Min',.107),('To Max',.334)]:
+                worn.inputs[key].default_value=val
+            links.new(foot.outputs['Fac'],worn.inputs['Value'])
+            links.new(worn.outputs['Result'],r)
 # Striped timber shutters parked halfway down over the faces of the twelve counters.
 # In the evening the same assemblies roll up inside the hollow under the ring.
 from stage import life, m
@@ -185,6 +207,10 @@ street()
 s.render.use_persistent_data=True
 views={
  'nine':(*mark,-1.51),
+ 'enter':((13.31,-.53,1.42),(-.52,.41,2.36),24,4,-1.62),
+ 'from-road':((.28,-14.10,1.43),(-.44,.62,2.28),24,4,-1.62),
+ 'opening':((6.3,-16.44,26.13),(-.28,-.23,.84),29,5.6,-1.35),
+ 'crowns':((8.85,-4.32,21.66),(.34,-.25,1.53),23,5.6,-1.42),
  'minutes':((7.71,7.93,1.26),(-.65,-.2,3.12),21,3.4,-1.59),
  'window':((7.84,8.37,1.38),(-.85,.32,3.22),20,4,-1.55),
  'turn':((-8.19,8.15,1.47),(.82,.23,3.32),20,4,-1.53),
@@ -215,14 +241,14 @@ for name in sys.argv[1:] or views:
     print('MARK',name,obj.name if h else None,round(po.z,3),flush=True)
     if h and po.z>.13:
         print('RAISED SUPPORT',name,flush=True)
-    draw('summer-'+name,*views[name],0,True)
+    draw('summer-'+name,*views[name],0,name not in ('opening','crowns'))
 for name in sys.argv[1:]:
     if not name.startswith('noon-'):continue
     hands_at(12,0)
     screen.hide_render=False
-    for o in s.objects:
+    for o in list(s.objects):
         if o.type=='LIGHT' and o.data.type!='SUN':o.hide_render=True
-    for o in era.objects:
+    for o in list(era.objects):
         if o.name.startswith(('Lemon and','Coffee left','Wind light','Jacket','Table','Wine','Water glass','Standing pass','A bill','Bottle','Reading lamp','The board','A place at supper','Open wine','The bill','Steam above')):
             o.hide_render=True
     daylight(12,turn=degrees(atan2(market[1][0],market[0][0])),day='2026-08-06',skyname='high')
