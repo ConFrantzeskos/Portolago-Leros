@@ -6,6 +6,8 @@ For Codex and for Antigravity, each alone. Neither sees the other's answers befo
 
 The names: *lower shops* is the round block nearest the sea, *upper shops* the long one beside it, *bank and post office block* the two houses to the right of that. The *customs house* stands bottom left with two boats before it, the *Casa del Balilla* to its right. The *officers' villa* is the low house behind the Mercato, top right. What isn't outlined isn't asked about.
 
+**Three buildings are out of the test since 14:58 UTC:** the Mercato, the Albergo Roma and the cinema. They have been corrected since the sheets were drawn, so neither sheet has them where they stand now. Leave their question marks as they are and answer the other seven.
+
 **What to do.**
 
 1. Look at one building at a time, both sheets at full size, side by side. Not at a smaller copy.
