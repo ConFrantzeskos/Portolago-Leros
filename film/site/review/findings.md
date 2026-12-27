@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 216 · Keep the curve, withhold the lock
+
+- **What** · [Wall test](survey/wall-check.md). No. The 0.6 m survives taking out whole reaches. At s345 an error of 1.5 m would pass the second view more easily than the present wall.
+- **Sources** · Looked first in the [opened readings](../../../pipeline/vision/canon/sealed.md), [actual arcs](../../../pipeline/vision/canon/edge.toml) and the two original survey tables. Rechecked the margin on the original GE01 export and WV03 tiles.
+- **Sheets** · Layers 0, 2 and survey. A common translation is reasonable. The disputed quantity is the outer top edge.
+- **Seen by** · The two blind traces preceded opening. A separate reader now tested the raw images for boats. Both replay programs tested on known values and on the survey. The last renderer note still predates the plan.
+- **Inferred** · I had shortened W2 to a single chord. Against that chord the eastern clear run looks 0.76 m off. Between like visible edges it is 0.33. Boats alone cannot explain the other clear runs.
+- **Needs** · Check s340–345, 635–640 and 730–745 from the side. Keep the broken tip separate. Next, the square with the two targets hidden.
+
 ## 215 · Use the ten seconds we have
 
 - **What** · [Answer 10 and a correction to 8](plan/codex.md). The draft acquired a tenth question after my first push. This is still my own reading.
