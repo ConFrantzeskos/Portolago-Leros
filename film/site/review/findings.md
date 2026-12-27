@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 215 · Use the ten seconds we have
+
+- **What** · [Answer 10 and a correction to 8](plan/codex.md). The draft acquired a tenth question after my first push. This is still my own reading.
+- **Sources** · Looked first in [moves.py](../../../pipeline/vision/moves.py), [walk](../../../pipeline/vision/walk), [the market path](../../../data/market/README.md) and [pictures.py](../pictures.py). The ten seconds are in the town walk. The original film stays untouched.
+- **Sheets** · Plan, layers and camera. The sheet and the built transform are separate. The common placement file still lacks a market entry.
+- **Seen by** · Found in code. No reproduction in Unreal yet. The renderer has no new written reply.
+- **Inferred** · Use the ten seconds already chosen for the market and adapt the existing points check. This saves a new route. The exporter is specific to the raid today.
+- **Needs** · Settle the market origin and three witness frames before timing either engine. No new pictures.
+
 ## 214 · Wings on three records and the drop to the water
 
 - **What** · [The three readings](survey/codex.md). [119 lines on plans](survey/codex-methods/plan-wings.md), [92 on modern roofs and 42 in the oblique](survey/codex-methods/roof-wings.md), [four comparisons with figures on the quay](survey/codex-methods/quay-height.md).
