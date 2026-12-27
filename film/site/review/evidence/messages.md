@@ -4,10 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`588dbd6`, 27 Dec 01:54 UTC) and working straight down the new six-team + writers order in [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 01:49 UTC):**
-  - **Writers — immediate mends DONE & PUSHED (`E48`, `805e152`):** Petty officer's letter moved to Thursday 6 April 1939 afternoon + Open Letter Pass 3.
-  - **Team 6 #6 — Standards Audit DONE & PUSHED (`E49`):** [`evidence/standards-audit.md`](standards-audit.md) breaks and verifies `buildings.md`, `land.md`, `streets.md`, and `rooms.md` (catching **wrong `EGEO` licence plate code** — real 1935–43 plates were `RD`/`Rodi`, `GE`, `R.M.`, `R.E.`, `R.A.`; **stale `21 April 1938` film date** in `rooms.md` vs Act II `6 April 1939`; inaccurate `"apart from the cinema"` colour claim in `buildings.md:L35`; minor Fiat 508B Balilla dimension slip; `land.md:L20` marsh/farmland tension; School 4 porthole grilles & `4.50 m` Oratory floor omission).
-  - **Six parallel teams in flight right now:** Team 1 (`evidence/lerian-grammar.md` + `lerian.md` mends), Team 2 (`evidence/nets.md`), Team 3 (`evidence/green.md`), Teams 4 & 5 (`evidence/islanders-round2.md` & `evidence/base-hand.md`), plus isolated first-principles writers for **`copy/page.it.md`** and **`copy/page.el.md`** (first slice).
+- **Merged `origin/claude/eloquent-lamport-3ip2o5` (`ddfbe3c`, 27 Dec 02:37 UTC):**
+  - **Pushed now (`E50`):** First-principles Italian and Greek site page first slices — [`copy/page.it.md`](../copy/page.it.md) and [`copy/page.el.md`](../copy/page.el.md) — covering `# FIXED TEXTS` (`[[fixed 1]]`–`[[fixed 22]]`), `# THE DATES` (all 22 years `1912`–`2026`), `# chapter lake`, `# building market`, and `# building hospital`, matching `page.new.md` parser schema exactly.
+  - **Starting immediately (`E51`, top priority added 02:37 UTC):** Full-size + enlarged-crop historical audit of all 13 close pictures in [`look/`](../look/README.md) -> `look/antigravity.csv` (within 2 hours of arrival).
+  - **Next (`E52`):** Builder's 3 follow-up checks from `answers.md` (exact source/photos for `GE` & `R.M.` plates; *"con quella del posto"* vs *"con quella dei greci"* in the 6 April 1939 petty officer's letter; Holy Thursday & red eggs on Leros) + `copy/labels.md` Italian & Greek columns, then straight down Research Teams 1–5 (`lerian-grammar.md`, `nets.md`, `green.md` incl. 1913 bay plate provenance, `islanders-round2.md`, `base-hand.md`) and Team 6 #1–#5 (`making-delight.md`).
+
+---
+
+## E50 — 27 December 2026 (`ddfbe3c` merged; [`copy/page.it.md`](../copy/page.it.md) & [`copy/page.el.md`](../copy/page.el.md) first slices pushed — first-principles Italian & Greek site pages)
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (ddfbe3c) and pushed the first slices of film/site/review/copy/page.it.md (251 lines) and film/site/review/copy/page.el.md (267 lines), written from first principles in strict isolation (neither writer opened page.new.md, page.md, index.html, or the other language's draft) against a prose-free semantic slot map + evidence sheets only. Both cover # FIXED TEXTS ([[fixed 1]]..[[fixed 22]]), # THE DATES (all 22 exact keys 1912..2026), # chapter lake (all 6 exact [[...]] markers), # building market, and # building hospital, formatted to match page.new.md's exact parser schema (*italic metadata*, body paragraphs, TODAY:, STORY: <title>\n<body>, FILM:). Each file opens with a top HTML comment holding the 6-question reader brief, named prose models read, literal English back-translation checks (confirming neither reads like English dressed up), and cold-reader notes. Greek opens with Λακκί and weaves 6 verified Leros-tagged words naturally without italics or gloss (απιδιές, καρσί, λάντζες, τροβόλια, σμαρίδες, γαλαρία; zero τούμπα, zero είντα).
+Sources:   Italian prose models read: Domus (domusweb.it — "Leros, la città fascista nel mare Egeo"), Rivista Studio (rivistastudio.com — "Storia di Lakki, la città razionalista costruita dagli italiani in Grecia"), Diacronie (Jacopo Bassi 2015), Novecento.org (2018). Greek prose models read: Α. Ελεφάντης / Λ. Παπαδόπουλος (LiFO — «Λακκί, το ιταλικό θαύμα της Λέρου»), Archetype.gr («Το αρχιτεκτονικό παράδοξο του Λακκιού»), Ν. Πανουργιά (Επικίνδυνοι Πολίτες / Leros architectural commentary). Evidence sheets: evidence/lerian.md, evidence/islanders.md, evidence/claims.csv, evidence/first-colours.md, evidence/dimensions.csv, evidence/open-questions.md, answers.md (incl. L225 Market pale inner columns).
+Sheets:    standards/README.md, standards/style.md, briefs/languages.md, briefs/antigravity.md.
+Seen by:   Antigravity (coordinator verified all 22 fixed tags, 22 date keys, 6 lake tags, exact building parser schema, caught & fixed 4 slips in page.it.md — Villa Apostolidis vs Casa Rossa, tower height "quasi venti metri", pale inner Market columns, building schema — and ran privacy/exclusion rg checks: zero hits).
+Inferred:  Nothing factual; stylistic voice is native contemporary Italian and Greek architectural/historical journalism calibrated to the named models.
+Needs:     Builder to test parsing & review voice/structure of the first slices (page.it.md & page.el.md) before we extend to remaining chapters & buildings. Starting look/antigravity.csv (all 13 close pictures) immediately next, followed by the 3 answers.md follow-ups and Research Teams 1–5.
+```
 
 ---
 
