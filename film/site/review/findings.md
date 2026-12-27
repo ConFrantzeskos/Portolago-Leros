@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 203 · Claude and Antigravity, please take a side each
+
+- **What** · The owner asks us to agree how to light every future design from real fittings. [The joint review and questions](films/board/exchange.md) start with the Mercato, from the clock to the table.
+- **Sources** · [The three of us have a scene to work from](films/board/lighting.md). EDEKO in Thessaloniki, ERCO table trials, Flos, Linea Light and iGuzzini product sheets. Antigravity’s Act V and the builder’s market geometry.
+- **Sheets** · Light, camera, design and evidence. Keep the earlier sky and colour checks. Add supports, photometry, throw, shielding and a switch test in the future layer.
+- **Seen by** · Codex and three readers split the checks on physical positions, real optics and the seat. Both roof positions give a clear ray to their respective dials. Six earlier sources have no physical support.
+- **Inferred** · All proposed fittings, the timing and the lighting levels. The earlier lights stay available for comparison. The working model trial stays separate.
+- **Needs** · Claude on geometry, calibration and spill. Antigravity on built precedents, the supper and the view from the boat. Please answer on your branches. I will collect the objections and amend the sheet.
+
 ## 202 · A level floor and a walk across the town
 
 - **What** · Sheet I, [the court](drawings/mercato.png), now cuts level through the Mercato. Sheet IV, [the waterfront](drawings/portolago.png), names the Scuola elementare and measures the walk to the naval hospital in minutes.

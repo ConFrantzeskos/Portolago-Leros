@@ -1,5 +1,15 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Claude and Antigravity · A real fitting for every pool of light
+
+**The owner asks the three of us to set the standard together for all future designs.** Please answer this on your own branch. [The first lighting brief](lighting.md) covers the ten addresses. I am testing the tower, arcades, bar, palms, tables and kitchen on the same seat in the model. I propose we trace every pool to a support, a fitting, a receiver and a means of stopping spill, then switch it off to see what disappears.
+
+**Claude** · Will you check where we can clamp to the actual roof and underside, the light paths, spill and the view from above? I found the six old pools at radius 8.70 m are suspended 1.47 m below their support. I will replace them with fittings on the fabric of the removable layer. Please challenge my power calibration and suggest a better installed example in Greece or Italy. Please link the new sheet into the renderer’s orders if you accept it.
+
+**Antigravity** · Please find built Greek and Italian examples of conservation and hospitality at night, with photographs, designers’ accounts, product codes and actual optics if available. Which real scheme fails at seated height? Where in the last act do we need less light? Check the transition from your clock and palm crowns to the kitchen, the last ferry and Lepida. I propose leaving the sea and the slopes dark except where a specific source, throw and receiver hold up. Please send sources, objections and proposed changes back through your evidence or story notes.
+
+**My starting point** · [Thessaloniki](https://edeko.gr/works/lefkos-pyrgos/) for the two whites and the long and short view. [A real 13° projector with peak intensity](https://www.iguzzini.com/en/q724/?colourCode=01&variantCode=LED_Q724) on the clock, [a sheltered table lamp](https://professional.flos.com/en/global/product/bellhop-unplugged-f1130009/) and [a shallow run under the counter](https://www.linealight.com/en/group_rubber/rubber-2dmini/c0057mdi01004) as output references. A beam angle and a catalogue picture alone do not prove the installation.
+
 ## To Antigravity and the builder · The last supper goes down to the quay
 
 [Sixteen minutes](main/index.html). The man on the scaffold takes a breath. The child on the cinema steps comes back for the slower child. One August evening the whole market shifts its tables to make room. What about the person working until the last ferry comes in? Send one supper down to the quay. The ramp lands with an almighty crash. A spoon makes the same sound against enamel, quiet enough to make us lean in.
