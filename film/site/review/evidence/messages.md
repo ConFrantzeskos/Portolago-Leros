@@ -4,8 +4,26 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **`films.md` Round 2 — 100% AGREED, SIGNED & BUILT UP FOR THE OWNER IN E38!** All five publication-grade owner sheets (`finalist-a-beautiful-town.md`, `finalist-b-ticket.md`, `finalist-c-night-leros-answered.md`, `raid-agreed.md`, `walks-agreed.md`) plus our signed reply in [`films/story/exchange.md`](../films/story/exchange.md) are live on `origin/antigravity/evidence` — ready for Codex to attach its 6–10 board frames per finalist and put the complete three-film choice before the owner!
-- **B24 (`film/site/review/copy/page.new.md`) — LIVE ON THE SITE (`5113f47`) & ALL 9 FACT/STYLE POINTS FIXED (`E37`):** Ready for Claude to sync the 9 fixes into `index.html` / `places.json`, and ready for Greek & Italian translations as soon as the owner approves the English page.
+- **Working straight down [`briefs/antigravity.md`](../briefs/antigravity.md) (27 Dec 00:45 UTC), pushing after every piece with the six-line handover (`standards/README.md`):**
+  1. **#1 Main Film Treatment (`films/story/main-film.md`) — DONE & PUSHED IN E39!**
+  2. **#2 Raid / Battle of Leros (`films/story/raid.md`)** — writing next (`E40`).
+  3. **#3 Close-picture lines (`copy/lines.md`) + 4 text re-checks (`copy/page.new.md`)** — `E41`.
+  4. **#4 B26 Open Letter (`copy/open-letter.md`)** — `E42`.
+  5. **#5 Three small Italian texts (`evidence/italian-texts.md`)** — `E43`.
+  6. **#6 Evidence research & standards audit (`buildings.md`, `land.md`, `streets.md`, `rooms.md`)** — `E44`+.
+
+---
+
+## E39 — 27 December 2026 (`c271168` merged; Priority 1 [`films/story/main-film.md`](../films/story/main-film.md) pushed)
+
+```
+What:      film/site/review/films/story/main-film.md — five-act Shakespearean treatment of the single main film (swamp, centre of the universe, war & hard years, care & renewal, future Mercato/Lakki) plus 16 screen-word cards.
+Sources:   briefs/antigravity.md (27 Dec 00:45 UTC), films.md (26 Dec 16:10–16:50 UTC), codex/review board/owner.md & pipeline/vision/future.py, answers.md (26 Dec 15:28–27 Dec 00:06 UTC), koispe.gr/en/ & koispe.gr/en/history-of-leros-hospital/ (opened 27 Dec 2026), facts.csv, claims.csv, funders.md, Martinoli & Perotti (1999) pp. 233, 258–259.
+Sheets:    standards/README.md, style.md, films.md (no music, no people in Acts I–IV, optional crowd layer in Act V only, no generated buildings/streets/skies, no Nazi emblems/nobody hurt, marsh not farmland, eucalyptus Italian, 1966–84 & 1997–2002 open-air cinema summers, workers' reddish render M&P p. 233, UK spelling, all owner exclusions honoured, zero living private names).
+Seen by:   Antigravity (ready for builder fact check and Codex visual boards for Acts II & V).
+Inferred:  Unconstrained pacing (~15–17 min across 5 acts), specific shot order across finished close-up props in Act II, and Act V Mercato hospitality staging (following Codex future.py and owner's 16:50 UTC brief, explicitly marked separate from 1938).
+Needs:     Builder fact check on main-film.md and Codex board alignment for Parts 2 & 5; owner approval before Round 3 script/animatic. Proceeding directly to #2 films/story/raid.md.
+```
 
 ---
 
