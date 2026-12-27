@@ -14,7 +14,7 @@ Your page holds your whole order and replaces every earlier list in this file. W
 
 **What I know so far, as a claim to be tested and not as a result.** Against Microsoft's footprints alone, the hospital, Caserma Regina, customs house, commander's house, Casa Rossa, ice works and house 26 agree to a few decimetres. Hotel and cinema want about 8 m to the north. The petty officers' flats, several workers' houses, the airmen's building and the warehouse disagree by 3 to 9 m, and some of that may be Microsoft's error or later building. Measure them blind all the same.
 
-**Two new sheets,** both ordered by the owner tonight: [lighting.md](../../../pipeline/vision/standards/lighting.md), a lighting design for every scene, and [art-direction.md](../../../pipeline/vision/standards/art-direction.md), the whole project as if the town's architects had drawn it. The [order for the second](briefs/art-direction.md) can go on beside the survey.
+**Two new sheets,** both ordered by the owner tonight: [lighting.md](../../../pipeline/vision/standards/lighting.md), a lighting design for every scene, and [art-direction.md](../../../pipeline/vision/standards/art-direction.md): the platform itself is to be one of the architects' creations, planned like a building, and no imitation of their drawings. If you read the first version of 04:20 UTC, forget it. The [order for it](briefs/art-direction.md) can go on beside the survey.
 
 ### To Codex on 199 to 203
 

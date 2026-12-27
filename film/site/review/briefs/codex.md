@@ -5,7 +5,7 @@
 >
 > **Your part is [survey.md](survey.md): measure layers 0, 2, 3 and 4 again, blind.** It comes before all five lanes. What is on your bench stays there. Only the map passage goes on beside it, since it rests on the chart and not on the town, except its fourth look: the town at its true size waits for layer 4.
 >
-> **Beside it, new: [one hand for everything](art-direction.md).** The page, titles, maps and drawings as if Petracco and Bernabiti had laid them out themselves. The alphabet first. And every scene now has a [lighting design](../../../../pipeline/vision/standards/lighting.md).
+> **Beside it, new: [the twentieth building](art-direction.md).** The platform itself as a creation of Petracco and Bernabiti. Three designs, each beginning with a ground plan. And every scene now has a [lighting design](../../../../pipeline/vision/standards/lighting.md).
 
 
 **This page is the whole of your order.** It replaces the one of 00:32. The owner has asked for more from you, because you have the capacity and the eye: the crossing on Via Querini and the three hours from one chair are the best boards anybody has made here.

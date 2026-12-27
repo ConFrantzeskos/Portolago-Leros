@@ -29,7 +29,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 15. **Every scene has a lighting design,** inside and out, shops too, in 1938 and in the future, even where no lamp is on. [lighting.md](lighting.md)
 16. **What was curved is stored and built as a curve,** and every position is checked against two surveys before anything is built on it. [layers.md](layers.md)
-17. **Page, titles, maps and drawings look as if they came from the architects' own office.** [art-direction.md](art-direction.md)
+17. **The platform is itself one of the architects' creations.** It is planned as they planned a building, with today's means. It never imitates their drawings. [art-direction.md](art-direction.md)
 18. **Film and page say early where Leros lies, why that mattered and how small the town is.**
 
 ## Which source outranks which
@@ -54,7 +54,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 | Sheet | Covers | Check |
 |---|---|---|
 | **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
-| [art-direction.md](art-direction.md) | the look of page, titles, maps, drawings and compositions, after the architects' own sheets | by eye, beside their drawings |
+| [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
 | [lighting.md](lighting.md) | what the light is for: a plan for every scene, inside and out, by day and after dark | every picture names its plan |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |

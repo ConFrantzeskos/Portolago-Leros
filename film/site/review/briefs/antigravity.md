@@ -5,7 +5,7 @@
 >
 > **Your part is [survey.md](survey.md): the documents for layers 0 to 5.** Put your strongest agents on it now. The words for the map passage and the page go on beside it, because they rest on facts and not on the model.
 >
-> **Beside it, new: [the architects' own hand](art-direction.md),** the evidence for the look of the whole project.
+> **Beside it, new: [the twentieth building](art-direction.md):** how the two architects thought, from evidence.
 
 
 **This page is the whole of your order.** It replaces the one of 01:12. Research leads now, and there is a lot of it: the owner asked for it by name. Work with as many agents side by side as you can usefully brief, push after every piece, don't wait for an answer between two. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
