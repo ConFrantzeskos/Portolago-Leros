@@ -1,0 +1,193 @@
+layer,object,point,east,north,up,grade,state,source,may be out by,confidence,margin,pixel u,pixel v,right of A24 m,within 0.5 m
+2,West elbow,s0000.00 start,2244.95,-4129.67,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,276.04,528.68,1.210,can't tell
+2,West elbow,s0005.00,2247.02,-4125.10,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,280.36,519.04,0.725,can't tell
+2,West elbow,s0010.00,2249.41,-4120.76,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,285.37,509.87,0.641,can't tell
+2,West quay,s0015.00,2252.39,-4117.09,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,pier gap,291.61,502.13,0.736,can't tell
+2,West quay,s0020.00,2256.57,-4114.57,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,pier gap,300.38,496.80,0.972,can't tell
+2,West quay,s0025.00,2260.78,-4111.84,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,309.19,491.05,1.065,can't tell
+2,West quay,s0030.00,2264.89,-4109.01,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,317.82,485.06,1.025,can't tell
+2,West quay,s0035.00,2269.02,-4106.18,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,326.47,479.09,0.981,can't tell
+2,West quay,s0040.00,2273.19,-4103.42,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,335.21,473.26,1.030,can't tell
+2,West quay,s0045.00,2277.40,-4100.72,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,344.05,467.55,1.149,can't tell
+2,West quay,s0050.00,2281.62,-4098.05,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,352.89,461.90,1.288,can't tell
+2,West quay,s0055.00,2285.79,-4095.28,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,361.64,456.06,1.329,can't tell
+2,West quay,s0060.00,2289.88,-4092.41,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,370.20,449.99,1.228,can't tell
+2,West quay,s0065.00,2294.04,-4089.63,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,378.93,444.11,1.250,can't tell
+2,West quay,s0070.00,2298.07,-4087.19,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,387.37,438.97,1.521,can't tell
+2,Long quay,s0075.00,2302.56,-4086.37,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,396.80,437.22,1.548,can't tell
+2,Long quay,s0080.00,2307.47,-4085.85,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,407.11,436.10,1.621,can't tell
+2,Long quay,s0085.00,2312.43,-4085.25,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,417.52,434.82,1.620,can't tell
+2,Long quay,s0090.00,2317.40,-4084.59,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,427.93,433.42,1.564,can't tell
+2,Long quay,s0095.00,2322.35,-4083.93,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,438.32,432.00,1.497,can't tell
+2,Long quay,s0100.00,2327.31,-4083.29,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,448.74,430.64,1.458,can't tell
+2,Long quay,s0105.00,2332.28,-4082.72,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,459.15,429.42,1.478,can't tell
+2,Long quay,s0110.00,2337.25,-4082.21,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,469.58,428.32,1.566,can't tell
+2,Long quay,s0115.00,2342.23,-4081.69,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,480.03,427.22,1.651,can't tell
+2,Long quay,s0120.00,2347.19,-4081.12,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,490.45,426.01,1.686,can't tell
+2,Long quay,s0125.00,2352.16,-4080.54,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,500.88,424.77,1.707,can't tell
+2,Long quay,s0130.00,2357.14,-4080.03,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,511.31,423.68,1.795,can't tell
+2,Long quay,s0135.00,2362.12,-4079.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,521.76,422.74,1.960,can't tell
+2,Long quay,s0140.00,2367.10,-4079.14,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,532.23,421.76,2.105,can't tell
+2,Long quay,s0145.00,2372.07,-4078.56,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,542.64,420.53,2.127,can't tell
+2,Long quay,s0150.00,2377.02,-4077.89,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,553.05,419.10,2.058,can't tell
+2,Long quay,s0155.00,2381.99,-4077.36,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,563.47,417.96,2.114,can't tell
+2,Long quay,s0160.00,2386.98,-4076.95,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,573.93,417.08,2.308,can't tell
+2,Long quay,s0165.00,2391.96,-4076.44,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,584.38,415.98,2.395,can't tell
+2,Long quay,s0170.00,2396.91,-4075.78,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,594.77,414.57,2.333,can't tell
+2,Long quay,s0175.00,2401.88,-4075.16,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,605.20,413.25,2.313,can't tell
+2,Long quay,s0180.00,2406.85,-4074.68,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,615.63,412.23,2.437,can't tell
+2,Long quay,s0185.00,2411.83,-4074.21,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,626.07,411.21,2.565,can't tell
+2,Long quay,s0190.00,2416.80,-4073.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,636.50,409.92,2.558,can't tell
+2,Long quay,s0195.00,2421.75,-4072.94,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,646.89,408.51,2.497,can't tell
+2,Long quay,s0200.00,2426.71,-4072.38,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,657.31,407.32,2.538,can't tell
+2,Long quay,s0205.00,2431.70,-4071.91,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,667.76,406.31,2.662,can't tell
+2,Long quay,s0210.00,2436.67,-4071.41,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,678.20,405.25,2.764,can't tell
+2,Long quay,s0215.00,2441.65,-4070.85,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,moorings,688.64,404.04,2.799,can't tell
+2,Long quay,s0220.00,2446.61,-4070.24,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,699.05,402.74,2.791,can't tell
+2,Long quay,s0225.00,2451.56,-4069.61,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,709.45,401.39,2.759,can't tell
+2,Long quay,s0230.00,2456.53,-4068.96,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,719.86,400.02,2.714,can't tell
+2,Long quay,s0235.00,2461.48,-4068.32,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,730.26,398.65,2.671,can't tell
+2,Long quay,s0240.00,2466.45,-4067.69,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,740.68,397.29,2.637,can't tell
+2,Long quay,s0245.00,2471.41,-4067.08,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,751.09,396.00,2.629,can't tell
+2,Long quay,s0250.00,2476.36,-4066.50,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,761.49,394.75,2.646,can't tell
+2,Long quay,s0255.00,2481.34,-4065.94,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,771.93,393.56,2.677,can't tell
+2,Long quay,s0260.00,2485.82,-4065.45,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,781.33,392.51,2.774,can't tell
+2,Lookout,s0265.00,2489.53,-4066.30,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,789.13,394.28,2.626,can't tell
+2,Lookout,s0270.00,2494.69,-4068.21,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,799.96,398.30,2.381,can't tell
+2,Lookout,s0275.00,2500.55,-4066.28,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,812.24,394.21,1.775,can't tell
+2,Lookout,s0280.00,2503.90,-4061.66,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,819.26,384.46,0.706,can't tell
+2,Lookout,s0285.00,2504.15,-4056.56,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,819.77,373.71,-0.322,can't tell
+2,Main sweep,s0290.00,2502.00,-4051.98,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,815.24,364.07,-0.778,can't tell
+2,Main sweep,s0295.00,2504.45,-4048.27,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,820.37,356.24,1.240,can't tell
+2,Main sweep,s0300.00,2507.18,-4044.43,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,826.09,348.14,1.127,can't tell
+2,Main sweep,s0305.00,2510.24,-4040.50,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,832.49,339.86,1.155,can't tell
+2,Main sweep,s0310.00,2513.38,-4036.65,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,839.07,331.72,1.186,can't tell
+2,Main sweep,s0315.00,2516.54,-4032.80,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,845.69,323.60,1.140,can't tell
+2,Main sweep,s0320.00,2519.68,-4028.93,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,852.26,315.43,0.968,can't tell
+2,Main sweep,s0325.00,2522.83,-4025.06,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,858.86,307.26,0.727,can't tell
+2,Main sweep,s0330.00,2526.37,-4021.54,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,866.29,299.84,0.938,can't tell
+2,Main sweep,s0335.00,2530.51,-4018.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,874.97,293.62,1.903,can't tell
+2,Main sweep,s0340.00,2534.51,-4015.56,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,883.35,287.20,2.643,can't tell
+2,Main sweep,s0345.00,2538.02,-4012.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,890.71,279.77,2.631,can't tell
+2,Main sweep,s0350.00,2541.23,-4008.21,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,897.43,271.68,2.138,can't tell
+2,Main sweep,s0355.00,2544.14,-4004.05,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,903.53,262.90,1.154,can't tell
+2,Main sweep,s0360.00,2547.03,-3999.82,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,909.57,253.98,0.042,can't tell
+2,Main sweep,s0365.00,2550.52,-3996.23,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,916.89,246.41,-0.267,can't tell
+2,Main sweep,s0370.00,2554.58,-3993.27,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,925.39,240.16,0.191,can't tell
+2,Main sweep,s0375.00,2558.67,-3990.37,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,933.97,234.02,0.621,can't tell
+2,Main sweep,s0380.00,2562.64,-3987.36,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,942.30,227.68,0.795,can't tell
+2,Main sweep,s0385.00,2566.64,-3984.39,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,pier gap,950.67,221.40,0.905,can't tell
+2,Main sweep,s0390.00,2570.76,-3981.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,pier gap,959.31,215.50,1.107,can't tell
+2,Main sweep,s0395.00,2575.03,-3979.03,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,968.26,210.08,1.454,can't tell
+2,Main sweep,s0400.00,2579.32,-3976.56,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,977.27,204.84,1.750,can't tell
+2,Main sweep,s0405.00,2583.58,-3974.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,986.20,199.52,1.847,can't tell
+2,Main sweep,s0410.00,2587.87,-3971.58,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,995.19,194.34,1.843,can't tell
+2,Main sweep,s0415.00,2592.25,-3969.30,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1004.39,189.51,1.890,can't tell
+2,Main sweep,s0420.00,2596.73,-3967.19,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1013.77,185.05,1.988,can't tell
+2,Main sweep,s0425.00,2601.27,-3965.25,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1023.30,180.94,2.121,can't tell
+2,Main sweep,s0430.00,2605.87,-3963.43,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1032.95,177.09,2.262,can't tell
+2,Main sweep,s0435.00,2610.50,-3961.71,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1042.66,173.45,2.380,can't tell
+2,Main sweep,s0440.00,2615.16,-3960.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1052.43,169.92,2.435,can't tell
+2,Main sweep,s0445.00,2619.83,-3958.38,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1062.22,166.41,2.397,can't tell
+2,Main sweep,s0450.00,2624.50,-3956.73,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1072.02,162.91,2.253,can't tell
+2,Main sweep,s0455.00,2629.18,-3955.10,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1081.83,159.45,2.039,can't tell
+2,Main sweep,s0460.00,2633.90,-3953.50,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1091.73,156.08,1.776,can't tell
+2,Main sweep,s0465.00,2638.64,-3952.00,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1101.67,152.89,1.527,can't tell
+2,Main sweep,s0470.00,2643.44,-3950.68,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1111.75,150.09,1.386,can't tell
+2,Main sweep,s0475.00,2648.31,-3949.67,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1121.97,147.95,1.484,can't tell
+2,Main sweep,s0480.00,2653.23,-3948.88,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1132.30,146.27,1.748,can't tell
+2,Main sweep,s0485.00,2658.15,-3948.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1142.61,144.48,1.883,can't tell
+2,Main sweep,s0490.00,2663.03,-3947.08,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1152.84,142.44,1.838,can't tell
+2,Main sweep,s0495.00,2667.92,-3946.12,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1163.10,140.40,1.734,can't tell
+2,Main sweep,s0500.00,2672.81,-3945.24,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1173.37,138.53,1.639,can't tell
+2,Main sweep,s0505.00,2677.72,-3944.44,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1183.68,136.84,1.568,can't tell
+2,Main sweep,s0510.00,2682.64,-3943.64,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1194.00,135.13,1.401,can't tell
+2,Main sweep,s0515.00,2687.55,-3942.69,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1204.30,133.11,1.025,can't tell
+2,Main sweep,s0520.00,2692.47,-3941.82,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1214.62,131.25,0.639,can't tell
+2,Main sweep,s0525.00,2697.45,-3941.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1225.08,130.78,0.840,can't tell
+2,Main sweep,s0530.00,2702.45,-3941.71,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1235.57,131.00,1.284,can't tell
+2,Main sweep,s0535.00,2707.44,-3941.55,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,pier gap,1246.03,130.63,1.366,can't tell
+2,Main sweep,s0540.00,2712.40,-3941.21,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1256.44,129.90,1.186,can't tell
+2,Main sweep,s0545.00,2717.37,-3940.97,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1266.88,129.39,1.020,can't tell
+2,Main sweep,s0550.00,2722.36,-3941.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1277.34,129.52,1.060,can't tell
+2,Main sweep,s0555.00,2727.32,-3941.50,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1287.77,130.47,1.411,can't tell
+2,Main sweep,s0560.00,2732.28,-3942.05,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1298.17,131.61,1.751,can't tell
+2,Main sweep,s0565.00,2737.24,-3942.39,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1308.57,132.31,1.783,can't tell
+2,Main sweep,s0570.00,2742.21,-3942.48,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1319.01,132.50,1.489,can't tell
+2,Main sweep,s0575.00,2747.21,-3942.48,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1329.51,132.48,1.007,can't tell
+2,Main sweep,s0580.00,2752.19,-3942.86,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1339.96,133.26,0.816,can't tell
+2,Main sweep,s0585.00,2757.08,-3943.83,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1350.23,135.28,1.148,can't tell
+2,Main sweep,s0590.00,2761.96,-3944.88,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1360.48,137.48,1.476,can't tell
+2,Main sweep,s0595.00,2766.88,-3945.67,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1370.81,139.14,1.472,can't tell
+2,Main sweep,s0600.00,2771.81,-3946.37,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1381.15,140.59,1.299,can't tell
+2,Main sweep,s0605.00,2776.74,-3947.14,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1391.50,142.19,1.119,can't tell
+2,Main sweep,s0610.00,2781.64,-3948.08,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1401.78,144.16,1.051,can't tell
+2,Main sweep,s0615.00,2786.50,-3949.20,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1411.98,146.50,1.092,can't tell
+2,Main sweep,s0620.00,2791.33,-3950.43,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1422.13,149.09,1.197,can't tell
+2,Main sweep,s0625.00,2796.12,-3951.80,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1432.19,151.96,1.375,can't tell
+2,Main sweep,s0630.00,2800.87,-3953.35,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1442.15,155.22,1.680,can't tell
+2,Main sweep,s0635.00,2805.59,-3954.93,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1452.07,158.53,1.953,can't tell
+2,Main sweep,s0640.00,2810.39,-3956.28,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1462.14,161.35,1.926,can't tell
+2,Main sweep,s0645.00,2815.23,-3957.47,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1472.30,163.85,1.676,can't tell
+2,Main sweep,s0650.00,2819.99,-3958.89,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1482.30,166.82,1.595,can't tell
+2,Main sweep,s0655.00,2824.73,-3960.43,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1492.25,170.06,1.577,can't tell
+2,Main sweep,s0660.00,2829.57,-3961.68,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1502.41,172.68,1.179,can't tell
+2,Main sweep,s0665.00,2834.43,-3962.90,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1512.61,175.23,0.672,can't tell
+2,Main sweep,s0670.00,2839.08,-3964.71,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1522.38,179.03,0.720,can't tell
+2,Main sweep,s0675.00,2843.56,-3966.91,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1531.80,183.66,1.104,can't tell
+2,Main sweep,s0680.00,2848.08,-3969.04,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1541.28,188.13,1.336,can't tell
+2,Main sweep,s0685.00,2852.58,-3971.17,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1550.74,192.61,1.504,can't tell
+2,Main sweep,s0690.00,2856.98,-3973.49,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1559.98,197.49,1.793,can't tell
+2,Main sweep,s0695.00,2861.30,-3975.98,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1569.05,202.71,2.170,can't tell
+2,Main sweep,s0700.00,2865.56,-3978.52,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1578.00,208.06,2.544,can't tell
+2,Main sweep,s0705.00,2869.86,-3980.95,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1587.04,213.15,2.679,can't tell
+2,Main sweep,s0710.00,2874.24,-3983.23,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1596.24,217.96,2.541,can't tell
+2,Main sweep,s0715.00,2878.57,-3985.60,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1605.33,222.94,2.372,can't tell
+2,Main sweep,s0720.00,2882.81,-3988.12,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1614.24,228.23,2.235,can't tell
+2,Main sweep,s0725.00,2887.04,-3990.67,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1623.11,233.59,1.968,can't tell
+2,Main sweep,s0730.00,2891.23,-3993.30,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1631.93,239.12,1.619,can't tell
+2,Main sweep,s0735.00,2895.27,-3996.16,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1640.40,245.14,1.375,can't tell
+2,Main sweep,s0740.00,2898.99,-3999.39,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1648.23,251.93,1.380,can't tell
+2,Main sweep,s0745.00,2902.40,-4002.93,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1655.40,259.39,1.564,can't tell
+2,Main sweep,s0750.00,2905.61,-4006.62,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1662.14,267.15,1.698,can't tell
+2,Main sweep,s0755.00,2908.49,-4010.53,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1668.20,275.38,1.862,can't tell
+2,Main sweep,s0760.00,2911.05,-4014.62,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1673.60,284.00,1.969,can't tell
+2,Main sweep,s0765.00,2913.48,-4018.78,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1678.70,292.75,1.763,can't tell
+2,Main sweep,s0770.00,2915.46,-4023.19,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1682.87,302.04,1.563,can't tell
+2,Main sweep,s0775.00,2916.86,-4027.83,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1685.82,311.82,1.527,can't tell
+2,Main sweep,s0780.00,2918.06,-4032.57,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1688.35,321.81,1.266,can't tell
+2,Main sweep,s0785.00,2918.85,-4037.42,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1690.03,332.03,1.024,can't tell
+2,Main sweep,s0790.00,2919.38,-4042.34,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1691.16,342.38,0.660,can't tell
+2,Main sweep,s0795.00,2919.78,-4047.34,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1692.01,352.92,0.053,can't tell
+2,Main sweep,s0800.00,2919.31,-4052.31,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1691.04,363.41,-0.029,can't tell
+2,Main sweep,s0805.00,2918.59,-4057.27,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1689.54,373.85,-0.212,can't tell
+2,Main sweep,s0810.00,2917.61,-4062.20,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1687.50,384.26,-0.478,can't tell
+2,Main sweep,s0815.00,2915.97,-4066.95,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1684.08,394.28,-0.417,can't tell
+2,Main sweep,s0820.00,2913.81,-4071.50,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1679.57,403.87,-0.148,can't tell
+2,Main sweep,s0825.00,2911.56,-4075.97,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,weak,rock or face unresolved,1674.84,413.30,-0.144,can't tell
+2,Point west,s0830.00,2909.21,-4080.39,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1669.93,422.62,-0.425,can't tell
+2,Point west,s0835.00,2906.73,-4084.72,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1664.75,431.75,-0.331,can't tell
+2,Point west,s0840.00,2904.27,-4089.07,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1659.59,440.93,-0.250,can't tell
+2,Point west,s0845.00,2901.84,-4093.45,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1654.52,450.16,-0.221,can't tell
+2,Point west,s0850.00,2899.46,-4097.84,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1649.53,459.43,-0.229,can't tell
+2,Point west,s0855.00,2897.11,-4102.26,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1644.61,468.74,-0.284,can't tell
+2,Point west,s0860.00,2894.76,-4106.67,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1639.68,478.05,-0.325,can't tell
+2,Point west,s0865.00,2892.25,-4111.00,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1634.43,487.18,-0.201,can't tell
+2,Point west,s0870.00,2889.46,-4115.17,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1628.61,495.99,0.246,can't tell
+2,Point west,s0875.00,2886.87,-4119.45,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1623.17,505.03,0.471,can't tell
+2,Point west,s0880.00,2885.52,-4124.03,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1620.36,514.67,-0.630,can't tell
+2,Point end,s0885.00,2887.59,-4127.08,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1624.71,521.09,0.264,can't tell
+2,Point end,s0890.00,2891.96,-4129.73,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1633.88,526.66,0.587,can't tell
+2,Rough edge,s0895.00,2896.77,-4130.73,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,rough tip proxy,1643.99,528.75,0.316,can't tell
+2,Rough edge,s0900.00,2901.70,-4129.40,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,rough tip proxy,1654.34,525.94,-0.373,can't tell
+2,Rough edge,s0905.00,2906.67,-4128.82,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,8 m,weak,rough tip proxy,1664.76,524.70,-0.302,can't tell
+2,Point east,s0910.00,2911.77,-4128.64,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1675.47,524.30,0.187,can't tell
+2,Point east,s0915.00,2914.55,-4124.45,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1681.28,515.47,0.457,can't tell
+2,Point east,s0920.00,2917.18,-4120.18,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1686.79,506.46,0.740,can't tell
+2,Point east,s0925.00,2919.62,-4115.81,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1691.90,497.25,0.807,can't tell
+2,Point east,s0930.00,2921.97,-4111.41,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1696.82,487.95,0.774,can't tell
+2,Point east,s0935.00,2924.32,-4107.00,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,6 m,fair,visible paving margin,1701.74,478.65,0.753,can't tell
+2,Shoulder,s0940.00,2926.72,-4102.62,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1706.76,469.41,0.780,can't tell
+2,Shoulder,s0945.00,2929.28,-4098.59,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1712.12,460.91,1.037,can't tell
+2,Shoulder,s0950.00,2933.10,-4096.20,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1720.12,455.86,1.352,can't tell
+2,Shoulder,s0955.00,2937.63,-4094.81,,B,checked,WV03 Maxar 2021-07-02 Wayback 12457 z18,7 m,fair,bend or corner,1729.64,452.92,1.190,can't tell

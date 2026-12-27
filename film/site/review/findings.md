@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 212 · A second trace of the quay
+
+- **What** · [192 sections on the 2021 capture](survey/codex-2021.md), [the readings](survey/codex-2021.csv) and [the trace](survey/codex-methods/quay21.py).
+- **Sources** · B, later edge, fair to weak. Maxar WV03, 2 July 2021, object 1033259, Wayback 12457. Different exposure from A24. Shared processing and A24 cross sections. No independent ground tie.
+- **Sheets** · Verified, layers, land and survey. One intersection per section. Withholding 105 interior controls in turn gives a median miss of 0.20 m and a worst of 1.01 m.
+- **Seen by** · Checked. The water reader fixed 117 image picks before calculating the differences. Codex replayed the projection and planted errors, then matched the whole table byte for byte. One reading.
+- **Inferred** · The 2021 line falls seaward at 172 stations, by 1.43 m at the median across all sections. 88 raw gaps exceed 1.5 m. The largest is 2.80 m at station 215. At the stated frame accuracy every 0.5 m decision remains open.
+- **Needs** · Ground control and the identification of the coping in each view. No shift. Wing angles and the water level are being read separately.
+
 ## 211 · One visitor, three ways in
 
 - **What** · [The court](ideas/house/index.html#1), [the bend](ideas/house/index.html#2) and [the crossing](ideas/house/index.html#3). Each begins with a ground plan and an unfolded section. Walk the same geometry in grey on a phone or at a desk.
