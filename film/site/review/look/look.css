@@ -13,8 +13,11 @@ header,footer,main{max-width:2060px;width:calc(100% - var(--edge)*2);margin:auto
 header,footer,nav,.picker,.step,.scale,.tools,#inspect{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header{border-bottom:1px solid var(--line);min-height:76px}
 header span{font:25px/1.2 Book,Georgia,serif}
-header b{color:var(--gold);font-weight:400;padding:0 6px}
-header a,.tools a{text-decoration:none}
+header span b{color:var(--gold);font-weight:400;padding:0 6px}
+header .home,.tools a{text-decoration:none}
+.sheets{display:flex;align-items:center;gap:15px;font:14px/1.3 system-ui,sans-serif}
+.sheets b{font:13px/1 Sign,system-ui,sans-serif;color:var(--gold);letter-spacing:.07em}
+.sheets a{padding:10px 0}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,26vw,415px);gap:var(--edge);padding:26px 0 30px;align-items:start}
 .lightbox,article,.picker,select{min-width:0}
 nav{margin-bottom:14px}
@@ -42,6 +45,15 @@ p,h1,h2{margin:0;font-weight:400}
 .flag,h2{font:14px/1.17 Sign,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.115em}
 .flag{color:#236044;display:flex;gap:10px;align-items:center}
 .flag.back{color:var(--red)}
+.flag.pending{color:#7a5716}
+.reading{font-size:12px;margin:0 0 9px;color:#4c625d}
+#other,#reply{margin-top:18px;font:15px/1.45 system-ui,sans-serif}
+#other details,#reply{border-top:1px solid #b9bbae}
+#other summary{padding:14px 0;cursor:pointer;font:16px/1.2 Sign,system-ui,sans-serif}
+#other summary:hover,#other .back summary,#reply a,#other a{color:var(--red)}
+#other a,#reply a{display:inline-block;font-size:14px;padding:10px 0 14px}
+#reply{padding-top:18px}
+#reply p{margin-top:9px}
 .flag::before{content:"";background:currentColor;width:10px;height:10px;border-radius:50%}
 h1{font:clamp(33px,2.9vw,54px)/1.05 Book,Georgia,serif;letter-spacing:-.044em;margin:18px 0}
 #finding{font:clamp(18px,1.29vw,22px)/1.45 Book,Georgia,serif}
@@ -69,9 +81,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 25px;flex-wrap:wrap;gap:8
   #finding{max-width:58ch} h1{margin:13px 0}
   #hint{display:inline}
 }
+@media(max-width:800px){
+  header{display:grid;grid-template-columns:auto auto;gap:0 6px;padding-top:14px}
+  .sheets{grid-column:1/-1;justify-content:space-between;gap:6px}
+}
 @media(max-width:660px){
-  header .sheet,header b,#hint{display:none}
-  header{gap:6px;font-size:14px;min-height:60px}
+  header span b,#hint{display:none}
+  header{font-size:14px;min-height:60px}
   header span{font-size:0}header span:after{content:"Picture review";font:20px/1 Book,Georgia,serif}
   nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:9px}
   .picker{display:contents}
@@ -89,4 +105,3 @@ footer{border-top:1px solid var(--line);padding:20px 0 25px;flex-wrap:wrap;gap:8
   #locator{width:38px;height:38px}
   footer{font-size:13px}
 }
-#other{font:15px/1.45 system-ui,sans-serif;color:var(--red);border-left:2px solid var(--red);padding-left:13px;margin-top:16px}

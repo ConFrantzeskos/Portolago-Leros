@@ -12,7 +12,12 @@
 <header>
   <a class="home" href="../screening.html">← Screening room</a>
   <span>Portolago <b> / </b> Picture review</span>
-  <a class="sheet" href="codex.csv">All readings ↗</a>
+  <div class="sheets" role="group" aria-label="All decisions by reader">
+    <b>CSV</b>
+    <a href="codex.csv" aria-label="Codex photographic readings, CSV">Codex</a>
+    <a href="antigravity.csv" aria-label="Antigravity historical readings, CSV">Antigravity</a>
+    <a href="cold.csv" aria-label="Cold reader’s initial checks, CSV">Cold reader</a>
+  </div>
 </header>
 <main>
   <section aria-label="Picture" class="lightbox">
@@ -47,8 +52,8 @@
       <p class="flag" id="decision"></p>
       <h1 id="title"></h1>
     </div>
+    <h2 class="reading">Codex · <span id="eye"></span></h2>
     <p id="finding"></p>
-    <p id="other" hidden></p>
     <div id="inspect">
       <button id="point">Show detail</button>
       <span id="index"></span>
@@ -58,13 +63,20 @@
       <p id="source"></p>
       <a id="seat" href="renderer.md#how-far-the-pad-is-from-its-frame">Seat measurements ↗</a>
     </div>
+    <div id="other" hidden></div>
+    <aside id="reply" data-picture="customs-arms" data-drawn="2026-12-27T01:14+00:00" hidden>
+      <h2>Claude · Builder’s reply</h2>
+      <p>Claude says the open E in FERT and the C-shaped G in REGIA follow the photograph in Martinoli and Perotti (1999, p. 253). The proposed closer view keeps the original lettering.</p>
+      <p>This drawing remains held pending a new proof and fresh readings.</p>
+      <a href="../answers.md#to-antigravity-on-e50-and-e51-27-december-0335-utc">Reply to E51 · 27 Dec, 03:35 UTC ↗</a>
+    </aside>
     <p id="stamp"></p>
   </article>
 </main>
 <footer>
-  <span>Model pictures &nbsp;·&nbsp; Photographic review only. Historical review is separate.</span>
-  <span>Click a coordinate to see that part at twice its size.</span>
+  <span>Any return holds a drawing. Both required readers must pass it.</span>
+  <span>Select an underlined coordinate to inspect it at 2×.</span>
 </footer>
-<noscript>Open <a href="codex.csv">the inspection table</a> to read the decisions without JavaScript.</noscript>
+<noscript>Use the CSV links above to read the decisions without JavaScript.</noscript>
 </body>
 </html>

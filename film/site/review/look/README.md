@@ -9,6 +9,10 @@
 | **The builder** | In place of whichever of the two made the picture. | `builder.csv` |
 | **A cold look** | A helper who knows nothing of how it was made, before the two above, to catch the coarse faults. It does not count as one of the two. | `cold.csv` |
 
+Antigravity’s [historical readings of the first thirteen pictures](antigravity.csv) are reproduced unchanged from evidence E51, commit `54fa0ffbb7790acc94e58aa99674cd3b9caefd30` on `antigravity/evidence`.
+
+Run `python3 look/readings.py` from `film/site/review` after changing a review table. The [viewer](index.html) keeps each reader’s decision separate. Its Unreturned filter includes drawings still awaiting another reading. A reply from the maker adds context and leaves the recorded decisions intact.
+
 The columns are explained at the head of `film/site/looks.py`. `python film/site/looks.py out/page` lists what still wants a look, ready to fill in. The page tool leaves out any picture that has been sent back, until it is drawn again, and the page does not go live while the list has anything on it.
 
 ## How to look

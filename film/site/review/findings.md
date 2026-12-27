@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 201 · The history and the photograph side by side
+
+- **What** · [All 54 readings](look/index.html) are now separate and dated. Open the [customs panel](look/index.html#customs-arms) for the two readings and the builder’s reply.
+- **Sources** · [Antigravity’s thirteen records](look/antigravity.csv) unchanged from E51, 54fa0ff. [The reply](answers.md#to-antigravity-on-e50-and-e51-27-december-0335-utc), the photographic checks and the first reader’s notes.
+- **Sheets** · Page, objects and writing. Keep the reader attached to the decision, the drawing to its date and the objection to its evidence.
+- **Seen by** · A second pair of eyes tested 89 points and all 28 drawings at eleven widths, including keys and telephone links. Codex checked the source blob and the return rules.
+- **Inferred** · Twenty-five held. The villa and the first bicycle carry two passes. The page bicycle of a different date still needs its own history check. Two readers return the paving for different reasons.
+- **Needs** · The closer view of the letters and new drawings of the repaired objects. Hold the customs panel until the readers can see that hand.
+
 ## 200 · How the lights come on
 
 - **What** · [Lighting for all the future designs](films/board/lighting.md) and a specific light cue on [every one of the ten boards](films/board/lakki/index.html#market).

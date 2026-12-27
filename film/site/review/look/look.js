@@ -125,6 +125,33 @@ function reference(text) {
   document.querySelector('.ref h2').textContent = which > 1 ? 'Photographs for comparison' : 'Photograph for comparison'
 }
 
+const reader = id => ({codex:'Codex', antigravity:'Antigravity', cold:'Cold reader', builder:'Builder', renderer:'Renderer'}[id] || id)
+const verdict = flag => flag === 'back' ? 'Returned' : 'Pass'
+function readingsFor(item) {
+  by('eye').textContent = verdict(item.reading)
+  const others = by('other')
+  others.replaceChildren()
+  others.hidden = !item.other?.length
+  for (const note of item.other || []) {
+    const panel = document.createElement('details')
+    const title = document.createElement('summary')
+    title.textContent = reader(note.reader) + ' · ' + verdict(note.verdict)
+    if (note.later) title.append(' a later drawing · ' + note.drawn)
+    const text = document.createElement('p')
+    text.textContent = note.what
+    const source = document.createElement('a')
+    source.href = note.reader + '.csv'
+    source.textContent = reader(note.reader) + ' · CSV ↗'
+    panel.append(title,text,source)
+    panel.open = item.reading === 'pass' && note.verdict === 'back'
+    panel.classList.toggle('back', note.verdict === 'back')
+    others.append(panel)
+  }
+  const reply = by('reply')
+  reply.hidden = item.picture !== reply.dataset.picture || item.drawn !== reply.dataset.drawn ||
+    !item.other?.some(note => note.reader === 'antigravity' && note.verdict === 'back' && !note.later)
+}
+
 function show(item) {
   current = item
   drag = null
@@ -133,13 +160,15 @@ function show(item) {
   const number = list.indexOf(item) + 1
   by('count').textContent = String(number).padStart(2,'0') + ' / ' + String(list.length).padStart(2,'0')
   const back = item.verdict === 'back'
-  by('decision').textContent = back ? 'Back for repair' : 'Pass by eye'
-  by('decision').classList.toggle('back',back)
+  readingsFor(item)
+  const decision = by('decision')
+  decision.textContent = back ? (by('reply').hidden ? 'Back for repair' : 'Held for a closer view') :
+    item.pending ? 'Awaiting ' + item.pending.map(reader).join(' and ') : 'Both readings passed'
+  decision.classList.toggle('back',back)
+  decision.classList.toggle('pending',!!item.pending)
   by('title').textContent = item.title
   document.title = item.title + ' · Portolago'
   finding(item.what)
-  by('other').hidden = !item.other
-  by('other').textContent = item.other ? 'Passed by eye here. Held on the independent reading. ' + item.other : ''
   reference(item.beside)
   by('stamp').textContent = (item.maker === 'builder' ? 'Builder' : 'Renderer') + ' · ' +
     new Date(item.drawn).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}) + ' UTC'
