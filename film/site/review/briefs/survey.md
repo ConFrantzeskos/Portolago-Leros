@@ -5,7 +5,7 @@
 **Blind means blind.** Until your table is pushed, don't open these: `pipeline/vision/town.py`, `streets.py`, `shore.py`, the `SITES` of any building, `pipeline/atlas/build.py`, `pipeline/vision/canon/`, and the notes of the other surveyor. If you have a number from them in your memory, leave that object to a helper who hasn't.
 
 
-**A proven ruler.** `python pipeline/vision/survey.py test` proves it on your own machine, then `python pipeline/vision/survey.py map EAST NORTH HALF out.png` draws today's air picture on the grid. The grid itself agrees with PROJ to 0.1 mm. If you have a ruler of your own, all the better, because then two roads lead to the same place. But prove yours too, on something whose size is known, before you write down a single number.
+**A proven ruler.** `python pipeline/vision/ruler.py test` proves it on your own machine, then `python pipeline/vision/ruler.py map EAST NORTH HALF out.png` draws today's air picture on the grid. The grid itself agrees with PROJ to 0.1 mm. If you have a ruler of your own, all the better, because then two roads lead to the same place. But prove yours too, on something whose size is known, before you write down a single number.
 
 ## The grid
 
