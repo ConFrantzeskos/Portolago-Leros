@@ -64,6 +64,18 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 
 **The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 11 are finished.
 
+## Before a wall is drawn
+
+These five questions are here because each was skipped once, and the building had to be made again. The answers stand on the building's card in [canon/shells.toml](../canon/shells.toml), and `canon.py` holds every shell that has none.
+
+1. **Has somebody already measured it?** Look for a survey first, in the restorers' papers, the State's gazette and the theses. The restorers' survey of the cinema lay in our archive while its back wall, with four rows of windows, was being invented.
+2. **What does every photograph say, all at once?** One picture can't tell a wall further back from a wall that is lower. The hotel's tower was drawn 8.5 m square from a sheet. Four photographs together say 7.9.
+3. **Is the mark in the picture the same thing as the edge in the model?** Outer or inner edge of a frame, top or underside of a coping, wall or the footpath beside it. The hotel's copings stood a whole coping too high, and the cinema 1.4 m too far east, for want of that question.
+4. **Is it as it was?** A wall of today may have been rebuilt, and a photograph of the war shows the damage. Only what is the same in the old print and the new one is measured on the new one.
+5. **Which parts does no source show?** They are listed as inferred. What is listed can be looked for.
+
+Then the bare model is laid over every photograph, mended until its edges fall on the building, and handed to somebody who didn't make it.
+
 ## All sources in one solution
 
 The owner's question on 27 December was: there are hundreds of photographs, plans and surveys, so why do you use one? We had set one picture against another, and whatever disagreed stayed open for hours. This is how it is done now, and it is how surveyors do it.
