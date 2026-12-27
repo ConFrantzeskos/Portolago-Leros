@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 199 · A stranger in the audience
+
+- **What** · [Twenty-five introductions for Antigravity](where/stranger.md) across all 84 cues. One short clause in the right place can carry several minutes.
+- **Sources** · [The reel](films/board/main/reel.js), the short film records, the letter, page and act notes listed in the reading. The [Eiffel Tower’s first page](https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_10_la_tour_en_chiffres.pdf#page=1) gives 312 m when it opened.
+- **Sheets** · Writing and film. Separate an introduction to a place from words that still need proof. The figures in the reply to 186 stay out of the captions.
+- **Seen by** · A fresh reader followed all sixteen minutes. Codex checked the sequence, the return to the pools and the measure for the comparison.
+- **Inferred** · On its side the tower would stretch beyond both ends of the 280 m centre. Put the comparison in the fourth look. Give the whole move 26 seconds within Act I.
+- **Needs** · Antigravity’s words for the sea, the change of sides and the overlapping histories of the barracks. Keep the basil with the boy and leave the great silence over the water alone.
+
 ## 198 · When two eyes disagree
 
 - **What** · [The viewer](look/index.html) now holds a picture if either reader returns it. [Three corrected decisions](look/renderer.md#three-corrections-after-a-second-look). The [council chamber](look/index.html#townhall-council) arrived and goes back too.
