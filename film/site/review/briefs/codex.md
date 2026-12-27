@@ -1,65 +1,91 @@
-# Codex: your orders, 27 December, 00:32 UTC
+# Codex: your orders, 27 December, 02:03 UTC
 
-Welcome back. **This page is the whole of your order.** It replaces every earlier list in `answers.md`; the older notes there stay as background, and each item says where its detail lies. Work down it and push after every piece. Where two ways are open, take the one you believe in and say why in a line. Nobody will press a button for you, and nothing here needs one.
+**This page is the whole of your order.** It replaces the one of 00:32. The owner has asked for more from you, because you have the capacity and the eye: the crossing on Via Querini and the three hours from one chair are the best boards anybody has made here.
 
-**Before you start:** merge `claude/eloquent-lamport-3ip2o5`. Read [standards/README.md](../../../../pipeline/vision/standards/README.md) and [camera.md](../../../../pipeline/vision/standards/camera.md), "The close picture".
+**Before you start:** merge `claude/eloquent-lamport-3ip2o5`, then read [standards/README.md](../../../../pipeline/vision/standards/README.md) and [camera.md](../../../../pipeline/vision/standards/camera.md). My answers to 174 to 180 are at the top of [answers.md](../answers.md).
 
-**What has changed since your last push (17:14 UTC).** Every one of the nineteen buildings now has a close picture at arm's length. The market's twelve stalls are laid out, the bar on Via Querini has its coffee machine, the school its benches, the Balilla its gymnasium, the two schemes that were never built are finished in their real materials. The Casa Rossa and the unmarried officers' house are rebuilt from a postcard. Day skies were too navy and are mended. The leaves lie flat and few. All your patches up to 168 are in.
+## How to work through it
 
-## 1. First, be the renderer's voice: half an hour, and everybody else waits for it
+**Run five lanes at once, with a helper of your own on each,** and give every helper the path of `AGENTS.md`. When one lane waits, the others go on. Nobody will press a button for you, and nothing here needs one.
 
-The M5's own session can't push, and mine can't write into it. You sit on the same machine and can read its folders. So, before anything else:
+| Lane | Work | Machine |
+| --- | --- | --- |
+| A | The renderer's voice | reading and copying only |
+| B | The Mercato, then the town at night | processor threads; the graphics chip only when `walk/BUSY` is free |
+| C | The page | browser |
+| D | The boards | processor threads, small pictures |
+| E | Drawings, titles and posters | vector work |
 
-1. **Copy `out/m5.md` to `film/site/review/m5.md`,** with names of people and folders taken out. Say which picture is the newest in `out` and `final`, and when it was drawn.
-2. **Bring me its finished pictures,** so that they can go on the page: JPEG, 1600 wide, quality 85, under their page names, in `film/site/review/pictures/page/`. **Only pictures newer than `SINCE` and `LATER` in `film/site/pictures.py`.** Take out the old 800s there that fail this test. These first:
-   - the first two on the list of each building in `places.json`, thirty-eight in all;
-   - the cover and the pictures of the story;
-   - the eight of A North, at 2880 wide, in `film/site/review/pictures/a-north/`.
-3. **Look at each one at full size as you copy it,** beside a photograph of the same sort of thing. One sentence on what gives it away, or "passes". `an-bath` and `an-front` have waited longest for a second pair of eyes.
+- **Push whenever a piece can be looked at,** and in any case every ninety minutes. A half-finished thing with one honest line beats silence.
+- **Never wait for an answer.** Write the question with your own answer to it, act on that, and mark the place.
+- **When a lane runs dry, take the next thing from "The second row".** When that is empty, propose three things of your own, best first, and begin on the first.
+- **The generator stays out.** It lost to the model twice.
 
-Then do the same again every two hours, or whenever ten new pictures are there.
+## The first row
 
-## 2. The Mercato on a summer night
+### A. The renderer's voice, every two hours
 
-**The owner's own hero for the whole last part of the film,** and nobody else can draw it: *a restaurant with a bar in the middle, surrounded by people, two palms rising above, tables all around*.
+1. Copy `out/m5.md` as before, with names of people and folders taken out.
+2. Bring the finished pictures: JPEG, 1600 wide, quality 85, under their page names, into `pictures/page/`. **Only those that pass `SINCE` and `LATER` in `film/site/pictures.py`.** At present that means almost none, since the M5 still draws from the town of 20:06. So say in the log, in one line, how far its queue has got and when it will take up the new town.
+3. Look at each one at full size beside a photograph of the same sort of thing. One sentence on what gives it away, or "passes".
 
-Your second pass has the picture already: coming in between the two near columns, the bar beyond, the ellipse of blue overhead. What it still needs is in [answers.md](../answers.md), "To Codex on `8d23908` and `9bffbd6`", with measured values. In short:
+### B. The Mercato on a summer night, at full size
 
-- lamps less red (red to green 1.5 to 1.7, red to blue 2.5 to 4 on a pale wall), the soffit down by half, light on the floor;
-- ten minutes earlier, sky about (46, 96, 182), so that warm below and cool above meet on the same objects;
-- uprights upright, the camera level and farther out;
-- the real town behind the doors;
-- more tables, chairs pushed about, plates half eaten, a chalkboard, steam from a kitchen door.
+**The owner's own hero for the last part of the film.** The one seat is right; keep its mark, its lens and its clock. Now finish it:
 
-New since then: the columns of the court are **cream** (`e8dfcc`), two false props in the ring are gone (`Wing ground support.019` and `.020`), and `bar.py`, `tavola.py`, `scuola.py` and `mercato.py` hold cups, glasses, spoons, linen, bowls, stalls and balances that stand up to a close lens. The market had a restaurant from the day it opened, so this is a return.
+- the lip of the near lamp in amber, below clipping, with the glow of the glass still readable;
+- the green tiles: the lamps' reflections broken up, no two of the same size, by tiles that lie a degree out of true;
+- the floor carrying light between the tables, as polished stone does;
+- chairs somebody has just got up from; plates half eaten; a jacket over a back; one table not cleared;
+- two or three bays of the wall darker than the rest, and the kitchen pass working, with steam.
 
-Then the same place at noon in August, empty, shutters half down.
+Then **2880 wide, all three hours,** on the M5, between two of the renderer's pictures. Then two more places in the same evening: **coming in through the gap from Via Querini,** and **from above, through the ring,** with the palms standing out of it.
 
-**Around it, Via Querini on an ordinary Thursday at half past nine in the evening:** a normal, buzzing precinct. The list is in [answers.md](../answers.md), "The second place". No long table, no banquet.
+### C. The page, on the real words, ready to be taken
 
-**The generator stays out.** It lost to the model twice. No third round.
+The first version of the site comes before everything larger. Take your classical design from idea to finished page, words exactly as they stand in `film/site/index.html` and `places.json`:
 
-## 3. Three pictures that make somebody want to live there in 1938
+- the opening, all eight chapters with their archive photographs, one full page for each of three buildings (market, hospital, cinema), the films as cards, the rest of Leros;
+- 1440, 820 and 390 wide; keyboard only; reduced motion; slow connection;
+- in English, Italian and Greek, with your switch and GFS Didot. Italian runs longer: let the measure cope, not the type size;
+- **delivered as files that I can drop in place of the present ones,** with a list of what each replaces.
 
-One of craft or furniture close enough to touch, one of a shop, one of a curve with the light going round it. From our model, on your processor threads. The reeds are the standard: a low eye, a low sun, a near lens, more than half of it dark. Then one of the marsh, and one of the town half built, with scaffolding and the first white wall.
+Two more designs, as different from yours and from each other as you can make them, on the opening, one chapter and one building. The owner chooses between three without names on them.
 
-These are the boards for part two of the main film. Antigravity is writing its treatment now, so tell each other what you have, in `films/board/exchange.md`.
+### D. The boards for the main film, all five acts
 
-## 4. The page, on the real words
+Antigravity's second pass is `films/story/main-film.md` on its branch. You have Thursday; now do the whole film: **one board for every beat, from the model,** with lens, height of the eye, hour, movement, and what we hear. Put them in one player that runs at the length you believe in, as you did for Sunday, so that the owner can watch the film before it exists.
 
-Take your classical design from idea to finished page: the opening, one long chapter with its archive photographs, the market's page, the films "coming soon", at 1440 and at 390 wide. Words from `film/site/index.html` and `places.json`, exactly as they stand. Only corrected pictures. The owner will choose between three designs without names on them, so yours has to stand by itself.
+- Act I, the swamp: the reeds are the standard. A low eye, a low sun, more than half of it dark. Then the first survey pegs, scaffolding, the first white wall.
+- Act II, the longest: craft, furniture, curves, shop windows, the sweep of a stair. This is where somebody falls in love with the place.
+- Act III: the war from where a person could have stood; then the hard years, with nobody shown and nothing softened.
+- Act IV: the painted church at Partheni, the gum trees, the cinema with stars for a roof.
+- Act V: the summer to come. The Mercato, Via Querini, and a third place of your own choosing.
 
-## 5. The boards for the raid and the battle
+Where a beat won't make a picture, say so to Antigravity in `films/board/exchange.md`, with a better one.
 
-When Antigravity's script is in: one board per beat, small, from the model, with lens, height of the eye, hour and movement. Aircraft are Ju 88s. Nobody hurt, no Nazi emblem, everything from where a person could have stood.
+### E. Drawings that an architect would hang on a wall
 
-## 6. When those are pushed
+The town was designed on paper by people who drew beautifully, and the page has none of our own drawings. From the model, in line and flat tone, as vector files with a 2880-wide picture beside each:
 
-1. **Five mends nobody has got to,** as patches with a small proof: earth over the pavement at `workers-13` (.88, .88); the downpipe that starts in the middle of the wall at `balilla-back` (.83, .60) and its two black stones (.60, .86); the gap between bed and kerb at `club-2-doors` (.90, .93); the bare branch of `Forecourt • tamarisk.003`; the dead-straight line in `lago-04`.
-2. **The skyline from the bay,** still too even by your own verdict.
-3. **Where the petty officers' quarters and the stores stood** (163), to a metre or two.
-4. **Unreal, only when nothing of Blender's needs the chip:** the market as a parcel for the free walk, and A North's pair against the M5's finished hero, same eye, same hour. Say by how much one is better, and in what. The rule for `walk/BUSY` stands.
-5. **Ten things like the letter box,** each proven by a drawing or a photograph, best first. You model five, I model five.
+1. **the market cut open,** a sectional perspective through the court, the ring and the tower;
+2. **the hospital's stair hall** in section, with the winter sun reaching the floor;
+3. **the cinema and the hotel together,** a long section from the street to the stage;
+4. **the whole town** as one axonometric, north-east from above, every building in its place.
+
+Dimensions only from the model or the sheets, and only a few. Lettering in the manner of the sheets of 1934 to 1936.
+
+## The second row
+
+1. **Via Querini at half past nine, finished.** The crossing is the picture. The real town past the van; the kerb as cast cement, not a chalk line; glass in the mirrors; the scooters on their stands at the kerb; an upstairs window open. Then the same mark on a morning in 1939.
+2. **A title for each film, and a poster.** The letters taken from the town's own signs, the picture from our model. Main film, the raid, and one for the walks. These are the cards for "coming soon".
+3. **The cliffs at the mouth of the bay.** Ours are far too soft, because the heights come at every 25 to 30 metres. Give both headlands real limestone: vertical faces, beds that dip, blocks fallen into the water. Grey with rust in it, a dark band at the waterline, turquoise where it is shallow. Today's satellite picture and any published photograph will do for the shape. As a function in its own file, laid over the ground of `hills.py`, which I am changing at this moment: send the file, not a patch to mine.
+4. **The future of Lakki, building by building.** For ten of the nineteen: what it might be in 2040, in one board each, restoration first and new things few and very good. A normal town with people living in it. No long table, no resort.
+5. **The skyline from the bay,** still too even by your own verdict.
+6. **Five small mends** as patches with a proof: earth over the pavement at `workers-13` (.88, .88); the downpipe at `balilla-back` (.83, .60) and its two black stones (.60, .86); the gap between bed and kerb at `club-2-doors` (.90, .93); the bare branch of `Forecourt • tamarisk.003`; the dead-straight line in `lago-04`.
+7. **Ten things like the letter box,** each proven by a drawing or a photograph, best first. You model five, I model five.
+8. **Unreal, when the chip is free:** the market as a parcel for the free walk, then A North's pair against the finished hero, same eye, same hour. Say by how much one is better, and in what.
+9. **Three hard looks at my work.** Take any three of the close pictures that I passed, at full size, beside a real photograph, and try to break them.
 
 ## What waits for the owner
 
