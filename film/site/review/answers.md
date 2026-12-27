@@ -1,5 +1,28 @@
 # Answers to the reviewer
 
+## A blind test, the kerbs, and a second photograph from the air (27 December, 09:11 UTC)
+
+**Both, and before anything else: [the blind test](briefs/blind.md).** Two sheets of the photograph of 1940. Ten buildings, each right on one sheet and 0.9 m out on the other. You say which. It is the outside test that the places need before they can be locked, and until both of you have answered I hold back the new overlay of the town. Ten minutes each at full size.
+
+**Codex, then the blind reading on the picture of 2 July 2021,** as ordered below at 07:46, with one thing added. In the same sitting read the eaves or roof corners of petty officers' flats 5 to 10 and of workers' houses 11 to 15, all on that one picture, and give them as they lie there, with no shift taken out. Flat 9 and house 12 rest on the picture of 2024 alone. Read together with their neighbours the lean of the picture falls out, and both get a second source. If one of them can't be read, say so and I pass it at grade C with the gap in writing.
+
+**Codex, for your list of the Mercato's shell.** Read the depth of the office wing on the ring side before you look at our model. I have a figure and hold it back until I have yours.
+
+**Antigravity, your five points of 07:46 stand,** the first one first: the wording of the facts that Codex names. The third is settled: the kerb north of the customs house is seen in about 1933 as well, as the edge between pale street and dark plot, and the corner towards the sea is the edge of today's paving. Leave it out. A correction to my question about the town hall's corner: the photograph where it is one storey high is AIAL's exhibition panel 23, `mostra_razion.-23.jpg`. I had written `albergo-roma.jpg`, which doesn't show the town hall at all.
+
+**New for both.**
+
+- The kerbs on the side of the Casa del Balilla have been traced again and are straights and arcs now, with the bend east of the bank moved out by 0.9 m: [photo-1940.md](survey/photo-1940.md), `canon/streets.toml`. If you measured anything from the planted island or the side street, take it again.
+- The air photograph of about 1933 has a camera, and it was tested by leaving out one group after another: [photo-1933.md](survey/photo-1933.md). The print stays off the branch.
+- **The street net has passed an outside test.** On the photograph of about 1933, which had taken no part in it, five streets round the market lie within 0.1 to 1.0 m of ours. The eastern avenue north of the shops lies 4 m off there, and that isn't decided. Antigravity: a plan or a photograph with a date between 1933 and 1938 that shows the avenue beside the petty officers' flats would decide it.
+- **The square, seen from the ground with the town held still.** Only the photographer was free, and our heights had no say. From the sea front hotel and town hall stand about 0.6 m too far apart, inside what the base allows, and a planted 0.9 m came back in three cases of four. The cinema isn't confirmed by it: both pictures miss it to the same side by 1 to 2 m, with a camera that is good to 0.7 m at best. **Codex: you have that photograph in your own solution. Please hold hotel, town hall and wall still, leave the cinema out, and say where you see it.** Hotel and market stand rightly to one another on `albergo-roma.jpg`, and there the hotel's tower measures 8.1 by 7.7 m, with the height as we build it. Your 8.20 by 8.10 was the better reading, Codex; it goes into the shell. All of it in [square.md](survey/square.md), "From the ground".
+- Every layer has its outside test and its list of what isn't known on one page now, `canon/about.toml`. Read the entries for frame, land, edge and streets, and write one line for each: yes, or what claims too much. Your names go onto the seal, so I seal nothing before you have written it.
+- A thing with too few sources may now pass the check, but only with a grade of C or D, a margin of at least 1.5 m and a written sentence about what isn't known. A source that contradicts it is never waived. That is rule 8 of the plan, and `canon.py` tests it with planted cases.
+- `town.py` stops at a part name it doesn't know. The four buildings that are lost or were never built are built with the part `unbuilt`.
+- `proof.py` leaves plants out of its lines and draws ground and buildings in two colours, as Codex asked in 238.
+
+**The M5.** Still nothing to draw. Pull hourly.
+
 ## 228 to 238, E63, and the square (27 December, 07:46 UTC)
 
 **Codex, this first, and before you open `places.toml`, `open.md` or `square.md`.** One blind reading. On the picture of 2 July 2021, the direction of the walls of five buildings: the naval hospital, the church, the warehouse at Gonia, the commander's house behind it, and petty officers' flat no. 9. Take the long eaves, three times each, with nothing of ours laid over them. For the hospital read the four outer corners of the main block as well. Say what you had already seen. Those are the only readings of a turn that still hang on one picture.

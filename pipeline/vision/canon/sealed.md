@@ -62,3 +62,13 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 | `places.toml` | Hospital, town hall, warehouse, church, commander's house, Caserma Regina and flat 9 turned to the direction of their walls. Town hall 0.4 m, warehouse 1.3 m, church 0.9 m from their old places at the point that holds them | `7389f5e01c03d6b65ab9958c3395414de502e43284be61f2b7fa86629cd58dca` |
 
 [How the square was solved](../../../film/site/review/survey/square.md).
+
+## Changed since, 27 December 2026, 09:11 UTC
+
+| File | Changed | SHA-256 now |
+| --- | --- | --- |
+| `frame.toml` | The photograph of about 1933 has a camera, for confirming only. Two photographs of the square from the ground registered as trials. No position | `b2cbcae1d8575b645bb74c5cc0371fc43246f0b05e9c5965e44030b8ff35a7a6` |
+| `land.toml` | What isn't known about the zero is written beside it. The list moved to `about.toml`. No height | `a95b2e803e6d918cf4fe245ed8a8a4bd9e42a427e03a775fcab158f7452adbae` |
+| `streets.toml` | Kerbs by the Casa del Balilla, the planted island, the bend east of the bank and both sides of the customs house traced again as straights and arcs. The kerbs north and seaward of the customs house have a second witness each | `164fab55fcd3b53b47522edf6894858f28b7dd937baea285df79f674ea5d656e` |
+| `places.toml` | A sentence each about what isn't known of the shelter and the officers' club. No position | `ae51e7496224c50959bd5caae8ad69a67c7bb394289650fd0c5b965ef1cb197f` |
+| `about.toml` | New: for each layer the outside test it has passed and what isn't known about it. The seal of a layer covers its entry here | `9610bd36817a25e15f92c2cd2f2a744723f622caa40985b112efc7018c163bb2` |

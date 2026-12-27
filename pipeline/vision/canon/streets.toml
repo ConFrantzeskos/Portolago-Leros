@@ -6,11 +6,6 @@
 # Every closed line is the outer edge of the kerb of one block. What lies between the blocks is carriageway. Straight runs and true arcs only.
 # `holds` names the buildings that have to stand inside that kerb.
 
-not_known = [
-  "Kerbs of the streets north of the market and west of the square: no photograph of the time shows them. They follow today's street lines with the widths of the street plan of 1934",
-  "Whether the carriageways were cement or rolled stone. The photographs show a pale, smooth, evenly graded surface with kerbs",
-]
-
 [lines.north_block]
 holds = ["querini"]
 name = "The block north of the shops"
@@ -20,16 +15,15 @@ state = "built"
 closed = true
 sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
 roots = ["oblique-1940", "esri-2024"]
-note = "All its sides are seen in 1940"
+note = "All its sides are seen in 1940. The long bend in the east stood 0.9 m too far in and was traced again on 27 December: one arc, to 0.14 m"
 may_be_out = 0.7
 parts = [
   { arc = [2763.594, -3854.338, 3.000, -85.8619, -164.6889] },
   { to = [2753.120, -3827.150] },
   { arc = [2757.163, -3826.012, 4.200, -164.2786, -259.6735] },
-  { to = [2802.090, -3812.980] },
-  { arc = [2811.174, -3859.705, 47.600, 101.0024, 21.4090] },
-  { to = [2856.730, -3845.500] },
-  { arc = [2853.010, -3846.970, 4.000, 21.5588, -85.9837] },
+  { to = [2803.641, -3812.490] },
+  { arc = [2812.767, -3857.489, 45.914, 101.4643, 14.5667] },
+  { arc = [2853.334, -3846.947, 4.000, 14.5667, -85.9282] },
   { to = [2763.810, -3857.330] },
 ]
 
@@ -148,10 +142,14 @@ name = "The kerb north of the customs house, towards the shops"
 kind = "kerb"
 grade = "A"
 state = "built"
-sources = ["air photograph of 1940"]
-roots = ["oblique-1940"]
-may_be_out = 1.5
-parts = [ { through = [[2861.92, -3923.93], [2862.71, -3920.25], [2863.63, -3916.6]] } ]
+sources = ["air photograph of 1940", "air photograph of about 1933: the pale street gives way to darker plot 0.3 to 0.7 m from this line, over 19 m of it (N -3938 to -3919)"]
+roots = ["oblique-1940", "oblique-1933"]
+may_be_out = 0.8
+note = "Traced again by machine on 27 December with the final camera and the measured pavement. It and the kerb beyond the Balilla house are one straight line to 0.03 m"
+parts = [
+  { to = [2861.555, -3924.200] },
+  { to = [2863.199, -3916.500] },
+]
 
 [lines.side_street_south]
 name = "The corner south of the side street behind the Balilla house"
@@ -160,8 +158,13 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: street edge before the corner house, within 1.5 m"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 1.5
-parts = [ { through = [[2868.91, -3888.88], [2872.95, -3884.79], [2878.67, -3883.92], [2884.41, -3885.01], [2890.06, -3886.55], [2895.83, -3887.39]] } ]
+may_be_out = 0.8
+note = "Traced again by machine on 27 December with the final camera and the measured pavement. The side street is square to Via Querini within a degree and 6.9 m wide"
+parts = [
+  { to = [2868.967, -3889.488] },
+  { arc = [2876.284, -3891.050, 7.482, 167.9469, 78.0696] },
+  { to = [2898.000, -3887.992] },
+]
 
 [lines.side_street_north]
 name = "The kerb east of Via Querini, north of the side street"
@@ -170,17 +173,22 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the curved foot of the corner house follows it within a metre"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 1.5
-parts = [ { through = [[2897.37, -3880.93], [2890.32, -3878.87], [2882.86, -3878.42], [2875.98, -3875.76], [2873.13, -3869.12], [2874.07, -3861.72], [2875.96, -3854.48], [2876.89, -3847.09]] } ]
+may_be_out = 0.8
+note = "Traced again by machine on 27 December with the final camera and the measured pavement"
+parts = [
+  { to = [2899.500, -3881.186] },
+  { arc = [2879.732, -3870.449, 6.709, -101.1572, -191.6447] },
+  { to = [2878.168, -3844.800] },
+]
 
 [lines.customs_sea]
 name = "The corner of the customs house towards the sea"
 kind = "kerb"
 grade = "A"
 state = "built"
-sources = ["air photograph of 1940"]
-roots = ["oblique-1940"]
-may_be_out = 1.5
+sources = ["air photograph of 1940", "picture of 2024: the edge of the pale paving before the customs house runs along this line, within half a metre"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.0
 parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
 
 [lines.planted_island]
@@ -190,8 +198,13 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the tip of the planting lies inside it, within 1.5 m"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 1.5
-parts = [ { through = [[2871.99, -3826.71], [2870.33, -3832.58], [2864.68, -3834.79], [2859.39, -3831.69], [2855.98, -3826.41], [2853.37, -3820.68], [2850.94, -3814.87], [2848.0, -3809.31]] } ]
+may_be_out = 0.8
+note = "Traced again by machine on 27 December with the final camera and the measured pavement. Two straight sides and one arc between them, to 0.04 m"
+parts = [
+  { to = [2875.962, -3814.500] },
+  { arc = [2865.730, -3827.208, 7.098, -13.0413, -155.1821] },
+  { to = [2849.952, -3810.000] },
+]
 
 [lines.north_street]
 name = "The far kerb of the street behind the shops"

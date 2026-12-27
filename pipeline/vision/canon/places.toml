@@ -537,6 +537,7 @@ level_may_be_out = 1.5
 level_from = "The hospital's, less what its own drawing says"
 sources = ["Esri picture of 10 August 2024"]
 note = "Under trees in every picture from the air. It keeps its place beside the hospital, from the hospital's own drawing"
+not_known = "Where exactly the mouth of the shelter opens. Trees hide it in every picture from the air, and it stands here by the hospital's own drawing, within about 3 m"
 points = { middle = [-2.74, 19.22], "one end" = [-2.74, -0.2], "other end" = [-2.74, 38.65] }
 foot = [[-1.11, -0.38], [-0.81, 5.02], [-7.91, 5.02], [-7.91, 38.47], [2.29, 38.47], [2.29, 5.02], [0.79, 4.97], [1.09, -0.38]]
 
@@ -603,6 +604,7 @@ allowed = 4.0
 level = 1.2
 sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity"]
 note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, front 14 to 17.5 m, depth 13 to 15. The low wing with five arches is on the elevation and on neither plan, so it came after 1935 or never"
+not_known = "Its place to better than 4 m. The house was destroyed in 1943, and only two plans show it, one of 1933 and one of a few years later, 4 to 6 m apart"
 points = { "middle of the house" = [-6.3, 0.0] }
 foot = [[-12.69, -2.96], [-12.69, 3.2], [-12.17, 5.52], [-0.69, 5.68], [-0.17, 4.68], [13.31, 4.72], [15.43, 4.32], [15.15, -5.64], [-6.09, -5.68], [-6.57, -5.32], [-6.61, -3.36], [-12.21, -3.32]]
 

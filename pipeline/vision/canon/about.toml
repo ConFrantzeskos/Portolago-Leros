@@ -1,0 +1,32 @@
+# What stands beside every layer when it is locked: the test by something that none of its readers had used, and the list of what isn't known. The list goes onto the page.
+# An empty list is allowed only where somebody has written that nothing is open.
+
+[frame]
+outside = "The State's own survey of the ground with satellite receivers, July 2021 (Gazette D 433/2023, p. 4648). It gives the four corners of the sailors' barracks and none of us had read it. All four lie 0.86 m east and 0.59 m north of ours, with 0.2 degrees between the walls. So the picture that everything is laid on is true in turn and size, and stands a metre off on the globe"
+not_known = [
+  "Where the whole town lies on the globe to better than a metre. Nothing in the town depends on it",
+]
+
+[land]
+outside = "Two photographs that no surveyor had used for heights: the quay stands 0.6 to 1.0 m above the water in one of 1935 or 1936, and 0.62 to 0.69 m in one of 1944 to 1949. The base says 0.80"
+not_known = [
+  "Which level of the sea the drawings call zero. No bench mark has been found",
+  "Any written level south of N -3832 or west of E 2615 below N -3690. There the even slope is carried on to the shore",
+  "The floors of the hotel, the curved shops, the customs house, both barracks and the Casa Rossa",
+  "The state of the quays at Lepida and San Giorgio in 1938. They stood by November 1942",
+]
+
+[edge]
+outside = "The air photograph of about 1933, taken from the other side of the bay. Its camera, fitted on buildings and jetties with the sea wall left out, puts the wall within 1.2 m of ours at the median and within 2 m for nine tenths of it, over the whole town front"
+not_known = [
+  "The edge to better than 1.5 m in three short spans: E 2532 to 2536, E 2806 to 2811, E 2892 to 2904",
+  "Where the thin jetty of 1933 stood, to better than 3 m. It was gone by 1940",
+]
+
+[streets]
+outside = "The air photograph of about 1933, which none of the readers of streets had used. The pale band of the road was found by machine in stretches of 24 m, and a shift of 2 m that had been planted came back as 2.0. The north-south avenue by the market lies 0.1 m from ours (6 stretches), the western avenue 0.3 (15), the street behind the market 0.1 (4), the curve north of it 1.0 (7), the street north of that 1.0 (15)"
+not_known = [
+  "Kerbs north of the market and west of the square. The streets themselves are seen in about 1933, their kerbs aren't: they take the widths of the street plan of 1934",
+  "The eastern avenue north of N -3860 and the road at N -3610 about 1938. The photograph of about 1933 has them 4 m further west and north than today's. Either they were laid anew when the flats were built, or its camera drifts so far back, where nothing holds it. We build today's line, on which the architects' sheet 29 sets the flats",
+  "Whether the carriageways were cement or rolled stone. The photographs show a pale, smooth, evenly graded surface with kerbs",
+]

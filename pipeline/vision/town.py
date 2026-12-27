@@ -2232,7 +2232,10 @@ def version():
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     grey = "bare" in a
-    sites = build([n for n in a[1:] if n != "bare"] or ALL, grey)
+    parts = [n for n in a[1:] if n != "bare"] or ALL
+    if set(parts) - set(ALL):
+        sys.exit(f"no part called {', '.join(sorted(set(parts) - set(ALL)))}. There are: {', '.join(ALL)}")
+    sites = build(parts, grey)
     File(a[0]).with_suffix(".sites.json").write_text(json.dumps(sites))
     if grey:
         File(a[0]).with_suffix(".shots.json").write_text(json.dumps(moves.table(sites)))

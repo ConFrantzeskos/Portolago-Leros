@@ -47,6 +47,11 @@ def layer(name):
     return _read[name]
 
 
+def about(name):
+    """The test from outside and the list of what isn't known, which every layer needs before it is locked."""
+    return layer("about").get(name, {})
+
+
 # Lines --------------------------------------------------------------------------------------------------------------------------------------------
 
 def arc(centre, radius, start, end, fine=FINE):
@@ -190,9 +195,12 @@ def test_land():
             bad.append(f"{(np.abs(v) > 0.9).sum()} of {len(v)} written levels of the {k} lie more than 0.9 m from the ground")
     if len({r[5] for _, r in rows}) < 2:
         bad.append("one root only")
-    if d["zero"]["may_be_out"] > 0.15:
+    if d["zero"]["may_be_out"] > 0.15 and len(d["zero"].get("not_known", "")) < 40:
         bad.append(f"the zero may be out by {d['zero']['may_be_out']} m, and no bench mark ties it to the sea")
     return bad
+
+
+INFERRED = "and that doesn't place anything"
 
 
 def labels(k, d):
@@ -200,16 +208,18 @@ def labels(k, d):
     out = [] if d.get("grade") in GRADES else [f"{k}: no grade"]
     out += [] if d.get("state") in STATES else [f"{k}: not said whether it was built"]
     if d.get("grade") in ("D", "E") and d.get("state") in ("built", "altered", "lost"):
-        out.append(f"{k}: {GRADES[d['grade']]} only, and that doesn't place anything")
+        out.append(f"{k}: {GRADES[d['grade']]} only, {INFERRED}")
     return out
 
 
 def test_lines(name):
     bad = []
     for k, d in layer(name).get("lines", {}).items():
-        bad += labels(k, d)
+        told = labels(k, d)
+        few = list(told)
         if len(set(d.get("roots", []))) < 2:
-            bad.append(f"{k}: rests on {len(set(d.get('roots', [])))} root, two that don't depend on each other are needed")
+            few.append(f"{k}: rests on {len(set(d.get('roots', [])))} root, two that don't depend on each other are needed")
+        bad += written(k, d, few, told)
         for a, b, n, bend, gap in facets(line(d)):
             bad.append(f"{k}: {n} straight pieces for a curve between ({a[0]:.1f}, {a[1]:.1f}) and ({b[0]:.1f}, {b[1]:.1f}), {bend:.1f} degrees at a corner")
     return bad if layer(name).get("lines") else ["nothing in it yet"]
@@ -276,6 +286,19 @@ def misses(k, v, who, ours=None):
             x, y = edge.interpolate(edge.project(Point(e, n))).coords[0]
         out.append((name, e - x, n - y))
     return out
+
+
+def written(k, v, few, more=()):
+    """What to do about a thing with too few witnesses (`few`, the faults that say so). It passes only with its gap in writing (PLAN.md, rule 8): graded C or D and never
+    better, a margin that is honest, and a sentence in `not_known` that goes with it onto the page. A witness who contradicts it is never waived."""
+    plain = [x for x in few if INFERRED not in x and x in more]                                  # no grade, no state: no sentence makes up for that
+    said = v.get("not_known", "")
+    if not said:
+        return few
+    margin = v.get("allowed", v.get("may_be_out", 0.0))
+    out = [f"{k}: its gap is written down, and still it is graded {v.get('grade')}. Only C or D may have one"] if v.get("grade") not in ("C", "D") else []
+    out += [f"{k}: a place with a gap and a margin of only {margin} m, at least {COARSE} is honest"] if margin < COARSE else []
+    return plain + out + ([f"{k}: the gap isn't said in a sentence that a visitor could read"] if len(said) < 40 else [])
 
 
 def against(k, v, ours):
@@ -367,7 +390,8 @@ def test_places(shapes=False):
         if not stands(v):
             bad += [] if v.get("state") in ("never built", "proposed") else [f"{k}: it stands nowhere, and still it is called {v.get('state')}"]
             continue
-        bad += labels(k, v)
+        told = labels(k, v)
+        few = list(told)
         if not (v.get("foot") or v.get("feet")):
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
@@ -378,9 +402,10 @@ def test_places(shapes=False):
         if good and len(also) > 1 and not found:
             sure.add(k)
         if not good:
-            bad.append(f"{k}: nothing fine enough places it")
+            few.append(f"{k}: nothing fine enough places it")
         elif len(also) < 2:
-            bad.append(f"{k}: placed by {', '.join(good)} alone, and a source that doesn't depend on it is needed")
+            few.append(f"{k}: placed by {', '.join(good)} alone, and a source that doesn't depend on it is needed")
+        bad += written(k, v, few, told)
     bad += together(d)
     names = list(ours)
     for i, a in enumerate(names):
@@ -411,7 +436,7 @@ TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), 
 
 def mark(name):
     f = CANON / f"{name}.toml"
-    return hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else ""
+    return hashlib.sha256(f.read_bytes() + json.dumps(about(name), sort_keys=True).encode()).hexdigest() if f.exists() else ""
 
 
 def seals():
@@ -452,10 +477,10 @@ def seal(number, names):
         raise SystemExit(f"layer {number - 1} is still open")
     prove()
     bad = TESTS[name]()
-    if "not_known" not in layer(name):
-        bad.append("no list of what isn't known (`not_known`), and it may only be empty if somebody says so")
-    if not layer(name).get("outside"):
-        bad.append("no test of an agreed point against something that none of the readers used (`outside`)")
+    if "not_known" not in about(name):
+        bad.append("no list of what isn't known (`not_known` in about.toml), and it may only be empty if somebody says so")
+    if not about(name).get("outside"):
+        bad.append("no test of an agreed point against something that none of the readers used (`outside` in about.toml)")
     if bad:
         raise SystemExit("not sealed:\n  " + "\n  ".join(bad))
     known = seals()
@@ -544,6 +569,20 @@ def prove():
             read(houses, roots=roots)
             over = [any("over the kerb" in b for b in test_places(shapes)) for shapes in (False, True)]
             turned[name] = tuple(over) == want
+        # One witness and the gap in writing: it passes as what it is, and as nothing better
+        wrong = lambda k, c, e, n: (e + 4 * (k == "h2"), n)
+        text = "Its place rests on one picture, and it may stand 2 m from here"
+        for name, more, off, want in (("one witness, the gap in writing", dict(grade="C", allowed=2.0, not_known=text), None, 0), ("the same, called measured", dict(grade="B", allowed=2.0, not_known=text), None, 1),
+                                      ("the same with a margin that flatters", dict(grade="C", allowed=0.5, not_known=text), None, 1), ("the same with a word for a sentence", dict(grade="C", allowed=2.0, not_known="Unsure"), None, 1),
+                                      ("the same, and a witness against it", dict(grade="C", allowed=2.0, not_known=text), wrong, 1), ("the same without its state", dict(grade="C", allowed=2.0, not_known=text, state=""), None, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            houses["h2"].update(more)
+            read(houses, other=off)
+            _read["frame"]["surveys"]["z"] = dict(_read["frame"]["surveys"]["y"], root="sky")
+            if not off:
+                houses["h2"]["measured"]["z"] = houses["h2"]["measured"].pop("y")
+            turned[name] = any(b.startswith("h2:") for b in test_places()) == bool(want)
         for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
             turned[name] = bool(facets(points)) == bool(want)
     finally:

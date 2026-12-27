@@ -94,11 +94,11 @@ def verges():
         return b[0] + (b[0] - a[0]) / n * d, b[1] + (b[1] - a[1]) / n * d
     post, north, south = row("post_office"), row("side_street_north"), row("side_street_south")
     side, sea, isle, back, west = (row(k) for k in ("customs_north", "customs_sea", "planted_island", "north_street", "north_street_west"))
-    return [Polygon([on(post[9], post[0], 4.0), *post, (2676.4, -3908.0), (2664.0, -3905.0), (2646.0, -3911.0)]).buffer(0),
-            Polygon([on(north[9], north[0], 3.0), *north, on(north[-10], north[-1], 6.0), (2894.0, -3850.0), (2902.0, -3870.0)]).buffer(0),
-            Polygon([on(south[-10], south[-1], 3.0), *reversed(south), *reversed(side), *CUSTOMS, *sea, (2882.0, -3957.0), (2890.0, -3930.0), (2897.0, -3900.0)]).buffer(0),
-            Polygon([on(isle[9], isle[0], 5.0), *isle, on(isle[-10], isle[-1], 3.0), (2856.0, -3806.0), (2866.0, -3812.0)]).buffer(0),
-            Polygon([*back, (2828.0, -3785.0), (2760.0, -3800.0)]).buffer(0), Polygon([on(west[9], west[0], 8.0), *west, (2735.0, -3808.0), (2697.0, -3814.0)]).buffer(0)]
+    return [Polygon([on(post[1], post[0], 4.0), *post, (2676.4, -3908.0), (2664.0, -3905.0), (2646.0, -3911.0)]).buffer(0),
+            Polygon([on(north[1], north[0], 3.0), *north, on(north[-2], north[-1], 6.0), (2894.0, -3850.0), (2902.0, -3870.0)]).buffer(0),
+            Polygon([on(south[-2], south[-1], 3.0), *reversed(south), *reversed(side), *CUSTOMS, *sea, (2882.0, -3957.0), (2890.0, -3930.0), (2897.0, -3900.0)]).buffer(0),
+            Polygon([on(isle[1], isle[0], 5.0), *isle, on(isle[-2], isle[-1], 3.0), (2856.0, -3806.0), (2866.0, -3812.0)]).buffer(0),
+            Polygon([*back, (2828.0, -3785.0), (2760.0, -3800.0)]).buffer(0), Polygon([on(west[1], west[0], 8.0), *west, (2735.0, -3808.0), (2697.0, -3814.0)]).buffer(0)]
 
 
 def utm(lon, lat):
