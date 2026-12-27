@@ -27,6 +27,7 @@ FINE = 0.002                               # no built line may leave its true cu
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
+KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
 GRADES = dict(A="photographed", B="measured", C="drawn", D="inferred", E="imagined")          # what an element rests on, best first
@@ -216,10 +217,17 @@ def polygons(name):
     return {k: Polygon(line(d)).buffer(0) for k, d in layer(name).get("lines", {}).items() if d.get("closed")}
 
 
+def stands(d):
+    """False for what was never built: it has ground under it for its own pictures and is no part of the town."""
+    return d.get("stands", True)
+
+
 def outlines():
     from shapely.geometry import Polygon
+    from shapely.ops import unary_union
     foot = lambda f: line(f, 0.1) if isinstance(f, dict) else f               # a round building's foot is written with arcs, like any other line
-    return {k: Polygon(on_grid(k, foot(d["foot"]))).buffer(0) for k, d in ((k, settled(k)) for k in layer("places")) if d.get("foot")}
+    whole = lambda k, d: unary_union([Polygon(on_grid(k, foot(f))).buffer(0) for f in d.get("feet") or [d["foot"]]])
+    return {k: whole(k, d) for k, d in ((k, settled(k)) for k in layer("places")) if stands(d) and (d.get("foot") or d.get("feet"))}
 
 
 def misses(k, v, who, ours=None):
@@ -231,7 +239,7 @@ def misses(k, v, who, ours=None):
         if name in v.get("points", {}):
             x, y = on_grid(k, [v["points"][name]])[0]
         else:
-            edge = (ours or outlines()[k]).exterior
+            edge = (ours or outlines()[k]).boundary
             x, y = edge.interpolate(edge.project(Point(e, n))).coords[0]
         out.append((name, e - x, n - y))
     return out
@@ -247,6 +255,8 @@ def against(k, v, ours):
             bad.append(f"{k}: survey '{who}' isn't registered with its root in frame.toml")
             continue
         off = misses(k, v, who, ours)
+        if s.get("reads") == "north":                                        # a view along one line reads across it and hardly along it: half a witness
+            off = [(m[0], 0.0, m[2]) for m in off]
         e, n = sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)
         doubt = hypot(s["reading"] / len(off) ** 0.5, s["common"])           # what is left of the reader's own error, and what all the readings share
         way, far = hypot(e, n), max(off, key=lambda m: hypot(m[1], m[2]))
@@ -258,6 +268,8 @@ def against(k, v, ours):
             dim.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
             if doubt <= COARSE:
                 also.add(s["root"])
+        elif s.get("reads"):
+            also.add(s["root"])
         else:
             good.add(s["root"])
     return bad + ([] if good else dim), good, also | good
@@ -268,13 +280,14 @@ def together(d):
     way = {}
     for k in d:
         v = settled(k)
-        for who in v.get("measured", {}) if v.get("foot") else ():
+        for who in v.get("measured", {}) if stands(v) and (v.get("foot") or v.get("feet")) else ():
             off = misses(k, v, who)
             way.setdefault(who, []).append((sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)))
     bad = []
     for who, w in way.items():
         e, n = sum(a for a, _ in w) / len(w), sum(b for _, b in w) / len(w)
-        if len(w) > 4 and hypot(e, n) > 0.125:
+        common = layer("frame").get("surveys", {}).get(who, {}).get("common", 0)      # by so much a whole survey may lie off: it can't accuse the town of less
+        if len(w) > 4 and hypot(e, n) > max(0.125, common):
             bad.append(f"all {len(w)} buildings that {who} measured lie {hypot(e, n):.2f} m the same way (east {e:+.2f}, north {n:+.2f}), a quarter of what is allowed at the most")
     return bad
 
@@ -282,13 +295,17 @@ def together(d):
 def test_places():
     """Each building against the surveys, its neighbours, the road and the water."""
     from shapely.geometry import LineString
+    from shapely.ops import unary_union
     d, bad, ours = layer("places"), [], outlines()
     if not d:
         return ["nothing in it yet"]
     for k in d:
         v = settled(k)
+        if not stands(v):
+            bad += [] if v.get("state") in ("never built", "proposed") else [f"{k}: it stands nowhere, and still it is called {v.get('state')}"]
+            continue
         bad += labels(k, v)
-        if v.get("foot") is None:
+        if not (v.get("foot") or v.get("feet")):
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
         found, good, also = against(k, v, ours[k])
@@ -306,13 +323,12 @@ def test_places():
                 bad.append(f"{a} and {b} stand in one another over {both:.0f} m2")
     blocks, line_ = polygons("streets"), layer("streets").get("lines", {})
     for a in names:
+        own = [k for k in blocks if a in line_[k].get("holds", [])]
+        if own and ours[a].difference(unary_union([blocks[k] for k in own]).buffer(KERB)).area > 0.1:
+            bad.append(f"{a} stands more than {KERB} m out in the street, over the kerb of {' and '.join(own)}")
         for k, p in blocks.items():
-            if a in line_[k].get("holds", []):
-                over = ours[a].difference(p).area
-                if over > 0.5:
-                    bad.append(f"{a} stands {over:.0f} m2 out in the street, over the kerb of {k}")
-            elif ours[a].intersection(p).area > 0.5:
-                bad.append(f"{a} stands {ours[a].intersection(p).area:.0f} m2 deep in {k}")
+            if k not in own and ours[a].buffer(-KERB).intersection(p).area > 0.1:
+                bad.append(f"{a} stands more than {KERB} m deep in {k}")
         for k, w in layer("edge").get("lines", {}).items():
             if ours[a].intersects(LineString(line(w))):
                 bad.append(f"{a} crosses {k}")
@@ -464,5 +480,5 @@ if __name__ == "__main__":
         for i, (name, title) in enumerate(LAYERS):
             faults = TESTS[name]()
             print(f"{i} {title:14s}", "LOCKED" if locked(name) else "open  ", "" if not faults else f"{len(faults)} to settle")
-            for x in faults[:12]:
+            for x in faults[:40]:
                 print("      ", x)

@@ -34,3 +34,14 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 | Market, centre | (2732.0, −3843) | | (2731, −3842) | Agreed |
 | Customs house, centre | (2873.0, −3936.6) | | (2872, −3942) | The picture: its point lies 5 m south of the middle of the roof. Ours stands |
 | Villa A, ground floor | 4.29 m | | 4.59 m; 4.19 m in the thesis | **Open.** The figure on the large print is to be read once more |
+
+## Changed since, 27 December 2026, 05:45 UTC
+
+| File | Changed | SHA-256 now |
+| --- | --- | --- |
+| `frame.toml` | Seven surveys registered that the places rest on, each with its root and how far it may be out. No position | `46261feee9215c4c76289b4961fcfc6b6b16cd58f400f8883be6f2c5f91d41bc` |
+| `edge.toml` | Three short spans of the wall held open after Codex's test. No line moved | `c61f5d6dbdd47d5bf9f506948ca4601411e6022d8946cd9ee5c5b6b0a64e1c9c` |
+| `streets.toml` | Which building stands on which block. No line moved | `932355a7f82b80d6d1d7e9fc41aeffb7c2af12f0bfc4ddc15d4327d82daa55de` |
+| `places.toml` | Written anew from the measurements. It had been the old table until now | `87261ff4a564c46f29c1a1066f262a34ce6e718cac3628a25367db0751161b8f` |
+
+**How the places were found.** Our own roofs were laid on the picture of 2024 by a program that had first found planted shifts (0.3 m at the worst). Then came the witnesses that don't depend on that picture: Microsoft's footprints, the architects' site sheets 28 and 29, the town plan of about 1934 and the photograph of 1940. `places.toml` says for each building which of them speak. Thirteen points are open and `python canon.py` names them.

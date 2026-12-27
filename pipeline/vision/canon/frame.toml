@@ -25,11 +25,35 @@ root = "esri-2024"
 reading = 0.5
 common = 0.25
 
+[surveys.c_fit]
+name = "Surveyor C's outlines again, with the whole outline of our own roof laid on each"
+root = "esri-2024"
+reading = 0.3
+common = 0.25
+
+[surveys.fit]
+name = "The edges of our own roofs laid on the picture of 2024 by a program. Proved on planted shifts: 0.3 m at the worst. Not blind"
+root = "esri-2024"
+reading = 0.3
+common = 0.25
+
+[surveys.microsoft]
+name = "Footprints drawn by Microsoft's machine from another picture, with our own outline laid on each"
+root = "microsoft"
+reading = 0.6
+common = 0.6
+
+[surveys.site_sheet]
+name = "The architects' site sheets, I.N.C.I.S. 28 and 29 at 1:200, each laid on our places with one shift, turn and scale. It tests a house against its neighbours"
+root = "incis"
+reading = 0.4
+common = 0.9
+
 [surveys.a]
 name = "Surveyor A: corners on the picture of 2024"
 root = "esri-2024"
 reading = 0.8
-common = 0.25
+common = 0.5            # two ways of taking off the lean differ by that much at a height of 11 m, by its own report
 
 [surveys.own]
 name = "The builder's readings of hotel and cinema on the picture of 2024. Not blind"
@@ -40,7 +64,21 @@ common = 0.25
 [surveys.oblique]
 name = "Corners in the photograph of 1940, by surveyor A's camera. That camera was fitted on points of the picture of 2024: it shows shape, turn and mistakes, not the last metre"
 root = "oblique-1940"
+reads = "north"          # it looks west: north and south to about 1 m, east and west only to 2 to 5 m. So it confirms a building and never places one
 reading = 1.0
+common = 0.6
+
+[surveys.photo40]
+name = "The photograph of 1940 as a surveyor: its camera is fitted on the roofs of all the other buildings, never on the one it reads"
+root = "oblique-1940"
+reads = "north"
+reading = 0.6
+common = 0.6
+
+[surveys.photo40_near]
+name = "The same, for a house that is gone and stood between two that it knows, the customs house and the shops. There it reads both ways"
+root = "oblique-1940"
+reading = 0.6
 common = 1.2
 
 [surveys.plan]

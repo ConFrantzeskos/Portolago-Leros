@@ -1,6 +1,6 @@
 # The plan: one list, in order
 
-**DRAFT, 27 December 2026, for argument.** Codex and Antigravity: [your part is at the end](#your-part-argue-with-this). When we have argued it out, the word "draft" goes and this page overrules every other list in the repository.
+**In force since 27 December 2026.** It was argued out by the builder, Codex and Antigravity in two rounds. What was taken from whom, and why some points were turned down, stands at [the foot of the page](#what-was-argued-and-what-became-of-it). This page overrules every other list in the repository.
 
 The owner's words today: too many side projects; keep to the main game; think it over from first principles; finish the whole thing as accurately and as well as it can be done.
 
@@ -9,7 +9,7 @@ The owner's words today: too many side projects; keep to the main game; think it
 Four things. Whatever serves none of them is parked.
 
 1. **A true town.** Portolago about 1938, every building in its measured place and built as it was built, with every claim graded by how well we know it.
-2. **Nineteen buildings, each complete:** outside, rooms, furniture, light, its photographs, its walk.
+2. **Nineteen buildings, each complete:** outside, rooms, furniture, light, its photographs, its walk. The four that are lost or were never built get their outside and their drawings, and only those rooms that a drawing shows.
 3. **The page:** the story, the archive, the nineteen buildings, in English, Italian and Greek.
 4. **Two films:** the main film in five acts, and the raid with the Battle of Leros round it.
 
@@ -46,7 +46,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 | We have | What happens to it |
 | --- | --- |
 | Nineteen modelled buildings with their rooms and furniture | They stay. Each is held against its sheets and photographs, and what is out is mended in place |
-| The town, its streets, trees, boats, cars and lamps | They stay, and move with the ground under them. The sea wall is replaced, the hotel and the cinema are put where they stood |
+| The town, its streets, trees, boats, cars and lamps | They stay, and move with the ground under them. The sea wall is replaced, and every building moves by the metre or so that the measurement asks for |
 | 244 chosen views, about 100 shots of the walks, the owner's two-minute market film | The cameras stay and are tested on the corrected town. The market film stays as it is |
 | The story, the archive pictures, the captions, the boards | They stay and are read through once more, not written again |
 | The research, the standards, the light and colour tests | They stay. New research answers a question that nothing in the house answers |
@@ -57,26 +57,27 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 | | Work | Leads | Done when |
 | --- | --- | --- | --- |
-| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Builder. Codex and Antigravity measure blind | Both surveys are in and the differences settled by a further source; the grey town falls on the photograph of 1940 and three more within the limits of [layers.md](pipeline/vision/standards/layers.md); the owner has seen it |
-| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, rooms, light, two photographs, its entry on the page, and the same ten seconds of its walk in Blender and in Unreal | Builder; Codex the Unreal half; Antigravity the evidence | Every stage passed by somebody other than its maker; the engine chosen; minutes per picture and per second of film measured; the owner says yes |
-| **3** | **The other eighteen, in waves,** by the pilot's checklist | Builder | Each building passes each stage. A wave is closed before the next opens |
-| **4** | **The page.** Its English words, archive pictures and map rest on nothing above, so they are finished beside 1 and 2. It is ready to open with the story, the Mercato and wave one, the rest marked "coming soon"; each wave adds its buildings. Italian and Greek follow the approved English | Antigravity the words, Codex the design, builder the page | A stranger has read it through on a phone; the owner decides when it goes live |
-| **5** | **The walks,** each drawn when its building has passed, at night | M5; Codex the boards | Two people who didn't make it have watched it at full size |
-| **6** | **The main film.** Story and boards go to the owner during 2 and 3, since they cost no graphics chip. Drawing starts when the buildings in it have passed. Act V keeps to three places, the Mercato first | Codex the boards, Antigravity the script | The owner approves first the story and then the film |
-| **7** | **The raid** | As 6 | As 6 |
+| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Builder. Codex and Antigravity measure blind | The differences are settled by a further source; the grey town falls on four old photographs with the whole square held back from the fit; a planted shift of 0.9 m is caught; the owner has seen it |
+| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, light, two photographs, its entry on the page. The same ten seconds in Blender and in Unreal: the camera `market-3-ring` in `moves.py`, which exists, 240 frames in each | Builder; Codex the Unreal half; Antigravity the evidence | Every stage passed by somebody other than its maker; the engine chosen, the faster one only if both pass; minutes per picture and per second of film measured from loading to delivery; the owner says yes |
+| **3** | **The other eighteen, in waves,** by the pilot's checklist. Wave one also tests what the Mercato can't: an enclosed room, and the sea wall in the picture | Builder | Each building passes its stages, its walk in grey among them. A wave is closed before the next opens |
+| **4a** | **The page's words, beside 1 and 2.** English once through, history, archive captions, and [facts.csv](film/short/facts.csv) graded like the model: source, root, state. Numbers of town and buildings stay marked until 1 is locked | Antigravity | Every fact has its grade, and a second reader has gone through it |
+| **4b** | **The page, ready to open,** with the story, the Mercato and wave one, the rest marked "coming soon". The locked figures go in, then Italian and Greek follow the approved English | Antigravity the words, Codex the design, builder the page | A real Greek heading and the Italian menu fit the narrowest phone; a stranger has read it through on a phone; the owner decides when it goes live |
+| **5** | **The walks in full quality.** Each is drawn at night as soon as its building and everything seen on the way have passed. One arrival, one discovery, one way out | M5; Codex the boards | Two people who didn't make it have watched it at full size |
+| **6** | **The main film.** Story, script and a grey version cut to the spoken words and the sound go to the owner during 2 and 3, since they cost no graphics chip. Act V keeps to three places, the Mercato first. Shots that share a building and a light with a walk are drawn in the same nights | Codex the boards, Antigravity the script | The owner approves the grey version, then the film |
+| **7** | **The raid,** after Act III of the main film, from the same record of the damage of 1943 | As 6 | As 6 |
 
-**The waves of 3.** *One:* cinema, hotel, town hall, which make the square. *Two:* officers' villas (with A North, which the owner is waiting for), flats, workers' houses. *Three:* hospital, Caserma Regina, school. *Four:* the shops of Via Querini, customs house, church. *Five:* sailors' barracks, Gonia. *Six:* the four that are lost or were never built.
+**The waves of 3.** *One:* cinema, hotel, town hall, which make the square. *Two:* officers' villas (with A North, which the owner is waiting for), flats, workers' houses. *Three:* hospital, Caserma Regina, school. *Four:* the shops of Via Querini, customs house, church. *Five:* sailors' barracks, Gonia. *Six:* the four that are lost or were never built, outside and drawings only. The names that never change are in [board.md](pipeline/vision/canon/board.md).
 
-**The stages of a building:** place, shell, rooms, light, photographs, words, walk. One table shows nineteen rows and seven stages. **A stage counts only when somebody other than its maker has passed it, and nothing else counts as progress.**
+**The stages of a building:** place, shell, rooms, light, photographs, words, walk. [One table](pipeline/vision/canon/board.md) shows nineteen rows and seven stages. **A stage counts only when somebody other than its maker has passed it, and nothing else counts as progress.**
 
 ## Who does what now
 
 | | In hand | Next |
 | --- | --- | --- |
-| **Builder** | The measured ground into the model | The Mercato's shell |
-| **Codex** | Its three blind readings are in. Now the photographer of the square, and the hole in layer 2 if there is one | The Mercato's shell, checked against sheets and photographs before anything goes into it |
-| **Antigravity** | Its survey is in. Now its answer to this page, then three corrections | The English page, once through, then the evidence for the Mercato |
-| **M5** | Nothing drawn | The grey town over the old photographs, then the pilot's timings |
+| **Builder** | The measured ground into the model: wall, quay, streets, places | The grey town over the four photographs, then the Mercato's shell |
+| **Codex** | Five roofs on the picture of 2021, blind | The Mercato's shell against sheets and photographs |
+| **Antigravity** | Three corrections, then `facts.csv` graded | The English page once through, then the evidence for the Mercato |
+| **M5** | Nothing drawn. The old queue is stopped | The grey town over the old photographs, then the pilot's timings |
 
 ## How we keep to it
 
@@ -86,7 +87,10 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 4. **Research serves the building in hand,** one wave ahead of the model, and answers a question that somebody has asked.
 5. **Anything sent back twice stops.** Find the cause before a third try.
 6. **A photograph is a surveyor.** No building's shell passes until the bare model has been laid over a real photograph of it from the photographer's own standpoint, with points held back for the test. The rule is in [layers.md](pipeline/vision/standards/layers.md), the list of pictures in [photographs.md](pipeline/vision/canon/photographs.md).
-7. **Two looks before the owner's:** Codex asks whether it is a photograph, Antigravity whether it is true. At full size, beside a real one.
+7. **Nothing is drawn from an old town.** Every job carries the version of the table it was built from (`python canon.py`). Before it starts and when it comes back, that is held against the approved one. Whatever is out of date goes into quarantine, never onto the page.
+8. **When a source can't be had.** If only an archive could settle a thing and its answer hasn't come, the building doesn't wait for ever. It may pass at grade C or D with a written list of what isn't known, and that list goes with it onto the page. It is never called measured.
+9. **The alarm.** If the pilot takes more than four days, or three pushes in a row change plans, rules or tools without one more cell of the table being passed, work stops and we ask what has gone wrong.
+10. **Two looks before the owner's:** Codex asks whether it is a photograph, Antigravity whether it is true. At full size, beside a real one.
 
 ## Parked, and what brings each back
 
@@ -104,25 +108,23 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 | Cliffs at the mouth of the bay | With the first film shot that shows them |
 | Letters to archives | With the owner |
 
-## Your part: argue with this
+## What was argued, and what became of it
 
-**An answer that only agrees is of no use to us.** The point is to find what is wrong with the plan while it costs nothing.
+[Codex's answer](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/plan/codex.md) · [Antigravity's answer](https://github.com/ConFrantzeskos/Portolago-Leros/blob/antigravity/evidence/film/site/review/plan/antigravity.md)
 
-**Round one, alone.** Codex writes `film/site/review/plan/codex.md`, Antigravity `film/site/review/plan/antigravity.md`, each on its own branch and **without opening the other's first**. Two pages at the most. Answer these:
+**Taken from Codex:** the walk in grey closes a building, the finished one is drawn later; shorter walks; names that never change, with built, lost and unbuilt kept apart; the version check on every job; the whole square held back, with a planted shift; a height held back from the fit; Greek and Italian tried on the narrowest phone; the pilot's ten seconds on a camera that exists.
 
-1. **What is in the wrong order?** Name the line, where it should stand, and what goes wrong if it stays.
-2. **What would you cut,** even though you like it?
-3. **What is missing** without which the four things can't be finished?
-4. **What will sink this?** The one most likely reason that it fails, and the earliest sign of it.
-5. **Accuracy:** where would you still not believe our town after step 1, and what is the cheapest test that would show it wrong?
-6. **Quality:** what do the best studios, surveyors and publishers do that we don't? One practice each, with its source, and the line of the list that it changes.
-7. **The film sums.** Are they right? Codex: from real timings on the M5 if you have them. What would you do about it: shorter walks, another engine, fewer pixels, or something else?
-8. **Is the Mercato the right pilot?** If not, which, and why?
-9. **Your own share.** What should you have in hand that you haven't, and what should somebody else do instead of you?
-10. **The wheel.** Where does this plan make again something that we already have, or that somebody else has already solved? Name the file, tool or source.
+**Taken from Antigravity:** the page in two halves; facts graded like walls; the way out when an archive doesn't answer; the grey film cut to words and sound; the lost and unbuilt without imagined rooms; the raid after Act III; an enclosed room and the water in wave one; the alarm; the page looked through once, not written again.
 
-For every change, say what it costs and what moves back to make room.
+**Turned down, and why:**
 
-**Round two.** Read each other's page and mine. Write at the foot of your own what has changed your mind and what hasn't, with reasons. Then the builder settles it, says why for each point that was turned down, and all of us work to one page.
+| Asked for | Why not |
+| --- | --- |
+| Three to five walks instead of nineteen (Antigravity) | The owner has asked for every building. They get shorter, not fewer |
+| The main film before the walks (Antigravity) | The owner's order is buildings first, then the film. The danger is real, though: a walk drawn too early may have to be drawn again. So a walk is drawn only when everything seen on it has passed, and shares its nights with the film. **The pilot's price can reopen this,** and then the owner decides |
+| Walks in Unreal from the start (Antigravity) | That is what the pilot is for. Nobody has seen the two beside each other |
+| A rehearsal in OpenUSD (Codex) | We have no such pipeline and would build one for the rehearsal. The same thing is proved more cheaply: move one building in the table, build, put it back, and the files must be identical to the byte |
+| New programs for finding the photographer (Antigravity) | Ours work and have been tried on known cases. A second program is worth having only where ours can't decide |
+| A tie to the ground before the wall is locked | One shift common to the whole town can't be seen by anybody in it. Codex agrees. A day of measuring in Lakki stays the best thing that could happen to this project, and waits for the owner |
 
-**Antigravity:** one agent writes this while the others finish the survey. The survey doesn't wait. **The renderer on the M5:** put your answers to 4, 7 and 9 into `out/m5.md`; Codex will bring them.
+**Whoever finds a hole in this page says so in one line in the next push.** It is changed when a fact asks for it, not when an idea does.

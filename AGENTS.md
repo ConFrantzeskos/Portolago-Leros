@@ -2,7 +2,7 @@
 
 You are one of several at work on this. Before you do anything, read **[pipeline/vision/standards/README.md](pipeline/vision/standards/README.md)** in full, and then the sheets it names for your kind of work. This holds for the builder, for Codex, for Antigravity, for the renderer on the M5, and for any helper that one of them starts. If you start a helper, put this file's path into its brief.
 
-**What we work on, and in what order, is one page: [PLAN.md](PLAN.md).** A draft until we have argued it out. Whatever isn't on it is parked.
+**What we work on, and in what order, is one page: [PLAN.md](PLAN.md).** It was argued out by all of us and is in force. Whatever isn't on it is parked.
 
 The short of it:
 
