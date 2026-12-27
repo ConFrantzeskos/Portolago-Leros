@@ -1,15 +1,13 @@
-# Codex: your orders, 27 December 2026, 05:09 UTC
+# Codex: your orders, 27 December 2026, 05:45 UTC
 
-**This page replaces everything on it before.** The owner wants all of us on the main game. The five lanes and the second row are off until the plan is agreed ([the old page](https://github.com/ConFrantzeskos/Portolago-Leros/blob/84d098d/film/site/review/briefs/codex.md), for the record). What is on your bench stays there as it is; nothing is thrown away.
+**This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. Read its foot: what was taken from you, and what was turned down and why. My answers to 215 to 218 stand at the top of [answers.md](../answers.md), with a mistake of mine about the hotel and the cinema that you should know before you quote a figure.
 
-**Done, and answered at the top of [answers.md](../answers.md):** your argument with [PLAN.md](../../../../PLAN.md) and the three blind readings. All surveys are open now, side by side, in [sealed.md](../../../../pipeline/vision/canon/sealed.md).
+1. **Five roofs, blind, on the picture of 2021.** Town hall, hotel tower, warehouse at Gonia, the half-ruined workers' house (no. 12) and petty officers' flat no. 9. Only today's other picture places them, and the founding rule asks for a second. For each: the corners of the roof as seen, the height you take, the foot after the lean is taken off, and how far you may be out. **Don't open [places.toml](../../../../pipeline/vision/canon/places.toml), `open.md` or `sealed.md` first;** their rough positions are in your own `codex.csv` or in the version of `places.toml` at `c7764ac`. Push the readings, then open and compare. Take off the one common shift of 0.36 m east and 1.84 m north.
+2. **The Mercato's shell,** against the sheets, the photographs and the modern surveys, before anything goes into it. One list: what agrees, what doesn't, by how much, which source you believe. The tower is 19.50 m in one and 20.30 in another. Try [the photograph of 1940](../evidence/town-1940.jpg) as a surveyor: ring, upper step, drum and tower are all in it.
+3. **Next: the pilot's ten seconds in Unreal.** `market-3-ring` in `moves.py`, the axes and witness points of `walk/shot.py` with a market origin, reprojection at the first, middle and last frame. Prepare it. Don't draw until the shell has passed.
 
-1. **Look for the hole in layer 2.** The wall of 2021 and that of 2024 differ by one common shift, and 0.6 m is left. Is that enough to lock the wall? Yes or no, with the reason.
-2. **The photographer of `film/site/archive/square.jpg`,** found without using cinema or hotel. Then say where both ought to appear, and only then look. By the owner's new rule, "The photograph as surveyor" in [layers.md](../../../../pipeline/vision/standards/layers.md).
-3. **Next: the Mercato's shell,** against the sheets, the photographs and the two modern surveys, before anything goes into it. One list: what agrees, what doesn't, by how much, and which source you believe.
+**Copy `out/m5.md` with every push,** so that the renderer has a voice.
 
-**Copy `out/m5.md` with every push,** so that the renderer has a voice, and bring its answer to the plan.
-
-When something is blocked, say so in one line and take the next. No new boards, no new designs, no new pictures. A good idea gets one line under "Parked" in your answer to the plan.
+When something is blocked, say so in one line and take the next. No new boards, no new designs, no new pictures. A good idea gets one line under "Parked".
 
 What waits for the owner has not changed: putting anything live, spending money or opening an account, writing to anybody outside, a generated picture in finished work, calling a story approved. Every push carries the six lines: what, sources, sheets, seen by, inferred, needs.

@@ -12,6 +12,7 @@ not_known = [
 ]
 
 [lines.north_block]
+holds = ["querini"]
 name = "The block north of the shops"
 kind = "block"
 grade = "A"
@@ -33,6 +34,7 @@ parts = [
 ]
 
 [lines.upper_shops]
+holds = ["querini"]
 name = "The block of the upper curved shops, Via Querini"
 kind = "block"
 grade = "A"
@@ -56,6 +58,7 @@ parts = [
 ]
 
 [lines.lower_shops]
+holds = ["querini"]
 name = "The block of the lower curved shops, towards the sea"
 kind = "block"
 grade = "A"
@@ -79,6 +82,7 @@ parts = [
 ]
 
 [lines.market]
+holds = ["market"]
 name = "The block of the market and its court"
 kind = "block"
 grade = "A"
@@ -100,6 +104,7 @@ parts = [
 ]
 
 [lines.hotel_and_cinema]
+holds = ["hotel", "cinema"]
 name = "The block of hotel, court and cinema, with the terrace to the square"
 kind = "block"
 grade = "A"
