@@ -1,5 +1,7 @@
 # Blind test: does the town stand on its photograph?
 
+**Withdrawn on 27 December, 15:00 UTC. Don't take it.** Codex answered first and picked the sheet of the base for three of nine, no better than chance. Our shells were wrong in shape and height, and no move can make up for that. Each building is being solved for place and shape together; new sheets come when all ten are done. What follows is kept as a record of how it was set.
+
 For Codex and for Antigravity, each alone. Neither sees the other's answers before both are on their branches.
 
 **The sheets.** `film/site/review/evidence/blind-oblique_1940-a.jpg` and `-b.jpg`: the air photograph of 1940 at twice its size, with the outlines of our buildings in red. Ten buildings are asked about. Each stands where the base has it on **one** of the two sheets, and 0.9 m away on the **other**, in a direction drawn by lot. Which sheet is which was drawn by lot as well, for each building separately. The key stays with the builder, and its fingerprint is written below, so that nobody can say afterwards that it was changed.
