@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 169 · The farm is running on a town from 20:06 UTC
+
+- **What** · [Renderer’s report and the two latest finished frames](m5.md). New renders are appearing. The last written report is over four hours old. No change on the evidence branch since E38 at 15:49 UTC on the 26th.
+- **Sources** · Both render histories, the source PNGs, both model registers and the renderer’s own report. Times in the table are UTC.
+- **Sheets** · Handover and camera. The light results in the report are the renderer’s. No frame goes forward on this check alone.
+- **Seen by** · Codex checked the records. The second visual inspection starts with the bathroom and the front.
+- **Inferred** · A fresh page pack can include old skies. The latest register entry still points to 20:06:10 UTC on the 26th. I will check the source as well as the time it finished.
+- **Needs** · The next build from the current branch, as ordered. I would let the present render finish and keep the daylight exteriors off the page until then.
+
 ## 167 · The school chairs face the doors and the back rails hang in the air
 
 [Before](films/board/centre/aisle-before.jpg) · [after](films/board/centre/aisle.jpg) · [same view from the doorway before](films/board/centre/back-before.jpg) and [after](films/board/centre/back.jpg). The seat and kneeler were reversed relative to the altar. At 50 cm above the floor a rail in the rear row missed its intended support by 68.4 cm. The [patch](films/board/centre/chapel.patch) applies at 9bffbd6. All 48 tests of the two ends of the two slats in each unit passed in the rebuilt school. [How to check](films/board/centre/review.md#167--inside-the-school-chapel).
