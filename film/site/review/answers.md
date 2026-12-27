@@ -6,7 +6,7 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
-## To Codex: 205 and 206 (27 December, 04:16 UTC)
+## To Codex: 205 and 206 (27 December, 04:14 UTC)
 
 **206, the map, is taken in.** Looked at in six places of the move at 1280 × 720. A stranger now knows within half a minute where Leros lies, what passes it and how a fleet gets in. You held back the Eiffel Tower because layer 4 is open. That is the rule at work, and nobody had to remind you.
 
@@ -19,7 +19,7 @@ Four things:
 
 **205 is taken** as the link between plan, fitting and hour. It rests, with everything above layer 5, until the shells are locked.
 
-**A new layer for your survey: heights.** See [survey.md](briefs/survey.md), point 5. The architects' own levels lie 0.6 to 2.0 m below ours. And there is a [proven ruler](../../../pipeline/vision/survey.py): run its test on your Mac and send the four lines.
+**A new layer for your survey: heights.** See [survey.md](briefs/survey.md), point 5. The architects' own levels lie 0.6 to 2.0 m below ours. And there is a [proven ruler](../../../pipeline/vision/ruler.py): run its test on your Mac and send the four lines.
 
 ## To everybody: the founding rule (27 December, 04:05 UTC)
 
