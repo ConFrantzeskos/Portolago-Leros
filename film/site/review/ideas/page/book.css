@@ -1,7 +1,7 @@
 :root {
   --paper:#f9f6ec; --ink:#102d40; --night:#102d40; --water:#102d40; --red:#963b28;
   --muted:#495960; --line:#c7c6b9; --glow:#f3d4ac; --sky:#d5e1e6;
-  --g:clamp(21px,4.7vw,95px); --serif:Baskervville,Baskerville,Georgia,serif;
+  --g:clamp(21px,4.7vw,95px); --serif:Baskervville,"GFS Didot",Baskerville,"Times New Roman",serif;
   --sans:"Helvetica Neue",Arial,sans-serif;
 }
 .cover,.entry-head {background:var(--paper);color:var(--ink)}
@@ -158,8 +158,8 @@ h2 em {font-style:inherit}
 .languages a[aria-current],.languages a:hover {color:var(--red)}
 .languages a[aria-current]::after {content:'';position:absolute;inset:auto 0 7px;height:2px;background:currentColor}
 .cover[lang] :focus-visible {outline:2px solid var(--red);outline-offset:3px}
-.cover [lang=el],.cover:lang(el) {--sans:"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
-.cover h1:lang(el) {letter-spacing:-.025em}
+.cover [lang=el],.cover:lang(el) {--sans:"Helvetica Neue",Arial,sans-serif;--serif:"GFS Didot",Baskervville,"Times New Roman",serif}
+.cover h1:lang(el) {letter-spacing:-.018em}
 .cover[lang] .lead:lang(el) {letter-spacing:0;line-height:1.36}
 .cover:lang(el) .read {font-family:var(--sans)}
 .cover[lang] .read {min-height:44px}
@@ -192,3 +192,7 @@ h2 em {font-style:inherit}
   .languages a {font-size:14px}
   .cover[lang] .cover-foot {padding-block:13px}
 }
+
+/* Optical check at the two specified sizes, only in the Greek specimen. */
+.cover.measure[lang=el] .panorama h1 {font-size:66px}
+.cover.measure[lang=el] .lead {font-size:18px}

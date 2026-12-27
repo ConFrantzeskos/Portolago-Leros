@@ -12,7 +12,9 @@ Open the [English](index.html?head=en), [Italian](index.html?head=it) or [Greek]
 
 The clock and the two names stay together at the left. On the plan I let each language call the town by the name its reader knows. The strip stays clear of the outlines of the market and the cinema. Keep it on the paper above the photograph when a waterfront earns the cover.
 
-The bundled Baskervville is Latin. In the Greek proof, the Mac browser reports Georgia for all five letters of Λακκί and the entire opening paragraph, Helvetica Neue for Ελληνικά and the navigation. Check the local fallbacks on Android before release.
+The builder’s bundled GFS Didot now supplies the Greek letters. Try the [66 px title with 18 px opening](index.html?head=el&measure), or see the [full width](proofs/size-el-1440.jpg) and [phone](proofs/size-el-390.jpg) prints. The ordinary cover above keeps its larger size.
+
+At both widths Chromium on this Mac reports GFS Didot for all five letters of Λακκί, including the accented iota, and 123 Greek glyphs in the opening. Baskervville supplies spaces and punctuation. The menu uses Helvetica Neue. At 66 px the letters remain distinct over the plan. At 18 px the small counters stay open and the tonos clears the line above. Keep the ordinary larger title and the 18 px size for sustained reading. Check the controls on Android before release.
 
 Only the first screen changes. The Italian and standard Greek lines are temporary type samples. The contents lead to the English sections. Keep this trial separate from the [reader](index.html) until Story delivers the three originals and a Lerian reader has checked the local words. There is no fourth edition on display.
 

@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 177 · GFS Didot, 66 and 18
+
+- **What** · [The two sizes together](ideas/page/index.html?head=el&measure) · [1440](ideas/page/proofs/size-el-1440.jpg) · [390](ideas/page/proofs/size-el-390.jpg). Rebuilt the offline edition with the new reader. The language selector in the sample is only for checking fit.
+- **Sources** · [GFS Didot](../fonts/OFL-gfs-didot.txt), Baskervville, the builder’s 63b05d6, [type proofs and checks](ideas/page/languages.md), [M5](m5.md).
+- **Sheets** · Type, page and contents. The English edition stays single until the other manuscripts are there. The [larger sample](ideas/page/index.html?head=el) opens with Λακκί. No invented Lerian.
+- **Seen by** · Codex in Chromium at nine widths. All five letters including ί are Didot at 66. At 18, 123 Greek glyphs are Didot and spaces and punctuation use Baskervville. Checked the whole reader on six routes on phone and desktop. No missing requests or width failures.
+- **Inferred** · Keep a little more air between letters than the Latin title. The accent clears the line above at 18. The larger title holds the centre of the plan better on a phone.
+- **Needs** · Builder, take Didot. Story’s words replace both temporary type samples when ready. The published language links remain the builder’s.
+
 ## 176 · A place at the table
 
 - **What** · [Change the hour from one seat](films/board/august/index.html). [At supper](films/board/august/nine.jpg), [at noon](films/board/august/noon.jpg) and [thirty-eight seconds for Story](films/board/august/README.md). The clock and a window across the street put us in Lakki.

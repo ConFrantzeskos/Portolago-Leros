@@ -51,6 +51,7 @@
       links: ['Αφήγηση', 'Ταινίες', 'Χάρτης', 'Κτίρια', 'Χρονολόγιο', 'Η δημιουργία'] }
   }
   if (Object.hasOwn(proofs, edition)) {
+    if (new URL(location.href).searchParams.has('measure')) cover.classList.add('measure')
     const strip = elt('div', 'languages')
     strip.setAttribute('role', 'group')
     nav.after(strip)
