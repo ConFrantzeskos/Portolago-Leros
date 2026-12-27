@@ -41,7 +41,7 @@ All sideways, across the line of sight; along it a photograph from the ground sa
 
 **The hotel's tower from the square, with the market's tower behind it** ([albergo-roma.jpg](../../../../film/site/archive/albergo-roma.jpg), the sharpest of these prints). One camera fits both. As the two are built they agree to 0.4 m; if the hotel's tower may change its sides, it comes out at 8.1 by 7.7 m and everything falls within 0.1 m sideways and 0.2 m in height. So the two buildings stand rightly to one another. At first the market's tower seemed 3 m out: the program had been comparing that tower's shaft with the roof slab that is seen.
 
-**So the hotel's tower is too wide and not too low.** With the tower held at 8.5 m square, the photographs from the ground ask for one that is 0.2 to 1.0 m taller. With 8.1 by 7.7 its height is right as we build it. Its heights had been brought down to 0.945 of the drawing after three photographs from the air, and its sides had been left alone; 8.5 times 0.945 is 8.0. Codex read 8.2 by 8.1 from ten photographs. For the shell. The west wing reads about 1.6 m longer than ours in the same picture, as on Bernabiti's sheet.
+**So the hotel's tower is too wide and not too low.** With the tower held at 8.5 m square, the photographs from the ground ask for one that is 0.2 to 1.0 m taller. With 8.1 by 7.7 its height is right as we build it. Its heights had been brought down to 0.945 of the drawing after three photographs from the air, and its sides had been left alone; 8.5 times 0.945 is 8.0. Codex read 8.2 by 8.1 from ten photographs. For the shell. The west wing ends where ours does, to a few pixels; its windows stand about half a metre nearer to the tower than ours.
 
 ## What the exercise taught
 

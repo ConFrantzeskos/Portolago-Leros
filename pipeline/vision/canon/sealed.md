@@ -72,3 +72,14 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 | `streets.toml` | Kerbs by the Casa del Balilla, the planted island, the bend east of the bank and both sides of the customs house traced again as straights and arcs. The kerbs north and seaward of the customs house have a second witness each | `164fab55fcd3b53b47522edf6894858f28b7dd937baea285df79f674ea5d656e` |
 | `places.toml` | A sentence each about what isn't known of the shelter and the officers' club. No position | `ae51e7496224c50959bd5caae8ad69a67c7bb394289650fd0c5b965ef1cb197f` |
 | `about.toml` | New: for each layer the outside test it has passed and what isn't known about it. The seal of a layer covers its entry here | `9610bd36817a25e15f92c2cd2f2a744723f622caa40985b112efc7018c163bb2` |
+
+## Changed since, 27 December 2026, 09:42 UTC
+
+| File | Changed | SHA-256 now |
+| --- | --- | --- |
+| `ground.npz` | The hill west of the naval base, south of N -4100 and west of E 2300: up to 10 m higher. It had been drawn by the town's even slope and is now the satellite's, less roofs and trees. The terrace of the commander's house in the photograph of 4 November 1935 tests it. Nothing else moved | `cd2b838f9cd31fd2bc56cdb154c9acbd83213801356f4a27282bc59a8a22d2fc` |
+| `land.toml` | The same, in words, and the file's mark | `f5576d56f797c5ed730a7330cda731942709ceddeebe14612108d599e4da74a3` |
+| `about.toml` | How sure the hills are, and the width of the coping, among what isn't known | `2ce2c7fb7375c24718d618db030391a37a59c85426199b70974f644d45046753` |
+
+`town.py` takes the ground from here on the slopes too since this hour. Before, only the flat did, and the slopes were the bare satellite's. Every building's ground, three metres outside its walls, now lies within 0.9 m of its level, except where a terrace wall, a cellar or the hillside makes the step: villa type A, the warehouse, the commander's house, the hospital and its shelter.
+

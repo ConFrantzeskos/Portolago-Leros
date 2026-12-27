@@ -12,6 +12,7 @@ outside = "Two photographs that no surveyor had used for heights: the quay stand
 not_known = [
   "Which level of the sea the drawings call zero. No bench mark has been found",
   "Any written level south of N -3832 or west of E 2615 below N -3690. There the even slope is carried on to the shore",
+  "The hills to better than 2.4 m, 3 m under trees. North of the hospital the contours of the plan of 1934 hold them, west of the naval base only the satellite and the terrace of the commander's house",
   "The floors of the hotel, the curved shops, the customs house, both barracks and the Casa Rossa",
   "The state of the quays at Lepida and San Giorgio in 1938. They stood by November 1942",
 ]
@@ -21,6 +22,7 @@ outside = "The air photograph of about 1933, taken from the other side of the ba
 not_known = [
   "The edge to better than 1.5 m in three short spans: E 2532 to 2536, E 2806 to 2811, E 2892 to 2904",
   "Where the thin jetty of 1933 stood, to better than 3 m. It was gone by 1940",
+  "How wide the coping of the sea wall is. The photographs of the promenade from 1935 on show one pale strip from the kerb to the piers, and no joint in it. The outer edge and the whole width are measured",
 ]
 
 [streets]

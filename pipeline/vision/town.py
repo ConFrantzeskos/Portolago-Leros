@@ -177,12 +177,12 @@ def bare(z, dry, x, y):
     gx, gy = np.meshgrid(x, y)
     town = smooth(gx, 2430, 2475) * smooth(-gx, -2990, -2950) * smooth(-gy, 3565, 3640)
     seen = np.where(dry, z + town * np.minimum(true - z, 0.0), z)
-    # On the flat the architects' levels rule (canon/land.toml). On the slopes nobody wrote any down, and the satellite is all there is. At the rim both meet.
-    rim = np.minimum.reduce([gx - x[0], x[-1] - gx, gy - y[0], y[-1] - gy])
-    flat = (1 - smooth(true, 7.0, 12.0)) * smooth(rim, 5.0, 45.0)
+    # The measured ground (canon/land.toml) rules wherever it reaches, on the slopes as on the flat, and eases into the island's own at the rim. The slopes had been
+    # left to the bare satellite until 27 December 2026, trees and roofs and all: 2 to 3 m too high round the hospital, 9 m on the wooded hill west of the base.
+    rim = smooth(np.minimum.reduce([gx - x[0], x[-1] - gx, gy - y[0], y[-1] - gy]), 5.0, 45.0)
     known = canon.ground(gx, gy)
-    flat = np.where(dry & ~np.isnan(known), flat, 0.0)
-    return seen + flat * (np.nan_to_num(known) - seen), flat
+    ruled = np.where(dry & ~np.isnan(known), rim, 0.0)
+    return seen + ruled * (np.nan_to_num(known) - seen), ruled * (1 - smooth(true, 7.0, 12.0))      # the second: where streets were measured too
 
 
 class Field:
