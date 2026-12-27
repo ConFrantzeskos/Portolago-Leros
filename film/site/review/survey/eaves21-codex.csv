@@ -1,0 +1,61 @@
+name,x1,y1,x2,y2,x3,y3,reading
+hospital east eave N,241,-424.5,243,-425,242,-426,NE. Tip by pale paving
+hospital east eave S,316,-312.5,315,-311,315,-312,SE. Tip by dark tree
+church east eave N,1546,-254,1549,-254,1550,-254,Visible run from the inner turn
+church east eave S,1567,-224,1569,-222,1568,-221,Bottom of that run beside the clearing
+warehouse-25 west eave N,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Trees obscure the far end
+warehouse-25 west eave S,390,326,390,325,390,326,Pale cover at second band. Low confidence
+comandante-16 south eave W,180,618,179,618,179,618,White end against dark
+comandante-16 south eave E,230,635,231,637,231,638,Light return just past red porch. Soft
+palazzina-09 west eave N,1616,-511.5,1615,-511,1615.5,-511,NW of white patch
+palazzina-09 west eave S,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Canopy and stair. Cannot follow eave beyond patch
+hospital NW,139.5,-358.5,140,-359,140,-357,Bright tip at head of dark shadow
+hospital NE,241,-424.5,243,-425,242,-426,Same as east eave N
+hospital SE,316,-312.5,315,-311,315,-312,Same as east eave S
+hospital SW,213.5,-246,214,-247,214,-248,End of pale outer projection by trees. Soft
+palazzina-05 NW,1711,-513,1712,-514,1712,-513,White roof by narrow dark band
+palazzina-05 NE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Blends with longer adjoining roof
+palazzina-05 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Tree and white return
+palazzina-05 SW,1704,-479,1704,-479,1704,-480,Turn at grey band
+palazzina-06 NW,1702,-459,1703,-459,1703,-459,Upper white patch. Soft
+palazzina-06 NE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Tree covers right side
+palazzina-06 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Several separate bright patches
+palazzina-06 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,No certain outer corner below patch
+palazzina-07 NW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Northern end blends with other roof
+palazzina-07 NE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,White strip continues into cover
+palazzina-07 SE,1707,-361,1707,-361,1706,-360,White end above oblique dark band
+palazzina-07 SW,1683,-368,1684,-367,1684,-366,Brown corner at shadow. Soft
+palazzina-08 NW,1676,-309,1675,-309,1676,-309,Facing dark strip
+palazzina-08 NE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Bright head obscured
+palazzina-08 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Part of a white return to east
+palazzina-08 SW,1685,-270,1684,-268,1684,-269,Bright to dark at lower end. Soft
+palazzina-09 NW,1616,-511.5,1615,-511,1615.5,-511,Same as west eave N
+palazzina-09 NE,1634,-520,1633,-520,1634,-520,Upper right of white roof
+palazzina-09 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,White patch ends before canopy
+palazzina-09 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Same occlusion as west eave S
+palazzina-10 NW,1613,-388,1613,-388,1614,-388,Shadow at west
+palazzina-10 NE,1630,-387,1630,-386,1630,-386,End of white strip. Soft
+palazzina-10 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Light patch below protrudes
+palazzina-10 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Stair or projection across bottom edge
+workers-11 NW,808,14,808,16,808,15,Grey cover by tree. Soft
+workers-11 NE,856,-2,856,-3,857,-2,Grey cover by dark seam
+workers-11 SE,861,16,860,15,861,17,End of grey above pale band
+workers-11 SW,814,33,815,33,814,32,Turn of grey above band. Soft
+workers-12 NW,741,40,740,39,740,39,Brown near dark patch
+workers-12 NE,785,23,786,21,785,22,By tree above small round shadow
+workers-12 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Pale verge blends into another surface
+workers-12 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Obscured by foliage
+workers-13 NW,723,89,723,88,723,88,White patch beside narrow alley
+workers-13 NE,739,78,739,77,739,77,Upper tip by trees
+workers-13 SE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Steps and another pale surface
+workers-13 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Lower roof breaks at cross path
+workers-14 NW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Trees on upper side
+workers-14 NE,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,No clear return by pale structure
+workers-14 SE,799,187,800,188,800,188,Dark lip turns at pale strip
+workers-14 SW,765,158,765,157,764,157,Brown lip over dark tree
+workers-15 NW,851,182,851,182,852,182,Pale roof below grey neighbour
+workers-15 NE,890,174,891,174,891,174,Upper bright tip. Soft
+workers-15 SE,897,199,898,199,897,200,Before pale return. Soft
+workers-15 SW,can't tell,can't tell,can't tell,can't tell,can't tell,can't tell,Overlapping strip obscures corner
+warehouse-25 west eave at cover seam,381,268,380,268,380,268,Visible transition only. Not the concealed north end
+palazzina-09 west eave at first break,1620.5,-498.5,1620,-499,1619,-499,End of visible part only. Not the concealed south end

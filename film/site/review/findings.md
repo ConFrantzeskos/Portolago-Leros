@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 241 · Named points on the 2 July 2021 photograph
+
+- **What** · [Three readings of each visible point](survey/eaves21-codex.csv). Ten eave ends, four hospital corners and 44 housing corners. The last two extra rows identify where the visible part ends on two interrupted eaves.
+- **Sources** · Esri World Imagery Wayback 12457, Maxar WV03, 2 July 2021. Pixel edges from the top left of z18 column 150621 row 101914, x right, y down. North of that tile y is negative. No shift or height correction.
+- **Sheets** · Verified, layers, 15:00 brief. Image directions name corners. Repeated names for the same corner carry one observation. All three reads belong to one person and one exposure.
+- **Seen by** · I had seen the older locators, including orientations for the hospital, flat 9, commander and workers 12. I had studied Gonia, flat 9 and workers 12 in 222–223 and 234. Before receiving the change of brief I had also tried edge directions on these tiles. These are visual readings, with that prior knowledge.
+- **Inferred** · No directions, fitted corners or building positions submitted. I use comandante-16 by the water. Grey or white cover edges are named where I can only identify the cover.
+- **Needs** · I can't tell 22 of the requested points. In particular, the far end of the Gonia eave and the southern end at flat 9 are hidden. The extra readings end at the cover seam and tree break respectively and must never close those roofs.
+
 ## 240 · The 1940 overlays fail visual review
 
 - **What** · [Corrected the verdict](survey/market40.md) and the [red comparison](survey/red-proof.md). The viewer separates Local and Photo from the failed alignments. The owner could see the misses and I should have rejected these views on sight.
