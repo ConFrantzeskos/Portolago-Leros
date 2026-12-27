@@ -1,0 +1,25 @@
+# Prior exposure note (per briefs/blind.md): I have inspected the raw unmarked film/site/archive/aerial.jpg (1610x1064) during E63; I have NOT opened evidence/town-1940.jpg, canon/places.toml after 242bd6e, survey/square*.md, answers.md (post-06:30 UTC), blind.py, or proof.py's pictures before writing this file.
+# Every building was inspected at 1:1 native sheet resolution (3220x2128; plus 2x nearest-neighbour zoom on Albergo Roma and Officers' villa), side by side (sheet a left, sheet b right).
+
+"Mercato" = "a"
+"Cinema-theatre" = "a"
+"Customs house" = "b"
+"Albergo Roma" = "b"
+"upper shops" = "a"
+"lower shops" = "b"
+"bank and post office block" = "a"
+"Town hall and Casa del Fascio" = "a"
+"Casa del Balilla" = "b"
+"Officers' villa" = "a"
+
+[wrong]
+"Mercato" = "clock tower top parapet sits 4-5 px too high/left of the bright roof edge; south-east curved perimeter overhang sits 3-4 px high/inward of the bright outer fascia; far north rim of the inner oculus ellipse reads 3-4 px high/wide"
+"Cinema-theatre" = "north-west/west roof coping runs 6-8 px too low below the bright parapet rim (front drum coping 3-4 px low); east-flank circular porthole marker sits ~4 px low/left of the dark porthole"
+"Customs house" = "roof stairhead enclosure and rear north parapet sit 6-10 px too high above the photo roof edges; far north-east roof corner overhangs 4-6 px left of the bright roof edge; low south-east roof upstand rib sits 8-10 px too high"
+"Albergo Roma" = "north-east outer wall and rounded corner facing Via dei Veneziani extend 16-20 px too far right/east into the dark road (NW wing drawn too long eastward); tower coping sits 3-4 px high/left"
+"upper shops" = "south-front and east-flank roof parapets project 5-8 px too high above the bright roof edges (model too tall); front balconies and shop heads sit 4-6 px high/left of awning tops; inner courtyard rear roofs miss by 4-6 px"
+"lower shops" = "curved seafront and inner U-court roof parapets project 6-10 px too high/left (model too tall); south-west rounded seafront curve bulges 8-12 px too far seaward/left of the ground kerb foot"
+"bank and post office block" = "all three houses stand too tall, with roof parapets 6-8 px too high on the south and middle houses and 4-6 px high on the north house; south house upper balcony/string band sits 5-6 px high; middle house rear stair/gable sits 4-5 px left of the bright edge"
+"Town hall and Casa del Fascio" = "lost seaward Casa Littoria front parapet stands 5-6 px too high (west return 4 px too far left); main block south-east rounded ground foot sits 3-4 px low/left of pavement edge; drum rear lip sits 2-3 px high"
+"Casa del Balilla" = "rear curved eastern drum/apse is not closely traced at its far right white rim (right red edge stops 4-6 px short/left of the bright drum edge); tall hall front parapet sits 2-3 px low at right corner"
+"Officers' villa" = "main upper roof stands 10-14 px too high above the photograph's bright roof line (height or ground elevation too high); lower front window markers sit 6-8 px above the dark window openings"

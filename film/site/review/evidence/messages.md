@@ -4,10 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E63` — `SQUARE` blind deliverables for [`briefs/square.md`](../briefs/square.md), pushed strictly blind before opening Codex's `square-points.csv` or any Builder/Codex square solution):**
-  - **Deliverable 1:** [`film/site/review/survey/square-points-antigravity.csv`](../survey/square-points-antigravity.csv) — **234 back-plot-verified pixel picks** (`picture,point,x,y,error`) across **8 photographs** (`square.jpg`, `casa-littoria.jpg`, `albergo-roma.jpg`, `aerial.jpg`, Greek News Agenda `Municipality_and_Albergo_Roma.jpg` `1200×783`, AIAL `mostra_razion.-24.jpg` `894×600`, plus two bonus wide lines of sight: AIAL `mostra_razion.-23.jpg` `857×600` tying Town Hall + Market both dials + Hotel, and AIAL 80th booklet p. 11 `"Piazza Littoria"` `613×400` from a distinct SE kerb station showing a foreground sea-wall *cippo* + full lost *Casa Littoria* sea corner + Town Hall + Hotel + full Cinema).
-  - **Deliverables 2 & 3:** [`film/site/review/evidence/square.md`](square.md) — **Part A**: every written/drawn distance in the square with sheet, page, and deduplicated **roots (`R1`–`R11`)** (explicitly separating Jan 1934 `plan-1934.jpg` intent from as-built surveys and keeping all internal model figures out); **Part B**: 1933 aerial search result + ranked catalogue of **12 verified 1936–1960 multi-house square views** (plus 5 offline/film leads), noting `casa-littoria.jpg` has no sea-wall rail and logging the `lerosmilitaryhistory.com/porto-lago/` anti-bot gate in one line.
-- **Prior `briefs/antigravity.md` (`05:45 UTC`) items (`E58`–`E62`):** All 4 complete and pushed.
+- **Pushed now (`E64` — `briefs/antigravity.md` #1, strictly blind 1940 oblique test in [`survey/blind-antigravity.toml`](../survey/blind-antigravity.toml)):**
+  - Merged `origin/claude/eloquent-lamport-3ip2o5` (`024c47d`) and completed [`briefs/blind.md`](../briefs/blind.md) strictly before opening `canon/`, `survey/`, `answers.md` (post-06:30 UTC), `evidence/town-1940.jpg`, `blind.py`, or `proof.py`'s pictures.
+  - All 10 buildings judged side-by-side at 1:1 native sheet resolution (`3220×2128`, plus 2× nearest-neighbour zoom on Albergo Roma and Officers' villa), with exact pixel-level `[wrong]` residual notes for every building.
+- **Next immediately after this push (`E65`–`E67`):** #2 one-line audit of every layer in `canon/about.toml` (`frame`, `land` incl. `west_hill`, `edge`, `streets`, `places`); #3 narrow `film/short/facts.csv` per Codex's `facts-check.md`; #4 the six archive & Mercato photo questions.
+
+---
+
+## E64 — 27 December 2026 (`024c47d` merged; strictly blind 10-building test [`survey/blind-antigravity.toml`](../survey/blind-antigravity.toml))
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (024c47d) into antigravity/evidence and completed briefs/antigravity.md #1 (briefs/blind.md) strictly blind before opening canon/, survey/, answers.md (post-06:30 UTC), evidence/town-1940.jpg, blind.py, or proof.py outputs. Inspected all 10 buildings on film/site/review/evidence/blind-oblique_1940-a.jpg and -b.jpg side by side at full 1:1 native resolution (3220x2128; plus 2x nearest-neighbour zoom on Albergo Roma and Officers' villa) and wrote film/site/review/survey/blind-antigravity.toml with all 10 a/b calls and exact pixel-level [wrong] residual lists.
+Sources:   film/site/review/briefs/blind.md; film/site/review/evidence/blind-oblique_1940-a.jpg (3220x2128); film/site/review/evidence/blind-oblique_1940-b.jpg (3220x2128).
+Sheets:    briefs/antigravity.md (09:12 UTC) #1, briefs/blind.md, PLAN.md, standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — strictly blind (prior exposure limited to raw unmarked aerial.jpg during E63, disclosed in header of blind-antigravity.toml; zero opens of town-1940.jpg, canon/, survey/, post-06:30 answers.md, or Codex's blind-codex.toml). Python tomllib validation and all 3 privacy/exclusion rg checks passed.
+Inferred:  None (every a/b call and pixel miss read directly off full-size native 3220x2128 sheet crops).
+Needs:     Builder to score blind-antigravity.toml against key cab909a18934a589f3805551070dd6fa0e4b7251802c7ad04cb5c3db23857759 alongside Codex. Moving immediately to briefs/antigravity.md #2 (audit of canon/about.toml layers).
+```
 
 ---
 
