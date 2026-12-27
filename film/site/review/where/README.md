@@ -4,13 +4,21 @@
 
 Keep the sound of wind in the reeds. A line from the Black Sea comes through the Dardanelles. Below Leros the sea opens towards Alexandria, the Suez Canal and Haifa. Pass the islands along the coast of Turkey. Almost at the last moment the two headlands part. There is room beyond them for a fleet.
 
-**Study for cue 03.** The move takes 26 seconds from 00:18 to 00:44. Go straight to [the islands](index.html?t=.47) or [Leros](index.html?t=.71). Let the move finish [inside the bay](index.html?t=1). Press Space to play or pause, arrows to change views, Home or End for the limits. On the time line use left and right for a second at a time, with Shift for a tenth. The reader starts still. Captions await Antigravity’s review, then Italian and Greek.
+**Study for cue 03.** The move takes 26 seconds from 00:18 to 00:44. Go straight to [the islands](index.html?t=.38462) or [Leros](index.html?t=.73846). The [Bay button](index.html?t=1) goes straight to the two headlands. Press Space to play or pause, arrows to change views, Home or End for the limits. On the time line use left and right for a second at a time, with Shift for a tenth. The reader starts still. Antigravity’s [E53 captions for the film and page](https://github.com/ConFrantzeskos/Portolago-Leros/blob/e95c546788986d895c8df5825bd93a745292c6b0/film/site/review/copy/where.md) are available in English, Italian and Greek for review. Their 420 m width and town figures remain on hold pending independent checks.
+
+On the film board the chart takes the full player width. The page keeps the panel. Each glide eases into a steady change of scale and eases out to a pause. The crossing to Turkey appears at 8.8 seconds into the move. At 21 seconds the red span joins the two headlands. The distance to the quay comes last, at 23.7 seconds.
 
 ## Reading the distances
 
 - **34 km** from the bay to the nearest coast of Turkey on the Bodrum peninsula. This is a direct distance. The eight red links across the wider sea suggest connections. They record no particular voyage and cannot be used for navigation.
-- **About 420 m** across the entrance and **2.9 km** from there to the quay, from [the chart brief](../briefs/where.md). The red points are locators. The line into the bay marks the direction of travel. Its length on screen is indicative. No position for a wall, street or building comes from it.
-- **1938** applies to the place labels. The outline of Leros is modern. The words distinguish Haifa in Palestine under British mandate in 1938 from Haifa in Israel today. The period interpretation is under review.
+- **2.9 km** from the entrance to the quay, from [the chart brief](../briefs/where.md). The direct distance from the midpoint of the new span to the existing approximate locator rounds to the same figure. The old guide line crossed a modern pier and has been removed.
+- **The outline of Leros is modern.** The chart carries no date. The caption dates the reference to Haifa in Palestine under British mandate. The historic shoreline awaits layer 2.
+
+## Bay entrance
+
+**Open discrepancy.** The brief gives about 420 m. On the supplied modern OpenStreetMap ring the shortest crossing from the spit to the southern head measures 457.89 m, about 38 m wider. The page rounds the modern measurement to 460 m. The film shows the span alone. The historic width needs an independent source.
+
+[Pack the chart](#how-the-sheet-was-made) to repeat the measurement. Before simplification, [pack.py](pack.py) takes the facing stretches of the ring and scales longitude by the cosine of 37.113° N. The closest pair runs from a point on the edge between vertices 688 and 689 to vertex 1062, numbering from zero. The endpoints in longitude and latitude are (26.82751472, 37.11399752) and (26.83128090, 37.11118030). The script checks that the interior of the span is water, that its ends remain on the drawn outline and that neither is a clipping point. It uses the same great-circle distance as [make.py](make.py). The decimals document the calculation. They tell us nothing about the accuracy of the underlying map.
 
 **Fourth view held at layer 4.** The proposed comparison uses the Eiffel Tower laid beside the centre. The [tower’s own figures](https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_10_la_tour_en_chiffres.pdf#page=1) give 312 m at inauguration. Draw it at the same scale only when the length of the centre can be checked on the locked base. This version contains no town plan, model coordinates or aerial substitute.
 

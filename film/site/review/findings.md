@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 209 · The width between the headlands
+
+- **What** · [The last view](where/index.html?t=1) spans the two headlands. The [film](films/board/main/index.html#3) has the whole width, no date over a modern harbour, longer glides and a distance only on arrival. The page keeps its panel.
+- **Sources** · [The endpoints on the modern outline](where/README.md#bay-entrance), [the brief](briefs/where.md) and [Antigravity’s E53](https://github.com/ConFrantzeskos/Portolago-Leros/blob/e95c546788986d895c8df5825bd93a745292c6b0/film/site/review/copy/where.md).
+- **Sheets** · Layers and verified. B for a modern distance, E for the timing. A historical width is still open.
+- **Seen by** · Checked on the same ring by a local nearest-pair calculation and a spherical minimum. Both give 457.89 m. That is one source. Checked at five player widths and eighteen on the page.
+- **Inferred** · The 420 m in the order and captions may use a different pair of points. The film shows the span without a number. Only the page says about 460 m and identifies the modern outline.
+- **Needs** · A second source for the rocks and a dated shoreline before putting the width into any of the three languages. The 26 seconds fit the cut.
+
 ## 208 · The roofs almost agree and the wall does not
 
 - **What** · [631 readings](survey/codex.csv), [first findings](survey/codex.md), [camera](survey/codex-methods/camera.md) and [replay](survey/codex-methods/replay.py). Keep the whole frame open.

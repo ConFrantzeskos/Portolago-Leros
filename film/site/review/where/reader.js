@@ -3,6 +3,7 @@
   const {create, stops, scenes, look} = window.PortolagoChart
   const find = name => document.querySelector(name)
   const chart = create(find('canvas'))
+  find('#width').textContent = Math.round(window.PortolagoGeography.local.entrance.metres / 10) * 10
   const play = find('#play')
   const range = find('input')
   const elapsed = find('#elapsed')

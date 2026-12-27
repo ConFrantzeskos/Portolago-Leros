@@ -7,17 +7,27 @@ const {points: p} = local
 const root = new URL('.', document.currentScript.src)
 const ink = '#17383a', paper = '#f5efdd', sea = '#b7d2ce', oxide = '#a1361c', dark = '#2c5c61'
 const book = 'Book, Georgia, serif', sign = 'Sign, "Trebuchet MS", sans-serif'
-const stops = [0, .47, .71]
+const duration = 26
+const stops = [0, 10/duration, 1]
 const scenes = [
   ['The eastern Mediterranean', 'A fleet at Leros could reach the sea lanes north to the Black Sea and south to Egypt and Haifa. In 1938 Haifa was in Palestine under British mandate. Today it is in Israel.'],
   ['The Dodecanese', 'Italy took Leros in 1912. Follow the chain of islands down the coast of Turkey to Rhodes, the governor’s seat.'],
   ['A bay like a lake', 'A ship slips through a narrow opening. The headlands close behind her. She still has 2.9 km to go before she reaches the quay.'],
 ]
-function look(t) { return +(t>=.302) + +(t>=.567) }
+function look(t) { return +(t*duration>=7.8) + +(t*duration>=14.7) }
 function clamp(t) { return Math.max(0,Math.min(1,t)) }
 function between(t,a,b) {
   const f=clamp((t-a)/(b-a))
   return f*f*(3-2*f)
+}
+// Ease into a steady change of scale, then coast to rest. A cosine ramp
+// either side keeps the speed and acceleration continuous at the holds.
+function glide(t,a,b) {
+  const f=clamp((t-a)/(b-a)), ramp=.24
+  const edge=x=>(x-ramp*Math.sin(Math.PI*x/ramp)/Math.PI)/(2*(1-ramp))
+  if(f<ramp) return edge(f)
+  if(f>1-ramp) return 1-edge(1-f)
+  return (f-ramp/2)/(1-ramp)
 }
 function mix(a,b,t) { return a+(b-a)*t }
 // Tangent scale about the bay. All distance labels use the supplied measurements.
@@ -49,7 +59,7 @@ function create(canvas) {
   }
   function seek(f) {
     position=clamp(f)
-    const t=position*.645
+    const t=position*duration
     if (!canvas.clientWidth || !canvas.clientHeight) return
     if(W!==canvas.clientWidth || H!==canvas.clientHeight) { size();return }
     if(t===last) return
@@ -67,9 +77,9 @@ function create(canvas) {
       slate([26.8427,37.122],4650,3540),
     ]
     let [x,y]=frames[0].q, z=frames[0].k, u=frames[0].u, v=frames[0].v
-    const turns=[[.157,.285],[.325,.44],[.497,.594]]
+    const turns=[[3.4,8.8],[10.6,18.8],[19.8,24.4]]
     turns.forEach(([a,b],i)=>{
-      const f=between(t,a,b)
+      const f=glide(t,a,b)
       if(f===0) return
       const g=frames[i+1], end=g.k
       // Interpolate the world point in screen space, so the bay never races off screen.
@@ -91,15 +101,20 @@ function create(canvas) {
     c.save()
     c.translate(ax,ay); c.scale(z,z)
     c.lineCap='round';c.lineJoin='round'
-    if(t<.47) {
-      c.globalAlpha=1-between(t,.389,.44)
+    if(t<18) {
+      c.globalAlpha=1-between(t,15,18)
       scaleSet(coast,paper,'#637872',.72)
       scaleSet(chain,'#d58a61','#774c34',.8)
       c.globalAlpha=1
     }
-    scaleSet(leros,t<.405?'#edbf94':paper,ink,1.15)
-    if(t<.4) {
-      c.globalAlpha=1-between(t,.14,.235)
+    scaleSet(leros,paper,ink,1.15)
+    if(t<18) {
+      c.globalAlpha=1-between(t,15,18)
+      scaleSet(leros,'#edbf94')
+      c.globalAlpha=1
+    }
+    if(t<6.3) {
+      c.globalAlpha=1-between(t,4,6.3)
       scaleSet(routes,null,oxide,Math.max(1.1,fs*.098))
       c.globalAlpha=1
     }
@@ -118,7 +133,7 @@ function create(canvas) {
       for(let j=((ay+geo.bay[1]*yM*z)%dy+dy)%dy;j<H;j+=dy)stroke([0,j],[W,j],dark,.64)
       c.restore()
     }
-    const g1=between(t,.20,.29), g2=between(t,.327,.44)
+    const g1=between(t,5,8), g2=between(t,12,17)
     grid(2,1-g1); grid(.5,g1-g2); grid(.02,g2)
     const used=[]
     function dot(x,y,r=2.4,col=ink) {
@@ -151,7 +166,6 @@ function create(canvas) {
         if(!clear(b)) continue
         used.push(b)
         if(opts.pin) dot(px,py,opts.pin,opts.col||ink)
-        if(opts.lead) stroke([px,py],[x-Math.sign(dx)*w/2,y],opts.col||ink,.8)
         type(text,x,y,font,opts.col||ink,'center',opts.clean?0:Math.max(2.8,s*.24))
         return true
       }
@@ -168,7 +182,7 @@ function create(canvas) {
     }
     function fade(opacity,paint){
       if(opacity<=0) return
-      c.save();c.globalAlpha=opacity;paint();c.restore()
+      c.save();c.globalAlpha*=opacity;paint();c.restore()
     }
     // Register the frame and fixed marks before fitting the place names.
     const frame=margin*.48
@@ -182,19 +196,18 @@ function create(canvas) {
       c.beginPath();c.moveTo(x,y-h*.81);c.lineTo(x-h*.175,y+h*.15);c.lineTo(x,y);c.lineTo(x+h*.175,y+h*.15);c.closePath()
       c.fillStyle=oxide;c.fill()
     }
-    if(t<.54) {
-      const n='1938'
-      type(n,W-margin-4,margin+fs*.74,fs*1.06+'px '+sign,ink,'right',3)
-      used.push([W-margin-4*fs,margin,W-margin,margin+fs*1.45])
-    }
-    const stamp='Indicative sea lanes'
+    const stamp=geo.distanceNote
     const footSize=Math.max(10,Math.min(15,fs*.87))
-    if(t<.235) {
+    if(t<6.3) {
       c.font=footSize+'px '+sign
-      used.push([margin,H-margin-1.3*footSize,margin+8+c.measureText(stamp).width,H-margin])
-      fade(1-between(t,.14,.235),()=>type(stamp,margin+4,H-margin-.45*footSize,c.font,dark,'left',3))
+      const lines=c.measureText(stamp).width>W-2*margin-8?stamp.split(/(?<=\.) /):[stamp]
+      lines.forEach((line,i)=>{
+        const y=H-margin-(.45+(lines.length-1-i)*1.2)*footSize
+        used.push([margin,y-.78*footSize,margin+8+c.measureText(line).width,y+.5*footSize])
+        fade(1-between(t,4,6.3),()=>type(line,margin+4,y,c.font,dark,'left',3))
+      })
     }
-    fade(1-between(t,.15,.229),()=>{
+    fade(1-between(t,3.9,5.5),()=>{
       keyLabel()
       place('dardanelles','lwat')
       place('haifa','retwl')
@@ -221,12 +234,14 @@ function create(canvas) {
         label('ionian',seaLabel)
       }
     })
-    fade(between(t,.229,.296)*(1-between(t,.325,.38)),()=>{
-      const from=at(p.bay),to=at(places.bodrum.at)
-      stroke(from,to,oxide,1.1)
-      dot(...to,2.5,oxide)
+    fade(between(t,6.9,8.4)*(1-between(t,12.2,14)),()=>{
       keyLabel()
-      tag('34 km',[(from[0]+to[0])/2,(from[1]+to[1])/2],'ebtsr',{col:oxide,sans:true})
+      fade(between(t,8.8,9.5)*(1-between(t,11.6,12.6)),()=>{
+        const from=at(p.bay),to=at(places.bodrum.at)
+        stroke(from,to,oxide,1.3)
+        dot(...to,2.5,oxide)
+        tag(places.bodrum.km+' km',[(from[0]+to[0])/2,(from[1]+to[1])/2],'ebtsr',{col:oxide,sans:true})
+      })
       tag('Turkey',at([27.93,37.18]),'mt',country)
       tag('Dodecanese',at([26.15,36.23]),'mtb',{size:1.22,italic:true,col:dark,clean:true})
       for(const key of ['rhodes','patmos','kos','kalymnos','lipsi','karpathos','astypalaia','castellorizo','symi','nisyros','tilos','kasos','chalki']) {
@@ -236,19 +251,26 @@ function create(canvas) {
       }
       tag('Aegean Sea',at([25.85,36.9]),'m',seaLabel)
     })
-    const third=between(t,.376,.44)
-    fade(third,()=>{
-      const start=at(p.mouth),end=at(p.quay)
-      stroke(start,end,oxide,1.2)
-      dot(...start,2,oxide);dot(...end,2.5,oxide)
-      tag('Portolago',end,'retwl',{...major,pin:0})
-      tag('about 420 m',start,'lawtebr',{col:oxide,sans:true,lead:true,offset:fs*1.05})
-      tag('2.9 km',at(p.water),'arwebl',{size:1.04,col:oxide,sans:true})
-      if(t<.528) {
-        tag('Leros',at([26.851,37.169]),'lrt',{italic:true,size:1.4})
-        tag('Aegean Sea',at([26.794,37.135]),'mlt',seaLabel)
-      }
-      if(t>.568) tag('Baia di Portolago',at([26.841,37.119]),'m',{...seaLabel,size:.97})
+    fade(between(t,14,16.4)*(1-between(t,20,21.8)),()=>{
+      tag('Leros',at([26.816,37.175]),'m',{italic:true,size:1.4})
+      tag('Aegean Sea',at([26.78,37.135]),'m',seaLabel)
+    })
+    fade(between(t,18,19.2),()=>{
+      tag('Portolago',at(p.quay),'retwl',major)
+    })
+    // The span is measured on the original coast. Leave the number off
+    // the film until the fairly different width in the brief is settled.
+    fade(between(t,21,22.3),()=>{
+      const [a,b]=local.entrance.ends.map(at)
+      stroke(a,b,oxide,Math.max(1.7,fs*.12))
+      for(const pt of [a,b]) dot(...pt,Math.max(2.2,fs*.15),oxide)
+    })
+    fade(between(t,22.2,23.2),()=>{
+      tag('Baia di Portolago',at([26.841,37.119]),'m',{...seaLabel,size:.97})
+    })
+    fade(between(t,23.7,24.6),()=>{
+      const [x,y]=at(p.mouth),[u,v]=at(p.quay)
+      tag('2.9 km to the quay',[mix(x,u,.55),(y+v)/2],'mtbre',{size:1.04,col:oxide,sans:true})
     })
   }
   function redraw() { last=-1; seek(position) }

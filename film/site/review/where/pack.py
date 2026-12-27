@@ -1,9 +1,11 @@
 """Bundle the two checked drawings with the supplied coastline for offline use."""
 from pathlib import Path
 import json
+import math
 import sys
-from shapely.geometry import Polygon, box, mapping
-from shapely.ops import unary_union
+from shapely.affinity import scale
+from shapely.geometry import LineString, Polygon, box, mapping
+from shapely.ops import nearest_points, unary_union
 import make
 import lanes
 
@@ -29,6 +31,29 @@ def margins(filename):
                                  parse_float=lambda n: round(float(n), 4))
 
 
+def entrance(outline):
+    """Shortest water span between the two facing stretches of OSM coast."""
+    # Selection windows only. Work on the original edges, including their
+    # interiors, before simplifying anything for the screen.
+    spit = outline.boundary.intersection(box(26.816, 37.112, 26.833, 37.118))
+    head = outline.boundary.intersection(box(26.830, 37.108, 26.837, 37.112))
+    centre = (26.83, 37.113)
+    factor = math.cos(math.radians(centre[1]))
+    edges = [scale(g, xfact=factor, origin=centre) for g in (spit, head)]
+    pair = nearest_points(*edges)
+    if any(p.distance(g.boundary) < 1e-8 for p, g in zip(pair, edges)):
+        raise ValueError("Entrance measurement touches a search window")
+    ends = [scale(p, xfact=1 / factor, origin=centre).coords[0] for p in pair]
+    span = LineString(ends)
+    # Trim sub-millimetre rounding at the ends for the open-water test.
+    water = LineString([span.interpolate(k, normalized=True) for k in (1e-6, 1-1e-6)])
+    if water.intersects(outline):
+        raise ValueError("Entrance crosses land")
+    width = make.far(*ends) * 1000
+    print(f"Modern OSM entrance {width:.2f} m, {width-420:+.2f} m vs brief")
+    return ends, span.centroid.coords[0], width
+
+
 def main():
     network = lanes.build(here)
     # Interim locator only. Leave out all town features pending the independent survey.
@@ -36,9 +61,16 @@ def main():
     geom = json.loads(island.read_text())["features"][0]["geometry"]
     outline = Polygon(geom["coordinates"][0])
     assert outline.is_valid and outline.area > 0
-    local = {"outline": list(outline.simplify(.000029).exterior.coords),
-             "points": {"bay": network["bay"], "quay": [26.853, 37.131],
-                        "mouth": [26.83, 37.113], "water": [26.8415, 37.122]},
+    ends, mouth, width = entrance(outline)
+    display = outline.simplify(.000029)
+    if any(display.boundary.distance(point) > 1e-10 for point in LineString(ends).boundary.geoms):
+        raise ValueError("Display simplification moved a headland")
+    quay = [26.853, 37.131]  # Existing approximate page locator
+    if round(make.far(mouth, quay), 1) != 2.9:
+        raise ValueError("Recheck the entrance to quay distance")
+    local = {"outline": list(display.exterior.coords),
+             "points": {"bay": network["bay"], "quay": quay, "mouth": mouth},
+             "entrance": {"ends": ends, "metres": round(width, 2)},
              "credit": "© OpenStreetMap contributors, ODbL 1.0"}
     chart = json.loads((here / "sea.geojson").read_text(encoding="utf8"))
     land = []

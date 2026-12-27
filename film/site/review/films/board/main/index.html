@@ -23,11 +23,15 @@ nav button{text-align:left;border:none;border-top:1px solid var(--rule);color:va
 nav button[aria-current=true]{color:var(--light);border-top:2px solid;padding-top:9px}
 nav time{display:block;font-size:12px;margin-top:4px}
 main{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(340px,1fr);gap:2.5vw}
+main.chart{grid-template-columns:minmax(0,1fr)}
+main.chart aside{display:none}
 section{min-width:0}
 #plate{display:block;background:#080d0d}
 #frame,#passage{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
 #frame[hidden],#passage[hidden]{display:none}
-@media(max-width:510px){#passage{aspect-ratio:1.17}}
+/* See both headlands and the transport on short laptop screens. */
+#passage{max-height:max(36vw,calc(100svh - 244px))}
+@media(max-width:510px){#passage{aspect-ratio:1.17;max-height:none}}
 .time{margin:.5em 0}time{white-space:nowrap;color:var(--ink)}
 input{width:100%;min-width:0;margin:0;accent-color:var(--light);cursor:pointer}
 .controls{gap:.45em}#play{color:#14201e;background:var(--light);border:1px solid transparent;min-width:6em}

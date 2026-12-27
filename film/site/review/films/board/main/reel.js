@@ -17,7 +17,7 @@ shot(10, 'centre/shallows', 48, '11 cm over water', '07:27', 'A piece of sky',
 shot(8, 'centre/reeds', 40, '29 cm', '07:27', 'Against the light',
   'Rise a hand’s breadth. A gust passes through the whole bed. Let one heavy head take its time coming back.',
   'The gust moves away from us. One gull, a long way off.')
-shot(26, 'sunday/jaws', 35, 'From above', '1938', 'Where is Leros?',
+shot(26, 'sunday/jaws', 35, 'From above', 'Chart', 'Where is Leros?',
   'Follow the sea lanes into the Dodecanese. The bay closes round us. Hold the narrow way in.',
   'Carry the wind from the reeds over the chart. A single long breath of water on the quay takes us back to the pools.',
   'The town comparison waits for verified building positions.')

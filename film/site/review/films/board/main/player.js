@@ -35,14 +35,14 @@ function passage(shot, frame) {
   if (index===lastLook) return
   lastLook=index
   const [heading,text] = PortolagoChart.scenes[index]
-  byId('day').textContent = 'Leros  ·  1938'
+  byId('day').textContent = 'Leros'
   byId('title').textContent = heading
   byId('meta').textContent = 'Chart  ·  '+(index+1)+' of 3  ·  '+(shot.frames/24)+' s'
   byId('move').textContent = text
   byId('gap').textContent = [
     'Sea lanes are indicative. The Dardanelles open the way to the Black Sea. Port Said is at the mouth of the Suez Canal.',
     'The nearest Turkish coast lies 34 km from the bay.',
-    'The entrance is about 420 m across. Watch the spit just off the southern head.',
+    'Watch the spit just off the southern head.',
   ][index]
 }
 function paint(frame) {
@@ -57,6 +57,7 @@ function paint(frame) {
   current = index
   const shot = cuts[index], act = acts[shot.a]
   lastLook = -1
+  document.querySelector('main').classList.toggle('chart', !!shot.chart)
   byId('passage').hidden = !shot.chart
   byId('frame').hidden = !!shot.chart
   byId('plate').title = shot.chart ? 'Open this view on the chart' : 'Open the model study'
