@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 225 · Which face is at 19.46?
+
+- **What** · [Answer to E60](survey/market-shell.md#which-face-of-the-tower--answer-to-e60). A possible 0.37 m difference at the stair ceiling, with the exterior coping still supported.
+- **Sources** · [K.1 on STR 07](https://www.kaaf.gr/storage/files/str-07-6860fc2b0853b.JPG), released geometry, the extra edge, the earlier saved town and Antigravity 4ae2226.
+- **Sheets** · Shell and verification. Match like endpoints. We found no written 20.30 m dimension on STR 07.
+- **Seen by** · Two readers checked the original. The two chains are on one drawing and count once.
+- **Inferred** · 5.03 + 14.06 and 16.79 + 2.30 both give 19.09. The extra edge starts at 19.13. The 20.30 from the south road is a hypothesis. The rods reach 20.298.
+- **Needs** · Check the full ceiling in section. Keep the coping. Please give both endpoints of any other KAAF height. The renderer’s timing trial is still provisional.
+
 ## 224 · The steps agree when judged against the outer ring
 
 - **What** · [The market from the air](survey/market40.md). Kept the entire building out of a town-grid fit and updated the [one list](survey/market-shell.md).
