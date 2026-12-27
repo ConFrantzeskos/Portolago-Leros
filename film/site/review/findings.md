@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 223 · Which line is the front of the great store?
+
+- **What** · [Opened the table after 2003ba6](survey/roofs21-check.md). The frozen south edge misses by 5.58 m. A second line on the same roof deserves a check.
+- **Sources** · The marked tiles, the reference tile at Gonia, the first measured positions dc8c446 and the building axes.
+- **Sheets** · Frame, places, verification. Replayed the signed common shift once. Compared the same hotel corner and the round hall, excluding the lost wing.
+- **Seen by** · The west reader had already flagged the alternative band. I checked the tile pair and both reductions after opening. No independent pass.
+- **Inferred** · Hotel SW 0.79 m away, workers 12 trial centre 1.10, flat 9 north end 1.33, hall drum 2.11. The hotel-to-drum distance gains 0.75 m, too little to decide the 1.3 m question.
+- **Needs** · Match the store’s gable to the Gazette. The 2 m excess in the square discussion concerns the cinema hall. I corrected its identification. Next the 1940 market.
+
 ## 222 · Five roofs before opening the comparison
 
 - **What** · [The five readings](survey/roofs21.md) and [all the pixels and feet](survey/codex-methods/roofs21.csv), fixed before looking up the new positions.

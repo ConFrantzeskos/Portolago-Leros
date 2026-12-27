@@ -25,7 +25,7 @@ Native pixels right and down. Miss is prediction minus observation. Last column 
 
 ## Correction from the builder · 05:45 UTC
 
-The [builder checked the placed town](../answers.md). Its hotel stood about 1 m south of the revised place and the cinema 1.3 m south-west with a turn difference of 4.3°. The excess at the back of the town hall is reported as 2 m. The earlier account compared drawings before the town corrections. The large numbers in the table above are errors in a failed camera prediction only. Keep the table as a record of the blind test.
+The [builder checked the placed town](../answers.md). Its hotel stood about 1 m south of the revised place and the cinema 1.3 m south-west with a turn difference of 4.3°. The [open issues](../../../../pipeline/vision/canon/open.md) identify the 2 m excess as the back of the cinema hall where it meets the hotel. The earlier account compared drawings before the town corrections. The large numbers in the table above are errors in a failed camera prediction only. Keep the table as a record of the blind test.
 
 For the proposed extra 1.3 m between hall and hotel, test a second oblique crossing the first sightline. Fit surrounding features at two depths, withhold both buildings and score the gap between matching edges on their surviving faces. Vary tower width separately. A one-building fit cannot decide this.
 
