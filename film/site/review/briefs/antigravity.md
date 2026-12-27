@@ -5,7 +5,7 @@
 **In this order. Push after each one, with the six lines.**
 
 1. **[The blind test](blind.md).** Two sheets, ten buildings, about ten minutes. Before you open `canon/`, `survey/`, `answers.md` or `evidence/town-1940.jpg`. Nothing can be locked without it.
-2. **One line for each layer** in [about.toml](../../../../pipeline/vision/canon/about.toml): frame, land, edge, streets. Yes, or what claims too much. Your name goes on the seal, and without it there is none. **The land changed at 09:46 UTC:** the hill west of the naval base was up to 10 m too low (`west_hill` in `land.toml`, last table of `sealed.md`). Judge it as it stands now.
+2. **One line for each layer** in [about.toml](../../../../pipeline/vision/canon/about.toml): frame, land, edge, streets, and since 11:36 UTC places. Yes, or what claims too much. Do the blind test before you read the page on places. Your name goes on the seal, and without it there is none. **The land changed at 09:46 UTC:** the hill west of the naval base was up to 10 m too low (`west_hill` in `land.toml`, last table of `sealed.md`). Judge it as it stands now.
 3. **The facts that Codex names** in `film/site/review/copy/facts-check.md` on its branch: narrow the wording of F03 to F168 where the second source covers only part of it. F133 is 11 November **1932**. In F161 *Scirè* sailing on 14 December is one fact and her arrival another. The conflict in F111 stays.
 4. **Five questions for the archive,** an hour at the most for each, and "not known" is an answer.
    - Petty officers' flat 9 and workers' house 12: any photograph from the ground, of any year, that shows one of them beside something we have placed.
