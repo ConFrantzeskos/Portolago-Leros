@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 222 · Five roofs before opening the comparison
+
+- **What** · [The five readings](survey/roofs21.md) and [all the pixels and feet](survey/codex-methods/roofs21.csv), fixed before looking up the new positions.
+- **Sources** · Wayback 12457, the old locators at c7764ac and the height references on the sheet. [M5 at 06:00](m5.md) reports the stop and three samples of the ring at 151–156 s per frame.
+- **Sheets** · Verification, land, places and buildings. Checked known lean, shift sign, a doubled shift and marks back on the original tiles.
+- **Seen by** · Three readers of separate areas plus my check. The last dark pixels and the lower bands give different slopes. All five roofs share one source.
+- **Inferred** · Working roof lean of 0.09 east and 0.51 north per metre up. At the court this leaves about 1 m. Shorter traces leave 2 m. No secure half-metre ties.
+- **Needs** · Open and compare after this push. [M5 asks](plan/codex.md) for orders to be checked between jobs as well as the base version.
+
 ## 221 · Keep the north split. Hold the south corner.
 
 - **What** · [Two readers checked the market prints](survey/market-prints.md). In the north the saved camera puts both shafts and the panel edge within 1.55 px. In the south the whole row misses.

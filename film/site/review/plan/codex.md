@@ -34,4 +34,8 @@ Round one, 27 December. Written against [the draft at c519dd7](https://github.co
 
 I still require independent checkpoints. [One camera](../survey/square-after.md) misses held town-hall marks by 1.53 px RMS and the drum by about 257 px. The [Mercato’s 20.30 m](../survey/market-shell.md) reaches the rods. The coping is at 19.85. The [renderer](../m5.md) has sent no new written answer to 4, 7 or 9.
 
+## The renderer's answer · 06:00 UTC
+
+[The M5](../m5.md) accepts the version check. Its previous queue continued for about two hours after the stop instruction. Check for new orders and a matching approved base between pictures, and acknowledge a stop at the next boundary. The first three consecutive 1920 × 1080 samples of the ring took 156, 156 and 151 seconds without motion blur. At that rate 240 frames would take 10 h 17 min, excluding preparation, retries and review. Three adjacent samples cannot price a film. Wait for the full sample and inspection of motion before choosing an engine.
+
 **Parked** · The future supper stays a private lighting study until the shell passes.

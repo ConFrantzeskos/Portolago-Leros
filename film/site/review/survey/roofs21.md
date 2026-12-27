@@ -1,0 +1,29 @@
+# Five roofs on the 2021 exposure · reading before comparison
+
+**No new location passes a half-metre test.** [All corner readings and reduced coordinates](codex-methods/roofs21.csv) · [Replay and local inspection](codex-methods/roofs21.py). Preserve this sheet as read. Record the comparison separately.
+
+Three readers worked on separate areas without the current placements, the other date or my projections. They had approximate locators from the [old sheet](https://github.com/ConFrantzeskos/Portolago-Leros/blob/c7764ac/pipeline/vision/canon/places.toml). I inspected the same tiles, the marks back on them, earlier work and the applicable height sheets. I had seen the earlier surveys, the hotel width discussion and the builder’s estimate of roof lean. The central reader had the description of the rounded hall and the post-war hotel. None of us opened the new comparison tables for this reading. The raw tile reads were under way when the further instruction about lean arrived. No foot was calculated before measuring the two other buildings. The readers count as one image root.
+
+## How far the roof lies from the wall
+
+The market's south face gives a plausible top midpoint (1273, −66.5), lower band (1269.5, −44). The second trial is the south end of [Regina](../../../../pipeline/vision/regina.py) at (988, −517) over (986, −507). Use the **lower** cornice, 9.50 above datum plus about 0.49 of street fall. The preceding seam is the step back to the upper storey. At the market, use [19.85 to the coping](market-shell.md). The two pairs give (+0.085, +0.538) and (+0.096, +0.475) metres east and north per metre up. Use **(+0.091, +0.506)** for this trial.
+
+The weakest point is the bottom. A second reader traced the left dark flanks to their last pixels. At the market these give (1267.7, −65) to (1262.8, −49.1), and at Regina (974.4, −511.5) to (972.5, −505.3). If these are the feet, the mean lean becomes (+0.105, +0.337). A shadow can end above the pavement. The light band can run beyond it. Neither lower edge is a guaranteed wall joint. The corner of the hotel cap, held out from this estimate, shows about 4 px east and 14 north over the candidate foot. At 13.96 m that gives (+0.14, +0.48), with an uncertain correspondence.
+
+**The 4.45 m at the court is not a reason to move the market.** The full trial at 8.23 m gives E2732.45 N−3842.56, 1.02 m from the nominal centre. The dark flank alternative leaves 2.00 m. The apparent opening includes shadow and the height of its visible margin is uncertain. The common shift alone was insufficient.
+
+## Which corners to use
+
+| Roof | Trial height above grade | Reading after lean and common shift, metres E and N | What survives inspection |
+| --- | ---: | --- | --- |
+| [Town hall](../../../../pipeline/vision/townhall.py) | 9.60, drum 12.8 | Centre of drum 2680.97, −3895.08. SW of central run 2662.66, −3907.66 | Prefer the drum and south seam. The north strip is soft by the road. The rear joins are inferred. The western patch is recorded for disambiguation only. No recovery of a lost wing. |
+| [Hotel tower](../../../../pipeline/vision/hotel.py) | 13.96 | SW 2706.11, −3901.64. Four-corner mean 2709.63, −3896.72 | West cap. Its east seam disappears at the south. The 8.7–8.9 m spans include trim or adjoining fabric. Do not impose this width on the period rooms. |
+| [Gonia store 25](../../../../pipeline/vision/gonia.py) | 7.86 at gable shoulders | South midpoint 2306.92, −4030.77 | 16.84 m across the southern top. The light cover ends at y263–268. Ribbing continues north under trees. Two broad northern search bands, no seen north corners. Heights inferred. |
+| [Workers 12](../../../../pipeline/vision/workers.py) | 9.10 | NW 2466.40, −3900.46. Four-corner mean 2479.38, −3903.15 | Upper runs continue across a tile boundary. The southern two corners are extrapolations. A green interruption could be a canopy or a breach. If a mark is on a floor lower down, add back the missing storey's lean. |
+| [Petty officers 09](../../../../pipeline/vision/palazzine.py) | 7.60 | NW 2883.62, −3640.72. NE 2892.35, −3634.72 | Bright north edge 9.67 m wide. The white patch ends after only about 9 m. A shoulder continues under trees. The two southern patch marks cannot be called the end of the 17 m house. |
+
+[Wayback release 12457](https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12457/18/101913/150625), [metadata and limits](codex-methods/frame.md). Zoom 18. Origin is the NW pixel boundary of tile 150621/101914. Right is positive u and south is positive v. At the quay the metadata identify WV03, 2 July 2021, nominal accuracy 5 m. The north shares the release. Confirm its acquisition and any local mosaic seams before making a stronger claim.
+
+**Reduction.** The CSV gives the apparent roof, the point directly beneath after lean, then the same point with (+0.36, +1.84) m added once, then a second reduction at the shorter displacement. These are vertical projections of edges. Overhangs and wall setbacks may remain. Local allowance in metres adds 0.48 per pixel of picking doubt, a height trial of generally ±1 m times the lean, 0.23 m/m times the upper height to include the shorter reading, and an eave allowance of 0.33–0.60. These are sensitivity allowances, with no probability attached. Registration, wrong identification, a missing floor, and absolute accuracy are additional. Two decimal places preserve the arithmetic.
+
+Run `python3.12 -B film/site/review/survey/codex-methods/roofs21.py`. It checks a known displacement, a doubled shift, a missing lean correction and both axes. With the original tiles present, `--inspect` puts the marks and their radii back on the local tiles in work/broof/check.html. No satellite imagery is deposited here.
