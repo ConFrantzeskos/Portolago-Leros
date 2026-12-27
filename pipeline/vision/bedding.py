@@ -247,6 +247,28 @@ def _ironed(p, w, n, head=False, times=16):
     return p
 
 
+def _creased(p, seed, finer=2):
+    """A coverlet of washed cotton: the folds it was put away in, and the pulls left by the hand that smoothed it."""
+    nu, nv = p.shape[:2]
+    a, c = np.linspace(0, nu - 1, (nu - 1) * finer + 1), np.linspace(0, nv - 1, (nv - 1) * finer + 1)
+    i, j = np.minimum(a.astype(int), nu - 2), np.minimum(c.astype(int), nv - 2)
+    s, t = (a - i)[:, None, None], (c - j)[None, :, None]
+    p = (p[i][:, j] * (1 - s) + p[i + 1][:, j] * s) * (1 - t) + (p[i][:, j + 1] * (1 - s) + p[i + 1][:, j + 1] * s) * t
+    u, v = np.meshgrid((np.arange(p.shape[0]) - (p.shape[0] - 1) / 2) * STEP / finer, np.arange(p.shape[1]) * STEP / finer, indexing="ij")
+    r, up = np.random.default_rng(700 + seed), np.zeros(u.shape)
+    for line, way in ((u, 1), (v - v.max() * 0.32, -1), (v - v.max() * 0.66, 1)):                  # put away folded in two one way and in three the other
+        up += way * 0.0011 * np.exp(-(line / 0.006) ** 2)
+    for _ in range(46):
+        x, y, w = r.uniform(u.min(), u.max()), r.uniform(0, v.max()) ** 1.0, r.normal(0.5 * np.pi, 0.55)
+        long, wide, high = r.uniform(0.10, 0.34), r.uniform(0.009, 0.020), r.uniform(0.0010, 0.0034)
+        along, across = (u - x) * np.cos(w) + (v - y) * np.sin(w), -(u - x) * np.sin(w) + (v - y) * np.cos(w)
+        across = across + r.uniform(-0.5, 0.5) * along ** 2
+        up += high * np.exp(-(along / long) ** 2 * 1.6) * (np.exp(-(across / wide) ** 2) - 0.45 * np.exp(-((np.abs(across) - 2.1 * wide) / (1.1 * wide)) ** 2))
+    q = np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1))
+    q /= np.linalg.norm(q, axis=-1, keepdims=True) + 1e-9
+    return p + q * (np.sign(q[u.shape[0] // 2, u.shape[1] // 2, 2]) * up)[..., None]
+
+
 def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded="blanket"):
     """Make up a bed. folded: the look of the blanket lying ready at the foot, or None. b: a kit.Body. at(u, v, h) gives the place in the building, v running from the head. top: the mattress's upper side."""
     rnd = np.random.default_rng(1000 + seed)
@@ -265,7 +287,8 @@ def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded=
             p = _ironed(p, w, n, head=True)[:, : int(np.argmax(p[p.shape[0] // 2, :, 1] > 0.50 + 0.12))]
         else:
             p = _ironed(p, w, n)
-        _add(b, lay(p.reshape(-1, 3)), _quads(*p.shape[:2], flip), mat)
+        cloth = p if folded or name == "sheet" else _creased(p, seed)
+        _add(b, lay(cloth.reshape(-1, 3)), _quads(*cloth.shape[:2], flip), mat)
     # The sheet turned back over the blanket's edge: the blanket's own first hand's breadths, lifted, with a round fold at the front.
     p, q = p[:, :16], np.zeros_like(p[:, :16])
     du, dv = np.gradient(p, axis=0), np.gradient(p, axis=1)
@@ -289,15 +312,19 @@ def make(b, at, wide, long, top, seed=0, sheet="linen", cover="blanket", folded=
         spare(b, at, 0, long - 0.27, top + 0.020, wide - 0.14, 0.30, rnd, folded)
 
 
-def spare(b, at, u, v, z, wide, deep, rnd, mat, layers=3, thick=0.011):
+def spare(b, at, u, v, z, wide, deep, rnd, mat, layers=6, thick=0.0050):
     """A blanket folded in layers. The folds are round and none lies quite over the one below."""
-    line = []
+    layers, deep, thick = layers + int(rnd.random() < 0.3), deep * float(rnd.uniform(0.90, 1.08)), thick * float(rnd.uniform(0.94, 1.12))
+    yaw, slip = float(rnd.uniform(-0.055, 0.055)), rnd.uniform(-0.016, 0.009, (2, layers + 1))          # nobody folds two alike, and the ends never lie flush
+    line, lay = [], []
     for k in range(layers):
         s, h = 1 if k % 2 == 0 else -1, z + (2 * k + 1) * thick
-        a = deep / 2 - 0.006 * k + float(rnd.uniform(-0.004, 0.004))
-        line += [(s * t * a, h) for t in np.linspace(-1, 1, 9)]
+        a = deep / 2 - 0.002 * k + float(rnd.uniform(-0.0045, 0.0045))
+        line += [(s * t * a, h) for t in np.linspace(-1, 1, 7)]
+        lay += [k] * 7
         if k + 1 < layers:
             line += [(s * (a + thick * sin(t)), h + thick - thick * cos(t)) for t in np.linspace(0.5, pi - 0.5, 5)]
+            lay += [k + t for t in np.linspace(0.15, 0.85, 5)]
     line = np.array(line)
     d = np.gradient(line, axis=0)
     d /= np.linalg.norm(d, axis=1, keepdims=True)
@@ -310,8 +337,15 @@ def spare(b, at, u, v, z, wide, deep, rnd, mat, layers=3, thick=0.011):
         s = 0.55 if i in (0, len(us) - 1) else 1.0
         c = np.concatenate([line, line[::-1]])
         p = c + (ring - c) * s
-        sag = 0.003 * np.sin(x * 7 + wave[0] + p[:, 0] * 9) + 0.002 * np.sin(x * 15 + wave[1]) - 0.012 * max(0, abs(x) / (wide / 2) - 0.86)
-        rows.append([at(u + x + 0.002 * sin(9 * y + wave[2]), v + y + 0.003 * sin(6 * x + wave[3]), h + g) for (y, h), g in zip(p.tolist(), sag.tolist())])
+        up = np.interp(np.r_[lay, lay[::-1]], np.arange(layers + 1), np.arange(layers + 1)) / layers
+        sag = (0.0035 * np.sin(x * 7 + wave[0] + p[:, 0] * 9) + 0.002 * np.sin(x * 15 + wave[1]) - 0.004 * np.cos(x * 9 + wave[2]) ** 2) * (0.3 + up) - 0.018 * up * max(0, abs(x) / (wide / 2) - 0.80)
+        near = max(0.0, abs(x) / (wide / 2) - 0.70) / 0.30
+        ends = np.interp(np.r_[lay, lay[::-1]], np.arange(layers + 1), slip[int(x > 0)]) * near ** 2 * (1 if x > 0 else -1)
+        row = []
+        for (y, h), g, e in zip(p.tolist(), sag.tolist(), ends.tolist()):
+            a, b_ = x + e + 0.002 * sin(9 * y + wave[2]), y + 0.004 * sin(6 * x + wave[3])
+            row.append(at(u + a * cos(yaw) - b_ * sin(yaw), v + a * sin(yaw) + b_ * cos(yaw), h + g))
+        rows.append(row)
     rows = np.array(rows)
     m = rows.shape[1]
     f = [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for i in range(len(us) - 1) for j in range(m)]

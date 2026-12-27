@@ -1,6 +1,7 @@
 """A letter home, begun and left on the round table of a petty officer's flat, with its envelope, a dip pen and a bottle of ink.
 
-All of it is inferred. The writing is made of real letters of a cursive hand, joined into words, and says nothing: it is there for the eye and not to be read.
+All of it is inferred. The words are written for this sheet, as an ordinary man would have put them in 1939: no name, no ship, nothing about the regime, and no
+sentence taken from a real letter (film/site/review/evidence/italian-texts.md). They can be read. The hand is in mano.py.
 The sheet has been folded in three before, as paper sold in a folder is, and does not lie quite flat.
 """
 from math import cos, pi, radians, sin
@@ -10,65 +11,30 @@ import numpy as np
 from mathutils import Matrix
 
 import life
+import mano
 import materials as M
 from scuola import pen, spline
 
-# Cursive letters: points of one stroke, the height of a small letter being 1. Each starts low on the left and runs on to the next.
-HAND = {
-    "e": [(0, .10), (.35, .45), (.62, .85), (.45, 1.0), (.25, .75), (.25, .30), (.50, .0), (.85, .20)],
-    "l": [(0, .10), (.40, .90), (.62, 1.9), (.48, 2.2), (.34, 1.8), (.32, .50), (.50, .0), (.80, .20)],
-    "i": [(0, .10), (.35, .70), (.42, 1.0), (.38, .50), (.45, .05), (.65, .0), (.90, .20)],
-    "n": [(0, .10), (.25, .80), (.35, .95), (.35, .40), (.33, .0), (.38, .50), (.65, .95), (.85, .85), (.82, .35), (.92, .02), (1.2, .20)],
-    "m": [(0, .10), (.25, .80), (.35, .95), (.34, .40), (.32, .0), (.38, .50), (.60, .95), (.78, .85), (.76, .0), (.82, .50), (1.05, .95), (1.25, .85), (1.22, .35), (1.32, .02), (1.6, .20)],
-    "u": [(0, .10), (.28, .70), (.34, 1.0), (.32, .35), (.50, .0), (.80, .30), (.92, 1.0), (.90, .35), (1.0, .0), (1.25, .20)],
-    "o": [(0, .10), (.30, .70), (.60, .98), (.30, .85), (.20, .40), (.42, .02), (.72, .35), (.66, .85), (.50, .98), (.75, .86), (1.0, .80)],
-    "a": [(0, .10), (.30, .60), (.72, .95), (.40, .98), (.18, .50), (.32, .03), (.62, .35), (.78, .98), (.74, .40), (.86, .02), (1.15, .20)],
-    "t": [(0, .10), (.35, .90), (.48, 1.7), (.42, .80), (.45, .10), (.60, .0), (.85, .20)],
-    "d": [(0, .10), (.30, .60), (.72, .95), (.40, .98), (.18, .50), (.32, .03), (.62, .35), (.80, 1.2), (.86, 2.0), (.78, 1.0), (.76, .30), (.88, .02), (1.15, .20)],
-    "r": [(0, .10), (.30, .85), (.38, 1.08), (.50, .92), (.75, .92), (.68, .40), (.78, .02), (1.05, .20)],
-    "s": [(0, .10), (.35, .75), (.45, 1.08), (.60, .60), (.55, .10), (.30, .02), (.60, .02), (.95, .20)],
-    "c": [(0, .10), (.30, .60), (.65, .92), (.50, 1.0), (.22, .70), (.20, .25), (.45, .0), (.85, .20)],
-    "p": [(0, .10), (.30, .80), (.36, 1.0), (.30, .0), (.22, -1.1), (.34, .20), (.60, .95), (.85, .60), (.65, .05), (.45, .05), (1.05, .20)],
-    "g": [(0, .10), (.30, .60), (.72, .95), (.40, .98), (.18, .50), (.32, .05), (.62, .40), (.78, .98), (.72, .0), (.60, -1.0), (.35, -1.05), (.40, -.60), (1.1, .20)],
-    "v": [(0, .10), (.25, .90), (.40, .95), (.50, .10), (.60, .05), (.85, .70), (.90, 1.0), (1.1, .90)],
-    "h": [(0, .10), (.35, 1.2), (.50, 2.1), (.36, 2.1), (.28, 1.0), (.28, .0), (.38, .60), (.65, .95), (.82, .80), (.80, .30), (.92, .0), (1.2, .20)],
-}
-WORDS = "che non una del sono mare casa sera tanto molto sole vento nave porto lettera ancora sempre tutti ieri domani poco con dalla nostra vostro strada marina isola lungo primavera ora poi mi ti ci di la le il lo per se come mandate salute".split()
+DATE, GREETING = "Portolago, 14 aprile 1939", "Cara mamma,"
+LINES = ["ti scrivo di sera, con la finestra aperta.", "Dopo il tramonto viene un poco di vento", "dal mare e fa muovere gli eucalipti", "giù lungo il viale. Qui si sta bene,",
+         "la casa è nuova e ha i muri bianchi,", "solo che la sera sembra troppo grande.", "Stamattina sono passato al mercato", "rotondo a prendere le arance e il pane",
+         "caldo; poi ho fatto due passi lungo", "la riva. Se tu vedessi quest'acqua", "ferma come un lago, non crederesti che"]                        # and there he was called away
 
 
-def write(k, x0, x1, y, high, r, ink, size, stop=1.0):
-    """One line of writing from x0 towards x1 on the level y."""
-    x = x0 + r.uniform(0, 0.002)
-    end = x0 + (x1 - x0) * stop
-    while True:
-        word = r.choice(WORDS)
-        run, u = [], 0.0
-        tilt, big = r.uniform(-0.05, 0.05), size * r.uniform(0.93, 1.07)
-        marks = []
-        for c in word:
-            own = r.uniform(0.92, 1.10)
-            for px, py in HAND[c][(1 if run else 0):]:
-                run.append((u + px * own + r.uniform(-0.02, 0.02), py * (1 + r.uniform(-0.05, 0.05))))
-            if c == "i":
-                marks.append([(u + 0.62, 1.55 + r.uniform(0, 0.2)), (u + 0.72, 1.50)])
-            if c == "t":
-                marks.append([(u + 0.12, 1.25), (u + 0.45, 1.32), (u + 0.95, 1.38)])
-            u += HAND[c][-1][0] * own * 0.98
-        if x + u * big > end:
-            return
-        for line in [spline(run, 7)] + marks:
-            p = np.asarray(line, float)
-            if len(p) < 2:
-                continue
-            q = np.column_stack([x + (p[:, 0] + 0.42 * p[:, 1] + tilt * p[:, 1]) * big, y + p[:, 1] * big + tilt * 0.10 * p[:, 0] * big])
-            d = np.gradient(q, axis=0)
-            d /= np.linalg.norm(d, axis=1)[:, None] + 1e-12
-            wide = 0.00010 + 0.00021 * np.clip(-d[:, 1], 0, 1) ** 1.3                      # a pointed nib opens on the way down
-            wide[0] = wide[-1] = 0.00007
-            nx, ny = -d[:, 1] * wide, d[:, 0] * wide
-            z = high(q[:, 0], q[:, 1]) + 0.00012
-            k.grid(np.stack([np.column_stack([q[:, 0] - nx, q[:, 1] - ny, z]), np.column_stack([q[:, 0] + nx, q[:, 1] + ny, z])]), ink)
-        x += (u + r.uniform(0.75, 1.15)) * big
+def write(k, text, x0, x1, y, high, r, ink, size):
+    """One line of writing from x0 on the level y; a line that would run past x1 is written a little closer."""
+    lines, u = mano.strokes(text, r)
+    size = min(size, (x1 - x0) / (u + 0.9))
+    climb, bow = r.uniform(-0.004, 0.012), r.uniform(-0.0004, 0.0004)
+    for line in lines:
+        p = spline(line, 7) if len(line) > 2 else np.asarray(line, float)
+        x = x0 + (p[:, 0] + 0.42 * p[:, 1]) * size
+        t = (x - x0) / (x1 - x0)
+        q = np.column_stack([x, y + p[:, 1] * size + climb * (x - x0) + bow * np.sin(pi * t)])
+        wide, side = mano.nib(q)
+        a, b = q - side * wide[:, None], q + side * wide[:, None]
+        z = high(q[:, 0], q[:, 1]) + 0.00012
+        k.grid(np.stack([np.column_stack([a, z]), np.column_stack([b, z])]), ink)
 
 
 def sheet(k, paper, wide, deep, high, thick=0.00016):
@@ -185,11 +151,11 @@ def letter(group, x, y, z, turn, seed=5):
     sheet(k, paper, wide, deep, high)
     step = 0.0088
     top = deep / 2 - 0.022
-    write(k, 0.012, wide / 2 - 0.010, top, high, r, ink, 0.0025, 0.95)
-    write(k, -wide / 2 + 0.014, 0.0, top - 2 * step, high, r, ink, 0.0027)
-    for i in range(12):
-        write(k, -wide / 2 + (0.022 if i in (0, 6) else 0.011) + r.uniform(-0.001, 0.001), wide / 2 - 0.007, top - (3.4 + i) * step, high, r, ink, 0.0025, 1.0 if i < 11 else 0.46)
-    foot = top - 14.4 * step
+    write(k, DATE, 0.004, wide / 2 - 0.007, top, high, r, ink, 0.0025)
+    write(k, GREETING, -wide / 2 + 0.013, 0.0, top - 2 * step, high, r, ink, 0.0026)
+    for i, text in enumerate(LINES):
+        write(k, text, -wide / 2 + (0.021 if i == 0 else 0.011) + r.uniform(-0.0008, 0.0008), wide / 2 - 0.006, top - (3.4 + i) * step, high, r, ink, 0.0026)
+    foot = top - (3.4 + len(LINES)) * step
     pen(k, (0.004, foot - 0.004, float(high(0.004, foot - 0.004))), radians(-38), 0.018, dark=False)
     e = life.Kit()
     envelope(e)

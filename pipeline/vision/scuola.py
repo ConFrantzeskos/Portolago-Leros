@@ -505,5 +505,5 @@ def refectory(group, level, a, b, seed=4):
             jug(st, x0 + 0.15 + (x1 - x0 - 0.30) * i / n, y + r.uniform(-0.03, 0.03), top, turn)
     mats = shops.paints()
     mats.update(beech=pick("Refectory beech", lambda f: M.timber(f, "c9ae86", 0.50, 0.0, way="x")), upright=pick("Refectory beech upright", lambda f: M.timber(f, "bf9f74", 0.50, 0.0, True)),
-                enamel=ware("Refectory enamel", "f0ede4"), rim=ware("Refectory rim", "23407c", 1.0), crust=M.crust("Refectory rolls", "c39a62", "9a6c3c"), tin=life.metal("Refectory tin", "c4c2bb", 0.26, 0.18), glass=M.glass("Refectory glass", "f9fbf9"))
+                enamel=ware("Refectory enamel", "f0ede4"), rim=ware("Refectory rim", "23407c", 1.0), crust=M.crust("Refectory rolls", "cbb087", "a98a5e"), tin=life.metal("Refectory tin", "c4c2bb", 0.26, 0.18), glass=M.glass("Refectory glass", "f9fbf9"))
     return st.make("Ginnasio • Refectory table", mats, group)

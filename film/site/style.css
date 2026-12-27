@@ -2,11 +2,13 @@
 
 @font-face{font-family:Baskervville;src:url(fonts/baskervville-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Baskervville;src:url(fonts/baskervville-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+/* Greek letters come from GFS Didot, by the Greek Font Society. */
+@font-face{font-family:"GFS Didot";src:url(fonts/gfs-didot-greek-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
 
 :root{
   --paper:#f6f3eb;--ink:#202e2c;--red:#903625;--line:#c9c5b8;--muted:#565f5b;
   --ivory:#fffaf0;--water:#172e30;--night:#18251f;--glow:#ecc4a5;--soft:#c3cbc3;
-  --serif:Baskerville,Baskervville,"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --serif:Baskerville,Baskervville,"GFS Didot","Iowan Old Style",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   --g:clamp(22px,5.2vw,110px);
   --edge:max(var(--g),calc((100vw - 1700px)/2));
@@ -51,6 +53,11 @@ symbol,.brand svg,.play svg,dialog svg,.turn svg{fill:none;stroke:currentColor;s
 .top nav{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.2vw,40px);font-size:15px}
 .top nav a,.back{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
 .top nav a:hover,.back:hover{border-color:currentColor}
+.top .menu{margin-left:auto}
+.top .tongues{gap:4px clamp(12px,1.1vw,20px);padding-left:clamp(18px,2.2vw,40px);border-left:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.tongues a{opacity:.8}
+.tongues a:hover{opacity:1}
+.tongues a[aria-current]{opacity:1;border-color:currentColor}
 
 /* Opening */
 .cover{position:relative;isolation:isolate;background:var(--night);color:var(--ivory);min-height:min(100svh,1200px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -466,6 +473,9 @@ dialog svg{width:24px;height:24px}
   .key{columns:2;column-gap:14px;padding:0 var(--edge);font-size:14px}
   .cover .top{flex-direction:column;gap:12px}
   .top nav{font-size:14px;gap:0 17px}
+  .top .menu{margin-left:0}
+  .top .tongues{gap:0 14px;padding:0;border:0}
+  .cover .top .tongues{order:-1;align-self:flex-end}
   .cover h1{font-size:22.4vw}
   .play i{width:66px;height:66px}
   .cards .card.card{grid-column:1/-1}

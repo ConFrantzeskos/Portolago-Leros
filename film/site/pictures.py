@@ -29,6 +29,9 @@ LATER = {
                               "workers-hero workers-2-kitchen workers-2-range villas-coffee villas-a-dining villas-a-living palazzine-3-living story-kitchen "       # tablecloths that hang
                               "club-racket ginnasio-refectory school-classroom school-copybook balilla-hero",                          # grain along the tops of tables and benches
     "2026-12-27T00:36+00:00": "workers-hero workers-2-kitchen workers-2-range story-kitchen villas-a-dining villas-a-living palazzine-3-living hotel-hero",      # no wood through the cloth; no tiles; no leaf behind the desk
+    "2026-12-27T01:16+00:00": "villas-a* villas-b* palazzine-[0-9]* workers-[0-9a]* story-flats story-kitchen story-wireless story-villa story-door-* "          # curtains, gardens, stair rails, beds
+                              "barracks-hero barracks-dormitory barracks-beds story-dormitory club-* ginnasio-refectory townhall-piazza hotel-hero regina-hero",      # blankets, the focus on the chart, the racket, the flag
+    "2026-12-27T01:30+00:00": "palazzine-letter palazzine-3-living",      # the letter can be read
 }
 
 # Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
@@ -38,9 +41,9 @@ UNDER_ROOF = set("""
     cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-hero hotel-salone hotel-lobby hotel-restaurant school-classroom
     school-copybook school-hall school-stair townhall-stair townhall-hall townhall-council church-altar church-apse church-rail church-hero church-nave customs-hall
     customs-arms barracks-hero barracks-dormitory barracks-corridor barracks-beds hospital-hero hospital-hall hospital-stair hospital-window hospital-rail regina-hall regina-hero
-    gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-stair palazzine-3-passage workers-hero workers-1-stair
-    workers-2-kitchen workers-2-range querini-hero balilla-hero club-racket club-stair ginnasio-refectory ginnasio-gallery story-kitchen story-dormitory story-corridor
-    story-loaf story-flats story-window
+    gonia-nave villas-coffee villas-a-living villas-a-dining palazzine-letter palazzine-3-living palazzine-3-passage workers-hero workers-1-stair
+    workers-2-kitchen workers-2-range querini-hero balilla-hero club-stair ginnasio-refectory ginnasio-gallery story-kitchen story-dormitory story-corridor
+    story-loaf story-window
     story-reeds story-lepida story-promenade story-bay story-front story-dusk story-wireless story-flag film market-arches hotel-dusk school-dusk townhall-letters townhall-bicycle
 """.split())
 
