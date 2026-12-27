@@ -37,7 +37,7 @@ not_known = [
 outside = "Two pictures that placed nothing. The air photograph of about 1933, from the south-west: wall, market, customs house, school and shops, each left out in turn, come back within 0.2 to 1.3 m. The vertical air photograph of 1943: 15 houses read by roof and shadow, each by its neighbours, 2.4 m out in the middle, and none stands anywhere else. The photographs of the square don't count here, because they helped to place the town hall. A house moved on purpose by 0.9 m came back as 0.88 to 0.91. A blind test on the photograph of 1940 is with Codex and Antigravity (blind.py)"
 not_known = [
   "Petty officers' flats 9 and workers' house 12: today's picture alone places them finely. The photograph of 1943 only says that they stand nowhere else. The turn of flat 9 is known to 2 degrees",
-  "The cinema seen from the sea front stands 1 to 2 m further left than its three other sources put it. Its shell is wrong in length and height, and its place stays until that is mended",
+  "The middle of the cinema's drum, closer than 0.6 m east and west. North and south, and against the hotel, it is known to 0.3 m",
   "The officers' club is lost. Three plans put it within 6 m, and it may stand 4 m out",
   "The shelter behind the hospital lies under trees in every picture from the air. It keeps its place from the hospital's own drawing and may stand 3 m out",
   "Which of the two barracks the plan of the base calls Caserma Regina",

@@ -1,0 +1,31 @@
+# Layer 5, the shells: one card for each building. A building without a card hasn't been solved from all its sources yet.
+#   searched   where measured drawings, surveys and photographs of it were looked for, before anything was drawn
+#   solved     what went into the solution
+#   pictures   the photographs our edges were laid over and looked at whole, at full size
+#   inferred   the walls and openings that no source shows
+#   off        what still misses, in metres
+#   judged     by somebody who didn't make it: "passes" or "hold", with the sheet that was judged
+
+[market]
+searched = "The archive's index, the General State Archives' sheets, KAAF's measured drawings of today, the exhibition panels, the Battle 80 booklet, Arredo & Citta 2017 and the photographs of today"
+solved = "Three prints of 1935 to about 1940 from the square, the air photograph of 1940 and KAAF's measured plans, all at once. `albergo-roma.jpg` was held back and found three openings wrong"
+pictures = ["market-1936.jpg", "1935 print", "print with the flag", "aerial.jpg", "albergo-roma.jpg"]
+inferred = ["The inside of the roof edge over the office wing"]
+off = "South jamb of the east gate 0.15 to 0.25 m; the balcony's rail about 0.15 m too tall; the last return to the north 0.2 m; the canopy a few centimetres high. Both judges name them, and they are mended next"
+judged = { codex = "hold", antigravity = "hold" }
+
+[hotel]
+searched = "The archive's index, the pencil sheet and the ground plan, the exhibition panels, L'Italia a Rodi 1946, Pitsinos 2015 for the neighbour's end wall, the photographs of the tower restored"
+solved = "Two photographs from the south-west, the square from the sea front, the air photograph of 1940 and the picture of 2024, all at once"
+pictures = ["albergo-roma.jpg", "exhibition panel 23", "square.jpg", "aerial.jpg"]
+inferred = ["The back of the sea wing, which 1940 shows only at an angle", "Doors and windows of the court on the ground floor"]
+off = "Depth of the sea front behind the tower: 1.9 m by the photographs, 1.5 m on the printed plan. Built as photographed"
+judged = {}
+
+[cinema]
+searched = "The archive's index, Martinoli and Perotti pp. 250 and 251, the restorers' survey of 1994 in Pitsinos 2015, the exhibition panels, The Leros Way's prints, the photographs of today"
+solved = "The survey of 1994, the square, the air photograph of 1940, the photograph from the hotel's side after the raids, the picture of 2024, and today's photographs for the walls that still stand as built"
+pictures = ["square.jpg", "aerial.jpg", "The Leros Way, the front from the hotel's side", "two private photographs of today"]
+inferred = ["Depth of the light well at the back, which is on a plan of unknown date and isn't built", "Two round lights high in the back wall on the restorers' drawings, which no photograph shows and which aren't built"]
+off = "Openings of the side portico 0.1 m. Today's coping is 0.75 m higher than in 1938, the canopy shorter at both ends and the west grille lower, so the edges are meant to miss there"
+judged = {}

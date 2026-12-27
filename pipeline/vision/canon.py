@@ -447,8 +447,28 @@ def test_places(shapes=False):
     return later if shapes else bad
 
 
+def card(k, v):
+    """What must be written about a building's shell before it may pass. Each line is a mistake that was made once."""
+    bad = []
+    if len(v.get("searched", "").split()) < 8:
+        bad.append(f"{k}: nobody has written down where measured drawings and photographs of it were looked for (`searched`)")
+    if len(set(v.get("pictures", []))) < 2 and len(v.get("few", "").split()) < 6:
+        bad.append(f"{k}: laid over {len(set(v.get('pictures', [])))} photographs. It takes two from different places, or a sentence on why there is only one (`few`)")
+    if "inferred" not in v:
+        bad.append(f"{k}: no list of the walls that no source shows (`inferred`)")
+    if not [w for w, said in v.get("judged", {}).items() if w != "builder" and said == "passes"]:
+        bad.append(f"{k}: nobody but its maker has passed it")
+    return bad
+
+
+def test_shells():
+    cards = layer("shells")
+    missing = [k for k, v in layer("places").items() if stands(settled(k)) and k not in cards]
+    return [b for k, v in cards.items() for b in card(k, v)] + ([f"not solved from all their sources yet: {', '.join(missing)}"] if missing else []) + (test_places(True) if layer("places") else [])
+
+
 TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets"), places=test_places,
-             shells=lambda: ["not opened yet", *(test_places(True) if layer("places") else [])])
+             shells=test_shells)
 
 
 # Seals --------------------------------------------------------------------------------------------------------------------------------------------
@@ -602,6 +622,11 @@ def prove():
             if not off:
                 houses["h2"]["measured"]["z"] = houses["h2"]["measured"].pop("y")
             turned[name] = any(b.startswith("h2:") for b in test_places()) == bool(want)
+        # A shell's card
+        whole = dict(searched="the archive's index, the restorers' papers and the photographs of today", pictures=["one", "two"], inferred=[], judged=dict(other="passes"))
+        for name, change, want in (("a shell with its card", {}, 0), ("a shell on one photograph", dict(pictures=["one", "one"]), 1), ("the same, and why", dict(pictures=["one"], few="only one photograph of it is known to us"), 0),
+                                   ("a shell nobody searched for", dict(searched="yes"), 1), ("a shell passed by its maker", dict(judged=dict(builder="passes")), 1), ("a shell held by its judge", dict(judged=dict(other="hold")), 1)):
+            turned[name] = bool(card("h", {**whole, **change})) == bool(want)
         for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
             turned[name] = bool(facets(points)) == bool(want)
     finally:

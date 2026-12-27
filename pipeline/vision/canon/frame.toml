@@ -75,6 +75,19 @@ reads = "north"
 reading = 0.6
 common = 0.6
 
+[surveys.survey94]
+name = "The hotel's end wall as the restorers' plan of 1994 draws it beside the cinema (Pitsinos 2015), hung on the middle of the cinema's drum where the picture of 2024 shows it. The plan gives the one to the other within 0.1 m"
+root = "esri-2024"
+reading = 0.4
+common = 0.25
+
+[surveys.solved]
+name = "Hotel and cinema, each solved from its photographs all at once: place, turn, lengths, heights and the cameras. The picture of 2024 was left out for the readings given here, so that they don't depend on it"
+root = "oblique-1940"
+reads = "north"
+reading = 0.6
+common = 0.6
+
 [surveys.photo40_near]
 name = "The same, for the foot of a wall that stands on pavement of known height. There it reads both ways"
 root = "oblique-1940"
@@ -87,6 +100,12 @@ root = "wv03-2021"
 reading = 0.8
 common = 1.2
 lean = 0.17            # not known better than this, in metres for each metre of height above the ground
+
+[surveys.roofs21_near]
+name = "The north corners of two houses on the picture of 2021, read by Codex, against the same corners of nine like houses round them. The picture's shift and lean drop out, and the nine scatter by 0.7 m east and west and 1.4 m north and south"
+root = "wv03-2021"
+reading = 0.5
+common = 1.0
 
 [surveys.walls24]
 name = "The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees"
@@ -199,17 +218,17 @@ absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older ho
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
-camera = { east = 2793.814, north = -3945.172, height = 2.565, azimuth = 299.859, down = -4.976, roll = 0.232, focal = 1396.4, centre = [458.9, 199.9] }
+camera = { east = 2796.31, north = -3947.49, height = 3.04, azimuth = 299.733, down = -4.829, roll = 1.824, focal = 1427.1, centre = [458.83, 201.81], stretch = 0.988 }
 scatter = 0.6
-use = "trial: how the buildings of the square stand to one another. Its camera was solved with the town held still, by marks across the line of sight and the horizon only. Hotel and town hall, each left out, lie 0.6 and 0.2 m from where it sees them. It says nothing about where the square lies on the island"
+use = "trial: how hotel and cinema stand to one another. Its camera was solved together with both buildings, two more photographs of the hotel and that of 1940. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
 picture = "film/site/archive/albergo-roma.jpg"
 sun = 200
-camera = { east = 2677.905, north = -3937.574, height = 2.570, azimuth = 37.767, down = -5.840, roll = -0.201, focal = 3506.2, centre = [1029.5, 581.5] }
+camera = { east = 2676.29, north = -3939.78, height = 2.574, azimuth = 38.587, down = -5.506, roll = -0.292, focal = 3575.0, centre = [1074.88, 568.49], stretch = 0.9835 }
 scatter = 0.6
-use = "trial: hotel and market against one another. One camera fits both towers to 0.05 m if the hotel's is 8.1 by 7.7 m, and to 0.4 m as it is built. It says nothing about where the pair stands on the island"
+use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and three more photographs. The print is squeezed by 1.7 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
 
 [sources.mosaic_1943]
 name = "The vertical air photographs of August 1943, joined"

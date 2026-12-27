@@ -1118,7 +1118,7 @@ def hotel(group, ground, first, console, chairs=()):
     room(aspidistra, 27.72, -3.62, 30, 0.0, 2, "e3ddcb")
     room = Room(group, first)
     room(settee, 40.2, 0.66, 180, 0.011, 3, "2f463a")
-    room(ponti, 40.17, 2.15, 0, 9.55 - first, 0.72)
+    room(ponti, 40.10, 2.15, 0, 9.55 - first, 0.72)
     room(luminator, 42.05, 5.62, 0)
     room(bilia, 40.62, console, 0, 0.831)
     room(aspidistra, 41.42, console, 70, 0.831, 2, "3f5b4b")
