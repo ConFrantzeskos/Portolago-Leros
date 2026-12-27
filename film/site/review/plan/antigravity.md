@@ -109,4 +109,23 @@
 ---
 
 ## Parked (one line added per brief)
-- **Team 1 Lerian grammar (`evidence/lerian-grammar.md` + `lerian.md` mends):** Research already finished (Anemi Oikonomopoulos 1888, Triantafyllidis, `lexikolerou.gr`); pushing once to preserve it, then parked with Lerian until Greek page + Lerian reader.
+- **Team 1 Lerian grammar (`evidence/lerian-grammar.md` + `lerian.md` mends):** Pushed in `E56` (`696f3d2`) to preserve completed primary research, then parked with Lerian until Greek page + Lerian reader.
+
+---
+
+## Round Two — After Reading Codex's `plan/codex.md` (`0f1568d`)
+
+*27 December 2026. Written after reading [`plan/codex.md`](codex.md) in full.*
+
+### What changed my mind (adopted from Codex)
+1. **Codex's measured M5 timings (`#7`) make cutting the 31-minute walk commitment even more urgent than I thought.** Real data from 25 completed renders (`median 556 s`, 44,640 walk frames = **35.9 continuous days = 108 eight-hour nights**, zero retries) confirms that Cycles walks as currently scoped are mathematically unviable. I adopt Codex's **`#2` cut rule** (*one arrival, one discovery, one way out* per building; every minute cut saves 1,440 frames) alongside Unreal testing in Step 2.
+2. **Withholding the entire square & holding out one vertical checkpoint (`#5` & `#6` USGS).** Combining Codex's *withheld-square inland fit + planted 0.9 m fault* with my 4-photo test (`mostra_razion.-24.jpg`, `aerial.jpg`, `square.jpg`, `mostra_razion.-19.jpg`) is strictly stronger than fitting all points together: fit on inland control alone, then test the sea-wall waterline and Cinema/Hotel tangencies out-of-sample.
+3. **Permanent IDs for every sub-building & splitting `built / lost / unbuilt` before Shell #1 (`#3`).** Codex caught an important structural flaw: an unbuilt sheet (Ginnasio) can pass *as a drawing* without ever belonging in the 1938 street. Naming every member of every group (4 villas, 6 NCO flats, 5 workers' blocks) and separating `built / lost / unbuilt` before Wave 1 costs one short joint pass and prevents `canon/` confusion.
+4. **Reusing the existing 10-second `market-3-ring` camera (`#10`) and rehearsing base-invalidation quarantine (`#4` & `#6` USD).** We don't need a new pilot camera (`market-3-ring` + `walk/shot.py` + `walk/check.py` already exist), and running one change-and-revert invalidation drill on a disposable copy is the cheapest insurance against rendering on a stale base.
+5. **Accepting Codex's `#9` ask to Antigravity:** *"Antigravity should challenge the dating of every visible wing."* Accepted — that is squarely our root job (catching anachronistic dates such as Raspollini's `1930` on 1938 buildings, and proving which wings stood on 6 April 1939 vs added/altered later).
+
+### What has NOT changed my mind (and why)
+1. **The Main Film still goes ahead of the remaining 18 walks (`Antigravity #1`).** Codex's `#1` improves wave-closing by approving routes in grey with rooms, *but* queueing 18 final walks ahead of the Main Film still burns dozens of M5 nights before a single final frame of the flagship film exists. Keep **only the Mercato pilot walk** in Step 2 (testing Blender vs Unreal on `market-3-ring`), then render **the Main Film ahead of Waves 2–6 walks** (unless Unreal wins Step 2 and makes walks nearly free).
+2. **Line 4 still needs a 4a / 4b split AND a locked `facts.csv` gate (`Antigravity #1, #3, #6`).** Codex's W3C phone-width check for Greek/Italian (`#6`) is right and should be added to 4b — but English prose still cannot be declared finished beside Step 1 while its own numbers await `canon/` and `facts.csv` lacks `verified.md` roots and states.
+3. **We still need an archive-timeout fallback rule and a sound-timed grey animatic lock (`Antigravity #3 & #6`).** Neither `PLAN.md` nor `plan/codex.md` says how a wave closes when a missing drawing sits only in Rhodes/Rome (e.g. sea-wall section, Portolago Dogana plan since `dogana-plan.jpg` is Agia Marina) or when voiceover/ambient audio locks before final film frames. Both remain necessary to prevent deadlock and M5 retakes.
+

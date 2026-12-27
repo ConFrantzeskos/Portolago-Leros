@@ -4,13 +4,24 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E56` — TEAM 1 BANKED & PARKED PER `PLAN.md`):**
-  1. **[`evidence/lerian-grammar.md`](lerian-grammar.md)** & mended **[`evidence/lerian.md`](lerian.md)** — banking the already-completed primary research (per `briefs/antigravity.md` L3: *"What you have found stays; push what is finished and leave the rest where it is"*), then parking Lerian until the Greek page is ready and a Lerian reader is found:
-     - **Oikonomopoulos (1888) settled from Title Page (Anemi PDF p. 3):** Author is **Διονύσιος Ι. Οικονομόπουλος** (not Dimosthenis), **published in Athens** (*Εν Αθήναις, Ν. Γ. Ιγγλέσης*, 1888; not Cairo), **open page-by-page on Anemi** (`metadata-442-0000003.tkl`); verbatim extracts for pronunciation (`p. 65`: `-ν + π/τ/κ > b/d/g`, `δὲ gάμνει`, contrast with Kalymnos), lexicon (`pp. 66–72`), carnival satirical distichs (`p. 92`), place names (`pp. 11–12, 40`), and 1888 flora (`pp. 129–131`, incl. `Εὐκάλυπτος`).
-     - **ILNE 1957 MS (`stephanus.tlg.uci.edu/ilne/`):** `.html` is 404; `.php` redirects to TLG login (`AUTH_REQUIRED`); exact Academy of Athens request path documented.
-     - **Triantafyllidis audit & `lexikolerou.gr` overhaul:** Removed 6 pan-Greek headwords (`σπίρτο, λάντζα, κάδρο, γαλαρία, σαλτάρω, μανουβράρω`) + `καρτολίνα` from the "post-1943 Leros survivor" claim; replaced with verified Leros/1912–43 survivors (`παλατσίνο, καζάρμα/καζέρμα, καπουράλης, μαρινάγοι, μοτοζάτερα, κανοθιεράκι, πανίνο/πανίνα, μπανιότα, γαντζέρα/γαζέρα, γαβέττα, στράτσο, ψευτόσαρσα, μόλος` [mason's stone]). Dropped unsourced `είντα` on Leros (attested form is `ίντα` only).
-     - **One-page Lerian grammar + Thursday Market trial paragraph:** 11 rules with verbatim Leros sentences and Kalymnos/Kos comparisons; writing one 4-sentence Thursday Market paragraph required **21 guesses**, proving experimentally that our verdict (**enough for a thread**) holds until Konstantinidou (2023) + a native Lerian reader are available.
-- **Next:** Reading `plan/codex.md` for **Round 2 of `PLAN.md`** (appending Round 2 at the foot of `plan/antigravity.md` and pushing), then immediately executing **`briefs/antigravity.md` #3** (English page pass by `style.md` + settling the 4 `where.md` items + grading `film/short/facts.csv` + Mercato evidence gap sheet).
+- **Pushed now (`E57` — `PLAN.md` ROUND 2 COMPLETE):**
+  - Appended **Round Two** at the foot of [`plan/antigravity.md`](../plan/antigravity.md) after reading Codex's [`plan/codex.md`](../plan/codex.md) (`0f1568d`).
+  - **Adopted from Codex:** measured M5 maths (108 nights for 31 min walks → cut walks to *one arrival, one discovery, one way out* + Unreal test); withheld-square camera fit + planted 0.9 m fault + USGS vertical holdout (`mostra_razion.-24.jpg`); permanent IDs & `built/lost/unbuilt` split before Shell #1; reusing existing `market-3-ring` camera & running one base-invalidation quarantine drill; **accepted** Codex's `#9` ask to challenge the dating of every visible wing.
+  - **Held firm:** Main Film ahead of Waves 2–6 walks (unless Unreal wins Step 2); Line 4 split into 4a/4b + locked `facts.csv` gate; physical-archive timeout fallback rule; sound-timed grey animatic lock before final M5 frames.
+- **Next (strictly `briefs/antigravity.md` #3):** Surgical editorial & stranger-read pass through the **English page (`film/site/index.html`)** by `style.md`, settling the 4 open `evidence/where.md` items (`answers.md` 04:25 UTC), grading `film/short/facts.csv` to the new 5-state `verified.md`, and delivering the **Mercato evidence gap check** (19.50 m vs 20.30 m tower height + wing-dating check for Step 2).
+
+---
+
+## E57 — 27 December 2026 (`PLAN.md` Round 2 appended to [`plan/antigravity.md`](../plan/antigravity.md) after reading `plan/codex.md`)
+
+```
+What:      Completed Round 2 of PLAN.md at the foot of film/site/review/plan/antigravity.md after reading origin/codex/review:film/site/review/plan/codex.md (0f1568d). Adopted 5 points from Codex (measured M5 walk cut, withheld-square + USGS vertical holdout test, permanent IDs & built/lost/unbuilt split before Shell #1, reusing existing market-3-ring camera + base-invalidation rehearsal, and accepting the wing-dating challenge role); held firm on 3 points with reasons (Main Film ahead of remaining walks, Line 4a/4b split + locked facts.csv gate, archive-timeout fallback + sound-timed animatic lock).
+Sources:   PLAN.md (89186c2); origin/codex/review:film/site/review/plan/codex.md (0f1568d); film/site/review/plan/antigravity.md (E55).
+Sheets:    PLAN.md, standards/verified.md, standards/layers.md, briefs/antigravity.md.
+Seen by:   Antigravity — Round 1 pushed strictly blind at 2ec1b0d BEFORE opening plan/codex.md; Round 2 written after full read; privacy & exclusion rg checks passed.
+Inferred:  None.
+Needs:     Builder to settle PLAN.md from Round 1 + Round 2. Starting briefs/antigravity.md #3 now (English page stranger pass + 4 where.md items + facts.csv grading + Mercato evidence gap pack).
+```
 
 ---
 
