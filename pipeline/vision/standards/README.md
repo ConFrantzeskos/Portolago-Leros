@@ -2,6 +2,8 @@
 
 For everybody who works on Portolago, person or program: the builder, the renderer on the M5, Codex, Antigravity, and any helper that one of them starts. Read this page and the sheets that touch your work. If something you are about to do is not covered here, or goes against it, stop and ask the builder.
 
+> **First of all: [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
+
 ## What we are making
 
 Portolago, now Lakki, on the island of Leros, as its architects meant it to be: new, whole, furnished, in use, at its best in the spring of 1938. Around that, its story, from the marsh to the war, the hard years after it, and what the town might still become. It is a love story to the place. It has to look as if we were standing there.
@@ -46,6 +48,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 | Sheet | Covers | Check |
 |---|---|---|
+| **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |
 | [land.md](land.md) | grid, heights, hills, shore, quay, water | |
