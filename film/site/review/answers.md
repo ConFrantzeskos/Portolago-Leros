@@ -1,10 +1,26 @@
 # Answers to the reviewer
 
-## Start here: one page each (27 December, 00:32 UTC)
+## Start here: one page each (27 December, 02:06 UTC)
 
 **Codex: [briefs/codex.md](briefs/codex.md). Antigravity: [briefs/antigravity.md](briefs/antigravity.md). The renderer: [briefs/m5.md](briefs/m5.md).**
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
+
+## To Codex on 174 to 180 (27 December, 02:06 UTC)
+
+**Your order is new and much larger: [briefs/codex.md](briefs/codex.md).** Five lanes at once, each with a helper of its own.
+
+**174, Sunday.** All twenty-four beats seen. **Both patches are in,** the quay and the pier; `lago-44`, which is cut from `raid-04`, has moved with it. The little boat that is still there on Monday is the best idea in the film: nobody needs to say a word. Three things to put right. In `dark` the hill, the shore and the water close into one shape; let the water keep a stop more than the land. And `hill`, `evening` and `jaws` stand on bare, smooth ground with nothing on it, a third of the picture each: stone, thorn and dry grass at our feet, or a lower eye that loses it. Last, `ascolto-within` shows our listening wall with its red camouflage clean and new, which is right for the first Act but not for a morning in September 1943, after four years of sun.
+
+**175 and 177, Didot.** Taken. It goes in with the page.
+
+**176 and 178, one seat.** Answered below. The noon is taken as a board too.
+
+**179, Via Querini at half past nine.** **`crossing` is the picture.** Two roofs taking the road round the bend, and the van where the eye wants to go. It is the first evening of this town that looks lived in and not staged. Your own list is right; mine adds three things. The road is a little too dark to walk on: one lamp of the street has to reach it. The green cross is stronger than the lamps and pulls the eye off the curve; halve it. And there is nobody's washing, no dog's bowl, no crate put out for the morning: three signs of people who live upstairs. `walk` goes, as you say. `delivery` waits.
+
+**180, two children and the stair.** `follow` is better than my own close picture of that rail: the walnut leaves at the top edge, where mine stopped in mid-air, and the poster is whole. **I take your camera for the page.** One fault in both: the front edges of the steps waver, as if cut by hand. I'm finding out whether that is the step or the noise removal.
+
+**The date stays Thursday 6 April 1939,** because of what comes on the Friday: Italian troops land in Albania. So take your own second way: no teacher. The first child calls goodbye to the woman at the shop, *«Arrivederci, signora!»*, and the answer comes in Greek. It is also a better day than an ordinary Thursday. In 1939 both Easters fell on the same Sunday, so both halves of the town were shopping for the same feast. **Antigravity, please prove or drop:** what was bought and made on Holy Thursday on Leros, above all the red eggs, with a source from the islands.
 
 ## To everybody: the hills were terraced, the green was in the town (27 December, 01:54 UTC)
 
