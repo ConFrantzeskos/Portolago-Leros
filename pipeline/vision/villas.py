@@ -132,8 +132,8 @@ def palette(wall="efe9dc", joinery="55655b", blind="8c9a7f", rail="e8e4d8", copi
         brass=M.paint("Brass", "a88746", 0.3, 0.9),
         milk=M.paint("Opal shade", "f4f0e4", 0.18),
         glaze=M.paint("White glaze", "efede6", 0.10),
-        stove=M.paint("Black stove", "26282a", 0.4, 0.5), enamel=M.paint("Cream enamel", "ece4cf", 0.16), tiled=bright.glazed("Kitchen tile", "f0ebdf"),
-        marble=M.terrazzo("Sink marble", "dcd8cf", ["c4c0b6", "efece5"], 0.2, 120),
+        stove=M.paint("Black stove", "26282a", 0.4, 0.5), enamel=M.paint("Cream enamel", "ece4cf", 0.16),
+        marble=M.marble("Sink marble", ("dedad1",), 0.32, keep=0.75, wear=0.5), cast=M.terrazzo("Kitchen terrazzo", "dcd8cf", ["c4c0b6", "efece5"], 0.2, 120),
         pot=M.plaster("Terracotta", "b5633f", rough=0.85, dust=0.2),
         leaf=leaf_green("Geranium leaf", "4f7238"),
         petal=leaf_green("Geranium flower", "c02b24"),
@@ -228,7 +228,7 @@ class Home:
     """One building: its objects, and the joinery, rails and furniture that fill it."""
 
     panels = 3                # R. Petracco's joinery sheet of June 1935: three square panels one over another, and a light of two panes above
-    splash = "marble"         # behind the range and the sink. The contract for the INCIS houses rules out glazed tiles, so: cast terrazzo
+    splash = "cast"           # behind the range and the sink: terrazzo cast on the spot. To save money the whole town went without glazed tiles indoors (Martinoli and Perotti)
 
     def __init__(self, title, mats, seed=1):
         self.gaps, self.group = [], bpy.data.collections.new(title)        # gaps: where a doorway interrupts the skirting
@@ -747,7 +747,10 @@ class Home:
                 b.turned(0, 0, [(0.30, 0), (0.30, 0.03), (0.07, 0.07), (0.055, 0.35), (0.075, high - 0.10), (0.20, high - 0.032)], mat, 24)
             else:
                 top = "oak_along" if mat == "oak" else mat                # the grain of the top and its rail runs along the table, on the edges too
-                b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, top)
+                if spread:                                                # the cloth's fold is rounder than a square edge: the board under it is cut back a little, so that no wood comes through
+                    b.slab(tovaglia.board(w, d), high - 0.03, high, top)
+                else:
+                    b.cube(-w / 2, -d / 2, high - 0.03, w / 2, d / 2, high, top)
                 b.cube(-w / 2 + 0.05, -d / 2 + 0.05, high - 0.12, w / 2 - 0.05, d / 2 - 0.05, high - 0.0301, top)
                 for i in (-1, 1):
                     for j in (-1, 1):
@@ -925,7 +928,7 @@ class Home:
                 b.cube(-w / 2, 0.012, 0.80, -w / 2 + 1.12, 0.024, 1.34, self.splash)
                 b.cube(-w / 2 + 1.12, 0.012, 0.80, w / 2 + 0.03, 0.024, sill - 0.035, self.splash)
             else:
-                b.cube(-w / 2, 0.012, 0.80, w / 2 + 0.03, 0.020, 1.55 if self.splash == "tiled" else 1.34, self.splash)
+                b.cube(-w / 2, 0.012, 0.80, w / 2 + 0.03, 0.020, 1.34, self.splash)
             b.cube(-w / 2 + 0.03, 0.0, 0, -w / 2 + 0.72, 0.52, 0.08, "stove")
             b.cube(-w / 2, 0.0, 0.08, -w / 2 + 0.75, 0.56, 0.80, "enamel")
             b.cube(-w / 2 - 0.02, 0.0, 0.8001, -w / 2 + 0.77, 0.58, 0.83, "stove")

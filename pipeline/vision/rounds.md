@@ -13,6 +13,15 @@
 - When your list is empty, take the next thing that makes the pictures more real or the story truer, and say what you took.
 - **The highest quality at all times. The owner said it again tonight.** Nothing goes on the page or to the owner until somebody other than its maker has looked at it at full size, beside a real photograph of the same kind of thing in the same kind of light. What falls short is done again, however long it takes. No deadline outranks this, and neither does a count of pictures finished. Say plainly what still gives a picture away; "good enough" is not a verdict.
 
+## Cloths, kitchens and the balance of a room (27 December, 00:36 UTC)
+
+Four mends, found by looking at two finished close pictures at 1600 wide. The order that goes with them is in [briefs/m5.md](../../film/site/review/briefs/m5.md).
+
+- **Tablecloths** (`tovaglia.board`, `villas.table`). The board had square edges and the fold of the cloth is round, so the wood stood 2 mm through it along every edge and 10 mm at the corners. The board under a cloth is now cut back by 7 mm and rounded. Measured on five sizes of table: 0.5 mm of air at the tightest place.
+- **The balance of a room** (`develop.reading`). It is set on the paler surfaces of the room. A blue stripe in the sun counted as one of them, and made the workers' kitchen brown. Nothing bluer than neutral counts now. Of the rooms approved so far none moves by more than a tenth of a stop.
+- **Kitchens.** The glazed tiles behind the workers' ranges are gone: Martinoli and Perotti say of the interiors that "si escludono parati, stucchi, maioliche". In their place cast terrazzo, as in the officers' kitchens. The officers' sink is marble from the photographed slab; it used to be chips in cement.
+- **`workers-13:hero`** has a new camera. **`hotel:hero`:** a pot plant on the floor behind the desk showed the tips of two leaves over its top, like a black spike; it is gone.
+
 ## Three new close pictures, and what looked false at full size (27 December, 00:06 UTC)
 
 **Build the next town from this commit.** Nothing that you have in hand has to be stopped for it.
