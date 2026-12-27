@@ -403,7 +403,8 @@ def desk_things(seed=1):
     old, own, faint = Kit(), random.Random(seed + 90), pick("Blotted ink", lambda f: M.paint(f, "8f9c94", 0.95))
     for i in range(9):
         line, at = Kit(), (own.uniform(-0.15, 0.15), own.uniform(-0.10, 0.10))
-        lettera.write(line, 0.0, own.uniform(0.045, 0.11), 0.0, lambda x, y: 0.0 * x, own, faint, own.uniform(0.0026, 0.0036))
+        words = own.choice(("Distinti saluti", "Portolago, 6 aprile", "si trasmette per competenza", "in attesa di riscontro", "Con osservanza", "come da richiesta", "la presente"))
+        lettera.write(line, words, 0.0, own.uniform(0.045, 0.11), 0.0, lambda x, y: 0.0 * x, own, faint, own.uniform(0.0026, 0.0036))
         turn = own.choice((0.0, 0.0, pi, 0.35, -0.28, 1.45)) + own.uniform(-0.12, 0.12)
         c, s = cos(turn), sin(turn)
         if line.v:
@@ -1274,8 +1275,13 @@ def fever_chart(seed=1):
         k.box(-0.085, 0.085, -0.00555, -0.0052, -0.245 + 0.0145 * i, -0.2446 + 0.0145 * i, ink)
     for i in range(15):
         k.box(-0.085 + 0.0121 * i, -0.0846 + 0.0121 * i, -0.00555, -0.0052, -0.245, -0.085, ink)
-    for i in range(3):
-        k.box(-0.085, rnd.uniform(-0.01, 0.07), -0.00555, -0.0052, -0.045 - 0.012 * i, -0.0435 - 0.012 * i, ink)
+    # The printed head: the name of the sheet, then two ruled lines with their labels, and the days along the top of the squares.
+    text(k, "TEMPERATURA", ink, 0.0115, (0.0, -0.00556, -0.038))
+    for i, (word, x, c) in enumerate((("Nome", -0.0735, -0.060), ("Letto n.", -0.0705, -0.073))):
+        text(k, word, ink, 0.0072, (x, -0.00556, -0.0525 - 0.0135 * i))
+        k.box(c, 0.085 if i == 0 else -0.020, -0.00555, -0.0052, -0.0560 - 0.0135 * i, -0.0557 - 0.0135 * i, ink)
+    for i in range(7):
+        text(k, str(1 + i), ink, 0.0055, (-0.0729 + 0.0242 * i, -0.00556, -0.0795))
     z, line = rnd.uniform(-0.20, -0.14), []
     for i in range(9 + seed % 5):
         line.append((-0.082 + 0.0121 * i, -0.0058, z))
