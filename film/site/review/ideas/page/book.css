@@ -100,9 +100,9 @@ h2 em {font-style:inherit}
   .index-toggle {display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;padding:10px 0}
   .index-toggle::after {content:'+';line-height:1;font-size:22px}
   .expanded .index-toggle::after {content:'−'}
-  .cover .top nav {display:none}
-  .expanded .top nav {display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px var(--edge) 20px;gap:4px 26px}
-  .expanded nav a {font-size:20px;font-family:var(--serif);border-top:1px solid var(--line)}
+  .cover .top nav:not(.tongues) {display:none}
+  .expanded .top nav:not(.tongues) {display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px var(--edge) 20px;gap:4px 26px}
+  .expanded nav:not(.tongues) a {font-size:20px;font-family:var(--serif);border-top:1px solid var(--line)}
   .cover .top {padding-block:10px}
 }
 @media(max-width:680px) {
@@ -169,9 +169,9 @@ h2 em {font-style:inherit}
   .cover[lang] .index-toggle {display:flex;gap:9px;align-items:center;font:500 15px var(--sans);padding:0;min-height:44px}
   .cover[lang] .index-toggle::after {content:'+';font-size:22px}
   .cover[lang].expanded .index-toggle::after {content:'−'}
-  .cover[lang] .top nav {display:none}
-  .cover[lang].expanded .top nav {display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px var(--edge) 20px;gap:0 18px}
-  .cover[lang].expanded .top nav a {border-top:1px solid var(--line);font:400 clamp(16px,3.9vw,22px)/1.35 var(--serif);min-height:44px;overflow-wrap:anywhere}
+  .cover[lang] .top nav:not(.tongues) {display:none}
+  .cover[lang].expanded .top nav:not(.tongues) {display:grid;grid-template-columns:1fr 1fr;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:6px var(--edge) 20px;gap:0 18px}
+  .cover[lang].expanded .top nav:not(.tongues) a {border-top:1px solid var(--line);font:400 clamp(16px,3.9vw,22px)/1.35 var(--serif);min-height:44px;overflow-wrap:anywhere}
   .languages {grid-column:1 / -1;justify-content:space-between;gap:0 10px;border-top:1px solid var(--line)}
   .languages a[aria-current]::after {bottom:0}
 }
@@ -196,3 +196,66 @@ h2 em {font-style:inherit}
 /* Optical check at the two specified sizes, only in the Greek specimen. */
 .cover.measure[lang=el] .panorama h1 {font-size:66px}
 .cover.measure[lang=el] .lead {font-size:18px}
+
+/* Keep the chapters legible with translated headings and a slow first paint. */
+html:lang(el) {--serif:"GFS Didot",Baskervville,"Times New Roman",serif}
+body {overflow-wrap:anywhere}
+.cover .lead {margin-top:0}
+.cover h1 {pointer-events:none}
+.cover.pictured h1 {color:var(--ivory);text-shadow:0 2px 19px #081c2caa}
+.cover.pictured .panorama::before {content:'';position:absolute;inset:0;background:linear-gradient(#11223280,transparent 51%)}
+.cover .top .tongues {order:initial;gap:2px 18px}
+.tongues a {display:inline-flex;min-height:44px;align-items:center;opacity:1}
+.tongues a[aria-current] {color:var(--red);border-bottom-width:2px}
+.part h2 .folio {margin-bottom:clamp(18px,2vw,34px)}
+.dark .folio {color:var(--glow)}
+.spread h2 {margin-top:0}
+.spread>.old {position:sticky;top:3vw;width:100%;max-width:none}
+.part>.telling:has(>.prose):not(:has(>h2,>figure:not([hidden]),>aside)) {grid-template-columns:minmax(0,38em);justify-content:center}
+.part>.telling:has(>.prose):not(:has(>h2,>figure:not([hidden]),>aside))>.prose {grid-column:1}
+.part>.telling h2 {font-size:clamp(44px,5.2vw,99px);line-height:1.04;letter-spacing:-.042em}
+:lang(el) .telling h2,:lang(el) .heading h2 {letter-spacing:-.01em;line-height:1.1}
+.entry-head h1 {overflow-wrap:anywhere}
+.reel.with-original {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.reel.with-original figure {width:min(100%,var(--w),var(--r)*74svh);justify-self:center}
+.reel.with-original figure img {position:static;width:100%;height:auto;object-fit:contain}
+.reel.with-original figcaption {font-size:15px;line-height:1.5;color:var(--muted);margin-top:13px}
+.reel.with-original .frame {aspect-ratio:4/3}
+.reel .frame .tag {font-size:14px}
+.film-frame .cover-plan {z-index:0;background:#294961;--m-streets:#547083;--m-roofs:#71929c}
+.film-frame .cover-plan .m-named {fill:#c6d1cc}
+.film-frame .play {z-index:1}
+.film-list>a,.film-list>button {display:flex;flex-direction:column;align-items:flex-start}
+.film-list .shot {width:100%}
+.film-list b {text-wrap:balance}
+.film-list .shot svg {height:100%}
+.film-list :focus-visible,.dark :focus-visible,.films :focus-visible {outline-color:var(--glow)}
+@media(max-width:1279px){
+  .cover .top .tongues {grid-column:1/-1;display:flex;justify-content:space-between;border:0;border-top:1px solid var(--line);padding:0}
+  .cover .top .menu {margin-left:0}
+}
+@media(max-width:820px){
+  .spread>.old {position:static;max-width:540px;justify-self:center}
+  .reel.with-original {grid-template-columns:minmax(0,1fr)}
+  .reel.with-original .frame {aspect-ratio:16/9;width:min(100%,440px)}
+  .ways .tongues {border:0;padding:0;justify-content:flex-end}
+  .entry-head .top {align-items:start}
+  .entry-head .brand {white-space:nowrap}
+}
+@media(max-width:680px){
+  .entry-head .top:has(.tongues) {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px}
+  .entry-head .ways:has(.tongues) {display:contents}
+  .entry-head .ways:has(.tongues) .copy {grid-column:1/-1;grid-row:3;justify-self:start;padding-block:8px}
+  .entry-head .ways .tongues {grid-column:1/-1;border-top:1px solid var(--line);justify-content:space-between;gap:0 10px}
+  .reel.with-original .frame {aspect-ratio:2/1}
+  .entry-title {padding-top:6px}
+  .part>.telling h2 {font-size:clamp(39px,10.5vw,56px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media(max-width:560px) {
+  .reel.with-original figcaption {padding-inline:var(--edge)}
+  .reel.with-original figure:has(img.ink) .look {padding-inline:var(--edge)}
+}

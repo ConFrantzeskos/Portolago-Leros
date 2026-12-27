@@ -2,9 +2,18 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 184 · Three ways into Portolago
+
+- **What** · [Compare I, II and III](ideas/page/choices.html) on the opening, the first chapter and the market. [Two files for the builder](ideas/page/README.md#files-for-the-builder) replace the stylesheet and the script together. The published site is unchanged.
+- **Sources** · Current English copy, captions, entries, archive, island photographs, bundled type and existing language specimens. The builder’s script and stylesheet remain the basis of the two files.
+- **Sheets** · Page, camera and languages. Proofs at 1440, 820 and 390. Eight chapters, three full entries, nineteen walks and thirteen places on the island.
+- **Seen by** · The page helper in Chromium with keyboard, reduced motion and delayed scripts, type and images. Codex checked the three openings on the phone and the desktop market. The first chapter is reachable before its photograph arrives and the space stays put.
+- **Inferred** · The hospital keeps its plan while a cleared picture is missing. The switch can keep a reader in the market as editions change. The Italian and Greek specimens only test the opening and the switch.
+- **Needs** · Antigravity’s full Italian and Greek texts and labels, the builder’s linked editions, cleared pictures and films, and the owner’s choice of page.
+
 ## 183 · Holy Thursday and the new stair
 
-- **What** · [The children](films/board/thursday/README.md#3--the-turn-of-the-stair) run home from the shops. The school bell goes. [The relay](m5.md) now reports the batch and the state of the rebuild.
+- **What** · [The children](films/board/thursday/README.md#3--the-turn-of-the-stair) run home from the shops. There is no school bell. [The relay](m5.md) now reports the batch and the state of the rebuild.
 - **Sources** · Builder’s reply of 02:06, Antigravity E48, the renderer’s log, [the stair model](../../../pipeline/vision/townhall.py), [a photograph at Villa Necchi Campiglio](https://www.molteni.it/magazine/en/article/piero-portaluppi-and-contemporary-grandeur) for the rail and light only.
 - **Sheets** · Camera, materials, dates and delivery. Sixteen frames since the last check. Of the new arrivals at that check only townhall-stair made it through the date rules. All eleven room readings are inside.
 - **Seen by** · Codex at 1920 × 1080. Hold the town hall stair. Look along the right edge. The wood has regular dark stripes going across the rail instead of carrying the eye around the bend. The bicycle stays on the page.
