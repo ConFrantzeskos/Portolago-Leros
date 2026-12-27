@@ -101,7 +101,7 @@ def compare():
         print(photo, "fraction pale", round(infill(head, seam, foot), 3))
 
 
-def measure(path):
+def load_market(path):
     import bpy
 
     file = Path(__file__).resolve().parents[5] / "pipeline/vision/moves.py"
@@ -139,6 +139,12 @@ def measure(path):
             return xyz.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
         finally:
             ev.to_mesh_clear()
+
+    return market, deps, vertices
+
+
+def measure(path):
+    market, deps, vertices = load_market(path)
 
     def fmt(values):
         return " ".join(f"{v:.4f}" for v in values)
@@ -192,7 +198,11 @@ def measure(path):
             if "folded iron gate" in name or name.startswith("KAAF  /  73"):
                 mesh = obj.evaluated_get(deps).data
                 for slot, material in enumerate(mesh.materials):
-                    if material.name not in ("Market dark metal", "Wall joint"):
+                    if material.name not in (
+                        "Market dark metal",
+                        "Market bronze",
+                        "Wall joint",
+                    ):
                         continue
                     ids = [
                         i

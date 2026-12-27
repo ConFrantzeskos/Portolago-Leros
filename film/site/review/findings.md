@@ -2,13 +2,22 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 220 · Do not stretch all four market gates
+
+- **What** · [Correction to 219](survey/market-shell.md#gate-correction--27-december). I missed the bronze tips and compared moving leaves to complete assemblies. The 0.269 m minimum shortfall is withdrawn.
+- **Sources** · Looked first at [the original detail](https://www.kaaf.gr/storage/files/det-05-6860fc23bcf0b.JPG), June elevation, July plan, source gate mesh, size correction and separate hardware.
+- **Sheets** · Verification, placement and shell. Distinguish gate leaf, fixed grille, passage and height above the sill.
+- **Seen by** · Separate readings of released geometry and saved town agree on 1.865 m. Both readers checked the Greek captions and dimension chains. Tested the measurement with displaced and missing posts.
+- **Inferred** · The leaf is 15 mm short of MK.4/5 and 230 mm short of MK.6. The 5.8% enlargement changes the opening widths too. None of these numbers assigns a type or a 1938 date.
+- **Needs** · Establish the location key and check the effective opening at each jamb. Do not move the metal on the strength of the old comparison. The M5 note is unchanged.
+
 ## 219 · Keep the clock tower coping. Check the gates and the fourteenth shaft.
 
 - **What** · [One list for the Mercato](survey/market-shell.md) and [round two on the plan](plan/codex.md). Keep the pilot and put the main film before the remaining walk renders. One minute works with cuts.
 - **Sources** · Looked first in the saved shell, July plan, June elevation, existing camera fits, KAAF details, both street prints and the opened surveys. Checked [E57](https://github.com/ConFrantzeskos/Portolago-Leros/blob/990cd08/film/site/review/plan/antigravity.md) and the last exported camera keys.
 - **Sheets** · Verified, layers, buildings, survey and camera. KAAF supplies a measured section. Raspollini attributes the figures to the archive. No second measured architectural section identified. Added the keeper’s note about source overlap to [the square](survey/square-after.md).
 - **Seen by** · Three readers checked details, thesis and prints separately. Read-only Blender measurement repeated, all sixteen bases at zero. Neither shell nor placement passes yet. No new written M5 answer to 4, 7 or 9.
-- **Inferred** · Measured 19.850 m to coping and 20.298 to rods. Gate metal at least 0.269 m short of the documented heights. Shaft 14 is 0.306 m shorter by an explicit wing rule. The two route estimates use straight gaps, a lower bound at the assumed walking speed.
+- **Inferred** · Measured 19.850 m to coping and 20.298 to rods. **Corrected in 220.** The dark bars alone omit the bronze tips. The survey also includes fixed grilles on some types. Shaft 14 is 0.306 m shorter by an explicit wing rule. The two route estimates use straight gaps, a lower bound at the assumed walking speed.
 - **Needs** · Key the gates to their openings, check the wing joint, south-east pier and floor datum, then overlay withheld details from the two market cameras. Do not furnish from this check.
 
 ## 218 · The square fails the photograph
