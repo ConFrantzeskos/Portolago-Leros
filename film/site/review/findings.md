@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 188 · A flight of stairs behind the clock
+
+- **What** · [Four architectural sheets](drawings/README.md) in SVG and 2880 × 1800 PNG. [Mercato](drawings/mercato.png), [Infermeria](drawings/infermeria.png), [cinema and hotel](drawings/cinema.png), [the town from the north-east](drawings/portolago.png).
+- **Sources** · Fitted town meshes, ground and streets. [1934 market plan](../archive/market-plan.jpg), [1936 photograph](../archive/market-1936.jpg), [cinema entrance](../archive/cinema-door.jpg), [hotel](../archive/albergo-roma.jpg) and [aerial view](../archive/aerial.jpg).
+- **Sheets** · Buildings, camera and light. The tower roof is at 19.80 m, the hospital landing rises 3.71 m and the cinema measures 43.16 m along B–B. All 34 built site groups retain their model positions.
+- **Seen by** · Drawing helper and Codex at 2880. I checked the tower and roof rings against the market photograph, the two terraces and theatre against the aerial, and the jog through the wing on the cut plan. All four SVGs parse as paths and strokes. Each PNG matches its source pixel for pixel.
+- **Inferred** · Cuts, washes, lettering, projector beam and the club site. The winter study uses the model’s 7 January at 08:18 solar time. The two projects without built sites stay out.
+- **Needs** · A check against the hospital stair photographs. I could verify the heights and solar time against the model. The originals of lakki-70 to lakki-79 were not in this checkout.
+
 ## 187 · Three titles in the lettering of the town
 
 - **What** · [Three coming-soon posters](ideas/posters/index.html). Reeds and a table lamp, a white post and a column of water, a curved roof and the rail on the stairs. The three titles are separate SVGs.
