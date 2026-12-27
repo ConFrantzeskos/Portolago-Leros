@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · A place at the table</title>
+<style>
+@font-face{font-family:Book;src:url(../fonts/baskervville-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sign;src:url(../../../pipeline/vision/fonts/JosefinSans-SemiBold.ttf) format("truetype");font-display:swap}
+:root{--dark:#0a2221;--light:#f3eee0;--gold:#ffdb9b;--slate:#45615a;--oxide:#963924}
+*{box-sizing:border-box}
+body{margin:0;color:var(--dark);background:var(--light);font:400 18px/1.45 Book,Georgia,serif}
+main,section,header,article,div,nav{min-width:0}
+.wrap{width:min(94%,1344px);margin:auto}
+header,.hero{background:var(--dark);color:var(--light)}
+header .wrap,nav,footer,.act,.name,.title{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header .wrap{padding:25px 0 21px;border-bottom:1px solid #67817b}
+nav{gap:16px 26px}
+a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}
+header a,.art,.work,.act,.hero>a{text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #cc7246;outline-offset:4px}
+h1,h2,h3,p{font-weight:400;margin:0}
+img{display:block;width:100%;height:auto}
+.label,nav,.num,.minor,.act time,.play{font:400 14px/1.2 Sign,system-ui,sans-serif}
+.label,.num,.minor{letter-spacing:.115em;text-transform:uppercase}
+.label,.num{color:var(--gold)}
+.feature{padding:42px 0 36px;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,2.15fr);gap:clamp(20px,4.6vw,78px);align-items:center}
+.feature h1{margin:23px 0 29px}
+.feature p{font-size:clamp(21px,1.96vw,31px);line-height:1.29;text-wrap:pretty;max-width:21em}
+.playback{display:flex;align-items:center;gap:17px 25px;flex-wrap:wrap;margin:32px 0 0}
+.play{display:inline-flex;align-items:center;gap:.9em;letter-spacing:.02em;color:var(--dark);background:var(--gold);padding:15px 19px 13px;text-decoration:none;font-size:16px}
+.tri{display:inline-block;border:6px solid transparent;border-left:10px solid currentColor;border-right:none;margin-top:-3px}
+.hero .art img{aspect-ratio:16/9}
+.art{display:block}
+.note{font:400 14px/1.45 system-ui,sans-serif;color:var(--slate)}
+.hero .note{color:#c7d1c9;padding-bottom:25px}
+.acts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 22px;margin-bottom:21px}
+.act{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;border-top:1px solid #748880;padding-top:14px;gap:9px;font-size:18px;line-height:1.18}
+.act time{color:#c7d1c9}
+.title{align-items:baseline;margin:40px 0 21px}
+h2{font-size:clamp(31px,3.4vw,52px);letter-spacing:-.035em;line-height:1.1}
+.works,.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:27px}
+.works img{aspect-ratio:16/9}
+.name{margin:15px 0 6px;line-height:1.15;font-size:clamp(22px,2vw,31px);letter-spacing:-.02em}
+.name::after{content:"↗";font:22px/1 system-ui;color:var(--oxide)}
+.work:hover .name,.art:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+.work:hover,.art:hover{text-decoration:none}
+hr{border:0;border-top:1px solid #b6b6a5;margin:43px 0 0}
+.minor{color:var(--oxide);font-size:13px}
+.sheets{grid-template-columns:repeat(4,1fr);gap:15px}
+.sheets img{aspect-ratio:8/5;border:1px solid #c9c6b8;background:#f5f0e5}
+.sheets .name{font-size:21px}
+footer{padding:24px 0 34px;margin-top:41px;border-top:1px solid #b6b6a5}
+footer nav{font-size:17px}
+@media(max-width:1050px){.feature{grid-template-columns:1fr 1.8fr}.acts{gap:14px}.act{grid-template-columns:1fr auto}.act span:nth-child(2){grid-area:2/1/3/3}.works{gap:18px}.name{gap:9px}.sheets{grid-template-columns:1fr 1fr}.playback{margin-top:19px}.feature h1{margin:20px 0}.feature p{font-size:20px}}
+@media(max-width:760px){.wrap{width:90%}.feature{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;padding:20px 0 27px}.feature h1{max-width:360px;margin:15px 0 18px}.feature p{max-width:31em;font-size:23px}.acts{display:block}.act{grid-template-columns:26px 1fr auto;padding:12px 0;min-height:45px}.act span:nth-child(2){grid-area:auto}.works{grid-template-columns:1fr;gap:30px}.name{font-size:25px}.title{margin:32px 0 17px;gap:8px 20px}.sheets{gap:20px 13px}.sheets .name{font-size:18px}.sheets .name::after{display:none}header .wrap{padding:18px 0 15px}nav{gap:16px}header .label{font-size:12px}.hero .note{padding-bottom:23px}}
+@media(max-width:380px){.sheets{grid-template-columns:1fr}.feature p{font-size:21px}.name{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="label">Lakki &nbsp; / &nbsp; Leros &nbsp; · &nbsp; Film studies</span>
+<nav aria-label="Review"><a href="#hours">Change the hour</a><a href="#drawings">Drawings</a><a href="ideas/posters/index.html">Posters</a><a href="ideas/page/choices.html">Site designs</a></nav>
+</div></header>
+<main>
+<section class="hero" aria-label="Main film">
+<div class="wrap">
+<div class="feature">
+<div>
+<div class="label">Five acts &nbsp; · &nbsp; 16 minutes</div>
+<h1><img src="ideas/posters/portolago.svg" alt="Portolago"></h1>
+<p>A table moves a few inches to let somebody sit down. We have to move ours too. Watch it go all the way round the court.</p>
+<div class="playback"><a class="play" href="films/board/main/index.html"><span class="tri" aria-hidden="true"></span>Open storyboard</a><a href="films/board/main/index.html#74">Go to supper</a></div>
+</div>
+<a class="art" href="films/board/main/index.html#74" aria-label="Open shot 74 in the main film"><img src="films/board/august/nine.jpg" alt="A possible August evening in the market, looking out between two columns towards the clock tower."></a>
+</div>
+<div class="acts">
+<a class="act" href="films/board/main/index.html#1"><span class="num">I</span><span>The swamp</span><time>00:00</time></a>
+<a class="act" href="films/board/main/index.html#15"><span class="num">II</span><span>Thursday, 1939</span><time>02:00</time></a>
+<a class="act" href="films/board/main/index.html#34"><span class="num">III</span><span>The hard years</span><time>06:30</time></a>
+<a class="act" href="films/board/main/index.html#61"><span class="num">IV</span><span>The first repairs</span><time>10:30</time></a>
+<a class="act" href="films/board/main/index.html#71"><span class="num">V</span><span>A future summer</span><time>13:10</time></a>
+</div>
+<p class="note">The 84 shots play in silence. Each picture comes from the model, with notes on movement, sound and what still needs to be made.</p>
+</div>
+</section>
+<div class="wrap">
+<section id="hours">
+<div class="title"><h2>Stay in the same place</h2><span class="minor">Two comparisons &nbsp; / &nbsp; A second film</span></div>
+<div class="works">
+<a class="work" href="films/board/august/index.html"><img src="films/board/august/spring.jpg" alt="Looking out at the young palms in 1939."><h3 class="name">One seat, three hours</h3><p>From four lemons on the scales to the last cut lemon on the plate. Find the long hand of the clock.</p></a>
+<a class="work" href="films/board/via/index.html"><img src="films/board/via/crossing.jpg" alt="Two curved shop canopies catch the lights on Via Querini."><h3 class="name">The bend in Via Querini</h3><p>Hold the curve of the kerb through a change of eighty years and more. See who has left a light on upstairs.</p></a>
+<a class="work" href="films/board/sunday/index.html"><img src="films/board/sunday/child.jpg" alt="The harbour on the morning of the raid, seen from the quay."><h3 class="name">The raid &nbsp;·&nbsp; 8 min 30 s</h3><p>Keep an eye on the little boat between us and the destroyers. On Monday morning it will still be there.</p></a>
+</div>
+</section>
+<hr>
+<section id="drawings">
+<div class="title"><h2>Drawn from the model</h2><a href="drawings/README.md">Dimensions and sources</a></div>
+<div class="sheets">
+<a class="art" href="drawings/mercato.svg"><img src="drawings/mercato.png" alt="A section through the stepped roof and tower."><h3 class="name">Behind the clock</h3></a>
+<a class="art" href="drawings/infermeria.svg"><img src="drawings/infermeria.png" alt="Sunlight on the stair floor at the hospital."><h3 class="name">Winter sun</h3></a>
+<a class="art" href="drawings/cinema.svg"><img src="drawings/cinema.png" alt="Section through the cinema and hotel."><h3 class="name">From street to stage</h3></a>
+<a class="art" href="drawings/portolago.svg"><img src="drawings/portolago.png" alt="The town and naval base seen from the north-east."><h3 class="name">The whole town</h3></a>
+</div>
+</section>
+<footer>
+<nav aria-label="Notes"><a href="films/board/main/README.md">Cutting notes</a><a href="films/board/exchange.md">The story debate</a><a href="findings.md">Picture review</a></nav>
+<span class="note">Local review copy &nbsp; · &nbsp; Future scenes are proposals.</span>
+</footer>
+</div>
+</main>
+</body>
+</html>

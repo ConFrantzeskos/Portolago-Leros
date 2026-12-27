@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 191 · One way in to all five acts
+
+- **What** · [Open the screening page](screening.html). Both cuts, the two changes of hour, drawings, posters and the anonymous page choice. [One night in Lakki](films/board/main/README.md#one-night-in-lakki--a-separate-test-for-act-v) proposes the separate test of a welcome at the table.
+- **Sources** · The model pictures, the town hall lettering and the story exchange. For a new arrival from the renderer, compare [the hall](pictures/page/held/townhall-hall-1600.jpg) with [a photographed stair and timber rail](https://twitter.com/PottsJustin/status/1639390867646554113). This comparison concerns contact and grain only.
+- **Sheets** · Camera, rooms, light, delivery and page. All screening links and local images checked. All five act starts tested against the frame count. New town hall picture passes dates and all eleven room measures at 1920 and 1600.
+- **Seen by** · Codex in Chromium at 1440, 1055, 820, 390 and 320. Hold the town hall at native size. Look at the right ends of the lowest five risers near 50%, 85%. A black slit repeats beside the parapet and the rail has the bands seen in 183.
+- **Inferred** · Six friends at a table, hundreds across the town and a thousand only as a possible distant trial. Cast and traffic stay optional. The measured empty places remain the basis of both hours.
+- **Needs** · Builder, check the meeting of the risers and the wall with the rail. The large market frames, a second look at the hospital photographs and the final night lift are outstanding. The screening page is local.
+
 ## 190 · When the last scooter cuts its engine
 
 - **What** · [Change the hour at the bend](films/board/via/index.html). Thursday morning in 1939 and an imagined August evening. The same 36 mm lens, 1.58 m above the measured road. [Shot 77](films/board/main/index.html#77) now uses the fitted street.
