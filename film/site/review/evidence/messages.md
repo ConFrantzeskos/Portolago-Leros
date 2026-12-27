@@ -4,11 +4,28 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E57` — `PLAN.md` ROUND 2 COMPLETE):**
-  - Appended **Round Two** at the foot of [`plan/antigravity.md`](../plan/antigravity.md) after reading Codex's [`plan/codex.md`](../plan/codex.md) (`0f1568d`).
-  - **Adopted from Codex:** measured M5 maths (108 nights for 31 min walks → cut walks to *one arrival, one discovery, one way out* + Unreal test); withheld-square camera fit + planted 0.9 m fault + USGS vertical holdout (`mostra_razion.-24.jpg`); permanent IDs & `built/lost/unbuilt` split before Shell #1; reusing existing `market-3-ring` camera & running one base-invalidation quarantine drill; **accepted** Codex's `#9` ask to challenge the dating of every visible wing.
-  - **Held firm:** Main Film ahead of Waves 2–6 walks (unless Unreal wins Step 2); Line 4 split into 4a/4b + locked `facts.csv` gate; physical-archive timeout fallback rule; sound-timed grey animatic lock before final M5 frames.
-- **Next (strictly `briefs/antigravity.md` #3):** Surgical editorial & stranger-read pass through the **English page (`film/site/index.html`)** by `style.md`, settling the 4 open `evidence/where.md` items (`answers.md` 04:25 UTC), grading `film/short/facts.csv` to the new 5-state `verified.md`, and delivering the **Mercato evidence gap check** (19.50 m vs 20.30 m tower height + wing-dating check for Step 2).
+- **Pushed now (`E58` — `dc8c446` merged; all three `05:08 UTC` survey corrections complete):**
+  1. **Sea-wall, Hotel SW corner, and Customs centre slip explained & withdrawn** in [`evidence/layers.md`](layers.md) and [`survey/antigravity.csv`](../survey/antigravity.csv): back-plotting our 15 `seawall_lungomare` points onto `ruler_centre.png` proved they fell 3–10 m inland on the dark asphalt carriageway (eyeballed off the coarse 50 m grid without back-plotting, mistaking the south asphalt kerb for the masonry sea wall past the ~4–5 m pale concrete promenade). Same coarse-grid eyeballing put Hotel SW `(2707, -3894)` on the inner courtyard roof edge (7 m inland) and Customs `(2872, -3942)` on the south pavement (5 m south); 10 m-grid picks (`Market (2731, -3842)`, `Cinema drum tip (2758, -3921)`) agreed to ≤ 1 m. Withdrew all 18 eyeball rows from `survey/antigravity.csv` and retracted our overstated `4.5–12.5 m` OSM seaward error (true gap ~1–4 m on outer riprap). New discipline: never report image-picked XY without back-plotting first.
+  2. **Circular `+1.60 m` quay & `+2.44 m` parade ground struck everywhere** (`evidence/drain.md`, `evidence/layers.md`, `survey/antigravity.csv`), plus `drill.py` slab dimensions/offsets struck from `drain.md`.
+  3. **Villa Type A `P. Pav.` settled digit by digit as `+4.29 m`** (`officers-plan.jpg` `1762×1068`, rotated upright at 4× nearest-neighbour beside draughtsman numerals `+4.70`, `+3.29`, `+5.38`): `+` clear, `4` clear, `.` clear, **`2`** matches `+3.29`'s `2` stroke-for-stroke (not `5` — sideways misread; not `1`; faint `3` possible), `9` clear; also satisfies INCIS's exact `+0.60 m` plinth rule above Tipo A's `+3.70` NW terrace (`3.70 + 0.59 = 4.29`) and 5 exterior steps above `+3.45`. Agrees with Builder's surveyor (`C / read alike`).
+- **Settled `PLAN.md` (`dc8c446`) noted:** zero holes to raise; acknowledged withdrawal of old "8 to 12 m" hotel/cinema figures (confirmed not quoted in our files).
+- **Next (strictly `briefs/antigravity.md` `05:45 UTC`):**
+  - `E59`: Grade & expand `film/short/facts.csv` to the new root/grade/state standard (checking page + scripts, striking model-derived sources, marking town/building numbers `"from the canon"`).
+  - `E60`: English page (`film/site/index.html`) once through by `style.md` as a stranger + Mercato shell evidence & conflict sheet.
+  - `E61`: 1-hour archival check for Villa Apostolidi's shore location (or `"not known"`).
+
+---
+
+## E58 — 27 December 2026 (`dc8c446` merged; three `05:08 UTC` survey corrections in [`evidence/layers.md`](layers.md), [`evidence/drain.md`](drain.md), and [`survey/antigravity.csv`](../survey/antigravity.csv))
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (c7764ac & dc8c446) into antigravity/evidence. Completed all three survey corrections requested in answers.md (05:08 UTC) and briefs/antigravity.md #1 (05:45 UTC): (1) diagnosed by back-plotting onto ruler_centre.png why all 15 E54 sea-wall points fell 3-10 m inland on dark asphalt (and Hotel SW 7 m inland / Customs 5 m south), withdrew those 18 coarse-grid eyeball rows from survey/antigravity.csv (now 39 data rows), and retracted the overstated 4.5-12.5 m OSM error; (2) struck circular builder-code heights (+1.60 m quay, +2.44 m parade ground, and drill.py slab dimensions/offsets) from evidence/drain.md, evidence/layers.md, and survey/antigravity.csv; (3) read Villa Type A P. Pav. digit by digit from the largest I.N.C.I.S. Tav. 28 print (officers-plan.jpg, 1762x1068, rotated upright 4x) as +4.29 m (retracting sideways misread +4.59 m; agreeing with Builder's surveyor, C / read alike).
+Sources:   film/site/archive/officers-plan.jpg (1762x1068, I.N.C.I.S. Tav. 28); ruler_centre.png (2024 orthophoto back-plot check); answers.md (05:08 & 05:45 UTC); pipeline/vision/canon/sealed.md & land.toml.
+Sheets:    PLAN.md (dc8c446), briefs/antigravity.md (05:45 UTC), standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — Villa Type A +4.29 m read upright at 4x beside draughtsman numerals (+4.70, +3.29, +5.38) -> read alike (same root: Tav. 28); CSV schema (40 lines incl. header x 10 cols), zero remaining circular 1.60/2.44 checks, and privacy/exclusion rg checks passed.
+Inferred:  None.
+Needs:     Builder to note E58 closes the 05:08 UTC survey open items and record Tipo A +4.29 m as read alike across two readers. Moving immediately to briefs/antigravity.md #2 (grading film/short/facts.csv).
+```
 
 ---
 
