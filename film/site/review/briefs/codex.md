@@ -4,6 +4,9 @@
 
 **Before you start:** merge `claude/eloquent-lamport-3ip2o5`, then read [standards/README.md](../../../../pipeline/vision/standards/README.md) and [camera.md](../../../../pipeline/vision/standards/camera.md). My answers to 174 to 180 are at the top of [answers.md](../answers.md).
 
+
+> **First, added 02:37 UTC, 27 December: the thirteen close pictures in [`look/`](../look/README.md).** Nobody passes a picture of their own any more. Your question is: is it a photograph? `look/codex.csv`. At full size and in enlarged parts, beside a real photograph that you name. After these, every new batch within two hours of its arrival.
+
 ## How to work through it
 
 **Run five lanes at once, with a helper of your own on each,** and give every helper the path of `AGENTS.md`. When one lane waits, the others go on. Nobody will press a button for you, and nothing here needs one.

@@ -283,11 +283,14 @@ class Body:
                     pts = pts[:3]
                 self.face(pts, mat)
 
-    def tube(self, points, r, mat, sides=8, closed=False):
-        """A round bar through a list of 3D points."""
+    def tube(self, points, r, mat, sides=8, closed=False, grain=False):
+        """A round bar through a list of 3D points. grain: wood, which needs to know how far along and round the bar each corner lies."""
         p = [Vector(q) for q in points]
         n = len(p)
-        rings, up = [], None
+        rings, up, far = [], None, [0.0]
+        for a, b in zip(p, p[1:] + p[:1]):
+            far.append(far[-1] + (b - a).length)
+        turn = 2 * pi * r / sides
         for i in range(n):
             a = p[i - 1] if i or closed else p[i]
             b = p[(i + 1) % n] if i < n - 1 or closed else p[i]
@@ -302,7 +305,7 @@ class Body:
             a, b = rings[i], rings[(i + 1) % n]
             for k in range(sides):
                 j = (k + 1) % sides
-                self.face([a[k], a[j], b[j], b[k]], mat)
+                self.face([a[k], a[j], b[j], b[k]], mat, [(far[i], turn * k), (far[i], turn * (k + 1)), (far[i + 1], turn * (k + 1)), (far[i + 1], turn * k)] if grain else None)
         if not closed:
             self.face(list(reversed(rings[0])), mat)
             self.face(rings[-1], mat)

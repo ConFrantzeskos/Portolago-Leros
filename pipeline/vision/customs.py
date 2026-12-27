@@ -115,7 +115,7 @@ def palette():
         zinc=M.paint("Painted zinc", "4b4a46", 0.5, 0.2),
         glass=M.glass(),
         coppo=M.stone("Canopy tiles", "b8775a", "8a5541", rough=0.85, scale=1.4),
-        timber=M.boards("Canopy timber", hexa="6d4a30", rough=0.55),
+        timber=M.boards("Canopy timber", hexa="6d4a30", rough=0.55), handrail=M.solid_walnut("Customs handrail", "6d4a30"),
         roof=M.roofing("Customs roof screed"),
         terrace=M.tiles("Customs terrace tile", "b56a4a", "ab6144", 0.20, 0.6, "8b7763", turn=pi / 4),
         hall=M.tiles("Customs hall tile", "d9ccb0", "7c4a3b", 0.20, 0.25, turn=pi / 4),
@@ -805,7 +805,7 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
     H = 0.92
     rail = [(r, v - 0.10, GF + H), (r, corner - 0.05, GF + H + 6 * rise), (r, 8.40 - wide + 0.05 - 0.08, GF + H + 6 * rise + 0.03), (r + 0.10, 8.40 - wide + 0.05, GF + H + 6.6 * rise),
             (-r - 0.10, 8.40 - wide + 0.05, GF + H + 15.6 * rise), (-r, 8.40 - wide - 0.08, GF + H + 16 * rise + 0.03), (-r, 5.42, FF + 0.95)]
-    iron.tube([(*uv(p, q), h) for p, q, h in rail], 0.024, "timber", 12)
+    iron.tube([(*uv(p, q), h) for p, q, h in rail], 0.024, "handrail", 16, grain=True)
     for (p0, q0, h0), (p1, q1, h1), n in ((rail[0], rail[1], 12), (rail[3], rail[4], 24), (rail[5], rail[6], 14)):
         for k in range(n):
             t = (k + 0.5) / n
@@ -814,7 +814,7 @@ def rooms(b, parts, floors, wood, panes, iron, mats):
             iron.tube([(*uv(p, q), foot - 0.004), (*uv(p, q), h)], 0.0075, "iron", 6)
             iron.turned(*uv(p, q), [(0, foot), (0.017, foot), (0.016, foot + 0.004), (0, foot + 0.0045)], "iron", 10)
     guard = [(-2.70, 5.42), (1.50, 5.42)]
-    iron.tube([(*uv(*q), FF + 0.95) for q in guard], 0.024, "timber", 12)
+    iron.tube([(*uv(*q), FF + 0.95) for q in guard], 0.024, "handrail", 16, grain=True)
     iron.tube([(*uv(*q), FF + 0.10) for q in guard], 0.010, "iron", 8)
     for k in range(38):
         x, y = uv(guard[0][0] + 0.05 + 4.1 * k / 37, 5.42)

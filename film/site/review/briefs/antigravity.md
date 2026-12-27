@@ -8,6 +8,9 @@
 
 ---
 
+
+> **First, added 02:37 UTC, 27 December: the thirteen close pictures in [`look/`](../look/README.md).** Nobody passes a picture of their own any more. Your question is: is it true? Dates, objects, lettering, the use of things. `look/antigravity.csv`. At full size and in enlarged parts, beside a real photograph that you name. After these, every new batch within two hours of its arrival.
+
 ## Team 1. Lerian: the grammar
 
 You have the words (112 forms, and they stand up to checking). What is missing is how the language *works*, and that decides whether a sentence can be written in it at all.

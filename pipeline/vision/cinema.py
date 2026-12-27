@@ -96,7 +96,7 @@ VIEWS = {
     "hall": dict(at=(-9.4, 27.3, 2.05), to=(-7.2, 10.4, 3.5), lens=21, stops=4.0, warmth=-3.8, **MORNING),
     "balcony": dict(at=(-12.6, 28.9, 6.75), to=(-6.6, 10.4, 3.6), lens=22, stops=4.0, warmth=-3.8, **MORNING),
     "stage": dict(at=(-10.2, 10.6, 2.65), to=(-6.9, 29.0, 3.9), lens=20, stops=4.0, warmth=-3.8, **MORNING),
-    "hero": dict(at=(-3.02, 35.55, 2.80), to=(-2.05, 32.85, 3.28), lens=26, focus=(4.0, 1.2), day="1938-04-21", hour=8.6, sky="blue"),
+    "hero": dict(at=(-3.02, 35.55, 2.80), to=(-2.933, 34.586, 2.931), lens=34, level=False, focus=(5.6, 0.98), day="1938-04-21", hour=8.6, sky="blue"),
     "air": dict(at=(-34.0, 66.0, 27.0), to=(-7.0, 20.0, 3.0), lens=32, **MORNING),
 }
 SHOTS = [
@@ -282,7 +282,7 @@ def palette():
         trim=travertine("Pale travertine"),
         plinth=travertine("Plinth stone", "a4906f", "77664d", 0.8),
         marble=M.surface("Step marble", "marble_01", "d9d2c4", 0.6, 0.35, 0.002, rough=0.38),
-        tread=M.marble("Stair marble", ("e2dccf",), 0.24, keep=0.38, wear=0.12), rail=solid_walnut("Stair rail walnut"),
+        tread=M.marble("Stair marble", ("e2dccf",), 0.24, keep=0.38, wear=0.12), rail=M.solid_walnut("Stair rail walnut"),
         pave=M.surface("Pavement slabs", "precast_stone_paving", "c6bba5", 0.6, 0.6, 0.006),
         kerb=M.stone("Kerb stone", "cdc3ae", "a99d86", rough=0.75),
         joinery=M.paint("Dark walnut joinery", "4a3020", 0.32),
@@ -790,26 +790,6 @@ def rail(b, inner, outer, tops, wide=0.205, high=0.074, r=0.026):
     b.face(made[-1], "rail", [(rings[-1][4], girth[k]) for k in range(28)])
 
 
-def solid_walnut(name, hexa="75502f"):
-    """Walnut worked from the solid and polished: the grain goes with the rail, whichever way that bends."""
-    t = M.Tree(name)
-    c, a = M.srgb(hexa), t.add("ShaderNodeAttribute", attribute_name="laid")
-    def lay(along, over):
-        m = t.add("ShaderNodeMapping")
-        m.inputs["Scale"].default_value = (along, over, 1)
-        t.link(a, m.inputs[0], "Vector")
-        return m
-    figure, pores, cloud = t.noise(lay(1.3, 34.0), 1.0, 5, 0.62), t.noise(lay(14.0, 620.0), 1.0, 3, 0.6), t.noise(lay(2.2, 6.0), 1.0, 3)
-    tone = t.mix(M.shade(c, 0.58), M.shade(c, 1.22), t.ramp(figure.outputs[0], 0.30, 0.70))
-    tone = t.mix(tone, M.shade(c, 0.45), t.ramp(pores.outputs[0], 0.60, 0.92))
-    tone = t.mix(tone, t.mix((0.86, 0.86, 0.86, 1), (1.10, 1.08, 1.06, 1), cloud.outputs[0]), 1.0, "MULTIPLY")
-    s = t.shader(None, 0.36)
-    t.links.new(tone, s.inputs["Base Color"])
-    s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 0.12, 0.24
-    t.link(t.bump(pores.outputs[0], 0.25, 0.0002), s.inputs["Normal"])
-    return t.mat
-
-
 def foyer(b, wood, floors, panes):
     """The round hall of the theatre with its two stairs, and the room over it. The plan gives the layout, the levels are inferred."""
     ro = R - T
@@ -864,7 +844,7 @@ def foyer(b, wood, floors, panes):
             if q.is_empty:
                 continue
             floors.slab(q, z - 0.035, z, "tread")
-            base = q.buffer(-0.02) if k < 7 else q.buffer(-0.012)
+            base = q.buffer(-0.028)      # the tread stands out over its riser, so that each step has its own line of shade
             floors.slab(base, LAND if k < 7 else z - rise - 0.20, z - 0.035, "tread" if k < 7 else "inside")
         x0, x1 = sorted((CX + side * (WELL - 0.15), CX + side * (ro + 0.005)))
         floors.slab(box(x0, REAR + 0.29, x1, HEAD_Y), UP - 0.16, UP, "tread", under="soffit")
