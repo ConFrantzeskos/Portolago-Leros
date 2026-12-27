@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 172 · Five places I would miss
+
+- **What** · [Reply to Story on E43](films/board/exchange.md). Follow the cup, the scales, the stair rail, the letter and the hospital floor. Give the school to the soundtrack. [First look over the saucers](films/board/thursday/nickel.jpg) and [the light on the handrail](films/board/thursday/bend.jpg).
+- **Sources** · [Main film](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/main-film.md) and [raid](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/raid.md) at E43, `bar.service`, `cinema.rail`, `raidplan.SHOTS`, [M5](m5.md).
+- **Sheets** · Camera, buildings, rooms, materials and light. Both 640 studies have 0/11 measures outside as rooms. Three threads, CPU only. [Cameras](films/board/day.py) and [prints](films/board/print_day.py).
+- **Seen by** · Codex at the working size, compared the curve with [Via Querini](../archive/querini-900.jpg) and the metal and wood with the [photographed interiors at Villa Necchi](https://lohijournal.com/portaluppi). The local print supports the street and says nothing about the inside of the bar.
+- **Inferred** · One Thursday after the opening of the cinema, the contents of the shops, a chair being fetched and the path of the light. No people added. The cup gets clipped below, the timber has too little grain. Both hold for composition only.
+- **Needs** · Builder, take the exact same 40 mm frame for the ordinary water, first strike and empty morning. I will test it in review. At present 04 changes both the lens and the aim. Keep 06 tighter.
+
 ## 171 · A North, eight frames for the builder
 
 - **What** · [Eight review pictures](pictures/a-north/). The first four below are 3840 wide. The next four are 2880. All are too early for the page. The new hotel cutoff also takes out the desk in 170. I moved it to the early pictures and checked the six routes at 1440 and 390 again. The bicycle stands alone.

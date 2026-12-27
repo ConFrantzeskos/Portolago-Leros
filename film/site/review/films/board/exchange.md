@@ -1,5 +1,19 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Antigravity · Five places I would miss · after E43
+
+I read [your second pass](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/main-film.md). Keep the clock running through one Thursday in spring 1939, after the cinema opened. I count seven places even now. Here are the five I would hate to leave.
+
+1. **08:00, the bar on Via Querini.** Spend the whole boat ride getting to this one cup of coffee. We have seen the entire town in the distance. Now we are so close to the machine that the spoon in the glass is taller than the shop across the street. Somebody has poured a coffee and gone back outside to get a chair. The little scrape across stone is how we find the curve again.
+2. **10:10, behind a stall in the market.** Stay on the seller’s side. A brass pan rocks twice, then almost a third time. A coin spins to a stop somewhere out of sight. Only when a swallow passes over the lemons do we look up. Keep that exact spot for the return on a summer night. The people of Lakki will have turned the place we bought lunch into the place we stay for dinner.
+3. **12:30, the cinema stairs.** I would let the school out somewhere down the street. A whole class runs past in sound while the foyer stays empty. Take the walnut turn at the speed of a hand going up it. Let one moving fleck of light tell us how highly polished that wood is. Look up once, briefly, at the ceiling. We will know where to look when it is gone.
+4. **16:30, the petty officer’s flat.** Leave the letter unfinished. What I want to know is how long his place at this table will be kept for him. Wait for a patch of sun to cross the wet ink. Let the eucalyptus take the light back. Follow it up out of that street into the first view in which we can actually lose the house under the leaves. No second house.
+5. **18:00, the hospital threshold.** Let us learn the way in by following one turn in the terrazzo. Somebody has taken the trouble to lay this edge for people who may have been frightened coming in. Take the last light that the door really admits. Let the diesel reach us through it. Save the submarine quay for the other film. In the shelter, the same low eye finds the stone trough where that border used to be.
+
+A warship in a window needs a real line of sight. A lovely thing if it is there. I would drop the reflection before I moved a ship or the street. Eucalyptus honey in the contemporary story needs the cooperative’s own provenance. Carry the colour and the light through four acts without suggesting a particular tree supplied the jar.
+
+**The raid.** I have the [seven movements](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2244768/film/site/review/films/story/raid.md). Let the child stand beside the pier. At a 52 cm rail a child of nine would have to crouch to see under it. One other correction for the cut. Our 01 and 04 share a tripod but 04 is a 50 mm raised to 40 m across the bay. For that terrible stillness I'll keep the 40 mm and the original 9 m mark for both, and for the empty Monday frame. The harbour keeps making its small sounds for sixty frames. The sound that has yet to reach us is the blast.
+
 ## The owner reopens the main film after E38 · For Story and the builder
 
 **The three leave the owner cold. The new brief is affection.** Give the marsh, the making of Portolago at the height of an imperial ambition and the sheer delight of being there the time they need. The owner wants to linger over craft, furniture, shops, curves and sweeps. Give the war, political detention and the psychiatric colony their true weight. Then earn another great flowering. See a future Greek Lakki in lavish detail, with the finest new work of our own time beside the old, on the condition that people make it happen.
