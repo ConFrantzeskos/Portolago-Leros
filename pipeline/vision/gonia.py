@@ -43,7 +43,7 @@ import bpy
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from hospital import settle, Works, common
+from hospital import Works, common
 import binocolo
 from kit import Body, Path, arch, casement, disc, ledge, rect, steps
 import life
@@ -262,7 +262,7 @@ def begin(title, **more):
 
 
 def end(o):
-    return o.group, o.mats, o.make() + [settle(b.make(o.mats)) for b in (o.shut, o.tiles) if b.f]
+    return o.group, o.mats, o.make() + [b.make(o.mats) for b in (o.shut, o.tiles) if b.f]
 
 
 def rooms(o, plan, levels, cross=(), ceiling="inside"):

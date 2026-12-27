@@ -48,7 +48,6 @@ import streets
 import survey
 import turf
 import veil
-from hospital import settle
 from kit import Body, Path as Route
 
 ROOT = HERE.parents[1]
@@ -2030,7 +2029,7 @@ def build(names, grey=False):
                 drop(old)
             before = set(bpy.data.objects)
             made, _, objects = model.build(key)
-            objects = [settle(o) for o in objects if o.type == "MESH"]   # bevels can bend the shading of large walls
+            objects = [o for o in objects if o.type == "MESH"]
             # A pavement that a building brings along is for its portraits alone. In the town the street lays it, up to the wall and behind one kerb.
             for o in [o for o in objects if o.name.split(".")[0] == "Pavement"]:
                 objects.remove(o)

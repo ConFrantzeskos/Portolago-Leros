@@ -119,45 +119,6 @@ def common():
     )
 
 
-def settle(ob):
-    """Apply the bevel and shade flat the faces whose normals it bent.
-
-    Where many openings stand in line, a bevel can fold the hair-thin triangles between their corners. The averaged
-    normals of the large faces beside them then point away and those faces come out black. Objects without the fault
-    keep their modifier."""
-    if not any(m.type == "BEVEL" for m in ob.modifiers):
-        return ob
-    bpy.context.view_layer.update()
-    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    n, loops = len(me.polygons), len(me.loops)
-
-    def read(source, name, size, kind=float):
-        out = np.empty(size, kind)
-        source.foreach_get(name, out)
-        return out
-    area, total = read(me.polygons, "area", n), read(me.polygons, "loop_total", n, int)
-    face, smooth = read(me.polygons, "normal", n * 3).reshape(-1, 3), read(me.polygons, "use_smooth", n, bool)
-    co, ends = read(me.vertices, "co", len(me.vertices) * 3).reshape(-1, 3), read(me.edges, "vertices", len(me.edges) * 2, int).reshape(-1, 2)
-    owner = np.repeat(np.arange(n), total)
-    around = np.bincount(owner, np.linalg.norm(co[ends[:, 0]] - co[ends[:, 1]], axis=1)[read(me.loops, "edge_index", loops, int)], n)
-    wide = 2 * area / np.maximum(around, 1e-9) > 0.012              # leaves out the narrow strips of the bevel itself
-    changed = False
-    for _ in range(3):
-        corner = read(me.corner_normals, "vector", loops * 3).reshape(-1, 3)
-        bent = wide & smooth & (np.bincount(owner, (corner * face[owner]).sum(1) < 0.94, n) > 0)
-        if not bent.any():
-            break
-        smooth[bent], changed = False, True
-        me.polygons.foreach_set("use_smooth", smooth)
-        me.update()
-    if changed:
-        ob.modifiers.clear()
-        ob.data = me
-    else:
-        bpy.data.meshes.remove(me)
-    return ob
-
-
 class Works:
     """The objects of one building and the parts that repeat on it."""
 
@@ -179,7 +140,7 @@ class Works:
         self.rnd = random.Random(1936)
 
     def make(self):
-        return [settle(b.make(self.mats)) for b in (self.walls, self.trims, self.plinth, self.wood, self.panes, self.iron,
+        return [b.make(self.mats) for b in (self.walls, self.trims, self.plinth, self.wood, self.panes, self.iron,
                                                    self.floors, self.inner, self.soft, self.green) if b.f]
 
     def curtain(self, path, s, z, w, h, d=-0.42, fold=0.11):

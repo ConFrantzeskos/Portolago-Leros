@@ -12,9 +12,9 @@ import bmesh
 import numpy as np
 import bpy
 from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
 from shapely import GEOSException, constrained_delaunay_triangles
-from shapely.geometry import MultiPolygon, Point, Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 EPS = 1e-6
@@ -36,7 +36,7 @@ class Path:
                 n = abs(radians(a1 - a0)) * r
             self.parts.append((p, n))
             self.at.append(self.at[-1] + n)
-        self.length = self.at[-1]
+        self.length, self.known = self.at[-1], None
         # Curved, or a curve drawn as many short straights
         way = [atan2(p[2][1] - p[1][1], p[2][0] - p[1][0]) for p, _ in self.parts if p[0] == "line"]
         self.bent = len(way) < len(self.parts) or any(0.2 < abs(degrees(atan2(sin(v - u), cos(v - u)))) < 30 for u, v in zip(way, way[1:]))
@@ -75,6 +75,26 @@ class Path:
             if k > 0.2:
                 m = ((m[0] + other[0]) / k, (m[1] + other[1]) / k)
         return p, m
+
+    def joints(self):
+        """Tell the corners from the curves. First, where two straights meet at a slight angle, as a point and a direction across the wall: a corner, which has
+        to look like one. Then the lengths that are arcs, or a curve drawn as many short straights, from s to s."""
+        if self.known is None:
+            n, turn = len(self.parts), []
+            for i in range(n):
+                (ax, ay), (bx, by) = self._local(i - 1, self.parts[i - 1][1])[1], self._local(i, 0.0)[1]
+                turn.append(degrees(atan2(ax * by - ay * bx, ax * bx + ay * by)) if i or self.closed else 0.0)
+            short = [p[0] == "line" and long < 3.2 for p, long in self.parts]
+            alike = lambda a, b: a * b > 0 and 0.25 < a / b < 4
+            curve = [abs(w) > 0.02 and (short[i - 1] and alike(w, turn[i - 1]) or short[i] and alike(w, turn[(i + 1) % n])) for i, w in enumerate(turn)]
+            corners = []
+            for i, w in enumerate(turn):
+                if 0.2 < abs(w) < 32 and not curve[i]:
+                    (x, y), (u, v) = self.frame(self.at[i])
+                    k = hypot(u, v)
+                    corners.append((x, y, u / k, v / k))
+            self.known = corners, [(self.at[i], self.at[i + 1]) for i, (p, _) in enumerate(self.parts) if p[0] == "arc" or short[i] and (curve[i] or curve[(i + 1) % n])]
+        return self.known
 
     def map(self, s, z, d=0.0):
         p, m = self.frame(s)
@@ -123,6 +143,29 @@ def ring(r):
     return [p for i, p in enumerate(pts) if hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-7]
 
 
+def sides(shape):
+    """Where the openings of a wall begin and end, along it."""
+    out = set()
+    for q in pieces(shape):
+        for i, r in enumerate([q.exterior, *q.interiors]):
+            pts = [p[:2] for p in r.coords]
+            out |= {a for (a, c), (b, d) in zip(pts, pts[1:]) if abs(a - b) < 1e-7 < abs(c - d)}
+            if i:
+                out |= {min(p[0] for p in pts), max(p[0] for p in pts)}
+    return sorted(out)
+
+
+def noded(pts, marks):
+    """An outline with the corners of its neighbours set into its uprights, so that the pieces of a wall share their edges."""
+    out = []
+    for (s, z), (u, w) in zip(pts, pts[1:] + pts[:1]):
+        out.append((s, z))
+        if abs(s - u) < 1e-7:
+            between = [q for q in marks.get(round(s, 6), ()) if min(z, w) + 1e-6 < q < max(z, w) - 1e-6]
+            out += [(s, q) for q in sorted(between, reverse=w < z)]
+    return out
+
+
 def triangles(poly):
     rings = [ring(poly.exterior)] + [ring(r) for r in poly.interiors]
     flat = [p for r in rings for p in r]
@@ -169,12 +212,265 @@ def bent(points, r, steps=7):
     return [tuple(q) for q in out + [p[-1]]]
 
 
+def whole(bm, bow):
+    """Join the triangles of each flat face into one. Left in, their joints reach the edges, the rounding of the edges stops at them,
+    and what it leaves there comes out black. A joint stays where the stones' way along the wall doesn't match on its two sides, and on a curve, where every
+    upright holds the light's turn."""
+    laid = bm.loops.layers.float_vector.get("laid")
+    joints = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(9) < 9e-4 and not (e.link_faces[0][bow] and e.link_faces[1][bow])]
+    if laid:
+        way = lambda e: [{q.vert.index: q[laid] for q in f.loops if q.vert in e.verts} for f in e.link_faces]
+        bm.verts.index_update()
+        joints = [e for e in joints for a, b in [way(e)] if all((a[k] - b[k]).length < 1e-3 for k in a)]
+    ends = {v for e in joints for v in e.verts}
+    bmesh.ops.dissolve_limit(bm, angle_limit=9e-4, use_dissolve_boundaries=False, verts=list(ends), edges=joints, delimit={"MATERIAL"})
+
+
+def rounding(bm, width):
+    """How far each edge may be rounded. Blender would hold every edge of an object to what its thinnest part can bear, so that one line of paint
+    leaves a whole house without a rounded corner."""
+    weight = bm.edges.layers.float.get("bevel_weight_edge") or bm.edges.layers.float.new("bevel_weight_edge")
+    for e in bm.edges:
+        if len(e.link_faces) != 2 or e.calc_face_angle(0) < radians(40):
+            continue
+        a, way = e.verts[0].co, e.verts[1].co - e.verts[0].co
+        way.normalize()
+        room = width
+        for f in e.link_faces:
+            for v in f.verts:
+                off = v.co - a
+                far = (off - way * off.dot(way)).length
+                if 1e-6 < far * 0.4 < room:
+                    room = far * 0.4
+        for v in e.verts:
+            for o in v.link_edges:
+                if o != e and o.calc_length() * 0.4 < room and abs((o.verts[1].co - o.verts[0].co).normalized().dot(way)) < 0.999:
+                    room = o.calc_length() * 0.4
+        e[weight] = room / width if room > 2e-4 else 0.0
+
+
+def finish(ob, smooth=32):
+    """Round the edges for good and set the light on them. Blender's own way with rounded edges bends the light of the large faces beside them
+    and leaves black patches where an edge had no room."""
+    b = ob.modifiers.get("Edges")
+    if b:
+        b.face_strength_mode = "FSTR_ALL"
+        bpy.context.view_layer.update()
+        mesh, old = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())), ob.data
+        name = old.name
+        ob.modifiers.remove(b)
+        ob.data = mesh
+        bpy.data.meshes.remove(old)
+        mesh.name = name
+        made = mesh.attributes.get("__mod_weightednormals_faceweight")
+        new = np.zeros(len(mesh.polygons), np.int32)
+        if made:
+            made.data.foreach_get("value", new)
+            new = (new < 16384).astype(np.int32)
+            mesh.attributes.remove(made)
+        mesh.attributes.new("rounded", "INT", "FACE").data.foreach_set("value", new)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)              # an edge without room leaves several points in one place
+        bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
+        bm.to_mesh(mesh)
+        bm.free()
+        unfold(mesh)
+        light(mesh, smooth)
+    return ob
+
+
+def unfold(mesh):
+    """Cut a flat area afresh where its faces have run over one another. The hidden joints between the faces of one wall take part in the rounding of its
+    edges, and their ends can be drawn a few millimetres past one another. Blender then draws a triangle turned over: black, or across a window.
+    The area is taken by its own outline, openings and all, without the joints."""
+    mesh.calc_loop_triangles()
+    n, m = len(mesh.loop_triangles), len(mesh.polygons)
+    if not n:
+        return 0
+    co, tri, of, way = np.empty(len(mesh.vertices) * 3), np.empty(n * 3, int), np.empty(n, int), np.empty(m * 3)
+    mesh.vertices.foreach_get("co", co)
+    mesh.loop_triangles.foreach_get("vertices", tri)
+    mesh.loop_triangles.foreach_get("polygon_index", of)
+    mesh.polygons.foreach_get("normal", way)
+    co, tri, way = co.reshape(-1, 3), tri.reshape(-1, 3), way.reshape(-1, 3)
+    over = (np.cross(co[tri[:, 1]] - co[tri[:, 0]], co[tri[:, 2]] - co[tri[:, 0]]) * way[of]).sum(1) / 2
+    turned = over < -1e-7
+    if not turned.any():
+        return 0
+    over = np.bincount(of, np.maximum(-over, 0), m)                     # how much of each face lies turned over
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    narrow = bm.faces.layers.int.get("rounded")
+    numbers = [bm.loops.layers.float.values(), bm.loops.layers.int.values()]
+    fields = [k for kind in ("float_vector", "float_color", "color") for k in getattr(bm.loops.layers, kind).values()]
+    maps, numbers = bm.loops.layers.uv.values(), [k for q in numbers for k in q]
+
+    def same(e, f, g):
+        """Is this edge only a joint in one flat area, with the stones laid alike on both sides?"""
+        if (narrow and (f[narrow] or g[narrow])) or f.material_index != g.material_index or f.normal.dot(g.normal) < 1 - 2e-6:
+            return False
+        for v in e.verts:
+            a, b = (next(q for q in h.loops if q.vert == v) for h in (f, g))
+            if any((a[k] - b[k]).length > 1e-3 for k in fields if hasattr(a[k], "length")) or any((a[k].uv - b[k].uv).length > 1e-3 for k in maps):
+                return False
+        return True
+
+    seen, gone, worst = set(), [], 0.0
+    over = {bm.faces[int(i)]: over[i] for i in np.unique(of[turned])}
+    for first in over:
+        if first in seen:
+            continue
+        area, todo = {first}, [first]
+        while todo:
+            f = todo.pop()
+            for e in f.edges:
+                if len(e.link_faces) == 2:
+                    g = e.link_faces[0] if e.link_faces[1] == f else e.link_faces[1]
+                    if g not in area and same(e, f, g):
+                        area.add(g)
+                        todo.append(g)
+        seen |= area
+        rim = [e for f in area for e in f.edges if sum(g in area for g in e.link_faces) == 1]
+        if len(rim) < 3:
+            continue
+        turn, o = first.normal.to_track_quat("Z", "Y").inverted(), first.verts[0].co.copy()
+        verts = list({v: 0 for e in rim for v in e.verts})
+        at = {v: k for k, v in enumerate(verts)}
+        flat = [(turn @ (v.co - o)).to_2d() for v in verts]
+        pts, _, faces, came, _, _ = delaunay_2d_cdt(flat, [(at[e.verts[0]], at[e.verts[1]]) for e in rim], [], 0, 1e-7)
+        a, b = (np.array([flat[at[e.verts[k]]] for e in rim]) for k in (0, 1))
+        cut = []
+        for q in faces:
+            x, y = (pts[q[0]] + pts[q[1]] + pts[q[2]]) / 3
+            cross = (a[:, 1] > y) != (b[:, 1] > y)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                if (cross & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1]) + a[:, 0])).sum() % 2:
+                    cut.append(q)
+        size = sum(abs((pts[q[1]] - pts[q[0]]).cross(pts[q[2]] - pts[q[0]])) / 2 for q in cut)
+        off = abs(size - sum(f.calc_area() for f in area))
+        if off > 1e-3 + 1e-3 * size + 4 * sum(over.get(f, 0.0) for f in area):      # never lose a piece of wall for the sake of a speck
+            worst = max(worst, off)
+            continue
+        source, up = {}, first.normal.copy()
+        for f in area:
+            for q in f.loops:
+                source.setdefault(q.vert, q)
+        made, given = {}, []
+        for q in cut:
+            own = []
+            for k in q:
+                if came[k]:
+                    own.append(verts[came[k][0]])
+                else:                                                   # two edges cross here: a point of its own
+                    if k not in made:
+                        made[k] = bm.verts.new(turn.inverted() @ Vector((*pts[k], 0)) + o)
+                        source[made[k]] = source[min(verts, key=lambda v: (flat[at[v]] - pts[k]).length_squared)]
+                    own.append(made[k])
+            if len(set(own)) == 3:
+                given.append(own if (own[1].co - own[0].co).cross(own[2].co - own[0].co).dot(up) > 0 else own[::-1])
+        for own in given:
+            if bm.faces.get(own):
+                continue
+            g = bm.faces.new(own, first)
+            for new, v in zip(g.loops, own):
+                for k in numbers + fields:
+                    new[k] = source[v][k]
+                for k in maps:
+                    new[k].uv = source[v][k].uv
+        gone += list(area)
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
+    bm.to_mesh(mesh)
+    bm.free()
+    if worst:
+        print("UNFOLD", mesh.name, "a flat area left as it was, %.3f m2 in doubt" % worst, flush=True)
+    return len(gone)
+
+
+def light(mesh, smooth=32):
+    """Set the way every corner of a finished mesh faces. A wall keeps its own direction up to its edge, a curve turns evenly from one upright to the
+    next, and the narrow rounding of an edge turns from the one wall to the other. Run it again whenever the points of the mesh have been moved."""
+    made, n, loops = mesh.attributes.get("rounded"), len(mesh.polygons), len(mesh.loops)
+    if not made or not n:
+        return
+
+    def read(source, name, size, kind=float):
+        out = np.empty(size, kind)
+        source.foreach_get(name, out)
+        return out
+    new = read(made.data, "value", n, np.int32) > 0
+    co, corner, start, total = read(mesh.vertices, "co", len(mesh.vertices) * 3).reshape(-1, 3), read(mesh.loops, "vertex_index", loops, np.int32), read(mesh.polygons, "loop_start", n, np.int32), read(mesh.polygons, "loop_total", n, np.int32)
+    face, edge = np.repeat(np.arange(n), total), read(mesh.loops, "edge_index", loops, np.int32)
+    after = np.arange(loops) + 1
+    after[start + total - 1] = start
+    way = read(mesh.polygons, "normal", n * 3).reshape(-1, 3)
+    here = np.unique(np.round(co / 1e-5).astype(np.int64), axis=0, return_inverse=True)[1].ravel()[corner]      # points in one place count as one
+
+    # Which corners share their light: those of faces that meet at an edge without a break, and those of one face in one place.
+    group = np.arange(loops)
+    order = np.lexsort((face, here))
+    same = (here[order][1:] == here[order][:-1]) & (face[order][1:] == face[order][:-1])
+    a, b = [order[1:][same]], [order[:-1][same]]
+    by = np.argsort(edge, kind="stable")
+    uses = np.bincount(edge, minlength=len(mesh.edges))
+    first = np.cumsum(uses) - uses
+    pairs = np.flatnonzero(uses == 2)
+    p, q = by[first[pairs]], by[first[pairs] + 1]
+    kink = mesh.attributes.get("kink")
+    kink = read(kink.data, "value", len(mesh.edges), np.int32)[pairs] > 0 if kink else np.zeros(len(pairs), bool)
+    ok = ~new[face[p]] & ~new[face[q]] & ~kink & ((way[face[p]] * way[face[q]]).sum(1) > cos(radians(smooth))) & (corner[p] != corner[q])
+    p, q = p[ok], q[ok]
+    a, b = np.concatenate(a + [p, after[p]]), np.concatenate(b + [after[q], q])
+    while True:
+        low = group.copy()
+        np.minimum.at(low, a, group[b])
+        np.minimum.at(low, b, group[a])
+        low = low[low]
+        if (low == group).all():
+            break
+        group = low
+
+    back = np.empty(loops, np.int64)
+    back[after] = np.arange(loops)
+    u, v = co[corner[after]] - co[corner], co[corner[back]] - co[corner]
+    size = np.linalg.norm(u, axis=1) * np.linalg.norm(v, axis=1)
+    wide = np.where(size > 1e-10, np.arccos(np.clip((u * v).sum(1) / np.maximum(size, 1e-10), -1, 1)), 0.0)
+    out = np.stack([np.bincount(group, wide * way[face, k], loops) for k in range(3)], 1)[group]
+    long = np.linalg.norm(out, axis=1)
+    out = np.where(long[:, None] > 1e-6, out / np.maximum(long, 1e-6)[:, None], way[face])
+
+    # The rounding takes the light of the wall that it touches, and along its middle the mean of its own two strips.
+    soft = np.flatnonzero(new[face])
+    if len(soft):
+        by = np.argsort(here, kind="stable")
+        uses = np.bincount(here)
+        first = np.cumsum(uses) - uses
+        many = uses[here[soft]]
+        p = np.repeat(soft, many)
+        q = by[np.repeat(first[here[soft]] - (np.cumsum(many) - many), many) + np.arange(many.sum())]
+        near = (way[face[p]] * out[q]).sum(1)
+        wall, own = ~new[face[q]] & (near > 0.5), new[face[q]] & ((way[face[p]] * way[face[q]]).sum(1) > 0.5)
+        mean = np.stack([np.bincount(p[own], way[face[q[own]], k], loops) for k in range(3)], 1)[soft]
+        out[soft] = mean / np.maximum(np.linalg.norm(mean, axis=1), 1e-9)[:, None]
+        best = np.full(loops, -1.0)
+        np.maximum.at(best, p[wall], near[wall])
+        hit = wall & (near >= best[p] - 1e-9)
+        out[p[hit]] = out[q[hit]]
+        void = np.linalg.norm(out, axis=1) < 0.5
+        out[void] = way[face[void]]
+    if "custom_normal" in mesh.attributes:
+        mesh.attributes.remove(mesh.attributes["custom_normal"])
+    mesh.attributes.new("custom_normal", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", out.ravel().astype(np.float32))
+    mesh.update()
+
+
 class Body:
     """Collect faces under one object, with a slot for each material."""
 
     def __init__(self, name, collection, bevel=0.0):
         self.name, self.collection, self.bevel = name, collection, bevel
-        self.v, self.f, self.m, self.slots, self.runs = [], [], [], [], {}
+        self.v, self.f, self.m, self.slots, self.runs, self.corners, self.bowed = [], [], [], [], {}, set(), set()
 
     def slot(self, mat):
         if mat not in self.slots:
@@ -206,10 +502,26 @@ class Body:
     def panel(self, path, shape, d0, d1, face, back, reveal, cap, step=2.5, outer=None):
         """Extrude a shape drawn in (s, z) between two depths."""
         cuts = path.cuts(step=step)
+        self.corners.update(path.joints()[0])
         outer, bent = (outer or shape).boundary, getattr(path, "bent", False)
-        for a, b in zip(cuts, cuts[1:]):
-            for q in pieces(shape.intersection(box(a, -999, b, 999))):
-                for tri in triangles(q):
+        # On a curve the wall is also cut at both sides of each opening. Every piece then runs from one upright to the next, and the light turns evenly across it.
+        bows = path.joints()[1]
+        if bows:
+            cuts = sorted(cuts + [x for x in sides(shape) if any(a < x < b for a, b in bows) and min(abs(x - c) for c in cuts) > 1e-5])
+        cells = [(a, b, any(p - EPS < a and b < q + EPS for p, q in bows), pieces(shape.intersection(box(a, -999, b, 999)))) for a, b in zip(cuts, cuts[1:])]
+        marks = {}
+        for a, b, bow, found in cells:
+            for q in found if bows else ():
+                for s, z, *_ in q.exterior.coords:
+                    if s - a < 1e-7 or b - s < 1e-7:
+                        marks.setdefault(round(s, 6), set()).add(round(z, 7))
+        for a, b, bow, found in cells:
+            for q in found:
+                flat = triangles(q)
+                if bow and not q.interiors:
+                    flat = [noded(ring(q.exterior) if q.exterior.is_ccw else ring(q.exterior)[::-1], marks)]
+                    self.bowed |= {len(self.f), len(self.f) + 1}
+                for tri in flat:
                     self.face([path.map(s, z, d0) for s, z in tri], face, bent and [s for s, _ in tri])
                     self.face([path.map(s, z, d1) for s, z in reversed(tri)], back, bent and [s for s, _ in reversed(tri)])
                 for i, r in enumerate([q.exterior, *q.interiors]):
@@ -235,6 +547,7 @@ class Body:
         """A bar that follows the path from s0 to s1."""
         d0, d1 = max(d0, d1), min(d0, d1)
         cuts = path.cuts(s0, s1, step)
+        self.corners.update(path.joints()[0])
         p = [[path.map(s, z, d) for z, d in ((z0, d0), (z1, d0), (z1, d1), (z0, d1))] for s in cuts]
         for a, b, u, w in zip(p, p[1:], cuts, cuts[1:]):
             for i in range(4):
@@ -248,6 +561,7 @@ class Body:
         """Sweep a closed (d, z) outline along the path, listed anticlockwise."""
         s1 = path.length if s1 is None else s1
         cuts = path.cuts(s0, s1, step)
+        self.corners.update(path.joints()[0])
         p = [[path.map(s, z, d) for d, z in pts] for s in cuts]
         n = len(pts)
         for a, b, u, w in zip(p, p[1:], cuts, cuts[1:]):
@@ -331,7 +645,8 @@ class Body:
             self.face(list(reversed(rings[0])), mat)
             self.face(rings[-1], mat)
 
-    def make(self, mats, smooth=32):
+    def make(self, mats, smooth=32, outward=False):
+        """outward turns every face away from the solid it belongs to, where a drawing gave them in either order."""
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata(self.v, [], self.f)
         for s in self.slots:
@@ -349,21 +664,34 @@ class Body:
             mesh.attributes.new("laid", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", laid.ravel())
         bm = bmesh.new()
         bm.from_mesh(mesh)
+        bow, kink = bm.faces.layers.int.new("bow"), bm.edges.layers.int.new("kink")
+        for i, f in enumerate(bm.faces):
+            f[bow] = i in self.bowed
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-5)
         bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
+        if outward:
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        whole(bm, bow)
         for f in bm.faces:
             f.smooth = True
         limit = radians(smooth)
         for e in bm.edges:
             e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(9) < limit
+            if e.smooth and self.corners:
+                (ax, ay, _), (bx, by, _) = (v.co for v in e.verts)
+                if any(max(abs((ax - x) * v - (ay - y) * u), abs((bx - x) * v - (by - y) * u)) < 3e-4 and abs((ax - x) * u + (ay - y) * v) < 2 for x, y, u, v in self.corners):
+                    e.smooth, e[kink] = False, 1
+        if self.bevel:
+            rounding(bm, self.bevel)
+        bm.faces.layers.int.remove(bow)
         bm.to_mesh(mesh)
         bm.free()
         ob = bpy.data.objects.new(self.name, mesh)
         self.collection.objects.link(ob)
         if self.bevel:
             b = ob.modifiers.new("Edges", "BEVEL")
-            b.width, b.segments, b.limit_method, b.angle_limit = self.bevel, 2, "ANGLE", radians(40)
-            b.harden_normals = False
+            b.width, b.segments, b.limit_method, b.use_clamp_overlap = self.bevel, 2, "WEIGHT", False
+            finish(ob, smooth)
         return ob
 
 

@@ -16,7 +16,7 @@ import bmesh
 import bpy
 
 import materials as M
-from kit import Body
+from kit import Body, finish
 
 FAR = 9.0
 
@@ -58,7 +58,7 @@ class Stones(Body):
         if self.bevel:
             b = ob.modifiers.new("Edges", "BEVEL")
             b.width, b.segments, b.limit_method, b.angle_limit = self.bevel, 2, "ANGLE", radians(40)
-            b.harden_normals = False
+            finish(ob, smooth)
         return ob
 
 
