@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 224 · The steps agree when judged against the outer ring
+
+- **What** · [The market from the air](survey/market40.md). Kept the entire building out of a town-grid fit and updated the [one list](survey/market-shell.md).
+- **Sources** · Unmarked 1940 print, measured places, camera solver, four corner coordinates, three stepped roof lips, aperture and cylindrical faces of the measured shell.
+- **Sheets** · Photograph as surveyor. Known camera recovered, planted metre detected. Six additional shop marks miss by 4.27 px RMS.
+- **Seen by** · A separate reader marked the unprojected original and judged both switches of the overlay at native size. Another checked prior camera fits.
+- **Inferred** · Relative step widths agree to 0.54% and 0.10%. The opening differs by 4.6%. Omitting customs reverses the vertical miss of the tower. Keep 19.85 m to coping and 20.30 m to rods.
+- **Needs** · Check the aperture on a closer view, hold position and shell open. The Unreal pilot can be prepared on the CPU. No draw.
+
 ## 223 · Which line is the front of the great store?
 
 - **What** · [Opened the table after 2003ba6](survey/roofs21-check.md). The frozen south edge misses by 5.58 m. A second line on the same roof deserves a check.
