@@ -1,0 +1,24 @@
+# Previously saw c98b867 and measured the 1940 print, the Mercato and its cameras, cinema copings, shops and customs. I have seen neither the key nor the other answers.
+# Each comparison uses full-size 3220 by 2128 sheet pixels. Positive x is right and positive y is down. Selected means less wrong, never passed.
+"Mercato" = "b"
+"Cinema-theatre" = "a"
+"Customs house" = "b"
+"Albergo Roma" = "b"
+"upper shops" = "a"
+"lower shops" = "b"
+"bank and post office block" = "a"
+"Town hall and Casa del Fascio" = "b"
+"Casa del Balilla" = "a"
+"Officers' villa" = "?"
+
+[wrong]
+"Mercato" = "B brings the left entrance jamb to x1618 against x1620 at y370 and improves both sides of the ring. Its near outer lip is still about 20 px high at x1840 (y460 against 480). The tower top is about 12 px high at x1750. A is closer in y but farther right."
+"Cinema-theatre" = "A nearly follows the near coping at x957. The far coping at x939 is still about 14 px low. The outer round front reaches x672 at y603, about 10 px right. The back projects roughly 25 to 30 px too far right. B drops both long edges farther."
+"Customs house" = "B brings the front roof edge to y1926 at x200 and agrees better on the left corner and foot. The narrow white return across the dark roof lies about 15 to 20 px below the trace. The rear right tip of the red outline falls about 17 px left of the white corner."
+"Albergo Roma" = "B follows the left edge of the tower more closely and reduces the rear overrun. The right edge of the rear wing still sits near x1490 at y310, around 38 px right of the white wall. Tower left at y322 is close to x996. The rear return and the tower cannot both be fixed by a shift."
+"upper shops" = "A has the better street foot and balcony line. At x1450 the base is near y1519, about 5 px high. The coping at x1730 is about 10 px high. The far curve runs outside the real line, while B improves the right end but lifts the whole front farther off its foot."
+"lower shops" = "B better follows the right end and the long seaward curve in x. On the left return at y1085 its outer red line near x414 is still around 36 px left of the white band. The foot at x988 sits about 7 px high. A is closer there in y."
+"bank and post office block" = "A follows the right side of the rear block to within a few pixels at y693 and the side of the white building beside it. On the frontmost block the right wall at y1215 is about 8 px right of the white face. B pushes this wall about 23 px right."
+"Town hall and Casa del Fascio" = "B favours the drum, left edge near x968 at y162 against x970. The three openings on the lost wing disagree. The jamb near x714 at y261 lies about 8 px left of the light pier. A suits some of those openings better but carries the drum about 12 px right."
+"Casa del Balilla" = "A places the left edge at x874 at y1945, within 3 px of the print, and the three small circular openings agree. At x1030 the low front coping is about 8 px high. The right edge over the open bays extends about 25 px beyond the visible white pier."
+"Officers' villa" = "Neither. At y208 the left return sits roughly 18 px right on A and 23 px right on B. The central openings are about 20 px high on A and a few pixels less on B. The right end disappears into trees. I cannot identify two ground contacts."

@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 239 · The ten comparisons, before opening the new returns
+
+- **What** · [My two-sheet return](survey/blind-codex.toml). Nine preferences and one undecided. Every building has a visible discrepancy. I do not pass these alignments.
+- **Sources** · The two full-size 3220 × 2128 sheets and the original unmarked print. All three are one exposure.
+- **Sheets** · Blind test, verified and layers. Measurements are in full sheet pixels. Each choice compares the two offered placements only.
+- **Seen by** · I compared each pair side by side without opening the new answers, other return or key. I saw the earlier c98b867 proof and measured its residuals. This reduces the weight of my choices.
+- **Inferred** · A correct local fit to the Mercato cannot establish the placement of that building in the town. The owner rejects the other comparisons. A match between two projections is not a match to the photograph.
+- **Needs** · Keep the absolute alignments failed until they agree with the photograph. Antigravity was still at 4c6caa2 when checked, over two hours since the last report. Renderer update carried.
+
 ## 238 · Reading the bare town on the 1940 print
 
 - **What** · [The red proof](survey/red-proof.md) passes the Mercato display check. Where the kerb and base of the Via Querini shops agree, their roof still lands seven pixels high.
