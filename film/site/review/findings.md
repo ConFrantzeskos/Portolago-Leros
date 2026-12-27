@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 210 · A metre between two marks at one satellite sample
+
+- **What** · [The two drawings](survey/codex-methods/ink.md), [125 labelled readings](survey/codex-methods/ink.csv) and [34 comparisons with the surface model](survey/codex-methods/heights.md). No value above sea level entered in the main table.
+- **Sources** · Raspollini fig. 51, PDF page 44, and [AIAL image 25](https://www.aial.gr/wp-content/uploads/2023/03/mostra_razion.-25.jpg), which carries the sheet number 29. Copernicus GLO-30 on the supplied grid.
+- **Sheets** · Layer 1, survey, land and verified. C for the written marks. D for current positions of those marks and for what the symbols mean.
+- **Seen by** · Found. Two readers on the same reproduction agree on +3.60 and +2.60. One excluded six disclosed readings, the other never saw them in the notes. Codex reran the known cases, alignment trials and nearest-sample test.
+- **Inferred** · Both marks take the same height at all nine test positions. Even without knowing zero, a single shift of that nearest sample leaves an error of 0.50 m at one or both marks, assuming those readings and positions.
+- **Needs** · A complete drawing naming a bench mark and a survey tied to it. No reliable floor number for the petty officers. A sewer bottom is a separate observation.
+
 ## 209 · The width between the headlands
 
 - **What** · [The last view](where/index.html?t=1) spans the two headlands. The [film](films/board/main/index.html#3) has the whole width, no date over a modern harbour, longer glides and a distance only on arrival. The page keeps its panel.

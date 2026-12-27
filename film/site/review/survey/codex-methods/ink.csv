@@ -1,0 +1,126 @@
+source,grade,state,group,kind,x_px,y_px,location,reading,legibility,notes
+R51,C,found,A1,floor,127,341,centre inside angle,+5.38,clear,P.Pav. at right
+R51,C,found,B,floor,366,358,centre above long front,+4.70,clear,P.Pav. at left
+R51,C,found,B1,floor,732,357,centre above long front,+3.[2]9,tentative,P.Pav. at left. Tenths could be 1. Mark runs into first digit
+R51,C,found,A,floor,452,586,right wing inside curve,+4.[2]9,tentative,Rotate clockwise. P.Pav. at left after rotation. Tenths could be 3
+R51,C,found,A1,strip,69,122,diagonal upper left,+4.6[3]^?,tentative,Small raised glyph follows
+R51,C,found,A1,exterior,83,138,just inside diagonal,+[3].73^[5],tentative,First digit could be 2. Small raised glyph
+R51,C,found,A1,strip,29,193,upper left bend,?,unread,Marker only
+R51,C,found,A1,exterior,101,208,above left curve,+[3].6[5],tentative,First digit could be 2
+R51,C,found,A1,exterior,57,248,left of upper arm,+[3].6[2],tentative,Underlined or merged. First digit could be 2
+R51,C,found,A1,exterior,52,286,left of upper arm below transverse line,+4.7[8],tentative,Last two digits touch
+R51,C,found,A1,exterior,79,357,in front of angled entry,+4.78,clear,Read after 45 degree anticlockwise turn
+R51,C,found,A1,exterior,145,386,below inner step,+4.7[8],tentative,Last two digits touch
+R51,C,found,A1,exterior,185,384,below right wing,+[3].[8]0,tentative,Possible 2.80
+R51,C,found,A1,exterior,231,362,right of rounded end,+3.18,clear,
+R51,C,found,A1,strip,38,400,lower left curved edge,+4.78,clear,
+R51,C,found,A1-B,strip,246,412,between houses below shared boundary,+4.40,clear,Dashed drain through first digit
+R51,C,found,A1-B,exterior,246,215,at upper shared boundary,+3.39,clear,
+R51,C,found,B,exterior,327,278,above left return,+2.44,clear,
+R51,C,found,B,exterior,442,278,above right return,+2.37,clear,
+R51,C,found,B,exterior,507,221,upper right lot corner,+2.57,clear,
+R51,C,found,B,strip,528,211,vertical strip at upper right,+3.29,clear,Rotate clockwise
+R51,C,found,B,exterior,268,364,left of left curve,+2.76,clear,
+R51,C,found,B,exterior,321,389,below left step,+4.00,clear,
+R51,C,found,B,exterior,435,390,below right step,+3.60,clear,
+R51,C,found,B,exterior,482,373,below right curve,+2.60,clear,
+R51,C,found,B,strip,509,409,lower right bend,+3.28^[5],tentative,Small raised glyph
+R51,C,found,B1,strip,583,209,vertical strip at upper left,+3.30,clear,Rotate clockwise
+R51,C,found,B1,exterior,601,221,upper left corner,+2.27,clear,
+R51,C,found,B1,exterior,886,222,upper right corner,+1.[8]0,tentative,Possible 1.60
+R51,C,found,B1,strip,908,214,vertical strip at upper right,+2.1[5],tentative,Rotate clockwise. Last may be 8
+R51,C,found,B1,exterior,668,297,above left half,+1.96,clear,
+R51,C,found,B1,exterior,806,306,above right half,+1.47,clear,
+R51,C,found,B1,exterior,607,364,next to left curve,+2.69,clear,
+R51,C,found,B1,exterior,732,388,below middle,?,unread,No clear digits attached
+R51,C,found,B1,exterior,860,361,next to right curve,+2.22,clear,
+R51,C,found,B1,strip,578,408,lower left bend,+3.18^[5],tentative,Small raised glyph
+R51,C,found,B1,strip,732,413,lower middle,+2.69,clear,
+R51,C,found,B1,strip,891,408,lower right bend,+2.22,clear,
+R51,C,found,A,strip,231,480,above left boundary,+4.14,clear,
+R51,C,found,A,free text,246,505,just below upper left corner,+2.66,clear,No quartered circle visible beside this text
+R51,C,found,A,exterior,300,505,above left arm,+3.70,clear,
+R51,C,found,A,strip,504,487,upper right bend,+3.29^[5],tentative,Small raised glyph
+R51,C,found,A,exterior,480,515,inside upper right bend,+3.30,clear,
+R51,C,found,A,exterior,295,583,below left arm,?,unread,No clear digits attached
+R51,C,found,A,exterior,373,615,inside L beside rectangle,+2.47,clear,
+R51,C,found,A,exterior,484,613,to right of upper steps,+[3].[1]5,tentative,First digit could be 2 and middle could be 8
+R51,C,found,A,exterior,474,653,to right of lower steps,+2.[2]8,tentative,
+R51,C,found,A,exterior,413,665,below lower left steps,?,unread,No clear digits attached
+R51,C,found,A,exterior,242,699,lower left corner,+2.94,clear,
+R51,C,found,A,exterior,483,713,lower right corner,+2.[2]7,tentative,Tenths could be 3
+R51,C,found,A,strip,499,719,vertical strip at lower right,+2.[1]0,tentative,Rotate clockwise. Possible 2.30
+R51,C,found,main,sewer bottom,541,448,central open circle,+1.28,clear,fondo fogn. Numerals above and right at 565 439
+R51,C,found,main,sewer bottom,929,449,right open circle,+?,unread,Number cut at image edge
+R51,C,found,main,sewer bottom,260,438,above dashed horizontal line at left,+?,unread,fondo fognatura followed by cross or plus
+R51,C,found,main,diameter,343,440,dashed horizontal left,0.50,clear,Diameter symbol
+R51,C,found,main,diameter,718,442,dashed horizontal right,0.50,clear,Diameter symbol
+R51,C,found,branch,diameter,535,381,central vertical above open circle,0.30,clear,Diameter symbol
+R51,C,found,branch,diameter,530,544,central vertical below open circle,0.30,clear,Diameter symbol
+R51,C,found,branch,diameter,920,381,right vertical above open circle,0.30,clear,Diameter symbol
+A25,C,found,sheet,number,775,32,upper right,29,clear,Large title numeral
+A25,C,found,sheet,scale,565,532,bottom centre,1:200,clear,Scala
+A25,C,found,upper left,floor candidate,200,263,inside lower wall,+?.[4]9,tentative,First digit runs into circle and wall. Possibly 5.49
+A25,C,found,upper middle,floor candidate,332,264,inside lower wall,+[5].1[9],tentative,Tentative 5.19 or 5.17. Numerals on wall
+A25,C,found,upper right,floor candidate,459,262,inside lower wall,+[4].7[9],tentative,Possible 4.72. Circle and wall overlap
+A25,C,found,detached right,floor candidate,672,229,inside lower wall,+?.[1]4,tentative,First digit obscured
+A25,C,found,lower left,floor candidate,161,445,inside upper wall,?.[8][1],tentative,Sign and first digit obscured
+A25,C,found,lower right,floor candidate,528,400,inside upper wall,+?.??,unread,Digits run into wall
+A25,C,found,upper left,exterior,110,119,top left,+4.0[3],tentative,Final may be 1
+A25,C,found,upper left-middle,exterior,254,128,top at shared boundary,+3.[8]1,tentative,Middle digit might be 2
+A25,C,found,upper middle-right,exterior,393,138,top at shared boundary,+3.6[5],tentative,
+A25,C,found,upper right,exterior,472,144,top right,+[3].??,tentative,Two merged digits
+A25,C,found,upper right,strip,494,138,diagonal at top right,?,unread,Marker only
+A25,C,found,upper left,exterior,156,210,above left corner of house,+4.[3]0,tentative,
+A25,C,found,upper right,exterior,505,205,above right end of house,+[3].[3]7^?,tentative,Crossed by line
+A25,C,found,upper left,exterior,141,253,left of house,+4.4[8],tentative,
+A25,C,found,upper left,exterior,253,261,right of house,+4.1[6],tentative,
+A25,C,found,upper middle,exterior,279,262,left of house,+4.??,tentative,
+A25,C,found,upper middle,exterior,395,258,right of house,+[4].??,tentative,Digits intersect drain
+A25,C,found,upper right,exterior,413,254,left of house,+[3].[1]3,tentative,
+A25,C,found,upper right,exterior,517,250,right of house,+[3].4[3],tentative,
+A25,C,found,upper left,exterior,200,283,between front steps,+4.1[6],tentative,
+A25,C,found,upper middle,exterior,331,284,between front steps,+4.[6]8,tentative,Open curved middle stroke
+A25,C,found,upper right,exterior,461,283,between front steps,+[3].[8]6,tentative,
+A25,C,found,upper left,strip,139,305,lower left bend,+5.3[9],tentative,Last stroke clipped or joined
+A25,C,found,upper left-middle,strip,264,306,lower shared boundary,+4.09,tentative,
+A25,C,found,upper middle-right,strip,403,303,lower shared boundary,+4.[4]9,tentative,Middle digit could be 6
+A25,C,found,upper right,strip,558,298,lower right bend,+4.0[7],tentative,
+A25,C,found,detached right,strip,553,166,diagonal left,?,unread,Marker only
+A25,C,found,detached right,exterior,569,166,upper left,+[3].1[2],tentative,
+A25,C,found,detached right,exterior,672,119,top corner,+[3].[3]?,tentative,
+A25,C,found,detached right,exterior,727,194,right end,+[3].30,tentative,
+A25,C,found,detached right,strip,771,202,far right corner,?,unread,Marker only
+A25,C,found,detached right,exterior,616,257,left end,+?.??,unread,Drain and steps overlap
+A25,C,found,detached right,strip,614,298,lower corner,+[4].[0]4,tentative,Rotate clockwise
+A25,C,found,lower left,strip,47,505,diagonal at far left,+5.4[8],tentative,Rotate clockwise
+A25,C,found,lower left,exterior,62,508,left corner,+[6].[1]4,tentative,Rotate clockwise
+A25,C,found,lower left,strip,207,369,upper right bend,+4.[8][4],tentative,Rotate clockwise
+A25,C,found,lower left,exterior,206,384,inside upper right bend,+4.[8]?,tentative,Possible raised final glyph
+A25,C,found,lower left,exterior,124,495,left end of house,?,unread,Marker only
+A25,C,found,lower left,exterior,224,428,right end of house,+4.7[8],tentative,Rotate clockwise
+A25,C,found,lower left,exterior,149,584,bottom corner,+[6].0[6],tentative,First could be 5
+A25,C,found,lower left,exterior,273,528,right lower corner,+4.[1]7,tentative,Rotate clockwise
+A25,C,found,lower left,strip,287,528,right lower edge,+4.6[5],tentative,Rotated digits
+A25,C,found,lower right,strip,428,357,left end of top edge,+4.4[3],tentative,On dashed route
+A25,C,found,lower right,exterior,441,375,upper left corner,+4.[3]7,tentative,Middle digit could be 1
+A25,C,found,lower right,exterior,579,374,upper right bend,+3.[8]4,tentative,
+A25,C,found,lower right,strip,591,364,outside upper right bend,?,unread,Rotated symbols
+A25,C,found,lower right,exterior,473,422,left end of house,?,unread,No clear digits attached
+A25,C,found,lower right,exterior,593,419,right end of house,?,unread,No clear digits attached
+A25,C,found,lower right,exterior,494,498,bottom corner,+4.0[7],tentative,Rotate clockwise
+A25,C,found,lower right,exterior,607,445,inside right lower corner,+3.[8]5,tentative,Rotate clockwise
+A25,C,found,lower right,strip,629,448,outside right lower corner,+3.76,tentative,Rotated digits
+A25,C,found,main,sewer bottom,173,354,left above curved branch,+3.3[5],tentative,fondo fognatura. Text location
+A25,C,found,main,sewer bottom,305,352,above left bend,+[3].0[0],tentative,fondo fognatura. Text location
+A25,C,found,main,sewer candidate,491,349,tick above lower right house,+[2].6[2],tentative,Above dashed route with vertical tick. No quartered circle
+A25,C,found,main,sewer bottom,615,358,open circle near right,+1.9[9],tentative,fondo fognatura. Possible 1.90
+A25,C,found,main,diameter,398,354,dashed horizontal centre,100,clear,Diameter symbol. Decimal point unresolved
+A25,C,found,main,diameter,712,350,dashed horizontal right,100,clear,Diameter symbol. Decimal point unresolved
+A25,C,found,branch,diameter,588,303,diagonal above open circle,0.[3]0,tentative,Diameter symbol
+A25,C,found,branch,diameter,644,430,diagonal below open circle,0.30,clear,Diameter symbol
+A25,C,found,branch,diameter,475,385,vertical beside lower right house,0.15,tentative,Diameter symbol
+A25,C,found,branch,diameter,205,213,dotted route above left house,0.1[5],tentative,Diameter symbol. Last could be 9
+A25,C,found,branch,diameter,288,212,dotted route above middle house left,0.20,tentative,Diameter symbol
+A25,C,found,branch,diameter,383,211,dotted route above middle house right,0.20,tentative,Diameter symbol
+A25,C,found,branch,diameter,451,210,dotted route above right house,0.[3]0,tentative,Diameter symbol
