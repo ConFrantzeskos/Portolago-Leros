@@ -56,6 +56,20 @@ studies = [
 'Two brass catches release the lid. Hot food below, lemon and bread above. The empty carrier comes back up the same street at breakfast.')
 ]
 
+# The light at each address belongs only to the imagined summer.
+lighting = {
+ 'flats': 'Let the blind cut the low sun across the landing. At night a shaded stair light catches the inside wall. Leave the bedroom windows dark.',
+ 'villa': 'Bounce the morning sky off the pale window reveal. After sunset, pull a low opal light over the bowl. Check the glass for a second, reflected bulb.',
+ 'hospital': 'Keep the bench under the canopy. Light the wall behind it gently so two faces can be seen. Keep the luminous source out of view from the beds.',
+ 'school': 'Late in the day, send light down from inside the arcade. Keep the beat in the moving shadows of the dancers. Leave the trees beyond in darkness.',
+ 'square': 'At dusk, give the tables little pools of light. A soft wash behind the columns picks up the curve of the arcade. From the ferry we see people in the gaps.',
+ 'church': 'Keep the last sliver of sun on the bell opening. After it goes, a shielded light under the porch finds the step. Leave the repaired wall in shadow.',
+ 'cinema': 'The foyer warms as it dims. Light on the risers and the turn of the rail stays steady. Check for glare from the top seat and the doorway.',
+ 'market': 'Lay a broad ivory light across the clock. The return wall is warmer and a stop darker. Below it the candles catch a cheek, a wet glass and the edge of a plate.',
+ 'street': 'One shop lights a blue dress from the side. The next has just shut. Hide a small downlight in the canopy where the chair opens. Keep it off the glass.',
+ 'hotel': 'Let the serving hatch cast a rectangle across the paving. The brass catches flash as the carrier turns. Shield the quay lights on the water side.',
+}
+assert set(lighting) == {row[0] for row in studies}
 parts=[]
 for i,(key,building,photo,hour,where,title,action,repair,object_note) in enumerate(studies,1):
     assert building in sites
@@ -81,6 +95,7 @@ for i,(key,building,photo,hour,where,title,action,repair,object_note) in enumera
 <p class="action">{escape(action)}</p>
 <div class="detail"><h3>The place</h3><p>{escape(repair)}</p></div>
 <div class="detail"><h3>New work</h3><p>{escape(object_note)}</p></div>
+<div class="detail"><h3>Light</h3><p>{escape(lighting[key])}</p></div>
 <a class="reference" href="{path}" target="_blank" rel="noopener">
 <img src="{path}" alt="{escape(caption)}">
 <div><h3>{label} ↗</h3><p>{escape(source)}</p></div></a>

@@ -51,4 +51,5 @@ addEventListener('keydown',e => {
 if ('scrollRestoration' in history) history.scrollRestoration='manual'
 addEventListener('hashchange',load)
 load()
-addEventListener('load',()=>scrollTo(0,0),{once:true})
+// The first fragment jump can land after load when fonts finish late.
+addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,0))),{once:true})

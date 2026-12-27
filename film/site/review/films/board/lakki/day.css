@@ -45,10 +45,11 @@ footer a{font:18px/1.35 Sign,system-ui,sans-serif;color:var(--rust)}
 @page{size:A4 landscape;margin:10mm}
 @media print{
  body{width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- article,article[hidden]{display:grid!important;grid-template-columns:1.24fr 1fr;gap:8mm;break-after:page;break-inside:avoid}
+ article,article[hidden]{display:grid!important;grid-template-columns:1.03fr 1fr;gap:8mm;break-after:page;break-inside:avoid}
  article:last-child{break-after:auto}
  header,nav,footer,.heading,#hours,.caption a{display:none!important}
- .print{position:static}.words{margin:0}.detail{display:block}.action{font-size:15pt}.detail p{font-size:12pt}
+ .print{position:static}.words{margin:0;padding:0}.detail{display:block;padding:9px 0}.action{font-size:13.5pt;line-height:1.22;margin-bottom:12px}.detail p{font-size:11.5pt;line-height:1.22}
+ h2{font-size:29pt;margin:9px 0 12px}.reference{padding-top:8px}.reference p{font-size:10pt;line-height:1.22}
  .detail h3{margin-bottom:4px}
  .print:before{content:"Lakki, August 2040";display:block;font:22pt var(--serif);margin:0 0 10px}
 }

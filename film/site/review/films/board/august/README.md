@@ -6,6 +6,8 @@
 
 At ten past ten in the morning, in 1939, somebody has bought four lemons. At ten past nine, a lifetime later, two people have finished a plate of olives. A little oil and a cut lemon are left in it. Both times the long hand of the clock points to the same place.
 
+[How the lights come on](../lighting.md) · The dial from across the bay, the cheek across the table and the last light at the ferry.
+
 ## Thirty-eight seconds of the last summer
 
 **00–07** · Start with a chair being put down. We know the sound from [the first coffee](../thursday/README.md). Pass under the low ceiling. Let the clock clear the lip of the ring in its own time. The first thing we hear in the courtyard is a whole room laughing, too far away to catch the joke.

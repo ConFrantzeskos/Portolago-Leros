@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 200 · How the lights come on
+
+- **What** · [Lighting for all the future designs](films/board/lighting.md) and a specific light cue on [every one of the ten boards](films/board/lakki/index.html#market).
+- **Sources** · EDEKO in Thessaloniki, San Severino Marche, ERCO table trials, Historic England and the joint outdoor principles from DarkSky and the Illuminating Engineering Society. Links beside the decisions.
+- **Sheets** · Light, design, camera and page. Shield the beam on the clock, keep the working kitchen distinct from the candlelight and check the last route home as the shops go dark.
+- **Seen by** · Codex on the references, the same chair and ten pages at six widths from 320 to 1440. Changed the print spacing, confirmed ten sheets, one per address. A second reader checked the tower lighting independently.
+- **Inferred** · Colour, dimming and action for the imagined summer. All historical lighting stays as before.
+- **Needs** · A controlled trial in the model. Check the shadows at seated height, read both dials, inspect spill from the water. No clearance for construction or release.
+
 ## 199 · A stranger in the audience
 
 - **What** · [Twenty-five introductions for Antigravity](where/stranger.md) across all 84 cues. One short clause in the right place can carry several minutes.

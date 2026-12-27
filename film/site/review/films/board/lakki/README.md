@@ -4,6 +4,10 @@
 
 These are original proposals for ten ordinary places, from the first strip of shade across a window to the ferry at night. Use the arrows or choose an hour. The link under each drawing opens the vector file. Print the page for all ten. The references come from the [archive](../../../../archive/list.csv) and the [hospital section](../../../drawings/README.md). Each place belongs to the [site inventory](../../../../places.json). The people, uses, repairs and objects in this day are imagined. The designs would need measured drawings, site access and trials before fabrication.
 
+## Light at every address
+
+[Lighting for the last act](../lighting.md) follows the clock from the far shore to a table. Every sheet now has its own cue for daylight, night or the change between them. Keep the source, where it falls and what stops it in view when we take the design into the model.
+
 ## What carries into the cut
 
 A rattle on a breakfast dish returns when a spoon touches the carrier at the quay. The fan at the church opens along the same radii as the lamps in the court. At the cinema the low light and the rail lead the eye downhill. On Via Querini the shopkeeper is looking at somebody we have yet to see. The last act can use these connections without a voice naming the objects.
