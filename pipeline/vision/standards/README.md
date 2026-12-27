@@ -58,6 +58,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 | [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
 | [lighting.md](lighting.md) | what the light is for: a plan for every scene, inside and out, by day and after dark | every picture names its plan |
+| [future-light.md](future-light.md) | the lights of the future Lakki: real fittings, real fixings, proof of the throw. By Codex | `check_fittings.py` on its branch |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |
 | [land.md](land.md) | grid, heights, hills, shore, quay, water | |
 | [nature.md](nature.md) | trees and their ages, marsh, scrub, litter, wind | |

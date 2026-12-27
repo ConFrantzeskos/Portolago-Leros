@@ -91,7 +91,7 @@ No street has all its windows lit. Beside a lit one, two are dark. Nobody lights
 6. Nothing is lit. The butcher at the west gate may have one lamp in the depth of his shop.
 7. The hall behind the stalls falls away by two to three stops, and so do the shops along the outer wall.
 
-**The future, a night in August, 21.10.** The design is Codex's: [How the lights come on in Lakki](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/lighting.md) and the [three hours from one chair](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/README.md). In short:
+**The future, a night in August, 21.10.** The design is Codex's: [How the lights come on in Lakki](../../../film/site/review/films/board/lighting.md) and the [three hours from one chair](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/films/board/README.md). In short:
 1. The last blue has just gone.
 2. The eye lands on the table opposite, and on the clock only when one looks for it.
 3. Flame and a small warm lamp on the cloth, 2200 to 2400 K, within reach of the diners and no further.
@@ -101,6 +101,8 @@ No street has all its windows lit. Beside a lit one, two are dark. Nobody lights
 7. Dark: two bays behind the palms, the joints between the shops, the sea.
 
 ## The future in general
+
+**[future-light.md](future-light.md), by Codex, is the full sheet for this half:** the three distances, the record for each circuit, the test of the throw, and what holds a shot. It is stricter than this page, and where the two differ, it counts. In short:
 
 - The fabric is lit from what is new and can be taken away. No cable is cut into old plaster.
 - Warm, low, shielded. Nothing shines into a bedroom, on to the sea or into the sky.
