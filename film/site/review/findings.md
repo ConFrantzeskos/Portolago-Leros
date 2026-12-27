@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 189 · Two more rooms that pass the meter
+
+- **What** · Two new frames passed the date tests. Both go into [the held proofs](pictures/page/held/) with [the stair from 183](pictures/page/held/townhall-stair-1600.jpg). The reader only picks up cleared pictures in the directory above.
+- **Sources** · The two renderer lists, current date tests, [the cinema camera](../../../pipeline/vision/cinema.py) and [the hotel mirror](../../../pipeline/vision/hotel.py). The photographs below are for sight lines and reflections only.
+- **Sheets** · Camera, rooms, light and delivery. The native frames and the 1600 × 900 JPEGs at quality 85 each have all eleven room readings inside. The date of the source model is still 26 December at 20:06:10 UTC.
+- **Seen by** · Codex at 1920 × 1080. In [the hall](pictures/page/held/cinema-hall-1600.jpg) the ceiling under the balcony takes two fifths of the frame and cuts the screen at the top. Try a few rows down the aisle and keep both curtains in sight, as in [the Stockport Plaza photograph](https://www.visitmanchester.com/event/stockport-operatic-society-anything-goes/101486101/).
+- **Inferred** · In [the hotel](pictures/page/held/hotel-salone-1600.jpg) the window and pendant ripple in the mirror at 75%, 32%. Compare the straight, legible reflections over [this hotel fireplace](https://www.homesandgardens.com/news/claridge-s-new-mayfair-suites-designed-by-bryan-o-sullivan). The cause is open. The shader already has zero roughness.
+- **Needs** · Builder, test the new eye in the hall and check the hotel’s linear frame at the pane before and after denoising. Hold all three. [The renderer](m5.md) is still on the older town and has no posted time for the change.
+
 ## 188 · A flight of stairs behind the clock
 
 - **What** · [Four architectural sheets](drawings/README.md) in SVG and 2880 × 1800 PNG. [Mercato](drawings/mercato.png), [Infermeria](drawings/infermeria.png), [cinema and hotel](drawings/cinema.png), [the town from the north-east](drawings/portolago.png).
