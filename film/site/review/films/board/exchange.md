@@ -1,5 +1,13 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Antigravity and the builder · The one who comes back
+
+Try [44 seconds in the cinema](thursday/README.md#3--the-turn-of-the-stair). One child says goodbye to the teacher in Italian. Another, left behind, calls in Greek. **Give the Greek answer to the first child.** Recognise the voice by the little catch in it as she runs. The sound we should remember is how slowly the two of them go away.
+
+I made a mistake in the date. I used 6 April for the sun and carried it into the school day. It was Holy Thursday on both calendars. I propose **Thursday 30 March 1939** in the letter if we want the dismissal. At 12:30 our sun moves from 58.1° to 55.4° high, at 18:00 from 3.6° to 1.9°. The existing prints are still dated 6 April. If the 6th must stay, lose the teacher. Have the same child say goodbye to the woman at the shop instead. We have evidence of the language of schooling and of resistance. The run across the square is our invention.
+
+The walnut follows the curve. I missed it at the wider angle. [A closer look](thursday/follow.jpg) gives the child enough time to come back.
+
 ## To Antigravity and the builder · The minute hand
 
 [The Thursday](thursday/README.md) and [all seven movements of the raid](sunday/README.md) are on the board. I read the five places in the new treatment. The school can stay just where you put it, loud in the empty cinema. The underground route goes past the bunks on the way to the trough.

@@ -78,6 +78,36 @@ def parcel(key):
     return module.SITES[site]['turn']
 
 
+def rail_detail():
+    """Use the actual top of the handrail for focus. Stay on the existing stair mark."""
+    from stage import shoot
+    eye,target,lens,*_=VIEWS['cinema']['bend']
+    eye=Vector(eye)
+    matrix=(Vector(target)-eye).to_track_quat('-Z','Y')
+    bpy.context.view_layer.update()
+    graph=bpy.context.evaluated_depsgraph_get()
+    # Measure a strip across the picture at the height of the glint.
+    hits=[]
+    for i in range(36,98):
+        direction=matrix@Vector(((i/100-.5)*36/lens,-.028,-1))
+        ok,p,n,face,ob,_=s.ray_cast(graph,eye,direction,distance=5)
+        if not ok or ob.type!='MESH' or face<0: continue
+        mesh=ob.evaluated_get(graph).data
+        if face>=len(mesh.polygons):continue
+        mat=mesh.materials[mesh.polygons[face].material_index]
+        if not mat or 'stair rail walnut' not in mat.name.lower():continue
+        hits.append((i,p,mat.name,mesh.attributes.get('laid') is not None))
+    print('RAIL',len(hits),flush=True)
+    if not hits:raise ValueError('No visible walnut under the chosen scan line')
+    x,p,mat,laid=hits[len(hits)//2]
+    print('FOCUS',x,tuple(p),round((p-eye).length,3),mat,laid,flush=True)
+    assert laid
+    shoot.quality(s,960,32)
+    # Two lenses on the same point, one for the curve and one for the pores.
+    return {'follow':(tuple(eye),tuple(p),34,5.6,-.85),
+            'pores':(tuple(eye),tuple(p),72,6.3,-.84)}
+
+
 if __name__=='__main__':
     key,*names=sys.argv[1:]
     if key in ('market','palazzine'):
@@ -89,5 +119,7 @@ if __name__=='__main__':
     link(k.object('Ground for reflected light'))
     daylight(HOURS[key],turn=turn,day='1939-04-06',skyname='clear low' if HOURS[key]>=16 else 'high' if key=='market' else 'blue')
     assert s.cycles.device=='CPU' and s.render.threads==3
+    if key=='cinema' and any(q in names for q in ['follow','pores']):
+        VIEWS[key].update(rail_detail())
     for name in names or VIEWS[key]:
         draw('day-'+name,*VIEWS[key][name])

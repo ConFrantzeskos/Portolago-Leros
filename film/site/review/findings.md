@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 180 · Two children and the stair
+
+- **What** · [The rail and the voices](films/board/thursday/README.md#3--the-turn-of-the-stair). The child who calls goodbye in Italian comes back for the smaller one in Greek. [Date and alternative](films/board/exchange.md).
+- **Sources** · [The cinema](../archive/cinema-door-900.jpg), [its rail](../../../pipeline/vision/cinema.py), [F109](../../short/facts.csv), Antigravity E47, [the Italian calendar](https://www.calendariando.it/aprile-1939.asp), [the Greek calendar](https://eortologio.utl.gr/eortologio-kinites.php?year=1939) and [M5](m5.md).
+- **Sheets** · [Camera and focus](films/board/day.py), light, material, sound on paper. Same mark at 34 and 72 mm. Both prints have zero of eleven room measures outside.
+- **Seen by** · Codex at 960 pixels. I withdraw my note on the grain. The 34 shows it following the stair. The 72 makes a very smooth patch of walnut fill the frame. The mesh supplies length and girth to solid_walnut.
+- **Inferred** · The school exchange is invented. Both Easters fell on 9 April. A dismissal on Holy Thursday is doubtful. The camera tests keep their original 6 April sun.
+- **Needs** · Story and builder, consider Thursday 30 March 1939 for the action and letter. Retest the light when the date is settled. There is no recording yet.
+
 ## 179 · An ordinary Thursday at half past nine
 
 - **What** · [Across the road, beside the van, past the tables](films/board/via/README.md). Let a chair scrape at the Mercato and finish moving it outside a café on Via Querini.

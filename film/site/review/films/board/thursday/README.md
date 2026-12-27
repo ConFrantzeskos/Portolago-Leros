@@ -40,7 +40,15 @@ Remember this gap between columns. Just here, one summer evening in a possible f
 
 **01:56–02:40 · Cinema Roma · 12:30 · 32 mm at 2.80 m on the building sheet**
 
-Someone has let school out. The footfalls are loud enough in the square to hear inside the deserted foyer. Climb at the speed of a palm sliding along the walnut. The little line of white races us up the rail. Stop halfway. From up here it is possible to hear one last child running hard to catch the others. Remember the roof above this stair for the summer when the audience will have stars instead.
+**01:56** · A child's voice at the open door, already on the run. *«Arrivederci, maestra!»* A clatter of soles on stone passes the cinema and dies away. We stay inside, climbing at the speed of a hand sliding along the rail.
+
+![Staircase and the grain following the handrail towards the landing](follow.jpg)
+
+**02:09** · Stop halfway up. A smaller pair of feet, very fast. *«Περίμενέ με!»* Wait for me. A moment later, coming back the other way, we recognise the first child's voice. *«Έλα!»* The two sets of footsteps go away together, considerably slower than either of them came.
+
+**02:24** · The little line of white runs on up the walnut. Give the intact ceiling four seconds at the top. We will know where to look the summer the audience has stars instead.
+
+*Try the same two pairs of steps outside the market in [the summer to come](../august/README.md). The walkers slow down for each other before the first chair is moved.*
 
 ## 4 · The next word
 
@@ -67,6 +75,8 @@ When the hospital goes underground in the war, come back to exactly this height.
 ### The pictures on the cutting table
 
 - The old [street](../../../../archive/querini-900.jpg), [market](../../../../archive/market-1936-900.jpg), [plan](../../../../archive/market-plan-900.jpg), [cinema](../../../../archive/cinema-door-900.jpg) and [flats](../../../../archive/flats-900.jpg) fix the places. The events, sound and movements are stage directions. Only the camera positions have been tested. No people or sound are in the studies.
-- The sunlight test uses 6 April 1939 so the cinema can be open throughout the same day. The sun direction follows the solar hour. The nearest available high sky was photographed lower than the sun at market time and noon. Revisit the noon light before filming. At 18:00 the hospital entrance reflects cool daylight across the floor. Keep it.
+- The sunlight test uses 6 April 1939. For the action I propose **Thursday 30 March 1939**. The 6th was [Holy Thursday](https://www.calendariando.it/aprile-1939.asp) and [Greek Easter also fell on 9 April](https://eortologio.utl.gr/eortologio-kinites.php?year=1939). We have no school register for either day. The lines above are written for the scene. [F109](../../../../../short/facts.csv) concerns teaching and recollection. It does not tell us what any one child spoke in the square. Retest on the chosen date. The sun direction follows the solar hour. The nearest available high sky was photographed lower than the sun at market time and noon. Revisit the noon light before filming. At 18:00 the hospital entrance reflects cool daylight across the floor. Keep it.
 - [Cameras and sets](../day.py) · [Interior printing and measurements](../print_day.py). In the market load the court planting from the town as well as the building. The stall coordinates follow the camera sheet, 316 mm below the building origin and turned another 6.56 degrees. A first test using the building origin left the scales in midair. I discarded it. Twelve tops, two false supports removed and 446 objects in this pass.
-- The old street angle is a pointer to the sweep only. It lacks the surroundings. The camera over the saucers clips the cup. The high glance still lacks the outside street. The [new view at 20 mm](../august/README.md) has the real buildings, the true palm positions and the same clock as the future. The moving reflection, proper grain in the rail, movement of the balance and the climb through the trees still need tests. No legible text from the provisional letter should reach the film.
+- The old street angle is a pointer to the sweep only. It lacks the surroundings. The camera over the saucers clips the cup. The high glance still lacks the outside street. The [new view at 20 mm](../august/README.md) has the real buildings, the true palm positions and the same clock as the future. The moving reflection, movement of the balance and the climb through the trees still need tests.
+- **A correction to the rail.** The grain is there. From the original step, 19 rays meet the walnut on one scan across the picture. At 0.977 m the 34 mm lens at f/5.6 shows both the line of light and the wood turning under it. [The 72 mm test](pores.jpg) gives away the smoothness of the surface. Use the 34. Both pass all eleven room measures. The [builder](../../../../../../pipeline/vision/cinema.py) lays out distance along the rail and around its section for `solid_walnut`. No timber patch needed.
+- Keep the wide letter study. There is now [a hand for the text](../../../../../../pipeline/vision/lettera.py). Wait to bring it close until the date and the mention of evening agree with the afternoon we choose.
