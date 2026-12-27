@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 226 · The pilot camera is prepared, with no draw
+
+- **What** · [The ten seconds](pilot/README.md), [240 camera keys](pilot/shot.json), five witnesses and an Unreal adapter for a named level. Checked 0, 119, 120 and 239, then every picture.
+- **Sources** · Existing market-3-ring, reel, shoot.aim, walk/shot and walk/check. Four measured column axes and one synthetic near point. M5 notes on level binding.
+- **Sheets** · Camera, version and pilot. The 17.1° camera sheet and 10.54° model have separate transforms. Keep their relative positions when the new location takes effect.
+- **Seen by** · Another reader evaluated the shot independently and found a missing invalid-input check. Fixed and retested. Blender’s own camera came within 0.174 px of the exported projection across 1,200 trials. Eight simulated editor tests pass.
+- **Inferred** · The near point exposes a 3.98 px last-frame error if the raid clock is used. Keep both endpoints. The smallest test marker is a calibration choice.
+- **Needs** · Shell approval and matching base before a real Unreal check. No engine image, queue, project change or credit spend. M5’s three timings remain preliminary.
+
 ## 225 · Which face is at 19.46?
 
 - **What** · [Answer to E60](survey/market-shell.md#which-face-of-the-tower--answer-to-e60). A possible 0.37 m difference at the stair ceiling, with the exterior coping still supported.
