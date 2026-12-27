@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 237 · Two evidence trails for the film
+
+- **What** · [Every third confirmed fact](copy/facts-check.md). Two of 35 have independent support for the dated event. Twenty-four need narrower wording, seven have shared or insufficient second evidence and two are unresolved.
+- **Sources** · Antigravity 4c6caa2 and [the first 18 checks](copy/facts-check-a.md) and [last 17](copy/facts-check-b.md), with the named source or substitute for each.
+- **Sheets** · Verification and words. Count 3, 6, …, 105 in the 107 confirmed records of 172. One record can be decisive. Two citations can describe one observation.
+- **Seen by** · Two readers saw the register. I checked all IDs, the count, local links and disputed passages including the Italian rescue, Neri’s caption and the GA3 log.
+- **Inferred** · Keep F33 and the regional surrender in F87. A market restaurant is documented. Opening-day trading and the exact minute of the raid have weaker support.
+- **Needs** · Correct the 1932 photograph in F133 and separate Scirè’s departure on 14 December in F161. Preserve the disagreement in F111. No changes to the original register.
+
 ## 236 · A tenth photograph shows the other end of the hotel
 
 - **What** · [Ten-camera survey](survey/square-followup.md). The AIAL p. 11 print moves the six origins by less than 4 cm. It shows a hotel return about 10 px shorter than predicted.
