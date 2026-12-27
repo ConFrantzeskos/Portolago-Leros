@@ -1,5 +1,5 @@
 """The market in its street, noon and evening. Local model coordinates.
-Use Blender Python august.py after arch. Output is under work/tower.
+Use Blender Python august.py --fine nine noon-nine, or august.py spring.
 """
 from stage import (root, s, Matrix, Vector, np, bpy, shoot, daylight, draw, sys, lamp)
 import moves, future, mercato
@@ -32,12 +32,31 @@ for o in group.all_objects:
     print('ITEM',o.name,' '.join(f'{n:.2f}' for n in [*a,*b]),o.hide_render, [m.name for m in o.data.materials if m][:5])
 for o in s.objects:
     if o.type=='LIGHT' and not o.name.startswith('Sun'): o.hide_render=True
+mark=((8.01,8.12,1.30),(-.07,.22,3.56),20,4)
+palms=[o for o in s.objects if ' of the court' in o.name and o.name.startswith('Palm ')]
+for palm in palms:
+    print('ROOT',palm.name,tuple(round(q,4) for q in palm.matrix_world.translation),flush=True)
+if 'spring' in sys.argv:
+    shoot.quality(s,832,24)
+    assert s.cycles.device=='CPU' and s.render.threads==3
+    stock=mercato.stock(s,local@Matrix(moves.PLACES['market']))
+    print('MORNING',len(stock.objects),len(palms),flush=True)
+    daylight(10+1/6,turn=degrees(atan2(market[1][0],market[0][0])),day='1939-04-06',skyname='high')
+    bpy.context.view_layer.update()
+    draw('day-spring',*mark,-.25,0,True)
+    sys.exit()
 before={o.name:(o.hide_render,o.hide_viewport) for o in s.objects}
 era=future.market()
 assert future.market()==era
 future.show(False)
 assert era.hide_render and all(t==(s.objects[k].hide_render,s.objects[k].hide_viewport) for k,t in before.items())
 future.show(True)
+for i in range(2):
+    young=next(o for o in palms if o.name.startswith(f'Palm {i+1} '))
+    older=next(o for o in era.objects if o.name.startswith(f'Two palms • mature {i}'))
+    err=(older.matrix_world.translation.xy-young.matrix_world.translation.xy).length
+    assert err<.001
+    print('DRIFT',i+1,round(err,5),flush=True)
 print('LIGHTS',sum(o.type=='LIGHT' for o in era.objects),'MODELS',len(era.objects),flush=True)
 if '--fine' in sys.argv:
     sys.argv.remove('--fine')
@@ -48,10 +67,10 @@ assert s.cycles.device=='CPU' and s.render.threads==3
 daylight(19+44/60,turn=degrees(atan2(market[1][0],market[0][0])),day='2026-08-06',skyname='dusk',sun=0)
 n=s.world.node_tree.nodes
 n['Background'].inputs[1].default_value*=.053
-n['Tint'].inputs[7].default_value=(.206,.473,1.,1.)
+n['Tint'].inputs[7].default_value=(.218,.476,.952,1.)
 n['Shade'].inputs['Saturation'].default_value=.88
 n['Seen'].inputs['Saturation'].default_value=1.
-n['Seen'].inputs['Value'].default_value=.735
+n['Seen'].inputs['Value'].default_value=.70
 for o in group.all_objects:
     if 'Court • terrazzo paving' in o.name:
         mat=o.active_material.copy()
@@ -165,8 +184,7 @@ street()
 
 s.render.use_persistent_data=True
 views={
- 'nine':((8.01,8.12,1.30),(-.07,.22,3.56),20,4,-1.51),
- 'clock':((8.01,8.12,1.30),(-.07,.22,3.56),20,4,-1.51),
+ 'nine':(*mark,-1.51),
  'minutes':((7.71,7.93,1.26),(-.65,-.2,3.12),21,3.4,-1.59),
  'window':((7.84,8.37,1.38),(-.85,.32,3.22),20,4,-1.55),
  'turn':((-8.19,8.15,1.47),(.82,.23,3.32),20,4,-1.53),

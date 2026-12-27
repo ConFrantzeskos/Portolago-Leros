@@ -554,7 +554,13 @@ def market(matrix=None, enabled=True, palms=True):
         put(data,*point)
     rng=random.Random(1322)
     if palms:
-        for j,(x,y,tall) in enumerate([(.94,-.10,10.55),(2.80,-2.09,11.82)]):
+        # Grow each palm on the surveyed root. The isolated parcel does not include the garden.
+        roots=[(.955,-.0069,10.55),(3.0838,-1.8672,11.82)]
+        for j,(x,y,tall) in enumerate(roots):
+            original=next((ob for ob in bpy.context.scene.objects
+                           if ob.name.startswith(f'Palm {j+1} of the court')),None)
+            if original is not None:
+                x,y,_=base.inverted()@original.matrix_world.translation
             put(palm.make(tall,seed=11+j,crown=1.18,name='Two palms • mature '+str(j)),x,y,-.05)
     p=palette()
     for name,strength in [('light',.078),('glow',1.85)]:
@@ -653,7 +659,7 @@ def market(matrix=None, enabled=True, palms=True):
                 put(suppers[(i+j)%3],*place(j*.162,.012,.762),a=turn+rng.uniform(-.18,.18))
         if i%3!=1:
             put(glass,*place(.012,-.226,.762))
-            source(place(.012,-.226,.99),.42,.07,(1.,.59,.275))
+            source(place(.012,-.226,1.025),.29,.112,(1.,.59,.275))
         put(wine[i%3],*place(.026,.227,.762))
     for a in (.596,1.11,2.43,2.81,3.44,3.91,4.55,5.24,5.93):
         put(suppers[int(a*10)%3],*polar(a,4.664,1.085),a=a+pi/2)
@@ -662,7 +668,7 @@ def market(matrix=None, enabled=True, palms=True):
     for j in range(24):
         a=(j+.5)*pi/12
         if j%12 in (0,11):continue
-        source(polar(a,4.756,.942),.47,.25,(1.,.74,.51))
+        source(polar(a,4.756,.942),rng.uniform(.18,.45),.31,(1.,.74,.51))
     for a in (.53,1.92,2.88,3.87,4.68,5.52):
         data=bpy.data.lights.new('Light reflected from the ring','SPOT')
         data.color,data.energy,data.shadow_soft_size=(1,.568,.224),29.76,.22

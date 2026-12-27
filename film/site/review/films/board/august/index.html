@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Room for one more · Lakki in August</title>
+<title>Room for one more · The Mercato, Lakki</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:clamp(15px,4vw,60px);color:#faf8e9;background:#0b1c23;font:16px/1.48 system-ui,sans-serif}
@@ -24,23 +24,24 @@ p{font:400 clamp(18px,2.1vw,23px)/1.43 Georgia,serif;max-width:36em;margin:.9em 
 </style>
 <main>
 <header>
-<div><h1>Room for one more</h1><small>The Mercato, Lakki in August · A possible future</small></div>
+<div><h1>Room for one more</h1><small>The Mercato in 1939 and a possible August in Lakki</small></div>
 <nav aria-label="Time in the court">
-<button aria-pressed="false">Noon</button><button aria-pressed="true">9:10 pm</button>
+<button aria-pressed="false">1939</button><button aria-pressed="false">Noon</button><button aria-pressed="true">9:10 pm</button>
 </nav>
 </header>
 <div class="picture">
+<img src="spring.jpg" width="832" height="468" alt="The market in 1939 at ten past ten. Young palms in the circular garden, the clock tower above." aria-hidden="true">
 <img src="noon.jpg" width="832" height="468" alt="A band of sunlight on the timber tables beneath the palms, half shutters over the stalls." aria-hidden="true">
 <img src="nine.jpg" width="832" height="468" alt="The same clock tower at dusk. Two places set and the light on in a window across the street." aria-hidden="false">
 </div>
 <footer><p>Stay with the little window through the left doorway. Somewhere across the street, someone has just turned on the light.</p>
 <a href="README.md">Camera notes</a></footer>
-<small>Tap the picture or use the arrow keys to change the hour. Both views are studies from the model.</small>
+<small>Tap the picture or use the arrow keys to change the hour. All three views are studies from the model.</small>
 </main>
 <script>
 const times=[...document.querySelectorAll('button')]
 const pictures=[...document.images]
-let current=1
+let current=2
 function show(i){
   current=i
   times.forEach((b,j)=>{
@@ -49,11 +50,11 @@ function show(i){
   })
 }
 times.forEach((b,i)=>b.addEventListener('click',()=>show(i)))
-document.querySelector('.picture').addEventListener('click',()=>show(1-current))
+document.querySelector('.picture').addEventListener('click',()=>show((current+1)%times.length))
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
-  show(e.key==='ArrowLeft'?0:1)
+  show((current+(e.key==='ArrowLeft'?-1:1)+times.length)%times.length)
   if(times.includes(document.activeElement))times[current].focus()
 })
 </script>

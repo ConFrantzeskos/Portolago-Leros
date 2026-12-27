@@ -13,7 +13,7 @@ import develop,lightcheck
 
 def proof(src):
     name=src.stem.removeprefix('day-')
-    kind={'away':'high','circle':'high','weight':'shade','balance':'shade','tipping':'shade','leaf':'shade','roof':'shade'}.get(name,'room')
+    kind={'spring':'shade','away':'high','circle':'high','weight':'shade','balance':'shade','tipping':'shade','leaf':'shade','roof':'shade'}.get(name,'room')
     if name.startswith('summer-noon-'):kind='shade'
     if name=='summer-nine':kind='blue'
     if kind in ('room','shade','blue'):

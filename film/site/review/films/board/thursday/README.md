@@ -24,6 +24,10 @@ Follow the scrape outside. Let the eye travel along the two sweeps of concrete a
 
 A column goes by very close in the direction the street has been travelling. At the far side of it we have changed places with the person serving us. Wait for the two needles to meet. A tiny brass click. A coin turning on terrazzo keeps spinning long after we think it must have fallen flat. We hear something rush past our ear.
 
+![From the same seat as the possible future](../august/spring.jpg)
+
+Take a breath here. We know what the clock is telling us. Let the glance travel up past the young leaves to the sky.
+
 ![The opening of the market](roof.jpg)
 
 Look up. A little wing flicks through the whole width of the court in less than a second. Stay for the wing to come back. Give it eight seconds. Let the sky stay empty.
@@ -65,4 +69,4 @@ When the hospital goes underground in the war, come back to exactly this height.
 - The old [street](../../../../archive/querini-900.jpg), [market](../../../../archive/market-1936-900.jpg), [plan](../../../../archive/market-plan-900.jpg), [cinema](../../../../archive/cinema-door-900.jpg) and [flats](../../../../archive/flats-900.jpg) fix the places. The events, sound and movements are stage directions. Only the camera positions have been tested. No people or sound are in the studies.
 - The sunlight test uses 6 April 1939 so the cinema can be open throughout the same day. The sun direction follows the solar hour. The nearest available high sky was photographed lower than the sun at market time and noon. Revisit the noon light before filming. At 18:00 the hospital entrance reflects cool daylight across the floor. Keep it.
 - [Cameras and sets](../day.py) · [Interior printing and measurements](../print_day.py). In the market load the court planting from the town as well as the building. The stall coordinates follow the camera sheet, 316 mm below the building origin and turned another 6.56 degrees. A first test using the building origin left the scales in midair. I discarded it. Twelve tops, two false supports removed and 446 objects in this pass.
-- The old street angle is a pointer to the sweep only. It lacks the surroundings. The camera over the saucers clips the cup. The wide market door needs the real street outside. The two palms overlap. The moving reflection, proper grain in the rail, movement of the balance and the climb through the trees still need tests. No legible text from the provisional letter should reach the film.
+- The old street angle is a pointer to the sweep only. It lacks the surroundings. The camera over the saucers clips the cup. The high glance still lacks the outside street. The [new view at 20 mm](../august/README.md) has the real buildings, the true palm positions and the same clock as the future. The moving reflection, proper grain in the rail, movement of the balance and the climb through the trees still need tests. No legible text from the provisional letter should reach the film.

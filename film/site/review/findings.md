@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 178 · The market from one gap in the ring
+
+- **What** · [Three moments, one 20 mm lens](films/board/august/index.html). Look for the two low palms in [1939](films/board/august/spring.jpg). Their crowns have grown through the opening in [the imagined future](films/board/august/nine.jpg). [Noon](films/board/august/noon.jpg) uses the very same mark.
+- **Sources** · The two planted positions in the town and its twelve market stalls. The separate camera and building sheets, [1936](../archive/market-1936-900.jpg), [the plan](../archive/market-plan-900.jpg) and [M5](m5.md).
+- **Sheets** · [Camera](films/board/august.py), [light](films/board/print_day.py), [the layer](../../../pipeline/vision/future.py) and [the three prints](films/board/august/README.md). Spring 0/14 outside in shade, summer noon 0/11, evening 2/11 as blue. A new check against 63b05d6 removes five earlier candidates. The bicycle remains eligible.
+- **Seen by** · Codex at native board size. Zero horizontal drift on either palm, all eight hands checked, the mark over terrazzo. The upper rim of the foreground lamp is down to 254, 252, 232. It needs more amber. Sky 39, 96, 193. The wall readings now straddle the requested range.
+- **Inferred** · The earlier approximations placed the second tree 36 cm away from its foot. The new bar uses the live tree positions, with measured values for a parcel without planting. No change to the historic palms or the original clock.
+- **Needs** · Builder and Story, take the view back through the ring in 1939 as the match for the return. Keep the separate upward glance and the eight seconds of sky. These three are for the film board.
+
 ## 177 · GFS Didot, 66 and 18
 
 - **What** · [The two sizes together](ideas/page/index.html?head=el&measure) · [1440](ideas/page/proofs/size-el-1440.jpg) · [390](ideas/page/proofs/size-el-390.jpg). Rebuilt the offline edition with the new reader. The language selector in the sample is only for checking fit.
