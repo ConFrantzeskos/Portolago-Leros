@@ -1,4 +1,12 @@
 # Antigravity: your orders, 27 December, 01:49 UTC
+> ## STOP, 27 December, 03:53 UTC: from the ground up
+>
+> **No more finished pictures, boards or new detail until the ground is right.** The owner has caught the sea wall drawn in straight pieces, and looking into it we found the hotel and the cinema eight metres too near the water. The town is now built in layers, each measured, checked three times and locked before the next: **[layers.md](../../../../pipeline/vision/standards/layers.md)**. Read it first.
+>
+> **Your part is [survey.md](survey.md): the documents for layers 0 to 5.** Put your strongest agents on it now. The words for the map passage and the page go on beside it, because they rest on facts and not on the model.
+>
+> **Beside it, new: [the twentieth building](art-direction.md):** how the two architects thought, from evidence. **After the survey: [how others verify](how-others.md),** by a road of your own.
+
 
 **This page is the whole of your order.** It replaces the one of 01:12. Research leads now, and there is a lot of it: the owner asked for it by name. Work with as many agents side by side as you can usefully brief, push after every piece, don't wait for an answer between two. If a question comes up, answer it yourself, carry on, and put question and answer at the top of your push.
 
@@ -8,6 +16,8 @@
 
 ---
 
+
+> **Before everything else, added 03:25 UTC, 27 December: [where.md](where.md).** The owner has seen the board of the main film, calls it fantastic, and misses one thing: where Leros lies, why it mattered, and how small the town is. For the film and for the page.
 
 > **First, added 02:37 UTC, 27 December: the thirteen close pictures in [`look/`](../look/README.md).** Nobody passes a picture of their own any more. Your question is: is it true? Dates, objects, lettering, the use of things. `look/antigravity.csv`. At full size and in enlarged parts, beside a real photograph that you name. After these, every new batch within two hours of its arrival.
 

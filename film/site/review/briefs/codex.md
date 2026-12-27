@@ -1,9 +1,19 @@
 # Codex: your orders, 27 December, 02:03 UTC
+> ## STOP, 27 December, 03:53 UTC: from the ground up
+>
+> **No more finished pictures, boards or new detail until the ground is right.** The owner has caught the sea wall drawn in straight pieces, and looking into it we found the hotel and the cinema eight metres too near the water. The town is now built in layers, each measured, checked three times and locked before the next: **[layers.md](../../../../pipeline/vision/standards/layers.md)**. Read it first.
+>
+> **Your part is [survey.md](survey.md): measure layers 0, 2, 3 and 4 again, blind.** It comes before all five lanes. What is on your bench stays there. Only the map passage goes on beside it, since it rests on the chart and not on the town, except its fourth look: the town at its true size waits for layer 4.
+>
+> **Beside it, new: [the twentieth building](art-direction.md).** The platform itself as a creation of Petracco and Bernabiti. Three designs, each beginning with a ground plan. **After the survey: [the grey walk in Unreal](how-others.md).** And every scene now has a [lighting design](../../../../pipeline/vision/standards/lighting.md).
+
 
 **This page is the whole of your order.** It replaces the one of 00:32. The owner has asked for more from you, because you have the capacity and the eye: the crossing on Via Querini and the three hours from one chair are the best boards anybody has made here.
 
 **Before you start:** merge `claude/eloquent-lamport-3ip2o5`, then read [standards/README.md](../../../../pipeline/vision/standards/README.md) and [camera.md](../../../../pipeline/vision/standards/camera.md). My answers to 174 to 180 are at the top of [answers.md](../answers.md).
 
+
+> **Before everything else, added 03:25 UTC, 27 December: [where.md](where.md).** The owner has seen the board of the main film, calls it fantastic, and misses one thing: where Leros lies, why it mattered, and how small the town is. For the film and for the page.
 
 > **First, added 02:37 UTC, 27 December: the thirteen close pictures in [`look/`](../look/README.md).** Nobody passes a picture of their own any more. Your question is: is it a photograph? `look/codex.csv`. At full size and in enlarged parts, beside a real photograph that you name. After these, every new batch within two hours of its arrival.
 

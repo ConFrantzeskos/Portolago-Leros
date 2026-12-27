@@ -2,6 +2,10 @@
 
 For everybody who works on Portolago, person or program: the builder, the renderer on the M5, Codex, Antigravity, and any helper that one of them starts. Read this page and the sheets that touch your work. If something you are about to do is not covered here, or goes against it, stop and ask the builder.
 
+> **The founding rule: [verified.md](verified.md).** Nothing carries weight until somebody independent has checked it, in research and analysis as in building and writing. Read that page first.
+>
+> **Then [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
+
 ## What we are making
 
 Portolago, now Lakki, on the island of Leros, as its architects meant it to be: new, whole, furnished, in use, at its best in the spring of 1938. Around that, its story, from the marsh to the war, the hard years after it, and what the town might still become. It is a love story to the place. It has to look as if we were standing there.
@@ -25,6 +29,12 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 13. **Private stays private.** The owner's own photographs, the photo library on the owner's Mac, and the drawings and photographs of present-day architects are for measuring only. They never go into this repository, onto the page, into a picture generator or to an outside service. Neither do their times and places.
 14. **Before you make something, look whether we have it.** Plans, photographs and measurements first, then the model, then the tools. Nobody builds a second version of what is already right.
 
+15. **Every scene has a lighting design,** inside and out, shops too, in 1938 and in the future, even where no lamp is on. [lighting.md](lighting.md)
+16. **What was curved is stored and built as a curve,** and every position is checked against two surveys before anything is built on it. [layers.md](layers.md)
+17. **One base for every execution,** film, flight, game, page or later change. Every element carries what it rests on, from photographed to imagined, and every output the number of the base it came from. Changes lie on top as sheets of their own. [layers.md](layers.md)
+18. **The platform is itself one of the architects' creations.** It is planned as they planned a building, with today's means. It never imitates their drawings. [art-direction.md](art-direction.md)
+19. **Film and page say early where Leros lies, why that mattered and how small the town is.**
+
 ## Which source outranks which
 
 | | Source | Good for |
@@ -46,7 +56,12 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 | Sheet | Covers | Check |
 |---|---|---|
+| **[verified.md](verified.md)** | how everything is checked, from a source to a finished film | the state in every delivery |
+| **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
+| [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
+| [lighting.md](lighting.md) | what the light is for: a plan for every scene, inside and out, by day and after dark | every picture names its plan |
+| [future-light.md](future-light.md) | the lights of the future Lakki: real fittings, real fixings, proof of the throw. By Codex | `check_fittings.py` on its branch |
 | [buildings.md](buildings.md) | proportions, walls, openings, joinery, colours of the fronts | |
 | [land.md](land.md) | grid, heights, hills, shore, quay, water | |
 | [nature.md](nature.md) | trees and their ages, marsh, scrub, litter, wind | |
