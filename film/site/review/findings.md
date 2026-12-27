@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 217 · The photographer of the square, before opening the print
+
+- **What** · [Predictions fixed before the reveal](survey/square-before.md). The shortest plausible route to this view is the short jetty. A boat fits just as well. The model predicts three visible hotel corners and the extreme left of the drum.
+- **Sources** · Looked first in the photograph register, the earlier camera solver, town hall, canon and survey code. Used the town hall alone in a masked copy. Checked the ridge against the island surface.
+- **Sheets** · The photograph as surveyor. Twelve points to fit, eight on the town hall withheld plus both entire targets. The wing may derive from the same print.
+- **Seen by** · One independent keeper holds the original and their target readings. A second reader saw only the masked strip. I have not opened the original. M5 still has no new written answer.
+- **Inferred** · The free fit is over water. 1.53 pixels on withheld town-hall details is no proof of the lens. Dropping a single control can shift the drum beyond the picture.
+- **Needs** · Now unmask and score the committed predictions without touching the camera. No camera lock.
+
 ## 216 · Keep the curve, withhold the lock
 
 - **What** · [Wall test](survey/wall-check.md). No. The 0.6 m survives taking out whole reaches. At s345 an error of 1.5 m would pass the second view more easily than the present wall.
