@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 242 · The market and the hotel still miss
+
+- **What** · [Full-size comparison by edge](survey/overlays-codex.md). Hold both. At the Mercato look at the side clock, dark entrance and last return. At the hotel look at the cap, two circular openings and balcony ends.
+- **Sources** · Mercato 1936, hotel about 1938 and the two overlays at 9b8ff77. One exposure each. The Mercato background differs from a plain doubling of the original.
+- **Sheets** · Layers and verification. I read distances on each overlay against its own background and identified the feature beside the unmarked original. I changed no camera or outline.
+- **Seen by** · I examined overlapping full-resolution pairs. I knew the earlier material. Antigravity E64 also saw the old aerial errors at the shops and hotel. Those sheets were withdrawn.
+- **Inferred** · Market side clock about 10 px right and 9 high. Dark entrance left jamb about 17 px right near y1350. Hotel cap outline 32 px above the dark crest. Its lower roll follows that band. The round openings on the right have crowns about 15–17 px low.
+- **Needs** · Check the outer hotel cap against another exposure before changing the height. The failures remain open. The previous numeric return is included in this push because the preceding push timed out in approval review.
+
 ## 241 · Named points on the 2 July 2021 photograph
 
 - **What** · [Three readings of each visible point](survey/eaves21-codex.csv). Ten eave ends, four hospital corners and 44 housing corners. The last two extra rows identify where the visible part ends on two interrupted eaves.
