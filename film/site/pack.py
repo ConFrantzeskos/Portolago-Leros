@@ -32,7 +32,7 @@ from develop import develop, meter, room
 from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, drawn, first
 
 # What goes to the server besides media/.
-PAGE = ("index.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
+PAGE = ("index.html", "index.??.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
 FAILED = []
 SIZES = ((2880, "", 90), (1600, "-1600", 88), (800, "-800", 86))
 
@@ -212,7 +212,8 @@ def main():
         pictures = listed(out, record)
     finally:
         record.keep()
-    swap(out / "index.html", lambda new: new.write_text(filled((HERE / "index.html").read_text(encoding="utf-8"), pictures), encoding="utf-8"))
+    for page in sorted(HERE.glob("index*.html")):                 # the English page and its sisters in other languages
+        swap(out / page.name, lambda new: new.write_text(filled(page.read_text(encoding="utf-8"), pictures), encoding="utf-8"))
     have = {n.removeprefix("stills/") for n in pictures if n.startswith("stills/")}
     places = json.loads((HERE / "places.json").read_text())["places"]
     for x in places:

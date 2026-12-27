@@ -1412,6 +1412,8 @@ def plants():
     out["sapling"] = gum.young(4)
     out["olive"] = olive.make(3)
     out["clipped"] = clipped.make(6)
+    import villas
+    out["geranium"] = villas.geraniums(5)
     out["young"] += [kin(out["young"][0], k, *v) for k, v in enumerate(((True, 1.10, 0.92), (False, 0.90, 1.08), (True, 0.98, 1.05)), 1)]
     out["lentisk"] = mastic.make(5)                                    # leaf by leaf; the scanned shrub it replaces stood on bare stems
     # The cushions of the open hills too are made here. The scans that stood for them, two shrubs of southern Africa, were twice as dark.
@@ -1709,26 +1711,55 @@ def shrubs(g, key, site):
 
 
 def plant_beds(g, beds):
-    """Garden beds: low shrubs at the back, leaf and flower between, and very little bare soil."""
-    r, made = g.rnd, 0
-    for key, each, size, lean in (("lentisk", 5.5, (0.16, 0.34), 0.05), ("bush", 3.2, (0.22, 0.55), 0.06), ("broad", 1.1, (0.35, 0.85), 0.10), ("spurge", 1.6, (0.22, 0.50), 0.05),
-                                  ("dock", 0.8, (0.45, 0.95), 0.12), ("flower", 0.22, (0.5, 1.1), 0.12), ("grass", 0.35, (0.25, 0.6), 0.12), ("dandelion", 0.7, (0.5, 1.0), 0.10)):
+    """Garden beds of a house two years old: a low clipped edging, drifts of geraniums with a shrub here and there, and raked earth between them."""
+    for key, each, trim in (("lentisk", 5.5, 0.28), ("bush", 3.2, 0.28), ("broad", 1.1, 0.08), ("spurge", 1.6, 0.08), ("dock", 0.8, 0.08), ("flower", 0.22, 0.08), ("grass", 0.35, 0.08), ("dandelion", 0.7, 0.08)):
+        for q, z in beds:                       # an older planting threw these dice; they are thrown still, so that nothing else in the town moves
+            q = (q if hasattr(q, "exterior") else Polygon(q)).buffer(-trim)
+            if not q.is_empty:
+                x0, y0, x1, y1 = q.bounds
+                for _ in range(int((x1 - x0) * (y1 - y0) / each + g.rnd.random())):
+                    x, y = g.rnd.uniform(x0, x1), g.rnd.uniform(y0, y1)
+                    if q.contains(Point(x, y)):
+                        g.rnd.randrange(len(g.p[key])), g.rnd.uniform(0, 1), g.rnd.uniform(0, 1), g.rnd.gauss(0, 1)
+    r, out = random.Random(1937), {}
+
+    def grow(key, x, y, z, size, lean=0.05):
         kinds = g.p[key]
-        out = [[] for _ in kinds]
-        for q, z in beds:
-            q = q if hasattr(q, "exterior") else Polygon(q)
-            q = q.buffer(-0.28 if key in ("lentisk", "bush") else -0.08)
-            if q.is_empty:
+        out.setdefault((key, r.randrange(len(kinds))), []).append((x, y, z - 0.015, r.uniform(0, 2 * pi), r.uniform(*size), r.gauss(0, lean)))
+
+    for q, z in beds:
+        q = q if hasattr(q, "exterior") else Polygon(q)
+        rim, inside = q.buffer(-0.24, join_style=2), q.buffer(-0.56)
+        if inside.area < 0.35 * q.area:                                      # a strip along a wall is too narrow for an edging
+            rim, inside = Polygon(), q.buffer(-0.30)
+        for part in getattr(rim, "geoms", [rim]):
+            if part.is_empty:
                 continue
-            x0, y0, x1, y1 = q.bounds
-            for _ in range(int((x1 - x0) * (y1 - y0) / each + r.random())):
+            n = max(3, round(part.exterior.length / 0.44))
+            for k in range(n):                                               # the edging, one plant missing here and there
+                if r.random() > 0.06:
+                    p = part.exterior.interpolate((k + r.uniform(-0.10, 0.10)) / n, normalized=True)
+                    grow("lentisk", p.x, p.y, z, (0.135, 0.175), 0.03)
+        if inside.is_empty:
+            continue
+        x0, y0, x1, y1 = inside.bounds
+        taken = []
+        for _ in range(int(inside.area / 1.9 + 1)):
+            a, c = next(((u, w) for u, w in ((r.uniform(x0, x1), r.uniform(y0, y1)) for _ in range(40)) if inside.contains(Point(u, w))), (0.5 * (x0 + x1), 0.5 * (y0 + y1)))
+            key, apart, size, many = r.choices((("geranium", 0.42, (0.72, 1.10), 14), ("bush", 0.75, (0.25, 0.50), 2), ("broad", 0.60, (0.40, 0.75), 3)), (7, 2, 1))[0]
+            for _ in range(many):
+                x, y = r.gauss(a, 0.50), r.gauss(c, 0.50)
+                if inside.contains(Point(x, y)) and all(hypot(x - u, y - v) > 0.5 * (apart + w) for u, v, w in taken):
+                    taken.append((x, y, apart))
+                    grow(key, x, y, z, size)
+        for key, each, size in (("grass", 1.6, (0.20, 0.40)), ("dandelion", 4.0, (0.45, 0.8))):
+            for _ in range(int(q.area / each + r.random())):
                 x, y = r.uniform(x0, x1), r.uniform(y0, y1)
-                if q.contains(Point(x, y)):
-                    out[r.randrange(len(kinds))].append((x, y, z - 0.02, r.uniform(0, 2 * pi), r.uniform(*size), r.gauss(0, lean)))
-        for k, (plant, places) in enumerate(zip(kinds, out)):
-            sow(f"Garden {key} {k}", plant, places, g.group)
-            made += len(places)
-    print("BEDS", len(beds), made, flush=True)
+                if inside.contains(Point(x, y)):
+                    grow(key, x, y, z, size, 0.12)
+    for (key, k), places in out.items():
+        sow(f"Garden {key} {k}", g.p[key][k], places, g.group)
+    print("BEDS", len(beds), {key: sum(len(v) for (a, _), v in out.items() if a == key) for key in {a for a, _ in out}}, flush=True)
 
 
 def drift(x, y, s, o):

@@ -1,6 +1,8 @@
 """The sheet in the orderly's typewriter: the garrison's day, from reveille to lights out.
 
-The calls are the usual ones of an Italian barracks. That they were typed here, and at these hours, is inferred. No name, number or slogan is on the sheet.
+The heading, the calls and their order follow the army's own rules for barracks (Norme per la vita di caserma, 1935, arts. 15, 19, 20, 34 to 38 and 45): the
+silence is sounded half an hour after the retreat, and leaves eight hours' sleep. The hours themselves were each commander's to set, and are inferred here.
+No name, number or slogan is on the sheet. Sources: film/site/review/evidence/italian-texts.md.
 """
 import random
 from pathlib import Path
@@ -12,11 +14,14 @@ import materials as M
 
 FONT = Path(__file__).parent / "fonts" / "typed" / "CutiveMono-Regular.ttf"
 WIDE, HIGH, DOTS = 0.210, 0.170, 11000                       # what shows of the sheet above the roller, and dots to the metre
-LINES = ["", "  CASERMA REGINA", "  Corpo di guardia", "", "         ORARIO DELLA GIORNATA", "", "  Sveglia . . . . . . . . . . ore  6,00", "  Pulizia delle camerate  . .  \"   6,30", "  Adunata . . . . . . . . . .  \"   7,30",
-         "  Rancio del mattino  . . . .  \"  11,30", "  Istruzione  . . . . . . . .  \"  14,00", "  Rancio della sera . . . . .  \"  17,30", "  Libera uscita . . . . . . .  \"  18,00", "  Ritirata  . . . . . . . . .  \"  21,00"]
+LINES = ["", "  CASERMA REGINA", "  Comando di caserma", "", "            ORARIO DI MASSIMA", "", "  Sveglia e caffè . . . . . . . ore  6,00", "  Rivista e adunata . . . . . .  \"   7,00", "  Istruzione del mattino  . . .  \"   7,30",
+         "  Primo rancio  . . . . . . . .  \"  11,30", "  Istruzione del pomeriggio . .  \"  14,30", "  Secondo rancio  . . . . . . .  \"  17,30", "  Libera uscita . . . . . . . .  \"  18,00", "  Ritirata  . . . . . . . . . .  \"  21,30",
+         "  Silenzio  . . . . . . . . . .  \"  22,00"]
+STRUCK = str.maketrans("10", "lO")                            # the machine has no 1 and no 0: a typist struck a small l and a capital O
 
-
-KEYS = ("W X C V B N , ; : ò", "A S D F G H J K L M ù", "Q Z E R T Y U I O P ì $", "§- 2é 3\" 4' 5( 6_ 7è 8^ 9ç 0à °) %+")
+# The keyboard of an Olivetti M40 made for Italy, read from photographs of two of them (Milan, science museum, no. 10955; no. 199891 of 1937). Each pair is the
+# shifted sign over the plain one. The first key of the top row and the last of the row below it can't be read for certain.
+KEYS = ("W X C V B N ?, .; /: !ò", "A S D F G H J K L M %ù", "Q Z E R T Y U I O P =ì §", "£ 2é 3\" 4' 5( 6_ 7è 8^ 9ç &à °) +-")
 _CUT = {}
 
 
@@ -48,7 +53,7 @@ def legends(k, places, look):
             parts = [(word, 0.0, 0.0045)] if len(word) == 1 else [(word[0], 0.0028, 0.0035), (word[1], -0.0031, 0.0030)]
             for c, up, tall in parts:
                 v, f = glyph(c, tall)
-                low = -0.0012 if c in ",_" else 0.0014 if c in "^\"'" else 0.0
+                low = -0.0012 if c in ",._" else 0.0014 if c in "^\"'" else 0.0
                 k.add([(x - a, y - b - up - low, z) for a, b in v], f, look)
 
 
@@ -61,12 +66,12 @@ def picture(seed=6):
     font = ImageFont.truetype(str(FONT), round(pitch / 0.6))
     pitch = font.getlength("m") * 1.0
     ink = np.zeros((h, w), np.float32)
-    deep = {c: r.uniform(0.74, 1.0) for c in set("".join(LINES))}                                     # each type bar strikes in its own way
+    deep = {c: r.uniform(0.74, 1.0) for c in set("".join(LINES).translate(STRUCK))}                                     # each type bar strikes in its own way
     high = {c: r.gauss(0, 0.00010) * DOTS for c in deep}
     y = h - 0.0145 * DOTS - step * (len(LINES) - 1)
     for line in LINES:
         x = 0.014 * DOTS
-        for c in line:
+        for c in line.translate(STRUCK):
             if c != " ":
                 im = Image.new("L", (round(pitch * 2), round(step * 1.6)), 0)
                 ImageDraw.Draw(im).text((pitch / 2, step * 1.1), c, font=font, fill=255, anchor="ls", stroke_width=1)

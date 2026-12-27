@@ -74,7 +74,9 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Inferred.** The colours, the back, the rooms behind the front, and the trees in the square. A photograph of the bronze soldier survives, but we have not made him. The football pitch behind, with buildings round it, is left out.
 
-**The orderly's desk.** Nobody has left us a picture of one. The typewriter is Olivetti's M40, whose Italian keyboard is described by museums as QZERTY, 45 round black keys in four rows; the signs on its top row are inferred. The sheet in it gives a barracks' day by its usual calls, from *sveglia* to *ritirata*. The calls are real ones, the hours and the sheet are ours, and there is no name on it.
+**The letter on the petty officer's table** is written for this picture: no real letter is quoted, and nobody is named (`evidence/italian-texts.md`). The hand is a plain sloping cursive of the kind taught in Italian schools, drawn for it stroke by stroke (`pipeline/vision/mano.py`).
+
+**The orderly's desk.** Nobody has left us a picture of one. The typewriter is Olivetti's M40. Its keyboard is read from photographs of two Italian machines, 45 round black keys in four rows; the first key of the top row and the last of the row below can't be read for certain. It has no 1 and no 0, so the typist strikes a small l and a capital O. The heading of the sheet, the calls and their order follow the army's *Norme per la vita di caserma* of 1935. The hours and the sheet are ours, and there is no name on it.
 
 ## Gonià
 
@@ -86,7 +88,7 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Rests on.** The 1:100 sheets of the state housing institute, INCIS, with plans, elevations and sections, and its 1:200 sheet of fences, gates, paths and levels.
 
-**Inferred.** Paint, furniture, curtains and planting throughout, and small gaps between the sheets.
+**Inferred.** Paint, furniture, curtains and planting throughout, and small gaps between the sheets. The gardens have clipped edgings and geraniums after what still grows on the island and `standards/nature.md`; no source describes a garden of the 1930s.
 
 **Type A, the northern flat, in detail.** From the sheets: plan, sizes and openings, where the bath, basin, water closet and range stand, the beds, the curtain between the two living rooms, and doors of three panels (June 1935). The 1:100 sheet writes 3.80 m for the clear height of the raised floor. It does not add up with the sheet's own levels, which give 4.00, so 4.00 is built. From papers of other buildings in the Dodecanese: floor tiles 20 by 20 cm, white and red with a border, white and yellow in the kitchen, yellow in the bathroom (schedule for post-office flats, about 1935); lamps (schedule for a hotel on Rhodes, February 1937); no wall tiles, stucco or wallpaper, which the contract forbids. From Italian catalogues and manuals of 1930 to 1939: the loose bath on feet, the high cistern with its chain, cross-head taps, porcelain switches, the range and the marble sink. The pale green of the joinery and the fence follow sister houses. The tile that was really laid, the skirtings, the handles and the first colours are not known. The coffee on the dining table is ours: the pot is the Neapolitan flip pot of the time, and the cups, the honey, the croissants, the napkin and the oranges are of no particular house.
 

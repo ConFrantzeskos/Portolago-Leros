@@ -67,7 +67,7 @@ The Greek text is written in full either way, and doesn't wait for this.
 
 - **Two teams that don't read each other:** one Italian, one Greek. Each has a writer, somebody who only checks facts, and a reader who gets the text cold, without having seen the brief, and says where they stopped believing it was written in their language.
 - **This order of sections:** fixed texts and opening, lake, market, hospital. Push those. Then the rest, a chapter at a time.
-- **Files:** `copy/page.it.md` and `copy/page.el.md` (and `copy/page.ler.md` for the trial, if it comes to one), with exactly the same keys as `copy/page.new.md`. Lines under the pictures in `copy/lines.it.md` and `copy/lines.el.md`. Buttons and small words in `copy/labels.md`, which the builder sends with every English word in it.
+- **Files:** `copy/page.it.md` and `copy/page.el.md` (and `copy/page.ler.md` for the trial, if it comes to one), with exactly the same keys as `copy/page.new.md`. Lines under the pictures in `copy/lines.it.md` and `copy/lines.el.md`. Buttons and small words in `copy/labels.md`, the descriptions for the blind in `copy/alts.md`; both are there now, with every English word in them and two empty columns.
 - **Names.** Each language calls the places as its own reader does, at the first mention together with the other name. Portolago was the town's name until 1948, and Lakki since.
 - **Your last test:** put the opening into English again, word for word. If it reads like our English page, begin afresh.
 

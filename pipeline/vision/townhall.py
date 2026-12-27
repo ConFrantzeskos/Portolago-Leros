@@ -65,7 +65,7 @@ BAY = (18.25, 30.1, 2.45)                         # stair bay
 SITES = {"townhall": dict(site="22", sheet=(27.415, 33.583), grid=(2674.815, -3891.038), turn=7.90, level=1.35,
                           plot=[(-4, -3), (45, -3), (45, 51), (-6, 51)], street=[(45, -3), (55, -3), (55, 62), (45, 62)])}
 VIEWS = dict(
-    piazza=dict(at=(53.5, 3.0, 1.72), to=(29.5, 25.0, 5.6), lens=28, day="1939-03-21", hour=7.6, sky="clear", stops=-0.8),
+    piazza=dict(at=(53.5, 3.0, 1.72), to=(29.5, 25.0, 6.7), lens=27, day="1939-03-21", hour=7.6, sky="clear", stops=-0.8),
     front=dict(at=(33.5, -6.6, 1.72), to=(30.6, 20.0, 5.9), lens=26, day="1939-03-21", hour=8.3, stops=-0.6),
     sea=dict(at=(31.0, -6.6, 1.72), to=(20.4, 9.5, 4.5), lens=24, day="1939-03-21", hour=8.1, stops=-0.7),
     post=dict(at=(53.4, 46.6, 1.72), to=(38.0, 34.5, 5.0), lens=28, day="1939-03-21", hour=8.0, stops=-0.7),
