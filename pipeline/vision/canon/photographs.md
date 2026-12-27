@@ -4,11 +4,11 @@ A working list for the rule in [layers.md](../standards/layers.md), "The photogr
 
 | What | Photograph | Camera | It can test |
 | --- | --- | --- | --- |
-| The town centre | From the air, looking west, printed 1940 (`film/site/archive/aerial.jpg`) | found twice: by marks (`canon/frame.toml`) and by laying all our roofs on it, each building left out once ([picture](../../../film/site/review/evidence/town-1940.jpg)) | North and south to 1 m, the shape of the wall, the square and the shops. The place of the Casa del Balilla, which is gone |
-| The square | From the ground, about 1938 to 1940 (`film/site/archive/square.jpg`) | open. From the town hall alone it can't be found (Codex, 218). With all three houses it stands over the water, about E 2810, N -3957 | Cinema, hotel and town hall against one another, the lost wing |
+| The town centre | From the air, looking west, printed 1940 (`film/site/archive/aerial.jpg`) | found on the ground, on sea wall and kerbs: `canon/frame.toml`, [how](../../../film/site/review/survey/photo-1940.md), [picture](../../../film/site/review/evidence/town-1940.jpg) | Kerbs, the foot of a wall and the shore to 0.6 m; roofs to 0.6 m north and south; heights of the shops. The place of the Casa del Balilla, which is gone |
+| The square | Five from the ground and the water, 1935 to 1949: `square.jpg`, `albergo-roma.jpg`, `casa-littoria.jpg` in `film/site/archive/`, the postcard with the car, the view from the jetty | all found together, with the air view, the sheets and the sea wall's posts. Codex and Antigravity do the same blind ([order](../../../film/site/review/briefs/square.md)) | Cinema, hotel, town hall and drum against one another and against the wall |
 | Sea wall, cinema, hotel | From the timber jetty, 1944 to 1949 (AIAL, `mostra_razion.-24.jpg`) | to be found | Height of the quay, distances from wall to hotel. Cinema bombed |
 | Sea wall, town hall | From the water, 1935 or 1936 | found, survey of 27 December | Height of the quay |
-| 1 Market | Two prints of about 1936, from the west and from the south-east | found, `fronts.py`, `moves.py` | Tower, ring, both wings |
+| 1 Market | Two prints of about 1936, from the north-east and from the south-east | found, `fronts.py`, `moves.py` | Tower, ring, both wings |
 | 2 Cinema | From the hotel's side (`cinema.py`, view "postcard"); from the air 1940 | found, on the old place: again | Drum, porch, length of the hall |
 | 3 Hotel | `film/site/archive/albergo-roma.jpg`, about 1938 | to be found again | Tower, both wings, the market tower behind |
 | 4 Town hall | Three pictures of 1935 to 1937 | found, `townhall.py` | Front, drum, the lost wing |

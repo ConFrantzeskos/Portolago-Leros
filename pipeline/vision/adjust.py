@@ -1,0 +1,112 @@
+"""Every reading of every building, solved at once. A building may move, each picture may be shifted and may lean a little more or less than was reckoned, and
+each reader slips. What comes out is where each building stands by all the evidence together, how sure that is, and which picture pulls the other way.
+
+    python adjust.py            every building: move, turn, and the margin at two chances in three
+    python adjust.py townhall   one building, with each source left out in turn
+"""
+import sys
+from math import hypot, radians
+
+import numpy as np
+
+import canon
+
+LEAN = {"esri-2024": (0.02, 0.03), "wv03-2021": (0.04, 0.10), "microsoft": (0.02, 0.02)}      # how far each picture's lean may be out, metres of east and north per metre of height
+MEANT = 1.2                                                                                    # the plan of 1934 shows where a house was meant to stand; what was built may lie this far off
+ALONG = 2.5                                                                                    # the photograph of 1940 looks west: along its line it reads a roof no better than this
+
+
+def table():
+    """Every reading as (building, point on the building, height, root, survey, east, north, error east, error north, is it a whole point)."""
+    surveys, out = canon.layer("frame")["surveys"], []
+    from shapely.geometry import Point
+    shapes = canon.outlines()
+    for k, v in canon.layer("places").items():
+        for who, rows in v.get("measured", {}).items():
+            s = surveys[who]
+            for name, e, n, *_ in rows:
+                h, a, b = v.get("reads_at", {}).get(name, v.get("high", 9.0)), s["reading"], s["reading"]
+                if name in v.get("points", {}):
+                    x, y = canon.on_grid(k, [v["points"][name]])[0]
+                    normal = None
+                else:
+                    edge = shapes[k].boundary
+                    p = edge.interpolate(edge.project(Point(e, n)))
+                    x, y, d = p.x, p.y, hypot(e - p.x, n - p.y)
+                    normal = ((e - p.x) / d, (n - p.y) / d) if d > 1e-6 else None
+                if s.get("reads") == "north":
+                    a = ALONG
+                if s["root"].startswith("plan"):
+                    a, b = hypot(a, MEANT), hypot(b, MEANT)
+                out.append((k, (x, y), h, s["root"], who, e - x, n - y, a, b, normal))
+    return out
+
+
+def solve(rows, leave=()):
+    rows = [r for r in rows if r[3] not in leave and r[4] not in leave]
+    houses, roots, surveys = sorted({r[0] for r in rows}), sorted({r[3] for r in rows}), canon.layer("frame")["surveys"]
+    at = {k: 3 * i for i, k in enumerate(houses)}
+    off = {r: 3 * len(houses) + 4 * i for i, r in enumerate(roots)}
+    n = 3 * len(houses) + 4 * len(roots)
+    middle = {k: np.mean([r[1] for r in rows if r[0] == k], axis=0) for k in houses}
+    A, y, w, tag = [], [], [], []
+
+    def add(row, value, error, name):
+        A.append(row), y.append(value), w.append(1 / error), tag.append(name)
+    for k in houses:                                                                           # nothing is known beforehand but that no house is ten metres or ten degrees out
+        for j, big in enumerate((10.0, 10.0, radians(2.0))):
+            row = np.zeros(n)
+            row[at[k] + j] = 1
+            add(row, 0, big, None)
+    for r in roots:
+        common = 0.02 if r == "esri-2024" else max(s["common"] for s in surveys.values() if s.get("root") == r)      # the picture of 2024 carries the grid, so it stays
+        for j, sd in enumerate((common, common, *LEAN.get(r, (1e-3, 1e-3)))):
+            row = np.zeros(n)
+            row[off[r] + j] = 1
+            add(row, 0, sd, None)
+    for i, (k, p, h, r, who, de, dn, a, b, normal) in enumerate(rows):
+        x, z = p[0] - middle[k][0], p[1] - middle[k][1]
+        e, m = np.zeros(n), np.zeros(n)
+        e[at[k]], e[at[k] + 2], e[off[r]], e[off[r] + 2] = 1, -z, 1, h
+        m[at[k] + 1], m[at[k] + 2], m[off[r] + 1], m[off[r] + 3] = 1, x, 1, h
+        if normal:                                                                             # a wall is read only square to itself
+            add(e * normal[0] + m * normal[1], de * normal[0] + dn * normal[1], hypot(a * normal[0], b * normal[1]), i)
+        else:
+            add(e, de, a, i), add(m, dn, b, i)
+    A, y, w = np.array(A), np.array(y), np.array(w)
+    soft = np.ones(len(y))
+    for _ in range(30):                                                                        # a reading far off the rest loses its say, by its distance (Huber, 1.5)
+        s = np.sqrt(soft) * w
+        x = np.linalg.lstsq(A * s[:, None], y * s, rcond=None)[0]
+        miss = (y - A @ x) * w
+        soft = np.array([1.0 if t is None or abs(q) < 1.5 else 1.5 / abs(q) for q, t in zip(miss, tag)])
+    s = np.sqrt(soft) * w
+    C = np.linalg.inv((A * s[:, None]).T @ (A * s[:, None]))
+    return houses, roots, at, off, x, C, [(rows[t], float(q)) for q, t in zip(miss, tag) if t is not None], middle
+
+
+def report(k, got):
+    houses, roots, at, off, x, C, miss, _ = got
+    i = at[k]
+    return x[i], x[i + 1], np.degrees(x[i + 2]), C[i, i] ** .5, C[i + 1, i + 1] ** .5, np.degrees(C[i + 2, i + 2] ** .5)
+
+
+if __name__ == "__main__":
+    rows = table()
+    got = solve(rows)
+    if len(sys.argv) > 1:
+        for k in sys.argv[1:]:
+            print(k, "all together: east %+.2f north %+.2f turn %+.1f, give or take %.2f, %.2f, %.1f" % report(k, got))
+            for r in sorted({r[3] for r in rows if r[0] == k}):
+                less = solve(rows, (r,))
+                if k in less[0]:
+                    print("   without", r, "%+.2f %+.2f (%.2f %.2f)" % tuple(report(k, less)[j] for j in (0, 1, 3, 4)))
+            for r, q in got[6]:
+                if r[0] == k:
+                    print("     ", r[4], "%+.2f %+.2f" % (r[5], r[6]), "miss %.1f" % q)
+        sys.exit()
+    for k in got[0]:
+        e, n, t, a, b, c = report(k, got)
+        print("%-14s east %+.2f north %+.2f turn %+.1f   give or take %.2f %.2f %.1f%s" % (k, e, n, t, a, b, c, "   MOVES" if hypot(e / a, n / b) > 2.4 else ""))
+    for r in got[1]:
+        print(r, "shift %+.2f %+.2f lean %+.3f %+.3f" % tuple(got[4][got[3][r] + j] for j in range(4)))

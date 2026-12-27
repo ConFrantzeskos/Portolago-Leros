@@ -21,7 +21,7 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 | **church** | Church | built | `church` | | | | | | | |
 | **barracks** | Sailors' barracks | built; top storey lost | `barracks` | | | | | | | |
 | **gonia** | Gonia, the naval base | built | `warehouse-25`, `gonia-26`, `casarossa-27`, `iceworks-28`, `mattantou-29`, `comandante-16` | | | | | | | |
-| **club** | Officers' club, Villa Apostolidi | lost, destroyed in 1943; its place is a guess | `club` | | | | | | | |
+| **club** | Officers' club, Villa Apostolidi | lost, destroyed in 1943; placed by two plans to 3 m | `club` | | | | | | | |
 | **ginnasio** | Ginnasio, the secondary school | never built | `ginnasio` | | | | | | | |
 | **balilla** | Casa del Balilla | lost, pulled down after 1947 | `balilla` | | | | | | | |
 | **airmen** | Airmen's quarters for Lepida | never built | `airmen` | | | | | | | |

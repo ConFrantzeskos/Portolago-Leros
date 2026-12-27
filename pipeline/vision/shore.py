@@ -22,8 +22,10 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
+import canon
+
 ROOT = Path(__file__).resolve().parents[2]
-SEA = -0.4
+SEA = canon.layer("land")["zero"]["above_mean_sea"]
 MIDDLE, FAR = (2760.0, -3950.0), 2700.0
 CELL = 1.0
 # The old shore from the head of the little bay round to the cove in the south, traced from the chart

@@ -28,6 +28,7 @@ SEEN = radians(1.2)                        # a turn between two neighbouring pie
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
 KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
+STREET = 0.9                               # further over the kerb than this and the whole house is in the wrong place, not a wall of it
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
 GRADES = dict(A="photographed", B="measured", C="drawn", D="inferred", E="imagined")          # what an element rests on, best first
@@ -212,6 +213,36 @@ def test_lines(name):
     return bad if layer(name).get("lines") else ["nothing in it yet"]
 
 
+def pavement(e, n, reach=22.0, floor=0.15):
+    """The top of the pavement about 1938 in the flat town: the natural ground, raised as the streets were, and drawn to every level that somebody wrote down,
+    to the foot of every building that has a measured level, and to the quay. Numbers or NumPy arrays; NaN outside the survey."""
+    import numpy as np
+    from shapely.geometry import LineString
+    if "pavement" not in _read:
+        d, pts = layer("land"), []
+        pts += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"]]
+        for k, g in outlines().items():
+            if (z := settled(k).get("level")) is not None and z < 6:
+                for q in getattr(g, "geoms", [g]):
+                    pts += [(*q.exterior.interpolate(s).coords[0], z, 0.5) for s in np.arange(0, q.exterior.length, 8.0)]
+        for k in ("town_wall", "naval_quay"):
+            q = LineString(line(layer("edge")["lines"][k]))
+            pts += [(*q.interpolate(s).coords[0], d["quay"]["level"], 1.0) for s in np.arange(0, q.length, 6.0)]
+        pts = np.array(pts)
+        base = ground(pts[:, 0], pts[:, 1])
+        base = np.where(np.isnan(base), d["quay"]["level"] - d["ground"]["streets_above_gardens"], base)
+        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"]
+    pts, off = _read["pavement"]
+    e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
+    out = ground(e, n) + layer("land")["ground"]["streets_above_gardens"]
+    flat, add = np.column_stack([e.ravel(), n.ravel()]), []
+    for q in np.array_split(flat, max(1, len(flat) // 4000)):
+        w = np.exp(-((q[:, None] - pts[None, :, :2]) ** 2).sum(2) / (2 * reach ** 2)) * pts[:, 3]
+        add.append(w @ off / (w.sum(1) + floor))
+    out = out + np.concatenate(add).reshape(e.shape)
+    return out if out.ndim else float(out)
+
+
 def polygons(name):
     from shapely.geometry import Polygon
     return {k: Polygon(line(d)).buffer(0) for k, d in layer(name).get("lines", {}).items() if d.get("closed")}
@@ -235,7 +266,7 @@ def misses(k, v, who, ours=None):
     one of a wall only the way to that wall."""
     from shapely.geometry import Point
     out = []
-    for name, e, n in v["measured"][who]:
+    for name, e, n, *_ in v["measured"][who]:
         if name in v.get("points", {}):
             x, y = on_grid(k, [v["points"][name]])[0]
         else:
@@ -249,6 +280,7 @@ def against(k, v, ours):
     """One building against each survey. A fine one places it: it stands within what is allowed, it doesn't, or the reading can't say. A coarser one from
     another source can only confirm that it doesn't stand somewhere else. Gives the faults, the roots that place it and the roots that confirm it."""
     surveys, allowed, bad, good, also, dim = layer("frame").get("surveys", {}), v.get("allowed", 0.5), [], set(), set(), []
+    walls = []
     for who in v.get("measured", {}):
         s = surveys.get(who)
         if not s or not s.get("root"):
@@ -258,10 +290,21 @@ def against(k, v, ours):
         if s.get("reads") == "north":                                        # a view along one line reads across it and hardly along it: half a witness
             off = [(m[0], 0.0, m[2]) for m in off]
         e, n = sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)
-        doubt = hypot(s["reading"] / len(off) ** 0.5, s["common"])           # what is left of the reader's own error, and what all the readings share
+        high = max((m[3] for m in v["measured"][who] if len(m) > 3), default=0.0)
+        slack = s.get("lean", 0.0) * high                                    # a picture that leans by an unknown amount can't say where a roof stands on the ground
+        doubt = hypot(s["reading"] / len(off) ** 0.5, s["common"], slack)    # what is left of the reader's own error, and what all the readings share
         way, far = hypot(e, n), max(off, key=lambda m: hypot(m[1], m[2]))
-        if hypot(far[1], far[2]) - s["reading"] > allowed * (BLUNDER if len(off) > 9 else 1):
-            bad.append(f"{k}: {who} finds {far[0] or 'a wall'} {hypot(far[1], far[2]):.1f} m out, {allowed} m allowed")
+        if s.get("reads") == "meant":                                        # a plan from before the building: it can confirm a place, and accuse only of a blunder
+            if way > BLUNDER + s["common"]:
+                bad.append(f"{k}: {who} means it {way:.1f} m from here, and nobody builds so far off the plan without a reason")
+            elif way <= allowed + s["common"]:
+                also.add(s["root"])
+        elif hypot(far[1], far[2]) - hypot(s["reading"], slack) > allowed * (BLUNDER if len(off) > 9 else 1):
+            if not far[0] and len(off) > 4 and way <= allowed:               # the house stands right and one of its walls doesn't: its shape is wrong, not its place
+                walls.append(f"{k}: {who} finds one of {len(off)} walls {hypot(far[1], far[2]):.1f} m out while the house stands right")
+                (also if s.get("reads") else good).add(s["root"])
+            else:
+                bad.append(f"{k}: {who} finds {far[0] or 'a wall'} {hypot(far[1], far[2]):.1f} m out, {allowed} m allowed")
         elif way - doubt > allowed:
             bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
         elif way + doubt > allowed:
@@ -272,7 +315,7 @@ def against(k, v, ours):
             also.add(s["root"])
         else:
             good.add(s["root"])
-    return bad + ([] if good else dim), good, also | good
+    return bad + ([] if good else dim), good, also | good, walls
 
 
 def together(d):
@@ -292,11 +335,12 @@ def together(d):
     return bad
 
 
-def test_places():
-    """Each building against the surveys, its neighbours, the road and the water."""
+def test_places(shapes=False):
+    """Each building against the surveys, its neighbours, the road and the water. With shapes=True what belongs to the next layer: buildings that stand in the
+    right place, by two sources that don't depend on each other, with a wall or a canopy that doesn't fit."""
     from shapely.geometry import LineString
     from shapely.ops import unary_union
-    d, bad, ours = layer("places"), [], outlines()
+    d, bad, ours, later, sure = layer("places"), [], outlines(), [], set()
     if not d:
         return ["nothing in it yet"]
     for k in d:
@@ -308,8 +352,11 @@ def test_places():
         if not (v.get("foot") or v.get("feet")):
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
-        found, good, also = against(k, v, ours[k])
+        found, good, also, walls = against(k, v, ours[k])
         bad += found
+        later += walls
+        if good and len(also) > 1 and not found:
+            sure.add(k)
         if not good:
             bad.append(f"{k}: nothing fine enough places it")
         elif len(also) < 2:
@@ -324,19 +371,20 @@ def test_places():
     blocks, line_ = polygons("streets"), layer("streets").get("lines", {})
     for a in names:
         own = [k for k in blocks if a in line_[k].get("holds", [])]
-        if own and ours[a].difference(unary_union([blocks[k] for k in own]).buffer(KERB)).area > 0.1:
-            bad.append(f"{a} stands more than {KERB} m out in the street, over the kerb of {' and '.join(own)}")
+        over = [w for w in (KERB, STREET) if own and ours[a].difference(unary_union([blocks[k] for k in own]).buffer(w)).area > 0.1]
+        if over:
+            (later if a in sure and len(over) == 1 else bad).append(f"{a} stands more than {over[-1]} m out in the street, over the kerb of {' and '.join(own)}")
         for k, p in blocks.items():
             if k not in own and ours[a].buffer(-KERB).intersection(p).area > 0.1:
                 bad.append(f"{a} stands more than {KERB} m deep in {k}")
         for k, w in layer("edge").get("lines", {}).items():
             if ours[a].intersects(LineString(line(w))):
                 bad.append(f"{a} crosses {k}")
-    return bad
+    return later if shapes else bad
 
 
 TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets"), places=test_places,
-             shells=lambda: ["not opened yet"])
+             shells=lambda: ["not opened yet", *(test_places(True) if layer("places") else [])])
 
 
 # Seals --------------------------------------------------------------------------------------------------------------------------------------------
@@ -446,6 +494,25 @@ def prove():
             _read = {n: {} for n, _ in LAYERS}
             plant(town())
             turned[name] = bool(test_places()) == bool(want)
+        # What a source can't know it may not say, and what it can it must
+        for name, spec, east, high, want in (("a plan from before the building, 2.5 m off", dict(reads="meant", common=1.2), 2.5, 0, 0), ("the same plan 6 m off", dict(reads="meant", common=1.2), 6.0, 0, 1),
+                                             ("a roof 12 m up in a picture that leans", dict(lean=0.17), 2.0, 12, 0), ("the same roof 4 m out", dict(lean=0.17), 4.0, 12, 1),
+                                             ("a low wall in the same picture", dict(lean=0.17), 2.0, 1, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses, other=lambda k, c, e, n: (e + east, n))
+            _read["frame"]["surveys"]["y"].update(spec)
+            houses["h2"]["measured"]["y"] = [[*m, high] for m in houses["h2"]["measured"]["y"]]
+            found = [b for b in against("h2", houses["h2"], outlines()["h2"])[0] if "undecided" not in b]
+            turned[name] = bool(found) == bool(want)
+        # A house in its place with a canopy 0.8 m over the kerb goes to the next layer. The same house 0.8 m over the kerb with one source stays in this one.
+        for name, roots, want in (("a canopy over the kerb", ("sky", "paper"), (False, True)), ("the same with one source", ("sky", "sky"), (True, False))):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            houses["h0"]["grid"] = [2502.8, -3900.0]
+            read(houses, roots=roots)
+            over = [any("over the kerb" in b for b in test_places(shapes)) for shapes in (False, True)]
+            turned[name] = tuple(over) == want
         for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
             turned[name] = bool(facets(points)) == bool(want)
     finally:

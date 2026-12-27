@@ -1,11 +1,12 @@
 """The streets of Portolago in the 1930s: cement carriageways, kerbs and footpaths.
 
 What governs each part
-* Lines: present-day street centrelines (OpenStreetMap), which lie on the streets of the 1930s aerial print to within
+* The middle of the town: the kerbs of the five blocks and those across from them, measured on the air photograph of
+  1940 and kept in canon/streets.toml. They are true arcs and straight runs, and nothing here may ease them.
+* Elsewhere: present-day street centrelines (OpenStreetMap), which lie on the streets of the 1930s aerial print to within
   about a metre, less the roundabouts and one-way pair made since.
 * Widths: the "Piano regolatore, strade: I lotto" reproduced by the Royal College of Art studies, which colours the
   streets 16, 14 and 11 m wide. Streets it leaves uncoloured are given 9 m.
-* Kerbs in the centre: traced from the same aerial print, flattened with its solved camera.
 * Surface: the period photographs show smooth, pale, evenly graded carriageways, darker footpaths and a broad pale
   kerb. That they were cement is likely and not documented. Joints, gullies and the road's camber are inferred.
 
@@ -24,6 +25,8 @@ from shapely.geometry.polygon import orient
 from shapely.ops import linemerge, polygonize, unary_union
 from shapely.strtree import STRtree
 
+import canon
+
 ROOT = File(__file__).resolve().parents[2]
 E0, N0 = 484248.950103, 4113389.371344
 KERB, UP, FALL, CAMBER = 0.32, 0.13, 0.012, 0.018
@@ -31,25 +34,71 @@ KERB, UP, FALL, CAMBER = 0.32, 0.13, 0.012, 0.018
 WIDTH = {569134401: 16, 303513042: 14, 303513038: 14, 569134451: 14, 303513047: 11, 303513050: 11, 303513049: 11, 303513052: 11, 360599166: 11, 360599167: 11,
          303513037: 9, 303513045: 9, 303513046: 9, 303513051: 9, 360599171: 9, 569134450: 9, 976319991: 13.6, 976319992: 9, 976319995: 9, 569134462: 11, 619555362: 12, 1534646932: 9}
 # The street before the Caserma Regina is wider in its postcard than it is today: a path of 2.1 m under the wall, then 9.4 m of cement
-MOVED = {976319991: [(2570.9, -3544.2), (2578.9, -3557.6), (2581.9, -3566.2), (2600.0, -3652.3), (2603.7, -3661.4)]}
-# Kerbs of the four blocks in the centre
-SOUTH = [(2774.0, -3900.4), (2780.0, -3900.6), (2790.0, -3898.6), (2800.0, -3896.5), (2810.0, -3895.5), (2820.0, -3895.4), (2829.0, -3895.8), (2839.3, -3898.2), (2848.5, -3900.4), (2851.6, -3902.4), (2852.4, -3905.6), (2851.4, -3911.0),
-         (2849.4, -3918.6), (2846.8, -3924.6), (2842.0, -3931.4), (2838.4, -3934.8), (2834.6, -3937.0), (2828.0, -3938.3), (2820.0, -3938.0), (2806.0, -3936.8), (2793.0, -3935.6), (2786.8, -3933.8), (2781.6, -3930.0), (2777.8, -3924.6), (2775.6, -3918.0), (2773.4, -3910.4), (2772.6, -3904.2)]
-CENTRE = [(2771.4, -3897.4), (2778.0, -3896.4), (2790.0, -3893.1), (2800.0, -3890.9), (2810.0, -3890.0), (2820.0, -3890.1), (2830.0, -3890.9), (2842.0, -3892.9), (2852.6, -3894.6), (2854.9, -3893.8), (2856.6, -3890.4), (2859.2, -3880.0), (2861.2, -3870.3), (2861.2, -3864.6), (2859.6, -3860.4),
-          (2856.6, -3857.2), (2852.6, -3855.4), (2847.0, -3855.0), (2833.0, -3856.8), (2803.0, -3859.2), (2776.0, -3862.2), (2768.6, -3862.8), (2765.8, -3864.6), (2765.2, -3868.2), (2767.0, -3880.0), (2769.4, -3893.6)]
-ISLAND = [(2764.0, -3856.4), (2775.0, -3855.7), (2788.5, -3854.6), (2817.5, -3851.7), (2843.6, -3848.6), (2850.7, -3847.8), (2854.7, -3845.8), (2855.9, -3842.1), (2854.4, -3837.4), (2850.8, -3829.9), (2845.1, -3822.1), (2837.7, -3816.6), (2830.4, -3813.6), (2818.5, -3810.6), (2801.7, -3810.2),
-          (2779.2, -3814.6), (2759.6, -3818.9), (2757.0, -3821.4), (2756.8, -3825.0), (2759.8, -3840.0), (2761.4, -3852.0), (2762.2, -3855.0)]
-# The market stands on cement of its own; the plan of 1934 gives a footpath 1.5 m wide round it, the aerial shows more at the corner by the loggia
-MARKET = [(2754.2, -3855.0), (2753.0, -3857.4), (2749.0, -3858.7), (2740.0, -3859.9), (2727.0, -3861.6), (2721.0, -3863.0), (2715.0, -3863.8), (2709.0, -3864.2), (2706.2, -3863.2), (2705.0, -3860.4), (2703.6, -3850.0), (2702.8, -3838.0), (2703.6, -3831.4), (2707.0, -3828.8),
-          (2726.0, -3825.8), (2741.0, -3822.0), (2746.4, -3821.6), (2749.2, -3823.8), (2751.2, -3835.0), (2753.4, -3848.0)]
-# Everything between those blocks and round them is carriageway
-HUB = [(2764.6, -3948.0), (2764.6, -3921.5), (2762.6, -3903.0), (2760.0, -3878.0), (2756.2, -3861.5), (2759.0, -3856.5), (2768.0, -3853.0), (2855.0, -3843.0), (2866.5, -3843.0), (2868.5, -3860.0), (2867.2, -3878.0), (2862.4, -3897.0), (2857.4, -3920.0), (2855.4, -3936.0), (2856.4, -3974.0)]
+MOVED = {976319991: [(2570.9, -3544.2), (2578.9, -3557.6), (2581.9, -3566.2), (2600.0, -3652.3), (2603.7, -3661.4)],
+         # The side street behind the Balilla house ran straight on between its kerbs of 1940. Where it went beyond them nobody has seen
+         976319992: [(2865.0, -3881.3), (2874.0, -3881.1), (2884.0, -3881.4), (2897.0, -3884.2), (2906.0, -3884.6), (2933.5, -3880.8)]}
+# Today's map lies this far off the grid of the drawings (canon/frame.toml)
+SHIFT = -0.9, 0.0
+# The middle of the town is measured (canon/streets.toml): five blocks, and the kerbs across the street from them. All that lies between is carriageway, from the
+# town hall to the customs house and from the promenade to the street behind the shops. Only the outline of that open ground is given here; the kerbs cut it to shape.
+MIDDLE = [(2650.0, -3934.0), (2676.0, -3912.0), (2690.5, -3905.0), (2690.5, -3880.0), (2700.0, -3868.0), (2760.0, -3860.5), (2878.0, -3853.0), (2878.0, -3880.0), (2884.0, -3880.5), (2884.0, -3882.0), (2871.0, -3889.0), (2865.0, -3917.0), (2862.0, -3950.0), (2869.0, -3954.0),
+          (2884.0, -3958.5), (2899.0, -3981.0), (2893.0, -3991.0), (2650.0, -3952.0)]
+# So is the open cement behind the shops, where three streets meet round the end of the block
+BEHIND = [(2700.0, -3828.0), (2752.0, -3816.0), (2834.0, -3799.0), (2846.0, -3806.0), (2862.0, -3834.0), (2873.0, -3833.0), (2872.0, -3856.0), (2850.0, -3856.0), (2800.0, -3830.0), (2700.0, -3832.0)]
+# Where nothing is seen, a kerb is carried on: round the seaward side of the customs house, and behind the kerbs, where only the ground of the block has to be named
+CUSTOMS = [(2860.1, -3930.5), (2859.2, -3938.5), (2860.2, -3945.0)]
 
-# The square, from the fronts that enclose it. The kerb round the town hall's seaward wing is the pale line on the aerial;
-# the footpath along the hotel and the cinema follows the 1930s photographs and is given 3 m.
-SQUARE = [(2681.4, -3941.0), (2681.4, -3925.6), (2680.8, -3916.0), (2681.6, -3910.2), (2684.4, -3906.6), (2689.2, -3904.4), (2692.8, -3901.2), (2693.6, -3896.0), (2692.6, -3887.0), (2700.6, -3886.0), (2701.7, -3897.0), (2702.0, -3902.6),
-          (2703.0, -3904.9), (2705.4, -3905.7), (2713.6, -3904.4), (2716.0, -3903.0), (2718.0, -3901.4), (2738.6, -3897.2), (2741.8, -3897.4), (2743.6, -3899.6), (2748.8, -3919.4), (2750.2, -3922.0), (2752.8, -3923.2), (2766.4, -3920.4), (2766.4, -3941.0)]
-FORE = [(2652.0, -3928.4), (2677.6, -3928.4), (2680.4, -3927.6), (2681.4, -3925.0), (2680.8, -3916.0), (2681.6, -3910.2), (2684.4, -3906.6), (2692.8, -3901.2), (2693.6, -3896.0), (2692.6, -3887.0), (2684.0, -3888.0), (2664.0, -3904.0), (2652.0, -3910.0)]
+
+def front(plan, wide):
+    """The plan of a building with a footpath of an even width before it. Its straight runs are taken along the outermost faces, so small bays leave no mark."""
+    q = plan.buffer(1.6, join_style=2).buffer(-1.6, join_style=2).simplify(1.2)
+    return q.buffer(wide, join_style=1, quad_segs=24)
+
+
+def measured():
+    """The measured blocks, each the outer edge of its kerb. Before hotel and cinema the photographs show no kerb out in the square, so the footpath along
+    their fronts is 3 m wide there, as in the views from the ground."""
+    out = dict(canon.polygons("streets"))
+    whole = out["hotel_and_cinema"]
+    near = unary_union([front(canon.outlines()[k], 3.0) for k in ("hotel", "cinema")])
+    near = near.buffer(2.0, quad_segs=24).buffer(-2.0, quad_segs=24)
+    open_ = max((q for q in polygons(whole.difference(near)) if q.centroid.y < -3895), key=lambda q: q.area)
+    out["hotel_and_cinema"] = max(polygons(whole.difference(open_).buffer(-0.3).buffer(0.3)), key=lambda q: q.area)
+    return out
+
+
+def runs():
+    """The measured kerbs across from the blocks as lines. Their last strides are left to the corner they lead into. North of the market the line is carried on,
+    straight, to the avenue."""
+    from shapely.ops import substring
+    out = []
+    for k, d in canon.layer("streets")["lines"].items():
+        if d["kind"] == "kerb":
+            q = LineString(canon.line(d))
+            if k == "north_street_west":
+                (a, b), (c, e) = q.coords[0], q.coords[9]
+                n = 11.0 / hypot(c - a, e - b)
+                q = LineString([(a - (c - a) * n, b - (e - b) * n), *q.coords])
+            cut = 2.5 if q.length > 20 else 0.5
+            out.append(substring(q, cut, q.length - cut))
+    return out
+
+
+def verges():
+    """What lies behind the measured kerbs on the far side of the street. Where a line ends it is run on for a few metres, straight, so that no kerb stops with a hook."""
+    row = lambda k: canon.line(canon.layer("streets")["lines"][k])
+
+    def on(a, b, d):
+        """A point d metres beyond b, coming from a."""
+        n = hypot(b[0] - a[0], b[1] - a[1])
+        return b[0] + (b[0] - a[0]) / n * d, b[1] + (b[1] - a[1]) / n * d
+    post, north, south = row("post_office"), row("side_street_north"), row("side_street_south")
+    side, sea, isle, back, west = (row(k) for k in ("customs_north", "customs_sea", "planted_island", "north_street", "north_street_west"))
+    return [Polygon([on(post[9], post[0], 4.0), *post, (2676.4, -3908.0), (2664.0, -3905.0), (2646.0, -3911.0)]).buffer(0),
+            Polygon([on(north[9], north[0], 3.0), *north, on(north[-10], north[-1], 6.0), (2894.0, -3850.0), (2902.0, -3870.0)]).buffer(0),
+            Polygon([on(south[-10], south[-1], 3.0), *reversed(south), *reversed(side), *CUSTOMS, *sea, (2882.0, -3957.0), (2890.0, -3930.0), (2897.0, -3900.0)]).buffer(0),
+            Polygon([on(isle[9], isle[0], 5.0), *isle, on(isle[-10], isle[-1], 3.0), (2856.0, -3806.0), (2866.0, -3812.0)]).buffer(0),
+            Polygon([*back, (2828.0, -3785.0), (2760.0, -3800.0)]).buffer(0), Polygon([on(west[9], west[0], 8.0), *west, (2735.0, -3808.0), (2697.0, -3814.0)]).buffer(0)]
 
 
 def utm(lon, lat):
@@ -80,7 +129,8 @@ def lines(window):
     for f in json.loads((ROOT / "data" / "island" / "osm" / "roads.geojson").read_text())["features"]:
         w = WIDTH.get(f["properties"]["osm_way"])
         if w:
-            q = LineString(MOVED.get(f["properties"]["osm_way"]) or [utm(*p[:2]) for p in f["geometry"]["coordinates"]]).simplify(0.3)
+            q = MOVED.get(f["properties"]["osm_way"]) or [(e + SHIFT[0], n + SHIFT[1]) for e, n in (utm(*p[:2]) for p in f["geometry"]["coordinates"])]
+            q = LineString(q).simplify(0.3)
             if q.intersects(window):
                 out.append((f["properties"]["osm_way"], w, q))
     out.append((0, 9, LineString([(2524.0, -3996.0), (2536.0, -3991.5), (2553.0, -3981.0), (2572.0, -3968.0), (2592.0, -3957.5)])))   # the shore road, where today's map breaks off
@@ -245,21 +295,35 @@ class Network:
         ease = lambda s, r: s.buffer(r, join_style=1).buffer(-r, join_style=1)
         road = ease(road, 4.0)
         whole = ease(unary_union([q.buffer(w / 2, cap_style=2, join_style=1) for _, w, q in streets]), 2.0)
-        self.islands = [Polygon(bend(k)).buffer(0) for k in (SOUTH, CENTRE, ISLAND, MARKET)]
-        hub = unary_union([Polygon(HUB), Polygon(SQUARE), shore, Polygon(MARKET).buffer(5.5).intersection(box(2722, -3875, 2770, -3815))])
+        named, verge = measured(), verges()
+        self.islands, south, centre, island, market, stage = list(named.values()), *(named[k] for k in ("lower_shops", "upper_shops", "north_block", "market", "hotel_and_cinema"))
+        hub = unary_union([Polygon(MIDDLE), Polygon(BEHIND), shore])
         # Buildings with steps and porches of their own: the kerb runs round them in an easy line.
         tidy = unary_union([unary_union([Polygon(q.exterior) for q in polygons(k.buffer(3.0, join_style=1).buffer(-3.0, join_style=1))]) if k.intersects(hub) else k for k in polygons(keep)])
-        fore = unary_union([Polygon(FORE), *(k.buffer(1.1, join_style=1) for k in polygons(tidy) if k.intersects(Polygon(SQUARE).buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
-        isles = unary_union(self.islands)
-        road = ease(unary_union([road.difference(isles.buffer(1.0)), hub]).buffer(-0.4), 1.5).buffer(0.4).difference(isles).difference(fore)
-        south, centre, island, market = self.islands
+        fore = unary_union([verge[0], *(k.buffer(1.4, join_style=1) for k in polygons(tidy) if k.intersects(verge[0].buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
+        isles, verge = unary_union(self.islands), unary_union([fore, *verge[1:]])
+        kerbs = runs()
+        # A measured kerb holds back the open ground altogether, and a street of the map for the first two metres behind it.
+        held = unary_union([isles, fore, unary_union([q.buffer(2.0, cap_style=2, join_style=1) for q in kerbs]).intersection(verge)])
+        hub = hub.difference(verge).difference(isles)
+        # Between a measured kerb and a street of the map there may be a gap of a stride or two: that is road.
+        road = ease(unary_union([road, hub, held]).buffer(-0.4), 2.5).buffer(0.4).difference(held)
         # The shops on the island reach the kerb. Behind them the plot was left rough.
         shopping = unary_union([translate(blocks, 0.05 * k, -0.4 * k) for k in range(1, 8)])
-        band = unary_union([south, centre, market, island.difference(island.buffer(-2.3)), shopping.intersection(island)])
-        self.road = road.intersection(window).difference(tidy.buffer(KERB + 0.1, join_style=1)).difference(quay.buffer(KERB, join_style=1)).buffer(-0.9).buffer(0.9)
+        band = unary_union([south, centre, market, island.difference(island.buffer(-2.3)), shopping.intersection(island), stage.difference(stage.buffer(-3.0))])
+        clear = tidy.buffer(KERB + 0.1, join_style=1)
+        self.road = road.intersection(window).difference(clear).difference(quay.buffer(KERB, join_style=1)).buffer(-0.9).buffer(0.9)
+        ring = unary_union([isles.boundary, *kerbs]).buffer(1.2, cap_style=2).difference(held).intersection(self.road)
         self.road = eased(MultiPolygon([q for q in polygons(self.road) if q.area > 60]), tidy.buffer(KERB + 0.04, join_style=1))
+        # Easing may cut a corner or fill a hollow. The measured kerbs are put back as they were.
+        self.road = MultiPolygon([q for q in polygons(unary_union([self.road, ring]).buffer(0.02).buffer(-0.02).difference(held)) if q.area > 60])
+        # Where a measured line ends and a street of the map takes over, the two may stand a stride apart. The kerb goes from one to the other in an easy bend.
+        ends = unary_union([Point(q.coords[i]).buffer(7.0) for q in kerbs for i in (0, -1)])
+        bent = self.road.buffer(3.0, quad_segs=24).buffer(-4.6, quad_segs=24).buffer(1.6, quad_segs=24)
+        self.road = unary_union([self.road.difference(ends), bent.intersection(ends)]).buffer(0.01).buffer(-0.01).difference(tidy.buffer(KERB, join_style=1)).difference(isles)
+        self.road = MultiPolygon([q for q in polygons(self.road) if q.area > 60])
         # Two streets that nearly meet leave scraps between them. Unless something stands there, that is all road.
-        held = unary_union([tidy, blocks, quay, isles, fore])
+        held = unary_union([tidy, blocks, quay, isles, verge])
         scrap = lambda r: Polygon(r).area < 40 and not Polygon(r).buffer(-0.2).intersects(held)
         self.road = MultiPolygon([Polygon(q.exterior, [r for r in q.interiors if not scrap(r)]) for q in polygons(self.road)])
         self.kerb = self.road.buffer(KERB, join_style=1).difference(self.road)

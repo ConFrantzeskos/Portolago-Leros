@@ -8,8 +8,10 @@
 # fit and c_fit read one picture, so they are one witness; microsoft is the second. For the officers' and petty officers' houses the architects' own site
 # sheets 28 and 29 are a third (site_sheet): each sheet was laid on our places with one shift, one turn and one scale, so it can show that a house
 # stands wrong among its neighbours, not that all of them do. Five of the six flats agree to 0.75 m, each tried with itself left out.
-#   photo40    the photograph of 1940 as a surveyor: a camera is fitted on all our roofs but one, and that one is then moved until the photograph shows an
-#              edge along it. It looks west, so it reads north and south, and east and west hardly at all
+#   photo40    the photograph of 1940 as a surveyor. Its camera is fitted on the sea wall, on kerbs that still stand and on roof corners whose heights are
+#              left free; the roof is then moved, at the height the photograph gives it, until there is an edge along it. It looks west, so it reads north
+#              and south well, and east and west less well. (A first camera, fitted on roofs at our own heights, was 2 to 5 m out on the ground: withdrawn)
+#   roofs21    corners that Codex read blind on the picture of 2021, brought down to the ground by the lean he had measured along the wall. Good to about 1.5 m
 # `allowed` is 0.8 m where nothing is said, not 0.5: two readers of the same picture differ by up to 0.7 m, and no source we have can decide between them.
 # A building with `stands = false` was never built. It has ground under it for its own pictures and is no part of the town.
 # `drawn_on`: the shops of Via Querini were drawn from surveyed points of the town, counted from this one. It is part of their drawing and never moves.
@@ -96,7 +98,7 @@ foot = [[-15.65, -12.58], [-15.65, 3.37], [-16.7, 3.42], [-16.7, 21.52], [-15.65
 own = [["round front, centre", 2761.4, -3915.4]]
 a = [["round front, tip", 2760.3, -3924.3]]
 oblique = [["round front, tip", 2763.3, -3922.4]]
-photo40 = [["middle of the roof", 2752.26, -3904.48]]
+photo40 = [["middle of the roof", 2754.6, -3903.94]]
 
 [customs]
 name = "Customs house"
@@ -118,7 +120,7 @@ fit = [["middle", 2871.92, -3937.73]]
 c_fit = [["middle", 2872.1, -3937.78], ["one end", 2861.18, -3935.24], ["other end", 2883.03, -3940.32]]
 microsoft = [["middle", 2872.26, -3937.72], ["one end", 2861.27, -3935.5], ["other end", 2883.26, -3939.95]]
 a = [["", 2863.9, -3927.0], ["", 2884.5, -3932.2], ["", 2880.2, -3949.0]]
-photo40 = [["middle of the roof", 2878.16, -3938.53]]
+photo40 = [["middle of the roof", 2873.23, -3937.13]]
 
 [warehouse-25]
 name = "Warehouse on the west quay"
@@ -266,9 +268,9 @@ level = 1.3
 level_may_be_out = 0.4
 level_from = "Between the written levels and the quay: 1.5 at its street door, 1.1 at the square"
 joined = ["cinema"]
-sources = ["Esri picture of 10 August 2024", "Air photograph of 1940", "Town plan of about 1934"]
+sources = ["Esri picture of 10 August 2024", "Air photograph of 1940", "Town plan of about 1934", "Esri picture of 2 July 2021, read blind"]
 note = "Its north-west wing turns by some 5 degrees from the rest, and our tower and east wing are deeper from front to back than the roof seen today: the tower measures about 7.3 m each way, not 8.5, in the picture of 2024 and in the photograph of the square. All matters for the shell"
-points = { middle = [21.76, -16.49], "one end" = [-0.54, -16.49], "other end" = [44.06, -16.49], "tower SW" = [43.02, -2.62], "middle of the roof" = [21.76, -16.49] }
+points = { middle = [21.76, -16.49], "one end" = [-0.54, -16.49], "other end" = [44.06, -16.49], "tower SW" = [43.02, -2.62], "middle of the roof" = [21.76, -16.49], "tower's south-west corner" = [43.02, -2.62] }
 foot = [[22.58, -31.51], [22.63, -21.91], [20.23, -20.96], [20.23, -16.21], [-0.52, -16.16], [-0.52, -3.91], [5.63, -3.91], [6.53, -3.46], [8.18, -3.91], [10.63, -3.91], [11.48, -3.46], [13.18, -3.91], [15.58, -3.91], [16.48, -3.46], [18.13, -3.91], [20.63, -3.91], [21.53, -3.46], [23.23, -3.91], [25.53, -3.91], [26.43, -3.46], [28.08, -3.91], [30.53, -3.91], [31.43, -3.46], [34.33, -3.91], [34.38, -2.46], [35.78, -2.46], [37.68, -1.61], [39.83, -1.61], [41.78, -2.46], [43.18, -2.46], [44.08, -7.26], [43.18, -9.86], [43.18, -11.26], [41.98, -11.31], [42.38, -14.01], [41.98, -18.86], [42.43, -20.41], [41.98, -22.46], [41.98, -25.21], [42.38, -25.96], [41.98, -29.66], [35.83, -29.66], [35.48, -30.96], [34.28, -31.51]]
 
 [hotel.measured]
@@ -276,7 +278,8 @@ own = [["tower SW", 2705.4, -3901.3]]
 oblique = [["tower SW", 2707.7, -3901.0]]
 a = [["tower SW", 2705.5, -3901.0]]
 plan = [["tower SW", 2705.4, -3900.9]]
-photo40 = [["middle of the roof", 2729.69, -3882.68]]
+photo40 = [["middle of the roof", 2723.89, -3883.6]]
+roofs21 = [["tower's south-west corner", 2706.11, -3901.64, 13.2]]
 
 [palazzina-05]
 name = "Petty officers' flats"
@@ -367,20 +370,21 @@ name = "Petty officers' flats"
 state = "built"
 grade = "B"
 sheet = [8.5, 4.9]
-grid = [2892.65, -3646.86]
+grid = [2891.45, -3647.36]
 turn = 116.38
-allowed = 2.0
+allowed = 1.5
 level = 5.21
 level_may_be_out = 0.3
 level_from = "The sheet writes the floor at +5.51; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +5.48 to +4.84 along it"
 garden = 4.8
-sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200"]
-note = "Built some 12 m south of where sheet 29 draws it, on the same slant. The roof seen today is wider than our block: an addition, or our shell is too narrow"
+sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200", "Esri picture of 2 July 2021, read blind"]
+note = "Built some 12 m south of where sheet 29 draws it, on the same slant. The roof seen today is wider than our block: an addition, or our shell is too narrow. Placed by the solution of all sources together, to 0.4 m (adjust.py)"
 points = { middle = [8.52, 5.02], "one end" = [-1.28, 5.02], "other end" = [18.32, 5.02] }
 foot = [[6.3, -0.15], [0.85, 0.6], [-0.8, 1.85], [-1.3, 3.35], [-1.25, 10.0], [4.3, 9.75], [4.3, 7.95], [5.3, 7.85], [12.65, 7.9], [12.7, 9.75], [18.25, 10.0], [18.3, 3.15], [17.15, 1.15], [15.75, 0.5], [13.35, 0.5], [13.3, -0.05]]
 
 [palazzina-09.measured]
 fit = [["middle", 2891.13, -3647.7]]
+roofs21 = [["other end", 2887.98, -3636.8, 9.0]]
 
 [palazzina-10]
 name = "Petty officers' flats"
@@ -425,7 +429,7 @@ fit = [["middle", 2813.91, -3883.31]]
 c_fit = [["middle", 2813.44, -3883.33]]
 microsoft = [["middle", 2813.96, -3883.78]]
 a = [["", 2766.6, -3868.7], ["", 2774.0, -3896.2], ["", 2855.0, -3896.0], ["", 2778.6, -3905.8], ["", 2849.7, -3904.2]]
-photo40 = [["middle of the roof", 2814.05, -3883.38]]
+photo40 = [["middle of the roof", 2814.13, -3883.04]]
 
 [regina]
 name = "Caserma Regina, as built"
@@ -504,27 +508,34 @@ allowed = 1.0
 level = 1.1
 level_may_be_out = 0.4
 level_from = "Photograph of 1935 to 1936, scaled from the quay"
-sources = ["Esri picture of 10 August 2024"]
+sources = ["Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
 note = "Its two-storey south wing is gone, so the two readers who draw today's outline can't find its middle"
-points = { middle = [18.23, 22.92], "one end" = [18.23, -2.41], "other end" = [18.23, 48.24] }
+points = { middle = [18.23, 22.92], "one end" = [18.23, -2.41], "other end" = [18.23, 48.24], drum = [32.5, 27.85] }
 foot = [[18.48, -2.43], [17.78, -1.93], [4.38, -1.88], [4.38, 2.42], [6.38, 2.47], [6.38, 19.87], [2.93, 19.92], [1.28, 30.07], [15.68, 30.22], [16.43, 31.92], [17.73, 32.62], [19.58, 32.32], [20.83, 30.22], [28.18, 30.27], [28.13, 38.52], [13.98, 38.52], [14.13, 48.22], [31.13, 48.22], [33.63, 47.57], [34.43, 46.57], [34.68, 45.32], [40.08, 45.32], [40.08, 24.57], [39.68, 23.12], [38.18, 21.07], [35.88, 19.97], [21.08, 19.87], [21.08, 3.37], [22.13, 3.27], [22.13, 1.17], [21.18, 0.02], [19.58, -0.03], [19.83, -1.63]]
 
 [townhall.measured]
 fit = [["middle", 2667.16, -3904.08]]
 plan = [["", 2661.8, -3927.7], ["", 2674.8, -3925.7]]
+roofs21 = [["drum", 2680.97, -3895.08, 12.2]]
+c = [["drum", 2681.1, -3896.1]]
 
 [club]
 name = "Officers' club, Villa Apostolidi"
 state = "lost"
-grade = "D"
-sheet = [0, 0]
-grid = [2476.0, -4029.0]
-turn = 128.0
-allowed = 3.0
+grade = "C"
+sheet = [-6.3, 0.0]
+grid = [2477.9, -4034.8]
+turn = 129.0
+allowed = 4.0
 level = 1.2
-sources = ["The memorial to the Vasilissa Olga and the round landing beside it, by local history"]
-note = "Destroyed in 1943. The place is a guess within 30 m, and so is the way it faces"
+sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity"]
+note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, front 14 to 17.5 m, depth 13 to 15. The low wing with five arches is on the elevation and on neither plan, so it came after 1935 or never"
+points = { "middle of the house" = [-6.3, 0.0] }
 foot = [[-12.69, -2.96], [-12.69, 3.2], [-12.17, 5.52], [-0.69, 5.68], [-0.17, 4.68], [13.31, 4.72], [15.43, 4.32], [15.15, -5.64], [-6.09, -5.68], [-6.57, -5.32], [-6.61, -3.36], [-12.21, -3.32]]
+
+[club.measured]
+base_plan = [["middle of the house", 2474.6, -4035.9], ["middle of the house", 2478.7, -4036.4]]
+plan33 = [["middle of the house", 2480.4, -4032.0]]
 
 [ginnasio]
 name = "Ginnasio, the secondary school, never built"
@@ -542,17 +553,17 @@ name = "Casa del Balilla"
 state = "lost"
 grade = "A"
 sheet = [10.2, 6.7]
-grid = [2876.79, -3906.58]
-turn = -101.5
-allowed = 2.0
+grid = [2877.66, -3906.12]
+turn = -102.8
+allowed = 1.2
 level = 1.5
 sources = ["Air photograph of 1940", "Town plan of about 1934, where it is named", "Bernabiti's perspective, Martinoli and Perotti p. 232"]
-note = "Stood until after 1947"
-points = { middle = [7.74, 5.47] }
+note = "Stood until after 1947. Placed by the foot of its east front in the photograph of 1940; that front is 11.0 m wide to the corner and 22.1 m with the porch"
+points = { middle = [7.74, 5.47], "south-east foot" = [20.36, 13.0], "foot of the inner corner" = [9.12, 13.3] }
 foot = [[20.32, -0.98], [18.04, -1.54], [3.36, -1.3], [3.04, 1.42], [-2.32, 1.46], [-2.4, 7.18], [-1.92, 7.54], [8.96, 7.54], [9.28, 13.22], [19.88, 13.34], [20.36, 12.94]]
 
 [balilla.measured]
-photo40_near = [["middle", 2876.08, -3903.92]]
+photo40_near = [["south-east foot", 2881.72, -3917.33], ["foot of the inner corner", 2884.03, -3906.59]]
 plan = [["", 2867.2, -3910.0], ["", 2875.0, -3918.6]]
 
 [airmen]
@@ -682,13 +693,14 @@ allowed = 2.0
 level = 2.2
 level_may_be_out = 0.9
 level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
-sources = ["Esri picture of 10 August 2024"]
+sources = ["Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
 note = "Half of it is gone today"
 points = { middle = [9.85, 6.12], "one end" = [-0.23, 6.12], "other end" = [19.92, 6.12] }
 foot = [[-0.33, -0.33], [-0.33, 11.52], [0.02, 11.57], [0.02, 12.37], [5.92, 12.37], [5.97, 11.52], [13.52, 11.52], [13.57, 12.37], [19.52, 12.37], [19.82, -0.33]]
 
 [workers-12.measured]
 fit = [["middle", 2478.31, -3902.91]]
+roofs21 = [["middle", 2479.38, -3903.15, 8.0]]
 
 [workers-13]
 name = "Workers' houses"
