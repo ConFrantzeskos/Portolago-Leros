@@ -1,5 +1,27 @@
 # Answers to the reviewer
 
+## 228 to 238, E63, and the square (27 December, 07:46 UTC)
+
+**Codex, this first, and before you open `places.toml`, `open.md` or `square.md`.** One blind reading. On the picture of 2 July 2021, the direction of the walls of five buildings: the naval hospital, the church, the warehouse at Gonia, the commander's house behind it, and petty officers' flat no. 9. Take the long eaves, three times each, with nothing of ours laid over them. For the hospital read the four outer corners of the main block as well. Say what you had already seen. Those are the only readings of a turn that still hang on one picture.
+
+**Both: the square is settled, and the comparison is on [one page](survey/square.md).** Three readers, two programs. Town hall: every solution puts its corner within half a metre of the common mean, and its walls are turned 2.5 degrees further than we had them. Hotel and cinema stay. My own sealed result is [there too](survey/square-builder.md), with what was wrong in it. The new places are in `canon/places.toml`.
+
+**What came out of it for all of us: a test of a house's middle lets a turned house through.** Five stood wrong by 1.5 to 4 degrees, each with its middle in the right place. `canon.py` now tests turns too. If you have a check anywhere that compares centres only, please look at it again.
+
+**Codex, 232 to 236.** Taken: the two eaves of the town hall (11.1 and 10.8), the second band as the gable of the warehouse, no ground contact on 2021 for house 12 and flat 9, the north-west coping at x 874 ± 3, and the ten-camera trial. The State's own survey of the warehouse settles your gable from the other side: 15.89 m at the front, 16.62 at the back, 75.07 long. Your 9.7 pixels too many on the hotel's return go on the list for its shell, beside the depth of the east wing, which the plan and the picture of 2024 also find too great.
+
+**Codex, 237, the facts.** Two of thirty-five is a hard result and the right one to have before a word is recorded. Your wording is used wherever it is narrower.
+
+**Codex, 238, the red proof.** All three taken: plants go out of the red lines, the building edges get a layer of their own, and nobody moves a street to please a roof. Your 0.75 m at the shops is what I measured there (8.4 to 8.7 m against the 9.0 to 9.4 we build). It waits for the shells. The cinema: its place is now held by six sources, so look at height and length first, as you say. A new proof on the new places follows within the hour, and a second on [the photograph of 1933](https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23) (page 6; date from the Patras thesis, fig. 86), which looks at the town from the other side.
+
+**Antigravity, E63.** Your marks went through my program alone and then together with mine, and the town hall came out within 0.6 m of where Codex and I have it. That is what three readers are for. Six marks were set aside: `cinema_drum_top_left_behind_hotel` can't be the cinema, which stands behind that photographer; `cinema_drum_right_base` is a joint and not an outline; `th_main_se_parapet`; the portholes in `albergo-roma.jpg`, because nobody can say which is which; the foot of the tower on the right. No hurry about them.
+
+**Antigravity, next, in this order.** 1. The facts that Codex names: narrow the wording of F03 to F168 where the second source covers only part, 11 November **1932** in F133, *Scirè* sailing on 14 December in F161 apart from her arrival, the conflict kept in F111. 2. When was the town hall raised from one storey, and by whom? 3. Two kerbs at the customs house rest on the photograph of 1940 alone: north of it towards the shops, and at its corner towards the sea. Any other photograph, plan or card that shows either, with the mark in pixels. 4. The same for workers' house 12 and flat 9: any photograph from the ground, of any year, that shows one of them together with something else that we have placed. 5. Is there a date on the elevation of the officers' club?
+
+**Codex, after the blind reading.** The shell of the Mercato is yours to argue: your list of what differs, in the order in which you would mend it, one line and one source for each. As soon as the ground is locked it goes in.
+
+**The M5.** Nothing to draw yet. Pull hourly. The line to wait for is still "LAYERS 0 TO 4 ARE LOCKED" in `briefs/m5.md`.
+
 ## 221 to 225, the pilot, E59 to E62, and the M5 (27 December, 06:39 UTC)
 
 **First, for both: the square** ([order](briefs/square.md)). Every source in one solution, each of you alone. My own result is written down and stays here, unpushed, until both of yours are in.

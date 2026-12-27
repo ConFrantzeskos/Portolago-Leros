@@ -300,7 +300,7 @@ class Network:
         hub = unary_union([Polygon(MIDDLE), Polygon(BEHIND), shore])
         # Buildings with steps and porches of their own: the kerb runs round them in an easy line.
         tidy = unary_union([unary_union([Polygon(q.exterior) for q in polygons(k.buffer(3.0, join_style=1).buffer(-3.0, join_style=1))]) if k.intersects(hub) else k for k in polygons(keep)])
-        fore = unary_union([verge[0], *(k.buffer(1.4, join_style=1) for k in polygons(tidy) if k.intersects(verge[0].buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
+        fore = unary_union([verge[0], *(k.buffer(1.0, join_style=1) for k in polygons(tidy) if k.intersects(verge[0].buffer(-1.0)))]).buffer(-2.5).buffer(5.0).buffer(-2.5)
         isles, verge = unary_union(self.islands), unary_union([fore, *verge[1:]])
         kerbs = runs()
         # A measured kerb holds back the open ground altogether, and a street of the map for the first two metres behind it.

@@ -28,6 +28,8 @@ SEEN = radians(1.2)                        # a turn between two neighbouring pie
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
 KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
+ENDS = 0.6                                 # a house is turned wrong when its ends stand further out than this
+LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
 STREET = 0.9                               # further over the kerb than this and the whole house is in the wrong place, not a wall of it
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
@@ -318,6 +320,23 @@ def against(k, v, ours):
     return bad + ([] if good else dim), good, also | good, walls
 
 
+def askew(k, v, ours):
+    """A house turned about its own middle passes every test of its middle. So its turn is held against the directions of its walls, each source by itself, and
+    what counts is where the turn puts its ends. Walls stand square to each other as a rule, so a direction is good only to a quarter of a circle."""
+    surveys, bad = layer("frame").get("surveys", {}), []
+    box = list(ours.minimum_rotated_rectangle.exterior.coords)
+    half = max(hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(box, box[1:])) / 2
+    for who, (turn, margin) in v.get("turned", {}).items():
+        if not surveys.get(who, {}).get("root"):
+            bad.append(f"{k}: survey '{who}' isn't registered with its root in frame.toml")
+            continue
+        off = (turn - v["turn"] + 45) % 90 - 45
+        sure = abs(off) - margin - LINES                                     # what is left when the reading is as wrong as it may be
+        if sure > 0 and half * sin(radians(sure)) > ENDS:
+            bad.append(f"{k}: {who} finds its walls turned by {off:+.1f} degrees from ours, which puts its ends {half * sin(radians(abs(off))):.1f} m out")
+    return bad
+
+
 def together(d):
     """A shift that all buildings share is a fault of the frame. It hides in every single one of them because each is still within what is allowed."""
     way = {}
@@ -353,6 +372,7 @@ def test_places(shapes=False):
             bad.append(f"{k}: no outline at the foot of the wall")
             continue
         found, good, also, walls = against(k, v, ours[k])
+        found = found + askew(k, v, ours[k])
         bad += found
         later += walls
         if good and len(also) > 1 and not found:
@@ -505,6 +525,17 @@ def prove():
             houses["h2"]["measured"]["y"] = [[*m, high] for m in houses["h2"]["measured"]["y"]]
             found = [b for b in against("h2", houses["h2"], outlines()["h2"])[0] if "undecided" not in b]
             turned[name] = bool(found) == bool(want)
+        # A long house turned about its own middle: its middle is right and its ends aren't
+        for name, long_, off, margin, want in (("a long house turned by 4.6 degrees", 60, 4.6, 0.2, 1), ("the same read a quarter round", 60, 94.6, 0.2, 1), ("a long house turned by half a degree", 60, 0.5, 0.2, 0),
+                                               ("the same 4.6 degrees by a reader who isn't sure", 60, 4.6, 5.0, 0), ("a short house turned by 4.6 degrees", 12, 4.6, 0.2, 0), ("a turn without its source", 60, 0.0, None, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            h = houses["h2"]
+            h["foot"] = dict(parts=[dict(to=[[0, 0], [long_, 0], [long_, 8], [0, 8]])], closed=True)
+            read(houses)
+            _read["frame"]["surveys"]["w"] = dict(root="sky" if margin is not None else "")
+            h["turned"] = dict(w=[h["turn"] + off, margin or 0.2])
+            turned[name] = bool(askew("h2", h, outlines()["h2"])) == bool(want)
         # A house in its place with a canopy 0.8 m over the kerb goes to the next layer. The same house 0.8 m over the kerb with one source stays in this one.
         for name, roots, want in (("a canopy over the kerb", ("sky", "paper"), (False, True)), ("the same with one source", ("sky", "sky"), (True, False))):
             _read = {n: {} for n, _ in LAYERS}

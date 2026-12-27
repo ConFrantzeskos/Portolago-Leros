@@ -25,6 +25,8 @@
 
 **One fine source places a thing, a second and coarser one confirms it.** The second must be able to show a mistake of 1.5 m, or it confirms nothing.
 
+**A house has a direction as well as a place.** The hospital's middle was right to 0.2 m, and it stood 4 degrees askew with its ends 2.7 m out. Read the walls themselves, with nothing of ours laid over them: our own outline fits best at the angle at which it was once traced, right or wrong. `canon.py` holds the turn against the walls.
+
 **A right angle is a guess too.** Nobody measures a corner that looks square. Every building's turn is measured on its own, and so is every wing. The cinema stands at 96 degrees to the hotel, and we had drawn 90.
 
 **A source that goes back to our own model is no source.** The quay stood at 1.60 m in our code, went from there into a research note and came back as evidence.

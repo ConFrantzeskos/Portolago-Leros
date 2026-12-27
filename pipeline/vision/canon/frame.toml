@@ -56,7 +56,7 @@ reading = 0.8
 common = 0.5            # two ways of taking off the lean differ by that much at a height of 11 m, by its own report
 
 [surveys.own]
-name = "The builder's readings of hotel and cinema on the picture of 2024. Not blind"
+name = "The builder's readings of hotel, cinema, town hall, hospital and warehouse on the picture of 2024. Not blind"
 root = "esri-2024"
 reading = 0.4
 common = 0.25
@@ -87,6 +87,31 @@ root = "wv03-2021"
 reading = 0.8
 common = 1.2
 lean = 0.17            # not known better than this, in metres for each metre of height above the ground
+
+[surveys.walls24]
+name = "The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees"
+root = "esri-2024"
+
+[surveys.eaves24]
+name = "Codex: the long south eave of the town hall on the picture of 2024, three passes"
+root = "esri-2024"
+
+[surveys.eaves21]
+name = "Codex: the same eave on the picture of 2021, three passes"
+root = "wv03-2021"
+
+[surveys.square]
+name = "Seven photographs of the square, 1935 to 1949, in one solution. Two programs, three readers, each photograph left out in turn (film/site/review/survey/square.md)"
+root = "photographs-of-the-square"
+reading = 0.4
+common = 0.5
+
+[surveys.gazette]
+name = "The State's ground survey of July 2021, warehouse and barracks: Government Gazette D 433, 25 May 2023, p. 4648. The step from the Greek grid is good to 1 m: the barracks come out 0.86 m east and 0.59 m north of ours and right in length and turn, so that much is taken off and the warehouse is the test"
+root = "state-survey-2021"
+reading = 0.1
+common = 0.6
+shift = [-0.86, -0.59]
 
 [surveys.plan]
 name = "Corners on the town plan of about 1934, laid on the picture by 16 points"

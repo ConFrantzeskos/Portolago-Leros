@@ -53,3 +53,12 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 | `frame.toml` | The photograph of 1940 has its new camera; the picture of 2021, the base plan and the plan of 1933 are registered as surveys | `4c8ce0f7ae946553544166e599122fcb002a13540e45a4616a991465d1a4c19b` |
 | `streets.toml` | Eight kerbs of the other side of the street added. No older line moved | `7d84323312bdc4fd1b00dfdb035675bc9cf26841b52f2b53f346f82e3ba04191` |
 | `places.toml` | Casa del Balilla placed by its own feet in the photograph, flat 9 by all sources together, the officers' club by two plans. Readings of 1940 and 2021 added | `0a7d47d94734b289ced35aca006d9fb6e65fa148937b4e344565bccc5cb1b431` |
+
+## Changed since, 27 December 2026, 07:46 UTC
+
+| File | Changed | SHA-256 now |
+| --- | --- | --- |
+| `frame.toml` | Five surveys registered: the directions of the walls on the pictures of 2024 and 2021, the square by three readers, the State's survey of the ground of July 2021 | `ae229a9c438588c490b721483ae17079b88d3c0fd8e62a35feae531064591780` |
+| `places.toml` | Hospital, town hall, warehouse, church, commander's house, Caserma Regina and flat 9 turned to the direction of their walls. Town hall 0.4 m, warehouse 1.3 m, church 0.9 m from their old places at the point that holds them | `7389f5e01c03d6b65ab9958c3395414de502e43284be61f2b7fa86629cd58dca` |
+
+[How the square was solved](../../../film/site/review/survey/square.md).

@@ -59,7 +59,7 @@ def solve(rows, leave=()):
             row[at[k] + j] = 1
             add(row, 0, big, None)
     for r in roots:
-        common = 0.02 if r == "esri-2024" else max(s["common"] for s in surveys.values() if s.get("root") == r)      # the picture of 2024 carries the grid, so it stays
+        common = 0.02 if r == "esri-2024" else max(s.get("common", 0) for s in surveys.values() if s.get("root") == r)      # the picture of 2024 carries the grid, so it stays
         for j, sd in enumerate((common, common, *LEAN.get(r, (1e-3, 1e-3)))):
             row = np.zeros(n)
             row[off[r] + j] = 1
@@ -73,6 +73,13 @@ def solve(rows, leave=()):
             add(e * normal[0] + m * normal[1], de * normal[0] + dn * normal[1], hypot(a * normal[0], b * normal[1]), i)
         else:
             add(e, de, a, i), add(m, dn, b, i)
+    for k in houses:                                                                           # the direction of a house's walls, each source by itself, says how it is turned
+        v = canon.layer("places")[k]
+        for who, (turn, margin) in v.get("turned", {}).items():
+            if who not in leave and surveys[who]["root"] not in leave:
+                row = np.zeros(n)
+                row[at[k] + 2] = 1
+                add(row, radians((turn - v["turn"] + 45) % 90 - 45), radians(hypot(margin, canon.LINES)), None)
     A, y, w = np.array(A), np.array(y), np.array(w)
     soft = np.ones(len(y))
     for _ in range(30):                                                                        # a reading far off the rest loses its say, by its distance (Huber, 1.5)
