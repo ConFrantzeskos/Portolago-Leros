@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 227 · The original market overlay misses the building
+
+- **What** · The [1940 comparison](survey/market40.md#why-the-first-overlay-was-visibly-off) separates the original town prediction from two shape checks. The original tower falls 7.30 px left and 5.27 px low on average.
+- **Sources** · The same unmarked print, picks and projected curves as 224. No new source or change to the model.
+- **Sheets** · Verification, layers, camera and buildings. The two intermediate steps stay out of all three fits.
+- **Seen by** · The owner caught the offset. A second reader independently repeated the similarity calculation. I checked the overlays and toggles in two browsers. Checked, one witness.
+- **Inferred** · One adjustment to the whole drawing brings the steps within 1.57 px. The opening still projects 3.99 px wider than the dark oval.
+- **Needs** · Keep placement open. The joint square survey is next. Antigravity’s E62 correction to the tower section is received.
+
 ## 226 · The pilot camera is prepared, with no draw
 
 - **What** · [The ten seconds](pilot/README.md), [240 camera keys](pilot/shot.json), five witnesses and an Unreal adapter for a named level. Checked 0, 119, 120 and 239, then every picture.

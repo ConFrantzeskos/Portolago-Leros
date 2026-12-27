@@ -237,11 +237,161 @@ def record(p):
         "widths pred vs read and relative errors normalised by the outer ring",
         np.round(np.c_[predicted, widths, scales / scales[0] - 1], 4),
     )
-    if "--overlay" not in sys.argv:
-        return
+    overlay(p, layers, bases)
+
+
+def observations():
+    return np.array(
+        [x for _, *p in CAP for x in p]
+        + [x for row in RIMS for x in row[3:] if x is not None]
+        + [row[3] for row in BASES]
+    )
+
+
+def transform(uv, params):
+    # A single orientation-preserving similarity in print coordinates.
+    # The raster, grid, lens and measurements are never changed.
+    a, b, x, y = params
+    u, v = (uv - C["CENTER"]).T
+    return C["CENTER"] + np.column_stack((a * u - b * v + x, b * u + a * v + y))
+
+
+def readings(curves, params):
+    cap, *edges = [transform(uv, params) for uv in curves]
+    values = list(cap.ravel())
+    for row, uv in zip(RIMS, edges):
+        values.extend([uv[:, 0].min(), uv[:, 0].max(), uv[:, 1].max()])
+        if row[-1] is not None:
+            values.append(uv[:, 1].min())
+    values.extend(uv[:, 1].max() for uv in edges[len(RIMS) :])
+    return np.asarray(values)
+
+
+IDENTITY = np.array([1.0, 0.0, 0.0, 0.0])
+
+
+def fit_outline(curves, picks, rim_only=False):
+    from scipy.optimize import least_squares
+
+    if rim_only:
+        # Scale and translation from the outer left, right and near edge alone.
+        lo, hi, near = readings(curves, IDENTITY)[8:11]
+        left, right, bottom = picks[8:11]
+        a = (right - left) / (hi - lo)
+        x, y = (
+            np.array([left, bottom])
+            - C["CENTER"]
+            - a * (np.array([lo, near]) - C["CENTER"])
+        )
+        return np.array([a, 0.0, x, y])
+
+    # Tower roof corners and three outer lip coordinates. Re-evaluate the
+    # silhouettes after turning. All thirteen other coordinates stay out.
+    def residual(params):
+        return readings(curves, params)[:11] - picks[:11]
+
+    fit = least_squares(residual, IDENTITY, x_scale="jac")
+    if not fit.success or not np.isfinite(fit.x).all() or fit.x[0] <= 0:
+        raise ArithmeticError("Invalid outline registration")
+    return fit.x
+
+
+def outline_test(curves, picks):
+    before = [q.copy() for q in curves]
+    for only in [False, True]:
+        planted = np.array([1.012, 0 if only else -0.025, 3.75, -1.25])
+        target = readings(curves, planted)
+        target[11:] += 12
+        if only:
+            target[0:8] -= 8
+        recovered = fit_outline(curves, target, only)
+        np.testing.assert_allclose(recovered, planted, atol=1e-8, rtol=0)
+        residual = readings(curves, recovered) - target
+        np.testing.assert_allclose(residual[11:], -12, atol=1e-7)
+        if only:
+            np.testing.assert_allclose(residual[:8], 8, atol=1e-7)
+    for u, v in zip(curves, before, strict=True):
+        np.testing.assert_array_equal(u, v)
+    assert len(picks) == 24
+
+
+def arc_segments(uv):
+    # From left to right along the near half of the projected rim. The
+    # reverse side of the mathematical circle is optional in the viewer.
+    v = uv[:-1]
+    lo, hi, near = v[:, 0].argmin(), v[:, 0].argmax(), v[:, 1].argmax()
+    a = np.roll(v, -lo, axis=0)
+    k = (hi - lo) % len(v)
+    parts = [a[: k + 1], np.vstack((a[k:], a[0]))]
+    if (near - lo) % len(v) > k:
+        parts.reverse()
+    assert parts[0][:, 1].max() == uv[:, 1].max()
+    return parts
+
+
+def lines(curves, params):
+    def trace(q, cls, stride=4):
+        sampled = np.vstack((q[:-1:stride], q[-1]))
+        points = " ".join(f"{x:.3f},{y:.3f}" for x, y in sampled)
+        return f'<polyline class="{cls}" points="{points}"/>'
+
+    cap, *edges = [transform(uv, params) for uv in curves]
+    result = [trace(np.vstack((cap, cap[0])), "cap", 1)]
+    for i, uv in enumerate(edges):
+        if i == len(RIMS) - 1:
+            result.append(trace(uv, "opening"))
+            continue
+        group = "foot" if i >= len(RIMS) else "lip"
+        front, back = arc_segments(uv)
+        result.extend((trace(front, group), trace(back, group + " back")))
+    return "".join(result)
+
+
+def view_data(p, layers, bases):
+    curves = [uv for _, uv, _ in layers + bases]
+    obs = observations()
+    outline_test(curves, obs)
+    raw = readings(curves, IDENTITY) - obs
+    np.testing.assert_allclose(raw[:21], compare(p, False), atol=1e-8, rtol=0)
+    for name, params in (
+        ("local", fit_outline(curves, obs)),
+        ("rim", fit_outline(curves, obs, True)),
+        ("town", IDENTITY),
+    ):
+        diff = readings(curves, params) - obs
+        errors = diff[:8].reshape(-1, 2)
+        values = dict(
+            tower=rms(errors),
+            outer=max(abs(diff[8:11])),
+            steps=max(abs(diff[11:17])),
+            gap=max(abs(diff[17:21])),
+            base=max(abs(diff[21:])),
+        )
+        print(
+            name,
+            "a b shift from print centre",
+            params.round(7),
+            "scale turn",
+            np.hypot(*params[:2]),
+            np.degrees(np.arctan2(params[1], params[0])),
+        )
+        print(
+            "cap mean",
+            errors.mean(0).round(3),
+            {k: round(float(v), 3) for k, v in values.items()},
+        )
+        print("all coordinates", diff.round(3))
+        yield name, params, values, lines(curves, params)
+
+
+def overlay(p, layers, bases):
     import hashlib
     import os
+    from string import Template
 
+    views = list(view_data(p, layers, bases))
+    if "--overlay" not in sys.argv:
+        return
     photo = ROOT / "film/site/archive/aerial.jpg"
     assert (
         hashlib.sha256(photo.read_bytes()).hexdigest()
@@ -249,35 +399,37 @@ def record(p):
     )
     out = ROOT / "work/market-edges"
     out.mkdir(parents=True, exist_ok=True)
-
-    def line(curve):
-        points = " ".join(f"{x:.2f},{y:.2f}" for x, y in curve)
-        return f'<polyline points="{points}"/>'
-
-    polylines = ""
-    for label, uv, pp in layers + bases:
-        if label == "cap":
-            uv = uv[[0, 1, 2, 3, 0]]
-        else:
-            uv = uv[::4]
-        polylines += line(uv)
+    rows = {}
+    paths = ""
+    for name, params, values, drawing in views:
+        paths += f'<g id="{name}" class="view">{drawing}</g>'
+        rows[name + "_scale"] = f"{np.hypot(*params[:2]):.5f}"
+        rows[name + "_turn"] = f"{np.degrees(np.arctan2(params[1], params[0])):.2f}"
+    labels = {
+        "tower": "Tower corners",
+        "outer": "Outer rim",
+        "steps": "Two steps",
+        "gap": "Opening",
+        "base": "Lower edges",
+    }
+    rows["table"] = "".join(
+        f'<tr><th scope="row">{label}</th>'
+        + "".join(
+            f'<td class="col-{name}">{v[key]:.2f}</td>' for name, _, v, _ in views
+        )
+        + "</tr>"
+        for key, label in labels.items()
+    )
     marks = (
         [m[1:] for m in CAP]
         + [(949.0, m[5]) for m in RIMS]
         + [(949.0, m[3]) for m in BASES]
         + [(949.0, 163.0)]
     )
-    pts = "".join(f'<circle cx="{x}" cy="{y}" r="2"/>' for x, y in marks)
-    html = f"""<!doctype html><meta charset=utf-8><title>Market held out · 1940</title>
- <style>body{{margin:0;font:16px system-ui}}#base{{position:relative}}svg{{position:absolute;inset:0}}
- #hide:checked ~ div .lines,#marks:not(:checked) ~ div .points{{display:none}}</style>
- <input type=checkbox id=hide><label for=hide>Photograph only</label>
- <input type=checkbox id=marks><label for=marks>Reader's height and corner marks</label>
- <div id=base><img width=1610 height=1064 src="{os.path.relpath(photo, out)}" alt="Portolago from the air">
- <svg width=1610 height=1064 viewBox="-.5 -.5 1610 1064" fill="none">
- <g class=lines><g stroke="white" stroke-width="1.9">{polylines}</g><g stroke="#333" stroke-width=".8">{polylines}</g></g>
- <g class=points stroke="#b52b10">{pts}</g></svg></div>
- Greys show the tower coping, lips, opening and bases of the steps. The far arcs continue through the tower. No adjustment on the market.</html>"""
+    pts = "".join(f'<circle cx="{x}" cy="{y}" r="1.8"/>' for x, y in marks)
+    html = Template(HERE.with_suffix(".html.in").read_text()).substitute(
+        photo=os.path.relpath(photo, out), paths=paths, marks=pts, **rows
+    )
     (out / "market40.html").write_text(html)
 
 

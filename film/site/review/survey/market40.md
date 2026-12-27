@@ -38,4 +38,18 @@ The rear edge of the apparent opening at y163 misses by −1.18 px (−0.16 m). 
 
 Allow about 1–2 px on the tower, 1–1.5 on central heights, and up to 3 on the obscured outer left and upper step. The dark roof ends at y235.5, above the secondary lip at y240. The low opening behind the rail at y174–178 has a dark span of only about 75 px. Edge selection alone can overwhelm the apparent discrepancy at the clear opening. Check the inner masonry profiles and rail against a closer view.
 
-Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` on this revision to make the local native-size comparison in work/market-edges/market40.html. It checks a known camera, a planted metre of northing, the withheld building and the source digest. Thin grey contours use the saved measured shell. Hidden arcs are shown. This is a diagnostic drawing of the selected edges. A full bare model comparison with a secure pose remains due.
+## Why the first overlay was visibly off
+
+The owner spotted the displacement. I presented a prediction from other buildings without making its failure clear in the viewer. The town camera puts the tower an average **7.30 px left and 5.27 px low**. At three viewport widths the browser put both layers at exactly the same origin and size. The error is in the prediction. The data cannot separate a pose error from a position error here. No building or photographic reading has been moved.
+
+Run `python3.12 -B film/site/review/survey/codex-methods/market40.py --overlay` on this revision to make the [viewer's](codex-methods/market40.html.in) local comparison in work/market-edges/market40.html. The print and outlines share one coordinate system. Hold the picture for the unmarked source. Lower edges and schematic back arcs have separate switches. Three comparisons use the same outlines.
+
+| View | What sets the fit | Tower corner RMS px | Two steps, largest miss px | Opening, largest miss px |
+| --- | --- | ---: | ---: | ---: |
+| Town camera | 16 points away from the Mercato, original prediction above | 9.04 | 7.45 | 6.43 |
+| Rim only | Outer left, right and near extremes. Scale 1.02058 and shift, no turn | 3.18 | 1.43 | 3.29 |
+| Local fit | Same three coordinates plus four tower corners. One scale 1.01831, rotation 1.009° clockwise and shift for the entire drawing | 0.54 fitted | 1.57 | 3.60 |
+
+The local fit puts equal weight on eleven coordinates. It remeasures the silhouette extrema after turning. At the print centre the drawing shifts 1.94 px left and 2.42 down. All three comparisons leave the two intermediate lips, opening and three lower edges out. The two step widths in the local fit differ by +0.44 px and −0.17 px. The opening projects **3.99 px wider** than the dark oval. The coping and the white band across the interior are different edges. Use the local fits for proportions alone. They establish neither absolute size nor placement. A full bare model comparison with a secure pose remains due.
+
+A second reader reproduced the fitted measurements separately on the same print. The script recovers planted similarities with displaced check points, tests the original camera and a metre of northing, and checks the source digest. The controls and common scale were checked offline in Chromium and WebKit from 320 to 1470 px.
