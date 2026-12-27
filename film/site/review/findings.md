@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 245 · Aerial, a second reading of seven groups
+
+- **What** · [Named points](survey/aerial40-codex.csv) from the unmarked print. I could read 95, marked 97 tentative and left 23 blank. L26 marks where the canopy disappears. I cannot tell where it ends on that side.
+- **Sources** · [Aerial, about 1940](../archive/aerial.jpg), 1610 × 1064. Pixel centre (0,0) is top left. x increases rightward and y downward. Left and near mean picture left and towards the bottom.
+- **Sheets** · Verification and layers. Three visual readings with two different grids and then an eightfold pixel loupe centred by neighbourhood from pass one. I checked source, bounds, IDs, repeated labels and coordinate steps. The two spreads give the observed range on each axis.
+- **Seen by** · One reader, one print. I previously saw the earlier projections and blind sheets. I reopened neither those nor the model for these readings. The loupe and my prior knowledge limit independence.
+- **Inferred** · Edge names describe my interpretation. A visible base can be a lower roof. T13–14 are the drum lip, T18–19 the wall. The low house behind the market is a provisional identification. I left separate shop roofs and bank block sections named by position.
+- **Needs** · Treat tentative marks as leads. The allowance is my visual estimate in pixels enlarged to cover either spread. Quarter steps describe where I read the edge, with no claim of that accuracy. Check against a different source before changing a height.
+
 ## 244 · Pilot camera refreshed, draw held
 
 - **What** · Regenerated [shot.json](pilot/shot.json) for 4fbce10f-0of6. The [handoff](pilot/README.md) points to the failed Mercato comparison. The shell flag stays false.
