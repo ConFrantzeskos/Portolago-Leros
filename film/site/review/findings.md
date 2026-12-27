@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 175 · The head of the page
+
+- **What** · [Try the three heads](ideas/page/languages.md) or open [Greek wide](ideas/page/proofs/head-el-1440.jpg), [phone](ideas/page/proofs/head-el-390.jpg) and [contents](ideas/page/proofs/head-menu.jpg). The language always stays in sight. The [English reader](ideas/page/index.html) remains separate.
+- **Sources** · [The language order](briefs/languages.md), the actual English opening and street plan, the existing clock. The Italian and Greek type samples are temporary. No invented Lerian.
+- **Sheets** · Type, page and [M5](m5.md). Same 23 source frames in the current page and A North check. The latest market oculus still uses the earlier town.
+- **Seen by** · Codex in local Chromium. Checked the selector at nine widths, Escape, contents, back and forward. The browser used Georgia for the whole Greek paragraph and Helvetica Neue for the controls. The bundled Baskervville only has Latin.
+- **Inferred** · Let the map say Λακκί for a Greek reader. A fourth test slot and 20 percent larger Greek navigation needed the compact layout at 1161. It now stays compact to 1279. No names or labels added to the actual manuscript.
+- **Needs** · Builder, take the space and the positions for the switch. Story supplies the words. Check other platforms before it goes out.
+
 ## 174 · What the water sounded like
 
 - **What** · [Cutting copy from disk](films/board/sunday/index.html) and [all 24 beats on one page](films/board/sunday/README.md). Run eight minutes thirty, or jump from 09 to 11 to 15. [Quay patch](patches/174-quay.patch) first. [Separate option for 07](patches/174-pier.patch) applies after it.

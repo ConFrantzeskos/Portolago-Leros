@@ -34,6 +34,72 @@
     }
   })
 
+  // Local first-screen proof only. The chapter text still belongs to the English edition.
+  // A fourth label can come from the same list once a reader on Leros has approved it.
+  const edition = new URL(location.href).searchParams.get('head')
+  const proofs = {
+    en: { name: 'English', label: 'Language', menu: toggle.textContent, title: 'Portolago',
+      intro: lead.textContent, chapter: $('.read').textContent, film: $('#play-film small').textContent,
+      links: Array.from(nav.querySelectorAll('a'), a => a.textContent) },
+    it: { name: 'Italiano', label: 'Lingua', menu: 'Indice', title: 'Portolago',
+      intro: 'Nel porto di Leros la strada segue la curva della baia. Fra i pini, il cinema, il mercato e le case di una città italiana che oggi si chiama Lakki.',
+      chapter: 'Leggi il racconto', film: 'Film in arrivo',
+      links: ['Racconto', 'Film', 'Mappa', 'Edifici', 'Cronologia', 'Dietro le quinte'] },
+    el: { name: 'Ελληνικά', label: 'Γλώσσα', menu: 'Περιεχόμενα', title: 'Λακκί',
+      intro: 'Στο Λακκί της Λέρου, ο δρόμος παίρνει τη στροφή του κόλπου. Κάτω από το ρολόι της αγοράς αρχίζει η βόλτα μας στην πόλη που οι Ιταλοί ονόμασαν Πορτολάγκο.',
+      chapter: 'Η αφήγηση', film: 'Προσεχώς',
+      links: ['Αφήγηση', 'Ταινίες', 'Χάρτης', 'Κτίρια', 'Χρονολόγιο', 'Η δημιουργία'] }
+  }
+  if (Object.hasOwn(proofs, edition)) {
+    const strip = elt('div', 'languages')
+    strip.setAttribute('role', 'group')
+    nav.after(strip)
+    for (const [id, { name }] of Object.entries(proofs)) {
+      const a = elt('a', '', name)
+      const url = new URL(location.href)
+      url.searchParams.set('head', id)
+      url.hash = ''
+      a.href = url.href
+      a.lang = id
+      strip.append(a)
+    }
+    const apply = id => {
+      const words = proofs[id]
+      cover.lang = id
+      strip.setAttribute('aria-label', words.label)
+      for (const a of strip.children) {
+        if (a.lang === id) a.setAttribute('aria-current', 'true')
+        else a.removeAttribute('aria-current')
+      }
+      nav.querySelectorAll('a').forEach((a, i) => {
+        a.textContent = words.links[i]
+        a.hreflang = 'en'
+      })
+      toggle.textContent = words.menu
+      const title = $('.panorama h1')
+      title.lang = id === 'el' ? 'el' : 'it'
+      title.textContent = words.title
+      lead.textContent = words.intro
+      $('.read').textContent = words.chapter
+      $('.read').hreflang = 'en'
+      $('#play-film small').textContent = words.film
+      $('#play-film b').lang = 'it'
+      expand(false)
+    }
+    apply(edition)
+    strip.addEventListener('click', e => {
+      const a = e.target.closest('a')
+      if (!a || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button) return
+      e.preventDefault()
+      history.pushState(null, '', a.href)
+      apply(a.lang)
+    })
+    window.addEventListener('popstate', () => {
+      const id = new URL(location.href).searchParams.get('head')
+      if (Object.hasOwn(proofs, id)) apply(id)
+    })
+  }
+
   const spread = elt('div', 'spread wide')
   const opening = $('#lake > .plate')
   const text = opening.nextElementSibling
