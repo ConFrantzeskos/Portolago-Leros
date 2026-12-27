@@ -28,6 +28,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
+import canon
 import arredi
 import bedding
 import incis
@@ -1986,13 +1987,13 @@ PLAN = {
     "villa-04": (type_b1, "Villa type B.1", 14, dict(wall="eee8dc", joinery="dfd8c8", blind="9c8a68")),
 }
 STREET = 7.4                              # half of the 14.8 m between the facing fences of types B and A
-site = lambda key, number, sheet, grid, turn, level, x0, x1, y: dict(site=number, sheet=sheet, grid=grid, turn=turn, level=level, plot=LAND[key]["plot"],
-                                                                    street=[(x0, y - STREET), (x1, y - STREET), (x1, y), (x0, y)])
+site = lambda key, number, x0, x1, y: dict(site=number, **canon.place(key), plot=LAND[key]["plot"],
+                                           street=[(x0, y - STREET), (x1, y - STREET), (x1, y), (x0, y)])
 SITES = {
-    "villa-01": site("villa-01", "01", (12.05, 12.55), (2674.749, -3701.128), -76.387, 5.4055, 0.5, 28.7, -5.1),
-    "villa-02": site("villa-02", "02", (17.0, 5.70), (2677.876, -3740.476), -76.387, 6.1400, -4.75, 36.4, -4.9),
-    "villa-03": site("villa-03", "03", (13.3, 10.1), (2638.688, -3752.037), 103.613, 5.3472, -3.6, 38.4, -5.0),
-    "villa-04": site("villa-04", "04", (16.5, 5.45), (2690.382, -3796.004), -76.387, 4.4198, -5.4, 39.3, -5.0),
+    "villa-01": site("villa-01", "01", 0.5, 28.7, -5.1),
+    "villa-02": site("villa-02", "02", -4.75, 36.4, -4.9),
+    "villa-03": site("villa-03", "03", -3.6, 38.4, -5.0),
+    "villa-04": site("villa-04", "04", -5.4, 39.3, -5.0),
 }
 # The ground behind type A lies lower. These boxes reach in under the house and under the front garden, which stand on walls of their own.
 SITES["villa-03"].update(founded=True, terrace=[(list(Polygon(LAND["villa-03"]["plot"]).difference(Polygon(UPPER_A)).buffer(-0.07, join_style=2).exterior.coords)[:-1], LOW_A)])

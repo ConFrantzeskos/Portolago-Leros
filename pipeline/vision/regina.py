@@ -37,9 +37,10 @@ import tamarisk
 from hospital import settle, Works, common
 from kit import Body, Path, casement, rect, roller
 import materials as M
+import canon
 
 RISE = 0.0145
-SITES = {"regina": dict(site="24", sheet=(0, 0), grid=(2576.214, -3606.221), turn=101.841, level=5.30, climb=RISE, street=[(-9, -19), (38, -19), (38, -42), (-9, -42)], plot=[(-36, -9.6), (36, -9.6), (36, 10), (-36, 10)],
+SITES = {"regina": dict(site="24", **canon.place("regina"), climb=RISE, street=[(-9, -19), (38, -19), (38, -42), (-9, -42)], plot=[(-36, -9.6), (36, -9.6), (36, 10), (-36, 10)],
                         grade=[(-60, -44, 60, 34, 5.30 - 60 * RISE, 5.30 + 60 * RISE)])}
 AM = dict(day="1939-04-21", hour=8.6, sky="blue")
 VIEWS = dict(

@@ -39,12 +39,26 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 **Few things in hand.** Each of us has one job in hand and one next. Work that waits half done is a cost, since it goes stale when something under it moves.
 
+## We mend, we don't begin again
+
+**Nothing on this list is a rebuild.** The owner has said it more than once: don't reinvent the wheel. What exists stays, and is changed only where a measurement or a source shows that it is wrong.
+
+| We have | What happens to it |
+| --- | --- |
+| Nineteen modelled buildings with their rooms and furniture | They stay. Each is held against its sheets and photographs, and what is out is mended in place |
+| The town, its streets, trees, boats, cars and lamps | They stay, and move with the ground under them. The sea wall is replaced, the hotel and the cinema are put where they stood |
+| 244 chosen views, about 100 shots of the walks, the owner's two-minute market film | The cameras stay and are tested on the corrected town. The market film stays as it is |
+| The story, the archive pictures, the captions, the boards | They stay and are read through once more, not written again |
+| The research, the standards, the light and colour tests | They stay. New research answers a question that nothing in the house answers |
+
+**Before anybody makes a thing:** look whether we have it, then whether somebody else has solved it well and lets us use it (a published survey, a proven tool, a scanned object with a clean licence, the engine's own feature). Say in the push where you looked. Only then make it.
+
 ## The list
 
 | | Work | Leads | Done when |
 | --- | --- | --- | --- |
 | **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Builder. Codex and Antigravity measure blind | Both surveys are in and the differences settled by a further source; the grey town falls on the photograph of 1940 and three more within the limits of [layers.md](pipeline/vision/standards/layers.md); the owner has seen it |
-| **2** | **The pilot: the Mercato, from shell to page.** Shell against sheets and photographs, rooms, light, two photographs, its entry on the page, and the same ten seconds of its walk in Blender and in Unreal | Builder; Codex the Unreal half; Antigravity the evidence | Every stage passed by somebody other than its maker; the engine chosen; minutes per picture and per second of film measured; the owner says yes |
+| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, rooms, light, two photographs, its entry on the page, and the same ten seconds of its walk in Blender and in Unreal | Builder; Codex the Unreal half; Antigravity the evidence | Every stage passed by somebody other than its maker; the engine chosen; minutes per picture and per second of film measured; the owner says yes |
 | **3** | **The other eighteen, in waves,** by the pilot's checklist | Builder | Each building passes each stage. A wave is closed before the next opens |
 | **4** | **The page.** Its English words, archive pictures and map rest on nothing above, so they are finished beside 1 and 2. It is ready to open with the story, the Mercato and wave one, the rest marked "coming soon"; each wave adds its buildings. Italian and Greek follow the approved English | Antigravity the words, Codex the design, builder the page | A stranger has read it through on a phone; the owner decides when it goes live |
 | **5** | **The walks,** each drawn when its building has passed, at night | M5; Codex the boards | Two people who didn't make it have watched it at full size |
@@ -104,6 +118,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 7. **The film sums.** Are they right? Codex: from real timings on the M5 if you have them. What would you do about it: shorter walks, another engine, fewer pixels, or something else?
 8. **Is the Mercato the right pilot?** If not, which, and why?
 9. **Your own share.** What should you have in hand that you haven't, and what should somebody else do instead of you?
+10. **The wheel.** Where does this plan make again something that we already have, or that somebody else has already solved? Name the file, tool or source.
 
 For every change, say what it costs and what moves back to make room.
 

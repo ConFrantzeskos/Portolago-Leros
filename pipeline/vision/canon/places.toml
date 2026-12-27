@@ -1,0 +1,302 @@
+# Layer 4: where the buildings stand. `sheet` is a point of a building's own drawing, `grid` the same point in the town, `turn` how far the drawing is
+# turned anticlockwise, `level` its ground floor in metres above the sea.
+#
+# STATE: OPEN. These are the places of the first weeks, moved here out of the code as they were. Nobody but the builder has measured them, several are
+# known to be wrong (see open.md), and no finished picture may be drawn from them.
+#
+# To be filled in from the survey for each: grade (A photographed, B measured, C drawn, D inferred, E imagined), source, foot (its outline at the foot
+# of the wall in its own drawing) and measured (one line for each surveyor).
+
+[barracks]
+name = "Caserma Marinai, the sailors' barracks"
+sheet = [0, 0]
+grid = [2364.045, -4044.178]
+turn = 6.464
+level = 2.53
+state = "built"
+
+[church]
+name = "San Francesco"
+sheet = [0, 0]
+grid = [2852.8, -3779.7]
+turn = 31.26
+level = 1.72
+state = "built"
+
+[cinema]
+name = "Cinema-theatre"
+with = "hotel"            # one block with the hotel: they share a wall and move together
+level = 1.9
+state = "built"
+
+[customs]
+name = "Customs house"
+sheet = [11.2, 8.45]
+grid = [2873.05, -3936.68]
+turn = -11.5
+level = 1.75
+state = "built"
+
+[warehouse-25]
+name = "Warehouse on the west quay"
+sheet = [0, 0]
+grid = [2309.292, -4036.575]
+turn = 9.56
+level = 1.95
+state = "built"
+
+[gonia-26]
+name = "Headquarters building on the corner"
+sheet = [0, 0]
+grid = [2272.659, -4068.959]
+turn = 23.73
+level = 1.592
+state = "built"
+
+[casarossa-27]
+name = "Casa Rossa"
+sheet = [0, 0]
+grid = [2218.985, -4105.149]
+turn = 39.45
+level = 2.4
+state = "built"
+
+[iceworks-28]
+name = "Ice works"
+sheet = [0, 0]
+grid = [2408.932, -3959.155]
+turn = 8.11
+level = 2.812
+state = "built"
+
+[mattantou-29]
+name = "House behind the ice works"
+sheet = [0, 0]
+grid = [2410.583, -3928.769]
+turn = 156.813
+level = 4.442
+state = "built"
+
+[comandante-16]
+name = "The commander's house"
+sheet = [0, 0]
+grid = [2219.05, -4167.95]
+turn = 163.66
+level = 11.4
+state = "built"
+
+[hospital]
+name = "Naval hospital"
+sheet = [0, 0]
+grid = [2222.865, -3719.658]
+turn = 28.4
+level = 12.742
+state = "built"
+
+[hotel]
+name = "Albergo Roma"
+sheet = [0, 0]
+grid = [2748, -3896]
+turn = 191.8
+level = 1.75
+state = "built"
+
+[palazzina-05]
+name = "Petty officers' flats"
+sheet = [8.5, 4.6]
+grid = [2930.62, -3657.49]
+turn = -102.589
+level = 5.323
+state = "built"
+
+[palazzina-06]
+name = "Petty officers' flats"
+sheet = [10.4, 4.45]
+grid = [2925.78, -3682.56]
+turn = -102.589
+level = 5.2769
+state = "built"
+
+[palazzina-07]
+name = "Petty officers' flats"
+sheet = [8.5, 4.9]
+grid = [2920.64, -3706.92]
+turn = -102.589
+level = 5.5311
+state = "built"
+
+[palazzina-08]
+name = "Petty officers' flats"
+sheet = [10.4, 4.45]
+grid = [2917.17, -3746.83]
+turn = -74.925
+level = 5.7369
+state = "built"
+
+[palazzina-09]
+name = "Petty officers' flats"
+sheet = [8.5, 4.9]
+grid = [2893.35, -3642.58]
+turn = 108.884
+level = 6.0385
+state = "built"
+
+[palazzina-10]
+name = "Petty officers' flats"
+sheet = [8.5, 4.9]
+grid = [2885.37, -3712.15]
+turn = 77.411
+level = 5.9962
+state = "built"
+
+[querini]
+name = "Shops of Via Querini Stampalia"
+sheet = [0.0, 0.0]
+grid = [2815.0, -3895.0]
+turn = 0.0
+level = 1.8
+state = "built"
+
+[regina]
+name = "Caserma Regina, as built"
+sheet = [0, 0]
+grid = [2576.214, -3606.221]
+turn = 101.841
+level = 5.3
+state = "built"
+
+[regina-1934]
+name = "Caserma Regina, the design of 1934"
+sheet = [0, 0]
+grid = [2576.214, -3606.221]
+turn = 101.841
+level = 5.05
+state = "never built"
+
+[rifugio]
+name = "Mouth of the hospital's shelter"
+sheet = [0, 0]
+grid = [2189.9, -3689.2]
+turn = 28.4
+level = 12.64
+state = "built"
+
+[school]
+name = "School"
+sheet = [54.4, 26.45]
+grid = [2939.15, -3984.9]
+turn = -102.67
+level = 1.9
+state = "built"
+
+[townhall]
+name = "Town hall and Casa del Fascio"
+sheet = [27.415, 33.583]
+grid = [2674.815, -3891.038]
+turn = 7.9
+level = 1.35
+state = "built"
+
+[club]
+name = "Club, never built"
+sheet = [0, 0]
+grid = [2476.0, -4029.0]
+turn = 128.0
+level = 1.8
+state = "never built"
+
+[ginnasio]
+name = "Gymnasium, never built"
+sheet = [16.0, 7.0]
+grid = [2490.0, -3780.0]
+turn = -100.0
+level = 5.15
+state = "never built"
+
+[balilla]
+name = "Balilla house, never built"
+sheet = [10.2, 6.7]
+grid = [2877.0, -3905.0]
+turn = -101.5
+level = 1.85
+state = "never built"
+
+[airmen]
+name = "Airmen's quarters"
+sheet = [21.95, 0.0]
+grid = [2440.0, -3680.0]
+turn = -85.0
+level = 7.1
+state = "built"
+
+[villa-01]
+name = "Officers' villa"
+sheet = [12.05, 12.55]
+grid = [2674.749, -3701.128]
+turn = -76.387
+level = 5.4055
+state = "built"
+
+[villa-02]
+name = "Officers' villa"
+sheet = [17.0, 5.7]
+grid = [2677.876, -3740.476]
+turn = -76.387
+level = 6.14
+state = "built"
+
+[villa-03]
+name = "Officers' villa"
+sheet = [13.3, 10.1]
+grid = [2638.688, -3752.037]
+turn = 103.613
+level = 5.3472
+state = "built"
+
+[villa-04]
+name = "Officers' villa"
+sheet = [16.5, 5.45]
+grid = [2690.382, -3796.004]
+turn = -76.387
+level = 4.4198
+state = "built"
+
+[workers-11]
+name = "Workers' houses"
+sheet = [12.03, 5.1]
+grid = [2512.63, -3888.53]
+turn = -159.116
+level = 4.6456
+state = "built"
+
+[workers-12]
+name = "Workers' houses"
+sheet = [9.75, 5.6]
+grid = [2481.65, -3900.71]
+turn = -159.116
+level = 5.1445
+state = "built"
+
+[workers-13]
+name = "Workers' houses"
+sheet = [11.3, 5.05]
+grid = [2470.72, -3935.69]
+turn = -58.801
+level = 3.987
+state = "built"
+
+[workers-14]
+name = "Workers' houses"
+sheet = [11.3, 5.05]
+grid = [2492.69, -3965.6]
+turn = -50.255
+level = 3.3696
+state = "built"
+
+[workers-15]
+name = "Workers' houses"
+sheet = [9.75, 5.6]
+grid = [2535.73, -3978.16]
+turn = 15.122
+level = 2.3334
+state = "built"

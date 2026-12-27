@@ -592,6 +592,26 @@ def ground(name, light, dark, scale=60, wide=0.35, height=0.006, rough=0.95):
     return t.mat
 
 
+def pressed(name, tint="f3f8f4"):
+    """Thick glass, for a tumbler or a jar: it bends what is seen through it. Light passes to what stands behind, so that its shadow is a pale one with a darker edge;
+    after the sixth wall a ray goes straight on, so that a row of glasses does not turn black."""
+    t = Tree(name)
+    s, clear, both = t.add("ShaderNodeBsdfGlass"), t.add("ShaderNodeBsdfTransparent"), t.add("ShaderNodeMixShader")
+    s.inputs["Color"].default_value, s.inputs["Roughness"].default_value, s.inputs["IOR"].default_value = srgb(tint), 0.0, 1.50
+    path, late, either, face = t.add("ShaderNodeLightPath"), t.add("ShaderNodeMath", operation="GREATER_THAN"), t.add("ShaderNodeMath", operation="MAXIMUM"), t.add("ShaderNodeLayerWeight")
+    late.inputs[1].default_value = 6.5
+    face.inputs["Blend"].default_value = 0.30
+    t.links.new(t.mix((0.94, 0.955, 0.945, 1), (0.42, 0.46, 0.44, 1), face.outputs["Facing"]), clear.inputs[0])
+    t.links.new(path.outputs["Transmission Depth"], late.inputs[0])
+    t.links.new(late.outputs[0], either.inputs[0])
+    t.links.new(path.outputs["Is Shadow Ray"], either.inputs[1])
+    t.links.new(either.outputs[0], both.inputs[0])
+    t.link(s, both.inputs[1])
+    t.link(clear, both.inputs[2])
+    t.link(both, t.out.inputs[0])
+    return t.mat
+
+
 def glass(name="Glass", tint="f4f8f6"):
     """Thin window glass: clear when faced, reflective at an angle, and no slow caustics."""
     t = Tree(name)
@@ -677,6 +697,24 @@ def solid_walnut(name, hexa="75502f"):
     t.links.new(tone, s.inputs["Base Color"])
     s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 0.12, 0.24
     t.link(t.bump(pores.outputs[0], 0.25, 0.0002), s.inputs["Normal"])
+    return t.mat
+
+
+def curtain(name, hexa, through=0.40):
+    """Washed cotton at a window: part of the daylight comes through it, more where it hangs single, and the weave only just shows."""
+    t = Tree(name)
+    at, c = t.place(), srgb(hexa)
+    weave, crease = t.noise(at, 520, 2), t.noise(at, 14, 4, 0.55)
+    colour = t.mix(shade(c, 0.94), shade(c, 1.03), weave.outputs[0])
+    s, b, m = t.shader(None, 0.9), t.add("ShaderNodeBsdfTranslucent"), t.add("ShaderNodeMixShader")
+    t.links.new(colour, s.inputs["Base Color"])
+    t.links.new(colour, b.inputs[0])
+    s.inputs["Specular IOR Level"].default_value = 0.2
+    t.link(t.bump(weave.outputs[0], 0.3, 0.0005, t.bump(crease.outputs[0], 0.4, 0.004)), s.inputs["Normal"])
+    m.inputs[0].default_value = through
+    t.link(s, m.inputs[1])
+    t.link(b, m.inputs[2])
+    t.link(m, t.out.inputs[0])
     return t.mat
 
 

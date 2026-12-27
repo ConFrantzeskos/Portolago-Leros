@@ -52,9 +52,10 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 import arredi
-from kit import Body, Path, arch, casement, disc, rect, triangles
+from kit import Body, Path, arch, casement, disc, pieces, rect, triangles
 import materials as M
 import rooms
+import canon
 
 X0, X1, YN = -15.98, 0.10, -4.89         # street side, portico side and back
 CX, CY, R = -7.94, 32.0, 8.04            # the drum
@@ -77,7 +78,7 @@ SCREEN = (5.40, 3.94, 7.70, 2.05)        # width, height, y of the face and z of
 COURT = ((18.40, 1.62), (21.10, 1.62), (23.45, 1.62))  # exits to the portico, from the plan
 HIGH = (12.98, 18.24, 23.53)             # windows over the portico, from the solve
 
-SITES = {"cinema": dict(site="17", sheet=(0.0, 0.0), grid=(2748.0, -3896.0), turn=191.8, level=1.90,
+SITES = {"cinema": dict(site="17", **canon.place("cinema"),
                         plot=[(-17.35, -6.1), (0.05, -6.1), (0.05, 4.95), (5.1, 4.95), (5.1, 32.9), (2.8, 33.1), (1.1, 36.0), (-0.8, 38.9), (-3.6, 40.9), (-7.94, 41.9), (-12.0, 41.0), (-15.0, 38.9), (-17.0, 35.8), (-17.4, 32.2)],
                         street=[(-25.8, -7.0), (-18.1, -7.0), (-18.1, 32.2), (-25.8, 32.2)])}
 MORNING = dict(day="1938-04-21", hour=8.6, sky="blue")
@@ -93,7 +94,7 @@ VIEWS = {
     "walk": dict(at=(2.5, 30.6, 1.55), to=(2.05, 6.0, 1.75), lens=26, stops=0.5, **AFTER),
     "exits": dict(at=(-21.6, 34.2, 1.5), to=(-15.6, 21.0, 2.8), lens=30, **MORNING),
     "foyer": dict(at=(-11.9, 32.2, 2.15), to=(-3.2, 33.9, 2.58), lens=21, stops=3.0, warmth=-0.5, **MORNING),
-    "hall": dict(at=(-9.4, 27.3, 2.05), to=(-7.2, 10.4, 3.5), lens=21, stops=4.0, warmth=-3.8, **MORNING),
+    "hall": dict(at=(-9.2, 20.6, 1.85), to=(-7.5, 10.4, 3.7), lens=22, stops=4.0, warmth=-3.8, **MORNING),
     "balcony": dict(at=(-12.6, 28.9, 6.75), to=(-6.6, 10.4, 3.6), lens=22, stops=4.0, warmth=-3.8, **MORNING),
     "stage": dict(at=(-10.2, 10.6, 2.65), to=(-6.9, 29.0, 3.9), lens=20, stops=4.0, warmth=-3.8, **MORNING),
     "hero": dict(at=(-3.02, 35.55, 2.80), to=(-2.933, 34.586, 2.931), lens=34, level=False, focus=(5.6, 0.98), day="1938-04-21", hour=8.6, sky="blue"),
@@ -302,7 +303,7 @@ def palette():
         boards=M.boards("Stage boards", hexa="8a6440", rough=0.5),
         lino=rooms.oil("Hall linoleum", "a99574", 0.30),
         walnut=rooms.veneer("Walnut panelling", "a5835c"),
-        velvet=velvet("Red velvet", "9a2a24"),
+        velvet=velvet("Red velvet", "8a2f29"),
         drape=velvet("Lobby curtain", "cdbb95"),
         cream=velvet("Blind cloth", "b7a67e"),
         screen=M.plaster("Screen", "f1efe9", 0.95, 0.1, 0),
@@ -660,12 +661,11 @@ def hall_floor(y):
 
 def seat(b, x, y, z, up, rnd):
     """A tip-up plywood chair facing the stage. x is its middle, y the back."""
-    w = 0.505
-    g = 5
-    lean = rnd.uniform(-0.004, 0.004)
+    w, g = 0.529, 10                                             # the back all but fills the space between two standards, 6 mm clear at either side
     rows = []
-    for zz, dy in ((0.44, 0.0), (0.66, 0.03), (0.87, 0.075), (0.89, 0.08)):
-        rows.append([(x - w / 2 + 0.02 + (w - 0.04) * i / g, y + dy + lean - 0.035 * (1 - (2 * i / g - 1) ** 2) * -1, z + zz) for i in range(g + 1)])
+    for zz, dy, cut in ((0.44, 0.0, 0.0), (0.55, 0.013, 0.0), (0.66, 0.030, 0.0), (0.77, 0.052, 0.0), (0.845, 0.069, 0.0), (0.872, 0.0755, 0.008), (0.886, 0.079, 0.022), (0.892, 0.0805, 0.040)):
+        half = (w - 0.04) / 2 - cut
+        rows.append([(x + half * (2 * i / g - 1), y + dy + 0.035 * (1 - (half / (w / 2 - 0.02) * (2 * i / g - 1)) ** 2), z + zz) for i in range(g + 1)])
     for off in (0.0, 0.014):
         for lo, hi in zip(rows, rows[1:]):
             for i in range(g):
@@ -675,11 +675,36 @@ def seat(b, x, y, z, up, rnd):
     top = rows[-1]
     for i in range(g):
         b.face([(top[i][0], top[i][1], top[i][2]), (top[i + 1][0], top[i + 1][1], top[i + 1][2]), (top[i + 1][0], top[i + 1][1] + 0.014, top[i + 1][2]), (top[i][0], top[i][1] + 0.014, top[i][2])], "ply")
-    run = Path.poly([(x - w / 2 + 0.03, y), (x + w / 2 - 0.03, y)])
+    for lo, hi in zip(rows, rows[1:]):                           # the two edges
+        for i, turned in ((0, True), (g, False)):
+            q = [lo[i], (lo[i][0], lo[i][1] + 0.014, lo[i][2]), (hi[i][0], hi[i][1] + 0.014, hi[i][2]), hi[i]]
+            b.face(q[::-1] if turned else q, "ply")
+    # Two iron lugs cast on each standard reach in behind the back, and two bolts go through each.
+    for k in (-1, 1):
+        for zz, dy in ((0.565, 0.0155), (0.795, 0.0575)):
+            a, c = x + k * 0.2508, x + k * 0.196
+            deep = lambda q: y + dy + 0.0142 + 0.035 * (1 - ((q - x) / (w / 2 - 0.02)) ** 2)
+            plate = [(a, deep(a), z + zz - 0.022), (c, deep(c), z + zz - 0.016), (c, deep(c), z + zz + 0.016), (a, deep(a), z + zz + 0.022)]
+            back = [(p, q + 0.004, r) for p, q, r in plate]
+            b.face(plate if k > 0 else plate[::-1], "iron")
+            b.face(back[::-1] if k > 0 else back, "iron")
+            for i in range(4):
+                j = (i + 1) % 4
+                b.face([plate[i], back[i], back[j], plate[j]] if k > 0 else [plate[j], back[j], back[i], plate[i]], "iron")
+            for q in (0.236, 0.210):
+                at = x + k * q
+                b.tube([(at, deep(at) + 0.003, z + zz), (at, deep(at) + 0.0072, z + zz)], 0.0055, "iron", 8)
+                b.tube([(at, deep(at) - 0.0165, z + zz), (at, deep(at) - 0.0136, z + zz)], 0.0060, "iron", 10)
+        b.tube([(x + k * 0.2515, y - 0.050, z + 0.418), (x + k * 0.216, y - 0.050, z + 0.418)], 0.0105, "iron", 14)      # the pin the seat tips on
+    run = Path.poly([(x - 0.238, y), (x + 0.238, y)])
     if up:
         b.profile(run, [(0.035, z + 0.43), (0.055, z + 0.43), (0.115, z + 0.78), (0.10, z + 0.80), (0.09, z + 0.78)], "ply")
     else:
         b.profile(run, [(0.02, z + 0.405), (0.36, z + 0.43), (0.385, z + 0.425), (0.39, z + 0.44), (0.36, z + 0.45), (0.02, z + 0.425)], "ply")
+    for k in (-1, 1):                                            # an iron cheek at each end of the seat takes the pin
+        cheek = Path.poly([(x + k * 0.232, y + 0.10), (x + k * 0.232, y - 0.42)])
+        cut = [(0.118, 0.395), (0.185, 0.400), (0.190, 0.52), (0.176, 0.56), (0.158, 0.52), (0.130, 0.435)] if up else [(0.128, 0.398), (0.300, 0.412), (0.360, 0.418), (0.355, 0.424), (0.170, 0.436), (0.128, 0.432)]
+        b.panel(cheek, Polygon([(p, q + z) for p, q in cut]), 0.004, -0.004, "iron", "iron", "iron", "iron")
 
 
 def standard(b, x, y, z):
@@ -844,7 +869,10 @@ def foyer(b, wood, floors, panes):
             if q.is_empty:
                 continue
             floors.slab(q, z - 0.035, z, "tread")
-            base = q.buffer(-0.028)      # the tread stands out over its riser, so that each step has its own line of shade
+            # The tread stands out over its riser, so that each step has its own line of shade; at the sides the riser still runs into the wall.
+            before = unary_union([flip(o, side) for j, o in stairs if j == k - 1])
+            base = q.difference(q.boundary.intersection(before.buffer(0.004)).buffer(0.028, cap_style="flat")) if not before.is_empty else q
+            base = max(pieces(base), key=lambda g: g.area)
             floors.slab(base, LAND if k < 7 else z - rise - 0.20, z - 0.035, "tread" if k < 7 else "inside")
         x0, x1 = sorted((CX + side * (WELL - 0.15), CX + side * (ro + 0.005)))
         floors.slab(box(x0, REAR + 0.29, x1, HEAD_Y), UP - 0.16, UP, "tread", under="soffit")

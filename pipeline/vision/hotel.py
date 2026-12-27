@@ -47,7 +47,7 @@ several patterns and colours), and all furniture. The press of 1938 lists 19 roo
 """
 
 import random
-from math import atan2, cos, hypot, pi, radians, sin
+from math import atan2, cos, exp, hypot, pi, radians, sin
 
 import bmesh
 import bpy
@@ -59,7 +59,8 @@ from shapely.ops import unary_union
 import arredi
 import materials as M
 import rooms
-from kit import Body, Path, casement, disc, ledge, rect
+from kit import Body, Path, bent, casement, disc, ledge, rect
+import canon
 
 COPING, FIELD = "7f3b2d", "947546"
 
@@ -77,7 +78,7 @@ PIERS = [30.55, 25.50, 20.50, 15.25, 10.15]
 PAIRS = [-5.95, -11.66, -17.42]                       # paired French windows to the west
 BAYS = [(-8.20, -3.66), (-13.93, -9.39), (-19.70, -15.14)]
 
-SITES = {"hotel": dict(site="17", sheet=(0, 0), grid=(2748, -3896), turn=191.8, level=1.75,
+SITES = {"hotel": dict(site="17", **canon.place("hotel"),
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
 PAVED = {}         # the pavement round the building, filled by build(): the earth is kept below it
@@ -260,8 +261,9 @@ def palette():
         chrome=M.paint("Nickelled tube", "c9c9c4", 0.16, 1.0),
         brass=M.paint("Brass", "a88746", 0.28, 0.9),
         milk=M.paint("Opal glass", "f4f0e4", 0.18),
-        leather=M.paint("Oxblood leather", "5a2320", 0.42),
-        green=M.paint("Green leather", "33473a", 0.42),
+        leather=arredi.hide("Oxblood leather", "5a2320"),
+        green=arredi.hide("Green leather", "33473a"),
+        webbing=cloth("Webbing", "a8926a", 0.0, 900),
         baize=M.paint("Billiard cloth", "1f5a3a", 0.95),
         ivory=M.paint("Ivory", "ece2c8", 0.14),
         marble=M.marble("White marble", ("e6e2d8",), 0.13, keep=0.75, wear=0.15),
@@ -506,6 +508,45 @@ def cushion(b, at, u0, v0, u1, v1, w, high, mat, n=8, crown=0.35):
             b.face([top(i, j + 1, -1), top(i + 1, j + 1, -1), top(i + 1, j, -1), top(i, j, -1)], mat)
 
 
+def squab(b, at, u0, v0, u1, v1, w, high, mat, r=0.026, seed=0):
+    """A boxed leather pad: flat below, its top a little full and sat in, its edges sewn over a cord."""
+    rnd = random.Random(seed)
+    dent, tilt = [(rnd.uniform(-0.1, 0.1), rnd.uniform(-0.05, 0.12), rnd.uniform(0.004, 0.011)) for _ in range(2)], rnd.uniform(-0.002, 0.002)
+    near = (0, 0.0015, 0.005, 0.011, 0.018, r)
+    line = lambda a, c: sorted([a + d for d in near] + [c - d for d in near] + [a + r + (c - a - 2 * r) * k / 11 for k in range(1, 11)])
+    us, vs = line(u0, u1), line(v0, v1)
+    mu, mv = (u0 + u1) / 2, (v0 + v1) / 2
+
+    def drop(u, v):
+        x, y = max(0.0, r - min(u - u0, u1 - u)), max(0.0, r - min(v - v0, v1 - v))
+        return r - max(0.0, r * r - min(r, hypot(x, y)) ** 2) ** 0.5
+
+    def corner(u, v):
+        """The plan's corners are round as well."""
+        x, y = max(0.0, r - min(u - u0, u1 - u)), max(0.0, r - min(v - v0, v1 - v))
+        d = hypot(x, y)
+        if d <= r or not d:
+            return u, v
+        return u + (1 if u < mu else -1) * x * (1 - r / d), v + (1 if v < mv else -1) * y * (1 - r / d)
+
+    def top(u, v):
+        a, c = (u - mu) / (u1 - mu), (v - mv) / (v1 - mv)
+        full = 0.020 * (1 - a ** 2) ** 0.7 * (1 - c ** 2) ** 0.7 - sum(d * exp(-((a - x) / 0.55) ** 2 - ((c - y) / 0.5) ** 2) for x, y, d in dent)
+        return at(*corner(u, v), w + high - drop(u, v) + full + tilt * a + 0.0008 * sin(31 * u + 9 * v))
+    under = lambda u, v: at(*corner(u, v), w + 0.6 * drop(u, v))
+    n, m = len(us), len(vs)
+    for i in range(n - 1):
+        for j in range(m - 1):
+            q = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
+            b.face([top(us[x], vs[y]) for x, y in q], mat)
+            b.face([under(us[x], vs[y]) for x, y in q[::-1]], mat)
+    rim = [(u, v0) for u in us] + [(u1, v) for v in vs[1:]] + [(u, v1) for u in us[-2::-1]] + [(u0, v) for v in vs[-2:0:-1]]
+    for p, q in zip(rim, rim[1:] + rim[:1]):
+        b.face([under(*p), under(*q), top(*q), top(*p)], mat)
+    for h in (w + 0.6 * r, w + high - r):
+        b.tube([at(*corner(u, v), h) for u, v in rim[::1]], 0.0034, mat, 8, closed=True)
+
+
 def bentwood(b, x, y, z, turn):
     """The Viennese cafe chair, front towards +v."""
     at = place(x, y, z, turn)
@@ -527,14 +568,23 @@ def easy(b, x, y, z, turn, mat="leather"):
     at = place(x, y, z, turn)
     for k in (-1, 1):
         u = k * 0.30
-        loop = [(-0.34, 0.013), (0.30, 0.013), (0.355, 0.03), (0.375, 0.08), (0.375, 0.50), (0.355, 0.555), (0.30, 0.575), (-0.30, 0.575), (-0.36, 0.555), (-0.385, 0.50)]
-        b.tube([at(u, v, w) for v, w in loop] + [at(u, -0.42, 0.30)], 0.0125, "chrome", 10)
-        b.tube([at(u * 0.86, 0.33, 0.385), at(u * 0.86, -0.28, 0.315), at(u * 0.86, -0.33, 0.35), at(u * 0.86, -0.46, 0.80)], 0.0125, "chrome", 10)
+        b.tube(bent([at(u, v, w) for v, w in ((-0.34, 0.013), (0.375, 0.013), (0.375, 0.575), (-0.393, 0.575))], 0.075, 9), 0.0125, "chrome", 18)
+        b.tube(bent([at(u * 0.86, v, w) for v, w in ((0.375, 0.390), (-0.315, 0.311), (-0.46, 0.80))], 0.05, 9), 0.0125, "chrome", 18)
         board(b, at, u - 0.022, -0.22, 0.586, u + 0.022, 0.24, 0.606, "beech")
-    for v, w in ((-0.34, 0.013), (0.33, 0.385), (-0.46, 0.80), (-0.29, 0.316)):
-        b.tube([at(-0.30, v, w), at(0.30, v, w)], 0.0125, "chrome", 10)
-    cushion(b, lambda u, v, w: at(u, v, w + 0.315 + 0.115 * (v + 0.28)), -0.255, -0.27, 0.255, 0.35, 0.02, 0.12, mat)
-    cushion(b, lambda u, v, w: at(u, -0.335 - 0.28 * v + w * 0.9, 0.42 + v), -0.255, 0.0, 0.255, 0.44, 0.0, 0.10, mat)
+    for v, w, e in ((-0.34, 0.013, 0.30), (0.375, 0.390, 0.30), (-0.393, 0.575, 0.30), (-0.46, 0.80, 0.258), (-0.290, 0.314, 0.258)):
+        b.tube([at(-e, v, w), at(e, v, w)], 0.0125, "chrome", 18)
+    # Bands of webbing go over the two rails and round under them. The pads lie on the bands.
+    seat = lambda u, v, w: at(u, v, w + 0.311 + 0.1145 * (v + 0.315))
+    back = lambda u, v, w: at(u, -0.341 - 0.2965 * v + w * 0.959, 0.40 + v + w * 0.284)
+    round_ = [(-0.250, -0.0137), (-0.262, -0.0143), (-0.2715, -0.0065), (-0.2722, 0.0035), (-0.2665, 0.0118), (-0.258, 0.0146)]
+    over = round_ + [(u, 0.0146 - 0.0060 * (1 - (u / 0.258) ** 2)) for u in (-0.17, -0.085, 0.0, 0.085, 0.17)] + [(-u, w) for u, w in round_[::-1]]
+    for hold, starts in ((seat, (-0.250, -0.130, -0.010, 0.110, 0.230)), (back, (0.035, 0.145, 0.255, 0.345))):
+        for v in starts:
+            for (u, w), (p, q) in zip(over, over[1:]):
+                for e, d in ((0.0, 1), (-0.0024, -1)):
+                    b.face([hold(*s) for s in ((u, v, w + e), (p, v, q + e), (p, v + 0.050, q + e), (u, v + 0.050, w + e))][::d], "webbing")
+    squab(b, seat, -0.253, -0.285, 0.253, 0.352, 0.0152, 0.105, mat, 0.026, round(abs(x) * 1000 + abs(y) * 37))
+    squab(b, back, -0.250, 0.030, 0.250, 0.420, 0.0152, 0.085, mat, 0.024, round(abs(x) * 700 + abs(y) * 91))
 
 
 def low_table(b, x, y, z, r=0.32, high=0.52, top="slate"):

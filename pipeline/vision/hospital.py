@@ -40,20 +40,21 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from kit import Body, Path, casement, ledge, pieces, rect, roller, steps
+from kit import Body, Path, bent, casement, disc, ledge, pieces, rect, roller, steps
 import arredi
 import customs
 import life
 import materials as M
 import rooms as R
 import tamarisk
+import canon
 
 LOW = -0.20                             # the ground before the front
-SITES = {"hospital": dict(site="20", sheet=(0, 0), grid=(2222.865, -3719.658), turn=28.4, level=12.742,
+SITES = {"hospital": dict(site="20", **canon.place("hospital"),
                           plot=[(-36, -62), (37, -62), (37, 38), (-36, 38)], front=(-36, -62, 37, -29.6, LOW))}
 AM = dict(day="1939-03-21", hour=8.5, sky="blue")
 VIEWS = dict(
-    hero=dict(at=(14.20, -15.75, 1.38), to=(13.68, -18.35, 0.58), lens=30, level=False, day="1939-01-07", hour=8.3, sky="clear", focus=(5.6, 1.9), roof=True),      # the low sun of a winter morning comes in through the doors
+    hero=dict(at=(13.90, -15.55, 1.72), to=(13.74, -18.60, 1.12), lens=27, level=False, day="1939-01-07", hour=8.3, sky="clear", focus=(5.6, 2.6), roof=True),      # the low sun of a winter morning comes in through the doors
     front=dict(at=(12.6, -58.5, 1.65), to=(-1.6, -30, 4.2), lens=33, **AM),
     entrance=dict(at=(0.5, -58.0, 1.65), to=(0.5, -30.8, 4.6), lens=42, **AM),
     porch=dict(at=(19.6, -36.4, 1.6), to=(12.2, -26.8, 2.9), lens=30, **AM),
@@ -111,7 +112,7 @@ def common():
         black=R.terrazzo("Black terrazzo", R.BLACKS, chip=0.006, rough=0.16, gap=0),
         cream=R.terrazzo("Cream terrazzo", R.WHITES, chip=0.006, gap=0),
         dark=R.terrazzo("Dark stair terrazzo", ("4d4b4a", ("9b9890", "2f2f32", "b9b4a8", "6b6966", "868078")), chip=0.0075, rough=0.22, gap=0),
-        joint=M.paint("Tile joint", "7a715f", 0.8),
+        joint=M.paint("Tile joint", "4b4437", 0.85),
         red=M.paint("Oxide red paint", "a85638", 0.30),
         bed=M.surface("Bed earth", "sandy_gravel", "8a6a4c", 0.55, 0.9, 0.012),
         leaf=life.hedge_leaf(), sprig=M.paint("Young hedge leaf", "7a8f45", 0.5), twig=M.paint("Hedge shade", "2a3320", 0.95), bloom=M.paint("Pale flower", "e9d9c4", 0.6),
@@ -226,6 +227,8 @@ class Works:
         """A pair of framed leaves with glass or panels, a kick plate, a pull and a light above."""
         o = self.wood
         o.panel(path, rect(s, z, w, h).difference(rect(s, z - 1, w - 0.12, h + 0.94)), d + 0.045, d - 0.045, mat, mat, mat, mat)
+        # The rebate: a stop on the far side of the frame that the leaves close against, so that no daylight comes round them.
+        o.panel(path, rect(s, z, w - 0.121, h - 0.0605).difference(rect(s, z - 1, w - 0.15, h + 0.925)), d - 0.0265, d - 0.0445, mat, mat, mat, mat)
         inner = w - 0.12
         each = inner / leaves
         for k in range(leaves):
@@ -241,8 +244,22 @@ class Works:
             self.iron.panel(path, rect(c, z + 0.03, each - 0.06, 0.16), d + 0.0275, d + 0.0245, "brass", "brass", "brass", "brass")
             e = c + (0.5 * each - 0.055) * (1 if k < leaves / 2 else -1)
             self.iron.tube([path.map(e, z + 0.95, d + 0.026), path.map(e, z + 0.95, d + 0.075), path.map(e, z + 1.28, d + 0.075), path.map(e, z + 1.28, d + 0.026)], 0.009, "brass", 8)
+            # Within: a lever on its plate with the keyhole below it, a bolt at the foot of the second leaf, and three hinges to each.
+            q = s + 0.052 * (1 if c > s else -1)
+            if c > s or leaves == 1:
+                self.iron.panel(path, rect(q, z + 0.92, 0.042, 0.23), d - 0.0238, d - 0.0275, "brass", "brass", "brass", "brass")
+                self.iron.panel(path, rect(q, z + 0.950, 0.006, 0.020).union(disc(q, z + 0.970, 0.0055)), d - 0.0274, d - 0.0280, "iron", "iron", "iron", "iron")
+                self.iron.tube(bent([path.map(q, z + 1.09, d - 0.026), path.map(q, z + 1.09, d - 0.072), path.map(q + 0.115, z + 1.086, d - 0.070)], 0.014, 6), 0.0085, "brass", 14)
+            else:
+                self.iron.panel(path, rect(q, z + 0.03, 0.030, 0.24), d - 0.0238, d - 0.0270, "brass", "brass", "brass", "brass")
+                self.iron.tube([path.map(q, z + 0.045, d - 0.032), path.map(q, z + 0.225, d - 0.032)], 0.0055, "brass", 10)
+                self.iron.tube([path.map(q, z + 0.215, d - 0.030), path.map(q, z + 0.215, d - 0.050)], 0.0065, "brass", 10)
+            far = c + (0.5 * each - 0.002) * (1 if c >= s else -1)
+            for up in (0.24, 1.08, leaf - 0.30):
+                self.iron.tube([path.map(far, z + up, d + 0.033), path.map(far, z + up + 0.11, d + 0.033)], 0.0085, "brass", 12)
         if leaves == 2:
             o.block(path, s - 0.014, s + 0.014, z + 0.012, z + leaf - 0.008, d + 0.033, d + 0.012, mat)
+            o.block(path, s - 0.016, s + 0.004, z + 0.012, z + leaf - 0.008, d - 0.012, d - 0.031, mat)
         if h > leaf + 0.15:
             o.block(path, s - inner / 2, s + inner / 2, z + leaf, z + leaf + 0.06, d + 0.04, d - 0.04, mat)
             casement(o, self.panes, path, s, z + leaf + 0.06, inner, h - leaf - 0.12, leaves, 2 if h - leaf > 0.9 else 1, d, mat, muntin=0.024, frame=0.02)
@@ -398,7 +415,7 @@ class Works:
 
     def paving(self, shape, z, size=0.333, mat="laid", joint=0.003, start=None):
         """Square terrazzo tiles with fine joints, laid over a slab. start: a point where four of them meet."""
-        self.floors.slab(shape.buffer(-0.004, join_style=2), z - 0.02, z - 0.0015, "joint")
+        self.floors.slab(shape.buffer(-0.004, join_style=2), z - 0.02, z - 0.0008, "joint")
         x0, y0, x1, y1 = shape.bounds
         if start:
             x0, y0 = start[0] - ceil((start[0] - x0) / size) * size, start[1] - ceil((start[1] - y0) / size) * size
@@ -422,9 +439,9 @@ RIGHT, LEFT = AX + HALF + HALL, AX - HALF - HALL
 MAST = (AX - 0.2, -28.8, 9.1, 13.70)     # the mast over the middle block: place, foot of its slim part, head
 
 
-def inlay(o, x0, y0, n, m, z, black, unit=0.333, joint=0.0022):
+def inlay(o, x0, y0, n, m, z, black, unit=0.333, joint=0.0034):
     """n by m patterned tiles from the corner (x0, y0): black and pale terrazzo ground down to one face, with the joints of the floor running through both."""
-    o.floors.slab(box(x0, y0, x0 + n * unit, y0 + m * unit), z - 0.02, z - 0.0015, "joint")
+    o.floors.slab(box(x0, y0, x0 + n * unit, y0 + m * unit), z - 0.02, z - 0.0008, "joint")
     for i in range(n):
         for j in range(m):
             cell = box(x0 + i * unit, y0 + j * unit, x0 + (i + 1) * unit, y0 + (j + 1) * unit).buffer(-joint / 2, join_style=2)
@@ -719,7 +736,7 @@ def bay(o, side, stairs):
     unit, foot = 0.333, back - 0.20 - 0.333                        # a tile lies in the middle of the hall, and the joints of the patterns are those of the floor
     rows = round((foot + 20.0) / unit - 1.5)
     centre = foot - (rows + 1.5) * unit
-    o.paving(floor.difference(box(-5.5 * unit, foot, 5.5 * unit, foot + unit)).difference(box(-1.5 * unit, centre - 1.5 * unit, 1.5 * unit, centre + 1.5 * unit)), F, unit, "laid", 0.0022, (0.5 * unit, foot))
+    o.paving(floor.difference(box(-5.5 * unit, foot, 5.5 * unit, foot + unit)).difference(box(-1.5 * unit, centre - 1.5 * unit, 1.5 * unit, centre + 1.5 * unit)), F, unit, "laid", 0.0034, (0.5 * unit, foot))
     key_border(o, -5.5 * unit, foot, 11, F)
     ornament(o, 0.0, centre, F)
     for y in (-24.2, -21.2, -18.2):

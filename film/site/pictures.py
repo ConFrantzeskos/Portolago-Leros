@@ -32,13 +32,18 @@ LATER = {
     "2026-12-27T01:16+00:00": "villas-a* villas-b* palazzine-[0-9]* workers-[0-9a]* story-flats story-kitchen story-wireless story-villa story-door-* "          # curtains, gardens, stair rails, beds
                               "barracks-hero barracks-dormitory barracks-beds story-dormitory club-* ginnasio-refectory townhall-piazza hotel-hero regina-hero",      # blankets, the focus on the chart, the racket, the flag
     "2026-12-27T01:30+00:00": "palazzine-letter palazzine-3-living",      # the letter can be read
+    "2026-12-27T03:45+00:00": "barracks-hero barracks-beds story-dormitory balilla-hero school-copybook school-classroom townhall-stair townhall-hall townhall-letters "      # beds made up, seams and grain, risers closed
+                              "cinema-hero cinema-hall cinema-balcony cinema-stage hotel-salone hotel-hearth hotel-lobby villas-coffee villas-a-dining villas-a-living "      # seats and chairs on their fixings, the breakfast table
+                              "church-hero church-altar church-nave church-apse hospital-hero hospital-hall hospital-stair querini-hero "      # the altar after its own sheet, the hall's doors and floor, glass and spoons
+                              "story-bay story-front story-dusk story-promenade story-lepida film hotel-dusk school-dusk",      # what stands out of doors in the pictures that the rule below leaves alone
     "2026-12-27T02:37+00:00": "cinema-hero cinema-foyer townhall-stair customs-hall customs-landing palazzine-letter school-classroom school-hero "      # clean steps, grain round the rails; the letter of 6 April; the blackboard
                               "cinema-postcard cinema-portal cinema-front cinema-corner querini-front querini-turret querini-lane hotel-tower hotel-sea market-gate townhall-piazza story-townhall story-shops",      # the cars: grille level with the bonnet, plates of Rhodes
 }
 
-# Everything out of doors has to be drawn after this time, because the sky itself was put right: seen through the air of the coast, and cleared of grey wisps.
+# Everything out of doors has to be drawn after this time. First the sky itself was put right, seen through the air of the coast and cleared of grey wisps; then the
+# joints of the streets, the terraces on the hills, the cars on their wheels, the feet of the palms and the rig of the boats.
 # These are the rooms, which need not, and the pictures under a low sun or at dusk, whose sky was right already.
-SKY = "2026-12-26T23:14+00:00"
+SKY = "2026-12-27T03:45+00:00"
 UNDER_ROOF = set("""
     cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-hero hotel-salone hotel-lobby hotel-restaurant school-classroom
     school-copybook school-hall school-stair townhall-stair townhall-hall townhall-council church-altar church-apse church-rail church-hero church-nave customs-hall

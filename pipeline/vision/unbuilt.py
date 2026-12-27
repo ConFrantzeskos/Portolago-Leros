@@ -51,6 +51,7 @@ import scuola
 import tennis
 from kit import Body, Path, arch, casement, coping, disc, ledge, rect
 import materials as M
+import canon
 
 
 # Shared parts -----------------------------------------------------------------
@@ -1401,11 +1402,11 @@ _eve = dict(day="1939-04-21", hour=17.25, sky="clear")
 _pm = dict(day="1939-03-21", hour=16.25, sky="blue")
 _am = dict(day="1939-03-21", hour=8.25, sky="clear")
 SITES = {
-    "club": dict(site="X4", sheet=(0, 0), grid=(2476.0, -4029.0), turn=128.0, level=1.80, court=COURT,
+    "club": dict(site="X4", **canon.place("club"), court=COURT,
                  plot=[(-15, 29), (19, 29), (19, -20), (-22, -20), (-30, -14), (-30, 2), (-22, 14)]),
-    "ginnasio": dict(site="U1", sheet=(16.0, 7.0), grid=(2490.0, -3780.0), turn=-100.0, level=5.15),
-    "balilla": dict(site="D3", sheet=(10.2, 6.7), grid=(2877.0, -3905.0), turn=-101.5, level=1.85, plot=[(-7.0, -8.5), (22.6, -8.5), (22.6, 19.0), (-7.0, 19.0)]),
-    "airmen": dict(site="U2", sheet=(21.95, 0.0), grid=(2440.0, -3680.0), turn=-85.0, level=7.10),
+    "ginnasio": dict(site="U1", **canon.place("ginnasio")),
+    "balilla": dict(site="D3", **canon.place("balilla"), plot=[(-7.0, -8.5), (22.6, -8.5), (22.6, 19.0), (-7.0, 19.0)]),
+    "airmen": dict(site="U2", **canon.place("airmen")),
 }
 VIEWS = {
     # A racket in its press on the bench, late on an April afternoon.
@@ -1423,7 +1424,7 @@ VIEWS = {
     "pergola": dict(site="ginnasio", at=(11.0, 24.5, 1.7), to=(12.6, 11.5, 2.9), lens=26, day="1939-04-21", hour=9.3, sky="clear"),
     "garden": dict(site="ginnasio", at=(3.5, 32.0, 1.6), to=(16.0, 11.0, 3.6), lens=30, **_am),
     # The gymnasium on a March afternoon: the sun comes in through the tall lights at the corner and falls on the horse.
-    "hero": dict(site="balilla", at=(16.55, -0.55, 2.05), to=(14.95, 2.75, 1.78), lens=35, level=False, focus=(5.6, 3.5), day="1939-03-21", hour=14.8, sky="blue"),
+    "hero": dict(site="balilla", at=(16.55, -0.55, 2.05), to=(15.02, 2.75, 1.81), lens=36, level=False, focus=(5.6, 3.5), day="1939-03-21", hour=14.8, sky="blue"),
     "arches": dict(site="balilla", at=(27.5, -18.5, 1.5), to=(9.4, -1.0, 4.6), lens=26, **_pm),
     "facade": dict(site="balilla", at=(7.8, -26.0, 2.3), to=(7.8, 0.0, 4.6), lens=30, **_pm),
     "porch": dict(site="balilla", at=(12.4, -10.2, 1.6), to=(4.6, -2.0, 4.2), lens=26, **_pm),

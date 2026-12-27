@@ -5,7 +5,7 @@ side on your right. Positions on a wall are (s, z, d): distance along the path,
 height, and distance out from the face. Negative d goes into the wall.
 """
 
-from math import atan2, cos, degrees, hypot, pi, radians, sin
+from math import atan2, cos, degrees, hypot, pi, radians, sin, tan
 import random
 
 import bmesh
@@ -146,6 +146,27 @@ def area(t):
     """Signed area of a triangle, positive when it runs anticlockwise."""
     (ax, ay), (bx, by), (cx, cy) = t
     return ((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) / 2
+
+
+def bent(points, r, steps=7):
+    """A pipe bent on a former: the line through points with each of its corners taken on an arc of radius r, as far as the straights allow."""
+    p = [Vector(q) for q in points]
+    out = [p[0]]
+    for a, q, b in zip(p, p[1:], p[2:]):
+        u, v = (a - q), (b - q)
+        m, n = u.length, v.length
+        u, v = u / m, v / n
+        half = u.angle(v) / 2
+        if half > 1.55:
+            out.append(q)
+            continue
+        cut = min(r / tan(half), m * 0.49, n * 0.49)
+        own = cut * tan(half)
+        middle = q + (u + v).normalized() * (own / sin(half))
+        s, e = q + u * cut - middle, q + v * cut - middle
+        way = s.angle(e)
+        out += [middle + (s * sin(way * (1 - k / steps)) + e * sin(way * k / steps)) / sin(way) for k in range(steps + 1)]
+    return [tuple(q) for q in out + [p[-1]]]
 
 
 class Body:

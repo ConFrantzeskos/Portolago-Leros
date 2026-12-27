@@ -1048,6 +1048,22 @@ def put(objects, group, x, y, z, turn=0.0, roll=0.0, size=(1, 1, 1)):
         c.matrix_world = m @ o.matrix_world
 
 
+def stand(objects, group, x, y, turn, top, front, back, half):
+    """Stand a vehicle on its four tyres. A road falls to both sides, so the car leans with it: the plane that fits the ground under the four wheels best.
+    front, back, half: where the axles are along the car, and half its track."""
+    c, s = cos(turn), sin(turn)
+    feet = [(a, b) for a in (front, back) for b in (half, -half)]
+    z = [top(x + a * c - b * s, y + a * s + b * c) for a, b in feet]
+    (rise, lean, level), *_ = np.linalg.lstsq(np.array([(a, b, 1.0) for a, b in feet]), np.array(z), rcond=None)
+    n = Vector((-rise, -lean, 1.0)).normalized()
+    along = Vector((1.0, 0.0, rise)).normalized()
+    m = Matrix.Translation((x, y, level)) @ Matrix.Rotation(turn, 4, "Z") @ Matrix((along, n.cross(along), n)).transposed().to_4x4()
+    for o in objects:
+        q = o.copy()
+        group.objects.link(q)
+        q.matrix_world = m @ o.matrix_world
+
+
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
 CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
         ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2729.1, -3818.35, 10.5), ("balilla black", 2845.0, -3850.6, 184)]
@@ -1113,9 +1129,9 @@ def furnish(net, top, group, sights=(), walks=()):
             shine.append((x + life.LAMP_OUT * cos(turn), y + life.LAMP_OUT * sin(turn), z + life.lamp_glass(6.20)))
     made = life.cars({c[0] for c in CARS})
     for name, x, y, turn in CARS:
-        put(held(made[name]), group, x, y, top(x, y), radians(turn))
+        stand(held(made[name]), group, x, y, radians(turn), top, *life.WHEELS[name.split()[0]])
     for x, y, turn, *how in CYCLES:
-        put(held(life.bicycle(*how)), group, x, y, top(x, y), radians(turn))
+        stand(held(life.bicycle(*how)), group, x, y, radians(turn), top, 0.55, -0.55, 0.0)
     # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden behind clipped hedges. By the air
     # photograph of 1940 three houses stand on its south and west sides, and both hedges are gone. The houses are given, and the hedge along the north,
     # where the picture of 1936 has it. That this one still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
@@ -1220,6 +1236,41 @@ def palms(top, group):
         o = palm.make(tall, 11 + i, size, (lambda p, d=np.array([x, y, z]), t=test: t(p + d)) if near else None, f"Palm {i + 1}" + (" of the court" if court else ""))
         o.location = (x, y, z)
         group.objects.link(o)
+        if not court:
+            tree_ring(x, y, top, group, 0.40 + 0.30 * size, 11 + i)
+
+
+def tree_ring(x, y, top, group, r, seed):
+    """The foot of a palm in a paved street: a round of raked earth inside a ring of kerb stones, each following the fall of the road.
+    Every photograph of a street palm here is cut off above its foot, so the ring is taken from the bed in the market's court."""
+    dice, o = random.Random(seed), Body(f"Palm ring {seed}", group, 0.006)
+    n, wide, steps = 11, 0.12, 5
+    low = lambda a, q: top(x + q * cos(a), y + q * sin(a))
+    for k in range(n):
+        a0, a1 = 2 * pi * k / n + 0.0075 / r, 2 * pi * (k + 1) / n - 0.0075 / r            # a joint of a centimetre and a half
+        up, tilt = 0.052 + dice.uniform(-0.004, 0.004), dice.uniform(-0.003, 0.003)
+        rows = []
+        for j in range(steps + 1):
+            a = a0 + (a1 - a0) * j / steps
+            g0, g1 = low(a, r), low(a, r + wide)
+            rows.append([(x + q * cos(a), y + q * sin(a), h) for q, h in ((r, g0 - 0.10), (r, g0 + up + tilt), (r + wide, g1 + up - tilt), (r + wide, g1 - 0.05))])
+        for u, v in zip(rows, rows[1:]):
+            for i in range(3):
+                o.face([u[i], v[i], v[i + 1], u[i + 1]][::-1], "kerb")
+        for end, turned in ((rows[0], True), (rows[-1], False)):
+            o.face(end[::-1] if turned else end, "kerb")
+    made = o.make({"kerb": bpy.data.materials.get("Court kerb") or M.plaster("Court kerb", "b9b09e")})
+    # The earth: a shallow mound, lumpy, that runs a finger under the stones.
+    k, rings, m = life.Kit(), 9, 44
+    lump = [[dice.uniform(-0.009, 0.009) for _ in range(m)] for _ in range(rings + 1)]
+    rows = []
+    for i in range(rings + 1):
+        q = (r + 0.01) * i / rings
+        rows.append([(x + q * cos(2 * pi * j / m), y + q * sin(2 * pi * j / m), low(2 * pi * j / m, max(q, 0.45 * r)) + 0.055 - 0.050 * (i / rings) ** 2 + (lump[i][j] if i else 0)) for j in range(m)])
+    k.grid(rows, bpy.data.materials.get("Market soil") or M.ground("Market soil", "6f5a43", "4f3f2f"), round=True, flip=True)
+    e = k.object(f"Palm earth {seed}", 40)
+    group.objects.link(e)
+    return made
 
 
 # In front of the town, stones lie at the foot of the wall in under a metre of water, so nothing ties up alongside. On the aerial print one
@@ -2055,7 +2106,7 @@ def build(names):
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
-                          [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
+                          [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
     net.level(field, soft, [(front, QUAY), *floors])
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])

@@ -1082,6 +1082,10 @@ def truck(looks):
 FINISHES = dict(black=("121314",), blue=("16202f",), green=("4d524a",), cream=("c6b894", "191817"), grey=("84867a",))
 
 
+# Where the axles stand along each kind of car, and half its track, in metres: what town.py needs to set it on a sloping road.
+WHEELS = {"balilla": (1.122, -1.122, 0.585), "millecento": (1.235, -1.185, 0.615), "truck": (1.62, -1.38, 0.71)}
+
+
 def cars(which=None):
     """The vehicles, by name, each a list with one object. Lend their meshes to as many linked copies as wanted.
 

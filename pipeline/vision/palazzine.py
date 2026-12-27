@@ -24,6 +24,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import lettera
+import canon
 import villas
 from kit import Path, rect
 from villas import Home, Side, area, at, curve, mirrored, palette
@@ -417,15 +418,15 @@ for g in LAND.values():
              gates=[(x, y0, 1.15) for x in g["gates"]], walls=[], backs=[[(x1, y0 + 0.2), (x1, y1), (x0, y1), (x0, y0 + 0.2)]],
              planted=[box(x0, y0, x1, 3.0)], strips=[box(x0, 15.0, x1, 17.0), box(x0, 11.5, x0 + 2.0, 15.0)])
 villas.LAND.update(LAND)
-place = lambda number, sheet, grid, turn, level, key: dict(site=number, sheet=sheet, grid=grid, turn=turn, level=level, plot=LAND[key]["plot"],
-                                                          street=[(LAND[key]["plot"][0][0], -12.0), (LAND[key]["plot"][1][0], -12.0), (LAND[key]["plot"][1][0], -5.0), (LAND[key]["plot"][0][0], -5.0)])
+place = lambda number, key: dict(site=number, **canon.place(key), plot=LAND[key]["plot"],
+                                 street=[(LAND[key]["plot"][0][0], -12.0), (LAND[key]["plot"][1][0], -12.0), (LAND[key]["plot"][1][0], -5.0), (LAND[key]["plot"][0][0], -5.0)])
 SITES = {
-    "palazzina-05": place("05", (8.5, 4.60), (2930.62, -3657.49), -102.589, 5.3230, "palazzina-05"),
-    "palazzina-06": place("06", (10.4, 4.45), (2925.78, -3682.56), -102.589, 5.2769, "palazzina-06"),
-    "palazzina-07": place("07", (8.5, 4.90), (2920.64, -3706.92), -102.589, 5.5311, "palazzina-07"),
-    "palazzina-08": place("08", (10.4, 4.45), (2917.17, -3746.83), -74.925, 5.7369, "palazzina-08"),
-    "palazzina-09": place("09", (8.5, 4.90), (2893.35, -3642.58), 108.884, 6.0385, "palazzina-09"),
-    "palazzina-10": place("10", (8.5, 4.90), (2885.37, -3712.15), 77.411, 5.9962, "palazzina-10"),
+    "palazzina-05": place("05", "palazzina-05"),
+    "palazzina-06": place("06", "palazzina-06"),
+    "palazzina-07": place("07", "palazzina-07"),
+    "palazzina-08": place("08", "palazzina-08"),
+    "palazzina-09": place("09", "palazzina-09"),
+    "palazzina-10": place("10", "palazzina-10"),
 }
 GREEN, IVORY, TIMBER, WHITE = "7f9a8d", "ddd6c3", "7d654d", "f0ebde"      # the green and the brown as seen on the block in the photograph
 PLAN = {
