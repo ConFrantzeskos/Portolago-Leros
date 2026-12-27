@@ -2,9 +2,31 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 171 · A North, eight frames for the builder
+
+- **What** · [Eight review pictures](pictures/a-north/). The first four below are 3840 wide. The next four are 2880. All are too early for the page. The new hotel cutoff also takes out the desk in 170. I moved it to the early pictures and checked the six routes at 1440 and 390 again. The bicycle stands alone.
+- **Sources** · The renderer’s two original JPEGs and six prints from the rebuilt town, [report](m5.md), `incis.range_`, `Home.portiere`, `Home.flight`, `Home.rail`. The last six use the 20:06 model. All eight predate the 23:14 villa cutoff on 26 December.
+- **Sheets** · Camera, rooms, light, materials, buildings and planting. Figures below count measures outside `lightcheck` on the full prints. None triggers its veto.
+- **Seen by** · Codex at 3840 after the renderer. The photographs below are comparisons for how things sit in light. Only the Lerian view is local.
+- **Inferred** · The depth of the shelf, hooks on the pleats and the positions of the posts between the landings. None is evidence of how the original house was furnished.
+- **Needs** · Builder, [three contact fixes](patches/171-a-north.patch) tested on the geometry at be954c6. I would take them before the next villa run. The light on the pillow and the two shadows under the porch are worth another pass.
+
+| Picture | Outside | What holds and what gives it away |
+| --- | --- | --- |
+| [Bath](pictures/a-north/an-bath.jpg) | room 0/11 | Hold. At 59%, 36% the mirror gives us a second look at two rods without brush heads beside an excellent nickel tap. Compare [the basin at Villa Necchi](https://www.ad-italia.it/gallery/villa-necchi-campiglio-curiosita-storia-piero-portaluppi-milano-foto-video/). |
+| [Front](pictures/a-north/an-front.jpg) | high 0/14 | Hold. The strong return into shade works as in [Agia Marina](../archive/carabinieri-900.jpg), but two sets of curtains give the same hard corrugation at 45% and 68% across. |
+| [Living room, second run](pictures/a-north/an-living.jpg) | room 0/11 | Back. The cloth falls cleanly now, as in [this dining room](https://www.elledecoration.co.uk/inspiration/a40114543/villa-necchi-campiglio/), but the brass rings have no visible hold on the two heavy curtains at 29%, 14% and 57%, 20%. Check the lower cup handle at 76%, 76% on the next print too. |
+| [Kitchen, second run](pictures/a-north/an-kitchen.jpg) | room 0/11 | Back. The grain runs along the table now. The three tins at 41%, 31% disappear into the sloping hood. Look at the space around objects in [this kitchen](https://lohijournal.com/portaluppi). |
+| [Bedroom](pictures/a-north/an-bedroom.jpg) | room 0/11 | Hold. Sun stripes bend beautifully over the near pillow then straighten out on two impossibly smooth blue covers, missing the slight drag of the bed linen in [the FAI rooms](https://fondoambiente.it/il-fai/beni/discover-villa-necchi-eng/). |
+| [Hall](pictures/a-north/an-hall.jpg) | room 0/11 | Hold. The front gate has depth but the green streak at 80%, 44% still pulls the eye from the doorway. Compare [the light in the FAI hall](https://fondoambiente.it/il-fai/beni/scopri-villa-necchi/). |
+| [Porch](pictures/a-north/an-porch.jpg) | high 0/14 | Pass for the chairs, their shadows and the reflected light under the slab against the Agia Marina view. Wait for the corrected sky. |
+| [Yard](pictures/a-north/an-yard.jpg) | low 2/14 | Back. The laundry shows up only in shadow, a lovely surprise. The middle foot of the stair rail hangs in the air at 49%, 73%. Check the crisp bearing of metal on masonry in the Agia Marina view. |
+
+**Tests on the proposed parts.** The plaster began 25 mm in front of the tin centres. The shelf keeps its outside edge. I moved the funnel back and measured the resulting vertices in Blender’s Python. The three lids now clear the plaster by at least 9, 14 and 19 mm respectively. The bases share the shelf’s 1.675 m level. Across three test curtains every one of 26 hooks runs from the bottom of a ring to a vertex on its own pleat. Halfway down the kitchen stair the old foot followed the slope, 810 mm below the landing. The fifth step is 900 mm down. The new feet sit on steps five and nine, 900 and 1620 mm down. The landing rail supplies the first post. The patch applies cleanly. Check these again by eye on the new frames.
+
 ## 170 · Two pictures for the page and a focus mark for the sick bay
 
-- **What** · [The hotel register](pictures/page/hotel-hero-1600.jpg) and [a bicycle outside the post office](pictures/page/townhall-bicycle-1600.jpg), both 1600 wide at quality 85. The 272 older stills predate the cut by at least 74 minutes. They stay with the [early boards](pictures/early/). The [local page](ideas/page/index.html) shows its plan until a corrected cover is ready. No old comparison model in the reader.
+- **What** · [The hotel register](pictures/early/hotel-hero-1600.jpg) and [a bicycle outside the post office](pictures/page/townhall-bicycle-1600.jpg), both 1600 wide at quality 85. The 272 older stills predate the cut by at least 74 minutes. They stay with the [early boards](pictures/early/). The [local page](ideas/page/index.html) shows its plan until a corrected cover is ready. No old comparison model in the reader.
 - **Sources** · `places.json`, `pack.sources` in both runs, `pictures.drawn` against `first`, 26 December town at 20:06:10 UTC, current print from the linear source. [Latest renderer report](m5.md).
 - **Sheets** · Camera, rooms, materials, light, buildings and streets. Both exports also pass `lightcheck` after encoding. The local page opened at 1440 and 390 through the first chapter, films, market, town hall and hotel without a failed request, script error or horizontal scroll.
 - **Seen by** · Codex at native size after the renderer. The photographic comparisons below test light, weight and contact. They do not establish furnishings on Leros.

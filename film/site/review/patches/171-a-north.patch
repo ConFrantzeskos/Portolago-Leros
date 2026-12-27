@@ -1,0 +1,107 @@
+--- a/pipeline/vision/incis.py
++++ b/pipeline/vision/incis.py
+@@ -255,7 +255,7 @@
+     each = (c - a) * share
+     if curtain in ("pair", "left"):
+-        h.portiere(path, a + 0.03, a + 0.03 + each, z - drop, rod, d, folds, 0.034, mat)
++        h.portiere(path, a + 0.03, a + 0.03 + each, z - drop, rod, d, folds, 0.034, mat, rod_radius=0.0095)
+     if curtain in ("pair", "right"):
+-        h.portiere(path, c - 0.03 - each * 0.93, c - 0.03, z - drop - 0.004, rod, d, folds, 0.034, mat)
++        h.portiere(path, c - 0.03 - each * 0.93, c - 0.03, z - drop - 0.004, rod, d, folds, 0.034, mat, rod_radius=0.0095)
+
+
+@@ -378,6 +378,7 @@
+     # The hood: a rendered funnel on a terrazzo shelf, drawn in to a flue that goes up through the roof
+     with put(h.inner, x, y, z, turn, mirror) as b:
+-        low, neck, u0, u1, v1 = 1.62, 2.55, -w / 2, w / 2 + 0.06, deep + 0.03
+-        b.slab(box(u0, 0.0, u1 + 0.02, v1 + 0.02).difference(box(u0 + 0.10, 0.10, u1 - 0.10, v1 - 0.10)), low, low + 0.055, "counter")
++        low, neck, u0, u1, v1 = 1.62, 2.55, -w / 2, w / 2 + 0.06, deep - 0.07
++        # Keep the slab at its old edge. Leave 120 mm of shelf in front of the plaster.
++        b.slab(box(u0, 0.0, u1 + 0.02, v1 + 0.12).difference(box(u0 + 0.10, 0.10, u1 - 0.10, v1 - 0.10)), low, low + 0.055, "counter")
+         a = [(u0, 0.0), (u1, 0.0), (u1, v1), (u0, v1)]
+         c = [(u0, 0.0), (u0 + 0.52, 0.0), (u0 + 0.52, 0.36), (u0, 0.36)]
+@@ -390,7 +391,7 @@
+     # On the shelf of the hood, and on the range
+     with put(h.fine, x, y, z, turn, mirror) as b:
+-        s = 1.62 + 0.0555
++        s = low + 0.055
+         for u, (r, tall), look in ((-0.40, (0.048, 0.165), "enamel"), (-0.27, (0.043, 0.140), "enamel"), (-0.15, (0.038, 0.115), "enamel")):
+-            jar(b, u, deep + 0.005, s, r, tall, look)
++            jar(b, u, v1 + 0.060, s, r, tall, look)
+         coffee(b, 0.20, 0.54, t)
+         saucepan(b, -0.20, 0.42, t, 0.125, 0.135, "enamel", lid=True, ears=True)
+--- a/pipeline/vision/villas.py
++++ b/pipeline/vision/villas.py
+@@ -332,5 +332,5 @@
+                 self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
+
+-    def portiere(self, path, s0, s1, z0, rod, d, folds=8, deep=0.050, mat="heavy"):
++    def portiere(self, path, s0, s1, z0, rod, d, folds=8, deep=0.050, mat="heavy", rod_radius=0.014):
+         """A heavy curtain on rings, close to the eye. Its folds start even at the rings, swell below them, and wander and run together
+         towards the hem, which clears the floor by a finger."""
+@@ -358,7 +358,10 @@
+                 self.soft.face([a[i], b[i], b[i + 1], a[i + 1]], mat)
+         for k in range(folds + 1):                       # a brass ring behind the head of every fold
+-            c = path.map(min(max(s0 + pitch * (k + 0.5 if k < folds else k - 0.02), 0.01), path.length - 0.01), rod - 0.006, d)
++            c = path.map(min(max(s0 + pitch * (k + 0.5 if k < folds else k - 0.02), 0.01), path.length - 0.01), rod - (0.024 - 0.0024 - rod_radius), d)
+             e = path.map(1.0, rod, d + 1.0) - path.map(1.0, rod, d)
+             self.iron.tube([(c[0] + 0.024 * sin(q) * e[0], c[1] + 0.024 * sin(q) * e[1], c[2] + 0.024 * cos(q)) for q in (2 * pi * m / 20 for m in range(20))], 0.0024, "brass", 6, closed=True)
++            # Hook into the actual pleat, including the deeper return at the end.
++            edge = grid[0][min(n, 20 * k + 10)]
++            self.iron.tube([(c[0], c[1], c[2] - 0.024), tuple(edge)], 0.0018, "brass", 8)
+
+     def window(self, run, s, z, w, h, leaves=2, rows=3, bars=1, blind=None, ajar=(), trim="sill", top=0.0, curtain=None, d=-0.17, mat="joinery", mark="chip", joint=None, shade=-0.075):
+@@ -650,5 +653,5 @@
+
+     # Rails and steps --------------------------------------------------------
+-    def rail(self, pts, high=0.90, bars=4, every=1.35, r=0.021, mat="rail", feet=True, ends=True, low=0.16):
++    def rail(self, pts, high=0.90, bars=4, every=1.35, r=0.021, mat="rail", feet=True, ends=True, low=0.16, seats=None):
+         """Tubular rail along points (x, y, floor level): horizontal tubes on round posts."""
+         for k in range(bars):
+@@ -658,5 +661,5 @@
+         for a, b in zip(pts, pts[1:]):
+             run.append(run[-1] + hypot(b[0] - a[0], b[1] - a[1]))
+-        n = max(1, round(run[-1] / every))
++        n = len(seats) - 1 if seats is not None else max(1, round(run[-1] / every))
+         for k in range(n + 1):
+             if not ends and k in (0, n):
+@@ -666,7 +669,10 @@
+             u = (s - run[i]) / max(run[i + 1] - run[i], 1e-9)
+             x, y, q = (pts[i][c] + (pts[i + 1][c] - pts[i][c]) * u for c in range(3))
+-            self.iron.tube([(x, y, q - 0.01), (x, y, q + high)], r * 0.95, mat, 10)
++            seat = q if seats is None else seats[k]
++            if seat is None:                  # the adjoining rail already ends in a post here
++                continue
++            self.iron.tube([(x, y, seat - 0.01), (x, y, q + high)], r * 0.95, mat, 10)
+             if feet:
+-                self.iron.turned(x, y, [(0, q + 0.012), (0.042, q + 0.012), (0.045, q - 0.002)], mat, 14)
++                self.iron.turned(x, y, [(0, seat + 0.012), (0.042, seat + 0.012), (0.045, seat - 0.002)], mat, 14)
+
+     def flight(self, x, y, turn, wide, count, top, tread=0.30, rise=None, mat="chip", side=None, foot=-0.05):
+@@ -1311,13 +1317,16 @@
+     down = lambda x, y, turn, wide: h.flight(x, y, turn, wide, 9, Z, 0.29, rise=0.18, side="wall", foot=deep)
+     yard = lambda pts, **k: rail(pts, **{**dict(high=0.68, low=0.20, bars=3), **k})
+-    slope = lambda x, y, dx, dy: [(x, y, Z), (x + 2.61 * dx, y + 2.61 * dy, Z - 1.62)]
++    def slope(x, y, dx, dy):
++        # Start on the landing post, 40 mm before the flight. Seat the other two on treads five and nine.
++        pts = [(x, y, Z), (x + 2.505 * dx, y + 2.505 * dy, Z - 1.62)]
++        h.rail(pts, high=0.68, low=0.20, bars=3, seats=(None, Z - 0.90, Z - 1.62))
+     h.bank(box(5.5, 16.9, 7.20, 18.0).difference(whole), Z, foot=deep)
+     down(7.20, 17.45, 0, 1.06)
+     yard([(5.56, 17.94), (7.16, 17.94)])
+-    h.rail(slope(7.22, 17.94, 1, 0), high=0.68, low=0.20, bars=3)
++    slope(7.16, 17.94, 1, 0)
+     h.bank(box(9.4, 10.7, 10.65, 12.0), Z, foot=deep)
+     down(10.02, 12.0, 90, 1.22)
+     yard([(10.59, 10.78), (10.59, 11.96)])
+-    h.rail(slope(10.59, 12.02, 0, 1), high=0.68, low=0.20, bars=3)
++    slope(10.59, 11.96, 0, 1)
+     # The kitchen yard of the north flat: a landing the width of the kitchen, and the stair along its outer edge
+     h.bank(box(22.2, 8.7, 26.70, 10.18).union(box(22.2, 10.1, 23.40, 10.98)), Z, foot=deep)
+@@ -1327,5 +1336,5 @@
+     yard([(26.56, 10.12), (23.46, 10.12)])
+     yard([(22.26, 10.92), (23.36, 10.92)])
+-    h.rail(slope(23.42, 10.92, 1, 0), high=0.68, low=0.20, bars=3)
++    slope(23.36, 10.92, 1, 0)
+     for x, y, out in ((13.02, 10.7, (0, 1)), (9.4, 16.55, (1, 0)), (22.40, 8.7, (0, 1))):
+         h.downpipe(x, y, lo, out, foot=Z if x > 20 else LOW_A + 0.02)

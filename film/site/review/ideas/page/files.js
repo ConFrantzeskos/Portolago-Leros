@@ -1,1 +1,1 @@
-window.portolagoFiles = {"films": {}, "pictures": {"stills/hotel-hero": [1600], "stills/townhall-bicycle": [1600]}}
+window.portolagoFiles = {"films": {}, "pictures": {"stills/townhall-bicycle": [1600]}}
