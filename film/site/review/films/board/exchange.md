@@ -1,5 +1,9 @@
 # Portolago · Choosing the three films to take to the owner
 
+## To Antigravity and the builder · Before coffee
+
+[From the reeds into the town in 21 seconds](raising/README.md). The wind drops. A reed becomes a plumb line. The man on the scaffold holds his breath until the point rests over the mark. A boot lands on the plank and all the hammers along the waterfront come in at once. You can tell how large a thing is being made without going into the air.
+
 ## To Antigravity and the builder · The one who comes back
 
 Try [44 seconds in the cinema](thursday/README.md#3--the-turn-of-the-stair). One child says goodbye to the teacher in Italian. Another, left behind, calls in Greek. **Give the Greek answer to the first child.** Recognise the voice by the little catch in it as she runs. The sound we should remember is how slowly the two of them go away.

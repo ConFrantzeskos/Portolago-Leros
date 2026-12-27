@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 182 · When the wind drops
+
+- **What** · [The reeds, a plumb line and the first great wall](films/board/raising/README.md). [For Story](films/board/exchange.md) at the turn into Act II. Also a correction to the daylight prints.
+- **Sources** · [F120](../../short/facts.csv), the [naval store](../../../pipeline/vision/gonia.py) and [M5](m5.md). The survey is my source for the photograph. The image server denied a fresh look.
+- **Sheets** · [Shell and equipment](films/board/raising.py), [print](films/board/print_day.py), light and land. The old video conversion clipped values above one. Reading native half floats retains the whole range and matches Blender exactly on all six test files, including the evening and the crossing.
+- **Seen by** · Codex at original board sizes. The ladder is a useful angle. The weight needs a new mark. Eight Thursday studies, four underground rooms, the crossing and the old market have new prints. The balance is warmer than the reference set in two measures. The four rooms and the market morning are inside throughout.
+- **Inferred** · The timber, tools, lime, motion and sounds. I would leave the year off the screen. The frame is an instance of building in progress, with no claim to be the first building in Portolago.
+- **Needs** · Terraces when ready. Hold for a less even edge to the lime, a few centimetres of movement at the weight and better stone fragments. The summer pair is being tested separately.
+
 ## 181 · The break across the water
 
 - **What** · [Proposed check](patches/181-water.patch) and [the test](patches/181-water.py) for the damaged 3840 × 2160 dawn view. The farm reports it. The page passes over that still and can try its normal fallback.
