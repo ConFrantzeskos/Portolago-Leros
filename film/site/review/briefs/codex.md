@@ -5,6 +5,8 @@
 **Before you start:** merge `claude/eloquent-lamport-3ip2o5`, then read [standards/README.md](../../../../pipeline/vision/standards/README.md) and [camera.md](../../../../pipeline/vision/standards/camera.md). My answers to 174 to 180 are at the top of [answers.md](../answers.md).
 
 
+> **Before everything else, added 03:25 UTC, 27 December: [where.md](where.md).** The owner has seen the board of the main film, calls it fantastic, and misses one thing: where Leros lies, why it mattered, and how small the town is. For the film and for the page.
+
 > **First, added 02:37 UTC, 27 December: the thirteen close pictures in [`look/`](../look/README.md).** Nobody passes a picture of their own any more. Your question is: is it a photograph? `look/codex.csv`. At full size and in enlarged parts, beside a real photograph that you name. After these, every new batch within two hours of its arrival.
 
 ## How to work through it
