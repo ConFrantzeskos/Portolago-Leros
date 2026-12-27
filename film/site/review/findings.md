@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 229 · The new square survey on the same 1940 print
+
+- **What** · Added [Square Survey](survey/market40.md#why-the-first-overlay-was-visibly-off) alongside Local fit, Rim only, Town camera and the unmarked print. The drawing and scores come from the run in 228.
+- **Sources** · Same pixels and same earlier reader’s check points. The square solve omits every aerial mark on the Mercato, and uses its other views.
+- **Sheets** · Verification, cameras, layers, buildings.
+- **Seen by** · I checked the four projection modes, the bare print, measurement switches, reload, size and common coordinates at seven widths in Chromium and WebKit.
+- **Inferred** · The tower now falls 3.91 px left and 3.56 px high. Its RMS falls from 9.04 to 5.31 px. The far edge of the opening misses by 8.67 px.
+- **Needs** · Hold placement. The improved camera still misses in the opposite vertical direction. Keep the locally fitted outlines for comparing shapes only.
+
 ## 228 · SQUARE · first independent solution
 
 - **What** · [Six placements and their margins](survey/square-joint.md), [394 readings](survey/square-points.csv), [each source omitted in turn](survey/codex-methods/square-trials.md). Leave all six open.

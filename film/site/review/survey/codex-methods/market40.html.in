@@ -24,8 +24,8 @@ figure{margin:0;min-width:0}
 #stage{display:block;width:100%;height:auto;background:#deded8;cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none}
 .view,.note,.back,.foot,#picks,.peek #overlay{display:none}
 body[data-mode="local"] :is(#local,.local),body[data-mode="rim"] :is(#rim,.rim),
-body[data-mode="town"] :is(#town,.town),body[data-mode="photo"] .photo{display:block}
-body[data-mode="local"] .col-local,body[data-mode="rim"] .col-rim,body[data-mode="town"] .col-town{background:#d8e6e1;color:#004945;font-weight:650}
+body[data-mode="town"] :is(#town,.town),body[data-mode="survey"] :is(#survey,.survey),body[data-mode="photo"] .photo{display:block}
+body[data-mode="local"] .col-local,body[data-mode="rim"] .col-rim,body[data-mode="town"] .col-town,body[data-mode="survey"] .col-survey{background:#d8e6e1;color:#004945;font-weight:650}
 body.bases .foot,body.backs .back:not(.foot),body.bases.backs .back,body.marks #picks{display:inline}
 body.bases:not(.backs) .back.foot,body[data-mode="photo"] #overlay{display:none}
 polyline,circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
@@ -49,9 +49,10 @@ th:first-child{padding-left:0;text-align:left}
 thead th{font-weight:650}
 a{color:var(--sea);text-underline-offset:.15em}
 aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;font-size:14px}
-@media(min-width:931px){.layout{grid-template-columns:minmax(0, min(73%, 112vh)) minmax(295px,1fr)}}
+@media(min-width:931px){.layout{grid-template-columns:minmax(0, min(73%, 112vh)) minmax(325px,1fr)}}
 @media(max-width:930px){.layout{grid-template-columns:1fr}main{max-width:820px}.note h2{margin-top:12px}.layout{gap:14px}}
-@media(max-width:580px){.modes{display:grid;width:100%;grid-template-columns:auto auto auto auto}.modes button{font-size:13px;padding:6px 3px}
+@media(max-width:580px){.modes{display:grid;width:100%;grid-template-columns:repeat(5,auto)}.modes button{font-size:13px;padding:6px 3px}.long{display:none}
+  table{font-size:13px}th,td{padding:7px 3px}
   header{margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 10px}.tools button{margin:0;text-align:left;padding-left:0}}
 </style>
 <body data-mode="local">
@@ -59,9 +60,10 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <header>
 <h1>Mercato<span>Lakki · 1940 print</span></h1>
 <div class="modes" role="group" aria-label="Comparison">
-<button data-view="local" aria-pressed="true">Local fit</button>
-<button data-view="rim" aria-pressed="false">Rim only</button>
-<button data-view="town" aria-pressed="false">Town camera</button>
+<button data-view="local" aria-pressed="true">Local<span class="long"> fit</span></button>
+<button data-view="rim" aria-pressed="false">Rim<span class="long"> only</span></button>
+<button data-view="town" aria-pressed="false">Town<span class="long"> camera</span></button>
+<button data-view="survey" aria-pressed="false"><span class="long">Square </span>Survey</button>
 <button data-view="photo" aria-pressed="false">Photo</button>
 </div>
 </header>
@@ -94,7 +96,12 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 <section class="note town">
 <h2>The original projection</h2>
 <p>The camera uses 16 points on other buildings. Every part of the Mercato was left out. The tower outline falls left and low.</p>
-<small>This is the test of location. The camera and building positions are still uncertain.</small>
+<small>Compare Survey to see what changes when other photographs help locate the camera and the buildings.</small>
+</section>
+<section class="note survey">
+<h2>Where the survey puts it</h2>
+<p>The tower lands about four pixels left and four too high. Look along the near edge of each ring. The whole roof sits high too.</p>
+<small>Nine photographs, two satellite views, the plan and architectural drawings set the position. All six Mercato marks on this print were withheld. No outlines were shifted to fit.</small>
 </section>
 <section class="note photo">
 <h2>The original photograph</h2>
@@ -103,7 +110,7 @@ aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;f
 </section>
 </div>
 <table aria-label="Errors in pixels of the original photograph">
-<thead><tr><th>Miss in px</th><th class="col-local">Local</th><th class="col-rim">Rim</th><th class="col-town">Town</th></tr></thead>
+<thead><tr><th>Miss in px</th><th class="col-local">Local</th><th class="col-rim">Rim</th><th class="col-town">Town</th><th class="col-survey">Survey</th></tr></thead>
 <tbody>$table</tbody>
 </table>
 <small>Tower readings give the root mean square distance across four corners. Other rows give the largest error along either measured axis, in original pixels.</small>
@@ -121,7 +128,19 @@ function changeView(view) {
   views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)))
   switches.forEach(box=>box.disabled=view==='photo')
 }
-views.forEach(button=>button.onclick=()=>changeView(button.dataset.view))
+function fromHash(){
+  const target=location.hash.replace(/^#view-/,'')
+  changeView(Array.from(views).some(button=>button.dataset.view===target)?target:'local')
+}
+views.forEach(button=>button.onclick=()=>{
+  const target=button.dataset.view
+  if(target!==body.dataset.mode){
+    changeView(target)
+    location.replace('#view-'+target)
+  }
+})
+window.addEventListener('hashchange',fromHash)
+fromHash()
 switches.forEach(box=>{
   box.onchange=()=>body.classList.toggle(box.id,box.checked)
   box.onchange()

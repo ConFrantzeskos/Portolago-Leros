@@ -1020,6 +1020,14 @@ def market_check(t):
         )
 
 
+def withhold_market():
+    """Omit every Mercato observation in the aerial, including centre and wing."""
+    air = (photo_groups == "air40") & ~iswall & (which[ig] == idx["M"])
+    edges = air & np.array([k.startswith("M.cap") for k in ikeys])
+    assert edges.sum() == 4 and air.sum() == 6
+    return air, edges, fit(start, omit=air).x
+
+
 def report():
     s = fit(start)
     if np.any(s.active_mask):
@@ -1167,10 +1175,7 @@ def report():
         "Centre y px",
         "Largest corner px",
     )
-    air = (photo_groups == "air40") & ~iswall & (which[ig] == idx["M"])
-    edges = air & np.array([k.startswith("M.cap") for k in ikeys])
-    assert edges.sum() == 4 and air.sum() == 6
-    blind = fit(start, omit=air).x
+    air, edges, blind = withhold_market()
     blind2 = fit(v, omit=air).x
     assert max(size(pack(blind)[1][air] - pack(blind2)[1][air])) < 0.12
     for tag, t in [

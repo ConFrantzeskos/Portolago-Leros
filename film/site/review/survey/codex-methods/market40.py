@@ -353,12 +353,18 @@ def view_data(p, layers, bases):
     outline_test(curves, obs)
     raw = readings(curves, IDENTITY) - obs
     np.testing.assert_allclose(raw[:21], compare(p, False), atol=1e-8, rtol=0)
-    for name, params in (
-        ("local", fit_outline(curves, obs)),
-        ("rim", fit_outline(curves, obs, True)),
-        ("town", IDENTITY),
+    # An independent prediction in the same native print coordinates.
+    # The square sees this market in other exposures only. No 2D fit.
+    survey = runpy.run_path(str(HERE.with_name("square-joint.py")))
+    _, _, v = survey["withhold_market"]()
+    predicted = survey["original_view"](v)
+    for name, profile, params in (
+        ("local", curves, fit_outline(curves, obs)),
+        ("rim", curves, fit_outline(curves, obs, True)),
+        ("town", curves, IDENTITY),
+        ("survey", predicted, IDENTITY),
     ):
-        diff = readings(curves, params) - obs
+        diff = readings(profile, params) - obs
         errors = diff[:8].reshape(-1, 2)
         values = dict(
             tower=rms(errors),
@@ -381,7 +387,7 @@ def view_data(p, layers, bases):
             {k: round(float(v), 3) for k, v in values.items()},
         )
         print("all coordinates", diff.round(3))
-        yield name, params, values, lines(curves, params)
+        yield name, params, values, lines(profile, params)
 
 
 def overlay(p, layers, bases):
