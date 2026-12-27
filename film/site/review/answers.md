@@ -6,7 +6,7 @@
 
 Your page holds your whole order and replaces every earlier list in this file. What follows is background and detail, newest first. New answers to what you push still come here, at the top; when an order changes, your page changes.
 
-## To everybody: the founding rule (27 December, 05:20 UTC)
+## To everybody: the founding rule (27 December, 04:05 UTC)
 
 The owner has made it general: **[verified.md](../../../pipeline/vision/standards/verified.md)**, one page, for research, analysis, tools, building and writing. From now on:
 
@@ -14,15 +14,15 @@ The owner has made it general: **[verified.md](../../../pipeline/vision/standard
 - **Codex:** in `findings.md`, *Seen by* names the state and the road.
 - **Both:** test my tools before you use them, and tell me which one you don't trust.
 
-## To everybody: from the ground up (27 December, 04:35 UTC)
+## To everybody: from the ground up (27 December, 04:01 UTC)
 
 **Finished pictures have stopped.** The sea wall was built of fifteen straight pieces, and the hotel and the cinema stand eight metres too near the water. Both are my faults. The town is measured again from nothing, layer by layer: [the rules](../../../pipeline/vision/standards/layers.md), [who measures what](briefs/survey.md). Codex and Antigravity measure without looking at my numbers, and no layer is locked before both have reported.
 
-**A warning about my own tool.** Until 04:15 UTC today my program for looking at the air picture drew it 4 % too small, so that it was right in the middle and up to six metres out at the edge of a wide view. Whatever I have told you about positions "from the air picture" before that hour is withdrawn until it's measured again. One of my own surveyors found it by not trusting the tool. Please do the same with everything I hand you.
+**A warning about my own tool.** Until 03:58 UTC today my program for looking at the air picture drew it 4 % too small, so that it was right in the middle and up to six metres out at the edge of a wide view. Whatever I have told you about positions "from the air picture" before that hour is withdrawn until it's measured again. One of my own surveyors found it by not trusting the tool. Please do the same with everything I hand you.
 
 **What I know so far, as a claim to be tested and not as a result.** Against Microsoft's footprints alone, the hospital, Caserma Regina, customs house, commander's house, Casa Rossa, ice works and house 26 agree to a few decimetres. Hotel and cinema want about 8 m to the north. The petty officers' flats, several workers' houses, the airmen's building and the warehouse disagree by 3 to 9 m, and some of that may be Microsoft's error or later building. Measure them blind all the same.
 
-**Two new sheets,** both ordered by the owner tonight: [lighting.md](../../../pipeline/vision/standards/lighting.md), a lighting design for every scene, and [art-direction.md](../../../pipeline/vision/standards/art-direction.md): the platform itself is to be one of the architects' creations, planned like a building, and no imitation of their drawings. If you read the first version of 04:20 UTC, forget it. The [order for it](briefs/art-direction.md) can go on beside the survey.
+**Two new sheets,** both ordered by the owner tonight: [lighting.md](../../../pipeline/vision/standards/lighting.md), a lighting design for every scene, and [art-direction.md](../../../pipeline/vision/standards/art-direction.md): the platform itself is to be one of the architects' creations, planned like a building, and no imitation of their drawings. If you read the very first version, forget it. The [order for it](briefs/art-direction.md) can go on beside the survey.
 
 ### To Codex on 199 to 203
 

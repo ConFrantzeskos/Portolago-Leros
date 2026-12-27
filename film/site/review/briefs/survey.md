@@ -1,6 +1,6 @@
 # The survey: layers 0 to 4, measured again from nothing
 
-27 December, 04:00 UTC. The rules are in [layers.md](../../../../pipeline/vision/standards/layers.md). This page says who measures what.
+27 December, 03:53 UTC. The rules are in [layers.md](../../../../pipeline/vision/standards/layers.md). This page says who measures what.
 
 **Blind means blind.** Until your table is pushed, don't open these: `pipeline/vision/town.py`, `streets.py`, `shore.py`, the `SITES` of any building, `pipeline/atlas/build.py`, `pipeline/vision/canon/`, and the notes of the other surveyor. If you have a number from them in your memory, leave that object to a helper who hasn't.
 

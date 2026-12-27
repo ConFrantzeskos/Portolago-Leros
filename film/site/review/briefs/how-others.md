@@ -1,6 +1,6 @@
 # How others do it: the inquiry behind the founding rule
 
-27 December, 05:45 UTC. The owner wants to know how others have made verified layers work, at the level of a doctorate and beyond, and wants game design included because the free walk runs in Unreal. The rule that we have now is [verified.md](../../../../pipeline/vision/standards/verified.md). It was written in one night, and it should not survive this inquiry unchanged.
+27 December, 04:06 UTC. The owner wants to know how others have made verified layers work, at the level of a doctorate and beyond, and wants game design included because the free walk runs in Unreal. The rule that we have now is [verified.md](../../../../pipeline/vision/standards/verified.md). It was written in one night, and it should not survive this inquiry unchanged.
 
 **Six strands are running on the builder's side:** heritage reconstruction and its charters · surveying, historic BIM, metrology · provenance, source criticism, evidence grading · independent verification in engineering and among language models · one base for many outputs · game design and Unreal.
 

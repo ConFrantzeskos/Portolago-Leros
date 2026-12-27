@@ -1,5 +1,5 @@
 # Antigravity: your orders, 27 December, 01:49 UTC
-> ## STOP, 27 December, 04:00 UTC: from the ground up
+> ## STOP, 27 December, 03:53 UTC: from the ground up
 >
 > **No more finished pictures, boards or new detail until the ground is right.** The owner has caught the sea wall drawn in straight pieces, and looking into it we found the hotel and the cinema eight metres too near the water. The town is now built in layers, each measured, checked three times and locked before the next: **[layers.md](../../../../pipeline/vision/standards/layers.md)**. Read it first.
 >
