@@ -1,17 +1,17 @@
 # From the ground up: the layers, and how one is locked
 
-**The owner's order of 27 December, and it comes before every other sheet.** On that day two faults were found that no rule had caught. The sea wall was fifteen points joined by straight lines, though every photograph shows one long curve. The hotel and the cinema stood eight metres too near the water. Everybody had looked at the cinema's lamps, chairs and steps, and nobody had asked whether the cinema was where it is. So the town is now built in layers. Each is measured, checked three times and locked before the next one is touched.
+**The owner's order of 27 December, and it comes before every other sheet.** On that day two faults were found that no rule had caught. The sea wall was fifteen points joined by straight lines, though every photograph shows one long curve. The hotel and the cinema stood metres away from their place. Everybody had looked at the cinema's lamps, chairs and steps, and nobody had asked whether the cinema was where it is. So the town is now built in layers. Each is measured, checked three times and locked before the next one is touched.
 
 ## The layers
 
-| | Layer | What belongs to it | Measured against, two at least that don't depend on each other | May be out by |
+| | Layer | What belongs to it | Measured against, two at least that don't share a root | May be out by |
 |---|---|---|---|---|
-| 0 | **Frame** | the grid, north, scale, sea level, and how well each air picture, chart and plan sits on the grid | footprints, surveys, air pictures of today | 0.5 m in the centre, 2 m on the island |
-| 1 | **Land** | natural shore, heights, hills, depth of water | chart, height model, photographs from the water | shore 2 m, heights 0.3 m in town |
-| 2 | **Water's edge** | sea wall, quays, steps, jetties, rock | air photographs of 1940 and 1943, what still stands, photographs along the quay | 0.5 m |
-| 3 | **Streets** | kerbs, carriageways, footpaths, squares, their levels | the same air photographs, what still stands, street photographs | 0.5 m |
-| 4 | **Places** | where every building stands, its turn, the level of its ground floor | footprints, air pictures of today, air photographs of the time, the plan | 0.5 m, 0.5°, 0.15 m in height |
-| 5 | **Shells** | outline, heights, openings, roofs | drawings, photographs of the time solved for the camera, surveys | 0.1 m on the plan, 0.2 m in height |
+| 0 | **Frame** | the grid, north, scale, sea level, and how well each air picture, chart and plan sits on the grid | surveys, two air pictures of today from different satellites, footprints | 0.5 m in the centre and 2 m on the island, within our own frame. Its place on the globe is stated apart |
+| 1 | **Land** | natural shore, heights, hills, depth of water | chart, photographs from the water, levels written on the architects' sheets | shore 2 m, heights 0.3 m in town, and those never from a satellite model |
+| 2 | **Water's edge** | sea wall, quays, steps, jetties, rock | what still stands gives the place, the air photograph of 1940 the shape and the order, photographs along the quay the detail. 1943 shows what existed and measures nothing | 0.5 m |
+| 3 | **Streets** | kerbs, carriageways, footpaths, squares, their levels | the same, dimensioned street drawings, street photographs | 0.5 m |
+| 4 | **Places** | where every building stands, its turn, the level of its ground floor | what still stands, read at the foot of the wall and not at the roof, the architects' plan, air photographs of the time | 0.5 m, 0.5°, 0.15 m in height |
+| 5 | **Shells** | outline, heights, openings, roofs | dimensioned drawings compared with the building as built, photographs of the time solved for the camera, surveys | 0.1 m on the plan, 0.2 m in height |
 | 6 | **Rooms** | walls, stairs, floors, ceilings, doors | drawings, what survives | 0.1 m |
 | 7 | **Fittings and furniture** | joinery, lamps as objects, furniture, signs, flags | the sheets for rooms and buildings | |
 | 8 | **Street life** | lamps, rails, trees, gardens, cars, boats | photographs, the sheets for streets and nature | |
@@ -19,18 +19,26 @@
 | 10 | **Light** | sun and sky, and the design of the lighting | the sheets for light and lighting | |
 | 11 | **Pictures** | cameras, stills, films, the page | everything above | |
 
+**What has gone cannot be placed as well as what still stands.** A lost building is locked at the accuracy that has been reached, and says so (`allowed = 2.0`). Nothing that needs better may rest on it.
+
+**A misfit of more than three times what is allowed is a mistake.** It is explained in one line and never averaged away.
+
 ## How a layer is locked
 
 1. **It becomes data.** The numbers of a layer stand in one place, in `pipeline/vision/canon/`, each with its sources. The model reads them from there. No second copy of a position anywhere in the code.
-2. **The machine tests it.** `python pipeline/vision/canon.py` compares it with the surveys, looks for curves made of straight pieces, for buildings standing in a street, in the water or in one another, and for a layer that contradicts the one below.
+2. **The machine tests it.** `python pipeline/vision/canon.py` compares it with the surveys, looks for curves made of straight pieces, for buildings standing in a street, in the water or in one another, for a shift that all of them share, and for a layer that contradicts the one below. It answers yes, no or *this reading can't say*, and it tries itself on planted faults before it answers at all.
 3. **A second surveyor measures it again, blind,** from the sources and without opening our numbers. For layers 0 to 5 that is Codex, with a surveyor on the builder's side doing the same.
 4. **A third reader takes the documents:** plans, contracts, dimensions written on drawings, photographs with dates. That is Antigravity.
 5. **Differences larger than the table allows are settled by one more source.** Never by an average, never by a vote, never by whoever built it.
-6. **It is locked.** The file is sealed with its three names, and the build refuses a file that no longer matches its seal.
+6. **Count the roots.** Two surveyors on one picture are one witness. Often the written measurement that the third reader brings is the true second.
+7. **One outside test.** A few points that everybody agreed on are held against something that none of them used.
+8. **It is locked.** The file is sealed with its three readers, its two roots, the outside test and a list of what isn't known, even if that list is empty. The machine refuses a seal while anything is wrong or undecided, and the build refuses a file that no longer matches its seal. A seal proves that a file hasn't changed, and nothing else.
 
 **A layer opens only when the one below is locked.** Work already done above an open layer is kept where it is and waits. Rooms and furniture are drawn in their building's own measurements, so they move with it.
 
 **No finished picture, clip or page picture is drawn while anything under it is open.** A quick picture made to test a layer is welcome, and is named a test.
+
+**The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 11 are finished.
 
 ## One base for everything we ever make
 
@@ -47,34 +55,43 @@
 1. **Nobody keeps a town of their own.** Blender, Unreal, the page and any game read the base through one export. A film may leave something out of its picture. It may not move it.
 2. **Every change of the town is a sheet laid over the base,** with a name, a year and a list of what it adds, hides or replaces. The bomb damage of 1943 is one, the ward beds after 1957 another, the restaurant in the Mercato a third. Take the sheet away and 1938 is there again, untouched.
 3. **Every output carries the number of the base it was made from.** `canon.py version` gives it. A picture, clip or build with an older number is out of date, and the page refuses it.
-4. **The same control points are tested in every medium.** After an export twenty points of the town are measured in the new program and compared with the canon. A centimetre is allowed.
+4. **The same control points are tested in every medium.** After an export twenty points of the town are measured in the new program and compared with the canon. A centimetre is allowed. The list of objects has to match both ways, because a thing that was renamed comes back or vanishes without any warning. Names never change after a lock.
 
 ## How far to trust each thing
 
-Every element carries two labels, and they go with it into every version, as a property of the object that Blender, Unreal and the page can all read.
+Every element carries its labels with it into every version, as a property of the object that Blender, Unreal and the page can all read.
 
-**What it rests on**
+**What it rests on.** The letter names the kind of source. It doesn't say how good it is.
 
 | Grade | Name | Means |
 |---|---|---|
 | A | photographed | a photograph of its own time shows it |
-| B | measured | measured on what still stands |
-| C | drawn | the architects' sheet or a document of the time says so |
-| D | inferred | taken from their nearest other work or from the practice of the time |
-| E | imagined | ours |
+| B | measured | measured on what still stands: `unaltered`, `altered` or `not checked` since 1938 |
+| C | drawn or written | the architects' sheet or a document of the time says so. It tells what was meant, until a part of it has been compared with what was built |
+| D1 | the same hand | taken from other work of the same architects |
+| D2 | the same place | taken from the same place and years, by other hands |
+| D3 | the practice | taken from manuals and catalogues of the time |
+| D4 | judgement | ours, for details only |
+| E | imagined | ours, for the future |
+| ? | not known | said plainly, so that nobody hides a gap in D |
 
-**What it was:** `built`, `altered`, `lost`, `never built`, `proposed`.
+**How sure we are:** `firm`, `fair`, `weak` or `can't tell`, with one reason. A blurred photograph from two kilometres is A and weak. A sharp sheet with a written measurement is C and firm. Two readers say it without seeing each other's answer, and the lower one stands.
 
-- The best grade that is truly earned counts, and the source stands beside it. A wall may be A while the colour of its paint is D.
-- **A thing never borrows the grade of the thing it stands on.** A chair of grade D in a room of grade B is D.
-- Nothing below C may be used to place something of a lower layer. A palm in a painting doesn't move a kerb.
+**About which part.** Four questions, because they come from different sources: *was it there? where? what shape and size? what surface and colour?* A shell answers all four. A chair needs one line.
+
+**What it was.** Design: `built`, `never built` or `proposed`. Its life: when it went up, was altered, was lost.
+
+- **The weakest answer decides what may rest on a thing,** and the strongest never speaks for the rest.
+- **A thing never borrows the grade of the thing it stands on.** A chair of grade D2 in a room of grade B is D2.
+- Nothing below C, and nothing weak, may be used to place something else. A palm in a painting doesn't move a kerb.
 - **Grade E stays out of 1938** and lives on the sheet of the future alone.
-- Before the war at most a detail is D, never the thing that the picture is about. If the subject itself is D, the picture isn't made until something better has been found, or the caption tells what is known.
-- The labels can be shown. The town coloured by grade is a tool for us, and later perhaps one of the most honest things that a visitor to the page can switch on.
+- Before the war at most a detail is D, never the thing that the picture is about. If the subject itself is D, the picture isn't made until something better has been found.
+- The town coloured by grade is a tool that we use now, for each question by itself. There is never one mark for the whole town: such a number doubles or halves with the weight that somebody gives to ornament.
+- Captions stay clean. What is known, and how, belongs one touch away, in a view that is proposed for the page and the walk and waits for the owner.
 
 ## Opening it again
 
-Whoever finds a fault in a locked layer writes it into `canon/open.md`, with the picture that shows it. The layer opens that minute, and so do all pictures that rest on it. Mending round a fault from the layer above is not allowed: a road narrowed to make a cinema fit is how eight metres stayed hidden.
+Whoever finds a fault in a locked layer writes it into `canon/open.md`, with the picture that shows it. The layer opens that minute, and so do all pictures that rest on it. Mending round a fault from the layer above is not allowed: a road narrowed to make a cinema fit is how the fault stayed hidden.
 
 ## What the two faults have taught
 
