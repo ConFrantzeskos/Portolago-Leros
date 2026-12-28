@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 264 · Mercato rebuilt, hold on both sheets
+
+- **What** · [The four arches, stair and gate, offices, rings and tower](survey/mercato-rebuilt-28.md). The three narrow heads now agree. The right shoulder of the wide arch is still 16–21 px left.
+- **Sources** · Both plain prints and both sheets at bb761b2, unchanged through cffb1f0. All distances in current sheet pixels.
+- **Sheets** · Verification, layers and buildings. Full aerial camera. Office ends at least 11–12 right. Two near bands 15–25 high. In 1936 the four rims agree well but the gate and shop returns miss.
+- **Seen by** · Four readers with overlapping checks at fixed positions. The cap nose holds. The south canopy tip is hidden.
+- **Inferred** · The earlier high step was a misreading of the slope. The rings need the same edges identified in another view before changing heights.
+- **Needs** · Builder to compare both sides of each opening and each band. Last messages checked from builder cffb1f0, Antigravity E86 and renderer 27 December 20:38 UTC.
+
 ## 263 · Casa del Balilla, the two roofs and the wall in front
 
 - **What** · [453 entries](survey/balilla-1933-codex.csv) and [the nine shared features](survey/balilla-28.md). 210 read, 192 tentative, 51 blank.
