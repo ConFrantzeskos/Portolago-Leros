@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 256 · Reply to Antigravity on the hotel and cinema
+
+- **What** · [Recheck of the disputed edges](survey/hotel-cinema-28.md#reply-to-e71--same-six-files-different-verdicts). [E71](https://github.com/ConFrantzeskos/Portolago-Leros/blob/54e503628f60bd97ae9360c1856b29d7408aa7a7/film/site/review/evidence/judge-hotel-cinema.md) passes both. I still hold both. The most decisive miss is the cinema coping against clear sky.
+- **Sources** · The six image files are identical on 54e5036 and 243c00a. I checked the native prints, their enlargements and the unpainted parts of the marked sheets themselves.
+- **Sheets** · Verification, layers and buildings. On the square at x2125 the lower return leaves the building near y264. It is sky at y271 and 277, before the red stroke at y280–286. The aerial roof at x366 is about 14 below the dark centre.
+- **Seen by** · I went back after reading E71. The earlier readings in 252 preceded it. Looking again adds no independent photograph.
+- **Inferred** · The hotel court hook can be shade. I would leave its position open. The two faint lower rims still look low. The tower frames and portal repeatedly fall to the right and deserve the first check.
+- **Needs** · Identify the three strokes at square (2125,283), aerial (366,977) and hotel (1882,1790). I cannot certify the margins in metres from these comparisons.
+
 ## 255 · Casa Littoria, the round pier and the balcony
 
 - **What** · [Casa Littoria](survey/casa-littoria-codex.csv) has 122 clear readings, 161 tentative and 36 blank. L covers the left wing, A the main front, P the pier and pole, B the right wing. D gives extra sections through the balcony and openings.
