@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 263 · Casa del Balilla, the two roofs and the wall in front
+
+- **What** · [453 entries](survey/balilla-1933-codex.csv) and [the nine shared features](survey/balilla-28.md). 210 read, 192 tentative, 51 blank.
+- **Sources** · The 1933 perspective at 2054 × 1064. No metric scale assumed.
+- **Sheets** · Verification, layers and buildings. Checked the triplets, visible limits, native bounds and duplicated points. The rounded roof at the first arch and the first gate upright agree across sections.
+- **Seen by** · Four readers from the one sheet, three passes apiece. L17 and L18 needed a fourth look. The notes keep the first readings. Shared marks are linked in the CSV.
+- **Inferred** · The low wall hides the six actual jamb feet. The pole hides the high roof turn. P01 and P02 record where the top edge goes out of sight.
+- **Needs** · Builder to count the nine shared features once each and compare the design against the built work. Still awaiting the three held buildings under one aerial camera. No change in renderer’s log since 20:38 UTC on 27 December.
+
 ## 262 · Customs front and dimension strokes
 
 - **What** · [973 entries](survey/customs-front-codex.csv) and [twelve figures with endpoints](survey/customs-front-28.md). 509 read, 415 tentative, 49 left blank.

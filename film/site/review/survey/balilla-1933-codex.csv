@@ -1,0 +1,454 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Casa del Balilla - low front,High block left end,coping top turn,529,499,530,500,530,499.5,L01,tentative,1.0,1.0,2.5,Ink at visible end,balilla-1933.jpg
+Casa del Balilla - low front,High block left end,lower lip end,523.5,513,524,513,523,513,L02,tentative,1.0,0.0,2.5,Ink at visible end,balilla-1933.jpg
+Casa del Balilla - low front,High block left end,upright at lower lip,534,510.5,534,511,534,511,L03,read,0.0,0.5,1.5,Ink at visible end,balilla-1933.jpg
+Casa del Balilla - low front,High block left end,upright at arch roof,534.5,550.5,535,550,535,550,L04,read,0.5,0.5,1.5,Lower limit of exposed upright,balilla-1933.jpg
+Casa del Balilla - low front,High block left end,foot at ground,,,,,,,L05,can't tell,,,,Hidden behind arcade,balilla-1933.jpg
+Casa del Balilla - low front,High block left end,upright at row 529,534.5,529,534.5,529,534.5,529,L06,read,0.0,0.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,High roof,top stroke at column 580,580,483,580,482,580,482,L07,read,0.0,1.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,High roof,underside stroke at column 580,580,495.5,580,493.5,580,494,L08,tentative,0.0,2.0,2.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,High roof,top stroke at column 800,800,404.5,800,405,800,405,L09,read,0.0,0.5,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,High roof,underside stroke at column 800,800,419,800,420,800,419.5,L10,read,0.0,1.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,far left turn,40.5,765,41,765,40.5,764,L11,tentative,0.5,1.0,2.5,Round turn in broad ink,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper stroke meets first arch,265,683,265,682,265,683,L12,read,0.0,1.0,1.5,Short projecting band at left arch. Compare A43. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper tip of return,268.5,682.5,268,682,268.5,682.5,L13,tentative,0.5,0.5,2.5,Short projecting band at left arch,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,lower tip of return,269.5,691.5,269,691,269,691,L14,tentative,0.5,0.5,2.5,Short projecting band at left arch. Compare A44. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,left face meets window hood,43,803,43,804,43,804,L15,tentative,0.0,1.0,2.5,Upright blends into moulding,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,left face at row 785,43,785,43.5,785,43,785,L16,read,0.5,0.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper stroke at column 62,62,741,62,741.5,62,741.5,L17,tentative,0.0,0.5,2.5,Last three readings after broad crop error at y 745. Last three recorded after one more look. Tentative only.,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,lower stroke at column 62,62,746.5,62,747,62,746.5,L18,tentative,0.0,0.5,2.5,Last three readings after broad crop error at y 750.5. Last three recorded after one more look. Tentative only.,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper stroke at column 153,153,714,153,713,153,713,L19,read,0.0,1.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,lower stroke at column 153,153,720.5,153,719,153,719,L20,read,0.0,1.5,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper stroke at column 189,,,,,,,L21,can't tell,,,,Tree trunk across roof,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,lower stroke at column 189,,,,,,,L22,can't tell,,,,Tree trunk across roof,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,upper stroke at column 250,250,687.5,250,687,250,687.5,L23,read,0.0,0.5,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Low rounded roof,lower stroke at column 250,250,694.5,250,693.5,250,694,L24,read,0.0,1.0,1.5,Centred stroke,balilla-1933.jpg
+Casa del Balilla - low front,Back wall at left,rear dark stroke meets rounded block,42,798,42,798,42.5,798.5,L25,tentative,0.5,0.5,3,Dark shape behind fascia may be foliage,balilla-1933.jpg
+Casa del Balilla - low front,Back wall at left,end of rear stroke at crop,,,,,,,L26,can't tell,,,,Dark form merges into neighbouring ink,balilla-1933.jpg
+Casa del Balilla - low front,Back wall at left,small corner on lower dark form,24,874.5,23.5,874,24,874.5,L27,tentative,0.5,0.5,3,Dark form of uncertain identity,balilla-1933.jpg
+Casa del Balilla - low front,Back wall at left,foot of small corner,,,,,,,L28,can't tell,,,,Dark form merges into neighbouring ink,balilla-1933.jpg
+Casa del Balilla - low front,Back wall at left,upright below small corner at row 904,24.5,904,25,904,24.5,904,L29,tentative,0.5,0.0,3,Uncertain whether part of building,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,far left hood outer turn,41,811,41,811,41,811,L30,tentative,0.0,0.0,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,far left hood underside,47,818,48,820,47.5,820,L31,tentative,1.0,2.0,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right hood outer tip,154,774,154,774,154,774,L32,read,0.0,0.0,1.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right hood inner return,147.5,780,147,780,147,780,L33,read,0.5,0.0,1.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right window head at glass,142,803,142,803,142,803,L34,read,0.0,0.0,1.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right sill at glass,143,912,143,913.5,143,913,L35,tentative,0.0,1.5,2.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right sill on inner return,149,913.5,149,913,149,913,L36,tentative,0.0,0.5,2.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right sill outer corner,155,919,155.5,919,155.5,919,L37,read,0.5,0.0,1.5,Frame stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,far left glass head,54,831,53,830,53.5,831,L38,tentative,1.0,1.0,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,far left glass foot,54,925,53.5,925,53.5,924.5,L39,read,0.5,0.5,1.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,far left sill outer turn,43,935,43,935,43,935,L40,read,0.0,0.0,1.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left field ends at head,78,816.5,78.5,816,78,816,L41,tentative,0.5,0.5,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left field ends at sill,79,919.5,79,920,79,919.5,L42,read,0.0,0.5,1.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field begins at head,106,809,105,808,106,808,L43,tentative,1.0,1.0,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field begins at sill,106,916.5,107,917,106.5,917,L44,tentative,1.0,0.5,2.5,Opening in deep shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left jamb at row 860,54,860,54.5,860,54,860,L45,read,0.5,0.0,1.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left field bar 1 at row 860,60,860,60,860,60,860,L46,tentative,0.0,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left field bar 2 at row 860,66,860,66,860,66,860,L47,tentative,0.0,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left field bar 3 at row 860,,,,,,,L48,can't tell,,,,Crossbar masks individual upright,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,left edge of broad post at row 860,78,860,78.5,860,78.5,860,L49,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right edge of broad post at row 860,88,860,88,860,88.5,860,L50,read,0.5,0.0,1.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,dark return stroke 1 at row 860,94,860,93.5,860,94,860,L51,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,dark return stroke 2 at row 860,99,860,99,860,99,860,L52,tentative,0.0,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field left jamb at row 860,106.5,860,107,860,107,860,L53,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 1 at row 860,112,860,112,860,112,860,L54,tentative,0.0,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 2 at row 860,116,860,117,860,117,860,L55,tentative,1.0,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 3 at row 860,121,860,121.5,860,121.5,860,L56,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 4 at row 860,127.5,860,128,860,128,860,L57,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 5 at row 860,133.5,860,134,860,134,860,L58,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field bar 6 at row 860,138,860,137.5,860,138,860,L59,tentative,0.5,0.0,2.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,right field right jamb at row 860,142.5,860,143,860,143,860,L60,read,0.5,0.0,1.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,inner return at row 860,148,860,148,860,148,860,L61,read,0.0,0.0,1.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,outer frame at row 860,155,860,155,860,155,860,L62,read,0.0,0.0,1.5,Upright ink within dark field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood high at column 70,70,792,70,791,70,791.5,L63,tentative,0.0,1.0,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood second stroke at column 70,70,799,70,796.5,70,797,L64,tentative,0.0,2.5,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood underside at column 70,70,807,70,806,70,806.5,L65,tentative,0.0,1.0,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,glass high at column 70,70,821.5,70,822,70,822,L66,tentative,0.0,0.5,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,glass low at column 70,70,922,70,920.5,70,920.5,L67,tentative,0.0,1.5,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,sill underside at column 70,70,927.5,70,927,70,927,L68,tentative,0.0,0.5,2.5,Shaded narrow field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood high at column 125,125,779,125,778,125,778,L69,read,0.0,1.0,1.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood second stroke at column 125,125,785,125,784.5,125,784.5,L70,read,0.0,0.5,1.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,hood underside at column 125,125,793.5,125,793.5,125,794,L71,tentative,0.0,0.5,2.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,glass high at column 125,125,805,125,805,125,805,L72,read,0.0,0.0,1.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,glass low at column 125,125,914,125,913.5,125,914,L73,tentative,0.0,0.5,2.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,sill underside at column 125,125,921.5,125,921.5,125,921.5,L74,read,0.0,0.0,1.5,Wider field,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 1 at column 112,112,820,112,820,112,820,L75,tentative,0.0,0.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 2 at column 112,112,832,112,832,112,832,L76,tentative,0.0,0.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 3 at column 112,112,844,112,844,112,844,L77,tentative,0.0,0.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 4 at column 112,112,856,112,856,112,856,L78,tentative,0.0,0.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 5 at column 112,112,870,112,870.5,112,870.5,L79,tentative,0.0,0.5,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 6 at column 112,112,885,112,885,112,885,L80,tentative,0.0,0.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 7 at column 112,112,898,112,899,112,899,L81,tentative,0.0,1.0,2.5,Bars cross a vertical stroke,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 1 at column 72,72,835,72,835,72,835,L82,tentative,0.0,0.0,3,Weak bars within shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 2 at column 72,72,849,72,850,72,850,L83,tentative,0.0,1.0,3,Weak bars within shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 3 at column 72,72,861,72,861,72,861.5,L84,tentative,0.0,0.5,3,Weak bars within shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 4 at column 72,72,874,72,877,72,876,L85,tentative,0.0,3.0,3,Wide faint bar confirmed near 877,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 5 at column 72,72,889,72,890,72,890,L86,tentative,0.0,1.0,3,Weak bars within shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded window,crossbar 6 at column 72,72,903,72,903,72,903.5,L87,tentative,0.0,0.5,3,Weak bars within shade,balilla-1933.jpg
+Casa del Balilla - low front,Rounded wall,under sill at row 952,43.5,952,43.5,952,43.5,952,L88,read,0.0,0.0,1.5,Visible wall edge,balilla-1933.jpg
+Casa del Balilla - low front,Low wall left end,upper turn at left edge,44,975,44,974.5,44,975,L89,tentative,0.0,0.5,2.5,Rounded edge in shade,balilla-1933.jpg
+Casa del Balilla - low front,Low wall left end,foot on base,41,1011,41.5,1011.5,41,1011.5,L90,tentative,0.5,0.5,2.5,Rounded edge in shade,balilla-1933.jpg
+Casa del Balilla - low front,Low wall left end,left edge at row 990,42,990,41.5,990,41.5,990,L91,read,0.5,0.0,1.5,Visible wall edge,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,left arch reveal,284,958,284,957.5,284,958,L92,tentative,0.0,0.5,2.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,glazing begins,309,956,310,956,309.5,956,L93,tentative,1.0,0.0,2.5,Broad dark frame at bottom of reveal,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,glazing ends,398,951,397,950.5,397,951,L94,read,1.0,0.5,1.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,second opening begins,445,949,446,948.5,445.5,948.5,L95,tentative,1.0,0.5,2.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,second opening ends,570,942.5,570,942,569.5,942,L96,read,0.5,0.5,1.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,third opening begins,626,939.5,626,939,626.5,939.5,L97,read,0.5,0.5,1.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,third opening ends,771,930.5,771,930.5,771,930.5,L98,read,0.0,0.0,1.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,shaded pier starts,811,928,812,928,811.5,928,L99,tentative,1.0,0.0,2.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall meets arcade,shaded pier ends,835,930,835.5,929.5,835.5,929.5,L100,tentative,0.5,0.5,2.5,Wall top at upright,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,top at first upright,815,929,815,929,815,929,L101,tentative,0.0,0.0,2.5,"Strokes overlap at pier and base. Compare A85, B33. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,top at second upright,821,930,821,930,821,930,L102,tentative,0.0,0.0,2.5,Strokes overlap at pier and base,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,upper right corner of sloping dark return,826,937,826,937,826,937,L103,tentative,0.0,0.0,2.5,Strokes overlap at pier and base,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,first upright foot,815,1003.5,815.5,1003,815.5,1003.5,L104,tentative,0.5,0.5,2.5,"Strokes overlap at pier and base. Compare A86, B35. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,second upright foot,821,1003,821,1003.5,821,1003,L105,tentative,0.0,0.5,2.5,Strokes overlap at pier and base,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,right corner foot,827,1003,827,1002.5,826.5,1003,L106,tentative,0.5,0.5,2.5,Strokes overlap at pier and base,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,first upright at row 968,815,968,815,968,815,968,L107,read,0.0,0.0,1.5,Three distinct vertical strokes,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,second upright at row 968,821,968,821,968,821,968,L108,read,0.0,0.0,1.5,Three distinct vertical strokes,balilla-1933.jpg
+Casa del Balilla - low front,Low wall at gate,right edge of dark strip at row 968,826,968,826,968,826,968,L109,read,0.0,0.0,1.5,Three distinct vertical strokes,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 66,66,970,66,970,66,970.5,L110,tentative,0.0,0.5,2.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 66,66,1011,66,1011,66,1011,L111,tentative,0.0,0.0,2.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 66,66,1027,66,1027,66,1026.5,L112,read,0.0,0.5,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 155,155,965.5,155,965,155,965,L113,read,0.0,0.5,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 155,155,1010,155,1010,155,1010,L114,read,0.0,0.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 155,155,1026.5,155,1026.5,155,1026.5,L115,read,0.0,0.0,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 198,,,,,,,L116,can't tell,,,,Tree trunk across wall,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 198,,,,,,,L117,can't tell,,,,Tree trunk across wall,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 198,198,1026,198,1025.5,198,1025.5,L118,read,0.0,0.5,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 262,262,959,262,959.5,262,959,L119,read,0.0,0.5,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 262,262,1009,262,1009,262,1009,L120,read,0.0,0.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 262,262,1025,262,1025,262,1025,L121,read,0.0,0.0,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 366,366,953,366,952.5,366,952.5,L122,read,0.0,0.5,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 366,366,1008.5,366,1008,366,1008,L123,read,0.0,0.5,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 366,366,1024,366,1024,366,1024,L124,read,0.0,0.0,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 415,415,950.5,415,950.5,415,950.5,L125,read,0.0,0.0,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 415,415,1008,415,1008,415,1008,L126,read,0.0,0.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 415,415,1023.5,415,1023.5,415,1023.5,L127,read,0.0,0.0,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 530,530,945,530,945,530,945,L128,tentative,0.0,0.0,2.5,Shaded opening meets light wall,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 530,530,1007,530,1007,530,1007,L129,read,0.0,0.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 530,530,1022.5,530,1022.5,530,1022.5,L130,tentative,0.0,0.0,2.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 604,604,940,604,940,604,940,L131,read,0.0,0.0,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 604,604,1006,604,1006,604,1006,L132,read,0.0,0.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 604,604,1021.5,604,1022,604,1022,L133,read,0.0,0.5,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 694,694,935,694,935,694,935,L134,read,0.0,0.0,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 694,694,1005,694,1004.5,694,1004.5,L135,read,0.0,0.5,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 694,694,1020,694,1020.5,694,1020.5,L136,read,0.0,0.5,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 794,794,929,794,929,794,929,L137,read,0.0,0.0,1.5,Wall top ink centre,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 794,794,1004,794,1003,794,1003,L138,read,0.0,1.0,1.5,Transition from wall to base ink,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 794,794,1019,794,1019.5,794,1019.5,L139,read,0.0,0.5,1.5,Base ink to lighter margin,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,top stroke at column 845,845,929,845,928.5,845,928.5,L140,read,0.0,0.5,1.5,Wall top ink centre past dark gate strip,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,foot on dark band at column 845,845,1003,845,1002.5,845,1002.5,L141,read,0.0,0.5,1.5,Transition from wall to base ink past dark gate strip,balilla-1933.jpg
+Casa del Balilla - low front,Low front wall,underside of dark band at column 845,845,1018,845,1018.5,845,1018.5,L142,read,0.0,0.5,1.5,Base ink to lighter margin past dark gate strip,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 crown,Outer rim,354,595,353,595.5,352,595.5,A01,tentative,2.0,0.5,5,Flat patch of ink at top,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 crown,Opening edge,352,618,352,618.5,351,618.5,A02,tentative,1.0,0.5,5,Highest ink just above hatched recess,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left shoulder,Outer rim at y 640,278,640,279,640,277.5,640,A03,read,1.5,0.0,3,Front arch outline at fixed height,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left shoulder,Opening edge at y 640,305,640,305,640,305.5,640,A04,read,0.5,0.0,3,Inside edge of pale arch face,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left upper turn,Opening edge at y 680,284,680,284.5,680,285,680,A05,read,1.0,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left jamb,Opening edge at y 805,284,805,284,805,284,805,A06,read,0.0,0.0,2,Pale face meets dark upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left visible foot,Jamb at low wall top,284,958,284,958,284,957.5,A07,read,0.0,0.5,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left ground foot,Jamb at ground,,,,,,,A08,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right shoulder,Outer rim at y 640,416,640,416,640,416,640,A09,read,0.0,0.0,3,Front arch outline at fixed height,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right shoulder,Opening edge at y 640,389,640,388.5,640,388.5,640,A10,read,0.5,0.0,3,Inside edge of pale arch face,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right upper turn,Opening edge at y 680,396,680,395.5,680,395.5,680,A11,read,0.5,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right jamb,Opening edge at y 805,398,805,397.5,805,397,805,A12,read,1.0,0.0,2,Glazing frame coincides with opening edge,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right visible foot,Jamb at low wall top,398,952,397,951,397,951,A13,read,1.0,1.0,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 right ground foot,Jamb at ground,,,,,,,A14,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 crown,Outer rim,519,549,520,549,519,549,A15,tentative,1.0,0.0,6,Shallow crest beside high wall upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 crown,Opening edge,513,577,514,577,513,577,A16,tentative,1.0,0.0,6,Highest ink just above hatched recess,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left shoulder,Outer rim at y 590,446,590,440,590,441,590,A17,tentative,6.0,0.0,7,First pass farther right. Broad crop uncertain Wide scatter included in allowance. Do not use to set the turn.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left shoulder,Opening edge at y 590,477,590,476,590,478,590,A18,read,2.0,0.0,3,Inside edge of pale arch face,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left upper turn,Opening edge at y 650,445,650,445,650,445.5,650,A19,read,0.5,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left jamb,Opening edge at y 805,445,805,445,805,445.5,805,A20,read,0.5,0.0,2,Pale face meets dark upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left visible foot,Jamb at low wall top,446,950,445.5,949.5,446,949,A21,read,0.5,1.0,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 left ground foot,Jamb at ground,,,,,,,A22,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right shoulder,Outer rim at y 590,590,590,588,590,589,590,A23,read,2.0,0.0,3,Front arch outline at fixed height,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right shoulder,Opening edge at y 590,546,590,552,590,552,590,A24,tentative,6.0,0.0,7,First pass farther left. Sloping edge in coarse crop Wide scatter included in allowance. Do not use to set the turn.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right upper turn,Opening edge at y 650,569,650,569.5,650,569,650,A25,read,0.5,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right jamb,Opening edge at y 805,570,805,569.5,805,570,805,A26,read,0.5,0.0,2,Pale face meets dark upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right visible foot,Jamb at low wall top,570,944,570.5,943,570,942.5,A27,read,0.5,1.5,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 right ground foot,Jamb at ground,,,,,,,A28,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 crown,Outer rim,712,489,715,489,712,489,A29,tentative,3.0,0.0,8,Very pale broad crest,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 crown,Opening edge,710,523,710,523,710,523.5,A30,tentative,0.0,0.5,5,Highest ink just above hatched recess,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left shoulder,Outer rim at y 540,619,540,617.5,540,618,540,A31,read,1.5,0.0,3,Front arch outline at fixed height,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left shoulder,Opening edge at y 540,661,540,661,540,662,540,A32,read,1.0,0.0,3,Inside edge of pale arch face,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left upper turn,Opening edge at y 601,626,601,627,601,628,601,A33,read,2.0,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left jamb,Opening edge at y 805,625,805,626,805,626,805,A34,read,1.0,0.0,2,Pale face meets dark upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left visible foot,Jamb at low wall top,626,940,626.5,939,627,939.5,A35,read,1.0,1.0,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 left ground foot,Jamb at ground,,,,,,,A36,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right shoulder,Outer rim at y 540,795,540,796.5,540,796.5,540,A37,read,1.5,0.0,3,Front arch outline at fixed height,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right shoulder,Opening edge at y 540,746,540,750.5,540,749.5,540,A38,tentative,4.5,0.0,5,First pass farther left. Sloping edge in coarse crop Wide scatter included in allowance. Do not use to set the turn.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right upper turn,Opening edge at y 601,771,601,771,601,770.5,601,A39,read,0.5,0.0,3,Near upright. No exact spring line drawn,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right jamb,Opening edge at y 805,772,805,771.5,805,771,805,A40,read,1.0,0.0,2,Pale face meets dark upright,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right visible foot,Jamb at low wall top,772,931,771.5,930.5,771,930.5,A41,read,1.0,0.5,2.5,Ink stroke sometimes continues below wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right ground foot,Jamb at ground,,,,,,,A42,can't tell,,,,Concealed by low wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left,Outer curve meets low coping top,265,683,265,683,265,683,A43,read,0.0,0.0,2,Outer end beside tree. Compare L12. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 left,Low coping return underside,268,691,270,691,270,691,A44,tentative,2.0,0.0,3,Blunt end next to outer curve. Compare L14. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Arches 1 and 2,Visible tip of hatched joint,419,648,419,647,419,647,A45,tentative,0.0,1.0,4,Ends at dark projecting ornament,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Sloping top touches arch 2,430,611,429,610,429.5,610,A46,read,1.0,1.0,2,Upper right of triangular shadow,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Upper meeting of rear edge and front curve,367,622,367,623,368,622,A47,tentative,1.0,1.0,3,Several close strokes merge,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Mid reveal line at y 700,301,700,300,700,300,700,A48,read,1.0,0.0,2,Between opening and rear edge,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Rear line at y 700,312,700,312,700,311,700,A49,read,1.0,0.0,2,Against pale inset head,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Middle reveal at sloping crosspiece,300,722,300,721,299,722,A50,read,1.0,1.0,2,Dark corner on left,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Rear edge at crosspiece top,313,717,312,717,311,716.5,A51,tentative,2.0,0.5,3,White infill ends here,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Sloping crosspiece top right,397,697,396,697,396,698,A52,read,1.0,1.0,2,Meets right jamb,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Glazing left edge at y 805,309,805,309.5,805,310,805,A53,tentative,1.0,0.0,2,Dense ink along outer frame,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Glazing left at wall top,310,957,309,956,310,956.5,A54,read,1.0,1.0,2.5,Visible end of frame,balilla-1933.jpg
+Casa del Balilla - three arches,Arches 2 and 3,Visible tip of hatched joint,594,602,594,600,594,601,A55,tentative,0.0,2.0,4,Slender dark stem runs down into ornament,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Sloping top touches arch 3,603,567,603,568,603,567,A56,read,0.0,1.0,2,Upper right of triangular shadow,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Rear curve meets front opening,567,615,567,614,567,616,A57,tentative,0.0,2.0,3,Upper right of hatched rear edge,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Rear edge at y 805,528,805,529,805,529,805,A58,read,1.0,0.0,2.5,Immediately to right of round doorway,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Rear edge at wall top,529,945,529,945,529,944.5,A59,tentative,0.0,0.5,3,Among rail and hatch strokes,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 upper joint,High wall upright at arch,533,550,535,551,535,550.5,A60,read,2.0,1.0,2,Upright descends onto outer rim,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 depth,Rear curve meets front opening,767,569,766,570,767,570,A61,tentative,1.0,1.0,3,Upper right of hatched rear edge,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 depth,Rear edge at y 805,720,805,720,805,720,805,A62,read,0.0,0.0,2,Just to right of smaller opening,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 depth,Rear edge at wall top,720,934,720,934,720,933.5,A63,read,0.0,0.5,2.5,Continuous upright into low wall line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right outside,Outer edge at y 601,811,601,810.5,601,811,601,A64,read,0.5,0.0,2,Pale rim meets hatch,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right outside,Outer edge at y 805,812,805,811.5,805,812.5,805,A65,read,1.0,0.0,2,Upright to left of return,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 right outside,Outer edge at wall top,812,929,812,928.5,812,928.5,A66,read,0.0,0.5,2,Just left of low wall end line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 outer depth,Upper bend of side return,878,538,881,540,880,539,A67,tentative,3.0,2.0,6,Gradual bend beyond front edge. Compare B02. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 outer depth,Side return edge at y 805,908,805,908,805,908,805,A68,tentative,0.0,0.0,2.5,Thin edge through hatching,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 outer depth,Side return at low wall,909,932,908,931.5,908,932,A69,tentative,1.0,0.5,3,Hatching meets wall beside step strokes. Compare B05. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Outer crown,490,743,489,744,489,743.5,A70,tentative,1.0,1.0,4,Hatched surround and dark doorway,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Left jamb at y 805,465,805,465,805,465,805,A71,read,0.0,0.0,2,Edge of paired door,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Right outer jamb at y 805,517,805,517,805,516.5,805,A72,read,0.5,0.0,2,Against pale vertical strip,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Right door edge at y 805,500,805,499,805,499,805,A73,tentative,1.0,0.0,3,Hatching masks division from reveal,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Left jamb at low wall top,464,949,464.5,948,464.5,948,A74,tentative,0.5,1.0,3,Doorway seen through rails,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Right outer jamb at low wall top,517,946,516.5,946,517,945,A75,tentative,0.5,1.0,3,Heavy lower stroke through rail,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Right door edge at low wall top,500,947,500,947,500,946.5,A76,tentative,0.0,0.5,3,Rail and frame blend,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Outer crown,681,714,681,714,680,714.5,A77,tentative,1.0,0.5,4,Curve against hatched wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Inner crown,666,722,666,722,665,722,A78,tentative,1.0,0.0,5,Top of pale inset merges with diagonal hatching,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Left jamb at y 805,650,805,650,805,649.5,805,A79,read,0.5,0.0,2,Left limit of pale opening,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Right outer jamb at y 805,707,805,706,805,706,805,A80,read,1.0,0.0,2,Against light strip,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Right rear edge at y 805,686,805,686.5,805,686,805,A81,read,0.5,0.0,2,Right limit of pale area,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Left jamb at low wall top,650,939,650.5,938,650.5,937.5,A82,read,0.5,1.5,2.5,Visible end below rail,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Right outer jamb at low wall top,707,935,707,935,706,934.5,A83,read,1.0,0.5,2.5,Visible end below rail,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Right rear edge at low wall top,686,936,686,936,686,935.5,A84,read,0.0,0.5,2.5,Visible end below rail,balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near arch 3,Left end stroke at top,815,929,815,929,815,929,A85,read,0.0,0.0,2.5,"Dark upright below outer foot. Compare L101, B33. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near arch 3,Left end stroke at ground,815,1004,815,1004,815,1004,A86,read,0.0,0.0,2.5,"At upper edge of dark base. Compare L104, B35. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near arch 3,Top of adjacent dark return,825,932,826,935,825,934,A87,tentative,1.0,3.0,4,Overlapping hatching,balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near arch 3,Adjacent return at ground,825,1004,825,1003,825,1003.5,A88,tentative,0.0,1.0,2.5,Broad dark strip,balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near stair,Top of lower step at left,866,962,865,963,865.5,962.5,A89,read,1.0,1.0,2.5,Short upright reaches ledge. Compare B42. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near stair,Top of lower step at right,918,961,917,961,917,960.5,A90,read,1.0,0.5,2.5,End of pale wall beside steps. Compare B51. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Low wall near stair,Lower right at ground,918,1002,918,1003,917.5,1002.5,A91,read,0.5,1.0,2.5,Top edge of dark base. Compare B53. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Possible inner crown,480,750,481,750,480,751,A92,tentative,1.0,1.0,5,Very dark top of paired doors. Could be panel framing,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Left shoulder at y 755,469,755,470,755,470,755,A93,tentative,1.0,0.0,3,Beside paired doors,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Outer right shoulder at y 755,514,755,513,755,512,755,A94,tentative,2.0,0.0,4,Against pale wall,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway,Inner right shoulder at y 755,491,755,489,755,489,755,A95,tentative,2.0,0.0,4,Possible door frame or reveal line,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Left shoulder at y 730,654,730,655,730,656,730,A96,tentative,2.0,0.0,3,Edge beside pale panel,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Outer right shoulder at y 730,705,730,704,730,704,730,A97,read,1.0,0.0,2.5,Thin curved outline,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening,Inner right shoulder at y 730,684,730,683,730,682.5,730,A98,read,1.5,0.0,3,Right edge of pale panel,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Middle reveal shoulder at y 650,314,650,311,650,312,650,A99,tentative,3.0,0.0,4,Pale stripe and parallel dark ink,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Rear shoulder at y 650,326,650,325,650,324.5,650,A100,read,1.5,0.0,3,Edge of pale head above glazing,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Rear curve at y 640,534,640,535,640,534,640,A101,read,1.0,0.0,3,Hatched return,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 depth,Rear curve at y 590,734,590,734,590,734,590,A102,read,0.0,0.0,3,Hatched return,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Crosspiece underside left,309,729,309,729,309,729,A103,tentative,0.0,0.0,3,Top of glazed frame,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 inset,Crosspiece underside right,397,710,397,711,397,711,A104,tentative,0.0,1.0,3,Dark crosspiece at jamb,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway left foot,At threshold,,,,,,,A105,can't tell,,,,Wall and rails in front. No clear threshold,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 doorway right foot,At threshold,,,,,,,A106,can't tell,,,,Wall and rails in front. No clear threshold,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening left foot,At threshold,,,,,,,A107,can't tell,,,,Wall and rails in front. No clear threshold,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 small opening right foot,At threshold,,,,,,,A108,can't tell,,,,Wall and rails in front. No clear threshold,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 1 depth,Complete rear crown,,,,,,,A109,can't tell,,,,Only a partial return is visible. Highest point cannot be isolated,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 2 depth,Complete rear crown,,,,,,,A110,can't tell,,,,Only a partial return is visible. Highest point cannot be isolated,balilla-1933.jpg
+Casa del Balilla - three arches,Arch 3 depth,Complete rear crown,,,,,,,A111,can't tell,,,,Only a partial return is visible. Highest point cannot be isolated,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,coping entering this bay,820,519,820,519,820,519,B01,read,0.0,0.0,2,Top stroke only.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,coping divides,882,540,882,541,883,541,B02,tentative,1.0,1.0,6,Rounded turn where the hatched return first appears. Compare A67. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,near corner high,907,621,907,621,907,621,B03,read,0.0,0.0,2,Dark arris below round turn.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,near corner low,908,843,908,843,908,843,B04,read,0.0,0.0,2,Same arris between the two openings.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,near corner lower limit,908,931,907.5,932,908,931.5,B05,read,0.5,1.0,2,At low front. Compare A69. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,return top,956,598,956,599,956,599,B06,tentative,0.0,1.0,3,Hatch marks project beyond sloping edge.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,far end high,1022,740,1022,740,1022,740,B07,read,0.0,0.0,2,Outer silhouette under curved turn.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,far end low,1023,843,1022,843,1022.5,843,B08,read,1.0,0.0,2,Outer silhouette.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,far end lower limit,1023,928,1022,927.5,1022.5,928,B09,read,1.0,0.5,2,Meets low front.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,foot below near corner,,,,,,,B10,can't tell,,,,Concealed behind low front.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,High arcade,line at left of this bay,811,820,812,820,812,820,B11,tentative,1.0,0.0,2,Near limit of assigned strip.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,near crown,860,687,859.5,687,859,687,B12,read,1.0,0.0,3,Upper edge of shaded reveal.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,left jamb,835.5,843,835,843,835.5,843,B13,read,0.5,0.0,1.5,Ink at pale void.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,right jamb,892,843,892,843,892,843,B14,read,0.0,0.0,1.5,Ink at pale void.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,left jamb lower limit,835.5,929,835,929,835.5,929,B15,read,0.5,0.0,2,At wall top.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,right jamb lower limit,892,930,892,930,892.5,930,B16,read,0.5,0.0,2,At wall top by dark gate detail.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,far curved edge,848,700,847,700,847,700,B17,tentative,1.0,0.0,4,Lighter hatching below shaded reveal.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,line inside right reveal,871,725,870.5,725,870.5,725,B18,tentative,0.5,0.0,2,Between two densities of hatching.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,upright through pale field,871,843,871,843,871,843,B19,read,0.0,0.0,1.5,Thin interior line.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,interior line lower limit,871,905,871,905,871.5,905,B20,read,0.5,0.0,2,At top of rounded detail.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,top of pale field,869,742,868,743,869,743,B21,tentative,1.0,1.0,3,Left of interior line.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,pale field on right,871,757,872,758,871.5,757,B22,tentative,1.0,1.0,3,At interior line and dark reveal.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,pale field lower left turn,836,770,836,771,836,770,B23,tentative,0.0,1.0,4,Hatching ends at left jamb.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,pale field lower right turn,892,770,891,771,891.5,771,B24,tentative,1.0,1.0,4,Shadow meets right jamb.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Left round opening,actual feet,,,,,,,B25,can't tell,,,,Low front cuts across both sides.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,crown,956,771,956,771,957,770.5,B26,read,1.0,0.5,3,Pale field against dark hatching.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,left jamb,936,843,936,843,936,843,B27,read,0.0,0.0,1.5,Dark vertical stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,right jamb,987,843,987,843,987,843,B28,read,0.0,0.0,1.5,Dark vertical stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,left jamb lower limit,936,932,936.5,932,936,932,B29,read,0.5,0.0,2,At sloping front.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,right jamb lower limit,987,929,987,929,987.5,929,B30,read,0.5,0.0,2,At front beside projecting stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,actual feet,,,,,,,B31,can't tell,,,,Low front cuts across both sides.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Right round opening,back crown,,,,,,,B32,can't tell,,,,One arc visible.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,top at first upright,816,929,815,929,815,929.5,B33,tentative,1.0,0.5,2,"Weak at left edge. Compare L101, A85. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,first upright,815,974,815,974,815,974,B34,read,0.0,0.0,1.5,Ink through white strip.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,first upright foot,815,1005,815,1004.5,815,1004,B35,read,0.0,1.0,2,"At top of dark base. Compare L104, A86. Count this feature once.",balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,inner dark edge,821,974,821,974,821,974,B36,tentative,0.0,0.0,2,Narrow black return.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,outer dark edge,827,974,826.5,974,827,974,B37,read,0.5,0.0,2,End of black return.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,outer dark edge head,827,937,826.5,937,827,937,B38,tentative,0.5,0.0,3,Sloping short upper stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,outer dark edge foot,827,1004,827,1004,827,1004,B39,read,0.0,0.0,2,At dark base.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front left,coping,850,929,850,928,850,928,B40,read,0.0,1.0,1.5,Under larger opening.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,upper corner,865,928,865,928,865,928,B41,read,0.0,0.0,2,Dark recess begins.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,lower corner,865,962.5,865,962.5,865,962.5,B42,read,0.0,0.0,2,Top of lower white wall. Compare A89. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,left loop foot,858,928,858,927.5,857.5,928,B43,read,0.5,0.5,2,Small arched detail above coping.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,left loop top,866,912,866,912.5,866,912.5,B44,tentative,0.0,0.5,3,Overlap with taller rounded form.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,taller loop top,874,905,875,905.5,875,905.5,B45,tentative,1.0,0.5,3,Just right of interior upright.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,taller loop right edge,888,927,889,927,888.5,927,B46,tentative,1.0,0.0,2,At coping.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,left side of pale slit,889,951,889,951,889,951,B47,read,0.0,0.0,2,Below coping.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,right side of pale slit,896,951,896,951,895.5,951,B48,read,0.5,0.0,2,Below coping.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,pale slit left foot,889,962,889,961.5,889,961.5,B49,read,0.0,0.5,2,At lower white wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,pale slit right foot,896,962,896,961,895.5,961.5,B50,read,0.5,1.0,2,At lower white wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,lower white wall right turn,917,961,917,960,917,961,B51,read,0.0,1.0,2,At foot of small dark arch. Compare A90. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,lower white wall right edge,917,982,917.5,982,917,982,B52,read,0.5,0.0,2,Beside dark block.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,lower white wall foot,917,1003,917,1002,917.5,1002,B53,read,0.5,1.0,2,At dark base. Compare A91. Count this feature once.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front gate,lower coping,878,962,878,961.5,878,962,B54,read,0.0,0.5,2,Top of lower white wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,small left loop crown,914,945,914,945.5,914,945,B55,tentative,0.0,0.5,3,Over bright slit.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,small left loop foot,908,961,908,960.5,908,961,B56,tentative,0.0,0.5,2,On lower coping.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,highest clear rounded stroke,926,937,927,937.5,927,937,B57,tentative,1.0,0.5,3,Dark on hatched field.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,right shoulder,943,961,943,960,943.5,960,B58,tentative,0.5,1.0,3,Rounded strokes run into stair.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,right edge,943,979,942.5,979,943,979,B59,tentative,0.5,0.0,2,At upper visible step.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Gate at stairs,right foot,942,1003,942,1002,942,1002.5,B60,read,0.0,1.0,2,Left of steps.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,top to right of gate,950,931,950,931.5,950,931,B61,read,0.0,0.5,1.5,Runs up to right.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block left top,984,929,984,929,984,929.5,B62,read,0.0,0.5,2,Short stroke projects above wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block left edge,984,971,984,971,984,971,B63,read,0.0,0.0,2,Behind stair.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block left foot,984,1002,984,1001,984,1002,B64,tentative,0.0,1.0,3,Dark edge meets black base by steps.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block right top,1019,928,1019.5,928,1019,928,B65,read,0.5,0.0,2,Inset from arcade edge.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block right edge,1019,971,1019,971,1019,971,B66,read,0.0,0.0,2,Meets light wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,shaded block right foot,1019,1001,1019,1001,1019,1001,B67,read,0.0,0.0,2,Base line.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,coping continuing right,1030,927.5,1030,928,1030,927.5,B68,read,0.0,0.5,1.5,Beyond dark block.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Low front right,base continuing right,1030,1000.5,1030,1001,1030,1001,B69,read,0.0,0.5,2,Before small mark.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,incline starts,944,966,944,966,945,966,B70,tentative,1.0,0.0,2,Below gate shoulder.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,incline ends,980,991,979,991,979.5,991,B71,tentative,1.0,0.0,2,At rightmost visible riser.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,upper tread top,950,977,950,977,950,977,B72,read,0.0,0.0,2,Dark narrow stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,upper tread lower stroke,950,982,950,982,950,982,B73,read,0.0,0.0,2,Above bright rectangle.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,riser at upper tread,958,985,959,985,958,985,B74,read,1.0,0.0,2,Right of bright rectangle.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,lower tread top,967,988,967,988,967,988,B75,read,0.0,0.0,2,Short horizontal stroke.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,lower tread lower stroke,967,993,967,993,967,993,B76,read,0.0,0.0,2,Above lowest bright area.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,rightmost riser,980,998,979,998,979.5,998,B77,tentative,1.0,0.0,2,Adjacent to shaded block.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,rightmost foot,980,1002,980,1002,980,1002,B78,tentative,0.0,0.0,2,At base.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Stair,further treads,,,,,,,B79,can't tell,,,,Upper part dark and occluded.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base top left,850,1004,850,1004,850,1004,B80,read,0.0,0.0,1.5,Along white wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base top centre,899,1003,899,1003,899,1003,B81,read,0.0,0.0,1.5,Along white wall.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base top at steps,950,1002,950,1002.5,950,1002,B82,read,0.0,0.5,2,Lowest visible bright area.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base underside left,850,1018,850,1018.5,850,1018,B83,read,0.0,0.5,1.5,Black to paper.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base underside centre,950,1016,950,1016,950,1016,B84,read,0.0,0.0,1.5,Black to paper.,balilla-1933.jpg
+Casa del Balilla - receding openings and stair,Foot,base underside right,1030,1016,1030,1015.5,1030,1016,B85,read,0.0,0.5,1.5,Black to paper.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,Left top meets pole,1502,159,1501,158,1502,158,P01,read,1.0,1.0,3,The pole conceals the turn.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,Right top meets pole,1520,170,1520,168.5,1520,169,P02,read,0.0,1.5,3,Outer ink on far roof at shaft.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,Lower line meets pole,1500,180,1500,179,1501,182,P03,tentative,1.0,3.0,3,Lower ink below the upper edge.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,Lower line leaves pole,1521,193,1520,190,1522,191,P04,tentative,2.0,3.0,3,Ink visible to right of shaft.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,Top of actual corner,,,,,,,P05,can't tell,,,,Pole overlaps the corner. Visible cutoffs are recorded separately.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Outer top,,,,,,,P06,can't tell,,,,"Competing edges in the hatching. Three looks gave 1268 253, 1268 259, 1268 257 beyond 5 px.",balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Inner top,1294,269,1293,266,1293,269,P07,tentative,1.0,3.0,5,Shade edge beside raised strip.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Recess top,1316,279,1316,279,1316,279,P08,read,0.0,0.0,3,Black return to pale wall.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Outer foot at plinth,1269,918,1272,918,1272,917,P09,tentative,3.0,1.0,5,Ink ends at wall top.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Step at plinth,1296,919,1297,916,1298,916,P10,tentative,2.0,3.0,5,Black return at the band.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front pier,Recess foot at plinth,1319,915,1319,915,1319,915,P11,read,0.0,0.0,3,Last dark edge before glazing.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front light,Upper left,1332,307,1330,307,1331,307,P12,read,2.0,0.0,3,Stroke continues a short way above the window.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front light,Upper right,1444,272,1443,273,1444,272,P13,read,1.0,1.0,3,Top rule below fine projection.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front light,Lower left,1334,914,1334,914,1334,914,P14,read,0.0,0.0,3,Dark stroke into upper plinth rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Front light,Lower right,1447,908,1445,908,1445,908,P15,read,2.0,0.0,3,Dark stroke into upper plinth rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,First break left,1478,224,1479,229,1479,228,P16,tentative,1.0,5.0,5,Outer line near top of the head.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Left under head,1478,337,1478,342,1478,342,P17,tentative,0.0,5.0,5,Rim meets vertical above striped stem.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Right under head,,,,,,,P18,can't tell,,,,"Competing edges in the hatching. Three looks gave 1540 334, 1540 340, 1539 337 beyond 5 px.",balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Left end on plinth,1479,907,1479,906,1479,906,P19,read,0.0,1.0,3,Pale wall terminates.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Right end on plinth,1542,907,1542,906,1544,905,P20,tentative,2.0,2.0,5,Deep shade on return.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Front plinth turn,1510,906,1510,905,1510,906,P21,read,0.0,1.0,3,Upper line of base below pier.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Ground turn,1510,996,1510,995,1510,995,P22,read,0.0,1.0,3,Dark face meets heavy ground line.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner shaft,Mast top beyond crop,,,,,,,P23,can't tell,,,,Top of pole is beyond frame.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side light,Near top,1544,305,1543,306,1543,307,P24,read,1.0,2.0,3,Ink at return next to pole.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side light,Far top,1605,350,1604,351,1605,352,P25,read,1.0,2.0,3,Outer turn under sloping head.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side light,Near foot,1545,905,1544,906,1544,905,P26,tentative,1.0,1.0,5,Near side in deep shadow.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side light,Far foot,1606,913,1604,913,1606,912,P27,tentative,2.0,1.0,5,Dark edge where glazing ends.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Inner top,,,,,,,P28,can't tell,,,,"Competing edges in the hatching. Three looks gave 1618 339, 1620 329, 1618 341 beyond 5 px.",balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Outer top,,,,,,,P29,can't tell,,,,"Competing edges in the hatching. Three looks gave 1640 322, 1640 328, 1640 329 beyond 5 px.",balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Upper break onto flank,1653,330,1655,326,1654,325,P30,tentative,2.0,5.0,5,Edge of diagonal hatching.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Inner foot,1617,915,1619,914,1619,913,P31,tentative,2.0,2.0,5,Top of dark base.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Outer foot,1641,915,1642,914,1642,914,P32,tentative,1.0,1.0,5,At base in heavy shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Side pier,Foot against flank,1656,919,1655,915,1655,916,P33,tentative,1.0,4.0,5,Darkening at band.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,Coping tip,1886,520,1886,520,1886,520,P34,read,0.0,0.0,3,Rightmost projecting lip.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,Wall under coping,1879,532,1878,529,1879,529,P35,tentative,1.0,3.0,3,Lighter right edge against sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,Junction with low roof,1879,641,1879,637,1879,637,P36,tentative,0.0,4.0,5,Tree and ink around the change of height.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,Projecting tip,2004,729,2007,730,2007,729,P37,tentative,3.0,1.0,3,Dark projecting end of lower rim.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,Wall below rim,2002,736,2003,736,2003,736,P38,read,1.0,0.0,3,Under the eaves.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,Base band,2004,949,2002,948,2006,948,P39,tentative,4.0,1.0,5,Black seam at right.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,Ground,2006,991,2005,991,2007,991,P40,tentative,2.0,0.0,5,Edge disappears into dark stroke.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,Foot of upper return,,,,,,,P41,can't tell,,,,Lower wall hides this contact.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,outer rim at column 1080,1080,306.0,1080,306.0,1080,306.5,P42,read,0.0,0.5,3,Ink against sky. A fixed column samples the coping.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,outer rim at column 1360,1360,207.0,1360,207.0,1360,206.5,P43,read,0.0,0.5,3,Ink against sky. A fixed column samples the coping.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,outer rim at column 1430,1430,183.0,1430,183.0,1430,183.0,P44,read,0.0,0.0,3,Ink against sky. A fixed column samples the coping.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High roof,outer rim at column 1760,1760,398.0,1760,398.0,1760,399.0,P45,read,0.0,1.0,3,Ink against sky. A fixed column samples the coping.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Mast,left rule at row 52,1501.0,52,1501.0,52,1501.0,52,P46,read,0.0,0.0,3,Vertical strokes above roof.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Mast,right rule at row 52,1517.0,52,1518.0,52,1517.5,52,P47,tentative,1.0,0.0,3,Vertical strokes above roof.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Mast,left rule at row 120,1501.0,120,1501.0,120,1501.5,120,P48,read,0.5,0.0,3,Vertical strokes above roof.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Mast,right rule at row 120,1517.0,120,1518.0,120,1517.5,120,P49,read,1.0,0.0,3,Vertical strokes above roof.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,left outside of vertical frame at row 377,,,,,,,P50,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,frame to dark reveal at row 377,1294.0,377,1292.5,377,1293.0,377,P51,tentative,1.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,inside of reveal at row 377,1316.0,377,1317.5,377,1317.0,377,P52,tentative,1.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window strip starts at row 377,1333.0,377,1329.5,377,1330.0,377,P53,tentative,3.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,last window bar at row 377,1445.0,377,1443.0,377,1443.0,377,P54,tentative,2.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,pier begins at row 377,,,,,,,P55,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window beyond pier at row 377,,,,,,,P56,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,far edge of side light at row 377,,,,,,,P57,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,outer light strip at row 377,,,,,,,P58,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,light strip to hatched wall at row 377,,,,,,,P59,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,left outside of vertical frame at row 608,1269.0,608,1269.5,608,1270.0,608,P60,tentative,1.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,frame to dark reveal at row 608,,,,,,,P61,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,inside of reveal at row 608,1316.0,608,1319.5,608,1319.0,608,P62,tentative,3.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window strip starts at row 608,1333.0,608,1331.5,608,1331.0,608,P63,tentative,2.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,last window bar at row 608,1445.0,608,1444.0,608,1444.0,608,P64,tentative,1.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,pier begins at row 608,,,,,,,P65,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window beyond pier at row 608,,,,,,,P66,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,far edge of side light at row 608,,,,,,,P67,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,outer light strip at row 608,1641.0,608,1642.5,608,1642.0,608,P68,tentative,1.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,light strip to hatched wall at row 608,1655.0,608,1653.5,608,1654.0,608,P69,tentative,1.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,left outside of vertical frame at row 813,1269.0,813,1271.5,813,1272.0,813,P70,tentative,3.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,frame to dark reveal at row 813,1294.0,813,1296.5,813,1297.0,813,P71,tentative,3.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,inside of reveal at row 813,,,,,,,P72,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window strip starts at row 813,1333.0,813,1329.5,813,1333.0,813,P73,tentative,3.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,last window bar at row 813,,,,,,,P74,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,pier begins at row 813,,,,,,,P75,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,window beyond pier at row 813,1543.0,813,1544.5,813,1545.0,813,P76,tentative,2.0,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,far edge of side light at row 813,,,,,,,P77,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,outer light strip at row 813,1641.0,813,1642.5,813,1642.0,813,P78,tentative,1.5,0.0,4,A fixed section. Heavy hatching merges several lines.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Pier and tall windows,light strip to hatched wall at row 813,,,,,,,P79,can't tell,,,,A fixed section. Heavy hatching merges several lines. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth turn,front to return at row 960,1510.0,960,1507.5,960,1509.0,960,P80,tentative,2.5,0.0,3,Light base turns to solid dark shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth turn,front to return at row 985,1510.0,985,1509.5,985,1509.0,985,P81,read,1.0,0.0,3,Light base turns to solid dark shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,upper ink at column 1050,1050,927.0,1050,927.0,1050,926.5,P82,tentative,0.0,0.5,4,Main line at the foot of the wall. Return lies in deep shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,ground at column 1050,1050,1000.0,1050,998.5,1050,999.0,P83,tentative,0.0,1.5,4,Top of the broad dark ground rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,upper ink at column 1190,1190,921.0,1190,920.0,1190,920.5,P84,tentative,0.0,1.0,4,Main line at the foot of the wall. Return lies in deep shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,ground at column 1190,1190,999.0,1190,998.5,1190,998.0,P85,tentative,0.0,1.0,4,Top of the broad dark ground rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,upper ink at column 1390,1390,911.0,1390,911.0,1390,911.0,P86,tentative,0.0,0.0,4,Main line at the foot of the wall. Return lies in deep shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,ground at column 1390,1390,997.0,1390,995.5,1390,996.0,P87,tentative,0.0,1.5,4,Top of the broad dark ground rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,upper ink at column 1730,1730,925.0,1730,924.0,1730,923.0,P88,tentative,0.0,2.0,4,Main line at the foot of the wall. Return lies in deep shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,ground at column 1730,1730,993.0,1730,990.5,1730,990.0,P89,tentative,0.0,3.0,4,Top of the broad dark ground rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,upper ink at column 1960,1960,945.0,1960,944.0,1960,943.5,P90,tentative,0.0,1.5,4,Main line at the foot of the wall. Return lies in deep shade.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Plinth,ground at column 1960,1960,991.0,1960,988.5,1960,989.0,P91,tentative,0.0,2.5,4,Top of the broad dark ground rule.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,far upright at row 559,1879.0,559,1878.0,559,1878.0,559,P92,read,1.0,0.0,3,Right wall outside stroke in front of open sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High flank,far upright at row 620,1879.0,620,1879.0,620,1878.5,620,P93,read,0.5,0.0,3,Right wall outside stroke in front of open sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,far upright at row 771,2002.0,771,2002.0,771,2002.0,771,P94,tentative,0.0,0.0,3,Right return turns into dark hatching below the sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,far upright at row 844,2002.0,844,2002.0,844,2002.0,844,P95,tentative,0.0,0.0,3,Right return turns into dark hatching below the sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Low flank,far upright at row 913,2002.0,913,2002.0,913,2001.5,913,P96,tentative,0.5,0.0,3,Right return turns into dark hatching below the sky.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,left outside at row 428,1480.0,428,1480.0,428,1480.5,428,P97,read,0.5,0.0,3,Outer ink of first vertical against pale wall. Internal grooves are separate.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,right outside at row 428,1543.0,428,1543.5,428,1543.0,428,P98,read,0.5,0.0,3,First bright strip of glass beyond the dark corner.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,left outside at row 711,1480.0,711,1480.5,711,1480.5,711,P99,read,0.5,0.0,3,Outer ink of first vertical against pale wall. Internal grooves are separate.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,right outside at row 711,1544.0,711,1544.5,711,1544.0,711,P100,read,0.5,0.0,3,First bright strip of glass beyond the dark corner.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,left outside at row 859,1481.0,859,1482.0,859,1481.0,859,P101,read,1.0,0.0,3,Outer ink of first vertical against pale wall. Internal grooves are separate.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier,right outside at row 859,1544.0,859,1544.5,859,1544.0,859,P102,read,0.5,0.0,3,First bright strip of glass beyond the dark corner.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier head,horizontal band at column 1510,1510,224.0,1510,226.5,1510,226.0,P103,tentative,0.0,2.5,4,Limit of a light band in the curved head. Varying angle of the hatch.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier head,horizontal band at column 1510,,,,,,,P104,can't tell,,,,Limit of a light band in the curved head. Varying angle of the hatch. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier head,horizontal band at column 1510,,,,,,,P105,can't tell,,,,Limit of a light band in the curved head. Varying angle of the hatch. The stroke is not distinct across the three reads.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier head,horizontal band at column 1510,1510,296.0,1510,295.5,1510,296.0,P106,tentative,0.0,0.5,4,Limit of a light band in the curved head. Varying angle of the hatch.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier head,horizontal band at column 1510,1510,321.0,1510,319.5,1510,320.0,P107,tentative,0.0,1.5,4,Limit of a light band in the curved head. Varying angle of the hatch.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier shaft,cross stroke at column 1500,1500,514.0,1500,514.0,1500,514.0,P108,tentative,0.0,0.0,4,Short dark stroke across the light stem. No assumption of equal spacing.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier shaft,cross stroke at column 1500,1500,609.0,1500,612.0,1500,611.0,P109,tentative,0.0,3.0,4,Short dark stroke across the light stem. No assumption of equal spacing.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier shaft,cross stroke at column 1500,1500,707.0,1500,708.0,1500,708.0,P110,tentative,0.0,1.0,4,Short dark stroke across the light stem. No assumption of equal spacing.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,Corner pier shaft,cross stroke at column 1500,1500,801.0,1500,800.0,1500,801.0,P111,tentative,0.0,1.0,4,Short dark stroke across the light stem. No assumption of equal spacing.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High coping,lower ink at column 1260,1260,260.0,1260,260.0,1260,259.5,P112,tentative,0.0,0.5,3,Dark lower rule at this column. Check the return in hatching.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High coping,lower ink at column 1150,1150,298.0,1150,298.0,1150,298.0,P113,tentative,0.0,0.0,3,Dark lower rule at this column. Check the return in hatching.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High coping,lower ink at column 1080,1080,323.0,1080,323.0,1080,322.5,P114,tentative,0.0,0.5,3,Dark lower rule at this column. Check the return in hatching.,balilla-1933.jpg
+Casa del Balilla - tall pier and right flank,High coping,lower ink at column 1760,,,,,,,P115,can't tell,,,,Dark lower rule at this column. Check the return in hatching. The stroke is not distinct across the three reads.,balilla-1933.jpg
