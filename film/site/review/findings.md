@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 297 · Via Querini, hold on the straight fronts
+
+- **What** · [Three comparisons](survey/querini-29.md) and [283 street points](survey/querini-29-screen.csv). In the full 1940 view red on the left is 0.32–0.47 m left at the last upper pair, 0.59–0.76 m right at the second lower opening. On the right two upper centres are 0.31–0.37 m right.
+- **Sources** · afd5347 street and both aerial pairs, old street sheet 3fe8ca7 and the unchanged print. Both aerials are one exposure.
+- **Sheets** · Querini card, buildings, layers and verified. Street screen repeats 241 readable points with 42 unread. Nearby ink alone cannot pass an edge.
+- **Seen by** · Separate reader with prior exposure and Codex after a status summary. No blind claim. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · No separate hold on the street or four northern houses. In the left court three dark groups under one strip lack a matching face. Identity uncertain.
+- **Needs** · Check opening returns and shutters on both fronts and seek another view of the left court. Opposite signs argue against moving the row.
+
 ## 296 · Hotel and cinema, hold at two outward edges
 
 - **What** · [Three comparisons](survey/hotel-cinema-29.md). Hotel left tower wall on the square, 11–15 px right in red over y710–800, at least 0.23–0.32 m equivalent. Cinema rear upright above the roof crossing in 1940, 7–9 px right over y868–1000, about 0.21–0.30 m.
