@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 254 · Via Querini, ten piers and the bend
+
+- **What** · [Via Querini](survey/querini-codex.csv) has 101 clear readings, 140 tentative and 42 blank. R covers the curved shops from far to near, K the kerb, L the left block and B the stepped house and the openings behind.
+- **Sources** · [Original photograph](../archive/querini.jpg), 1788 × 1068, top left pixel (0,0), right and down. Three passes on one photograph. At a stated row only x was read, at a stated column only y. Spread is the range. Allowance is in print pixels.
+- **Sheets** · Verification, layers and buildings. Checked the bounds, missing values and spreads, then the direction of the light change at 32 points on the original. The gate sides at y600 fall near x522 and 591. The left canopy tip reaches x909, y430–432.
+- **Seen by** · One helper per building group using enlarged views, grey grids and pixel values. I reviewed them and read the kerb every 100 px where it runs, with extra cuts at the bends. Three widths, two brightness midpoints and one steepest change. At y750 all give x1499.5.
+- **Inferred** · Pier faces, outer returns and dark strips below are separate. A fixed cut near a foot leaves the exact paving joint open. The canopy disappears at the sign. The high overhang at the crop is separate. R59 and B72 may be the same window edge. R67 and B82 may belong to the roof behind.
+- **Needs** · Check those junctions from another view. Treat the pale foreground double stripe and the dark street shadow cautiously. Blank cells mean I could not separate the edges. Casa Littoria next.
+
 ## 253 · Mercato held at the loggia
 
 - **What** · [Street and aerial recheck](survey/mercato-28.md). **Hold.** The side clock, stair rails and end of the arcade are closer. The loggia, left out of the camera solution, misses across its arches and near pier.
