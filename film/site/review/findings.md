@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 276 · Hotel and cinema, separate walls at the join
+
+- **What** · [Hold and dimensions](survey/hotel-cinema-code-28.md), [construction checks](survey/codex-methods/join_28.py) and [module inventory](survey/codex-methods/module_names_28.py). No changes to either building.
+- **Sources** · 15abfc9. Hotel, cinema, survey, kit and the two placements. Corrected walls go from 0.196 m inside one another to 0.241 m clear. Opening to arcade gap 0.061–0.387 m. Walk heights within 0.002 m.
+- **Sheets** · Verification, layers and buildings. Equal hotel steps become 0.119–0.209 m. Balcony access in cinema steps 0.614 m. Portal stone pairs overlap in 26 and 27 places on the drawing.
+- **Seen by** · Four readers. Independent join checks. Syntax tree and bytecode agree on 34 repeated names in 148 files. Only the known SOUTH collision looks accidental.
+- **Inferred** · Stage blackout may be intentional. No unbounded survey removal found. Opposite edges checked before trim. No claim about a final render.
+- **Needs** · Check the party wall and the two portal frames together. Restore passage through doors, check circular lights and stair rises after survey. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 275 · Levels around 34 buildings
 
 - **What** · [Worst first](survey/levels-28.md), [749 corner samples](survey/levels-28.csv) and [replay](survey/codex-methods/levels_28.py). Omitted Querini and named the three never built. No model changes.
