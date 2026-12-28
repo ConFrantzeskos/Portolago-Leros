@@ -49,7 +49,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 | The town, its streets, trees, boats, cars and lamps | They stay, and move with the ground under them. The sea wall is replaced, and every building moves by the metre or so that the measurement asks for |
 | 244 chosen views, about 100 shots of the walks, the owner's two-minute market film | The cameras stay and are tested on the corrected town. The market film stays as it is |
 | The story, the archive pictures, the captions, the boards | They stay and are read through once more, not written again |
-| The research, the standards, the light and colour tests | They stay. New research answers a question that nothing in the house answers |
+| The research, the standards, the light and colour tests | They stay. New research answers a question that nothing in the house answers, by [the mission](research/mission.md) |
 
 **Before anybody makes a thing:** look whether we have it, then whether somebody else has solved it well and lets us use it (a published survey, a proven tool, a scanned object with a clean licence, the engine's own feature). Say in the push where you looked. Only then make it.
 
@@ -72,19 +72,21 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 ## Who does what now
 
+28 December, 17:50 UTC.
+
 | | In hand | Next |
 | --- | --- | --- |
-| **Builder** | The measured ground into the model: wall, quay, streets, places | The grey town over the four photographs, then the Mercato's shell |
-| **Codex** | Five roofs on the picture of 2021, blind | The Mercato's shell against sheets and photographs |
-| **Antigravity** | Three corrections, then `facts.csv` graded | The English page once through, then the evidence for the Mercato |
-| **M5** | Nothing drawn. The old queue is stopped | The grey town over the old photographs, then the pilot's timings |
+| **Builder** | Via Querini with the T.E.M.I. house, and the streets round it | The holds on Mercato, hotel and cinema, then the town hall. Keeps the library |
+| **Codex** | The mission: every air photograph of the bay | Via Querini's new sheets as soon as they are pushed, then the ground and the water |
+| **Antigravity** | The files on the Balilla and the officers' club, then what stood on 21 April 1938 | Who wrote what about Portolago, and one week in April 1938 |
+| **M5** | Nothing is drawn until the ground is locked | The grey town over the old photographs, then the pilot's timings |
 
 ## How we keep to it
 
 1. **One job in hand, one next.** When a job is blocked, say so and take the next line of the list. Never a side project.
 2. **A new idea gets one line under "Parked".** It doesn't start itself.
 3. **A new wish of the owner** is placed in the list the same day, and the builder says what moves back for it.
-4. **Research serves the building in hand,** one wave ahead of the model, and answers a question that somebody has asked.
+4. **Research runs beside the buildings as a standing mission** (the owner, 28 December). Codex and Antigravity lead eleven files each and check one another, by [one page](research/mission.md). It answers questions that somebody has asked, the building in hand first. New sheets to judge still come before it.
 5. **Anything sent back twice stops.** Find the cause before a third try.
 6. **A photograph is a surveyor.** No building's shell passes until the bare model has been laid over a real photograph of it from the photographer's own standpoint, with points held back for the test. The rule is in [layers.md](pipeline/vision/standards/layers.md), the list of pictures in [photographs.md](pipeline/vision/canon/photographs.md).
 7. **Nothing is drawn from an old town.** Every job carries the version of the table it was built from (`python canon.py`). Before it starts and when it comes back, that is held against the approved one. Whatever is out of date goes into quarantine, never onto the page.

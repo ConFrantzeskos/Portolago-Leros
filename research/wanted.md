@@ -126,7 +126,10 @@ Letter usmm-roma.it asks for PL 227, Merikia, Partheni, the infirmary, the Adua 
 | ACS; ISCAG, Rome | Military engineers' files on Leros | Gun pits; year of the listening wall | N | - | r6 |
 | Air force historical office, Rome | Arms on the headquarters after 1 Oct 1937; colours; interiors | Lepida in 1938 | N | usam-roma.it | reviewer |
 | same | Diary of airport 802 Lero, V Stormo misto, 84th Group; Savigliano hangar drawings; air photographs of Portolago; the bay with a battleship, late 1920s; Lepida from above | Aircraft codes; town from the air before the war | N | - | r2, r6, r9 |
-| Foreign ministry archive (ASDMAE), AP 1931-1945, Dodecaneso, b. 7, fasc. 3 | Lago's report to Mussolini, 16 Nov 1932 | The town's first costs and buildings | P | - | r2 |
+| ASDMAE, DGAC 1927, Egeo, b. 17, f. 10, pos. 9/5 | Nautical charts and Dodecanese surveys, 1927. Check coverage | Pre-works shoreline if Leros covered | P | - | [X0030](https://www.esteri.it/mae/resource/doc/2015/05/4_DGAC_1927_completo.pdf#page=33) |
+| ASDMAE, DGAC 1927, Egeo, b. 17, f. 35, pos. 42/1 | Seaplane station, 1926–27 | Check extents before applying to town | P | - | [X0031](https://www.esteri.it/mae/resource/doc/2015/05/4_DGAC_1927_completo.pdf#page=33) |
+| ASDMAE, AP 1931–1945, Dodecaneso, b. 7, f. 1, pos. 1.f.a. | Hydrographic campaign. Box dated 1933–34 | Look for coverage and datum | P | - | [X0032](https://www.esteri.it/mae/resource/doc/2021/01/inventario_affari_politici_1931_-_1945_integrato-compresso.pdf#page=172) |
+| ASDMAE, AP 1931–1945, Dodecaneso, b. 7, f. 3, pos. 1.f.4 | Military works, box dated 1933–34. Earlier lead places Lago's report to Mussolini of 16 Nov 1932 here. Check the enclosure or its original citation | The town's first costs and buildings | P | - | r2 and [X0033](https://www.esteri.it/mae/resource/doc/2021/01/inventario_affari_politici_1931_-_1945_integrato-compresso.pdf#page=172) |
 | same, "Fondo Fotografico Rodi" | "Lero - viaggio di Mario Lago, ottobre 1925"; box "Lero, n. 36"; photograph of Lepida, 1923 | Leros in 1925 | S | - | r4, r2 |
 | Military geographic institute (IGM), Florence | 1:20,000 survey of 1927; bay of Portolago 1:5,000, 1927, extended in 1933; "Lero", 1:25,000, 1939 (M&P pp.23 and 222) | Old town houses; roads; place names | P | igm-firenze.it | r2, oldtown |
 | same | Air photographs before September 1943 | Old town; SIER position; marsh | N | igm-firenze.it | reviewer |
@@ -265,18 +268,17 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 
 ## Print, film and theses to buy, borrow or open by hand
 
-- Livadiotti and Rocco, *La presenza italiana nel Dodecaneso*, 1996, pp.350-354 (r2). Alberghini, *Storia Militare* nos. 149 (2006) and 278 (2016) (r2). *L'Italia a Rodi*, 1946 (r2).
+- Alberghini, *Storia Militare* nos. 149 (2006) and 278 (2016) (r2). *L'Italia a Rodi*, 1946 (r2).
 - Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
 - *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
 - ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
 - Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).
 - Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
-- Kogiopoulos, *Pages from the recent history of Leros 1912-1948*, whole book (r5).
 - Martelli, *Una sigaretta sotto il temporale*, 1988; Spigai, *Lero*; Gander, *Long Road to Leros*, 1945: memoirs (r5).
 - Rogers, *Churchill's Folly*, pp.102-103; Evans, *Destroyer Down*: the loss of *Intrepid* (raid). Taghon, history of LG 1, vol. 2: the unit of the raid (reviewer).
 - Theses needing a free account at didaktorika.gr: 10442/36285 (Kostopoulos), 50847, 13336 (Koutsi), 50824. Refused or failing: ir.lib.uth.gr 11615/42062 and 11615/46547; Gratsou 2013 on the seaplane base, greekarchitects.gr (r3).
-- Articles: Antoniadis, A+X 20 (1983) and JAE 38 (1984); Cholevas, *Leriaka Nea* 177 (1991); Colonas, ATRIUM 2013; *Journal of Architecture* 2024, 10.1080/13602365.2024.2309902 (r3).
+- Articles: Antoniadis, A+X 20 (1983) and JAE 38 (1984); Cholevas, *Leriaka Nea* 177 (1991); Colonas, ATRIUM 2013 (r3).
 - ww2wrecks.com, interview on the listening wall: the best place left for its year. The site shows a visitor check, so a person must open it (r8).
 - lerosmilitaryhistory.com, folders 2022/10, 2022/11, 2022/12 and 2023/08: some forty photographs of the batteries, listed in `r6_base/ORDER.md` s.E. Same check (r6).
 - lerosisland.gr/wp-content/uploads/2017/05/: IT.-ARCH.50a-1.jpg (Dogana), 17342498_1773168449677654_4062991565457806441_n-1.jpg (hospital), unnamed-2-1.jpg (market), 39529102-2-1.jpg (hotel) (r7).
@@ -287,6 +289,8 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Shop and street photographs in the archive behind The Leros Way: signs, vehicles, post box (r6).
 
 ## Already in hand: do not order
+
+[Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
 
 Pitsinos 2015 on the cinema (text read; page images held). ISIS, Leros, 1940 (without its maps). Marabini's oral histories, pp.38-41. Zachariou, Patras, 2016. Neri, *Arredo & Citta* 1/2017. Desio 1926; Gerola 1916, pp.62-66; De Frenzi 1913; TCI guide 1929. Laskaridis prints of 1929 at full size, records 39440 to 39442, 39465 and 39466, and others. NACA papers on the S.55 (19930081474, 19930089827). Flag law no. 2264 of 1925. The US Navy report on film, NAID 78279304.
 
