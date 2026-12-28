@@ -5,7 +5,7 @@ Borrowed light: a corner of a wide wall that would be lit by the direction of a 
 
     <Blender's python> skins.py querini hotel cinema          buildings by their module, built afresh
     <Blender's python> skins.py hospital:rifugio               one site of a module
-    <Blender's python> skins.py town.blend                     a saved file, twins only
+    <Blender's python> skins.py town.blend                     a saved file, twins only, and nothing smaller than a square centimetre
 
 It prints a line for each building and then the worst places. OUT means open to the sky, in means indoors. A few tens of twins of a hand's breadth are what the
 kit leaves. Areas sum pair intersections with an exposed probe. Triple covers count for each pair. Hundreds, or any borrowed light at all, are a fault
@@ -107,9 +107,10 @@ def crossings(points, faces, way, area):
         del index, lo, hi
 
 
-def twins():
+def twins(least=0.0):
+    """least: triangles smaller than this, in m², are left out. A saved town has millions of them on its shelves and doesn't fit into memory with them."""
     dg = bpy.context.evaluated_depsgraph_get()
-    points, faces, whose, base = [], [], [], 0
+    points, faces, whose, names, base = [], [], [], [], 0
     for ob in bpy.data.objects:
         if ob.type != "MESH" or not len(ob.data.polygons) or ob.instance_type != "NONE":
             continue
@@ -117,14 +118,18 @@ def twins():
         me.calc_loop_triangles()
         turn = np.array(ob.matrix_world)
         points.append(read(me.vertices, "co", 3) @ turn[:3, :3].T + turn[:3, 3])
-        faces.append(read(me.loop_triangles, "vertices", 3, int) + base)
+        corners = read(me.loop_triangles, "vertices", 3, int)
+        p, q, r = (points[-1][corners[:, k]] for k in range(3))
+        big = np.linalg.norm(np.cross(q - p, r - p), axis=1) > 2 * least
         looks = [m.name if m else "-" for m in me.materials] or ["-"]
-        whose += [(ob.name, looks[min(k, len(looks) - 1)]) for k in read(me.loop_triangles, "material_index", kind=int)]
+        faces.append(corners[big] + base)
+        whose.append(np.minimum(read(me.loop_triangles, "material_index", kind=int), len(looks) - 1)[big] + len(names))
+        names += [(ob.name, look) for look in looks]
         base += len(points[-1])
         ob.evaluated_get(dg).to_mesh_clear()
     if not faces:
         return {}
-    points, faces = np.concatenate(points), np.concatenate(faces)
+    points, faces, whose = np.concatenate(points), np.concatenate(faces), np.concatenate(whose)
     middle = points.mean(0)
     points = points - middle
     a, b, c = (points[faces[:, k]] for k in range(3))
@@ -144,7 +149,7 @@ def twins():
             if sky:
                 break
         if visible is not None:
-            group = (sky, *sorted([whose[i], whose[j]]))
+            group = (sky, *sorted([names[whose[i]], names[whose[j]]]))
             found.setdefault(group, {})[min(i, j), max(i, j)] = size, (visible + middle).round(2).tolist()
     return found
 
@@ -167,9 +172,9 @@ def borrowed():
     return sorted(out, reverse=True)
 
 
-def report(name, light=True):
+def report(name, light=True, least=0.0):
     bpy.context.view_layer.update()
-    found, lent = twins(), borrowed() if light else []
+    found, lent = twins(least), borrowed() if light else []
     count = [sum(len(v) for k, v in found.items() if k[0] == sky) for sky in (True, False)]
     print(f"{name}: twin pairs {count[0]} outside, {count[1]} indoors" + (f"; borrowed light {len(lent)}" if light else ""), flush=True)
     for (sky, one, two), v in sorted(found.items(), key=lambda q: (-q[0][0], -sum(x[0] for x in q[1].values())))[:SHOW]:
@@ -182,7 +187,7 @@ if __name__ == "__main__":
     for what in sys.argv[1:]:
         if what.endswith(".blend"):
             bpy.ops.wm.open_mainfile(filepath=what)
-            report(what, light=False)
+            report(Path(what).name, light=False, least=1e-4)
             continue
         module, _, site = what.partition(":")
         module = importlib.import_module(module)

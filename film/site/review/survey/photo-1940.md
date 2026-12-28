@@ -2,7 +2,15 @@
 
 `film/site/archive/aerial.jpg`, 1610 × 1064. Looking west over the shops of Via Querini. The picture with our lines on it: [town-1940.jpg](../evidence/town-1940.jpg).
 
-**The camera.** East 3071.8, north −3911.99, 143.4 m up. Looking 280.03° from north, 28.48° down, rolled −1.31°. Focal length 2831.3 pixels, centre (899.9, 540.38), upright pixels 0.99 of the level ones.
+**The camera in force, from 28 December 2026.** East 3054.05, north −3914.67, 136.71 m up. Looking 280.918° from north, 28.770° down, rolled −0.324°. Focal length 2659.07 pixels, centre (881.82, 530.15), upright pixels 0.9755 of the level ones. A bend of the lens can't be told from none: the best value moves the corners of the picture by 2 pixels and the shops by less than one, so it is left out.
+
+- **What it was solved on:** the walls and openings of the hotel, the cinema and the Mercato's tower, the sea wall, and eleven corners of the shops that still stand and that two drone pictures of today place. What the copings measured in 1940 was left free, block by block. That matters: most of them have been raised since, by 0.2 to 0.4 m.
+- **How it fits:** the corners of the shops come out within 0.35 m east and west and 0.23 m north and south, the foot of the corner house within 0.23 m.
+- **What it changes:** the first camera, below, stood 18 m further back and 7 m higher. Read through both, the same spot of the picture lands 0.6 to 1.2 m apart at the copings of the shops, 0.7 m at the foot of the corner house, 2.1 m at the top of the Mercato's tower, 1.0 m on the roof of the town hall and of the customs house, and 0.5 to 0.8 m at the Balilla. Whatever was measured with the first is measured again before its building is called done: the customs house, the Balilla, the officers' villa, the town hall and the parked cars.
+
+## The first camera, kept as a record
+
+East 3071.8, north −3911.99, 143.4 m up. Looking 280.03° from north, 28.48° down, rolled −1.31°. Focal length 2831.3 pixels, centre (899.9, 540.38), upright pixels 0.99 of the level ones.
 
 **What it was fitted on.** The outer edge of the sea wall, the kerbs of the market, of the shops and of the north block, all of which still stand and were measured on the picture of 2024, and roof corners whose heights were left free. The first camera of this morning rested on roofs with our models' heights. Those heights are partly wrong, and it put the ground 2 to 5 m out.
 

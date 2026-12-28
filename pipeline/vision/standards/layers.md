@@ -78,7 +78,26 @@ These six questions are here because each was skipped once, and the building had
 
 6. **Is every opening what we call it?** Lay two photographs of the same wall side by side and ask of each opening whether it is a door or a window. The cafe's door and window on Via Querini had changed places, and each photograph alone let it pass.
 
-Then the bare model is laid over every photograph, mended until its edges fall on the building, and handed to somebody who didn't make it. It is also looked at in plain grey light from every side, and `skins.py` is run on it: a black patch is a fault in the model, not a shadow.
+**Then in this order, and once each** (the owner's question of 28 December: why do edges keep being missed?). We had measured, built and mended one wall after another, and each mend moved the ground under the next.
+
+1. **The ground first.** Pavement levels at every door, from written levels, from the foot of walls, and from the photographer's own eye, which stood about 1.6 m above his street. A deep block has a different ground on each side.
+2. **All walls at once.** Every wall is unrolled flat from every picture that shows it, old and new, and its openings are read there, along and up.
+3. **The proposal is drawn on the prints** before anything is built: thin lines, in every picture, at full size. That is where mistakes are cheap.
+4. **Build once. Check once,** in all the pictures and from every side, print and model side by side.
+
+What Via Querini taught while we learnt this:
+
+- **A roof edge on one air picture is only a ray.** Lower and further away look the same as higher and nearer. Find the foot as well, or a second picture.
+- **A dark plinth hides the foot of a white wall from the air.** The T.E.M.I. house stood 0.75 m too low because the top of its plinth had been taken for the ground.
+- **Two rays from two pictures that cross settle a gate** which neither picture settles alone.
+- **Try the true shape first:** a circle, half an ellipse, a straight line. The bend to the sea is one arc of 20.6 m, and the balcony over the T.E.M.I. door half an ellipse. Free curves had missed both.
+- **When a house moves, solve the cameras again** that hung on it, and draw the judges' sheets again.
+- **Ask which way a photograph looks, and along which street,** before it is filed. One that looks east had been filed as looking west.
+- **Look at the whole page a helper names,** and at every copy of a print: one copy shows a corner that another cuts off.
+- **An edge that had no part in the solution is the best test.** The kerb of the north street was traced from the air, and two photographs from the street put it on the same line within 10 cm.
+- **One name means one thing.** `SOUTH` stood for two measures in the Mercato's code, and parts of its upper floor sat more than a metre out without a sign. `twice.py` looks for that, and a stranger reads the code.
+
+The bare model is laid over every photograph, mended until its edges fall on the building, and handed to somebody who didn't make it. It is also looked at in plain grey light from every side, and `skins.py` is run on it: a black patch is a fault in the model, not a shadow.
 
 ## All sources in one solution
 

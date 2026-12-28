@@ -197,11 +197,11 @@ use = "what was meant. Hotel, customs house, barracks and sea wall stand as draw
 name = "The air photograph of 1940 looking west (film/site/archive/aerial.jpg, 1610 x 1064)"
 picture = "film/site/archive/aerial.jpg"
 sun = 250
-camera = { east = 3071.8, north = -3911.99, height = 143.4, azimuth = 280.03, down = 28.48, roll = -1.31, focal = 2831.3, centre = [899.9, 540.38], stretch = 0.99 }
+camera = { east = 3054.05, north = -3914.67, height = 136.71, azimuth = 280.918, down = 28.770, roll = -0.324, focal = 2659.07, centre = [881.82, 530.15], stretch = 0.9755 }
 readings = { a = { points = 12 } }
 scatter = 0.6
 allowed = 1.0
-use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall and only to 2 or 3 m on a roof. Fitted on the sea wall and the kerbs that still stand, with roofs of free height. Method and test: film/site/review/survey/photo-1940.md"
+use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall; on a roof only as well as its height is known, for it looks along that line. Solved again on 28 December 2026 with the walls of the hotel, the cinema and the Mercato, the sea wall, and eleven corners of the shops that still stand; the heights of the copings in 1940 were left free. The first camera stood 18 m further back. Method and test: film/site/review/survey/photo-1940.md"
 
 [sources.oblique_1933]
 name = "The air photograph of about 1933 looking north-east (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)"
