@@ -29,7 +29,7 @@ import bpy
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from hospital import settle, Works, common
+from hospital import Works, common
 from kit import Body, Path, ashlar, casement, disc, ledge, rect
 import materials as M
 import canon
@@ -488,4 +488,4 @@ def build(key="regina-1934"):
     wing(o, -1)
     wing(o, 1)
     forecourt(o)
-    return o.group, mats, o.make() + [settle(b.make(mats)) for b in (o.dark, o.stones, o.beds)]
+    return o.group, mats, o.make() + [b.make(mats) for b in (o.dark, o.stones, o.beds)]

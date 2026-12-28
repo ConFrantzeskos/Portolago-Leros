@@ -15,16 +15,14 @@ state = "built"
 closed = true
 sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
 roots = ["oblique-1940", "esri-2024"]
-note = "All its sides are seen in 1940. The long bend in the east stood 0.9 m too far in and was traced again on 27 December: one arc, to 0.14 m"
-may_be_out = 0.7
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture: the pale line shows on all sides and the kerb follows it within 0.1 m south and east and 0.25 m north, where the older camera had left it 1.5 m short. Hidden: 16 m on the west side, behind the roof of the west house"
+may_be_out = 0.4
 parts = [
-  { arc = [2763.594, -3854.338, 3.000, -85.8619, -164.6889] },
-  { to = [2753.120, -3827.150] },
-  { arc = [2757.163, -3826.012, 4.200, -164.2786, -259.6735] },
-  { to = [2803.641, -3812.490] },
-  { arc = [2812.767, -3857.489, 45.914, 101.4643, 14.5667] },
-  { arc = [2853.334, -3846.947, 4.000, 14.5667, -85.9282] },
-  { to = [2763.810, -3857.330] },
+  { arc = [2763.760, -3854.949, 3.000, -86.2591, -164.8411] },
+  { arc = [2756.795, -3824.652, 4.200, -164.8403, -258.2085] },
+  { arc = [2811.104, -3857.559, 47.511, 101.7915, 13.3689] },
+  { arc = [2852.950, -3847.614, 4.500, 13.3689, -86.2591] },
+  { to = [2763.955, -3857.943] },
 ]
 
 [lines.upper_shops]
@@ -34,21 +32,20 @@ kind = "block"
 grade = "A"
 state = "built"
 closed = true
-sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
-roots = ["oblique-1940", "esri-2024"]
-note = "South and east seen in 1940. West from today's picture, beside parked cars. North in the shade of 1940: inferred"
-may_be_out = 0.8
+sources = ["air photograph of 1940", "Via Querini about 1938, film/site/archive/querini.jpg", "postcard Una via, about 1936 (exhibition panel 17)", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "street-1938", "postcard-1936", "esri-2024"]
+note = "South and east seen in 1940, and the south-east corner in both street photographs too: the three agree to 0.12 m. The kerb runs 3.0 m from the shop fronts. West from today's picture, beside parked cars. North hidden behind the roofs in 1940: inferred, parallel to the kerb opposite"
+may_be_out = 0.8                             # north and west; south and east 0.3
 parts = [
-  { arc = [2773.680, -3897.161, 1.400, -71.6756, -168.0865] },
-  { to = [2764.510, -3866.310] },
-  { arc = [2767.421, -3865.583, 3.000, -165.9813, -266.1650] },
-  { to = [2848.910, -3857.190] },
-  { arc = [2849.775, -3869.760, 12.600, 93.9349, -14.0070] },
-  { to = [2856.960, -3893.300] },
-  { arc = [2853.667, -3892.455, 3.400, -14.3910, -104.9424] },
-  { to = [2848.030, -3894.410] },
-  { arc = [2818.183, -4001.841, 111.500, 74.4732, 106.0369] },
-  { to = [2774.120, -3898.490] },
+  { arc = [2773.786, -3897.580, 1.400, -74.4210, -165.9375] },
+  { to = [2764.730, -3867.187] },
+  { arc = [2767.640, -3866.458, 3.000, -165.9375, -266.2200] },
+  { to = [2849.582, -3858.038] },
+  { arc = [2850.357, -3869.755, 11.743, 93.7800, -12.8208] },
+  { to = [2856.905, -3893.900] },
+  { arc = [2853.102, -3893.034, 3.900, -12.8208, -108.5599] },
+  { arc = [2817.225, -3999.887, 108.814, 71.4401, 105.5790] },
+  { to = [2774.162, -3898.928] },
 ]
 
 [lines.lower_shops]
@@ -58,21 +55,21 @@ kind = "block"
 grade = "A"
 state = "built"
 closed = true
-sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024"]
-roots = ["oblique-1940", "esri-2024"]
-note = "South-east, east and the eastern half of the north seen in 1940. West and the rest of the north inferred"
-may_be_out = 0.8
+sources = ["air photograph of 1940", "Via Querini about 1938, film/site/archive/querini.jpg", "postcard Una via, about 1936 (exhibition panel 17)", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "street-1938", "postcard-1936", "esri-2024"]
+note = "South-east, east and the eastern half of the north seen in 1940; the north-east corner in both street photographs too. The rest of the north lies under the canopy in 1940 and is carried on at the same width of road, 5.9 m, which leaves an even 2.4 m before the shops. West inferred, and with it the north-west corner"
+may_be_out = 0.8                             # west and north-west; the rest 0.3
 parts = [
-  { arc = [2774.205, -3902.817, 1.500, -165.9933, -254.7162] },
-  { to = [2781.460, -3899.260] },
-  { arc = [2810.626, -4005.323, 110.000, 105.3754, 77.0750] },
-  { to = [2851.040, -3901.730] },
-  { arc = [2850.263, -3905.245, 3.600, 77.5369, -16.2077] },
-  { to = [2849.860, -3919.850] },
-  { arc = [2825.622, -3912.954, 25.200, -15.8824, -94.6707] },
+  { arc = [2775.079, -3906.311, 1.500, -165.9649, -254.4210] },
+  { to = [2789.574, -3900.712] },
+  { arc = [2817.225, -3999.887, 102.957, 105.5790, 75.9663] },
+  { to = [2850.925, -3902.185] },
+  { arc = [2850.100, -3905.484, 3.400, 75.9663, -14.0867] },
+  { to = [2850.082, -3919.525] },
+  { arc = [2825.787, -3913.429, 25.049, -14.0867, -95.3954] },
   { to = [2796.260, -3935.800] },
   { arc = [2798.101, -3913.877, 22.000, -94.8012, -165.9449] },
-  { to = [2772.750, -3903.180] },
+  { to = [2773.624, -3906.674] },
 ]
 
 [lines.market]
@@ -140,11 +137,11 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "air photograph of about 1933: the pale street gives way to darker plot 0.3 to 0.7 m from this line, over 19 m of it (N -3938 to -3919)"]
 roots = ["oblique-1940", "oblique-1933"]
-may_be_out = 0.8
-note = "Traced again by machine on 27 December with the final camera and the measured pavement. It and the kerb beyond the Balilla house are one straight line to 0.03 m"
+may_be_out = 0.5
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture. It and the kerb beyond the Balilla house are one straight line to 0.15 m"
 parts = [
-  { to = [2861.555, -3924.200] },
-  { to = [2863.199, -3916.500] },
+  { to = [2860.634, -3924.200] },
+  { to = [2862.169, -3916.500] },
 ]
 
 [lines.side_street_south]
@@ -154,12 +151,12 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: street edge before the corner house, within 1.5 m"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 0.8
-note = "Traced again by machine on 27 December with the final camera and the measured pavement. The side street is square to Via Querini within a degree and 6.9 m wide"
+may_be_out = 0.4
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.04 m. The side street is 6.6 m wide between kerbs"
 parts = [
-  { to = [2868.967, -3889.488] },
-  { arc = [2876.284, -3891.050, 7.482, 167.9469, 78.0696] },
-  { to = [2898.000, -3887.992] },
+  { to = [2867.323, -3890.131] },
+  { arc = [2874.644, -3891.709, 7.489, 167.8350, 79.7650] },
+  { to = [2896.050, -3887.964] },
 ]
 
 [lines.side_street_north]
@@ -169,12 +166,14 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the curved foot of the corner house follows it within a metre"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 0.8
-note = "Traced again by machine on 27 December with the final camera and the measured pavement"
+may_be_out = 0.4
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.03 m. It runs on north past the date palm and the small flat-roofed house, which hide 12 m of it"
 parts = [
-  { to = [2899.500, -3881.186] },
-  { arc = [2879.732, -3870.449, 6.709, -101.1572, -191.6447] },
-  { to = [2878.168, -3844.800] },
+  { to = [2904.054, -3883.561] },
+  { arc = [2879.514, -3870.634, 7.859, -101.3190, -192.3720] },
+  { to = [2877.151, -3844.726] },
+  { to = [2880.300, -3831.100] },
+  { to = [2883.400, -3819.900] },
 ]
 
 [lines.customs_sea]
@@ -194,12 +193,12 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the tip of the planting lies inside it, within 1.5 m"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 0.8
-note = "Traced again by machine on 27 December with the final camera and the measured pavement. Two straight sides and one arc between them, to 0.04 m"
+may_be_out = 0.4
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture. Two straight sides and one arc, to 0.03 m"
 parts = [
-  { to = [2875.962, -3814.500] },
-  { arc = [2865.730, -3827.208, 7.098, -13.0413, -155.1821] },
-  { to = [2849.952, -3810.000] },
+  { to = [2876.816, -3812.700] },
+  { arc = [2865.372, -3827.383, 7.580, -13.9000, -157.0600] },
+  { to = [2849.819, -3810.078] },
 ]
 
 [lines.north_street]
@@ -209,8 +208,11 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 m further out, up to the walls, where the footpath lay"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 2.5
-parts = [ { through = [[2751.46, -3816.1], [2771.72, -3811.53], [2792.04, -3807.24], [2812.39, -3803.09], [2832.74, -3798.93]] } ]
+may_be_out = 0.6
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.1 m. The street is 6.8 m wide between kerbs. The older camera had its west end 2 m too far south"
+parts = [
+  { through = [[2749.50, -3814.68], [2770.00, -3810.57], [2791.00, -3806.35], [2812.00, -3802.14], [2833.00, -3797.93]] },
+]
 
 [lines.north_street_west]
 name = "The far kerb of the street north of the market, up to the lane"
@@ -219,8 +221,11 @@ grade = "A"
 state = "built"
 sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 to 2.7 m further out, up to the walls, where the footpath lay"]
 roots = ["oblique-1940", "esri-2024"]
-may_be_out = 2.7
-parts = [ { through = [[2701.6, -3825.79], [2721.18, -3822.05], [2740.69, -3818.01]] } ]
+may_be_out = 0.8
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.2 m"
+parts = [
+  { through = [[2697.00, -3823.97], [2715.00, -3820.78], [2733.50, -3817.51]] },
+]
 
 # The road along the water, 1940: from the inner edge of the promenade to the kerb of the block, square to the sea wall.
 

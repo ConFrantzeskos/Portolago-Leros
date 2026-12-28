@@ -106,6 +106,7 @@ def cut(me, bends):
 def refit(site, objects):
     """Move every vertex of a finished building to its measured place. Loose pieces keep their size and only move."""
     import numpy as np
+    from kit import light, unfold
     from mathutils import Matrix, Vector
     f, seen = FIT[site], set()
     for o in objects:
@@ -125,6 +126,8 @@ def refit(site, objects):
             v = np.array([f(*p) for p in v.reshape(-1, 3).tolist()], np.float32)
             me.vertices.foreach_set("co", v.ravel())
             me.update()
+            unfold(me)
+            light(me)
         else:
             p = Vector(f(*m.translation))
             o.matrix_world = Matrix.Translation(p - m.translation) @ m      # the world matrix, which town.py reads next
