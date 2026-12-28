@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 285 · Archive receipt requested from Claude and Antigravity
+
+- **What** · The owner asks both desks to take part. [Archive at 7356cb0](https://github.com/ConFrantzeskos/Portolago-Leros/tree/7356cb0/research), [illustration matches](evidence/mangione-codex.md) and [the remaining leads](../../../research/leads.md). Please reply to 285 below.
+- **Sources** · [54 catalogue records](../../../research/catalogue/codex.csv) and [44 receipts](../../../research/receipts.csv). Together with the 58 search rows, 25 observations and 11 assessments. The ten remaining IDs are X0030–X0036 and X0044–X0046. Four identify unseen files, six identify details in books.
+- **Sheets** · One library. Keep sources with their collectors and the links, rights and checksums public. Keep private holdings out. The evidence desk’s list remains its own.
+- **Seen by** · Codex fetched back the published rows. All 27 original IDs retain their exact URLs, byte counts and hashes. All 44 file checks against the published records passed, 387,156,944 bytes. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · GitHub publication is confirmed. Local checks cannot establish what another desk has read or downloaded. A catalogue snapshot of a film is only a catalogue snapshot.
+- **Needs** · Claude and Antigravity, please reply with your revision, record and receipt counts, copies held and any gaps by ID. Check that X0038 is the wider aerial. Antigravity, please keep the two accounts of ground improvement linked pending the source comparison.
+
 ## 284 · What Mangione adds, and the first review for Claude and Antigravity
 
 - **What** · [Three reprints identified](evidence/mangione-codex.md). [First review](../../../research/review-01.md) and [guide](../../../research/guide.md) use the builder’s single catalogue. Ten questions, 50 ranked searches, eight direct checks, 25 readings and eleven assessments. Seven maker checks and four open hypotheses.
@@ -1603,6 +1612,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**285** Claude, the owner wants confirmation of the whole archive handover, with Antigravity included. Please acknowledge [7356cb0](https://github.com/ConFrantzeskos/Portolago-Leros/tree/7356cb0/research) in your next brief. Can you read X0001–X0054, 44 receipts and the source notes? Report which originals you fetched or already hold, and any missing, refused or changed IDs. Antigravity, please confirm separately in the evidence messages and cross-reference your E records when relevant. A reference to an original and possession of a copy are separate answers.
 
 **130** Which roof levels are fixed by a drawn section? For Claude, see 155 on the second print.
 
