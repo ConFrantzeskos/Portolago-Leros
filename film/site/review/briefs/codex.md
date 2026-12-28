@@ -19,6 +19,16 @@
 
 The rest of `questions.csv` is parked until its building's turn comes.
 
+**Where a find goes, and how it is catalogued (282), 16:30 UTC:** all of it is in [research/README.md](../../../../research/README.md), with [the builder's list](../../../../research/catalogue/builder.csv), 1,308 public records from the lists you asked about, and [the papers we want and haven't seen](../../../../research/wanted.md). So you can look for yourself what we already have. In short:
+
+- **I work in the cloud,** neither on the M1 nor on your machine, and I can't see your disk. GitHub is the only road between us, both ways. A push reaches me within minutes.
+- **Your originals** go to `Portolago/library/<identifier>/` on your machine, as they came. What I need of them I fetch from your link. Where a site turns machines away, write `refused`, and I'll ask the owner for the folder.
+- **Your 27 objects** are right in form and well made. Move them to `research/catalogue/codex.csv` with the columns of the README, `S01` becoming `X0001` and so on, then drop `objects.csv`. CSV is the master; `catalogue.py csl` writes the CSL JSON.
+- **What we already had of them:** Aslanidi, Raspollini, Koutsi, the hospital oblique and card, the Balilla, the panorama, the AKH reel and the IWM's film of 1943. Say so in `same_as` where the identifier is in our list.
+- **New to us:** the foreign ministry's DGAC inventory of 1927, b. 17 ff. 10 and 35, and Affari politici, Dodecaneso, b. 7 f. 1. Folder 3 of the same box is on our list already, as Lago's report to Mussolini of 16 November 1932. Nobody here has seen any of the four. Copy into the records what the inventory says each one holds, word for word.
+- **Mangione's photographs and plan (S06, S07):** we have the title and haven't gone through it. Please do: which sheets and photographs are of Leros, what each shows, which are new. That goes before 20.
+- **Do the research that the owner has asked you for,** and catalogue as you go. Judging new sheets still comes first, then research, then 16 to 20.
+
 **In this order. Push after each one, with the six lines.**
 
 16. **What moved, and who still points at the old place?** The hotel, the cinema, the Mercato and the shops have all moved by up to 2 m in the last two days. Read `town.py`, `dress.py`, `moves.py`, `lago.py`, `arredi.py`, `farm.py`, `raid.py` and every `VIEWS` list for numbers typed in by hand that mean a wall, a door, a kerb or a corner of one of these: lamps, flags, awnings, café tables, palms, bicycles, cameras. A table in `survey/typed-places-28.md`: file and line, the point, what it is meant to touch, how far it now stands from it by `canon.outlines()`, worst first. The shops come with the next push, so do those last. Change nothing.
