@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 278 · Balilla from the street
+
+- **What** · [Three arches and the curved room](survey/balilla-street-28.md), [217 entries](survey/balilla-street-codex.csv). 14 clear, 177 tentative, 26 blank.
+- **Sources** · AIAL 18 captioned 1936. One 750 × 476 print including border. Date from caption.
+- **Sheets** · Verification, layers and buildings. Three crowns, six spring positions sought, five tentatively visible. Every upright paired with its lower limit or a blank.
+- **Seen by** · Four readers on the print. Prior drawing review and code work known. No fitted points. All populated marks checked on local intensities.
+- **Inferred** · The first left dark edge may belong to a recessed frame. Four bars under the last arch look like rails. Two long breaks beneath the left canopy.
+- **Needs** · Another view showing the stair and lower contacts. Do not count distant windows through the posts as separate hall openings. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 277 · Intersect the skins
 
 - **What** · [Crossing test](../../../pipeline/vision/skins.py) on this branch, [results and limits](survey/skins-crossings-28.md). All twelve original cases pass, with areas now checked.
