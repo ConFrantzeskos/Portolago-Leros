@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 266 · Mercato, the two public postcards before comparison
+
+- **What** · [457 entries](survey/mercato-cards-codex.csv) and [which edges they mean](survey/mercato-cards-28.md). 243 read, 136 tentative, 78 blank.
+- **Sources** · Public zoom 590 from the south-east and 842 from the west, full borders retained in the coordinates. No postcard copies.
+- **Sheets** · Verification, layers and buildings. Read all twelve marks on each visible dial. The four ring bands have separate centre and margin readings.
+- **Seen by** · Four readers, three looks per mark on its own print. Builder readings unopened. D34 exceeded allowance and is withheld.
+- **Inferred** · The left arch, wide dark bay and right passage need distinct identities. At the right opening the outer shadow and inside edge differ by 10 px.
+- **Needs** · Builder to match the two gates, compare the same sides of the bands and keep crop limits out. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 265 · Hotel hold, cinema hold, curved roof passes in the air
 
 - **What** · [Three new pairs and the six old objections](survey/hotel-cinema-rebuilt-28.md). Check the cinema turn and right stair ends across the square. The tall portal outer seam agrees.

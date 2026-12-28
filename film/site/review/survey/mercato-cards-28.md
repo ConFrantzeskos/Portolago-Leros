@@ -1,0 +1,24 @@
+# Mercato · two postcard readings · 28 December
+
+[457 entries](mercato-cards-codex.csv) · 243 read, 136 tentative and 78 with no coordinates. Start with the directly visible marks. A repeated sample, an edge and its shadow, or three people reading a picture cannot supply three views.
+
+| Source | Full file in the public zoom on 28 December | Sections |
+| --- | --- | --- |
+| [SE590 · south-east](https://www.delcampe.net/en_GB/collectables/stamps/italy/aegean/italia-1940-ocupazione-egeo-lero-cartolina-viaggiata-porto-lago-mercato-coperto-e-torre-littoria-1905010590.html) | 590_001.jpg v2 · 1625 × 1130 · SHA-256 prefix 1157ba1f0cc2 | A tower, R rings and canopy, L shop level |
+| [W842 · west](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2412-cartolina-egeo-porto-lago-torre-littoria-1940-2660943842.html) | 842_001.jpg v2 · 700 × 1131 · 1d6bfc666b3a | W upper tower, D lower arcade |
+
+Only readings were retained. Both include the white mount and credit in the coordinate system. The upper left pixel centre is (0,0), x right and y down. Compare in these dimensions without cropping the border. Dates and orientations follow the brief. A mailing or a catalogue year alone cannot date an exposure.
+
+## What can safely be compared
+
+- **Dials.** A01–12, A14–25 and W01–12 begin at twelve and go clockwise. These are the centres of the individual strokes. The three hand junctions are A13, A26 and W13. The pale marks on the narrow brick face are the least secure. No tick supplied from its neighbours and no use of hand positions to place a wall.
+- **Tower and balcony.** A27–50 cover the cap and slit. A51–78 cover the opening, rail and deck. A61 varies by 6 px near the tree. A98 and A106 are visibility limits. The far right rail fades into plaster. The door behind the recess and both tower feet are unavailable. The west side shows the tall divided opening and two slots, with branches crossing the left opening. I dropped the top corner near x374 because it gives two different breaks within one soft turn.
+- **Rings.** Numbered downwards. At x727 the four dark lips centre near y475, 499, 528 and 556. R27–34 describe both sides of those same dark stripes. A stripe width includes shadow. At x850 trees meet the highest ring. R09–14 sample the outside of the first three turns on named rows. Neither end of the fourth is independently visible. R15–16 sample it clear of the trees. R17–26 and R35–38 separate the upper seam of the perimeter canopy from its shaded underside.
+- **Shop openings and two gates.** The photograph separates a partly visible arch on the left at x119–129, the broad dark bay L38–42 near x798–934, and the right passage L43–51. Keep all three candidates separate until the builder supplies the gate identities. The right passage begins near x1173 at y735. Its outer shade ends near x1283 while a weaker inside edge L89 is around 1273. L67–68 give the head corners. The wide bay's left foot is visible. Its left edge above is lost in black. The light panels under the long head could be shutters. Their lower heads and the upper dark band have separate entries. A palm hides the left crown, people and bicycles interrupt the feet, a hedge crosses the right half and the row continues out of frame.
+- **Arches.** W842 has one clear crown D28 near (289,707). At y785 the outer span runs x243–335. Compare it with the same outer boundary at y860. The other crowns and the return are interrupted by trees. No inner contour taken through cover. D34 is withheld after x268, 279 and 277 at y785 exceeded the 4 px allowance beside a scan streak. D36 and D42 could belong to one upright. Count D41 and D49 only once. D15 may be garden wire, D113 is paving and D130 is the crop. None should place a wall.
+
+## Method
+
+Four readers divided the work before opening any builder readings for these cards. We knew the buildings from other views. Each mark has three looks within one print. The shop, tower A and lower arcade readers checked full views, enlargements at different origins and native brightness samples. The west dial checks use the visual centre, mean position of dark pixels below 100 and the middle of the extent below 153 in a small window on each nominated stroke. For the fixed sections in W and R the visual pick is followed by the local dark core or strongest signed change in a single row or column and then in a five-pixel average centred on it. A half pixel denotes the boundary between samples. A fixed address is deliberately repeated.
+
+The allowance covers local spread and edge softness. It cannot account for skew, wrong identity or physical depth. Checked identifiers, complete triples, source bounds, spreads, blank rows, close coincidences and a CSV round trip. The notes preserve contested points even where the table leaves the fields blank. No source picture, fit, outline or overlay supplied.
