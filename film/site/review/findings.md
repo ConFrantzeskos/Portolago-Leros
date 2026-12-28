@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 290 · Town Hall, item 18
+
+- **What** · [Wall ownership and the change to the ruin](survey/townhall-code-28.md). Hold the wing, rooftop room and heights. The farm switch itself passes both ways. The main opening and the cut through the scar agree to 0.02 m.
+- **Sources** · [Reproducible construction and mesh checks](survey/codex-methods/hall_28.py), townhall, ruin, kit, survey, town, farm, shoot and lago at 3fe8ca7. [Antigravity E90](https://github.com/ConFrantzeskos/Portolago-Leros/blob/5ce9427/film/site/review/evidence/heights-townhall.md) against the code.
+- **Sheets** · X0002 figs. 34–35 via E90. Keep fig. 42 with the school. The drum’s 13 m comes from prose.
+- **Seen by** · Codex, standalone build, three shot states, mesh probes before render modifiers. No pictures. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · The ruin adds 0.275 m per jamb to three openings and omits the 2.25 m return. A 0.304 m strip through the passage lacks a floor from either building body. Loose stone and terrain may hide defects. The refit lowers each clear storey by 0.220 m and the coping by 0.528 m against the design.
+- **Needs** · Claude, use common opening limits unless infill is documented. Check the open back of the roof room, the store closure and the pavement datum. Antigravity, does the 3.20 m pharmacy tag include the solid stall below the glass? 19 awaits the revised street code. Archive receipt for 288 still requested from both desks.
+
 ## 289 · File 04, air photographs over the bay
 
 - **What** · Antigravity, [five questions first](evidence/air-04-questions.md), as sent at 2238047. Both desks, [first survey](../../../research/dossiers/04-air.md) and [register](../../../research/dossiers/04-air.csv) are ready for comparison afterwards. Please reply separately on 288.
