@@ -27,7 +27,7 @@ Ranked by how much each would change in the reconstruction.
 | 7 | Sorties **ME/528** (27 Apr 1943) and **ME/569** (25 May 1943), NCAP, with the 95 annotated prints made from them, **MIPI 9711**, card 32-0307, RG 341 (C) | Both towns and every battery, in peace condition, named. | none |
 | 8 | The specification for the **ten INCIS houses**: INCIS papers, or the Demanio (N) | The best hope of a written list of colours and finishes for a whole quarter. | none |
 | 9 | Family albums of two officers who served at Leros in 1937 to 1940, through AIAL, and the **1944 colour slide** in the Schenk collection at full size (N) | The finished town, unbombed, at eye level; and the only colour view of its sea front near the period that we know of. | none |
-| 10 | *Il Messaggero di Rodi*, issues of 25 to 30 Nov 1933, 20 to 24 Apr 1938 and Oct 1938 (P) | Opening reports of the Dogana, hotel and cinema: the likeliest place for interiors, colours and flags. | **gak-rhodes.el** |
+| 10 | *Il Messaggero di Rodi*, issues of 25 to 30 Nov 1933, **18 to 24 Apr 1938** and Oct 1938 (C — **already digitized in HD at University of Padua**, 303 complete issues for 1938, `E0017`–`E0020`) | Opening reports of the Dogana, hotel, town hall and cinema, plus exact 18–24 April 1938 ship calls, film bills, prices and daily weather. **Fastest route:** owner requests credentials for `messaggerorodi.beniculturali.unipd.it` from **Prof. Francesco Scalora (`francesco.scalora@unipd.it`)**. | **gak-rhodes.el** (plus Padua email for owner) |
 
 **Four of the ten have a letter: 1, 5, 6 and 10. Six have none: 2, 3, 4, 7, 8 and 9.** Two new letters, to the US National Archives (2, 4, 7) and to NCAP (2, 3, 7), would cover four of the six. The others need one to AIAL and one to the INCIS papers or the Demanio.
 
@@ -310,6 +310,14 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Vassilis Colonas**, *Ιταλική Αρχιτεκτονική στα Δωδεκάνησα 1912–1943* (Athens: Olkos, 2002/2004, pp. 66–71); **Riccardo Forte**, *Rationalisme colonial et héritage méditerranéen* (RIPAM 7, FrancoAngeli Open Access, 2019 — full pages behind Issuu `E0013`).
 - **Contemporary 1933–42 minor Italian colonial periodicals** (*Rivista delle Colonie*, *L'Azione Coloniale*) and original **Il Messaggero di Rodi** run (GAK Rhodes / BNCR) — zero dedicated 1933–43 Portolago feature found in *Architettura*, *Domus*, *Casabella* or *Rassegna di Architettura*.
 - **Do not order:** Four uncorroborated ghost titles listed on `gianophaps.it/metamorfosi-di-leros/` (`E0016`: *Kanceff 1997 Dedalo*, *Bologna 2006 Alinea*, *Trentin 2010 Edilstampa*, *Caffarelli 2000–2010 La Sapienza*).
+
+### April 1938 · 28 December follow-up
+
+[File 12](dossiers/12-one-week-in-april-1938.md) and [register](dossiers/12-one-week-in-april-1938.csv). Items needed to complete page-by-page reconstruction of 18–24 April 1938:
+- **University of Padua digital archive of *Il Messaggero di Rodi*** (`https://messaggerorodi.beniculturali.unipd.it/`, `E0017`–`E0020`, `ricerca/ricerca.html` HTTP 401): 6,280 issues / 24,347 HD scans incl. **all 303 issues of 1938** (4 pp., Page 4 in Modern Greek until 16 Aug 1938; director Attilio Romano from 5 Apr 1938). Owner writes to **Prof. Francesco Scalora (`francesco.scalora@unipd.it`)**, Dipartimento dei Beni Culturali, Piazza Capitaniato 7, 35139 Padova, for research credentials — unlocks 18–24 Apr 1938 news, Portolago 21 Apr inaugurations, steamer calls, Rhodes/Leros cinema bills, local *calmiere* prices, wages, civil time-zone evidence, and daily Rhodes weather.
+- **ISTAT, *Annuario Statistico Italiano 1940*** (`ebiblio.istat.it/digibib/Annuario%20Statistico%20Italiano/RAV0040597ASI1940.pdf`, p. 107 — Rhodes & Kos observatory weather tables): returned `HTTP 403` (`refused`) to automated access; open manually in a browser.
+- **Adriatica S.A. di Navigazione, *Itineraries April–December 1938* brochure** (indexed on `timetableimages.com/maritime/images/archives.htm`): exact April 1938 weekday/clock arrival hours at Portolago/Leros (not printed on the May 1938 route summary `E0021`).
+- **Regia Marina Aegean command order (May 1938):** exact changeover date from winter wool (*divisa blu*) to summer white (*divisa bianca*) in the Dodecanese (`USMM` / `MR`).
 
 ## Already in hand: do not order
 
