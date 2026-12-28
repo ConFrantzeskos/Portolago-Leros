@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 267 · Cinema, one likely street exposure and two sides of the hall
+
+- **What** · [379 entries](survey/cinema-flank-codex.csv) and [how to identify the walls](survey/cinema-flank-28.md). 148 read, 169 tentative, 62 blank.
+- **Sources** · Via Nazionale 938 and 824, KAAF over water and 17 additional checks from Travel.gr H06 for the cropped street side.
+- **Sheets** · Verification, layers and buildings. Both prints cut off the cinema round end. The curved balcony across the road belongs to another building. KAAF gives the rim and tall portal.
+- **Seen by** · Four readers, three passes, no builder readings. D47 and D48 withheld. The shoulder columns are identifiable. Exact curve ends have no visible seam.
+- **Inferred** · The walking figures, cyclist, man standing and flag indicate one exposure. The pale panels facing square and street are opposite sides. L16 and D19 describe different levels.
+- **Needs** · Builder to count the street view once, check the two separate fields and the fascia above the arch. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 266 · Mercato, the two public postcards before comparison
 
 - **What** · [457 entries](survey/mercato-cards-codex.csv) and [which edges they mean](survey/mercato-cards-28.md). 243 read, 136 tentative, 78 blank.
