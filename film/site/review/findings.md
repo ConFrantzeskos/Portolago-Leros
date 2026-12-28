@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 277 · Intersect the skins
+
+- **What** · [Crossing test](../../../pipeline/vision/skins.py) on this branch, [results and limits](survey/skins-crossings-28.md). All twelve original cases pass, with areas now checked.
+- **Sources** · The two 2 × 3 m walls of review 261 and the Balilla built fresh in memory. Additional rotations, translated edge, covers and small triangles.
+- **Sheets** · Verification, layers and buildings. A 0.20 m overlap returns 0.600 m² for all three subdivisions. Coincidence returns 6.000 once. No hits on contact or reversed normals.
+- **Seen by** · Separate numerical check found the small-face and float contact cases. I fixed both and ran the extended suite. Blender 4.5.18, CPU. No render.
+- **Inferred** · The count is of triangle pairs. Visibility still uses probes within the clipped area. Pair area includes any covered part and can count triple cover more than once.
+- **Needs** · Builder to run independently before adoption. Balilla 3.913 s after build, 66 pairs, zero borrowed corners. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 276 · Hotel and cinema, separate walls at the join
 
 - **What** · [Hold and dimensions](survey/hotel-cinema-code-28.md), [construction checks](survey/codex-methods/join_28.py) and [module inventory](survey/codex-methods/module_names_28.py). No changes to either building.
