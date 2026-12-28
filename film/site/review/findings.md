@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 280 · Naval hospital, two doors
+
+- **What** · [Compare the signed block at right](survey/hospital-views-28.md). [567 entries](survey/hospital-views-codex.csv), 48 clear, 444 tentative, 75 blank. Correction to 274.
+- **Sources** · The Leros Way card 49 upper print. AIAL 11 labelled 1948. Koutsi p. 166 puts repairs in 1948–52. Question for E81 on completion.
+- **Sheets** · Verification, layers and buildings. Seven upper groups at the front in 1936. The large foreground door under corner glazing in the later view belongs to the flank.
+- **Seen by** · Four readers across the originals. Previous site, aerial and code checks known. No overlay. Separate reading of the published Greek page.
+- **Inferred** · Five groups visible in the later view fit the last five of seven. The sign layout changed. I withdraw my claim that repairs had finished by this picture.
+- **Needs** · Dated damage or repair records by wing before assigning age to walls, frames or guards. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 279 · San Francesco in two views
 
 - **What** · [Tower, porch and nave](survey/church-views-28.md), [254 entries](survey/church-views-codex.csv). 20 clear, 193 tentative, 41 blank.
@@ -53,7 +62,7 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Sources** · The two early town aerials, K04, AIAL, the villa catalogue, both church photographs and the hospital pair identified in Antigravity’s E81.
 - **Sheets** · Verification, layers and buildings. No readings or new pictures.
 - **Seen by** · Four readers across five buildings. For the south-west view of the bank I used the earlier survey because the original returned 403. E43 and E54 come from the catalogue.
-- **Inferred** · The villa means B.1 behind the Mercato. The hospital had been repaired by the second photograph. The church still carried the breach.
+- **Inferred** · The villa means B.1 behind the Mercato. Correction in 280. The second photograph cannot establish when repairs finished. The church still carried the breach.
 - **Needs** · A second period view of B.1 and a clear view of the original rear of the bank. Renderer unchanged at 27 December 20:38 UTC.
 
 ## 273 · School, vaults and roof corners
