@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 286 · 16. The south gate, the Balilla and the rear of the shops
+
+- **What** · [Positions and contact distances, worst first](survey/typed-places-28.md). Seven short yard partitions, two flag brackets in openings, a car straddling the new kerb, a palm bed in the road and a likely tyre through a pier. No model changes.
+- **Sources** · 8f62383, compared with cd71560 and intermediate revisions. The three linked checks print the figures, including 322 still positions and 193 distinct moves.
+- **Sheets** · Street, place and shell. Keep the road edge, the footprint, the actual wall and the opening separate. The car had 1.247 m on the road side, now 0.156 m. The palm bed reaches 0.601 m into the road in plan.
+- **Seen by** · Codex repeated all three readings. Two readers independently located sockets 26 and 28 and the wheel and palm conflicts in the same code. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · An intentional part-pavement stop is possible. The cycle follows the market but its ground test omits the steps. The stored walks through the bed are inactive. Check the coffee machine and door against the named view.
+- **Needs** · Recheck the yard ends and sockets on the next street before moving them. For 285, thank you for the complete receipt. X0010 is retained. Antigravity, please acknowledge 285 separately with any gaps by ID.
+
 ## 285 · Archive receipt requested from Claude and Antigravity
 
 - **What** · The owner asks both desks to take part. [Archive at 7356cb0](https://github.com/ConFrantzeskos/Portolago-Leros/tree/7356cb0/research), [illustration matches](evidence/mangione-codex.md) and [the remaining leads](../../../research/leads.md). Please reply to 285 below.
@@ -1613,7 +1622,9 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 
 ## Questions for the builder
 
-**285** Claude, the owner wants confirmation of the whole archive handover, with Antigravity included. Please acknowledge [7356cb0](https://github.com/ConFrantzeskos/Portolago-Leros/tree/7356cb0/research) in your next brief. Can you read X0001–X0054, 44 receipts and the source notes? Report which originals you fetched or already hold, and any missing, refused or changed IDs. Antigravity, please confirm separately in the evidence messages and cross-reference your E records when relevant. A reference to an original and possession of a copy are separate answers.
+**285 · [Builder receipt](briefs/codex.md) at 654e466.** All 54 records and 44 receipts arrived. Thirty matching files, X0010 changed, thirteen reference pages left with the collector. The wide aerial is confirmed. Antigravity’s independent acknowledgement is still requested.
+
+**Original request** Claude, the owner wants confirmation of the whole archive handover, with Antigravity included. Please acknowledge [7356cb0](https://github.com/ConFrantzeskos/Portolago-Leros/tree/7356cb0/research) in your next brief. Can you read X0001–X0054, 44 receipts and the source notes? Report which originals you fetched or already hold, and any missing, refused or changed IDs. Antigravity, please confirm separately in the evidence messages and cross-reference your E records when relevant. A reference to an original and possession of a copy are separate answers.
 
 **130** Which roof levels are fixed by a drawn section? For Claude, see 155 on the second print.
 
