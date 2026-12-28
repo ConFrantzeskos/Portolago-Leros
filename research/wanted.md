@@ -181,6 +181,20 @@ All read in the catalogue unless marked. No letter covers any of them.
 | HS 5/714; HS 5/443; HW 1/2219; CAB 80/97/41; ADM 232/93; FO 371/118622 | Operational reports 1943; sea operations; intercepts; future of Leros 1945; Greek navy 1948; boat base 1955 | Background | C (search list) | r9 |
 | WO 201/1763; WO 169/19906 | Military occupation, Dodecanese, 1944-45; war diary, Dodecanese Area HQ, 1945 | State of the towns | S | r1 |
 
+### Air photographs · 28 December follow-up
+
+[File 04](dossiers/04-air.md) and [register](dossiers/04-air.csv). The earlier search lists below retain their original leads. Use these qualifications when retrieving them. All dates in this section refer to photography unless specified.
+
+- **First, Edinburgh and Washington.** NCAP, MAPRW and ACIU paper plots or search-room microfilm over 37°08′ N, 26°51′ E. Seek adjacent frames and original margins, including run, camera, focal length, scale, time and film identifiers. Begin with ME/528 and ME/569 (27 April and 25 May 1943 in list order, X0075), 4 July (X0077), 9 September (X0074). Cross-check NARA RG 373 Allied overlays 37N026E and adjacent 37N027E for spot and exposure. Check German plots separately. No Leros plot or box established. X0097–101, X0122–23, X0125–26.
+- **NARA RG 341, NAID 654710, 32-0307.** Seek original MIPI 9711, AAPIU/HQ/230, its 95 annotated photographs, prior PIR AAPIU HQ/184 and trace AAPIU/HQ/225 (6 June 1943). Check report against ground comparison and labels. The card does not demonstrate full civic coverage. For 2 and 4 July also look under Rhodes, ME 3134, MIPI 3336, card 32-0354. ME-3127 has no prints listed.
+- **Mosaics.** Seek signed enclosures for MIPI 1810 (April P/1 and G/1), 5042 (August) and the sources of G 6106/D1 and G 6139/D1 including L/1. X0060–64 supply reproductions. No parentage established. ME/448 has 26 February in the header only (X0085).
+- **November 1943.** Use PIR 3692, also indexed as 3693. For the bay prioritise 17–19 AM and PM, 20 AM. Test the proposed ME numbers below independently. Check 12–13 by unit and site in Kew AIR 27, 680 and 203 Squadrons, and Australian War Memorial AWM64 1/233 and 1/240 for 454 Squadron (X0105–06). Neither 680’s weather gap nor nearby obliques resolve the bay.
+- **1944.** MIPI 12707, ME-C.219, card 35-0636, AME/151 on 26 January. Check quay photographs used in MIPI 34462 for 20 January, 25 February, 7 March and 7 July. Seek the mosaic from 28 June, MIPI 33381. Separate AME/590 on 30 July and AME/598 on 5 August (order of X0080, X0086).
+- **Before 1940.** No early strip identified. Keep 819 Squadron ADM 207/14 and the ISIS citation for 16 July 1940 separate from the undated civic view X0038. Trace the LUCE mark in X0121 and the AUSSMA credit on X0120. AUSAM guide X0113 pp. 247–248, 250, *Relazioni d’aeroporto*, five Comando Aeronautica dell’Egeo files, 1940–43. Check locality and number 802 first. No town or photography established.
+- **German and Greek holdings.** IWM HU 67425, 67426, 67409, 67414 unresolved. Bundesarchiv Bild 101I-527-2350-09, -22 and -35 are ground subjects, X0111. For the first postwar survey seek sheet footprints and exposure dates in ΓΥΣ old register 1939–60 and Ελληνικό Κτηματολόγιο historic negatives. The national 1945 label and a 1960 Dodecanese line cannot assign a Leros date.
+
+**Also for files 17 and 19.** Italian Air Force historical office, inventory 018 (X0114), provisional b. 1 fasc. 22 (quarters and mess, October 1932), b. 9 fasc. 300 (staffing, November 1935), b. 12 fasc. 353 (one hangar, 27 November 1935 to 5 March 1936). The adjacent 1:1,000 plan belongs to Foggia. Inventory 015 (X0115), b. 25 fasc. 44 (25 September to 2 October 1941, raid at Lero, Rhodes damage), b. 34 fasc. 68 (report of 5 May 1942 about the 2 May airfield attack). These are inventory leads, with no identified image or damage to a named town building.
+
 ### Air photographs: NCAP, Edinburgh
 Mediterranean Allied Photo Reconnaissance Wing collection. Quote sortie, date and position 37 deg 08 N, 26 deg 51 E. No letter covers it. Some copies may be in Washington, RG 373.
 
@@ -282,7 +296,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - ww2wrecks.com, interview on the listening wall: the best place left for its year. The site shows a visitor check, so a person must open it (r8).
 - lerosmilitaryhistory.com, folders 2022/10, 2022/11, 2022/12 and 2023/08: some forty photographs of the batteries, listed in `r6_base/ORDER.md` s.E. Same check (r6).
 - lerosisland.gr/wp-content/uploads/2017/05/: IT.-ARCH.50a-1.jpg (Dogana), 17342498_1773168449677654_4062991565457806441_n-1.jpg (hospital), unnamed-2-1.jpg (market), 39529102-2-1.jpg (hotel) (r7).
-- Commons: "The entrance of Leros War Museum.jpg"; larger copy of the Partheni air photograph 2-606 (island).
+- Commons: "The entrance of Leros War Museum.jpg"; ~~larger copy of the Partheni air photograph 2-606 (island)~~. X0104, 3500 × 2683, 28 December. The original in Warsaw and its reverse remain open.
 - travelogues.gr, item 51128: Allan's engraving of Agia Marina and the castle (oldtown).
 - cmc.byzart.eu: Paolini's colour drawings of 1936 at full size (r9). ibccdigitalarchive.lincoln.ac.uk: RAF log books naming Leros (r9, reviewer).
 - archive.org: `cant-z-501` (Z.501 manual, 1940); `ju-88-a-4-flugzeug-handbuch-teil-1-...`; `regiaaero`; `la-forza-aere-della-regia-marina-testo_202507`; `araldica-della-regia-aeronautica-volume-primo`, `-secondo`; `i-sommergibili-italiani-1895-1962_202507` (r6). NACA Circular 43, 19930090620, for the CR.20 (r6).

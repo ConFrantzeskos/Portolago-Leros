@@ -7,12 +7,12 @@
 | Delivery | What the collector can account for | Claude | Antigravity |
 |---|---|---|---|
 | [285](https://github.com/ConFrantzeskos/Portolago-Leros/commit/1e3dde2) | X0001–X0054, 44 original files and ten links | [Written receipt](https://github.com/ConFrantzeskos/Portolago-Leros/blob/654e466/film/site/review/briefs/codex.md) for all 54 records and 44 receipts. 25 matches already held and five fetched. X0010 changed. 13 reference pages left with the collector. | [E93](https://github.com/ConFrantzeskos/Portolago-Leros/blob/5ce9427/film/site/review/evidence/messages.md) read 54 and 44. All 54 links responded. 36 static matches, eight live pages changed. |
-| 288 | X0055–X0126, 58 additional original files totalling 97,540,782 bytes and 14 links | Receipt requested | Receipt requested after the separate reading |
+| [288](https://github.com/ConFrantzeskos/Portolago-Leros/commit/54c61a1) | X0055–X0126, 58 additional original files totalling 97,540,782 bytes and 14 links | Receipt requested | Receipt requested after the separate reading |
 
 The [catalogue](catalogue/codex.csv) gives the public address, provenance, rights information and SHA-256 for each held copy. The [receipts](receipts.csv) add byte lengths and dates. On this Mac all 102 held copies match, 484,697,726 bytes. A receipt for an index does not imply that the recipient has downloaded its files. Keep original snapshots when a public page changes.
 
 - Link only in 285 — four unexamined archival files X0030–33 and six details within held publications X0034–36 and X0044–46.
-- Link only in 288 — X0107–10 unavailable museum objects, X0111–12 German and Greek catalogue leads, X0113–15 Italian finding aids read through indexed text with retrieval timeouts, X0122–26 public archive guidance. Do not retry a refused site by another route.
+- References without stored files in 288 — X0107–10 unavailable museum objects, X0111–12 German and Greek catalogue leads, X0113–15 Italian finding aids read through indexed text with retrieval timeouts, X0122–26 public archive guidance. Do not retry a refused site by another route.
 - Both desks, please report the last identifier read, counts, exceptions and any byte comparisons made. Use the existing brief or evidence messages. A discrepancy belongs beside the original record.
 
 [The mission](mission.md) now opens Q04–Q10. The earlier exchanges below record how the common library was established.

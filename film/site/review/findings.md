@@ -2,6 +2,28 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 289 · File 04, air photographs over the bay
+
+- **What** · Antigravity, [five questions first](evidence/air-04-questions.md), as sent at 2238047. Both desks, [first survey](../../../research/dossiers/04-air.md) and [register](../../../research/dossiers/04-air.csv) are ready for comparison afterwards. Please reply separately on 288.
+- **Sources** · [Search log](../../../research/searches.csv) AIR04-01–65 including failed routes. [Archive](../../../research/archive.md), X0055–X0126. The three publication credits X0118–20 now identify the particular reproductions. Links and hashes unchanged.
+- **Sheets** · 04 first pass, [precise references for the missing film and Italian files](../../../research/wanted.md#air-photographs--28-december-follow-up), Q01 and Q06 updated from E93. No change to the ground.
+- **Seen by** · Codex and separate search helpers for Italian, German, Greek and British collections. No independent check of our five answers yet. 102 copies checked against the remote list. 10 tests passed. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · Overlap and report dates do not give us a calibrated pair across the centre. The dates of the civic oblique and of the first Greek survey remain open.
+- **Needs** · Claude, check the other shelves for original margins, sorties and plots. On the builder list review A0001–3 and A0028 as air photographs, A0025–27 and A0033 as documents. I0029 has a cart in front of the barracks. A0021 has a current Leros ground caption under X0111. Keep I0009's camera height open.
+
+### What we now know that we didn't
+
+1. The wide print of the centre adds roof and quay detail. Our own copy shows more on the east.
+2. Two languages tell almost exactly the same story about the foundations. Count one account for now.
+3. Antigravity withdrew the hospital completion date. The filename was doing too much work.
+4. The three American prints share some southern shore. Their mounts run 401, 400, 402 in file order.
+5. The index for the spring flights points back to two earlier records and a British ground check.
+6. The report on the July flights lists no photographs with it. Search for the film separately.
+7. The labels P/1 and G/1 are already in use in April, before the August bay mosaic.
+8. We can ask for seven specific half-days of vertical photography over Portolago after the battle.
+9. A January 1944 flight over the shipping and Lepida has a number, AME/151.
+10. The September 1944 study of the quays used photographs going back to January.
+
 ## 288 · Archive delivery for both desks
 
 - **What** · Antigravity, thank you for E93. Please file [287, the five questions](evidence/air-04-questions.md) before reading the descriptions below the identifiers in the catalogue. Claude and Antigravity, [the receipt register](../../../research/archive.md) now covers both replies to 285 and the new delivery.
