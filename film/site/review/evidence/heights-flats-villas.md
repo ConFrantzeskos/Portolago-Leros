@@ -11,7 +11,7 @@ Original `1:100` dimensioned GAK Leros plans, elevations, and sections are avail
 
 Four major catches for the builder:
 1. **Officers' Villas (`A`, `A1`, `B`, `B1`) along *Viale del Re* are SINGLE-STOREY (`monopiano` / `PIANO TERRA` / `PIANO RIALZATO`, 2 flats each), NOT 2 storeys:** `evidence/dimensions.csv` L32 mistakenly describes them as `"2 storeys, 2 flats each"`. All four original `1:100` GAK sheets (`Figg. 52–56`) prove they are **single-storey** stepped volumes (`4.20–5.50 m` exterior height, each housing two mirrored/paired apartments on the raised ground floor over a `0.60 m` plinth).
-2. **Petty Officers' Flats `Tipo 1` is `8.95 m` tall — `+1.35 m` taller than `Tipo 1.2` and `Tipo 3` (`7.60 m`):** `evidence/dimensions.csv` L33 states `"1 & 1.1 heights from 1.3"`, assuming `Tipo 1` matches the `7.60 m` types. Original GAK sheet `Fig. 57` (`CASA TIPO - 1 -`, `SEZIONE A.B.`) explicitly figures **`8.95 m`** overall (`0.90` plinth + `3.60` ground + `0.15` slab + `3.60` first + `0.20` roof slab + `0.50` parapet = `8.95 m` exactly).
+2. **Raspollini `Fig. 57` (`CASA TIPO - 1 -`, `8.95 m`) is MISFILED under Petty Officers' Flats — it is actually Workers' *Case Economiche* `Tipo 1` (`E85` catch):** Comparing `Fig. 57` (p. 90) directly against Workers' `Fig. 47` (`Tipo 2`, p. 83) and `Fig. 50` (`CASE ECONOMICHE TIPO (1), (2) E (A)`) proves `Fig. 57` is Workers' `Tipo 1` (identical `8.95 m` section, `0.90 m` plinth, `3.60 m` storeys, `0.97 m` sills, `1.60 m` windows, stepped side stair, `10.20 m` depth). Consequently, **no separate `1:100` elevation/section for Petty Officers' `Tipo 1` appears in Raspollini (2020) online (`not known` online; mapped on I.N.C.I.S. Sheet 29)**, and `Fig. 57`'s `8.95 m` figures belong to `heights-workers-houses.md`, NOT to Petty Officers' `Tipo 1`!
 3. **`film/site/archive/villa.jpg` is an UNBUILT circular-rotunda villa design, NOT one of the four built I.N.C.I.S. villas (`A`, `A1`, `B`, `B1`):** Confirmed directly by DICAR (`sabudia_28.10.23-2_giglio` p. 54, *"con la collocazione dei disegni di progetto non realizzati"*), which places `villa.jpg` (`22.20 × 15.10 m`, `5.30 m` high, `5.20 m` circular *Pranzo* rotunda) at the top of its unbuilt-designs column alongside the unbuilt *Villino Comandante Marina*. Its written dimensions are tabulated separately in §4 below so it is never confused with the built Viale del Re group.
 4. **Original I.N.C.I.S. Sheet 29 (`IT.-ARCH.167a.jpg`) settles the exact plot numbering of the six Petty Officers' blocks along *Viale Impero*** (and corrects DICAR p. 42, which swapped `Tipo 1` and `Tipo 1.2`): north side (W→E) = **`Tipo 1²`**, **`Tipo 3`**, **`Tipo 1¹`**, and across the east street **`Tipo 3¹`**; south side (W→E) = **`Tipo 1`** (angled SW plot) and **`Tipo 1³`** (`film/site/archive/flats.jpg`).
 
@@ -89,21 +89,8 @@ Site plan & finished-floor datums: **`I.N.C.I.S. Sheet 29`** (`lerosisland.gr/wp
 - North row (W→E): **`Tipo 1²`** (`P.Pav.` ≈ `+5.69` / `+4.99`, garden `+4.35`), **`Tipo 3`** (`P.Pav.` ≈ `+5.19`, garden `+4.12`), **`Tipo 1¹`** (`P.Pav.` ≈ `+4.79`, garden `+3.66`), east of cross-street **`Tipo 3¹`** (`P.Pav.` ≈ `+4.14`).
 - South row (W→E): **`Tipo 1`** (SW angled plot, `P.Pav.` ≈ `+5.70`), **`Tipo 1³`** (`P.Pav.` ≈ `+4.61`, road `+4.40`).
 
-### 3.1 Petty Officers' `Tipo 1` (2 storeys, 4 flats — SW angled plot)
-- **Source:** Raspollini `Fig. 57` (p. 90), GAK Leros sheet titled `CASA TIPO - 1 -`, `1:100`, `RETRO`, `PROSPETTO`, `FIANCO`, `SEZIONE A.B.` (300 DPI / 3× crops in `/tmp/e84/fig57_1_{heights,plan}.png`).
-
-| Element | Written figure | From → To | Location on sheet |
-|---|---|---|---|
-| **Total exterior height** | **`8.95 m`** | Exterior ground line → top of roof parapet | `SEZIONE A.B.` right margin |
-| **Plinth height** | **`0.90 m`** (`90`; plan also notes `+0.90`) | Exterior ground line → finished `P.T.` floor | `SEZIONE A.B.` bottom left & plan `INGRESSO` |
-| **Ground-floor clear height** | **`3.60 m`** (`360`) | Finished `P.T.` floor → underside of 1st-floor slab | `SEZIONE A.B.` left |
-| **First-floor slab thickness** | **`0.15 m`** (`15`) | Underside → finished 1st floor | `SEZIONE A.B.` left |
-| **First-floor clear height** | **`3.60 m`** (`360`) | Finished 1st floor → underside of roof slab | `SEZIONE A.B.` left |
-| **Roof slab thickness** | **`0.20 m`** (`20`) | Underside → top of roof slab | `SEZIONE A.B.` top left |
-| **Roof parapet height** | **`0.50 m`** (`50`) | Top of roof slab → top of parapet *(check: `0.90 + 3.60 + 0.15 + 3.60 + 0.20 + 0.50 = 8.95 m` exact)* | `SEZIONE A.B.` top left |
-| **Window sill & opening height (both floors)** | **`0.97 m`** (`97`) sill; **`1.60 m`** (`160`) height | Finished floor → window sill (`0.97`) → window head (`+1.60`) on BOTH ground & 1st floors | `SEZIONE A.B.` right interior |
-| **Plan — overall depth** | **`10.20 m`** | Front façade → rear projection | Plan right margin (`10.20`) |
-| **Plan — overall length** | **Cropped off bottom of `Fig. 57` (`not known` on this plate)** | Half-block interior width chain visible: `0.40 + 3.90 (Camera) + 0.40 + 2.60 (Ingresso) + 4.35 (Cucina) + 0.40` (upper row: `3.90 + 0.40 + 4.35 + 0.10 + 2.70 Bagno + 0.40`; room depths `4.00`, `2.70`, `2.10`, `1.20`, rear step `1.60`) | Plan bottom (cropped below chain) |
+### 3.1 Petty Officers' `Tipo 1` (2 storeys, 4 flats — SW angled plot on Sheet 29)
+- **Written heights & `1:100` sheet online: None found (`not known`).** *(Correction from `E85`: Raspollini's `Fig. 57` on p. 90, titled `CASA TIPO - 1 -`, is **misfiled** — its `8.95 m` section, `0.90 m` plinth, `3.60 m` storeys, `0.97 m` sills, `1.60 m` windows, stepped side stair, and `10.20 m` depth belong to **Workers' *Case Economiche* `Tipo 1`**, identical to `Fig. 47` (`Tipo 2`) and `Fig. 50`; see [`heights-workers-houses.md`](heights-workers-houses.md) §2.1. Petty Officers' `Tipo 1` on I.N.C.I.S. Sheet 29 (`IT.-ARCH.167a.jpg`) is a different compact block on the SW plot of Viale Impero, with no `1:100` elevation/section reproduced online.)*
 
 ### 3.2 Petty Officers' `Tipo 1.2` (2 storeys, 4 flats — NW block on *Viale Impero*)
 - **Source:** Raspollini `Fig. 58` (p. 90), GAK Leros sheet `PROSPETTO`, `PIANTE`, `sc. 1:100` (300 DPI crop in `/tmp/e84/fig58_12_all.png`).

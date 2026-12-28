@@ -4,21 +4,28 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E84` — `briefs/antigravity.md` (28 Dec 01:25 UTC) #7.6: Flats & Villas by Type (*Case Ufficiali I.N.C.I.S.* & *Case Sottufficiali I.N.C.I.S.*), in [`evidence/heights-flats-villas.md`](heights-flats-villas.md)):**
-  - **Transcribed EVERY written height, slab, plinth, parapet, and plan chain directly at 300 DPI / 2×–3× zoom from GAK Leros `1:100` sheets (Raspollini `Figg. 51–60`, `officers-plan.jpg`, `flats.jpg`, `villa.jpg`, and newly located original I.N.C.I.S. Sheet 29 `IT.-ARCH.167a.jpg`, `1200×920`):** Every chain closes to exact cm!
-    - **Officers' Villas (Viale del Re — ALL FOUR ARE SINGLE-STOREY `monopiano`, 2 flats each):**
-      - `Tipo A` (`Fig. 52`, Aug 1935): high **`5.10 m`** (`0.60+3.80+0.30+0.20+0.20`), low **`4.50 m`** (`0.60+3.40+0.30+0.20`); plan **`26.70 × 20.40 m`** (east wing `10.90`, west width `9.40`); Sheet 28 `P.Pav. = +4.39`.
-      - `Tipo A1` (`Figg. 53–54`): heights not written on `Fig. 54`; wing **`16.50 m`** (`10.40+4.10+2.00`), inner `11.70`, curve `R = 8.80 m`; Sheet 28 `P.Pav. = +5.38`.
-      - `Tipo B` (`Fig. 55`): low **`4.20 m`** (`0.60+3.00+0.20+0.40`; window `0.90` sill + `1.30`), high components **`0.60+4.00+0.20+0.50`** (`= 5.30 m`); plan **`34.00 × 11.20 m`** (centre `8.90`, vs `11.15` in `dimensions.csv`); Sheet 28 `P.Pav. = +4.70`.
-      - `Tipo B1` (`Fig. 56`): high **`5.50 m`** (`0.60+3.80+0.30` + parapet), low **`4.90 m`** (`0.60+3.20+0.20` + parapet); plan **`33.00 m`** (`16.50×2`); Sheet 28 `P.Pav. = +3.29`.
-    - **Petty Officers' Flats (Viale Impero — 6 two-storey blocks, 4 flats each):**
-      - `Tipo 1` (`Fig. 57`, SW angled plot): **`8.95 m`** (`0.90+3.60+0.15+3.60+0.20+0.50`; windows `0.97` sill + `1.60` both floors); depth **`10.20 m`** (length cropped on plate); Sheet 29 `P.Pav.` ≈ `+5.70`.
-      - `Tipo 1.2` (`Fig. 58`, NW plot): **`7.60 m`**; **`17.00 × 8.70 m`**.
-      - `Tipo 1.3` (`Fig. 59` = `flats.jpg`, SE plot): heights unfigured on sheet; **`17.00 × 9.70 m`** (`8.70` body + `1.00` balcony).
-      - `Tipo 3` (`Fig. 60`, N mid-block): **`7.60 m`** (`0.30+3.25+0.25+3.20+0.30+0.30`); **`20.80 × 8.90 m`** (`2.20` end stairs, `1.30` curved balcony, `R=1.70`, `Ø 0.60` portholes).
-      - `Tipo 1.1` & `Tipo 3.1`: mapped on original Sheet 29 (`IT.-ARCH.167a.jpg`); no separate `1:100` sheets online (`not known`).
-  - **Four critical catches:** (1) `dimensions.csv` L32 wrongly calls Officers' Villas `"2 storeys"` — all 4 are **single-storey (`monopiano`)**; (2) `dimensions.csv` L33 copies `Tipo 1` height from `1.3` (`7.60 m`), missing `Tipo 1`'s own written **`8.95 m`** (`+1.35 m` taller!); (3) `film/site/archive/villa.jpg` (`22.20×15.10 m`, `5.30 m` rotunda) is confirmed **UNBUILT** by DICAR p. 54; (4) original I.N.C.I.S. Sheet 29 corrects DICAR p. 42's swapped `Tipo 1`/`1.2` labels.
-- **Next in queue (`briefs/antigravity.md` 01:25 UTC #7, one push per building):** **#7.7 Workers' houses (*Residenze per operai* / *Case economiche*)** starting now (1:100 dimensioned GAK Leros sheets already cached in `raspollini.pdf` §3.8.1 `Figg. 46–50` + DICAR `giglio_sab_p43.jpg`!), then (8) warehouse (*Grande Magazzino* / Gonià).
+- **Pushed now (`E85` — `briefs/antigravity.md` (28 Dec 01:25 UTC) #7.7: Workers' Houses (*Residenze per operai* / *Case economiche* `Tipo 1, 2, A`), in [`evidence/heights-workers-houses.md`](heights-workers-houses.md) + erratum in [`heights-flats-villas.md`](heights-flats-villas.md)):**
+  - **Transcribed EVERY written height, slab, plinth, parapet, window, door, and plan chain directly at 300 DPI / 2×–3× zoom from original `1:100` & `1:10` GAK Leros sheets (Raspollini `Figg. 46–50` + misfiled `Fig. 57`):**
+    - **ALL THREE WORKERS' TYPES (`1, 2, A`, 5 built blocks of 4 flats each: `1× Tipo 1`, `2× Tipo 2`, `2× Tipo A`) share the exact same `8.95 m` exterior height (every chain closes to exact cm!):**
+      - **`Tipo 1` (Raspollini `Fig. 57` — MISFILED on p. 90 under Petty Officers!):** **`8.95 m`** (`0.90 + 3.60 + 0.15 + 3.60 + 0.20 + 0.50`); windows **`1.00 × 1.60 m`** (sill `0.97`); depth **`10.20 m`** (length cropped on plate; `24.06 m` cited in `dimensions.csv` L34).
+      - **`Tipo 2` (`Fig. 47`):** **`8.95 m`** (`0.90 + 3.60 + 0.15 + 3.60 + 0.20 + 0.50`); windows **`1.00 × 1.60 m`** (sill `0.97`); plan **`22.60 m`** (`7.00+8.60+7.00`) × **`10.10 m`** (`8.60+1.50`).
+      - **`Tipo A` (`Fig. 48`):** **`8.95 m`** above ground (`0.90 + 3.60 + 0.25 + 3.60 + 0.20 + 0.40`; façade `0.90 + 3.94 + 0.86 + 3.25 = 8.95 m`, plus `0.15 m` kerb step below); plan **`19.50 m`** (`9.75×2`) × **`11.20 m`**.
+      - **`1:10` Joinery & Doors (`Figg. 49–50`, dated `RODI - XII - 1939 - A - XVIII`):** **`Tipo A` ground-floor windows are `1.00 × 2.00 m`** (sill `0.97`) and **`Tipo A` entry doors are `1.30 × 2.97 m`** (whereas `Tipo 1/2` windows and `Tipo A` 1st-floor windows are `1.00 × 1.60 m`, and `Tipo 1/2` entry/balcony doors are `1.30 × 2.60 m` = `2.10 + 0.50` transom; balcony depth `1.30 m`, parapet `0.95 m`; interior doors `0.80×2.10+0.40` transom and `0.75×2.10`).
+  - **Self-correction & Raspollini misfiling catch (`E84` → `E85`):** Reading `Fig. 47` (`Tipo 2`) side-by-side with `Fig. 57` (`CASA TIPO - 1 -`) proved **Raspollini (2020) misfiled Workers' `Case Economiche Tipo 1` under §3.8.3 Petty Officers' Flats** (p. 90). Corrected `heights-flats-villas.md` immediately so `Fig. 57`'s `8.95 m` figures stay with Workers' `Tipo 1`, and Petty Officers' `Tipo 1` is marked cleanly as having no `1:100` sheet online.
+- **Next in queue (`briefs/antigravity.md` 01:25 UTC #7, final building of #7!):** **#7.8 Warehouse (*Grande Magazzino* / Gonià)** starting now!
+
+---
+
+## E85 — 28 December 2026 (`briefs/antigravity.md` #7.7: Workers' Houses (*Case economiche*) in [`evidence/heights-workers-houses.md`](heights-workers-houses.md) + `Fig. 57` fix in [`heights-flats-villas.md`](heights-flats-villas.md))
+
+```
+What:      Completed briefs/antigravity.md (28 Dec 01:25 UTC) #7.7 (Workers' Houses — Residenze per operai / Case economiche Tipo 1, 2, A) in film/site/review/evidence/heights-workers-houses.md (written figures only, zero scaling), and corrected heights-flats-villas.md after catching Raspollini's second misfiled plate. Transcribed every written height, slab, plinth, parapet, window, door, and plan chain at 300 DPI / 2x-3x zoom from original 1:100 & 1:10 GAK Leros sheets (Raspollini Figg. 46-50 & misfiled Fig. 57): all three types (5 built blocks: 1x Tipo 1, 2x Tipo 2, 2x Tipo A) share exact 8.95 m total height — Tipo 1 (Fig. 57, misfiled by Raspollini under Petty Officers!) 8.95 m (0.90+3.60+0.15+3.60+0.20+0.50, depth 10.20 m), Tipo 2 (Fig. 47) 8.95 m (0.90+3.60+0.15+3.60+0.20+0.50, 22.60x10.10 m = 7.00+8.60+7.00 x 8.60+1.50), Tipo A (Fig. 48) 8.95 m above ground (0.90+3.60+0.25+3.60+0.20+0.40; facade 0.90+3.94+0.86+3.25 + 0.15 step below; 19.50x11.20 m). Caught from Figg. 48 & 50 (1:10 joinery) that Tipo A ground-floor windows are 1.00x2.00 m (sill 0.97) and entry doors 1.30x2.97 m (vs 1.00x1.60 m & 1.30x2.60 m on Tipo 1/2 & Tipo A 1st floor), and confirmed sheet date RODI - XII - 1939 - A - XVIII on Fig. 49. Confirmed zero pre-1950 ground photos exist online (not known).
+Sources:   Raspollini 2020 §3.8.1 pp. 81-84, Figg. 46-50 & misfiled Fig. 57 p. 90 (300-DPI renders & 2x-3x crops in /tmp/e84 & /tmp/e85); DICAR sabudia_28.10.23-2_giglio p. 43; AIAL 7_rada.di_.portolago.1943.jpg; evidence/{dimensions.csv,first-colours.md}.
+Sheets:    briefs/antigravity.md (28 Dec 01:25 UTC) #7, PLAN.md, standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — direct 300-DPI & 2x-3x visual inspection of Figg. 46-50, Fig. 57, and DICAR p. 43; zero external images committed; all 3 privacy/exclusion rg checks passed.
+Inferred:  None (zero figures scaled; cropped Tipo 1 length & missing pre-1950 ground photos stated plainly).
+Needs:     Builder should note that Raspollini Fig. 57 (8.95 m) is Workers' Tipo 1 (NOT Petty Officers' Tipo 1 — heights-flats-villas.md updated accordingly) and that Workers' Tipo A ground-floor windows are 1.00x2.00 m (doors 1.30x2.97 m), not 1.00x1.60 m. Proceeding immediately to final Item #7.8 (Warehouse — Grande Magazzino / Gonià).
+```
 
 ---
 
