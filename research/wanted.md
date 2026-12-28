@@ -334,6 +334,14 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **1938 commercial advertisements & Market tenders:** Digitised 1938 *Il Messaggero di Rodi* run at the University of Padua (303 issues; see April 1938 follow-up above) and GAK Rhodes *Governo delle Isole Italiane dell'Egeo* commercial licences & *appalti* (Market `PESCHERIA` / `MACELLERIA` / 12 stall leases, Town Hall `FARMACIA` concession, exact date of the 1938 30% private share sale of T.E.M.I.).
 - **Parcel-to-tenant commercial register:** GAK Leros `GRGSA-LER_MUN002` municipal shop licences and cadastre to match the 13 `G0041` *Via Querini Stampalia* concessionaires (`Zaccaria`, `Veneto`, `Luludi`, `Miri`, `Fiorillo`, `Castori`, `Janussi`, `Papafingo`, `Dimitrachi`, `Fascio`), *Via dei Veneziani* shops, `AL SOVRANO DEI PROFUMI` (`W0143`), corner café (postcard 37674), and Francesco Gargiulo's wine shop (`E0028`) to exact bays.
 
+### How the town came to be (File 11) · 28 December follow-up
+
+[File 11](dossiers/11-how-the-town-came-to-be.md) and [register](dossiers/11-how-the-town-came-to-be.csv). Offline administrative, financial, and labour archives needed:
+- **Building contract sums (*appalti*), *collaudi*, & total Portolago spend:** GAK Rhodes (*Direzione LL.PP.* files for contractors *Spaini*, *ing. Bocesare*, *Urban*, *Maddalena*, *De Martis e Sardelli* and site supervisors *Miari*, *Cesare Loi*, *Mario Panerai*), ASDMAE (*Affari Politici Dodecaneso*), ACS (I.N.C.I.S. housing loans), and USMM (Regia Marina military spend).
+- **Expropriation files (113+ cases, 1928–1935) & *Libri Fondiarî* of *Comune di Portolago* (`D.G. 132/1929`):** GAK Leros (`GRGSA-LER_MUN002` / cadastre) and GAK Rhodes (*Commissione* / *Tribunale Fondiario*) for expropriated owners, lire/m² paid, and appeals.
+- **Workmen's rolls & primary wage tariffs:** GAK Rhodes (*LL.PP.* contractor payrolls) and University of Padua *Il Messaggero di Rodi* (1933–39) to test the uncorroborated local `40–50 lire` vs `6–10 lire` wage claim (`F121`) and document workforce numbers/origins.
+- **Rodolfo Petracco's death record:** Civil registry check at Comune di Foggia (`1961`) vs Comune di Roma (`1979`) before sending `letters/eredi-architetti.it.md`; plus signed residential sheets by **Giovanni Neri** at GAK Leros.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
