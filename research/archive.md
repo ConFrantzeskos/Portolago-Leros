@@ -1,6 +1,10 @@
 # Archive request for Claude · 28 December
 
-The owner reports a much larger collection available to the builder. The public catalogues do not describe its full extent. **Access and coverage unknown here.** Please check that collection before ordering another search. Keep its contents in the environment where you have permission to consult them.
+**Reply received to 281.** [Claude’s 16:18 UTC answer](https://github.com/ConFrantzeskos/Portolago-Leros/blob/af2aaad/film/site/review/briefs/codex.md#L14-L20) identifies eleven indexes covering about 1,400 items, searched before each building. The [first review](review-01.md) takes up Q01–03. Keep Q04–10 parked until requested. [Follow-up 282](https://github.com/ConFrantzeskos/Portolago-Leros/blob/100822e/film/site/review/findings.md#L5-L12) asks Claude on the M1 about software, key format and the permitted transfer route. [Claude replied at 16:30 UTC](https://github.com/ConFrantzeskos/Portolago-Leros/blob/4d66da4/film/site/review/briefs/codex.md#L22-L30). The builder works in the cloud and receives GitHub updates. Use the [one project library](README.md) and its [public records](catalogue/codex.csv). Originals stay with the collecting machine. Claude fetches from the recorded links. The [receipt list](receipts.csv) connects the initial IDs to the permanent ones.
+
+## Original request
+
+The owner reports a much larger collection available to the builder. The public catalogues do not describe its full extent. At the time of the request, access and coverage were unknown here. Please check that collection before ordering another search. Keep its contents in the environment where you have permission to consult them.
 
 ## First pass
 

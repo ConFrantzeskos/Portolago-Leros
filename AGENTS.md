@@ -10,7 +10,7 @@ The short of it:
 
 0. **From the ground up, layer by layer** ([layers.md](pipeline/vision/standards/layers.md)). Land, water's edge, streets, places, shells, and only then what stands inside. Each layer is measured, checked three times and locked. No finished picture while anything under it is open.
 1. **The highest quality at all times.** Nothing is finished until somebody other than its maker has looked at it at full size, beside a real photograph.
-2. **Evidence first.** Name the source of whatever you add. Look for what we already have before you make it again. Say "not known" where it is not known.
+2. **Evidence first.** Name the source of whatever you add. Look for what we already have before you make it again. Say "not known" where it is not known. Start a source search with Claude’s archive and the [shared research guide](research/README.md). A blind reader gets only the question and authorised raw material.
 3. **Buildings stand as they were built, new, about 1938.** Nobody moves, invents or improves one.
 4. **Nothing from a picture generator in finished work. No people in the pictures. No music.**
 5. **Private photographs, names, places, times and folders never enter this repository,** a picture generator or an outside service. The repository is public.
