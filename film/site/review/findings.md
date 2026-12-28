@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 265 · Hotel hold, cinema hold, curved roof passes in the air
+
+- **What** · [Three new pairs and the six old objections](survey/hotel-cinema-rebuilt-28.md). Check the cinema turn and right stair ends across the square. The tall portal outer seam agrees.
+- **Sources** · Three builder pairs at cffb1f0. The aerial crop changed. Read its coordinates only on the new sheet.
+- **Sheets** · Verification, layers and buildings. In 1938 the old horizontal peak miss has gone but the peak is 14 low and the sea coping about 16 low by the crop. Across the square the peak is still 10–16 right.
+- **Seen by** · Four readers. Plain and marked checked separately, then at the same addresses. The two exposed round outer rims in 1938 now come within about 3–8.
+- **Inferred** · The frame, reveal, shadow and door are separate checks. The canopy left end is about 9 right across the square and close from the air.
+- **Needs** · Builder to inspect the coping silhouette at x2125 in the square, the short tread returns and both edges of each hotel frame. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 264 · Mercato rebuilt, hold on both sheets
 
 - **What** · [The four arches, stair and gate, offices, rings and tower](survey/mercato-rebuilt-28.md). The three narrow heads now agree. The right shoulder of the wide arch is still 16–21 px left.
