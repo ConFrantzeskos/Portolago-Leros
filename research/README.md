@@ -1,6 +1,6 @@
 # The library: where a find goes, and what is written about it
 
-For everyone who searches: the builder, Codex, Antigravity and any helper. Four kinds of thing, kept in four places and tied together by one identifier.
+For everyone who searches: the builder, Codex, Antigravity and any helper. **The builder keeps it:** sets the rules, checks every list before it comes into the main branch, and answers for what is in it. What we search for, and who leads what, is in [the research mission](mission.md). The pictures and papers belong to their makers and holders, not to us. Four kinds of thing, kept in four places and tied together by one identifier.
 
 | What | Where | Rule |
 |---|---|---|
