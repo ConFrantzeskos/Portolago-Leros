@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 268 · Redrawn Mercato air check, north-east turn passes, two edges held
+
+- **What** · [New crop in metres](survey/mercato-air-redrawn-28.md). The earlier aerial links in 264 now point at the exact earlier revision.
+- **Sources** · Only 54b96b6 marked and plain 2100 × 1812 pair for the new verdict. No correction fitted.
+- **Sheets** · Verification, layers and buildings. North-east canopy reaches within 0.04 m. Office inner widths agree within about 0.05 m. Ring count holds. Check outer band's apparent thickness.
+- **Seen by** · Four readers. A shared displacement runs along the near side and another through the right side. Height and depth alternatives in the report.
+- **Inferred** · At y1075 the broad arch's inner shoulder falls 0.57–0.61 m left of dark, outer 0.13–0.17 m. At y1635–46 the first shop's projected clear span exceeds dark by about 0.28–0.33 m.
+- **Needs** · Builder to check reveal and shade before changing either local edge. 266 and 267 complete under the unchanged postcard instructions. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 267 · Cinema, one likely street exposure and two sides of the hall
 
 - **What** · [379 entries](survey/cinema-flank-codex.csv) and [how to identify the walls](survey/cinema-flank-28.md). 148 read, 169 tentative, 62 blank.
