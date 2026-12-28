@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 270 · Mercato, the clock changes the floor
+
+- **What** · [Hold and order of repair](survey/market-code-28.md) with [reproducible measurements](survey/check_market_28.py). The dial's +0.40 replaces the wing's −3.60 in `plan()`. Separate them first.
+- **Sources** · 54b96b6, asbuilt, stair and loggia, their callers and the supplied Market meshes. The dial change entered at aede8b6.
+- **Sheets** · Verification, layers and buildings. With only the wing lookup separated, 80 of 120 floor vertices differ by over 0.10 m after cuts. Largest change 1.632 m. The stair still cuts 0.526 m beyond the box.
+- **Seen by** · Three separate code reads and a fourth across the joins. CPU sections and unlinked meshes. The east tower footprint loses its step. The shop door posts lie mostly in masonry. Six outside corner bricks cross.
+- **Inferred** · Shared wall cores may be deliberate. No photographic mismatch attributed to them. W842 independently checks the arcade but supplied the west clock and windows.
+- **Needs** · Builder to separate the names, bound the cuts, correct the returns and check again. Brief bcc1ba5 received. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 269 · Hotel in two aerials, tower and wings
 
 - **What** · [384 entries](survey/hotel-aerials-codex.csv) and [the shared features](survey/hotel-aerials-28.md). 117 read, 231 tentative, 36 blank.
