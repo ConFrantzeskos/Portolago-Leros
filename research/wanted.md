@@ -319,6 +319,14 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Adriatica S.A. di Navigazione, *Itineraries April–December 1938* brochure** (indexed on `timetableimages.com/maritime/images/archives.htm`): exact April 1938 weekday/clock arrival hours at Portolago/Leros (not printed on the May 1938 route summary `E0021`).
 - **Regia Marina Aegean command order (May 1938):** exact changeover date from winter wool (*divisa blu*) to summer white (*divisa bianca*) in the Dodecanese (`USMM` / `MR`).
 
+### Buildings (File 01) · 28 December follow-up
+
+[File 01](dossiers/01-the-nineteen-buildings.md) and [register](dossiers/01-the-nineteen-buildings.csv). Items needed specifically for the next five shells (`town-hall`, `customs`, `balilla`, `club`, `church`):
+- **Town Hall (`town-hall`):** Original full-size prints behind `O0375`/`X0039 Fig. 213` (Municipio from the water; GAK Rhodes / Leros / SAIA) and `I0148`/`O0295` (Piazza Littoria unobstructed view of the lost wing); drum elevation height sheet in GAK Leros `GRGSA-LER_MUN002 F000004`; any pre-1950 ground photograph of the *Via del Re* (west) or *Via dei Veneziani* (north) flanks.
+- **Casa del Balilla (`balilla`):** Five original working sheets **`CASA BALILLA - LERO`** (`E0002`, GAK Leros `F000001`, illegible at panel 08 `800×600`) for all written heights and dimensions; *Il Messaggero di Rodi* 28 Nov 1933 opening and 1939 alteration notice (at Padua).
+- **Officers' Club (`club`, *Villa Apostolidi*):** Any intact 1934–1942 ground-level close-up photograph and dimensioned drawings (`I0007`/`O0353` has zero written heights and no scale bar; whether the 5-arched-door wing was ever built remains open).
+- **Customs House (`customs`) & Church (`church`):** GAK Leros `F000002` (10 Customs sheets) & `F000007` (San Francesco drawings; note Raspollini `Fig. 42` belongs to Elementary School, not Church or Town Hall).
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
