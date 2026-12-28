@@ -22,6 +22,7 @@ import canon
 
 HERE = Path(__file__).resolve().parent
 CREASE, STEP = 0.90, 0.012          # an edge is a turn of the surface by more than 26 degrees, or a jump in depth of more than 1.2 %
+LOW = 0.0008                          # and a jump of 0.08 % of the distance, never less than 12 cm, where the depth runs evenly to either side
 
 
 def axes(c):
@@ -82,7 +83,16 @@ def edges(depth, normal):
         one[a], two[a] = slice(None, -1), slice(1, None)
         one, two = tuple(one), tuple(two)
         near = np.minimum(z[one], z[two])
-        e[one] |= (np.abs(z[one] - z[two]) > STEP * near) | (((normal[one] * normal[two]).sum(-1) < CREASE) & (near < 5000))
+        jump = np.abs(z[one] - z[two])
+        e[one] |= (jump > STEP * near) | (((normal[one] * normal[two]).sum(-1) < CREASE) & (near < 5000))
+        # A low step seen from far off, a parapet or a roof light: small beside the distance, but a break in the even run of depth to either side
+        lead, mid, tail = ([slice(None)] * 2 for _ in range(3))
+        lead[a], mid[a], tail[a] = slice(None, -2), slice(1, -1), slice(2, None)
+        side = np.maximum(jump[tuple(lead)], jump[tuple(tail)])
+        low = (jump[tuple(mid)] > np.maximum(LOW * near[tuple(mid)], 0.12)) & (jump[tuple(mid)] > 4 * side)
+        inner = [slice(None)] * 2
+        inner[a] = slice(1, -2)
+        e[tuple(inner)] |= low
     return e
 
 
