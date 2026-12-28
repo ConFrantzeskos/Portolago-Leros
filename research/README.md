@@ -9,6 +9,12 @@ For everyone who searches: the builder, Codex, Antigravity and any helper. Four 
 | **A reading**: a point, a figure, a quotation | `film/site/review/survey/*.csv` for points, `film/site/review/evidence/*.md` for text | The identifier stands beside every reading, with page, frame or sheet |
 | **What we conclude** | `pipeline/vision/canon/*.toml` | Its grade, its margin and its sources. [verified.md](../pipeline/vision/standards/verified.md) decides what counts as a second witness |
 
+## Working from a question
+
+For an overview see the [first review of the shore, market and shops](review-01.md), [comparison of the 1996 and 2003 plates](../film/site/review/evidence/mangione-codex.md), [research method](method.md), [unresolved leads](leads.md) and [instructions for the reading tool](guide.md).
+
+**Blind readers stop here.** Ask for only the neutral question and the authorised raw item. Use `python3 -B research/review.py blind Q01` for the question alone. Submit your reading before opening any notes or comparisons.
+
 ## Before you search
 
 1. `python3 research/catalogue.py find hospital 1936` looks through every record of every desk.
