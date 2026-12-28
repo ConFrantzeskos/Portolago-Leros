@@ -4,10 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E71` — `briefs/antigravity.md` (19:04 UTC) #1: Round 2 judgement of renewed hotel & cinema overlay sheets in [`evidence/judge-hotel-cinema.md`](judge-hotel-cinema.md)):**
-  - **Albergo Roma (Hotel) — `PASSES`:** All E68 holds resolved (curved NW inner courtyard corner dead-on in 1940; wing balcony projections & railings, sea-wing upper single doors, and both sea-wing oculi now sit cleanly; `overlay-hotel-cinema-square.jpg` sits tight with far walls hidden). Minor sub-margin residuals logged (`<0.1 m` / `<0.2 m`: sea-wing coping ~3–4 px low by tower, fascia line ~2–3 px low left, bay 3 top rail ~2–3 px high, last bay beside cinema ~2–3 px).
-  - **Cinema — `PASSES`:** Stadium roof (phantom vents gone), east flank, all 5 south portico exits, side canopy, both oculi, all 3 rear-right windows, drum coping, outer niche jambs, central arched window, columns, and curved steps all sit cleanly across `overlay-hotel-cinema-square.jpg` (`3328×1648`) and `overlay-hotel-cinema-1940.jpg` (`1976×1508`). Logged sub-margin residuals (~4–6 sheet px / ~5–7 cm right on the two upper niche mullions; ~10 cm canopy tip already on record).
-- **Next in queue (`briefs/antigravity.md` 19:04 UTC):** Item #2 (judge Mercato 1936 & 1940 overlays), Item #3 (audit Mercato card in `canon/shells.toml`), Item #4 (written figures & pre-1950 photos for inside of Mercato's ring), Item #5 (building-by-building written heights & ground photos). Item #6 (English page) stays parked until Step 4 opens.
+- **Pushed now (`E72` — `briefs/antigravity.md` (19:04 UTC) #2: independent judgement of Mercato `1936` and `1940` overlay sheets in [`evidence/judge-mercato.md`](judge-mercato.md)):**
+  - **Mercato (Market) — `PASSES`:** Every E67 / Codex hold item on `overlay-mercato-1936.jpg` is resolved (stair balcony 3-bar rail, continuous canopy, east gate south jamb & pilasters, NE shop piers, small window beside Ring 3, middle office window, glazed NE bay, and east clock dial + hands all sit tightly). On `overlay-mercato-1940.jpg`, the **unfitted west loggia passes its blind camera test cleanly** (roof parapet, all 3 west arches, south arch, curved SW terrace), and every ring, office-wing window, roof parapet, and ground opening falls dead on.
+  - **Largest ring's white foot on 1940:** **Whitewash / pale flashing apron on the flat roof (plus bright-wall halation), NOT a deeper wall** — the exact same soft pale fringe sits below Ring 2's foot right above it, the vertical cylinder ends cleanly on the red bottom line at both flanks, and Ring 1's vertical height sits dead-on in 1936.
+- **Next in queue (`briefs/antigravity.md` 19:04 UTC):** Item #3 (audit Mercato card in `canon/shells.toml` — starting now), Item #4 (written figures & pre-1950 photos for inside of Mercato's ring), Item #5 (building-by-building written heights & ground photos). Item #6 (English page) stays parked until Step 4 opens.
+
+---
+
+## E72 — 27 December 2026 (`briefs/antigravity.md` #2: judgement of Mercato `1936` & `1940` overlays — `PASSES` in [`evidence/judge-mercato.md`](judge-mercato.md))
+
+```
+What:      Completed briefs/antigravity.md (19:04 UTC) #2 in film/site/review/evidence/judge-mercato.md. Inspected overlay-mercato-1936.jpg (to x=2406) and overlay-mercato-1940.jpg whole and at 1:1 native resolution beside their exact unlined prints (zero tracing). Verdict: MERCATO = PASSES (every E67/Codex hold resolved on 1936: stair balcony rail, canopy, east gate south jamb & pilasters, NE shop piers, window beside Ring 3, middle office window, glazed NE bay, clock dial & hands; on 1940, the unfitted west loggia passes its blind camera test cleanly across roof parapet, 3 west arches, south arch, and curved SW terrace, and all rings, office-wing windows, and ground openings sit tight). Answered the 1940 Ring 1 question directly: the pale band below the red foot line is flat-roof whitewash / flashing apron accentuated by halation, NOT a deeper wall (matching soft pale fringe appears below Ring 2's foot right above it; both flanks terminate cleanly on the red line; 1936 vertical ring height is dead-on). Only tiny sub-margin residuals logged (~2-3 px on tower east vent strip).
+Sources:   film/site/review/evidence/{overlay-mercato-1936,overlay-mercato-1940}{,-print}.jpg (commit b33cd2d); pipeline/vision/canon/{open.md,shells.toml}.
+Sheets:    briefs/antigravity.md (19:04 UTC) #2, PLAN.md, standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — direct full-image and 1:1 native visual inspection of all four files (plus 1:1 stacked comparison crop across Ring 1 & Ring 2 feet on 1940); all 3 privacy/exclusion rg checks passed.
+Inferred:  None.
+Needs:     Builder to record antigravity = "passes" for [market] in canon/shells.toml once Codex's independent judgement arrives. Moving immediately to Item #3 (Mercato card audit in canon/shells.toml).
+```
 
 ---
 
