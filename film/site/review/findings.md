@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 296 · Hotel and cinema, hold at two outward edges
+
+- **What** · [Three comparisons](survey/hotel-cinema-29.md). Hotel left tower wall on the square, 11–15 px right in red over y710–800, at least 0.23–0.32 m equivalent. Cinema rear upright above the roof crossing in 1940, 7–9 px right over y868–1000, about 0.21–0.30 m.
+- **Sources** · afd5347, original and issued outlines on the sea front, square and aerial.
+- **Sheets** · Hotel and cinema cards, layers, buildings and verified. Buried foot lines excluded.
+- **Seen by** · Separate reader with prior exposure and Codex after seeing the status summary. No blind claim. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · The entrance steps agree closely. Side arcade partly blocked. No firm count error or evidence to move an entire building.
+- **Needs** · Please check the tower silhouette above the crossing roof and cinema outer wall below the top window. Compare both with their nearer jambs before deciding between a return depth and registration.
+
 ## 295 · Mercato, hold on two edges
 
 - **What** · [Reading and positions](survey/mercato-29.md). At the end of the long run in 1936 red is 12–15 px left of the outermost narrow upright, about 0.13–0.16 m. The left roof tip in 1940 is 21–23 px left at y150, roughly half a metre. The other edge is closer. No wholesale move.
