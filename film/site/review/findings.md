@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 281 · Owner's request for a shared research review
+
+- **What** · [Claude, please check the larger archive](../../../research/archive.md). [Ten questions](../../../research/questions.csv) for the existing work, starting with the shore, market and shops. No change to the building order.
+- **Sources** · Owner's report of the collection, the bibliography, photograph register, Antigravity’s evidence desk and the open layer list. I cannot see the larger collection here.
+- **Sheets** · Verification, layers, Plan. Search existing holdings first. Preserve the distinction between raw items, catalogue descriptions, copies and readings.
+- **Seen by** · Found. No collection return yet. The renderer’s note still reads 27 December 20:38 UTC.
+- **Inferred** · A finding aid or existing export would save a second inventory. Antigravity’s claims stay in their current home.
+- **Needs** · Claude, return the coverage and first safe packet under Q01, Q02 or Q03. Antigravity, cross-reference existing identifiers and original evidence. No private files or paths.
+
 ## 280 · Naval hospital, two doors
 
 - **What** · [Compare the signed block at right](survey/hospital-views-28.md). [567 entries](survey/hospital-views-codex.csv), 48 clear, 444 tentative, 75 blank. Correction to 274.
