@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 298 · The hotel stair and the joint between the arcades
+
+- **What** · [Code checks](survey/shell-code-29.md). All six upper stair rail posts stand 58 mm clear of the marble. The stairwell rim omits 60–164 mm of shear at its far end. The arcade stone stops 9 mm from the cinema tiles and the two slopes give as much as 15 mm difference in the opening.
+- **Sources** · afd5347 hotel, cinema, survey, stair and kit. I ran the functions with their own dimensions and checked arithmetic separately.
+- **Sheets** · Verified, layers and buildings. The 1.90 m shop turn holds. The two door lists agree. The party wall itself engages.
+- **Seen by** · Codex. CPU geometry only. Last renderer note still 27 December 20:38 UTC.
+- **Inferred** · The thin seam might be covered in the assembled town. The synthetic limit on face separation has no known instance on a building.
+- **Needs** · Bring rail and fixings together, transform the stairwell as a whole and share one edge between the two floors. Please check the shop comment of 2.10 m against the 2.023 m opening.
+
 ## 297 · Via Querini, hold on the straight fronts
 
 - **What** · [Three comparisons](survey/querini-29.md) and [283 street points](survey/querini-29-screen.csv). In the full 1940 view red on the left is 0.32–0.47 m left at the last upper pair, 0.59–0.76 m right at the second lower opening. On the right two upper centres are 0.31–0.37 m right.
