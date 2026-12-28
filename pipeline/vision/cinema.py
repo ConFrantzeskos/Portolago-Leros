@@ -46,10 +46,10 @@ import bpy
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
-from shapely.ops import unary_union
+from shapely.ops import transform, unary_union
 
 import arredi
-from kit import Body, Path, arch, casement, disc, pieces, rect, triangles
+from kit import Body, Path, arch, casement, disc, light, pieces, rect, triangles
 import materials as M
 import rooms
 import canon
@@ -75,12 +75,13 @@ X0, X1, YN = -15.98, 0.10, -4.89         # street side, portico side and back
 CX, CY, R = -7.94, 32.0, 8.04            # the drum
 T = 0.60                                 # wall, from the plan
 TOP, CAP = 11.46, 11.80                  # wall head and top of the coping
-PL = 0.65                                # plinth
+PL = 0.625                               # plinth: its top at 0.61 on the print of 1938, at 0.64 on the photograph after the raids
 LAND = 0.60                              # landing and foyer, five risers of 12 cm
 SIDE = CY - YN
 S0 = SIDE + R * pi / 2                   # the middle of the front, measured along the outside
 UP = 4.40                                # upper foyer (inferred)
 PX, PY, PTOP = out(11.61), deep(7.62), over(4.41)         # outer faces and top of the portico
+FOOT = -0.55                             # the foot of every wall, below the lowest pavement
 PARTY = 4.94
 STAGE, PROS, REAR = 1.05, 11.0, 29.45     # stage floor (inferred), face of the proscenium and rear wall of the hall, from the plan
 DOOR_Y, DOOR_R = 29.80, 6.70             # centre and radius of the wall with the doors, from the plan and two photographs
@@ -93,6 +94,7 @@ COURT = tuple((deep(s), 1.66) for s in (13.25, 15.84, 18.35, 20.87, 23.45))  # f
 HIGH = tuple(deep(s) for s in (15.70, 20.69, 25.69))    # windows over the portico, from a photograph of today and the survey
 SILL, LIGHT, TALL = 4.86, 1.46, 2.06     # their sill, width and height
 EXITS = deep(12.28), deep(24.05)         # the five exits to the street, the first and last edge
+RIB = 0.40                               # the ribs between them
 FIELD = (7.62, 29.20, 9.60, 0.075)       # the pale field on each long side: from, to, its top, and how far it lies back. The rim round it today is later
 ROUND = ((32.13, 3.48), (32.13, 7.62))   # the two round windows to the street, 1.40 m across
 ROOMS = ((38.33, 40.09), ((1.90, 3.17), (4.88, 6.10), (7.65, 8.87)))   # the dressing rooms' windows to the street
@@ -137,6 +139,18 @@ SHOTS = [
 
 
 # Small tools ----------------------------------------------------------------
+
+def exits():
+    """The five exits to the street, one list for the wall outside and the lining inside: the middle of each and its clear width."""
+    clear = (abs(EXITS[1] - EXITS[0]) - 4 * RIB) / 5
+    return [EXITS[0] + (clear / 2 + k * (clear + RIB)) * (1 if EXITS[1] > EXITS[0] else -1) for k in range(5)], clear
+
+
+def pavement_at(e, n):
+    """The portico's floor in measured metres. It runs on from the hotel's arcade without a step, as the first plan draws the two, and climbs 16 cm to
+    its front, whose foot shows at the left edge of the photograph of 1944-49."""
+    return -0.284 + 0.164 * min(max((n + 3.32) / 25.32, 0.0), 1.0)
+
 
 def front(a):
     """Distance along the outside at an angle from the middle of the front. Positive angles turn towards the hotel."""
@@ -406,7 +420,7 @@ def canopy(trim, b, path):
         # The pipe that drains the canopy runs down to the pavement, as the photograph taken after the raids shows.
         s = front(side * 0.704)
         p = path.map(s, 0, 0.095)
-        trim.tube([(p.x, p.y, 0.0), (p.x, p.y, z0)], 0.045, "wall", 14)
+        trim.tube([(p.x, p.y, -0.30), (p.x, p.y, z0)], 0.045, "wall", 14)
         for z in (0.95, 2.4, 3.9):
             trim.tube([(p.x, p.y, z), (p.x, p.y, z + 0.035)], 0.051, "wall", 14)
             q = path.map(s, 0, -0.02)
@@ -442,7 +456,7 @@ def porch(trim, walls, wood, panes, floors, path):
         jamb += [(half - 0.02 - 0.075 * sin(pi * k / 8), -0.90 - 0.12 * cos(pi * k / 8)) for k in range(1, 8)] + [(half - 0.02, -0.78), (half + 0.035, -0.76), (half + 0.035, -0.70), (half, -0.68)]
         post(trim, path, S0, jamb, 0.30, 3.50, "trim", side)
         post(trim, path, S0, [(half - 0.012, -0.62), (half - 0.012, 0.05)] + [(half + 0.0765 - 0.0885 * cos(pi * k / 8), 0.05 + 0.08 * sin(pi * k / 8)) for k in range(1, 8)] +
-             [(half + 0.165, 0.05), (half + 0.165, -0.02), (half + 0.12, -0.02), (half + 0.12, -0.62)], 0.0, 0.62, "trim", side)
+             [(half + 0.165, 0.05), (half + 0.165, -0.02), (half + 0.12, -0.02), (half + 0.12, -0.62)], -0.40, 0.62, "trim", side)
         # The nose of each pier is a half circle and its sides run straight back.
         a = side * 0.170
         ux, uy = sin(a), cos(a)
@@ -453,8 +467,9 @@ def porch(trim, walls, wood, panes, floors, path):
         trim.slab(ring(0.022), 0.40, 0.735, "trim")
         for lo, hi in ((0.735, 1.62), (1.622, 2.46), (2.462, head + 0.02)):
             trim.slab(ring(0.0), lo, hi, "trim")
-    # Treads: one inside the opening, on which the piers stand, and three outside whose ends run straight back to the drum. The ends come from the square's print
-    # and from the photograph taken after the raids, the risers from the survey of 1994.
+    # Treads: one inside the opening, on which the piers stand, and three outside whose ends run straight back to the drum. The survey of 1994 draws the
+    # three as parallel curves, each turning back to the drum on a wider corner than the one above it. Their half widths are the mean of that survey (4.14, 4.46, 4.81) and
+    # the square's print of 1938 (4.22, 4.57, 4.84). On the photograph of 2012 the lowest one's end is under the pavement, which has risen there. The risers come from the survey of 1994. The pavement lies 7 cm lower than the sheet's zero here, so the first step is the tallest.
     def tread(r, top, chord=0.0, turn=0.12):
         w = (half - 0.004) / R
         near = min(r, R - 0.01)
@@ -462,14 +477,14 @@ def porch(trim, walls, wood, panes, floors, path):
         if chord:
             apron = Point(CX, CY).buffer(r, 120).intersection(box(CX - chord, CY + 2, CX + chord, CY + 20)).buffer(-turn, 12).buffer(turn, 12)
             shape = unary_union([shape.buffer(0.02), apron.difference(Point(CX, CY).buffer(R - 0.03, 120))])
-        floors.slab(shape.buffer(-0.025), -0.10, top - 0.035, "marble")
+        floors.slab(shape.buffer(-0.025), -0.40, top - 0.035, "marble")
         floors.slab(shape, top - 0.0349, top, "marble")
     floors.slab(landing().buffer(-0.022), -0.10, LAND - 0.035, "marble")
     floors.slab(landing(), LAND - 0.0349, LAND, "marble")
     tread(7.72 / K, 0.48, 3.47 / K, 0.02)
-    tread(8.04 / K, 0.36, 4.02 / K)
-    tread(8.36 / K, 0.24, 4.31 / K)
-    tread(8.66 / K, 0.12, 4.58 / K)
+    tread(8.04 / K, 0.36, 4.18 / K, 0.20 / K)
+    tread(8.36 / K, 0.24, 4.51 / K, 0.50 / K)
+    tread(8.66 / K, 0.12, 4.82 / K, 0.82 / K)
     walls.slab(landing(0.1, 7.62), 3.44, 3.56, "soffit")
     # White side walls that sweep round to the doors.
     for side in (1, -1):
@@ -491,16 +506,16 @@ def porch(trim, walls, wood, panes, floors, path):
     lo, hi, wide = LAND, 3.20, 1.74
     doors = [mid - 0.30 - wide / 2, mid + 0.30 + wide / 2]
     walls.wall(back, 0.30, LAND - 0.05, 4.05, [rect(s, lo - 0.1, wide, hi - lo + 0.1) for s in doors], face="white", back="hall", reveal="trim", step=2.0)
-    post(trim, back, mid, [(-0.30, -0.12), (-0.30, 0.0)] + [(-0.24 * cos(pi * k / 16), 0.24 * sin(pi * k / 16)) for k in range(17)] + [(0.30, 0.0), (0.30, -0.12)], LAND, hi, "trim")
+    post(trim, back, mid, [(-0.303, -0.12), (-0.303, 0.004)] + [(-0.24 * cos(pi * k / 16), 0.004 + 0.24 * sin(pi * k / 16)) for k in range(17)] + [(0.303, 0.004), (0.303, -0.12)], LAND, hi, "trim")
     post(trim, back, mid, [(-0.27, 0.0)] + [(-0.27 * cos(pi * k / 16), 0.27 * sin(pi * k / 16)) for k in range(17)], LAND, LAND + 0.13, "trim")
     post(trim, back, mid, [(-0.30, -0.302), (-0.30, -0.18), (0.30, -0.18), (0.30, -0.302)] + [(0.27 * cos(pi * k / 16), -0.302 - 0.27 * sin(pi * k / 16)) for k in range(17)], LAND, 4.03, "inside")
     outer = 0.30 + wide
-    pier = [(outer, -0.12), (outer, 0.05)] + [(outer + 0.10 - 0.10 * cos(pi / 2 * k / 6), 0.05 + 0.10 * sin(pi / 2 * k / 6)) for k in range(1, 7)] + \
+    pier = [(outer - 0.003, -0.12), (outer - 0.003, 0.05)] + [(outer + 0.10 - 0.10 * cos(pi / 2 * k / 6), 0.05 + 0.10 * sin(pi / 2 * k / 6)) for k in range(1, 7)] + \
            [(outer + 0.27, 0.15), (outer + 0.27, 0.07), (outer + 0.30, 0.07)] + [(outer + 0.38 - 0.08 * cos(pi * k / 8), 0.07 + 0.07 * sin(pi * k / 8)) for k in range(1, 8)] + [(outer + 0.46, 0.07), (outer + 0.46, 0.0)]
     for side in (1, -1):
         post(trim, back, mid, pier, LAND, 3.45, "trim", side)
         post(trim, back, mid, [(outer - 0.008, -0.10), (outer - 0.008, 0.165), (outer + 0.48, 0.165), (outer + 0.48, 0.0)], LAND, LAND + 0.13, "trim", side)
-    trim.profile(back, [(-0.12, hi), (0.04, hi)] + [(0.04 + 0.085 * sin(pi * k / 8), hi + 0.085 - 0.085 * cos(pi * k / 8)) for k in range(1, 8)] + [(0.04, hi + 0.17), (-0.12, hi + 0.17)], "trim", mid - outer, mid + outer, step=1.5)
+    trim.profile(back, [(-0.12, hi - 0.003), (0.04, hi - 0.003)] + [(0.04 + 0.085 * sin(pi * k / 8), hi + 0.085 - 0.085 * cos(pi * k / 8)) for k in range(1, 8)] + [(0.04, hi + 0.17), (-0.12, hi + 0.17)], "trim", mid - outer, mid + outer, step=1.5)
     for s in doors:
         entrance_door(wood, panes, back, s, lo + 0.012, wide, hi - lo - 0.012)
     for x in (-2.0, 0, 2.0):
@@ -584,22 +599,21 @@ def sides(trim, walls, wood, panes, path):
             drape(walls, (p.x, p.y), (q.x, q.y), SILL + 0.02, SILL + TALL - 0.02, "drape", 4, 0.03, int(y))
     for y, wide in COURT:
         s = west(y)
-        line = frame_line(s, 0.10, wide, 2.62)[:4]
+        line = [(u, z if z > 1 else -0.26) for u, z in frame_line(s, 0.10, wide, 2.62)[:4]]
         mould(trim, path, line, roll(0.0, 0.14, 0.06, -0.06, -0.05), "trim")
         exit_door(wood, path, s, 0.10, wide, 2.62, -0.24)
-        trim.block(path, s - 0.80, s + 0.80, 0.0, 0.10, 0.02, -0.40, "marble")
+        trim.block(path, s - 0.80, s + 0.80, FOOT, 0.10, 0.02, -0.40, "marble")
     # Five exits to the street under one frame, with round-nosed ribs.
-    n, (y0, y1) = 5, EXITS
-    a, c = east(y0), east(y1)
-    mould(trim, path, [(a, 0.0), (a, 2.85), (c, 2.85), (c, 0.0)], roll(0.0, 0.16, 0.07, -0.06, -0.05), "trim")
-    rib, clear = 0.40, (c - a - 4 * 0.40) / 5
-    for k in range(n):
-        s = a + clear / 2 + k * (clear + rib)
+    middles, clear = exits()
+    a, c = sorted(east(y) for y in EXITS)
+    mould(trim, path, [(a, -0.10), (a, 2.85), (c, 2.85), (c, -0.10)], roll(0.0, 0.16, 0.07, -0.06, -0.05), "trim")
+    rib = RIB
+    for k, s in enumerate(sorted(east(y) for y in middles)):
         exit_door(wood, path, s, 0.13, clear, 2.70, -0.27)
-        trim.block(path, s - clear / 2, s + clear / 2, 0.0, 0.13, -0.02, -0.40, "marble")
-        if k < n - 1:
+        trim.block(path, s - clear / 2, s + clear / 2, -0.20, 0.13, -0.02, -0.40, "marble")
+        if k < 4:
             u = s + clear / 2 + rib / 2
-            post(trim, path, u, [(-rib / 2, -0.40), (-rib / 2, -0.17)] + [(-rib / 2 * cos(pi * j / 12), -0.17 + 0.15 * sin(pi * j / 12)) for j in range(1, 12)] + [(rib / 2, -0.17), (rib / 2, -0.40)], 0.0, 2.855, "trim")
+            post(trim, path, u, [(-rib / 2, -0.40), (-rib / 2, -0.17)] + [(-rib / 2 * cos(pi * j / 12), -0.17 + 0.15 * sin(pi * j / 12)) for j in range(1, 12)] + [(rib / 2, -0.17), (rib / 2, -0.40)], -0.20, 2.855, "trim")
     a, c = east(deep(9.62)), east(deep(26.58))
     z0, z1, reach = over(4.12), over(4.34), 1.35 / K
     trim.profile(path, [(-0.06, z0), (reach - 0.07, z0), (reach - 0.07, z0 + 0.014), (reach - 0.05, z0 + 0.014), (reach - 0.05, z0), (reach - 0.012, z0), (reach, z0 + 0.012),
@@ -660,24 +674,32 @@ def back_door():
 def portico(group):
     """The arcade towards the square, destroyed in the war and rebuilt here from the plan and the photographs."""
     b, t, f = Body("Lost • Side portico", group, 0.010), Body("Lost • Side portico stone", group, 0.004), Body("Lost • Side portico floor and roof", group)
+    # In measured metres, let down on to the pavement by build(). The plinth, the front opening and its head are read from the photograph of 1944-49.
+    laid, feet, stairs = Body("Lost • Side portico floor", group, 0.003), Body("Lost • Side portico feet", group, 0.012), Body("Lost • Side portico steps", group, 0.006)
+    lie = lambda shape: transform(lambda x, y: survey.cinema(x, y, 0.0)[:2], shape)
     line = Path.poly([(PX, PARTY + 0.004), (PX, PY), (X1 - 0.01, PY)])
     at = lambda y: y - PARTY - 0.004
     n = line.at[1]
     bays = [(deep(c), deep(a)) for a, c in ((28.77, 32.60), (23.67, 27.73), (18.68, 22.66), (13.73, 17.72), (8.81, 12.73))]
-    head = over(3.24)
-    holes = [box(at(a), -1, at(c), head) for a, c in bays] + [box(n + PX - out(10.50), -1, n + PX - out(8.10), head)]
-    b.wall(line, 0.64, 0.0, PTOP - 0.20, holes, face="white", back="white", reveal="white", ends=(0, 0))
+    head = over(3.30)
+    holes = [box(at(a), -1, at(c), head) for a, c in bays] + [box(n + PX - out(10.31), -1, n + PX - out(8.11), head)]
+    b.wall(line, 0.64, FOOT, PTOP - 0.20, holes, face="white", back="white", reveal="white", ends=(0, 0))
     edge = [(-0.018, -0.66), (-0.018, 0.0)] + [(0.05 - 0.068 * cos(pi * k / 8), 0.055 * sin(pi * k / 8)) for k in range(1, 9)] + [(0.118, -0.02), (-0.004, -0.02), (-0.004, -0.66)]
     for h in holes:
         x0, _, x1, _ = h.bounds
-        mould(t, line, [(x0, 0.22), (x0, head), (x1, head), (x1, 0.22)], edge, "trim")
+        z0, z1 = (pavement_at(*survey.cinema(*line.map(x, 0, 0))[:2]) + 0.32 for x in (x0, x1))
+        mould(t, line, [(x0, z0), (x0, head), (x1, head), (x1, z1)], edge, "trim")
     # Stone feet, one to each pier.
     solid = box(0, 0, line.length, 1).difference(unary_union(holes))
     for q in getattr(solid, "geoms", [solid]):
         x0, _, x1, _ = q.bounds
         lo = x0 - (0.03 if x0 > 0.1 else 0)
         hi = x1 + (0.03 if x1 < line.length - 0.1 else 0)
-        t.block(line, lo, hi, 0.0, 0.24, 0.035, -0.675, "trim")
+        s = [lo] + [n] * (lo < n < hi) + [hi]
+        plan = [Polygon([tuple(line.map(a, 0, d))[:2] for a, d in ((u, 0.0), (v, 0.0), (v, -0.64), (u, -0.64))]) for u, v in zip(s, s[1:])]
+        if len(plan) > 1:
+            plan.append(box(PX - 0.64, PY - 0.64, PX, PY))
+        feet.slab(lie(unary_union(plan)).buffer(0.09, join_style=2).intersection(lie(box(X1 + 0.01, PARTY + 0.004, PX + 1, PY + 1))), FOOT, 0.34, "trim")
     c = PTOP - 0.10
     t.profile(line, [(-0.66, PTOP - 0.20), (0.02, PTOP - 0.20)] + [(0.02 + 0.10 * sin(pi * k / 10), c - 0.10 * cos(pi * k / 10)) for k in range(1, 10)] + [(0.02, PTOP), (-0.66, PTOP)], "trim")
     inner = box(X1, PARTY + 0.004, PX - 0.64, PY - 0.64)
@@ -685,16 +707,25 @@ def portico(group):
     f.slab(inner.buffer(0.01, join_style=2), 3.90, 4.02, "roof", side="roof")
     for y in [(bays[k][1] + bays[k + 1][0]) / 2 for k in range(4)]:
         b.cube(X1 + 0.002, y - 0.16, 3.10, PX - 0.63, y + 0.16, 3.36, "white")
-    # Tiles inside a stone margin, and the step up from the square.
-    f.slab(box(X1, PARTY + 0.004, PX - 0.02, PY - 0.02), -0.05, 0.034, "tile")
-    for x0, y0, x1, y1 in ((PX - 0.68, PARTY + 0.004, PX + 0.04, PY + 0.04), (X1, PY - 0.68, PX - 0.68, PY + 0.04), (X1, PARTY + 0.004, X1 + 0.26, PY - 0.68)):
-        f.slab(box(x0, y0, x1, y1), -0.05, 0.040, "marble")
+    # Tiles inside a stone margin, level with the pavement outside.
+    floor, margin = box(X1, PARTY + 0.004, PX - 0.02, PY - 0.02), box(X1 + 0.26, PARTY - 1, PX - 0.68, PY - 0.68)
+    laid.slab(lie(floor.intersection(margin)), -0.25, 0.0, "tile")
+    laid.slab(lie(floor.difference(margin)), -0.25, 0.0, "marble")
+    # The hall lies higher. Two steps lead up to the sill of each exit: inferred.
+    e = survey.cinema(X1, 0, 0)[0]
+    for y, wide in COURT:
+        n = survey.along(y, survey.DEPTH)
+        g = pavement_at(e, n)
+        for k in (1, 2):
+            steps = box(e - 0.02, n - 0.80 - 0.10 * (3 - k), e + 0.30 * (3 - k), n + 0.80 + 0.10 * (3 - k))
+            f_ = g + (0.0985 - g) * k / 3
+            stairs.slab(steps, FOOT + 0.05, f_, "marble")
     for a, c in bays:
         x, y = (X1 + PX - 0.64) / 2, (a + c) / 2
         t.tube([(x, y, 3.34), (x, y, 3.05)], 0.008, "brass", 8)
         t.turned(x, y, [(0.05, 3.06), (0.055, 3.03), (0.03, 3.0)], "brass", 20)
         globe(t, x, y, 2.90, 0.13, "opal")
-    return [b, t, f]
+    return [b, t, f], [laid, feet, stairs]
 
 
 def roof(group):
@@ -1020,12 +1051,12 @@ def auditorium(b, wood, floors, seats):
     """Stalls in four blocks as the plan draws them, with the balcony over the rear two."""
     x0, x1, wide = X0 + T, X1 - T, X1 - X0 - 2 * T
     rnd = random.Random(17)
-    street, court = [EXITS[0] + (EXITS[1] - EXITS[0]) * (k + 0.5) / 5 for k in range(5)], [y for y, _ in COURT]
+    (street, clear), court = exits(), [y for y, _ in COURT]
     for side, wy in ((1, court), (-1, street)):
         x = x1 if side > 0 else x0
         line = Path.poly([(x, PROS), (x, REAR)] if side < 0 else [(x, REAR), (x, PROS)])
         at = (lambda y: y - PROS) if side < 0 else (lambda y: REAR - y)
-        wd, hd = (1.62, 2.62) if side > 0 else (2.16, 2.85)
+        wd, hd = (COURT[0][1] - 0.04, 2.62) if side > 0 else (clear, 2.85)
         gaps = [rect(at(y), -0.2, wd, hd + 0.3) for y in wy]
         up = [rect(at(y), SILL, LIGHT, TALL) for y in HIGH] if side > 0 else []
         b.panel(line, box(0, -0.4, line.length, 10.3).difference(unary_union(gaps + up)), 0.012, 0.0, "hall", "hall", "trim", "hall")
@@ -1241,7 +1272,7 @@ def build(key="cinema"):
     seats = Body("Seats", group)
 
     path = Path(("line", (X1, YN), (X1, CY)), ("arc", (CX, CY), R, 0, 180), ("line", (X0, CY), (X0, YN)), ("line", (X0, YN), (X1, YN)), closed=True)
-    whole = box(0, -0.30, path.length, TOP)
+    whole = box(0, FOOT, path.length, TOP)
     holes = [box(S0 - 2.04, 4.50, S0 + 2.04, 10.58), box(S0 - HALF - 0.12, -1, S0 + HALF + 0.12, 3.36)]
     holes += [rect(s, *GRILLE) for s in (front(1.384), front(-1.384), east(31.05))]
     holes += [rect(west(y), SILL, LIGHT, TALL) for y in HIGH] + [rect(west(y), -1, wide, 3.72) for y, wide in COURT]
@@ -1259,8 +1290,8 @@ def build(key="cinema"):
                        [rect(west(y), -1, wide + 0.28, 3) for y, wide in COURT] + [box(-1, -1, west(PARTY), 2)])
     for q in getattr(box(0, 0, path.length, PL).difference(gaps), "geoms", []):
         a, _, c, _ = q.bounds
-        trim.profile(path, [(-0.06, -0.10), (0.045, -0.10), (0.045, PL - 0.05), (-0.06, PL - 0.05)], "plinth", a, c, step=1.5)
-        trim.profile(path, [(-0.06, PL - 0.05), (0.055, PL - 0.05), (0.055, PL - 0.02), (0.0, PL + 0.012), (-0.06, PL + 0.012)], "trim", a, c, step=1.5)
+        trim.profile(path, [(-0.06, FOOT), (0.045, FOOT), (0.045, PL - 0.08), (-0.06, PL - 0.08)], "plinth", a, c, step=1.5)
+        trim.profile(path, [(-0.06, PL - 0.08), (0.055, PL - 0.08), (0.055, PL - 0.04), (0.0, PL), (-0.06, PL)], "trim", a, c, step=1.5)
     c, r = 11.645, 0.155
     trim.profile(path, [(-T - 0.05, TOP), (0.055, TOP), (0.055, TOP + 0.03), (0.06, TOP + 0.03)] + [(0.06 + r * sin(pi * k / 12), c - r * cos(pi * k / 12)) for k in range(1, 12)] +
                  [(0.06, CAP), (-T - 0.05, CAP)], "coping", step=1.5)
@@ -1272,7 +1303,20 @@ def build(key="cinema"):
     foyer(inner, wood, floors, panes)
     auditorium(inner, wood, floors, seats)
     stage(inner, wood, floors)
-    extra = portico(group) + roof(group) + [pavement(group)]
+    side, (laid, feet, stairs) = portico(group)
+    extra = side + roof(group) + [pavement(group)]
     objects = [b.make(mats) for b in [walls, trim, wood, panes, floors, inner, seats] + extra]
+    # The footway in the check pictures follows the measured ground, as the town's does.
+    level = canon.place("cinema")["level"]
+    for v in objects[-1].data.vertices:
+        v.co.z += survey.back(float(canon.pavement(*canon.on_grid("cinema", [survey.cinema(v.co.x, v.co.y, 0)[:2]])[0])) - level, survey.RISE)
+    for b in (laid, feet, stairs):
+        o = b.make(mats)
+        o["surveyed"] = True
+        if b is not stairs:
+            for v in o.data.vertices:
+                v.co.z += pavement_at(v.co.x, v.co.y)
+            light(o.data)
+        objects.append(o)
     arredi.cinema(group, LAND, CX, CY, [(case(side), CASE_Z + 0.56) for side in (1, -1)])
     return group, mats, objects

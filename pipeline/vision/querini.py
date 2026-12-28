@@ -127,11 +127,11 @@ OUTLINE = {
     "terrace-4": [(2819.00, -3869.10), (2820.03, -3870.94), (2835.30, -3870.00), (2835.20, -3867.95), (2834.85, -3861.81), (2818.94, -3862.90)],
     "east": [(2843.21, -3891.54), (2854.38, -3894.39), (2859.95, -3872.9), *bend(NE_CURVE), (2844.4, -3861.3), (2834.85, -3861.81), (2835.2, -3867.95), (2843.0, -3867.6), (2850.91, -3867.05), *bend([(2852.29, -3867.45), (2853.25, -3868.14), (2854.07, -3869.42), (2853.92, -3871.06)]), (2851.61, -3877.06), (2849.85, -3882.93), (2846.1, -3882.1), (2842.8, -3881.72), (2840.9, -3888.55), (2843.71, -3889.27)],
     # island block
-    "island-west": [(2782.86, -3854.37), (2792.11, -3853.77), (2791.81, -3846.55), (2790.32, -3847.18), (2788.53, -3847.38), *bend([(2786.62, -3847.36), (2785.26, -3847.02), (2784.50, -3846.32), (2783.95, -3845.33), (2783.91, -3844.38), (2784.56, -3843.68)]), (2787.84, -3843.11), (2786.55, -3837.25), (2774.86, -3838.48), (2777.82, -3850.98)],
+    "island-west": [(2782.86, -3854.37), (2792.11, -3853.77), (2791.81, -3846.55), (2790.32, -3847.18), (2788.53, -3847.38), *bend([(2786.62, -3847.36), (2785.26, -3847.02), (2784.50, -3846.32), (2783.95, -3845.33), (2783.91, -3844.38), (2784.56, -3843.68)], 0.25), (2787.84, -3843.11), (2786.55, -3837.25), (2774.86, -3838.48), (2777.82, -3850.98)],
     "island-link": [(2792.10, -3853.77), (2804.68, -3852.97), (2804.40, -3845.44), (2791.80, -3846.40)],
     "island-east": [(2808.43, -3852.55), (2821.92, -3851.88), (2820.93, -3839.00), (2815.90, -3839.38), (2815.70, -3836.70), (2802.85, -3838.60), (2804.15, -3844.20), (2814.10, -3844.00), (2813.85, -3845.00), (2811.80, -3846.35), (2808.20, -3846.65)],
     "island-annexe": [(2829.45, -3851.50), (2831.45, -3851.35), (2831.79, -3846.67), (2829.79, -3846.82)],
-    "island-turret": [(2835.25, -3851.05), (2846.46, -3850.25), *bend([(2852.18, -3842.05), (2851.48, -3840.46), (2850.72, -3838.91), (2849.90, -3837.39), (2849.03, -3835.90), (2848.11, -3834.45), (2847.13, -3833.03), (2846.09, -3831.65), (2845.15, -3830.50)], 0.6), (2838.40, -3834.55), (2840.30, -3839.60), (2836.05, -3840.95)],
+    "island-turret": [(2835.25, -3851.05), (2846.46, -3850.25), *bend([(2852.18, -3842.05), (2851.48, -3840.46), (2850.72, -3838.91), (2849.90, -3837.39), (2849.03, -3835.90), (2848.11, -3834.45), (2847.13, -3833.03), (2846.09, -3831.65), (2845.15, -3830.50)], 0.25), (2838.40, -3834.55), (2840.30, -3839.60), (2836.05, -3840.95)],
 }
 
 SITES = {"querini": dict(site="S", **canon.place("querini"),
@@ -423,7 +423,7 @@ def lettering(word, path, s, z, size, mat, group, mats, d=0.02, font="JosefinSan
 class House:
     """One building: closed walls with openings, floors, a flat roof and a parapet."""
 
-    def __init__(self, street, key, wall, top, floor, trim="trim", joinery="green", roof=None, cap=0.13, seed=1, storeys=2):
+    def __init__(self, street, key, wall, top, floor, trim="trim", joinery="green", roof=None, cap=0.13, seed=1, storeys=2, lip=0.03):
         self.st, self.key, self.wall, self.top, self.floor, self.trim, self.joinery, self.storeys = street, key, wall, top, floor, trim, joinery, storeys
         self.line = g(*OUTLINE[key])
         self.shape = Polygon(self.line)
@@ -432,6 +432,7 @@ class House:
         self.b, self.g = Body(f"S • {key}", street.group, 0.006), Body(f"S • {key} glass", street.group)
         self.rnd, self.holes, self.jobs, self.tone = random.Random(seed), [], [], []
         self.roof = roof if roof is not None else top - 0.45
+        self.lip = lip                                          # how far the coping stands out over the wall
         self.cap, self.plain, self.low, self.well = cap, [], None, None        # low: a length of wall without its parapet, (from, to, height)
         self.level = min(self.lift(s) for s in self.path.cuts(0, self.path.length, 3.0))        # the lowest pavement round the house, which its own floor slab keeps under
 
@@ -558,7 +559,7 @@ class House:
         cut = unary_union(self.holes)
         for shape, mat, d in self.tone:
             b.panel(p, shape.difference(cut), d, 0.0, mat, mat, mat, mat)
-        coping(b, crown, T, self.top, self.trim, 0.03, self.cap)
+        coping(b, crown, T, self.top, self.trim, self.lip, self.cap)
         inner = self.shape.buffer(-T + 0.01, join_style=2)
         b.slab(inner, -0.45, self.level + 0.045, "floor", "inside")      # the shops lay their own floors 0.015 higher
         if self.storeys > 1:
@@ -1389,8 +1390,10 @@ def temi(st):
     h.paint(box(0, 0, h.path.length, plinth), "grey", 0.02)
     h.b.block(h.path, 0, h.path.length, h.top - 0.11, h.top + h.cap - 0.012, band, -0.01, "brown")
     h.finish([((2778.9, -3847.0), (2792.5, -3847.4)), ((2782.6, -3843.6), (2781.0, -3837.6)), ((2786.6, -3847.4), (2786.6, -3854.2))])
-    # On the roof: the white lid of the round stair, and the low wall between the two roofs
-    lid = Polygon(g((2780.50, -3844.47), (2783.52, -3845.21), (2784.80, -3843.96), (2784.15, -3842.18), (2783.18, -3841.77), (2780.50, -3842.43))).intersection(h.shape.buffer(-T, join_style=2))
+    # On the roof: the head of the round stair, 4 m across with its south side cut straight, and the low wall between the two roofs.
+    # Read on the air photograph of 1940; the outline meets it to about 5 cm. Its height, 0.65 m above the roof, is only right to 0.2
+    way = radians(75.0)
+    lid = Polygon(g(*[(2782.43 + 2.02 * cos(way + a), -3843.67 + 2.02 * sin(way + a)) for a in (2.219 * (k / 40 - 1) for k in range(81))])).intersection(h.shape.buffer(-T, join_style=2))
     extra = Body("S • island-west roof", st.group, 0.006)
     extra.slab(orient(lid), 8.9, 9.85, "trim", "ivory", "ivory")
     extra.slab(LineString(g((2782.9, -3841.6), (2781.75, -3837.6))).buffer(0.11, cap_style=2).intersection(h.shape.buffer(-T, join_style=2)), 9.1, 9.52, "trim", "ivory", "ivory")
@@ -1462,7 +1465,7 @@ def island(st):
     x.window(a + 0.78, 2.77, 0.72, 1.10, 1, 2, dress=False)
     x.finish()
 
-    t = st.house("island-turret", "ivory", 8.64, 4.65, joinery="green", roof=8.15, seed=24)
+    t = st.house("island-turret", "ivory", 8.76, 4.65, joinery="green", roof=8.15, cap=0.15, seed=24, lip=0.07)
     a, b, c = t.s(2835.25, -3851.05), t.s(2846.46, -3850.25), t.s(2852.18, -3842.05)
     for s, z, w, tall in ((a + 2.83, 5.60, 2.85, 1.72), (a + 8.70, 5.60, 2.90, 1.72), (b + 2.50, 5.40, 1.10, 1.75), (b + 7.22, 5.40, 1.20, 1.75), (c + 3.20, 5.60, 3.00, 1.75), (c + 9.10, 5.60, 3.10, 1.75)):
         t.window(s, z, w, tall, 2 if w < 1.6 else 4, 2)
@@ -1478,16 +1481,18 @@ def island(st):
     for x, y in ((2841.7, -3832.42), (2839.4, -3837.20), (2835.65, -3846.0)):                               # inferred
         t.window(t.s(x, y), 5.6, 1.0, 1.7, 2, 3)
         t.window(t.s(x, y), 1.5, 1.0, 1.6, 2, 3)
-    # The stair-head: straight sides and two half circles, 5.7 by 3.7 m, parallel to the front below. Both air photographs give its rim; the match is 97 parts in a hundred
-    u, r = Vector((cos(radians(58.3)), sin(radians(58.3)))), 1.84
-    ends = [tuple(Vector((2842.64 - X, -3841.20 - Y)) + u * k) for k in (-1.0, 1.0)]
-    head = LineString(ends).buffer(r, 32)
+    # The stair-head as it stood in 1940: 4.85 by 2.95 m, straight sides and two half circles, under a lid that stood out nearly a metre at either end
+    # and 0.4 m along the sides. Wall and lid were solved together on the air photograph of that year; the mean miss is under 1 px, or 0.1 m.
+    # The one on the roof today is longer, 5.5 by 3.7 m, without the overhang, and lies 14 degrees off it: rebuilt or cased since
+    u, r = Vector((cos(radians(73.0)), sin(radians(73.0)))), 1.47
+    mid, top = Vector((2842.84 - X, -3841.41 - Y)), Vector((2843.06 - X, -3841.56 - Y))
+    head = LineString([tuple(mid + u * k) for k in (-0.95, 0.95)]).buffer(r, 32)
     line = Path.poly(list(orient(head).exterior.coords)[:-1], closed=True)
-    d = min((k * 0.05 for k in range(int(line.length / 0.05))), key=lambda s: (Vector(tuple(line.map(s, 0, 0))[:2]) - Vector((2844.05 - X, -3842.45 - Y))).length)
+    door = mid - u * 0.81 + Vector((u.y, -u.x)) * r
+    d = min((k * 0.05 for k in range(int(line.length / 0.05))), key=lambda s: (Vector(tuple(line.map(s, 0, 0))[:2]) - door).length)
     t.b.wall(line, 0.2, 8.05, 10.23, [box(d - 0.42, 8.15, d + 0.42, 10.0)], "ivory", "inside", "trim", "trim")
     t.b.panel(line, box(d - 0.42, 8.15, d + 0.42, 10.0), -0.12, -0.17, "green", "green", "green", "green")
-    over = unary_union([LineString([tuple(Vector(q) + Vector((-0.24, -0.38)) * k) for q in ends]).buffer(r + 0.06, 32) for k in (0, 1)]).convex_hull          # in 1940 the lid stood out to the south-west; cut back since
-    t.b.slab(orient(over), 10.23, 10.35, "roof", "trim", "trim")
+    t.b.slab(orient(LineString([tuple(top + u * k) for k in (-1.51, 1.51)]).buffer(1.87, 32)), 10.23, 10.35, "roof", "trim", "trim")
     t.finish([((2839.9, -3850.9), (2839.7, -3841.2)), ((2846.1, -3850.0), (2842.62, -3839.8)), ((2851.9, -3841.9), (2842.22, -3839.8)), ((2848.7, -3835.2), (2840.4, -3837.4))])
 
 

@@ -66,7 +66,7 @@ GROUND = [(1.9, -15.5, -0.31, -0.36, -0.55), (7.1, -15.9, -0.27, -0.33, -0.52), 
           (-22.0, 0.0, -0.18, -0.20, -0.37), (-13.2, -14.0, -0.19, -0.46, -0.72), (-9.0, -16.0, -0.22, -0.46, -0.71)]
 LOW, FOOT = -0.42, -1.06               # how deep walls go, and the steps
 OUT, WIDE, STEP = 1.48, 2.45, 0.40     # the walk's edge from the wall to the east and south, and to the north, where one step is all there is; the tread. All off the survey's plan
-RUN = [(-5.3, -16.51), (-9.0, -15.88), (-13.73, -15.66)]    # the walk's edge from there to the loggia, which it meets 18 cm in from the corner: photographs of today
+RUN = [(-5.5, -16.4985), (-9.0, -15.88), (-13.73, -15.66)]    # the walk's edge from there to the loggia, which it meets 18 cm in from the corner: photographs of today
 LEAF = 0.044                           # the white fronts stand forward, 10 cm behind the face of the wall. From 32 edges in the three prints, to 2 cm
 K = asbuilt.SCALE
 ROOF = 3.19                            # the canopy's underside, inside
@@ -303,11 +303,14 @@ def offices(o, group, back):
     jamb(o, f, 0.0, 0.80, -1)
     # At the west gate each jamb is one round pier, 72 cm wide and 42 out from the wall (the restorers' plan).
     o.panel(SPUR.path, box(0, LOW, SPUR.path.length, TOP), 0.0, -THICK, "wall", "wall", "wall", "wall")
+    # Between its end and the first wall of the loggia the two outlines leave a hand's breadth.
+    q, r = SPUR.path, loggia.shops()
+    o.slab(Polygon([tuple(v)[:2] for v in (q.map(q.length, 0, 0), q.map(q.length, 0, -THICK), r.map(0, 0, -THICK), r.map(0, 0, 0))]), LOW, TOP, "wall")
     for g, a, b in ((f, p.length - 0.72, p.length), (SPUR, 0.0, 0.72)):
         plan = lambda d0, d1: Polygon([tuple(g.spot(s, d))[:2] for s, d in ((a, d0), (b, d0), (b, d1), (a, d1))]).buffer(0)
         o.slab(unary_union([plan(0.42, -0.60).buffer(-0.21, join_style=2).buffer(0.21, quad_segs=12), plan(0.0, -0.60)]), LOW, TOP, "wall")
     # The canopy, with the edge it has on the other sides.
-    c = round_offices((asbuilt.NORTHWARD, COVER[0]), -4.75)
+    c = round_offices((asbuilt.NORTHWARD, COVER[0]), stair.WEST[0])
     line = [tuple(c.map(s, 0))[:2] for s in c.cuts(0.0, c.length)]
     o.slab(Polygon([*line, (WEST(COVER[2]) + 0.35, COVER[2]), (EDGE[0][0] + 0.40, EDGE[0][1] - 0.35), (-4.75, BACK - 0.35)]).buffer(0), stair.SOFFIT, stair.LID, "roof", "wall", "wall")
     o.block(c, 0.0, c.length, 3.355, stair.SOFFIT, 0.0, -0.334, "ivory")
@@ -390,7 +393,7 @@ def walk(group, back, white, name):
                         Polygon([(WEST(-1.5) - OUT, -1.5), (WEST(-4.9) - OUT, -4.9), (-19.0, -4.9), (-19.0, -1.5)])])
     # At the south-west the walk runs up to the loggia with its step, by the print with the flag and two photographs of today. The restorers' plan has it sweep in before.
     corner = box(-13.95, -40, -5.3, -12.4)
-    swept = Polygon([(-5.3, -12.3), *RUN, (-13.80, -12.3)])
+    swept = Polygon([(-5.3, -12.3), (-5.3, STREET(-5.3) - OUT), *stair.drawn(RUN), (-13.80, -12.3)])
     out = full(unary_union([out.difference(unary_union([corner, box(-40, -4.9, -19.0, 40), box(-40, 0.0, -10.0, 40)])), near, swept]))
     # The lower step goes out to the kerb. North of the east gate the road has come up to it, and it lies flush.
     west = out.buffer(STEP - 0.03, join_style=1, quad_segs=24).difference(unary_union([corner, box(-5.4, -40, 40, 40), box(-23.4, BACK, 40, 40)]))
@@ -402,6 +405,9 @@ def walk(group, back, white, name):
     side_ = lambda f, d=0.0: [tuple(f.spot(s, d))[:2] for s in np.linspace(0, f.path.length, 160)]
     plot = lambda d: Polygon([(-5.29, STREET(-5.29) + stair.SHOP[1]), *side_(SOUTH, d), *side_(NORTH, d), *side_(OFFICES, d), *side_(SPUR, d), (-60, EDGE[1][1]), (-60, -40), (-5.29, -40)]).buffer(0)
     house, room = plot(0.0), plot(-0.03)              # the floor stops short of the walls' faces
+    shop = stair.front()
+    shop = Polygon([tuple(shop.map(s, 0, -0.03))[:2] for s in shop.cuts(0.0, shop.length)] + [(-2.2, -11.0), (stair.SHOP[2] + 0.03, -11.0)]).buffer(0)
+    room = room.difference(unary_union([box(stair.SHOP[2], -40, -5.2, stair.GATE[1][1]), box(-10.5, -40, stair.SHOP[2], -13.13)]).difference(shop))      # and so behind the round shop's
     sills = [Polygon([(x, y) for x, y in q]) for q in (
         [(EAST(y) + d, y) for y, d in ((GATE[0], -0.6), (GATE[0], 0.44), (GATE[1], 0.44), (GATE[1], -0.6))],
         [(-2.17, STREET(-2.17) + 0.6), (-2.17, STREET(-2.17) - 0.44), (1.95, STREET(1.95) - 0.44), (1.95, STREET(1.95) + 0.6)],
@@ -591,7 +597,7 @@ def build(group, place, mats, name="16 • "):
     for q in objects:
         if re.search(r"Recessed storey|North crown", q.name):
             for i, m in enumerate(q.data.materials):
-                if m and "Ivory" in m.name:
+                if m and "ivory" in m.name.lower():
                     q.data.materials[i] = mats["tower"]
     for q in gone:
         bpy.data.objects.remove(q, do_unlink=True)
@@ -605,6 +611,7 @@ def build(group, place, mats, name="16 • "):
     asbuilt.wing(group, place, mats, name)
     asbuilt.staff(group, place, mats, name)
     asbuilt.openings(group, place, mats, name)
+    asbuilt.outlets(group, place, mats, name)
     asbuilt.balcony(group, place, mats, name)
     loggia.build(group, place, sliced)
     stair.build(group, place, mats, level, name)
@@ -629,9 +636,9 @@ def build(group, place, mats, name="16 • "):
     b.block(s.path, e0, c[0][0], BOARD, BOARD + 0.07, LINE + 0.02, LINE - 0.08, "wood")
     # A dark post stands back from the face of the broad pier, on its eastern side, in both prints from the south-east.
     b.block(s.path, c[0][1], c[0][1] + 0.09, 0.0, HEAD, -0.13, -0.30, "wood")
-    # Its wall stands 18 cm further in than the shops' on the other side of the gate, and its steps come out to the same line.
+    # Its wall stands on the line of the shops beyond the gate, and its jamb is the other's mirror: the restorers' measured plan. The near edge of the jamb lies on three prints of the 1930s.
     f = Front(Path.poly([(-5.29, STREET(-5.29) + stair.SHOP[1]), (-2.17, STREET(-2.17) + stair.SHOP[1])]))
-    jamb(b, f, f.path.length - 0.81, f.path.length, 1, 0.51, 0.27)
+    jamb(b, f, f.path.length - 0.81, f.path.length, 1, 0.37, 0.20)
     offices(b, group, back)
     b.block(s.path, e0, c[0][0], LOW, 0.02, LINE - 0.02, LINE - 0.06, "wood")
     white = [(n, w0, a[0][0]), (n, n.fork, a[1][0]), (n, a[1][1], a[2][0]), (n, a[2][1], door), (n, a[3][1], w1), (s, c[1][1], c[2][0]), (s, c[2][1], c[3][0]), (s, c[3][1], c[4][0])]

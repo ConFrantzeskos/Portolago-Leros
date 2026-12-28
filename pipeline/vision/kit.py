@@ -377,7 +377,7 @@ def parted(here, known, phase):
             taken = [q for q in meets[p] if q in done]
             up = sum(1 if big[p] <= big[q] else -1 for q in taken) >= 0
             used = {done[q] for q in taken}
-            done[p] = next(k for k in sorted(range(-9, 10), key=lambda k: (abs(k), k < 0 if up else k > 0)) if k not in used or abs(k) == 9)
+            done[p] = next(k for k in sorted(range(-9, 10), key=lambda k: (k * (1 if up else -1) < 0, abs(k))) if k not in used or abs(k) == 9)          # a third part goes a second step the same way, not one step back: that would open a crack against the part it stands on
             if done[p]:
                 moves.setdefault(p, []).append((w, at[group[0]], done[p]))
     return moves
