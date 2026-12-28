@@ -1,0 +1,974 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Customs - left wing,Left wing outer wall,above upper head at row 230,185,230,185,230,185,230,L01,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing outer wall,upper strip left ink at row 285,187,285,187,285,187.5,285,L02,read,0.5,0.0,1.5,Paired ink at window level,customs-front.jpg
+Customs - left wing,Left wing outer wall,upper strip right ink at row 285,190,285,190.5,285,190.5,285,L03,read,0.5,0.0,1.5,Paired ink at window level,customs-front.jpg
+Customs - left wing,Left wing outer wall,between sill and head at row 335,185.5,335,185.5,335,185.5,335,L04,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing outer wall,lower strip left ink at row 390,188,390,188,390,188,390,L05,read,0.0,0.0,1.5,Weak paired ink at window level,customs-front.jpg
+Customs - left wing,Left wing outer wall,lower strip right ink at row 390,190,390,190,390,190,390,L06,tentative,0.0,0.0,2,Weak paired ink at window level,customs-front.jpg
+Customs - left wing,Left wing outer wall,below lower sill at row 431,185.5,431,186,431,186,431,L07,read,0.5,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing outer wall,foot at higher broken stroke,186,451.5,186,452,186,452,L08,read,0.0,0.5,1.5,Upright continues faintly below,customs-front.jpg
+Customs - left wing,Left wing outer wall,termination at lower stroke,,,,,,,L09,can't tell,,,,Upright fades into ground strokes,customs-front.jpg
+Customs - left wing,Left wing left limit,roof tip,179.5,202.5,179,203,178.5,203,L10,tentative,1.0,0.5,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,coping lower return,183.5,210,184,210,183,210,L11,tentative,1.0,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,upper head band end high,183,253,182,253,182.5,253,L12,tentative,1.0,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,upper head band end low,183.5,257,183,257,183,257,L13,tentative,0.5,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,upper sill band end high,182,308,181,308,181.5,308,L14,tentative,1.0,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,upper sill band end low,183,312,182,312,182,312,L15,tentative,1.0,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,lower head band end high,183,351,183,351,183.5,351,L16,tentative,0.5,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,lower head band end low,183,355,182.5,355,183,355,L17,tentative,0.5,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,lower sill band end high,183,408,182.5,408,183,408,L18,tentative,0.5,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing left limit,lower sill band end low,183,413,182,413,182.5,413,L19,tentative,1.0,0.0,2,Outer end of broad ink,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,left border at row 286,375,286,375,286,375,286,L20,read,0.0,0.0,1.5,Border only,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,right border at row 286,394,286,394.5,286,394.5,286,L21,read,0.5,0.0,1.5,Border only,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,high border at column 386,386,270,386,270.5,386,271,L22,read,0.0,1.0,1.5,Border only,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,low border at column 386,386,295.5,386,295.5,386,295.5,L23,read,0.0,0.0,1.5,Border only,customs-front.jpg
+Customs - left wing,Left wing door transom light,left upright at row 365,371.5,365,371.5,365,371.5,365,L24,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing door transom light,bar 1 at row 365,379,365,379,365,379,365,L25,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing door transom light,bar 2 at row 365,385.5,365,386,365,386,365,L26,read,0.5,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing door transom light,bar 3 at row 365,393,365,393,365,393,365,L27,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing door transom light,right upright at row 365,398.5,365,398.5,365,398.5,365,L28,read,0.0,0.0,1.5,Centred ink,customs-front.jpg
+Customs - left wing,Left wing door,left casing at row 399,371,399,371,399,371,399,L29,read,0.0,0.0,1.5,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,left light stile at row 399,374,399,374,399,374,399,L30,tentative,0.0,0.0,2,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,bar 1 at row 399,377.5,399,377,399,377,399,L31,tentative,0.5,0.0,2,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,bar 2 at row 399,383,399,383,399,383,399,L32,tentative,0.0,0.0,2,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,bar 3 at row 399,389.5,399,390,399,390,399,L33,tentative,0.5,0.0,2,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,right light stile at row 399,393.5,399,394,399,394,399,L34,tentative,0.5,0.0,2,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,right casing at row 399,399,399,399,399,399,399,L35,read,0.0,0.0,1.5,Centred ink in upper door field,customs-front.jpg
+Customs - left wing,Left wing door,left jamb at row 430,371.5,430,371,430,371,430,L36,read,0.5,0.0,1.5,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,left panel border at row 430,375,430,375.5,430,375.5,430,L37,tentative,0.5,0.0,2,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,left inner border at row 430,379,430,378.5,430,378.5,430,L38,tentative,0.5,0.0,2,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,right inner border at row 430,390,430,391,430,391,430,L39,tentative,1.0,0.0,2,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,right panel border at row 430,393.5,430,394,430,394,430,L40,tentative,0.5,0.0,2,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,right jamb at row 430,399,430,399,430,399,430,L41,read,0.0,0.0,1.5,Lower rectangular field,customs-front.jpg
+Customs - left wing,Left wing door,transom light top at column 381,381,358,381,359.5,381,359,L42,tentative,0.0,1.5,2,Light begins under broad head,customs-front.jpg
+Customs - left wing,Left wing door,transom light bottom at column 381,381,373,381,373,381,372.5,L43,read,0.0,0.5,1.5,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,rail high at column 381,381,380,381,380.5,381,380.5,L44,tentative,0.0,0.5,2,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,rail low at column 381,381,385,381,385,381,385.5,L45,tentative,0.0,0.5,2,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,lights bottom at column 381,381,416,381,416,381,416,L46,read,0.0,0.0,1.5,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,lower panel top at column 381,381,421,381,421.5,381,421.5,L47,read,0.0,0.5,1.5,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,inset top at column 381,381,425,381,425,381,425,L48,read,0.0,0.0,1.5,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,inset bottom at column 381,381,433.5,381,434,381,434,L49,tentative,0.0,0.5,2,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,panel bottom at column 381,381,437,381,437,381,436.5,L50,tentative,0.0,0.5,2,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,leaf bottom at column 381,381,440,381,440,381,440,L51,tentative,0.0,0.0,2,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door,threshold at column 381,381,447.5,381,447,381,447,L52,read,0.0,0.5,1.5,Horizontal ink on door,customs-front.jpg
+Customs - left wing,Left wing door threshold,left jamb at row 447,371,447,371,447,371,447,L53,read,0.0,0.0,1.5,Crossing with long foot stroke,customs-front.jpg
+Customs - left wing,Left wing door threshold,right jamb at row 447,399,447,400,447,400,447,L54,read,1.0,0.0,1.5,Crossing with long foot stroke,customs-front.jpg
+Customs - left wing,Left wing door threshold,left tip of long line,363,447.5,365,447.5,365,448,L55,tentative,2.0,0.5,3,Visible ink extent only,customs-front.jpg
+Customs - left wing,Left wing door threshold,right tip of long line,406,448,406,448,406.5,448,L56,tentative,0.5,0.0,3,Visible ink extent only,customs-front.jpg
+Customs - left wing,Left wing door threshold,left tip of shorter line,367,440,368,440,368,440,L57,tentative,1.0,0.0,3,Visible ink extent only,customs-front.jpg
+Customs - left wing,Left wing door threshold,right tip of shorter line,395,440,395,440,396,440,L58,tentative,1.0,0.0,3,Visible ink extent only,customs-front.jpg
+Customs - left wing,Left wing lower sill interrupted by door,termination left of door at row 409,371,409,370.5,409,370.5,409,L59,tentative,0.5,0.0,2,Join with jamb ink,customs-front.jpg
+Customs - left wing,Left wing lower sill interrupted by door,resumption right of door at row 409,399,409,399.5,409,399.5,409,L60,tentative,0.5,0.0,2,Join with jamb ink,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,inner high contrast stroke 1 at row 290,379.5,290,379.5,290,379.5,290,L61,tentative,0.0,0.0,2,Short dark stroke within ornament,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,inner high contrast stroke 2 at row 290,385,290,385,290,384.5,290,L62,tentative,0.5,0.0,2,Short dark stroke within ornament,customs-front.jpg
+Customs - left wing,Left wing upper panel above door,inner high contrast stroke 3 at row 290,389.5,290,389,290,389,290,L63,tentative,0.5,0.0,2,Short dark stroke within ornament,customs-front.jpg
+Customs - left wing,Left wing bands,roof top boundary at column 205,205,201.5,205,201.5,205,201.5,L64,read,0.0,0.0,1.5,Paper to ink transition,customs-front.jpg
+Customs - left wing,Left wing bands,roof dark fascia base stroke at column 205,205,206,205,206,205,206,L65,tentative,0.0,0.0,2,Low stroke within dark roof fascia,customs-front.jpg
+Customs - left wing,Left wing bands,lower coping stroke at column 205,205,210,205,210,205,210,L66,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band top at column 205,205,253,205,253,205,253,L67,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band low at column 205,205,258.5,205,258.5,205,259,L68,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band top at column 205,205,308,205,308,205,308,L69,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band low at column 205,205,312,205,311.5,205,311.5,L70,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band top at column 205,205,351.5,205,351,205,351.5,L71,tentative,0.0,0.5,2,High shoulder of broad head,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band low at column 205,205,355.5,205,355.5,205,355.5,L72,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band top at column 205,205,407.5,205,409,205,408.5,L73,read,0.0,1.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band low at column 205,205,413,205,413,205,413,L74,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,higher broken ground stroke at column 205,,,,,,,L75,can't tell,,,,Faint break in ground ink,customs-front.jpg
+Customs - left wing,Left wing bands,lower ground stroke at column 205,205,456,205,457,205,457,L76,tentative,0.0,1.0,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,roof top boundary at column 295,295,201.5,295,201.5,295,202,L77,read,0.0,0.5,1.5,Paper to ink transition,customs-front.jpg
+Customs - left wing,Left wing bands,roof dark fascia base stroke at column 295,295,206,295,206,295,206,L78,tentative,0.0,0.0,2,Low stroke within dark roof fascia,customs-front.jpg
+Customs - left wing,Left wing bands,lower coping stroke at column 295,295,210.5,295,210.5,295,210.5,L79,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band top at column 295,295,253,295,254,295,254,L80,read,0.0,1.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band low at column 295,295,258.5,295,259,295,259,L81,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band top at column 295,295,308,295,308.5,295,308.5,L82,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band low at column 295,295,312,295,312,295,312.5,L83,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band top at column 295,,,,,,,L84,can't tell,,,,Upper stroke not separable,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band low at column 295,295,355.5,295,355,295,355,L85,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band top at column 295,295,407.5,295,407.5,295,407.5,L86,tentative,0.0,0.0,2,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band low at column 295,295,413.5,295,413.5,295,413.5,L87,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,higher broken ground stroke at column 295,295,452,295,453,295,452.5,L88,tentative,0.0,1.0,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,lower ground stroke at column 295,295,456,295,457,295,457,L89,tentative,0.0,1.0,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,roof top boundary at column 383,383,202,383,202.5,383,202.5,L90,read,0.0,0.5,1.5,Paper to ink transition,customs-front.jpg
+Customs - left wing,Left wing bands,roof dark fascia base stroke at column 383,383,206,383,206,383,206,L91,tentative,0.0,0.0,2,Low stroke within dark roof fascia,customs-front.jpg
+Customs - left wing,Left wing bands,lower coping stroke at column 383,383,211,383,211,383,211,L92,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band top at column 383,383,254,383,254,383,254,L93,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band low at column 383,383,259,383,259,383,259,L94,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band top at column 383,383,308.5,383,308.5,383,308.5,L95,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band low at column 383,383,312.5,383,312.5,383,312.5,L96,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band top at column 383,383,352,383,351,383,351,L97,tentative,0.0,1.0,2,High shoulder of broad head,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band low at column 383,383,356,383,356.5,383,356.5,L98,read,0.0,0.5,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,higher broken ground stroke at column 383,383,452.5,383,453,383,453,L99,tentative,0.0,0.5,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,lower ground stroke at column 383,383,457,383,457,383,457,L100,tentative,0.0,0.0,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,roof top boundary at column 476,476,202.5,476,203,476,203,L101,read,0.0,0.5,1.5,Paper to ink transition,customs-front.jpg
+Customs - left wing,Left wing bands,roof dark fascia base stroke at column 476,476,207,476,207,476,207,L102,tentative,0.0,0.0,2,Low stroke within dark roof fascia,customs-front.jpg
+Customs - left wing,Left wing bands,lower coping stroke at column 476,476,211.5,476,211.5,476,211.5,L103,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band top at column 476,476,254,476,255,476,255,L104,read,0.0,1.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper head band low at column 476,476,259.5,476,259.5,476,259.5,L105,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band top at column 476,476,309,476,309,476,309,L106,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,upper sill band low at column 476,476,313,476,313,476,313,L107,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band top at column 476,476,352,476,352,476,352,L108,tentative,0.0,0.0,2,High shoulder of broad head,customs-front.jpg
+Customs - left wing,Left wing bands,lower head band low at column 476,476,357,476,357,476,357,L109,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band top at column 476,476,408,476,409,476,409,L110,read,0.0,1.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,lower sill band low at column 476,476,414,476,414,476,414,L111,read,0.0,0.0,1.5,Stroke centre,customs-front.jpg
+Customs - left wing,Left wing bands,higher broken ground stroke at column 476,476,453.5,476,454,476,454,L112,tentative,0.0,0.5,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing bands,lower ground stroke at column 476,476,457.5,476,458,476,458,L113,tentative,0.0,0.5,2,Ground ink only,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left shutter to paper at row 267,219,267,219,267,218.5,267,L114,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left frame toward open shutter at row 267,234,267,234.5,267,234,267,L115,tentative,0.5,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left frame to glass at row 267,240.5,267,240.5,267,241,267,L116,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right frame to glass at row 267,269.5,267,269,267,269,267,L117,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right frame toward open shutter at row 267,275.5,267,276,267,276,267,L118,tentative,0.5,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right shutter to paper at row 267,291.5,267,291,267,291,267,L119,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left shutter free edge at row 290,220,290,220.5,290,220,290,L120,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left louvre outer stile at row 290,222,290,222,290,222,290,L121,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left louvre inner stile at row 290,235,290,235.5,290,235.5,290,L122,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left frame toward shutter at row 290,,,,,,,L123,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left frame toward glass at row 290,239,290,239,290,239,290,L124,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,left glazing bar at row 290,246.5,290,247,290,246.5,290,L125,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,central glazing bar at row 290,253.5,290,254,290,254,290,L126,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,additional centre stroke on right at row 290,257,290,257,290,257,290,L127,tentative,0.0,0.0,2,Extra line beside heavier centre stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right glazing bar at row 290,263.5,290,264,290,264,290,L128,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right frame toward glass at row 290,270.5,290,270,290,270,290,L129,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right frame toward shutter at row 290,,,,,,,L130,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right louvre inner stile at row 290,275,290,275,290,275,290,L131,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right louvre outer stile at row 290,287,290,287,290,287,290,L132,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,right shutter free edge at row 290,290,290,290,290,290,290,L133,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,head ink at column 243,243,258.5,243,259,243,259,L134,tentative,0.0,0.5,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing upper window 1,top of glass at column 243,243,260,243,262.5,243,263,L135,tentative,0.0,3.0,3,Light opens gradually below head over three pixels,customs-front.jpg
+Customs - left wing,Left wing upper window 1,upper crossbar high stroke at column 243,243,272,243,272.5,243,272.5,L136,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 1,upper crossbar low stroke at column 243,243,276,243,275.5,243,275.5,L137,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 1,middle crossbar at column 243,243,286,243,286,243,286,L138,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 1,lower crossbar at column 243,243,296,243,296,243,296,L139,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 1,glass foot at column 243,243,306,243,304.5,243,305,L140,tentative,0.0,1.5,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing upper window 1,sill ink at column 243,243,308,243,308,243,308,L141,tentative,0.0,0.0,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing upper window 1 left shutter,head ink at column 228,228,258,228,259,228,259,L142,tentative,0.0,1.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 1 left shutter,panel top at column 228,,,,,,,L143,can't tell,,,,Decoration and frame ink merge,customs-front.jpg
+Customs - left wing,Left wing upper window 1 left shutter,panel bottom at column 228,228,274.5,228,275,228,275,L144,tentative,0.0,0.5,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 1 left shutter,foot ink at column 228,228,308,228,308,228,308,L145,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 1 right shutter,head ink at column 280,280,258,280,258.5,280,258.5,L146,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 1 right shutter,panel top at column 280,,,,,,,L147,can't tell,,,,Decoration and frame ink merge,customs-front.jpg
+Customs - left wing,Left wing upper window 1 right shutter,panel bottom at column 280,280,275,280,274.5,280,275,L148,tentative,0.0,0.5,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 1 right shutter,foot ink at column 280,280,308,280,308,280,308,L149,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left shutter to paper at row 267,297.5,267,298,267,297.5,267,L150,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left frame toward open shutter at row 267,311.5,267,311.5,267,311.5,267,L151,tentative,0.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left frame to glass at row 267,317.5,267,317,267,317,267,L152,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right frame to glass at row 267,345.5,267,345,267,345,267,L153,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right frame toward open shutter at row 267,351.5,267,351.5,267,351.5,267,L154,tentative,0.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right shutter to paper at row 267,365.5,267,365.5,267,365,267,L155,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left shutter free edge at row 290,299,290,299.5,290,299.5,290,L156,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left louvre outer stile at row 290,301,290,301,290,301,290,L157,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left louvre inner stile at row 290,312,290,312,290,312.5,290,L158,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left frame toward shutter at row 290,,,,,,,L159,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left frame toward glass at row 290,315.5,290,315.5,290,315.5,290,L160,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,left glazing bar at row 290,323.5,290,323.5,290,323.5,290,L161,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,central glazing bar at row 290,331.5,290,332,290,332,290,L162,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right glazing bar at row 290,340,290,339.5,290,339.5,290,L163,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right frame toward glass at row 290,346.5,290,346.5,290,347,290,L164,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right frame toward shutter at row 290,,,,,,,L165,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right louvre inner stile at row 290,351,290,351,290,351,290,L166,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right louvre outer stile at row 290,361,290,361,290,361,290,L167,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,right shutter free edge at row 290,364,290,364,290,364,290,L168,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,head ink at column 320,320,259,320,259,320,259,L169,tentative,0.0,0.0,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing upper window 2,top of glass at column 320,320,260.5,320,261.5,320,261.5,L170,tentative,0.0,1.0,2,Start of light below head,customs-front.jpg
+Customs - left wing,Left wing upper window 2,upper crossbar high stroke at column 320,320,272.5,320,273,320,273,L171,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 2,upper crossbar low stroke at column 320,320,276.5,320,276,320,276,L172,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 2,middle crossbar at column 320,320,286.5,320,286.5,320,286.5,L173,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 2,lower crossbar at column 320,320,296.5,320,296.5,320,296.5,L174,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 2,glass foot at column 320,320,306,320,304.5,320,305,L175,tentative,0.0,1.5,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing upper window 2,sill ink at column 320,320,308.5,320,308,320,308,L176,tentative,0.0,0.5,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing upper window 2 left shutter,head ink at column 308,308,259,308,259,308,259,L177,tentative,0.0,0.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 2 left shutter,panel top at column 308,308,263,308,263,308,263,L178,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 2 left shutter,panel bottom at column 308,308,275,308,274.5,308,275,L179,tentative,0.0,0.5,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 2 left shutter,foot ink at column 308,308,308.5,308,308.5,308,308.5,L180,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 2 right shutter,head ink at column 358,358,259,358,259,358,259,L181,tentative,0.0,0.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 2 right shutter,panel top at column 358,358,263,358,263,358,263,L182,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 2 right shutter,panel bottom at column 358,358,275,358,275,358,275,L183,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 2 right shutter,foot ink at column 358,358,308.5,358,308.5,358,308.5,L184,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left shutter to paper at row 267,404.5,267,405,267,404.5,267,L185,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left frame toward open shutter at row 267,,,,,,,L186,can't tell,,,,Decorative ink merges into frame,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left frame to glass at row 267,426,267,425.5,267,425.5,267,L187,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right frame to glass at row 267,450.5,267,451,267,451,267,L188,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right frame toward open shutter at row 267,459.5,267,459.5,267,459.5,267,L189,tentative,0.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right shutter to paper at row 267,474.5,267,474,267,474,267,L190,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left shutter free edge at row 290,405.5,290,406,290,406,290,L191,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left louvre outer stile at row 290,409,290,408.5,290,408.5,290,L192,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left louvre inner stile at row 290,419,290,420,290,420,290,L193,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left frame toward shutter at row 290,,,,,,,L194,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left frame toward glass at row 290,424,290,424,290,424,290,L195,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,left glazing bar at row 290,431,290,430.5,290,430.5,290,L196,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,central glazing bar at row 290,437.5,290,437,290,437,290,L197,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right glazing bar at row 290,445,290,444.5,290,445,290,L198,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right frame toward glass at row 290,452,290,452.5,290,452.5,290,L199,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right frame toward shutter at row 290,456,290,456,290,455.5,290,L200,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right louvre inner stile at row 290,459,290,458,290,458.5,290,L201,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right louvre outer stile at row 290,470,290,470,290,469.5,290,L202,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,right shutter free edge at row 290,473,290,472.5,290,472.5,290,L203,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,head ink at column 427,427,259,427,260,427,260,L204,tentative,0.0,1.0,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing upper window 3,top of glass at column 427,427,260.5,427,262,427,262.5,L205,tentative,0.0,2.0,2,Start of light below head,customs-front.jpg
+Customs - left wing,Left wing upper window 3,upper crossbar high stroke at column 427,427,273,427,273,427,273,L206,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 3,upper crossbar low stroke at column 427,427,277,427,276.5,427,277,L207,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 3,middle crossbar at column 427,427,287,427,287,427,287,L208,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 3,lower crossbar at column 427,427,297,427,297,427,297,L209,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing upper window 3,glass foot at column 427,427,306,427,305,427,304.5,L210,tentative,0.0,1.5,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing upper window 3,sill ink at column 427,427,309,427,308,427,308,L211,tentative,0.0,1.0,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing upper window 3 left shutter,head ink at column 414,414,259,414,259.5,414,259.5,L212,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 3 left shutter,panel top at column 414,414,263,414,264,414,263.5,L213,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 3 left shutter,panel bottom at column 414,414,276,414,275.5,414,275.5,L214,tentative,0.0,0.5,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 3 left shutter,foot ink at column 414,414,309,414,309,414,309,L215,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 3 right shutter,head ink at column 465,465,259,465,259.5,465,259.5,L216,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing upper window 3 right shutter,panel top at column 465,465,263,465,264,465,264,L217,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 3 right shutter,panel bottom at column 465,465,276,465,276,465,276,L218,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing upper window 3 right shutter,foot ink at column 465,465,309,465,309,465,309,L219,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left shutter to paper at row 365,218.5,365,219,365,218.5,365,L220,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left frame toward open shutter at row 365,233.5,365,234.5,365,234,365,L221,tentative,1.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left frame to glass at row 365,241.5,365,241,365,241,365,L222,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right frame to glass at row 365,269.5,365,269,365,269,365,L223,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right frame toward open shutter at row 365,275.5,365,275.5,365,275.5,365,L224,tentative,0.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right shutter to paper at row 365,291.5,365,291.5,365,291.5,365,L225,read,0.0,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left shutter free edge at row 389,220,389,220,389,220,389,L226,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left louvre outer stile at row 389,222.5,389,222.5,389,223,389,L227,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left louvre inner stile at row 389,235,389,235,389,235,389,L228,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left frame toward shutter at row 389,237,389,237.5,389,238,389,L229,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left frame toward glass at row 389,239,389,240,389,240,389,L230,read,1.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,left glazing bar at row 389,246,389,246,389,246,389,L231,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,central glazing bar at row 389,254.5,389,254.5,389,254.5,389,L232,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right glazing bar at row 389,263,389,263.5,389,263.5,389,L233,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right frame toward glass at row 389,270,389,271,389,271,389,L234,read,1.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right frame toward shutter at row 389,,,,,,,L235,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right louvre inner stile at row 389,,,,,,,L236,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right louvre outer stile at row 389,287,389,288,389,288,389,L237,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,right shutter free edge at row 389,291,389,290.5,389,290.5,389,L238,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,head ink at column 243,243,356,243,356.5,243,357,L239,tentative,0.0,1.0,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing lower window 1,top of glass at column 243,243,359,243,360,243,360,L240,tentative,0.0,1.0,2,Start of light below head,customs-front.jpg
+Customs - left wing,Left wing lower window 1,upper crossbar high stroke at column 243,243,370.5,243,370.5,243,371,L241,tentative,0.0,0.5,2,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 1,upper crossbar low stroke at column 243,243,374.5,243,374,243,374,L242,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 1,middle crossbar at column 243,243,384.5,243,384.5,243,385,L243,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 1,lower crossbar at column 243,243,394.5,243,394.5,243,394.5,L244,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 1,glass foot at column 243,243,403.5,243,401.5,243,401.5,L245,tentative,0.0,2.0,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing lower window 1,sill ink at column 243,243,407.5,243,407,243,407,L246,tentative,0.0,0.5,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing lower window 1 left shutter,head ink at column 227,227,355,227,355.5,227,355.5,L247,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 1 left shutter,panel top at column 227,,,,,,,L248,can't tell,,,,Decoration and frame ink merge,customs-front.jpg
+Customs - left wing,Left wing lower window 1 left shutter,panel bottom at column 227,227,370.5,227,370.5,227,370.5,L249,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 1 left shutter,foot ink at column 227,227,407,227,407,227,407.5,L250,tentative,0.0,0.5,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 1 right shutter,head ink at column 281,281,355,281,355.5,281,355.5,L251,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 1 right shutter,panel top at column 281,,,,,,,L252,can't tell,,,,First pass falls on head margin and panel top remains unclear,customs-front.jpg
+Customs - left wing,Left wing lower window 1 right shutter,panel bottom at column 281,281,371,281,370,281,370,L253,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 1 right shutter,foot ink at column 281,281,407,281,407,281,407,L254,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left shutter to paper at row 365,297.5,365,298.5,365,298,365,L255,read,1.0,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left frame toward open shutter at row 365,311.5,365,312,365,311.5,365,L256,tentative,0.5,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left frame to glass at row 365,318,365,318.5,365,318.5,365,L257,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right frame to glass at row 365,345,365,344.5,365,344.5,365,L258,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right frame toward open shutter at row 365,,,,,,,L259,can't tell,,,,Decorative ink merges into frame,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right shutter to paper at row 365,365.5,365,365.5,365,365.5,365,L260,read,0.0,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left shutter free edge at row 389,299,389,299.5,389,300,389,L261,read,1.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left louvre outer stile at row 389,302.5,389,302.5,389,303,389,L262,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left louvre inner stile at row 389,313,389,313,389,313,389,L263,tentative,0.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left frame toward shutter at row 389,,,,,,,L264,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left frame toward glass at row 389,317,389,317,389,316.5,389,L265,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,left glazing bar at row 389,324,389,324,389,324,389,L266,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,central glazing bar at row 389,332,389,332,389,332,389,L267,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right glazing bar at row 389,340,389,340,389,339.5,389,L268,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right frame toward glass at row 389,346.5,389,347.5,389,347.5,389,L269,read,1.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right frame toward shutter at row 389,,,,,,,L270,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right louvre inner stile at row 389,352,389,351.5,389,352,389,L271,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right louvre outer stile at row 389,361.5,389,362,389,362,389,L272,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,right shutter free edge at row 389,365,389,365,389,365,389,L273,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,head ink at column 320,320,355,320,356,320,356.5,L274,tentative,0.0,1.5,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing lower window 2,top of glass at column 320,320,359,320,360,320,360,L275,tentative,0.0,1.0,2,Start of light below head,customs-front.jpg
+Customs - left wing,Left wing lower window 2,upper crossbar high stroke at column 320,320,371,320,371,320,371,L276,tentative,0.0,0.0,2,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 2,upper crossbar low stroke at column 320,320,375,320,374.5,320,374.5,L277,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 2,middle crossbar at column 320,320,385,320,385,320,385,L278,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 2,lower crossbar at column 320,320,395,320,394.5,320,394.5,L279,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 2,glass foot at column 320,320,404,320,402,320,402,L280,tentative,0.0,2.0,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing lower window 2,sill ink at column 320,320,407.5,320,408.5,320,408.5,L281,tentative,0.0,1.0,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing lower window 2 left shutter,head ink at column 307,307,355,307,355,307,355,L282,tentative,0.0,0.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 2 left shutter,panel top at column 307,307,359,307,360,307,360,L283,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 2 left shutter,panel bottom at column 307,307,371,307,370,307,370.5,L284,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 2 left shutter,foot ink at column 307,307,407,307,407,307,407,L285,tentative,0.0,0.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 2 right shutter,head ink at column 359,359,355,359,355.5,359,355.5,L286,tentative,0.0,0.5,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 2 right shutter,panel top at column 359,359,359,359,359,359,359,L287,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 2 right shutter,panel bottom at column 359,359,371,359,371,359,371,L288,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 2 right shutter,foot ink at column 359,359,407,359,408,359,407.5,L289,tentative,0.0,1.0,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left shutter to paper at row 365,403.5,365,403.5,365,403,365,L290,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left frame toward open shutter at row 365,416.5,365,416.5,365,416.5,365,L291,tentative,0.0,0.0,2,Broad frame boundary at decorated panel,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left frame to glass at row 365,424.5,365,425,365,424.5,365,L292,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right frame to glass at row 365,450.5,365,451,365,450.5,365,L293,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right frame toward open shutter at row 365,,,,,,,L294,can't tell,,,,Decorative ink merges into frame,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right shutter to paper at row 365,473.5,365,473,365,473,365,L295,read,0.5,0.0,1.5,Ink to light transition,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left shutter free edge at row 389,404.5,389,405,389,405.5,389,L296,read,1.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left louvre outer stile at row 389,407,389,408,389,408,389,L297,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left louvre inner stile at row 389,418,389,417.5,389,417.5,389,L298,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left frame toward shutter at row 389,420,389,421,389,421,389,L299,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left frame toward glass at row 389,423,389,423,389,423,389,L300,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,left glazing bar at row 389,429.5,389,429.5,389,429.5,389,L301,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,central glazing bar at row 389,437,389,437,389,437,389,L302,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right glazing bar at row 389,445,389,445.5,389,445.5,389,L303,read,0.5,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right frame toward glass at row 389,452,389,452,389,452,389,L304,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right frame toward shutter at row 389,455,389,455.5,389,456,389,L305,tentative,1.0,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right louvre inner stile at row 389,,,,,,,L306,can't tell,,,,No separate upright within broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right louvre outer stile at row 389,469,389,469.5,389,469,389,L307,tentative,0.5,0.0,2,Stile or jamb stroke in broad ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,right shutter free edge at row 389,472,389,472,389,472,389,L308,read,0.0,0.0,1.5,Centred upright ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,head ink at column 426,426,355.5,426,356.5,426,356.5,L309,tentative,0.0,1.0,2,Broad head ink,customs-front.jpg
+Customs - left wing,Left wing lower window 3,top of glass at column 426,426,359,426,360,426,360,L310,tentative,0.0,1.0,2,Start of light below head,customs-front.jpg
+Customs - left wing,Left wing lower window 3,upper crossbar high stroke at column 426,426,371,426,371.5,426,372,L311,tentative,0.0,1.0,2,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 3,upper crossbar low stroke at column 426,426,375,426,374.5,426,374.5,L312,read,0.0,0.5,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 3,middle crossbar at column 426,426,386,426,386,426,386,L313,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 3,lower crossbar at column 426,426,395,426,395,426,395,L314,read,0.0,0.0,1.5,Horizontal glazing stroke,customs-front.jpg
+Customs - left wing,Left wing lower window 3,glass foot at column 426,426,404,426,402.5,426,402.5,L315,tentative,0.0,1.5,2,Glass closes into ink at foot,customs-front.jpg
+Customs - left wing,Left wing lower window 3,sill ink at column 426,426,408,426,408.5,426,409,L316,tentative,0.0,1.0,2,Ink coincident with sill band,customs-front.jpg
+Customs - left wing,Left wing lower window 3 left shutter,head ink at column 414,414,355,414,356,414,356,L317,tentative,0.0,1.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 3 left shutter,panel top at column 414,,,,,,,L318,can't tell,,,,Decoration and frame ink merge,customs-front.jpg
+Customs - left wing,Left wing lower window 3 left shutter,panel bottom at column 414,414,371,414,371,414,371,L319,tentative,0.0,0.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 3 left shutter,foot ink at column 414,414,408,414,408.5,414,408.5,L320,tentative,0.0,0.5,2,Foot ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 3 right shutter,head ink at column 465,465,355,465,356,465,356,L321,tentative,0.0,1.0,2,Head ink continuous with band,customs-front.jpg
+Customs - left wing,Left wing lower window 3 right shutter,panel top at column 465,465,359,465,359.5,465,360,L322,tentative,0.0,1.0,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 3 right shutter,panel bottom at column 465,465,371,465,370.5,465,371,L323,tentative,0.0,0.5,2,Faint rail beside motif,customs-front.jpg
+Customs - left wing,Left wing lower window 3 right shutter,foot ink at column 465,465,408,465,408.5,465,408.5,L324,tentative,0.0,0.5,2,Foot ink continuous with band,customs-front.jpg
+Customs - middle,Flag staff,shaft at row 78,658.0,78,658.0,78,658.5,78,M01,read,0.5,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Flag staff,top at column 658,658,41.0,658,40.5,658,41.0,M02,tentative,0.0,0.5,3,Ink against paper. A faint line continues up.,customs-front.jpg
+Customs - middle,Flag socket,left at row 169,652.0,169,651.5,169,651.0,169,M03,read,1.0,0.0,2,Outside of black foot of staff.,customs-front.jpg
+Customs - middle,Flag socket,right at row 169,665.0,169,666.5,169,666.0,169,M04,read,1.5,0.0,2,Outside of black foot of staff.,customs-front.jpg
+Customs - middle,High parapet,left at row 193,560.0,193,560.0,193,560.5,193,M05,read,0.5,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,High parapet,right at row 193,753.0,193,753.0,193,753.0,193,M06,read,0.0,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,High parapet,top at column 590,590,176.0,590,174.5,590,175.0,M07,read,0.0,1.5,2,Two rules with a narrow pale slot between.,customs-front.jpg
+Customs - middle,High parapet,lower rule at column 590,590,184.0,590,184.0,590,183.5,M08,read,0.0,0.5,2,Two rules with a narrow pale slot between.,customs-front.jpg
+Customs - middle,High parapet,top at column 725,725,176.0,725,175.5,725,176.0,M09,read,0.0,0.5,2,Two rules with a narrow pale slot between.,customs-front.jpg
+Customs - middle,High parapet,lower rule at column 725,725,184.0,725,184.0,725,184.5,M10,read,0.0,0.5,2,Two rules with a narrow pale slot between.,customs-front.jpg
+Customs - middle,High parapet,left tip at row 177,556.0,177,554.5,177,555.0,177,M11,tentative,1.5,0.0,3,Projecting lip against paper.,customs-front.jpg
+Customs - middle,High parapet,right tip at row 177,758.0,177,759.5,177,759.0,177,M12,tentative,1.5,0.0,3,Projecting lip against paper.,customs-front.jpg
+Customs - middle,Rear wall beyond pitch,left upright at row 208,495.0,208,494.0,208,494.0,208,M13,tentative,1.0,0.0,3,Upper band turns into short stroke below. Crosses the band.,customs-front.jpg
+Customs - middle,Rear wall beyond pitch,right upright at row 208,819.0,208,822.0,208,822.0,208,M14,tentative,3.0,0.0,3,Upper band turns into short stroke below. Crosses the band.,customs-front.jpg
+Customs - middle,Rear wall beyond pitch,left upright at row 222,495.0,222,495.0,222,494.5,222,M15,tentative,0.5,0.0,3,Upper band turns into short stroke below. Crosses the band.,customs-front.jpg
+Customs - middle,Rear wall beyond pitch,right upright at row 222,819.0,222,819.0,222,819.0,222,M16,tentative,0.0,0.0,3,Upper band turns into short stroke below. Crosses the band.,customs-front.jpg
+Customs - middle,Rear wall coping,top at column 520,520,204.0,520,203.5,520,203.0,M17,read,0.0,1.0,2,Two fine ink rules.,customs-front.jpg
+Customs - middle,Rear wall coping,underside at column 520,520,211.0,520,212.0,520,211.5,M18,read,0.0,1.0,2,Two fine ink rules.,customs-front.jpg
+Customs - middle,Rear wall coping,top at column 786,786,206.0,786,206.0,786,206.5,M19,read,0.0,0.5,2,Two fine ink rules.,customs-front.jpg
+Customs - middle,Rear wall coping,underside at column 786,786,212.0,786,212.0,786,212.5,M20,read,0.0,0.5,2,Two fine ink rules.,customs-front.jpg
+Customs - middle,Central pitched roof,ridge at column 639,639,202.0,639,200.5,639,201.0,M21,read,0.0,1.5,2,White to dark at the top of the slope.,customs-front.jpg
+Customs - middle,Central pitched roof,ridge at column 682,682,202.0,682,200.5,682,201.0,M22,read,0.0,1.5,2,White to dark at the top of the slope.,customs-front.jpg
+Customs - middle,Central pitched roof,left peak at row 202,615.0,202,613.0,202,614.5,202,M23,tentative,2.0,0.0,3,Small upstand above the general ridge.,customs-front.jpg
+Customs - middle,Central pitched roof,right peak at row 202,706.0,202,706.0,202,706.0,202,M24,tentative,0.0,0.0,3,Small upstand above the general ridge.,customs-front.jpg
+Customs - middle,Eaves,left tip at row 233,484.0,233,482.5,233,483.0,233,M25,read,1.5,0.0,3,Trim interrupted by the turn. Right has extra dark strokes.,customs-front.jpg
+Customs - middle,Eaves,left return at row 233,554.0,233,554.0,233,553.5,233,M26,read,0.5,0.0,3,Trim interrupted by the turn. Right has extra dark strokes.,customs-front.jpg
+Customs - middle,Eaves,right return at row 233,761.0,233,760.0,233,761.5,233,M27,tentative,1.5,0.0,3,Trim interrupted by the turn. Right has extra dark strokes.,customs-front.jpg
+Customs - middle,Eaves,right tip at row 233,,,,,,,M28,can't tell,,,,Trim interrupted by the turn. Right has extra dark strokes. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Eaves,left end at row 240,489.0,240,487.5,240,488.0,240,M29,tentative,1.5,0.0,3,Ends of dark marks at lower edge of trim.,customs-front.jpg
+Customs - middle,Eaves,left return at row 240,,,,,,,M30,can't tell,,,,Ends of dark marks at lower edge of trim. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Eaves,right return at row 240,759.0,240,759.0,240,759.5,240,M31,tentative,0.5,0.0,3,Ends of dark marks at lower edge of trim.,customs-front.jpg
+Customs - middle,Eaves,outer hook at row 240,842.0,240,843.5,240,844.0,240,M32,tentative,2.0,0.0,3,Ends of dark marks at lower edge of trim.,customs-front.jpg
+Customs - middle,Eaves trim,upper at column 520,520,232.0,520,232.0,520,232.0,M33,tentative,0.0,0.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,middle at column 520,520,236.0,520,235.0,520,235.0,M34,tentative,0.0,1.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,lower at column 520,,,,,,,M35,can't tell,,,,Wide upper line against hatching. Lower lines lie below white gaps. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Eaves trim,upper at column 640,640,232.0,640,232.0,640,232.0,M36,tentative,0.0,0.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,middle at column 640,640,237.0,640,236.0,640,236.0,M37,tentative,0.0,1.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,lower at column 640,640,242.0,640,241.0,640,241.5,M38,tentative,0.0,1.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,upper at column 785,785,233.0,785,232.0,785,232.5,M39,tentative,0.0,1.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,middle at column 785,785,237.0,785,237.0,785,237.0,M40,tentative,0.0,0.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Eaves trim,lower at column 785,785,243.0,785,242.0,785,242.5,M41,tentative,0.0,1.0,2,Wide upper line against hatching. Lower lines lie below white gaps.,customs-front.jpg
+Customs - middle,Central wall below eaves,left at row 250,561.0,250,561.0,250,561.0,250,M42,read,0.0,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Central wall below eaves,right at row 250,755.0,250,755.0,250,754.5,250,M43,read,0.5,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 481,481,255.0,481,253.5,481,253.0,M44,tentative,0.0,2.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 481,481,263.0,481,261.5,481,262.0,M45,read,0.0,1.5,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 548,548,255.0,548,253.5,548,253.0,M46,tentative,0.0,2.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 548,,,,,,,M47,can't tell,,,,Edges of the broad band. Underside lost in some of the lintels. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 624,624,255.0,624,253.5,624,254.0,M48,read,0.0,1.5,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 624,624,263.0,624,263.5,624,264.0,M49,read,0.0,1.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 690,690,255.0,690,254.5,690,254.0,M50,read,0.0,1.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 690,690,263.0,690,263.5,690,264.0,M51,read,0.0,1.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 766,766,256.0,766,254.5,766,255.0,M52,read,0.0,1.5,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 766,,,,,,,M53,can't tell,,,,Edges of the broad band. Underside lost in some of the lintels. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Continuous upper band,top at column 839,839,256.0,839,255.5,839,255.0,M54,read,0.0,1.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Continuous upper band,lower edge at column 839,839,264.0,839,262.5,839,262.0,M55,tentative,0.0,2.0,3,Edges of the broad band. Underside lost in some of the lintels.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 481,481,310.0,481,309.0,481,309.0,M56,tentative,0.0,1.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 481,481,314.0,481,313.0,481,313.0,M57,tentative,0.0,1.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 547,547,310.0,547,310.0,547,310.0,M58,tentative,0.0,0.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 547,547,314.0,547,314.0,547,313.5,M59,tentative,0.0,0.5,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 599,599,310.0,599,310.0,599,309.5,M60,tentative,0.0,0.5,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 599,599,314.0,599,314.0,599,314.0,M61,tentative,0.0,0.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 676,676,311.0,676,310.0,676,310.0,M62,tentative,0.0,1.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 676,676,315.0,676,315.0,676,314.5,M63,tentative,0.0,0.5,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 749,749,311.0,749,311.0,749,310.5,M64,tentative,0.0,0.5,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 749,749,315.0,749,315.0,749,315.0,M65,tentative,0.0,0.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,top at column 838,838,311.0,838,311.0,838,311.0,M66,tentative,0.0,0.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Band below upper lights,underside at column 838,838,315.0,838,316.0,838,315.5,M67,tentative,0.0,1.0,2,Ink rules at sill and fascia.,customs-front.jpg
+Customs - middle,Upper wall joints,left at row 289,492.0,289,491.0,289,492.5,289,M68,read,1.5,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Upper wall joints,right at row 289,821.0,289,820.0,289,820.0,289,M69,tentative,1.0,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Left upper recess,outer edge at row 304,513.0,304,512.5,304,512.0,304,M70,tentative,1.0,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Left upper recess,inner stroke at row 304,516.0,304,517.0,304,516.5,304,M71,tentative,1.0,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Left upper recess,first bar at row 304,527.0,304,527.0,304,527.0,304,M72,tentative,0.0,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Left upper recess,second bar at row 304,,,,,,,M73,can't tell,,,,Shade obscures upper parts. Possible bars and shutter divisions. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Left upper recess,third bar at row 304,539.0,304,539.0,304,539.5,304,M74,tentative,0.5,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Left upper recess,right limit at row 304,550.0,304,552.0,304,551.5,304,M75,tentative,2.0,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Upper left support,left at row 283,553.0,283,553.5,283,553.0,283,M76,read,0.5,0.0,2,Light upright below a dark capital.,customs-front.jpg
+Customs - middle,Upper left support,right at row 283,564.0,283,564.5,283,564.0,283,M77,read,0.5,0.0,2,Light upright below a dark capital.,customs-front.jpg
+Customs - middle,Upper right support,left at row 283,746.0,283,747.5,283,748.0,283,M78,tentative,2.0,0.0,2,Light upright below a dark capital.,customs-front.jpg
+Customs - middle,Upper right support,right at row 283,759.0,283,759.5,283,759.0,283,M79,read,0.5,0.0,2,Light upright below a dark capital.,customs-front.jpg
+Customs - middle,Right upper recess,left limit at row 305,764.0,305,764.0,305,763.5,305,M80,tentative,0.5,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Right upper recess,first bar at row 305,779.0,305,779.0,305,779.5,305,M81,tentative,0.5,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Right upper recess,second bar at row 305,,,,,,,M82,can't tell,,,,Shade obscures upper parts. Possible bars and shutter divisions. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Right upper recess,third bar at row 305,,,,,,,M83,can't tell,,,,Shade obscures upper parts. Possible bars and shutter divisions. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Right upper recess,right limit at row 305,802.0,305,802.0,305,801.0,305,M84,tentative,1.0,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Right upper recess,outer edge at row 305,804.0,305,803.5,305,804.0,305,M85,tentative,0.5,0.0,3,Shade obscures upper parts. Possible bars and shutter divisions.,customs-front.jpg
+Customs - middle,Left upper recess,left of white panel at row 304,570.0,304,570.5,304,571.0,304,M86,read,1.0,0.0,2,Small white panel below hatched field.,customs-front.jpg
+Customs - middle,Left upper recess,right of white panel at row 304,588.0,304,588.5,304,588.0,304,M87,read,0.5,0.0,2,Small white panel below hatched field.,customs-front.jpg
+Customs - middle,Right upper recess,left of white panel at row 304,726.0,304,725.5,304,726.0,304,M88,read,0.5,0.0,2,Small white panel below hatched field.,customs-front.jpg
+Customs - middle,Right upper recess,right of white panel at row 304,743.0,304,743.5,304,744.0,304,M89,read,1.0,0.0,2,Small white panel below hatched field.,customs-front.jpg
+Customs - middle,Upper recess,head at column 557,557,269.0,557,270.5,557,272.0,M90,tentative,0.0,3.0,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,sill at column 557,557,310.0,557,307.5,557,308.0,M91,tentative,0.0,2.5,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,panel head at column 572,572,299.0,572,298.5,572,298.0,M92,tentative,0.0,1.0,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,sill at column 572,572,310.0,572,307.5,572,308.0,M93,tentative,0.0,2.5,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,panel head at column 729,729,299.0,729,300.5,729,301.0,M94,tentative,0.0,2.0,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,sill at column 729,729,310.0,729,308.5,729,309.0,M95,tentative,0.0,1.5,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,head at column 751,751,269.0,751,270.5,751,269.0,M96,tentative,0.0,1.5,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper recess,sill at column 751,751,310.0,751,308.5,751,309.0,M97,tentative,0.0,1.5,3,"Black to the bright portion, then to the sill band.",customs-front.jpg
+Customs - middle,Upper central window,left inside at row 288,597.0,288,596.5,288,597.0,288,M98,read,0.5,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,bar 1 at row 288,608.0,288,609.0,288,608.5,288,M99,read,1.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,bar 2 at row 288,621.0,288,621.0,288,621.0,288,M100,read,0.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,heavy mullion 1 at row 288,635.0,288,636.0,288,635.0,288,M101,read,1.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,bar 3 at row 288,650.0,288,650.0,288,650.0,288,M102,read,0.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,centre mark at row 288,659.0,288,659.0,288,658.5,288,M103,tentative,0.5,0.0,2,Fine mark in centre is also on the roof and could be a fold or axis.,customs-front.jpg
+Customs - middle,Upper central window,bar 4 at row 288,668.0,288,668.0,288,668.5,288,M104,read,0.5,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,heavy mullion 2 at row 288,681.0,288,682.0,288,681.0,288,M105,read,1.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,bar 5 at row 288,695.0,288,695.0,288,695.0,288,M106,read,0.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,bar 6 at row 288,708.0,288,707.0,288,707.5,288,M107,read,1.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,right inside at row 288,719.0,288,718.5,288,718.0,288,M108,read,1.0,0.0,2,Position across the pale panes. M103 is a separate faint mark.,customs-front.jpg
+Customs - middle,Upper central window,head at column 603,603,264.0,603,263.5,603,263.0,M109,read,0.0,1.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,high rail at column 603,603,279.0,603,279.0,603,279.0,M110,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,low rail at column 603,603,296.0,603,295.0,603,296.0,M111,read,0.0,1.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,sill at column 603,603,310.0,603,308.5,603,308.0,M112,tentative,0.0,2.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,head at column 644,644,264.0,644,264.5,644,264.0,M113,read,0.0,0.5,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,high rail at column 644,644,279.0,644,279.0,644,279.0,M114,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,low rail at column 644,644,296.0,644,296.0,644,296.0,M115,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,sill at column 644,644,310.0,644,308.5,644,309.0,M116,read,0.0,1.5,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,head at column 688,688,264.0,688,263.5,688,264.0,M117,read,0.0,0.5,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,high rail at column 688,688,279.0,688,279.5,688,280.0,M118,read,0.0,1.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,low rail at column 688,688,296.0,688,296.0,688,296.0,M119,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,sill at column 688,,,,,,,M120,can't tell,,,,Glazing seen as pale rectangles. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Upper central window,head at column 713,713,264.0,713,263.5,713,264.0,M121,read,0.0,0.5,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,high rail at column 713,713,279.0,713,279.0,713,279.0,M122,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,low rail at column 713,713,296.0,713,296.0,713,296.0,M123,read,0.0,0.0,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Upper central window,sill at column 713,713,310.0,713,308.5,713,309.0,M124,read,0.0,1.5,2,Glazing seen as pale rectangles.,customs-front.jpg
+Customs - middle,Uprights in middle band,left at row 339,561.0,339,561.0,339,561.0,339,M125,read,0.0,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Uprights in middle band,right at row 339,755.0,339,755.0,339,754.5,339,M126,read,0.5,0.0,2,Centre of drawn stroke.,customs-front.jpg
+Customs - middle,Sheet centre,axis at row 339,,,,,,,M127,can't tell,,,,Hairline through several fields. Do not use as a column. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 480,480,352.0,480,350.5,480,350.0,M128,tentative,0.0,2.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 480,480,360.0,480,359.5,480,360.0,M129,read,0.0,0.5,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 546,546,352.0,546,350.5,546,351.0,M130,read,0.0,1.5,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 546,546,360.0,546,360.5,546,360.0,M131,read,0.0,0.5,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 619,619,352.0,619,351.5,619,351.0,M132,read,0.0,1.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 619,,,,,,,M133,can't tell,,,,Dark band. In the middle this includes shading under the lintel. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 682,682,353.0,682,351.5,682,351.0,M134,tentative,0.0,2.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 682,682,361.0,682,363.5,682,364.0,M135,tentative,0.0,3.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 751,751,353.0,751,352.5,751,352.0,M136,read,0.0,1.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 751,751,361.0,751,361.5,751,362.0,M137,read,0.0,1.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,top at column 836,836,353.0,836,352.5,836,352.0,M138,read,0.0,1.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor head,underside at column 836,836,361.0,836,361.5,836,362.0,M139,read,0.0,1.0,3,Dark band. In the middle this includes shading under the lintel.,customs-front.jpg
+Customs - middle,Ground floor end piers,left outer at row 393,490.0,393,490.0,393,490.0,393,M140,tentative,0.0,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,left inner at row 393,494.0,393,493.0,393,493.5,393,M141,tentative,1.0,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,right inner at row 393,820.0,393,820.0,393,819.5,393,M142,tentative,0.5,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,right outer at row 393,824.0,393,824.0,393,824.0,393,M143,tentative,0.0,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,left outer at row 430,488.0,430,488.5,430,489.0,430,M144,tentative,1.0,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,left inner at row 430,494.0,430,494.0,430,493.5,430,M145,tentative,0.5,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,right inner at row 430,820.0,430,820.0,430,819.5,430,M146,tentative,0.5,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Ground floor end piers,right outer at row 430,824.0,430,824.0,430,823.5,430,M147,tentative,0.5,0.0,2,Two ink lines around a slender strip.,customs-front.jpg
+Customs - middle,Left ground light,left at row 390,510.0,390,510.0,390,509.5,390,M148,tentative,0.5,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Left ground light,bar 1 at row 390,514.0,390,514.0,390,514.0,390,M149,tentative,0.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Left ground light,bar 2 at row 390,519.0,390,519.0,390,519.0,390,M150,tentative,0.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Left ground light,bar 3 at row 390,523.0,390,523.0,390,523.0,390,M151,tentative,0.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Left ground light,bar 4 at row 390,528.0,390,529.0,390,529.0,390,M152,tentative,1.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Left ground light,bar 5 at row 390,,,,,,,M153,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Left ground light,bar 6 at row 390,,,,,,,M154,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Left ground light,right at row 390,,,,,,,M155,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Right ground light,left at row 390,776.0,390,775.0,390,775.0,390,M156,tentative,1.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Right ground light,bar 1 at row 390,,,,,,,M157,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Right ground light,bar 2 at row 390,786.0,390,786.0,390,786.0,390,M158,tentative,0.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Right ground light,bar 3 at row 390,792.0,390,792.0,390,792.5,390,M159,tentative,0.5,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Right ground light,bar 4 at row 390,,,,,,,M160,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Right ground light,bar 5 at row 390,801.0,390,801.0,390,801.0,390,M161,tentative,0.0,0.0,2,"Grille in half shade, partly merging with outer supports.",customs-front.jpg
+Customs - middle,Right ground light,right at row 390,,,,,,,M162,can't tell,,,,"Grille in half shade, partly merging with outer supports. The stroke is not distinct across the three reads.",customs-front.jpg
+Customs - middle,Ground side openings,head at column 503,,,,,,,M163,can't tell,,,,Clear portion to dark band. Diagonal shade crosses heads. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 503,503,409.0,503,408.5,503,408.0,M164,tentative,0.0,1.0,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 503,503,415.0,503,416.5,503,416.0,M165,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,head at column 519,519,360.0,519,361.5,519,361.0,M166,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 519,,,,,,,M167,can't tell,,,,Clear portion to dark band. Diagonal shade crosses heads. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 519,519,415.0,519,416.5,519,416.0,M168,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,head at column 525,525,360.0,525,361.5,525,361.0,M169,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 525,525,409.0,525,406.5,525,407.0,M170,tentative,0.0,2.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 525,525,415.0,525,416.5,525,416.0,M171,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,head at column 791,791,362.0,791,362.5,791,363.0,M172,tentative,0.0,1.0,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 791,791,410.0,791,407.5,791,408.0,M173,tentative,0.0,2.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 791,791,416.0,791,416.5,791,417.0,M174,tentative,0.0,1.0,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,head at column 799,,,,,,,M175,can't tell,,,,Clear portion to dark band. Diagonal shade crosses heads. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 799,799,410.0,799,407.5,799,408.0,M176,tentative,0.0,2.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 799,799,416.0,799,416.5,799,417.0,M177,tentative,0.0,1.0,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,head at column 812,,,,,,,M178,can't tell,,,,Clear portion to dark band. Diagonal shade crosses heads. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground side openings,sill at column 812,812,410.0,812,409.5,812,410.0,M179,tentative,0.0,0.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,below sill at column 812,812,416.0,812,417.5,812,417.0,M180,tentative,0.0,1.5,3,Clear portion to dark band. Diagonal shade crosses heads.,customs-front.jpg
+Customs - middle,Ground side openings,high rail at column 519,519,371.0,519,370.0,519,370.0,M181,tentative,0.0,1.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Ground side openings,middle rail at column 519,519,383.0,519,383.0,519,383.0,M182,tentative,0.0,0.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Ground side openings,low rail at column 519,519,397.0,519,396.0,519,396.0,M183,tentative,0.0,1.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Ground side openings,high rail at column 791,791,373.0,791,373.0,791,373.0,M184,tentative,0.0,0.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Ground side openings,middle rail at column 791,791,386.0,791,386.0,791,386.0,M185,tentative,0.0,0.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Ground side openings,low rail at column 791,791,397.0,791,397.0,791,397.0,M186,tentative,0.0,0.0,2,Bars across pale panes.,customs-front.jpg
+Customs - middle,Left broad support,left at row 380,544.0,380,543.5,380,544.0,380,M187,read,0.5,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Left broad support,centre line at row 380,561.0,380,560.0,380,560.5,380,M188,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Left broad support,right at row 380,578.0,380,577.5,380,577.0,380,M189,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,left at row 380,737.0,380,737.5,380,738.0,380,M190,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,centre line at row 380,754.0,380,754.0,380,754.5,380,M191,read,0.5,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,right at row 380,770.0,380,769.5,380,769.0,380,M192,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Left broad support,left at row 430,544.0,430,544.5,430,545.0,430,M193,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Left broad support,centre line at row 430,561.0,430,560.0,430,560.5,430,M194,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Left broad support,right at row 430,578.0,430,576.5,430,577.0,430,M195,read,1.5,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,left at row 430,737.0,430,738.5,430,738.0,430,M196,read,1.5,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,centre line at row 430,754.0,430,754.0,430,754.0,430,M197,read,0.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Right broad support,right at row 430,770.0,430,769.5,430,769.0,430,M198,read,1.0,0.0,2,Bright field with continuous line through centre. Beside grille.,customs-front.jpg
+Customs - middle,Middle opening,left at row 387,610.0,387,611.5,387,611.0,387,M199,read,1.5,0.0,3,Dark edge of central blank field.,customs-front.jpg
+Customs - middle,Middle opening,sheet axis at row 387,,,,,,,M200,can't tell,,,,Broad blank opening. Centre hairline continues down from upper parts. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Middle opening,right at row 387,703.0,387,703.5,387,703.0,387,M201,read,0.5,0.0,3,Dark edge of central blank field.,customs-front.jpg
+Customs - middle,Inner supports,outer left at row 418,582.0,418,583.5,418,583.0,418,M202,read,1.5,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Inner supports,inner left at row 418,605.0,418,605.0,418,605.5,418,M203,read,0.5,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Inner supports,left jamb at row 418,610.0,418,610.0,418,609.5,418,M204,read,0.5,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Inner supports,right jamb at row 418,704.0,418,704.0,418,704.0,418,M205,read,0.0,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Inner supports,inner right at row 418,708.0,418,708.0,418,708.0,418,M206,tentative,0.0,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Inner supports,outer right at row 418,733.0,418,733.0,418,733.0,418,M207,tentative,0.0,0.0,2,Narrow ink returns beside the blank opening.,customs-front.jpg
+Customs - middle,Broad supports,head at column 550,550,361.0,550,360.5,550,360.0,M208,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,top of base at column 550,550,444.0,550,444.0,550,444.0,M209,read,0.0,0.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,foot at column 550,550,450.0,550,450.0,550,449.5,M210,read,0.0,0.5,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,head at column 570,570,361.0,570,360.5,570,360.0,M211,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,top of base at column 570,570,444.0,570,444.0,570,444.5,M212,read,0.0,0.5,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,foot at column 570,570,450.0,570,449.0,570,449.5,M213,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,head at column 743,743,361.0,743,361.5,743,361.0,M214,read,0.0,0.5,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,top of base at column 743,743,444.0,743,445.0,743,444.5,M215,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,foot at column 743,743,450.0,743,450.0,743,451.0,M216,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,head at column 763,763,361.0,763,362.5,763,362.0,M217,read,0.0,1.5,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,top of base at column 763,763,444.0,763,445.0,763,445.5,M218,read,0.0,1.5,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Broad supports,foot at column 763,763,450.0,763,451.0,763,451.0,M219,read,0.0,1.0,2,Ink on white across base.,customs-front.jpg
+Customs - middle,Inner supports,head at column 596,596,400.0,596,400.5,596,400.0,M220,read,0.0,0.5,2,White field below dark panel.,customs-front.jpg
+Customs - middle,Inner supports,foot at column 596,596,450.0,596,450.0,596,449.5,M221,read,0.0,0.5,2,White field below dark panel.,customs-front.jpg
+Customs - middle,Inner supports,head at column 717,717,400.0,717,401.5,717,401.0,M222,read,0.0,1.5,2,White field below dark panel.,customs-front.jpg
+Customs - middle,Inner supports,foot at column 717,717,450.0,717,451.0,717,450.5,M223,read,0.0,1.0,2,White field below dark panel.,customs-front.jpg
+Customs - middle,Centre opening and low panels,head at column 623,623,364.0,623,364.5,623,364.0,M224,read,0.0,0.5,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,top rail at column 623,623,426.0,623,426.0,623,426.0,M225,read,0.0,0.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,lower rail at column 623,623,431.0,623,430.0,623,430.5,M226,tentative,0.0,1.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,bottom rail at column 623,623,444.0,623,444.0,623,444.0,M227,read,0.0,0.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,base at column 623,623,450.0,623,450.0,623,450.0,M228,read,0.0,0.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,head at column 676,676,364.0,676,364.5,676,364.0,M229,read,0.0,0.5,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,top rail at column 676,676,426.0,676,426.0,676,426.5,M230,read,0.0,0.5,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,lower rail at column 676,676,431.0,676,431.0,676,430.5,M231,read,0.0,0.5,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,bottom rail at column 676,676,444.0,676,445.0,676,444.5,M232,read,0.0,1.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre opening and low panels,base at column 676,676,450.0,676,450.0,676,450.0,M233,read,0.0,0.0,2,Vertical cut through white field and lower inset.,customs-front.jpg
+Customs - middle,Centre low panels,left outer at row 439,610.0,439,610.0,439,609.5,439,M234,tentative,0.5,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,left inner at row 439,616.0,439,616.0,439,615.5,439,M235,tentative,0.5,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,left return at row 439,652.0,439,652.0,439,652.0,439,M236,tentative,0.0,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,left rail end at row 439,655.0,439,655.0,439,655.0,439,M237,tentative,0.0,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,right start at row 439,660.0,439,660.0,439,660.0,439,M238,tentative,0.0,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,right rail end at row 439,664.0,439,664.0,439,664.0,439,M239,tentative,0.0,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,right inner at row 439,696.0,439,696.0,439,696.0,439,M240,tentative,0.0,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,right outer at row 439,700.0,439,700.0,439,699.5,439,M241,tentative,0.5,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Centre low panels,outer stroke at row 439,705.0,439,705.0,439,704.5,439,M242,tentative,0.5,0.0,2,Uprights under central rail.,customs-front.jpg
+Customs - middle,Ground at centre,top at column 509,509,450.0,509,449.0,509,449.5,M243,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,middle at column 509,509,455.0,509,454.0,509,454.0,M244,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,lower at column 509,509,459.0,509,458.0,509,458.0,M245,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,top at column 628,628,450.0,628,450.0,628,450.0,M246,tentative,0.0,0.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,middle at column 628,628,455.0,628,454.0,628,454.0,M247,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,lower at column 628,628,459.0,628,459.0,628,458.5,M248,tentative,0.0,0.5,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,top at column 695,695,451.0,695,450.0,695,450.0,M249,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,middle at column 695,,,,,,,M250,can't tell,,,,Pavement and faint lines below. Lower one may be sheet rule. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground at centre,lower at column 695,695,460.0,695,459.0,695,459.0,M251,tentative,0.0,1.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,top at column 790,790,451.0,790,451.0,790,451.0,M252,tentative,0.0,0.0,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Ground at centre,middle at column 790,,,,,,,M253,can't tell,,,,Pavement and faint lines below. Lower one may be sheet rule. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Ground at centre,lower at column 790,790,460.0,790,460.0,790,459.5,M254,tentative,0.0,0.5,2,Pavement and faint lines below. Lower one may be sheet rule.,customs-front.jpg
+Customs - middle,Right upper joint,left stroke at row 296,820.0,296,820.0,296,820.5,296,M255,tentative,0.5,0.0,2,Both strokes visible at this height.,customs-front.jpg
+Customs - middle,Right upper joint,right stroke at row 296,824.0,296,824.0,296,824.5,296,M256,tentative,0.5,0.0,2,Both strokes visible at this height.,customs-front.jpg
+Customs - middle,Left upper joint,left stroke at row 293,490.0,293,491.0,293,491.0,293,M257,tentative,1.0,0.0,2,Pair not separable at all heights.,customs-front.jpg
+Customs - middle,Left upper joint,right stroke at row 293,,,,,,,M258,can't tell,,,,Pair not separable at all heights. The stroke is not distinct across the three reads.,customs-front.jpg
+Customs - middle,Lower right light,high pane at column 795,795,364.0,795,363.5,795,363.0,M259,tentative,0.0,1.0,2,Glazing cut at right of the middle bar.,customs-front.jpg
+Customs - middle,Lower right light,low pane at column 795,795,407.0,795,407.5,795,407.0,M260,tentative,0.0,0.5,2,Glazing cut at right of the middle bar.,customs-front.jpg
+Customs - middle,Lower left light,high pane at column 521,521,362.0,521,362.5,521,361.0,M261,tentative,0.0,1.5,2,Glazing cut at right of a bar.,customs-front.jpg
+Customs - middle,Lower left light,low pane at column 521,521,407.0,521,405.5,521,406.0,M262,tentative,0.0,1.5,2,Glazing cut at right of a bar.,customs-front.jpg
+Customs - middle,Top of roof before upstand,high ink at column 534,534,205.0,534,204.0,534,205.5,M263,tentative,0.0,1.5,2,Across the upper blank section.,customs-front.jpg
+Customs - middle,Top of roof before upstand,low ink at column 534,534,212.0,534,212.0,534,212.0,M264,tentative,0.0,0.0,2,Across the upper blank section.,customs-front.jpg
+Customs - middle,Upper window,sill line at column 701,701,310.0,701,310.0,701,310.5,M265,tentative,0.0,0.5,2,Both strokes below a bright pane.,customs-front.jpg
+Customs - middle,Upper window,rule below at column 701,701,315.0,701,315.0,701,314.5,M266,tentative,0.0,0.5,2,Both strokes below a bright pane.,customs-front.jpg
+Customs - middle,Roof,High left projecting tip,556,176,555,175,555,175.5,M267,tentative,1.0,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,High right projecting tip,758,177,758,176,758.5,176,M268,tentative,0.5,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,High wall left foot,560,205,560.5,204,560,204,M269,tentative,0.5,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,High wall right foot,754,206,753.5,205,754,206,M270,tentative,0.5,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Ridge left nib,615,199,615,198.5,614.5,199.5,M271,tentative,0.5,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Ridge right nib,706,199,706,198.5,705.5,198.5,M272,tentative,0.5,0.5,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Left tip of eaves,483,231,483.5,231,483,231.5,M273,tentative,0.5,0.5,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Eaves left turn,554,231,553.5,231,553,231,M274,tentative,1.0,0.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Eaves right turn,761,233,760.5,233.5,760.5,233,M275,tentative,0.5,0.5,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Right bend before dark hook,831,232,830,231.5,831.5,232,M276,tentative,1.5,0.5,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - middle,Roof,Low right end of hook,844,244,843,245,843.5,244.5,M277,tentative,1.0,1.0,3,Three views of thick ink at the turn. Check which rule it belongs to.,customs-front.jpg
+Customs - right wing,Right wing at x 850,parapet cap top stroke,850,207,850,207.5,850,207,R01,read,0.0,0.5,2,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,parapet cap lower stroke,850,213,850,213,850,213,R02,read,0.0,0.0,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,upper head band top,850,257,850,257,850,257.5,R03,tentative,0.0,0.5,2,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,upper head band bottom,850,261,850,260.5,850,261,R04,read,0.0,0.5,2,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,upper sill band top,850,311,850,311.5,850,311,R05,read,0.0,0.5,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,upper sill band bottom,850,315,850,315.5,850,315.5,R06,read,0.0,0.5,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,lower head band top,850,354,850,354,850,354.5,R07,tentative,0.0,0.5,2,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,lower head band bottom,850,359,850,357.5,850,358.5,R08,read,0.0,1.5,2,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,lower sill band top,850,411,850,411,850,411,R09,read,0.0,0.0,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,lower sill band bottom,850,415,850,415,850,415,R10,read,0.0,0.0,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,ground upper stroke,850,455,850,455,850,455,R11,tentative,0.0,0.0,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 850,ground lower stroke,850,460,850,460,850,460,R12,read,0.0,0.0,1.5,Head strokes partly merge.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,parapet cap top stroke,1029,207.5,1029,207.5,1029,207.5,R13,read,0.0,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,parapet cap lower stroke,1029,214,1029,213.5,1029,214,R14,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,upper head band top,1029,257,1029,258,1029,258,R15,tentative,0.0,1.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,upper head band bottom,1029,262,1029,261.5,1029,262,R16,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,upper sill band top,1029,312,1029,312.5,1029,312.5,R17,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,upper sill band bottom,1029,316,1029,316.5,1029,316.5,R18,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,lower head band top,1029,355,1029,355,1029,355,R19,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,lower head band bottom,1029,360,1029,359.5,1029,359.5,R20,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,lower sill band top,1029,412,1029,412.5,1029,412,R21,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,lower sill band bottom,1029,416,1029,417,1029,416.5,R22,read,0.0,1.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,ground upper stroke,1029,456,1029,456.5,1029,456.5,R23,tentative,0.0,0.5,1.5,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1029,ground lower stroke,1029,461,1029,461,1029,461,R24,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,parapet cap top stroke,1120,208,1120,207.5,1120,207.5,R25,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,parapet cap lower stroke,1120,214,1120,213.5,1120,214,R26,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,upper head band top,1120,258,1120,258,1120,257.5,R27,tentative,0.0,0.5,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,upper head band bottom,1120,262,1120,262,1120,262,R28,read,0.0,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,upper sill band top,1120,312,1120,312,1120,312,R29,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,upper sill band bottom,1120,316,1120,316.5,1120,316.5,R30,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,lower head band top,1120,355,1120,356,1120,355.5,R31,tentative,0.0,1.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,lower head band bottom,1120,360,1120,358.5,1120,359,R32,read,0.0,1.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,lower sill band top,1120,413,1120,413,1120,413,R33,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,lower sill band bottom,1120,417,1120,417.5,1120,417.5,R34,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,ground upper stroke,1120,456,1120,456.5,1120,456.5,R35,tentative,0.0,0.5,1.5,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1120,ground lower stroke,1120,461,1120,461,1120,461,R36,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,parapet cap top stroke,1284,207.5,1284,208,1284,207.5,R37,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,parapet cap lower stroke,1284,214,1284,213.5,1284,213.5,R38,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,upper head band top,1284,257,1284,258,1284,258,R39,tentative,0.0,1.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,upper head band bottom,1284,262,1284,261.5,1284,261.5,R40,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,upper sill band top,1284,312,1284,312,1284,312,R41,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,upper sill band bottom,1284,316,1284,316,1284,316.5,R42,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,wide door threshold,1284,417,1284,417,1284,417,R43,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,landing top,1284,426,1284,426.5,1284,426.5,R44,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,ground upper stroke,1284,457,1284,457,1284,457,R45,tentative,0.0,0.0,1.5,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right wing at x 1284,ground lower stroke,1284,462,1284,462,1284,462,R46,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,cap top end,1311,207,1311,207,1311,207,R47,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,cap underside end,1310,213,1310,213,1310.5,213,R48,tentative,0.5,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,parapet high,1305,217,1305,217,1305,217,R49,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,parapet middle,1305,240,1305,240,1305,240,R50,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,parapet low,1305,255,1305,255,1305,255,R51,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,upper head band top end,1309,258,1308.5,258,1309,258,R52,tentative,0.5,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,upper head band bottom end,1309,261,1309,261,1309,261,R53,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,upper wall inner line,1299,285,1299,285,1299,285,R54,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,upper wall outer line,1302,285,1302,285,1302,285,R55,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,upper sill band top end,1309,312,1308.5,312,1308.5,312,R56,tentative,0.5,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,upper sill band bottom end,1310,316,1309,316,1309.5,316,R57,tentative,1.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Right outer edge,ground floor wall high,1304.5,325,1305,325,1304.5,325,R58,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,ground floor wall middle,1304.5,370,1304.5,370,1305,370,R59,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,ground floor wall low,1304.5,412,1304.5,412,1304.5,412,R60,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,landing right turn,1307,426,1307,426,1307.5,426,R61,read,0.5,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,plinth right,1307,443,1307.5,443,1307.5,443,R62,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Right outer edge,plinth near ground,1307.5,456,1307.5,456,1307.5,456,R63,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall at upper sill band,1133,317,1133,317,1133,317,R64,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall above lower head band,1133,336,1133,336,1133,336,R65,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall at lower head band,1133,352,1133,352,1133,352,R66,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,head band upper tip,1135,355,1135.5,355,1135.5,355,R67,tentative,0.5,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,head band lower tip,1135,360,1135,360,1135,360,R68,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall below head band,1131,365,1131,365,1131,365,R69,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall between bands,1131,395,1130.5,395,1131,395,R70,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,wall above sill band,1131,409,1131,409,1131,409,R71,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band upper tip,1135,413,1135,413,1135,413,R72,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band lower tip,1135,417,1135,417,1135,417,R73,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,short right stroke above landing,1132,421,1132,421,1132,421,R74,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,short left stroke above landing,1126,421,1126,421,1126,421,R75,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band top at door left,968,412,967.5,412,968,412,R76,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band bottom at door left,968,416,968,416,968,416,R77,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band top at door right,1006,412,1006.5,412,1006,412,R78,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower wing breaks,sill band bottom at door right,1006,416,1006,416,1006,416,R79,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,left turn,1122,426,1122,426,1122,426,R80,tentative,0.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Wide door landing,right turn,1307,426,1307,426,1307.5,426,R81,read,0.5,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,threshold outer left,1165,417,1165,417,1165,417,R82,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,threshold inner left,1171,417,1170,417,1171,417,R83,read,1.0,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,threshold inner right,1264,417,1264.5,417,1264,417,R84,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,threshold outer right,1270,417,1270.5,417,1270,417,R85,read,0.5,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,left stroke at landing,1171,426,1171.5,426,1171,426,R86,read,0.5,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,right stroke at landing,1264,426,1265,426,1264.5,426,R87,read,1.0,0.0,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door landing,threshold at wall right,1305,417,1305,417,1305,417,R88,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,riser 1,1083.5,454,1084,454,1084,454,R89,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,riser 2,1093,448,1093,448,1093,448,R90,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,riser 3,1102,441,1102.5,441,1102.5,441,R91,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,riser 4,1111.5,435,1111.5,435,1112,435,R92,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,riser 5,1121.5,429,1122,429,1122,429,R93,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,tread 1,1088,451,1088,450.5,1088,451,R94,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,tread 2,1097,445,1097,445.5,1097,445,R95,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,tread 3,1106,438,1106,438.5,1106,438,R96,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,tread 4,1117,432,1117,432,1117,432,R97,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,landing edge,1124,426,1124,426.5,1124,426,R98,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,foot of first riser,1083.5,456,1084,456,1084,456,R99,tentative,0.5,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Stairs up to wide door,lower end of short upright by top step,1126,432,1126,431.5,1126,432,R100,tentative,0.0,0.5,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,left shutter outside,866.5,296,866.5,296,866.5,296,R101,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,left shutter outer stile,870,296,870,296,870,296,R102,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,left shutter inner stile,881,296,882,296,882.5,296,R103,tentative,1.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,left jamb,885,296,885.5,296,885.5,296,R104,tentative,0.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,left glazing bar,891.5,296,891,296,891.5,296,R105,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,centre mullion,899.5,296,899.5,296,899,296,R106,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,right glazing bar,909,296,908.5,296,908.5,296,R107,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,right jamb,916,296,916.5,296,916.5,296,R108,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,right shutter inner stile,921,296,921,296,921.5,296,R109,tentative,0.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,right shutter outer stile,932,296,931.5,296,931,296,R110,tentative,1.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,right shutter outside,935,296,935,296,935,296,R111,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,head,905,262,905,263,905,263,R112,tentative,0.0,1.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,transom top,905,276,905,276,905,276,R113,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,transom bottom,905,279,905,279,905,279,R114,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,middle bar,905,289,905,289.5,905,289,R115,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,lower bar,905,298,905,298,905,298,R116,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,glazing bottom,905,308.5,905,308.5,905,308,R117,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,sill upper stroke,905,312,905,311,905,311,R118,tentative,0.0,1.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,sill lower stroke,905,316,905,316,905,316,R119,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Left shutter head,875,262,875,260.5,875,261,R120,tentative,0.0,1.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Left shutter rail above slats,875,278,875,277,875,277,R121,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Left shutter foot,875,311,875,311.5,875,311,R122,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Right shutter head,926,262,926,261.5,926,261.5,R123,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Right shutter rail above slats,926,278,926,277,926,278,R124,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 1,Right shutter foot,926,311,926,312,926,311.5,R125,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,left shutter outside,953,296,953,296,953,296,R126,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,left shutter outer stile,956,296,956.5,296,956.5,296,R127,tentative,0.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,left shutter inner stile,966,296,966,296,966,296,R128,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,left jamb,971,296,971.5,296,971,296,R129,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,left glazing bar,979,296,978.5,296,978.5,296,R130,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,centre mullion,986.5,296,986,296,986.5,296,R131,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,right glazing bar,995,296,994.5,296,994.5,296,R132,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,right jamb,1002,296,1002,296,1002.5,296,R133,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,right shutter inner stile,1006,296,1006,296,1006,296,R134,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,right shutter outer stile,1016,296,1016,296,1016,296,R135,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,right shutter outside,1019,296,1019,296,1019,296,R136,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,head,992,262,992,263,992,263,R137,tentative,0.0,1.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,transom top,992,276,992,277,992,276.5,R138,read,0.0,1.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,transom bottom,992,279.5,992,280,992,280,R139,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,middle bar,992,290,992,290,992,290,R140,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,lower bar,992,298.5,992,299,992,298.5,R141,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,glazing bottom,992,309,992,309,992,309,R142,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,sill upper stroke,992,312,992,312,992,312,R143,tentative,0.0,0.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,sill lower stroke,992,316,992,316,992,316,R144,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Left shutter head,961,262,961,261.5,961,262,R145,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Left shutter rail above slats,961,278,961,277,961,277,R146,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Left shutter foot,961,312,961,312,961,312,R147,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Right shutter head,1012,262,1012,262,1012,262,R148,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Right shutter rail above slats,1012,278,1012,277.5,1012,277,R149,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 2,Right shutter foot,1012,312,1012,312,1012,312,R150,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,left shutter outside,1041,296,1041,296,1041,296,R151,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,left shutter outer stile,1043,296,1043,296,1043,296,R152,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,left shutter inner stile,1056,296,1056,296,1055.5,296,R153,tentative,0.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,left jamb,1061,296,1060,296,1060,296,R154,read,1.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,left glazing bar,1068,296,1068,296,1068.5,296,R155,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,centre mullion,1075.5,296,1075.5,296,1075,296,R156,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,right glazing bar,1084,296,1084,296,1083.5,296,R157,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,right jamb,1091.5,296,1091.5,296,1091,296,R158,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,right shutter inner stile,1096,296,1096,296,1096,296,R159,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,right shutter outer stile,1106,296,1106,296,1106,296,R160,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,right shutter outside,1109,296,1109,296,1109,296,R161,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,head,1080,263,1080,263,1080,263,R162,tentative,0.0,0.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,transom top,1080,276,1080,276,1080,276,R163,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,transom bottom,1080,279,1080,279.5,1080,279.5,R164,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,middle bar,1080,290,1080,290,1080,290,R165,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,lower bar,1080,299,1080,299,1080,299,R166,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,glazing bottom,1080,310.5,1080,311,1080,310.5,R167,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,sill upper stroke,1080,312,1080,312,1080,312,R168,tentative,0.0,0.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,sill lower stroke,1080,316,1080,317,1080,317,R169,read,0.0,1.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Left shutter head,1050,262,1050,262,1050,262,R170,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Left shutter rail above slats,1050,278,1050,277.5,1050,277.5,R171,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Left shutter foot,1050,312,1050,312,1050,312,R172,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Right shutter head,1102,262,1102,262,1102,262,R173,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Right shutter rail above slats,1102,278,1102,277.5,1102,278,R174,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Upper shuttered window 3,Right shutter foot,1102,312,1102,313,1102,312.5,R175,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,left shutter outside,864,401,864,401,864,401,R176,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,left shutter outer stile,867,401,866,401,867,401,R177,tentative,1.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,left shutter inner stile,879,401,879,401,879,401,R178,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,left jamb,883,401,883,401,883,401,R179,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,left glazing bar,889.5,401,889.5,401,889.5,401,R180,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,centre mullion,900,401,900,401,900,401,R181,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,right glazing bar,908,401,908.5,401,908.5,401,R182,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,right jamb,917.5,401,919,401,919.5,401,R183,tentative,2.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,right shutter inner stile,923,401,923,401,923,401,R184,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,right shutter outer stile,933,401,933,401,933,401,R185,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,right shutter outside,936.5,401,936,401,936,401,R186,tentative,0.5,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,head,905,360,905,360.5,905,361,R187,tentative,0.0,1.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,transom top,905,373,905,373.5,905,373.5,R188,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,transom bottom,905,378,905,377,905,377.5,R189,read,0.0,1.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,middle bar,905,388,905,388,905,388,R190,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,lower bar,905,397,905,397,905,397,R191,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,glazing bottom,905,410,905,410,905,410,R192,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,sill upper stroke,905,412,905,412,905,411.5,R193,tentative,0.0,0.5,2,Joins band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,sill lower stroke,905,415,905,415,905,415.5,R194,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Left shutter head,872,360,872,361.5,872,361,R195,tentative,0.0,1.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Left shutter rail above slats,872,377,872,375,872,376,R196,tentative,0.0,2.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Left shutter foot,872,411,872,411,872,411,R197,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Right shutter head,929,360,929,359,929,359,R198,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Right shutter rail above slats,929,377,929,377,929,377,R199,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 1,Right shutter foot,929,411,929,412,929,412,R200,tentative,0.0,1.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,left shutter outside,1041,401,1041,401,1041,401,R201,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,left shutter outer stile,1044,401,1044,401,1044,401,R202,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,left shutter inner stile,1054,401,1054,401,1054,401,R203,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,left jamb,1059,401,1059,401,1059,401,R204,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,left glazing bar,1067,401,1067,401,1067,401,R205,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,centre mullion,1076,401,1076,401,1076,401,R206,read,0.0,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,right glazing bar,1085,401,1084.5,401,1084.5,401,R207,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,right jamb,1093,401,1093.5,401,1093.5,401,R208,read,0.5,0.0,1.5,From head to glazing bottom.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,right shutter inner stile,1099,401,1099,401,1099,401,R209,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,right shutter outer stile,1110,401,1110,401,1110,401,R210,tentative,0.0,0.0,2,Fused or faint stroke by shutter.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,right shutter outside,1113,401,1113,401,1113,401,R211,read,0.0,0.0,1.5,From head band to sill band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,head,1080,361,1080,361.5,1080,361,R212,tentative,0.0,0.5,2,Joins band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,transom top,1080,374,1080,374.5,1080,374,R213,read,0.0,0.5,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,transom bottom,1080,378,1080,378,1080,378,R214,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,middle bar,1080,389,1080,389,1080,389,R215,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,lower bar,1080,398,1080,398,1080,398,R216,read,0.0,0.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,glazing bottom,1080,411,1080,412,1080,411.5,R217,read,0.0,1.0,1.5,Between jambs.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,sill upper stroke,1080,413,1080,413,1080,413,R218,tentative,0.0,0.0,2,Joins band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,sill lower stroke,1080,417,1080,417,1080,417,R219,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Left shutter head,1049,360,1049,359.5,1049,360,R220,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Left shutter rail above slats,1049,377,1049,377,1049,377,R221,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Left shutter foot,1049,413,1049,413,1049,413,R222,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Right shutter head,1105,360,1105,359.5,1105,360,R223,tentative,0.0,0.5,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Right shutter rail above slats,1105,377,1105,377,1105,377,R224,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Lower shuttered window 2,Right shutter foot,1105,413,1105,413,1105,413,R225,tentative,0.0,0.0,2,Ink merges at rail or band.,customs-front.jpg
+Customs - right wing,Small gridded light,left jamb,944,369,944,369,944,369,R226,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,bar 1,,,,,,,R227,can't tell,,,,Excluded. Row 369 at x 945.5 / 948 / 948 exceeds the original 2 px allowance.,customs-front.jpg
+Customs - right wing,Small gridded light,bar 2,952,369,952,369,951.5,369,R228,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,bar 3,957,369,957,369,957,369,R229,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,right jamb,961.5,369,961.5,369,961.5,369,R230,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,head,955,360,955,359,955,360,R231,tentative,0.0,1.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Small gridded light,upper bar,955,366,955,366,955,366.5,R232,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,lower bar,955,372,955,372.5,955,372.5,R233,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Small gridded light,sill,955,381.5,955,380,955,380.5,R234,read,0.0,1.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,outer left jamb,968,406,968,406,968,406,R235,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,inner left jamb,973,406,973,406,973,406,R236,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,inner right jamb,1001.5,406,1001.5,406,1001.5,406,R237,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,outer right jamb,1006,406,1006,406,1006.5,406,R238,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,outer left jamb,968,367,968.5,367,968.5,367,R239,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,inner left jamb,974,367,974,367,974,367,R240,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,left bar,980.5,367,980,367,980.5,367,R241,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,centre bar,986.5,367,988.5,367,986.5,367,R242,tentative,2.0,0.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Narrow door toplight,right bar,994,367,994.5,367,994.5,367,R243,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,inner right jamb,1001.5,367,1001,367,1001.5,367,R244,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door toplight,outer right jamb,1006,367,1006,367,1006,367,R245,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door upper panel,left border,978.5,404,978.5,404,978,404,R246,tentative,0.5,0.0,2,Ornamental strokes inside frame.,customs-front.jpg
+Customs - right wing,Narrow door upper panel,centre stroke,987.5,404,989,404,988.5,404,R247,tentative,1.5,0.0,2,Ornamental strokes inside frame.,customs-front.jpg
+Customs - right wing,Narrow door upper panel,right border,996.5,404,997,404,996.5,404,R248,tentative,0.5,0.0,2,Ornamental strokes inside frame.,customs-front.jpg
+Customs - right wing,Narrow door lower panel,outer left,978.5,433,978,433,978.5,433,R249,tentative,0.5,0.0,2,Single thick stroke each side. Separate edges doubtful.,customs-front.jpg
+Customs - right wing,Narrow door lower panel,inner left,980.5,433,980,433,980,433,R250,tentative,0.5,0.0,2,Single thick stroke each side. Separate edges doubtful.,customs-front.jpg
+Customs - right wing,Narrow door lower panel,inner right,995.5,433,995,433,995.5,433,R251,tentative,0.5,0.0,2,Single thick stroke each side. Separate edges doubtful.,customs-front.jpg
+Customs - right wing,Narrow door lower panel,outer right,997,433,996.5,433,996.5,433,R252,tentative,0.5,0.0,2,Single thick stroke each side. Separate edges doubtful.,customs-front.jpg
+Customs - right wing,Narrow door,toplight head,990,360,990,360,990,359.5,R253,read,0.0,0.5,2,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,toplight sill,990,375,990,375,990,375,R254,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,rail upper stroke,990,383.5,990,384,990,383.5,R255,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,rail lower stroke,990,389,990,389,990,389,R256,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,upper panel bottom,990,419.5,990,419,990,419,R257,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,lower panel frame top,990,424,990,424,990,424,R258,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,lower panel inner top,990,428,990,427.5,990,427,R259,tentative,0.0,1.0,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Narrow door,lower panel bottom,990,438,990,438,990,438,R260,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,door foot,990,443,990,442.5,990,443,R261,tentative,0.0,0.5,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Narrow door,threshold,990,450,990,449.5,990,450,R262,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Narrow door,outer left stroke ends,968,456,968,456,968,456,R263,tentative,0.0,0.0,2,Ink continues below threshold.,customs-front.jpg
+Customs - right wing,Narrow door,outer right stroke ends,1006,462,1006,461,1006,461,R264,tentative,0.0,1.0,2,Ink continues below threshold.,customs-front.jpg
+Customs - right wing,Wide door,outer left jamb,1165,365,1164.5,365,1164.5,365,R265,read,0.5,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,inner left jamb,1171,365,1171,365,1171,365,R266,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,inner right jamb,1264,365,1264,365,1264,365,R267,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,outer right jamb,1270,365,1270,365,1270,365,R268,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,outer head,1176,316,1176,317,1176,316.5,R269,read,0.0,1.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,frieze top,1176,323,1176,323,1176,322.5,R270,read,0.0,0.5,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,frieze bottom,1176,329,1176,329,1176,329.5,R271,tentative,0.0,0.5,2,Position of ink uncertain in this view.,customs-front.jpg
+Customs - right wing,Wide door,threshold,1176,416.5,1176,416.5,1176,416.5,R272,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door,landing stroke,1176,426,1176,426,1176,426,R273,read,0.0,0.0,1.5,Drawn stroke. Read in the original sheet.,customs-front.jpg
+Customs - right wing,Wide door panel 1.1,left,1181,342,1181,342,1181,342,R274,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.1,right,1194,342,1194,342,1194,342,R275,tentative,0.0,0.0,2,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.1,head,1187,335,1187,335,1187,335,R276,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.1,foot,1187,350,1187,350,1187,350,R277,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.2,left,1200,342,1199.5,342,1199,342,R278,read,1.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.2,right,1212,342,1212.5,342,1212,342,R279,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.2,head,1206,335,1206,335,1206,335,R280,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.2,foot,1206,350,1206,350,1206,350,R281,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.3,left,1219,342,1219,342,1219,342,R282,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.3,right,1232,342,1232,342,1232,342,R283,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.3,head,1225,335,1225,335.5,1225,335,R284,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.3,foot,1225,350.5,1225,350,1225,350,R285,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.4,left,1238,342,1238,342,1238,342,R286,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.4,right,1254,342,1254,342,1254,342,R287,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.4,head,1245,335,1245,335,1245,335.5,R288,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 1.4,foot,1245,350,1245,350,1245,350,R289,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.1,left,1181,365,1181,365,1181,365,R290,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.1,right,1194,365,1194,365,1194,365,R291,tentative,0.0,0.0,2,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.1,head,1187,357,1187,357,1187,357,R292,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.1,foot,1187,372.5,1187,372,1187,372,R293,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.2,left,1199,365,1199,365,1199,365,R294,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.2,right,1212,365,1212.5,365,1212.5,365,R295,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.2,head,1206,357,1206,357,1206,357,R296,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.2,foot,1206,372,1206,372.5,1206,372,R297,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.3,left,1219,365,1219,365,1219,365,R298,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.3,right,1232,365,1232,365,1232,365,R299,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.3,head,1225,357.5,1225,357.5,1225,357.5,R300,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.3,foot,1225,372.5,1225,372.5,1225,372.5,R301,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.4,left,1238,365,1238,365,1238,365,R302,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.4,right,1253.5,365,1254,365,1254,365,R303,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.4,head,1245,358,1245,358,1245,358,R304,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 2.4,foot,1245,372,1245,372,1245,372,R305,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.1,left,1180.5,386,1181,386,1181,386,R306,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.1,right,1193.5,386,1193.5,386,1193.5,386,R307,tentative,0.0,0.0,2,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.1,head,1187,379.5,1187,379.5,1187,380,R308,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.1,foot,1187,394,1187,394,1187,394,R309,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.2,left,1199,386,1199,386,1199,386,R310,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.2,right,1212,386,1212.5,386,1212,386,R311,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.2,head,1206,379,1206,379,1206,379,R312,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.2,foot,1206,394,1206,394,1206,394,R313,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.3,left,1219,386,1219,386,1218.5,386,R314,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.3,right,1232,386,1232,386,1232,386,R315,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.3,head,1225,379,1225,379.5,1225,379.5,R316,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.3,foot,1225,394.5,1225,394,1225,394.5,R317,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.4,left,1238,386,1238,386,1238,386,R318,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.4,right,1253,386,1253.5,386,1253.5,386,R319,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.4,head,1245,379,1245,379.5,1245,379.5,R320,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 3.4,foot,1245,394,1245,394,1245,394,R321,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.1,left,1180.5,409,1180.5,409,1180,409,R322,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.1,right,1193.5,409,1193.5,409,1193,409,R323,tentative,0.5,0.0,2,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.1,head,1187,401.5,1187,401.5,1187,401.5,R324,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.1,foot,1187,416,1187,416,1187,416,R325,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.2,left,1199,409,1198.5,409,1198.5,409,R326,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.2,right,1212,409,1212.5,409,1212.5,409,R327,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.2,head,1206,401,1206,401,1206,401,R328,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.2,foot,1206,416,1206,416,1206,416,R329,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.3,left,1219,409,1219,409,1219,409,R330,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.3,right,1232,409,1232,409,1231.5,409,R331,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.3,head,1225,401,1225,401,1225,401,R332,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.3,foot,1225,416,1225,416,1225,416,R333,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.4,left,1238,409,1238.5,409,1238,409,R334,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.4,right,1254,409,1253.5,409,1253.5,409,R335,read,0.5,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.4,head,1245,401.5,1245,402,1245,402,R336,read,0.0,0.5,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Wide door panel 4.4,foot,1245,416,1245,416,1245,416,R337,read,0.0,0.0,1.5,Row from top and column from left.,customs-front.jpg
+Customs - right wing,Narrow door upper panel,left inner stroke,982,404,982,404,982,404,R338,tentative,0.0,0.0,2,Possibly ornament.,customs-front.jpg
+Customs - right wing,Narrow door upper panel,right inner stroke,992,404,992,404,992,404,R339,tentative,0.0,0.0,2,Possibly ornament.,customs-front.jpg
+Customs - right wing,Wide door cross stroke,left end,1175,356,1175,356,1176,356,R340,tentative,1.0,0.0,2,At heads of second row.,customs-front.jpg
+Customs - right wing,Wide door cross stroke,right end,1261,357,1261,357,1261,357,R341,tentative,0.0,0.0,2,At heads of second row.,customs-front.jpg
+Customs - right wing,Wide door frieze,individual uprights,,,,,,,R342,can't tell,,,,Short dark marks might be lettering. No clear divisions.,customs-front.jpg
+Customs - right wing,Wide door,leaf joint,,,,,,,R343,can't tell,,,,Thin broken line continues below landing. Could be a drawing axis.,customs-front.jpg
+Customs - dimensions and detail C,Left 1 top,Top stroke,98,202,97.5,201.5,97.5,201.5,D01,read,0.5,0.5,1.5,Faint guide at top of low roof,customs-front.jpg
+Customs - dimensions and detail C,Left 1 bottom and 2 top,Short stroke below first,98,212.5,98,212.5,98,212.5,D02,read,0.0,0.0,1.5,Next mark down under roof top,customs-front.jpg
+Customs - dimensions and detail C,Left 2 bottom and 3 top,Third stroke,98,226,98,226,98.5,226,D03,read,0.5,0.0,1.5,Leftward extension below the roof pair,customs-front.jpg
+Customs - dimensions and detail C,Left 3 bottom and 4 top,Upper middle stroke,98,333,98,333,98,333,D04,read,0.0,0.0,1,Longer of two close rules in blank of storey band,customs-front.jpg
+Customs - dimensions and detail C,Left 4 bottom and 5 top,Lower middle stroke,99,337.5,99,337,99,337.5,D05,read,0.0,0.5,1,Shorter close rule in same band,customs-front.jpg
+Customs - dimensions and detail C,Left 5 bottom and 6 top,Short low rule,99,446.5,99,446.5,99,446.5,D06,read,0.0,0.0,1.5,Immediately above both continuous ground lines,customs-front.jpg
+Customs - dimensions and detail C,Left 6 bottom,Upper ground rule,99,452,99,451,98.5,451.5,D07,tentative,0.5,1.0,2,Likely arrow tip. Ink spreads to lower line at D08,customs-front.jpg
+Customs - dimensions and detail C,Left ground alternative,Lower ground rule,99,456.5,99,456.5,98.5,456,D08,read,0.5,0.5,1.5,Second line under same arrow. No distinct new label,customs-front.jpg
+Customs - dimensions and detail C,Left 1 label,Ink centre,113,206,113,204,113,204,D09,tentative,0.0,2.0,2.5,30 possible. First digit has a pinched middle and a faint lower curve,customs-front.jpg
+Customs - dimensions and detail C,Left 2 label,Ink centre,111.5,221.5,111,221,111,220.5,D10,read,0.5,1.0,1.5,40,customs-front.jpg
+Customs - dimensions and detail C,Left 3 label,Ink centre,116.5,277.5,116,277,116,277,D11,read,0.5,0.5,1.5,3·50,customs-front.jpg
+Customs - dimensions and detail C,Left 4 label,Ink centre,121,334,120.5,334,121,334,D12,tentative,0.5,0.0,1.5,15. Thin first stroke broken across the gap,customs-front.jpg
+Customs - dimensions and detail C,Left 5 label,Ink centre,114,392,114.5,392,114.5,392,D13,read,0.5,0.0,1.5,3·50,customs-front.jpg
+Customs - dimensions and detail C,Left 6 label,Ink centre,116,447,114,447,115,447.5,D14,tentative,2.0,0.5,2.5,·15 possible. Text and ground line cross,customs-front.jpg
+Customs - dimensions and detail C,Right 1 top,Roof extension,1337.5,205.5,1337.5,205.5,1337,206,D15,read,0.5,0.5,1.5,Upper edge of low roof across both right rules,customs-front.jpg
+Customs - dimensions and detail C,Right 1 bottom and 2 top,Upper head extension,1338,261.5,1337.5,261,1338,261,D16,read,0.5,0.5,1.5,Horizontal through underside of band over upper windows,customs-front.jpg
+Customs - dimensions and detail C,Right 2 bottom and 3 top,Upper sill extension,1338,313,1337,312.5,1337.5,312.5,D17,read,1.0,0.5,1.5,Horizontal through upper sills above wide doorway,customs-front.jpg
+Customs - dimensions and detail C,Right 3 bottom and 4 top,Doorway foot extension,1338,417.5,1337.5,417,1337.5,417.5,D18,read,0.5,0.5,1.5,Line from base of large panelled opening above lower ledge,customs-front.jpg
+Customs - dimensions and detail C,Right 4 bottom,Upper ground rule,1338,457,1338,457,1338,457,D19,read,0.0,0.0,1.5,Arrow reaches upper of two long bottom lines,customs-front.jpg
+Customs - dimensions and detail C,Right 1 label,Ink centre,1339,234,1339,234,1339,234,D20,read,0.0,0.0,1.5,1·80,customs-front.jpg
+Customs - dimensions and detail C,Right 2 label,Ink centre,1340,289,1339.5,288.5,1340,288,D21,tentative,0.5,1.0,2,1·60 likely. Rule meets curved middle digit,customs-front.jpg
+Customs - dimensions and detail C,Right 3 label,Ink centre,1341,366.5,1341,366,1341,366.5,D22,read,0.0,0.5,2,3 25. Separator unresolved beside upright rule,customs-front.jpg
+Customs - dimensions and detail C,Right 4 label,Ink centre,1337,437,1337.5,437.5,1336.5,437,D23,tentative,1.0,0.5,2,1·?5. Middle digit illegible at upright rule. Resembles 3,customs-front.jpg
+Customs - dimensions and detail C,Overall top,Roof extension,1374,206,1374,205.5,1374,205.5,D24,read,0.0,0.5,1,Same line as D15 at outer dimension rule,customs-front.jpg
+Customs - dimensions and detail C,Overall bottom,Upper ground rule,1374,457,1374.5,457,1374.5,457,D25,read,0.5,0.0,1.5,Same line as D19 at outer dimension rule,customs-front.jpg
+Customs - dimensions and detail C,Overall label,Ink centre,1393,337,1393,336,1393,337,D26,read,0.0,1.0,1.5,"8,00",customs-front.jpg
+Customs - dimensions and detail C,C left,Arrow at left witness,1190.5,157,1190,157,1190,157,D27,read,0.5,0.0,1.5,Vertical through small upturn at start of rounded return,customs-front.jpg
+Customs - dimensions and detail C,C right,Arrow at right witness,1238.5,156.5,1238,156,1238,156,D28,read,0.5,0.5,1.5,Vertical below outside of curved lip,customs-front.jpg
+Customs - dimensions and detail C,C label,Ink centre,1211,152,1211,152.5,1211,153,D29,read,0.0,1.0,1.5,0 15. No distinct separator clear over dimension stroke,customs-front.jpg

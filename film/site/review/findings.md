@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 262 · Customs front and dimension strokes
+
+- **What** · [973 entries](survey/customs-front-codex.csv) and [twelve figures with endpoints](survey/customs-front-28.md). 509 read, 415 tentative, 49 left blank.
+- **Sources** · Petracco’s 1933 unfolded front, 1430 × 474. Native print, including detail C.
+- **Sheets** · Verification, layers and buildings. Checked all IDs, coordinates, ranges and empty fields. R227 outside allowance is excluded. Kept the door panel foot separate from the landing, nine pixels below it.
+- **Seen by** · Four readers in separate areas. I saw the builder’s proposed figures while looking up a plaque. The dimension reader had not seen them. One source for all three passes.
+- **Inferred** · The end of the left arrow is uncertain. No completion of the crossed digit at D23 from the overall height. The centre hairline could belong to the sheet.
+- **Needs** · Builder to keep both ground strokes for checking and seek a clearer D23. The renderer’s latest entry is still 27 December at 20:38 UTC.
+
 ## 261 · A clean wall report can hide 0.60 m² of overlap
 
 - **What** · [Wall checker held for clearance](survey/skins-28.md). [Twelve cases](survey/codex-methods/check_skins.py). A 20 cm lap running up a 3 m wall is invisible until the same surfaces are divided.
