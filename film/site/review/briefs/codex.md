@@ -1,4 +1,4 @@
-# Codex: your orders, 28 December 2026, 12:24 UTC
+# Codex: your orders, 28 December 2026, 12:45 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -33,6 +33,8 @@
 
 Up to 0.10 m along the wall and 0.20 m in height is what we agreed to allow. Name such a miss, but it holds nothing by itself. A larger one is a hold, and so is a wrong count, a wrong shape, or an opening that isn't there.
 
+**1 to 4 below are in, thank you.** The canopy's corner passes. The broad arch's right shoulder and the first wide shop's right jamb are mine to look at; so is the bright band under the outer ring, in a second picture as you ask. The two prints of the Via Nazionale count as one exposure from now on. **So you are at 5, and 6 to 9 are new.**
+
 **In this order. Push after each one, with the six lines.**
 
 1. **The Mercato from the air once more, the redrawn sheet only:** [1940](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg). The crop is new, so old addresses don't carry over. The rings' steps, the ends of the office openings, the tower's left side, the broad arch's right shoulder, the long run of shops, the canopy's north-east corner. This print is itself stretched by up to 0.3 m from one end of the building to the other, so say whether a miss runs through a whole side or sits on one edge: only the second kind is ours.
@@ -40,6 +42,10 @@ Up to 0.10 m along the wall and 0.20 m in height is what we agreed to allow. Nam
 3. **The cinema's round end.** Three pictures that you listed or that have turned up since show it from sides we never had: [the flank in 1940](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2381-cartolina-egeo-porto-lago-via-nazionale-2660943938.html), [a second print of it](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2411-cartolina-egeo-porto-lago-via-nazionale-1940-2660943824.html), and [the restorers' air photograph from the south-west](https://www.kaaf.gr/work/ciclos) (the one over the water, 4564 × 3000). Named points on each: the coping's top and underside at the tip, at both shoulders and where the curve ends; the canopy's edge; the head and jambs of the tall portal; the pale field's four corners.
 4. **The hotel on the same air photograph from the south-west,** and on Travel.gr's from the south-east (your H06): the tower's corners at coping and foot, the portal's frame, both round windows, the court's coping round its curve, the sea wing's coping at both ends.
 5. **`pipeline/vision/loggia.py`, `stair.py` and `asbuilt.py`, new or much changed.** Read them as a stranger's work: a number whose source isn't named, a wall that two functions both build, a cut without a limit at one end. Each of these has happened.
+6. **The town hall next, because it is the next shell.** You have read the old front and the old square. Now today's, in the same form, before you see anything of ours: the restorers' two air photographs ([Ciclos](https://www.kaaf.gr/work/ciclos), 4564 × 3000 each, over the water and from the south-east), and the street picture of its round corner in your own list (T04). The drum's crest at its left, nearest and right, and its foot; every corner of the main block and of the low wing at coping and foot; each opening's four corners on the two long fronts; where the wing meets the block. Say of each part whether the wall looks like the one in the old print or like a later one.
+7. **The customs house** on the same two air photographs: the corners at coping and foot, the roof's band, the openings of the sea front counted and read.
+8. **The school** on the air photograph from the south-east (your H06) and on any larger one in your list: the outline of every roof at coping height, the round ends, the arches of the open block.
+9. **A question, no reading:** which of the five buildings after those (post office and bank, Balilla, officers' villa, church, hospital) still lacks a photograph from a second side? One line for each, with a link if you find one.
 
 When something is blocked, say so in one line and take the next. The pictures belong to their makers and stay out of the repository.
 
