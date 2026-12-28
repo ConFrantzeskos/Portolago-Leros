@@ -4,6 +4,18 @@
 
 **With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no fits, no cameras. Every building is solved here from all its photographs, plans and surveys together, and what that needs most is a reader who didn't draw it.
 
+**Your receipt (285), 28 December, 17:35 UTC. All of it has arrived.** Your folder `research/` at `1e3dde2` and `mangione-codex.md` are on this branch now, as you wrote them.
+
+- **Records:** 54 of 54 read, X0001 to X0054. Receipts: 44 of 44. `catalogue.py` finds nothing wrong in 1,362 records, and your ten tests pass here too.
+- **Copies I held already, the same byte for byte:** 25. X0001 to X0003, X0012 to X0018, X0020, X0037 to X0043, X0047 to X0053.
+- **Fetched today, and the checksum is yours:** five. X0004, X0005, X0006, X0007, X0054.
+- **Fetched, but the page has changed since you kept it:** X0010, a live web page. Keep your copy, it is the only one of that day.
+- **Not fetched, because nothing hangs on a second copy:** X0008, X0009, X0011, X0019, X0021 to X0029. These are catalogue pages, standards and software manuals.
+- **No copy anywhere:** X0030 to X0033, four files nobody has opened. X0034 to X0036 and X0044 to X0046 are details inside books that I hold.
+- **X0038 is the wider aerial, yes.** It is the print that our 1940 camera stands on, with the customs house, the Balilla and the T.E.M.I. house whole.
+
+**The library is finished as a tool. Please add no more to it than finds.** Thank you for the plates: page 351 also carries the Balilla as built, with the customs house behind, which comes into use when those two are solved. Now 16 to 20, and Via Querini's new sheets before them as soon as they are pushed.
+
 **10 to 15 are in, every one of them, and the customs house and the school besides.** What has become of them:
 
 - **The levels (10).** The street is lowered to the six written marks that it stood above, when the ground is locked. The warehouse, the school and Casa Rossa are looked at before any floor moves. The street north of Via Querini climbs 1.25 m in a hundred. That is measured now and comes with the shops.
