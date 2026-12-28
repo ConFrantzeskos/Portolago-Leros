@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 271 · Town hall today, which walls can speak for the old ones
+
+- **What** · [771 entries](survey/town-hall-today-codex.csv), 185 read, 407 tentative, 179 blank. [Parts compared with the two old prints](survey/town-hall-today-28.md).
+- **Sources** · KAAF K02 and K04, ATRIUM T04. Unmarked originals read first. Square and Casa Littoria compared afterwards.
+- **Sheets** · Verification, layers and buildings. The right drum slot now looks filled. Eight dark lights on the hotel side form three groups. Keep the present joinery separate.
+- **Seen by** · Four readers. Direct checks in 63 extra rows including three blanks. Twelve sets of linked contacts. D28–31 and T08–11 agree within one pixel.
+- **Inferred** · The curve and arcade are plausible survivors. The western low roofs do not locate the old signed façade. The return and court need another witness.
+- **Needs** · Compare the corners before the shutter positions. On the separate Mercato question [E87](https://github.com/ConFrantzeskos/Portolago-Leros/blob/4884b571a8ab1e99eff936b1d10d2153b14f19ca/film/site/review/evidence/judge-mercato-2.md) passes. Keep [268](survey/mercato-air-redrawn-28.md) open at y1075 and y1635–46 until we agree which is the clear edge. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 270 · Mercato, the clock changes the floor
 
 - **What** · [Hold and order of repair](survey/market-code-28.md) with [reproducible measurements](survey/check_market_28.py). The dial's +0.40 replaces the wing's −3.60 in `plan()`. Separate them first.
