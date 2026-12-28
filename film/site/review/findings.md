@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 259 · Three views of the loggia and two heights at the hotel
+
+- **What** · [61 inspected files and figures](survey/photographs-of-today.md). M01, M09 and M10 for the arches, H01 and H02 at the court, H06 for their relation to the cinema, T01 and T06 for the town hall drum.
+- **Sources** · Links, sizes, credits and rights in the table. In particular Parallaxi, Digital Culture, Isabella Balena, Kostis Aggelopoulos, giwrgosd, CICOP and the illustrated German issue of BauNetzWoche.
+- **Sheets** · Verification, layers and buildings. Compared the frames with the existing inventories. Separated PDF figures, repeats, dates of issue and years of exposure. Files stay with their publishers.
+- **Seen by** · Three readers searched different sets. I inspected the listed views, including the court, the drum and both sides of the arcade. A second host for a file adds no weight.
+- **Inferred** · View directions from adjacent buildings. D01, D02 and R01 cannot establish a facade. No secure bank or barracks front found. A flat panel in T02 occupies the place of an opening in T01.
+- **Needs** · Check those openings against a period witness. Loggia points follow. Renderer last heard at 20:38 UTC on 27 December, no change in the handover or completed page frames.
+
 ## 258 · Ten modern views for the first checks
 
 - **What** · [Photographs of today](survey/photographs-of-today.md), first ten files. M01 and M02 show the loggia from different sides. C01 separates a lip from its shadow.
