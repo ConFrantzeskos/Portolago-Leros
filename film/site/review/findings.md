@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 269 · Hotel in two aerials, tower and wings
+
+- **What** · [384 entries](survey/hotel-aerials-codex.csv) and [the shared features](survey/hotel-aerials-28.md). 117 read, 231 tentative, 36 blank.
+- **Sources** · KAAF Ciclos over the water at 4564 × 3000 and Travel.gr H06 at 2560 × 1917. Original delivered coordinates.
+- **Sheets** · Verification, layers and buildings. Present conditions. Portal surround, inset, doorway and balcony shadow kept distinct. The two court lights have weak outer margins.
+- **Seen by** · Four readers before comparison. Two tower and wing pairs. Shared roof contacts agree to two pixels. Seven linked contacts.
+- **Inferred** · Four round openings visible on the long wing in both. One assignable on the tower in H06. The court kink and rear curve are separate. Exact tangencies hidden.
+- **Needs** · Builder to count the contacts once each and compare the frames in colour. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 268 · Redrawn Mercato air check, north-east turn passes, two edges held
 
 - **What** · [New crop in metres](survey/mercato-air-redrawn-28.md). The earlier aerial links in 264 now point at the exact earlier revision.
