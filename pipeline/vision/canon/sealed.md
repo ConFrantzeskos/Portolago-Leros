@@ -77,7 +77,7 @@ Codex pushed its last blind reading at 05:03 UTC (`7d36dbc`) and Antigravity its
 
 | File | Changed | SHA-256 now |
 | --- | --- | --- |
-| `ground.npz` | The hill west of the naval base, south of N -4100 and west of E 2300: up to 10 m higher. It had been drawn by the town's even slope and is now the satellite's, less roofs and trees. The terrace of the commander's house in the photograph of 4 November 1935 tests it. Nothing else moved | `cd2b838f9cd31fd2bc56cdb154c9acbd83213801356f4a27282bc59a8a22d2fc` |
+| `ground.npz` | The hill west of the naval base, south of N -4100 and west of E 2300: up to 10 m higher. It had been drawn by the town's even slope and is now the satellite's, less roofs and trees. The terrace of the commander's house in the photograph of 4 November 1935 tests it. With it 29 samples of the seam north of N -4100 moved too, by 0.59 m at the most (Codex); the flat ground didn't | `cd2b838f9cd31fd2bc56cdb154c9acbd83213801356f4a27282bc59a8a22d2fc` |
 | `land.toml` | The same, in words, and the file's mark | `f5576d56f797c5ed730a7330cda731942709ceddeebe14612108d599e4da74a3` |
 | `about.toml` | How sure the hills are, and the width of the coping, among what isn't known | `2ce2c7fb7375c24718d618db030391a37a59c85426199b70974f644d45046753` |
 

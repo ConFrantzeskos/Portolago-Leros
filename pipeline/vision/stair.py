@@ -8,10 +8,11 @@ metre out where it stands out by a metre and a half. It is now built from what t
     another. The stair's coping is at 5.99 m, on a photograph from the street and on the municipality's front at 1:50 as well;
   - the plan of the first floor of July 1934 (General State Archives, sheet p-021-015), which has the same gallery, 1.50 m wide, and the same three openings on it in the
     same order, 1.96 and 2.31 m apart where they stand 2.05 and 2.03 m apart: a door written 1.20 by 2.40 and two windows;
-  - the restorers' measured plan for the gate, the canopy and the round shop: a door in the round, where the plan of 1934 has an arrow, one shop front, then plain wall to the
-    south gate. Four photographs of today put that wall 18 cm further in than the line of the shops beyond the gate, and the front between 7.2 and 5.1 m west of the middle of
-    the gate, 2.10 m wide, which is what the joinery sheet of June 1935 writes. Its frame of today still has that sheet's three panes over a timber foot. The print of the
-    1930s from the piazza shows the same plain wall and the same two steps of the pier.
+  - the restorers' measured plan for the gate, the canopy and the round shop: a door in the middle of the round, where the plan of 1934 has an arrow, one shop front, then plain
+    wall to the south gate. The round turns on 1.90 m, fitted to the plan's wall edge to 3 cm, and the wall runs 5 cm inside the line of the shops beyond the gate. The gate's
+    west jamb mirrors its east one on that plan, and falls on the lit edge beside the gate in the prints of 1935 and about 1940 and on the postcard of October 1940. The front
+    stands between 7.2 and 5.1 m west of the middle of the gate on four photographs of today, 2.10 m wide, which is what the joinery sheet of June 1935 writes. Its frame of
+    today still has that sheet's three panes over a timber foot.
 
 The circle of the stair is good to 0.10 m, the gallery's width to 0.20 m, heights to 0.08 m. (inferred) that the wall under the gallery's roof was plastered then as it is
 now, over the brick at its south end; the heads of the two windows, which the roof hides; the pattern of the gate; and that the round shop's two openings had their transoms, which today are walled up or behind a sign.
@@ -39,16 +40,19 @@ WALL, COPING, THICK = 1.50, 1.65, 0.18                               # its round
 HOOD, STRIP = 1.55, 1.72                                             # the round roof; the roof over the gallery, out from the tower
 RAIL, TOP, GALLERY = 1.55, 5.99, 5.89                                # the gallery's parapet, out from the tower; the copings of the stair and of the gallery
 FLOOR, UNDER, ROOF, RIM = 5.075, 7.68, 7.86, 8.00                    # the gallery's floor; under its roof, the dark line round it, and the top of the rim
+FACE = 15.216                                                       # the plain wall over the canopy: how far its face stands from the middle of the court
 END = -3.21                                                          # the parapet stops here, and one steps out on to the flat roof
 CORNER = asbuilt.ride(-13.72, -11.15)                                         # the tower's south-east corner
 PLASTER = asbuilt.ride(-14.474, -1.913), asbuilt.ride(-13.744, -8.919)       # its east face from the north corner to where the brick begins
+# The middles of the two windows and of the door are the first-floor plan's of 1934, moved on to today's photographs. (inferred) the windows' width, 0.84 m, and their sill at 5.84 m: the parapet hides both
+# in every picture we hold.
 OPEN = [((-8.03, -7.19), 5.84, 7.30, "window"), ((-5.99, -5.15), 5.84, 7.30, "window"), ((-4.155, -2.955), FLOOR, FLOOR + 2.40, "door")]
 PALM, CLEAR = (0.91, -17.04), 1.145                                  # the palm in the south canopy, and the round cut out for it
 ROUND, WEST = (4.0, 4.0), (-4.76, asbuilt.BACK + asbuilt.NORTHWARD)      # the canopy's corners, south-east and north-east; where the offices' canopy takes over
-GATE = -12.58, (-8.885, -12.765)                                      # the wall with the gate: where it leaves the stair's wall, which comes straight down from its coping, and where the shop begins
+GATE = -12.58, (-9.02, -12.758)                                      # the wall with the gate: where it leaves the stair's wall, which comes straight down from its coping, and where the shop begins
 JAMBS, HEAD = (-12.25, -10.96), 3.00
-SHOP = 1.45, 0.18, -8.90                                              # the round shop: the radius of its corner, how far its wall stands in from the line of the shops beyond the gate, and where its side stands
-DOOR, WINDOW, SILL = (0.87, 1.77), (-7.22, -5.12), -0.12
+SHOP = 1.90, -0.055, -9.02                                           # the round shop: the radius of its corner, where its wall stands from the line of the shops beyond the gate, and its side. All three from the restorers' measured plan
+DOOR, WINDOW, SILL = (0.92, 2.02), (-7.24, -5.22), -0.12              # both from the same plan: the door stands in the middle of the round, its jambs square to the curve
 SOFFIT, LID = 3.389, 3.517                                           # the canopy's slab
 GONE = re.compile(r"Shop • southern stair|Curved landing parapet|Rounded stair landing|External corridor floor|Corridor outer parapet|Round low canopy|Stair landing  /|Upper disc|Line • Stair|"
                   r"Stair canopy  /|Stair \| (parapet return|gallery link|outer link)|Stair return|Stair  /|stair entrance and sunburst|Spiral entrance|southwest_frontage|"
@@ -68,11 +72,12 @@ def along(out, y0, y1):
 def rounded(points, r):
     """A line through the points with its corners taken as arcs."""
     parts, last = [], np.array(points[0], float)
-    for a, b, c in zip(points, points[1:], points[2:]):
+    free = [0.98] + [0.45] * (len(points) - 3) + [0.98]              # a leg between two corners is shared by both; the first and the last belong to one
+    for a, b, c, f, g in zip(points, points[1:], points[2:], free, free[1:]):
         a, b, c = (np.array(q, float) for q in (a, b, c))
         u, w = (b - a) / np.hypot(*(b - a)), (c - b) / np.hypot(*(c - b))
         turn = atan2(u[0] * w[1] - u[1] * w[0], u @ w)
-        cut = min(r, 0.45 * np.hypot(*(b - a)) / abs(np.tan(turn / 2)), 0.45 * np.hypot(*(c - b)) / abs(np.tan(turn / 2)))
+        cut = min(r, f * np.hypot(*(b - a)) / abs(np.tan(turn / 2)), g * np.hypot(*(c - b)) / abs(np.tan(turn / 2)))
         d = cut * abs(np.tan(turn / 2))
         p, q, side = b - u * d, b + w * d, np.sign(turn)
         m = p + side * cut * np.array((-u[1], u[0]))
@@ -80,6 +85,12 @@ def rounded(points, r):
         parts += [("line", tuple(last), tuple(p)), ("arc", tuple(m), cut, a0, a0 + degrees(turn))]
         last = q
     return parts + [("line", tuple(last), tuple(points[-1]))]
+
+
+def front():
+    """The face of the round shop on the plan, from the gate's wall round to the south gate."""
+    line = lambda x: (x, asbuilt.STREET(x) + SHOP[1])
+    return Path(*rounded([GATE[1], line(SHOP[2]), line(-2.20)], SHOP[0]))
 
 
 def edge():
@@ -94,7 +105,7 @@ def edge():
     n = np.array((asbuilt.SLOPES[1], 1.0)) / hypot(asbuilt.SLOPES[1], 1.0)
     foot = np.array(line(0.0))
     u = np.array((n[1], -n[0]))
-    c, r, soft = np.array(PALM), CLEAR, 0.12
+    c, r, soft = np.array(PALM), CLEAR, 0.14                        # more than the depth of the edge, 0.122, or its back line crosses itself
     high = float((foot - c) @ n)                                     # from the palm's middle in to the straight edge
     half = (r + soft) ** 2 - (high + soft) ** 2                      # a round of `soft` touching the edge from within and the arc from without
     mid = c + n * high
@@ -155,14 +166,14 @@ def moved(o, away, way):
     o.data.update()
 
 
-def cut(o, away, at, normal, gone):
-    """Cut a part across at a plane, and take away the faces that gone() names by their middle."""
+def cut(o, away, planes, gone):
+    """Cut a part across at each plane, given by a point and the way it faces, and take away the faces that gone() names by their middle."""
     to = away @ o.matrix_world
     back = to.inverted()
     bm = bmesh.new()
     bm.from_mesh(o.data)
-    if at is not None:
-        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], dist=1e-5, plane_co=back @ Vector(at), plane_no=(back.to_3x3() @ Vector(normal)).normalized())
+    for at, normal in planes:
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], dist=1e-5, plane_co=back @ Vector(at), plane_no=(to.to_3x3().transposed() @ Vector(normal)).normalized())
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if gone(to @ f.calc_center_median())], context="FACES")
     bm.to_mesh(o.data)
     bm.free()
@@ -222,12 +233,29 @@ def build(group, place, mats, level, name="16 • "):
     meets = max((p for p in Point(0, 0).buffer(15.2, quad_segs=720).exterior.coords if Point(MIDDLE).distance(Point(p)) < WALL - THICK / 2), key=lambda p: atan2(p[1], p[0]) % (2 * pi))
     until = atan2(meets[1], meets[0]) % (2 * pi)
     side = (-sin(until), cos(until), 0)
-    beyond = lambda p: pi * 0.98 < atan2(p.y, p.x) % (2 * pi) < until and hypot(p.x, p.y) > 14.4
+    start = pi * 0.98
+    first = ((15 * cos(start), 15 * sin(start), 0), (-sin(start), cos(start), 0))
+    beyond = lambda p: start < atan2(p.y, p.x) % (2 * pi) < until and hypot(p.x, p.y) > 14.4
     for what in (r"Court  /  outer roof upstand", r"Court • red rounded drip • outer"):
-        cut(find(what), away, (*meets, 0), side, beyond)
+        cut(find(what), away, [((*meets, 0), side), first], beyond)
+    # The file sets this low wall 11 cm back from the wall below, on the edge of the roof slab. On the prints of 1936, about 1937 and about 1940, and on today's photograph,
+    # there is no ledge: one plain wall runs from the canopy up to the coping. So the low wall comes out to the face and down to the top of the wall below.
+    riser = max((away @ find("circular_riser_outer").matrix_world @ v.co).z for v in find("circular_riser_outer").data.vertices)
+    face_ = level(find("circular_riser_outer"), away, riser)
+    lines = unary_union([q.exterior for q in getattr(face_, "geoms", [face_])])
+
+    def on(a):
+        """How far out the face of the wall below stands in one direction: it is drawn in short straight lengths, and the two walls have to make one plane."""
+        q = LineString([(14 * cos(a), 14 * sin(a)), (16 * cos(a), 16 * sin(a))]).intersection(lines)
+        far = max((hypot(p.x, p.y) for p in getattr(q, "geoms", [q]) if p.geom_type == "Point"), default=FACE)
+        return far if abs(far - FACE) < 0.01 else FACE
+
+    outwards = lambda x, y: tuple(on(atan2(y, x)) * k / hypot(x, y) for k in (x, y))
+    moved(find(r"Court  /  outer roof upstand"), away, lambda x, y, z: (*(outwards(x, y) if hypot(x, y) > 14.9 else (x, y)), riser if z < 5.4 else z))
     # What is left of the file's wall across the tower's corner, and of a door on to the gallery that no plan or picture has.
-    cut(find(r"Complete upper wing(\.\d+)?$"), away, None, None, lambda p: -16.0 < p.x < -12.6 and -3.0 < p.y < -1.5)
-    cut(find("landings, access, return flights"), away, None, None, lambda p: -14.95 < p.x < -13.6 and -8.95 < p.y < -7.1 and 4.99 < p.z < 7.35)
+    bounds = lambda x0, x1, y0, y1: [((x, 0, 0), (1, 0, 0)) for x in (x0, x1)] + [((0, y, 0), (0, 1, 0)) for y in (y0, y1)]
+    cut(find(r"Complete upper wing(\.\d+)?$"), away, bounds(-16.0, -12.6, -3.0, -1.5), lambda p: -16.0 < p.x < -12.6 and -3.0 < p.y < -1.5)
+    cut(find("landings, access, return flights"), away, [], lambda p: -14.95 < p.x < -13.6 and -8.95 < p.y < -7.1 and 4.99 < p.z < 7.35)
     for what in (r"circular_riser_outer", r"Court  /  west soffit return"):
         moved(find(what), away, lambda x, y, z: (x, y, min(z, 4.98) if whole.union(platform).buffer(0.05).contains(Point(x, y)) else z))
     import bpy
@@ -237,8 +265,9 @@ def build(group, place, mats, level, name="16 • "):
     b = Body(name + "Stair corner  /  walls, gallery and hood", group, 0.004)
     # The stair's wall, from the canopy to its coping. On the gallery's side it is open.
     shell = whole.difference(hollow)
-    b.slab(shell, 3.45, FLOOR - 0.10, "wall")
-    b.slab(shell.difference(Polygon([*along(-0.4, -10.98, -8), *along(RAIL - 0.20, -8, -10.98)])), FLOOR - 0.10, TOP - 0.10, "wall")
+    joint = FLOOR - 0.13                        # not at the height of the gallery's underside: three parts in one plane leave a crack
+    b.slab(shell, 3.45, joint, "wall")
+    b.slab(shell.difference(Polygon([*along(-0.4, -10.98, -8), *along(RAIL - 0.20, -8, -10.98)])), joint, TOP - 0.10, "wall")
     crest(b, way, TOP, -THICK)
     # Between the loggia and the canopy the same wall runs down to the ground: three photographs of today.
     p, t = (np.array(q[:2]) for q in (way.map(0.0, 0, 0.0), way.map(0.5, 0, 0.0)))
@@ -246,7 +275,7 @@ def build(group, place, mats, level, name="16 • "):
     inner = np.array((p[1] - t[1], t[0] - p[0])) / np.hypot(*(t - p)) * 0.30
     b.slab(Polygon([tuple(v) for v in (p, leaves, leaves + inner, p + inner)]), -0.42, 3.45, "wall")
     top = shell.difference(Polygon([tuple(way.map(s, 0, 0.0))[:2] for s in way.cuts(0.0, way.length)] + [MIDDLE]).buffer(0)).difference(Polygon([*along(-0.4, -10.98, -8), *along(RAIL, -8, -10.98)]))
-    b.slab(top.buffer(0.004), TOP - 0.10, TOP, "cap")
+    b.slab(top.buffer(-0.02).buffer(0.024, join_style=2), TOP - 0.10, TOP, "cap")          # without the slivers that two ways of dividing the round leave
     # The gallery: its floor, which is also the stair's landing, and its parapet.
     (x0, y0), (x1, y1) = along(RAIL, MIDDLE[1] + WALL - 0.03, END)
     wing = LineString([(-14.75, -2.46), (-12.36, -2.15), (-11.0, -1.9)])
@@ -258,8 +287,12 @@ def build(group, place, mats, level, name="16 • "):
     # The last of the low wall round the flat roof: its inner face runs on past the stair to the gallery.
     ray = lambda a, r: (r * cos(a), r * sin(a))
     last = [until + 0.012 - 0.208 * k / 40 for k in range(41)]
-    piece = Polygon([ray(a, 15.10) for a in last] + [ray(a, 14.655) for a in reversed(last)]).difference(whole.union(Polygon([*along(-3.0, -11.0, -1.5), *along(RAIL, -1.5, -11.0)])))
-    b.slab(max(getattr(piece, "geoms", [piece]), key=lambda q: q.area), 5.05, 5.6565, "wall")
+    # 14.655 is the upstand's inner face in the drawing's own file, which the piece has to meet.
+    piece = Polygon([ray(a, on(a)) for a in last] + [ray(a, 14.655) for a in reversed(last)]).difference(whole.union(Polygon([*along(-3.0, -11.0, -1.5), *along(RAIL, -1.5, -11.0)])))
+    b.slab(max(getattr(piece, "geoms", [piece]), key=lambda q: q.area), riser, 5.6565, "wall")
+    # Under its band the riser of the court was taken down with the stair's floor: outside, the wall goes on up to the band.
+    past = [until - 0.02 + 0.09 * k / 24 for k in range(25)]
+    b.slab(Polygon([ray(a, on(a) - 0.0015) for a in past] + [ray(a, 15.0) for a in reversed(past)]).difference(whole), 4.90, riser, "wall")
     # The tower's wall under the gallery's roof: plaster, flush with the plaster above, and over the brick at the south end, where its edge shows.
     foot = -11.105
     east = Path.poly(along(0.012, foot, -2.55))
@@ -327,14 +360,16 @@ def build(group, place, mats, level, name="16 • "):
         far = min(half / abs(u) if abs(u) > 1e-6 else 9, tall / v)
         b.tube([tuple(wall.map(m + r * u, cross + r * v, -0.106)) for r in (small, far)], 0.007, "dark", 8)
     # The face of the round shop: a door in the round, as the plan of 1934 has it, a shop front of 2.10 m, and plain wall on to the gate.
-    line = lambda x: (x, asbuilt.STREET(x) + SHOP[1])
-    curve = Path(*rounded([GATE[1], line(SHOP[2]), line(-2.20)], SHOP[0]))
+    curve = front()
     a, z = (curve.length - (-2.20 - x) * hypot(1, asbuilt.SLOPES[1]) for x in WINDOW)
-    b.panel(curve, box(0, -0.60, curve.length, SOFFIT + 0.02).difference(unary_union([box(DOOR[0], SILL, DOOR[1], SILL + 3.0), box(a, SILL, z, SILL + 3.0)])), 0.0, -0.28, "wall", "wall", "wall", "wall")
-    flat = Path.poly([tuple(curve.map(s, 0, 0.0))[:2] for s in DOOR])
-    for path, s, w, door in ((flat, 0.0, flat.length, True), (curve, a, z - a, False)):
-        loggia.glazed(b, path, s, w, SILL, door, -0.12, glass="pane", brass="rail")
-        b.block(path, s, s + w, SILL, SILL + 3.0, -0.27, -0.275, "night")
+    b.panel(curve, box(0, -0.60, curve.length, SOFFIT + 0.02).difference(unary_union([box(DOOR[0], SILL, DOOR[1], SILL + 3.0), box(a, SILL, z, SILL + 3.0)])), 0.0, -0.40, "wall", "wall", "wall", "wall")
+    flat = Path.poly([tuple(curve.map(s, 0, -0.08))[:2] for s in DOOR])               # the frame stands flat between the jambs, 8 cm back at its ends
+    for path, s, w, door, at in ((flat, 0.0, flat.length, True, -0.04), (curve, a, z - a, False, -0.12)):
+        loggia.glazed(b, path, s, w, SILL, door, at, glass="pane", brass="rail")
+        b.block(path, s, s + w, SILL, SILL + 3.0, at - 0.27, at - 0.275, "night")
+    # The step under both, as the architects' sheet has it under the shops of the loggia: 15 cm high, a hand wider than the opening, 75 mm out.
+    for u, v in (DOOR, (a, z)):
+        b.block(curve, u - 0.20, v + 0.20, -0.60, SILL, 0.075, -0.385, "stone")
 
     # The canopy: slab, white border under it, white edge, one fine dark line, and a pale lip over that. So the postcard of 1940; the restorers' front has the top at 3.62.
     rim = edge()
@@ -353,6 +388,8 @@ def build(group, place, mats, level, name="16 • "):
 
     # The flat roof round the ring, up to the gallery and round the stair.
     flat = roof.difference(unary_union([whole, Polygon([*along(-3.0, -10.6, -1.2), *along(RAIL, -1.2, -10.6)])]))
+    flat = flat.intersection(unary_union([Point(0, 0).buffer(15.0, quad_segs=180), Polygon([(0, 0), *[ray(start + (until - start) * k / 40, 18.0) for k in range(41)]])]))          # its edge ends inside the wall
+    flat = max(getattr(flat, "geoms", [flat]), key=lambda q: q.area)
     flat = max(getattr(flat, "geoms", [flat]), key=lambda q: q.area)
     b.slab(flat, heights[0], heights[-1], "roof", "ivory", "ivory")
     made = b.make(mats)

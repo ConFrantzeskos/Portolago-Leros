@@ -37,7 +37,7 @@ LINE = [asbuilt.ride(-21.23, -4.74), asbuilt.ride(-24.73, -5.27), (-23.55, -15.2
 WAS = [(-21.12, -4.50), (-24.88, -5.11), (-23.82, -15.37), (-13.27, -16.23), (-13.28, -12.52)]          # as the drawings had them
 WIDE, BAND, PROUD, WALL, INNER = 1.73, 0.283, 0.105, 0.595, 0.015      # the opening, the brick round it, how far that stands out to the street, the plaster wall, and into the room
 CROWN, FOOT, SHELF = 4.46, -0.195, 0.055    # the middle of the head; the plinth's top; the top of the row of bricks on end
-TREAD, STEP = 0.36, -0.44                   # the first tread in each arch, cut into the plinth: how deep, and at what height
+TREAD, STEP = 0.36, -0.44                   # the first tread in each arch, cut into the plinth: how deep (inferred: no picture looks down on it), and at what height (three photographs)
 COURSE, JOINT, HALF, UPRIGHT = 0.0612, 0.0090, 0.133, 0.0617
 FLOOR = -0.18                               # of the walk under the arches in the 1930s. Today's lies 18 cm higher, on a slab laid over the first step: AIAL's panel 12 against three photographs of today
 THICK, STEP_UP = 0.45, 0.15                 # the wall of the room behind, and the step under its door and windows
@@ -187,6 +187,10 @@ def build(group, place, sliced):
             o.data.update()
         elif "recessed room doorways" in o.name or "southwest_room_east_wall_2" in o.name:
             trim(o, to)
+    # The room's section was taken before its east wall was cut: cut it by the same line.
+    a, c = (np.array(shops().map(shops().at[1] + s, 0, -THICK / 2)[:2]) for s in (0.0, 1.0))
+    along, over = (c - a) / np.hypot(*(c - a)), np.array((a[1] - c[1], c[0] - a[0])) / np.hypot(*(c - a))
+    room = room.intersection(Polygon([tuple(a - 40 * along), tuple(a + 40 * along), tuple(a + 40 * along + 40 * over), tuple(a - 40 * along + 40 * over)]))
     path = Path.poly(LINE)
     b, bricks = Body("16 • Loggia  /  plaster, mortar and cornice", group), Bricks(1934)
     holes = []
@@ -210,7 +214,7 @@ def build(group, place, sliced):
             # The bricks on end, along both sides of the opening.
             for side in (-1, 1):
                 x = sorted((c + side * r, c + side * (r + HALF)))
-                bricks.lay(upright(-WALL - INNER, PROUD - HALF, lambda p, q, x=x: (x, (FOOT + 0.002, SHELF - JOINT), (p, q))), put)
+                bricks.lay(upright(-WALL - INNER + HALF, PROUD - HALF, lambda p, q, x=x: (x, (FOOT + 0.002, SHELF - JOINT), (p, q))), put)
         # And along the street and the room, from opening to opening. At a corner the last brick is cut to the corner's own line.
         cuts = [0.0] + [v for c, w in found for v in (c - w / 2, c + w / 2)] + [long]
         for x0, x1 in zip(cuts[::2], cuts[1::2]):
@@ -220,22 +224,24 @@ def build(group, place, sliced):
                 if ends[1] - ends[0] < 0.1:
                     continue
                 skew = [(corner(i, end[x], deep) - corner(i, end[x], face)) / (deep - face) if x in end else 0.0 for x in (x0, x1)]
-                lean = lambda q, e=ends, k=skew, f=face, put=put: put(np.c_[q[:, 0] + (q[:, 2] - f) * (k[0] * (q[:, 0] < e[0] + 0.03) + k[1] * (q[:, 0] > e[1] - 0.03)), q[:, 1], q[:, 2]])
+                lean = lambda q, e=ends, k=skew, f=face, put=put: put(np.c_[mitred(q, e, k, f), q[:, 1], q[:, 2]])
                 bricks.lay(upright(*ends, lambda p, q: ((p, q), (FOOT + 0.002, SHELF - JOINT), (face, deep))), lean)
     # The mortar behind the bricks on end.
     _, _, piers = plan()
     b.slab(piers.buffer(-0.006, join_style=2), FOOT - 0.02, SHELF - 0.006, "joint")
     shape = Polygon([(0, -0.30), (path.length, -0.30), (path.length, TOP), (0, TOP)]).difference(unary_union(holes))
+    # The parapet over the arches is 0.35 m thick (inferred); the wall under it has the full depth measured on the masonry.
     b.panel(path, shape, 0.0, -0.35, "plaster", "plaster", "plaster", "plaster")
     b.panel(path, shape.intersection(Polygon([(0, -0.30), (path.length, -0.30), (path.length, TERRACE - 0.02), (0, TERRACE - 0.02)])), -0.35, -WALL, "plaster", "plaster", "plaster", "plaster")
     # A white band goes round the room under the ceiling, over the heads of the arches, on every photograph of today. The recessed panels and the lanterns came from no source.
+    # (inferred) the band's height, 13 cm down from the ceiling.
     front = shops()
     inside = Polygon(offset(-WALL)).difference(unary_union([room, behind(front)]).buffer(0.001))
     inside = max(getattr(inside, "geoms", [inside]), key=lambda q: q.area)
     open_ = LineString([LINE[0], LINE[-1]]).buffer(0.35)
     band = inside.buffer(0.02, join_style=2).difference(inside.buffer(-0.03, join_style=2)).difference(open_)
     b.slab(band, 4.76, 4.892, "pale")
-    b.slab(room, 4.499, 4.892, "plaster")          # the walls of the room under the tower, which the drawings leave 39 cm short of the ceiling
+    b.slab(room, 4.42, 4.892, "plaster")          # the walls of the room under the tower, which the drawings leave 39 cm short of the ceiling
     fronts(b, front)
     looks.update({k: mats[m] for k, m in dict(wood="Market timber", glass="Shop glass", step="Market limestone", brass="Market bronze").items()})
     made = [b.make(looks), floor(group, front, [mats[k] for k in sorted(mats) if k.startswith("Terrazzo")], mats["Wall joint"]), bricks.make("16 • Loggia  /  brick bands, heads and foot", group, clay)]
@@ -247,6 +253,13 @@ def build(group, place, sliced):
 
 def arched(s, r, z, spring, steps=64):
     return Polygon([(s - r, z), (s + r, z)] + [(s + r * cos(pi * k / steps), spring + r * sin(pi * k / steps)) for k in range(steps + 1)])
+
+
+def mitred(q, ends, skew, face):
+    """The bricks of one row along the wall, cut to the corner's line at either end: the last brick is drawn out to it, and whatever crosses it is cut back."""
+    x, deep = q[:, 0].copy(), q[:, 2] - face
+    x += deep * (skew[0] * (x < ends[0] + 0.03) * (deep * skew[0] < 0) + skew[1] * (x > ends[1] - 0.03) * (deep * skew[1] > 0))
+    return np.clip(x, ends[0] + deep * skew[0], ends[1] + deep * skew[1])
 
 
 def corner(k, end, d):
@@ -275,7 +288,7 @@ def trim(o, to):
         path = shops()
         a, c = (Vector((*path.map(path.at[1] + s, 0, -THICK / 2)[:2], 0)) for s in (0.0, 1.0))
         back = to.inverted()
-        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=back @ a, plane_no=(back.to_3x3() @ Vector((a.y - c.y, c.x - a.x, 0))).normalized(), clear_inner=True, dist=1e-5)
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=back @ a, plane_no=(to.to_3x3().transposed() @ Vector((a.y - c.y, c.x - a.x, 0))).normalized(), clear_inner=True, dist=1e-5)
     bm.to_mesh(o.data)
     bm.free()
     o.data.update()
@@ -325,7 +338,7 @@ def glazed(b, path, s, w, z, door, at=-0.33, wood="wood", glass="glass", brass="
     """The joinery of one shop opening by that sheet: from s, w wide, standing on z. door: with the leaf of 90 cm at its far end. at: how far back it stands."""
     bar = lambda p, q, z0, z1, thick=0.045: b.block(path, s + p, s + q, z + z0, z + z1, at + thick / 2, at - thick / 2, wood)
     b.block(path, s + 0.01, s + w - 0.01, z + 0.30, z + 2.98, at + 0.003, at - 0.003, glass)
-    leaf = max(w - 0.90, 0.0)                       # nothing but the leaf where the opening is no wider
+    leaf = w - 0.90 if w > 1.20 else 0.0            # nothing but the leaf where the opening is hardly wider
     for p, q in ((0.0, 0.055), (w - 0.055, w)):
         bar(p, q, 0.0, 3.0, 0.07)
     bar(0.055, w - 0.055, 2.20, 2.33, 0.08)

@@ -27,6 +27,7 @@ from mathutils import Matrix, Vector
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+import kit
 from kit import Body, Path
 
 SCALE, LOGGIA = 1.058, (-0.34, -0.42)
@@ -74,7 +75,7 @@ END = 0.34                      # the wing's north wall, further out than the fi
 # Heights as drawn, and as built. Up to 2.6 m, doors, counters and people's hands, nothing changes. Each roof keeps its thickness.
 RING = [(0, 0), (2.6, 2.6), (3.555, 3.355), (3.87, 3.58), (5.72, 5.12), (5.92, 5.26), (6.03, 5.55), (6.16, 5.68), (7.07, 6.62), (7.28, 6.83), (7.62, 7.46), (7.83, 7.67), (8.02, 8.19), (30, 30.17)]
 SLOPE = {"middle": (7.53, 9.65, 0.28), "upper": (6.35, 7.84, 0.30)}      # the two stepped roofs rise inwards, by the section of July 1934 and today's photographs from the air and from the court: from, to, by how much
-EDGES = {"upper": 0.10, "outer": 0.12}      # two of the rolls round the roofs lie further out than the scale of the plan puts them
+EDGES = {"upper": 0.10, "outer": 0.12}      # two of the rolls round the roofs lie further out than the scale of the plan puts them: in the solution of eight pictures their edges come to 7.9 and 15.3 m from the middle
 WING = [(0, 0), (2.6, 2.6), (3.555, 3.355), (3.87, 3.58), (4.87, 4.87), (30, 30)]
 UPPER = [(0, 0), (4.87, 4.87), (5.93, 5.91), (6.0, 5.98), (7.55, 7.04), (7.6, 7.09), (8.2, 7.70), (8.85, 8.64), (30, 29.8)]     # the wing's windows close up over the string, by the restorers' west front and a photograph of today
 BAY = [(0, 0), (5.07, 5.07), (6.08, 5.96), (6.2, 6.08), (8.2, 7.70), (8.36, 7.95), (8.5, 7.99), (30, 29.5)]
@@ -354,7 +355,8 @@ def foot(corners=((-19.13, -11.28), (-13.533, -10.668), (-14.53, -1.56), (-20.13
     """The outline of the tower on the ground, step and all, from the four corners the file has."""
     a = np.array(corners, float)
     up = (a[3] - a[0]) / np.linalg.norm(a[3] - a[0])
-    at = lambda p, d: p + up * (d - (p - np.array(FILE[0])) @ up)
+    along = np.array((-sin(radians(FILE[1])), cos(radians(FILE[1]))))          # the way stand() measures, so that the two points fall on either side of the seam
+    at = lambda p, d: p + up * ((d - (p - np.array(FILE[0])) @ along) / (up @ along))
     ring = np.array([a[0], a[1], at(a[1], SEAM - 0.001), at(a[1], SEAM + 0.001), a[2], a[3], at(a[0], SEAM + 0.001), at(a[0], SEAM - 0.001)])
     return Polygon(stand(np.c_[ring, np.zeros(len(ring))])[:, :2])
 
@@ -492,7 +494,9 @@ def openings(group, place, mats, name="16 • "):
     (a0, a1), deep, (z0, z1) = LEDGE_DOOR
     b = Body(name + "Tower • doorway to the ledge under the roof", group, 0.006)
     b.slab(box(0.30, 2.33, a0, 2.33 + deep), z0, z1, "ochre")
-    b.slab(box(a1, 2.36, 5.84, 2.33 + deep).union(box(5.30, 2.33 + deep, 5.84, 8.93)), z0, z1, "ivory")
+    # Its east side runs on in the wall below, which is a little aslant to the tower's axis; built square it stood out over the wall by up to 4 cm, a ledge that no print has.
+    out = lambda y: 5.7965 + 0.00657 * (y - 2.361)
+    b.slab(Polygon([(a1, 2.36), (out(2.36), 2.36), (out(8.93), 8.93), (5.30, 8.93), (5.30, 2.33 + deep), (a1, 2.33 + deep)]), z0, z1, "ivory")
     y = 2.33 + deep
     bar = lambda x0, x1, w0, w1: b.slab(box(x0, y - 0.06, x1, y), w0, w1, "wood")
     b.slab(box(a0, y - 0.035, a1, y - 0.025), z0, z1, "pane")
@@ -502,10 +506,51 @@ def openings(group, place, mats, name="16 • "):
         bar(x1 - 0.075, x1, z0, z1 - 0.02)
         for w0, w1 in ((z0, z0 + 0.22), (z0 + 0.92, z0 + 0.98), (z1 - 0.10, z1 - 0.02)):
             bar(x0 + 0.075, x1 - 0.075, w0, w1)
-    o = b.make(dict(mats, ochre=mats["tower"], ivory=paint["ivory"]))
+    o = b.make(dict(mats, ochre=mats["tower"], ivory=mats["tower"]))
     o.matrix_world = place @ here
+    joint(group, place @ here, z0)
     heads(group, place @ here, name)
     west(group, place @ here, mats, name)
+    return o
+
+
+def joint(group, here, z):
+    """The wall under the tower's roof stands on the wall below, flush, and the plaster runs over the joint. The file rounds the lower edge of the upper wall, which drew
+    a dark line round the tower; the rounding is cut off and the wall brought straight down."""
+    away = here.inverted()
+    for o in [o for o in group.all_objects if o.type == "MESH" and re.search(r"Recessed storey|North crown|doorway to the ledge", o.name)]:
+        to = away @ o.matrix_world
+        back = to.inverted()
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        low = {v for v in bm.verts if z - 0.004 < (to @ v.co).z < z + 0.0125}
+        ends = [e for e in bm.edges if (e.verts[0] in low) != (e.verts[1] in low) and max((to @ v.co).z for v in e.verts) > z + 0.3]
+        for e in ends:                                   # an upright edge comes straight down from its upper end
+            foot = min(e.verts, key=lambda v: (to @ v.co).z)
+            p = to @ foot.co
+            foot.co = back @ Vector((p.x, p.y, z))
+        done = {v for e in ends for v in e.verts if v in low}
+        for v in low - done:                                 # and the rest of the rounding closes up against it
+            p = to @ v.co
+            near = min((to @ q.co for q in done), key=lambda q: (q - p).length, default=None)
+            if near is not None and (near - p).length < 0.02:
+                v.co = back @ near
+        bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges)
+        bm.to_mesh(o.data)
+        bm.free()
+        kit.light(o.data)
+
+
+def outlets(group, place, mats, name):
+    """The five spouts that drain the flat roof through the wall over the canopy, a hand's breadth under the coping. Three show on the postcard of about 1937, one of them on
+    the print with the flag too, two on the print of 1936; and today's downpipes hang from the places of three. On the upper rings there are none."""
+    b = Body(name + "Court • spouts of the flat roof", group, 0.002)
+    for a, z in ((-53.8, 5.26), (-20.4, 5.30), (11.0, 5.30), (43.5, 5.26), (77.1, 5.24)):
+        a = radians(a)
+        at = lambda r: (r * cos(a), r * sin(a), z)
+        b.tube([at(15.10), at(15.30)], 0.058, "dark", 16)
+    o = b.make(mats)
+    o.matrix_world = place @ o.matrix_world
     return o
 
 
@@ -801,7 +846,7 @@ def outline():
     start = tuple(Vector(first) - u * 2.36)
     west = (Vector(WEST_END) - Vector(far)).normalized()        # the west front, which runs on past the tower over its balcony
     b = Vector((-20.74, -8.62))
-    p, q = b - west * 0.35, b + Vector((0.994, 0.110)) * 0.35
+    p, q = b - west * 0.35, b + Vector((0.994, 0.110)) * 0.35         # (inferred) the radius of this turn, 0.35 m
     m = p + Vector((-west.y, west.x)) * 0.35
     a0 = degrees(atan2(p.y - m.y, p.x - m.x))
     return Path(("line", start, first), ("arc", tuple(c), r, turn - 90, turn), ("line", bend, corner), ("line", corner, far),
@@ -827,7 +872,7 @@ def bow(b, line):
     b.profile(belt, [(-0.29, high - 0.01), (0.10, high - 0.01), (0.115, high + 0.02), (0.10, cap - 0.015), (0.0, cap), (-0.29, cap)], "edge")
     # The band under the roof comes down at the north-west corner as a pier, in one plane with it: so the two elevations of 1934, and the building seen from the air today.
     k = belt.at[2]
-    b.block(belt, k - PIER, k + PIER, cap - 0.01, FOOT + 0.01, OUT, -0.29, "wall")
+    b.block(belt, k - PIER + 0.02, k + PIER - 0.02, cap - 0.01, FOOT + 0.01, OUT - 0.03, -0.29, "wall")      # its face is drawn with the band's
     # The bay: glass between posts of 7 cm from the foot to the head, one transom, and a flat roof 20 cm deep.
     foot, middle, head = BOW_HEIGHTS
     top = north(a) - y                                         # the glass comes round to the north front just inside its line
@@ -953,7 +998,7 @@ def wing(group, place, mats, name="16 • "):
         b.block(path, u, w, z - 0.014, z + 0.014, GLASS + 0.02, GLASS - 0.02, "wood")
     # The band, its two rolls, and the roof behind it. South of the wing it goes on as the eaves of the tower's west balcony.
     out = OUT
-    b.block(path, 0.02, path.length, FOOT, CREST, out, -0.18, "wall")
+    b.panel(path, box(0.02, FOOT, path.length, CREST).union(box(turn - PIER, STRING[2] - 0.01, turn + PIER, FOOT)), out, -0.18, "wall", "wall", "wall", "wall")
     b.block(path, 0.02, path.length, CREST, CREST + 0.03, out + 0.01, -0.20, "edge")
     roll = lambda d, z, r: [(d + r * cos(radians(a)), z + r * sin(radians(a))) for a in range(0, 360, 24)]
     b.profile(path, roll(out - 0.012, CREST - 0.075, 0.09), "column", 0.02)

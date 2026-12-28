@@ -3,8 +3,9 @@
 # STATE: OPEN, ready to be locked. Measured blind by two surveyors on the builder's side, by Codex and by Antigravity.
 # The picture named under [reference] is a choice and not a finding: everything is laid on it, as a map is laid on its own bench mark. What had to be shown is that
 # its shape and scale are true. A second satellite says so: see esri_2021.
-# Everything in the town stands relative to the picture named under [reference]. How far that picture is from the true ground of the earth isn't known:
-# its maker says 5 m. For a town it doesn't matter, as long as every source is laid on the same picture.
+# Everything in the town stands relative to the picture named under [reference]. Its maker allows 5 m for where the picture
+# lies on the earth. The State's survey of July 2021 has the barracks' four corners 0.86 m east and 0.59 m north of ours, all four alike: that is the offset there, and nowhere else
+# is it measured. For a town it doesn't matter, as long as every source is laid on the same picture.
 
 [grid]
 zero = "UTM zone 35 north, less E 484248.950103 and N 4113389.371344"
@@ -204,13 +205,13 @@ allowed = 1.0
 use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall; on a roof only as well as its height is known, for it looks along that line. Solved again on 28 December 2026 with the walls of the hotel, the cinema and the Mercato, the sea wall, and eleven corners of the shops that still stand; the heights of the copings in 1940 were left free. The first camera stood 18 m further back. Method and test: film/site/review/survey/photo-1940.md"
 
 [sources.oblique_1933]
-name = "The air photograph of about 1933 looking north-east (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)"
+name = "The air photograph from the south-west, of the mid-1930s (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)"
 sun = 240
 camera = { east = 2184.97, north = -4304.97, height = 436.76, azimuth = 55.27, down = 27.58, roll = 8.91, focal = 4236.32, centre = [1677.8, 625.3], stretch = 1.0394 }
 readings = { own = { points = 21 } }
 scatter = 0.8
 allowed = 1.5
-use = "what stood in about 1933, and a second look at every place from the side opposite to 1940. Sea wall, market, customs house, school, three blocks of shops and two jetties in one solution: each left out in turn, the rest put it within 0.2 to 1.3 m. It confirms a place and never makes one. The print may not be shown (film/site/review/survey/photo-1933.md)"
+use = "what stood when it was taken: a caption says 1933, but the finished Mercato and school in it say 1935 or 1936, so the year is open. And a second look at every place from the side opposite to 1940. Sea wall, market, customs house, school, three blocks of shops and two jetties in one solution: each left out in turn, the rest put it within 0.2 to 1.3 m. It confirms a place and never makes one. The print may not be shown (film/site/review/survey/photo-1933.md)"
 absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older houses where the hotel and the cinema stand today
 
 [sources.square_front]

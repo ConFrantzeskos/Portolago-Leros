@@ -16,7 +16,7 @@
 name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
 grade = "A"
 state = "built"
-sources = ["air photograph of 1933", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024"]
+sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024"]
 measured = "86 readings, one every 5 m, on the picture of 2024. Off this line 0.31 m on the average and 1.0 m at the worst, where rock hides the edge. The photographs of 1940 and 1943 fall on the same curve within 1 to 1.4 m"
 second = "Surveyor A's six points of today lie 0.4 to 1.4 m from it. Codex, blind, 129 places: 0.41 m root mean square"
 roots = ["esri-2024", "esri-2021", "oblique-1940", "oblique-1933", "mosaic-1943"]
@@ -57,7 +57,7 @@ parts = [ { to = [[2277.87, -4292.0], [2244.3, -4129.9], [2257.0, -4112.6], [229
 name = "The main jetty before the town"
 grade = "A"
 state = "lost"
-sources = ["air photograph of 1933", "air photograph of 1940", "vertical photographs of August 1943"]
+sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "vertical photographs of August 1943"]
 note = "84 m long, narrow at first and broad for its second half. Today's pier at E 2707 is another one, and later"
 may_be_out = 2.5
 pieces = [ { line = [[2749.0, -3942.4], [2747.0, -3985.0]], width = 2.2 }, { line = [[2747.0, -3985.0], [2743.5, -4026.0]], width = 6.3 } ]
@@ -76,7 +76,7 @@ name = "The thin jetty of 1933"
 grade = "A"
 state = "lost"
 until = "gone by 1940"
-sources = ["air photograph of 1933"]
+sources = ["air photograph from the south-west, mid-1930s"]
 may_be_out = 2.5
 pieces = [ { line = [[2684.5, -3943.0], [2687.5, -3981.0]], width = 1.3 } ]
 
@@ -122,7 +122,7 @@ width_today = 3.7
 posts = "at its outer edge, 1940"
 
 [rock]                             # stone laid at the foot of the wall, before the town and nowhere else
-sources = ["air photograph of 1933", "air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "Esri World Imagery, 10 August 2024"]
 seen_1933 = [[2583, 2910]]
 seen_1940 = [[2668, 2698], [2703, 2743], [2753, 2772]]          # the photograph shows no more of the wall than this, and there are gaps
 width = [2.0, 3.0]

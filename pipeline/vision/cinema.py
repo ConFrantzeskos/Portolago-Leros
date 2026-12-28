@@ -75,7 +75,7 @@ X0, X1, YN = -15.98, 0.10, -4.89         # street side, portico side and back
 CX, CY, R = -7.94, 32.0, 8.04            # the drum
 T = 0.60                                 # wall, from the plan
 TOP, CAP = 11.46, 11.80                  # wall head and top of the coping
-PL = 0.65                                # plinth
+PL = 0.625                               # plinth: its top at 0.61 on the print of 1938, at 0.64 on the photograph after the raids
 LAND = 0.60                              # landing and foyer, five risers of 12 cm
 SIDE = CY - YN
 S0 = SIDE + R * pi / 2                   # the middle of the front, measured along the outside
@@ -467,9 +467,9 @@ def porch(trim, walls, wood, panes, floors, path):
         trim.slab(ring(0.022), 0.40, 0.735, "trim")
         for lo, hi in ((0.735, 1.62), (1.622, 2.46), (2.462, head + 0.02)):
             trim.slab(ring(0.0), lo, hi, "trim")
-    # Treads: one inside the opening, on which the piers stand, and three outside whose ends run straight back to the drum. The ends are the mean of the
-    # square's print and the photograph taken after the raids, read where each step meets the drum. They differ by up to 0.2 m, and the steps of 2012 end between them or
-    # closer in. The risers come from the survey of 1994. The pavement lies 7 cm lower than the sheet's zero here, so the first step is the tallest.
+    # Treads: one inside the opening, on which the piers stand, and three outside whose ends run straight back to the drum. The survey of 1994 draws the
+    # three as parallel curves, each turning back to the drum on a wider corner than the one above it. Their half widths are the mean of that survey (4.14, 4.46, 4.81) and
+    # the square's print of 1938 (4.22, 4.57, 4.84). On the photograph of 2012 the lowest one's end is under the pavement, which has risen there. The risers come from the survey of 1994. The pavement lies 7 cm lower than the sheet's zero here, so the first step is the tallest.
     def tread(r, top, chord=0.0, turn=0.12):
         w = (half - 0.004) / R
         near = min(r, R - 0.01)
@@ -482,9 +482,9 @@ def porch(trim, walls, wood, panes, floors, path):
     floors.slab(landing().buffer(-0.022), -0.10, LAND - 0.035, "marble")
     floors.slab(landing(), LAND - 0.0349, LAND, "marble")
     tread(7.72 / K, 0.48, 3.47 / K, 0.02)
-    tread(8.04 / K, 0.36, 4.10 / K)
-    tread(8.36 / K, 0.24, 4.38 / K)
-    tread(8.66 / K, 0.12, 4.66 / K)
+    tread(8.04 / K, 0.36, 4.18 / K, 0.20 / K)
+    tread(8.36 / K, 0.24, 4.51 / K, 0.50 / K)
+    tread(8.66 / K, 0.12, 4.82 / K, 0.82 / K)
     walls.slab(landing(0.1, 7.62), 3.44, 3.56, "soffit")
     # White side walls that sweep round to the doors.
     for side in (1, -1):
@@ -1290,8 +1290,8 @@ def build(key="cinema"):
                        [rect(west(y), -1, wide + 0.28, 3) for y, wide in COURT] + [box(-1, -1, west(PARTY), 2)])
     for q in getattr(box(0, 0, path.length, PL).difference(gaps), "geoms", []):
         a, _, c, _ = q.bounds
-        trim.profile(path, [(-0.06, FOOT), (0.045, FOOT), (0.045, PL - 0.05), (-0.06, PL - 0.05)], "plinth", a, c, step=1.5)
-        trim.profile(path, [(-0.06, PL - 0.05), (0.055, PL - 0.05), (0.055, PL - 0.02), (0.0, PL + 0.012), (-0.06, PL + 0.012)], "trim", a, c, step=1.5)
+        trim.profile(path, [(-0.06, FOOT), (0.045, FOOT), (0.045, PL - 0.08), (-0.06, PL - 0.08)], "plinth", a, c, step=1.5)
+        trim.profile(path, [(-0.06, PL - 0.08), (0.055, PL - 0.08), (0.055, PL - 0.04), (0.0, PL), (-0.06, PL)], "trim", a, c, step=1.5)
     c, r = 11.645, 0.155
     trim.profile(path, [(-T - 0.05, TOP), (0.055, TOP), (0.055, TOP + 0.03), (0.06, TOP + 0.03)] + [(0.06 + r * sin(pi * k / 12), c - r * cos(pi * k / 12)) for k in range(1, 12)] +
                  [(0.06, CAP), (-T - 0.05, CAP)], "coping", step=1.5)
