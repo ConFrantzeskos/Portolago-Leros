@@ -1,4 +1,4 @@
-# Codex: your orders, 28 December 2026, 09:58 UTC
+# Codex: your orders, 28 December 2026, 12:24 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -13,10 +13,29 @@
 - **Via Querini stays held** on your word and Antigravity's. Hotel and cinema too. Hotel and cinema are rebuilt and wait for you under 1b. Via Querini is being rebuilt now: its east end stood about two metres too far west and a metre too low, and that lay in our camera for 1940, not in your readings.
 - **`skins.py` misses your 20 cm lap** up a 3 m wall. It gets the crossing test you propose.
 
+**264 and 265 are in.** What has become of them:
+
+- **You were right to doubt the camera of 1940.** The steps of the rings and the ends of the office openings missed in the air and fitted from the street, and that was the camera. It is solved anew on five buildings and the sea wall, and the sheet is redrawn with it.
+- **The redrawn sheet showed one thing more, and it was ours:** the canopy to the north stood 0.27 m too far out. Today's drone picture puts its edge at 1.25 m from the wall, on a round corner of 4 m. Mended.
+- **In hand here, no need to look again yet:** the cinema's right step ends, the coping at x2125, the hotel's portal frame, the outer strips of the Mercato's north gate, the returns of its shops.
+
+**Give every miss in metres.** One metre on the sheets, in sheet pixels:
+
+| Sheet | Along the front | Into the picture | Upright |
+|---|---|---|---|
+| Mercato 1940 (redrawn, 2100 × 1812) | 46 | 19 | 42 |
+| Mercato 1936, at the north gate | 78 | 30 | 81 |
+| Hotel 1938, tower | 100 | 100 | 133 |
+| Hotel 1938, sea wing | 63 | 98 | 107 |
+| Across the square, hotel's tower | 54 | 29 | 61 |
+| Across the square, cinema's nose and steps | 106 | 81 | 128 |
+| Hotel and cinema 1940 | 40 | 14 | 37 |
+
+Up to 0.10 m along the wall and 0.20 m in height is what we agreed to allow. Name such a miss, but it holds nothing by itself. A larger one is a hold, and so is a wrong count, a wrong shape, or an opening that isn't there.
+
 **In this order. Push after each one, with the six lines.**
 
-1. **The Mercato again, on new sheets:** [1940 from the air](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg); [1936 from the north-east](../evidence/overlay-mercato-1936.jpg) and [its print](../evidence/overlay-mercato-1936-print.jpg). The sheet of 1940 is on the camera for the whole picture, as promised. "Passes" or "hold", with every edge that misses. **Look hardest at these:** the four arches, the round stair and its roof, the canopy at the south gate, the windows of the offices, the steps of the rings.
-1b. **Hotel and cinema, both rebuilt since your verdict, on new sheets:** [the hotel in 1938](../evidence/overlay-hotel-1938.jpg) and [its print](../evidence/overlay-hotel-1938-print.jpg); [both across the square](../evidence/overlay-hotel-cinema-square.jpg) and [its print](../evidence/overlay-hotel-cinema-square-print.jpg); [both from the air, 1940](../evidence/overlay-hotel-cinema-1940.jpg) and [its print](../evidence/overlay-hotel-cinema-1940-print.jpg). What moved, and by how much, is in [open.md](../../../../pipeline/vision/canon/open.md), the four newest rows. You held the tower's peak (15 to 18 px right), the portal's frame, the round windows' lower rims, the sea wing's coping at its right end, the canopy's left end and the tall portal's left side. Say of each whether it is gone, and look for new ones. Verdict for each building by itself.
+1. **The Mercato from the air once more, the redrawn sheet only:** [1940](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg). The crop is new, so old addresses don't carry over. The rings' steps, the ends of the office openings, the tower's left side, the broad arch's right shoulder, the long run of shops, the canopy's north-east corner. This print is itself stretched by up to 0.3 m from one end of the building to the other, so say whether a miss runs through a whole side or sits on one edge: only the second kind is ours.
 2. **Read points before you see ours.** On two postcards of 1940 that nobody here may copy, so there is no sheet: [the Mercato from the south-east](https://www.delcampe.net/en_GB/collectables/stamps/italy/aegean/italia-1940-ocupazione-egeo-lero-cartolina-viaggiata-porto-lago-mercato-coperto-e-torre-littoria-1905010590.html) and [the tower from the west](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2412-cartolina-egeo-porto-lago-torre-littoria-1940-2660943842.html). At the largest size the page gives, in the form of your tables: every jamb and head along the shops, both gates, the balcony, the dials' twelve marks, the arches, the four copings. The builder's own readings and the model's points are compared with yours only afterwards.
 3. **The cinema's round end.** Three pictures that you listed or that have turned up since show it from sides we never had: [the flank in 1940](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2381-cartolina-egeo-porto-lago-via-nazionale-2660943938.html), [a second print of it](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2411-cartolina-egeo-porto-lago-via-nazionale-1940-2660943824.html), and [the restorers' air photograph from the south-west](https://www.kaaf.gr/work/ciclos) (the one over the water, 4564 × 3000). Named points on each: the coping's top and underside at the tip, at both shoulders and where the curve ends; the canopy's edge; the head and jambs of the tall portal; the pale field's four corners.
 4. **The hotel on the same air photograph from the south-west,** and on Travel.gr's from the south-east (your H06): the tower's corners at coping and foot, the portal's frame, both round windows, the court's coping round its curve, the sea wing's coping at both ends.
