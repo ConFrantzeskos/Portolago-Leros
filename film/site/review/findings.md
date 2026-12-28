@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 275 · Levels around 34 buildings
+
+- **What** · [Worst first](survey/levels-28.md), [749 corner samples](survey/levels-28.csv) and [replay](survey/codex-methods/levels_28.py). Omitted Querini and named the three never built. No model changes.
+- **Sources** · 15abfc9, places and land, grid, 26 street marks, town and street grading, sites and entries. The separate recalculation withholds one outline at a time.
+- **Sheets** · Verification, layers, land, streets and buildings. Six marks still over 0.15 m high after their reading allowance. Warehouse corner 4 moves 2.80 m without its own input. Check the uphill side of school and Casa Rossa too.
+- **Seen by** · Four readers. Independent scalar check agreed at 749 corners and 26 marks. Same data. The high sites blend separately and the shelter is buried.
+- **Inferred** · A fixed floor can be right on sloping ground. Check the exterior targets, especially the barracks 2.42 against 1.10 and the hotel’s two doors. Workers 12 and 15 carry a 1.05 rise against 0.90 in the note.
+- **Needs** · Builder to test actual graded thresholds and retain measured floors. Mercato fix acknowledged, awaiting push. Antigravity E88 also holds hotel and cinema. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 274 · A second side for each of five buildings
 
 - **What** · [Five answers and source links](survey/second-sides-28.md). All five have a second angle on record if later photographs count.
