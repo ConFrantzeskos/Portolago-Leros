@@ -286,7 +286,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
 - *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
 - ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
-- Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).
+- ~~Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).~~ **Identified (File 24, E0011):** Dimitris Isichos, *Η πόλη του Λακκιού της Λέρου – La città di Portolago* and *Η νήσος Λέρος, το απόρθητο νησί του Μεσογείου* (Athens, 2014); physical volumes still needed.
 - Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
 - Martelli, *Una sigaretta sotto il temporale*, 1988; Spigai, *Lero*; Gander, *Long Road to Leros*, 1945: memoirs (r5).
@@ -301,6 +301,15 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - cmc.byzart.eu: Paolini's colour drawings of 1936 at full size (r9). ibccdigitalarchive.lincoln.ac.uk: RAF log books naming Leros (r9, reviewer).
 - archive.org: `cant-z-501` (Z.501 manual, 1940); `ju-88-a-4-flugzeug-handbuch-teil-1-...`; `regiaaero`; `la-forza-aere-della-regia-marina-testo_202507`; `araldica-della-regia-aeronautica-volume-primo`, `-secondo`; `i-sommergibili-italiani-1895-1962_202507` (r6). NACA Circular 43, 19930090620, for the CR.20 (r6).
 - Shop and street photographs in the archive behind The Leros Way: signs, vehicles, post box (r6).
+
+### Literature · 28 December follow-up
+
+[File 24](dossiers/24-what-has-been-written.md) and [register](dossiers/24-what-has-been-written.csv). Key unopened printed works still needed to close secondary-source chains:
+- **Dimitris Isichos**, *Πανόραμα της Λέρου* (Athens, 1989, pp. 145–156) and his two 2014 Athens volumes above (to verify the original Greek ancestor of `X0038` p. 351 / `E0005`).
+- **Gresleri, Massaretti & Zagnoni (eds.)**, *Architettura italiana d'oltremare 1870–1940* (Venezia: Marsilio, 1993, esp. F. I. Apollonio p. 319); **Francesca Calace (ed.)**, *«Restituiamo la Storia»* (Roma: Gangemi, 2012); **Annalisa Giglio**, *Città del Mediterraneo: Kos* (Bari: PolibaPress, 2009); **Biennale di Venezia 2006** (*Città di pietra*, Marsilio, Portolago section by Pagano, Ria, Sivo & Tau).
+- **Vassilis Colonas**, *Ιταλική Αρχιτεκτονική στα Δωδεκάνησα 1912–1943* (Athens: Olkos, 2002/2004, pp. 66–71); **Riccardo Forte**, *Rationalisme colonial et héritage méditerranéen* (RIPAM 7, FrancoAngeli Open Access, 2019 — full pages behind Issuu `E0013`).
+- **Contemporary 1933–42 minor Italian colonial periodicals** (*Rivista delle Colonie*, *L'Azione Coloniale*) and original **Il Messaggero di Rodi** run (GAK Rhodes / BNCR) — zero dedicated 1933–43 Portolago feature found in *Architettura*, *Domus*, *Casabella* or *Rassegna di Architettura*.
+- **Do not order:** Four uncorroborated ghost titles listed on `gianophaps.it/metamorfosi-di-leros/` (`E0016`: *Kanceff 1997 Dedalo*, *Bologna 2006 Alinea*, *Trentin 2010 Edilstampa*, *Caffarelli 2000–2010 La Sapienza*).
 
 ## Already in hand: do not order
 
