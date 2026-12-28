@@ -350,6 +350,13 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **1930s football, sports ground (*campo sportivo*), & *Dopolavoro* / *Balilla* clubs:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files) — zero 1930s Leros football club names, match fixtures, or club membership rolls survive online.
 - **Pre-1942 Catholic parish priests (*parroci*) & Portolago Italian school rolls:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) for priests serving *Casa del Balilla* and *San Francesco* before Jesuit Don Igino Lega (Feb 1942), and the **Suore Apostole del Sacro Cuore** general archive (Rome) for the ~10 pre-war sisters and pupil counts at Portolago's *Scuola Elementare e Asilo*.
 
+### How Lerians saw the Italians (File 14) · 28 December follow-up
+
+[File 14](dossiers/14-how-lerians-saw-the-italians.md) and [register](dossiers/14-how-lerians-saw-the-italians.csv). Offline court, school, song, and personal-memoir sources needed:
+- **Leros court & police records (*Pretura di Lero*, *Tribunale di Rodi*, *Carabinieri*, 1923–1940):** **GAK Rhodes** (*Governo / Giustizia / Pubblica Sicurezza*), **GAK Leros**, and **University of Padua *Il Messaggero di Rodi*** for exact counts and texts of price-cap prosecutions, language fines, political arrests, and civil disputes between Italians and Lerians.
+- **Leros-specific Greek songs, dialects, & memoirs:** **Academy of Athens Folklore Centre (ΚΕΕΛ)** and print-only Leros books (**Paraponiaris 2016**, *Τα τετράδια του Λαλή*; **Angelidou 2010**; **Georgiou 1982**) plus full text of **AIAL *Atti 80th* (2023)** (`E0035`) for Tassos Dallaris's full text and Italian family memoirs (Cerenzia, Pusceddu, Moscatelli).
+- **School attendance & inspection rolls (1934–1943):** **GAK Leros** (*Eforeia Scholon* & municipal files) and **GAK Rhodes** (*Sovrintendenza Scolastica*) for exact post-Decree 149 Greek vs Italian enrolment figures on Leros.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
