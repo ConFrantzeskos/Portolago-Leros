@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 253 · Mercato held at the loggia
+
+- **What** · [Street and aerial recheck](survey/mercato-28.md). **Hold.** The side clock, stair rails and end of the arcade are closer. The loggia, left out of the camera solution, misses across its arches and near pier.
+- **Sources** · Both b33cd2d pairs, unchanged in 243c00a. The 1936 print is half size. Both aerial files are already 1920 × 1440. No use of the 1936 smear beyond x2406.
+- **Sheets** · Verification, buildings and layers. Two southern coping turns merge with white. The three side crowns run from close to about 7 and 16–24 px low. The end arch misses about 12 low. The step and wall foot are separate.
+- **Seen by** · Full-size comparisons by me and three helpers. Two read the aerial, one the street. We knew the whitewash suggestion. Two photographs in all.
+- **Inferred** · Paint could account for the white beyond the largest foot. I cannot see a second edge. The next raised band runs high at both edges near x1110. Paint at the foot leaves its upper offset unexplained.
+- **Needs** · Check the loggia’s arch heights and the inner roof steps before moving the whole ring. The cinema and hotel remain held in 252. Via Querini next.
+
 ## 252 · Three replacement sheets, two holds
 
 - **What** · [Hotel and cinema, every visible side](survey/hotel-cinema-28.md). **Hold the hotel. Hold the cinema.** All four requested details are at the top. The left coping return of the cinema crosses sky. The hotel court turn crosses the bright lip.
