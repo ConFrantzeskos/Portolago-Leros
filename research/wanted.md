@@ -327,6 +327,13 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Officers' Club (`club`, *Villa Apostolidi*):** Any intact 1934–1942 ground-level close-up photograph and dimensioned drawings (`I0007`/`O0353` has zero written heights and no scale bar; whether the 5-arched-door wing was ever built remains open).
 - **Customs House (`customs`) & Church (`church`):** GAK Leros `F000002` (10 Customs sheets) & `F000007` (San Francesco drawings; note Raspollini `Fig. 42` belongs to Elementary School, not Church or Town Hall).
 
+### Shops of 1938 (File 10) · 28 December follow-up
+
+[File 10](dossiers/10-the-shops-of-1938.md) and [register](dossiers/10-the-shops-of-1938.csv). Offline commercial archives needed to close shopkeepers, signs, and telephone numbers:
+- **1936–1939 Dodecanese telephone & commercial directories:** *Elenco degli abbonati al telefono* (*Isole Italiane dell'Egeo*) and *Annuario Generale d'Italia* / *Guida Commerciale* Leros entries (GAK Rhodes & BNCR/BNCF) — zero 1938 Portolago shop telephone numbers or *Banco di Roma* branch records found online.
+- **1938 commercial advertisements & Market tenders:** Digitised 1938 *Il Messaggero di Rodi* run at the University of Padua (303 issues; see April 1938 follow-up above) and GAK Rhodes *Governo delle Isole Italiane dell'Egeo* commercial licences & *appalti* (Market `PESCHERIA` / `MACELLERIA` / 12 stall leases, Town Hall `FARMACIA` concession, exact date of the 1938 30% private share sale of T.E.M.I.).
+- **Parcel-to-tenant commercial register:** GAK Leros `GRGSA-LER_MUN002` municipal shop licences and cadastre to match the 13 `G0041` *Via Querini Stampalia* concessionaires (`Zaccaria`, `Veneto`, `Luludi`, `Miri`, `Fiorillo`, `Castori`, `Janussi`, `Papafingo`, `Dimitrachi`, `Fascio`), *Via dei Veneziani* shops, `AL SOVRANO DEI PROFUMI` (`W0143`), corner café (postcard 37674), and Francesco Gargiulo's wine shop (`E0028`) to exact bays.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
