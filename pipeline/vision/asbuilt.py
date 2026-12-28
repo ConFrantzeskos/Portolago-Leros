@@ -30,13 +30,14 @@ from shapely.ops import unary_union
 from kit import Body, Path
 
 SCALE, LOGGIA = 1.058, (-0.34, -0.42)
-# The walls of the shops, in true metres: x of the face to the east, y of it to the south and to the north, and how far the canopy stands out from all three. These
+# The walls of the shops, in true metres: x of the face to the east, y of it to the south and to the north, and how far the canopy stands out to the south, east and west. These
 # lines and the place of the tower come from one solution of everything at once: five prints of 1935 to 1940, three pictures of today from the air, and the drawings
 # (the restorers' plan and axonometrics). Whichever picture is left out, no mark along the shops moves by more than 16 cm; one standard error is about 10.
 SLOPES = 0.0885, 0.0570
 EAST = lambda y: 15.072 - SLOPES[0] * y
 STREET = lambda x: -15.332 - SLOPES[1] * x
 BACK, OVER = 15.25, 1.52
+NORTHWARD = 1.25                # the canopy to the north, where it stands out less: the drone picture of 2024 to 5 cm, and the air photograph of 1940 asks for no more
 
 
 def corner(out=0.0):

@@ -307,7 +307,7 @@ def offices(o, group, back):
         plan = lambda d0, d1: Polygon([tuple(g.spot(s, d))[:2] for s, d in ((a, d0), (b, d0), (b, d1), (a, d1))]).buffer(0)
         o.slab(unary_union([plan(0.42, -0.60).buffer(-0.21, join_style=2).buffer(0.21, quad_segs=12), plan(0.0, -0.60)]), LOW, TOP, "wall")
     # The canopy, with the edge it has on the other sides.
-    c = round_offices((COVER[0], COVER[0]), -4.75)
+    c = round_offices((asbuilt.NORTHWARD, COVER[0]), -4.75)
     line = [tuple(c.map(s, 0))[:2] for s in c.cuts(0.0, c.length)]
     o.slab(Polygon([*line, (WEST(COVER[2]) + 0.35, COVER[2]), (EDGE[0][0] + 0.40, EDGE[0][1] - 0.35), (-4.75, BACK - 0.35)]).buffer(0), stair.SOFFIT, stair.LID, "roof", "wall", "wall")
     o.block(c, 0.0, c.length, 3.355, stair.SOFFIT, 0.0, -0.334, "ivory")
