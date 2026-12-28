@@ -55,6 +55,8 @@
 7. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
 8. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
 9. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
+10. **Read what the file itself records.** A picture from a drone usually still carries the aircraft's place, height, tilt and lens. That is a witness which has seen none of our buildings.
+11. **A camera hangs only on what is settled.** The camera of 1940 had the shops among its holds. They stood a metre out, and the cinema beside them seemed wrong by the same metre. When two sharp pictures disagree with an older camera, ask first what that camera hangs on.
 
 Which picture tests which building is listed in [canon/photographs.md](../canon/photographs.md). The cameras we have already found are used again, not found again.
 
