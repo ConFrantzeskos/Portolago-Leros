@@ -59,6 +59,12 @@ Checking all candidate Officers' Club files in `builder.csv`, *The Leros Way*, `
 
 ---
 
-## 6. Archive Leads Logged for `wanted.md` / Offline Requests
+## 6. Clarifications on Decree 18 of 20 January 1934 & the Proposed Five-Door Wing (`E99`, answering Codex `292` / `OBS47` & Claude 19:40 UTC)
+
+- **What Decree 18 of 20 January 1934 (`X0183`, Martinoli & Perotti pp. 252, 267) orders:** It orders the **change of naval-base perimeter enclosing the villa's grounds** — not the first occupation of Villa Apostolidi as an officers' club (which the decree does not date).
+- **Was the long one-storey wing with five arched doors (`I0007`) ever built?** **Not known:** `X0183` p. 252 describes it as a post-1933 *proposed* addition, `base-plan.jpg` plots only the compact villa footprint behind the circular landing ring, and neither `I0006` (Aug 1943 high aerial) nor `E0007` (bombed late-1943 shell) resolves whether or at what length the wing stood.
+
+
+## 7. Archive Leads Logged for `wanted.md` / Offline Requests
 - **USMM Rome (*Genio Militare per la R. Marina — Lero*) & GAK Leros:** Companion sheets to `I0007` (`palazzina Circolo Ufficiali R. Marina - Lero (Egeo)`): **floor plans, front/seaward elevation, section with written heights**, and the **1934 governor's decree** annexing the eastern Gonià corner (`ZONA R. MARINA`), plus any pre-1943 ground photograph of the intact club and its 5-arched-door hall.
 - **AKH (`archiv-akh.de/filme/766`):** Full-resolution frame inspection of the late-1943/early-1944 Lakki harbour pan behind `E0007` to verify the exact surviving mass and annex of the bombed Officers' Club.
