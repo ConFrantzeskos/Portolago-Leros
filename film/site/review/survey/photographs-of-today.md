@@ -74,6 +74,24 @@ In a PDF the link opens the containing page. The number after JPEG is the embedd
 | D02 | [Flickr, regia GdF](https://www.flickr.com/photos/silviabar/5120527357/) | Silvia, silviabar | 2010 Flickr date | All rights reserved | [1024 × 768](https://live.staticflickr.com/4072/5120527357_60b318ced8_b.jpg) | Guardia di Finanza plaque from below | Blue inscription, surround, wall band and edge of shutter. No identifying corner. Check the site before attaching either tile to Lakki. |
 | R01 | [Exploring Greece 52970](https://www.exploring-greece.gr/el/show/52970/%3Attd/PIKPA-LERU) | Photographer uncredited | Date not stated | No photo licence stated | [525 × 394](https://www.exploring-greece.gr/_tp_media/Leros/42232_f.JPG) | PIKPA compound, street gate, possible Regina comparison | Two gateposts, wall cap and outbuilding. No secure view of a barracks elevation. |
 
+## The three arcade readings
+
+[Named points on the three files](mercato-today-codex.csv) · 116 read, 88 tentative, 44 blank. The source column refers to the catalogue numbers above. Each file has one reader. Three looks at that file test repeatability. They add no independent witness. Readers saw other public views during discovery, without prior coordinates for their assigned file.
+
+Use the linked pixels as published. The centre of the upper left pixel is (0, 0), x right, y down. Each reader checked broad views, enlarged shifted crops and native colour or brightness at named points. Each pass has its own x and y. The spread is the range in each coordinate separately. The allowance includes softness and uncertainty in picking the edge. Use only **read** as a direct observation. Check every proposed correspondence against the print. Nothing was traced, fitted or reprojected.
+
+- **A · M01** at 1200 × 800. Front 1–3 are the west run, Return 1–3 the south run, left to right. Jambs at row 600. Feet are where the jamb ends at the pale base. The outside rim meets the band higher up. A61–62 are glazing junctions. A74, A78 and A80 mark the projecting tower lip, A76 its step. A85–88 are overlaps in this view.
+- **B · M09** at 1920 × 2799. Arches 1–3 are the south run, 4 the east return. Jambs at row 2064. B20 and B25 are about 46 pixels apart on the same side of the east opening. The first is the near edge, the second the back of the reveal. B51–56 mark plinth toes separately from brick feet. Mesh covers both east feet. B39–41 are the red tower lip, B44–46 the lower brick cap.
+- **C · M10** at 1920 × 2560. West then south from left to right. Jambs at row 1740. The bright brick face ends before the dark side strip on the south. The first coping visible beside foliage cannot locate the corner. The near left jamb of West 3 disappears into similar brick. C64, C67 and C68 pick three ends of the red tower lip. C65–66 give the step.
+
+B21, B34, B42 and B49 exceeded the allowance on one axis. Their notes preserve all three original readings. The return crown B21 varies only one pixel in height but ten across. B29 reaches the horizontal limit and exceeds it on the diagonal. It and C29 remain tentative. Never use a visible cut-off as the foot of a wall.
+
+File checksums below identify the exact frames even if a host resizes them later.
+
+- M01 SHA-256 `b830893c5827091c972bf380b1b7944945c05bd0665d5c3e07d052d6c294460f`
+- M09 SHA-256 `c0402e0782aa5f9f99351d033372b2a458abb9ab8c105f95baeeea2b23d3fc1e`
+- M10 SHA-256 `68676737a770a61fac54c55bdb35508ea26dc4ba554a9610703f7e74e4c9b084`
+
 ## Limits of the search
 
 - **D01 and D02** show inscriptions. Neither view locates the tile securely. **R01** stops at a gate. No new secure bank front or principal barracks elevation in this search.

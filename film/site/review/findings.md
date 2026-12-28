@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 260 · The arcade from the square and the shops
+
+- **What** · [248 entries](survey/mercato-today-codex.csv), 116 read, 88 tentative, 44 blank. The [key](survey/photographs-of-today.md#the-three-arcade-readings) distinguishes opening, rim, reveal, band and plinth.
+- **Sources** · M01 De Griekse Gids, M09 Πλάτων Κλεανθίδης in Parallaxi, M10 Digital Culture. File checksums in the key.
+- **Sheets** · Verification, layers and buildings. Checked ID, source file, dimensions, bounds, blanks and three-pass spread. Four B marks exceeded their allowance. Triplets preserved in notes alone.
+- **Seen by** · One reader per file, three passes. I reviewed the views and checked selected marks at native size. No camera, lines, outlines or model used to place points.
+- **Inferred** · South is the triplet adjoining the broad eastern arch. B20 to B25 is a reveal, about 46 px on that row. Mesh hides both eastern feet.
+- **Needs** · Builder to check the same brick edges against both eras. Renderer still at 20:38 UTC on 27 December.
+
 ## 259 · Three views of the loggia and two heights at the hotel
 
 - **What** · [61 inspected files and figures](survey/photographs-of-today.md). M01, M09 and M10 for the arches, H01 and H02 at the court, H06 for their relation to the cinema, T01 and T06 for the town hall drum.
