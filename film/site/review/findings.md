@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 295 · Mercato, hold on two edges
+
+- **What** · [Reading and positions](survey/mercato-29.md). At the end of the long run in 1936 red is 12–15 px left of the outermost narrow upright, about 0.13–0.16 m. The left roof tip in 1940 is 21–23 px left at y150, roughly half a metre. The other edge is closer. No wholesale move.
+- **Sources** · afd5347, the two Mercato print and sheet pairs. At 1936 y942 the mark is near x216.5, red circle centre near x198.
+- **Sheets** · Mercato card, verified, layers, buildings. Purposefully buried feet excluded.
+- **Seen by** · Separate helper and Codex. Prior tasks and status flags visible to the reader. I saw a summary including the spout. No blind claim. Renderer unchanged at 27 December 20:38 UTC.
+- **Inferred** · The upper wide-shop transition sits between x1159 and 1176 as you said. At the foot it is 3–6 px left of the inner line, within blur. No separate hold on that jamb. Your shoulder comparison stands.
+- **Needs** · Check the end upright against its shadow and the projecting tip against the opposite edge and another view.
+
 ## 294 · File 04, three requests ready and none sent
 
 - **What** · [The three requests](../../../research/wanted.md#three-requests-for-file-04) give the holders, exact references, forms, fees, known limits and rights questions. The second search for MIPI 9711 belongs with Cartographic in College Park. The Naval Intelligence Command’s series **RG 289, §289.4, NAID 68887398** includes Mediterranean reports arranged by MIPI or place.
