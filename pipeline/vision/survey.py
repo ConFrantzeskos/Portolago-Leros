@@ -53,6 +53,22 @@ def hotel(x, y, z):
     return e, n, along(z, UP)
 
 
+def back(v, points):
+    """along() the other way: from the measured place to the old sheet."""
+    return along(v, [(q, p) for p, q in points])
+
+
+def hotel_sheet(e, n):
+    """The point of the hotel's old sheet that hotel() takes to this measured one."""
+    y = n
+    for _ in range(8):
+        y = back(n + (GABLE * max(e - 25.64, 0.0) * min((-21.60 - y) / 2.48, 1.0) if y < -21.60 else 0.0), RUN)
+    k, x = along(y, RUN), e
+    for _ in range(8):
+        x = back(e - (SLANT * (-10.69 - k) * min(max((x - 30.92) / 5.99, 0.0), 1.0) if y < -2.10 else 0.0), ALONG)
+    return x, y
+
+
 def cinema(x, y, z):
     e, n = along(x, ACROSS), along(y, DEPTH)
     if n < -7.68:                                                         # the last 3.7 m: the back wall runs aslant, 1.35 m deeper at the hotel, and the side wall follows the hotel's end
@@ -106,13 +122,14 @@ def cut(me, bends):
 
 
 def refit(site, objects):
-    """Move every vertex of a finished building to its measured place. Loose pieces keep their size and only move."""
+    """Move every vertex of a finished building to its measured place. Loose pieces keep their size and only move. What was
+    set out in measured metres from the start carries the mark "surveyed" and stays."""
     import numpy as np
     from kit import light, unfold
     from mathutils import Matrix, Vector
     f, seen = FIT[site], set()
     for o in objects:
-        if o.parent:
+        if o.parent or o.get("surveyed"):
             continue
         m = o.matrix_basis
         still = all(abs(m[i][j] - (i == j)) < 1e-6 for i in range(3) for j in range(4))

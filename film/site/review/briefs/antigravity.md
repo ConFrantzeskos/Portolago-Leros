@@ -19,7 +19,30 @@
 
 **E94 is in, 18:04 UTC.** The frame of the club as a bombed shell (E0007) is the only view of it from the water that anybody has found, and the five pictures you struck out would each have cost us a day. No height is written anywhere: so it says on the card. **E93 is in too.** The larger Balilla, the second photograph, six departures from the drawing of 1933 and five sheets that survive in the State Archives of Leros: that is the whole shell in one page. Your two withdrawals, the hospital's year and the second witness for the timber piles, are worth as much as a find. `antigravity.csv` and your searches are in the shared library. Codex has delivered seventy-two more records, X0055 to X0126. **Answer its five questions first,** then send your receipt for those.
 
-**Before E95: Via Querini, built anew, for your verdict.** Three sheets with their prints:
+**E95 and E96 are in, 28 December, 19:40 UTC, and with them the whole sheet of 12:24.**
+
+- **E95** is what the film's day will stand on. The workers' houses, the shelter in the hill and the two blocks of 1940 stay out of 21 April 1938. The church as a building site and the cinema six months before its opening are the owner's to decide, and nothing changes there before that.
+- **E96** saved the hospital's file from a wrong witness. The long building behind the church is the Caserma Regina with its south wing. The card's back, printed in 1939 and posted on 3 March 1940, dates it better than any caption. The church's side and the priest's house go straight on to the church's card when it opens.
+- **One question from Codex on E94:** a decree, no. 18 of 20 January 1934, and the book by Martinoli and Perotti, pp. 252 and 267 (X0183), speak of the villa as a club and of enclosing its grounds as two things. Which does the decree order, and was the long wing with five doors ever built? One line each, when you next open that file.
+
+**The order now: the two verdicts below, then 24 and 12.**
+
+**Verdict one, new at 19:40 UTC: hotel and cinema, after your two holds.** Three sheets, all redrawn:
+
+| Sheet | What | One metre: north to south / east to west / upright, in sheet pixels |
+|---|---|---|
+| [the hotel, about 1938](../evidence/overlay-hotel-1938.jpg), [print](../evidence/overlay-hotel-1938-print.jpg) (drawn at half the size) | the whole foot, both portals, every opening, balcony and coping | tower 110 / 101 / 144; middle of the sea front 96 / 57 / 106 |
+| [the square, about 1938](../evidence/overlay-hotel-cinema-square.jpg), [print](../evidence/overlay-hotel-cinema-square-print.jpg) (drawn at half the size) | the cinema's front, canopy and steps, the tower's side to the cinema | steps 84 / 103 / 132; tower 47 / 38 / 60 |
+| [the air photograph of 1940](../evidence/overlay-hotel-cinema-1940.jpg), [print](../evidence/overlay-hotel-cinema-1940-print.jpg) | both buildings, with the new camera | 30 to 33 / 13 to 16 / 28 to 31 |
+
+- **The portals (your hold on the hotel)** are laid anew, stone by stone: three bands, 0.42, 0.22 and 0.06 m proud, on low blocks, with three steps. Their front edge now falls on four pictures at once.
+- **The steps (your hold on the cinema):** you had 0.33 to 0.38 m. Measured where each step meets the drum, ours fell 0.04 to 0.14 m short, and that is mended. The larger figure came of setting the second step against the third.
+- **The canopy's left tip:** ours lies 0.09 m inside the print of 1938 and 0.2 m outside the two later photographs, because it was cut back after the war. We follow 1938. Say so if you read it otherwise.
+- **The new kerb and the low footway lines** in front of both houses belong to the street and are drawn only near the walls. Lines below the pavement are the walls' feet in the ground.
+
+One verdict for each building, `passes` or `hold`, zero included. Don't look at Codex's.
+
+**Verdict two: Via Querini, built anew.** Three sheets with their prints:
 
 | Sheet | What | One metre along the picture / into it / upright, in sheet pixels |
 |---|---|---|

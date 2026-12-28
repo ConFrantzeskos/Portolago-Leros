@@ -22,7 +22,7 @@ python3 -B research/review.py find Faccioli --pages --limit 0
 
 The catalogue command looks for all the given terms within a record. The review command gathers the current question, assessments, readings and Codex search runs. Use `find` for one phrase or ID, folding case, accents and punctuation. A short list of aliases covers common place and building names. Check other forms manually. Hit counts are lines. They can include the same witness many times.
 
-The review search covers tracked public research files, bibliography, photographs, market sources and dimensions, archive list, film facts, canon and survey notes. It includes the evidence desk’s Markdown and CSV files from the fetched `origin/antigravity/evidence` snapshot, excluding correspondence. The revision or coverage gap is printed to the terminal. The optional pages search adds local historical source PDFs from the [Codex receipts](receipts.csv) and requires Poppler's `pdftotext`. Check page images separately. Scans may lack a text layer or have corrupt characters.
+The review search covers tracked public research files, bibliography, photographs, market sources and dimensions, archive list, film facts, canon and survey notes. It includes the evidence desk’s Markdown and CSV files from the fetched `origin/antigravity/evidence` snapshot, excluding correspondence. The revision or coverage gap is printed to the terminal. The optional pages search adds local historical source PDFs from the [Codex receipts](receipts.csv) and requires Poppler's `pdftotext`. Files served without a PDF extension are recognised by the PDF header in held books, documents and articles. Check page images separately. Scans may lack a text layer or have corrupt characters.
 
 ## Keep one library
 
@@ -41,6 +41,6 @@ python3 -B research/test_review.py
 python3 -B research/review.py audit
 ```
 
-The first three work without original files. Audit is for the collecting machine. It lists missing or changed receipts. For an authorised public source, `python3 -B research/review.py restore X0015` uses curl and the catalogue URL to recover a missing copy. It accepts only the recorded bytes and never overwrites. Live HTML can change with each request. Record a new version separately or use the saved original where permitted. Catalogue-only leads have no recoverable bytes here.
+The first three work without original files. Each held X record needs one receipt and each receipt needs a held record. Audit is for the collecting machine. It lists missing or changed receipts. For an authorised public source, `python3 -B research/review.py restore X0015` uses curl and the catalogue URL to recover a missing copy. It requires HTTPS, accepts only the recorded bytes and never overwrites. A legacy HTTP address can identify an existing local file for search and audit. It cannot trigger a download. Live HTML can change with each request. Record a new version separately or use the saved original where permitted. Catalogue-only leads have no recoverable bytes here.
 
 For a new export run `python3 -B research/catalogue.py csl` locally. The resulting `catalogue.json` is disposable. Keep the lists in Git and use them for copy-specific URLs, rights, ancestry and checksums.

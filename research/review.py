@@ -46,10 +46,12 @@ def require(test, label):
         raise ValueError(label)
 
 
-def filename(url):
+def filename(url, *, local=False):
+    """A historic HTTP address may identify a saved copy. Restoration requires HTTPS."""
     u = urlsplit(url)
-    require(u.scheme == "https" and u.hostname and u.username is None and u.password is None,
-            "Only public HTTPS files")
+    allowed = ("http", "https") if local else ("https",)
+    require(u.scheme in allowed and u.hostname and u.username is None and u.password is None,
+            "Invalid public source URL" if local else "Restoration requires public HTTPS")
     name = unquote(u.path.split("/")[-1]) or "index.html"
     require(name not in (".", "..") and not set(name).intersection("/\\\0"), "Invalid filename")
     return name
@@ -58,11 +60,13 @@ def filename(url):
 def validate(db):
     q, receipts, obs, rev = (db[k] for k in TABLES)
     obj = db["catalogue"]
+    held = {k for k, r in obj.items() if k.startswith("X") and r["copy"] == "held"}
+    require(held == receipts.keys(), "Unmatched Codex holdings and receipts " + str(sorted(held ^ receipts.keys())))
     previous = set()
     for k, r in receipts.items():
         require(k in obj and re.fullmatch("X[0-9]{4}", k) and obj[k]["copy"] == "held" and
                 re.fullmatch("[0-9a-f]{64}", obj[k]["sha256"]), k)
-        filename(obj[k]["file"])
+        filename(obj[k]["file"], local=True)
         require(int(r["bytes"]) > 0 and r["retrieved"], k)
         if r["previous_id"]:
             require(r["previous_id"] not in previous, "Duplicate previous identifier")
@@ -188,13 +192,17 @@ def find(db, query, fulltext=False):
         for row in copies(db).values():
             if row["id"] == "X0022":
                 continue
-            f = ARCHIVE / row["id"] / filename(row["file"])
-            if f.suffix.lower() != ".pdf" and row["id"] != "X0012":
+            f = ARCHIVE / row["id"] / filename(row["file"], local=True)
+            if f.suffix.lower() != ".pdf" and row["kind"] not in ("document", "book", "article"):
                 continue
             if not f.is_file():
                 print("Missing "+row["id"],file=sys.stderr)
                 continue
             require(not f.is_symlink() and not f.parent.is_symlink() and digest(f)==row["sha256"], "Changed "+row["id"])
+            # Some repositories serve the paper under a number, "document" or "content".
+            with f.open("rb") as stream:
+                if stream.read(5) != b"%PDF-":
+                    continue
             text = subprocess.check_output(["pdftotext","-layout",str(f),"-"]).decode(errors="replace")
             for n, part in enumerate(text.split("\f"),1):
                 yield from scan(row["id"],part,n)
@@ -212,7 +220,7 @@ def audit(entries, folder=ARCHIVE):
     errors = []
     for r in entries:
         require(re.fullmatch(r"X[0-9]{4}", r["id"]), "Invalid receipt key")
-        f = folder / r["id"] / filename(r["file"])
+        f = folder / r["id"] / filename(r["file"], local=True)
         require(not folder.is_symlink() and not f.parent.is_symlink(), "Unexpected library symlink")
         if not f.is_file():
             errors.append(r["id"]+" missing")

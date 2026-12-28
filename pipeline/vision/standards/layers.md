@@ -94,6 +94,10 @@ What Via Querini taught while we learnt this:
 - **When a house moves, solve the cameras again** that hung on it, and draw the judges' sheets again.
 - **Ask which way a photograph looks, and along which street,** before it is filed. One that looks east had been filed as looking west.
 - **Look at the whole page a helper names,** and at every copy of a print: one copy shows a corner that another cuts off.
+- **Read the ground at the foot of a known wall before you judge a kerb.** The kerb round the cinema looked 3 m out of place on four photographs. The kerb was right there to 0.2 m; the ground under it was up to 0.4 m too low.
+- **Read a wall only from pictures that face it.** Two sharp photographs look along the side of the hotel's tower and put its windows 0.4 m from where three others have them. The three that face the wall agree to 0.1 m.
+- **Enlarge the foot of every wall, print and model side by side.** The hotel's arcade floated up to 0.4 m above its pavement through two verdicts, because a clean line drawing hides what isn't there.
+- **Look at the edges of a print too.** The foot of the cinema's lost arcade stands in the outermost centimetre of a photograph that we had long used for the drum.
 - **An edge that had no part in the solution is the best test.** The kerb of the north street was traced from the air, and two photographs from the street put it on the same line within 10 cm.
 - **One name means one thing.** `SOUTH` stood for two measures in the Mercato's code, and parts of its upper floor sat more than a metre out without a sign. `twice.py` looks for that, and a stranger reads the code.
 

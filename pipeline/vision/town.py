@@ -1120,7 +1120,7 @@ CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -393
 CYCLES = [(2746.4 + MARKET_MOVE[0], -3857.5 + MARKET_MOVE[1], 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
-PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2735.96, -3859.79, 4.0)]
+PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2735.93, -3859.64, 4.0)]
 
 
 LAMP_1935 = (2743.3, -3942.0)   # the lamp in the photograph of the square with the crowd, by its line of sight and the row of piers
@@ -1294,16 +1294,18 @@ def palms(top, group):
         o.location = (x, y, z)
         group.objects.link(o)
         if not court:
-            tree_ring(x, y, top, group, 0.40 + 0.30 * size, 11 + i)
+            # The one by the market's south gate grew out of the walk: on three photographs of the 1930s its steps run straight past the foot, without a ring of stones
+            walk = np.hypot(x - moves.PLACES["market"][0][3], y - moves.PLACES["market"][1][3]) < 40
+            tree_ring(x, y, top, group, 0.50 if walk else 0.40 + 0.30 * size, 11 + i, stones=not walk)
 
 
-def tree_ring(x, y, top, group, r, seed):
+def tree_ring(x, y, top, group, r, seed, stones=True):
     """The foot of a palm in a paved street: a round of raked earth inside a ring of kerb stones, each following the fall of the road.
     Every photograph of a street palm here is cut off above its foot, so the ring is taken from the bed in the market's court."""
     dice, o = random.Random(seed), Body(f"Palm ring {seed}", group, 0.006)
     n, wide, steps = 11, 0.12, 5
     low = lambda a, q: top(x + q * cos(a), y + q * sin(a))
-    for k in range(n):
+    for k in range(n if stones else 0):
         a0, a1 = 2 * pi * k / n + 0.0075 / r, 2 * pi * (k + 1) / n - 0.0075 / r            # a joint of a centimetre and a half
         up, tilt = 0.052 + dice.uniform(-0.004, 0.004), dice.uniform(-0.003, 0.003)
         rows = []
@@ -1316,7 +1318,7 @@ def tree_ring(x, y, top, group, r, seed):
                 o.face([u[i], v[i], v[i + 1], u[i + 1]][::-1], "kerb")
         for end, turned in ((rows[0], True), (rows[-1], False)):
             o.face(end[::-1] if turned else end, "kerb")
-    made = o.make({"kerb": bpy.data.materials.get("Court kerb") or M.plaster("Court kerb", "b9b09e")})
+    made = o.make({"kerb": bpy.data.materials.get("Court kerb") or M.plaster("Court kerb", "b9b09e")}) if stones else None
     # The earth: a shallow mound, lumpy, that runs a finger under the stones.
     k, rings, m = life.Kit(), 9, 44
     lump = [[dice.uniform(-0.009, 0.009) for _ in range(m)] for _ in range(rings + 1)]

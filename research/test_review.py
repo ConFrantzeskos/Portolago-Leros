@@ -20,6 +20,11 @@ class ReviewTests(unittest.TestCase):
         self.assertNotIn("X0030", review.copies(self.db))
         self.assertEqual(len(set(x["id"] for x in stored)), len(stored))
 
+    def test_held_copy_needs_receipt(self):
+        self.db["receipts"].pop("X0001")
+        with self.assertRaisesRegex(ValueError, "X0001"):
+            review.validate(self.db)
+
     def test_accent_and_case(self):
         self.assertEqual(review.fold("ΛΑΚΚΊ"), review.fold("Λακκί"))
         self.assertEqual(review.fold("Porto-Lago"), "porto lago")
@@ -77,6 +82,39 @@ class ReviewTests(unittest.TestCase):
             bad["catalogue"]["X0001"][field] = value
             with self.assertRaises(ValueError):
                 review.validate(bad)
+
+    def test_historical_http_is_local_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            f = base/"X0001"/"historic.pdf"
+            f.parent.mkdir()
+            f.write_bytes(b"known")
+            row = dict(review.copies(self.db)["X0001"], file="http://example.org/historic.pdf",
+                       bytes="5", sha256=review.digest(f))
+            self.assertFalse(review.audit([row], base))
+            with patch.object(review.subprocess, "run") as fetch:
+                with self.assertRaisesRegex(ValueError, "HTTPS"):
+                    review.restore(row, base)
+                fetch.assert_not_called()
+            for url in ["http://user@example.org/a", "http://example.org/a%2Fb", "file:///a"]:
+                with self.assertRaises(ValueError):
+                    review.filename(url, local=True)
+
+    def test_extensionless_pdf_and_false_suffix(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            files = {}
+            for key, name, data in [("X0001", "content", b"%PDF-1.4"), ("X0002", "wrong.pdf", b"<html>")]:
+                f = base/key/name
+                f.parent.mkdir()
+                f.write_bytes(data)
+                files[key] = dict(id=key, file="https://example.org/"+name, kind="document", sha256=review.digest(f))
+            with patch.object(review, "ARCHIVE", base), patch.object(review, "public_files", return_value=[]), \
+                 patch.object(review, "copies", return_value=files), \
+                 patch.object(review.subprocess, "check_output", return_value=b"Leros") as run:
+                self.assertEqual([x["source"] for x in review.find(self.db, "Leros", True)], ["X0001"])
+                run.assert_called_once()
+                self.assertEqual(run.call_args[0][0][2], str(base/"X0001"/"content"))
 
     def test_no_overwrite(self):
         with tempfile.TemporaryDirectory() as folder:
