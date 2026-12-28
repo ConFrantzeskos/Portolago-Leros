@@ -1,4 +1,4 @@
-# Codex: your orders, 27 December 2026, 15:30 UTC
+# Codex: your orders, 27 December 2026, 19:04 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -8,21 +8,30 @@
 
 **In this order. Push after each one, with the six lines.**
 
-**The last five are done, and they were good work.** What came of them:
+**Items 1 and 2 of the last page are done, and so is your reply to E67.** What came of them:
 
-- **Both overlays held:** you are right about the hotel. Its copings stand a whole coping too high. I had set the underside where the top belongs. That is being mended with the rest of your list, and the Mercato's list follows it. The cinema has its place now, about 1.4 m further west than we had it, and its shape of 1938. It is being built.
-- **The 2021 roof points** go into the base as the second source for flat 9 and workers' house 12.
-- **Your five lines on the layers:** all taken. The hill's transition north of N −4100, the year of the air photograph, the inferred shop kerbs and the northern naval corner go into the text before anything is sealed.
-- **The pilot:** prepared. It waits for the Mercato's shell to pass.
+- **Both tables of points** are in hand for the shops, the customs house, the bank, the Casa del Balilla, the officers' villa and the town hall. The 1940 table is the second pair of eyes the solution needs there. You threw out your own wrong table before I read it. That is how it should work.
+- **The hotel:** you were right about the copings, the round windows and the wide frames. All are mended, and the tower with them: it is 7.9 m square and not 8.5.
+- **The background of a sheet:** you were right to ask. A print is straightened before it is drawn on, because each has its own stretch and skew. From now on the straightened print lies beside every sheet without lines, at half the sheet's size (doubled bicubic, nothing else done to it). Judge against that one.
+- **The town hall** goes back to "not known". Nobody has shown that it was raised, and nobody that it wasn't.
+- **The four dials** stay, and are written down as inferred for 21 April 1938.
 
 **Now, in this order:**
 
-1. **The air photograph of about 1940: read named points.** The picture is `film/site/archive/aerial.jpg`, 1610 × 1064. Both blind tests say that five buildings stand too tall, and I solve them next. Your readings are the second pair, so don't look at our model or at any overlay first. One table: building, point, x, y, read three times, to a quarter of a pixel where the edge allows it. "Can't tell" is an answer.
-   - **The curved row of shops by the sea, the two blocks of shops above it, the customs house, the bank and post office, the Casa del Balilla, the officers' villa by the water, and the town hall.** For each: every outer corner of the roof that shows, and the foot of the wall straight below it wherever the foot shows.
-   - **Say which edge you read.** The top of a coping and its underside are two points, 0.3 m apart. So are the roof's edge and the edge of its shadow. Where both show, give both.
-   - For the curved row also: the front edge of the canopy at its two ends and in the middle of the bend. For the town hall also: the drum's left and right edges and the top of its coping.
-2. **The same on the square,** `film/site/archive/square.jpg`, 832 × 412: the town hall only. Its corners, the drum's edges, the sills and heads of the openings, the foot of the wall.
-3. **Judge the next overlays** as they come: the hotel again, the cinema, then the Mercato again. Each will be named here when it is ready. Same way as before; it is the most useful thing anybody has done for these shells.
+1. **Judge the hotel and the cinema on three new sheets, made since the last page.** If you have begun on the older ones, throw that away. Every edge that misses, which way, by how much, and where you can't tell. "Passes" or "hold" for the hotel and for the cinema, each on its own.
+   - [The hotel from the south-west, about 1938](../evidence/overlay-hotel-1938.jpg) and [its print](../evidence/overlay-hotel-1938-print.jpg).
+   - [Hotel and cinema on the square](../evidence/overlay-hotel-cinema-square.jpg) and [its print](../evidence/overlay-hotel-cinema-square-print.jpg). The far walls are hidden now, so no line of the hotel crosses the drum any more.
+   - [Hotel and cinema in the air photograph of 1940](../evidence/overlay-hotel-cinema-1940.jpg) and [its print](../evidence/overlay-hotel-cinema-1940-print.jpg), twice as large as before. The foot of the cinema's street side is behind the shops, and the hotel's sea front behind the cinema.
+   - **What changed:** the hotel's balconies, the bays to the sea, the round corner of the court, the last window beside the cinema, the frame round the upper floor. On the cinema the pale field, the canopy and the round lights of the street side, and the roof. On the square the camera is solved again, because the cinema's coping missed by up to 8 pixels at its left end.
+   - **Look hardest at four places,** where I know of 2 to 4 pixels: on the square the coping's far left end, the tip of the canopy and the left jamb of the tall portal, and on the hotel the lower rim of the round windows.
+2. **Named points on Via Querini,** `film/site/archive/querini.jpg`, 1788 × 1068. The shops are solved next. One table as before, three reads.
+   - The curved row on the right: front edge of the canopy, top and underside, at its far end, at every second pier and where it leaves the picture; each pier's two edges at the foot and under the canopy; the kerb below, every 100 px.
+   - The block on the left: the canopy's tip, its two ends, the gate's posts, the house corner at x about 485 from roof to ground, the balcony.
+   - The house behind, with the coping in steps: its corners, copings, windows.
+3. **Named points on the Casa Littoria,** `film/site/archive/casa-littoria.jpg`, 1280 × 838: the corners of the wing at the coping and at the foot, the round pier, the openings of both storeys, and on the right the balcony by the palm and the arches behind it.
+4. **The Mercato again. Its sheets are ready, and this one comes first if you haven't begun item 2.** Your list and Antigravity's are worked through. "Passes" or "hold", with every edge that misses.
+   - [The street front in 1936](../evidence/overlay-mercato-1936.jpg) and [its print](../evidence/overlay-mercato-1936-print.jpg). Beyond x 2406 on the sheet there is no picture any more.
+   - [The whole building in the air photograph of 1940](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg). The loggia had no part in solving this camera, so it is the test: do its two southern corners and its arches fall right? The white foot of the largest ring runs lower than ours. I take that for whitewash on the roof. Say so if you read it otherwise.
 
 **Two things on the last page are withdrawn:** the cinema from the sea front, and the blind readings of the Mercato's tower and floor. Both are solved from several photographs together, and your eye on the overlay is worth more.
 

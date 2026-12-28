@@ -35,7 +35,7 @@ allowed = 0.8
 level = 1.93
 level_may_be_out = 0.2
 level_from = "The road lies 0.22 to 0.65 below the floor round the building, by the three prints of 1935 to about 1940. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement"
-street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.0, -13.6, -0.54], [17.8, -10.6, -0.53], [17.5, -7.4, -0.51], [17.2, -4.5, -0.45], [17.0, -1.7, -0.375], [16.6, 1.4, -0.365], [16.3, 4.5, -0.36], [16.2, 7.2, -0.36], [15.8, 9.9, -0.33], [15.6, 12.7, -0.27], [15.0, 16.2, -0.25], [8.2, 18.0, -0.22], [1.8, 18.0, -0.25], [-10.0, 18.0, -0.30], [-22.0, 18.0, -0.35], [-26.0, 0.0, -0.45], [-26.5, -10.0, -0.49], [-10.0, -18.0, -0.60]]
+street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.0, -13.6, -0.54], [17.8, -10.6, -0.53], [17.5, -7.4, -0.51], [17.2, -4.5, -0.45], [17.0, -1.7, -0.375], [16.6, 1.4, -0.365], [16.3, 4.5, -0.36], [16.2, 7.2, -0.36], [15.8, 9.9, -0.32], [15.6, 12.7, -0.25], [15.0, 16.2, -0.17], [12.6, 17.9, -0.165], [10.5, 18.0, -0.21], [8.2, 18.0, -0.28], [5.1, 18.0, -0.33], [1.8, 18.0, -0.35], [-10.0, 18.0, -0.36], [-22.0, 18.0, -0.37], [-26.0, 0.0, -0.45], [-26.5, -10.0, -0.49], [-10.0, -18.0, -0.60]]
 sources = ["Esri picture of 10 August 2024", "Town plan of about 1934", "Two photographs of the 1930s", "KAAF's survey"]
 note = "The turn is from two photographs of the 1930s. The town plan draws a rectangular block here, no round hall"
 points = { "middle of the ring" = [0.0, 0.0] }
@@ -97,26 +97,27 @@ name = "Cinema-theatre"
 state = "built"
 grade = "B"
 sheet = [0.0, 0.0]
-grid = [2747.72, -3896.43]
+grid = [2746.32, -3896.33]
 turn = 196.1
 allowed = 1.0
-level = 1.1
-level_may_be_out = 0.4
-level_from = "Between the written levels and the quay"
+level = 1.45
+level_may_be_out = 0.25
+level_from = "The foot of the drum in the photograph of the square and in that of 1940, each with the hotel and the quay in it"
 joined = ["hotel"]
-sources = ["Esri picture of 10 August 2024", "Air photograph of 1940", "Plan of 1936, Martinoli and Perotti p. 251"]
-note = "It turns by 6 degrees from the hotel: 96, not 90, between their fronts, by three sources. Our shell is about 2 m too long at the back and runs into the hotel until that is mended. The points here count on the corrected drawing, survey.true, as everything in the town does; the raw drawing of 1936 lies up to 10 m off that"
-points = { middle = [-6.35, 9.17], "one end" = [-6.35, -12.61], "other end" = [-6.35, 30.94], "round front, centre" = [-7.88, 22.02], "round front, tip" = [-5.81, 29.21], "middle of the roof" = [-6.35, 9.17] }
-foot = [[-15.65, -12.58], [-15.65, 3.37], [-16.7, 3.42], [-16.7, 21.52], [-15.65, 21.57], [-14.9, 25.37], [-12.65, 28.12], [-12.9, 29.42], [-9.7, 30.82], [-6.05, 30.82], [-2.8, 29.37], [-3.1, 28.12], [-1.0, 25.67], [-0.05, 22.42], [3.75, 22.42], [3.75, -4.08], [-0.1, -3.38], [-0.1, -12.58]]
+sources = ["Survey of 1994 by the restorers (Pitsinos 2015)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Photograph from the hotel's side after the raids (The Leros Way)", "Esri picture of 10 August 2024", "Photographs of today, for the walls that still stand as built", "Plan of 1936, Martinoli and Perotti p. 251"]
+note = "Place and shape solved together with the hotel. The middle of the drum is good to 0.6 m east and west and 0.3 m north and south, the turn to half a degree. It had stood 1.4 m too far east: the builder had taken the bright footpath round the drum for its wall on the picture of 2024. The building is 41 m long and 15.2 m wide; its back wall runs aslant, 1.35 m deeper beside the hotel, and its side wall bends to follow the hotel's end, as surveyed in 1994. The points here count on the corrected drawing, survey.true"
+points = { middle = [-7.88, 8.96], "one end" = [-7.88, -11.95], "other end" = [-7.88, 29.62], "round front, centre" = [-7.88, 22.02], "round front, tip" = [-5.77, 29.32], "canopy, southernmost edge" = [-5.36, 30.74] }
+foot = [[-15.48, 22.02], [-15.33, 23.5], [-14.9, 24.93], [-13.91, 26.65], [-12.46, 28.08], [-12.46, 29.36], [-10.12, 30.38], [-7.88, 30.68], [-5.64, 30.38], [-3.3, 29.36], [-3.3, 28.08], [-1.85, 26.65], [-0.86, 24.93], [-0.43, 23.5], [-0.28, 22.03], [3.73, 22.0], [3.73, -3.28], [-0.28, -3.28], [-0.28, -7.68], [-0.93, -12.7], [-15.48, -11.35]]
 
 [cinema.turned]
 walls24 = [196.1, 0.1]
+solved = [194.12, 1.5]
 
 [cinema.measured]
-own = [["round front, centre", 2761.4, -3915.4]]
-a = [["round front, tip", 2760.3, -3924.3]]
+own = [["round front, centre", 2759.72, -3915.19]]
+solved = [["round front, centre", 2758.66, -3915.30]]
+a = [["canopy, southernmost edge", 2760.3, -3924.3]]        # read as the tip of the drum. It lies 8.8 m from its middle, where the canopy ends and not the wall
 oblique = [["round front, tip", 2763.3, -3922.4]]
-photo40 = [["middle of the roof", 2754.6, -3903.94]]
 
 [customs]
 name = "Customs house"
@@ -303,27 +304,29 @@ name = "Albergo Roma"
 state = "built"
 grade = "B"
 sheet = [0.0, 0.0]
-grid = [2748.31, -3896.34]
-turn = 190.1
+grid = [2748.57, -3897.21]
+turn = 189.76
 allowed = 1.0
 level = 1.3
 level_may_be_out = 0.4
 level_from = "Between the written levels and the quay: 1.5 at its street door, 1.1 at the square"
 joined = ["cinema"]
-sources = ["Esri picture of 10 August 2024", "Air photograph of 1940", "Town plan of about 1934", "Esri picture of 2 July 2021, read blind"]
-note = "Its north-west wing turns by some 5 degrees from the rest, and our east wing is deeper from front to back than the roof seen today. The tower measures 8.2 to 8.5 m each way by the photographs of the square, as drawn. All for the shell"
-points = { middle = [21.76, -16.49], "one end" = [-0.54, -16.49], "other end" = [44.06, -16.49], "tower SW" = [43.02, -2.62], "middle of the roof" = [21.76, -16.49], "tower's south-west corner" = [43.02, -2.62] }
-foot = [[22.58, -31.51], [22.63, -21.91], [20.23, -20.96], [20.23, -16.21], [-0.52, -16.16], [-0.52, -3.91], [5.63, -3.91], [6.53, -3.46], [8.18, -3.91], [10.63, -3.91], [11.48, -3.46], [13.18, -3.91], [15.58, -3.91], [16.48, -3.46], [18.13, -3.91], [20.63, -3.91], [21.53, -3.46], [23.23, -3.91], [25.53, -3.91], [26.43, -3.46], [28.08, -3.91], [30.53, -3.91], [31.43, -3.46], [34.33, -3.91], [34.38, -2.46], [35.78, -2.46], [37.68, -1.61], [39.83, -1.61], [41.78, -2.46], [43.18, -2.46], [44.08, -7.26], [43.18, -9.86], [43.18, -11.26], [41.98, -11.31], [42.38, -14.01], [41.98, -18.86], [42.43, -20.41], [41.98, -22.46], [41.98, -25.21], [42.38, -25.96], [41.98, -29.66], [35.83, -29.66], [35.48, -30.96], [34.28, -31.51]]
+sources = ["Two photographs of the finished hotel from the south-west, about 1938 (L'Italia a Rodi 1946, p. 93; AIAL, exhibition panel 23)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Esri picture of 10 August 2024", "Survey of the cinema of 1994, which draws the hotel's end wall (Pitsinos 2015)"]
+note = "Place, turn, lengths and heights solved together from four photographs and the picture of 2024, with every camera and every print's own stretch among the unknowns. Good to 0.35 m in place and 0.2 degrees in turn; with one source left out at a time it moves by 0.7 m at most, and the sources lean a little to the north of it: to be tried in the next blind test. The tower is 7.9 m square and 13.2 m high to its coping, not 8.5 and 13.9 as on the pencil sheet. The end wall towards the cinema falls within 0.07 m of the survey of 1994, which took no part. The points here count on the corrected drawing, survey.true"
+points = { middle = [22.89, -16.86], "one end" = [2.15, -10.13], "other end" = [43.63, -6.48], "tower SW" = [43.63, -2.54], "tower's south-west corner" = [43.63, -2.54] }
+foot = [[42.22, -10.42], [43.38, -28.55], [37.97, -28.55], [38.01, -29.67], [37.84, -30.38], [37.35, -30.91], [36.62, -31.18], [25.46, -30.72], [25.46, -25.03], [30.21, -25.03], [30.21, -15.71], [2.15, -15.71], [2.15, -4.55], [35.77, -4.55], [35.77, -2.54], [43.63, -2.54], [43.63, -10.42]]
 
 [hotel.turned]
 walls24 = [190.0, 0.2]
+solved = [189.18, 0.3]
 
 [hotel.measured]
-own = [["tower SW", 2705.4, -3901.3]]
-oblique = [["tower SW", 2707.7, -3901.0]]
+survey94 = [["one end", 2744.40, -3887.49]]
+own = [["tower SW", 2705.36, -3901.62]]
+solved = [["tower SW", 2704.49, -3902.53]]
 a = [["tower SW", 2705.5, -3901.0]]
+oblique = [["tower SW", 2707.7, -3901.0]]
 plan = [["tower SW", 2705.4, -3900.9]]
-photo40 = [["middle of the roof", 2723.89, -3883.6]]
 roofs21 = [["tower's south-west corner", 2706.11, -3901.64, 13.2]]
 
 [palazzina-05]
@@ -425,11 +428,11 @@ site_sheet = [["middle", 2918.02, -3745.25]]
 [palazzina-09]
 name = "Petty officers' flats"
 state = "built"
-grade = "B"
+grade = "C"
 sheet = [8.5, 4.9]
 grid = [2890.96, -3647.43]
 turn = 114.1
-allowed = 1.5
+allowed = 2.0
 level = 5.21
 level_may_be_out = 0.3
 level_from = "The sheet writes the floor at +5.51; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +5.48 to +4.84 along it"
@@ -438,11 +441,13 @@ sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200", "Esri
 note = "Built some 12 m south of where sheet 29 draws it, on the same slant. The roof seen today is wider than our block: an addition, or our shell is too narrow. Placed by the solution of all sources together, to 0.4 m (adjust.py). Its turn is known to about 2 degrees"
 points = { middle = [8.52, 5.02], "one end" = [-1.28, 5.02], "other end" = [18.32, 5.02] }
 foot = [[6.3, -0.15], [0.85, 0.6], [-0.8, 1.85], [-1.3, 3.35], [-1.25, 10.0], [4.3, 9.75], [4.3, 7.95], [5.3, 7.85], [12.65, 7.9], [12.7, 9.75], [18.25, 10.0], [18.3, 3.15], [17.15, 1.15], [15.75, 0.5], [13.35, 0.5], [13.3, -0.05]]
+not_known = "Its place rests on one fine picture, that of 2024. The pictures of 2021 and 1943 put it within 0.8 m and 1.9 m of here and can't read closer, and no photograph from the ground shows it. It may stand 2 m from here"
 
 [palazzina-09.turned]
 walls24 = [111.8, 0.5]
 
 [palazzina-09.measured]
+roofs21_near = [["middle", 2891.04, -3648.21]]
 fit = [["middle", 2891.13, -3647.7]]
 roofs21 = [["other end", 2887.98, -3636.8, 9.0]]
 air43 = [["middle", 2889.1, -3646.7]]
@@ -779,7 +784,7 @@ microsoft = [["middle", 2510.52, -3890.16]]
 [workers-12]
 name = "Workers' houses"
 state = "built"
-grade = "B"
+grade = "C"
 sheet = [9.75, 5.6]
 grid = [2478.23, -3902.39]
 turn = -160.42
@@ -791,11 +796,13 @@ sources = ["Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read 
 note = "Half of it is gone today"
 points = { middle = [9.85, 6.12], "one end" = [-0.23, 6.12], "other end" = [19.92, 6.12] }
 foot = [[-0.33, -0.33], [-0.33, 11.52], [0.02, 11.57], [0.02, 12.37], [5.92, 12.37], [5.97, 11.52], [13.52, 11.52], [13.57, 12.37], [19.52, 12.37], [19.82, -0.33]]
+not_known = "Its place rests on one fine picture, that of 2024, on which half of it is gone. The pictures of 2021 and 1943 put it within 1.0 m and 1.7 m of here and can't read closer, and no photograph from the ground shows it. It may stand 2 m from here"
 
 [workers-12.turned]
 walls24 = [-157.9, 1.4]
 
 [workers-12.measured]
+roofs21_near = [["middle", 2478.20, -3903.87]]
 fit = [["middle", 2478.31, -3902.91]]
 roofs21 = [["middle", 2479.38, -3903.15, 8.0]]
 air43 = [["middle", 2476.6, -3902.6]]

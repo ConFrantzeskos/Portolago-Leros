@@ -607,6 +607,7 @@ def lines():
                 x, y = q @ right, q[:, 2]
                 tip = np.argmax(np.hypot(x, y))
                 aim = radians(60 if "hand 1" in o.name else 305)
+                x, y = (q * (0.75 if "hand 1" in o.name else 0.94) for q in (x, y))        # 60 and 54 hundredths of the dial's radius, by today's west dial, which has its old hands
                 k = aim - atan2(x[tip], y[tip])
                 p = hub + np.outer(x * cos(k) + y * sin(k), right) + np.outer(y * cos(k) - x * sin(k), [0, 0, 1.0]) + np.outer(q @ out, out)
             me.vertices.foreach_set("co", (p @ turn.T + move).astype(np.float32).ravel())
@@ -2021,7 +2022,7 @@ def build(names, grey=False):
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts = [], []
-    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving + 0.04)]
+    sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving)]
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -2030,6 +2031,10 @@ def build(names, grey=False):
             before = set(bpy.data.objects)
             made, _, objects = model.build(key)
             objects = [settle(o) for o in objects if o.type == "MESH"]   # bevels can bend the shading of large walls
+            # A pavement that a building brings along is for its portraits alone. In the town the street lays it, up to the wall and behind one kerb.
+            for o in [o for o in objects if o.name.split(".")[0] == "Pavement"]:
+                objects.remove(o)
+                bpy.data.objects.remove(o)
             if key in survey.FIT:
                 survey.refit(key, set(bpy.data.objects) - before)
             arredi.fold_back(set(bpy.data.objects) - before)
@@ -2115,10 +2120,7 @@ def build(names, grey=False):
                 field.level(c, p["level"] - 0.12)
                 field.kind["built"] |= c
             for q in getattr(model, "PAVED", {}).get(key, []):
-                # A pavement of the building's own: rough ground a finger too high would come through it.
-                c = field.cells(on(q.exterior.coords).buffer(0.7)) & ~paved
-                field.level(c, p["level"] - 0.09)
-                field.kind["built"] |= c
+                courts.append(on(q.exterior.coords))
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
                 field.kind["bed"] |= field.cells(q)

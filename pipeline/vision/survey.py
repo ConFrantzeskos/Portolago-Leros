@@ -1,21 +1,16 @@
 """Corrections from the survey of the town centre, and what they rest on.
 
-Each building was first modelled on its own sheet, scaled from a printed plan. The survey then measured the same walls
-from four independent sources: an aerial print of the late 1930s, two drone photographs published by KAAF Architects,
-and present-day building outlines (Microsoft). One camera was solved for each photograph on the market tower, whose
-levels KAAF drew, and on corners seen in both. The points below agree to about 0.3 m.
+Each building was first modelled on its own sheet, scaled from a printed plan. Hotel and cinema have since been solved from
+all their photographs, plans and surveys at once, with every camera and every print's own stretch among the unknowns. The
+tables below take each wall, storey and opening from the old sheet to where that solution puts it. What each building's
+solution rests on, and what still misses, stands on its card in canon/shells.toml.
 
-  Cinema   Bernabiti's plan carries the figure 15.00 m across the hall. The model had it 16.08 m wide, traced from a map.
-           Measured: 14.9 to 15.0 m wide, 41.4 m long over the drum, 10.6 to 11.0 m to the coping. All three are 0.93
-           of the model, so the building is scaled evenly by that much.
-  Hotel    The tower is 8.5 m square, as on Bernabiti's sheet and as modelled. The wings were drawn too long: 35.0 m from
-           the tower to the cinema instead of 35.8, and 17.8 m from the tower to the north-west corner instead of 19.5.
-           The west wing stands 1.2 m behind the tower, as on the pencil sheet and in the photograph of the late 1930s.
-           Today's outline gives 0.8 m. The printed plan, as traced, gives 2.0 m. Heights come down by 5.5 %.
-  Town     Plan as modelled, within 0.3 m of the present outline. In all three photographs its copings stand lower:
-  hall     9.0 m over the pavement and 12.4 m to the drum, against 9.6 and 13.0 on the sheets. Heights come down by 5.5 %,
-           the same proportion as the hotel's. Its lost wing was longer to the bay than the sheet; see townhall.py.
-  Hotel and cinema had stood about 9 m and 7 m too near the bay, a slip in placing the first outline.
+  Cinema   41.0 m long over the drum, 15.2 m wide, 10.6 m to its coping (1938; raised since). Its back wall runs aslant and
+           its side wall bends along the hotel, as the restorers surveyed in 1994.
+  Hotel    The tower is 7.9 m square and 13.2 m high. 33.6 m from the tower to the cinema. The west wing swings out by 3.7
+           degrees towards the back street, and the wings are 9.7 m high.
+  Town     Not solved yet. Plan as modelled, heights brought down by 5.5 % after three photographs: 9.0 m to the copings, 12.4 m
+  hall     to the drum, against 9.6 and 13.0 on the sheets. Its lost wing was longer to the bay than the sheet; see townhall.py.
 
 Functions take a point on the old sheet and return the measured one, still on the same sheet axes. The sheets' own origins
 do not change, so cameras and plots go through the same function as the walls.
@@ -30,19 +25,38 @@ def along(v, points):
     return p + (v - a) * (q - p) / (b - a)
 
 
-TOWER = [(0.12, -0.38), (35.92, 34.52), (44.42, 43.02)]                  # x: party wall, east and west faces of the tower
-WING = [(0.12, -0.38), (35.92, 34.52), (37.04, 35.64), (43.20, 41.82)]    # x: the same, for the wing north of the tower
-DEPTH = [(-24.08, -31.40), (-15.50, -25.00), (-7.52, -16.00), (-2.10, -11.12), (6.40, -2.62)]
-PORCH = [(4.94, -4.08), (32.30, 22.30), (33.30, 23.23)]                   # y: the cinema's portico, from the hotel's face
+# The hotel, solved on 27 December 2026 from seven pictures at once: albergo-roma.jpg, AIAL's exhibition panels 23 and 24, the square, the air photograph of 1940,
+# the satellite picture of 2024 and a private photograph of today from the water, which has the sea front square on and gives the distance between its piers. Cameras, place and about ninety edges of the building were unknown together, held by the Mercato as mended. Each picture was left
+# out in turn: the tower stays 8.0 by 7.9 m, edges and heights within 0.1 m of one another, the whole building's place within 0.45 m. Bernabiti's ground plan
+# (Martinoli & Perotti 1999), scaled on that tower, agrees to 0.1 m at the arcade's back wall and the north step, which weren't given to the solution.
+ALONG = [(0.93, 2.15), (10.15, 10.97), (15.25, 15.68), (20.50, 20.42), (25.50, 25.15), (30.55, 29.88), (35.92, 35.77), (44.42, 43.63)]          # x: the end by the cinema, the piers to the sea, 4.73 m apart, then the tower
+RUN = [(-24.08, -30.72), (-21.60, -28.55), (-19.70, -26.72), (-15.14, -22.40), (-13.93, -21.52), (-9.39, -17.20), (-8.20, -16.34), (-3.66, -12.12), (-2.10, -10.42), (6.40, -2.54)]                                                                                              # y: north end, the three bays to the west, the tower
+UP = [(0.00, 0.00), (2.20, 2.11), (3.60, 3.15), (4.71, 4.00), (5.10, 4.38), (7.20, 6.50), (7.55, 6.84), (8.93, 7.97), (9.10, 8.35), (10.30, 9.35), (10.56, 9.67), (11.12, 10.33), (12.20, 11.34), (13.10, 12.31), (13.93, 12.93), (14.23, 13.18)]                                                                               # z: arches' heads, string, first floor, window heads, band, coping, tower
+SLANT, GABLE = 0.064, 0.045                                                # the west front runs outwards going north, by 3.7 degrees from the tower; the north end by 2.6
+
+# The cinema, solved the same day from the square's print, the air photograph of 1940, three photographs of today and the satellite picture, with the restorers'
+# survey of 1994 (Pitsinos 2015) for the back and the street side. y runs in four stretches: the stage, the hall, the foyer and the drum.
+ACROSS = [(-15.98, -15.48), (0.10, -0.28), (4.44, 3.73)]
+DEPTH = [(-4.89, -11.35), (11.00, 1.62), (29.45, 19.37), (32.00, 22.02), (40.04, 29.62)]
+RISE = [(0.00, 0.00), (0.65, 0.64), (4.34, 4.26), (4.55, 4.41), (9.02, 8.20), (10.26, 9.36), (10.60, 9.52), (11.46, 10.28), (11.80, 10.60)]
+FRONT, AXIS = 29.62, -7.88                                                # the drum's foremost point and the building's axis, after the correction
 
 
 def hotel(x, y, z):
-    return along(x, WING if y < -2.09 and x < 43.4 else TOWER), along(y, DEPTH), z * 0.945
+    e, n = along(x, ALONG), along(y, RUN)
+    if y < -2.10:
+        e += SLANT * (-10.42 - n) * min(max((x - 30.92) / 5.99, 0.0), 1.0)
+    if y < -21.60:
+        n -= GABLE * max(e - 25.46, 0.0) * min((-21.60 - y) / 2.48, 1.0)
+    return e, n, along(z, UP)
 
 
 def cinema(x, y, z):
-    out = along(y, PORCH) if x > 0.35 and y > 4.0 else -12.29 + (y + 4.89) * 0.93
-    return -0.40 + (x - 0.10) * 0.93, out, z * 0.93
+    e, n = along(x, ACROSS), along(y, DEPTH)
+    if n < -7.68:                                                         # the last 3.7 m: the back wall runs aslant, 1.35 m deeper at the hotel, and the side wall follows the hotel's end
+        k = min((-7.68 - n) / 3.67, 1.0) * min(max((e + 15.48) / 15.20, 0.0), 1.0)
+        e, n = e - 0.65 * k, n - 1.35 * k
+    return e, n, along(z, RISE)
 
 
 def townhall(x, y, z):
@@ -63,6 +77,32 @@ def eye(site, p):
     return (q[0], q[1], p[2] if p[2] < 2.6 else q[2])
 
 
+# Where the tables above bend, by axis. A long face is cut there before it is moved. Otherwise it stays straight where its neighbour follows, and a crack opens between them.
+BENDS = dict(cinema=([0.10], [-4.4, -3.9, -3.4, -2.9, -2.4, -1.9, -1.4, -0.4, 11.00, 29.45, 32.00], [p[0] for p in RISE[1:-1]]),
+             hotel=([p[0] for p in ALONG[1:-1]] + [30.92, 36.91], [p[0] for p in RUN[1:-1]], [p[0] for p in UP[1:-1]]))
+
+
+def cut(me, bends):
+    """Split the faces of a mesh along the planes where the correction bends, so that it can bend with them."""
+    import bmesh
+    import numpy as np
+    v = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", v)
+    low, high = v.reshape(-1, 3).min(0), v.reshape(-1, 3).max(0)
+    planes = [(i, q) for i in range(3) for q in bends[i] if low[i] + 1e-3 < q < high[i] - 1e-3]
+    if not planes:
+        return
+    b = bmesh.new()
+    b.from_mesh(me)
+    for i, q in planes:
+        faces = [f for f in b.faces if min(p.vert.co[i] for p in f.loops) < q - 1e-3 and max(p.vert.co[i] for p in f.loops) > q + 1e-3]
+        if faces:
+            geom = {*faces, *(e for f in faces for e in f.edges), *(p for f in faces for p in f.verts)}
+            bmesh.ops.bisect_plane(b, geom=list(geom), dist=1e-4, plane_co=[q if k == i else 0.0 for k in range(3)], plane_no=[float(k == i) for k in range(3)])
+    b.to_mesh(me)
+    b.free()
+
+
 def refit(site, objects):
     """Move every vertex of a finished building to its measured place. Loose pieces keep their size and only move."""
     import numpy as np
@@ -78,6 +118,8 @@ def refit(site, objects):
             if me.name in seen:
                 continue
             seen.add(me.name)
+            if site in BENDS:
+                cut(me, BENDS[site])
             v = np.empty(len(me.vertices) * 3, np.float32)
             me.vertices.foreach_get("co", v)
             v = np.array([f(*p) for p in v.reshape(-1, 3).tolist()], np.float32)

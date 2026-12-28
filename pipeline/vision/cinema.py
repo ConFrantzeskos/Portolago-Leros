@@ -1,44 +1,41 @@
 """Cinema Teatro of Portolago, Armando Bernabiti, 1936-1938 (the cinema half of register 17).
 
-The hotel half is in hotel.py. Sheet coordinates are those of the island study: x runs towards the
-hotel, y towards the bay. z = 0 is the footway at the drum. The square lies 0.15 m lower.
+The hotel half is in hotel.py. x runs towards the hotel, y towards the bay, z = 0 is the footway at the drum.
+This is the first drawing's sheet. survey.cinema() takes every point of it to the measured place, and the town
+builds only the corrected one. deep(), out() and over() go the other way: they turn a length measured from the
+front of the drum, from the axis or from the footway into the sheet's own.
 
-Party line with the Albergo Roma, in island grid metres:
-  (2746.90, -3891.23) to (2748.91, -3900.86) along the wall at sheet x = 0.10, then
-  (2748.91, -3900.86) to (2744.66, -3901.74) across the portico at sheet y = 4.94.
-Everything here stays on the cinema's side. The wall at x = 0.10 is plain up to y = 4.94, and the
-portico is open at that end so that it runs on into the hotel's.
+Party line. The side wall towards the hotel is plain. Over the last 3.7 m it bends to follow the hotel's end wall,
+and the back wall runs aslant, as surveyed. The portico is open at its end so that it runs on into the hotel's.
 
 Sources
   A  Martinoli and Perotti, p. 251: ground plan by Bernabiti, with 15.00 m written along the hall.
   B  The same, p. 250: his drawing of the front at 1:50.
-  C  Postcard of 1938 or soon after, and a wartime photograph of the west side (The Leros Way).
-  D  Photographs of 1990s to 2021, before and after the restoration of 2009, and one of the foyer.
+  C  The square from the sea front, late 1930s; the air photograph of 1940; a photograph of the front from the
+     hotel's side after the raids (The Leros Way).
+  D  Photographs of today, for the walls that still stand as built. The coping has since been raised by 0.75 m, the
+     canopy shortened at both ends, the west grille lowered and the portico rebuilt a little lower.
+  E  The restorers' survey of 1994: plans, sections and elevations (Pitsinos 2015).
 
 What governs each part
-  Outline, porch, foyer, twin stairs, hall doorway, seating blocks, exits to the portico, orchestra
-  space, splayed proscenium, its side doors, stage           A, traced to about 0.15 m
-  Heights and openings of the front                          one camera solve over four photographs of D and the
-                                                             postcard, scaled on the plan width of 16.08 m
-  Wall head, upper portal, arch                              C and B, which agree to about 0.1 m: 11.4, 10.6 and 7.3 m. B adds
-                                                             a carved frieze over the portal and a lettered band below its
-                                                             lights. The postcard shows neither, so neither is built. The portal
-                                                             of 2009 is 0.7 m lower than the first and is not used.
-  Entrance and canopy                                        C and D. B draws them larger: 9.1 m wide with the canopy at 5.1 m.
-  Honeycomb grilles, plinth, canopy ring                     C
-  Side fields, street canopy, its five exits, back windows   D. A draws three exits here, but five were built.
-  Portico                                                    A for its line and rhythm. A draws piers 1.3 m wide on both wings.
-                                                             The hotel's were built narrower, as photographs of the
-                                                             1930s show, so these follow the rebuilt ones, 0.64 m.
+  Outline, back wall and its windows, exits to the portico   E: 41.0 m long over the drum, 15.2 m wide. A gives the seating, the
+                                                             orchestra space, the splayed proscenium and the stage
+  Drum, portal, arch, coping                                 C and D, solved with their cameras: coping 10.6 m, portal 9.5. B
+                                                             adds a carved frieze and a lettered band. No photograph shows them.
+  Porch, its piers and steps, canopy, downpipes, grilles     C where they were altered since, D and E for the rest
+  Side fields, street canopy, its exits, round windows       The side street about 1937, C (1940) and the survey of 1994. The
+                                                             stone rim round the fields today and the frames of the exits are
+                                                             later: neither shows before the war
+  Portico                                                    E for its line, C for its south opening, D for its rhythm
   Colours                                                    C and D. The drum prints about 0.65 times as bright as the white
-                                                             panel, with pale mottled stone trim, a dark plinth and a very
+                                                             panel, with pale mottled stone trim, a darker plinth and a very
                                                              dark coping. The Politecnico di Torino thesis, p. 50, names cream
                                                              and red. Red paint still showed in 2002. Exact hues are inferred.
 
 Inferred: every level inside, the slope of the hall floor, the balcony's rake and front (its edge is
 set on the axis that A draws at y = 21.1), ceilings, wall lamps, curtains, seats, panelling, screen, ticket desk,
-the round lights in the swing doors, posters (lettering inferred, no film named, as no source gives a bill), the north
-front, exit door leaves, the roof and the width of the footway.
+the round lights in the swing doors, posters (lettering inferred, no film named, as no source gives a bill),
+exit door leaves, the roof and the width of the footway.
 The roof and the side portico were destroyed in the war. They are separate objects named Lost.
 """
 
@@ -56,6 +53,23 @@ from kit import Body, Path, arch, casement, disc, pieces, rect, triangles
 import materials as M
 import rooms
 import canon
+import survey
+
+
+def deep(s):
+    """The sheet's y of a point s metres behind the foremost point of the drum, as measured."""
+    return survey.along(survey.FRONT - s, [(b, a) for a, b in survey.DEPTH])
+
+
+def out(w):
+    """The sheet's x of a point w metres from the axis, as measured, towards the hotel."""
+    return survey.along(survey.AXIS + w, [(b, a) for a, b in survey.ACROSS])
+
+
+def over(z):
+    """The sheet's z of a height measured above the footway."""
+    return survey.along(z, [(b, a) for a, b in survey.RISE])
+
 
 X0, X1, YN = -15.98, 0.10, -4.89         # street side, portico side and back
 CX, CY, R = -7.94, 32.0, 8.04            # the drum
@@ -66,7 +80,7 @@ LAND = 0.60                              # landing and foyer, five risers of 12 
 SIDE = CY - YN
 S0 = SIDE + R * pi / 2                   # the middle of the front, measured along the outside
 UP = 4.40                                # upper foyer (inferred)
-PX, PY, PTOP = 4.44, 32.30, 4.43         # outer faces and top of the portico
+PX, PY, PTOP = out(11.61), deep(7.62), over(4.41)         # outer faces and top of the portico
 PARTY = 4.94
 STAGE, PROS, REAR = 1.05, 11.0, 29.45     # stage floor (inferred), face of the proscenium and rear wall of the hall, from the plan
 DOOR_Y, DOOR_R = 29.80, 6.70             # centre and radius of the wall with the doors, from the plan and two photographs
@@ -75,11 +89,19 @@ BOOTH = 7.27                             # floor of the projection room behind t
 PORTS = (-0.95, -0.35, 0.35, 0.95)       # openings for the projectors (inner pair) and the operators, from the axis (inferred)
 PORT = 8.50                              # sill of those openings, which are 0.26 m square (inferred)
 SCREEN = (5.40, 3.94, 7.70, 2.05)        # width, height, y of the face and z of the foot, 1.37 to 1 (inferred)
-COURT = ((18.40, 1.62), (21.10, 1.62), (23.45, 1.62))  # exits to the portico, from the plan
-HIGH = (12.98, 18.24, 23.53)             # windows over the portico, from the solve
+COURT = tuple((deep(s), 1.66) for s in (13.25, 15.84, 18.35, 20.87, 23.45))  # five exits to the portico: frames in the survey of 1994
+HIGH = tuple(deep(s) for s in (15.70, 20.69, 25.69))    # windows over the portico, from a photograph of today and the survey
+SILL, LIGHT, TALL = 4.86, 1.46, 2.06     # their sill, width and height
+EXITS = deep(12.28), deep(24.05)         # the five exits to the street, the first and last edge
+FIELD = (7.62, 29.00, 9.60, 0.075)       # the pale field on each long side: from, to, its top, and how far it lies back. The rim round it today is later
+ROUND = ((32.13, 3.48), (32.13, 7.62))   # the two round windows to the street, 1.40 m across
+ROOMS = ((38.33, 40.09), ((1.90, 3.17), (4.88, 6.10), (7.65, 8.87)))   # the dressing rooms' windows to the street
+BACK = (11.70, 13.38), 0.92, ((1.23, 3.13), (4.15, 5.97), (6.99, 8.83))    # those at the back: two columns, measured from the street corner; the first has the door
+GRILLE = 1.44, 0.32, 0.55                 # the pierced screens: sill, width, height, from the photograph taken after the raids
+STOOP = 0.57                             # the landing outside that door
 
 SITES = {"cinema": dict(site="17", **canon.place("cinema"),
-                        plot=[(-17.35, -6.1), (0.05, -6.1), (0.05, 4.95), (5.1, 4.95), (5.1, 32.9), (2.8, 33.1), (1.1, 36.0), (-0.8, 38.9), (-3.6, 40.9), (-7.94, 41.9), (-12.0, 41.0), (-15.0, 38.9), (-17.0, 35.8), (-17.4, 32.2)],
+                        plot=[(-17.35, -8.4), (0.05, -8.4), (0.05, 4.95), (5.1, 4.95), (5.1, 32.9), (2.8, 33.1), (1.1, 36.0), (-0.8, 38.9), (-3.6, 40.9), (-7.94, 41.9), (-12.0, 41.0), (-15.0, 38.9), (-17.0, 35.8), (-17.4, 32.2)],
                         street=[(-25.8, -7.0), (-18.1, -7.0), (-18.1, 32.2), (-25.8, 32.2)])}
 MORNING = dict(day="1938-04-21", hour=8.6, sky="blue")
 AFTER = dict(day="1938-03-21", hour=15.6, sky="blue")
@@ -291,7 +313,6 @@ def palette():
         steel=M.paint("Steel lights", "33352f", 0.4, 0.3),
         brass=M.paint("Brass", "a88746", 0.26, 0.9),
         iron=M.paint("Cast iron", "2a2b2a", 0.45, 0.4),
-        zinc=M.paint("Zinc", "8b8d8a", 0.42, 0.85),
         glass=M.glass(),
         opal=lamp("Opal glass", "ffdba6", 0.25),
         cove=lamp("Cove light", "ffe6c2", 9.0),
@@ -331,6 +352,9 @@ def honeycomb(s, z, w, h, pitch=0.072, r=0.026):
     return rect(s, z, w, h).difference(unary_union(holes))
 
 
+PROUD = 0.025                                                    # the noses between the lights stand 0.10 m before the panel in 1938. Today's are nearly flush
+
+
 def portal(trim, walls, wood, panes, path):
     """The tall panel over the canopy: rolled jambs, three lights and a round-headed door on to the canopy roof."""
     z0, sill, head, face, back = 4.50, 9.02, 10.26, -0.34, -0.72
@@ -347,95 +371,109 @@ def portal(trim, walls, wood, panes, path):
     trim.profile(path, cap, "trim", S0 - 2.10, S0 + 2.10, step=1.5)
     white = box(S0 - 1.14, z0, S0 + 1.14, head + 0.02)
     lights = box(S0 - 0.93, sill, S0 + 0.93, head + 0.03)
-    door = arch(S0, z0, 0.92, 2.22, 24)
+    door = arch(S0, z0, 0.92, 2.26, 24)
     walls.panel(path, white.difference(lights).difference(door), face, back, "white", "inside", "trim", "trim", step=1.5)
-    # Round-nosed mullions, and half rounds at the ends.
+    # Round-nosed mullions, and half rounds at the ends. In 1938 each throws a small shadow on the panel below its foot.
     for u in (-0.31, 0.31):
-        post(trim, path, S0, [(u - 0.125, back), (u - 0.125, face - 0.11)] + [(u - 0.125 * cos(pi * k / 10), face - 0.11 + 0.125 * sin(pi * k / 10)) for k in range(1, 10)] +
-             [(u + 0.125, face - 0.11), (u + 0.125, back)], sill, head, "trim")
+        post(trim, path, S0, [(u - 0.125, back), (u - 0.125, face - PROUD)] + [(u - 0.125 * cos(pi * k / 10), face - PROUD + 0.125 * sin(pi * k / 10)) for k in range(1, 10)] +
+             [(u + 0.125, face - PROUD), (u + 0.125, back)], sill, head, "trim")
     for side in (1, -1):
-        post(trim, path, S0, [(0.80, back), (0.80, face - 0.11)] + [(0.93 - 0.13 * cos(pi / 2 * k / 6), face - 0.11 + 0.125 * sin(pi / 2 * k / 6)) for k in range(1, 7)] +
+        post(trim, path, S0, [(0.80, back), (0.80, face - PROUD)] + [(0.93 - 0.13 * cos(pi / 2 * k / 6), face - PROUD + 0.125 * sin(pi / 2 * k / 6)) for k in range(1, 7)] +
              [(0.93, back)], sill, head, "trim", side)
     for u in (-0.62 + 0.0025, 0, 0.62 - 0.0025):
         casement(wood, panes, path, S0 + u, sill + 0.01, 0.365, head - sill - 0.02, 1, 3, -0.62, "steel", frame=0.03, stile=0.028, muntin=0.018, depth=0.04)
     # Bullnosed surround of the door, then the door itself.
-    line = [(S0 - 0.46, z0)] + [(S0 - 0.46 * cos(pi * k / 24), z0 + 2.22 + 0.46 * sin(pi * k / 24)) for k in range(25)] + [(S0 + 0.46, z0)]
-    mould(trim, path, line, roll(-0.05, 0.095, 0.06, face - 0.02, face), "trim")
+    line = [(S0 - 0.46, z0)] + [(S0 - 0.46 * cos(pi * k / 24), z0 + 2.26 + 0.46 * sin(pi * k / 24)) for k in range(25)] + [(S0 + 0.46, z0)]
+    mould(trim, path, line, roll(-0.05, 0.115, 0.06, face - 0.02, face), "trim")
     mould(trim, path, line, [(-0.05, face - 0.02), (-0.05, face - 0.004), (0.0, face - 0.004), (0.0, back + 0.01), (-0.05, back + 0.01)], "trim")
-    casement(wood, panes, path, S0, z0 + 0.06, 0.80, 2.16, 1, 1, -0.62, "joinery", head="arch", frame=0.045, stile=0.06, depth=0.05)
+    casement(wood, panes, path, S0, z0 + 0.06, 0.80, 2.20, 1, 1, -0.62, "joinery", head="arch", frame=0.045, stile=0.06, depth=0.05)
     wood.tube([path.map(S0 + 0.27, 5.50, -0.575), path.map(S0 + 0.27, 5.50, -0.54), path.map(S0 + 0.17, 5.50, -0.54)], 0.008, "brass", 8)
 
 
 def canopy(trim, b, path):
-    z0, z1, out, half = 4.34, 4.55, 1.56, 0.635 * R
+    z0, z1, out, half = 4.34, 4.55, 1.56, 0.685 * R
     out_line = [(-0.03, z0), (0.70, z0), (0.70, z0 + 0.035), (0.78, z0 + 0.035), (0.78, z0), (out - 0.07, z0), (out - 0.07, z0 + 0.014), (out - 0.05, z0 + 0.014),
                 (out - 0.05, z0), (out - 0.012, z0), (out, z0 + 0.012), (out, z1 - 0.012), (out - 0.012, z1), (-0.03, z1 + 0.045)]
     trim.profile(path, out_line, "trim", S0 - half, S0 + half, step=1.5)
     # The soffit is plaster on each side of the ring that the photographs show.
     b.block(path, S0 - half + 0.05, S0 + half - 0.05, z0 - 0.004, z0 + 0.01, 0.695, 0.02, "soffit", step=1.5)
     b.block(path, S0 - half + 0.05, S0 + half - 0.05, z0 - 0.004, z0 + 0.01, out - 0.075, 0.785, "soffit", step=1.5)
-    for a in (-0.53, -0.32, -0.107, 0.107, 0.32, 0.53):
+    for a in (-0.575, -0.345, -0.115, 0.115, 0.345, 0.575):
         x, y = polar(a, R + 1.12)
         trim.turned(x, y, [(0.062, z0 - 0.003), (0.062, z0 - 0.014), (0.085, z0 - 0.014), (0.092, z0 - 0.003)], "brass", 28)
         trim.turned(x, y, [(0, z0 - 0.012), (0.063, z0 - 0.009)], "opal", 28)
     for side in (1, -1):
-        s = front(side * 0.615)
-        p = path.map(s, 0, 0.055)
-        trim.tube([(p.x, p.y, 0.70), (p.x, p.y, z0)], 0.035, "wall", 14)
+        # The pipe that drains the canopy runs down to the pavement, as the photograph taken after the raids shows.
+        s = front(side * 0.677)
+        p = path.map(s, 0, 0.095)
+        trim.tube([(p.x, p.y, 0.0), (p.x, p.y, z0)], 0.045, "wall", 14)
         for z in (0.95, 2.4, 3.9):
-            trim.tube([(p.x, p.y, z), (p.x, p.y, z + 0.035)], 0.041, "wall", 14)
+            trim.tube([(p.x, p.y, z), (p.x, p.y, z + 0.035)], 0.051, "wall", 14)
             q = path.map(s, 0, -0.02)
             trim.tube([(p.x, p.y, z + 0.017), (q.x, q.y, z + 0.017)], 0.012, "wall", 6)
 
 
 CASE_Z = 1.98
+HALF = 3.88                                                      # half the entrance, along the drum
+K = 7.60 / 8.04                                                  # the drum as measured, against the sheet
+
+
+def alcove(n=20):
+    """One side of the porch in plan, from the jamb to the doors: a round recess of 0.85 m, from the survey of 1994."""
+    line = [(3.42, 1.70), (3.18, 2.03)] + [(2.88 + 0.85 * sin(radians(158 - 168 * k / n)), 2.78 - 0.85 * -cos(radians(158 - 168 * k / n))) for k in range(1, n + 1)] + [(2.44, 3.60)]
+    return [(w / K, CY + R - s / K) for w, s in line]
 
 
 def case(side):
     """The line on the wall that a poster case hangs on, one each side of the doors."""
-    mid, d = (CX + side * 3.03, 36.60), (0.72 * side, 0.694)
+    mid, d = (CX + side * 3.62, 36.53), (0.72 * side, 0.694)
     return Path.poly([(mid[0] + d[0] * 0.5 * side, mid[1] + d[1] * 0.5 * side), (mid[0] - d[0] * 0.5 * side, mid[1] - d[1] * 0.5 * side)])
 
 
 def porch(trim, walls, wood, panes, floors, path):
     """Two round-nosed piers, the landing, the curving side walls and the doors. The layout is the plan's."""
-    half, head = 3.56, 3.24
+    half, head = HALF, 3.34
     line = [(S0 - half, 0.485), (S0 - half, head), (S0 + half, head), (S0 + half, 0.485)]
-    mould(trim, path, line, roll(0.0, 0.23, 0.115, -0.02), "trim")
+    mould(trim, path, line, roll(0.0, 0.15, 0.115, -0.02), "trim")
     trim.profile(path, [(-0.66, head), (-0.002, head), (-0.002, head + 0.13), (-0.66, head + 0.13)], "trim", S0 - half - 0.1, S0 + half + 0.1, step=1.5)
     for side in (1, -1):
         # The jamb runs back on the radius, then a rounded strip, as the plan and the photographs show.
         jamb = [(half, -0.002), (half + 0.125, -0.002), (half + 0.125, -0.62), (half + 0.62, -0.62), (half + 0.62, -1.02), (half - 0.02, -1.02)]
         jamb += [(half - 0.02 - 0.075 * sin(pi * k / 8), -0.90 - 0.12 * cos(pi * k / 8)) for k in range(1, 8)] + [(half - 0.02, -0.78), (half + 0.035, -0.76), (half + 0.035, -0.70), (half, -0.68)]
         post(trim, path, S0, jamb, 0.30, 3.50, "trim", side)
-        post(trim, path, S0, [(half - 0.012, -0.62), (half - 0.012, 0.05)] + [(half + 0.115 - 0.127 * cos(pi * k / 8), 0.05 + 0.08 * sin(pi * k / 8)) for k in range(1, 8)] +
-             [(half + 0.242, 0.05), (half + 0.242, -0.02), (half + 0.12, -0.02), (half + 0.12, -0.62)], 0.0, 0.62, "trim", side)
+        post(trim, path, S0, [(half - 0.012, -0.62), (half - 0.012, 0.05)] + [(half + 0.0765 - 0.0885 * cos(pi * k / 8), 0.05 + 0.08 * sin(pi * k / 8)) for k in range(1, 8)] +
+             [(half + 0.165, 0.05), (half + 0.165, -0.02), (half + 0.12, -0.02), (half + 0.12, -0.62)], 0.0, 0.62, "trim", side)
         # The nose of each pier is a half circle and its sides run straight back.
-        a = side * 0.169
+        a = side * 0.170
         ux, uy = sin(a), cos(a)
-        ring = lambda e, r=7.74: Polygon([(CX + (r - 0.36 - e) * ux + (0.25 + e) * uy, CY + (r - 0.36 - e) * uy - (0.25 + e) * ux)] +
-                                         [(CX + r * ux + (0.25 + e) * cos(pi * k / 24) * uy + (0.25 + e) * sin(pi * k / 24) * ux,
-                                           CY + r * uy - (0.25 + e) * cos(pi * k / 24) * ux + (0.25 + e) * sin(pi * k / 24) * uy) for k in range(25)] +
-                                         [(CX + (r - 0.36 - e) * ux - (0.25 + e) * uy, CY + (r - 0.36 - e) * uy + (0.25 + e) * ux)])
+        ring = lambda e, r=7.78, d=0.28, b=0.215: Polygon([(CX + (r - d - e) * ux + (b + e) * uy, CY + (r - d - e) * uy - (b + e) * ux)] +
+                                         [(CX + r * ux + (b + e) * cos(pi * k / 24) * uy + (b + e) * sin(pi * k / 24) * ux,
+                                           CY + r * uy - (b + e) * cos(pi * k / 24) * ux + (b + e) * sin(pi * k / 24) * uy) for k in range(25)] +
+                                         [(CX + (r - d - e) * ux - (b + e) * uy, CY + (r - d - e) * uy + (b + e) * ux)])
         trim.slab(ring(0.022), 0.40, 0.735, "trim")
         for lo, hi in ((0.735, 1.62), (1.622, 2.46), (2.462, head + 0.02)):
             trim.slab(ring(0.0), lo, hi, "trim")
-    # Treads: two risers inside the opening, three outside in widening arcs.
-    def tread(r0, r1, wide, top):
-        w = lambda r: min(wide / r, 1.2)
-        ring = lambda a, c: Polygon([polar(-w(c) + 2 * w(c) * k / 60, c) for k in range(61)] + [polar(w(a) - 2 * w(a) * k / 60, a) for k in range(61)])
-        floors.slab(ring(r0, r1 - 0.025), -0.10, top - 0.035, "marble")
-        floors.slab(ring(r0, r1), top - 0.0349, top, "marble")
+    # Treads: one inside the opening, on which the piers stand, and three outside whose ends run straight back to the drum. The ends come from the square's print
+    # and from the photograph taken after the raids, the risers from the survey of 1994.
+    def tread(r, top, chord=0.0, turn=0.12):
+        w = (half - 0.004) / R
+        near = min(r, R - 0.01)
+        shape = Polygon([polar(-w + 2 * w * k / 60, near) for k in range(61)] + [polar(w - 2 * w * k / 60, 6.90) for k in range(61)])
+        if chord:
+            apron = Point(CX, CY).buffer(r, 120).intersection(box(CX - chord, CY + 2, CX + chord, CY + 20)).buffer(-turn, 12).buffer(turn, 12)
+            shape = unary_union([shape.buffer(0.02), apron.difference(Point(CX, CY).buffer(R - 0.03, 120))])
+        floors.slab(shape.buffer(-0.025), -0.10, top - 0.035, "marble")
+        floors.slab(shape, top - 0.0349, top, "marble")
     floors.slab(landing().buffer(-0.022), -0.10, LAND - 0.035, "marble")
     floors.slab(landing(), LAND - 0.0349, LAND, "marble")
-    tread(7.40, 8.06, half - 0.004, 0.48)
-    tread(7.9, 8.44, half + 0.30, 0.36)
-    tread(8.2, 8.82, half + 0.66, 0.24)
-    tread(8.6, 9.20, half + 1.02, 0.12)
-    walls.slab(landing(0.1), 3.44, 3.56, "soffit")
+    tread(7.72 / K, 0.48, 3.47 / K, 0.02)
+    tread(8.04 / K, 0.36, 4.02 / K)
+    tread(8.36 / K, 0.24, 4.31 / K)
+    tread(8.66 / K, 0.12, 4.58 / K)
+    walls.slab(landing(0.1, 7.62), 3.44, 3.56, "soffit")
     # White side walls that sweep round to the doors.
     for side in (1, -1):
-        pts = [(CX + side * u, y) for u, y in [(3.52, 38.45), (3.52, 38.0)] + [(2.55 + 0.97 * cos(-pi / 2 * k / 16), 37.65 + 1.45 * sin(-pi / 2 * k / 16)) for k in range(17)] + [(2.40, 36.2)]]
+        pts = [(CX + side * u, y) for u, y in alcove()]
         cheek = Path.poly(pts if side > 0 else pts[::-1])
         walls.wall(cheek, 0.10, LAND - 0.05, 3.50, face="white", back="inside")
         trim.block(cheek, 0.4, cheek.length - 0.1, LAND, LAND + 0.12, 0.016, 0, "trim")
@@ -471,11 +509,11 @@ def porch(trim, walls, wood, panes, floors, path):
         trim.turned(CX + x, y, [(0.165, 3.395), (0.185, 3.405), (0.185, 3.44)], "brass", 32)
 
 
-def landing(back=0.0):
+def landing(back=0.0, nose=7.62):
     """Floor of the porch in plan, between the piers and the doors."""
-    u = [(3.52, 38.45), (3.52, 37.65)] + [(2.55 + 0.97 * cos(-pi / 2 * k / 12), 37.65 + 1.45 * sin(-pi / 2 * k / 12)) for k in range(13)] + [(2.4, 36.0)]
+    u, w = alcove() + [(2.4, 36.0)], (HALF + 0.05) / R
     shape = unary_union([Polygon([(CX + x, y) for x, y in u] + [(CX - x, y) for x, y in reversed(u)]).buffer(0),
-                         Polygon([polar(-0.44 + 0.88 * k / 40, 7.62) for k in range(41)] + [(CX + 3.0, 37.9), (CX - 3.0, 37.9)]).buffer(0)])
+                         Polygon([polar(-w + 2 * w * k / 40, nose) for k in range(41)] + [(CX + 3.3, 37.9), (CX - 3.3, 37.9)]).buffer(0)])
     return shape.difference(Point(CX, DOOR_Y).buffer(DOOR_R - 0.15 - back, 96))
 
 
@@ -531,73 +569,92 @@ def sides(trim, walls, wood, panes, path):
     """Windows, exits, the street canopy and the pierced screens."""
     small = roll(0.0, 0.085, 0.045, -0.06)
     for s in (front(1.384), front(-1.384), east(31.05)):
-        line = frame_line(s, 1.10, 0.36, 0.62)
+        line = frame_line(s, *GRILLE)
         mould(trim, path, line, small, "trim", closed=True)
-        walls.panel(path, honeycomb(s, 1.10, 0.36, 0.62), -0.07, -0.11, "trim", "trim", "trim", "trim", step=1)
+        walls.panel(path, honeycomb(s, *GRILLE), -0.07, -0.11, "trim", "trim", "trim", "trim", step=1)
     # High windows over the portico, shut and curtained for the pictures.
     for y in HIGH:
         s = west(y)
-        line = frame_line(s, 4.78, 1.40, 1.92)
+        line = frame_line(s, SILL, LIGHT, TALL)
         mould(trim, path, line, roll(0.0, 0.12, 0.05, -0.06, -0.05), "trim", closed=True)
-        casement(wood, panes, path, s, 4.78, 1.40, 1.92, 2, 4, -0.20, "joinery")
-        a, c = path.map(s - 0.68, 0, -0.33), path.map(s + 0.68, 0, -0.33)
+        casement(wood, panes, path, s, SILL, LIGHT, TALL, 2, 4, -0.20, "joinery")
+        a, c = path.map(s - LIGHT / 2 + 0.02, 0, -0.33), path.map(s + LIGHT / 2 - 0.02, 0, -0.33)
         # Between showings the curtains stand open and the hall is lit by the sky.
         for p, q in ((a, a.lerp(c, 0.17)), (c.lerp(a, 0.17), c)):
-            drape(walls, (p.x, p.y), (q.x, q.y), 4.80, 6.68, "drape", 4, 0.03, int(y))
-    for y, _ in COURT:
+            drape(walls, (p.x, p.y), (q.x, q.y), SILL + 0.02, SILL + TALL - 0.02, "drape", 4, 0.03, int(y))
+    for y, wide in COURT:
         s = west(y)
-        line = frame_line(s, 0.10, 1.62, 2.62)[:4]
+        line = frame_line(s, 0.10, wide, 2.62)[:4]
         mould(trim, path, line, roll(0.0, 0.14, 0.06, -0.06, -0.05), "trim")
-        exit_door(wood, path, s, 0.10, 1.62, 2.62, -0.24)
+        exit_door(wood, path, s, 0.10, wide, 2.62, -0.24)
         trim.block(path, s - 0.80, s + 0.80, 0.0, 0.10, 0.02, -0.40, "marble")
     # Five exits to the street under one frame, with round-nosed ribs.
-    n, y0, y1 = 5, 28.40, 15.60
+    n, (y0, y1) = 5, EXITS
     a, c = east(y0), east(y1)
-    mould(trim, path, [(a, 0.0), (a, 2.98), (c, 2.98), (c, 0.0)], roll(0.0, 0.16, 0.07, -0.06, -0.05), "trim")
+    mould(trim, path, [(a, 0.0), (a, 2.85), (c, 2.85), (c, 0.0)], roll(0.0, 0.16, 0.07, -0.06, -0.05), "trim")
     rib, clear = 0.40, (c - a - 4 * 0.40) / 5
     for k in range(n):
         s = a + clear / 2 + k * (clear + rib)
-        exit_door(wood, path, s, 0.13, clear, 2.83, -0.27)
+        exit_door(wood, path, s, 0.13, clear, 2.70, -0.27)
         trim.block(path, s - clear / 2, s + clear / 2, 0.0, 0.13, -0.02, -0.40, "marble")
         if k < n - 1:
             u = s + clear / 2 + rib / 2
-            post(trim, path, u, [(-rib / 2, -0.40), (-rib / 2, -0.17)] + [(-rib / 2 * cos(pi * j / 12), -0.17 + 0.15 * sin(pi * j / 12)) for j in range(1, 12)] + [(rib / 2, -0.17), (rib / 2, -0.40)], 0.0, 2.985, "trim")
-    a, c = east(31.45), east(12.0)
-    z0, z1, out = 4.20, 4.42, 1.45
-    trim.profile(path, [(-0.06, z0), (out - 0.07, z0), (out - 0.07, z0 + 0.014), (out - 0.05, z0 + 0.014), (out - 0.05, z0), (out - 0.012, z0), (out, z0 + 0.012),
-                        (out, z1 - 0.012), (out - 0.012, z1), (-0.06, z1 + 0.04)], "trim", a, c)
-    walls.block(path, a + 0.32, c - 0.32, z0 - 0.004, z0 + 0.01, out - 0.32, 0.22, "soffit")
-    for k in range(5):
-        s = a + (c - a) * (k + 0.5) / 5
-        p = path.map(s, 0, 0.72)
-        trim.turned(p.x, p.y, [(0, z0 - 0.055), (0.12, z0 - 0.045), (0.17, z0 - 0.02), (0.18, z0 - 0.004)], "opal", 32)
-        trim.turned(p.x, p.y, [(0.175, z0 - 0.028), (0.20, z0 - 0.02), (0.20, z0 - 0.004)], "brass", 32)
+            post(trim, path, u, [(-rib / 2, -0.40), (-rib / 2, -0.17)] + [(-rib / 2 * cos(pi * j / 12), -0.17 + 0.15 * sin(pi * j / 12)) for j in range(1, 12)] + [(rib / 2, -0.17), (rib / 2, -0.40)], 0.0, 2.855, "trim")
+    a, c = east(deep(9.62)), east(deep(26.58))
+    z0, z1, reach = over(4.12), over(4.34), 1.35 / K
+    trim.profile(path, [(-0.06, z0), (reach - 0.07, z0), (reach - 0.07, z0 + 0.014), (reach - 0.05, z0 + 0.014), (reach - 0.05, z0), (reach - 0.012, z0), (reach, z0 + 0.012),
+                        (reach, z1 - 0.012), (reach - 0.012, z1), (-0.06, z1 + 0.04)], "trim", a, c)
+    walls.block(path, a + 0.32, c - 0.32, z0 - 0.004, z0 + 0.01, reach - 0.32, 0.22, "soffit")
+    # One lamp in the middle, as in the photograph of the street. Today there are several.
+    p = path.map((a + c) / 2, 0, 0.72)
+    trim.turned(p.x, p.y, [(0, z0 - 0.055), (0.12, z0 - 0.045), (0.17, z0 - 0.02), (0.18, z0 - 0.004)], "opal", 32)
+    trim.turned(p.x, p.y, [(0.175, z0 - 0.028), (0.20, z0 - 0.02), (0.20, z0 - 0.004)], "brass", 32)
     # Stair and dressing rooms towards the back.
-    for z in (3.97, 8.35):
-        s = east(7.0)
-        line = [(s + 0.55 * cos(pi / 2 - 2 * pi * k / 40), z + 0.55 * sin(pi / 2 - 2 * pi * k / 40)) for k in range(40)]
-        mould(trim, path, line, roll(0.0, 0.11, 0.05, -0.06), "trim", closed=True)
-        wood.panel(path, disc(s, z, 0.55).difference(unary_union([disc(s, z, 0.505).difference(unary_union([box(s - 0.012, z - 1, s + 0.012, z + 1), box(s - 1, z - 0.012, s + 1, z + 0.012)]))])), -0.17, -0.22, "steel", "steel", "steel", "steel")
-        panes.panel(path, disc(s, z, 0.51), -0.193, -0.197, "glass", "glass", "glass", "glass")
-    for s, z in room_windows():
-        line = frame_line(s, z, 1.10, 1.65)
-        mould(trim, path, line, roll(0.0, 0.11, 0.05, -0.06), "trim", closed=True)
-        casement(wood, panes, path, s, z, 1.10, 1.65, 2, 3, -0.18, "joinery")
-        p, q = path.map(s - 0.52, 0, -0.42), path.map(s + 0.52, 0, -0.42)
-        drape(walls, (p.x, p.y), (q.x, q.y), z - 0.05, z + 1.66, "cream", 6, 0.03, int(s * 10 + z))
-    s = back_s(-12.6)
-    mould(trim, path, frame_line(s, 0.10, 1.40, 2.60), roll(0.0, 0.14, 0.06, -0.06), "trim")
-    exit_door(wood, path, s, 0.10, 1.40, 2.60, -0.20)
-    trim.block(path, s - 0.69, s + 0.69, 0.0, 0.10, 0.02, -0.40, "marble")
+    for at in ROUND:
+        line = porthole(*at, 0.70)[::-1]
+        mould(trim, path, line, roll(0.0, 0.17, 0.05, -0.06), "trim", closed=True)
+        x0, z0, x1, z1 = Polygon(line).bounds
+        s, z = (x0 + x1) / 2, (z0 + z1) / 2
+        cross = unary_union([box(s - 0.012, z - 2, s + 0.012, z + 2), box(s - 2, z - 0.012, s + 2, z + 0.012)])
+        wood.panel(path, Polygon(line).difference(Polygon(porthole(*at, 0.655)).difference(cross)), -0.17, -0.22, "steel", "steel", "steel", "steel")
+        panes.panel(path, Polygon(porthole(*at, 0.66)), -0.193, -0.197, "glass", "glass", "glass", "glass")
+    for s, z, w, h in room_windows():
+        line = frame_line(s, z, w, h)
+        mould(trim, path, line, roll(0.0, 0.20, 0.05, -0.06), "trim", closed=True)
+        trim.block(path, s - w / 2 - 0.12, s + w / 2 + 0.12, z - 0.09, z - 0.01, 0.10, -0.05, "trim")
+        casement(wood, panes, path, s, z, w, h, 3 if w > 1.5 else 2, 3 if w > 1.5 else 4, -0.18, "joinery")
+        p, q = path.map(s - w / 2 + 0.03, 0, -0.42), path.map(s + w / 2 - 0.03, 0, -0.42)
+        drape(walls, (p.x, p.y), (q.x, q.y), z - 0.05, z + h + 0.01, "cream", 6, 0.03, int(s * 10 + z))
+    # The door at the back, up four steps on a landing against the hotel's end.
+    s, w, h = back_door()
+    mould(trim, path, frame_line(s, STOOP, w, h), roll(0.0, 0.20, 0.06, -0.06), "trim")
+    exit_door(wood, path, s, STOOP, w, h, -0.20)
+    for k in range(4):
+        walls.block(path, back_s(10.75 - 0.30 * k), back_s(10.75 - 0.30 * (k - 1)) if k else back_s(14.40), -0.2, STOOP * (4 - k) / 4, 1.15, -0.02, "trim")
 
 
-def back_s(x):
-    return SIDE * 2 + R * pi + (x - X0)
+def back_s(d):
+    """Along the outside to a point on the back wall, d metres from the street corner, as measured."""
+    return SIDE * 2 + R * pi + d * (X1 - X0) / 14.61
+
+
+def porthole(s, z, r, n=48):
+    """A round window of the street side, on the sheet."""
+    return [(east(deep(s + r * cos(2 * pi * k / n))), over(z + r * sin(2 * pi * k / n))) for k in range(n)]
 
 
 def room_windows():
-    out = [(east(-2.0), z) for z in (2.05, 5.15, 8.20)]
-    return out + [(back_s(x), z) for x in (-13.6, -9.8, -6.0, -2.2) for z in (2.05, 5.15, 8.20) if not (x == -13.6 and z == 2.05)]
+    """Middle, sill, width and height of the dressing rooms' windows, on the sheet."""
+    (a, c), rows = ROOMS
+    side = [((east(deep(a)) + east(deep(c))) / 2, over(lo), east(deep(c)) - east(deep(a)), over(hi) - over(lo)) for lo, hi in rows]
+    columns, wide, rows = BACK
+    wide *= (X1 - X0) / 14.61
+    return side + [(back_s(d), over(lo), wide, over(hi) - over(lo)) for d in columns for lo, hi in rows if (d, lo) != (columns[0], rows[0][0])]
+
+
+def back_door():
+    columns, wide, rows = BACK
+    return back_s(columns[0]), wide * (X1 - X0) / 14.61, over(rows[0][1]) - STOOP
 
 
 def portico(group):
@@ -606,9 +663,9 @@ def portico(group):
     line = Path.poly([(PX, PARTY + 0.004), (PX, PY), (X1 - 0.01, PY)])
     at = lambda y: y - PARTY - 0.004
     n = line.at[1]
-    bays = [(6.24, 10.40), (11.04, 15.68), (16.32, 20.73), (21.37, 25.94), (26.58, 31.06)]
-    head = 3.02
-    holes = [box(at(a), -1, at(c), head) for a, c in bays] + [box(n + 1.10, -1, n + PX - 0.74, head)]
+    bays = [(deep(c), deep(a)) for a, c in ((28.77, 32.60), (23.67, 27.73), (18.68, 22.66), (13.73, 17.72), (8.81, 12.73))]
+    head = over(3.24)
+    holes = [box(at(a), -1, at(c), head) for a, c in bays] + [box(n + PX - out(10.50), -1, n + PX - out(8.10), head)]
     b.wall(line, 0.64, 0.0, PTOP - 0.20, holes, face="white", back="white", reveal="white", ends=(0, 0))
     edge = [(-0.018, -0.66), (-0.018, 0.0)] + [(0.05 - 0.068 * cos(pi * k / 8), 0.055 * sin(pi * k / 8)) for k in range(1, 9)] + [(0.118, -0.02), (-0.004, -0.02), (-0.004, -0.66)]
     for h in holes:
@@ -626,7 +683,7 @@ def portico(group):
     inner = box(X1, PARTY + 0.004, PX - 0.64, PY - 0.64)
     f.slab(inner.buffer(0.01, join_style=2), 3.34, 3.50, "soffit")
     f.slab(inner.buffer(0.01, join_style=2), 3.90, 4.02, "roof", side="roof")
-    for y in (10.72, 16.0, 21.05, 26.26):
+    for y in [(bays[k][1] + bays[k + 1][0]) / 2 for k in range(4)]:
         b.cube(X1 + 0.002, y - 0.16, 3.10, PX - 0.63, y + 0.16, 3.36, "white")
     # Tiles inside a stone margin, and the step up from the square.
     f.slab(box(X1, PARTY + 0.004, PX - 0.02, PY - 0.02), -0.05, 0.034, "tile")
@@ -643,12 +700,9 @@ def portico(group):
 def roof(group):
     b = Body("Lost • Roof", group, 0.004)
     ring = Polygon([(X0 + T, YN + T), (X1 - T, YN + T), (X1 - T, CY)] + [polar(pi / 2 - pi * k / 72, R - T) for k in range(1, 72)] + [(X0 + T, CY)]).buffer(0.01, join_style=2)
-    b.slab(ring, 10.92, 11.06, "roof", under="night")
-    b.slab(ring.difference(ring.buffer(-0.30, join_style=1)), 11.0601, 11.14, "roof")
-    for x, y in ((-12.2, 24.0), (-3.7, 24.0), (-12.2, 15.0), (-3.7, 15.0)):
-        b.turned(x, y, [(0.16, 11.04), (0.16, 11.70), (0.30, 11.70), (0.30, 11.74), (0.02, 11.95), (0, 11.95)], "zinc", 24)
-    b.cube(-9.0, 6.4, 11.05, -7.8, 7.6, 11.55, "white")
-    b.cube(-9.06, 6.34, 11.55, -7.74, 7.66, 11.60, "zinc")
+    # Nearly flush with the coping and quite bare, as the air photograph of 1940 shows it.
+    b.slab(ring, 11.46, 11.60, "roof", under="night")
+    b.slab(ring.difference(ring.buffer(-0.30, join_style=1)), 11.6001, 11.66, "roof")
     return [b]
 
 
@@ -966,14 +1020,14 @@ def auditorium(b, wood, floors, seats):
     """Stalls in four blocks as the plan draws them, with the balcony over the rear two."""
     x0, x1, wide = X0 + T, X1 - T, X1 - X0 - 2 * T
     rnd = random.Random(17)
-    street, court = [28.40 - 12.8 * (k + 0.5) / 5 for k in range(5)], [y for y, _ in COURT]
+    street, court = [EXITS[0] + (EXITS[1] - EXITS[0]) * (k + 0.5) / 5 for k in range(5)], [y for y, _ in COURT]
     for side, wy in ((1, court), (-1, street)):
         x = x1 if side > 0 else x0
         line = Path.poly([(x, PROS), (x, REAR)] if side < 0 else [(x, REAR), (x, PROS)])
         at = (lambda y: y - PROS) if side < 0 else (lambda y: REAR - y)
         wd, hd = (1.62, 2.62) if side > 0 else (2.16, 2.85)
         gaps = [rect(at(y), -0.2, wd, hd + 0.3) for y in wy]
-        up = [rect(at(y), 4.78, 1.40, 1.92) for y in HIGH] if side > 0 else []
+        up = [rect(at(y), SILL, LIGHT, TALL) for y in HIGH] if side > 0 else []
         b.panel(line, box(0, -0.4, line.length, 10.3).difference(unary_union(gaps + up)), 0.012, 0.0, "hall", "hall", "trim", "hall")
         # Walnut dado, stepping down with the floor.
         n = 24
@@ -1130,11 +1184,14 @@ def stage(b, wood, floors):
         x = CX - 3.92 + 0.56 * k
         b.turned(x, 11.47, [(0.055, STAGE), (0.055, STAGE + 0.05), (0.03, STAGE + 0.075), (0, STAGE + 0.08)], "sconce", 14)
     # The floors of the dressing rooms, seen through the windows at the back.
-    for z in (STAGE, 4.55, 7.70):
+    for z in (0.55, over(3.62), over(6.45)):
         floors.slab(box(x0, YN + T, x1, -0.24), z - 0.18, z, "boards", under="soffit")
     b.slab(box(x0, YN + T, x1, -0.24), 10.60, 10.70, "soffit")
     for x in (-11.7, -7.9, -4.1):
         b.cube(x - 0.06, YN + T, STAGE, x + 0.06, -0.26, 10.6, "inside")
+
+
+PAVED = {}         # the footway, filled by build(): in the town the street lays it
 
 
 def footway():
@@ -1148,6 +1205,7 @@ def footway():
 def pavement(group):
     b = Body("Pavement", group, 0.012)
     shape = footway()
+    PAVED["cinema"] = [q for q in getattr(shape, "geoms", [shape])]
     solid = unary_union([box(X0 + 0.1, YN + 0.1, X1 - 0.1, CY), Point(CX, CY).buffer(R - 0.2, 60), box(X1 - 0.2, PARTY, PX - 0.1, PY - 0.1)])
     walk = shape.difference(solid)
     edge = walk.difference(shape.buffer(-0.24, join_style=1)).difference(box(X1 - 0.5, PARTY - 1, PX, PARTY + 0.3))
@@ -1184,25 +1242,28 @@ def build(key="cinema"):
 
     path = Path(("line", (X1, YN), (X1, CY)), ("arc", (CX, CY), R, 0, 180), ("line", (X0, CY), (X0, YN)), ("line", (X0, YN), (X1, YN)), closed=True)
     whole = box(0, -0.30, path.length, TOP)
-    holes = [box(S0 - 2.04, 4.50, S0 + 2.04, 10.58), box(S0 - 3.68, -1, S0 + 3.68, 3.36)]
-    holes += [rect(s, 1.10, 0.36, 0.62) for s in (front(1.384), front(-1.384), east(31.05))]
-    holes += [rect(west(y), 4.78, 1.40, 1.92) for y in HIGH] + [rect(west(y), -1, 1.62, 3.72) for y, _ in COURT]
-    holes += [box(east(28.40), -1, east(15.60), 2.98)] + [disc(east(7.0), z, 0.55) for z in (3.97, 8.35)]
-    holes += [rect(s, z, 1.10, 1.65) for s, z in room_windows()] + [rect(back_s(-12.6), -1, 1.40, 3.70)]
+    holes = [box(S0 - 2.04, 4.50, S0 + 2.04, 10.58), box(S0 - HALF - 0.12, -1, S0 + HALF + 0.12, 3.36)]
+    holes += [rect(s, *GRILLE) for s in (front(1.384), front(-1.384), east(31.05))]
+    holes += [rect(west(y), SILL, LIGHT, TALL) for y in HIGH] + [rect(west(y), -1, wide, 3.72) for y, wide in COURT]
+    holes += [box(east(EXITS[0]), -1, east(EXITS[1]), 2.85)] + [Polygon(porthole(*at, 0.70)) for at in ROUND]
+    door, wide, high = back_door()
+    holes += [rect(s, z, w, h) for s, z, w, h in room_windows()] + [rect(door, -1, wide, high + STOOP + 1)]
     cut = unary_union(holes)
-    fields = unary_union([box(west(PARTY), PL, west(32.26), 10.27), box(east(32.26), PL, east(11.2), 10.27)])
-    walls.panel(path, whole.difference(cut).difference(fields), 0.0, -0.05, "wall", "wall", "wall", "wall", step=1.5, outer=whole)
-    walls.panel(path, whole.difference(cut), -0.05, -T, "white", "inside", "trim", "wall", step=1.5, outer=whole)
+    # On each long side a pale field lies back in the wall behind one sharp edge, as the photograph of the side street has it.
+    near, far, top, back = FIELD
+    fields = unary_union([box(west(PARTY), PL, west(deep(near)), over(top)), box(east(deep(near)), PL, east(deep(far)), over(top))])
+    walls.panel(path, whole.difference(cut).difference(fields), 0.0, -back, "wall", "wall", "wall", "wall", step=1.5, outer=whole)
+    walls.panel(path, whole.difference(cut), -back, -T, "white", "inside", "trim", "wall", step=1.5, outer=whole)
     # Plinth with a light sloping fillet, broken at every door and by the hotel.
-    gaps = unary_union([box(S0 - 3.80, -1, S0 + 3.80, 2), box(east(28.40) - 0.16, -1, east(15.60) + 0.16, 2), rect(back_s(-12.6), -1, 1.68, 3)] +
-                       [rect(west(y), -1, 1.90, 3) for y, _ in COURT] + [box(-1, -1, west(PARTY), 2)])
+    gaps = unary_union([box(S0 - HALF - 0.24, -1, S0 + HALF + 0.24, 2), box(east(EXITS[0]) - 0.16, -1, east(EXITS[1]) + 0.16, 2), box(back_s(9.80), -1, path.length + 1, 3)] +
+                       [rect(west(y), -1, wide + 0.28, 3) for y, wide in COURT] + [box(-1, -1, west(PARTY), 2)])
     for q in getattr(box(0, 0, path.length, PL).difference(gaps), "geoms", []):
         a, _, c, _ = q.bounds
         trim.profile(path, [(-0.06, -0.10), (0.045, -0.10), (0.045, PL - 0.05), (-0.06, PL - 0.05)], "plinth", a, c, step=1.5)
         trim.profile(path, [(-0.06, PL - 0.05), (0.055, PL - 0.05), (0.055, PL - 0.02), (0.0, PL + 0.012), (-0.06, PL + 0.012)], "trim", a, c, step=1.5)
     c, r = 11.645, 0.155
-    trim.profile(path, [(-T - 0.05, TOP), (0.055, TOP), (0.055, TOP + 0.03), (0.16, TOP + 0.03)] + [(0.16 + r * sin(pi * k / 12), c - r * cos(pi * k / 12)) for k in range(1, 12)] +
-                 [(0.16, CAP), (-T - 0.05, CAP)], "coping", step=1.5)
+    trim.profile(path, [(-T - 0.05, TOP), (0.055, TOP), (0.055, TOP + 0.03), (0.06, TOP + 0.03)] + [(0.06 + r * sin(pi * k / 12), c - r * cos(pi * k / 12)) for k in range(1, 12)] +
+                 [(0.06, CAP), (-T - 0.05, CAP)], "coping", step=1.5)
 
     portal(trim, walls, wood, panes, path)
     canopy(trim, walls, path)
