@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 273 · School, vaults and roof corners
+
+- **What** · [505 entries](survey/school-roofs-codex.csv) and [where to look](survey/school-roofs-28.md). 201 read, 216 tentative, 88 blank.
+- **Sources** · S01, S03, S05–07, S10 and two existing satellite tiles. No secure school in H06. The apparent candidate has a cross on its bell tower.
+- **Sheets** · Verification, layers and buildings. Five front arches, a side arch, high stair, roof steps and low curve. Individual tile pixel centres for W and G.
+- **Seen by** · Four readers. Three checked H06. Two checked the separate pair of northern roofs. I had seen some W edges before.
+- **Inferred** · A possible match to S07 across the yard needs a connecting view. The northern pair stays separate. Each dark aperture is below its trim and roof crest.
+- **Needs** · A wider aerial including the full plot and the open block. No vault count from the red strip alone. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 272 · Customs house from the water
 
 - **What** · [261 entries](survey/customs-aerials-codex.csv) and [the count](survey/customs-aerials-28.md). 52 read, 150 tentative, 59 blank.
