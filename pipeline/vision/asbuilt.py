@@ -18,7 +18,7 @@ and move with the survey. The top of the west wing is built anew (wing()), becau
 1934 and today's building all have a deep plain band with a line of dark red above and below it. true() gives the same for a single point, for whatever else is placed from the market's drawings."""
 
 import re
-from math import atan2, cos, degrees, pi, radians, sin
+from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import bmesh
 import bpy
@@ -30,21 +30,49 @@ from shapely.ops import unary_union
 from kit import Body, Path
 
 SCALE, LOGGIA = 1.058, (-0.34, -0.42)
+# The walls of the shops, in true metres: x of the face to the east, y of it to the south and to the north, and how far the canopy stands out from all three. These
+# lines and the place of the tower come from one solution of everything at once: five prints of 1935 to 1940, three pictures of today from the air, and the drawings
+# (the restorers' plan and axonometrics). Whichever picture is left out, no mark along the shops moves by more than 16 cm; one standard error is about 10.
+SLOPES = 0.0885, 0.0570
+EAST = lambda y: 15.072 - SLOPES[0] * y
+STREET = lambda x: -15.332 - SLOPES[1] * x
+BACK, OVER = 15.25, 1.52
+
+
+def corner(out=0.0):
+    """Where the lines of the south and the east front meet, or lines as far out from them."""
+    a, b = SLOPES
+    e, s = EAST(0) + out * hypot(1, a), STREET(0) - out * hypot(1, b)
+    x = (e - a * s) / (1 - a * b)
+    return x, s - b * x
+
 # The tower: its south-west corner and its turn, as the file has them and as it stands. It is no plain box. The brick end is 5.63 m wide. The plaster part begins
 # 2.36 m north of the south face and stands proud of the brick, 12 cm to the west and 17 cm to the east (the survey's axonometric, and all three prints).
-FILE, STANDS = ((-19.13, -11.28), 6.24), ((-19.31, -11.54), 5.05)
+FILE, STANDS = ((-19.13, -11.28), 6.24), ((-19.28, -11.80), 6.09)
+def ride(x, y, was=((-19.30, -11.75), 5.95)):
+    """What was measured against the tower while it was thought to stand a hand's breadth off, carried with it."""
+    t, u, w = radians(STANDS[1] - was[1]), x - was[0][0], y - was[0][1]
+    return STANDS[0][0] + u * cos(t) - w * sin(t), STANDS[0][1] + u * sin(t) + w * cos(t)
+
+
 SEAM, STEP, WIDE, PROUD = 2.2525, 2.36, 5.63, (0.12, 0.17)
 WALL, FRONT = -14.3, -22.9      # the ring's wall and the west front, as drawn: between them the wing gives up what the ring takes
 SOUTH = -3.6                    # where the wing meets the tower
+# The two arched doors from the tower to the loggia's terrace, 0.90 m wide with their heads at 8.38: the middle, the spring and half the width, and what the file has. The plan
+# of 1934 writes 0.90 by 3.50. The photograph of the 1930s from the piazza (AIAL, panel 12) has the west one from 0.72 to 1.62 m from the corner, a photograph of today from
+# 0.73 to 1.61. The heads: today's 8.29, on the drone's picture and the municipality's elevation, each set by the window above, 8.44 and 8.51, on panel 12 8.44.
+ARCHES = {"South": ((1.09, 7.93, 0.45), (1.107, 8.10, 0.50)), "West": ((1.15, 7.93, 0.45), (1.150, 7.95, 0.57))}
+LINING = 0.145                                          # the brick round them, seen from the front
 LEDGE_DOOR = (4.14, 5.53), 0.50, (17.60, 19.47)   # from and to along the south front, how far back its glass stands, floor and head
 JAMB = [(0, 0), (3.70, 3.70), (3.85, 3.99), (3.99, 4.33), (4.07, 4.41), (4.46, 4.70), (4.53, 4.77), (4.92, 5.03), (4.99, 5.10), (5.38, 5.38), (9, 9)]
 MAST_OUT = -0.20                               # the flagstaff's middle from the west wall's face
 _t = radians(STANDS[1])
-MAST = STANDS[0][0] + MAST_OUT * cos(_t) - 8.55 * sin(_t), STANDS[0][1] + MAST_OUT * sin(_t) + 8.55 * cos(_t), 17.70, 19.00, 24.0      # where; shoe, collar, head
+MAST = STANDS[0][0] + MAST_OUT * cos(_t) - 8.43 * sin(_t), STANDS[0][1] + MAST_OUT * sin(_t) + 8.43 * cos(_t), 17.70, 19.00, 24.0      # where; shoe, collar, head
 NORTH = 0.39                    # the tower's north wall, further out than the file has it: 9.29 m from the south face
 END = 0.34                      # the wing's north wall, further out than the file has it, before wider() draws the whole wing out
 # Heights as drawn, and as built. Up to 2.6 m, doors, counters and people's hands, nothing changes. Each roof keeps its thickness.
-RING = [(0, 0), (2.6, 2.6), (3.555, 3.355), (3.87, 3.58), (5.72, 5.24), (6.16, 5.68), (7.07, 6.62), (7.28, 6.83), (7.62, 7.46), (7.83, 7.67), (8.02, 8.19), (30, 30.17)]
+RING = [(0, 0), (2.6, 2.6), (3.555, 3.355), (3.87, 3.58), (5.72, 5.12), (5.92, 5.26), (6.03, 5.55), (6.16, 5.68), (7.07, 6.62), (7.28, 6.83), (7.62, 7.46), (7.83, 7.67), (8.02, 8.19), (30, 30.17)]
+SLOPE = {"middle": (7.53, 9.65, 0.28), "upper": (6.35, 7.84, 0.30)}      # the two stepped roofs rise inwards, by the section of July 1934 and today's photographs from the air and from the court: from, to, by how much
 EDGES = {"upper": 0.10, "outer": 0.12}      # two of the rolls round the roofs lie further out than the scale of the plan puts them
 WING = [(0, 0), (2.6, 2.6), (3.555, 3.355), (3.87, 3.58), (4.87, 4.87), (30, 30)]
 UPPER = [(0, 0), (4.87, 4.87), (5.93, 5.91), (6.0, 5.98), (7.55, 7.04), (7.6, 7.09), (8.2, 7.70), (8.85, 8.64), (30, 29.8)]     # the wing's windows close up over the string, by the restorers' west front and a photograph of today
@@ -64,7 +92,8 @@ LOFTY = re.compile(r"Cap •|Crown|(East|South|North|West) • (court|street|roo
 SLAB, RAIL, RAILS = (1.89, -1.03, 6.67, 2.70), (1.97, -0.94, 6.58, 2.62), (13.11, 13.40, 13.70)
 BANDS, UNDER, TOP = (12.575, 12.775), 12.50, 12.83
 POSTS = [(2.40, -0.94), (2.78, -0.94), (4.42, -0.94), (5.92, -0.94), (6.58, -0.28), (6.58, 0.90), (6.58, 2.00), (6.58, 2.29)]     # the fourth is hidden in every print: placed like the fifth
-NOON = 3.27, 15.65              # the middle of the north dial, across and up, fitted to its twelve marks on the print of 1936. The other three hang at the same height within 6 cm
+NOON = 3.27, 15.65              # the middle of the north dial, across and up, fitted to its twelve marks on the print of 1936. Today it hangs 0.4 m further west, in the middle of the wall: two photographs from the air. The other three hang at the same height within 6 cm
+FACE = 4.55, 15.66, 1.335         # the west dial: its middle, along and up, and the reach of its marks, by the twelve of them on the postcard of the west front
 SOUTH = 0.40                    # the south dial hangs this much further east than in the market's file: 2.17 across from the corner, by its twelve marks on the print with the flag (2.19) and by the view from the jetty of 1944-49 (2.10)
 RIM = 0.13                      # the tower's roof runs this much further north than the file has it, flush with the wall
 DIAL = re.compile(r"applied hour batons|openwork hand")
@@ -233,6 +262,13 @@ def correct(group, place):
             way = heights(o.name)
             if way:
                 p[:, 2] = np.interp(p[:, 2], *zip(*way)) + np.minimum(p[:, 2], 0)
+            for which, (inner, outer, up) in SLOPE.items():
+                rise = up * np.clip((outer - np.hypot(p[:, 0], p[:, 1])) / (outer - inner), 0, 1)
+                if f"circular_roof_{which}" in o.name:
+                    p[:, 2] += rise
+                elif f"circular_riser_{ {'middle': 'upper', 'upper': 'inner'}[which]}" in o.name:      # the wall that stands on it
+                    low = p[:, 2] < (p[:, 2].min() + p[:, 2].max()) / 2
+                    p[low, 2] += rise[low] - 0.04
             count[1] += 1
         back = np.linalg.inv(m) @ to
         me.vertices.foreach_set("co", (p @ back[:3, :3].T + back[:3, 3]).astype(np.float32).ravel())
@@ -334,8 +370,8 @@ def staff(group, place, mats, name="16 • "):
         for i in range(16):
             j = (i + 1) % 16
             b.face([q for q, there in ((lo[i], True), (lo[j], k > 0), (up[j], True), (up[i], k < 7)) if there], "dark")
-    b.tube([(x, y, shoe), (x, y, 19.95)], 0.055, "dark", 14)
-    b.tube([(x, y, 19.95), (x, y, head)], 0.032, "dark", 12)
+    b.tube([(x, y, shoe), (x, y, 19.95)], 0.035, "dark", 14)
+    b.tube([(x, y, 19.95), (x, y, head)], 0.020, "dark", 12)
     for z, high in ((shoe, 0.28), (collar, 0.10)):
         b.tube([(x, y, z - high / 2), (x, y, z + high / 2)], 0.085, "dark", 14)
         b.tube([(*out(0.0), z), (*out(-MAST_OUT + 0.05), z)], 0.035, "dark", 10)
@@ -411,7 +447,7 @@ def balcony(group, place, mats, name="16 • "):
         b.tube([(x, y, TOP - 0.03), (x, y, RAILS[-1])], 0.021, "rail", 10)
         b.tube([(x, y, TOP - 0.02), (x, y, TOP + 0.02)], 0.038, "rail", 12)
     # Sills of the slit in the east wall and of the light high in the north wall: each a slab with its shadow under it.
-    b.slab(box(wall - 0.05, 5.84, wall + 0.05, 6.27), 13.82, 13.94, "tower")
+    b.slab(box(wall - 0.05, 5.80, wall + 0.05, 6.23), 13.76, 13.87, "tower")
     b.slab(box(0.88, 9.24, 2.05, 9.34), 17.98, 18.08, "tower")
     o = b.make(mats)
     o.matrix_world = here
@@ -421,13 +457,13 @@ def balcony(group, place, mats, name="16 • "):
 def openings(group, place, mats, name="16 • "):
     """Three openings of the tower, by the photograph of the hotel's tower and the print of about 1940 together, in the tower's own frame: across its south front from the
     west corner, and along to the north. The doorway to the ledge under the roof stands at the east end, its glass half a metre back; the file has a broad light in
-    the middle there, which no print shows. The west jamb of the corner opening is a hand's breadth further east and wider. The tall west window is 15 cm further south."""
+    the middle there, which no print shows. The west jamb of the corner opening is a hand's breadth further east and wider. The west wall has a function of its own."""
     here = Matrix.Translation((*STANDS[0], 0)) @ Matrix.Rotation(radians(STANDS[1]), 4, "Z")
     away, paint = here.inverted() @ place.inverted(), {}
     fine(group, away)
     for o in [o for o in group.all_objects if o.type == "MESH" and len(o.data.vertices)]:
-        light, south, west = "returns and upper light" in o.name, "South • street  /  frames" in o.name, "West • portico" in o.name
-        if not (light or south or west):
+        light, south = "returns and upper light" in o.name, "South • street  /  frames" in o.name
+        if not (light or south):
             continue
         to = away @ o.matrix_world
         back = to.inverted()
@@ -435,6 +471,9 @@ def openings(group, place, mats, name="16 • "):
         bm.from_mesh(o.data)
         if light:                                         # only the west return stays
             paint = {m.name.split()[-1]: m for m in o.data.materials}
+            for k, m in enumerate(o.data.materials):          # the recess under the roof is white on every print of the 1930s, and today: the ochre is the file's
+                if m.name.endswith("ochre"):
+                    o.data.materials[k] = mats["tower"]
             bmesh.ops.delete(bm, geom=[v for v in bm.verts if any((to @ e.verts[0].co).x > 0.36 or (to @ e.verts[1].co).x > 0.36 for e in v.link_edges) or (to @ v.co).x > 0.36], context="VERTS")
             seen = [v for v in bm.verts if len(v.link_faces) == 0]
             bmesh.ops.delete(bm, geom=seen, context="VERTS")
@@ -442,8 +481,6 @@ def openings(group, place, mats, name="16 • "):
             q = to @ v.co
             if south and q.z > 12.80:
                 q.x = float(np.interp(q.x, *zip(*JAMB)))
-            elif west and q.z > 9.60 and 6.40 < q.y < 8.80:
-                q.y -= 0.15
             else:
                 continue
             v.co = back @ q
@@ -464,18 +501,277 @@ def openings(group, place, mats, name="16 • "):
         bar(x1 - 0.075, x1, z0, z1 - 0.02)
         for w0, w1 in ((z0, z0 + 0.22), (z0 + 0.92, z0 + 0.98), (z1 - 0.10, z1 - 0.02)):
             bar(x0 + 0.075, x1 - 0.075, w0, w1)
-    o = b.make(dict(mats, ochre=paint["ochre"], ivory=paint["ivory"]))
+    o = b.make(dict(mats, ochre=mats["tower"], ivory=paint["ivory"]))
     o.matrix_world = place @ here
+    heads(group, place @ here, name)
+    west(group, place @ here, mats, name)
+    return o
+
+
+def heads(group, here, name):
+    """The brick round the two arched windows of the tower. The file stops its courses short of the arch in steps, and the plaster shows between them: a mason cuts his
+    bricks to the arch. And the course on end that closes the wall at the top is the darkest thing on it, on the prints of 1936 and 1940 and on the one with the flag."""
+    away = here.inverted()
+    def tone(m):
+        return max(sum(s.default_value[:3]) for n in m.node_tree.nodes if n.type == "MIX" for s in n.inputs if s.type == "RGBA" and not s.is_linked)
+    for o in [o for o in group.all_objects if o.type == "MESH" and "bonded clay" in o.name and any(w in o.name for w in ("South • street", "West • portico", "East • court"))]:
+        to = away @ o.matrix_world
+        p = np.array([to @ v.co for v in o.data.vertices])
+        order = sorted((k for k, m in enumerate(o.data.materials) if m.name.startswith("Brick ")), key=lambda k: tone(o.data.materials[k]))
+        for f in o.data.polygons:
+            if p[f.vertices[0], 2] > 17.45 and o.data.materials[f.material_index].name.startswith("Brick "):
+                f.material_index = order[f.index // 6 % 2]
+        if "South" not in o.name:                                 # at the two corners the south wall's bricks close the top: the others lie in the same place
+            bm, twice = bmesh.new(), []
+            bm.from_mesh(o.data)
+            seen = set()
+            for v in bm.verts:
+                if v in seen or (to @ v.co).z < 17.40:
+                    continue
+                one, todo = {v}, [v]
+                while todo:
+                    for e in todo.pop().link_edges:
+                        for q in e.verts:
+                            if q not in one:
+                                one.add(q)
+                                todo.append(q)
+                seen |= one
+                if len(one) < 200 and sum((to @ q.co).y for q in one) / len(one) < 0.30:
+                    twice += one
+            bmesh.ops.delete(bm, geom=twice, context="VERTS")
+            bm.to_mesh(o.data)
+            bm.free()
+    for side in ARCHES:
+        arch(group, here, side, name)
+
+
+def arch(group, here, side, name):
+    """One of the two arched doors set to its size, and the courses of the wall laid up to it again, each cut to the arch."""
+    import loggia
+    (mid, spring, half), (mid0, spring0, half0) = ARCHES[side]
+    a, sign, sill, reach = (0, 1, 5.18, half + LINING + 0.004) if side == "South" else (1, -1, 5.18, half + LINING + 0.004)
+    away = here.inverted()
+
+    def fit(p):
+        """A point of the file's door in the new one: the brick round it keeps its width."""
+        d, z = p[a] - mid0, p[2]
+        r = abs(d) if z <= spring0 else hypot(d, z - spring0)
+        k = (half / half0 if r < half0 else (r - half0 + half) / r) if r > 1e-6 else 1.0
+        q = p.copy()
+        q[a] = mid + d * k
+        q[2] = spring + (z - spring0) * k if z > spring0 else z if z < sill else sill + (z - sill) * (spring - sill) / (spring0 - sill)
+        return q
+
+    near = lambda p, over: p[2] < spring0 and abs(p[a] - mid0) < half0 + over or p[2] >= spring0 and hypot(p[a] - mid0, p[2] - spring0) < half0 + over
+    walls = None
+    for o in [o for o in group.all_objects if o.type == "MESH" and any(w in o.name for w in (side + " • street", side + " • portico"))]:
+        over = 0.2 if "frames" in o.name else 0.03 if "shaft core" in o.name else 0.0
+        walls = o if "bonded clay" in o.name else walls
+        if over:
+            to = away @ o.matrix_world
+            back = to.inverted()
+            for v in o.data.vertices:
+                p = to @ v.co
+                if near(p, over):
+                    q = fit(p)
+                    if over < 0.1:                       # the plaster keeps behind the brick
+                        out = Vector((q[a] - mid, max(0.0, q[2] - spring)))
+                        out = out * (1 + 0.03 / max(out.length, 0.05))
+                        q[a], q[2] = mid + out.x, max(q[2], spring + out.y) if q[2] > spring else q[2]
+                    v.co = back @ q
+            o.data.update()
+    # The wall, brick by brick: what the arch and the courses beside it were goes, and each course is carried on to the new arch.
+    m, to = walls.data, away @ walls.matrix_world
+    p = np.array([to @ v.co for v in m.vertices])
+    ends = np.array([e.vertices[:] for e in m.edges])
+    lab = np.arange(len(p))
+    while True:
+        new = lab.copy()
+        np.minimum.at(new, ends[:, 0], lab[ends[:, 1]])
+        np.minimum.at(new, ends[:, 1], lab[ends[:, 0]])
+        new = new[new]
+        if (new == lab).all():
+            break
+        lab = new
+    _, lab = np.unique(lab, return_inverse=True)
+    n = lab.max() + 1
+    lo, hi, mean = np.full((n, 3), 9e9), np.full((n, 3), -9e9), np.zeros((n, 3))
+    for k in range(3):
+        np.minimum.at(lo[:, k], lab, p[:, k])
+        np.maximum.at(hi[:, k], lab, p[:, k])
+        mean[:, k] = np.bincount(lab, p[:, k]) / np.bincount(lab)
+    mat = np.zeros(n, int)
+    for f in m.polygons:
+        mat[lab[f.vertices[0]]] = f.material_index
+    clay = np.array([q.name.startswith("Brick ") for q in m.materials])[mat]
+    r = np.hypot(mean[:, a] - mid0, mean[:, 2] - spring0)
+    gone = set(np.flatnonzero(clay & (mean[:, 2] > spring0) & (r > half0) & (r < half0 + LINING - 0.02)))           # the bricks on end of the old arch
+    top = max(spring0 + half0, spring + half) + LINING + 0.09
+    rows = np.flatnonzero((mean[:, 2] > 5.06) & (mean[:, 2] < top) & (hi[:, 2] - lo[:, 2] < 0.075) & ~np.isin(np.arange(n), list(gone)))
+    wide = lambda z: np.where(z < spring, reach, np.sqrt(np.clip(reach ** 2 - np.clip(z - spring, 0, None) ** 2, 0, None)))
+    bricks, level = loggia.Bricks(1936), {}
+    for i in rows:
+        level.setdefault((bool(clay[i]), round(mean[i, 2] / 0.03)), []).append(i)
+    keys, joined = sorted(level), {}
+    for key in keys:                                     # two neighbouring thirds of a course are one course
+        old = next((q for q in joined if q[0] == key[0] and abs(q[1] - key[1]) == 1 and abs(mean[level[key][0], 2] - mean[joined[q][0], 2]) < 0.02), None)
+        joined.setdefault(old or key, []).extend(level[key])
+    for (is_clay, _), row in joined.items():
+        left = [i for i in row if hi[i, a] < mid0 and mean[i, a] < mid0]
+        right = [i for i in row if lo[i, a] > mid0]
+        if not left or not right or any(lo[i, a] < mid0 < hi[i, a] for i in row):
+            continue
+        i, j = max(left, key=lambda q: hi[q, a]), min(right, key=lambda q: lo[q, a])
+        z0, z1 = lo[i, 2], hi[i, 2]
+        w = wide(np.array([z0, z1]))
+        if not is_clay:
+            for q, s in ((i, -1), (j, 1)):
+                at = np.flatnonzero(lab == q)
+                end = at[abs(p[at, a] - (hi if s < 0 else lo)[q, a]) < 0.006]
+                p[end, a] = mid + s * wide(p[end, 2])
+            continue
+        gone |= {i, j}
+        spans = [(lo[i, a], hi[j, a], 0)] if w.max() < 1e-6 else [(lo[i, a], mid - w.min(), -1), (mid + w.min(), hi[j, a], 1)]
+        depth = tuple(sorted(-lo[[i, i], 1 - a] + (0, lo[i, 1 - a] - hi[i, 1 - a])))
+        for x0, x1, s in spans:
+            whole = [x0, x1]
+            while whole[-1] - whole[-2] > 0.31:          # whole bricks from the wall's side, and the cut one at the arch
+                at = whole[-2] + 0.284 if s <= 0 else whole[-1] - 0.284
+                whole = whole[:-1] + [at, x1] if s <= 0 else whole
+                if s > 0:
+                    whole = None
+                    break
+            if whole is None:
+                cuts = [x1]
+                while cuts[-1] - x0 > 0.31:
+                    cuts.append(cuts[-1] - 0.284)
+                whole = [x0] + cuts[::-1]
+            if len(whole) > 2:
+                b, c = (-3, -1) if s <= 0 else (0, 2)
+                if min(whole[-1] - whole[-2], whole[1] - whole[0]) < 0.07:
+                    whole[-2 if s <= 0 else 1] = (whole[b] + whole[c]) / 2
+            boxes = []
+            for u, v in zip(whole, whole[1:]):
+                u, v = u + (0.002 if u != x0 or s > 0 else 0.0), v - (0.002 if v != x1 or s < 0 else 0.0)
+                boxes.append((sorted((sign * u, sign * v)), (z0, z1), depth))
+            def put(q, s=s):
+                x = sign * q[:, 0]
+                if s:
+                    x = np.minimum(x, mid - wide(q[:, 1])) if s < 0 else np.maximum(x, mid + wide(q[:, 1]))
+                return np.stack([x, -q[:, 2], q[:, 1]] if a == 0 else [-q[:, 2], x, q[:, 1]], 1)
+            bricks.lay(boxes, put)
+        if z0 < spring + reach < z1:                    # the cut piece over the crown
+            bricks.lay([(sorted((sign * (mid - 0.13), sign * (mid + 0.13))), (spring + reach - 0.004, z1), (depth[0], depth[1] + 0.001))], lambda q: put(q, 0))
+    count = 2 * round(pi * (half + LINING / 2) / 0.0617 / 2) + 1
+    mid_, step = half + LINING / 2, pi / count
+    def head(q):
+        x, z = sign * mid + (half + q[:, 0]) * np.cos(q[:, 1]), spring + (half + q[:, 0]) * np.sin(q[:, 1])
+        return np.stack([sign * x, -q[:, 2], z] if a == 0 else [-q[:, 2], sign * x, z], 1)
+    bricks.lay([((0.0, LINING), (k * step + 0.004 / mid_, (k + 1) * step - 0.004 / mid_), (-0.26, 0.018)) for k in range(count)], head, (1, mid_, 1))
+    back = to.inverted()
+    for v, q in zip(m.vertices, p):
+        v.co = back @ Vector(q)
+    bm = bmesh.new()
+    bm.from_mesh(m)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[k] for k in np.flatnonzero(np.isin(lab, list(gone)))], context="VERTS")
+    bm.to_mesh(m)
+    bm.free()
+    m.update()
+    bricks.make(name + side + " • bricks round the terrace door", group, [q for q in m.materials if q.name.startswith("Brick ")]).matrix_world = here
+
+
+def west(group, here, mats, name):
+    """The tower's west wall by the postcard of its front, posted in February 1940, with the camera solved on the tower's own edges and dial. Over the wing's band it has
+    one small window where the file, drawn from the building of today, has two; under the band is the door to the loggia's terrace, which the plan of 1934 has too (0.90 wide).
+    The tall window of the stairs is four lights wide with a bar every 84 cm; today's has two lights, and a bar every 42. That plan has a second door, from the landing to
+    the terrace: its south jamb and its head stand to this day, its width is a reading of the plan."""
+    away = here.inverted()
+    S0, S1 = 2.36, 8.42                                    # the piece of wall that is made anew, from the edge of the brick to beyond the file's own tall window
+    plaster, ends = None, []
+    for o in [o for o in group.all_objects if o.type == "MESH" and "West • portico" in o.name and ("shaft" in o.name or "frames" in o.name)]:
+        to = away @ o.matrix_world
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        at = lambda v: to @ v.co
+        if "frames" in o.name:
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if at(v).y > 3.5 and at(v).z > 9.4], context="VERTS")
+        else:
+            plaster = o.data.materials[0]
+            for y in (S0, S1):
+                cut = to.inverted() @ Vector((0, y, 0))
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=cut, plane_no=(to.to_3x3().transposed() @ Vector((0, 1, 0))).normalized())
+            for y in (S1, S0):
+                xs = [at(v).x for v in bm.verts if abs(at(v).y - y) < 2e-3]
+                ends.append((min(xs), y))
+            z0, z1 = min(at(v).z for v in bm.verts), max(at(v).z for v in bm.verts)
+            inside = [f for f in bm.faces if all(S0 - 2e-3 < at(v).y < S1 + 2e-3 for v in f.verts) and max(at(v).y for v in f.verts) - min(at(v).y for v in f.verts) > 0.01]
+            jambs = [f for f in bm.faces if f not in inside and all(S0 + 0.01 < at(v).y < S1 - 0.01 for v in f.verts)]
+            bmesh.ops.delete(bm, geom=inside + jambs, context="FACES")
+        bm.to_mesh(o.data)
+        bm.free()
+    if not plaster:
+        raise SystemExit("The tower's west wall isn't in the file any more.")
+    dial = [o for o in group.all_objects if o.type == "MESH" and "West • portico" in o.name and DIAL.search(o.name)]
+    w = [away @ o.matrix_world @ v.co for o in dial if "hour" in o.name for v in o.data.vertices]
+    y0, mid = [(min(c) + max(c)) / 2 for c in ([q.y for q in w], [q.z for q in w])]
+    size = FACE[2] / ((max(q.z for q in w) - min(q.z for q in w)) / 2)
+    for o in dial:
+        to = away @ o.matrix_world
+        for v in o.data.vertices:
+            q = to @ v.co
+            v.co = to.inverted() @ Vector((q.x, FACE[0] + (q.y - y0) * size, FACE[1] + (q.z - mid) * size))
+        o.data.update()
+    path = Path.poly(ends)
+    s = lambda y: (S1 - y) * path.length / (S1 - S0)
+    hole = lambda y0, y1, w0, w1: box(s(y1), w0, s(y0), w1)
+    tall, small, door, landing = (6.91, 8.24, 9.65, 16.38), (4.21, 5.04, 9.82, 10.93), (4.20, 5.05, 5.12, 7.70), (6.85, 7.80, 5.12, 7.59)
+    wall = box(0, z0, path.length, z1)
+    for q in (tall, small, door, landing):
+        wall = wall.difference(hole(*q))
+    b = Body(name + "Tower • west wall and its openings", group, 0.0)
+    b.panel(path, wall, 0.0, -0.42, "plaster", "plaster", "plaster", "plaster")
+
+    def frame(q, lights, rows, f, back, bar):
+        """A window or a glazed door in the wall: a frame, its bars, and one sheet of glass."""
+        a, c, w0, w1 = s(q[1]), s(q[0]), q[2], q[3]
+        b.block(path, a, c, w0, w1, -back - 0.028, -back - 0.034, "pane")
+        for k in range(lights + 1):
+            x, w = a + (c - a) * k / lights, f if k in (0, lights) else bar
+            x = min(max(x, a + w / 2), c - w / 2)
+            b.block(path, x - w / 2, x + w / 2, w0, w1, -back, -back - 0.055, "wood")
+        for k, z in enumerate(rows):
+            w = f if k in (0, len(rows) - 1) else bar
+            z = min(max(z, w0 + w / 2), w1 - w / 2)
+            b.block(path, a, c, z - w / 2, z + w / 2, -back + 0.002, -back - 0.053, "wood")
+
+    frame(tall, 4, [9.585 + 0.839 * k for k in range(9)], 0.075, 0.13, 0.055)
+    frame(small, 1, small[2:], 0.05, 0.14, 0.05)
+    frame(door, 1, (door[2], door[2] + 0.75, door[3]), 0.09, 0.14, 0.09)
+    frame(landing, 1, (landing[2], landing[2] + 0.75, landing[3]), 0.09, 0.14, 0.09)
+    b.block(path, s(8.32) if s(8.32) > 0 else 0.0, s(6.85), 9.57, 9.65, 0.11, -0.13, "ledge")
+    o = b.make(dict(mats, plaster=plaster, ledge=mats["tower"]))
+    o.matrix_world = here
     return o
 
 
 def eaves(group, place, mats, name="16 • "):
-    """The tower's roof has a deep edge under its roll: 72 cm in section T1 of the survey, 63 on the prints of the 1930s. The file gives the plate alone, 34 cm."""
+    """The tower's roof has a deep edge under its roll: 72 cm in section T1 of the survey, 63 on the prints of the 1930s. The file gives the plate alone, 34 cm.
+    The coping over it is one fine dark line with a white band above: so the postcard of 1940, the sharpest print there is, and the three before it. The file has two rolls."""
     edge = np.array([(-19.25, -11.54, 20.0), (-13.38, -10.84, 20.0), (-14.38, -1.56, 20.0), (-20.25, -2.26, 20.0)])
     snug(edge)
     edge = foot(edge[:, :2])
+    for o in [o for o in group.all_objects if o.type == "MESH" and "projecting roof plate" in o.name]:       # the file's plate runs aslant from the overhang to the wall, through the line under the cap
+        mats = dict(mats, plate=o.data.materials[0])
+        bpy.data.objects.remove(o, do_unlink=True)
     b = Body(name + "Tower roof • deep edge", group, 0.004)
     b.slab(edge.difference(edge.buffer(-0.13, join_style=2)), 19.22, 19.47, "tower", "tower", "tower")
+    for q in [q for q in group.all_objects if q.type == "MESH" and "Terracotta •" in q.name and min((place.inverted() @ q.matrix_world @ v.co).z for v in q.data.vertices) > 19]:
+        bpy.data.objects.remove(q, do_unlink=True)
+    b.slab(edge.buffer(-0.006, join_style=2), 19.462, 19.80, "plate")
+    rim = Path.poly([tuple(q) for q in edge.exterior.coords[:-1]][::1 if edge.exterior.is_ccw else -1], closed=True)
+    b.block(rim, 0.0, rim.length, 19.793, 19.958, 0.012, -0.20, "edge")
+    b.profile(rim, [(0.012 + 0.036 * cos(pi * k / 8), 19.757 + 0.036 * sin(pi * k / 8)) for k in range(16)], "column")
     o = b.make(mats)
     o.matrix_world = place @ o.matrix_world
     return o
@@ -484,7 +780,14 @@ def eaves(group, place, mats, name="16 • "):
 # The upper storey of the west wing, in true metres. Heights and places along its court side are read off the print of 1936 with the camera solved for the
 # shopfronts. (0, 0) of that side is the point of its wall 12.85 m from the north-east corner, and ALONG runs north from it.
 FOOT, CREST, FLAT = 8.05, 9.43, 8.97
-WINDOWS = [(1.96, 3.46, 7.12), (4.97, 6.46, 7.12), (-2.90, -1.40, 6.79), (-5.75, -4.30, 6.79), (-6.75, -6.45, 6.79)]     # from, to, sill. The last three from today's
+OUT, FIELD, PIER = 0.07, -0.045, 1.62           # how far the band stands out from the walls' line; how far back the white field lies to the north and west; the pier at their corner
+# The street fronts of the upper floor: from the north-east corner to the north-west one, and from there south. From and to in metres from the corner, and how many lights
+# wide. Two pictures of today from the air, each laid flat on the wall through its solved camera, agree on their places with the plan of July 1934 to half a metre and with
+# the 1934 elevations on their number. The plan writes the west ones 3.00, 1.80, 1.80 and 3.00 wide and 1.20 high; the photographs give 3.1, 1.6, 1.6, 3.1.
+NORTHERN = [(2.98, 5.03, 4), (8.15, 10.20, 4)]
+WESTERN = [(2.75, 5.87, 6), (7.50, 9.10, 3), (10.75, 12.35, 3), (14.00, 17.10, 6)]
+HEAD, GLASS, WEST_LONG = 7.17, -0.215, 18.75     # their head, where their glass stands, and how long the west wall is: from the air 18.7, on the plan of 1934 18.6
+WINDOWS = [(1.96, 3.46, 7.12), (4.97, 6.46, 7.12), (-2.90, -1.40, 6.79), (-5.75, -4.30, 6.79), (-6.75, -6.45, 6.79), (-8.56, -7.96, 6.25)]     # from, to, sill. The last is the lavatory's, beside the tower: on the plan of 1934 and there today. The three before it are read off today's photographs
 
 
 def outline():
@@ -501,7 +804,7 @@ def outline():
     m = p + Vector((-west.y, west.x)) * 0.35
     a0 = degrees(atan2(p.y - m.y, p.x - m.x))
     return Path(("line", start, first), ("arc", tuple(c), r, turn - 90, turn), ("line", bend, corner), ("line", corner, far),
-                ("line", far, tuple(p)), ("arc", tuple(m), 0.35, a0, a0 + 90), ("line", tuple(q), (-19.62, -8.52)))
+                ("line", far, tuple(p)), ("arc", tuple(m), 0.35, a0, a0 + 90), ("line", tuple(q), ride(-19.68, -8.52)))
 
 
 def bow(b, line):
@@ -521,9 +824,9 @@ def bow(b, line):
     h = high - low
     b.profile(belt, [(-0.05, low), (0.0, low), *[(0.075 * sin(pi * i / 10), low + h * (1 - cos(pi * i / 10)) / 2) for i in range(1, 10)], (0.0, high), (-0.05, high)], "column")
     b.profile(belt, [(-0.29, high - 0.01), (0.10, high - 0.01), (0.115, high + 0.02), (0.10, cap - 0.015), (0.0, cap), (-0.29, cap)], "edge")
-    # The band under the roof comes down at the north-west corner as a strip 1.45 m wide on either side.
+    # The band under the roof comes down at the north-west corner as a pier, in one plane with it: so the two elevations of 1934, and the building seen from the air today.
     k = belt.at[2]
-    b.block(belt, k - 1.45, k + 1.45, cap - 0.01, FOOT + 0.01, 0.045, -0.05, "tower")
+    b.block(belt, k - PIER, k + PIER, cap - 0.01, FOOT + 0.01, OUT, -0.29, "wall")
     # The bay: glass between posts of 7 cm from the foot to the head, one transom, and a flat roof 20 cm deep.
     foot, middle, head = BOW_HEIGHTS
     top = north(a) - y                                         # the glass comes round to the north front just inside its line
@@ -549,11 +852,13 @@ def bow(b, line):
     print("MARKET BAY", round(top - r, 3), "m between its glass and the line of the front", flush=True)
     # The terrace over the loggia goes on round the corner to the wing in a quarter circle, on the plan of 1934 and on the restorers'. They have an open rail on it;
     # (inferred) that it was like the one on the tower.
-    x0, y0, y1 = -22.86, -4.60, -2.97
+    x0, y1, (c, d) = -22.86, -2.97, (ride(-21.23, -4.74), ride(-24.73, -5.27))
+    beyond = lambda x: c[1] + (d[1] - c[1]) * (x - c[0]) / (d[0] - c[0]) - 0.02      # the loggia's north face
+    y0 = beyond(x0)
     wall = Vector(far) + u * ((y1 - far[1]) / u.y)
     rim = Path(("line", (wall.x, y1), (x0 + 1.0, y1)), ("arc", (x0 + 1.0, y1 - 1.0), 1.0, 90, 180), ("line", (x0, y1 - 1.0), (x0, y0)))
     edge = [tuple(rim.map(q, 0, 0.0))[:2] for q in rim.cuts(0.0, rim.length)]
-    b.slab(Polygon([*edge, (wall.x + 0.6, y0), (wall.x + 0.2, y1)]).buffer(0), 4.83, 5.08, "edge", "edge", "wall")
+    b.slab(Polygon([*edge, (wall.x + 0.6, beyond(wall.x + 0.6)), (wall.x + 0.2, y1)]).buffer(0), 4.83, 5.08, "edge", "edge", "wall")
     for z, w in ((5.28, 0.016), (5.49, 0.016), (5.70, 0.016), (5.92, 0.022)):
         b.tube([tuple(rim.map(q, z, -0.06)) for q in rim.cuts(0.0, rim.length)], w, "rail", 10)
     for at in (0.05, 0.62, rim.length / 2, rim.length - 0.75, rim.length - 0.10):
@@ -581,6 +886,18 @@ def wing(group, place, mats, name="16 • "):
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in inside for v in f.verts)], context="FACES")
         else:
             bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in inside], context="VERTS")
+        # And out with its two street fronts, which stood half a metre inside the line to the north and up to 13 cm outside it to the west, and never met at the corner.
+        front = lambda p: CORNERS[1][0] + (WEST_END[0] - CORNERS[1][0]) * (CORNERS[1][1] - p.y) / (CORNERS[1][1] - WEST_END[1])
+        if "Complete" in o.name:
+            way = (Vector(WEST_END) - Vector(CORNERS[1])).normalized()          # its faces run on through the house: cut them loose first
+            for at, across in (((CORNERS[1][0] + 0.45, CORNERS[1][1], 0), (-way.y, way.x, 0)), ((0, 14.05, 0), (0, 1, 0)), ((0, -4.4, 0), (0, 1, 0))):
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=to.inverted() @ Vector(at), plane_no=(to.to_3x3().transposed() @ Vector(across)).normalized())
+            bm.verts.index_update()
+        street = {v.index for v in bm.verts if (p := to @ v.co).y > (14.04 if "Complete" in o.name else 12.9) or -4.5 < p.y and p.x < front(p) + 0.55 or -4.5 < p.y < -3.2 and p.x < -19.5}
+        if "Complete" in o.name:
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in street for v in f.verts)], context="FACES")
+        else:
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in street], context="VERTS")
         bm.to_mesh(o.data)
         bm.free()
 
@@ -594,6 +911,8 @@ def wing(group, place, mats, name="16 • "):
             if p.x < -11.5 and p.y > -4.6 and not room.contains(Point(p.x, p.y)):
                 q = room.exterior.interpolate(room.exterior.project(Point(p.x, p.y)))
                 w.co = back @ Vector((q.x, q.y, p.z))
+            elif p.y > 14.1:                                        # and stopped short of the north one
+                w.co = back @ Vector((p.x, CORNERS[0][1] - 0.15, p.z))
     b = Body(name + "Upper wing • court side and band", group, 0.005)
     holes = [box(zero + u, sill, zero + w, FOOT - 0.02) for u, w, sill in WINDOWS]
     bay = [line.project(Point(BOW_AT[0], BOW_AT[1] - BOW_GLASS + 0.10)) / line.length * path.length, corner + 1.0]
@@ -601,7 +920,7 @@ def wing(group, place, mats, name="16 • "):
     for h in (*holes, box(bay[0], 5.12, bay[1], BOW_HEIGHTS[2])):
         wall = wall.difference(h)
     b.panel(path, wall, 0.0, -0.31, "tower", "tower", "tower", "tower")
-    for (u, w, sill), wide in zip(WINDOWS, (3, 3, 3, 3, 1)):
+    for (u, w, sill), wide in zip(WINDOWS, (3, 3, 3, 3, 1, 1)):
         u, w, top = zero + u, zero + w, FOOT - 0.02
         b.block(path, u - 0.05, w + 0.05, sill - 0.05, sill, 0.04, -0.10, "tower")
         b.block(path, u, w, sill, top, -0.150, -0.155, "pane")
@@ -611,18 +930,43 @@ def wing(group, place, mats, name="16 • "):
             x = u + 0.0275 + (w - u - 0.055) * i / wide
             b.block(path, x - 0.0275, x + 0.0275, sill, top, -0.12, -0.18, "wood")
         b.block(path, u, w, top - (top - sill) * 0.42 - 0.014, top - (top - sill) * 0.42 + 0.014, -0.13, -0.17, "wood")
+    # The two street fronts: a white field sunk between the band, the pier at the corner and the string, and windows that stand on the string.
+    turn, sill = path.at[4], STRING[2]
+    street = [(corner + u, corner + w, n) for u, w, n in NORTHERN] + [(turn + u, turn + w, n) for u, w, n in WESTERN]
+    field = box(corner, 5.07, turn + WEST_LONG, 8.64)
+    for u, w, n in street:
+        field = field.difference(box(u, sill, w, HEAD))
+    b.panel(path, field, FIELD, -0.31, "tower", "tower", "tower", "tower")
+    a, along, inward = Vector(tuple(path.map(turn + WEST_LONG, 0, FIELD))[:2]), Vector(WEST_END) - Vector(CORNERS[1]), Vector(tuple(path.map(turn + WEST_LONG, 0, -1))[:2]) - Vector(tuple(path.map(turn + WEST_LONG, 0, 0))[:2])
+    back = -along.normalized() * 0.30                               # the end wall, from there to the tower
+    b.slab(Polygon([tuple(q) for q in (a, a + inward * 1.6, a + inward * 1.6 + back, a + back)]).difference(foot().buffer(-0.03, join_style=2)), 5.07, 8.64, "tower")
+    for u, w, n in street:
+        b.block(path, u, w, sill - 0.01, sill + 0.05, FIELD - 0.005, GLASS, "tower")
+        b.block(path, u, w, sill + 0.05, HEAD, GLASS, GLASS - 0.005, "pane")
+        for z0, z1 in ((sill + 0.05, sill + 0.105), (HEAD - 0.055, HEAD)):
+            b.block(path, u, w, z0, z1, GLASS + 0.03, GLASS - 0.03, "wood")
+        for i in range(n + 1):
+            x = u + 0.0275 + (w - u - 0.055) * i / n
+            b.block(path, x - 0.0275, x + 0.0275, sill + 0.05, HEAD, GLASS + 0.03, GLASS - 0.03, "wood")
+        z = HEAD - (HEAD - sill - 0.05) * 0.42                       # (inferred) one bar, as on the court side
+        b.block(path, u, w, z - 0.014, z + 0.014, GLASS + 0.02, GLASS - 0.02, "wood")
     # The band, its two rolls, and the roof behind it. South of the wing it goes on as the eaves of the tower's west balcony.
-    out = 0.07
+    out = OUT
     b.block(path, 0.02, path.length, FOOT, CREST, out, -0.18, "wall")
     b.block(path, 0.02, path.length, CREST, CREST + 0.03, out + 0.01, -0.20, "edge")
     roll = lambda d, z, r: [(d + r * cos(radians(a)), z + r * sin(radians(a))) for a in range(0, 360, 24)]
     b.profile(path, roll(out - 0.012, CREST - 0.075, 0.09), "column", 0.02)
-    b.profile(path, roll(out - 0.010, FOOT - 0.04, 0.048), "column", 0.02)
+    under = roll(out - 0.010, FOOT - 0.04, 0.048)                # the lower roll turns down on either side of the pier, and frames the field
+    b.profile(path, under, "column", 0.02, turn - PIER)
+    b.profile(path, under, "column", turn + PIER, path.length)
+    for s in (turn - PIER, turn + PIER):
+        x, y = tuple(path.map(s, 0, out - 0.010))[:2]
+        b.tube([(x, y, sill - 0.01), (x, y, FOOT - 0.04)], 0.048, "column", 15)
     ring = [tuple(path.map(s, 0, -0.10))[:2] for s in path.cuts(0.0, path.length)]
     roof = Polygon(ring).buffer(0)
     tower = foot().buffer(-0.05, join_style=2)
     b.slab(roof.difference(tower), 8.62, FLAT, "roof", "edge", "edge")
-    b.slab(roof.intersection(box(-30, -30, 0, -4.05)).difference(tower), FOOT + 0.02, 8.30, "edge", "edge", "edge")
+    b.slab(roof.intersection(box(-30, -30, 0, -3.30)).difference(tower), FOOT + 0.02, 8.30, "edge", "edge", "edge")
     bow(b, line)
     o = b.make(mats)
     o.matrix_world = place @ o.matrix_world

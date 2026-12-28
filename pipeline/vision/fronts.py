@@ -30,7 +30,7 @@ long window in the tower with one half of it standing open.
 Lengths here are true metres from the middle of the ring, on the market as built (asbuilt.py). Only tower() and edge() work on the older drawing."""
 
 import re
-from math import atan2, ceil, cos, degrees, hypot, radians, sin, tan
+from math import atan2, ceil, cos, degrees, hypot, sin, tan
 
 import bmesh
 import bpy
@@ -41,9 +41,11 @@ from shapely.ops import polygonize, unary_union
 
 import asbuilt
 import canon
+import loggia
 import materials as M
 import shops
-from kit import Body, Path, pieces, triangles
+import stair
+from kit import Body, Path, light, pieces, triangles
 
 OLD = re.compile(r"(east_frontage_north|east_frontage_south|northeast_frontage|southeast_frontage)(_shopfront_(pier|head)| • )|southwest_frontage_shopfront_pier_2|northwest_frontage|west plaza . lintel")
 HEAD, TOP, BOARD = 2.89, 3.405, 2.12   # of the openings, of the wall under the canopy, of the white fronts
@@ -53,19 +55,18 @@ LAST = LINE - 0.115                    # the column at either end of a run of ba
 # The floor of the ring is 0. A walk goes round the outside below it, falling with the street, and one or two steps lead down from it: two on the south and as far as
 # the east gate, where the street comes up to the lower one, and one from there on. Three levels by place: where the walk meets the wall, its edge, and the foot of
 # the step below. From the feet of the columns, jambs and leaves and the lines of the kerbs in the three prints, two prints to a place wherever two see it; they
-# agree to 3 cm on average, 8 at worst. The west and north-west are the survey's section through the loggia (0.18, 0.37, 0.49) and the run between: no print shows them.
+# agree to 3 cm on average, 8 at worst. The north-west is the survey's section and the run between: no print shows it.
+# Towards the loggia the street goes on falling. The levels there are off a photograph of today and the print with the flag, which has the road 10 cm higher: the mean.
 # Round the north-east corner the foot of the kerb is read on the print of 1936 and on a photograph of today, which agree to 2 to 5 cm; the walk above it has been raised by 10 cm since.
 GROUND = [(1.9, -15.5, -0.31, -0.36, -0.55), (7.1, -15.9, -0.27, -0.33, -0.52), (13.4, -16.3, -0.175, -0.21, -0.40), (16.1, -13.6, -0.165, -0.205, -0.40),
           (15.9, -10.6, -0.17, -0.225, -0.41), (15.6, -7.4, -0.21, -0.255, -0.395), (15.1, -1.7, -0.25, -0.275, -0.385), (14.8, 1.4, -0.225, -0.28, -0.375),
           (14.5, 4.5, -0.17, -0.28, -0.37), (14.3, 7.2, -0.155, -0.28, -0.37), (14.0, 9.9, -0.135, -0.25, -0.31), (13.8, 12.7, -0.09, -0.165, -0.21),
           (13.0, 14.6, -0.08, -0.10, -0.165), (10.9, 15.2, -0.08, -0.087, -0.168), (9.4, 15.2, -0.08, -0.12, -0.205), (8.2, 15.2, -0.08, -0.15, -0.25),
           (6.6, 15.2, -0.09, -0.195, -0.30), (5.0, 15.2, -0.105, -0.21, -0.33), (2.5, 15.2, -0.14, -0.225, -0.35), (-10.0, 15.2, -0.17, -0.235, -0.36),
-          (-22.0, 0.0, -0.18, -0.20, -0.37), (-10.0, -15.0, -0.18, -0.20, -0.37)]
+          (-22.0, 0.0, -0.18, -0.20, -0.37), (-13.2, -14.0, -0.19, -0.46, -0.72), (-9.0, -16.0, -0.22, -0.46, -0.71)]
 LOW, FOOT = -0.42, -1.06               # how deep walls go, and the steps
 OUT, WIDE, STEP = 1.48, 2.45, 0.40     # the walk's edge from the wall to the east and south, and to the north, where one step is all there is; the tread. All off the survey's plan
-BEND = -7.31, -13.25, 3.18            # the sweep of the walk's edge at the south-west, off the restorers' plan
-TREAD, PLINTH = 0.32, 0.13             # the loggia's two treads in each arch, and the top of the plinth under its piers
-DOOR = [(-11.75, -14.18), (-12.08, -14.09), (-12.30, -13.92), (-12.38, -13.68)]
+RUN = [(-5.3, -16.51), (-9.0, -15.88), (-13.73, -15.66)]    # the walk's edge from there to the loggia, which it meets 18 cm in from the corner: photographs of today
 LEAF = 0.044                           # the white fronts stand forward, 10 cm behind the face of the wall. From 32 edges in the three prints, to 2 cm
 K = asbuilt.SCALE
 ROOF = 3.19                            # the canopy's underside, inside
@@ -105,14 +106,11 @@ def k(x, y):
     return x * K, y * K
 
 
-# The lines of the front, in true metres, from everything solved together: the three prints, the air photograph of 1940 and the survey's two axonometrics. The east
-# side is one straight line from corner to corner. Each source left out in turn, the columns stay within 35 cm along the front and mostly within 15.
-EAST = lambda y: 14.93 - 0.0900 * y                 # x of the wall's face
-STREET = lambda x: -15.41 - 0.0638 * x              # y of it on the south side
-BACK = 15.25                                        # y of it on the north side: the columns and the end of the wall there, by the prints of 1936 and today
-_corner = ((14.93 + 0.0900 * 15.41) / (1 - 0.0900 * 0.0638), 0)
-SOUTH = Front(round_corner((1.90, STREET(1.90)), (_corner[0], STREET(_corner[0])), (EAST(-1.70), -1.70), 2.55))
-NORTH = Front(round_corner((EAST(1.44), 1.44), (EAST(BACK), BACK), (1.72, BACK - 0.04), 2.75))
+# The lines of the front, from everything solved together (asbuilt.py). The east side is one straight line from corner to corner.
+EAST, STREET, BACK, GATE = asbuilt.EAST, asbuilt.STREET, asbuilt.BACK, (-1.41, 1.70)      # the walls' faces, and the sides of the east gate
+_corner = asbuilt.corner()
+SOUTH = Front(round_corner((1.95, STREET(1.95)), _corner, (EAST(GATE[0]), GATE[0]), 2.55))
+NORTH = Front(round_corner((EAST(GATE[1]), GATE[1]), (EAST(BACK), BACK), (1.72, BACK - 0.04), 2.75))
 
 
 # Under the offices, from the north gate round the corner to the west gate, the file had a row of glass shopfronts that nobody drew. The plan of July 1934, its
@@ -123,7 +121,7 @@ WEST = lambda y: EDGE[0][0] + (EDGE[1][0] - EDGE[0][0]) * (EDGE[0][1] - y) / (ED
 OFFICES = Front(round_corner((-2.27, BACK - 0.08), EDGE[0], (WEST(1.33), 1.33), 0.95))
 SPUR = Front(Path.poly([(WEST(-1.72), -1.72), EDGE[1]]))
 OPENINGS = [((-7.50, -9.65), "gate"), ((-14.28, -15.95), "door"), ((-18.70, -21.10), "window"), ((13.03, 9.40), "door"), ((8.05, 4.46), "door")]
-COVER = 1.36, 1.25, -3.15, 0.90                       # the canopy: how far out, its round corner, where it ends short of the loggia, and that corner
+COVER = asbuilt.OVER, 1.25, -3.15, 0.90               # the canopy: how far out (as over the shops: from the air the edge runs on without a step), its round corner, where it ends short of the loggia, and that corner
 
 
 def ground(x, y, line=0):
@@ -174,25 +172,27 @@ def boards(o, f, a, b, way=None):
                 o.block(p, x0 - 0.014, x0 + 0.014, z + 0.054, BOARD - 0.052, d - 0.178, d - 0.193, "board")
 
 
-def jamb(o, f, s0, s1, corner):
-    """The end of the wall at a gate: two steps out from it with a groove between, the outer one by the passage. corner: +1 if the passage lies at s1."""
+def jamb(o, f, s0, s1, corner, near_=0.43, far_=0.25):
+    """The end of the wall at a gate: two steps out from it with a groove between, the outer one by the passage. corner: +1 if the passage lies at s1.
+    near_, far_: how far out the two steps stand. The canopy's shadow on the card of October 1940 climbs 43 cm out on the first and 25 on the second, about 80 cm along the
+    wall in all, and round the corner to the passage. By the south gate four other pictures see 28 to 35 cm and the restorers' plan has 33, so there the mean stands."""
     at = (lambda s: s1 - s) if corner > 0 else (lambda s: s0 + s)          # from the passage inwards
     wide = s1 - s0
     plan = lambda a, b, d0, d1: Polygon([tuple(f.spot(at(s), d))[:2] for s, d in ((a, d0), (b, d0), (b, d1), (a, d1))]).buffer(0)
     soft = lambda q, r: q.buffer(-r, join_style=2).buffer(r, quad_segs=10)
-    m = wide * 0.52
-    near = unary_union([soft(plan(0, m - 0.013, 0.42, -0.78), 0.17), plan(0, m - 0.013, 0.0, -0.78), plan(m * 0.6, m - 0.013, 0.36, -0.78)])
-    far = unary_union([soft(plan(m + 0.013, wide, 0.27, -0.60), 0.14), plan(m + 0.013, wide, 0.0, -0.60), plan(m + 0.013, m + 0.12, 0.27, -0.60)])
-    for q in (near, far, plan(m - 0.014, m + 0.014, 0.225, -0.60)):
+    m = wide * 0.61
+    near = unary_union([soft(plan(0, m - 0.013, near_, -0.78), 0.20), plan(0, m - 0.013, 0.0, -0.78), plan(m * 0.6, m - 0.013, near_ - 0.06, -0.78)])
+    far = unary_union([soft(plan(m + 0.013, wide, far_, -0.60), 0.12), plan(m + 0.013, wide, 0.0, -0.60), plan(m + 0.013, m + 0.12, far_, -0.60)])
+    for q in (near, far, plan(m - 0.014, m + 0.014, far_ - 0.045, -0.60)):
         o.slab(q, LOW, TOP, "wall")
 
 
-def side(o, f, wall0, wall1, stops, bays, wide=(0.86, 0.86)):
-    """wall0, wall1: where the plain wall ends at either end. wide: the jambs there. stops: (from, to, round or broad). bays: (from, to, white or open, way)."""
+def side(o, f, wall0, wall1, stops, bays, wide=(0.86, 0.86), plain=False, out=((0.43, 0.25), (0.43, 0.25))):
+    """wall0, wall1: where the plain wall ends at either end, with a column before it, or without one at wall0 (plain). wide: the jambs there. stops: (from, to, round or broad). bays: (from, to, white or open, way)."""
     p, L = f.path, f.path.length
     low = LOW
     o.panel(p, box(0, low, L, TOP).difference(box(wall0, -1, wall1, HEAD)), 0.0, -THICK, "wall", "wall", "wall", "wall")
-    ends = [(w - ROUND, w + ROUND, "round") for w in (wall0, wall1)]
+    ends = [(w - ROUND, w + ROUND, "round") for w in (wall0, wall1)[plain:]]
     for a, b, kind in [*ends, *stops]:
         if kind == "round":
             c = p.map((a + b) / 2, 0, LAST if (a, b, kind) in ends else LINE)
@@ -201,8 +201,8 @@ def side(o, f, wall0, wall1, stops, bays, wide=(0.86, 0.86)):
             o.block(p, a, b, low, HEAD + 0.004, -0.004, -THICK + 0.004, "wall")
     for a, b, kind, way in bays:
         boards(o, f, a, b, way if kind == "white" else (a, b)) if kind != "door" else None
-    jamb(o, f, 0.0, wide[0], -1)
-    jamb(o, f, L - wide[1], L, 1)
+    jamb(o, f, 0.0, wide[0], -1, *out[0])
+    jamb(o, f, L - wide[1], L, 1, *out[1])
 
 
 def rounded(points, radii):
@@ -272,7 +272,7 @@ def irons(o, f, a, b):
 
 def offices(o, group, back):
     """The ground floor under the offices, and the canopy that goes round it."""
-    for q in [q for q in group.all_objects if q.type == "MESH" and re.search(r"Wing ground support|north door . return opening|southwest_room_west_wall_1|East . folded iron gate|Gate irons|outer canopy . retained perimeter", q.name)]:
+    for q in [q for q in group.all_objects if q.type == "MESH" and re.search(r"Wing ground support|north door . return opening|southwest_room_west_wall_1|(East|South) . folded iron gate|Gate irons", q.name)]:
         to, me = back @ q.matrix_world, q.data
         v = [to @ w.co for w in me.vertices]
         x0, x1, y0 = min(w.x for w in v), max(w.x for w in v), min(w.y for w in v)
@@ -282,7 +282,9 @@ def offices(o, group, back):
         elif "iron" in q.name:                                  # the southern leaf of the east gate lies against its jamb, further out than the file has it: print of 1936
             for w, c in zip(me.vertices, v):
                 if 12.8 < c.x < 15 and -2.2 < c.y < -0.6 and c.z < 2.1:
-                    w.co = away @ (c + Vector((0.34, -0.10, 0)))
+                    w.co = away @ (c + Vector((0.54, 0.11, 0)))
+                elif abs(c.x) < 2.6 and c.y < -12.5 and c.z < 2.1:      # and those of the south gate: the photograph of the 1930s from the piazza shows the eastern one
+                    w.co = away @ (c + Vector((-0.17 if c.x > 0 else 0.0, -0.54, 0)))
         elif "west_wall" in q.name:                             # behind the loggia it stays; before that the wall is ours
             low = [w for w, c in zip(me.vertices, v) if c.y < -5]
             for w, c in zip(me.vertices, v):
@@ -292,19 +294,13 @@ def offices(o, group, back):
         elif "return opening" in q.name:
             for w, c in zip(me.vertices, v):
                 w.co = away @ Vector((c.x, min(c.y, BACK - 0.15), c.z))
-        elif "canopy" in q.name:
-            bm = bmesh.new()
-            bm.from_mesh(me)
-            bmesh.ops.delete(bm, geom=[g for g in bm.faces if all((to @ w.co).x < -4.70 and (to @ w.co).y > 14.9 for w in g.verts)], context="FACES")
-            bm.to_mesh(me)
-            bm.free()
     f, p = OFFICES, OFFICES.path
     spans = [(sorted((f.s(u, BACK) if u < 0 else f.s(WEST(u), u), f.s(w, BACK) if u < 0 else f.s(WEST(w), w))), kind) for (u, w), kind in OPENINGS]
     holes = unary_union([box(a, -0.02, b, HEAD) for (a, b), _ in spans])
     o.panel(p, box(0, LOW, p.length, TOP).difference(holes), 0.0, -THICK, "wall", "wall", "wall", "wall")
     for (a, b), kind in spans:
         irons(o, f, a, b) if kind == "gate" else glazed(o, f, a, b, kind == "door")
-    jamb(o, f, 0.0, 0.86, -1)
+    jamb(o, f, 0.0, 0.80, -1)
     # At the west gate each jamb is one round pier, 72 cm wide and 42 out from the wall (the restorers' plan).
     o.panel(SPUR.path, box(0, LOW, SPUR.path.length, TOP), 0.0, -THICK, "wall", "wall", "wall", "wall")
     for g, a, b in ((f, p.length - 0.72, p.length), (SPUR, 0.0, 0.72)):
@@ -313,10 +309,9 @@ def offices(o, group, back):
     # The canopy, with the edge it has on the other sides.
     c = round_offices((COVER[0], COVER[0]), -4.75)
     line = [tuple(c.map(s, 0))[:2] for s in c.cuts(0.0, c.length)]
-    o.slab(Polygon([*line, (WEST(COVER[2]) + 0.35, COVER[2]), (EDGE[0][0] + 0.40, EDGE[0][1] - 0.35), (-4.75, BACK - 0.35)]).buffer(0), 3.385, 3.525, "roof", "edge", "wall")
-    o.block(c, 0.0, c.length, 3.36, 3.395, -0.02, -0.36, "edge")
-    o.block(c, 0.0, c.length, 3.36, 3.515, 0.0, -0.06, "edge")
-    o.block(c, 0.0, c.length, 3.515, 3.58, 0.035, -0.12, "column")
+    o.slab(Polygon([*line, (WEST(COVER[2]) + 0.35, COVER[2]), (EDGE[0][0] + 0.40, EDGE[0][1] - 0.35), (-4.75, BACK - 0.35)]).buffer(0), stair.SOFFIT, stair.LID, "roof", "wall", "wall")
+    o.block(c, 0.0, c.length, 3.355, stair.SOFFIT, 0.0, -0.334, "ivory")
+    stair.lipped(o, c)
 
 
 def level(o, back, z, near=0.012):
@@ -348,14 +343,7 @@ def sliced(objects, back, z):
 def stoa(group, back):
     """The loggia on the plan: its outline, the line of its open sides, its piers. The projecting plinth and steps of the file go: the old photograph from the
     west (AIAL, panel 12) and the restorers' plan both have the piers come straight down and the steps lie within the arches."""
-    walls = [o for o in group.all_objects if o.type == "MESH" and "Loggia masonry" in o.name]
-    piers = sliced(walls, back, 0.10)
-    hull = piers.convex_hull.simplify(0.05)
-    c = list(hull.exterior.coords)[:-1]
-    if Polygon(c).exterior.is_ccw is False:
-        c.reverse()
-    k = max(range(len(c)), key=lambda i: (lambda dx, dy: (dy - dx) if dx < -1 and dy > 1 else -9)(c[(i + 1) % len(c)][0] - c[i][0], c[(i + 1) % len(c)][1] - c[i][1]))
-    line = LineString([c[(k + 1 + i) % len(c)] for i in range(len(c))])          # all round but the side that lies open to the court
+    hull, line, piers = loggia.plan()
     near = hull.buffer(2.0)
     for o in [o for o in group.all_objects if o.type == "MESH" and re.search(r"corner plinth returns|continuous stone steps|split lights, steps", o.name)]:
         whole, to, bm, gone = "split lights" not in o.name, back @ o.matrix_world, bmesh.new(), []
@@ -392,40 +380,40 @@ def walk(group, back, white, name):
     full = lambda q: unary_union([Polygon(g.exterior) for g in getattr(q, "geoms", [q])])
     out = full(unary_union([inside, round_]).buffer(0.05, join_style=2).buffer(-0.05, join_style=2))
     kerb = Polygon(canon.on_sheet("market", canon.line(canon.layer("streets")["lines"]["market"])))       # the foot of the lower step
-    east, south, turn = EAST(0) + OUT, STREET(0) - OUT, 4.0
-    k = 1 - 0.09 * 0.0638
-    se = ((east - 0.09 * south) / k, (south - 0.0638 * east) / k)
-    walk_ = Polygon([(-60, south + 60 * 0.0638), se, (east - 0.09 * (BACK + WIDE), BACK + WIDE), (-60, BACK + WIDE)])
+    turn = 4.0
+    walk_ = Polygon([(-60, STREET(-60) - OUT), asbuilt.corner(OUT), (EAST(BACK + WIDE) + OUT, BACK + WIDE), (-60, BACK + WIDE)])
     walk_ = walk_.buffer(-turn, quad_segs=24).buffer(turn, quad_segs=24)
     near = walk_.intersection(unary_union([box(-5.5, -40, 40, 0), box(-12.0, 0, 40, 40)]))
     # Round the offices the walk has the line of the canopy over it, 1.50 m from the west wall on both plans.
     c = round_offices((WIDE, OUT), -10.0)
     near = unary_union([near, Polygon([*[tuple(c.map(s, 0))[:2] for s in c.cuts(0.0, c.length)], (-19.0, COVER[2]), (-10.0, 0.0)]).buffer(0),
                         Polygon([(WEST(-1.5) - OUT, -1.5), (WEST(-4.9) - OUT, -4.9), (-19.0, -4.9), (-19.0, -1.5)])])
-    # At the south-west the restorers' plan has the walk's edge sweep in round the rounded shop and stop at the stair door, while its lower step runs straight on to the loggia.
-    x, y, r = BEND
-    corner = box(-13.4, -40, -5.4, -12.4)
-    swept = Polygon([(-5.3, -12.3), (-5.3, STREET(-5.3) - OUT), *[(x + r * cos(radians(a)), y + r * sin(radians(a))) for a in np.linspace(-88, -177, 30)], *DOOR, (-12.36, -12.3)])
+    # At the south-west the walk runs up to the loggia with its step, by the print with the flag and two photographs of today. The restorers' plan has it sweep in before.
+    corner = box(-13.95, -40, -5.3, -12.4)
+    swept = Polygon([(-5.3, -12.3), *RUN, (-13.80, -12.3)])
     out = full(unary_union([out.difference(unary_union([corner, box(-40, -4.9, -19.0, 40), box(-40, 0.0, -10.0, 40)])), near, swept]))
     # The lower step goes out to the kerb. North of the east gate the road has come up to it, and it lies flush.
     west = out.buffer(STEP - 0.03, join_style=1, quad_segs=24).difference(unary_union([corner, box(-5.4, -40, 40, 40), box(-23.4, BACK, 40, 40)]))
     # The house: what lies within the faces of the walls on the three shopping sides, and all there is west of them.
     hull, line, piers = stoa(group, back)
     beside = line.buffer(1.6, join_style=2).difference(hull)
-    out, west = out.difference(beside.difference(corner)).difference(hull), west.difference(beside).difference(hull)
+    out, west = stair.clear(out.difference(beside.difference(corner)).difference(hull)), west.difference(beside).difference(hull)
     step = unary_union([west, kerb.intersection(unary_union([box(-5.4, -40, 40, 40), corner]))]).difference(hull)
     side_ = lambda f, d=0.0: [tuple(f.spot(s, d))[:2] for s in np.linspace(0, f.path.length, 160)]
-    plot = lambda d: Polygon([(-5.29, STREET(-5.29) - 0.05), *side_(SOUTH, d), *side_(NORTH, d), *side_(OFFICES, d), *side_(SPUR, d), (-60, EDGE[1][1]), (-60, -40), (-5.29, -40)]).buffer(0)
+    plot = lambda d: Polygon([(-5.29, STREET(-5.29) + stair.SHOP[1]), *side_(SOUTH, d), *side_(NORTH, d), *side_(OFFICES, d), *side_(SPUR, d), (-60, EDGE[1][1]), (-60, -40), (-5.29, -40)]).buffer(0)
     house, room = plot(0.0), plot(-0.03)              # the floor stops short of the walls' faces
     sills = [Polygon([(x, y) for x, y in q]) for q in (
-        [(EAST(-1.71) - 0.6, -1.71), (EAST(-1.71) + 0.44, -1.71), (EAST(1.42) + 0.44, 1.42), (EAST(1.42) - 0.6, 1.42)],
-        [(-2.17, STREET(-2.17) + 0.6), (-2.17, STREET(-2.17) - 0.44), (1.90, STREET(1.90) - 0.44), (1.90, STREET(1.90) + 0.6)],
+        [(EAST(y) + d, y) for y, d in ((GATE[0], -0.6), (GATE[0], 0.44), (GATE[1], 0.44), (GATE[1], -0.6))],
+        [(-2.17, STREET(-2.17) + 0.6), (-2.17, STREET(-2.17) - 0.44), (1.95, STREET(1.95) - 0.44), (1.95, STREET(1.95) + 0.6)],
         [(-2.27, BACK - 0.6), (-2.27, BACK + 0.44), (1.72, BACK + 0.44), (1.72, BACK - 0.6)])]
     fronts = unary_union([f.strip(a, b, -0.155, 0.6, 0.06) for f, a, b in white])
     dry = unary_union([inside.intersection(room), *sills]).difference(fronts).buffer(-0.004).buffer(0.004)
-    dry = dry.difference(line.buffer(2 * TREAD, join_style=2)).union(hull.difference(line.buffer(2 * TREAD, join_style=2)))
+    edge = line.buffer(loggia.PROUD + loggia.WALL + loggia.INNER - 0.02, join_style=2)
+    room = hull.difference(edge).intersection(loggia.behind(loggia.shops()))
+    dry = dry.difference(edge).difference(hull).union(room)
     b = Body(name + "Market • floor, walk and steps", group, 0.010)
     b.slab(dry, FOOT, 0.0, "floor")
+    b.slab(hull.difference(edge).difference(room), FOOT, loggia.FLOOR - 0.012, "stone")
     # Under the house nothing is seen: the walk goes 40 cm in behind the walls, and to the sills of the gates.
     under = house.difference(unary_union(sills)).buffer(-0.45).intersection(box(-5.0, -40, 40, 40))
     def walk_at(x, y):
@@ -433,21 +421,11 @@ def walk(group, back, white, name):
         return ground(x, y) * (1 - k) + ground(x, y, 1) * k
     lay(b, out.difference(under), walk_at, FOOT, "stone")
     lay(b, step.difference(out.buffer(-0.15)), lambda x, y: ground(x, y, 2) - 0.03 * min(1.0, out.distance(Point(x, y)) / STEP), FOOT, "stone")
-    # The loggia's foot: a low plinth under each pier, and in each arch two treads up from the pavement.
-    deep = line.buffer(0.70, join_style=2)
-    b.slab(unary_union([piers.buffer(0.07, join_style=2).intersection(unary_union([deep.intersection(hull), hull.buffer(0.2).difference(hull)])), piers.buffer(0.015, join_style=2)]), FOOT, PLINTH, "stone")
-    floor_at = canon.settled("market")["level"]
-    for bay in pieces(line.buffer(2 * TREAD, join_style=2).intersection(hull).difference(piers.buffer(0.03, join_style=2))):
-        if bay.area < 0.3:
-            continue
-        c = line.interpolate(line.project(bay.centroid))
-        n = np.array((c.x - hull.centroid.x, c.y - hull.centroid.y))
-        x, y = np.array((c.x, c.y)) + n / np.hypot(*n) * 0.5
-        e = canon.on_grid("market", [(x, y)])[0]
-        foot = ground(x, y, 2) - 0.03 if corner.contains(Point(x, y)) else float(canon.pavement(np.array([e[0]]), np.array([e[1]]))[0]) - floor_at
-        first = line.buffer(TREAD, join_style=2)
-        b.slab(bay.intersection(first), FOOT, foot * 2 / 3, "stone")
-        b.slab(bay.difference(first), FOOT, foot / 3, "stone")
+    # The loggia's foot: a plinth all round under the bricks, cut down in each arch to a first tread. Where the walk comes up to it, the walk covers it.
+    tread = line.buffer(loggia.TREAD, join_style=2).difference(piers.buffer(0.01, join_style=2))
+    foot = hull.buffer(0.015, join_style=2).difference(hull.buffer(-1.0, join_style=2))
+    b.slab(foot.difference(tread), FOOT, loggia.FOOT, "stone")
+    b.slab(foot.intersection(tread), FOOT, loggia.STEP, "stone")
     made = b.make(dict(floor=floor.data.materials[0], stone=rim.data.materials[0]))
     for o in (floor, rim):
         bpy.data.objects.remove(o, do_unlink=True)
@@ -544,11 +522,11 @@ def tower(objects, back, o):
                 P = [to @ v.co for v in g.verts]
                 on, high = [abs((v - A).dot(n)) < 0.02 for v in P], [v.z for v in P]
                 off = [(v - A).dot(u) for v in P]
-                if all(on) or (min(high) > 9.5 and max(high) < 10.95 and min(off) > 2.6 and max(off) < 6.3):
+                if all(on) or (min(high) > 9.5 and max(high) < 10.95 and min(off) > 2.6 and max(off) < 6.3) or (max(high) < 7.3 and min(off) > 2.8 and max(off) < 4.1):
                     gone.append(g)
             bmesh.ops.delete(bm, geom=gone, context="FACES")
         else:
-            gone = [v for v in bm.verts if 9.5 < (to @ v.co).z < 10.95 and 2.6 < (to @ v.co - A).dot(u) < 6.3 and abs((to @ v.co - A).dot(n)) < 0.9]
+            gone = [v for v in bm.verts if (9.5 < (to @ v.co).z < 10.95 or (to @ v.co).z < 7.5) and 2.6 < (to @ v.co - A).dot(u) < 6.3 and abs((to @ v.co - A).dot(n)) < 0.9]
             bmesh.ops.delete(bm, geom=gone, context="VERTS")
         bm.to_mesh(q.data)
         bm.free()
@@ -556,8 +534,8 @@ def tower(objects, back, o):
     s = lambda y: (y - A.y) / u.y
     a, b, z0, z1 = 2.84, 6.20, 9.72, 10.85                          # all three prints, within 5 cm of each other
     hole = box(a, z0, b, z1)
-    # The skin alone is laid afresh, one sheet, because the sides of the other openings are still there behind it.
-    for q in pieces(box(0, 5.07, p.length, 17.6).difference(unary_union([hole, box(-1, 12.87, s(-8.44), 15.31), box(s(-7.73), 5.0, s(-6.79), 7.23), box(s(-4.835), 13.94, s(-4.525), 14.92)]))):
+    # The skin alone is laid afresh, one sheet, because the sides of the other openings are still there behind it. Under the gallery's roof the wall is stair.py's.
+    for q in pieces(box(0, 7.60, p.length, 17.6).difference(unary_union([hole, box(-1, 12.87, s(-8.44), 15.31), box(s(-4.835), 13.94, s(-4.525), 14.92)]))):
         for tri in triangles(q):
             o.face([p.map(x, z, 0) for x, z in tri], "tower")
     o.panel(p, hole.buffer(0.02, join_style=2).difference(hole), -0.001, -0.34, "tower", "tower", "tower", "tower")
@@ -622,38 +600,42 @@ def build(group, place, mats, name="16 • "):
     bpy.context.view_layer.update()
     asbuilt.correct(group, place)
     asbuilt.bend(group, place)
+    light(window.data)                      # the points have moved since it was made
     asbuilt.eaves(group, place, mats, name)
     asbuilt.wing(group, place, mats, name)
     asbuilt.staff(group, place, mats, name)
     asbuilt.openings(group, place, mats, name)
     asbuilt.balcony(group, place, mats, name)
+    loggia.build(group, place, sliced)
+    stair.build(group, place, mats, level, name)
 
     b = Body(name + "East side of the 1930s", group, 0.006)
     col = lambda f, x, y: (f.s(x, y) - ROUND, f.s(x, y) + ROUND, "round")
     east, street = lambda y: (EAST(y), y), lambda x: (x, STREET(x))
     n, s = NORTH, SOUTH
-    a = [col(n, *east(9.87)), col(n, *east(12.69)), col(n, 10.97, BACK), col(n, 8.27, BACK)]
-    w0, w1 = n.s(*east(7.24)), n.s(5.85, BACK)
+    a = [col(n, *east(10.08)), col(n, *east(12.87)), col(n, 10.97, BACK), col(n, 8.27, BACK)]
+    w0, w1 = n.s(*east(7.47)), n.s(5.85, BACK)
     n.fork = a[0][1] + 1.03
     door = n.s(9.85, BACK)             # one leaf shut and the rest of the bay dark in the print of 1936, where today's photograph has a door
     side(b, n, w0, w1, a, [(w0 + ROUND, a[0][0], "white", None), (a[0][1], a[1][0], "white", (a[0][1], n.fork)), (a[1][1], a[2][0], "white", None),
-                           (a[2][1], a[3][0], "white", (door, a[3][0])), (a[3][1], w1 - ROUND, "white", None)], (0.86, 0.73))
-    c = [(s.s(*street(6.87)), s.s(*street(7.37)), "broad"), col(s, *street(10.67)), col(s, *street(13.40)), col(s, *east(-13.59)), col(s, *east(-10.60))]
-    e0, e1 = s.s(*street(5.03)), s.s(*east(-7.36))
-    side(b, s, e0, e1, c, [(e0 + ROUND, c[0][0], "open", None), (c[0][1], c[1][0], "open", None), (c[1][1], c[2][0], "white", None), (c[2][1], c[3][0], "white", None),
-                           (c[3][1], c[4][0], "white", None), (c[4][1], e1 - ROUND, "open", None)])
+                           (a[2][1], a[3][0], "white", (door, a[3][0])), (a[3][1], w1 - ROUND, "white", None)], (0.86, 0.80))
+    c = [(s.s(*street(6.90)), s.s(*street(7.69)), "broad"), col(s, *street(10.78)), col(s, *street(13.65)), col(s, *east(-13.29)), col(s, *east(-10.35))]
+    e0, e1 = s.s(*street(5.15)), s.s(*east(-7.07))
+    side(b, s, e0, e1, c, [(e0, c[0][0], "open", None), (c[0][1], c[1][0], "open", None), (c[1][1], c[2][0], "white", None), (c[2][1], c[3][0], "white", None),
+                           (c[3][1], c[4][0], "white", None), (c[4][1], e1 - ROUND, "open", None)], (0.72, 0.76), plain=True, out=((0.36, 0.20), (0.43, 0.25)))
     s.open, s.counter = [(c[0][1], c[1][0]), (c[4][1], e1 - ROUND)], (c[1][0], c[4][1])
     # A door in the narrow bay by the south gate, and the far jambs of the north and south gates, so that each gate is a pair.
-    b.block(s.path, e0 + ROUND, c[0][0], 0.02, BOARD, LINE - 0.02, LINE - 0.06, "wood")
-    b.block(s.path, e0 + ROUND, c[0][0], BOARD, BOARD + 0.07, LINE + 0.02, LINE - 0.08, "wood")
+    b.block(s.path, e0, c[0][0], 0.02, BOARD, LINE - 0.02, LINE - 0.06, "wood")
+    b.block(s.path, e0, c[0][0], BOARD, BOARD + 0.07, LINE + 0.02, LINE - 0.08, "wood")
     # A dark post stands back from the face of the broad pier, on its eastern side, in both prints from the south-east.
     b.block(s.path, c[0][1], c[0][1] + 0.09, 0.0, HEAD, -0.13, -0.30, "wood")
-    f = Front(Path.poly([(-5.29, STREET(-5.29) - 0.05), (-2.17, STREET(-2.17) - 0.05)]))
-    jamb(b, f, f.path.length - 0.86, f.path.length, 1)
+    # Its wall stands 18 cm further in than the shops' on the other side of the gate, and its steps come out to the same line.
+    f = Front(Path.poly([(-5.29, STREET(-5.29) + stair.SHOP[1]), (-2.17, STREET(-2.17) + stair.SHOP[1])]))
+    jamb(b, f, f.path.length - 0.81, f.path.length, 1, 0.51, 0.27)
     offices(b, group, back)
-    b.block(s.path, e0 + ROUND, c[0][0], LOW, 0.02, LINE - 0.02, LINE - 0.06, "wood")
+    b.block(s.path, e0, c[0][0], LOW, 0.02, LINE - 0.02, LINE - 0.06, "wood")
     white = [(n, w0, a[0][0]), (n, n.fork, a[1][0]), (n, a[1][1], a[2][0]), (n, a[2][1], door), (n, a[3][1], w1), (s, c[1][1], c[2][0]), (s, c[2][1], c[3][0]), (s, c[3][1], c[4][0])]
-    made = [b.make(mats), walk(group, back, white, name)]
+    made = [b.make(dict(mats, ivory=bpy.data.materials["Wall ivory"])), walk(group, back, white, name)]
     made += shop("frutta", n, a[0][1] - 0.30, a[1][0] + 0.25, 2.45, group)
     made += fishmonger(s, c[0][0] + 0.02, e1 + 0.20, group)
     for q in made:

@@ -81,13 +81,13 @@ state = "built"
 closed = true
 sources = ["KAAF's survey, its two drawings of the ground floor", "air photograph of 1940", "Esri World Imagery, 10 August 2024", "Three prints of the 1930s"]
 roots = ["kaaf-survey", "oblique-1940", "esri-2024"]
-note = "The foot of the lower step round the shops, and west of the tower the kerb of the open court. By the survey, which is the finest of the four. The line drawn before from the air photograph and the satellite alone lay 0.2 to 1.0 m outside it on the north, east and south and up to 2 m inside it at the south-west corner. The west side and its two corners are today's"
+note = "The foot of the lower step round the shops, and west of the tower the kerb of the open court. By the survey, which is the finest of the four, set out from the walls where eight pictures and the drawings now put them: 1.87 m from the east and south fronts, as a photograph from the air of today has it too, and 2.45 m from the north one. The line drawn before from the air photograph and the satellite alone lay 0.2 to 1.0 m outside it on the north, east and south and up to 2 m inside it at the south-west corner. The west side and its two corners are today's"
 may_be_out = 0.5
 parts = [
-  { arc = [2747.916, -3854.229, 4.400, -83.3387, 15.6828] },
-  { arc = [2740.717, -3827.846, 4.200, 15.6828, 100.5400] },
+  { arc = [2747.986, -3854.039, 4.400, -82.7223, 15.5975] },
+  { arc = [2740.874, -3827.817, 4.200, 15.5975, 100.5400] },
   { arc = [2691.413, -3836.206, 3.400, 100.5400, 195.5179] },
-  { arc = [2698.306, -3861.029, 3.400, -164.4821, -83.3387] },
+  { arc = [2698.403, -3861.380, 3.400, -164.4821, -82.7223] },
 ]
 
 [lines.hotel_and_cinema]
