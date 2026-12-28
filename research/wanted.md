@@ -1,0 +1,308 @@
+# Wanted: papers and pictures we know of and haven't seen
+
+Archive references gathered up to 26 December 2026, one list. **Nothing here has been ordered, nobody has been written to,** and both wait for the owner. Before you search a collection, look whether it is here. When a piece turns up, give it a record in the catalogue and strike its line.
+
+"Letter" names a draft on Antigravity's branch that already asks for the item. "From" is an old working list and can be passed over.
+
+**How sure is the reference?** The column "Sure" uses four letters.
+- **C**: read on the archive's own catalogue page, or on its index card.
+- **P**: read in a printed inventory, or cited in a book or article that was opened.
+- **S**: seen only in a search result. Check it in the catalogue before writing.
+- **N**: no reference number found. The holding is known by title only, or is only probable.
+
+"Letter" names the draft in `letters/` on branch `origin/antigravity/evidence` that already asks for the item; a dash means none does. "From" is the strand. A question mark after a number is on the card itself.
+
+## The ten to order first
+
+Ranked by how much each would change in the reconstruction.
+
+| | Item | Why | Letter |
+|---|---|---|---|
+| 1 | State Archives, Leros: drawings of Italian buildings, fonds **GRGSA-LER_MUN002**, files F000001 to F000009, about 380 sheets (S) | Elevations, sections and written finishes for nearly every building we model, in place of small photographs of a few sheets. | **gak-leros.el** (asks for the drawings, does not quote the fonds number) |
+| 2 | A photographic print of the mosaic **M.E.I.U./G 6139/D1**, Sep 1943, and its larger sheet "L/1": US National Archives, or NCAP Edinburgh (C) | Every roof and tree of Portolago and the old town, in the month the raids began. We hold only a harsh microfilm copy. | none |
+| 3 | Obliques of **9 September 1943**, report ME-A.37, **MIPI 6131**, card 35-0637: NCAP Edinburgh (C) | House fronts and heights in Portolago on the day after the armistice, before any German bomb. | none |
+| 4 | Annotated mosaic of Portolago Bay, **MIPI 5042**, August 1943, card 32-0356: US National Archives, RG 341 (C) | Names each building at San Giorgio and Lepida, the two areas with the fewest elevations. | none |
+| 5 | Survey of Portolago bay at **1:5,000**, 1927, extended in 1933 to the land north of the bay and the village of Platanos: IGM, Florence (P, M&P p.23; no sheet number) | The plan of the old town's houses before the raids, and of the bay before the town. | **igm-firenze.it** (asks for 1:5,000 and names Agia Marina and Platanos) |
+| 6 | Enlargement of the naval infirmary: State Archives, Rhodes, **GRGSA-DOD_MPP005**, file F000010, sub-file **I17 #008** (S) | The hospital's front, chapel, kitchen, laundry and grounds of 1936, of which we have no drawing. | **gak-rhodes.el** |
+| 7 | Sorties **ME/528** (27 Apr 1943) and **ME/569** (25 May 1943), NCAP, with the 95 annotated prints made from them, **MIPI 9711**, card 32-0307, RG 341 (C) | Both towns and every battery, in peace condition, named. | none |
+| 8 | The specification for the **ten INCIS houses**: INCIS papers, or the Demanio (N) | The best hope of a written list of colours and finishes for a whole quarter. | none |
+| 9 | Family albums of two officers who served at Leros in 1937 to 1940, through AIAL, and the **1944 colour slide** in the Schenk collection at full size (N) | The finished town, unbombed, at eye level; and the only colour view of its sea front near the period that we know of. | none |
+| 10 | *Il Messaggero di Rodi*, issues of 25 to 30 Nov 1933, 20 to 24 Apr 1938 and Oct 1938 (P) | Opening reports of the Dogana, hotel and cinema: the likeliest place for interiors, colours and flags. | **gak-rhodes.el** |
+
+**Four of the ten have a letter: 1, 5, 6 and 10. Six have none: 2, 3, 4, 7, 8 and 9.** Two new letters, to the US National Archives (2, 4, 7) and to NCAP (2, 3, 7), would cover four of the six. The others need one to AIAL and one to the INCIS papers or the Demanio.
+
+**Next in line:** the navy's two reports on the raid of 13 to 14 October 1940 (Rome, Busta 10), the listening pit and gun pit drawings, series X/3 (Leros), the Kinivezidou article on war claims, the complete mosaic of 24 May 1944, and the paint study a conservator could make on the hotel, school and barracks.
+
+## Greece
+
+### General State Archives, Local Archive of Leros, Platanos
+Catalogue: http://arxeiomnimon.gak.gr/browse/index.html?code=GRGSA-LER . The archive closed in the autumn of 2013; whether it is open today is not known. Drawings were digitised in 2009 to 2012. Sheet counts are in brackets.
+
+| Reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| GRGSA-LER_MUN002 (cid=521549, series 521550), 1923-45 | The whole fonds of about 380 drawings | Every Italian building | S | gak-leros.el | r3 |
+| same, F000001, 1923-33 | Scalo Idrovolanti Lero (15); Caserma Marinai, Base Navale di Portolago (9); sub-file SF0003 (id=521562): parcels Lakki, Temenia, Merikia, plan "Leros Aeroport", electricity and water, 1929-46 (19); Casa Balilla | Sailors' barracks and Lepida elevations; land plots | S | gak-leros.el, in general terms | r3 |
+| same, F000002, 1934-46 | Dogana e Finanza (10); Scuola e Asilo (17) | Dogana interior; which school design was built | S | same | r3 |
+| same, F000003, 1934 | Mercato di Portolago A (17), B (13), C (?) | Market stalls, tiles, tower | S | same | r3 |
+| same, F000004, 1934 | Caserma Mitraglieri (7); Municipio, Posta, Farmacia (8); Cinema-Teatro and Hotel (?) | Fronts of the centre | S | same | r3 |
+| same, F000005, 1937-40 | Case Ufficiali A, A1, B, B1 (22); Case Sottufficiali (28); Case Economiche; Particolari | House types, joinery | S | same | r3 |
+| same, F000006, 1935 | Villino per Ufficiali e Sottoufficiali (22) | Villas | S | same | r3 |
+| same, F000007, 1937-38 | Residential zone and private buildings (34); Mattatoio ed Infiammabili (3); Cimitero Cattolico, SF0003 (id=521584), 1936-38 (8); church | Shops and private houses; slaughterhouse; gate inscription; San Francesco | S | same; the cemetery by name | r3 |
+| same, F000008, 1938 | Ginnasio Lero (4); Carabinieri barracks, Portolago (9) | Two buildings with no elevation in hand | S | same | r3 |
+| same, F000009, 1933-34 | Dogana di S. Marina (4); Caserma RR.CC. di S. Marina (16); Mercato di S. Marina (?) | Italian buildings of Agia Marina | S | same | r3 |
+| MPP001 (id=521623), MPP002 (cid=521598), PRI001 (cid=521516) | Bordone maps; Feretti map; a private collection | Older maps of the island | S | - | r3 |
+| Series X/3, no. 24 and the rest | Listening pit drawing and its neighbours | Probably the gun pits: their width is the largest gap at the batteries | P | - | r6 |
+| Serie VIII/33 | Battery PL 899, Blefuti | Pits, director post, magazines | P | - | r9 |
+| no number | Elettrodotto town plan; San Giorgio water plan 1:500; Parteni plan 1:2000 with a key of 36 items; Ciano and PL 127 at 1:500; INCIS site plans | Every building's footprint; what was built at Partheni | N (known from photographs of the sheets) | - | r9 |
+| "Piano regolatore di Parteni-Lero 1:2000"; "Polveriera di Mericia, piano d'insieme 1:1000" | Two plans named in a brief and not found in the indexed catalogue | Partheni and Merikia | N | - | r3 |
+| no number | Hospital drawings of 1935-36 and of the post-war repair | The hospital front, before and after | N | gak-leros.el | reviewer |
+| no number | War-damage registers, 1943 to 1947 | Houses lost, by quarter and street | N | gak-leros.el | reviewer |
+| Α.Β.Ε. 290 | Postcards of 1913 | Old town before the First World War | S | - | r3 |
+| no number | Photographs of the seaplane base and the Royal Technical Schools; the Schenk and other private collections held there | Lepida at large size | N | gak-leros.el, for photographs in general | r3 |
+| no number | A larger scan of the panorama "Panorama di Lero" | House by house count of the old town | N | - | oldtown |
+
+### General State Archives, Dodecanese, Rhodes
+
+| Reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| GRGSA-DOD_MPP005, F000010, sub-file I17 (cid=15831), #008 | Enlargement of the naval infirmary, nurses' house, kitchen, steam laundry, sewers, fences, grounds | Hospital | S | gak-rhodes.el | r3 |
+| same sub-file, #014 to #019, #023, #031, #032 | #014 cavern for the infirmary; #015 cave first-aid post, Parteni; #016 and #019 cave post on the Portolago to Lero road; #017 S. Giorgio; #018 Gonia; #023 infirmary guard room; #031, #032 standard posts for 250 and 500 men | The underground hospital | S | - | r3 |
+| sub-file A02 (cid=15710), #003, #011, #017, #019 | Store at Punta Angistro; Lero radio station aerial; tank; tunnel store for 76/40 rounds | Radio mast; battery stores | S | - | r3 |
+| item 15795 | Perspective view of the naval base at Portolago | How Gonia was meant to look | S | - | r8 |
+| no number | *Messaggero di Rodi*: 25-30 Nov 1933, 20-24 Apr 1938, Oct 1938, and furniture tenders 1927-40 | Openings, interiors, suppliers | P | gak-rhodes.el | r2, reviewer |
+| no number | *Messaggero di Rodi*: 7 and 9 Feb 1938; 30 Oct 1939 (Casa del Balilla) | School above the market; Casa del Balilla | P | - | r2 |
+| no number | SIER power station at Temenia: concession file and site plan | Its plot, tower side and colours | N | gak-rhodes.el | reviewer |
+| no number | Post office and market of Santa Marina | Two missing buildings | N | gak-rhodes.el | reviewer |
+| *Bollettino Ufficiale* | Land decrees of 1924 and 1928; decree 149 of 21 July 1937 | Land taken; what the school rule really said | P | gak-rhodes.el | reviewer |
+| no number | Shop licences, Via Querini Stampalia; corner cafe on postcard no. 37674 | Names and trades of the shops | N | gak-rhodes.el | reviewer |
+
+### Other holdings in Greece
+
+| Archive and reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| National Printing House: ΦΕΚ Α 248/28.9.1948; Α 7/9.1.1948; Α 76/7.5.1957 | Decree setting up the municipalities; law 518; decree founding the colony | The name Lakki; union with Greece; the colony | P | et-fek-greece.el | reviewer |
+| ΦΕΚ 856/Β/25-9-1997 (ΥΑ ΥΠΠΟ/ΔΙΛΑΠ/Γ/3556/48872) | Listing of the market | Its official description | S | - | r3 |
+| No number found | Listing of the hotel and cinema, 1995; historic place Lakki and Lepida, 10 Nov 2020 | Official dates and descriptions | N | - | r3 |
+| Ministry of Culture, Modern Monuments, and Technical Works of the Dodecanese | Hotel Leros, second study and works, 2,197,323 euro; studies for the market and the "Poseidonio" | First colours and plaster of the hotel | N | - | r3 |
+| NTUA with the University of Thessaly | Strategic plan for Lakki and Lepida, with a census of buildings | Measured record of the whole town | N | - | r3 |
+| Newspaper "η πνοή της Λέρου", nos. 111-112, pp.8-9 | Kinivezidou, "Η Λέρος και οι γερμανικές αποζημιώσεις" | The only sign found of a list of war damage | P | - | r3 |
+| Ministry of Reconstruction, *Δωδεκάνησος*, series no. 21, vol. A 1947 and settlement volume 1950. Copy: opac.kozlib.gr, biblionumber 11940 | Tables by settlement | Houses and damage, perhaps by village | S | - | r3 |
+| Doxiadis, *Καταστροφές οικισμών*, series no. 11, 1946: dspace.lib.uom.gr/handle/2159/19519 | War destruction by settlement | As above; may leave the Dodecanese out | S | - | r3 |
+| ELIA-MIET, 33_348832 and 33_348728 | *Μηνιαία Επιθεώρησις Λέρου*, 1962; *Λεριακά Νέα* | Local memory | S | - | r3 |
+| ELIA | Full scans of seven cards of Leros, CC BY 4.0 | Sharper old town views | C | - | r4 |
+| Museum portal, portal.mgamuseum.gr | Ajmone's painting of Leros at full size, CC0 | House colours about 1940 | C | - | r4 |
+| Hellenic Navy, Historical Service | Reports on the loss of *Vasilissa Olga*; plans of the ship | Times, moorings, dead | N | - | reviewer, r6 |
+| Hellenic Air Force Museum, Tatoi | Survey of the hangar that came from Leros | Its true height and doors; ends the conflict of sizes | N | - | r3, r6 |
+| British School at Athens, irn 147940 | Hasluck, "Leros: the port from the Castle", 1912, full size | Old town from above, 1912 | C (by the reviewer) | - | reviewer |
+| Italian Archaeological School (SAIA), Athens | Paolini's drawings of 1936; photographs of the Leros drawings | House colours, Agia Marina | N | - | r2, r9 |
+| "Deposito di Guerra" museum, Agia Irini, Leros | Seaplane crane photographs | The crane in use | N | - | r6 |
+| ERT | Film with survivors of *Vasilissa Olga*, 1995 | First-hand account of 26 September | N | - | raid |
+| Land registry holding the Italian cadastre of Lakki | M&P p.24 says Portolago had its own land book, still in force at Lakki | Plot lines, owners, perhaps building outlines | N | - | M&P, noticed in this merge |
+
+## Italy
+
+### Navy historical office (USMM), Rome
+Letter usmm-roma.it asks for PL 227, Merikia, Partheni, the infirmary, the Adua class submarines and the number of batteries. **It does not ask for the raid files below**, which are the only ones here with exact numbers. Add them before sending.
+
+| Reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| Fonds "Attacchi alle basi", Busta 4 [991-1006], Fasc. 10 | "Attacco aereo di Lero, 27/11/1942": reports of 30 Nov 1942 and no. 02075, 1:120,000 tracing, tracing of bomb falls (31.5 x 34 cm, attached to sheet 7233) | What the raid of November 1942 hit | P | - | r2 |
+| same, Busta 10 [1124], Sottofasc. 4.5, "Ottobre 1940" | Two reports on the night of 13-14 Oct 1940: M/584 S.R.P. of 16 Oct; M/608 of 21 Oct | Which buildings were hit, San Francesco among them | P | - | r2 |
+| same, Fasc. 9 "LERO", 1940-43 (inventory p.325; check the busta) | Lists of raids, 11 June 1940 to 25 Aug 1943 | Whether the cinema was bombed in 1941 | P | - | r2 |
+| same, Fasc. 12.2 | Navy dead of 13 Oct 1940 | The band, and the count | P | - | r2 |
+| no number | Photographs printed in USMM vol. XVI: battery workshop, hospital with its flag, castle, barracks roof; reports of Mascherpa, Borghi, Spigai and Ciucci | Damage; the building of the flag | N | in part | r2 |
+| no number | Genio Marina, "Sezione Autonoma di Lero": plans | San Giorgio and Partheni elevations | N | in part | r2 |
+| no number | Plans: Adua and Perla classes, MS, MAS 500, Euro, Legnano, floating dock G.C.25 | Ship models | N | Adua only | r6 |
+| *Unita veloci costiere*, p.140 on; archive.org `unita-veloci-costiere-testo` | MS 16, profile and deck, 1:100 | Torpedo boat model | C | - | r6 |
+
+### Other Italian archives
+
+| Archive and reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| Army historical office (AUSSME): L10 R117; L10 R119; L4 R65; L4 R283 | Map "Lero 1932" and defence plan 1933-34; inspections and state of the road, 1935 | Positions; roads | P | - | r2 |
+| State archive (ACS), PNF, Servizi vari, b. 1731 | Files "Casa del Fascio di Lero" and "Casa del Fascio di Portolago" | Town hall and party house, inside and out | P | - (acs-roma.it asks for other things) | r2 |
+| ACS, air ministry, III Z.A.T., Sezione distaccata di Lero | Photographs of the works at Lepida, late 1920s | Colour, plaster, date of the headquarters | N | - | r2 |
+| ACS | Malaria reports; draining and eucalyptus; road contracts; state furniture; contractors' files | Date of planting; road surfaces; suppliers | N | acs-roma.it | reviewer, r2 |
+| ACS; ISCAG, Rome | Military engineers' files on Leros | Gun pits; year of the listening wall | N | - | r6 |
+| Air force historical office, Rome | Arms on the headquarters after 1 Oct 1937; colours; interiors | Lepida in 1938 | N | usam-roma.it | reviewer |
+| same | Diary of airport 802 Lero, V Stormo misto, 84th Group; Savigliano hangar drawings; air photographs of Portolago; the bay with a battleship, late 1920s; Lepida from above | Aircraft codes; town from the air before the war | N | - | r2, r6, r9 |
+| Foreign ministry archive (ASDMAE), AP 1931-1945, Dodecaneso, b. 7, fasc. 3 | Lago's report to Mussolini, 16 Nov 1932 | The town's first costs and buildings | P | - | r2 |
+| same, "Fondo Fotografico Rodi" | "Lero - viaggio di Mario Lago, ottobre 1925"; box "Lero, n. 36"; photograph of Lepida, 1923 | Leros in 1925 | S | - | r4, r2 |
+| Military geographic institute (IGM), Florence | 1:20,000 survey of 1927; bay of Portolago 1:5,000, 1927, extended in 1933; "Lero", 1:25,000, 1939 (M&P pp.23 and 222) | Old town houses; roads; place names | P | igm-firenze.it | r2, oldtown |
+| same | Air photographs before September 1943 | Old town; SIER position; marsh | N | igm-firenze.it | reviewer |
+| Navy hydrographic institute, Genoa: chart 713, and the harbour plan | Quays and depths | Shore line | P | - | r2 |
+| Istituto Luce, IL3000083746 | "Idroscalo di Leros", 1924-31, 3 min 52 s, silent | Lepida, dress, cranes in motion | C | istituto-luce.it (asks for it without the number) | garrison, r6 |
+| Istituto Luce | Naples review of May 1938; openings 1933-39; royal visit of 24 May 1929; any colour | Submarine letters; flags; headquarters date | N | istituto-luce.it | reviewer |
+| INCIS papers (AINCIS) or the Demanio | Specification for the ten houses | Finishes and colours | N | - | r2 |
+| Archdiocese of Rhodes | Blessing of the cemetery, 1936; consecration and inside of San Francesco, 1939; the sisters | Church interior; gate words | N | diocesi-rodi.it | reviewer |
+| Franciscan province (code ASMV in M&P) | Photographs and printing blocks of San Francesco | Church inside | P | - | r2 |
+| Heirs of Petracco and Bernabiti | Sketches, colour samples, furniture, photographs | Colours and interiors | N | eredi-architetti.it | reviewer |
+| Di Fausto's papers: start at ASDMAE and SIUSA | None found so far | Lepida, first plans | N | - | r2 |
+| Savigliano company archive, Turin; Fondazione Ansaldo, Genoa | Hangar drawings; 15 t cranes | Lepida | N | - | r2, r6 |
+| Fondazione Neri, Longiano | Survey of Leros lamp posts; catalogue sheets "Serie Armani" | Exact drawing of the eagle-wing post | N | - | r2, r6 |
+| Museum of communication, Rome; Centro Storico Fiat, Turin | Post box, fire engine, bus | Street objects | N | - | r6 |
+| AIAL | Two officers' albums (LOF pp.187-190) | The finished town at eye level | P | - | r2 |
+| Two private archives credited by Pitsinos 2015 | Views of the cinema | Its first look inside and out | N | - | r9 |
+
+## United Kingdom
+
+### National Archives, Kew
+All read in the catalogue unless marked. No letter covers any of them.
+
+| Reference | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| WO 252/587 | Provisional report: Leros, Jan 1941 | Has the maps missing from the copy we read | C | r9 |
+| AIR 51/234/3096 | "GREECE: Leros (Lero) Island", June 1942 to Feb 1945 | A target file: photographs and plans likely | C | r9 |
+| ADM 207/14 | 819 Squadron diary, one air photograph of Portolago Bay, 1940 | The town finished and unbombed | C | r9 |
+| WO 201/1631 | Island of Leros: topographical reports, Dec 1942 | Roads, buildings | C | r9 |
+| WO 201/1660 | Accolade: anti-aircraft and coast defence of Leros, Sept to Oct 1943 | Batteries | C | r9 |
+| WO 252/898; 252/897; 252/825; 252/768; 252/1376 | Dodecanese: plans (Dec 1943); defences (Dec 1943); military report (Mar 1941); with map section (Aug 1943); maps (Oct 1944) | Plans of town and harbour | C | r9 |
+| MFQ 1/459/1 | "Leros", map with roads and towns, April 1944 | Extent of both towns after the raids | C | r9 |
+| PREM 3/3/4 | Map of Leros, Nov 1943 | Same | C | r9 |
+| ADM 344/757 | "Entrance to Port Laki", coast view, 1916 | The bay before the Italian works | C | r9 |
+| ADM 199/889 | Clandestine operations, 29 photographs, one of Portolago Bay from the air, 1944 | The bay under German rule | C | r9 |
+| AIR 23/6148; AIR 23/7068 | Enemy preparations for attack on Leros, from air photographs, 1943 (7068 has 8 photographs) | Perhaps the same text as MIPI 10,592? below (a guess from the title) | C | r9 |
+| AIR 29/213; also 29/218, 219, 221 to 226 | Middle East Interpretation Unit: reports on the Dodecanese with some air photographs, Nov 1943 to 1946 | Damage and defences, month by month | C (search list) | r9 |
+| CAB 106/1216 | Long Range Desert Group in the Aegean, two air photographs of the attack on Leros | The battle | C | r9 |
+| ADM 358/3671 | HMS *Intrepid*, 27 September 1943 | The hour and place of her loss | C | r9 |
+| ADM 358/4266 | Greek destroyer *Queen Olga*, 26 September 1943 | Dead and times | C | r9 |
+| ADM 358/4284; ADM 358/4289 | ML 579; Battle of Leros casualty lists | Dead | C | r9 |
+| ADM 1/20020; ADM 234/364 | Aegean operations, Sept to Nov 1943; battle summary no. 36 | Timeline | C | r9 |
+| ADM 1/15803 | Limpet mine attack in Portolago harbour, canoe operation, 1944 | Ships and quays in June 1944 | C | r9 |
+| AIR 20/5465; WO 106/3148; WO 201/1692; WO 201/1696 | German assault on Leros; German operations against Leros and Cos; Force 292 hand-over papers; Operation Fixture | The battle | C | r9 |
+| AIR 23/6141, 6142, 6728, 6742, 6743, 6745 | Operations; situation reports; escapes; supply dropping of 7 to 8 Oct 1943 | The battle | C (search list) | r9 |
+| CAB 106/603; CAB 106/765 | Fortress commander's report, 1947; 2nd Royal Irish Fusiliers, 1957 | Positions | C (search list); r1 had S | r1, r9 |
+| T 209/15 | Papers of 1945 with Major J. D. French's reports on the Dodecanese | Damage to old houses and the castle | C; r1 had S | r1, r9 |
+| T 209/37 | "The Greek Islands and the Dodecanese. Losses and Survivals in War", 1946-47 | Same | C | r9 |
+| FO 371/87778 | Royal Technical School at Leros, 1950 | Which barracks stood, and their use | C (search list); r1 had S | r1, r9 |
+| HS 5/714; HS 5/443; HW 1/2219; CAB 80/97/41; ADM 232/93; FO 371/118622 | Operational reports 1943; sea operations; intercepts; future of Leros 1945; Greek navy 1948; boat base 1955 | Background | C (search list) | r9 |
+| WO 201/1763; WO 169/19906 | Military occupation, Dodecanese, 1944-45; war diary, Dodecanese Area HQ, 1945 | State of the towns | S | r1 |
+
+### Air photographs: NCAP, Edinburgh
+Mediterranean Allied Photo Reconnaissance Wing collection. Quote sortie, date and position 37 deg 08 N, 26 deg 51 E. No letter covers it. Some copies may be in Washington, RG 373.
+
+| Sortie or date | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| 9 Sept 1943 (ME-A.37, MIPI 6131; card 35-0637) | Good obliques of Portolago and Partheni | House fronts and heights | C | r1 |
+| ME/528, 27 Apr 1943; ME/569, 25 May 1943 | Full runs over the island | Both towns in peace condition | C | r1 |
+| 4 July 1943 (ME-3127, MIPI 3358; card 32-0355) | "Island almost completely covered by numerous runs" | A one-day plan of the island | C | r1 |
+| Mosaic G 6139/D1, Sep 1943, and the August 1943 cover behind it (G 6106) | Whole island | Roofs, trees, paving | C for D1; P for G 6106 | r1, r9 |
+| 16 July 1940 | Photographs cited in the ISIS report | Town and base in the first summer of war | P | r9 |
+| 1943, before the raids: 26 Feb (ME/448); 2, 11, about 26 July; 14, 21, about 24, 29, 31 Aug; 3, 6, 9, 11 to 14, 16 to 19 Sept | Other cover | Choice of light and angle | C | r1 |
+| During the raids: 29 Sept; 2, 3, 4, 6 to 12, 15 to 23, 25, 26, 27, 29, 30 Oct; 1, 2 (ME/873), 4, 5, 6, 9, 10, 11 Nov | Other cover; 7 Oct for the damage report | Which houses fell on which day | C | r1 |
+| Battle and after: 12 to 16 Nov; 17 (ME/923); 18, 19 (ME/924, 926 to 928); 20 (ME/932); 28, 29 (ME/951, 952) | Other cover | State at the end | C | r1 |
+
+r1 says in one place that there was no cover on 12 and 13 November 1943, and lists 12 to 16 November in another. Ask NCAP.
+
+### Imperial War Museums, London
+No letter covers it.
+
+| Reference | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| HU 67425, HU 67426 (205044116, 205044117); HU 67409, HU 67414 (205044100, 205044105) | German air photographs of raids, Oct and 12 Nov 1943 | The old town under attack | C | r1 |
+| HU 67411, 67416, 67420, 67428 (205044102, 107, 111, 119) | Italian marines under guard; wrecked guns; disarming | Dress; batteries | C | r1 |
+| 2010-10-01 (205223471) | Album, Levant Schooner Flotilla, 47 + 12 + 7 prints | Alinda and Partheni at street level | C | r1 |
+| Sound 80007653, 80007649, 80007656, 80007654, 80007655 | Ju 88 diving, circling, cruising. Non-commercial licence | Sound of 26 September | C | raid |
+| Sound 80007568; 80007580, 80007571, 80007419 | 20 mm Oerlikon; 40 mm Bofors (November only) | Same | C | raid |
+| Oral histories 11385, 16849 | Two men on air attack at Leros | Same | C | raid |
+| FL 2186 and others | HMS *Intrepid* | Her paint | S | r6 |
+
+### Other holdings in Britain
+
+| Reference | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| National Maritime Museum, Greenwich: "as fitted" plans of *Intrepid*; negative rmgc-object-1026002 | Ship plans | Ship model | S | r6 |
+| Yarrow records, Glasgow | *Vasilissa Olga* or her sister | Ship model | N | r6 |
+
+## United States
+
+### National Archives, College Park
+No letter covers it. For reports, quote the MIPI number: series "Military Intelligence Photographic Interpretation (MIPI) Reports, August 1942 - March 1956", RG 341. Index series NAID 654710; Leros cards 662315712, Portolago 662319277, Dodecanese 662310879. All read on the index cards.
+
+| Reference | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| RG 341 or 373: M.E.I.U./G 6139/D1, and sheet "L/1" | Mosaic, Sep 1943, photographic print | Both towns, roof by roof | C | r1 |
+| MIPI 5042; card 32-0356 | Annotated mosaic of Portolago Bay, Aug 1943 | Building names, base and Lepida | C | r1 |
+| MIPI 9711 (AAPIU/HQ/230); card 32-0307 | 95 annotated photographs of 27 Apr and 25 May 1943, checked on the ground | Batteries, camps, old town behind them | C | r1 |
+| MIPI 7323 or 7325 (ME-C.9, 8 Oct 1943); card 32-0338 | Damage from the attack of 7 Oct 1943 | Which buildings fell first | C | r1 |
+| MIPI 23,129 (G7234, 24 May 1944); card 32-0140 | Complete mosaic of the island | State after the raids | C | r1 |
+| MIPI 5523 (XY-24, 7 Jan 1943); card 32-0359 | "Island of Lero", from seven sorties, Dec 1941 to Dec 1942 | Earliest full description | C | r1 |
+| MIPI 4147 (ME-2554, 14 Feb 1943); card 28-1207 | Ports, with S. Marina | Quays, cranes | C | r1 |
+| MIPI 4544 (AAPIU-135, 10 Mar 1943); card 32-0358 | Defences | Batteries | C | r1 |
+| MIPI 1810 (ME 2757, 21 Apr 1943); cards 32-0357, 35-0635 | With RAF Target Maps P/1 and G/1 | Named targets | C | r1 |
+| MIPI 10,592? (M.E. 3692; the card seems to say 3693); card 32-0272 | Enemy preparations, 25 Oct to 20 Nov 1943. Free online as NAID 78279304, pp.95-110; order only for sharp prints of photographs 17 and 18 | Castle hill, Pasta di Sopra | C | r1 |
+| MIPI 16,832 (ME C.344, 4 Apr 1944); card 35-0631 | Portolago Bay with bomb-fall plot | Later damage | C | r1 |
+| MIPI 17,957 (M.E. 3866, 24 Apr 1944); card 32-0154 | Port facilities, sortie AME/358 | Quays | C | r1 |
+| MIPI 31,354 (ME 4022, 12 Aug 1944); cards 35-0629, 32-0058 | Damage at Lepida, Gonia, San Giorgio; AME/590, 598 | Same | C | r1 |
+| MIPI 33,381 (7 Sept 1944); card 32-0054 | San Giorgio, annotated mosaic | Building names | C | r1 |
+| MIPI 34,462 (ME-4110, 26 Sept 1944); card 35-0628 | Demolition pits in the quays | Quays | C | r1 |
+| MIPI 46,876 (9 Jan 1945); card 32-0010. MIPI 53,336 (11 Mar 1945); card 32-0006 | Annotated mosaics of defences | Batteries | C | r1 |
+| 342-FH-3A26672 to 3A26674 | Better scans of the prints of 27 Nov 1942 | Lepida; submarines; pits | C | r6 |
+| RG 38, Report of Dodecanese Operations, 3 Jan 1944, serial LT-001, file A16-3, Enclosure L | Paper original with Lt (jg) Reed's photographs: Film 1, exposures 19 to 26, and a panorama of Alinda Bay | Alinda from the ground, Oct 1943 | C | r1 |
+| RG 242, German navy files 3911, 2634, 2635, 2965, 2966, 3666, 4252, 4288, 4024 | Naval command Aegean, 1943-44 | Docks after capture | C | r1 |
+| RG 373, NAID 306065, squares 37N026E and 37N027E | German-flown photographs, 1940-43 | Early cover; not shown to exist for Leros | N | r1 |
+| gov.archives.arc.44360 | Deutsche Wochenschau 692, 8 Dec 1943 | Bay, quay, wrecks | C | raid |
+
+### Other holdings in the United States
+
+| Reference | What it is | What it would settle | Sure | From |
+|---|---|---|---|---|
+| NH 86240 (Naval History and Heritage Command) | Italian submarines at Naples, May 1938 | Colour and tower letters before the war | S | r6 |
+| NH 111412; NH 82414 | *Euro*, 1935; *Legnano* | Ship models | S | r6 |
+| Air Force Historical Research Agency, Maxwell | 376th Bombardment Group, mission of 27 Nov 1942 | Aircraft type | N | r1 |
+| Perry-Castaneda Library, Austin: AMS M801, sheet 7, "Isola di Lero" | Free full-size scan of the 1:25,000 map | Street grid and house symbols | C | r1, oldtown |
+
+## Germany, Poland, Australia
+
+| Archive and reference | What it is | What it would settle | Sure | Letter | From |
+|---|---|---|---|---|---|
+| Bundesarchiv, Koblenz: Bild 101I-527, films 2348 to 2350 | The rest of film 2350; only frames 2350-09 and 2350-14 are on Commons | Houses and roads after the battle | C | - | r1, garrison |
+| Bundesarchiv, Freiburg: RL 10 | Luftwaffe unit papers | The unit of 26 September | N | - | reviewer |
+| Schenk collection | Colour slide of the bay, 1944, at full size | Colours seen from the sea | N | - | r9 |
+| Narodowe Archiwum Cyfrowe, Warsaw: 2-606, 2-611, 2-612, 2-613, 2-615, 2-621 | Better scans of six press prints | Old town; damage; Partheni | C | - | r1 |
+| same: 2-610, 2-614, 2-616 to 2-620, 2-622 to 2-624 | Neighbouring numbers, not all seen | Same | C for some, N for the rest | - | r1, garrison |
+| Australian War Memorial: 128068, P01349.011, P01915.011, 003416 to 003420 | Larger scans, public domain | Ships | C | - | r6 |
+
+## Print, film and theses to buy, borrow or open by hand
+
+- Livadiotti and Rocco, *La presenza italiana nel Dodecaneso*, 1996, pp.350-354 (r2). Alberghini, *Storia Militare* nos. 149 (2006) and 278 (2016) (r2). *L'Italia a Rodi*, 1946 (r2).
+- Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
+- *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
+- ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
+- Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).
+- Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
+- Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
+- Kogiopoulos, *Pages from the recent history of Leros 1912-1948*, whole book (r5).
+- Martelli, *Una sigaretta sotto il temporale*, 1988; Spigai, *Lero*; Gander, *Long Road to Leros*, 1945: memoirs (r5).
+- Rogers, *Churchill's Folly*, pp.102-103; Evans, *Destroyer Down*: the loss of *Intrepid* (raid). Taghon, history of LG 1, vol. 2: the unit of the raid (reviewer).
+- Theses needing a free account at didaktorika.gr: 10442/36285 (Kostopoulos), 50847, 13336 (Koutsi), 50824. Refused or failing: ir.lib.uth.gr 11615/42062 and 11615/46547; Gratsou 2013 on the seaplane base, greekarchitects.gr (r3).
+- Articles: Antoniadis, A+X 20 (1983) and JAE 38 (1984); Cholevas, *Leriaka Nea* 177 (1991); Colonas, ATRIUM 2013; *Journal of Architecture* 2024, 10.1080/13602365.2024.2309902 (r3).
+- ww2wrecks.com, interview on the listening wall: the best place left for its year. The site shows a visitor check, so a person must open it (r8).
+- lerosmilitaryhistory.com, folders 2022/10, 2022/11, 2022/12 and 2023/08: some forty photographs of the batteries, listed in `r6_base/ORDER.md` s.E. Same check (r6).
+- lerosisland.gr/wp-content/uploads/2017/05/: IT.-ARCH.50a-1.jpg (Dogana), 17342498_1773168449677654_4062991565457806441_n-1.jpg (hospital), unnamed-2-1.jpg (market), 39529102-2-1.jpg (hotel) (r7).
+- Commons: "The entrance of Leros War Museum.jpg"; larger copy of the Partheni air photograph 2-606 (island).
+- travelogues.gr, item 51128: Allan's engraving of Agia Marina and the castle (oldtown).
+- cmc.byzart.eu: Paolini's colour drawings of 1936 at full size (r9). ibccdigitalarchive.lincoln.ac.uk: RAF log books naming Leros (r9, reviewer).
+- archive.org: `cant-z-501` (Z.501 manual, 1940); `ju-88-a-4-flugzeug-handbuch-teil-1-...`; `regiaaero`; `la-forza-aere-della-regia-marina-testo_202507`; `araldica-della-regia-aeronautica-volume-primo`, `-secondo`; `i-sommergibili-italiani-1895-1962_202507` (r6). NACA Circular 43, 19930090620, for the CR.20 (r6).
+- Shop and street photographs in the archive behind The Leros Way: signs, vehicles, post box (r6).
+
+## Already in hand: do not order
+
+Pitsinos 2015 on the cinema (text read; page images held). ISIS, Leros, 1940 (without its maps). Marabini's oral histories, pp.38-41. Zachariou, Patras, 2016. Neri, *Arredo & Citta* 1/2017. Desio 1926; Gerola 1916, pp.62-66; De Frenzi 1913; TCI guide 1929. Laskaridis prints of 1929 at full size, records 39440 to 39442, 39465 and 39466, and others. NACA papers on the S.55 (19930081474, 19930089827). Flag law no. 2264 of 1925. The US Navy report on film, NAID 78279304.
+
+## What the ten letters cover, and what to mend before sending
+
+| Letter | Covers | Leaves out |
+|---|---|---|
+| gak-leros.el | Item 1; hospital; cemetery; damage registers; photographs | The fonds number GRGSA-LER_MUN002; series X/3; the plans of San Giorgio and Partheni |
+| gak-rhodes.el | Items 6 and 10; tenders; SIER; Agia Marina; decrees; shop licences | The rest of I17; item 15795 |
+| igm-firenze.it | Item 5; 1:25,000; air photographs | The dates 1927 and 1933 for the 1:5,000 survey (M&P p.23) |
+| usmm-roma.it | PL 227; Merikia; Partheni; infirmary; Adua class | All four raid files, which have exact numbers |
+| acs-roma.it | Malaria; draining; roads; furniture | PNF b. 1731; the air force photographs of Lepida |
+| usam-roma.it | Arms after 1937; colours; interiors at Lepida | Unit diaries; air photographs of the town |
+| istituto-luce.it | Naples 1938; openings; Lepida film; colour | The film's number, IL3000083746 |
+| diocesi-rodi.it | Cemetery; San Francesco; the sisters | - |
+| eredi-architetti.it | Sketches, colours, furniture, photographs | Gives Petracco's death as Rome, 1979; other sources say Foggia, 1961. Check first |
+| et-fek-greece.el | Three gazettes | The listings of 1995, 1997 and 2020 |
+
+No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Museums, the Bundesarchiv, Warsaw, the Italian army office, the foreign ministry archive, SAIA, INCIS or the Demanio, AIAL, the Greek Ministry of Culture or the Hellenic Navy.

@@ -1,10 +1,14 @@
-# Antigravity: your orders, 28 December 2026, 12:24 UTC
+# Antigravity: your orders, 28 December 2026, 12:24 UTC, note added 16:18
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. E74 to E86 are read, all of them, and they are the best run of work anybody has done here. What has become of it:
 
 - **Your postcards (E75) rebuilt a corner of the Mercato.** The view from the south-east of October 1940 is one of the eight pictures the building is now solved on, and the west front of February 1940 was kept out as a test. It found the windows on the west side of the tower wrong, and they are mended. The building lies on both.
 - **Your two cards (E77):** the Mercato's is written anew after your list. Yours is now a hold too, until you have seen the new sheets.
 - **E84 and E85:** the misfiled sheet, the single-storey villas and the December 1939 on the joinery sheet are taken in. That date means the workers' houses weren't there in April 1938; see 5 below.
+
+**16:18 UTC: E87 to E91 are in.** Seven shops it is, and seven stand. Your pass on the Mercato and your two holds on hotel and cinema are written down. Figure 42 goes to the school's file, and the town hall's file opens the next shell. The three pictures you threw out of the customs house's file would each have cost us a day. You were right about `19.jpg` too: it looks east, and it has given the whole street end of Via Querini. One question from Codex on the hospital: the AIAL picture is labelled 1948 and the repairs are dated 1948 to 1952, so is it before them, during or after? Carry on with E92 to E96 below.
+
+**16:30 UTC, one library for all of us:** [research/README.md](../../../../research/README.md) says where a find goes and what is written about it. Your list is `research/catalogue/antigravity.csv`, identifiers from `E0001`. Start it with what you find from now on, and put the sources of E74 to E91 in when you next open each file. Our 1,308 records are in [builder.csv](../../../../research/catalogue/builder.csv): `python3 research/catalogue.py find <words>` before you search.
 
 **Changed since 09:58, for items 1 and 1b only:** the 1940 sheet of the Mercato is redrawn at 12:24 UTC, with a better camera and with the canopy to the north drawn in by 0.27 m. If you have judged the older one, look again at the rings, the offices, the tower's left side and the north-east corner, nothing else. This print is itself stretched by up to 0.3 m from one end of the building to the other, so say whether a miss runs through a whole side or sits on one edge.
 
