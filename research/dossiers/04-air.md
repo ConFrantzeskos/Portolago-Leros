@@ -30,8 +30,8 @@ For a **dated view of the town before the raids**, start with the 95 annotated p
 
 ## Not known
 
-[Retrieval list](../wanted.md#air-photographs--28-december-follow-up) · No secure 1912–early 1920s flight or first Greek survey through 1950. X0102 is national metadata. X0112 is a search extract. X0097–99 account for 654 online MAPRW frames without naming Greece in those releases. X0101 includes Greece in physical holdings.
+[Three requests with holder, prices and rights](../wanted.md#three-requests-for-file-04) · No secure 1912–early 1920s flight or first Greek survey through 1950. X0102 is national metadata. X0112 is a search extract. X0097–99 account for 654 online MAPRW frames without naming Greece in those releases. X0101 includes Greece in physical holdings.
 
 ## Where we looked
 
-[Search log](../searches.csv), AIR04-01–65, rows 51–115 at filing. Shelves, reprints, neighbouring cards and reports 51–58, US, British and Australian indexes 59–72, NCAP and Greece 73–83, German and Polish routes 84–89, Italy including contractor searches 90–111, direct follow-ups 112–115. Final paired searches for unit references, Greek metadata, German photographs and Italian reprints or contractors yielded no further frame. Builder’s other shelves requested in 287. Access failures remain open.
+[Search log](../searches.csv), AIR04-01–65, rows 51–115 at filing. Shelves, reprints, neighbouring cards and reports 51–58, US, British and Australian indexes 59–72, NCAP and Greece 73–83, German and Polish routes 84–89, Italy including contractor searches 90–111, direct follow-ups 112–115. Final paired searches for unit references, Greek metadata, German photographs and Italian reprints or contractors yielded no further frame. Builder and evidence desk supplied 58 cards in total. ORDER04-01–03, lines 123–125, cover retrieval terms and a second report series in RG 289. Access failures remain open.
