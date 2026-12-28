@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 255 · Casa Littoria, the round pier and the balcony
+
+- **What** · [Casa Littoria](survey/casa-littoria-codex.csv) has 122 clear readings, 161 tentative and 36 blank. L covers the left wing, A the main front, P the pier and pole, B the right wing. D gives extra sections through the balcony and openings.
+- **Sources** · [Original photograph](../archive/casa-littoria.jpg), 1280 × 838, top left pixel (0,0), right and down. Three passes. Fixed rows measure x, fixed columns measure y. Spreads and allowances in print pixels. One photograph.
+- **Sheets** · Verification, layers and buildings. Checked bounds, spreads, blank cells, repeated junctions, the light change at 98 marks and all three vertical bars against the panes. The bars at y323 centre near x598, 618 and 639.
+- **Seen by** · A helper per wing and one on the front, using enlarged crops, grey grids and raw values. I reviewed their readings and measured P and D from individual pixel rows or columns, a three-line median and the strongest change across five neighbouring lines.
+- **Inferred** · The front roof meets the pier near (823,179). The head at x854 starts near y173.5. The foot at x835 reaches y678.5. The pale left strip grades into shade, so a diameter taken between two dark lines would be unsafe. Crop contacts and lost seams are marked.
+- **Needs** · Check the hidden arch tops from another view. B32 could be light through leaves. The three rails are clearer against the doorway at x889 and x901. D11–23 read across the openings at y601, below the fronds. All four jobs of the 19:04 brief are answered. The three buildings in 252 and 253 remain held.
+
 ## 254 · Via Querini, ten piers and the bend
 
 - **What** · [Via Querini](survey/querini-codex.csv) has 101 clear readings, 140 tentative and 42 blank. R covers the curved shops from far to near, K the kerb, L the left block and B the stepped house and the openings behind.

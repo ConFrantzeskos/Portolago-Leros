@@ -1,0 +1,320 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Casa Littoria - left wing and corner,Left crop,True roof corner,,,,,,,L01,can't tell,,,,Outside print.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop,Foot below true corner,,,,,,,L02,can't tell,,,,Outside print.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Upper coping dark lip top,16,40,16,40.5,16,40.5,L03,read,0.0,0.5,1.5,First clear column in print.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Upper coping dark lip bottom,16,46,16,45.5,16,45.5,L04,read,0.0,0.5,1.5,Dark strip to pale fascia.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Lower cornice dark lip top,16,74,16,74.5,16,74.5,L05,read,0.0,0.5,1.5,Pale cornice to dark strip.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Lower cornice dark lip bottom,16,81,16,81,16,81.5,L06,read,0.0,0.5,1.5,Dark strip to fine mouldings.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Storey band underside,16,384,16,385,16,384.5,L07,read,0.0,1.0,1.5,Lower edge of thin dark line.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Plinth top,16,689,16,689.5,16,689,L08,read,0.0,0.5,1.5,Pale wall meets dark base.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left crop at x 16,Wall foot,16,728.5,16,727.5,16,728,L09,read,0.0,1.0,1.5,Base to road close to print margin.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Roof overlap,Rear roof emerges,82,51.5,84,52,83,52,L10,tentative,2.0,0.5,4,Rear roof lost behind wing to left.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Background side,Roof meets print border,226,29,222,30,223,29.5,L11,tentative,4.0,1.0,7,Faint slope runs into pale border.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Side to front turn,Top at print border,378,29,377,29.5,378,29,L12,tentative,1.0,0.5,4,Seam at crop only.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Side to front turn,Coping underside,379,38,379,40,379,39.5,L13,tentative,0.0,2.0,4,Broad shadow under dark rim.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left upper coping,Top at right end,237,100,236.5,102,237,101,L15,tentative,0.5,2.0,4,Short vertical at end of cap.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left upper coping,Dark lip at right end,236,111,237,111.5,237,111,L16,tentative,1.0,0.5,2.5,End of thin dark edge.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left cornice,Right tip top,252,135,252,136,252,135.5,L17,tentative,0.0,1.0,2.5,Pale projection meets dark side wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left cornice,Right tip below,253,144,254,145.5,253,144.5,L18,tentative,1.0,1.5,2.5,Bottom of lip over fine mouldings.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left cornice,Lowest bead at wall,,,,,,,L19,can't tell,,,,Multiple dark courses merge into side wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left wall seam,At upper shutter head y 195,235,195,234,195,234,195,L20,read,1.0,0.0,2.5,Tone break between wings.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left wall seam,At upper shutter base y 327,232.5,327,233,327,232,327,L21,read,1.0,0.0,2.5,Tone break between wings.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left storey band,Right tip top,238,405,237.5,404,238,404,L22,tentative,0.5,1.0,2.5,Small projection above seam.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left storey band,Right tip underside,238,413,237,412,237,413,L23,tentative,1.0,1.0,2.5,Lower dark edge of projection.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left wall seam,At lower head y 520,230,520,230.5,520,230.5,520,L24,tentative,0.5,0.0,2.5,Faint tone break between wings. The shadow varies at the same scale.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left wall seam,At plinth top,229,684.5,229,684,229,684,L25,tentative,0.0,0.5,2.5,Pale face ends at dark base.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left wall seam,Pavement contact,229,714,230,713.5,229,714,L26,tentative,1.0,0.5,4,Road below seam only. Corner fades in base.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Front turn,Upper seam at y 195,377,195,377.5,195,377,195,L27,read,0.5,0.0,2.5,Pale face against shaded side.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Front turn,Seam above pale facing,378,384.5,378.5,385,378,384,L28,tentative,0.5,1.0,2.5,Shaded return above projecting pale facing.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Front turn,Pale seam at y 520,385,520,385.5,520,385.5,520,L30,read,0.5,0.0,2.5,Pale facing against shadow.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Front turn,Pavement contact,384,703.5,383,704,383,704,L32,tentative,1.0,0.5,4,Road below seam only. Corner fades in base.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper arch,Dark crown,102,173,104,173,101.5,173,L34,tentative,2.5,0.0,2.5,High point of dark span has a flat crest.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper arch,Left visible shoulder,85,178,86,177,85,177,L35,tentative,1.0,1.0,4,Curve meets left shutter.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper opening,Dark lower left,78.5,316.5,78.5,317,78,316,L37,read,0.5,1.0,2.5,Thin jamb visible left of shutter.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper opening,Dark lower right,,,,,,,L38,can't tell,,,,Covered by right shutter and shadow.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left shutter,Head left,85,181.5,84,182,85,182.5,L39,tentative,1.0,1.0,2.5,Dark top rail beside pale surround.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left shutter,Head right,117,186.5,117,188,116,187.5,L40,tentative,1.0,1.5,4,Upper rail fades into recess.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left shutter,Bottom left,84,316.5,84.5,317,84,316,L41,read,0.5,1.0,2.5,Foot of outer stile.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Left shutter,Bottom right,114.5,321,114.5,322.5,114,321,L42,tentative,0.5,1.5,4,Inner stile at pale sill.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Right shutter,Head left,149,194.5,150,195,149.5,196,L43,tentative,1.0,1.5,2.5,The arch shoulder fades into the hinge side of the shutter. Cannot separate them.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Right shutter,Head right,175,197.5,175,196.5,175.5,197,L44,read,0.5,1.0,2.5,Outer stile top at wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Right shutter,Bottom left,,,,,,,L45,can't tell,,,,Lower rail fades into black recess.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Right shutter,Bottom right,174,331.5,173,330,173.5,332,L46,tentative,1.0,2.0,4,Outer stile merges with shadow under sill.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Upper left,,,,,,,L47,can't tell,,,,Upper stone edge dissolves in wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Upper right,,,,,,,L48,can't tell,,,,Shutter covers far corner.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Dark lip left,70,326.5,70,326,69.5,326,L49,read,0.5,0.5,2.5,Dark edge just under pale sill.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Dark lip right,171.5,338.5,169,340,171,339,L50,tentative,2.5,1.5,4,Dark edge merges with shutter.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Shadow bottom left,74,335.5,73,335,74,336,L51,tentative,1.0,1.0,4,Bottom of shadow on wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper sill,Shadow bottom right,172,353,171.5,352.5,172,352.5,L52,tentative,0.5,0.5,4,Shadow returns up beside shutter.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower surround,Left head,61,492,61,491,62,491.5,L53,tentative,1.0,1.0,4,Pale trim against mottled wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower surround,Right head,156,495,156,494,156,495.5,L54,tentative,0.0,1.5,4,Pale trim against mottled wall.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower surround,Lowest left lobe,69,542,68,541,68.5,542,L55,tentative,1.0,1.0,4,Lobe tip above dark mark.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower surround,Lowest right lobe,146,544,148,543.5,146,544,L56,tentative,2.0,0.5,4,Lobe tip above small shadow.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower opening,Head left,80.5,517.5,80.25,517.5,80.5,517.5,L57,read,0.25,0.0,1.5,Dark aperture inside pale surround.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower opening,Head right,134,520,134.5,520,134.5,520.5,L58,read,0.5,0.5,1.5,Dark aperture inside pale surround.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower opening,Sill left,77.5,635.5,77.5,635.25,77,635.5,L59,read,0.5,0.25,1.5,Dark aperture against pale sill.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower opening,Sill right,131.5,635.5,131.5,635.75,131.5,635,L60,tentative,0.0,0.75,1.5,The sill edge is clearer just left of this soft corner.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower sill,Lip left,67,649,67,648,67,648.5,L61,tentative,0.0,1.0,2.5,Dark line beneath pale projection. The lip is only a few pixels deep at its end.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower sill,Lip right,149.5,647,149,646.5,149.5,646,L62,tentative,0.5,1.0,2.5,Dark line beneath pale projection. The lip is only a few pixels deep at its end.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower sill,Shadow bottom left,81.5,664,82,664.5,81.5,664,L63,read,0.5,0.5,2.5,Bottom of diagonal cast shadow.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Lower sill,Shadow bottom right,152,662,152,662,151,662,L64,read,1.0,0.0,2.5,Bottom of cast shadow beyond projection.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Front cap,True upper front corner,,,,,,,L65,can't tell,,,,Print cuts through roof.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper surround,Pale crown at x 100,100,155,100,155,100,155.5,L66,tentative,0.0,0.5,4,Weak light boundary above arch.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper surround,Outer right head,160,176,159,177.5,159,177,L67,tentative,1.0,1.5,4,Short pale end over shutter.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper surround,Left lobe foot,74,211.5,73.5,211,74.5,211,L68,tentative,1.0,0.5,4,Pale projection above small shadow.,casa-littoria.jpg
+Casa Littoria - left wing and corner,Upper surround,Right lobe foot,,,,,,,L69,can't tell,,,,Obscured by shutter.,casa-littoria.jpg
+Casa Littoria - main front,Front roof coping,top at print cut,425,29,423,29,424,29.5,A01,tentative,2.0,0.5,5,"Sloping silhouette disappears into the top border. True left end out of print. The side reading at the crop also puts the break near x425, y29.",casa-littoria.jpg
+Casa Littoria - main front,Front roof coping,top at pier,822,179,823,178,824,178.5,A02,tentative,2.0,1.0,2,Low notch against the round pier. At x824 all three vertical checks on the round head give y178.5. One junction at this scale.,casa-littoria.jpg
+Casa Littoria - main front,Front roof coping,lower edge at pier,817,198,814,197,815,197,A03,tentative,3.0,1.0,4,Bottom of dark roof band fades into pier shade.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening outer dark band,head left,413,157,413,156,413.5,156,A04,read,0.5,1.0,2,Outer edge of dark surround. Projecting tabs interrupt it.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening outer dark band,head right,,,,,,,A05,can't tell,,,,Outer band merges with shadow by the pier.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening outer dark band,sill left,413,341,413,343,413,343,A06,tentative,0.0,2.0,3,Lower limit of the dark band beneath the light sill.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening outer dark band,sill right,807,407,808,407,808.5,407.5,A07,tentative,1.5,0.5,3,Faint short end of dark band against pier.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening pale rim,head left,423,165,421,164,421.5,164.5,A08,tentative,2.0,1.0,2,Fine light rim inside the dark surround.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening pale rim,head right,802,275,801,276,802,275.5,A09,tentative,1.0,1.0,3,Pale line disappears into vertical shadow.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening pale rim,sill left,423,330,422,329,421.5,330,A10,read,1.5,1.0,2,Bottom of pale lip above dark band.,casa-littoria.jpg
+Casa Littoria - main front,Large upper opening pale rim,sill right,794,397,794,398,795,398,A11,tentative,1.0,1.0,4,Fading right end of pale lip. Exact junction obscured.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,head left,426,173,425,170,425,170,A12,tentative,1.0,3.0,3,Dark recess begins below pale trim.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,head right,552,215,553,215,553,215.5,A13,tentative,1.0,0.5,3,Light front of first divider emerges from overhead shadow.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,sill left,,,,,,,A14,can't tell,,,,Light backing merges with sill. Left jamb also measured higher.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,sill right,,,,,,,A15,can't tell,,,,Pale front and sill run together. A darker side is visible to the left.,casa-littoria.jpg
+Casa Littoria - main front,Upper middle bay,head left,574,220,573,217,573,218.5,A16,tentative,1.0,3.0,3,Divider meets overhead shadow. Exact contact soft.,casa-littoria.jpg
+Casa Littoria - main front,Upper middle bay,head right,690,252,690,254,690,253,A17,tentative,0.0,2.0,3,Shaded head at second divider.,casa-littoria.jpg
+Casa Littoria - main front,Upper middle bay,sill left,575,352,574,352,574.5,351.5,A18,read,1.0,0.5,2,Light divider at sill above dark band.,casa-littoria.jpg
+Casa Littoria - main front,Upper middle bay,sill right,691,374,690,373,690,373,A19,read,1.0,1.0,2,Right divider meets the pale sill beside the dark recess.,casa-littoria.jpg
+Casa Littoria - main front,Upper right bay,head left,706,256,705,256,705,257,A20,tentative,1.0,1.0,3,Light front of second divider emerges from shade.,casa-littoria.jpg
+Casa Littoria - main front,Upper right bay,head right,799,281,798,279,800,280,A21,tentative,2.0,2.0,4,Dark head above pale right reveal. Side boundaries blend.,casa-littoria.jpg
+Casa Littoria - main front,Upper right bay,sill left,707,377,706.5,377,706.5,376.5,A22,read,0.5,0.5,2,Left divider meets pale lip.,casa-littoria.jpg
+Casa Littoria - main front,Upper right bay,sill right,794,392,797,396,796,395,A23,tentative,3.0,4.0,4,Shadow obscures end of sill at right return.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,top left,427,250,426,249.5,427,249,A24,tentative,1.0,1.0,2,Top of patterned backing behind opening.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,top right,534,274,534,274,534,273.5,A25,tentative,0.0,0.5,2,Pattern ends at darker vertical strip.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,lower right,534,341,535,344,535,343,A26,tentative,1.0,3.0,3,Pale backing meets sill and dark strip.,casa-littoria.jpg
+Casa Littoria - main front,Upper recessed glazing,head left,579,289,579,289.5,579.5,289,A27,tentative,0.5,0.5,2,First light pane begins in shadow.,casa-littoria.jpg
+Casa Littoria - main front,Upper recessed glazing,head right,657,307,656,306.5,656,306,A28,read,1.0,1.0,2,Outside of rightmost visible pane.,casa-littoria.jpg
+Casa Littoria - main front,Upper recessed glazing,lower right,657,364,656,366,656.5,365.5,A29,tentative,1.0,2.0,2,Glazing disappears behind front sill.,casa-littoria.jpg
+Casa Littoria - main front,Upper right recessed panel,top left,708,319,708,318,707.5,318.5,A30,tentative,0.5,1.0,2,Patterned strip behind divider.,casa-littoria.jpg
+Casa Littoria - main front,Upper right recessed panel,top right,773,328,773,328,773,329,A31,tentative,0.0,1.0,3,Pattern fades into darker vertical strip.,casa-littoria.jpg
+Casa Littoria - main front,Upper right recessed panel,bottom right,773,370,772.5,369.5,773,369.5,A32,read,0.5,0.5,2,Panel above small light panes.,casa-littoria.jpg
+Casa Littoria - main front,Upper right recessed panel,bottom left,708,359,708,358,708,358,A33,tentative,0.0,1.0,2,Lower edge enters shadow at divider.,casa-littoria.jpg
+Casa Littoria - main front,Broad pale ground surround,outer upper left,385,387,384,385,385,386,A34,tentative,1.0,2.0,4,Soft turn at corner of projecting pale frame. The side reading puts the top a little lower at y388–389. Allow for that softer limit.,casa-littoria.jpg
+Casa Littoria - main front,Broad pale ground surround,outer upper right,717,431,715,430,716,431,A35,tentative,2.0,1.0,3,Pale outer edge against darker wall.,casa-littoria.jpg
+Casa Littoria - main front,Broad pale ground surround,outer lower left,383,685,383.5,685,383,685,A36,read,0.5,0.0,2,"Left edge ends against long pale step. Both readings of this point give x383–383.5, y685–685.5.",casa-littoria.jpg
+Casa Littoria - main front,Broad pale ground surround,outer lower right,719,669,718,666,718.5,666,A37,tentative,1.0,3.0,4,Right edge fades into light plinth above step.,casa-littoria.jpg
+Casa Littoria - main front,Ground surround inside edge,head left,419,442,419,441.5,419,441,A38,read,0.0,1.0,2,Start of shaded narrow left reveal.,casa-littoria.jpg
+Casa Littoria - main front,Ground surround inside edge,head right,697,477,698,476,698.5,476.5,A39,read,1.5,1.0,2,Edge of dark return against pale frame.,casa-littoria.jpg
+Casa Littoria - main front,Ground surround inside edge,base left,415,680,415,680,415,680.5,A40,read,0.0,0.5,2,Lower tip of shadow along left jamb.,casa-littoria.jpg
+Casa Littoria - main front,Ground surround inside edge,base right,698,668,698,667,699,667,A41,tentative,1.0,1.0,3,Right reveal ends above small dark mark.,casa-littoria.jpg
+Casa Littoria - main front,Ground left opening,head left,430,451,429.5,451,429.5,450,A42,tentative,0.5,1.0,2,Top of dark opening inside narrow light jamb.,casa-littoria.jpg
+Casa Littoria - main front,Ground left opening,head right,563,466,563,469,563,469,A43,tentative,0.0,3.0,3,Bright divider emerges below lintel shadow.,casa-littoria.jpg
+Casa Littoria - main front,Ground left opening,sill left,429,657,428.5,657,428.5,657,A44,read,0.5,0.0,2,Dark field against light sill.,casa-littoria.jpg
+Casa Littoria - main front,Ground left opening,sill right,555,654,554,654,555,654.5,A45,read,1.0,0.5,2,Sill ends against shaded return of divider.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle opening,head left,581,470,580.5,468,580,468.5,A46,tentative,1.0,2.0,2,Right edge of central divider enters lit face below lintel.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle opening,head right,,,,,,,A47,can't tell,,,,Side return disappears in shadow overhead. Outer reveal measured separately.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle opening,sill left,581,652,581,652.5,580.5,652.5,A48,read,0.5,0.5,2,Dark field meets low pale sill.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle opening,sill right,682,650,681.5,650,682,650.5,A49,read,0.5,0.5,2,Sill ends at side return.,casa-littoria.jpg
+Casa Littoria - main front,Ground central divider,base left,563,675,562,674,562,673.5,A50,tentative,1.0,1.5,2,Light front near foot of divider.,casa-littoria.jpg
+Casa Littoria - main front,Ground central divider,base right,581,673,581,671,581,672,A51,tentative,0.0,2.0,3,Foot of divider merges with light top step.,casa-littoria.jpg
+Casa Littoria - main front,Ground narrow right opening,head left,744,481,743.5,481,743.5,481,A52,read,0.5,0.0,2,Left jamb meets sloping head.,casa-littoria.jpg
+Casa Littoria - main front,Ground narrow right opening,head right,800,486,798,485,798,485.5,A53,tentative,2.0,1.0,3,Jamb merges with dark vertical shadow.,casa-littoria.jpg
+Casa Littoria - main front,Ground narrow right opening,sill left,745,648,745.5,648,745,647.5,A54,read,0.5,0.5,2,Dark field ends above pale base.,casa-littoria.jpg
+Casa Littoria - main front,Ground narrow right opening,sill right,798,646,798,646.5,798,647,A55,tentative,0.0,1.0,2,Pale base disappears at dark upright.,casa-littoria.jpg
+Casa Littoria - main front,Ground step,top beside narrow opening,801,663,802,661.5,803,661.5,A56,tentative,2.0,1.5,3,Top of pale strip under dark upright.,casa-littoria.jpg
+Casa Littoria - main front,Ground step,foot beside round pier,805,678,805,679,805.5,679.5,A57,tentative,0.5,1.5,3,Riser ends beside darker base.,casa-littoria.jpg
+Casa Littoria - main front,Ground step,foot left end,393,701,394,703,394,702.5,A58,tentative,1.0,2.0,3,Dark vertical edge beside soft lower step. In the side reading the light edge reaches y702.5–703.,casa-littoria.jpg
+Casa Littoria - main front,Ground step,foot by dark mark,690,683,691,683,690.5,683,A59,tentative,1.0,0.0,2,Left edge of small dark mark at bottom of riser.,casa-littoria.jpg
+Casa Littoria - main front,Ground left grille,top left,,,,,,,A60,can't tell,,,,Top fades into shade beside jamb.,casa-littoria.jpg
+Casa Littoria - main front,Ground left grille,top right,534,541,533,541.5,533,541.5,A61,tentative,1.0,0.5,3,Limit of fine pattern against dark backing.,casa-littoria.jpg
+Casa Littoria - main front,Ground left grille,bottom right,,,,,,,A62,can't tell,,,,Pattern dissolves above sill.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle grille,top left,,,,,,,A63,can't tell,,,,Pattern indistinct by divider.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle grille,top right,661,550,660,549,660,549,A64,tentative,1.0,1.0,3,Top of fine pattern against shade.,casa-littoria.jpg
+Casa Littoria - main front,Ground middle grille,bottom right,661,643,661,642.5,660,642,A65,tentative,1.0,1.0,3,Bottom of patterned field above dark strip.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 500,top,500,56,500,56.5,500,57,A66,read,0.0,1.0,2,Silhouette at fixed column.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 500,lower band,500,87,500,85,500,84,A67,tentative,0.0,3.0,3,Lower transition from shaded band to lettering wall.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 620,top,620,102,620,102,620,102.5,A68,read,0.0,0.5,2,Silhouette at fixed column.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 620,lower band,620,128,620,129,620,128.5,A69,tentative,0.0,1.0,3,Lower transition from shaded band to lettering wall.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 770,top,770,159,770,158.5,770,159,A70,read,0.0,0.5,2,Silhouette at fixed column.,casa-littoria.jpg
+Casa Littoria - main front,Front coping at x 770,lower band,770,181,770,182,770,181.5,A71,tentative,0.0,1.0,3,Lower transition from shaded band to lettering wall.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,jamb at y 240,426,240,425.5,240,425.5,240,A72,read,0.5,0.0,2,Light jamb inside dark border.,casa-littoria.jpg
+Casa Littoria - main front,Upper left bay,divider side at y 330,547,330,547.5,330,547.5,330,A73,tentative,0.5,0.0,2,Dark opening against side of divider below patterned backing.,casa-littoria.jpg
+Casa Littoria - main front,Upper first divider,left at y 307,553,307,553,307,553.5,307,A74,tentative,0.5,0.0,2,Pale front changes to shaded side.,casa-littoria.jpg
+Casa Littoria - main front,Upper first divider,right at y 307,574,307,574.5,307,574.5,307,A75,read,0.5,0.0,2,Right edge against middle recess.,casa-littoria.jpg
+Casa Littoria - main front,Upper second divider,left at y 307,690,307,690.5,307,690.5,307,A76,read,0.5,0.0,2,Pale front beside middle recess.,casa-littoria.jpg
+Casa Littoria - main front,Upper second divider,right at y 307,707,307,706,307,706,307,A77,read,1.0,0.0,2,Right edge against right recess.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,first vertical,597,323,598,323,598,323,A78,read,1.0,0.0,2,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,second vertical,618,323,618.5,323,618.5,323,A79,read,0.5,0.0,2,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,third vertical,639,323,638.5,323,639,323,A80,read,0.5,0.0,2,Centre of dark bar. The shaded core spans several pixels at y323. Checked against both light panes.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,upper horizontal left,589,305,589,305.5,589,305.5,A81,read,0.0,0.5,2,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,upper horizontal right,648,319,648,318.5,648,318.5,A82,read,0.0,0.5,2,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,lower horizontal left,589,329,589,332,589,332,A83,tentative,0.0,3.0,3,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Upper glazing bars,lower horizontal right,648,342,648,343,648,343.5,A84,tentative,0.0,1.5,2,Centre of dark bar between light panes at fixed section.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,outer left reveal,417,544,416,544,416.5,544,A85,read,1.0,0.0,2,Pale frame gives way to narrow shaded strip.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,left dark opening starts,429,544,429,544,429.5,544,A86,read,0.5,0.0,2,Dark opening beyond narrow light jamb.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,left dark opening ends,551,544,552,544,551,544,A87,tentative,1.0,0.0,4,Weak shade change before central divider.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,divider front left,563,544,562.5,544,563,544,A88,read,0.5,0.0,2,Lit front begins.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,divider front right,581,544,581,544,581.5,544,A89,read,0.5,0.0,2,Lit front ends.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,middle dark opening ends,681,544,683,544,682,544,A90,tentative,2.0,0.0,3,Dark recess changes to shaded side before pale frame.,casa-littoria.jpg
+Casa Littoria - main front,Ground front at y 544,outer right reveal,698,544,698,544,698,544,A91,read,0.0,0.0,2,Shaded return meets pale surround.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 500,riser top,500,681,500,680,500,680,A92,read,0.0,1.0,2,Below thin pale strip.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 500,riser foot,500,696,500,694.5,500,694,A93,tentative,0.0,2.0,3,Lower tone change meets pale paving.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 635,riser top,635,673,635,674,635,673,A94,read,0.0,1.0,2,Below thin pale strip.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 635,riser foot,635,687,635,686,635,686,A95,tentative,0.0,1.0,3,Lower tone change meets pale paving.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 763,riser top,763,666,763,667,763,667.5,A96,read,0.0,1.5,2,Below thin pale strip.,casa-littoria.jpg
+Casa Littoria - main front,Ground step at x 763,riser foot,763,681,763,681.5,763,681.5,A97,tentative,0.0,0.5,3,Lower tone change meets pale paving.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,lower left,,,,,,,A98,can't tell,,,,The pale field merges into the sill.,casa-littoria.jpg
+Casa Littoria - main front,Upper recessed glazing,lower left,579,352,578.5,352,578,351.5,A99,tentative,1.0,0.5,2,Edge of first pane partly behind the first divider and sill.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,higher band left,427,288,426,287,426.5,287.5,A100,tentative,1.0,1.0,2,Centre of dark band on backing. Its construction is unclear.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,higher band right,533,310,533,309,533.5,310.5,A101,tentative,0.5,1.5,3,Centre of dark band on backing. Its construction is unclear.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,lower band left,427,306,426,307,426.5,307,A102,tentative,1.0,1.0,3,Centre of dark band on backing. Its construction is unclear.,casa-littoria.jpg
+Casa Littoria - main front,Upper left recessed panel,lower band right,533,329,533,328,534,329,A103,tentative,1.0,1.0,4,Centre of dark band on backing. Its construction is unclear.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pole above pier,tip at column 879,879,27.5,879,27.5,879,27.5,P01,read,0.0,0.0,2,Top of dark stroke against sky.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pole above pier,left limit at row 45,877.5,45,877.5,45,877.5,45,P02,read,0.0,0.0,1.5,Narrow dark stroke. Blur limits the width.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pole above pier,right limit at row 45,881.0,45,880.5,45,880.5,45,P03,read,0.5,0.0,1.5,Narrow dark stroke. Blur limits the width.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pole above pier,left limit at row 141,878.5,141,878.5,141,878.5,141,P04,read,0.0,0.0,1.5,Narrow dark stroke. Blur limits the width.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pole above pier,right limit at row 141,882.5,141,882.5,141,882.5,141,P05,read,0.0,0.0,1.5,Narrow dark stroke. Blur limits the width.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Round head,skyline at column 838,838,175.5,838,175.5,838,174.5,P07,read,0.0,1.0,2,Sky above the rounded band.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Round head,skyline at column 854,854,173.5,854,173.5,854,173.5,P08,read,0.0,0.0,2,Near the high part of the curve. No distinct upper rim.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Round head,skyline at column 866,866,175.5,866,175.5,866,176.5,P09,read,0.0,1.0,2,Right slope before the pole.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Round head,right corner,,,,,,,P10,can't tell,,,,Bracket and pole interrupt the end of the top curve.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier beside lettering,left darkening at row 209,814.5,209,814.5,209,814.5,209,P11,tentative,0.0,0.0,3,Possible edge against the pale fascia. The lettering ends here.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier beside lettering,left darkening at row 226,810.5,226,810.5,226,810.5,226,P12,tentative,0.0,0.0,3,Possible edge against the pale fascia. The lettering ends here.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Projection under pole,inner limit at row 226,872.5,226,872.5,226,872.5,226,P13,tentative,0.0,0.0,3,Dark to light beside the upper projection. Body of pier disappears behind it.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Projection under pole,outside at row 226,885.5,226,885.5,226,885.5,226,P14,tentative,0.0,0.0,2,Very faint light rectangle against sky.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Projection under pole,outside at row 250,884.5,250,884.5,250,885.5,250,P15,read,1.0,0.0,2,Dark lower end against sky.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Projection under pole,top of dark end at column 882,882,242.5,882,242.5,882,243.5,P16,read,0.0,1.0,2,Change from pale to dark inside the projection.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Projection under pole,underside at column 882,882,256.5,882,256.5,882,256.5,P17,read,0.0,0.0,2,Dark lower end against sky.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier above right wing,right limit at row 270,875.5,270,875.5,270,875.5,270,P18,read,0.0,0.0,2,Clear against sky below the projection.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier above right wing,right limit at row 302,873.5,302,873.5,302,872.5,302,P19,tentative,1.0,0.0,3,Small dark marks higher up interrupt this edge.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier by upper opening,right limit at row 365,877.5,365,877.5,365,877.5,365,P21,read,0.0,0.0,2,Pale side against the dark upper opening.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier by balcony,right at rails,,,,,,,P22,can't tell,,,,Rails and the pale outer strip merge. No continuous edge.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier below balcony,right limit at row 480,879.5,480,879.5,480,879.5,480,P23,tentative,0.0,0.0,2,Pale side against a short dark band near the balcony.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier by lower opening,right limit at row 550,880.5,550,881.5,550,880.5,550,P24,read,1.0,0.0,2,Pale side against deep shade.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier by lower opening,right limit at row 565,880.5,565,881.5,565,880.5,565,P25,read,1.0,0.0,2,Pale side against deep shade.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier by lower opening,right limit at row 625,881.5,625,882.5,625,881.5,625,P26,read,1.0,0.0,2,Last clear contrast above the court.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Pier near base,right at court,,,,,,,P27,can't tell,,,,The pale edge merges with paving just below the shaded opening.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by upper opening,light strip begins at row 305,807.5,305,807.5,305,807.5,305,P28,tentative,0.0,0.0,2,Right side of the narrow dark line. The trim may cover the left side of the pier.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by upper opening,light strip begins at row 366,808.5,366,807.5,366,807.5,366,P29,tentative,1.0,0.0,2,Right side of the narrow dark line. The trim may cover the left side of the pier.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction below upper sill,light strip begins at row 421,801.5,421,801.5,421,801.5,421,P30,tentative,0.0,0.0,2,Right side of the dark joint. Material boundary unclear.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by lower opening,light strip begins at row 502,802.5,502,802.5,502,802.5,502,P31,tentative,0.0,0.0,2,From dark recess to pale strip. No separate seam for the pier.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by lower opening,light strip begins at row 565,802.5,565,802.5,565,802.5,565,P32,read,0.0,0.0,2,Pale side against the deep opening.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by lower opening,light strip begins at row 625,803.5,625,803.5,625,803.5,625,P33,read,0.0,0.0,2,Pale side against the deep opening.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Junction by step,light strip begins at row 658,805.0,658,805.5,658,804.5,658,P34,tentative,1.0,0.0,2,Right of the black vertical mark at the last step.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Round shaft,true left tangent,,,,,,,P35,can't tell,,,,The pale side grades into dark shade. No sharp line separating the round surface from the flat return.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Rim above base,upper limit of light strip at column 873,873,659.5,873,659.5,873,659.5,P36,tentative,0.0,0.0,2,Short pale mark at right. Curve lost in shade at centre.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Rim above base,lower limit of light strip at column 873,873,663.0,873,663.5,873,663.5,P37,tentative,0.0,0.5,2,Possible base moulding or joint.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Rim above base,middle,,,,,,,P38,can't tell,,,,The strip fades before the dark centre.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base below step,left limit at row 666,806.5,666,806.5,666,806.5,666,P39,tentative,0.0,0.0,2,Darkening from pale step into low band.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base below step,left limit at row 675,805.5,675,806.5,675,806.5,675,P40,tentative,1.0,0.0,2,Step and base tones run together below.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base by paving,right limit at row 670,877.5,670,878.5,670,874.5,670,P41,tentative,4.0,0.0,4,Spread over several pixels and two changes.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base by paving,right limit at row 675,875.0,675,877.5,675,874.5,675,P42,tentative,3.0,0.0,4,Spread over several pixels. Paving is close in tone.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base,lower edge at column 810,810,678.5,810,679.5,810,678.5,P43,tentative,0.0,1.0,2,Low contrast at left. Shadow of step may be included.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base,lower edge at column 820,820,678.5,820,679.5,820,678.5,P44,tentative,0.0,1.0,2,Shadow of step may be included.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base,lower edge at column 835,835,678.5,835,678.5,835,678.5,P45,read,0.0,0.0,2,Dark band against pale pavement. Any contact shadow is included.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base,lower edge at column 855,855,678.0,855,678.5,855,677.5,P46,read,0.0,1.0,2,Dark band against pale pavement. Any contact shadow is included.,casa-littoria.jpg
+Casa Littoria - round pier and pole,Base,lower edge at column 873,873,677.5,873,677.5,873,677.5,P47,read,0.0,0.0,2,Dark band against pale pavement. Any contact shadow is included.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony upper rail,top at column 889,889,409.0,889,409.5,889,408.5,D01,read,0.0,1.0,2,"Against doorway, clear of the upright and palm.",casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony middle rail,top at column 889,889,423.5,889,423.5,889,423.5,D02,read,0.0,0.0,2,Bright bar against doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony lower rail,top at column 889,889,437.5,889,436.5,889,436.5,D03,read,0.0,1.0,2,Bright bar against doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony front,top at column 889,889,451.5,889,451.5,889,451.5,D04,read,0.0,0.0,2,Pale slab against doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony front,underside at column 889,889,457.0,889,456.5,889,456.5,D05,read,0.0,0.5,2,Dark soffit below slab.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony upper rail,top at column 901,901,411.5,901,411.5,901,411.5,D06,read,0.0,0.0,2,Bright bar near end of doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony middle rail,top at column 901,901,425.5,901,425.5,901,425.5,D07,read,0.0,0.0,2,Bright bar near end of doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony lower rail,top at column 901,901,440.0,901,439.5,901,439.5,D08,read,0.0,0.5,2,Bright bar near end of doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony front,top at column 901,901,453.0,901,452.5,901,452.5,D09,read,0.0,0.5,2,Pale slab against doorway.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony front,underside at column 901,901,458.5,901,458.5,901,458.5,D10,read,0.0,0.0,2,Dark soffit below slab.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,left jamb at row 601,927.0,601,926.5,601,926.5,601,D11,read,0.5,0.0,2,Dark edge against pale wall.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,right jamb at row 601,936.0,601,936.5,601,935.5,601,D12,read,1.0,0.0,2,Dark edge against pale wall.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First bay right of trunk,right jamb at row 601,1010.5,601,1010.5,601,1010.5,601,D13,read,0.0,0.0,2,Recess to light support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,left jamb at row 601,1018.5,601,1018.5,601,1018.5,601,D14,read,0.0,0.0,2,Light support to recess.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,right jamb at row 601,1044.0,601,1044.5,601,1044.5,601,D15,read,0.5,0.0,2,Recess to light support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,left jamb at row 601,1051.5,601,1051.5,601,1051.5,601,D16,read,0.0,0.0,2,Light support to recess.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,right jamb at row 601,1074.5,601,1075.5,601,1075.5,601,D17,read,1.0,0.0,2,Recess to light support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,left jamb at row 601,1082.0,601,1081.5,601,1081.5,601,D18,read,0.5,0.0,2,Light support to recess.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,right jamb at row 601,1103.0,601,1102.5,601,1103.5,601,D19,tentative,1.0,0.0,3,Grey edge. Possibly the inside reveal.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,left jamb at row 601,1128.0,601,1127.5,601,1128.5,601,D20,read,1.0,0.0,2,Softer grey turn before dark opening.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,right jamb at row 601,1202.0,601,1201.5,601,1201.5,601,D21,read,0.5,0.0,2,Opening to wide support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,left jamb at row 601,1219.0,601,1219.5,601,1219.5,601,D22,read,0.5,0.0,2,Wide support to opening.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,last visible light change at row 601,1273.0,601,1273.5,601,1273.5,601,D23,tentative,0.5,0.0,2,Outer silhouette. No separate jamb resolved.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,head at column 1147,1147,563.5,1147,563.5,1147,563.5,D24,read,0.0,0.0,2,Clear of right jamb.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,head at column 1198,1198,562.5,1198,562.5,1198,562.5,D25,read,0.0,0.0,2,Inside soft upper right corner.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,head at column 1225,1225,560.5,1225,560.5,1225,561.5,D26,read,0.0,1.0,2,Inside soft upper left corner.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony wing coping,left visible top,877.5,313.5,877.5,313,877,313,B01,tentative,0.5,0.5,1.5,Pier hides start. At y315 the pale edge of the pier gives way to this dark roof near x876.5. One contact.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony wing coping,right top tip,922,326,922,326.5,922.5,327,B02,read,0.5,1.0,1.5,Short lip over wall.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony wing coping,underside over right wall,918,330.5,918.5,330,918.5,331,B03,tentative,0.5,1.0,2,Dark lip above broad shadow.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony wing wall,right end of shadow,917.5,341.5,917,341,917.5,341.5,B04,tentative,0.5,0.5,2,Edge fades below.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony wing wall,right foot,,,,,,,B05,can't tell,,,,Palm and balcony hide continuation.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony doorway,left visible head,878,358.5,877.5,358,877,358,B06,tentative,1.0,0.5,1.5,Near pier limits view.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony doorway,right head,904,364.5,904,365,904.5,365,B07,read,0.5,0.5,1.5,Dark opening.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony doorway,left jamb at row 397,878.5,397,878,397,878,397,B08,tentative,0.5,0.0,1.5,Near pier.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony doorway,right jamb at row 397,904.5,397,904.5,397,904,397,B09,read,0.5,0.0,1,Above rails.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony doorway,threshold,,,,,,,B10,can't tell,,,,Guard and foliage overlap.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,upper bar top at column 880,880,409,880,407.5,880,408,B11,tentative,0.0,1.5,2.5,Soft beside the upright. See the upper edges against the doorway at x889 and x901.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,upper bar top at column 936,936,419,936,417.5,936,418,B12,tentative,0.0,1.5,2,Last pale stretch in palm.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,middle bar centre at column 880,880,423,880,423,880,422.5,B13,tentative,0.0,0.5,2.5,Soft beside the upright. See the upper edges against the doorway at x889 and x901.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,middle bar centre at column 939,939,434,939,434.5,939,435,B14,tentative,0.0,1.0,2,Merges with leaves.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,lower bar centre at column 880,880,438,880,437.5,880,438,B15,tentative,0.0,0.5,1.5,Soft beside the upright. See the upper edges against the doorway at x889 and x901.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony rail,lower bar centre at column 936,936,448,936,445.5,936,446,B16,tentative,0.0,2.5,2.5,Near end post.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony slab,top at column 880,880,452,880,450,880,450.5,B17,tentative,0.0,2.0,2,White fascia.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony slab,underside at column 880,880,457,880,456,880,456.5,B18,read,0.0,1.0,1.5,Above grey soffit.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony slab,right visible tip top,954,465,955,465,955,465.5,B19,tentative,1.0,0.5,2,Pale lip on leaves.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony slab,right visible tip underside,954,468,955,467.5,955.5,467.5,B20,tentative,1.5,0.5,2,Soft.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Balcony slab,back of soffit at column 892,892,476,892,473.5,892,474.5,B21,tentative,0.0,2.5,2.5,Dark limit may include a leaf.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Below balcony,opening head,,,,,,,B22,can't tell,,,,Lost in leaves and soffit.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Below balcony,left visible foot,883,635,882,635,882.5,635,B23,read,1.0,0.0,1.5,Shadow beside pier.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Below balcony,right visible foot,913,635,912,634.5,912.5,634.5,B24,tentative,1.0,0.5,2,Step intervenes.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Below balcony,right jamb at step top,915.5,629,916,627.5,916.5,628,B25,tentative,1.0,1.5,2,Pale base projects left.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,left head,927,559.5,926,559,926.5,559.5,B26,read,1.0,0.5,1.5,First clear head.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,right head,936.5,560,935.5,559.5,936,560,B27,read,1.0,0.5,1.5,Dark slot.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,left visible foot,932,633,930.5,632.5,931,632.5,B28,tentative,1.5,0.5,2,Pale base masks jamb.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Narrow opening below balcony,right foot,937,633,937,632.5,937.5,632.5,B29,read,0.5,0.5,1.5,Meets light paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Bay behind palm,left visible head,944.5,560,942.5,560,943.5,561,B30,tentative,2.0,1.0,2,Leaf shadow above.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Bay behind palm,left foot,947,631,948,630.5,948.5,631,B31,tentative,1.5,0.5,2,Pale base.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Pale patch in bay,top of rounded light,966,579,966,578.5,966.5,579,B32,tentative,0.5,0.5,2,Could be a gap between leaves.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Pale patch in bay,arch springings,,,,,,,B33,can't tell,,,,No secure jambs.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Bay behind palm,right jamb,,,,,,,B34,can't tell,,,,Trunk and leaves.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First bay right of trunk,left jamb,,,,,,,B35,can't tell,,,,Trunk and leaves.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First bay right of trunk,right head,1011,563,1010.5,562.5,1011,562.5,B36,read,0.5,0.5,1.5,Top visible by support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First bay right of trunk,right foot,1012,630,1011.5,629,1012,629,B37,read,0.5,1.0,1.5,Above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,left head,1019,563,1018,561.5,1018.5,562,B38,read,1.0,1.5,1.5,Dark recess.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,right head,,,,,,,B39,can't tell,,,,Frond crosses corner.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,left foot,1022,628,1021.5,628,1021.5,628,B40,read,0.5,0.0,1.5,Above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Second bay right of trunk,right foot,1046,628,1045,627.5,1045,627.5,B41,tentative,1.0,0.5,1.5,Above paving. Soft corner. See the clearer fixed sections in D.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,left head,,,,,,,B42,can't tell,,,,Frond.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,right head,,,,,,,B43,can't tell,,,,Frond.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,left foot,1054,627,1054,626.5,1054.5,626.5,B44,tentative,0.5,0.5,1.5,Above paving. Soft corner. See the clearer fixed sections in D.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Third bay right of trunk,right foot,1077,627,1076,626,1076,626,B45,tentative,1.0,1.0,1.5,Above paving. Soft corner. See the clearer fixed sections in D.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,left head,1083,565,1081.5,563,1082,563.5,B46,tentative,1.5,2.0,2,Shadow on band.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,right head,1104,567,1103,565.5,1103.5,566,B47,tentative,1.0,1.5,2,Soft return.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,left foot,1085,626,1084.5,625.5,1085,625.5,B48,read,0.5,0.5,1.5,Above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Fourth bay right of trunk,right visible foot,,,,,,,B49,can't tell,,,,Shadow spreads across paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Short wing coping,top above vertical seam,1107,453,1107,450,1106,450.5,B50,tentative,1.0,3.0,3,Near right turn.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Short wing coping,right top tip,1131,454.5,1132,454,1131,453.5,B51,tentative,1.0,1.0,2,Meets taller block.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Short wing coping,right underside,1132,458,1132,458,1133,458.5,B52,tentative,1.0,0.5,2,Broad shadow.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Recess around upper openings,top right corner,1102,478,1100,477,1100,478,B53,tentative,2.0,1.0,2,Thin darker line turns down.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Upper openings behind palm,heads and sills under crown,,,,,,,B54,can't tell,,,,No separable edges.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Upper slot beside frond,left head,1087,500,1086.5,499.5,1087,499.5,B55,tentative,0.5,0.5,2,Frond covers lower part.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Upper slot beside frond,right head,1095,500,1094,499.5,1094,500,B56,read,1.0,0.5,1.5,Light jamb.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Upper slot beside frond,sill,,,,,,,B57,can't tell,,,,Palm intervenes.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Last upper slot,left head,1118.5,503,1117.5,502,1118,502,B58,tentative,1.0,1.0,2,Rounded dark top.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Last upper slot,right head,1126,502,1125,501.5,1125.5,502,B59,tentative,1.0,0.5,2,Soft crown.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Last upper slot,left sill,1119,544,1118,543.5,1118,543,B60,read,1.0,1.0,1.5,Over ledge.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Last upper slot,right sill,1127.5,544,1127,543.5,1127,543,B61,read,0.5,1.0,1.5,Over ledge.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Short wing,ledge top at vertical seam,1110,548,1110,546.5,1110,547,B62,read,0.0,1.5,1.5,Bright edge.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Short wing,lower end of vertical seam,1111,623,1110,618,1110,620,B63,tentative,1.0,5.0,5,Ground shadow covers exact foot.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing coping,first visible top,1063,440,1064,439,1061,439.5,B64,tentative,3.0,1.0,4,Appears from behind lower roof.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing coping,outer top corner,1270,429,1270,428.5,1269.5,428.5,B65,read,0.5,0.5,1.5,At sky.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing coping,outer underside,1271,450,1270,449.5,1270,449,B66,read,1.0,1.0,1.5,End of dark fascia.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing,ledge top right end,1271,543,1272,542.5,1273,542,B67,tentative,2.0,1.0,2,Narrow bright strip. See B72 for the upper edge of that stripe.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing,outer visible foot,1274,627,1274,626.5,1274,626.5,B68,tentative,0.0,0.5,1.5,Dark edge at paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing upper opening,left head,1251,510,1250.5,508.5,1250.5,509,B69,tentative,0.5,1.5,1.5,Dark rectangle. This corner is soft right at the top. The opening is clearer below.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing upper opening,right visible head,1273,509,1271.5,508,1272,509,B70,tentative,1.5,1.0,2,Coincides with silhouette.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing upper opening,left sill,1252,541,1251,540,1251.5,540,B71,read,1.0,1.0,1.5,Just above ledge.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Far wing upper opening,right visible sill,1274,541,1272.5,540,1273,540.5,B72,tentative,1.5,1.0,2,No distinct outer jamb. The sill and B67 meet at a single bright stripe. Do not weight them twice.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,left head,1130,565,1129,563.5,1129,564,B73,tentative,1.0,1.5,2,Rounded transition.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,right head,1202,563,1201,562,1201,562.5,B74,tentative,1.0,1.0,1.5,Before broad support. Soft corner. See the clearer fixed sections in D.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,left foot of jamb,1130,620,1128,621,1128.5,620,B75,tentative,2.0,1.0,2,Light support ends in dark band above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,First broad lower bay,right foot of jamb,1203,620,1202,618,1202.5,619,B76,tentative,1.0,2.0,2,Light support ends in dark band above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,left head,1219,563,1218,561,1218,561.5,B77,tentative,1.0,2.0,2,After broad support.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,right visible head,1273,561,1272,559,1272.5,560,B78,tentative,1.0,2.0,2,Merges with silhouette.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,left foot of jamb,1220,620,1219,619,1219.5,619,B79,tentative,1.0,1.0,2,Light support ends in dark band above paving.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Outer broad lower bay,separate right jamb,,,,,,,B80,can't tell,,,,No distinction from silhouette.,casa-littoria.jpg
+Casa Littoria - balcony and arcade at right,Arches behind palm,individual crowns and springings,,,,,,,B81,can't tell,,,,Foliage cuts across heads. Visible dark limits listed by bay.,casa-littoria.jpg
