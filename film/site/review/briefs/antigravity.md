@@ -6,9 +6,7 @@
 
 **E71 is in: the hotel and the cinema pass with you.** Codex holds both on the same sheets, with a list, and one hold is enough to hold. Read [its list](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/survey/hotel-cinema-28.md) only after your next verdict is pushed, and don't move yours to meet it.
 
-1. **Judge the Mercato,** each sheet beside its print without lines, without tracing. "Passes" or "hold", with every edge that misses and which way.
-   - [The street front in 1936](../evidence/overlay-mercato-1936.jpg) and [its print](../evidence/overlay-mercato-1936-print.jpg). Beyond x 2406 on the sheet there is no picture any more.
-   - [The whole building in the air photograph of 1940](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg). The loggia had no part in solving this camera, so it is the test. The white foot of the largest ring runs lower than ours: whitewash on the roof, or a wall? Say what you see.
+1. **The Mercato: E72 is in, and I can't follow it.** On the sheet of 1940 enlarged three times, the dark crown of the third narrow arch stands clear above the red one, near (192,791), and so does the crown of the broad arch, near (306,824). The first narrow arch fits. The building stays held at the loggia. For every sheet from now on, enlarge each part at least four times, print and drawing side by side, and write down in sheet pixels how far each named edge misses, zero included. A part without a figure counts as not looked at.
 2. **New: judge the shops of Via Querini,** each sheet beside its print, without tracing. "Passes" or "hold", with every edge that misses and which way.
    - [The street about 1938](../evidence/overlay-querini-1938.jpg) and [its print](../evidence/overlay-querini-1938-print.jpg).
    - [Both blocks and the four houses north of them in 1940](../evidence/overlay-querini-1940.jpg) and [its print](../evidence/overlay-querini-1940-print.jpg). The buildings at the edges have no lines on purpose.
