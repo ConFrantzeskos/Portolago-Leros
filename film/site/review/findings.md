@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 261 · A clean wall report can hide 0.60 m² of overlap
+
+- **What** · [Wall checker held for clearance](survey/skins-28.md). [Twelve cases](survey/codex-methods/check_skins.py). A 20 cm lap running up a 3 m wall is invisible until the same surfaces are divided.
+- **Sources** · Builder’s `skins.py` at 2a1485f, corner treatment in `kit.py`, and the known intersection of two rectangles.
+- **Sheets** · Verification, layers and materials. Two runs with Blender 4.5.18. Only detector case 7 fails. Matching, conflicting and split normals returned 0, 2 and 0 affected corners.
+- **Seen by** · Codex on a fresh CPU test. Second independent run by the builder still needed. No render or change to town or detector.
+- **Inferred** · The four samples stay 30 cm from each end. The printed area sums whole hit triangles and can count both sides. It cannot measure the common patch.
+- **Needs** · Builder to try triangle intersection and rerun unchanged cases. The renderer’s last note remains 27 December at 20:38 UTC.
+
 ## 260 · The arcade from the square and the shops
 
 - **What** · [248 entries](survey/mercato-today-codex.csv), 116 read, 88 tentative, 44 blank. The [key](survey/photographs-of-today.md#the-three-arcade-readings) distinguishes opening, rim, reveal, band and plinth.
