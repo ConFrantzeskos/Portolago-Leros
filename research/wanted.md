@@ -357,6 +357,13 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Leros-specific Greek songs, dialects, & memoirs:** **Academy of Athens Folklore Centre (ΚΕΕΛ)** and print-only Leros books (**Paraponiaris 2016**, *Τα τετράδια του Λαλή*; **Angelidou 2010**; **Georgiou 1982**) plus full text of **AIAL *Atti 80th* (2023)** (`E0035`) for Tassos Dallaris's full text and Italian family memoirs (Cerenzia, Pusceddu, Moscatelli).
 - **School attendance & inspection rolls (1934–1943):** **GAK Leros** (*Eforeia Scholon* & municipal files) and **GAK Rhodes** (*Sovrintendenza Scolastica*) for exact post-Decree 149 Greek vs Italian enrolment figures on Leros.
 
+### Civilians, 1940 to 1948 (File 20) · 28 December follow-up
+
+[File 20](dossiers/20-civilians-1940-to-1948.md) and [register](dossiers/20-civilians-1940-to-1948.csv). Offline wartime & BMA civilian records needed:
+- **1940–1945 Leros civilian death & war-damage rolls:** **GAK Leros** (civil death & 1943–47 war-damage registers), **Kinivezidou** (*Η πνοή της Λέρου* nos. 111–112), and Ministry of Reconstruction *Δωδεκάνησος* (1947/1950) to replace Wikipedia's unfootnoted `"20 civilians killed"` with primary figures.
+- **Lerian civilian refugees to Turkey/Middle East (1943–44) & Leros Jewish deportees (mid-1944):** **UK National Archives (Kew, WO/FO MERRA refugee files)** for Lerians evacuated via Turkey to Cyprus/Egypt/Palestine, and **Yad Vashem / Jewish Museum of Greece** (Rhodes–Kos deportation lists) for the ~10 Jewish residents recalled on Leros (`E0040`).
+- **British Military Administration (1945–47) & Italian civilian repatriation rolls:** **UK National Archives (Kew, WO 201 / WO 230 BMA Dodecanese)** and **ASDMAE (Rome)** for Leros BMA administrative reports, Arsenal stripping inventories, and exact counts of Italian civilians repatriated in 1940–41 (*Toscana*) and 1945–47.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
