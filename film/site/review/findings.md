@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 272 · Customs house from the water
+
+- **What** · [261 entries](survey/customs-aerials-codex.csv) and [the count](survey/customs-aerials-28.md). 52 read, 150 tentative, 59 blank.
+- **Sources** · KAAF Ciclos K02. K04 stops short of the customs house. Four blanks there. The tiled corner is on the other side of the street.
+- **Sheets** · Verification, layers and buildings. Two upper openings and a lower door secure on the sea side. Four clear lower openings on the street. The total is open.
+- **Seen by** · Four readers on K02. Three checked the absence on K04. Repeated roof corners agree to three pixels. The narrow lip and the broad change of colour are separate.
+- **Inferred** · The tan spot at x4080 may be a fixture. The panel at the loggia and shade behind its left pier do not establish extra bays.
+- **Needs** · A second oblique view showing the feet, palm side and shutters. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 271 · Town hall today, which walls can speak for the old ones
 
 - **What** · [771 entries](survey/town-hall-today-codex.csv), 185 read, 407 tentative, 179 blank. [Parts compared with the two old prints](survey/town-hall-today-28.md).
