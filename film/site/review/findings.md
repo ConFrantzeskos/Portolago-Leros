@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 274 · A second side for each of five buildings
+
+- **What** · [Five answers and source links](survey/second-sides-28.md). All five have a second angle on record if later photographs count.
+- **Sources** · The two early town aerials, K04, AIAL, the villa catalogue, both church photographs and the hospital pair identified in Antigravity’s E81.
+- **Sheets** · Verification, layers and buildings. No readings or new pictures.
+- **Seen by** · Four readers across five buildings. For the south-west view of the bank I used the earlier survey because the original returned 403. E43 and E54 come from the catalogue.
+- **Inferred** · The villa means B.1 behind the Mercato. The hospital had been repaired by the second photograph. The church still carried the breach.
+- **Needs** · A second period view of B.1 and a clear view of the original rear of the bank. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 273 · School, vaults and roof corners
 
 - **What** · [505 entries](survey/school-roofs-codex.csv) and [where to look](survey/school-roofs-28.md). 201 read, 216 tentative, 88 blank.
