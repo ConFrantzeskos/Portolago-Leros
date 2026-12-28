@@ -456,7 +456,10 @@ def card(k, v):
         bad.append(f"{k}: laid over {len(set(v.get('pictures', [])))} photographs. It takes two from different places, or a sentence on why there is only one (`few`)")
     if "inferred" not in v:
         bad.append(f"{k}: no list of the walls that no source shows (`inferred`)")
-    if not [w for w, said in v.get("judged", {}).items() if w != "builder" and said == "passes"]:
+    said = {w: x for w, x in v.get("judged", {}).items() if w != "builder"}
+    if held := sorted(w for w, x in said.items() if x != "passes"):
+        bad.append(f"{k}: held by {' and '.join(held)}" + (", passed by " + " and ".join(sorted(set(said) - set(held))) if set(said) - set(held) else ""))
+    elif not said:
         bad.append(f"{k}: nobody but its maker has passed it")
     return bad
 
@@ -625,7 +628,7 @@ def prove():
         # A shell's card
         whole = dict(searched="the archive's index, the restorers' papers and the photographs of today", pictures=["one", "two"], inferred=[], judged=dict(other="passes"))
         for name, change, want in (("a shell with its card", {}, 0), ("a shell on one photograph", dict(pictures=["one", "one"]), 1), ("the same, and why", dict(pictures=["one"], few="only one photograph of it is known to us"), 0),
-                                   ("a shell nobody searched for", dict(searched="yes"), 1), ("a shell passed by its maker", dict(judged=dict(builder="passes")), 1), ("a shell held by its judge", dict(judged=dict(other="hold")), 1)):
+                                   ("a shell nobody searched for", dict(searched="yes"), 1), ("a shell passed by its maker", dict(judged=dict(builder="passes")), 1), ("a shell held by its judge", dict(judged=dict(other="hold")), 1), ("a shell that one judge passes and the other holds", dict(judged=dict(other="passes", third="hold")), 1), ("a shell that both judges pass", dict(judged=dict(other="passes", third="passes")), 0)):
             turned[name] = bool(card("h", {**whole, **change})) == bool(want)
         for name, points, want in (("a true curve", curve, 0), ("a curve made of straight pieces", chords, 1)):
             turned[name] = bool(facets(points)) == bool(want)

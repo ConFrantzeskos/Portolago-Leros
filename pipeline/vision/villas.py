@@ -223,6 +223,8 @@ class Put:
         t.v += [(self.x + x * c - y * s, self.y + x * s + y * c, self.z + z) for x, y, z in self.b.v]
         t.f += [tuple(i + n for i in f) for f in self.b.f]
         t.m += [t.slot(self.b.slots[m]) for m in self.b.m]
+        t.part += [p + t.parts if p >= 0 else -1 for p in self.b.part]
+        t.parts += self.b.parts
 
 
 def geranium(green, rnd, x, y, top, r):

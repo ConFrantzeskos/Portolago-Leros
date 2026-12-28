@@ -5,6 +5,7 @@ side on your right. Positions on a wall are (s, z, d): distance along the path,
 height, and distance out from the face. Negative d goes into the wall.
 """
 
+from functools import wraps
 from math import atan2, cos, degrees, hypot, pi, radians, sin, tan
 import random
 
@@ -13,6 +14,7 @@ import numpy as np
 import bpy
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
+import shapely
 from shapely import GEOSException, constrained_delaunay_triangles
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
@@ -280,9 +282,138 @@ def finish(ob, smooth=32):
     return ob
 
 
+PROUD = 0.0008      # how far one of two faces that lie in one another is moved
+laid_down = {}      # collection: {object: its mesh, and the flat faces it has}
+
+
+def apart(collection, v, f, part):
+    """Two parts drawn at exactly one height or in one plane lie in one another, and the renderer draws the place black. The smaller part then stands
+    a hair proud of the larger. v, f: the points and faces of a Body; part: the primitive that each face came from.
+    Returns the points, moved, and the flat faces for the bodies that come after."""
+    given, v, total = v, np.array(v, float), np.array([len(q) for q in f])
+    corner, start = np.concatenate([np.asarray(q, int) for q in f]), np.cumsum(total) - total
+    after = np.arange(len(corner)) + 1
+    after[start + total - 1] = start
+    face, part = np.repeat(np.arange(len(f)), total), np.array(part, int)
+    if (part < 0).any():                                                # faces drawn one by one: those that touch are one part
+        on, label = part[face] < 0, np.arange(len(f))
+        spot = np.unique(np.round(v[corner[on]] / 2e-5).astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+        while True:
+            low = np.full(spot.max() + 1, len(f))
+            np.minimum.at(low, spot, label[face[on]])
+            new = label.copy()
+            np.minimum.at(new, face[on], low[spot])
+            if (new == label).all():
+                break
+            label = new
+        part = np.where(part < 0, part.max() + 1 + label, part)
+    if collection.name not in laid_down:
+        for old in list(laid_down)[:-2]:                                # the last three groups are enough, and a whole town would fill the memory
+            del laid_down[old]
+    known = laid_down.setdefault(collection.name, {})
+    for other in list(known):
+        ob = bpy.data.objects.get(other)
+        if not ob or not ob.data or ob.data.as_pointer() != known[other][0]:
+            del known[other]
+    known = [q for _, faces in known.values() for q in faces]
+    belongs = np.argsort(part[face], kind="stable")
+    moved = False
+    for phase in (0.3183, 0.8183, 0.0683, None):                        # two faces in one plane may fall to either side of a round figure, so three times
+        own = v[corner] - np.repeat(v[corner[start]], total, 0)
+        way = np.add.reduceat(np.cross(own, own[after]), start) / 2
+        size = np.linalg.norm(way, axis=1)
+        way /= np.maximum(size, 1e-12)[:, None]
+        whole_size, keep = np.bincount(part, size), np.flatnonzero(size > 2e-4)
+        here = [(way[i], v[corner[start[i]:start[i] + total[i]]], int(part[i]), whole_size[part[i]]) for i in keep]
+        if phase is None:
+            break
+        for p, planes in parted(here, known, phase).items():
+            lo, hi = np.searchsorted(part[face][belongs], (p, p + 1))
+            q = np.unique(corner[belongs[lo:hi]])
+            old = v[q].copy()
+            for w, at, k in planes:
+                v[q[abs((old - at) @ w) < 1e-4]] += w * (k * PROUD)
+                moved = True
+    return [tuple(p) for p in v.tolist()] if moved else given, here
+
+
+def parted(here, known, phase):
+    """One pass of apart: for each part, the planes in which it has to move and by how many steps."""
+    every, mine = here + known, len(here)
+    if len(every) < 2:
+        return {}
+    way, at = np.array([q[0] for q in every]), np.array([q[1][0] for q in every])
+    key = np.concatenate([np.floor(way / 2e-3 + phase), np.floor((way * at).sum(1)[:, None] / 2e-4 + phase)], 1).astype(np.int64)
+    order, who = np.lexsort(key.T), np.array([q[2] if i < mine else -1 - i for i, q in enumerate(every)])
+    first = np.concatenate([[0], np.flatnonzero((key[order][1:] != key[order][:-1]).any(1)) + 1, [len(order)]])
+    moves = {}
+    for g in np.flatnonzero(np.diff(first) > 1):
+        group = order[first[g]:first[g + 1]]
+        ids = who[group]
+        if len(group) < 2 or group.min() >= mine or (ids == ids[0]).all():
+            continue
+        w = way[max(group, key=lambda i: np.ptp(every[i][1], 0).max())]                     # the widest face gives the truest direction
+        a = np.cross(w, (0, 0, 1) if abs(w[2]) < 0.9 else (1, 0, 0))
+        a /= np.linalg.norm(a)
+        flat = [np.stack([every[i][1] @ a, every[i][1] @ np.cross(w, a)], 1) for i in group]
+        low, high = np.array([q.min(0) for q in flat]), np.array([q.max(0) for q in flat])
+        x = int(np.argmin((high - low).sum(0) / np.maximum(np.ptp(low, 0), 1e-3)))
+        by = np.argsort(low[:, x], kind="stable")
+        last = np.searchsorted(low[by, x], high[by, x] - 5e-4)
+        meets = {}
+        for k, i in enumerate(by):
+            j = by[k + 1:last[k]]
+            j = j[(ids[j] != ids[i]) & ((group[j] < mine) | (group[i] < mine)) & (low[j, 1 - x] < high[i, 1 - x] - 5e-4) & (high[j, 1 - x] > low[i, 1 - x] + 5e-4)]
+            if not len(j):
+                continue
+            q = shapely.make_valid(np.array([Polygon(flat[n]) for n in (i, *j)], object))
+            for n in j[shapely.area(shapely.intersection(q[0], q[1:])) > 2e-5]:
+                meets.setdefault(ids[i], set()).add(ids[n])
+                meets.setdefault(ids[n], set()).add(ids[i])
+        if not meets:
+            continue
+        big, done = {p: every[i][3] for p, i in zip(ids, group)}, {p: 0 for p in meets if p < 0}
+        for p in sorted((p for p in meets if p >= 0), key=lambda p: -big[p]):
+            taken = [q for q in meets[p] if q in done]
+            up = sum(1 if big[p] <= big[q] else -1 for q in taken) >= 0
+            used = {done[q] for q in taken}
+            done[p] = next(k for k in sorted(range(-9, 10), key=lambda k: (abs(k), k < 0 if up else k > 0)) if k not in used or abs(k) == 9)
+            if done[p]:
+                moves.setdefault(p, []).append((w, at[group[0]], done[p]))
+    return moves
+
+
+def turned_whole(mesh, way):
+    """The numbers of the slivers that lie face down on the wall they belong to."""
+    n, m = len(mesh.loops), len(mesh.polygons)
+    edge, total, area = np.empty(n, int), np.empty(m, int), np.empty(m)
+    mesh.loops.foreach_get("edge_index", edge)
+    mesh.polygons.foreach_get("loop_total", total)
+    mesh.polygons.foreach_get("area", area)
+    made = mesh.attributes.get("rounded")
+    soft = np.zeros(m, int)
+    if made:
+        made.data.foreach_get("value", soft)
+    face, by = np.repeat(np.arange(m), total), np.argsort(edge, kind="stable")
+    uses = np.bincount(edge, minlength=len(mesh.edges))
+    first = (np.cumsum(uses) - uses)[uses == 2]
+    f, g = face[by[first]], face[by[first + 1]]
+    f, g = np.where(area[f] < area[g], f, g), np.where(area[f] < area[g], g, f)
+    long = np.empty(len(mesh.edges) * 2, int)
+    mesh.edges.foreach_get("vertices", long)
+    co = np.empty(len(mesh.vertices) * 3)
+    mesh.vertices.foreach_get("co", co)
+    co, long = co.reshape(-1, 3), long.reshape(-1, 2)
+    long = np.linalg.norm(co[long[:, 0]] - co[long[:, 1]], axis=1)[uses == 2]
+    down = ((way[f] * way[g]).sum(1) < -0.98) & (area[f] < 0.01 * long) & (area[f] < 0.1 * area[g]) & (soft[f] == 0) & (soft[g] == 0)
+    return np.unique(f[down])
+
+
 def unfold(mesh):
     """Cut a flat area afresh where its faces have run over one another. The hidden joints between the faces of one wall take part in the rounding of its
     edges, and their ends can be drawn a few millimetres past one another. Blender then draws a triangle turned over: black, or across a window.
+    A sliver of the wall
+    can also be turned over whole, and then it lends its backward light to the wide faces beside it.
     The area is taken by its own outline, openings and all, without the joints."""
     mesh.calc_loop_triangles()
     n, m = len(mesh.loop_triangles), len(mesh.polygons)
@@ -294,6 +425,8 @@ def unfold(mesh):
     mesh.loop_triangles.foreach_get("polygon_index", of)
     mesh.polygons.foreach_get("normal", way)
     co, tri, way = co.reshape(-1, 3), tri.reshape(-1, 3), way.reshape(-1, 3)
+    back = turned_whole(mesh, way)
+    way[back] *= -1
     over = (np.cross(co[tri[:, 1]] - co[tri[:, 0]], co[tri[:, 2]] - co[tri[:, 0]]) * way[of]).sum(1) / 2
     turned = over < -1e-7
     if not turned.any():
@@ -303,13 +436,15 @@ def unfold(mesh):
     bm.from_mesh(mesh)
     bm.faces.ensure_lookup_table()
     narrow = bm.faces.layers.int.get("rounded")
+    back = {bm.faces[int(i)] for i in back}
+    facing = lambda f: -f.normal if f in back else f.normal
     numbers = [bm.loops.layers.float.values(), bm.loops.layers.int.values()]
     fields = [k for kind in ("float_vector", "float_color", "color") for k in getattr(bm.loops.layers, kind).values()]
     maps, numbers = bm.loops.layers.uv.values(), [k for q in numbers for k in q]
 
     def same(e, f, g):
         """Is this edge only a joint in one flat area, with the stones laid alike on both sides?"""
-        if (narrow and (f[narrow] or g[narrow])) or f.material_index != g.material_index or f.normal.dot(g.normal) < 1 - 2e-6:
+        if (narrow and (f[narrow] or g[narrow])) or f.material_index != g.material_index or facing(f).dot(facing(g)) < (0.98 if f in back or g in back else 1 - 2e-6):
             return False
         for v in e.verts:
             a, b = (next(q for q in h.loops if q.vert == v) for h in (f, g))
@@ -335,7 +470,8 @@ def unfold(mesh):
         rim = [e for f in area for e in f.edges if sum(g in area for g in e.link_faces) == 1]
         if len(rim) < 3:
             continue
-        turn, o = first.normal.to_track_quat("Z", "Y").inverted(), first.verts[0].co.copy()
+        wide = max(area, key=lambda f: f.calc_area())
+        turn, o = facing(wide).to_track_quat("Z", "Y").inverted(), wide.verts[0].co.copy()
         verts = list({v: 0 for e in rim for v in e.verts})
         at = {v: k for k, v in enumerate(verts)}
         flat = [(turn @ (v.co - o)).to_2d() for v in verts]
@@ -353,7 +489,7 @@ def unfold(mesh):
         if off > 1e-3 + 1e-3 * size + 4 * sum(over.get(f, 0.0) for f in area):      # never lose a piece of wall for the sake of a speck
             worst = max(worst, off)
             continue
-        source, up = {}, first.normal.copy()
+        source, up = {}, facing(wide).copy()
         for f in area:
             for q in f.loops:
                 source.setdefault(q.vert, q)
@@ -417,6 +553,7 @@ def light(mesh, smooth=32):
     first = np.cumsum(uses) - uses
     pairs = np.flatnonzero(uses == 2)
     p, q = by[first[pairs]], by[first[pairs] + 1]
+    sides, busy = (p, q), uses > 2
     kink = mesh.attributes.get("kink")
     kink = read(kink.data, "value", len(mesh.edges), np.int32)[pairs] > 0 if kink else np.zeros(len(pairs), bool)
     ok = ~new[face[p]] & ~new[face[q]] & ~kink & ((way[face[p]] * way[face[q]]).sum(1) > cos(radians(smooth))) & (corner[p] != corner[q])
@@ -436,6 +573,9 @@ def light(mesh, smooth=32):
     u, v = co[corner[after]] - co[corner], co[corner[back]] - co[corner]
     size = np.linalg.norm(u, axis=1) * np.linalg.norm(v, axis=1)
     wide = np.where(size > 1e-10, np.arccos(np.clip((u * v).sum(1) / np.maximum(size, 1e-10), -1, 1)), 0.0)
+    long = np.zeros(n)
+    np.maximum.at(long, face, np.linalg.norm(u, axis=1))
+    wide *= np.clip(read(mesh.polygons, "area", n) / np.maximum(long, 1e-9) / 0.008, 1e-3, 1)[face]      # a sliver has no say in how the wall beside it is lit
     out = np.stack([np.bincount(group, wide * way[face, k], loops) for k in range(3)], 1)[group]
     long = np.linalg.norm(out, axis=1)
     out = np.where(long[:, None] > 1e-6, out / np.maximum(long, 1e-6)[:, None], way[face])
@@ -462,7 +602,44 @@ def light(mesh, smooth=32):
     if "custom_normal" in mesh.attributes:
         mesh.attributes.remove(mesh.attributes["custom_normal"])
     mesh.attributes.new("custom_normal", "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", out.ravel().astype(np.float32))
+
+    # The renderer keeps one light to a point and parts the points only along edges marked sharp. So every edge across which the light changes is marked.
+    p, q = sides
+    even = (corner[p] != corner[q]) & ((out[p] * out[after[q]]).sum(1) > 1 - 1e-5) & ((out[after[p]] * out[q]).sum(1) > 1 - 1e-5)
+    sharp = mesh.attributes.get("sharp_edge") or mesh.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+    mark = read(sharp.data, "value", len(mesh.edges), bool)
+    mark[pairs[~even]] = True
+    mark[busy] = True
+    sharp.data.foreach_set("value", mark)
+
+    # Where a point still serves two lights, at a speck of a face in a corner, the widest face there decides.
+    trial = mesh.copy()
+    trial.split_faces()
+    point, area = read(trial.loops, "vertex_index", loops, np.int32), read(mesh.polygons, "area", n)[face]
+    chief = np.empty(len(trial.vertices), np.int64)
+    by = np.argsort(area, kind="stable")
+    chief[point[by]] = by
+    chief = chief[point]
+    lent = (out * out[chief]).sum(1) < 0.98
+    bpy.data.meshes.remove(trial)
+    if lent.any():
+        out[lent] = out[chief[lent]]
+        mesh.attributes["custom_normal"].data.foreach_set("vector", out.ravel().astype(np.float32))
     mesh.update()
+
+
+def one_part(draw):
+    """Everything that this call draws belongs together."""
+    @wraps(draw)
+    def drawn(self, *a, **k):
+        if not self.within:
+            self.parts += 1
+        self.within += 1
+        try:
+            return draw(self, *a, **k)
+        finally:
+            self.within -= 1
+    return drawn
 
 
 class Body:
@@ -471,6 +648,7 @@ class Body:
     def __init__(self, name, collection, bevel=0.0):
         self.name, self.collection, self.bevel = name, collection, bevel
         self.v, self.f, self.m, self.slots, self.runs, self.corners, self.bowed = [], [], [], [], {}, set(), set()
+        self.part, self.parts, self.within = [], 0, 0
 
     def slot(self, mat):
         if mat not in self.slots:
@@ -486,7 +664,9 @@ class Body:
         self.v += [tuple(p) for p in pts]
         self.f.append(tuple(range(n, n + len(pts))))
         self.m.append(mat)
+        self.part.append(self.parts if self.within else -1)
 
+    @one_part
     def wall(self, path, t, z0, z1, holes=(), face="wall", back=None, reveal=None, cap=None, step=2.5, ends=(0, 0)):
         """Raise a wall. z1 may be a height or a list of (s, z) points along the top.
 
@@ -499,6 +679,7 @@ class Body:
         cut = unary_union([h for h in holes]) if holes else Polygon()
         self.panel(path, shape.difference(cut), 0.0, -t, face, back or face, reveal or face, cap or face, step, shape)
 
+    @one_part
     def panel(self, path, shape, d0, d1, face, back, reveal, cap, step=2.5, outer=None):
         """Extrude a shape drawn in (s, z) between two depths."""
         cuts = path.cuts(step=step)
@@ -543,6 +724,7 @@ class Body:
                         self.face([path.map(s0, y0, d0), path.map(s0, y0, d1), path.map(s1, y1, d1),
                                    path.map(s1, y1, d0)], cap if edge else reveal)
 
+    @one_part
     def block(self, path, s0, s1, z0, z1, d0, d1, mat, step=2.5):
         """A bar that follows the path from s0 to s1."""
         d0, d1 = max(d0, d1), min(d0, d1)
@@ -557,6 +739,7 @@ class Body:
             self.face([p[0][i] for i in range(4)], mat)
             self.face([p[-1][i] for i in reversed(range(4))], mat)
 
+    @one_part
     def profile(self, path, pts, mat, s0=0.0, s1=None, step=2.5):
         """Sweep a closed (d, z) outline along the path, listed anticlockwise."""
         s1 = path.length if s1 is None else s1
@@ -573,6 +756,7 @@ class Body:
                 self.face([path.map(s0, z, d) for d, z in tri], mat)
                 self.face([path.map(s1, z, d) for d, z in reversed(tri)], mat)
 
+    @one_part
     def slab(self, shape, z0, z1, top, side=None, under=None):
         """Extrude a plan shape between two levels."""
         for q in pieces(shape):
@@ -605,6 +789,7 @@ class Body:
     def cube(self, x0, y0, z0, x1, y1, z1, mat):
         self.slab(box(x0, y0, x1, y1), z0, z1, mat)
 
+    @one_part
     def turned(self, x, y, outline, mat, steps=40):
         """Turn an outline of (radius, height) points about a vertical axis."""
         for (r0, z0), (r1, z1) in zip(outline, outline[1:]):
@@ -618,6 +803,7 @@ class Body:
                     pts = pts[:3]
                 self.face(pts, mat)
 
+    @one_part
     def tube(self, points, r, mat, sides=8, closed=False, grain=False):
         """A round bar through a list of 3D points. grain: wood, which needs to know how far along and round the bar each corner lies."""
         p = [Vector(q) for q in points]
@@ -645,8 +831,33 @@ class Body:
             self.face(list(reversed(rings[0])), mat)
             self.face(rings[-1], mat)
 
+    def outwards(self):
+        """Turn round every face that looks into the solid it belongs to."""
+        bm = bmesh.new()
+        points = [bm.verts.new(p) for p in self.v]
+        number, faces = bm.faces.layers.int.new("number"), []
+        for i, f in enumerate(self.f):
+            faces.append(bm.faces.new([points[k] for k in f]))
+            faces[-1][number] = i
+        bm.normal_update()
+        before = {i: f.normal.copy() for i, f in enumerate(faces)}
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-5)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        for f in bm.faces:
+            i = f[number]
+            if f.normal.dot(before[i]) < 0:
+                self.f[i] = self.f[i][::-1]
+                if i in self.runs:
+                    self.runs[i] = list(self.runs[i])[::-1]
+        bm.free()
+
     def make(self, mats, smooth=32, outward=False):
         """outward turns every face away from the solid it belongs to, where a drawing gave them in either order."""
+        flat = []
+        if self.f:
+            if outward:
+                self.outwards()
+            self.v, flat = apart(self.collection, self.v, self.f, self.part if len(self.part) == len(self.f) else [-1] * len(self.f))
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata(self.v, [], self.f)
         for s in self.slots:
@@ -692,6 +903,8 @@ class Body:
             b = ob.modifiers.new("Edges", "BEVEL")
             b.width, b.segments, b.limit_method, b.use_clamp_overlap = self.bevel, 2, "WEIGHT", False
             finish(ob, smooth)
+        if flat:
+            laid_down.setdefault(self.collection.name, {})[ob.name] = ob.data.as_pointer(), flat
         return ob
 
 
