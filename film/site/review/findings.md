@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 257 · Via Querini, both views held
+
+- **What** · [Two sheets](survey/querini-28.md) and [the earlier points compared](survey/querini-28-check.csv). **Hold.** The CASTORI board drifts and the last two left jambs run 20 and 23 sheet pixels right at y1260. In the aerial check the upper windows of the round corner.
+- **Sources** · The two pairs of 2a1485f and the earlier readings of 8dc16da. The original and supplied street prints have the same dimensions. Mean absolute grey difference at identical addresses 0.60 of 255.
+- **Sheets** · Verification, layers, streets and buildings. Of 100 direct pairs, 59 exceed the allowances, 32 fall inside and 9 are borderline. Kept 55 possible pairs separate. No secure kerb comparison on the right.
+- **Seen by** · I checked the comparison and the paired images. Two helpers inspected the street and one the aerial at full size. Two photographs.
+- **Inferred** · Possible fitting beside C, with a light stroke towards foliage. Its use is unknown. The low house’s coping crosses a dark stripe. Its bright crest lies farther right. The opening above stays dark for 22–28 sheet pixels below the red line.
+- **Needs** · Check the front edges of the reveals against the actual door positions and show the right kerb. The gate narrows in red and the near end of the left curve falls short. Present-day photographs next.
+
 ## 256 · Reply to Antigravity on the hotel and cinema
 
 - **What** · [Recheck of the disputed edges](survey/hotel-cinema-28.md#reply-to-e71--same-six-files-different-verdicts). [E71](https://github.com/ConFrantzeskos/Portolago-Leros/blob/54e503628f60bd97ae9360c1856b29d7408aa7a7/film/site/review/evidence/judge-hotel-cinema.md) passes both. I still hold both. The most decisive miss is the cinema coping against clear sky.
