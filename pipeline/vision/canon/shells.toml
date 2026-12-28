@@ -32,25 +32,23 @@ off = "On the square the edges lie within 1 to 2 pixels, about 6 cm, but for the
 judged = { codex = "hold", antigravity = "hold" }
 
 [querini]
-searched = "The archive's index, the exhibition panels, the Battle 80 booklet, The Leros Way's cards and its essay on the shops, Martinoli and Perotti p. 272, the setting-out plan of the blocks at 1:200 (exhibition panel 18, its figures too small to read), the photographs of today"
-solved = "The two blocks on Via Querini: two photographs of the street from different spots, about 1935 to 1937 and 1938 to 1939, a view from the sea road about 1936, the side street beside the cinema about 1937, the air photograph of 1940, a photograph of today from the sea and the picture of 2024, all at once. The setting-out plan was held back and agrees on the curves. The four houses north of the second street: the air photograph of 1940 alone, wall by wall, each upright edge giving place and height together. The kerb round them, traced apart, agrees"
-few = "Only the photograph of 1940 shows the four northern houses. Today most of them are rebuilt, and no street photograph of them has been found"
-pictures = ["querini.jpg", "exhibition panel 17, the same street some years earlier", "aerial.jpg", "a card of about 1936 with the castle behind", "exhibition panel 19, the side street about 1937", "a private photograph of today from the sea"]
-waiting = ["Exhibition panel 18 at a size where its figures can be read"]
+searched = "The archive's index and every folder of pictures, looked through as contact sheets; the exhibition panels, 08 and 20 among them; the Battle 80 booklet; The Leros Way's cards and its essay on the shops; Martinoli and Perotti p. 272; Livadiotti and Rocco 1996 pp. 350 and 351; the Patras study of 2016 p. 71, figs 101 to 106; Raspollini 3.7, figs 44 and 45; the plan of owners and the elevations redrawn at Bari, pp. 37 to 40 of one volume and plate 15 of the other; iloveleros.com on the T.E.M.I. house; postcards at auction; the restorers' air pictures of 2024; photographs of today along Via Querini, the north street and the promenade"
+solved = "The ground first: the pavement meets the architects' written levels to 6 cm. Then every wall on all its pictures at once: the air photograph of 1940, the street in 1938 from both ends and about 1936, two views from the sea road, the side street, a parade, sailors before the balcony, two photographs of the north street beside the T.E.M.I. house, the two air pictures of 2024 and five photographs of today, each camera with its own error. The proposal was drawn on the prints before anything was built. The T.E.M.I. house stands on three photographs and its two stamped elevations. Held back: the two kerbs and the Mercato behind it on the photographs of the north street, today's street photographs, the terrace's plan"
+few = ""
+pictures = ["querini.jpg", "exhibition panel 17, the same street some years earlier", "aerial.jpg", "a card of about 1936 with the castle behind", "exhibition panel 19, the side street about 1937", "the street looking east in 1938, The Leros Way", "a parade on the promenade, Patras 2016 fig. 102", "the T.E.M.I. house from the street, Patras 2016 fig. 104", "the Mercato with the T.E.M.I. balcony, Battle 80 booklet", "the two air pictures of the restorers, 2024"]
+waiting = ["Exhibition panel 18 and plate 15 at a size where their figures can be read", "The second sheet of the T.E.M.I. house at a legible size", "Any photograph of the avenue side north of the ochre house, or of the island block's courts"]
 inferred = [
-  "The north fronts of the centre block and its long west front",
-  "The corner house's plain north wall beside the cafe",
-  "The west front of the south-west house beyond the bend",
-  "Shops three to seven of the south row: the first two show on both street photographs, 5.07 m apart, and seven fill the front",
-  "The back wall of the north row under its canopy's roof",
-  "The short wall that closes the last yard, which the stair-house hides in 1940",
-  "The words on the cafe's sign",
-  "The four northern houses: their north and west walls, all windows there, the north-east corner of the taller house, and how deep the narrow house beside the gap runs under its hidden roof",
-  "Colours, joinery and everything indoors",
-  "What the nine open steps by the stair-house were for: they show in 1940, their use isn't known",
-  "The east house's ground floor beside the court gate, 0.20 m thicker than the wall above: both street photographs give its corner and 1940 the wall above it, but how far it runs west isn't shown",
-  "The east house's plinth beyond its first metre: both street photographs give it at the corner, grey, 0.755 m high, with a pale margin along the top and down the corner. Farther along, the awnings hide it",
-  "The third bar of the east house's balcony rail, which lies above the older photograph's edge",
+  "The T.E.M.I. house: its north side, its rooms, and the windows towards the avenue, which are drawn and in no photograph. The flagpole on its elevation shows in no photograph and isn't built",
+  "The roof garden's pergola: the posts show, how its beams lay doesn't",
+  "Long sea front: two openings behind the parade's crowd, and the lettering and small fixings, which can't be read and aren't built",
+  "The second shop of the south block's round corner",
+  "Fronts on the north street: joinery, colours and trades. Their openings follow photographs of today and the redrawn elevations, which agree",
+  "The west house's openings round its north-west corner",
+  "The colour of the studded panel over the sea front, which is black and white in every print",
+  "The four northern houses apart from the T.E.M.I. house: north and west walls, and how deep the narrow one runs under its roof",
+  "The back wall of the north row under its canopy, and the short wall that closes the last yard",
+  "The words on the cafe's sign, colours, joinery and everything indoors",
+  "What the nine open steps by the stair-house were for",
 ]
-off = "On both street photographs the edges lie within 2 to 4 pixels, about 5 cm close by and 10 cm at the far end. The two photographs themselves differ by 10 to 25 cm along the corner house's north wall, and its openings stand between them. In 1940 within 2 pixels, about 20 cm. The front corner of the north row's west end may be out by 0.3 m. On the view from the sea road and today's photograph from the sea the margin is about 0.2 m. Not known: a thin upright on the east house's roof in 1940 near (2842.9, -3890.7), a pale patch on the south row's roof, a paler strip along the inside of the yards' back wall. The four northern houses fall on the 1940 photograph within 2 to 3 pixels, about 0.3 m. Three small things there are known and left: the low house's west coping crosses the foot of the terrace door, the west house's south windows may be 0.2 m out, and a pale patch and an upstand on its roof aren't drawn. On the later street photograph a small dark thing, some 10 cm across, stands beside the CASTORI board on the end wall; the older one doesn't have it and nobody has named it. The older one has a dark bar with a hooked end low beside the first shop, gone on the later one"
+off = "On the street views of 1938 and about 1936 the edges lie within 1 to 3 pixels: 3 cm close by, 10 cm at the far end. On the 1940 photograph 1 to 2 pixels, 5 to 10 cm. On the two air pictures of 2024 10 cm for walls that still stand. On the photograph beside it the T.E.M.I. balcony, canopy and steps lie within 2 cm. Heights 0.10 to 0.15 m, places 0.1 to 0.3 m, the four northern houses 0.3 m. Meant to miss on photographs of today: the south canopy cut back by 0.7 m, the north row's west end cut off aslant, copings raised on the corner and ochre houses, the first ten metres of the west front and the three-storey house beside the turret, all rebuilt, and the low house beside the south row, which is later than 1940. The architects' plan has the sea front 5 m further north than it was built, so no outline comes from it. Known and left: a pale strip on the first house's roof in 1940, a small dark thing beside the CASTORI board in 1938, and a grey box 0.6 m wide on the end of the north-west house's roof on the same picture, beside the palm"
 judged = { codex = "hold", antigravity = "hold" }

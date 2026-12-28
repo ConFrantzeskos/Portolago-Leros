@@ -20,7 +20,7 @@ import random
 
 import numpy as np
 from shapely.affinity import translate
-from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
+from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import linemerge, polygonize, unary_union
 from shapely.strtree import STRtree
@@ -65,6 +65,18 @@ def measured():
     near = near.buffer(2.0, quad_segs=24).buffer(-2.0, quad_segs=24)
     open_ = max((q for q in polygons(whole.difference(near)) if q.centroid.y < -3895), key=lambda q: q.area)
     out["hotel_and_cinema"] = max(polygons(whole.difference(open_).buffer(-0.3).buffer(0.3)), key=lambda q: q.area)
+    return out
+
+
+def low():
+    """The kerbs whose stones were measured: the ground behind each, the two ends of an open line (nothing for a closed block), and the height, width and gutter of its
+    stones. A block has one kind of stone all round. An open line gives way to the ordinary stone within four metres of its ends."""
+    out = []
+    for d in canon.layer("streets")["lines"].values():
+        if d.get("stone"):
+            s, q = d["stone"], canon.line(d)
+            ground, ends = (Polygon(q), None) if d.get("closed") else (LineString(q).buffer(5.0, cap_style=2, join_style=2), MultiPoint([q[0], q[-1]]))
+            out.append((ground, ends, s["high"], s["wide"], s["gutter"]))
     return out
 
 
@@ -327,8 +339,14 @@ class Network:
         held = unary_union([tidy, blocks, quay, isles, verge])
         scrap = lambda r: Polygon(r).area < 40 and not Polygon(r).buffer(-0.2).intersects(held)
         self.road = MultiPolygon([Polygon(q.exterior, [r for r in q.interiors if not scrap(r)]) for q in polygons(self.road)])
-        self.kerb = self.road.buffer(KERB, join_style=1).difference(self.road)
-        self.walk = unary_union([whole, band, fore, courts]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(self.road.buffer(KERB, join_style=1)).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
+        # Most kerbs are KERB wide and UP high. Some were measured and are narrower and lower, with a gutter of cement before them.
+        self.low, broad = low(), self.road.buffer(KERB, join_style=1)
+        for ground, _, _, wide, _ in self.low:
+            ground = ground.buffer(0.02)
+            broad = broad.difference(ground).union(self.road.buffer(wide, join_style=1).intersection(ground)).union(self.road)
+        self.gutter = unary_union([ground.boundary.buffer(g).intersection(self.road) if not ends else self.road.boundary.intersection(ground).buffer(g, cap_style=2).intersection(self.road) for ground, ends, _, _, g in self.low])
+        self.kerb = broad.difference(self.road)
+        self.walk = unary_union([whole, band, fore, courts]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(broad).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
         self.walk = MultiPolygon([q for q in polygons(self.walk.buffer(-0.15).buffer(0.15)) if q.area > 3])
         self.kerb = self.kerb.difference(keep).difference(quay).difference(blocks)
         self.streets, self.window, self.keep, self.quay = streets, window, keep, quay
@@ -336,16 +354,31 @@ class Network:
 
     # Heights -------------------------------------------------------------------
 
+    def stone(self, x, y):
+        """How high the kerb stands over the road at each point, and how wide its stone is."""
+        import shapely
+        at = shapely.points(np.asarray(x, float), np.asarray(y, float))
+        high, wide = np.full(at.shape, float(UP)), np.full(at.shape, float(KERB))
+        for ground, ends, h, w, _ in self.low:
+            shapely.prepare(ground)
+            if ends:
+                share = np.clip(shapely.distance(ends, at) / 4.0, 0, 1) * shapely.contains(ground, at)
+            else:                                           # the block, and the three metres of road before it
+                share = np.clip(1 - shapely.distance(ground, at) / 3.0, 0, 1)
+            high, wide = high + (h - high) * share, np.where(shapely.dwithin(ground, at, 0.02), w, wide)
+        return high, wide
+
     def level(self, field, soft, floors=()):
         """Settle a graded height for every street, and press the ground just below it.
 
         floors lists (outline, height) for the pavement each building was built to. The footpath meets it there."""
         self.field = field
-        z = field.z - 0.03 - UP - 0.04
+        x, y = np.meshgrid(field.x, field.y)
+        up, _ = self.stone(x, y)
+        z = field.z - 0.03 - up - 0.04
         held, want = np.zeros_like(field.dry), np.zeros_like(z)
         # The footpath rises a little from its kerb to the wall, so the grade lies the lower the further a wall stands from the kerb.
         import shapely
-        x, y = np.meshgrid(field.x, field.y)
         edge = shapely.boundary(self.road)
         shapely.prepare(edge)
         inside = field.cells(self.road)
@@ -353,7 +386,7 @@ class Network:
             c = field.cells(shape.buffer(2.6))
             back = np.zeros_like(want)
             back[c & ~inside] = np.clip(shapely.distance(edge, shapely.points(x[c & ~inside], y[c & ~inside])) - KERB, 0, 5.0)
-            held, want = held | c, np.where(c, height - UP - LIP - FALL * back, want)
+            held, want = held | c, np.where(c, height - up - LIP - FALL * back, want)
         for _ in range(40):
             z = np.where(held, want, soft(z))
         self.grade = soft(z, 2)
@@ -417,7 +450,7 @@ class Network:
         shapely.prepare(edge)
         far = lambda v: shapely.distance(edge, shapely.points(v))
         crown = lambda v: CAMBER * np.minimum(far(v), 3.6)
-        tread = lambda v: UP + FALL * np.minimum(np.maximum(0, far(v) - KERB), 5.0)
+        tread = lambda v: self.stone(v[:, 0], v[:, 1])[0] + FALL * np.minimum(np.maximum(0, far(v) - KERB), 5.0)
 
         def mesh(name, v, f, mat, smooth=True, **extra):
             me = bpy.data.meshes.new(name)
@@ -436,7 +469,8 @@ class Network:
         away = lambda lines, v: 1 + np.minimum(shapely.distance(lines, shapely.points(v)), 9.0)       # see paving.py: a distance, with 1 added
         lines = shapely.union_all(self.sealed)
         shapely.prepare(lines)
-        cuts = shapely.unary_union([to_rim(q, edge, over=0.12).buffer(0.002, cap_style=2) for q in self.sealed])
+        self.sealed = [g for q in self.sealed for c in [q.difference(self.gutter)] for g in getattr(c, "geoms", [c]) if g.length > 0.05]     # the gutter was cast by itself, stone by stone
+        cuts = shapely.unary_union([*(to_rim(q, edge, over=0.12).buffer(0.002, cap_style=2) for q in self.sealed), self.gutter.buffer(0.08).intersection(shapely.unary_union([self.gutter, self.kerb]))])
         under = self.road.union(self.road.buffer(0.07).intersection(self.kerb.buffer(0.001)))       # the kerbstones are straight and stand clear of the road's edge in a bend
         bays, rnd = polygons(under.difference(cuts)), random.Random(1938)
         middles, half = [q for _, _, q in self.streets], np.array([(w - 4.2) / 2 for _, w, _ in self.streets])
@@ -456,6 +490,23 @@ class Network:
             run.append(shapely.line_locate_point(middles[k], at) if middles else a[:, 0])
         v = np.concatenate(v)
         mesh("Street • carriageway", v, f, "road", edge=far(v[:, :2]), kerb=1 + np.minimum(far(v[:, :2]), 9.0), seam=away(lines, v[:, :2]), bay=np.concatenate(tone), lane=np.concatenate(lane), run=np.concatenate(run))
+
+        # The gutter, a shallow band of finer cement before the low kerbs, jointed every four metres.
+        if not self.gutter.is_empty:
+            marks = []
+            for q in polygons(self.gutter):
+                for r in (q.exterior, *q.interiors):
+                    r = LineString(r.coords)
+                    for k in range(int(r.length / 4.0)):
+                        a, b = r.interpolate(4.0 * k), r.interpolate(4.0 * k + 0.1)
+                        t = np.array([b.x - a.x, b.y - a.y]) / max(a.distance(b), 1e-9)
+                        if far(np.array([[a.x, a.y]]))[0] < 0.02:
+                            marks += [LineString([(a.x + s * t[1], a.y - s * t[0]) for s in (-0.6, 0.6)])]
+            lines = shapely.union_all(marks + [LineString(r.coords) for q in polygons(self.gutter) for r in (q.exterior, *q.interiors)])
+            shapely.prepare(lines)
+            skirt = unary_union([self.gutter, self.gutter.buffer(0.07).intersection(self.kerb.buffer(0.001))])
+            v, f = self.drape(skirt.difference(shapely.unary_union([m.buffer(0.0002, cap_style=2) for m in marks])), crown, 0.5)
+            mesh("Street • gutter", v, f, "walk", edge=far(v[:, :2]), kerb=1 + np.minimum(far(v[:, :2]), 9.0), seam=away(lines, v[:, :2]), bay=np.full(len(v), 0.7))
 
         # The footpath is cut along the lines struck in it, so that the distance to them is true everywhere. Three squares make one pour.
         self.stones(edge)
@@ -509,7 +560,7 @@ class Network:
             if self.road.contains(Point(*(p[0] + m[0] * 0.2))):
                 m = -m
             # A wall may stand closer to the road than a kerbstone is wide, as the Mercato's loggia does: the stone then runs in under its foot.
-            self.runs.append((p, m, self.at(p[:, 0], p[:, 1]), shapely.contains(inner, shapely.points(p + m * KERB * 0.25))))
+            self.runs.append((p, m, self.at(p[:, 0], p[:, 1]), shapely.contains(inner, shapely.points(p + m * KERB * 0.25)), *self.stone(*(p + m * 0.05).T)))
             # Round a corner the stones are cut to the curve: three more points to each.
             p = np.array([(q.x, q.y) for q in (r.interpolate(r.length * k / (4 * n)) for k in range(4 * n))])
             t = np.roll(p, -1, 0) - np.roll(p, 1, 0)
@@ -522,13 +573,15 @@ class Network:
         import bpy
         from paving import NOSE
         turn = np.linspace(0, pi / 2, 6)
-        sec = [(-0.004, -0.10), (-0.004, 0.0), (-0.004, 0.05), *((NOSE - 0.004 - NOSE * cos(a), UP - NOSE + NOSE * sin(a)) for a in turn), (0.09, UP + 0.0004), (0.20, UP + 0.0012), (KERB, UP + 0.002)]
-        sec = np.array(sec)
-        way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(sec, axis=0).T))])
-        way = np.maximum(way - way[1], 0)
-        rnd, gap, wide = random.Random(1936), 0.004, len(sec)
+
+        def section(high, broad):
+            """The stone from below its foot to its back, and how far up it each point lies: counted so that the rounded edge comes where paving.py looks for it."""
+            sec = np.array([(-0.004, -0.10), (-0.004, 0.0), (-0.004, high * 0.4), *((NOSE - 0.004 - NOSE * cos(a), high - NOSE + NOSE * sin(a)) for a in turn), (broad * 0.28, high + 0.0004), (broad * 0.62, high + 0.0012), (broad, high + 0.002)])
+            way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(sec, axis=0).T))])
+            return sec, np.maximum(way - way[1], 0) + np.where(np.arange(len(sec)) > 1, UP - high, 0.0)
+        rnd, gap, wide = random.Random(1936), 0.004, len(section(UP, KERB)[0])
         v, f, rise, seam, bay = [], [], [], [], []
-        for (p, m, z, seen), (fine, out) in zip(self.runs, self.bends):
+        for (p, m, z, seen, high, broad), (fine, out) in zip(self.runs, self.bends):
             n = len(p)
             left = np.cross(np.roll(p, -1, 0)[0] - p[0], m[0]) > 0
             for k in range(n):
@@ -537,6 +590,7 @@ class Network:
                     continue
                 along = p[j] - p[k]
                 long = np.hypot(*along)
+                (sec, way), (far_, way_) = section(high[k], min(broad[k], broad[j])), section(high[j], min(broad[k], broad[j]))
                 u, own, b0 = along / long, rnd.random(), len(v)
                 low, tip = rnd.gauss(0, 0.0016), rnd.gauss(0, 0.0012)       # no two stones were bedded quite alike
                 arc = [(4 * k + i) % (4 * n) for i in range(5)]
@@ -552,8 +606,8 @@ class Network:
                         q = p[k] + u * (gap + (long - 2 * gap) * s)
                         o = m[k] * (1 - s) + m[j] * s
                     h = z[k] * (1 - s) + z[j] * s + (low + tip * (s - 0.5)) 
-                    v += [(q[0] + o[0] * d, q[1] + o[1] * d, h + e) for d, e in sec]
-                    rise += list(1 + way)
+                    v += [(q[0] + o[0] * d, q[1] + o[1] * d, h + e) for d, e in sec * (1 - s) + far_ * s]
+                    rise += list(1 + way * (1 - s) + way_ * s)
                     seam += [1 + min(s, 1 - s) * long] * wide
                     bay += [own] * wide
                 for c in range(len(steps) - 1):
@@ -583,12 +637,12 @@ class Network:
         """The lines struck in the footpath: across at every second kerbstone, and once along it, a short step in from the kerb."""
         polys, out = polygons(self.walk), []
         near = STRtree(polys)
-        for p, m, z, seen in self.runs:
+        for p, m, z, seen, _, broad in self.runs:
             last = []
             for k in range(0, len(p), 2):
                 if not seen[k]:
                     continue
-                here, line = Point(*(p[k] + m[k] * KERB)), LineString([p[k] + m[k] * (KERB - 0.05), p[k] + m[k] * 5.4])
+                here, line = Point(*(p[k] + m[k] * broad[k])), LineString([p[k] + m[k] * (broad[k] - 0.05), p[k] + m[k] * 5.4])
                 for i in near.query(line):
                     cut = line.intersection(polys[i])
                     for q in getattr(cut, "geoms", [cut]):
@@ -672,7 +726,7 @@ class Network:
         for q in self.sealed:
             lay(q, 0.015, "tar", crown)
         # A cast-iron gully every forty metres of kerb
-        for p, m, z, seen in self.runs:
+        for p, m, z, seen, *_ in self.runs:
             for k in range(6, len(p) - 1, 38):
                 if seen[k]:
                     t = (p[k + 1] - p[k]) / np.hypot(*(p[k + 1] - p[k]))
@@ -688,13 +742,13 @@ class Network:
     def spots(self, gap=42.0, off=0.62, first=9.0):
         """Places for street lamps, just behind the kerb and clear of shops and corners."""
         out = []
-        for p, m, z, seen in self.runs:
+        for p, m, z, seen, high, _ in self.runs:
             k = int(first)
             while k < len(p) - 2:
                 q = p[k] + m[k] * (KERB + off)
                 turn = abs(np.cross(m[k - 2], m[(k + 2) % len(p)]))
                 if seen[k] and turn < 0.1 and all(hypot(q[0] - a, q[1] - c) > gap * 0.8 for a, c, *_ in out) and self.walk.contains(Point(*q)) and self.solid.distance(Point(*q)) > 3.0:
-                    out.append((q[0], q[1], float(z[k]) + UP, float(np.arctan2(-m[k][1], -m[k][0]))))
+                    out.append((q[0], q[1], float(z[k] + high[k]), float(np.arctan2(-m[k][1], -m[k][0]))))
                     k += int(gap)
                 else:
                     k += 2

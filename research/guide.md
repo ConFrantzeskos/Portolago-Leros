@@ -8,7 +8,7 @@ A reader who must work blind gets a question and the authorised unmarked source 
 
 ## Start with a question
 
-Use [the ten questions](questions.csv) and the [current board](../pipeline/vision/canon/board.md). The first pass concerns Q01 shore, Q02 market and Q03 shops. Q04–10 hold incidental discoveries for later. Check the latest brief and [wanted list](wanted.md) before starting a new search.
+Use [the ten questions](questions.csv) and the [current board](../pipeline/vision/canon/board.md). The first pass concerns Q01 shore, Q02 market and Q03 shops. [The mission](mission.md) opens Q04–10. [File 04](dossiers/04-air.md) addresses aerial coverage and includes Q05. See the [shared receipt register](archive.md) before repeating any retrieval. Check the latest brief and [wanted list](wanted.md) before starting a new search.
 
 Run the following from the Git checkout with Python 3.9 or later.
 
