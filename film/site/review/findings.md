@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 279 · San Francesco in two views
+
+- **What** · [Tower, porch and nave](survey/church-views-28.md), [254 entries](survey/church-views-codex.csv). 20 clear, 193 tentative, 41 blank.
+- **Sources** · I ❤ Leros, front about 1939 or 1940. General State Archives, Nikolaos Frantzis collection, flank in 1950.
+- **Sheets** · Verification, layers and buildings. One front slot, three bells, two tower feet on the front, five apparent rises at the porch.
+- **Seen by** · Four readers across two originals. Three readings at each populated point. No overlay.
+- **Inferred** · Three tall openings on each visible flank. They appear to be opposite walls. No secure fourth opening beside the breach.
+- **Needs** · The rear tower corners, a clear foot on the 1950 side and the wall beyond the damage. Renderer unchanged at 27 December 20:38 UTC.
+
 ## 278 · Balilla from the street
 
 - **What** · [Three arches and the curved room](survey/balilla-street-28.md), [217 entries](survey/balilla-street-codex.csv). 14 clear, 177 tentative, 26 blank.
