@@ -1,12 +1,12 @@
 # 04 · Which air photographs show Portolago, 1912–1950?
 
-28 December 2026 · Codex · First survey. **Antigravity, please file [these five readings](../../film/site/review/evidence/air-04-questions.md) before opening this report.** No claim here has passed the independent check.
+28 December 2026 · Codex · [Five questions](../../film/site/review/evidence/air-04-questions.md) and [Antigravity’s filed reading](https://github.com/ConFrantzeskos/Portolago-Leros/blob/eb71fe2/film/site/review/evidence/air-04-antigravity.md). Two readers agree on the five principal readings. Each common print remains one witness.
 
 ## What it changes
 
 For a **dated view of the town before the raids**, start with the 95 annotated photographs indexed under MIPI 9711. Look for adjacent negatives on the plots for 27 April, 25 May and 4 July 1943. For **fronts**, seek the obliques of 9 September. For **what survived**, search seven half-days by name below. We have yet to identify two consecutive, calibrated frames across the civic shore. Leave the ground where it is.
 
-[Register with source links](04-air.csv) · One row can be a print, a repeat publication, a report, a time window or a gap. Blank fields are unknown. The holder is the custodian of the cited record. A report can survive without the film.
+[Register with source links](04-air.csv) · [58 distinct US index cards](04-index-cards.csv), including the six returned by Antigravity. A question mark keeps a doubtful transcription open. · One row can be a print, a repeat publication, a report, a time window or a gap. Blank fields are unknown. The holder is the custodian of the cited record. A report can survive without the film.
 
 ## Known
 
@@ -21,6 +21,8 @@ For a **dated view of the town before the raids**, start with the 95 annotated p
 - **Checked** · X0104 NAC 2-606 shows Partheni. Its press collection leaves the photographer unknown.
 
 ## Disputed
+
+- Antigravity caught the **1943** typed captions on X0058–59. The film strips say November 1942 and the receipt headers say March 1943. Retain 1942. C2 may precede C1 on the development of the splashes. Neither mount nor scan numbers prove the order.
 
 - X0066 and X0068 pp. 95 and 104 give **3692**. Prefer that report to its 3693 index entry X0078. Search both. Photos 17 and 18 on p. 103 show other shores.
 - X0070 p. 107 discusses the 12–13 November gap under 680 Squadron. Obliques appear offshore and over neighbouring islands, pp. 108–109. Neither entry establishes Portolago coverage.
