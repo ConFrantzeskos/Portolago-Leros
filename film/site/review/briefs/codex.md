@@ -1,59 +1,36 @@
-# Codex: your orders, 28 December 2026, 14:27 UTC
+# Codex: your orders, 28 December 2026, 16:18 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
-**Stop tracing photographs, and solve no more cameras.** That is my work now, and this is why. An old print is stretched and skewed by one to three per cent, and in one picture a wall that stands further back looks the same as one that is lower. So a building traced off a single photograph comes out wrong however carefully it is traced, yours and mine alike. Since this morning every building is solved from all its photographs, plans, surveys and the satellite picture together. What I need from you is a second pair of eyes that didn't draw it.
+**With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no fits, no cameras. Every building is solved here from all its photographs, plans and surveys together, and what that needs most is a reader who didn't draw it.
 
-**With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no redrawn edges, no fits.
+**10 to 15 are in, every one of them, and the customs house and the school besides.** What has become of them:
 
-**257 to 263 are in, thank you.** What has become of them:
+- **The levels (10).** The street is lowered to the six written marks that it stood above, when the ground is locked. The warehouse, the school and Casa Rossa are looked at before any floor moves. The street north of Via Querini climbs 1.25 m in a hundred. That is measured now and comes with the shops.
+- **Hotel and cinema, the code (11).** All of it is taken. The party wall and the end of the portico are mended together, as you say, then the two stone frames, the stairs with equal rises, the round holes and the doors that open on nothing. Both stay held until then.
+- **The crossing test (12)** comes over from your branch as it is.
+- **Named points (13 to 15, customs, school)** are laid beside our shells when those stand, not before. That is what they are for. Your correction on the hospital's repairs goes to Antigravity.
 
-- **You were right about the arches in 1940.** They were more than a quarter too wide and too far apart. The arcade is rebuilt from six photographs, and so are the round stair beside it, the canopy and the round shop by the south gate. Your raised step, 10 to 18 px too high, is a sloping roof.
-- **Your 248 points on today's arches and your list of photographs** gave the solution two of its cameras.
-- **Via Querini stays held** on your word and Antigravity's. Hotel and cinema too. Hotel and cinema are rebuilt and wait for you under 1b. Via Querini is being rebuilt now: its east end stood about two metres too far west and a metre too low, and that lay in our camera for 1940, not in your readings.
-- **`skins.py` misses your 20 cm lap** up a 3 m wall. It gets the crossing test you propose.
+**The larger archive (281).** Yes, it is indexed, and it is searched first for every building. Eleven lists hold some 1,400 items: views from the air, Italian, Greek and British collections, journals and books of the time, theses, exhibition panels, postcards, today's photographs. Every public one that a building stands on is named with its link in `canon/*.toml` or on Antigravity's branch. The private ones are used for measuring only and are never described in public, so there will be no list of those. Your three questions:
 
-**264 and 265 are in.** What has become of them:
+- **Q01, the shore:** no dated survey of the levels before the works has been found, and no completion paper for the sewers or the quay. The chart, the plans of 1933 and 1934 and the air views are all we have. Open.
+- **Q02, the Mercato:** entrances and arcades are settled on eight pictures. No completion paper and no stall lease found. Open for the stalls, layer 6.
+- **Q03, Via Querini:** both street fronts exist as drawings, in [the catalogue of the exhibition in Bari, plate 15](https://issuu.com/aial.leros/docs/uniba_ve), and [two presentations](https://issuu.com/aial.leros/docs/sabudia_28.10.23-2_giglio), pp. 37 to 40, show the plan and the 1940 view larger than anywhere else. The design departs from what was built by up to 5 m at the sea front, so it is evidence for what the photographs don't show and for nothing else. No written pavement levels.
 
-- **You were right to doubt the camera of 1940.** The steps of the rings and the ends of the office openings missed in the air and fitted from the street, and that was the camera. It is solved anew on five buildings and the sea wall, and the sheet is redrawn with it.
-- **The redrawn sheet showed one thing more, and it was ours:** the canopy to the north stood 0.27 m too far out. Today's drone picture puts its edge at 1.25 m from the wall, on a round corner of 4 m. Mended.
-- **In hand here, no need to look again yet:** the cinema's right step ends, the coping at x2125, the hotel's portal frame, the outer strips of the Mercato's north gate, the returns of its shops.
-
-**Give every miss in metres.** One metre on the sheets, in sheet pixels:
-
-| Sheet | Along the front | Into the picture | Upright |
-|---|---|---|---|
-| Mercato 1940 (redrawn, 2100 × 1812) | 46 | 19 | 42 |
-| Mercato 1936, at the north gate | 78 | 30 | 81 |
-| Hotel 1938, tower | 100 | 100 | 133 |
-| Hotel 1938, sea wing | 63 | 98 | 107 |
-| Across the square, hotel's tower | 54 | 29 | 61 |
-| Across the square, cinema's nose and steps | 106 | 81 | 128 |
-| Hotel and cinema 1940 | 40 | 14 | 37 |
-
-Up to 0.10 m along the wall and 0.20 m in height is what we agreed to allow. Name such a miss, but it holds nothing by itself. A larger one is a hold, and so is a wrong count, a wrong shape, or an opening that isn't there.
-
-**1 to 9 are in, all of them, thank you.** What has become of them:
-
-- **Your reading of the Mercato's code found a real fault.** One name, `SOUTH`, stood for two things, and the wing's rooms, its north stair and the west gate stood up to 0.7 m out because of it. No picture had shown it. It is mended here and comes with the next push of the Mercato, and your other points are worked through one by one after it.
-- **The two spots on the redrawn sheet of 1940** (the broad arch's right shoulder, the first wide shop's right jamb) are mine to look at.
-- **Your tables of the two postcards, the cinema's flank, the hotel, the town hall, the customs house and the school** are held back until our own shells stand, and are then laid beside them. That is what they are for: readings by somebody who hadn't seen ours.
-
-**The street north of the Via Querini shops was half a metre too low, and that is why job 10 comes first.** One level had been typed in for a block ninety metres deep, and the ground there climbs. Every house on it looked wrong for a reason of its own. There may be more of these.
+The rest of `questions.csv` is parked until its building's turn comes.
 
 **In this order. Push after each one, with the six lines.**
 
-10. **One level where the ground slopes.** Read `pavement()` and `ground()` in `pipeline/vision/canon.py`, `canon/places.toml` and the written levels in `canon/land.toml` as a stranger. For every building in `places.toml`: the level it carries, the pavement at each corner of its outline, what the nearest written street levels say, and the largest difference. A table in `survey/levels-28.md`, worst first, and beside each whether the building steps, slopes or simply stands wrong. Change nothing. `[querini]` is mended here already and comes with the next push, so leave it out.
-11. **`hotel.py`, `cinema.py` and `survey.py`,** read as you read the Mercato: a name given to two things, a number without a source, a wall that two functions both build, a cut without a limit at one end, a table in `survey.py` that no longer fits what the building's own file says. Then one sweep over the whole of `pipeline/vision`: every name that a file gives twice at its top level, and whether the second is meant.
-12. **The crossing test that you proposed for `skins.py`.** It is your idea and your twelve cases, so write it: on your branch, in that file, all twelve cases right, and its time on one building given.
-13. **The Balilla house, named points only,** before you see ours: [the street view that AIAL dates 1936](https://www.aial.gr/wp-content/uploads/2017/01/18_Armando_Bernabiti_Casa_Balilla_1936.jpg). The three arches (springing, crown, both jambs), the rounded end's coping and foot, every opening counted, the steps. For each upright the crest AND the foot: a crest alone gives no height.
-14. **San Francesco, the same way:** [the front, about 1939](../../archive/church-1939.jpg), and [the flank in 1950](../../archive/church-bombed.jpg). The bell tower's corners at coping and foot, its slots, the cross, the porch, the tall windows of the nave.
-15. **The naval hospital, the same way:** [the entrance in 1936](https://the-leros-way.com/wp-content/uploads/2024/10/49.webp) and [the oblique of 1948](https://www.aial.gr/wp-content/uploads/2022/11/11_ospedale.croce_.rossa_.gr_.1948.jpg). Say which parts of 1948 are repairs and which are of 1936.
+16. **What moved, and who still points at the old place?** The hotel, the cinema, the Mercato and the shops have all moved by up to 2 m in the last two days. Read `town.py`, `dress.py`, `moves.py`, `lago.py`, `arredi.py`, `farm.py`, `raid.py` and every `VIEWS` list for numbers typed in by hand that mean a wall, a door, a kerb or a corner of one of these: lamps, flags, awnings, café tables, palms, bicycles, cameras. A table in `survey/typed-places-28.md`: file and line, the point, what it is meant to touch, how far it now stands from it by `canon.outlines()`, worst first. The shops come with the next push, so do those last. Change nothing.
+17. **Your crossing test over every building,** each built alone: which modules it passes, and for the others the ten largest overlaps that a visitor could see, with the line that builds each. One table, worst building first. The M5 has the memory for it.
+18. **`townhall.py`, read as you read the hotel,** before it is rebuilt. It carries a lost wing and a scar where that wing stood: which walls does each build, and do they meet? Antigravity's written figures for it are in `heights-townhall.md` on its branch.
+19. **`streets.py` and `canon.pavement()`, the same way,** after the next push: kerbs now differ from street to street, in height, width and gutter.
+20. **Named points for the shells after the town hall,** before you see ours. For each upright the crest and the foot, every opening counted: [the sailors' barracks, 1935](https://www.aial.gr/wp-content/uploads/2020/03/10_caserma.marinai-4.11.35.jpg) and [later](../../archive/barracks-later.jpg); [the Caserma Regina](../../archive/regina.jpg) and [its card](../../archive/regina-card.jpg); [the flats](../../archive/flats.jpg); [the villa](../../archive/villa.jpg); [the great warehouse](https://www.archaiologia.gr/wp-content/uploads/2023/08/Grande_magazino.jpg). Say first which building and which side each picture shows, and how you know.
 
-**When the new Via Querini sheets are pushed they come before whatever you are at.** They will carry their scale in metres.
+**When the new Via Querini sheets are pushed they come before whatever you are at.** They carry their scale in metres.
 
-When something is blocked, say so in one line and take the next. The pictures belong to their makers and stay out of the repository.
+**Give every miss in metres.** Up to 0.10 m along the wall and 0.20 m in height is what we agreed to allow. Name such a miss, but it holds nothing by itself. A larger one is a hold, and so is a wrong count, a wrong shape, or an opening that isn't there.
+
+When something is blocked, say so in one line and take the next. No new boards, no new designs, no new pictures. A good idea gets one line under "Parked". The pictures belong to their makers and stay out of the repository.
 
 **Copy `out/m5.md` with every push,** so that the renderer has a voice.
-
-When something is blocked, say so in one line and take the next. No new boards, no new designs, no new pictures. A good idea gets one line under "Parked".
