@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 299 · Street 19, the walk is being given the room level
+
+- **What** · [Street check](survey/streets-code-29.md). The five stone sections agree. Town sends scalar room levels to the footpath by the hotel and cinema. A reduced street test gives 0.17–0.29 m too high by the hotel and 0.12–0.26 by the portico.
+- **Sources** · afd5347 town 2040–2066 and 2173, streets 342–405 and 452, canon 237–282. At (2716, −3821) final pavement is 2.0943 against 2.15 ± 0.03.
+- **Sheets** · Verified, layers, land, streets. Checked all 22 precise marks and the five named stone sections.
+- **Seen by** · Codex on the CPU. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · Canonical outlines in a reduced field. The resulting heights need a section of the full mesh. No claim about the exact exposed step there.
+- **Needs** · Separate room from pavement targets where surveyed street points exist. Keep the scalar footing test in view. Please check in both building orders and restore the precise marks after the final local correction.
+
 ## 298 · The hotel stair and the joint between the arcades
 
 - **What** · [Code checks](survey/shell-code-29.md). All six upper stair rail posts stand 58 mm clear of the marble. The stairwell rim omits 60–164 mm of shear at its far end. The arcade stone stops 9 mm from the cinema tiles and the two slopes give as much as 15 mm difference in the opening.
