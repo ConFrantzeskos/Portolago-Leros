@@ -1,4 +1,36 @@
-# Judgement of Hotel and Cinema Overlay Sheets (`E68`)
+# Judgement of Hotel and Cinema Overlay Sheets (`E71` — Round 2; `E68` archived below)
+
+## Round 2 Judgement (`E71` — 27 December 2026, after `aede8b6`)
+
+**Order:** `film/site/review/briefs/antigravity.md` (27 December 2026, 19:04 UTC), Item 1  
+**Branch:** `antigravity/evidence`  
+**Method:** Direct visual inspection of all three renewed overlay sheets whole and at 1:1 native resolution (plus side-by-side 1:1 detail comparisons on the hotel sea wing and cinema drum niche), each beside its exact unlined print. Zero tracing.  
+**Sheets inspected:**
+1. [`overlay-hotel-1938.jpg`](overlay-hotel-1938.jpg) (`4108 × 2108`) beside [`overlay-hotel-1938-print.jpg`](overlay-hotel-1938-print.jpg) (`2054 × 1054`)
+2. [`overlay-hotel-cinema-square.jpg`](overlay-hotel-cinema-square.jpg) (`3328 × 1648`) beside [`overlay-hotel-cinema-square-print.jpg`](overlay-hotel-cinema-square-print.jpg) (`1664 × 824`)
+3. [`overlay-hotel-cinema-1940.jpg`](overlay-hotel-cinema-1940.jpg) (`1976 × 1508`) beside [`overlay-hotel-cinema-1940-print.jpg`](overlay-hotel-cinema-1940-print.jpg) (`988 × 754`)
+
+### Round 2 Verdicts
+
+| Building | Verdict | Summary |
+|---|---|---|
+| **Albergo Roma (Hotel)** | **PASSES** | Every E68 hold item is resolved: the rear courtyard's north-west inner corner now curves flush onto `overlay-hotel-cinema-1940-print.jpg`; west-wing and sea-wing small balconies and railings sit cleanly on the photographed bars and slabs; sea-wing upper single doors (bays 3–5) and both visible oculi now lock cleanly both horizontally and vertically; and `overlay-hotel-cinema-square.jpg` (now free of crossing far-wall lines) sits tight across the tower, east return, and sea wing. Remaining residuals are all sub-margin (`<0.1 m` plan / `<0.2 m` height). |
+| **Cinema** | **PASSES** | Every E68 hold item is resolved or confirmed within Layer 5's `0.1 m` / `0.2 m` margin: the stadium roof (with phantom vents removed), east wall, all 5 south portico exits, side canopy, both south oculi, all 3 rear-right stacked windows, drum coping, outer niche jambs, central arched window, two entrance columns, and 5 curved steps all sit tightly across both views. The three upper niche slit sills sit directly under the three dark openings; only a minor ~4–6 sheet px (~5–7 cm) rightward residual on the two upper mullions and the ~10 cm canopy tip already on record remain. |
+
+### Round 2 Remaining Sub-Margin Residuals (Logged for Record, Not Holding)
+
+| Building | Sheet | Feature | Direction & Size (Red Model vs Photograph) |
+|---|---|---|---|
+| **Hotel** | `overlay-hotel-1938.jpg` | Sea-wing roof coping right beside the tower | Slightly low (~3–4 sheet px inside the top dark coping edge at the tower junction; converges flush rightward; builder verified against panel 24). |
+| **Hotel** | `overlay-hotel-1938.jpg` | Sea-wing upper fascia underside line | Slightly low (~2–3 sheet px near the palm/left end, converging flush at right). |
+| **Hotel** | `overlay-hotel-1938.jpg` | Sea-wing bay 3 small balcony top rail | ~2–3 sheet px high relative to the fuzzy top bar (bays 4–5 and all west-wing paired rails sit right on the bars). |
+| **Hotel** | `overlay-hotel-cinema-square.jpg` | Last upper bay beside the cinema canopy | Slightly high/left (~2–3 sheet px; already logged as inferred to `0.3 m`). |
+| **Cinema** | `overlay-hotel-cinema-square.jpg` | Two vertical mullions between the 3 upper niche slits | Slightly right (~4–6 sheet px, ~5–7 cm; note left-to-right cast shadow of the deep stepped jamb darkens the left edge; all 3 slit sills sit directly under the 3 dark slits). |
+| **Cinema** | `overlay-hotel-cinema-square.jpg` & `1940` | Left/front tip of curved entrance canopy | Slightly outward/left (~3–4 sheet px, within the `~10 cm` margin already checked against the prints). |
+
+---
+
+## Round 1 Judgement (`E68` — Archived, Prior to `aede8b6`)
 
 **Order:** `film/site/review/briefs/antigravity.md` (27 December 2026, 16:26 UTC), Item 1  
 **Branch:** `antigravity/evidence`  

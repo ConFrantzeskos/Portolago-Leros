@@ -4,19 +4,23 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E70` — `briefs/antigravity.md` (16:26 UTC) #3: full verification & gap audit of `[hotel]` and `[cinema]` cards in [`pipeline/vision/canon/shells.toml`](../../../../pipeline/vision/canon/shells.toml) in [`evidence/shells-audit.md`](shells-audit.md)):**
-  - **Every source named in `[hotel]` and `[cinema]` is REAL**, verified directly by opening the primary drawings/photos (including *The Leros Way* `cinema-3.webp` post-1943 shrapnel-pocked west drum + honeycomb grille, and Raspollini PDF p. 28).
-  - **Precision fixes needed on named sources:**
-    - **`[hotel]` `"the pencil sheet and the ground plan"`:** spell out both — the pencil sheet is GAK Leros **Raspollini (2020) `Fig. 17` (PDF p. 28, printed twice by mistake as `Fig. 18`!)**, showing tower 1st/2nd floors + section `A-B` only; the ground plan is **Martinoli & Perotti (1999), p. 251**.
-    - **`[hotel]` `"exhibition panel 23"`:** note that unlike `albergo-roma.jpg`, panel 23 shows the later 3-bar tower emblems already mounted.
-    - **`[hotel]` `inferred`:** `aerial.jpg` DOES show two ground-floor openings on the east/NE courtyard wall — narrow to *"hidden sides of the court's ground floor"*.
-    - **`[cinema]` `inferred` (two rear round lights):** check whether they appear on Pitsinos's 1994 *as-found* survey vs restoration drawings, since Pitsinos (2015, p. 4) explicitly notes circular dressing-room portholes were walled up post-war.
-  - **Key MISSING photographs & drawings caught:**
-    - **HUGE for `[cinema]`:** **AIAL exhibition panel 19 (`mostra_razion.-19.jpg`) & *The Leros Way* `20.webp` (`1937` vs `2025`)** — crisp 1930s close-up ground view of the **entire street flank** (all 5 exits, side canopy, **proud white rectangular wall panel**, both stacked oculi, 3 rear-right windows, and original 1938 coping height)! Absent from `[cinema]` `solved` & `pictures`!
-    - **HUGE for BOTH `[hotel]` and `[cinema]`:** **AIAL exhibition panel 24 (`mostra_razion.-24.jpg` / *The Leros Way* `cinema-5.jpg`, 1944–49 timber jetty view)** — already in `canon/photographs.md` L10, missing from both cards! It is the **only** straight-on elevation photo of the entire 6-bay *Albergo Roma* seafront, directly beside the bombed Cinema west wall!
-    - **For `[hotel]`:** **Greek News Agenda `Municipality_and_Albergo_Roma.jpg` (`1200×783`)** (full west front beside Town Hall), **AIAL Battle 80 p. 11 top**, **Raspollini `Fig. 19`** (source of the uncredited `"2002"` red-coping photo in `hotel.py` L33–34), plus offline **`ΥΝΜΤΕΔ` 2016–22 restoration survey** & **3 archival variants**.
-    - **For `[cinema]`:** uncropped wider print of `square.jpg` (*The Leros Way* `cinema-roma-1-e1702807334381.jpg`), **Raspollini `Fig. 16`** (`2002` red-paint trace), **Pitsinos Figs. 7–16** (1948–2005 ruins), CC0 **Wikimedia `Cinema_anni_Trenta_a_Lakki,_a_Leros.jpg`**, and offline GAK Rhodes drawings cited in Pitsinos (Figs. 2–6, 23, 37).
-- **All active orders (`#1`, `#2`, `#3`) of `briefs/antigravity.md` (27 Dec 2026, 16:26 UTC) are now COMPLETE and pushed (`E68`, `E69`, `E70`).** Item `#4` (English page words + 12 mends + `F133` 1932 sync) remains parked until Step 4 opens.
+- **Pushed now (`E71` — `briefs/antigravity.md` (19:04 UTC) #1: Round 2 judgement of renewed hotel & cinema overlay sheets in [`evidence/judge-hotel-cinema.md`](judge-hotel-cinema.md)):**
+  - **Albergo Roma (Hotel) — `PASSES`:** All E68 holds resolved (curved NW inner courtyard corner dead-on in 1940; wing balcony projections & railings, sea-wing upper single doors, and both sea-wing oculi now sit cleanly; `overlay-hotel-cinema-square.jpg` sits tight with far walls hidden). Minor sub-margin residuals logged (`<0.1 m` / `<0.2 m`: sea-wing coping ~3–4 px low by tower, fascia line ~2–3 px low left, bay 3 top rail ~2–3 px high, last bay beside cinema ~2–3 px).
+  - **Cinema — `PASSES`:** Stadium roof (phantom vents gone), east flank, all 5 south portico exits, side canopy, both oculi, all 3 rear-right windows, drum coping, outer niche jambs, central arched window, columns, and curved steps all sit cleanly across `overlay-hotel-cinema-square.jpg` (`3328×1648`) and `overlay-hotel-cinema-1940.jpg` (`1976×1508`). Logged sub-margin residuals (~4–6 sheet px / ~5–7 cm right on the two upper niche mullions; ~10 cm canopy tip already on record).
+- **Next in queue (`briefs/antigravity.md` 19:04 UTC):** Item #2 (judge Mercato 1936 & 1940 overlays), Item #3 (audit Mercato card in `canon/shells.toml`), Item #4 (written figures & pre-1950 photos for inside of Mercato's ring), Item #5 (building-by-building written heights & ground photos). Item #6 (English page) stays parked until Step 4 opens.
+
+---
+
+## E71 — 27 December 2026 (`243c00a` merged; `briefs/antigravity.md` #1: Round 2 judgement of hotel & cinema — both `PASSES` in [`evidence/judge-hotel-cinema.md`](judge-hotel-cinema.md))
+
+```
+What:      Merged origin/claude/eloquent-lamport-3ip2o5 (b33cd2d, aede8b6, 243c00a) into antigravity/evidence and completed briefs/antigravity.md (19:04 UTC) #1 in film/site/review/evidence/judge-hotel-cinema.md. Inspected all three renewed overlay sheets whole and at 1:1 native resolution beside their exact unlined prints (zero tracing). Verdicts: HOTEL = PASSES (curved NW inner courtyard corner dead-on in 1940; west & sea wing balcony projections/railings, sea-wing upper door heads/jambs, and both sea-wing oculi resolved; square view tight with far walls hidden; minor sub-margin residuals logged); CINEMA = PASSES (stadium roof with phantom vents removed, east wall, 5 exits, side canopy, both oculi, 3 rear-right windows, drum coping, outer niche jambs, central arch, columns, and curved steps all sit cleanly; sub-margin ~4-6 sheet px right residual on the 2 upper niche mullions and ~10 cm canopy tip logged).
+Sources:   film/site/review/evidence/{overlay-hotel-1938,overlay-hotel-cinema-square,overlay-hotel-cinema-1940}{,-print}.jpg (commit aede8b6); pipeline/vision/canon/{open.md,shells.toml}.
+Sheets:    briefs/antigravity.md (19:04 UTC) #1, PLAN.md, standards/verified.md, standards/layers.md.
+Seen by:   Antigravity — direct full-image and 1:1 native visual inspection of all six files (plus 1:1 side-by-side verification crops on the hotel sea wing and cinema drum niche); all 3 privacy/exclusion rg checks passed.
+Inferred:  None.
+Needs:     Builder to record antigravity = "passes" for [hotel] and [cinema] in canon/shells.toml once Codex's independent judgement arrives. Moving immediately to Item #2 (Mercato 1936 & 1940 overlays).
+```
 
 ---
 
