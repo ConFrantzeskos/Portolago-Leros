@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 258 · Ten modern views for the first checks
+
+- **What** · [Photographs of today](survey/photographs-of-today.md), first ten files. M01 and M02 show the loggia from different sides. C01 separates a lip from its shadow.
+- **Sources** · Greece Guide, Bob Cromwell, Exploring Greece, Silvia on Flickr, Markos Spanos for ATRIUM and Jennifer Chan. The page, file, size and rights for each are in the table.
+- **Sheets** · Verification, layers and buildings. Checked the visible subject, dimensions and dates where given against the actual file and page. Compared links with the existing inventory. No photographs added.
+- **Seen by** · I inspected every listed image. Helpers also inspected the Exploring Greece pair, Chan and parts of the ATRIUM and Cromwell sets. A repeat of the same view elsewhere is one source.
+- **Inferred** · Side from the brick tower end, balcony, ring and square. No capture year inferred from publication or page copyright. M07 is a pair of pictures on one slide.
+- **Needs** · Compare surviving material with the period photographs before using any dimensions. More views and then the named points follow.
+
 ## 257 · Via Querini, both views held
 
 - **What** · [Two sheets](survey/querini-28.md) and [the earlier points compared](survey/querini-28-check.csv). **Hold.** The CASTORI board drifts and the last two left jambs run 20 and 23 sheet pixels right at y1260. In the aerial check the upper windows of the round corner.
