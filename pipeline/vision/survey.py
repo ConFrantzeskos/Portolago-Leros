@@ -5,10 +5,10 @@ all their photographs, plans and surveys at once, with every camera and every pr
 tables below take each wall, storey and opening from the old sheet to where that solution puts it. What each building's
 solution rests on, and what still misses, stands on its card in canon/shells.toml.
 
-  Cinema   41.0 m long over the drum, 15.2 m wide, 10.6 m to its coping (1938; raised since). Its back wall runs aslant and
+  Cinema   41.0 m long over the drum, 15.2 m wide, 10.8 m to its coping (1938; raised since). Its back wall runs aslant and
            its side wall bends along the hotel, as the restorers surveyed in 1994.
-  Hotel    The tower is 7.9 m square and 13.2 m high. 33.6 m from the tower to the cinema. The west wing swings out by 3.7
-           degrees towards the back street, and the wings are 9.7 m high.
+  Hotel    The tower is 8.05 m square and 13.3 m high. 33.6 m from the tower to the cinema. The west wing swings out by 3.7
+           degrees towards the back street, and the wings are 9.6 m high.
   Town     Not solved yet. Plan as modelled, heights brought down by 5.5 % after three photographs: 9.0 m to the copings, 12.4 m
   hall     to the drum, against 9.6 and 13.0 on the sheets. Its lost wing was longer to the bay than the sheet; see townhall.py.
 
@@ -25,29 +25,31 @@ def along(v, points):
     return p + (v - a) * (q - p) / (b - a)
 
 
-# The hotel, solved on 27 December 2026 from seven pictures at once: albergo-roma.jpg, AIAL's exhibition panels 23 and 24, the square, the air photograph of 1940,
-# the satellite picture of 2024 and a private photograph of today from the water, which has the sea front square on and gives the distance between its piers. Cameras, place and about ninety edges of the building were unknown together, held by the Mercato as mended. Each picture was left
-# out in turn: the tower stays 8.0 by 7.9 m, edges and heights within 0.1 m of one another, the whole building's place within 0.45 m. Bernabiti's ground plan
+# The hotel, solved on 28 December 2026 from nine pictures at once: albergo-roma.jpg, AIAL's exhibition panels 23 and 24, the square, the air photograph of 1940,
+# the satellite picture of 2024, the restorers' two air pictures of the same year (KAAF), whose cameras were settled first without it, and a private photograph of
+# today from the water. The one from the water has the sea front square on. Cameras, place and about ninety edges of the building were unknown together, held by the Mercato as mended. Each picture was left
+# out in turn: the tower stays 8.05 by 8.05 m, edges and heights within 0.1 m of one another, the whole building's place within 0.3 m and its turn within 0.15 degrees. Bernabiti's ground plan
 # (Martinoli & Perotti 1999), scaled on that tower, agrees to 0.1 m at the arcade's back wall and the north step, which weren't given to the solution.
-ALONG = [(0.93, 2.15), (10.15, 10.97), (15.25, 15.68), (20.50, 20.42), (25.50, 25.15), (30.55, 29.88), (35.92, 35.77), (44.42, 43.63)]          # x: the end by the cinema, the piers to the sea, 4.73 m apart, then the tower
-RUN = [(-24.08, -30.72), (-21.60, -28.55), (-19.70, -26.72), (-15.14, -22.40), (-13.93, -21.52), (-9.39, -17.20), (-8.20, -16.34), (-3.66, -12.12), (-2.10, -10.42), (6.40, -2.54)]                                                                                              # y: north end, the three bays to the west, the tower
-UP = [(0.00, 0.00), (2.20, 2.11), (3.60, 3.15), (4.71, 4.00), (5.10, 4.38), (7.20, 6.50), (7.55, 6.84), (8.93, 7.97), (9.10, 8.35), (10.30, 9.35), (10.56, 9.67), (11.12, 10.33), (12.20, 11.34), (13.10, 12.31), (13.93, 12.93), (14.23, 13.18)]                                                                               # z: arches' heads, string, first floor, window heads, band, coping, tower
-SLANT, GABLE = 0.064, 0.045                                                # the west front runs outwards going north, by 3.7 degrees from the tower; the north end by 2.6
+ALONG = [(0.93, 1.50), (10.15, 10.81), (15.25, 15.49), (20.50, 20.21), (25.50, 24.93), (30.55, 29.66), (35.92, 35.09), (44.42, 43.15)]          # x: the end by the cinema, the piers to the sea, 4.71 m apart, then the tower
+RUN = [(-24.08, -31.07), (-21.60, -28.84), (-19.70, -27.02), (-15.14, -22.68), (-13.93, -21.75), (-9.39, -17.39), (-8.20, -16.50), (-3.66, -12.24), (-2.10, -10.69), (6.40, -2.64)]                                                                                              # y: north end, the three bays to the west, the tower
+UP = [(0.00, 0.00), (2.20, 2.04), (3.60, 3.00), (4.71, 3.85), (5.10, 4.32), (7.20, 6.49), (7.55, 6.76), (8.93, 7.90), (9.10, 8.30), (10.30, 9.33), (10.56, 9.64), (11.12, 10.43), (12.20, 11.40), (13.10, 12.39), (13.93, 13.02), (14.23, 13.29)]                                                                               # z: arches' heads, string, first floor, window heads, band, coping, tower
+SLANT, GABLE = 0.065, 0.045                                                # the west front runs outwards going north, by 3.7 degrees from the tower; the north end by 2.6
 
-# The cinema, solved the same day from the square's print, the air photograph of 1940, three photographs of today and the satellite picture, with the restorers'
+# The cinema, solved the same day: its place from the restorers' two air pictures together with the hotel, its heights from the square's print and the air photograph of
+# 1940, whose cameras now hang on the hotel, the cinema and the Mercato together, and its lengths from photographs of today, with the restorers'
 # survey of 1994 (Pitsinos 2015) for the back and the street side. y runs in four stretches: the stage, the hall, the foyer and the drum.
 ACROSS = [(-15.98, -15.48), (0.10, -0.28), (4.44, 3.73)]
 DEPTH = [(-4.89, -11.35), (11.00, 1.62), (29.45, 19.37), (32.00, 22.02), (40.04, 29.62)]
-RISE = [(0.00, 0.00), (0.65, 0.64), (4.34, 4.26), (4.55, 4.41), (9.02, 8.20), (10.26, 9.36), (10.60, 9.52), (11.46, 10.28), (11.80, 10.60)]
+RISE = [(0.00, 0.00), (0.65, 0.64), (4.34, 4.28), (4.55, 4.47), (9.02, 8.22), (10.26, 9.50), (10.60, 9.71), (11.46, 10.44), (11.80, 10.80)]
 FRONT, AXIS = 29.62, -7.88                                                # the drum's foremost point and the building's axis, after the correction
 
 
 def hotel(x, y, z):
     e, n = along(x, ALONG), along(y, RUN)
     if y < -2.10:
-        e += SLANT * (-10.42 - n) * min(max((x - 30.92) / 5.99, 0.0), 1.0)
+        e += SLANT * (-10.69 - n) * min(max((x - 30.92) / 5.99, 0.0), 1.0)
     if y < -21.60:
-        n -= GABLE * max(e - 25.46, 0.0) * min((-21.60 - y) / 2.48, 1.0)
+        n -= GABLE * max(e - 25.64, 0.0) * min((-21.60 - y) / 2.48, 1.0)
     return e, n, along(z, UP)
 
 

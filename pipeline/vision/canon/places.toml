@@ -34,8 +34,8 @@ turn = 10.54
 allowed = 0.8
 level = 1.93
 level_may_be_out = 0.2
-level_from = "The road lies 0.22 to 0.65 below the floor round the building, by the three prints of 1935 to about 1940. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement"
-street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.0, -13.6, -0.54], [17.8, -10.6, -0.53], [17.5, -7.4, -0.51], [17.2, -4.5, -0.45], [17.0, -1.7, -0.375], [16.6, 1.4, -0.365], [16.3, 4.5, -0.36], [16.2, 7.2, -0.36], [15.8, 9.9, -0.32], [15.6, 12.7, -0.25], [15.0, 16.2, -0.17], [12.6, 17.9, -0.165], [10.5, 18.0, -0.21], [8.2, 18.0, -0.28], [5.1, 18.0, -0.33], [1.8, 18.0, -0.35], [-10.0, 18.0, -0.36], [-22.0, 18.0, -0.37], [-26.0, 0.0, -0.45], [-26.5, -10.0, -0.49], [-10.0, -18.0, -0.60]]
+level_from = "The road lies 0.17 to 0.65 below the floor round the shops, by the three prints of 1935 to about 1940, and falls to 0.86 at the loggia's corner, by three photographs of today and one of the 1930s. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement"
+street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.4, -13.6, -0.54], [18.1, -10.6, -0.53], [17.9, -7.4, -0.51], [17.6, -4.5, -0.45], [17.4, -1.7, -0.375], [17.1, 1.4, -0.365], [16.8, 4.5, -0.36], [16.6, 7.2, -0.36], [16.3, 9.9, -0.32], [16.1, 12.7, -0.25], [15.3, 16.4, -0.17], [12.6, 17.9, -0.165], [10.5, 18.0, -0.21], [8.2, 18.0, -0.28], [5.1, 18.0, -0.33], [1.8, 18.0, -0.35], [-10.0, 18.0, -0.36], [-22.0, 18.0, -0.37], [-26.0, 0.0, -0.49], [-26.7, -5.5, -0.61], [-26.3, -10.0, -0.70], [-25.8, -16.3, -0.86], [-20.0, -17.4, -0.87], [-13.0, -17.8, -0.83], [-9.0, -18.0, -0.80], [-4.0, -17.8, -0.71]]
 sources = ["Esri picture of 10 August 2024", "Town plan of about 1934", "Two photographs of the 1930s", "KAAF's survey"]
 note = "The turn is from two photographs of the 1930s. The town plan draws a rectangular block here, no round hall"
 points = { "middle of the ring" = [0.0, 0.0] }
@@ -97,25 +97,25 @@ name = "Cinema-theatre"
 state = "built"
 grade = "B"
 sheet = [0.0, 0.0]
-grid = [2746.32, -3896.33]
-turn = 196.1
+grid = [2747.20, -3896.66]
+turn = 195.87
 allowed = 1.0
 level = 1.45
 level_may_be_out = 0.25
 level_from = "The foot of the drum in the photograph of the square and in that of 1940, each with the hotel and the quay in it"
 joined = ["hotel"]
-sources = ["Survey of 1994 by the restorers (Pitsinos 2015)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Photograph from the hotel's side after the raids (The Leros Way)", "Esri picture of 10 August 2024", "Photographs of today, for the walls that still stand as built", "Plan of 1936, Martinoli and Perotti p. 251"]
-note = "Place and shape solved together with the hotel. The middle of the drum is good to 0.6 m east and west and 0.3 m north and south, the turn to half a degree. It had stood 1.4 m too far east: the builder had taken the bright footpath round the drum for its wall on the picture of 2024. The building is 41 m long and 15.2 m wide; its back wall runs aslant, 1.35 m deeper beside the hotel, and its side wall bends to follow the hotel's end, as surveyed in 1994. The points here count on the corrected drawing, survey.true"
+sources = ["Survey of 1994 by the restorers (Pitsinos 2015)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Photograph from the hotel's side after the raids (The Leros Way)", "Esri picture of 10 August 2024", "Photographs of today, for the walls that still stand as built", "Plan of 1936, Martinoli and Perotti p. 251", "Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)"]
+note = "Solved together with the hotel on the restorers' two air pictures, one from the south-east and one from the south-west: thirty marks agree to 0.1 m. With either picture left out the middle of the drum moves by 0.35 m and the turn by 0.6 degrees at most. The air photograph of 1940, its camera hung on hotel, cinema and Mercato, then asks for no other place (0.2 m, 0.1 degrees), and the 1930s print of the square falls on edge. It had stood 0.9 m farther north-west: the camera of 1940 had leant on the shops of Via Querini, which stand about a metre out themselves. The building is 41 m long and 15.2 m wide; its back wall runs aslant, 1.35 m deeper beside the hotel, and its side wall bends to follow the hotel's end, as surveyed in 1994. The points here count on the corrected drawing, survey.true"
 points = { middle = [-7.88, 8.96], "one end" = [-7.88, -11.95], "other end" = [-7.88, 29.62], "round front, centre" = [-7.88, 22.02], "round front, tip" = [-5.77, 29.32], "canopy, southernmost edge" = [-5.36, 30.74] }
 foot = [[-15.48, 22.02], [-15.33, 23.5], [-14.9, 24.93], [-13.91, 26.65], [-12.46, 28.08], [-12.46, 29.36], [-10.12, 30.38], [-7.88, 30.68], [-5.64, 30.38], [-3.3, 29.36], [-3.3, 28.08], [-1.85, 26.65], [-0.86, 24.93], [-0.43, 23.5], [-0.28, 22.03], [3.73, 22.0], [3.73, -3.28], [-0.28, -3.28], [-0.28, -7.68], [-0.93, -12.7], [-15.48, -11.35]]
 
 [cinema.turned]
 walls24 = [196.1, 0.1]
-solved = [194.12, 1.5]
+solved = [195.87, 0.2]
 
 [cinema.measured]
-own = [["round front, centre", 2759.72, -3915.19]]
-solved = [["round front, centre", 2758.66, -3915.30]]
+own = [["round front, centre", 2761.05, -3915.7]]          # read again on 28 December on both long edges of the roof, raised to today's coping. The first reading, 2759.72, had taken the wall for the roof's edge
+solved = [["round front, centre", 2760.80, -3915.69]]
 a = [["canopy, southernmost edge", 2760.3, -3924.3]]        # read as the tip of the drum. It lies 8.8 m from its middle, where the canopy ends and not the wall
 oblique = [["round front, tip", 2763.3, -3922.4]]
 
@@ -304,26 +304,26 @@ name = "Albergo Roma"
 state = "built"
 grade = "B"
 sheet = [0.0, 0.0]
-grid = [2748.57, -3897.21]
-turn = 189.76
+grid = [2748.51, -3897.29]
+turn = 189.94
 allowed = 1.0
 level = 1.3
 level_may_be_out = 0.4
 level_from = "Between the written levels and the quay: 1.5 at its street door, 1.1 at the square"
 joined = ["cinema"]
-sources = ["Two photographs of the finished hotel from the south-west, about 1938 (L'Italia a Rodi 1946, p. 93; AIAL, exhibition panel 23)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Esri picture of 10 August 2024", "Survey of the cinema of 1994, which draws the hotel's end wall (Pitsinos 2015)"]
-note = "Place, turn, lengths and heights solved together from four photographs and the picture of 2024, with every camera and every print's own stretch among the unknowns. Good to 0.35 m in place and 0.2 degrees in turn; with one source left out at a time it moves by 0.7 m at most, and the sources lean a little to the north of it: to be tried in the next blind test. The tower is 7.9 m square and 13.2 m high to its coping, not 8.5 and 13.9 as on the pencil sheet. The end wall towards the cinema falls within 0.07 m of the survey of 1994, which took no part. The points here count on the corrected drawing, survey.true"
-points = { middle = [22.89, -16.86], "one end" = [2.15, -10.13], "other end" = [43.63, -6.48], "tower SW" = [43.63, -2.54], "tower's south-west corner" = [43.63, -2.54] }
-foot = [[42.22, -10.42], [43.38, -28.55], [37.97, -28.55], [38.01, -29.67], [37.84, -30.38], [37.35, -30.91], [36.62, -31.18], [25.46, -30.72], [25.46, -25.03], [30.21, -25.03], [30.21, -15.71], [2.15, -15.71], [2.15, -4.55], [35.77, -4.55], [35.77, -2.54], [43.63, -2.54], [43.63, -10.42]]
+sources = ["Two photographs of the finished hotel from the south-west, about 1938 (L'Italia a Rodi 1946, p. 93; AIAL, exhibition panel 23)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Esri picture of 10 August 2024", "Survey of the cinema of 1994, which draws the hotel's end wall (Pitsinos 2015)", "Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)", "The sea front from the jetty, 1944 to 1949 (AIAL, exhibition panel 24)"]
+note = "Place, turn, lengths and heights solved together from nine pictures, with every camera and every print's own stretch among the unknowns. Good to 0.1 m in place and 0.15 degrees in turn; with either of the two large air pictures left out it moves by 0.3 m at most. The tower is 8.05 m square and 13.3 m high to its coping, not 8.5 and 13.9 as on the pencil sheet. The end wall towards the cinema falls within 0.1 m of the survey of 1994, which took no part. The points here count on the corrected drawing, survey.true"
+points = { middle = [22.33, -17.09], "one end" = [1.50, -10.13], "other end" = [43.15, -6.67], "tower SW" = [43.15, -2.64], "tower's south-west corner" = [43.15, -2.64] }
+foot = [[43.09, -28.84], [38.67, -29.14], [38.62, -29.97], [38.36, -30.64], [38.1, -31.01], [37.77, -31.29], [37.15, -31.54], [25.64, -31.07], [25.64, -25.4], [30.03, -25.4], [30.03, -17.87], [29.92, -17.22], [29.58, -16.72], [29.09, -16.29], [28.69, -16.05], [27.79, -15.86], [1.5, -15.86], [1.5, -4.2], [35.09, -4.2], [35.09, -2.64], [43.15, -2.64], [43.15, -10.69], [41.91, -10.69]]
 
 [hotel.turned]
 walls24 = [190.0, 0.2]
-solved = [189.18, 0.3]
+solved = [189.94, 0.15]
 
 [hotel.measured]
-survey94 = [["one end", 2744.40, -3887.49]]
+survey94 = [["one end", 2745.61, -3888.02]]          # drawn from the cinema, so it moved with it on 28 December
 own = [["tower SW", 2705.36, -3901.62]]
-solved = [["tower SW", 2704.49, -3902.53]]
+solved = [["tower SW", 2705.55, -3902.14]]
 a = [["tower SW", 2705.5, -3901.0]]
 oblique = [["tower SW", 2707.7, -3901.0]]
 plan = [["tower SW", 2705.4, -3900.9]]

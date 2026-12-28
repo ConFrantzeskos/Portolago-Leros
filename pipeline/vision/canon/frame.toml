@@ -82,11 +82,10 @@ reading = 0.4
 common = 0.25
 
 [surveys.solved]
-name = "Hotel and cinema, each solved from its photographs all at once: place, turn, lengths, heights and the cameras. The picture of 2024 was left out for the readings given here, so that they don't depend on it"
-root = "oblique-1940"
-reads = "north"
-reading = 0.6
-common = 0.6
+name = "Hotel and cinema solved together on the restorers' two large air pictures of 2024 (KAAF), seven other photographs and the survey of 1994: places, turns, lengths, heights and cameras. The two pictures' cameras were settled first, without the two buildings, by some fifty points both show and by the height, tilt and place the aircraft itself recorded. Leaving the satellite picture out moves nothing by more than 0.02 m"
+root = "kaaf-2024"
+reading = 0.15
+common = 0.35
 
 [surveys.photo40_near]
 name = "The same, for the foot of a wall that stands on pavement of known height. There it reads both ways"
@@ -218,17 +217,17 @@ absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older ho
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
-camera = { east = 2797.68, north = -3948.35, height = 2.837, azimuth = 298.322, down = -3.959, roll = 1.869, focal = 1456.2, centre = [422.34, 223.52], stretch = 1.0033 }
+camera = { east = 2800.5, north = -3950.07, height = 2.674, azimuth = 298.041, down = -3.918, roll = 1.684, focal = 1505.7, centre = [410.2, 226.49], stretch = 0.9979 }
 scatter = 0.6
-use = "trial: how hotel and cinema stand to one another. Its camera was solved together with both buildings, two more photographs of the hotel and that of 1940, and once more on 100 edges read down the print's columns, with the outline of the cinema's coping against the sky. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
+use = "trial: how hotel and cinema stand to one another. Its camera hangs on both buildings, whose places come from the restorers' two air pictures of 2024, and on the outline of the cinema's coping against the sky. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
 picture = "film/site/archive/albergo-roma.jpg"
 sun = 200
-camera = { east = 2676.25, north = -3939.73, height = 2.586, azimuth = 38.405, down = -5.602, roll = -0.257, focal = 3585.5, centre = [1063.09, 562.97], stretch = 0.983 }
+camera = { east = 2675.68, north = -3941.28, height = 2.275, azimuth = 37.092, down = -5.425, roll = -0.086, focal = 3625.4, centre = [983.42, 581.08], stretch = 0.9787 }
 scatter = 0.6
-use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and five more photographs. The print is squeezed by 1.7 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
+use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and eight more pictures. The print is squeezed by 2.1 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
 
 [sources.mosaic_1943]
 name = "The vertical air photographs of August 1943, joined"

@@ -685,10 +685,9 @@ CURVES = "openwork hand", "tubular return", "timber transom", "light feed", "col
 # The market's outline on the ground, walk and steps included, from the building as fronts.py and asbuilt.py make it: x and y on its own plan.
 # The outline of the market on the ground, in its own plan: the lower step on the three shopping sides, the loggia's plinth, the steps of the west terrace.
 MARKET_FOOT = [
-    (-24.20, 17.70), (11.46, 17.70), (12.84, 17.44), (14.06, 16.73), (14.62, 16.17), (15.06, 15.52), (15.37, 14.80), (15.54, 14.03), (18.01, -13.35), (18.01, -14.19),
-    (17.83, -15.07), (17.51, -15.84), (17.00, -16.59), (16.28, -17.27), (15.50, -17.74), (14.56, -18.05), (13.54, -18.15), (-13.40, -16.33), (-14.31, -16.15),
-    (-20.79, -15.69), (-23.93, -15.40), (-23.92, -14.46), (-24.30, -11.45), (-24.54, -9.16), (-24.78, -6.05), (-24.99, -5.09), (-24.94, -5.01), (-23.82, -4.94),
-    (-21.11, -4.42), (-20.54, -4.22), (-21.24, -3.87), (-21.43, -2.94), (-22.41, -3.09), (-22.79, -0.39), (-24.26, -0.37), (-24.46, -0.26), (-24.56, -0.07),
+    (-24.20, 17.70), (11.54, 17.70), (12.42, 17.61), (13.26, 17.33), (14.03, 16.88), (14.69, 16.28), (15.20, 15.56), (15.55, 14.74), (15.72, 13.87), (18.12, -13.19), (18.08, -14.27),
+    (17.78, -15.30), (17.24, -16.23), (16.50, -17.01), (15.58, -17.57), (14.56, -17.90), (13.48, -17.97), (-13.93, -16.40), (-13.93, -15.83),
+    (-23.56, -15.22), (-24.75, -5.34), (-21.23, -4.80), (-20.54, -4.22), (-21.24, -3.87), (-21.43, -2.94), (-22.41, -3.09), (-22.79, -0.39), (-24.26, -0.37), (-24.46, -0.26), (-24.56, -0.07),
     (-24.57, 12.52), (-24.86, 14.64), (-24.77, 14.86), (-24.58, 15.01), (-24.57, 15.15), (-24.20, 15.20)]
 MARKET_PLAN = canon.on_grid("market", MARKET_FOOT)
 MARKET_WAS = 2733.4265, -3842.8369, 4.4163   # the middle of its ring in the island file, whose level was taken from the satellite
@@ -1121,7 +1120,7 @@ CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -393
 CYCLES = [(2746.3 + MARKET_MOVE[0], -3856.9 + MARKET_MOVE[1], 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
-PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2736.9, -3859.7, 4.6)]
+PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2735.96, -3859.79, 4.0)]
 
 
 LAMP_1935 = (2743.3, -3942.0)   # the lamp in the photograph of the square with the crowd, by its line of sight and the row of piers
