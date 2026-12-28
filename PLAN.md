@@ -72,7 +72,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 ## Who does what now
 
-28 December, 17:50 UTC.
+28 December, 17:20 UTC.
 
 | | In hand | Next |
 | --- | --- | --- |

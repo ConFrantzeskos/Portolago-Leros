@@ -1115,9 +1115,9 @@ def stand(objects, group, x, y, turn, top, front, back, half):
 
 # Cars stood on the seafront, in the square and at the north-east junction when the aerial was taken. Makes and colours are chosen here.
 CARS = [("balilla black", 2729.6, -3932.3, 8), ("millecento black", 2761.3, -3931.4, 190), ("balilla green", 2790.5, -3941.6, -13), ("millecento cream", 2803.0, -3942.6, 164),
-        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2727.3, -3822.3, 11.3), ("balilla black", 2845.0, -3852.8, 183.5)]
+        ("balilla black", 2834.0, -3943.0, 158), ("balilla cream", 2716.5, -3907.2, 192), ("millecento blue", 2869.5, -3868.0, 82), ("truck grey", 2727.3, -3822.3, 11.3), ("balilla black", 2845.0, -3853.9, 183.5)]
 # Bicycles on the footpath beside the kerb, no two alike: where, how they face, whose, colour, how the front wheel has fallen, the lean and the stand.
-CYCLES = [(2746.3 + MARKET_MOVE[0], -3856.9 + MARKET_MOVE[1], 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
+CYCLES = [(2746.4 + MARKET_MOVE[0], -3857.5 + MARKET_MOVE[1], 14, False, "1b1c1d", 40, 0, "rear"), (2795.0, -3892.3, 192, True, "39463c", -39, 0, "rear"),
           (2819.0, -3889.3, 176, False, "3b3f44", 34, -8, "side"), (2720.0, -3900.1, 104, False, "1b1c1d", -40, 0, "rear")]
 # Palms on the aerial: the ring in the square, the junction, the court of the south block, and by the market. Then how much of the trunk shows, in metres.
 PALMS = [(2702.4, -3908.1, 5.0), (2879.8, -3841.3, 5.0), (2791.5, -3905.65, 4.4), (2735.96, -3859.79, 4.0)]
@@ -1181,8 +1181,14 @@ def furnish(net, top, group, sights=(), walks=()):
     made = life.cars({c[0] for c in CARS})
     for name, x, y, turn in CARS:
         stand(held(made[name]), group, x, y, radians(turn), top, *life.WHEELS[name.split()[0]])
+    # The market has a walk of its own above the street, and what stands on it stands on that
+    market = next((c for c in bpy.data.collections if c.name.startswith("16  ")), None)
+    walk = tree_of([o for o in market.all_objects if o.type == "MESH"]) if market else None
+    def foot(x, y):
+        hit = walk.ray_cast(Vector((x, y, moves.MARKET[2][3] + 0.60)), Vector((0, 0, -1)))[0] if walk else None
+        return max(top(x, y), hit.z) if hit else top(x, y)
     for x, y, turn, *how in CYCLES:
-        stand(held(life.bicycle(*how)), group, x, y, radians(turn), top, 0.55, -0.55, 0.0)
+        stand(held(life.bicycle(*how)), group, x, y, radians(turn), foot, 0.55, -0.55, 0.0)
     # East of the market, across the street. Two photographs of about 1936, both solved, show the block there as a garden behind clipped hedges. By the air
     # photograph of 1940 three houses stand on its south and west sides, and both hedges are gone. The houses are given, and the hedge along the north,
     # where the picture of 1936 has it. That this one still stood in 1938 is inferred. In both pictures its west end is a rounder bush.
@@ -1384,7 +1390,7 @@ LIGHTS = dict(
     cinema=[(-7.0, 33.4, 4.2, 1900, 0.2), (-10.8, 33.0, 4.2, 1500, 0.2), (-7.9, 37.6, 4.6, 700, 0.2), (2.1, 30.0, 3.4, 130, 0.15), (2.0, 20.0, 3.4, 130, 0.15)],
     hotel=[(39.5, 2.4, 8.7, 320, 0.2), (33.0, -3.2, 3.3, 300, 0.2), (21.0, -4.0, 3.3, 420, 0.2), (39.6, 2.6, 3.2, 180, 0.15), (28.0, 3.0, 3.1, 120, 0.15), (17.0, 3.0, 3.1, 120, 0.15), (40.0, -11.0, 7.6, 160, 0.12), (24.0, -3.0, 7.4, 150, 0.12)],
     townhall=[(36.6, 26.0, 3.3, 260, 0.2), (31.0, 25.5, 7.6, 220, 0.2)],
-    market=[(-21.1, -9.6, 3.7, 420, 0.12), (-15.0, -11.8, 3.7, 380, 0.12), (-18.0, -5.1, 13.4, 900, 0.12)],
+    market=[(-21.1, -9.6, 3.4, 420, 0.12), (-15.0, -11.8, 3.4, 380, 0.12), (-18.0, -5.1, 13.1, 900, 0.12)],
 )
 
 
@@ -1439,7 +1445,7 @@ def evening(sites, group, posts):
             m["glow"] = 5.0
             next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Color"].default_value = (1.0, 0.76, 0.48, 1)
     for key, rows in LIGHTS.items():
-        m = moves.PLACES.get(key) or (sites.get(key) or {}).get("matrix")
+        m = moves.MARKET if key == "market" else (sites.get(key) or {}).get("matrix")          # the market itself, not the sheet of its cameras
         if m:
             for x, y, z, watts, size in rows:
                 p = Matrix(m) @ Vector(survey.true(key, (x, y, z)))

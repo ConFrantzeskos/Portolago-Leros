@@ -27,7 +27,8 @@ FINE = 0.002                               # no built line may leave its true cu
 SEEN = radians(1.2)                        # a turn between two neighbouring pieces that the eye takes for a corner
 
 COARSE = 1.5                               # a second source needn't be as fine as the first, but a mistake of this size it must be able to show
-KERB_HIGH = 0.13      # the top of a pavement above the road beside it
+KERB_HIGH = 0.13                           # the top of a pavement above the road beside it
+MARK = 12.0                                # how far, in metres, a written street level still shapes the pavement round it
 KERB = 0.6            # what a kerb and a wall may miss each other by before it is called a fault: each is read to about 0.4 m
 ENDS = 0.6                                 # a house is turned wrong when its ends stand further out than this
 LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
@@ -236,7 +237,7 @@ def test_lines(name):
 def pavement(e, n, reach=22.0, floor=0.15):
     """The top of the pavement about 1938 in the flat town: the natural ground, raised as the streets were, and drawn to every level that somebody wrote down,
     to the foot of every building that has a measured level, and to the quay. A building may give the street round it point by point (`street`: x and y on its
-    own sheet, and how far below its floor the road lies, whose kerb is KERB_HIGH). There the pavement keeps to those points within a few metres. Numbers or NumPy arrays; NaN outside."""
+    own sheet, and how far below its floor the road lies if its kerb is KERB_HIGH: a lower kerb means a higher road, not a lower pavement). There the pavement keeps to those points within a few metres. Numbers or NumPy arrays; NaN outside."""
     import numpy as np
     from shapely.geometry import LineString
     if "pavement" not in _read:
@@ -255,17 +256,23 @@ def pavement(e, n, reach=22.0, floor=0.15):
         pts = np.array(pts + near)
         base = ground(pts[:, 0], pts[:, 1])
         base = np.where(np.isnan(base), d["quay"]["level"] - d["ground"]["streets_above_gardens"], base)
-        _read["pavement"] = pts, pts[:, 2] - base - d["ground"]["streets_above_gardens"], None
+        off = pts[:, 2] - base - d["ground"]["streets_above_gardens"]
+        # The levels that the architects wrote to the centimetre are met exactly: what the smooth surface misses at each of them is spread over the street round it
+        mark = np.array([(q[1], q[2], q[3]) for q in d["written"]["streets"] if q[4] <= 0.1])
+        _read["pavement"] = pts, off, None, (mark[:, :2], np.zeros(len(mark)))
+        far = ((mark[:, None, :2] - mark[None, :, :2]) ** 2).sum(2)
+        spread = mark[:, :2], np.linalg.solve(np.exp(-far / (2 * MARK ** 2)), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in mark]))
+        _read["pavement"] = pts, off, None, spread
         if near:                                            # a level written on a plan close by holds as well
             near += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"] if min(hypot(q[1] - p[0], q[2] - p[1]) for p in near) < 30]
-            _read["pavement"] = pts, _read["pavement"][1], (np.array(near), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in near]))
-    pts, off, near = _read["pavement"]
+            _read["pavement"] = pts, off, (np.array(near), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in near])), spread
+    pts, off, near, spread = _read["pavement"]
     e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
     out = ground(e, n) + layer("land")["ground"]["streets_above_gardens"]
     flat, add = np.column_stack([e.ravel(), n.ravel()]), []
     for q in np.array_split(flat, max(1, len(flat) // 4000)):
         w = np.exp(-((q[:, None] - pts[None, :, :2]) ** 2).sum(2) / (2 * reach ** 2)) * pts[:, 3]
-        add.append(w @ off / (w.sum(1) + floor))
+        add.append(w @ off / (w.sum(1) + floor) + np.exp(-((q[:, None] - spread[0][None]) ** 2).sum(2) / (2 * MARK ** 2)) @ spread[1])
     out = out + np.concatenate(add).reshape(e.shape)
     if near is not None:
         d2 = ((flat[:, None] - near[0][None, :, :2]) ** 2).sum(2)

@@ -4,6 +4,8 @@ For everybody who works on Portolago, person or program: the builder, the render
 
 > **The founding rule: [verified.md](verified.md).** Nothing carries weight until a second, unrelated source has confirmed it, read by somebody who didn't know the answer, in research and analysis as in building and writing. Read that page first.
 >
+> **Everything we know and where it came from** is in the shared library, [research/README.md](../../../research/README.md). Every search starts there.
+>
 > **Then [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
 
 ## What we are making

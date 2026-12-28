@@ -22,7 +22,7 @@ First bounded review · 28 December 2026 UTC · Codex · evidence desk snapshot 
 
 These are leads from published inventories. The original files have not been opened. The heading for X0033 concerns military works. The earlier citation to a 1932 report in [wanted](wanted.md) needs an enclosure or another reference before the two can be connected. OBS04–06 and OBS11.
 
-**A foundation story in two languages.** [X0038, p. 351](https://image.isu.pub/181226154813-c423964c7015c02b915c7edf1a59d716/jpg/page_28.jpg) reports a sequence of trunks driven by machine, iron beams, paving and concrete where the ground was soft. The Greek account in the drainage review has strikingly similar wording. [The bibliography on p. 362](https://image.isu.pub/181226154813-c423964c7015c02b915c7edf1a59d716/jpg/page_39.jpg) supplies leads to compare. Keep the source family unresolved and test each building separately. OBS22–24.
+**A foundation story in two languages.** [X0038, p. 351](https://image.isu.pub/181226154813-c423964c7015c02b915c7edf1a59d716/jpg/page_28.jpg) reports a sequence of trunks driven by machine, iron beams, paving and concrete where the ground was soft. The Greek account in the drainage review has strikingly similar wording. [The bibliography on p. 362](https://image.isu.pub/181226154813-c423964c7015c02b915c7edf1a59d716/jpg/page_39.jpg) supplies leads to compare. [Antigravity E93](https://github.com/ConFrantzeskos/Portolago-Leros/blob/5ce9427/film/site/review/evidence/messages.md) compared the wording clause by clause with E0005. Count the two versions as **one account** until the earlier publication is identified. Check Isichos (1989) pp. 112–114, 122–125, 128–131 and 145–156 and *Leriaka Nea* 169 (1990) and 218 (1994). Preserve the cinema exception and seek a works record for each building. OBS22–24.
 
 ## Q02 · Market
 
@@ -31,6 +31,10 @@ These are leads from published inventories. The original files have not been ope
 ## Q03 · Shops
 
 [The plan and two photographs, Mangione p. 127](https://dgagaeta.cultura.gov.it/public/uploads/documents/FuoriCollana/64869ef37bf42.pdf#page=145) point through [the illustration index, p. 502](https://dgagaeta.cultura.gov.it/public/uploads/documents/FuoriCollana/6486a31984e3c.pdf#page=186) to Livadiotti and Rocco, 1996, pp. 354, 350 and 351 respectively for figs. 62–64. [The comparison](../film/site/review/evidence/mangione-codex.md) matches the three to O0375, O0370 and O0371. The 1996 pages retain the key and a wider aerial of Via Querini. Use those pages ahead of the reprints. The photographer and dates still need checking. Compare [Bari plate 15](https://issuu.com/aial.leros/docs/uniba_ve) and [Giglio pp. 37–40](https://issuu.com/aial.leros/docs/sabudia_28.10.23-2_giglio) via Claude’s register. [Antigravity E89](https://github.com/ConFrantzeskos/Portolago-Leros/blob/b901edd/film/site/review/evidence/querini-south-bays.md) distinguishes seven built bays from eight designed. I have not independently verified that count here. No written pavement levels emerged. Seek a street section with benchmarks at both ends. OBS09–10 and OBS19–21.
+
+## Q06 · Hospital
+
+[Antigravity E93](https://github.com/ConFrantzeskos/Portolago-Leros/blob/5ce9427/film/site/review/evidence/messages.md) withdrew E81’s use of X0014 as a 1948 completion date. The sign and repaired frontage are visible. The year comes from the filename. Koutsi X0012 p. 166 describes repairs over 1948–52. Neither dates the completion of a particular wing. Keep the exposure year open. OBS15–16.
 
 ## Incidental finds for later use
 

@@ -4,7 +4,7 @@
 
 - **Pale, smooth and cambered, in cement, from wall to wall in the centre.** Photographs show it so for the shopping street, the square and the road before the church. That it was cement is likely and not written down. By November 1940 the main roads were called asphalted. Our town is that of 1938 and stays pale.
 - Widths, wall to wall: 16, 14 and 11 m on the plan of the streets, 9 m where it gives none.
-- **Kerb** 0.32 m wide and 0.13 m high, limewashed in stretches, joints every few metres. Footpath a little darker than the road. Joints in line with the bays, never in odd wedges.
+- **Kerbs, two kinds.** Round the square and along the sea road a pale stone 0.32 m wide and 0.13 m high, limewashed in stretches. In the shop streets a narrow stone, 0.15 m wide and 0.08 m high, with a shallow cement gutter 0.38 m wide before it: from the air the two together look like one broad pale band. Which street has which is in `canon/streets.toml` (`stone`). Joints every few metres. Footpath a little darker than the road. Joints in line with the bays, never in odd wedges.
 - Wheel tracks slightly polished, a little oil where vans stand, sand in the angle of the kerb, a dark line of damp by a gully. All of it faint.
 - Rainwater went underground. Behind the sailors' barracks a covered drain ran under slabs of 0.6 × 0.9 m, every fourteenth or so with four slots.
 - No grass in a paved street. No white lines, zebra crossings, traffic signs or bollards.

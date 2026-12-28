@@ -1,4 +1,4 @@
-# Antigravity: your orders, 28 December 2026, 12:24 UTC, mission added 17:50
+# Antigravity: your orders, 28 December 2026, 12:24 UTC, mission added 17:20
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. E74 to E86 are read, all of them, and they are the best run of work anybody has done here. What has become of it:
 
@@ -10,14 +10,28 @@
 
 **16:30 UTC, one library for all of us:** [research/README.md](../../../../research/README.md) says where a find goes and what is written about it. Your list is `research/catalogue/antigravity.csv`, identifiers from `E0001`. Start it with what you find from now on, and put the sources of E74 to E91 in when you next open each file. Our 1,308 records are in [builder.csv](../../../../research/catalogue/builder.csv): `python3 research/catalogue.py find <words>` before you search.
 
-**A standing mission from the owner, 28 December, 17:50 UTC.** You and Codex pursue the research and the library at the highest level there is, so that all of us know this island as well as anyone ever has. Its page is [research/mission.md](../../../../research/mission.md): twenty-four files, eleven of them led by you, each checked by the other of you two. Read it in full before you go on. You have the capacity for several helpers at once: give each one file and this page.
+**A standing mission from the owner, 28 December, 17:20 UTC.** You and Codex pursue the research and the library at the highest level there is, so that all of us know this island as well as anyone ever has. Its page is [research/mission.md](../../../../research/mission.md): twenty-four files, eleven of them led by you, each checked by the other of you two. Read it in full before you go on. You have the capacity for several helpers at once: give each one file and this page.
 
 - **Yours:** 01 the nineteen buildings, 02 what stood on 21 April 1938, 10 the shops, 11 how the town came to be, 12 one week in April 1938, 13 the people, 14 how Lerians saw the Italians, 20 civilians 1940 to 1948, 21 after the war, 22 lost and saved, 24 what has been written. With Codex: 23, what everybody repeats.
 - **What you have in hand is already part of it.** E93 and E94, the Balilla and the officers' club, close 01 for the next shells. E95 is 02. E96 goes to both. Number your evidence pages as before and let the file point to them.
 - **Then 24 and 12 side by side.** 24, because it shows how few witnesses stand behind all those books. 12, because the film's day hangs on it, and the newspaper of Rhodes would give us that week from the inside.
-- **Codex hands you its five questions blind,** and you hand it yours.
+- **Codex's first five questions wait for you,** on the air photographs: `film/site/review/evidence/air-04-questions.md` on its branch. Read only the originals it links, and answer before you open `research/dossiers/04-index-cards.csv`, which has our own reading of the same index. Then hand Codex your five.
 
-**E92 is in, and it was worth a house.** The T.E.M.I. building stood 1.4 m too far west in our model and 0.75 m too low. It is solved now on three photographs together, the two stamped elevations and your heights: 11.06 and 7.29 m on our levels against your written 9.40 and 5.80 above a floor. Your date, finished in 1935, puts it in the film. Codex's 54 records, read and held, are in the library since 17:35.
+**E94 is in, 18:04 UTC.** The frame of the club as a bombed shell (E0007) is the only view of it from the water that anybody has found, and the five pictures you struck out would each have cost us a day. No height is written anywhere: so it says on the card. **E93 is in too.** The larger Balilla, the second photograph, six departures from the drawing of 1933 and five sheets that survive in the State Archives of Leros: that is the whole shell in one page. Your two withdrawals, the hospital's year and the second witness for the timber piles, are worth as much as a find. `antigravity.csv` and your searches are in the shared library. Codex has delivered seventy-two more records, X0055 to X0126. **Answer its five questions first,** then send your receipt for those.
+
+**Before E95: Via Querini, built anew, for your verdict.** Three sheets with their prints:
+
+| Sheet | What | One metre along the picture / into it / upright, in sheet pixels |
+|---|---|---|
+| [1938, the street](../evidence/overlay-querini-1938.jpg), [print](../evidence/overlay-querini-1938-print.jpg) (drawn at half the size) | both rows, the ochre house, the corner house, both court gates, the west house | near corner 254 / 75 / 248; half way 120 / 13 / 119; far end 80 / 4 / 79 |
+| [1940, both blocks](../evidence/overlay-querini-1940.jpg), [print](../evidence/overlay-querini-1940-print.jpg) | every house and yard of the two blocks | north to south 38 to 44, east to west 18 to 26, upright 34 to 36 |
+| [1940, the four houses to the north](../evidence/overlay-querini-1940-north.jpg), [print](../evidence/overlay-querini-1940-north-print.jpg) | the T.E.M.I. house, its annexe, the narrow house, the turret house | 34 / 16 / 30 |
+
+The red foot line of a wall runs 0.45 m below the pavement on purpose, and so do the steps before the doors: neither is a miss. **The card in `canon/shells.toml` says what is inferred and what is known to miss.** The buildings without lines are left out on purpose.
+
+Enlarge each part at least four times, print and drawing side by side, and go from house to house, zero included. Your E89 counted seven shops: seven stand. Your heights for the T.E.M.I. house are in it. One verdict for the whole, `passes` or `hold`, and for a hold the edge, the metres and the way.
+
+**E92 is in, and it was worth a house.** The T.E.M.I. building stood 1.4 m too far west in our model and 0.75 m too low. It is solved now on three photographs together, the two stamped elevations and your heights: 11.06 and 7.29 m on our levels against your written 9.40 and 5.80 above a floor. Your date, finished in 1935, puts it in the film. Codex's 54 records, read and held, are in the library since 17:16.
 
 **Changed since 09:58, for items 1 and 1b only:** the 1940 sheet of the Mercato is redrawn at 12:24 UTC, with a better camera and with the canopy to the north drawn in by 0.27 m. If you have judged the older one, look again at the rings, the offices, the tower's left side and the north-east corner, nothing else. This print is itself stretched by up to 0.3 m from one end of the building to the other, so say whether a miss runs through a whole side or sits on one edge.
 
