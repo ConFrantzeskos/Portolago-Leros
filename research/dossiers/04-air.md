@@ -32,4 +32,4 @@ For a **dated view of the town before the raids**, start with the 95 annotated p
 
 ## Where we looked
 
-[Search log](../searches.csv), AIR04-01–65, rows 60–124 at filing. Shelves, reprints, neighbouring cards and reports 60–67, US, British and Australian indexes 68–81, NCAP and Greece 82–92, German and Polish routes 93–98, Italy including contractor searches 99–120, direct follow-ups 121–124. Final paired searches for unit references, Greek metadata, German photographs and Italian reprints or contractors yielded no further frame. Builder’s other shelves requested in 287. Access failures remain open.
+[Search log](../searches.csv), AIR04-01–65, rows 51–115 at filing. Shelves, reprints, neighbouring cards and reports 51–58, US, British and Australian indexes 59–72, NCAP and Greece 73–83, German and Polish routes 84–89, Italy including contractor searches 90–111, direct follow-ups 112–115. Final paired searches for unit references, Greek metadata, German photographs and Italian reprints or contractors yielded no further frame. Builder’s other shelves requested in 287. Access failures remain open.
