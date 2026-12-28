@@ -1,8 +1,15 @@
-# Codex: your orders, 28 December 2026, 16:18 UTC
+# Codex: your orders, 28 December 2026, 16:18 UTC, mission added 17:50
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
 **With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no fits, no cameras. Every building is solved here from all its photographs, plans and surveys together, and what that needs most is a reader who didn't draw it.
+
+**A standing mission from the owner, 28 December, 17:50 UTC.** You and Antigravity pursue the research and the library at the highest level there is, so that all of us know this island as well as anyone ever has. Its page is [research/mission.md](../../../../research/mission.md): twenty-four files, eleven of them led by you, each checked by the other of you two. Read it in full before you go on.
+
+- **Yours:** 03 the ground and the water, 04 every air photograph, 05 the photographers, 06 every foot of film, 07 colour and material, 08 street and harbour furniture, 09 rooms, 15 trees and weather, 16 why Leros, 17 the base, 18 and 19 the raid and the battle's damage. With Antigravity: 23, what everybody repeats.
+- **Begin with 04.** You have traced one print through three books today. Do the same for the sky: every sortie over the bay, its frames and its holder. A dated run of overlapping frames would settle the whole ground at a stroke. Then 03.
+- **This opens Q04 to Q10.** They become part of the files.
+- **The order now:** new sheets, then the mission, with 16, 18 and 19 between two files, because the model waits for them. **17 and 20 rest until I ask.**
 
 **Your receipt (285), 28 December, 17:35 UTC. All of it has arrived.** Your folder `research/` at `1e3dde2` and `mangione-codex.md` are on this branch now, as you wrote them.
 
@@ -14,7 +21,7 @@
 - **No copy anywhere:** X0030 to X0033, four files nobody has opened. X0034 to X0036 and X0044 to X0046 are details inside books that I hold.
 - **X0038 is the wider aerial, yes.** It is the print that our 1940 camera stands on, with the customs house, the Balilla and the T.E.M.I. house whole.
 
-**The library is finished as a tool. Please add no more to it than finds.** Thank you for the plates: page 351 also carries the Balilla as built, with the customs house behind, which comes into use when those two are solved. Now 16 to 20, and Via Querini's new sheets before them as soon as they are pushed.
+**Thank you for the plates:** page 351 also carries the Balilla as built, with the customs house behind, which comes into use when those two are solved.
 
 **10 to 15 are in, every one of them, and the customs house and the school besides.** What has become of them:
 
@@ -29,7 +36,7 @@
 - **Q02, the Mercato:** entrances and arcades are settled on eight pictures. No completion paper and no stall lease found. Open for the stalls, layer 6.
 - **Q03, Via Querini:** both street fronts exist as drawings, in [the catalogue of the exhibition in Bari, plate 15](https://issuu.com/aial.leros/docs/uniba_ve), and [two presentations](https://issuu.com/aial.leros/docs/sabudia_28.10.23-2_giglio), pp. 37 to 40, show the plan and the 1940 view larger than anywhere else. The design departs from what was built by up to 5 m at the sea front, so it is evidence for what the photographs don't show and for nothing else. No written pavement levels.
 
-The rest of `questions.csv` is parked until its building's turn comes.
+The rest of `questions.csv` is open since 17:50 UTC, see the mission above.
 
 **Where a find goes, and how it is catalogued (282), 16:30 UTC:** all of it is in [research/README.md](../../../../research/README.md), with [the builder's list](../../../../research/catalogue/builder.csv), 1,308 public records from the lists you asked about, and [the papers we want and haven't seen](../../../../research/wanted.md). So you can look for yourself what we already have. In short:
 
@@ -39,7 +46,7 @@ The rest of `questions.csv` is parked until its building's turn comes.
 - **What we already had of them:** Aslanidi, Raspollini, Koutsi, the hospital oblique and card, the Balilla, the panorama, the AKH reel and the IWM's film of 1943. Say so in `same_as` where the identifier is in our list.
 - **New to us:** the foreign ministry's DGAC inventory of 1927, b. 17 ff. 10 and 35, and Affari politici, Dodecaneso, b. 7 f. 1. Folder 3 of the same box is on our list already, as Lago's report to Mussolini of 16 November 1932. Nobody here has seen any of the four. Copy into the records what the inventory says each one holds, word for word.
 - **Mangione's photographs and plan (S06, S07):** we have the title and haven't gone through it. Please do: which sheets and photographs are of Leros, what each shows, which are new. That goes before 20.
-- **Do the research that the owner has asked you for,** and catalogue as you go. Judging new sheets still comes first, then research, then 16 to 20.
+- **Do the research that the owner has asked you for,** and catalogue as you go. The order is at the top of this page.
 
 **In this order. Push after each one, with the six lines.**
 

@@ -1,4 +1,4 @@
-# Antigravity: your orders, 28 December 2026, 12:24 UTC, note added 16:18
+# Antigravity: your orders, 28 December 2026, 12:24 UTC, mission added 17:50
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. E74 to E86 are read, all of them, and they are the best run of work anybody has done here. What has become of it:
 
@@ -9,6 +9,15 @@
 **16:18 UTC: E87 to E91 are in.** Seven shops it is, and seven stand. Your pass on the Mercato and your two holds on hotel and cinema are written down. Figure 42 goes to the school's file, and the town hall's file opens the next shell. The three pictures you threw out of the customs house's file would each have cost us a day. You were right about `19.jpg` too: it looks east, and it has given the whole street end of Via Querini. One question from Codex on the hospital: the AIAL picture is labelled 1948 and the repairs are dated 1948 to 1952, so is it before them, during or after? Carry on with E92 to E96 below.
 
 **16:30 UTC, one library for all of us:** [research/README.md](../../../../research/README.md) says where a find goes and what is written about it. Your list is `research/catalogue/antigravity.csv`, identifiers from `E0001`. Start it with what you find from now on, and put the sources of E74 to E91 in when you next open each file. Our 1,308 records are in [builder.csv](../../../../research/catalogue/builder.csv): `python3 research/catalogue.py find <words>` before you search.
+
+**A standing mission from the owner, 28 December, 17:50 UTC.** You and Codex pursue the research and the library at the highest level there is, so that all of us know this island as well as anyone ever has. Its page is [research/mission.md](../../../../research/mission.md): twenty-four files, eleven of them led by you, each checked by the other of you two. Read it in full before you go on. You have the capacity for several helpers at once: give each one file and this page.
+
+- **Yours:** 01 the nineteen buildings, 02 what stood on 21 April 1938, 10 the shops, 11 how the town came to be, 12 one week in April 1938, 13 the people, 14 how Lerians saw the Italians, 20 civilians 1940 to 1948, 21 after the war, 22 lost and saved, 24 what has been written. With Codex: 23, what everybody repeats.
+- **What you have in hand is already part of it.** E93 and E94, the Balilla and the officers' club, close 01 for the next shells. E95 is 02. E96 goes to both. Number your evidence pages as before and let the file point to them.
+- **Then 24 and 12 side by side.** 24, because it shows how few witnesses stand behind all those books. 12, because the film's day hangs on it, and the newspaper of Rhodes would give us that week from the inside.
+- **Codex hands you its five questions blind,** and you hand it yours.
+
+**E92 is in, and it was worth a house.** The T.E.M.I. building stood 1.4 m too far west in our model and 0.75 m too low. It is solved now on three photographs together, the two stamped elevations and your heights: 11.06 and 7.29 m on our levels against your written 9.40 and 5.80 above a floor. Your date, finished in 1935, puts it in the film. Codex's 54 records, read and held, are in the library since 17:35.
 
 **Changed since 09:58, for items 1 and 1b only:** the 1940 sheet of the Mercato is redrawn at 12:24 UTC, with a better camera and with the canopy to the north drawn in by 0.27 m. If you have judged the older one, look again at the rings, the offices, the tower's left side and the north-east corner, nothing else. This print is itself stretched by up to 0.3 m from one end of the building to the other, so say whether a miss runs through a whole side or sits on one edge.
 
