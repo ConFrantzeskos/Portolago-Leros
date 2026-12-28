@@ -34,7 +34,7 @@ from shapely.ops import unary_union
 import arredi
 import rooms as fittings
 import tamarisk
-from hospital import settle, Works, common
+from hospital import Works, common
 from kit import Body, Path, casement, rect, roller
 import materials as M
 import canon
@@ -595,4 +595,4 @@ def build(key="regina"):
     rooms(o, path)
     arredi.regina(o.group, F)
     square(o.group, mats)            # not among the parts returned, or the street would be led round the hedge
-    return o.group, mats, o.make() + [settle(b.make(mats)) for b in (o.reveals, o.cast, o.tile)]
+    return o.group, mats, o.make() + [b.make(mats) for b in (o.reveals, o.cast, o.tile)]

@@ -46,7 +46,6 @@ several patterns and colours), and all furniture. The press of 1938 lists 19 roo
 import random
 from math import atan2, cos, exp, hypot, pi, radians, sin
 
-import bmesh
 import bpy
 from mathutils import Vector
 from shapely import affinity
@@ -681,16 +680,6 @@ def plan():
     return wings, box(E, N, W, S)
 
 
-def solid(ob):
-    """Turn every face outwards, so that bevels and smoothing agree across each edge."""
-    bm = bmesh.new()
-    bm.from_mesh(ob.data)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(ob.data)
-    bm.free()
-    return ob
-
-
 def runs(length, gaps):
     """The stretches of a wall left between gaps."""
     s, out = 0.0, []
@@ -730,7 +719,7 @@ def build(key="hotel"):
     billiards(inner, fit, small)
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
-    objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, outside, inner, soft, fit, small)]
+    objects = [b.make(mats, outward=True) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, outside, inner, soft, fit, small)]
     arredi.hotel(group, F0, FS, N + THICK + 0.22, SEATS)
     return group, mats, objects
 

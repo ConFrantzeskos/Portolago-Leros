@@ -48,7 +48,7 @@
 
 1. **Find the photographer first.** Place, height, direction and lens are worked out from things that aren't on trial: other buildings, the wall, the hills. A camera fitted on a building's own corners proves the building's shape. It can't prove where it stands or how big it is.
 2. **Hold points back.** At least a third of the points, and never fewer than four, are kept out of the fit and named before it is run. Only they count as the test.
-3. **Lay the bare model over the picture** at the photograph's own size: grey, no materials, edges as thin lines. Whoever judges it isn't the one who fitted it.
+3. **Lay the bare model over the picture** at the photograph's own size: grey, no materials, edges as thin lines. Whoever judges it isn't the one who fitted it. There are two judges, neither knows the other's verdict, and one hold holds the building.
 4. **Write down the misses** in pixels, and in metres at that distance. The limits are those of the table above. A miss of three times the limit is a mistake in the model, in the camera or in the date of the picture, and it is explained in one line.
 5. **Then mend the model and draw it again, until the lines fall on the building.** A miss that is written down and left isn't a check. The one who drew the overlay looks at it whole and at full size, and doesn't call it close while anybody can see a gap.
 6. **Ask what year it is.** A picture of 1944 shows the damage, one of 1933 a town half built. The sheet of the building says what had changed.
@@ -66,7 +66,7 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 
 ## Before a wall is drawn
 
-These five questions are here because each was skipped once, and the building had to be made again. The answers stand on the building's card in [canon/shells.toml](../canon/shells.toml), and `canon.py` holds every shell that has none.
+These six questions are here because each was skipped once, and the building had to be made again. The answers stand on the building's card in [canon/shells.toml](../canon/shells.toml), and `canon.py` holds every shell that has none.
 
 1. **Has somebody already measured it?** Look for a survey first, in the restorers' papers, the State's gazette and the theses. The restorers' survey of the cinema lay in our archive while its back wall, with four rows of windows, was being invented.
 2. **What does every photograph say, all at once?** One picture can't tell a wall further back from a wall that is lower. The hotel's tower was drawn 8.5 m square from a sheet. Four photographs together say 7.9.
@@ -74,7 +74,9 @@ These five questions are here because each was skipped once, and the building ha
 4. **Is it as it was?** A wall of today may have been rebuilt, and a photograph of the war shows the damage. Only what is the same in the old print and the new one is measured on the new one.
 5. **Which parts does no source show?** They are listed as inferred. What is listed can be looked for.
 
-Then the bare model is laid over every photograph, mended until its edges fall on the building, and handed to somebody who didn't make it.
+6. **Is every opening what we call it?** Lay two photographs of the same wall side by side and ask of each opening whether it is a door or a window. The cafe's door and window on Via Querini had changed places, and each photograph alone let it pass.
+
+Then the bare model is laid over every photograph, mended until its edges fall on the building, and handed to somebody who didn't make it. It is also looked at in plain grey light from every side, and `skins.py` is run on it: a black patch is a fault in the model, not a shadow.
 
 ## All sources in one solution
 

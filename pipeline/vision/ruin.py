@@ -15,7 +15,6 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 import materials as M
-from hospital import settle
 from kit import Body, Path
 
 
@@ -225,4 +224,4 @@ def wing(group, seed=5):
     print("SCAR", count, "fallen stones", flush=True)
     for b in (wall, parts, heap):
         b.v = [(x, y, z + T.LIFT) for x, y, z in b.v]
-        settle(b.make(mats, 24))
+        b.make(mats, 24)

@@ -1164,7 +1164,7 @@ def wing(o):
     gaps = unary_union([rect(sea(x), -1, a, head + 1) for x, a in seaside[:2]])
     out, top = 0.16, 4.40
     shape = box(sea(portal[0]) + 0.002, -0.05, sea(portal[1]), top).difference(gaps)
-    w.panel(front, shape, out - 0.024, 0.0, "slabs", "slabs", "slabs", "slabs")
+    w.panel(front, shape, out - 0.024, -0.012, "slabs", "slabs", "slabs", "slabs")
     edges = [portal[0] + 0.002] + [v for x, a in seaside[:2] for v in (x - a / 2, x + a / 2)] + [portal[1]]
     courses, joints = [low_sill, 1.21, 2.00, 2.79, head], [portal[0] + 0.002, 5.65, 6.82, 7.99, 9.15, 9.70, 10.90, 12.11, 13.32, portal[1]]
     grid = [box(sea(a), lo, sea(c), hi) for a, c in zip(edges[::2], edges[1::2]) for lo, hi in zip([0.0] + courses, courses)]

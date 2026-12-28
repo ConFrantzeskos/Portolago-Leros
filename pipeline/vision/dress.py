@@ -172,11 +172,14 @@ def dress(sites, top, put, scene):
 
     # Shops and houses round Via Querini -------------------------------------------------------------------------
     if "querini" in sites:
-        base = 1.80
-        for key, x, y, z, seed, wide in (("sea", 2842.0, -3926.2, 5.35, 21, 1.20), ("sea", 2815.5, -3935.2, 5.05, 22, 1.20), ("sea", 2779.4, -3916.2, 3.25, 23, 1.05), ("corner", 2848.35, -3909.0, 3.70, 24, 1.05),
-                                         ("east", 2855.95, -3876.9, 5.05, 25, 1.20), ("east", 2857.5, -3863.0, 4.95, 26, 1.20), ("west", 2771.0, -3883.4, 3.35, 27, 1.05), ("terrace", 2807.5, -3861.1, 4.95, 28, 1.05),
-                                         ("island-east", 2813.9, -3849.1, 4.90, 29, 1.20), ("island-turret", 2848.0, -3841.6, 4.90, 30, 1.20)):
+        # On plain wall, clear of windows, over the balconies. The last figure is how far the plaster lies behind the outline there.
+        base = querini.SITES["querini"]["level"]
+        for key, x, y, z, seed, wide, back in (("sea", 2842.93, -3926.86, 5.90, 21, 1.20, 0.08), ("sea", 2815.51, -3935.07, 6.10, 22, 1.20, 0.0), ("sea", 2778.72, -3916.28, 5.90, 23, 1.05, 0.0),
+                                               ("corner", 2848.97, -3909.14, 5.60, 24, 1.05, 0.0), ("east", 2856.79, -3877.12, 5.60, 25, 1.20, 0.0), ("east", 2856.44, -3864.19, 5.60, 26, 1.20, 0.15),
+                                               ("west", 2770.32, -3883.06, 5.80, 27, 1.05, 0.0), ("terrace", 2807.62, -3863.42, 5.60, 28, 1.05, 0.15),
+                                               ("island-east", 2815.65, -3852.24, 5.30, 29, 1.20, 0.0), ("island-turret", 2848.27, -3845.98, 5.30, 30, 1.20, 0.0)):
             px, py, faces = wall(key, x, y)
+            px, py = px - back * cos(radians(faces)), py - back * sin(radians(faces))
             flag("kingdom", wide, 0.14 + 0.03 * (seed % 3), 1.85, 50, seed, px, py, base + z, radians(faces + 90))
         cafe(top, group, put, held)
         morning(top, group)
@@ -233,13 +236,14 @@ class Tables:
 
 def cafe(top, group, put, held):
     """The tables of the postcard: two loose rows along the end of the seafront block and the corner house, a way left free along the wall."""
-    path = [(2842.9, -3926.0), (2844.5, -3923.3), (2845.6, -3920.8), (2846.6, -3917.2), (2847.6, -3912.3), (2848.6, -3907.5), (2849.4, -3903.6)]
+    corner = (2847.0, -3918.09)
+    path = [(2842.79, -3927.06), (2844.15, -3924.96), (2845.27, -3922.73), (2846.12, -3920.38), corner, (2849.88, -3904.97)]       # the outline in querini.py
     line = LineString(path)
     tones = ("7a5a3a", "4d5a4a", "8c7656")
     made = [held(life.cafe_table(n, tones[k % 3], 40 + k, k % 4 == 1)) for k, n in enumerate((4, 3, 4, 2, 3, 2, 3, 2))]
     # Free: a way along the wall, and the last steps to the house door and the café's two doors (querini.corner)
-    home, doors = line.project(Point(2846.6, -3917.2)), []
-    for q in (2.75, 9.10, 12.30):
+    home, doors = line.project(Point(corner)), []
+    for q in (3.16, 9.95, 11.45):
         a, b = line.interpolate(home + q), line.interpolate(home + q + 0.05)
         u = hypot(b.x - a.x, b.y - a.y)
         doors.append(LineString([(a.x, a.y), (a.x + 1.9 * (b.y - a.y) / u, a.y - 1.9 * (b.x - a.x) / u)]).buffer(0.45, cap_style=2))
