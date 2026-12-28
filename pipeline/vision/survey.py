@@ -25,11 +25,11 @@ def along(v, points):
     return p + (v - a) * (q - p) / (b - a)
 
 
-# The hotel, solved on 27 December 2026 from five pictures at once: albergo-roma.jpg, AIAL's exhibition panel 23, the square, the air photograph of 1940 and the
-# satellite picture of 2024. Cameras, place and about ninety edges of the building were unknown together, held by the Mercato as mended. Each picture was left
+# The hotel, solved on 27 December 2026 from seven pictures at once: albergo-roma.jpg, AIAL's exhibition panels 23 and 24, the square, the air photograph of 1940,
+# the satellite picture of 2024 and a private photograph of today from the water, which has the sea front square on and gives the distance between its piers. Cameras, place and about ninety edges of the building were unknown together, held by the Mercato as mended. Each picture was left
 # out in turn: the tower stays 8.0 by 7.9 m, edges and heights within 0.1 m of one another, the whole building's place within 0.45 m. Bernabiti's ground plan
 # (Martinoli & Perotti 1999), scaled on that tower, agrees to 0.1 m at the arcade's back wall and the north step, which weren't given to the solution.
-ALONG = [(10.15, 10.76), (15.25, 15.52), (20.50, 20.28), (25.50, 25.04), (30.55, 29.80), (35.92, 35.77), (44.42, 43.63)]          # x: the piers to the sea, 4.76 m apart, then the tower
+ALONG = [(0.93, 2.15), (10.15, 10.97), (15.25, 15.68), (20.50, 20.42), (25.50, 25.15), (30.55, 29.88), (35.92, 35.77), (44.42, 43.63)]          # x: the end by the cinema, the piers to the sea, 4.73 m apart, then the tower
 RUN = [(-24.08, -30.72), (-21.60, -28.55), (-19.70, -26.72), (-15.14, -22.40), (-13.93, -21.52), (-9.39, -17.20), (-8.20, -16.34), (-3.66, -12.12), (-2.10, -10.42), (6.40, -2.54)]                                                                                              # y: north end, the three bays to the west, the tower
 UP = [(0.00, 0.00), (2.20, 2.11), (3.60, 3.15), (4.71, 4.00), (5.10, 4.38), (7.20, 6.50), (7.55, 6.84), (8.93, 7.97), (9.10, 8.35), (10.30, 9.35), (10.56, 9.67), (11.12, 10.33), (12.20, 11.34), (13.10, 12.31), (13.93, 12.93), (14.23, 13.18)]                                                                               # z: arches' heads, string, first floor, window heads, band, coping, tower
 SLANT, GABLE = 0.064, 0.045                                                # the west front runs outwards going north, by 3.7 degrees from the tower; the north end by 2.6

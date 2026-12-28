@@ -30,6 +30,7 @@ import canon
 ROOT = File(__file__).resolve().parents[2]
 E0, N0 = 484248.950103, 4113389.371344
 KERB, UP, FALL, CAMBER = 0.32, canon.KERB_HIGH, 0.012, 0.018
+LIP = 0.004       # so much a footpath stays below the pavement that a building was built to: enough to keep two faces from sharing a plane, and nothing to trip on
 # OpenStreetMap way: whole width in metres, wall to wall
 WIDTH = {569134401: 16, 303513042: 14, 303513038: 14, 569134451: 14, 303513047: 11, 303513050: 11, 303513049: 11, 303513052: 11, 360599166: 11, 360599167: 11,
          303513037: 9, 303513045: 9, 303513046: 9, 303513051: 9, 360599171: 9, 569134450: 9, 976319991: 13.6, 976319992: 9, 976319995: 9, 569134462: 11, 619555362: 12, 1534646932: 9}
@@ -342,9 +343,17 @@ class Network:
         self.field = field
         z = field.z - 0.03 - UP - 0.04
         held, want = np.zeros_like(field.dry), np.zeros_like(z)
+        # The footpath rises a little from its kerb to the wall, so the grade lies the lower the further a wall stands from the kerb.
+        import shapely
+        x, y = np.meshgrid(field.x, field.y)
+        edge = shapely.boundary(self.road)
+        shapely.prepare(edge)
+        inside = field.cells(self.road)
         for shape, height in floors:
             c = field.cells(shape.buffer(2.6))
-            held, want = held | c, np.where(c, height - UP - 0.04, want)
+            back = np.zeros_like(want)
+            back[c & ~inside] = np.clip(shapely.distance(edge, shapely.points(x[c & ~inside], y[c & ~inside])) - KERB, 0, 5.0)
+            held, want = held | c, np.where(c, height - UP - LIP - FALL * back, want)
         for _ in range(40):
             z = np.where(held, want, soft(z))
         self.grade = soft(z, 2)
@@ -489,7 +498,7 @@ class Network:
         import shapely
         inner = self.kerb.buffer(0.02)
         shapely.prepare(inner)
-        self.runs = []
+        self.runs, self.bends = [], []
         for r in [r for q in polygons(self.road) for r in (q.exterior, *q.interiors)]:
             n = max(8, round(r.length / 1.0))
             p = np.array([(q.x, q.y) for q in (r.interpolate(r.length * k / n) for k in range(n))])
@@ -499,7 +508,13 @@ class Network:
             # The outward side is the one that leaves the carriageway.
             if self.road.contains(Point(*(p[0] + m[0] * 0.2))):
                 m = -m
-            self.runs.append((p, m, self.at(p[:, 0], p[:, 1]), shapely.contains(inner, shapely.points(p + m * KERB * 0.5))))
+            # A wall may stand closer to the road than a kerbstone is wide, as the Mercato's loggia does: the stone then runs in under its foot.
+            self.runs.append((p, m, self.at(p[:, 0], p[:, 1]), shapely.contains(inner, shapely.points(p + m * KERB * 0.25))))
+            # Round a corner the stones are cut to the curve: three more points to each.
+            p = np.array([(q.x, q.y) for q in (r.interpolate(r.length * k / (4 * n)) for k in range(4 * n))])
+            t = np.roll(p, -1, 0) - np.roll(p, 1, 0)
+            t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+            self.bends.append((p, np.column_stack([t[:, 1], -t[:, 0]]) * (1 if np.dot(m[0], (t[0, 1], -t[0, 0])) > 0 else -1)))
 
     def kerbs(self, group, mats):
         """A broad cast kerb with a rounded nose, cut into metre lengths, along every edge that has a footpath behind it. Its points know how far up
@@ -513,7 +528,7 @@ class Network:
         way = np.maximum(way - way[1], 0)
         rnd, gap, wide = random.Random(1936), 0.004, len(sec)
         v, f, rise, seam, bay = [], [], [], [], []
-        for p, m, z, seen in self.runs:
+        for (p, m, z, seen), (fine, out) in zip(self.runs, self.bends):
             n = len(p)
             left = np.cross(np.roll(p, -1, 0)[0] - p[0], m[0]) > 0
             for k in range(n):
@@ -524,21 +539,30 @@ class Network:
                 long = np.hypot(*along)
                 u, own, b0 = along / long, rnd.random(), len(v)
                 low, tip = rnd.gauss(0, 0.0016), rnd.gauss(0, 0.0012)       # no two stones were bedded quite alike
-                for s in (0.0, 0.5, 1.0):
-                    q = p[k] + u * (gap + (long - 2 * gap) * s)
-                    o = m[k] * (1 - s) + m[j] * s
+                arc = [(4 * k + i) % (4 * n) for i in range(5)]
+                bent = max(abs(np.cross(fine[i] - p[k], u)) for i in arc[1:4]) > 0.002
+                steps = (0.0, 0.25, 0.5, 0.75, 1.0) if bent else (0.0, 0.5, 1.0)
+                for s in steps:
+                    if bent:
+                        w = 4 * (gap / long + (1 - 2 * gap / long) * s)
+                        i = min(3, int(w))
+                        q = fine[arc[i]] * (1 - w + i) + fine[arc[i + 1]] * (w - i)
+                        o = out[arc[i]] * (1 - w + i) + out[arc[i + 1]] * (w - i)
+                    else:
+                        q = p[k] + u * (gap + (long - 2 * gap) * s)
+                        o = m[k] * (1 - s) + m[j] * s
                     h = z[k] * (1 - s) + z[j] * s + (low + tip * (s - 0.5)) 
                     v += [(q[0] + o[0] * d, q[1] + o[1] * d, h + e) for d, e in sec]
                     rise += list(1 + way)
                     seam += [1 + min(s, 1 - s) * long] * wide
                     bay += [own] * wide
-                for c in (0, 1):
+                for c in range(len(steps) - 1):
                     for i in range(wide - 1):
                         a = b0 + c * wide + i
                         q = (a, a + wide, a + wide + 1, a + 1)
                         f.append(q if left else q[::-1])
                 # The ends have points of their own, or the light would run round the corner on to them.
-                for c, turn_ in ((0, left), (2, not left)):
+                for c, turn_ in ((0, left), (len(steps) - 1, not left)):
                     b1, ring = len(v), list(range(b0 + c * wide, b0 + (c + 1) * wide))
                     foot = v[ring[-1]]
                     v += [v[i] for i in ring] + [(foot[0], foot[1], foot[2] - 0.22)]

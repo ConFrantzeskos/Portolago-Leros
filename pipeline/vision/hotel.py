@@ -64,24 +64,28 @@ COPING, FIELD = "7f3b2d", "947546"
 # Tower corners, wing faces and levels.
 E, W, N, S = 35.92, 44.42, -2.10, 6.40
 SEA, WEST, PARTY = 4.23, 42.90, 0.93
-COURT, BLOCK, STEP = 30.92, 25.95, -17.92               # the west wing's wall to the court, its north block's, and where the one gives way to the other: photograph of 1940
+COURT, BLOCK, STEP = 30.92, 25.83, -17.92               # the west wing's wall to the court, its north block's, and where the one gives way to the other: photograph of 1940
 G, F0, F1, FS, F2 = 0.20, 0.24, 5.10, 5.55, 10.05
 ROOF, WALL, CROWN = 9.75, 10.30, 13.96
 STRING, HEAD = 4.78, 3.60
 T, THICK = 0.45, 0.55                                 # wing walls (inferred), tower walls (sheet)
 
 ROOMS = [33.15, 28.00, 23.00, 17.80, 12.70, 7.60]     # French windows to the sea
+LAST = 2.55                                           # and the one beside the cinema, which has no balcony: the sea front from the jetty, 1944-49
 EYES = [30.55, 25.50, 15.25, 10.15]                   # portholes, over the piers
 PIERS = [30.55, 25.50, 20.50, 15.25, 10.15]
 EYE = 6.90                                            # their middle
-DEEP, SIDE = 0.86, 0.26                               # the wings' balconies: how far they stand out, and their straight sides
+# The wings' balconies: half their length, how far they stand out, their straight sides, and their posts. The west ones are only half as deep (two prints of 1937-38).
+BALCONY = {"sea": (1.51, 0.92, 0.276, (0.042, 0.295, 0.705, 0.958)), "west": (1.94, 0.487, 0.151, (0.012, 0.333, 0.667, 0.988))}
+SLAB, RAIL = (4.965, 5.267), 0.664
+CURVE = 2.37                                          # the court's inner corner is round: photograph of 1940
 PAIRS = [-5.88, -11.67, -17.41]                       # paired French windows to the west
 BAYS = [(-8.20, -3.66), (-13.93, -9.39), (-19.70, -15.14)]
 
 SITES = {"hotel": dict(site="17", **canon.place("hotel"),
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
-PAVED = {}         # the pavement round the building, filled by build(): the earth is kept below it
+PAVED = {}         # the pavement round the building, filled by build(): in the town the street lays it
 
 SUN = dict(day="1939-02-21", hour=14.5, sky="blue")
 VIEWS = dict(
@@ -663,14 +667,16 @@ def outer():
     """The walls of both wings, from the tower round the party line, the court and the back street to the tower."""
     c = (35.40, -22.44)
     line = lambda *p: [("line", a, b) for a, b in zip(p, p[1:])]
-    return Path(*line((E, SEA), (PARTY, SEA), (PARTY, -7.52), (COURT, -7.52), (COURT, STEP), (BLOCK, STEP), (BLOCK, -24.08), (35.40, -24.08)),
+    return Path(*line((E, SEA), (PARTY, SEA), (PARTY, -7.52), (COURT - CURVE, -7.52)), ("arc", (COURT - CURVE, -7.52 - CURVE), CURVE, 90, 0),
+                *line((COURT, -7.52 - CURVE), (COURT, STEP), (BLOCK, STEP), (BLOCK, -24.08), (35.40, -24.08)),
                 ("arc", c, 1.64, -90, 0), *line((37.04, -22.44), (37.04, -21.6), (WEST, -21.6), (WEST, N)))
 
 
 def plan():
     """The outline above as an area, and with the tower."""
     arc = [(35.40 + 1.64 * cos(radians(a)), -22.44 + 1.64 * sin(radians(a))) for a in range(-90, 1, 6)]
-    wings = Polygon([(E, SEA), (PARTY, SEA), (PARTY, -7.52), (COURT, -7.52), (COURT, STEP), (BLOCK, STEP), (BLOCK, -24.08)] + arc +
+    turn = [(COURT - CURVE * (1 - cos(radians(a))), -7.52 - CURVE * (1 - sin(radians(a)))) for a in range(90, -1, -6)]
+    wings = Polygon([(E, SEA), (PARTY, SEA), (PARTY, -7.52)] + turn + [(COURT, STEP), (BLOCK, STEP), (BLOCK, -24.08)] + arc +
                     [(37.04, -21.6), (WEST, -21.6), (WEST, N), (E, N)])
     return wings, box(E, N, W, S)
 
@@ -708,7 +714,7 @@ def build(key="hotel"):
     blinds = Body("Louvred shutters", group)
     panes = Body("Glazing", group)
     tubes = Body("Rails", group)
-    floors = Body("Floors and roofs", group)
+    floors, outside = Body("Floors and roofs", group), Body("Pavement", group)
     inner = Body("Rooms", group, 0.006)
     soft = Body("Curtains and cloth", group)
     fit = Body("Furniture", group, 0.004)
@@ -716,7 +722,7 @@ def build(key="hotel"):
 
     wings(walls, trims, wood, blinds, panes, tubes, soft, rnd)
     tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd)
-    portico(walls, trims, floors, wood, panes, small, soft, rnd)
+    portico(walls, trims, floors, outside, wood, panes, small, soft, rnd)
     decks(walls, trims, floors, panes, wood)
     lobby(inner, fit, small, tubes, rnd)
     salone(inner, wood, fit, small, soft, rnd)
@@ -724,7 +730,7 @@ def build(key="hotel"):
     billiards(inner, fit, small)
     reading(inner, fit, small, rnd)
     bedrooms(inner, wood, fit, small, soft, rnd)
-    objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, inner, soft, fit, small)]
+    objects = [solid(b.make(mats)) for b in (walls, trims, stones, wood, blinds, panes, tubes, floors, outside, inner, soft, fit, small)]
     arredi.hotel(group, F0, FS, N + THICK + 0.22, SEATS)
     return group, mats, objects
 
@@ -754,18 +760,17 @@ def wings(walls, trims, wood, blinds, panes, tubes, soft, rnd):
     a = u.at
     sea, west = lambda x: E - x, lambda y: a[-2] + (y + 21.6)
     holes = []
-    w, h = 1.20, 2.25
+    w, h, high = 1.20, 2.25, 2.34                      # the doors to the sea stand 9 cm higher than those to the west
     # Portico openings under the windows. The last bay runs through to the cinema's own portico.
-    edge = [34.88] + [x for p in PIERS for x in (p + 0.45, p - 0.45)] + [5.88]
+    edge = [34.88] + [x for p in PIERS for x in (p + 0.45, p - 0.45)] + [5.75]
     spans = list(zip(edge[::2], edge[1::2]))
     holes += [box(sea(x1), -1, sea(x0), HEAD) for x1, x0 in spans]
-    holes += [box(sea(4.44), -1, sea(PARTY + 0.30), 3.97)]
+    holes += [box(sea(4.16), -1, sea(PARTY + 0.30), 3.69)]
     holes += [box(west(y0), -1, west(y1), HEAD) for y0, y1 in BAYS]
     end = a[-3] + 2.75
     holes += [box(end - 1.7, -1, end + 1.7, HEAD)]
     # Upper windows.
-    holes += [rect(sea(x), F1 - 0.03, w, h + 0.03) for x in ROOMS] + [disc(sea(x), EYE, 0.44, 48) for x in EYES]
-    holes += [rect(sea(2.75), 5.75, 0.76, 1.60)]
+    holes += [rect(sea(x), F1 - 0.03, w, high + 0.03) for x in ROOMS + [LAST]] + [disc(sea(x), EYE, 0.44, 48) for x in EYES]
     lights = [y + k * 0.885 for y in PAIRS for k in (-1, 1)]
     holes += [rect(west(y), F1 - 0.03, 1.17, h + 0.03) for y in lights]
     # The long back of the sea wing and the street behind stand in no photograph: inferred.
@@ -776,21 +781,22 @@ def wings(walls, trims, wood, blinds, panes, tubes, soft, rnd):
             rear.append((a[2] + x - PARTY, 1.50, 1.10, 1.40))
     rear.append((a[2] + 29.10 - PARTY, 6.60, 1.20, 2.10))
     for x in (26.8, 28.9, 32.0, 34.5):
-        rear += [(a[6] + x - BLOCK, 6.10, 0.95, 1.40)] + ([(a[6] + x - BLOCK, 1.50, 1.10, 1.40)] if x != 28.9 else [])
+        rear += [(a[7] + x - BLOCK, 6.10, 0.95, 1.40)] + ([(a[7] + x - BLOCK, 1.50, 1.10, 1.40)] if x != 28.9 else [])
     # To the court they are read off the photograph of 1940: two glazed doors on to the kitchen's roof, small lights, a round one, and two windows in the block.
-    yard, north = lambda y: a[3] + (-7.52 - y), lambda y: a[5] + (STEP - y)
-    rear += [(yard(-11.59), 6.34, 0.81, 1.01), (yard(-10.49), 6.76, 0.48, 0.68), (a[4] + COURT - 28.90, 7.20, 0.40, 0.45), (north(-20.94), 5.62, 0.86, 1.81), (north(-20.83), 2.28, 0.74, 2.56)]
-    glazed = [(yard(-13.92), 0.90), (yard(-15.32), 0.86)]
+    yard, north = lambda y: a[4] + (-7.52 - CURVE - y), lambda y: a[6] + (STEP - y)
+    rear += [(yard(-11.72), 6.34, 0.81, 1.01), (yard(-10.66), 6.76, 0.48, 0.68), (a[5] + COURT - 29.38, 7.81, 0.40, 0.45), (north(-20.94), 5.62, 0.86, 1.81), (north(-20.83), 2.28, 0.74, 2.56)]
+    glazed = [(yard(-14.05), 0.90), (yard(-15.45), 0.86)]
     round_ = yard(-17.39)
-    holes += [rect(*r) for r in rear] + [rect(a[6] + 28.9 - BLOCK, G, 1.10, 2.40)] + [rect(s, F1 - 0.03, w_, 2.33) for s, w_ in glazed] + [disc(round_, 6.93, 0.44, 40)]
+    holes += [rect(*r) for r in rear] + [rect(a[7] + 28.9 - BLOCK, G, 1.10, 2.40)] + [rect(s, F1 - 0.03, w_, 2.33) for s, w_ in glazed] + [disc(round_, 6.93, 0.44, 40)]
     walls.wall(u, T, 0, WALL, holes, back="inside", reveal="wall")
 
     # The frames, bands and copings seen in the photographs.
     # No shutter shows on the wall in the 1930s photograph, so they fold into the reveals.
     states = [dict(shut=(86, 86), tulle=0.4), dict(shut=(6, 6)), dict(shut=(86, 86), tulle=0.8, **{"in": 70}), dict(shut=(86, 86), tulle=1.0),
               dict(shut=(8, 48)), dict(shut=(86, 86), tulle=0.6)]
-    for x, state in zip(ROOMS, states):
-        window(trims, wood, blinds, panes, soft, rnd, u, sea(x), F1, w, h, T, state)
+    for x, state in zip(ROOMS + [LAST], states + [dict(shut=(86, 86), tulle=0.5)]):
+        window(trims, wood, blinds, panes, soft, rnd, u, sea(x), F1, w, high, T, state)
+    ledge(trims, u, sea(LAST) - w / 2 - 0.12, sea(LAST) + w / 2 + 0.12, F1 - 0.10, 0.10, 0.10, "wall", into=0.16)
     states = [dict(shut=(86, 86), tulle=0.7), dict(shut=(86, 86), tulle=0.3, **{"in": 60}), dict(shut=(86, 86), tulle=0.5, **{"in": 82}),
               dict(shut=(86, 86), tulle=0.6), dict(shut=(6, 6)), dict(shut=(7, 40))]
     for y, state in zip(sorted(lights, reverse=True), states):
@@ -802,19 +808,17 @@ def wings(walls, trims, wood, blinds, panes, tubes, soft, rnd):
         cross = unary_union([box(s - 0.011, EYE - 0.5, s + 0.011, EYE + 0.5), box(s - 0.5, EYE - 0.011, s + 0.5, EYE + 0.011)]).intersection(disc(s, EYE, 0.39))
         wood.panel(u, cross, -0.18, -0.21, "sash", "sash", "sash", "sash")
         panes.panel(u, disc(s, EYE, 0.39), -0.194, -0.198, "glass", "glass", "glass", "glass")
-    surround(trims, u, sea(2.75), 5.75, 0.76, 1.60, 0.16, 0.045, "frame", sill=True)
-    casement(wood, panes, u, sea(2.75), 5.75, 0.76, 1.60, 1, 3, -0.20, mat="sash")
     for s, z, wi, hi in rear:
         casement(wood, panes, u, s, z, wi, hi, 2, 3, -0.16, mat="sash")
         ledge(trims, u, s - wi / 2 - 0.08, s + wi / 2 + 0.08, z - 0.09, 0.07, 0.10, "wall", into=0.16)
-    shutter_door(wood, u, a[6] + 28.9 - BLOCK, G, 1.10, 2.40, -0.12)
+    shutter_door(wood, u, a[7] + 28.9 - BLOCK, G, 1.10, 2.40, -0.12)
     for s, w_ in glazed:
         french(wood, panes, u, s, F1 + 0.005, w_, 2.295, -0.20, rows=4, mat="sash")
     wood.panel(u, disc(round_, 6.93, 0.442).difference(disc(round_, 6.93, 0.385)), -0.16, -0.22, "sash", "sash", "sash", "sash")
     panes.panel(u, disc(round_, 6.93, 0.39), -0.188, -0.192, "glass", "glass", "glass", "glass")
 
-    # Rainwater heads and pipes on the court and the back street (inferred).
-    for s in (a[2] + 5.1, a[2] + 19.6, a[2] + 27.0, a[4] + 0.6, a[6] + 0.5, a[6] + 11.0):
+    # Rainwater heads and pipes on the walls no photograph shows (inferred). The court's sunlit wall has none in 1940.
+    for s in (a[2] + 5.1, a[2] + 19.6, a[2] + 27.0, a[7] + 0.5, a[7] + 11.0):
         q = lambda t, z, d: u.map(s + t, z, d)
         trims.panel(u, Polygon([(s - 0.09, 9.35), (s + 0.09, 9.35), (s + 0.15, 9.70), (s - 0.15, 9.70)]), 0.22, -0.01, "lead", "lead", "lead", "lead")
         trims.tube([q(0, 9.40, 0.11), q(0, 0.34, 0.11), q(0, 0.20, 0.13), q(0, 0.12, 0.24)], 0.048, "lead", 14)
@@ -822,26 +826,20 @@ def wings(walls, trims, wood, blinds, panes, tubes, soft, rnd):
             trims.tube([q(0, z, 0.11), q(0, z + 0.05, 0.11)], 0.055, "lead", 14)
             trims.tube([q(0, z + 0.025, -0.02), q(0, z + 0.025, 0.08)], 0.012, "lead", 8)
 
-    band = lambda s0, s1, z1, k=0.17: box(s0, 4.84, s1, z1).difference(box(s0 + k, 4.5, s1 - k, z1 - k))
-    trims.panel(u, band(sea(35.42), sea(4.62), 9.10), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
+    band = lambda s0, s1, z1, k=0.17, side=0.45: box(s0, 4.84, s1, z1).difference(box(s0 + side, 4.5, s1 - side, z1 - k))
+    trims.panel(u, band(sea(35.42), sea(5.42), 9.10), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
     trims.panel(u, band(west(-20.30), west(-3.45), 9.10), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
-    for p0, p1 in ((0.0, sea(PARTY)), (a[5], a[6]), (a[-3], a[-1])):
+    for p0, p1 in ((0.0, sea(PARTY)), (a[6], a[7]), (a[-3], a[-1])):
         trims.profile(u, half_round(0.068, STRING), "string", p0, p1)
     coping(trims, u, T, WALL, 0.26, "trim")
 
     # Round-fronted balcony slabs and their tubular rails.
-    for x in ROOMS:
-        face = lambda p, q: (p, SEA + q)
-        pts = segment(x, 1.51, DEEP, face, start=SIDE)
-        trims.slab(Polygon([face(x + 1.51, -0.05), face(x - 1.51, -0.05)] + pts), 4.96, 5.24, "wall")
-        line = [face(x - 1.44, 0.03)] + segment(x, 1.44, DEEP - 0.08, face, start=SIDE) + [face(x + 1.44, 0.03)]
-        rails(tubes, line, 5.24, 0.70, 3, (0.042, 0.295, 0.705, 0.958))
-    for y in PAIRS:
-        face = lambda p, q: (WEST + q, p)
-        pts = segment(y, 1.98, DEEP, face, start=SIDE)
-        trims.slab(Polygon([face(y + 1.98, -0.05), face(y - 1.98, -0.05)] + pts), 4.96, 5.24, "wall")
-        line = [face(y - 1.90, 0.03)] + segment(y, 1.90, DEEP - 0.08, face, start=SIDE) + [face(y + 1.90, 0.03)]
-        rails(tubes, line, 5.24, 0.70, 3, (0.042, 0.192, 0.5, 0.808, 0.958))
+    for side, places, wall in (("sea", ROOMS, lambda p, q: (p, SEA + q)), ("west", PAIRS, lambda p, q: (WEST + q, p))):
+        half, deep, square, posts = BALCONY[side]
+        for x in places:
+            trims.slab(Polygon([wall(x + half, -0.05), wall(x - half, -0.05)] + segment(x, half, deep, wall, start=square)), *SLAB, "wall")
+            line = [wall(x - half + 0.07, 0.03)] + segment(x, half - 0.07, deep - 0.08, wall, start=square) + [wall(x + half - 0.07, 0.03)]
+            rails(tubes, line, SLAB[1], RAIL, 3, posts)
 
     # A moulded edge round every portico opening, as remade in the rebuilt frame.
     for x1, x0 in spans:
@@ -1018,7 +1016,7 @@ def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
     globe(small, 40.10, 2.15, 4.75, 3.95, 0.22)
 
 
-def portico(walls, trims, floors, wood, panes, small, soft, rnd):
+def portico(walls, trims, floors, outside, wood, panes, small, soft, rnd):
     """Ground-floor rooms set back behind the portico, and the paving."""
     front = Path.poly([(E, 0.10), (PARTY + 0.32, 0.10)])
     side = Path.poly([(37.04, -21.6), (37.04, -2.40)])
@@ -1083,7 +1081,7 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
     floors.slab(step.difference(box(20, -30, 37.0, -2)), -0.06, 0.10, "kerb")
     apron = unary_union([walk, wings_]).buffer(2.6, join_style=2).difference(unary_union([walk.buffer(0.36, join_style=2), wings_])).difference(box(-9, -40, 4.6, 40))
     apron = apron.difference(box(4, -15.4, 30.9, -7.6)).difference(box(4, -40, 23.7, -7.6))
-    floors.slab(apron, -0.30, 0.0, "pave")
+    outside.slab(apron, -0.30, 0.0, "pave")
     PAVED["hotel"] = [q for q in getattr(apron, "geoms", [apron])]
     soffit = walk.union(behind).buffer(-0.02, join_style=2).intersection(walk.buffer(0.06, join_style=2))      # runs 6 cm into the walls behind, or a black line shows along the top of them
     trims.slab(soffit.union(box(E - 0.3, N, 38, S)).intersection(walk.buffer(0.06, join_style=2)).difference(box(E, N, W, S)), 4.45, 4.60, "wall")
@@ -1153,9 +1151,6 @@ def decks(walls, trims, floors, panes, wood):
     walls.wall(p, 0.10, F2, 13.10, face="inside", back="inside")
     for y in (1.35, 2.75):
         walls.wall(Path.poly([(36.4, y), (39.45, y)]), 0.10, F2, 13.10, face="inside", back="inside")
-    # Roof vents, inferred.
-    for x, y in ((9.2, -5.6), (19.4, -5.6), (33.6, -20.6)):
-        trims.turned(x, y, [(0.07, ROOF - 0.1), (0.07, ROOF + 0.55), (0.12, ROOF + 0.55), (0.12, ROOF + 0.62), (0, ROOF + 0.70)], "lead", 20)
 
 
 def stair(b, tubes):

@@ -218,17 +218,17 @@ absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older ho
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
-camera = { east = 2796.31, north = -3947.49, height = 3.04, azimuth = 299.733, down = -4.829, roll = 1.824, focal = 1427.1, centre = [458.83, 201.81], stretch = 0.988 }
+camera = { east = 2797.68, north = -3948.35, height = 2.837, azimuth = 298.322, down = -3.959, roll = 1.869, focal = 1456.2, centre = [422.34, 223.52], stretch = 1.0033 }
 scatter = 0.6
-use = "trial: how hotel and cinema stand to one another. Its camera was solved together with both buildings, two more photographs of the hotel and that of 1940. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
+use = "trial: how hotel and cinema stand to one another. Its camera was solved together with both buildings, two more photographs of the hotel and that of 1940, and once more on 100 edges read down the print's columns, with the outline of the cinema's coping against the sky. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
 picture = "film/site/archive/albergo-roma.jpg"
 sun = 200
-camera = { east = 2676.29, north = -3939.78, height = 2.574, azimuth = 38.587, down = -5.506, roll = -0.292, focal = 3575.0, centre = [1074.88, 568.49], stretch = 0.9835 }
+camera = { east = 2676.25, north = -3939.73, height = 2.586, azimuth = 38.405, down = -5.602, roll = -0.257, focal = 3585.5, centre = [1063.09, 562.97], stretch = 0.983 }
 scatter = 0.6
-use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and three more photographs. The print is squeezed by 1.7 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
+use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and five more photographs. The print is squeezed by 1.7 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
 
 [sources.mosaic_1943]
 name = "The vertical air photographs of August 1943, joined"
