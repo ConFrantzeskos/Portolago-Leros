@@ -13,14 +13,14 @@ Sources
   B  The same, p. 250: his drawing of the front at 1:50.
   C  The square from the sea front, late 1930s; the air photograph of 1940; a photograph of the front from the
      hotel's side after the raids (The Leros Way).
-  D  Photographs of today, for the walls that still stand as built. The coping has since been raised by 0.75 m, the
+  D  Photographs of today, for the walls that still stand as built. The coping has since been raised by 0.65 m, the
      canopy shortened at both ends, the west grille lowered and the portico rebuilt a little lower.
   E  The restorers' survey of 1994: plans, sections and elevations (Pitsinos 2015).
 
 What governs each part
   Outline, back wall and its windows, exits to the portico   E: 41.0 m long over the drum, 15.2 m wide. A gives the seating, the
                                                              orchestra space, the splayed proscenium and the stage
-  Drum, portal, arch, coping                                 C and D, solved with their cameras: coping 10.6 m, portal 9.5. B
+  Drum, portal, arch, coping                                 C and D, solved with their cameras: coping 10.8 m, portal 9.7. B
                                                              adds a carved frieze and a lettered band. No photograph shows them.
   Porch, its piers and steps, canopy, downpipes, grilles     C where they were altered since, D and E for the rest
   Side fields, street canopy, its exits, round windows       The side street about 1937, C (1940) and the survey of 1994. The
@@ -93,7 +93,7 @@ COURT = tuple((deep(s), 1.66) for s in (13.25, 15.84, 18.35, 20.87, 23.45))  # f
 HIGH = tuple(deep(s) for s in (15.70, 20.69, 25.69))    # windows over the portico, from a photograph of today and the survey
 SILL, LIGHT, TALL = 4.86, 1.46, 2.06     # their sill, width and height
 EXITS = deep(12.28), deep(24.05)         # the five exits to the street, the first and last edge
-FIELD = (7.62, 29.00, 9.60, 0.075)       # the pale field on each long side: from, to, its top, and how far it lies back. The rim round it today is later
+FIELD = (7.62, 29.20, 9.60, 0.075)       # the pale field on each long side: from, to, its top, and how far it lies back. The rim round it today is later
 ROUND = ((32.13, 3.48), (32.13, 7.62))   # the two round windows to the street, 1.40 m across
 ROOMS = ((38.33, 40.09), ((1.90, 3.17), (4.88, 6.10), (7.65, 8.87)))   # the dressing rooms' windows to the street
 BACK = (11.70, 13.38), 0.92, ((1.23, 3.13), (4.15, 5.97), (6.99, 8.83))    # those at the back: two columns, measured from the street corner; the first has the door
@@ -391,7 +391,7 @@ def portal(trim, walls, wood, panes, path):
 
 
 def canopy(trim, b, path):
-    z0, z1, out, half = 4.34, 4.55, 1.56, 0.685 * R
+    z0, z1, out, half = 4.34, 4.55, 1.56, 0.712 * R
     out_line = [(-0.03, z0), (0.70, z0), (0.70, z0 + 0.035), (0.78, z0 + 0.035), (0.78, z0), (out - 0.07, z0), (out - 0.07, z0 + 0.014), (out - 0.05, z0 + 0.014),
                 (out - 0.05, z0), (out - 0.012, z0), (out, z0 + 0.012), (out, z1 - 0.012), (out - 0.012, z1), (-0.03, z1 + 0.045)]
     trim.profile(path, out_line, "trim", S0 - half, S0 + half, step=1.5)
@@ -404,7 +404,7 @@ def canopy(trim, b, path):
         trim.turned(x, y, [(0, z0 - 0.012), (0.063, z0 - 0.009)], "opal", 28)
     for side in (1, -1):
         # The pipe that drains the canopy runs down to the pavement, as the photograph taken after the raids shows.
-        s = front(side * 0.677)
+        s = front(side * 0.704)
         p = path.map(s, 0, 0.095)
         trim.tube([(p.x, p.y, 0.0), (p.x, p.y, z0)], 0.045, "wall", 14)
         for z in (0.95, 2.4, 3.9):

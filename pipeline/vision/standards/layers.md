@@ -55,6 +55,8 @@
 7. **Two pictures from two places** wherever they exist: one camera can hide a mistake along its own line of sight.
 8. **No usable photograph?** Then say so on the building's sheet. The building is locked from drawings and from what still stands, one grade lower. Photographs of today serve for whatever hasn't been altered.
 9. **Private photographs may be used as a check and never enter this repository.** Only the result is written down, as "a private photograph of today".
+10. **Read what the file itself records.** A picture from a drone usually still carries the aircraft's place, height, tilt and lens. That is a witness which has seen none of our buildings.
+11. **A camera hangs only on what is settled.** The camera of 1940 had the shops among its holds. They stood a metre out, and the cinema beside them seemed wrong by the same metre. When two sharp pictures disagree with an older camera, ask first what that camera hangs on.
 
 Which picture tests which building is listed in [canon/photographs.md](../canon/photographs.md). The cameras we have already found are used again, not found again.
 
@@ -69,7 +71,7 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 These six questions are here because each was skipped once, and the building had to be made again. The answers stand on the building's card in [canon/shells.toml](../canon/shells.toml), and `canon.py` holds every shell that has none.
 
 1. **Has somebody already measured it?** Look for a survey first, in the restorers' papers, the State's gazette and the theses. The restorers' survey of the cinema lay in our archive while its back wall, with four rows of windows, was being invented.
-2. **What does every photograph say, all at once?** One picture can't tell a wall further back from a wall that is lower. The hotel's tower was drawn 8.5 m square from a sheet. Four photographs together say 7.9.
+2. **What does every photograph say, all at once?** One picture can't tell a wall further back from a wall that is lower. The hotel's tower was drawn 8.5 m square from a sheet. Four photographs together say 7.9. *Every* means every: lay out all the pictures of the place that the archive's indexes name on one sheet, and look at them before the first line is drawn. A print of the 1930s that lay in ours unused moved a shop front that eight others had let pass. And draw the bare model from the photographer's spot, beside the print. What an outline over the print hides, the two side by side show at once.
 3. **Is the mark in the picture the same thing as the edge in the model?** Outer or inner edge of a frame, top or underside of a coping, wall or the footpath beside it. The hotel's copings stood a whole coping too high, and the cinema 1.4 m too far east, for want of that question.
 4. **Is it as it was?** A wall of today may have been rebuilt, and a photograph of the war shows the damage. Only what is the same in the old print and the new one is measured on the new one.
 5. **Which parts does no source show?** They are listed as inferred. What is listed can be looked for.

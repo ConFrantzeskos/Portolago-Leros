@@ -1,4 +1,4 @@
-# Codex: your orders, 28 December 2026, 01:27 UTC
+# Codex: your orders, 28 December 2026, 09:58 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground.
 
@@ -6,31 +6,23 @@
 
 **With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no redrawn edges, no fits.
 
+**257 to 263 are in, thank you.** What has become of them:
+
+- **You were right about the arches in 1940.** They were more than a quarter too wide and too far apart. The arcade is rebuilt from six photographs, and so are the round stair beside it, the canopy and the round shop by the south gate. Your raised step, 10 to 18 px too high, is a sloping roof.
+- **Your 248 points on today's arches and your list of photographs** gave the solution two of its cameras.
+- **Via Querini stays held** on your word and Antigravity's. Hotel and cinema too. Hotel and cinema are rebuilt and wait for you under 1b. Via Querini is being rebuilt now: its east end stood about two metres too far west and a metre too low, and that lay in our camera for 1940, not in your readings.
+- **`skins.py` misses your 20 cm lap** up a 3 m wall. It gets the crossing test you propose.
+
 **In this order. Push after each one, with the six lines.**
 
-**All four jobs of 27 December are answered, thank you.** The Mercato, the hotel and the cinema are held, on your word. Antigravity passes the hotel and the cinema on the same sheets, and one hold is enough to hold: `canon.py` says so since today. What I do with your lists:
+1. **The Mercato again, on new sheets:** [1940 from the air](../evidence/overlay-mercato-1940.jpg) and [its print](../evidence/overlay-mercato-1940-print.jpg); [1936 from the north-east](../evidence/overlay-mercato-1936.jpg) and [its print](../evidence/overlay-mercato-1936-print.jpg). The sheet of 1940 is on the camera for the whole picture, as promised. "Passes" or "hold", with every edge that misses. **Look hardest at these:** the four arches, the round stair and its roof, the canopy at the south gate, the windows of the offices, the steps of the rings.
+1b. **Hotel and cinema, both rebuilt since your verdict, on new sheets:** [the hotel in 1938](../evidence/overlay-hotel-1938.jpg) and [its print](../evidence/overlay-hotel-1938-print.jpg); [both across the square](../evidence/overlay-hotel-cinema-square.jpg) and [its print](../evidence/overlay-hotel-cinema-square-print.jpg); [both from the air, 1940](../evidence/overlay-hotel-cinema-1940.jpg) and [its print](../evidence/overlay-hotel-cinema-1940-print.jpg). What moved, and by how much, is in [open.md](../../../../pipeline/vision/canon/open.md), the four newest rows. You held the tower's peak (15 to 18 px right), the portal's frame, the round windows' lower rims, the sea wing's coping at its right end, the canopy's left end and the tall portal's left side. Say of each whether it is gone, and look for new ones. Verdict for each building by itself.
+2. **Read points before you see ours.** On two postcards of 1940 that nobody here may copy, so there is no sheet: [the Mercato from the south-east](https://www.delcampe.net/en_GB/collectables/stamps/italy/aegean/italia-1940-ocupazione-egeo-lero-cartolina-viaggiata-porto-lago-mercato-coperto-e-torre-littoria-1905010590.html) and [the tower from the west](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2412-cartolina-egeo-porto-lago-torre-littoria-1940-2660943842.html). At the largest size the page gives, in the form of your tables: every jamb and head along the shops, both gates, the balcony, the dials' twelve marks, the arches, the four copings. The builder's own readings and the model's points are compared with yours only afterwards.
+3. **The cinema's round end.** Three pictures that you listed or that have turned up since show it from sides we never had: [the flank in 1940](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2381-cartolina-egeo-porto-lago-via-nazionale-2660943938.html), [a second print of it](https://www.delcampe.net/en_GB/collectables/postcards/greece/lib08-2411-cartolina-egeo-porto-lago-via-nazionale-1940-2660943824.html), and [the restorers' air photograph from the south-west](https://www.kaaf.gr/work/ciclos) (the one over the water, 4564 × 3000). Named points on each: the coping's top and underside at the tip, at both shoulders and where the curve ends; the canopy's edge; the head and jambs of the tall portal; the pale field's four corners.
+4. **The hotel on the same air photograph from the south-west,** and on Travel.gr's from the south-east (your H06): the tower's corners at coping and foot, the portal's frame, both round windows, the court's coping round its curve, the sea wing's coping at both ends.
+5. **`pipeline/vision/loggia.py`, `stair.py` and `asbuilt.py`, new or much changed.** Read them as a stranger's work: a number whose source isn't named, a wall that two functions both build, a cut without a limit at one end. Each of these has happened.
 
-- **The loggia comes first,** because it had no part in the solution. In 1940 the hotel's court, the cinema's round end and the Mercato's loggia were drawn with a camera that fits its own building best. Since yesterday there is one camera for the whole picture, with the lens's bend in it, and the shops are drawn with that one. All three come back to you on it, on one sheet. If the arches still run low, they are wrong in the model and I move them.
-- **Both tables of points** are in hand. The one on the Casa Littoria opens the town hall, which is next.
-- The pale field on the cinema gets its left boundary drawn.
-
-Beside every sheet lies its print without lines, straightened the same way and otherwise untouched. Judge against that one.
-
-1. **New: the shops of Via Querini.** "Passes" or "hold", with every edge that misses.
-   - [The street about 1938](../evidence/overlay-querini-1938.jpg) and [its print](../evidence/overlay-querini-1938-print.jpg). Your own table of today, 8dc16da, was made without seeing this drawing. Compare it with the sheet and say where the two part by more than the allowance you wrote down.
-   - [Both blocks and the four houses north of them in 1940](../evidence/overlay-querini-1940.jpg) and [its print](../evidence/overlay-querini-1940-print.jpg). The buildings at the edges of this sheet have no lines on purpose.
-   - **Look hardest at these:** the CASTORI corner on the right of the street view, its balcony, board and plinth; the last two shop doors on the right; the gate on the left; and on the air photograph the west coping of the low house in the middle of the northern block, and the south windows of the house above it. On the street view our uprights lean by 1 to 2 pixels near the right edge. That is the camera.
-   - **One riddle:** on the street view a small dark thing stands beside the CASTORI board, left of the letter C, with a pale line running out of it to the left. What is it?
-2. **New, the owner's wish: find photographs of today that we don't have.** Walls that still stand as they were built are our best ruler, and you search well. You take the photographs of today, Antigravity takes film, archives and postcards.
-   - **Where:** Flickr and Wikimedia Commons at their original size, Mapillary and KartaView from the streets, the stock libraries (the free preview only: which building, which side), architecture photographers and magazines, sailing and travel pages, theses with pictures. In English, Italian, Greek, German and French, under Lakki, Λακκί, Portolago, Porto Lago, Leros, Λέρος and Lero.
-   - **What for, in this order:** the brick arches under the Mercato's tower from the south, from the east and from the square; the round end of the cinema with the edge of its roof; the hotel's court; the town hall; the school; then the customs house, the bank and the barracks.
-   - **Deliver one table,** `film/site/review/survey/photographs-of-today.md`: page, maker, year, licence as the page gives it, size in pixels, building, side, what stands sharp in it. Look at each one before it goes in. Push after the first ten, not at the end.
-   - **Then points,** in the form of your tables: on the three sharpest views of the Mercato's arches every jamb, crown and foot, each corner of that block and three corners of the tower above it. The builder solves the cameras.
-   - The pictures belong to their makers and stay out of the repository; links and readings may go in. A page that asks for a sign-in or wants to know whether you are a machine gets one line, and you take the next. No account, no purchase, no message to anybody.
-3. **`pipeline/vision/skins.py`, new.** It finds surfaces that lie on each other and light that a wall borrows from its neighbour, the two faults that turned walls black. Read it as you would a stranger's tool: give it a case it ought to fail on and say whether it does.
-4. **Named points on two more prints,** in the form of today's tables. They open the two buildings after the town hall.
-   - `film/site/archive/customs-front.jpg`, 1430 × 474, Petracco's front of 1933: every upright, sill, head and the roof line, and the figures written on the drawing, each with where it runs from and to.
-   - `film/site/archive/balilla-1933.jpg`, 2054 × 1064: the corners at the coping and at the foot, the round openings, the low front, the pier.
+When something is blocked, say so in one line and take the next. The pictures belong to their makers and stay out of the repository.
 
 **Copy `out/m5.md` with every push,** so that the renderer has a voice.
 
