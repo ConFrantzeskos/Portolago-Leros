@@ -342,6 +342,14 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Workmen's rolls & primary wage tariffs:** GAK Rhodes (*LL.PP.* contractor payrolls) and University of Padua *Il Messaggero di Rodi* (1933–39) to test the uncorroborated local `40–50 lire` vs `6–10 lire` wage claim (`F121`) and document workforce numbers/origins.
 - **Rodolfo Petracco's death record:** Civil registry check at Comune di Foggia (`1961`) vs Comune di Roma (`1979`) before sending `letters/eredi-architetti.it.md`; plus signed residential sheets by **Giovanni Neri** at GAK Leros.
 
+### The people (File 13) · 28 December follow-up
+
+[File 13](dossiers/13-the-people.md) and [register](dossiers/13-the-people.csv). Offline population, garrison, club, school, and parish archives needed:
+- **ISTAT *VII* (1931) & *VIII* (21 April 1936) *Censimento della Popolazione*, Vol. V (pp. 126–131):** Both `ebiblio.istat.it` PDFs returned `HTTP 403` (`refused`) to automated access and AIAL's Issuu excerpt (`censimento.1936_dodecaneso`) blocks automated reading; open manually in a browser or library copy to recover Leros *frazioni* (Portolago town vs old villages), military vs civil split, sex, nationality, and religious community counts (Orthodox, Catholic, Jewish, Muslim).
+- **1938 peacetime garrison muster & family rolls:** **USMM / USAM / AUSSME** (Rome) and **GAK Rhodes** for exact 1938 Navy, Air Force, Army, Guardia di Finanza, and Carabinieri strengths, I.N.C.I.S. household lists, mixed-marriage counts, and exact 1922 Asia Minor refugee settlement numbers on Leros.
+- **1930s football, sports ground (*campo sportivo*), & *Dopolavoro* / *Balilla* clubs:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files) — zero 1930s Leros football club names, match fixtures, or club membership rolls survive online.
+- **Pre-1942 Catholic parish priests (*parroci*) & Portolago Italian school rolls:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) for priests serving *Casa del Balilla* and *San Francesco* before Jesuit Don Igino Lega (Feb 1942), and the **Suore Apostole del Sacro Cuore** general archive (Rome) for the ~10 pre-war sisters and pupil counts at Portolago's *Scuola Elementare e Asilo*.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
