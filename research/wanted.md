@@ -371,6 +371,13 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **1967–1971 junta detention camps (Lakki & Partheni):** **ASKI (Contemporary Social History Archives, Athens)** and Greek Ministry of Public Order / GAK statistical summaries resolving the `~4,000` vs `7,500` detainee total range.
 - **Statutory Gazettes (`ΦΕΚ`) & ECITE evaluation reports:** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** for full prints of `ΦΕΚ Α 76/1957`, `ΦΕΚ Α 1/1958`, `ΦΕΚ Α 30/1965`, `ΦΕΚ Α 318/1976`, and `ΦΕΚ Α 123/1992`, plus **Historical Archives of the European Union (Florence)** for the independent ECITE reports behind `COM(95) 668 final` (`E0044`).
 
+### What was lost and what was saved (File 22) · 28 December follow-up
+
+[File 22](dossiers/22-what-was-lost-and-what-was-saved.md) and [register](dossiers/22-what-was-lost-and-what-was-saved.csv). Offline heritage decrees, paint-stratigraphy studies, and municipal permits needed:
+- **Exact Greek Gazette (`ΦΕΚ`) listing texts (1995, 1997, 2020):** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** and **Ministry of Culture Modern Monuments Directorate** for full prints of the 1995 Hotel/Cinema listing, `ΦΕΚ 856/Β/25-9-1997` (Market), and 10 Nov 2020 Lakki–Lepida Historic Place designation (`culture.gov.gr nID=5367` returned `HTTP 403 refused`; Archaeological Cadastre `Monument 157438` is an unreadable JS SPA).
+- **Unpublished paint-stratigraphy & conservation dossiers:** **Ministry of Culture / Technical Works of the Dodecanese (Rhodes)**, **South Aegean Region**, and **Municipality of Leros Technical Service** (*Caserma Marinai*) for laboratory colour/plaster findings from Hotel Leros (`€2,197,323.43`), Lakki Municipal Market (`€2,014,800.00` KAAF *CICLOS*), and *Poseidonio* / Lepida Theatre.
+- **Post-war demolition & alteration permits (1948–1990):** **Leros Urban Planning Office (*Πολεοδομία*)** for the exact demolition year of *Casa del Balilla* and post-war Market colonnade enclosure permits.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
