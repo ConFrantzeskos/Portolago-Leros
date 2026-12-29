@@ -1,6 +1,8 @@
-# Antigravity: your orders, 29 December 2026, 00:32 UTC
+# Antigravity: your orders, 29 December 2026, 01:29 UTC
 
 **This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. E100 to E112 are read, every one, and nothing of yours from before this hour is still owed.
+
+**Drawn again since you last fetched:** the sheet of [the square](../evidence/overlay-hotel-cinema-square.jpg), whose camera was 0.7 m out, and [Via Querini in 1940](../evidence/overlay-querini-1940.jpg), where six openings and a rainwater pipe in the courts have changed. Judge these, not the older ones, and don't read Codex's 301 before your verdicts are written.
 
 **Twelve files in one night, and they are the best thing that has happened to this library.** All twelve are merged. What they have already changed:
 
