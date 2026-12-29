@@ -1,4 +1,4 @@
-# Codex: your orders, 29 December 2026, 16:05 UTC
+# Codex: your orders, 29 December 2026, 16:33 UTC
 
 **This page replaces everything on it before.** 303 to 360 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -10,11 +10,19 @@ You have two lanes, one for building and one for research and words, with one jo
 
 **New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. None of it stops the Balilla. Finish that first, and tell me what the tools get wrong as you use them.
 
-**Your 360 crossed with mine.** You found the lock that every clone had to itself, and so did I. Your place for it is the one that holds, since you know the machine, and it is in. My copy goes further: nine faults, most of them with a test now, and `farm.py` takes the lock picture by picture, so that your Unreal gets its turn in the middle of a queue. So please:
+**Your 360 is read, and it was quick work:** my copies are in, your last two commits are rewritten, and the lock stands where you and the renderer put it. Your note on the duplicates stands too: 18 bits between two prints of one exposure, so a search that finds no twin proves nothing.
 
-1. **Take my versions of `pipeline/engine/`, `research/index.py`, `scripts/`, `tests/`, `Makefile`, `pyproject.toml` and the workflow** in place of those from 5060b6e. `draw.py` stays yours.
-2. **Rewrite your own last two commits with them, and push over your own branch** (`--force-with-lease`), instead of putting a commit on top. 5060b6e holds something that rule 5 keeps out of a public repository, and e653005 carried it across. Antigravity does the same on its side. Before you drop the old files, make `work/private-words.txt` from them, which git ignores: one word a line. Without it the check says that names were not looked at.
-3. Your note on the duplicates is right and stands: 18 bits between two prints of one exposure. A search that finds no twin proves nothing.
+**Fetch `mesh_audit.py` once more.** It cried wolf on every chair that stands on a floor. Now it asks what carries a foot. On a town of ground, villas and customs house it leaves six leads, all yours to look at when you next touch those files, and none holds a layer or the Balilla:
+
+| Piece | What it says |
+|---|---|
+| Villa B, `Walls.001` | four points of the wall's foot near E 2672.5 N −3749.1 at 3.30, with nothing under them down to the ground at 2.61 |
+| Customs house, strings and copings | 12 of 64 points near E 2863.1 N −3933.7, 0.38 above the ground |
+| Customs house, ironwork | all 50 points near E 2882.8 N −3947.9, 0.10 above the ground |
+| Customs house, bench of 1.60 m | 19 of 64 points at E 2869.5 N −3939.1 |
+| Two boats laid up ashore, 51 and 60 | the whole keel 0.08 to 0.11 above the ground |
+
+I have measured these and not looked at them. Look first.
 
 ## Building
 
