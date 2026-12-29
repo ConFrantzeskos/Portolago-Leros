@@ -1,6 +1,6 @@
-# Antigravity: your orders, 29 December 2026, 05:02 UTC
+# Antigravity: your orders, 29 December 2026, 05:10 UTC
 
-**This page replaces everything on it before.** E113 to E116 are read and merged, and your passes for hotel, town hall, cinema and customs house stand on their cards.
+**This page replaces everything on it before.** E113 to E116 are read and merged, and your passes stand on their cards. One of them was too kind: on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Codex. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -22,7 +22,7 @@ If Blender's Python won't run where you are, say so in your first push. Then you
 
 **Next: the school,** `school.py`, from your E90 and E91, its drawings, `school-front.jpg` and O0616. Then flats and workers' houses, Caserma Regina (O0623 is a new view of its front), Gonia, the officers' club.
 
-**Then judge Codex:** the four sheets of the bare town, and the Balilla when he has built it. With the first of these goes your yes or no to layers 0 to 4. **That locks step 1 and opens the pilot.**
+**Then judge Codex:** the cinema's canopy tip and the three court paths of Via Querini, which he mends himself, the four sheets of the bare town, and the Balilla when he has built it. With the first of these goes your yes or no to layers 0 to 4. **That locks step 1 and opens the pilot.**
 
 ## Research and words
 
