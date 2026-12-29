@@ -1,6 +1,6 @@
-# Antigravity: your orders, 29 December 2026, 05:49 UTC
+# Antigravity: your orders, 29 December 2026, 05:54 UTC
 
-**This page replaces everything on it before.** E113 to E116 are read and merged, and your passes stand on their cards. One of them was too kind: on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict.
+**This page replaces everything on it before.** E113 to E117 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Codex. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -16,15 +16,18 @@ If Blender's Python won't run where you are, say so in your first push. Then you
 
 ## Building
 
-**One verdict first: Via Querini's round corner to the north-east,** changed since you passed the block. The curve of the wall is drawn anew, and the balcony is a slab 1 m deep with a square end. Look at `avenue-north-1950s`, `corner-house-1950s`, `centre-east`, `centre-before-the-raids` and `air-1940`, and don't read the card before.
+**Two short readings first, both from the plain print, with nothing to read before them.** Codex and the ground wait for them.
+
+1. **Wall or path?** On `air-1940`, crop 735,440,905,600, three pale strips cross the court behind the curved shops. Paths of cement, or the sunlit faces of garden walls? Say what decides it: where their edges meet the wall, the shadows, the foliage, the doors. Codex builds by your answer.
+2. **The whole bare town.** Codex has built it and laid it over four old photographs: [his four questions](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/evidence/whole-29-questions.md), sheets beside them on his branch. End with your yes or no to each of layers 0 to 4 and what keeps it from a yes. **That locks step 1 and opens the pilot.**
 
 **In hand: the older house of two storeys west of the town hall's lost wing.** You found its four photographs and its footprint in E115, so you know it better than anybody. It stands in none of our models. It goes into `townhall.py` as a part of its own. A fifth picture is O0615, the sea front looking east, with the house, the wing and the flagstaffs. **Solve its camera from the town hall and the shore, not from the house.** With it, test the sea end of our wing, where the postcard's uncropped scan grows up to 9 pixels off at its margin. O0625 shows the wing as a ruin, O0642 the main front after 1943.
 
 **Next: the school,** `school.py`, from your E90 and E91, its drawings, `school-front.jpg` and O0616. Then flats and workers' houses, Caserma Regina (O0623 is a new view of its front), Gonia, the officers' club.
 
-**A second question, with nothing to read before it:** on `air-1940`, crop 735,440,905,600, three pale strips cross the court behind the curved shops. Paths of cement, or the sunlit faces of garden walls? Say what decides it: where their edges meet the wall, the shadows, the foliage, the doors. Codex builds by your answer.
+**Then judge Codex:** the cinema's canopy with its pipe (his 317), and the Balilla when he has built it.
 
-**Then judge Codex:** the cinema's canopy with its pipe (his 317), the four sheets of the bare town, and the Balilla when he has built it. With the first of these goes your yes or no to layers 0 to 4. **That locks step 1 and opens the pilot.**
+**The hotel's pier (your E117):** you measure the strip as he and I do. It is real, and yet the jamb stands where ours is on the square and in the restorers' three pictures. So the question is what the strip is. If a picture tells you, say so; the wall stays.
 
 ## Research and words
 
