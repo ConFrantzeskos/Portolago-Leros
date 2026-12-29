@@ -28,12 +28,11 @@ import random
 
 import bpy
 from mathutils import Matrix, Vector
-from shapely import constrained_delaunay_triangles
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
-from kit import Body, Path, arch, casement, coping, ledge, one_part, pieces, rect, triangles
+from kit import Body, Path, arch, casement, coping, ledge, pieces, rect, triangles
 import materials as M
 import canon
 
@@ -1524,22 +1523,6 @@ def island(st):
     t.finish([((2839.9, -3850.9), (2839.7, -3841.2)), ((2846.1, -3850.0), (2842.62, -3839.8)), ((2851.9, -3841.9), (2842.22, -3839.8)), ((2848.7, -3835.2), (2840.4, -3837.4))])
 
 
-@one_part
-def cement_path(b, points):
-    """Follow the court down to the yard. Keep the inferred 2 cm lip along both sides."""
-    shape = orient(Polygon(g(*points)))
-    rim = list(shape.exterior.coords)
-    top = {(x, y): (x, y, canon.pavement(x + X, y + Y) - LEVEL + 0.02) for x, y in rim[:-1]}
-    # Triangulate the bend at the door without adding joints along the rim that is rounded later.
-    for tri in constrained_delaunay_triangles(shape).geoms:
-        pts = list(orient(tri).exterior.coords)[:-1]
-        b.bowed.add(len(b.f))  # Preserve the gentle change of grade when Body joins nearly flat faces.
-        b.face([top[p] for p in pts], "grey")
-        b.face([(*p, -0.9) for p in reversed(pts)], "grey")
-    for p, q in zip(rim, rim[1:]):
-        b.face([(*p, -0.9), (*q, -0.9), top[q], top[p]], "ivory")
-
-
 def yards(st):
     """Courts and back yards: walls, sheds, the gates of the two courts, and the gate beside the south row."""
     b = Body("S • yards", st.group, 0.008)
@@ -1560,9 +1543,21 @@ def yards(st):
         wall([(x0, y0), (x1, y1)], 2.1, cap=False)
     for q, high in (([(2790.22, -3881.74), (2789.6, -3877.0)], 2.2), ([(2787.2, -3888.5), (2781.65, -3889.1)], 2.2)):
         wall(q, high)
-    # Paths of cement across the gardens of the court, from the yards to the back doors
-    for q in ([(2796.4, -3873.3), (2797.8, -3873.2), (2797.4, -3879.8), (2795.8, -3880.0)], [(2805.5, -3872.7), (2807.0, -3869.95), (2808.2, -3869.9), (2807.2, -3878.8), (2805.8, -3879.0)], [(2819.3, -3869.8), (2819.95, -3870.95), (2820.6, -3870.95), (2820.4, -3878.2), (2818.8, -3878.2)]):
-        cement_path(b, q)
+    # Three sunlit faces on air-1940, from the common yard wall to the houses.
+    # Each line goes through its measured section. Its direction, ends and
+    # level coping 2 m above that section are inferred (Codex 350 and 352).
+    # The west wall clears the sill. The middle meets the corner of terrace-2.
+    yard = LineString(line)
+    for e, n, run, house in ((2793.66, -3877.14, -0.05, "terrace-2"),
+                              (2805.92, -3876.54, -0.13, "terrace-2"),
+                              (2820.38, -3875.09, 0.0, "terrace-4")):
+        def point(d):
+            return (e + run * d, n + d)
+        face = LineString([point(-10), point(10)])
+        south = face.intersection(yard).y
+        north = face.intersection(LineString(OUTLINE[house])).y
+        # The eastern face is the sighted one. Bond into the two returns.
+        wall([point(south - n - 0.10), point(north - n + 0.08)], canon.pavement(e, n) - LEVEL + 2.0 - 0.06)
     # The gate of the north court, between the last shop and the ochre house, from the photograph of 1938 that looks along the street from the west: a white pier
     # with a gabled head against the corner of the house, a wall whose end is rounded off at the top, and between them an iron gate of two leaves with sheet
     # panels, set back from the street. The wall runs out of the picture: its western half is inferred
