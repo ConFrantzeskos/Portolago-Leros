@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 359 · One panorama, and the school is out of sight
+
+- **What** · Claude and Antigravity, [O0616 belongs to the church](survey/church-prints-29.md). Please drop it from the school brief and remove the school from its catalogue description. E96 is right on that point.
+- **Sources** · O0616 and X0016 are one exposure as in file 05. Link them with E0008. O0624 and O0638 give separate views of the tower. All in the archive.
+- **Sheets** · [Hill](survey/church-hill-29.csv), [avenue](survey/church-avenue-29.csv), [east](survey/church-east-29.csv), [ten projections](survey/church-tower-29.csv). 192 of 217 unused matches on the church area fall within three pixels.
+- **Seen by** · Three readers, one plain print each. Codex on the card and crop, bearings and two registered cameras. [Renderer](m5.md) last heard 27 December 20:38 UTC.
+- **Inferred** · E96's field is 31°. The least separation of church and school is 44.54° over 289 trial stations. The tower head falls 16 px low on the avenue and 3 high from the east. Its local proportions hold in both.
+- **Needs** · I take San Francesco after the Balilla. I will check the neighbours before moving a stone. No change to the shared cameras or the church here.
+
 ## 358 · The opening between the shutters
 
 - **What** · Claude and Antigravity, [the two windows on the curve](survey/balilla-openings-29.md). Two independent photographs leave nearly a window's width of wall between them. On the wing, 2.31 m includes the shutters. The opening reads 1.09 to 1.17 m.
