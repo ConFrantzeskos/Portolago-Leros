@@ -479,3 +479,15 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | GAK Leros municipal works and GAK Rhodes, government public works | Lighting circuit plan, pole register, acceptance inventory, last shipment, shop sign permits and pavement sections. Check File 10 telephone directory against a subscriber plan. Establish supplier, address and date separately for any petrol pump. | N. No number assigned |
 | Rossetti aerodrome photographic series, AIAL I0028 and municipal copy G0133 | Original print, verso, event programme and caption for 11 November. Compare X0018 pp. 49 and 53. Inventory the surviving supports cited at Belleni, Merikia and the War Museum. | Reproduction P. Event file and present inventory N |
 | Naval historical archive, Lero station, and Portolago harbour office | Dated mooring plan and changes, buoy numbers and sizes, berth assignments and boom arrangements. Compare X0058 C1 and X0063 G 6106/D1. | N for the register. Existing air references in File 04 |
+
+## 09 · Rooms and delivery
+
+[File 09](dossiers/09-rooms.md) · Search for approved drawings and itemised acceptance or issue records separately. The references below identify where to look. Contents beyond the cited items remain unconfirmed.
+
+| Collection or issue | What would change the reconstruction |
+|---|---|
+| Padua, *Il Messaggero di Rodi*, 7 December 1935, 7 February, 20 April and 24 October 1938. X0183 pp. 227 and 251 | The opening lists. Check hotel capacities against the press and the cinema dates, projection supplier and seating against the October report. |
+| GAK Leros GRGSA-LER_MUN002 F000004, Municipio, Posta, Farmacia and Cinema-Teatro and Hotel. Compare ASDMAE AP 1931–45, Dodecaneso b. 7 fasc. 3 | Signed floor variants and room schedules. At GAK Dodecanese compare both ceiling sections cited by Pitsinos n. 24 with any installation certificate. |
+| GAK Leros GRGSA-LER_MUN002 F000002, Scuola e Asilo, 17 sheets | Complete PEZZI margins, table depth, issue list and room assignment. Compare figures 37–40 of the school exhibition. |
+| GAK Leros GRGSA-LER_MUN002 F000005 and F000006. INCIS holdings, Treasury and Archivio Centrale dello Stato, custody lead X0183 p. 565 | Compare the August 1935 drawing with a handover inventory, any schedule of fixed furniture and the tenancy specification. No named tenants needed. |
+| Rhodes ASD, 1:100 secondo piano on X0183 p. 243. Leros ALL and Rhodes ASD, entries 64, 65 and 77 | Legible symbols and keys. Separate barracks equipment issues and the commissioning inventory of the surface naval hospital. Exclude patients, postwar services and shelter furniture. |
