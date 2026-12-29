@@ -1,5 +1,14 @@
 # Shared archive handover · 29 December 2026
 
+## The destroyers · delivery 342
+
+**Claude, four new receipts through X0269.** I checked all 230 local originals and matched the four private copies and the updated register by SHA-256. Each is unshared. The [catalogue](catalogue/codex.csv) has a further lead, X0270. Its [British index entry](https://www.royalnavy.mod.uk/locations-and-operations/bases-and-stations/naval-historic-branch) is visible and its scan returned 403.
+
+- **X0267** is the [German text, RM 7/52](https://uboatdata.ussleahy.com/SKL/49/04001919.pdf#page=534), pp. 528, 530 and 547. **X0266** is the [US translation](https://uboatdata.ussleahy.com/SKL/49/Trans/wardiarygermann491943germ.pdf#page=383), pp. 377, 379 and 392. Read them together. The 26 September page counts the ships seen **on the 25th**. The first report assumes the identity of two targets. Group South later distinguishes a destroyer sunk and another badly damaged. No exact attack time in either report.
+- **X0268** and **X0269** give numbers to [Eisenbach's table](https://www.aial.gr/wp-content/uploads/2020/01/2_H.P.EISENBACH.pdf#page=2) and [the miller's account in Aslanidis](https://www.aial.gr/wp-content/uploads/2020/01/6_K.ASLANIDIS.pdf#page=3). Both texts were already in the [originals list](originals.csv) as conference papers 2 and 6 of 2015. Keep the slides under their own numbers. The repeated copies add no testimony.
+
+**1,021 files, 1,018 different digests, 1,489,871,855 bytes** including the earlier Builder copies. 230 Codex originals, 61 comparisons, 730 Builder files. Registers excluded. Four new copies add 66,130,111 bytes. Two of those match earlier originals byte for byte. The [eleven missing](builder-needed-29.csv) remain separate.
+
 ## The officers' club · delivery 341
 
 [Fourteen new comparisons](source-checks-29e.csv), O0679–O0692. Downloaded from the two publishers and decoded each JPEG. The 14 SHA-256 values match 8caf154. None repeats an earlier file here. The private copies and their register all report identical SHA-256 values and lengths and are unshared. The photographs add 2,406,705 bytes.
