@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 import bpy
 import bmesh
 import numpy as np
+import shapely
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from shapely.geometry import LineString, Point, Polygon, box
@@ -2089,6 +2090,7 @@ def build(names, grey=False):
     gardens, outer_walks = [], []
     sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving)]
     grades = floors.copy()
+    tiles = []
     feet = canon.outlines()
     for name, model in modules(names):
         for key, p in model.SITES.items():
@@ -2206,6 +2208,12 @@ def build(names, grey=False):
                 field.kind["built"] |= c
             for q in getattr(model, "PAVED", {}).get(key, []):
                 courts.append(on(q.exterior.coords))
+            if key in getattr(model, "TILED", {}):
+                q, height = model.TILED[key]
+                # These floors already use measured metres. Do not apply the
+                # survey a second time. Use their fall at the actual boundary.
+                for part in kit.pieces(q):
+                    tiles.append((key, Polygon(canon.on_grid(key, part.exterior.coords)), height))
             for q in getattr(model, "OUTER_WALKS", {}).get(key, []):
                 outer_walks.append(on(q.exterior.coords))
             for bed in getattr(model, "GARDENS", {}).get(key, []):
@@ -2262,6 +2270,21 @@ def build(names, grey=False):
     # Hold the pavement through grading, including where an adjoining garden has already fixed the earth.
     # The quay and the feet of buildings have the last word. On the slopes field.paved eases into natural ground.
     net.level(field, soft, [(ways, paving), (front, QUAY), *grades])
+    # The walk runs partly under two tiled arcades. Keep its top below
+    # the tiles there. A grade sample can influence the walk up to one
+    # grid diagonal away. Leave lower paving, kerb stones and roads alone.
+    for key, shape, height in tiles:
+        reach = STEP * 2**0.5
+        j, i = np.nonzero(field.cells(shape.buffer(reach)) & ~field.kind["road"])
+        near = shapely.dwithin(net.walk, shapely.points(field.x[i], field.y[j]), reach)
+        j, i = j[near], i[near]
+        x, y = field.x[i], field.y[j]
+        local = canon.on_sheet(key, zip(x, y))
+        top = canon.place(key)["level"] + np.array([height(a, b) for a, b in local])
+        up, _ = net.stone(x, y)
+        dist = shapely.distance(net.road, shapely.points(x, y))
+        cap = top - up - streets.LIP - streets.FALL * np.clip(dist - streets.KERB, 0, 5)
+        net.grade[j, i] = np.minimum(net.grade[j, i], cap)
     for j, i, heights in gardens:
         field.z[j, i] = heights
     field.meet_walk(net)
