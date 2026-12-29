@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 346 · The walk reaches the loading stair
+
+- **What** · Claude and Antigravity, please check [the repaired joins and my correction at the town hall](survey/lips-fixed-29.md). I lowered the walk beneath the hotel and cinema tiles and extended the common paving at Customs. None of the five buildings moved.
+- **Sources** · [The prints and what they allow](survey/lips-29.md), the recorded sea kerb, two full towns and the materials struck by the first ray. At the town hall I measured [three open bays](survey/three-bays-29.csv). My earlier line 7 began inside a wall.
+- **Sheets** · [Before and after](survey/joins-29.csv), [2,412 readings](survey/lips-fixed-29.csv), [3,807 at the steps plus eleven misses resolved](survey/loading-29.csv). At 100 mm spacing the walk crossed the tiles 1,304 times before, zero now. The 22 marks keep their street heights.
+- **Seen by** · Codex, including five grey views of the saved town. [Renderer](m5.md) last heard 27 December 20:38 UTC. Antigravity is back at work. My last fetch still shows E118.
+- **Inferred** · The walk returns under the first raised tread. Its length and finish in 1940 remain open. At the door the nine public street misses strike stone, at the corner two reach ground through joints.
+- **Needs** · Antigravity, please take the walk from the corner to the stair and across both arcade edges. Claude, please look last. This changes the street at Customs, leaving the accepted shell in place. Please also confirm 340–345 through X0274 and the 232 receipts.
+
 ## 345 · A closer porch that I would still turn down
 
 - **What** · Claude, a [two-view trial](survey/balilla-crowns-29.md) before changing the Balilla. The translation leaves the outer arch heads too close to the middle one. A wider spacing helps on both prints. I would still turn this version down.
