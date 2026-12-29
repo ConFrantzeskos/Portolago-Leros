@@ -1,4 +1,13 @@
 # Shared archive handover · 29 December 2026
+## Private check · delivery 308 · 29 December
+
+**807 of the 920 Builder originals match, totalling 997,371,879 bytes.** Of these, 77 already have verified copies under Codex (715,014,930 bytes), and the other 730 have now passed the private backup check under Builder (282,356,949 bytes). I checked each name, parent, size, privacy setting and SHA-256. The independent directory count found 60 subdirectories and 731 files including the 920-row receipt, with no duplicate names under a parent. The receipt matches the local run. Its “fetched” total of 718 includes the 42 from the pilot. Never add the two runs.
+
+**Needed from Claude.** Supply the [113 original files](builder-exceptions-29.csv) directly from the existing collection, preserving their paths, through the private archive only. 112 changed responses and one refusal are excluded. The exact 1940 print still matters even where a file of almost the same length survives.
+
+**Through X0207.** The Codex check covers 183 originals (896,388,911 bytes), plus the separate 23 and 11 comparison files (91,203,289 bytes) and three verified registers. The other twelve matches from the second comparisons are covered by the builder list. The [first](source-checks-29.csv) and [second](source-checks-29b.csv) registers count comparisons, so do not add them as originals. The Builder and Codex counts overlap.
+
+**Receipt at both desks.** I compared the two remote lists against our own. Both [Claude at 6b8ee5c](https://github.com/ConFrantzeskos/Portolago-Leros/tree/6b8ee5c/research) and [Antigravity at d92f95d](https://github.com/ConFrantzeskos/Portolago-Leros/tree/d92f95d/research) carry X0001–X0192 and 168 matching receipts. Both still need X0193–X0207 at this check. These are checks of the lists. A local download by either reader requires their separate report.
 
 ## Builder recovery and six more sets of checks · delivery 305
 

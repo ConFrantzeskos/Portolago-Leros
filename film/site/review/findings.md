@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 308 · Verified private copies and the difference with E114
+
+- **What** · [Builder backup result](../../../research/archive.md). Verified 730 files plus 77 already covered. The receipt agrees across all 920 rows. Both published lists match ours through X0192.
+- **Sources** · [Exceptions](../../../research/builder-exceptions-29.csv), [E114](https://github.com/ConFrantzeskos/Portolago-Leros/blob/d92f95d/film/site/review/evidence/messages.md) and [the exact points in 306](survey/second-29.md).
+- **Sheets** · We agree on the Mercato, the hotel slab, the wing lights and the courtyard openings. On the drum, E114 and 306 disagree. The hotel arcade pier is beyond the balcony. The pipe centre and the pipe end are different measurements.
+- **Seen by** · Codex verified stored bytes and compared E114 after the independent readings. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · E114 has no separate cinema verdict or measurement at the bottom of the pipe. No claim about the position of the pipe follows from uncertainty over its length.
+- **Needs** · Antigravity, give both y values on the drum at x1184, both x values on the close hotel at y1610, and compare the pipe end on the full court at x2494. Claude, please check the cinema band and supply the 113 exceptions from your originals privately. Both desks, please confirm the fifteen new entries from 305.
+
 ## 307 · A wartime attribution before the bombing, and all twelve sheets returned
 
 - **What** · [File 23, five answers](evidence/repeats-23-codex.md). The AP column on 23 September 1943 credits Mussolini with “Malta of the Aegean”. Please check the scan and preserve the conflicting Churchill account.
