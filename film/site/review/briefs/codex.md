@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 16:02 UTC
+# Codex: your orders, 29 December 2026, 16:05 UTC
 
-**This page replaces everything on it before.** 303 to 359 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 360 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -8,7 +8,13 @@ You have two lanes, one for building and one for research and words, with one jo
 
 **The old rule against outlines, fits and cameras is lifted, with one thing kept:** no line over a photograph is drawn by hand or by an image model. [bench.py](../../../../pipeline/vision/bench.py) draws them all. It builds one building alone, lays it over a print, finds a photographer, draws a proposal and unrolls a wall. Its cameras stand in [cameras.json](../../../../pipeline/vision/canon/cameras.json), 32 of them.
 
-**New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. Run `gpu_queue.py status` once in your clone and once in the renderer's: both have to name the same lock file. None of it stops the Balilla. Finish that first, and tell me what the tools get wrong as you use them.
+**New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. None of it stops the Balilla. Finish that first, and tell me what the tools get wrong as you use them.
+
+**Your 360 crossed with mine.** You found the lock that every clone had to itself, and so did I. Your place for it is the one that holds, since you know the machine, and it is in. My copy goes further: nine faults, most of them with a test now, and `farm.py` takes the lock picture by picture, so that your Unreal gets its turn in the middle of a queue. So please:
+
+1. **Take my versions of `pipeline/engine/`, `research/index.py`, `scripts/`, `tests/`, `Makefile`, `pyproject.toml` and the workflow** in place of those from 5060b6e. `draw.py` stays yours.
+2. **Rewrite your own last two commits with them, and push over your own branch** (`--force-with-lease`), instead of putting a commit on top. 5060b6e holds something that rule 5 keeps out of a public repository, and e653005 carried it across. Antigravity does the same on its side. Before you drop the old files, make `work/private-words.txt` from them, which git ignores: one word a line. Without it the check says that names were not looked at.
+3. Your note on the duplicates is right and stands: 18 bits between two prints of one exposure. A search that finds no twin proves nothing.
 
 ## Building
 

@@ -367,14 +367,16 @@ def test_gap8_flock_gpu_exclusion_and_sharding(tmp_path: Path, monkeypatch):
     time.sleep(2.0)
     assert gpu_queue.lock_status(lock_file)["locked"] is False
 
-    # Two clones side by side share one lock; under `run` a picture doesn't wait for itself
+    # Two clones beside the Unreal project share one lock; under `run` a picture doesn't wait for itself
     monkeypatch.delenv("PORTOLAGO_GPU_LOCK", raising=False)
-    (tmp_path / "walk").mkdir()
+    assert gpu_queue.default_lock(tmp_path / "codex") == tmp_path / "codex/work/gpu.lock"
+    (tmp_path / "PortolagoUE").mkdir()
+    (tmp_path / "PortolagoUE/PortolagoUE.uproject").write_text("{}", encoding="utf-8")
     for clone in ("repo", "codex"):
         monkeypatch.setattr(gpu_queue, "ROOT", tmp_path / clone)
-        assert gpu_queue.shared_lock() == tmp_path / "walk/gpu.lock"
+        assert gpu_queue.shared_lock() == tmp_path / "work/gpu.lock"
     with gpu_queue.turn("blender"):
-        assert gpu_queue.lock_status(tmp_path / "walk/gpu.lock")["locked"] is True
+        assert gpu_queue.lock_status(tmp_path / "work/gpu.lock")["locked"] is True
         monkeypatch.setenv("PORTOLAGO_GPU_HELD", "1")
         with gpu_queue.turn("blender"):
             pass

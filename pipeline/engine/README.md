@@ -21,7 +21,7 @@ Ten of ten tests passed on Antigravity's machine, but the run on GitHub had fail
 
 1. The package couldn't be installed from a fresh copy, so GitHub never reached the tests.
 2. The checker printed what it found into a public log. Now it gives file and line.
-3. Each clone had a lock of its own, so Blender and Unreal would never have met at it. And a wrapper that was killed freed the chip while its drawing went on.
+3. Each clone had a lock of its own, so Blender and Unreal would never have met at it. The renderer and Codex found the same on the Mac before this page was out, and the place of the lock is theirs. And a wrapper that was killed freed the chip while its drawing went on.
 4. A house 1.5 m above the ground passed, and so did a wall 15 cm up with "garden" in its name. A column of the Mercato counted as ground, because its name has "street" in it. Tried on a planted scene in Blender.
 5. "Blind, proven" was also the answer to a file name that doesn't exist.
 6. A house came out of the cache unchanged when something it imports had changed.

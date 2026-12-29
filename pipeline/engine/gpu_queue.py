@@ -32,13 +32,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def default_lock(root: Path) -> Path:
+    """One lock for one machine. A lock inside a clone would stop nobody in the clone beside it, so on the render Mac,
+    where the clones lie beside the Unreal project, it stands in the folder above them. Codex's rule, from that machine."""
+    if (root.parent / "PortolagoUE/PortolagoUE.uproject").is_file():
+        return root.parent / "work/gpu.lock"
+    return root / "work/gpu.lock"
+
+
 def shared_lock() -> Path:
-    """One lock for one machine. On the M5 the clones stand side by side in one folder, so a lock inside a clone would
-    stop nobody: it goes into `walk/`, beside them. PORTOLAGO_GPU_LOCK overrides it. Elsewhere it is this clone's own."""
-    if os.environ.get("PORTOLAGO_GPU_LOCK"):
-        return Path(os.environ["PORTOLAGO_GPU_LOCK"])
-    beside = ROOT.parent / "walk"
-    return beside / "gpu.lock" if beside.is_dir() else ROOT / "work/gpu.lock"
+    """The lock that everybody here takes. PORTOLAGO_GPU_LOCK overrides it."""
+    given = os.environ.get("PORTOLAGO_GPU_LOCK")
+    return Path(given) if given else default_lock(ROOT)
 
 
 DEFAULT_LOCK = shared_lock()
@@ -121,7 +126,7 @@ class GpuLock:
 def turn(owner: str, job: str = "") -> Iterator[None]:
     """The chip for one picture, for a program that draws many: others get their turn between two pictures.
     Does nothing under `run`, which holds the lock already, or on a machine where nobody shares a chip."""
-    if os.environ.get("PORTOLAGO_GPU_HELD") or not (os.environ.get("PORTOLAGO_GPU_LOCK") or (ROOT.parent / "walk").is_dir()):
+    if os.environ.get("PORTOLAGO_GPU_HELD") or shared_lock() == ROOT / "work/gpu.lock":
         yield
         return
     with GpuLock(shared_lock(), owner=owner, job=job):
