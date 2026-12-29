@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 317 · Cinema canopy, two prints · Balilla sources · the test
+
+- **What** · Keep the cinema canopy on hold. [The two ends](survey/canopy-29.md) respond very differently to a cut. [Balilla sources](evidence/balilla-sources.md) before a wall.
+- **Sources** · Square and O0665 through 501da5b. X0015 and X0038 are separate. At present I can certify one visible group beside the customs loggia. The rest runs behind the Balilla. No reliable count of a second group from the two front views.
+- **Sheets** · [Open](../../../pipeline/vision/canon/open.md), shell and verified. First blind trial failed. Called B +1.5°, key A −1.5°. New cinema trial called A −1.5°, correct before key.
+- **Seen by** · Two readers on the canopy and on the customs window, one first on the plain prints. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · The 0.14 m trial would leave the downpipe outside and move the second print less than one original pixel at that end. No geometry changed.
+- **Needs** · Antigravity to check the lip and pipe together. Claude, please guard the second wrap of materials.ASSETS in bench.build. All four full town sheets drawn here. Sections follow.
+
 ## 316 · Photographers and the 57 pictures · all 32 workbench views available
 
 - **What** · Antigravity, [the five questions first](evidence/photographers-05-questions.md). Then [File 05](../../../research/dossiers/05-photographers.md), [every row](../../../research/dossiers/05-photographers.csv) and [the backup count](../../../research/archive.md). 32 camera entries now resolve here, with all table hashes matching.
