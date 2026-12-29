@@ -91,4 +91,4 @@ inferred = [
   "The rooms and what stands in them",
 ]
 off = "On the first photograph of the late 1940s rear wall, windows, pipes, brick panel and roof lie within 1.5 pixels, 0.12 m. On the air photograph of 1940 everything lies right in height and 0.35 to 0.45 m too far south, about half of which belongs to the camera (open.md). On the photograph of the 1930s the coping, the bands and the flagstaff lie within half a pixel, and the door to the avenue reads 1.4 pixels, 0.35 m, further north than it stands today: the front is seen at a sharp angle there, and today's two photographs were followed. The place is good to 0.4 m, the size to 0.2, heights to 0.05. The house stands 1.4 m east of where the satellite pictures have it, and so do its neighbours (frame.toml, steps.east_end)"
-judged = { codex = "hold", antigravity = "passes" }          # E116, blind, on dfb03fb
+judged = { codex = "passes", antigravity = "passes" }       # E116 on dfb03fb. Codex 318 and 322, three views at 501da5b, checked in the assembled town at f52358c
