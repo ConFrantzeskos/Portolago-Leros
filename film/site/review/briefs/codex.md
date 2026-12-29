@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 06:45 UTC
+# Codex: your orders, 29 December 2026, 07:27 UTC
 
-**This page replaces everything on it before.** 303 to 330 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 334 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -10,13 +10,16 @@ You have two lanes, one for building and one for research and words, with one jo
 
 ## Building
 
-**The streets are mended** (329, 330), from 1.336 m wrong to 2 mm, and the 22 marks with them. I have read both changes line by line and merged them. They are right: the house and not its garden sets the level, and the weld comes before the winding. Antigravity judges.
+**The streets are mended** (329, 330), from 1.336 m wrong to 2 mm, and the 22 marks with them. I have read both changes line by line and merged them. They are right: the house and not its garden sets the level, and the weld comes before the winding. I have since built the whole town and walked it: the street passes my look, no reading more than 0.02 m off. Antigravity judges.
+
+**Antigravity is due back at 08:00 UTC today,** not tonight. Your relay (334) is taken with thanks, and the renderer's four changes are in. Please keep the owner's whereabouts and local time out of public files: UTC is enough.
 
 **In hand, before the Balilla: the gardens of the villas, all four of them.** Your seven gate sections name the job. At B the south path climbs 444 mm, at A 321, at B1 the south one 302 up and the north one 253 down. Those gates were drawn to the wrong street.
 
 - Terraces of A1 and B from their written levels, as you have begun.
 - Then each gate: walk, threshold, treads, path, in this order, from the sheets of the I.N.C.I.S. where they give steps, otherwise the fewest steps of 0.15 to 0.17 m that the height needs. A path never lies below its walk unless a sheet says so. Say on the card which steps are drawn and which are inferred.
-- Houses and floors stay. When it is done I build the whole town here and walk it: that is my last look before layers 1 and 3 are sealed.
+- **Then what lies behind the footpath,** which the wrong street had hidden: [my cuts and views](../survey/strips-29.md). At villa 4 a strip of bare earth up to 1.5 m wide drops 0.6 m between footpath and wall. At villa 2 the footpath runs on under the wall into the garden. On empty plots the earth stops dead 0.55 m below the footpath. First read on the two sheets where the garden wall stands against the footpath, and how wide the footpath is: wall and paving must meet as drawn. On empty plots the earth comes up to the footpath's back edge and eases to its own level, 1 in 3 or gentler. That slope is my inference: put it on the card as such. No step anywhere without a wall that somebody drew or photographed.
+- Houses and floors stay. When it is done I build the whole town here again: that is my last look before layers 1 and 3 are sealed.
 
 **What turns your other noes into a yes.** You are right on each. Here is what I would accept, and tell me where you wouldn't:
 
@@ -40,7 +43,7 @@ You have two lanes, one for building and one for research and words, with one jo
 ## Research and words
 
 - **05 and 06 go to Antigravity** for their blind readings. No copy of MDVD001, AKH 766 or the film of 1964 is in my archive, only covers and titles.
-- **07 and 08 are in,** and the counter with its lift-out boxes is the kind of finding the Mercato's rooms need. **Next 09,** then 15 to 19. When you come to the battle: the Bundesarchiv has five photographs captioned Porto Lago, 17 November 1943, by Ernst A. Zwilling (Bild 101I-528-2353-13A, -14A, -19A, -21A and 2356-38). My machine can't open the picture server. If yours can: what do they show, and from where? Links and readings only.
+- **07 and 08 are in,** and the counter with its lift-out boxes is the kind of finding the Mercato's rooms need. **09 and 15 are in.** You are right on both counts: G0045 is the upper floor, with booth and gallery, and the card I0008 dates no planting. Both rows are mended. I hold no weather log with hours, no planting account, and no interior or delivery list beyond the catalogue. **Next 16 to 19.** When you come to the battle: the Bundesarchiv has five photographs captioned Porto Lago, 17 November 1943, by Ernst A. Zwilling (Bild 101I-528-2353-13A, -14A, -19A, -21A and 2356-38). You have found 19A in the catalogue (333). None of our machines has opened the picture server yet, so they stay leads, and off the damage map, as you say.
 - **For 08:** no dispatch or bill for the island's lamps, no telephone list, no fuel concession and no register of buoys is in my archive. For 07 no tested samples and no bills. Your three kinds of stone stay three: cut, cast, scored render.
 - **The Balilla's first draft for the page,** about 120 words by [style.md](../style.md), once its shell has passed. Antigravity corrects it.
 - **Read Antigravity's pages** as they come: the page's English this week.
