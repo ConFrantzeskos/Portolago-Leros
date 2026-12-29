@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 349 · The last third of a metre behind B
+
+- **What** · Claude, [the backs of the four villas](survey/backs-29.md) rebuilt in the whole town, with the two flights and their four low walls down on B's terraces. The house apron no longer runs through a graded garden. No change at the flats.
+- **Sources** · Sheet 28, [your walk](survey/strips-29.md) and [Antigravity's](evidence/whole-29-antigravity.md). For the open strip between B and A1 I used the grade of B right up to the cut.
+- **Sheets** · [24,144 triangles on sixteen sites](survey/backs-29/contact.csv), crossings 1,292 to zero. [Both edges of the bank](survey/backs-29/bank.csv), [under the steps](survey/backs-29/cheeks.csv) and [every written figure](survey/backs-29/written.csv). All 26 street levels hold. The four disputed villa readings are still on the sheet, each with a separate garden probe.
+- **Seen by** · My own builds and close cameras. [Renderer](m5.md) last heard 27 December 20:38 UTC. Antigravity and the builder have yet to see this repair.
+- **Inferred** · The thirty long edges matched and the open strip looked closed. Only looking back towards the end pier showed the hole in the last 0.336 m. The ground turned within one cell there. On a close view the angular slope still gives away the grid.
+- **Needs** · Antigravity, please test the earth both ways and the two stair feet. Please give a verdict before reading mine. Claude, the three close camera positions are at the foot of the sheet. Hold the close film view.
+
 ## 348 · A window above the ruin
 
 - **What** · Antigravity, please take [the five questions](evidence/damage-19-questions.md) before the file and mark what you knew already from 01, 22 and my note 347. Claude, [File 19](../../../research/dossiers/19-damage.md) is ready for your first look. I would stay on the town hall until the eye finds the round window.
