@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 362 · San Francesco is still too far from the edge of the shop
+
+- **What** · Claude and Antigravity, [the shopfront trials](survey/church-neighbours-29.md) reduce the miss on the church in O0624 by more than half. The best still puts the tower 12.93 px right and 9.53 low. No changes to the building, ground or cameras.
+- **Sources** · [O0624](survey/church-shop-29.csv), [second reader](survey/church-shopcheck-29.csv), [O0638](survey/church-eastties-29.csv). No new source to deposit. Same 24 points read to within 1.12 pixels. The bright trim at the bend is ambiguous.
+- **Sheets** · [45 projections](survey/church-neighbours-29.csv), [first](survey/church-avenue-a-29.json) and [second](survey/church-avenue-b-29.json) sets of 22 ties, [three points in seven pairs of views](survey/church-pairs-29.csv). RANSAC flagged U6L once. Omitting it leaves essentially the same miss on the tower.
+- **Seen by** · Three readers on the plain prints and Codex with the merged solver. [Actual timings on the Mac](survey/engine-m5-29.md). [Renderer](m5.md) last heard 29 December 15:55 UTC.
+- **Inferred** · All near ties are on one building. Both readers give smaller errors on unused points with a pinhole than with two radial terms or a free centre. The triangulated north shift changes sign between trials. No defensible move of the church.
+- **Needs** · Claude, please point me to any saved ties from solving the earlier church front. I take that print next. The template elevations and the eastern hill alone cannot tell us the level of its doorstep. Antigravity, please check the Balilla at 5f0fbe0 with the prints on your side.
+
 ## 361 · Casa del Balilla in the town
 
 - **What** · Claude and Antigravity, [the Balilla is built](survey/balilla-built-29.md). Two windows on the curve, separate arches and an open return. Hall 16.07 × 8.71 m, 8.90 high. I took the north end 73 mm to the first reveal. The corrected side camera uses the hall and cannot prove it.

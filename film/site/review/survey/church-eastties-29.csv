@@ -1,0 +1,98 @@
+block,feature,x_px,y_px,dx_px,dy_px,quality
+Q,Long street coping left visible end,448,457,2,1.5,weak
+Q,Dark line under street coping,535,452,0,1,seen
+Q,Dark line under street coping,610,448,0,1,seen
+Q,Dark line ends near bend,636,447,3,1.5,weak
+Q,Inner roof edge by bend,650,442.5,0,1.5,seen
+Q,Inner roof edge by bend,670,440.5,0,1.5,seen
+Q,Back of curved coping,681,431,0,1.5,seen
+Q,Rightmost curved coping lip,693,435,1,1,seen
+Q,Right silhouette above canopy,692.5,465,1,0,seen
+Q,Curving canopy left tip,645,483,1.5,1.5,weak
+Q,Curving canopy upper lip,666,480,0,1,seen
+Q,Curving canopy right tip,700.5,473,1,1.5,seen
+Q,Upper 1 lintel left,453.5,465,1,1,seen
+Q,Upper 1 lintel right,464.5,465,1,1,seen
+Q,Upper 2 left jamb,504.5,475,1,0,seen
+Q,Upper 2 lintel right,516,468.5,1,1,seen
+Q,Upper 3 lintel left,531.5,467,1,1,seen
+Q,Upper 3 lintel right,540.5,466,1,1,seen
+Q,Upper 3 sill centre,536,483.5,1,1,seen
+Q,Upper 4 left jamb,555.5,475,1,0,seen
+Q,Upper 4 lintel right,567.5,464.5,1,1,seen
+Q,Upper 5 lintel left,582.5,463.5,1,1,seen
+Q,Upper 5 lintel right,591.5,463,1,1,seen
+Q,Upper 5 sill centre,587,479.5,1,1,seen
+Q,Upper 6 lintel left,606.5,462,1,1,seen
+Q,Upper 6 lintel right,616.5,461.5,1,1,seen
+Q,Upper 7 on bend lintel left,656.5,457.5,1,1,seen
+Q,Upper 7 on bend lintel right,663.5,456,1,1,seen
+Q,Upper 7 on bend sill centre,660,471.5,1,1.5,seen
+Q,Upper 8 dark slit head,685,453,1,2,weak
+Q,Ground shop before bend left foot,605.5,519,1.5,1.5,seen
+Q,Ground shop before bend right foot,621,519,1,1.5,seen
+Q,Large curved shop lintel left,648,489.5,1,1,seen
+Q,Large curved shop lintel right,672,487,1,1,seen
+Q,Large curved shop left foot,648.5,515,1.5,1.5,seen
+Q,Large curved shop right foot,672,513.5,2,2,weak
+Q,Ground slit head near return,686.5,484,1,1,seen
+Q,Ground slit lower end,687,500.5,1,1.5,seen
+Q,Wall silhouette meets sidewalk,694,506,2,2,weak
+D,Projecting left roof lip,668,417.5,1.5,1,weak
+D,Left roof return at shadow,698,420,2,1.5,weak
+D,Front coping near right turn,796,420,4,2,weak
+D,Upper right coping end,833.5,411,1,1.5,seen
+D,Right wall edge,833.5,440,1,0,seen
+D,Right wall foot,833.5,474,1,2,seen
+D,Upper open bay 1 lintel left,705.5,426,1.5,1.5,seen
+D,Upper open bay 1 lintel right,722.5,425.5,1,1,seen
+D,Upper open bay 2 lintel left,725.5,425,1,1,seen
+D,Upper open bay 2 right broken edge,751,432,2,0,weak
+D,Upper front opening lintel left,776,434,1,1,seen
+D,Upper front opening lintel right,792.5,433,1.5,1.5,weak
+D,Upper front opening left jamb,776.5,441,1,0,seen
+D,Upper front opening right jamb,792.5,441,1,0,seen
+D,Upper side 1 lintel left,806.5,431.5,1,1,seen
+D,Upper side 1 lintel right,815.5,429.5,1,1,seen
+D,Upper side 1 sill centre,811,442.5,1.5,1.5,weak
+D,Upper side 2 dark fragment,825,428,2,2,ambiguous
+D,Awning right tip,805,457.5,1.5,1,seen
+D,Ground dark bay left foot,734.5,484,1,1,seen
+D,Ground dark bay right foot,749.5,483.5,1,1,seen
+D,Ground wide framed bay left foot,778.5,484,1.5,1.5,seen
+D,Ground wide framed bay right foot,793,484,1,1.5,seen
+D,Ground side 1 lintel left,807.5,459.5,1.5,1.5,seen
+D,Ground side 1 lintel right,815.5,457.5,1,1,seen
+D,Ground side 2 lintel left,823.5,454.5,1,1,seen
+D,Ground side 2 lintel right,829.5,452,1,1,seen
+D,Ground side 2 right foot,829.5,472.5,1.5,2,weak
+V1,Low pale roof left lip,992.5,342,1.5,1,seen
+V1,Low pale roof high left corner,997,338.5,2,1.5,weak
+V1,Low pale roof right overlap,1029,342,1,1,weak
+V2,Small hipped roof apex,1055,317.5,1.5,1,seen
+V2,Small hipped roof left eave,1044,324,1.5,1,seen
+V2,Small hipped roof right eave,1066.5,324,1.5,1.5,weak
+V2,Long veranda lip left,1029.5,330,1,1,seen
+V2,Long veranda underside left,1029.5,333.5,1,1,seen
+V2,Veranda pale post left centre,1042,342,1,0,seen
+V2,Veranda pale post right centre,1055,342,1,0,seen
+V2,Dark opening in right face head centre,1067,337,1,1,seen
+V2,Dark opening in right face bottom centre,1067,345.5,1,1,seen
+V2,Veranda underside at wall turn,1075,334,1.5,1,weak
+V2,Upper right pale roof tip,1093.5,328,1,1.5,weak
+V3,Three-opening roof left tip,1074.5,310,1,1,seen
+V3,Three-opening roof change of tone,1106,309,1.5,1,weak
+V3,Three-opening roof right end,1114.5,309,1,1,seen
+V3,Raised bright projection top,1113,307,1,1,ambiguous
+V3,Upper 1 lintel left,1079.5,315,1,1,seen
+V3,Upper 1 lintel right,1083.5,315,1,1,seen
+V3,Upper 1 sill centre,1081.5,321.5,1,1,seen
+V3,Upper 2 lintel left,1088.5,315,1,1,seen
+V3,Upper 2 lintel right,1092.5,315,1,1,seen
+V3,Upper 3 lintel left,1097,315,1,1,seen
+V3,Upper 3 lintel right,1100.5,315,1,1,seen
+V3,Upper 3 sill centre,1099,320.5,1,1,seen
+V4,Low bright roof right end,1086.5,359,1,1,seen
+V4,Low dark opening left head centre,1060,365,1,1.5,weak
+V4,Low dark opening right head centre,1078.5,364.5,1,1,seen
+V4,Low dark opening right sill centre,1078.5,372,1,1.5,weak
