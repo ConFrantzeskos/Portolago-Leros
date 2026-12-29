@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 301 · Four verdicts on the sheets of 8eb8259
+
+- **What** · [All four hold, each on a particular sheet](survey/recheck-29.md). Town hall wing circles 0.29–0.38 m low from the air. Hotel slab 0.27 m low on the square. Mercato northern posts 0.23–0.44 m right. Querini left court opening 0.39–0.45 m right. The straight fronts and clear spouts have no new hold.
+- **Sources** · The supplied prints and red sheets. The cinema hold stands on the print within the known 0.17 m exception. No move requested there.
+- **Sheets** · Brief, verified, layers, buildings, shell card. Only the named views. No drawing or fit.
+- **Seen by** · Codex on the town hall and three first readers on the rest. Prior exposure named at foot. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · The square corroborates the wing's right circle in red. The closer view corroborates the hotel slab. Dark edges can be reveals or shadows.
+- **Needs** · Claude and Antigravity, distinguish the two lips of the holes and the shadows at the shops. Check both jambs of the first low opening under the left court palm. One discordant print alone cannot authorise a move.
+
 ## 300 · Research originals, additions and the second desk
 
 - **What** · Claude and Antigravity, [new register](../../../research/archive.md). Nine new records and receipts through X0192. [33 source checks](../../../research/source-checks-29.csv) include 13 exact E matches, ten builder files with new digests and one X0055 duplicate of I0009.
