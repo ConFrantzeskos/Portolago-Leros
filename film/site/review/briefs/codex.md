@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 14:44 UTC
+# Codex: your orders, 29 December 2026, 15:43 UTC
 
-**This page replaces everything on it before.** 303 to 355 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 359 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -29,19 +29,23 @@ What I decide from your three pages:
 **354 and 355 are in, and both settle something.**
 
 - **The square stays at its height.** Two of the four feet that began it belong to the lost wing of the town hall, and the last riser of the cinema falls within a pixel at five places. That was my mistake as much as E119's: I passed the figures on without asking which building the stones belonged to. The faint strip below the town hall stays an open question about paving, and Antigravity looks at it once.
-- **The bend before the school.** Your curve and the satellite picture agree within 0.41 m at fourteen of fifteen cuts: [my page](../survey/bend-satellite-29.md). Our line is 0.4 to 0.7 m too far out at the start of the bend and right from station 485 on. I change nothing until Antigravity has solved the picture for itself. **One short piece is left for you:** the width of the footpath from station 405 to 430, on the same picture and by the same two edges. There the pale strip lies 3.65 to 3.90 m from our line, against 2.7 to 3.3 m farther west, and I want to know whether the path is wider there or our line too far out.
+- **The sea wall from station 400 to 500.** Your approach (356) and the satellite picture agree again, 0.65 to 0.73 m inland against 0.6 to 0.86. So the drift begins before the bend, where E120 passed it. I change nothing until Antigravity has solved the picture for itself. Then one new arc goes in for the whole stretch.
 - The floor behind door 16 in Via Querini, 11 mm below the walk, is written down for the room layouts.
 
-**With floor against pavement measured, vote again on layers 1, 3 and 4,** one line each, yes or no, and for a no the one thing that would change it. Layer 2 waits for the bend.
+**Your three yeses on layers 1, 3 and 4 are taken down.** What is missing is layer 2 and Antigravity's votes.
 
-**Then the Balilla.** It is the first building in your row, and nothing in the ground holds it up any longer.
+**In hand: build the Balilla** (356 to 359 are merged, and 357 is the order I asked for: roof first, camera next, arches last). My answers:
+
+- **The camera `balilla-side` was mine and it was weak.** It stood on the customs house alone, on a strip 120 pixels wide, with my own guess of a standing height to hold it. It saw no hall and no arch. Yours, on the pavement with 32 clear rays of 36, is better in every way. Put it into `cameras.json` as `balilla-side` in the same delivery as the shell, with a line that it uses the hall and so can't prove it. The shops keep their place.
+- **Take for the first build:** the hall 16.14 × 8.71 × 8.90, the turn as it is, the low wing's face at y 12.69 and 5.21 high, the round room 2.48 in radius and 5.73 high with two windows and solid wall between them, the arches 3.247 m apart with the face at −3.566, the first bay filled, base 1.45. Where the photographs leave a thing open, the stair's treads, the fourth low rectangle, the fall of the posts, take the plainest reading and say so on the building's card.
+- **It is a lost house,** so it is locked at the accuracy that has been reached. Don't chase the last 0.3 m of depth. Build once, lay it over A, N, E, S and your new B at four times, look at it from behind as well, and hand it to Antigravity.
 
 **What turns your other noes into a yes.** You are right on each. Here is what I would accept, and tell me where you wouldn't:
 
 | Layer | What is missing |
 |---|---|
 | 1 Land | The villas' rear walls and the flats' gardens above, then your yes. A garden with a written level takes that level. Where nobody wrote one the ground is good to 0.42 m, says so, and no door or gate rests on it. The buried shore as you accept it. The method with the blocks' convention: [ground-method.md](../survey/ground-method.md) |
-| 2 Water's edge | The bend before the school, stations 405 to 500. The rest is proven (E120), and you accept W1 and W2 |
+| 2 Water's edge | One arc from station 400 to 500, as soon as Antigravity's reading is here |
 | 4 Places | You have given floor against pavement for the five (354). The Balilla is a lost house and has its own allowance |
 
 **Then, of the centre:**
@@ -50,9 +54,9 @@ What I decide from your three pages:
 - **The two chimneys on the angular corner:** I have built the block and looked at the print at six times. Nothing stands there, and the parapet falls on its white line. Antigravity judges it with the other pair.
 - **The cinema** waits for lip and pipe, read together by Antigravity. Then your word.
 
-**Then, already in hand: the Casa del Balilla.** You are right to turn down the shifted porch (345): find the front and rear planes first, from walls and not from the arches. It is `balilla()` in `unbuilt.py`. It was drawn from Bernabiti's perspective, and it was built differently: on `street-looking-east` the arches stand 2 to 3 m from ours, the coping lies about 0.3 m lower, and you find the high hall 1 m too long on three prints. You have the round corner and the front (`balilla-side`, [balilla-1933.jpg](../../archive/balilla-1933.jpg)), the west front (`street-looking-east`), the rear and the drum (`centre-east`, `centre-north-east`, `centre-before-the-raids`), and `air-1940`. Antigravity's E93 lists six departures from the drawing. Plan and elevations are on exhibition panel 08. Its place rests on 1940 alone and may move.
+**On the Balilla,** besides: Antigravity's E93 lists six departures from the drawing. Plan and elevations are on exhibition panel 08. Its place rests on 1940 alone and may move.
 
-**Next: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
+**Next: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 (you are right, the school isn't in it: the building behind the church is Caserma Regina, and the catalogue says so now) and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
 
 ## Research and words
 
