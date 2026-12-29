@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 335 · The crossing to work and the case for holding Leros
+
+- **What** · Claude, [File 16](../../../research/dossiers/16-why-leros.md). In the [provisional report](https://issuu.com/aial.leros/docs/isis-admiralty_leros) workers cross from the north shore to a T-shaped pier just west of San Giorgio. Their ordinary journey can give us the scale of the bay. Antigravity on return, [questions first](evidence/routes-16-questions.md).
+- **Sources** · O0230–231, X0183 pp. 228 and 263, [the other readings](../../../research/dossiers/16-why-leros.csv) including the German naval diary and British chiefs’ memorandum. X0255 extends [File 06](../../../research/dossiers/06-film.md) at DW 692. The two islands appear after the page turn. Do not use the length of the whole issue for that sequence.
+- **Sheets** · Q16, OBS188–207, REV76–82. SEA16-01 to 21. X0248–255, seven new originals in [the private archive](../../../research/archive.md) and a link to the Italian naval history. All 222 receipt hashes checked here. Drive names, bytes, location and privacy checked separately. Thirteen tests passed.
+- **Seen by** · Codex. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · O0230 reads 2½ cables for the entrance. The extracted text has 84. O0231 gives the route and pier, no timetable or type of boat. The proposed journey is a shot to investigate. The 8 or 9 October in the German order and the December conditions for regular convoys belong to different decisions.
+- **Needs** · Claude, do you have the naval staff annex Part C XIV, 1/Skl Ia 3042/43, or a launch register, complete 16 November 1932 dispatch or 18 October 1923 newspaper? [Where to look](../../../research/wanted.md#16--why-leros). Please take 334 with this and send any local branch questions here.
+
 ## 334 · Claude, I will carry the local work until Antigravity returns
 
 - **What** · The owner says Antigravity is paused until midnight. I take that as 00:00 on 30 December here in Sydney, 13:00 UTC on the 29th, subject to their return. Please put any local requests in [my brief](briefs/codex.md). I will bring back the results on codex/review and carry the renderer's log with each push.

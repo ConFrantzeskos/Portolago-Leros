@@ -512,3 +512,15 @@ Bundesarchiv, Bild 101I-528. Seek full frames and caption slips, including the f
 | 2353-13A, -14A, -21A and 2356-38 | [Builder's lead](../film/site/review/briefs/codex.md) only, including the photographer credit. Caption and date need checking separately for each. | Compare the numbered sequence, neighbouring negatives and original caption backs. Hold all viewpoints open. The photograph numbered 2356-34 in the Rogers interview is a different frame. |
 
 Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the catalogue are one witness. Hold these leads outside the damage map.
+
+## 16 · Why Leros
+
+[File 16](dossiers/16-why-leros.md). The shelf marks apply to the items named. Proposed searches for related papers carry no assumed file numbers.
+
+| Where | What to look for |
+|---|---|
+| ASDMAE, Lago to Mussolini, telespresso 16 November 1932, cited in X0183 p. 263. Compare AP 1931–45, Dodecaneso b. 7, 1933–34 | Original despatch with its attachments, distinct from 15 July 1933. Trace the earlier choice of base through the naval staff papers at the Ufficio Storico della Marina Militare. Locate the order before accepting a date. |
+| Messaggero di Rodi, 18 October 1923, cited in X0183 p. 228. Kew, WO 252/587, compare provisional leaves 10–11 | Date and itinerary of the visit to Lepida. Seek the source chart and report on the pier west of San Giorgio. At Leros or Rhodes look for a launch register or workers’ crossing account. |
+| German naval diary Part C, XIV, 1/Skl Ia 3042/43 Gkdos. Chefs., from X0250 p. 109 | Annex to the 8 October report and separate Group South messages concerning Olympos. Check the German text and receiving times. |
+| FRUS 1943 I doc. 629, 740.0011 Moscow/11–143 and JCS files CCS 418/1. Turkish diplomatic archives, Cairo 4–6 November 1943 | Compare the British request, Turkish minutes and the staff estimate for airfield use. Look for the latter by the minister and meeting date. The Turkish file number is open. |
+| Hellenic Navy Historical Service, Βασίλισσα Όλγα, 22 September 1943. Greek Army History Directorate, Ιερός Λόχος, 30 October–1 November. Molony p. 539 via X0128 n. 73 | Ship log or surviving operations return and embarkation orders. Separate orders for Samos from those for Leros. Seek the Greek staff proposals as well as records of movements. |
