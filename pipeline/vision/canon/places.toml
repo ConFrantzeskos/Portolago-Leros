@@ -108,7 +108,7 @@ joined = ["hotel"]
 sources = ["Survey of 1994 by the restorers (Pitsinos 2015)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Photograph from the hotel's side after the raids (The Leros Way)", "Esri picture of 10 August 2024", "Photographs of today, for the walls that still stand as built", "Plan of 1936, Martinoli and Perotti p. 251", "Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)"]
 note = "Solved together with the hotel on the restorers' two air pictures, one from the south-east and one from the south-west: thirty marks agree to 0.1 m. With either picture left out the middle of the drum moves by 0.35 m and the turn by 0.6 degrees at most. The air photograph of 1940, its camera hung on hotel, cinema and Mercato, then asks for no other place (0.2 m, 0.1 degrees), and the 1930s print of the square falls on edge. It had stood 0.9 m farther north-west: the camera of 1940 had leant on the shops of Via Querini, which stand about a metre out themselves. The building is 41 m long and 15.2 m wide; its back wall runs aslant, 1.35 m deeper beside the hotel, and its side wall bends to follow the hotel's end, as surveyed in 1994. The points here count on the corrected drawing, survey.true"
 points = { middle = [-7.88, 8.96], "one end" = [-7.88, -11.95], "other end" = [-7.88, 29.62], "round front, centre" = [-7.88, 22.02], "round front, tip" = [-5.77, 29.32], "canopy, southernmost edge" = [-5.36, 30.74] }
-foot = [[-15.48, 22.02], [-15.33, 23.5], [-14.9, 24.93], [-13.91, 26.65], [-12.46, 28.08], [-12.46, 29.36], [-10.12, 30.38], [-7.88, 30.68], [-5.64, 30.38], [-3.3, 29.36], [-3.3, 28.08], [-1.85, 26.65], [-0.86, 24.93], [-0.43, 23.5], [-0.28, 22.03], [3.73, 22.0], [3.73, -3.28], [-0.28, -3.28], [-0.28, -7.68], [-0.93, -12.7], [-15.48, -11.35]]
+foot = [[-15.48, 22.02], [-15.33, 23.5], [-14.9, 24.93], [-13.91, 26.65], [-12.46, 28.08], [-12.46, 29.36], [-10.12, 30.38], [-7.88, 30.68], [-5.64, 30.38], [-3.3, 29.36], [-3.3, 28.08], [-1.85, 26.65], [-0.86, 24.93], [-0.43, 23.5], [-0.28, 22.03], [3.73, 22.0], [3.73, -3.28], [-0.28, -3.28], [-0.28, -7.68], [-0.93, -12.6], [-15.48, -11.25]]
 
 [cinema.turned]
 walls24 = [196.1, 0.1]
@@ -584,13 +584,14 @@ sheet = [27.41, 33.58]
 grid = [2675.0, -3891.95]
 turn = 10.7
 allowed = 0.8
-level = 1.1
-level_may_be_out = 0.4
-level_from = "Photograph of 1935 to 1936, scaled from the quay"
-sources = ["Seven photographs of the square, 1935 to 1949, in one solution", "Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
+level = 1.25
+level_may_be_out = 0.1
+level_from = "The pavement before the main front, in one solution of ten pictures with hotel, cinema, jetty and railing in the same views. The photograph from the quay of 1935 to 1936 gives 1.30, give or take 0.40"
+sources = ["Seven photographs of the square, 1935 to 1949, in one solution", "Three of them again with the air picture of 1940, the postcard of the sea front and two air pictures of today, in one solution", "Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
 note = "Its two-storey south wing is gone, so the two readers who draw today's outline can't find its middle. Placed by the square: marks by three readers on seven photographs in two programs agree to 0.5 m of their mean"
-points = { middle = [18.23, 22.92], "one end" = [18.23, -2.41], "other end" = [18.23, 48.24], drum = [32.5, 27.85], "corner of the walls" = [27.41, 33.58] }
-foot = [[18.48, -2.43], [17.78, -1.93], [4.38, -1.88], [4.38, 2.42], [6.38, 2.47], [6.38, 19.87], [2.93, 19.92], [1.28, 30.07], [15.68, 30.22], [16.43, 31.92], [17.73, 32.62], [19.58, 32.32], [20.83, 30.22], [28.18, 30.27], [28.13, 38.52], [13.98, 38.52], [14.13, 48.22], [31.13, 48.22], [33.63, 47.57], [34.43, 46.57], [34.68, 45.32], [40.08, 45.32], [40.08, 24.57], [39.68, 23.12], [38.18, 21.07], [35.88, 19.97], [21.08, 19.87], [21.08, 3.37], [22.13, 3.27], [22.13, 1.17], [21.18, 0.02], [19.58, -0.03], [19.83, -1.63]]
+points = { middle = [18.23, 22.92], "one end" = [18.23, -2.41], "other end" = [18.23, 48.24], drum = [33.3, 27.54], "corner of the walls" = [27.41, 33.58] }
+foot = [[9.95, 19.68], [3.00, 19.68], [1.30, 30.00], [11.93, 30.00], [11.93, 29.80], [15.77, 29.80], [15.86, 30.83], [16.40, 31.78], [16.76, 32.11], [17.29, 32.41], [18.25, 32.60], [19.32, 32.36], [20.10, 31.78], [20.64, 30.83], [20.73, 29.80], [28.25, 29.80], [28.25, 39.18], [14.37, 39.19], [14.37, 48.40], [32.96, 48.38], [33.96, 48.00], [34.70, 47.22], [35.02, 46.32], [35.05, 44.85], [40.25, 44.83], [41.45, 24.98], [41.38, 24.05], [41.07, 22.94], [40.39, 21.73], [39.42, 20.74], [38.43, 20.13], [37.11, 19.71], [36.19, 19.63], [22.01, 19.63], [23.00, 1.36], [17.82, 1.77], [17.45, -0.12], [2.58, -0.10], [1.47, 5.78], [5.35, 5.80], [5.38, 10.14], [9.95, 10.15]]
+street = [[22, 18, -0.14], [28, 18, -0.14], [34, 18, -0.14], [39.8, 19.6, -0.14], [42.8, 25, -0.13], [42.6, 31, -0.1], [42.3, 37, -0.06], [42, 43, -0.02], [41, 46.4, -0.01], [35.2, 49.5, -0.02], [28, 50, -0.03], [20, 50, -0.05], [10, 50, -0.08], [0, 50, -0.1], [24.2, 16, -0.21], [24.6, 11, -0.24], [25, 6, -0.29], [24.6, 0.5, -0.36], [17, -2.2, -0.4], [10, -1.8, -0.4], [3, -1.8, -0.4]]
 
 [townhall.turned]
 walls24 = [10.2, 0.5]
@@ -599,6 +600,7 @@ eaves21 = [10.8, 0.4]
 square = [11.0, 0.9]
 
 [townhall.measured]
+copings24 = [["", 2686.43, -3883.77], ["", 2687.24, -3885.25], ["", 2683.52, -3878.63], ["", 2683.59, -3878.94], ["", 2663.03, -3898.11], ["", 2663.20, -3897.87], ["", 2664.69, -3888.08], ["", 2665.12, -3887.97]]          # avenue, north end, court, north range: each wall once on either picture
 plan = [["", 2661.8, -3927.7], ["", 2674.8, -3925.7]]
 roofs21 = [["drum", 2680.97, -3895.08, 12.2]]
 c = [["drum", 2681.1, -3896.1]]

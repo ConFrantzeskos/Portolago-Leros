@@ -942,25 +942,26 @@ def corner(st):
     h = st.house("corner", "ivory", 8.91, 4.15, joinery="brown", roof=8.10, seed=5)
     a, n = h.s(2848.22, -3918.31), h.s(2851.70, -3905.22)
     p, top = h.path, h.top
-    # East front, from the postcard: six windows between pale piers, two box balconies and a cafe below
+    # East front: six windows between pale piers, two box balconies and a cafe below. Placed from three pictures at once: the postcard, which looks along the wall, the air photograph
+    # of 1940, which looks square at it, and today's air picture. The wide cafe door shows on the postcard with one leaf standing open
     base, head = 5.02, 6.88
-    for k, c in enumerate((1.27, 3.25, 5.23, 7.53, 9.50, 11.47)):        # a wider pier in the middle: three photographs show it
+    for k, c in enumerate((1.40, 3.37, 5.41, 7.73, 9.82, 11.81)):        # a wider pier in the middle: three photographs show it
         c += a
         if k in (1, 4):
             h.window(c, 4.15, 1.05, head - 4.15, 2, 4, sill=False)
-            boxed(h, c - 1.05, c + 1.05, z=4.12, high=0.86)
+            boxed(h, *((a + 2.56, a + 4.46) if k == 1 else (a + 8.82, a + 10.84)), z=4.12, out=0.82, high=0.86)
         else:
             h.window(c, base, 1.05, head - base, 2, 3, sill=False)
     h.paint(box(a + 0.10, base, n, head + 0.15), "trim", 0.03)
     h.b.block(p, a + 0.06, n, base - 0.10, base, 0.09, -0.02, "trim")
     h.b.block(p, a + 0.06, n, head + 0.15, head + 0.23, 0.08, -0.02, "trim")
-    for c, w in ((1.78, 1.20), (5.74, 1.22), (8.02, 1.28)):
+    for c, w in ((1.60, 1.18), (5.55, 1.20), (7.98, 1.22)):
         h.window(a + c, 1.02, w, 2.02, 2, 3, mat="brown")
-    h.door(a + 4.10, 1.08, 2.96)
-    for c, w, side in ((10.02, 1.55, 1), (11.88, 1.45, -1)):
+    h.door(a + 3.50, 1.60, 2.96)
+    for c, w, side in ((9.95, 1.55, 1), (11.92, 1.35, -1)):
         h.shop(a + c, w, 2.97, "mescita", mat="brown", depth=4.6, door=side)
     h.b.block(p, a + 7.00, a + 13.10, 3.08, 3.41, 0.06, -0.02, "plate")
-    lettering("CAFFÈ", p, a + 10.02, 3.25, 0.23, "ink", st.group, st.mats, 0.064, spread=1.5)
+    lettering("CAFFÈ", p, a + 9.95, 3.25, 0.23, "ink", st.group, st.mats, 0.064, spread=1.5)
     # North front, read off both street photographs, which agree to a hand's width. The tall window comes first, with its sill on the dado, then the door
     h.window(n + 5.93, 0.89, 1.17, 2.11, 2, 3)
     h.door(n + 8.16, 1.53, 3.01, over=0.62)
@@ -1033,31 +1034,33 @@ def east(st):
     a, c0 = h.s(2854.38, -3894.43), h.s(2860.13, -3872.38)
     p, b = h.path, h.b
     bars = (0.37, 0.685, 1.0)
-    # The front, station by station from the south corner: a tall blind panel, balcony doors and windows, three balconies. The first goes round the corner
-    b.panel(p, box(a + 0.96, 4.60, a + 1.97, 8.00), 0.03, -0.01, "brown", "brown", "brown", "brown")
-    h.french(a + 7.55, 1.08, 2.65, "closed")
-    h.window(a + 10.42, 5.40, 0.95, 1.77, 2, 3, "closed")
-    h.french(a + 13.45, 1.90, 2.68, None)
-    h.window(a + 16.47, 4.95, 1.48, 2.22, 3, 3)
-    h.french(a + 19.30, 1.23, 2.65, "half")
+    # The front, station by station from the south corner: a tall blind panel, balcony doors and windows, three balconies. The first goes round the corner.
+    # Every opening stands where the air photograph of 1940 has it, which looks square at this wall
+    b.panel(p, box(a + 0.74, 4.60, a + 1.79, 8.00), 0.03, -0.01, "brown", "brown", "brown", "brown")
+    h.french(a + 7.30, 1.08, 2.65, "closed")
+    h.window(a + 10.20, 5.40, 0.95, 1.77, 2, 3, "closed")
+    h.french(a + 13.22, 1.90, 2.68, None)
+    h.window(a + 16.24, 4.95, 1.48, 2.22, 3, 3)
+    h.french(a + 19.07, 1.23, 2.65, "half")
     # Both street photographs show the first one from below: the underside 3.95 m up at the edge and 3.88 at the wall, the edge upright and 0.63 m high, the far end cut aslant. The older one
     # shows its rail too: posts 0.125 m in from the edge, bars 0.256 m apart. The third bar lies above the picture
     u, v = Vector(p.map(a - 1.0, 0, 0)) - Vector(p.map(a - 2.0, 0, 0)), Vector(p.map(a - 1.0, 0, 1.0)) - Vector(p.map(a - 1.0, 0, 0))
     far = tuple(-0.42 * u - 0.88 * v)[:2]
-    for s0, s1, out in ((a - 2.40, a + 8.6, 1.00), (a + 12.1, a + 15.1, 0.95), (a + 18.2, a + 20.9, 0.95)):
+    for s0, s1, out in ((a - 2.40, a + 8.3, 1.00), (a + 12.0, a + 14.77, 0.95), (a + 18.0, a + 20.6, 0.95)):
         loft(b, p, s0, s1, lambda s, out=out: [(-0.05, 3.88), (out, 3.95), (out, 4.58), (out - 0.10, 4.58), (out - 0.10, 4.48), (-0.05, 4.48)], lambda i: "screed" if i == 4 else "trim", square=(far if s0 < a else None, None))
         first = s0 + 0.60 if s0 < a else s0 + 0.10
         tubes(b, p, first, s1 - 0.10, 4.48, out - 0.125, 0.81, bars, ends=(s0 > a, True))
         for t in bars if s0 < a else ():
             b.tube([p.map(first, 4.48 + 0.81 * t, out - 0.125), p.map(first - (out - 0.145) * 0.477, 4.48 + 0.81 * t, 0.02)], 0.017 if t == 1 else 0.013, "enamel", sides=8)
-    # Ground floor: the awnings as the air photograph shows them, two lengths over the first two shops, a gap, and three over the next two
-    for s0, s1 in ((0.90, 5.43), (5.61, 10.03), (10.66, 12.10), (12.37, 14.89), (15.24, 16.50)):
-        awning(b, p, a + (s0 + s1) / 2, s1 - s0, 2.85, 1.50, 0.80, h.rnd)
+    # Ground floor: the awnings as the air photograph shows them, two lengths over the first two shops, a gap, and three over the next two. Close under
+    # the balconies, 3.72 m up, and 1.35 m out with the bar at 2.45: the card of about 1936 and the photograph of 1940 give the same to 4 cm. The openings behind reach 3.15 m
+    for s0, s1 in ((0.75, 5.30), (5.44, 9.89), (10.35, 11.89), (12.10, 14.56), (14.72, 16.21)):
+        awning(b, p, a + (s0 + s1) / 2, s1 - s0, 3.72, 1.35, 1.27, h.rnd)
     for s0, s1, t, m in ((1.15, 4.90, "tabacchi", "green"), (5.80, 9.50, "mescita", "brown"), (10.75, 13.40, "profumi", "white"), (14.10, 16.35, "modista", "brown")):
-        h.shop(a + (s0 + s1) / 2, s1 - s0, 2.75, t, mat=m, depth=5.0)
-    h.window(a + 17.42, 0.66, 0.53, 0.98, 1, 2, dress=False)
-    h.door(a + 19.50, 1.70, 2.40)
-    h.window(a + 21.60, 0.76, 0.90, 1.65, 2, 3)
+        h.shop(a + (s0 + s1) / 2, s1 - s0, 3.15, t, mat=m, depth=5.0)
+    h.window(a + 17.20, 1.38, 0.62, 1.00, 1, 2, dress=False)
+    h.door(a + 19.30, 1.75, 3.15, over=0.75)
+    h.window(a + 21.36, 0.95, 0.90, 2.20, 2, 4)
     # The round corner, from both copies of the air photograph of 1940: a white upright, a window, two balcony doors with two doors under them, and a balcony that grows out
     # of the upright and swells to 1.4 m before it ends in a rounded tip where the curve ends. The ground floor is pale and scored level. The second window and the second
     # shop, out of the camera's sight, are the architects' own, who drew the corner alike on both sides of the doors
@@ -1135,8 +1138,14 @@ def east(st):
     b.panel(face, box(at - 0.085, -0.35, face.length, 0.92).difference(box(at - 0.01, -1, face.length + 1, 0.86)), 0.02, -0.01, "trim", "trim", "trim", "trim")
     b.block(face, at + 0.015, at + 0.26, 1.82, 3.23, 0.035, -0.01, "blade")
     lettering("CASTORI", face, at + 0.125, 3.05, 0.212, "plate", st.group, st.mats, 0.036, upright=True, pitch=0.1845, wide=1.52)
-    # The court side
-    for x, y in ((2837.3, -3867.9), (2841.0, -3867.7), (2845.0, -3867.45), (2849.0, -3867.2), (2853.1, -3873.5), (2851.0, -3879.0), (2842.35, -3883.4), (2841.4, -3886.8)):
+    # The court side. Behind the round corner lies a low wing with a terrace on it (see yards). Onto the terrace goes one tall narrow opening, dark on the photograph of 1940;
+    # only a small light at its head is left of it today. The two windows beside it stand as the drones show them now. 1940 has nothing dark there: they were shut, or are younger
+    h.window(h.s(2841.3, -3867.67), 3.45, 0.80, 3.40, 1, 5, sill=False)
+    for x, y, z, w, tall in ((2845.35, -3867.45, 5.42, 0.90, 1.60), (2849.30, -3867.17, 5.58, 0.75, 1.52)):
+        h.window(h.s(x, y), z, w, tall, 2, 3, "closed")
+    h.pipe(h.s(2846.7, -3867.35), foot=3.45)
+    h.window(h.s(2849.3, -3867.17), 1.05, 0.95, 1.55, 2, 3, "half")
+    for x, y in ((2853.1, -3873.5), (2851.0, -3879.0), (2842.35, -3883.4), (2841.4, -3886.8)):
         h.window(h.s(x, y), 5.35, 0.95, 1.65, 2, 3, h.rnd.choice(("open", "closed", "half")))
         h.window(h.s(x, y), 1.05, 0.95, 1.55, 2, 3, h.rnd.choice(("open", "closed", "half")))
     h.paint(box(west_end, 0, h.path.length, top), "ivory")
@@ -1574,14 +1583,65 @@ def yards(st):
     b.turned(c.x, c.y, [(0.03, 3.39), (0.05, 3.36), (0.255, 3.16), (0.26, 3.15), (0.245, 3.15), (0.045, 3.33)], "enamel", 28)
     b.turned(c.x, c.y, [(0.0, 3.10), (0.035, 3.12), (0.045, 3.18), (0.03, 3.26)], "opal", 16)
     # South court: two long outhouses, sheds and walls
-    for c, high in ((((2806.88, -3917.3), (2807.08, -3909.08), (2800.78, -3909.78), (2799.25, -3916.9)), 2.5), (((2818.18, -3916.88), (2818.08, -3908.1), (2813.98, -3908.1), (2813.68, -3917.78)), 2.5), (((2837.68, -3913.58), (2837.88, -3909.78), (2831.88, -3909.38), (2831.68, -3913.18)), 2.6)):
+    for c, high in ((((2806.88, -3917.3), (2807.08, -3909.08), (2800.78, -3909.78), (2799.25, -3916.9)), 2.5), (((2837.68, -3913.58), (2837.88, -3909.78), (2831.88, -3909.38), (2831.68, -3913.18)), 2.6)):
         q = orient(Polygon(g(*c)))
         b.slab(q, -0.2, high, "roof", "ivory")
         b.slab(q.buffer(0.06, join_style=2).difference(q.buffer(-0.14, join_style=2)), high - 0.02, high + 0.16, "trim")
     p = Path.poly(g((2806.88, -3917.3), (2807.08, -3909.08)))
     for k in range(2):
         b.panel(p, rect(2.2 + 3.9 * k, 0.05, 0.85, 2.0), 0.02, -0.01, "green", "green", "green", "green")
-    wall([(2818.2, -3913.36), (2826.33, -3912.96), (2840.7, -3912.56)], 2.2, gaps=((0.5, 0.9, 1.95),))
+    # The one behind the south row is long: a white half with a small yard open to the sky in it, then a grey roof that ends in a white front to the east with a door, a window
+    # and a narrow light. All of it from the air photograph of 1940: the front's place from the foot of its door, good to half a metre
+    white = orient(Polygon(g((2818.18, -3916.88), (2818.08, -3908.1), (2813.98, -3908.1), (2813.68, -3917.78))))
+    open_yard = Polygon(g((2814.8, -3914.9), (2817.3, -3914.95), (2817.35, -3911.9), (2814.6, -3911.9)))
+    grey = orient(Polygon(g((2826.82, -3919.1), (2826.82, -3914.2), (2825.9, -3914.2), (2825.9, -3912.99), (2818.13, -3913.37), (2818.2, -3916.88), (2818.9, -3918.8))))
+    b.slab(white.difference(open_yard), -0.2, 2.5, "roof", "ivory")
+    b.slab(open_yard.buffer(0.02), -0.2, 0.02, "grey", "ivory")
+    b.slab(white.buffer(0.06, join_style=2).difference(white.buffer(-0.14, join_style=2)), 2.48, 2.66, "trim")
+    front = Path.poly(g((2826.82, -3919.1), (2826.82, -3914.2)))
+    panes = Body("S • yards glass", st.group)
+    lights = [rect(0.55, 0.05, 0.30, 2.0), rect(2.00, 0.05, 0.86, 2.05), rect(3.85, 0.85, 1.35, 1.25)]
+    room = Polygon(g((2826.66, -3918.9), (2826.66, -3914.4), (2824.2, -3914.4), (2824.2, -3918.9)))
+    b.slab(grey.difference(room).difference(Polygon(g((2826.60, -3919.2), (2827.0, -3919.2), (2827.0, -3914.1), (2826.60, -3914.1)))), -0.2, 2.24, "roof", "ivory")
+    b.wall(front, 0.22, -0.2, 2.24, lights, "ivory")
+    b.slab(room, -0.2, 0.03, "grey", "grey")
+    b.slab(grey, 2.24, 2.34, "screed", "trim")
+    b.slab(grey.buffer(0.05, join_style=2).difference(grey.buffer(-0.14, join_style=2)), 2.32, 2.42, "trim")
+    b.panel(front, lights[1], -0.10, -0.14, "green", "green", "green", "green")
+    casement(b, panes, front, 3.85, 0.85, 1.35, 1.25, 2, 2, -0.12, "green")
+    wall([(2825.9, -3912.98), (2840.7, -3912.56)], 2.2, gaps=((0.5, 0.9, 1.95),))
+    court = lambda *q: g(*[(2815 + x, -3895 + y) for x, y in q])
+    # Behind the sea front another long low outhouse stands against the white house, 14 m of flat grey roof 1.55 m up and a lower, narrow one along its south side. From the
+    # photograph of 1940: its height from where the roof meets the house's wall, good to 0.3 m. The door lies in the shade there and is inferred
+    for c, high in ((((-12.0, -30.95), (-3.0, -30.6), (2.35, -30.45), (2.45, -27.05), (-11.3, -26.2)), 1.55), (((-12.25, -31.45), (-3.45, -31.68), (-3.4, -30.62), (-12.0, -30.3)), 1.30)):
+        c = orient(Polygon(court(*c)).buffer(0))
+        b.slab(c, -0.95, high - 0.08, "screed", "ivory")
+        b.slab(c.buffer(0.05, join_style=2), high - 0.08, high, "screed", "trim")
+    b.panel(Path.poly(court((2.45, -27.05), (-11.3, -26.2))), box(6.0, -0.45, 6.85, 1.30), 0.02, -0.01, "green", "green", "green", "green")
+    # A hut under a tin roof against the yards of the north row, with a small dark hatch at one corner of its white front: 1940
+    b.wall(Path.poly(court((11.6, 16.3), (15.1, 16.25), (15.1, 19.05), (11.7, 19.2)), True), 0.14, -0.30, 1.74, [box(3.52, 0.0, 4.02, 1.10)], "ivory")
+    b.profile(Path.poly(court((15.1, 16.2), (15.1, 19.15))), [(0.12, 1.72), (0.12, 1.75), (-3.60, 1.98), (-3.60, 1.95)], "zinc")
+    # The low wing behind the round corner. Its terrace, 3.4 m up, and its parapet lie open on the photograph of 1940, and both drones of 2024 show the same wing still standing, with the
+    # same bend in its wall. Its wall lies in the shade in 1940: the three windows are today's. The lean-to on the terrace is from 1940, its door inferred
+    ends = ((20.3, 25.0), (20.3, 22.45), (22.5, 22.25), (24.8, 22.2), (26.65, 22.3), (27.15, 22.65), (28.9, 23.67), (30.05, 24.65), (33.45, 27.76))
+    q = Path.poly(court(*ends))
+    where = lambda x, y: LineString([q.map(s, 0, 0)[:2] for s in q.at] + [q.map(q.length, 0, 0)[:2]]).project(Point(court((x, y))[0]))
+    at = [where(23.4, 22.23), where(27.6, 22.91), where(29.2, 23.84)]
+    b.wall(q, 0.28, -0.35, 4.00, [rect(s, 1.75, 0.80, 1.30) for s in at], "ivory", "inside")
+    coping(b, q, 0.28, 4.00, "trim", 0.03, 0.06)
+    for s in at:
+        casement(b, panes, q, s, 1.75, 0.80, 1.30, 2, 2, -0.12, "green")
+    under = orient(Polygon(court(*ends, (28.0, 27.42), (20.25, 27.07))).buffer(-0.02, join_style=2))
+    b.slab(under, 3.12, 3.40, "screed", "inside", "inside")
+    b.slab(under, -0.35, 0.12, "grey", "inside")
+    lean = [(20.32, 23.9), (22.0, 23.9), (22.0, 26.3), (20.32, 26.3)]
+    for i, shape in ((0, [(0, 3.4), (1.68, 3.4), (1.68, 5.05), (0, 5.45)]), (2, [(0, 3.4), (1.68, 3.4), (1.68, 5.45), (0, 5.05)])):
+        b.panel(Path.poly(court(lean[i], lean[i + 1])), Polygon(shape), 0.0, -0.10, "ivory", "ivory", "ivory", "ivory")
+    b.panel(Path.poly(court((20.32, 25.05), (20.32, 23.9))), box(0, 3.4, 1.15, 5.45), 0.0, -0.10, "ivory", "ivory", "ivory", "ivory")
+    q = Path.poly(court(lean[1], lean[2]))
+    b.panel(q, box(0, 3.4, 2.4, 5.05).difference(box(0.75, 3.4, 1.60, 4.95)), 0.0, -0.10, "ivory", "ivory", "ivory", "ivory")
+    b.panel(q, box(0.75, 3.42, 1.60, 4.95), -0.06, -0.09, "green", "green", "green", "green")
+    b.profile(q, [(0.10, 5.03), (0.10, 5.09), (-1.68, 5.51), (-1.68, 5.45)], "zinc")
     # Behind the two shallow shops at the west end lies a small paved yard, pale on the photograph of 1940
     for p_, q in (((2825.75, -3907.5), (2825.9, -3912.95)), ((2809.2, -3907.7), (2807.1, -3909.2)), ((2800.8, -3909.7), (2799.35, -3906.1))):
         wall([p_, q], 2.1)
@@ -1605,6 +1665,7 @@ def yards(st):
             b.block(p, s, s + 0.04, foot, 2.60 if (s > s0) != n else 2.47, -0.071, -0.119, "iron")
         s = (s0 + s1) / 2
         b.tube([p.map(s, 2.29, -0.095), p.map(s, 2.45, -0.095)], 0.010, "iron", sides=6)
+    panes.make(st.mats)
     b.make(st.mats)
 
 

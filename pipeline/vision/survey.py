@@ -9,8 +9,8 @@ solution rests on, and what still misses, stands on its card in canon/shells.tom
            its side wall bends along the hotel, as the restorers surveyed in 1994.
   Hotel    The tower is 8.05 m square and 13.3 m high. 33.6 m from the tower to the cinema. The west wing swings out by 3.7
            degrees towards the back street, and the wings are 9.6 m high.
-  Town     Not solved yet. Plan as modelled, heights brought down by 5.5 % after three photographs: 9.0 m to the copings, 12.4 m
-  hall     to the drum, against 9.6 and 13.0 on the sheets. Its lost wing was longer to the bay than the sheet; see townhall.py.
+  Town     Solved on 28 December 2026 from ten pictures and set out in measured metres from the start, so nothing here moves it;
+  hall     see townhall.py.
 
 Functions take a point on the old sheet and return the measured one, still on the same sheet axes. The sheets' own origins
 do not change, so cameras and plots go through the same function as the walls.
@@ -39,7 +39,7 @@ SLANT, GABLE = 0.065, 0.045                                                # the
 # 1940, whose cameras now hang on the hotel, the cinema and the Mercato together, and its lengths from photographs of today, with the restorers'
 # survey of 1994 (Pitsinos 2015) for the back and the street side. y runs in four stretches: the stage, the hall, the foyer and the drum.
 ACROSS = [(-15.98, -15.48), (0.10, -0.28), (4.44, 3.73)]
-DEPTH = [(-4.89, -11.35), (11.00, 1.62), (29.45, 19.37), (32.00, 22.02), (40.04, 29.62)]
+DEPTH = [(-4.89, -11.25), (11.00, 1.62), (29.45, 19.37), (32.00, 22.02), (40.04, 29.62)]
 RISE = [(0.00, 0.00), (0.65, 0.64), (4.34, 4.28), (4.55, 4.47), (9.02, 8.22), (10.26, 9.50), (10.60, 9.71), (11.46, 10.44), (11.80, 10.80)]
 FRONT, AXIS = 29.62, -7.88                                                # the drum's foremost point and the building's axis, after the correction
 
@@ -77,11 +77,7 @@ def cinema(x, y, z):
     return e, n, along(z, RISE)
 
 
-def townhall(x, y, z):
-    return x, y, z * 0.945
-
-
-FIT = dict(hotel=hotel, cinema=cinema, townhall=townhall)
+FIT = dict(hotel=hotel, cinema=cinema)
 
 
 def true(site, p):

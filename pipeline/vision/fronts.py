@@ -110,7 +110,10 @@ def k(x, y):
 EAST, STREET, BACK, GATE = asbuilt.EAST, asbuilt.STREET, asbuilt.BACK, (-1.41, 1.70)      # the walls' faces, and the sides of the east gate
 _corner = asbuilt.corner()
 SOUTH = Front(round_corner((1.95, STREET(1.95)), _corner, (EAST(GATE[0]), GATE[0]), 2.55))
-NORTH = Front(round_corner((EAST(GATE[1]), GATE[1]), (EAST(BACK), BACK), (1.72, BACK - 0.04), 2.75))
+# The shops east of the north gate stand 10 cm further out than the middle of that side does in the drawings. On the print of 1936 every column, panel and jamb from the corner
+# to the gate wants it by 7 to 14 cm, and the wall over the canopy west of the gate, read from the air, stands at 15.30 to 15.36 too.
+SHOPS = 15.35
+NORTH = Front(round_corner((EAST(GATE[1]), GATE[1]), (EAST(SHOPS), SHOPS), (1.72, SHOPS - 0.04), 2.75))
 
 
 # Under the offices, from the north gate round the corner to the west gate, the file had a row of glass shopfronts that nobody drew. The plan of July 1934, its
@@ -411,7 +414,7 @@ def walk(group, back, white, name):
     sills = [Polygon([(x, y) for x, y in q]) for q in (
         [(EAST(y) + d, y) for y, d in ((GATE[0], -0.6), (GATE[0], 0.44), (GATE[1], 0.44), (GATE[1], -0.6))],
         [(-2.17, STREET(-2.17) + 0.6), (-2.17, STREET(-2.17) - 0.44), (1.95, STREET(1.95) - 0.44), (1.95, STREET(1.95) + 0.6)],
-        [(-2.27, BACK - 0.6), (-2.27, BACK + 0.44), (1.72, BACK + 0.44), (1.72, BACK - 0.6)])]
+        [(-2.27, BACK - 0.6), (-2.27, BACK + 0.44), (1.72, SHOPS + 0.44), (1.72, BACK - 0.6)])]
     fronts = unary_union([f.strip(a, b, -0.155, 0.6, 0.06) for f, a, b in white])
     dry = unary_union([inside.intersection(room), *sills]).difference(fronts).buffer(-0.004).buffer(0.004)
     edge = line.buffer(loggia.PROUD + loggia.WALL + loggia.INNER - 0.02, join_style=2)
@@ -620,10 +623,10 @@ def build(group, place, mats, name="16 • "):
     col = lambda f, x, y: (f.s(x, y) - ROUND, f.s(x, y) + ROUND, "round")
     east, street = lambda y: (EAST(y), y), lambda x: (x, STREET(x))
     n, s = NORTH, SOUTH
-    a = [col(n, *east(10.08)), col(n, *east(12.87)), col(n, 10.97, BACK), col(n, 8.27, BACK)]
-    w0, w1 = n.s(*east(7.47)), n.s(5.85, BACK)
+    a = [col(n, *east(10.08)), col(n, *east(12.87)), col(n, 10.97, SHOPS), col(n, 8.27, SHOPS)]
+    w0, w1 = n.s(*east(7.47)), n.s(5.85, SHOPS)
     n.fork = a[0][1] + 1.03
-    door = n.s(9.85, BACK)             # one leaf shut and the rest of the bay dark in the print of 1936, where today's photograph has a door
+    door = n.s(9.62, SHOPS)             # one leaf shut and the rest of the bay dark in the print of 1936, where today's photograph has a door
     side(b, n, w0, w1, a, [(w0 + ROUND, a[0][0], "white", None), (a[0][1], a[1][0], "white", (a[0][1], n.fork)), (a[1][1], a[2][0], "white", None),
                            (a[2][1], a[3][0], "white", (door, a[3][0])), (a[3][1], w1 - ROUND, "white", None)], (0.86, 0.80))
     c = [(s.s(*street(6.90)), s.s(*street(7.69)), "broad"), col(s, *street(10.78)), col(s, *street(13.65)), col(s, *east(-13.29)), col(s, *east(-10.35))]

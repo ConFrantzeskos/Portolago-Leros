@@ -88,6 +88,12 @@ root = "kaaf-2024"
 reading = 0.15
 common = 0.35
 
+[surveys.copings24]
+name = "Four walls of the town hall by the copings along their heads, on the restorers' two large air pictures of 2024 (KAAF). Their cameras were settled without it, on points both pictures show and on hotel and cinema. A coping's 9 cm of overhang is taken off"
+root = "kaaf-2024"
+reading = 0.3
+common = 0.35
+
 [surveys.photo40_near]
 name = "The same, for the foot of a wall that stands on pavement of known height. There it reads both ways"
 root = "oblique-1940"
