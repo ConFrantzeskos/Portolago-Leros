@@ -26,7 +26,7 @@ def drops(points):
 
 def run(home):
     gates = list(groups(home, "gates", "site", "gate"))
-    assert len(gates) == 7
+    assert len(gates) in (7, 8)
     for label, rows in gates:
         street = next(r["walk"] for r in rows if float(r["into"]) == -0.3)
         yard = next(r["yard"] for r in rows if float(r["into"]) == 0.3)
@@ -36,7 +36,7 @@ def run(home):
         assert diff >= 0, (label, "lower path")
 
     reports = list(groups(home, "sills", "site", "gate", "offset"))
-    assert len(reports) == 21
+    assert len(reports) == 3 * len(gates)
     count, bare = 0, 0
     for label, rows in reports:
         count += len(rows)
@@ -50,11 +50,21 @@ def run(home):
               "paving misses", misses)
         assert max(map(abs, change)) < 25, (label, "inspect lip at gate")
     print(count, "stations,", bare, "paving misses over the full tracks")
+    if len(gates) == 8:
+        assert not bare, "Unpaved approach"
 
     # End each line on its bottom landing, before it runs into the planted bed.
     for (site, line), rows in groups(home, "flights", "site", "line"):
         if line.startswith("wall"):
             print(site, line, "at -0.30 and +0.20", *(top(r) for r in rows if float(r["d"]) in (-0.3, 0.2)))
+            continue
+        if line.startswith("garden-"):
+            assert len(gates) == 8
+            # Stop on the lower landing, before any further change into the bed.
+            changes = [v for d, v in drops(rows) if -0.1 <= d <= 2.8]
+            steps = [v for v in changes if v > 100]
+            print(site, line, len(steps), "risers", steps)
+            assert steps and min(steps) >= 130 and max(steps) <= 171, (site, line, steps)
             continue
         end = 2.1 if site in ("villa-03", "villa-04") else 3.9
         steps = [v for d, v in drops(rows) if d <= end and v > 100]

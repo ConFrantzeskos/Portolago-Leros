@@ -13,17 +13,15 @@ from shapely.geometry import LineString, Point
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import section_29 as s
+from terrace_29 import garden_surfaces
 import canon
 import villas
 
 
 def main(blend, gates, walk):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    prefixes = ("Garden walls, gates and paths", "Floors, steps and roofs", "Footings")
-    with bpy.data.libraries.load(str(Path(blend).resolve())) as (available, _):
-        targets = [[k for k in available.objects if k.startswith(p)] for p in prefixes]
+    targets = garden_surfaces(blend)
     s.read(blend, [s.walk, s.kerb, s.road, s.gutter, s.soil, *(k for group in targets for k in group)])
-    assert all(targets)
     with open(gates, "w", newline="") as out:
         w = csv.writer(out, lineterminator="\n")
         w.writerow(("site", "gate", "into", "east", "north", "walk", "kerb", "road", "soil", "yard", "step", "footing"))

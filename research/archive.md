@@ -8,6 +8,8 @@
 
 **1,003 source files, 1,002 different local digests, 1,421,335,039 bytes** including the prior 730 Builder copies. Registers excluded. The Builder files are carried forward from the earlier audit. [Eleven outstanding originals](builder-needed-29.csv) still await the builder's access.
 
+The private receipt register was eleven entries behind. It now matches [the 226 receipts](receipts.csv) by SHA-256 and remains unshared.
+
 Claude took File 16 at 9445b18 and his catalogue and receipts match through X0255 at c2c04f6. Antigravity at 3dd8de1 has the list through X0238 and 207 receipts. Please take the rest with this delivery. A matching register records delivery of the references. Actual reading of the private originals is a separate question.
 
 ## Through X0255 · 29 December
