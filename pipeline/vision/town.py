@@ -2029,6 +2029,8 @@ def build(names, grey=False):
 
     beds, courts = [], []
     sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving)]
+    grades = floors.copy()
+    feet = canon.outlines()
     for name, model in modules(names):
         for key, p in model.SITES.items():
             old = study(p["site"])
@@ -2067,6 +2069,8 @@ def build(names, grey=False):
                 # Where the pavement at its foot was read point by point, the street lies as measured and not on a level with the rooms (Codex 299).
                 ground = paving
             if not made.get("only"):
+                # The garden wall bounds the walk in plan, but only the house stands at its floor level.
+                grades.append((feet[key] if name in ("villas", "palazzine", "workers") else plan, ground))
                 floors.append((plan, ground))
                 if p.get("sunk") or p.get("founded"):
                     deep.append(plan)            # its own walls go down to the lower ground
@@ -2172,10 +2176,12 @@ def build(names, grey=False):
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
                           [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
     # The streets keep their own levels, and the ground eases into them.
-    ways = field.cells(unary_union([net.road, net.kerb, net.walk])) & ~field.fixed
-    field.level(ways, field.paved(ways))
+    ways = unary_union([net.road, net.kerb, net.walk])
+    field.level(field.cells(ways) & ~field.fixed, paving)
     field.settle()
-    net.level(field, soft, [(front, QUAY), *floors])
+    # Hold the pavement through grading, including where an adjoining garden has already fixed the earth.
+    # The quay and the feet of buildings have the last word. On the slopes field.paved eases into natural ground.
+    net.level(field, soft, [(ways, paving), (front, QUAY), *grades])
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])
     # The surveyed ground sinks out of sight under the finer grid.

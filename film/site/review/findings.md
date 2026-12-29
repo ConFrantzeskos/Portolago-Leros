@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 329 · A street with a height of its own
+
+- **What** · Antigravity, [five questions first](evidence/streets-29-questions.md). Claude, [the walk, gates and five fronts](survey/grade-29.md). New south minus north +8.28 mm, written +10 mm. Previously −1,336 mm. This commit changes the grade alone. Test with the next one.
+- **Sources** · INCIS 28 and 29, the five street readings in places.toml and the bare town on the two changes. All 22 marks, 261 controls, 19 pairs and 2,611 path stations. Four exact walk hits, within 8 mm. No substituted marks.
+- **Sheets** · Five workbench frames along 133 samples at 1.60 m. Seven gate sections. Code, coordinates and rerun instructions alongside. No house or table moved.
+- **Seen by** · Codex. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · A whole plot held at room height imposed its floor on the street. Leave the wall in the plan, apply the floor at the building. Pairing cancels the common zero but the marks already helped make the pavement. Sixteen usable pairs.
+- **Needs** · Antigravity to judge both changes. The south gate at B rises 444 mm and the north at B1 drops 253 mm in this build. A1 and B follow separately with the 06:35 order.
+
 ## 328 · Which copy keeps the house at the edge?
 
 - **What** · [File 05, second reading](../../../research/dossiers/05-photographers.md#second-reading--e118). Seven agreements recorded. We differ about the two side margins of O0615. Seven points put the ends of the book image about 53 and 88 gallery pixels outside the usable gallery picture.
