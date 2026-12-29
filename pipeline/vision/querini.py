@@ -75,7 +75,7 @@ def ring(c, r, a0, a1, step=0.4):
 # nine centimetres of this circle
 SEA_FRONT = [(2822.3, -3934.98), (2824.4, -3935.11), *ring((2827.89, -3914.69), 20.62, -94.0, -10.4), (2848.22, -3918.31)]
 INNER = [(2841.02, -3918.12), (2840.65, -3920.35), (2839.18, -3922.52), (2837.31, -3924.1), (2834.65, -3925.97), (2831.29, -3927.15), (2826.33, -3927.4)]
-NE_CURVE = [(2860.13, -3872.38), (2860.3, -3870.31), (2859.8, -3867.64), (2858.58, -3865.33), (2856.72, -3863.27), (2854.7, -3861.88), (2852.95, -3861.2), (2850.59, -3860.97)]
+NE_CURVE = [(2860.11, -3872.37), (2860.19, -3871.08), (2860.13, -3869.81), (2859.92, -3868.03), (2858.96, -3865.83), (2857.37, -3863.76), (2855.5, -3862.24), (2853.31, -3861.22), (2850.59, -3860.96)]
 N_SHOP = [(2787.48, -3892.46), (2792.29, -3891.27), (2797.38, -3890.21), (2802.57, -3889.40), (2807.67, -3888.77), (2812.87, -3888.37), (2817.97, -3888.24), (2823.18, -3888.28), (2828.29, -3888.62), (2833.5, -3889.29), (2836.31, -3889.86), (2837.76, -3890.23)]
 N_EDGE = [(2785.82, -3894.82), (2791.3, -3893.78), (2796.78, -3892.75), (2802.27, -3891.80), (2807.76, -3891.09), (2813.25, -3890.70), (2818.75, -3890.56), (2824.25, -3890.72), (2829.76, -3891.11), (2835.27, -3891.83), (2837.92, -3892.25)]
 N_STRIP = [(2787.82, -3891.34), (2792.61, -3890.33), (2797.69, -3889.38), (2802.88, -3888.6), (2807.87, -3887.95), (2813.07, -3887.54), (2818.07, -3887.37), (2823.18, -3887.45), (2828.28, -3887.87), (2833.39, -3888.67), (2837.9, -3889.77)]
@@ -1038,42 +1038,46 @@ def east(st):
     """Centre block, east range: ochre front with balconies and awnings, white upright, round corner, and the wing behind it."""
     top, floor = 8.95, 4.50
     h = st.house("east", "ochre", top, floor, joinery="green", roof=8.60, seed=12)
-    a, c0 = h.s(2854.38, -3894.43), h.s(2860.13, -3872.38)
+    a, c0 = h.s(2854.38, -3894.43), h.s(2860.11, -3872.37)
     p, b = h.path, h.b
-    bars = (0.37, 0.685, 1.0)
+    bars, rail_ = (0.55, 1.0), 0.60
     # The front, station by station from the south corner: a tall blind panel, balcony doors and windows, three balconies. The first goes round the corner.
     # Every opening is read on four pictures of the wall laid flat: the air photograph of 1940, an earlier or later view from the hill in the north-east, and two of
     # the late 1940s from the hill in the east (canon/shells.toml). They agree to 0.1 m. Doors and windows take turns, 2.97 m apart. The first door is taller than the
     # rest, and shut in all four. The two dark openings that look wider in 1940 have the same width as their neighbours once the shutters are gone: the leaves stand ajar
     h.french(a + 1.20, 1.20, 3.45, "closed")
     h.french(a + 7.16, 1.20, 2.68)
-    h.window(a + 10.07, 5.32, 0.98, 1.86, 2, 3, "closed")
+    h.window(a + 10.12, 5.32, 0.98, 1.86, 2, 3, "closed")
     h.french(a + 13.10, 1.25, 2.68, "ajar")
     h.window(a + 16.15, 5.32, 0.98, 1.86, 2, 3, "ajar")
     h.french(a + 19.07, 1.20, 2.68, "closed")
     # Both street photographs show the first one from below: the underside 3.95 m up at the edge and 3.88 at the wall, the edge upright and 0.63 m high, the far end cut aslant. The older one
-    # shows its rail too: posts 0.125 m in from the edge, bars 0.256 m apart. The third bar lies above the picture
+    # shows its rail too: posts 0.125 m in from the edge, two bars, 0.33 and 0.60 m over the floor. The postcard and both street photographs of the 1950s have the same two
     u, v = Vector(p.map(a - 1.0, 0, 0)) - Vector(p.map(a - 2.0, 0, 0)), Vector(p.map(a - 1.0, 0, 1.0)) - Vector(p.map(a - 1.0, 0, 0))
     far = tuple(-0.42 * u - 0.88 * v)[:2]
-    for s0, s1, out in ((a - 2.40, a + 8.10, 1.00), (a + 11.75, a + 14.52, 0.95), (a + 17.75, a + 20.40, 0.95)):
+    for s0, s1, out in ((a - 2.40, a + 8.10, 1.00), (a + 11.68, a + 14.72, 0.97), (a + 17.70, a + 20.58, 0.97)):
         loft(b, p, s0, s1, lambda s, out=out: [(-0.05, 3.88), (out, 3.95), (out, 4.58), (out - 0.10, 4.58), (out - 0.10, 4.48), (-0.05, 4.48)], lambda i: "screed" if i == 4 else "trim", square=(far if s0 < a else None, None))
         first = s0 + 0.60 if s0 < a else s0 + 0.10
-        tubes(b, p, first, s1 - 0.10, 4.48, out - 0.125, 0.81, bars, ends=(s0 > a, True))
+        tubes(b, p, first, s1 - 0.10, 4.48, out - 0.125, rail_, bars, ends=(s0 > a, True))
         for t in bars if s0 < a else ():
-            b.tube([p.map(first, 4.48 + 0.81 * t, out - 0.125), p.map(first - (out - 0.145) * 0.477, 4.48 + 0.81 * t, 0.02)], 0.017 if t == 1 else 0.013, "enamel", sides=8)
+            b.tube([p.map(first, 4.48 + rail_ * t, out - 0.125), p.map(first - (out - 0.145) * 0.477, 4.48 + rail_ * t, 0.02)], 0.017 if t == 1 else 0.013, "enamel", sides=8)
     # Ground floor: the awnings as the air photograph shows them, two lengths over the first two shops, a gap, and three over the next two. Close under
     # the balconies, 3.72 m up, and 1.35 m out with the bar at 2.45: the card of about 1936 and the photograph of 1940 give the same to 4 cm. The openings behind reach 3.15 m
     for s0, s1 in ((0.75, 5.30), (5.44, 9.89), (10.35, 11.89), (12.10, 14.56), (14.72, 16.21)):
         awning(b, p, a + (s0 + s1) / 2, s1 - s0, 3.72, 1.35, 1.27, h.rnd)
     # The wall under them comes from the view from the north-east, which looks in below the awnings, and from the two of the late 1940s: four shops, each an opening of
     # about 2 m down to the pavement with a narrow window at one side or both, sills 1.33 m up, all heads on one line. Between the first two shops the wall is whole.
+    # Two street photographs of the 1950s, found when this stood, have every opening within 0.1 m but for the third and fourth windows, 0.18 m further north, and the
+    # heads: 3.14 m, on this front and round the corner alike. By then some of the windows had been cut down to doors
     # The first window, by the corner, is on the postcard along Via Querini
-    for s, w, trade, m, room in ((3.63, 2.05, "tabacchi", "green", (0.45, 5.25)), (7.20, 2.00, "mescita", "brown", (5.50, 9.75)), (13.10, 1.95, "profumi", "white", (10.05, 16.00)), (19.10, 1.88, "modista", "brown", (16.25, 21.95))):
-        h.shop(a + s, w, 3.28, trade, mat=m, depth=5.0, span=(a + room[0], a + room[1]))
-    for s in (1.32, 9.05, 10.70, 15.28, 16.95, 21.24):
-        h.window(a + s, 1.33, 0.90, 1.95, 2, 3, dress=False)
-    # The round corner, from both copies of the air photograph of 1940: a white upright, a window, two balcony doors with two doors under them, and a balcony that grows out
-    # of the upright and swells to 1.4 m before it ends in a rounded tip where the curve ends. The ground floor is pale and scored level. The second window and the second
+    for s, w, trade, m, room in ((3.56, 2.02, "tabacchi", "green", (0.45, 5.25)), (7.12, 1.96, "mescita", "brown", (5.50, 9.93)), (13.03, 1.95, "profumi", "white", (10.23, 16.00)), (19.07, 1.88, "modista", "brown", (16.25, 21.95))):
+        h.shop(a + s, w, 3.14, trade, mat=m, depth=5.0, span=(a + room[0], a + room[1]))
+    for s in (1.22, 9.23, 10.88, 15.20, 16.87, 21.18):
+        h.window(a + s, 1.33, 0.90, 1.81, 2, 3, dress=False)
+    # The round corner, from both copies of the air photograph of 1940: a white upright, a window, two balcony doors with two doors under them, and one long balcony before
+    # them. Its slab is thinner than the three on the straight front and lies higher, 4.37 to 4.72 m. It begins beside the upright with a square end, 1 m deep, keeps that
+    # depth for 6 m, swells to 1.3 m and ends in a rounded tip where the curve ends. A street photograph of the 1950s shows the square end from below, the air picture of 2024 from above,
+    # and the picture of 1940 has the same edge to 0.1 m. The wall behind it stands 0.1 m back from the face of the upright. The ground floor is pale and scored level. The second window and the second
     # shop, out of the camera's sight, are the architects' own, who drew the corner alike on both sides of the doors
     tip, west_end = c0 + 16.80, h.s(2834.85, -3861.81)
     h.paint(box(c0 - 0.65, 0, c0 + 0.70, top), "trim", 0.05)
@@ -1088,21 +1092,22 @@ def east(st):
         for z0, z1 in zip(joints, joints[1:]):
             h.paint(box(s0, z0 + 0.012 * (z0 > 0), s1, z1), "trim", 0.022)
         h.paint(box(s0, 0, s1, foot_((s0 + s1) / 2)), "grey", 0.045)
-    for s in (2.55, 14.90):
-        h.window(c0 + s, 5.70, 0.95, 1.65, 2, 3)
+    for s in (2.65, 14.90):
+        h.window(c0 + s, 5.65, 0.95, 1.62, 2, 3)
     for s in (7.70, 9.76):
-        h.french(c0 + s, 1.05, 2.55)
+        h.french(c0 + s, 1.05, 2.32, z=4.74)
         h.door(c0 + s, 1.00, 3.25, mat="green")
-    h.shop(c0 + 2.62, 3.60, 2.95, "drogheria", depth=5.0, mat="green")
-    h.shop(c0 + 14.95, 3.60, 2.95, "salsamenteria", depth=4.0, mat="green")
-    swell = along(bend([(c0 + s, d) for s, d in ((0.70, 0.05), (1.5, 0.20), (3.0, 0.27), (5.0, 0.35), (6.5, 0.55), (8.0, 0.80), (10.0, 1.00), (12.0, 1.12), (14.0, 1.22), (15.2, 1.36), (16.2, 1.43), (17.0, 1.43))], 0.25))
+    h.shop(c0 + 2.64, 3.68, 3.46, "drogheria", depth=5.0, mat="green")
+    h.shop(c0 + 14.95, 3.60, 3.46, "salsamenteria", depth=4.0, mat="green")
+    swell = along(bend([(c0 + s, d) for s, d in ((0.30, 0.98), (1.5, 1.01), (3.0, 1.00), (4.7, 0.94), (6.1, 1.01), (7.6, 1.15), (9.5, 1.20), (11.5, 1.20), (14.0, 1.25), (17.0, 1.31))], 0.25))
     out = lambda s: swell(s) * sqrt(max(0.02, 1 - max(0.0, 1 - (tip - s) / 0.85) ** 2))
-    loft(b, p, c0 + 0.72, tip, lambda s: [(-0.05, 3.94), (out(s) - 0.02, 3.97), (out(s), 4.00), (out(s), 4.42), (-0.05, 4.46)], lambda i: "screed" if i == 3 else "trim", each=0.25)
-    line = [p.map(s, 4.44 + 0.90, out(s) - 0.05) for s in p.cuts(c0 + 6.4, tip - 0.35, 0.5)]
-    for z in bars:
-        b.tube([tuple(Vector(q) - Vector((0, 0, 0.90 * (1 - z)))) for q in [p.map(c0 + 6.4, 5.34, 0.02), *line, p.map(tip - 0.35, 5.34, 0.02)]], 0.014, "enamel", sides=8)
+    loft(b, p, c0 + 0.33, tip, lambda s: [(-0.05, 4.35), (out(s) - 0.02, 4.37), (out(s), 4.40), (out(s), 4.70), (-0.05, 4.72)], lambda i: "screed" if i == 3 else "trim", each=0.25)
+    # Its rail, from the same street photograph: two bars, the upper one 0.70 m over the slab, and it runs round the square end to the wall
+    line = [p.map(s, 4.72 + 0.70, out(s) - 0.05) for s in p.cuts(c0 + 0.40, tip - 0.35, 0.5)]
+    for z, thick in ((0.38, 0.013), (0.70, 0.016)):
+        b.tube([tuple(Vector(q) - Vector((0, 0, 0.70 - z))) for q in [p.map(c0 + 0.40, 5.42, 0.02), *line, p.map(tip - 0.35, 5.42, 0.02)]], thick, "enamel", sides=8)
     for q in line[::3]:
-        b.tube([(q[0], q[1], 4.40), tuple(q)], 0.015, "enamel", sides=8)
+        b.tube([(q[0], q[1], 4.66), tuple(q)], 0.015, "enamel", sides=8)
     # From the end of the curve to the party wall the front is the architects' drawing, tried where photographs show the same strip: on the east front, on the west house and on
     # the terrace, where it holds to half a metre. A strip of stair, a window, two round lights with one tall window between them, three shops
     n = lambda x: c0 + x
@@ -1118,13 +1123,14 @@ def east(st):
         h.shop(n((x0 + x1) / 2), x1 - x0, 3.72, t, depth=4.4, down=0.0 if t else 1.0)
     # The street front, from the court gate to the corner. A photograph of 1938 looks along it from the west and shows it whole; today's drone still shows the same
     # openings, walled up. Three windows above, and below them a window, a shop's roller shutter, a door under a thin canopy, and under the balcony a window
-    # again. A dark cornice stands 0.2 m out along the crest. The house ends at the court: its end wall is what the picture shows left of the bright corner
-    for s, z, w, high in ((1.27, 5.10, 0.95, 2.03), (5.80, 5.10, 1.05, 2.03), (1.17, 1.12, 0.92, 2.01)):          # pale shutters, shut, behind a deep reveal
+    # again. A dark cornice stands 0.2 m out along the crest. The house ends at the court gate, which that picture shows beside it. By the 1950s it had grown 5 m
+    # over the gate, with a balcony of its own, and so it stands today
+    for s, z, w, high in ((1.27, 5.10, 0.95, 2.03), (5.71, 5.10, 1.05, 2.03), (1.17, 1.12, 0.92, 2.01)):          # pale shutters, shut, behind a deep reveal
         h.hole(s, z, w, high)
         b.panel(p, box(s - w / 2, z, s - 0.004, z + high).union(box(s + 0.004, z, s + w / 2, z + high)), -0.17, -0.21, "trim", "trim", "trim", "trim")
         ledge(b, p, s - w / 2 - 0.05, s + w / 2 + 0.05, z - 0.06, 0.09, 0.06, "stone")
-    h.shop(2.91, 1.56, 3.15, down=1.0)
-    h.door(5.73, 1.10, 3.32, mat="trim")
+    h.shop(3.05, 1.60, 3.14, down=1.0)
+    h.door(5.75, 1.20, 3.13, mat="trim")
     front = Vector(p.map(1.0, 0, 0)) - Vector(p.map(0, 0, 0)), Vector(p.map(1.0, 0, 1.0)) - Vector(p.map(1.0, 0, 0))
     out = lambda s, d: tuple(Vector(p.map(0, 0, 0)) + front[0] * s + front[1] * d)[:2]
     b.slab(orient(Polygon([out(4.78, -0.02), out(6.68, -0.02), out(6.68, 0.52), out(4.78, 0.52)])), 3.44, 3.50, "trim", "trim", "trim")
@@ -1133,13 +1139,13 @@ def east(st):
     # Under the balcony the ground floor stands in one plane with the wall above: with the whole street solved together, both street photographs put its corner
     # under the upper one to 4 cm. The sign lies flat on the front at that corner
     foot = Path.poly([tuple(p.map(s, 0, 0))[:2] for s in (0.0, a - 0.0001)])
-    door = unary_union([box(2.13, -1, 3.69, 3.0), box(5.18, -1, 6.28, 3.0)])
+    door = unary_union([box(2.25, -1, 3.85, 3.0), box(5.15, -1, 6.35, 3.0)])
     # Its plinth stands 0.085 m further out: grey, 0.92 m high, with a pale margin 0.06 m deep along the top and 0.075 m wide down the corner
     for z0, z1, mat in ((-0.35, 0.86, "grey"), (0.86, 0.92, "trim")):
         b.panel(foot, box(0, z0, foot.length, z1).difference(door), 0.085, -0.02, mat, mat, mat, "trim")
         h.paint(box(a + 1.15, max(z0, 0), c0 - 0.65, z1), mat, 0.02)
-    h.window(a - 1.02, 4.55, 1.27, 3.40, 2, 4, sill=False)
-    h.window(a - 1.13, 1.10, 0.95, 1.62, 2, 3)
+    h.window(a - 1.17, 4.55, 1.27, 3.40, 2, 4, sill=False)
+    h.window(a - 1.28, 1.10, 0.98, 2.03, 2, 4)
     h.paint(box(0, 0, a, top), "ivory")
     h.paint(box(0, 0, a, 0.92), "grey", 0.02)
     end, on = Vector(p.map(a + 0.001, 0, 0))[:2], Vector(p.map(a + 1.149, 0, 0))[:2]

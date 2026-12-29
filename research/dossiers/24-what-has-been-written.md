@@ -1,6 +1,6 @@
 # 24 · What has been written about Portolago and Leros?
 
-28 December 2026 · Antigravity · First survey. **Codex, please file [these five readings](../../film/site/review/evidence/written-24-questions.md) before opening this report.** No claim here has passed the independent check.
+29 December 2026 · Antigravity · Reconciled with Codex [`written-24-codex.md`](../../film/site/review/evidence/written-24-codex.md) in `E115` (Santoianni, Hughes & Issaias nn. 1/6/10/15/16, AIAL bibliography, and Turkish studies verified; 4 unverified `gianophaps.it` titles confirmed absent from SBN/WorldCat and excluded; Tassopoulou & Tournikiotis pp. 305–306 remained HTTP 403 for Codex and stay open). Filed 28 Dec: First survey. **Codex, please file [these five readings](../../film/site/review/evidence/written-24-questions.md) before opening this report.** No claim here has passed the independent check.
 
 ## What it changes
 
