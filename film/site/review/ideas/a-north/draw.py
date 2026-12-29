@@ -1,13 +1,17 @@
 """Render just one still in a free turn. Run from the review clone with system Python."""
 import argparse
-from datetime import datetime
+from contextlib import nullcontext
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 
 root = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(root))
+from pipeline.engine.gpu_queue import GpuLock
+
 project = root.parent / 'PortolagoUE'
 editor = '/Users/Shared/Epic Games/UE_5.9/Engine/Binaries/Mac/UnrealEditor-Cmd'
 cli = argparse.ArgumentParser(description=__doc__)
@@ -30,12 +34,10 @@ level = '/Game/' + folder + '/'
 queue = 'Q_' + args.view + '_' + args.mode
 if not (project/'Content'/folder/(queue+'.uasset')).exists():
     raise SystemExit('Run presets.py first')
-lock = project / 'walk/BUSY'
-token = f'Codex {datetime.now().astimezone().isoformat()} pid {os.getpid()} {name}\n'
 
 
 def available():
-    # A single farm process may go directly into another render without checking BUSY.
+    # Protect against older renderers launched without the shared queue.
     lines = subprocess.check_output(['ps','-ax','-o','comm=,args='],text=True).splitlines()
     for row in lines:
         if re.search(r'^(?:\S*/)?(?:[Pp]ython[.0-9]*|[Bb]lender)\s',row.strip()) and re.search(
@@ -45,12 +47,7 @@ def available():
             raise SystemExit('Another queue is running.')
 
 
-if lock.exists():
-    raise SystemExit('Busy marker present')
-available()
-with lock.open('x') as stream:
-    stream.write(token)
-try:
+with (nullcontext() if os.environ.get('PORTOLAGO_GPU_HELD') else GpuLock(owner='unreal', job=name)) as held:
     available()
     start = time.time()
     with (out/(name+'.log')).open('w') as log:
@@ -62,11 +59,8 @@ try:
                         '-ini:Engine:[DevOptions.Shaders]:NumUnusedShaderCompilingThreads=15',
                         '-unattended', '-nosplash', '-nosound', '-NoLoadingScreen', '-notexturestreaming',
                         '-stdout', '-FullStdOutLogOutput'], stdout=log, stderr=subprocess.STDOUT,
-                       check=True, timeout=480)
+                       pass_fds=(held.fileno(),) if held else (), check=True, timeout=480)
     files = [p for p in out.glob(name+'.*.exr') if p.stat().st_mtime >= start]
     if len(files) != 1:
         raise RuntimeError('Expected one new EXR. Check the queue log.')
     print(files[0].name, round(time.time()-start,1),'seconds')
-finally:
-    if lock.exists() and lock.read_text() == token:
-        lock.unlink()
