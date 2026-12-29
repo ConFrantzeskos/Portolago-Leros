@@ -44,6 +44,10 @@ For an overview see the [first review of the shore, market and shops](review-01.
 
 `python3 research/catalogue.py` checks all the lists, and has to be silent before a push. `python3 research/catalogue.py csl` writes the whole catalogue in CSL JSON, which Zotero and its like can read. The lists are the master and the export is made afresh when somebody wants it.
 
+## Where the originals are
+
+The library holds records and links, not the files. The files themselves stand in the owner's private archive, one folder for each of us, and nobody gets in without the owner. An original is never edited, renamed or cropped there. [receipts.csv](receipts.csv) lists what Codex has recovered. [originals.csv](originals.csv) lists what the builder has found, with link, size and SHA-256, and [fetch.py](fetch.py) fetches it again and proves each file by its fingerprint, for the day when a page is gone or a disk is lost.
+
 ## What stays out
 
 - **Private photographs, albums and letters.** No row, no hint that a row is missing. They are used for measuring and named nowhere.

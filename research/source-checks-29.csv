@@ -1,0 +1,34 @@
+id,file,retrieved,bytes,sha256,comparison,related
+E0003,https://the-leros-way.com/wp-content/uploads/2024/10/44.webp,2026-12-28,97294,e3bb2481e5750c6eca0eea092f86aab0803c97611ab84ae9f9fb7fca4638805f,identical to evidence copy,
+E0004,https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf,2026-12-28,9954165,b40e035d601674f7e8fc682ea7286929cda9306db0e5f1f7911c8f5a001b1c9a,identical to evidence copy,I0148
+E0007,https://i.snap.as/PyhrYywV.jpg,2026-12-28,81808,41dd1555d1bc28b43a017124fc18da2008fd0208e1c764609bfc7ca0e08d6f20,identical to evidence copy,
+E0008,https://www.delcampe.net/static/img_large/auction/002/176/006/200_001.jpg,2026-12-28,397170,2c646f00287a79afa71e20b88038277c25e67a1fac517c71db8e42f928cf7c58,identical to evidence copy,
+E0009,http://www.fedoa.unina.it/1881/1/Santoianni_Progettazione_Architettonica.pdf,2026-12-28,2073134,11e3af4027f79b386fecc7b16d027ec5a7b4e456b4910ddff763450cf12cad3a,identical to evidence copy,
+E0014,https://dergipark.org.tr/en/download/article-file/1694807,2026-12-28,1701156,dc9496c0ed784dc6312ecda83c69be9da8ba0119a791fd5df310f8c0cb9d9496,identical to evidence copy,
+E0015,https://dergipark.org.tr/en/download/article-file/3951756,2026-12-28,588676,a023c099d2e4abaa00bf337fb2b3414b7ad69a4396b4d19a728b850f7f58d6ad,identical to evidence copy,
+E0019,https://messaggerorodi.beniculturali.unipd.it/direttori.html,2026-12-28,28052,97b7e2c4a6f7dbd6d6f7b16907c4df7813bc6cb10b239ee518426229f5022032,identical to evidence copy,
+E0020,https://messaggerorodi.beniculturali.unipd.it/contatti.html,2026-12-28,16249,c14c50d38244a63c8836e56048d90db869556bce2ef2b1aade91da606e4f89b8,identical to evidence copy,
+E0022,https://www.istat.it/it/files/2019/03/cap_21.pdf,2026-12-28,1852923,b75232c4cb40b7f0c669e779b3551b8a5eee0a4e7826d469322187c9e95f774d,identical to evidence copy,
+E0023,https://www.treccani.it/enciclopedia/calendario_res-43d323a5-8b74-11dc-8e9d-0016357eee51_(Enciclopedia-Italiana)/,2026-12-28,150765,af52009034609a584935265446a6c4ad85ef9e8134c5bdc2e144f1f521e67efb,identical to evidence copy,
+E0024,https://lerosisland.gr/wp-content/uploads/2017/05/cin_ler_dimara-1.jpg,2026-12-28,123007,c8ae1532ed4f8ac7e1ea76bdbc57108f66cf695a9697eda1954c51a3dfd984f2,identical to evidence copy,
+E0025,https://lerosisland.gr/wp-content/uploads/2017/05/10648894_668820279882641_842892163487635445_o.jpg,2026-12-28,539569,1f9f80b32f12618abde170d44b01eabe483ce35c293d752cf498093de11f64e4,identical to evidence copy,
+G0031,https://www.aial.gr/wp-content/uploads/2023/03/mostra_razion.-08.jpg,2026-12-28,46340,3fa7b3594f5cd607d5296b387b0ae931f3c0a5676e85c78b5fb5360371ce2809,"same source, no builder digest listed",
+G0040,https://www.aial.gr/wp-content/uploads/2023/03/mostra_razion.-17.jpg,2026-12-28,86051,08d8ec4dab0a42e817621b3bd8ae2b1d71025cf855b030490ab12fd400f94fb3,"same source, no builder digest listed",
+I0007,https://www.aial.gr/wp-content/uploads/2022/11/8_villa.apostolidis.jpg,2026-12-28,309061,40f00b0a6c7fa97437e223fb52d00d5f081a1400bf4148f31ea2541a07e4d0ab,"same source, no builder digest listed",
+I0176,https://www.efo.gr/wp-content/uploads/2026/07/perin-italian-dodecanese.pdf,2026-12-28,53168902,9616193f65ca03fd563011c495daeee4fa28b83e3b0725e613171389e9178dff,"same source, no builder digest listed",I0179 I0170
+O0501,https://image.isu.pub/150308152101-19afb8110d80fc4ae654ae9b6cb260a1/jpg/page_28.jpg,2026-12-28,102434,dae9b25c97f63c2a6986b1567910ef697789736df6462458adff5cfbae7e1920,"same source, no builder digest listed",O0502
+W0131,https://iloveleros.com/wp-content/uploads/2023/07/3-Sfragida-TEMI.jpg,2026-12-28,1089629,d2a3f677affb3c4a8c888b36e3349226cb06aef2f4cc4dc21be898e466a3540f,"same source, no builder digest listed",
+W0132,https://iloveleros.com/wp-content/uploads/2023/07/TEMI_tutti.jpeg,2026-12-28,347306,2b05c24c454001bbb41241b4272c0498d1871b9f9d3e19955e42d9a62a87bf94,"same source, no builder digest listed",
+W0141,https://the-leros-way.com/wp-content/uploads/2024/07/1.-J.-CASTORIS-Bros-business-folder-of-1929.webp,2026-12-28,120506,0c7b20a8670b60b4c3cb686fe1c7554a6f9100fffc2e7d3bc1e244662b56c635,"same source, no builder digest listed",
+W0142,https://the-leros-way.com/wp-content/uploads/2024/07/14.-Via-Querini-Stampalia.jpg,2026-12-28,75432,7017fe23eb2f4de24699b4633c0f4e0adb9d1b090160cd0340533d480812d778,"same source, no builder digest listed",G0040
+W0143,https://the-leros-way.com/wp-content/uploads/2024/07/15.-A-typical-store-in-Via-Querini-Stampalia.jpg,2026-12-28,40769,8f499af5ae15af77ac1e7c3eeba9f736c7fc3ff22a9a765c238d482ae1f696b4,"same source, no builder digest listed",
+X0055,https://www.aial.gr/wp-content/uploads/2022/11/10_caserma.marinai-4.11.35.jpg,2026-12-28,190506,137c3a1c37d727916ef1399e977703cac4a5fe37bf4ba267133fa2fecd61516b,already in 292,I0009
+X0184,https://www.archiviodelcinemaitaliano.it/risultati/scheda?codice=SV+551,2026-12-28,32589,302574c902a4528eb344d851c275775d6e1bd61b9096e1008192563561a89ce9,new,
+X0185,https://www.archiviodelcinemaitaliano.it/risultati/scheda?codice=SV+585,2026-12-28,28871,9ef058b558b03a3d3781444640d9fda1f48fe0ba34c0110eb002079e71bd2aed,new,
+X0186,https://www.archiviodelcinemaitaliano.it/risultati/scheda?codice=SV+354,2026-12-28,29640,ac908224ee9eec05f3ee86b028e244af34a11063b771a721955a0e27f4b43211,new,
+X0187,https://asac.labiennale.org/attivita/cinema/952,2026-12-28,35157,9a7a86205c5624e2d6a98cd777283055745c529808f5c177dcf27f0a1abda702,new,
+X0188,https://asac.labiennale.org/attivita/cinema/1320,2026-12-28,33592,ebd0d8e00cb932c5f76439e9fd0d1b2847303dfc487755ba43465b058f44f53f,new,
+X0189,https://asac.labiennale.org/collezioni/mediateca/30488,2026-12-28,35732,39da260de0c143b1aa1afdc0d49fa1cd686d79555acc5610d17bee502d4046d8,new,
+X0190,https://www.timetableimages.com/maritime/images/adria38.htm,2026-12-28,1394,5b7d5dbb9e36cfa9feb527301b219d3ff7d3e4bee1b4940f526a524dccccce92,new,
+X0191,https://gianophaps.it/metamorfosi-di-leros/,2026-12-28,314191,1b0d3c66641cefa130b9a3a95d32fba3f9aa3ff0ac40b16971fe719df5a38152,new,E0016
+X0192,https://iloveleros.com/2023/07/19/edificio-t-e-m-i-di-lero-%ce%ba%cf%84%ce%ae%cf%81%ce%b9%ce%bf-%cf%84-%ce%b5-%ce%bc-%ce%b9-%ce%bb%ce%ad%cf%81%ce%bf%cf%85/,2026-12-28,86832,b21625135bec027f180f4c1f122d0ab2836f43f1c9c17dcd4747f8357b7fc195,new,E0027

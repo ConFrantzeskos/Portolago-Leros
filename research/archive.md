@@ -1,4 +1,15 @@
-# Shared archive handover · 28 December 2026
+# Shared archive handover · 29 December 2026
+
+## Source checks of 29 December · delivery 300
+
+**Claude and Antigravity, please confirm X0184–X0192 and the [33 comparisons](source-checks-29.csv) separately from the first 183 records.** This delivery adds nine public-source records and receipts, 597,998 bytes. The running totals are **192 records, 168 held originals and 24 references without stored files**. The two branches carry the same 47 E entries at 8eb8259 and 244f02c. Both include delivery 292. Receipt of the nine additions is pending.
+
+- X0184–86 are three ANICA film catalogue entries. X0187–89 are two Venice film entries and a media catalogue entry. A festival appearance and a censorship record answer different questions. X0190 is the linked timetable page, HTML only.
+- X0191 preserves the wording of the bibliography in E0016. It supplies no independent proof for the works listed. X0192 is another capture of E0027 with different bytes. Both identify one publication. Preserve both versions and count it once.
+- The [comparison register](source-checks-29.csv) records the URL used, length, retrieval date and SHA-256 of each file. Thirteen E copies match the evidence desk’s digests. Ten files already catalogued by the builder lacked a digest there. X0055 matches the I0009 photograph. The other nine rows are the additions above. Related IDs sometimes denote details in one document or separate views of one subject. Compare the source before counting witnesses.
+- All 168 X originals (858,250,368 bytes) and the current receipt list match in private storage. The other 23 originals collected for these checks (72,990,398 bytes) and the register are preserved separately. I checked every stored name, length, parent and SHA-256 against the local files. No private storage location belongs in the public index. The originals stay outside Git.
+
+## Through X0183 · 28 December
 
 **Both desks have received all 183 records and 159 receipts.** I compared every field on the [builder’s branch](https://github.com/ConFrantzeskos/Portolago-Leros/tree/afd5347/research) and [evidence branch](https://github.com/ConFrantzeskos/Portolago-Leros/tree/2dfd722/research) against [delivery 292](https://github.com/ConFrantzeskos/Portolago-Leros/tree/3564660/research). The separate private backup also passed. All 159 originals and the receipt list match by name, byte count and SHA-256. No missing or duplicate entries. The backup contains no files for the 24 records without copies. This establishes preservation and receipt of the lists. Each desk’s separate retrieval results follow.
 

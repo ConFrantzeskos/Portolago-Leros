@@ -43,7 +43,7 @@ from scuola import spline
 import canon
 
 # Heights are above the pavement before the main front, 1.25 m over the zero of the town's levels. Floors and slabs are sheet C's figures. String, parapets, drum and openings are the
-# building's own, solved from nine pictures at once with its plan (canon/shells.toml): the parapet was built 0.3 m lower than the sheet, the drum half a metre.
+# building's own, solved from ten pictures at once with its plan (canon/shells.toml): the parapet was built 0.3 m lower than the sheet, the drum half a metre.
 FL, CEIL, UP, TOPC, ROOF, PAR = 0.15, 4.15, 4.35, 8.35, 8.65, 9.30
 STR0, STR1 = 4.88, 5.06                           # string course, the head of the corner's parapet and the sill of the first floor
 HEAD = 3.35                                       # portico openings
@@ -72,7 +72,7 @@ def _turn(y, r):
 # the water and the air picture of 1940 together (0.1 to 0.2 m); its two walls to the yard on the air picture alone (0.4 m).
 WX0, WX1 = 10.0, 21.96                            # where it meets the building that stands
 SEA, SX = -0.07, (2.62, 17.45)                    # the sea front, lettered CASA LITTORIA
-RIM = [(WX0, S - 0.02), (WX0, 10.1), (5.4, 10.1), (5.4, 5.75), (1.51, 5.75), (SX[0], SEA), (SX[1], SEA), (17.78, 1.82), (22.97, 1.40), (WX1, S - 0.003)]
+RIM = [(WX0, S - 0.003), (WX0, 10.1), (5.4, 10.1), (5.4, 5.75), (1.51, 5.75), (SX[0], SEA), (SX[1], SEA), (17.78, 1.82), (22.97, 1.40), (WX1, S - 0.003)]
 WING = Polygon(RIM[1:-1] + [(WX1, S), (WX0, S)])
 WHEAD, WPAR, SPAR, HPAR, YPAR = 3.35, 9.40, 9.53, 9.70, 9.35      # its openings, and its parapets: to the square, to the bay, round the raised hall, to the yard
 BAYS = [(3.01, 7.12), (8.60, 12.75), (14.22, 18.24)]      # the openings of its front, from edge to edge
@@ -719,7 +719,9 @@ upE, upN = (lambda y: EAST_BLOCK.at[2] + (y - _u[1]) / cos(radians(LEAN))), (lam
 DRUM = Path(("arc", C, R, -180, 180), closed=True)
 drum = lambda a: radians(a + 180) * R
 STAFF = -45.3                                    # where the flagstaff stands on the drum's rim, degrees from east
-COWL, POST = (36.7, 29.6, 13.15), (17.78, 2.04, 12.02)          # a stove pipe inside the drum's rim and a post by the bay: each placed by crossing three photographs
+# A stove pipe inside the drum's rim and a post by the bay, each placed by crossing three photographs of about 1938 to 1940:
+# the view from the water and the one in the Battle 80 booklet for both, the square with a parked car for the pipe, the postcard CASA LITTORIA for the post.
+COWL, POST = (36.7, 29.6, 13.15), (17.78, 2.04, 12.02)
 ARCHED, ROUND = (-83, -4.5, 90), (-44.5, -141, 54, 137)          # its lights by direction, from east anticlockwise. The three to the north are (inferred)
 BACK = Path(("line", (XE, YE), (XE, NORTH - RN)), ("arc", (XE - RN, NORTH - RN), RN, 0, 90), ("line", (XE - RN, NORTH), (XN, NORTH)), ("line", (XN, NORTH), (XN, YC)),
             ("line", (XN, YC), (EW, YC)), ("line", (EW, YC), (EW, YR)), ("line", (EW, YR), (BAY[0] + BAY[2], YR)), ("line", (BAY[0] + BAY[2], YR), (BAY[0] + BAY[2], BAY[1])),
@@ -1105,7 +1107,7 @@ def outside(o, lower):
     yard = Polygon([(1.2, 29.7), (30, 29.7), (30, 40), (XN, 40), (XN, 47.8), (-3.8, 47.8)]).difference(lower.buffer(-0.02))
     floors.slab(yard, -0.3, 0.02, "courtpave")
     # Store behind the wing, one storey, on two square piers.
-    store = Path.poly([(WEND, 30.0), (1.3, 30.0), (3.0, S), (WX0, S)])
+    store = Path.poly([(WEND + 0.025, 30.0), (1.3, 30.0), (3.0, S), (WX0 + 0.30, S)])      # into the two walls it meets, or daylight shows between
     walls.wall(store, 0.40, LOW, 4.45, [rect(2.4, FL - 0.02, 2.4, 2.8), rect(6.2, 1.3, 1.6, 1.4), rect(9.3, 1.3, 1.6, 1.4)], back="inside", ends=(0.02, 0.02))
     doors(o, store, 2.4, FL, 2.4, 2.78, 2, 2.70, -0.15, "panel", plate=False)
     for s in (6.2, 9.3):
@@ -1170,7 +1172,7 @@ def wing(o):
     front = Path.poly(RIM)
     f = front.at
     slope, turn = (front.length - f[8]) / (S - 0.003 - RIM[8][1]), (f[8] - f[7]) / (RIM[8][0] - RIM[7][0])
-    west, sea, short, east = (lambda y: S - 0.02 - y), (lambda x: f[5] + x - SX[0]), (lambda x: f[7] + (x - RIM[7][0]) * turn), (lambda y: f[8] + (y - RIM[8][1]) * slope)
+    west, sea, short, east = (lambda y: S - 0.003 - y), (lambda x: f[5] + x - SX[0]), (lambda x: f[7] + (x - RIM[7][0]) * turn), (lambda y: f[8] + (y - RIM[8][1]) * slope)
     # Sea front: a stone portal round two openings, the closed end of the portico, and the loggia over all.
     portal, low_sill, head = (SX[0], 12.25), 0.33, 3.35
     seaside = [(5.21, 3.80), (9.57, 3.78), (14.63, 2.30)]
@@ -1289,15 +1291,15 @@ def wing(o):
     downpipe(w, front, west(15.0), 0.0, 8.55)
     # The roofs, on the air picture of 1940. A hall stands 1.05 m above the rest, against the wall that remains, with a strip of glass to the square; south of it lies a pale terrace towards the yard;
     # an upstand and a parapet divide the terrace from the roofs over the portico and over the bay.
-    hall = Path.poly([(WX0 + 0.55, 10.1), (15.1, 10.1), (15.1, S - 0.33)])
+    hall = Path.poly([(WX0 + 0.55, 10.1), (15.1, 10.1), (15.1, S - 0.30)])
     strip = hall.at[1] + 16.3 - 10.1
     w.wall(hall, 0.30, TOPC, HPAR - CAP, [rect(strip, 8.96, 2.0, 0.46)], back="inside")
     window(q, hall, strip, 8.96, 2.0, 0.46, 4, 1, d=-0.14, bars=0)
-    end = Path.poly([(15.1, S - 0.02), (WX0, S - 0.02)])
+    end = Path.poly([(15.1, S - 0.003), (WX0, S - 0.003)])
     w.wall(end, 0.30, 4.0, HPAR - CAP, back="inside", ends=(0, 0.60))
     for path, t, a, c in ((hall, 0.30, 0.0, hall.length), (end, 0.30, 0.0, end.length - 0.64)):
         w.profile(path, [(-t - 0.04, HPAR - CAP), (0.05, HPAR - CAP), (0.05, HPAR - CAP + 0.035), (0.10, HPAR - CAP + 0.07), (0.10, HPAR - 0.01), (0.08, HPAR), (-t - 0.04, HPAR)], "trim", a, c)
-    w.slab(Polygon([(WX0 + 0.3, 10.3), (14.9, 10.3), (14.9, S - 0.2), (WX0 + 0.3, S - 0.2)]), HPAR - 0.35, HPAR - 0.15, "roof", under="inside")
+    w.slab(Polygon([(WX0 + 0.3, 10.3), (14.9, 10.3), (14.9, S - 0.2), (WX0 + 0.3, S - 0.2)]), HPAR - 0.27, HPAR - 0.15, "roof", under="inside")      # its underside clears the glass
     for path, t, z in ((Path.poly([(15.1, 10.1), (16.0, 10.1), (16.0, SEA + 0.55)]), 0.30, YPAR - 0.05), (Path.poly([(16.0, 5.75), (5.6, 5.75)]), 0.30, YPAR)):
         w.wall(path, t, ROOF - 0.05, z - 0.10, back="wall")
         w.profile(path, [(-t - 0.04, z - 0.10), (0.04, z - 0.10), (0.04, z), (-t - 0.04, z)], "trim")
@@ -1346,6 +1348,7 @@ def wing(o):
     # Rooms: one hall on each floor (inferred), so that no window looks into a void.
     within = WING.buffer(-0.62, join_style=2)
     ground = within.union(box(WX0 + 0.62, S - 1, 15.3, S - 0.12)).difference(unary_union([box(-9, -9, 13.38, back + 0.47), box(12.4, -9, 99, 4.07), box(15.33, -9, 99, 99)]))
+    w.slab(ground, -0.02, FL - 0.028, "terrazzo")
     floor(w, ground, "whiterose")
     upstairs = within.union(box(WX0 + 0.62, S - 1, WX1 - 0.62, S - 0.35)).difference(box(-9, -9, 17.3, SEA + 2.32))
     w.slab(inside, CEIL, UP, "band", under="inside")
