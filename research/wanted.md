@@ -524,3 +524,16 @@ Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the 
 | German naval diary Part C, XIV, 1/Skl Ia 3042/43 Gkdos. Chefs., from X0250 p. 109 | Annex to the 8 October report and separate Group South messages concerning Olympos. Check the German text and receiving times. |
 | FRUS 1943 I doc. 629, 740.0011 Moscow/11–143 and JCS files CCS 418/1. Turkish diplomatic archives, Cairo 4–6 November 1943 | Compare the British request, Turkish minutes and the staff estimate for airfield use. Look for the latter by the minister and meeting date. The Turkish file number is open. |
 | Hellenic Navy Historical Service, Βασίλισσα Όλγα, 22 September 1943. Greek Army History Directorate, Ιερός Λόχος, 30 October–1 November. Molony p. 539 via X0128 n. 73 | Ship log or surviving operations return and embarkation orders. Separate orders for Samos from those for Leros. Seek the Greek staff proposals as well as records of movements. |
+
+## 17 · The base
+
+[File 17](dossiers/17-the-base.md). Likely holders unless a shelf mark is given. No application made.
+
+| Where | What to look for |
+|---|---|
+| Gazzetta Ufficiale, R.D. 16 June 1932 n. 840 and amendment 20 April 1933 n. 625. Italian naval archives, Comando Marina Egeo | Compare Table C before R.D. 2379. Locate the order moving the regional seat, command handovers including Martinengo, Cocchia and Mascherpa and the Supermarina signal of September 1943. |
+| ASDMAE AP 1931–45 Dodecaneso b. 7 fasc. 3, via X0183 p. 229 | Laghi, 29 December 1932. Check the accommodation figure against the establishment, the housing scheme and its execution. |
+| Italian Air Force historical office, 84° Gruppo, 185ª R.M., 161ª C.M., airport 802 | Seek aircraft and crew returns in April 1938, exchange dates and the negative of W0209. For later service check the 185ª diary around 30 April to 2 May 1941, pp. 38–39, separately from the 147ª accident file. |
+| Italian naval archives, Marina Lero and V Gruppo Sommergibili, plus local Genio records. Compare I0015, O0231–36 and O0242 | Seek defence and barrier plans, duty log, dock acceptance, installation returns for April 1938 and berth lists for 8 and 26 September 1943. Separate tanks, contents and capacity by depot. |
+| British National Archives, candidate WO 252/587, and Levant Command war diary, October–November 1943. Italian naval archives, Volta, Legnano, Zoea, Corridoni and Menotti | Original reports behind X0158, discharge receipts, tasking and return signals, British incident record at Lipsi and Italian loss report. Compare X0172 and X0263. |
+| Already held by the builder, AIAL 2016 papers by Kogiopoulos, Nostro, Spigai and Tirondola | Please give the three full papers their own catalogue references. The slides and later accounts supply leads only. Check the date of the flight via Limassol against the original diary. |

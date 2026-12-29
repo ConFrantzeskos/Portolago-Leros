@@ -435,6 +435,9 @@ class Network:
         field.z = np.where(near & built, np.minimum(field.z, self.grade - 0.06), field.z)
         field.kind["road"] |= field.cells(self.road.union(self.kerb))
         field.kind["walk"] |= field.cells(self.walk)
+        # The 1.45 m margin can extend beyond a narrow footpath.
+        # Distinguish that margin from a level held by a building.
+        self.shoulder = road & ~field.fixed
         field.fixed |= road | walk
 
     def at(self, x, y):
