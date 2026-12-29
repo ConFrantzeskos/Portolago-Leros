@@ -550,3 +550,10 @@ Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the 
 | Ufficio Storico della Marina Militare, Marina Lero, Euro and the local MAS flotilla | Harbour and warning logs, Sangiorgio mooring plan, assistance to Intrepid and separate returns for MAS 534 and 554. Check the aircraft warning post at Sira. |
 | AIAL, Lakki symposium of 14 September 2015, papers 2 and 6 and their illustrations | Original notebook pages on either side of the quay passage, provenance of the smoke photograph and source for the September counts. Ask for the 9 October flight diary separately. |
 | ERT EOA [T16665](https://www.searchculture.gr/aggregator/edm/ert_archive/000225-T16665) and ERT [0000013975](https://archive.ert.gr/13975/) | Review 1966 and 1977 ceremonies for the later waterfront. Compare Ελευθερία 22 September 1966 p. 4 and 27 September pp. 5–6. No film copy or clearance here. |
+
+## NCO gardens · the feet of the six flats, 347
+
+| Where to look | What to ask for and why |
+|---|---|
+| AINCIS building papers and ALL plans as cited by X0183 p. 237, compare G0048 sheet 29 | A completed section or paid quantities for fill, gate stairs and walls. Start with the Type 3 front and flank. Distinguish the ground before work, the finished beds, and the path at each landing. |
+| ASDMAE AP 1931–1945 Dodecaneso b. 7 fasc. 3, compare X0033 | Check the cross-reference to the contractor's 16 August 1938 progress report in X0183 p. 235. The listed dates of the file are earlier. Precise shelf mark for this report unconfirmed. |
