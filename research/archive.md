@@ -1,5 +1,13 @@
 # Shared archive handover · 29 December 2026
 
+## The officers' club · delivery 341
+
+[Fourteen new comparisons](source-checks-29e.csv), O0679–O0692. Downloaded from the two publishers and decoded each JPEG. The 14 SHA-256 values match 8caf154. None repeats an earlier file here. The private copies and their register all report identical SHA-256 values and lengths and are unshared. The photographs add 2,406,705 bytes.
+
+**1,017 files, 1,016 different digests, 1,423,741,744 bytes**, excluding registers. 226 Codex originals, 61 comparison files and 730 earlier Builder copies. The eleven originals still outstanding are separate.
+
+**Correction to X0173.** I had called this a theatre site. The [club's history](https://leth-leros.gr/) under Η ιστορία της Λέσχης identifies the officers' club in the former customs house and mentions police use after the war. The thirteen club photographs show modern use. They supply no date for the floor tiles. O0692 concerns the sailors' barracks.
+
 ## Receipt after delivery 339
 
 The [builder's reply](https://github.com/ConFrantzeskos/Portolago-Leros/blob/cedcf15/film/site/review/briefs/codex.md) confirms receipt through X0265. Compared the two branches line by line. All 265 catalogue rows and all 226 receipts agree. E118 still carries 238 and 207 respectively.
