@@ -93,3 +93,18 @@ inferred = [
 ]
 off = "On the first photograph of the late 1940s rear wall, windows, pipes, brick panel and roof lie within 1.5 pixels, 0.12 m. On the air photograph of 1940 everything lies right in height and 0.35 to 0.45 m too far south, about half of which belongs to the camera (open.md). On the photograph of the 1930s the coping, the bands and the flagstaff lie within half a pixel, and the door to the avenue reads 1.4 pixels, 0.35 m, further north than it stands today: the front is seen at a sharp angle there, and today's two photographs were followed. The place is good to 0.4 m, the size to 0.2, heights to 0.05. The house stands 1.4 m east of where the satellite pictures have it, and so do its neighbours (frame.toml, steps.east_end)"
 judged = { codex = "passes", antigravity = "passes" }       # E116 on dfb03fb. Codex 318 and 322, three views at 501da5b, checked in the assembled town at f52358c
+
+[balilla]
+searched = "The archive catalogue, file 01, E93, exhibition panel 08, Bernabiti's perspective, the town plans, the two books and the photograph families in film/site/review/evidence/balilla-sources.md. No measured survey of the lost house located"
+solved = "A, N and E gave the high hall and the low wing. Two tips on O0619 and one on W0145 were kept back. Three roof tips helped solve the side camera with Customs. The two street views gave the arches. The postcard shows daylight between hall and canopy and two separate windows on the curve. G0113 shows two lights one above the other on the south flank. Seven photographs against the built shell, Codex 361"
+few = ""
+pictures = ["aerial.jpg, air-1940", "O0626 from the north-east", "O0638 from the east", "O0619 before the raids", "W0145 looking east along the street", "X0038, Livadiotti and Rocco 1996 fig. 202, Customs beyond the arches", "X0015, AIAL 18, the postcard of about 1936"]
+waiting = ["A legible plan and section of the building as built", "A clear photograph of the foot of the porch and the two stair landings", "Evidence for the date and extent of the later alterations"]
+inferred = [
+  "Seven treads on the approach and six at the rear, each followed by a landing. Their ends disappear behind the flanks or in shade",
+  "The fourth low recess has a pale filling. The posts are vertical. Their apparent feet are 0.6 to 0.7 m back in shadow",
+  "Depth of the porch, dimensions of the south windows, frames, bars, the pipes on the rear, brackets on the mast, finishes, rooms and furniture",
+  "The inscription on the drawing is unreadable on the house, so the tablet is blank. The dark object on the roof is omitted",
+]
+off = "Hall 16.07 by 8.71 m, 8.90 m above datum. Its north end meets the arch 0.073 m from the free solution. The southern roof corner misses by 11 px on the postcard. The rear heads disagree by up to 0.65 m between views. Porch depth uncertain by about 0.5 m. The plinth reads 1.38 to 1.69 m and is built at 1.45. The apparent foot on fig. 202 reads 0.5 to 0.6 m high. Actual rear corners miss the two 1940 marks by 0.77 and 0.95 m within the allowance of 1.2 m. See film/site/review/survey/balilla-built-29.md"
+judged = {}
