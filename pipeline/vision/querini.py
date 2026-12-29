@@ -1208,11 +1208,11 @@ def west(st):
     # Its side towards the row and the court
     h.door(c + 0.94, 0.74, 2.40)
     h.window(c + 7.87, 5.34, 1.05, 1.84, 2, 3)              # both street photographs show this wall over the row's roof: no shutters
-    for s, z, w, tall in ((10.47, 6.20, 0.75, 0.90), (11.95, 5.34, 0.85, 1.76), (13.60, 5.34, 0.75, 1.76), (15.70, 5.34, 1.00, 1.76)):
+    for s, z, w, tall in ((10.24, 6.22, 0.95, 0.82), (11.70, 5.25, 0.88, 1.74), (13.54, 5.25, 0.82, 1.74), (15.76, 5.25, 1.02, 1.74)):
         h.window(c + s, z, w, tall, 2, 3 if tall > 1 else 2)
-    for s, z, w, tall in ((4.70, 1.20, 1.20, 1.00), (11.70, 1.20, 1.15, 1.10), (13.30, 0.90, 1.35, 1.40), (15.50, 1.20, 1.10, 0.75)):
+    for s, z, w, tall in ((4.70, 1.30, 1.10, 1.05), (11.78, 1.30, 1.00, 1.15), (13.38, 0.95, 1.25, 1.55), (15.50, 1.30, 1.00, 0.75)):
         h.window(c + s, z, w, tall, 2, 2)
-    h.pipe(c + 9.72)
+    h.pipe(c + 9.46)                                        # 1940 and the drone of 2024 have it on the same line, to 5 cm
     # West front. Two later photographs of the cinema look past it at this wall, one from the 1990s and one of today: wide windows of three lights either side of
     # a round one, which stands over a narrow stair door. With both hung on the south front, today's gives the round window where the
     # air picture of 2024 has it, to 0.15 m. The last two shops are inferred
@@ -1328,6 +1328,7 @@ def west(st):
         if key == "terrace-2":
             t.round(t.s(2794.79, -3873.43), 6.35, 0.20)
         if key == "terrace-1":                              # its back wing, 1940
+            t.pipe(t.s(2781.98, -3877.80), z1=7.60)         # dark from the crest to the garden on the same photograph
             t.window(t.s(2790.12, -3875.17), 5.02, 0.82, 1.34, 2, 3)
             t.door(t.s(2786.9, -3877.1), 0.9, 2.55)
         t.plain += g(*plain)
@@ -1588,8 +1589,8 @@ def yards(st):
         b.slab(q, -0.2, high, "roof", "ivory")
         b.slab(q.buffer(0.06, join_style=2).difference(q.buffer(-0.14, join_style=2)), high - 0.02, high + 0.16, "trim")
     p = Path.poly(g((2806.88, -3917.3), (2807.08, -3909.08)))
-    for k in range(2):
-        b.panel(p, rect(2.2 + 3.9 * k, 0.05, 0.85, 2.0), 0.02, -0.01, "green", "green", "green", "green")
+    for s, tall in ((1.80, 1.72), (5.96, 1.95)):            # the photograph of 1940 shows both heads over the shadow; their feet are inferred
+        b.panel(p, rect(s, 0.05, 0.79, tall), 0.02, -0.01, "green", "green", "green", "green")
     # The one behind the south row is long: a white half with a small yard open to the sky in it, then a grey roof that ends in a white front to the east with a door, a window
     # and a narrow light. All of it from the air photograph of 1940: the front's place from the foot of its door, good to half a metre
     white = orient(Polygon(g((2818.18, -3916.88), (2818.08, -3908.1), (2813.98, -3908.1), (2813.68, -3917.78))))
