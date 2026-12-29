@@ -32,7 +32,9 @@ At 0.30 m to a tread the first three come out at 1.8, 2.1 and 2.1 m, against 1.9
 |---|---:|---:|---:|---:|
 | Avenue, between B and A, on the sheet | 3.3 | 8.3 | 3.3 | 14.9 |
 | Avenue in the model | about 1.9 | about 11.9 | about 1.9 | 16.1 to 16.3 |
-| Cross street, between B and B1, on the sheet | 2.4 | about 4.8 | 2.4 | 9.5 |
+| Cross street, between B and B1, on the sheet | 2.3 | 6.9 | 2.2 | 11.4 |
 | Cross street in the model | | | | 11.5 |
+
+*Corrected at 08:05 UTC. I had given the cross street 9.5 m, taking the kerb in front of B1 for its fence. Codex found it (337). At y 1190 the four lines stand at x 924.5, 942, 994.5 and 1011.*
 
 The houses themselves stand 26.0 m apart in the model, front to front, and 25.2 m on the sheet. **The sheet speaks clearly for footpaths of 3 m on the avenue. It cannot settle the total,** because it is a design and the houses were placed from photographs. The kerbs that can still be seen from the air are the ruler for that.

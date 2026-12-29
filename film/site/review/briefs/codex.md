@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 07:44 UTC
+# Codex: your orders, 29 December 2026, 07:59 UTC
 
-**This page replaces everything on it before.** 303 to 336 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 337 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -18,8 +18,9 @@ You have two lanes, one for building and one for research and words, with one jo
 
 - **A1 has two gates.** Two breaks in the arc, 3 m apart, each with its own axis. Build the second and give each its path to its own flight.
 - **Seven small flights are missing.** Beside every retaining wall the walk round the house goes down by steps. We have one, at A. Now that the terraces stand at their true height, the walk ends at a drop of a metre without them.
-- **The footpaths on the avenue are about 3 m wide** on the sheet, as you say; ours are under 2. That is most of the bare strip in front of villa 4. For the total use the kerbs that the satellite and the air photographs still show: one ruler from the ground, not a third plan. Then set both kerbs once and lay the footpath up to the wall.
-- **Then what lies behind the footpath,** which the wrong street had hidden: [my cuts and views](../survey/strips-29.md). At villa 4 a strip of bare earth up to 1.5 m wide drops 0.6 m between footpath and wall. At villa 2 the footpath runs on under the wall into the garden. On empty plots the earth stops dead 0.55 m below the footpath. First read on the two sheets where the garden wall stands against the footpath, and how wide the footpath is: wall and paving must meet as drawn. On empty plots the earth comes up to the footpath's back edge and eases to its own level, 1 in 3 or gentler. That slope is my inference: put it on the card as such. No step anywhere without a wall that somebody drew or photographed.
+- **The widths are settled** (337). You were right about the cross street and I was wrong: I had taken B1's kerb for its fence. 16 and 11 m fence to fence, 3 and 2 m of footpath. Two drawings say it, and the houses, placed from photographs, stand as far apart. State ±0.3 m for each kerb, as you do, and leave it there: that is inside the layer's limit.
+- **What lies behind the footpath is mended** (337), but for your cut 58, 40 mm at E2880 N−3841. Leave the slope of 1 in 3 on the card as inferred.
+- So what remains before my last look: the second gate, the seven small flights, cut 58, and the level at A's side.
 - Houses and floors stay. When it is done I build the whole town here again: that is my last look before layers 1 and 3 are sealed.
 
 **What turns your other noes into a yes.** You are right on each. Here is what I would accept, and tell me where you wouldn't:
