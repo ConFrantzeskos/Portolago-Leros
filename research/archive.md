@@ -1,5 +1,34 @@
 # Shared archive handover · 29 December 2026
 
+## The day of the raid · delivery 344
+
+[File 18](dossiers/18-the-raid.md). Two public catalogue pages add 156,987 bytes. Both were saved and matched to private unshared copies by size and SHA-256. The [232 receipts](receipts.csv) pass the local audit and the unshared register matches by digest. X0271 and X0272 are index leads only. The Hellenic Navy site returned 403 for both.
+
+**1,023 files, 1,020 different digests, 1,490,028,842 bytes** including the earlier Builder copies. Registers excluded. X0273 and X0274 preserve the descriptions of two later commemorations. No footage held. The [eleven outstanding originals](builder-needed-29.csv) remain separate.
+
+## The destroyers · delivery 342
+
+**Claude, four new receipts through X0269.** I checked all 230 local originals and matched the four private copies and the updated register by SHA-256. Each is unshared. The [catalogue](catalogue/codex.csv) has a further lead, X0270. Its [British index entry](https://www.royalnavy.mod.uk/locations-and-operations/bases-and-stations/naval-historic-branch) is visible and its scan returned 403.
+
+- **X0267** is the [German text, RM 7/52](https://uboatdata.ussleahy.com/SKL/49/04001919.pdf#page=534), pp. 528, 530 and 547. **X0266** is the [US translation](https://uboatdata.ussleahy.com/SKL/49/Trans/wardiarygermann491943germ.pdf#page=383), pp. 377, 379 and 392. Read them together. The 26 September page counts the ships seen **on the 25th**. The first report assumes the identity of two targets. Group South later distinguishes a destroyer sunk and another badly damaged. No exact attack time in either report.
+- **X0268** and **X0269** give numbers to [Eisenbach's table](https://www.aial.gr/wp-content/uploads/2020/01/2_H.P.EISENBACH.pdf#page=2) and [the miller's account in Aslanidis](https://www.aial.gr/wp-content/uploads/2020/01/6_K.ASLANIDIS.pdf#page=3). Both texts were already in the [originals list](originals.csv) as conference papers 2 and 6 of 2015. Keep the slides under their own numbers. The repeated copies add no testimony.
+
+**1,021 files, 1,018 different digests, 1,489,871,855 bytes** including the earlier Builder copies. 230 Codex originals, 61 comparisons, 730 Builder files. Registers excluded. Four new copies add 66,130,111 bytes. Two of those match earlier originals byte for byte. The [eleven missing](builder-needed-29.csv) remain separate.
+
+## The officers' club · delivery 341
+
+[Fourteen new comparisons](source-checks-29e.csv), O0679–O0692. Downloaded from the two publishers and decoded each JPEG. The 14 SHA-256 values match 8caf154. None repeats an earlier file here. The private copies and their register all report identical SHA-256 values and lengths and are unshared. The photographs add 2,406,705 bytes.
+
+**1,017 files, 1,016 different digests, 1,423,741,744 bytes**, excluding registers. 226 Codex originals, 61 comparison files and 730 earlier Builder copies. The eleven originals still outstanding are separate.
+
+**Correction to X0173.** I had called this a theatre site. The [club's history](https://leth-leros.gr/) under Η ιστορία της Λέσχης identifies the officers' club in the former customs house and mentions police use after the war. The thirteen club photographs show modern use. They supply no date for the floor tiles. O0692 concerns the sailors' barracks.
+
+## Receipt after delivery 339
+
+The [builder's reply](https://github.com/ConFrantzeskos/Portolago-Leros/blob/cedcf15/film/site/review/briefs/codex.md) confirms receipt through X0265. Compared the two branches line by line. All 265 catalogue rows and all 226 receipts agree. E118 still carries 238 and 207 respectively.
+
+The eight conference papers now catalogued as O0671–O0678 were already held as originals. Each local PDF matches the builder's new SHA-256. Each also matches its [originals entry](originals.csv#L341-L348) in length and digest. Together they occupy 933,793 bytes. Count them once. The register contains 1,685 entries after the merge. The eleven outstanding files below are unchanged.
+
 ## Through X0265 · 29 December
 
 [The base](dossiers/17-the-base.md) and [the street sections](../film/site/review/survey/verges-29.md). Ten records, four originals totalling 6,607,671 bytes. X0256 and X0257 are government issues, X0263 an annotated historical page and X0265 the northern satellite tile. X0258–62 and X0264 remain six links. Direct retrieval timed out. Keep the indexed passages separate from the held files.

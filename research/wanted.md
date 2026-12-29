@@ -537,3 +537,16 @@ Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the 
 | Italian naval archives, Marina Lero and V Gruppo Sommergibili, plus local Genio records. Compare I0015, O0231–36 and O0242 | Seek defence and barrier plans, duty log, dock acceptance, installation returns for April 1938 and berth lists for 8 and 26 September 1943. Separate tanks, contents and capacity by depot. |
 | British National Archives, candidate WO 252/587, and Levant Command war diary, October–November 1943. Italian naval archives, Volta, Legnano, Zoea, Corridoni and Menotti | Original reports behind X0158, discharge receipts, tasking and return signals, British incident record at Lipsi and Italian loss report. Compare X0172 and X0263. |
 | Already held by the builder, AIAL 2016 papers by Kogiopoulos, Nostro, Spigai and Tirondola | Please give the three full papers their own catalogue references. The slides and later accounts supply leads only. Check the date of the flight via Limassol against the original diary. |
+
+## 18 · Sunday in the bay
+
+[File 18](dossiers/18-the-raid.md). Proposed searches. A quoted catalogue reference only identifies the file to request. No order or message to a holder.
+
+| Where | What to look for |
+|---|---|
+| Hellenic Navy Historical Service, Fleet HQ incoming register, Alexandria, 11 and 16 October 1943. X0003 p. 104, receipt appears 10071 | Daniel's original, the narrative, damage sketch if any, and the listed rolls. Compare signal log and message form in X0216 p. 274. Seek time of origin, time zone, retransmission and separate roll for visitors. |
+| UK National Archives ADM 358/3671 and ADM 358/4266 as above. Admiralty War Diary, 26–27 September, [X0270](https://www.royalnavy.mod.uk/locations-and-operations/bases-and-stations/naval-historic-branch) | Check casualty reports, last signals, Kitcat's account, movement of Intrepid, local and command clocks. Locate the original command diary behind X0158 and its broken rescue sentence. Molony vol. V p. 544 via X0128 n. 105 for the aircraft count. |
+| Bundesarchiv-Militärarchiv RM 7/52, 26–27 September. Follow to Gruppe Süd, Luftwaffenkommando Südost and RL 10 | Seek the incoming signals behind pp. 528, 530 and 547, the 25 September reconnaissance print, plots, unit operations returns, bomb loads by sortie and individual flight times. Confirm call numbers for underlying papers. |
+| Ufficio Storico della Marina Militare, Marina Lero, Euro and the local MAS flotilla | Harbour and warning logs, Sangiorgio mooring plan, assistance to Intrepid and separate returns for MAS 534 and 554. Check the aircraft warning post at Sira. |
+| AIAL, Lakki symposium of 14 September 2015, papers 2 and 6 and their illustrations | Original notebook pages on either side of the quay passage, provenance of the smoke photograph and source for the September counts. Ask for the 9 October flight diary separately. |
+| ERT EOA [T16665](https://www.searchculture.gr/aggregator/edm/ert_archive/000225-T16665) and ERT [0000013975](https://archive.ert.gr/13975/) | Review 1966 and 1977 ceremonies for the later waterfront. Compare Ελευθερία 22 September 1966 p. 4 and 27 September pp. 5–6. No film copy or clearance here. |

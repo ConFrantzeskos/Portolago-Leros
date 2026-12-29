@@ -709,6 +709,7 @@ def portico(group):
         b.cube(X1 + 0.002, y - 0.16, 3.10, PX - 0.63, y + 0.16, 3.36, "white")
     # Tiles inside a stone margin, level with the pavement outside.
     floor, margin = box(X1, PARTY + 0.004, PX - 0.02, PY - 0.02), box(X1 + 0.26, PARTY - 1, PX - 0.68, PY - 0.68)
+    TILED["cinema"] = lie(floor), pavement_at
     laid.slab(lie(floor.intersection(margin)), -0.25, 0.0, "tile")
     laid.slab(lie(floor.difference(margin)), -0.25, 0.0, "marble")
     # The hall lies higher. Two steps lead up to the sill of each exit: inferred.
@@ -1223,6 +1224,7 @@ def stage(b, wood, floors):
 
 
 PAVED = {}         # the footway, filled by build(): in the town the street lays it
+TILED = {}         # side portico floor in measured metres and its fall
 
 
 def footway():

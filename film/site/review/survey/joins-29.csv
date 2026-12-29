@@ -1,0 +1,9 @@
+state,site,samples,paired,missing_public,min_clear_mm,max_clear_mm,crossed
+before,hotel,31688,3343,,-12.8,18.6,683
+before,cinema,10120,1788,,-30.05,21.6,621
+before,sea,5335,882,4453,-15.64,239.8,62
+before,cut,1860,1556,272,-31.35,347.93,273
+after,hotel,31688,3343,,1.87,18.6,0
+after,cinema,10120,1788,,1.66,25.76,0
+after,sea,5335,5326,9,3.82,308.63,0
+after,cut,1860,1826,2,12.05,347.3,0

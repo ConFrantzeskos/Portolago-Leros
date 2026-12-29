@@ -114,6 +114,7 @@ SITES = {"hotel": dict(site="17", **canon.place("hotel"),
                        plot=[(4.6, -26.5), (47.5, -26.5), (47.5, 10.4), (4.6, 10.4)])}
 
 PAVED = {}         # the pavement round the building, filled by build(): in the town the street lays it
+TILED = {}         # floor in measured metres, with the fall that the street must meet
 
 
 
@@ -1060,6 +1061,7 @@ def foot(beads, feet, laid, steps, stones, outside):
     lie = lambda shape: transform(lambda x, y: measured(x, y), shape)
     u, (walk, _), (wings_, tower_) = outer(), floor_plan(), plan()
     walk = lie(walk)
+    TILED["hotel"] = walk, ground
     # A stone edge, a red border and squares of cement tile. The floor changes its fall at the tower's sides, so it is laid in three parts.
     edge = walk.difference(walk.buffer(-0.32, join_style=2))
     line = walk.buffer(-0.32, join_style=2).difference(walk.buffer(-0.72, join_style=2))

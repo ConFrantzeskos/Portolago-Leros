@@ -63,6 +63,10 @@ IN = CORE.buffer(-T, join_style=2)
 
 SITES = {"customs": dict(site="23", **canon.place("customs"),
                          plot=[(-2.6, 24), (-2.6, 4.0), (4.0, -2.6), (30, -2.6), (30, 24)],
+                         # Join the corner and sea doors to the measured kerb.
+                         # Infer the return under the first raised tread of
+                         # the loading stair. Its two lowest treads reach grade or less.
+                         fore=[(-3, 7), (-3, -8), (14.80, -8), (14.80, 1), (6, 1), (1, 7)],
                          street=[(-12, 30), (-12, -2), (-2, -12), (40, -12), (40, -2.6), (4.0, -2.6), (-2.6, 4.0), (-2.6, 30)])}
 
 
