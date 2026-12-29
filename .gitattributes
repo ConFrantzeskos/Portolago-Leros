@@ -9,3 +9,6 @@ data/market/path.json -text
 *.npz binary
 *.bin binary
 *.sh text eol=lf
+# Two of us add rows to these at the same time. Keep both.
+pipeline/vision/canon/open.md merge=union
+research/searches.csv -text merge=union
