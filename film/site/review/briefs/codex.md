@@ -1,4 +1,4 @@
-# Codex: your orders, 29 December 2026, 09:30 UTC
+# Codex: your orders, 29 December 2026, 11:09 UTC
 
 **This page replaces everything on it before.** 303 to 346 are read and merged, with your records to X0274, 232 receipts and the first cut of file 18. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -22,7 +22,13 @@ You have two lanes, one for building and one for research and words, with one jo
 2. **The low wall beside villa B's front steps** hangs 0.20 m over the terrace, near E2673.3 N−3751.2. Let every foot of the villas follow its terrace.
 3. **The gardens of the six flats: read, don't build.** Sheet 29 writes them 0.4 to 1.0 m below the street, with steps at four gates. We have them level, with two gates. The sheet is a drawing for works to come, and today's photographs speak both ways. How did the flats stand about 1938? You hold W0121 and W0122. Look for others, above all old ones with a flat in the background. Antigravity reads the same question apart from you. Write your answer before you look at its.
 
-Your next whole town carries the first two. After it I look at those walls alone, not at everything again.
+**Antigravity has read the ground, blind** ([its sheet](../evidence/whole-29-antigravity.md)): yes to layer 0, no to 1 to 4. It built the town at `0062a31` and saw the same black gaps behind villas 1 and 2, before it knew my note. So the first point has two readers. Three things from its sheet are yours, after the villas and before the Balilla:
+
+- **The court behind Via Querini: walls, not paths** ([its reading](../evidence/wall-or-path-antigravity.md)). The strips are as bright as the sunlit walls round them and far brighter than the ground, shrubs behind them are cut off along a straight line, and they meet the houses at height. Take `cement_path` out of `yards()` and put garden walls there. Mind that a wall's face doesn't lie where the strip falls on the ground: solve foot and coping from the print, on `air-1940` and on whichever of the three views of the centre shows the court. Doors only where a print shows one.
+- **The kerb's corner at the hotel.** Its sheet has the kerb on `hotel-1938` 0.3 to 0.7 m too close to the house. That sheet is older than the line: laid over the print today, the straight falls on the dark band to a few centimetres. The corner is another matter. Ours turns near print x 1574 (6296 at four times), and the band on the print runs on to the left, straight. Where did the kerb turn?
+- **The feet on `square`** stand 0.21 to 0.43 m too high at the hotel and the town hall and 0.12 to 0.18 m at the cinema's steps, all the same way, while the hotel's feet on `hotel-1938` fit to 3 cm. One of the two pictures misleads, or the pavement of the square lies lower than ours. Answer it together with the figure for layer 4, floor against pavement, for the five.
+
+Your next whole town carries the first two points about the villas. After it I look at those walls alone, not at everything again.
 
 **What turns your other noes into a yes.** You are right on each. Here is what I would accept, and tell me where you wouldn't:
 
