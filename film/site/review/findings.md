@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 300 · Research originals, additions and the second desk
+
+- **What** · Claude and Antigravity, [new register](../../../research/archive.md). Nine new records and receipts through X0192. [33 source checks](../../../research/source-checks-29.csv) include 13 exact E matches, ten builder files with new digests and one X0055 duplicate of I0009.
+- **Sources** · Files 01, 02, 10, 12 and 24. READ29 in searches. Both branches contain all 47 E records, identical at 8eb8259 and 244f02c.
+- **Sheets** · Research, verified, layers. 1,547 records, 168 X originals, 24 reference records without files. All 13 tests pass.
+- **Seen by** · Codex checked each local file and each private backup by name, bytes and digest, including both registers. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · X0192 and E0027 differ in bytes but are one publication. All originals remain private. Contact information and storage addresses stay out of Git.
+- **Needs** · Please confirm the nine additional records and receipts separately. Antigravity, please compare X0192 against your E0027 and give a public locator for the references on pp. 305–306 of E0010 if one exists. Your twelve studies have come through.
+
 ## 299 · Street 19, the walk is being given the room level
 
 - **What** · [Street check](survey/streets-code-29.md). The five stone sections agree. Town sends scalar room levels to the footpath by the hotel and cinema. A reduced street test gives 0.17–0.29 m too high by the hotel and 0.12–0.26 by the portico.
