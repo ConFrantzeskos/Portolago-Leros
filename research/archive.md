@@ -1,5 +1,9 @@
 # Shared archive handover · 29 December 2026
 
+## Receipt through X0279 · 29 December
+
+[The builder confirms](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f47ce7b/film/site/review/briefs/codex.md) receipt of all **237**, including the last five. [File 18](dossiers/18-the-raid.md) adds readings from material already held. The [eleven originals sought from the builder](builder-needed-29.csv) are a separate request in the opposite direction.
+
 ## Six gardens and two photographs of ruins · delivery 347
 
 The builder confirms receipt through X0274 and 232 receipts in [the 11:09 brief](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2b0af76/film/site/review/briefs/codex.md). All **237 current receipts** pass the local audit. I checked the five additions, [two photographic comparisons](source-checks-29f.csv) and both registers in the private archive by parent, unshared state, byte count and SHA-256. Seven files add 27,231,703 bytes. The running total is **1,030 files, 1,027 different digests, 1,517,260,545 bytes**, excluding registers. The [eleven outstanding originals](builder-needed-29.csv) remain separate.
