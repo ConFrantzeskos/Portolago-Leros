@@ -513,6 +513,16 @@ Bundesarchiv, Bild 101I-528. Seek full frames and caption slips, including the f
 
 Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the catalogue are one witness. Hold these leads outside the damage map.
 
+**Follow-up after [the building readings](dossiers/19-damage.md).** The working English edition and its plates are in X0276. For the hospital, town hall, accumulator shop and barracks flag we now need originals, dates and plan references. Keep the four older requests for reports.
+
+| Holder or lead | Reference and certainty | What would decide it |
+|---|---|---|
+| Ufficio Storico della Marina Militare | Vol. XVI, printed pp. 274 and 332, plate reproduced at X0276 PDF 402 · P. Underlying negatives and Re's order · N | Compare the two names of the barracks in Italian and locate the flag staff. Seek the backs of the pictures at PDF 330, 331, 348 and 382 in the same group. |
+| Base medical and works records, precise custody open | Vol. XVI pp. 199, 218, 319 and 327 · P. Logs and gallery plan · N | Dates of interrupted service, work on the Gonia shelter, entrances and bed numbers. No patient registers or names. |
+| Fylakouris collection and Leros municipal works | Pitsinos 2015 p. 3 n. 13, p. 5 n. 20 and p. 12 fig. 7 · P. Earlier print and clearance account · N | First post-raid roof state, doors and removals before reconstruction. |
+| Parish and diocesan works archive, custody open | San Francesco to Agios Nikolaos, 1950 committee and 1951 repairs, X0142 · N | Earlier repair accounts, signed schedule, elevations and a view of the eastern wall before work. |
+| NARA RG 341, NAID 654710, and the photographic series | ME-C.9 card 32-0338 and ME 4022 cards 35-0629, 32-0058 · C | Retrieve the reports and the original cover for 7 October 1943 and AME 590, 598 for 30 July and 5 August 1944. Both August cards point to one report. |
+
 ## 16 · Why Leros
 
 [File 16](dossiers/16-why-leros.md). The shelf marks apply to the items named. Proposed searches for related papers carry no assumed file numbers.
@@ -550,3 +560,10 @@ Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the 
 | Ufficio Storico della Marina Militare, Marina Lero, Euro and the local MAS flotilla | Harbour and warning logs, Sangiorgio mooring plan, assistance to Intrepid and separate returns for MAS 534 and 554. Check the aircraft warning post at Sira. |
 | AIAL, Lakki symposium of 14 September 2015, papers 2 and 6 and their illustrations | Original notebook pages on either side of the quay passage, provenance of the smoke photograph and source for the September counts. Ask for the 9 October flight diary separately. |
 | ERT EOA [T16665](https://www.searchculture.gr/aggregator/edm/ert_archive/000225-T16665) and ERT [0000013975](https://archive.ert.gr/13975/) | Review 1966 and 1977 ceremonies for the later waterfront. Compare Ελευθερία 22 September 1966 p. 4 and 27 September pp. 5–6. No film copy or clearance here. |
+
+## NCO gardens · the feet of the six flats, 347
+
+| Where to look | What to ask for and why |
+|---|---|
+| AINCIS building papers and ALL plans as cited by X0183 p. 237, compare G0048 sheet 29 | A completed section or paid quantities for fill, gate stairs and walls. Start with the Type 3 front and flank. Distinguish the ground before work, the finished beds, and the path at each landing. |
+| ASDMAE AP 1931–1945 Dodecaneso b. 7 fasc. 3, compare X0033 | Check the cross-reference to the contractor's 16 August 1938 progress report in X0183 p. 235. The listed dates of the file are earlier. Precise shelf mark for this report unconfirmed. |

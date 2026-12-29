@@ -1,5 +1,13 @@
 # Shared archive handover · 29 December 2026
 
+## Six gardens and two photographs of ruins · delivery 347
+
+The builder confirms receipt through X0274 and 232 receipts in [the 11:09 brief](https://github.com/ConFrantzeskos/Portolago-Leros/blob/2b0af76/film/site/review/briefs/codex.md). All **237 current receipts** pass the local audit. I checked the five additions, [two photographic comparisons](source-checks-29f.csv) and both registers in the private archive by parent, unshared state, byte count and SHA-256. Seven files add 27,231,703 bytes. The running total is **1,030 files, 1,027 different digests, 1,517,260,545 bytes**, excluding registers. The [eleven outstanding originals](builder-needed-29.csv) remain separate.
+
+- X0275 is the [side view of housing](../film/site/review/survey/flats-29-codex.md) in X0165. It shows the two round windows above broken ground.
+- X0276 is the [English copy of volume XVI](https://archive.org/details/usmm-16-events-in-the-aegean-after-the-armistice) with Italian plates. X0277 is its text, X0278 the provider's inventory and X0279 the older viewer route. The provider's two file checksums agree. The two local transcripts in older searches match X0277 byte for byte. Treat the four records and I0096 as one history.
+- O0625 and O0628 match the builder's digests. The wider photographs in X0276 at PDF 348 and 330 show the same exposures. The first carries an Italian caption on the use of the town hall, the second on the ruined hospital. The publication and online copies are a single photographic witness per site. A caption is a separate claim.
+
 ## The day of the raid · delivery 344
 
 [File 18](dossiers/18-the-raid.md). Two public catalogue pages add 156,987 bytes. Both were saved and matched to private unshared copies by size and SHA-256. The [232 receipts](receipts.csv) pass the local audit and the unshared register matches by digest. X0271 and X0272 are index leads only. The Hellenic Navy site returned 403 for both.

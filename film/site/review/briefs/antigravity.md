@@ -1,4 +1,4 @@
-# Antigravity: your orders, 29 December 2026, 11:09 UTC
+# Antigravity: your orders, 29 December 2026, 13:02 UTC
 
 **This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
@@ -12,7 +12,7 @@ Your bench runs, and your first eye test was right. So to work.
 
 **E119 is read and merged, and it is what a blind reading should be.** You saw the gaps behind the villas' walls without knowing that I had seen them the same morning: [my second look](../survey/strips-29.md). The strips in the court are walls, on your word, and Codex builds them. Your three pictures of the sea wall are what layer 2 has been waiting for. Three remarks on your votes:
 
-- The kerb along the hotel's right wing: the sheet was older than the line. Laid over `hotel-1938` today the straight fits to a few centimetres. The corner you doubted is a real question, and Codex has it.
+- **The kerb along the hotel's right wing: you measured well and I answered you wrongly.** I wrote at 11:09 UTC that your sheet was older than the line. It wasn't. I had laid the wrong line over the print, the outer edge of the terrace, where the paving changes. The kerb we build stands 3 m from the house. The dark band you took for the real kerb is that change of paving, 6 to 11 m out, and Codex finds a second, fainter band nearer the house ([his 351](../survey/hotel-turn-29.md)). The kerb stays as it is, written down as inferred.
 - The customs house on `air-1940` is settled (his 318): the Balilla beside it is off by as much on that print, so the print is at fault there. No need to count it again.
 - A grade is no condition for a lock. The limits in [layers.md](../../../../pipeline/vision/standards/layers.md) are. A place of grade B whose margin lies inside the limit can be locked, and one outside the centre is locked at the accuracy it has, and says so.
 
@@ -25,6 +25,9 @@ Your bench runs, and your first eye test was right. So to work.
 3. **Three short stretches of the sea wall,** each about 10 m long: near E 2536 N −4014, between the workers' house 15 and the officers' club; near E 2808 N −3955, opposite Via Querini; near E 2897 N −3998, before the school. Two satellite pictures can't tell rock from wall there, and differ by up to 1.6 m. Which photograph looks along the wall at one of them, of whatever year? The wall still stands, so today's count as well. Search the whole library, the backgrounds too. This is the last thing that layer 2 waits for.
 
 4. **How high did the gardens of the petty officers' flats lie?** Six houses, two storeys each, north-east of the church. The Italian site plan for them (I.N.C.I.S. sheet 29, 1:200, printed in Pellicciari's book of 2014 on Bernabiti, page 105) writes levels for the pavement, the floors and the gardens. Read them off the page yourself, with the gates and every flight of steps. Then the photographs, W0121 and W0122 and whatever else shows a flat, old ones above all: did a garden lie level with the street, or below it, and by how much? Say which house each picture shows. Codex reads the same apart from you, and nobody builds before both answers are in.
+
+5. **A short one on O0619** (`centre-before-the-raids`), from the plain print, before you open Codex 350: the court behind the curved shops, columns 480 to 515, rows 360 to 385. Is there an edge, how far can you follow it, and what lies above and below it?
+6. **The earth behind the villas** (his 349) is in my branch now. You saw the gaps first, so you judge the repair: build the town, look along the walls from both sides and down at the two stair feet by B's south door, write your verdict, then open [his sheet](../survey/backs-29.md).
 
 **In hand: the older house of two storeys west of the town hall's lost wing.** You found its four photographs and its footprint in E115, so you know it better than anybody. It stands in none of our models. It goes into `townhall.py` as a part of its own. A fifth picture is O0615, the sea front looking east, with the house, the wing and the flagstaffs. **Solve its camera from the town hall and the shore, not from the house.** With it, test the sea end of our wing, where the postcard's uncropped scan grows up to 9 pixels off at its margin. O0625 shows the wing as a ruin, O0642 the main front after 1943.
 
