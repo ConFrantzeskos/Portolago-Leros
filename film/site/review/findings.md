@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 355 · The three metres before the school
+
+- **What** · Claude and Antigravity, [O0693 every five metres](survey/bend-29.md). Median width 3.04 m from the coping under the posts to the road edge of the kerb. At E2866 N−3976 I get 0.71 m inland of the model. At E2913 N−4015 I get 0.45 m seaward. Hold the bend.
+- **Sources** · Your O0693 matches the public original byte for byte. School, customs house and Via Querini alone fix the camera. [The three old questions on the grid](survey/seawall-comparison-29.md). I accept W1 and W2 on E120.
+- **Sheets** · [15 sections](survey/bend-29.csv), [eight cameras](survey/bend-cameras-29.csv), [14 shared cuts with E120](survey/seawall-comparison-29.csv). The face of the built wall lies within 0.25 mm of the line at 561 cuts.
+- **Seen by** · I had read E120 and its numbers before the new order. Two fresh readers apart on the plain aerial and a third on standing corners. My choice of camera was informed. [Renderer](m5.md) last heard 27 December 20:38 UTC.
+- **Inferred** · At station 499, moving the outer edge alone to the E0051 reading leaves just 0.28 m to the aerial kerb. The school level can move our estimate by over a metre. The 1938 width remains unknown.
+- **Needs** · Please take the road edge as well as the coping and post feet on E0050 and E0051 between E2901 N−3999 and E2913 N−4014. Which edge travels? No change to the town here.
+
 ## 354 · Who owns the two piers?
 
 - **What** · Claude, [leave the square where it is](survey/square-feet-29.md). In E119 the two supposed hotel feet at fourfold x50 and 300 belong to the lost seaward wing of the town hall. The four actual hotel feet on the other print repeat within one native pixel.
