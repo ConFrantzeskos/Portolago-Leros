@@ -102,11 +102,11 @@ REV100,Q18,The direction of the damage to Olga differs in a single bilingual edi
 REV101,Q18,The exact minute of Olga’s loss remains open.,found,?,can't tell,OBS265 OBS266,OBS267,Clock and sinking,"Find the signal register, attachments to the report and any distinct timing for the roll."
 REV102,Q18,The miller supplies a civilian view of the aftermath.,checked,?,fair,OBS269,,Quay,Seek the notebook page with the previous and next dates.
 REV103,Q18,The first air report and the naval update came from separate commands in a single staff diary.,checked,?,firm,OBS272 OBS273 OBS274,,Shore and ships,Retrieve the incoming reports and their times of receipt.
-REV104,Q18,The second raid and abandonment are distinct from the overnight capsize.,checked,?,firm,OBS275 OBS276 OBS278,,Evening cut,Match the 27 September entry to the British damage report and loss return.
-REV105,Q18,The hour of the afternoon attack differs in the later Greek history and the British record.,found,?,can't tell,OBS275,OBS276 OBS277,Time cards,Check the original action account and its zone.
-REV106,Q18,The smoke composition used in two talks and a book supplies one photograph.,checked,?,fair,OBS281 OBS282 OBS283,,Archive credits,Trace earlier print and full margins.
-REV107,Q18,The MAS in the photograph cannot yet be equated with the vessel named as hit.,found,?,can't tell,OBS270,OBS280,Small craft,"Compare local flotilla logs, hull markings and exposure date."
-REV108,Q18,The number of aircraft per pass and the units remain open.,found,?,can't tell,OBS257 OBS284,OBS285 OBS286 OBS287 OBS288,Formation,Get unit returns and photograph times. Keep aircraft seen separate from aircraft despatched.
+REV104,Q18,The dated British sequence favours a capsize on the 27th. The rescue narrative places it earlier.,found,?,fair,OBS275 OBS276 OBS278,OBS351,Evening cut,Match the 27 September entry to the British damage report and loss return.
+REV105,Q18,Three afternoon times are reported. No common clock established.,found,?,can't tell,OBS275,OBS276 OBS277 OBS351,Time cards,Check the original action account and its zone.
+REV106,Q18,The rail and smoke view across the five reproductions supplies one photograph.,checked,?,fair,OBS281 OBS282 OBS283 OBS348 OBS349,,Archive credits,Trace earlier print and full margins.
+REV107,Q18,Prefer MAS 534 for the reported loss. The boat in the picture remains unidentified.,found,?,can't tell,OBS270 OBS345 OBS347,OBS280 OBS346,Small craft,"Compare local flotilla logs, hull markings and exposure date."
+REV108,Q18,The number of aircraft per pass and the units remain open.,found,?,can't tell,OBS257 OBS284,OBS285 OBS286 OBS287 OBS288 OBS350 OBS357 OBS358 OBS359,Formation,Get unit returns and photograph times. Keep aircraft seen separate from aircraft despatched.
 REV109,Q18,The later flight diary and unit strength cannot assign a pilot to 26 September.,checked,?,firm,OBS289 OBS290 OBS291,,Aircraft appearance,Ask for original September aircrew and mission records.
 REV110,Q18,The flying boat account belongs to a separate night.,checked,?,fair,OBS293,,Night flight,Find the diary and the launch or arrival record.
 REV111,Q18,The two Greek catalogue entries can guide searches for later waterfront images.,found,?,fair,OBS297 OBS298,,Postwar film,"Obtain viewing access and verify setting, camera angle and frame sequence before use."
@@ -128,3 +128,9 @@ REV126,Q19,The August cards identify one report. Earlier October cover must be r
 REV127,Q19,The mountain series cannot locate the Porto Lago catalogue entry.,found,?,fair,OBS340 OBS341 OBS342,,No plot,"Obtain the original sequence, captions and the five separate frames."
 REV128,Q19,The circular upper part of the town hall can be followed into the view dated 1950.,checked,?,fair,OBS301 OBS343,,Aftermath,Obtain a second view of the seaward end in the same year.
 REV129,Q19,The club location is plausible. The damage date claimed from the composite remains open.,found,?,weak,OBS344,,Club,"Obtain the original sequence, a reel identifier and an independent repair or clearance record."
+REV130,Q18,The interrupted listener and the continuing receiver are compatible.,checked,?,fair,OBS258 OBS355,,Sound,Seek the unabridged testimony and distinguish editorial text.
+REV131,Q18,A later wreck in two parts leaves the precise break disputed.,found,?,can't tell,OBS268 OBS356,,Hull,Check the original diver interview and measured wreck plan.
+REV132,Q18,The two reconnaissance seaplane losses belong to the 27th in this account.,checked,?,fair,OBS353,,Air base,Check the squadron returns for both dates.
+REV133,Q18,One tabular tradition may underlie both identical series of 34 pairs.,checked,?,fair,OBS357 OBS358,OBS359,Raids,Find the original daily return and check the three October differences.
+REV134,Q18,The dispatch of the 28th may preserve entries for the attacks.,found,?,fair,OBS354,,Archive,Check both terminal dates and any separate enclosures.
+REV135,Q18,"Dispersal and departure indicate a sequence for Euro, with the precise berth open.",found,?,fair,OBS352 OBS254,,Berth,Check the movement and harbour registers.

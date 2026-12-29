@@ -1,0 +1,48 @@
+id,building,x,y,E,N,Z,sheet_x,sheet_y,local_z,reading_px,match,use,feature
+C1,customs,772,571.5,2882.5879,-3948.3941,9.36,22.335,-0.085,8,1,firm,candidate,near coping corner over junction of two fronts
+C2,customs,918,545,2886.5063,-3931.8827,9.36,22.335,16.885,8,1.5,firm,candidate,right end of east coping
+C3,customs,673.5,553.5,2867.0981,-3944.7182,9.36,6.415,-0.085,8,1.5,fair,candidate,left end of south coping above loggia junction
+C4,customs,773,592,2882.5248,-3948.2918,7.56,22.25,0,6.2,1.5,fair,candidate,upper edge of pale band at near corner
+C5,customs,774,610,2882.5248,-3948.2918,5.96,22.25,0,4.6,1.5,fair,check,lower edge of pale band at near corner
+CE1,customs,802,595,2883.2175,-3945.3728,6.76,22.25,3,5.4,1.5,fair,check,east upper aperture centre 1
+CE2,customs,850,587,2884.4736,-3940.0798,6.76,22.25,8.44,5.4,1.5,fair,candidate,east upper aperture centre 2
+CE3,customs,895,577.5,2885.732,-3934.7771,6.76,22.25,13.89,5.4,1.5,fair,candidate,east upper aperture centre 3
+CS1,customs,690,583,2869.6815,-3945.2439,6.76,9.05,0,5.4,1.5,fair,check,south upper aperture centre 1; width altered
+CS2,customs,710,587,2872.5032,-3945.9135,6.76,11.95,0,5.4,1.5,fair,check,south upper aperture centre 2; width altered
+CS3,customs,729,591.5,2875.568,-3946.6408,6.76,15.1,0,5.4,1.5,fair,check,south upper aperture centre 3; width altered
+S1,school,967,690,2917.992,-3977.0721,11.3,50.08,4.72,10,1,firm,candidate,left lower coping corner behind portico
+S2,school,1092,702,2926.0323,-3979.1321,12.3,50.08,13.02,11,1.5,weak,exclude,left end of raised coping; station uncertain
+S3,school,1208,730,2931.0309,-3980.4127,12.3,50.08,18.18,11,1,firm,candidate,raised coping at right side of portico
+S4,school,1206.5,754,2931.0309,-3980.4127,11.3,50.08,18.18,10,1,firm,check,lower coping at right side of portico
+S5,school,1286.5,695.5,2932.6069,-3974.2614,12.3,43.73,18.18,11,1,firm,candidate,reentrant coping top behind tower
+S6,school,1705.5,785,2948.7844,-3978.406,12.3,43.73,34.88,11,1.5,firm,candidate,right corner of long wing coping
+S7,school,1294,766,2935.1687,-3979.976,11.3,48.63,22.08,10,1,firm,candidate,projection over small window at terrace
+S8,school,1219,748,2931.3908,-3979.0081,11.3,48.63,18.18,10,2,fair,check,inside corner of coping by downpipe above terrace door
+S9,school,1400,602,2929.8949,-3930.6127,7.6,2.12,4.72,6.3,1.5,fair,check,far classroom range left coping corner; modern flat roof
+S10,school,1476.5,613,2937.9928,-3932.7699,7.6,2.2,13.1,6.3,2,weak,exclude,far classroom range right coping return near modern addition
+SW1,school,1420,787,2939.2333,-3975.8765,9.5,43.65,25,8.2,1.5,fair,candidate,long window jamb 1
+SW2,school,1574,826,2945.4331,-3977.4648,9.5,43.65,31.4,8.2,1.5,fair,candidate,long window jamb 2
+SW3,school,1568.5,854.5,2945.4331,-3977.4648,8.3,43.65,31.4,7,1.5,fair,check,long window jamb 3
+SW4,school,1416,815,2939.2333,-3975.8765,8.3,43.65,25,7,1.5,fair,check,long window jamb 4
+SD1,school,1613.5,850,2946.644,-3977.7751,9.1,43.65,32.65,7.8,1.5,fair,check,boarded terrace door 1
+SD2,school,1639.5,856,2947.5158,-3977.9984,9.1,43.65,33.55,7.8,1.5,fair,check,boarded terrace door 2
+SD3,school,1629,907.5,2947.5158,-3977.9984,6.8,43.65,33.55,5.5,1.5,fair,check,boarded terrace door 3
+SD4,school,1604,901,2946.644,-3977.7751,6.8,43.65,32.65,5.5,1.5,fair,check,boarded terrace door 4
+SP1,school,928,747,2917.3696,-3979.8238,9.25,52.9,4.8,7.95,2.5,fair,check,portico outer spring or valley 1
+SP2,school,971,750,2920.208,-3980.5509,9.25,52.9,7.73,7.95,2.5,fair,candidate,portico outer spring or valley 2
+SP3,school,1012,763,2922.6104,-3981.1664,9.25,52.9,10.21,7.95,2.5,fair,check,portico outer spring or valley 3
+SP4,school,1056,777,2925.0128,-3981.7819,9.25,52.9,12.69,7.95,2.5,fair,check,portico outer spring or valley 4
+SP5,school,1102.5,791,2927.4152,-3982.3974,9.25,52.9,15.17,7.95,2.5,fair,candidate,portico outer spring or valley 5
+SP6,school,1158,824,2930.2535,-3983.1246,9.25,52.9,18.1,7.95,2.5,fair,check,portico outer spring or valley 6
+SO1,school,1113,1055,2933.3771,-3993.6234,5.3,62.2951,23.7315,4,2.5,fair,check,ring window central axis at -19 degrees inferred
+SO2,school,1266.5,1136.5,2938.644,-3994.9728,5.3,62.2951,29.1685,4,2.5,fair,check,ring window central axis at 19 degrees inferred
+SO3,school,1466.5,1141.5,2943.9389,-3992.4891,5.3,58.575,33.6813,4,2.5,fair,check,ring window central axis at 60 degrees inferred
+Q1,querini,464,506,2822.3,-3934.98,9.95,,,8.55,3,fair,candidate,joint above shop roofs
+Q2,querini,718,499,2848.22,-3918.31,9.95,,,8.55,3,fair,candidate,east end of curve
+QW1,querini,477,534,2825.105,-3935.1615,6.965,,,5.565,3,fair,check,centre at upper band 31.55
+QW2,querini,510,538,2830.2202,-3935.1777,6.965,,,5.565,3,fair,check,centre at upper band 26.425
+QW3,querini,550,538,2835.282,-3933.9394,6.965,,,5.565,3,fair,check,centre at upper band 21.2
+QW4,querini,579,537,2838.8329,-3932.1666,6.965,,,5.565,3,fair,candidate,centre at upper band 17.225
+QW5,querini,611,536,2841.8501,-3929.8654,6.965,,,5.565,3,fair,check,centre at upper band 13.425
+QW6,querini,658,535,2845.2223,-3925.8601,6.965,,,5.565,3,fair,check,centre at upper band 8.175
+QW7,querini,701,529,2847.4924,-3921.0871,6.965,,,5.565,3,fair,check,centre at upper band 2.875
