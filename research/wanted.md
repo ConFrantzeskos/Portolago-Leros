@@ -443,3 +443,15 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | Aikaterini Laskaridis Foundation, TSAG | TSAG-0438 to 0445, particularly 0439 and 0441. Seek the mount, versos, original negative field and neighbouring album leaves. SearchCulture IDs 39440–42 and 39463–67 are discontinuous. Keep TSAG-0316 separate. | P, references at O0245–53. No negative number established |
 | Source credits in X0003, pp. 61 and 223 | Locate the issue and plate in *Notiziario dei reduci* for the waterfront and the hill view. For the other two prints on p. 223 look for the collection’s original backs, especially the shorter *Una via* legend. Compare the longer issue C0053 and O0636. | P, issue and current keeper unknown |
 | Garioni, Piacenza | Seek the 1932 illustrated trade catalogue, 64 pages per X0233, and later order books or proofs for Dimitriadi 45016 or 45018 and Fiorillo 159. Ask for both sides of a second copy. | N for surviving ledgers, bookseller listing for catalogue only |
+
+## Film elements and logs · 29 December
+
+[File 06](dossiers/06-film.md). For each, seek the reel, source clock, perforation or frame rate, shot changes and any splices. No approach made.
+
+| Where | Item and decision |
+|---|---|
+| Archivio Luce | IL3000083746, MDVD001. Compare 03:52 with the 02:30 AIAL extract and the clock on W0149. Seek the uncut construction sequence. |
+| Luce, Archivio di Stato di Roma | Rushes of issues 344, 354, 355, 357 and 358, May 1929. Presidenza del Consiglio dei Ministri, 1928–30, 4.8.7002. Compare Messaggero di Rodi, 22 and 23 May. The five named items in X0240–44 point elsewhere. |
+| AKH 766 | Compare the 8 mm reel with Vimeo 184349073, including the head and tail and running order. Verify which quay, village and roll call. Preserve the distinction between an absent ship and a visible transfer. |
+| Imperial War Museums and possible US copy | GWY 193 reel 2 VII and GWY 194 VII, possible parallel 44360. Check against Vimeo 1070757574 before matching aircraft or naming the small harbour. |
+| Π.Ε.ΛΕΡΙΩΝ and AIAL | ΛΕΡΟΣ 1964, Vimeo 807713765. Seek production sheets and any insert dates. Identify the former Casa del Balilla by two visible features and a neighbour. Check ΕΡΤ television listings and military film catalogues separately. |

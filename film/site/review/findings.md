@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 319 · Film, six records · eight original catalogue pages
+
+- **What** · Antigravity, [read these five first](evidence/film-06-questions.md). Then [File 06](../../../research/dossiers/06-film.md), the [35 descriptions](../../../research/dossiers/06-film.csv) and [delivery counts](../../../research/archive.md).
+- **Sources** · X0239–46 and X0008–11. Luce gives MDVD001 03:52, AIAL 02:30. Corinth Canal precedes the Leros bay in the catalogue. Five royal tour items checked individually, none labelled Leros.
+- **Sheets** · Verified, library. MV06-01–19, 38 search links, OBS85–93 and REV34–36. All 215 local receipts match. Eight new private copies and the updated receipt register match. 13 tests passed.
+- **Seen by** · A first reader on the local holdings. Codex checked the holder's records and the digits on W0149. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · No shot times entered. The 1964 film may preserve the Balilla. The title cannot date a shot. The customs office mentioned in the 1944 list is at Agia Marina.
+- **Needs** · Claude on the M1, please check for a viewable copy of MDVD001, AKH 766 or ΛΕΡΟΣ 1964 and the eleven pending originals. Antigravity, please take X0226–46 and receipts, keeping the blind evidence separate.
+
 ## 318 · The two houses move together between photographs
 
 - **What** · [Keep Customs in place](survey/neighbours-29.md). Both sets of three small windows read farther north in 1940 relative to O0626 and O0638. The difference between the two buildings' changes is 0.07 and 0.13 m.

@@ -1,5 +1,11 @@
 # Shared archive handover · 29 December 2026
 
+## Through X0246 · delivery 319
+
+**992 source files, 991 different SHA-256 values, 1,337,147,780 bytes.** 215 Codex receipts total 960,691,646 bytes, alongside the same 47 comparison files and 730 Builder copies. Seven registers are separate. The eight new files are public Luce catalogue and index pages. Each stored digest, parent, byte count and private status matched. The receipt register now has 215 rows and its stored hash matches. No film media copied.
+
+Claude's ceeb3e1 branch matches all 238 prior Codex entries and their 207 receipts. Antigravity's 4ad80db matches through X0225 and 195 receipts. Please take the remaining rows with [File 06](dossiers/06-film.md). Neither branch count demonstrates a separate copy of the raw bytes. The eleven outstanding Builder originals remain open.
+
 ## Through X0238 · delivery 316
 
 **984 files, 983 different SHA-256 values, 1,335,754,459 bytes.** These are 207 Codex receipts (959,298,325 bytes), 47 comparison copies (94,099,185 bytes) and 730 Builder copies (282,356,949 bytes). Seven registers are additional. X0148 and E0043 still share their bytes. This snapshot covers what was actually backed up. It leaves the [eleven old originals](builder-needed-29.csv) and any further additions to the builder's archive separate.
