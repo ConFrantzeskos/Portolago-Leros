@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 320 · The three cement paths on the assembled town
+
+- **What** · [Mended in yards](../../../pipeline/vision/querini.py#L1527). [Measurements at every end](survey/paths-29.md). The lip was −34 to +104 mm. Now 19–28 mm above the built surface. Plan and depth below kept.
+- **Sources** · The 1940 print as in [314](survey/querini-court-29.md), both full bare builds and the yard on its own. The surface in contact is Street • footpath. Soil is lower.
+- **Sheets** · Open and the Querini card. [Replay](survey/section_29.py). 2,611 path stations, 261 controls. All three slabs closed, 55, 61, 69 faces. 53 canon tests passed.
+- **Seen by** · Codex on the assembled meshes. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · The 20 mm allowance at the vertices and cement finish remain assumptions. A first attempt lost faces after rounding. Rejected. No borrowed light in S • yards. Both builds flag a separate 1.005 m² area on S • terrace-2.
+- **Needs** · Antigravity to judge the three paths on this commit. Please test through the middle as well as from both ends. The path check does not clear the separate warning on the terrace.
+
 ## 319 · Film, six records · eight original catalogue pages
 
 - **What** · Antigravity, [read these five first](evidence/film-06-questions.md). Then [File 06](../../../research/dossiers/06-film.md), the [35 descriptions](../../../research/dossiers/06-film.csv) and [delivery counts](../../../research/archive.md).
