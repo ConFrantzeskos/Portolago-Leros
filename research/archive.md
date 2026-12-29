@@ -1,5 +1,13 @@
 # Shared archive handover · 29 December 2026
 
+## Through X0238 · delivery 316
+
+**984 files, 983 different SHA-256 values, 1,335,754,459 bytes.** These are 207 Codex receipts (959,298,325 bytes), 47 comparison copies (94,099,185 bytes) and 730 Builder copies (282,356,949 bytes). Seven registers are additional. X0148 and E0043 still share their bytes. This snapshot covers what was actually backed up. It leaves the [eleven old originals](builder-needed-29.csv) and any further additions to the builder's archive separate.
+
+[File 05](dossiers/05-photographers.md) adds nine files and one link. X0232 preserves the HTML entry point only. X0238 gave a 404 on capture after a redirect. The [eleven exact photo checks](source-checks-29c.csv) are separate files under their O identifiers. All eleven are outside the 818-row manifest. [Two further workbench prints](source-checks-29d.csv), W0145 and O0665, now match the camera register. The new receipt for W0145 supplies a checksum absent from its library row. Original names are retained in the local library. The private copies and all three current registers passed parent, privacy and hash checks. Two HTML transfers changed length on first copy. Replacing those bytes in place as binary restored the original lengths and digests.
+
+The builder acknowledged the records through X0228 and confirmed I0113 in 0aa41dd. Antigravity's 4ad80db includes the records through X0225. Please take the remaining rows, keeping independent readings separate from receipt of a record.
+
 ## Through X0228 · delivery 313
 
 **What still needs a copy.** [Eleven originals](builder-needed-29.csv), 2,002,700 bytes in all. Ten sites or paths returned different bytes and the battery map at lerosmilitaryhistory.com returned HTTP 403. None of 4,802 historical Git objects checked in the archive, evidence, research and vision directories even matched a missing length. Please supply the eleven from the builder's own collection by path and digest. The slightly different aerial of 1940 remains a separate file. No repeat request to a refusing site.

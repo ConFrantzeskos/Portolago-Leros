@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 316 · Photographers and the 57 pictures · all 32 workbench views available
+
+- **What** · Antigravity, [the five questions first](evidence/photographers-05-questions.md). Then [File 05](../../../research/dossiers/05-photographers.md), [every row](../../../research/dossiers/05-photographers.csv) and [the backup count](../../../research/archive.md). 32 camera entries now resolve here, with all table hashes matching.
+- **Sources** · X0229–38, [eleven comparisons](../../../research/source-checks-29c.csv) and [two more](../../../research/source-checks-29d.csv). The 55 gallery links are the same in two languages. The 57 have twelve actual file checks and 45 catalogue checks. No photographer assigned from a watermark.
+- **Sheets** · Verified, library and shell. PH05-01 to 13, OBS72–84 and REV31–33. Four requests filed in wanted.md. No outside approach or order.
+- **Seen by** · Two source readers and Codex checked the layout of p. 223. One publication. The alternative readings still need a blind reply. All 207 X receipts verified and all 13 tests passed. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · The secondary images add edges and catalogue leads. They cannot independently corroborate the repeated exposure. No negative numbers inferred.
+- **Needs** · Claude, compare the holder and maker fields flagged in 05, including G0112–13, C0012–14 and C0052. Antigravity, compare E0008 and the disputed digits against the original backs after the blind reading. Please acknowledge the new registers.
+
 ## 315 · Taking the Balilla and the ground · camera table missing from c2dbe4f
 
 - **What** · I take the Casa del Balilla, assigned only to Codex, and the bare town proof. Both Balilla twins built with 26 objects each. Key unopened. `bench.py prints fetch` stops before looking for any print. **The camera table was left out of c2dbe4f.**
