@@ -136,6 +136,39 @@ def bend(p, step=1.2, closed=True):
     return out + ([] if closed else [p[-1]])
 
 
+def villa_axes(key, q):
+    """Hold the axis halfway between the two garden walls on sheet 28.
+    Rejoin the map beyond their ends. The houses and their floors stay put."""
+    if key not in (569134401, 303513052):
+        return q
+    pts = list(q.coords)
+    # Replace the common junction, regardless of how many bends precede it.
+    j = min(range(len(pts)), key=lambda n: hypot(pts[n][0] - 2665.88, pts[n][1] + 3770.09))
+    if hypot(pts[j][0] - 2665.88, pts[j][1] + 3770.09) > 0.1:
+        raise ValueError("Street map changed at the villa crossing")
+    junction = (2665.80, -3771.49)
+    if key == 569134401:
+        # A and B at N−3745, B1 further down. Return to the present axis below B1.
+        pts[j:j+1] = [(2659.04, -3745.0), junction]
+    if key == 303513052:
+        # At E2688 the old line fell 1.12 m north of the middle of B and B1.
+        # The western arm already follows A. Reach the new line in the junction.
+        pts[j:j+1] = [(2652.0, -3772.77), junction, (2704.0, -3764.17)]
+    return LineString(pts)
+
+
+def carriage(key, w, q):
+    """The avenue has about 3 m of footpath each side at the villas.
+    Keep its 16 m reservation from the streets plan, easing back to the
+    usual sections at the next junction. The side street has about 2 m."""
+    if key != 569134401:
+        return q.buffer((w - 4.2) / 2, cap_style=2, join_style=1)
+    from shapely.ops import substring
+    at = q.project(Point(2680.61, -3830.91))
+    return substring(q, 0, at).buffer((w - 6) / 2, cap_style=2, join_style=1).union(
+        substring(q, at - 0.1, q.length).buffer((w - 4.2) / 2, cap_style=2, join_style=1))
+
+
 def lines(window):
     """The street centrelines that cross the window, with their widths."""
     out = []
@@ -143,7 +176,7 @@ def lines(window):
         w = WIDTH.get(f["properties"]["osm_way"])
         if w:
             q = MOVED.get(f["properties"]["osm_way"]) or [(e + SHIFT[0], n + SHIFT[1]) for e, n in (utm(*p[:2]) for p in f["geometry"]["coordinates"])]
-            q = LineString(q).simplify(0.3)
+            q = villa_axes(f["properties"]["osm_way"], LineString(q).simplify(0.3))
             if q.intersects(window):
                 out.append((f["properties"]["osm_way"], w, q))
     out.append((0, 9, LineString([(2524.0, -3996.0), (2536.0, -3991.5), (2553.0, -3981.0), (2572.0, -3968.0), (2592.0, -3957.5)])))   # the shore road, where today's map breaks off
@@ -298,13 +331,14 @@ class Network:
     keep     ground that no street may cross: buildings and walled plots
     quay     the sea wall and its footpath, which are built apart
     shore    the strip of carriageway that runs beside them
+    outer_walks   the two walks across the ends of the officers’ plots, INCIS 28
     courts   cement between a building and the footpath, so that no wedge of earth is left at its door"""
 
-    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=(), courts=Polygon()):
+    def __init__(self, window, keep=Polygon(), blocks=Polygon(), quay=Polygon(), shore=Polygon(), aprons=(), courts=Polygon(), outer_walks=Polygon()):
         self.blocks, self.aprons = blocks, list(aprons)     # aprons: (width, middle line) of the quay road and of open cement: their joints are laid out first, and the streets run up to them
         streets = lines(window)
         # A round-headed footpath 2 m wide on each side of every street, and corners eased to a 4 m radius.
-        road = unary_union([q.buffer((w - 4.2) / 2, cap_style=2, join_style=1) for _, w, q in streets])
+        road = unary_union([carriage(k, w, q) for k, w, q in streets])
         ease = lambda s, r: s.buffer(r, join_style=1).buffer(-r, join_style=1)
         road = ease(road, 4.0)
         whole = ease(unary_union([q.buffer(w / 2, cap_style=2, join_style=1) for _, w, q in streets]), 2.0)
@@ -317,7 +351,7 @@ class Network:
         isles, verge = unary_union(self.islands), unary_union([fore, *verge[1:]])
         kerbs = runs()
         # A measured kerb holds back the open ground altogether, and a street of the map for the first two metres behind it.
-        held = unary_union([isles, fore, unary_union([q.buffer(2.0, cap_style=2, join_style=1) for q in kerbs]).intersection(verge)])
+        held = unary_union([outer_walks, isles, fore, unary_union([q.buffer(2.0, cap_style=2, join_style=1) for q in kerbs]).intersection(verge)])
         hub = hub.difference(verge).difference(isles)
         # Between a measured kerb and a street of the map there may be a gap of a stride or two: that is road.
         road = ease(unary_union([road, hub, held]).buffer(-0.4), 2.5).buffer(0.4).difference(held)
@@ -346,7 +380,7 @@ class Network:
             broad = broad.difference(ground).union(self.road.buffer(wide, join_style=1).intersection(ground)).union(self.road)
         self.gutter = unary_union([ground.boundary.buffer(g).intersection(self.road) if not ends else self.road.boundary.intersection(ground).buffer(g, cap_style=2).intersection(self.road) for ground, ends, _, _, g in self.low])
         self.kerb = broad.difference(self.road)
-        self.walk = unary_union([whole, band, fore, courts]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(broad).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
+        self.walk = unary_union([whole, band, fore, courts, outer_walks]).union(hub.buffer(3.6, join_style=1)).intersection(window).difference(broad).difference(blocks).difference(quay).difference(keep.buffer(-0.3))
         self.walk = MultiPolygon([q for q in polygons(self.walk.buffer(-0.15).buffer(0.15)) if q.area > 3])
         self.kerb = self.kerb.difference(keep).difference(quay).difference(blocks)
         self.streets, self.window, self.keep, self.quay = streets, window, keep, quay

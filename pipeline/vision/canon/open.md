@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 29 December, 07:57 UTC | 1, 3 | [Walks at 337](../../../film/site/review/survey/verges-29.md). Both strips at B1 covered. Of 58 cuts one still has a 40 mm drop at E2880.08 N−3841.37. | Codex 337 | Grade under 1 in 3 on these cuts, inferred. The two kerbs together elude the air views. Widths provisional. |
 | 29 December, 07:44 UTC | 1, 3, 5 | [Sheet 28 read again](../../../film/site/review/survey/sheet-28-builder.md): two gates at A1's corner, seven small flights beside the retaining walls that the model lacks, footpaths of 3 m on the avenue against our 1.9. | The builder | With Codex. Antigravity to read the sheet blind. |
 | 29 December, 07:40 UTC | 1, 3 | [Seven gates](../../../film/site/review/survey/gardens-29.md). The threshold jumps have gone. Shading triangles still show beside A1's bottom landing. Two possible openings in A1’s arc. A's 3.30 corner and disputed side mark need checking. | Codex 336 | Hold. Next, the ground and strips behind the footpath. Please judge from sheet 28 first. |
 | 29 December, 07:27 UTC | 1, 3 | [Behind the footpath](../../../film/site/review/survey/strips-29.md): bare strips and steps of 0.3 to 0.6 m by the walls of villas 2 and 4, and on empty plots, now that the street has its true height. | The builder, on the whole bare town with 329 and 330 | With Codex, together with the villas' gardens and gates. |
