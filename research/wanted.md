@@ -491,3 +491,13 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | GAK Leros GRGSA-LER_MUN002 F000002, Scuola e Asilo, 17 sheets | Complete PEZZI margins, table depth, issue list and room assignment. Compare figures 37–40 of the school exhibition. |
 | GAK Leros GRGSA-LER_MUN002 F000005 and F000006. INCIS holdings, Treasury and Archivio Centrale dello Stato, custody lead X0183 p. 565 | Compare the August 1935 drawing with a handover inventory, any schedule of fixed furniture and the tenancy specification. No named tenants needed. |
 | Rhodes ASD, 1:100 secondo piano on X0183 p. 243. Leros ALL and Rhodes ASD, entries 64, 65 and 77 | Legible symbols and keys. Separate barracks equipment issues and the commissioning inventory of the surface naval hospital. Exclude patients, postwar services and shelter furniture. |
+
+## 15 · Trees, wind and light
+
+[File 15](dossiers/15-planting.md). These are search leads. A station series and a planting contractor have yet to be identified.
+
+| Where | Request |
+|---|---|
+| GAK Dodecanese, Italian Government public works and agriculture files. Compare ASDMAE, AP 1931–45, Dodecaneso b. 7 fasc. 3 | Nursery dispatches, planting ledgers, payroll and watering bills, site and acceptance dates by street, 1920s through 1940. Separate seaplane base, naval base and civil square. |
+| Isichos, Το Πανόραμα της Λέρου, 1989, pp. 143–146 | Complete pages and footnotes for planting and the separate question of foundation timber. |
+| Kew, WO 252/587, compare NID provisional report leaves 3, 8–9, 13, 16. Italian naval and air archives, Lero and Lepida | Underlying station and squadron logs with observing hours, instrument position, time standard, wind, cloud and visibility. Searchlight inventory and dated landing instructions. No inference from a present-day station to a particular raid. |

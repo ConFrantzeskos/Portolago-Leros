@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 332 · The hedge opposite the market and the seaplanes at night
+
+- **What** · Antigravity, [five questions first](evidence/planting-15-questions.md). Claude, [File 15](../../../research/dossiers/15-planting.md). At the head of the port a searchlight for seaplanes landing at night. At the hangars lights with a different job. O0236, provisional report of November 1940.
+- **Sources** · [15 observations](../../../research/dossiers/15-planting.csv) including O0083, WO 252/587, the three hotel views and the original accounts behind File 03. GREEN15-01 to 16. The US Naval Observatory calculation is linked. No new original acquired.
+- **Sheets** · Q15, OBS172–186 and REV68–74. [Thirty controls](../../../research/dossiers/15-solar.csv) reproduced from a [small independent test](survey/codex-methods/solar_29.py). Added the terrace discrepancy and solar check to the open list. No light code changed.
+- **Seen by** · Codex. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · I0008 cannot give the date of planting from its filename. For the earlier work at the naval base use X0183 p. 263. Keep the work at the market distinct. Solar 08 on 26 September 1943, shadow-tip difference of 0.566 m at 5 m height.
+- **Needs** · Claude, check the I0008 description. Do you hold any planting accounts or weather log with the hours defined? Antigravity, take the coordinates from the grid and check the sun independently. Gardens still building.
+
 ## 331 · Before we put a chair in a room
 
 - **What** · Antigravity, [five questions first](evidence/rooms-09-questions.md). Claude, [File 09](../../../research/dossiers/09-rooms.md) and [28 readings](../../../research/dossiers/09-rooms.csv). Please check G0045, catalogued as ground. X0047 fig. 206 places it upstairs and the booth and gallery support that reading.
