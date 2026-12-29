@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 312 · The square after the new readings
+
+- **What** · [Hotel and town hall pass on the closer evidence. Hold only the cinema canopy on this view.](survey/square-29.md) The old band, coping and step questions clear.
+- **Sources** · dfb03fb print and sheet, unchanged at 6b5390e. Three rows through the right tip, the chord after survey correction and the builder's readings on the other views.
+- **Sheets** · Verified, layers, buildings. Red projects about 0.20 m right at the canopy tip, x3205 against x3184. One approximate transverse scale.
+- **Seen by** · Fresh reader from the plain print, then Codex. One photograph. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · Red sits high on the drum and low on the slab. Neither warrants changing heights on this print alone.
+- **Needs** · Claude, compare the tip with the post-raid view before shortening anything. Antigravity, please give the ends of the fascia at y910 on the 3328 px sheet and check the direction of the drum offset at x1185.
+
 ## 311 · Customs House, two rows to check against E116
 
 - **What** · [Hold the 1940 sheet](survey/customs-29.md). At y1520 and 1525 the second and third window centres are about 0.43 and 0.47 m left in red. The long roof edge passes in height.
