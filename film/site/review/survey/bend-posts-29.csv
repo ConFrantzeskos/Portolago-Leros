@@ -1,0 +1,37 @@
+id,type,base_x,base_y,base_status,base_error_px,toe_x,toe_y,toe_status,coping_x,coping_y,coping_status,coping_error_px,kerb_x,kerb_y,kerb_status,kerb_error_px,note
+B01,bollard,77,1424,inferred,4,73,1432,seen,52,1436,seen,2,181,1424,seen,1,Large oblique footprint
+R01,rail,151,1340,seen,2,,,na,140,1340,seen,2,250,1340,seen,1,Foot and shadow meet in rust
+B02,bollard,210,1272,inferred,3,207,1279,seen,191,1283,seen,2,302,1272,seen,1,Rail passes across left edge
+R02,rail,259,1212,seen,2,,,na,247,1212,weak,3,346,1212,seen,1,Rust fades into edge
+B03,bollard,299,1158,inferred,3,297,1163,weak,283,1165,seen,2,381,1158,seen,1,Rust below foot
+R03,rail,332,1112,seen,2,,,na,324,1112,seen,2,410,1112,seen,1,Dark support and shadow
+B04,bollard,358,1071,inferred,3,357,1074,seen,345,1078,seen,2,432,1071,seen,1,Light paving below foot
+R04,rail,378,1033,seen,2,,,na,371,1033,seen,2,451,1033,seen,1,Shadow forks to right
+B05,bollard,395,1001,inferred,2,394,1004,seen,385,1007,seen,2,464,1001,seen,1,Rust at foot
+R05,rail,406,971,seen,2,,,na,401,971,seen,2,474,971,seen,1,Lamppost farther right
+B06,bollard,415,945,inferred,2,415,947,seen,410,949,weak,2,479,945,seen,1,Rail against rocks
+R06,rail,421,920,seen,2,,,na,415,920,weak,2,481,920,seen,1,Rust and lamp shadow nearby
+B07,bollard,424,900,inferred,3,424,902,weak,418,907,seen,2,482,900,seen,1,Lamp globes overlap right side
+R07,rail,425,880,seen,2,,,na,416,880,weak,3,482,880,seen,1,Uneven material beside narrow projecting slab
+B08,bollard,425,862,inferred,2,425,864,seen,419,866,seen,2,479,862,seen,1,Projection meets edge behind bollard
+R08,rail,423,845,weak,2,,,na,417,845,weak,3,478,845,seen,1,Crossing shadow and post blend
+B09,bollard,420,830,inferred,2,420,832,weak,415,835,weak,2,475,830,seen,1,Toe blends into rust
+R09,rail,417,815,weak,3,,,na,409,815,weak,3,470,815,weak,2,Rust mark and thin shadow
+B10,bollard,413,802,inferred,2,413,804,seen,409,807,seen,2,466,802,seen,1,Bright slab below foot
+R10,rail,411,789,inferred,3,,,na,405,789,seen,2,462,789,weak,2,Next cap and crossing shadow obscure junction
+B11,bollard,407,778,inferred,2,407,779,weak,403,782,weak,2,458,778,seen,1,Lamp shaft left of kerb
+B12,bollard,400,755,inferred,2,400,757,weak,395,758,weak,3,447,755,seen,1,Seat or person's leg abuts inland side
+B13,bollard,393,736,inferred,2,393,738,seen,390,740,weak,2,440,736,seen,1,Lamp near kerb
+B14,bollard,386,718,inferred,2,386,720,weak,383,722,seen,2,431,718,weak,2,Deep shadow on foot
+B15,bollard,378,702,inferred,2,378,704,seen,375,705,weak,2,421,702,weak,2,Kerb contrast low
+B16,bollard,369,688,inferred,3,369,690,weak,365,688,weak,3,412,688,seen,1,Dark shaft and rocks against foot
+B17,bollard,360,675,inferred,3,360,677,weak,357,678,seen,2,402,675,seen,1,Shaded post cap poorly separated
+B18,bollard,351,663,inferred,2,351,665,seen,348,666,seen,2,393,663,seen,1,Bright lip below foot
+B19,bollard,342,652,inferred,2,342,654,weak,339,655,weak,2,383,652,weak,2,Beside parked vehicles
+B20,bollard,331,642,inferred,3,331,644,weak,327,643,weak,2,,,hidden,,Car hides kerb
+B21,bollard,321,633,inferred,3,321,635,weak,319,635,weak,3,359,633,seen,1,Lower contrast
+B22,bollard,310,625,inferred,3,310,626,weak,307,626,weak,3,348,625,seen,1,Foot small
+B23,bollard,299,617,inferred,3,299,618,weak,298,618,weak,3,337,618,seen,1,Foot small
+B24,bollard,288,610,inferred,3,,,hidden,,,hidden,,324,610,seen,1,Post visible but foot merges with rocks
+B25,bollard,277,603,inferred,3,,,hidden,,,hidden,,314,604,seen,1,Post visible but foot merges with rocks
+B26,bollard,266,596,inferred,3,,,hidden,,,hidden,,301,596,weak,2,At limit of bend reading
