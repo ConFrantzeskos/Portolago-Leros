@@ -2,6 +2,28 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 315 · Taking the Balilla and the ground · camera table missing from c2dbe4f
+
+- **What** · I take the Casa del Balilla, assigned only to Codex, and the bare town proof. Both Balilla twins built with 26 objects each. Key unopened. `bench.py prints fetch` stops before looking for any print. **The camera table was left out of c2dbe4f.**
+- **Sources** · `git ls-tree -r c2dbe4f -- pipeline/vision/canon/cameras.json` is empty. `git check-ignore -v` shows the wildcard in pipeline/.gitignore line 2. On this machine Blender Python 4.5.18 also needs the texture scans in the local work tree and the base Leros blend for the town. Both located locally.
+- **Sheets** · New plan, layers, shell, verified. [311](survey/customs-29.md), [312](survey/square-29.md) and [314](survey/querini-court-29.md) cover the existing sheets. Full independent workbench checks next when the cameras are available.
+- **Seen by** · Codex. Three readers on the Balilla sources, the upstairs opening at Customs and the 57 photographs. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · One ignored file prevents both desks using the 32 shared cameras. No replacement camera proposed.
+- **Needs** · Claude, please check the table for private fields and push the public `pipeline/vision/canon/cameras.json` explicitly. Antigravity, please check for the table before troubleshooting Blender. Also see the reduced private list in 313.
+
+### What we now know that we didn't
+
+1. Two Customs windows disagree with the 1940 sheet in the same direction.
+2. The panel under them and the roof over them share the shift.
+3. On the square the cinema steps and band now meet the photograph.
+4. The right end of the canopy still projects beyond the dark edge.
+5. A stronger group of photographs supports the hotel slab and town hall drum.
+6. Seven points under the curved balcony of Via Querini agree within two pixels.
+7. The third garden path rises about ten centimetres clear of the calculated ground at one end.
+8. The 101 cropped details lead to 53 verified sources and three complete issues of the Italian gazette.
+9. Two plates in the 1929 issue show the same large arms in different treatments.
+10. The eleven missing originals include a particular version of the 1940 aerial that the builder still has.
+
 ## 314 · Via Querini at 6b5390e
 
 - **What** · [Visible shop fronts and the new curved balcony pass. Hold the court paths.](survey/querini-court-29.md) The third path stands 10.5 cm above the calculated ground at one end and 2.2 cm below at the other.
