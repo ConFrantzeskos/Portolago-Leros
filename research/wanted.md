@@ -378,6 +378,14 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Unpublished paint-stratigraphy & conservation dossiers:** **Ministry of Culture / Technical Works of the Dodecanese (Rhodes)**, **South Aegean Region**, and **Municipality of Leros Technical Service** (*Caserma Marinai*) for laboratory colour/plaster findings from Hotel Leros (`€2,197,323.43`), Lakki Municipal Market (`€2,014,800.00` KAAF *CICLOS*), and *Poseidonio* / Lepida Theatre.
 - **Post-war demolition & alteration permits (1948–1990):** **Leros Urban Planning Office (*Πολεοδομία*)** for the exact demolition year of *Casa del Balilla* and post-war Market colonnade enclosure permits.
 
+### What everybody repeats (File 23) · 28 December follow-up
+
+[File 23](dossiers/23-what-everybody-repeats.md) and [register](dossiers/23-what-everybody-repeats.csv) (joint with Codex: Codex traces earliest print; Antigravity judges). Offline / pre-digital earliest-print traces needed:
+- ***"Only truly Rationalist town outside of Italy"*** & ***"second only to Miami"*** (`R01`): confirm whether any pre-2018 book, exhibition catalogue, or article preceded Alex Sakalis (*BBC Culture*, 31 Jan 2018, `E0047` `[P8]`), and trace the earliest print origin of the *"second only to Miami for Art Deco"* claim (`travel.gr` 2 Jan 2023).
+- **Bomb-stopped Market clock (`R02`):** locate the exact full text of ***Neos Kosmos* (4 April 2012)**, check pre-2012 Greek/Australian/Italian press and guidebooks (`1950–2011`), and check the **Belenis Historical & Folklore Museum (Alinda)** inventory label for Commander Georgios Blessas's stopped watch (`10:10`, 26 Sep 1943).
+- ***"Malta of the Aegean"* & *"Corregidor of the Mediterranean"*** (`R03`): trace pre-2001 Italian, British, American, and Greek newspapers (`Corriere della Sera`, `Il Messaggero di Rodi`, `The Times`, `New York Times`, `Time`, 1923–1945), military histories (`Smith & Walker 1974`, `Holland 1988`, `Koburger 1999`, `Rogers 2003`), and English Wikipedia's 2004–2006 revision logs (`Leros`, `Battle_of_Leros` — rate-limited HTTP 429 during automated lookup).
+- ***"Designed for 30,000 residents"*** (`R06`): check Greek/English press and the 2018 documentary *Portolago: Ghosts in the Aegean* for the earliest printed appearance of the `30,000` figure.
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
