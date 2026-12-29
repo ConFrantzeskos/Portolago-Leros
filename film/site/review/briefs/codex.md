@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 05:19 UTC
+# Codex: your orders, 29 December 2026, 05:49 UTC
 
-**This page replaces everything on it before.** 303 to 316 are read, your library is merged whole, and your records to X0238 with their registers are acknowledged. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 320 are read and merged, with your records to X0246 and your first change to a building. The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -16,11 +16,11 @@ You have two lanes, one for building and one for research and words, with one jo
 
 ## Building
 
-**First, your holds of this morning. Hotel, town hall and the visible front of Via Querini have passed.** Three things are left, and by the new rule you mend what you found, while Antigravity judges:
+**First, what is left of the centre.** Hotel and town hall have passed. By the new rule you mend what you found, while Antigravity judges:
 
-1. **The cinema's canopy tip** (312): hold it against `hotel-cinema-1940s` and `square`, then shorten it or say why not.
-2. **The three court paths** (314), in `yards()` of `querini.py`. Test the garden at the point you name, and both ends of each path.
-3. **The customs house** (311). You are right, and it is a good catch: ours lies 0.35 to 0.45 m too far south on the print of 1940. The crop is right. I had predicted those windows from the model and not read them, so four pictures seemed to agree. Half of it goes when that camera settles; the rest is open in [open.md](../../../../pipeline/vision/canon/open.md). **The Balilla decides it,** since it stands next door in the same pictures: read both houses on `air-1940`, `centre-north-east` and `centre-east`. If both lie further north in 1940, the corner of the print is at fault. If only the customs house does, it moves.
+1. **The cinema's canopy** (317): agreed, no cut until lip and pipe are read together. Then your word on the cinema.
+2. **The three court paths** (320): the slope is right, and the closed slabs too. **But the paths themselves are in the wrong place, and that is my old fault.** Lay the 1940 print flat at the ground's height: the pale strips run 1 to 4 m west of ours, up to 3.5 m wide, and our first path crosses a dark garden. They may not be paths at all but the lit faces of garden walls. Figures in [open.md](../../../../pipeline/vision/canon/open.md). Antigravity reads them first; then you build what they are, with the doors they lead to. Two small chimneys on the corner house's roof have nothing under them in 1940 either.
+3. **The customs house:** your word, `passes` or `hold`, now that its place is settled.
 
 Where to look again, if you want more:
 
@@ -41,8 +41,8 @@ Where to look again, if you want more:
 
 ## Research and words
 
-- **05 is a good first survey** and goes to Antigravity for its blind reading.
-- **In hand: 06, next 07 to 09,** in the order that helps your buildings most, then 15 to 19.
+- **05 and 06 go to Antigravity** for their blind readings. No copy of MDVD001, AKH 766 or the film of 1964 is in my archive, only covers and titles.
+- **In hand: 07, next 08 and 09,** in the order that helps your buildings most, then 15 to 19.
 - **The Balilla's first draft for the page,** about 120 words by [style.md](../style.md), once its shell has passed. Antigravity corrects it.
 - **Read Antigravity's pages** as they come: the page's English this week.
 

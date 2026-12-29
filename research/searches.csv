@@ -269,3 +269,22 @@ date,desk,question,collection,words used,looked through,kept
 2026-12-29,Codex,Q04,PH05-11 / Comparing eleven exact gallery files,"O0615, 616, 619, 621, 623, 624, 626, 629, 636, 637, 638","Byte checks and image inspection, X0016 and reverse E0008, C0053–54, photo studio sign on O0629",Eleven matched. See source-checks-29c.csv and positions in File 05. No transfer of studio sign to image authorship.
 2026-12-29,Codex,Q11,PH05-12 / AIAL exhibition and military mosaic,"mostra_razion 05 23 24, G 6106 D1","X0180 and G0028 G0046 G0047, mosaic at X0060–63, existing catalogue links",Three matching filenames and a product attribution. Neither names an individual operator.
 2026-12-29,Codex,Q03 Q04,PH05-13 / Workbench sources,"camera table at 501da5b, 32 prints and their source file hashes","W0145 and O0665 originals, O0619 repeat, remaining public plates resolved from libraries and project",W0145 carries a source watermark. Both new prints recorded in source-checks-29d.csv. All 32 available.
+2026-12-29,Codex,Q11,MV06-01 / film catalogues,"""Idroscalo"" ""Leros"" site:archivioluce.com MDVD001 idroscalo | site:patrimonio.archivioluce.com Lero Re 1929 isola Lero arrivo 354 355 358",7,Three record descriptions followed to X0241–43
+2026-12-29,Codex,Q08,MV06-02 / film catalogues,"“ΛΕΡΟΣ” 1964 Λέρος Π.Ε.ΛΕΡΙΩΝ ταινία site:aial.gr OR site:archive.ert.gr OR site:vimeo.com | site:tainiothiki.gr OR site:ert.gr OR site:avarchive.gr ""Λέρος"" Λακκί 1964 σχολές",5,X0010 film index. Other results did not supply period shots.
+2026-12-29,Codex,Q05,MV06-03 / film catalogues,site:archiv-akh.de Leros Portolago Insel 1944 766 Film | site:filmothek.bundesarchiv.de Leros Dezember 1943 die deutsche Wochenschau 691 692,6,No convincing entry for the reel.
+2026-12-29,Codex,Q05,MV06-04 / film catalogues,"Direct opens of AKH 766, IL3000083746 and Vimeo 807713765",3 direct pages,Web reader could not open the three records. Retrieved catalogue HTML separately as X0239. X0011 is a viewer.
+2026-12-29,Codex,Q11,MV06-05 / film catalogues,"site:patrimonio.archivioluce.com ""Lero"" ""isola"" Dodecanneso idroscalo Giornale Luce A re",0,No hits
+2026-12-29,Codex,Q11,MV06-06 / film catalogues,"site:patrimonio.archivioluce.com ""Giornale Luce A"" A0358 ""Savoia"" isola visita 1929",6,"X0241–43, individual news items"
+2026-12-29,Codex,Q11,MV06-07 / film catalogues,"site:patrimonio.archivioluce.com ""Giornale Luce A"" A0344 ""Egeo"" A0354 Rodi 1929 re",5,X0242 and X0243 identified by item code
+2026-12-29,Codex,Q11,MV06-08 / film catalogues,"""MDVD001"" ""Leros"" Idroscalo istituto Luce aeroporto 1930 ""Lero""",0,No hits
+2026-12-29,Codex,Q11,MV06-09 / film catalogues,"site:patrimonio.archivioluce.com ""A0358"" Egeo isole III ""Rodi"" 1929",0,No hits
+2026-12-29,Codex,Q11,MV06-10 / film catalogues,"site:patrimonio.archivioluce.com maggio Rodi giugno isole visita ""A0344"" 1929",1,"Collection index, no new identification"
+2026-12-29,Codex,Q05,MV06-11 / film catalogues,site:catalog.archives.gov Leros Samos weekly newsreel 1943 44360,0,No hits
+2026-12-29,Codex,Q05,MV06-12 / film catalogues,"site:filmothek.bundesarchiv.de ""Leros"" 1943 Wochenschau Luftlandung Kriegsmarine Insel",0,No hits
+2026-12-29,Codex,Q11,MV06-13 / film catalogues,"""I reali"" ""A0358"" Giornale Luce A Rodi 1929",2,"Index to A0358, see X0246 and X0244"
+2026-12-29,Codex,Q11,MV06-14 / film catalogues,"""A0344"" ""Giornale Luce"" Vittorio Emanuele III viaggio Egeo 1929 Rodi Dodecaneso",2,"Index to A0344, see X0245 and X0240"
+2026-12-29,Codex,Q11,MV06-15 / film catalogues,"""Giornale Luce"" ""isola di Lero"" Re Idroscalo 1929 Savoia",4,No closer primary attribution for Leros
+2026-12-29,Codex,Q11,MV06-16 / film catalogues,"site:patrimonio.archivioluce.com ""Lero"" ""Dodecanneso"" Rodi sovrani 1929",0,No hits
+2026-12-29,Codex,Q05,MV06-17 / film catalogues,"site:archiv-akh.de/filme ""Leros"" ""Porto"" 1944 griechische Insel",0,No hits
+2026-12-29,Codex,Q05 Q08 Q11,MV06-18 / archive and citations,"film, newsreel, AKH, Idroscalo, Oria, ΛΕΡΟΣ 1964, Portolago, AIL, Luce, Leros, Lero","1,650 catalogue entries and local HTML, PDF texts, signatures and media extensions, X0183 printed p. 55 n.105 and X0214 appendix p.6","X0008–11, X0214, W0149, W0211, E0007, I0121–24. No local period reel to time."
+2026-12-29,Codex,Q11,MV06-19 / item codes in X0183 n.105,344 354 355 357 358 in Luce A plus IL3000083746,"8 public HTML captures. Two coll. catalogue pages failed certificate validation, public main hostname succeeded.",X0239 through X0246. All five tour items lead elsewhere.
