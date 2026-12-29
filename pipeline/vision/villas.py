@@ -1866,9 +1866,12 @@ def type_b(h):
         side.rail([(0.07, 5.84, Z)] + [(*q, Z) for q in curve((5.9, 5.9), 5.83, 180, 270, 24)] + [(7.62, 0.07, Z)], high=0.78, bars=3, low=0.26)
         low_path = gate_path("villa-02", k)
         count = round((Z - low_path) / 0.16)
-        side.flight(8.82, 0.0, -90, 1.62, count - 1, Z, 0.30, (Z - low_path) / count, foot=low_path - 0.30)
-        side.curl([(7.90, 0.10), (7.90, -0.72)], 0.42, 0.20, 0.18, way=-1, r=0.16)
-        side.curl([(9.76, 0.10), (9.76, -0.72)], 0.42, 0.20, 0.18, way=1, r=0.16)
+        # The path sets the risers. Bury the flight and both cheeks below
+        # their own terrace on sheet 28, which falls south between the doors.
+        foot = min(low_path, upper_garden("villa-02", *side.map(8.82, 0.0))) - 0.30
+        side.flight(8.82, 0.0, -90, 1.62, count - 1, Z, 0.30, (Z - low_path) / count, foot=foot)
+        side.curl([(7.90, 0.10), (7.90, -0.72)], 0.42, 0.20, 0.18, way=-1, r=0.16, foot=foot)
+        side.curl([(9.76, 0.10), (9.76, -0.72)], 0.42, 0.20, 0.18, way=1, r=0.16, foot=foot)
         # Back landings
         side.bank(box(6.45, 11.15, 8.0, 12.1), Z, foot=-2.1)
         run, bottom = back_flight(side, "villa-02", 6.45, 11.62, 180, 0.94, Z, 0.28)
@@ -2380,6 +2383,9 @@ for key in HIGH:
     boundary = Polygon(LAND[key]["plot"]).buffer(-0.07, join_style=2)
     SITES[key].update(founded=True, terrace=[(list(boundary.exterior.coords)[:-1],
                                               lambda x, y, site=key: lower_garden(site, x, y))])
+# The north edge of B faces the wall at A1. B has no second wall
+# along this edge. Its earth meets the bank in the intervening strip.
+SITES["villa-02"]["open_bank"] = [LAND["villa-02"]["plot"][i] for i in (-1, 0)]
 GARDENS = {key: garden_shapes(key) for key in LAND}
 AM = dict(day="1939-03-21", hour=8.25, sky="clear", stops=-0.7)       # lights the front of villa-03
 PM = dict(day="1939-05-21", hour=17.6, sky="clear", stops=-0.7)       # lights the fronts of the other three

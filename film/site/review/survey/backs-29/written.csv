@@ -1,0 +1,107 @@
+table,place,source,e,n,written,margin,lowest,highest,nearest_less_written,verdict
+streets,pavement E side road NE of A1,incis-28,2703,-3682,4.63,0.03,4.495,4.568,-0.062,
+streets,pavement corner at main square,incis-28,2657,-3686,4.78,0.03,4.763,4.796,-0.0,
+streets,pavement avenue E side between A1 and B,incis-28,2662,-3720,4.1,0.03,3.279,6.067,0.007,
+streets,pavement side street N side,incis-28,2704,-3759,3.29,0.03,2.944,3.288,-0.002,
+streets,pavement corner avenue/side street NE,incis-28,2671,-3762,3.29,0.03,2.604,5.122,-0.002,
+streets,pavement side street S side,incis-28,2706,-3768,3.3,0.03,3.164,3.294,-0.006,
+streets,pavement corner avenue/side street SE,incis-28,2673,-3774,3.19,0.03,3.055,3.188,-0.002,
+streets,pavement avenue at B1,incis-28,2677,-3799,2.69,0.03,2.538,2.694,0.002,
+streets,pavement corner avenue/second street NE,incis-28,2684,-3824,2.22,0.03,2.076,2.229,0.009,
+streets,pavement second street N side (2.15 to 2.18),incis-28,2716,-3821,2.15,0.03,1.947,2.179,0.0,
+streets,pavement avenue W side,incis-28,2650,-3720,4.14,0.03,4.019,4.099,-0.041,
+streets,pavement corner avenue/side street NW,incis-28,2658,-3764,3.29,0.03,3.131,3.321,0.002,
+streets,"pavement side street W, 2.20 to 3.30 read; 3.30 by comparison of figures",incis-28,2620,-3771,3.3,0.3,2.359,3.585,0.285,
+streets,"pavement E side, N corner",incis-29,2922,-3636,5.29,0.03,5.135,5.296,0.006,
+streets,pavement E side,incis-29,2917,-3661,4.89,0.03,4.752,4.898,-0.001,
+streets,pavement E side,incis-29,2912,-3687,4.49,0.03,4.34,4.514,0.0,
+streets,"pavement E side, S corner",incis-29,2907,-3717,4.07,0.03,4.02,4.323,0.001,
+streets,pavement corner N of type 3a,incis-29,2905,-3727,3.84,0.03,3.501,3.795,-0.045,
+streets,pavement W side N of type 1c,incis-29,2901,-3690,4.43,0.03,4.291,4.443,0.001,
+streets,pavement W side corner (3.885 or 3.985),incis-29,2894,-3721,3.88,0.1,3.72,3.912,0.0,
+streets,pavement side street S,incis-29,2876,-3724,3.76,0.03,3.718,4.382,-0.026,
+streets,pavement W side corner at type 1 (4.84 or 4.89),incis-29,2908,-3647,4.84,0.05,4.82,5.113,-0.0,
+streets,pavement W side N end,incis-29,2888,-3611,5.48,0.03,5.348,5.484,-0.002,
+streets,pavement side street N (4.65 or 4.95),incis-29,2874,-3656,4.65,0.3,4.454,4.754,0.012,
+streets,"Town hall, pavement on the quay front",quay-photographs,2690,-3925,1.0,0.35,0.921,0.939,-0.061,
+streets,"Town hall, pavement at the inner corner",quay-photographs,2675,-3904,1.3,0.4,1.049,1.296,-0.004,
+gardens,A1 plot NE corner,incis-28,2701,-3685,3.73,0.03,4.474,4.616,0.744,misses
+gardens,A1 rear,incis-28,2690,-3690,3.65,0.05,3.64,3.645,-0.005,
+gardens,A1 N side,incis-28,2682,-3684,3.62,0.1,3.62,3.665,-0.0,
+gardens,A1 terrace N,incis-28,2676,-3684,4.78,0.03,3.567,6.092,0.127,
+gardens,A1 terrace front,incis-28,2665,-3691,4.78,0.03,4.78,4.825,0.0,
+gardens,A1 terrace S,incis-28,2663,-3703,4.78,0.03,4.62,4.825,0.0,
+gardens,A1 S garden,incis-28,2664,-3709,3.5,0.2,3.498,4.62,-0.002,
+gardens,A1 S end,incis-28,2669,-3716,3.18,0.1,3.171,4.62,0.002,
+gardens,A1/B plot corner rear,incis-28,2694,-3714,3.39,0.03,3.07,3.318,-0.072,
+gardens,B N side,incis-28,2670,-3722,2.76,0.1,2.746,2.791,-0.006,
+gardens,B rear N,incis-28,2686,-3729,2.64,0.03,2.643,2.648,0.003,
+gardens,B rear S,incis-28,2690,-3747,2.57,0.03,2.566,2.576,0.0,
+gardens,B plot rear SE corner,incis-28,2701,-3756,2.57,0.03,2.569,3.666,-0.0,
+gardens,B front N,incis-28,2668,-3731,4.0,0.03,2.735,4.07,0.0,
+gardens,B front S,incis-28,2672,-3750,3.6,0.03,3.6,3.742,-0.0,
+gardens,B S side,incis-28,2676,-3757,2.6,0.03,2.608,2.645,0.008,
+gardens,B1 plot rear N,incis-28,2704,-3771,2.27,0.03,2.253,4.367,0.0,
+gardens,B1 rear N,incis-28,2694,-3784,1.96,0.03,1.956,2.53,-0.0,
+gardens,B1 N garden,incis-28,2681,-3777,2.69,0.03,2.725,2.725,0.035,
+gardens,B1 S garden,incis-28,2690,-3818,2.22,0.03,2.255,2.255,0.035,
+gardens,B1 rear S,incis-28,2697,-3807,1.47,0.03,2.53,2.53,1.06,misses
+gardens,B1 plot rear S (1.50 or 1.80),incis-28,2714,-3817,1.8,0.3,1.789,1.799,-0.001,
+gardens,"A plot N corner, ground below street",incis-28,2646,-3721,2.66,0.03,3.747,4.147,1.087,misses
+gardens,A front N,incis-28,2648,-3732,3.7,0.03,2.627,5.34,0.329,misses
+gardens,A front S,incis-28,2653,-3761,3.3,0.05,3.296,3.362,-0.004,
+gardens,A rear,incis-28,2633,-3748,2.47,0.03,2.492,2.542,0.022,
+gardens,A side entrance (3.15 to 3.35),incis-28,2637,-3765,3.25,0.1,2.341,3.69,0.058,
+gardens,A SW,incis-28,2630,-3765,2.28,0.05,2.287,2.535,0.007,
+gardens,A plot W corner N,incis-28,2615,-3729,2.94,0.03,3.015,3.16,0.075,
+gardens,A plot W corner S (2.27 or 2.37),incis-28,2621,-3768,2.37,0.1,2.368,2.372,0.0,
+gardens,"rear plot corner N, type 1b",incis-29,2959,-3638,4.03,0.05,4.256,4.334,0.226,misses
+gardens,rear plot corner,incis-29,2952,-3666,3.81,0.05,4.026,4.098,0.216,misses
+gardens,rear plot corner,incis-29,2944,-3692,3.65,0.05,3.776,3.984,0.126,
+gardens,rear plot corner S (3.36 or 3.38),incis-29,2940,-3706,3.36,0.05,3.622,3.95,0.262,misses
+gardens,type 1b rear,incis-29,2940,-3644,4.2,0.05,5.307,5.335,1.107,misses
+gardens,type 1b N side (4.18 or 4.48),incis-29,2932,-3639,4.48,0.2,5.308,6.385,0.828,misses
+gardens,type 1b S side (4.16 or 4.26),incis-29,2926,-3660,4.16,0.1,4.899,6.385,0.739,misses
+gardens,type 1b front (4.25 or 4.35),incis-29,2924,-3649,4.35,0.1,5.325,5.325,0.975,misses
+gardens,type 3 N side (4.18 or 4.48),incis-29,2925,-3665,4.18,0.2,4.899,4.96,0.719,misses
+gardens,type 3 front (4.12 or 4.18),incis-29,2919,-3674,4.12,0.06,4.925,4.96,0.805,misses
+gardens,type 3 S side,incis-29,2921,-3688,4.08,0.05,4.488,5.985,0.408,misses
+gardens,type 1a N side (3.83 or 3.53),incis-29,2921,-3691,3.83,0.2,4.491,5.585,0.661,misses
+gardens,type 1a front (3.86 or 3.66),incis-29,2914,-3699,3.86,0.2,4.525,4.525,0.665,misses
+gardens,type 1a S side (3.48 or 3.68),incis-29,2918,-3711,3.48,0.2,4.506,4.535,1.026,misses
+gardens,type 1a rear S (3.37 or 3.57),incis-29,2927,-3710,3.37,0.2,4.502,4.535,1.132,misses
+gardens,type 3a plot corner NE,incis-29,2932,-3724,3.12,0.05,3.859,3.945,0.739,misses
+gardens,type 3a plot corner E,incis-29,2937,-3746,3.25,0.05,3.389,3.674,0.139,
+gardens,type 3a S side (3.20 or 3.30),incis-29,2921,-3753,3.3,0.1,3.852,3.858,0.552,misses
+gardens,type 1c plot corner (4.27 or 4.37),incis-29,2897,-3692,4.27,0.1,4.292,4.428,0.022,
+gardens,type 1c front S,incis-29,2892,-3718,3.84,0.05,3.764,5.78,-0.011,
+gardens,type 1c plot corner SW,incis-29,2877,-3720,3.85,0.05,4.333,5.435,0.483,misses
+gardens,type 1c plot corner W,incis-29,2872,-3697,4.07,0.05,4.304,4.342,0.234,misses
+gardens,type 1 front S,incis-29,2905,-3646,4.84,0.05,5.034,5.219,0.194,misses
+gardens,type 1 S side,incis-29,2896,-3648,4.78,0.05,5.222,5.255,0.442,misses
+gardens,type 1 plot corner N (5.14 or 5.44),incis-29,2886,-3614,5.44,0.3,5.329,5.462,0.008,
+gardens,type 1 plot corner W,incis-29,2868,-3627,5.04,0.05,4.874,4.929,-0.111,
+gardens,type 1 plot corner SW (4.17 or 4.47),incis-29,2874,-3654,4.17,0.3,4.539,4.958,0.369,
+gardens,point on contour line c1,plan-1934,2499,-3688,5.0,1.2,4.726,4.797,-0.203,
+gardens,point on contour line c1,plan-1934,2511,-3639,5.0,1.2,4.936,4.968,-0.032,
+gardens,point on contour line c1,plan-1934,2532,-3595,5.0,1.2,5.197,5.294,0.197,
+gardens,point on contour line c1,plan-1934,2581,-3592,5.0,1.2,5.263,5.415,0.263,
+gardens,point on contour line w1,plan-1934,2362,-3570,10.0,1.2,9.686,9.793,-0.207,
+gardens,point on contour line w1,plan-1934,2332,-3607,10.0,1.2,9.815,9.902,-0.098,
+gardens,point on contour line w1,plan-1934,2284,-3621,10.0,1.2,10.015,10.09,0.015,
+gardens,point on contour line w1,plan-1934,2247,-3652,10.0,1.2,10.332,10.597,0.332,
+gardens,point on contour line w1,plan-1934,2227,-3697,10.0,1.2,10.507,10.513,0.507,
+gardens,point on contour line w2,plan-1934,2213,-3622,15.0,1.2,15.323,15.912,0.323,
+gardens,point on contour line w3,plan-1934,2172,-3658,20.0,1.2,21.685,22.166,1.685,misses
+gardens,spot height read 8.20,plan-1934,2387,-3558,8.2,0.5,9.202,9.334,1.002,misses
+gardens,spot height read 6.80,plan-1934,2459,-3568,6.8,0.3,7.335,7.47,0.535,misses
+gardens,"spot height read 4.80, barracks yard",plan-1934,2534,-3620,4.8,0.4,4.924,4.949,0.124,
+gardens,"spot height read 5.?0, barracks street front",plan-1934,2476,-3674,5.3,0.5,4.884,4.975,-0.325,
+gardens,spot height read 10.?0,plan-1934,2284,-3620,10.1,0.6,10.0,10.062,-0.038,
+gardens,spot height read 13.40 or 13.90,plan-1934,2224,-3630,13.5,0.7,13.516,13.895,0.016,
+gardens,spot height read 16.70,plan-1934,2454,-3454,16.7,0.7,,,,no ground
+gardens,spot height read 17.60,plan-1934,2181,-3507,17.6,1.0,,,,no ground
+gardens,spot height read 13.4?,plan-1934,2217,-3432,13.4,0.7,,,,no ground
+gardens,spot height read 13.55 or 17.55,plan-1934,2374,-3390,13.5,2.0,,,,no ground
+gardens,spot height read 12.55 or 15.55,plan-1934,2387,-3457,12.5,2.0,,,,no ground
+gardens,spot height read 15.40 or 18.40,plan-1934,2559,-3476,15.4,2.0,,,,no ground
