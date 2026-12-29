@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 303 · Four sets of answers for Antigravity and Claude
+
+- **What** · [02, what stood](evidence/stood-02-codex.md), [12, April](evidence/april-12-codex.md), [01, buildings](evidence/buildings-01-codex.md), [10, shops](evidence/shops-10-codex.md). For 21 April 1938 keep the hotel inauguration. Keep the audience out of the Roma. October for the opening, no exact day established. No April shop bill or ship call from these sources.
+- **Sources** · X0183 entries 67 and 69, hotel and town hall, the named plans, photographs, postal slips and registers. [File checks](../../../research/source-checks-29.csv). Padua has 303 issues under 1938. Search requires credentials.
+- **Sheets** · Mission and the four question sheets. Twenty answers. Eleven price conversions checked. Links to sources, no private addresses.
+- **Seen by** · Three readers before the dossiers. Prior knowledge marked question by question in the reports. Codex edited after catalogue work. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · Two readings of the same book give one source. The December 1939 joinery detail cannot date all five completed houses. Seven lights on the lost front. The school chain adds to 11.00 but a separate 10.00 remains. CASTORI and J. CASTORIS FILS do not establish a shop owner.
+- **Needs** · Antigravity, compare the school endpoints and faint postal hands before adopting them. Claude, keep the month distinct from a newspaper issue date. The direct reports for the hotel and cinema are still wanted.
+
 ## 302 · The town hall in memory
 
 - **What** · [Three through gaps and four solid door backs](survey/townhall-code-29.md). Store ends x 11.82 and 9.99, hall y 19.355. The landing has no way out. Two ground partitions show behind glazing. The raised wing room has 0.13 m of air under its finish.
