@@ -112,7 +112,7 @@ def dress(sites, top, put, scene):
         put(made, group, x, y, z, turn)
 
     def spot(site, x, y, z):
-        """A point on a building's sheet, on the grid. The survey has moved the hotel, the cinema and the town hall, so it goes through that first."""
+        """A point on a building's sheet, on the grid. The survey has moved the hotel and the cinema, so it goes through that first."""
         return Matrix(sites[site]["matrix"]) @ Vector(survey.true(site, (x, y, z)))
 
     def mast(site, x, y, foot, head, skin, kind="state", wide=2.10, seed=3, wind=0.42):
@@ -131,8 +131,8 @@ def dress(sites, top, put, scene):
     # Staffs that stand on the buildings already -----------------------------------------------------------------
     if "townhall" in sites:
         import townhall
-        p = townhall.DRUM.map(townhall.drum(-45), 0.0, 0.19)
-        mast("townhall", p.x, p.y, 12.9, 16.27, 0.034, "kingdom", 1.80, 3)
+        p = townhall.DRUM.map(townhall.drum(townhall.STAFF), 0.0, -0.10)
+        mast("townhall", p.x, p.y, townhall.TOWER + 0.10, townhall.TOWER + 2.80, 0.034, "kingdom", 1.80, 3)
     mast("school", 50.30, 15.17, 12.4, 15.15, 0.030, "state", 1.95, 4)
     if "customs" in sites:
         import customs
@@ -188,7 +188,7 @@ def dress(sites, top, put, scene):
     if "townhall" in sites:
         # A lady's bicycle against the wall of the portico, between the letter box and the first window.
         m = sites["townhall"]["matrix"]
-        put(held(life.bicycle(True, "39463c", -28, 9, None)), group, *spot("townhall", 35.888, 39.45, 0.274), atan2(m[1][0], m[0][0]) - pi / 2)
+        put(held(life.bicycle(True, "39463c", -28, 9, None)), group, *spot("townhall", 35.888, 39.45, 0.154), atan2(m[1][0], m[0][0]) - pi / 2)
     scene["flags"] = json.dumps(flying)
     print("DRESSED", len(group.objects), "pieces,", len(flying), "flags", flush=True)
 
@@ -243,7 +243,7 @@ def cafe(top, group, put, held):
     made = [held(life.cafe_table(n, tones[k % 3], 40 + k, k % 4 == 1)) for k, n in enumerate((4, 3, 4, 2, 3, 2, 3, 2))]
     # Free: a way along the wall, and the last steps to the house door and the café's two doors (querini.corner)
     home, doors = line.project(Point(corner)), []
-    for q in (4.10, 10.40, 11.52):
+    for q in (3.50, 10.35, 11.60):
         a, b = line.interpolate(home + q), line.interpolate(home + q + 0.05)
         u = hypot(b.x - a.x, b.y - a.y)
         doors.append(LineString([(a.x, a.y), (a.x + 1.9 * (b.y - a.y) / u, a.y - 1.9 * (b.x - a.x) / u)]).buffer(0.45, cap_style=2))

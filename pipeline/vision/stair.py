@@ -11,7 +11,7 @@ metre out where it stands out by a metre and a half. It is now built from what t
   - the restorers' measured plan for the gate, the canopy and the round shop: a door in the middle of the round, where the plan of 1934 has an arrow, one shop front, then plain
     wall to the south gate. The round turns on 1.90 m, fitted to the plan's wall edge to 3 cm, and the wall runs 5 cm inside the line of the shops beyond the gate. The gate's
     west jamb mirrors its east one on that plan, and falls on the lit edge beside the gate in the prints of 1935 and about 1940 and on the postcard of October 1940. The front
-    stands between 7.2 and 5.1 m west of the middle of the gate on four photographs of today, 2.10 m wide, which is what the joinery sheet of June 1935 writes. Its frame of
+    stands between 7.2 and 5.1 m west of the middle of the gate on four photographs of today, 2.02 m wide. The joinery sheet of June 1935 writes 2.10. Its frame of
     today still has that sheet's three panes over a timber foot.
 
 The circle of the stair is good to 0.10 m, the gallery's width to 0.20 m, heights to 0.08 m. (inferred) that the wall under the gallery's roof was plastered then as it is
@@ -359,7 +359,7 @@ def build(group, place, mats, level, name="16 • "):
         u, v = cos(radians(k)), sin(radians(k))
         far = min(half / abs(u) if abs(u) > 1e-6 else 9, tall / v)
         b.tube([tuple(wall.map(m + r * u, cross + r * v, -0.106)) for r in (small, far)], 0.007, "dark", 8)
-    # The face of the round shop: a door in the round, as the plan of 1934 has it, a shop front of 2.10 m, and plain wall on to the gate.
+    # The face of the round shop: a door in the round, as the plan of 1934 has it, a shop front of 2.02 m, and plain wall on to the gate.
     curve = front()
     a, z = (curve.length - (-2.20 - x) * hypot(1, asbuilt.SLOPES[1]) for x in WINDOW)
     b.panel(curve, box(0, -0.60, curve.length, SOFFIT + 0.02).difference(unary_union([box(DOOR[0], SILL, DOOR[1], SILL + 3.0), box(a, SILL, z, SILL + 3.0)])), 0.0, -0.40, "wall", "wall", "wall", "wall")

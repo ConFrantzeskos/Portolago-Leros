@@ -97,7 +97,7 @@ EXITS = deep(12.28), deep(24.05)         # the five exits to the street, the fir
 RIB = 0.40                               # the ribs between them
 FIELD = (7.62, 29.20, 9.60, 0.075)       # the pale field on each long side: from, to, its top, and how far it lies back. The rim round it today is later
 ROUND = ((32.13, 3.48), (32.13, 7.62))   # the two round windows to the street, 1.40 m across
-ROOMS = ((38.33, 40.09), ((1.90, 3.17), (4.88, 6.10), (7.65, 8.87)))   # the dressing rooms' windows to the street
+ROOMS = ((38.27, 40.12), ((1.90, 3.17), (4.88, 6.10), (7.65, 8.87)))   # the dressing rooms' windows to the street
 BACK = (11.70, 13.38), 0.92, ((1.23, 3.13), (4.15, 5.97), (6.99, 8.83))    # those at the back: two columns, measured from the street corner; the first has the door
 GRILLE = 1.44, 0.32, 0.55                 # the pierced screens: sill, width, height, from the photograph taken after the raids
 STOOP = 0.57                             # the landing outside that door
@@ -687,7 +687,7 @@ def portico(group):
     edge = [(-0.018, -0.66), (-0.018, 0.0)] + [(0.05 - 0.068 * cos(pi * k / 8), 0.055 * sin(pi * k / 8)) for k in range(1, 9)] + [(0.118, -0.02), (-0.004, -0.02), (-0.004, -0.66)]
     for h in holes:
         x0, _, x1, _ = h.bounds
-        z0, z1 = (pavement_at(*survey.cinema(*line.map(x, 0, 0))[:2]) + 0.32 for x in (x0, x1))
+        z0, z1 = (over(pavement_at(*survey.cinema(*line.map(x, 0, 0))[:2]) + 0.32) for x in (x0, x1))
         mould(t, line, [(x0, z0), (x0, head), (x1, head), (x1, z1)], edge, "trim")
     # Stone feet, one to each pier.
     solid = box(0, 0, line.length, 1).difference(unary_union(holes))

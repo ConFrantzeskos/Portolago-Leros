@@ -2062,6 +2062,10 @@ def build(names, grey=False):
             if p.get("climb"):
                 # The street climbs along the front of this one, and the pavement at its foot climbs with it.
                 ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
+            measured = canon.layer("places").get(key, {}).get("street")
+            if measured:
+                # Where the pavement at its foot was read point by point, the street lies as measured and not on a level with the rooms (Codex 299).
+                ground = paving
             if not made.get("only"):
                 floors.append((plan, ground))
                 if p.get("sunk") or p.get("founded"):
@@ -2087,7 +2091,8 @@ def build(names, grey=False):
                 outside = more
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
-            field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, ground - 0.02)     # where a storey lies below, the level ground may not reach past the wall
+            under = np.where(filled, np.minimum(ground - 0.03, p["level"]), ground) if measured else ground      # no earth above the floor of a room or an arcade
+            field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)     # where a storey lies below, the level ground may not reach past the wall
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))

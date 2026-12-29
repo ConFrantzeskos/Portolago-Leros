@@ -542,13 +542,14 @@ def joint(group, here, z):
 
 
 def outlets(group, place, mats, name):
-    """The five spouts that drain the flat roof through the wall over the canopy, a hand's breadth under the coping. Three show on the postcard of about 1937, one of them on
-    the print with the flag too, two on the print of 1936; and today's downpipes hang from the places of three. On the upper rings there are none."""
+    """The five spouts that drain the flat roof through the wall over the canopy, a hand's breadth under the coping. Three show on the postcard of October 1940, one of them on
+    the print with the flag too, three on the print of 1936; and today's downpipes hang from the places of three. The sight lines of two prints meet in the wall's face, so
+    they are holes flush with the plaster and not pipes standing out of it. On the upper rings there are none."""
     b = Body(name + "Court • spouts of the flat roof", group, 0.002)
-    for a, z in ((-53.8, 5.26), (-20.4, 5.30), (11.0, 5.30), (43.5, 5.26), (77.1, 5.24)):
+    for a, z in ((-53.8, 5.26), (-19.8, 5.30), (11.35, 5.32), (43.5, 5.25), (77.1, 5.26)):
         a = radians(a)
         at = lambda r: (r * cos(a), r * sin(a), z)
-        b.tube([at(15.10), at(15.30)], 0.058, "dark", 16)
+        b.tube([at(15.10), at(15.232)], 0.058, "dark", 16)
     o = b.make(mats)
     o.matrix_world = place @ o.matrix_world
     return o

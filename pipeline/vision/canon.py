@@ -234,12 +234,13 @@ def test_lines(name):
     return bad if layer(name).get("lines") else ["nothing in it yet"]
 
 
-def pavement(e, n, reach=22.0, floor=0.15):
+def pavement(e, n):
     """The top of the pavement about 1938 in the flat town: the natural ground, raised as the streets were, and drawn to every level that somebody wrote down,
     to the foot of every building that has a measured level, and to the quay. A building may give the street round it point by point (`street`: x and y on its
     own sheet, and how far below its floor the road lies if its kerb is KERB_HIGH: a lower kerb means a higher road, not a lower pavement). There the pavement keeps to those points within a few metres. Numbers or NumPy arrays; NaN outside."""
     import numpy as np
     from shapely.geometry import LineString
+    reach, floor = 22.0, 0.15
     if "pavement" not in _read:
         d, pts, near = layer("land"), [], []
         pts += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"]]
@@ -259,14 +260,17 @@ def pavement(e, n, reach=22.0, floor=0.15):
         off = pts[:, 2] - base - d["ground"]["streets_above_gardens"]
         # The levels that the architects wrote to the centimetre are met exactly: what the smooth surface misses at each of them is spread over the street round it
         mark = np.array([(q[1], q[2], q[3]) for q in d["written"]["streets"] if q[4] <= 0.1])
-        _read["pavement"] = pts, off, None, (mark[:, :2], np.zeros(len(mark)))
+        _read["pavement"] = pts, off, None, (mark[:, :2], np.zeros(len(mark))), None
         far = ((mark[:, None, :2] - mark[None, :, :2]) ** 2).sum(2)
-        spread = mark[:, :2], np.linalg.solve(np.exp(-far / (2 * MARK ** 2)), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in mark]))
-        _read["pavement"] = pts, off, None, spread
+        spread = mark[:, :2], np.linalg.solve(np.exp(-far / (2 * MARK ** 2)), np.array([q[2] - pavement(q[0], q[1]) for q in mark]))
+        _read["pavement"] = pts, off, None, spread, None
         if near:                                            # a level written on a plan close by holds as well
             near += [(q[1], q[2], q[3], 1.0) for q in d["written"]["streets"] if min(hypot(q[1] - p[0], q[2] - p[1]) for p in near) < 30]
-            _read["pavement"] = pts, off, (np.array(near), np.array([q[2] - pavement(q[0], q[1], reach, floor) for q in near])), spread
-    pts, off, near, spread = _read["pavement"]
+            _read["pavement"] = pts, off, (np.array(near), np.array([q[2] - pavement(q[0], q[1]) for q in near])), spread, None
+            # Points at a building's foot may pull the street off a level that is written beside them. What is lacking there is put back within a few paces (Codex 299).
+            last = mark[:, :2], np.linalg.solve(np.exp(-far / (2 * 4.0 ** 2)), np.array([q[2] - pavement(q[0], q[1]) for q in mark]))
+            _read["pavement"] = *_read["pavement"][:4], last
+    pts, off, near, spread, last = _read["pavement"]
     e, n = np.broadcast_arrays(np.asarray(e, float), np.asarray(n, float))
     out = ground(e, n) + layer("land")["ground"]["streets_above_gardens"]
     flat, add = np.column_stack([e.ravel(), n.ravel()]), []
@@ -278,6 +282,8 @@ def pavement(e, n, reach=22.0, floor=0.15):
         d2 = ((flat[:, None] - near[0][None, :, :2]) ** 2).sum(2)
         w = np.exp(-d2 / (2 * 4.0 ** 2)) + 1e-9
         out = out + ((w @ near[1]) / w.sum(1) * np.exp(-np.clip(np.sqrt(d2.min(1)) - 4.0, 0, None) ** 2 / (2 * 8.0 ** 2))).reshape(e.shape)
+    if last is not None:
+        out = out + (np.exp(-((flat[:, None] - last[0][None]) ** 2).sum(2) / (2 * 4.0 ** 2)) @ last[1]).reshape(e.shape)
     return out if out.ndim else float(out)
 
 

@@ -127,10 +127,10 @@ name = "The kerb round the seaward wing of the town hall, by the post office"
 kind = "kerb"
 grade = "A"
 state = "built"
-sources = ["air photograph of 1940", "picture of 2024: the rounded corner of the paving still lies there, within a metre"]
-roots = ["oblique-1940", "esri-2024"]
-may_be_out = 1.5
-parts = [ { through = [[2651.7, -3933.93], [2658.6, -3932.18], [2665.69, -3931.3], [2672.71, -3930.05], [2678.25, -3926.13], [2675.96, -3919.48], [2675.89, -3913.0]] } ]
+sources = ["air photograph of 1940: a line of pale stone along the bay, round the corner and up the square's side", "postcard Casa Littoria: the same line from the ground. The two cross at one level only, 0.81 to 0.88 m, and there they lie within 0.35 m of each other", "picture of 2024: the rounded corner of the paving still lies there, within a metre"]
+roots = ["oblique-1940", "postcard-casa-littoria", "esri-2024"]
+may_be_out = 0.5
+parts = [ { through = [[2652.78, -3933.33], [2657.0, -3932.36], [2662.3, -3931.35], [2667.8, -3930.46], [2673.2, -3929.72], [2676.8, -3929.1], [2678.5, -3928.5], [2679.55, -3927.3], [2679.87, -3925.9]] }, { to = [2676.79, -3910.65] } ]
 
 [lines.customs_north]
 name = "The kerb north of the customs house, towards the shops"
