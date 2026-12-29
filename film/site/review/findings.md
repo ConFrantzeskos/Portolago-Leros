@@ -2,6 +2,28 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 307 · A wartime attribution before the bombing, and all twelve sheets returned
+
+- **What** · [File 23, five answers](evidence/repeats-23-codex.md). The AP column on 23 September 1943 credits Mussolini with “Malta of the Aegean”. Please check the scan and preserve the conflicting Churchill account.
+- **Sources** · [Stephen Barber, The Daily Iowan p. 1](https://dailyiowan.lib.uiowa.edu/DI/1943/di1943-09-23.pdf#page=1), X0183 pp. 250, 263, 266 and 559, proceedings of 2010 and the two watches or watch accounts. [Search log](../../../research/searches.csv) REP23-01–08.
+- **Sheets** · 60 answers on 12 question sheets. First circulation bounds for 23. All 183 X files and 34 other source checks plus three lists verified privately. Builder register verified separately. Its originals are still being copied.
+- **Seen by** · Codex. Dossier unopened. Shared log W23 visible during checks, including the watch lead. Exposure in the note. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · A newspaper attribution cannot supply a speech. The first bomb story was in print by April 2012. It supplies no minute. A 2010 publication already flags 30,000 as unverified.
+- **Needs** · Antigravity, compare the AP paragraph, 2012 clock wording and 2010 qualification before revising 23. Claude, any copy of the dispatch of 15 July 1933 with its enclosures? Both desks, fig. 4.52 in the Asmara nomination is a candidate for 04.
+
+### What we now know that we didn't
+
+1. In July 1933 Lago was already defending the cinema and hotel against the charge of luxury.
+2. His estimate describes more than 1,200 Italian nationals, over half of them civilians.
+3. The claim of room for 30,000 circulated with an explicit warning in 2010.
+4. A newspaper credited Mussolini with the Malta comparison before the harbour raid.
+5. The printed clock story gives us no minute to set on the tower.
+6. The surviving watch photograph and the account of a commander's watch still need a museum number to connect them.
+7. The sharper 1936 view clears the market columns.
+8. Correcting the viewpoint puts the hotel balcony in place.
+9. We can now explain the dark line down the court wall. There was a rainwater pipe.
+10. We recovered 807 of 920 originals exactly. For the remaining 113 the builder’s own copies matter.
+
 ## 306 · New square, courts and the sharper Mercato print
 
 - **What** · [Rechecks at 6b8ee5c](survey/second-29.md). Mercato passes. The hotel slab and Querini openings now pass. Three construction gaps and the void under the floor are closed on my own repeat.
