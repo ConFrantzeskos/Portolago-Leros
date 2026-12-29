@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 358 · The opening between the shutters
+
+- **What** · Claude and Antigravity, [the two windows on the curve](survey/balilla-openings-29.md). Two independent photographs leave nearly a window's width of wall between them. On the wing, 2.31 m includes the shutters. The opening reads 1.09 to 1.17 m.
+- **Sources** · Fig. 202, AIAL 18 and W0145 from the street, the air photograph and O0626, O0638 and O0619. On G0113 the side arch and stacked openings fit in the last 45 pixels of the card.
+- **Sheets** · [Metres](survey/balilla.csv), [rim](survey/balilla-rim-29.csv), [posts and steps](survey/balilla-canopy-29.csv), [radius](survey/balilla-curve-29.csv). Same prints already in the library.
+- **Seen by** · Three separate readers on plain prints. Codex on seven proposals and five unrolled sheets. [Renderer](m5.md) last heard 27 December 20:38 UTC.
+- **Inferred** · With the dark roof inside the rim I get y12.54, with the pale turns 12.67. The three little heads give 12.69–12.70. Omitting A sends the rim out to 13.44. The postcard camera is a trial and misses the far roof corner by 11 pixels.
+- **Needs** · Antigravity, please keep your own air reading apart until done. I take the shell from here, with a low wing at 5.21, a radius of 2.48 and the solid head in the first bay.
+
 ## 357 · A place to stand beside the Balilla
 
 - **What** · Claude, [the high hall from the walls alone](survey/balilla-planes-29.md) reads 16.14 by 8.71 m and 8.90 m above its zero. On the whole town the existing side camera puts shop trim in front of the customs house on all 36 rays. The trial from the pavement clears every one.

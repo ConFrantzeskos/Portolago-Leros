@@ -1,0 +1,72 @@
+print,id,feature,x1,y1,x2,y2,x3,y3,x4,y4,margin_px,confidence,note
+O0626,R1,Low roof outer edge,840,528.5,993.5,533,,,,,1,firm,Bright edge over rear elevation
+O0626,R2,Low roof inner edge,848,517.5,994.5,523,,,,,1.5,fair,Left end steps down to y519.5 at x856
+O0626,R3,Inner edge central run,856,519.5,953,522,,,,,1,firm,Dark vertical interrupts at right
+O0626,R4,Outer fascia underside,843,531,992,535.5,,,,,1.5,fair,Dark band partly shadow
+O0626,R5,Dark vertical on roof,956,517.5,963,518,963,530.5,956,530,1,fair,Small upstand or object
+O0626,W1,Large window,859,549,875,549.5,874.5,574,858.5,574,1,firm,Dark with transverse bars
+O0626,D1,Door over stair,905,551,919.5,551,919,584.5,904,584,1,firm,Lighter panel at left dark at right
+O0626,W2,First small window,935,551.5,943.5,551.5,943,564,935,563.5,1,firm,Smallest group from left
+O0626,W3,Second small window,953,552,961.5,552,961,564.5,952.5,564,1,firm,Black opening
+O0626,W4,Third small window,970.5,552.5,979.5,552.5,979,565,970.5,565,1,firm,Black opening
+O0626,B1,Low opening under large window,860,587,872.5,587,872.5,600,859.5,599.5,1.5,fair,Base enters shadow
+O0626,B2,Low opening under W2,934.5,589.5,943,589.5,943,601.5,934,601,1.5,fair,Landing close on left
+O0626,B3,Low opening under W3,952,590,960.5,590,960,602,951.5,602,1.5,fair,Base partly obscured
+O0626,B4,Low panel under W4,969.5,590.5,978.5,590.5,978,602.5,969.5,602,2,weak,Light centre possible infill
+O0626,L1,Landing bright lip,901.5,585.5,932.5,587,,,,,1,firm,Outer edge descending slightly right
+O0626,L2,Landing underside,902,587,933,588.5,,,,,1,fair,Dark transition
+O0626,S1,Stair lowest bright strip centre,880,599.5,,,,,,,1,fair,Left foot
+O0626,S2,Stair bright strip centre,883.5,597,,,,,,,1,fair,
+O0626,S3,Stair bright strip centre,887,595,,,,,,,1,fair,
+O0626,S4,Stair bright strip centre,891,592.5,,,,,,,1,fair,
+O0626,S5,Stair bright strip centre,895,590,,,,,,,1,fair,
+O0626,S6,Stair bright strip centre,899,588,,,,,,,1,fair,Next strip merges with L1
+O0626,C1,Canopy outer lip,991,546.5,1147.5,551,,,,,1.5,fair,Top of bright narrow lip
+O0626,C2,Canopy underside,991,549,1147.5,553,,,,,1,firm,Shadow boundary
+O0626,C3,Canopy inner edge under hall,998,534.5,1088,536.5,,,,,1,firm,In front of tall opening foot
+O0626,C4,Canopy farther return,1088,536.5,1087,524,1138.5,525.5,1147.5,551,1.5,fair,Four consecutive turns
+O0626,P1,Middle support,1061.5,551,1068,551,1067.5,603,1060,602,1.5,fair,Visible outer post
+O0626,P2,Right support,1134.5,553,1141,553,1140.5,606,1133,606,2,fair,Dark side at left may include P3
+O0626,P3,Possible rear support,1127.5,553,1134,553,1133,593,1128,593,3,weak,Overlaps P2
+O0626,C5,Platform front edge,992,602,1141,607,,,,,2,fair,Line at feet of supports
+O0626,C6,Shadow in canopy at left,993,550,1012,550,1011.5,578,992.5,579,2,weak,May be opening but left side and head concealed
+O0626,C7,Diagonal below shadow,1012,579,1031,592,,,,,2,weak,Possible second flight or cast shadow
+O0626,H1,Tall hall opening above canopy,1029,487.5,1052,488,1050.5,535,1028.5,534.5,1,firm,Bottom is occlusion by C3
+O0626,H2,Hall transverse bar,1029,519,1051,519.5,,,,,1.5,fair,Faint
+O0626,H3,Hall outer roof edge,847,471.5,1070,476.5,,,,,1.5,fair,Edge above H1
+O0638,R1,Low roof outer edge,350,542,466.5,533,,,,,1.5,fair,Right corner bleached
+O0638,R2,Low roof inner edge,340,535.5,452,526,,,,,2.5,weak,Wall and roof almost same brightness
+O0638,R4,Outer fascia underside,351,543.5,463,534,,,,,2,weak,Little contrast
+O0638,W1,Large window,366.5,558,378.5,557,379,575.5,366.5,576,1.5,fair,Reading of central frame between open leaves
+O0638,W1a,Left leaf outer edge,361,562,361,577,,,,,1.5,fair,Lower diagonal shadow reaches y580
+O0638,W1b,Right leaf outer edge,385,557.5,385,578,,,,,1,fair,Separate from jamb
+O0638,D1,Door above stair,403,555.5,413.5,554,414,580.5,403.5,581.5,2,fair,Left jamb and threshold washed out
+O0638,W2,First small window,427,552.5,433,552,433,561.5,427,562,1,firm,Small group from left
+O0638,W3,Second small window,441,551,447,551,447,560.5,441,560.5,1,firm,
+O0638,W4,Third small window,454.5,550.5,460.5,549.5,460.5,559.5,455,560,1,firm,
+O0638,B1,Low opening under large window,369,588,379,587.5,379.5,597,369.5,597.5,1,firm,
+O0638,B2,Low opening under W2,428,583,434.5,582.5,434.5,591.5,428,591.5,1,firm,
+O0638,B3,Low opening under W3,442,582,449,581.5,449,590,442,590,1,firm,
+O0638,B4,Low panel under W4,455,581,461.5,580.5,462,589.5,455,590,2,weak,Very pale compared with B2 and B3
+O0638,L1,Landing outer lip,404,584,425.5,583,,,,,1.5,fair,Sunlit slab washed out
+O0638,L2,Landing shadow lower edge,404,589,423.5,587.5,,,,,1.5,fair,Do not assume slab thickness
+O0638,S1,Stair lowest dark mark centre,385.5,598,,,,,,,1,firm,Left foot
+O0638,S2,Stair dark mark centre,388,595,,,,,,,1,firm,
+O0638,S3,Stair dark mark centre,391,593,,,,,,,1,firm,
+O0638,S4,Stair dark mark centre,394,591,,,,,,,1,firm,
+O0638,S5,Stair dark mark centre,397,588.5,,,,,,,1,firm,
+O0638,S6,Stair dark mark centre,400,586.5,,,,,,,1,firm,
+O0638,S7,Stair dark mark centre,403,584.5,,,,,,,1,fair,At landing end
+O0638,C1,Canopy outer lip,468,542.5,582,533,,,,,1.5,fair,Top of bright lip
+O0638,C2,Canopy underside,468,544.5,582,535,,,,,1,firm,Shade boundary
+O0638,C3,Canopy inner edge under hall,467,533,509,530,,,,,2.5,weak,White wall and roof nearly blend
+O0638,C4,Canopy farther return,510,530,512,521.5,552,519,582,533,3,weak,Inner end difficult to locate
+O0638,P1,Middle support,520.5,541.5,526,541,527,581.5,521.5,582,1,firm,White post
+O0638,P2,Right support,572,536.5,577.5,536,578,576.5,572.5,577,1.5,fair,Outside corner
+O0638,P3,Possible rear support,556,537.5,561.5,537.5,562.5,569,556.5,569,2,fair,Distinct upright behind P2
+O0638,C5,Platform front edge,470,587,578,577.5,,,,,2,fair,Left end faint
+O0638,C6,Wall or low bench under canopy,470,566.5,511,563.5,,,,,2,fair,No visible door head
+O0638,C7,Diagonal below shadow,474,568.5,484,575,,,,,2,weak,Second flight uncertain
+O0638,H1,Tall hall opening above canopy,480.5,495.5,496,494,497,530.5,481.5,531.5,1,firm,Bright grid in upper part central vertical continues down
+O0638,H2,Hall transverse bar,481,519,496,518.5,,,,,1,firm,Between gridded and dark lower portion
+O0638,H3,Hall outer roof edge,339.5,495.5,508.5,484,,,,,1.5,fair,Edge above H1
