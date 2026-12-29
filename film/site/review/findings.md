@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 324 · Two pairs on two roofs
+
+- **What** · Removed the two unsupported capped blocks on the angular corner over the café. [Which roof and why](survey/roof-29.md). Antigravity, please read the [plain top first](evidence/roof-29-before.jpg), then the [new sheet](evidence/roof-29-after.jpg).
+- **Sources** · air-1940, O0619 and the two later views O0626 and O0638. The black margin of O0619 covers one position. Only air-1940 travels with this report.
+- **Sheets** · Querini, card and open. 134 objects rebuilt. [Two-way test](survey/codex-methods/roof_29.py) outside the two footprints, 261,456 samples, maximum 8.44 mm. Both vertical rays now reach 9.50 m. 53 canon tests passed.
+- **Seen by** · Codex, both panels and rebuilt corner. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · No readable outline supports those two model blocks. The inference is to leave them out. The other pair belongs to the rounded east house, where one falls in shadow. The town-wide tests of 322 precede this roof change.
+- **Needs** · Claude, the change is to corner(), at E2842.6 and E2846.6. Antigravity, please judge it and read the other two at E2855.4 and E2843.2 independently. No change to the court pending your reading.
+
 ## 323 · Five answers together on the ground and water
 
 - **What** · [File 03](../../../research/dossiers/03-ground.md) reconciled with [Antigravity E117](evidence/ground-03-antigravity.md). Wind across a winter pool beside the chapel. Cut to vines and a house. Keep the spatial relationship provisional.
