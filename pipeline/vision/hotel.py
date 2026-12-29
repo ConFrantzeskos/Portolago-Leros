@@ -18,7 +18,9 @@ What governs each part
                    balconies, corner door 1.10 x 2.70 up three steps of 15 cm under a flared hood,
                    4.65 m from the wing's floor to the roof, second floor 0.30 above that, niche in the
                    east wall, wooden spiral stair to the terrace under a tilting skylight, and the
-                   stair of 25 x 20/28 in a round-backed turret.
+                   stair of 25 x 20/28 in a round-backed turret. The sheet cuts the tower's north-east corner off
+                   and sets the turret diagonally behind it, and so it was built: placed on the air photograph
+                   of 1940, three views of the square, and two pictures of today, one of them from the north.
   Foot, arcade     Read on 28 December 2026 from five pictures unrolled on to the walls: the two finished views from the
   and portals      south-west, a postcard from the south-east with a parked car (Greek News Agenda), the sea front from the
                    jetty, and a sharp photograph of the restored front (2022). A plinth 0.27 m high runs round the pillars
@@ -33,7 +35,8 @@ What governs each part
                    back, the sea front from the jetty (1944 to 1949), the market restorers' two air pictures of
                    2024 (KAAF), one from the water and the satellite's. Photographs of the rebuilt frame (2021)
                    give the mouldings, remade on the old lines. Where today differs from 1940, 1940 is built.
-                   Lengths and heights are good to 0.1 m. The tower is 8.05 m square, not 8.5 as on the
+                   Lengths and heights are good to 0.1 m. Balcony doors 1.19 x 3.2 m in a frame of 0.20 m, and the
+                   ochre frames of the upper floors, unrolled from eight pictures. The tower is 8.05 m square, not 8.5 as on the
                    pencil sheet. The sea wing stands 1.56 m behind it by the photographs, 1.5 on the printed plan.
   Colour           White render and ochre fields, the hue as restored. The fields are a deeper ochre than
                    today's because in the 1930s they print darker than the sandstone portals beside
@@ -46,7 +49,8 @@ What governs each part
 The sheet draws the salone one storey high (about 4 m clear), with bedrooms above it. The tall ochre field outside
 runs across both floors. No source seen here shows a double-height room.
 
-Inferred: the lobby stair and all partitions on the ground floor, room divisions in the wings, the
+Inferred: the round light and the tall window in the tower's north wall (one picture of today shows them, none
+of the time), the second light in the turret's aslant side (1940 alone), the lobby stair and all partitions on the ground floor, room divisions in the wings, the
 back of the sea wing, the court's ground floor, door and window joinery, tile patterns (the thesis gives only cement tiles, 20 x 20 cm, of
 several patterns and colours), and all furniture. The press of 1938 lists 19 rooms, 29 beds,
 6 baths, restaurant, bar, billiards, reading room and reception rooms.
@@ -78,6 +82,12 @@ F0, F1, FS, F2 = 0.0, 5.10, 5.55, 10.05
 LOW = -0.55                                           # the foot of every wall, below the lowest pavement
 SILL, DOOR, LEAF = 0.85, 3.39, 2.75                               # head of the doors in the arcade and of their leaves: 2.86 and 2.42 m as measured, after the photograph of 2022 and the sea front of 1944-49
 ROOF, WALL, CROWN = 9.75, 10.30, 13.96
+# The tower's north-east corner is cut on the slant behind the stair turret, from CUT[0] on its east side to CUT[1] on its north side. In measured metres
+# (35.09, -9.42) and (36.65, -10.69): the square's print, the air photograph of 1940, a postcard and two air pictures of today; the pencil sheet has its door there.
+CUT = ((E, -0.76), (37.57, N))
+# The turret in measured metres: the middle of its round nose, the nose's radius, how far the slant turns from west towards north, its length, the north wall
+# and the west wall; and the coping's top and underside. Four prints solved together, each left out in turn: 0.1 m at the nose, 0.4 m along the slant.
+TURRET = dict(at=(35.40, -10.05), r=0.70, turn=43.3, long=3.20, north=-13.32, west=38.20, top=12.73, under=12.53, lights=(0.52, 2.52))
 STRING, HEAD = 4.78, 3.60
 T, THICK = 0.45, 0.55                                 # wing walls (inferred), tower walls (sheet)
 
@@ -720,13 +730,29 @@ def outer():
                 ("arc", ROUND[:2], ROUND[2], -90, 0), *line((ROUND[0] + ROUND[2], ROUND[1]), (ROUND[0] + ROUND[2], -21.86), (WEST, -21.6), (WEST, N)))
 
 
+def turret():
+    """The stair turret's outer wall, from inside the tower's east wall round the nose, along the slant and round the back to the tower's north wall.
+    Returns it on the old sheet, with the place of its slant."""
+    c, r, a = TURRET["at"], TURRET["r"], radians(TURRET["turn"])
+    along, out_ = (cos(a), -sin(a)), (-sin(a), -cos(a))
+    round_ = []
+    for k in range(41):
+        v = radians(130 * (1 - k / 40))
+        round_.append(tuple(c[i] + r * (out_[i] * cos(v) - along[i] * sin(v)) for i in (0, 1)))
+    end = tuple(round_[-1][i] + TURRET["long"] * along[i] for i in (0, 1))
+    pts = [q for q in round_ if q[0] < 35.27] + [end, (end[0], TURRET["north"]), (TURRET["west"], TURRET["north"]), (TURRET["west"], -10.40)]
+    pts = [(sheet_x(x), survey.back(y, survey.RUN)) for x, y in pts]
+    q = Path.poly(pts)
+    return q, q.at[len(pts) - 5], (q.at[len(pts) - 4] - q.at[len(pts) - 5]) / TURRET["long"]
+
+
 def plan():
     """The outline above as an area, and with the tower."""
     arc = [(ROUND[0] + ROUND[2] * cos(radians(a)), ROUND[1] + ROUND[2] * sin(radians(a))) for a in range(-90, 1, 6)]
     turn = [(COURT - CURVE * (1 - cos(radians(a))), -7.52 - CURVE * (1 - sin(radians(a)))) for a in range(90, -1, -6)]
     wings = Polygon([(E, SEA), *END] + turn + [(COURT, STEP), (BLOCK, STEP), (BLOCK, -24.08)] + arc +
-                    [(ROUND[0] + ROUND[2], -21.86), (WEST, -21.6), (WEST, N), (E, N)])
-    return wings, box(E, N, W, S)
+                    [(ROUND[0] + ROUND[2], -21.86), (WEST, -21.6), (WEST, N), CUT[1], CUT[0]])
+    return wings, Polygon([(W, S), (E, S), *CUT, (W, N)])
 
 
 def runs(length, gaps):
@@ -876,9 +902,12 @@ def wings(walls, trims, wood, blinds, panes, tubes, soft, rnd):
             trims.tube([q(0, z, 0.11), q(0, z + 0.05, 0.11)], 0.055, "lead", 14)
             trims.tube([q(0, z + 0.025, -0.02), q(0, z + 0.025, 0.08)], 0.012, "lead", 8)
 
-    band = lambda s0, s1, z1, k=0.17, side=0.45: box(s0, 4.84, s1, z1).difference(box(s0 + side, 4.5, s1 - side, z1 - k))
-    trims.panel(u, band(sea(34.86), sea(5.74), 9.10), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
-    trims.panel(u, band(west(-20.30), west(-3.27), 9.10), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
+    # The ochre frames round the upper floor, in measured metres: outer and inner ends, underside and top. To the sea from four pictures of its corner by the tower
+    # (34.17 to 34.30) and two of its far end; to the west from two prints, where the tower's corner hides all but the inner edge of the near upright.
+    band = lambda a, b, c, d: box(a, 4.84, d, sheet_z(8.38)).difference(box(b, 4.5, c, sheet_z(8.07)))
+    along_sea, along_west = (lambda x: sea(sheet_x(x))), (lambda y: west(survey.back(y, survey.RUN)))
+    trims.panel(u, band(*(along_sea(x) for x in (34.22, 33.92, 6.64, 6.34))), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
+    trims.panel(u, band(*(along_west(y) for y in (-27.59, -27.16, -11.97, -11.54))), 0.032, -0.03, "ochre", "ochre", "ochre", "ochre")
     for p0, p1 in ((0.0, sea(PARTY)), (a[6], a[7]), (a[-3], a[-1])):
         trims.profile(u, half_round(0.068, STRING), "string", p0, p1)
     coping(trims, u, T, WALL, 0.26, "trim")
@@ -903,8 +932,8 @@ def course(rnd, z0, z1, low, high):
 
 
 def portal(b, path, c):
-    """The sandstone frame of a tower portal, in measured metres: three bands, each standing 0.20 m behind the one outside it, laid in single stones of a
-    third of a metre with a few cut in two. The joints are those of the photograph of 2022 in size, not one by one."""
+    """The sandstone frame of a tower portal, in measured metres: three bands, the middle one 0.20 m behind the outer, the inner
+    0.16 m behind that, laid in single stones of a third of a metre with a few cut in two. The joints are those of the photograph of 2022 in size, not one by one."""
     rnd = random.Random(int(c * 10))
     g, edges = 0.0015, [OPENING / 2]
     for wide, _ in BANDS:
@@ -928,17 +957,25 @@ def portal(b, path, c):
 
 
 def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
-    p = Path.poly([(W, S), (E, S), (E, N), (W, N)], closed=True)
-    sea, east, west = (lambda x: W - x), (lambda y: 8.5 + S - y), (lambda y: 25.5 + y - N)
+    p = Path.poly([(W, S), (E, S), *CUT, (W, N)], closed=True)
+    sea, east, north, west = (lambda x: W - x), (lambda y: 8.5 + S - y), (lambda x: p.at[3] + x - CUT[1][0]), (lambda y: p.at[4] + y - N)
     cs, cw = sea(40.16), west(2.15)
-    sill, head = 5.49, 8.55
+    # The doors to the two balconies: 1.19 m wide and 3.2 m high in a flat frame of 0.20 m, whose head lies at 8.14; a postcard, the square's print and the wall
+    # today agree to 5 cm. They have not been changed.
+    sill, head, lintel, wide_ = 5.49, sheet_z(7.95), sheet_z(8.14), 1.255
     field = lambda c: box(c - 2.55, 5.40, c + 2.55, 12.20)
     half, over = (OPENING / 2 + BANDS[0][0] - 0.01) / 0.948, sheet_z(HEADS[1] - 0.01)        # behind the innermost band of the portal
     gate = lambda c: box(c - half, -1, c + half, over)
     holes = [field(c) for c in (cs, cw)] + [box(c - half, 4.0, c + half, over) for c in (cs, cw)]
     bull = lambda r: eye(east, 2.08, survey.RUN, 12.74, r)
-    up = [(east(4.34), 0.90), (east(0.76), 0.90)]             # the two windows to the east and the small round light between them: the square's photograph, and that of 1940
-    holes += [rect(s, 11.12, w, 1.98) for s, w in up] + [bull(0.40)]
+    # Two windows to the east with a small round light between them: the square's photograph, a postcard and the air photograph of 1940. The north wall has a
+    # window and a round light on the same levels: today's air picture from the north, and the window also on the pencil sheet of the second floor.
+    up = [(east(4.28), 0.96), (east(0.70), 0.96), (north(42.36), 0.96)]
+    back_ = lambda r: eye(north, 40.01, survey.ALONG, 12.74, r)
+    holes += [rect(s, 11.12, w, 1.98) for s, w in up] + [bull(0.40), back_(0.40)]
+    # The corner door of the first floor up three steps, and the way in from the turret on the second.
+    skew = p.at[2] + 1.06
+    holes += [rect(skew, FS, 1.10, 2.70), rect(skew, F2, 1.00, 2.10)]
     holes += [rect(east(3.12), FS - 0.03, 1.28, 1.19)]
     walls.wall(p, THICK, STRING, CROWN - 0.03, holes, back="inside", reveal="wall")
     # At ground level the porch opens into both porticoes, and the hotel's corner door faces the square through it.
@@ -954,8 +991,9 @@ def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
         q = lambda t: tuple(p.map(s + t, 0, -THICK - 0.06))[:2]
         drape(soft, q(-w / 2 - 0.05), q(-0.02), 11.1, 13.15, "tulle", rnd, 11, 0.02)
         drape(soft, q(0.16), q(w / 2 + 0.05), 11.1, 13.15, "tulle", rnd, 11, 0.02)
-    wood.panel(p, bull(0.402).difference(bull(0.345)), -0.16, -0.22, "sash", "sash", "sash", "sash")
-    panes.panel(p, bull(0.35), -0.188, -0.192, "glass", "glass", "glass", "glass")
+    for light_ in (bull, back_):
+        wood.panel(p, light_(0.402).difference(light_(0.345)), -0.16, -0.22, "sash", "sash", "sash", "sash")
+        panes.panel(p, light_(0.35), -0.188, -0.192, "glass", "glass", "glass", "glass")
 
     corners = [measured(*q) for q in ((W, S), (E, S), (E, N), (W, N))]
     true = Path.poly(corners, closed=True)
@@ -963,18 +1001,18 @@ def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
     portal(stones, true, true.at[3] + survey.along(2.15, survey.RUN) - corners[3][1])
     for c in (cs, cw):
         # The ochre field is sunk 12 cm, with the door and a small sunk panel cut into it.
-        cut = [rect(c, sill, 1.15, head - sill), rect(c, 8.78, 1.52, 1.89)]
+        cut = [rect(c, sill, wide_, head - sill), rect(c, lintel + 0.01, 1.52, 10.67 - lintel - 0.01)]
         walls.panel(p, field(c).difference(unary_union(cut)), -0.12, -THICK, "ochre", "inside", "ochre", "ochre")
-        walls.panel(p, rect(c, 8.77, 1.54, 1.91), -0.19, -THICK + 0.01, "ochre", "inside", "ochre", "ochre")
+        walls.panel(p, rect(c, lintel, 1.54, 10.68 - lintel), -0.19, -THICK + 0.01, "ochre", "inside", "ochre", "ochre")
         edge = box(c - 2.55, 5.40, c + 2.55, 12.20).difference(box(c - 2.25, 5.0, c + 2.25, 11.90))
         trims.panel(p, edge, -0.045, -0.14, "ochre", "ochre", "ochre", "ochre")
         roll(trims, p, [(c - 2.51, 5.48), (c - 2.51, 12.16), (c + 2.51, 12.16), (c + 2.51, 5.48)], 0.085, -0.025, "ochre", 16)
-        whole = rect(c, sill, 1.15 + 0.52, head - sill + 0.26).difference(rect(c, sill - 0.01, 1.15, head - sill + 0.01))
+        whole = rect(c, sill, wide_ + 0.42, lintel - sill).difference(rect(c, sill - 0.01, wide_, head - sill + 0.01))
         trims.panel(p, whole, 0.0, -0.12, "frame", "frame", "frame", "frame")
         state = 58 if c == cs else 0
-        french(wood, panes, p, c, sill + 0.03, 1.15, head - sill - 0.03, -0.30, rows=5, swing=state, mat="sash")
+        french(wood, panes, p, c, sill + 0.03, wide_, head - sill - 0.03, -0.30, rows=5, swing=state, mat="sash")
         # The panel over the door is empty, with a ledge at its foot, as in the photograph of the finished hotel.
-        ledge(trims, p, c - 0.56, c + 0.56, 9.02, -0.03, 0.27, "inside", into=0.20, lip=0.01)
+        ledge(trims, p, c - 0.56, c + 0.56, lintel, -0.03, 0.27, "inside", into=0.20, lip=0.01)
         # Balcony: short straight returns, then a shallow curve.
         face = lambda u, v: tuple(p.map(c + u, 0, v))[:2]
         pts = segment(0, 2.885, 1.08, face, start=0.32)
@@ -987,22 +1025,19 @@ def tower(walls, trims, stones, wood, panes, tubes, small, soft, rnd):
         q = Path.poly(pts)
         trims.profile(q, half_round(0.068, STRING), "string")
 
-    # The stair turret behind the tower. The archive sheet gives its round nose, the photograph of 1940 its place at the tower's north-east corner,
-    # its two tall lights and the lower head with a door on to the roof.
-    r, x0, x1, y0, y1 = 1.30, 36.21, 40.15, -4.35, N
-    nose = [(x0 + r - r * cos(pi / 2 * k / 9), y0 + r - r * sin(pi / 2 * k / 9)) for k in range(10)]
-    q = Path(*[("line", (x0, y1 + 0.3), nose[0]), ("arc", (x0 + r, y0 + r), r, 180, 270), ("line", nose[-1], (x1, y0)), ("line", (x1, y0), (x1, y1 + 0.3))])
-    tall = [(0.3 + 0.72, 0.42), (q.at[1] + r * 0.42, 0.42)]
-    walls.wall(q, 0.22, 9.4, 12.92, [rect(s, 10.02, w, 2.62) for s, w in tall], back="inside", reveal="wall")
+    # The stair turret stands on the slant across the tower's north-east corner, as the pencil sheet of the second floor draws it: a round nose out of the
+    # tower's east wall, a wall to the north-east with two tall lights, and a flat roof that runs on over the cut corner of the tower.
+    q, s0, k = turret()
+    under, top = sheet_z(TURRET["under"]), sheet_z(TURRET["top"])
+    sill_, head_ = sheet_z(9.50), sheet_z(12.38)
+    tall = [(s0 + k * t, 0.56) for t in TURRET["lights"]]
+    walls.wall(q, 0.22, 9.4, under, [rect(s, sill_, w, head_ - sill_) for s, w in tall], back="inside", reveal="wall")
     for s, w in tall:
-        casement(wood, panes, q, s, 10.02, w, 2.62, 1, 4, -0.11, mat="sash")
-    shell = Polygon(nose + [(x1, y0), (x1, y1 + 0.02), (x0, y1 + 0.02)])
-    walls.slab(shell.buffer(-0.02), 12.80, 12.92, "wall")
-    trims.slab(shell.buffer(0.09).difference(box(E, N, W + 1, S)), 12.92, 13.06, "trim")
-    head = Path.poly([(38.05, y0 - 0.02), (38.05, -5.80), (x1, -5.80), (x1, y0 - 0.02)])
-    walls.wall(head, 0.20, 9.4, 11.95, [rect(0.72, ROOF + 0.02, 0.80, 1.90)], back="inside", reveal="wall")
-    shutter_door(wood, head, 0.72, ROOF + 0.02, 0.80, 1.90, -0.10)
-    trims.slab(box(38.05, -5.80, x1, y0 - 0.02).buffer(0.07, join_style=2).difference(shell.buffer(0.01)), 11.95, 12.07, "trim")
+        casement(wood, panes, q, s, sill_, w, head_ - sill_, 1, 5, -0.11, mat="sash")
+    coping(trims, q, 0.22, under, top - under, "trim", inner=0.10)
+    lid = unary_union([Polygon([q.map(s, 0, -0.10)[:2] for s in [q.length * i / 400 for i in range(401)]] + [CUT[1], CUT[0]]).buffer(0), Polygon([*CUT, (E, N)])])
+    lid = lid.difference(plan()[1].buffer(-0.02, join_style=2))
+    walls.slab(lid, under - 0.12, top - 0.05, "wall", under="inside")
     # Tilting skylight over the wooden stair, kept below the parapet.
     trims.slab(box(42.25, 4.25, 43.35, 5.35).difference(box(42.33, 4.33, 43.27, 5.27)), 13.25, 13.52, "wall")
     panes.slab(box(42.30, 4.30, 43.30, 5.30), 13.522, 13.530, "glass")
@@ -1034,7 +1069,12 @@ def foot(beads, feet, laid, steps, stones, outside):
         laid.slab(line.intersection(part), -0.25, 0.0, "band")
         laid.slab(walk.buffer(-0.72, join_style=2).intersection(part), -0.25, 0.0, "portico")
     # Where the last opening runs through to the cinema's own arcade.
-    laid.slab(Polygon([(1.26, -4.215), (5.15, -4.215), (5.15, -3.785), (1.26, -4.188)]), -0.25, 0.0, "kerb")
+    # The sill between the two floors meets the cinema's tiles on their own line and at their own height, 18 mm up at the west end
+    laid.slab(Polygon([(1.26, -4.215), (5.15, -4.215), (5.15, -3.776), (1.26, -4.179)]), -0.25, -0.02, "kerb")
+    sill = [(1.26, -4.215, 0.0), (5.15, -4.215, 0.0), (5.15, -3.776, 0.0183), (1.26, -4.179, 0.0)]
+    laid.face(sill, "kerb")
+    for (x0, y0, z0), (x1, y1, z1) in zip(sill, sill[1:] + sill[:1]):
+        laid.face([(x0, y0, -0.02), (x1, y1, -0.02), (x1, y1, z1), (x0, y0, z0)], "kerb")
     whole = unary_union([walk, lie(wings_), lie(tower_)]).buffer(0.02, join_style=2)
     apron = whole.buffer(2.6, join_style=2).difference(whole).difference(box(-9, -40, 5.2, 40)).difference(box(4, -23.5, 31.2, -15.8)).difference(box(4, -40, 25.6, -15.8))
     for part in parts:
@@ -1155,7 +1195,7 @@ def portico(walls, trims, floors, wood, panes, small, soft, rnd):
 def decks(walls, trims, floors, panes, wood):
     """Upper floors, ceilings and roofs."""
     wings_, tower_ = plan()
-    inside = wings_.buffer(-0.30, join_style=2).difference(tower_.buffer(0.02, join_style=2))
+    inside = wings_.union(tower_).buffer(-0.30, join_style=2).difference(tower_.buffer(-0.02, join_style=2))      # up to the tower's walls and 2 cm into them
     well = box(28.65, -7.2, 34.02, -3.92)
     behind = floor_plan()[1].buffer(-0.31, join_style=2)
     ground = wings_.buffer(-0.30, join_style=2).intersection(behind)
@@ -1209,10 +1249,10 @@ def decks(walls, trims, floors, panes, wood):
     floors.slab(core, F2 - 0.05, F2, "plain")
     floors.slab(core.difference(box(42.33, 4.33, 43.27, 5.27)), 13.10, 13.30, "roof", under="inside")      # open under the skylight
     # Rooms on the tower's second floor, enough to stand behind its windows.
-    p = Path.poly([(39.6, 5.9), (39.6, -1.6)])
+    p = Path.poly([(39.5, 5.9), (39.5, -1.6)])
     walls.wall(p, 0.10, F2, 13.10, face="inside", back="inside")
     for y in (1.35, 2.75):
-        walls.wall(Path.poly([(36.4, y), (39.45, y)]), 0.10, F2, 13.10, face="inside", back="inside")
+        walls.wall(Path.poly([(36.4, y), (39.4, y)]), 0.10, F2, 13.10, face="inside", back="inside")
 
 
 def stair(b, tubes):
@@ -1241,7 +1281,7 @@ def stair(b, tubes):
     b.slab(box(back, far[0], turn + 0.02, near[1] + 0.02), mid - 0.035, mid, "marble")
     flight(turn, 1, *far, mid)
     # Nickelled handrail over two lower tubes, turning at the landing.
-    a, d, e = (start + 0.05, near[1] - 0.06), far[1] + 0.09, near[1] + 0.05
+    a, d, e = (start + 0.05, near[1] - 0.06), far[1] - 0.06, near[1] + 0.05
     for h, r, m in ((0.92, 0.022, "beech"), (0.62, 0.011, "chrome"), (0.34, 0.011, "chrome")):
         tubes.tube([(a[0], a[1], F0 + rise + h - 0.05), (turn, a[1], mid + h), (back + 0.15, a[1], mid + h)], r, m, 12)
         tubes.tube([(turn - 0.05, d, mid + h), (turn, d, mid + rise * 0.6 + h), (start, d, top + h), (start + 0.28, d, top + h)], r, m, 12)
@@ -1256,7 +1296,9 @@ def stair(b, tubes):
     tubes.tube([(back + 0.20, a[1], mid), (back + 0.20, a[1], mid + 0.92)], 0.012, "chrome", 10)
     for x in (back, X(30.6), X(32.4), start + 0.11):
         tubes.tube([(x, e, top), (x, e, top + 0.92)], 0.012, "chrome", 10)
-    well = box(X(28.65), Y(-7.2), X(34.02), Y(-3.92))
+    # The same line as the opening in the floor above, which decks() cuts on the old sheet: carried over point by point, since the survey bends that sheet
+    rim = Polygon([measured(x, y) for x, y in box(28.65, -7.2, 34.02, -3.92).segmentize(0.05).exterior.coords])
+    well = rim.simplify(0.0005)
     b.slab(well.buffer(0.05, join_style=2).difference(well.buffer(-0.02, join_style=2)), survey.along(4.44, survey.UP), top + 0.006, "marble")
     b.turned(start + 0.10, a[1], [(0, F0), (0.045, F0), (0.045, F0 + 1.06), (0.06, F0 + 1.08), (0.06, F0 + 1.11), (0, F0 + 1.14)], "beech", 24)
 
@@ -1344,14 +1386,14 @@ def salone(b, wood, fit, small, soft, rnd):
     # Doors to the wing and to the straight stair stand where the sheet has them.
     coats = [(Path.poly([(x0, y1), (x1, y1)]), [rect(cs - x0, sill - 0.06, 1.15, head - sill + 0.06)]),
              (Path.poly([(x1, y1), (x1, y0)]), [rect(y1 - cw, sill - 0.06, 1.15, head - sill + 0.06)]),
-             (Path.poly([(x1, y0), (x0, y0)]), [rect(x1 - 38.98, FS - 0.06, 1.04, 2.48)]),
-             (Path.poly([(x0, y0), (x0, y1)]), [rect(3.12 - y0, FS - 0.06, 1.28, 1.22), rect(0.62 - y0, FS - 0.06, 1.04, 2.48)])]
+             (Path.poly([(x1, y0), (37.75, y0)]), [rect(x1 - 38.98, FS - 0.06, 1.04, 2.48)]),
+             (Path.poly([(x0, -0.27), (x0, y1)]), [rect(3.12 + 0.27, FS - 0.06, 1.28, 1.22), rect(0.62 + 0.27, FS - 0.06, 1.04, 2.48)])]
     for p, holes in coats:
         b.panel(p, box(0, FS - 0.01, p.length, top).difference(unary_union(holes) if holes else Polygon()), 0.015, 0.0, "sage", "sage", "sage", "sage")
         for s0, s1 in runs(p.length, [(h.bounds[0] - 0.14, h.bounds[2] + 0.14) for h in holes]):
             fit.block(p, s0, s1, FS, FS + 0.18, 0.034, 0.0, "slate")
     shutter_door(wood, coats[2][0], x1 - 38.98, FS, 0.96, 2.35, 0.012, out=0.045)
-    shutter_door(wood, coats[3][0], 0.62 - y0, FS, 0.96, 2.35, 0.012, out=0.045)
+    shutter_door(wood, coats[3][0], 0.62 + 0.27, FS, 0.96, 2.35, 0.012, out=0.045)
     # The corner door up three steps from the wing, 1.10 x 2.70 on the sheet.
     skew = Path.poly([(37.75, y0 + 0.01), (x0 + 0.01, -0.27)])
     c = skew.length / 2

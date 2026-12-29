@@ -27,7 +27,7 @@ Ranked by how much each would change in the reconstruction.
 | 7 | Sorties **ME/528** (27 Apr 1943) and **ME/569** (25 May 1943), NCAP, with the 95 annotated prints made from them, **MIPI 9711**, card 32-0307, RG 341 (C) | Both towns and every battery, in peace condition, named. | none |
 | 8 | The specification for the **ten INCIS houses**: INCIS papers, or the Demanio (N) | The best hope of a written list of colours and finishes for a whole quarter. | none |
 | 9 | Family albums of two officers who served at Leros in 1937 to 1940, through AIAL, and the **1944 colour slide** in the Schenk collection at full size (N) | The finished town, unbombed, at eye level; and the only colour view of its sea front near the period that we know of. | none |
-| 10 | *Il Messaggero di Rodi*, issues of 25 to 30 Nov 1933, 20 to 24 Apr 1938 and Oct 1938 (P) | Opening reports of the Dogana, hotel and cinema: the likeliest place for interiors, colours and flags. | **gak-rhodes.el** |
+| 10 | *Il Messaggero di Rodi*, issues of 25 to 30 Nov 1933, **18 to 24 Apr 1938** and Oct 1938 (C — **already digitized in HD at University of Padua**, 303 complete issues for 1938, `E0017`–`E0020`) | Opening reports of the Dogana, hotel, town hall and cinema, plus exact 18–24 April 1938 ship calls, film bills, prices and daily weather. **Fastest route:** owner requests credentials for `messaggerorodi.beniculturali.unipd.it` from **Prof. Francesco Scalora (`francesco.scalora@unipd.it`)**. | **gak-rhodes.el** (plus Padua email for owner) |
 
 **Four of the ten have a letter: 1, 5, 6 and 10. Six have none: 2, 3, 4, 7, 8 and 9.** Two new letters, to the US National Archives (2, 4, 7) and to NCAP (2, 3, 7), would cover four of the six. The others need one to AIAL and one to the INCIS papers or the Demanio.
 
@@ -296,7 +296,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
 - *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
 - ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
-- Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).
+- ~~Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).~~ **Identified (File 24, E0011):** Dimitris Isichos, *Η πόλη του Λακκιού της Λέρου – La città di Portolago* and *Η νήσος Λέρος, το απόρθητο νησί του Μεσογείου* (Athens, 2014); physical volumes still needed.
 - Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
 - Martelli, *Una sigaretta sotto il temporale*, 1988; Spigai, *Lero*; Gander, *Long Road to Leros*, 1945: memoirs (r5).
@@ -311,6 +311,90 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - cmc.byzart.eu: Paolini's colour drawings of 1936 at full size (r9). ibccdigitalarchive.lincoln.ac.uk: RAF log books naming Leros (r9, reviewer).
 - archive.org: `cant-z-501` (Z.501 manual, 1940); `ju-88-a-4-flugzeug-handbuch-teil-1-...`; `regiaaero`; `la-forza-aere-della-regia-marina-testo_202507`; `araldica-della-regia-aeronautica-volume-primo`, `-secondo`; `i-sommergibili-italiani-1895-1962_202507` (r6). NACA Circular 43, 19930090620, for the CR.20 (r6).
 - Shop and street photographs in the archive behind The Leros Way: signs, vehicles, post box (r6).
+
+### Literature · 28 December follow-up
+
+[File 24](dossiers/24-what-has-been-written.md) and [register](dossiers/24-what-has-been-written.csv). Key unopened printed works still needed to close secondary-source chains:
+- **Dimitris Isichos**, *Πανόραμα της Λέρου* (Athens, 1989, pp. 145–156) and his two 2014 Athens volumes above (to verify the original Greek ancestor of `X0038` p. 351 / `E0005`).
+- **Gresleri, Massaretti & Zagnoni (eds.)**, *Architettura italiana d'oltremare 1870–1940* (Venezia: Marsilio, 1993, esp. F. I. Apollonio p. 319); **Francesca Calace (ed.)**, *«Restituiamo la Storia»* (Roma: Gangemi, 2012); **Annalisa Giglio**, *Città del Mediterraneo: Kos* (Bari: PolibaPress, 2009); **Biennale di Venezia 2006** (*Città di pietra*, Marsilio, Portolago section by Pagano, Ria, Sivo & Tau).
+- **Vassilis Colonas**, *Ιταλική Αρχιτεκτονική στα Δωδεκάνησα 1912–1943* (Athens: Olkos, 2002/2004, pp. 66–71); **Riccardo Forte**, *Rationalisme colonial et héritage méditerranéen* (RIPAM 7, FrancoAngeli Open Access, 2019 — full pages behind Issuu `E0013`).
+- **Contemporary 1933–42 minor Italian colonial periodicals** (*Rivista delle Colonie*, *L'Azione Coloniale*) and original **Il Messaggero di Rodi** run (GAK Rhodes / BNCR) — zero dedicated 1933–43 Portolago feature found in *Architettura*, *Domus*, *Casabella* or *Rassegna di Architettura*.
+- **Do not order:** Four uncorroborated ghost titles listed on `gianophaps.it/metamorfosi-di-leros/` (`E0016`: *Kanceff 1997 Dedalo*, *Bologna 2006 Alinea*, *Trentin 2010 Edilstampa*, *Caffarelli 2000–2010 La Sapienza*).
+
+### April 1938 · 28 December follow-up
+
+[File 12](dossiers/12-one-week-in-april-1938.md) and [register](dossiers/12-one-week-in-april-1938.csv). Items needed to complete page-by-page reconstruction of 18–24 April 1938:
+- **University of Padua digital archive of *Il Messaggero di Rodi*** (`https://messaggerorodi.beniculturali.unipd.it/`, `E0017`–`E0020`, `ricerca/ricerca.html` HTTP 401): 6,280 issues / 24,347 HD scans incl. **all 303 issues of 1938** (4 pp., Page 4 in Modern Greek until 16 Aug 1938; director Attilio Romano from 5 Apr 1938). Owner writes to **Prof. Francesco Scalora (`francesco.scalora@unipd.it`)**, Dipartimento dei Beni Culturali, Piazza Capitaniato 7, 35139 Padova, for research credentials — unlocks 18–24 Apr 1938 news, Portolago 21 Apr inaugurations, steamer calls, Rhodes/Leros cinema bills, local *calmiere* prices, wages, civil time-zone evidence, and daily Rhodes weather.
+- **ISTAT, *Annuario Statistico Italiano 1940*** (`ebiblio.istat.it/digibib/Annuario%20Statistico%20Italiano/RAV0040597ASI1940.pdf`, p. 107 — Rhodes & Kos observatory weather tables): returned `HTTP 403` (`refused`) to automated access; open manually in a browser.
+- **Adriatica S.A. di Navigazione, *Itineraries April–December 1938* brochure** (indexed on `timetableimages.com/maritime/images/archives.htm`): exact April 1938 weekday/clock arrival hours at Portolago/Leros (not printed on the May 1938 route summary `E0021`).
+- **Regia Marina Aegean command order (May 1938):** exact changeover date from winter wool (*divisa blu*) to summer white (*divisa bianca*) in the Dodecanese (`USMM` / `MR`).
+
+### Buildings (File 01) · 28 December follow-up
+
+[File 01](dossiers/01-the-nineteen-buildings.md) and [register](dossiers/01-the-nineteen-buildings.csv). Items needed specifically for the next five shells (`town-hall`, `customs`, `balilla`, `club`, `church`):
+- **Town Hall (`town-hall`):** Original full-size prints behind `O0375`/`X0039 Fig. 213` (Municipio from the water; GAK Rhodes / Leros / SAIA) and `I0148`/`O0295` (Piazza Littoria unobstructed view of the lost wing); drum elevation height sheet in GAK Leros `GRGSA-LER_MUN002 F000004`; any pre-1950 ground photograph of the *Via del Re* (west) or *Via dei Veneziani* (north) flanks.
+- **Casa del Balilla (`balilla`):** Five original working sheets **`CASA BALILLA - LERO`** (`E0002`, GAK Leros `F000001`, illegible at panel 08 `800×600`) for all written heights and dimensions; *Il Messaggero di Rodi* 28 Nov 1933 opening and 1939 alteration notice (at Padua).
+- **Officers' Club (`club`, *Villa Apostolidi*):** Any intact 1934–1942 ground-level close-up photograph and dimensioned drawings (`I0007`/`O0353` has zero written heights and no scale bar; whether the 5-arched-door wing was ever built remains open).
+- **Customs House (`customs`) & Church (`church`):** GAK Leros `F000002` (10 Customs sheets) & `F000007` (San Francesco drawings; note Raspollini `Fig. 42` belongs to Elementary School, not Church or Town Hall).
+
+### Shops of 1938 (File 10) · 28 December follow-up
+
+[File 10](dossiers/10-the-shops-of-1938.md) and [register](dossiers/10-the-shops-of-1938.csv). Offline commercial archives needed to close shopkeepers, signs, and telephone numbers:
+- **1936–1939 Dodecanese telephone & commercial directories:** *Elenco degli abbonati al telefono* (*Isole Italiane dell'Egeo*) and *Annuario Generale d'Italia* / *Guida Commerciale* Leros entries (GAK Rhodes & BNCR/BNCF) — zero 1938 Portolago shop telephone numbers or *Banco di Roma* branch records found online.
+- **1938 commercial advertisements & Market tenders:** Digitised 1938 *Il Messaggero di Rodi* run at the University of Padua (303 issues; see April 1938 follow-up above) and GAK Rhodes *Governo delle Isole Italiane dell'Egeo* commercial licences & *appalti* (Market `PESCHERIA` / `MACELLERIA` / 12 stall leases, Town Hall `FARMACIA` concession, exact date of the 1938 30% private share sale of T.E.M.I.).
+- **Parcel-to-tenant commercial register:** GAK Leros `GRGSA-LER_MUN002` municipal shop licences and cadastre to match the 13 `G0041` *Via Querini Stampalia* concessionaires (`Zaccaria`, `Veneto`, `Luludi`, `Miri`, `Fiorillo`, `Castori`, `Janussi`, `Papafingo`, `Dimitrachi`, `Fascio`), *Via dei Veneziani* shops, `AL SOVRANO DEI PROFUMI` (`W0143`), corner café (postcard 37674), and Francesco Gargiulo's wine shop (`E0028`) to exact bays.
+
+### How the town came to be (File 11) · 28 December follow-up
+
+[File 11](dossiers/11-how-the-town-came-to-be.md) and [register](dossiers/11-how-the-town-came-to-be.csv). Offline administrative, financial, and labour archives needed:
+- **Building contract sums (*appalti*), *collaudi*, & total Portolago spend:** GAK Rhodes (*Direzione LL.PP.* files for contractors *Spaini*, *ing. Bocesare*, *Urban*, *Maddalena*, *De Martis e Sardelli* and site supervisors *Miari*, *Cesare Loi*, *Mario Panerai*), ASDMAE (*Affari Politici Dodecaneso*), ACS (I.N.C.I.S. housing loans), and USMM (Regia Marina military spend).
+- **Expropriation files (113+ cases, 1928–1935) & *Libri Fondiarî* of *Comune di Portolago* (`D.G. 132/1929`):** GAK Leros (`GRGSA-LER_MUN002` / cadastre) and GAK Rhodes (*Commissione* / *Tribunale Fondiario*) for expropriated owners, lire/m² paid, and appeals.
+- **Workmen's rolls & primary wage tariffs:** GAK Rhodes (*LL.PP.* contractor payrolls) and University of Padua *Il Messaggero di Rodi* (1933–39) to test the uncorroborated local `40–50 lire` vs `6–10 lire` wage claim (`F121`) and document workforce numbers/origins.
+- **Rodolfo Petracco's death record:** Civil registry check at Comune di Foggia (`1961`) vs Comune di Roma (`1979`) before sending `letters/eredi-architetti.it.md`; plus signed residential sheets by **Giovanni Neri** at GAK Leros.
+
+### The people (File 13) · 28 December follow-up
+
+[File 13](dossiers/13-the-people.md) and [register](dossiers/13-the-people.csv). Offline population, garrison, club, school, and parish archives needed:
+- **ISTAT *VII* (1931) & *VIII* (21 April 1936) *Censimento della Popolazione*, Vol. V (pp. 126–131):** Both `ebiblio.istat.it` PDFs returned `HTTP 403` (`refused`) to automated access and AIAL's Issuu excerpt (`censimento.1936_dodecaneso`) blocks automated reading; open manually in a browser or library copy to recover Leros *frazioni* (Portolago town vs old villages), military vs civil split, sex, nationality, and religious community counts (Orthodox, Catholic, Jewish, Muslim).
+- **1938 peacetime garrison muster & family rolls:** **USMM / USAM / AUSSME** (Rome) and **GAK Rhodes** for exact 1938 Navy, Air Force, Army, Guardia di Finanza, and Carabinieri strengths, I.N.C.I.S. household lists, mixed-marriage counts, and exact 1922 Asia Minor refugee settlement numbers on Leros.
+- **1930s football, sports ground (*campo sportivo*), & *Dopolavoro* / *Balilla* clubs:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files) — zero 1930s Leros football club names, match fixtures, or club membership rolls survive online.
+- **Pre-1942 Catholic parish priests (*parroci*) & Portolago Italian school rolls:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) for priests serving *Casa del Balilla* and *San Francesco* before Jesuit Don Igino Lega (Feb 1942), and the **Suore Apostole del Sacro Cuore** general archive (Rome) for the ~10 pre-war sisters and pupil counts at Portolago's *Scuola Elementare e Asilo*.
+
+### How Lerians saw the Italians (File 14) · 28 December follow-up
+
+[File 14](dossiers/14-how-lerians-saw-the-italians.md) and [register](dossiers/14-how-lerians-saw-the-italians.csv). Offline court, school, song, and personal-memoir sources needed:
+- **Leros court & police records (*Pretura di Lero*, *Tribunale di Rodi*, *Carabinieri*, 1923–1940):** **GAK Rhodes** (*Governo / Giustizia / Pubblica Sicurezza*), **GAK Leros**, and **University of Padua *Il Messaggero di Rodi*** for exact counts and texts of price-cap prosecutions, language fines, political arrests, and civil disputes between Italians and Lerians.
+- **Leros-specific Greek songs, dialects, & memoirs:** **Academy of Athens Folklore Centre (ΚΕΕΛ)** and print-only Leros books (**Paraponiaris 2016**, *Τα τετράδια του Λαλή*; **Angelidou 2010**; **Georgiou 1982**) plus full text of **AIAL *Atti 80th* (2023)** (`E0035`) for Tassos Dallaris's full text and Italian family memoirs (Cerenzia, Pusceddu, Moscatelli).
+- **School attendance & inspection rolls (1934–1943):** **GAK Leros** (*Eforeia Scholon* & municipal files) and **GAK Rhodes** (*Sovrintendenza Scolastica*) for exact post-Decree 149 Greek vs Italian enrolment figures on Leros.
+
+### Civilians, 1940 to 1948 (File 20) · 28 December follow-up
+
+[File 20](dossiers/20-civilians-1940-to-1948.md) and [register](dossiers/20-civilians-1940-to-1948.csv). Offline wartime & BMA civilian records needed:
+- **1940–1945 Leros civilian death & war-damage rolls:** **GAK Leros** (civil death & 1943–47 war-damage registers), **Kinivezidou** (*Η πνοή της Λέρου* nos. 111–112), and Ministry of Reconstruction *Δωδεκάνησος* (1947/1950) to replace Wikipedia's unfootnoted `"20 civilians killed"` with primary figures.
+- **Lerian civilian refugees to Turkey/Middle East (1943–44) & Leros Jewish deportees (mid-1944):** **UK National Archives (Kew, WO/FO MERRA refugee files)** for Lerians evacuated via Turkey to Cyprus/Egypt/Palestine, and **Yad Vashem / Jewish Museum of Greece** (Rhodes–Kos deportation lists) for the ~10 Jewish residents recalled on Leros (`E0040`).
+- **British Military Administration (1945–47) & Italian civilian repatriation rolls:** **UK National Archives (Kew, WO 201 / WO 230 BMA Dodecanese)** and **ASDMAE (Rome)** for Leros BMA administrative reports, Arsenal stripping inventories, and exact counts of Italian civilians repatriated in 1940–41 (*Toscana*) and 1945–47.
+
+### After the war (File 21) · 28 December follow-up
+
+[File 21](dossiers/21-after-the-war.md) and [register](dossiers/21-after-the-war.csv). Offline institutional & statutory records needed (aggregate/legal records only — zero patient clinical files or personal names):
+- **Royal Technical Schools of Leros (1949–1964):** **GAK Athens** (Royal Welfare Fund / *Βασιλική Πρόνοια* archives) and **GAK Leros** (plus Z. Virvillis *Leriaka Nea* nos. 425–427, 2012) for annual student counts resolving the `~3,000` civil-war detainee vs `~17,000` total trainee figures.
+- **1967–1971 junta detention camps (Lakki & Partheni):** **ASKI (Contemporary Social History Archives, Athens)** and Greek Ministry of Public Order / GAK statistical summaries resolving the `~4,000` vs `7,500` detainee total range.
+- **Statutory Gazettes (`ΦΕΚ`) & ECITE evaluation reports:** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** for full prints of `ΦΕΚ Α 76/1957`, `ΦΕΚ Α 1/1958`, `ΦΕΚ Α 30/1965`, `ΦΕΚ Α 318/1976`, and `ΦΕΚ Α 123/1992`, plus **Historical Archives of the European Union (Florence)** for the independent ECITE reports behind `COM(95) 668 final` (`E0044`).
+
+### What was lost and what was saved (File 22) · 28 December follow-up
+
+[File 22](dossiers/22-what-was-lost-and-what-was-saved.md) and [register](dossiers/22-what-was-lost-and-what-was-saved.csv). Offline heritage decrees, paint-stratigraphy studies, and municipal permits needed:
+- **Exact Greek Gazette (`ΦΕΚ`) listing texts (1995, 1997, 2020):** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** and **Ministry of Culture Modern Monuments Directorate** for full prints of the 1995 Hotel/Cinema listing, `ΦΕΚ 856/Β/25-9-1997` (Market), and 10 Nov 2020 Lakki–Lepida Historic Place designation (`culture.gov.gr nID=5367` returned `HTTP 403 refused`; Archaeological Cadastre `Monument 157438` is an unreadable JS SPA).
+- **Unpublished paint-stratigraphy & conservation dossiers:** **Ministry of Culture / Technical Works of the Dodecanese (Rhodes)**, **South Aegean Region**, and **Municipality of Leros Technical Service** (*Caserma Marinai*) for laboratory colour/plaster findings from Hotel Leros (`€2,197,323.43`), Lakki Municipal Market (`€2,014,800.00` KAAF *CICLOS*), and *Poseidonio* / Lepida Theatre.
+- **Post-war demolition & alteration permits (1948–1990):** **Leros Urban Planning Office (*Πολεοδομία*)** for the exact demolition year of *Casa del Balilla* and post-war Market colonnade enclosure permits.
+
+### What everybody repeats (File 23) · 28 December follow-up
+
+[File 23](dossiers/23-what-everybody-repeats.md) and [register](dossiers/23-what-everybody-repeats.csv) (joint with Codex: Codex traces earliest print; Antigravity judges). Offline / pre-digital earliest-print traces needed:
+- ***"Only truly Rationalist town outside of Italy"*** & ***"second only to Miami"*** (`R01`): confirm whether any pre-2018 book, exhibition catalogue, or article preceded Alex Sakalis (*BBC Culture*, 31 Jan 2018, `E0047` `[P8]`), and trace the earliest print origin of the *"second only to Miami for Art Deco"* claim (`travel.gr` 2 Jan 2023).
+- **Bomb-stopped Market clock (`R02`):** locate the exact full text of ***Neos Kosmos* (4 April 2012)**, check pre-2012 Greek/Australian/Italian press and guidebooks (`1950–2011`), and check the **Belenis Historical & Folklore Museum (Alinda)** inventory label for Commander Georgios Blessas's stopped watch (`10:10`, 26 Sep 1943).
+- ***"Malta of the Aegean"* & *"Corregidor of the Mediterranean"*** (`R03`): trace pre-2001 Italian, British, American, and Greek newspapers (`Corriere della Sera`, `Il Messaggero di Rodi`, `The Times`, `New York Times`, `Time`, 1923–1945), military histories (`Smith & Walker 1974`, `Holland 1988`, `Koburger 1999`, `Rogers 2003`), and English Wikipedia's 2004–2006 revision logs (`Leros`, `Battle_of_Leros` — rate-limited HTTP 429 during automated lookup).
+- ***"Designed for 30,000 residents"*** (`R06`): check Greek/English press and the 2018 documentary *Portolago: Ghosts in the Aegean* for the earliest printed appearance of the `30,000` figure.
 
 ## Already in hand: do not order
 

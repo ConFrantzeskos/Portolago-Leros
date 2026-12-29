@@ -1366,10 +1366,10 @@ def council(group, level):
         room(lariana, x + 0.03 * (-1) ** k, 40.66 - 0.06 * (k == 2), 180 + 3 * (k - 1.5), 0.0, "2c3b31")
         room(lariana, x, 42.70 + 0.07 * (k == 1), 2.5 * (k - 1), 0.0, "2c3b31")
     room(santelia, 19.50, 41.72, -96, 0.0, "2c3b31")
-    room(lariana, 14.98, 39.82, 90, 0.0, "2c3b31")               # the spare one, by the window
+    room(lariana, 15.27, 40.22, 90, 0.0, "2c3b31")               # the spare one, by the window
     for x in (16.45, 18.25):
         room(ponti, x, 41.68, 0, 4.0, 0.75)
-    room(chart, 14.612, 43.36, 90, 1.98, scale=1.28)
+    room(chart, 14.882, 43.36, 90, 1.98, scale=1.28)
     room(clock, 19.788, 40.70, 270, 1.12, scale=0.44)
     room(kentia, 19.45, 43.72, 30, 0.0, 4, 2.2, "3a4a3e")
 

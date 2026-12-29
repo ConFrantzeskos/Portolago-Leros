@@ -121,7 +121,7 @@ def wing(group, seed=5):
     south = Path.poly([(T.WEND, T.S), (T.WX1 + 0.4, T.S)])
     sx = lambda x: x - T.WEND
     # What the lost rooms left on the wall. Over it, where the render has come away, the stone shows.
-    way = box(sx(17.9) - 1.82, -1, sx(17.9) + 1.82, T.HEAD + 0.02)
+    way = box(sx(T.WAY[0]) - T.WAY[1] / 2 - 0.02, -1, sx(T.WAY[0]) + T.WAY[1] / 2 + 0.02, T.HEAD + 0.02)
     face = box(0.02, 0, sx(T.WX1) - 0.02, T.PAR - T.CAP)
     lost = [torn(Polygon([(x - w, z - h), (x + w * 0.7, z - h * 0.8), (x + w, z + h * 0.5), (x - 0.2 * w, z + h), (x - w, z + h * 0.6)]), 0.10, rnd)
             for x, z, w, h in ((1.0, 2.2, 0.55, 0.8), (3.0, 0.7, 0.5, 0.4), (2.2, 6.9, 0.8, 0.7), (5.4, 5.3, 0.6, 0.5), (6.9, 7.7, 0.5, 0.35), (0.6, 5.2, 0.4, 0.5), (7.4, 1.6, 0.35, 0.9))]
@@ -160,19 +160,16 @@ def wing(group, seed=5):
         z += h
     # The parapet's coping stops where the wing's began.
     # The store, open since then, is closed with field stone.
-    store = Path.poly([(3.05, T.S + 0.32), (T.WEND + 0.01, T.S + 0.32)])
-    top = [(0, 3.97), (store.length, 3.97)]
-    wall.wall(store, 0.35, -0.3, top, [box(5.2, 1.5, 6.1, 2.6)], "core", "core", "core", "core")
-    wall.block(store, 5.05, 6.25, 2.6, 2.74, 0.02, -0.33, "slab")
-    wall.block(store, 5.2, 6.1, 1.5, 2.6, -0.24, -0.26, "bar")
+    store = Path.poly([(T.WX0 - 0.02, T.S + 0.02), (T.WEND + 0.01, T.S + 0.02)])          # only where the wing had closed it. The rest of its front still stands
+    wall.wall(store, 0.35, T.LOW, [(0, 4.45), (store.length, 4.45)], (), "core", "core", "core", "core")
     # The stumps. They rise towards the wall they were torn from, and what is left of the render clings to their feet.
-    front = Path.poly([(T.WX0, T.S - 0.4), (T.WX0, T.SN), (T.SX0, T.SN), (T.SX0, T.SY), (T.SX1, T.SY), (T.SX1, T.WY), (T.WX1, T.WY), (T.WX1, T.S - 0.06)])
+    front = Path.poly([(T.WX0, T.S - 0.4)] + T.RIM[1:-1] + [(T.WX1, T.S - 0.06)])
     long = front.length
     wave = [rnd.uniform(0, 6.28) for _ in range(4)]
     low = lambda s: max(0.10, 0.42 + 0.24 * sin(s / 2.3 + wave[0]) + 0.16 * sin(s / 0.9 + wave[1]))
     rise = lambda s: low(s) + 2.9 * max(0.0, 1 - (long - s) / 2.1) ** 1.5 + 0.9 * max(0.0, 1 - s / 1.6)
-    gaps = [box(front.at[6] + y - T.WY - 1.7, -1, front.at[6] + y - T.WY + 1.7, 0.18) for y in (T.S - 3.68, T.S - 9.28, T.S - 14.88)]
-    for i in range(7):
+    gaps = {8: [box(front.at[8] + a - T.RIM[8][1], -1, front.at[8] + c - T.RIM[8][1], 0.18) for a, c in T.BAYS], 7: [box(front.at[7] + 1.265, -1, front.at[7] + 4.215, 0.18)]}
+    for i in range(9):
         a, b = front.at[i], front.at[i + 1]
         if b - a < 0.7:
             continue
@@ -181,28 +178,28 @@ def wing(group, seed=5):
         shape = Polygon([(a, -0.35), (b, -0.35)] + line[::-1]).buffer(0)
         leg = Path.poly([front.map(a, 0).to_2d()[:], front.map(b, 0).to_2d()[:]])
         own = Polygon([(s - a, z) for s, z in shape.exterior.coords]).buffer(0)
-        for g in gaps:
-            own = own.difference(box(g.bounds[0] - a, 0.14, g.bounds[2] - a, 9)) if i == 6 else own
+        for g in gaps.get(i, ()):
+            own = own.difference(box(g.bounds[0] - a, 0.05, g.bounds[2] - a, 9))
         parts.panel(leg, own, 0.0, -0.58, "core", "core", "core", "core")
         kept = own.intersection(Polygon([(0, -0.35), (b - a, -0.35)] + broken(0, b - a, lambda s: rise(s + a) - 0.22, 0.16, rnd, 0.3)[::-1]).buffer(0)).buffer(-0.01)
         for d, d1 in ((0.018, -0.01), (-0.57, -0.598)):
             if not kept.is_empty:
                 parts.panel(leg, kept, d, d1, "skin", "skin", "skin", "skin")
     inside = T.WING.buffer(-0.56, join_style=2)
-    parts.slab(inside, -0.3, T.FL - 0.04, "floor")
-    kept = torn(box(8.0, 8.0, 19.6, 18.6), 0.5, rnd, 0.5).difference(torn(box(10.4, 11.0, 13.9, 14.0), 0.4, rnd, 0.4)).intersection(inside)
-    parts.slab(kept, T.FL - 0.05, T.FL - 0.012, "tile")
+    parts.slab(inside, -0.4, T.WFL - 0.04, "floor")
+    kept = torn(box(11.0, 8.0, 20.4, 18.6), 0.5, rnd, 0.5).difference(torn(box(10.4, 11.0, 13.9, 14.0), 0.4, rnd, 0.4)).intersection(inside)
+    parts.slab(kept, T.WFL - 0.05, T.WFL - 0.012, "tile")
     # Heaps: beds of dust and small stone, with blocks lying in and on them.
     def lie(x, y):
         return max((h * max(0.0, 1 - ((x - u) / a) ** 2 - ((y - v) / c) ** 2) for u, v, a, c, h in heaps), default=0.0)
 
-    heaps = [(18.9, 17.2, 2.7, 2.6, 0.85), (14.2, 16.6, 2.4, 1.7, 0.45), (8.8, 15.5, 2.0, 2.8, 0.55), (16.4, 4.6, 2.8, 1.8, 0.50), (9.5, 3.8, 3.4, 1.6, 0.42), (19.8, 9.0, 1.2, 2.4, 0.40), (22.0, 15.5, 1.1, 2.2, 0.32), (21.9, 5.2, 0.9, 1.6, 0.22)]
+    heaps = [(19.3, 17.2, 2.7, 2.6, 0.85), (14.6, 16.6, 2.4, 1.7, 0.45), (11.9, 14.0, 1.5, 2.8, 0.55), (16.9, 4.9, 2.8, 1.8, 0.50), (9.5, 4.0, 3.4, 1.6, 0.42), (20.6, 9.0, 1.2, 2.4, 0.40), (23.1, 15.5, 1.1, 2.2, 0.32), (23.8, 5.2, 0.9, 1.6, 0.22)]
     for u, v, a, c, h in heaps:
         rings, n = [], 48
         ph = [rnd.uniform(0, 6.28) for _ in range(3)]
         for k in range(13):
             r = k / 12
-            rings.append([(u + a * r * (1 + 0.10 * sin(3 * w + ph[0]) + 0.05 * sin(7 * w + ph[1])) * cos(w), v + c * r * (1 + 0.10 * sin(2 * w + ph[2])) * sin(w), h * (1 - r * r) * 0.9 - 0.03 + rnd.uniform(-0.02, 0.02) * (1 - r) + (T.FL - 0.02 if u < T.WX1 else -0.10)) for w in (2 * pi * i / n for i in range(n))])
+            rings.append([(u + a * r * (1 + 0.10 * sin(3 * w + ph[0]) + 0.05 * sin(7 * w + ph[1])) * cos(w), v + c * r * (1 + 0.10 * sin(2 * w + ph[2])) * sin(w), h * (1 - r * r) * 0.9 - 0.03 + rnd.uniform(-0.02, 0.02) * (1 - r) + (T.WFL - 0.02 if u < T.WX1 else -0.10)) for w in (2 * pi * i / n for i in range(n))])
         for p, q in zip(rings, rings[1:]):
             for i in range(n):
                 j = (i + 1) % n
@@ -211,17 +208,16 @@ def wing(group, seed=5):
     for _ in range(9000):
         u, v, a, c, h = rnd.choice(heaps)
         x, y = rnd.gauss(u, a * 0.62), rnd.gauss(v, c * 0.62)
-        if y > T.S - 0.35 or x > 24.5:
+        if y > T.S - 0.35 or x > 25.5:
             continue
         size = min(0.62, 0.075 * rnd.paretovariate(1.45))
         if size > 0.2 and rnd.random() < 0.35:
             continue
-        ground = T.FL - 0.02 if inside.contains(box(x - 0.01, y - 0.01, x + 0.01, y + 0.01)) else -0.10
+        ground = T.WFL - 0.02 if inside.contains(box(x - 0.01, y - 0.01, x + 0.01, y + 0.01)) else -0.10
         chunk(heap, (x, y, ground + lie(x, y) * 0.9 + size * rnd.uniform(0.02, 0.22)), size, rnd.choices(("stone", "lump", "slab"), (6, 3, 2))[0], rnd)
         count += 1
         if count >= 1500:
             break
     print("SCAR", count, "fallen stones", flush=True)
     for b in (wall, parts, heap):
-        b.v = [(x, y, z + T.LIFT) for x, y, z in b.v]
         b.make(mats, 24)
