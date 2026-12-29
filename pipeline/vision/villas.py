@@ -1260,6 +1260,7 @@ BELOW = {
                                           "B1 plot rear S (1.50 or 1.80)")),
 }
 B1_CLIMB = 0.08             # inferred rise along the south approach after the two gate risers
+A_N, A_S = (p[2] for p in garden_levels("villa-03", ("A front N", "A front S")))
 B1_N, B1_S = (p[2] for p in garden_levels("villa-04", ("B1 N garden", "B1 S garden")))
 FRONT_N, FRONT_S = (p[2] for p in garden_levels("villa-02", ("B front N", "B front S")))
 
@@ -1274,8 +1275,12 @@ def lower_garden(key, x, y):
 
 
 def upper_garden(key, x, y):
-    if key in ("villa-01", "villa-03"):
+    if key == "villa-01":
         return 0.0
+    if key == "villa-03":
+        # A single sloping bed between the higher landings, at the south
+        # corner of the L. Keep both porch approaches at their drawn feet.
+        return A_S + (A_N - A_S) * min(1, max(0, (x + y + 3.7) / 16))
     if key == "villa-04":
         a = min(1.0, max(0.0, (x - 4.1) / (28.9 - 4.1)))
         return B1_N + a * (B1_S - B1_N)
@@ -1522,7 +1527,8 @@ def furnish_a(h, T):
 
 
 def garden_a(h):
-    """The garden of type A on the two levels the site sheet writes: in front, level with the street; behind, 1.20 m lower, down a stair beside the north wall."""
+    """The garden of type A falls towards the south corner. Behind the house
+    it is lower again, down the stair beside the north wall."""
     g, low = LAND["villa-03"], LOW_A
     plot, house = Polygon(g["plot"]), area(OUT_A)
     foot, upper = g["foot"](), plot.intersection(Polygon(UPPER_A))
@@ -1537,7 +1543,15 @@ def garden_a(h):
     path_n, path_s = g["paths"]
     path_n = box(path_n.bounds[0], -5.45, path_n.bounds[2], 0.02)
     path_s = path_s.intersection(upper)
-    h.yard.slab(upper.difference(house.buffer(-0.2)).difference(path_s), low - 0.5, -0.004, "path", side="plinth")
+    def slope(shape, bottom, top, mat):
+        # Cut the slab at the two changes of grade before triangulating.
+        for a, b in ((-100, -3.7), (-3.7, 12.3), (12.3, 100)):
+            cut = Polygon([(a + 50, -50), (b + 50, -50), (b - 50, 50), (a - 50, 50)])
+            n = len(h.yard.v)
+            h.yard.slab(shape.intersection(cut), bottom, top, mat, side="plinth")
+            h.yard.v[n:] = [(x, y, z + upper_garden("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
+
+    slope(upper.difference(house.buffer(-0.2)).difference(path_s), low - 0.5, -0.004, "path")
     for w in g["walls"]:
         h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, foot=low - 0.5)
     n = len(h.yard.v)
@@ -1546,7 +1560,7 @@ def garden_a(h):
     incis.lift(h.yard, n, low)
     # Cement walks: along the front and round the porch as drawn, then round the house at the foot of its walls
     walk = unary_union([foot.intersection(box(-1, -1, 9.5, 18)).buffer(0.95, join_style=1), box(15.02, -1.12, 27.84, 0.05), box(15.02, -1.12, 16.05, 3.45), box(9.0, 2.45, 15.1, 3.45)])
-    h.yard.slab(walk.difference(foot.buffer(-0.02)).intersection(upper).difference(path_n.union(path_s)), -0.10, 0.045, "pave")
+    slope(walk.difference(foot.buffer(-0.02)).intersection(upper).difference(path_n.union(path_s)), -0.10, 0.035, "pave")
     h.yard.slab(path_n.intersection(box(-99, -99, 99, -4.1)), low - 0.5, front, "path", side="plinth")
     n = len(h.yard.v)
     h.yard.slab(path_n.intersection(box(-99, -4.1, 99, 0.02)), -0.16, 0.01, "path", side="plinth")
@@ -1562,8 +1576,8 @@ def garden_a(h):
     for q in beds_of("villa-03"):
         n = len(h.yard.v)
         h.beds([q])
-        p = q.representative_point()
-        incis.lift(h.yard, n, fall("villa-03", p.x, p.y))
+        height = upper_garden if upper.covers(q.representative_point()) else lower_garden
+        h.yard.v[n:] = [(x, y, z + height("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
     # Monday's line behind the kitchen
     marks = [(b, len(b.v)) for b in (h.iron, h.soft, h.fit)]
     h.washing((14.6, 14.4), (21.0, 14.9), [(0.4, 1.5, 1.35, "sheet"), (0.8, 0.6, 0.8, "check"), (2.1, 0.6, 0.75, "sheet"), (1.7, 1.45, 1.3, "sheet"), (2.9, 1.4, 1.3, "sheet"), (3.7, 0.5, 0.7, "check"), (4.7, 0.62, 0.8, "sheet")])
@@ -2201,7 +2215,12 @@ def approaches(key):
         yield LineString([(c.x - 0.25*u, c.y - 0.25*v), (c.x + run*u, c.y + run*v)]).buffer(width / 2, cap_style=2)
 
 
-PAVED = {key: list(approaches(key)) for key in LAND}
+# Cement all the way to the wall, including where a line of today's map
+# would leave a strip of earth. The two outside streets run more obliquely
+# than in the drawing. Keep their kerbs a further 3 m from the face.
+PAVED = {key: [*approaches(key), LineString(g["fence"]).buffer(1.9, cap_style=2)] for key, g in LAND.items()}
+OUTER_WALKS = {k: [LineString(LAND[k]["fence"][part]).buffer(3.10)] for k, part in
+               (("villa-01", slice(0, 3)), ("villa-04", slice(-2, None)))}
 
 
 PLAN = {

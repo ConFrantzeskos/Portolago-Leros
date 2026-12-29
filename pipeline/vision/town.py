@@ -82,11 +82,17 @@ def prepared(shape, points):
     return np.array([shape.contains(Point(x, y)) for x, y in points[:, :2]], bool)
 
 
-def skirt(o, low=-3.0):
+def skirt(o, low=-3.0, rim=None):
     """Hang a wall from every open edge of a ground, so that no one sees beneath it from the water."""
     g = bmesh.new()
     g.from_mesh(o.data)
-    new = bmesh.ops.extrude_edge_only(g, edges=[e for e in g.edges if e.is_boundary])["geom"]
+    edges = [e for e in g.edges if e.is_boundary]
+    if rim is not None:
+        # Only the coastline needs a curtain. Hanging one from every cut
+        # triangle in a terrace turns its shading normals towards the wall.
+        g.verts.index_update()
+        edges = [e for e in edges if tuple(sorted(v.index for v in e.verts)) in rim]
+    new = bmesh.ops.extrude_edge_only(g, edges=edges)["geom"]
     for v in new:
         if isinstance(v, bmesh.types.BMVert):
             v.co.z = min(v.co.z, low)
@@ -315,16 +321,68 @@ class Field:
         i, j = int((x - X0) / STEP + 0.5), int((y - Y0) / STEP + 0.5)
         return (j, i) if 0 <= i < self.nx and 0 <= j < self.ny else None
 
+    def meet_walk(self, net):
+        """Lift or lower open earth to the back of the footpath. The grade
+        of 1 in 3 is inferred. Never take a slope across a retaining wall."""
+        import shapely
+        # Do this after net.level. That operation buries the coarse grid
+        # below the slabs, even where the last cell straddles the edge.
+        back = net.walk.boundary.difference(unary_union([
+            net.road.buffer(0.6), net.solid.buffer(0.4), net.quay.buffer(0.4)]))
+        if back.is_empty:
+            return
+        gap = STEP * 2**0.5
+        open_land = self.dry & ~self.kind["built"] & ~self.kind["road"]
+        for _, _, inside in self.terraces:
+            open_land &= ~inside
+        near = self.cells(back.buffer(gap)) & open_land
+        j, i = np.nonzero(near)
+        x, y = self.x[i], self.y[j]
+        dist = shapely.distance(net.road, shapely.points(x, y))
+        high, _ = net.stone(x, y)
+        # Hold the slab clear of the earth. Tread is measured from the
+        # carriageway, even at the low kerbs, as it is in Network.lay.
+        z = self.z
+        tread = net.grade[j, i] + high + streets.FALL * np.clip(dist - streets.KERB, 0, 5.0)
+        good = (dist > 0.60) & (~self.fixed[j, i] | self.kind["walk"][j, i])
+        z[j[good], i[good]] = tread[good] - 0.010
+        near[j, i] = good
+        # A bound on each of the two orthogonal rises also bounds the
+        # steepest line of either triangle in a cell, including diagonals.
+        free = open_land & ~self.fixed & ~near & grow(near, 14)
+        j, i = np.nonzero(free)
+        step = STEP / (3 * 2**0.5)
+        neighbours = []
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            y, x = np.clip(j + dy, 0, self.ny - 1), np.clip(i + dx, 0, self.nx - 1)
+            use = free[y, x] | near[y, x]
+            neighbours.append((np.where(use, y, j), np.where(use, x, i)))
+        for _ in range(32):
+            around = [z[p] for p in neighbours]
+            low, high = np.maximum.reduce(around) - step, np.minimum.reduce(around) + step
+            z[j, i] = np.where(low > high, (low + high) / 2, np.clip(z[j, i], low, high))
+        # Added roughness must not bring the soil back through the paving.
+        self.verge = near | (free & grow(near, 4))
+        print("FOOTPATH EDGES", near.sum(), "cells,", free.sum(), "on the bank", flush=True)
+
     def mesh(self, group, mat):
         gx, gy = np.meshgrid(self.x, self.y)
         rough = np.random.default_rng(3).normal(0, 1, self.z.shape)
         lump = soft(rough, 2) * 0.035 + soft(rough[::-1], 14) * 0.25
         quiet = soft((self.kind["plot"] | self.kind["road"] | self.kind["built"]).astype(float), 3)
         z = self.z + lump * (1 - 0.85 * np.clip(quiet, 0, 1))
+        if hasattr(self, "verge"):
+            z = np.where(self.verge, self.z, z)
         keep = grow(self.dry, 1) | self.fixed
         idx = np.arange(self.nx * self.ny).reshape(self.ny, self.nx)
         q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
         ok = (keep[:-1, :-1] & keep[:-1, 1:] & keep[1:, 1:] & keep[1:, :-1]).ravel()
+        # Take the rim before the retaining walls divide the original grid.
+        tiles = np.pad(ok.reshape(self.ny - 1, self.nx - 1), 1)
+        self.rim = set()
+        for a, b, other in ((0, 1, tiles[:-2, 1:-1]), (1, 2, tiles[1:-1, 2:]),
+                            (3, 2, tiles[2:, 1:-1]), (0, 3, tiles[1:-1, :-2])):
+            self.rim.update(map(tuple, q[ok & ~other.ravel()][:, [a, b]]))
         q = q[ok]
         mesh = bpy.data.meshes.new("Town ground")
         points = np.stack([gx, gy, z], -1).reshape(-1, 3)
@@ -390,7 +448,7 @@ def tuck(field, earth, houses):
     v = np.empty(len(me.vertices) * 3, np.float32)
     me.vertices.foreach_get("co", v)
     v = v.reshape(-1, 3)
-    at = {(round((x - X0) / STEP), round((y - Y0) / STEP)): i for i, (x, y, _) in enumerate(v)}
+    at = {(i % field.nx, i // field.nx): i for i in range(field.nx * field.ny)}
     indoors = set()
     for objects in houses:
         tree = tree_of(objects)
@@ -2028,7 +2086,7 @@ def build(names, grey=False):
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts, retained = [], [], []
-    gardens = []
+    gardens, outer_walks = [], []
     sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving)]
     grades = floors.copy()
     feet = canon.outlines()
@@ -2148,6 +2206,8 @@ def build(names, grey=False):
                 field.kind["built"] |= c
             for q in getattr(model, "PAVED", {}).get(key, []):
                 courts.append(on(q.exterior.coords))
+            for q in getattr(model, "OUTER_WALKS", {}).get(key, []):
+                outer_walks.append(on(q.exterior.coords))
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
                 field.kind["bed"] |= field.cells(q)
@@ -2186,7 +2246,7 @@ def build(names, grey=False):
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
     blocks = blocks.union(Polygon(MARKET_PLAN))          # its own walk and steps come down to the road: no kerb and no footpath before them
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
-                          [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts))
+                          [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts), unary_union(outer_walks))
     # The usual 30 cm overlap at a house would project over a retaining wall.
     if retained:
         net.walk = net.walk.difference(unary_union(retained))
@@ -2204,6 +2264,7 @@ def build(names, grey=False):
     net.level(field, soft, [(ways, paving), (front, QUAY), *grades])
     for j, i, heights in gardens:
         field.z[j, i] = heights
+    field.meet_walk(net)
     field.kind["plot"] &= ~field.kind["road"] & ~field.kind["walk"]
     shore.lay(group, hills, field, [line, rim, Polygon(FERRY)])
     # The surveyed ground sinks out of sight under the finer grid.
@@ -2236,7 +2297,7 @@ def build(names, grey=False):
         field.kind["built"][j, i] = True
     came(before, but=[earth])
     ground = tree_of([earth])
-    skirt(earth)
+    skirt(earth, rim=field.rim)
     if grey:
         light.setup(scene)
         scene["sites"] = json.dumps(moves.with_stills(sites))
