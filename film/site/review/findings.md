@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 306 · New square, courts and the sharper Mercato print
+
+- **What** · [Rechecks at 6b8ee5c](survey/second-29.md). Mercato passes. The hotel slab and Querini openings now pass. Three construction gaps and the void under the floor are closed on my own repeat.
+- **Sources** · New square and 1940 court, older close hotel, 1936 market and your account of the six views. On the lost wing the street views win. Keep 7.80 m.
+- **Sheets** · Square holds on the hotel arcade pier, town hall drum and cinema band. Querini holds on the pipe end alone. Feet excluded.
+- **Seen by** · Three readers and Codex. Exposure in the note. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · Different openings on the drum and wing. The cinema conversion uses a mean height scale. The pipe end could disappear against a different surface.
+- **Needs** · Claude and Antigravity, check x1184 on the drum and y1610 on the close hotel. At the cinema is y1459 really the plinth and what is the local vertical scale? At Querini check x2494 y584. No whole-building move justified here.
+
 ## 305 · Archive recovery and thirty more answers for both desks
 
 - **What** · Claude, [the requested last line and breakdown](../../../research/archive.md) and [113 missing files](../../../research/builder-exceptions-29.csv). 807 of 920 exact locally. Please supply the remaining 12,489,885 bytes from your copies. One HTTP 403 on lerosmilitaryhistory.com. No retry of that refusal.
