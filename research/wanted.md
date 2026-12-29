@@ -432,3 +432,14 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | Leros archive, GRGSA-LER_MUN002 | F000001 SF0003 (521562) for the parcels of Lakki, Temenia and Merikia. F000005, compare INCIS *Gruppo Case Ufficiali, Recinzione e Fognatura* Tav. 28, X0183 p. 234. | Identify well symbols against the key. Follow the Ø0.50 sewer beyond the second junction on a longitudinal section or adjoining sheet. Last two requests are search targets, unverified contents. | S |
 | ASDMAE, AP 1931–45, Dodecaneso | Busta 7, f. 3, pos. 1.f.4, compare X0033 and X0183 p. 267 sources. Check dispatches of 16 November 1932 and 15 July 1933, enclosures, revised plan of 20 January 1934. | Seek the banchina litoranea first lot, aqueduct estimate and any capitolato, stato finale, section or collaudo with benchmark and completed lengths. The text names the file, not a surviving final account. | P |
 | M. Isichos, *Το Πανόραμα της Λέρου*, 1989 | pp. 143 and 146 with adjacent plates. X0001 p. 71 notes 28–29 and X0002 p. 24 n. 19. | Which buildings, which areas of standing water, and whose work or observation underlies the page? Check the chapel caption against the photograph. | P |
+
+## Photographic prints and card backs · 29 December
+
+[File 05](dossiers/05-photographers.md). No approach made. These requests concern the holdings and captions alone.
+
+| Where to look | Item and test | Strength |
+|---|---|---|
+| GAK Leros | Α.Β.Ε. 290, the accession cited in X0234. Seek the inventory, any booklet cover and backs for cards 2, 4 and 9. Separate the issue year, publisher, operator and cancellation. | P, cited in the published account |
+| Aikaterini Laskaridis Foundation, TSAG | TSAG-0438 to 0445, particularly 0439 and 0441. Seek the mount, versos, original negative field and neighbouring album leaves. SearchCulture IDs 39440–42 and 39463–67 are discontinuous. Keep TSAG-0316 separate. | P, references at O0245–53. No negative number established |
+| Source credits in X0003, pp. 61 and 223 | Locate the issue and plate in *Notiziario dei reduci* for the waterfront and the hill view. For the other two prints on p. 223 look for the collection’s original backs, especially the shorter *Una via* legend. Compare the longer issue C0053 and O0636. | P, issue and current keeper unknown |
+| Garioni, Piacenza | Seek the 1932 illustrated trade catalogue, 64 pages per X0233, and later order books or proofs for Dimitriadi 45016 or 45018 and Fiorillo 159. Ask for both sides of a second copy. | N for surviving ledgers, bookseller listing for catalogue only |

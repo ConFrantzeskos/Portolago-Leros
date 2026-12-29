@@ -27,7 +27,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 9. **The shore goes by evidence:** see `land.md`.
 10. **No glorifying of the regime, and no hiding it.** The state flag and the arms of Savoy may fly. No party emblem as decoration, no portrait or slogan on a wall, no Nazi emblem anywhere. A documented inscription stays. War may be shown at its true scale, from where a person could have stood, with nobody hurt in the picture.
 11. **The future Lakki is an ordinary, busy, beautiful town.** Its heart is the Mercato as a restaurant on a summer night, with the bar in the middle, the two palms above and tables all round. The lit mountain belongs only there.
-12. **Antigravity writes the words,** from the owner's brief in `film/site/review/style.md`. The builder checks facts. Nobody else writes copy, and nobody adds disclaimers.
+12. **Antigravity keeps the voice,** from the owner's brief in `film/site/review/style.md`. Whoever builds a house writes its first draft, and the other one corrects it. The builder checks facts and writes no copy. Nobody adds disclaimers.
 13. **Private stays private.** The owner's own photographs, the photo library on the owner's Mac, and the drawings and photographs of present-day architects are for measuring only. They never go into this repository, onto the page, into a picture generator or to an outside service. Neither do their times and places.
 14. **Before you make something, look whether we have it.** Plans, photographs and measurements first, then the model, then the tools. Nobody builds a second version of what is already right.
 
@@ -60,6 +60,7 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 |---|---|---|
 | **[verified.md](verified.md)** | how everything is checked, from a source to a finished film | the state in every delivery |
 | **[layers.md](layers.md)** | the order in which everything is built, checked and locked | `canon.py` |
+| **[shell.md](shell.md)** | a building's shell from the first photograph to the other one's verdict | `bench.py`, `skins.py` |
 | [art-direction.md](art-direction.md) | page, films, titles and maps designed as if the platform were itself a building by Petracco and Bernabiti | the owner's eye, and a stranger's |
 | [light.md](light.md) | light and colour by time of day, exposure, shade, lamps | `lightcheck.py` |
 | [lighting.md](lighting.md) | what the light is for: a plan for every scene, inside and out, by day and after dark | every picture names its plan |
@@ -78,10 +79,10 @@ These are decided. Nobody reopens them in a piece of work. A better idea goes to
 
 | | May change | Must not touch |
 |---|---|---|
-| **Builder** | the model, the code, the page, the orders, what is fixed | what the owner has fixed |
+| **Builder** | orders, merges, the shared files, what is fixed here | what the owner has fixed; new buildings, copy |
 | **Renderer (M5)** | camera exposure and place by up to half a metre; a small mend, kept as a patch and reported | design, settings below the ordered quality, versions of the programs |
-| **Codex** | its own folder and branch, the future Lakki, page design, storyboards, Unreal; patches offered for the model | the existing town in its own files, finished pictures, words |
-| **Antigravity** | evidence, words, scripts, patches offered for facts | the model, the pictures |
+| **Codex** | the buildings of its row in PLAN.md with their cards, the bare town's proof, its research files, drafts of words for its buildings, page design, storyboards, Unreal, the future Lakki | a building of Antigravity's row without a word, finished pictures. Shared files only as [shell.md](shell.md) says |
+| **Antigravity** | the buildings of its row in PLAN.md with their cards, its research files, all words, scripts | a building of Codex's row without a word, finished pictures. Shared files only as [shell.md](shell.md) says |
 | **Any helper** | only what its brief names | everything else |
 
 ## Signs that you are leaving the road
@@ -93,14 +94,14 @@ Stop and ask the builder if you are about to:
 - use a thing because a library or a generator has it, though Lakki did not;
 - lower a setting, a size or a number of samples to save time;
 - turn a trial into finished work;
-- write a sentence that a visitor will read, if you are not Antigravity;
+- write a sentence that a visitor will read, and nobody else is going to correct it;
 - delete, rename or overwrite something that is not yours;
 - start on something bigger than your order, or build a tool that already exists;
 - call something finished that only its maker has seen.
 
 ## Two looks for every picture
 
-**Nobody passes a picture of their own.** A finished picture is looked at by two others, at full size and in enlarged parts, beside a named photograph: **Codex** asks whether it is a photograph, **Antigravity** whether it is true. Where one of them made it, the builder takes that place. The looks are written into [film/site/review/look](../../../film/site/review/look/README.md), a picture that is sent back leaves the page until it is drawn again, and the page does not go live while one look is missing. The same goes for each scene of a film before it is drawn at full size.
+**Nobody passes a picture of their own.** A finished picture is looked at by two others, at full size and in enlarged parts, beside a named photograph: **Codex** asks whether it is a photograph, **Antigravity** whether it is true. Where one of them made it, the other asks both questions and the builder looks too. The looks are written into [film/site/review/look](../../../film/site/review/look/README.md), a picture that is sent back leaves the page until it is drawn again, and the page does not go live while one look is missing. The same goes for each scene of a film before it is drawn at full size.
 
 ## How work is handed over
 

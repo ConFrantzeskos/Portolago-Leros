@@ -35,7 +35,7 @@
 
 1. **It becomes data.** The numbers of a layer stand in one place, in `pipeline/vision/canon/`, each with its sources. The model reads them from there. No second copy of a position anywhere in the code.
 2. **The machine tests it.** `python pipeline/vision/canon.py` compares it with the surveys, looks for curves made of straight pieces, for buildings standing in a street, in the water or in one another, for a shift that all of them share, and for a layer that contradicts the one below. It answers yes, no or *this reading can't say*, and it tries itself on planted faults before it answers at all.
-3. **A second surveyor measures it again, blind,** from the sources and without opening our numbers. For layers 0 to 5 that is Codex, with a surveyor on the builder's side doing the same.
+3. **A second surveyor measures it again, blind,** from the sources and without opening our numbers. For layers 0 to 4 that is Codex, with a surveyor on the builder's side doing the same. For shells it is whichever of Codex and Antigravity didn't build it.
 4. **A third reader takes the documents:** plans, contracts, dimensions written on drawings, photographs with dates. That is Antigravity.
 5. **Differences larger than the table allows are settled by solving every source together** (see below), with one more source if there is one. Never by the average of two, never by a vote, never by whoever built it.
 6. **Count the roots.** Two surveyors on one picture are one witness. Often the written measurement that the third reader brings is the true second.

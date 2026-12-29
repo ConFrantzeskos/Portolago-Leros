@@ -57,11 +57,11 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 | | Work | Leads | Done when |
 | --- | --- | --- | --- |
-| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Builder. Codex and Antigravity measure blind | The differences are settled by a further source; the grey town falls on four old photographs with the whole square held back from the fit; a planted shift of 0.9 m is caught; the owner has seen it |
-| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, light, two photographs, its entry on the page. The same ten seconds in Blender and in Unreal: the camera `market-3-ring` in `moves.py`, which exists, 240 frames in each | Builder; Codex the Unreal half; Antigravity the evidence | Every stage passed by somebody other than its maker; the engine chosen, the faster one only if both pass; minutes per picture and per second of film measured from loading to delivery; the owner says yes |
-| **3** | **The other eighteen, in waves,** by the pilot's checklist. Wave one also tests what the Mercato can't: an enclosed room, and the sea wall in the picture | Builder | Each building passes its stages, its walk in grey among them. A wave is closed before the next opens |
-| **4a** | **The page's words, beside 1 and 2.** English once through, history, archive captions, and [facts.csv](film/short/facts.csv) graded like the model: source, root, state. Numbers of town and buildings stay marked until 1 is locked | Antigravity | Every fact has its grade, and a second reader has gone through it |
-| **4b** | **The page, ready to open,** with the story, the Mercato and wave one, the rest marked "coming soon". The locked figures go in, then Italian and Greek follow the approved English | Antigravity the words, Codex the design, builder the page | A real Greek heading and the Italian menu fit the narrowest phone; a stranger has read it through on a phone; the owner decides when it goes live |
+| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Codex draws the proof, Antigravity judges it, the builder settles and seals | The differences are settled by a further source; the grey town falls on four old photographs with the whole square held back from the fit; a planted shift of 0.9 m is caught; the owner has seen it |
+| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, light, two photographs, its entry on the page. The same ten seconds in Blender and in Unreal: the camera `market-3-ring` in `moves.py`, which exists, 240 frames in each | Codex, the half in Unreal and the Blender file for the M5; Antigravity the evidence and the words | Every stage passed by somebody other than its maker; the engine chosen, the faster one only if both pass; minutes per picture and per second of film measured from loading to delivery; the owner says yes |
+| **3** | **The other eighteen, in waves,** by the pilot's checklist. Wave one also tests what the Mercato can't: an enclosed room, and the sea wall in the picture | Codex and Antigravity, each their own row under [Who does what](#who-does-what), each the other's judge | Each building passes its stages, its walk in grey among them. **Shells don't wait for the waves:** they are built in the order of the rows, now. The stages after the shell go wave by wave |
+| **4a** | **The page's words, beside 1 and 2.** English once through, history, archive captions, and [facts.csv](film/short/facts.csv) graded like the model: source, root, state. Numbers of town and buildings stay marked until 1 is locked | Antigravity; Codex the second reader | Every fact has its grade, and the second reader has gone through it |
+| **4b** | **The page, ready to open,** with the story, the Mercato and wave one, the rest marked "coming soon". The locked figures go in, then Italian and Greek follow the approved English | Antigravity the words, Codex the design and the page, each reading the other | A real Greek heading and the Italian menu fit the narrowest phone; a stranger has read it through on a phone; the owner decides when it goes live |
 | **5** | **The walks in full quality.** Each is drawn at night as soon as its building and everything seen on the way have passed. One arrival, one discovery, one way out | M5; Codex the boards | Two people who didn't make it have watched it at full size |
 | **6** | **The main film.** Story, script and a grey version cut to the spoken words and the sound go to the owner during 2 and 3, since they cost no graphics chip. Act V keeps to three places, the Mercato first. Shots that share a building and a light with a walk are drawn in the same nights | Codex the boards, Antigravity the script | The owner approves the grey version, then the film |
 | **7** | **The raid,** after Act III of the main film, from the same record of the damage of 1943 | As 6 | As 6 |
@@ -70,23 +70,37 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 **The stages of a building:** place, shell, rooms, light, photographs, words, walk. [One table](pipeline/vision/canon/board.md) shows nineteen rows and seven stages. **A stage counts only when somebody other than its maker has passed it, and nothing else counts as progress.**
 
-## Who does what now
+## Who does what
 
-28 December, 17:20 UTC.
+**The owner's order of 29 December: about 95 per cent of the work goes through Codex and Antigravity, without a strict division between them. Both build, both search, both write, and each checks the other, so that the quality is the highest we can reach.**
 
-| | In hand | Next |
+- **The builder** writes the orders, merges, keeps the shared files, and looks last. The builder doesn't start new buildings.
+- **Whoever builds a house, the other one judges it,** blind, on their own prints. [shell.md](pipeline/vision/standards/shell.md) is the way, [bench.py](pipeline/vision/bench.py) the workbench.
+- **Whoever builds a house writes its first draft for the page,** by [style.md](film/site/review/style.md). The other one corrects it. Antigravity keeps the voice of the whole.
+- **Research goes both ways too.** Who led a file is asked by the other one, blind, and a claim is confirmed only then.
+- **Nobody waits.** Each of you has a lane for building and a lane for research and words, with one job in hand and one next in each. Helpers of your own are welcome in both, and each gets [AGENTS.md](AGENTS.md) in its brief.
+
+29 December, 05:10 UTC.
+
+| | Codex | Antigravity |
 | --- | --- | --- |
-| **Builder** | Via Querini with the T.E.M.I. house, and the streets round it | The holds on Mercato, hotel and cinema, then the town hall. Keeps the library |
-| **Codex** | The mission: every air photograph of the bay | Via Querini's new sheets as soon as they are pushed, then the ground and the water |
-| **Antigravity** | The files on the Balilla and the officers' club, then what stood on 21 April 1938 | Who wrote what about Portolago, and one week in April 1938 |
-| **M5** | Nothing is drawn until the ground is locked | The grey town over the old photographs, then the pilot's timings |
+| **First** | Mend his three holds: the canopy of the cinema, the court paths of Via Querini, the place of the customs house | Judges Via Querini's round corner, then those three |
+| **The ground (step 1)** | The bare town built whole and laid over four old photographs; what is left at the feet of five houses | Reads those four sheets blind, then both say yes or no to layers 0 to 4 |
+| **Building, in this order** | 1 Balilla · 2 church · 3 officers' villas, with the north flat of villa 3 · 4 hospital · 5 sailors' barracks | 1 the older house beside the town hall, and the wing's two new photographs · 2 school · 3 flats and workers' houses · 4 Caserma Regina · 5 Gonia · 6 officers' club |
+| **Research and words** | Files 05 to 09, then 15 to 19 | The new pictures: when, by whom, and what they show. Then the page's English, with file 23's twenty corrections |
+| **Then, together** | The Mercato pilot, the half in Unreal | The Mercato pilot, its evidence and its words |
+
+**The order of the buildings is the order of the evidence:** the Balilla stands in eight of our pictures, and its arches are drawn 2 to 3 m from where the street view has them; the villas hold the flat that the owner is waiting for. Whoever is stuck takes the next one of their own row, never one of the other's without a word.
+
+| **M5** | Nothing is drawn until the ground is locked. Then the grey town over the old photographs, and the pilot's timings |
+| --- | --- |
 
 ## How we keep to it
 
-1. **One job in hand, one next.** When a job is blocked, say so and take the next line of the list. Never a side project.
+1. **One job in hand and one next, in each lane.** When a job is blocked, say so and take the next line of the list. Never a side project.
 2. **A new idea gets one line under "Parked".** It doesn't start itself.
 3. **A new wish of the owner** is placed in the list the same day, and the builder says what moves back for it.
-4. **Research runs beside the buildings as a standing mission** (the owner, 28 December). Codex and Antigravity lead eleven files each and check one another, by [one page](research/mission.md). It answers questions that somebody has asked, the building in hand first. New sheets to judge still come before it.
+4. **Research runs beside the buildings as a standing mission** (the owner, 28 December). Codex and Antigravity lead eleven files each and check one another, by [one page](research/mission.md). It answers questions that somebody has asked, the building in hand first. A verdict that somebody waits for comes before everything else.
 5. **Anything sent back twice stops.** Find the cause before a third try.
 6. **A photograph is a surveyor.** No building's shell passes until the bare model has been laid over a real photograph of it from the photographer's own standpoint, with points held back for the test. The rule is in [layers.md](pipeline/vision/standards/layers.md), the list of pictures in [photographs.md](pipeline/vision/canon/photographs.md).
 7. **Nothing is drawn from an old town.** Every job carries the version of the table it was built from (`python canon.py`). Before it starts and when it comes back, that is held against the approved one. Whatever is out of date goes into quarantine, never onto the page.
