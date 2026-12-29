@@ -9,6 +9,8 @@ What governs each part
   windows and three pipes, the brick bands on the north side.
 * Two photographs of the Casa del Balilla with this house behind it (Livadiotti and Rocco 1996, fig. 202, and a postcard of 1936): windows about 1.5 m wide that
   fill the whole height of the brick band, no shutters, and two of about 2.8 m on the avenue. Later they were narrowed to 1.1 m; their middles have stayed.
+* Two photographs of the late 1940s from the hill in the east (lerosisland.gr; the first also in Pitsinos 2015, fig. 7): the rear wall whole, its three small windows of
+  0.97 m, its pipes and its brick panel, and the west side of the north window. The postcard of 1936 shows that window whole, with brick on both sides.
 * Today's photographs, for what still stands: the walls, the middles of the windows, the string courses, the arms.
 Place, size and heights come from one solution of all of these (canon/places.toml, canon/shells.toml).
 
@@ -83,8 +85,8 @@ STAFF = 0.12, 3.80                         # where the flagstaff stands: the pho
 FULL = lambda band: (band[0] + 0.004, band[1] - band[0] - 0.008)
 WEST = [(1.84, UP, 1.50), (4.63, UP, 1.50), (8.50, UP, 2.70), (1.90, LOW, 2.80), (4.63, LOW, 1.50), (8.55, LOW, 1.50)]
 SEA = [(9.05, UP, 1.50), (11.95, UP, 1.50), (15.10, UP, 1.50), (9.05, LOW, 1.50), (15.10, LOW, 1.50)]
-NORTH = [(4.28, UP, 1.55)]
-EAST = [(3.05, UP, 1.05), (8.50, UP, 1.05), (13.95, UP, 1.05)]
+NORTH = [(4.57, UP, 2.15)]
+EAST = [(3.00, UP, 0.97), (8.44, UP, 0.97), (13.89, UP, 0.97)]
 DOORS = 6.56, 12.05, 0.95                # the street doors on the avenue (s) and on the sea front (x), and their width
 DOCK = 19.30, 2.95, STORE, 4.44          # the loading doors, one on the sea front and one on the north side
 PLATE = 16.35, 1.50, 1.20                # the platforms before them: from this x to the corner, how deep, how high
@@ -676,7 +678,7 @@ def build(key="customs"):
         for j, q in enumerate(pieces(field.difference(plain))):
             if q.bounds[2] - q.bounds[0] > 0.6:
                 brickwork(bricks, around, q, seed=10 * i + j)
-    brickwork(bricks, around, box(east(6.10), 1.60, east(11.00), 2.95), seed=77)
+    brickwork(bricks, around, box(east(5.87), 1.58, east(11.00), 3.05), seed=77)
     for q in [rect(s, z, w, h) for s, z, w, h, _ in windows] + [rect(*q) for q in high + [hatch]]:
         ring = margin(q).difference(q.buffer(-0.004, join_style=2)).intersection(box(0, q.bounds[1] - 0.001, 99, q.bounds[3] - 0.02))
         flat(trims, around, ring, 0.018, -0.02, "wall")
@@ -828,7 +830,7 @@ def build(key="customs"):
             floors.slab(strip(left - 0.27 * (j + 1) - 0.022, left - 0.27 * j + 0.001, 0.001, 1.20), z - 0.0449, z, "kerb")
 
     # Downpipes and hoppers: three towards the east and two towards the north, as in 1940.
-    for s in [east(y) for y in (0.50, 9.60, 16.40)] + [north(x) for x in (12.75, 5.95)]:
+    for s in [east(y) for y in (0.48, 9.48, 16.35)] + [north(x) for x in (12.75, 5.95)]:
         iron.tube([around.map(s, 7.42, 0.0), around.map(s, 7.40, 0.10), around.map(s, 7.30, 0.12), around.map(s, 0.25, 0.12), around.map(s, 0.12, 0.20)], 0.05, "zinc", 14)
         x, y = around.map(s, 0, 0.12)[:2]
         iron.turned(x, y, [(0.05, 7.05), (0.06, 7.12), (0.115, 7.34), (0.125, 7.36), (0.125, 7.44), (0.10, 7.44)], "zinc", 20)

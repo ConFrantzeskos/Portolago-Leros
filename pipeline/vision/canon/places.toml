@@ -125,14 +125,14 @@ name = "Customs house"
 state = "built"
 grade = "B"
 sheet = [11.125, 8.4]
-grid = [2873.64, -3937.25]
-turn = -13.07
+grid = [2873.64, -3937.55]
+turn = -13.35
 allowed = 0.8
-level = 1.3
-level_may_be_out = 0.13
+level = 1.36
+level_may_be_out = 0.08
 level_from = "The foot of the avenue's front, in one solution of three photographs of today with the air photograph of 1940. The pavement towards the sea reads the same within 0.1"
-sources = ["Air photograph of 1940", "Photograph from the avenue today (the-leros-way.com) and one of the plaque", "Air picture of 2024 from the south (KAAF, https://www.kaaf.gr/work/ciclos)", "Petracco's ground plan, 1933 (Livadiotti and Rocco 1996, p. 357)", "Photograph of the Casa del Balilla with this house behind it, 1930s (the same, p. 351)", "Esri picture of 10 August 2024", "Microsoft footprints"]
-note = "Moved 1.4 m east on 29 December. The satellite pictures alone had placed it. They lie 1.3 m too far west at this end of the town: they show the four neighbouring houses of Via Querini off by the same step (frame.toml, steps.east_end)"
+sources = ["Air photograph of 1940", "Photograph from the avenue today (the-leros-way.com) and one of the plaque", "Air picture of 2024 from the south (KAAF, https://www.kaaf.gr/work/ciclos)", "Petracco's ground plan, 1933 (Livadiotti and Rocco 1996, p. 357)", "Photograph of the Casa del Balilla with this house behind it, 1930s (the same, p. 351)", "Two photographs over the centre from the east, late 1940s (lerosisland.gr; the first also in Pitsinos 2015, fig. 7)", "Esri picture of 10 August 2024", "Microsoft footprints"]
+note = "Moved 1.4 m east on 29 December, and 0.3 m south the same day when two photographs of the late 1940s joined: windows, pipes, brick panel and corners read in four pictures, every camera settled on the hotel, the cinema, the Mercato and Via Querini. Leaving out one source at a time moves the house by 0.6 m at most (without the print of 1940), and by 0.4 m without the picture of 2024. The satellite pictures alone had placed it. They lie 1.3 m too far west at this end of the town: they show the four neighbouring houses of Via Querini off by the same step (frame.toml, steps.east_end)"
 points = { middle = [11.125, 8.4], "one end" = [0.0, 8.4], "other end" = [22.25, 8.4], "middle of the roof" = [11.125, 8.4], "south-west corner of the walls, carried on" = [0.0, 0.0] }
 foot = [[0.0, 4.4], [0.0, 16.8], [22.25, 16.8], [22.25, 0.0], [4.4, 0.0]]
 street = [[-1.4, 16.0, -0.13], [-1.4, 11.0, -0.13], [-1.4, 6.0, -0.13], [1.2, 1.2, -0.13], [6.0, -1.4, -0.13], [10.0, -1.4, -0.13], [14.0, -1.4, -0.13]]
@@ -146,7 +146,7 @@ c_fit = [["middle", 2872.1, -3937.78], ["one end", 2861.18, -3935.24], ["other e
 microsoft = [["middle", 2872.26, -3937.72], ["one end", 2861.27, -3935.5], ["other end", 2883.26, -3939.95]]
 a = [["", 2863.9, -3927.0], ["", 2884.5, -3932.2], ["", 2880.2, -3949.0]]
 photo40 = [["middle of the roof", 2873.23, -3937.13]]
-customs = [["south-west corner of the walls, carried on", 2860.90, -3942.92]]
+customs = [["south-west corner of the walls, carried on", 2860.88, -3943.15]]
 
 [warehouse-25]
 name = "Warehouse on the west quay"
