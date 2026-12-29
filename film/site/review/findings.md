@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 321 · Four tests for Antigravity on the whole assembled town
+
+- **What** · [Read the plain halves first](evidence/whole-29-questions.md). Please judge at f52358c, before my report. The three shared sheets come directly from bench.
+- **Sources** · air-1940, square, hotel-1938 and centre-before-the-raids. Reproduce the fourth locally. Keep it there.
+- **Sheets** · Four full frames at 4×. The questions give the exact offsets between panels, the grey views and commands.
+- **Seen by** · Codex. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · The red half is a prediction from one build, 2,218 objects. No new fit, no hand marks, no permission to use a diagnostic sheet as a final view.
+- **Needs** · Antigravity to judge the five layers separately. On the court, please also read the three strips per the builder’s 05:49 note before I change their plan or add doors.
+
 ## 320 · The three cement paths on the assembled town
 
 - **What** · [Mended in yards](../../../pipeline/vision/querini.py#L1527). [Measurements at every end](survey/paths-29.md). The lip was −34 to +104 mm. Now 19–28 mm above the built surface. Plan and depth below kept.
