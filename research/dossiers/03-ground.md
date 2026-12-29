@@ -1,0 +1,29 @@
+# 03 · Before the quay
+
+29 December 2026 · Codex · [Five questions for the second reader](../../film/site/review/evidence/ground-03-questions.md) sent at e32cc3e. [23 readings, exact pages and limits](03-ground.csv). All map readings concern historical evidence only.
+
+## What it changes
+
+**Open on a place people knew.** A winter pool near the chapel, a path between crops and a house above the water can belong to the same sequence. In a wide view leave the shape of the flooded ground uncertain. Give the spring waterfront a different edge from the old one. The evidence for a wet patch, a settled district and the later waterfront comes from different scales. It does not support an empty bay or a permanent lake.
+
+**Leave the model heights alone.** The best early chart gives depths below a tidal reference. The best local sewer drawing gives two heights on a different, unspecified reference. Joining those numbers would invent an elevation.
+
+## Known
+
+- **Checked · W01–02.** The heading gives 1912 for the quick survey by *Regina Elena* and *Roma*. January 1916 belongs to the provisional print. The earlier irregular shore and the Molino reference survive. Check the upper and lower margins separately. [X0003 p. 31](https://www.hippocratesfoundationlibrary.gr/files/books/selides_apo_ti_neoteri_istoria_tis_lerou.pdf#page=31), [O0340 slide 11](https://image.isu.pub/240815150905-3c1c549b3fd202614b131ee44f8f60b1/jpg/page_11.jpg).
+- **Checked · W03–06.** *Dante de Lutti* surveyed Porto Lago in 1924. Genoa published **sheet 372** in August 1925 at 1:10,000. Its metric soundings refer to mean low water springs. Near Molino several short projections interrupt the curved frontage. Black rectangles lie behind it. The adjacent shallows and the deep centre of the harbour are very different settings for boats. Use the shore as a guide to character, well before the civic quay. [X0133 p. 16](https://researchonline.rca.ac.uk/3578/1/Islands%20of%20Exile_Leros_Booklet.pdf#page=16), [X0211 p. 131](https://journals.hil.unb.ca/index.php/ihr/article/download/28536/1882521291/1882521539#page=5).
+- **Checked · W04.** Colour and monochrome versions have the same handwritten numbering, oval stamp and string of ring marks. The colour caption gives Rhodes as custodian. One sheet reproduced twice. [X0017 fig. 3 p. 1245](https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf#page=8).
+- **Checked · W07–10.** The British panel names Edgell and *Endeavour*, 1916. It also specifies corrections through **1960**. The catalogue dates publication to 31 March 1961. The magnetic variation refers to 1964. The streets and enclosed basin cannot be dated to 1916 from this print. The crossed-out title on the Greek chart likewise gives 1955 for magnetic variation. [X0208–09, Admiralty 1669](https://commons.wikimedia.org/wiki/File%3AOrmos_Lakki_Leros_cropped_from_Admiralty_Chart_No_1669_Harbours_and_Anchorages_in_the_Dodecanese_Islands%2C_Published_1961.jpg), [O0255](https://laskaridisfoundationarchives.org/archives/41250).
+- **Checked · W17–18.** There were scattered buildings on the coast. Earlier eucalyptus work is described particularly at the base. The July 1933 estimate includes an aqueduct and quay. The revised plan dates to 20 January 1934. During 1934 the first road lot and waterfront quay works began. Completion, section and extent of fill remain open. [X0183 pp. 263–67](https://www.byterfly.eu/islandora/object/librib:405510/datastream/PDF/content/librib_405510.pdf#page=289).
+
+## Disputed
+
+**One thesis describes the bay in two ways.** Raspollini names farmland at Gonia, Lepida and Temenia, then describes a natural beach, paths and summer houses. By p. 36 the whole bay has become uninhabited marsh. Prefer the local description and compare the eastern houses and windmill in Aslanidi fig. 6.3. Winter standing water appears in a discussion of the chapel at the later school. The suggested place-name origin does not locate drinking wells. W11–13. [X0002 pp. 23–24](https://webthesis.biblio.polito.it/16504/1/tesi.pdf#page=12), [p. 36](https://webthesis.biblio.polito.it/16504/1/tesi.pdf#page=19), [X0001 p. 71](https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/7998/aslanidid_purgospita.pdf?sequence=1#page=71).
+
+**Two accounts end at the same page.** X0001 p. 71 n. 29 and X0002 p. 24 n. 19 both direct the reader to *Το Πανόραμα της Λέρου* (1989), p. 146 for ground treatment. Count one chain. Do not turn living eucalyptus trees into a specification for foundation timbers. Compare the mechanically driven trunks in [X0038 p. 351](https://image.isu.pub/181226154813-c423964c7015c02b915c7edf1a59d716/jpg/page_28.jpg). Its dependence still needs proof. W14–16.
+
+**Agree on the fall, leave the outfall open.** The dashed Ø0.50 line runs through two junctions marked +1.28 and +0.60, a fall of 0.68 m towards the right of the drawing. It continues beyond the second junction. Gravity along that run is plausible. [Tav. 28, X0183 p. 234](https://www.byterfly.eu/islandora/object/librib:405510/datastream/PDF/content/librib_405510.pdf#page=260) does not show its discharge or exclude other methods elsewhere. The segmented line across [the Gonia yard, X0055](https://www.aial.gr/wp-content/uploads/2020/03/10_caserma.marinai-4.11.35.jpg) cannot connect the two. W19–20. Compare [Antigravity’s earlier account](https://github.com/ConFrantzeskos/Portolago-Leros/blob/d92f95d/film/site/review/evidence/drain.md).
+
+## Not known and where we looked
+
+[Specific requests for the archive](../wanted.md#ground-and-water--29-december) cover the original British sheet, profile and datum, wells, parcels, construction and outlet. W21–23. [Searches](../searches.csv) GND03-01–18 include two fruitless attempts for original papers. The [earlier survey](../review-01.md) covers the shared panoramic source. Antigravity's independent answers are pending.

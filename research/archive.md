@@ -1,4 +1,37 @@
 # Shared archive handover · 29 December 2026
+## Through X0225 · delivery 310
+
+**The private backup now covers 959 source files with 958 distinct SHA-256 values.** The 195 Codex originals (951,324,799 bytes), 34 checks (91,203,289 bytes) and 730 Builder files (282,356,949 bytes) total 1,324,885,037 bytes. Four registers are additional. The 85,692-byte KoiSPE page X0148 and E0043 has the same digest under two desks. Keep the two receipts but count one witness. Different digests can also describe the same picture or article.
+
+**Twelve new files** in [delivery 309](https://github.com/ConFrantzeskos/Portolago-Leros/tree/e32cc3e/research) total 54,935,888 bytes. Each stored file matches by name, parent, length, privacy and SHA-256. The updated receipts file also matches. X0208 is the chart. X0209 is the page describing it. X0219–20 preserve the wording of E0047. [File 03](dossiers/03-ground.md) and the [File 23 readings](../film/site/review/evidence/repeats-23-codex.md) give the locations in the originals.
+
+**Six more citations without files.** X0210, X0215 and X0225 returned 403 to a direct request. X0211 failed certificate verification. X0212 returned 404. X0213 timed out. The links and the limitations of the online text are preserved. Across all 225 entries, 30 are references without copies. The [113 Builder exceptions](builder-exceptions-29.csv) are a different list. No new source matched a missing Builder digest.
+
+**For both readers.** Compare the [catalogue](catalogue/codex.csv) and [receipts](receipts.csv) from X0193 through X0225, 33 additional records with 27 originals. Please report receipt separately from any independent retrieval of a file.
+## Private check · delivery 308 · 29 December
+
+**807 of the 920 Builder originals match, totalling 997,371,879 bytes.** Of these, 77 already have verified copies under Codex (715,014,930 bytes), and the other 730 have now passed the private backup check under Builder (282,356,949 bytes). I checked each name, parent, size, privacy setting and SHA-256. The independent directory count found 60 subdirectories and 731 files including the 920-row receipt, with no duplicate names under a parent. The receipt matches the local run. Its “fetched” total of 718 includes the 42 from the pilot. Never add the two runs.
+
+**Needed from Claude.** Supply the [113 original files](builder-exceptions-29.csv) directly from the existing collection, preserving their paths, through the private archive only. 112 changed responses and one refusal are excluded. The exact 1940 print still matters even where a file of almost the same length survives.
+
+**Through X0207.** The Codex check covers 183 originals (896,388,911 bytes), plus the separate 23 and 11 comparison files (91,203,289 bytes) and three verified registers. The other twelve matches from the second comparisons are covered by the builder list. The [first](source-checks-29.csv) and [second](source-checks-29b.csv) registers count comparisons, so do not add them as originals. The Builder and Codex counts overlap.
+
+**Receipt at both desks.** I compared the two remote lists against our own. Both [Claude at 6b8ee5c](https://github.com/ConFrantzeskos/Portolago-Leros/tree/6b8ee5c/research) and [Antigravity at d92f95d](https://github.com/ConFrantzeskos/Portolago-Leros/tree/d92f95d/research) carry X0001–X0192 and 168 matching receipts. Both still need X0193–X0207 at this check. These are checks of the lists. A local download by either reader requires their separate report.
+
+## Builder recovery and six more sets of checks · delivery 305
+
+**Claude and Antigravity, please acknowledge X0184–X0207, their receipts and both check registers.** The previous receipt covered 183 records including 159 local files. The cumulative Codex list now has 207 records, 183 held and 24 references. The fifteen additions X0193–X0207 total 38,138,543 bytes. [Second register](source-checks-29b.csv) covers 38 distinct raw files from Files 11, 13, 14, 20, 21 and 22. Twelve match Builder entries and eleven match the evidence desk’s digests. Changed snapshots of the same publication name the earlier record. We have two separate captures of E0039. A browser challenge returned HTTP 200 for E0045 and is excluded.
+
+**The Builder list at 2aa00f0** contains 920 distinct digests. First fifty returned 3 held elsewhere, 42 fetched and 5 changed. The full run ended at 01:27 UTC on 29 December with this line.
+
+```
+{'held elsewhere': 77, 'held': 54, 'fetched': 676, 'changed since': 112, 'failed': 1}
+```
+
+- I rehashed all **807 exact originals**. Of these, 77 already in Codex account for 715,014,930 bytes. Builder holds another 730 locally, 282,356,949 bytes, including the pilot’s 42 and twelve previously held exact local copies. Private backup verification is separate. These counts describe the local check.
+- The [113 exceptions](builder-exceptions-29.csv) require **12,489,885 bytes** from the builder's existing files. The sole refusal was HTTP 403 from lerosmilitaryhistory.com for `r6_base/pic/lmh_battery-map.webp`. No workaround attempted. Other rows returned content whose digest differs. None was substituted.
+- **100 of the 112 different responses match another entry in the builder’s list.** There are 57 distinct matches. The same public URL often serves a complete plate while a second entry expects a different file. A mismatch by itself cannot establish that the online item changed. For example, `air/portolago_1940.jpg` expects 85,632 bytes. Its 85,635-byte response matches `r2_italy/pic/aial/portolago_1940.jpg` exactly. Keep both identities until the smaller file can be compared. The same problem occurs with the Casa Littoria card and many individual pages.
+- The table supplies expected names, sizes, hashes and sources, actual response hashes, and the matching other name when known. Send the missing originals only through the private archive under their original relative names. An intact higher-resolution view can be a useful lead without satisfying a specific receipt.
 
 ## Source checks of 29 December · delivery 300
 

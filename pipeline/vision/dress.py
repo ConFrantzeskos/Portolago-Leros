@@ -136,7 +136,7 @@ def dress(sites, top, put, scene):
     mast("school", 50.30, 15.17, 12.4, 15.15, 0.030, "state", 1.95, 4)
     if "customs" in sites:
         import customs
-        mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)
+        mast("customs", *customs.uv(*customs.STAFF), 10.5, 13.8, 0.04, "state", 1.65, 6)
     from regina import MASTS
     mast("regina", *MASTS["right"][:2], 12.4, MASTS["right"][2], 0.050, "state", 1.80, 7)
     from barracks import ROOF_STAFF
@@ -269,7 +269,7 @@ def morning(top, group):
     """The shops of Via Querini that stand open put some of their stock before the door (see shops.outside)."""
     import shops
     for o in [o for o in bpy.data.objects if o.get("trade")]:
-        m = o.matrix_world.copy()
+        m = o.matrix_world @ Matrix.Translation((o.get("mid", 0.0), 0, 0))   # the middle of the front, which need not be the middle of the room
         near = lambda x, y: top(*(m @ Vector((x, y, 0))).xy) - m.translation.z
         made = shops.outside(o["trade"], o["front"], o["door"], o["leaf"], o["wall"], near, int(o.name.split(" • ")[1].split()[-1]))
         if made:

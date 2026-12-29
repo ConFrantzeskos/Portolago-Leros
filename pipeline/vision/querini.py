@@ -479,6 +479,11 @@ class House:
         elif shutters == "half":
             louvre(self.b, self.path, s - w / 4, z, w / 2 - 0.01, h, d=-0.05)
             louvre(self.b, self.path, s + w * 0.75 + 0.02, z, w / 2, h)
+        elif shutters == "ajar":                            # each leaf swung out and held by its stay, 60 degrees off the wall
+            for k in (-1, 1):
+                x, far = w / 2 - 0.02, w / 2 - 0.03
+                ends = [self.path.map(s + k * (x + far * 0.5 * e), 0, 0.02 + far * 0.866 * e)[:2] for e in (0, 1)]
+                louvre(self.b, Path.poly(ends[::k]), far / 2, z, far, h, d=0.0)
         if dress and shutters != "closed":
             curtain(self.b, self.path, s, z + 0.02, w, h - 0.04, self.rnd)
 
@@ -515,8 +520,8 @@ class House:
                 b.panel(p, box(min(s + k * 0.06, s + k * (w / 2 - 0.09)), z + y0, max(s + k * 0.06, s + k * (w / 2 - 0.09)), z + y1), -0.155, -0.172, m, m, m, m)
         b.tube([p.map(s + 0.07, z + 1.02, -0.13), p.map(s + 0.07, z + 1.16, -0.13)], 0.012, "zinc", sides=6)
 
-    def shop(self, s, w, h, trade=None, z=None, down=0.0, sign=None, plate=None, depth=4.2, awn=None, blind=0.0, door=None, mat=None, deep=-0.26, transom=None):
-        """An open shop with its front and fittings, or one with the shutter down."""
+    def shop(self, s, w, h, trade=None, z=None, down=0.0, sign=None, plate=None, depth=4.2, awn=None, blind=0.0, door=None, mat=None, deep=-0.26, transom=None, span=None):
+        """An open shop with its front and fittings, or one with the shutter down. span: from where to where its room runs, if it is wider than the front."""
         if z is None:
             z, h = self.lift(s) + 0.06, h - self.lift(s)
         self.hole(s, z, w, h)
@@ -526,10 +531,12 @@ class House:
             door = door if door is not None else self.rnd.choice((-1, 1))
             shopfront(b, self.g, p, s, z, w, h, self.rnd, mat or self.joinery, d=deep, door=door, blind=blind, transom=transom)
             if trade:
-                at, m = p.frame(s)
-                depth = self.behind(at, m, w + 0.9, depth)
+                r0, r1 = span or (s - w / 2 - 0.45, s + w / 2 + 0.45)
+                mid = s - (r0 + r1) / 2
+                at, m = p.frame((r0 + r1) / 2)
+                depth = self.behind(at, m, r1 - r0, depth)
                 turn = Matrix((Vector((-m[1], m[0], 0)), Vector((-m[0], -m[1], 0)), Vector((0, 0, 1)))).transposed().to_4x4()
-                self.st.rooms.append((trade, Matrix.Translation((at[0] - m[0] * (T + 0.01), at[1] - m[1] * (T + 0.01), z)) @ turn, w + 0.9, depth, self.floor - 0.35 - z if self.storeys > 1 else self.roof - 0.25 - z, door * (w - min(1.0, w * 0.42)) / 2, min(1.0, w * 0.42)))
+                self.st.rooms.append((trade, Matrix.Translation((at[0] - m[0] * (T + 0.01), at[1] - m[1] * (T + 0.01), z)) @ turn, r1 - r0, depth, self.floor - 0.35 - z if self.storeys > 1 else self.roof - 0.25 - z, door * (w - min(1.0, w * 0.42)) / 2, min(1.0, w * 0.42), w, mid))
         if down:
             rolled(b, p, s, z, w, h, h * down)
         if plate:
@@ -1035,18 +1042,20 @@ def east(st):
     p, b = h.path, h.b
     bars = (0.37, 0.685, 1.0)
     # The front, station by station from the south corner: a tall blind panel, balcony doors and windows, three balconies. The first goes round the corner.
-    # Every opening stands where the air photograph of 1940 has it, which looks square at this wall
-    b.panel(p, box(a + 0.74, 4.60, a + 1.79, 8.00), 0.03, -0.01, "brown", "brown", "brown", "brown")
-    h.french(a + 7.30, 1.08, 2.65, "closed")
-    h.window(a + 10.20, 5.40, 0.95, 1.77, 2, 3, "closed")
-    h.french(a + 13.22, 1.90, 2.68, None)
-    h.window(a + 16.24, 4.95, 1.48, 2.22, 3, 3)
-    h.french(a + 19.07, 1.23, 2.65, "half")
+    # Every opening is read on four pictures of the wall laid flat: the air photograph of 1940, an earlier or later view from the hill in the north-east, and two of
+    # the late 1940s from the hill in the east (canon/shells.toml). They agree to 0.1 m. Doors and windows take turns, 2.97 m apart. The first door is taller than the
+    # rest, and shut in all four. The two dark openings that look wider in 1940 have the same width as their neighbours once the shutters are gone: the leaves stand ajar
+    h.french(a + 1.20, 1.20, 3.45, "closed")
+    h.french(a + 7.16, 1.20, 2.68)
+    h.window(a + 10.07, 5.32, 0.98, 1.86, 2, 3, "closed")
+    h.french(a + 13.10, 1.25, 2.68, "ajar")
+    h.window(a + 16.15, 5.32, 0.98, 1.86, 2, 3, "ajar")
+    h.french(a + 19.07, 1.20, 2.68, "closed")
     # Both street photographs show the first one from below: the underside 3.95 m up at the edge and 3.88 at the wall, the edge upright and 0.63 m high, the far end cut aslant. The older one
     # shows its rail too: posts 0.125 m in from the edge, bars 0.256 m apart. The third bar lies above the picture
     u, v = Vector(p.map(a - 1.0, 0, 0)) - Vector(p.map(a - 2.0, 0, 0)), Vector(p.map(a - 1.0, 0, 1.0)) - Vector(p.map(a - 1.0, 0, 0))
     far = tuple(-0.42 * u - 0.88 * v)[:2]
-    for s0, s1, out in ((a - 2.40, a + 8.3, 1.00), (a + 12.0, a + 14.77, 0.95), (a + 18.0, a + 20.6, 0.95)):
+    for s0, s1, out in ((a - 2.40, a + 8.10, 1.00), (a + 11.75, a + 14.52, 0.95), (a + 17.75, a + 20.40, 0.95)):
         loft(b, p, s0, s1, lambda s, out=out: [(-0.05, 3.88), (out, 3.95), (out, 4.58), (out - 0.10, 4.58), (out - 0.10, 4.48), (-0.05, 4.48)], lambda i: "screed" if i == 4 else "trim", square=(far if s0 < a else None, None))
         first = s0 + 0.60 if s0 < a else s0 + 0.10
         tubes(b, p, first, s1 - 0.10, 4.48, out - 0.125, 0.81, bars, ends=(s0 > a, True))
@@ -1056,11 +1065,13 @@ def east(st):
     # the balconies, 3.72 m up, and 1.35 m out with the bar at 2.45: the card of about 1936 and the photograph of 1940 give the same to 4 cm. The openings behind reach 3.15 m
     for s0, s1 in ((0.75, 5.30), (5.44, 9.89), (10.35, 11.89), (12.10, 14.56), (14.72, 16.21)):
         awning(b, p, a + (s0 + s1) / 2, s1 - s0, 3.72, 1.35, 1.27, h.rnd)
-    for s0, s1, t, m in ((1.15, 4.90, "tabacchi", "green"), (5.80, 9.50, "mescita", "brown"), (10.75, 13.40, "profumi", "white"), (14.10, 16.35, "modista", "brown")):
-        h.shop(a + (s0 + s1) / 2, s1 - s0, 3.15, t, mat=m, depth=5.0)
-    h.window(a + 17.20, 1.38, 0.62, 1.00, 1, 2, dress=False)
-    h.door(a + 19.30, 1.75, 3.15, over=0.75)
-    h.window(a + 21.36, 0.95, 0.90, 2.20, 2, 4)
+    # The wall under them comes from the view from the north-east, which looks in below the awnings, and from the two of the late 1940s: four shops, each an opening of
+    # about 2 m down to the pavement with a narrow window at one side or both, sills 1.33 m up, all heads on one line. Between the first two shops the wall is whole.
+    # The first window, by the corner, is on the postcard along Via Querini
+    for s, w, trade, m, room in ((3.63, 2.05, "tabacchi", "green", (0.45, 5.25)), (7.20, 2.00, "mescita", "brown", (5.50, 9.75)), (13.10, 1.95, "profumi", "white", (10.05, 16.00)), (19.10, 1.88, "modista", "brown", (16.25, 21.95))):
+        h.shop(a + s, w, 3.28, trade, mat=m, depth=5.0, span=(a + room[0], a + room[1]))
+    for s in (1.32, 9.05, 10.70, 15.28, 16.95, 21.24):
+        h.window(a + s, 1.33, 0.90, 1.95, 2, 3, dress=False)
     # The round corner, from both copies of the air photograph of 1940: a white upright, a window, two balcony doors with two doors under them, and a balcony that grows out
     # of the upright and swells to 1.4 m before it ends in a rounded tip where the curve ends. The ground floor is pale and scored level. The second window and the second
     # shop, out of the camera's sight, are the architects' own, who drew the corner alike on both sides of the doors
@@ -1208,8 +1219,8 @@ def west(st):
     # Its side towards the row and the court
     h.door(c + 0.94, 0.74, 2.40)
     h.window(c + 7.87, 5.34, 1.05, 1.84, 2, 3)              # both street photographs show this wall over the row's roof: no shutters
-    for s, z, w, tall in ((10.24, 6.22, 0.95, 0.82), (11.70, 5.25, 0.88, 1.74), (13.54, 5.25, 0.82, 1.74), (15.76, 5.25, 1.02, 1.74)):
-        h.window(c + s, z, w, tall, 2, 3 if tall > 1 else 2)
+    for s, z, w, tall in ((10.24, 5.25, 0.88, 1.74), (11.70, 5.25, 0.88, 1.74), (13.54, 5.25, 0.82, 1.74), (15.76, 5.25, 1.02, 1.74)):
+        h.window(c + s, z, w, tall, 2, 3)
     for s, z, w, tall in ((4.70, 1.30, 1.10, 1.05), (11.78, 1.30, 1.00, 1.15), (13.38, 0.95, 1.25, 1.55), (15.50, 1.30, 1.00, 0.75)):
         h.window(c + s, z, w, tall, 2, 2)
     h.pipe(c + 9.46)                                        # 1940 and the drone of 2024 have it on the same line, to 5 cm
@@ -1328,7 +1339,7 @@ def west(st):
         if key == "terrace-2":
             t.round(t.s(2794.79, -3873.43), 6.35, 0.20)
         if key == "terrace-1":                              # its back wing, 1940
-            t.pipe(t.s(2781.98, -3877.80), z1=7.60)         # dark from the crest to the garden on the same photograph
+            t.pipe(t.s(2781.98, -3877.80), z1=7.60, foot=0.62)  # dark from the crest down on the same photograph. It ends 0.7 m above the ground there
             t.window(t.s(2790.12, -3875.17), 5.02, 0.82, 1.34, 2, 3)
             t.door(t.s(2786.9, -3877.1), 0.9, 2.55)
         t.plain += g(*plain)
@@ -1684,14 +1695,15 @@ def fit(st):
         from shops import room
     except ImportError:
         return
-    for k, (trade, place, w, d, h, door, leaf) in enumerate(st.rooms):
-        for o in room(trade, w, d, h, st.group, sill=0.55, door=door, way=leaf + 0.12, seed=k):
+    for k, (trade, place, w, d, h, door, leaf, front, mid) in enumerate(st.rooms):
+        for o in room(trade, w, d, h, st.group, sill=0.55, door=door + mid, way=leaf + 0.12, seed=k):
             o.matrix_world = place @ o.matrix_world
             o.name = f"S • {trade} {k} • {o.name}"
-            o["trade"], o["front"], o["door"], o["leaf"], o["wall"] = trade, w - 0.9, door, leaf, T + 0.01
+            o["trade"], o["front"], o["door"], o["leaf"], o["wall"] = trade, front, door, leaf, T + 0.01
+            o["mid"] = mid                                  # where the front's middle lies in the room
     # The lamps in the shops are lit. One soft panel under each ceiling stands for the globes, unseen itself.
     v, f = [], []
-    for trade, place, w, d, h, door, leaf in st.rooms:
+    for trade, place, w, d, h, *_ in st.rooms:
         n = len(v)
         v += [tuple(place @ Vector((x, y, h - 0.06))) for x, y in ((-w * 0.42, 0.5), (-w * 0.42, d * 0.92), (w * 0.42, d * 0.92), (w * 0.42, 0.5))]
         f.append((n, n + 1, n + 2, n + 3))
