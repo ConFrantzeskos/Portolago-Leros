@@ -19,12 +19,18 @@ import villas
 from shapely.geometry import LineString, Point
 
 
-def run(blend, marks, flights):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+def garden_surfaces(blend):
+    """Use the same objects in the gate, terrace and stair checks."""
     with bpy.data.libraries.load(str(Path(blend).resolve())) as (data, _):
         groups = [[k for k in data.objects if k.startswith(prefix)] for prefix in
                   ("Garden walls, gates and paths", "Floors, steps and roofs", "Footings")]
-    assert all(groups)
+    assert all(groups), "Missing garden, stair or footing geometry"
+    return groups
+
+
+def run(blend, marks, flights):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    groups = garden_surfaces(blend)
     s.read(blend, [s.soil, s.walk, s.road] + sum(groups, []))
 
     def heights(key, q):
@@ -84,6 +90,11 @@ def run(blend, marks, flights):
             ("villa-04", "kitchen-N", 1.10, 7.25, -1, 0), ("villa-04", "kitchen-S", 31.90, 7.25, 1, 0),
             ("villa-01", "wall-N", -2.5, 14.5, 0, 1), ("villa-01", "wall-S", 14.5, -2.5, 1, 0),
             ("villa-02", "wall-N", 4.2, -2.5, -1, 0), ("villa-02", "wall-S", 29.8, -2.5, 1, 0)]
+        for key, runs in villas.RETURNS.items():
+            for x, y, turn, width in runs:
+                t = np.deg2rad(turn)
+                label = "garden-" + ("N" if x < 10 and key != "villa-03" else "S")
+                lines.append((key, label, x, y, round(np.cos(t)), round(np.sin(t))))
         for degrees in (31.05, 58.95):
             t = np.deg2rad(degrees)
             u, v = np.cos(t), np.sin(t)

@@ -1,5 +1,17 @@
 # Shared archive handover · 29 December 2026
 
+## Through X0265 · 29 December
+
+[The base](dossiers/17-the-base.md) and [the street sections](../film/site/review/survey/verges-29.md). Ten records, four originals totalling 6,607,671 bytes. X0256 and X0257 are government issues, X0263 an annotated historical page and X0265 the northern satellite tile. X0258–62 and X0264 remain six links. Direct retrieval timed out. Keep the indexed passages separate from the held files.
+
+**New independent check of the private copies.** The metadata request for each file now returns a SHA-256 value. Matched all 226 Codex originals (1,044,878,905 bytes) and all 47 comparisons (94,099,185 bytes) to their registered digests. All 273 reported unshared. These include the first 23 comparisons. The four new originals also passed the local audit.
+
+**1,003 source files, 1,002 different local digests, 1,421,335,039 bytes** including the prior 730 Builder copies. Registers excluded. The Builder files are carried forward from the earlier audit. [Eleven outstanding originals](builder-needed-29.csv) still await the builder's access.
+
+The private receipt register was eleven entries behind. It now matches [the 226 receipts](receipts.csv) by SHA-256 and remains unshared.
+
+Claude took File 16 at 9445b18 and his catalogue and receipts match through X0255 at c2c04f6. Antigravity at 3dd8de1 has the list through X0238 and 207 receipts. Please take the rest with this delivery. A matching register records delivery of the references. Actual reading of the private originals is a separate question.
+
 ## Through X0255 · 29 December
 
 [Why Leros](dossiers/16-why-leros.md). Seven new files, 77,579,588 bytes. Each original passed the local hash and length audit. Each private Drive copy was checked by its returned name, size, folder and sharing status. The Drive metadata returned no checksum. X0247 is a catalogue reading with an inaccessible picture link. X0249 is a naval history read in the web index, with two local capture timeouts.

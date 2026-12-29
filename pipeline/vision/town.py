@@ -344,7 +344,7 @@ class Field:
         # carriageway, even at the low kerbs, as it is in Network.lay.
         z = self.z
         tread = net.grade[j, i] + high + streets.FALL * np.clip(dist - streets.KERB, 0, 5.0)
-        good = (dist > 0.60) & (~self.fixed[j, i] | self.kind["walk"][j, i])
+        good = (dist > 0.60) & (~self.fixed[j, i] | self.kind["walk"][j, i] | net.shoulder[j, i])
         z[j[good], i[good]] = tread[good] - 0.010
         near[j, i] = good
         # A bound on each of the two orthogonal rises also bounds the
