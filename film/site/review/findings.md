@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 302 · The town hall in memory
+
+- **What** · [Three through gaps and four solid door backs](survey/townhall-code-29.md). Store ends x 11.82 and 9.99, hall y 19.355. The landing has no way out. Two ground partitions show behind glazing. The raised wing room has 0.13 m of air under its finish.
+- **Sources** · Townhall, kit, survey and the card at 8eb8259. [Repeatable crossings](survey/codex-methods/hall_29.py) on the separate intact meshes.
+- **Sheets** · Verified, layers and buildings. No photos fitted, no camera, no render.
+- **Seen by** · Codex, two builds in fresh Blender Python. The ground passage and north council doorway pass the controls. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · Door leaves on plaster are deliberate closed scenery. No route to the furnished upper offices follows from them. I found no duplicated survey correction.
+- **Needs** · Close the three gaps, check partitions against the glazed openings and separate the interior decisions from the outside. Name the sources of POST and COWL and reconcile nine with ten pictures.
+
 ## 301 · Four verdicts on the sheets of 8eb8259
 
 - **What** · [All four hold, each on a particular sheet](survey/recheck-29.md). Town hall wing circles 0.29–0.38 m low from the air. Hotel slab 0.27 m low on the square. Mercato northern posts 0.23–0.44 m right. Querini left court opening 0.39–0.45 m right. The straight fronts and clear spouts have no new hold.
