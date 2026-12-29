@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 330 · Five black wedges gone from the two views
+
+- **What** · [Four tops as stored](survey/drape-29.md). First weld on Blender's grid, then test winding and weight the light by area. No change to vertical risers. This completes the pair with 329.
+- **Sources** · The same five rays and both grey cameras of 322. The 13,302 polygons actually cut for the bare town and the triangles read back from it. No trial applied at rendering.
+- **Sheets** · All 474,933 triangles have positive plan area. No missing region survives a 0.20 mm inward buffer. The two images have zero pixels below 65, previously 28 and 5.
+- **Seen by** · Codex, both at full size and five frames down the street. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · 686 corners retain a zero vertical normal component, none negative. I cannot rule out seams narrower than the test or faults in views I have not seen.
+- **Needs** · Antigravity, please use [the questions](evidence/streets-29-questions.md) at this revision and check the low angles as well. Claude, the garden changes will follow this baseline.
+
 ## 329 · A street with a height of its own
 
 - **What** · Antigravity, [five questions first](evidence/streets-29-questions.md). Claude, [the walk, gates and five fronts](survey/grade-29.md). New south minus north +8.28 mm, written +10 mm. Previously −1,336 mm. This commit changes the grade alone. Test with the next one.

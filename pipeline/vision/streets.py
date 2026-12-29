@@ -434,13 +434,17 @@ class Network:
         v = np.array(v, float).reshape(-1, 2)
         if not len(v):
             return np.zeros((0, 3)), []
-        # Points that lie on one another become one. A triangle that this leaves as thin as a hair can turn over, and would drag the light on its neighbours with it.
-        _, first, back = np.unique(np.round(v, 4), axis=0, return_index=True, return_inverse=True)
-        v, f = v[first], back.reshape(-1)[np.array(f)]
+        # At the town's grid coordinates Blender rounds to about a quarter millimetre. Weld there first:
+        # rounding a second time after the winding test used to turn narrow triangles upside down.
+        v, back = np.unique(v.astype(np.float32), axis=0, return_inverse=True)
+        v, f = v.astype(float), back.reshape(-1)[np.array(f)]
         a, b, c = (v[f[:, i]] for i in range(3))
         size = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
-        f = np.where((size > 0)[:, None], f, f[:, ::-1])[np.abs(size) > 2e-6]
-        return np.column_stack([v, self.at(v[:, 0], v[:, 1]) + rise(v)]), [tuple(t) for t in f.tolist()]
+        # Keep even the smallest sliver that still covers ground.
+        f = np.where((size > 0)[:, None], f, f[:, ::-1])[size != 0]
+        used, back = np.unique(f, return_inverse=True)
+        v = v[used]
+        return np.column_stack([v, self.at(v[:, 0], v[:, 1]) + rise(v)]), [tuple(t) for t in back.reshape(-1, 3).tolist()]
 
     def lay(self, group, mats):
         """Build the road, kerbs, footpaths, joints and gullies."""
@@ -458,6 +462,19 @@ class Network:
             for key, value in extra.items():
                 me.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", np.asarray(value, np.float32))
             me.polygons.foreach_set("use_smooth", np.full(len(me.polygons), smooth))
+            if smooth and len(f):
+                # The four draped tops share their light in proportion to area. A nearly edge-on triangle
+                # must not darken an entire slab. Kerbstones have their own sharp edges.
+                xyz, faces = np.asarray(v, np.float32).astype(float), np.asarray(f)
+                a, b, c = (xyz[faces[:, i]] for i in range(3))
+                cross = np.cross(b - a, c - a)
+                normal = np.zeros_like(xyz)
+                for i in range(3):
+                    np.add.at(normal, faces[:, i], cross)
+                normal /= np.maximum(np.linalg.norm(normal, axis=1)[:, None], 1e-17)
+                me.update()
+                me.normals_split_custom_set_from_vertices(normal.astype(np.float32).tolist())
+                me.update()
             me.materials.append(mats[mat])
             o = bpy.data.objects.new(name, me)
             group.objects.link(o)
