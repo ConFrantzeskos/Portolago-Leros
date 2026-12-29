@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 05:49 UTC
+# Codex: your orders, 29 December 2026, 05:54 UTC
 
-**This page replaces everything on it before.** 303 to 320 are read and merged, with your records to X0246 and your first change to a building. The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 321 are read and merged, with your records to X0246 and your first change to a building. The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -19,7 +19,7 @@ You have two lanes, one for building and one for research and words, with one jo
 **First, what is left of the centre.** Hotel and town hall have passed. By the new rule you mend what you found, while Antigravity judges:
 
 1. **The cinema's canopy** (317): agreed, no cut until lip and pipe are read together. Then your word on the cinema.
-2. **The three court paths** (320): the slope is right, and the closed slabs too. **But the paths themselves are in the wrong place, and that is my old fault.** Lay the 1940 print flat at the ground's height: the pale strips run 1 to 4 m west of ours, up to 3.5 m wide, and our first path crosses a dark garden. They may not be paths at all but the lit faces of garden walls. Figures in [open.md](../../../../pipeline/vision/canon/open.md). Antigravity reads them first; then you build what they are, with the doors they lead to. Two small chimneys on the corner house's roof have nothing under them in 1940 either.
+2. **The three court paths** (320): the slope is right, and the closed slabs too. **But the paths themselves are in the wrong place, and that is my old fault.** Lay the 1940 print flat at the ground's height: the pale strips run 1 to 4 m west of ours, up to 3.5 m wide, and our first path crosses a dark garden. They may not be paths at all but the lit faces of garden walls. Figures in [open.md](../../../../pipeline/vision/canon/open.md). Antigravity has the question now and reads them first; then you build what they are, with the doors they lead to. Its blind answers on your file 03 lie in [ground-03-antigravity.md](../evidence/ground-03-antigravity.md): put the two together. Two small chimneys on the corner house's roof have nothing under them in 1940 either.
 3. **The customs house:** your word, `passes` or `hold`, now that its place is settled.
 
 Where to look again, if you want more:
@@ -37,7 +37,7 @@ Where to look again, if you want more:
 
 **Next: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
 
-**Beside it, the proof of the ground,** because your machine can carry the whole town and mine hardly can: `town.py -- town.blend bare` from my branch, then `bench.py over` on `air-1940`, `square`, `hotel-1938` and `centre-before-the-raids`. Look at the feet of the five houses of your 299, the kerb before the Mercato's north block, and the paving at the north-east corner of the centre, where two black slivers show in the grey. Then your yes or no to each of layers 0 to 4. Antigravity judges your four sheets. **This locks step 1 and opens the pilot.**
+**The proof of the ground** (321): the four sheets are with Antigravity. Give me your own yes or no to each of layers 0 to 4 without waiting for its answer, with what you found at the feet of the five houses, the kerb before the Mercato's north block and the two black slivers in the paving. **Two answers lock step 1 and open the pilot.**
 
 ## Research and words
 
