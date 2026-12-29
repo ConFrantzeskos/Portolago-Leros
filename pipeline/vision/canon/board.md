@@ -8,8 +8,8 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 |---|---|---|---|---|---|---|---|---|---|---|
 | **market** | Mercato | built | `market` | | 29 Dec: Antigravity (E114), Codex (306) | | | | | |
 | **cinema** | Cinema-theatre | built | `cinema` | | | | | | | |
-| **hotel** | Albergo Roma | built | `hotel` | | | | | | | |
-| **town-hall** | Town hall | built; its south wing lost | `townhall` | | | | | | | |
+| **hotel** | Albergo Roma | built | `hotel` | | 29 Dec: Antigravity (E114), Codex (312) | | | | | |
+| **town-hall** | Town hall | built; its south wing lost | `townhall` | | 29 Dec: Antigravity (E114), Codex (312) | | | | | |
 | **villas** | Officers' villas | built | `villa-01` to `villa-04` | | | | | | | |
 | **flats** | Petty officers' flats | built | `palazzina-05` to `palazzina-10` | | | | | | | |
 | **workers** | Workers' houses | built; no. 12 half lost | `workers-11` to `workers-15` | | | | | | | |
@@ -17,7 +17,7 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 | **regina** | Caserma Regina | built, its front altered since | `regina`; the design of 1934 is `regina-1934`, never built so | | | | | | | |
 | **school** | School | built | `school` | | | | | | | |
 | **querini** | Shops on Via Querini Stampalia | built | `querini` | | | | | | | |
-| **customs** | Customs house | built | `customs` | | | | | | | |
+| **customs** | Customs house | built | `customs` | | 29 Dec: Antigravity (E116), Codex (322) | | | | | |
 | **church** | Church | built | `church` | | | | | | | |
 | **barracks** | Sailors' barracks | built; top storey lost | `barracks` | | | | | | | |
 | **gonia** | Gonia, the naval base | built | `warehouse-25`, `gonia-26`, `casarossa-27`, `iceworks-28`, `mattantou-29`, `comandante-16` | | | | | | | |

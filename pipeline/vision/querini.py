@@ -998,7 +998,7 @@ def corner(st):
         h.window(h.s(x, y), 1.05, 0.95, 1.6, 2, 3, "half")
     h.door(h.s(2840.8, -3913.0), 0.95, 2.4)
     h.pipe(a + 0.12)
-    h.plain += g((2842.6, -3909.2), (2846.6, -3913.2))
+    # The flat roof inside the parapet is clear at both former stack positions on air-1940 (see survey/roof-29.md).
     h.finish([((2839.0, -3909.4), (2851.2, -3911.8)), ((2845.3, -3910.6), (2846.6, -3902.8)), ((2844.0, -3918.0), (2845.0, -3910.2))])
 
 
