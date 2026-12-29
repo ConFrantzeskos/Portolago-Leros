@@ -501,3 +501,14 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | GAK Dodecanese, Italian Government public works and agriculture files. Compare ASDMAE, AP 1931–45, Dodecaneso b. 7 fasc. 3 | Nursery dispatches, planting ledgers, payroll and watering bills, site and acceptance dates by street, 1920s through 1940. Separate seaplane base, naval base and civil square. |
 | Isichos, Το Πανόραμα της Λέρου, 1989, pp. 143–146 | Complete pages and footnotes for planting and the separate question of foundation timber. |
 | Kew, WO 252/587, compare NID provisional report leaves 3, 8–9, 13, 16. Italian naval and air archives, Lero and Lepida | Underlying station and squadron logs with observing hours, instrument position, time standard, wind, cloud and visibility. Searchlight inventory and dated landing instructions. No inference from a present-day station to a particular raid. |
+
+## 19 · A ruin at Porto Lago
+
+Bundesarchiv, Bild 101I-528. Seek full frames and caption slips, including the frames between them. No pictures have been seen in this search.
+
+| Reference | How far we got | What would settle it |
+|---|---|---|
+| 2353-19A · C | X0247, [last entry on page 4](https://www.bild.bundesarchiv.de/dba/de/search/?page=4&query=ernst+zwilling&yearfrom=1941&yearto=1944) and [picture link](https://bild.bundesarchiv.de/device_barch/dev1/2019/10-17/d6/4b/file77kkkrh6p7t14l1q1jz.jpg). The catalogue gives 17 November 1943 and Lw KBZ 18. The caption attributes the damage to German aircraft. | Identify the ruin against a pre-war view, then test its form, sight lines and date against independent records. The date on the entry does not date the strike. |
+| 2353-13A, -14A, -21A and 2356-38 | [Builder's lead](../film/site/review/briefs/codex.md) only, including the photographer credit. Caption and date need checking separately for each. | Compare the numbered sequence, neighbouring negatives and original caption backs. Hold all viewpoints open. The photograph numbered 2356-34 in the Rogers interview is a different frame. |
+
+Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the catalogue are one witness. Hold these leads outside the damage map.
