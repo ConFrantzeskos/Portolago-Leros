@@ -27,7 +27,7 @@ Stop and say so if there is less than 32 GB of memory or 40 GB of free disk.
 git clone --depth 1 --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git repo
 ```
 
-Read `repo/pipeline/vision/README.md`.
+Read `repo/pipeline/vision/README.md`, and [the tools on one page](../engine/README.md): `make -C repo check PYTHON=../bl/bin/python` for the repository, `mesh_audit.py blend` for a town you have built, `photogrammetry.py` for a photographer, `research/index.py query` for a search in the library, `gpu_queue.py` for the graphics chip. The first and the last two need no packages, but Python 3.11 or newer: once section 3 is done, use `bl/bin/python`.
 
 The town is built on the island model, which is a release file and not in the clone. Once section 3 has made `reelenv`, fetch it, checked against `SHA256SUMS`:
 
@@ -74,7 +74,11 @@ bl/bin/python repo/pipeline/vision/wardrobe.py -- town/wardrobe.blend
 bl/bin/python repo/pipeline/vision/town.py -- town/town.blend
 ```
 
-The build shapes the far hills by itself, with `reelenv/bin/python`, and takes about four minutes over it the first time and whenever the ground has changed. It prints `HILLS are being shaped` and later `HILLS` with four numbers. If it says instead that the far hills are still smooth, it has not found that Python: run the command it names, with its four files in `town/`, and build the town a second time. Expect about 1,600 objects and a file of about 1.3 GB.
+The build shapes the far hills by itself, with `reelenv/bin/python`, and takes about four minutes over it the first time and whenever the ground has changed. It prints `HILLS are being shaped` and later `HILLS` with four numbers. If it says instead that the far hills are still smooth, it has not found that Python: run the command it names, with its four files in `town/`, and build the town a second time. Expect about 1,600 objects and a file of about 1.3 GB. Then look for feet in the air and broken meshes before you draw anything:
+
+```bash
+bl/bin/python repo/pipeline/engine/mesh_audit.py blend town/town.blend --json out/audit.json
+```
 
 The town has been built in stages on Linux, never from nothing in one go, so expect a snag or two.
 
@@ -176,7 +180,7 @@ This section applies only if the user has told you, in your own session, to carr
 
 Four hands work on this at once, each in its own place, and they meet in the repository.
 
-**One graphics chip, one program at a time.** Blender's pictures have it by default. Codex puts a file `walk/BUSY` beside the project only while Unreal is drawing a picture or compiling, and you start no new picture until it is gone; it waits for the picture you are drawing. An open editor with nothing running does not hold you up, and a marker older than 30 minutes with no picture being drawn counts for nothing: delete it and go on. **A North's pictures come before anything of Unreal's.** Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
+**One graphics chip, one program at a time.** Blender's pictures have it by default. The lock in [gpu_queue.py](../engine/gpu_queue.py) sees to it, and it stands in `walk/gpu.lock`, one for every clone in the folder. `farm.py` takes it before each picture and lets go after, so nobody waits longer than one picture. Codex starts whatever Unreal draws or compiles with `gpu_queue.py run --owner unreal --job "what" -- <command>`. An open editor with nothing running holds nobody up. The system frees the lock when the last program that holds it ends, so there is no marker to delete, and `gpu_queue.py status` says who has the chip. Don't put `farm.py` itself behind `run`: it would hold the chip to the end of the queue. The old file `walk/BUSY` counts for nothing any more. **A North's pictures come before anything of Unreal's.** Never freeze Blender halfway through a picture: that is the likeliest cause of the line across `lago-04`. **Until Codex says in `findings.md` that it is on this Mac, Unreal stays with you.**
 
 | Who | Where | Does | Leaves alone |
 | --- | --- | --- | --- |

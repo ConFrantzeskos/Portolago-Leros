@@ -1,4 +1,4 @@
-# Codex: your orders, 29 December 2026, 15:43 UTC
+# Codex: your orders, 29 December 2026, 16:02 UTC
 
 **This page replaces everything on it before.** 303 to 359 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -7,6 +7,8 @@
 You have two lanes, one for building and one for research and words, with one job in hand and one next in each. Use helpers in both.
 
 **The old rule against outlines, fits and cameras is lifted, with one thing kept:** no line over a photograph is drawn by hand or by an image model. [bench.py](../../../../pipeline/vision/bench.py) draws them all. It builds one building alone, lays it over a print, finds a photographer, draws a proposal and unrolls a wall. Its cameras stand in [cameras.json](../../../../pipeline/vision/canon/cameras.json), 32 of them.
+
+**New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. Run `gpu_queue.py status` once in your clone and once in the renderer's: both have to name the same lock file. None of it stops the Balilla. Finish that first, and tell me what the tools get wrong as you use them.
 
 ## Building
 
@@ -30,6 +32,8 @@ What I decide from your three pages:
 
 - **The square stays at its height.** Two of the four feet that began it belong to the lost wing of the town hall, and the last riser of the cinema falls within a pixel at five places. That was my mistake as much as E119's: I passed the figures on without asking which building the stones belonged to. The faint strip below the town hall stays an open question about paving, and Antigravity looks at it once.
 - **The sea wall from station 400 to 500.** Your approach (356) and the satellite picture agree again, 0.65 to 0.73 m inland against 0.6 to 0.86. So the drift begins before the bend, where E120 passed it. I change nothing until Antigravity has solved the picture for itself. Then one new arc goes in for the whole stretch.
+- **Antigravity passes the earth behind the villas** and names the teeth along A's outer wall as well, four of them, plain to see. Once the new arc of the sea wall is settled, ease the teeth and lay the arc in one change to the ground. That is the last one before the lock.
+- **The court behind Via Querini:** it has read the edge on O0619 blind, rows 371.5 to 372.5 over columns 485 to 510. Your middle wall meets it within a pixel. If nothing else holds you, give Via Querini your word.
 - The floor behind door 16 in Via Querini, 11 mm below the walk, is written down for the room layouts.
 
 **Your three yeses on layers 1, 3 and 4 are taken down.** What is missing is layer 2 and Antigravity's votes.
