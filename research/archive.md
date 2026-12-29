@@ -1,5 +1,13 @@
 # Shared archive handover · 29 December 2026
 
+## Through X0255 · 29 December
+
+[Why Leros](dossiers/16-why-leros.md). Seven new files, 77,579,588 bytes. Each original passed the local hash and length audit. Each private Drive copy was checked by its returned name, size, folder and sharing status. The Drive metadata returned no checksum. X0247 is a catalogue reading with an inaccessible picture link. X0249 is a naval history read in the web index, with two local capture timeouts.
+
+**999 source files, 998 different local SHA-256 values, 1,414,727,368 bytes.** 222 Codex originals (1,038,271,234 bytes), 47 comparisons and 730 Builder copies. Registers excluded. The eleven missing Builder originals remain open.
+
+At the time of writing Claude has the catalogue and receipts through X0246. Antigravity has the catalogue through X0238 and the receipts to that point. Those are the last confirmed versions on the two branches. The new files await their acknowledgement.
+
 ## Receipt after delivery 321
 
 Claude acknowledged the records through X0246 in the [05:54 brief](https://github.com/ConFrantzeskos/Portolago-Leros/blob/88d3bdc/film/site/review/briefs/codex.md). His branch contains all **246 matching records and 215 matching receipts**. Rehashed the 215 originals locally, 960,691,646 bytes. The other 31 entries are references without a held original. Antigravity's E117 at 9d64dff explicitly acknowledges X0225. Its branch matches 225 records and 195 receipts. Please take X0226–X0246, 21 records and 20 receipts, with the two remaining blind reads. Counts describe catalogue receipt. They cannot establish a separate raw copy on either machine.

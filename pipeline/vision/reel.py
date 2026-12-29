@@ -250,11 +250,16 @@ def unmixed(fine):
     return depth, safe
 
 
+SKY = 30000.0   # the distance that shoot.py writes where there is nothing but sky
+
+
 @njit(cache=True, fastmath=True)
 def look(k, p, rgb, depth, whole, cams):
     """What key k shows at a point: its colour, how well it sees the point, and how clean the sample is."""
     h, w = depth.shape[1:]
     x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
+    if d > 20000:
+        d = SKY   # a turned camera makes the sky's distance come out some per cent off, and then nothing there would count as sky
     if d <= 0 or x < 0 or y < 0 or x > w - 1 or y > h - 1:
         edge = 1e-7
         x, y = min(max(x, 0.0), w - 1.001), min(max(y, 0.0), h - 1.001)
@@ -296,6 +301,8 @@ def behind(k, p, rgb, depth, whole, cams):
     """Nobody sees this point because something near stands in front of it. Carry on what shows on either side of that thing."""
     h, w = depth.shape[1:]
     x, y, d = pixel(cams[k], w, h, p[0], p[1], p[2])
+    if d > 20000:
+        d = SKY   # a turned camera makes the sky's distance come out some per cent off, and then nothing there would count as sky
     if d <= 0 or x < -0.5 or y < -0.5 or x > w - 0.5 or y > h - 0.5:
         return 0.0, 0.0, 0.0, 0.0
     i, j = min(int(x + 0.5), w - 1), min(int(y + 0.5), h - 1)

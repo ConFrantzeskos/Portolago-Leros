@@ -6,8 +6,8 @@ line y = 0). Every function returns a list of objects that belong to no collecti
 What the period photographs of Portolago show, and this follows: small Italian saloons with upright bodies, separate
 wings and a spare wheel on the tail, parked before the cinema and on the seafront; a light truck with a tall divided
 shield grille; roadster bicycles; low masonry drums (cippi) with a rail along the water's edge. The lamps follow the
-1930s lighting plan as the Raspollini thesis reports it: tall concrete posts that narrow towards the top and carry a glass globe,
-standing on the cippi along the seafront. No height is recorded, so 7.5 m in the streets and 5.6 m on the quay are inferred.
+account in Arredo & Città 1/2017, pp. 51–55, cited by Raspollini p. 26 (research File 08). Tall concrete posts carry a single globe.
+On the quay they take the place of railing piers. Heights are inferred. The quay arm is at 5.78 m and the avenue arm at 6.20 m.
 Makes and sizes of the vehicles are inferred from general types of 1934 to 1938. No registration number is invented.
 """
 
@@ -1286,7 +1286,8 @@ def lamp_glass(arm=ARM):
 
 
 def winged(k, foot, arm, across, tall=False, box=False):
-    """The lamp of Portolago's squares, avenues and seafront, made by SCAC of Rovereto: an eight-sided concrete post that narrows upward, a block, an arm of
+    """The lamp of Portolago's squares, avenues and seafront. SCAC of Rovereto is a comparison. The local supplier is still unknown.
+    An eight-sided concrete post that narrows upward, a block, an arm of
     three tiers like the feathers of an eagle's wing on one side, and a glass globe under an iron bell hung from its tip. foot is where the post leaves its
     base. The arm points along +x. tall carries the post on above the arm, with a collar of insulators for the wires and a rounded head."""
     c = cement("Lamp concrete", "cbc4b4", "978f80", 0.7)
@@ -1323,7 +1324,7 @@ def winged(k, foot, arm, across, tall=False, box=False):
 
 
 def lamp_street(arm=6.20):
-    """The lamp of the avenues, on the base the same makers gave it at Littoria in 1933: three courses cut to diamond points under a moulded cap."""
+    """The lamp of the avenues, with a base inferred from the Littoria example of 1933. Three courses cut to diamond points under a moulded cap."""
     k = Kit()
     c = cement("Lamp concrete", "cbc4b4", "978f80", 0.7)
     h = 0.19

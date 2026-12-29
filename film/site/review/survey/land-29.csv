@@ -1,0 +1,82 @@
+surface,name,east,north,written,tol,sheet,single_joint,single_separate,block_joint,block_separate
+streets,pavement E side road NE of A1,2703,-3682,4.63,0.03,incis-28,4.75366,4.74646,4.80232,4.74646
+streets,pavement corner at main square,2657,-3686,4.78,0.03,incis-28,4.79322,4.68327,4.43729,4.63651
+streets,pavement avenue E side between A1 and B,2662,-3720,4.1,0.03,incis-28,4.12854,4.11168,3.95073,4.06503
+streets,pavement side street N side,2704,-3759,3.29,0.03,incis-28,3.32508,3.35683,3.31248,3.31746
+streets,pavement corner avenue/side street NE,2671,-3762,3.29,0.03,incis-28,3.35544,3.35472,3.34551,3.35587
+streets,pavement side street S side,2706,-3768,3.3,0.03,incis-28,3.13255,3.14622,3.15072,3.15388
+streets,pavement corner avenue/side street SE,2673,-3774,3.19,0.03,incis-28,3.12871,3.12308,3.12592,3.13802
+streets,pavement avenue at B1,2677,-3799,2.69,0.03,incis-28,2.70381,2.6728,2.70988,2.66874
+streets,pavement corner avenue/second street NE,2684,-3824,2.22,0.03,incis-28,2.2936,2.20313,2.28241,2.19003
+streets,pavement second street N side (2.15 to 2.18),2716,-3821,2.15,0.03,incis-28,2.26449,2.25809,2.23502,2.25809
+streets,pavement avenue W side,2650,-3720,4.14,0.03,incis-28,4.14213,4.13553,3.94602,4.08658
+streets,pavement corner avenue/side street NW,2658,-3764,3.29,0.03,incis-28,3.33917,3.34549,3.31767,3.34731
+streets,"pavement side street W, 2.20 to 3.30 read; 3.30 by comparison of figures",2620,-3771,3.3,0.3,incis-28,3.16696,3.26234,3.62094,3.26234
+streets,"pavement E side, N corner",2922,-3636,5.29,0.03,incis-29,4.92041,5.20615,4.87026,5.26675
+streets,pavement E side,2917,-3661,4.89,0.03,incis-29,4.64829,4.8548,4.6047,4.82149
+streets,pavement E side,2912,-3687,4.49,0.03,incis-29,4.33355,4.46871,4.26118,4.42299
+streets,"pavement E side, S corner",2907,-3717,4.07,0.03,incis-29,3.95406,4.01224,3.88125,3.97378
+streets,pavement corner N of type 3a,2905,-3727,3.84,0.03,incis-29,3.84927,3.89129,3.8361,3.90969
+streets,pavement W side N of type 1c,2901,-3690,4.43,0.03,incis-29,4.36288,4.36362,4.27751,4.3307
+streets,pavement W side corner (3.885 or 3.985),2894,-3721,3.88,0.1,incis-29,3.98777,3.92102,3.9689,3.93858
+streets,pavement side street S,2876,-3724,3.76,0.03,incis-29,3.99134,3.86599,3.99134,3.86599
+streets,pavement W side corner at type 1 (4.84 or 4.89),2908,-3647,4.84,0.05,incis-29,4.95187,5.04701,4.81922,5.01867
+streets,pavement W side N end,2888,-3611,5.48,0.03,incis-29,5.59632,5.3366,5.32765,5.38028
+streets,pavement side street N (4.65 or 4.95),2874,-3656,4.65,0.3,incis-29,4.99565,4.81277,5.04285,4.81277
+gardens,A1 plot NE corner,2701,-3685,3.73,0.03,incis-28,4.04387,4.07293,4.06407,4.07293
+gardens,A1 rear,2690,-3690,3.65,0.05,incis-28,3.97172,3.99567,3.68109,3.60287
+gardens,A1 N side,2682,-3684,3.62,0.1,incis-28,4.14576,4.19249,3.76758,3.67617
+gardens,A1 terrace N,2676,-3684,4.78,0.03,incis-28,4.01797,4.0222,3.76706,3.67217
+gardens,A1 terrace front,2665,-3691,4.78,0.03,incis-28,3.9198,3.92188,3.66824,3.5815
+gardens,A1 terrace S,2663,-3703,4.78,0.03,incis-28,3.69629,3.69584,3.50416,3.43788
+gardens,A1 S garden,2664,-3709,3.5,0.2,incis-28,3.66701,3.67965,3.42151,3.36479
+gardens,A1 S end,2669,-3716,3.18,0.1,incis-28,3.53012,3.53773,3.32087,3.27362
+gardens,A1/B plot corner rear,2694,-3714,3.39,0.03,incis-28,3.47979,3.47712,3.32451,3.27229
+gardens,B N side,2670,-3722,2.76,0.1,incis-28,3.42958,3.43433,3.39939,3.40558
+gardens,B rear N,2686,-3729,2.64,0.03,incis-28,3.25998,3.25952,3.23069,3.23144
+gardens,B rear S,2690,-3747,2.57,0.03,incis-28,2.91524,2.91169,2.88111,2.87872
+gardens,B plot rear SE corner,2701,-3756,2.57,0.03,incis-28,2.72031,2.71243,2.7344,2.7367
+gardens,B front N,2668,-3731,4.0,0.03,incis-28,3.2021,3.20294,3.22254,3.22302
+gardens,B front S,2672,-3750,3.6,0.03,incis-28,2.85487,2.8538,2.84868,2.84286
+gardens,B S side,2676,-3757,2.6,0.03,incis-28,2.7664,2.76708,2.71277,2.70722
+gardens,B1 plot rear N,2704,-3771,2.27,0.03,incis-28,2.46358,2.46073,2.47457,2.48112
+gardens,B1 rear N,2694,-3784,1.96,0.03,incis-28,2.28583,2.2974,2.28153,2.29645
+gardens,B1 N garden,2681,-3777,2.69,0.03,incis-28,2.38491,2.38776,2.34361,2.34147
+gardens,B1 S garden,2690,-3818,2.22,0.03,incis-28,1.59766,1.59464,1.74735,1.79869
+gardens,B1 rear S,2697,-3807,1.47,0.03,incis-28,1.94971,1.99871,1.9059,1.94313
+gardens,B1 plot rear S (1.50 or 1.80),2714,-3817,1.8,0.3,incis-28,1.62422,1.6337,1.63874,1.6337
+gardens,"A plot N corner, ground below street",2646,-3721,2.66,0.03,incis-28,3.51901,3.53165,3.44481,3.45106
+gardens,A front N,2648,-3732,3.7,0.03,incis-28,3.21531,3.20797,3.21669,3.21251
+gardens,A front S,2653,-3761,3.3,0.05,incis-28,2.68206,2.67451,2.64765,2.63108
+gardens,A rear,2633,-3748,2.47,0.03,incis-28,3.01056,3.00491,3.31241,3.44627
+gardens,A side entrance (3.15 to 3.35),2637,-3765,3.25,0.1,incis-28,2.58066,2.55118,3.02238,3.1805
+gardens,A SW,2630,-3765,2.28,0.05,incis-28,2.7127,2.709,3.07709,3.25085
+gardens,A plot W corner N,2615,-3729,2.94,0.03,incis-28,3.36718,3.35983,3.73801,3.87574
+gardens,A plot W corner S (2.27 or 2.37),2621,-3768,2.37,0.1,incis-28,2.64232,2.62685,3.10209,3.3009
+gardens,"rear plot corner N, type 1b",2959,-3638,4.03,0.05,incis-29,4.30772,4.19963,4.35467,4.23782
+gardens,rear plot corner,2952,-3666,3.81,0.05,incis-29,3.94705,3.87008,3.96495,3.8784
+gardens,rear plot corner,2944,-3692,3.65,0.05,incis-29,3.66,3.61372,3.70291,3.6422
+gardens,rear plot corner S (3.36 or 3.38),2940,-3706,3.36,0.05,incis-29,3.53266,3.50507,3.55856,3.51391
+gardens,type 1b rear,2940,-3644,4.2,0.05,incis-29,4.3458,4.28538,4.40902,4.33593
+gardens,type 1b N side (4.18 or 4.48),2932,-3639,4.48,0.2,incis-29,4.46198,4.41217,4.3372,4.29544
+gardens,type 1b S side (4.16 or 4.26),2926,-3660,4.16,0.1,incis-29,4.23102,4.20409,4.14624,4.11699
+gardens,type 1b front (4.25 or 4.35),2924,-3649,4.35,0.1,incis-29,4.39462,4.36699,4.28087,4.24993
+gardens,type 3 N side (4.18 or 4.48),2925,-3665,4.18,0.2,incis-29,4.16615,4.14299,4.13954,4.12746
+gardens,type 3 front (4.12 or 4.18),2919,-3674,4.12,0.06,incis-29,4.0887,4.08115,4.05909,4.06076
+gardens,type 3 S side,2921,-3688,4.08,0.05,incis-29,3.8808,3.87694,3.86084,3.86848
+gardens,type 1a N side (3.83 or 3.53),2921,-3691,3.83,0.2,incis-29,3.85242,3.85047,3.82228,3.83171
+gardens,type 1a front (3.86 or 3.66),2914,-3699,3.86,0.2,incis-29,3.78984,3.80596,3.76468,3.78722
+gardens,type 1a S side (3.48 or 3.68),2918,-3711,3.48,0.2,incis-29,3.62294,3.64176,3.59252,3.61696
+gardens,type 1a rear S (3.37 or 3.57),2927,-3710,3.37,0.2,incis-29,3.5794,3.58043,3.54709,3.55978
+gardens,type 3a plot corner NE,2932,-3724,3.12,0.05,incis-29,3.38382,3.38947,3.2934,3.27768
+gardens,type 3a plot corner E,2937,-3746,3.25,0.05,incis-29,2.99188,2.99393,2.93358,2.91613
+gardens,type 3a S side (3.20 or 3.30),2921,-3753,3.3,0.1,incis-29,3.01267,3.05929,2.96724,2.98121
+gardens,type 1c plot corner (4.27 or 4.37),2897,-3692,4.27,0.1,incis-29,3.95521,3.99575,3.94182,3.97766
+gardens,type 1c front S,2892,-3718,3.84,0.05,incis-29,3.62052,3.68451,3.61751,3.66713
+gardens,type 1c plot corner SW,2877,-3720,3.85,0.05,incis-29,3.58807,3.65603,3.56027,3.63477
+gardens,type 1c plot corner W,2872,-3697,4.07,0.05,incis-29,3.93306,3.997,3.89178,3.95767
+gardens,type 1 front S,2905,-3646,4.84,0.05,incis-29,4.54115,4.54594,4.42682,4.41677
+gardens,type 1 S side,2896,-3648,4.78,0.05,incis-29,4.56888,4.59303,4.4497,4.45166
+gardens,type 1 plot corner N (5.14 or 5.44),2886,-3614,5.44,0.3,incis-29,5.03799,5.05264,4.8818,4.88462
+gardens,type 1 plot corner W,2868,-3627,5.04,0.05,incis-29,4.97512,5.05788,5.13184,5.22307
+gardens,type 1 plot corner SW (4.17 or 4.47),2874,-3654,4.17,0.3,incis-29,4.64433,4.71951,4.68828,4.75258

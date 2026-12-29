@@ -1238,9 +1238,111 @@ LOW_A = -1.20                             # site sheet 28: the front garden lies
 UPPER_A = [(-9, -9), (28.05, -9), (28.05, 0.06), (0.9, 0.06), (0.9, 17.1), (-9, 17.1)]        # the front garden, in an L round the house
 
 
+# INCIS sheet 28. The two short walls separate the street garden from the lower
+# ground. Use their positions on the drawing, not the rounded grid marks as corners.
+HIGH = {"villa-01": box(-8, -8, 14.5, 14.5), "villa-02": box(4.2, -6, 29.8, 0.55),
+        "villa-03": Polygon(UPPER_A), "villa-04": box(-10, -6, 45, 9.0)}
+
+
+def garden_levels(key, names):
+    marks = {label: (e, n, z) for label, e, n, z, _, _ in canon.layer("land")["written"]["gardens"]}
+    base = canon.place(key)["level"]
+    return [(*canon.on_sheet(key, [marks[name][:2]])[0], marks[name][2] - base) for name in names]
+
+
+BELOW = {
+    "villa-01": garden_levels("villa-01", ("A1 plot NE corner", "A1 rear", "A1 N side",
+                                          "A1 S garden", "A1 S end", "A1/B plot corner rear")),
+    "villa-02": garden_levels("villa-02", ("B N side", "B rear N", "B rear S", "B plot rear SE corner", "B S side")),
+    "villa-03": garden_levels("villa-03", ("A plot N corner, ground below street", "A rear", "A SW",
+                                          "A plot W corner N", "A plot W corner S (2.27 or 2.37)")),
+    "villa-04": garden_levels("villa-04", ("B1 plot rear N", "B1 rear N", "B1 rear S",
+                                          "B1 plot rear S (1.50 or 1.80)")),
+}
+B1_CLIMB = 0.08             # inferred rise along the south approach after the two gate risers
+A_N, A_S = (p[2] for p in garden_levels("villa-03", ("A front N", "A front S")))
+B1_N, B1_S = (p[2] for p in garden_levels("villa-04", ("B1 N garden", "B1 S garden")))
+FRONT_N, FRONT_S = (p[2] for p in garden_levels("villa-02", ("B front N", "B front S")))
+
+
+def lower_garden(key, x, y):
+    """Unmeasured stretches are inferred only from marks below the same wall."""
+    total = weight = 0.0
+    for u, v, z in BELOW[key]:
+        w = 1 / ((x - u)**2 + (y - v)**2 + 0.0001)
+        total, weight = total + z * w, weight + w
+    return total / weight
+
+
+def upper_garden(key, x, y):
+    if key == "villa-01":
+        return 0.0
+    if key == "villa-03":
+        # A single sloping bed between the higher landings, at the south
+        # corner of the L. Keep both porch approaches at their drawn feet.
+        return A_S + (A_N - A_S) * min(1, max(0, (x + y + 3.7) / 16))
+    if key == "villa-04":
+        a = min(1.0, max(0.0, (x - 4.1) / (28.9 - 4.1)))
+        return B1_N + a * (B1_S - B1_N)
+    # The drawing gives two levels but no cross-wall in the central strip.
+    # Keep each entrance level and let the planted strip between them fall.
+    a = min(1.0, max(0.0, (x - 9.95) / (24.05 - 9.95)))
+    return FRONT_N + a * (FRONT_S - FRONT_N)
+
+
 def fall(key, x, y):
-    """How far the garden lies below the front of the plot."""
-    return LOW_A if key == "villa-03" and not Polygon(UPPER_A).contains(Point(x, y)) else 0.0
+    """Height of the garden relative to the drawing's zero."""
+    if key not in HIGH:
+        return 0.0
+    return (upper_garden if HIGH[key].covers(Point(x, y)) else lower_garden)(key, x, y)
+
+
+def gate_path(key, i):
+    """Meet the street at the gate, regardless of the level behind its wall."""
+    g = LAND[key]
+    line = LineString(g["fence"])
+    point = line.interpolate(line.project(Point(*g["gates"][i][:2])))
+    e, n = canon.on_grid(key, [(point.x, point.y)])[0]
+    z = float(canon.pavement(e, n))
+    if key == "villa-02" and i == 1:
+        # The level changes by 60 mm across the opening. Take the high
+        # jamb, with 16 mm for the rise of the cast pavement at the wall.
+        x, y, w = g["gates"][i]
+        z = float(canon.pavement(*canon.on_grid(key, [(x - w/2, y)])[0])) + 0.016
+    return z - canon.place(key)["level"] + 0.008
+
+
+def gate_steps(h, path, bottom, width, foot, sideways=False, climb=0.0):
+    """Two inferred risers beyond the swing of the gate leaf, then the path to the house."""
+    a, b, c, d = path.bounds
+    cut = (a if sideways else b) + width
+    for i, (lo, hi) in enumerate(((-99, cut), (cut, cut + 0.32), (cut + 0.32, 99))):
+        strip = box(lo, -99, hi, 99) if sideways else box(-99, lo, 99, hi)
+        start = len(h.yard.v)
+        h.yard.slab(path.intersection(strip), foot, bottom + 0.15 * i, "path", side="plinth")
+        if i == 2 and climb:
+            def grade(x, y):
+                return min(1, (x - lo) / -lo) if sideways else min(1, (y - lo) / (1.70 - lo))
+            h.yard.v[start:] = [(x, y, z + climb * grade(x, y)) for x, y, z in h.yard.v[start:]]
+
+
+def back_flight(side, key, x, y, angle, width, top, tread):
+    """Keep the landing and direction drawn. Infer equal risers to meet the lower walk."""
+    u, v = side.map(x, y)
+    d = side.heading(angle)
+    target = lambda run: lower_garden(key, u + cos(radians(d)) * run, v + sin(radians(d)) * run) + 0.045
+    n = 2
+    while (top - target((n - 1) * tread)) / n > 0.17:
+        n += 1
+    run = (n - 1) * tread
+    low = target(run)
+    rise = (top - low) / n
+    side.flight(x, y, angle, width, n - 1, top, tread, rise, foot=low - 0.35)
+    # The flight may run past the narrow apron around the house. Give
+    # its foot a level square, so the last riser ends on paving as well.
+    with Put(side.h.yard, u, v, 0, d) as landing:
+        landing.slab(box(run - 0.08, -width/2, run + 0.90, width/2), low - 0.30, low, "pave")
+    return run, low + rise
 
 
 def type_a(h):
@@ -1425,15 +1527,31 @@ def furnish_a(h, T):
 
 
 def garden_a(h):
-    """The garden of type A on the two levels the site sheet writes: in front, level with the street; behind, 1.20 m lower, down a stair beside the north wall."""
+    """The garden of type A falls towards the south corner. Behind the house
+    it is lower again, down the stair beside the north wall."""
     g, low = LAND["villa-03"], LOW_A
     plot, house = Polygon(g["plot"]), area(OUT_A)
     foot, upper = g["foot"](), plot.intersection(Polygon(UPPER_A))
     lower = plot.difference(upper)
     line = LineString(g["fence"])
+    front, side_sill = (gate_path("villa-03", i) for i in (0, 1))
+    bars = len(h.iron.v)
     h.fence(g["fence"], [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], base=0.52, high=1.55, foot=low - 0.6, pitch=0.205)
-    # The front garden is a terrace, held up by its own wall
-    h.yard.slab(upper.difference(house.buffer(-0.2)), low - 0.5, -0.004, "path", side="plinth")
+    h.iron.v[bars:] = [(x, y, z + (front if y < 0 else side_sill)) for x, y, z in h.iron.v[bars:]]
+    # Keep the four drawn risers. The north gate is higher than the +3.70
+    # terrace of sheet 28, so its approach must fall into the garden.
+    path_n, path_s = g["paths"]
+    path_n = box(path_n.bounds[0], -5.45, path_n.bounds[2], 0.02)
+    path_s = path_s.intersection(upper)
+    def slope(shape, bottom, top, mat):
+        # Cut the slab at the two changes of grade before triangulating.
+        for a, b in ((-100, -3.7), (-3.7, 12.3), (12.3, 100)):
+            cut = Polygon([(a + 50, -50), (b + 50, -50), (b - 50, 50), (a - 50, 50)])
+            n = len(h.yard.v)
+            h.yard.slab(shape.intersection(cut), bottom, top, mat, side="plinth")
+            h.yard.v[n:] = [(x, y, z + upper_garden("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
+
+    slope(upper.difference(house.buffer(-0.2)).difference(path_s), low - 0.5, -0.004, "path")
     for w in g["walls"]:
         h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, foot=low - 0.5)
     n = len(h.yard.v)
@@ -1442,9 +1560,12 @@ def garden_a(h):
     incis.lift(h.yard, n, low)
     # Cement walks: along the front and round the porch as drawn, then round the house at the foot of its walls
     walk = unary_union([foot.intersection(box(-1, -1, 9.5, 18)).buffer(0.95, join_style=1), box(15.02, -1.12, 27.84, 0.05), box(15.02, -1.12, 16.05, 3.45), box(9.0, 2.45, 15.1, 3.45)])
-    h.yard.slab(walk.difference(foot.buffer(-0.02)).intersection(upper), -0.10, 0.045, "pave")
-    for p in g["paths"]:
-        h.yard.slab(p.intersection(upper).difference(walk.union(foot).buffer(-0.01)), -0.10, 0.03, "path")
+    slope(walk.difference(foot.buffer(-0.02)).intersection(upper).difference(path_n.union(path_s)), -0.10, 0.035, "pave")
+    h.yard.slab(path_n.intersection(box(-99, -99, 99, -4.1)), low - 0.5, front, "path", side="plinth")
+    n = len(h.yard.v)
+    h.yard.slab(path_n.intersection(box(-99, -4.1, 99, 0.02)), -0.16, 0.01, "path", side="plinth")
+    h.yard.v[n:] = [(x, y, z + (front - 0.01) * (0.02 - y) / 4.12 if z > 0 else z) for x, y, z in h.yard.v[n:]]
+    gate_steps(h, path_s, side_sill, 1.15, low - 0.5, sideways=True, climb=-side_sill - 0.30)
     under = unary_union([house, box(22.2, 8.6, 26.7, 11.0), box(9.4, 10.6, 10.65, 14.7), box(5.5, 16.8, 9.9, 18.0)])
     apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower).difference(unary_union(beds_of("villa-03")).buffer(-0.03))
     h.yard.slab(apron, low - 0.12, low + 0.045, "pave")                               # level with the foot of the stair, and clear of the earth
@@ -1455,8 +1576,8 @@ def garden_a(h):
     for q in beds_of("villa-03"):
         n = len(h.yard.v)
         h.beds([q])
-        p = q.representative_point()
-        incis.lift(h.yard, n, fall("villa-03", p.x, p.y))
+        height = upper_garden if upper.covers(q.representative_point()) else lower_garden
+        h.yard.v[n:] = [(x, y, z + height("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
     # Monday's line behind the kitchen
     marks = [(b, len(b.v)) for b in (h.iron, h.soft, h.fit)]
     h.washing((14.6, 14.4), (21.0, 14.9), [(0.4, 1.5, 1.35, "sheet"), (0.8, 0.6, 0.8, "check"), (2.1, 0.6, 0.75, "sheet"), (1.7, 1.45, 1.3, "sheet"), (2.9, 1.4, 1.3, "sheet"), (3.7, 0.5, 0.7, "check"), (4.7, 0.62, 0.8, "sheet")])
@@ -1593,8 +1714,8 @@ def type_a1(h):
             with Put(h.floors, x, y, 0, n) as f:
                 f.slab(box(-0.6, -wide / 2, deep, wide / 2).buffer(-0.28).buffer(0.28, 10), -0.1, 0.15 * (j + 1) - 0.001 * (j == 2), "chip")
         h.floors.slab(LineString([side.map(*ring(a, 8.62)) for a in range(46, 72, 2)]).buffer(0.30, cap_style=2).difference(whole.buffer(-0.39)), -0.1, Z - 0.004, "chip")
-        side.bank(box(6.45, 22.4, 7.75, 23.3), 0.40)
-        side.flight(7.10, 23.3, 90, 1.30, 1, 0.40, 0.30, 0.20)
+        side.bank(box(6.45, 22.4, 7.75, 23.3), 0.40, foot=-2.1)
+        back_flight(side, "villa-01", 7.10, 23.3, 90, 1.30, 0.40, 0.30)
         h.downpipe(*side.map(10.8, 11.3), top, side.way(1, 0))
         h.lamp(P, A(*ring(47.4)), 2.55)
         h.chimney(*side.map(9.6, 21.2), top - 0.26, 0.62, 0.42, 0.95)
@@ -1704,19 +1825,21 @@ def type_b(h):
         h.lamp(P, A(8.95 if k else 9.05, 1.5), 2.75)
         # Terrace, rails and steps between scrolled cheeks
         deck = side.shape(Polygon([(0, 5.9)] + curve((5.9, 5.9), 5.9, 180, 270, 28) + [(9.62, 0), (9.62, 1.5), (5.9, 1.5)] + curve((5.9, 5.9), 4.4, 270, 180, 28)))
-        h.floors.slab(deck, -0.3, Z - 0.075, "plinth")
+        h.floors.slab(deck, -2.0, Z - 0.075, "plinth")
         h.floors.slab(deck.buffer(0.03).difference(whole), Z - 0.0749, Z - 0.004, "tile_red", side="chip")
         side.rail([(0.07, 5.84, Z)] + [(*q, Z) for q in curve((5.9, 5.9), 5.83, 180, 270, 24)] + [(7.62, 0.07, Z)], high=0.78, bars=3, low=0.26)
-        side.flight(8.82, 0.0, -90, 1.62, 3, Z, 0.30)
+        low_path = gate_path("villa-02", k)
+        count = round((Z - low_path) / 0.16)
+        side.flight(8.82, 0.0, -90, 1.62, count - 1, Z, 0.30, (Z - low_path) / count, foot=low_path - 0.30)
         side.curl([(7.90, 0.10), (7.90, -0.72)], 0.42, 0.20, 0.18, way=-1, r=0.16)
         side.curl([(9.76, 0.10), (9.76, -0.72)], 0.42, 0.20, 0.18, way=1, r=0.16)
         # Back landings
-        side.bank(box(6.45, 11.15, 8.0, 12.1), Z)
-        side.flight(6.45, 11.62, 180, 0.94, 3, Z, 0.28)
-        side.rail([(7.94, 11.2, Z), (7.94, 12.04, Z), (6.45, 12.04, Z), (5.62, 12.04, 0.12)], bars=3)
-        side.bank(box(10.1, 7.5, 12.45, 8.95), Z)
-        side.flight(10.68, 8.95, 90, 1.10, 3, Z, 0.30)
-        side.rail([(11.27, 9.85, 0.12), (11.27, 8.89, Z), (12.42, 8.89, Z)], bars=3)
+        side.bank(box(6.45, 11.15, 8.0, 12.1), Z, foot=-2.1)
+        run, bottom = back_flight(side, "villa-02", 6.45, 11.62, 180, 0.94, Z, 0.28)
+        side.rail([(7.94, 11.2, Z), (7.94, 12.04, Z), (6.45, 12.04, Z), (6.45 - run, 12.04, bottom)], bars=3)
+        side.bank(box(10.1, 7.5, 12.45, 8.95), Z, foot=-2.1)
+        run, bottom = back_flight(side, "villa-02", 10.68, 8.95, 90, 1.10, Z, 0.30)
+        side.rail([(11.27, 8.95 + run, bottom), (11.27, 8.89, Z), (12.42, 8.89, Z)], bars=3)
         # Low kitchen wing with its own thin roof
         strip = side.box(4.45, 7.75, 10.1, 11.15)
         side.wall([(9.70, 7.75), (4.45, 7.75), (4.45, 10.75)], 0.40, 3.42, plate, face="wall", back="inside")
@@ -1818,12 +1941,17 @@ def type_b1(h):
         h.window(r, A(11.10, 10.9), 1.50, 2.60, 1.30, leaves=4, trim="band", blind=pick(0.35, 0.0))
         h.window(r, A(13.95, 10.9), 1.50, 1.30, 1.30, trim="band", blind=pick(0.0, 0.62), ajar=[pick((0, 60), (0, 0))])
         # Entrance landing, loggia edge and kitchen steps
-        side.bank(box(4.95, 0.0, 7.0, 2.3), Z)
-        side.flight(4.95, 1.70, 180, 1.18, 3, Z, 0.32)
-        side.rail([(6.96, 0.06, Z), (5.01, 0.06, Z), (5.01, 1.06, Z), (3.98, 1.06, 0.10)], bars=4, high=0.84)
-        side.bank(box(1.10, 6.78, 2.63, 10.0).difference(whole), Z)
-        side.flight(1.10, 7.25, 180, 0.92, 3, Z, 0.30)
-        side.rail([(0.20, 7.74, 0.10), (1.16, 7.74, Z), (1.16, 9.94, Z), (2.60, 9.94, Z)], bars=3)
+        side.bank(box(4.95, 0.0, 7.0, 2.3), Z, foot=-0.75)
+        path = gate_path("villa-04", k) + (0.30 + B1_CLIMB) * k
+        risers = 3 if k else 2
+        side.flight(4.95, 1.70, 180, 1.18, risers - 1, Z, 0.32, rise=(Z - path) / risers, foot=-0.65)
+        side.rail([(6.96, 0.06, Z), (5.01, 0.06, Z), (5.01, 1.06, Z),
+                   (4.95 - (risers - 1) * 0.32, 1.06, path + 0.10)], bars=4, high=0.84)
+        side.bank(box(1.10, 6.78, 2.63, 10.0).difference(whole), Z, foot=-1.45)
+        kitchen = B1_S if k else B1_N
+        count = 7 if k else 4
+        side.flight(1.10, 7.25, 180, 0.92, count - 1, Z, 0.30, rise=(Z - kitchen) / count, foot=kitchen - 0.35)
+        side.rail([(1.10 - (count - 1)*0.30, 7.74, kitchen + 0.10), (1.16, 7.74, Z), (1.16, 9.94, Z), (2.60, 9.94, Z)], bars=3)
         h.lamp(P, A(4.62, 2.3), 2.60)
         # Partitions and rooms
         T, L = 4.40, 3.80
@@ -1962,10 +2090,101 @@ def garden_shapes(key):
     return [[(round(x, 2), round(y, 2)) for x, y in p.buffer(-0.10, join_style=2).simplify(0.03).exterior.coords[:-1]] for p in beds_of(key)]
 
 
+def stepped_garden(h, key):
+    """The raised frontage, lower apron and two retaining walls on sheet 28."""
+    g = LAND[key]
+    plot, foot = Polygon(g["plot"]), g["foot"]()
+    upper = plot.intersection(HIGH[key])
+    low = plot.difference(upper)
+    house = area({"villa-01": OUT_A1, "villa-02": OUT_B, "villa-04": OUT_B1}[key])
+    line = LineString(g["fence"])
+    base = min(p[2] for p in BELOW[key]) - 0.5
+    # Found the walls and the rounded terrace on the low side as well.
+    # Each rear landing is founded separately. A solid under the entire
+    # outline also fills the lower treads beyond the kitchen at B.
+    support = house if key == "villa-02" else foot
+    h.yard.slab(support.buffer(-0.04), base, -0.16, "plinth")
+
+    def grade(start, height):
+        h.yard.v[start:] = [(x, y, z + height(key, x, y)) for x, y, z in h.yard.v[start:]]
+
+    def frontage(site, x, y):
+        if site == "villa-01":
+            return 0.0
+        # Follow the two gate sills, with a level panel on either side of each.
+        a = min(1, max(0, (x - 9.95) / (24.05 - 9.95)))
+        return north * (1 - a) + south * a
+
+    if key != "villa-01":
+        north, south = (gate_path(key, i) for i in (0, 1))
+    start, bars = len(h.yard.v), len(h.iron.v)
+    h.fence(g["fence"], [(line.project(Point(x, y)), w) for x, y, w in g["gates"]], foot=base)
+    grade(start, frontage)
+    h.iron.v[bars:] = [(x, y, z + frontage(key, x, y)) for x, y, z in h.iron.v[bars:]]
+    for w in g["backs"]:
+        start = len(h.yard.v)
+        h.fence(w, comb=False, base=1.05, high=0.98, post=0.24, foot=-0.65)
+        grade(start, lower_garden)
+    for w in g["walls"]:
+        start = len(h.yard.v)
+        h.fence(w, comb=False, base=0.42, high=0.40, post=0.24, foot=base)
+        grade(start, upper_garden)
+
+    # The front stays up to the retaining line. Between the two gates at B
+    # the slope starts and ends at the sides of the entrance steps.
+    walk = foot.buffer(0.95).difference(foot.buffer(-0.02))
+    cuts = {"villa-01": (), "villa-02": (9.95, 24.05), "villa-04": (4.1, 28.9)}[key]
+    strips = [upper.intersection(box(a, -9, b, 45)) for a, b in zip((-12, *cuts), (*cuts, 46))]
+    for strip in strips:
+        start = len(h.yard.v)
+        h.yard.slab(strip.difference(house.buffer(-0.2)), base, 0.0, "soil", side="plinth")
+        apron = strip.intersection(walk).difference(unary_union(g["paths"]))
+        if key == "villa-04":
+            apron = apron.difference(box(-1, 6.76, 1.10, 7.74))
+        h.yard.slab(apron, -0.12, 0.045, "pave")
+        grade(start, upper_garden)
+    for i, path in enumerate(g["paths"]):
+        z = gate_path(key, i)
+        if key == "villa-04":
+            a, b, c, d = path.bounds
+            if i == 1:
+                gate_steps(h, path.union(box(28.61, 1.10, a, d)), z, 1.0, base, climb=B1_CLIMB)
+                continue
+            path = box(a, b - 0.36, c, d).union(box(c, 1.1, 4.70, d))
+        else:
+            if key == "villa-01":
+                path = path.union(PAVED[key][i])
+            if key == "villa-02" and i == 1:
+                # The straight approach rises gently across the street's
+                # crossfall to meet the level gate sill.
+                a, b, c, d = path.bounds
+                start = len(h.yard.v)
+                meet = upper.bounds[1]
+                h.yard.slab(box(a, meet - 0.88, c, meet + 0.04), base, z, "path", side="plinth")
+                for j in range(start, len(h.yard.v)):
+                    x, y, height = h.yard.v[j]
+                    if y < meet:
+                        street = canon.pavement(*canon.on_grid(key, [(x, y)])[0])
+                        h.yard.v[j] = (x, y, float(street) - canon.place(key)["level"] + 0.004 + height - z)
+            path = path.intersection(upper)
+        h.yard.slab(path, base, z, "path", side="plinth")
+    start = len(h.yard.v)
+    h.yard.slab(low.intersection(walk), -0.25, 0.045, "pave")
+    grade(start, lower_garden)
+    for bed in beds_of(key):
+        for region, height in ((low, lower_garden), (upper, upper_garden)):
+            start = len(h.yard.v)
+            h.beds(list(kit.pieces(bed.intersection(region))))
+            grade(start, height)
+
+
 def garden(h, key):
     """Fences, gates, walks and beds. Positions from sheet 28, details inferred."""
     if key == "villa-03":
         return garden_a(h)
+    if key in HIGH:
+        return stepped_garden(h, key)
+    # The flats and workers’ houses share this builder and retain their own levels.
     g = LAND[key]
     plot, foot = Polygon(g["plot"]), g["foot"]()
     pts = g["fence"]
@@ -1980,6 +2199,28 @@ def garden(h, key):
     for p in g["paths"]:
         h.yard.slab(p.intersection(plot).difference(foot.buffer(0.94)), -0.10, 0.03, "path")
     h.beds(beds_of(key))
+
+
+def approaches(key):
+    """Cement to each gate. Extend into the walk and let the street clip both ends.
+    The corner gate at A1 faces the open apron of the square diagonally."""
+    land = LAND[key]
+    line = LineString(land["fence"])
+    for x, y, width in land["gates"]:
+        d = line.project(Point(x, y))
+        c = line.interpolate(d)
+        a, b = line.interpolate(d - 0.01), line.interpolate(d + 0.01)
+        run = 7.6 if key == "villa-01" else 1.2
+        u, v = (b.y - a.y) / 0.02, (a.x - b.x) / 0.02
+        yield LineString([(c.x - 0.25*u, c.y - 0.25*v), (c.x + run*u, c.y + run*v)]).buffer(width / 2, cap_style=2)
+
+
+# Cement all the way to the wall, including where a line of today's map
+# would leave a strip of earth. The two outside streets run more obliquely
+# than in the drawing. Keep their kerbs a further 3 m from the face.
+PAVED = {key: [*approaches(key), LineString(g["fence"]).buffer(1.9, cap_style=2)] for key, g in LAND.items()}
+OUTER_WALKS = {k: [LineString(LAND[k]["fence"][part]).buffer(3.10)] for k, part in
+               (("villa-01", slice(0, 3)), ("villa-04", slice(-2, None)))}
 
 
 PLAN = {
@@ -1997,8 +2238,10 @@ SITES = {
     "villa-03": site("villa-03", "03", -3.6, 38.4, -5.0),
     "villa-04": site("villa-04", "04", -5.4, 39.3, -5.0),
 }
-# The ground behind type A lies lower. These boxes reach in under the house and under the front garden, which stand on walls of their own.
-SITES["villa-03"].update(founded=True, terrace=[(list(Polygon(LAND["villa-03"]["plot"]).difference(Polygon(UPPER_A)).buffer(-0.07, join_style=2).exterior.coords)[:-1], LOW_A)])
+for key in HIGH:
+    boundary = Polygon(LAND[key]["plot"]).buffer(-0.07, join_style=2)
+    SITES[key].update(founded=True, terrace=[(list(boundary.exterior.coords)[:-1],
+                                              lambda x, y, site=key: lower_garden(site, x, y))])
 GARDENS = {key: garden_shapes(key) for key in LAND}
 AM = dict(day="1939-03-21", hour=8.25, sky="clear", stops=-0.7)       # lights the front of villa-03
 PM = dict(day="1939-05-21", hour=17.6, sky="clear", stops=-0.7)       # lights the fronts of the other three
@@ -2080,7 +2323,11 @@ def build(key="villa-01"):
     garden(h, key)
     if key in LINES:
         x, y = LINES[key]
+        marks = [(body, len(body.v)) for body in (h.iron, h.soft, h.fit)]
         h.washing((x, y), (x + 6.4, y + 0.5), [(0.4, 1.5, 1.35, "sheet"), (0.8, 0.6, 0.8, "check"), (2.1, 0.6, 0.75, "sheet"), (1.7, 1.45, 1.3, "sheet"), (2.9, 1.4, 1.3, "sheet"), (3.7, 0.5, 0.7, "check"), (4.7, 0.62, 0.8, "sheet")])
+        if key in HIGH:
+            for body, first in marks:
+                incis.lift(body, first, lower_garden(key, x + 3.2, y))
     return h.finish()
 
 

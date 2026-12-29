@@ -455,3 +455,72 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | AKH 766 | Compare the 8 mm reel with Vimeo 184349073, including the head and tail and running order. Verify which quay, village and roll call. Preserve the distinction between an absent ship and a visible transfer. |
 | Imperial War Museums and possible US copy | GWY 193 reel 2 VII and GWY 194 VII, possible parallel 44360. Check against Vimeo 1070757574 before matching aircraft or naming the small harbour. |
 | Π.Ε.ΛΕΡΙΩΝ and AIAL | ΛΕΡΟΣ 1964, Vimeo 807713765. Seek production sheets and any insert dates. Identify the former Casa del Balilla by two visible features and a neighbour. Check ΕΡΤ television listings and military film catalogues separately. |
+
+## 07 · Finishes and colour
+
+[File 07](dossiers/07-materials.md) · Use the original sheet number or accession if the holder supplies one. F numbers below are search leads at the state recorded above. No requests sent.
+
+| Holder or route | What to find | Present basis |
+|---|---|---|
+| GAK Leros, GRGSA-LER_MUN002, F000003 | Mercato counter detail, ground and first-floor keys, 1935 office doors and roller shutter sections. Trace the chosen sill, invoices for glazing, iron, brick and tiles, and the acceptance records. | File lead S. Details X0002 pp. 41–44 figs. 3, 7–9 |
+| Same fonds, F000004, F000002, F000007 | Complete apartment and pharmacy colour key, atrium and sample note, altar and rail. For Via Querini ask for concessionaires’ joinery, supplier bills and paving details. | S. X0002 pp. 71, 77–78. X0183 pp. 272–273 |
+| F000005 and F000006, then INCIS or Treasury and Archivio Centrale dello Stato | Ten officers’ houses, 1935–38. Signed specification, bill of quantities, Isolica report of 16 August 1938, inspection and acceptance. Check the fonds transfer before attributing a box. | S for Leros numbers. P for temporary Treasury custody in X0183 pp. 235, 237, 565. Present custody N |
+| AIAD, ALL and ASD references under Balilla, X0183 p. 232 | Specification, elevation detail, colour sample and a dated print of the finished corner before the 1939 alterations. Trace contemporary references of 28 November 1933 and 30 October 1939. | References P. Contract and box N |
+| GAK Rhodes, government official bulletin | Decree 106 of 5 May 1939 with technical annex, arts. 12(g), 25 and 35, and any earlier versions cited by a Leros contract. The number identifies the decree. | P, X0183 pp. 61–62, 67 nn. 66–68 |
+| Leros municipal technical service and the conservation files of the responsible Greek ministry office | Original render and paint sections before repainting, dated sample maps, laboratory report, binders, pigments and layer sequence for each elevation. Separate later repairs. | N. Seek by building, beginning with Mercato, hotel and cinema |
+
+## 08 · Street and harbour fittings
+
+[File 08](dossiers/08-street-fittings.md) · No orders or letters sent.
+
+| Holder or route | What would decide the question | Basis |
+|---|---|---|
+| Fondazione Neri, Museo Italiano della Ghisa, Longiano | Field list and original photographs underlying X0018 pp. 48–55 and n. 5. SCAC 1931 Serie Armani and 1933 catalogue plates, order or dispatch to Portolago with arm profile, sections and light source. | Catalogues P. Order N |
+| GAK Leros municipal works and GAK Rhodes, government public works | Lighting circuit plan, pole register, acceptance inventory, last shipment, shop sign permits and pavement sections. Check File 10 telephone directory against a subscriber plan. Establish supplier, address and date separately for any petrol pump. | N. No number assigned |
+| Rossetti aerodrome photographic series, AIAL I0028 and municipal copy G0133 | Original print, verso, event programme and caption for 11 November. Compare X0018 pp. 49 and 53. Inventory the surviving supports cited at Belleni, Merikia and the War Museum. | Reproduction P. Event file and present inventory N |
+| Naval historical archive, Lero station, and Portolago harbour office | Dated mooring plan and changes, buoy numbers and sizes, berth assignments and boom arrangements. Compare X0058 C1 and X0063 G 6106/D1. | N for the register. Existing air references in File 04 |
+
+## 09 · Rooms and delivery
+
+[File 09](dossiers/09-rooms.md) · Search for approved drawings and itemised acceptance or issue records separately. The references below identify where to look. Contents beyond the cited items remain unconfirmed.
+
+| Collection or issue | What would change the reconstruction |
+|---|---|
+| Padua, *Il Messaggero di Rodi*, 7 December 1935, 7 February, 20 April and 24 October 1938. X0183 pp. 227 and 251 | The opening lists. Check hotel capacities against the press and the cinema dates, projection supplier and seating against the October report. |
+| GAK Leros GRGSA-LER_MUN002 F000004, Municipio, Posta, Farmacia and Cinema-Teatro and Hotel. Compare ASDMAE AP 1931–45, Dodecaneso b. 7 fasc. 3 | Signed floor variants and room schedules. At GAK Dodecanese compare both ceiling sections cited by Pitsinos n. 24 with any installation certificate. |
+| GAK Leros GRGSA-LER_MUN002 F000002, Scuola e Asilo, 17 sheets | Complete PEZZI margins, table depth, issue list and room assignment. Compare figures 37–40 of the school exhibition. |
+| GAK Leros GRGSA-LER_MUN002 F000005 and F000006. INCIS holdings, Treasury and Archivio Centrale dello Stato, custody lead X0183 p. 565 | Compare the August 1935 drawing with a handover inventory, any schedule of fixed furniture and the tenancy specification. No named tenants needed. |
+| Rhodes ASD, 1:100 secondo piano on X0183 p. 243. Leros ALL and Rhodes ASD, entries 64, 65 and 77 | Legible symbols and keys. Separate barracks equipment issues and the commissioning inventory of the surface naval hospital. Exclude patients, postwar services and shelter furniture. |
+
+## 15 · Trees, wind and light
+
+[File 15](dossiers/15-planting.md). These are search leads. A station series and a planting contractor have yet to be identified.
+
+| Where | Request |
+|---|---|
+| GAK Dodecanese, Italian Government public works and agriculture files. Compare ASDMAE, AP 1931–45, Dodecaneso b. 7 fasc. 3 | Nursery dispatches, planting ledgers, payroll and watering bills, site and acceptance dates by street, 1920s through 1940. Separate seaplane base, naval base and civil square. |
+| Isichos, Το Πανόραμα της Λέρου, 1989, pp. 143–146 | Complete pages and footnotes for planting and the separate question of foundation timber. |
+| Kew, WO 252/587, compare NID provisional report leaves 3, 8–9, 13, 16. Italian naval and air archives, Lero and Lepida | Underlying station and squadron logs with observing hours, instrument position, time standard, wind, cloud and visibility. Searchlight inventory and dated landing instructions. No inference from a present-day station to a particular raid. |
+
+## 19 · A ruin at Porto Lago
+
+Bundesarchiv, Bild 101I-528. Seek full frames and caption slips, including the frames between them. No pictures have been seen in this search.
+
+| Reference | How far we got | What would settle it |
+|---|---|---|
+| 2353-19A · C | X0247, [last entry on page 4](https://www.bild.bundesarchiv.de/dba/de/search/?page=4&query=ernst+zwilling&yearfrom=1941&yearto=1944) and [picture link](https://bild.bundesarchiv.de/device_barch/dev1/2019/10-17/d6/4b/file77kkkrh6p7t14l1q1jz.jpg). The catalogue gives 17 November 1943 and Lw KBZ 18. The caption attributes the damage to German aircraft. | Identify the ruin against a pre-war view, then test its form, sight lines and date against independent records. The date on the entry does not date the strike. |
+| 2353-13A, -14A, -21A and 2356-38 | [Builder's lead](../film/site/review/briefs/codex.md) only, including the photographer credit. Caption and date need checking separately for each. | Compare the numbered sequence, neighbouring negatives and original caption backs. Hold all viewpoints open. The photograph numbered 2356-34 in the Rogers interview is a different frame. |
+
+Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the catalogue are one witness. Hold these leads outside the damage map.
+
+## 16 · Why Leros
+
+[File 16](dossiers/16-why-leros.md). The shelf marks apply to the items named. Proposed searches for related papers carry no assumed file numbers.
+
+| Where | What to look for |
+|---|---|
+| ASDMAE, Lago to Mussolini, telespresso 16 November 1932, cited in X0183 p. 263. Compare AP 1931–45, Dodecaneso b. 7, 1933–34 | Original despatch with its attachments, distinct from 15 July 1933. Trace the earlier choice of base through the naval staff papers at the Ufficio Storico della Marina Militare. Locate the order before accepting a date. |
+| Messaggero di Rodi, 18 October 1923, cited in X0183 p. 228. Kew, WO 252/587, compare provisional leaves 10–11 | Date and itinerary of the visit to Lepida. Seek the source chart and report on the pier west of San Giorgio. At Leros or Rhodes look for a launch register or workers’ crossing account. |
+| German naval diary Part C, XIV, 1/Skl Ia 3042/43 Gkdos. Chefs., from X0250 p. 109 | Annex to the 8 October report and separate Group South messages concerning Olympos. Check the German text and receiving times. |
+| FRUS 1943 I doc. 629, 740.0011 Moscow/11–143 and JCS files CCS 418/1. Turkish diplomatic archives, Cairo 4–6 November 1943 | Compare the British request, Turkish minutes and the staff estimate for airfield use. Look for the latter by the minister and meeting date. The Turkish file number is open. |
+| Hellenic Navy Historical Service, Βασίλισσα Όλγα, 22 September 1943. Greek Army History Directorate, Ιερός Λόχος, 30 October–1 November. Molony p. 539 via X0128 n. 73 | Ship log or surviving operations return and embarkation orders. Separate orders for Samos from those for Leros. Seek the Greek staff proposals as well as records of movements. |

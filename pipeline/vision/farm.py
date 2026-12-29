@@ -345,7 +345,11 @@ def main():
         note(out, f"alive {name} {time.time() - t0:.0f} s{'' if good else ', FAILED, see alive.log'}")
         return good
 
+    later = Path(words[0]).with_name("not-yet.txt")                   # beside the town: names, with stars, of pictures not to be drawn for now
+    later = later.read_text().split() if later.exists() else []
     for kind, name, t, width, samples in jobs(words[2:], table, sites, int(opts.get("samples", 64))):
+        if any(fnmatch(str(name).replace(":", "-"), v) for v in later):
+            continue
         clips.step()
         if halted or orders.new():
             break
