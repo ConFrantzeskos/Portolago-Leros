@@ -468,3 +468,14 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | AIAD, ALL and ASD references under Balilla, X0183 p. 232 | Specification, elevation detail, colour sample and a dated print of the finished corner before the 1939 alterations. Trace contemporary references of 28 November 1933 and 30 October 1939. | References P. Contract and box N |
 | GAK Rhodes, government official bulletin | Decree 106 of 5 May 1939 with technical annex, arts. 12(g), 25 and 35, and any earlier versions cited by a Leros contract. The number identifies the decree. | P, X0183 pp. 61–62, 67 nn. 66–68 |
 | Leros municipal technical service and the conservation files of the responsible Greek ministry office | Original render and paint sections before repainting, dated sample maps, laboratory report, binders, pigments and layer sequence for each elevation. Separate later repairs. | N. Seek by building, beginning with Mercato, hotel and cinema |
+
+## 08 · Street and harbour fittings
+
+[File 08](dossiers/08-street-fittings.md) · No orders or letters sent.
+
+| Holder or route | What would decide the question | Basis |
+|---|---|---|
+| Fondazione Neri, Museo Italiano della Ghisa, Longiano | Field list and original photographs underlying X0018 pp. 48–55 and n. 5. SCAC 1931 Serie Armani and 1933 catalogue plates, order or dispatch to Portolago with arm profile, sections and light source. | Catalogues P. Order N |
+| GAK Leros municipal works and GAK Rhodes, government public works | Lighting circuit plan, pole register, acceptance inventory, last shipment, shop sign permits and pavement sections. Check File 10 telephone directory against a subscriber plan. Establish supplier, address and date separately for any petrol pump. | N. No number assigned |
+| Rossetti aerodrome photographic series, AIAL I0028 and municipal copy G0133 | Original print, verso, event programme and caption for 11 November. Compare X0018 pp. 49 and 53. Inventory the surviving supports cited at Belleni, Merikia and the War Museum. | Reproduction P. Event file and present inventory N |
+| Naval historical archive, Lero station, and Portolago harbour office | Dated mooring plan and changes, buoy numbers and sizes, berth assignments and boom arrangements. Compare X0058 C1 and X0063 G 6106/D1. | N for the register. Existing air references in File 04 |
