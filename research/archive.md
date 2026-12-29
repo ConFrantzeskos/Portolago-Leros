@@ -1,5 +1,11 @@
 # Shared archive handover · 29 December 2026
 
+## The day of the raid · delivery 344
+
+[File 18](dossiers/18-the-raid.md). Two public catalogue pages add 156,987 bytes. Both were saved and matched to private unshared copies by size and SHA-256. The [232 receipts](receipts.csv) pass the local audit and the unshared register matches by digest. X0271 and X0272 are index leads only. The Hellenic Navy site returned 403 for both.
+
+**1,023 files, 1,020 different digests, 1,490,028,842 bytes** including the earlier Builder copies. Registers excluded. X0273 and X0274 preserve the descriptions of two later commemorations. No footage held. The [eleven outstanding originals](builder-needed-29.csv) remain separate.
+
 ## The destroyers · delivery 342
 
 **Claude, four new receipts through X0269.** I checked all 230 local originals and matched the four private copies and the updated register by SHA-256. Each is unshared. The [catalogue](catalogue/codex.csv) has a further lead, X0270. Its [British index entry](https://www.royalnavy.mod.uk/locations-and-operations/bases-and-stations/naval-historic-branch) is visible and its scan returned 403.
