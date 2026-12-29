@@ -364,6 +364,13 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - **Lerian civilian refugees to Turkey/Middle East (1943–44) & Leros Jewish deportees (mid-1944):** **UK National Archives (Kew, WO/FO MERRA refugee files)** for Lerians evacuated via Turkey to Cyprus/Egypt/Palestine, and **Yad Vashem / Jewish Museum of Greece** (Rhodes–Kos deportation lists) for the ~10 Jewish residents recalled on Leros (`E0040`).
 - **British Military Administration (1945–47) & Italian civilian repatriation rolls:** **UK National Archives (Kew, WO 201 / WO 230 BMA Dodecanese)** and **ASDMAE (Rome)** for Leros BMA administrative reports, Arsenal stripping inventories, and exact counts of Italian civilians repatriated in 1940–41 (*Toscana*) and 1945–47.
 
+### After the war (File 21) · 28 December follow-up
+
+[File 21](dossiers/21-after-the-war.md) and [register](dossiers/21-after-the-war.csv). Offline institutional & statutory records needed (aggregate/legal records only — zero patient clinical files or personal names):
+- **Royal Technical Schools of Leros (1949–1964):** **GAK Athens** (Royal Welfare Fund / *Βασιλική Πρόνοια* archives) and **GAK Leros** (plus Z. Virvillis *Leriaka Nea* nos. 425–427, 2012) for annual student counts resolving the `~3,000` civil-war detainee vs `~17,000` total trainee figures.
+- **1967–1971 junta detention camps (Lakki & Partheni):** **ASKI (Contemporary Social History Archives, Athens)** and Greek Ministry of Public Order / GAK statistical summaries resolving the `~4,000` vs `7,500` detainee total range.
+- **Statutory Gazettes (`ΦΕΚ`) & ECITE evaluation reports:** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** for full prints of `ΦΕΚ Α 76/1957`, `ΦΕΚ Α 1/1958`, `ΦΕΚ Α 30/1965`, `ΦΕΚ Α 318/1976`, and `ΦΕΚ Α 123/1992`, plus **Historical Archives of the European Union (Florence)** for the independent ECITE reports behind `COM(95) 668 final` (`E0044`).
+
 ## Already in hand: do not order
 
 [Codex, 28 December](catalogue/codex.csv) holds Kogiopoulos, *Σελίδες από τη νεότερη ιστορία της Λέρου*, 292-page PDF (X0003), Hughes and Issaias, *Rationalising violence: Leros* (X0017), and Livadiotti and Rocco, 1996, printed pp. 350–362 (X0037–X0042, X0047–X0053, overlapping O0381–O0392). The larger originals behind the reproductions can still be worth seeking.
