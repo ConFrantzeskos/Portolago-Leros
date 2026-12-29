@@ -15,6 +15,7 @@ With any Python that has numpy, scipy and Pillow:
     bench.py draw   <lines.json> <camera> <out.jpg> [times=4] [crop=...]   a proposal in thin lines on a print, before anything is built. {"what it is": [[e, n, height], ...], ...}
     bench.py strip  <camera[,camera]> <e,n> <e,n> <z0> <z1> <out.png> [scale=40] [out=0]   an upright wall unrolled to scale from several prints, heights above the sea
 
+Surfaces that aren't on your machine are left plain grey; `python pipeline/vision/fetch.py work/vision/assets` brings the scans, which only finished pictures need.
 Prints are never in this repository. PORTOLAGO_PRINTS names the folder they lie in (the archive's folder `Builder`, or an empty one for `fetch`). The cameras are canon/cameras.json,
 solved by the builder from named points; what a photograph is and where it comes from stands in the library under its id. **Nothing made here goes into the repository
 unless its print is one of film/site/archive/.** How the work goes from start to finish: standards/shell.md."""
@@ -22,6 +23,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -92,6 +94,24 @@ def leave():
     os._exit(0)          # Blender as a module often crashes on its way out, after the work is done
 
 
+class Surfaces:
+    """The scanned surfaces, with a plain grey sheet for each that isn't on this machine: a shell is judged by its shape. fetch.py brings the real ones, for finished pictures."""
+    def __init__(self, at):
+        self.at, self.blank = Path(at), Path(tempfile.gettempdir()) / "bench-blank.png"
+
+    def __truediv__(self, name):
+        there = self.at / name
+        return there if there.exists() else Surfaces(there)
+
+    def exists(self):
+        return True
+
+    def glob(self, pattern):
+        if not self.blank.exists():
+            Image.new("RGB", (8, 8), (150, 150, 150)).save(self.blank)
+        return iter([self.blank])
+
+
 def build(key, out, fault=None):
     import importlib
 
@@ -100,6 +120,8 @@ def build(key, out, fault=None):
     from mathutils import Matrix, Vector
 
     import survey
+    import materials
+    materials.ASSETS = Surfaces(materials.ASSETS)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if key == "market":
         sys.exit("The Mercato is built by town.py alone.")

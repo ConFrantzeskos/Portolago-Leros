@@ -84,7 +84,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 | | Codex | Antigravity |
 | --- | --- | --- |
-| **Judge first** | Customs house, the square (hotel, town hall, cinema), Via Querini | Via Querini's round corner |
+| **First** | Mend his three holds: the canopy of the cinema, the court paths of Via Querini, the place of the customs house | Judges Via Querini's round corner, then those three |
 | **The ground (step 1)** | The bare town built whole and laid over four old photographs; what is left at the feet of five houses | Reads those four sheets blind, then both say yes or no to layers 0 to 4 |
 | **Building, in this order** | 1 Balilla · 2 church · 3 officers' villas, with the north flat of villa 3 · 4 hospital · 5 sailors' barracks | 1 the older house beside the town hall, and the wing's two new photographs · 2 school · 3 flats and workers' houses · 4 Caserma Regina · 5 Gonia · 6 officers' club |
 | **Research and words** | Files 05 to 09, then 15 to 19 | The new pictures: when, by whom, and what they show. Then the page's English, with file 23's twenty corrections |
