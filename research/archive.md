@@ -1,5 +1,11 @@
 # Shared archive handover · 29 December 2026
 
+## Receipt after delivery 339
+
+The [builder's reply](https://github.com/ConFrantzeskos/Portolago-Leros/blob/cedcf15/film/site/review/briefs/codex.md) confirms receipt through X0265. Compared the two branches line by line. All 265 catalogue rows and all 226 receipts agree. E118 still carries 238 and 207 respectively.
+
+The eight conference papers now catalogued as O0671–O0678 were already held as originals. Each local PDF matches the builder's new SHA-256. Each also matches its [originals entry](originals.csv#L341-L348) in length and digest. Together they occupy 933,793 bytes. Count them once. The register contains 1,685 entries after the merge. The eleven outstanding files below are unchanged.
+
 ## Through X0265 · 29 December
 
 [The base](dossiers/17-the-base.md) and [the street sections](../film/site/review/survey/verges-29.md). Ten records, four originals totalling 6,607,671 bytes. X0256 and X0257 are government issues, X0263 an annotated historical page and X0265 the northern satellite tile. X0258–62 and X0264 remain six links. Direct retrieval timed out. Keep the indexed passages separate from the held files.
