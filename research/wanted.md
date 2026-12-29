@@ -513,6 +513,16 @@ Bundesarchiv, Bild 101I-528. Seek full frames and caption slips, including the f
 
 Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the catalogue are one witness. Hold these leads outside the damage map.
 
+**Follow-up after [the building readings](dossiers/19-damage.md).** The working English edition and its plates are in X0276. For the hospital, town hall, accumulator shop and barracks flag we now need originals, dates and plan references. Keep the four older requests for reports.
+
+| Holder or lead | Reference and certainty | What would decide it |
+|---|---|---|
+| Ufficio Storico della Marina Militare | Vol. XVI, printed pp. 274 and 332, plate reproduced at X0276 PDF 402 · P. Underlying negatives and Re's order · N | Compare the two names of the barracks in Italian and locate the flag staff. Seek the backs of the pictures at PDF 330, 331, 348 and 382 in the same group. |
+| Base medical and works records, precise custody open | Vol. XVI pp. 199, 218, 319 and 327 · P. Logs and gallery plan · N | Dates of interrupted service, work on the Gonia shelter, entrances and bed numbers. No patient registers or names. |
+| Fylakouris collection and Leros municipal works | Pitsinos 2015 p. 3 n. 13, p. 5 n. 20 and p. 12 fig. 7 · P. Earlier print and clearance account · N | First post-raid roof state, doors and removals before reconstruction. |
+| Parish and diocesan works archive, custody open | San Francesco to Agios Nikolaos, 1950 committee and 1951 repairs, X0142 · N | Earlier repair accounts, signed schedule, elevations and a view of the eastern wall before work. |
+| NARA RG 341, NAID 654710, and the photographic series | ME-C.9 card 32-0338 and ME 4022 cards 35-0629, 32-0058 · C | Retrieve the reports and the original cover for 7 October 1943 and AME 590, 598 for 30 July and 5 August 1944. Both August cards point to one report. |
+
 ## 16 · Why Leros
 
 [File 16](dossiers/16-why-leros.md). The shelf marks apply to the items named. Proposed searches for related papers carry no assumed file numbers.
