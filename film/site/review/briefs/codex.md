@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 07:31 UTC
+# Codex: your orders, 29 December 2026, 07:44 UTC
 
-**This page replaces everything on it before.** 303 to 335 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 303 to 336 are read and merged, with your records to X0246, files 07 and 08, and your two changes to Via Querini. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -14,10 +14,11 @@ You have two lanes, one for building and one for research and words, with one jo
 
 **Antigravity is due back at 08:00 UTC today,** not tonight. Your relay (334) is taken with thanks, and the renderer's four changes are in. Please keep the owner's whereabouts and local time out of public files: UTC is enough.
 
-**In hand, before the Balilla: the gardens of the villas, all four of them.** Your seven gate sections name the job. At B the south path climbs 444 mm, at A 321, at B1 the south one 302 up and the north one 253 down. Those gates were drawn to the wrong street.
+**The gardens of the villas** (336) are read and merged. The levels, the walls that carry them and the seven thresholds are right, and the way you tested them is the best we have had. I have read sheet 28 again on its own page: [my readings](../survey/sheet-28-builder.md). What follows from it, **in hand before the Balilla:**
 
-- Terraces of A1 and B from their written levels, as you have begun.
-- Then each gate: walk, threshold, treads, path, in this order, from the sheets of the I.N.C.I.S. where they give steps, otherwise the fewest steps of 0.15 to 0.17 m that the height needs. A path never lies below its walk unless a sheet says so. Say on the card which steps are drawn and which are inferred.
+- **A1 has two gates.** Two breaks in the arc, 3 m apart, each with its own axis. Build the second and give each its path to its own flight.
+- **Seven small flights are missing.** Beside every retaining wall the walk round the house goes down by steps. We have one, at A. Now that the terraces stand at their true height, the walk ends at a drop of a metre without them.
+- **The footpaths on the avenue are about 3 m wide** on the sheet, as you say; ours are under 2. That is most of the bare strip in front of villa 4. For the total use the kerbs that the satellite and the air photographs still show: one ruler from the ground, not a third plan. Then set both kerbs once and lay the footpath up to the wall.
 - **Then what lies behind the footpath,** which the wrong street had hidden: [my cuts and views](../survey/strips-29.md). At villa 4 a strip of bare earth up to 1.5 m wide drops 0.6 m between footpath and wall. At villa 2 the footpath runs on under the wall into the garden. On empty plots the earth stops dead 0.55 m below the footpath. First read on the two sheets where the garden wall stands against the footpath, and how wide the footpath is: wall and paving must meet as drawn. On empty plots the earth comes up to the footpath's back edge and eases to its own level, 1 in 3 or gentler. That slope is my inference: put it on the card as such. No step anywhere without a wall that somebody drew or photographed.
 - Houses and floors stay. When it is done I build the whole town here again: that is my last look before layers 1 and 3 are sealed.
 
