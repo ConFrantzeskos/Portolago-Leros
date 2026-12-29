@@ -1,0 +1,14 @@
+print,x4,read_y4,walk_y4,diff4,diff_native,preceding_object,preceding_material,into
+square,50,1376,1353.0,-23.0,-5.75,Lost • Seaward wing,Plinth stone,Footpath cement
+square,300,1372,1354.0,-18.0,-4.5,Lost • Seaward wing,Plinth stone,Footpath cement
+square,585,1378,1354.0,-24.0,-6.0,Lost • Seaward wing,Plinth stone,Footpath cement
+square,710,1380,1360.0,-20.0,-5.0,"Frames, strings and copings",Plinth stone,Footpath cement
+square,820,1382,1364.0,-18.0,-4.5,"Frames, strings and copings",Plinth stone,Footpath cement
+square,1365,1388,1380.0,-8.0,-2.0,"Frames, strings and copings",Kerb stone,Footpath cement
+square,2400,1495,1519.0,24.0,6.0,Floors and steps,Step marble,Footpath cement
+square,3050,1538,1543.0,5.0,1.25,Floors and steps,Step marble,Footpath cement
+square,3200,1540,1543.0,3.0,0.75,Stone trim,Plinth stone.001,Footpath cement
+hotel-1938,5920,3975,3971.0,-4.0,-1.0,Plinths,Threshold stone,Footpath cement
+hotel-1938,6560,3945,3948.0,3.0,0.75,Plinths,Threshold stone,Footpath cement
+hotel-1938,7100,3925,3929.0,4.0,1.0,Plinths,Threshold stone,Footpath cement
+hotel-1938,7660,3905,3909.0,4.0,1.0,Plinths,Threshold stone,Footpath cement
