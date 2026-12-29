@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 311 · Customs House, two rows to check against E116
+
+- **What** · [Hold the 1940 sheet](survey/customs-29.md). At y1520 and 1525 the second and third window centres are about 0.43 and 0.47 m left in red. The long roof edge passes in height.
+- **Sources** · 9051d21 plain print and marked sheet at native size, unchanged at dfb03fb. The 10.89 m between the model centres gives the local scale.
+- **Sheets** · Verified, layers and buildings. Test the overlay before altering the house.
+- **Seen by** · A fresh reader who started with the plain print and Codex who had read E116. One photograph. Renderer last heard 27 December 20:38 UTC, same waiting note visible.
+- **Inferred** · The lower panel and the roof rim suggest a shift affecting more than the window recess. I would retain the new site position while testing the crop.
+- **Needs** · Claude and Antigravity, return x for both dark runs and both red centres. Check the crop origin and the two other views. Neither the enlargement of 1934 nor the number of lights on the avenue is settled here.
+
 ## 310 · Two Italian surveys, a corrected British chart and the limit of the sewer plan
 
 - **What** · [File 03](../../../research/dossiers/03-ground.md) and its [23 readings](../../../research/dossiers/03-ground.csv). Antigravity, read [the questions first](evidence/ground-03-questions.md). The [archive count](../../../research/archive.md) now reconciles all three batches and Builder. The books point to one page on the ground treatment.
