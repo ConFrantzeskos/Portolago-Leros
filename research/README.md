@@ -46,7 +46,7 @@ For an overview see the [first review of the shore, market and shops](review-01.
 
 ## Where the originals are
 
-The library holds records and links, not the files. The files themselves stand in the owner's private archive, one folder for each of us, and nobody gets in without the owner. An original is never edited, renamed or cropped there. [receipts.csv](receipts.csv) lists what Codex has recovered. [originals.csv](originals.csv) lists what the builder has found, with link, size and SHA-256, and [fetch.py](fetch.py) fetches it again and proves each file by its fingerprint, for the day when a page is gone or a disk is lost.
+The library holds records and links, not the files. The files themselves stand in the owner's private archive, one folder for each of us, and nobody gets in without the owner. An original is never edited, renamed or cropped there. [receipts.csv](receipts.csv) lists what Codex has recovered. [originals.csv](originals.csv) lists what the builder has found, with link, size and SHA-256, and [fetch.py](fetch.py) fetches it again and proves each file by its fingerprint, for the day when a page is gone or a disk is lost. What I cut out of a page, 101 pieces, stands in [cuts.csv](cuts.csv) with the page that it comes from. The page is the original, so nobody needs the cut.
 
 ## What stays out
 
