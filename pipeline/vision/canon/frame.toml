@@ -131,6 +131,12 @@ root = "photographs-of-the-square"
 reading = 0.4
 common = 0.5
 
+[surveys.customs]
+name = "Two photographs from the avenue today, the air picture of 2024 from the south, the air photograph of 1940 and two photographs of the late 1940s from the east, with the size of the house. Afterwards a photograph of the 1930s that had no part in it met the walls to half a pixel"
+root = "photographs-of-the-customs-house"
+reading = 0.2
+common = 0.2
+
 [surveys.air43]
 name = "Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north"
 root = "air-1943"
@@ -224,9 +230,9 @@ absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older ho
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
-camera = { east = 2800.5, north = -3950.07, height = 2.674, azimuth = 298.041, down = -3.918, roll = 1.684, focal = 1505.7, centre = [410.2, 226.49], stretch = 0.9979 }
+camera = { east = 2799.56, north = -3949.38, height = 2.736, azimuth = 302.155, down = -4.579, roll = 1.543, focal = 1524.41, centre = [520.06, 211.01], stretch = 0.982 }
 scatter = 0.6
-use = "trial: how hotel and cinema stand to one another. Its camera hangs on both buildings, whose places come from the restorers' two air pictures of 2024, and on the outline of the cinema's coping against the sky. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
+use = "trial: how hotel and cinema stand to one another. Its camera was solved on 29 December on a larger, uncropped scan of the same print (lerosisland.gr, E0024), from 69 points read in the print on hotel, cinema and town hall, whose places come from other pictures. Two parts of the print don't keep their shape: the town hall's drum sits 4 pixels low, and the hotel's belt course 3 high, where closer photographs have both as we do. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
@@ -245,3 +251,12 @@ readings = { a = { points = 15 } }
 scatter = 16.9
 allowed = 20.0
 use = "what existed and how the streets ran. Never for a place or a length"
+
+# Where a picture lies off by a step, and only there. Measured on houses whose place comes from photographs, with one program that slides each roof over the picture until
+# it lies on the edges. On seventeen houses that were placed from the picture itself the program reads 0.2 m, so the step is the picture's and not the program's.
+# The State's ground survey of 2021 finds the same picture 0.86 m west and 0.59 m south at the barracks.
+[steps.east_end]
+name = "The houses of Via Querini on the picture of 10 August 2024. Microsoft's outlines of the same houses, from another picture, lie 1.0 to 2.0 m west as well"
+roots = ["esri-2024", "microsoft"]
+holds = ["customs"]
+read = [["querini, the curved block to the north", 2812.0, -3874.0, -1.0, -0.6], ["querini, the curved block to the sea", 2814.0, -3922.0, -1.4, -0.3], ["querini, the middle", 2817.0, -3904.0, -1.6, 1.0], ["querini, the house to the north-east", 2843.0, -3842.0, -1.2, -1.2]]
