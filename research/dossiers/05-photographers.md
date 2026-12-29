@@ -27,6 +27,14 @@ Count a view once, however often it appears. The gallery and the illustrated his
 
 W0145 shows a collection watermark over the lower street beneath the bicycle. Use that imprint to seek the uncropped print and credits. It gives no exposure date.
 
+## Second reading · E118
+
+[Antigravity's five answers](https://github.com/ConFrantzeskos/Portolago-Leros/blob/3dd8de1/film/site/review/evidence/photographers-05-antigravity.md) were written before this file, with earlier use of the book, church sources and card thumbnails disclosed. [OBS133–143](../readings.csv) and [REV31, 33, 53–57](../assessments.csv) record the exact agreements. Both desks favour 45018 on C0025. Neither excludes 45016. Keep both. The new reading of the manuscript date on E0008 remains separate from the postmark. The AIDA and MANZOTTI devices agree.
+
+**We disagree on the width of the older waterfront view.** E118 prefers O0615 for both outside edges. I keep X0003 p. 61 for both sides and O0615 for the flagstaff tips and lower pavement. This matters for the house west of the lost wing. In the original 437 × 188 embedded picture (PDF object 370), read x from the left. The house corner, end of wing, end of cinema block, hilltop tower, corner of the shops, pole head and nearest round pier give about 96, 121, 190, 206, 270, 319, 357. In the 1500 × 844 gallery frame, including side bars, I read 251, 358, 638, 715, 994, 1197, 1357.
+
+A straight fit gives gallery x = 4.249 × book x − 159.2, largest miss 10.2 gallery pixels. Book image edges 41 and 395 map to 15 and 1519 against usable gallery limits about 68 and 1431. Dropping each landmark in turn gives 13–18 and 1517–1520. Even allowing 20 px for reading and print distortion, the book goes farther on both sides. Check the extra stretch of rail after the round pier. This compares horizontal extent only. It gives no grounds for stretching the camera or dating the photograph. Search PH05-E118.
+
 ## Next originals to seek
 
 [Four targeted searches](../wanted.md#photographic-prints-and-card-backs--29-december) for the uncropped prints, backs, mounts and accession sheets. No negative location established. The [search log](../searches.csv) records PH05-01 to PH05-13, including the unsuccessful serial and photographer searches. For the observations see [OBS72–84](../readings.csv) and [REV31–33](../assessments.csv).
