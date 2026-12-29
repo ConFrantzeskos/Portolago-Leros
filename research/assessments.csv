@@ -1,5 +1,5 @@
 id,question,proposition,state,grade,confidence,support,challenge,affected,next
-REV01,Q01,Winter water is reported in low ground at Lakki.,checked,?,fair,OBS02 OBS03,,"F02, C002, ground and opening shot",Trace both theses to the cited Greek works. Seek an independent winter view or dated field notes.
+REV01,Q01,Winter water is reported in low ground at Lakki.,read alike,?,fair,OBS02 OBS03 OBS98,,"F02, C002, ground and opening shot",Trace both theses to the cited Greek works. Seek an independent winter view or dated field notes.
 REV02,Q01,Winter water covered every parcel of the future town to the exclusion of other uses.,found,?,can't tell,,OBS02 OBS03,Scope of C002. No alteration authorised.,Seek parcel maps with land use and seasonal extents. Challenge applies to extension to all parcels.
 REV03,Q01,The three cited Faccioli illustrations constitute one panorama series.,checked,?,fair,OBS01,,Bibliography rows 67–68 and shore imagery,Check the 2001 edition and the plate backs before dating or measuring.
 REV04,Q01,A dated set of pre-works levels can be recovered from the military files.,found,?,can't tell,,,Canon land and quay,Check OBS04–06 with Claude. Reject a chart with no shore coverage or no link to a local datum.
@@ -21,10 +21,10 @@ REV19,Q05,The report in hand is numbered 3692.,checked,?,firm,OBS38 OBS39,OBS40,
 REV20,Q05,The January 1944 shipping entry identifies AME/151.,checked,?,firm,OBS41,,Lepida and bay shipping,Seek 26 January sortie plot before placing any ship.
 REV21,Q05,The September quay report uses four earlier dates.,checked,?,firm,OBS42,,Quay chronology,Find photographs for all four days and identify which quay the text describes.
 REV22,Q03,I0047 and X0038 fig. 200 reproduce the same town view.,checked,?,fair,OBS43,,Via Querini evidence count,"Recover the uncropped negative, its margins and original caption."
-REV23,Q01,The British publication mixes a 1916 survey with corrections to 1960.,checked,?,firm,OBS54 OBS55,,Pre-town waterline and later basin,Seek the uncorrected survey and track each margin revision.
-REV24,Q01,The published monochrome and colour charts reproduce one 1924 Italian campaign.,checked,?,firm,OBS52 OBS53,,Independent chart count,Check annotations against the GAK sheet.
+REV23,Q01,The British publication mixes a 1916 survey with corrections to 1960.,read alike,?,firm,OBS54 OBS55 OBS97,,Pre-town waterline and later basin,Seek the uncorrected survey and track each margin revision.
+REV24,Q01,The published monochrome and colour charts reproduce one 1924 Italian campaign.,read alike,?,firm,OBS52 OBS53 OBS95 OBS96,,Independent chart count,Check annotations against the GAK sheet.
 REV25,Q01,Both technical accounts cite Isichos p. 146 for work on soft ground.,checked,?,firm,OBS57 OBS58,,Ground construction and planting,Inspect the 1989 text and cited evidence before assigning species.
-REV26,Q01,A local design fall of 0.68 m is shown between two sewer junctions.,checked,?,fair,OBS60,,Drainage and model levels,Read both figures from the original sheet and trace the line to its outlet.
+REV26,Q01,A local design fall of 0.68 m is shown between two sewer junctions.,read alike,?,fair,OBS60 OBS100,,Drainage and model levels,Read both figures from the original sheet and trace the line to its outlet.
 REV27,Q11,The Malta phrase is attributed to Mussolini in the contemporary report.,checked,?,fair,OBS62,OBS63,Raid narration,Check the AP column on the issue and seek an Italian-language primary statement. The later attribution to Churchill remains a competing story.
 REV28,Q11,By April 2012 the first-bomb story had appeared without a time.,checked,?,fair,OBS64,,Clock and bombing chronology,Find a dated municipal repair entry or a wartime photograph.
 REV29,Q11,"The 2010 proceedings treat the 30,000 basis as unverified.",checked,?,firm,OBS67,,Population caption,Read the 1933 programme enclosures separately from ultimate capacity.
@@ -32,3 +32,9 @@ REV30,Q11,Two February articles repeat the same dispatch claim.,checked,?,firm,O
 REV31,Q11,The 1929 Leros prints cannot be photographs taken by Michalis Tsagaris.,checked,?,firm,OBS72 OBS73,,Attribution on the page,"Inspect album mounts, versos and source register for another maker."
 REV32,Q03,The Via Querini gallery view and two other web copies give one view of the shop corners.,checked,?,firm,OBS75 OBS76 OBS77,,Shop evidence and dating,Read the reverse of the long-caption issue.
 REV33,Q04,The lower view on page 61 and O0615 overlap on the quay.,checked,?,fair,OBS78 OBS79,,Lost wing and kerb,Ask for the whole print and variant stamps.
+REV34,Q11,The 02:30 AIAL item cannot stand for the complete contents of Luce MDVD001.,checked,?,firm,OBS85 OBS86,,Footage chronology and aerial identification,"Conform the two editions, retaining source frame rates."
+REV35,Q11,None of these five Luce royal-tour item records identifies a Leros scene.,checked,?,firm,OBS87 OBS88 OBS89 OBS90 OBS91,,Attribution of 1929 port views,Inspect uncatalogued rushes and other items before excluding the visit.
+REV36,Q08,The building may be visible in the film titled ΛΕΡΟΣ 1964.,found,?,weak,OBS93,,Latest known Balilla appearance,"Find the shot, verify the curve and the arches and establish when it was exposed."
+REV37,Q01,The early Italian chart distinguishes a 1912 survey from a provisional January 1916 issue.,read alike,?,firm,OBS51 OBS94,,Chart date in the opening shot,Check the worn final digit on the original before citing a chart number.
+REV38,Q01,The edited account places the start of waterfront quay works in 1934.,read alike,?,fair,OBS59 OBS99,,Quay chronology,"Find the works ledger, dated section and acceptance record in the public works series."
+REV39,Q01,The vertical reference for the 1924 chart soundings is mean low water springs.,read alike,?,firm,OBS52 OBS95,,Height transfer to streets,Find a tied land benchmark before comparing soundings with any building levels.
