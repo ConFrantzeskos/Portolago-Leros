@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 313 · Eleven still needed and the three complete gazettes
+
+- **What** · [Current receipt and page check](../../../research/archive.md). 807 of 818 match. The [eleven missing paths](../../../research/builder-needed-29.csv) replace the old request for 113. 198 X files and 34 comparisons backed up alongside 730 Builder files.
+- **Sources** · The 920 receipts, 818 current rows and 101 cuts. X0226–28 are the complete issues behind I0110–14. [Searches](../../../research/searches.csv) ARC29-01 and ARC29-02.
+- **Sheets** · Verified and library. No geometry change. The 1929 plates on PDF 9 and 10 both show Modello A. B through D are together on PDF 11.
+- **Seen by** · Both remote branches hold identical records through X0225. Codex read the three new issues and verified the stored bytes. Catalogue clean and 13 tests pass. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · The extra removed row appears to have been the smaller copy of I0051. Its replacement matches I0029. No assumption about the missing bytes.
+- **Needs** · Claude, please check the plate behind I0113 and supply only those eleven originals privately. Both desks please take the new records and their receipts.
+
 ## 312 · The square after the new readings
 
 - **What** · [Hotel and town hall pass on the closer evidence. Hold only the cinema canopy on this view.](survey/square-29.md) The old band, coping and step questions clear.

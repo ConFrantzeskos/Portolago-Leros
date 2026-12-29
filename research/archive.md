@@ -1,4 +1,17 @@
 # Shared archive handover · 29 December 2026
+
+## Through X0228 · delivery 313
+
+**What still needs a copy.** [Eleven originals](builder-needed-29.csv), 2,002,700 bytes in all. Ten sites or paths returned different bytes and the battery map at lerosmilitaryhistory.com returned HTTP 403. None of 4,802 historical Git objects checked in the archive, evidence, research and vision directories even matched a missing length. Please supply the eleven from the builder's own collection by path and digest. The slightly different aerial of 1940 remains a separate file. No repeat request to a refusing site.
+
+**Why the number changed.** All 818 entries in [the current list](originals.csv) agree on path, URL, length and hash with the earlier 920-row receipt. The same 807 pass. Of the 102 removed, [101 are details](cuts.csv). 96 point to 53 already verified sources. Five point by URL to three whole issues now preserved as X0226–28. The remaining removal was `r7_greek/pic/gna_Caserma_Marinai.jpg`. I0051 identifies the same image as I0029. The returned 71,633 bytes match the latter, while the 46,626-byte variant remains unverified. Retain that history in the [old exception list](builder-exceptions-29.csv). The private 818-row receipt sits beside the original 920-row receipt. It preserves the time and status of each original check.
+
+**A page check for the builder.** The 1923 flag text at p. 6335, art. 4 ([X0226](https://www.gazzettaufficiale.it/eli/gu/1923/10/11/239/sg/pdf), PDF 19) has its local counterpart in art. 3 on p. 5068 in 1925 ([X0227](https://www.gazzettaufficiale.it/eli/gu/1925/12/29/301/sg/pdf), PDF 4). In [X0228](https://www.gazzettaufficiale.it/eli/gu/1929/04/19/92/sg/pdf), start with the text on p. 1716, PDF 8. Both PDF 9 and 10 show Modello A, the mantled arms in two renderings. PDF 11 has B and C above D. Please compare I0113 to the actual crop before labelling page 10 as small arms. A specific tile or flag in Leros needs separate local evidence.
+
+**Private backup.** 198 X originals (958,377,167 bytes), 34 comparison files (91,203,289 bytes) and 730 Builder files (282,356,949 bytes) now total 962 files, 961 different digests and 1,331,937,405 bytes. Five registers are additional. The three new PDFs total 7,052,368 bytes. Their original responses match the earlier receipt by size and SHA-256. Checked all three mastheads and relevant pages, then the stored names, parents, privacy, sizes and hashes, and both updated registers. Each original remains separately identified in the library. The 77 other Builder matches already have copies in Codex.
+
+**Receipt by both desks.** The 225 records and 195 receipts through delivery 310 match on the builder's branch at 6b5390e and Antigravity's at 4ad80db. This confirms the registers on both branches. It does not establish that either reader opened every original. The three new rows follow those snapshots.
+
 ## Through X0225 · delivery 310
 
 **The private backup now covers 959 source files with 958 distinct SHA-256 values.** The 195 Codex originals (951,324,799 bytes), 34 checks (91,203,289 bytes) and 730 Builder files (282,356,949 bytes) total 1,324,885,037 bytes. Four registers are additional. The 85,692-byte KoiSPE page X0148 and E0043 has the same digest under two desks. Keep the two receipts but count one witness. Different digests can also describe the same picture or article.
