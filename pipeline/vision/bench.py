@@ -121,7 +121,8 @@ def build(key, out, fault=None):
 
     import survey
     import materials
-    materials.ASSETS = Surfaces(materials.ASSETS)
+    if not isinstance(materials.ASSETS, Surfaces):          # twins builds twice
+        materials.ASSETS = Surfaces(materials.ASSETS)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if key == "market":
         sys.exit("The Mercato is built by town.py alone.")
