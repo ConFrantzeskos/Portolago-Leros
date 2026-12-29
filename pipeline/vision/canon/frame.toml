@@ -131,6 +131,12 @@ root = "photographs-of-the-square"
 reading = 0.4
 common = 0.5
 
+[surveys.customs]
+name = "Two photographs from the avenue today, the air picture of 2024 from the south and the air photograph of 1940, in one solution with the size of the house. Afterwards a photograph of the 1930s that had no part in it met the walls to half a pixel"
+root = "photographs-of-the-customs-house"
+reading = 0.2
+common = 0.2
+
 [surveys.air43]
 name = "Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north"
 root = "air-1943"
@@ -245,3 +251,12 @@ readings = { a = { points = 15 } }
 scatter = 16.9
 allowed = 20.0
 use = "what existed and how the streets ran. Never for a place or a length"
+
+# Where a picture lies off by a step, and only there. Measured on houses whose place comes from photographs, with one program that slides each roof over the picture until
+# it lies on the edges. On seventeen houses that were placed from the picture itself the program reads 0.2 m, so the step is the picture's and not the program's.
+# The State's ground survey of 2021 finds the same picture 0.86 m west and 0.59 m south at the barracks.
+[steps.east_end]
+name = "The houses of Via Querini on the picture of 10 August 2024. Microsoft's outlines of the same houses, from another picture, lie 1.0 to 2.0 m west as well"
+roots = ["esri-2024", "microsoft"]
+holds = ["customs"]
+read = [["querini, the curved block to the north", 2812.0, -3874.0, -1.0, -0.6], ["querini, the curved block to the sea", 2814.0, -3922.0, -1.4, -0.3], ["querini, the middle", 2817.0, -3904.0, -1.6, 1.0], ["querini, the house to the north-east", 2843.0, -3842.0, -1.2, -1.2]]

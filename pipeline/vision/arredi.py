@@ -1062,15 +1062,13 @@ def worked(room, x, y, turn, machine=True, seat="1d1b1a", typed=False):
 
 
 def customs(group, uv, level):
-    """A clerk's desk in the well of the stair, facing the visitor, and what a customs hall has on its walls."""
+    """What the walls of the customs hall carry, and a bench for those who wait before the counter. uv counts across the hall and into it."""
     room = Room(group, level)
-    worked(room, *uv(0.0, 6.02), -45)
-    room(chart, *uv(-2.745, 4.78), 45, 1.68)
-    room(notices, *uv(0.0, 2.555), 135, 1.62, 1.0, 0.7, 4)
-    room(bench, *uv(0.0, 2.87), 135, 0.0, 1.80, False)
-    room(clock, *uv(-0.55, 8.395), -45, 3.45)
-    room(aspidistra, *uv(-2.40, 5.18), 20, 0.0, 1, "e3ddcb")
-    room(aspidistra, *uv(1.18, 6.95), 80, 0.0, 2, "3f5b4b")
+    room(chart, *uv(-1.605, 5.10), 45, 1.68)
+    room(notices, *uv(1.605, 5.72), 225, 1.62, 1.0, 0.7, 4)
+    room(bench, *uv(1.29, 5.72), 225, 0.0, 1.60, False)
+    room(clock, *uv(-0.85, 8.615), -45, 2.62)
+    room(aspidistra, *uv(-1.32, 6.25), 20, 0.0, 1, "e3ddcb")
 
 
 def hospital(group, level, cx=0.0):

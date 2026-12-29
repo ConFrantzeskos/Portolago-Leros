@@ -136,7 +136,7 @@ def dress(sites, top, put, scene):
     mast("school", 50.30, 15.17, 12.4, 15.15, 0.030, "state", 1.95, 4)
     if "customs" in sites:
         import customs
-        mast("customs", *customs.uv(0, 0.20), 10.1, 12.98, 0.042, "state", 1.65, 6)
+        mast("customs", *customs.uv(*customs.STAFF), 10.5, 13.8, 0.04, "state", 1.65, 6)
     from regina import MASTS
     mast("regina", *MASTS["right"][:2], 12.4, MASTS["right"][2], 0.050, "state", 1.80, 7)
     from barracks import ROOF_STAFF

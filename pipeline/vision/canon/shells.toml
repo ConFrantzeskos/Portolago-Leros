@@ -72,3 +72,20 @@ inferred = [
 ]
 off = "Nearly every edge lies within one or two pixels: 2 to 4 cm on the postcard, 5 to 8 on the square, 10 to 15 on the air photograph of 1940. Places are good to 0.1 to 0.2 m, heights to 5 cm. The view from the water puts the wing's west end 0.3 to 0.4 m further west than the postcard does, and the postcard was followed. On the picture with the parked car the parapet along the avenue seems to climb by 0.2 m towards its far end. Today's photograph shows it level, and so is ours. Not built: an older house of two storeys that stood against the wing's west end, and three thin posts behind it seen from the water"
 judged = { codex = "hold", antigravity = "hold" }
+
+[customs]
+searched = "The archive's index and every folder as contact sheets, the backgrounds of pictures filed under other buildings too: Petracco's sheet of fronts and his ground plan of 1933 (General State Archives; Livadiotti and Rocco 1996 figs 223 and 224), Martinoli and Perotti 1999 pp. 253 and 263, the air photograph of 1940, the photograph and the postcard of the Casa Balilla that have the customs house behind it (fig. 202 and AIAL), the restorers' air pictures of 2024, and photographs of today from the avenue and the promenade"
+solved = "Five cameras, the place, the turn, the size and thirteen heights in one solution: two photographs of today from the avenue, the air picture of 2024 from the south, the air photograph of 1940 and the ground plan. The photograph of the 1930s with the Balilla in front had no part in it and met the walls to half a pixel. The stair hall, the steps in the roof and the flagstaff were each crossed from two or three pictures"
+few = ""
+pictures = ["aerial.jpg", "customs-front.jpg", "Livadiotti and Rocco 1996 fig. 202, the Casa Balilla with the customs house behind it", "the Casa Balilla on a postcard of about 1936 (AIAL)", "the restorers' air picture of 2024 from the south", "The Leros Way, the taxi rank today"]
+waiting = ["A photograph of the sea front or the loggia before 1943. None is known to us", "The Messaggero di Rodi of 28 October 1934 on the enlargement"]
+inferred = [
+  "The glazed doors behind the upper loggia, from the architect's sheet of fronts. No photograph shows them",
+  "How the opening of the hall was closed at night",
+  "Which way the stair turns, the tank and the cover over its head: read from the light and dark on the photograph of 1940",
+  "The step in the roof between the two rows of rooms and the store: its two ends are bright walls in 1940, the long side is a faint grey line on the place where the plan has the wall",
+  "The dark run upstairs on the avenue next to the loggia, taken for one window of three lights. A pair of windows would look the same",
+  "The rooms and what stands in them",
+]
+off = "On the air photograph of 1940 roof, parapets, stair hall, small windows, pipes, brick panel and both boats lie within one or two pixels, 0.05 to 0.15 m. On the photograph of the 1930s the coping, the bands and the flagstaff lie within half a pixel, and the door to the avenue reads 1.4 pixels, 0.35 m, further north than it stands today: the front is seen at a sharp angle there, and today's two photographs were followed. Place and size are good to 0.2 m, heights to 0.05. The house stands 1.4 m east of where the satellite pictures have it, and so do its neighbours (frame.toml, steps.east_end)"
+judged = { codex = "hold", antigravity = "hold" }
