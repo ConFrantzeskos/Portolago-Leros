@@ -208,6 +208,8 @@ class Field:
         self.fixed, self.target = np.zeros_like(self.dry), np.zeros_like(z)
         self.kind = {k: np.zeros_like(self.dry) for k in ("plot", "road", "built", "walk", "bed")}
         self.terraces = []                       # (shape, prepared shape, cells inside): ground that ends at a wall and not in a slope
+        self.rear_walls = []
+        self.open_banks = {}
 
     def cells(self, shape):
         """Return the grid cells whose centres lie inside a plan shape."""
@@ -301,7 +303,10 @@ class Field:
         """Cut every face that a terrace wall crosses, and keep each half on the level of its own side. Without this the ground runs up through the garden to the
         foot of the wall in heaps as wide as a cell."""
         new, source, faces, drop = [], [], [], np.zeros(len(quads), bool)
+        outside = []
         for shape, _, inside in self.terraces:
+            boundary = shape.boundary
+            bank = self.open_banks.get(shape)
             c = inside.ravel()[quads]
             for n in np.nonzero(c.any(1) & ~c.all(1))[0]:
                 corner = points[quads[n]]
@@ -314,9 +319,29 @@ class Field:
                         faces.append(tuple(len(points) + len(new) + k for k in range(3)))
                         for x, y in tri:
                             w = np.where(own, 1 / (np.hypot(corner[:, 0] - x, corner[:, 1] - y) + 1e-3) ** 2, 0)
-                            new.append((x, y, float((w * corner[:, 2]).sum() / w.sum())))
+                            z = float((w * corner[:, 2]).sum() / w.sum())
+                            point = Point(x, y)
+                            if boundary.distance(point) < 1e-6:
+                                # An open boundary has one surface. Both halves,
+                                # including the next cell, share the garden grade.
+                                if bank and bank[0].covers(point):
+                                    z = bank[1](x, y)
+                                elif not side:
+                                    outside.append(len(new))
+                            new.append((x, y, z))
                             source.append(int(quads[n][int(w.argmax())]))
-        return drop, np.array(new).reshape(-1, 3), np.array(source, int), faces
+        new = np.array(new).reshape(-1, 3)
+        if self.rear_walls and outside:
+            # At a return the last street cell can straddle the rear
+            # wall. Use the surveyed ground at the cut on the open side
+            # of the wall, leaving both the garden and the street alone.
+            import shapely
+            xy = shapely.points(new[outside, :2])
+            rear = shapely.dwithin(unary_union(self.rear_walls), xy, 0.18)
+            at = np.array(outside)[rear & ~shapely.intersects(self.walk, xy)]
+            ground = canon.ground(new[at, 0], new[at, 1])
+            new[at, 2] = np.where(np.isfinite(ground), ground, new[at, 2])
+        return drop, new, np.array(source, int), faces
 
     def cell(self, x, y):
         i, j = int((x - X0) / STEP + 0.5), int((y - Y0) / STEP + 0.5)
@@ -326,6 +351,7 @@ class Field:
         """Lift or lower open earth to the back of the footpath. The grade
         of 1 in 3 is inferred. Never take a slope across a retaining wall."""
         import shapely
+        self.walk = net.walk
         # Do this after net.level. That operation buries the coarse grid
         # below the slabs, even where the last cell straddles the edge.
         back = net.walk.boundary.difference(unary_union([
@@ -2157,11 +2183,20 @@ def build(names, grey=False):
             filled = ~outside & (foot | ~wall)
             field.kind["built"] |= filled
             under = np.where(filled, np.minimum(ground - 0.03, p["level"]), ground) if measured else ground      # no earth above the floor of a room or an arcade
-            field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)     # where a storey lies below, the level ground may not reach past the wall
+            # Where a garden has its own levels the terrace below will fix
+            # every cell up to the wall. Growing the house's apron from
+            # the fence would raise the open ground beyond it as well.
+            graded_garden = any(callable(low) for _, low in p.get("terrace", ()))
+            if graded_garden:
+                for wall in getattr(model, "LAND", {}).get(key, {}).get("backs", ()):
+                    field.rear_walls.append(LineString(canon.on_grid(key, wall)))
+            else:
+                field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 c = field.cells(on(p["plot"]))
-                field.level(c & ~seen & ~paved, ground - 0.02)
+                if not graded_garden:
+                    field.level(c & ~seen & ~paved, ground - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved
             for x0, y0, x1, y1, low in p.get("front") and (p["front"] if isinstance(p["front"], list) else [p["front"]]) or ():
                 # Ground before a front that lies lower than the rest of the plot.
@@ -2174,6 +2209,11 @@ def build(names, grey=False):
                     # Hold the full plot against the road and an older terrain mesh.
                     keep.append(shape)
                     retained.append(shape)
+                    if p.get("open_bank"):
+                        reach = LineString(canon.on_grid(key, p["open_bank"])).buffer(0.10)
+                        def at_bank(x, y, k=key, grade=low, base=p["level"]):
+                            return base + grade(*canon.on_sheet(k, [(x, y)])[0])
+                        field.open_banks[shape] = reach, at_bank
                     j, i = np.nonzero(inside)
                     xy = canon.on_sheet(key, zip(field.x[i], field.y[j]))
                     gardens.append((j, i, np.array([p["level"] + low(x, y) for x, y in xy])))
