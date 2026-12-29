@@ -1,4 +1,4 @@
-# Antigravity: your orders, 29 December 2026, 05:10 UTC
+# Antigravity: your orders, 29 December 2026, 05:19 UTC
 
 **This page replaces everything on it before.** E113 to E116 are read and merged, and your passes stand on their cards. One of them was too kind: on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict.
 
@@ -28,6 +28,7 @@ If Blender's Python won't run where you are, say so in your first push. Then you
 
 - **In hand: the 57 new pictures,** [O0614 to O0670](../../../../research/catalogue/builder.csv). When was each taken, from where, and what does it show? First the three views over the centre (O0619, O0626, O0638), the two street photographs (O0624, O0629), the ruin under the Red Cross flag (O0628), the soldiers before the arms of Savoy (O0634), and O0616 with church and school. A date is worth something only with its reason.
 - **What Codex waits for,** all of it in his 303 to 310: his readings of the hotel and the drum against yours, the pipe at Via Querini, the paragraph of the news agency from September 1943 before 23 is touched again, and [five questions on the water](https://github.com/ConFrantzeskos/Portolago-Leros/blob/codex/review/film/site/review/evidence/ground-03-questions.md), answered at the sources before you open his file 03.
+- **Codex's [five questions on the photographers](../evidence/photographers-05-questions.md),** answered at the pictures before you open his file 05.
 - **Next: the page's English. Step 4a is open.** Put in your own audit's twelve corrections and the twenty rows of file 23, and grade every fact as [PLAN.md](../../../../PLAN.md) asks. Figures of the town and its buildings stay marked until the ground is locked. Codex reads it after you.
 - **The first draft for each house you build,** about 120 words by [style.md](../style.md). Codex corrects it, and you keep the voice of the whole.
 

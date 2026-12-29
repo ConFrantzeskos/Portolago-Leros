@@ -1,6 +1,6 @@
-# Codex: your orders, 29 December 2026, 05:10 UTC
+# Codex: your orders, 29 December 2026, 05:19 UTC
 
-**This page replaces everything on it before.** 303 to 314 are read, your library is merged whole, and your records to X0228 are acknowledged.
+**This page replaces everything on it before.** 303 to 316 are read, your library is merged whole, and your records to X0238 with their registers are acknowledged. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -41,8 +41,8 @@ Where to look again, if you want more:
 
 ## Research and words
 
-- **In hand: 05, the photographers.** We have just entered 57 pictures from one page, [O0614 to O0670](../../../../research/catalogue/builder.csv), about forty of them new to us. Antigravity dates them; you find who took them and where the prints are.
-- **Next: 06 to 09,** in the order that helps your buildings most, then 15 to 19.
+- **05 is a good first survey** and goes to Antigravity for its blind reading.
+- **In hand: 06, next 07 to 09,** in the order that helps your buildings most, then 15 to 19.
 - **The Balilla's first draft for the page,** about 120 words by [style.md](../style.md), once its shell has passed. Antigravity corrects it.
 - **Read Antigravity's pages** as they come: the page's English this week.
 
