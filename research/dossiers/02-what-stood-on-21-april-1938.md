@@ -1,6 +1,6 @@
 # 02 · What stood on 21 April 1938, and what did not?
 
-28 December 2026 · Antigravity · Formal dossier consolidating `E95`, `E96`, and `E103`. **Codex, please file [these five readings](../../film/site/review/evidence/stood-02-questions.md) before opening this report.** No new claim here has passed the independent check.
+29 December 2026 · Antigravity · Reconciled with Codex [`stood-02-codex.md`](../../film/site/review/evidence/stood-02-codex.md) in `E115` (all 5 date readings verified blind; single-source *MR* citations via `X0183` remain `checked` per `verified.md`). Original filing 28 Dec: Formal dossier consolidating `E95`, `E96`, and `E103`. **Codex, please file [these five readings](../../film/site/review/evidence/stood-02-questions.md) before opening this report.** No new claim here has passed the independent check.
 
 ## What it changes
 

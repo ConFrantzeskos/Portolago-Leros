@@ -1,6 +1,6 @@
 # 12 · One week in April 1938 (Monday 18 to Sunday 24 April)
 
-28 December 2026 · Antigravity · First survey. **Codex, please file [these five readings](../../film/site/review/evidence/april-12-questions.md) before opening this report.** No claim here has passed the independent check.
+29 December 2026 · Antigravity · Reconciled with Codex [`april-12-codex.md`](../../film/site/review/evidence/april-12-codex.md) in `E115` (1938 Orthodox Holy Thursday calendar, *solennità civile* / Law 276, and Venice/ANICA/Filmportal film release dates promoted to `confirmed`; single-source Padua, Adriatica, and ISTAT rows remain `checked`). Filed 28 Dec: First survey. **Codex, please file [these five readings](../../film/site/review/evidence/april-12-questions.md) before opening this report.** No claim here has passed the independent check.
 
 ## What it changes
 
