@@ -230,9 +230,9 @@ absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older ho
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
-camera = { east = 2800.5, north = -3950.07, height = 2.674, azimuth = 298.041, down = -3.918, roll = 1.684, focal = 1505.7, centre = [410.2, 226.49], stretch = 0.9979 }
+camera = { east = 2799.56, north = -3949.38, height = 2.736, azimuth = 302.155, down = -4.579, roll = 1.543, focal = 1524.41, centre = [520.06, 211.01], stretch = 0.982 }
 scatter = 0.6
-use = "trial: how hotel and cinema stand to one another. Its camera hangs on both buildings, whose places come from the restorers' two air pictures of 2024, and on the outline of the cinema's coping against the sky. The town hall is not in that solution yet. It says nothing about where the square lies on the island"
+use = "trial: how hotel and cinema stand to one another. Its camera was solved on 29 December on a larger, uncropped scan of the same print (lerosisland.gr, E0024), from 69 points read in the print on hotel, cinema and town hall, whose places come from other pictures. Two parts of the print don't keep their shape: the town hall's drum sits 4 pixels low, and the hotel's belt course 3 high, where closer photographs have both as we do. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"

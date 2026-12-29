@@ -269,7 +269,7 @@ def morning(top, group):
     """The shops of Via Querini that stand open put some of their stock before the door (see shops.outside)."""
     import shops
     for o in [o for o in bpy.data.objects if o.get("trade")]:
-        m = o.matrix_world.copy()
+        m = o.matrix_world @ Matrix.Translation((o.get("mid", 0.0), 0, 0))   # the middle of the front, which need not be the middle of the room
         near = lambda x, y: top(*(m @ Vector((x, y, 0))).xy) - m.translation.z
         made = shops.outside(o["trade"], o["front"], o["door"], o["leaf"], o["wall"], near, int(o.name.split(" • ")[1].split()[-1]))
         if made:
