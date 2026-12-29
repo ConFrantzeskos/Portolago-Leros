@@ -1,0 +1,35 @@
+id,feature,x1,y1,x2,y2,margin_px,confidence,limit
+T1,Tower left silhouette,667.5,382,666,462.5,1.5,fair,Left top weak against sky and lower end merges into nave roof
+T2,Tower top left short return,667.5,382,681,378,2.5,weak,Apparent change in slope and no distinct upright at turn
+T3,Tower top long edge,681,378,721,379.5,2,fair,Little contrast with sky
+T4,Tower right silhouette,721,379.5,719,506,1.5,fair,Ends at foliage
+T5,Tower left silhouette below sky,666.5,441,666,461,0.8,firm,Edge against hill only
+T6,Tower right edge below sky,720,442,719.5,485,0.8,firm,Edge against trees and dark vertical gap only
+X1,Cross arm,692,354,708,355.5,1.2,fair,Faint
+X2,Cross shaft,700.5,349,699.5,376,2,weak,Fades before tower top
+X3,Cross centre,700,355,,,1,fair,Visible crossing
+A1,Upper tower opening head,690,387,712,388,0.8,firm,Dark upper edge
+A2,Internal upright at shade,698,392,698,413,1,fair,Inside silhouette of recess
+A3,Oblique shadow,711.5,389,698,414,1,fair,Not a sloping jamb
+A4,Inner head left portion,690,391.5,698,392,1,fair,Short return behind A1
+A5,Thin opening left line,689.5,421,688.5,478,1,fair,Line interrupted around y434 and lower end masked
+A6,Dark hanging mark,692.5,421,692,431.5,1.5,weak,Possible bell with widest dark part near y430
+A7,Dark mark right of A6,703,426,,,1.5,weak,Ownership inside recess unclear
+A8,Lower dark field,689,439,697.5,440,1.5,weak,May be distant hill visible through slot
+A9,Lower dark field bottom,689,464,697,464.5,1.5,weak,May follow background roof
+A10,Small dark spot at right,702.5,448,,,1,weak,May be hardware
+A11,Small dark spot at right,702,458,,,1.5,weak,May be hardware
+N1,Nave sloping silhouette left part,555,474,589,469,1.5,fair,Left end against hillside
+N2,Nave sloping silhouette upper part,589,469,622,462.5,2,fair,Turn broadly at x618 to x626
+N3,Nave short roofline toward tower,622,462.5,666,462.5,1.5,fair,Ends at T1
+N4,Nave left edge,555,474,554,521,1,fair,Ends in trees
+N5,Roof beyond tower at right,723.5,465.5,742,466,1,fair,Visible white block ownership unclear
+N6,White block right edge,742,466,742,488,1,fair,Foot concealed
+N7,Dark vertical gap right of tower,721.5,465,721,508,1,fair,No proof of freestanding column
+W1,First small nave mark head,578,503,580.5,503,1,fair,Dark centre at 579.5 by 504.5 fades by y507
+W2,Second small nave mark head,584.5,502.5,587,502.5,1,fair,Dark centre at 585.8 by 504 fades by y506
+W3,Third small nave mark head,591.5,501.5,594,501.5,1,fair,Dark centre at 592.5 by 503 fades by y505
+W4,Faint isolated slash,616,491.5,615,500,2,weak,Opening or surface mark
+P1,Small dark upright through foliage,630.5,527,631,536,2,weak,May be a tree or object in front of nave
+P2,Porch roof or supports,,,,,,can't tell,No definite porch isolated
+G1,Wall to ground junction,,,,,,can't tell,Blocked by foliage cars and foreground activity

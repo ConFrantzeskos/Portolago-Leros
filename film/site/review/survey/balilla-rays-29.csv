@@ -1,0 +1,116 @@
+view,x,y,object,material,distance,E,N,height
+centre-before-the-raids,94.5,384,S • corner,Shops trim,227.624,2850.885,-3905.311,10.44
+centre-before-the-raids,165,362,S • north-west,Shops ivory,289.544,2789.291,-3911.437,3.22
+centre-before-the-raids,44,379,S • corner,Shops roof,238.789,2841.02,-3912.025,9.5
+centre-before-the-raids,77,379.5,S • corner,Shops roof,237.276,2841.84,-3908.895,9.5
+centre-before-the-raids,55.5,415.5,S • corner glass,Glass.003,229.171,2850.556,-3908.907,7.726
+centre-before-the-raids,77,415.5,S • corner glass,Glass.003,228.213,2851.078,-3906.943,7.762
+centre-before-the-raids,63.5,443,Lost • Balilla walls,Balilla white,199.129,2879.607,-3901.388,10.431
+centre-before-the-raids,115.5,424,Lost • Balilla walls,Balilla interior,206.599,2871.348,-3899.238,10.37
+centre-before-the-raids,40,455.5,Lost • Balilla walls,Balilla white,200.169,2879.169,-3903.313,9.446
+centre-before-the-raids,49.5,455.5,Lost • Balilla walls,Balilla white,199.825,2879.34,-3902.562,9.457
+centre-before-the-raids,73,452,Lost • Balilla walls,Balilla white,198.933,2879.765,-3900.689,9.753
+centre-before-the-raids,102,516.5,Lost • Balilla dressings,Balilla dressed stone,192.843,2886.083,-3897.411,6.05
+centre-before-the-raids,105,387,S • corner,Shops ochre,228.73,2849.674,-3904.701,9.967
+centre-before-the-raids,150,396,S • corner,Shops ivory,236.717,2841.309,-3902.603,7.742
+centre-before-the-raids,50,410,S • corner,Shops trim,229.13,2850.619,-3909.33,8.23
+centre-before-the-raids,85,448,Lost • Balilla walls,Balilla white,198.45,2879.985,-3899.724,10.073
+street-looking-east,229,144,Lost • Balilla walls,Balilla white,53.692,2871.008,-3898.838,10.552
+street-looking-east,231,150,Lost • Balilla walls,Balilla white,53.642,2870.991,-3898.911,10.248
+street-looking-east,240,160,Lost • Balilla walls,Balilla white,53.538,2870.904,-3899.296,9.721
+street-looking-east,270,155,Lost • Balilla walls,Balilla white,53.466,2870.583,-3900.708,9.856
+street-looking-east,380,145,Lost • Balilla walls,Balilla white,53.478,2869.423,-3905.814,9.94
+street-looking-east,462,138,Lost • Balilla walls,Balilla white,53.81,2868.569,-3909.574,9.979
+street-looking-east,493,132,Lost • Balilla walls,Balilla white,54.029,2868.246,-3910.995,10.157
+street-looking-east,187,139,,,,,,
+street-looking-east,164,193,S • east,Shops trim,35.771,2853.867,-3894.251,6.464
+balilla-side,674,1115,,,,,,
+balilla-side,857,1091,Lost • Balilla dressings,Balilla cement coping,34.468,2871.345,-3897.394,10.66
+balilla-side,1026.5,1157.5,S • east,Shops trim,1.986,2859.896,-3867.891,3.147
+balilla-side,705,1120,Lost • Balilla walls,Balilla white,39.129,2878.958,-3899.134,10.226
+balilla-side,870,1105,Lost • Balilla walls,Balilla white,35.151,2871.129,-3898.307,10.29
+balilla-side,1018,1160,Lost • Balilla dressings,Balilla cream,48.006,2867.736,-3912.698,10.126
+balilla-side,1099,1202,S • east,Shops trim,1.345,2859.688,-3867.288,2.98
+balilla-side,1100,1228,S • east,Shops trim,1.339,2859.687,-3867.285,2.941
+balilla-side,1141,1216,S • east,Shops trim,1.185,2859.622,-3867.134,2.945
+balilla-side,1030,1218,S • east,Shops trim,1.926,2859.882,-3867.849,3.007
+balilla-side,1040,1218,S • east,Shops trim,1.808,2859.843,-3867.736,2.997
+balilla-side,1050,1218,S • east,Shops trim,1.704,2859.809,-3867.636,2.988
+balilla-side,1060,1218,S • east,Shops trim,1.612,2859.779,-3867.548,2.98
+balilla-side,1070,1218,S • east,Shops trim,1.53,2859.752,-3867.469,2.973
+balilla-side,1080,1218,S • east,Shops trim,1.456,2859.728,-3867.397,2.966
+balilla-side,1090,1218,S • east,Shops trim,1.389,2859.706,-3867.333,2.96
+balilla-side,1100,1218,S • east,Shops trim,1.34,2859.686,-3867.285,2.956
+balilla-side,1110,1218,S • east,Shops trim,1.298,2859.669,-3867.244,2.952
+balilla-side,1120,1218,S • east,Shops trim,1.259,2859.653,-3867.206,2.949
+balilla-side,1130,1218,S • east,Shops trim,1.222,2859.637,-3867.171,2.945
+balilla-side,1140,1218,S • east,Shops trim,1.188,2859.623,-3867.137,2.942
+balilla-side,1030,1258,S • east,Shops trim,1.922,2859.882,-3867.851,2.921
+balilla-side,1040,1258,S • east,Shops trim,1.805,2859.844,-3867.738,2.916
+balilla-side,1050,1258,S • east,Shops trim,1.701,2859.81,-3867.638,2.912
+balilla-side,1060,1258,S • east,Shops trim,1.609,2859.78,-3867.55,2.908
+balilla-side,1070,1258,S • east,Shops trim,1.528,2859.752,-3867.471,2.904
+balilla-side,1080,1258,S • east,Shops trim,1.454,2859.728,-3867.399,2.901
+balilla-side,1090,1258,S • east,Shops trim,1.388,2859.706,-3867.335,2.899
+balilla-side,1100,1258,S • east,Shops trim,1.338,2859.687,-3867.286,2.896
+balilla-side,1110,1258,S • east,Shops trim,1.296,2859.67,-3867.246,2.895
+balilla-side,1120,1258,S • east,Shops trim,1.257,2859.653,-3867.208,2.893
+balilla-side,1130,1258,S • east,Shops trim,1.221,2859.638,-3867.173,2.892
+balilla-side,1140,1258,S • east,Shops trim,1.187,2859.624,-3867.139,2.89
+balilla-side,1030,1285,S • east,Shops trim,1.922,2859.882,-3867.852,2.863
+balilla-side,1040,1285,S • east,Shops trim,1.804,2859.844,-3867.739,2.861
+balilla-side,1050,1285,S • east,Shops trim,1.701,2859.81,-3867.639,2.86
+balilla-side,1060,1285,S • east,Shops trim,1.609,2859.78,-3867.551,2.859
+balilla-side,1070,1285,S • east,Shops trim,1.528,2859.753,-3867.472,2.859
+balilla-side,1080,1285,S • east,Shops trim,1.454,2859.729,-3867.401,2.858
+balilla-side,1090,1285,S • east,Shops trim,1.388,2859.707,-3867.336,2.857
+balilla-side,1100,1285,S • east,Shops trim,1.338,2859.688,-3867.288,2.857
+balilla-side,1110,1285,S • east,Shops trim,1.296,2859.67,-3867.247,2.856
+balilla-side,1120,1285,S • east,Shops trim,1.257,2859.654,-3867.209,2.856
+balilla-side,1130,1285,S • east,Shops trim,1.221,2859.639,-3867.174,2.855
+balilla-side,1140,1285,S • east,Shops trim,1.187,2859.625,-3867.141,2.855
+trial,674,1115,Lost • Balilla dressings,Balilla cement coping,20.701,2872.284,-3889.474,7.637
+trial,857,1091,Lost • Balilla walls,Balilla white,28.768,2871.044,-3898.677,10.339
+trial,1026.5,1157.5,Lost • Balilla ironwork,Balilla pale terrazzo,42.462,2867.466,-3914.005,10.245
+trial,705,1120,Lost • Balilla walls,Balilla white,20.644,2871.641,-3889.834,7.554
+trial,870,1105,Lost • Balilla walls,Balilla white,29.39,2870.855,-3899.512,10.012
+trial,1018,1160,Lost • Balilla dressings,Balilla cream,41.369,2867.724,-3912.89,9.952
+trial,1099,1202,Customs walls,Customs white,54.892,2864.7,-3927.044,9.213
+trial,1100,1228,Customs brick fields,Customs brick,54.846,2864.662,-3927.152,7.501
+trial,1141,1216,,,,,,
+trial,1030,1218,Lost • Balilla ironwork,Balilla pale terrazzo,42.14,2867.307,-3914.089,7.106
+trial,1040,1218,Customs walls,Customs white,55.896,2868.679,-3927.74,8.268
+trial,1050,1218,Customs walls,Customs white,55.639,2867.982,-3927.574,8.244
+trial,1060,1218,Customs walls,Customs white,55.394,2867.294,-3927.411,8.221
+trial,1070,1218,Customs walls,Customs white,55.16,2866.615,-3927.25,8.198
+trial,1080,1218,Customs walls,Customs white,54.937,2865.945,-3927.091,8.175
+trial,1090,1218,Customs walls,Customs white,54.724,2865.283,-3926.934,8.153
+trial,1100,1218,Customs walls,Customs white,54.961,2864.658,-3927.215,8.168
+trial,1110,1218,Customs walls,Customs white,57.135,2864.136,-3929.417,8.345
+trial,1120,1218,Customs walls,Customs white,59.483,2863.573,-3931.788,8.535
+trial,1130,1218,Customs walls,Customs white,62.025,2862.967,-3934.345,8.741
+trial,1140,1218,,,,,,
+trial,1030,1258,Lost • Balilla ironwork,Balilla dark terrazzo,42.011,2867.312,-3914.083,5.05
+trial,1040,1258,Customs walls,Customs white,55.736,2868.691,-3927.742,5.546
+trial,1050,1258,Customs walls,Customs white,55.482,2867.997,-3927.578,5.54
+trial,1060,1258,Customs walls,Customs white,55.238,2867.312,-3927.415,5.535
+trial,1070,1258,Customs walls,Customs white,55.006,2866.636,-3927.255,5.529
+trial,1080,1258,Customs walls,Customs white,54.785,2865.968,-3927.096,5.524
+trial,1090,1258,Customs walls,Customs white,54.574,2865.309,-3926.94,5.518
+trial,1100,1258,Customs walls,Customs white,54.708,2864.681,-3927.12,5.525
+trial,1110,1258,Customs walls,Customs white,56.86,2864.163,-3929.305,5.605
+trial,1120,1258,Customs walls,Customs white,59.181,2863.605,-3931.655,5.691
+trial,1130,1258,Customs walls,Customs white,61.693,2863.003,-3934.189,5.783
+trial,1140,1258,Customs strings and copings,Customs string courses,64.15,2862.347,-3936.662,5.874
+trial,1030,1285,Lost • Balilla ironwork,Balilla dressed stone,41.943,2867.31,-3914.043,3.672
+trial,1040,1285,Customs brick fields,Customs brick,55.691,2868.698,-3927.732,3.723
+trial,1050,1285,Customs brick fields,Customs brick,55.435,2868.005,-3927.565,3.729
+trial,1060,1285,Customs brick fields,Customs brick,55.194,2867.323,-3927.405,3.735
+trial,1070,1285,Customs brick fields,Customs brick,54.962,2866.648,-3927.244,3.741
+trial,1080,1285,Customs brick fields,Customs brick,54.744,2865.983,-3927.089,3.747
+trial,1090,1285,Customs brick fields,Customs brick,54.53,2865.326,-3926.93,3.753
+trial,1100,1285,Customs walls,Customs white,54.611,2864.696,-3927.057,3.76
+trial,1110,1285,Customs joinery,Customs joinery,57.329,2864.212,-3929.81,3.778
+trial,1120,1285,Customs joinery,Customs joinery,59.55,2863.647,-3932.061,3.795
+trial,1130,1285,Customs walls,Customs white,61.55,2863.028,-3934.086,3.81
+trial,1140,1285,Customs walls,Customs white,64.256,2862.382,-3936.81,3.83
