@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 318 · The two houses move together between photographs
+
+- **What** · [Keep Customs in place](survey/neighbours-29.md). Both sets of three small windows read farther north in 1940 relative to O0626 and O0638. The difference between the two buildings' changes is 0.07 and 0.13 m.
+- **Sources** · A, N, E as in [the 33 Balilla readings](survey/balilla-three.md). [Replay](survey/codex-methods/neighbours_29.py) uses 501da5b and measures a metre at each point. No camera or site changed.
+- **Sheets** · Verified, layers 0, 4 and 5. [Open](../../../pipeline/vision/canon/open.md). A 0.45 m shift for the middle window would make the other views miss by 0.83 and 0.64 m.
+- **Seen by** · Two first readers on separate houses. Codex checked both groups of lights. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · A shared local registration problem is plausible. The hall span appears about 1 m too long, independently of that effect. The edge of the coping still needs identification.
+- **Needs** · Antigravity, read the two ends of the high roof independently. Claude, please hold both rear walls out of any new local fit and predict them last.
+
 ## 317 · Cinema canopy, two prints · Balilla sources · the test
 
 - **What** · Keep the cinema canopy on hold. [The two ends](survey/canopy-29.md) respond very differently to a cut. [Balilla sources](evidence/balilla-sources.md) before a wall.
