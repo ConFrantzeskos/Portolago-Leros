@@ -303,33 +303,54 @@ class Field:
         """Cut every face that a terrace wall crosses, and keep each half on the level of its own side. Without this the ground runs up through the garden to the
         foot of the wall in heaps as wide as a cell."""
         new, source, faces, drop = [], [], [], np.zeros(len(quads), bool)
-        outside = []
+        outside, cuts = [], {}
         for shape, _, inside in self.terraces:
             boundary = shape.boundary
             bank = self.open_banks.get(shape)
             c = inside.ravel()[quads]
-            for n in np.nonzero(c.any(1) & ~c.all(1))[0]:
-                corner = points[quads[n]]
-                cell = Polygon(corner[:, :2])
-                parts = [(q, side) for side, part in ((True, cell.intersection(shape)), (False, cell.difference(shape))) for q in kit.pieces(part)]
-                drop[n] = True
-                for q, side in parts:
-                    own = c[n] == side
-                    for tri in kit.triangles(q):
-                        faces.append(tuple(len(points) + len(new) + k for k in range(3)))
-                        for x, y in tri:
-                            w = np.where(own, 1 / (np.hypot(corner[:, 0] - x, corner[:, 1] - y) + 1e-3) ** 2, 0)
-                            z = float((w * corner[:, 2]).sum() / w.sum())
-                            point = Point(x, y)
-                            if boundary.distance(point) < 1e-6:
-                                # An open boundary has one surface. Both halves,
-                                # including the next cell, share the garden grade.
-                                if bank and bank[0].covers(point):
-                                    z = bank[1](x, y)
-                                elif not side:
-                                    outside.append(len(new))
-                            new.append((x, y, z))
-                            source.append(int(quads[n][int(w.argmax())]))
+            across = c.any(1) & ~c.all(1)
+            if bank:
+                # A turn may clip a cell without enclosing any grid point.
+                # Include the cell containing each end of the open bank.
+                origin = points[quads[:, 0], :2]
+                for xy in shape.exterior.coords:
+                    if bank[0].covers(Point(xy)):
+                        across |= ((origin <= xy) & (xy < origin + STEP)).all(1)
+            for n in np.nonzero(across)[0]:
+                cuts.setdefault(n, []).append((shape, boundary, bank, c[n]))
+        for n, plots in cuts.items():
+            # Two terraces can meet the same cell. Cut the outside once
+            # so the second plot cannot leave an uncut face over the first.
+            drop[n] = True
+            corner = points[quads[n]]
+            open_cell = Polygon(corner[:, :2])
+            parts, free = [], np.ones(4, bool)
+            for shape, _, bank, own in plots:
+                parts.extend((q, own, False) for q in kit.pieces(open_cell.intersection(shape)))
+                open_cell = open_cell.difference(shape)
+                free &= ~own
+            parts.extend((q, free, True) for q in kit.pieces(open_cell))
+            for q, own, exterior in parts:
+                for tri in kit.triangles(q):
+                    faces.append(tuple(len(points) + len(new) + k for k in range(3)))
+                    for x, y in tri:
+                        w = 1 / (np.hypot(corner[:, 0] - x, corner[:, 1] - y) + 1e-3) ** 2
+                        if own.any():
+                            w *= own
+                        z = float((w * corner[:, 2]).sum() / w.sum())
+                        point = Point(x, y)
+                        for _, boundary, bank, _ in plots:
+                            if boundary.distance(point) > 1e-6:
+                                continue
+                            # The two faces of an open bank share one height,
+                            # even in the last sliver with no inside grid point.
+                            if bank and (bank[0].covers(point) or (not exterior and not own.any())):
+                                z = bank[1](x, y)
+                            elif exterior:
+                                outside.append(len(new))
+                            break
+                        new.append((x, y, z))
+                        source.append(int(quads[n][int(w.argmax())]))
         new = np.array(new).reshape(-1, 3)
         if self.rear_walls and outside:
             # At a return the last street cell can straddle the rear
