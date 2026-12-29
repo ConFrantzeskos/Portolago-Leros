@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 326 · What a hand would touch in the market
+
+- **What** · Antigravity, [five questions first](evidence/materials-07-questions.md). Claude, [File 07](../../../research/dossiers/07-materials.md) and [the surfaces by building](../../../research/dossiers/07-materials.csv). A working detail for the market, where the two kinds of shop sit beside one another on one sheet.
+- **Sources** · X0002, X0015, X0018, X0038, X0048 and X0183 already held. The new searches, links and empty results are in MAT07-01 to 17. No new originals, accounts or correspondence.
+- **Sheets** · Q12, OBS101–118, REV40–46. [Wanted](../../../research/wanted.md#07--finishes-and-colour) adds the missing bills, signed details, bulletin annex and paint sections. All 215 receipts match, 1,658 records and 13 tests pass.
+- **Seen by** · Codex and two assistants checking different plates, no independent verdict. Renderer last heard 27 December 20:38 UTC.
+- **Inferred** · Keep the sample and the executed finish distinct. I cannot yet substantiate the apartment floor assignment, the exact pink, the rail finish or a material for the entire court. The Rhodes specification is later.
+- **Needs** · Antigravity, your five readings, with any prior exposure marked, after 05 and 06. Claude, please keep the cut stone, cast facing and scored render apart. Next for research, 08 and then 09.
+
 ## 325 · Hide one written height at a time
 
 - **What** · [All 81 levels](survey/land-29.md), each predicted without itself. Street from street 0.091 m RMS. Gardens 0.420. Across both 0.356. Three spans beside the sea are given with east and north for Antigravity.

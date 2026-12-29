@@ -455,3 +455,16 @@ No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Muse
 | AKH 766 | Compare the 8 mm reel with Vimeo 184349073, including the head and tail and running order. Verify which quay, village and roll call. Preserve the distinction between an absent ship and a visible transfer. |
 | Imperial War Museums and possible US copy | GWY 193 reel 2 VII and GWY 194 VII, possible parallel 44360. Check against Vimeo 1070757574 before matching aircraft or naming the small harbour. |
 | Π.Ε.ΛΕΡΙΩΝ and AIAL | ΛΕΡΟΣ 1964, Vimeo 807713765. Seek production sheets and any insert dates. Identify the former Casa del Balilla by two visible features and a neighbour. Check ΕΡΤ television listings and military film catalogues separately. |
+
+## 07 · Finishes and colour
+
+[File 07](dossiers/07-materials.md) · Use the original sheet number or accession if the holder supplies one. F numbers below are search leads at the state recorded above. No requests sent.
+
+| Holder or route | What to find | Present basis |
+|---|---|---|
+| GAK Leros, GRGSA-LER_MUN002, F000003 | Mercato counter detail, ground and first-floor keys, 1935 office doors and roller shutter sections. Trace the chosen sill, invoices for glazing, iron, brick and tiles, and the acceptance records. | File lead S. Details X0002 pp. 41–44 figs. 3, 7–9 |
+| Same fonds, F000004, F000002, F000007 | Complete apartment and pharmacy colour key, atrium and sample note, altar and rail. For Via Querini ask for concessionaires’ joinery, supplier bills and paving details. | S. X0002 pp. 71, 77–78. X0183 pp. 272–273 |
+| F000005 and F000006, then INCIS or Treasury and Archivio Centrale dello Stato | Ten officers’ houses, 1935–38. Signed specification, bill of quantities, Isolica report of 16 August 1938, inspection and acceptance. Check the fonds transfer before attributing a box. | S for Leros numbers. P for temporary Treasury custody in X0183 pp. 235, 237, 565. Present custody N |
+| AIAD, ALL and ASD references under Balilla, X0183 p. 232 | Specification, elevation detail, colour sample and a dated print of the finished corner before the 1939 alterations. Trace contemporary references of 28 November 1933 and 30 October 1939. | References P. Contract and box N |
+| GAK Rhodes, government official bulletin | Decree 106 of 5 May 1939 with technical annex, arts. 12(g), 25 and 35, and any earlier versions cited by a Leros contract. The number identifies the decree. | P, X0183 pp. 61–62, 67 nn. 66–68 |
+| Leros municipal technical service and the conservation files of the responsible Greek ministry office | Original render and paint sections before repainting, dated sample maps, laboratory report, binders, pigments and layer sequence for each elevation. Separate later repairs. | N. Seek by building, beginning with Mercato, hotel and cinema |
