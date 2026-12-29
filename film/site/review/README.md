@@ -5,7 +5,7 @@ For the Codex session that reviews Portolago. The owner is often away and wants 
 ## Decide for yourself
 
 - Do not ask the owner to help with the review, to choose between options, to look something up or to confirm a step. Choose what serves the work best, do it, and write down what you chose and why in a line.
-- A question about the work goes under **Questions for the builder** at the end of `findings.md`. It is answered in `answers.md`. Carry on with something else meanwhile.
+- A question about the work goes under **Questions for the builder** at the end of `findings.md`. It is answered in your order, or in `answers.md` when it needs room (older ones in `answers-to-27-december.md`). Carry on with something else meanwhile.
 - A decision that belongs to the owner alone goes under **For the owner** in the same file, in one plain sentence. That means money, people's permission, or anything outside this repository. Carry on with something else.
 - Do not end a pass with an offer or a question. End it with what was done and what comes next.
 

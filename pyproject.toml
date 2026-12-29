@@ -1,0 +1,73 @@
+[project]
+name = "portolago-leros"
+version = "0.1.0"
+description = "Historical study, evidence ledger, and 1938 metric reconstruction of Portolago (Lakki), Leros."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Core verification, photogrammetry, GIS, and mesh-linting without Blender.
+# Works on Python 3.11, 3.12, and 3.13 across Linux, macOS, and Windows.
+analysis = [
+    "numpy>=1.26.4,<2.0; python_version < '3.12'",
+    "numpy>=2.0; python_version >= '3.12'",
+    "scipy>=1.13",
+    "shapely>=2.0.4",
+    "pillow>=10.3",
+    "opencv-python-headless>=4.10,<4.12; python_version < '3.12'",
+    "opencv-python-headless>=4.11; python_version >= '3.12'",
+    "pyproj>=3.6",
+    "trimesh>=4.4",
+]
+
+# Blender 4.5.18 LTS headless environment (strictly Python 3.11 + NumPy 1.26.4 ABI).
+# Matches pipeline/vision/SECOND_MACHINE.md and avoids NumPy 2.x ABI mismatch in bpy 4.5.18.
+vision-bpy = [
+    "bpy==4.5.18",
+    "numpy==1.26.4",
+    "scipy>=1.13,<1.15",
+    "shapely>=2.0.4",
+    "pillow>=10.3",
+    "opencv-python-headless>=4.10,<4.12",
+    "pyproj>=3.6",
+    "trimesh>=4.4",
+]
+
+# Video/clip assembly environment (matches reelenv in SECOND_MACHINE.md).
+reel = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "shapely>=2.0.4",
+    "pillow>=10.3",
+    "opencv-python-headless>=4.11",
+    "imageio-ffmpeg>=0.5",
+    "fonttools>=4.55",
+]
+
+# Optional multi-view Structure-from-Motion / bundle adjustment.
+sfm = [
+    "pycolmap>=3.10",
+]
+
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.8",
+]
+
+# Nothing here is a package to be shipped: `pip install -e ".[analysis,dev]"` only fetches what the tools need.
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["work", "renders", "Frames"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E701", "E702", "E731"]
