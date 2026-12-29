@@ -1,0 +1,39 @@
+id,file,retrieved,bytes,sha256,comparison,related
+E0029,https://www.treccani.it/enciclopedia/isole-italiane-dell-egeo_res-56d09734-8b74-11dc-8e9d-0016357eee51_(Enciclopedia-Italiana)/,2026-12-29,186832,83467172f65ba6837e9fd96c5c1525e26ce3699aa4398663db96bf70a05a67dd,same checksum as evidence desk,
+E0030,https://www.treccani.it/enciclopedia/mario-lago_(Dizionario-Biografico)/,2026-12-29,185576,683f1cad820f36af0c2b657d27a06c8730a65e825fd4e345c0a26d41450cd8dc,same checksum as evidence desk,
+E0031,https://www.treccani.it/enciclopedia/florestano-di-fausto_(Dizionario-Biografico)/,2026-12-29,218903,f3f06fa00fe825eea39edef7312b465602b38d26e7834efc5eac36a77fe8e8cd,same checksum as evidence desk,
+X0193,https://www.aial.gr/il-cimitero-di-portolago/,2026-12-29,241227,e7aca51352c835f8af9e9dea1b5c29d6ab43e591b25d412c5b6e49800a9c5c4d,additional capture,E0028
+X0194,https://im-leka.gr/nea-anakoinoseis/imerida-gia-tin-paideia-sti-lero-27-3-2019/,2026-12-29,207609,ea015e235c0f77abc817f152338c5dca75a03606f66dffc8b03159f36a8d5f85,additional capture,E0033
+X0195,https://doi.org/10.4000/abe.355,2026-12-29,210066,a981aea7b00c65c35cab0f88791a4ffe7be8bd70aa7e0d9be45e15a988db3e66,new,
+X0196,https://ebiblio.istat.it/digibib/Censimenti%20popolazione/censpop1931/IST0005835Volume_V_Colonie_e_possedimenti%2BOCRottimizz.pdf,2026-12-29,17312805,a507cd2d600f1e3b9a223efd3c8bcc330637a91e3cf2ff7b828d9cd5b316fe86,new,
+X0197,https://ebiblio.istat.it/digibib/Censimenti%20popolazione/censpop1936/IST0005817vol5_LibiaIsoleitalianedellEgeoTientsin/IST0005817cp1936_LibiaIsoleitalianedellEgeoTientsin%2BOCRottimizzato.pdf,2026-12-29,18041770,58a78ddb1069f73c19f9cd64be0833be38fd4637b4660987fc5241dbd9479560,new,
+X0198,https://www.aial.gr/wp-content/uploads/2025/11/sr.irene_.oddi_15.11.25-rotated.jpg,2026-12-29,229437,9726a125cc22f36f0e04376e4b0c473fc797247dff7773bf88d6eb2d04062287,new,
+O0135,https://image.isu.pub/140125000209-5ba701a506b8c52fd8569a0c9cd50ea0/jpg/page_12.jpg,2026-12-29,275866,0532cc34eb2c67430b720ec316090948798e3684c74effc9ed6794aa2a5c775b,same checksum as builder,
+O0136,https://image.isu.pub/140125000209-5ba701a506b8c52fd8569a0c9cd50ea0/jpg/page_13.jpg,2026-12-29,261531,f276d84a0045dddc63fb0139f99eaef85ee965cdc34ebf7e2c24295f2cde4932,same checksum as builder,
+O0137,https://image.isu.pub/140125000209-5ba701a506b8c52fd8569a0c9cd50ea0/jpg/page_14.jpg,2026-12-29,217686,871fe6aa7b0d52ec20da4a9f55046421329d82daa292afee578c30f9ab2ec5d0,same checksum as builder,
+E0036,https://image.isu.pub/140125000209-5ba701a506b8c52fd8569a0c9cd50ea0/jpg/page_15.jpg,2026-12-29,252250,61a698e0f2dd31ef369750bd4795afd0c675965f59a556e9dd96975567118b18,same checksum as evidence desk,
+X0199,https://image.isu.pub/140125000209-5ba701a506b8c52fd8569a0c9cd50ea0/jpg/page_16.jpg,2026-12-29,268485,c5dae41f4f3007dd58aa732d3c3bae0feddfc159107c5b0c8bb610266279c43c,new,
+E0037,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_33.jpg,2026-12-29,138246,cb8f5f03a87c6bea6d32c84c237fe4310f303bb2e7a004b7b6fa2b67a97ca5a4,same checksum as evidence desk,
+E0038,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_47.jpg,2026-12-29,209493,aeafd0f9d28cfcbc8a0156a3fe80e00a1e6b6d7c4fa06ac73154fedb57b5e7c7,same checksum as evidence desk,
+X0200,https://www.aial.gr/convegno-80th-battle-of-leros/,2026-12-29,342082,865be4abf5d60f4e30e0b772a28fd285d930e89864af59e3ca425ae4780b99bb,additional capture,E0035
+X0201,https://journals.openedition.org/diacronie/1932,2026-12-29,118026,8a75620d5ea9cdefdea7f4167ab4e411f93893a51d051f55b02d1b3cfbe715d2,new,
+X0202,https://www.rodiaki.gr/index.php/article/273312/tragoydwntas-ta-deina,2026-12-29,114331,3e59241d0cc578f0bdfe83950d86a7b0105b86b1741e5af5267e05df9b6cf6e6,new,
+X0203,https://www.aial.gr/evoluzione-post-bellica-di-leros/,2026-12-29,233839,b3f71caa5a3739e433c54e5f1d77bd20adebd0cf7105ad86c0cb39c80ee77000,additional capture,E0039
+E0040,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_44.jpg,2026-12-29,177856,1555457a2e97fb39b3cd8261bbbba1006c80acc8cab93e6ecf83679dcb770322,same checksum as evidence desk,
+E0041,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_45.jpg,2026-12-29,175182,7b3aded62f2ca847cbef572dccb9bf3ef7cfa617b1e7cd2c1087d807913093eb,same checksum as evidence desk,
+O0267,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_38.jpg,2026-12-29,167567,59ece338b2a749997f968969865c2cc4f74c50154cb8ea9d8d615839de6aa89b,same checksum as builder,
+O0268,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_39.jpg,2026-12-29,182287,979e1971905ac776367ff5d78f208271fcf7ca84af7d530ce278e94177d83994,same checksum as builder,
+E0042,https://image.isu.pub/190119185918-e0eab08c16bd5bda1c4266c4f4c679aa/jpg/page_49.jpg,2026-12-29,179391,6c1edca0453d6e801afd6843f8182ba1d42f91290db7b867da899bdd435414e4,same checksum as evidence desk,
+E0043,https://koispe.gr/i-istoria-toy-kthl/,2026-12-29,85692,7fd44a7623eeec97538b2852c33c249154d476a1c6956d970b2d95046e25e2a6,same checksum as evidence desk,
+E0044,https://aei.pitt.edu/12645/1/12645.pdf,2026-12-29,16403470,0efd87ced79259cb0b4ebdcd9b1eea843dc5953a8c13cbc023763e75f5057b2d,same checksum as evidence desk,
+X0204,https://www.aial.gr/evoluzione-post-bellica-di-leros/,2026-12-29,232917,837c674200fb631ca9ab755f0fc903aa1846e549f7b73202057cde8f4f7fc89a,additional capture,E0039
+X0205,https://lerosisland.gr/2-%CE%BC%CE%AC%CF%81%CF%84%CE%B7-1949-%CE%BF%CE%B9-%CE%B2%CE%B1%CF%83%CE%B9%CE%BB%CE%B9%CE%BA%CE%AD%CF%82-%CF%84%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AD%CF%82-%CF%83%CF%87%CE%BF%CE%BB%CE%AD%CF%82-%CE%BB/,2026-12-29,123149,75fb3d4ab6bf8db5d330d04b02bace3ab440a078c7e0faa82715a6cdd707d58b,new,
+X0206,https://koispe.gr/_astro/goutidis1.vmRDBKkA_jzab3.webp,2026-12-29,13328,6f073709a7ad660f4b849ac11b7af8f263e2d11219b6b967672fc601a3ae525b,new,
+O0316,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_2.jpg,2026-12-29,303550,79b5e2680438e6a9696f343d832ba80fc11152ad19a14ed346edd733ae43d3b3,same checksum as builder,
+O0317,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_3.jpg,2026-12-29,340239,c407540939732883eb631529103dc306e7b9690a9f19dba7e215cbea23e37a39,same checksum as builder,
+O0319,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_5.jpg,2026-12-29,323331,fe3be3cef7f803ebb81ce30abda2cf28f1a1d05e345576837594d24dcccf124b,same checksum as builder,
+O0320,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_6.jpg,2026-12-29,359323,b5d20f859c7fa1d95e795c3efe747357c56b30cf8d17be94a83bdfcd53730c32,same checksum as builder,
+O0321,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_7.jpg,2026-12-29,346624,9661732af6f6dc49d80fd15b5e663e8d27de38656f1c44ae57793cf2f447f3e4,same checksum as builder,
+O0322,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_8.jpg,2026-12-29,280518,c4147145ba3db0186b92a73c4553193cf196546bf56a5c6c57b026f2a04c9e3a,same checksum as builder,
+O0335,https://image.isu.pub/210729212045-ea70b879cb07c83c81364b6e8cf70035/jpg/page_21.jpg,2026-12-29,161402,4766cb746ff458a268c6971936675e26cbdcbfefb401235a0ab5462e8282859b,same checksum as builder,
+X0207,https://www.in.gr/2025/06/17/life/culture-live/leros-sxedio-gia-anadeiksi-tis-politistikis-kai-arxitektonikis-fysiognomias-tou-nisiou/,2026-12-29,449472,0fb6ddcc712cf9ba0e4c77c6ca891e07d09722b08d7186f71771e2d502ba5a67,additional capture,E0046
