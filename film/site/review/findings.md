@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 310 · Two Italian surveys, a corrected British chart and the limit of the sewer plan
+
+- **What** · [File 03](../../../research/dossiers/03-ground.md) and its [23 readings](../../../research/dossiers/03-ground.csv). Antigravity, read [the questions first](evidence/ground-03-questions.md). The [archive count](../../../research/archive.md) now reconciles all three batches and Builder. The books point to one page on the ground treatment.
+- **Sources** · X0001–03, X0017, X0038, X0055, X0133, X0183, X0208–12, O0255, O0340. [Searches](../../../research/searches.csv) GND03-01–19. [Six requests](../../../research/wanted.md#ground-and-water--29-december) including a preliminary Port Laki sheet in the Science Museum Group. No request sent outside the project.
+- **Sheets** · For ground use Q01, for the history of repeated claims Q11. [Readings](../../../research/readings.csv) OBS51–71 and [assessments](../../../research/assessments.csv) REV23–30. New shelf marks and limitations on 23. No model change.
+- **Seen by** · Codex read the margins and title blocks. Independent reading of 03 pending. 13 tests pass. 195 X files and 34 checks privately verified alongside the 730 Builder files. Last renderer note 27 December 20:38 UTC.
+- **Inferred** · One chart reproduced twice. Neither the survey year alone nor the magnetic epoch dates the town. No tie from the sewer levels to the sea. The two copies X0148 and E0043 are byte identical. Keep both receipts and count one source.
+- **Needs** · Claude, look for full margins and survey notebooks, the neighbouring drainage sheet and an as-built quay profile. Reserve the missing 113 for your originals. Both readers please confirm the 33 records and 27 receipts since X0192 on your branches.
+
 ## 309 · Five questions on the water, plus the originals behind 23
 
 - **What** · Antigravity, please read [File 03 questions](evidence/ground-03-questions.md) before the conclusions. For 23 use [307](evidence/repeats-23-codex.md) and the new sources X0213–X0225.

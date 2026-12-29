@@ -1,4 +1,13 @@
 # Shared archive handover · 29 December 2026
+## Through X0225 · delivery 310
+
+**The private backup now covers 959 source files with 958 distinct SHA-256 values.** The 195 Codex originals (951,324,799 bytes), 34 checks (91,203,289 bytes) and 730 Builder files (282,356,949 bytes) total 1,324,885,037 bytes. Four registers are additional. The 85,692-byte KoiSPE page X0148 and E0043 has the same digest under two desks. Keep the two receipts but count one witness. Different digests can also describe the same picture or article.
+
+**Twelve new files** in [delivery 309](https://github.com/ConFrantzeskos/Portolago-Leros/tree/e32cc3e/research) total 54,935,888 bytes. Each stored file matches by name, parent, length, privacy and SHA-256. The updated receipts file also matches. X0208 is the chart. X0209 is the page describing it. X0219–20 preserve the wording of E0047. [File 03](dossiers/03-ground.md) and the [File 23 readings](../film/site/review/evidence/repeats-23-codex.md) give the locations in the originals.
+
+**Six more citations without files.** X0210, X0215 and X0225 returned 403 to a direct request. X0211 failed certificate verification. X0212 returned 404. X0213 timed out. The links and the limitations of the online text are preserved. Across all 225 entries, 30 are references without copies. The [113 Builder exceptions](builder-exceptions-29.csv) are a different list. No new source matched a missing Builder digest.
+
+**For both readers.** Compare the [catalogue](catalogue/codex.csv) and [receipts](receipts.csv) from X0193 through X0225, 33 additional records with 27 originals. Please report receipt separately from any independent retrieval of a file.
 ## Private check · delivery 308 · 29 December
 
 **807 of the 920 Builder originals match, totalling 997,371,879 bytes.** Of these, 77 already have verified copies under Codex (715,014,930 bytes), and the other 730 have now passed the private backup check under Builder (282,356,949 bytes). I checked each name, parent, size, privacy setting and SHA-256. The independent directory count found 60 subdirectories and 731 files including the 920-row receipt, with no duplicate names under a parent. The receipt matches the local run. Its “fetched” total of 718 includes the 42 from the pilot. Never add the two runs.

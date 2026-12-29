@@ -418,3 +418,16 @@ Pitsinos 2015 on the cinema (text read; page images held). ISIS, Leros, 1940 (wi
 | et-fek-greece.el | Three gazettes | The listings of 1995, 1997 and 2020 |
 
 No letter exists for: the US National Archives, NCAP, Kew, the Imperial War Museums, the Bundesarchiv, Warsaw, the Italian army office, the foreign ministry archive, SAIA, INCIS or the Demanio, AIAL, the Greek Ministry of Culture or the Hellenic Navy.
+
+## Ground and water · 29 December
+
+[File 03](dossiers/03-ground.md) · The earlier entries for charts 713, ADM 344/757, GRGSA-LER_MUN002 and the two Foreign Ministry inventories stay open. None supplies a construction level on the town quay yet.
+
+| Where to look | Exact item or lead | What would settle it | Sure |
+|---|---|---|---|
+| [Science Museum Group](https://collection.sciencemuseumgroup.org.uk/objects/co55541/preliminary-chart-port-laki) | X0210, *Preliminary chart - Port Laki*, 1929-436, co55541, Admiralty Hydrographic Department | Complete margins and survey credit. Check against Edgell, HMS Endeavour, 1916. The record alone gives no connection. | C |
+| UK Hydrographic Office, historical holdings | Fair sheet, survey book and subsequent corrections for the 1916 survey of Ormos Lakki by J. A. Edgell, under later Admiralty 1669 | Separate pre-works shore from the corrections recorded on X0208. Seek an edition printed before 1933. Original survey reference still needed. | N |
+| General State Archives, Rhodes and Istituto Idrografico, Genoa | Porto Lago, R. Vedetta Dante de Lutti, 1924, printed August 1925, sheet **372**. In X0133 p. 16 the local marking reads provisionally Disegno serie XIII with 10 and 14 around the slash. X0017 fig. 3 credits Rhodes. Also seek the January 1916 provisional Porto Laki sheet of the 1912 survey. | Whole numbered margins, tidal benchmark, original field sheets and later changes. Keep the later island chart 713 separate. | P |
+| Leros archive, GRGSA-LER_MUN002 | F000001 SF0003 (521562) for the parcels of Lakki, Temenia and Merikia. F000005, compare INCIS *Gruppo Case Ufficiali, Recinzione e Fognatura* Tav. 28, X0183 p. 234. | Identify well symbols against the key. Follow the Ø0.50 sewer beyond the second junction on a longitudinal section or adjoining sheet. Last two requests are search targets, unverified contents. | S |
+| ASDMAE, AP 1931–45, Dodecaneso | Busta 7, f. 3, pos. 1.f.4, compare X0033 and X0183 p. 267 sources. Check dispatches of 16 November 1932 and 15 July 1933, enclosures, revised plan of 20 January 1934. | Seek the banchina litoranea first lot, aqueduct estimate and any capitolato, stato finale, section or collaudo with benchmark and completed lengths. The text names the file, not a surviving final account. | P |
+| M. Isichos, *Το Πανόραμα της Λέρου*, 1989 | pp. 143 and 146 with adjacent plates. X0001 p. 71 notes 28–29 and X0002 p. 24 n. 19. | Which buildings, which areas of standing water, and whose work or observation underlies the page? Check the chapel caption against the photograph. | P |
