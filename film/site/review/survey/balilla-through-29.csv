@@ -1,0 +1,117 @@
+stage,view,x,y,object,collection,material,distance,E,N,height
+original town,I,217,252,Lost • Balilla walls,,Balilla cream,30.801,2875.4209,-3890.91479,4.60785
+original town,I,225,252,Lost • Balilla walls,,Balilla white,29.459,2874.55811,-3889.86914,4.56296
+original town,I,233,252,Lost • Balilla walls,,Balilla white,29.112,2874.21729,-3889.66895,4.55355
+original town,I,241,252,Lost • Balilla walls,,Balilla white,28.861,2873.92798,-3889.54834,4.54748
+original town,I,249,252,Lost • Balilla walls,,Balilla white,28.665,2873.66797,-3889.47241,4.54331
+original town,I,217,273,Lost • Balilla walls,,Balilla cream,30.786,2875.41235,-3890.9187,4.0815
+original town,I,225,273,Lost • Balilla walls,,Balilla white,29.426,2874.54053,-3889.85742,4.0588
+original town,I,233,273,Lost • Balilla walls,,Balilla white,29.085,2874.20312,-3889.66187,4.05503
+original town,I,241,273,Lost • Balilla walls,,Balilla white,28.837,2873.91577,-3889.54395,4.05297
+original town,I,249,273,Lost • Balilla walls,,Balilla white,28.643,2873.65698,-3889.46973,4.05184
+original town,I,217,288,Lost • Balilla walls,,Balilla cream,30.78,2875.40601,-3890.92163,3.70608
+original town,I,225,288,Lost • Balilla walls,,Balilla white,29.407,2874.52808,-3889.84888,3.69958
+original town,I,233,288,Lost • Balilla walls,,Balilla white,29.071,2874.19287,-3889.65674,3.69973
+original town,I,241,288,Lost • Balilla walls,,Balilla white,28.826,2873.90723,-3889.54102,3.70044
+original town,I,249,288,Lost • Balilla walls,,Balilla white,28.633,2873.64917,-3889.46777,3.70146
+original town,I,217,309,Lost • Balilla walls,,Balilla white,29.96,2874.97021,-3890.22559,3.18993
+original town,I,225,309,Lost • Balilla walls,,Balilla white,29.389,2874.51074,-3889.83716,3.19794
+original town,I,233,309,Lost • Balilla walls,,Balilla white,29.059,2874.17896,-3889.65015,3.20339
+original town,I,241,309,Lost • Balilla walls,,Balilla white,28.817,2873.89502,-3889.53687,3.20789
+original town,I,249,309,Lost • Balilla walls,,Balilla white,28.627,2873.63843,-3889.46558,3.21184
+closed test alone,I,217,252,Lost • Balilla walls,,Balilla interior,39.68,2880.05103,-3898.48462,4.92525
+closed test alone,I,225,252,Lost • Balilla walls,,Balilla interior,39.946,2879.96899,-3898.84546,4.93896
+closed test alone,I,233,252,Lost • Balilla walls,,Balilla interior,40.218,2879.88574,-3899.21167,4.95289
+closed test alone,I,241,252,Lost • Balilla walls,,Balilla interior,40.496,2879.80127,-3899.5835,4.96702
+closed test alone,I,249,252,Lost • Balilla walls,,Balilla interior,40.78,2879.71558,-3899.96118,4.98137
+closed test alone,I,217,273,Lost • Balilla walls,,Balilla interior,39.674,2880.04712,-3898.50171,4.24742
+closed test alone,I,225,273,Lost • Balilla walls,,Balilla interior,39.94,2879.96509,-3898.8623,4.25603
+closed test alone,I,233,273,Lost • Balilla walls,,Balilla interior,40.212,2879.88208,-3899.22852,4.26477
+closed test alone,I,241,273,Lost • Balilla joinery,,Balilla doors,40.63,2879.86841,-3899.72168,4.2763
+closed test alone,I,249,273,Lost • Balilla walls,,Balilla interior,40.773,2879.71167,-3899.97778,4.28265
+closed test alone,I,217,288,Lost • Balilla walls,,Balilla interior,39.677,2880.04443,-3898.51367,3.76367
+closed test alone,I,225,288,Lost • Balilla walls,,Balilla interior,39.943,2879.9624,-3898.87451,3.76864
+closed test alone,I,233,288,Lost • Balilla glazing,,Glass,40.386,2879.9668,-3899.38818,3.77482
+closed test alone,I,241,288,Lost • Balilla joinery,,Balilla doors,40.633,2879.86572,-3899.73364,3.77974
+closed test alone,I,249,288,Lost • Balilla joinery,,Balilla doors,40.917,2879.77954,-3900.1123,3.78496
+closed test alone,I,217,309,Lost • Balilla walls,,Balilla interior,39.691,2880.04053,-3898.53076,3.087
+closed test alone,I,225,309,Lost • Balilla walls,,Balilla interior,39.957,2879.9585,-3898.89136,3.08688
+closed test alone,I,233,309,Lost • Balilla glazing,,Glass,40.4,2879.96289,-3899.40503,3.08496
+closed test alone,I,241,309,Lost • Balilla glazing,,Glass,40.679,2879.87817,-3899.77832,3.08483
+closed test alone,I,249,309,Lost • Balilla joinery,,Balilla doors,40.931,2879.77588,-3900.12915,3.08504
+open test alone,I,217,252,,,,,,,
+open test alone,I,225,252,,,,,,,
+open test alone,I,233,252,,,,,,,
+open test alone,I,241,252,,,,,,,
+open test alone,I,249,252,,,,,,,
+open test alone,I,217,273,,,,,,,
+open test alone,I,225,273,,,,,,,
+open test alone,I,233,273,,,,,,,
+open test alone,I,241,273,,,,,,,
+open test alone,I,249,273,,,,,,,
+open test alone,I,217,288,,,,,,,
+open test alone,I,225,288,,,,,,,
+open test alone,I,233,288,,,,,,,
+open test alone,I,241,288,,,,,,,
+open test alone,I,249,288,,,,,,,
+open test alone,I,217,309,,,,,,,
+open test alone,I,225,309,,,,,,,
+open test alone,I,233,309,,,,,,,
+open test alone,I,241,309,,,,,,,
+open test alone,I,249,309,,,,,,,
+open test in town,I,217,252,Walls,18 as designed • school,Wall white,119.058,2921.44312,-3966.15698,7.76271
+open test in town,I,225,252,Walls,18 as designed • school,Wall white,118.274,2920.38037,-3965.88477,7.74712
+open test in town,I,233,252,Walls,18 as designed • school,Wall white,117.683,2919.42163,-3965.77002,7.73815
+open test in town,I,241,252,Walls,18 as designed • school,Wall white,118.155,2919.00244,-3966.56396,7.76723
+open test in town,I,249,252,Walls,18 as designed • school,Wall white,117.45,2917.98657,-3966.33813,7.75365
+open test in town,I,217,273,Walls,18 as designed • school,Wall white,118.266,2921.02734,-3965.54688,5.71446
+open test in town,I,225,273,Walls,18 as designed • school,Wall white,118.183,2920.3313,-3965.87231,5.72369
+open test in town,I,233,273,Walls,18 as designed • school,Wall white,117.663,2919.40942,-3965.81763,5.7246
+open test in town,I,241,273,Walls,18 as designed • school,Wall white,118.066,2918.95557,-3966.552,5.7428
+open test in town,I,249,273,Walls,18 as designed • school,Wall white,117.371,2917.94604,-3966.33472,5.74012
+open test in town,I,217,288,Walls,18 as designed • school,Wall white,118.273,2921.01831,-3965.58179,4.27243
+open test in town,I,225,288,Joinery,18 as designed • school,Pale joinery,118.313,2920.38623,-3966.0127,4.28231
+open test in town,I,233,288,Walls,18 as designed • school,Wall white,117.669,2919.40088,-3965.85156,4.28763
+open test in town,I,241,288,Walls,18 as designed • school,Wall white,118.023,2918.92212,-3966.54346,4.29953
+open test in town,I,249,288,Walls,18 as designed • school,Wall white,117.337,2917.91748,-3966.33301,4.3044
+open test in town,I,217,309,Walls,18 as designed • school,Wall white,118.312,2921.00586,-3965.63062,2.25538
+open test in town,I,225,309,Walls,18 as designed • school,Wall white,118.107,2920.24731,-3965.85059,2.2655
+open test in town,I,233,309,Walls,18 as designed • school,Wall white,117.708,2919.38867,-3965.89917,2.27768
+open test in town,I,241,309,Walls,18 as designed • school,Wall white,117.993,2918.87549,-3966.53149,2.28277
+open test in town,I,249,309,Walls,18 as designed • school,Wall white,117.319,2917.87769,-3966.33105,2.29786
+open test in town,B,1030,1218,Customs walls,23 as designed • customs,Customs white,56.164,2869.38599,-3927.90723,8.29202
+open test in town,B,1040,1218,Customs walls,23 as designed • customs,Customs white,55.896,2868.67944,-3927.7395,8.26804
+open test in town,B,1050,1218,Customs walls,23 as designed • customs,Customs white,55.639,2867.98242,-3927.57422,8.24438
+open test in town,B,1060,1218,Customs walls,23 as designed • customs,Customs white,55.394,2867.29419,-3927.41089,8.22103
+open test in town,B,1070,1218,Customs walls,23 as designed • customs,Customs white,55.16,2866.61523,-3927.24976,8.19799
+open test in town,B,1080,1218,Customs walls,23 as designed • customs,Customs white,54.937,2865.94482,-3927.09058,8.17524
+open test in town,B,1090,1218,Customs walls,23 as designed • customs,Customs white,54.724,2865.2832,-3926.93359,8.15278
+open test in town,B,1100,1218,Customs walls,23 as designed • customs,Customs white,54.961,2864.65845,-3927.21509,8.16756
+open test in town,B,1110,1218,Customs walls,23 as designed • customs,Customs white,57.135,2864.13599,-3929.41748,8.34463
+open test in town,B,1120,1218,Customs walls,23 as designed • customs,Customs white,59.483,2863.57349,-3931.7876,8.53516
+open test in town,B,1130,1218,Customs walls,23 as designed • customs,Customs white,62.025,2862.96655,-3934.34497,8.74076
+open test in town,B,1140,1218,,,,,,,
+open test in town,B,1030,1258,Customs walls,23 as designed • customs,Customs white,56.002,2869.39478,-3927.90942,5.55186
+open test in town,B,1040,1258,Customs walls,23 as designed • customs,Customs white,55.736,2868.69116,-3927.74243,5.54611
+open test in town,B,1050,1258,Customs walls,23 as designed • customs,Customs white,55.482,2867.99707,-3927.57764,5.54043
+open test in town,B,1060,1258,Customs walls,23 as designed • customs,Customs white,55.238,2867.31201,-3927.41504,5.53483
+open test in town,B,1070,1258,Customs walls,23 as designed • customs,Customs white,55.006,2866.63574,-3927.25464,5.5293
+open test in town,B,1080,1258,Customs walls,23 as designed • customs,Customs white,54.785,2865.96826,-3927.09619,5.52385
+open test in town,B,1090,1258,Customs walls,23 as designed • customs,Customs white,54.574,2865.30933,-3926.9397,5.51846
+open test in town,B,1100,1258,Customs walls,23 as designed • customs,Customs white,54.708,2864.68115,-3927.12012,5.52532
+open test in town,B,1110,1258,Customs walls,23 as designed • customs,Customs white,56.86,2864.1626,-3929.30518,5.60509
+open test in town,B,1120,1258,Customs walls,23 as designed • customs,Customs white,59.181,2863.60498,-3931.65503,5.69088
+open test in town,B,1130,1258,Customs walls,23 as designed • customs,Customs white,61.693,2863.00342,-3934.18945,5.78341
+open test in town,B,1140,1258,Customs strings and copings,23 as designed • customs,Customs string courses,64.15,2862.34741,-3936.66187,5.87371
+open test in town,B,1030,1285,Customs brick fields,23 as designed • customs,Customs brick,55.955,2869.39844,-3927.89746,3.71633
+open test in town,B,1040,1285,Customs brick fields,23 as designed • customs,Customs brick,55.691,2868.69751,-3927.73193,3.7227
+open test in town,B,1050,1285,Customs brick fields,23 as designed • customs,Customs brick,55.435,2868.00513,-3927.56519,3.72897
+open test in town,B,1060,1285,Customs brick fields,23 as designed • customs,Customs brick,55.194,2867.32251,-3927.40479,3.73518
+open test in town,B,1070,1285,Customs brick fields,23 as designed • customs,Customs brick,54.962,2866.64844,-3927.24438,3.74129
+open test in town,B,1080,1285,Customs brick fields,23 as designed • customs,Customs brick,54.744,2865.98315,-3927.08911,3.74734
+open test in town,B,1090,1285,Customs brick fields,23 as designed • customs,Customs brick,54.53,2865.32593,-3926.93042,3.7533
+open test in town,B,1100,1285,Customs walls,23 as designed • customs,Customs white,54.611,2864.69604,-3927.05688,3.76031
+open test in town,B,1110,1285,Customs joinery,23 as designed • customs,Customs joinery,57.329,2864.2124,-3929.80981,3.77818
+open test in town,B,1120,1285,Customs joinery,23 as designed • customs,Customs joinery,59.55,2863.64746,-3932.06079,3.79452
+open test in town,B,1130,1285,Customs walls,23 as designed • customs,Customs white,61.55,2863.02808,-3934.08569,3.81035
+open test in town,B,1140,1285,Customs walls,23 as designed • customs,Customs white,64.256,2862.38159,-3936.80957,3.82974
