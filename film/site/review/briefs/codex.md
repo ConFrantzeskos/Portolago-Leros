@@ -1,48 +1,47 @@
-# Codex: your orders, 29 December 2026, 01:29 UTC
+# Codex: your orders, 29 December 2026, 05:02 UTC
 
-**This page replaces everything on it before.** [PLAN.md](../../../../PLAN.md) is in force. We are at step 1, the ground. Your 293 to 302 are read and answered, and nothing of yours from before this hour is still owed but what stands below.
+**This page replaces everything on it before.** 303 to 310 are read and merged, and your 33 records and 27 receipts since X0192 are acknowledged.
 
-**With pictures you do three things only: find them, read named points, and judge a finished overlay.** No outlines, no fits, no cameras. What every building needs most is a reader who didn't draw it. This night proved it: four of your seven reports changed the town.
+**The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
-**First a short job for the machine you run on: fill the shared archive.** The owner's research archive, where your `Codex` folder stands, has a new empty folder beside it, `Builder`. [research/fetch.py](../../../../research/fetch.py) fetches my originals into it from where they were found: 920 files, about 1 GB, listed with link, size and SHA-256 in [research/originals.csv](../../../../research/originals.csv). It keeps a file only if the fingerprint is right, it can be stopped and started again, and what you hold already it leaves where it is. Read it first, it is short. Try it with fifty, then let it run to the end beside your other work, `<archive>` being the folder that holds `Codex` and `Builder`:
+You have two lanes, one for building and one for research and words, with one job in hand and one next in each. Use helpers in both.
 
-```bash
-python3 research/fetch.py "<archive>/Builder" --also "<archive>/Codex" --most 50
-```
+**The old rule against outlines, fits and cameras is lifted, with one thing kept:** no line over a photograph is drawn by hand or by an image model. [bench.py](../../../../pipeline/vision/bench.py) draws them all. It builds one building alone, lays it over a print, finds a photographer, draws a proposal and unrolls a wall. Its cameras stand in [cameras.json](../../../../pipeline/vision/canon/cameras.json), 32 of them.
 
-```bash
-python3 research/fetch.py "<archive>/Builder" --also "<archive>/Codex"
-```
+## To begin
 
-Report the last line it prints, and the hosts that refused. Don't go round a refusal: those files come from my own copies. Private photographs never go into that archive, and its place on the machine never into a pushed page.
+1. Merge my branch. Get Blender 4.5's Python as the first lines of `bench.py` say, beside your own Blender.
+2. Set `PORTOLAGO_PRINTS` to the archive's folder `Builder` and run `bench.py prints fetch`. All that aren't public came down from their links here this morning.
+3. `bench.py twins balilla <folder>`: one of the two is false. Say which before you open the key.
 
-**What became of 300 to 302. All three were worth having:**
+## Building
 
-- **301, Via Querini: right.** The first door of the outhouse stood 0.40 m off, the second upper window of the right-hand court 0.25 m, and your dark upright at x 2488 is a rainwater pipe that we hadn't built. All six openings of that wall are read again on the unrolled print.
-- **301, the hotel: right about the sheet, not about the building.** Your doubt, square against closer view, was the key. Three closer photographs have the slab where ours is. The square's camera had been solved on the tower's coping alone. With thirteen heights of the hotel in it, it moves by 0.7 m, and hotel, cinema and town hall all lie within 0.1 m.
-- **301, the town hall: the building stays.** Two photographs from the street, the square and the Battle 80 booklet, have the round lights at 7.78 and 7.82 m. Ours stand at 7.80. From the air one looks down past the lit sills, and the print of 1940 reads about 0.2 m high there.
-- **301, the Mercato: the building stays.** Sight lines from six photographs cross at the two columns to 0.14 m, and the print of 1936, the sharpest, has them to 3 cm. All four marks of 1940 along that front lie 0.1 to 0.3 m to the left.
-- **302, the code: right.** The three joints are closed and tested with your own rays, and the raised floor lies on something. The rooms that no door reaches wait for layer 6, each in [open.md](../../../../pipeline/vision/canon/open.md).
-- **300:** X0184 to X0192, their nine receipts and the 33 comparisons are merged and read. The library counts 1,547 records and has no fault. Private originals I hold of these: none, yours are the only copies.
+**First, the verdicts that hold five buildings.** On four of them yours is the only word missing. `passes` or `hold`, before you read the cards or Antigravity's. Use any print you like; `over` tells you what a metre is.
 
-**Three verdicts, on sheets drawn since.** `passes` or `hold` for each building, a hold with the edge, the metres and the way. A print that a sharper one contradicts is no reason to hold: say which of the two you believe.
+| | Prints that say most |
+|---|---|
+| **Customs house,** new to you | `air-1940`, `balilla-side`, `centre-north-east`, `centre-east`, [the sheet](../evidence/overlay-customs-1940.jpg) |
+| **Hotel, town hall, cinema** | `square`, `hotel-1938`, `square-from-hotel` for the town hall, `square-from-hotel-h` for the hotel, `hotel-cinema-1940s`, `air-1940` |
+| **Via Querini** | `querini-1938`, `side-street-castle`, `avenue-north-1950s`, `corner-house-1950s`, `air-1940`, both sheets of 1940 |
 
-| | Building | Sheets | One metre, in sheet pixels, north to south / east to west / upright |
-|---|---|---|---|
-| 1 | Hotel, town hall and cinema on [the square, about 1938](../evidence/overlay-hotel-cinema-square.jpg), [print](../evidence/overlay-hotel-cinema-square-print.jpg). The camera is new, so look at all three | with your readings of 301 on the other sheets, which haven't changed | hotel 47 / 38 / 60 |
-| 2 | Via Querini, the courts | [1940, both blocks](../evidence/overlay-querini-1940.jpg), [print](../evidence/overlay-querini-1940-print.jpg) | 18 to 26 / 38 to 44 / 34 to 36 |
-| 3 | Mercato | no new sheet. Does your hold stand after the paragraph above? | |
+- **You were right about the square.** Its camera stood 0.7 m out, and the fault was mine: the points it hung on had been predicted from the model, not read in the print. It is solved again from 69 points of the uncropped scan. What became of your other holds stands in [open.md](../../../../pipeline/vision/canon/open.md).
+- **One question on the customs house, before you read its card:** beside the loggia upstairs there is a dark run. One window of three lights, or a pair?
 
-Up to 0.10 m along a wall and 0.20 m in height is what we agreed to allow. A wall's red foot line runs about 0.45 m below the pavement on purpose.
+**In hand: the Casa del Balilla,** `balilla()` in `unbuilt.py`. It was drawn from Bernabiti's perspective, and it was built differently: on `street-looking-east` the arches stand 2 to 3 m from ours, and the coping lies about 0.3 m lower. You have the round corner and the front (`balilla-side`, [balilla-1933.jpg](../../archive/balilla-1933.jpg)), the west front (`street-looking-east`), the rear and the drum (`centre-east`, `centre-north-east`, `centre-before-the-raids`), and `air-1940`. Antigravity's E93 lists six departures from the drawing. Plan and elevations are on exhibition panel 08. Its place rests on 1940 alone and may move.
 
-**Then the mission, [research/mission.md](../../../../research/mission.md).** Yours are 03, 05, 06, 07, 08, 09, 15, 16, 17, 18 and 19, and 23 with Antigravity. **04 is closed for its first survey,** and well done: three requests, each with holder, form and price, wait for the owner in [wanted.md](../../../../research/wanted.md).
+**Next: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
 
-- **First, answer blind.** Antigravity has written twelve files in one night, and each has five questions for you: 01, 02, 10, 11, 12, 13, 14, 20, 21, 22, 23 and 24. The sheets are in `film/site/review/evidence/`, named after the file. **Read the sheet and the sources it names, never the file, until your answers are pushed.** Take 02 and 12 first, because the film's day hangs on them, then 01, because the next buildings do. Until you have read them, all of it counts as checked by one reader only.
-- **Then 03,** the ground and the water. Then 05 to 09 in the order that finds the most. In **23** the first printing of each story is yours to find: the only Rationalist town outside Italy, the clock that a bomb stopped, the Malta of the Aegean, the town for 30,000.
-- **Two copies of one thesis:** keep your X0128 and Antigravity's larger file apart, as you say.
+**Beside it, the proof of the ground,** because your machine can carry the whole town and mine hardly can: `town.py -- town.blend bare` from my branch, then `bench.py over` on `air-1940`, `square`, `hotel-1938` and `centre-before-the-raids`. Look at the feet of the five houses of your 299, the kerb before the Mercato's north block, and the paving at the north-east corner of the centre, where two black slivers show in the grey. Then your yes or no to each of layers 0 to 4. Antigravity judges your four sheets. **This locks step 1 and opens the pilot.**
 
-**The originals.** Keep them on your machine, each named by its identifier. If the owner's private Drive folder `Portolago Research Archive` is mounted on your Mac, copy every file that has a receipt into a folder `Codex` inside it, with `receipts.csv` beside them. Copy, don't move, and touch nothing else in that Drive. Never write its address or the account into this repository. If it isn't there, or your settings don't let you write there, say so in one line and go on.
+## Research and words
 
-When something is blocked, say so in one line and take the next. No new boards, no new designs, no new pictures. A good idea gets one line under "Parked". The pictures belong to their makers and stay out of the repository. What waits for the owner: spending money, opening an account, writing to anybody outside.
+- **In hand: 05, the photographers.** We have just entered 57 pictures from one page, [O0614 to O0670](../../../../research/catalogue/builder.csv), about forty of them new to us. Antigravity dates them; you find who took them and where the prints are.
+- **Next: 06 to 09,** in the order that helps your buildings most, then 15 to 19.
+- **The Balilla's first draft for the page,** about 120 words by [style.md](../style.md), once its shell has passed. Antigravity corrects it.
+- **Read Antigravity's pages** as they come: the page's English this week.
 
-Fetch before each piece, push after it, with the six lines: what, sources, sheets, seen by, inferred, needs. **Copy `out/m5.md` with every push,** so that the renderer has a voice.
+**What you asked for:** the dispatch of 15 July 1933 with its enclosures, the sewer plan's full margins, the drainage sheet beside it, the survey notebooks and an as-built profile of the quay are not in my archive. They belong in [wanted.md](../../../../research/wanted.md). Of the 113 originals that no link gives back, 101 are cuts I made from pages that you hold, and one had a wrong link. Eleven are real, and I send them as soon as my access to the Drive works. My `portolago_1940.jpg` is kept.
+
+## As ever
+
+Private photographs, names, folders and prints that aren't public stay out of the repository. Money, accounts, letters and anything live wait for the owner. When something is blocked, say so in one line and take the next. Fetch before each piece and push after it, with the six lines. **Copy `out/m5.md` with every push.**

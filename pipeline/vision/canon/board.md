@@ -6,7 +6,7 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 
 | Name | Building | State | In `places.toml` | Place | Shell | Rooms | Light | Photographs | Words | Walk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **market** | Mercato | built | `market` | | | | | | | |
+| **market** | Mercato | built | `market` | | 29 Dec: Antigravity (E114), Codex (306) | | | | | |
 | **cinema** | Cinema-theatre | built | `cinema` | | | | | | | |
 | **hotel** | Albergo Roma | built | `hotel` | | | | | | | |
 | **town-hall** | Town hall | built; its south wing lost | `townhall` | | | | | | | |
