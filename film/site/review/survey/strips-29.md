@@ -16,6 +16,16 @@ The whole bare town with both changes, built here: 2,218 objects. Eleven grey vi
 
 **Seen by** the builder alone. The cuts and the views come from one model, so they are one witness: they show what is built, not what was there in 1938.
 
+# The third look · 29 December, 13:46 UTC, on the town with 349
+
+**The earth behind the villas passes.** The whole bare town built here once more, 2,218 objects, and only these walls looked at: seven grey views, three of them from Codex's own standpoints. [Four of the views](strips-29c.jpg)
+
+- **The rear walls stand clear** at all four villas. Along the open stretches, 0.2 to 1.5 m outside the wall, the earth lies 0.28 m below to 0.06 m above the measured ground, and 3 m out within 0.1 m. The limit of the layer is 0.3 m. Near a side street it rises to the pavement, as it should.
+- **B's south stair** stands on its terrace, both low walls with it.
+- **The written levels** come out as in Codex's table: 26 of 26 in the streets, 27 of 80 misses in the gardens. Twenty of those are the flats, four the villa marks that Codex explains one by one, three the plan of 1934.
+
+**Two small things are left, and neither holds the layer.** Along the walls of A, B and A1 the earth runs in teeth up to 0.24 m high within a metre of the wall, because the cut takes the measured ground and the next point of the grid lies lower. And B's bank ends beside the last pier in an upright face of earth 0.3 to 0.4 m high, which would not stand by itself. Codex eases both with his next change to the ground. No close view of these banks before that.
+
 # The second look · 29 December, 09:30 UTC, on the town with 336 to 339
 
 The whole bare town again, built here: 2,218 objects, 21 grey views, the same nine cuts, Codex's own five tests run on this build, and one new test. [Four of the views](strips-29b.jpg)
