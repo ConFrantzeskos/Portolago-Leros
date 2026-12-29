@@ -11,7 +11,7 @@ You have two lanes, one for building and one for research and words, with one jo
 ## To begin
 
 1. Merge my branch. Get Blender 4.5's Python as the first lines of `bench.py` say, beside your own Blender.
-2. Set `PORTOLAGO_PRINTS` to the archive's folder `Builder` and run `bench.py prints fetch`. All that aren't public came down from their links here this morning.
+2. Set `PORTOLAGO_PRINTS` to the archive's folder `Builder` and run `bench.py prints fetch`. The camera table is there now: a wildcard had kept it back, and you were quick to find it (315). Tried on a fresh copy of the repository: table, prints and houses all come.
 3. `bench.py twins balilla <folder>`: one of the two is false. Say which before you open the key.
 
 ## Building

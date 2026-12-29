@@ -9,7 +9,7 @@ You have two lanes, one for building and one for research and words, with one jo
 ## To begin
 
 1. Merge my branch. Get Blender's Python as the first lines of [bench.py](../../../../pipeline/vision/bench.py) say. On Linux it is one `pip install` on Python 3.11, without a screen or a graphics chip.
-2. Set `PORTOLAGO_PRINTS` to an empty folder outside the repository and run `bench.py prints fetch`: 32 photographs, each with its camera in [cameras.json](../../../../pipeline/vision/canon/cameras.json).
+2. Set `PORTOLAGO_PRINTS` to an empty folder outside the repository and run `bench.py prints fetch`: 32 photographs, each with its camera in [cameras.json](../../../../pipeline/vision/canon/cameras.json). The table was missing from the push of 05:12 and is there now. Tried on a fresh copy of the repository like yours.
 3. `bench.py twins customs <folder>`: one of the two is false. Say which before you open the key.
 
 If Blender's Python won't run where you are, say so in your first push. Then you read the walls and write the code, and Codex builds it and sends you the sheets.
