@@ -1,0 +1,255 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+San Francesco - bell tower front,Tower outer left front,crest,478,498,477.5,498,477.5,498.5,T01,tentative,0.5,0.5,3,Straight front edge to platform. Shadow above base.,church-1939.jpg
+San Francesco - bell tower front,Tower outer left front,foot,470,1782,470.1,1781.7,470.5,1781.5,T02,tentative,0.5,0.5,3,Straight front edge to platform. Shadow above base.,church-1939.jpg
+San Francesco - bell tower front,Tower outer right front,crest,736,517,735.3,517.2,735.5,516.5,T03,tentative,0.7,0.7,3,Base meets light wall. Weak last edge.,church-1939.jpg
+San Francesco - bell tower front,Tower outer right front,foot,760,1776,759,1775.8,759.5,1776.5,T04,tentative,1.0,0.7,3,Base meets light wall. Weak last edge.,church-1939.jpg
+San Francesco - bell tower front,Tower left return,crest,442,574,442.1,572.8,442.5,571.5,T05,tentative,0.5,2.5,3,Bottom hidden.,church-1939.jpg
+San Francesco - bell tower front,Tower left return,foot,,,,,,,T06,can't tell,,,,Bottom hidden.,church-1939.jpg
+San Francesco - bell tower front,Tower left return,nave roof intersection,441,1047,439.5,1046.6,439.5,1046.5,T07,read,1.5,0.5,2,,church-1939.jpg
+San Francesco - bell tower front,Tower right edge,nave roof intersection,744,1058,745.4,1056.6,743.5,1056.5,T08,tentative,1.9,1.5,3,,church-1939.jpg
+San Francesco - bell tower front,Tower far right return,crest,,,,,,,T09,can't tell,,,,Not visible from here.,church-1939.jpg
+San Francesco - bell tower front,Tower far right return,foot,,,,,,,T10,can't tell,,,,Not visible from here.,church-1939.jpg
+San Francesco - bell tower front,Bell opening outer frame,head left,533,555,532.6,554.5,532.5,554.5,T11,read,0.5,0.5,2,Continuous opening. Deep right reveal.,church-1939.jpg
+San Francesco - bell tower front,Bell opening outer frame,head right,684,565,684,562.2,684.5,565.5,T12,tentative,0.5,3.3,4,Continuous opening. Deep right reveal.,church-1939.jpg
+San Francesco - bell tower front,Bell opening outer frame,left at roof,533,1051,531.2,1050.1,529.5,1050.5,T13,tentative,3.5,0.9,4,Continuous opening. Deep right reveal.,church-1939.jpg
+San Francesco - bell tower front,Bell opening outer frame,right at roof,690,1055,689,1053.6,688.5,1051.5,T14,tentative,1.5,3.5,4,Continuous opening. Deep right reveal.,church-1939.jpg
+San Francesco - bell tower front,Bell opening through view,bright left below yoke,533,665,532,664.7,532.5,663.5,T15,tentative,1.0,1.5,3,Rear limits of sky at sill and below upper yoke.,church-1939.jpg
+San Francesco - bell tower front,Bell opening through view,bright right below yoke,637,665,636.5,661.8,636.5,661.5,T16,tentative,0.5,3.5,4,Rear limits of sky at sill and below upper yoke.,church-1939.jpg
+San Francesco - bell tower front,Bell opening through view,bright lower left,533,1051,531.2,1050.1,529.5,1050.5,T17,tentative,3.5,0.9,4,Rear limits of sky at sill and below upper yoke.,church-1939.jpg
+San Francesco - bell tower front,Bell opening through view,bright lower right,640,1054,639.4,1054.3,639.5,1052.5,T18,tentative,0.6,1.8,3,Rear limits of sky at sill and below upper yoke.,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,left y660,533,660,532,660,531.5,660,T19,read,1.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,right y660,637,660,636.4,660,636.5,660,T20,read,0.6,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,left y750,533,750,532.6,750,532.5,750,T21,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,right y750,637,750,637.2,750,637.5,750,T22,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,left y870,533,870,532.3,870,532.5,870,T23,read,0.7,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,right y870,639,870,638.5,870,638.5,870,T24,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,left y1025,533,1025,532.6,1025,532.5,1025,T25,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell opening sky,right y1025,640,1025,639.5,1025,639.5,1025,T26,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 1,top below yoke,586,648,586,645.5,586,645.5,T27,tentative,0,2.5,3,Upper shoulder centre.,church-1939.jpg
+San Francesco - bell tower front,Bell 1,mouth left,554,704,553.9,704,553.5,704,T28,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 1,mouth right,619,704,618.9,704,618.5,704,T29,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 1,clapper tip,586,715,586,715.4,586,715.5,T30,tentative,0,0.5,3,,church-1939.jpg
+San Francesco - bell tower front,Bell 2,top below yoke,587,802,587,798.9,587,799.5,T31,tentative,0,3.1,4,Upper shoulder centre.,church-1939.jpg
+San Francesco - bell tower front,Bell 2,mouth left,558,852,557.6,852,557.5,852,T32,read,0.5,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 2,mouth right,616,852,616.2,852,615.5,852,T33,read,0.7,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 2,clapper tip,588,860,588,860.6,588,860.5,T34,tentative,0,0.6,3,,church-1939.jpg
+San Francesco - bell tower front,Bell 3,top below yoke,588,944,588,941.2,588,941.5,T35,tentative,0,2.8,3,Upper shoulder centre.,church-1939.jpg
+San Francesco - bell tower front,Bell 3,mouth left,562,990,561.8,990,562.5,990,T36,read,0.7,0,2,,church-1939.jpg
+San Francesco - bell tower front,Bell 3,mouth right,,,,,,,T37,can't tell,,,,Person and bell form one dark edge.,church-1939.jpg
+San Francesco - bell tower front,Bell 3,clapper tip,,,,,,,T38,can't tell,,,,Person beneath bell.,church-1939.jpg
+San Francesco - bell tower front,Yoke 1,left bearing,535,639,535,635.8,535,635.5,T39,tentative,0,3.5,4,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - bell tower front,Yoke 1,right bearing,638,648,638,649.5,638,649.5,T40,tentative,0,1.5,4,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - bell tower front,Yoke 2,left bearing,535,792,535,788.3,535,788.5,T41,tentative,0,3.7,4,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - bell tower front,Yoke 2,right bearing,638,798,638,795,638,796.5,T42,tentative,0,3.0,4,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - bell tower front,Yoke 3,left bearing,535,933,535,931.6,535,930.5,T43,tentative,0,2.5,4,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - bell tower front,Yoke 3,right bearing,638,938,638,939.7,638,935.5,T44,tentative,0,4.2,5,Axis at support. Shadow and metal merge.,church-1939.jpg
+San Francesco - cross,Cross stem,head left,597,331,595.9,330.3,596.5,330.5,X01,tentative,1.1,0.7,3,Foot at stone shoe.,church-1939.jpg
+San Francesco - cross,Cross stem,head right,606,331,605.8,330.1,605.5,330.5,X02,tentative,0.5,0.9,3,Foot at stone shoe.,church-1939.jpg
+San Francesco - cross,Cross stem,foot left,598,495,596.9,497.5,597.5,491.5,X03,tentative,1.1,6.0,6,Foot at stone shoe.,church-1939.jpg
+San Francesco - cross,Cross stem,foot right,607,495,607.1,494.1,607.5,498.5,X04,tentative,0.5,4.4,5,Foot at stone shoe.,church-1939.jpg
+San Francesco - cross,Left cross arm,head left,547,361,546.3,360.9,546.5,361.5,X05,tentative,0.7,0.6,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Left cross arm,head right,597,365,597.6,364.9,598.5,364.5,X06,tentative,1.5,0.5,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Left cross arm,foot left,547,372,546.4,372.4,546.5,372.5,X07,tentative,0.6,0.5,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Left cross arm,foot right,597,376,597.5,376.5,597.5,375.5,X08,tentative,0.5,1.0,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Right cross arm,head left,606,366,607.4,366.1,607.5,366.5,X09,tentative,1.5,0.5,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Right cross arm,head right,655,370,655.6,369.7,655.5,369.5,X10,tentative,0.6,0.5,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Right cross arm,foot left,606,377,606.5,377.6,606.5,377.5,X11,tentative,0.5,0.6,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Right cross arm,foot right,655,380,655.7,381.5,655.5,380.5,X12,tentative,0.7,1.5,3,Inner end adjoining stem.,church-1939.jpg
+San Francesco - cross,Cross,top centre,601,331,601,330.3,601,330.5,X13,tentative,0,0.7,3,Centre station.,church-1939.jpg
+San Francesco - cross,Cross,arm crossing,601,371,601,369.7,601,374.5,X14,tentative,0,4.8,5,Centre station.,church-1939.jpg
+San Francesco - cross,Cross,base centre,602,495,602,496,602,491.5,X15,tentative,0,4.5,5,Centre station.,church-1939.jpg
+San Francesco - cross,Stone shoe,left shoulder,587,505,586.4,503.1,586.5,502.5,X16,tentative,0.6,2.5,3,,church-1939.jpg
+San Francesco - cross,Stone shoe,right shoulder,619,508,619.6,506,619.5,511.5,X17,tentative,0.6,5.5,6,,church-1939.jpg
+San Francesco - porch,Porch opening,head left,534,1448,533.3,1447.7,533.5,1447.5,P01,tentative,0.7,0.5,3,Dark entrance behind jambs. Right side in deep shade.,church-1939.jpg
+San Francesco - porch,Porch opening,head right,667,1450,666.5,1449.3,666.5,1449.5,P02,tentative,0.5,0.7,3,Dark entrance behind jambs. Right side in deep shade.,church-1939.jpg
+San Francesco - porch,Porch opening,foot left,534,1713,533.3,1712.8,533.5,1713.5,P03,tentative,0.7,0.7,3,Dark entrance behind jambs. Right side in deep shade.,church-1939.jpg
+San Francesco - porch,Porch opening,foot right,,,,,,,P04,can't tell,,,,Dark entrance behind jambs. Right side in deep shade.,church-1939.jpg
+San Francesco - porch,Right edge of dark door,crest,,,,,,,P05,can't tell,,,,"Head lost in shadow. Bright fleck near 608,1478 is no corner.",church-1939.jpg
+San Francesco - porch,Right edge of dark door,foot,614,1713,616.3,1713.4,612.5,1713.5,P06,tentative,3.8,0.5,4,"Head lost in shadow. Bright fleck near 608,1478 is no corner.",church-1939.jpg
+San Francesco - porch,Right edge of dark door,inside shadow,614,1550,612.1,1550,612.5,1550,P07,tentative,1.9,0,4,,church-1939.jpg
+San Francesco - porch,Front left inner arris,crest,533,1051,531.2,1050.1,529.5,1050.5,P08,tentative,3.5,0.9,4,Infill descends to threshold. Same upper contact as bell opening.,church-1939.jpg
+San Francesco - porch,Front left inner arris,foot,533,1713,533.7,1711,533.5,1713.5,P09,tentative,0.7,2.5,3,Infill descends to threshold. Same upper contact as bell opening.,church-1939.jpg
+San Francesco - porch,Front right inner arris,crest,690,1055,689,1053.6,688.5,1051.5,P10,tentative,1.5,3.5,4,At dark stone face.,church-1939.jpg
+San Francesco - porch,Front right inner arris,foot,697,1713,694.4,1710.9,694.5,1711.5,P11,tentative,2.6,2.1,3,At dark stone face.,church-1939.jpg
+San Francesco - porch,Main block left,crest,249,1040,247.1,1039.5,247.5,1039.5,P12,read,1.9,0.5,2,Group hides foot.,church-1939.jpg
+San Francesco - porch,Main block left,foot,,,,,,,P13,can't tell,,,,Group hides foot.,church-1939.jpg
+San Francesco - porch,Main block right,crest,911,1062,911.7,1061.5,911.5,1061.5,P14,tentative,0.7,0.5,3,Lower edge meets bright wall and bystander.,church-1939.jpg
+San Francesco - porch,Main block right,foot,,,,,,,P15,can't tell,,,,Lower edge meets bright wall and bystander.,church-1939.jpg
+San Francesco - porch,Side wall left front,crest,157,1069,156.5,1068.9,156.5,1067.5,P16,read,0.5,1.5,2,Group at foot.,church-1939.jpg
+San Francesco - porch,Side wall left front,foot,,,,,,,P17,can't tell,,,,Group at foot.,church-1939.jpg
+San Francesco - porch,Side wall left rear,crest,91,1240,90.6,1238.7,90.5,1237.5,P18,tentative,0.5,2.5,3,Distant return at platform.,church-1939.jpg
+San Francesco - porch,Side wall left rear,foot,69,1741,67.6,1740.9,67.5,1742.5,P19,tentative,1.5,1.6,3,Distant return at platform.,church-1939.jpg
+San Francesco - porch,Side wall right step,crest,934,1095,934.2,1095.5,934.5,1094.5,P20,tentative,0.5,1.0,3,Behind foreground figure.,church-1939.jpg
+San Francesco - porch,Side wall right step,foot,,,,,,,P21,can't tell,,,,Behind foreground figure.,church-1939.jpg
+San Francesco - porch,Coping,left tower junction,441,1047,439.5,1046.6,439.5,1046.5,P22,tentative,1.5,0.5,3,Shared roof contacts.,church-1939.jpg
+San Francesco - porch,Coping,right tower junction,744,1058,745.4,1056.6,743.5,1056.5,P23,tentative,1.9,1.5,3,Shared roof contacts.,church-1939.jpg
+San Francesco - porch,Coping,right vertical step below,912,1094,912.9,1092.8,911.5,1093.5,P24,tentative,1.4,1.2,3,Shared roof contacts.,church-1939.jpg
+San Francesco - porch,Vertical limits,left return at plinth,71,1717,69.8,1714.6,69.5,1715.5,P25,tentative,1.5,2.4,4,Where still visible.,church-1939.jpg
+San Francesco - porch,Vertical limits,left front above group,141,1650,138.8,1652.4,139.5,1653.5,P26,tentative,2.2,3.5,4,Where still visible.,church-1939.jpg
+San Francesco - porch,Vertical limits,porch left above group,234,1644,234.6,1644.2,234.5,1644.5,P27,tentative,0.6,0.5,4,Where still visible.,church-1939.jpg
+San Francesco - porch,Vertical limits,right at plinth,925,1714,926.6,1714.9,925.5,1715.5,P28,tentative,1.6,1.5,4,Where still visible.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,head left,105,1366,104.3,1362.7,105.5,1362.5,L01,tentative,1.2,3.5,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,head right,108,1363,108.3,1365,108.5,1365.5,L02,tentative,0.5,2.5,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,foot left,98,1585,94.3,1583.9,97.5,1584.5,L03,tentative,3.7,1.1,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,foot right,101,1584,100.6,1585.1,101.5,1584.5,L04,tentative,0.9,1.1,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,head left,111,1355,109.6,1351.4,110.5,1352.5,L05,tentative,1.4,3.6,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,head right,114,1351,114.8,1352.1,114.5,1349.5,L06,tentative,0.8,2.6,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,foot left,104,1581,104,1579.4,103.5,1579.5,L07,tentative,0.5,1.6,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,foot right,107,1580,107.9,1580.9,106.5,1580.5,L08,tentative,1.4,0.9,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,head left,118,1343,117.5,1339.8,117.5,1339.5,L09,tentative,0.5,3.5,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,head right,121,1340,123.7,1341.1,121.5,1340.5,L10,tentative,2.7,1.1,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,foot left,110,1577,109.7,1575.8,109.5,1576.5,L11,tentative,0.5,1.2,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,foot right,113,1576,114,1576.7,113.5,1576.5,L12,tentative,1.0,0.7,4,Oblique and only a few pixels wide. Use centre before width.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,centre at head,107,1365,107,1362.7,107,1362.5,L13,tentative,0,2.5,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 1,centre at foot,99,1585,99,1585.2,99,1584.5,L14,tentative,0,0.7,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,centre at head,113,1353,113,1351.8,113,1349.5,L15,tentative,0,3.5,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 2,centre at foot,105,1580,105,1580.4,105,1580.5,L16,tentative,0,0.5,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,centre at head,120,1341,120,1339.9,120,1340.5,L17,tentative,0,1.1,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - nave windows at left,Nave slit 3,centre at foot,112,1576,112,1575.8,112,1576.5,L18,tentative,0,0.7,4,Centre locations. Same thin feature as corner marks.,church-1939.jpg
+San Francesco - low wing,Wing door,head left,948,1557,947.1,1556.8,947.5,1556.5,W01,tentative,0.9,0.5,3,Person covers left foot. Right foot uncertain.,church-1939.jpg
+San Francesco - low wing,Wing door,head right,999,1557,999.4,1557,999.5,1557.5,W02,tentative,0.5,0.5,3,Person covers left foot. Right foot uncertain.,church-1939.jpg
+San Francesco - low wing,Wing door,foot left,,,,,,,W03,can't tell,,,,Person covers left foot. Right foot uncertain.,church-1939.jpg
+San Francesco - low wing,Wing door,foot right,1004,1706,1004.1,1705.4,1003.5,1705.5,W04,tentative,0.6,0.6,3,Person covers left foot. Right foot uncertain.,church-1939.jpg
+San Francesco - low wing,Wing window 1,head left,1123,1557,1123.1,1557.1,1123.5,1557.5,W05,tentative,0.5,0.5,3,Some of sill behind head.,church-1939.jpg
+San Francesco - low wing,Wing window 1,head right,1175,1558,1174.8,1557.8,1174.5,1557.5,W06,tentative,0.5,0.5,3,Some of sill behind head.,church-1939.jpg
+San Francesco - low wing,Wing window 1,foot left,,,,,,,W07,can't tell,,,,Some of sill behind head.,church-1939.jpg
+San Francesco - low wing,Wing window 1,foot right,1179,1655,1182.5,1655.1,1182.5,1655.5,W08,tentative,3.5,0.5,4,Some of sill behind head.,church-1939.jpg
+San Francesco - low wing,Wing window 2,head left,1280,1559,1279.2,1559,1279.5,1559.5,W09,tentative,0.8,0.5,3,Frame visible beyond group.,church-1939.jpg
+San Francesco - low wing,Wing window 2,head right,1330,1559,1330,1559.6,1329.5,1559.5,W10,tentative,0.5,0.6,3,Frame visible beyond group.,church-1939.jpg
+San Francesco - low wing,Wing window 2,foot left,1283,1652,1284.5,1655.9,1283.5,1655.5,W11,tentative,1.5,3.9,4,Frame visible beyond group.,church-1939.jpg
+San Francesco - low wing,Wing window 2,foot right,1335,1655,1335.2,1655.1,1335.5,1655.5,W12,tentative,0.5,0.5,3,Frame visible beyond group.,church-1939.jpg
+San Francesco - low wing,Wing vertical strip,crest,1016,1453,1016.5,1453.7,1016.5,1454.5,W13,tentative,0.5,1.5,3,Dark projecting pipe or reveal. Separate from door.,church-1939.jpg
+San Francesco - low wing,Wing vertical strip,foot,1026,1716,1026.8,1716.8,1026.5,1716.5,W14,tentative,0.8,0.8,3,Dark projecting pipe or reveal. Separate from door.,church-1939.jpg
+San Francesco - low wing,Wing coping,top left visible,944,1454,944,1452.8,944,1453.5,W15,tentative,0,1.2,4,Edge visible behind tower. Right exit at image margin.,church-1939.jpg
+San Francesco - low wing,Wing coping,top right visible,1382,1457,1382,1460.6,1382,1460.5,W16,tentative,0,3.6,4,Edge visible behind tower. Right exit at image margin.,church-1939.jpg
+San Francesco - low wing,Wing coping,underside left,946,1466,946,1468.9,946,1467.5,W17,tentative,0,2.9,4,Edge visible behind tower. Right exit at image margin.,church-1939.jpg
+San Francesco - low wing,Wing coping,underside right,1380,1472,1380,1470.9,1380,1471.5,W18,tentative,0,1.1,4,Edge visible behind tower. Right exit at image margin.,church-1939.jpg
+San Francesco - stairs and plinth,Tower plinth,left above step,474,1713,473.8,1714.1,474.5,1714.5,S01,tentative,0.7,1.5,3,Change of stone above projecting plinth.,church-1939.jpg
+San Francesco - stairs and plinth,Tower plinth,right above step,755,1712,753.9,1710.2,753.5,1714.5,S02,tentative,1.5,4.3,5,Change of stone above projecting plinth.,church-1939.jpg
+San Francesco - stairs and plinth,Tower plinth,left inner edge,538,1713,539.7,1712.9,534.5,1713.5,S03,tentative,5.2,0.6,6,Change of stone above projecting plinth.,church-1939.jpg
+San Francesco - stairs and plinth,Tower plinth,right inner edge,695,1712,694.8,1711.5,694.5,1711.5,S04,tentative,0.5,0.5,3,Change of stone above projecting plinth.,church-1939.jpg
+San Francesco - stairs and plinth,Threshold,left,534,1713,533.6,1711.9,533.5,1713.5,S05,tentative,0.5,1.6,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Threshold,right,642,1713,641,1712.3,641.5,1713.5,S06,tentative,1.0,1.2,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 1,left,538,1725,537.5,1726.8,537.5,1725.5,S07,tentative,0.5,1.8,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 1,right,679,1724,678.4,1724.4,679.5,1724.5,S08,tentative,1.1,0.5,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 2,left,538,1738,537.3,1739,537.5,1738.5,S09,tentative,0.7,1.0,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 2,right,686,1737,686,1737.6,685.5,1737.5,S10,tentative,0.5,0.6,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 3,left,538,1752,537.7,1755.2,537.5,1754.5,S11,tentative,0.5,3.2,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Step below 3,right,692,1751,689.7,1751.6,691.5,1750.5,S12,tentative,2.3,1.1,4,Threshold right at shadow break. Left middle edges merge into bright wall.,church-1939.jpg
+San Francesco - stairs and plinth,Broad step,left,519,1767,519.9,1767.1,519.5,1767.5,S13,tentative,0.9,0.5,3,Wide bottom step in front of returns.,church-1939.jpg
+San Francesco - stairs and plinth,Broad step,right,715,1765,714,1764.5,714.5,1761.5,S14,tentative,1.0,3.5,4,Wide bottom step in front of returns.,church-1939.jpg
+San Francesco - stairs and plinth,Broad step foot,left,519,1781,522.1,1781.4,519.5,1781.5,S15,tentative,3.1,0.5,4,Wide bottom step in front of returns.,church-1939.jpg
+San Francesco - stairs and plinth,Broad step foot,right,715,1778,714.5,1779.2,715.5,1775.5,S16,tentative,1.0,3.7,4,Wide bottom step in front of returns.,church-1939.jpg
+San Francesco - stairs and plinth,Platform,back left visible,9,1742,8.9,1741,8.5,1741.5,S17,tentative,0.5,1.0,4,Ends of visible strip. Interrupted behind group.,church-1939.jpg
+San Francesco - stairs and plinth,Platform,front left,60,1791,63,1790.2,57.5,1790.5,S18,tentative,5.5,0.8,6,Ends of visible strip. Interrupted behind group.,church-1939.jpg
+San Francesco - stairs and plinth,Platform,front right,1080,1774,1080.5,1774.3,1080.5,1770.5,S19,tentative,0.5,3.8,4,Ends of visible strip. Interrupted behind group.,church-1939.jpg
+San Francesco - stairs and plinth,Platform,foot left,60,1807,58.6,1807,59.5,1807.5,S20,tentative,1.4,0.5,4,Ends of visible strip. Interrupted behind group.,church-1939.jpg
+San Francesco - stairs and plinth,Platform,foot right,1080,1790,1082.8,1788.6,1081.5,1792.5,S21,tentative,2.8,3.9,4,Ends of visible strip. Interrupted behind group.,church-1939.jpg
+San Francesco 1950 - tower,Tower crest visible left,crest,129,87,128,86.7,127.5,86.5,B01,tentative,1.5,0.5,5,Pale coping disappears into sky. Foot behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower crest visible left,foot,,,,,,,B02,can't tell,,,,Pale coping disappears into sky. Foot behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower right,crest,205,99,204.4,98.7,205.5,98.5,B03,tentative,1.1,0.5,3,Graphic crosses actual upright. Lower part behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower right,foot,,,,,,,B04,can't tell,,,,Graphic crosses actual upright. Lower part behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower outermost left,crest,,,,,,,B05,can't tell,,,,Turn lost against sky. Base behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower outermost left,foot,,,,,,,B06,can't tell,,,,Turn lost against sky. Base behind tree.,church-bombed.jpg
+San Francesco 1950 - tower,Tower,outer left last faint,95,283,93.4,285,93.5,286.5,B07,tentative,1.6,3.5,4,Last visible contacts above trees or roof.,church-bombed.jpg
+San Francesco 1950 - tower,Tower,right intersection with nave,207,264,208,264.5,206.5,264.5,B08,tentative,1.5,0.5,4,Last visible contacts above trees or roof.,church-bombed.jpg
+San Francesco 1950 - tower,Tower,return last visible,101,277,100.1,274.7,100.5,279.5,B09,tentative,0.9,4.8,5,Last visible contacts above trees or roof.,church-bombed.jpg
+San Francesco 1950 - tower,Tower,arris last visible,122,251,121.8,248.5,125.5,251.5,B10,tentative,3.7,3.0,4,Last visible contacts above trees or roof.,church-bombed.jpg
+San Francesco 1950 - tower,Tower cap,lower seam left,130,115,130,113,130,114.5,B11,tentative,0,2.0,3,Pale band.,church-bombed.jpg
+San Francesco 1950 - tower,Tower cap,lower seam right,205,126,205,129.4,205,127.5,B12,tentative,0,3.4,4,Pale band.,church-bombed.jpg
+San Francesco 1950 - tower,Tower opening dark wedge,head left,103,125,103.4,122,103.5,121.5,B13,tentative,0.5,3.5,4,Only dark upper portion reads. No visible lower edge.,church-bombed.jpg
+San Francesco 1950 - tower,Tower opening dark wedge,head right,122,111,122.2,112.3,121.5,113.5,B14,tentative,0.7,2.5,3,Only dark upper portion reads. No visible lower edge.,church-bombed.jpg
+San Francesco 1950 - tower,Tower opening dark wedge,foot left,,,,,,,B15,can't tell,,,,Only dark upper portion reads. No visible lower edge.,church-bombed.jpg
+San Francesco 1950 - tower,Tower opening dark wedge,foot right,,,,,,,B16,can't tell,,,,Only dark upper portion reads. No visible lower edge.,church-bombed.jpg
+San Francesco 1950 - tower,Tower opening dark wedge,lower tip of shade,122,163,122.4,163.4,121.5,161.5,B17,tentative,0.9,1.9,3,,church-bombed.jpg
+San Francesco 1950 - tower,Cross,stem head,,,,,,,B18,can't tell,,,,Cannot distinguish against sky.,church-bombed.jpg
+San Francesco 1950 - tower,Cross,left arm,,,,,,,B19,can't tell,,,,Cannot distinguish against sky.,church-bombed.jpg
+San Francesco 1950 - tower,Cross,right arm,,,,,,,B20,can't tell,,,,Cannot distinguish against sky.,church-bombed.jpg
+San Francesco 1950 - tower,Cross,stem foot,,,,,,,B21,can't tell,,,,Cannot distinguish against sky.,church-bombed.jpg
+San Francesco 1950 - tower,Porch,head left,,,,,,,B22,can't tell,,,,Trees cover approach and tower foot.,church-bombed.jpg
+San Francesco 1950 - tower,Porch,head right,,,,,,,B23,can't tell,,,,Trees cover approach and tower foot.,church-bombed.jpg
+San Francesco 1950 - tower,Porch,foot left,,,,,,,B24,can't tell,,,,Trees cover approach and tower foot.,church-bombed.jpg
+San Francesco 1950 - tower,Porch,foot right,,,,,,,B25,can't tell,,,,Trees cover approach and tower foot.,church-bombed.jpg
+San Francesco 1950 - tower,Wall below tree,outer left foot,115,534,115,534.1,115,533.5,B26,tentative,0,0.6,4,Cannot tie these contacts to tower.,church-bombed.jpg
+San Francesco 1950 - tower,Wall below tree,left of trunk,162,532,162,534.6,162,534.5,B27,tentative,0,2.6,4,Cannot tie these contacts to tower.,church-bombed.jpg
+San Francesco 1950 - tower,Wall below tree,right of trunk,198,532,198,533.1,198,532.5,B28,tentative,0,1.1,4,Cannot tie these contacts to tower.,church-bombed.jpg
+San Francesco 1950 - tower,Wall below tree,right foot,258,525,258,522.1,258,525.5,B29,tentative,0,3.4,4,Cannot tie these contacts to tower.,church-bombed.jpg
+San Francesco 1950 - nave,Return left near tower,crest,208,264,211,264.2,211.5,264.5,N01,tentative,3.5,0.5,4,Tower meets nave. Lower junction lost.,church-bombed.jpg
+San Francesco 1950 - nave,Return left near tower,foot,,,,,,,N02,can't tell,,,,Tower meets nave. Lower junction lost.,church-bombed.jpg
+San Francesco 1950 - nave,Return right,crest,258,268,255.3,268.4,255.5,267.5,N03,tentative,2.7,0.9,4,Uncertain continuity through tree.,church-bombed.jpg
+San Francesco 1950 - nave,Return right,foot,258,525,259.6,522.1,259.5,525.5,N04,tentative,1.6,3.4,4,Uncertain continuity through tree.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall left,crest,273,263,271.2,263.1,272.5,263.5,N05,tentative,1.8,0.5,5,Foliage above and rubble below.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall left,foot,282,527,283,528.8,283.5,528.5,N06,tentative,1.5,1.8,5,Foliage above and rubble below.,church-bombed.jpg
+San Francesco 1950 - nave,Returns,vertical last at tree,257,310,258.5,310,258.5,310.5,N07,tentative,1.5,0.5,5,Edge through tree very weak.,church-bombed.jpg
+San Francesco 1950 - nave,Returns,next edge at tree,274,321,276.4,318.9,271.5,319.5,N08,tentative,4.9,2.1,5,Edge through tree very weak.,church-bombed.jpg
+San Francesco 1950 - nave,Returns,lower arris at rubble,282,527,283,528.8,283.5,528.5,N09,tentative,1.5,1.8,5,Edge through tree very weak.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall,upper coping ends,569,288,569,289,569,288.5,N10,tentative,0,1.0,3,Broken step. Stops before tree.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall,lower coping left,571,296,571,296.6,571,299.5,N11,tentative,0,3.5,4,Broken step. Stops before tree.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall,lower coping right,615,297,615,296.6,615,296.5,N12,tentative,0,0.5,3,Broken step. Stops before tree.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall,lower lip left,578,303,578,300.5,578,301.5,N13,tentative,0,2.5,3,Broken step. Stops before tree.,church-bombed.jpg
+San Francesco 1950 - nave,Long wall,lower lip right,619,304,619,301.3,619,302.5,N14,tentative,0,2.7,3,Broken step. Stops before tree.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1,head left,425,352,424.5,351.5,424.5,351.5,N15,tentative,0.5,0.5,3,Head above triangular shade. Sill projects.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1,head right,445,353,444.2,352.4,444.5,352.5,N16,read,0.8,0.6,2,Head above triangular shade. Sill projects.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1,foot left,429,445,427.9,444.2,428.5,444.5,N17,read,1.1,0.8,2,Head above triangular shade. Sill projects.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1,foot right,444,445,443.6,443.5,443.5,444.5,N18,read,0.5,1.5,2,Head above triangular shade. Sill projects.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,head left,462,353,459.5,352.5,465.5,352.5,N19,tentative,6.0,0.5,6,Pale centre. Lower right merges with wall.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,head right,480,355,479.5,353.9,479.5,353.5,N20,tentative,0.5,1.5,4,Pale centre. Lower right merges with wall.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,foot left,466,444,464.4,443,465.5,443.5,N21,tentative,1.6,1.0,4,Pale centre. Lower right merges with wall.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,foot right,,,,,,,N22,can't tell,,,,Pale centre. Lower right merges with wall.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,head left,497,355,496.7,355.3,496.5,354.5,N23,tentative,0.5,0.8,3,Bars obscure foot at right.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,head right,514,356,513.6,355.6,513.5,355.5,N24,tentative,0.5,0.5,3,Bars obscure foot at right.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,foot left,501,443,500.2,441,500.5,442.5,N25,tentative,0.8,2.0,3,Bars obscure foot at right.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,foot right,,,,,,,N26,can't tell,,,,Bars obscure foot at right.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1 sill,outer left,426,449,426,449.5,426,449.5,N27,tentative,0,0.5,3,Underside.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 1 sill,outer right,447,449,447,449.9,447,449.5,N28,tentative,0,0.9,3,Underside.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,upper brace left,463,377,462,373.9,463.5,375.5,N29,tentative,1.5,3.1,4,Do not use for jamb width.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,upper brace right,477,376,477.4,376.6,477.5,377.5,N30,tentative,0.5,1.5,4,Do not use for jamb width.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,lower brace left,465,412,464.6,413.5,464.5,409.5,N31,tentative,0.5,4.0,4,Do not use for jamb width.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,lower brace right,478,411,478.2,409.1,478.5,409.5,N32,tentative,0.5,1.9,4,Do not use for jamb width.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 2,last right shadow,479,427,478.8,425.5,478.5,425.5,N33,tentative,0.5,1.5,4,Do not use for jamb width.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,last right return,513,436,514.1,435.8,514.5,434.5,N34,tentative,1.5,1.5,4,Interrupted by ladder or bars.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,possible sill fragment,511,443,512.8,445.2,511.5,440.5,N35,tentative,1.8,4.7,5,Interrupted by ladder or bars.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,sill left,501,448,501.1,450.7,501.5,451.5,N36,tentative,0.5,3.5,4,Interrupted by ladder or bars.,church-bombed.jpg
+San Francesco 1950 - nave,Nave 3,sill right,515,449,513.5,448,512.5,448.5,N37,tentative,2.5,1.0,4,Interrupted by ladder or bars.,church-bombed.jpg
+San Francesco 1950 - nave,Possible further light,head left,,,,,,,N38,can't tell,,,,No paired jambs at scar. Do not count a fourth.,church-bombed.jpg
+San Francesco 1950 - nave,Possible further light,head right,,,,,,,N39,can't tell,,,,No paired jambs at scar. Do not count a fourth.,church-bombed.jpg
+San Francesco 1950 - nave,Possible further light,foot left,,,,,,,N40,can't tell,,,,No paired jambs at scar. Do not count a fourth.,church-bombed.jpg
+San Francesco 1950 - nave,Possible further light,foot right,,,,,,,N41,can't tell,,,,No paired jambs at scar. Do not count a fourth.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,head left,529,356,526.8,354.4,529.5,355.5,D01,tentative,2.7,1.6,5,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,head right,538,358,534.6,356.8,534.5,356.5,D02,tentative,3.5,1.5,5,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,ledge left,531,365,531.1,366.9,531.5,366.5,D03,tentative,0.5,1.9,5,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,ledge right,539,365,538.6,363,540.5,366.5,D04,tentative,1.9,3.5,5,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,lower left,531,438,531.4,440.6,531.5,434.5,D05,tentative,0.5,6.1,7,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Narrow scar,lower right,548,437,547.2,438.6,548.5,438.5,D06,tentative,1.3,1.6,5,Broken plaster or masonry. No regular frame.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,top dark left,577,358,577.8,358.7,574.5,358.5,D07,tentative,3.3,0.7,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,top dark right,610,359,611.4,358.4,611.5,358.5,D08,tentative,1.5,0.6,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,left at y373,567,373,567.4,372.7,567.5,372.5,D09,tentative,0.5,0.5,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,right at y373,609,373,609.2,374,611.5,373.5,D10,tentative,2.5,1.0,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,left at y423,560,423,560,419.2,559.5,419.5,D11,tentative,0.5,3.8,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,right at y423,605,423,604.8,422.6,604.5,424.5,D12,tentative,0.5,1.9,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,last on left,562,443,561.2,443.8,560.5,444.5,D13,tentative,1.5,1.5,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,last on right,597,440,598.6,440.8,597.5,442.5,D14,tentative,1.6,2.5,5,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,base left,,,,,,,D15,can't tell,,,,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Main breach,base right,,,,,,,D16,can't tell,,,,Ragged opening. Feet hidden by people.,church-bombed.jpg
+San Francesco 1950 - damage,Small break beside breach,left upper,612,393,614.7,394.2,613.5,394.5,D17,tentative,2.7,1.5,5,Trees overlap right edge.,church-bombed.jpg
+San Francesco 1950 - damage,Small break beside breach,right upper,627,391,626.4,391.9,627.5,390.5,D18,tentative,1.1,1.4,5,Trees overlap right edge.,church-bombed.jpg
+San Francesco 1950 - damage,Small break beside breach,lower tip,619,423,616.1,423.4,615.5,423.5,D19,tentative,3.5,0.5,5,Trees overlap right edge.,church-bombed.jpg
+San Francesco 1950 - far range,Far opening 1,head left,641,422,643.2,421.2,643.5,421.5,F01,tentative,2.5,0.8,5,Visible fragment in shade. Range ownership uncertain.,church-bombed.jpg
+San Francesco 1950 - far range,Far opening 1,head right,658,421,656.5,420.5,655.5,420.5,F02,tentative,2.5,0.5,5,Visible fragment in shade. Range ownership uncertain.,church-bombed.jpg
+San Francesco 1950 - far range,Far opening 1,foot left,,,,,,,F03,can't tell,,,,Visible fragment in shade. Range ownership uncertain.,church-bombed.jpg
+San Francesco 1950 - far range,Far opening 1,foot right,,,,,,,F04,can't tell,,,,Visible fragment in shade. Range ownership uncertain.,church-bombed.jpg
+San Francesco 1950 - far range,Far divided light,head left,,,,,,,F05,can't tell,,,,Head obscured. Left foot at visible end of sill.,church-bombed.jpg
+San Francesco 1950 - far range,Far divided light,head right,,,,,,,F06,can't tell,,,,Head obscured. Left foot at visible end of sill.,church-bombed.jpg
+San Francesco 1950 - far range,Far divided light,foot left,708,464,709.1,463.1,709.5,463.5,F07,tentative,1.5,0.9,5,Head obscured. Left foot at visible end of sill.,church-bombed.jpg
+San Francesco 1950 - far range,Far divided light,foot right,729,464,730.9,463.2,730.5,463.5,F08,tentative,1.9,0.8,5,Head obscured. Left foot at visible end of sill.,church-bombed.jpg
+San Francesco 1950 - far range,Opening beyond tree,head left,836,397,834.9,396.5,838.5,396.5,F09,tentative,3.6,0.5,5,Right end fades. Left foot in deep shade.,church-bombed.jpg
+San Francesco 1950 - far range,Opening beyond tree,head right,875,395,874.2,394.4,874.5,394.5,F10,tentative,0.8,0.6,5,Right end fades. Left foot in deep shade.,church-bombed.jpg
+San Francesco 1950 - far range,Opening beyond tree,foot left,,,,,,,F11,can't tell,,,,Right end fades. Left foot in deep shade.,church-bombed.jpg
+San Francesco 1950 - far range,Opening beyond tree,foot right,880,456,880.6,455.4,879.5,455.5,F12,tentative,1.1,0.6,5,Right end fades. Left foot in deep shade.,church-bombed.jpg
+San Francesco 1950 - far range,Far range,first left last visible,647,444,649,440,649.5,440.5,F13,tentative,2.5,4.0,5,Terminations in shade or foliage.,church-bombed.jpg
+San Francesco 1950 - far range,Far range,second right visible upper,726,414,725.9,413.7,725.5,413.5,F14,tentative,0.5,0.5,5,Terminations in shade or foliage.,church-bombed.jpg
+San Francesco 1950 - far range,Far range,third visible sill left,866,456,866.2,456.3,865.5,453.5,F15,tentative,0.7,2.8,5,Terminations in shade or foliage.,church-bombed.jpg
+San Francesco 1950 - far range,Foreground wall,lip left,588,496,588,495.4,588,496.5,F16,tentative,0,1.1,4,Separate from range. Cut by print border.,church-bombed.jpg
+San Francesco 1950 - far range,Foreground wall,lip right visible,933,491,933,490.3,933,491.5,F17,tentative,0,1.2,4,Separate from range. Cut by print border.,church-bombed.jpg
+San Francesco 1950 - far range,Foreground wall,foot left,588,520,588,519.5,588,518.5,F18,tentative,0,1.5,4,Separate from range. Cut by print border.,church-bombed.jpg
+San Francesco 1950 - far range,Foreground wall,foot right visible,930,519,930,516.4,930,516.5,F19,tentative,0,2.6,4,Separate from range. Cut by print border.,church-bombed.jpg

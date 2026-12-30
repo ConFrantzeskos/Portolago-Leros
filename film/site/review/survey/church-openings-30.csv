@@ -1,0 +1,18 @@
+print,opening,axis,start_m,bottom_m,wide_m,high_m,allowance_m,reading
+W0123,nave 1,y at x 5.48,10.05,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+W0123,nave 2,y at x 5.48,11.7,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+W0123,nave 3,y at x 5.48,13.35,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+O0616,nave 1,y at x 5.48,10.05,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+O0616,nave 2,y at x 5.48,11.7,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+O0616,nave 3,y at x 5.48,13.35,3.03,0.8,3.52,0.2,retain. Three lights each side. East shown
+W0126,wing 3,x at y 16.20,12.865,1.84,0.98,1.64,0.1,retain. Heads in front photograph
+W0126,wing 4,x at y 16.20,15.91,1.84,0.98,1.64,0.1,retain. Heads in front photograph
+W0126,wing 2 door,x at y 16.80,9.52,0.81,1.2,2.67,0.1,moved 0.11 m from front photograph. Left jamb masked
+O0616,wing 3,x at y 16.20,12.865,1.84,0.98,1.64,0.1,retain. Heads in front photograph
+O0616,wing 4,x at y 16.20,15.91,1.84,0.98,1.64,0.1,retain. Heads in front photograph
+O0616,wing 2 door,x at y 16.80,9.52,0.81,1.2,2.67,0.1,moved 0.11 m from front photograph. Left jamb masked
+O0616,wing 1 high,x at y 16.80,6.5,2.64,1.85,0.84,0.3,one exposure. Sill on bed joint
+O0616,wing 5,arc from x 18.051 at y 16.20,0.425,1.84,0.95,1.64,0.5,one exposure. Two dark openings on curve
+O0616,wing 6,arc from x 18.051 at y 16.20,1.955,1.84,0.95,1.64,0.5,one exposure. Two dark openings on curve
+O0616,wing 7,from end of arc along straight wall,2.7,1.84,1.0,1.64,0.5,retain relative to far roof corner. More uncertain in town
+O0616,wing 8,from end of arc along straight wall,5.9,1.84,1.0,1.64,0.5,retain relative to far roof corner. More uncertain in town

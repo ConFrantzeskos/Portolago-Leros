@@ -1,4 +1,4 @@
-"""San Francesco and its priest's house, Portolago (register 19), as finished about 1938.
+"""San Francesco and its priest's house, Portolago (register 19), complete by May 1939.
 
 Sheet frame: x runs across the church and is 0 on its axis, to the right as you face
 the front. y runs from the front of the tower towards the apse. z = 0 is the earth in
@@ -7,13 +7,14 @@ front; the paved platform stands 0.15 above it.
 Sources, in the order they govern
   1  "Chiesa a Lero", undated sheets, General State Archives, Leros: elevations and
      sections, foundation plan at 1:100, and a detail sheet with ceiling, altar, communion
-     rail and doors (all reproduced in the Turin thesis 16504, pages 38 to 40).
-  2  Period photograph of the finished front, about 1938 to 1939, with people on the
-     platform (published by iloveleros.com). A camera solved
-     against the sheets gives the built sizes within about 5 cm at the tower. It governs
-     the facing, the plinth, the platform, the steps, the bells, the cross, and the front
-     of the priest's house. The church was built about 0.45 m taller than the sheets say.
-  3  Photographs of 1950 and 1957 (plain plastered inside, rectangular chancel opening,
+     rail and doors (X0002, figs 40, 41 and 43, and X0050, fig. 220). Exclude fig. 42.
+  2  Period photograph of the finished front, about 1939 to 1940, with people on the
+     platform (published by iloveleros.com). It governs the facing, plinth, platform,
+     steps, bells, cross and front of the priest's house. The tower here is 0.45 m
+     taller than on the section. The new camera checks the tower against the rest
+     of the building. See film/site/review/survey/church-front-30.md for the limits.
+  3  O0616 and the postcard X0016 share one exposure of the Canonica and its bend.
+     Photographs of 1950 and 1957 (plain plastered inside, rectangular chancel opening,
      horizontal window bars) and the satellite outline (turn, length, rear of the house).
 The front block with three openings and the present render are later and are left out.
 
@@ -251,7 +252,12 @@ def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), j
                 lead, tail = (max(q, top + 0.08) if q else q for q in (lead, tail))
             if run - lead - tail < 0.36:
                 if (lead or a in cuts) and (tail or c in cuts) and run > 1.0:
-                    cuts.add(a + run * (0.38 if k % 2 else 0.62))
+                    split_at = run * (0.38 if k % 2 else 0.62)
+                    # Leave room for the back of a coping stone to turn the corner.
+                    if top and k == len(courses) - 2:
+                        split_at = min(max(split_at, lead), run - tail)
+                    if 0.20 < split_at < run - 0.20:
+                        cuts.add(a + split_at)
                 continue
             inner = [x for x in sorted(fixed) if a + 0.01 < x < c - 0.01]
             cuts |= {x for x in (a + lead, c - tail) if not any(abs(x - y) < 0.20 for y in inner)}
@@ -299,7 +305,7 @@ def dress(b, path, courses, mat, seed=1, holes=(), top=0.0, long=(0.42, 0.86), j
                 ashlar.block(b, path, a, c, lo, hi, mat, jut, deep=deep, turn=turn, rnd=hand)
 
 
-def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=()):
+def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=(), abuts=(False, False)):
     """The plinth: upright slabs that stand a little proud of the wall."""
     rnd, hand = random.Random(seed), random.Random(seed + 1000)
     turn = outward(path)
@@ -316,12 +322,22 @@ def footing(b, path, z0, z1, mat, seed=2, out=0.04, gaps=()):
         for k in w[:-1]:
             x += (hi - lo) * k / sum(w)
             cuts.add(x)
+    # A projecting plinth meets itself short of the wall's inside corner.
+    # Cut at the intersection of the offset faces, leaving the joint behind.
+    stop = {}
+    for s, outside in turn.items():
+        if not outside:
+            _, (u, v) = path.frame(s)
+            stop[s] = out * max(0, u * u + v * v - 1) ** 0.5 + 0.003
+    for end, meets in zip((0.0, path.length), abuts):
+        if meets:
+            stop[end] = out + 0.003
     line = sorted(cuts)
     for s0, s1 in zip(line, line[1:]):
         if any(g[0] - 1e-6 <= s0 and s1 <= g[1] + 1e-6 for g in gaps):
             continue
-        a = s0 + (0.0 if s0 in turn or s0 == 0 else 0.003)
-        c = s1 - (0.0 if s1 in turn or s1 == path.length else 0.003)
+        a = s0 + stop.get(s0, 0.0 if s0 == 0 else 0.003)
+        c = s1 - stop.get(s1, 0.0 if s1 == path.length else 0.003)
         side = {"t": 0.0, "l": 0.0, "r": 0.0}
         ashlar.block(b, path, a, c, z0, z1, mat, out + rnd.uniform(-0.0012, 0.0012), 0.004, 0.0, deep=side, turn=turn, rnd=hand)
     for g0, g1 in zip([0.0] + [g[1] for g in gaps], [g[0] for g in gaps] + [path.length]):
@@ -452,13 +468,15 @@ def tower(stones, core, trim, iron, bells):
     stones.slab(box(-IN + 0.004, 0.004, IN - 0.004, 0.247), HEAD - 0.002, HEAD + 0.05, "poros")
     stones.slab(box(-IN + 0.004, DEEP - 0.247, IN - 0.004, DEEP - 0.004), HEAD - 0.002, HEAD + 0.05, "poros")
     trim.slab(box(-OUT + 0.29, 0.29, OUT - 0.29, DEEP - 0.29), TOWER - 0.02, TOWER - 0.002, "roof")
-    # Cross on its stepped base.
-    y = 1.45
-    for half, z0, z1 in ((0.38, TOWER - 0.01, TOWER + 0.24), (0.29, TOWER + 0.2401, TOWER + 0.48), (0.20, TOWER + 0.4801, TOWER + 0.70), (0.13, TOWER + 0.7001, TOWER + 0.80)):
-        trim.cube(-half, y - half, z0, half, y + half, z1, "cross")
-    trim.slab(box(-0.06, y - 0.06, 0.06, y + 0.06), TOWER + 0.8001, 19.70, "cross")
+    # The cross stands close to the front edge. Its two visible shoulders are
+    # read on the front print. The bells hang further back in the opening.
+    cross_y = 0.44
+    for half, z0, z1 in ((0.22, TOWER - 0.01, 16.57), (0.16, 16.569, 16.74)):
+        trim.cube(-half, cross_y - half, z0, half, cross_y + half, z1, "cross")
+    trim.slab(box(-0.06, cross_y - 0.06, 0.06, cross_y + 0.06), 16.739, 19.15, "cross")
     for s in (-1, 1):
-        trim.slab(twin(s, 0.0601, 0.77, y - 0.0585, y + 0.0585), 19.04, 19.16, "cross")
+        trim.slab(twin(s, 0.059, 0.74, cross_y - 0.0585, cross_y + 0.0585), 18.52, 18.64, "cross")
+    y = 1.45
     bell(bells, iron, 0, y, 14.23, 0.46, 14.85, 15.02, 15.27, 15.55, -1)
     bell(bells, iron, 0, y, 12.08, 0.40, 12.77, 12.90, 13.10, 13.35, 1)
     bell(bells, iron, 0, y, 10.20, 0.36, 10.83, 10.92, 11.08, 11.34, -1)
@@ -486,7 +504,7 @@ def shell(stones, core, iron, panes, trim, floors):
     cut = unary_union([box(h[0] - 0.006, h[2] - 0.006, h[1] + 0.006, h[3] + 0.006) for h in holes] + [sacristy])
     backing(core, main, body, cut, 0.48)
     dress(stones, main, [z for z in COURSES if z <= NAVE + 0.001], "poros", 41, holes=holes, top=0.49, low=(back0, back1, REAR))
-    footing(stones, main, -0.10, PLINTH, "base", 42, gaps=[(back0, back1)])
+    footing(stones, main, -0.10, PLINTH, "base", 42, gaps=[(back0, back1)], abuts=(True, True))
     for q in (-1, 1):                    # coping stones in the two re-entrant corners
         stones.slab(twin(q, VX - 0.487, VX - 0.003, NY + 0.003, NY + 0.487), NAVE - 0.02, NAVE, "poros")
     for i, s in enumerate(right + left):
@@ -500,7 +518,7 @@ def shell(stones, core, iron, panes, trim, floors):
     cut = unary_union([box(h[0] - 0.006, h[2] - 0.006, h[1] + 0.006, h[3] + 0.006) for h in slits] + [side_door])
     backing(core, rear, box(0, -0.05, rear.length, REAR - 0.006), cut, 0.48)
     dress(stones, rear, [z for z in COURSES if z <= REAR + 0.001], "poros", 43, holes=slits, top=0.49, long=(0.40, 0.78))
-    footing(stones, rear, -0.10, PLINTH, "base", 44)
+    footing(stones, rear, -0.10, PLINTH, "base", 44, abuts=(True, True))
     for h in slits:                       # flat ironwork set in the round wall
         chord = Path.poly([rear.map(h[0], 0).to_2d(), rear.map(h[1], 0).to_2d()])
         ladder(iron, panes, chord, chord.length / 2, sill, chord.length, head - sill, -0.185)
@@ -647,21 +665,27 @@ def house(stones, core, wood, panes, iron, trim, floors, inner):
     at = path.at
     sill, head, floor = 1.84, 3.48, 0.81
     front = lambda x: at[2] + x - 10.9
-    door = (4.02 - 0.09, 5.22 - 0.09, floor, 3.48, 0.24)          # the link door, x 9.4 to 10.7
+    # Right jamb and transom centre on the front print. Left jamb behind the nave.
+    door = (9.52 - NX, 10.72 - NX, floor, 3.48, 0.24)
     side, back, link = at[4], at[5], at[7]
-    mid = at[3] + (at[4] - at[3]) / 2
     openings = [(front(13.355), 0.98, 0.28, 0), (front(16.40), 0.98, 0.40, 0)]
-    openings += [(mid + k * 1.62, 0.95, (0.30, 0.0, 0.55)[k + 1], (0, 1, 0)[k + 1]) for k in (-1, 0, 1)]
+    # Two dark openings on the bend in O0616. Distances along the arc are tentative.
+    openings += [(at[3] + 0.90, 0.95, 0.30, 0), (at[3] + 2.43, 0.95, 0.0, 1)]
     openings += [(side + q, 1.0, r, 0) for q, r in ((3.2, 0.0), (6.4, 0.5))]
     openings += [(back + q, 1.05, r, j) for q, r, j in ((3.55, 0.3, 0), (6.35, 0.0, -1), (7.80, 0.7, 0), (10.75, 0.3, 0))]
     openings += [(link + 0.95, 0.95, 0.0, 0)]
-    holes = [(s - w / 2, s + w / 2, sill, head, 0.16) for s, w, _, _ in openings] + [door]
+    # High light beside the door on the same exposure. The sill follows a bed
+    # joint. Its two leaves are inferred. The front photograph cannot see it.
+    high = (6.50 - NX, 8.35 - NX, 2.64, head, 0.16)
+    holes = [(s - w / 2, s + w / 2, sill, head, 0.16) for s, w, _, _ in openings] + [door, high]
     cut = unary_union([box(h[0] - 0.006, h[2] - 0.006, h[1] + 0.006, h[3] + 0.006) for h in holes])
     backing(core, path, box(0, -0.05, path.length, 5.11 - 0.006), cut, 0.40)
     dress(stones, path, HOUSE, "poros", 61, holes=holes, long=(0.45, 0.95), split=0.03)
-    footing(stones, path, -0.10, PLINTH, "base", 62, gaps=[(door[0], door[1])])
+    footing(stones, path, -0.10, PLINTH, "base", 62, gaps=[(door[0], door[1])], abuts=(True, True))
     trim.profile(path, [(-0.42, 5.112), (0.055, 5.112), (0.055, 5.32), (0.045, 5.33), (-0.42, 5.345)], "cap")
     trim.profile(path, [(0.030, 5.100), (0.050, 5.100), (0.050, 5.1115), (0.030, 5.1115)], "cap")
+    sash(wood, panes, path, (high[0] + high[1]) / 2, high[2], high[1] - high[0], head - high[2], rows=1)
+    trim.block(path, high[0] - 0.03, high[1] + 0.03, high[2] - 0.05, high[2] - 0.002, 0.035, -0.405, "cap")
     for i, (s, w, drop, ajar) in enumerate(openings):
         sash(wood, panes, path, s, sill, w, head - sill - 0.10, ajar=ajar)
         wood.block(path, s - w / 2 + 0.003, s + w / 2 - 0.003, head - 0.10, head - 0.002, -0.125, -0.20, "blind")
@@ -670,9 +694,11 @@ def house(stones, core, wood, panes, iron, trim, floors, inner):
             wood.block(path, s - w / 2 + 0.006, s + w / 2 - 0.006, top - 0.037, top - 0.001, -0.108, -0.120, "blind")
         trim.profile(path, [(-0.21, sill - 0.05), (0.035, sill - 0.05), (0.035, sill - 0.015), (-0.21, sill + 0.012)], "cap", s - w / 2 - 0.03, s + w / 2 + 0.03)
         trim.block(path, s - w / 2 - 0.02, s + w / 2 + 0.02, sill - 0.03, sill - 0.002, -0.405, -0.46, "oak")
-        gap = 0.20 if i in (3, 8) else 0.02
+        gap = 0.20 if ajar else 0.02
+        # Keep the other curtains as drawn before the third opening on the bend went.
+        seed = 7 * (i if i < 4 else i + 1)
         for k, (a, c) in enumerate(((s - w / 2 + 0.02, s - gap), (s + gap, s + w / 2 - 0.02))):
-            curtain(inner, path, a, c, sill + 0.06, head - 0.14, -0.46 if ajar else -0.245, 7 * i + k, 6)
+            curtain(inner, path, a, c, sill + 0.06, head - 0.14, -0.46 if ajar else -0.245, seed + k, 6)
     # The door in the link, under a transom of two lights, with marble steps.
     s, w = (door[0] + door[1]) / 2, door[1] - door[0]
     flat(wood, path, rect(s, floor, w + 0.008, head - floor + 0.004).difference(rect(s, floor - 1, w - 0.09, 1 + 2.32)).difference(rect(s - w / 4, floor + 2.39, w / 2 - 0.09, 0.235)).difference(rect(s + w / 4, floor + 2.39, w / 2 - 0.09, 0.235)), -0.19, -0.26, "leaf")
@@ -684,9 +710,11 @@ def house(stones, core, wood, panes, iron, trim, floors, inner):
     iron.tube([path.map(s + 0.10, 1.86, -0.205), path.map(s + 0.10, 1.86, -0.17)], 0.010, "brass", 8)
     iron.block(path, s + 0.075, s + 0.125, 1.62, 1.72, -0.198, -0.206, "brass")
     x0, x1 = NX + door[0], NX + door[1]
-    for k, z in enumerate((floor, 0.64, 0.47, 0.32)):
-        stones.slab(box(x0 - 0.02 - 0.32 * k, 16.8 - 0.05 - 0.32 * (k + 1), 10.9 - 0.045, 16.8 - 0.05 - 0.32 * k + 0.02), z - 0.17, z, "step")
-    stones.slab(box(x0 + 0.002, 16.8 - 0.052, x1 - 0.002, 17.2), floor - 0.1, floor - 0.002, "step")
+    # Bond each tread back to the wall. The bottom two rises differ by 20 mm.
+    levels = (floor, 0.64, 0.47, 0.32, PLAT)
+    for k, (z, bottom) in enumerate(zip(levels, levels[1:])):
+        stones.slab(box(x0 - 0.02 - 0.32 * k, 16.75 - 0.32 * (k + 1), 10.855, 16.75), bottom, z, "step")
+    stones.slab(box(x0 + 0.002, 16.8 - 0.052, x1 - 0.002, 17.202), floor - 0.1, floor - 0.002, "step")
     # The short bracket beside the door shows in the photograph. What it carried is not known.
     trim.cube(10.55, 16.215, 4.07, 10.905, 16.285, 4.13, "cap")
     # Narrow pavement along the foot of the front.
@@ -741,8 +769,18 @@ def nave(core, trim, inner, floors, wood, iron, stones):
     room = box(-x, y0, x, y1)
     inlay = box(-x + 0.5, y0 + 0.5, x - 0.5, y1 - 0.75)
     steps = box(-2.55, 19.95, 2.55, 21)
-    floors.slab(room.difference(inlay).difference(steps), 0.4, FLOOR, "border")
-    floors.slab(inlay.difference(steps), 0.4, FLOOR, "tile")
+    # One slab with two finishes. A wall down the inlay seam would be internal.
+    slab = room.difference(steps)
+    for patch, finish in ((slab.difference(inlay), "border"), (inlay, "tile")):
+        for tri in triangles(patch):
+            floors.face([(a, b, FLOOR) for a, b in tri], finish)
+    for tri in triangles(slab):
+        floors.face([(a, b, 0.4) for a, b in reversed(tri)], "border")
+    edge = ring(slab.exterior)
+    if not slab.exterior.is_ccw:
+        edge.reverse()
+    for a, b in zip(edge, edge[1:] + edge[:1]):
+        floors.face([(*a, 0.4), (*b, 0.4), (*b, FLOOR), (*a, FLOOR)], "border")
     floors.slab(box(-0.81, DEEP + 0.001, 0.81, y0), 0.4, FLOOR - 0.001, "cream")
     skirt = lambda p, a, c: inner.block(p, a, c, FLOOR - 0.002, FLOOR + 0.14, 0.018, 0.001, "rose")
     left, right = Path.poly([(-x, y0), (-x, y1)]), Path.poly([(x, y1), (x, y0)])
