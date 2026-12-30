@@ -20,13 +20,13 @@ with two portholes one over the other, a framed group of three tall lights, and 
 is on a postcard: a stone portal round two openings, the closed end of the portico, a loggia of three bays bordered with dentils, raised pale letters, and a banded pillar on the
 corner that carries the flagpole. The air picture of 1940 gives its roofs: a hall raised 1.05 m above the rest, a pale terrace beside it, and parapets between. The depth of the
 recesses, the deeper wash of the sea front, its walls to the yard and all rooms inside it are (inferred). So are the store and yard wall to the west, the chimney, the
-downpipes, the lamps and the furniture other than the pharmacy's fixed fittings. An older house that stood against the wing's west end is not built.
+downpipes, the lamps and the furniture other than the pharmacy's fixed fittings. Against the wing's blank west wall stands the older two-storey neoclassical house (later lost; date of loss not known), built as its own named part (`Lost • Older house`): south front setback, plinth, stringcourse, stepped classical cornice, parapet, east-bay barred ground window and segmental-arched shuttered upper window from the postcard (`casa-littoria.jpg`) and `O0615`; west end, west-bay ground doorway and upper shuttered window from `O0375`; flat roof footprint from `aerial.jpg` (1940); plain north and west walls, dark shutter colour and internal slabs are (inferred).
 Colours: the render is white (thesis pp. 48 and 70). Oxide red for the lines that read dark in the photograph and
 cream joinery are (inferred). Floor tiles follow the note on sheet A: a white band against the walls, a second band,
 then white with rose or white with yellow, and all yellow in the washrooms; the 20 cm tile is (inferred).
 """
 
-from math import cos, degrees, pi, radians, sin, tan
+from math import asin, cos, degrees, pi, radians, sin, tan
 import random
 
 import bpy
@@ -80,7 +80,7 @@ PILLAR = (17.27, -0.56, 0.53)                     # the banded pillar on the cor
 WFL = 0.02                                        # the floor of its portico, on a level with the pavement
 
 SITES = {"townhall": dict(site="22", **canon.place("townhall"),
-                          plot=[(-4, -3), (45, -3), (45, 51), (-6, 51)], street=[(45, -3), (55, -3), (55, 62), (45, 62)])}
+                          plot=[(-10, -3), (45, -3), (45, 51), (-10, 51)], street=[(45, -3), (55, -3), (55, 62), (45, 62)])}
 VIEWS = dict(
     piazza=dict(at=(53.5, 3.0, 1.72), to=(29.5, 25.0, 6.7), lens=27, day="1939-03-21", hour=7.6, sky="clear", stops=-0.8),
     front=dict(at=(33.5, -6.6, 1.72), to=(30.6, 20.0, 5.9), lens=26, day="1939-03-21", hour=8.3, stops=-0.6),
@@ -166,7 +166,9 @@ def palette():
         courtpave=M.surface("Court paving", "precast_stone_paving", "bdb199", 0.75, 0.6, 0.004),
         marble=M.terrazzo("White marble", "eceae2", ["ffffff", "d9d7cf", "c6c5bf"], 0.12, 150),
         jar=M.paint("White majolica", "efece2", 0.12), amber=M.paint("Amber glass", "5a2f12", 0.08), green=M.paint("Green cloth", "3f5a43", 0.95),
-        paper=M.paint("Paper", "ece5d2", 0.85), leather=M.paint("Leather", "4a2c1c", 0.45))
+        paper=M.paint("Paper", "ece5d2", 0.85), leather=M.paint("Leather", "4a2c1c", 0.45),
+        oldplinth=M.stone("Older house dark plinth", "4a4946", "3b3a38", rough=0.84),
+        shutter=M.paint("Older house shutters", "344139", 0.48))
 
 
 # Small parts ----------------------------------------------------------------
@@ -1371,6 +1373,170 @@ def wing(o):
         chair(w, 11.95 + 0.85 * k, 9.3, 0.0, UP)
 
 
+def _seg_arch(s, z0, w, z_spring, z_crown, n=12):
+    """Segmental-arched opening polygon in (s, z) wall coordinates."""
+    hw = w / 2
+    rise = z_crown - z_spring
+    # Circle through (-hw, z_spring), (0, z_crown), (+hw, z_spring)
+    r = (hw * hw + rise * rise) / (2 * rise)
+    zc = z_crown - r
+    theta = asin(hw / r)
+    arc_pts = [(s - r * sin(theta - 2 * theta * k / n), zc + r * cos(theta - 2 * theta * k / n)) for k in range(n + 1)]
+    return Polygon([(s - hw, z0), (s + hw, z0), (s + hw, z_spring)] + list(reversed(arc_pts)) + [(s - hw, z_spring)])
+
+
+def _shutter_leaf(wood, path, s0, z0, wide, z_spring, z_crown, side, angle_deg, d=0.025):
+    """External louvred wooden shutter leaf (persiana) hinged at outer jamb.
+    side = -1 for left jamb (swings outward-left), +1 for right jamb (swings outward-right).
+    angle_deg = 0 closed (spanning across opening), 150 folded nearly flat open against wall."""
+    hinge_s = s0
+    p = path.map(hinge_s, 0, d)
+    t = path.map(hinge_s + 0.01, 0, d) - path.map(hinge_s - 0.01, 0, d)
+    t.normalize()
+    n = Vector((t.y, -t.x, 0))  # outward normal (same as Path.map +d direction)
+    a = radians(angle_deg)
+    u = (-side * cos(a)) * t + sin(a) * n
+    e = p + u * wide
+    # Build leaf on its own 2-point Path (always oriented so outward normal is consistent)
+    leaf_path = Path.poly([(p.x, p.y), (e.x, e.y)] if side < 0 else [(e.x, e.y), (p.x, p.y)])
+    # Top edge follows half-arch profile ordered strictly left-to-right (ls = 0 -> wide)
+    nseg = 6
+    rise = max(0.02, z_crown - z_spring)
+    top_pts = []
+    for k in range(nseg + 1):
+        ls = wide * k / nseg
+        # frac = 0 at hinge, 1 at centre meeting stile
+        frac = (k / nseg) if side < 0 else (1.0 - k / nseg)
+        zt = z_spring + rise * (1.0 - (1.0 - frac) ** 2)
+        top_pts.append((ls, zt))
+    outer = Polygon([(0.0, z0), (wide, z0)] + list(reversed(top_pts)))
+    # Frame stiles/rails + mid rail + horizontal louvre slats (solid panels, zero thin sheets)
+    stile = 0.065
+    inner = outer.buffer(-stile, join_style=2)
+    mid_z = z0 + (z_spring - z0) * 0.46
+    mid_rail = box(0, mid_z - 0.04, wide, mid_z + 0.04)
+    wood.panel(leaf_path, outer.difference(inner).union(mid_rail.intersection(outer)), 0.018, -0.018, "shutter", "shutter", "shutter", "shutter")
+    # Louvred infill panel recessed slightly inside stiles with raised horizontal slat ribs
+    wood.panel(leaf_path, inner, 0.008, -0.008, "shutter", "shutter", "shutter", "shutter")
+    z = z0 + stile + 0.055
+    while z < z_spring - 0.04:
+        if abs(z - mid_z) > 0.055:
+            wood.block(leaf_path, stile, wide - stile, z - 0.014, z + 0.014, 0.014, -0.014, "shutter")
+        z += 0.065
+
+
+def older_house(o):
+    """The older two-storey neoclassical house abutting the lost wing's blank west wall (later lost; date not known).
+
+    Measured from four photographs together:
+      - South setback (y = 2.50 m), dark plinth (z = 0.00), stringcourse (3.92-4.05), stepped cornice (7.75-8.12),
+        parapet coping (8.64), east-bay barred ground window (x = -0.25, w = 0.98, z = 0.62-2.22) and segmental-arched
+        shuttered upper window (x = -0.15, w = 1.30, z = 5.05-7.05) from casa-littoria.jpg and O0615.
+      - West wall (x = -7.50 m), west-bay ground doorway (x = -4.95, w = 1.06) and west-bay upper shuttered window
+        (x = -4.95, w = 1.30) from O0375 (Livadiotti & Rocco 1996 fig. 213).
+      - Flat roof footprint north to y = 9.50 m from aerial.jpg (1940).
+    Plain north and west walls, dark shutter colour and internal slabs are (inferred).
+    """
+    w, wood, g = o["older"], o["older wood"], o["older glass"]
+    q = dict(o, walls=w, trims=w, wood=wood, panes=g, inner=w, floors=w, iron=w)
+
+    ys, yn, xw = 2.50, 9.50, -7.50
+    xe_s = SX[0] + (ys - SEA) / (5.75 - SEA) * (1.51 - SX[0])  # 2.130, flush on lost wing's west face
+    par = 8.64
+    # Walk anticlockwise so outward normal faces outside on every side:
+    # 0: west wall (-7.50, 9.50 -> 2.50), 1: south wall (y=2.50, -7.50 -> 2.13),
+    # 2: east abutment against lost wing (2.13, 2.50 -> 1.51, 5.75), 3: east yard wall (1.51, 5.75 -> 9.50), 4: north wall (y=9.50)
+    rim = [(xw, yn), (xw, ys), (xe_s, ys), (1.51, 5.75), (1.51, yn)]
+    front = Path.poly(rim, closed=True)
+    f = front.at
+    south = lambda x: f[1] + (x - xw)
+
+    # Openings on south front (2 symmetric bays: west x = -4.95, east x = -0.15 / -0.25)
+    door_w = rect(south(-4.95), -0.22, 1.06, 2.44)                       # west ground doorway (z = -0.22..2.22, O0375)
+    win_ge = rect(south(-0.25), 0.62, 0.98, 1.60)                        # east ground barred window (z = 0.62..2.22, postcard)
+    win_uw = _seg_arch(south(-4.95), 5.05, 1.30, 6.85, 7.05)             # west upper shuttered window (O0375)
+    win_ue = _seg_arch(south(-0.15), 5.05, 1.30, 6.85, 7.05)             # east upper shuttered window (postcard & O0615)
+
+    w.wall(front, 0.45, LOW, par - 0.14, [door_w, win_ge, win_uw, win_ue], back="inside")
+
+    # Parapet coping around all four sides (z = 8.50..8.64), stopping cleanly at the lost wing seam on the south
+    w.profile(front, [(-0.48, par - 0.14), (0.04, par - 0.14), (0.04, par - 0.10), (0.11, par - 0.08), (0.11, par - 0.01), (0.09, par), (-0.48, par)], "frame", 0.002, f[2] - 0.005)
+    w.profile(front, [(-0.48, par - 0.14), (0.05, par - 0.14), (0.05, par), (-0.48, par)], "frame", f[2] + 0.002, front.length - 0.002)
+
+    # Classical stepped roof cornice wrapping west and south fronts (z = 7.75..8.12, projects 0.29 m)
+    cornice = [
+        (-0.02, 7.74), (0.09, 7.74), (0.09, 7.82), (0.13, 7.85), (0.13, 7.93),
+        (0.29, 7.98), (0.29, 8.10), (0.26, 8.12), (-0.02, 8.12),
+    ]
+    w.profile(front, cornice, "frame", 0.002, f[2] - 0.005)
+
+    # Projecting horizontal stringcourse wrapping west and south fronts (z = 3.92..4.05, projects 0.13 m)
+    string = [(-0.02, 3.91), (0.09, 3.91), (0.13, 3.96), (0.13, 4.03), (0.11, 4.05), (-0.02, 4.05)]
+    w.profile(front, string, "frame", 0.002, f[2] - 0.005)
+
+    # Dark plastered plinth along west, south (split round west doorway), and north fronts (LOW..0.00)
+    w.block(front, 0.002, south(-4.95 - 0.54), LOW, 0.00, 0.032, -0.02, "oldplinth")
+    w.block(front, south(-4.95 + 0.54), f[2] - 0.004, LOW, 0.00, 0.032, -0.02, "oldplinth")
+    w.block(front, f[3] + 0.002, front.length - 0.002, LOW, 0.00, 0.032, -0.02, "oldplinth")
+
+    # Ground-floor east barred window: projecting sill, eared flat lintel with raised keystone, casement & iron bars
+    se = south(-0.25)
+    ledge(w, front, se - 0.59, se + 0.59, 0.50, 0.12, 0.12, "frame", into=0.06)
+    ear_ge = unary_union([
+        box(se - 0.72, 2.20, se + 0.72, 2.58),
+        box(se - 0.72, 2.00, se - 0.49, 2.22),
+        box(se + 0.49, 2.00, se + 0.72, 2.22),
+        box(se - 0.11, 2.20, se + 0.11, 2.66),
+    ]).difference(win_ge)
+    w.panel(front, ear_ge, 0.055, -0.02, "frame", "frame", "frame", "frame")
+    window(q, front, se, 0.62, 0.98, 1.60, 2, 3, d=-0.20, mat="door", knob=False)
+    for k in range(3):
+        sb = se - 0.30 + 0.30 * k
+        w.tube([front.map(sb, 0.60, -0.08), front.map(sb, 2.24, -0.08)], 0.011, "iron", 8)
+    for zb in (1.02, 1.42, 1.82):
+        w.tube([front.map(se - 0.51, zb, -0.08), front.map(se + 0.51, zb, -0.08)], 0.011, "iron", 8)
+
+    # Ground-floor west entrance doorway: threshold, eared keystone lintel, recessed double timber door
+    sw = south(-4.95)
+    w.block(front, sw - 0.58, sw + 0.58, LOW, -0.20, 0.10, -0.46, "kerb")
+    ear_dw = unary_union([
+        box(sw - 0.76, 2.20, sw + 0.76, 2.58),
+        box(sw - 0.76, 2.00, sw - 0.53, 2.22),
+        box(sw + 0.53, 2.00, sw + 0.76, 2.22),
+        box(sw - 0.11, 2.20, sw + 0.11, 2.66),
+    ]).difference(door_w)
+    w.panel(front, ear_dw, 0.055, -0.02, "frame", "frame", "frame", "frame")
+    doors(q, front, sw, -0.20, 1.06, 2.40, 2, 1.95, -0.20, "door", "door")
+
+    # Upper-floor segmental-arched shuttered windows (west & east bays)
+    for bx, win_poly, open_l, open_r in (
+        (-4.95, win_uw, 155, 155),   # west bay: both dark shutters folded open against wall (O0375)
+        (-0.15, win_ue, 0, 72),      # east bay: left shutter closed, right ajar outward (casa-littoria.jpg)
+    ):
+        su = south(bx)
+        ledge(w, front, su - 0.74, su + 0.74, 4.92, 0.13, 0.12, "frame", into=0.06)
+        # Segmental-arched moulded lintel with eared ends and raised central keystone
+        arch_outer = _seg_arch(su, 6.82, 1.66, 7.12, 7.34)
+        ear_u = unary_union([
+            arch_outer,
+            box(su - 0.83, 6.62, su - 0.65, 7.12),
+            box(su + 0.65, 6.62, su + 0.83, 7.12),
+            box(su - 0.12, 7.02, su + 0.12, 7.40),
+        ]).difference(win_poly)
+        w.panel(front, ear_u, 0.055, -0.02, "frame", "frame", "frame", "frame")
+        # Recessed timber casement + glazing inside segmental opening
+        window(q, front, su, 5.05, 1.30, 1.80, 2, 4, d=-0.22, mat="joinery", knob=False)
+        # External dark louvred wooden shutters (persiane)
+        _shutter_leaf(wood, front, su - 0.65, 5.07, 0.64, 6.84, 7.03, -1, open_l)
+        _shutter_leaf(wood, front, su + 0.65, 5.07, 0.64, 6.84, 7.03, +1, open_r)
+
+    # Interior floor slabs and dark flat roof slab (so no opening sees into void and 1940 sees dark flat roof)
+    inner = Polygon(rim).buffer(-0.42, join_style=2)
+    w.slab(inner, LOW, 0.02, "terrazzo")
+    w.slab(inner, 3.85, 4.10, "inside", under="inside")
+    w.slab(inner, 7.85, 8.08, "roof", under="inside")
+
+
 def build(key="townhall"):
     scene = bpy.context.scene
     group = bpy.data.collections.new("Municipio")
@@ -1379,7 +1545,15 @@ def build(key="townhall"):
     names = dict(walls=("Walls", 0.010), trims=("Frames, strings and copings", 0.005), wood=("Joinery", 0.0025), panes=("Glazing", 0), iron=("Metalwork", 0),
                  floors=("Floors and roofs", 0.004), inner=("Interior", 0.003), post=("Post office letter box", 0.0008))
     o = {k: Body(n, group, b) for k, (n, b) in names.items()}
-    o.update({"wing": Body("Lost • Seaward wing", group, 0.005), "wing wood": Body("Lost • Seaward wing, joinery", group, 0.0025), "wing glass": Body("Lost • Seaward wing, glazing", group), "paving": Body("Pavement", group, 0.004)})
+    o.update({
+        "wing": Body("Lost • Seaward wing", group, 0.005),
+        "wing wood": Body("Lost • Seaward wing, joinery", group, 0.0025),
+        "wing glass": Body("Lost • Seaward wing, glazing", group),
+        "older": Body("Lost • Older house", group, 0.005),
+        "older wood": Body("Lost • Older house, joinery", group, 0.0025),
+        "older glass": Body("Lost • Older house, glazing", group),
+        "paving": Body("Pavement", group, 0.004),
+    })
     main(o, mats)
     if DRAWN_SIGN:
         sign = o["sign"] = Body("Unbuilt • Casa del Fascio lettering", group)
@@ -1387,6 +1561,7 @@ def build(key="townhall"):
         lettering(sign, WEST_BLOCK, "FASCIO", 27.12 - WEND, 29.38 - WEND, 6.52, 0.40)
         rods(sign, WEST_BLOCK, 26.56 - WEND, 6.52, 8.18, 0.58)
     wing(o)
+    older_house(o)
     made = [b.make(mats) for b in o.values()]
     arredi.council(group, FL)
     import ruin
