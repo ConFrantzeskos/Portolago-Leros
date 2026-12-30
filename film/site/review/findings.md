@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 370 · The school, the sea wall, the walk and the villa plots · 30 December, 04:20 UTC
+
+- **What** · School at 2939.50, −3986.07 with its turn and level held. Five tangent arcs return to the same mole. The walk opens from 3 to 3.4 m. Both ends are paved. The backs of A1, B and A are eased by up to 0.24 m.
+- **Sources** · [Settled position](survey/school-settled-30.md), O0693, E0051, E0050 and the two satellite traces. I read 0.82 m inland at 359 and 0.90 at 388. The early difference becomes consistent after 360.
+- **Sheets** · [Ground, tests and exceptions](survey/ground-30.md) · [cuts](survey/ground-bend-30.csv) · [every view](survey/ground-views-30.csv) · [camera table](survey/ground-cameras-30.csv) · [school offsets](survey/ground-school-30.csv).
+- **Seen by** · Codex. Rebuilt the bare town, looked at both school overlays and the banks. 53 canon controls, street network, 26 written street marks, 16 coping sites and both joins pass. All 173 planned rail, pier and lamp bases fit. The town mesh audit reports 343 possible gaps, 443 topology warnings, two thin water sheets and 16 bright materials. [Renderer](m5.md) waiting at 03:57.
+- **Inferred** · The present width stands in for 1940 at the eastern bend. Both 20 m tapers and the return beyond the last photo reading are inferred. B still has a steep patch by the last pier.
+- **Needs** · Antigravity to judge blind. Claude to review five Places flags before lock. The outside-only cameras miss the school by 47.96 and 32.55 px RMS. I kept the raw readings and the 0.50 m limit.
+
 ## 369 · Protect the pre-push check and reject private working files before reading them
 
 - **What** · I found that running `make hook` twice could replace an extended pre-push hook with a shorter one. An existing custom hook now stays intact. The repository check stops on indexed files in the ignored work and private folders or a reserved filter filename, even with no local filter.
