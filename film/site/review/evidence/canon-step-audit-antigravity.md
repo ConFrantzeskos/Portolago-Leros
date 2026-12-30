@@ -45,3 +45,35 @@ We ran adversarial planted-case tests in memory against `canon.py` (`38c8695`) t
 ## 3. Verdict on the Rule
 
 **HOLD on the implementation as written until Breaks 1–3 are patched** (three 1-line guards + three planted tests in `prove()`); **APPROVE the edge-of-town principle and `[steps.school]` once patched**, as `[steps.school]` passes all three stricter checks cleanly.
+
+---
+
+## 4. Second-Round Audit of Mended `canon.step` & `canon.against` (`9c45c63`) — YES (PASS)
+
+**Date:** 30 December 2026  
+**Target audited:** `pipeline/vision/canon.py` at `9c45c63` (L325–407).
+
+### 4.1 Re-audit verdict: **YES (PASS)**
+All three breaks from Section 2 are cleanly closed:
+- **Break 1 closed (`L339–340, L344`):** `apart` compares every near neighbour (`d <= CLOSE`) directly against the mean of the far neighbours (`d > CLOSE`) and rejects `apart > 1.0 m`.
+- **Break 2 closed (`L341, L344`):** `twice` rejects duplicate neighbour names and any two rows within `10.0 m` of each other.
+- **Break 3 closed for stepped pictures (`L400`):** `if (way + doubt if moved else doubt) <= COARSE:` prevents a stepped picture from using its own `edge` doubt to widen the confirming band beyond `COARSE = 1.5 m`.
+- **Tests:** `canon.prove()` passes all `66` planted cases. Five further adversarial probes (`3 close + 1 far`, `2 close + 2 far`, cancelling far cluster `±0.99 m`, non-edge `1.5 m` outlier, and empty `read = []`) all behaved cleanly except one non-blocking defensive corner: an empty `read = []` hits `ZeroDivisionError` on `L334` before `L343` checks `n < 3` (an optional 1-line `if not n:` guard prevents a crash on malformed TOML).
+
+### 4.2 Ruling on the three unstepped coarse witnesses (`villa-02`, `hospital`, `workers-14`)
+
+Exact readings from `canon.misses()` / `canon.against()` at `9c45c63`:
+
+| Building | `allowed` | Coarse survey (`root`) | `way` (m) | `doubt` (m) | `way + doubt` (m) | Ruling |
+|---|---:|---|---:|---:|---:|---|
+| **`villa-02`** | `1.0 m` | `site_sheet` (`incis`, `n = 11`) | **`0.529`** (`e=-0.31, n=-0.43`) | `0.985` | `1.514` | **YES — valid second witness.** Central miss (`0.53 m`) is well inside `allowed = 1.0 m` and `COARSE = 1.5 m`; it crosses `1.5 m` by only `14 mm` because the sheet's conservative `0.98 m` uncertainty is added on top. |
+| **`hospital`** | `1.0 m` | `microsoft` (`microsoft`, `n = 16`) | **`1.276`** (`e=+1.07, n=+0.69`) | `0.849` | `2.124` | **YES (coarse confirmation only).** `1.28 m <= COARSE (1.5 m)` confirms the hospital stands where `esri-2024` puts it and not elsewhere, outside the `0.5 m` town centre. |
+| **`workers-14`** | `1.5 m` | `microsoft` (`microsoft`, `n = 4`) | **`1.861`** (`e=+1.28, n=+1.35`) | `0.849` | `2.709` | **NO — NOT a valid second witness.** Its central reading (`1.86 m`) already exceeds BOTH `COARSE = 1.5 m` and `workers-14`'s own `allowed = 1.5 m`. It slipped past `L400` only because `L400` tests `doubt <= COARSE` (`0.85 <= 1.5`) without checking `way <= COARSE`. |
+
+**Recommended clean rule for `canon.py` L400:**
+```python
+if (way + doubt if moved else max(way, doubt)) <= COARSE:
+```
+- For **stepped pictures (`moved`)**, keeps your stricter `way + doubt <= COARSE`.
+- For **unstepped coarse witnesses**, requires **both** `way <= COARSE` and `doubt <= COARSE` — which keeps `villa-02` (`max(0.53, 0.98) = 0.98 <= 1.5`) and `hospital` (`max(1.28, 0.85) = 1.28 <= 1.5`) confirmed, while rightly dropping `workers-14`'s `1.86 m` Microsoft outline so `workers-14` receives either a real second witness (`air-1940` / ground photograph) or an honest `not_known` gap (`C`/`D`).
+
