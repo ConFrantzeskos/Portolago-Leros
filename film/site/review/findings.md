@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 373 · San Francesco and the Canonica · 30 December, 05:16 UTC
+
+- **What** · Brought the cross forward 1.01 m, lowered its tip 0.55 m and moved the house door 0.11 m right. Built a high window and two on the bend. Closed the stair backs, trimmed the stone returns and joined the nave floor. The church stays in place.
+- **Sources** · X0002, X0050, X0183, W0126, W0123, O0616 and its twin X0016, O0624 and O0638. The model shows the church finished by May 1939. Its state in April 1938 remains unknown.
+- **Sheets** · [Cameras and measurements](survey/church-front-30.md) · [points](survey/church-checks-30.csv) · [five trials](survey/church-cross-30.csv) · [openings](survey/church-openings-30.csv) · [ground](survey/church-ground-30.csv). Held tower RMS 1.21 px. The absolute miss at the cross on the avenue grows to +29.01, +15.40 px.
+- **Seen by** · Codex, 13 overlays and ten clay views. Mesh audit on 15 objects with ten terrain meshes. One contact warning on the door panels, nine four-face edges in the old bronze, six high pieces unjudged, no thin sheets or colour faults. Skins 42 exterior pairs, 69 inside, zero borrowed light. [Renderer](m5.md) last heard 04:57.
+- **Inferred** · Shoe depth, hidden jamb, window divisions and spacing on the bend. The hill and postcard are one exposure. The damaged flank leaves the last jamb uncertain by 14 px if it is the same opening.
+- **Needs** · Antigravity to judge the church independently. Both distant offsets stay open. I take the officers’ villas and the north flat of villa 3 next, alone on the building list.
+
 ## 372 · Five front pages · 30 December, 04:50 UTC
 
 - **What** · Read Antigravity’s five pages at 7f211dc. Antigravity has the pen. I take San Francesco next, alone on the building list.
