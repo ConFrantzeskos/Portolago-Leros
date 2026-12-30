@@ -34,6 +34,7 @@ ENDS = 0.6                                 # a house is turned wrong when its en
 LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
 STREET = 0.9                               # further over the kerb than this and the whole house is in the wrong place, not a wall of it
 NEIGHBOURS = 120.0                         # how far from a house, in metres, a neighbour may stand and still tell how a picture lies there
+CLOSE, WIDER = 90.0, 180.0                 # at the edge of town: one house this close, middle to middle, and three more this far that say the same
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
 
 GRADES = dict(A="photographed", B="measured", C="drawn", D="inferred", E="imagined")          # what an element rests on, best first
@@ -324,17 +325,22 @@ def misses(k, v, who, ours=None):
 def step(k, root):
     """How far one picture lies off just at this house, measured on its neighbours (frame.toml, [steps]) and never on the house itself: east, north, what is left in
     doubt, and the faults of the step. A picture stretched over hills lies a metre off here and not there. That is no excuse for a house, so the neighbours are three at
-    the least, they stand close by, they agree with one another, and the step is smaller than a mistake that has to show."""
+    the least, they stand close by, they agree with one another, and the step is smaller than a mistake that has to show.
+    A house at the edge of town may have one neighbour left. Then that one stands within CLOSE and three more within WIDER say the same, and the whole of what they
+    disagree by stays in doubt."""
     for name, s in layer("frame").get("steps", {}).items():
         if k in s["holds"] and root in s["roots"]:
             n, (x, y) = len(s["read"]), on_grid(k, [settled(k)["sheet"]])[0]
             e, w = (sum(r[i] for r in s["read"]) / n for i in (3, 4))
             loose = (sum((r[3] - e) ** 2 + (r[4] - w) ** 2 for r in s["read"]) / n) ** 0.5
+            away = [hypot(r[1] - x, r[2] - y) for r in s["read"]]
+            edge = n > 3 and min(away) <= CLOSE and max(away) > NEIGHBOURS
+            reach = WIDER if edge else NEIGHBOURS
             bad = [f"{k}: the step '{name}' {why}" for wrong, why in (
                 (n < 3, f"rests on {n} neighbours, three at the least"), (any(r[0] == k for r in s["read"]), "was measured on the house itself"),
-                (any(hypot(r[1] - x, r[2] - y) > NEIGHBOURS for r in s["read"]), f"was measured on a house more than {NEIGHBOURS:.0f} m away"),
+                (max(away) > reach, f"was measured on a house more than {reach:.0f} m away"),
                 (hypot(e, w) > COARSE, f"is {hypot(e, w):.1f} m, and so much is a mistake to be found"), (loose > 1.0, f"rests on neighbours that disagree by {loose:.1f} m")) if wrong]
-            return (0.0, 0.0, 0.0, bad) if bad else (e, w, loose / n ** 0.5, [])
+            return (0.0, 0.0, 0.0, bad) if bad else (e, w, loose if edge else loose / n ** 0.5, [])
     return None
 
 
@@ -414,13 +420,15 @@ def askew(k, v, ours):
 
 
 def together(d):
-    """A shift that all buildings share is a fault of the frame. It hides in every single one of them because each is still within what is allowed."""
+    """A shift that all buildings share is a fault of the frame. It hides in every single one of them because each is still within what is allowed.
+    Where a picture lies off by a step of its own (step), that step is taken away first: it belongs to the picture there and not to the town."""
     way = {}
     for k in d:
         v = settled(k)
         for who in v.get("measured", {}) if stands(v) and (v.get("foot") or v.get("feet")) else ():
-            off = misses(k, v, who)
-            way.setdefault(who, []).append((sum(m[1] for m in off) / len(off), sum(m[2] for m in off) / len(off)))
+            off, moved = misses(k, v, who), step(k, layer("frame").get("surveys", {}).get(who, {}).get("root"))
+            de, dn = moved[:2] if moved and not moved[3] else (0.0, 0.0)
+            way.setdefault(who, []).append((sum(m[1] for m in off) / len(off) - de, sum(m[2] for m in off) / len(off) - dn))
     bad = []
     for who, w in way.items():
         e, n = sum(a for a, _ in w) / len(w), sum(b for _, b in w) / len(w)
@@ -628,9 +636,16 @@ def prove():
             turned[name] = bool(found) == bool(want)
         # A picture that lies off by a step counts for a house when its neighbours say so, and for no other reason
         near = [[f"n{i}", 2540.0 + 20 * i, -3880.0, 1.1, 0.1 * i] for i in range(4)]
+        _read = {n: {} for n, _ in LAYERS}
+        _read["places"] = town()
+        x2, y2 = on_grid("h2", [settled("h2")["sheet"]])[0]
+        lone = [["close by", x2 + 40.0, y2, 1.1, 0.0]] + [[f"w{i}", x2 + 140.0 + 15 * i, y2, 1.1, 0.2 * i - 0.2] for i in range(3)]
         for name, said, east, want in (("a picture off by a step that four neighbours show", near, 1.1, 0), ("the same, and the house 1.4 m out besides", near, 2.5, 1), ("the same step, and the house not off", near, 0.0, 1),
                                        ("a step on two neighbours", near[:2], 1.1, 1), ("a step measured on the house itself", [["h2", *near[0][1:]], *near[1:]], 1.1, 1),
                                        ("a step from the other end of town", [[a, x + 400, *r] for a, x, *r in near], 1.1, 1), ("a step as large as a mistake", [[*r[:3], 2.0, 0.0] for r in near], 2.0, 1),
+                                       ("the edge of town: one house close by and three further off that say the same", lone, 1.1, 0), ("the same, and the house 1.7 m out besides", lone, 2.8, 1),
+                                       ("the three further off alone", lone[1:], 1.1, 1), ("four further off and none close by", [*lone[1:], ["w3", x2 + 130.0, y2, 1.1, 0.0]], 1.1, 1),
+                                       ("one close by and two further off", lone[:3], 1.1, 1), ("one close by that says otherwise", [[*lone[0][:3], -1.6, 0.0], *lone[1:]], 1.1, 1),
                                        ("a step on neighbours that disagree", [[*r[:3], 1.1 + 2 * (-1) ** i, 0.0] for i, r in enumerate(near)], 1.1, 1)):
             _read = {n: {} for n, _ in LAYERS}
             houses = town()
@@ -638,6 +653,13 @@ def prove():
             _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=said))
             found, good, _, _ = against("h2", houses["h2"], outlines()["h2"])
             turned[name] = bool([b for b in found if "undecided" not in b]) == bool(want) and ("paper" not in good)
+        # The step of a picture at one house is no fault of the town, and a town that is out is found in spite of it
+        for name, all_, want in (("a picture's step at one house, and the town right", 0.0, 0), ("the same step, and every house 0.3 m out", 0.3, 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses, other=lambda k, c, e, n: (e + 1.1 * (k == "h2"), n + all_))
+            _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=near))
+            turned[name] = bool(together(houses)) == bool(want)
         # A long house turned about its own middle: its middle is right and its ends aren't
         for name, long_, off, margin, want in (("a long house turned by 4.6 degrees", 60, 4.6, 0.2, 1), ("the same read a quarter round", 60, 94.6, 0.2, 1), ("a long house turned by half a degree", 60, 0.5, 0.2, 0),
                                                ("the same 4.6 degrees by a reader who isn't sure", 60, 4.6, 5.0, 0), ("a short house turned by 4.6 degrees", 12, 4.6, 0.2, 0), ("a turn without its source", 60, 0.0, None, 1)):

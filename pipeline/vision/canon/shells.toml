@@ -108,7 +108,7 @@ inferred = [
   "The inscription on the drawing is unreadable on the house, so the tablet is blank. The dark object on the roof is omitted",
 ]
 off = "Hall 16.07 by 8.71 m, 8.90 m above datum. Its north end meets the arch 0.073 m from the free solution. The southern roof corner misses by 11 px on the postcard. The rear heads disagree by up to 0.65 m between views. Porch depth uncertain by about 0.5 m. The plinth reads 1.38 to 1.69 m and is built at 1.45. The apparent foot on fig. 202 reads 0.5 to 0.6 m high. Actual rear corners miss the two 1940 marks by 0.77 and 0.95 m within the allowance of 1.2 m. The near edge of the middle window on O0619 misses by 10.36 px at row 500. Moving it 0.50 m spoils both street views. See film/site/review/survey/balilla-built-29.md and balilla-east-30.md"
-judged = {}
+judged = { antigravity = "passes" }       # E128 on 371. Built by Codex
 
 [church]
 searched = "File 01, church catalogue and site archive, X0002 figs 40, 41 and 43, X0050 figs 220–222, X0183 pp. 246–247, W0123–126, W0157, the hill and street photographs and the postcard X0016. Exclude fig. 42 and the early fortress design. Built by May 1939. The state in April 1938 is unknown"
@@ -122,4 +122,4 @@ inferred = [
   "Finishes, glass colour, lamps, benches and soft furnishings",
 ]
 off = "Front tower held RMS 1.21 px per coordinate. Cross centre misses by 0.72 and 0.67 px. Allow 0.10 m at the door and 0.30–0.50 m on the wing. Return windows 6–8 px right on the hill, beside a roof corner 9 px right. On the damaged side one possible jamb misses by 14 px. The whole tower still misses by +30.60, +16.10 px on the avenue and +6.33, −2.93 from the east. Keep the 1 m plan allowance and 0.60 m uncertainty in level open. See film/site/review/survey/church-front-30.md"
-judged = {}
+judged = { antigravity = "passes" }       # E129 on 373. Built by Codex

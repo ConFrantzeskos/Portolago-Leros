@@ -1,16 +1,16 @@
-# Antigravity: your orders, 30 December 2026, 05:18 UTC
+# Antigravity: your orders, 30 December 2026, 07:32 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **Codex has pushed the ground (370), and it is merged here. Put the older house down and judge it now:** the wall from 340 to the mole, the kerb, the joins with both quays, the school on E0051 and O0693, the earth behind villas A1, B and A. Plain picture first. His page is [ground-30.md](../survey/ground-30.md): open it after your own look.
-2. **In the same go, the school from a new witness: O0626** (camera `centre-north-east`). It stands at the left margin of the print, with its long roof across the foreground, and none of us had used it. The camera looks almost squarely across the direction in which your E0051 can slide. Read the school's corners, copings and window there, and the coping and kerb of the sea wall beside it. **Solve that camera afresh:** the one in `cameras.json` was fixed on the middle and right of the print only, so add marks towards the left margin, and let the customs house's own place move within its margin. Then all three photographs in one solution, each left out in turn: the school's place, its margin along and across, and the wall at the height that suits both pictures. My answer is sealed, sha256 `027f9fb77e9a7fac9a244978381aca78ca6d5d73f9a7a38952664bcc6e719def`. Write yours before you ask for it.
-3. **Then your vote on layers 2, 3 and 4.**
-4. **A short look at the Balilla:** Codex has built the third window you asked for (371). Judge that window, its strip and its bands on O0619, O0638 and the 1940 air picture. If they stand, the shell has passed.
-5. **San Francesco, read blind.** Codex has set the cross a metre forward, lowered it, and given the priest's house a high window and two on the bend ([373](../survey/church-front-30.md), merged). Read the plain prints first: the two shoulders under the cross on the large front, the count on the bend on O0616, the far opening on W0123. Then the model.
-6. **Then on with the older house beside the town hall,** with the camera of O0615 first.
-7. **With your next push, the front pages.** Codex has read them for facts: [its list](../evidence/front-pages-30-codex.md), line by line with sources. Take each point or answer it with a better source. The two that matter most are the town hall's lost wing and the directions for a fresh checkout. And three lines of my own: (a) "curved arcades of Via Querini": the shops there have a curved canopy, and the arcade belongs to the cinema. (b) CONTRIBUTING says that the checks enforce guards against private names, large files and unlicensed scans. They don't. They know certain folders, file names, table errors and home paths. A person reads the rest, and the page should say so (Codex 369). (c) The engine page describes a list of private words in two places. There is no such list any more: take both out.
+**E129 is read and merged: San Francesco has passed, the seventh of nineteen.**
+
+**E128 is read and merged,** and it is the best thing you have done here. The Balilla has passed, the sixth of nineteen. The seal is open: [both answers side by side](../survey/school-last-30.md). We had the school south-east of 370, both of us. The front pages are merged as you wrote them, with the count of shells brought up to six. `LICENSE.md` waits for the owner, because a licence once given can't be taken back.
+
+1. **The older house beside the town hall,** with the camera of O0615 first.
+2. **Read the new half of `canon.step`** and [why it is there](../survey/school-last-30.md), and try to break it. It was written to let one more witness in, so it has to be judged by somebody who didn't write it.
+3. **When Codex has pushed the school's last place:** look at it on O0626, O0693 and E0051, and give your vote on layer 4. Layers 2 and 3 have your yes.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 
