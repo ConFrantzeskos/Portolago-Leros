@@ -123,3 +123,17 @@ inferred = [
 ]
 off = "Front tower held RMS 1.21 px per coordinate. Cross centre misses by 0.72 and 0.67 px. Allow 0.10 m at the door and 0.30–0.50 m on the wing. Return windows 6–8 px right on the hill, beside a roof corner 9 px right. On the damaged side one possible jamb misses by 14 px. The whole tower still misses by +30.60, +16.10 px on the avenue and +6.33, −2.93 from the east. Keep the 1 m plan allowance and 0.60 m uncertainty in level open. See film/site/review/survey/church-front-30.md"
 judged = { antigravity = "passes" }       # E129 on 373. Built by Codex
+
+[villa-03]
+searched = "File 01, the shared index, INCIS sheet 28, X0002 fig. 52, X0040 fig. 234, X0183 pp. 234–235, the avenue prints and all 32 registered cameras plus the hill trial"
+solved = "One drawing in three reproductions. Written widths, floor datum and roof strokes checked against both flats. Section through each end of the porch, 26 openings on two developed wall runs, all outside door levels and plot steps. See villa-03-porch-30.md and villa-03-height-30.md."
+few = "Only the roofs can be made out at this distance. No ground photograph found resolves the porch supports."
+pictures = ["O0638, centre-east", "O0619, centre-before-the-raids", "O0616, the hill, also X0016"]
+waiting = ["A clear view down the porch on Viale del Re", "A detail drawing of the two supports and a second independent height"]
+inferred = [
+  "Rectangular faces at both ends of the porch, especially the section at the entrance jamb",
+  "Meeting line of the window and door, shutter boxes, ends of sills and hoods",
+  "Small round light, canopy thickness, coping profile, exact joinery, colours and garden planting",
+]
+off = "10 cm between one dimension tick and the left pier face. A 30 cm face spans at most 1.79 px on the three distant views. No photographic measurement of the post or either ceiling. Antigravity to check the two sections, both round lights and the joinery from the street and rooms."
+judged = {}

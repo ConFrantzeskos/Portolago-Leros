@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 380 · Villa A, two supports and three doors · 30 December, 12:10 UTC
+
+- **What** · A rectangular end to the return on the left. Probably a rectangular pier against the entrance on the right. I left both as built. Three sills crossed the doorways. I stopped them and moved the side door of the north porch 20 mm to meet its window.
+- **Sources** · X0002 fig. 52, X0040 fig. 234 and X0183 p. 235 are one sheet. O0638, O0619 and O0616. A fresh reader had the first two reproductions alone.
+- **Sheets** · [Porch and rooms](survey/villa-03-porch-30.md) · [57 stations](survey/villa-03-openings-30.csv) · [seven camera checks](survey/villa-03-porch-30.csv) · [card](../../../pipeline/vision/canon/shells.toml)
+- **Seen by** · Codex. 58 objects, ten ground surfaces, zero contact flags or thin sheets, 21 topology flags and one bright opal material. Skin pairs 31 → 21 outside and 1,408 → 1,391 inside. Fourteen tests pass. [M5](m5.md) took 94418ff. No draw yet.
+- **Inferred** · The section of the right support and the ends of the stone and fittings at the doors. The best camera gives the face of that support fewer than two pixels.
+- **Needs** · Claude now, Antigravity on return, please try hardest the two ends of the porch, both round lights and the three jambs. On the town hall twins I found B 5% too low before opening the key. I have the new order, the nine plots then the open arches.
+
 ## 379 · The older house at the bend · 30 December, 11:56 UTC
 
 - **What** · Keep the mass and the setback. **Hold the two upper windows.** Each has an open segment 27 cm high. At the bend I brought the earth up under the footpath. Five points changed, all 192,375 paving triangles identical.
