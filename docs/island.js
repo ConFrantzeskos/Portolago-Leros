@@ -5,8 +5,57 @@
   const select = by('places'), cameras = by('cameras'), extents = by('extents');
   const maps = [by('leros'), by('lakki')];
   const statuses = {
-    survey: 'Survey control', matched: 'Site match', estimated: 'Estimated position',
-    disputed: 'Disputed orientation', context: 'Context', area: 'General area', lost: 'Lost site'
+    survey: 'Position surveyed', matched: 'Location identified', estimated: 'Estimated position',
+    disputed: 'Direction uncertain', context: 'Local landmark', area: 'General area', lost: 'Lost site'
+  };
+  // Visitor notes use the same keys as the downloadable island register.
+  const guide = {
+    '01': 'The villa steps back from the corner of the square. The plan locates the house. The windows are our interpretation.',
+    '02': 'Two roof outlines on the modern map belong to one villa on the earlier plan. The front is partly inferred.',
+    '03': 'The plan and elevations of Villa A show how the two homes differ on either side of the dividing wall.',
+    '04': 'Compare the two curved bays. We used related villas to estimate the glazing where the plan gives little detail.',
+    '05': 'A straight band of windows lights the centre of each floor. The site plan locates the block. We used two related designs to fill gaps in the elevations.',
+    '06': 'Follow the stair round the projecting bay. This model uses the Type 3 drawing for one of the six blocks of flats.',
+    '07': 'Two projecting walls shelter the centre. This study follows the Type 1.3 drawings. The exact match to the plot is uncertain.',
+    '08': 'The block turns with the road. We used a Type 3 design with round windows to study this corner.',
+    '09': 'The road junction fixes the corner. The angle of the block on the old plan differs from the outline here. Which way did the door face?',
+    '10': 'A glazed central section separates the entrances. We used the plans of Types 1.3 and 3 to reconstruct this side.',
+    '11': 'One of two possible sites for the flats built on Navarchou Ioannidi in 1940. The building type at this address remains uncertain.',
+    '12': 'The model shows a possible second block on Navarchou Ioannidi before bomb damage. Its size and angle are estimates.',
+    '13': 'A side photograph shows the staircase. The site plan gives the position, but the precise design used here is unclear.',
+    '14': 'The modern outline is wider and less regular. We used a side photograph and the workers’ housing plan for this study.',
+    '15': 'The plan puts a Type A workers’ house by the sea. Later alterations make the original outline hard to trace.',
+    '16': 'The clock tower marks the corner nearest the quay. Find the four passages into the courtyard. The model combines details from several years.',
+    '17': 'Two columns hold up the cinema canopy. The hotel opened in April 1938 and the cinema in October. The model uses the original drawings at an estimated scale.',
+    '18': 'Five arches shade the entrance. Photographs help place the railings. The ground level in the courtyard is approximate.',
+    '19': 'The church of San Francesco was completed in May 1939. Its later name is Agios Nikolaos. We used the early plans to estimate the shape of the annex.',
+    '20': 'Four wings surround an open court. The modern roof map fills it in. Postwar photographs helped us recover the opening.',
+    '21': 'Survey points 5 to 8 locate the sailors’ barracks. Harbour photographs show the upper storey later lost. Its height in this model is an estimate.',
+    '22': 'The round room marks the surviving corner of the town hall. Turn on “Show the lost buildings” to restore the wing that faced the sea.',
+    '22W': 'We modelled two storeys and an arcade facing the square. The depth and the number of arches are estimates. Hide the lost buildings to compare the surviving corner.',
+    '23': 'Two street fronts meet at the customs entrance. The original drawing shows them side by side. We estimated the angle of the corner and the depth of the building.',
+    '24': 'Three doors mark the centre of the infantry barracks. This model shows the main range that faced the street.',
+    '25': 'Survey points 1 to 4 locate the warehouse. Only the end by the quay has a roof. We estimated the spacing of the exposed trusses.',
+    '26': 'Three bays and a balcony on brackets face the quay. Before it became a customs office, the building may have housed officers.',
+    '27': 'Four arches lead to a covered gallery around the corner of the red house. The rear wall is an estimate.',
+    '28': 'The old ice works survive on the ground floor. Converting the building into a home added the upper floors.',
+    '29': 'A stair with five sides marks the north entrance. We estimated the building height and the shape of the rear wing.',
+    'A1': 'The archaeological museum occupies a former school. The same walls served both uses.',
+    'A2': 'The school grounds are identifiable. The dates of the individual wings are still unknown.',
+    'A3': 'Ten square columns line the street. Photographs show the portico. We estimated the height and the depth of the side walls.',
+    'D3': 'The Casa del Balilla housed the Fascist youth organisation. Two rear bays in an aerial view and number 59 on the plan help place it. The model size is approximate.',
+    'D6': 'We placed the cemetery gate on the centre line of the original enclosure. The approach is slightly off that line.',
+    'D7': 'The gate and chapel faced one another. The chapel has changed substantially. Its position on this axis is approximate.',
+    'F1': 'Only the doorway of the old customs house is modelled in detail. The plain block behind it represents the rest of the building.',
+    'F2': 'Look for the small balcony over the entrance to the seaplane base headquarters. A separate plan places the building within 1.23 metres of this position.',
+    'F3': 'The marker locates the museum grounds. For the vaulted tunnel and its lighting, open the detailed study below.',
+    'F4': 'Three curved surfaces once helped listeners detect aircraft. The wall spans about 18 metres. Its orientation here is approximate.',
+    'H': 'The sign across the balcony identifies Hotel Artemis in a recent photograph. It gives no date for the façade.',
+    'P': 'The corner shop has a round window on either side of its entrance. We estimated the partitions and the curve of the canopy.',
+    'P1': 'The town hall and library share the edge of the square. The position of the dividing wall and the depth of the rooms are estimates.',
+    'S': 'Three columns mark the curved entrance. The modern map combines the shop and the bank in one roof outline.',
+    'T': 'A local guide places the tobacco warehouse near the National Bank, opposite the market. The marker shows the search area. The exact outline is unknown.',
+    'X4': 'The memorial to the destroyer Vasilissa Olga and a circular landing help locate the former officers’ club. Its orientation is an estimate.',
   };
   const frame = p => Number.isInteger(p.frame) && p.frame > 0;
   const town = p => p.x >= 2050 && p.x <= 3150 && p.y <= -3490 && p.y >= -4205;
@@ -41,7 +90,7 @@
     const p = current;
     by('site-id').textContent = p.key + ' · ' + (statuses[p.status] || p.status);
     by('place-title').textContent = p.name;
-    by('place-text').textContent = p.evidence;
+    by('place-text').textContent = guide[p.key] || p.evidence;
     const facts = by('facts');
     facts.replaceChildren();
     function line(title, value) {
@@ -52,7 +101,7 @@
     }
     line('Blender', frame(p) ? 'Frame ' + p.frame.toLocaleString('en-GB') : 'No camera stop');
     line('Position', p.lat.toFixed(5) + '° N, ' + p.lon.toFixed(5) + '° E');
-    if (p.sources?.length) line('Footprints', p.sources.map(v => 'MS ' + v).join(', '));
+    if (p.sources?.length) line('Map outlines', p.sources.map(v => 'MS ' + v).join(', '));
     const links = by('place-links');
     links.replaceChildren();
     function link(text, href) {
@@ -61,10 +110,10 @@
       a.href = href;
       links.append(a);
     }
-    if (p.note) link('Site notes', noteBase + p.note);
-    if (/^\d\d$/.test(p.key) && +p.key <= 24) link('Building plate', 'buildings.html#plate-' + p.key);
-    else if (['D6','D7','F1','F2','F3','F4'].includes(p.key)) link('Separate study', 'drawings.html#view-' + p.key);
-    else if (['X4','22W','D3','T'].includes(p.key)) link('Lost site', 'drawings.html#site-' + p.key);
+    if (p.note) link('Sources and measurements', noteBase + p.note);
+    if (/^\d\d$/.test(p.key) && +p.key <= 24) link('Building study', 'buildings.html#plate-' + p.key);
+    else if (['D6','D7','F1','F2','F3','F4'].includes(p.key)) link('Detailed study', 'drawings.html#view-' + p.key);
+    else if (['X4','22W','D3','T'].includes(p.key)) link('Evidence for this site', 'drawings.html#site-' + p.key);
     const preview=by('place-preview');
     preview.replaceChildren();
     const alias={P1:'square',F2:'lepida'};
@@ -76,7 +125,7 @@
       link.href=img.src=file+'.jpg';
       img.alt=p.name+' in the Leros island model';
       img.width=1280; img.height=720;
-      caption.textContent='In situ in the island model · '+p.key;
+      caption.textContent='View in the island model · '+p.key;
       link.append(img);
       preview.append(link,caption);
     }
@@ -216,6 +265,7 @@
     const button=by('model-open'), stage=by('stage'), size=by('model-size'), help=by('model-help');
     const canvas=document.createElement('canvas');
     if (location.protocol==='file:' || !canvas.getContext('webgl2')) return;
+    help.textContent='Choose a place on the map or open the 3D model here. The model downloads when you open it.';
     button.hidden=false;
     async function open() {
       if (button.disabled) return;
@@ -230,12 +280,12 @@
       } catch (error) {
         console.error(error);
         button.disabled=false;
-        button.firstChild.textContent='The model did not load. Try again ';
+        button.firstChild.textContent='Couldn’t load the model. Try again ';
         return;
       }
       button.hidden=true;
       for (const id of ['model-views','model-bar','lost-toggle']) by(id).hidden=false;
-      help.textContent='Drag to move and scroll or pinch to zoom. Turn with the right mouse button or two fingers. Choose a building to read about it below.';
+      help.textContent='Drag to move. Scroll or pinch to zoom. Right-drag or use two fingers to turn. Select a building for its history and sources below.';
       const lost=by('lost');
       lost.checked=false;
       lost.addEventListener('change',()=>model.lost(lost.checked));
