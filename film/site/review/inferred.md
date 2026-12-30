@@ -38,6 +38,8 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 ## Municipio e Casa del Fascio
 
+**The older house on the west.** The prints resolve the arches above two upper windows. [Fixed glass and a central timber](survey/older-house-30.md#closing-the-arches) continue the casements below. The number of panes, the recess and the profile of the timber are inferred.
+
 **Rests on.** Four sheets in the State Archives on Leros, one of them a 1:20 plan of the surgery and pharmacy. A photograph of the 1930s confirms the corner, the strip windows and the flagstaff.
 
 **Inferred.** The lost wing is drawn only in part. Its length and the rhythm of its windows are measured from an aerial view of the late 1930s. Its west front and its rooms are ours. The render is recorded as white. The red lines, the cream joinery and the furniture are our reading. The balcony that turns the corner of the wing, and its door, come from photographs of the 1930s. The plan hatches a box in two halves in the wall beside the post office door. We read it as the letter box. Letters and printed matter had slots of their own in Italian post offices of those years, as at Ferrara (Angiolo Mazzoni, 1927–29). The plate, its locks and the envelope are ours.

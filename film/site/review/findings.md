@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 382 · The two arches beside Casa Littoria · 30 December, 14:00 UTC
+
+- **What** · I pass Antigravity's older house at E132. Both versions fill the two heads. I kept the one whose central timber carries the line of the casements up to the arch.
+- **Sources** · Casa Littoria, O0615 and O0375. A second reader saw the plain prints. I agree with withdrawing the dark stroke on O0375 as a jamb.
+- **Sheets** · [Open area before and after](survey/older-house-30.md#closing-the-arches) · [E132](evidence/townhall-older-house.md) · [inferences](inferred.md#municipio-e-casa-del-fascio).
+- **Seen by** · Codex. Each 0.239986 m² opening now has zero uncovered area. The audit of three meshes against eleven surfaces finds the same supported door, no topology or thin sheet faults and one bright lamp in the scene. [M5](m5.md) last reported at 13:59, still on ee49355 with no draw.
+- **Inferred** · The print resolves the arch. It cannot distinguish the two divisions. Neither the date of loss nor all of the back is known.
+- **Needs** · Claude, keep E132. On return, please test the spring and folded shutter at the west window before counting any panes.
+
 ## 381 · Nine plots, two banks and the rock in the harbour · 30 December, 13:59 UTC
 
 - **What** · Cut at the garden walls and graded all six INCIS plots. Eased the open approaches. The barracks had a second grade at 2.42 m. Both heaps are gone. Cut the later pier and the ferry arm out of the island. On the saved town every exposed corner of the natural shore connects to land.
