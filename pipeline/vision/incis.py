@@ -283,11 +283,24 @@ def whole_tiles(shape, least, size=0.20):
 
 def floor(h, shape, z, field, one="cem_red", two=None, skirt="skirting", high=0.13, top=None):
     """Cement tiles inside a plain border (two, in bedrooms and the kitchen), and a skirting that stops at the doorways."""
-    core = whole_tiles(shape, 0.12)
-    inner = whole_tiles(core, 0.19) if two else core
+    # One bed with a patterned top. Extruding each colour independently
+    # leaves two internal walls along every change of tile.
+    core = whole_tiles(shape, 0.12).simplify(0)
+    inner = whole_tiles(core, 0.19).simplify(0) if two else core
+    bottom, surface = z - 0.03, z + 0.004
     for q, mat in ((shape.difference(core), one), (core.difference(inner), two), (inner, field)):
         for p in kit.pieces(q) if not q.is_empty else ():
-            h.floors.slab(p, z - 0.03, z + 0.004, mat)
+            for tri in kit.triangles(p):
+                h.floors.face([(x, y, surface) for x, y in tri], mat)
+    for p in kit.pieces(shape):
+        for tri in kit.triangles(p):
+            h.floors.face([(x, y, bottom) for x, y in reversed(tri)], one)
+        for i, ring in enumerate([p.exterior, *p.interiors]):
+            pts = kit.ring(ring)
+            if ring.is_ccw != (i == 0):
+                pts.reverse()
+            for (a, b), (c, d) in zip(pts, pts[1:] + pts[:1]):
+                h.floors.face([(a, b, bottom), (c, d, bottom), (c, d, surface), (a, b, surface)], one)
     edge = shape.buffer(-0.0005, join_style=2)
     h.inner.slab(edge.difference(unary_union([edge.buffer(-0.014, join_style=2)] + h.gaps)), z, z + high, skirt)
 
@@ -386,9 +399,11 @@ def range_(h, x, y, z, turn=0.0, w=1.15, deep=0.80, ceiling=3.40, mirror=False):
         c = [(u0, 0.0), (u0 + 0.52, 0.0), (u0 + 0.52, 0.36), (u0, 0.36)]
         for i in range(4):
             j = (i + 1) % 4
-            b.face([(*a[i], low + 0.055), (*a[j], low + 0.055), (*c[j], neck), (*c[i], neck)], "inside")
+            # Bed the render in the shelf, and the liner just inside its lip.
+            # Neither should weld to the bevel on the edge of the terrazzo.
+            b.face([(*a[i], low + 0.053), (*a[j], low + 0.053), (*c[j], neck), (*c[i], neck)], "inside")
             shrink = lambda q, e: (max(u0 + e, min(q[0], u1 - e)), max(e, min(q[1], v1 - e)))
-            b.face([(*shrink(a[j], 0.10), low), (*shrink(a[i], 0.10), low), (*c[i], neck - 0.12), (*c[j], neck - 0.12)], "stove")
+            b.face([(*shrink(a[j], 0.095), low + 0.003), (*shrink(a[i], 0.095), low + 0.003), (*c[i], neck - 0.12), (*c[j], neck - 0.12)], "stove")
         b.slab(box(u0, 0.0, u0 + 0.52, 0.36), neck - 0.001, ceiling + 0.01, "inside")
     # On the shelf of the hood, and on the range
     with put(h.fine, x, y, z, turn, mirror) as b:
@@ -880,7 +895,8 @@ def north(h, r, T, L):
     partition(h, (18.80, 6.98), (18.80, 10.52), z, L, 0.10, (), "inside_b", "inside_d")
     h.inner.slab(box(14.92, 6.98, 15.22, 7.15), z, L, "inside")                                    # the thickened corner of the lobby
     # Hall: an opening 1.94 m wide to the corridor, between two piers
-    path = Path.poly([(16.18, 5.398), (18.80, 5.398)])                                             # two millimetres proud of the outer wall's end, which stands in the same place
+    # Stop inside the 40 cm return. Its room face at x 18.80 carries the cream finish.
+    path = Path.poly([(16.18, 5.398), (18.60, 5.398)])
     h.inner.wall(path, 0.404, z, L, [rect(16.334 + 0.968 - 16.18, z, 1.936, 2.60)], face="inside", back="inside", reveal="inside")
     partition(h, (18.80, 3.40), (18.80, 5.795), z, T, 0.40, [(1.21, 0.90, 2.60, how(86, -1, True))], "inside_a", "inside")
     partition(h, (18.78, 5.40), (21.82, 5.40), z, T, 0.40, [(2.36, 0.80, 2.60, how(0, -1, True))], "inside_a", "inside")
