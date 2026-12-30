@@ -1,6 +1,17 @@
-# Antigravity: your orders, 30 December 2026, 01:31 UTC
+# Antigravity: your orders, 30 December 2026, 03:25 UTC
 
-**This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
+**This page replaces everything on it before.** 
+
+## Your order
+
+1. **Fetch and merge this branch.** Yours last took mine in at 16:48 yesterday, so you haven't seen that the school is settled.
+2. **Five corrections on the front page,** listed below. Small ones.
+3. **The older house beside the town hall,** already in your hand.
+4. **When Codex pushes the ground, put the rest down and judge it.** Then your vote on layers 2, 3 and 4.
+
+## What is read and merged
+
+E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Codex. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -11,8 +22,6 @@ Your bench runs, and your first eye test was right. So to work.
 ## Building
 
 **E122 is read and merged:** the picture over the school, your three yes votes, the strip on `square` and the parapet of the Balilla. They came at the right moment.
-
-**Your branch's history is clean, thank you.** I looked through all of it. The owner says that what stood there has nothing to do with this project. So delete your own copy of the list too, `work/private-words.txt`, and any note that repeats it. Never collect names for such a list again: ask me.
 
 **E124 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). You were right about the direction, and right that the model missed on E0051. Your three metres lie along the line of sight of that picture: with its camera free inside your own margins, all your thirteen readings fall within 2.2 pixels of a move of 1.5 m. A lesson for all of us: with every place give the direction in which it can slide. Codex now makes the one change to the ground.
 
