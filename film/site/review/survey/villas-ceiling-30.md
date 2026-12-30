@@ -4,7 +4,7 @@
 
 **The room is drawn as it is written: 3.80 m. The 20 cm that the sum lacks are drawn in the roof.** The model had put them into the room, and this settles it the other way.
 
-The strokes beside the front elevation stand to scale. Their rows, read as the darkest line of each stroke over 9 to 10 columns, with an upright scale of 16.95 px to the metre (all ten height strokes of the sheet together, ±0.1):
+The strokes beside the front elevation stand to scale. Their rows, read as the darkest line of each stroke over 9 to 10 columns, with an upright scale of 16.95 px to the metre (86.5 px for the written total of 5.10; the low chain alone gives 16.85):
 
 | Between | High rooms, rows | Drawn | Written | Low rooms, rows | Drawn | Written |
 |---|---|---:|---:|---|---:|---:|
