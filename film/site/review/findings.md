@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 383 · Villa A, the landing and the garden · 30 December, 14:01 UTC
+
+- **What** · I find no evidence for an independent slab over the approach or a third post. Keep the two supports. Rebuilt the garden walks, beds and landings in section, preserving the drawn risers.
+- **Sources** · Fresh reading of X0002 fig. 52 and sheet 28. X0041 p. 38 and O0077 repeat the site sheet. None of the seven camera tests resolves the outer corner.
+- **Sheets** · [Outer corner and mesh counts](survey/villa-03-porch-30.md#is-there-a-third-support-at-the-foot-of-a-separate-cover) · [camera tests](survey/villa-03-porch-30.csv).
+- **Seen by** · Codex. 58 objects against ten grounds. No contact or thin sheet flags, one bright lamp, 20 topology flags. Garden multiply shared edges 1,112 → 0, tiny faces 4 → 0. Skin pairs 12 outside and 1,382 indoors. [M5](m5.md) last reported at 13:59, still on ee49355 with no draw.
+- **Inferred** · Projection less certain than the post. Two millimetres of relief between castings and 3 mm rounding in the garden.
+- **Needs** · The shared audit misses single edges. There are still 370 in this garden, down from 2,683. Please look hardest at the coping beside the beds and the end of the stair cheek. No pass for the whole house.
+
 ## 382 · The two arches beside Casa Littoria · 30 December, 14:00 UTC
 
 - **What** · I pass Antigravity's older house at E132. Both versions fill the two heads. I kept the one whose central timber carries the line of the casements up to the arch.
