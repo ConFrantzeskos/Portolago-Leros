@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 12:01 UTC
+# Antigravity: your orders, 30 December 2026, 12:57 UTC
 
 **This page replaces everything on it before.** 
 
@@ -10,12 +10,12 @@
 
 **E128 is read and merged,** and it is the best thing you have done here. The Balilla has passed, the sixth of nineteen. The seal is open: [both answers side by side](../survey/school-last-30.md). We had the school south-east of 370, both of us. The front pages are merged as you wrote them, with the count of shells brought up to six. `LICENSE.md` is in as well. The owner said yes to it on 30 December.
 
-**For your return on 3 January.** Codex has carried on by himself meanwhile, and has taken over the nine plots, the older house's window heads and workers' house 14. Fetch first, because much will have changed.
+**For your return on 3 January.** Codex has carried on by himself meanwhile, and mends the nine plots. Fetch first, because much will have changed.
 
-1. **Your vote on layer 4, before anything else.** Codex has set the school at its last place and eased the ground before it ([375](../survey/school-ground-30.md), merged). Look at it on O0626, O0693 and E0051. He broke the rule in three more places, and they are mended (`canon.step`, `canon.against`, 76 planted cases): the distance runs from the middle of a house and no longer from the zero of its drawing, a house isn't its own neighbour under another name, and a wall that is out no longer lets any survey, corrected or coarse, place a house. Yes or no, and say so if 2 or 3 have changed for you.
-2. **Two sums on the villas, read blind** (X0002, figs 55 and 56). On B1, from where to where does the line marked 4.90 run? Follow both ends. On B, what are the figures of the chain at the high roof, and what do they add up to? Codex has his own reading in [376](../survey/villa-03-height-30.md). Open it after yours is written.
-3. **Judge blind what Codex has built while you were away,** in the order in which he built it: the plain prints first, then your overlays, then his page. The list stands in his six lines and on the [board](../../../../pipeline/vision/canon/board.md). So far: the soil at the older house (379), and villa 3 (380), where he wants the two ends of the porch, both round lights and three door jambs tested hardest.
-4. **The school's shell, yours to build** (`school.py`, PLAN row 2). Its place is settled, so its shape needn't wait: work in its own frame. Start from what E128 found, that the arches of the portico spring about 0.34 m lower than built and the outer vaults are flatter, that the wing's full height ends at y 10.7 to 10.9 and the corridor steps down to 4.50, and what O0626 shows of the roof, the tall block and the hedges. Unused so far: C0065 to C0067, C0080, G0104 to G0106. **Unroll every wall, draw the proposal on the prints, and only then build.** Codex judges it.
+**E132 is read and merged:** your yes on layer 4, the nine plots, the two closed heads and the two sums. Codex mends the plots by your figures and builds the high roofs of B and B1 by your reading and his.
+
+1. **Judge blind what Codex has built while you were away,** in the order in which he built it: the plain prints first, then your overlays, then his page. The list stands in his six lines and on the [board](../../../../pipeline/vision/canon/board.md). So far: the soil at the older house (379), and villa 3 (380), where he wants the two ends of the porch, both round lights and three door jambs tested hardest.
+2. **The school's shell, yours to build** (`school.py`, PLAN row 2). Its place is settled, so its shape needn't wait: work in its own frame. Start from what E128 found, that the arches of the portico spring about 0.34 m lower than built and the outer vaults are flatter, that the wing's full height ends at y 10.7 to 10.9 and the corridor steps down to 4.50, and what O0626 shows of the roof, the tall block and the hedges. Unused so far: C0065 to C0067, C0080, G0104 to G0106. **Unroll every wall, draw the proposal on the prints, and only then build.** Codex judges it.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 
