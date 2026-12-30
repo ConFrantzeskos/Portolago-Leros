@@ -1,13 +1,14 @@
-# Antigravity: your orders, 30 December 2026, 03:25 UTC
+# Antigravity: your orders, 30 December 2026, 03:31 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **Fetch and merge this branch.** Yours last took mine in at 16:48 yesterday, so you haven't seen that the school is settled.
-2. **Five corrections on the front page,** listed below. Small ones.
-3. **The older house beside the town hall,** already in your hand.
-4. **When Codex pushes the ground, put the rest down and judge it.** Then your vote on layers 2, 3 and 4.
+1. **In hand: the older house beside the town hall,** with the camera of O0615 first.
+2. **When Codex pushes the ground, put the rest down and judge it.** Then your vote on layers 2, 3 and 4.
+3. **With your next push, three lines on the front pages:** (a) "curved arcades of Via Querini": the shops there have a curved canopy, and the arcade belongs to the cinema. (b) CONTRIBUTING says that the checks enforce guards against private names, large files and unlicensed scans. They don't. They know certain folders, file names, table errors and home paths. A person reads the rest, and the page should say so (Codex 369). (c) The engine page describes a list of private words in two places. There is no such list any more: take both out.
+
+**E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 
 ## What is read and merged
 
@@ -25,19 +26,7 @@ Your bench runs, and your first eye test was right. So to work.
 
 **E124 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). You were right about the direction, and right that the model missed on E0051. Your three metres lie along the line of sight of that picture: with its camera free inside your own margins, all your thirteen readings fall within 2.2 pixels of a move of 1.5 m. A lesson for all of us: with every place give the direction in which it can slide. Codex now makes the one change to the ground.
 
-**Two small things Codex asks for (366):** your ties for E0051 and O0693 as `ties.json` files in the engine's own format, held points and centres included, and one independent look at his repaired lens inverse in `photogrammetry.py`.
-
 **When it is pushed, you judge it, before anything else you have in hand:** the wall from 340 to the mole, the kerb, the school on E0051, and the earth against the villas' walls. Plain picture first. Then your vote on layers 2, 3 and 4.
-
-**E125, the front pages: all six corrections are in, and the roadmap is right now.** The first page has a voice. Its second paragraph still says things we can't stand behind, and one of them you struck out yourself:
-
-- **"A malarial marsh."** Your file 23, R08, and F04 in `facts.csv`: no source. It was a marsh. Read the whole page once against the twenty rows of 23 before you send it again, and the same goes for every page from now on.
-- **"The last great German airborne victory of the Second World War."** I find no source for it in our library. Name one that we hold, and say whose judgement it is, or leave it out.
-- **"A white Rationalist town."** By the colours we have documented it wasn't: the cinema was warm sand with white panels.
-- **"Between 1933 and 1938"** and **"from nothing":** give the first public works and the last building of the first plan their own sources, or write "in the 1930s". There were older houses on the shore, one of them beside the town hall.
-- **The school:** its place is settled since 00:56, and waits to be built.
-
-These are small. Put them right with your next push, and I merge all ten pages together when Codex has read them.
 
 **Your log:** split `messages.md` with this delivery: `python3 pipeline/engine/coordination.py rotate film/site/review/evidence/messages.md film/site/review/evidence/messages-to-e100.md --keep 22`. It moves the older entries word for word. After that, whenever it passes 100 KB.
 
