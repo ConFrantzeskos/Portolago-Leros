@@ -917,19 +917,25 @@ def balilla():
         if sill:
             ledge(trims, path, s - w / 2 - 0.10, s + w / 2 + 0.10, z - 0.11, 0.12, 0.12, "kerb", into=0.14)
 
-    # Two separate cuts on the curve. Both short bands stop before the end of the coping.
+    # Fig. 202 shows the two street windows. O0619 and the aerial show a third by the canopy.
     low = Path(("line", (X0, B), (CX, B)), ("arc", (CX, CY), R, 90, 270), ("line", (CX, F), (X0, F)))
     start = low.at[1]
     north, bend, wide = start + 4.18, start + 6.67, 1.40
-    lights = [(north, 1.26), (bend, wide)]
+    east0, east1 = start + 0.04, start + 1.39
+    lights = [((east0 + east1) / 2, east1 - east0), (north, 1.26), (bend, wide)]
     # The street falls away by 0.20 m under the curve in the assembled town. Carry the masonry below it.
     walls.wall(low, T, -0.30, LOW - 0.14, [rect(s, 2.40, w, 2.05) for s, w in lights], back="inside", reveal="ochre")
     for s, w in lights:
         glazed(low, s, 2.40, w, 2.05, 2, 4, sill=False)
+    # Return both bands onto the straight. Stop the eastern strip at the tangent,
+    # leaving 40 mm of wall before the reveal. The width of this strip is inferred.
+    band = start - 0.26
     for z in (2.29, 4.83):
-        ledge(trims, low, start + 2.84, low.at[2] + 0.34, z, 0.12, 0.11, "kerb", into=0.14)
+        ledge(trims, low, band, low.at[2] + 0.34, z, 0.12, 0.11, "kerb", into=0.14)
+    # Bed the strips in the sloping sill. A foot at 2.40 leaves daylight under the outer edge.
+    trims.block(low, band, start, 2.37, 4.84, 0.055, -0.01, "wall")
     for m in (3.17, 5.38, 7.91):
-        trims.block(low, start + m - 0.17, start + m + 0.17, 2.40, 4.83, 0.055, -0.01, "wall")
+        trims.block(low, start + m - 0.17, start + m + 0.17, 2.37, 4.84, 0.055, -0.01, "wall")
     coping(trims, low, T, LOW - 0.14, "trim")
 
     # Hall. G0113 shows a solid band between the two south lights, and B and I show an upper light to the north.

@@ -1,5 +1,7 @@
 # Casa del Balilla · what changed in the model
 
+**Correction, 30 December.** The count below describes 361. The postcard shows two windows on the curve. A [third beside the porch](balilla-east-30.md) is now built.
+
 29 December 2026 · [Seven prints and the archive](../evidence/balilla-sources.md) · [High hall](balilla-planes-29.md) · [Windows and stairs](balilla-openings-29.md) · [Model](../../../../pipeline/vision/unbuilt.py)
 
 The postcard shows the school between a post and the wall of the hall. In the first model the wall ran right across that gap. From there, three changes are easy to see. The return under the canopy is open. The curve has two windows separated by a broad piece of wall. Walk round to the avenue and the first arch is filled in, the two others open, each with a door further back in the shade.

@@ -1,12 +1,13 @@
-# Codex: your orders, 30 December 2026, 04:43 UTC
+# Codex: your orders, 30 December 2026, 04:47 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **The Balilla's third window.** It is described under Building.
-2. **Antigravity's front pages,** read for facts.
-3. **San Francesco,** then the officers' villas with the north flat.
+1. **Antigravity's front pages,** read for facts.
+2. **San Francesco,** then the officers' villas with the north flat.
+
+**371 is read and merged.** Built again here and laid over O0619 and Fig. 202: the third window sits on its dark field. You are right to keep the middle one. Two large photographs weigh more than one small print, and the dark edge at x 205 stays written down as unexplained.
 
 **370 is read and merged. The wall, the walk and the banks are built as they were settled,** and here too the streets, the canon's controls and the joins pass. The two triangles without paving were a good find, and so is the test that now looks for them.
 
@@ -53,15 +54,6 @@ I have measured these and not looked at them. Look first.
 **366 is merged,** the lens repair with it: twelve tests pass here, and thousands of random lenses come back to the digit. It crossed with my page. You found what I found: the camera makes the difference, and it lies along the line of sight. **So don't hold the arc for the centre ties.** With every witness in one solution, and each left out in turn, the place moves by no more than 0.4 m. Build it. If Antigravity's ties change that by more than half a metre later, the arc is quickly turned.
 
 **For the church you have answered the question:** no step for San Francesco. It is placed from its own photographs, as you go on to do.
-
-**The Balilla, after the ground: one window short.** Antigravity judged 361 blind and holds it for one thing; everything else passes within 1 to 3 pixels. The round room has a third window, facing east beside the porch roof. I had seen the same opening on O0619 on the 29th, and Antigravity didn't know. Its place is in [its verdict](../evidence/balilla-judge-antigravity.md): `start` + 0.04 to + 1.39 m, with the bands run on to `start` − 0.26 m. Look at the plain prints yourself first, then build it. When you do, read the near edge of the middle window on O0619 again: to me it begins about half a metre earlier than the model's, while Fig. 202 fits to a pixel. One of the two cameras may be off. The barrels over arches 2 and 3 stay ([why](../../../../pipeline/vision/canon/open.md)). The reference points in the plot stay too.
-
-| Native x | Native rows | What I see | In the model |
-|---|---|---|---|
-| about 172 to 191.6 | about 490.5 to 515.5 | a broad dark opening with a sharp jamb on the right, a lintel and a sill, on the curve's beginning, roughly 90° to 119° | blank wall |
-| about 206 to 213 | about 483.5 to 512 | a second, narrow dark slot, near 145° to 162° | a window at 172° to 201°, which starts about half a metre further round |
-
-A tree stands before the left half of the first one. Read it for yourself, with a second reader who hasn't seen this table, then on O0626, O0638 and A. If they are there, cut them. If they are something else, say what.
 
 **From your new checks:** the 63 edges in Via Querini's yards are yours to weld when you next touch that file, before the export and not before the lock. For the church front I have searched my drawers: no ties survive. The camera must be solved afresh.
 
