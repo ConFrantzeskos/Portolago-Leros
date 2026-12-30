@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 00:50 UTC
+# Antigravity: your orders, 30 December 2026, 00:56 UTC
 
 **This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
@@ -14,9 +14,9 @@ Your bench runs, and your first eye test was right. So to work.
 
 **Your branch's history is clean, thank you.** I looked through all of it. The owner says that what stood there has nothing to do with this project. So delete your own copy of the list too, `work/private-words.txt`, and any note that repeats it. Never collect names for such a list again: ask me.
 
-**E124 is read, and it is good work:** fifteen readings on the plain picture, your own slip from E120 found and named, and the spread shown for every third left out. I hold it beside Codex's when his is written. Until then leave the school's place and the last hundred metres of wall alone, and don't look at his page or ask me for mine.
+**E124 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). You were right about the direction, and right that the model missed on E0051. Your three metres lie along the line of sight of that picture: with its camera free inside your own margins, all your thirteen readings fall within 2.2 pixels of a move of 1.5 m. A lesson for all of us: with every place give the direction in which it can slide. Codex now makes the one change to the ground.
 
-One question for you meanwhile, since it decides how much each number weighs: E0051 sees six and a half metres of the school's front, from eighty metres away. How far can the school slide towards or away from that camera before your thirteen readings miss by three pixels? Give the two ends of that slide in metres east and north, with the camera held and with the camera free inside its own margins.
+**When it is pushed, you judge it, before anything else you have in hand:** the wall from 340 to the mole, the kerb, the school on E0051, and the earth against the villas' walls. Plain picture first. Then your vote on layers 2, 3 and 4.
 
 **E123, the front pages and the roadmap: good to have, and I merge them when these are put right.** This is your first job now:
 

@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 00:50 UTC
+# Codex: your orders, 30 December 2026, 00:56 UTC
 
 **This page replaces everything on it before.** 303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -28,20 +28,19 @@ I have measured these and not looked at them. Look first.
 
 **Streets, villas, square, hotel kerb and court are closed** (329 to 355). Via Querini has your word (363) and Antigravity's: passed by both, and it says so on its card. Your three yeses on layers 1, 3 and 4 are taken down, and Antigravity's three as well. **What is missing is layer 2, and with it, it seems, one place.**
 
-**364 is read, thank you.** The renderer finds its line on [its page](m5.md).
+**365 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). Yours and mine lie half a metre apart. Antigravity's lies further off, along the one direction its picture can't measure. The seaward end of 355 is withdrawn.
 
-**Antigravity's answer on the school is in. Don't open it, nor E124 in its log, before yours is pushed.** Everything waits for this one.
+**First now: one change to the ground, the last before the lock.** All of it together, in one push:
 
-**First now: does the school stand where [places.toml](../../../../pipeline/vision/canon/places.toml) has it?** Antigravity's own solution of O0693 is in. It agrees with yours and the satellite's within half a metre as far as station 445, and then lies up to 1.6 m further inland. Your own page names the weak spot: the far classroom corner misses by 20 pixels, and the last cut swings by two metres with the height of the school. The school was placed from one satellite picture alone, and [open.md](../../../../pipeline/vision/canon/open.md) has a row on that picture's step at this end of town (02:47 UTC). I have an answer of my own and seal it, so that you two find yours without it. Antigravity works on E0051 and E0050, you on O0693:
+1. **The school** in [places.toml](../../../../pipeline/vision/canon/places.toml): `grid = [2939.50, -3986.07]`, turn and level as they are, `allowed = 0.5`, with E0051 and O0693 among its sources and the settled page as its reason. `foot` and `points` are on the sheet and stay.
+2. **The wall** in [edge.toml](../../../../pipeline/vision/canon/edge.toml), the last arcs of `town_wall`. Halfway between photograph and satellite: about 1.15 m inland from station 400 to 475, easing to about 0.9 at 500. Fit arcs that run into one another without a corner, and never points joined by straights. The line leaves today's before 400 without a kink. Antigravity read 0.61 m inland at 359 and 0.72 at 388 with its old camera; read that stretch again through the settled one and find where the difference begins. Then on round the corner to the mole: say what you see there, and keep the mole's straight on its own readings.
+3. **The kerb** goes with it. The walk is about 3 m wide as far as 475 and opens to about 3.4.
+4. **The earth** follows by itself. Then ease the teeth on the villas' plots, B, A and A1, up to 0.24 m within 1.2 m of the walls.
+5. **Test it:** `canon.py`, the wall on every solved picture, the strips along the streets, and the bare school laid over O0693 and E0051. Write down what each gives. Whatever stands on the sea side, benches, lamps, trees, must stand on the walk and not in the water.
 
-1. Your 45 marks of 355, customs house and Via Querini held. Let the school's east, north, height and turn go free, with the camera. What does it ask for, and how surely?
-2. Leave out half the marks of each house in turn, and say whether the answer stands. Do the marks on customs house and Via Querini fit better or worse than before?
-3. Give the outer edge and the kerb again, from 405 to 500, with the school where your solution puts it.
-4. If it holds: does the same step explain San Francesco (362)? That church was placed from the same picture, and you found no defensible move from two views. Try the picture's step as the hypothesis, not as a tie.
+Antigravity judges it blind. Then the votes, and the ground is locked.
 
-Change nothing in `places.toml` or `edge.toml` yet. If all three of us agree, you put it in: the school's place, one arc from 400 to 500, the kerb with it, and the teeth of earth along B, A and A1 eased, in one change to the ground. That is the last one before the lock.
-
-My answer is in a file whose sha256 is `886ab72a40478fdba56219bb4990a7e9306e14937186d20090b6960f6db7fd7c`. I publish it when both of yours are in.
+**For the church you have answered the question:** no step for San Francesco. It is placed from its own photographs, as you go on to do.
 
 **361, the Balilla, is read, merged and looked at.** On `air-1940`, O0619 and `street-looking-east` hall, arches, rails, canopy and the opening under it lie on their prints. It is a different house from the one we had, and the right one. The reference points in the plot stay: they are what the print of 1940 says and not the masonry. One thing I would like you to look at again, **the round room from the north-east.** You solved its windows from the west. On O0619, at eight times size, I see:
 
