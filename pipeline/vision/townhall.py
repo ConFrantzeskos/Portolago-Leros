@@ -1436,7 +1436,8 @@ def older_house(o):
       - West wall (x = -7.50 m), west-bay ground doorway (x = -4.95, w = 1.06) and west-bay upper shuttered window
         (x = -4.95, w = 1.30) from O0375 (Livadiotti & Rocco 1996 fig. 213).
       - Flat roof footprint north to y = 9.50 m from aerial.jpg (1940).
-    Plain north and west walls, dark shutter colour and internal slabs are (inferred).
+    Plain north and west walls, dark shutter colour, upper arched fanlight glazing division (2-pane central mullion),
+    and internal slabs are (inferred).
     """
     w, wood, g = o["older"], o["older wood"], o["older glass"]
     q = dict(o, walls=w, trims=w, wood=wood, panes=g, inner=w, floors=w, iron=w)
@@ -1525,8 +1526,14 @@ def older_house(o):
             box(su - 0.18, 7.00, su + 0.18, 7.36),
         ]).difference(win_poly)
         w.panel(front, ear_u, 0.055, -0.02, "frame", "frame", "frame", "frame")
-        # Recessed timber casement + glazing inside segmental opening
+        # Recessed timber casement + glazing up to arch spring (z = 4.98..6.89)
         window(q, front, su, 4.98, 1.30, 1.91, 2, 4, d=-0.22, mat="joinery", knob=False)
+        # Segmental-arched glazed fanlight closing the head above the casement (z = 6.85..7.17; 2-pane central mullion inferred)
+        fan_outer = _seg_arch(su, 6.85, 1.32, 6.89, 7.17)
+        fan_light = _seg_arch(su, 6.91, 1.18, 6.91, 7.10)
+        fan_frame = fan_outer.difference(fan_light).union(box(su - 0.02, 6.85, su + 0.02, 7.13).intersection(fan_outer))
+        wood.panel(front, fan_frame, -0.195, -0.245, "joinery", "joinery", "joinery", "joinery")
+        g.panel(front, _seg_arch(su, 6.89, 1.24, 6.90, 7.13), -0.216, -0.224, "glass", "glass", "glass", "glass")
         # External dark louvred wooden shutters (persiane a libro: 0.64 m closed, 0.35 m folded double leaf resting cleanly outside 0.055 m ear)
         wl = 0.64 if open_l < 90 else 0.35
         wr = 0.64 if open_r < 90 else 0.35
