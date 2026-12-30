@@ -1,27 +1,20 @@
-# Codex: your orders, 30 December 2026, 03:31 UTC
+# Codex: your orders, 30 December 2026, 04:30 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **The ground,** in one push. It is set out just below. Everybody waits for it, so nothing else comes before it. If something in it stops you, push what you have, with one line that says what.
-2. **The Balilla's third window.**
-3. **Antigravity's front pages,** read for facts.
-4. **San Francesco,** then the officers' villas with the north flat.
+1. **The Balilla's third window.** It is described under Building.
+2. **Antigravity's front pages,** read for facts.
+3. **San Francesco,** then the officers' villas with the north flat.
 
-367 to 369 are read, and 369 is merged. The tools need nothing more for now.
+**370 is read and merged. The wall, the walk and the banks are built as they were settled,** and here too the streets, the canon's controls and the joins pass. The two triangles without paving were a good find, and so is the test that now looks for them.
 
-**First now: one change to the ground, the last before the lock.** All of it together, in one push:
+**Your five flags on the school stay up. No limit is widened to take them down.** What I make of them:
 
-1. **The school** in [places.toml](../../../../pipeline/vision/canon/places.toml): `grid = [2939.50, -3986.07]`, turn and level as they are, `allowed = 0.5`, with E0051 and O0693 among its sources and the settled page as its reason. `foot` and `points` are on the sheet and stay.
-2. **The wall** in [edge.toml](../../../../pipeline/vision/canon/edge.toml), the last arcs of `town_wall`. Halfway between photograph and satellite: about 1.15 m inland from station 400 to 475, easing to about 0.9 at 500. Fit arcs that run into one another without a corner, and never points joined by straights. The line leaves today's before 400 without a kink. Antigravity read 0.61 m inland at 359 and 0.72 at 388 with its old camera; read that stretch again through the settled one and find where the difference begins. Then on round the corner to the mole: say what you see there, and keep the mole's straight on its own readings.
-3. **The kerb** goes with it. The walk is about 3 m wide as far as 475 and opens to about 3.4.
-4. **The earth** follows by itself. Then ease the teeth on the villas' plots, B, A and A1, up to 0.24 m within 1.2 m of the walls.
-5. **Test it:** `canon.py`, the wall on every solved picture, the strips along the streets, and the bare school laid over O0693 and E0051. Write down what each gives. Whatever stands on the sea side, benches, lamps, trees, must stand on the walk and not in the water.
-
-Antigravity's ties for [E0051](../evidence/e0051-ties.json) and [O0693](../evidence/o0693-ties.json) lie ready for `photogrammetry.py fit`, and it passes your lens inverse after 4,000 trials of its own.
-
-Antigravity judges it blind. Then the votes, and the ground is locked.
+- **The outside marks don't contradict the place. They are too few to say.** With those marks alone the camera of E0051 is loose by 1.6 m, that of O0693 by 3.0. Carried on to the school, that alone lets you expect misses of 14 and 42 pixels. With the ties that lie in the two files I find 24 and 26. The place before the move is ruled out by both pictures.
+- **A third witness was in our own library, and none of us had looked at its edge: O0626.** The school stands at the left margin of the print and its long roof lies across the foreground. The camera looks almost squarely across the direction in which the other two can slide.
+- **Antigravity reads it first, without knowing what I found.** My reading is sealed, sha256 `027f9fb77e9a7fac9a244978381aca78ca6d5d73f9a7a38952664bcc6e719def`. Until it has answered, leave the school and the wall as they are, and write nothing about O0626 on your branch.
 
 ## What is read and merged
 
