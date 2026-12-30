@@ -209,6 +209,8 @@ class Field:
         self.terraces = []                       # (shape, prepared shape, cells inside): ground that ends at a wall and not in a slope
         self.rear_walls = []
         self.open_banks = {}
+        self.forecourt = None
+        self.walk_corners = None
 
     def cells(self, shape):
         """Return the grid cells whose centres lie inside a plan shape."""
@@ -454,7 +456,12 @@ class Field:
         if back.is_empty:
             return
         gap = STEP * 2**0.5
-        open_land = self.dry & ~self.kind["built"] & ~self.kind["road"]
+        built = self.kind["built"]
+        if self.walk_corners is not None:
+            # The older house and the paving share coarse grid cells at
+            # the bend. Bring the soil up just below the exposed tread.
+            built = built & ~(self.walk_corners & self.kind["walk"])
+        open_land = self.dry & ~built & ~self.kind["road"]
         for _, _, inside in self.terraces:
             open_land &= ~inside
         near = self.cells(back.buffer(gap)) & open_land
@@ -466,7 +473,13 @@ class Field:
         # carriageway, even at the low kerbs, as it is in Network.lay.
         z = self.z
         tread = net.grade[j, i] + high + streets.FALL * np.clip(dist - streets.KERB, 0, 5.0)
-        good = (dist > 0.60) & (~self.fixed[j, i] | self.kind["walk"][j, i] | net.shoulder[j, i])
+        can_meet = ~self.fixed | self.kind["walk"] | net.shoulder
+        if self.forecourt is not None:
+            # The school has an open forecourt (O0470 and C0067). Its nominal
+            # plot level must give way to the paving, but never at the steps.
+            apron = self.forecourt & open_land & ~grow(self.kind["built"], 2)
+            can_meet |= apron
+        good = (dist > 0.60) & can_meet[j, i]
         z[j[good], i[good]] = tread[good] - 0.010
         near[j, i] = good
         # A bound on each of the two orthogonal rises also bounds the
@@ -485,6 +498,14 @@ class Field:
             z[j, i] = np.where(low > high, (low + high) / 2, np.clip(z[j, i], low, high))
         # Added roughness must not bring the soil back through the paving.
         self.verge = near | (free & grow(near, 4))
+        if self.forecourt is not None:
+            # Hold a strip one grid diagonal wide 10 mm below the tread.
+            # Relax the soil from that strip to the level ground at the school.
+            bank = apron & ~near & ~self.kind["walk"] & grow(near, 5)
+            j, i = np.nonzero(bank)
+            for _ in range(48):
+                z[j, i] = (2 * z[j, i] + z[j - 1, i] + z[j + 1, i] + z[j, i - 1] + z[j, i + 1]) / 6
+            self.verge |= bank
         print("FOOTPATH EDGES", near.sum(), "cells,", free.sum(), "on the bank", flush=True)
 
     def mesh(self, group, mat):
@@ -2299,6 +2320,9 @@ def build(names, grey=False):
                 i, j = ((v[:, 0] - X0) / STEP + 0.5).astype(int), ((v[:, 1] - Y0) / STEP + 0.5).astype(int)
                 ok = (i >= 0) & (i < field.nx) & (j >= 0) & (j < field.ny)
                 foot[j[ok], i[ok]] = True
+                if key == "townhall" and o.name == "Lost • Older house":
+                    field.walk_corners = np.zeros_like(foot)
+                    field.walk_corners[j[ok], i[ok]] = True
             # Close the outline, then fill what lies inside it.
             wall = grow(foot, 1)
             outside = np.zeros_like(wall)
@@ -2322,7 +2346,11 @@ def build(names, grey=False):
                 field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
-                c = field.cells(on(p["plot"]))
+                plot = on(p["plot"])
+                c = field.cells(plot)
+                if key == "school":
+                    # Let the grade continue past the two corners of the plot.
+                    field.forecourt = field.cells(plot.buffer(2 * STEP))
                 if not graded_garden:
                     field.level(c & ~seen & ~paved, ground - 0.02)
                 field.kind["plot"] |= c & ~seen & ~paved

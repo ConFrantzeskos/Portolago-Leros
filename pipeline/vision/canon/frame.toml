@@ -138,10 +138,10 @@ reading = 0.2
 common = 0.2
 
 [surveys.school]
-name = "O0693 and E0051 together with the step of the satellite picture on Via Querini. One solution, 0.25 m east and 0.36 m north in doubt. The uncertainty belongs to the whole fit (film/site/review/survey/school-settled-30.md)"
-root = "school-joint-solution"
+name = "O0693, E0051 and O0626 read by three of us, without the satellite picture. The uncertainty belongs to the whole fit (film/site/review/survey/school-last-30.md)"
+root = "photographs-of-the-school"
 reading = 0.0
-common = 0.439
+common = 0.38
 
 [surveys.air43]
 name = "Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north"

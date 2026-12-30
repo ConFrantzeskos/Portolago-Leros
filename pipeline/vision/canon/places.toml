@@ -561,14 +561,14 @@ name = "School"
 state = "built"
 grade = "B"
 sheet = [54.4, 26.45]
-grid = [2939.50, -3986.07]
+grid = [2939.70, -3986.65]
 turn = -104.37
 allowed = 0.5
 level = 1.3
 level_may_be_out = 0.7
 level_from = "Between the written levels and the quay; its floor lies 0.75 higher by the section"
-sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "E0051", "O0693"]
-note = "The two photographs and the step measured on Via Querini put the school 1.53 m east and 0.58 m north of the first reading. Turn and level held. See film/site/review/survey/school-settled-30.md"
+sources = ["O0693", "E0051", "O0626", "Esri picture of 10 August 2024", "Microsoft footprints"]
+note = "Two blind readings of O0626 with O0693 and E0051 put the school 0.20 m east and 0.58 m south of 370. The picture of 2024 errs alike here and at the customs house. Turn and level held. See film/site/review/survey/school-last-30.md"
 points = { middle = [31.45, 17.52], "one end" = [0.07, 17.52], "other end" = [62.83, 17.52] }
 foot = [[62.55, 28.37], [62.43, 24.09], [60.11, 20.33], [57.15, 18.53], [52.95, 18.09], [52.43, 17.21], [50.15, 17.17], [50.03, 5.17], [49.15, 4.77], [45.59, 4.81], [45.47, 3.49], [44.55, 3.25], [44.55, 1.53], [43.15, 0.05], [41.43, -0.07], [40.03, 0.85], [39.67, 3.25], [38.75, 3.49], [38.63, 4.81], [2.67, 4.81], [2.19, 5.17], [2.19, 10.65], [0.79, 11.13], [-0.01, 12.57], [0.47, 14.13], [1.59, 14.81], [8.03, 14.81], [8.35, 13.09], [37.71, 13.09], [37.75, 30.25], [35.35, 30.41], [34.19, 31.33], [33.91, 33.13], [35.23, 34.65], [56.11, 34.65], [58.47, 33.77], [60.15, 32.53], [61.71, 30.53]]
 
@@ -576,8 +576,8 @@ foot = [[62.55, 28.37], [62.43, 24.09], [60.11, 20.33], [57.15, 18.53], [52.95, 
 walls24 = [-104.6, 0.2]
 
 [school.measured]
-# The settled sheet anchor carried to the middle with the turn held. The three raw readings below remain for comparison.
-school = [["middle", 2936.54518, -3961.62176]]
+# Photographs alone, carried to the middle with the turn held. Keep the raw readings below.
+school = [["middle", 2936.79, -3962.24]]
 fit = [["middle", 2934.97, -3962.66]]
 c_fit = [["middle", 2934.86, -3962.05]]
 microsoft = [["middle", 2935.31, -3961.74]]
@@ -844,7 +844,7 @@ microsoft = [["middle", 2467.62, -3931.75]]
 [workers-14]
 name = "Workers' houses"
 state = "built"
-grade = "B"
+grade = "C"
 sheet = [11.3, 5.05]
 grid = [2488.09, -3963.6]
 turn = -45.76
@@ -855,6 +855,7 @@ level_from = "Written levels carried on; the floor lies 0.90 higher by the drawi
 sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
 points = { middle = [11.35, 5.1], "one end" = [-1.13, 5.1], "other end" = [23.82, 5.1] }
 foot = [[6.62, -0.37], [6.57, -0.02], [-1.18, -0.02], [-1.18, 7.73], [-0.38, 7.78], [-0.38, 10.48], [7.37, 10.48], [7.42, 8.58], [15.17, 8.58], [15.22, 10.48], [22.97, 10.48], [22.97, 7.78], [23.77, 7.73], [23.77, -0.02]]
+not_known = "Where this house stands to better than a metre and a half. The satellite picture and the mapped outline put it 2.6 m apart, and we have set it between them"
 
 [workers-14.turned]
 walls24 = [-42.6, 3.6]

@@ -1,0 +1,28 @@
+print,mark,x_m,y_m,z_m,u_read,v_read,u_model,v_model,du_px,dv_px,limits
+card,barred window head left,-0.77,2.5,2.3,78,518,80.42,518.72,2.42,0.72,
+card,barred window head right,0.21,2.5,2.3,133,,132.23,521.07,-0.77,,
+card,barred window foot left,-0.77,2.5,0.62,,636,80.51,643.94,,7.94,dark bars stop above the visible sill at y637-649
+card,upper crown,-0.08,2.5,7.16,104,174,116.6,169.78,12.6,-4.22,approximate apex on shuttered opening
+card,upper sill,-0.08,2.38,4.96,,326,122.99,326.9,,0.9,
+card,east plinth edge,2.1298,2.5,0,229,684,226.41,683.31,-2.59,-0.69,
+card,civic corner top,2.62,-0.07,9.53,378,30,378.58,13.13,0.58,-16.87,rough top of bright corner in the print
+card,junction at parapet,2.1298,2.5,8.64,235,106,223.74,96.39,-11.26,-9.61,rough end of parapet behind projecting trim
+card,junction at cornice,2.1298,2.21,8.1,253,144,238.37,129.63,-14.63,-14.37,compare with whole moulding below
+card,underside of cornice,2.1298,2.41,7.74,,144,228.49,155.84,,11.84,low edge read across projection
+O0615,civic corner top,2.62,-0.07,9.53,250,192,256.13,188.5,6.13,-3.5,
+O0615,east cornice top,2.1298,2.21,8.1,162,258,162.66,242.29,0.66,-15.71,outer tip compared with visible end of the band
+O0615,underside of cornice,2.1298,2.41,7.74,,258,154.73,256.5,,-1.5,same broad band
+O0615,east arch top,-0.08,2.5,7.16,,268,134.23,269.08,,1.08,compare to height range only
+O0615,east window foot,-0.08,2.5,4.98,,359,134.82,358.46,,-0.54,compare to height range only
+O0375,west corner,-7.5,2.5,8.64,126,267,128.92,268.09,2.92,1.09,
+O0375,west stringcourse,-7.5,2.37,4.03,,303,127.55,302.7,,-0.3,
+O0375,west arch head,-4.95,2.5,7.16,,279,138.82,278.29,,-0.71,
+O0375,west sill,-4.95,2.38,4.96,,296,137.81,295.11,,-0.89,
+O0375,west door head,-4.95,2.5,2.3,138,317,138.28,315.57,0.28,-1.43,
+O0375,west threshold,-4.95,2.4,-0.2,,337,137.36,334.89,,-2.11,people obscure the foot
+O0375,east left jamb,-0.73,2.5,5.92,149,,156.25,286.53,7.25,,"candidate only, occluded by civic corner"
+O0375,civic corner at shutter height,2.62,-0.07,5.92,151,,154.01,285.01,3.01,,
+air,older parapet SW,-7.5,2.5,8.64,,,286.38,25.67,,,projected only
+air,older parapet NW,-7.5,9.5,8.64,,,331.63,20.39,,,projected only
+air,older parapet NE,1.51,9.5,8.64,,,343.62,36.88,,,projected only
+air,older parapet SE,2.1298,2.5,8.64,,,298.4,43.52,,,projected only
