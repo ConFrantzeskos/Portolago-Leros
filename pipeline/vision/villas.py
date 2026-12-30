@@ -10,9 +10,9 @@ In each frame the street is towards -y. Types B and B.1 start at x = 0 on the le
 corner, and type A.1 starts at the centre of the 8.80 m arc. Values marked (inferred) fill gaps in those sheets.
 Paint colours, furniture, fences, curtains and the layout of beds are inferred everywhere.
 
-Type A is built from the sizes written on its sheet, room by room: two flats side by side, the living rooms 4.00 m
-high in the clear and the back rooms 3.40 m. The sheet writes 3.80 for the first, which does not agree with its own
-levels (floor +0.60, ceiling +4.60). The ground behind the house lies 1.20 m lower than the avenue. The doors have
+Type A has two flats side by side. The back rooms are 3.40 m high in the clear. The model gives the high rooms
+4.00 m, inferred from the overall height. The sheet writes 3.80. See film/site/review/survey/villas-30.md.
+The ground behind the house lies 1.20 m lower than the avenue. The doors have
 three panels, after the sheet of June 1935. The fittings of the northern flat, one by one, with what each rests on,
 are in film/site/review/inferred.md.
 
@@ -754,13 +754,22 @@ class Home:
             if feet:
                 self.iron.turned(x, y, [(0, seat + 0.012), (0.042, seat + 0.012), (0.045, seat - 0.002)], mat, 14)
 
-    def flight(self, x, y, turn, wide, count, top, tread=0.30, rise=None, mat="chip", side=None, foot=-0.05):
+    def flight(self, x, y, turn, wide, count, top, tread=0.30, rise=None, mat="chip", side=None, foot=-0.05, solid=False):
         """Straight steps falling away from the edge at (x, y). turn is the compass angle of descent from +x, in degrees."""
         rise = rise or top / (count + 1)
         with Put(self.floors, x, y, 0, turn) as b:
+            if solid:
+                # One stepped core. Adjacent blocks share internal walls and
+                # give every buried joint a four-face edge when bevelled.
+                run = count * tread
+                profile = [(i * tread, top - rise * (k + 1) - 0.045) for k in range(count) for i in (k, k + 1)]
+                edge = Path.poly([(0, -wide / 2 + 0.006), (run, -wide / 2 + 0.006)])
+                finish = side or mat
+                b.panel(edge, Polygon(profile + [(run, foot), (0, foot)]), 0.0, -wide + 0.012, finish, finish, finish, finish, step=99)
             for k in range(count):
                 z = top - rise * (k + 1)
-                b.slab(box(k * tread, -wide / 2 + 0.006, (k + 1) * tread, wide / 2 - 0.006), foot, z - 0.045, side or mat)
+                if not solid:
+                    b.slab(box(k * tread, -wide / 2 + 0.006, (k + 1) * tread, wide / 2 - 0.006), foot, z - 0.045, side or mat)
                 b.slab(box(k * tread - 0.02, -wide / 2, (k + 1) * tread + 0.025, wide / 2), z - 0.0449, z, mat)
 
     def stair(self, x, y, turn, wide, count, z0, rise, tread, side="wall", soffit=0.17, solid=False):
@@ -1407,7 +1416,8 @@ def type_a(h):
     light(A(0, 6.8), 1.90, 1.10, 1.30, -0.17, True, blind=0.0, curtain="pair")
     r.build()
     # The hall: its front in line with the edge of the canopy, a thin screen to the portico
-    f = h.run(Path.poly([(16.10, 3.40), (18.40, 3.40)]), t, deep, lo)
+    # Give the jamb 30 mm of bearing against the return at x 18.40.
+    f = h.run(Path.poly([(16.10, 3.40), (18.43, 3.40)]), t, deep, lo)
     h.door(f, f.at(17.30, 3.40), Z, 1.80, 2.50, leaves=2, rows=5, bars=1, kick=0.16, stile=0.075, d=-0.25)
     f.build()
     h.walls.wall(Path.poly([(16.10, 5.42), (16.10, 3.78)]), 0.10, deep, lo, back="inside")
@@ -1416,11 +1426,15 @@ def type_a(h):
     left = unary_union([box(-1, 5.4, 4.04, 13.3), box(-1, -1, 7.5, 5.8)]).intersection(whole)
     right = box(18.40, -1, 27, 5.80).intersection(whole)
     high, inner = unary_union([left, right]), whole.buffer(-0.2, join_style=2)
+    # The partition below continues up to the high ceiling. Set the render
+    # 3 mm beyond it. Run the back 10 mm into the slab at its 150 mm inset.
+    inset = 0.15
     for pts in ([(7.49, 5.8), (4.04, 5.8), (4.04, 13.3), (1.81, 13.3)], [(26.31, 5.80), (18.40, 5.80), (18.40, 3.41)]):
-        h.walls.wall(Path.poly(pts), 0.09, 3.90, hi, face="wall", back="inside")         # thin: the partitions behind it go up to the ceiling
-    # The sheet writes 3.80 for the high rooms, but its own figures (0.60, 0.30, 0.20) then add up to 4.90 and not to the 5.10 beside
-    # them. The front is drawn 5.10 high, and the great round window reaches to 4.55. So the rooms are 4.00 high.
-    h.roof(inner.intersection(high.buffer(-0.15)), hi - 0.50, hi)
+        path = Path.poly(pts)
+        h.walls.panel(path, box(0, 3.90, path.length, hi), 0.003, -inset - 0.01, "wall", "inside", "wall", "wall")
+    # The written 0.60 + 3.80 + 0.30 + 0.20 gives 4.90 against 5.10 overall.
+    # Retain the inferred 4.60 soffit pending an independent section.
+    h.roof(inner.intersection(high.buffer(-inset)), hi - 0.50, hi)
     h.roof(inner.difference(high), 4.00, lo)
     h.cap(high, hi)
     h.cap(whole.difference(high), lo, over=high)
@@ -1443,17 +1457,17 @@ def type_a(h):
     h.lamp(P, at(P, 8.45, 5.4), 2.55)
     # The porch of the north flat: a floor in line with the hall, four risers of 15 cm, and on one side a low wall that turns the corner in a small round U
     f.slab(unary_union([box(16.10, 1.03, 18.41, 3.42), box(16.10, 0.10, 16.54, 1.04)]), deep, Z - 0.004, "chip", side="wall")
-    h.flight(17.47, 1.05, -90, 1.86, 3, Z, 0.35, rise=0.15, foot=deep)
+    h.flight(17.47, 1.05, -90, 1.86, 3, Z, 0.35, rise=0.15, foot=deep, solid=True)
     cheek = box(16.02, 0.0, 16.54, 3.40).difference(unary_union([box(16.17, 0.44, 17, 4), Point(16.355, 0.44).buffer(0.185, 24)]))
     h.walls.slab(cheek, deep, Z + 0.38, "wall")
     h.trim.slab(cheek.buffer(0.018, join_style=2), Z + 0.3799, Z + 0.42, "coping")
     # Steps to the south flat, and the canopy that fills the corner beside them
     f.slab(box(1.05, 13.3, 1.82, 15.30).difference(whole), deep, Z - 0.004, "chip", side="wall")
-    h.flight(1.05, 14.30, 180, 1.98, 3, Z, 0.35, foot=deep)
+    h.flight(1.05, 14.30, 180, 1.98, 3, Z, 0.35, foot=deep, solid=True)
     f.slab(Polygon([(1.21, 15.72), (1.21, 15.3), (0.0, 15.3), (0.0, 15.52), (0.2, 15.72)]), deep, Z + 0.10, "chip", side="wall")
     h.canopy(box(-0.02, 11.5, 1.85, 15.32).difference(whole), 3.12, 0.33)
     # Behind the house the ground lies 1.80 m below the floor (site sheet), so the two sheets' back steps are long: ten risers of 18 cm
-    down = lambda x, y, turn, wide: h.flight(x, y, turn, wide, 9, Z, 0.29, rise=0.18, side="wall", foot=deep)
+    down = lambda x, y, turn, wide: h.flight(x, y, turn, wide, 9, Z, 0.29, rise=0.18, side="wall", foot=deep, solid=True)
     yard = lambda pts, **k: rail(pts, **{**dict(high=0.68, low=0.20, bars=3), **k})
 
     def slope(x, y, dx, dy):
@@ -1594,7 +1608,7 @@ def garden_a(h):
     landing = lower_garden("villa-03", 27.27, 2.15) + 0.045
     top = A_N + 0.035
     h.yard.slab(lead, low - 0.4, top, "pave", side="plinth")
-    h.flight(27.27, 0.05, 90, 1.10, 7, top, 0.30, rise=(top - landing) / 8, mat="chip", side="wall", foot=low - 0.4)
+    h.flight(27.27, 0.05, 90, 1.10, 7, top, 0.30, rise=(top - landing) / 8, mat="chip", side="wall", foot=low - 0.4, solid=True)
     edge = box(26.70, 0.05, 27.84, 8.7)
     h.yard.slab(apron.difference(stairs).difference(edge), low - 0.50, low + 0.045, "pave", side="plinth")
     h.yard.slab(box(26.70, 2.15, 27.84, 3.15), low - 0.50, landing, "pave", side="plinth")
@@ -2138,7 +2152,7 @@ def garden_stairs(h, key):
     clear = []
     for args, high, step, foot, low in garden_flights(key):
         x, y, turn, width, count, top, tread, rise = args
-        h.flight(*args, side="wall", foot=low - 0.30)
+        h.flight(*args, side="wall", foot=low - 0.30, solid=(key == "villa-03"))
         h.yard.slab(high, low - 0.30, top, "pave", side="plinth")
         if key == "villa-03":
             # Keep the bottom landing level across the whole last tread.

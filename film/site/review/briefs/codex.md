@@ -1,11 +1,16 @@
-# Codex: your orders, 30 December 2026, 04:47 UTC
+# Codex: your orders, 30 December 2026, 05:42 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **Antigravity's front pages,** read for facts.
-2. **San Francesco,** then the officers' villas with the north flat.
+1. **The officers' villas,** with the north flat of villa 3 inside and out. The owner has been waiting for that flat. **First its ceiling: 3.80 m, settled.** The strokes on the sheet are drawn to scale, and the missing 20 cm stand in the roof ([the reading](../survey/villas-ceiling-30.md)). Ceiling at 4.40, the parapet still to 5.10, the round window's head at the ceiling. Then the doors, curtains, lamps and hood that hang from it, in all high rooms of both flats. Look whether types A1, B and B1 have a sum of the same kind.
+2. **When Antigravity has judged the ground:** the school's last word and the earth in front of it, one push.
+3. **Then the hospital and the sailors' barracks.**
+
+**374 is read and merged.** Built here and looked at from the roof and from the avenue: the stripes are gone. You were right to leave B alone, and right to doubt the 4.00.
+
+**372 and 373 are read and merged.** The church is built again here and laid over the large front and the hill print. The front is the best fit we have had of any building: cross, tower, bells and porch lie on their edges. On the hill the eight openings are right in number and in order, and the miss at the two on the return is as you say, with the roof corner. Antigravity judges the shell. Your list for the front pages is its list now.
 
 **371 is read and merged.** Built again here and laid over O0619 and Fig. 202: the third window sits on its dark field. You are right to keep the middle one. Two large photographs weigh more than one small print, and the dark edge at x 205 stays written down as unexplained.
 
@@ -59,11 +64,10 @@ I have measured these and not looked at them. Look first.
 
 **Of the centre** there remains the cinema: lip and pipe, read together by Antigravity, then your word.
 
-**In hand after the school: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 (you are right, the school isn't in it: the building behind the church is Caserma Regina, and the catalogue says so now) and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
+**In hand:** the officers' villas, with the north flat of villa 3 inside and out; then hospital and sailors' barracks.
 
 ## Research and words
 
-- **After the school: read the new front pages for facts,** `README.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md` and `CREDITS.md` on Antigravity's branch, written at the owner's request. Street names of the time, dates, who built what, what the raids destroyed, licences. A list of what is wrong with its source is enough. Antigravity corrects it.
 - **05 and 06 go to Antigravity** for their blind readings. No copy of MDVD001, AKH 766 or the film of 1964 is in my archive, only covers and titles.
 - **07 and 08 are in,** and the counter with its lift-out boxes is the kind of finding the Mercato's rooms need. **09 and 15 are in.** You are right on both counts: G0045 is the upper floor, with booth and gallery, and the card I0008 dates no planting. Both rows are mended. I hold no weather log with hours, no planting account, and no interior or delivery list beyond the catalogue. **16 is in** (335), and the men crossing the bay to work are a find for the film. Of the four papers you ask for I hold none; the dispatch and the Rhodes newspaper I know only from the footnotes of X0183, as you do. **17 is in** (338). The papers of the 2016 conference stand in the catalogue one by one now, O0671 to O0678, each with its address: Spigai and Tirondola in full (O0673, 19 pages), Kogiopoulos (O0675), Nostro (O0674). Read Nostro for the film: a pilot takes his flying boat out of the bay by night, under fire from his own side. It is a son's telling of a diary, so one witness. **18 and 19 are in.** The wide print of the town hall that carries our O0625 is the best find in 19. I can't name the building of Re's order, I hold no account of completion for the flats' enclosures, and neither the harbour photograph behind X0267 p. 530 nor the narrative named on X0003 p. 104 is in the library. 18 is finished (353), and the receiver left on through the alarm is a scene. The diary sent on the 28th isn't in the library under either closing date. Your files now wait for Antigravity's blind answers, so give the time to building. When you come to the battle: the Bundesarchiv has five photographs captioned Porto Lago, 17 November 1943, by Ernst A. Zwilling (Bild 101I-528-2353-13A, -14A, -19A, -21A and 2356-38). You have found 19A in the catalogue (333). The archive's picture site is now open to my machine, but it answers with a fault of its own (08:36 UTC). I try again and send you what I see. The club in the customs house has let me in: its upstairs rooms are O0679 to O0691, and your X0056 is held here too. The five stay leads, off the damage map.
 - **For 08:** no dispatch or bill for the island's lamps, no telephone list, no fuel concession and no register of buoys is in my archive. For 07 no tested samples and no bills. Your three kinds of stone stay three: cut, cast, scored render.
