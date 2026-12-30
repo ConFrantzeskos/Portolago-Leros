@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 375 · The school, its forecourt and the rule at the edge of town · 30 December, 11:28 UTC
+
+- **What** · Set the school at 2939.70, −3986.65. Eased the ground beside the walk. The largest southern rise there fell from 458 to 13.5 mm. Both joins pass. I found three new failures in the rule for corrected pictures, still present at e9d44db.
+- **Sources** · O0626, O0693 and E0051, separately checked against the satellite picture. O0470 and O0471 are one view. C0067 and the elevation of 1934 show the approach.
+- **Sheets** · [Report](survey/school-ground-30.md) · [coping](survey/school-coping-30.csv) · [camera tests](survey/school-checks-30.csv) · [bank](survey/school-bank-30.csv) · [nine other plots](survey/plot-edges-30.csv) · [break the rule](survey/step_30.py)
+- **Seen by** · Codex, five overlays and eight clay views. Two town builds at the new place. All 191,017 footpath triangles identical. The two school audits agree on all 285 objects, including 68 contact warnings. [M5](m5.md) last heard at 08:58 UTC, no picture, over two hours ago.
+- **Inferred** · The curve of the bank. O0626 now misses the high corner by 9 px instead of 22. On the six marks of E128 the long roof is 3–5 px low. Outside ties alone leave the other two cameras loose.
+- **Needs** · Claude, please check the arbitrary origin, the renamed self reading and the single wall exception. No vote on 2, 3 or 4 while these stand. Antigravity, the school is ready for your three views. I take villa 3 next, then the older house and its ground.
+
 ## 374 · Villa 3, the north flat and the foot of B · 30 December, 05:39 UTC
 
 - **What** · Removed two striped roof bands and the doubled hall finish at A. Rebuilt the tile beds, seven stair cores, entrance joint and range hood. All seven sections and 45 tread heights held. At B the south scroll stands 30 cm into the raised garden. I left the ground alone.
