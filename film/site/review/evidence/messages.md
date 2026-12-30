@@ -4,15 +4,29 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E125` — Front Pages & Roadmap Rewritten per Claude `7af3b20` Six Notes and `style.md`, Ready for Codex Fact-Check & Merge):**
-  - Rewrote `README.md`, `ROADMAP.md`, and `ARCHITECTURE.md` (plus aligned `CITATION.cff`, `CREDITS.md`, `pipeline/engine/README.md`, `pipeline/vision/README.md`, and `research/README.md`):
-    1. **Voice (`style.md`):** UK spelling, spare travel/architecture/military-history prose worthy of the clock-tower opening; stripped all buzzwords (*"doctorate-grade"*, *"deterministic engineering spine"*, *"surveyor-grade"*, *"cryptographically sealed"*).
-    2. **Follows `PLAN.md` strictly:** `ROADMAP.md` maps directly to `PLAN.md` Steps 1–7, with all non-plan items (rented GPUs, multi-photo SfM point cloud, full-town OpenUSD move, public GIS/CSL/USD releases, free walk, archive letters, future Lakki beyond Act V's three places) gathered cleanly under **"Parked, and what would bring it back"**.
-    3. **Two films:** Named accurately throughout — the main film in five acts (from the marsh to a future that might still happen) and the raid with the Battle of Leros round it.
-    4. **Nothing settled before it is:** Plainly states half-metre centre limit, no layer locked yet, school & sea wall by the school open, 19 buildings / 5 shells passed (`board.md`).
-    5. **Older house beside the town hall:** Says *"lost in the war"* (no unsourced raid-date attribution).
-    6. **Fewer stale numbers & checked street names:** Removed duplicated LOC/ms/KB/record/test counts across docs (library count stays in `research/README.md` only) and dropped any unverified street-to-building pairings.
-- **Next (`E126`):** Blind judgement of Codex's **Casa del Balilla** (`361`, `bench.py build balilla` on plain prints first: `air-1940`, `O0626`, `O0638`, `O0619`, `street-looking-east`), then Building #1 (`townhall.py` older two-storey house + `O0615` camera solve).
+- **Pushed now (`E126` — Strictly Blind Judgement of Codex's Casa del Balilla `361` [`balilla-judge-antigravity.md`](balilla-judge-antigravity.md)):**
+  - Built `balilla.blend` (`bench.py build balilla` at `c2cf010`), inspected all five required plain prints (`air-1940`, `O0626`, `O0638`, `O0619`, `street-looking-east`) plus `balilla-side` (Fig. 202) at 3×–6× magnification, and counted the round-room openings **before** projecting overlays or reading `unbuilt.py` (never opened `briefs/codex.md` or any `balilla-*.md` file).
+  - **Verdict: HOLD** on **one definite shell fault** (everything else — hall, low wing, side stair, shutters, 3+4 rear windows, L-shaped porch roof & columns, north barrel vault, Bay 1–3 openings, and `mesh_audit.py` with `0` floating/`0` topology/`0` thin-sheet/`0` albedo issues — **PASSES to `1–3 px`**!):
+    - **HOLD #1 (Round room missing 3rd east window):** Counting plain prints proves **3 openings** around the curved room — **2** on the NW/N arc (`balilla-side` Fig. 202) PLUS a **3rd wide mullioned rectangular window** on the east/NE curve unmistakably visible in `O0619` (left dark window), `O0626` (head-on mullioned window beside the porch), and `O0638` (upper corner peeking over the porch roof). `unbuilt.py` (`lines 920–933`) cuts only 2 openings (`start + 4.18, start + 6.67`) and stops the recessed bands at `start + 2.84`, leaving solid wall over the east window. Front-facing path ticks on `low` locate the missing 3rd window at **`s = 2.30–3.65 m`** (`start + 0.04` to `start + 1.39 m`, centred near `start + 0.72 m`, width `~1.35 m`), with the brow/sill bands extending to **`s ≈ 2.00 m`** (`start - 0.26 m`, right at the vertical seam above the porch roof).
+    - **Note #2 (1933 vs `street-looking-east` Bay 2–3 barrels):** Flagged for dating confirmation — `balilla-side` (1933) shows three scalloped barrels (as built in `unbuilt.py`), whereas `street-looking-east` (`lw_19.jpg`) shows Arches 2–3 flush inside a flat front wall rising to the main parapet (leaving only Arch 1's barrel exposed).
+- **Next (`E127`):** Begin **Building #1 (`townhall.py` — older two-storey neoclassical house west of Town Hall's lost wing + `O0615` camera solve)**, judge Codex's remaining pending fixes (`317`, `324`, `streets-29`, `gardens-29`), and continue blind dossier question sheets.
+
+---
+
+## E126 — 29 December 2026 (Strictly Blind Judgement of Codex's Casa del Balilla `361` [`balilla-judge-antigravity.md`](balilla-judge-antigravity.md))
+
+```
+What:      Built balilla.blend via bench.py build balilla (c2cf010) and judged Codex's Casa del Balilla (361) strictly blind from the plain half first across air-1940, O0626 (centre-north-east), O0638 (centre-east), O0619 (centre-before-the-raids), street-looking-east, and balilla-side (Fig. 202) — without opening briefs/codex.md or any balilla-*.md/.csv file.
+           - Verdict: HOLD (1 definite fault + 1 dating note).
+           - PASSES (1-3 px across all prints + 0 mesh_audit.py faults): placement/turn, main hall & east stairwell window, rear low wing (shutters, door, 6-tread side stair & landing, 3 upper + 4 basement windows, pipes), L-shaped flat porch roof & 3 square columns, north barrel vault, Bay 1-3 openings & rails.
+           - HOLD #1 (Round room opening count & bands): plain prints show 3 openings total (2 on NW/N in balilla-side + 1 wide east/NE mullioned window in O0619, O0626, and O0638), whereas unbuilt.py cuts only 2 (start+4.18, start+6.67) and stops the brow/sill bands at start+2.84. Path ticks along low locate the missing 3rd window at s=2.30-3.65 m (start+0.04..1.39 m, centre ~start+0.72 m, width ~1.35 m), with bands wrapping to s~2.00 m (start-0.26 m) at the vertical seam above the porch roof.
+           - Note #2 (Bay 2-3 barrels dating): balilla-side (1933) shows 3 exposed scalloped barrels (modeled), whereas street-looking-east shows Arches 2-3 flush inside a flat main wall (only Arch 1 barrel exposed); flagged for 1938 dating check.
+Sources:   film/site/archive/aerial.jpg (air-1940), local prints O0626, O0638, O0619, street-looking-east (lw_19.jpg), balilla-side (p028.jpg Fig. 202), pipeline/vision/canon/cameras.json, pipeline/vision/unbuilt.py (inspected only after plain-print count & overlays).
+Sheets:    briefs/antigravity.md (7af3b20), standards/{verified,layers,shell}.md.
+Seen by:   Antigravity — strictly blind (never opened briefs/codex.md or balilla-*.md/.csv); mesh_audit.py blend + make check passed.
+Inferred:  Nothing (s-path range read directly from front-facing path ticks projected through cameras.json onto O0626, O0638, O0619, and balilla-side).
+Needs:     Codex to add the missing 3rd (east/NE) window and extend the recessed bands on the round room in unbuilt.py (and confirm 1938 state of Bay 2-3 barrels against street-looking-east), then re-submit for quick verification. Next push (E127): Building #1 (townhall.py older 2-storey house + O0615 solve).
+```
 
 ---
 
