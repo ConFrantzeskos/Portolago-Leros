@@ -16,7 +16,7 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 | **hospital** | Naval hospital and its shelter | built | `hospital`, `rifugio` | | | | | | | |
 | **regina** | Caserma Regina | built, its front altered since | `regina`; the design of 1934 is `regina-1934`, never built so | | | | | | | |
 | **school** | School | built | `school` | | | | | | | |
-| **querini** | Shops on Via Querini Stampalia | built | `querini` | | | | | | | |
+| **querini** | Shops on Via Querini Stampalia | built | `querini` | | 29 Dec: Antigravity (E117), Codex (363) | | | | | |
 | **customs** | Customs house | built | `customs` | | 29 Dec: Antigravity (E116), Codex (322) | | | | | |
 | **church** | Church | built | `church` | | | | | | | |
 | **barracks** | Sailors' barracks | built; top storey lost | `barracks` | | | | | | | |

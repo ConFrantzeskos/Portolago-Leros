@@ -176,6 +176,34 @@ def audit_blend(
         hit_up, _, _, _ = bvh.ray_cast(Vector((e, n, ref_z - 5.0)), Vector((0.0, 0.0, 1.0)), 30.0)
         return float(hit_up.z) if hit_up is not None else None
 
+    def carried(obj: Any, p: np.ndarray) -> bool:
+        """A plinth may stand back a few centimetres behind the wall it carries, so ask beside the point as well."""
+        return any(carried_at(obj, p + np.array([dx, dy, 0.0])) for dx, dy in ((0, 0), (0.06, 0), (-0.06, 0), (0, 0.06), (0, -0.06)))
+
+    def carried_at(obj: Any, p: np.ndarray) -> bool:
+        """Does another piece carry this point of the foot? Either one lies right under it, a floor or the storey below,
+        or the foot is sunk into one, as a wall is into its plinth: then the first face of it that we meet looks down."""
+        x, y, foot = map(float, p)
+        near = (low_c[:, 0] <= x) & (high_c[:, 0] >= x) & (low_c[:, 1] <= y) & (high_c[:, 1] >= y) & (low_c[:, 2] <= foot + 0.30) & (high_c[:, 2] >= foot - float_tol_m)
+        for k in np.flatnonzero(near):
+            what, back, turned = pieces[k]
+            if what.name == obj.name:
+                continue
+            a, b = back @ Vector((x, y, foot + 0.30)), back @ Vector((x, y, foot - 4.0))
+            hit, loc, normal, _ = what.ray_cast(a, (b - a).normalized(), distance=(b - a).length, depsgraph=depsgraph)
+            if hit:
+                z, up = (what.matrix_world @ loc).z, (turned @ normal).z
+                if up > 0 and z >= foot - float_tol_m or up < 0 and z < foot:
+                    return True
+        return False
+
+    pieces, corners = [], []
+    for o in scene.objects:
+        if o.type == "MESH" and not o.hide_render and len(o.data.polygons):
+            pieces.append((o, o.matrix_world.inverted_safe(), o.matrix_world.to_3x3().inverted_safe().transposed()))
+            corners.append([tuple(o.matrix_world @ Vector(c)) for c in o.bound_box])
+    low_c, high_c = np.array(corners).min(axis=1), np.array(corners).max(axis=1)
+
     # Audit materials for albedo > 0.80 (Cycles/UE noise & realism violation per blender-unreal.md).
     albedo_warnings: list[dict[str, Any]] = []
     for mat in bpy.data.materials:
@@ -191,6 +219,7 @@ def audit_blend(
     checked = 0
     floating_objs: list[dict[str, Any]] = []
     aloft: list[str] = []
+    on_something = 0
     topology_issues: list[dict[str, Any]] = []
     thin_wall_issues: list[dict[str, Any]] = []
 
@@ -235,7 +264,7 @@ def audit_blend(
             # Only test objects likely meant to stand on ground (not upper-storey windows/lintels/roofs)
             skip_upper = any(
                 tag in low
-                for tag in ("roof", "window", "shutter", "glass", "pane", "lintel", "sill", "balcony", "rail", "sign", "lamp", "canopy", "awning", "eave", "parapet", "chimney", "pipe", "gutter", "frame", "door_leaf")
+                for tag in ("roof", "window", "shutter", "glass", "pane", "lintel", "sill", "balcony", "rail", "sign", "lamp", "canopy", "awning", "curtain", "eave", "parapet", "chimney", "pipe", "gutter", "frame", "door_leaf")
             )
             if not skip_upper:
                 foot = pts[pts[:, 2] <= z_min + 0.04]
@@ -253,13 +282,18 @@ def audit_blend(
                     worst = max(gaps, key=lambda g: g[0])
                     if min_g >= ALOFT_M:
                         aloft.append(f"{obj.name}  {min_g:+.2f} m")
+                    elif worst[0] > float_tol_m and all(carried(obj, p) for p in foot):
+                        on_something += 1                      # indoors, or an upper part: it stands on another piece
                     elif worst[0] > float_tol_m:
+                        loose = [p for p in foot if not carried(obj, p)]
                         floating_objs.append(
                             {
                                 "object": obj.name,
                                 "min_gap_m": round(min_g, 4),
                                 "max_gap_m": round(worst[0], 4),
                                 "worst_en": [round(worst[1], 2), round(worst[2], 2)],
+                                "loose_points": f"{len(loose)} of {len(foot)}",
+                                "loose_at": [[round(float(v), 2) for v in p] for p in loose[:6]],
                                 "foot_z": round(worst[3], 3),
                                 "terrain_z": round(worst[4], 3),
                             }
@@ -272,15 +306,16 @@ def audit_blend(
         "ground": terrain_names[:40] or "NO GROUND IN THIS FILE: no foot was checked",
         "objects_checked": checked,
         "floating_or_gapped_count": len(floating_objs),
-        "floating_or_gapped": floating_objs[:50],
+        "floating_or_gapped": floating_objs,
+        "stands_on_another_piece_count": on_something,
         "aloft_not_judged_count": len(aloft),
-        "aloft_not_judged": aloft[:200],
+        "aloft_not_judged": aloft,
         "topology_issue_count": len(topology_issues),
-        "topology_issues": topology_issues[:50],
+        "topology_issues": topology_issues,
         "thin_sheet_count": len(thin_wall_issues),
-        "thin_sheets": thin_wall_issues[:50],
+        "thin_sheets": thin_wall_issues,
         "albedo_over_limit_count": len(albedo_warnings),
-        "albedo_over_limit": albedo_warnings[:30],
+        "albedo_over_limit": albedo_warnings,
     }
 
 
