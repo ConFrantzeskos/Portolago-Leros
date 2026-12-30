@@ -327,7 +327,7 @@ def step(k, root):
     doubt, and the faults of the step. A picture stretched over hills lies a metre off here and not there. That is no excuse for a house, so the neighbours are three at
     the least, they stand close by, they agree with one another, and the step is smaller than a mistake that has to show.
     A house at the edge of town may have one neighbour left. Then that one stands within CLOSE and three more within WIDER say the same, and the whole of what they
-    disagree by stays in doubt."""
+    disagree by stays in doubt. The near one is held against the far ones by itself, or many far houses would outvote it. One house read twice is one neighbour."""
     for name, s in layer("frame").get("steps", {}).items():
         if k in s["holds"] and root in s["roots"]:
             n, (x, y) = len(s["read"]), on_grid(k, [settled(k)["sheet"]])[0]
@@ -336,8 +336,12 @@ def step(k, root):
             away = [hypot(r[1] - x, r[2] - y) for r in s["read"]]
             edge = n > 3 and min(away) <= CLOSE and max(away) > NEIGHBOURS
             reach = WIDER if edge else NEIGHBOURS
+            far = [r for r, d in zip(s["read"], away) if d > CLOSE]
+            apart = max(hypot(r[3] - sum(f[3] for f in far) / len(far), r[4] - sum(f[4] for f in far) / len(far)) for r, d in zip(s["read"], away) if d <= CLOSE) if edge else 0.0
+            twice = any(a[0] == b[0] or hypot(a[1] - b[1], a[2] - b[2]) < 10.0 for i, a in enumerate(s["read"]) for b in s["read"][:i])
             bad = [f"{k}: the step '{name}' {why}" for wrong, why in (
                 (n < 3, f"rests on {n} neighbours, three at the least"), (any(r[0] == k for r in s["read"]), "was measured on the house itself"),
+                (twice, "counts one neighbour twice"), (apart > 1.0, f"has a near neighbour that says {apart:.1f} m otherwise than the far ones"),
                 (max(away) > reach, f"was measured on a house more than {reach:.0f} m away"),
                 (hypot(e, w) > COARSE, f"is {hypot(e, w):.1f} m, and so much is a mistake to be found"), (loose > 1.0, f"rests on neighbours that disagree by {loose:.1f} m")) if wrong]
             return (0.0, 0.0, 0.0, bad) if bad else (e, w, loose if edge else loose / n ** 0.5, [])
@@ -393,7 +397,7 @@ def against(k, v, ours):
             bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
         elif way + doubt > allowed:
             dim.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
-            if doubt <= COARSE:
+            if (way + doubt if moved else doubt) <= COARSE:                  # a picture set right by the neighbours gets no benefit of its own doubt
                 also.add(s["root"])
         elif s.get("reads") or moved:                                        # a picture that had to be set right by the neighbours confirms a place and doesn't give one
             also.add(s["root"])
@@ -646,6 +650,9 @@ def prove():
                                        ("the edge of town: one house close by and three further off that say the same", lone, 1.1, 0), ("the same, and the house 1.7 m out besides", lone, 2.8, 1),
                                        ("the three further off alone", lone[1:], 1.1, 1), ("four further off and none close by", [*lone[1:], ["w3", x2 + 130.0, y2, 1.1, 0.0]], 1.1, 1),
                                        ("one close by and two further off", lone[:3], 1.1, 1), ("one close by that says otherwise", [[*lone[0][:3], -1.6, 0.0], *lone[1:]], 1.1, 1),
+                                       ("one close by that says otherwise, and four far ones to outvote it", [[*lone[0][:3], 0.8, 0.0], *[[f"v{i}", x2 + 140.0 + 12 * i, y2, -1.2, 0.0] for i in range(4)]], -0.8, 1),
+                                       ("one far house counted three times", [[*lone[0][:3], 1.1, 0.0], *[["w", x2 + 150.0, y2, 1.1, 0.0]] * 3], 1.1, 1),
+                                       ("one far house under three names", [[*lone[0][:3], 1.1, 0.0], *[[f"u{i}", x2 + 150.0 + i, y2, 1.1, 0.0] for i in range(3)]], 1.1, 1),
                                        ("a step on neighbours that disagree", [[*r[:3], 1.1 + 2 * (-1) ** i, 0.0] for i, r in enumerate(near)], 1.1, 1)):
             _read = {n: {} for n, _ in LAYERS}
             houses = town()
@@ -653,6 +660,17 @@ def prove():
             _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=said))
             found, good, _, _ = against("h2", houses["h2"], outlines()["h2"])
             turned[name] = bool([b for b in found if "undecided" not in b]) == bool(want) and ("paper" not in good)
+        # Twelve readings, all 1.25 m out, and neighbours that disagree by 0.85: the picture may stay silent, but it confirms nothing
+        for name, out, want in (("twelve readings of a picture with a doubtful step, all 1.25 m out", 1.25, False), ("the same twelve, 0.2 m out", 0.2, True)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses, other=lambda k, c, e, n: (e + (1.1 + out) * (k == "h2"), n), times=3)
+            houses["h4"]["measured"]["x"][5][1] -= 3
+            loosely = [[*r[:4], 0.95 * (-1) ** i] for i, r in enumerate([lone[0], *[[f"v{i}", x2 + 140.0 + 12 * i, y2, 1.1, 0.0] for i in range(3)]])]
+            loosely[0][4] = 0.45
+            _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=loosely))
+            _, _, both, _ = against("h2", houses["h2"], outlines()["h2"])
+            turned[name] = not step("h2", "paper")[3] and ("paper" in both) == want
         # The step of a picture at one house is no fault of the town, and a town that is out is found in spite of it
         for name, all_, want in (("a picture's step at one house, and the town right", 0.0, 0), ("the same step, and every house 0.3 m out", 0.3, 1)):
             _read = {n: {} for n, _ in LAYERS}
