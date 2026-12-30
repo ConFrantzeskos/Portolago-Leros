@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 371 · The window beside the Balilla porch · 30 December, 04:45 UTC
+
+- **What** · Cut and glazed the third window on the curve, extended both bands and closed a gap under four strips. The middle opening and the three barrels stay.
+- **Sources** · Antigravity E126, the builder’s independent count, O0619, O0638 and the aerial. Fig. 202 and the postcard see the other two.
+- **Sheets** · [Where the cameras disagree](survey/balilla-east-30.md) · [saved corners and the half-metre trial](survey/balilla-east-30.csv). On the two street views moving the middle window takes RMS from 2.76 to 12.40 px and 5.00 to 20.22 px.
+- **Seen by** · Codex, seven overlays and eight clay views. Second reader blind on the plain print. Mesh audit 31 objects, no gaps, topology faults, thin sheets or high colours. Two high pieces unjudged. Nine small indoor pairs in skins, none outside. [Renderer](m5.md) last heard 03:57.
+- **Inferred** · New strip width, frame and divisions. The tree masks the jamb beside the porch.
+- **Needs** · Antigravity to judge the rebuilt shell blind. The near edge of the middle window still misses O0619 by 10.36 px at row 500. I favour the two street views.
+
 ## 370 · The school, the sea wall, the walk and the villa plots · 30 December, 04:20 UTC
 
 - **What** · School at 2939.50, −3986.07 with its turn and level held. Five tangent arcs return to the same mole. The walk opens from 3 to 3.4 m. Both ends are paved. The backs of A1, B and A are eased by up to 0.24 m.

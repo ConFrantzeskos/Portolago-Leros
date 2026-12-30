@@ -1,0 +1,15 @@
+view,opening,edge,arc_m,above_datum_m,read_x,read_y,mesh_x,mesh_y,earlier_x,earlier_y,reading
+B,middle,head_left,3.55,4.45,676.5,1192.0,677.8705,1193.6269,668.2162,1194.965,corner
+I,middle,head_left,3.55,4.45,305.0,200.0,300.0255,198.3391,288.361,199.4978,corner
+B,middle,sill_left,3.55,2.4,673.0,1268.5,674.9451,1270.1492,665.2553,1270.2011,corner
+I,middle,sill_left,3.55,2.4,303.0,283.0,298.8069,281.0674,287.1207,281.0767,corner
+B,middle,head_right,4.81,4.45,714.0,1189.5,716.0937,1191.969,698.9362,1192.3708,corner
+I,middle,head_right,4.81,4.45,347.5,199.5,342.7213,196.7402,323.9258,197.1996,corner
+B,middle,sill_right,4.81,2.4,711.5,1268.0,713.4506,1270.2701,696.1562,1270.1011,corner
+I,middle,sill_right,4.81,2.4,346.0,282.5,341.6234,281.235,322.7721,281.0535,corner
+R,east,porch side,0.04,,172.0,500.0,175.1382,,,,tree overlaps
+R,east,away from porch,1.39,,192.5,500.0,192.6685,,,,jamb
+E,east,away from porch,1.39,,554.5,518.0,554.4056,,,,jamb
+A,east,away from porch,1.39,,734.5,866.0,732.3317,,,,soft edge
+R,middle,near,3.55,,205.25,500.0,215.6147,,211.6759,,dark transition
+R,middle,far,4.81,,213.0,500.0,220.2493,,219.3772,,dark transition
