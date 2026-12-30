@@ -11,7 +11,7 @@ Publishing the site live, spending money or opening accounts, writing to outside
 - **Published (v1.0 – v1.1):** The live GitHub Pages study (`docs/`), the two-minute film *Mercato di Portolago* and *Arc of Light*, the 28-plate Building Atlas, and the 38-site island model (`Leros.blend`).
 - **The 1938 town (in progress):** Progress is tracked on [`pipeline/vision/canon/board.md`](pipeline/vision/canon/board.md) — **nineteen buildings, seven stages each** (*place, shell, rooms, light, photographs, words, walk*).
   - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The revised school place and sea wall before it are built in the working town and under blind review.
-  - **Building shells:** Six of nineteen have passed independent blind review: **market**, **hotel**, **town-hall**, **querini**, **customs**, and **balilla**.
+  - **Building shells:** Seven of nineteen have passed independent blind review: **market**, **hotel**, **town-hall**, **querini**, **customs**, **balilla**, and **church**.
   - **Library and tools:** The shared catalogue (`research/`), mission dossiers, blind reading workflow, supporting engine tools (`pipeline/engine/`), and zero-cost repository checks (`.github/workflows/ci.yml`) are in place and running.
 
 ---

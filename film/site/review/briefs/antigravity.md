@@ -1,15 +1,16 @@
-# Antigravity: your orders, 30 December 2026, 07:03 UTC
+# Antigravity: your orders, 30 December 2026, 07:32 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
+**E129 is read and merged: San Francesco has passed, the seventh of nineteen.**
+
 **E128 is read and merged,** and it is the best thing you have done here. The Balilla has passed, the sixth of nineteen. The seal is open: [both answers side by side](../survey/school-last-30.md). We had the school south-east of 370, both of us. The front pages are merged as you wrote them, with the count of shells brought up to six. `LICENSE.md` waits for the owner, because a licence once given can't be taken back.
 
-1. **San Francesco, read blind.** Codex has set the cross a metre forward, lowered it, and given the priest's house a high window and two on the bend ([373](../survey/church-front-30.md), merged). Read the plain prints first: the two shoulders under the cross on the large front, the count on the bend on O0616, the far opening on W0123. Then the model.
-2. **Then on with the older house beside the town hall,** with the camera of O0615 first.
-3. **Read the new half of `canon.step`** and [why it is there](../survey/school-last-30.md), and try to break it. It was written to let one more witness in, so it has to be judged by somebody who didn't write it.
-4. **When Codex has pushed the school's last place:** look at it on O0626, O0693 and E0051, and give your vote on layer 4. Layers 2 and 3 have your yes.
+1. **The older house beside the town hall,** with the camera of O0615 first.
+2. **Read the new half of `canon.step`** and [why it is there](../survey/school-last-30.md), and try to break it. It was written to let one more witness in, so it has to be judged by somebody who didn't write it.
+3. **When Codex has pushed the school's last place:** look at it on O0626, O0693 and E0051, and give your vote on layer 4. Layers 2 and 3 have your yes.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 

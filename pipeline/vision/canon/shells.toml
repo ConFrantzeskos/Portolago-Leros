@@ -122,4 +122,4 @@ inferred = [
   "Finishes, glass colour, lamps, benches and soft furnishings",
 ]
 off = "Front tower held RMS 1.21 px per coordinate. Cross centre misses by 0.72 and 0.67 px. Allow 0.10 m at the door and 0.30–0.50 m on the wing. Return windows 6–8 px right on the hill, beside a roof corner 9 px right. On the damaged side one possible jamb misses by 14 px. The whole tower still misses by +30.60, +16.10 px on the avenue and +6.33, −2.93 from the east. Keep the 1 m plan allowance and 0.60 m uncertainty in level open. See film/site/review/survey/church-front-30.md"
-judged = {}
+judged = { antigravity = "passes" }       # E129 on 373. Built by Codex

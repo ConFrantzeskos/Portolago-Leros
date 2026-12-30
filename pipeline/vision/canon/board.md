@@ -18,7 +18,7 @@ The one measure of progress ([PLAN.md](../../../PLAN.md)). A cell is filled only
 | **school** | School | built | `school` | | | | | | | |
 | **querini** | Shops on Via Querini Stampalia | built | `querini` | | 29 Dec: Antigravity (E117), Codex (363) | | | | | |
 | **customs** | Customs house | built | `customs` | | 29 Dec: Antigravity (E116), Codex (322) | | | | | |
-| **church** | Church | built | `church` | | | | | | | |
+| **church** | Church | built | `church` | | 30 Dec: Antigravity (E129) | | | | | |
 | **barracks** | Sailors' barracks | built; top storey lost | `barracks` | | | | | | | |
 | **gonia** | Gonia, the naval base | built | `warehouse-25`, `gonia-26`, `casarossa-27`, `iceworks-28`, `mattantou-29`, `comandante-16` | | | | | | | |
 | **club** | Officers' club, Villa Apostolidi | lost, destroyed in 1943; placed by two plans to 3 m | `club` | | | | | | | |
