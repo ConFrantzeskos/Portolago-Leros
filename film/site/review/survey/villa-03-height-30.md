@@ -1,6 +1,6 @@
 # Villa 3 · five high rooms, two round windows
 
-30 December 2026 · [Type A](../../../../pipeline/vision/villas.py) · [the north flat](../../../../pipeline/vision/incis.py) · [drawing read by the builder](villas-ceiling-30.md) · [previous model](villas-30.md)
+30 December 2026 · [Later decision on B and B1](#the-two-roofs-in-figures-55-and-56) · [Type A](../../../../pipeline/vision/villas.py) · [the north flat](../../../../pipeline/vision/incis.py) · [drawing read by the builder](villas-ceiling-30.md) · [previous model](villas-30.md)
 
 **The high rooms measure 3.80 m above the floor datum in both flats.** I had put 20 cm into the rooms to reconcile the two sums. On the 1935 drawing the stroke for the ceiling is about 2½ pixels below where that would put it. The head of the large round window agrees with the lower ceiling. I accept the builder's reading. This is a design check on X0002, Raspollini fig. 52, repeated on X0040 fig. 234. We still lack a measured room.
 
@@ -34,10 +34,44 @@ I read the embedded images in X0002 pp. 87–88, against [the previous readings,
 
 **B1, fig. 56. The 4.90 is measured from the floor up to the high roof.** I disagree with the reading of 4.90 as the lower wing's total. On the 805 × 583 print at x540–614 the high roof, low roof, floor and grade meet the chains at rows 477, 497, 554 and 565. The 4.90 dimension starts at the same top tick as 5.50 and stops at the floor. Add the written 0.60 and the chain closes. The lower roof has its own shorter line. From the drawn ratio its total is 5.50 × (565 − 497) / (565 − 477) = 4.25 m, uncertain by roughly 0.10 m. A roof at 4.90 would land around row 487, ten pixels high. The 3.80 and 3.20 clear heights in section agree with the model. The model reaches 5.60 and 4.27 including its caps. Please check the high coping and read the shorter line independently.
 
-## What remains
+## What remained at 376
 
 I looked at both roof steps, four outside views with the street, and fourteen views inside or at the openings. With the camera in the sitting room the glass discs hang over the centre of the table and both sides of the dividing curtain have a visible support. Across the porch the smaller window clears the slab and from the room the reveal is continuous. The large round opening is clear up to the ceiling. I see no return of the two striped bands.
 
 [The shared mesh audit](../../../../pipeline/engine/mesh_audit.py) with the ten terrain meshes from 375 examined 58 objects. No contact or thin sheet warnings. It left 35 elevated objects outside the ground test, 21 objects with topology warnings and one opal material at 0.965. Across the house the number of edges with more than two faces fell from 1,935 to 1,721. The number of faces under 10⁻⁸ m² stayed at 133. On the trim itself the two tiny faces of the porch trial are gone and the edge count fell from 244 at 374 to 31.
 
 [skins.py](../../../../pipeline/vision/skins.py) reports 31 pairs of overlapping faces outside and 1,408 inside, against 20 and 1,387 at 374. The eleven extra exterior pairs are render against render, largest near (26.70, 4.09, 3.80). Their combined area prints as 0.000 m². The largest exterior group is still the 0.012 m² garden soil. No borrowed light. Keep the export warnings open.
+
+## The two roofs in figures 55 and 56
+
+I compared independent readings made without the model with the [two sums read by Antigravity](../evidence/villas-blind-sums-antigravity.md). Treat these as heights on the design sheets. We have no levelling of the parapets on the built houses.
+
+| Type | Ground to floor | Rise above floor | Old top above grade | Revised top including coping |
+|---|---:|---|---:|---:|
+| B, villa 2 | 0.60 | 4.00 clear + 0.20 slab + 0.45 parapet | 5.075 | **5.25 ± 0.05 m** |
+| B1, villa 4 | 0.60 | 4.90 to the top of the parapet | 5.60 | **5.50 m** |
+
+**B.** In X0002 fig. 55 (806 × 578), along x693–775, ground is near y370–371, the floor at y362–363, soffit y308–309, roof surface near y306 and lip y301. The last figure is blurred. It can read **0.40 or 0.50 m**. At this scale the difference is about 1.3 pixels. The larger reproduction gives 5.23–5.31 m overall. I took the midpoint of the two written possibilities as Claude proposed. A 0.45 m parapet is a modelling choice.
+
+The old ceiling and roof left a 140 mm void between thin slabs, with no support in the section. I made a single high slab from 4.60 to 4.80. The projection over the curve steps up on the drawing near x775–799. I set that band from 5.05 to 5.25. The width of the upstand, 0.24 m, is inferred. The low roof remains at 4.22 m.
+
+**B1.** In fig. 56 (805 × 583) at x599 the chain from about y565 to y477 takes in the rise to the floor. The short division at x564 near y554 accounts for the 0.60. Adding the 100 mm coping to 5.50 counted the top twice. The wall now ends at 5.40 and the coping completes the 5.50. The lower outline near y497 is less clear. I left the wings at 4.27.
+
+**Blind check on return.** On B find the point where the slab rises over the terrace and see whether it turns the entire curve at that height. On B1 identify the foot of the 4.90 and the low roof line independently. In each case compare the step against a photograph before using it as a control for a new camera.
+
+### What was built
+
+I counted the actual vertices in the saved copings. B has 165 within 1 mm of 5.25 m, B1 has 24 within 1 mm of 5.50 m. Their highest points agree with the targets. On the main slab B has 94 at 4.60 and 93 at 4.80. B1 retains its ceiling and slab, 16 at 4.40 and 16 at 4.62. I checked both from the front, behind, above, at the end, at the curve and looking up from below the curve.
+
+| Check against ten town surfaces | B | B1 |
+|---|---:|---:|
+| Objects checked | 12 | 75 |
+| Objects left aloft | 6 | 53 |
+| Contact flags | 1 | 0 |
+| Objects with topology flags | 7 | 20 |
+| Thin sheets | 0 | 0 |
+| Bright materials | 0 | 1 |
+| Exterior pairs | 323 | 73 |
+| Interior pairs | 213 | 2,300 |
+
+The one contact lead on B is again the wall beside the south door, four of 64 samples, at most 696 mm above the town terrain. The [raised garden check](villas-30.md) accounts for it. B1's bright material is the opal table lamp. The count of pairs includes the entire building, grounds and fittings. At B, 243 of the exterior pairs are graniglia against graniglia. These are decisions on two heights only. Neither villa has a shell pass.

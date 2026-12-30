@@ -1896,13 +1896,16 @@ ROOF_B = [(9.62, 0.12), (5.9, 0.12)] + curve((5.9, 5.9), 5.78, 270, 180, 24) + [
 
 def type_b(h):
     """Type B: two flats of 165 square metres side by side, with a roof that oversails the rounded terraces."""
-    P, t, ceiling, plate, low = OUT_B, 0.40, 4.60, 4.86, 4.05
+    # Fig. 55. High room 4.00 in the clear, on a floor 0.60 up. The
+    # last parapet digit reads 0.40 or 0.50. Adopt 5.25 ±0.05 overall.
+    P, t, ceiling, low = OUT_B, 0.40, Z + 4.00, 4.05
+    top, crown = ceiling + 0.20, 5.25
     whole = area(P)
     MIRROR = lambda x, y: (34.0 - x, y)
     tops, sides = [], (Side(h), Side(h, MIRROR))
     marks = sorted(at(P, *q) for q in ((10.1, 7.75), (4.45, 11.15), (29.55, 11.15), (23.9, 7.75)))
     # The path starts on the rear axis: main, low kitchen strip, main, low strip, main
-    for a, b, z in zip([0] + marks, marks + [P.length], (plate, low, plate, low, plate)):
+    for a, b, z in zip([0] + marks, marks + [P.length], (ceiling, low, ceiling, low, ceiling)):
         tops.append((a, b, z))
     r = h.run(P, t, -0.6, tops)
     for k, side in enumerate(sides):
@@ -1947,12 +1950,12 @@ def type_b(h):
         side.rail([(11.27, 8.95 + run, bottom), (11.27, 8.89, Z), (12.42, 8.89, Z)], bars=3)
         # Low kitchen wing with its own thin roof
         strip = side.box(4.45, 7.75, 10.1, 11.15)
-        side.wall([(9.70, 7.75), (4.45, 7.75), (4.45, 10.75)], 0.40, 3.42, plate, face="wall", back="inside")
+        side.wall([(9.70, 7.75), (4.45, 7.75), (4.45, 10.75)], 0.40, 3.42, ceiling, face="wall", back="inside")
         h.floors.slab(strip.buffer(-0.2, join_style=2), 3.60, 3.75, "inside")
         h.trim.slab(strip.buffer(0.16, join_style=2).difference(side.box(-1, 6, 4.46, 12)).difference(side.box(4, 6, 10.2, 7.76)), low, low + 0.17, "roof", side="coping", under="wall")
         h.chimney(*side.map(9.2, 10.2), low + 0.17, 0.62, 0.42, 0.9)
         h.downpipe(*side.map(4.75, 11.15), low, (0, 1))
-        h.downpipe(*side.map(12.75, 8.95), plate, (0, 1))
+        h.downpipe(*side.map(12.75, 8.95), top, (0, 1))
         # Partitions and rooms
         L, l = ceiling, 3.60
         door = lambda s, turn=0, wide=0.86, high=2.44: (s, wide, high, turn)
@@ -2005,11 +2008,15 @@ def type_b(h):
     h.inner.wall(Path.poly([(17.2, 0.3), (17.2, 8.62)]), 0.40, Z - 0.3, ceiling, face="inside_a", back="inside_a")
     main = Polygon(ROOF_B)
     main = unary_union([main, affinity.scale(main, -1, 1, origin=(17.0, 0))])
-    h.floors.slab(main.buffer(0.10, join_style=2), plate, plate + 0.16, "roof", side="coping", under="wall")
-    h.trim.slab(main.buffer(0.125, join_style=2).difference(main.buffer(-0.12, join_style=2)), plate + 0.16, plate + 0.215, "coping")
+    # In section the slab over the round terrace is one step above
+    # the room roof. The 0.24 m width of the upstand is inferred.
     inner = whole.buffer(-0.2, join_style=2)
-    strips = unary_union([q.box(4.25, 7.55, 10.3, 11.5) for q in sides])
-    h.floors.slab(inner.difference(strips), ceiling, ceiling + 0.12, "inside")
+    room = main.intersection(whole)
+    well = room.buffer(-0.24, join_style=2)
+    h.floors.slab(room, ceiling, top, "roof", side="wall", under="inside")
+    h.walls.slab(room.difference(well), top, crown - 0.20, "wall")
+    h.trim.slab(main.buffer(0.125, join_style=2).difference(well), crown - 0.20, crown,
+                "roof", side="coping", under="wall")
     h.floors.slab(inner, 0.30, Z - 0.031, "tile")
     h.chair(7.05, 0.80, Z, 20, "joinery", "joinery")
     h.chair(26.4, 0.85, Z, -30, "joinery", "joinery")
@@ -2021,7 +2028,9 @@ OUT_B1 = mirrored([(16.5, 10.9), (7.1, 10.9), (7.1, 10.1), (2.63, 10.1), (2.63, 
 
 def type_b1(h):
     """Type B.1: two flats of 165 square metres. A high centre with low wings that end in rounded dining rooms."""
-    P, t, hi, lo = OUT_B1, 0.40, 5.50, 4.12
+    # Fig. 56 measures to the upper edge of the coping, from the floor.
+    cap = 0.10
+    P, t, hi, lo = OUT_B1, 0.40, Z + 4.90 - cap, 4.12
     whole = area(P)
     sides = (Side(h), Side(h, lambda x, y: (33.0 - x, y)))
     marks = sorted(at(P, *q) for q in ((7.1, 10.5), (7.0, 2.29), (26.0, 2.29), (25.9, 10.5)))
@@ -2112,7 +2121,7 @@ def type_b1(h):
     inner = whole.buffer(-0.2, join_style=2)
     high = box(7.0, -1, 26.0, 11).intersection(whole)
     h.roof(inner.intersection(high.buffer(-0.15)), 4.40, 4.86)
-    h.cap(high, hi, out=0.07, high=0.10)
+    h.cap(high, hi, out=0.07, high=cap)
     f.slab(inner, 0.30, Z - 0.031, "tile")
 
 

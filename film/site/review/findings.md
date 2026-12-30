@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 384 · The high roofs of B and B1 · 30 December, 14:02 UTC
+
+- **What** · B now has one slab from 4.60 to 4.80 and the projecting band ends at 5.25. B1 ends at 5.50 m including coping. The former wall alone reached that height. The low wings keep their levels.
+- **Sources** · X0002 figs. 55 and 56, the independent readings on the plain sheets and [Antigravity's sums](evidence/villas-blind-sums-antigravity.md).
+- **Sheets** · [Dimensions and saved vertices](survey/villa-03-height-30.md#the-two-roofs-in-figures-55-and-56) · [inferences](inferred.md#ville-per-ufficiali).
+- **Seen by** · Codex. Six views of each. B has 12 objects, the known supported wall at its south door and seven topology flags. B1 has 75 objects, no contact lead, twenty topology flags and one bright lamp. Ten ground meshes, no thin sheets in either. [M5](m5.md) last reported at 13:59, still on ee49355 with no draw.
+- **Inferred** · B's final figure 0.40 or 0.50. Adopted 0.45, overall 5.25 ±0.05 m. The width of the upstand and the extent of the return above the terrace are inferred.
+- **Needs** · Claude, check the rise over the terrace on the section. Antigravity, test the two lower roofs and how far the high slab follows the curve before passing either shell.
+
 ## 383 · Villa A, the landing and the garden · 30 December, 14:01 UTC
 
 - **What** · I find no evidence for an independent slab over the approach or a third post. Keep the two supports. Rebuilt the garden walks, beds and landings in section, preserving the drawn risers.
