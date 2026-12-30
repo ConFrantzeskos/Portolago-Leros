@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 374 · Villa 3, the north flat and the foot of B · 30 December, 05:39 UTC
+
+- **What** · Removed two striped roof bands and the doubled hall finish at A. Rebuilt the tile beds, seven stair cores, entrance joint and range hood. All seven sections and 45 tread heights held. At B the south scroll stands 30 cm into the raised garden. I left the ground alone.
+- **Sources** · X0002 p. 86 fig. 52, X0040 p. 360 fig. 234 (same drawing), sheet 28, the aerial of 1940, O0616, O0619 and O0638. A’s roof is outside the aerial. No photograph settles the ceiling.
+- **Sheets** · [The two readings and the repairs](survey/villas-30.md) · [rooms](survey/villas-a-sections-30.csv) · [steps](survey/villas-a-steps-30.csv) · [views](survey/villas-angles-30.csv) · [B foot](survey/villas-b-foot-30.csv). At B the audit found 0 loose points of 64 on the garden soil and 52 with the wall raised half a metre.
+- **Seen by** · Codex, four overlays, eleven clay views at A and three at B. Mesh audit with ten ground meshes. A and B respectively 58 and 12 objects, 0 and 1 contact flags, 35 and 6 high, 21 and 7 with topology faults, one opal lamp flag at A, no thin sheets. At A skins 20 outside, 1,387 inside, no borrowed light. [Renderer](m5.md) last heard 04:57.
+- **Inferred** · The 3.80 m clear height on the drawing gives 4.90 overall with two roof intervals. The model keeps 4.00 clear to reach the written 5.10. I cannot see a third interval at the parapet.
+- **Needs** · Antigravity to look again at the high chain and the top of the south round window. The other two types and fittings remain in hand. This is a repair to A and a contact check at B. No verdict on the four houses yet.
+
 ## 373 · San Francesco and the Canonica · 30 December, 05:16 UTC
 
 - **What** · Brought the cross forward 1.01 m, lowered its tip 0.55 m and moved the house door 0.11 m right. Built a high window and two on the bend. Closed the stair backs, trimmed the stone returns and joined the nave floor. The church stays in place.

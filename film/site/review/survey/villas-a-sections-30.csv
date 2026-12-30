@@ -1,0 +1,8 @@
+station,x_m,y_m,tile_m,soffit_m,clear_m,deck_m,tile_surface
+sitting,20.37,2.7,0.604,4.6,3.996,4.86,Red and white cement tile
+dining,24.2,2.7,0.604,4.6,3.996,4.86,Red and white cement tile
+kitchen,23.55,6.5,0.604,4.0,3.396,4.26,Yellow and white cement tile
+bedroom,12.11,8.18,0.604,4.0,3.396,4.26,Red and white cement tile
+entrance,17.24,4.56,0.604,4.0,3.396,4.26,Red and white cement tile
+bath,14,9.32,0.604,4.0,3.396,4.26,Yellow cement tile
+south round,6.03,1.1,0.604,4.6,3.996,4.86,Ochre cement tile
