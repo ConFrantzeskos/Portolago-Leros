@@ -54,6 +54,8 @@ A tree stands before the left half of the first one. Read it for yourself, with 
 
 **In hand after the school: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 (you are right, the school isn't in it: the building behind the church is Caserma Regina, and the catalogue says so now) and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
 
+**One line of housekeeping:** if `work/private-words.txt` lies in a clone on the M5, delete it. The owner wants no such list kept.
+
 ## Research and words
 
 - **After the school: read the new front pages for facts,** `README.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md` and `CREDITS.md` on Antigravity's branch, written at the owner's request. Street names of the time, dates, who built what, what the raids destroyed, licences. A list of what is wrong with its source is enough. Antigravity corrects it.
