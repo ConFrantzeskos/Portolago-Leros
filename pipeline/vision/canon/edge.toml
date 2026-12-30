@@ -1,12 +1,13 @@
 # Layer 2: the water's edge.
 #
-# STATE: OPEN. Ready to be locked but for three short spans. Codex found (216) that a mistake of 1.5 m at one station would pass the second picture more easily
+# STATE: OPEN. The eastern bend changed on 30 December. See film/site/review/survey/ground-30.md for the new readings and the return to the mole.
+# The following comparison describes the first line. Codex found (216) that a mistake of 1.5 m at one station would pass the second picture more easily
 # than the wall as it stands, so there the two pictures don't prove the same edge: by E 2532 to 2536, N -4014 to -4010 (rock hides the foot); by E 2806 to 2811,
 # N -3953 to -3954; by E 2892 to 2904, N -3992 to -4002. A photograph taken along the wall decides them. The broken end of the mole stays out of the score.
 # Measured blind by one surveyor (B), tested against a second (A) and read again by Codex, blind, at 129 places every 5 m:
 # 0.32 m off on the average, 0.85 m at the worst. All three read the picture of 2024. Codex then read the same wall on a picture of another satellite, of
 # 2 July 2021. That picture lies 0.36 m west and 1.84 m south of the other. With this one shift taken out, 0.6 m is left over 192 places and 900 m of wall, the
-# scale is the same to 0.02 % and the turn to 0.08 degrees; the town's wall below lies 0.36 m from it at the median. The photograph of 1940 shows the same curve.
+# scale is the same to 0.02 % and the turn to 0.08 degrees. The first line lay 0.36 m from it at the median. The photograph of 1940 shows the same curve.
 # Antigravity's fifteen points lie 3 to 10 m inland, in the middle of the road: a mistake in reading its map, looked at on the picture and set aside.
 #
 # Every line here is the OUTER TOP EDGE of the wall, the line that an airman or a man with a tape finds. What is curved in truth stands here as arcs that run into
@@ -16,9 +17,10 @@
 name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
 grade = "A"
 state = "built"
-sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024"]
-measured = "86 readings, one every 5 m, on the picture of 2024. Off this line 0.31 m on the average and 1.0 m at the worst, where rock hides the edge. The photographs of 1940 and 1943 fall on the same curve within 1 to 1.4 m"
-second = "Surveyor A's six points of today lie 0.4 to 1.4 m from it. Codex, blind, 129 places: 0.41 m root mean square"
+sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024", "O0693", "E0050", "E0051"]
+measured = "First line from 86 readings, one every 5 m, on the picture of 2024. Off that line 0.31 m on average and 1.0 m at worst, where rock hides the edge. The photographs of 1940 and 1943 fell on the same curve within 1 to 1.4 m"
+second = "Surveyor A's six points of today lay 0.4 to 1.4 m from that line. Codex, blind, 129 places, 0.41 m root mean square"
+note = "At the school the first line shared the satellite picture's step. The new arcs run between O0693 and the corrected satellite readings, returning to the same straight of the mole. See film/site/review/survey/school-settled-30.md and ground-30.md"
 roots = ["esri-2024", "esri-2021", "oblique-1940", "oblique-1933", "mosaic-1943"]
 may_be_out = 0.5
 parts = [
@@ -26,8 +28,13 @@ parts = [
   { arc = [2757.592, -4232.244, 313.749, 144.6971, 128.4262] },
   { arc = [2660.216, -4109.501, 157.071, 128.4262, 114.5647] },
   { arc = [2718.862, -4237.804, 298.142, 114.5647, 80.9672] },
-  { arc = [2713.190, -4273.479, 334.265, 80.9672, 57.8997] },
-  { arc = [2857.416, -4043.566, 62.859, 57.8997, -28.2725] },
+  # Two arcs leave the old sweep on its tangent. The middle shares its centre, 1.15 m farther inland.
+  { arc = [2697.7040746, -4370.8967182, 432.9059768, 80.9672, 75.4337988] },
+  { arc = [2738.7949898, -4212.7639082, 269.5216174, 75.4337988, 67.1336970] },
+  { arc = [2713.190, -4273.479, 335.415, 67.1336970, 57.8997] },
+  # Both ends of the straight hold. Its bearing fixes the last tangent.
+  { arc = [2858.3250810, -4042.1165474, 62.2982187, 57.8997, 1.0270257] },
+  { arc = [2854.8337586, -4042.1791360, 65.7901021, 1.0270257, -28.2710186] },
   { to = [2885.08, -4124.84] },               # the mole, straight
 ]
 
@@ -119,6 +126,10 @@ pieces = [ { line = [[2460.0, -4066.0], [2468.4, -4112.0]], width = 4.0 } ]
 [promenade]
 width_1940 = 2.6                   # from the outer edge of the wall to the kerb of the road, read between E 2668 and E 2792, 0.6 m either way
 width_today = 3.7
+# Distance along town_wall from the round head and total width to the road, including coping and kerb.
+# O0693 supplies the shape of the eastern walk. Its present width there stands in for an unknown in 1940.
+east_widths = [[331.3, 2.6], [380.0, 3.0], [475.5, 3.0], [485.7, 3.4]]
+join_length = 20.0                # inferred at both ends, to meet the narrower cement of the working quays
 posts = "at its outer edge, 1940"
 
 [rock]                             # stone laid at the foot of the wall, before the town and nowhere else

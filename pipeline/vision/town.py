@@ -60,7 +60,6 @@ X0, Y0, X1, Y1, STEP = 2170.0, -4330.0, 3020.0, -3550.0, 1.25
 # The sea wall, the quays and their levels come from the canon (canon/edge.toml and canon/land.toml), as measured. Every line there is the outer top edge of a wall.
 QUAY, SEA = canon.layer("land")["quay"]["level"], canon.layer("land")["zero"]["above_mean_sea"]
 LIP, NAVAL_LIP = 0.68, 0.66                    # how far a coping stands out from the middle line that a wall is built on, before the town and at the base
-WALK = canon.layer("edge")["promenade"]["width_1940"] - LIP - 0.32      # from that line to the back of the footpath: the kerb behind it is streets.KERB wide
 ROAD = min(w for _, w in canon.layer("streets")["shore_road"]["widths"])      # the carriageway along the water at its narrowest. It widens to the kerbs of the blocks
 
 
@@ -358,11 +357,86 @@ class Field:
             # of the wall, leaving both the garden and the street alone.
             import shapely
             xy = shapely.points(new[outside, :2])
-            rear = shapely.dwithin(unary_union(self.rear_walls), xy, 0.18)
+            rear = shapely.dwithin(unary_union([wall for _, wall in self.rear_walls]), xy, 0.18)
             at = np.array(outside)[rear & ~shapely.intersects(self.walk, xy)]
             ground = canon.ground(new[at, 0], new[at, 1])
             new[at, 2] = np.where(np.isfinite(ground), ground, new[at, 2])
+            new = self.ease_banks(quads, points, drop, new, source, faces)
         return drop, new, np.array(source, int), faces
+
+    def ease_banks(self, quads, points, drop, new, source, faces):
+        """Ease only the free earth behind A1, B and A (strips-29, third look)."""
+        walls = [wall for key, wall in self.rear_walls if key in ("villa-01", "villa-02", "villa-03")]
+        if not walls:
+            return new
+        reach = 1.20
+        free = self.cells(unary_union(walls).buffer(reach)) & self.dry & ~self.fixed & ~self.kind["road"] & ~self.kind["walk"]
+        for _, _, inside in self.terraces:
+            free &= ~inside
+        # A cell diagonal leaves every triangle meeting the walk untouched.
+        free = free.ravel()
+        free[free] = ~shapely.dwithin(self.walk, shapely.points(points[free, :2]), STEP * 2**0.5)
+        if not free.any():
+            return new
+        # Include every copy of each grid point. Keep both sides of every
+        # cut fixed, including the paired edges of B's open bank.
+        moving = np.r_[free, free[source] & (new[:, :2] == points[source, :2]).all(1)]
+        triangles = np.asarray(faces, int).reshape(-1, 3)
+        chosen = moving[triangles].any(1)
+        faces[:] = triangles[~chosen].tolist()
+        grid = ~drop & free[quads].any(1)
+        drop[grid] = True
+        q = quads[grid]
+        patch = np.vstack((triangles[chosen], q[:, [0, 1, 2]], q[:, [0, 2, 3]]))
+        if not len(patch):
+            return new
+        xyz = np.concatenate((points, new))
+        indices = np.unique(patch)
+        segments = [LineString([a, b]) for wall in walls for a, b in zip(wall.coords, wall.coords[1:])]
+        dist = dict(zip(indices, shapely.distance(segments, shapely.points(xyz[indices, :2])[:, None])))
+        pins, extra = {}, []
+
+        def divide(a, b, c):
+            # Pin the far end of the strip on the old triangle plane. Use
+            # the same wall segment at both ends, even where a wall turns.
+            for i, j, k in ((a, b, c), (b, c, a), (c, a, b)):
+                if max(i, j) >= len(moving) or moving[i] == moving[j]:
+                    continue
+                u, v = (i, j) if moving[i] else (j, i)
+                segment = dist[u].argmin()
+                du, dv = dist[u][segment], dist[v][segment]
+                if dv <= reach:
+                    continue
+                if (u, v) not in pins:
+                    t = (reach - du) / (dv - du)
+                    pins[u, v] = len(xyz) + len(extra)
+                    extra.append(xyz[u] + t * (xyz[v] - xyz[u]))
+                    source.append(u if u < len(points) else source[u - len(points)])
+                p = pins[u, v]
+                return divide(i, p, k) + divide(p, j, k)
+            return [(a, b, c)]
+
+        patch = [part for tri in patch for part in divide(*tri)]
+        faces.extend(patch)
+        # Ease the free nodes towards their neighbours, with more weight on
+        # the short edges to a cut. Bound the total change from the old grid.
+        xyz = np.concatenate((xyz, np.array(extra).reshape(-1, 3)))
+        moving = np.r_[moving, np.zeros(len(extra), bool)]
+        grid_id = np.r_[np.arange(len(points)), source]
+        left = np.tile(patch, (2, 1))
+        right = np.vstack((np.roll(patch, 1, 1), np.roll(patch, -1, 1)))
+        u, v = left[moving[left]], right[moving[left]]
+        ids, rows = np.unique(grid_id[u], return_inverse=True)
+        weight = np.linalg.norm(xyz[u, :2] - xyz[v, :2], axis=1) ** -1.5
+        total = np.bincount(rows, weight)
+        old = points[ids, 2]
+        limit = 0.24 - 1e-5          # allow for rounding across copies of a grid corner
+        for _ in range(12):
+            z = np.bincount(rows, weight * xyz[v, 2]) / total
+            adjusted = old + np.clip(z - old, -limit, limit)
+            xyz[u, 2] = adjusted[rows]
+        points[ids, 2] = adjusted
+        return xyz[len(points):]
 
     def cell(self, x, y):
         i, j = int((x - X0) / STEP + 0.5), int((y - Y0) / STEP + 0.5)
@@ -988,11 +1062,39 @@ def footings(field, group, mats, plans, paving=None, step=0.5):
 
 def seafront(edge=None, inland=(2720, -3930), lip=LIP):
     """The middle line of the wall, and strips of ground measured inland from it. edge: the outer top edge, as surveyed, from west to east."""
-    line = (edge or wharf()[1]).offset_curve(lip, join_style=1).simplify(0.002)      # inland is on the left
+    # Keep the first and last normals. The two quays use those same cuts. Removing a short
+    # chord at the end of the bend opened a triangular slit right through the paving.
+    raw = (edge or wharf()[1]).offset_curve(lip, join_style=1)
+    line = LineString([raw.coords[0], *LineString(raw.coords[1:-1]).simplify(0.002).coords, raw.coords[-1]])
     land = lambda d: line.buffer(d, single_sided=True, join_style=1)
     side = 1 if land(26).contains(Point(*inland)) else -1
     strip = lambda a, b: land(side * b).difference(line.buffer(a, cap_style=2, join_style=1) if a else Polygon())
     return line, side, strip
+
+
+def promenade(line):
+    """One back edge for the paving, its foundation, the ground and the road. Stations count from the round head, including the stretch before the walk begins."""
+    edge = canon.layer("edge")
+    wall = LineString(canon.line(edge["lines"]["town_wall"]))
+    widths = edge["promenade"]
+    base = widths["width_1940"] - LIP - streets.KERB
+    xy = np.array(line.offset_curve(base, join_style=1).coords)
+    points = shapely.points(xy)
+    station = shapely.line_locate_point(wall, points)
+    # Ease into the working quays. Their cement finishes closer to the sea than the walk.
+    end_width = NAVAL_LIP + EDGE + streets.KERB
+    start, finish = station[0], station[-1]
+    span = widths["join_length"]
+    stops = [(start, end_width), (start + span, widths["width_1940"]), *widths["east_widths"], (finish - span, widths["east_widths"][-1][1]), (finish, end_width)]
+    extra = np.full(len(xy), end_width - widths["width_1940"])
+    for (a, w), (b, v) in zip(stops, stops[1:]):
+        t = np.clip((station - a) / (b - a), 0, 1)
+        extra += (v - w) * t * t * (3 - 2 * t)       # meet the parallel runs tangentially
+    feet = shapely.line_interpolate_point(line, shapely.line_locate_point(line, points))
+    back = LineString(xy + (xy - shapely.get_coordinates(feet)) * (extra / base)[:, None])
+    path = Polygon([*line.coords, *back.coords[::-1]])
+    road = back.buffer(streets.KERB + ROAD, single_sided=True).difference(back.buffer(streets.KERB, single_sided=True))
+    return path, back, road
 
 
 FORECOURT = [(2222, -4142), (2262, -4128), (2330, -4100), (2330, -4040), (2262, -4040), (2196, -4096)]     # before the Casa Rossa and house no. 26
@@ -1002,7 +1104,10 @@ def naval_front():
     """The same for the naval base, with the ground its cement covers."""
     line, side, strip = seafront(wharf()[0], (2364, -4060), NAVAL_LIP)
     parade = strip(EDGE, 23.0).intersection(Polygon([(2306, -4100), (2446, -4085), (2452, -4030), (2312, -4030)]))
-    apron = unary_union([strip(EDGE, 9.6), parade]).buffer(-3.0).buffer(3.0)
+    cement = strip(EDGE, 9.6)
+    apron = unary_union([parade, cement]).buffer(-3.0).buffer(3.0)
+    # Keep the cut square where the two pavements meet, right across the apron.
+    apron = apron.union(cement.intersection(Point(line.coords[-1]).buffer(12)))
     return line, side, strip, apron
 
 
@@ -1151,6 +1256,7 @@ def bollard(k):
 def quay(mats, group):
     """The sea wall, its coping and the footpath along it, with two jetties."""
     line, side, strip = seafront()
+    walk, back, _ = promenade(line)
     joints = []
     for k in range(int(line.length / 2.5)):
         p, q = line.interpolate(2.5 * k + 1.2), line.interpolate(2.5 * k + 1.7)
@@ -1158,15 +1264,15 @@ def quay(mats, group):
         joints.append(LineString([(p.x, p.y), (p.x + n[0] * 5, p.y + n[1] * 5)]).buffer(0.0035, cap_style=2))
     joints = unary_union(joints)
     b = Body("Seafront • footpath", group, 0.006)
-    b.slab(strip(0.68, WALK).difference(joints), 0.2, QUAY, "walk")
+    b.slab(walk.difference(line.buffer(LIP, cap_style=2)).difference(joints), 0.2, QUAY, "walk")
     path = b.make(mats)
     v = np.empty(len(path.data.vertices) * 3, np.float32)
     path.data.vertices.foreach_get("co", v)
     import shapely
-    edge = shapely.distance(line.offset_curve(side * WALK, join_style=1), shapely.points(v.reshape(-1, 3)[:, :2].astype(float)))
+    edge = shapely.distance(back, shapely.points(v.reshape(-1, 3)[:, :2].astype(float)))
     path.data.attributes.new("edge", "FLOAT", "POINT").data.foreach_set("value", edge.astype(np.float32))
     b = Body("Seafront • wall", group, 0.012)
-    b.slab(unary_union([strip(0, WALK), line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
+    b.slab(unary_union([walk, line.buffer(0.6, cap_style=2, join_style=1)]), -3.0, 0.21, "quay")
     b.slab(line.buffer(0.6, cap_style=2, join_style=1), 0.2, QUAY - 0.22, "quay")
     b.slab(line.buffer(0.68, cap_style=2, join_style=1).difference(joints), QUAY - 0.2199, QUAY + 0.02, "kerb")
     ashore = strip(0, 3).union(line.buffer(0.7))
@@ -2078,14 +2184,15 @@ def build(names, grey=False):
     came(before)
     line, side, strip = seafront()
     rim, inland, apron, edges = working_quays()
-    front, bay = unary_union([strip(0, WALK), inland(0, EDGE)]), unary_union([strip(0, -26), inland(0, -26), Polygon(FERRY)]).difference(unary_union([strip(0, 14), inland(0, 14)]))
+    promenade_walk, promenade_back, shore_road = promenade(line)
+    front, bay = unary_union([promenade_walk, inland(0, EDGE)]), unary_union([strip(0, -26), inland(0, -26), Polygon(FERRY)]).difference(unary_union([strip(0, 14), inland(0, 14)]))
     yard = unary_union([strip(0, 45).intersection(isle.buffer(6)), inland(0, 26)])
     # The ground ends well inside the sea wall: where it stood level with the footpath it showed green through the stone.
     brink = field.cells(unary_union([strip(0, -26), line.buffer(2.2, cap_style=2, join_style=1), inland(0, -26), rim.buffer(2.2, cap_style=2, join_style=1)]))
     paved = field.cells(front.buffer(1.3)) & ~brink
     # The streets are laid afresh, and the ground stops at the sea rim.
     window = box(X0, Y0, X1, Y1)
-    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.MIDDLE), strip(0, WALK + ROAD), apron]).buffer(6)
+    laid = unary_union([q.buffer(w / 2 + 6) for _, w, q in streets.lines(window)] + [Polygon(streets.MIDDLE), promenade_walk, shore_road, apron]).buffer(6)
     for o in bpy.data.collections["13 Town streets"].all_objects:
         g = bmesh.new()
         g.from_mesh(o.data)
@@ -2210,7 +2317,7 @@ def build(names, grey=False):
             graded_garden = any(callable(low) for _, low in p.get("terrace", ()))
             if graded_garden:
                 for wall in getattr(model, "LAND", {}).get(key, {}).get("backs", ()):
-                    field.rear_walls.append(LineString(canon.on_grid(key, wall)))
+                    field.rear_walls.append((key, LineString(canon.on_grid(key, wall))))
             else:
                 field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
@@ -2314,8 +2421,8 @@ def build(names, grey=False):
     import querini
     blocks = unary_union([Polygon(q).buffer(0) for q in querini.OUTLINE.values()]) if "querini" in sites else Polygon()
     blocks = blocks.union(Polygon(MARKET_PLAN))          # its own walk and steps come down to the road: no kerb and no footpath before them
-    net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([strip(WALK + streets.KERB, WALK + streets.KERB + ROAD), apron.difference(inland(0, EDGE + streets.KERB))]),
-                          [(ROAD, line.offset_curve(side * (WALK + streets.KERB + ROAD / 2), join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts), unary_union(outer_walks))
+    net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([shore_road, apron.difference(inland(0, EDGE + streets.KERB))]),
+                          [(ROAD, promenade_back.offset_curve(streets.KERB + ROAD / 2, join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts), unary_union(outer_walks))
     # The usual 30 cm overlap at a house would project over a retaining wall.
     if retained:
         net.walk = net.walk.difference(unary_union(retained))
