@@ -635,13 +635,13 @@ class Home:
     def run(self, path, t, z0, top):
         return Run(self, path, t, z0, top)
 
-    def cap(self, shape, z, over=None, t=0.32, out=0.05, high=0.07, mat="coping"):
+    def cap(self, shape, z, over=None, t=0.32, out=0.05, high=0.07, mat="coping", inset=0.0):
         """The thin projecting coping along the outer edge of a roof. over is the part that rises higher."""
         whole = unary_union([shape, over]).buffer(0) if over is not None else shape
         own = lambda q, by: q.intersection(shape.buffer(by, join_style=2, mitre_limit=2)).difference(over.buffer(0.001)) if over is not None else q      # it stops where the higher wall begins
         ring = own(whole.buffer(out, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2)), out)
         self.trim.slab(ring, z, z + high * 0.55, mat)
-        step = own(whole.buffer(out + 0.022, join_style=2, mitre_limit=2).difference(whole.buffer(-t, join_style=2)), out + 0.022)
+        step = own(whole.buffer(out + 0.022, join_style=2, mitre_limit=2).difference(whole.buffer(-t + inset, join_style=2)), out + 0.022)
         self.trim.slab(step, z + high * 0.55, z + high, mat)
 
     def roof(self, deck, ceiling, top, under="inside"):
@@ -1359,7 +1359,12 @@ def back_flight(side, key, x, y, angle, width, top, tread):
 
 def type_a(h):
     """Type A: two flats of 190 square metres on one floor, drawn 1:100 at Rhodes in August 1935. The flat to the north is fitted out in incis.py."""
-    P, t, lo, hi, deep = OUT_A, 0.40, 4.50, 5.10, -1.75
+    P, t, deep = OUT_A, 0.40, -1.75
+    # INCIS, August 1935 (X0002 fig. 52). The strokes put the extra
+    # 20 cm above the high rooms. Both overall heights include the coping.
+    T, L = Z + 3.80, Z + 3.40
+    cap, slab = 0.07, 0.30
+    lo, hi = 4.50 - cap, 5.10 - cap
     whole = area(P)
     # The outside wall from the porch round the house to the pier of the hall. The hall's own front stands apart, below.
     parts = [p for p, _ in P.parts]
@@ -1383,8 +1388,10 @@ def type_a(h):
     a, b, e = A(1.0, 4.80), w(252), A(4.28, 1.0)
     light((a + b) / 2, 1.60, b - a, 1.30, -0.17, True, leaves=5, rows=2, bars=1, blind=0.0, curtain="pair", ajar=[(3, 48)])
     h.door(r, (b + 0.002 + e) / 2, Z, e - b - 0.004, 2.40, leaves=1, rows=2, bars=1, kick=0.62, ajar=[(0, 0)], blind=0.0)
-    h.oculus(r, A(6.03, 0), 3.80, 0.75, 1, 3)
-    h.oculus(r, A(8.36, 5.4), 3.79, 0.40, 1, 2)
+    h.oculus(r, A(6.03, 0), T - 0.75, 0.75, 1, 3)
+    # The smaller light is in the low flat over the porch. Fig. 52 shows
+    # its full circle just clear of the canopy. Its diameter is inferred.
+    h.oculus(r, A(8.36, 5.4), L - 0.30, 0.30, 1, 2, wide=0.05)
     h.door(r, A(7.5, 0.95), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.35)
     # North flat. Under the canopy every opening reaches up to it
     light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0)
@@ -1432,12 +1439,11 @@ def type_a(h):
     for pts in ([(7.49, 5.8), (4.04, 5.8), (4.04, 13.3), (1.81, 13.3)], [(26.31, 5.80), (18.40, 5.80), (18.40, 3.41)]):
         path = Path.poly(pts)
         h.walls.panel(path, box(0, 3.90, path.length, hi), 0.003, -inset - 0.01, "wall", "inside", "wall", "wall")
-    # The written 0.60 + 3.80 + 0.30 + 0.20 gives 4.90 against 5.10 overall.
-    # Retain the inferred 4.60 soffit pending an independent section.
-    h.roof(inner.intersection(high.buffer(-inset)), hi - 0.50, hi)
-    h.roof(inner.difference(high), 4.00, lo)
-    h.cap(high, hi)
-    h.cap(whole.difference(high), lo, over=high)
+    h.floors.slab(inner.intersection(high.buffer(-inset)), T, T + slab, "roof", under="inside")
+    h.floors.slab(inner.difference(high), L, L + slab, "roof", under="inside")
+    # Step back the inner lip so the two 5 mm bevels have separate edges.
+    h.cap(high, hi, high=cap, inset=0.015)
+    h.cap(whole.difference(high), lo, over=high, high=cap, inset=0.015)
     h.floors.slab(inner, 0.30, Z - 0.031, "tile")
 
     # Balconies, loggia and canopies
@@ -1453,7 +1459,8 @@ def type_a(h):
     rail([(7.54, 0.06), (9.40, 0.06), (9.40, 3.40)])
     rail([(9.82, 3.45), (16.08, 3.45)], every=2.08)
     h.walls.slab(pier, deep, 3.12, "wall")
-    h.canopy(box(7.48, 3.33, 18.40, 5.42).difference(whole), 3.12, 0.35)
+    # Keep 20 mm over the door heads and 10 mm below the rim of the light.
+    h.canopy(box(7.48, 3.33, 18.40, 5.42).difference(whole), 3.12, 0.22)
     h.lamp(P, at(P, 8.45, 5.4), 2.55)
     # The porch of the north flat: a floor in line with the hall, four risers of 15 cm, and on one side a low wall that turns the corner in a small round U
     f.slab(unary_union([box(16.10, 1.03, 18.41, 3.42), box(16.10, 0.10, 16.54, 1.04)]), deep, Z - 0.004, "chip", side="wall")
@@ -1495,7 +1502,6 @@ def type_a(h):
     h.chimney(8.3, 8.9, lo - 0.28, 0.62, 0.42, 0.95)
 
     # Partitions of the south flat, from the plan
-    T, L = hi - 0.50, lo - 0.50
     door = lambda s, turn=0, wide=0.86, high=2.60: (s, wide, high, turn)
     h.inside((1.01, 5.4), (7.49, 5.4), Z, T, 0.40, [door(4.05, 74)], face="inside_a", back="inside")
     h.inside((4.04, 5.8), (4.04, 12.95), Z, T, 0.10, [door(0.55), door(4.27, -35)], face="inside", back="inside_c")

@@ -2,7 +2,7 @@
 
 30 December 2026 · [Villa 3 and Villa B](../../../../pipeline/vision/villas.py) · [North flat](../../../../pipeline/vision/incis.py) · [What is inferred](../inferred.md)
 
-**Keep the high rooms at their present height for now.** The number printed for the clear height and the overall dimension disagree. I found a separate problem that is visible in the model. Across the two changes of roof level the exterior render lay exactly on top of the interior limewash. A long striped band came and went with the view. At Villa B the ground warning is explained by the raised garden.
+**The height decision below was superseded by [the reading of the strokes](villas-ceiling-30.md) and [the rebuilt rooms](villa-03-height-30.md).** The number printed for the clear height and the overall dimension disagree. I found a separate problem that is visible in the model. Across the two changes of roof level the exterior render lay exactly on top of the interior limewash. A long striped band came and went with the view. At Villa B the ground warning is explained by the raised garden.
 
 ## A · what a reader can see on the sheet
 

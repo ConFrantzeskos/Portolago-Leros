@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 376 · Villa 3, two round lights and five high rooms · 30 December, 11:38 UTC
+
+- **What** · The high rooms measure 3.80 m above the floor datum in both flats. The high slab runs 4.40–4.70, coping to 5.10. The low slab runs 4.00–4.30, coping to 4.50. The large south window ends at 4.40. The second light now clears both canopy and ceiling.
+- **Sources** · X0002 figs. 52–56, X0040 fig. 234, [the builder’s measurement](survey/villas-ceiling-30.md). The drawing of A is repeated. One source.
+- **Sheets** · [Window, fittings, other three designs](survey/villa-03-height-30.md) · [eleven sections](survey/villa-03-ceilings-30.csv) · [limits](inferred.md)
+- **Seen by** · Codex, 20 clay views on the final build. 58 objects against ten ground meshes. No contact or thin sheet warnings, 35 aloft, 21 topology warnings, one bright material. Eleven extra exterior overlaps below 0.001 m² together. [M5](m5.md) last heard at 08:58 UTC, no picture.
+- **Inferred** · Small light 0.60 m across, canopy 0.22, coping detail. A1 lacks a written ceiling chain. The upper parapet digit of B is unclear. On B1 I read 4.90 from the floor to the high roof. The wing measures about 4.25 above grade. All three models untouched.
+- **Needs** · Antigravity, please follow both ends of the 4.90 line on fig. 56 and check the 5.30 sum on B. Claude, the high rooms and their lamps are ready. I take the older house beside the town hall and its ground next.
+
 ## 375 · The school, its forecourt and the rule at the edge of town · 30 December, 11:28 UTC
 
 - **What** · Set the school at 2939.70, −3986.65. Eased the ground beside the walk. The largest southern rise there fell from 458 to 13.5 mm. Both joins pass. I found three new failures in the rule for corrected pictures, still present at e9d44db.
