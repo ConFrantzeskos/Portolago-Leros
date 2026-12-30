@@ -1429,9 +1429,10 @@ def older_house(o):
     """The older two-storey neoclassical house abutting the lost wing's blank west wall (later lost; date not known).
 
     Measured from four photographs together:
-      - South setback (y = 2.50 m), dark plinth (z = 0.00), stringcourse (3.92-4.05), stepped cornice (7.75-8.12),
-        parapet coping (8.64), east-bay barred ground window (x = -0.25, w = 0.98, z = 0.62-2.22) and segmental-arched
-        shuttered upper window (x = -0.15, w = 1.30, z = 5.05-7.05) from casa-littoria.jpg and O0615.
+      - South setback (y = 2.50 m), dark plinth (z = 0.00), stringcourse (3.91-4.05), stepped cornice (7.74-8.12),
+        parapet coping (8.64), east-bay barred ground window (x = -0.28, w = 0.98, z = 0.62-2.30, surround 1.76 m) and
+        segmental-arched shuttered upper window (x = -0.08, w = 1.30, z = 4.98-6.89/7.16, sill 1.94 m, surround 1.90 m,
+        bi-folding persiane) from 4x readings of casa-littoria.jpg and O0615.
       - West wall (x = -7.50 m), west-bay ground doorway (x = -4.95, w = 1.06) and west-bay upper shuttered window
         (x = -4.95, w = 1.30) from O0375 (Livadiotti & Rocco 1996 fig. 213).
       - Flat roof footprint north to y = 9.50 m from aerial.jpg (1940).
@@ -1451,11 +1452,11 @@ def older_house(o):
     f = front.at
     south = lambda x: f[1] + (x - xw)
 
-    # Openings on south front (2 symmetric bays: west x = -4.95, east x = -0.15 / -0.25)
-    door_w = rect(south(-4.95), -0.22, 1.06, 2.44)                       # west ground doorway (z = -0.22..2.22, O0375)
-    win_ge = rect(south(-0.25), 0.62, 0.98, 1.60)                        # east ground barred window (z = 0.62..2.22, postcard)
-    win_uw = _seg_arch(south(-4.95), 5.05, 1.30, 6.85, 7.05)             # west upper shuttered window (O0375)
-    win_ue = _seg_arch(south(-0.15), 5.05, 1.30, 6.85, 7.05)             # east upper shuttered window (postcard & O0615)
+    # Openings on south front (2 bays: west x = -4.95 from O0375, east x = -0.28 ground / -0.08 upper from 4x postcard)
+    door_w = rect(south(-4.95), -0.22, 1.06, 2.52)                       # west ground doorway (z = -0.22..2.30, O0375)
+    win_ge = rect(south(-0.28), 0.62, 0.98, 1.68)                        # east ground barred window (z = 0.62..2.30, 4x postcard)
+    win_uw = _seg_arch(south(-4.95), 4.98, 1.30, 6.89, 7.16)             # west upper shuttered window (O0375)
+    win_ue = _seg_arch(south(-0.08), 4.98, 1.30, 6.89, 7.16)             # east upper shuttered window (4x postcard & O0615)
 
     w.wall(front, 0.45, LOW, par - 0.14, [door_w, win_ge, win_uw, win_ue], back="inside")
 
@@ -1463,14 +1464,14 @@ def older_house(o):
     w.profile(front, [(-0.48, par - 0.14), (0.04, par - 0.14), (0.04, par - 0.10), (0.11, par - 0.08), (0.11, par - 0.01), (0.09, par), (-0.48, par)], "frame", 0.002, f[2] - 0.005)
     w.profile(front, [(-0.48, par - 0.14), (0.05, par - 0.14), (0.05, par), (-0.48, par)], "frame", f[2] + 0.002, front.length - 0.002)
 
-    # Classical stepped roof cornice wrapping west and south fronts (z = 7.75..8.12, projects 0.29 m)
+    # Classical stepped roof cornice wrapping west and south fronts (z = 7.74..8.12, projects 0.29 m)
     cornice = [
         (-0.02, 7.74), (0.09, 7.74), (0.09, 7.82), (0.13, 7.85), (0.13, 7.93),
         (0.29, 7.98), (0.29, 8.10), (0.26, 8.12), (-0.02, 8.12),
     ]
     w.profile(front, cornice, "frame", 0.002, f[2] - 0.005)
 
-    # Projecting horizontal stringcourse wrapping west and south fronts (z = 3.92..4.05, projects 0.13 m)
+    # Projecting horizontal stringcourse wrapping west and south fronts (z = 3.91..4.05, projects 0.13 m)
     string = [(-0.02, 3.91), (0.09, 3.91), (0.13, 3.96), (0.13, 4.03), (0.11, 4.05), (-0.02, 4.05)]
     w.profile(front, string, "frame", 0.002, f[2] - 0.005)
 
@@ -1479,56 +1480,58 @@ def older_house(o):
     w.block(front, south(-4.95 + 0.54), f[2] - 0.004, LOW, 0.00, 0.032, -0.02, "oldplinth")
     w.block(front, f[3] + 0.002, front.length - 0.002, LOW, 0.00, 0.032, -0.02, "oldplinth")
 
-    # Ground-floor east barred window: projecting sill, eared flat lintel with raised keystone, casement & iron bars
-    se = south(-0.25)
-    ledge(w, front, se - 0.59, se + 0.59, 0.50, 0.12, 0.12, "frame", into=0.06)
+    # Ground-floor east barred window: projecting sill, wide eared flat lintel with raised keystone (1.76 m overall), casement & iron bars
+    se = south(-0.28)
+    ledge(w, front, se - 0.62, se + 0.62, 0.50, 0.12, 0.12, "frame", into=0.06)
     ear_ge = unary_union([
-        box(se - 0.72, 2.20, se + 0.72, 2.58),
-        box(se - 0.72, 2.00, se - 0.49, 2.22),
-        box(se + 0.49, 2.00, se + 0.72, 2.22),
-        box(se - 0.11, 2.20, se + 0.11, 2.66),
+        box(se - 0.87, 2.28, se + 0.89, 2.62),
+        box(se - 0.87, 2.03, se - 0.49, 2.30),
+        box(se + 0.49, 2.03, se + 0.89, 2.30),
+        box(se - 0.16, 2.28, se + 0.14, 2.73),
     ]).difference(win_ge)
     w.panel(front, ear_ge, 0.055, -0.02, "frame", "frame", "frame", "frame")
-    window(q, front, se, 0.62, 0.98, 1.60, 2, 3, d=-0.20, mat="door", knob=False)
+    window(q, front, se, 0.62, 0.98, 1.68, 2, 3, d=-0.20, mat="door", knob=False)
     for k in range(3):
         sb = se - 0.30 + 0.30 * k
-        w.tube([front.map(sb, 0.60, -0.08), front.map(sb, 2.24, -0.08)], 0.011, "iron", 8)
-    for zb in (1.02, 1.42, 1.82):
+        w.tube([front.map(sb, 0.60, -0.08), front.map(sb, 2.32, -0.08)], 0.011, "iron", 8)
+    for zb in (1.04, 1.46, 1.88):
         w.tube([front.map(se - 0.51, zb, -0.08), front.map(se + 0.51, zb, -0.08)], 0.011, "iron", 8)
 
     # Ground-floor west entrance doorway: threshold, eared keystone lintel, recessed double timber door
     sw = south(-4.95)
     w.block(front, sw - 0.58, sw + 0.58, LOW, -0.20, 0.10, -0.46, "kerb")
     ear_dw = unary_union([
-        box(sw - 0.76, 2.20, sw + 0.76, 2.58),
-        box(sw - 0.76, 2.00, sw - 0.53, 2.22),
-        box(sw + 0.53, 2.00, sw + 0.76, 2.22),
-        box(sw - 0.11, 2.20, sw + 0.11, 2.66),
+        box(sw - 0.88, 2.28, sw + 0.88, 2.62),
+        box(sw - 0.88, 2.03, sw - 0.53, 2.30),
+        box(sw + 0.53, 2.03, sw + 0.88, 2.30),
+        box(sw - 0.15, 2.28, sw + 0.15, 2.73),
     ]).difference(door_w)
     w.panel(front, ear_dw, 0.055, -0.02, "frame", "frame", "frame", "frame")
-    doors(q, front, sw, -0.20, 1.06, 2.40, 2, 1.95, -0.20, "door", "door")
+    doors(q, front, sw, -0.20, 1.06, 2.48, 2, 2.02, -0.20, "door", "door")
 
-    # Upper-floor segmental-arched shuttered windows (west & east bays)
+    # Upper-floor segmental-arched shuttered windows (west & east bays; wide 1.94 m sills, 1.90 m eared arch surrounds, bi-folding persiane)
     for bx, win_poly, open_l, open_r in (
-        (-4.95, win_uw, 155, 155),   # west bay: both dark shutters folded open against wall (O0375)
-        (-0.15, win_ue, 0, 72),      # east bay: left shutter closed, right ajar outward (casa-littoria.jpg)
+        (-4.95, win_uw, 175, 175),   # west bay: both bi-fold leaves folded open flat inside sill span (O0375)
+        (-0.08, win_ue, 0, 175),     # east bay: left shutter closed, right bi-fold folded flat on right ear/sill (4x casa-littoria.jpg)
     ):
         su = south(bx)
-        ledge(w, front, su - 0.74, su + 0.74, 4.92, 0.13, 0.12, "frame", into=0.06)
+        ledge(w, front, su - 0.97, su + 0.97, 4.86, 0.10, 0.12, "frame", into=0.06)
         # Segmental-arched moulded lintel with eared ends and raised central keystone
-        arch_outer = _seg_arch(su, 6.82, 1.66, 7.12, 7.34)
+        arch_outer = _seg_arch(su, 6.80, 1.90, 7.00, 7.29)
         ear_u = unary_union([
             arch_outer,
-            box(su - 0.83, 6.62, su - 0.65, 7.12),
-            box(su + 0.65, 6.62, su + 0.83, 7.12),
-            box(su - 0.12, 7.02, su + 0.12, 7.40),
+            box(su - 0.95, 6.55, su - 0.65, 7.00),
+            box(su + 0.65, 6.55, su + 0.95, 7.00),
+            box(su - 0.18, 7.00, su + 0.18, 7.36),
         ]).difference(win_poly)
         w.panel(front, ear_u, 0.055, -0.02, "frame", "frame", "frame", "frame")
         # Recessed timber casement + glazing inside segmental opening
-        window(q, front, su, 5.05, 1.30, 1.80, 2, 4, d=-0.22, mat="joinery", knob=False)
-        # External dark louvred wooden shutters (persiane)
-        _shutter_leaf(wood, front, su - 0.65, 5.07, 0.64, 6.84, 7.03, -1, open_l)
-        _shutter_leaf(wood, front, su + 0.65, 5.07, 0.64, 6.84, 7.03, +1, open_r)
+        window(q, front, su, 4.98, 1.30, 1.91, 2, 4, d=-0.22, mat="joinery", knob=False)
+        # External dark louvred wooden shutters (persiane a libro: 0.64 m closed, 0.35 m folded double leaf resting cleanly outside 0.055 m ear)
+        wl = 0.64 if open_l < 90 else 0.35
+        wr = 0.64 if open_r < 90 else 0.35
+        _shutter_leaf(wood, front, su - 0.65, 4.99, wl, 6.89, 7.14 if open_l < 90 else 7.02, -1, open_l, d=0.025 if open_l < 90 else 0.075)
+        _shutter_leaf(wood, front, su + 0.65, 4.99, wr, 6.89, 7.14 if open_r < 90 else 7.02, +1, open_r, d=0.025 if open_r < 90 else 0.075)
 
     # Interior floor slabs and dark flat roof slab (so no opening sees into void and 1940 sees dark flat roof)
     inner = Polygon(rim).buffer(-0.42, join_style=2)

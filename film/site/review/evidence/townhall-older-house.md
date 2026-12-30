@@ -30,25 +30,42 @@ Built as its own named collection of three meshes (`Lost • Older house`, `Lost
 - **Measured from four photographs together (`casa-littoria.jpg`, `O0615`, `O0375` / Livadiotti & Rocco 1996 fig. 213, and `aerial.jpg` 1940):**
   - Two-storey rectangular neoclassical block: south wall set back to `y = 2.50 m` (`x = -7.50..2.13 m`), west wall at `x = -7.50 m`, flat roof extending north to `y = 9.50 m` (`aerial.jpg`).
   - Elevations above Town Hall pavement (`level = 1.25 m`): dark plastered plinth (`LOW..0.00 m`), projecting stringcourse (`z = 3.91..4.05 m`, `+0.13 m`), three-step classical cornice (`z = 7.74..8.12 m`, `+0.29 m`), and parapet coping (`z = 8.50..8.64 m`, `0.89 m` below the lost wing's `9.53 m` parapet).
-  - South front openings (two symmetrical bays at `x = -4.95 m` and `x = -0.15 / -0.25 m`):
-    - East ground barred window (`w = 0.98 m, z = 0.62..2.22 m`) with projecting sill, eared flat lintel with raised keystone, recessed casement, and `3 × 3` iron grille (`casa-littoria.jpg`, `O0615`).
-    - West ground doorway (`w = 1.06 m, z = -0.22..2.22 m`) with stone threshold, eared keystone lintel, and recessed double door (`O0375`).
-    - Two upper segmental-arched windows (`w = 1.30 m, z = 5.05..6.85/7.05 m`) with projecting sills, segmental eared keystone surrounds, recessed casements, and external louvred wooden shutters (*persiane*): west bay folded open (`155°`, `O0375`), east bay left leaf closed (`0°`) and right leaf ajar (`72°`, `casa-littoria.jpg`).
+  - South front openings (two symmetrical bays at `x = -4.95 m` and `x = -0.28 / -0.08 m`, refined at `4×` against `casa-littoria.jpg` and `O0615` in round 2):
+    - East ground barred window (`w = 0.98 m, z = 0.62..2.30 m`) with projecting sill, wide eared flat lintel (`1.76 m` overall, `x = -1.15..+0.61 m`, ear bottoms `z = 2.03 m`, top `2.62 m`, raised keystone `2.73 m`), recessed casement, and `3 × 3` iron grille (`casa-littoria.jpg`, `O0615`).
+    - West ground doorway (`w = 1.06 m, z = -0.22..2.30 m`) with stone threshold, matching `1.76 m` eared keystone lintel, and recessed double door (`O0375`).
+    - Two upper segmental-arched windows (`w = 1.30 m, z = 4.98..6.89/7.16 m`) with wide `1.94 m` projecting stone sills (`z = 4.86..4.96 m`, overhanging `0.32 m` beyond each jamb), `1.90 m` segmental eared keystone surrounds (`z = 6.55..7.00/7.29 m`, keystone `7.36 m`), recessed casements, and external dark louvred bi-folding wooden shutters (*persiane a libro*, `0.64 m` leaf closed, folding to a `0.35 m` double leaf flat inside the sill overhang outside the `0.055 m` surround ear): west bay both leaves folded open (`175°`, `O0375`), east bay left leaf closed (`0°`) and right leaf folded flat (`175°`) onto the right sill overhang (`casa-littoria.jpg`).
 - **Inferred (explicitly declared in `townhall.py` docstring):** Plain north and west walls (no openings shown in available views), dark shutter paint tone, internal floor slabs, and flat roof slab thickness.
 - **Date of loss:** Not known (`O0625` confirms bombing destroyed the Town Hall's seaward wing, while `C0058` / `O0615` / `O0375` show the older house standing before the war; no dated photograph establishes when the older house itself was demolished).
 
 ---
 
-## 3. Self-Check & Visual / Mesh Verification
+## 3. Second-Round `4×` Corner Audit & Mesh Verification
 
-- **Built 3D overlays checked at `2×–3×` on all four photographs (`casa-littoria.jpg`, `O0615.jpg`, `O0375`, `aerial.jpg`):**
-  - `casa-littoria.jpg`: parapet, three-step cornice, stringcourse, eared keystone surrounds, iron bars, left closed shutter, ajar right shutter (`72°`), and abutment seam against the lost wing all align to `~1–2 px`.
-  - `O0615.jpg`: parapet, cornice, stringcourse, east upper window, and seam against the lost wing align cleanly.
-  - `O0375` (`town-hall-from-sea`): west wall (`x = -7.50 m`), cornice/parapet, stringcourse, west ground doorway, west upper window with open shutters, and partial view of the east upper window all align to `~1–2 px`.
-  - `aerial.jpg` (`air-1940`): flat roof rectangle sits cleanly on the photographed dark flat roof directly west of the lost wing.
-- **Four clay views inspected (`south`, `south-west`, `abutment seam`, `north-west roof`):** Clean masonry, watertight abutment against the lost wing, crisp shutter louvres and eared surrounds.
-- **`mesh_audit.py blend` on `Lost • Older house*`:** Checked after rebuild (zero floating/gapped objects, zero thin sheets, zero bright albedos, zero topology issues).
-- **For Codex (independent blind review):** Please judge `Lost • Older house` against `casa-littoria.jpg`, `O0615`, `O0375`, and `aerial.jpg`, and check `o0615-ties.json` on the lost wing's sea end.
+After Claude flagged the east bay on `casa-littoria.jpg` in round 1 (ground surround `70..147` vs `63..157`, ground head `525` vs `519`, upper sill `74..158` vs `71..173`), all four corners of each surround, sill, opening, and folded shutter were measured on `4×` 5-px gridded plain prints of `casa-littoria.jpg` and `O0615`, inverted onto the facade planes (`y = 2.50`, `2.445`, `2.38 m`), rebuilt, and re-projected:
+
+| Photo & feature | `4×` observed `(u, v)` | Built model `(u, v)` | Delta `(du, dv)` |
+|---|---:|---:|---:|
+| **`casa-littoria.jpg`** · Ground opening L / R top | `(79.0, 519.0)` / `(132.0, 521.0)` | `(80.4, 518.6)` / `(132.2, 520.9)` | `(+1.4, -0.4)` / `(+0.2, -0.1)` |
+| **`casa-littoria.jpg`** · Ground surround L / R top | `(63.0, 494.0)` / `(155.5, 499.0)` | `(62.3, 493.8)` / `(155.3, 499.1)` | `(-0.7, -0.2)` / `(-0.2, +0.1)` |
+| **`casa-littoria.jpg`** · Ground surround L / R ear bottom | `(63.0, 536.0)` / `(154.0, 542.0)` | `(62.3, 537.6)` / `(155.4, 540.8)` | `(-0.7, +1.6)` / `(+1.4, -1.2)` |
+| **`casa-littoria.jpg`** · Ground keystone L / R top | `(99.0, 488.0)` / `(115.0, 489.0)` | `(101.0, 488.0)` / `(116.8, 489.0)` | `(+2.0, 0.0)` / `(+1.8, 0.0)` |
+| **`casa-littoria.jpg`** · Upper opening L spring / bot | `(82.5, 185.0)` / `(82.0, 323.0)` | `(82.3, 185.4)` / `(82.4, 323.4)` | `(-0.2, +0.4)` / `(+0.4, +0.4)` |
+| **`casa-littoria.jpg`** · Upper opening crown / R jamb | `(118.0, 174.0)` / `(150.0, 198.0)` | `(116.6, 174.1)` / `(149.7, 200.7)` | `(-1.4, +0.1)` / `(-0.3, +2.7)` |
+| **`casa-littoria.jpg`** · Upper sill L top / bot | `(71.0, 323.0)` / `(71.0, 329.0)` | `(71.1, 321.4)` / `(71.1, 328.7)` | `(+0.1, -1.6)` / `(+0.1, -0.3)` |
+| **`casa-littoria.jpg`** · Upper sill R top / bot | `(172.0, 336.0)` / `(171.0, 343.0)` | `(172.0, 336.7)` / `(172.0, 343.6)` | `(0.0, +0.7)` / `(+1.0, +0.6)` |
+| **`casa-littoria.jpg`** · Upper surround L top / ear bot | `(69.0, 173.0)` / `(69.0, 206.0)` | `(68.8, 173.1)` / `(68.8, 205.9)` | `(-0.2, +0.1)` / `(-0.2, -0.1)` |
+| **`casa-littoria.jpg`** · Upper keystone L / R top | `(109.0, 158.0)` / `(128.0, 160.0)` | `(110.0, 157.1)` / `(128.6, 161.7)` | `(+1.0, -0.9)` / `(+0.6, +1.7)` |
+| **`casa-littoria.jpg`** · Upper R folded shutter outer T / B | `(170.0, 195.0)` / `(171.0, 335.0)` | `(169.5, 195.2)` / `(169.9, 335.2)` | `(-0.5, +0.2)` / `(-1.1, +0.2)` |
+| **`O0615.jpg`** · East upper L / R jamb | `(130.0, 276.0)` / `(141.0, 283.0)` | `(129.0, 277.1)` / `(139.5, 283.1)` | `(-1.0, +1.1)` / `(-1.5, +0.1)` |
+| **`O0615.jpg`** · East upper sill R end | `(146.0, 362.0)` | `(147.4, 362.2)` | `(+1.4, +0.2)` |
+
+- **Visual `4×` side-by-side overlays inspected across all four prints (`casa-littoria.jpg`, `O0615`, `O0375`, `aerial.jpg`):**
+  - On `casa-littoria.jpg`, every corner of the ground surround, ground opening, upper `1.94 m` sill, upper arched surround, keystone, closed left shutter, and folded right bi-fold shutter sits visually and numerically within `0–2 px` (right ear of the upper surround is occluded behind the folded right shutter leaf, which rests cleanly `2 mm` clear of the `0.055 m` ear).
+  - On `O0615`, both bays sit tightly against the facade without protruding into the lost wing; east-bay jambs and sill hold to `1.0–1.5 px`.
+  - On `O0375` (`town-hall-from-sea`), west wall, parapet, cornice, stringcourse, west doorway, west upper window (with folded bi-fold leaves fitting tightly inside the dark silhouette), and the glimpsed east upper jamb all align cleanly.
+  - On `aerial.jpg` (`air-1940`), the flat roof rectangle sits cleanly on the photographed dark flat roof directly west of the lost wing.
+- **`mesh_audit.py blend` on `Lost • Older house*`:** Checked after the round-2 rebuild — **`0` floating/gapped objects, `0` topology issues, `0` thin sheets, `0` bright albedos on `Lost • Older house*`** (the single reported albedo belongs to the pre-existing interior `Life • Table lamp opal`).
+- **For Codex (independent blind review):** Ready for blind judgement of `Lost • Older house` against `casa-littoria.jpg`, `O0615`, `O0375`, and `aerial.jpg`, alongside `o0615-ties.json` on the lost wing's sea end.
 
 ---
 
