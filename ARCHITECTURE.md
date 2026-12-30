@@ -8,7 +8,7 @@ This note explains how the archive, the measurements, the Blender scenes, the ch
 
 ```mermaid
 flowchart TD
-    S["Primary Sources & Archives<br/>(Photographs, Drawings, Books, Orthophotos — Never Copyrighted Scans in Git)"] --> R["Research Library (research/)<br/>Per-Desk CSV Catalogues · Mission Dossiers · SQLite FTS5 & dHash (index.py)"]
+    S["Primary Sources & Archives<br/>(Full Working Library Outside Git · Selected Credited Prints in film/site/archive/)"] --> R["Research Library (research/)<br/>Per-Desk CSV Catalogues · Mission Dossiers · SQLite FTS5 & dHash (index.py)"]
     R --> P["Photogrammetry & Geodesy (pipeline/engine/)<br/>OpenCV RANSAC, Lens Distortion & Covariance (photogrammetry.py)<br/>pyproj UTM35N / GGRS87 & QGIS GeoPackage (gis.py)"]
     P --> C["Shared Canon (pipeline/vision/canon/)<br/>Layers 0 to 5 (Frame .. Shells) · canon.py · adjust.py"]
     C --> B["3D Building & Town Scripts<br/>pipeline/vision/*.py · bench.py · scene_graph.py"]
@@ -49,14 +49,14 @@ Every ground coordinate and building placement lives once in `pipeline/vision/ca
 | Layer | File | What it holds |
 | --- | --- | --- |
 | **0 · Frame** | `frame.toml` | Geodetic anchor, registered orthophotos and plans, and reading margins. |
-| **1 · Land** | `land.toml`, `ground.npz` | Natural ground surface and written spot heights confirmed by two independent roots. |
+| **1 · Land** | `land.toml`, `ground.npz` | Natural ground surface and written spot heights aiming for two independent roots (carrying a shared sea-datum uncertainty of about `0.4 m`). |
 | **2 · Water's edge** | `edge.toml` | Sea wall (`town_wall`), naval quay, and mole curves tested against solved photographs. |
 | **3 · Streets** | `streets.toml` | Block kerbs, carriageways, and street gutters. |
-| **4 · Places** | `places.toml` | Building footprints, floor levels, turns, and corner readings solved jointly by `adjust.py`. |
+| **4 · Places** | `places.toml` | Building footprints, drawing zero (`level`, usually pavement — a floor may stand above it), turns, and corner readings solved jointly by `adjust.py`. |
 | **5 · Shells** | `shells.toml`, `cameras.json` | Building shells checked on `bench.py` against real photographs from the photographer's own standpoint, then passed by a second desk. |
-| **6 · Inside and overlays** | `arredi.py`, `dress.py`, `ruin.py`, `raid.py` | Verified rooms, April 1938 dressing, 1943 war damage, and any separate future-restoration studies. |
+| **6 · Rooms** | `arredi.py` | Verified rooms (`layers.md`); fittings, street life, and period changes (`dress.py`, `ruin.py`, `raid.py`) follow separate rules. |
 
-No layer is locked until independent blind checks agree and the builder records the seal in `seals.toml`.
+No layer is locked until independent blind checks agree and the builder records the seal (the first seal creates `seals.toml`).
 
 ---
 

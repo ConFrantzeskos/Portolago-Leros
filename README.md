@@ -4,9 +4,9 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE.md)
 [![Models & Data: CC BY-SA 4.0](https://img.shields.io/badge/models%20%26%20data-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
 
-The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is its clock tower. For anyone who looks closely, the best thing about the building is the twelve-metre circle cut out of its roof — an opening full of Aegean sky, framed by sixteen columns.
+The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is its clock tower. For anyone who looks closely, the best thing about the building is the circle cut out of its roof — on the 1934 plan the opening measures twelve metres across, framed by sixteen columns on an eighteen-metre ring.
 
-In the 1930s, the Italian administration drained the marsh at the head of Leros's deep natural harbour and built a Rationalist new town beside the older houses along the shore. They called it **Portolago**. In the autumn of 1943, German air raids and landings turned the bay into a battlefield. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
+In the 1930s, the Italian administration reclaimed the marsh at the head of Leros's deep natural harbour and built a Rationalist new town beside the older houses along the shore. They called it **Portolago**. In the autumn of 1943, German air raids and landings turned the bay into a battlefield. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
 
 **Portolago-Leros** is an open study and reconstruction of that town as it stood around **1938**, as it was meant to be, what it could have been, and what it still might be.
 
@@ -23,15 +23,15 @@ In the 1930s, the Italian administration drained the marsh at the head of Leros'
 ## The town and its story
 
 ### Out of the marsh
-Across the bay at Lepida, the Italian Navy built a seaplane station and deep-water base in the 1920s and 1930s. A garrison of that size needed quarters, shops, a school, a hospital, and a harbourfront worthy of an Aegean outpost. On the low, marshy flats at the head of Lakki Bay, the Italians laid drainage channels, planted eucalyptus along the avenues, and set architects **Rodolfo Petracco** and **Armando Bernabiti** to work.
+The Italian naval base occupied several shores of Lakki Bay: a seaplane station at **Lepida**, the **Naval Hospital** and **Sailors' Barracks** at **Gonià** (built by naval engineers to a different design from Rodolfo Petracco's proposal), and **Caserma Regina** inland. On the low, marshy flats at the head of the bay, the administration reclaimed the marshy ground, planted eucalyptus along the avenues, and set architects **Rodolfo Petracco** and **Armando Bernabiti** at the centre of the new town.
 
-The town they drew is an essay in curve, shadow, and rank: detached officers' villas and petty officers' flats set back in gardens, workers' houses near the water, the sweeping curved arcades of **Via Querini Stampalia**, and a waterfront civic quarter uniting the **Town Hall** (with its seaward *Casa Littoria* wing), **Albergo Roma**, the **Cinema-Theatre**, the **Customs House**, the **Mercato**, the **Elementary School**, the **Church of San Francesco** (now Agios Nikolaos), the **Casa del Balilla**, the **Naval Hospital**, the **Sailors' Barracks**, and **Caserma Regina**. Most of the town was Italian military.
+Portolago served the Italian garrison and its families. Across the 1930s building programme — for the April 1938 scene, the Cinema-Theatre opened in October 1938, San Francesco was complete by May 1939, and the first workers' house was still under construction in 1939 — the town grew as an essay in curve, shadow, and rank: detached officers' villas and petty officers' flats set back in gardens, workers' houses near the water, the sweeping curved canopy of **Via Querini Stampalia**, and a waterfront civic quarter uniting the **Town Hall** (with its seaward *Casa Littoria* wing), **Albergo Roma**, the **Cinema-Theatre**, the **Customs House**, the **Mercato**, the **Elementary School**, the **Church of San Francesco** (now Agios Nikolaos), and the **Casa del Balilla**.
 
 ### Autumn 1943
-After the Italian armistice of 8 September 1943, British troops came in beside Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German bombers caught the Greek destroyer ***Vasilissa Olga*** and **HMS *Intrepid*** inside Lakki Bay; *Vasilissa Olga* sank at once and *Intrepid* capsized early the next morning. Heavy air raids followed through October and November. The seaward wing of the Town Hall was bombed; the older two-storey house beside it was lost in the war. On **12 November 1943**, German troops landed across the island, and the garrison surrendered on **16 November 1943**, leaving Leros under German occupation until the end of the war.
+After the Italian armistice of 8 September 1943, British troops came in beside Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German bombers caught the Greek destroyer ***Vasilissa Olga*** and **HMS *Intrepid*** inside Lakki Bay; *Vasilissa Olga* sank in the morning raid, and *Intrepid* was hit again that afternoon, abandoned by her crew, and capsized early the next morning (02:00 on 27 September in the British war diary). Heavy air raids followed through October and November, and bombing destroyed the seaward wing of the Town Hall. On **12 November 1943**, German troops landed across the island, and the garrison surrendered on **16 November 1943**, leaving Leros under German occupation until the end of the war.
 
 ### Lakki today
-In 1947–1948 the Dodecanese were united with Greece, and Portolago became **Lakki**. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and political detainees during the 1967–1974 junta. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
+In 1947–1948 the Dodecanese were united with Greece, and the old name **Lakki** came back into use. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and — between July 1967 and 1970–1971 during the 1967–1974 junta — political detainees. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
 
 ---
 
@@ -40,7 +40,7 @@ In 1947–1948 the Dodecanese were united with Greece, and Portolago became **La
 1. **The published study (v1.0 – v1.1):** The live GitHub Pages site (`docs/`), the two-minute film *Mercato di Portolago* with its original score *Arc of Light*, the 28-plate Building Atlas (`blender/Portolago_Atlas.blend`), the 38-site island model (`Leros.blend`), and open map layers (`data/island/`).
 2. **The full 1938 reconstruction (in progress):** Nineteen buildings set in one measured town (`pipeline/vision/`), an open archival catalogue and dossiers (`research/`), a rewritten trilingual study (`film/site/`), and two films — **the main film in five acts** (from the marsh to a future that might still happen) and **the raid with the Battle of Leros round it**.
 
-Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the school's place is settled and waits to be built, and the last ground change to the sea wall before it is in hand, with a half-metre limit in the centre), and **five building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, and the Customs House.
+Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the revised school place and sea wall before it are built in the working town and under blind review, with a half-metre limit in the centre), and **five building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, and the Customs House.
 
 ---
 
@@ -51,7 +51,7 @@ Every wall, roofline, and historical claim answers to [`AGENTS.md`](AGENTS.md) a
 - **Two independent witnesses ([`verified.md`](pipeline/vision/standards/verified.md)):** Nothing settles a fact or a measurement until a second, unrelated source confirms it, read blind by somebody who did not know the answer. Three readers of one photograph are one witness.
 - **From the ground up ([`layers.md`](pipeline/vision/standards/layers.md)):** Frame, land, water's edge, streets, places, shells, and only then rooms and dressing. Every building's shell is tested by laying the bare model directly over a real photograph of its time from the photographer's own standpoint, with control points held back.
 - **Every claim graded:** `A` (photographed), `B` (measured), `C` (drawn), `D` (inferred), or `E` (imagined), with built, altered, lost, and never-built structures kept strictly apart. Where a source cannot be found, we say "not known".
-- **Plain craft and strict privacy:** Nothing from an image generator enters finished work. Private photographs, personal names, local computer paths, and third-party copyrighted scans stay out of this public repository.
+- **Plain craft and strict privacy:** Nothing from an image generator enters finished work. Private photographs, personal names, local computer paths, and the full working photographic library stay outside Git; only selected, credited reproductions listed in [`film/site/archive/list.csv`](film/site/archive/list.csv) are kept in the site archive.
 
 ---
 
@@ -73,8 +73,10 @@ Every wall, roofline, and historical claim answers to [`AGENTS.md`](AGENTS.md) a
 
 ## Quick start
 
+Until the 1938 reconstruction is integrated into `main`, clone an active working branch (`claude/eloquent-lamport-3ip2o5` or `antigravity/evidence`) to get the `Makefile`, `pyproject.toml`, `pipeline/engine/`, and `tests/`:
+
 ```sh
-git clone https://github.com/ConFrantzeskos/Portolago-Leros.git
+git clone --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git
 cd Portolago-Leros
 
 # Check tables, canon files, catalogue, paths, and media rules (Python 3.11+ stdlib only)
@@ -86,7 +88,7 @@ make hook
 # Install analysis, photogrammetry, GIS, mesh-audit, and test dependencies
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[analysis,dev]"
-make canon
+make canon BPY_PYTHON=.venv/bin/python
 make test BPY_PYTHON=.venv/bin/python
 
 # Headless Blender 4.5.18 LTS (requires Python 3.11 + NumPy 1.26.4 ABI)
@@ -97,10 +99,10 @@ uv pip install --python .venv-bpy/bin/python -e ".[vision-bpy,dev]"
 Common shortcuts:
 
 ```sh
-make index   # Build local SQLite search index over the research library
+make index                                # Build local SQLite search index over the research library
 python3 research/index.py query "town hall" --kind photograph
-make gpkg    # Export canon ground layers and cameras to QGIS GeoPackage & GeoJSON
-make board   # Write a compact status snapshot to work/board.json
+make gpkg BPY_PYTHON=.venv/bin/python     # Export canon ground layers and cameras to QGIS GeoPackage & GeoJSON
+make board                                # Write a compact status snapshot to work/board.json
 ```
 
 To verify the published v1.0/v1.1 site and atlas or fetch the larger release `.blend` and film files:

@@ -10,7 +10,7 @@ Publishing the site live, spending money or opening accounts, writing to outside
 
 - **Published (v1.0 – v1.1):** The live GitHub Pages study (`docs/`), the two-minute film *Mercato di Portolago* and *Arc of Light*, the 28-plate Building Atlas, and the 38-site island model (`Leros.blend`).
 - **The 1938 town (in progress):** Progress is tracked on [`pipeline/vision/canon/board.md`](pipeline/vision/canon/board.md) — **nineteen buildings, seven stages each** (*place, shell, rooms, light, photographs, words, walk*).
-  - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The school's place is settled and waits to be built, and the last change to the sea wall before it is in hand.
+  - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The revised school place and sea wall before it are built in the working town and under blind review.
   - **Building shells:** Five of nineteen have passed independent blind review: **market**, **hotel**, **town-hall**, **querini**, and **customs**.
   - **Library and tools:** The shared catalogue (`research/`), mission dossiers, blind reading workflow, supporting engine tools (`pipeline/engine/`), and zero-cost repository checks (`.github/workflows/ci.yml`) are in place and running.
 
@@ -20,8 +20,8 @@ Publishing the site live, spending money or opening accounts, writing to outside
 
 ### Step 1 · Lock the ground (Layers 0 to 4)
 Settle the frame, natural land, water's edge, streets, and building places before any finished picture is drawn.
-- Apply the settled school place (`+1.53 m` east, `+0.58 m` north) and the last hundred metres of sea wall (`s = 405–500 m`) and judge the revised ground blind.
-- Seal Layers 0 to 4 in `pipeline/vision/canon/seals.toml` after independent sign-off.
+- Judge the revised school place and the last hundred metres of sea wall (`s = 340–500 m`) blind across the ground and aerial photographs, and resolve any remaining placement flags.
+- Seal Layers 0 to 4 after independent sign-off (the first seal creates `pipeline/vision/canon/seals.toml`).
 - Lay the bare grey town over four historical photographs with the whole square held back from the fit, confirm a planted 0.9 m shift is caught, and put the result before the owner.
 
 ### Step 2 · The Mercato pilot and engine trial
@@ -30,7 +30,7 @@ Carry one building — the **Mercato** — all the way from shell to page before
 - Render the same ten seconds (`market-3-ring` in `moves.py`, 240 frames) in **Blender Cycles** and in **Unreal Engine**, judged side by side at full size against real photographs (`film/site/review/blender-unreal.md`). Choose the engine on measured quality and minutes per frame; the owner approves before moving on.
 
 ### Step 3 · The other eighteen buildings, in six waves
-Apply the pilot's checklist to the remaining eighteen buildings. Shells are built and blind-judged now (maker and judge alternating between Codex and Antigravity); rooms, light, photographs, words, and grey walks follow wave by wave:
+Apply the pilot's checklist to the remaining eighteen buildings (the list surveys the town across its 1930s building period; for the April 1938 scene, the cinema opened in October 1938, San Francesco was complete by May 1939, and the first workers' house was still being built in 1939). Shells are built and blind-judged now (maker and judge alternating between Codex and Antigravity); rooms, light, photographs, words, and grey walks follow wave by wave:
 1. **Wave one:** Cinema-theatre, Albergo Roma, Town Hall (with the older two-storey house beside its lost wing — testing both an enclosed room and the sea wall in frame).
 2. **Wave two:** Officers' villas (including the north flat of villa 3), petty officers' flats, workers' houses.
 3. **Wave three:** Naval hospital and shelter, Caserma Regina, School.
@@ -62,13 +62,13 @@ Everything below is deliberately outside the active plan. None of it starts on i
 | **Letters to archives** (Padua / Fondo Petracco, GAK Leros, ACS Rome, USMM, Istituto Luce — see [`research/wanted.md`](research/wanted.md)) | Owner decision to write outside |
 | **The free real-time walk** (exploring 1938 Lakki freely in Unreal or a browser) | After Step 6; the Step 2 Unreal pilot keeps the path open |
 | **Future Lakki beyond Act V's three places** (a conservation overlay kept strictly separate from the 1938 canon) | After Step 6, under owner direction |
-| **Moving the whole town to modular OpenUSD** (`pipeline/engine/scene_graph.py`) | If the Step 2 pilot or Wave one shows monolithic rebuilds are the bottleneck |
-| **Multi-photograph SfM point cloud** (`pycolmap` over modern street/aerial photos) | Only if surviving facades cannot be settled within tolerance by single-camera solves |
-| **Public GIS, CSL JSON, and OpenUSD data releases** (`make gpkg`, `catalogue.py csl`) | After Step 4b, once the ground layers are locked and the owner approves publication |
-| **Rented cloud GPU burst rendering** (`gpu_queue.py shard`) | Only if the Step 2 timings show the M5 cannot carry Steps 5–7 and the owner approves spending |
+| **Moving the whole town to modular OpenUSD** (`pipeline/engine/scene_graph.py`) | *Suggested trigger (not yet adopted in `PLAN.md`):* if the Step 2 pilot or Wave one shows monolithic rebuilds are the bottleneck |
+| **Multi-photograph SfM point cloud** (`pycolmap` over modern street/aerial photos) | *Suggested trigger (not yet adopted in `PLAN.md`):* only if surviving facades cannot be settled within tolerance by single-camera solves |
+| **Public GIS, CSL JSON, and OpenUSD data releases** (`make gpkg`, `catalogue.py csl`) | *Suggested trigger (not yet adopted in `PLAN.md`):* after Step 4b, once the ground layers are locked and the owner approves publication |
+| **Rented cloud GPU burst rendering** (`gpu_queue.py shard`) | *Suggested trigger (not yet adopted in `PLAN.md`):* only if the Step 2 timings show the M5 cannot carry Steps 5–7 and the owner approves spending |
 | **Lerian dialect notes** | When the Greek page is ready and a native reader from Leros is found |
 | **Thirteen other sites across Leros** | After Step 7; their v1.1 pictures stand as they are |
-| **Submarine nets** | With Step 7 (they belong to the war, not to 1938) |
+| **Submarine nets** | With Step 7 (war work; the 1940 wire gate and 1943 booms do not establish when the first net went in) |
 | **Open letter for restoration** | Written; goes to the owner alongside the page |
 | **Crowds and people** | Only if the owner asks for a trial |
 | **Posters, architectural sheets, and "How do we know?" view** | With Step 4, one at a time, after Wave two closes |

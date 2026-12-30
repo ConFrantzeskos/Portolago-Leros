@@ -42,11 +42,12 @@ The animated scene, film, setting mesh, draft town study, and the procedural 193
 
 ## 4. Typography & Fonts
 
-All bundled fonts in `pipeline/vision/fonts/` carry their original licence files alongside the font binaries:
+All bundled fonts in `pipeline/vision/fonts/`, `film/site/fonts/`, and `film/short/fonts/` carry their original licence files alongside the font binaries:
 
 - **[Cutive Mono](https://github.com/googlefonts/cutivemono)** by The Cutive Project Authors, SIL Open Font License 1.1 (`pipeline/vision/fonts/typed/`) — used for the typed sheet at the Caserma Regina and the letters on the typewriter’s keys.
 - **[Baskervville](https://github.com/anrt-type/ANRT-Baskervville)** by The Baskervville Project Authors (ANRT), SIL Open Font License 1.1 (`pipeline/vision/fonts/book/`) — used for printed book typography in close-up scenes.
 - **[Josefin Sans](https://github.com/ThomasJockin/JosefinSansFont-master)** by The Josefin Sans Project Authors, SIL Open Font License 1.1 (`pipeline/vision/fonts/`) — used for architectural and title lettering studies.
+- **[GFS Didot](https://greekfontsociety-gfs.gr/)** by the Greek Font Society, SIL Open Font License 1.1 ([site notice](film/site/fonts/OFL-gfs-didot.txt), [film notice](film/short/fonts/OFL-GFS-Didot.txt)) — used for site (`film/site/style.css`) and short-film (`film/short/cut.py`) typography.
 
 ---
 
@@ -61,7 +62,7 @@ All bundled fonts in `pipeline/vision/fonts/` carry their original licence files
 
 ## 6. Browser 3D Model & Open-Source Software Stack
 
-- **Web 3D viewer (`docs/leros-3d.js`):** Uses [three.js](https://threejs.org) 0.187 and its meshopt decoder, both under the MIT licence. Compressed models were built with [gltfpack](https://github.com/zeux/meshoptimizer) 1.3 (MIT). The licence text remains with the code in [leros-3d.js](docs/leros-3d.js).
+- **Web 3D viewer (`docs/leros-3d.js`):** Uses [three.js](https://threejs.org) 0.187 and its meshopt decoder, both under the MIT licence. Compressed models were built with [gltfpack](https://github.com/zeux/meshoptimizer) 1.3 (MIT). The bundle in [leros-3d.js](docs/leros-3d.js) retains the copyright notice and SPDX identifier (`lines 4226–35`); full MIT notices for the viewer and decoder will be linked here once included.
 - **3D & rendering:** [Blender](https://www.blender.org/) 4.5 LTS (`bpy`, GPL-3.0-or-later) and Cycles; OpenUSD (`.usd`/`.usda`, Apache-2.0) export via Blender’s USD pipeline.
 - **Photogrammetry, geometry, and GIS engine (`pipeline/engine/`):** Built on [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [OpenCV](https://opencv.org/) (`opencv-python-headless`, Apache-2.0), [Shapely](https://shapely.readthedocs.io/), [pyproj](https://pyproj4.github.io/pyproj/) (MIT), [trimesh](https://trimesh.org/) (MIT), [Pillow](https://python-pillow.org/), [SQLite FTS5](https://www.sqlite.org/fts5.html) (Public Domain), [pytest](https://docs.pytest.org/) (MIT), and [Ruff](https://docs.astral.sh/ruff/) (MIT).
 - **Bibliographic & archival standards:** The research library schema draws on ISAD(G) (International Council on Archives), Dublin Core Metadata Terms (DCMI), CSL JSON, and PRISMA-S search-reporting guidelines.

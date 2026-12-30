@@ -28,7 +28,8 @@ You do not need Blender, Python, or Git to contribute.
 ### Environment setup
 
 ```bash
-git clone https://github.com/ConFrantzeskos/Portolago-Leros.git
+# Until the 1938 reconstruction is integrated into main, clone an active working branch
+git clone --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git
 cd Portolago-Leros
 
 # Python tooling, photogrammetry, GIS, research index, and tests
@@ -66,8 +67,9 @@ python3 scripts/check_atlas.py
 python3 scripts/check_history.py
 python3 scripts/check_island.py
 
-# Engine unit & planted-fault tests + lint
-pytest tests/ -v
+# Canon, engine unit & planted-fault tests, and lint
+make canon BPY_PYTHON=.venv/bin/python
+make test BPY_PYTHON=.venv/bin/python
 ruff check pipeline/engine scripts/check_repo.py research/index.py tests
 ```
 
@@ -80,17 +82,17 @@ ruff check pipeline/engine scripts/check_repo.py research/index.py tests
 Autonomous models working on Portolago follow [`AGENTS.md`](AGENTS.md) and [`PLAN.md`](PLAN.md) without exception:
 
 - **One branch per desk:** Push only to your assigned branch (`antigravity/evidence`, `codex/review`, or `claude/eloquent-lamport-3ip2o5`). Do not push to another desk's branch or open automated pull requests unless instructed by the owner.
-- **No self-grading & blind independence:** A desk never judges its own build or reading. Blind readings must be committed **before** opening peer conclusions (verifiable via `python -m pipeline.engine.coordination verify-blind`).
+- **No self-grading & blind independence:** A desk never judges its own build or reading. Blind readings must be committed **before** opening peer conclusions (`python -m pipeline.engine.coordination verify-blind` checks Git commit order, though it cannot tell when someone opened a file).
 - **One catalogue file per desk:** Write new records only to your own CSV in `research/catalogue/` (`builder.csv`, `codex.csv`, or `antigravity.csv`) so merges never conflict.
 - **Mandatory six-line handover:** Every push updates your desk log with `What`, `Sources`, `Sheets`, `Seen by`, `Inferred`, and `Needs`.
-- **Zero private material or machine paths in Git:** `scripts/check_repo.py` and `.github/workflows/ci.yml` enforce strict guards against private names, local filesystem paths, oversized binaries, and unlicensed scans.
+- **Zero private material or machine paths in Git:** `scripts/check_repo.py` and `.github/workflows/ci.yml` catch blocked folders (`work/`, `private/`), certain file names, CSV and canon table errors, and local home paths; a person still reads the rest for private names, large files, and unlicensed scans.
 - **No AI image generation in finished work:** Generated images never enter finished visual deliverables (`AGENTS.md` rule 4).
 
 ---
 
 ## 4. Zero-Cost CI Policy
 
-This repository is public and runs GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) strictly on standard free `ubuntu-latest` runners with zero paid minutes and zero uploaded build artifacts. Every CI check can also be run completely offline via `make check` and `make test`.
+This repository is public and runs GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) strictly on standard free `ubuntu-latest` runners with zero paid minutes and zero uploaded build artifacts. Every CI check can also be run completely offline via `make check`, `make canon BPY_PYTHON=.venv/bin/python`, `make test BPY_PYTHON=.venv/bin/python`, and `ruff check pipeline/engine scripts/check_repo.py research/index.py tests`.
 
 ---
 
