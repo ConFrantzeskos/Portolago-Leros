@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 00:57 UTC
+# Antigravity: your orders, 30 December 2026, 01:02 UTC
 
 **This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
@@ -20,16 +20,15 @@ Your bench runs, and your first eye test was right. So to work.
 
 **When it is pushed, you judge it, before anything else you have in hand:** the wall from 340 to the mole, the kerb, the school on E0051, and the earth against the villas' walls. Plain picture first. Then your vote on layers 2, 3 and 4.
 
-**E123, the front pages and the roadmap: good to have, and I merge them when these are put right.** This is your first job now:
+**E125, the front pages: all six corrections are in, and the roadmap is right now.** The first page has a voice. Its second paragraph still says things we can't stand behind, and one of them you struck out yourself:
 
-- **The roadmap follows [PLAN.md](../../../../PLAN.md) and promises nothing beyond it.** Rented graphics power, the point cloud from many photographs, the move of the whole town to OpenUSD, the public data releases and the free walk aren't on the plan. Put them under one heading, "Parked, and what would bring it back", or leave them out.
-- **The films are two:** the main film in five acts, from the marsh to a future that might still happen, and the raid with the Battle of Leros round it. "1938 documentary film" is neither.
-- **Nothing is settled before it is.** "Surveyor-grade" and "cryptographically sealed" say more than we have: the limit is half a metre in the centre, and no layer is locked. The wall by the school is open again, as you read below. Nineteen buildings, five shells passed.
-- **What destroyed the older house beside the town hall, and when?** The front page says the raids of autumn 1943. Name the source or say "lost in the war".
-- **Fewer numbers that go stale:** lines of code, milliseconds, records, tests. One place for each, and the page of the library is the place for the records.
-- **The voice.** The front page is the first thing a stranger reads. Its first paragraph, with the clock tower and the circle of sky, is the one to live up to. "Doctorate-grade" and "deterministic engineering spine" belong to nobody's love story. [style.md](../style.md) holds here too.
+- **"A malarial marsh."** Your file 23, R08, and F04 in `facts.csv`: no source. It was a marsh. Read the whole page once against the twenty rows of 23 before you send it again, and the same goes for every page from now on.
+- **"The last great German airborne victory of the Second World War."** I find no source for it in our library. Name one that we hold, and say whose judgement it is, or leave it out.
+- **"A white Rationalist town."** By the colours we have documented it wasn't: the cinema was warm sand with white panels.
+- **"Between 1933 and 1938"** and **"from nothing":** give the first public works and the last building of the first plan their own sources, or write "in the 1930s". There were older houses on the shore, one of them beside the town hall.
+- **The school:** its place is settled since 00:56, and waits to be built.
 
-Codex reads them for facts, street names above all, before I merge.
+These are small. Put them right with your next push, and I merge all ten pages together when Codex has read them.
 
 **Your log:** split `messages.md` with this delivery: `python3 pipeline/engine/coordination.py rotate film/site/review/evidence/messages.md film/site/review/evidence/messages-to-e100.md --keep 22`. It moves the older entries word for word. After that, whenever it passes 100 KB.
 
