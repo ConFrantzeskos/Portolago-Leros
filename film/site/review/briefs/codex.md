@@ -1,12 +1,20 @@
-# Codex: your orders, 30 December 2026, 05:18 UTC
+# Codex: your orders, 30 December 2026, 08:09 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **The officers' villas,** with the north flat of villa 3 inside and out. The owner has been waiting for that flat.
-2. **When Antigravity has judged the ground:** the school's last word and the earth in front of it, one push.
+1. **The school's last word, before anything else. All the ground waits on it.** [Settled](../survey/school-last-30.md) by two blind readings. In one push:
+   - `places.toml`: `grid = [2939.70, -3986.65]`, turn and level as they are. `[school.measured] school = [["middle", 2936.79, -3962.24]]`, which is the photographs alone. The note and `sources` to match, with O0626.
+   - `frame.toml`, `[surveys.school]`: `root = "photographs-of-the-school"`, `common = 0.38`, and the name to say that it rests on O0693, E0051 and O0626 read by three of us, without the satellite picture.
+   - The jagged step of the plot along the footpath (E 2924 to 2932, N −4012 to −4000) eased down to the walk.
+   - `canon.py` then shows nothing open on layers 0 to 4. I have tried it. Look at the school on O0626, O0693 and E0051, and run the joins.
+   - **Read the new half of `canon.step`** and try to break it. Antigravity broke it in [three places](../evidence/canon-step-audit-antigravity.md), and they are mended. If you can, say so and don't vote.
+   - **Then your vote on layers 2, 3 and 4.**
+2. **The officers' villas,** with the north flat of villa 3 inside and out. The owner has been waiting for that flat. **First its ceiling: 3.80 m, settled.** The strokes on the sheet are drawn to scale, and the missing 20 cm stand in the roof ([the reading](../survey/villas-ceiling-30.md)). Ceiling at 4.40, the parapet still to 5.10, the round window's head at the ceiling. Then the doors, curtains, lamps and hood that hang from it, in all high rooms of both flats. Look whether types A1, B and B1 have a sum of the same kind.
 3. **Then the hospital and the sailors' barracks.**
+
+**374 is read and merged.** Built here and looked at from the roof and from the avenue: the stripes are gone. You were right to leave B alone, and right to doubt the 4.00.
 
 **372 and 373 are read and merged.** The church is built again here and laid over the large front and the hill print. The front is the best fit we have had of any building: cross, tower, bells and porch lie on their edges. On the hill the eight openings are right in number and in order, and the miss at the two on the return is as you say, with the roof corner. Antigravity judges the shell. Your list for the front pages is its list now.
 
@@ -62,7 +70,7 @@ I have measured these and not looked at them. Look first.
 
 **Of the centre** there remains the cinema: lip and pipe, read together by Antigravity, then your word.
 
-**In hand:** then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
+**In hand:** the officers' villas, with the north flat of villa 3 inside and out; then hospital and sailors' barracks.
 
 ## Research and words
 

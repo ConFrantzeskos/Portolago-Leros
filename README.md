@@ -1,123 +1,142 @@
-# Portolago, Leros · Architecture and history of Lakki, Greece
+# Portolago, Leros
 
-The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is the clock tower. For my money the best thing about the building is a hole in the roof. You can see it in the picture below, doing its best to accommodate a couple of palms.
+[![Checks](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml/badge.svg)](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE.md)
+[![Models & Data: CC BY-SA 4.0](https://img.shields.io/badge/models%20%26%20data-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
 
-This is an open study of **Portolago**, the name the Italians gave the town they built here in the 1930s. You can watch a two-minute film of the market, then take the building to pieces in Blender and put it together again.
+The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is its clock tower. For anyone who looks closely, the best thing about the building is the circle cut out of its roof — on the 1934 plan the opening measures twelve metres across, framed by sixteen columns on an eighteen-metre ring.
+
+In the 1930s, the Italian administration reclaimed the marsh at the head of Leros's deep natural harbour and built a Rationalist new town beside the older houses along the shore. They called it **Portolago**. In the autumn of 1943, German air raids and landings turned the bay into a battlefield. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
+
+**Portolago-Leros** is an open study and reconstruction of that town as it stood around **1938**, as it was meant to be, what it could have been, and what it still might be.
 
 [![The Mercato di Portolago in Lakki, seen from above in the Blender reconstruction. The clock tower overlooks the courtyard and its circular roof.](docs/overhead.jpg)](https://confrantzeskos.github.io/Portolago-Leros/film.html)
 
-**[Watch the two-minute film](https://confrantzeskos.github.io/Portolago-Leros/film.html)** · [Architecture](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) · [Building atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) · [Battle of Leros](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) · [Maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) · [Sources](https://confrantzeskos.github.io/Portolago-Leros/sources.html) · [Blender downloads](https://github.com/ConFrantzeskos/Portolago-Leros/releases/latest)
+**[Read the published study](https://confrantzeskos.github.io/Portolago-Leros/)** · **[Watch *Mercato di Portolago* (2 min)](https://confrantzeskos.github.io/Portolago-Leros/film.html)** · [Architecture](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) · [Building Atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) · [Battle of Leros](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) · [Maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) · [Sources](https://confrantzeskos.github.io/Portolago-Leros/sources.html) · [Releases](https://github.com/ConFrantzeskos/Portolago-Leros/releases/latest)
 
-[Explore the study](https://confrantzeskos.github.io/Portolago-Leros/) · [Ελληνικά · Λακκί Λέρου](https://confrantzeskos.github.io/Portolago-Leros/el.html) · [Italiano · Portolago, Lero](https://confrantzeskos.github.io/Portolago-Leros/it.html)
+**Languages:** [English](https://confrantzeskos.github.io/Portolago-Leros/) · [Ελληνικά · Λακκί Λέρου](https://confrantzeskos.github.io/Portolago-Leros/el.html) · [Italiano · Portolago, Lero](https://confrantzeskos.github.io/Portolago-Leros/it.html)
 
-## Why was Portolago built?
+**Where the work is kept:** [Active Plan (`PLAN.md`)](PLAN.md) · [Roadmap](ROADMAP.md) · [How It Is Built (`ARCHITECTURE.md`)](ARCHITECTURE.md) · [The Board](pipeline/vision/canon/board.md) · [The Library](research/README.md) · [The Engine](pipeline/engine/README.md) · [Contributing](CONTRIBUTING.md)
 
-The answer is on the opposite shore. At Lepida the Italians had built a seaplane station. The naval base needed men, the men had families, and the families were entitled to wonder where they were going to live. In the 1930s **Rodolfo Petracco** and **Armando Bernabiti** helped design a town for them. The bay was so like a lake that [Porto Lago](https://www.greeknewsagenda.gr/porto-lago-lakki-a-1930s-model-town-in-the-aegean/) would have been an apt name for the place even had the governor’s name been something other than Mario Lago. The [local anniversary guide](https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3.pdf#page=10) awards the honour to the bay.
+---
 
-The Fascist administration [expropriated the land](https://lerosisland.gr/en/listings/istorikos-tourismos/). On the street plan reproduced by [Beth Hughes and Platon Issaias](https://researchonline.rca.ac.uk/5784/1/Rationalising%20violence%20%20Leros.pdf#page=11) the officers live in one part of town and the workers in another. You could have made a fair guess at a man’s rank from his address.
+## The town and its story
 
-## Italian Rationalism and the municipal market
+### Out of the marsh
+The Italian naval base occupied several shores of Lakki Bay: a seaplane station at **Lepida**, the **Naval Hospital** and **Sailors' Barracks** at **Gonià** (built by naval engineers to a different design from Rodolfo Petracco's proposal), and **Caserma Regina** inland. On the low, marshy flats at the head of the bay, the administration reclaimed the marshy ground, planted eucalyptus along the avenues, and set architects **Rodolfo Petracco** and **Armando Bernabiti** at the centre of the new town.
 
-The **Cinema Teatro** and **Albergo Roma** share a long stretch of the waterfront. Go inland one block and you are at the **Mercato di Portolago (Δημοτική Αγορά Λακκιού)**. The school and the church of San Francesco, now Agios Nikolaos, are close by. The [architecture guide](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) follows the fortunes of Italian Rationalism (*razionalismo italiano*) in a climate where the depth of the shade cast by a projecting roof is a matter of considerable interest to the pedestrian.
+Portolago served the Italian garrison and its families. Across the 1930s building programme — for the April 1938 scene, the Cinema-Theatre opened in October 1938, San Francesco was complete by May 1939, and the first workers' house was still under construction in 1939 — the town grew as an essay in curve, shadow, and rank: detached officers' villas and petty officers' flats set back in gardens, workers' houses near the water, the sweeping curved canopy of **Via Querini Stampalia**, and a waterfront civic quarter uniting the **Town Hall** (with its seaward *Casa Littoria* wing), **Albergo Roma**, the **Cinema-Theatre**, the **Customs House**, the **Mercato**, the **Elementary School**, the **Church of San Francesco** (now Agios Nikolaos), and the **Casa del Balilla**.
 
-The [market was built between 1934 and 1936](https://lerosisland.gr/en/listings/%CE%BA%CF%84%CE%AE%CF%81%CE%B9%CE%BF-%CE%B4%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%B1%CE%B3%CE%BF%CF%81%CE%AC%CF%82-mercato-di-portolago/). On the [1934 plan](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=285) sixteen columns describe a circle eighteen metres across. The opening inside it measures twelve. At [00:20](https://confrantzeskos.github.io/Portolago-Leros/film.html?t=20#film) in the film you can see the arrangement almost as the draughtsman drew it. At [01:45](https://confrantzeskos.github.io/Portolago-Leros/film.html?t=105#film) you are underneath it, looking up. The hole in the roof is full of sky.
+### Autumn 1943
+After the Italian armistice of 8 September 1943, British troops came in beside Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German bombers caught the Greek destroyer ***Vasilissa Olga*** and **HMS *Intrepid*** inside Lakki Bay; *Vasilissa Olga* sank in the morning raid, and *Intrepid* was hit again that afternoon, abandoned by her crew, and capsized early the next morning (02:00 on 27 September in the British war diary). Heavy air raids followed through October and November, and bombing destroyed the seaward wing of the Town Hall. On **12 November 1943**, German troops landed across the island, and the garrison surrendered on **16 November 1943**, leaving Leros under German occupation until the end of the war.
 
-## The Battle of Leros and the Dodecanese campaign, 1943
+### Lakki today
+In 1947–1948 the Dodecanese were united with Greece, and the old name **Lakki** came back into use. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and — between July 1967 and 1970–1971 during the 1967–1974 junta — political detainees. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
 
-After the announcement of the Italian armistice on 8 September, British troops joined the Italian defenders of Leros. [Luigi Mascherpa](https://www.istitutostoricoparma.it/storia-digitale/lettere-dei-condannati-a-morte/luigi-mascherpa) commanded the naval base. At seven on the morning of **26 September 1943** the Greek destroyer [*Vasilissa Olga* (Βασίλισσα Όλγα)](https://hellenicnavy.gr/en/historical-paintings/destroyer-vasilissa-olga/) and the British destroyer HMS *Intrepid* came into Lakki Bay from a night on patrol.
+---
 
-German aircraft sank the *Olga* that morning. The [Admiralty war diary](https://www.naval-history.net/xDKWD-Levant1943d.htm) needs two dates for the loss of the *Intrepid*. Hit twice on the 26th, she capsized at two in the morning on the 27th.
+## Two stages of work in this repository
 
-The air raids went on for weeks. On **12 November** the Germans came ashore and dropped parachutists in **Operation Taifun**. On **16 November** the garrison surrendered. Men of the [Royal Irish Fusiliers](https://www.nam.ac.uk/explore/royal-irish-fusiliers-princess-victorias) were among those taken prisoner. The [RAF campaign history](https://www.raf.mod.uk/what-we-do/our-history/air-historical-branch/second-world-war-campaign-narratives/raf-in-maritime-war-vol-vii-part-i-mediterranean-reconquest-and-the-submarine-war-may-1943-may-1944/#page=267) gives the sequence of events. The [British parliamentary account](https://hansard.parliament.uk/Commons/1943-11-24/debates/52544737-5e32-4661-9166-8fca9846b865/CommonsChamber) gives some idea of what it was like to have to explain them eight days later.
+1. **The published study (v1.0 – v1.1):** The live GitHub Pages site (`docs/`), the two-minute film *Mercato di Portolago* with its original score *Arc of Light*, the 28-plate Building Atlas (`blender/Portolago_Atlas.blend`), the 38-site island model (`Leros.blend`), and open map layers (`data/island/`).
+2. **The full 1938 reconstruction (in progress):** Nineteen buildings set in one measured town (`pipeline/vision/`), an open archival catalogue and dossiers (`research/`), a rewritten trilingual study (`film/site/`), and two films — **the main film in five acts** (from the marsh to a future that might still happen) and **the raid with the Battle of Leros round it**.
 
-In Lakki there is a story that the first German bomb stopped the market clock. Reconstructing the tower obliges us to take a view about where to put the hands. The [account of the battle](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) considers the evidence for the story. It also takes you to the [Merikia Tunnel War Museum](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/merikia-tunnel), housed in a tunnel dug by the Italian military.
+Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the revised school place and sea wall before it are built in the working town and under blind review, with a half-metre limit in the centre), and **seven building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, the Customs House, the Casa del Balilla, and the Church of San Francesco.
 
-## After the war
+---
 
-Under the [1947 Treaty of Paris](https://foundation.parliament.gr/en/diplomatic-front-1946-1947) Italy ceded the Dodecanese to Greece. The ceremony of union took place in 1948. Portolago became Lakki. Elsewhere on Leros, part of the military establishment became a psychiatric hospital. Other buildings held prisoners. The Royal College of Art’s [*Islands of Exile*](https://researchonline.rca.ac.uk/3578/) tells the story of those years.
+## How the work is held to account
 
-## The houses of Portolago
+Every wall, roofline, and historical claim answers to [`AGENTS.md`](AGENTS.md) and [`pipeline/vision/standards/`](pipeline/vision/standards/README.md):
 
-One of the incidental pleasures of a promotion in the Italian navy must have been the chance of getting rid of the people upstairs. On Viale Impero the non-commissioned officers lived four families to a block. On Viale del Re an officer shared his villa with just one other household, both on the ground floor.
+- **Two independent witnesses ([`verified.md`](pipeline/vision/standards/verified.md)):** Nothing settles a fact or a measurement until a second, unrelated source confirms it, read blind by somebody who did not know the answer. Three readers of one photograph are one witness.
+- **From the ground up ([`layers.md`](pipeline/vision/standards/layers.md)):** Frame, land, water's edge, streets, places, shells, and only then rooms and dressing. Every building's shell is tested by laying the bare model directly over a real photograph of its time from the photographer's own standpoint, with control points held back.
+- **Every claim graded:** `A` (photographed), `B` (measured), `C` (drawn), `D` (inferred), or `E` (imagined), with built, altered, lost, and never-built structures kept strictly apart. Where a source cannot be found, we say "not known".
+- **Plain craft and strict privacy:** Nothing from an image generator enters finished work. Private photographs, personal names, local computer paths, and the full working photographic library stay outside Git; only selected, credited reproductions listed in [`film/site/archive/list.csv`](film/site/archive/list.csv) are kept in the site archive.
 
-[![A Type 3 apartment block with a pair of outside staircases and balconies curving round its windows.](docs/plate-06.jpg)](https://confrantzeskos.github.io/Portolago-Leros/buildings.html#nco)
+---
 
-The [building atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) follows all four officers’ villas and six apartment blocks on the INCIS plans, then the five workers’ houses by the bay. Nine more studies take in the market, cinema and hotel, school, church, naval hospital, sailors’ barracks, civic offices, customs house and Regina barracks. Four further studies, including the lost Villa Apostolidi, sit apart from the street plan.
+## Repository map
 
-You can [look up any of 329 modern footprints](https://confrantzeskos.github.io/Portolago-Leros/buildings.html#atlas). Twenty-seven of them correspond approximately to the 24 sites we have modelled. The remaining 302 carry no historical identification here. The [notes on the drawings](data/atlas/) record where we had an elevation to work from and where we had to imagine the far side of a building.
-
-## Leros in photographs and plans
-
-The easiest way to lose a building is to change its name. The surest way to acquire an extra one is to mistake a drawing for a photograph. At Lepida, across the water from Lakki, the command building the architect first proposed and the one the navy actually got make an instructive [pair](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#lepida).
-
-[![The former headquarters of the Rossetti seaplane station, with a double staircase and a balcony above the front door.](docs/study-F2.jpg)](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#view-F2)
-
-The [photographic map](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#survey) brings together 57 observations of 24 subjects, including street panoramas, visitors’ albums, plans and aerial photographs. Four search areas mark buildings that disappeared. Compare the [fifteen housing sites](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#housing) with the 1997 plan, then try the [eight studies from photographs](https://confrantzeskos.github.io/Portolago-Leros/drawings.html#field). They range from the acoustic mirror on Monte Patella and the tunnel museum at Merikia to a strip of terrazzo about the width of a shoe.
-
-## Leros in one model
-
-The roof of the port warehouse at Gonia stops about forty-six metres short of the back wall. A map drawn from the air stops with it. The government survey of 2021 gives all four corners, and the [island model](https://confrantzeskos.github.io/Portolago-Leros/island.html) uses them.
-
-[![The Gonia waterfront at the west end of Lakki, with the open trusses of the port warehouse behind its roofed front.](docs/leros-gonia.jpg)](https://confrantzeskos.github.io/Portolago-Leros/island.html?place=25#explore)
-
-The scene sets 38 sites on the terrain of Leros, from the flats at Lakki to the ten columns of the kindergarten at Agia Marina. The [register](docs/island.geojson) lists 46 places. Two rest on surveyed corners, 19 on a matched building and 16 on an estimated position. The rest are disputed, lost or given for context.
-
-## Choosing a model
-
-For the shape of the harbour and the lie of the streets, start with the town tour and its [15 camera stops](blender/). For the market, use the separate, more detailed model. For the housing and public buildings, open the [new atlas](blender/Portolago_Atlas.blend). The [companion studies](data/atlas/drawings.md) follow projects, demolished buildings and later alterations. You can check the [21 readings from the plan](data/market/dimensions.csv), look up a photograph in the [searchable bibliography](https://confrantzeskos.github.io/Portolago-Leros/sources.html), or open the [geographic data for Leros](data/island/). If you have a better date for a shopfront, or a name to go above a door, please let us know through [GitHub Issues](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
-
-## Download the Blender models, film and score
-
-| Download | What you can do |
+| Folder | What lives there |
 | --- | --- |
-| [Island model · 152 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend) | Visit 38 sites on the terrain of Leros, each with its own camera. [Find a place on the map](https://confrantzeskos.github.io/Portolago-Leros/island.html). |
-| [Building atlas · 51 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Atlas.blend) | Explore 28 editable studies with one camera per plate. [Rebuild the atlas](pipeline/atlas/). |
-| [Drawing studies · 0.7 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Drawings.blend) | Compare seven models in nine views, including unbuilt work at Lepida and the lost Casa del Balilla. |
-| [Lost sites · 48 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Lost_Sites.blend) | Examine three possible placements and the search area for the tobacco warehouse. [Check the fit](data/atlas/alignment.json). |
-| [Island details · 2.8 MB](https://raw.githubusercontent.com/ConFrantzeskos/Portolago-Leros/main/blender/Portolago_Field.blend) | Follow eight views from the Agia Marina customs house to the school at Lakki and the patterns in a floor. [See the evidence](data/atlas/field.md). |
-| [Market model · 16 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Market.blend) | Edit the architecture or compare a detail from one of 14 study cameras. |
-| [Animated market · 139 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) | Play all 3,600 frames at 30 fps in Blender with the original music packed into the scene. |
-| [Lakki town study · 97 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) | Explore the harbour, school, church, cinema and streets on a nine-minute draft tour. [15 stops and coordinates](blender/). |
-| [Finished film · 288 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.mp4) | View *Mercato di Portolago* at 1920 × 1080 with ten chapters. |
-| [Arc of Light · 35 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Arc_of_Light.wav) | Listen to the original 48 kHz, 24-bit stereo score. |
+| [`pipeline/vision/`](pipeline/vision/README.md) | The 1938 town and building scripts in Blender 4.5 LTS, the standards, and `canon/` (`frame`, `land`, `edge`, `streets`, `places`, `shells`, `board.md`) |
+| [`pipeline/engine/`](pipeline/engine/README.md) | Supporting Python tools for photogrammetry, mesh checks, linked/USD scenes, GIS export, GPU locking, and agent coordination |
+| [`research/`](research/README.md) | The shared archival catalogue (one CSV per desk), mission dossiers, search log, and local search index |
+| [`film/site/`](film/site/README.md) | The new trilingual study, captions, review briefs, blind surveys, and evidence notes |
+| [`docs/`](docs/) | The published v1.1 GitHub Pages site (English, Greek, Italian, and Three.js island viewer) |
+| [`data/`](data/) | Open geographic layers (OpenStreetMap, Microsoft footprints, Copernicus DEM) and v1.0/v1.1 historical datasets |
+| [`blender/`](blender/README.md) | Published editable Blender 4.5 LTS scenes (`Market`, `Atlas`, `Drawings`, `Lost_Sites`, `Field`) |
+| [`pipeline/atlas/`](pipeline/atlas/) & [`pipeline/metal/`](pipeline/metal/) | v1.0/v1.1 Building Atlas scripts, local UTM grid (`grid.py`), and macOS Metal renderer |
+| [`scripts/`](scripts/) & [`tests/`](tests/) | Offline integrity, privacy, media, atlas, and site checks, plus planted-fault tests (`pytest`) |
 
-The scenes were checked in **Blender 4.5 LTS**. The town study has simplified materials and an earlier version of the market. Use the separate market model for architectural detail. The film uses a [custom Metal renderer](pipeline/metal/), so Blender previews have different lighting and shading.
+---
 
-## Reading the drawings and maps
+## Quick start
 
-[Plan measurements and historical sources](data/market/) include a transcription of the 1934 drawing. One faint inscription appears to read ‘14.30’. The question mark in the table and the empty cell alongside it are deliberate. The model brings together features from several periods, so please give a date for any detail you can identify.
-
-[The Leros layers](data/island/) include the present-day shoreline, 1,013 road and path segments, 7,142 machine-detected building footprints and a Copernicus surface elevation grid. Open the three GeoJSON files and the GeoTIFF together in QGIS. Check building outlines and heights against local evidence before relying on them for measurements.
-
-## Cite the study
-
-The [bibliography](docs/bibliography.csv) lists 130 entries, including individual drawings, testimony, military records and conservation studies. Cite the original source when using its evidence. For the reconstruction, include the model name and release or commit alongside the [project citation](CITATION.cff).
-
-## Work locally
+Until the 1938 reconstruction is integrated into `main`, clone an active working branch (`claude/eloquent-lamport-3ip2o5` or `antigravity/evidence`) to get the `Makefile`, `pyproject.toml`, `pipeline/engine/`, and `tests/`:
 
 ```sh
-git clone https://github.com/ConFrantzeskos/Portolago-Leros.git
+git clone --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git
 cd Portolago-Leros
+
+# Check tables, canon files, catalogue, paths, and media rules (Python 3.11+ stdlib only)
+make check
+
+# Optional local git pre-push check
+make hook
+
+# Install analysis, photogrammetry, GIS, mesh-audit, and test dependencies
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -e ".[analysis,dev]"
+make canon BPY_PYTHON=.venv/bin/python
+make test BPY_PYTHON=.venv/bin/python
+
+# Headless Blender 4.5.18 LTS (requires Python 3.11 + NumPy 1.26.4 ABI)
+uv venv --python 3.11 .venv-bpy
+uv pip install --python .venv-bpy/bin/python -e ".[vision-bpy,dev]"
+```
+
+Common shortcuts:
+
+```sh
+make index                                # Build local SQLite search index over the research library
+python3 research/index.py query "town hall" --kind photograph
+make gpkg BPY_PYTHON=.venv/bin/python     # Export canon ground layers and cameras to QGIS GeoPackage & GeoJSON
+make board                                # Write a compact status snapshot to work/board.json
+```
+
+To verify the published v1.0/v1.1 site and atlas or fetch the larger release `.blend` and film files:
+
+```sh
 python3 scripts/check.py
 python3 scripts/check_site.py
 python3 scripts/check_atlas.py
 python3 scripts/check_history.py
 python3 scripts/check_island.py
-python3 pipeline/atlas/photographs.py --check
+python3 scripts/download.py island    # or: animation, town, film, score, all
 ```
 
-The clone includes [the atlas and all three companion scenes](blender/), [Market.blend](blender/Market.blend), the [720p film](film/Mercato_di_Portolago_720p.mp4), data and source code. The following optional command downloads the two larger Blender files and checks their [SHA-256 digests](SHA256SUMS).
+---
 
-```sh
-python3 scripts/download.py animation town
-```
+## Published downloads (v1.0 – v1.1)
 
-You can also request `island`, `film`, `score` or `all`. The downloader uses the Python standard library and preserves existing files. See [editing the animation and score](pipeline/) and [rendering on macOS](pipeline/metal/) for the next steps.
+| Download | Description |
+| --- | --- |
+| [Island model (`Leros.blend`) · 152 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend) | 38 sites on Leros terrain, each with its own camera ([interactive map](https://confrantzeskos.github.io/Portolago-Leros/island.html)). |
+| [Building atlas (`Portolago_Atlas.blend`) · 51 MB](blender/Portolago_Atlas.blend) | 28 editable architectural studies, one camera per plate ([rebuild](pipeline/atlas/)). |
+| [Drawing studies (`Portolago_Drawings.blend`) · 0.7 MB](blender/Portolago_Drawings.blend) | Seven studies including unbuilt Lepida designs and the lost Casa del Balilla. |
+| [Lost sites (`Portolago_Lost_Sites.blend`) · 48 MB](blender/Portolago_Lost_Sites.blend) | Trial placements for Villa Apostolidi, the bombed Town Hall wing, Casa del Balilla, and T.E.M.I. |
+| [Island details (`Portolago_Field.blend`) · 2.8 MB](blender/Portolago_Field.blend) | Eight photographic field studies from Agia Marina customs house to Patella acoustic mirror. |
+| [Market model (`Market.blend`) · 16 MB](blender/Market.blend) | Standalone architectural model of *Mercato di Portolago* with 14 study cameras. |
+| [Animated market (`Mercato_di_Portolago.blend`) · 139 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) | Full animation at 30 fps in Blender 4.5 LTS with packed soundtrack. |
+| [Lakki town study (`Lakki_Town.blend`) · 97 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) | Earlier nine-minute harbour and street tour ([15 camera stops](blender/)). |
+| [Finished film (`Mercato_di_Portolago.mp4`) · 288 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.mp4) | *Mercato di Portolago* in 1920 × 1080 ([720p copy in repo](film/Mercato_di_Portolago_720p.mp4)). |
+| [*Arc of Light* (`Arc_of_Light.wav`) · 35 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Arc_of_Light.wav) | Original 48 kHz, 24-bit stereo score ([synthesis script](pipeline/score.py)). |
 
-## Contribute
+---
 
-[Open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose) with a dated observation, a page reference or a correction. Greek, Italian and English sources are welcome. For model edits, data changes and code, follow the [contribution guide](CONTRIBUTING.md) and submit a pull request.
+## Cite, contribute, and reuse
 
-## Reuse and credits
-
-[MIT for original code and CC BY-SA 4.0 for original creative work and research data](LICENSE.md). Geographic sources retain their [individual terms](data/island/README.md#sources-and-terms), including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Microsoft and Copernicus. See [credits and provenance](CREDITS.md) before redistributing the files.
+- **Cite:** Cite original primary sources directly from [`research/catalogue/`](research/README.md) (exportable via `python3 research/catalogue.py csl`) or [`docs/bibliography.csv`](docs/bibliography.csv). For the reconstruction itself, cite the release or commit with [`CITATION.cff`](CITATION.cff).
+- **Contribute:** One dated photograph, a Greek or Italian place name, or an archive shelf mark can settle an open question — see [`CONTRIBUTING.md`](CONTRIBUTING.md) or [open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
+- **Licences and credits:** Original code is [MIT](LICENSES/MIT.txt); original models, films, prose, and research data are [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) ([`LICENSE.md`](LICENSE.md)). Third-party map layers (OpenStreetMap ODbL, Microsoft CDLA 2.0, Copernicus WorldDEM-30) and archival reference prints in `film/site/archive/` keep their own terms — see [`CREDITS.md`](CREDITS.md).
