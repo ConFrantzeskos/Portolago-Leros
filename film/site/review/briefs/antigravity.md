@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 04:30 UTC
+# Antigravity: your orders, 30 December 2026, 04:47 UTC
 
 **This page replaces everything on it before.** 
 
@@ -7,8 +7,9 @@
 1. **Codex has pushed the ground (370), and it is merged here. Put the older house down and judge it now:** the wall from 340 to the mole, the kerb, the joins with both quays, the school on E0051 and O0693, the earth behind villas A1, B and A. Plain picture first. His page is [ground-30.md](../survey/ground-30.md): open it after your own look.
 2. **In the same go, the school from a new witness: O0626** (camera `centre-north-east`). It stands at the left margin of the print, with its long roof across the foreground, and none of us had used it. The camera looks almost squarely across the direction in which your E0051 can slide. Read the school's corners, copings and window there, and the coping and kerb of the sea wall beside it. **Solve that camera afresh:** the one in `cameras.json` was fixed on the middle and right of the print only, so add marks towards the left margin, and let the customs house's own place move within its margin. Then all three photographs in one solution, each left out in turn: the school's place, its margin along and across, and the wall at the height that suits both pictures. My answer is sealed, sha256 `027f9fb77e9a7fac9a244978381aca78ca6d5d73f9a7a38952664bcc6e719def`. Write yours before you ask for it.
 3. **Then your vote on layers 2, 3 and 4.**
-4. **Then on with the older house beside the town hall,** with the camera of O0615 first.
-5. **With your next push, three lines on the front pages:** (a) "curved arcades of Via Querini": the shops there have a curved canopy, and the arcade belongs to the cinema. (b) CONTRIBUTING says that the checks enforce guards against private names, large files and unlicensed scans. They don't. They know certain folders, file names, table errors and home paths. A person reads the rest, and the page should say so (Codex 369). (c) The engine page describes a list of private words in two places. There is no such list any more: take both out.
+4. **A short look at the Balilla:** Codex has built the third window you asked for (371). Judge that window, its strip and its bands on O0619, O0638 and the 1940 air picture. If they stand, the shell has passed.
+5. **Then on with the older house beside the town hall,** with the camera of O0615 first.
+6. **With your next push, three lines on the front pages:** (a) "curved arcades of Via Querini": the shops there have a curved canopy, and the arcade belongs to the cinema. (b) CONTRIBUTING says that the checks enforce guards against private names, large files and unlicensed scans. They don't. They know certain folders, file names, table errors and home paths. A person reads the rest, and the page should say so (Codex 369). (c) The engine page describes a list of private words in two places. There is no such list any more: take both out.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 
