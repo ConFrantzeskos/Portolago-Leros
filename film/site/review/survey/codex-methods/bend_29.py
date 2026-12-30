@@ -117,7 +117,7 @@ def edges(c, z=.8, posts=False, shift=0):
     return line('coping'), line('kerb')
 
 
-def measure(out, cameras):
+def measure(out, cameras, approach=False):
     # Only now use the wall, as ruler. Right of increasing station points out to sea.
     wall = LineString(canon.line(canon.layer('edge')['lines']['town_wall']))
     nominal = cameras['near']
@@ -126,7 +126,8 @@ def measure(out, cameras):
                   high=edges(nominal, 1.10), pick_minus=edges(nominal, shift=-1),
                   pick_plus=edges(nominal, shift=1))
     rows, stress = [], []
-    for s in sorted([*range(435, 501, 5), wall.project(Point(2866, -3976))]):
+    stations = sorted([*range(435, 501, 5), wall.project(Point(2866, -3976))])
+    for s in (range(405, 431, 5) if approach else stations):
         q = np.array(wall.interpolate(s).coords[0])
         n = (np.array(wall.interpolate(s+.1).coords[0])-q)[::-1]*[1, -1]
         n /= np.linalg.norm(n)
@@ -149,8 +150,9 @@ def measure(out, cameras):
                          photo_x=pixel[0], photo_y=pixel[1], outward=d, width=width,
                          reader2_out=result['reader2'][0], reader2_width=result['reader2'][1],
                          out_z050=result['low'][0], out_z110=result['high'][0]))
-    save(out / 'bend-29.csv', rows)
-    save(out / 'bend-trials-29.csv', stress)
+    prefix = 'approach' if approach else 'bend'
+    save(out / f'{prefix}-29.csv', rows)
+    save(out / f'{prefix}-trials-29.csv', stress)
 
 
 if __name__ == '__main__':
@@ -158,6 +160,7 @@ if __name__ == '__main__':
     folder.mkdir(exist_ok=True, parents=True)
     fitted = calibrate(folder)
     measure(folder, fitted)
+    measure(folder, fitted, approach=True)
     if len(sys.argv) > 2:
         photo = Path(sys.argv[2]).resolve()
         if hashlib.sha256(photo.read_bytes()).hexdigest() != HASH:

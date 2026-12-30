@@ -21,14 +21,11 @@ ginnasio (U1), secondary school, attributed to Bernabiti, 1938, never built.
 * The rear front also gives the arched door and the barred porthole of the lavatories, the lights beside the garden door, the pergola's rafters and the hood.
 * Colours, joinery and floors follow the elementary school of 1934, which is Petracco's (inferred). The position is not claimed: no source gives a site.
 
-balilla (D3), Casa del Balilla, Bernabiti, 1933. Pulled down after 1947.
-* The perspective "La Casa del Balilla a Lero (Egeo)", p. 232, governs: three stilted arches with spouts between them, a rounded
-  room beside them, a tall hall with a glazed corner, the mast and the words OPERA NAZIONALE BALILLA E.F. XI.
-* The drawing shows a fascio in two-coloured terrazzo on the corner. Here it is a plain banded shaft with no axe.
-* The aerial of about 1938 shows its back. Solved with the survey camera it gives a hall 17.2 by 9.0 m and about 9.3 m high, with
-  the vault of one arch, 2.9 m wide, running past its north end, a round-ended room 5 m deep, a lower part and a two-bay loggia
-  with a terrace behind (all to about 0.4 m). The hall is longer against its arches than the drawing makes it.
-* Porch depth, doors, colours and rooms are inferred.
+balilla (D3), Casa del Balilla, Bernabiti, 1933. Lost after the war.
+* The built house in W0145, AIAL 18, fig. 202, G0112/13, the air photograph and the views from the hill.
+  See film/site/review/survey/balilla-openings-29.md for the contrary readings and the local sheet in metres.
+* The two-colour graniglia is described on p. 232. The drawing's inscription cannot be read on the house.
+* The site stays fixed. Depth of porch, hidden thresholds, finishes, rooms and fittings are inferred.
 
 airmen (U2), Di Fausto, 1923, never built: "Palazzina del Comando" and "Casa Ufficiali", p. 229.
 * The two facades at 1:50 and the plans at 1:100 govern. The facades are read against the bay widths (inferred to 10 cm).
@@ -888,19 +885,6 @@ def ginnasio_rooms(group, rooms, level, ceiling):
 
 # Casa del Balilla ---------------------------------------------------------------------
 
-GLYPHS = {
-    "O": [[(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]], "P": [[(0, 0), (0, 1), (1, 1), (1, 0.45), (0, 0.45)]], "E": [[(1, 0), (0, 0), (0, 1), (1, 1)], [(0, 0.5), (0.8, 0.5)]],
-    "R": [[(0, 0), (0, 1), (1, 1), (1, 0.5), (0, 0.5)], [(0.35, 0.5), (1, 0)]], "A": [[(0, 0), (0, 0.55), (0.5, 1), (1, 0.55), (1, 0)], [(0, 0.38), (1, 0.38)]],
-    "N": [[(0, 0), (0, 1), (1, 0), (1, 1)]], "Z": [[(0, 1), (1, 1), (0, 0), (1, 0)]], "I": [[(0.5, 0), (0.5, 1)]], "L": [[(0, 1), (0, 0), (1, 0)]],
-    "B": [[(0, 0), (0, 1), (0.85, 1), (0.85, 0.54), (0, 0.54)], [(0.85, 0.54), (1, 0.5), (1, 0), (0, 0)]], "F": [[(0, 0), (0, 1), (1, 1)], [(0, 0.5), (0.8, 0.5)]], "X": [[(0, 0), (1, 1)], [(0, 1), (1, 0)]],
-    ".": [[(0.42, 0.04), (0.58, 0.04)]]}
-
-
-def letter(b, path, c, s, z, w, h, mat="letters", thick=0.034):
-    shape = unary_union([LineString([(s + p * w, z + q * h) for p, q in line]).buffer(thick / 2, cap_style=3, join_style=2) for line in GLYPHS[c]])
-    flat(b, path, shape, 0.045, -0.005, mat)
-
-
 def balilla_palette():
     return dict(
         wall=M.plaster("Balilla white", "ece2cd"), inside=M.plaster("Balilla interior", "efe9dc", grain=0.5, dust=0), ochre=M.plaster("Balilla cream", "eadcba", dust=0.25),
@@ -919,50 +903,45 @@ def balilla():
     mats = balilla_palette()
     make = lambda name, bevel=0.0: Body("Lost • Balilla " + name, group, bevel)
     walls, trims, wood, panes, iron, floors, inner = make("walls", 0.012), make("dressings", 0.006), make("joinery", 0.003), make("glazing"), make("ironwork"), make("floors and roofs"), make("rooms", 0.005)
-    # Measured on the aerial of about 1938, to some 0.4 m: hall 17.2 by 9.0 and 9.3 high, low part behind it, loggia with a
-    # terrace on top, the vault of the first arch and the round room. The front follows the perspective of 1933.
-    P, H, LOW, REAR_, TER = 0.85, 9.30, 6.20, 6.20, 4.25    # plinth, hall, round room, rear, terrace
-    F, V, E0, E1 = -3.50, -1.40, 7.55, 13.25                # porch front, hall front, hall back, rear front
-    X0, X1, X2, X3, XR, XL = -0.50, 8.10, 3.10, 20.35, 9.00, -2.40
-    R, CX, CY, B = 2.60, -2.55, -0.90, 1.70                  # round end of the low room, and its back wall
+    # Solve the hall from the three roof views before placing the arches. Keep the first vault flush at X2.
+    P, H, LOW, REAR_, TER = 1.45, 8.90, 5.73, 5.21, 4.21
+    F, V, E0, E1 = -3.566, -1.13, 7.58, 12.69
+    X0, pitch, X3, XR = 1.54, 3.25, 20.86, 10.14
+    X1, X2 = X0 + 3 * pitch, X0 + pitch
+    R, CX = 2.48, -0.72
+    CY, B = F + R, F + 2 * R
     D, T = V - F, 0.42
 
-    def glazed(path, s, z, w, h, leaves, rows, bars=2, d=-0.16, blind=None, sill=True, mat=None):
+    def glazed(path, s, z, w, h, leaves, rows, bars=2, d=-0.16, sill=True):
         casement(wood, panes, path, s, z, w, h, leaves, rows, d, bars=bars, muntin=0.03)
         if sill:
             ledge(trims, path, s - w / 2 - 0.10, s + w / 2 + 0.10, z - 0.11, 0.12, 0.12, "kerb", into=0.14)
 
-    # The round-ended room beside the arches.
+    # Two separate cuts on the curve. Both short bands stop before the end of the coping.
     low = Path(("line", (X0, B), (CX, B)), ("arc", (CX, CY), R, 90, 270), ("line", (CX, F), (X0, F)))
-    turn = lambda deg: low.at[1] + radians(deg - 90) * R
-    bend, wide, north = turn(222), radians(62) * R, turn(142)
-    terrace_door = on(low, -1.45, B)
-    walls.wall(low, T, 0, LOW - 0.12, [rect(bend, 1.95, wide, 2.70), rect(north, 1.95, 1.30, 2.70), rect(terrace_door, TER, 1.10, 1.45)], back="inside", reveal="ochre")
-    glazed(low, bend, 1.95, wide, 2.70, 5, 6, 2)
-    glazed(low, north, 1.95, 1.30, 2.70, 2, 6)
-    casement(wood, panes, low, terrace_door, TER, 1.10, 1.45, 2, 3, -0.16, mat="door")
-    coping(trims, low, T, LOW - 0.12, "trim")
+    start = low.at[1]
+    north, bend, wide = start + 4.18, start + 6.67, 1.40
+    lights = [(north, 1.26), (bend, wide)]
+    # The street falls away by 0.20 m under the curve in the assembled town. Carry the masonry below it.
+    walls.wall(low, T, -0.30, LOW - 0.14, [rect(s, 2.40, w, 2.05) for s, w in lights], back="inside", reveal="ochre")
+    for s, w in lights:
+        glazed(low, s, 2.40, w, 2.05, 2, 4, sill=False)
+    for z in (2.29, 4.83):
+        ledge(trims, low, start + 2.84, low.at[2] + 0.34, z, 0.12, 0.11, "kerb", into=0.14)
+    for m in (3.17, 5.38, 7.91):
+        trims.block(low, start + m - 0.17, start + m + 0.17, 2.40, 4.83, 0.055, -0.01, "wall")
+    coping(trims, low, T, LOW - 0.14, "trim")
 
-    # The tall hall, blind but for its glazed corner and a tall door to the terrace.
+    # Hall. G0113 shows a solid band between the two south lights, and B and I show an upper light to the north.
     hall = Path.poly([(X2, V), (X3, V), (X3, E0), (X2, E0)], closed=True)
-    c = on(hall, X3, V)
-    f1, f2, tall = c - 1.24, c + 1.62, 7.30
-    doors = [on(hall, x, V) for x in (X0 + 8.6 / 2 + 0.35, X0 + 8.6 * 5 / 6)]
-    out = on(hall, 5.25, E0)
-    holes = [rect(f1, P, 1.06, tall), rect(f2, P, 1.62, tall), rect(out, TER, 1.40, 3.95)] + [arch(s, P, 1.05, 2.2) for s in doors]
+    doors = [on(hall, x, V) for x in (6.63, 9.65)]
+    front_light, south = on(hall, 18.32, V), on(hall, X3, V + 1.62)
+    windows = [(front_light, P, 1.46, 7.98 - P, 12), (south, P, 1.48, 2.25, 4), (south, 5.66, 1.48, 2.32, 4),
+               (on(hall, 6.71, E0), TER, 1.60, 7.90 - TER, 7), (on(hall, X2, 5.54), TER, 1.46, 7.96 - TER, 7)]
+    holes = [rect(s, z, w, h) for s, z, w, h, _ in windows] + [arch(s, P, 1.05, 2.27) for s in doors]
     walls.wall(hall, T, 0, H - 0.14, holes, back="inside", reveal="ochre")
-    for s, w, n in ((f1, 1.06, 2), (f2, 1.62, 2)):
-        glazed(hall, s, P, w, tall, n, 14, 2, sill=False)
-    # A sunk frame in two steps round each tall light, open towards the corner shaft.
-    for s, w, side in ((f1, 1.06, -1), (f2, 1.62, 1)):
-        far = lambda k: s + side * (w / 2 + k)
-        near = c + side * 0.30
-        light = rect(s, P - 1, w, tall + 1)
-        one = box(min(near, far(0.34)), P, max(near, far(0.34)), P + tall + 0.30)
-        two = box(min(near, far(0.92)), P, max(near, far(0.92)), P + tall + 0.62)
-        flat(trims, hall, one.difference(light), 0.05, -0.01, "wall")
-        flat(trims, hall, two.difference(one.buffer(0.001, join_style=2)).difference(light), 0.12, -0.01, "ochre")
-    glazed(hall, out, TER, 1.40, 3.95, 2, 7, 2, sill=False)
+    for s, z, w, h, rows in windows:
+        glazed(hall, s, z, w, h, 2, rows, sill=z > TER)
     coping(trims, hall, T, H - 0.14, "trim", out=0.06)
     # The plinth runs round the front and the south side.
     porch_cut = box(-1, -1, on(hall, X1 + 0.02, V), 9)
@@ -970,76 +949,99 @@ def balilla():
         flat(trims, path, box(0, 0, path.length, P - 0.05).difference(cut), 0.05, -0.01, "plinth")
         flat(trims, path, box(0, P - 0.0499, path.length, P).difference(cut), 0.075, -0.01, "kerb")
 
-    # The corner shaft: two colours of terrazzo in bands, plain, and the mast above it.
-    x, y = X3 + 0.02, V - 0.02
-    step = (H - 0.45 - P) / 12
-    for k in range(12):
-        z0 = P + 0.02 + k * step
-        iron.turned(x, y, [(0, z0), (0.235, z0), (0.235, z0 + step - 0.12), (0, z0 + step - 0.12)], "pale" if k % 2 else "dark", 40)
-        iron.turned(x, y, [(0, z0 + step - 0.12), (0.265, z0 + step - 0.12), (0.265, z0 + step), (0, z0 + step)], "kerb", 40)
-    z0 = H - 0.43
-    iron.turned(x, y, [(0, z0), (0.23, z0), (0.23, z0 + 0.50), (0.17, z0 + 0.60), (0.09, z0 + 0.67), (0.06, z0 + 0.68), (0.045, z0 + 5.6), (0, z0 + 5.6)], "mast", 28)
-    iron.turned(x, y, [(0, z0 + 5.6), (0.07, z0 + 5.66), (0.07, z0 + 5.71), (0, z0 + 5.76)], "brass", 18)
-    iron.tube([(x - 0.08, y - 0.02, z0 + 0.75), (x - 0.05, y - 0.02, z0 + 5.5)], 0.005, "zinc", 5)
+    # Only the patch survives in both street photographs. No reading of its lettering.
+    flat(trims, hall, rect(on(hall, 16.13, V), 6.55, 1.25, 1.93), 0.035, -0.01, "trim")
+    # Narrow corner strip. Three brackets hold a separate mast clear of the coping.
+    trims.cube(X3 - 0.38, V - 0.045, P + 0.01, X3 + 0.045, V + 0.03, H - 0.14, "dark")
+    trims.cube(X3 - 0.01, V + 0.029, P + 0.01, X3 + 0.045, V + 0.17, H - 0.14, "pale")
+    x, y = X3 + 0.09, V - 0.25
+    iron.tube([(x, y, 7.20), (x, y, 12.18)], 0.035, "mast", 12)
+    for z in (7.31, 7.67, 8.03):
+        iron.tube([(X3 - 0.16, V - 0.04, z), (x, y, z)], 0.044, "iron", 10)
+        iron.turned(x, y, [(0, z - 0.04), (0.07, z - 0.04), (0.07, z + 0.04), (0, z + 0.04)], "iron", 16)
 
-    # The low part behind the hall, on a cellar.
-    UP = 1.50
-    tail = Path.poly([(X3, E0), (X3, E1), (XR, E1), (XR, E0)])
+    # Rear wing. The wide dark cut on the aerial includes both open leaves.
+    UP = 1.26
+    # Stop the triangles of the nine cuts short of the two mitres. Otherwise the inner faces fold at the sill.
+    tail = Path.poly([(X3, E0), (X3, E1), (X3 - 0.70, E1), (XR + 0.62, E1), (XR, E1), (XR, E0)])
     rear = lambda x: on(tail, x, E1)
-    holes = [rect(rear(18.65), 2.45, 2.40, 1.80), rect(rear(15.05), UP, 0.95, 2.55)]
-    holes += [rect(rear(x), 3.45, 0.50, 0.60) for x in (12.95, 11.60, 10.25)] + [rect(rear(x), 0.40, 0.62, 0.62) for x in (17.9, 12.6, 11.4, 10.1)]
-    walls.wall(tail, T, 0, REAR_ - 0.14, holes, back="inside", reveal="ochre")
-    glazed(tail, rear(18.65), 2.45, 2.40, 1.80, 3, 4, 2)
-    casement(wood, panes, tail, rear(15.05), UP, 0.95, 2.55, 2, 5, -0.16, mat="door")
-    for x in (12.95, 11.60, 10.25):
-        glazed(tail, rear(x), 3.45, 0.50, 0.60, 1, 2, 1, sill=False)
-    for x in (17.9, 12.6, 11.4, 10.1):
-        for k in range(5):
-            q = rear(x) - 0.24 + 0.12 * k
-            iron.tube([tail.map(q, 0.40, -0.10), tail.map(q, 1.02, -0.10)], 0.009, "iron", 6)
+    small = (13.79, 12.50, 11.21)
+    lower = [(19.04, 0.90)] + [(x, 0.62) for x in small]
+    holes = [rect(rear(19.04), 2.01, 1.16, 1.75), rect(rear(15.76), UP, 1.00, 2.47)]
+    holes += [rect(rear(x), 2.88, 0.60, 0.85) for x in small] + [rect(rear(x), 0.12, w, 0.82) for x, w in lower]
+    walls.wall(tail, T, -0.10, REAR_ - 0.14, holes, back="inside", reveal="ochre")
+    glazed(tail, rear(19.04), 2.01, 1.16, 1.75, 2, 4, 1)
+    for sign in (-1, 1):
+        edge = 19.04 + sign * 0.59
+        leaf = Path.poly([(edge, E1 + 0.025), (edge + sign * 0.46, E1 + 0.345)])
+        wood.block(leaf, 0, leaf.length, 2.03, 3.74, 0.023, -0.023, "joinery")
+        for z in (2.20, 3.57):
+            iron.tube([(edge, E1 - 0.01, z), (edge, E1 + 0.04, z)], 0.023, "iron", 8)
+    casement(wood, panes, tail, rear(15.76), UP, 1.00, 2.47, 2, 5, -0.16, mat="door")
+    for x in small:
+        glazed(tail, rear(x), 2.88, 0.60, 0.85, 1, 2, 1, sill=False)
+    for x, w in lower:
+        if x == small[-1]:      # pale fourth panel, its filling is uncertain
+            flat(inner, tail, rect(rear(x), 0.12, w, 0.82), -0.19, -0.40, "ochre")
+        else:
+            glazed(tail, rear(x), 0.12, w, 0.82, 1, 2, 1, d=-0.23, sill=False)
+        for k in range(-2, 3):
+            q = rear(x) + w * k / 5
+            iron.tube([tail.map(q, 0.12, -0.10), tail.map(q, 0.94, -0.10)], 0.009, "iron", 6)
     coping(trims, tail, T, REAR_ - 0.14, "trim")
     flat(trims, tail, box(on(tail, X3, E0), 0, on(tail, X3, E1), P - 0.05), 0.05, -0.01, "plinth")
     flat(trims, tail, box(on(tail, X3, E0), P - 0.0499, on(tail, X3, E1), P), 0.075, -0.01, "kerb")
-    # A straight flight along the wall, with a solid parapet.
-    for k in range(9):
-        floors.slab(box(15.65 - 0.001 + 0.29 * k, E1, 15.65 + 0.29 * (k + 1), E1 + 1.05), 0, UP - (k + 1) * UP / 10, "kerb")
-    floors.slab(box(14.45, E1, 15.65, E1 + 1.05), 0, UP - 0.01, "kerb")
-    guard = Path.poly([(18.26, E1 + 1.12), (14.38, E1 + 1.12), (14.38, E1 + 0.002)])
-    flat(walls, guard, Polygon([(0, 0), (guard.length, 0), (guard.length, UP + 0.85), (2.61, UP + 0.85), (0, 0.85)]), 0.07, -0.07, "wall", 5)
+    # The stair rises to the right on O0626. Six treads below the landing. No guard above them.
+    def flight(x, y, width, height, n):
+        # One solid flight, with a 20 mm nose on each tread. Adjacent boxes share edges inside the stone.
+        profile = [(0, -0.32)]
+        for k in range(n):
+            z = height * (n - k) / (n + 1)
+            a, b = k * 0.27, (k + 1) * 0.27
+            profile.extend([(a, z), (b + 0.02, z), (b + 0.02, z - 0.04), (b, z - 0.04)])
+        side = Path.poly([(x, y), (x + n * 0.27 + 0.02, y)])
+        floors.panel(side, Polygon(profile + [(n * 0.27, -0.32)]), 0, -width, "kerb", "kerb", "kerb", "kerb")
 
-    # The loggia at the back, two wide bays under the terrace.
-    logg = Path.poly([(XR, E1), (XL, E1), (XL, B)])
-    face = lambda x: on(logg, x, E1)
-    side = on(logg, XL, 11.7)
-    walls.wall(logg, 0.40, 0, TER + 0.22, [rect(face(6.30), 0.90, 4.60, 3.05), rect(face(0.85), 0.90, 4.70, 3.05), rect(side, 0.90, 1.50, 3.05)], back="ochre", reveal="ochre")
-    trims.block(logg, 0.001, logg.length - 0.001, TER + 0.2201, TER + 0.30, 0.05, -0.45, "kerb")
-    trims.block(logg, 0.001, logg.length - 0.001, 0.84, 0.904, 0.05, -0.42, "kerb")
-    walls.wall(Path.poly([(X2 + 0.001, E0), (XL + 0.40, E0)]), 0.24, 0.90, TER - 0.30, [arch(1.35, 0.90, 1.05, 2.1), rect(3.9, 1.8, 1.3, 1.5)], face="ochre", back="inside", reveal="ochre")
-    back = Path.poly([(X2 + 0.001, E0), (XL + 0.40, E0)])
-    casement(wood, panes, back, 1.35, 0.90, 1.05, 2.1, 2, 5, -0.12, mat="door", head="arch", bars=2)
-    casement(wood, panes, back, 3.9, 1.8, 1.3, 1.5, 2, 3, -0.12, bars=2)
-    deck = unary_union([box(XL + 0.39, B + 0.001, X2 - 0.001, E0), box(XL + 0.39, E0, XR - 0.001, E1 - 0.39)])
-    floors.slab(deck, 0.60, 0.90, "floor")
-    floors.slab(deck, TER - 0.30, TER, "pave", under="wall")
-    for x in (X2 - 0.15, 3.62):
-        inner.slab(box(x - 0.16, E0 + 0.001, x + 0.16, E1 - 0.40), TER - 0.62, TER - 0.301, "wall")
+    floors.cube(14.36, E1, -0.05, 16.40, E1 + 1.05, UP, "kerb")
+    flight(16.40, E1, 1.05, UP, 6)
+    # Dark uprights on the two rear walls. Pipes inferred. Keep their brackets in the masonry.
+    for y, xs, z0, z1 in [(E0, (20.21, 14.40, 10.38), REAR_ - 0.48, H), (E1, (20.32, 10.52), 0.19, REAR_)]:
+        for x in xs:
+            iron.tube([(x, y, z1 - 0.18), (x, y + 0.12, z1 - 0.25), (x, y + 0.12, z0)], 0.052, "zinc", 12)
+            for z in (z1 - 0.50, z0 + 0.30):
+                iron.tube([(x, y, z), (x, y + 0.12, z)], 0.02, "iron", 8)
+
+    # A thin canopy with free square posts. Its north return is visible on AIAL 18.
+    XL, edge, base = -0.66, 13.00, 0.22
+    deck = unary_union([box(XL, B - 0.002, X2 + 0.002, E0), box(XL, E0, XR + 0.002, E1),
+                        box(XL, E1, XR, edge)])
+    floors.slab(deck, -0.10, base, "floor")
+    floors.slab(deck, TER - 0.21, TER, "pave", under="wall", side="wall")
+    for x, y in [(4.96, 12.70), (-0.10, 12.70), (-0.10, 7.73)]:
+        walls.cube(x - 0.25, y - 0.25, base, x + 0.25, y + 0.25, TER - 0.21, "wall")
+    # Leave the return open. On AIAL 18 the distant bands continue between the second post and the hall.
 
     # The porch: three stilted arches whose vaults show outside. The first vault runs on past the end of the hall.
+    # Keep the mating faces square. Rounding the three adjoining pieces folds their edges over one another.
+    # The face, two depths of barrel, back wall and recessed head are separate masonry solids.
+    # Welding their mating edges would give them three or four faces per edge.
+    vaults, barrels, extension = make("vaults"), make("porch barrels"), make("north barrel")
+    backing, spandrel = make("porch back"), make("first bay head")
     front = Path.poly([(X0, F), (X1, F)])
-    pitch, spring, r = (X1 - X0) / 3, 6.15, 1.05
+    spring, r = 5.69, 1.08
     mids = [pitch * (k + 0.5) for k in range(3)]
     big = pitch / 2 - 0.02
     crest = [(m + big * cos(pi - pi * i / 28), spring + 0.02 + big * sin(pi * i / 28)) for m in mids for i in range(29)]
-    outline = Polygon([(0, 0)] + crest + [(front.length, 0)]).buffer(0)
+    outline = Polygon([(0, -0.32), (0, spring + 0.02)] + crest + [(front.length, spring + 0.02), (front.length, -0.32)])
     opening = [arch(m, P, 2 * r, spring - P, 28) for m in mids]
-    walls.panel(front, outline.difference(unary_union(opening)), 0, -0.42, "wall", "ochre", "ochre", "wall", 9)
+    vaults.panel(front, outline.difference(unary_union(opening)), 0, -0.42, "wall", "ochre", "ochre", "wall", 9)
     over = outline.intersection(box(0, spring - 0.85, 99, 99)).difference(unary_union(opening))
     long = B - F
-    walls.panel(front, over.intersection(box(pitch, 0, 99, 99)), -0.42, -D + 0.001, "wall", "ochre", "ochre", "wall", 9)
-    walls.panel(front, over.intersection(box(-1, 0, pitch, 99)), -0.42, -long + 0.30, "wall", "ochre", "ochre", "wall", 9)
-    # Its back wall stands on the terrace.
-    end = outline.intersection(box(-1, 0, pitch, 99))
-    walls.panel(front, end, -long + 0.30, -long, "wall", "inside", "ochre", "wall", 9)
+    barrels.panel(front, over, -0.42, -D, "wall", "ochre", "ochre", "wall", 9)
+    extension.panel(front, over.intersection(box(-1, 0, pitch, 99)), -D, -long + 0.30, "wall", "ochre", "ochre", "wall", 9)
+    # Its back wall closes the first vault.
+    end = outline.intersection(box(-1, -1, pitch, 99))
+    backing.panel(front, end, -long + 0.30, -long, "wall", "inside", "ochre", "wall", 9)
     line, clear = LineString(crest), box(-0.05, spring, front.length + 0.05, 99)
     for part, depth in ((box(pitch, 0, 99, 99), D), (box(-1, 0, pitch, 99), long)):
         flat(trims, front, line.buffer(0.05, cap_style=2).difference(outline.buffer(0.003)).intersection(clear).intersection(part), 0.05, -depth + 0.01, "wall", 9)
@@ -1051,77 +1053,65 @@ def balilla():
         trims.block(front, m - 0.11, m + 0.11, spring - 0.02, spring + 0.17, 0.40, -0.02, "kerb")
         trims.block(front, m - 0.09, m + 0.09, spring - 0.10, spring - 0.021, 0.28, -0.02, "kerb")
         trims.block(front, m - 0.07, m + 0.07, spring - 0.18, spring - 0.101, 0.16, -0.02, "kerb")
-    # The gap between the first vault and the hall is roofed low.
-    floors.slab(box(X0 + pitch - 0.01, V + 0.01, X2 + 0.001, B - 0.29), spring - 0.40, spring - 0.20, "roof", under="inside")
-    walls.wall(Path.poly([(X2 + 0.001, B), (X0 + pitch, B)]), 0.29, 0, spring - 0.10, [], back="inside")
-    # First bay glazed, the other two open behind three bars.
-    s = mids[0]
-    casement(wood, panes, front, s, P, 2 * r, spring - P, 3, 12, -0.24, bars=2, head="arch", muntin=0.03)
+    # Solid head and rectangular glazing recessed in bay one. Four horizontal strokes above the base in fig. 202.
+    s, head = mids[0], 5.18
+    infill = opening[0].difference(rect(s, P - 0.01, 2 * r + 0.01, head - P + 0.01))
+    spandrel.panel(front, infill, -0.14, -0.42, "ochre", "inside", "ochre", "wall", 9)
+    casement(wood, panes, front, s, P, 2 * r, head - P, 3, 8, -0.24, bars=2, muntin=0.03)
     for m in mids[1:]:
-        for z in (P + 0.28, P + 0.56, P + 0.84):
-            iron.tube([front.map(m - r - 0.02, z, -0.22), front.map(m + r + 0.02, z, -0.22)], 0.017, "iron", 10)
-        for k in (-1, 0, 1):
-            iron.tube([front.map(m + k * 0.72, P, -0.22), front.map(m + k * 0.72, P + 0.84, -0.22)], 0.014, "iron", 8)
-    # The end wall of the porch has a tall arch over the steps and a smaller one beside it.
+        for k in range(1, 5):
+            z = P + k * 0.20
+            iron.tube([front.map(m - r - 0.02, z, -0.22), front.map(m + r + 0.02, z, -0.22)], 0.019, "iron", 10)
+        for k in (-1, 1):
+            iron.tube([front.map(m + k * 0.60, P, -0.22), front.map(m + k * 0.60, P + 0.80, -0.22)], 0.014, "iron", 8)
+    # One arched approach from the south. The first and last risers are hidden by the flanks in G0113.
     cheek = Path.poly([(X1, F + 0.42), (X1, V)])
-    walls.wall(cheek, 0.36, 0, spring - 0.84, [arch(0.62, 0, 0.96, 3.0 + P), arch(1.40, P + 0.9, 0.36, 1.45)], back="ochre", reveal="ochre")
-    walls.wall(Path.poly([(X0 + pitch, V), (X0 + pitch, F + 0.42)]), 0.24, P, spring - 0.84, [arch(0.85, P, 1.00, 2.10)], face="ochre", back="inside", reveal="ochre")
-    s0, s1 = F + 0.42 + 0.14, F + 0.42 + 1.10
-    for k in range(4):
-        floors.slab(box(X1 - 0.30, s0, X1 + 0.10 + 0.31 * (4 - k), s1), 0 if k == 0 else P * k / 5, P * (k + 1) / 5 - 0.04, "kerb")
-        floors.slab(box(X1 - 0.30, s0, X1 + 0.12 + 0.31 * (4 - k), s1), P * (k + 1) / 5 - 0.0399, P * (k + 1) / 5, "kerb")
-    for v in (s0 - 0.12, s1 + 0.12):
-        flank = Path.poly([(X1 + 0.002, v), (X1 + 1.50, v)])
-        flat(trims, flank, Polygon([(0, 0), (1.5, 0), (1.5, 0.42), (0, P + 0.42)]), 0.11, -0.11, "wall")
-    porch = box(X0 + 0.01, F + 0.41, X1 - 0.35, V + 0.01)
+    walls.wall(cheek, 0.36, -0.32, spring - 0.85, [arch(1.00, -0.33, 1.32, P + 2.45)], back="ochre", reveal="ochre")
+    walls.wall(Path.poly([(X2, V), (X2, F + 0.42)]), 0.24, P, spring - 0.85, [arch(0.95, P, 1.00, 2.10)], face="ochre", back="inside", reveal="ochre")
+    s0, s1 = F + 0.76, F + 2.08
+    flight(X1, s0, s1 - s0, P, 7)
+    floors.cube(X1 - 0.36, s0, P - 0.25, X1, s1, P, "floor")
+    for v in (s0 - 0.11, s1 + 0.11):
+        flank = Path.poly([(X1 + 0.002, v), (X1 + 1.98, v)])
+        flat(trims, flank, Polygon([(0, -0.32), (1.978, -0.32), (1.978, 0.42), (0, P + 0.42)]), 0.11, -0.11, "wall")
+    porch = box(X2, F + 0.41, X1 - 0.35, V + 0.01)
     floors.slab(porch, P - 0.25, P + 0.004, "floor")
 
     # Doors behind the arches.
     for s in doors:
-        casement(wood, panes, hall, s, P, 1.05, 2.2, 2, 5, -0.16, mat="door", head="arch", bars=2)
-    # The words of the drawing, in raised letters.
-    top, foot = H - 0.85, H - 3.35
-    s0 = on(hall, X3 - 5.05, V)
-    for k, (word, lift) in enumerate((("OPERA", -0.12), ("NAZIONALE", 0.0), ("BALILLA", 0.12))):
-        n = len(word)
-        each = (top - foot) / n
-        for i, ch in enumerate(word):
-            letter(iron, hall, ch, s0 + 0.62 * k, top + lift - each * (i + 1) + 0.03, min(0.32, 0.85 * each), 0.70 * each)
-    for i, ch in enumerate("E.F.XI"):
-        letter(iron, hall, ch, s0 + (0.0, 0.21, 0.44, 0.65, 0.93, 1.20)[i], foot - 0.62, 0.25, 0.32)
+        casement(wood, panes, hall, s, P, 1.05, 2.27, 2, 5, -0.16, mat="door", head="arch", bars=2)
 
     # Floors, ceilings and roofs. The hall is a gymnasium with bars along the inner wall.
     lowin = Polygon([(X0 + 0.02, B - 0.41), (CX, B - 0.41)] + kit.arc_points((CX, CY), R - 0.40, 90, 270, 28) + [(X0 + 0.02, F + 0.41)])
-    first = box(X0 - 0.001, F + 0.42, X0 + pitch - 0.001, B - 0.29)
+    first = box(X0 - 0.001, F + 0.42, X2, B - 0.29)
     floors.slab(lowin.union(first), 0.4, P + 0.002, "floor")
     floors.slab(lowin, LOW - 0.75, LOW - 0.45, "roof", under="inside")
-    inner.wall(Path.poly([(X0, F + 0.41), (X0, B - 0.30)]), 0.23, P, spring - 0.84, [arch(2.3, P, 1.6, 2.6)], face="ochre", back="inside", reveal="ochre")
+    inner.wall(Path.poly([(X0, F + 0.42), (X0, B - 0.30)]), 0.23, P, spring - 0.85, [arch(2.3, P, 1.6, 2.42)], face="ochre", back="inside", reveal="ochre")
     shade = unary_union(opening + [box(0, P, X1 - X0 - 0.36, spring - 0.85)]).intersection(box(X2 - X0 + 0.002, P, X1 - X0 - 0.36, 99))
-    flat(walls, hall, affinity.translate(shade, X0 - X2, 0).difference(unary_union([arch(s, P, 1.05, 2.2) for s in doors])), 0.012, -0.004, "ochre", 9)
+    flat(walls, hall, affinity.translate(shade, X0 - X2, 0).difference(unary_union([arch(s, P, 1.05, 2.27) for s in doors])), 0.012, -0.004, "ochre", 9)
     hallin = box(X2 + 0.41, V + 0.41, X3 - 0.41, E0 - 0.41)
     floors.slab(hallin, 0.4, P, "boards")
     floors.slab(hallin, H - 0.80, H - 0.50, "roof", under="inside")
     for k in range(1, 5):
-        x = X2 + (X3 - X2) * k / 5
+        x = hallin.bounds[2] - 9.94 if k == 2 else X2 + (X3 - X2) * k / 5
         inner.slab(box(x - 0.15, V + 0.42, x + 0.15, E0 - 0.42), H - 1.35, H - 0.801, "inside")
         globe(inner, x + 1.7, 1.4, H - 0.8, 5.6, 0.17)
         globe(inner, x + 1.7, 4.9, H - 0.8, 5.6, 0.17)
     gym = palestra.fit(group, hallin.bounds, P, H - 1.35)       # its ropes hang from the second beam
     tailin = box(XR + 0.41, E0 + 0.01, X3 - 0.41, E1 - 0.41)
+    floors.slab(tailin, -0.20, 0.02, "floor")
     floors.slab(tailin, UP - 0.25, UP, "floor")
     floors.slab(tailin, REAR_ - 0.8, REAR_ - 0.5, "roof", under="inside")
-    curtain(inner, low, bend - wide / 2 - 0.1, bend - wide / 2 + 0.7, 1.7, 4.8, -0.52, seed=2)
-    curtain(inner, low, bend + wide / 2 + 0.1, bend + wide / 2 - 0.5, 1.7, 4.8, -0.52, seed=5)
+    curtain(inner, low, bend - wide / 2 - 0.1, bend - wide / 2 + 0.7, 2.20, 4.60, -0.52, seed=2)
+    curtain(inner, low, bend + wide / 2 + 0.1, bend + wide / 2 - 0.5, 2.20, 4.60, -0.52, seed=5)
     globe(inner, CX, CY, LOW - 0.75, 3.6, 0.16)
-    for m in mids[1:]:
-        globe(inner, X0 + m, F + 1.2, spring + r - 0.02, 4.4, 0.14)
-    for m in (0.85, 6.30):
-        globe(inner, m, 10.4, TER - 0.30, 3.2, 0.14)
-    iron.tube([(XL - 0.07, 9.0, TER - 0.1), (XL - 0.07, 9.0, 0.2)], 0.045, "zinc", 12)
-    # A narrow pavement round the front.
-    body = unary_union([lowin.buffer(0.55), box(X0, F, X1, V), box(X2, V, X3, E1), box(XL, B, XR, E1)])
-    floors.slab(body.buffer(1.3, join_style=1).difference(body.buffer(0.04, join_style=2)).difference(box(X1 - 0.3, s0 - 0.25, X1 + 1.75, s1 + 0.25)).difference(box(14.2, E1, 18.4, E1 + 1.25)), -0.40, 0.03, "pave")
-    return group, mats, [b.make(mats) for b in (walls, trims, wood, panes, iron, floors, inner)] + gym
+    # For portraits only. Town drops this object and lays the street right up to the house.
+    paving = Body("Pavement", group)
+    body = unary_union([lowin.buffer(0.40), box(X0, F, X1, V), box(X2, V, X3, E1), deck,
+                        box(X1, s0 - 0.22, X1 + 1.98, s1 + 0.22), box(14.36, E1, 18.04, E1 + 1.05)])
+    paving.slab(body.buffer(1.30).difference(body.buffer(-0.10, join_style=2)), -0.20, 0.015, "pave")
+    parts = (walls, vaults, barrels, extension, backing, spandrel, trims, wood, panes, iron, floors, inner, paving)
+    return group, mats, [b.make(mats) for b in parts] + gym
 
 
 # Di Fausto's two buildings for the airmen of Lepida, 1923 ---------------------------------

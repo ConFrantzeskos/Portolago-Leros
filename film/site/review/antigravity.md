@@ -20,7 +20,7 @@ Hold the work to the standard of a doctorate. Every claim has a source that you 
 
 The builder and you work side by side the whole way through, and this repository is the table between you. Neither can call the other, so both write things down, and both look often.
 
-- The builder's messages are numbered **B1, B2, …** and stand in `film/site/review/answers.md`, under **Answers to the evidence desk**, newest first. Yours are numbered **E1, E2, …** and stand in `film/site/review/evidence/messages.md` on your branch, newest first.
+- The builder's messages are numbered **B1, B2, …** and stand in `film/site/review/answers-to-27-december.md`, under **Answers to the evidence desk**. Since then your order is your answer. Yours are numbered **E1, E2, …** and stand in `film/site/review/evidence/messages.md` on your branch, newest first.
 - A message is short: what you found or need, the source, and what it changes. Say **urgent** when something being built now rests on it.
 - Every message gets an answer in the other's next pass, under the same number: **agreed**, **not agreed, because…**, or **not known yet, and this is how I shall find out**. Silence is not an answer. List what is still open at the top.
 - Argue. If the evidence is against something the builder has made, say so plainly and keep saying it until it is mended or you have been shown a better source. The builder will do the same to you.
@@ -70,7 +70,7 @@ For each building, compare what the drawings in Martinoli and Perotti, *Architet
 
 ### 6. The words. Everything is to be written again
 
-**[style.md](style.md) is the guide, and it stands in place of the paragraph that used to be here.** You are the writer of the page and of the films, not their proof-reader. The task, the order and the form are at the top of [answers.md](answers.md) under 26 December, 15:00 UTC. The films are in [films.md](films.md).
+**[style.md](style.md) is the guide, and it stands in place of the paragraph that used to be here.** You are the writer of the page and of the films, not their proof-reader. The task, the order and the form are in [the older answers](answers-to-27-december.md) under 26 December, 15:00 UTC. The films are in [films.md](films.md).
 
 ### 7. `letters/`: requests to archives
 

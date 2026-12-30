@@ -90,7 +90,7 @@ It has a street, a gate, a covered ring, an open court, a stair and a view, and 
 
 You are both on the same Mac, and it draws pictures day and night. So:
 
-- **`walk/BUSY` means that Unreal is drawing, and nothing else.** Write the file, with your name and the time, just before the engine draws a picture, compiles shaders or runs a scene, and delete it as soon as that ends. **An open editor with nothing running is not busy.** The owner may leave it open; put up no marker for it, and close nothing that the owner opened. A marker older than 30 minutes with no picture being drawn counts for nothing: delete it.
+- **The graphics chip has one lock for everybody.** Start whatever Unreal draws or compiles with `gpu_queue.py run --owner unreal --job "what" -- <command>` ([the tools](../../../pipeline/engine/README.md)). An open editor with nothing running needs none. The owner may leave it open: close nothing that the owner opened. `walk/BUSY` is retired.
 - Codex and the renderer take turns on the chip, one picture each when both are waiting. Loading a scene, building it, importing and scripting need no turn.
 - **While `out/page` is still being filled, the engine is open only for short steps** (an import, a look). No light building, no speed test, no packaging. Shader compiling takes every core it can get: hold it to a few, and say how you did that.
 - If the renderer runs short of memory, the engine is closed, not the render.

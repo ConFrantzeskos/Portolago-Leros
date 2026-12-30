@@ -24,6 +24,8 @@ from PIL import Image
 
 import light
 import streets
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from engine import gpu_queue
 from develop import develop
 
 
@@ -146,7 +148,8 @@ def still(scene, sites, line, out):
     raw = out / f"{name}.exr"
     scene.render.filepath = str(raw)
     t = time.time()
-    bpy.ops.render.render(write_still=True)
+    with gpu_queue.turn("blender"):              # one program on the chip at a time; the next has its turn after this picture
+        bpy.ops.render.render(write_still=True)
     Image.fromarray(develop(read(raw), spec.get("stops"), spec.get("warmth", 0.0), trim=spec.get("trim", 0.0))).save(done.with_suffix(".part"), "PNG")
     os.replace(done.with_suffix(".part"), done)
     print(f"DONE {name} {time.time() - t:.0f} s", flush=True)
@@ -198,7 +201,8 @@ def draw(scene):
     try:
         for q, m in was:
             q.matrix_world = back @ m
-        bpy.ops.render.render(write_still=True)
+        with gpu_queue.turn("blender"):              # one program on the chip at a time; the next has its turn after this picture
+            bpy.ops.render.render(write_still=True)
     finally:
         for q, m in was:
             q.matrix_world = m
