@@ -16,7 +16,7 @@
   const entries = Array.from(map.querySelectorAll('path[data-ms]'), shape => {
     const {key,ms} = shape.dataset;
     const data = marker(key)?.dataset;
-    const title = data ? key + ' · ' + data.name : 'Footprint';
+    const title = data ? key + ' · ' + data.name : 'Building outline';
     const label = title + ' · MS' + ms;
     const terms = fold([label,aliases[data?.group] || '',extra[key] || ''].join(' '));
     return {ms,key,shape,title,label,terms,group:data?.group};
@@ -30,7 +30,7 @@
     ring.setAttribute('r',0);
     map.setAttribute('viewBox',full);
     if (!chosen) {
-      info.textContent = list.options.length ? 'Select a footprint to locate it on the plan.' : 'Try another name or number.';
+      info.textContent = list.options.length ? 'Select a result to highlight its outline on the map.' : 'No matching buildings. Try market, a building number or an MS reference.';
       close = false;
     } else {
       const boxes = mapped.map(e => e.shape.getBBox());
@@ -50,7 +50,7 @@
       if (chosen.group) {
         const link = document.createElement('a');
         link.href = '#plate-' + chosen.key;
-        link.textContent = 'View plate ' + chosen.key;
+        link.textContent = 'See building ' + chosen.key;
         info.append(' · ',link);
       }
     }
@@ -66,7 +66,7 @@
     const rows = entries.filter(e => words.every(s=>e.terms.includes(s)));
     list.replaceChildren(...rows.map(e=>new Option(e.label,e.ms)));
     list.disabled = !rows.length;
-    by('total').textContent = rows.length + ' of ' + entries.length + ' footprints';
+    by('total').textContent = rows.length + ' of ' + entries.length + ' outlines';
     for (const e of entries) e.shape.classList.toggle('atlas-dim',!rows.includes(e));
     for (const m of markers) m.classList.toggle('atlas-dim',!rows.some(e=>e.key===m.dataset.key));
     chosen = pick || (q && rows.find(e=>q==='ms'+e.ms || q===e.ms || q===e.key))
