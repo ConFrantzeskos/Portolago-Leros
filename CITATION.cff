@@ -1,26 +1,32 @@
 cff-version: 1.2.0
 message: "Please cite the Portolago-Leros project and credit the sources of any geographic layers you reuse. For a specific reconstruction, include the release or commit."
-title: "Portolago, Leros · An architectural and historical study of Lakki, Greece"
+title: "Portolago, Leros · An architectural, photogrammetric, and historical reconstruction of Lakki, Greece"
+date-released: 2026-12-29
 authors:
   - name: "ConFrantzeskos and Portolago-Leros contributors"
     website: "https://github.com/ConFrantzeskos/Portolago-Leros"
 repository-code: "https://github.com/ConFrantzeskos/Portolago-Leros"
 url: "https://confrantzeskos.github.io/Portolago-Leros/"
 abstract: >-
-  An atlas of housing, civic and naval buildings, a 3D reconstruction
-  and an animated film of the municipal market at
-  Portolago (Lakki, Λακκί) on Leros in the Dodecanese. Architectural
-  drawings and geographic data trace the influence of Italian Rationalism
-  on the town plan. Naval records and eyewitness accounts document the
-  Battle of Leros in 1943.
+  An evidence-led architectural, photogrammetric, and historical reconstruction
+  of Portolago (Lakki, Λακκί) on Leros in the Dodecanese, uniting a published
+  28-building atlas, an animated film of the 1934–1936 municipal market, a
+  full-town procedural 1938 metric reconstruction in Blender and OpenUSD, a
+  multi-witness archival research catalogue, and QGIS-compatible geodetic canon
+  layers tracing Italian Rationalist urbanism and the 1943 Battle of Leros.
 keywords:
   - Portolago
   - Lakki
   - Leros
   - Dodecanese
   - Italian Rationalism
+  - Rodolfo Petracco
+  - Armando Bernabiti
   - Battle of Leros
   - digital heritage
   - architectural history
+  - photogrammetry
   - Blender
+  - OpenUSD
   - GIS
+  - QGIS

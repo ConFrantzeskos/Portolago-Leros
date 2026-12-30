@@ -1,6 +1,6 @@
 # Fleet Checker Audit — Cinema-Teatro Roma (`building-cinema.check.md`)
 
-- **Piece checked:** Set 1, piece 2 — [`film/site/review/evidence/fleet/building-cinema.md`](file:///home/antigravity/ConFrantzeskos/Portolago-Leros/film/site/review/evidence/fleet/building-cinema.md) *(unmodified — per `fleet.md`, nobody edits another's file)*
+- **Piece checked:** Set 1, piece 2 — `film/site/review/evidence/fleet/building-cinema.md` *(unmodified — per `fleet.md`, nobody edits another's file)*
 - **Checker:** Independent Fleet Checker (Antigravity, branch `antigravity/evidence`)
 - **Date checked:** 26 December 2026
 
