@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 03:25 UTC
+# Codex: your orders, 30 December 2026, 03:31 UTC
 
 **This page replaces everything on it before.** 
 
@@ -18,6 +18,8 @@
 3. **The kerb** goes with it. The walk is about 3 m wide as far as 475 and opens to about 3.4.
 4. **The earth** follows by itself. Then ease the teeth on the villas' plots, B, A and A1, up to 0.24 m within 1.2 m of the walls.
 5. **Test it:** `canon.py`, the wall on every solved picture, the strips along the streets, and the bare school laid over O0693 and E0051. Write down what each gives. Whatever stands on the sea side, benches, lamps, trees, must stand on the walk and not in the water.
+
+Antigravity's ties for [E0051](../evidence/e0051-ties.json) and [O0693](../evidence/o0693-ties.json) lie ready for `photogrammetry.py fit`, and it passes your lens inverse after 4,000 trials of its own.
 
 Antigravity judges it blind. Then the votes, and the ground is locked.
 

@@ -1,0 +1,94 @@
+{
+  "picture": [2000, 1499],
+  "start": {
+    "east": 2945.0,
+    "north": -4021.0,
+    "height": 25.5,
+    "azimuth": 331.0,
+    "down": 19.3,
+    "roll": -0.5,
+    "focal": 1080.0,
+    "centre": [999.5, 749.0]
+  },
+  "ties": [
+    {
+      "what": "Customs SW parapet",
+      "at": [672.5, 545.0],
+      "is": [2867.634, -3944.737, 9.305]
+    },
+    {
+      "what": "Customs SE parapet",
+      "at": [769.5, 567.0],
+      "is": [2882.587, -3948.392, 9.305]
+    },
+    {
+      "what": "Customs NE parapet",
+      "at": [914.0, 538.5],
+      "is": [2886.5, -3931.892, 9.297]
+    },
+    {
+      "what": "Customs NW parapet (held)",
+      "at": [775.0, 517.5],
+      "is": [2864.697, -3926.707, 9.36],
+      "held": true
+    },
+    {
+      "what": "Customs SE foot",
+      "at": [775.0, 646.0],
+      "is": [2882.587, -3948.392, 1.36]
+    },
+    {
+      "what": "Querini sea SW top",
+      "at": [462.5, 502.5],
+      "is": [2822.247, -3935.035, 10.037]
+    },
+    {
+      "what": "Querini sea SW foot",
+      "at": [467.0, 574.5],
+      "is": [2822.247, -3935.035, 1.106]
+    },
+    {
+      "what": "Querini sea NW top (held)",
+      "at": [511.5, 496.0],
+      "is": [2821.435, -3926.967, 10.036],
+      "held": true
+    },
+    {
+      "what": "Querini sea NE top",
+      "at": [712.5, 495.5],
+      "is": [2848.319, -3918.257, 10.08]
+    },
+    {
+      "what": "Querini sea-west SW top",
+      "at": [338.0, 487.5],
+      "is": [2786.19, -3928.574, 9.657]
+    },
+    {
+      "what": "Querini corner NE top (held)",
+      "at": [800.5, 484.5],
+      "is": [2851.771, -3905.178, 10.397],
+      "held": true
+    },
+    {
+      "what": "Cinema NE roof corner",
+      "at": [493.0, 439.5],
+      "is": [2759.162, -3881.385, 12.086]
+    },
+    {
+      "what": "Mercato tower SW top",
+      "at": [451.5, 377.5],
+      "is": [2715.243, -3858.616, 21.687]
+    },
+    {
+      "what": "Mercato tower SE top",
+      "at": [476.0, 377.0],
+      "is": [2720.702, -3856.932, 21.687]
+    },
+    {
+      "what": "Mercato tower NE top (held)",
+      "at": [500.5, 376.5],
+      "is": [2718.138, -3847.721, 21.687],
+      "held": true
+    }
+  ]
+}
