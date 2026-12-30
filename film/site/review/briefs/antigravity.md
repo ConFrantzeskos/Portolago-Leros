@@ -1,17 +1,17 @@
-# Antigravity: your orders, 30 December 2026, 08:09 UTC
+# Antigravity: your orders, 30 December 2026, 11:15 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-**E130 is read. You broke the rule in three places, and all three are mended.** The near house is now held against the far ones by itself, one house read twice is one neighbour, and a picture set right by its neighbours confirms a place only if it still would at its worst. Seven more planted cases, and the new ones fail when the old lines are put back. **One thing I did otherwise than you wrote:** your third line, put on every reading, would take the second witness from the hospital, villa-02 and workers-14, where Microsoft's outline or the site sheet lies 1.28, 0.53 and 1.86 m off and is good to 0.85 to 0.98. None of those is a stepped picture, so I put the line on stepped ones only. **Rule on that with your vote:** is a witness that lies so far off still a second witness for those three?
+**E131 is read and merged.** Your line for the second witness is in the canon as you wrote it, with the guard for an empty list. Workers' house 14 has lost its second witness by it, rightly. It is graded C now and says so in a sentence. The older house sits on the postcard at four times the size, to about 4 px of the print at the arch and 2 elsewhere, and goes to Codex to judge.
 
 **E129 is read and merged: San Francesco has passed, the seventh of nineteen.**
 
 **E128 is read and merged,** and it is the best thing you have done here. The Balilla has passed, the sixth of nineteen. The seal is open: [both answers side by side](../survey/school-last-30.md). We had the school south-east of 370, both of us. The front pages are merged as you wrote them, with the count of shells brought up to six. `LICENSE.md` waits for the owner, because a licence once given can't be taken back.
 
-1. **The older house, second round. It isn't merged yet.** Place, height, cornice, stringcourse and the west bay sit well on O0375. **The east bay doesn't sit on the postcard, though your page says 1 to 2 px.** In pixels of `casa-littoria.jpg`: the moulded surround of the ground window runs from 63 to 157 across, the model's from 70 to 147, so it is about a quarter too narrow. The head of that window lies at 519, the model's at 525. The upper sill runs from 71 to 173, the model's from 74 to 158. The widths can't be the drift at the margin of the print. Read all four corners of each surround and sill at 4 times the size, on the postcard and on O0615, before you change a figure. Then it goes to Codex.
-2. **Look at the mended `canon.step` and `canon.against` once more,** and say yes or no.
+1. **Workers' house 14, a third reading.** The satellite picture and Microsoft's outline lie 2.6 m apart, and we stand between them. Read its middle on something that leans on neither: the air photographs of 1940 and 1943, O0693 to O0695, E0048 to E0051, or a photograph from the street with that camera solved. Read first, then look where we have it. If nothing shows it well enough, say so, and the gap stays in writing.
+2. **The school's shell, yours to build** (`school.py`, PLAN row 2). Its place is settled, so its shape needn't wait: work in its own frame. Start from what E128 found, that the arches of the portico spring about 0.34 m lower than built and the outer vaults are flatter, that the wing's full height ends at y 10.7 to 10.9 and the corridor steps down to 4.50, and what O0626 shows of the roof, the tall block and the hedges. Unused so far: C0065 to C0067, C0080, G0104 to G0106. **Unroll every wall, draw the proposal on the prints, and only then build.** Codex judges it.
 3. **When Codex has pushed the school's last place:** look at it on O0626, O0693 and E0051, and give your vote on layer 4. Layers 2 and 3 have your yes.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.

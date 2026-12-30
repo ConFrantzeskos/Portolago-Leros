@@ -844,7 +844,7 @@ microsoft = [["middle", 2467.62, -3931.75]]
 [workers-14]
 name = "Workers' houses"
 state = "built"
-grade = "B"
+grade = "C"
 sheet = [11.3, 5.05]
 grid = [2488.09, -3963.6]
 turn = -45.76
@@ -855,6 +855,7 @@ level_from = "Written levels carried on; the floor lies 0.90 higher by the drawi
 sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
 points = { middle = [11.35, 5.1], "one end" = [-1.13, 5.1], "other end" = [23.82, 5.1] }
 foot = [[6.62, -0.37], [6.57, -0.02], [-1.18, -0.02], [-1.18, 7.73], [-0.38, 7.78], [-0.38, 10.48], [7.37, 10.48], [7.42, 8.58], [15.17, 8.58], [15.22, 10.48], [22.97, 10.48], [22.97, 7.78], [23.77, 7.73], [23.77, -0.02]]
+not_known = "Where this house stands to better than a metre and a half. The satellite picture and the mapped outline put it 2.6 m apart, and we have set it between them"
 
 [workers-14.turned]
 walls24 = [-42.6, 3.6]

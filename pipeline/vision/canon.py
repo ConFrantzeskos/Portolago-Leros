@@ -330,6 +330,8 @@ def step(k, root):
     disagree by stays in doubt. The near one is held against the far ones by itself, or many far houses would outvote it. One house read twice is one neighbour."""
     for name, s in layer("frame").get("steps", {}).items():
         if k in s["holds"] and root in s["roots"]:
+            if not s["read"]:
+                return 0.0, 0.0, 0.0, [f"{k}: the step '{name}' rests on no neighbour at all"]
             n, (x, y) = len(s["read"]), on_grid(k, [settled(k)["sheet"]])[0]
             e, w = (sum(r[i] for r in s["read"]) / n for i in (3, 4))
             loose = (sum((r[3] - e) ** 2 + (r[4] - w) ** 2 for r in s["read"]) / n) ** 0.5
@@ -397,7 +399,7 @@ def against(k, v, ours):
             bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
         elif way + doubt > allowed:
             dim.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
-            if (way + doubt if moved else doubt) <= COARSE:                  # a picture set right by the neighbours gets no benefit of its own doubt
+            if (way + doubt if moved else max(way, doubt)) <= COARSE:                  # a picture set right by the neighbours gets no benefit of its own doubt
                 also.add(s["root"])
         elif s.get("reads") or moved:                                        # a picture that had to be set right by the neighbours confirms a place and doesn't give one
             also.add(s["root"])

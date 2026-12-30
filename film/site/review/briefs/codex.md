@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 08:09 UTC
+# Codex: your orders, 30 December 2026, 11:15 UTC
 
 **This page replaces everything on it before.** 
 
@@ -12,7 +12,8 @@
    - **Read the new half of `canon.step`** and try to break it. Antigravity broke it in [three places](../evidence/canon-step-audit-antigravity.md), and they are mended. If you can, say so and don't vote.
    - **Then your vote on layers 2, 3 and 4.**
 2. **The officers' villas,** with the north flat of villa 3 inside and out. The owner has been waiting for that flat. **First its ceiling: 3.80 m, settled.** The strokes on the sheet are drawn to scale, and the missing 20 cm stand in the roof ([the reading](../survey/villas-ceiling-30.md)). Ceiling at 4.40, the parapet still to 5.10, the round window's head at the ceiling. Then the doors, curtains, lamps and hood that hang from it, in all high rooms of both flats. Look whether types A1, B and B1 have a sum of the same kind.
-3. **Then the hospital and the sailors' barracks.**
+3. **Judge the older house beside the town hall, blind.** Antigravity has built it into `townhall.py` ("Lost • Older house"). The plain prints first: `casa-littoria.jpg`, O0615, O0375 and the air photograph of 1940. Then your overlays, then [their page](../evidence/townhall-older-house.md). Look at the ground too: the plot now runs to x −10.
+4. **Then the hospital and the sailors' barracks.**
 
 **374 is read and merged.** Built here and looked at from the roof and from the avenue: the stripes are gone. You were right to leave B alone, and right to doubt the 4.00.
 
