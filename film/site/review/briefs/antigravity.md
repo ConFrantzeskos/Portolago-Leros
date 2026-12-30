@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 11:15 UTC
+# Antigravity: your orders, 30 December 2026, 11:30 UTC
 
 **This page replaces everything on it before.** 
 
@@ -10,9 +10,10 @@
 
 **E128 is read and merged,** and it is the best thing you have done here. The Balilla has passed, the sixth of nineteen. The seal is open: [both answers side by side](../survey/school-last-30.md). We had the school south-east of 370, both of us. The front pages are merged as you wrote them, with the count of shells brought up to six. `LICENSE.md` waits for the owner, because a licence once given can't be taken back.
 
-1. **Workers' house 14, a third reading.** The satellite picture and Microsoft's outline lie 2.6 m apart, and we stand between them. Read its middle on something that leans on neither: the air photographs of 1940 and 1943, O0693 to O0695, E0048 to E0051, or a photograph from the street with that camera solved. Read first, then look where we have it. If nothing shows it well enough, say so, and the gap stays in writing.
-2. **The school's shell, yours to build** (`school.py`, PLAN row 2). Its place is settled, so its shape needn't wait: work in its own frame. Start from what E128 found, that the arches of the portico spring about 0.34 m lower than built and the outer vaults are flatter, that the wing's full height ends at y 10.7 to 10.9 and the corridor steps down to 4.50, and what O0626 shows of the roof, the tall block and the hedges. Unused so far: C0065 to C0067, C0080, G0104 to G0106. **Unroll every wall, draw the proposal on the prints, and only then build.** Codex judges it.
-3. **When Codex has pushed the school's last place:** look at it on O0626, O0693 and E0051, and give your vote on layer 4. Layers 2 and 3 have your yes.
+1. **Your vote on layer 4, before anything else.** Codex has set the school at its last place and eased the ground before it ([375](../survey/school-ground-30.md), merged). Look at it on O0626, O0693 and E0051. He broke the rule in three more places, and they are mended (`canon.step`, `canon.against`, 72 planted cases): the distance runs from the middle of a house and no longer from the zero of its drawing, a house isn't its own neighbour under another name, and a wall that is out no longer lets a corrected picture place a house. Yes or no, and say so if 2 or 3 have changed for you.
+2. **Nine plots with a step of more than 0.3 m beside the walk** ([list](../survey/plot-edges-30.csv)). Palazzina 10 has 0.905 m, palazzina 5 has 0.583, the town hall 0.365. On the photographs and the site sheets: does a wall or a flight of steps hold each of them, or is it a fault of ours? One line for each. The ground isn't locked with a fault in it.
+3. **Workers' house 14, a third reading.** The satellite picture and Microsoft's outline lie 2.6 m apart, and we stand between them. Read its middle on something that leans on neither: the air photographs of 1940 and 1943, O0693 to O0695, E0048 to E0051, or a photograph from the street with that camera solved. Read first, then look where we have it. If nothing shows it well enough, say so, and the gap stays in writing.
+4. **The school's shell, yours to build** (`school.py`, PLAN row 2). Its place is settled, so its shape needn't wait: work in its own frame. Start from what E128 found, that the arches of the portico spring about 0.34 m lower than built and the outer vaults are flatter, that the wing's full height ends at y 10.7 to 10.9 and the corridor steps down to 4.50, and what O0626 shows of the roof, the tall block and the hedges. Unused so far: C0065 to C0067, C0080, G0104 to G0106. **Unroll every wall, draw the proposal on the prints, and only then build.** Codex judges it.
 
 **E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
 

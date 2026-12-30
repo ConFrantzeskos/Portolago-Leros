@@ -1,16 +1,12 @@
-# Codex: your orders, 30 December 2026, 11:15 UTC
+# Codex: your orders, 30 December 2026, 11:30 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-1. **The school's last word, before anything else. All the ground waits on it.** [Settled](../survey/school-last-30.md) by two blind readings. In one push:
-   - `places.toml`: `grid = [2939.70, -3986.65]`, turn and level as they are. `[school.measured] school = [["middle", 2936.79, -3962.24]]`, which is the photographs alone. The note and `sources` to match, with O0626.
-   - `frame.toml`, `[surveys.school]`: `root = "photographs-of-the-school"`, `common = 0.38`, and the name to say that it rests on O0693, E0051 and O0626 read by three of us, without the satellite picture.
-   - The jagged step of the plot along the footpath (E 2924 to 2932, N −4012 to −4000) eased down to the walk.
-   - `canon.py` then shows nothing open on layers 0 to 4. I have tried it. Look at the school on O0626, O0693 and E0051, and run the joins.
-   - **Read the new half of `canon.step`** and try to break it. Antigravity broke it in [three places](../evidence/canon-step-audit-antigravity.md), and they are mended. If you can, say so and don't vote.
-   - **Then your vote on layers 2, 3 and 4.**
+**375 is merged, and it is excellent work.** All three of your breaks were real, and all three are mended as you tried them: the distance runs from the named middle or the centre of the walls, a reading on the house itself is refused under any name, and a wall that is out no longer lets a corrected picture place a house. Six more planted cases, 72 in all, and your `step_30.py` comes out clean (it looked for the canon one folder short, mended). Layers 0 to 4 show nothing left to settle. Your warning goes with the place: one source places the school, one confirms it, and it leans on the middle station of Via Querini.
+
+1. **Your votes on layers 2, 3 and 4,** each with a yes or a no and one sentence. It is what everything now waits for. If you can still break the rule, that is a no.
 2. **The officers' villas,** with the north flat of villa 3 inside and out. The owner has been waiting for that flat. **First its ceiling: 3.80 m, settled.** The strokes on the sheet are drawn to scale, and the missing 20 cm stand in the roof ([the reading](../survey/villas-ceiling-30.md)). Ceiling at 4.40, the parapet still to 5.10, the round window's head at the ceiling. Then the doors, curtains, lamps and hood that hang from it, in all high rooms of both flats. Look whether types A1, B and B1 have a sum of the same kind.
 3. **Judge the older house beside the town hall, blind.** Antigravity has built it into `townhall.py` ("Lost • Older house"). The plain prints first: `casa-littoria.jpg`, O0615, O0375 and the air photograph of 1940. Then your overlays, then [their page](../evidence/townhall-older-house.md). Look at the ground too: the plot now runs to x −10.
 4. **Then the hospital and the sailors' barracks.**
