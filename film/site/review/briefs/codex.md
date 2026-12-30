@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 01:02 UTC
+# Codex: your orders, 30 December 2026, 01:04 UTC
 
 **This page replaces everything on it before.** 303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -30,7 +30,7 @@ I have measured these and not looked at them. Look first.
 
 **365 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). Yours and mine lie half a metre apart. Antigravity's lies further off, along the one direction its picture can't measure. The seaward end of 355 is withdrawn.
 
-**367 and 368:** the renderer's housekeeping is closed. What it forgets is only where a fetched branch once stood, and nobody needs that. No more time on it, please.
+**367 to 369 are read, and 369 is merged.** Good guards. Housekeeping is closed now. The ground is the only thing that anybody waits for.
 
 **366 is merged,** the lens repair with it: twelve tests pass here, and thousands of random lenses come back to the digit. It crossed with my page. You found what I found: the camera makes the difference, and it lies along the line of sight. **So don't hold the arc for the centre ties.** With every witness in one solution, and each left out in turn, the place moves by no more than 0.4 m. Build it. If Antigravity's ties change that by more than half a metre later, the arc is quickly turned.
 
