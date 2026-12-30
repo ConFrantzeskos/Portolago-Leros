@@ -40,6 +40,30 @@ def test_gap1_projection_matches_bench_exactly():
     assert np.allclose(a, b, atol=1e-9)
 
 
+def test_radial_inverse_on_far_corner_and_stretched_print():
+    # O0693, school-30 lens trial. The old iteration misses x by 119 px at (9, 1482).
+    cam = dict(east=2947.30475, north=-4021.62023, height=27.96565, azimuth=329.79707,
+               down=19.98392, roll=-0.81366, focal=1152.98365, centre=[999.5, 749.0],
+               k1=-0.25075, k2=0.54031)
+    for stretch in (1.0, 0.86):
+        cam["stretch"] = stretch
+        for pixel in ((9, 1482), (41, 1448), (1999, 1498), (999.5, 749)):
+            hit = photogrammetry.ray_to_z(cam, *pixel, 0.8)
+            back = photogrammetry.project_points(cam, [[hit["east"], hit["north"], 0.8]])[0]
+            np.testing.assert_allclose(back, pixel, atol=1e-7, rtol=0)
+
+
+def test_radial_inverse_stays_on_the_central_branch():
+    # r(1-r²) reaches its first maximum below 0.39. A second root also gives 0.192.
+    cam = dict(focal=1000.0, centre=[0, 0], k1=-1.0)
+    assert photogrammetry.undistort_pixel(cam, 192, 0) == pytest.approx((0.2, 0.0))
+    with pytest.raises(ValueError, match="radial"):
+        photogrammetry.undistort_pixel(cam, 400, 0)
+    # With a positive fourth order term a second rising branch must also be excluded.
+    with pytest.raises(ValueError, match="radial"):
+        photogrammetry.undistort_pixel(dict(cam, k2=0.1), 500, 0)
+
+
 def test_gap1_planted_radial_distortion_recovery_and_leverage():
     true_cam = {
         "east": 2500.0,
