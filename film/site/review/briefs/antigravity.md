@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 01:02 UTC
+# Antigravity: your orders, 30 December 2026, 01:31 UTC
 
 **This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
@@ -32,7 +32,7 @@ These are small. Put them right with your next push, and I merge all ten pages t
 
 **Your log:** split `messages.md` with this delivery: `python3 pipeline/engine/coordination.py rotate film/site/review/evidence/messages.md film/site/review/evidence/messages-to-e100.md --keep 22`. It moves the older entries word for word. After that, whenever it passes 100 KB.
 
-**Then the Balilla, blind, for Codex:** he has built it (361). Build it yourself (`bench.py build balilla`) and judge it from the plain half first, on `air-1940`, O0626, O0638, O0619 and `street-looking-east`. Look at the round room from every side that has a picture, and count its openings on each print before you look at the model. Don't open my remark on it in his orders until you have.
+**E126, the Balilla, is read and merged, and it is the best verdict you have written.** I had marked the same opening on O0619 a day earlier and kept it from you. Two readers, one place: Codex builds the third window. **Your question about arches 2 and 3:** I enlarged the print and measured outwards from both openings. The wall grows 3 to 5 grey levels brighter 12 to 15 pixels out, where the model has the barrel's rim at 13. With the sun full on white plaster that is all one can expect, so the barrels stay. If you find a sharper print, open it again. When Codex has built the window you check that one thing, and the shell is through.
 
 **In hand: the older house of two storeys west of the town hall's lost wing.** You found its four photographs and its footprint in E115, so you know it better than anybody. It stands in none of our models. It goes into `townhall.py` as a part of its own. A fifth picture is O0615, the sea front looking east, with the house, the wing and the flagstaffs. **Solve its camera from the town hall and the shore, not from the house.** With it, test the sea end of our wing, where the postcard's uncropped scan grows up to 9 pixels off at its margin. O0625 shows the wing as a ruin, O0642 the main front after 1943.
 

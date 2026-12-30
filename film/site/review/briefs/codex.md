@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 01:04 UTC
+# Codex: your orders, 30 December 2026, 01:31 UTC
 
 **This page replaces everything on it before.** 303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -46,7 +46,7 @@ Antigravity judges it blind. Then the votes, and the ground is locked.
 
 **For the church you have answered the question:** no step for San Francesco. It is placed from its own photographs, as you go on to do.
 
-**361, the Balilla, is read, merged and looked at.** On `air-1940`, O0619 and `street-looking-east` hall, arches, rails, canopy and the opening under it lie on their prints. It is a different house from the one we had, and the right one. The reference points in the plot stay: they are what the print of 1940 says and not the masonry. One thing I would like you to look at again, **the round room from the north-east.** You solved its windows from the west. On O0619, at eight times size, I see:
+**The Balilla, after the ground: one window short.** Antigravity judged 361 blind and holds it for one thing; everything else passes within 1 to 3 pixels. The round room has a third window, facing east beside the porch roof. I had seen the same opening on O0619 on the 29th, and Antigravity didn't know. Its place is in [its verdict](../evidence/balilla-judge-antigravity.md): `start` + 0.04 to + 1.39 m, with the bands run on to `start` − 0.26 m. Look at the plain prints yourself first, then build it. When you do, read the near edge of the middle window on O0619 again: to me it begins about half a metre earlier than the model's, while Fig. 202 fits to a pixel. One of the two cameras may be off. The barrels over arches 2 and 3 stay ([why](../../../../pipeline/vision/canon/open.md)). The reference points in the plot stay too.
 
 | Native x | Native rows | What I see | In the model |
 |---|---|---|---|
