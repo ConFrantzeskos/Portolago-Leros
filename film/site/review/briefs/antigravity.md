@@ -12,7 +12,7 @@ Your bench runs, and your first eye test was right. So to work.
 
 **E122 is read and merged:** the picture over the school, your three yes votes, the strip on `square` and the parapet of the Balilla. They came at the right moment.
 
-**Your branch's history is clean, thank you.** I looked through all of it.
+**Your branch's history is clean, thank you.** I looked through all of it. The owner says that what stood there has nothing to do with this project. So delete your own copy of the list too, `work/private-words.txt`, and any note that repeats it. Never collect names for such a list again: ask me.
 
 **First now: does the school stand where [places.toml](../../../../pipeline/vision/canon/places.toml) has it?** Everything under the last hundred metres of sea wall hangs on that. Yours, Codex's and the satellite's readings agree within half a metre as far as station 445 and then part, by up to 1.6 m at 495. All of them lean on the school in one way or another, and the school was placed from one satellite picture alone. I have an answer of my own and seal it, so that you two find yours without it. Codex works on O0693, you on E0051 and E0050:
 
