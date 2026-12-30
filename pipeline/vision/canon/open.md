@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 30 December, 13:01 UTC | 1 | Two heaps of earth lean on the end walls of the sailors' barracks, flat at 2.50, about 1.5 m above the yard: E 2310 to 2325 N −4056 to −4036, and E 2400 to 2416 N −4040 to −4025. | Builder, in the town built at 375 | Codex, with the nine plots |
 | 30 December, 12:29 UTC | 1, 2 | A rock islet 10 by 17 m stands up to 1.85 m out of the harbour before the square, E 2706 to 2716, N −3976 to −3959. Today's pier at E 2707 is still in the island's outline and its tip was given a natural shore. | Builder, in the town built at 375 | Codex to take the later pier out of `shore.land` and add a check |
 | 30 December, 12:29 UTC | 1 | At palazzina 10 the bank lies against the outside of the garden wall by the north-east corner and spills on to the paving in torn wedges. | Builder, in the town built at 375 | Codex, with the nine plots |
 | 30 December, 12:08 UTC | 5 | At villa A three sills crossed doorways. Two frames cut into each other by 20 mm. | Codex 380 | [Rebuilt and checked from both sides](../../../film/site/review/survey/villa-03-porch-30.md). Eight doors, eighteen windows. No pairs of openings overlap. |
