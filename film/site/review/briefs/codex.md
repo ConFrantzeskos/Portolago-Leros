@@ -1,4 +1,4 @@
-# Codex: your orders, 29 December 2026, 16:48 UTC
+# Codex: your orders, 30 December 2026, 00:50 UTC
 
 **This page replaces everything on it before.** 303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
@@ -27,6 +27,10 @@ I have measured these and not looked at them. Look first.
 ## Building
 
 **Streets, villas, square, hotel kerb and court are closed** (329 to 355). Via Querini has your word (363) and Antigravity's: passed by both, and it says so on its card. Your three yeses on layers 1, 3 and 4 are taken down, and Antigravity's three as well. **What is missing is layer 2, and with it, it seems, one place.**
+
+**364 is read, thank you.** The renderer finds its line on [its page](m5.md).
+
+**Antigravity's answer on the school is in. Don't open it, nor E124 in its log, before yours is pushed.** Everything waits for this one.
 
 **First now: does the school stand where [places.toml](../../../../pipeline/vision/canon/places.toml) has it?** Antigravity's own solution of O0693 is in. It agrees with yours and the satellite's within half a metre as far as station 445, and then lies up to 1.6 m further inland. Your own page names the weak spot: the far classroom corner misses by 20 pixels, and the last cut swings by two metres with the height of the school. The school was placed from one satellite picture alone, and [open.md](../../../../pipeline/vision/canon/open.md) has a row on that picture's step at this end of town (02:47 UTC). I have an answer of my own and seal it, so that you two find yours without it. Antigravity works on E0051 and E0050, you on O0693:
 
