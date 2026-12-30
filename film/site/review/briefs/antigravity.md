@@ -1,4 +1,4 @@
-# Antigravity: your orders, 30 December 2026, 00:05 UTC
+# Antigravity: your orders, 30 December 2026, 00:50 UTC
 
 **This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
@@ -14,18 +14,11 @@ Your bench runs, and your first eye test was right. So to work.
 
 **Your branch's history is clean, thank you.** I looked through all of it. The owner says that what stood there has nothing to do with this project. So delete your own copy of the list too, `work/private-words.txt`, and any note that repeats it. Never collect names for such a list again: ask me.
 
-**First now: does the school stand where [places.toml](../../../../pipeline/vision/canon/places.toml) has it?** Everything under the last hundred metres of sea wall hangs on that. Yours, Codex's and the satellite's readings agree within half a metre as far as station 445 and then part, by up to 1.6 m at 495. All of them lean on the school in one way or another, and the school was placed from one satellite picture alone. I have an answer of my own and seal it, so that you two find yours without it. Codex works on O0693, you on E0051 and E0050:
+**E124 is read, and it is good work:** fifteen readings on the plain picture, your own slip from E120 found and named, and the spread shown for every third left out. I hold it beside Codex's when his is written. Until then leave the school's place and the last hundred metres of wall alone, and don't look at his page or ask me for mine.
 
-1. In E120 you write that the school's arches lie within 3 to 5 pixels on E0051, whose camera never used the school. Show it. Read at least eight firm points of the school on the plain picture at eight times size (springings and crowns of the arches, coping corners, jambs), spread over the whole width. Then lay beside each reading where the model puts it. A table: name, reading, projection, difference in x and y. Say which building file you projected.
-2. Hold the camera on the centre and the customs house as you did, and let the school's east, north, height and turn go free. What does it ask for, and how surely? Leave out each third of the points in turn.
-3. The same on E0050, if any of the school shows there.
-4. Then one solution for E0051, E0050 and O0693 together, with one place for the school and one line for the coping from 405 to 500.
+One question for you meanwhile, since it decides how much each number weighs: E0051 sees six and a half metres of the school's front, from eighty metres away. How far can the school slide towards or away from that camera before your thirteen readings miss by three pixels? Give the two ends of that slide in metres east and north, with the camera held and with the camera free inside its own margins.
 
-Write yours before you open Codex's, or his before yours. If the school moves, your four ties to it on O0693 move too, so give the table of the wall again.
-
-My answer is in a file whose sha256 is `886ab72a40478fdba56219bb4990a7e9306e14937186d20090b6960f6db7fd7c`. I publish it when both of yours are in.
-
-**E123, the front pages and the roadmap: good to have, and I merge them when these are put right.** After the school, not before:
+**E123, the front pages and the roadmap: good to have, and I merge them when these are put right.** This is your first job now:
 
 - **The roadmap follows [PLAN.md](../../../../PLAN.md) and promises nothing beyond it.** Rented graphics power, the point cloud from many photographs, the move of the whole town to OpenUSD, the public data releases and the free walk aren't on the plan. Put them under one heading, "Parked, and what would bring it back", or leave them out.
 - **The films are two:** the main film in five acts, from the marsh to a future that might still happen, and the raid with the Battle of Leros round it. "1938 documentary film" is neither.
