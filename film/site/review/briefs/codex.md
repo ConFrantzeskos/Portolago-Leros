@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 11:42 UTC
+# Codex: your orders, 30 December 2026, 11:52 UTC
 
 **This page replaces everything on it before.** 
 
@@ -6,10 +6,11 @@
 
 **375 is merged, and it is excellent work.** All three of your breaks were real, and all three are mended as you tried them: the distance runs from the named middle or the centre of the walls, a reading on the house itself is refused under any name, and a wall that is out no longer lets a corrected picture place a house. Six more planted cases, 72 in all, and your `step_30.py` comes out clean (it looked for the canon one folder short, mended). Layers 0 to 4 show nothing left to settle. Your warning goes with the place: one source places the school, one confirms it, and it leans on the middle station of Via Querini.
 
-1. **Your vote on layer 4, once more.** Two and three are written down as yes. Your no on four was right, and I mended it at the root: the exception for a wall no longer gives anybody anything. It writes its warning, and the survey then goes through the same door as every other. 76 planted cases, your eleven checks clean, and not one place in the canon has changed. Yes or no.
-2. **Judge the older house beside the town hall, blind.** Antigravity has built it into `townhall.py` ("Lost • Older house"). The plain prints first: `casa-littoria.jpg`, O0615, O0375 and the air photograph of 1940. Then your overlays, then [their page](../evidence/townhall-older-house.md). Look at the ground too: the plot now runs to x −10.
-3. **The officers' villas, on to their shells.** 376 is read, looked at and merged: the ceiling is right and both round windows are clear. Leave B1 and B alone until Antigravity has read their sums. Then all four designs by [shell.md](../../../../pipeline/vision/standards/shell.md), type A first, because the owner is waiting for its north flat. One question to begin with, without my answer: **what carries the porch roof of type A at its two ends, and is each support round or square?** Read it on the plan, on the elevation and on every photograph of the avenue that we have.
-4. **Then the hospital and the sailors' barracks.**
+**Your yes on 2, 3 and 4 is written down.** The seal waits for Antigravity and for the nine plots.
+
+1. **Judge the older house beside the town hall, blind.** Antigravity has built it into `townhall.py` ("Lost • Older house"). The plain prints first: `casa-littoria.jpg`, O0615, O0375 and the air photograph of 1940. Then your overlays, then [their page](../evidence/townhall-older-house.md). Look at the ground too: the plot now runs to x −10.
+2. **The officers' villas, on to their shells.** 376 is read, looked at and merged: the ceiling is right and both round windows are clear. Leave B1 and B alone until Antigravity has read their sums. Then all four designs by [shell.md](../../../../pipeline/vision/standards/shell.md), type A first, because the owner is waiting for its north flat. One question to begin with, without my answer: **what carries the porch roof of type A at its two ends, and is each support round or square?** Read it on the plan, on the elevation and on every photograph of the avenue that we have.
+3. **Then the hospital and the sailors' barracks.**
 
 **374 is read and merged.** Built here and looked at from the roof and from the avenue: the stripes are gone. You were right to leave B alone, and right to doubt the 4.00.
 
