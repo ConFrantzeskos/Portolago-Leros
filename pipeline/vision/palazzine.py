@@ -418,7 +418,7 @@ for g in LAND.values():
              gates=[(x, y0, 1.15) for x in g["gates"]], walls=[], backs=[[(x1, y0 + 0.2), (x1, y1), (x0, y1), (x0, y0 + 0.2)]],
              planted=[box(x0, y0, x1, 3.0)], strips=[box(x0, 15.0, x1, 17.0), box(x0, 11.5, x0 + 2.0, 15.0)])
 villas.LAND.update(LAND)
-place = lambda number, key: dict(site=number, **canon.place(key), plot=LAND[key]["plot"],
+place = lambda number, key: dict(site=number, **canon.place(key), plot=LAND[key]["plot"], walled=True,
                                  street=[(LAND[key]["plot"][0][0], -12.0), (LAND[key]["plot"][1][0], -12.0), (LAND[key]["plot"][1][0], -5.0), (LAND[key]["plot"][0][0], -5.0)])
 SITES = {
     "palazzina-05": place("05", "palazzina-05"),
@@ -428,6 +428,65 @@ SITES = {
     "palazzina-09": place("09", "palazzina-09"),
     "palazzina-10": place("10", "palazzina-10"),
 }
+
+# Fence and planting geometry follow the same absolute levels as the
+# earth in town.py. On sheet 29 the pavement and the beds have separate
+# spot marks, sometimes nearly a metre apart.
+SPOTS = canon.layer("land")["flat_gardens"]
+
+
+def fall(key, x, y):
+    """Height of the soil relative to the entrance datum. The interpolation
+    is inferred, exact at each garden spot and bounded by those on its plot."""
+    total = weight = 0.0
+    for a, b, z in SPOTS[key]:
+        w = 1 / ((x - a)**2 + (y - b)**2 + 1e-10)
+        total += z * w
+        weight += w
+    return total / weight - SITES[key]["level"]
+
+
+def garden(h, key):
+    """The street supports the front fence, the lower soil the returns.
+    Each gate has a paved approach to the level footing of the house."""
+    g, yard = LAND[key], h.yard
+    plot, foot = Polygon(g["plot"]), g["foot"]()
+    x0, y0, x1, _ = plot.bounds
+    base = SITES[key]["level"]
+    bottom = min(z for _, _, z in SPOTS[key]) - base - 0.25
+    # Use the street at the two ends of the fence, with a straight fall
+    # between. The heights of the wall and the depth of fill are inferred.
+    a, b = (canon.pavement(e, n) - base for e, n in canon.on_grid(key, g["fence"]))
+
+    def street(x):
+        return a + (b - a) * (x - x0) / (x1 - x0)
+
+    def lift(body, start, height):
+        body.v[start:] = [(x, y, z + height(x, y)) for x, y, z in body.v[start:]]
+
+    n, bars = len(yard.v), len(h.iron.v)
+    h.fence(g["fence"], [(x - x0, w) for x, _, w in g["gates"]], foot=bottom)
+    lift(yard, n, lambda x, y: street(x))
+    lift(h.iron, bars, lambda x, y: street(x))
+    for run in g["backs"]:
+        n = len(yard.v)
+        h.fence(run, comb=False, base=1.05, high=0.98, post=0.24, foot=-0.35)
+        lift(yard, n, lambda x, y: fall(key, x, y))
+
+    # A deep slab carries the existing zero of the stairs and the apron.
+    # Its fill used to be supplied by a level garden across the whole site.
+    apron = foot.buffer(0.95).intersection(plot)
+    yard.slab(apron.difference(foot.buffer(-0.02)), bottom, 0.045, "pave", side="plinth")
+    yard.slab(foot.buffer(-0.01), bottom + 0.02, -0.04, "plinth")
+    for p in g["paths"]:
+        n = len(yard.v)
+        yard.slab(p.intersection(plot).difference(foot.buffer(0.94)), bottom, 0.03, "path", side="plinth")
+        lift(yard, n, lambda x, y: street(x) * max(0, (-0.95 - y) / (-0.95 - y0)))
+    n = len(yard.v)
+    h.beds([q.segmentize(1.0) for q in villas.beds_of(key)])
+    lift(yard, n, lambda x, y: fall(key, x, y))
+
+
 GREEN, IVORY, TIMBER, WHITE = "7f9a8d", "ddd6c3", "7d654d", "f0ebde"      # the green and the brown as seen on the block in the photograph
 PLAN = {
     "palazzina-05": (lambda h: type_12(h), "Palazzina type 1.2", 21, dict(joinery=GREEN, blind=TIMBER, band=WHITE)),
@@ -480,7 +539,7 @@ def build(key="palazzina-10"):
     make, title, seed, colours = PLAN[key]
     h = Home(title, palette(**colours), seed)
     make(h)
-    villas.garden(h, key)
+    garden(h, key)
     return h.finish()
 
 

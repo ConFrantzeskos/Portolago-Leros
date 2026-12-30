@@ -78,6 +78,8 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **The orderly's desk.** Nobody has left us a picture of one. The typewriter is Olivetti's M40. Its keyboard is read from photographs of two Italian machines, 45 round black keys in four rows; the first key of the top row and the last of the row below can't be read for certain. It has no 1 and no 0, so the typist strikes a small l and a capital O. The heading of the sheet, the calls and their order follow the army's *Norme per la vita di caserma* of 1935. The hours and the sheet are ours, and there is no name on it.
 
+**The high end of the street.** The rise of 1.45 in 100 follows the site levels and the postcard. Its continuation over the kerb and the distance over which it meets the hillside are [inferred](survey/plots-30.md).
+
 ## Gonià
 
 **Rests on.** The official survey of 2021 for the corners of the store, a bird’s-eye view of the base drawn before 1934, modern outlines, and later photographs. For the Casa Rossa and the unmarried officers’ house, three photographs with solved cameras: the postcard “Lero - Un saluto da Portolago” of the early 1920s, the parade print of 4 November 1935, and a recent one from the water. They give the Casa Rossa its plan (the front edge of the mapped roof is the porch, 3 m before the wall), 7.6 m to the top of its parapet, square-headed windows, a flat roof and four openings on to the terrace; and the officers’ house 9.7 m, three upper windows on its east side, a cornice and a plain parapet. An undated photograph of sailors on parade gives the impost blocks and the stone balls on the garden wall.
@@ -97,6 +99,8 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 **Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3. The bands round the windows are white after the two photographs in Martinoli and Perotti 1999, pp. 236–237, which speak of “white-rendered” solids. The ochre of today came later.
 
 **Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours. So are the cap and the half-written letter on a table in type 3. Its lines are made of real letters in a cursive hand, and say nothing.
+
+**The six gardens at 5 to 10.** The [spots on sheet 29](survey/plots-30.md#six-falling-gardens) put the soil below the pavement. The fall between those points, the back fence lines, the buried footings, the gate thresholds and the support under the entrance paths are inferred. At 8 allow at least 15 cm on the disputed rear spot.
 
 ## Case operaie
 
@@ -132,6 +136,8 @@ The hall is fitted out as a gymnasium of its day: wall bars, a leather horse wit
 
 The book gives the tennis court and no picture of it. Its red surface, the net with its posts and centre strap, the umpire's chair, the bench, the rackets in their presses and the balls are ours. The lines and the height of the net follow the rules of the game.
 
+The [depth of fill](survey/plots-30.md) under the clay and the stone edge that holds it above the walk are inferred.
+
 ## Ginnasio
 
 **Rests on.** The plan and the four fronts at 1:100, with some of the sizes written on.
@@ -165,6 +171,8 @@ The book gives the tennis court and no picture of it. Its red surface, the net w
 **Rests on.** The survey of heights, the air picture of August 1943 laid over the map by 24 points, and two photographs captioned Lakki, 1912 and 1913. Along the lit slopes of the air picture we measured where lines run with the level. There the model has terraces, and where the picture shows none it has none.
 
 **Inferred.** The height of a wall, about waist to chest high, and the 3 m of rise from one wall to the next. How far a strip runs before it breaks. The slopes that the picture leaves in shadow or out of the frame, five sixths of the hill model, follow the measured ones. The stone is a scanned rubble wall from elsewhere, tinted to the grey of these hills.
+
+**The harbour.** I cut the [later pier at the square and the broad ferry arm at Gonia](survey/plots-30.md#the-rock-off-the-square) out of the modern island. Their exact junctions with the older shore are inferred. Merikia's narrow projection appears on the 1943 air photograph. Its presence in 1938 remains uncertain. In the simulated relief each strip of dry natural beach must lead back to the island.
 
 **Doubt.** The photograph of 1913 agrees with the skyline of this bay, and with the same hills turned half round as well. Its place rests on three captions.
 

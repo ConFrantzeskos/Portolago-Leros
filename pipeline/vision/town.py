@@ -210,6 +210,9 @@ class Field:
         self.rear_walls = []
         self.open_banks = {}
         self.forecourt = None
+        self.open_edges = np.zeros_like(self.dry)
+        self.yard_edge = np.zeros_like(self.dry)
+        self.enclosures = []
         self.walk_corners = None
 
     def cells(self, shape):
@@ -305,6 +308,7 @@ class Field:
         foot of the wall in heaps as wide as a cell."""
         new, source, faces, drop = [], [], [], np.zeros(len(quads), bool)
         outside, cuts = [], {}
+        seams = {}
         for shape, _, inside in self.terraces:
             boundary = shape.boundary
             bank = self.open_banks.get(shape)
@@ -340,7 +344,7 @@ class Field:
                             w *= own
                         z = float((w * corner[:, 2]).sum() / w.sum())
                         point = Point(x, y)
-                        for _, boundary, bank, _ in plots:
+                        for shape, boundary, bank, _ in plots:
                             if boundary.distance(point) > 1e-6:
                                 continue
                             # The two faces of an open bank share one height,
@@ -349,10 +353,18 @@ class Field:
                                 z = bank[1](x, y)
                             elif exterior:
                                 outside.append(len(new))
+                            # Adjacent cut cells interpolate the same point
+                            # from different corners. Agree on a height on
+                            # each side, while keeping the two sides separate.
+                            if shape in self.enclosures:
+                                key = (exterior, round(x, 6), round(y, 6))
+                                seams.setdefault(key, []).append(len(new))
                             break
                         new.append((x, y, z))
                         source.append(int(quads[n][int(w.argmax())]))
         new = np.array(new).reshape(-1, 3)
+        for ids in seams.values():
+            new[ids, 2] = new[ids, 2].mean()
         if self.rear_walls and outside:
             # At a return the last street cell can straddle the rear
             # wall. Use the surveyed ground at the cut on the open side
@@ -461,10 +473,31 @@ class Field:
             # The older house and the paving share coarse grid cells at
             # the bend. Bring the soil up just below the exposed tread.
             built = built & ~(self.walk_corners & self.kind["walk"])
+        # There is a gate on the north side of the service yard. A cell
+        # beneath the wall here also carries the very narrow walk.
+        built = built & ~(self.yard_edge & self.kind["walk"])
         open_land = self.dry & ~built & ~self.kind["road"]
+        # Split only after the streets have their levels. At a walled garden,
+        # one grid square can otherwise carry the high bed through the walk.
+        outside = np.zeros_like(self.dry)
+        for plot in self.enclosures:
+            inside = self.terrace(plot)
+            outside |= self.cells(plot.buffer(2 * STEP)) & ~inside
         for _, _, inside in self.terraces:
             open_land &= ~inside
+            outside &= ~inside
         near = self.cells(back.buffer(gap)) & open_land
+        # The ordinary back edge stops at solid walls. Here the wall itself
+        # carries the bed and the soil on its street side can meet the slab.
+        outside |= (self.yard_edge | self.open_edges) & open_land & ~self.kind["bed"]
+        outside &= self.dry & ~self.kind["road"]
+        # The grid's fence cells on the street side belong to the bank,
+        # even when no footpath reaches all the way to the wall.
+        open_land |= outside
+        j, i = np.nonzero(outside)
+        outside[:] = False
+        outside[j, i] = shapely.dwithin(net.walk.boundary, shapely.points(self.x[i], self.y[j]), gap)
+        near |= outside
         j, i = np.nonzero(near)
         x, y = self.x[i], self.y[j]
         dist = shapely.distance(net.road, shapely.points(x, y))
@@ -473,14 +506,22 @@ class Field:
         # carriageway, even at the low kerbs, as it is in Network.lay.
         z = self.z
         tread = net.grade[j, i] + high + streets.FALL * np.clip(dist - streets.KERB, 0, 5.0)
-        can_meet = ~self.fixed | self.kind["walk"] | net.shoulder
+        can_meet = ~self.fixed | self.kind["walk"] | net.shoulder | outside
+        apron = self.open_edges & open_land & ~self.kind["bed"]
         if self.forecourt is not None:
             # The school has an open forecourt (O0470 and C0067). Its nominal
             # plot level must give way to the paving, but never at the steps.
-            apron = self.forecourt & open_land & ~grow(self.kind["built"], 2)
-            can_meet |= apron
+            apron |= self.forecourt & open_land & ~grow(self.kind["built"], 2)
+        can_meet |= apron
         good = (dist > 0.60) & can_meet[j, i]
-        z[j[good], i[good]] = tread[good] - 0.010
+        # Allow for the change of slope at a joint underneath the walk.
+        # The soil still meets its exposed back edge 10 mm below the top.
+        under = self.open_edges[j, i] & self.kind["walk"][j, i]
+        depth = np.zeros(len(i))
+        if under.any():
+            inset = shapely.distance(net.walk.boundary, shapely.points(x[under], y[under]))
+            depth[under] = np.clip(inset - 0.10, 0, 1) * 0.025
+        z[j[good], i[good]] = tread[good] - 0.010 - depth[good]
         near[j, i] = good
         # A bound on each of the two orthogonal rises also bounds the
         # steepest line of either triangle in a cell, including diagonals.
@@ -498,10 +539,13 @@ class Field:
             z[j, i] = np.where(low > high, (low + high) / 2, np.clip(z[j, i], low, high))
         # Added roughness must not bring the soil back through the paving.
         self.verge = near | (free & grow(near, 4))
-        if self.forecourt is not None:
+        if apron.any():
             # Hold a strip one grid diagonal wide 10 mm below the tread.
-            # Relax the soil from that strip to the level ground at the school.
+            # Relax the soil from that strip to the level part of the plot.
             bank = apron & ~near & ~self.kind["walk"] & grow(near, 5)
+            # The uphill end of Regina reaches the edge of the mesh.
+            bank[[0, -1], :] = False
+            bank[:, [0, -1]] = False
             j, i = np.nonzero(bank)
             for _ in range(48):
                 z[j, i] = (2 * z[j, i] + z[j - 1, i] + z[j + 1, i] + z[j, i - 1] + z[j, i + 1]) / 6
@@ -1038,7 +1082,7 @@ PIER = [[PIER[0][0] - 12.0, PIER[0][1] - 12.0 * (PIER[1][1] - PIER[0][1]) / (PIE
 MOORING = canon.layer("edge")["piers"]["mooring"]["pieces"][0]["line"]
 LINKS, DECK = (-4162.3, -4208.3, -4257.0), 4.6
 PILES = (-4122.9, -4135.9, -4148.9, -4173.8, -4185.3, -4196.8, -4221.3, -4234.3, -4246.5, -4270.0, -4283.0)
-FERRY = [(2250.0, -4317.0), (2283.0, -4299.6), (2420.0, -4284.0), (2420.0, -4392.0), (2252.0, -4392.0)]
+FERRY = shore.FERRY
 
 
 def eased(points, reach=7.0, n=6):
@@ -2069,6 +2113,8 @@ def plant_beds(g, beds):
 
     def grow(key, x, y, z, size, lean=0.05):
         kinds = g.p[key]
+        if callable(z):
+            z = z(x, y)
         out.setdefault((key, r.randrange(len(kinds))), []).append((x, y, z - 0.015, r.uniform(0, 2 * pi), r.uniform(*size), r.gauss(0, lean)))
 
     for q, z in beds:
@@ -2300,6 +2346,17 @@ def build(names, grey=False):
             if p.get("climb"):
                 # The street climbs along the front of this one, and the pavement at its foot climbs with it.
                 ground = p["level"] + p["climb"] * ((field.x[None] - m.translation.x) * m[0][0] + (field.y[:, None] - m.translation.y) * m[1][0])
+            if key == "regina":
+                # At the uphill end of Regina, bare() is already fading into
+                # the island. Keep the measured fall across the pavement and
+                # kerb here too. Blend over the road, before net.level builds
+                # both sides from one grade. Leave the surveyed core alone.
+                end = Polygon(canon.on_grid(key, [(17, model.FRONT), (34, model.FRONT),
+                                                 (34, -24), (17, -24)]))
+                j, i = np.nonzero(field.cells(end.buffer(20)))
+                d = shapely.distance(end, shapely.points(field.x[i], field.y[j]))
+                share = np.clip((20 - d) / 14, 0, 1)
+                paving[j, i] += share**2 * (3 - 2 * share) * (ground[j, i] - paving[j, i])
             measured = canon.layer("places").get(key, {}).get("street")
             if measured:
                 # Where the pavement at its foot was read point by point, the street lies as measured and not on a level with the rooms (Codex 299).
@@ -2308,7 +2365,7 @@ def build(names, grey=False):
                 # The garden wall bounds the walk in plan, but only the house stands at its floor level.
                 grades.append((feet[key] if name in ("villas", "palazzine", "workers") else plan, ground))
                 floors.append((plan, ground))
-                if p.get("sunk") or p.get("founded"):
+                if p.get("sunk") or p.get("founded") or p.get("walled"):
                     deep.append(plan)            # its own walls go down to the lower ground
             ground = ground - p.get("sunk", 0.0)        # earth that must stay well below a paved terrace
             foot = np.zeros_like(field.dry)
@@ -2342,7 +2399,10 @@ def build(names, grey=False):
             if graded_garden:
                 for wall in getattr(model, "LAND", {}).get(key, {}).get("backs", ()):
                     field.rear_walls.append((key, LineString(canon.on_grid(key, wall))))
-            else:
+            elif not p.get("walled"):
+                # A walled INCIS garden also has a grade of its own. Its
+                # fence can be the outermost object in the footprint.
+                # Never carry the level of the house past that fence.
                 field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
@@ -2351,8 +2411,37 @@ def build(names, grey=False):
                 if key == "school":
                     # Let the grade continue past the two corners of the plot.
                     field.forecourt = field.cells(plot.buffer(2 * STEP))
-                if not graded_garden:
-                    field.level(c & ~seen & ~paved, ground - 0.02)
+                # Open approaches only, in metres on each building's sheet.
+                # Keep the north yard wall at the town hall and the separate
+                # wall before the command porch. See survey/plots-30.md.
+                edge = {"barracks": [(-51, -6), (54, -6)], "casarossa-27": [(4, -19), (11, -19)],
+                        "regina": [(30, -9.6), (55, -9.6)], "club": [(-16, 15), (-13, 18)],
+                        "palazzina-10": [(-6, 1), (-8, 13)]}.get(key)
+                if edge:
+                    field.open_edges |= field.cells(LineString(canon.on_grid(key, edge)).buffer(4 * STEP))
+                if key == "townhall":
+                    wall = LineString(canon.on_grid(key, [(-2, 48.26), (11, 48.26)]))
+                    field.yard_edge |= field.cells(wall.buffer(STEP * 2))
+                if key == "regina":
+                    # The fixed strip of open ground reaches the far side of the road.
+                    # Its fixed grade also has to meet the outer footpath.
+                    far = LineString(canon.on_grid(key, [(8, -23), (46, -23)]))
+                    field.open_edges |= field.cells(far.buffer(4 * STEP))
+                if p.get("walled") or key == "workers-14":
+                    field.enclosures.append(plot)
+                if name == "palazzine":
+                    # Keep the floor at its own datum, but place the six
+                    # gardens at the separate spots on sheet 29. As with
+                    # the villas, set them after the street has its level.
+                    j, i = np.nonzero(c & ~seen & ~paved)
+                    xy = canon.on_sheet(key, zip(field.x[i], field.y[j]))
+                    soil = np.array([p["level"] + model.fall(key, x, y) for x, y in xy])
+                    gardens.append((j, i, soil))
+                elif not graded_garden:
+                    # The club's paths sit 4 mm above the datum. Allow
+                    # for settlement and surface detail beneath them.
+                    clearance = 0.065 if key == "club" else 0.02
+                    field.level(c & ~seen & ~paved, ground - clearance)
                 field.kind["plot"] |= c & ~seen & ~paved
             for x0, y0, x1, y1, low in p.get("front") and (p["front"] if isinstance(p["front"], list) else [p["front"]]) or ():
                 # Ground before a front that lies lower than the rest of the plot.
@@ -2417,7 +2506,12 @@ def build(names, grey=False):
                 field.kind["bed"] |= field.cells(q)
                 c, fall = q.representative_point(), getattr(model, "fall", None)
                 c = m.inverted() @ Vector((c.x, c.y, 0))
-                beds.append((q, p["level"] + 0.03 + (fall(key, c.x, c.y) if fall else 0.0)))
+                if name == "palazzine":
+                    def bed_height(e, n, k=key, grade=fall, base=p["level"]):
+                        return base + 0.03 + grade(k, *canon.on_sheet(k, [(e, n)])[0])
+                    beds.append((q, bed_height))
+                else:
+                    beds.append((q, p["level"] + 0.03 + (fall(key, c.x, c.y) if fall else 0.0)))
             views = {k: dict(v, at=survey.eye(key, v["at"]), to=survey.true(key, v["to"])) for k, v in model.VIEWS.items() if v.get("site", key) == key}
             own = [dict(s, keys=[(k[0], survey.eye(key, k[1]), survey.true(key, k[2]), *k[3:]) for k in s["keys"]]) for s in getattr(model, "SHOTS", []) if s.get("site", key) == key]
             sites[key] = dict(matrix=[list(r) for r in m], turn=p["turn"], views=views, shots=own)

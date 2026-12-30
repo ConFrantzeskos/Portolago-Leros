@@ -12,6 +12,7 @@ Supports two execution backends:
 CLI:
     /tmp/bpy311/bin/python pipeline/engine/mesh_audit.py blend <file.blend> [--prefix Villa] [--json out.json]
     python pipeline/engine/mesh_audit.py mesh <file.glb> [--json out.json]
+    <Blender Python> pipeline/engine/mesh_audit.py survey <town.blend> [--json out.json]
     python pipeline/engine/mesh_audit.py strays [--json out.json]
 """
 from __future__ import annotations
@@ -319,6 +320,75 @@ def audit_blend(
     }
 
 
+def survey_patches(xyz, ground, step=1.25, threshold=0.9, ceiling=7.0):
+    """Compare used dry grid vertices with a surveyed surface, in metres.
+    Keep the highest surface at duplicate grid positions. Split cuts between
+    grid nodes have no independent station. Join eight-neighbours of like sign
+    only, without dropping even a one-node patch or bridging a missing row.
+    """
+    if step <= 0 or threshold < 0:
+        raise ValueError("Expected a positive grid step and a non-negative threshold")
+    xyz = np.asarray(xyz, dtype=float).reshape(-1, 3)
+    if not np.isfinite(xyz).all():
+        raise ValueError("Non-finite terrain vertex")
+    ij = np.rint(xyz[:, :2] / step).astype(np.int64)
+    mask = (xyz[:, 2] > 0) & (ij * step == xyz[:, :2]).all(axis=1)
+    keys, back = np.unique(ij[mask], axis=0, return_inverse=True)
+    top = np.full(len(keys), -np.inf)
+    np.maximum.at(top, back.ravel(), xyz[mask, 2])
+    e, n = (keys * step).T
+    ref = ground(e, n)
+    good = np.isfinite(ref) & (ref <= ceiling)
+    delta = top - ref
+    bad = np.flatnonzero(good & (np.abs(delta) > threshold))
+    remaining = {tuple(keys[i]): i for i in bad}
+    patches = []
+    for seed in bad:
+        key = tuple(keys[seed])
+        if key not in remaining:
+            continue
+        part = [remaining.pop(key)]
+        for i in part:
+            a, b = keys[i]
+            for x in (a - 1, a, a + 1):
+                for y in (b - 1, b, b + 1):
+                    j = remaining.get((x, y))
+                    if j is not None and delta[i] * delta[j] > 0:
+                        part.append(remaining.pop((x, y)))
+        peak = max(part, key=lambda j: abs(delta[j]))
+        patches.append(dict(nodes=len(part), west=e[part].min(), east=e[part].max(),
+                            south=n[part].min(), north=n[part].max(), peak_e=e[peak],
+                            peak_n=n[peak], built=top[peak], survey=ref[peak], delta=delta[peak]))
+    return dict(grid_m=step, threshold_m=threshold, survey_ceiling_m=ceiling,
+                checked=int(good.sum()), beyond=int(len(bad)),
+                patches=sorted(patches, key=lambda p: -p["nodes"]))
+
+
+def audit_survey(path, threshold=0.9, ceiling=7.0):
+    """Read just the used ground triangles from a saved town, or their XYZ array."""
+    sys.path.insert(0, str(VISION_DIR))
+    import canon
+    if Path(path).suffix == ".npy":
+        xyz = np.load(path, mmap_mode="r", allow_pickle=False)
+    else:
+        import bpy
+        with bpy.data.libraries.load(str(Path(path).resolve())) as (src, dst):
+            if "Town ground" not in src.objects:
+                raise ValueError("No Town ground in the scene")
+            dst.objects = ["Town ground"]
+        obj = dst.objects[0]
+        bpy.context.scene.collection.objects.link(obj)
+        bpy.context.view_layer.update()
+        mesh = obj.data
+        co = np.empty((len(mesh.vertices), 3), dtype=np.float32)
+        mesh.vertices.foreach_get("co", co.ravel())
+        used = np.empty(len(mesh.loops), dtype=np.int32)
+        mesh.loops.foreach_get("vertex_index", used)
+        m = np.asarray(obj.matrix_world)
+        xyz = co[np.unique(used)] @ m[:3, :3].T + m[:3, 3]
+    return survey_patches(xyz, canon.ground, threshold=threshold, ceiling=ceiling)
+
+
 def stray_report() -> dict[str, Any]:
     """Count hardcoded grid coordinates still living in pipeline/vision/*.py outside canon/*.toml."""
     by_file: dict[str, int] = {}
@@ -347,12 +417,20 @@ def main(argv: list[str] | None = None) -> int:
     p_m.add_argument("mesh")
     p_m.add_argument("--json", dest="out_json")
 
+    p_g = sub.add_parser("survey", help="Compare saved Town ground or a ground triangle array with canon.ground")
+    p_g.add_argument("source", help="Town .blend or .npy of used XYZ vertices")
+    p_g.add_argument("--threshold", type=float, default=0.9)
+    p_g.add_argument("--ceiling", type=float, default=7.0, help="Maximum surveyed height in metres")
+    p_g.add_argument("--json", dest="out_json")
+
     p_s = sub.add_parser("strays", help="Structured stray-coordinate burndown report")
     p_s.add_argument("--json", dest="out_json")
 
     args = ap.parse_args(argv)
     if args.cmd == "blend":
         res = audit_blend(args.blend, name_filter=args.prefix, float_tol_m=args.tol, ground=args.ground)
+    elif args.cmd == "survey":
+        res = audit_survey(args.source, args.threshold, args.ceiling)
     elif args.cmd == "mesh":
         res = audit_trimesh(args.mesh)
     else:
@@ -364,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote {args.out_json}")
     else:
         print(text)
-    if args.cmd == "blend":
+    if args.cmd == "blend" or (args.cmd == "survey" and "bpy" in sys.modules):
         sys.stdout.flush()
         os._exit(0)
     return 0

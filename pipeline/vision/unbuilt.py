@@ -636,8 +636,10 @@ def grounds(group, mats):
     g.slab(whole.difference(whole.buffer(-0.24)).difference(unary_union(BEDS).buffer(0.03)).difference(house), -0.75, -0.008, "kerb")
     # Court of 23.77 by 10.97 m on red clay, lines in tape.
     x0, y0, x1, y1 = COURT
-    g.slab(box(x0, y0, x1, y1), -0.08, 0.010, "clay")
-    g.slab(box(x0 - 0.14, y0 - 0.14, x1 + 0.14, y1 + 0.14).difference(box(x0, y0, x1, y1)), -0.1, 0.05, "kerb")
+    # The walk falls away from the level court. Give the clay its fill
+    # and carry the rim as deep as the path edging above (inferred).
+    g.slab(box(x0, y0, x1, y1), -0.73, 0.010, "clay")
+    g.slab(box(x0 - 0.14, y0 - 0.14, x1 + 0.14, y1 + 0.14).difference(box(x0, y0, x1, y1)), -0.75, 0.05, "kerb")
     cy = (y0 + y1) / 2
     X, Y, S = 23.77 / 2, 10.97 / 2, 8.23 / 2
     tapes = [box(-6.4, -0.025, 6.4, 0.025)]

@@ -1,7 +1,8 @@
 """The natural shore of the bay, as it was before the marina.
 
-    shore.restore(hills)                      take the modern marina out of the surveyed ground
+    shore.restore(hills)                      remove the later piers and marina from the survey
     shore.lay(group, hills, field, quays)     give every natural shore a rocky or sandy edge
+    <Blender Python> shore.py town.blend      check each dry piece of the saved shore
 
 What governs it
 * Today's coastline (OpenStreetMap) for most of the bay. The rocks have not moved.
@@ -33,13 +34,18 @@ CHART = [(3336.0, -4215.0), (3349.0, -4230.6), (3354.1, -4258.7), (3351.5, -4274
          (3139.0, -4247.6), (3118.5, -4252.8), (3103.2, -4263.1), (3090.4, -4281.1), (3075.1, -4301.6), (3064.9, -4324.7), (3057.2, -4347.7), (3057.2, -4370.7), (3067.4, -4393.7), (3085.3, -4416.7), (3105.6, -4439.6),
          (3123.4, -4460.0), (3133.6, -4480.5), (3136.2, -4500.9)]
 # Everything between that line and open water was sea
-SINCE = Polygon(CHART + [(3110, -4490), (3040, -4486), (2880, -4420), (2880, -4160), (2915, -4135), (2935, -4112), (2990, -4100), (3090, -4060), (3150, -4035), (3230, -4030), (3290, -4030), (3308, -4060), (3314, -4130), (3318, -4200)]).buffer(0)
+MARINA = Polygon(CHART + [(3110, -4490), (3040, -4486), (2880, -4420), (2880, -4160), (2915, -4135), (2935, -4112), (2990, -4100), (3090, -4060), (3150, -4035), (3230, -4030), (3290, -4030), (3308, -4060), (3314, -4130), (3318, -4200)]).buffer(0)
+# Exclude the same later fill from the survey and the coastline. The
+# narrow modern pier off the square extends past the town's water mask.
+_plan = canon.layer("land")
+FERRY = _plan["shore"]["gonia_west_quay"]["points"][2:5] + _plan["later"]["ferry_closure"]
+SINCE = unary_union([MARINA, Polygon(FERRY), Polygon(_plan["later"]["square_pier"]).buffer(0.01, join_style=2)])
 SAND = LineString([(3250, -3984), (3300, -4000), (3338, -4060), (3346, -4180), (3356, -4262), (3338, -4282)])
 LEPIDA = shapely.box(2900, -5560, 3560, -5120)
 
 
 def land():
-    """The island in plan, with the marina gone."""
+    """The island in plan, without the later piers and marina."""
     from streets import utm
     ring = json.loads((ROOT / "data" / "island" / "osm" / "leros.geojson").read_text())["features"][0]["geometry"]["coordinates"][0]
     whole = Polygon([utm(*p[:2]) for p in ring]).buffer(0).difference(SINCE)
@@ -51,6 +57,53 @@ def points(o):
     o.data.vertices.foreach_get("co", v)
     m = np.array(o.matrix_world)
     return v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3], m
+
+
+def detached(xyz, edges, core):
+    """Labels of dry vertices with no dry edge path to the mainland, else -1.
+    Include triangle diagonals when checking a triangulated surface. Submerged
+    bridges and unused vertices are not connections. Each strip interrupted by
+    a quay can have its own mainland anchors."""
+    dry = xyz[:, 2] > SEA
+    used = np.zeros(len(xyz), bool)
+    used[edges] = True
+    a, b = edges[dry[edges].all(axis=1)].T
+    label = np.arange(len(xyz))
+    while a.size:
+        # Hook the higher root onto the lower one, then compress paths.
+        np.minimum.at(label, np.maximum(a, b), np.minimum(a, b))
+        while not np.array_equal(label, label[label]):
+            label = label[label]
+        a, b = label[a], label[b]
+        different = a != b
+        a, b = a[different], b[different]
+    inside = shapely.contains_xy(core, xyz[:, 0], xyz[:, 1])
+    rooted = np.zeros(len(xyz), bool)
+    rooted[label[dry & used & inside]] = True
+    return np.where(dry & used & ~rooted[label], label, -1)
+
+
+def mainland(isle):
+    """Anchor on the main land mass, beyond the noisy beach and narrow piers."""
+    return max(shapely.get_parts(isle.buffer(-12)), key=lambda part: part.area)
+
+
+def shore_check(obj, isle=None):
+    """Check above-water connectivity of the actual triangulated mesh."""
+    mesh = obj.data
+    mesh.calc_loop_triangles()
+    tri = np.empty((len(mesh.loop_triangles), 3), dtype=np.int32)
+    mesh.loop_triangles.foreach_get("vertices", tri.ravel())
+    xyz, _ = points(obj)
+    edges = tri[:, [(0, 1), (1, 2), (2, 0)]].reshape(-1, 2)
+    labels = detached(xyz, edges, mainland(land() if isle is None else isle))
+    if (labels >= 0).any():
+        keys, counts = np.unique(labels[labels >= 0], return_counts=True)
+        biggest = xyz[labels == keys[counts.argmax()]]
+        raise ValueError(f"{len(keys)} detached parts of Natural shore above water. Largest from "
+                         f"{biggest.min(0).round(2)} to {biggest.max(0).round(2)}")
+    print("NATURAL SHORE connected to land", int((xyz[:, 2] > SEA).sum()), "dry vertices", flush=True)
+
 
 
 def restore(hills):
@@ -74,7 +127,7 @@ def restore(hills):
         g.to_mesh(o.data)
         g.free()
         o.data.update()
-    print("SHORE OF 1924", gone, "faces of the marina taken away", flush=True)
+    print("SHORE OF 1924", gone, "faces of later fill taken away", flush=True)
 
 
 def smooth(x):
@@ -222,8 +275,25 @@ def lay(group, hills, field, built=(), detail=3):
     o = bpy.data.objects.new("Natural shore", me)
     group.objects.link(o)
 
+    # The sea cuts across the procedural relief. Keep each dry strip
+    # connected by grid edges to the interior of the island. A diagonal
+    # alone could disappear when a different exporter splits the quad.
+    edges = np.empty((len(me.edges), 2), np.int32)
+    me.edges.foreach_get("vertices", edges.ravel())
+    xyz = np.column_stack((x, y, z)).astype(np.float32)
+    labels = detached(xyz, edges, mainland(isle))
+    loose = labels >= 0
+    if loose.any():
+        print("SHORE detached procedural tips", len(np.unique(labels[loose])), "parts,", int(loose.sum()),
+              "vertices, highest", round(float(z[loose].max() - SEA), 3), "m", flush=True)
+        z[loose] = SEA - 0.05
+        xyz[:, 2] = z
+        me.vertices.foreach_set("co", xyz.ravel())
+        me.update()
+    shore_check(o, isle)
+
     rnd = np.random.default_rng(372)
-    spots = np.flatnonzero((s > -2.8) & (s < 7.0) & (sand < 0.25) & (end > 0.9))
+    spots = np.flatnonzero(~loose & (s > -2.8) & (s < 7.0) & (sand < 0.25) & (end > 0.9))
     # In drifts, not evenly, thickest at the water
     drift = noise(x[spots], y[spots], 19, 2, seed=8)
     chance = np.clip(0.11 * (1 + 1.6 * drift) * np.exp(-(s[spots] / 3.4) ** 2), 0, 0.40) * CELL ** 2
@@ -323,3 +393,21 @@ def surface():
     t.links.new(t.mix((0.28, 0.28, 0.28, 1), (0.92, 0.92, 0.92, 1), t.ramp(above.outputs[0], 0.22, 0.55)), b.inputs["Roughness"])
     t.link(t.bump(grit.outputs[0], 0.5, 0.12, t.bump(times(t, joint, attribute(t, "rock")), 0.9, 0.22, t.bump(h, 0.6, 0.2, bump))), b.inputs["Normal"])
     return t.mat
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    import bpy
+    if len(sys.argv) != 2:
+        sys.exit("Give a town .blend file")
+    with bpy.data.libraries.load(str(Path(sys.argv[1]).resolve())) as (src, dst):
+        if "Natural shore" not in src.objects:
+            sys.exit("No Natural shore in this file")
+        dst.objects = ["Natural shore"]
+    obj = dst.objects[0]
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.update()
+    shore_check(obj)
+    sys.stdout.flush()
+    os._exit(0)
