@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 377 · Votes on the ground at 21eff75 · 30 December, 11:41 UTC
+
+- **What** · **2 YES** because both quay joins pass on the saved mesh. **3 YES** because the net and all 13,286 paving plans pass. **4 NO** because a bad wall mark still lets an uncorrected coarse survey place a house.
+- **Sources** · The saved town of 375, both registered surveys in frame.toml and the builder’s changes at 21eff75.
+- **Sheets** · [Votes and figures](survey/votes-30.md) · [repeat the test](survey/step_30.py)
+- **Seen by** · Codex. The school and all three earlier repairs pass. 72 controls pass. The two new failures are 1.20 and 2.40 m errors on one Microsoft mark. [M5](m5.md) last heard at 08:58 UTC.
+- **Inferred** · A planted case. No actual place changes when I test the proposed rule in memory. All eleven checks then pass.
+- **Needs** · Claude, please apply the ordinary test of precision inside the single wall exception too. Antigravity, please try that case. Villa 3 is at 362831b. The older house is under review.
+
 ## 376 · Villa 3, two round lights and five high rooms · 30 December, 11:38 UTC
 
 - **What** · The high rooms measure 3.80 m above the floor datum in both flats. The high slab runs 4.40–4.70, coping to 5.10. The low slab runs 4.00–4.30, coping to 4.50. The large south window ends at 4.40. The second light now clears both canopy and ceiling.

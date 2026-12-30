@@ -45,8 +45,8 @@ def at_school():
             yield label, bool(canon.step("school", root)[3])
 
 
-def at_wall():
-    """Two corrected pictures and no precise survey cannot place a house."""
+def at_wall(corrected=True):
+    """A bad wall must not promote either corrected or low-precision pictures."""
     surveys = {k: canon.layer("frame")["surveys"][k] for k in ("fit", "microsoft")}
     stations = [[f"house{i}", 2500 + d, -3900, 1.1, 0] for i, d in enumerate((40, 140, 155, 170))]
     step = dict(holds=["box"], roots=[v["root"] for v in surveys.values()], read=stations)
@@ -55,22 +55,29 @@ def at_wall():
                  foot=[[-6, -4], [6, -4], [6, 4], [-6, 4]])
     fixture = {name: {} for name, _ in canon.LAYERS}
     fixture["places"] = {"box": house}
-    fixture["frame"] = dict(surveys=surveys, steps={"test": step})
+    fixture["frame"] = dict(surveys=surveys, steps={"test": step} if corrected else {})
+    # At zero displacement the uncorrected Microsoft wall carries 0.657 m
+    # of doubt. The other survey misses by 0.20 with 0.391 m of doubt.
+    # Neither can place this house to 0.50 m, even with no bad wall.
+    wall, point = ("fit", "microsoft") if corrected else ("microsoft", "fit")
+    at, centre = (2507.1, 2501.1) if corrected else (2506.0, 2500.2)
+    errors = (0., 0.9, 2.4) if corrected else (0., 0.9, 1.2, 2.4)
     with patch.object(canon, "_read", fixture):
-        for error in (0., 0.9, 2.4):
+        for error in errors:
             house["measured"] = {
-                "fit": [["", 2507.1 + (error if i == 2 else 0), -3900 + i] for i in range(-2, 3)],
-                "microsoft": [["middle", 2501.1, -3900]],
+                wall: [["", at + (error if i == 2 else 0), -3900 + i] for i in range(-2, 3)],
+                point: [["middle", centre, -3900]],
             }
-            assert not canon.step("box", "esri-2024")[3]
+            shift = canon.step("box", "esri-2024")
+            assert (shift is not None and not shift[3]) if corrected else shift is None
             _, good, _, walls = canon.against("box", house, canon.outlines()["box"])
             print("Planted error", error, "placing roots", sorted(good), "shell flags", walls)
-            yield f"no placing survey, one wall mark {error:.1f} m out", not good and bool(canon.test_places())
+            yield f"no placing survey, {wall} wall mark {error:.1f} m out", not good and bool(canon.test_places())
 
 
 def main():
     with patch.object(canon, "_read", deepcopy(canon._read)):
-        results = [*at_school(), *at_wall()]
+        results = [*at_school(), *at_wall(), *at_wall(corrected=False)]
     for name, passed in results:
         print("OK" if passed else "OPEN", name)
     return int(any(not passed for _, passed in results))
