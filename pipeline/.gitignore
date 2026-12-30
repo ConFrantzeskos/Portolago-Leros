@@ -5,3 +5,7 @@ __pycache__/
 *.wav
 *.blend
 *.blend[0-9]*
+# What the moving layers and the viewer are made from
+!vision/alive/scenes/*.json
+!web/package.json
+!web/package-lock.json

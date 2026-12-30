@@ -44,10 +44,34 @@
   <p class="tag">Architectural atlas · Dodecanese</p>
   <h1 id="island-title">Leros in 3D</h1>
   <p class="lede">Start at the quays of Gonia, follow the waterfront into Lakki and look across the bay to the former seaplane station at Lepida.</p>
-  <div class="actions"><a href="#explore">Explore the map <span aria-hidden="true">↓</span></a><a href="https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend">Download Leros.blend</a></div>
+  <div class="actions"><a href="#model">Walk the model <span aria-hidden="true">↓</span></a><a href="#explore">Explore the map</a><a href="https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend">Download Leros.blend</a></div>
  </div>
  <figure><a href="leros-gonia.jpg"><img src="leros-gonia.jpg" fetchpriority="high" alt="The Gonia waterfront in the island model, at the western end of Lakki"></a>
  <figcaption>Gonia · The long warehouse reaches inland from the quay.</figcaption></figure>
+</section>
+<section id="model" class="container" aria-labelledby="model-title">
+ <div class="map-head">
+  <h2 id="model-title">Walk round the island</h2>
+  <div role="group" aria-label="Model view" id="model-views" hidden>
+   <button type="button" data-model="leros">Leros</button>
+   <button type="button" data-model="centre">Lakki</button>
+   <button type="button" data-model="gonia">Gonia</button>
+  </div>
+ </div>
+ <div id="model-frame">
+  <div id="stage"><img src="leros-centre.jpg" alt="The market and the surrounding streets of Lakki in the island model"></div>
+  <button type="button" id="model-open" hidden>Open the model in 3D <span id="model-size">11 MB</span></button>
+  <div id="model-bar" hidden>
+   <p id="model-place" aria-live="polite"></p>
+   <div role="group" aria-label="Move the view">
+    <button type="button" data-move="left" aria-label="Turn left">↺</button><button type="button" data-move="right" aria-label="Turn right">↻</button><button type="button" data-move="in" aria-label="Zoom in">+</button><button type="button" data-move="out" aria-label="Zoom out">−</button><button type="button" id="model-full" aria-label="Full screen">⛶</button>
+   </div>
+  </div>
+ </div>
+ <div class="model-notes">
+  <label id="lost-toggle" hidden><input type="checkbox" id="lost"> Show the lost buildings</label>
+  <p id="model-help">The browser model has the same terrain and buildings as the Blender file. It opens here with JavaScript and WebGL.</p>
+ </div>
 </section>
 <section id="explore" class="container" aria-labelledby="maps-title">
  <div class="map-head">

@@ -1,0 +1,41 @@
+building,feature,reading,x_px,y_px,dx_px,dy_px,upper_feature,upper_x_px,upper_y_px,upper_dx_px,upper_dy_px,confidence,note
+hotel,left edge of tower passage,candidate,378,343.5,2,2,passage underside left,381,276,2,1,weak,Thin shaded upright fades into pale strip before lower band. Adjacent foot partly covered by car
+hotel,band below left upright,band,378,348,1,1,,,,,,fair,Dark horizontal strip extends from left. Identity uncertain
+hotel,right edge of tower passage,occluded,,,,,passage underside right,428,276,2,1,can't tell,Car and rider across base
+hotel,left edge of opening further right,occluded,,,,,opening head left,478,301,2,2,can't tell,Parked car
+hotel,right edge of opening further right,occluded,,,,,opening head right,501,301,2,2,can't tell,Parked car and foreground building
+townhall,clipped left bay right,opening,7,334,2,1.5,opening head right,13,293,1.5,1,fair,Sloping shadow edge
+townhall,first full wide bay left,opening,30,334,1,1,opening head left,31,295,1,1,firm,Vertical edge at pale strip
+townhall,first full wide bay right,opening,68.5,334.5,1.5,1,opening head right,74,296,1,1,fair,Sloping shadow edge
+townhall,second wide bay left,opening,90.5,335,1,1,opening head left,91,297.5,1,1,firm,Vertical edge at pale strip
+townhall,second wide bay right,occluded,,,,,opening head right,132,299,1,1,can't tell,Car covers return
+townhall,first white pier,candidate,19,337,3,2,band centre above,19,274,2,1,weak,Faint local darkening below white face
+townhall,second white pier,candidate,80,338,3,2,band centre above,80,277.5,2,1,weak,Faint local darkening below white face
+townhall,first narrow bay left,opening,161,337,2,1,opening head left,155,300,1,1,fair,Sloping shadow edge near car
+townhall,first narrow bay right,opening,174,337,1.5,1,opening head right,175.5,300,1,1,fair,Vertical edge at pale strip
+townhall,second narrow bay left,opening,190,338,1.5,1,opening head left,185,300,1,1,fair,Sloping shadow edge
+townhall,second narrow bay right,opening,204,338,1,1,opening head right,205.5,300,1,1,firm,Vertical edge at pale strip
+townhall,third narrow bay left,opening,221,339,1.5,1,opening head left,216,300,1,1,fair,Sloping shadow edge
+townhall,third narrow bay right,occluded,,,,,,,,,,can't tell,Pedestrian crosses foot and fronds cross head
+townhall,wide bay behind palm left,opening,262,340.5,1.5,1,opening head left,261,301,1.5,1,fair,Pedestrian near left but corner visible
+townhall,wide bay behind palm right,opening,302,341.5,1.5,1,opening head right,304,302,1.5,1,fair,Trunk obscures centre only
+townhall,last bay left,occluded,,,,,,,,,,can't tell,Car and palm fronds
+townhall,last bay right,opening,362,342.5,1.5,1,opening head right,368,304.5,1.5,1,fair,Sloping shadow edge
+townhall,strip beneath first narrow pier,band,180,345.5,1,1,,,,,,fair,White on white below openings hides pier contact
+townhall,strip beneath second narrow pier,band,210,345.5,1,1,,,,,,fair,White on white below openings hides pier contact
+townhall,strip beside palm,band,270,345.5,1,1,,,,,,firm,Separate dark horizontal band
+townhall,strip right of palm,band,310,347,1,1,,,,,,fair,Separate horizontal band
+townhall,strip below last bay,band,365,347.5,1,1,,,,,,firm,Separate horizontal band
+cinema,leftmost narrow upright,occluded,,,,,lintel underside,539,268,3,2,can't tell,Foreground car
+cinema,first wide pier,occluded,,,,,lintel underside left edge,582,268,3,2,can't tell,Foreground car hides foot
+cinema,second wide pier left,landing,647.5,363.5,1.5,1.5,lintel underside left edge,649,267,2,2,fair,Lower illuminated face merges with landing beside dark opening
+cinema,second wide pier right,landing,660.5,364,2,1.5,lintel underside right edge,668,268,3,2,weak,Shaft shadow and side face merge. Bright foot ends before side face
+cinema,right upright left edge,candidate,732,369.5,2,2,lintel underside,734,268,3,2,weak,Dark reveal ends at higher stair. White face merges with tread
+cinema,lowest riser at x610,paving,610,379.5,1,1,,,,,,firm,Dark lower edge to light pavement
+cinema,lowest riser at x653,paving,653,381,1,1,,,,,,firm,Dark lower edge to light pavement
+cinema,lowest riser at x705,paving,705,383,1,1,,,,,,firm,Dark lower edge to light pavement
+cinema,lowest riser at x750,paving,750,385,1,1,,,,,,firm,Dark lower edge to light pavement
+cinema,lowest riser right tip,paving,777,385,2,1.5,,,,,,fair,Last visible dark corner. Left end hidden by car
+cinema,lowest tread right tip,tread,777,381,2,1,,,,,,fair,Bright nose
+cinema,next tread right tip,tread,764,376.5,2,1,,,,,,fair,Bright nose
+cinema,third tread right tip,tread,752,371.5,2,1,,,,,,fair,Bright nose

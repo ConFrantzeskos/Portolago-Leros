@@ -1,0 +1,80 @@
+{
+  "picture": [1998, 1466],
+  "focal": [2556.0, 25.0],
+  "start": {
+    "east": 2963.7,
+    "north": -4046.4,
+    "height": 11.8,
+    "azimuth": 316.5,
+    "down": 3.2,
+    "roll": -0.9,
+    "focal": 2556.0,
+    "centre": [998.5, 732.5]
+  },
+  "ties": [
+    {
+      "what": "Mercato tower SW top",
+      "at": [568.0, 513.0],
+      "is": [2715.243, -3858.616, 21.687]
+    },
+    {
+      "what": "Mercato tower SE top",
+      "at": [612.0, 516.0],
+      "is": [2720.702, -3856.932, 21.687]
+    },
+    {
+      "what": "Hotel tower SW top",
+      "at": [210.0, 581.0],
+      "is": [2705.968, -3901.546, 14.32]
+    },
+    {
+      "what": "Querini sea-west SE roof",
+      "at": [629.0, 622.0],
+      "is": [2822.366, -3935.036, 9.694]
+    },
+    {
+      "what": "Querini sea-west SE foot",
+      "at": [629.0, 750.0],
+      "is": [2822.366, -3935.036, 1.106]
+    },
+    {
+      "what": "Customs SW roof corner",
+      "at": [1004.0, 639.0],
+      "is": [2867.634, -3944.737, 9.305]
+    },
+    {
+      "what": "Customs SE roof corner",
+      "at": [1172.0, 641.0],
+      "is": [2882.587, -3948.392, 9.305]
+    },
+    {
+      "what": "Customs SW footpath base",
+      "at": [1004.0, 777.0],
+      "is": [2867.634, -3944.737, 1.36]
+    },
+    {
+      "what": "Mercato tower NE top (held)",
+      "at": [653.0, 516.0],
+      "is": [2718.138, -3847.721, 21.687],
+      "held": true
+    },
+    {
+      "what": "Hotel tower SE top (held)",
+      "at": [259.0, 580.0],
+      "is": [2712.898, -3900.332, 14.32],
+      "held": true
+    },
+    {
+      "what": "Hotel tower NE top (held)",
+      "at": [295.0, 580.0],
+      "is": [2710.733, -3893.781, 14.32],
+      "held": true
+    },
+    {
+      "what": "Querini S-sea SE roof (held)",
+      "at": [965.0, 620.0],
+      "is": [2845.715, -3925.174, 10.037],
+      "held": true
+    }
+  ]
+}

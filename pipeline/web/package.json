@@ -1,0 +1,19 @@
+{
+  "name": "portolago-island-viewer",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "bundle": "esbuild viewer.js --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=../../docs/leros-3d.js",
+    "ground": "gltfpack -i ../../work/web/leros-ground.glb -o ../../docs/leros-ground.glb -cc -kn -ke -vpf -vp 16",
+    "sites": "gltfpack -i ../../work/web/leros-sites.glb -o ../../docs/leros-sites.glb -cc -kn -ke -vp 16",
+    "build": "npm run bundle && npm run ground && npm run sites && python3 credit.py && cp ../../work/web/leros-3d.json ../../docs/leros-3d.json"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltfpack": "1.3.0"
+  }
+}

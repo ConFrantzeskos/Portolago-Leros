@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leros and Portolago · 1938</title>
+<script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.dataset.embed = '1'</script>
+<link rel="stylesheet" href="chart.css">
+<script defer src="chart-data.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="folio">Leros <span>1938</span></p>
+    <h1 id="title"></h1>
+  </header>
+  <div class="sheet">
+    <canvas role="img" aria-labelledby="title" aria-describedby="caption"></canvas>
+  </div>
+  <div class="controls">
+    <div class="stops" role="group" aria-label="Chart views">
+      <button type="button">Sea lanes</button>
+      <button type="button">Islands</button>
+      <button type="button">Bay</button>
+    </div>
+    <div class="transport">
+      <button type="button" id="play">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="start" d="M3 1 15 8 3 15Z"/>
+          <path class="pause" d="M3 1h3v14H3zM10 1h3v14h-3z"/>
+        </svg>
+        <span>Play</span>
+      </button>
+      <input type="range" min="0" max="26" step=".01" value="0" aria-label="Chart position in seconds" aria-controls="title caption">
+      <time id="elapsed">0:00</time><span class="length">/ 0:26</span>
+    </div>
+  </div>
+  <p id="caption" aria-live="polite" aria-atomic="true"></p>
+  <dl>
+    <div><dt>Bay to Turkey</dt><dd>34 km</dd></div>
+    <div><dt>Bay entrance</dt><dd><small>about</small> 420 m</dd></div>
+    <div><dt>Entrance to quay</dt><dd>2.9 km</dd></div>
+  </dl>
+  <footer>
+    <div class="credits">
+      <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+      <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></span>
+    </div>
+    <nav aria-label="Related material">
+      <a href="README.md">Sources</a>
+      <a class="film" href="../films/board/main/index.html#3">Film, cue 03</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

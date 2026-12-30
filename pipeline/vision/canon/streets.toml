@@ -1,0 +1,239 @@
+# Layer 3: streets.
+#
+# STATE: OPEN. Measured blind by one surveyor (B) on the air photograph of 1940, with a camera fitted without these kerbs, and compared with today's picture.
+# Codex has five widths of his own. Antigravity still to come.
+#
+# Every closed line is the outer face of the kerbstones of one block. `stone` gives their height, their width and the cement gutter before them where a photograph shows them;
+# without it they are as wide as streets.KERB and as high as canon.KERB_HIGH, as the photograph of 1936 has them north of the market. What lies between the blocks is carriageway. Straight runs and true arcs only.
+# `holds` names the buildings that have to stand inside that kerb.
+
+[lines.north_block]
+holds = ["querini"]
+name = "The block north of the shops"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Esri World Imagery, 10 August 2024", "photograph of the T.E.M.I. house along the north street, 1930s (Patras thesis 2016, fig. 104)", "photograph of the market past the T.E.M.I. corner, 1930s (AIAL booklet, p. 11)"]
+roots = ["oblique-1940", "esri-2024", "temi-street", "temi-corner"]
+note = "Traced a third time on 28 December, with the camera of 1940 that holds the shops' own corners too, at the ground's true height, which climbs 1.25 m in every hundred to the north: 377 readings, half within 0.12 m. Hidden: 16 m on the west side, behind the roof of the west house. Two street photographs of the 1930s that had no part in it, whose cameras hold the market, have the kerb along the north street on this line for its whole length, to about 0.1 m"
+may_be_out = 0.4
+parts = [
+  { arc = [2757.032, -3825.226, 4.200, -164.8400, -258.9106] },
+  { to = [2802.587, -3812.017] },
+  { arc = [2811.715, -3858.585, 47.454, 101.0894, 13.5903] },
+  { arc = [2854.021, -3848.358, 3.929, 13.5903, -86.3742] },
+  { to = [2764.046, -3857.996] },
+  { arc = [2763.856, -3855.002, 3.000, -86.3742, -164.8400] },
+]
+
+[lines.upper_shops]
+holds = ["querini"]
+name = "The block of the upper curved shops, Via Querini"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Via Querini about 1938, film/site/archive/querini.jpg", "postcard Una via, about 1936 (exhibition panel 17)", "Esri World Imagery, 10 August 2024", "two photographs of today along the street to the north"]
+roots = ["oblique-1940", "street-1938", "postcard-1936", "esri-2024", "street-today"]
+note = "The line is the face of the stone. Along Via Querini and round the ochre house it was read on the air photograph of 1940: 222 readings, half within 0.08 m. What shows there is the outer edge of a pale strip, and the street photograph of about 1938 says what the strip is: a low stone, 0.08 m high and 0.15 wide, with a gutter of cement 0.38 m wide before it. North from two photographs of today, whose cameras hold the market's tower: 2.1 m from the houses, and run on it meets the kerb of 1940 round the ochre corner to 0.12 m, so it still lies where it lay. West from the picture of 2024, beside parked cars. The bend at the north-west is as tight as the same photographs ask: their kerb runs straight on to east 2771.5"
+may_be_out = 0.5                             # west and north-west; north 0.4, because a street photograph of the 1930s would have it nearer the houses; south and east 0.3
+stone = { high = 0.08, wide = 0.15, gutter = 0.38 }
+parts = [
+  { arc = [2771.174, -3869.388, 6.000, -165.9400, -266.8341] },
+  { to = [2850.929, -3858.967] },
+  { arc = [2851.542, -3870.050, 11.100, 93.1659, -13.8879] },
+  { to = [2856.906, -3894.599] },
+  { arc = [2854.301, -3893.955, 2.684, -13.8879, -108.4102] },
+  { arc = [2818.241, -4002.290, 111.495, 71.5898, 113.2188] },
+  { arc = [2773.733, -3898.539, 1.400, -66.7812, -165.9400] },
+  { to = [2765.354, -3870.845] },
+]
+
+[lines.lower_shops]
+holds = ["querini"]
+name = "The block of the lower curved shops, towards the sea"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["air photograph of 1940", "Via Querini about 1938, film/site/archive/querini.jpg", "postcard Una via, about 1936 (exhibition panel 17)", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "street-1938", "postcard-1936", "esri-2024"]
+note = "The line is the face of the stone, with the same gutter before it as across the street. East, the south-east curve and the eastern end of the north from the air photograph of 1940: 123 readings, half within 0.11 m. West and the south-west corner from the postcard taken at the corner of the cinema, about 1936: seventeen points on one straight run and one arc of 18.6 m, none further off than 0.12 m. Between the two, along the long front to the sea, nobody shows it: straight, touching both curves, which leaves an even 2.3 to 2.5 m before the houses, as on every other side. The rest of the north lies under the canopy in 1940 and runs on round the same centre as the kerb opposite"
+may_be_out = 0.5                             # the long sea front and the north-west corner; the rest 0.3
+stone = { high = 0.08, wide = 0.15, gutter = 0.38 }
+parts = [
+  { arc = [2777.448, -3907.388, 1.500, -164.3854, -246.7397] },
+  { arc = [2818.241, -4002.290, 104.798, 113.2603, 70.9205] },
+  { arc = [2851.706, -3905.537, 2.421, 70.9205, -14.8110] },
+  { to = [2850.494, -3919.560] },
+  { arc = [2827.123, -3913.733, 24.086, -14.0000, -94.9140] },
+  { to = [2796.208, -3935.250] },
+  { arc = [2797.800, -3916.732, 18.586, -94.9140, -164.3854] },
+  { to = [2776.003, -3907.792] },
+]
+
+[lines.market]
+holds = ["market"]
+name = "The block of the market and its court"
+kind = "block"
+grade = "B"
+state = "built"
+closed = true
+sources = ["KAAF's survey, its two drawings of the ground floor", "air photograph of 1940", "Esri World Imagery, 10 August 2024", "Three prints of the 1930s"]
+roots = ["kaaf-survey", "oblique-1940", "esri-2024"]
+note = "The foot of the lower step round the shops, and west of the tower the kerb of the open court. By the survey, which is the finest of the four, set out from the walls where eight pictures and the drawings now put them: 1.87 m from the east and south fronts, as a photograph from the air of today has it too, and 2.45 m from the north one. The line drawn before from the air photograph and the satellite alone lay 0.2 to 1.0 m outside it on the north, east and south and up to 2 m inside it at the south-west corner. The west side and its two corners are today's. The street was cast against it with a gutter of finer cement, pale on three photographs of the 1930s and on that of 1940, and still there: 0.9 m wide on the east side today and on the south side in 1940, up to 1.2 m on the east side then. On the north and west it is taken over from there"
+stone = { high = 0.13, wide = 0.32, gutter = 0.9 }
+may_be_out = 0.5
+parts = [
+  { arc = [2747.986, -3854.039, 4.400, -82.7223, 15.5975] },
+  { arc = [2740.874, -3827.817, 4.200, 15.5975, 100.5400] },
+  { arc = [2691.413, -3836.206, 3.400, 100.5400, 195.5179] },
+  { arc = [2698.403, -3861.380, 3.400, -164.4821, -82.7223] },
+]
+
+[lines.hotel_and_cinema]
+holds = ["hotel", "cinema"]
+name = "The block of hotel, court and cinema, with the terrace to the square"
+kind = "block"
+grade = "A"
+state = "built"
+closed = true
+sources = ["Six photographs from the ground and the air, about 1938 to 2024 (see the note)", "air photograph of 1940", "Esri World Imagery, 10 August 2024"]
+roots = ["oblique-1940", "esri-2024"]
+note = "East side and nose solved on 28 December 2026 on six pictures together, each under its own camera: across the square about 1938, up the side street about 1938, the nose with its broken kerb in 1944 to 1949, the same in about 2002 and in 2012, and the restorers' air picture of 2024. The kerb round the nose is the same stone in all of them. With any one picture left out the middle of the nose moves by 0.35 m at most, mostly by 0.1, and the line falls on the photograph of 1940, which took no part. The old line was 0.3 to 0.7 m too narrow along the east side, and what hid it was the ground: it stood 0.4 m too low before the cinema (see cinema and hotel in places.toml). The west tip of the nose was rounded off after 1949. The line to the south-west is a change of paving, not a kerb that anybody has seen, so none is built there, and the footpath before hotel and cinema is 3 m wide as in the photographs from the ground. North side: a wall stood there in 1940, and its foot is known to about 1 m"
+may_be_out = 1.5
+parts = [
+  { arc = [2703.451, -3904.367, 0.500, -157.3080, -169.2935] },
+  { to = [2697.150, -3873.860] },
+  { arc = [2697.643, -3873.775, 0.500, -170.1763, -261.6432] },
+  { to = [2754.091, -3865.371] },
+  { arc = [2754.368, -3867.352, 2.000, 97.9657, 16.6900] },
+  { to = [2770.358, -3913.719] },
+  { arc = [2761.450, -3916.390, 9.300, 16.6900, -117.0410] },
+  { to = [2752.203, -3922.112] },
+  { arc = [2749.248, -3927.901, 6.500, 62.9590, 133.5503] },
+  { arc = [2742.715, -3921.005, 3.000, -46.7599, -93.1496] },
+  { to = [2721.230, -3922.800] },
+  { arc = [2722.207, -3905.427, 17.400, -93.2197, -157.3437] },
+  { to = [2702.990, -3904.560] },
+]
+
+# Kerbs of the other side of the street, open lines. A carriageway ends at them. Traced on two prints of the photograph of 1940 and laid on the pavement through a camera that
+# was fitted on the sea wall, on kerbs that still stand and on roofs. The two prints agree to 0.05 m, and the blocks above lie 0.14 to 0.3 m from their kerbs in it (market 0.5).
+
+[lines.post_office]
+name = "The kerb round the seaward wing of the town hall, by the post office"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940: a line of pale stone along the bay, round the corner and up the square's side", "postcard Casa Littoria: the same line from the ground. The two cross at one level only, 0.81 to 0.88 m, and there they lie within 0.35 m of each other", "picture of 2024: the rounded corner of the paving still lies there, within a metre"]
+roots = ["oblique-1940", "postcard-casa-littoria", "esri-2024"]
+may_be_out = 0.5
+parts = [ { through = [[2652.78, -3933.33], [2657.0, -3932.36], [2662.3, -3931.35], [2667.8, -3930.46], [2673.2, -3929.72], [2676.8, -3929.1], [2678.5, -3928.5], [2679.55, -3927.3], [2679.87, -3925.9]] }, { to = [2676.79, -3910.65] } ]
+
+[lines.customs_north]
+name = "The kerb north of the customs house, towards the shops"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "air photograph from the south-west, mid-1930s: the pale street gives way to darker plot 0.3 to 0.7 m from this line, over 19 m of it (N -3938 to -3919)"]
+roots = ["oblique-1940", "oblique-1933"]
+may_be_out = 0.5
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture. It and the kerb beyond the Balilla house are one straight line to 0.15 m"
+parts = [
+  { to = [2860.634, -3924.200] },
+  { to = [2862.169, -3916.500] },
+]
+
+[lines.side_street_south]
+name = "The corner south of the side street behind the Balilla house"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: street edge before the corner house, within 1.5 m"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 0.4
+note = "The line is the face of the stone, 0.38 m in from the outer edge of the gutter, which is what shows from the air. Traced a third time on 28 December on the new camera of 1940: 58 readings, half within 0.07 m"
+stone = { high = 0.08, wide = 0.15, gutter = 0.38 }
+parts = [
+  { to = [2869.010, -3889.994] },
+  { arc = [2875.654, -3891.406, 6.792, 168.0000, 78.0022] },
+  { to = [2895.681, -3888.719] },
+]
+
+[lines.side_street_north]
+name = "The kerb east of Via Querini, north of the side street"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the curved foot of the corner house follows it within a metre"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 0.4
+note = "The line is the face of the stone, 0.38 m in from the outer edge of the gutter, which is what shows from the air. Traced a third time on 28 December on the new camera of 1940: 131 readings, half within 0.07 m. A date palm and the small flat-roofed house hide 12 m of it; on either side of them it is one straight line. The bend that stood here before was the old camera's"
+stone = { high = 0.08, wide = 0.15, gutter = 0.38 }
+parts = [
+  { to = [2901.742, -3882.676] },
+  { arc = [2879.588, -3871.293, 6.798, -101.3577, -191.5609] },
+  { to = [2883.253, -3819.459] },
+]
+
+[lines.customs_sea]
+name = "The corner of the customs house towards the sea"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the edge of the pale paving before the customs house runs along this line, within half a metre"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 1.0
+parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
+
+[lines.planted_island]
+name = "The planted island at the north-east junction"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the tip of the planting lies inside it, within 1.5 m"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 0.4
+note = "Traced a third time on 28 December on the new camera of 1940: 110 readings, half within 0.07 m. Two straight sides and one arc"
+parts = [
+  { to = [2876.187, -3812.665] },
+  { arc = [2865.620, -3828.581, 7.009, -12.0571, -155.0128] },
+  { to = [2849.241, -3810.030] },
+]
+
+[lines.north_street]
+name = "The far kerb of the street behind the shops"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 m further out, up to the walls, where the footpath lay"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 0.6
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.1 m. The street is 6.8 m wide between kerbs. The older camera had its west end 2 m too far south"
+parts = [
+  { through = [[2749.50, -3814.68], [2770.00, -3810.57], [2791.00, -3806.35], [2812.00, -3802.14], [2833.00, -3797.93]] },
+]
+
+[lines.north_street_west]
+name = "The far kerb of the street north of the market, up to the lane"
+kind = "kerb"
+grade = "A"
+state = "built"
+sources = ["air photograph of 1940", "picture of 2024: the same direction; today's asphalt runs 2 to 2.7 m further out, up to the walls, where the footpath lay"]
+roots = ["oblique-1940", "esri-2024"]
+may_be_out = 0.8
+note = "Traced again on 27 and 28 December with the camera for the whole of the 1940 picture, to 0.2 m"
+parts = [
+  { through = [[2697.00, -3823.97], [2715.00, -3820.78], [2733.50, -3817.51]] },
+]
+
+# The road along the water, 1940: from the inner edge of the promenade to the kerb of the block, square to the sea wall.
+
+[shore_road]
+source = "air photograph of 1940"
+root = "oblique-1940"
+widths = [[2666, 10.4], [2716, 15.6], [2761, 15.2], [2806, 13.9], [2868, 18.9]]       # east on the grid, metres
+may_be_out = 2.7
+note = "Codex measured 9.9 to 10.9 m below the town hall, blind, in the same photograph"

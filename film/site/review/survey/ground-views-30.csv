@@ -1,0 +1,48 @@
+view,set,samples_in_frame,first_s_new,last_s_new,samples_in_changed_arcs,assessment
+querini-1938,canon,615,130.0,283.5,0,Dark foreground masks the line. West of the change.
+querini-1936,canon,1139,38.0,322.5,0,Hidden by the shop walls. West of the change.
+side-street-castle,canon,0,,,0,Coping outside the frame.
+side-street-1937,canon,0,,,0,Coping outside the frame.
+street-looking-east,canon,0,,,0,Coping outside the frame.
+parade,canon,0,,,0,Coping outside the frame.
+temi,canon,0,,,0,Coping outside the frame.
+sea-road-today,canon,0,,,0,Coping outside the frame.
+mercato-balcony,canon,0,,,0,Coping outside the frame.
+air-1940,canon,939,156.5,391.0,239,The edge runs along the top of the rocks. Only the entry to the turn is in frame. The school end is outside.
+air-2024-south-east,canon,170,338.0,380.25,170,Visible between posts and riprap. The railing runs inland of the coping. Ends before the plateau.
+air-2024-south-west,canon,591,281.5,429.0,391,Follows the bright rim past the customs house. Near the cars the posts interrupt the line.
+hotel-1938,canon,0,,,0,Coping outside the frame.
+hotel-panel-23,canon,0,,,0,Coping outside the frame.
+hotel-cinema-1940s,canon,154,292.75,331.0,0,Moored hulls obscure the wall. Stops just before the new arcs.
+square,canon,0,,,0,Coping outside the frame.
+square-from-hotel,canon,0,,,0,Coping outside the frame.
+square-from-hotel-h,canon,0,,,0,Coping outside the frame.
+town-hall-postcard,canon,0,,,0,Coping outside the frame.
+town-hall-from-sea,canon,205,239.5,290.5,0,The line follows the paving above the rough stones. West of the change.
+town-hall-booklet,canon,0,,,0,Coping outside the frame.
+balilla-side,canon,798,420.75,620.0,564,Projects through a building and into the white border. No exposed edge to judge.
+mercato-1936,canon,817,0.0,204.0,0,Building and doorway mask the line. West of the change.
+mercato-1935,canon,0,,,0,Coping outside the frame.
+mercato-panel-12,canon,0,,,0,Coping outside the frame.
+mercato-tower,canon,0,,,0,Coping outside the frame.
+mercato-inside,canon,0,,,0,Coping outside the frame.
+centre-north-east,canon,1800,0.0,449.75,474,The near line runs inland across the pavement. The turn and the far jetty agree better. A warning on the approach.
+centre-east,canon,0,,,0,Coping outside the frame.
+centre-before-the-raids,canon,774,117.25,310.5,0,Foreground buildings obscure the ground. West of the change.
+avenue-north-1950s,canon,0,,,0,Coping outside the frame.
+corner-house-1950s,canon,0,,,0,Coping outside the frame.
+O0693,further print,940,268.5,503.25,688,Equal pixel scale refit with the 45 marks. The kerb runs inland near the bottom of the picture.
+E0051,further print,846,300.75,512.0,723,Includes school marks. Poor foreground fit to the kerb. Branches obscure the continuation.
+E0050,further print,1307,174.5,501.0,679,E124 camera. Ramp into bend visible. Foreground misses more than middle and no school in view.
+air-1933,further print,2031,112.5,620.0,921,O0338. Follows the curve with a small landward miss near the school. Print ends before the mole. The fit used the wall.
+E0049,further print,1726,54.5,485.75,618,E120. Useful western foreground. Line falls onto riprap near photographer. The changed part is distant across the bay.
+O0693-weighted,"same print, other fit",936,269.5,503.25,688,Main check. Individual reading uncertainty. Follows the rail feet then lands inland of the kerb near the camera.
+E0051-independent,"same print, other fit",845,301.75,512.75,726,E124 outside ties only. Large miss near the fallen trunk.
+E0050-e120,"same print, other fit",1307,174.25,500.75,678,Older solution. The kerb still misses near the camera.
+O0693-independent,"same print, other fit",938,269.0,503.25,688,E124 outside ties only. Large error at the bend. High leverage on the customs foot.
+O0693-expanded,"same print, other fit",937,269.25,503.25,688,Added 11 exterior marks. Closer on coping but still misses kerb.
+E0051-held,"same print, other fit",846,300.75,512.0,723,Alternate school marks held back. Foreground still misses.
+O0693-held,"same print, other fit",934,269.25,502.5,685,Split marks. Edge and kerb bracket the walk. The near coping misses.
+O0693-365-independent,"same print, other fit",942,270.25,505.5,697,20 non-school points of 365. Severe drift across the paving and into the road near the camera.
+O0693-combined-independent,"same print, other fit",936,269.25,503.0,687,11 outside ties plus the nine outside candidate marks of 365. Near line strays on the walk.
+O0693-365-holdout,"same print, other fit",937,268.5,502.5,685,18 candidates of 365 alone. Follows upper bend. Near kerb misses inland.

@@ -1,0 +1,63 @@
+view,mark,x,y,tolerance,source
+A,ES,438.375,857.375,4,balilla-three
+N,ES,846.625,471.625,4,balilla-three
+E,ES,339.125,495.875,4,balilla-three
+A,EN,640.625,861.375,4,balilla-three
+N,EN,1070.375,476.875,4,balilla-three
+E,EN,509.375,483.875,4,balilla-three
+A,tall,617.125,870.875,2,balilla-three
+N,tall,1040.875,487.875,2,balilla-three
+E,tall,488.375,494.375,2,balilla-three
+A,LS,434.625,928.125,4,balilla-three
+N,LS,839.625,529.125,4,balilla-three
+E,LS,349.375,542.125,4,balilla-three
+A,LN,567.125,930.375,4,balilla-three
+N,LN,993.875,533.875,4,balilla-three
+E,LN,466.125,533.125,4,balilla-three
+A,broad,459.625,948.625,2,balilla-three
+N,broad,866.875,549.375,2,balilla-three
+E,broad,373.375,557.125,2,balilla-three
+A,door,501.375,948.625,2,balilla-three
+N,door,912.125,551.375,2,balilla-three
+E,door,408.625,554.875,2,balilla-three
+A,light1,525.875,949.125,2,balilla-three
+N,light1,939.375,551.625,2,balilla-three
+E,light1,429.875,552.125,2,balilla-three
+A,light2,542.125,949.375,2,balilla-three
+N,light2,957.375,552.125,2,balilla-three
+E,light2,443.875,550.875,2,balilla-three
+A,light3,558.125,949.625,2,balilla-three
+N,light3,975.375,552.875,2,balilla-three
+E,light3,457.625,549.625,2,balilla-three
+A,pier,635.625,950.375,2,balilla-three
+N,pier,1065.375,550.375,2,balilla-three
+E,pier,523.125,540.125,2,balilla-three
+A,WS,458,797,2,roof rim
+A,WN,652,800,2,roof rim
+N,WS,859,456,3,roof rim
+E,WS,323,484.5,3,roof rim
+E,WN,484,473,4,roof rim
+S,WN,229,144,2,street reader
+S,front_line,237,143,1,street reader
+S,front_line,250,142,1,street reader
+S,front_line,275,141,1,street reader
+S,front_line,305,139,1,street reader
+S,front_line,335,136,1,street reader
+S,front_line,365,134,1,street reader
+S,front_line,380,133,1,street reader
+S,front_line,404,131,2,street reader
+S,front_line,419,130,2,street reader
+S,front_line,439,129,2,street reader
+S,front_line,462,127,2,street reader
+S,front_line,484,126,2,street reader
+S,front_line,495,126,2,street reader
+B,EN,674,1115,2,side reader H1
+B,WN,857,1091,4,side reader H2
+B,WS,1026.5,1157.5,1.5,side reader H3
+R,other_roof,94.5,384,2,before reader HN1
+R,other_roof,165,362,2.5,before reader HN2
+R,other_window,55.5,415.5,1,before reader HW1
+R,other_window,77,415.5,1,before reader HW2
+R,right_jamb,49.5,455.5,1.5,before reader T1
+R,EN,63.5,443,2.5,before reader L1
+R,WN,115.5,424,3,before reader L2

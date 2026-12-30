@@ -1,0 +1,50 @@
+# What stands beside every layer when it is locked: the test by something that none of its readers had used, and the list of what isn't known. The list goes onto the page.
+# An empty list is allowed only where somebody has written that nothing is open.
+
+[frame]
+outside = "The State's own survey of the ground with satellite receivers, July 2021 (Gazette D 433/2023, p. 4648). It gives the four corners of the sailors' barracks and none of us had read it. All four lie 0.86 m east and 0.59 m north of ours, with 0.2 degrees between the walls. So the picture that everything is laid on is true in turn and size, and stands a metre off on the globe"
+not_known = [
+  "Where the whole town lies on the globe to better than a metre. Nothing in the town depends on it",
+]
+
+[land]
+outside = "Two photographs that no surveyor had used for heights: the quay stands 0.6 to 1.0 m above the water in one of 1935 or 1936, and 0.62 to 0.69 m in one of 1944 to 1949. The base says 0.80. And the photograph of 4 November 1935 puts the terrace of the commander's house 8.9 m above the ground of the barracks, 10.0 on this zero, where the hill now has it: that photograph had no part in making the hill"
+not_known = [
+  "Which level of the sea the drawings call zero. No bench mark has been found",
+  "Any written level south of N -3832 or west of E 2615 below N -3690. There the even slope is carried on to the shore",
+  "The hills to better than about 3 m. North of the hospital the contours of the plan of 1934 hold them, west of the naval base only the satellite and the terrace of the commander's house",
+  "Written floors above the sea exist for ten houses only, the four villas and the six blocks of flats of the I.N.C.I.S. Every other floor comes from photographs and from the ground around it",
+  "The state of the quays at Lepida and San Giorgio in 1938. They stood by November 1942",
+]
+
+[edge]
+outside = "The air photograph from the south-west, of the mid-1930s, taken from the side opposite to 1940. Its year is open: a caption says 1933, the buildings in it say 1935 or 1936. Its camera, fitted on buildings and jetties with the sea wall left out, puts the wall within 1.2 m of ours at the median and within 2 m for nine tenths of it, over the whole town front"
+not_known = [
+  "The edge to better than 1.5 m in three short spans: E 2532 to 2536, E 2806 to 2811, E 2892 to 2904",
+  "Where the thin jetty of 1933 stood, to better than 3 m. It was gone by 1940",
+  "The northern corner of the naval quay. Two true corners today, but in August 1943 it looks round, which would move the wall there by up to 3.5 m",
+  "Whether the jetty on the north quay stood in 1938. It is seen in August 1943",
+  "The return of the wall to the mole beyond station 501, and the last 20 m of the walk at either quay. No photograph shows them, and they are drawn as smooth joins",
+  "The top of the sea wall. It is built at 0.82 m above the sea, and two readers find 0.95 on two photographs, within the 0.3 m allowed",
+  "How wide the coping of the sea wall is. The photographs of the promenade from 1935 on show one pale strip from the kerb to the piers, and no joint in it. The outer edge and the whole width are measured",
+]
+
+[streets]
+outside = "The air photograph from the south-west, of the mid-1930s, which none of the readers of streets had used. It tests the middle of a street, not its kerbs. The pale band of the road was found by machine in stretches of 24 m, and a shift of 2 m that had been planted came back as 2.0. The north-south avenue by the market lies 0.1 m from ours (6 stretches), the western avenue 0.3 (15), the street behind the market 0.1 (4), the curve north of it 1.0 (7), the street north of that 1.0 (15)"
+not_known = [
+  "Kerbs north of the market and west of the square. The streets themselves are seen in it, their kerbs aren't: they take the widths of the street plan of 1934",
+  "The eastern avenue north of N -3860 and the road at N -3610 about 1938. The photograph of the mid-1930s has them 4.4 m further west and 3.6 m further north than today's. Either they were laid anew when the flats were built, or its camera drifts so far back, where nothing holds it. We build today's line, on which the architects' sheet 29 sets the flats",
+  "Whether the carriageways were cement or rolled stone. The photographs show a pale, smooth, evenly graded surface with kerbs",
+]
+
+[places]
+outside = "Two pictures that placed nothing. The air photograph from the south-west, of the mid-1930s: wall, market, customs house, school and shops, each left out in turn, come back within 0.2 to 1.3 m. The vertical air photograph of 1943: 15 houses read by roof and shadow, each by its neighbours, 2.4 m out in the middle, and none stands anywhere else. The photographs of the square don't count here, because they helped to place the town hall. A house moved on purpose by 0.9 m came back as 0.88 to 0.91. A blind test on the photograph of 1940 was withdrawn on 27 December 2026: our buildings were wrong in shape and height, which no move can make up for. It is set again when all ten are corrected"
+not_known = [
+  "Petty officers' flats 9 and workers' house 12: today's picture alone places them finely. The photograph of 1943 only says that they stand nowhere else. The turn of flat 9 is known to 2 degrees",
+  "The cinema and the hotel to better than 0.1 m. With either of the two large air pictures of today left out they move by up to 0.35 m",
+  "The officers' club is lost. Two plans, read three times, put it within 6 m, and it may stand 4 m out",
+  "The shelter behind the hospital lies under trees in every picture from the air. It keeps its place from the hospital's own drawing and may stand 3 m out",
+  "Which of the two barracks the plan of the base calls Caserma Regina",
+  "Levels. Doors and pavements hang together to 0.2 to 0.35 m, the hospital, the commander's house and the workers' houses to 0.9 to 1.5 m, and the zero of all of them is the mean sea to about 0.4 m",
+  "Two houses north of the market, three east of it and a kiosk stand on the photograph of 1940 and not in our town. The year of each isn't known",
+]

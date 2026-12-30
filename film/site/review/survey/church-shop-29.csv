@@ -1,0 +1,110 @@
+id,feature,x1,y1,x2,y2,margin_px,confidence,limit
+R01,high coping against sky,46,7.5,,,1,firm,sample
+R02,high coping against sky,100,30.5,,,1,firm,sample
+R03,high coping against sky,180,66,,,1,firm,sample
+R04,high coping against sky,260,101.5,,,1,firm,sample
+R05,high coping against sky,345,139.5,,,1,firm,sample
+R06,high coping against sky,389,160,,,1,firm,sample
+R07,high coping against sky,430,179,,,1,firm,sample
+R08,high coping against sky,447,187,,,1,firm,sample
+R09,apparent lower tip below aerial,463,194,,,2,fair,small notch unclear construction
+R10,apparent higher start on right,466,188.5,,,2,fair,adjacent to aerial
+R11,outer rim on return,475,193,,,1,firm,sample
+R12,outer rim on return,490,200.5,,,1,firm,sample
+R13,outer rim on return,500,206,,,1,firm,sample
+R14,outer rim on return,510,212,,,1,firm,sample
+R15,outer rim on return,520,218.5,,,1,firm,sample
+R16,outer rim on return,527,225,,,1,firm,sample
+R17,outer rim on return,532,231.5,,,1,firm,sample
+R18,outer rim on return,535,237,,,1.5,fair,sample
+R19,outermost high rim,537.5,245,,,2,weak,insulator overlaps
+R20,descending rim below wire,536,254,,,1.5,fair,sample
+R21,rim joins wall silhouette,529.5,264,,,2,fair,rounded transition
+R22,upper wall silhouette,529.5,269,526.5,374,1,firm,samples above rail
+R23,lower wall silhouette,524.5,493,521.5,585,2,fair,near G6 jamb
+R24,lower edge of dark fascia,46,55,180,109,2,fair,possible shade
+R25,lower edge of dark fascia,260,142,430,213,2,fair,possible shade
+R26,lower edge near return,447,221,464,227,2.5,fair,shadow and wires
+U1a,outer lintel,49.5,142,124,167,1.5,firm,reveal bright on right
+U1b,left jamb,49.5,142,43.5,325,1.5,firm,parapet covers foot
+U1c,right outer jamb,124,167,119.5,333,2.5,fair,white to grey edge soft
+U1d,shutter head,49.5,146.5,115.5,168.5,1,firm,dark inset
+U1e,shutter right edge,115.5,168.5,109,336,1,firm,rail crosses
+U2a,outer lintel,217,199.5,264.5,215.5,1.5,firm,right reveal lit
+U2b,left jamb,217,199.5,213,328,1,firm,rail crosses near foot
+U2c,right outer jamb,264.5,215.5,261.5,340,2,fair,lit edge soft
+U2d,shutter head,217,203.5,256.5,217,1,firm,dark inset
+U2e,shutter right edge,256.5,217,252,337,1,firm,dark inset
+U2f,shutter bottom,213,328,252,337,1,firm,recessed
+U2g,outer sill at opening,213,328,261.5,340,2,fair,bright corner fades
+U2h,projecting lip lower edge,215,337,274,349.5,2,fair,shadow starts underneath
+U3a,outer lintel,328.5,239.5,378.5,255.5,1.5,fair,shutter close to right end
+U3b,left outer jamb,328.5,239.5,323,373,2,fair,possible folded leaf at jamb
+U3c,left leaf inner edge,339.5,246,336,348,1.5,fair,hinge or stile
+U3d,inner transom head,341.5,253,364,260,2,fair,open leaf possible
+U3e,inner transom base,341,279,363,285.5,1.5,fair,visible frame
+U3f,right shutter outer edge,396.5,262,393,391,2,fair,leaf masks right jamb
+U3g,right shutter head,379,258,396.5,262,2,fair,short visible top
+U4a,bright return opening head,510.5,290.5,524.5,303,2.5,weak,trim or hood possible
+U4b,left bright rim,510.5,290.5,507.5,388.5,2,fair,thin lit strip
+U4c,right rim,524.5,303,522,373,2.5,weak,blends with wall
+U4d,inner dark edge,513,307,511.5,383,1.5,fair,narrow slit
+U4e,bright ledge fragment,506.5,388,513,389.5,2,weak,rail crosses
+B1a,solid parapet left top corner,46.5,325.5,,,1.5,firm,front and side meet
+B1b,solid parapet front right top,222,363,,,5,weak,similar tone to wall
+B1c,slab lower left corner,44,367.5,,,1,firm,underside edge
+B1d,slab lower right end,222.5,398.5,,,2,fair,shadow crosses
+B1e,slab short side bottom,1,370.5,44,367.5,1,firm,cropped on left
+B1f,upper rail,52,282,216,319.5,1.5,fair,outer bend to wall
+B1g,lower rail,50,303.5,214,336.5,2,fair,right blends into sill
+B2a,solid parapet left top end,296,391.5,,,2,fair,side wall
+B2b,solid parapet outer top corner,351.5,389.5,,,1.5,firm,tone break
+B2c,solid parapet right top end,451,411,,,5,weak,blends with wall
+B2d,slab left end,295,423.5,,,1.5,firm,underside edge
+B2e,slab lower outer corner,351,422.5,,,1.5,firm,underside edge
+B2f,slab right end,450.5,438.5,,,2,fair,underside edge
+B2g,top rail short side,300,354,352,352.5,1.5,fair,outer bend
+B2h,top rail front,352,352.5,450,377,1.5,fair,outer bend to wall
+B2i,lower rail front,351,369.5,449,392.5,2,fair,outer bend to wall
+B3a,solid parapet top bright face,482.5,414,529.5,414,2,fair,items on rail
+B3b,slab lower bright face,481.5,434,529,431.5,1.5,firm,corner into curve
+B3c,slab underside on curve,544,435,,,2,fair,sample
+B3d,slab underside on curve,558,441,,,3,weak,low contrast
+B3e,outer turn of slab,573,449,,,3,weak,items obscure rim
+B3f,underside returning to wall,565,458,533,465,4,weak,shadow merges with wall
+B3g,top rail bright face,484,377,530,377,2,fair,bend
+B3h,top rail curving away,551,385,,,2,fair,sample
+B3i,top rail curving away,570,402,,,3,weak,obscured
+G1a,outer shop lintel,12.5,443.5,129.5,455.5,1.5,firm,sign above
+G1b,left jamb,12.5,443.5,8,507.5,2,fair,foreground cuts across
+G1c,right outer jamb,129.5,455.5,123,540,2,fair,lit reveal
+G1d,right inner shutter edge,123,456.5,118.5,510.5,1,firm,dark against lit reveal
+G1e,raised shutter foot,8,507.5,118.5,510.5,1.5,firm,clear over glazing
+G1f,glazing bar,48,537,109,539,2,fair,behind shutter
+G1g,possible threshold left fragment,26,672.5,44,671,3,weak,between figures
+G1h,possible threshold right fragment,81,669.5,109,667,3,weak,may be frame base
+G2a,outer shop lintel,166.5,460,213.5,464,1.5,firm,short right reveal
+G2b,left jamb,166.5,460,161.5,544,1.5,firm,person below
+G2c,right outer jamb,213.5,464,208,530,2.5,fair,edge faint
+G2d,right inner shutter edge,206,465,201.5,531,1,firm,dark inset
+G3a,outer shop lintel,246,468.5,285.5,472.5,1.5,firm,lit corner
+G3b,left jamb,246,468.5,240.5,550,1.5,firm,person below
+G3c,right outer jamb,285.5,472.5,279,591,2.5,fair,weak midway
+G3d,right inner shutter edge,280,473.5,273,591,1.5,firm,visible strip
+G4a,outer entrance lintel,314.5,475.5,384,483.5,1.5,firm,below lettering
+G4b,left jamb fragment,314.5,475.5,313,500,2,fair,pole occludes below
+G4c,right outer jamb,384,483.5,381,545,2.5,fair,lit reveal
+G4d,right inner frame,378.5,484.5,375,545,1.5,firm,lit reveal
+G4e,upper transom crossbar,318,515.5,367,519,2,fair,pole near left
+G4f,possible threshold fragment,329,647.5,352,646.5,3,weak,behind pots and feet
+G5a,outer shop lintel,406.5,486,436,490,1.5,firm,narrow bay
+G5b,left jamb,406.5,486,404,549,1.5,firm,person below
+G5c,right outer jamb,436,490,432,578,2.5,fair,edge faint
+G5d,right inner shutter edge,430.5,490.5,426.5,578,1.5,fair,pole nearby
+G6a,return opening head,483.5,475.5,524,486.5,2,fair,outer end at silhouette
+G6b,left jamb,483.5,475.5,481,560,1.5,firm,person below
+G6c,right inner frame,520,488,515.5,602,1.5,firm,sliver of reveal outside
+G6d,raised shutter foot,484,494,519,502,2,fair,above transom
+G6e,transom crossbar,483,517.5,513,522.5,2,fair,inner frame
+A1,thin shade leading edge,2,394.5,236,430,2,fair,distinct from B1 slab
+A2,thin shade right post,236,430,229,537,2,fair,possible frame

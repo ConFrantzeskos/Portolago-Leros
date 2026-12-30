@@ -1,0 +1,53 @@
+name: Portolago Integrity & Engine CI
+
+# Standard GitHub-hosted Linux runners (ubuntu-latest) are 100% free and
+# unmetered on public repositories, and this workflow uploads zero artifacts
+# ($0 compute, $0 storage).
+#
+# The index check rejects private working files without reading or logging them.
+# CI has no list of private names. Review text locally before publication.
+
+on:
+  push:
+    branches:
+      - main
+      - claude/**
+      - codex/**
+      - antigravity/**
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  research-and-privacy:
+    name: Research, CSV, TOML & Privacy Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic repo integrity & privacy checks
+        run: python3 scripts/check_repo.py --strict-media
+
+  canon-and-engine:
+    name: Canon Planted-Faults & Engine Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python 3.12 and install lightweight analysis/test deps
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -e ".[analysis,dev]"
+      - name: Run canon.py planted-fault tests and layer audit
+        run: .venv/bin/python pipeline/vision/canon.py
+      - name: Run engine & research pytest suite
+        run: .venv/bin/pytest tests/
+      - name: Lint new engine & script modules with ruff
+        run: .venv/bin/ruff check pipeline/engine scripts/check_repo.py research/index.py tests

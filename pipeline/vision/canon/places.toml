@@ -1,0 +1,888 @@
+# Layer 4: where the buildings stand about 1938. `sheet` is a point of a building's own drawing, `grid` the same point in the town, `turn` how far the
+# drawing is turned anticlockwise. `level` is the zero of the drawing in metres above the sea: as a rule the pavement at its door, not its floor.
+#
+# STATE: OPEN, measured. What each building rests on:
+#   fit        our own roof edges laid on the picture of 2024 by a program that was proved on planted shifts (0.3 m at the worst). Not blind
+#   c_fit      surveyor C's outline of the same roof, drawn blind, with ours laid on it
+#   microsoft  the footprint that Microsoft's machine drew from another picture. Coarser: it can show a mistake of 1.5 m
+# fit and c_fit read one picture, so they are one witness; microsoft is the second. For the officers' and petty officers' houses the architects' own site
+# sheets 28 and 29 are a third (site_sheet): each sheet was laid on our places with one shift, one turn and one scale, so it can show that a house
+# stands wrong among its neighbours, not that all of them do. Five of the six flats agree to 0.75 m, each tried with itself left out.
+#   photo40    the photograph of 1940 as a surveyor. Its camera is fitted on the sea wall, on kerbs that still stand and on roof corners whose heights are
+#              left free; the roof is then moved, at the height the photograph gives it, until there is an edge along it. It looks west, so it reads north
+#              and south well, and east and west less well. (A first camera, fitted on roofs at our own heights, was 2 to 5 m out on the ground: withdrawn)
+#   roofs21    corners that Codex read blind on the picture of 2021, brought down to the ground by the lean he had measured along the wall. Good to about 1.5 m
+#   air43      the vertical air photograph of 1943: a light roof and the dark shadow west of it, fitted together. Fifteen houses of known place say how far the
+#              print is out where they stand, and the house is read against them. Good to 3 m, so it can only say that a house doesn't stand somewhere else
+#   gazette    the State's own ground survey of July 2021 of warehouse and barracks, brought on to our grid. The step between the two nets is known to 1 m, so
+#              it is taken from the barracks and tried on the warehouse
+#   square     photographs of the square of 1935 to 1949 in one solution, by two builders with two programs (film/site/review/survey/square.md)
+# `turned` says how far a house is turned by each source, with its margin in degrees: walls24 is the commonest direction of the wall lines on the picture of
+# 2024, found with no outline laid on it. A turn is wrong when it puts the ends of the house more than 0.6 m out.
+# `allowed` is 0.8 m where nothing is said, not 0.5: two readers of the same picture differ by up to 0.7 m, and no source we have can decide between them.
+# A building with `stands = false` was never built. It has ground under it for its own pictures and is no part of the town.
+# `drawn_on`: the shops of Via Querini were drawn from surveyed points of the town, counted from this one. It is part of their drawing and never moves.
+# `garden` is the ground round the house where a sheet writes it: up to a metre lower than the pavement.
+
+[market]
+name = "Mercato"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2732.0, -3843.2]
+turn = 10.54
+allowed = 0.8
+level = 1.93
+level_may_be_out = 0.2
+level_from = "The road lies 0.17 to 0.65 below the floor round the shops, by the three prints of 1935 to about 1940, and falls to 0.86 at the loggia's corner, by three photographs of today and one of the 1930s. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement"
+street = [[1.9, -17.6, -0.65], [7.1, -18.0, -0.64], [13.4, -18.4, -0.54], [18.4, -13.6, -0.54], [18.1, -10.6, -0.53], [17.9, -7.4, -0.51], [17.6, -4.5, -0.45], [17.4, -1.7, -0.375], [17.1, 1.4, -0.365], [16.8, 4.5, -0.36], [16.6, 7.2, -0.36], [16.3, 9.9, -0.32], [16.1, 12.7, -0.25], [15.3, 16.4, -0.17], [12.6, 17.9, -0.165], [10.5, 18.0, -0.21], [8.2, 18.0, -0.28], [5.1, 18.0, -0.33], [1.8, 18.0, -0.35], [-10.0, 18.0, -0.36], [-22.0, 18.0, -0.37], [-26.0, 0.0, -0.49], [-26.7, -5.5, -0.61], [-26.3, -10.0, -0.70], [-25.8, -16.3, -0.86], [-20.0, -17.4, -0.87], [-13.0, -17.8, -0.83], [-9.0, -18.0, -0.80], [-4.0, -17.8, -0.71]]
+sources = ["Esri picture of 10 August 2024", "Town plan of about 1934", "Two photographs of the 1930s", "KAAF's survey"]
+note = "The turn is from two photographs of the 1930s. The town plan draws a rectangular block here, no round hall"
+points = { "middle of the ring" = [0.0, 0.0] }
+foot = { closed = true, parts = [{ to = [[-22.9, -15.05], [0.0, -15.05]] }, { arc = [0.0, 0.0, 15.05, -90, 90] }, { to = [[-22.9, 15.05]] }] }
+
+[market.measured]
+c = [["middle of the ring", 2732.0, -3842.9], ["middle of the ring", 2731.9, -3842.9], ["middle of the ring", 2731.8, -3843.0]]
+a = [["middle of the ring", 2732.0, -3843.7]]
+plan = [["middle of the ring", 2731.6, -3842.8]]
+
+[barracks]
+name = "Caserma Marinai, the sailors' barracks"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2363.21, -4044.77]
+turn = 6.66
+allowed = 0.8
+level = 1.1
+level_may_be_out = 0.5
+level_from = "The quay at 0.80 and a rise of a hand or two behind it. Not measured"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "Official survey of July 2021, Government Gazette D 433, 25 May 2023, p. 4648 (length, depth and turn)"]
+points = { middle = [0.03, 5.15], "one end" = [-30.85, 5.15], "other end" = [30.9, 5.15] }
+foot = [[-30.87, -0.22], [-30.87, 15.33], [-15.47, 15.33], [-15.32, 14.98], [30.88, 15.33], [30.88, -0.22], [15.48, -0.22], [15.18, 0.88], [-15.17, 0.88], [-15.47, -0.22]]
+
+[barracks.turned]
+walls24 = [6.7, 0.1]
+gazette = [6.47, 0.1]
+
+[barracks.measured]
+fit = [["middle", 2362.56, -4039.86]]
+c_fit = [["middle", 2362.66, -4039.44], ["one end", 2331.96, -4042.71], ["other end", 2393.37, -4036.18]]
+microsoft = [["middle", 2362.77, -4039.54], ["one end", 2332.07, -4042.75], ["other end", 2393.48, -4036.34]]
+
+[church]
+name = "San Francesco"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2851.43, -3779.85]
+turn = 32.3
+allowed = 1.0
+level = 2.9
+level_may_be_out = 0.6
+level_from = "Written levels carried on; its floor lies 0.90 higher by the section"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [10.42, 15.45], "one end" = [-5.46, 15.45], "other end" = [26.29, 15.45] }
+foot = [[-1.73, -0.0], [-1.78, 1.45], [-4.48, 1.45], [-4.48, 3.65], [-5.48, 3.7], [-5.48, 20.7], [-4.48, 20.75], [-4.48, 22.9], [-2.98, 22.95], [-2.78, 24.6], [-2.08, 25.6], [-0.43, 26.4], [1.42, 26.1], [2.72, 24.75], [3.07, 22.9], [9.97, 22.95], [13.12, 30.6], [13.72, 30.6], [26.27, 25.4], [22.92, 16.7], [21.47, 15.2], [19.42, 15.1], [18.02, 16.15], [10.87, 16.15], [10.52, 16.75], [5.52, 16.75], [5.47, 3.7], [4.47, 3.65], [4.47, 1.45], [1.82, 1.45], [1.72, -0.0]]
+
+[church.turned]
+walls24 = [32.6, 0.1]
+
+[church.measured]
+fit = [["middle", 2851.77, -3761.19]]
+microsoft = [["middle", 2851.82, -3761.21]]
+
+[cinema]
+name = "Cinema-theatre"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2747.20, -3896.66]
+turn = 195.87
+allowed = 1.0
+level = 1.45
+level_may_be_out = 0.25
+level_from = "The foot of the drum in the photograph of the square and in that of 1940, each with the hotel and the quay in it. The street round it is read at the foot of the wall itself, on five photographs from the ground, each under its own camera: about 1938 across the square (1.37 at the south-east), about 1938 up the side street (1.50 to 1.56 along the east wall), 1944 to 1949 (1.25 at the west, 1.45 in front), about 2002 and 2012 (1.13 to 1.32, and 1.41 to 1.48). The pavement therefore lies at the drawing's zero, and up to 0.4 m higher than the smooth ground had it"
+street = [[4.3, -1.0, -0.4], [4.3, 3.0, -0.37], [4.3, 7.0, -0.35], [4.3, 11.0, -0.32], [4.3, 15.0, -0.3], [4.3, 19.0, -0.27], [4.3, 22.0, -0.25], [1.0, 22.4, -0.25], [0.8, 24.2, -0.24], [-0.1, 26.4, -0.2], [-1.5, 28.2, -0.17], [-3.3, 29.7, -0.17], [-5.4, 30.6, -0.17], [-7.7, 30.9, -0.18], [-10.1, 30.7, -0.19], [-12.2, 29.8, -0.2], [-14.1, 28.4, -0.21], [-15.5, 26.6, -0.19], [-16.6, 19.5, -0.16], [-16.6, 16.0, -0.14], [-16.6, 12.0, -0.12], [-16.6, 8.0, -0.11], [-16.6, 4.0, -0.1], [-16.6, 0.0, -0.09], [-16.6, -4.0, -0.09], [-16.6, -8.0, -0.08], [-16.6, -12.0, -0.08]]
+joined = ["hotel"]
+sources = ["Survey of 1994 by the restorers (Pitsinos 2015)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Photograph from the hotel's side after the raids (The Leros Way)", "Esri picture of 10 August 2024", "Photographs of today, for the walls that still stand as built", "Plan of 1936, Martinoli and Perotti p. 251", "Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)"]
+note = "Solved together with the hotel on the restorers' two air pictures, one from the south-east and one from the south-west: thirty marks agree to 0.1 m. With either picture left out the middle of the drum moves by 0.35 m and the turn by 0.6 degrees at most. The air photograph of 1940, its camera hung on hotel, cinema and Mercato, then asks for no other place (0.2 m, 0.1 degrees), and the 1930s print of the square falls on edge. It had stood 0.9 m farther north-west: the camera of 1940 had leant on the shops of Via Querini, which stand about a metre out themselves. The building is 41 m long and 15.2 m wide; its back wall runs aslant, 1.35 m deeper beside the hotel, and its side wall bends to follow the hotel's end, as surveyed in 1994. The points here count on the corrected drawing, survey.true"
+points = { middle = [-7.88, 8.96], "one end" = [-7.88, -11.95], "other end" = [-7.88, 29.62], "round front, centre" = [-7.88, 22.02], "round front, tip" = [-5.77, 29.32], "canopy, southernmost edge" = [-5.36, 30.74] }
+foot = [[-15.48, 22.02], [-15.33, 23.5], [-14.9, 24.93], [-13.91, 26.65], [-12.46, 28.08], [-12.46, 29.36], [-10.12, 30.38], [-7.88, 30.68], [-5.64, 30.38], [-3.3, 29.36], [-3.3, 28.08], [-1.85, 26.65], [-0.86, 24.93], [-0.43, 23.5], [-0.28, 22.03], [3.73, 22.0], [3.73, -3.28], [-0.28, -3.28], [-0.28, -7.68], [-0.93, -12.6], [-15.48, -11.25]]
+
+[cinema.turned]
+walls24 = [196.1, 0.1]
+solved = [195.87, 0.2]
+
+[cinema.measured]
+own = [["round front, centre", 2761.05, -3915.7]]          # read again on 28 December on both long edges of the roof, raised to today's coping. The first reading, 2759.72, had taken the wall for the roof's edge
+solved = [["round front, centre", 2760.80, -3915.69]]
+a = [["canopy, southernmost edge", 2760.3, -3924.3]]        # read as the tip of the drum. It lies 8.8 m from its middle, where the canopy ends and not the wall
+oblique = [["round front, tip", 2763.3, -3922.4]]
+
+[customs]
+name = "Customs house"
+state = "built"
+grade = "B"
+sheet = [11.125, 8.4]
+grid = [2873.64, -3937.55]
+turn = -13.35
+allowed = 0.8
+level = 1.36
+level_may_be_out = 0.08
+level_from = "The foot of the avenue's front, in one solution of three photographs of today with the air photograph of 1940. The pavement towards the sea reads the same within 0.1"
+sources = ["Air photograph of 1940", "Photograph from the avenue today (the-leros-way.com) and one of the plaque", "Air picture of 2024 from the south (KAAF, https://www.kaaf.gr/work/ciclos)", "Petracco's ground plan, 1933 (Livadiotti and Rocco 1996, p. 357)", "Photograph of the Casa del Balilla with this house behind it, 1930s (the same, p. 351)", "Two photographs over the centre from the east, late 1940s (lerosisland.gr; the first also in Pitsinos 2015, fig. 7)", "Esri picture of 10 August 2024", "Microsoft footprints"]
+note = "Moved 1.4 m east on 29 December, and 0.3 m south the same day when two photographs of the late 1940s joined: windows, pipes, brick panel and corners read in four pictures, every camera settled on the hotel, the cinema, the Mercato and Via Querini. Leaving out one source at a time moves the house by 0.6 m at most (without the print of 1940), and by 0.4 m without the picture of 2024. The satellite pictures alone had placed it. They lie 1.3 m too far west at this end of the town: they show the four neighbouring houses of Via Querini off by the same step (frame.toml, steps.east_end)"
+points = { middle = [11.125, 8.4], "one end" = [0.0, 8.4], "other end" = [22.25, 8.4], "middle of the roof" = [11.125, 8.4], "south-west corner of the walls, carried on" = [0.0, 0.0] }
+foot = [[0.0, 4.4], [0.0, 16.8], [22.25, 16.8], [22.25, 0.0], [4.4, 0.0]]
+street = [[-1.4, 16.0, -0.13], [-1.4, 11.0, -0.13], [-1.4, 6.0, -0.13], [1.2, 1.2, -0.13], [6.0, -1.4, -0.13], [10.0, -1.4, -0.13], [14.0, -1.4, -0.13]]
+
+[customs.turned]
+walls24 = [-13.9, 0.1]
+
+[customs.measured]
+fit = [["middle", 2871.92, -3937.73]]
+c_fit = [["middle", 2872.1, -3937.78], ["one end", 2861.18, -3935.24], ["other end", 2883.03, -3940.32]]
+microsoft = [["middle", 2872.26, -3937.72], ["one end", 2861.27, -3935.5], ["other end", 2883.26, -3939.95]]
+a = [["", 2863.9, -3927.0], ["", 2884.5, -3932.2], ["", 2880.2, -3949.0]]
+photo40 = [["middle of the roof", 2873.23, -3937.13]]
+customs = [["south-west corner of the walls, carried on", 2860.88, -3943.15]]
+
+[warehouse-25]
+name = "Warehouse on the west quay"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2308.1, -4036.8]
+turn = 9.56
+allowed = 1.0
+level = 1.1
+level_may_be_out = 0.6
+level_from = "The yard behind the quay. Not measured"
+sources = ["Official survey of July 2021, Government Gazette D 433, 25 May 2023, p. 4648", "Esri picture of 10 August 2024"]
+note = "Placed between the official survey of 2021 and the picture of 2024, which differ by about a metre. Our shell has a strip along the east side that neither of them shows"
+points = { middle = [0.01, 37.59], "one end" = [0.01, -3.03], "other end" = [0.01, 78.21], "front, west corner" = [-7.95, 0.0], "front, east corner" = [7.95, 0.0], "back, west corner" = [-8.3, 75.0], "back, east corner" = [8.3, 75.0], "middle of the front" = [0.0, 0.0] }
+foot = [[-8.02, -3.17], [-8.02, 7.39], [-8.62, 7.79], [-8.62, 78.07], [11.82, 78.07], [11.82, -3.17]]
+
+[warehouse-25.turned]
+walls24 = [9.3, 0.2]
+gazette = [9.56, 0.1]
+
+[warehouse-25.measured]
+gazette = [["front, west corner", 2300.6, -4038.49], ["front, east corner", 2316.27, -4035.85], ["back, west corner", 2287.78, -3964.52], ["back, east corner", 2304.17, -3961.76]]
+own = [["middle of the front", 2307.75, -4036.43]]
+
+[gonia-26]
+name = "Headquarters building on the corner"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2272.34, -4069.91]
+turn = 28.43
+allowed = 0.8
+level = 1.1
+level_may_be_out = 0.6
+level_from = "The yard behind the quay. Not measured"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [0.06, -0.36], "one end" = [0.06, -6.82], "other end" = [0.06, 6.1] }
+foot = [[-5.94, -6.31], [-6.26, 3.45], [-5.94, 6.33], [5.94, 6.33], [6.06, -6.19]]
+
+[gonia-26.turned]
+walls24 = [29.0, 0.2]
+
+[gonia-26.measured]
+fit = [["middle", 2272.86, -4070.21]]
+microsoft = [["middle", 2272.25, -4070.16], ["one end", 2274.82, -4076.08], ["other end", 2269.67, -4064.23]]
+
+[casarossa-27]
+name = "Casa Rossa"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2218.88, -4106.39]
+turn = 40.75
+allowed = 0.8
+level = 1.2
+level_may_be_out = 0.6
+level_from = "The yard behind the quay. Not measured"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [1.02, 1.71], "one end" = [-12.5, 1.71], "other end" = [14.54, 1.71] }
+foot = [[-5.67, -9.47], [-5.87, -6.47], [-6.55, -6.07], [-6.63, -4.07], [-11.95, -4.03], [-12.43, -3.67], [-12.43, 4.41], [-9.91, 4.81], [-9.83, 12.41], [5.85, 12.53], [6.09, 5.05], [14.37, 4.85], [14.45, -3.67], [13.97, -4.03], [8.57, -3.99], [8.49, -6.07], [7.53, -6.47], [7.25, -9.51]]
+
+[casarossa-27.turned]
+walls24 = [40.4, 0.1]
+
+[casarossa-27.measured]
+fit = [["middle", 2218.47, -4104.53]]
+c_fit = [["middle", 2218.46, -4104.18], ["one end", 2208.13, -4112.91], ["other end", 2228.78, -4095.45]]
+microsoft = [["middle", 2218.81, -4104.65], ["one end", 2208.41, -4113.29], ["other end", 2229.2, -4096.01]]
+
+[iceworks-28]
+name = "Ice works"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2407.93, -3959.96]
+turn = 8.11
+allowed = 0.8
+level = 1.8
+level_may_be_out = 1.0
+level_from = "Satellite, corrected"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [0.6, -0.46], "one end" = [0.6, -16.08], "other end" = [0.6, 15.17] }
+foot = [[-5.05, -16.21], [-5.1, -14.06], [-7.8, -14.06], [-7.8, 15.04], [8.9, 15.04], [8.9, -14.06], [3.9, -14.06], [3.85, -16.21]]
+
+[iceworks-28.turned]
+walls24 = [8.1, 0.2]
+
+[iceworks-28.measured]
+fit = [["middle", 2408.51, -3960.65]]
+microsoft = [["middle", 2408.65, -3959.94]]
+
+[mattantou-29]
+name = "House behind the ice works"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2409.74, -3930.03]
+turn = 155.61
+allowed = 0.8
+level = 2.5
+level_may_be_out = 1.0
+level_from = "Satellite, corrected"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [0.04, 0.79], "one end" = [0.04, -8.13], "other end" = [0.04, 9.71] }
+foot = [[-7.19, -5.66], [-7.19, 5.66], [-2.71, 5.66], [-2.39, 9.66], [7.13, 9.62], [7.21, -5.66], [2.69, -5.66], [2.65, -6.7], [1.09, -8.02], [-0.83, -8.14], [-2.55, -6.86], [-2.67, -5.66]]
+
+[mattantou-29.measured]
+fit = [["middle", 2409.13, -3930.94]]
+microsoft = [["middle", 2409.63, -3930.58], ["one end", 2413.18, -3922.4], ["other end", 2406.08, -3938.76]]
+
+[comandante-16]
+name = "The commander's house"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2218.89, -4169.39]
+turn = 157.7
+allowed = 1.0
+level = 10.0
+level_may_be_out = 1.5
+level_from = "The photograph of 4 November 1935 puts its terrace 8.9 above the ground of the barracks; the satellite says 10.5"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [4.54, 6.93], "one end" = [-9.06, 6.93], "other end" = [18.14, 6.93] }
+foot = [[18.08, 2.14], [17.6, 1.78], [6.96, 1.54], [6.96, 0.3], [6.48, -0.06], [-6.72, -0.02], [-6.92, 4.74], [-9.04, 5.1], [-9.04, 13.46], [-6.64, 13.9], [4.44, 13.82], [4.92, 13.46], [4.92, 9.62], [17.8, 9.5]]
+
+[comandante-16.turned]
+walls24 = [157.5, 0.7]
+
+[comandante-16.measured]
+fit = [["middle", 2212.24, -4174.45]]
+microsoft = [["middle", 2212.3, -4173.84]]
+
+[hospital]
+name = "Naval hospital"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2221.74, -3720.41]
+turn = 31.3
+allowed = 1.0
+level = 10.5
+level_may_be_out = 1.5
+level_from = "Between the 10 and 15 m contours of the town plan. The satellite's 15 is its roof"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+note = "It is a rectangle of 58.1 by 63.5 m turned by 31.3 degrees, by its four corners and by the direction of its walls on the picture of 2024. Our drawing has the corners right and the walls between them 4 degrees out, so it is skewed: a matter for the shell. A second picture has still to confirm the turn"
+points = { middle = [-0.13, -0.71], "one end" = [-0.13, -34.37], "other end" = [-0.13, 32.95], "middle of the four corners" = [-0.33, -1.04] }
+foot = [[-28.03, -34.42], [-28.23, -20.5], [-30.51, -20.02], [-30.51, -2.62], [-31.23, -2.22], [-31.23, 6.06], [-30.51, 6.46], [-30.27, 29.62], [-21.79, 29.42], [-21.67, 20.02], [-19.07, 20.06], [-18.87, 27.62], [-14.51, 27.62], [-14.31, 20.06], [-11.79, 20.02], [-11.55, 29.78], [6.73, 29.82], [7.01, 20.06], [9.13, 20.02], [9.17, 29.34], [9.65, 29.7], [13.93, 29.66], [14.21, 20.06], [16.25, 20.02], [16.49, 32.74], [27.01, 32.74], [27.21, 18.34], [31.13, 18.3], [31.61, 17.94], [31.61, -4.94], [31.21, -5.34], [29.29, -5.42], [29.29, -12.94], [30.17, -13.34], [29.97, -32.1], [18.69, -32.18], [18.17, -31.34], [8.45, -31.34], [7.93, -30.86], [-6.91, -30.86], [-7.43, -31.34], [-17.79, -31.34], [-17.83, -34.14], [-18.31, -34.5]]
+
+[hospital.turned]
+walls24 = [32.0, 0.1]
+
+[hospital.measured]
+microsoft = [["middle", 2222.06, -3719.81]]
+own = [["middle of the four corners", 2221.92, -3721.47]]
+
+[hotel]
+name = "Albergo Roma"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2748.51, -3897.29]
+turn = 189.94
+allowed = 1.0
+level = 1.3
+level_may_be_out = 0.4
+level_from = "The feet of the pillars on the photograph of the finished hotel, about 1938: 1.04 to 1.11 along the sea wing, 1.00 at the tower, 0.9 to 1.04 under the west front. The street door on the north side lies near 1.5, from the levels round the Mercato"
+street = [[3.0, -2.9, -0.28], [7.0, -2.9, -0.3], [11.0, -2.9, -0.32], [15.0, -2.9, -0.33], [19.0, -2.9, -0.36], [23.0, -2.9, -0.37], [27.0, -2.9, -0.39], [31.0, -2.9, -0.4], [35.0, -2.9, -0.42], [38.5, -1.3, -0.43], [42.0, -1.3, -0.44], [44.5, -3.0, -0.44], [44.5, -7.0, -0.43], [44.5, -11.0, -0.43], [44.5, -15.0, -0.42], [44.5, -19.0, -0.41], [44.5, -23.0, -0.4], [44.5, -27.0, -0.39]]
+joined = ["cinema"]
+sources = ["Two photographs of the finished hotel from the south-west, about 1938 (L'Italia a Rodi 1946, p. 93; AIAL, exhibition panel 23)", "The square from the sea front, late 1930s", "Air photograph of 1940", "Esri picture of 10 August 2024", "Survey of the cinema of 1994, which draws the hotel's end wall (Pitsinos 2015)", "Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)", "The sea front from the jetty, 1944 to 1949 (AIAL, exhibition panel 24)"]
+note = "Place, turn, lengths and heights solved together from nine pictures, with every camera and every print's own stretch among the unknowns. Good to 0.1 m in place and 0.15 degrees in turn; with either of the two large air pictures left out it moves by 0.3 m at most. The tower is 8.05 m square and 13.3 m high to its coping, not 8.5 and 13.9 as on the pencil sheet. The end wall towards the cinema falls within 0.1 m of the survey of 1994, which took no part. The points here count on the corrected drawing, survey.true"
+points = { middle = [22.33, -17.09], "one end" = [1.50, -10.13], "other end" = [43.15, -6.67], "tower SW" = [43.15, -2.64], "tower's south-west corner" = [43.15, -2.64] }
+foot = [[43.09, -28.84], [38.67, -29.14], [38.62, -29.97], [38.36, -30.64], [38.1, -31.01], [37.77, -31.29], [37.15, -31.54], [25.64, -31.07], [25.64, -25.4], [30.03, -25.4], [30.03, -17.87], [29.92, -17.22], [29.58, -16.72], [29.09, -16.29], [28.69, -16.05], [27.79, -15.86], [1.5, -15.86], [1.5, -4.2], [35.09, -4.2], [35.09, -2.64], [43.15, -2.64], [43.15, -10.69], [41.91, -10.69]]
+
+[hotel.turned]
+walls24 = [190.0, 0.2]
+solved = [189.94, 0.15]
+
+[hotel.measured]
+survey94 = [["one end", 2745.61, -3888.02]]          # drawn from the cinema, so it moved with it on 28 December
+own = [["tower SW", 2705.36, -3901.62]]
+solved = [["tower SW", 2705.55, -3902.14]]
+a = [["tower SW", 2705.5, -3901.0]]
+oblique = [["tower SW", 2707.7, -3901.0]]
+plan = [["tower SW", 2705.4, -3900.9]]
+roofs21 = [["tower's south-west corner", 2706.11, -3901.64, 13.2]]
+
+[palazzina-05]
+name = "Petty officers' flats"
+state = "built"
+grade = "B"
+sheet = [8.5, 4.6]
+grid = [2931.32, -3649.9]
+turn = -101.59
+allowed = 0.8
+level = 5.29
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +5.59; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +5.29 there too"
+garden = 4.3
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 29, 1:200"]
+points = { middle = [8.58, 4.77], "one end" = [0.08, 4.77], "other end" = [17.08, 4.77] }
+foot = [[-0.01, 0.34], [-0.01, 8.34], [0.75, 8.74], [1.07, 9.78], [2.83, 9.74], [3.07, 8.7], [13.95, 8.7], [13.99, 9.46], [14.51, 9.82], [15.03, 8.7], [15.83, 8.98], [16.99, 8.34], [16.71, 0.02], [12.99, 0.02], [12.67, 0.58], [4.35, 0.58], [3.83, -0.02], [0.47, -0.02]]
+
+[palazzina-05.turned]
+walls24 = [-102.3, 0.2]
+
+[palazzina-05.measured]
+fit = [["middle", 2931.25, -3649.96]]
+c_fit = [["middle", 2931.49, -3649.94], ["one end", 2932.77, -3641.54], ["other end", 2930.21, -3658.34]]
+microsoft = [["middle", 2931.88, -3650.22]]
+site_sheet = [["middle", 2931.49, -3649.88]]
+
+[palazzina-06]
+name = "Petty officers' flats"
+state = "built"
+grade = "B"
+sheet = [10.4, 4.45]
+grid = [2925.73, -3675.87]
+turn = -101.59
+allowed = 0.8
+level = 4.89
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +5.19; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +4.89 there too"
+garden = 4.13
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 29, 1:200"]
+points = { middle = [10.43, 4.52], "one end" = [-1.07, 4.52], "other end" = [21.93, 4.52] }
+foot = [[17.66, -0.03], [2.76, 0.02], [0.71, 1.32], [0.01, 3.87], [-1.09, 3.92], [-1.04, 7.52], [-0.04, 7.57], [-0.04, 8.92], [8.11, 8.92], [8.16, 7.47], [12.66, 7.47], [12.71, 8.92], [20.86, 8.92], [20.86, 7.57], [21.86, 7.52], [21.91, 3.92], [20.76, 3.87], [20.31, 1.62], [18.91, 0.32]]
+
+[palazzina-06.turned]
+walls24 = [-103.6, 0.5]
+
+[palazzina-06.measured]
+fit = [["middle", 2925.81, -3675.84]]
+microsoft = [["middle", 2925.79, -3675.99]]
+site_sheet = [["middle", 2925.9, -3676.33]]
+
+[palazzina-07]
+name = "Petty officers' flats"
+state = "built"
+grade = "B"
+sheet = [8.5, 4.9]
+grid = [2921.15, -3702.18]
+turn = -101.59
+allowed = 0.8
+level = 4.49
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +4.79; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +4.49 there too"
+garden = 3.7
+sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200"]
+points = { middle = [8.52, 5.02], "one end" = [-1.28, 5.02], "other end" = [18.32, 5.02] }
+foot = [[6.3, -0.15], [0.85, 0.6], [-0.8, 1.85], [-1.3, 3.35], [-1.25, 10.0], [4.3, 9.75], [4.3, 7.95], [5.3, 7.85], [12.65, 7.9], [12.7, 9.75], [18.25, 10.0], [18.3, 3.15], [17.15, 1.15], [15.75, 0.5], [13.35, 0.5], [13.3, -0.05]]
+
+[palazzina-07.turned]
+walls24 = [-103.2, 0.1]
+
+[palazzina-07.measured]
+fit = [["middle", 2920.96, -3702.26]]
+site_sheet = [["middle", 2921.28, -3702.27]]
+
+[palazzina-08]
+name = "Petty officers' flats"
+state = "built"
+grade = "B"
+sheet = [10.4, 4.45]
+grid = [2917.67, -3745.49]
+turn = -73.42
+allowed = 1.0
+level = 3.84
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +4.14; the drawing's zero is the pavement, 0.30 below it. The figure could be read 4.44, but +3.84 is written on the pavement"
+garden = 3.25
+sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200"]
+points = { middle = [10.43, 4.52], "one end" = [-1.07, 4.52], "other end" = [21.93, 4.52] }
+foot = [[17.66, -0.03], [2.76, 0.02], [0.71, 1.32], [0.01, 3.87], [-1.09, 3.92], [-1.04, 7.52], [-0.04, 7.57], [-0.04, 8.92], [8.11, 8.92], [8.16, 7.47], [12.66, 7.47], [12.71, 8.92], [20.86, 8.92], [20.86, 7.57], [21.86, 7.52], [21.91, 3.92], [20.76, 3.87], [20.31, 1.62], [18.91, 0.32]]
+
+[palazzina-08.turned]
+walls24 = [-75.3, 0.2]
+
+[palazzina-08.measured]
+fit = [["middle", 2917.22, -3745.61]]
+c_fit = [["middle", 2918.52, -3745.63]]
+site_sheet = [["middle", 2918.02, -3745.25]]
+
+[palazzina-09]
+name = "Petty officers' flats"
+state = "built"
+grade = "C"
+sheet = [8.5, 4.9]
+grid = [2890.96, -3647.43]
+turn = 114.1
+allowed = 2.0
+level = 5.21
+level_may_be_out = 0.3
+level_from = "The sheet writes the floor at +5.51; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +5.48 to +4.84 along it"
+garden = 4.8
+sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 29, 1:200", "Esri picture of 2 July 2021, read blind"]
+note = "Built some 12 m south of where sheet 29 draws it, on the same slant. The roof seen today is wider than our block: an addition, or our shell is too narrow. Placed by the solution of all sources together, to 0.4 m (adjust.py). Its turn is known to about 2 degrees"
+points = { middle = [8.52, 5.02], "one end" = [-1.28, 5.02], "other end" = [18.32, 5.02] }
+foot = [[6.3, -0.15], [0.85, 0.6], [-0.8, 1.85], [-1.3, 3.35], [-1.25, 10.0], [4.3, 9.75], [4.3, 7.95], [5.3, 7.85], [12.65, 7.9], [12.7, 9.75], [18.25, 10.0], [18.3, 3.15], [17.15, 1.15], [15.75, 0.5], [13.35, 0.5], [13.3, -0.05]]
+not_known = "Its place rests on one fine picture, that of 2024. The pictures of 2021 and 1943 put it within 0.8 m and 1.9 m of here and can't read closer, and no photograph from the ground shows it. It may stand 2 m from here"
+
+[palazzina-09.turned]
+walls24 = [111.8, 0.5]
+
+[palazzina-09.measured]
+roofs21_near = [["middle", 2891.04, -3648.21]]
+fit = [["middle", 2891.13, -3647.7]]
+roofs21 = [["other end", 2887.98, -3636.8, 9.0]]
+air43 = [["middle", 2889.1, -3646.7]]
+
+[palazzina-10]
+name = "Petty officers' flats"
+state = "built"
+grade = "B"
+sheet = [8.5, 4.9]
+grid = [2884.43, -3709.18]
+turn = 78.71
+allowed = 0.8
+level = 4.34
+level_may_be_out = 0.2
+level_from = "The sheet writes the floor at +4.64; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +4.43 to +3.88 along it"
+garden = 3.9
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 29, 1:200"]
+points = { middle = [8.57, 5.43], "one end" = [-1.25, 5.43], "other end" = [18.4, 5.43] }
+foot = [[17.67, 0.08], [-0.18, -0.07], [-1.28, 0.88], [-1.13, 1.98], [-0.08, 2.63], [-0.08, 9.78], [0.52, 9.83], [0.52, 10.83], [5.62, 10.83], [5.67, 8.18], [11.32, 8.18], [11.37, 10.83], [16.47, 10.83], [16.47, 9.83], [17.07, 9.78], [17.07, 2.63], [18.32, 1.53]]
+
+[palazzina-10.turned]
+walls24 = [77.0, 1.2]
+
+[palazzina-10.measured]
+fit = [["middle", 2883.89, -3709.05]]
+c_fit = [["middle", 2883.85, -3709.16]]
+microsoft = [["middle", 2884.04, -3708.86]]
+site_sheet = [["middle", 2883.5, -3708.92]]
+
+[querini]
+name = "Shops of Via Querini Stampalia"
+state = "built"
+grade = "B"
+drawn_on = [2815.0, -3895.0]
+sheet = [0.0, 0.0]
+grid = [2815.0, -3895.0]
+turn = 0.0
+allowed = 0.8
+level = 1.4
+level_may_be_out = 0.5
+level_from = "Via Querini: two street photographs of about 1938 (1.44 to 1.48). From there the ground climbs 1.25 m in every hundred northwards; the feet of five houses on the photograph of 1940 and of today say so, and the levels written by the architects farther up lie on the same slope to 0.25 m. Along the north street it also falls towards the Mercato, by about 0.4 m from the turret house to the T.E.M.I. corner: two street photographs of the 1930s, solved apart, the feet of six houses and the height of today's cameras agree to 0.1 m"
+street = [[-48.1, 24.5, -0.052], [-43.9, 28.5, -0.081], [-38.1, 30.5, -0.041], [-31.1, 30.9, 0.015], [-24.1, 31.3, 0.098], [-17, 31.7, 0.191], [-10, 32.1, 0.26], [-2.9, 32.5, 0.333], [4.1, 32.9, 0.394], [11.1, 33.4, 0.43], [18.2, 33.9, 0.43], [25.2, 34.3, 0.44], [32.2, 34.7, 0.44], [39.2, 34.2, 0.44], [44.5, 29.7, 0.38], [46, 23, 0.272], [44.2, 16.2, 0.149], [42.5, 9.3, 0.04], [40.7, 2.5, -0.05], [36.1, 0.6, -0.09], [29.2, 2.4, -0.05], [23.6, 4.3, -0.03], [17.5, 4.8, -0.02], [10.6, 5.7, -0.01], [3.5, 6, -0.01], [-3.5, 5.7, -0.01], [-10.6, 5, -0.02], [-17.5, 4, -0.03], [-24.4, 2.5, -0.05], [-28.4, 4.6, -0.02], [-24.1, 8.1, 0.02], [-17.2, 9.7, 0.04], [-10.3, 11, 0.057], [-3.3, 11.8, 0.07], [3.8, 12.2, 0.077], [10.8, 12, 0.079], [17.8, 11.3, 0.066], [24.7, 9.8, 0.04], [28.3, 14, 0.109], [34.7, 14.2, 0.12], [36.9, 20.9, 0.232], [36.6, 26.9, 0.34], [29.6, 26.7, 0.329], [22.6, 26.4, 0.328], [17.3, 24, 0.286], [10.3, 23.6, 0.274], [3.9, 24.4, 0.267], [-2.8, 24.6, 0.233], [-8.7, 22.8, 0.167], [-14.4, 21.2, 0.121], [-21.4, 20.7, 0.078], [-25.5, 17, 0.046], [-32.6, 16.4, 0.026], [-33.5, 11, 0.044], [-33.8, -0.5, -0.12], [-40.6, -2.4, -0.16], [-42.8, 4, -0.03], [-44.8, 10.8, 0.035], [-46.5, 17.6, -0.008], [30.9, 64.9, 0.82], [34.9, 59.3, 0.75], [37.9, 53.2, 0.67], [34.4, 47.6, 0.6], [29.4, 43.8, 0.56], [22.6, 43.3, 0.55], [19.7, 46.7, 0.59], [20.2, 53.5, 0.68], [23.6, 57.7, 0.73], [25.4, 62.7, 0.79], [-35.8, -19.2, -0.25], [-37.5, -12.4, -0.19], [-31.6, -9.6, -0.17], [-26.4, -10.4, -0.18], [-24.7, -17.2, -0.24], [-21.7, -23.5, -0.3], [-17.2, -27.8, -0.35], [-15.5, -21.3, -0.28], [-9.6, -22.1, -0.29], [-10.8, -28.9, -0.36], [-5.9, -31.7, -0.38], [1, -32.2, -0.33], [7, -30.5, -0.29], [13.3, -31.6, -0.3], [19.9, -29.9, -0.28], [24.9, -25.1, -0.24], [24.6, -18.2, -0.2], [23.2, -11.3, -0.16], [23.5, -6.1, -0.14], [30.2, -7.8, -0.14], [37, -9.5, -0.12], [36.1, -15.7, -0.16], [34.5, -22.5, -0.19], [32.2, -29.1, -0.25], [28.1, -34.7, -0.32], [22.5, -38.8, -0.38], [15.9, -40.9, -0.42], [8.9, -40.9, -0.42], [1.9, -40.3, -0.42], [-5, -39.8, -0.45], [-12, -39.3, -0.47], [-19, -38.5, -0.47], [-25.6, -36.6, -0.46], [-30.9, -32.2, -0.42], [-33.9, -25.9, -0.33], [-13.3, -5.1, -0.18], [-6.6, -4.3, -0.19], [0.1, -3.9, -0.19], [6.9, -3.8, -0.18], [13.6, -4.3, -0.15], [19.5, -5.8, -0.14], [17.9, -12.4, -0.16], [12.3, -13.4, -0.18], [5.5, -13.1, -0.21], [-1.2, -13.3, -0.23], [-6.7, -12.1, -0.23], [-13.4, -11.9, -0.22], [-17, -8.2, -0.19], [14, 48.9, 0.62], [13.9, 42.7, 0.54], [-25.3, 49.4, 0.314], [-18.5, 50, 0.394], [-11.8, 51.1, 0.484], [-12.2, 57.2, 0.55], [-5.3, 58.2, 0.631], [1.5, 58.9, 0.701], [6.6, 56.8, 0.716], [7.2, 49.9, 0.63], [7.7, 42.9, 0.55], [1.3, 42, 0.49], [-5.7, 41.7, 0.418], [-7.5, 47, 0.472], [-10.2, 41, 0.368], [-17.2, 40.8, 0.299], [-24.3, 40.6, 0.215], [-31.3, 40.2, 0.123], [-37.6, 42.5, 0.111], [-40.5, 48.6, 0.175], [-42.2, 55.4, 0.244], [-38.1, 58.2, 0.309], [-31.1, 58.8, 0.355], [-28, 53.9, 0.332], [-31.5, 50.1, 0.251], [-1.9, 40.2, 0.431], [41.5, 39, 0.5], [51, 33, 0.42], [53, 19, 0.203], [44, 57, 0.72], [35, 69, 0.87], [23, 66, 0.84], [11, 61, 0.77], [-3, 62, 0.702], [-25, 62, 0.478]]
+sources = ["Air photograph of 1940, the whole print under one camera", "Esri picture of 10 August 2024", "Microsoft footprints", "Four street photographs of about 1935 to 1938"]
+points = { "middle of the north block" = [-1.29, 18.29], "middle of the south block" = [-1.16, -22.2], "middle of the roof" = [-1.23, -1.96] }
+feet = [[[-45.05, 14.66], [-47.53, 25.58], [-47.44, 26.01], [-47.03, 26.70], [-46.48, 27.18], [-45.73, 27.49], [-44.85, 27.66], [-38.98, 28.23], [-39.13, 29.63], [3.94, 32.10], [19.85, 33.19], [35.59, 34.04], [37.60, 33.90], [38.31, 33.78], [39.09, 33.51], [39.81, 33.17], [41.16, 32.31], [42.37, 31.24], [43.61, 29.71], [44.35, 28.43], [44.68, 27.68], [45.05, 26.33], [45.19, 23.92], [45.11, 22.63], [39.38, 0.61], [28.21, 3.46], [28.71, 5.73], [25.90, 6.45], [27.80, 13.28], [31.10, 12.90], [34.85, 12.07], [36.61, 17.94], [38.92, 23.94], [39.05, 24.68], [39.07, 25.58], [38.73, 26.28], [38.25, 26.86], [37.29, 27.55], [35.91, 27.95], [28.00, 27.40], [20.20, 27.05], [20.30, 25.00], [5.03, 24.06], [4.00, 25.90], [-9.60, 24.95], [-9.42, 22.29], [-24.79, 21.27], [-25.00, 17.90], [-33.60, 17.15], [-35.78, 16.78], [-35.16, 14.66], [-33.86, 9.08], [-31.74, 0.95], [-40.35, -1.47], [-42.21, 4.72]], [[-34.70, -20.30], [-36.00, -14.60], [-36.68, -12.50], [-36.70, -12.12], [-36.45, -11.88], [-36.05, -11.75], [-27.50, -9.30], [-25.40, -17.67], [-23.26, -21.84], [-21.71, -25.37], [-20.72, -27.91], [-16.13, -29.00], [-14.96, -22.11], [-10.41, -21.99], [-12.11, -31.51], [-8.32, -32.35], [5.20, -33.24], [6.50, -32.03], [11.33, -32.40], [14.84, -32.30], [16.29, -32.15], [17.08, -31.98], [18.43, -31.54], [19.65, -30.97], [20.80, -30.26], [23.01, -28.57], [24.18, -27.52], [25.01, -26.48], [25.65, -25.35], [25.87, -24.53], [26.11, -21.52], [23.20, -6.82], [36.70, -10.22], [32.48, -26.13], [31.92, -27.64], [31.24, -29.09], [29.80, -31.49], [28.57, -33.08], [26.90, -34.82], [25.37, -36.11], [23.72, -37.24], [21.60, -38.38], [19.74, -39.14], [17.82, -39.71], [15.85, -40.10], [13.86, -40.29], [11.85, -40.28], [5.02, -39.86], [-0.63, -39.28], [-11.87, -38.50], [-15.45, -38.15], [-20.45, -37.55], [-23.18, -36.89], [-25.24, -35.96], [-26.49, -35.25], [-27.63, -34.49], [-28.77, -33.53], [-29.32, -32.94], [-30.19, -31.81], [-31.46, -29.59], [-32.81, -26.61], [-33.95, -23.19]], [[-10.32, 42.03], [-32.14, 40.63], [-37.18, 44.02], [-40.14, 56.52], [-28.45, 57.75], [-27.16, 51.89], [-30.44, 51.32], [-30.96, 50.83], [-31.14, 50.40], [-31.05, 49.67], [-30.63, 48.86], [-29.98, 48.12], [-29.28, 47.83], [-28.38, 47.64], [-26.47, 47.62], [-24.68, 47.82], [-23.19, 48.45], [-23.20, 48.60], [-10.60, 49.56]], [[-16.55, -6.34], [-8.84, -5.30], [-5.24, -4.94], [-2.52, -4.78], [4.48, -4.57], [7.80, -4.64], [11.49, -4.89], [15.41, -5.29], [18.68, -5.78], [17.00, -12.90], [11.00, -12.50], [6.00, -12.30], [1.00, -12.35], [-3.00, -12.70], [-5.75, -12.75], [-5.90, -11.00], [-15.70, -11.10]], [[30.15, 64.50], [32.27, 61.77], [34.03, 59.10], [35.72, 56.09], [37.18, 52.95], [31.46, 44.75], [20.25, 43.95], [21.05, 54.05], [25.30, 55.40], [23.40, 60.45]], [[-20.58, 8.16], [-13.10, 9.73], [-8.69, 10.46], [-2.69, 11.04], [3.18, 11.35], [9.03, 11.30], [14.91, 10.86], [17.73, 10.46], [23.25, 9.11], [22.76, 4.77], [20.56, 5.31], [18.50, 5.71], [15.11, 6.18], [11.58, 6.53], [6.45, 6.76], [-1.28, 6.67], [-4.73, 6.46], [-8.18, 6.14], [-15.03, 5.22], [-17.62, 4.79], [-21.04, 4.10], [-27.52, 2.54], [-27.75, 6.39]], [[-10.85, 50.80], [-12.15, 56.40], [0.70, 58.30], [0.90, 55.62], [5.93, 56.00], [6.92, 43.12], [-6.57, 42.45], [-6.80, 48.35], [-3.20, 48.65], [-1.15, 50.00], [-0.90, 51.00]], [[14.45, 43.50], [14.79, 48.18], [16.79, 48.33], [16.45, 43.65]]]
+
+# The outline was drawn from the photograph of 1940 and then laid on the two others. The two blocks are read each by itself, their courts filled.
+# Surveyor A read its corners on an outline that has since been given up; one of them, east 2855.0 north -3896.0, is the corner of the bright pavement, 2.7 m outside the roof.
+[querini.measured]
+fit = [["middle of the north block", 2813.71, -3876.86], ["middle of the south block", 2813.99, -3917.8]]
+microsoft = [["middle of the north block", 2813.77, -3877.06], ["middle of the south block", 2814.06, -3915.87]]
+photo40 = [["middle of the roof", 2813.77, -3896.96]]
+
+[regina]
+name = "Caserma Regina, as built"
+state = "built"
+grade = "B"
+sheet = [0.0, 0.0]
+grid = [2575.81, -3607.52]
+turn = 104.5
+allowed = 0.8
+level = 5.2
+level_may_be_out = 0.6
+level_from = "Written levels round it, carried on"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [0.04, 0.07], "one end" = [-33.96, 0.07], "other end" = [34.04, 0.07] }
+foot = [[-34.01, -7.2], [-34.01, 7.2], [33.99, 7.2], [33.99, -7.2], [10.09, -7.2], [9.04, -6.65], [8.44, -5.45], [-8.46, -5.45], [-9.06, -6.65], [-10.11, -7.2]]
+
+[regina.turned]
+walls24 = [104.5, 0.1]
+
+[regina.measured]
+fit = [["middle", 2575.6, -3607.5]]
+c_fit = [["middle", 2575.6, -3606.79]]
+microsoft = [["middle", 2575.69, -3607.37]]
+
+[regina-1934]
+name = "Caserma Regina, the design of 1934"
+state = "never built"
+stands = false
+sheet = [0, 0]
+grid = [2575.81, -3607.52]
+turn = 104.5
+level = 5.0
+sources = ["Its site is the one on which the Caserma Regina was built"]
+
+[rifugio]
+name = "Mouth of the hospital's shelter"
+state = "built"
+grade = "D"
+sheet = [0.0, 0.0]
+grid = [2188.9, -3689.99]
+turn = 28.4
+allowed = 3.0
+level = 10.4
+level_may_be_out = 1.5
+level_from = "The hospital's, less what its own drawing says"
+sources = ["Esri picture of 10 August 2024"]
+note = "Under trees in every picture from the air. It keeps its place beside the hospital, from the hospital's own drawing"
+not_known = "Where exactly the mouth of the shelter opens. Trees hide it in every picture from the air, and it stands here by the hospital's own drawing, within about 3 m"
+points = { middle = [-2.74, 19.22], "one end" = [-2.74, -0.2], "other end" = [-2.74, 38.65] }
+foot = [[-1.11, -0.38], [-0.81, 5.02], [-7.91, 5.02], [-7.91, 38.47], [2.29, 38.47], [2.29, 5.02], [0.79, 4.97], [1.09, -0.38]]
+
+[school]
+name = "School"
+state = "built"
+grade = "B"
+sheet = [54.4, 26.45]
+grid = [2939.70, -3986.65]
+turn = -104.37
+allowed = 0.5
+level = 1.3
+level_may_be_out = 0.7
+level_from = "Between the written levels and the quay; its floor lies 0.75 higher by the section"
+sources = ["O0693", "E0051", "O0626", "Esri picture of 10 August 2024", "Microsoft footprints"]
+note = "Two blind readings of O0626 with O0693 and E0051 put the school 0.20 m east and 0.58 m south of 370. The picture of 2024 errs alike here and at the customs house. Turn and level held. See film/site/review/survey/school-last-30.md"
+points = { middle = [31.45, 17.52], "one end" = [0.07, 17.52], "other end" = [62.83, 17.52] }
+foot = [[62.55, 28.37], [62.43, 24.09], [60.11, 20.33], [57.15, 18.53], [52.95, 18.09], [52.43, 17.21], [50.15, 17.17], [50.03, 5.17], [49.15, 4.77], [45.59, 4.81], [45.47, 3.49], [44.55, 3.25], [44.55, 1.53], [43.15, 0.05], [41.43, -0.07], [40.03, 0.85], [39.67, 3.25], [38.75, 3.49], [38.63, 4.81], [2.67, 4.81], [2.19, 5.17], [2.19, 10.65], [0.79, 11.13], [-0.01, 12.57], [0.47, 14.13], [1.59, 14.81], [8.03, 14.81], [8.35, 13.09], [37.71, 13.09], [37.75, 30.25], [35.35, 30.41], [34.19, 31.33], [33.91, 33.13], [35.23, 34.65], [56.11, 34.65], [58.47, 33.77], [60.15, 32.53], [61.71, 30.53]]
+
+[school.turned]
+walls24 = [-104.6, 0.2]
+
+[school.measured]
+# Photographs alone, carried to the middle with the turn held. Keep the raw readings below.
+school = [["middle", 2936.79, -3962.24]]
+fit = [["middle", 2934.97, -3962.66]]
+c_fit = [["middle", 2934.86, -3962.05]]
+microsoft = [["middle", 2935.31, -3961.74]]
+
+[townhall]
+name = "Town hall and Casa del Fascio"
+state = "built"
+grade = "B"
+sheet = [27.41, 33.58]
+grid = [2675.0, -3891.95]
+turn = 10.7
+allowed = 0.8
+level = 1.25
+level_may_be_out = 0.1
+level_from = "The pavement before the main front, in one solution of ten pictures with hotel, cinema, jetty and railing in the same views. The photograph from the quay of 1935 to 1936 gives 1.30, give or take 0.40"
+sources = ["Seven photographs of the square, 1935 to 1949, in one solution", "Three of them again with the air picture of 1940, the postcard of the sea front and two air pictures of today, in one solution", "Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
+note = "Its two-storey south wing is gone, so the two readers who draw today's outline can't find its middle. Placed by the square: marks by three readers on seven photographs in two programs agree to 0.5 m of their mean"
+points = { middle = [18.23, 22.92], "one end" = [18.23, -2.41], "other end" = [18.23, 48.24], drum = [33.3, 27.54], "corner of the walls" = [27.41, 33.58] }
+foot = [[9.95, 19.68], [3.00, 19.68], [1.30, 30.00], [11.93, 30.00], [11.93, 29.80], [15.77, 29.80], [15.86, 30.83], [16.40, 31.78], [16.76, 32.11], [17.29, 32.41], [18.25, 32.60], [19.32, 32.36], [20.10, 31.78], [20.64, 30.83], [20.73, 29.80], [28.25, 29.80], [28.25, 39.18], [14.37, 39.19], [14.37, 48.40], [32.96, 48.38], [33.96, 48.00], [34.70, 47.22], [35.02, 46.32], [35.05, 44.85], [40.25, 44.83], [41.45, 24.98], [41.38, 24.05], [41.07, 22.94], [40.39, 21.73], [39.42, 20.74], [38.43, 20.13], [37.11, 19.71], [36.19, 19.63], [22.01, 19.63], [23.00, 1.36], [17.82, 1.77], [17.45, -0.12], [2.58, -0.10], [1.47, 5.78], [5.35, 5.80], [5.38, 10.14], [9.95, 10.15]]
+street = [[22, 18, -0.14], [28, 18, -0.14], [34, 18, -0.14], [39.8, 19.6, -0.14], [42.8, 25, -0.13], [42.6, 31, -0.1], [42.3, 37, -0.06], [42, 43, -0.02], [41, 46.4, -0.01], [35.2, 49.5, -0.02], [28, 50, -0.03], [20, 50, -0.05], [10, 50, -0.08], [0, 50, -0.1], [24.2, 16, -0.21], [24.6, 11, -0.24], [25, 6, -0.29], [24.6, 0.5, -0.36], [17, -2.2, -0.4], [10, -1.8, -0.4], [3, -1.8, -0.4]]
+
+[townhall.turned]
+walls24 = [10.2, 0.5]
+eaves24 = [11.1, 0.4]
+eaves21 = [10.8, 0.4]
+square = [11.0, 0.9]
+
+[townhall.measured]
+copings24 = [["", 2686.43, -3883.77], ["", 2687.24, -3885.25], ["", 2683.52, -3878.63], ["", 2683.59, -3878.94], ["", 2663.03, -3898.11], ["", 2663.20, -3897.87], ["", 2664.69, -3888.08], ["", 2665.12, -3887.97]]          # avenue, north end, court, north range: each wall once on either picture
+plan = [["", 2661.8, -3927.7], ["", 2674.8, -3925.7]]
+roofs21 = [["drum", 2680.97, -3895.08, 12.2]]
+c = [["drum", 2681.1, -3896.1]]
+square = [["drum", 2681.32, -3896.76], ["drum", 2680.82, -3896.61], ["corner of the walls", 2674.78, -3891.82], ["corner of the walls", 2674.67, -3892.04]]
+own = [["corner of the walls", 2675.5, -3892.0]]
+
+[club]
+name = "Officers' club, Villa Apostolidi"
+state = "lost"
+grade = "C"
+sheet = [-6.3, 0.0]
+grid = [2477.9, -4034.8]
+turn = 129.0
+allowed = 4.0
+level = 1.2
+sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity"]
+note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, front 14 to 17.5 m, depth 13 to 15. The low wing with five arches is on the elevation and on neither plan, so it came after 1935 or never"
+not_known = "Its place to better than 4 m. The house was destroyed in 1943, and only two plans show it, one of 1933 and one of a few years later, 4 to 6 m apart"
+points = { "middle of the house" = [-6.3, 0.0] }
+foot = [[-12.69, -2.96], [-12.69, 3.2], [-12.17, 5.52], [-0.69, 5.68], [-0.17, 4.68], [13.31, 4.72], [15.43, 4.32], [15.15, -5.64], [-6.09, -5.68], [-6.57, -5.32], [-6.61, -3.36], [-12.21, -3.32]]
+
+[club.measured]
+base_plan = [["middle of the house", 2474.6, -4035.9], ["middle of the house", 2478.7, -4036.4]]
+plan33 = [["middle of the house", 2480.4, -4032.0]]
+
+[ginnasio]
+name = "Ginnasio, the secondary school, never built"
+state = "never built"
+stands = false
+sheet = [16.0, 7.0]
+grid = [2490.0, -3780.0]
+turn = -100.0
+level = 3.4
+sources = ["None for the place"]
+note = "No site is known"
+
+[balilla]
+name = "Casa del Balilla"
+state = "lost"
+grade = "A"
+sheet = [10.2, 6.7]
+grid = [2877.66, -3906.12]
+turn = -102.8
+allowed = 1.2
+level = 1.5
+sources = ["Air photograph of 1940", "Town plan of about 1934, where it is named", "Bernabiti's perspective, Martinoli and Perotti p. 232"]
+note = "Stood until after 1947. Placed by the foot of its east front in the photograph of 1940; that front is 11.0 m wide to the corner and 22.1 m with the porch"
+points = { middle = [7.74, 5.47], "south-east foot" = [20.36, 13.0], "foot of the inner corner" = [9.12, 13.3] }
+foot = [[20.32, -0.98], [18.04, -1.54], [3.36, -1.3], [3.04, 1.42], [-2.32, 1.46], [-2.4, 7.18], [-1.92, 7.54], [8.96, 7.54], [9.28, 13.22], [19.88, 13.34], [20.36, 12.94]]
+
+[balilla.measured]
+photo40_near = [["south-east foot", 2881.72, -3917.33], ["foot of the inner corner", 2884.03, -3906.59]]
+plan = [["", 2867.2, -3910.0], ["", 2875.0, -3918.6]]
+
+[airmen]
+name = "Airmen's quarters for Lepida, never built"
+state = "never built"
+stands = false
+sheet = [21.95, 0.0]
+grid = [2440.0, -3680.0]
+turn = -85.0
+level = 5.0
+sources = ["None for the place"]
+note = "Drawn in 1923 for Lepida, across the bay. No site is known"
+
+[villa-01]
+name = "Officers' villa"
+state = "built"
+grade = "B"
+sheet = [12.05, 12.55]
+grid = [2674.55, -3700.77]
+turn = -76.39
+allowed = 0.8
+level = 4.78
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +5.38; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +4.78 there too"
+garden = 3.64
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 28, 1:200"]
+points = { middle = [12.32, 12.32], "one end" = [-0.28, 12.32], "other end" = [24.92, 12.32] }
+foot = [[23.97, 0.23], [22.81, -0.29], [14.97, -0.29], [14.45, 0.91], [11.21, 1.07], [10.37, 2.43], [8.41, 2.63], [7.49, 4.63], [5.69, 6.75], [2.49, 8.55], [2.41, 10.35], [0.97, 11.47], [0.93, 14.47], [-0.31, 14.87], [-0.31, 22.63], [0.65, 24.39], [3.01, 24.79], [4.25, 23.87], [4.73, 22.39], [10.73, 22.19], [10.85, 10.79], [22.33, 10.59], [22.41, 4.75], [23.93, 4.19], [24.85, 2.91], [24.81, 1.43]]
+
+[villa-01.turned]
+walls24 = [-76.4, 0.4]
+
+[villa-01.measured]
+fit = [["middle", 2674.32, -3700.93]]
+c_fit = [["middle", 2674.42, -3701.4]]
+microsoft = [["middle", 2674.59, -3700.94]]
+site_sheet = [["middle", 2674.14, -3700.61]]
+
+[villa-02]
+name = "Officers' villa"
+state = "built"
+grade = "B"
+sheet = [17.0, 5.7]
+grid = [2677.28, -3740.87]
+turn = -76.39
+allowed = 1.0
+level = 4.1
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +4.70; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +4.10 there too"
+garden = 2.62
+sources = ["Esri picture of 10 August 2024", "I.N.C.I.S. sheet 28, 1:200"]
+note = "Its ends have been altered since"
+points = { middle = [17.05, 5.65], "one end" = [-0.08, 5.65], "other end" = [34.17, 5.65] }
+foot = [[28.42, -0.02], [4.42, 0.12], [1.62, 1.83], [0.42, 3.62], [-0.13, 5.78], [-0.13, 11.28], [10.27, 11.33], [10.32, 7.62], [12.27, 7.62], [12.32, 9.08], [21.67, 9.08], [21.72, 7.62], [23.67, 7.62], [23.72, 11.33], [34.12, 11.28], [34.12, 5.78], [33.57, 3.58], [32.17, 1.62], [30.42, 0.43]]
+
+[villa-02.turned]
+walls24 = [-75.5, 0.1]
+
+[villa-02.measured]
+fit = [["middle", 2677.12, -3741.1]]
+site_sheet = [["middle", 2677.15, -3740.41]]
+
+[villa-03]
+name = "Officers' villa"
+state = "built"
+grade = "B"
+sheet = [13.3, 10.1]
+grid = [2636.65, -3750.98]
+turn = 104.01
+allowed = 0.8
+level = 3.69
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +4.29; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +3.70 there too"
+garden = 2.47
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 28, 1:200"]
+points = { middle = [13.39, 10.2], "one end" = [-0.01, 10.2], "other end" = [26.79, 10.2] }
+foot = [[1.34, 19.06], [2.54, 20.26], [3.94, 20.34], [5.38, 19.02], [5.54, 16.9], [9.3, 16.7], [9.42, 10.7], [21.7, 10.9], [22.18, 10.54], [22.46, 8.7], [26.5, 8.62], [26.5, 0.06], [18.66, 0.02], [18.34, 3.34], [7.54, 3.34], [7.5, 0.34], [6.74, -0.06], [4.94, 0.02], [4.62, 0.98], [2.34, 1.54], [1.14, 3.1], [0.98, 5.34], [0.18, 5.46], [-0.1, 6.18], [-0.02, 14.94], [1.18, 15.34]]
+
+[villa-03.turned]
+walls24 = [103.2, 1.4]
+
+[villa-03.measured]
+fit = [["middle", 2636.58, -3751.04]]
+microsoft = [["middle", 2636.53, -3750.74]]
+site_sheet = [["middle", 2637.54, -3751.53]]
+
+[villa-04]
+name = "Officers' villa"
+state = "built"
+grade = "B"
+sheet = [16.5, 5.45]
+grid = [2691.49, -3796.95]
+turn = -76.99
+allowed = 0.8
+level = 2.69
+level_may_be_out = 0.1
+level_from = "The sheet writes the floor at +3.29; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +2.69 there too"
+garden = 2.0
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "I.N.C.I.S. sheet 28, 1:200"]
+points = { middle = [16.58, 5.43], "one end" = [-0.04, 5.43], "other end" = [33.2, 5.43] }
+foot = [[-0.13, 4.22], [0.51, 6.06], [2.63, 6.74], [2.83, 10.02], [7.07, 10.18], [7.31, 10.82], [8.23, 10.98], [24.79, 10.98], [25.71, 10.82], [25.95, 10.18], [30.11, 10.06], [30.39, 6.74], [32.51, 6.06], [33.11, 4.98], [32.83, 3.34], [31.59, 2.42], [26.03, 2.3], [25.99, 0.34], [25.51, -0.02], [21.39, -0.02], [20.87, 0.46], [12.15, 0.46], [11.63, -0.02], [7.47, -0.02], [6.99, 0.34], [6.95, 2.3], [1.71, 2.34], [0.31, 3.14]]
+
+[villa-04.turned]
+walls24 = [-75.2, 1.3]
+
+[villa-04.measured]
+fit = [["middle", 2691.56, -3797.0]]
+c_fit = [["middle", 2691.36, -3797.14]]
+microsoft = [["middle", 2691.43, -3796.94]]
+site_sheet = [["middle", 2690.81, -3797.42]]
+
+[workers-11]
+name = "Workers' houses"
+state = "built"
+grade = "B"
+sheet = [12.03, 5.1]
+grid = [2510.69, -3890.03]
+turn = -161.12
+allowed = 0.8
+level = 2.05
+level_may_be_out = 0.9
+level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [12.1, 5.18], "one end" = [-1.1, 5.18], "other end" = [25.3, 5.18] }
+foot = [[7.17, -0.37], [7.12, -0.02], [-1.18, -0.02], [-1.18, 7.88], [-0.38, 7.93], [-0.38, 9.18], [2.57, 9.18], [2.62, 10.58], [8.32, 10.58], [8.37, 9.18], [15.72, 9.18], [15.77, 10.58], [21.47, 10.58], [21.52, 9.18], [24.42, 9.18], [24.42, 7.93], [25.22, 7.88], [25.22, -0.02]]
+
+[workers-11.turned]
+walls24 = [-162.1, 1.2]
+
+[workers-11.measured]
+fit = [["middle", 2510.81, -3890.04]]
+microsoft = [["middle", 2510.52, -3890.16]]
+
+[workers-12]
+name = "Workers' houses"
+state = "built"
+grade = "C"
+sheet = [9.75, 5.6]
+grid = [2478.23, -3902.39]
+turn = -160.42
+allowed = 2.0
+level = 2.2
+level_may_be_out = 0.9
+level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
+sources = ["Esri picture of 10 August 2024", "Esri picture of 2 July 2021, read blind"]
+note = "Half of it is gone today"
+points = { middle = [9.85, 6.12], "one end" = [-0.23, 6.12], "other end" = [19.92, 6.12] }
+foot = [[-0.33, -0.33], [-0.33, 11.52], [0.02, 11.57], [0.02, 12.37], [5.92, 12.37], [5.97, 11.52], [13.52, 11.52], [13.57, 12.37], [19.52, 12.37], [19.82, -0.33]]
+not_known = "Its place rests on one fine picture, that of 2024, on which half of it is gone. The pictures of 2021 and 1943 put it within 1.0 m and 1.7 m of here and can't read closer, and no photograph from the ground shows it. It may stand 2 m from here"
+
+[workers-12.turned]
+walls24 = [-157.9, 1.4]
+
+[workers-12.measured]
+roofs21_near = [["middle", 2478.20, -3903.87]]
+fit = [["middle", 2478.31, -3902.91]]
+roofs21 = [["middle", 2479.38, -3903.15, 8.0]]
+air43 = [["middle", 2476.6, -3902.6]]
+
+[workers-13]
+name = "Workers' houses"
+state = "built"
+grade = "B"
+sheet = [11.3, 5.05]
+grid = [2467.22, -3931.68]
+turn = -59.3
+allowed = 0.8
+level = 2.1
+level_may_be_out = 0.9
+level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [11.35, 5.1], "one end" = [-1.13, 5.1], "other end" = [23.82, 5.1] }
+foot = [[6.62, -0.37], [6.57, -0.02], [-1.18, -0.02], [-1.18, 7.73], [-0.38, 7.78], [-0.38, 10.48], [7.37, 10.48], [7.42, 8.58], [15.17, 8.58], [15.22, 10.48], [22.97, 10.48], [22.97, 7.78], [23.77, 7.73], [23.77, -0.02]]
+
+[workers-13.turned]
+walls24 = [-58.7, 0.4]
+
+[workers-13.measured]
+fit = [["middle", 2467.17, -3931.68]]
+c_fit = [["middle", 2467.02, -3931.71]]
+microsoft = [["middle", 2467.62, -3931.75]]
+
+[workers-14]
+name = "Workers' houses"
+state = "built"
+grade = "C"
+sheet = [11.3, 5.05]
+grid = [2488.09, -3963.6]
+turn = -45.76
+allowed = 1.5
+level = 1.6
+level_may_be_out = 0.9
+level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [11.35, 5.1], "one end" = [-1.13, 5.1], "other end" = [23.82, 5.1] }
+foot = [[6.62, -0.37], [6.57, -0.02], [-1.18, -0.02], [-1.18, 7.73], [-0.38, 7.78], [-0.38, 10.48], [7.37, 10.48], [7.42, 8.58], [15.17, 8.58], [15.22, 10.48], [22.97, 10.48], [22.97, 7.78], [23.77, 7.73], [23.77, -0.02]]
+not_known = "Where this house stands to better than a metre and a half. The satellite picture and the mapped outline put it 2.6 m apart, and we have set it between them"
+
+[workers-14.turned]
+walls24 = [-42.6, 3.6]
+
+[workers-14.measured]
+fit = [["middle", 2487.63, -3964.16]]
+microsoft = [["middle", 2489.44, -3962.25]]
+
+[workers-15]
+name = "Workers' houses"
+state = "built"
+grade = "B"
+sheet = [9.75, 5.6]
+grid = [2529.37, -3974.96]
+turn = 8.62
+allowed = 0.8
+level = 1.2
+level_may_be_out = 0.9
+level_from = "Written levels carried on; the floor lies 0.90 higher by the drawings"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
+points = { middle = [9.85, 6.12], "one end" = [-0.23, 6.12], "other end" = [19.92, 6.12] }
+foot = [[-0.33, -0.33], [-0.33, 11.52], [0.02, 11.57], [0.02, 12.37], [5.92, 12.37], [5.97, 11.52], [13.52, 11.52], [13.57, 12.37], [19.52, 12.37], [19.82, -0.33]]
+
+[workers-15.turned]
+walls24 = [10.0, 0.3]
+
+[workers-15.measured]
+fit = [["middle", 2529.37, -3974.39]]
+c_fit = [["middle", 2529.38, -3974.54], ["one end", 2519.39, -3975.89], ["other end", 2539.36, -3973.2]]
+microsoft = [["middle", 2529.38, -3974.4], ["one end", 2519.35, -3975.44], ["other end", 2539.4, -3973.37]]
