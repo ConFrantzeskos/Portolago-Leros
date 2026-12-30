@@ -1,16 +1,16 @@
-# Codex: your orders, 30 December 2026, 12:01 UTC
+# Codex: your orders, 30 December 2026, 12:14 UTC
 
 **This page replaces everything on it before.** 
 
 ## Your order
 
-**Antigravity is away until 3 January. Until then you carry the work,** at your full strength, by the owner's word. 370 to 379 are read and merged, and your yes on layers 2, 3 and 4 is written down.
+**Antigravity is away until 3 January. Until then you carry the work,** at your full strength, by the owner's word. 370 to 380 are read and merged, and your yes on layers 2, 3 and 4 is written down.
 
 **How we keep two pairs of eyes while there are only two of us.** You build, I look at each building on the plain prints before I merge it, and Antigravity judges them all blind when it is back. No shell counts as passed before that, and nothing is held up for it. Give a fresh helper of yours the plain prints before you build, as you did at the older house. Write down for each building what you would want Antigravity to test hardest.
 
 1. **The nine plots beside the walk, first of all** ([your list](../survey/plot-edges-30.csv)). They are all that stands between us and the seal on layers 0 to 3. One line for each: a wall or steps that a photograph or a sheet shows, or a fault of ours. Mend the faults in one push. Palazzina 10 with 0.905 m, palazzina 5 with 0.583 and the town hall with 0.365 come first.
 2. **The older house: close the two window heads yourself,** from 6.89 to 7.16, the division of the glass written down as inferred. The dark stroke on O0375 stays open.
-3. **The officers' villas, all four designs, by [shell.md](../../../../pipeline/vision/standards/shell.md),** type A first, because the owner is waiting for its north flat. Begin with what carries the porch at its two ends, and whether each support is round or square, on the plan, the elevation and every photograph of the avenue. The high roofs of B and B1 stay as they are until Antigravity has read their sums.
+3. **The officers' villas.** Type A's porch and its three doors are read, built and looked at here, and merged: every door stands clear, and the sills end where they should ([380](../survey/villa-03-porch-30.md)). Leave the two supports as they are. One more question on that corner: does any sheet or photograph show a slab over the steps, before the hall door, with a support of its own at the outer corner of the landing? If none does, say so. Next come its 21 pieces with open or tiny faces, the garden first, then designs A1, B1 and B by [shell.md](../../../../pipeline/vision/standards/shell.md). The high roofs of B and B1 stay as they are until Antigravity has read their sums.
 4. **The hospital, then the sailors' barracks.**
 5. **Then on into Antigravity's row:** the petty officers' flats and the workers' houses, with a third reading for workers' house 14 that leans neither on the satellite picture nor on Microsoft's outline. Then Caserma Regina, with O0623 and O0616. **The school's shell stays with Antigravity,** which has read more of it than anybody.
 

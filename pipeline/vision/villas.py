@@ -10,8 +10,8 @@ In each frame the street is towards -y. Types B and B.1 start at x = 0 on the le
 corner, and type A.1 starts at the centre of the 8.80 m arc. Values marked (inferred) fill gaps in those sheets.
 Paint colours, furniture, fences, curtains and the layout of beds are inferred everywhere.
 
-Type A has two flats side by side. The back rooms are 3.40 m high in the clear. The model gives the high rooms
-4.00 m, inferred from the overall height. The sheet writes 3.80. See film/site/review/survey/villas-30.md.
+Type A has two flats side by side. The back rooms are 3.40 m high and the high rooms 3.80 m above the floor datum.
+See film/site/review/survey/villa-03-height-30.md for the roof section and villa-03-porch-30.md for the porch.
 The ground behind the house lies 1.20 m lower than the avenue. The doors have
 three panels, after the sheet of June 1935. The fittings of the northern flat, one by one, with what each rests on,
 are in film/site/review/inferred.md.
@@ -506,9 +506,9 @@ class Home:
         edges = [f + (c - f) * k / na for k in range(na)] + [c + (n - f - c) * k / nb for k in range(nb + 1)]
         self.window(run, sc + (b - a) / 2, z, a + b, h, leaves=na + nb, joint=(path, edges), d=-inset, **how)
 
-    def sill(self, path, s, z, w, d=-0.17):
-        """The square-edged slab of ground terrazzo under every window of the contract, thick and running past the jambs."""
-        self.trim.block(path, s - w / 2 - 0.13, s + w / 2 + 0.13, z - 0.135, z + 0.004, 0.085, d + 0.03, "chip")
+    def sill(self, path, s, z, w, d=-0.17, ends=(0.13, 0.13)):
+        """The terrazzo sill runs past each jamb unless it meets a door."""
+        self.trim.block(path, s - w / 2 - ends[0], s + w / 2 + ends[1], z - 0.135, z + 0.004, 0.085, d + 0.03, "chip")
 
     def arched(self, run, s, z, w, spring, rows=5, bars=2, mat="joinery", d=-0.17, sill=True):
         """A tall fixed light with a round head."""
@@ -1375,18 +1375,18 @@ def type_a(h):
     r.top = [(0, s1, hi), (s1, s2, lo), (s2, s3, hi), (s3, r.path.length, lo)]
     plain = dict(trim=None, curtain="none")
 
-    def light(s, z, w, high, d=-0.25, hood=False, **how):
+    def light(s, z, w, high, d=-0.25, hood=False, ends=(0.13, 0.13), **how):
         """A window as the sheet draws it: a plain opening, a thick speckled sill that runs past the jambs, and a thin hood where no canopy covers it."""
         h.window(r, s, z, w, high, d=d, shade=min(-0.10, d + 0.085), **{**plain, **how})
-        h.sill(r.path, s, z, w, d)
+        h.sill(r.path, s, z, w, d, ends)
         if hood:
-            h.trim.block(r.path, s - w / 2 - 0.13, s + w / 2 + 0.13, z + high + 0.004, z + high + 0.055, 0.15, -0.05, "wall")
+            h.trim.block(r.path, s - w / 2 - ends[0], s + w / 2 + ends[1], z + high + 0.004, z + high + 0.055, 0.15, -0.05, "wall")
 
     # South flat: the front bedroom's ribbon light round the curve, ending in the door to the balcony
     c = (4.1, 4.1)
     w = lambda a: A(c[0] + 3.1 * cos(radians(a)), c[1] + 3.1 * sin(radians(a)))
     a, b, e = A(1.0, 4.80), w(252), A(4.28, 1.0)
-    light((a + b) / 2, 1.60, b - a, 1.30, -0.17, True, leaves=5, rows=2, bars=1, blind=0.0, curtain="pair", ajar=[(3, 48)])
+    light((a + b) / 2, 1.60, b - a, 1.30, -0.17, True, ends=(0.13, 0), leaves=5, rows=2, bars=1, blind=0.0, curtain="pair", ajar=[(3, 48)])
     h.door(r, (b + 0.002 + e) / 2, Z, e - b - 0.004, 2.40, leaves=1, rows=2, bars=1, kick=0.62, ajar=[(0, 0)], blind=0.0)
     h.oculus(r, A(6.03, 0), T - 0.75, 0.75, 1, 3)
     # The smaller light is in the low flat over the porch. Fig. 52 shows
@@ -1395,8 +1395,9 @@ def type_a(h):
     h.door(r, A(7.5, 0.95), Z, 0.86, 2.50, leaves=1, rows=4, bars=2, kick=0.45, blind=0.35)
     # North flat. Under the canopy every opening reaches up to it
     light(A(11.98, 5.4), 1.80, 2.00, 1.30, leaves=2, rows=3, bars=2, blind=0.0)
-    light(A(14.50, 5.4), 1.60, 1.20, 1.50, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 38)])
-    h.door(r, A(15.48, 5.4), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
+    # One group in fig. 52. The two frames meet at x 15.10 (inferred).
+    light(A(14.50, 5.4), 1.60, 1.20, 1.50, ends=(0.13, 0), leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 38)])
+    h.door(r, A(15.50, 5.4), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
     # Sitting and dining room
     h.corner(r, A(18.40, 0), 1.99, 1.45, 1.60, 1.30, 2, 2, inset=0.33, rows=3, bars=1, blind=0.0, trim=None, curtain="none", shade=-0.235)
     h.sill(r.path, A(18.40, 0) - 0.27, 1.60, 3.44, -0.33)
@@ -1407,7 +1408,7 @@ def type_a(h):
     h.sill(r.path, A(26.7, 3.79), 1.85, 0.60, -0.25)
     # Kitchen, bath and bedrooms, to the yard
     h.oculus(r, A(25.85, 8.7), 2.43, 0.25, 1, 2, wide=0, d=-0.25)
-    light(A(23.76, 8.7), 1.60, 0.80, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 82)])
+    light(A(23.76, 8.7), 1.60, 0.80, 1.30, hood=True, ends=(0.035, 0.13), leaves=2, rows=3, bars=1, blind=0.0, ajar=[(0, 82)])
     h.door(r, A(24.60, 8.7), Z, 0.80, 2.50, leaves=1, rows=3, bars=1, kick=0.80, blind=False, d=-0.25)
     light(A(19.62, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.24)
     light(A(16.27, 10.9), 1.60, 1.40, 1.30, hood=True, leaves=2, rows=3, bars=1, blind=0.0)
