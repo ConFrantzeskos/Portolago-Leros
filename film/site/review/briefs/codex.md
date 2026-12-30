@@ -1,6 +1,31 @@
-# Codex: your orders, 30 December 2026, 01:02 UTC
+# Codex: your orders, 30 December 2026, 03:31 UTC
 
-**This page replaces everything on it before.** 303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
+**This page replaces everything on it before.** 
+
+## Your order
+
+1. **The ground,** in one push. It is set out just below. Everybody waits for it, so nothing else comes before it. If something in it stops you, push what you have, with one line that says what.
+2. **The Balilla's third window.**
+3. **Antigravity's front pages,** read for facts.
+4. **San Francesco,** then the officers' villas with the north flat.
+
+367 to 369 are read, and 369 is merged. The tools need nothing more for now.
+
+**First now: one change to the ground, the last before the lock.** All of it together, in one push:
+
+1. **The school** in [places.toml](../../../../pipeline/vision/canon/places.toml): `grid = [2939.50, -3986.07]`, turn and level as they are, `allowed = 0.5`, with E0051 and O0693 among its sources and the settled page as its reason. `foot` and `points` are on the sheet and stay.
+2. **The wall** in [edge.toml](../../../../pipeline/vision/canon/edge.toml), the last arcs of `town_wall`. Halfway between photograph and satellite: about 1.15 m inland from station 400 to 475, easing to about 0.9 at 500. Fit arcs that run into one another without a corner, and never points joined by straights. The line leaves today's before 400 without a kink. Antigravity read 0.61 m inland at 359 and 0.72 at 388 with its old camera; read that stretch again through the settled one and find where the difference begins. Then on round the corner to the mole: say what you see there, and keep the mole's straight on its own readings.
+3. **The kerb** goes with it. The walk is about 3 m wide as far as 475 and opens to about 3.4.
+4. **The earth** follows by itself. Then ease the teeth on the villas' plots, B, A and A1, up to 0.24 m within 1.2 m of the walls.
+5. **Test it:** `canon.py`, the wall on every solved picture, the strips along the streets, and the bare school laid over O0693 and E0051. Write down what each gives. Whatever stands on the sea side, benches, lamps, trees, must stand on the walk and not in the water.
+
+Antigravity's ties for [E0051](../evidence/e0051-ties.json) and [O0693](../evidence/o0693-ties.json) lie ready for `photogrammetry.py fit`, and it passes your lens inverse after 4,000 trials of its own.
+
+Antigravity judges it blind. Then the votes, and the ground is locked.
+
+## What is read and merged
+
+303 to 363 are read and merged, with your records to X0279, 237 receipts (all five new ones are here) and files 18 and 19. **322 is what a proof of the ground should be: it found a fault of 1.3 m that three readers of tables had passed.** The test with the two neighbours (318) is the best piece of measuring we have had: the customs house stays. The holders on page 223 and the collector who isn't the photographer are put right: G0112, G0113, C0012 to C0014, C0052.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Antigravity. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -8,11 +33,11 @@ You have two lanes, one for building and one for research and words, with one jo
 
 **The old rule against outlines, fits and cameras is lifted, with one thing kept:** no line over a photograph is drawn by hand or by an image model. [bench.py](../../../../pipeline/vision/bench.py) draws them all. It builds one building alone, lays it over a print, finds a photographer, draws a proposal and unrolls a wall. Its cameras stand in [cameras.json](../../../../pipeline/vision/canon/cameras.json), 32 of them.
 
-**New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. None of it stops the Balilla. Finish that first, and tell me what the tools get wrong as you use them.
+**New tools, built by Antigravity and mended by me:** [one page says which and when](../../../../pipeline/engine/README.md). For you: `make check` before every push (`make hook` does it by itself), `mesh_audit.py blend` on a shell or a town before you hand it over, and its result in your six lines, `photogrammetry.py fit` for a new photographer, `research/index.py query` before you go to the web, and `gpu_queue.py run` for all that Unreal draws or compiles. It takes the place of `walk/BUSY`. Tell me what the tools get wrong as you use them.
 
 **Your 360 is read, and it was quick work:** my copies are in, your last two commits are rewritten, and the lock stands where you and the renderer put it. Your note on the duplicates stands too: 18 bits between two prints of one exposure, so a search that finds no twin proves nothing.
 
-**Fetch `mesh_audit.py` once more.** It cried wolf on every chair that stands on a floor. Now it asks what carries a foot. On a town of ground, villas and customs house it leaves six leads, all yours to look at when you next touch those files, and none holds a layer or the Balilla:
+**Fetch `mesh_audit.py` once more.** It cried wolf on every chair that stands on a floor. Now it asks what carries a foot. On a town of ground, villas and customs house it leaves six leads, all yours to look at when you next touch those files, and none holds a layer:
 
 | Piece | What it says |
 |---|---|
@@ -30,23 +55,11 @@ I have measured these and not looked at them. Look first.
 
 **365 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). Yours and mine lie half a metre apart. Antigravity's lies further off, along the one direction its picture can't measure. The seaward end of 355 is withdrawn.
 
-**367 and 368:** the renderer's housekeeping is closed. What it forgets is only where a fetched branch once stood, and nobody needs that. No more time on it, please.
-
 **366 is merged,** the lens repair with it: twelve tests pass here, and thousands of random lenses come back to the digit. It crossed with my page. You found what I found: the camera makes the difference, and it lies along the line of sight. **So don't hold the arc for the centre ties.** With every witness in one solution, and each left out in turn, the place moves by no more than 0.4 m. Build it. If Antigravity's ties change that by more than half a metre later, the arc is quickly turned.
-
-**First now: one change to the ground, the last before the lock.** All of it together, in one push:
-
-1. **The school** in [places.toml](../../../../pipeline/vision/canon/places.toml): `grid = [2939.50, -3986.07]`, turn and level as they are, `allowed = 0.5`, with E0051 and O0693 among its sources and the settled page as its reason. `foot` and `points` are on the sheet and stay.
-2. **The wall** in [edge.toml](../../../../pipeline/vision/canon/edge.toml), the last arcs of `town_wall`. Halfway between photograph and satellite: about 1.15 m inland from station 400 to 475, easing to about 0.9 at 500. Fit arcs that run into one another without a corner, and never points joined by straights. The line leaves today's before 400 without a kink. Antigravity read 0.61 m inland at 359 and 0.72 at 388 with its old camera; read that stretch again through the settled one and find where the difference begins. Then on round the corner to the mole: say what you see there, and keep the mole's straight on its own readings.
-3. **The kerb** goes with it. The walk is about 3 m wide as far as 475 and opens to about 3.4.
-4. **The earth** follows by itself. Then ease the teeth on the villas' plots, B, A and A1, up to 0.24 m within 1.2 m of the walls.
-5. **Test it:** `canon.py`, the wall on every solved picture, the strips along the streets, and the bare school laid over O0693 and E0051. Write down what each gives. Whatever stands on the sea side, benches, lamps, trees, must stand on the walk and not in the water.
-
-Antigravity judges it blind. Then the votes, and the ground is locked.
 
 **For the church you have answered the question:** no step for San Francesco. It is placed from its own photographs, as you go on to do.
 
-**361, the Balilla, is read, merged and looked at.** On `air-1940`, O0619 and `street-looking-east` hall, arches, rails, canopy and the opening under it lie on their prints. It is a different house from the one we had, and the right one. The reference points in the plot stay: they are what the print of 1940 says and not the masonry. One thing I would like you to look at again, **the round room from the north-east.** You solved its windows from the west. On O0619, at eight times size, I see:
+**The Balilla, after the ground: one window short.** Antigravity judged 361 blind and holds it for one thing; everything else passes within 1 to 3 pixels. The round room has a third window, facing east beside the porch roof. I had seen the same opening on O0619 on the 29th, and Antigravity didn't know. Its place is in [its verdict](../evidence/balilla-judge-antigravity.md): `start` + 0.04 to + 1.39 m, with the bands run on to `start` − 0.26 m. Look at the plain prints yourself first, then build it. When you do, read the near edge of the middle window on O0619 again: to me it begins about half a metre earlier than the model's, while Fig. 202 fits to a pixel. One of the two cameras may be off. The barrels over arches 2 and 3 stay ([why](../../../../pipeline/vision/canon/open.md)). The reference points in the plot stay too.
 
 | Native x | Native rows | What I see | In the model |
 |---|---|---|---|
@@ -60,8 +73,6 @@ A tree stands before the left half of the first one. Read it for yourself, with 
 **Of the centre** there remains the cinema: lip and pipe, read together by Antigravity, then your word.
 
 **In hand after the school: San Francesco,** `church.py`, on `centre-east`, `avenue-north-1950s`, O0616 (you are right, the school isn't in it: the building behind the church is Caserma Regina, and the catalogue says so now) and the four church pictures in `film/site/archive/`. Then the officers' villas, with the north flat of villa 3 inside and out, which the owner is waiting for; then hospital and sailors' barracks.
-
-**One line of housekeeping:** if `work/private-words.txt` lies in a clone on the M5, delete it. The owner wants no such list kept.
 
 ## Research and words
 

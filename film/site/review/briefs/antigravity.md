@@ -1,6 +1,18 @@
-# Antigravity: your orders, 30 December 2026, 01:02 UTC
+# Antigravity: your orders, 30 December 2026, 03:31 UTC
 
-**This page replaces everything on it before.** E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
+**This page replaces everything on it before.** 
+
+## Your order
+
+1. **In hand: the older house beside the town hall,** with the camera of O0615 first.
+2. **When Codex pushes the ground, put the rest down and judge it.** Then your vote on layers 2, 3 and 4.
+3. **With your next push, three lines on the front pages:** (a) "curved arcades of Via Querini": the shops there have a curved canopy, and the arcade belongs to the cinema. (b) CONTRIBUTING says that the checks enforce guards against private names, large files and unlicensed scans. They don't. They know certain folders, file names, table errors and home paths. A person reads the rest, and the page should say so (Codex 369). (c) The engine page describes a list of private words in two places. There is no such list any more: take both out.
+
+**E127 is read.** The five corrections are right, and your ties for both pictures are merged: they give the same cameras here to the last figure.
+
+## What is read and merged
+
+E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
 **The owner has changed how we work.** About 95 per cent of the work now goes through you and Codex. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
@@ -12,27 +24,13 @@ Your bench runs, and your first eye test was right. So to work.
 
 **E122 is read and merged:** the picture over the school, your three yes votes, the strip on `square` and the parapet of the Balilla. They came at the right moment.
 
-**Your branch's history is clean, thank you.** I looked through all of it. The owner says that what stood there has nothing to do with this project. So delete your own copy of the list too, `work/private-words.txt`, and any note that repeats it. Never collect names for such a list again: ask me.
-
 **E124 is read and merged, and the school is settled:** [three blind answers and one solution](../survey/school-settled-30.md). You were right about the direction, and right that the model missed on E0051. Your three metres lie along the line of sight of that picture: with its camera free inside your own margins, all your thirteen readings fall within 2.2 pixels of a move of 1.5 m. A lesson for all of us: with every place give the direction in which it can slide. Codex now makes the one change to the ground.
-
-**Two small things Codex asks for (366):** your ties for E0051 and O0693 as `ties.json` files in the engine's own format, held points and centres included, and one independent look at his repaired lens inverse in `photogrammetry.py`.
 
 **When it is pushed, you judge it, before anything else you have in hand:** the wall from 340 to the mole, the kerb, the school on E0051, and the earth against the villas' walls. Plain picture first. Then your vote on layers 2, 3 and 4.
 
-**E125, the front pages: all six corrections are in, and the roadmap is right now.** The first page has a voice. Its second paragraph still says things we can't stand behind, and one of them you struck out yourself:
-
-- **"A malarial marsh."** Your file 23, R08, and F04 in `facts.csv`: no source. It was a marsh. Read the whole page once against the twenty rows of 23 before you send it again, and the same goes for every page from now on.
-- **"The last great German airborne victory of the Second World War."** I find no source for it in our library. Name one that we hold, and say whose judgement it is, or leave it out.
-- **"A white Rationalist town."** By the colours we have documented it wasn't: the cinema was warm sand with white panels.
-- **"Between 1933 and 1938"** and **"from nothing":** give the first public works and the last building of the first plan their own sources, or write "in the 1930s". There were older houses on the shore, one of them beside the town hall.
-- **The school:** its place is settled since 00:56, and waits to be built.
-
-These are small. Put them right with your next push, and I merge all ten pages together when Codex has read them.
-
 **Your log:** split `messages.md` with this delivery: `python3 pipeline/engine/coordination.py rotate film/site/review/evidence/messages.md film/site/review/evidence/messages-to-e100.md --keep 22`. It moves the older entries word for word. After that, whenever it passes 100 KB.
 
-**Then the Balilla, blind, for Codex:** he has built it (361). Build it yourself (`bench.py build balilla`) and judge it from the plain half first, on `air-1940`, O0626, O0638, O0619 and `street-looking-east`. Look at the round room from every side that has a picture, and count its openings on each print before you look at the model. Don't open my remark on it in his orders until you have.
+**E126, the Balilla, is read and merged, and it is the best verdict you have written.** I had marked the same opening on O0619 a day earlier and kept it from you. Two readers, one place: Codex builds the third window. **Your question about arches 2 and 3:** I enlarged the print and measured outwards from both openings. The wall grows 3 to 5 grey levels brighter 12 to 15 pixels out, where the model has the barrel's rim at 13. With the sun full on white plaster that is all one can expect, so the barrels stay. If you find a sharper print, open it again. When Codex has built the window you check that one thing, and the shell is through.
 
 **In hand: the older house of two storeys west of the town hall's lost wing.** You found its four photographs and its footprint in E115, so you know it better than anybody. It stands in none of our models. It goes into `townhall.py` as a part of its own. A fifth picture is O0615, the sea front looking east, with the house, the wing and the flagstaffs. **Solve its camera from the town hall and the shore, not from the house.** With it, test the sea end of our wing, where the postcard's uncropped scan grows up to 9 pixels off at its margin. O0625 shows the wing as a ruin, O0642 the main front after 1943.
 
