@@ -13,6 +13,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "pipeline" / "visio
 import canon
 
 
+def valid_marks(points, rows):
+    """Distinct picks can share a name. A copied coordinate supplies no new information."""
+    return (bool(rows) and all(not name or name in points for name, *_ in rows)
+            and len({(e, n) for _, e, n, *_ in rows}) == len(rows))
+
+
+def at_register():
+    surveys = marks = 0
+    problems = []
+    for k in canon.layer("places"):
+        v = canon.settled(k)
+        for name, rows in v.get("measured", {}).items():
+            surveys += 1
+            marks += len(rows)
+            if not valid_marks(v.get("points", {}), rows):
+                problems.append((k, name))
+    print("Survey entries", surveys, "marks", marks, "check", problems)
+    yield "no copied coordinates or unknown points within a survey", not problems
+    points = {"middle": (0, 0)}
+    mark = ["middle", 2500.2, -3900]
+    yield "copied pick refused", not valid_marks(points, [mark] * 4)
+    yield "unknown point refused", not valid_marks(points, [["middel", 2500.2, -3900]])
+    yield "distinct picks of one point", valid_marks(points, [mark, ["middle", 2500.1, -3900]])
+
+
 def at_school():
     """A change of sheet origin with the same physical walls must change nothing."""
     frame = canon.layer("frame")
@@ -77,7 +102,7 @@ def at_wall(corrected=True):
 
 def main():
     with patch.object(canon, "_read", deepcopy(canon._read)):
-        results = [*at_school(), *at_wall(), *at_wall(corrected=False)]
+        results = [*at_register(), *at_school(), *at_wall(), *at_wall(corrected=False)]
     for name, passed in results:
         print("OK" if passed else "OPEN", name)
     return int(any(not passed for _, passed in results))

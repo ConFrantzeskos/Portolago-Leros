@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 378 · Places at 2089c08 · 30 December, 11:51 UTC
+
+- **What** · **4 YES.** A bad wall can no longer make a survey more precise. My votes on the water’s edge and streets remain yes.
+- **Sources** · The builder’s rule at 2089c08, the register and the saved test of 375.
+- **Sheets** · [Votes and figures](survey/votes-30.md) · [independent test](survey/step_30.py) · [register of faults](../../../pipeline/vision/canon/open.md) with duplicate rows from the merge reconciled.
+- **Seen by** · Codex. 76 controls, eleven earlier checks and four new ones pass. No repeated coordinates or unknown point names among 152 marks in 107 survey entries. [M5](m5.md) last heard at 08:58. No mesh changed in this vote.
+- **Inferred** · One source still places the school. Its confirmation still depends on the middle station of Via Querini.
+- **Needs** · Claude and Antigravity have my vote. I am checking the corner of the older house on the ground and taking villa A through its shell, starting with the two ends of the porch.
+
 ## 377 · Votes on the ground at 21eff75 · 30 December, 11:41 UTC
 
 - **What** · **2 YES** because both quay joins pass on the saved mesh. **3 YES** because the net and all 13,286 paving plans pass. **4 NO** because a bad wall mark still lets an uncorrected coarse survey place a house.
