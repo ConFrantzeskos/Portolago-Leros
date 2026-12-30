@@ -391,14 +391,14 @@ def against(k, v, ours):
                 bad.append(f"{k}: {who} means it {way:.1f} m from here, and nobody builds so far off the plan without a reason")
             elif way <= allowed + s["common"]:
                 also.add(s["root"])
-        elif hypot(far[1], far[2]) - hypot(s["reading"], slack) > allowed * (BLUNDER if len(off) > 9 else 1):
-            if not far[0] and len(off) > 4 and way <= allowed:               # the house stands right and one of its walls doesn't: its shape is wrong, not its place
-                walls.append(f"{k}: {who} finds one of {len(off)} walls {hypot(far[1], far[2]):.1f} m out while the house stands right")
-                if not moved or way + doubt <= COARSE:                       # a corrected picture places nothing by this door either
-                    (also if s.get("reads") or moved else good).add(s["root"])
-            else:
+            continue
+        if hypot(far[1], far[2]) - hypot(s["reading"], slack) > allowed * (BLUNDER if len(off) > 9 else 1):
+            if far[0] or len(off) < 5 or way > allowed:
                 bad.append(f"{k}: {who} finds {far[0] or 'a wall'} {hypot(far[1], far[2]):.1f} m out, {allowed} m allowed")
-        elif way - doubt > allowed:
+                continue
+            walls.append(f"{k}: {who} finds one of {len(off)} walls {hypot(far[1], far[2]):.1f} m out while the house stands right")    # its shape is wrong, not its place
+        # One door for every reading, whether a wall of it is out or not
+        if way - doubt > allowed:
             bad.append(f"{k}: {who} finds it {way:.1f} m out (east {e:+.1f}, north {n:+.1f}), {allowed} m allowed")
         elif way + doubt > allowed:
             dim.append(f"{k}: undecided. {who} finds it {way:.1f} m out and can't read closer than {doubt:.1f} m, {allowed} m allowed")
@@ -685,6 +685,15 @@ def prove():
             h["measured"] = dict(y=[["", 2513.1 + out * (y == 6), -3900.0 + y] for y in range(2, 7)])
             _read["frame"]["steps"] = dict(s=dict(holds=["h0"], roots=["paper"], read=[[f"m{i}", 2506.0 + d, -3896.0, 1.1, 0.0] for i, d in enumerate((40, 140, 155, 170))]))
             turned[name] = not step("h0", "paper")[3] and not against("h0", h, outlines()["h0"])[1]
+        # Nor does it give a coarse survey, which nobody corrected, more than it had
+        for name, out, common, want in (("five marks of a coarse survey, all right", 0.0, 0.6, False), ("the coarse survey, one mark 1.2 m out", 1.2, 0.6, False), ("the coarse survey, one mark 2.4 m out", 2.4, 0.6, False),
+                                        ("five marks of a fine survey, one of them 0.9 m out", 0.9, 0.1, True)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses, common=(0.1, common))
+            h = houses["h0"]
+            h["measured"] = dict(y=[["", 2512.0 + out * (y == 6), -3900.0 + y] for y in range(2, 7)])
+            turned[name] = bool(against("h0", h, outlines()["h0"])[1]) == want
         # Twelve readings, all 1.25 m out, and neighbours that disagree by 0.85: the picture may stay silent, but it confirms nothing
         for name, out, want in (("twelve readings of a picture with a doubtful step, all 1.25 m out", 1.25, False), ("the same twelve, 0.2 m out", 0.2, True)):
             _read = {n: {} for n, _ in LAYERS}

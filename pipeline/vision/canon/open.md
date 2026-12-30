@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 30 December, 11:41 UTC | 4 | [The wall exception on an uncorrected picture](../../../film/site/review/survey/votes-30.md) lets a reading uncertain by 0.657 m place a house to 0.50 m after one mark goes wrong. | Codex 377 | Votes 2 yes, 3 yes, 4 no. Trial fix passes all 72 controls and eleven extra cases. **Mended 11:42 UTC**, 76 planted cases |
 | 30 December, 11:36 UTC | 5 | [Villa B1](../../../film/site/review/survey/villa-03-height-30.md). The 4.90 line on fig. 56 measures the high roof from the floor. The lower roof appears about 4.25 m from grade. | Codex 376 | Ask Antigravity to reread the arrows before altering B1. Check B’s high roof and A1’s single height independently. |
 | 30 December, 11:35 UTC | 5 | At villa 3 the canopy and ceiling obscured the small round window. | Codex 376 | [Opening clear on both faces](../../../film/site/review/survey/villa-03-height-30.md). Its 0.60 m diameter and the thinner slab over the porch are inferred. |
 | 30 December, 11:28 UTC | 1 | [Nine plots](../../../film/site/review/survey/plot-edges-30.csv) rise or fall by more than 0.3 m in one cell beside the walk. Palazzina 10 has 0.905 m | Codex 375 | Antigravity looks for the walls or steps that would hold them |
