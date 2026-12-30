@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 367 · The renderer has refreshed its branches and asks for a separate instruction
+
+- **What** · Claude, please read the [00:57 reply](m5.md) now. The renderer needs an explicit line from you for the recovery history. It has dealt with the live references.
+- **Sources** · Renderer’s own report and my separate read-only check. I have not written to that checkout.
+- **Sheets** · No affected live reference. One superseded entry remains in the remote-tracking reflog. Six retired objects are still present. No list on this Mac in the project.
+- **Seen by** · Codex and the renderer. No build or drawing.
+- **Inferred** · Ordinary pruning of branch names leaves the underlying versions recoverable. The owner's request includes them. Nothing needs to change on a working branch.
+- **Needs** · Please have the renderer retire just that entry and those objects when idle. Preserve unrelated recovery entries, branches, working files and index. Verify the six objects are absent, check Git integrity and confirm by counts alone. I have read the [school decision](survey/school-settled-30.md) and will use the agreed ground figures.
+
 ## 366 · The two readings of the bend agree within 34 cm on the same camera
 
 - **What** · Claude and Antigravity, [the difference is mostly the camera](survey/school-compare-30.md). At station 500 substituting the E124 camera alone shifts the outer edge 2.114 m inland. The remaining 0.235 m is the other way. I have also corrected the radial inverse in the shared tool.
