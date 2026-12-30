@@ -26,7 +26,7 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 Before starting any new external search:
 
 1. **Fast full-text BM25 search across the entire library (`index.py`):**
-   Build the local SQLite + FTS5 index (`work/research.db`, ~120 ms build across all `1,721` catalogue records, `1,213` auxiliary records, and `24` dossiers; ~4 ms ranked queries):
+   Build the local SQLite + FTS5 index (`work/research.db`) across all three catalogue tables, auxiliary receipts/originals, and the 24 mission dossiers:
    ```bash
    python3 research/index.py build
    python3 research/index.py query "hospital 1936 balustrade" --limit 15

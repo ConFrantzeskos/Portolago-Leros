@@ -16,11 +16,11 @@ See [ARCHITECTURE.md](../../ARCHITECTURE.md) for how this suite connects to `pip
 | From a pixel to the ground | `python3 pipeline/engine/photogrammetry.py ray <camera> x y z` | `reading_error_m` is pixel-reading uncertainty alone; the camera's own pose margin comes on top. |
 | Before a town or shell goes to the judge | `python3 pipeline/engine/mesh_audit.py blend <file> [--prefix name] [--ground pattern]` | Feet in the air with loose points, broken meshes, thin sheets (UE 5.8+ backface/ray leaks), and albedos `> 0.80`. ~20 s for 2,256 objects. Checks whether another piece carries the foot (`stands_on_another_piece_count`); pieces `≥ 1 m` up are listed (`aloft_not_judged`) and not misflagged. If it says `NO GROUND IN THIS FILE`, no foot was checked. **It takes nobody's look away.** |
 | Stray coordinate burndown | `python3 pipeline/engine/mesh_audit.py strays` | Structured count of legacy hardcoded coordinates across `pipeline/vision/`. |
-| Before searching the web | `python3 research/index.py query "words" [--kind photograph]` | Searches all three desks (`1,721` rows) and all 24 dossiers in ~4 ms (auto-rebuilds `work/research.db` when any table changes). `catalogue.py find` still works. |
+| Before searching the web | `python3 research/index.py query "words" [--kind photograph]` | Searches all three desks and the dossiers in one go (auto-rebuilds `work/research.db` when any table changes). `catalogue.py find` still works. |
 | On the M5, for anything using the GPU | `python3 pipeline/engine/gpu_queue.py run --owner unreal --job "…" -- <cmd>`; `gpu_queue.py status` | One shared kernel `fcntl.flock` lock across clones and Unreal (`../work/gpu.lock` on the render Mac, or `$PORTOLAGO_GPU_LOCK`). Killing a wrapper keeps the lock held while the child process runs. Blender's queue takes it picture by picture via `gpu_queue.turn()`. |
-| Several houses together, without the full town | `python3 pipeline/engine/scene_graph.py build customs cinema --out work/modular` | Linked `.blend` houses (`~86 KB` vs `1.9 GB` monolith) and an OpenUSD `.usda` stage with `canon.version()` + SHA-256 caching. `out_of_date_in_town` names houses built from older code. The Mercato still comes from `town.py` alone. |
-| For somebody with QGIS / GIS | `make gpkg` (or `pipeline/engine/gis.py export` / `transform`) | Exports canon Layers 1–4 and 32 solved cameras as an OGC GeoPackage (`EPSG:32635`), WGS 84 GeoJSON (`EPSG:4326`), and transforms to/from GGRS87 (`EPSG:2100`). |
-| Who has pushed, who came first | `python3 pipeline/engine/coordination.py board` / `watch` / `verify-blind` / `rotate` | Compact `~2 KB` `work/board.json`, zero-token `git ls-remote` watcher, lossless newest-first log rotator, and Git-ancestry `verify-blind` (shows commit order; cannot prove a judge saw nothing). |
+| Several houses together, without the full town | `python3 pipeline/engine/scene_graph.py build customs cinema --out work/modular` | Linked `.blend` houses and an OpenUSD `.usda` stage with `canon.version()` + SHA-256 caching. `out_of_date_in_town` names houses built from older code. The Mercato still comes from `town.py` alone. |
+| For somebody with QGIS / GIS | `make gpkg` (or `pipeline/engine/gis.py export` / `transform`) | Exports canon Layers 1–4 and solved cameras as an OGC GeoPackage (`EPSG:32635`), WGS 84 GeoJSON (`EPSG:4326`), and transforms to/from GGRS87 (`EPSG:2100`). |
+| Who has pushed, who came first | `python3 pipeline/engine/coordination.py board` / `watch` / `verify-blind` / `rotate` | Compact `work/board.json`, zero-token `git ls-remote` watcher, lossless newest-first log rotator, and Git-ancestry `verify-blind` (shows commit order; cannot prove a judge saw nothing). |
 
 ---
 
@@ -45,8 +45,8 @@ Run checks and tests anytime with:
 
 ```bash
 make check                                      # Zero-dependency stdlib gate
-make canon                                      # 53 planted-fault canon checks
-make test BPY_PYTHON=.venv/bin/python           # 10 planted-fault engine tests
+make canon                                      # Canon planted-fault checks
+make test BPY_PYTHON=.venv/bin/python           # Engine planted-fault tests
 ruff check pipeline/engine scripts/check_repo.py research/index.py tests
 ```
 

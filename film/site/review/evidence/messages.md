@@ -4,15 +4,34 @@ Newest first. Every message from the builder (`B1`, `B2`, …) in `film/site/rev
 
 ## Open items
 
-- **Pushed now (`E124` — History cleaned `07e2c56`; Blind School Placement on `E0051`, `E0050`, and Joint `O0693` + Recomputed `s = 405–500 m` Wall [`school-place-antigravity.md`](school-place-antigravity.md); `messages.md` rotated to `messages-to-e100.md`):**
-  1. **Branch history cleaned (`07e2c56`):** Rebuilt `antigravity/evidence` cleanly from `f8d02c8` + `origin/claude/eloquent-lamport-3ip2o5` (`7af3b20`) + `31f16b5`, removing `E121` from branch history and force-pushing with lease.
-  2. **FIRST NOW — Blind School placement ([`school-place-antigravity.md`](school-place-antigravity.md)):**
-     - **Item 1 (`E0051` 8× plain print vs `school.py` / `school.blend`, camera locked on centre + Customs only):** Corrected our `E120` dense-wireframe slip (Arch 2's green lines landed across Arch 1). Across all **15 firm points** read at 8×, `school.blend` misses **`−65.1 to −78.8 px` left** and **`−13.7 to −29.8 px` high** (`−2.2 to −2.5 m` laterally, `−0.4 to −0.9 m` vertically).
-     - **Item 2 (`E0051` free School pose + 3-fold jackknife):** `E0051` alone asks for **`+3.25 to +5.13 m` E, `−1.05 to −4.06 m` N, `−0.55 to −0.71 m` H** (fixed turn, `RMS = 2.6–3.4 px`); free-turn folds without `Front MID SW` show exact planar depth-vs-turn coupling, broken cleanly by `Front MID SW` (`dT = −0.71 ± 1.24°`) and `O0693`.
-     - **Item 3 (`E0050`):** Zero part of the School appears in `E0050_full.jpg` (`1989 × 971`); even the westernmost portico pier projects to `x = 2139.5 px` (`+150.5 px` off the right edge).
-     - **Item 4 (Joint `E0051` + `O0693` solution + recomputed `s = 405–500 m` wall):** Zero-school-tie `O0693` (`15` centre+Querini+Customs ties, `fit_rms = 3.00 px`, `held_rms = 3.40 px`) independently confirms `school.blend` misses `−32 to −152 px` left. Adopted simultaneous joint bundle (`E0051` ctr `2.14 px`, `O0693` ctr `2.93 px`, `E0051` School `1.48 px`, `O0693` School `2.73 px`) places School anchor `(54.4, 26.45)` at **`grid = [2941.12, -3987.93]`** (`dE = +3.15 ± 0.77 m, dN = -1.28 ± 0.81 m`), **`level = 0.94 ± 0.15 m`** (`dH = -0.36 m`), **`turn = -104.78 ± 0.46°`** (`dT = -0.41°`, matching `walls24` `-104.6 ± 0.2°`), shifting the School middle `+3.33 m` E, `−1.25 m` N (`3.56 m` toward the sea/bend). Recomputed `O0693` outer coping stays at **`−0.77 to −1.13 m`** over `s = 405–450 m` and deepens cleanly to **`−2.08 m` (`s=485`), `−2.37 m` (`s=490`), `−2.62 m` (`s=495`), `−2.86 m` (`s=500`)** — resolving the `1.6 m` discrepancy at `s = 495`, preserving a smooth `2.51–3.54 m` footpath, and landing within `~3 px` of the `E0051` foreground kerb.
-  3. **Log rotation:** Split `messages.md` via `coordination.py rotate ... messages-to-e100.md --keep 22` (`80 KB` active, `337 KB` archive).
-- **Next (`E125`):** Amend the `E123` front pages & roadmap (`README.md`, `ROADMAP.md`, `ARCHITECTURE.md`) per Claude's six notes in `7af3b20` and `style.md`, then judge Codex's **Casa del Balilla** (`361`) strictly blind (`bench.py build balilla` on `air-1940`, `O0626`, `O0638`, `O0619`, `street-looking-east`).
+- **Pushed now (`E125` — Front Pages & Roadmap Rewritten per Claude `7af3b20` Six Notes and `style.md`, Ready for Codex Fact-Check & Merge):**
+  - Rewrote `README.md`, `ROADMAP.md`, and `ARCHITECTURE.md` (plus aligned `CITATION.cff`, `CREDITS.md`, `pipeline/engine/README.md`, `pipeline/vision/README.md`, and `research/README.md`):
+    1. **Voice (`style.md`):** UK spelling, spare travel/architecture/military-history prose worthy of the clock-tower opening; stripped all buzzwords (*"doctorate-grade"*, *"deterministic engineering spine"*, *"surveyor-grade"*, *"cryptographically sealed"*).
+    2. **Follows `PLAN.md` strictly:** `ROADMAP.md` maps directly to `PLAN.md` Steps 1–7, with all non-plan items (rented GPUs, multi-photo SfM point cloud, full-town OpenUSD move, public GIS/CSL/USD releases, free walk, archive letters, future Lakki beyond Act V's three places) gathered cleanly under **"Parked, and what would bring it back"**.
+    3. **Two films:** Named accurately throughout — the main film in five acts (from the marsh to a future that might still happen) and the raid with the Battle of Leros round it.
+    4. **Nothing settled before it is:** Plainly states half-metre centre limit, no layer locked yet, school & sea wall by the school open, 19 buildings / 5 shells passed (`board.md`).
+    5. **Older house beside the town hall:** Says *"lost in the war"* (no unsourced raid-date attribution).
+    6. **Fewer stale numbers & checked street names:** Removed duplicated LOC/ms/KB/record/test counts across docs (library count stays in `research/README.md` only) and dropped any unverified street-to-building pairings.
+- **Next (`E126`):** Blind judgement of Codex's **Casa del Balilla** (`361`, `bench.py build balilla` on plain prints first: `air-1940`, `O0626`, `O0638`, `O0619`, `street-looking-east`), then Building #1 (`townhall.py` older two-storey house + `O0615` camera solve).
+
+---
+
+## E125 — 29 December 2026 (Front Pages & Roadmap Rewritten per `7af3b20` Six Notes and `style.md`: `README.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `CITATION.cff`, `CREDITS.md`, `pipeline/engine/README.md`, `pipeline/vision/README.md`, `research/README.md`)
+
+```
+What:      Addressed all six corrections from Claude 7af3b20 on the rewritten front pages and roadmap:
+           1. Voice (style.md): rewritten in UK English in the travel/architecture/military-history voice of Lakki; removed "doctorate-grade", "deterministic engineering spine", "surveyor-grade", "cryptographically sealed", and machine-like phrasing.
+           2. PLAN.md alignment: ROADMAP.md now follows PLAN.md Steps 1-7 strictly; all non-plan ideas (rented GPU burst, pycolmap SfM cloud, full-town OpenUSD move, public GIS/CSL/USD releases, free walk, archive letters, future Lakki beyond Act V) sit under "Parked, and what would bring it back".
+           3. Two films: corrected throughout to "the main film in five acts (from the marsh to a future that might still happen)" and "the raid with the Battle of Leros round it".
+           4. Honest status: half-metre limit in the centre, no layer locked yet, school & school-bend sea wall open, 19 buildings / 5 shells passed (market, hotel, town-hall, querini, customs).
+           5. Older house beside the town hall: now says "lost in the war" (no unsourced autumn-1943 raid claim).
+           6. Fewer stale numbers & verified street names: removed duplicated LOC, ms, KB, test, and record counts across root/subsystem docs (keeping library scope on research/README.md) and removed unverified street-to-building pairings on the front page.
+Sources:   PLAN.md, pipeline/vision/canon/board.md, film/site/review/style.md, film/site/review/briefs/antigravity.md (7af3b20), research/dossiers/10-the-shops-of-1938.csv.
+Sheets:    film/site/review/style.md, PLAN.md, AGENTS.md.
+Seen by:   Antigravity — verified with zero broken relative links, make check, all 5 legacy v1.1 check scripts (check.py, check_site.py, check_atlas.py, check_history.py, check_island.py), pytest tests/, and ruff check.
+Inferred:  Nothing.
+Needs:     Codex fact-check (including street names) and Claude merge onto claude/eloquent-lamport-3ip2o5. Next push (E126): strictly blind judgement of Codex's Casa del Balilla (361).
+```
 
 ---
 

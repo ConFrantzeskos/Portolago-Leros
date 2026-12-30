@@ -11,7 +11,7 @@ Before editing or building anything here, read [`standards/README.md`](standards
 | File / Directory | What it does |
 | --- | --- |
 | `standards/` | **Read [`standards/README.md`](standards/README.md) before anything else.** Fixed rules on verification (`verified.md`), the six-layer order (`layers.md`), shell construction (`shell.md`), land, streets, buildings, lighting, materials, camera, nature, and rooms |
-| `canon.py`, `canon/` | The single source of truth (`land.toml`, `edge.toml`, `streets.toml`, `places.toml`, `buildings.toml`) read by every builder, plus `canon.version()` and 53 planted-fault integrity tests |
+| `canon.py`, `canon/` | The single source of truth (`land.toml`, `edge.toml`, `streets.toml`, `places.toml`, `buildings.toml`) read by every builder, plus `canon.version()` and planted-fault integrity tests |
 | `school.py`, `cinema.py`, `hotel.py`, `townhall.py`, `church.py`, `customs.py`, `barracks.py`, `hospital.py`, `regina.py`, `gonia.py`, `villas.py`, `palazzine.py`, `workers.py`, `querini.py`, `mercato.py`, `scuola.py`, `incis.py` | The standing buildings of Portolago, each built in its surveyed 1938 state |
 | `regina34.py` | The first design for the Caserma Regina, which was set aside; built standalone and not placed in the town |
 | `unbuilt.py` | The Casa del Balilla, the officers' club with its paper extension, the unbuilt ginnasio, and the airmen's buildings |
@@ -37,7 +37,7 @@ Deterministic verification, camera calibration, modular scene linking, GIS expor
 
 - **Photogrammetry:** `pipeline/engine/photogrammetry.py` (OpenCV `solvePnPRansac`, radial distortion `k1`/`k2`, `±1σ` covariance, leave-one-out leverage, multi-view triangulation).
 - **3D mesh & material auditing:** `pipeline/engine/mesh_audit.py` (BVH/`trimesh` ground contact, UE 5.8+ one-sided wall check, `> 0.80` albedo guard, stray burndown).
-- **Modular linked `.blend` & OpenUSD:** `pipeline/engine/scene_graph.py` (`canon.version()` + SHA-256 incremental caching; `86 KB` linked assemblies + `.usd`/`.usda` export).
+- **Modular linked `.blend` & OpenUSD:** `pipeline/engine/scene_graph.py` (`canon.version()` + SHA-256 incremental caching; linked `.blend` assemblies and `.usd`/`.usda` export).
 - **QGIS export:** `pipeline/engine/gis.py` (exports `canon/*.toml` to GeoPackage + GeoJSON across `EPSG:32635`, `EPSG:2100` GGRS87, and `EPSG:4326`).
 - **Crash-safe GPU lock:** `pipeline/engine/gpu_queue.py` (`fcntl.flock` mutual exclusion + LPT shard planner for Mac M5 Max / render nodes).
 
@@ -46,7 +46,7 @@ Deterministic verification, camera calibration, modular scene linking, GIS expor
 ## From Nothing to a Film
 
 ```bash
-# 1. Verify canon integrity first (53 planted-fault checks)
+# 1. Verify canon integrity first
 python3 pipeline/vision/canon.py
 
 # 2. Fetch CC0 material scans and assets into work/

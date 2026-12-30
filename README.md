@@ -1,118 +1,109 @@
-# Portolago, Leros · Architectural Study, Evidence Ledger, and 1938 Metric Reconstruction of Lakki
+# Portolago, Leros
 
-[![Portolago Integrity & Engine CI](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml/badge.svg)](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml)
+[![Checks](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml/badge.svg)](https://github.com/ConFrantzeskos/Portolago-Leros/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE.md)
-[![Data & Models: CC BY-SA 4.0](https://img.shields.io/badge/data%20%26%20models-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
+[![Models & Data: CC BY-SA 4.0](https://img.shields.io/badge/models%20%26%20data-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
 
 The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is its clock tower. For anyone who looks closely, the best thing about the building is the twelve-metre circle cut out of its roof — an opening full of Aegean sky, framed by sixteen columns.
 
-**Portolago-Leros** is an open, evidence-driven historical study, archival catalogue, and metric 3D reconstruction of **Portolago**, the model town built by the Italian administration on Leros in the 1930s. Every coordinate, elevation, roofline, and historical sentence is tied to named primary sources, verified across independent witnesses, and checked by deterministic software before a single finished picture is rendered.
+Between 1933 and 1938, the Italian administration drained a malarial marsh at the head of Leros's deep natural harbour and built a white Rationalist town from nothing. They called it **Portolago**. Five years later, in the autumn of 1943, the harbour became the stage for the last great German airborne victory of the Second World War. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
+
+**Portolago-Leros** is an open study and reconstruction of that town as it stood around **1938**, as it was meant to be, what it could have been, and what it still might be.
 
 [![The Mercato di Portolago in Lakki, seen from above in the Blender reconstruction. The clock tower overlooks the courtyard and its circular roof.](docs/overhead.jpg)](https://confrantzeskos.github.io/Portolago-Leros/film.html)
 
-**[Explore the published study](https://confrantzeskos.github.io/Portolago-Leros/)** · **[Watch *Mercato di Portolago* (2 min)](https://confrantzeskos.github.io/Portolago-Leros/film.html)** · [Architecture](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) · [Building Atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) · [Battle of Leros](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) · [Maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) · [Sources](https://confrantzeskos.github.io/Portolago-Leros/sources.html) · [Releases](https://github.com/ConFrantzeskos/Portolago-Leros/releases/latest)
+**[Read the published study](https://confrantzeskos.github.io/Portolago-Leros/)** · **[Watch *Mercato di Portolago* (2 min)](https://confrantzeskos.github.io/Portolago-Leros/film.html)** · [Architecture](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) · [Building Atlas](https://confrantzeskos.github.io/Portolago-Leros/buildings.html) · [Battle of Leros](https://confrantzeskos.github.io/Portolago-Leros/battle-of-leros.html) · [Maps](https://confrantzeskos.github.io/Portolago-Leros/maps.html) · [Sources](https://confrantzeskos.github.io/Portolago-Leros/sources.html) · [Releases](https://github.com/ConFrantzeskos/Portolago-Leros/releases/latest)
 
 **Languages:** [English](https://confrantzeskos.github.io/Portolago-Leros/) · [Ελληνικά · Λακκί Λέρου](https://confrantzeskos.github.io/Portolago-Leros/el.html) · [Italiano · Portolago, Lero](https://confrantzeskos.github.io/Portolago-Leros/it.html)
 
-**Key project documents:** [Future Roadmap](ROADMAP.md) · [System Architecture](ARCHITECTURE.md) · [Active Work Plan (`PLAN.md`)](PLAN.md) · [Engine & Verification Manual](pipeline/engine/README.md) · [Research Library](research/README.md) · [Contributing](CONTRIBUTING.md)
+**Where the work is kept:** [Active Plan (`PLAN.md`)](PLAN.md) · [Roadmap](ROADMAP.md) · [How It Is Built (`ARCHITECTURE.md`)](ARCHITECTURE.md) · [The Board](pipeline/vision/canon/board.md) · [The Library](research/README.md) · [The Engine](pipeline/engine/README.md) · [Contributing](CONTRIBUTING.md)
 
 ---
 
-## 1. What This Repository Contains
+## The town and its story
 
-The repository spans two connected stages of work:
+### Out of the marsh
+Across the bay at Lepida, the Italian Navy built a seaplane station and deep-water base in the 1920s and 1930s. A garrison of that size needed quarters, shops, a school, a hospital, and a harbourfront worthy of an Aegean outpost. On the low, marshy flats at the head of Lakki Bay, the Italians laid drainage channels, planted eucalyptus along the avenues, and set architects **Rodolfo Petracco** and **Armando Bernabiti** to work.
 
-1. **Published v1.0 / v1.1 Study & Film (`docs/`, `blender/`, `data/`, `pipeline/atlas/`, `pipeline/metal/`):**
-   The live public website on GitHub Pages, the two-minute animated film *Mercato di Portolago* with its original synthesised score (*Arc of Light*), the 28-plate Building Atlas (`Portolago_Atlas.blend`), the 38-site interactive island model (`Leros.blend` + browser Three.js viewer), and open GIS layers for Leros.
-2. **Active v2.0 Full-Town 1938 Reconstruction, Evidence Ledger & Engineering Spine (`pipeline/vision/`, `pipeline/engine/`, `research/`, `film/site/`):**
-   A ground-up, doctorate-grade reconstruction of Portolago as built around **April 1938** — governed by a single sealed geometric canon (`pipeline/vision/canon/`), a **1,721-record archival catalogue** and **24 mission dossiers** (`research/`), a **64,000+ LOC procedural Blender/USD pipeline** (`pipeline/vision/`), and a **library-backed verification & photogrammetry engine** (`pipeline/engine/`, `scripts/check_repo.py`, `tests/`).
+The town they drew is an essay in curve, shadow, and rank: detached officers' villas and petty officers' flats set back in gardens, workers' houses near the water, the sweeping curved arcades of **Via Querini Stampalia**, and a waterfront civic quarter uniting the **Town Hall** (with its seaward *Casa Littoria* wing), **Albergo Roma**, the **Cinema-Theatre**, the **Customs House**, the **Mercato**, the **Elementary School**, the **Church of San Francesco** (now Agios Nikolaos), the **Casa del Balilla**, the **Naval Hospital**, the **Sailors' Barracks**, and **Caserma Regina**. Most of the town was Italian military.
 
----
+### Autumn 1943
+After the Italian armistice of 8 September 1943, British troops came in beside Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German bombers caught the Greek destroyer ***Vasilissa Olga*** and **HMS *Intrepid*** inside Lakki Bay; *Vasilissa Olga* sank at once and *Intrepid* capsized early the next morning. Heavy air raids followed through October and November. The seaward wing of the Town Hall was bombed; the older two-storey house beside it was lost in the war. On **12 November 1943**, German troops landed across the island, and the garrison surrendered on **16 November 1943**, leaving Leros under German occupation until the end of the war.
 
-## 2. Historical Background
-
-### Why Portolago was built
-Across the bay at **Lepida**, the Italian Navy established a major seaplane station and deep-water naval base in the 1920s–1930s. The base needed permanent quarters for officers, non-commissioned officers, civil servants, and civilian workers. Beginning in the early 1930s, the Fascist administration expropriated the marshy valley at the head of Lakki Bay, drained it, and laid out a planned town — **Portolago** (named both for the lake-like harbour and Governor Mario Lago) — with civic and housing designs led by **Rodolfo Petracco** and **Armando Bernabiti**.
-
-The town plan encoded social and naval hierarchy directly into the street grid: detached two-family officers' villas along Viale del Re, four-family NCO apartment blocks (*palazzine I.N.C.I.S.*) along Viale Impero, workers' houses near the bay, and a monumental civic waterfront uniting the **Municipio / Casa Littoria** (Town Hall), **Albergo Roma** (Hotel), **Cinema-Teatro Roma**, **Via Querini** curved shops, **Dogana** (Customs House), **Mercato** (Municipal Market), **Scuola Elementare** (School), **Chiesa di San Francesco** (now Agios Nikolaos), **Casa del Balilla**, **Ospedale Navale**, **Caserma Marinai**, and **Caserma Regina**.
-
-### 1943: The Battle of Leros
-Following the Italian armistice of 8 September 1943, British forces reinforced Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German *Luftwaffe* bombers sank the Greek destroyer ***Vasilissa Olga* (Βασίλισσα Όλγα)** in Lakki Bay and fatally damaged **HMS *Intrepid*** (which capsized early on 27 September). Weeks of heavy air raids destroyed the seaward *Casa Littoria* wing of the Town Hall, the older two-storey house beside it, and parts of the waterfront. On **12 November 1943**, German forces launched **Operation *Taifun***; the garrison surrendered on **16 November 1943**.
-
-### After the war
-Under the **1947 Treaty of Paris**, the Dodecanese were united with Greece (formal ceremony in March 1948), and Portolago became **Lakki**. Portions of the former military infrastructure later housed the Royal Technical Schools, the Leros psychiatric institution, and political detainees during the 1967–1974 junta. Today Lakki preserves one of the most intact ensembles of 1930s Mediterranean Rationalist architecture anywhere — much of it weathered, altered, or at risk.
+### Lakki today
+In 1947 the Dodecanese were united with Greece, and Portolago became **Lakki**. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and political detainees during the 1967–1974 junta. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
 
 ---
 
-## 3. Methodology & Founding Rules
+## Two stages of work in this repository
 
-Portolago treats 3D reconstruction as **measurable historical scholarship**, aligned with the **London Charter** and **Seville Principles** for computer-based visualisation of cultural heritage. Every rule in [`AGENTS.md`](AGENTS.md) and [`pipeline/vision/standards/`](pipeline/vision/standards/README.md) is enforced in both process and code:
+1. **The published study (v1.0 – v1.1):** The live GitHub Pages site (`docs/`), the two-minute film *Mercato di Portolago* with its original score *Arc of Light*, the 28-plate Building Atlas (`blender/Portolago_Atlas.blend`), the 38-site island model (`Leros.blend`), and open map layers (`data/island/`).
+2. **The full 1938 reconstruction (in progress):** Nineteen buildings set in one measured town (`pipeline/vision/`), an open archival catalogue and dossiers (`research/`), a rewritten trilingual study (`film/site/`), and two films — **the main film in five acts** (from the marsh to a future that might still happen) and **the raid with the Battle of Leros round it**.
 
-* **Two-independent-root verification ([`standards/verified.md`](pipeline/vision/standards/verified.md)):** Nothing carries weight until a second, unrelated source confirms it, read blind by someone who did not know the answer. Three readers of one photograph are one witness.
-* **Ground-up sealed layers ([`standards/layers.md`](pipeline/vision/standards/layers.md), [`canon.py`](pipeline/vision/canon.py)):** **Layer 0** (Frame) → **Layer 1** (Land) → **Layer 2** (Water's edge) → **Layer 3** (Streets) → **Layer 4** (Places) → **Layer 5** (Shells) → **Layer 6** (Interiors & dressing). Each layer is validated by `canon.py` (which proves its own checks against **53 planted-fault mutation tests** before sealing a SHA-256 hash in `seals.toml`). No finished picture may render while any layer underneath it is open.
-* **Explicit evidence grading:** Every element carries a provenance grade — `A` (photographed), `B` (measured), `C` (drawn), `D` (inferred), `E` (imagined) — and a built state (`built`, `altered`, `lost`, `never built`, `proposed`), alongside written `not_known` limits.
-* **1938 as built:** Buildings stand as constructed around 1938 — never moved, improved, or beautified to suit a camera. Later alterations, 1943 raid damage, and any future restoration studies live strictly as separate overlay sheets.
-* **Strict visual & privacy integrity:** Zero generative-AI imagery in finished work. No people and no music in the new 1938 documentary film. Private photographs, personal names, local workstation paths, and third-party copyrighted scans **never** enter this public repository (guarded automatically by CI and [`scripts/check_repo.py`](scripts/check_repo.py)).
-* **Optimal mix of LLMs, deterministic code, and proven libraries:** LLMs handle historical research, multilingual synthesis, and semantic feature identification; proven libraries (**OpenCV**, **SciPy**, **Shapely**, **pyproj**, **trimesh**, **SQLite FTS5**, **OpenUSD**, **Blender Cycles**, **Unreal Engine 5**) handle photogrammetry, lens distortion, covariance, 3D BVH geometry checks, geodesy, search indexing, and path-traced rendering. See [ARCHITECTURE.md](ARCHITECTURE.md).
+Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the sea wall by the school and the school's own place are under active test, with a half-metre limit in the centre), and **five building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, and the Customs House.
 
 ---
 
-## 4. Repository Structure
+## How the work is held to account
 
-| Path | Role | Key Entrypoints / Notes |
-|---|---|---|
-| [`pipeline/vision/`](pipeline/vision/README.md) | Core 1938 procedural town & building pipeline (145 Python scripts, 64K+ LOC) | `canon.py`, `adjust.py`, `bench.py`, `town.py`, `farm.py`, `canon/*.toml`, `standards/` |
-| [`pipeline/engine/`](pipeline/engine/README.md) | Library-backed deterministic engineering & verification layer | `photogrammetry.py`, `mesh_audit.py`, `scene_graph.py`, `gis.py`, `coordination.py`, `gpu_queue.py` |
-| [`research/`](research/README.md) | Shared archival library (**1,721 records** across 3 desks), **24 mission dossiers**, & search engine | `catalogue/*.csv`, `catalogue.py`, `index.py` (SQLite FTS5 + dHash), `review.py`, `dossiers/` |
-| [`film/site/`](film/site/README.md) | New trilingual Portolago web study, film captions, and review/evidence archive | `index.html`, `pack.py`, `archive/`, `review/briefs/`, `review/evidence/`, `review/survey/` |
-| [`docs/`](docs/) | Live published v1.1 GitHub Pages site (English, Greek, Italian, Three.js 3D island) | `index.html`, `el.html`, `it.html`, `island.html`, `buildings.html`, `sources.html` |
-| [`data/`](data/) | Open geographic & historical datasets (`island/`, `atlas/`, `market/`, `italian-buildings/`) | OSM, Microsoft footprints, Copernicus DEM, transcriptions, alignment JSON |
-| [`blender/`](blender/README.md) | Editable published Blender 4.5 LTS models (`Market`, `Atlas`, `Drawings`, `Lost_Sites`, `Field`) | Companion large downloads (`Leros.blend`, `Lakki_Town.blend`) via `scripts/download.py` |
-| [`pipeline/atlas/`](pipeline/atlas/) & [`pipeline/metal/`](pipeline/metal/) | v1.0/v1.1 Building Atlas builder, local UTM grid (`grid.py`), and custom macOS Metal renderer | `scripts/check_atlas.py`, `scripts/check_island.py` |
-| [`scripts/`](scripts/) | Repository integrity, privacy, media, site, atlas, and download tools | `check_repo.py`, `check.py`, `check_site.py`, `download.py` |
-| [`tests/`](tests/) | Automated `pytest` suite with planted-fault mutation tests for all 8 engine modules | `test_engine_suite.py` (10/10 passing in ~4 s) |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Zero-cost public-repo GitHub Actions CI (`ubuntu-latest`, zero artifacts) | Runs `check_repo.py`, `canon.py`, `pytest`, and `ruff` on every push |
+Every wall, roofline, and historical claim answers to [`AGENTS.md`](AGENTS.md) and [`pipeline/vision/standards/`](pipeline/vision/standards/README.md):
+
+- **Two independent witnesses ([`verified.md`](pipeline/vision/standards/verified.md)):** Nothing settles a fact or a measurement until a second, unrelated source confirms it, read blind by somebody who did not know the answer. Three readers of one photograph are one witness.
+- **From the ground up ([`layers.md`](pipeline/vision/standards/layers.md)):** Frame, land, water's edge, streets, places, shells, and only then rooms and dressing. Every building's shell is tested by laying the bare model directly over a real photograph of its time from the photographer's own standpoint, with control points held back.
+- **Every claim graded:** `A` (photographed), `B` (measured), `C` (drawn), `D` (inferred), or `E` (imagined), with built, altered, lost, and never-built structures kept strictly apart. Where a source cannot be found, we say "not known".
+- **Plain craft and strict privacy:** Nothing from an image generator enters finished work. Private photographs, personal names, local computer paths, and third-party copyrighted scans stay out of this public repository.
 
 ---
 
-## 5. Quick Start & Local Verification
+## Repository map
 
-### Environment setup (`uv` + `pyproject.toml`)
+| Folder | What lives there |
+| --- | --- |
+| [`pipeline/vision/`](pipeline/vision/README.md) | The 1938 town and building scripts in Blender 4.5 LTS, the standards, and `canon/` (`frame`, `land`, `edge`, `streets`, `places`, `shells`, `board.md`) |
+| [`pipeline/engine/`](pipeline/engine/README.md) | Supporting Python tools for photogrammetry, mesh checks, linked/USD scenes, GIS export, GPU locking, and agent coordination |
+| [`research/`](research/README.md) | The shared archival catalogue (one CSV per desk), mission dossiers, search log, and local search index |
+| [`film/site/`](film/site/README.md) | The new trilingual study, captions, review briefs, blind surveys, and evidence notes |
+| [`docs/`](docs/) | The published v1.1 GitHub Pages site (English, Greek, Italian, and Three.js island viewer) |
+| [`data/`](data/) | Open geographic layers (OpenStreetMap, Microsoft footprints, Copernicus DEM) and v1.0/v1.1 historical datasets |
+| [`blender/`](blender/README.md) | Published editable Blender 4.5 LTS scenes (`Market`, `Atlas`, `Drawings`, `Lost_Sites`, `Field`) |
+| [`pipeline/atlas/`](pipeline/atlas/) & [`pipeline/metal/`](pipeline/metal/) | v1.0/v1.1 Building Atlas scripts, local UTM grid (`grid.py`), and macOS Metal renderer |
+| [`scripts/`](scripts/) & [`tests/`](tests/) | Offline integrity, privacy, media, atlas, and site checks, plus planted-fault tests (`pytest`) |
+
+---
+
+## Quick start
 
 ```sh
 git clone https://github.com/ConFrantzeskos/Portolago-Leros.git
 cd Portolago-Leros
 
-# 1. Core zero-dependency verification (Python 3.11+ stdlib only, ~1 s):
+# Check tables, canon files, catalogue, paths, and media rules (Python 3.11+ stdlib only)
 make check
-# Runs scripts/check_repo.py --strict-media (130+ CSVs, TOML/JSON, privacy & media guard,
-# research/catalogue.py, research/test_review.py).
 
-# 2. Optional local zero-cost git pre-push hook:
+# Optional local git pre-push check
 make hook
 
-# 3. Full analysis, photogrammetry, GIS, mesh-audit & test environment (no Blender needed):
+# Install analysis, photogrammetry, GIS, mesh-audit, and test dependencies
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[analysis,dev]"
-.venv/bin/python pipeline/vision/canon.py     # 53 planted-fault tests + 6-layer audit
-.venv/bin/pytest tests/ -v                    # Engine mutation test suite
+make canon
+make test BPY_PYTHON=.venv/bin/python
 
-# 4. Headless Blender 4.5.18 LTS environment (strictly Python 3.11 + NumPy 1.26.4 ABI):
+# Headless Blender 4.5.18 LTS (requires Python 3.11 + NumPy 1.26.4 ABI)
 uv venv --python 3.11 .venv-bpy
 uv pip install --python .venv-bpy/bin/python -e ".[vision-bpy,dev]"
 ```
 
-### Common workflows (`Makefile`)
+Common shortcuts:
 
 ```sh
-make index   # Compile 1,721 catalogue records + 24 dossiers into work/research.db (SQLite FTS5, ~120 ms)
-python3 research/index.py query "town hall" --kind photograph   # Sub-5 ms BM25 search
-
-make gpkg    # Export Layers 1-4 + 32 cameras to QGIS-ready work/portolago_canon.gpkg & .geojson
-make board   # Generate 2 KB machine-readable agent status snapshot (work/board.json)
+make index   # Build local SQLite search index over the research library
+python3 research/index.py query "town hall" --kind photograph
+make gpkg    # Export canon ground layers and cameras to QGIS GeoPackage & GeoJSON
+make board   # Write a compact status snapshot to work/board.json
 ```
 
-### Legacy v1.0 / v1.1 site, atlas & release downloads
+To verify the published v1.0/v1.1 site and atlas or fetch the larger release `.blend` and film files:
 
 ```sh
 python3 scripts/check.py
@@ -120,45 +111,30 @@ python3 scripts/check_site.py
 python3 scripts/check_atlas.py
 python3 scripts/check_history.py
 python3 scripts/check_island.py
-python3 scripts/download.py island    # or: animation, town, film, score, all (verified via SHA256SUMS)
+python3 scripts/download.py island    # or: animation, town, film, score, all
 ```
 
 ---
 
-## 6. Published Blender Models, Film & Score (v1.0 / v1.1 Releases)
+## Published downloads (v1.0 – v1.1)
 
 | Download | Description |
 | --- | --- |
 | [Island model (`Leros.blend`) · 152 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.1.0/Leros.blend) | 38 sites on Leros terrain, each with its own camera ([interactive map](https://confrantzeskos.github.io/Portolago-Leros/island.html)). |
 | [Building atlas (`Portolago_Atlas.blend`) · 51 MB](blender/Portolago_Atlas.blend) | 28 editable architectural studies, one camera per plate ([rebuild](pipeline/atlas/)). |
 | [Drawing studies (`Portolago_Drawings.blend`) · 0.7 MB](blender/Portolago_Drawings.blend) | Seven studies including unbuilt Lepida designs and the lost Casa del Balilla. |
-| [Lost sites (`Portolago_Lost_Sites.blend`) · 48 MB](blender/Portolago_Lost_Sites.blend) | Trial placements for Villa Apostolidi, the bombed Municipio wing, Casa del Balilla, and T.E.M.I. |
+| [Lost sites (`Portolago_Lost_Sites.blend`) · 48 MB](blender/Portolago_Lost_Sites.blend) | Trial placements for Villa Apostolidi, the bombed Town Hall wing, Casa del Balilla, and T.E.M.I. |
 | [Island details (`Portolago_Field.blend`) · 2.8 MB](blender/Portolago_Field.blend) | Eight photographic field studies from Agia Marina customs house to Patella acoustic mirror. |
 | [Market model (`Market.blend`) · 16 MB](blender/Market.blend) | Standalone architectural model of *Mercato di Portolago* with 14 study cameras. |
-| [Animated market (`Mercato_di_Portolago.blend`) · 139 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) | Full 3,600-frame animation at 30 fps in Blender 4.5 LTS with packed soundtrack. |
-| [Lakki town study (`Lakki_Town.blend`) · 97 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) | Earlier nine-minute draft harbour and street tour ([15 camera stops](blender/)). |
-| [Finished film (`Mercato_di_Portolago.mp4`) · 288 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.mp4) | *Mercato di Portolago* in 1920 × 1080 with ten chapters ([720p copy in repo](film/Mercato_di_Portolago_720p.mp4)). |
+| [Animated market (`Mercato_di_Portolago.blend`) · 139 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.blend) | Full animation at 30 fps in Blender 4.5 LTS with packed soundtrack. |
+| [Lakki town study (`Lakki_Town.blend`) · 97 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Lakki_Town.blend) | Earlier nine-minute harbour and street tour ([15 camera stops](blender/)). |
+| [Finished film (`Mercato_di_Portolago.mp4`) · 288 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Mercato_di_Portolago.mp4) | *Mercato di Portolago* in 1920 × 1080 ([720p copy in repo](film/Mercato_di_Portolago_720p.mp4)). |
 | [*Arc of Light* (`Arc_of_Light.wav`) · 35 MB](https://github.com/ConFrantzeskos/Portolago-Leros/releases/download/v1.0.0/Arc_of_Light.wav) | Original 48 kHz, 24-bit stereo score ([synthesis script](pipeline/score.py)). |
 
 ---
 
-## 7. Roadmap Snapshot
+## Cite, contribute, and reuse
 
-Where the project stands today (December 2026) and where it is heading — see **[ROADMAP.md](ROADMAP.md)** for full milestones, metrics, and governance gates:
-
-| Phase | Scope | Status |
-|---|---|---|
-| **v1.0 – v1.1** | *Mercato di Portolago* film, 28-plate Building Atlas, 38-site Island Model & GitHub Pages site | **Published** |
-| **v2.0 · Phase 1** | 1,721-record catalogue, 24 mission dossiers, deterministic engine (`pipeline/engine/` + free CI), and **locking Ground Layers 0–4** | **At sealing gate** |
-| **v2.0 · Phase 2** | **Mercato Pilot** & linear-EXR **Cycles 5.2 LTS vs Unreal 5.9 Path Tracer** bake-off (`NVIDIA FLIP`), modular OpenUSD scene graph | **Next** |
-| **v2.0 · Phase 3** | Remaining 1938 town-centre & outer shells (Layers 5–6), BVH mesh-audit CI, and `pycolmap` metric facade cloud | **Planned** |
-| **v2.0 · Phase 4** | Evidence-graded trilingual public site (`EN` / `EL` / `IT`), 4K architectural stills, and 1938 documentary film | **Planned** |
-| **v3.0 · Horizon** | Primary archive enquiries (Padua, GAK Leros, ACS Rome), open QGIS GeoPackage release, real-time Unreal/WebGPU walk, and a clearly separated *Lakki Future Conservation* overlay | **Future** |
-
----
-
-## 8. Cite, Contribute & Reuse
-
-* **Cite:** Cite original primary sources directly from [`research/catalogue/`](research/README.md) (exportable to Zotero via `python3 research/catalogue.py csl`) or the v1.1 [bibliography](docs/bibliography.csv). For the reconstruction itself, cite the model/commit alongside [`CITATION.cff`](CITATION.cff).
-* **Contribute:** Dated photographs, Greek/Italian/English corrections, archival shelf marks, and pull requests are warmly welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) or [open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
-* **Licences & Credits:** Original code is under **[MIT](LICENSES/MIT.txt)**; original models, films, documentation, and research data are under **[CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)** ([`LICENSE.md`](LICENSE.md)). Third-party geographic layers (OpenStreetMap ODbL, Microsoft CDLA 2.0, Copernicus WorldDEM-30) and archive prints in `film/site/archive/` retain their own terms — see [`CREDITS.md`](CREDITS.md) before redistributing.
+- **Cite:** Cite original primary sources directly from [`research/catalogue/`](research/README.md) (exportable via `python3 research/catalogue.py csl`) or [`docs/bibliography.csv`](docs/bibliography.csv). For the reconstruction itself, cite the release or commit with [`CITATION.cff`](CITATION.cff).
+- **Contribute:** One dated photograph, a Greek or Italian place name, or an archive shelf mark can settle an open question — see [`CONTRIBUTING.md`](CONTRIBUTING.md) or [open an issue](https://github.com/ConFrantzeskos/Portolago-Leros/issues/new/choose).
+- **Licences and credits:** Original code is [MIT](LICENSES/MIT.txt); original models, films, prose, and research data are [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) ([`LICENSE.md`](LICENSE.md)). Third-party map layers (OpenStreetMap ODbL, Microsoft CDLA 2.0, Copernicus WorldDEM-30) and archival reference prints in `film/site/archive/` keep their own terms — see [`CREDITS.md`](CREDITS.md).

@@ -1,81 +1,75 @@
-# Portolago-Leros · Future Roadmap
+# Roadmap
 
-This roadmap tracks where **Portolago-Leros** stands today (December 2026) and the staged engineering, historical, and artistic path from locking the 1938 ground layers through full trilingual publication and an open long-term digital-heritage platform.
+This page gives the plain order of work for **Portolago-Leros**. It follows [`PLAN.md`](PLAN.md) — which overrules every other list in the repository — and promises nothing outside it. Ideas that are worth keeping but are not on the active plan sit together at the bottom under **Parked, and what would bring it back**.
 
-> **Governance note:** Day-to-day operational ordering is governed by [`PLAN.md`](PLAN.md) and [`AGENTS.md`](AGENTS.md). This roadmap aligns strictly with `PLAN.md` without altering its active step order, and respects [`AGENTS.md` #8](AGENTS.md) (publishing live, spending money or opening accounts, external archival correspondence, approving the film's story, and any AI-generated visual asset wait for the owner).
-
----
-
-## Current Baseline (Completed through December 2026)
-
-| Domain | What Is Already Built & Verified |
-|---|---|
-| **v1.0 / v1.1 Public Release** | Live trilingual GitHub Pages site (`docs/`), 2-minute *Mercato di Portolago* film + *Arc of Light* score, 28-plate Building Atlas, 38-site interactive island model (`Leros.blend` + Three.js viewer). |
-| **Epistemic Canon (`pipeline/vision/canon/`)** | 6-layer data schema (`frame`, `land`, `edge`, `streets`, `places`, `shells`), `canon.py` with **53 planted-fault mutation tests** and SHA-256 layer seals (`seals.toml`), Huber-weighted `adjust.py` joint adjustment, and `bench.py` photogrammetric workbench (`twins`, `over`, `beside`, `strip`). |
-| **Research Library (`research/`)** | **1,721 catalogued records** across 3 desks (ISAD(G) + Dublin Core + PRISMA-S search log), **24 mission dossiers** (including full audit of 20 repeating myths in Dossier 23 and 1943 raid/damage ledgers in Dossiers 18–19), CSL JSON Zotero export, and `research/index.py` (**118 ms** SQLite FTS5 + 64-bit dHash duplicate scanner). |
-| **Central 1938 Shells** | Five core waterfront/civic shells independently reviewed across historical & modern photographs (`Town Hall` with bombed *Casa Littoria* wing, `Hotel Roma`, `Mercato`, `Via Querini`, `Customs House`), plus blind third-look verification of `villa-01`–`04` earth, `palazzina-05`–`10` Sheet 29 levels, `square` elevations, and the School sea-wall bend (`O0693`, `E0049`–`E0051`). |
-| **Deterministic Engineering Spine (`pipeline/engine/`)** | All 8 core engineering gaps closed and tested (`tests/test_engine_suite.py` **10/10 passing**, **0 `ruff` warnings**): OpenCV `solvePnPRansac` + Brown-Conrady `k1/k2` distortion + Jacobian covariance + leverage (`photogrammetry.py`), BVH/trimesh 3D mesh & UE 5.8+ thin-wall linter (`mesh_audit.py`), modular linked `.blend` + OpenUSD scene graph (`scene_graph.py`), `pyproj` + QGIS GeoPackage exporter (`gis.py`), `2.1 KB` agent coordination board (`coordination.py`), crash-safe OS `flock` GPU queue (`gpu_queue.py`), `pyproject.toml` + `Makefile`, and **\$0/month** public-repo GitHub Actions CI. |
+Publishing the site live, spending money or opening accounts, writing to outside archives, and approving a film's story all wait for the owner ([`AGENTS.md`](AGENTS.md)).
 
 ---
 
-## Near-Term Roadmap (v2.0 · Active `PLAN.md` Execution)
+## Where the project stands
 
-### Phase 1 — Lock the Ground (Layers 0–4) & Bare-Town Proof *(In Progress — Closing Now)*
-**Goal:** Produce a cryptographically sealed, surveyor-grade 1938 base map (`seals.toml`) on which every building, street, and camera rests permanently.
-
-- [ ] **Merge & seal Layer 2 (`edge.toml`) at the School bend (`s = 405–500 m`)** using the converged blind `O0693` drone + `E0050`/`E0051` measurements (moving the adjacent footpath kerb in `streets.toml` together with the wall).
-- [ ] **Seal Layers 0, 1, 2, 3, and 4** in `pipeline/vision/canon/seals.toml` (`canon.py seal 0..4` with three independent readers — Layer 1, 3, and 4 YES votes are already recorded by both Codex and Antigravity).
-- [ ] **Run the Mac M5 bare-town photographic proof** (`town.py -- bare.blend bare` laid over every solved 1934–1940 and 2024 camera in `survey.md`).
-- [x] **Activate zero-cost CI across branches** — `.github/workflows/ci.yml`, `pyproject.toml`, `Makefile`, `scripts/check_repo.py`, `pipeline/engine/`, `research/index.py`, and `tests/` merged and mended on `claude/eloquent-lamport-3ip2o5` (`1406396`–`fa50f8b`).
-- [ ] **Burn down hardcoded stray coordinates** (`python3 pipeline/engine/mesh_audit.py strays`: currently `885` across 8 files, led by `querini.py` and `lago.py`) toward `0` per locked layer.
-
-### Phase 2 — The Mercato Pilot & Renderer Bake-Off (`PLAN.md` Step 2)
-**Goal:** Prove photorealistic 1938 visual quality on one flagship building end-to-end before scaling to the rest of Portolago, and settle the production rendering stack on objective data.
-
-- [ ] **Complete the Mercato di Portolago pilot** (shell, stone/plaster/terrazzo/wood/glass materials, courtyard planting, interior stalls, and historical sky/sun lighting) verified side-by-side against 1936–1940 photographs.
-- [ ] **Run the controlled 8-render bake-off** defined in [`film/site/review/blender-unreal.md`](film/site/review/blender-unreal.md):
-  - Compare **Blender Cycles** (4.5.18 LTS CPU-denoised → evaluate 5.2 LTS with OIDN 2.5.0 Metal fix) vs. **Unreal Engine 5.9 Path Tracer** on linear EXRs through the single shared `develop.py` tone-mapper against an 8,192-sample reference using **NVIDIA FLIP** perceptual error maps.
-  - Validate `materials.py` albedos (`≤ 0.80`), two-sided wall thickness (preventing UE 5.8+ ray leaks), and camera sensor/shift parity via `mesh_audit.py`.
-- [ ] **Transition `town.py` from monolithic `.blend` builds to modular linked assets + OpenUSD (`pipeline/engine/scene_graph.py`)** so editing a single building rebuilds only that asset in seconds (`~86 KB` linked assembly + `portolago_town.usda`) rather than regenerating a 1.9 GB monolith.
-- [x] **Adopt OS `flock` GPU scheduling (`pipeline/engine/gpu_queue.py`)** on the Mac M5 (`97c51cf`) using one shared parent-folder lock across clones and Unreal.
-
-### Phase 3 — Complete 1938 Town-Centre & Outer Shells, Rooms, and Streetscape (Layers 5–6)
-**Goal:** Bring every standing, altered, and 1943-lost building of 1938 Portolago to judged Layer 5 completion, then dress verified interiors and street life.
-
-- [ ] **Build and blind-judge remaining shells** via the maker/judge dual-desk workflow (`standards/shell.md`), running `mesh_audit.py blend` automatically before every visual clay pass:
-  - Older two-storey neoclassical house west of Town Hall's lost wing (`townhall.py` + `O0615` camera solve via `photogrammetry.py`),
-  - School (`school.py` rebuild from drawings + `school-front.jpg`),
-  - Casa del Balilla (`unbuilt.py` / surveyed shell),
-  - Petty officers' flats (`palazzine.py`), workers' houses (`workers.py`), Caserma Regina (`regina.py`), Gonia warehouses (`gonia.py`), Officers' Club, Naval Hospital (`hospital.py`), Sailors' Barracks (`barracks.py`), and Church of San Francesco (`church.py`).
-- [ ] **Metric facade baseline via multi-view SfM (`pycolmap`):** Run `photogrammetry.py:run_colmap_sfm` + Sim(3) alignment over a clean set of modern public/owner-approved street & aerial photographs of surviving 1938 facades (kept outside Git) to generate a sub-5 cm ground-truth reference cloud.
-- [ ] **Complete Layer 6 interiors & verifiable details** (e.g., Customs House upstairs graniglia tile floor from `O0679`–`O0691`, Cinema auditorium, Market stalls, Hotel *salone*, School classrooms) with every inferred element tagged `grade = "D"`.
-- [ ] **Rotate `messages.md` into monthly archives** (`coordination.py rotate`, matching the `answers.md` split completed in `1406396`) to keep agent context lean while preserving full Git history.
-
-### Phase 4 — Trilingual Public Study (`EN` / `EL` / `IT`) & 1938 Documentary Film (`PLAN.md` Steps 4–5)
-**Goal:** Publish an authoritative, evidence-graded public work in English, Greek, and Italian, paired with 4K architectural stills and the silent/natural-sound 1938 documentary film.
-
-- [ ] **Rewrite and grade the English public page (`Step 4a`):** Fold in all 12 factual audit corrections and all 20 myth-checks from Mission Dossier 23, with explicit per-claim provenance grades (`A–E`) and citations linked directly to the 1,721-record catalogue.
-- [ ] **Produce idiomatic, native-reviewed Greek (`Ελληνικά`) and Italian (`Italiano`) editions (`Step 4b`):** First-principles writing (never literal machine translation), preserving authentic Lerian Greek terminology and 1930s Italian architectural/naval vocabulary.
-- [ ] **Render final 4K stills and documentary film (`Step 5`):**
-  - Hero stills and look-dev on the Mac M5 Max.
-  - Optional **owner-approved cloud GPU burst sharding** (`gpu_queue.py shard` + containerised `farm.py`) to turn multi-week 4K walk renders into an overnight batch.
-  - Final editorial review of every cut, caption, light match (`lightcheck.py`), and historical year check before going live (owner gate).
+- **Published (v1.0 – v1.1):** The live GitHub Pages study (`docs/`), the two-minute film *Mercato di Portolago* and *Arc of Light*, the 28-plate Building Atlas, and the 38-site island model (`Leros.blend`).
+- **The 1938 town (in progress):** Progress is tracked on [`pipeline/vision/canon/board.md`](pipeline/vision/canon/board.md) — **nineteen buildings, seven stages each** (*place, shell, rooms, light, photographs, words, walk*).
+  - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The sea wall by the school and the school's own place are under independent test right now.
+  - **Building shells:** Five of nineteen have passed independent blind review: **market**, **hotel**, **town-hall**, **querini**, and **customs**.
+  - **Library and tools:** The shared catalogue (`research/`), mission dossiers, blind reading workflow, supporting engine tools (`pipeline/engine/`), and zero-cost repository checks (`.github/workflows/ci.yml`) are in place and running.
 
 ---
 
-## Long-Term Horizon (v3.0+ · Open Digital-Heritage Platform)
+## The active plan (`PLAN.md`)
 
-### 1. Closing Primary Archival Gaps (`research/wanted.md`) *(Owner-Gated Correspondence)*
-Direct archival enquiries to resolve the remaining `not known` questions documented across the 24 dossiers:
-* **Università di Padova / Fondo Petracco & Pellegrini:** Original Portolago civic elevations, Town Hall *Casa Littoria* wing plans, and construction dates.
-* **GAK Leros (*Catasto di Lero* & Municipal Archives):** Ownership and pre-1934 cadastral history of the bombed neoclassical house west of the Town Hall, expropriation decrees, and local Lerian shopkeepers' names.
-* **Archivio Centrale dello Stato (ACS, Rome), Ufficio Storico della Marina Militare (USMM), and Istituto Luce:** 1934–1940 inauguration newsreels, Lepida/San Giorgio naval base drawings, and 1943 damage logs.
+### Step 1 · Lock the ground (Layers 0 to 4)
+Settle the frame, natural land, water's edge, streets, and building places before any finished picture is drawn.
+- Resolve the school's place and the last hundred metres of sea wall (`s = 405–500 m`) with independent blind readings across `E0051`, `E0050`, and `O0693`.
+- Seal Layers 0 to 4 in `pipeline/vision/canon/seals.toml` after independent sign-off.
+- Lay the bare grey town over four historical photographs with the whole square held back from the fit, confirm a planted 0.9 m shift is caught, and put the result before the owner.
 
-### 2. Academic & Surveyor Interoperability
-* **Versioned Open GIS Releases:** Publish `portolago_canon.gpkg` (`EPSG:32635` UTM 35N + `EPSG:2100` Greek GGRS87 + `EPSG:4326` WGS84) with every tagged release so Greek conservation architects, archaeologists, and historians can open Portolago's sealed 1938 plan directly in **QGIS** alongside Hellenic Cadastre (*Ktimatologio*) and modern orthophotos.
-* **Bibliographic & Heritage Standards:** Publish versioned **CSL JSON** (`research/catalogue.json`) for Zotero/BibTeX citation, and map the catalogue schema toward **CIDOC-CRM** / **IIIF** interoperability for museum and university collections.
-* **OpenUSD Asset Release:** Publish modular, provenance-annotated `.usd` building packages alongside Blender releases so downstream researchers can inspect Portolago in Blender, Unreal Engine, Houdini, or web viewers without custom converters.
+### Step 2 · The Mercato pilot and engine trial
+Carry one building — the **Mercato** — all the way from shell to page before scaling to the other eighteen, so every fault in materials, light, and rendering shows up on a small, settled target first.
+- Check shell, stone, plaster, terrazzo, joinery, planting, light, two photographs, and its page entry.
+- Render the same ten seconds (`market-3-ring` in `moves.py`, 240 frames) in **Blender Cycles** and in **Unreal Engine**, judged side by side at full size against real photographs (`film/site/review/blender-unreal.md`). Choose the engine on measured quality and minutes per frame; the owner approves before moving on.
 
-### 3. Interactive Real-Time 1938 Exploration & "Lakki's Potential Future" Chapter
-* **Interactive 1938 Walk-Through:** Leverage the modular OpenUSD + Unreal 5.9 (or WebGPU/Three.js) pipeline to let visitors walk freely along 1938 Lungomare, Piazza Roma, Via Querini, and the Mercato courtyard, toggling between 1938 historical photography and the metric model.
-* **Architectural Conservation & *Glory Recaptured* Overlay (`state = "proposed"`):** As a clearly separated, owner-guided closing chapter — **strictly isolated from the 1938 historical base canon** — explore what sensitive, historically faithful restoration of Lakki's threatened Rationalist waterfront (Cinema, Hotel Roma, Mercato, School, Via Querini, Customs House) could look like for Leros's cultural and civic future, giving local stakeholders and conservation bodies a concrete visual benchmark grounded in exact 1938 dimensions.
+### Step 3 · The other eighteen buildings, in six waves
+Apply the pilot's checklist to the remaining eighteen buildings. Shells are built and blind-judged now (maker and judge alternating between Codex and Antigravity); rooms, light, photographs, words, and grey walks follow wave by wave:
+1. **Wave one:** Cinema-theatre, Albergo Roma, Town Hall (with the older two-storey house beside its lost wing — testing both an enclosed room and the sea wall in frame).
+2. **Wave two:** Officers' villas (including the north flat of villa 3), petty officers' flats, workers' houses.
+3. **Wave three:** Naval hospital and shelter, Caserma Regina, School.
+4. **Wave four:** Shops of Via Querini Stampalia, Customs House, Church of San Francesco.
+5. **Wave five:** Sailors' barracks, Gonia naval base.
+6. **Wave six:** The four lost or never-built works — Officers' club (Villa Apostolidi), Casa del Balilla, Ginnasio, Airmen's quarters — outside and drawings only, with no imagined rooms.
+
+### Step 4 · The trilingual page (`EN`, `IT`, `EL`)
+- **4a (beside Steps 1 and 2):** One clean pass through the English story, history, archive captions, and [`facts.csv`](film/short/facts.csv), grading every claim (`A` to `E`) and folding in the twenty myth checks from Dossier 23. Figures that depend on the ground stay marked until Step 1 is locked.
+- **4b (ready to open):** Insert the locked measurements, write the Italian and Greek editions from first principles beside the approved English, test on a narrow phone screen, and open with the story, the Mercato, and Wave one (remaining waves marked *coming soon*).
+
+### Step 5 · The walks in full quality
+Render each building's short walk at night only once that building and everything visible along the route have passed. Two readers who did not make a walk watch it at full size before it is accepted.
+
+### Step 6 · The main film (five acts)
+From the draining of the marsh through the height of Portolago to a future that might still happen (Act V keeping to three places, the Mercato first). Story, script, and a grey cut timed to the spoken words and sound go to the owner during Steps 2 and 3; full-quality shots share render nights with the walks once the grey cut is approved.
+
+### Step 7 · The raid and the Battle of Leros
+Built after Act III of the main film from the same verified 1943 damage ledger, following the same approval path (grey cut first, then finished film).
+
+---
+
+## Parked, and what would bring it back
+
+Everything below is deliberately outside the active plan. None of it starts on its own; each waits for its trigger or for the owner.
+
+| Idea | What brings it back |
+| --- | --- |
+| **Letters to archives** (Padua / Fondo Petracco, GAK Leros, ACS Rome, USMM, Istituto Luce — see [`research/wanted.md`](research/wanted.md)) | Owner decision to write outside |
+| **The free real-time walk** (exploring 1938 Lakki freely in Unreal or a browser) | After Step 6; the Step 2 Unreal pilot keeps the path open |
+| **Future Lakki beyond Act V's three places** (a conservation overlay kept strictly separate from the 1938 canon) | After Step 6, under owner direction |
+| **Moving the whole town to modular OpenUSD** (`pipeline/engine/scene_graph.py`) | If the Step 2 pilot or Wave one shows monolithic rebuilds are the bottleneck |
+| **Multi-photograph SfM point cloud** (`pycolmap` over modern street/aerial photos) | Only if surviving facades cannot be settled within tolerance by single-camera solves |
+| **Public GIS, CSL JSON, and OpenUSD data releases** (`make gpkg`, `catalogue.py csl`) | After Step 4b, once the ground layers are locked and the owner approves publication |
+| **Rented cloud GPU burst rendering** (`gpu_queue.py shard`) | Only if the Step 2 timings show the M5 cannot carry Steps 5–7 and the owner approves spending |
+| **Lerian dialect notes** | When the Greek page is ready and a native reader from Leros is found |
+| **Thirteen other sites across Leros** | After Step 7; their v1.1 pictures stand as they are |
+| **Submarine nets** | With Step 7 (they belong to the war, not to 1938) |
+| **Open letter for restoration** | Written; goes to the owner alongside the page |
+| **Crowds and people** | Only if the owner asks for a trial |
+| **Posters, architectural sheets, and "How do we know?" view** | With Step 4, one at a time, after Wave two closes |
+| **A day of physical survey in Lakki** | Whenever the owner visits Leros — still the single best ground tie possible |
