@@ -24,8 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Private family and patient names (AGENTS.md, rule 5). The list itself must never enter this public repository:
-# it is one word a line in work/private-words.txt, which git ignores, or wherever PORTOLAGO_PRIVATE_WORDS points.
+# Compatibility with an externally supplied filter only. Do not collect names for testing.
 WORDS_FILE = Path(os.environ.get("PORTOLAGO_PRIVATE_WORDS") or ROOT / "work/private-words.txt")
 
 
@@ -113,6 +112,21 @@ def check_structured_configs() -> list[str]:
                     errors.append(f"Invalid JSON {rel}: {exc}")
     print(f"[check_repo] Canon TOML/JSON check: {count} files parsed, {len(errors)} error(s)")
     return errors
+
+
+def check_private_index() -> int:
+    """Count private paths in the index, even if force-added or absent from disk. Never echo them."""
+    proc = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
+    if proc.returncode:
+        if (ROOT / ".git").exists():
+            raise RuntimeError("Could not verify the Git index for private files")
+        return 0  # Extracted source archive with no index.
+    blocked = 0
+    for raw in proc.stdout.split(b"\x00"):
+        parts = raw.lower().split(b"/")
+        if b"private" in parts[:-1] or b"work" in parts[:-1] or parts[-1] == b"private-words.txt":
+            blocked += 1
+    return blocked
 
 
 def tracked_files() -> list[Path]:
@@ -210,6 +224,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--strict-media", action="store_true", help="Check tracked image locations")
     ap.add_argument("--python", default=sys.executable, help="Python executable for sub-checks")
     args = ap.parse_args(argv)
+
+    blocked = check_private_index()
+    if blocked:
+        print(f"[check_repo] STOP: {blocked} private file(s) in the Git index. Review locally.", file=sys.stderr)
+        return 1
 
     errors: list[str] = []
     errors += check_csvs()

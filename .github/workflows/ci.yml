@@ -4,8 +4,8 @@ name: Portolago Integrity & Engine CI
 # unmetered on public repositories, and this workflow uploads zero artifacts
 # ($0 compute, $0 storage).
 #
-# The list of private names is not in this repository, so names are checked
-# on our own machines before a push (`make hook`) and not here.
+# The index check rejects private working files without reading or logging them.
+# CI has no list of private names. Review text locally before publication.
 
 on:
   push:

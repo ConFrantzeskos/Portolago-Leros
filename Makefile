@@ -33,6 +33,10 @@ board:
 	$(PYTHON) pipeline/engine/coordination.py board --out work/board.json
 
 hook:
-	@h="$$(git rev-parse --git-path hooks)/pre-push"; mkdir -p "$$(dirname "$$h")"; \
-	if [ -e "$$h" ] && ! grep -q check_repo.py "$$h"; then echo "There is a pre-push hook already, and it was left alone: $$h"; exit 1; fi; \
-	printf '#!/bin/sh\nset -e\npython3 scripts/check_repo.py --strict-media\n' > "$$h"; chmod +x "$$h"; echo "The check now runs before every push."
+	@set -e; h="$$(git rev-parse --git-path hooks/pre-push)"; mkdir -p "$$(dirname "$$h")"; \
+	write_check_hook() { printf '#!/bin/sh\nset -e\npython3 scripts/check_repo.py --strict-media\n'; }; \
+	if [ -e "$$h" ] || [ -L "$$h" ]; then \
+		if [ ! -L "$$h" ] && [ -f "$$h" ] && [ -x "$$h" ] && write_check_hook | cmp -s - "$$h"; then exit 0; fi; \
+		echo "Existing pre-push hook left intact. Check that it runs make check." >&2; exit 1; \
+	fi; \
+	set -C; write_check_hook > "$$h"; chmod +x "$$h"; echo "The check now runs before every push."
