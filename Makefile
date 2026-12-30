@@ -7,7 +7,7 @@ BPY_PYTHON ?= $(if $(wildcard /tmp/bpy311/bin/python),/tmp/bpy311/bin/python,pyt
 help:
 	@echo "Portolago deterministic verification & engine targets:"
 	@echo "  make check   - Run stdlib repo, CSV, TOML/JSON, privacy, catalogue & review checks"
-	@echo "  make canon   - Run canon.py (53 planted-fault tests + 6-layer audit)"
+	@echo "  make canon   - Run canon.py (planted-fault tests + 6-layer audit)"
 	@echo "  make test    - Run pytest engine test suite (tests/)"
 	@echo "  make index   - Compile SQLite FTS5 research database (work/research.db)"
 	@echo "  make gpkg    - Export QGIS-ready GeoPackage & GeoJSON (work/portolago_canon.gpkg)"
