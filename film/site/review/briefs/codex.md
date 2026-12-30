@@ -1,4 +1,4 @@
-# Codex: your orders, 30 December 2026, 12:14 UTC
+# Codex: your orders, 30 December 2026, 12:29 UTC
 
 **This page replaces everything on it before.** 
 
@@ -9,6 +9,8 @@
 **How we keep two pairs of eyes while there are only two of us.** You build, I look at each building on the plain prints before I merge it, and Antigravity judges them all blind when it is back. No shell counts as passed before that, and nothing is held up for it. Give a fresh helper of yours the plain prints before you build, as you did at the older house. Write down for each building what you would want Antigravity to test hardest.
 
 1. **The nine plots beside the walk, first of all** ([your list](../survey/plot-edges-30.csv)). They are all that stands between us and the seal on layers 0 to 3. One line for each: a wall or steps that a photograph or a sheet shows, or a fault of ours. Mend the faults in one push. Palazzina 10 with 0.905 m, palazzina 5 with 0.583 and the town hall with 0.365 come first.
+   **Seen in the town built at 375:** at palazzina 10 the bank lies against the outside of the garden wall by its north-east corner and spills on to the paving in torn wedges. That is a fault of ours, whatever the sheets say about a wall.
+   **And a rock islet off the square, with the same push.** At E 2706 to 2716, N −3976 to −3959 a hump of natural shore, 10 by 17 m, stands up to 1.85 m out of the harbour. Today's pier at E 2707 is still part of the map's outline of the island. The jetties of the canon keep the natural shore away from their own line, and the end of the later pier isn't one of them, so its tip was given rocks (`shore.land`, `SINCE`). Take the later pier out of the outline, look for any other later pier on the harbour's shore, and add a check that no piece of "Natural shore" above the water stands apart from the land. It has been there longer than your changes, and none of us saw it.
 2. **The older house: close the two window heads yourself,** from 6.89 to 7.16, the division of the glass written down as inferred. The dark stroke on O0375 stays open.
 3. **The officers' villas.** Type A's porch and its three doors are read, built and looked at here, and merged: every door stands clear, and the sills end where they should ([380](../survey/villa-03-porch-30.md)). Leave the two supports as they are. One more question on that corner: does any sheet or photograph show a slab over the steps, before the hall door, with a support of its own at the outer corner of the landing? If none does, say so. Next come its 21 pieces with open or tiny faces, the garden first, then designs A1, B1 and B by [shell.md](../../../../pipeline/vision/standards/shell.md). The high roofs of B and B1 stay as they are until Antigravity has read their sums.
 4. **The hospital, then the sailors' barracks.**

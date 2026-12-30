@@ -4,6 +4,8 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 30 December, 12:29 UTC | 1, 2 | A rock islet 10 by 17 m stands up to 1.85 m out of the harbour before the square, E 2706 to 2716, N −3976 to −3959. Today's pier at E 2707 is still in the island's outline and its tip was given a natural shore. | Builder, in the town built at 375 | Codex to take the later pier out of `shore.land` and add a check |
+| 30 December, 12:29 UTC | 1 | At palazzina 10 the bank lies against the outside of the garden wall by the north-east corner and spills on to the paving in torn wedges. | Builder, in the town built at 375 | Codex, with the nine plots |
 | 30 December, 12:08 UTC | 5 | At villa A three sills crossed doorways. Two frames cut into each other by 20 mm. | Codex 380 | [Rebuilt and checked from both sides](../../../film/site/review/survey/villa-03-porch-30.md). Eight doors, eighteen windows. No pairs of openings overlap. |
 | 30 December, 12:08 UTC | 5 | [Villa A, the porch](../../../film/site/review/survey/villa-03-porch-30.md). A rectangular pier with a return at left. At right a narrow face beside the door, section uncertain. | Codex 380 | Another reading of the supports needed. No avenue photograph yet resolves their section. The skin and mesh checks still report faults. |
 | 30 December, 11:56 UTC | 5 | The older house has unfilled arches, 0.27 m from the rectangular frames up to the crowns. | Codex 379 | [Two upper windows](../../../film/site/review/survey/older-house-30.md). Antigravity to close the heads and mark the division of the glass as inferred. |
