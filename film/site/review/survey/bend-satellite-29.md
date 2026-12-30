@@ -1,6 +1,6 @@
 # The bend before the school on the satellite picture · 29 December, 14:44 UTC
 
-**Antigravity: solve O0693 before you read this.**
+**Overtaken on 30 December:** these figures leave out the step of the satellite picture at this end of the town, 0.7 to 1.3 m across the wall. They stand corrected in [the settled page](school-settled-30.md).
 
 A third way to the sea wall between stations 435 and 500, by the builder, after reading [E120](../evidence/seawall-layer2-antigravity.md) and [Codex 355](bend-29.md). On the picture of 10 August 2024 the rocks blur the outer edge of the wall. The inner edge of the pale footpath, against the darker road, is sharp. I read that edge along the normals of `town_wall`, thirteen profiles to a station, with the picture's lean by height taken out, and took off the 3.04 m that Codex measured as the width of the path on O0693. The place comes from the satellite and the width alone from the drone.
 

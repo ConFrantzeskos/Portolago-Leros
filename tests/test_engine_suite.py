@@ -40,6 +40,30 @@ def test_gap1_projection_matches_bench_exactly():
     assert np.allclose(a, b, atol=1e-9)
 
 
+def test_radial_inverse_on_far_corner_and_stretched_print():
+    # O0693, school-30 lens trial. The old iteration misses x by 119 px at (9, 1482).
+    cam = dict(east=2947.30475, north=-4021.62023, height=27.96565, azimuth=329.79707,
+               down=19.98392, roll=-0.81366, focal=1152.98365, centre=[999.5, 749.0],
+               k1=-0.25075, k2=0.54031)
+    for stretch in (1.0, 0.86):
+        cam["stretch"] = stretch
+        for pixel in ((9, 1482), (41, 1448), (1999, 1498), (999.5, 749)):
+            hit = photogrammetry.ray_to_z(cam, *pixel, 0.8)
+            back = photogrammetry.project_points(cam, [[hit["east"], hit["north"], 0.8]])[0]
+            np.testing.assert_allclose(back, pixel, atol=1e-7, rtol=0)
+
+
+def test_radial_inverse_stays_on_the_central_branch():
+    # r(1-r²) reaches its first maximum below 0.39. A second root also gives 0.192.
+    cam = dict(focal=1000.0, centre=[0, 0], k1=-1.0)
+    assert photogrammetry.undistort_pixel(cam, 192, 0) == pytest.approx((0.2, 0.0))
+    with pytest.raises(ValueError, match="radial"):
+        photogrammetry.undistort_pixel(cam, 400, 0)
+    # With a positive fourth order term a second rising branch must also be excluded.
+    with pytest.raises(ValueError, match="radial"):
+        photogrammetry.undistort_pixel(dict(cam, k2=0.1), 500, 0)
+
+
 def test_gap1_planted_radial_distortion_recovery_and_leverage():
     true_cam = {
         "east": 2500.0,
@@ -218,6 +242,47 @@ def test_gap4_repo_integrity_and_privacy_guards(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(check_repo, "private_words_re", lambda: pattern)
     assert check_repo.check_privacy_and_paths() == ["PRIVATE WORD in leak.md, line 2"]  # where, and never what
     assert check_repo.FORBIDDEN_IMAGE_NAME_RE.search("film/site/IMG_4021.jpg") is not None
+
+
+@pytest.fixture
+def isolated_git(tmp_path: Path, monkeypatch):
+    for key in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+
+
+def test_private_index_entries_stop_before_content_checks(tmp_path: Path, isolated_git, monkeypatch, capsys):
+    monkeypatch.setattr(check_repo, "ROOT", tmp_path)
+    (tmp_path / ".gitignore").write_text("work/\nprivate/\n")
+    paths = ["work/local-probe.bin", "nested/private/hidden.txt", "elsewhere/PRIVATE-WORDS.TXT"]
+    for rel in paths:
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True)
+        path.write_text("test marker")
+    assert check_repo.check_private_index() == 0
+    subprocess.run(["git", "add", "-f", "--", *paths], cwd=tmp_path, check=True)
+    # A deleted working copy may still be staged for publication.
+    (tmp_path / paths[0]).unlink()
+    assert check_repo.check_private_index() == 3
+    monkeypatch.setattr(check_repo, "check_csvs", lambda: pytest.fail("read before privacy check"))
+    assert check_repo.main(["--strict-media"]) == 1
+    messages = capsys.readouterr()
+    assert "3 private" in messages.err
+    assert all(rel not in messages.err + messages.out for rel in [*paths, "test marker"])
+
+
+def test_make_hook_preserves_a_custom_guard(tmp_path: Path, isolated_git):
+    cmd = ["make", "-f", str(ROOT / "Makefile"), "hook"]
+    subprocess.run(cmd, cwd=tmp_path, check=True)
+    hook = tmp_path / ".git/hooks/pre-push"
+    assert hook.stat().st_mode & 0o111
+    subprocess.run(cmd, cwd=tmp_path, check=True)
+    custom = hook.read_text() + "echo extra-check\n"
+    hook.write_text(custom)
+    assert subprocess.run(cmd, cwd=tmp_path, check=False).returncode != 0
+    assert hook.read_text() == custom
 
 
 # ---------------------------------------------------------------------------

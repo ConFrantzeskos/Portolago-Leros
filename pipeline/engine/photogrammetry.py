@@ -23,12 +23,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from PIL import ExifTags, Image
-from scipy.optimize import least_squares
+from scipy.optimize import brentq, least_squares
 
 try:
     import cv2
@@ -81,7 +82,7 @@ def project_points(cam: dict[str, Any], points: np.ndarray) -> np.ndarray:
 
 
 def undistort_pixel(cam: dict[str, Any], x: float, y: float) -> tuple[float, float]:
-    """Invert radial distortion (k1, k2) via Newton iteration to obtain normalized pinhole ray (xn, yn)."""
+    """Invert the radial map on the increasing branch connected to the optical centre."""
     cx, cy = cam["centre"]
     f = float(cam["focal"])
     stretch = float(cam.get("stretch", 1.0))
@@ -91,13 +92,33 @@ def undistort_pixel(cam: dict[str, Any], x: float, y: float) -> tuple[float, flo
     k2 = float(cam.get("k2", 0.0))
     if k1 == 0.0 and k2 == 0.0:
         return xd, yd
-    xn, yn = xd, yd
-    for _ in range(12):
-        r2 = xn * xn + yn * yn
-        radial = 1.0 + k1 * r2 + k2 * r2 * r2
-        xn = xd / radial
-        yn = yd / radial
-    return float(xn), float(yn)
+    rd = math.hypot(xd, yd)
+    if rd == 0.0:
+        return 0.0, 0.0
+    if not all(map(math.isfinite, (rd, k1, k2))):
+        raise ValueError("Non-finite radial lens data")
+
+    def residual(r: float) -> float:
+        r2 = r * r
+        return r * (1.0 + r2 * (k1 + k2 * r2)) - rd
+
+    # The old fixed-point iteration can oscillate at the corners even for a
+    # monotone lens. Bracket the inverse, stopping at the first fold if any.
+    # df/dr = 0 gives u² + 3 k1 u + 5 k2 = 0 for u = 1/r².
+    b = 3.0 * k1
+    disc = b * b - 20.0 * k2
+    if disc > 0 and (b < 0 or k2 < 0):
+        root = math.sqrt(disc)
+        u = (root - b) / 2 if b < 0 else -10.0 * k2 / (root + b)
+        upper = 1.0 / math.sqrt(u)
+        if residual(upper) < 0:
+            raise ValueError("Pixel outside the invertible radial lens range")
+    else:
+        upper = rd
+        while residual(upper) < 0:
+            upper *= 2
+    scale = brentq(residual, 0.0, upper, xtol=1e-14) / rd
+    return float(xd * scale), float(yd * scale)
 
 
 def pixel_ray(cam: dict[str, Any], x: float, y: float) -> tuple[np.ndarray, np.ndarray]:
