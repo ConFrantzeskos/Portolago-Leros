@@ -210,6 +210,7 @@ class Field:
         self.rear_walls = []
         self.open_banks = {}
         self.forecourt = None
+        self.walk_corners = None
 
     def cells(self, shape):
         """Return the grid cells whose centres lie inside a plan shape."""
@@ -455,7 +456,12 @@ class Field:
         if back.is_empty:
             return
         gap = STEP * 2**0.5
-        open_land = self.dry & ~self.kind["built"] & ~self.kind["road"]
+        built = self.kind["built"]
+        if self.walk_corners is not None:
+            # The older house and the paving share coarse grid cells at
+            # the bend. Bring the soil up just below the exposed tread.
+            built = built & ~(self.walk_corners & self.kind["walk"])
+        open_land = self.dry & ~built & ~self.kind["road"]
         for _, _, inside in self.terraces:
             open_land &= ~inside
         near = self.cells(back.buffer(gap)) & open_land
@@ -2314,6 +2320,9 @@ def build(names, grey=False):
                 i, j = ((v[:, 0] - X0) / STEP + 0.5).astype(int), ((v[:, 1] - Y0) / STEP + 0.5).astype(int)
                 ok = (i >= 0) & (i < field.nx) & (j >= 0) & (j < field.ny)
                 foot[j[ok], i[ok]] = True
+                if key == "townhall" and o.name == "Lost • Older house":
+                    field.walk_corners = np.zeros_like(foot)
+                    field.walk_corners[j[ok], i[ok]] = True
             # Close the outline, then fill what lies inside it.
             wall = grow(foot, 1)
             outside = np.zeros_like(wall)

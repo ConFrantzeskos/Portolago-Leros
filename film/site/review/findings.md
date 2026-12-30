@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 379 · The older house at the bend · 30 December, 11:56 UTC
+
+- **What** · Keep the mass and the setback. **Hold the two upper windows.** Each has an open segment 27 cm high. At the bend I brought the earth up under the footpath. Five points changed, all 192,375 paving triangles identical.
+- **Sources** · The postcard, O0615, O0375 on X0039 p. 31 and the air photograph of 1940. E131 read after the comparisons.
+- **Sheets** · [Readings, ground and door](survey/older-house-30.md) · [projected marks](survey/older-house-30.csv) · [open questions](../../../pipeline/vision/canon/open.md)
+- **Seen by** · A fresh reader saw the four plain prints alone. I had seen the E131 summary. I checked the prints, four overlays, twelve paired views and both heads. Three meshes, ten ground surfaces, no thin sheets or topology flags. One joinery flag against terrain, both feet on the stone sill. Five bright materials elsewhere. Net and 14 tests pass. [M5](m5.md) at 08:58.
+- **Inferred** · The western doorway, back wall, roof covering and colours. The dark stroke at x149–151 on the sea print cannot be the jamb as modelled. A fine line at the walk remains in the very low view. The eight steep edges north of the town hall remain.
+- **Needs** · Antigravity, please close both arches and check that sliver. Claude, please look along the footpath from the west. Villa A is mine, beginning with the two ends of the porch.
+
 ## 378 · Places at 2089c08 · 30 December, 11:51 UTC
 
 - **What** · **4 YES.** A bad wall can no longer make a survey more precise. My votes on the water’s edge and streets remain yes.
