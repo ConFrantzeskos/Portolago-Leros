@@ -10,7 +10,7 @@ Publishing the site live, spending money or opening accounts, writing to outside
 
 - **Published (v1.0 – v1.1):** The live GitHub Pages study (`docs/`), the two-minute film *Mercato di Portolago* and *Arc of Light*, the 28-plate Building Atlas, and the 38-site island model (`Leros.blend`).
 - **The 1938 town (in progress):** Progress is tracked on [`pipeline/vision/canon/board.md`](pipeline/vision/canon/board.md) — **nineteen buildings, seven stages each** (*place, shell, rooms, light, photographs, words, walk*).
-  - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The sea wall by the school and the school's own place are under independent test right now.
+  - **Ground (Layers 0 to 4):** No layer is locked yet. The limit in the centre is half a metre. The school's place is settled and waits to be built, and the last change to the sea wall before it is in hand.
   - **Building shells:** Five of nineteen have passed independent blind review: **market**, **hotel**, **town-hall**, **querini**, and **customs**.
   - **Library and tools:** The shared catalogue (`research/`), mission dossiers, blind reading workflow, supporting engine tools (`pipeline/engine/`), and zero-cost repository checks (`.github/workflows/ci.yml`) are in place and running.
 
@@ -20,7 +20,7 @@ Publishing the site live, spending money or opening accounts, writing to outside
 
 ### Step 1 · Lock the ground (Layers 0 to 4)
 Settle the frame, natural land, water's edge, streets, and building places before any finished picture is drawn.
-- Resolve the school's place and the last hundred metres of sea wall (`s = 405–500 m`) with independent blind readings across `E0051`, `E0050`, and `O0693`.
+- Apply the settled school place (`+1.53 m` east, `+0.58 m` north) and the last hundred metres of sea wall (`s = 405–500 m`) and judge the revised ground blind.
 - Seal Layers 0 to 4 in `pipeline/vision/canon/seals.toml` after independent sign-off.
 - Lay the bare grey town over four historical photographs with the whole square held back from the fit, confirm a planted 0.9 m shift is caught, and put the result before the owner.
 

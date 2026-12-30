@@ -6,7 +6,7 @@
 
 The most conspicuous feature of the market at **Lakki (Λακκί)**, on the Greek island of **Leros (Λέρος)**, is its clock tower. For anyone who looks closely, the best thing about the building is the twelve-metre circle cut out of its roof — an opening full of Aegean sky, framed by sixteen columns.
 
-Between 1933 and 1938, the Italian administration drained a malarial marsh at the head of Leros's deep natural harbour and built a white Rationalist town from nothing. They called it **Portolago**. Five years later, in the autumn of 1943, the harbour became the stage for the last great German airborne victory of the Second World War. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
+In the 1930s, the Italian administration drained the marsh at the head of Leros's deep natural harbour and built a Rationalist new town beside the older houses along the shore. They called it **Portolago**. In the autumn of 1943, German air raids and landings turned the bay into a battlefield. Today Lakki still stands — sun-bleached, salt-worn, half-altered, and quietly extraordinary: one of the finest ensembles of interwar modern architecture left anywhere in the Mediterranean.
 
 **Portolago-Leros** is an open study and reconstruction of that town as it stood around **1938**, as it was meant to be, what it could have been, and what it still might be.
 
@@ -31,7 +31,7 @@ The town they drew is an essay in curve, shadow, and rank: detached officers' vi
 After the Italian armistice of 8 September 1943, British troops came in beside Admiral **Luigi Mascherpa's** Italian garrison. On the morning of **26 September 1943**, German bombers caught the Greek destroyer ***Vasilissa Olga*** and **HMS *Intrepid*** inside Lakki Bay; *Vasilissa Olga* sank at once and *Intrepid* capsized early the next morning. Heavy air raids followed through October and November. The seaward wing of the Town Hall was bombed; the older two-storey house beside it was lost in the war. On **12 November 1943**, German troops landed across the island, and the garrison surrendered on **16 November 1943**, leaving Leros under German occupation until the end of the war.
 
 ### Lakki today
-In 1947 the Dodecanese were united with Greece, and Portolago became **Lakki**. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and political detainees during the 1967–1974 junta. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
+In 1947–1948 the Dodecanese were united with Greece, and Portolago became **Lakki**. Over the decades that followed, the former naval buildings held the Royal Technical Schools, the island's psychiatric hospital, and political detainees during the 1967–1974 junta. Yet the bones of the 1930s town remain remarkably whole — battered by salt wind and neglect, waiting to be seen clearly again.
 
 ---
 
@@ -40,7 +40,7 @@ In 1947 the Dodecanese were united with Greece, and Portolago became **Lakki**. 
 1. **The published study (v1.0 – v1.1):** The live GitHub Pages site (`docs/`), the two-minute film *Mercato di Portolago* with its original score *Arc of Light*, the 28-plate Building Atlas (`blender/Portolago_Atlas.blend`), the 38-site island model (`Leros.blend`), and open map layers (`data/island/`).
 2. **The full 1938 reconstruction (in progress):** Nineteen buildings set in one measured town (`pipeline/vision/`), an open archival catalogue and dossiers (`research/`), a rewritten trilingual study (`film/site/`), and two films — **the main film in five acts** (from the marsh to a future that might still happen) and **the raid with the Battle of Leros round it**.
 
-Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the sea wall by the school and the school's own place are under active test, with a half-metre limit in the centre), and **five building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, and the Customs House.
+Progress is counted on one page, [`board.md`](pipeline/vision/canon/board.md): **nineteen buildings, seven stages each**, where a stage counts only when somebody other than its maker has passed it. Right now, **no ground layer is locked yet** (the school's place is settled and waits to be built, and the last ground change to the sea wall before it is in hand, with a half-metre limit in the centre), and **five building shells have passed**: the Mercato, Albergo Roma, the Town Hall, the shops of Via Querini Stampalia, and the Customs House.
 
 ---
 
