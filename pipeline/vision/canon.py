@@ -299,12 +299,12 @@ def stands(d):
     return d.get("stands", True)
 
 
-def outlines():
+def outlines(only=None):
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
     foot = lambda f: line(f, 0.1) if isinstance(f, dict) else f               # a round building's foot is written with arcs, like any other line
     whole = lambda k, d: unary_union([Polygon(on_grid(k, foot(f))).buffer(0) for f in d.get("feet") or [d["foot"]]])
-    return {k: whole(k, d) for k, d in ((k, settled(k)) for k in layer("places")) if stands(d) and (d.get("foot") or d.get("feet"))}
+    return {k: whole(k, d) for k, d in ((k, settled(k)) for k in ([only] if only else layer("places"))) if stands(d) and (d.get("foot") or d.get("feet"))}
 
 
 def misses(k, v, who, ours=None):
@@ -328,11 +328,13 @@ def step(k, root):
     the least, they stand close by, they agree with one another, and the step is smaller than a mistake that has to show.
     A house at the edge of town may have one neighbour left. Then that one stands within CLOSE and three more within WIDER say the same, and the whole of what they
     disagree by stays in doubt. The near one is held against the far ones by itself, or many far houses would outvote it. One house read twice is one neighbour."""
+    from shapely.geometry import Point
     for name, s in layer("frame").get("steps", {}).items():
         if k in s["holds"] and root in s["roots"]:
             if not s["read"]:
                 return 0.0, 0.0, 0.0, [f"{k}: the step '{name}' rests on no neighbour at all"]
-            n, (x, y) = len(s["read"]), on_grid(k, [settled(k)["sheet"]])[0]
+            n, v, shape = len(s["read"]), settled(k), outlines(k).get(k)         # from its middle: where a drawing has its zero is the draughtsman's whim
+            x, y = on_grid(k, [v["points"]["middle"]])[0] if "middle" in v.get("points", {}) else shape.centroid.coords[0] if shape else on_grid(k, [v["sheet"]])[0]
             e, w = (sum(r[i] for r in s["read"]) / n for i in (3, 4))
             loose = (sum((r[3] - e) ** 2 + (r[4] - w) ** 2 for r in s["read"]) / n) ** 0.5
             away = [hypot(r[1] - x, r[2] - y) for r in s["read"]]
@@ -342,7 +344,7 @@ def step(k, root):
             apart = max(hypot(r[3] - sum(f[3] for f in far) / len(far), r[4] - sum(f[4] for f in far) / len(far)) for r, d in zip(s["read"], away) if d <= CLOSE) if edge else 0.0
             twice = any(a[0] == b[0] or hypot(a[1] - b[1], a[2] - b[2]) < 10.0 for i, a in enumerate(s["read"]) for b in s["read"][:i])
             bad = [f"{k}: the step '{name}' {why}" for wrong, why in (
-                (n < 3, f"rests on {n} neighbours, three at the least"), (any(r[0] == k for r in s["read"]), "was measured on the house itself"),
+                (n < 3, f"rests on {n} neighbours, three at the least"), (any(r[0] == k or d < 10.0 or shape and shape.covers(Point(r[1], r[2])) for r, d in zip(s["read"], away)), "was measured on the house itself"),
                 (twice, "counts one neighbour twice"), (apart > 1.0, f"has a near neighbour that says {apart:.1f} m otherwise than the far ones"),
                 (max(away) > reach, f"was measured on a house more than {reach:.0f} m away"),
                 (hypot(e, w) > COARSE, f"is {hypot(e, w):.1f} m, and so much is a mistake to be found"), (loose > 1.0, f"rests on neighbours that disagree by {loose:.1f} m")) if wrong]
@@ -392,7 +394,8 @@ def against(k, v, ours):
         elif hypot(far[1], far[2]) - hypot(s["reading"], slack) > allowed * (BLUNDER if len(off) > 9 else 1):
             if not far[0] and len(off) > 4 and way <= allowed:               # the house stands right and one of its walls doesn't: its shape is wrong, not its place
                 walls.append(f"{k}: {who} finds one of {len(off)} walls {hypot(far[1], far[2]):.1f} m out while the house stands right")
-                (also if s.get("reads") else good).add(s["root"])
+                if not moved or way + doubt <= COARSE:                       # a corrected picture places nothing by this door either
+                    (also if s.get("reads") or moved else good).add(s["root"])
             else:
                 bad.append(f"{k}: {who} finds {far[0] or 'a wall'} {hypot(far[1], far[2]):.1f} m out, {allowed} m allowed")
         elif way - doubt > allowed:
@@ -662,6 +665,26 @@ def prove():
             _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=said))
             found, good, _, _ = against("h2", houses["h2"], outlines()["h2"])
             turned[name] = bool([b for b in found if "undecided" not in b]) == bool(want) and ("paper" not in good)
+        # Where the drawing has its zero changes nothing, and the house under another name is still the house
+        for name, zero, said, want in (("the same house drawn from its far corner", "c", lone, 0), ("the same house drawn from a point 30 m off", (30.0, -10.0), lone, 0),
+                                       ("the house itself as its near neighbour, by another name", "a", [["other", x2 + 3.0, y2 + 3.0, 1.1, 0.0], *lone[1:]], 1)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses, other=lambda k, c, e, n: (e + 1.1 * (k == "h2"), n))
+            h = houses["h2"]
+            p0 = h["points"][zero] if isinstance(zero, str) else zero
+            h.update(grid=list(on_grid("h2", [p0])[0]), sheet=list(p0))
+            _read["frame"]["steps"] = dict(s=dict(holds=["h2"], roots=["paper"], read=said))
+            turned[name] = bool([b for b in against("h2", h, outlines()["h2"])[0] if "undecided" not in b]) == bool(want)
+        # A wall that is out gives a corrected picture no more weight than it had
+        for name, out in (("five marks of a corrected picture, all right", 0.0), ("the same, one of them 0.9 m out", 0.9), ("the same, one of them 2.4 m out", 2.4)):
+            _read = {n: {} for n, _ in LAYERS}
+            houses = town()
+            read(houses)
+            h = houses["h0"]
+            h["measured"] = dict(y=[["", 2513.1 + out * (y == 6), -3900.0 + y] for y in range(2, 7)])
+            _read["frame"]["steps"] = dict(s=dict(holds=["h0"], roots=["paper"], read=[[f"m{i}", 2506.0 + d, -3896.0, 1.1, 0.0] for i, d in enumerate((40, 140, 155, 170))]))
+            turned[name] = not step("h0", "paper")[3] and not against("h0", h, outlines()["h0"])[1]
         # Twelve readings, all 1.25 m out, and neighbours that disagree by 0.85: the picture may stay silent, but it confirms nothing
         for name, out, want in (("twelve readings of a picture with a doubtful step, all 1.25 m out", 1.25, False), ("the same twelve, 0.2 m out", 0.2, True)):
             _read = {n: {} for n, _ in LAYERS}

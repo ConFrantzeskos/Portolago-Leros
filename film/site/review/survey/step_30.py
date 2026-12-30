@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "pipeline" / "vision"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "pipeline" / "vision"))
 import canon
 
 
