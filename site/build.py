@@ -706,7 +706,7 @@ class Site:
 <div class="stop-words"><p class="no">{i}</p><h2>{E(s["title"])}</h2><div class="prose">{extra}</div>{f'<p class="note">{E(s["year"])}</p>' if s.get("year") else ""}
 {self.figure("model", room, alt, E(s["inside"]), wide="30vw")}<p class="go"><a class="main" lang="it" href="buildings/{s["shop"]}.html">{E(PLACES[s["shop"]]["it"])}</a><a href="map.html#Today-{s["shop"]}">{W["ways"]["today"]}</a></p><p class="then">{E(s["next"])}</p></div></section>"""
         base = town["base"]
-        plan = f'<svg class="walk-map" viewBox="380 120 600 440" role="img" aria-label="The nine stops of the walk on the map of Lakki"><rect x="-400" y="-400" width="2000" height="1700" class="m-water"/><g class="m-land">{base["land"]}<rect x="-400" y="-900" width="2000" height="950"/></g><g class="m-streets">{base["streets"]}</g>{shapes}{numbers}</svg>'
+        plan = f'<svg class="walk-map" viewBox="380 40 600 520" role="img" aria-label="The nine stops of the walk on the map of Lakki"><rect x="-400" y="-400" width="2000" height="1700" class="m-water"/><g class="m-land">{base["land"]}<rect x="-400" y="-900" width="2000" height="950"/></g><g class="m-streets">{base["streets"]}</g>{shapes}{numbers}</svg>'
         left = rest = ""
         for k in ORDER:
             if SITES[k]["state"] in ("stands", "part"):

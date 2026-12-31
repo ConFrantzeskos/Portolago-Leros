@@ -4,6 +4,7 @@ import html
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,27 @@ for name, text in pages.items():
     for m in re.findall(r"\b(eight|nine|ten) chapters", words(text)):
         if m != "nine":
             bad.append(f"{name}: {m} chapters")
+
+# A working anchor can still be invisible when the map clips its circle.
+walk_map = re.search(r'<svg class="walk-map".*?</svg>', pages["visit.html"], re.S)
+if not walk_map:
+    bad.append("visit.html: missing walk map")
+else:
+    drawing = ET.fromstring(walk_map.group())
+    left, top, width, height = map(float, drawing.attrib["viewBox"].split())
+    stops = json.loads((ROOT / "site" / "walk.json").read_text(encoding="utf-8"))
+    links = drawing.findall("a")
+    if [a.get("href") for a in links] != ["#" + stop["key"] for stop in stops]:
+        bad.append("visit.html: walk markers disagree with the route")
+    for link in links:
+        circle = link.find("circle")
+        if circle is None:
+            bad.append(f"visit.html: missing marker for {link.get('href')}")
+            continue
+        x, y, radius = (float(circle.attrib[attr]) for attr in ("cx", "cy", "r"))
+        if not (left + radius <= x <= left + width - radius and
+                top + radius <= y <= top + height - radius):
+            bad.append(f"visit.html: clipped walk marker {link.get('href')}")
 
 # One record for each of the 32 places: a page, a card, a line on the map, and a large picture behind every small one.
 if len(MAPDATA["places"]) != 32 or pages["buildings.html"].count("<li data-by=") != 32:
