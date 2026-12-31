@@ -1,5 +1,16 @@
 # Shared archive handover · 31 December 2026
 
+## Delivery to both desks · 31 December, 18:19 UTC
+
+The private inventory covers 355 IDs. There are 238 Codex originals, another 75 comparison files, 34 links and eight blocked retrievals. The 313 files total 1,238,404,834 bytes. All matched the local copies by size and SHA-256 on a fresh read of the archive. The receipt register and all six comparison registers also matched. For each file the inventory gives the source address, the archive location and its fingerprint. The links to private copies stay with the files.
+
+| Desk at the time of the check | Records on that branch | Still to take |
+| --- | --- | --- |
+| Builder [4f6aef1](https://github.com/ConFrantzeskos/Portolago-Leros/commit/4f6aef1) | All 280 Codex records, all 238 receipts and the six comparison registers | No missing items in these registers |
+| Antigravity [c9ab5d0](https://github.com/ConFrantzeskos/Portolago-Leros/commit/c9ab5d0) | 279 records, 237 receipts and the same six comparison registers | X0280, its receipt and the three same_as links below |
+
+[Both desks were asked](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8262072064) to open the inventory and verify X0280. The branch comparison establishes which records each desk has. Only the recipient can confirm opening the private copy.
+
 ## One source, two records · 31 December
 
 The two records with identical files in the receipt check below are X0148 and E0043, the KoiSPE history. The two AIAL pairs are X0139 with E0011 and X0140 with E0039. Their file digests differ, but each pair describes one article at the same canonical address. The three Codex records now point to Antigravity’s held records. The original files and all receipts remain in place.
