@@ -20,6 +20,27 @@ python3 site/test_site.py <live> <out>   # links, pictures, menu, front page's w
 | Labels, picture choices, alt texts | `site/words.json` | builder |
 | Design and behaviour | `site/style.css`, `site/site.js` | builder |
 
+## The plan of the site
+
+Settled on 31 December from three cold readings: an architect's, a historian's and a traveller's. The owner has opened the whole structure. The front page's copy and the nine story chapters stay as they are.
+
+**Menu:** Story · Buildings · Map · Visit · Films · Archive
+
+| Page | What it is | What it takes in |
+| --- | --- | --- |
+| Front page | The owner's copy. Every door leads where it says | the island model opens from here |
+| Story | The dates since 1912 as the thread, nine chapters, then the longer reads: the Battle of Leros and the market essay | |
+| Buildings | One index for all 32: nineteen in Lakki, thirteen elsewhere on Leros. Choose by place, architect or what is left of it | the old page "Leros" |
+| A building | One template for all 32: three pictures of one front (today, archive, 1938), facts, the text, the drawings, outside, inside, how we know, sources, its chapters, the architect, next door. Two buttons: on the map, in 3D | |
+| The town plan | The 1933 plan, the 1934 plan and what was built | |
+| The architects | Petracco, Bernabiti, Di Fausto: a short life each and their work on Leros in order | |
+| Map | One map. Lakki or the whole island, flat or in 3D, 1912 to today. A place opens a small card that leads to its page | the town by year, the 3D island, the map of thirteen places |
+| Visit | A walk through Lakki in nine stops, what stands and what you can enter, the rest of the island, getting there | new |
+| Films | The market film. The others say "coming soon" | |
+| Archive | Photographs, drawings, books, research files. Choose by building and kind. A sheet opens at full size and can be moved about | how it's made |
+
+**Three rules.** One record per building feeds its card, its page, the map and the walk. A thing is told in full once and linked from everywhere else. A page that mentions a drawing shows it.
+
 **One sign.** A reconstruction has one round corner, as the town does. A photograph has four square ones. An old print lies whole on a mount. Anything imagined says so.
 
 **What stays off.** The photographs of today belong to the live page and are bundled only when it is built, never kept here. Pictures that we may read but not show are listed with their rights in `research/catalogue/`. `MATERIAL.md` says what we hold and where each kind of thing went.

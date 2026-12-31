@@ -1,0 +1,376 @@
+{
+ "about": "One record for each of the 32 buildings: where it is, who designed it (as places.json and the captions say), what is left of it, its keys in the 3D model and its place on the island map (853 by 1010).",
+ "places": {
+  "market": {
+   "by": [
+    "petracco"
+   ],
+   "state": "stands",
+   "model": [
+    "16"
+   ]
+  },
+  "hotel": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "stands",
+   "model": [
+    "17"
+   ]
+  },
+  "cinema": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "stands",
+   "model": [
+    "17"
+   ]
+  },
+  "townhall": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "part",
+   "model": [
+    "22",
+    "22W"
+   ]
+  },
+  "querini": {
+   "by": [],
+   "state": "stands",
+   "model": [
+    "P",
+    "S"
+   ]
+  },
+  "school": {
+   "by": [
+    "petracco",
+    "bernabiti"
+   ],
+   "state": "stands",
+   "model": [
+    "18"
+   ]
+  },
+  "church": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "stands",
+   "model": [
+    "19"
+   ]
+  },
+  "customs": {
+   "by": [
+    "petracco"
+   ],
+   "state": "stands",
+   "model": [
+    "23"
+   ]
+  },
+  "villas": {
+   "by": [
+    "petracco"
+   ],
+   "state": "stands",
+   "model": [
+    "03",
+    "01",
+    "02",
+    "04"
+   ]
+  },
+  "palazzine": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "stands",
+   "model": [
+    "06",
+    "05",
+    "07",
+    "08",
+    "09",
+    "10"
+   ]
+  },
+  "workers": {
+   "by": [],
+   "state": "stands",
+   "model": [
+    "15",
+    "11",
+    "12",
+    "13",
+    "14"
+   ]
+  },
+  "barracks": {
+   "by": [
+    "petracco"
+   ],
+   "state": "part",
+   "model": [
+    "21"
+   ]
+  },
+  "hospital": {
+   "by": [],
+   "state": "stands",
+   "model": [
+    "20"
+   ]
+  },
+  "regina": {
+   "by": [
+    "petracco"
+   ],
+   "state": "stands",
+   "model": [
+    "24"
+   ]
+  },
+  "gonia": {
+   "by": [],
+   "state": "part",
+   "model": [
+    "25",
+    "26",
+    "27",
+    "28",
+    "29"
+   ]
+  },
+  "balilla": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "lost",
+   "model": [
+    "D3"
+   ]
+  },
+  "club": {
+   "by": [],
+   "state": "lost",
+   "model": [
+    "X4"
+   ]
+  },
+  "ginnasio": {
+   "by": [
+    "bernabiti"
+   ],
+   "state": "never",
+   "model": []
+  },
+  "airmen": {
+   "by": [
+    "difausto"
+   ],
+   "state": "never",
+   "model": []
+  }
+ },
+ "island": [
+  [
+   "carabinieri",
+   "Police barracks",
+   [
+    603,
+    455
+   ],
+   [
+    "petracco",
+    "bernabiti"
+   ],
+   []
+  ],
+  [
+   "dogana",
+   "Customs house",
+   [
+    601,
+    452
+   ],
+   [],
+   [
+    "F1"
+   ]
+  ],
+  [
+   "poste",
+   "Post office",
+   [
+    599,
+    453
+   ],
+   [],
+   []
+  ],
+  [
+   "santa-marina",
+   "Market",
+   [
+    606,
+    460
+   ],
+   [],
+   []
+  ],
+  [
+   "lepida",
+   "Seaplane base",
+   [
+    631,
+    740
+   ],
+   [],
+   [
+    "F2"
+   ]
+  ],
+  [
+   "centrale",
+   "Power station",
+   [
+    640,
+    690
+   ],
+   [],
+   []
+  ],
+  [
+   "cimitero",
+   "Cemetery",
+   [
+    642,
+    687
+   ],
+   [
+    "petracco"
+   ],
+   [
+    "D6"
+   ]
+  ],
+  [
+   "cappella",
+   "Cemetery chapel",
+   [
+    644,
+    684
+   ],
+   [
+    "petracco"
+   ],
+   [
+    "D7"
+   ]
+  ],
+  [
+   "san-giorgio",
+   "Submarine base",
+   [
+    573,
+    781
+   ],
+   [],
+   []
+  ],
+  [
+   "merikia",
+   "Ammunition depot, now the war museum",
+   [
+    520,
+    675
+   ],
+   [],
+   [
+    "F3"
+   ]
+  ],
+  [
+   "partheni",
+   "Mine depot",
+   [
+    325,
+    222
+   ],
+   [],
+   []
+  ],
+  [
+   "ascolto",
+   "Listening wall",
+   [
+    402,
+    684
+   ],
+   [],
+   [
+    "F4"
+   ]
+  ],
+  [
+   "batterie",
+   "Gun batteries",
+   [
+    426,
+    786
+   ],
+   [],
+   []
+  ]
+ ],
+ "said": {
+  "market": "the market\\b|The market\\b|Mercato di Portolago",
+  "hotel": "Hotel Roma|Albergo Roma",
+  "cinema": "\\b[Tt]he cinema\\b",
+  "townhall": "\\b(?:old )?town hall\\b",
+  "church": "San Francesco",
+  "school": "\\b[Tt]he school\\b",
+  "customs": "customs house",
+  "hospital": "naval hospital",
+  "barracks": "sailors’ barracks",
+  "regina": "Caserma Regina",
+  "gonia": "\\bGonia\\b",
+  "balilla": "Casa del Balilla",
+  "workers": "workers’ houses",
+  "lepida": "\\bLepida\\b",
+  "san-giorgio": "San Giorgio",
+  "partheni": "\\bPartheni\\b",
+  "merikia": "\\bMerikia\\b",
+  "ascolto": "listening wall",
+  "cimitero": "Catholic cemetery"
+ },
+ "said_in": {
+  "day": {
+   "villas": "\\bvillas\\b",
+   "palazzine": "\\bflats\\b"
+  },
+  "rank": {
+   "palazzine": "\\bflats\\b"
+  },
+  "curve": {
+   "airmen": "officers’ quarters at Lepida"
+  }
+ },
+ "pictured": {
+  "market": "Market photographs",
+  "cinema": "\\bcinema (?:entrance|facade|curve|quay)|\\bcinema harbour|auditorium",
+  "hotel": "\\bhotel\\b|Albergo Roma",
+  "school": "\\bschool\\b",
+  "townhall": "civic corner",
+  "church": "\\bchurch\\b",
+  "barracks": "Caserma Marinai",
+  "hospital": "health centre|entrance pines",
+  "querini": "\\bshops\\b"
+ }
+}

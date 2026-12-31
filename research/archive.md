@@ -1,5 +1,11 @@
 # Shared archive handover · 31 December 2026
 
+## One source, two records · 31 December
+
+The two records with identical files in the receipt check below are X0148 and E0043, the KoiSPE history. The two AIAL pairs are X0139 with E0011 and X0140 with E0039. Their file digests differ, but each pair describes one article at the same canonical address. The three Codex records now point to Antigravity’s held records. The original files and all receipts remain in place.
+
+A fourth pair came up when we included links without a file. E0005 points to the Greek municipal history held as X0229. Antigravity keeps E0005. Count that source only once while its catalogue link is pending. See LIB31-01 and 02 in [the search log](searches.csv).
+
 ## Receipt check · 31 December
 
 Compared the 238 Codex receipts and all 100 entries in the six source-check registers with local originals and the private archive, by SHA-256 and size. All match. The registers reuse 25 Codex IDs. Of the other 75 originals, 63 are in the Codex cross-check folder and 12 in the Builder collection. The 313 identifiers represent 312 distinct file digests. These numbers cover this handover only. A matching file tells us the copy survived, not whether a claim in it is true.

@@ -13,6 +13,11 @@ pages = {p.relative_to(out).as_posix(): p.read_text(encoding="utf-8") for p in o
 ids = {k: set(re.findall(r'\bid="([^"]+)"', v)) for k, v in pages.items()}
 
 
+MAPDATA = json.loads((out / "data/map-data.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip(";\n"))
+KEYS = "|".join([p["key"] for p in MAPDATA["places"]] + [r for p in MAPDATA["places"] for r in p["model"]] + list(MAPDATA["notes"]))
+MAP = rf"(3d|leros)(-({KEYS}))?|(1912|193\d|1940|End-of-1943|21-April-1938|October-1938|Today)(-({KEYS}))?"
+
+
 def words(t):
     t = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", t, flags=re.S)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
@@ -32,7 +37,10 @@ for name, text in pages.items():
         to = (here / path.split("?")[0]).resolve() if path else out.resolve() / name
         if not to.exists():
             bad.append(f"{name}: nothing at {a}")
-        elif at and to.suffix == ".html" and to.name != "map.html" and at not in ids[to.relative_to(out.resolve()).as_posix()]:
+        elif at and path and to.name == "map.html":
+            if not re.fullmatch(MAP, at):
+                bad.append(f"{name}: the map has no place {at}")
+        elif at and to.suffix == ".html" and at not in ids[to.relative_to(out.resolve()).as_posix()]:
             bad.append(f"{name}: no #{at} in {to.name}")
     for img in re.findall(r"<img\b[^>]*>", plain):
         if "alt=" not in img:
@@ -41,7 +49,7 @@ for name, text in pages.items():
             bad.append(f"{name}: {img[:90]}")
     if name.count("/") == 0 or "/" in name:
         menu = re.findall(r'<nav id="menu"[^>]*>(.*?)</nav>', text)
-        if len(menu) != 1 or words(menu[0]) != "Buildings Map Story Films Leros Archive":
+        if len(menu) != 1 or words(menu[0]) != "Story Buildings Map Visit Films Archive":
             bad.append(f"{name}: another menu")
     if text.count("<h1") != 1:
         bad.append(f"{name}: {text.count('<h1')} main titles")
@@ -86,6 +94,18 @@ for name, text in pages.items():
     for m in re.findall(r"\b(eight|nine|ten) chapters", words(text)):
         if m != "nine":
             bad.append(f"{name}: {m} chapters")
+
+# One record for each of the 32 places: a page, a card, a line on the map, and a large picture behind every small one.
+if len(MAPDATA["places"]) != 32 or pages["buildings.html"].count("<li data-by=") != 32:
+    bad.append("not 32 places")
+for p in MAPDATA["places"]:
+    for f in (p["url"], p["pic"]):
+        if not (out / f).exists():
+            bad.append(f"the map: nothing at {f}")
+for name, text in pages.items():
+    for b in re.findall(r'data-big="([^"]+)-800\.jpg"', text):
+        if ((out / name).parent / f"{b}-1600.jpg").exists():
+            bad.append(f"{name}: opens the small picture of {b}")
 
 print("\n".join(bad[:60]) or f"ALL RIGHT: {len(pages)} pages")
 print(len(bad), "faults")
