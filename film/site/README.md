@@ -61,3 +61,7 @@ Building texts are in `places.json`. After editing it, copy the whole file into 
 ## Licences
 
 The typeface in `fonts/` is Baskervville, under the SIL Open Font License (`fonts/OFL.txt`). Map data is from OpenStreetMap contributors (ODbL) and Microsoft building footprints (CDLA Permissive 2.0). Both are credited on the page and need to stay there.
+
+## The map, the library and the list of everything
+
+`town.html`, `library.html` and `everything.html` read three files in `data/` that `python film/site/grow.py` writes from the project's records. Change `data/when.csv`, `data/pictures.csv`, `data/rooms.csv`, the bibliography or the catalogue, then run it again.

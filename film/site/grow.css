@@ -16,22 +16,23 @@ html{background:var(--paper)}
 .dates button:hover{color:var(--ink)}
 .dates button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
 .town{overflow:clip;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
-.town .chart{position:sticky;top:0;height:min(100svh,860px);background:var(--m-water);overflow:hidden}
-.town .chart svg{width:100%;height:100%}
+.town .chart{margin:0;position:sticky;top:0;align-self:start}
+.town .chart svg{display:block;width:100%;height:auto;max-height:calc(100svh - 96px);aspect-ratio:900/650;background:var(--m-water)}
 .b{fill:#6f6a5c;stroke:#f6f3eb;stroke-width:.6;cursor:pointer;transition:fill .25s,opacity .25s}
 .b.new{fill:var(--red)}
 .b.open{fill:#a39c89}
 .b.gone{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:3 2}
-.b.not{opacity:0;pointer-events:none}
+.b.rising{fill:#a3392b33;stroke:var(--red);stroke-width:1}
+.b.under{fill:none;stroke:#6f6a5c;stroke-width:1;stroke-dasharray:1 2}
 .b:hover,.b:focus-visible{fill:#dd874b;outline:0}
 .b.on{stroke:var(--ink);stroke-width:2}
 .kerb{fill:none;stroke:#b8b1a0;stroke-width:.7}
 .wall{fill:none;stroke:#7d7868;stroke-width:1.4}
 .bay{font:italic 400 17px var(--serif);fill:#6f7f7c}
-.chart .key{position:absolute;left:14px;bottom:12px;display:grid;gap:3px;background:#f6f3ebe6;padding:10px 14px;font-size:13px;line-height:1.45}
+.town .chart .key{margin:0;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px var(--g);font-size:14px;line-height:1.5;border-bottom:1px solid var(--line)}
 .key i{display:inline-block;width:14px;height:10px;margin-right:9px;background:#6f6a5c}
-.key .k-new{background:var(--red)}.key .k-open{background:#a39c89}.key .k-gone{background:none;border:1px dashed var(--red)}
-.key label{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:28px}
+.key .k-new{background:var(--red)}.key .k-open{background:#a39c89}.key .k-gone{background:none;border:1px dashed var(--red)}.key .k-rising{background:#a3392b33;border:1px solid var(--red)}.key .k-under{background:none;border:1px dotted #6f6a5c}
+.key label{display:flex;align-items:center;gap:8px;min-height:32px}
 .leaf{padding:clamp(24px,2.6vw,46px) var(--g) 80px clamp(22px,2.6vw,46px);min-width:0}
 .leaf h2{font-size:clamp(32px,3vw,52px);line-height:1.05;letter-spacing:-.02em}
 .leaf h2+p{font-size:16px;color:var(--muted);margin-top:6px}
@@ -70,19 +71,19 @@ html{background:var(--paper)}
 .works time{font:400 19px/1.35 var(--serif);color:var(--red)}
 .more{margin:26px 0 0;border:1px solid var(--ink);padding:12px 22px}
 .more:hover{background:var(--ink);color:var(--paper)}
+#decade-label{display:none}
 @media(max-width:900px){
   .town{grid-template-columns:1fr}
   .town .chart{position:static;height:auto}
-  .town .chart svg{height:auto;aspect-ratio:900/650}
   .dates{overflow-x:auto}
   .dates ol{min-width:760px}
   .leaf{padding-left:var(--g)}
-  .chart .key{position:static;padding:12px var(--g)}
   .dates ol,.leaf{max-width:100vw}
   .leaf{overflow-wrap:anywhere}
   .works li{grid-template-columns:4em 1fr}
   .works li>:nth-child(n+3){grid-column:2}
-  .decades span{display:none}
+  .decades{display:none}
+  #decade-label{display:block}
 }
 
 /* Everything */

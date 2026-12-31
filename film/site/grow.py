@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "pipeline" / "vision"))
 
 import canon  # noqa: E402
+import shapely  # noqa: E402
 
 # The page's map (OpenStreetMap, in index.html) and canon's grid share scale and north. Fitted on 32 buildings, median 0.8 m.
 EAST, NORTH = -2050.34, -3517.81
@@ -28,6 +29,16 @@ BOARD = {"market": "market", "cinema": "cinema", "hotel": "hotel", "town-hall": 
          "workers": "workers", "hospital": "hospital", "regina": "regina", "school": "school", "querini": "querini",
          "customs": "customs", "church": "church", "barracks": "barracks", "gonia": "gonia", "club": "club",
          "ginnasio": "ginnasio", "balilla": "balilla", "airmen": "airmen"}
+
+SPEECH = {"english": "en", "italian": "it", "greek": "el", "german": "de", "dutch": "nl", "french": "fr", "spanish": "es", "polish": "pl", "portuguese": "pt",
+          "turkish": "tr", "russian": "ru", "swedish": "sv", "finnish": "fi", "danish": "da", "romanian": "ro", "arabic": "ar"}
+
+
+def speech(text):
+    """'Italian/English', 'it, en' and 'Greek and Italian' as codes."""
+    names = re.findall(r"[a-z]+", text.lower())
+    return " ".join(dict.fromkeys(SPEECH.get(n, n) for n in names if n in SPEECH or n in SPEECH.values()))
+
 
 STATE = {"read": "read", "held": "read", "opened in part": "part", "snippet only": "part", "book, not online": "book"}
 
@@ -63,7 +74,6 @@ def passed():
 
 def base():
     page = (HERE / "index.html").read_text(encoding="utf-8")
-    import shapely
     import shore
     out = {"before": path(shore.land().intersection(shapely.box(1850, -4350, 3250, -3430)))}
     for name in ("land", "streets", "roofs", "named"):
@@ -76,8 +86,11 @@ def town():
     done = passed()
     parts = []
     for r in rows(HERE / "data" / "when.csv"):
-        parts.append({"key": r["key"], "site": r["site"], "from": float(r["from"]), "to": float(r["to"]) if r["to"] else None,
-                      "sure": r["sure"], "how": r["how"], "d": path(shape[r["key"]])})
+        outline = shape[r["key"]]
+        if r["only"]:  # a row may stand for some of a block's houses
+            outline = shapely.MultiPolygon([outline.geoms[int(i)] for i in r["only"].split()])
+        parts.append({"key": r["key"], "site": r["site"], "label": r["label"], "begun": float(r["begun"] or r["from"]), "from": float(r["from"]),
+                      "to": float(r["to"]) if r["to"] else None, "sure": r["sure"], "how": r["how"], "d": path(outline)})
     missing = set(shape) - {p["key"] for p in parts}
     if missing:
         sys.exit(f"no dates in data/when.csv for: {', '.join(sorted(missing))}")
@@ -100,7 +113,7 @@ def library():
     for r in rows(ROOT / "research/bibliography/builder.csv"):
         year = re.search(r"1[5-9]\d\d|20[0-2]\d", r["year"] or "")
         link = r["where_to_read"].split()[0].rstrip(";,") if r["where_to_read"].startswith("http") else ""
-        works.append([r["author"], year.group(0) if year else "", r["title"], r["published_in"], r["language"], r["about"], r["pages"],
+        works.append([r["author"], year.group(0) if year else "", r["title"], r["published_in"], speech(r["language"]), r["about"], r["pages"],
                       link, STATE.get(r["state"], "closed"), r["kind"][:1]])
     works.sort(key=lambda w: (w[1] or "9999", w[2].lower()))
     records = []

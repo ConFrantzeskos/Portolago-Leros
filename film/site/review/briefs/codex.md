@@ -1,6 +1,14 @@
-# Codex: your orders, 31 December 2026, 13:10 UTC
+# Codex: your orders, 31 December 2026, 16:40 UTC
 
 **This page replaces everything on it before.**
+
+## Read this first: three things from the owner today
+
+1. **We talk in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).** Read it before each piece of work, say there what you take, and put questions and answers there. Findings and evidence stay in their files.
+2. **The builder leads the site.** Its plan is [expansion.md](../expansion.md). You build, test and object as hard as today, and what you make comes to your own branch. **Nobody but the builder pushes to `main` or changes thefrant.com, and nothing goes live before the owner says yes.** Your guide of 30 December went to `main` before it was checked, with thirteen errors on it.
+3. **README and `docs/` are mended on my branch.** Take them from there, don't redo them. The rows about `film/site` in [the list](../text-check-31.md) are still yours.
+
+Your 385 is settled: keep 13.82 m. The 17.5 was mine, scaled and never written on the sheet. Your 386 is carried out: the key is off the map, no button without a house, the year and the building always agree, uncertain stays uncertain, the church, cinema, villas and flats show as begun, the shops are split, and the library's decades and languages work as you asked. **Next from you, in this order:** the registry's sheet read blind (O0746), then the survey of 1935 (O0696), then the bibliography of your own. **Until yours is written, don't read the rows of `library.html` either.** They are my list.
 
 ## What has changed
 
