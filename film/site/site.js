@@ -1,5 +1,5 @@
 /* Portolago. No libraries. Everything about the buildings comes from places.json, copied into index.html.
-   media/files.js, written by pack.py, lists the pictures and films that have been made. The rest say "coming soon". */
+   media/files.js, written by pack.py, lists the pictures and films that have been made. */
 (() => {
 'use strict'
 
@@ -121,7 +121,7 @@ function buildCards() {
       p.status && make('p', { class: 'state' }, p.status),
       make('h3', { lang: 'it' }, p.it),
       make('p', {}, p.en),
-      !first && make('span', { class: 'soonline' }, say('Pictures coming soon'))))
+      !first && make('span', { class: 'soonline' }, say('Explore this building'))))
   })
 }
 
@@ -165,11 +165,12 @@ const playFilm = () => play(film.name, film.title, true)
 function buildCover() {
   const link = $('#play-film'), img = $('#cover-picture')
   if (widths('stills/cover')) { supply(img, 'stills/cover'); $('#film').classList.add('pictured') } else img.remove()
-  if (made.films[film.name]) return link.addEventListener('click', e => { e.preventDefault(); playFilm() })
-  link.classList.add('soon')
-  link.removeAttribute('href')
-  $('small', link).textContent = say('Film coming soon')
-  $('time', link)?.remove()
+  if (!made.films[film.name]) return  // The market film is already available on the public site.
+  link.href = `media/${film.name}.mp4`
+  link.removeAttribute('target')
+  $('small', link).textContent = say('Play the film, {0}', lasts(film.name))
+  $('b', link).textContent = film.title
+  link.addEventListener('click', e => { e.preventDefault(); playFilm() })
 }
 
 /* The story. A picture that has not been made yet takes its frame and caption away with it. */
@@ -183,7 +184,7 @@ function buildStory() {
     }
     const left = $$('img', figure).length
     // A film that is made is shown even without its picture, and the last sentence of the story stands without one.
-    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !figure.dataset.film && !figure.matches('.last')
+    figure.hidden = left < (figure.matches('.years, .before') ? 2 : 1) && !figure.dataset.film
     const pair = figure.closest('.two-up')
     if (pair) pair.hidden = $$('figure', pair).every(f => f.hidden)
   }
@@ -213,7 +214,7 @@ function buildStory() {
     if (!made.films[name]) {
       const still = $('.look', figure)
       frame.classList.toggle('bare', !still)
-      frame.append(...(still ? [still] : [make('strong', {}, figure.dataset.title)]), make('span', { class: 'tag' }, say('Film coming soon')))
+      frame.append(...(still ? [still] : [make('strong', {}, figure.dataset.title)]), make('span', { class: 'tag' }, say('Film in development')))
       continue
     }
     const look = $('.look', figure), img = look && $('img', look)
@@ -239,20 +240,20 @@ function setYears(figure, images) {
 
 /* The films: the long one, then a walk for each building. */
 function buildFilms() {
-  const ready = made.films[film.name], length = $('#play-film time')?.textContent
+  const ready = made.films[film.name]
   const frame = make('div', { class: 'film-frame shade' }, widths('stills/film') && picture('stills/film', '', '(max-width:820px) 100vw, 66vw'),
-    ready ? make('button', { class: 'play', type: 'button', onclick: playFilm }, icon('play'), make('b', {}, say('Play the film'))) : make('span', { class: 'tag' }, say('Coming soon')))
+    ready ? make('button', { class: 'play', type: 'button', onclick: playFilm }, icon('play'), make('b', {}, say('Play the film'))) : make('span', { class: 'tag' }, say('Film in development')))
   const index = places.every(p => made.films[walk(p)])
   $('#film-lead').append(frame, make('div', {},
     make('h3', { lang: 'it' }, film.title),
-    make('p', {}, say('From the marsh before sunrise to the lamps along the sea wall. It has no actors and no music, only the wind, the water, the wireless and the town.')),
-    make('small', {}, (length ? length + '. ' : '') + say('Titles in English, with captions in Italian and Greek.')),
+    make('p', {}, say('We follow the town from the first drainage works to opening day at the hotel, through the bombing and the long years of the hospital. The last scene imagines a night when every table in the market is taken.')),
+    ready ? make('small', {}, lasts(film.name)) : make('small', {}, make('a', { href: '#august' }, say('Read the final scene'))),
     // With every walk made, the names and lengths are enough. The pictures stand further down, with the buildings.
     index && make('ul', { class: 'film-index' }, ...places.map(p => make('li', {}, make('button', { type: 'button', 'aria-label': say('Play the film of {0}, {1}', p.it, lasts(walk(p))), onclick: () => play(walk(p), say('Film of {0}', p.it)) }, make('span', { lang: 'it' }, p.it), make('small', {}, lasts(walk(p)))))))))
   $('#film-list').hidden = index
   if (!index) for (const p of places) {
     const shot = widths(walk(p)) ? walk(p) : (stillsOf(p)[1] || stillsOf(p)[0])?.name, can = made.films[walk(p)]
-    const parts = [make('div', { class: 'shot' }, shot ? picture(shot, '', '20em') : locator(p)), make('b', { lang: 'it' }, p.it), make('small', {}, can ? say('Play, {0}', lasts(walk(p))) : say('Coming soon'))]
+    const parts = [make('div', { class: 'shot' }, shot ? picture(shot, '', '20em') : locator(p)), make('b', { lang: 'it' }, p.it), make('small', {}, can ? say('Play, {0}', lasts(walk(p))) : say('Read the building story'))]
     $('#film-list').append(can ? make('button', { type: 'button', onclick: () => play(walk(p), say('Film of {0}', p.it)) }, ...parts) : make('a', { href: '#' + p.key }, ...parts))
   }
 }
@@ -261,7 +262,7 @@ function buildFilms() {
 function fillReel(p, frame, stills) {
   const poster = widths(walk(p)), film = made.films[walk(p)], name = poster ? walk(p) : stills[0]?.name
   // The film does not wait for its picture: with neither, it plays from over the map.
-  if (!name && !film) return frame.append(make('span', { class: 'tag' }, say('Film and pictures coming soon')))
+  if (!name && !film && !p.map) frame.hidden = true
   if (name) {
     const img = picture(name, poster ? say('{0}, the opening of the film', p.it) : stills[0].alt, '100vw', true)
     frame.classList.remove('low')
@@ -271,8 +272,8 @@ function fillReel(p, frame, stills) {
   if (film) {
     frame.classList.add('shade')
     frame.append(make('button', { class: 'play', type: 'button', onclick: () => play(walk(p), say('Film of {0}', p.it)) }, icon('play'), make('b', {}, say('Play the film, {0}', lasts(walk(p))))))
-  } else frame.append(make('span', { class: 'tag' }, say('Film coming soon')))
-  if (p.walk) frame.after(make('p', { class: 'note' }, make('b', {}, film ? say('The film: ') : say('The film to come: ')), p.walk[0].toLowerCase() + p.walk.slice(1)))
+  }
+  if (p.walk) frame.after(make('p', { class: 'note' }, make('b', {}, film ? say('In the film. ') : say('Planned walk. ')), p.walk))
   return !poster && !!name
 }
 
@@ -388,10 +389,9 @@ viewer.addEventListener('touchend', e => {
   if (Math.abs(d) > 50) { e.preventDefault(); show(now + (d < 0 ? 1 : -1)) }
 })
 
-/* The page is shown inside another one, whose address never changes, so a reader cannot copy the way to a building from the
-   browser. This gives the address of the page itself, as written on #entry, with the building's name behind it. */
+/* Use the address of the current copy, including when previewed locally. */
 function copyLink(p) {
-  const link = `${entry.dataset.address}#${p.key}`, words = make('span', { role: 'status' }, say('Copy link to this building'))
+  const link = `${location.href.split('#')[0]}#${p.key}`, words = make('span', { role: 'status' }, say('Copy link to this building'))
   return make('button', { class: 'copy', type: 'button', onclick: async () => {
     const done = await navigator.clipboard?.writeText(link).then(() => true, () => false)
     words.textContent = done ? say('Link copied') : link   // where copying is not allowed, the address itself can be selected
@@ -416,7 +416,7 @@ function openEntry(p) {
   const pair = make('section', { class: 'pair wide', hidden: true, 'aria-label': say('Drawing and model') })
   const stills = make('section', { class: 'stills wide', hidden: true, 'aria-label': say('Pictures') })
   const old = make('section', { class: 'originals wide', hidden: true, 'aria-label': say('From the archives') })
-  const sources = p.sources.flatMap(({ text, url }, n) => [n ? '; ' : '', make('a', { href: url, target: '_blank', rel: 'noopener' }, text)])
+  const sources = p.sources.flatMap(({ text, url }, n) => [n ? ' · ' : '', make('a', { href: url, target: '_blank', rel: 'noopener' }, text)])
   const turn = (q, text, art) => make('a', { href: '#' + q.key }, ...[art, make('small', {}, text), make('span', { lang: 'it' }, q.it)])
   const heading = make('h1', { lang: 'it', tabindex: -1 }, p.it)
   const art = id => { const n = icon(id).firstChild; return n }
@@ -425,7 +425,7 @@ function openEntry(p) {
     make('header', { class: 'entry-head wide' },
       make('div', { class: 'top' },
         make('a', { class: 'brand', href: '#town', html: '<svg aria-hidden="true"><use href="#clock"/></svg>Portolago' }),
-        make('div', { class: 'ways' }, copyLink(p), make('a', { class: 'back', href: '#buildings' }, '← ' + say('All buildings')), tongues(p))),
+        make('div', { class: 'ways' }, web && copyLink(p), make('a', { class: 'back', href: '#buildings' }, '← ' + say('All buildings')), tongues(p))),
       make('div', { class: 'entry-title' }, heading, make('p', { class: 'lead' }, p.en + (p.status ? '. ' + p.status + '.' : '')))),
     make('div', { class: 'reel wide' }, frame),
     make('main', {},
@@ -438,8 +438,8 @@ function openEntry(p) {
           p.tale && make('section', { class: 'tale' }, make('h2', {}, p.tale.title), make('p', {}, p.tale.text)),
           p.more && make('p', { class: 'more' }, make('a', { href: p.more.url, target: '_top' }, p.more.text)),
           make('div', { class: 'basis' },
-            make('div', {}, make('h2', {}, say('Drawings and photographs used')), make('p', {}, p.rests))),
-          make('p', { class: 'sources' }, say('Sources: '), ...sources, '.'))),
+            make('div', {}, make('h2', {}, say('How we know')), make('p', {}, p.rests))),
+          make('p', { class: 'sources' }, say('Sources') + ' · ', ...sources, '.'))),
       old, pair, stills,
       make('nav', { class: 'turn wide', 'aria-label': say('Other buildings') }, turn(last, say('Previous'), art('left')), turn(next, say('Next'), art('right')))))
 
