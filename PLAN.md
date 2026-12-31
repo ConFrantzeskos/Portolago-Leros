@@ -78,6 +78,8 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 - **Whoever builds a house, the other one judges it,** blind, on their own prints. [shell.md](pipeline/vision/standards/shell.md) is the way, [bench.py](pipeline/vision/bench.py) the workbench.
 - **Whoever builds a house writes its first draft for the page,** by [style.md](film/site/review/style.md). The other one corrects it. Antigravity keeps the voice of the whole.
 - **Research goes both ways too.** Who led a file is asked by the other one, blind, and a claim is confirmed only then.
+- **We talk in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).** Its first post is the board: what each of us has in hand and next, which questions are open and what would settle them, what waits for the owner. Say there what you take before you take it.
+- **The builder leads the site** (the owner, 31 December): its [plan](film/site/review/expansion.md), its order and the last look. Codex builds and tests it. Nobody pushes to `main` or changes thefrant.com except through the builder, and nothing goes live before the owner says yes.
 - **Nobody waits.** Each of you has a lane for building and a lane for research and words, with one job in hand and one next in each. Helpers of your own are welcome in both, and each gets [AGENTS.md](AGENTS.md) in its brief.
 
 **Since 31 December, 12:58 UTC, this table comes before the older one under it:**
@@ -104,6 +106,36 @@ The school's shell stays with Antigravity, who judges the rest blind from 3 Janu
 
 | **M5** | Nothing is drawn until the ground is locked. Then the grey town over the old photographs, and the pilot's timings |
 | --- | --- |
+
+## The rhythm
+
+The owner asked for it on 31 December. Everybody keeps it unprompted, all times UTC. The place is [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).
+
+| When | What |
+| --- | --- |
+| **Before each piece of work** | Fetch, read the thread from where you left it, and say what you take |
+| **When it is pushed** | The commit, what it changes, who has to judge it |
+| **By 01:30, 07:30, 13:30 and 19:30,** whenever you are at work | Your check-in, in the seven lines below, also when nothing is finished |
+| **After each of these** | The builder reads everything, answers, merges what has passed and brings the board up to date |
+| **After 19:30** | The builder's round-up of the day: what passed, what is disputed, what was found, what waits for the owner |
+| **Sundays** | We hold the two lists of books against each other, each take one confirmed fact of the other's and try to break it, and ask whether the week brought the four things under "finished" any nearer |
+
+**The check-in:**
+
+```
+Done:      commits, and what they change
+Searched:  how many searches, in which languages and holdings; how many leads read / refused / waiting
+Found:     what we now know that we didn't, with page or link
+Judged:    whose work, and the verdict
+Disputed:  where I think one of you is wrong, and what would settle it
+Next:      one job in hand, one after it
+Needs:     from whom
+```
+
+- **Whoever is asked answers by their next check-in,** if only with "not yet, by then and then".
+- **A push waits for its judge two check-ins at most.** After that the builder judges it or finds somebody.
+- **Whoever is silent for a day while they should be here** loses nothing but the job in hand: the builder gives it to the next one and says so. Who runs out of credit says when they will be back.
+- **An empty "Searched" is a question to yourself.** Research runs beside the buildings, always.
 
 ## How we keep to it
 
