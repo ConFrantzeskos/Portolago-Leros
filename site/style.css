@@ -90,7 +90,7 @@ a.mark:hover{text-decoration:underline}
 .wall>*{grid-column:span 2;--turn:clamp(34px,3.4vw,64px)}
 .wall>.half{grid-column:span 3}
 .wall>.most{grid-column:span 4}
-.wall .model figcaption .mark{display:none}
+.wall:not(.row) figcaption .mark{display:none}
 .first-mark{margin:-10px 0 20px!important}
 .first-mark a{text-decoration:none}
 .block>h2>a{text-decoration:none}

@@ -102,7 +102,7 @@ Facts: F14 F77
 The hotel's arcade, walked through, into the light and out of it.  
 Hour: 9:24. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 1:20 to 1:28: *The hotel was due to open on 21 April 1938, the anniversary of Rome’s founding. It had nineteen rooms and a billiard room.*\
+Caption, 1:20 to 1:28: *The hotel opened on 21 April 1938, the anniversary of Rome’s founding. It had nineteen rooms and a billiard room.*\
 Facts: F26
 
 ### 09 · 1:29 · 7 s

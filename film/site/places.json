@@ -100,7 +100,7 @@
       ],
       "tale": {
         "title": "The speech next door",
-        "text": "The adjoining hotel was due to open on 21 April 1938. When the cinema opened in October, Governor Cesare Maria De Vecchi gave his speech from the balcony of the hotel."
+        "text": "The adjoining hotel opened on 21 April 1938. When the cinema opened in October, Governor Cesare Maria De Vecchi gave his speech from the balcony of the hotel."
       },
       "walk": "Climb the curved front steps, cross the foyer and look back from the auditorium.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=17#model"}
@@ -112,15 +112,16 @@
       "it": "Albergo Roma",
       "en": "Hotel Roma",
       "architect": "Attributed to Armando Bernabiti",
-      "dates": "Designed in 1935–37, due to open on 21 April 1938",
+      "dates": "Designed in 1935–37, opened on 21 April 1938",
       "today": "Local newspapers reported in July 2026 that the Greek Ministry of Culture had handed the restored Hotel Leros to the municipality.",
       "text": [
         "A visitor arriving by sea could find the Albergo Roma before the ship berthed. It stands between the quay and the market, with the cinema at the end of the block. The balcony above the entrance looks on to the square.",
         "The hotel could sleep twenty-nine guests in nineteen rooms. It had six bathrooms. There was a bar, a billiard room and a room where guests could sit down to read or write. Look at the pencil plan of the rooms in the tower. Even up there the walls turn with the street."
       ],
-      "rests": "The plans show how the hotel and cinema shared the block. A period photograph gives the entrance and balconies. We have less evidence for the furnishings in the guest rooms.",
+      "rests": "Martinoli and Perotti give the date of the hotel’s official opening. We don’t know when the first guest checked in. The plans show how the hotel and cinema shared the block. A period photograph gives the entrance and balconies. We have less evidence for the furnishings in the guest rooms.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 226–227", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=252"},
+        {"text": "Dimokratiki, Rhodes, 12 February 2025", "url": "https://www.dimokratiki.gr/12-02-2025/stin-teliki-fasi-apokatastasis-to-xenodochio-leros-sto-lakki/"},
         {"text": "Martinoli and Perotti 1999, p. 251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=277"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
         {"text": "Municipality of Leros (lerosisland.gr), Albergo Roma listing", "url": "https://lerosisland.gr/listings/%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CE%BC%CE%B1-%CE%BE%CE%B5%CE%BD%CE%BF%CE%B4%CE%BF%CF%87%CE%B5%CE%AF%CE%BF-albergo-roma-%CE%BA%CE%B9%CE%BD%CE%B7%CE%BC%CE%B1%CF%84%CE%BF%CE%B8/"},
@@ -218,11 +219,11 @@
       "it": "Municipio e Casa del Fascio",
       "en": "Town hall and Fascist party offices",
       "architect": "Attributed to Armando Bernabiti",
-      "dates": "Built in 1935–38, due to open on 21 April 1938",
+      "dates": "Built in 1935–38, opened in April 1938",
       "today": "The round corner and part of the arcade survive. Bombing in 1943 destroyed the wing that ran towards the sea.",
       "text": [
         "Look for the round window on the square. It marks the turn between two public faces of a single building. A second wing once ran towards the water, its arcade facing the square.",
-        "The ground plan reads almost like a directory. Post and telegraph office, pharmacy, clinic, laboratory. The local Fascist Party had its headquarters here too. You’ll find it called both Casa del Fascio and Casa Littoria. The newspaper announced the opening of the complex for the same day as the hotel."
+        "The ground plan reads almost like a directory. Post and telegraph office, pharmacy, clinic, laboratory. The local Fascist Party had its headquarters here too. You’ll find it called both Casa del Fascio and Casa Littoria. Martinoli and Perotti place the opening of the complex during the celebrations marking the founding of Rome in 1938."
       ],
       "rests": "Four drawings, a postcard and two early views give the main volumes. The depth of the lost wing and spacing of the arches in the island model are estimates.",
       "sources": [
