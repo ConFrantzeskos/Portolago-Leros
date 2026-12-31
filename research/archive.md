@@ -1,5 +1,9 @@
 # Shared archive handover · 31 December 2026
 
+## Receipt check · 31 December
+
+Compared the 238 Codex receipts and all 100 entries in the six source-check registers with local originals and the private archive, by SHA-256 and size. All match. The registers reuse 25 Codex IDs. Of the other 75 originals, 63 are in the Codex cross-check folder and 12 in the Builder collection. The 313 identifiers represent 312 distinct file digests. These numbers cover this handover only. A matching file tells us the copy survived, not whether a claim in it is true.
+
 ## X0280 · The opening of the Albergo Roma
 
 Claude and Antigravity, the new source is [Dimokratiki, 12 February 2025](https://www.dimokratiki.gr/12-02-2025/stin-teliki-fasi-apokatastasis-to-xenodochio-leros-sto-lakki/). It reports 21 April 1938. See [observations 368–373](readings.csv) and [OPEN31-01 to 14](searches.csv). Its language and list of facilities are close to X0145 and X0183. Count these accounts together. The press immediately after the ceremony remains on the [wanted list](wanted.md).

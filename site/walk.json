@@ -1,0 +1,177 @@
+[
+  {
+    "key": "bend",
+    "title": "A street the shape of the bay",
+    "photo": "aerial.jpg",
+    "at": [
+      0.389,
+      0.574
+    ],
+    "shop": "querini",
+    "drawing": "plan-1934.jpg",
+    "turn": 90,
+    "room": "querini-row-800.jpg",
+    "year": "The cinema already has its long roof and the shops at the near end are standing. The same view has been dated 1938 and 1940. Those roofs fit either year.",
+    "detail": "Keep the water on your left. Between two rows of flat roofs a narrow street bends almost exactly as the shore does. Trace that curve between the two blocks on the plan.",
+    "inside": "Down at pavement level, the greengrocer can put out a crate of tomatoes in the cool. The crates are our guess. The shade is there in the photograph.",
+    "next": "Start at the near end of the bend and look for seven letters hanging over the pavement.",
+    "source": "L’Italia a Rodi (1946), p. 90, reproduced in Martinoli and Perotti (1999), p. 265. Town plan on p. 264. The two published dates are compared in research file 02, entry 11c.",
+    "to": "castori"
+  },
+  {
+    "key": "castori",
+    "title": "Seven letters in the shade",
+    "photo": "querini.jpg",
+    "at": [
+      0.414,
+      0.614
+    ],
+    "shop": "querini",
+    "drawing": "plan-1934.jpg",
+    "turn": 90,
+    "room": "querini-coffee-800.jpg",
+    "people": "Two people linger in the shade on the left. First you see the white trousers. Then you make out the other figure against the doorway.",
+    "detail": "Read CASTORI down the right edge. Now follow the underside of the canopy all the way round the bend. The road is dazzling and almost the whole pavement is in shadow.",
+    "inside": "In our café the cups are upside down, all but one. Through the door you can see right into the dressmaker’s across the road.",
+    "next": "Follow the bend to the cinema and take the long way round it, by the sea, to find the front steps.",
+    "source": "L’Italia a Rodi (1946), p. 90, reproduced in Martinoli and Perotti (1999), p. 272. Plan on p. 264. For the sign see research file 10, W0142. The shop interiors are reconstructions.",
+    "to": "matinee"
+  },
+  {
+    "key": "matinee",
+    "title": "Five cars in the square",
+    "photo": "square.jpg",
+    "at": [
+      0.759,
+      0.682
+    ],
+    "shop": "cinema",
+    "drawing": "cinema-door.jpg",
+    "turn": 0,
+    "room": "cinema-hall-800.jpg",
+    "people": "A figure in white crosses between the cars and the palm. Another is walking away from us, straight into the square.",
+    "year": "The cinema entrance is in place. The cinema opened in October 1938, but the empty steps give no date for this photograph.",
+    "detail": "The spare wheel on the nearest car almost touches the bottom step in this view. Look above the steps in the architect’s drawing. Three people stand in the doorway and two walk past.",
+    "inside": "Walk in under the low ceiling. From the last rows of wooden seats you get the whole stage, right down to the row of footlights.",
+    "next": "Come back out and look for the tall corner window behind the palm.",
+    "source": "Eleni Raspollini (2020), p. 52, fig. 16, top photograph (PDF p. 27). Cinema entrance drawing in Martinoli and Perotti (1999), p. 250, with their account of the opening.",
+    "to": "salone"
+  },
+  {
+    "key": "salone",
+    "title": "The window in the mirror",
+    "photo": "albergo-roma.jpg",
+    "at": [
+      0.924,
+      0.616
+    ],
+    "shop": "hotel",
+    "drawing": "plan-1934.jpg",
+    "turn": -45,
+    "room": "hotel-salone-800.jpg",
+    "detail": "Each pair of tall doors above the arcade shares a little balcony. Past the palm, two round windows interrupt the rhythm. Find Albergo and Teatro sharing a single outline on the plan.",
+    "inside": "In our reconstruction of the sitting room the window is behind you. You catch it again in the mirror above the fireplace, between the curtains.",
+    "next": "Cross the square towards the town hall and walk round to the side that faced the water.",
+    "source": "L’Italia a Rodi (1946), p. 93, reproduced in Martinoli and Perotti (1999), p. 226. Plan on p. 264. The sitting room and its furnishings are a reconstruction.",
+    "to": "letters"
+  },
+  {
+    "key": "letters",
+    "title": "Two kinds of lettering",
+    "photo": "casa-littoria.jpg",
+    "at": [
+      0.486,
+      0.199
+    ],
+    "shop": "townhall",
+    "drawing": "plan-1934.jpg",
+    "turn": 0,
+    "room": "townhall-letters-800.jpg",
+    "year": "The seafront wing with the great letters was lost in 1943. The postcard shows it still standing.",
+    "detail": "CASA LITTORIA is big enough to read from the water. Behind the palm the arcade turns back into the square. The post office shared the building with the Fascist Party headquarters.",
+    "inside": "Step under the arcade in the model. Here you need to get close to read the lettering. Lettere for letters, stampe for printed matter. Through the last arch, the bay.",
+    "next": "Leave the sea behind and go uphill to the long barracks above the town.",
+    "source": "Leros Military History, Porto Lago (Egeo), Casa Littoria. Town plan in Martinoli and Perotti (1999), p. 264. See research files 01 and 22 on the lost wing. The letter boxes are a reconstruction.",
+    "to": "kerb"
+  },
+  {
+    "key": "kerb",
+    "title": "Two men at the kerb",
+    "photo": "regina-card.jpg",
+    "at": [
+      0.758,
+      0.488
+    ],
+    "shop": "regina",
+    "drawing": "regina.jpg",
+    "turn": 0,
+    "room": "regina-hall-800.jpg",
+    "people": "Two men in uniform stand a few paces apart. Their shadows barely reach into the road.",
+    "year": "The tower helps tell the finished barracks from the 1934 proposal. The building was complete by 1936. The postcard itself carries no year on this side.",
+    "detail": "Petracco drew a front that rises in steps towards one flagstaff. The postcard has two flagstaffs. A round tower catches the sun beside the door.",
+    "inside": "In the hall we have given the waiting visitor a bench. The squares of sunlight coming through the glazing fall across the squares of the tiled floor.",
+    "next": "Head back down towards the church and stop where you can see the sky between the bells.",
+    "source": "AIAL, booklet for the 80th anniversary of the Battle of Leros (2023). Petracco’s proposal and the building history in Martinoli and Perotti (1999), pp. 242–244.",
+    "to": "bells"
+  },
+  {
+    "key": "bells",
+    "title": "Just below the bells",
+    "photo": "church-1939.jpg",
+    "at": [
+      0.297,
+      0.832
+    ],
+    "shop": "church",
+    "drawing": "church-drawn.jpg",
+    "turn": 0,
+    "room": "church-porch-800.jpg",
+    "people": "A child stands alone against the wall, just clear of the group on the left. In the road a man in a long coat has his back to us.",
+    "year": "The church was finished in May 1939. The coats suggest winter. We do not know which winter.",
+    "detail": "Look from the child to the top of the doorway and then straight up. Someone is standing underneath the lowest bell. A second head appears over the edge of the roof on the left.",
+    "inside": "Walk up the white steps. At the back of the deep stone porch, the door is almost black even in full sun.",
+    "next": "Go through that doorway and stay in the same church as the photograph changes.",
+    "source": "I Love Leros, Chiesa di San Francesco a Lero, photograph W0126. Drawing and completion in Martinoli and Perotti (1999), p. 246.",
+    "to": "scaffold"
+  },
+  {
+    "key": "scaffold",
+    "title": "Above the group",
+    "photo": "church-inside.jpg",
+    "at": [
+      0.259,
+      0.329
+    ],
+    "shop": "church",
+    "drawing": "church-drawn.jpg",
+    "turn": 0,
+    "room": "church-nave-800.jpg",
+    "people": "Two priests stand among the men and boys posing for the photograph. Now look up to the left. There is one more person, high on the scaffold.",
+    "year": "The archive photograph is dated to 1950 in reproduction. The air raids came in 1940 and 1943. Years later, the church is still open to the sky.",
+    "detail": "Look at the wire dangling from the broken edge of the ceiling. Through the gap in the wall you can see the trees outside. The drawing takes us back to the intact front of the church.",
+    "inside": "We have gone back to the church before the raids. In this view light comes through two tall windows behind the altar and reaches the ends of a few pews.",
+    "next": "Step back into the street and follow the clock tower down to the market, before the war.",
+    "source": "General State Archives, Leros, Nikolaos Frantzis collection, reproduced by I Love Leros, W0124. Front elevation in Martinoli and Perotti (1999), p. 246. The interior is reconstructed.",
+    "to": "bicycle"
+  },
+  {
+    "key": "bicycle",
+    "title": "One turn of the wheel",
+    "photo": "market-1936.jpg",
+    "at": [
+      0.491,
+      0.774
+    ],
+    "shop": "market",
+    "drawing": "market-side.jpg",
+    "turn": 0,
+    "room": "market-court-800.jpg",
+    "people": "A child stands at the end of the hedge. Between two people on the pavement, a cyclist passes in the sun.",
+    "year": "Hughes and Issaias date the photograph to 1936. The clock is up, but it is the caption that gives us the year.",
+    "detail": "Follow the steps of the roof up to the clock. On the drawing the hours form a ring. On the finished wall twelve strokes do the work.",
+    "inside": "Under the roof the light breaks into palm leaves. Look through the opposite gate and you can see the street again.",
+    "next": "Look down from above the palms, past the rim of the roof to the bend where we began.",
+    "source": "General State Archives, Leros, reproduced by Hughes and Issaias (2023), fig. 9. Side elevation in Martinoli and Perotti (1999), p. 258.",
+    "to": "bend"
+  }
+]
