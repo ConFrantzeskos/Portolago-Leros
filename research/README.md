@@ -16,7 +16,7 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 ## Working from a Question & Mission Dossiers
 
 - **Overview & method:** [first review of the shore, market, and shops](review-01.md), [comparison of the 1996 and 2003 plates](../film/site/review/evidence/mangione-codex.md), [research method](method.md), [unresolved leads](leads.md), [archive notes](archive.md), and [instructions for the reading tool](guide.md).
-- **Mission dossiers (`research/dossiers/`):** 24 structured dossiers (`01` through `24`, plus `INDEX.md`) compiling building-by-building and topic-by-topic questions, archival holdings, and open evidentiary gaps across Portolago.
+- The [mission dossiers](dossiers/) set out the questions, the evidence for each building and the gaps that remain.
 - **Blind readers stop here.** Ask for only the neutral question and the authorised raw item. Use `python3 -B research/review.py blind Q01` for the question alone. Submit your reading before opening any peer notes, dossiers under blind embargo, or comparisons.
 
 ---
@@ -25,17 +25,20 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 
 Before starting any new external search:
 
-1. **Fast full-text BM25 search across the entire library (`index.py`):**
-   Build the local SQLite + FTS5 index (`work/research.db`) across all three catalogue tables, auxiliary receipts/originals, and the 24 mission dossiers:
+1. **Search the three catalogues and the dossiers.**
+   A query refreshes the SQLite index in `work/research.db` if a source has changed. Use `stats` to check the counts or `build` to rebuild it explicitly.
    ```bash
    python3 research/index.py build
+   python3 research/index.py stats
    python3 research/index.py query "hospital 1936 balustrade" --limit 15
    # Or via Makefile:
    make index
    ```
-   You can also scan a local image folder for near-duplicate crops (64-bit perceptual dHash) to enforce the *one picture = one witness* rule before cataloguing:
+   The index also stores readings, assessments, receipts and searches. The query above returns catalogue and dossier matches. Use the [reading guide](guide.md) to trace a result through earlier work. Check [originals](originals.csv) and [cuts](cuts.csv) separately for the parent of a reproduction.
+
+   Scan a local image folder for possible duplicates and compare each suggested pair before counting witnesses.
    ```bash
-   python3 research/index.py duplicates /path/to/local/image/folder --threshold 8
+   python3 research/index.py duplicates film/site/archive --max-dist 8
    ```
 2. **Classic CSV lookup (`catalogue.py`):**
    ```bash

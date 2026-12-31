@@ -34,7 +34,7 @@
       "more": {"text": "Watch the market film and read the essay", "url": "https://thefrant.com/ai-lab/portolago/"},
       "pair": {"caption": "The July 1934 plan and our reconstruction. Compare the ring of columns with the four gates.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 259"},
       "pairs": [
-        {"name": "market-1936", "was": "photograph", "caption": "The west square in 1936 and the corresponding view in the model.", "credit": "Photograph: General State Archives, Leros"}
+        {"name": "market-1936", "was": "photograph", "caption": "The stepped roof and clock tower in the photograph and in the model.", "credit": "Photograph: General State Archives, Leros"}
       ],
       "map": {"x": 683, "y": 326, "pin": [-56, -22], "pinSmall": [-26, -16]},
       "stills": [
@@ -310,7 +310,7 @@
       "it": "Dogana",
       "en": "Customs house",
       "architect": "Rodolfo Petracco",
-      "dates": "Designed in February 1933, open by November",
+      "dates": "Drawn in February 1933, ready to open by late November",
       "today": "The former customs house now accommodates the Leros Garrison Officers’ Club.",
       "text": [
         "Petracco put the front door at the point where two streets meet. On his elevation, three walls sit side by side on a single line. Fold the drawing at either side of the door and the entrance turns to face the corner.",
@@ -659,11 +659,11 @@
       "dates": "Photographed in the 1930s, before the cinema opened",
       "text": [
         "On Via Querini Stampalia you can follow a line of shade from one shop door to the next. Look up at the corner. The glazing bends first, then the balcony above, then the edge of the roof.",
-        "A postcard shows the café chairs advancing into the street under striped awnings. Another photograph lets us read the name of a perfumery and pick out the bottles in the window. The signs tell us much more about the occupants than the town plan ever could."
+        "A local account puts an ice shop opposite the greengrocer’s. On a postcard, café chairs spill out under striped awnings. In another photograph you can read the name of the perfumery and see the bottles in the window."
       ],
       "rests": "The shop photographs and postcards give the line of the street and the signs. The aerial view helps with the roofs. The two published dates for that photograph disagree.",
       "sources": [
-        {"text": "The Leros Way, “The commercial housing area of Portolago”, The Leros Way", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
+        {"text": "The Leros Way, “The commercial housing area of Portolago”", "url": "https://the-leros-way.com/about_leros/the-commercial-housing-area-of-portolago/"},
         {"text": "Royal College of Art study of Lakki, 2018", "url": "https://researchonline.rca.ac.uk/3578/"},
         {"text": "Diana Artus, BauNetz-Woche #540 (29 Aug 2019), Italian translation, p. 2", "url": "https://www.aial.gr/wp-content/uploads/2018/02/68_baunetz_ita.pdf"},
         {"text": "Shop signs and trades", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/10-the-shops-of-1938.md"}
@@ -690,11 +690,11 @@
       "it": "Casa del Balilla",
       "en": "Hall of the Fascist youth organisation",
       "architect": "Armando Bernabiti",
-      "dates": "Opened in November 1933, altered in 1939",
+      "dates": "Ready to open by late November 1933, altered in 1939",
       "status": "Demolished after the war",
       "where": "Beside the customs house on the quay",
       "text": [
-        "Look just beyond the customs house in the photograph from the air. The higher roof belonged to the hall of the Casa del Balilla, the local base of Italy’s Fascist youth organisation. The two buildings opened in the same month.",
+        "Look just beyond the customs house in the photograph from the air. The higher roof belonged to the hall of the Casa del Balilla, the local base of Italy’s Fascist youth organisation. On 28 November 1933 the Messaggero di Rodi announced the inauguration of both buildings.",
         "From the square you would have seen three tall arches. From the air you can count windows in the back wall. It takes both views to work out how the high hall sat behind the low porch."
       ],
       "rests": "The 1933 perspective gives the entrance. Two rear bays on the aerial photograph and number 59 on the plan help place the hall. The depth of the building is approximate.",
