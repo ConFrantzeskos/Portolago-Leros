@@ -265,7 +265,7 @@ c, hits = gather(nor)
 blind = hits == 0                                                       # an open sheet that is lit from behind only
 c2, hits2 = gather(-nor); blind &= hits2 > 0
 open_ = np.zeros(n, bool); open_[tri[:len(sheet)][sheet]] = True
-blind |= open_ & (at[:, 2] < a.ground + 1.5) & (nor[:, 2] < -0.7) & (hits2 > 0) & (c.mean(1) < 0.06 * c2.mean(1))   # the street, looking down into the dark
+blind |= open_ & (at[:, 2] < a.ground + 1.5) & (nor[:, 2] < -0.7) & (hits2 > 0) & (c.mean(1) < 0.4 * c2.mean(1))   # the street, looking down into the dark
 c[blind], hits[blind], nor[blind] = c2[blind], hits2[blind], -nor[blind]
 for i, mat in enumerate(me.materials):                                  # what shines shows its own colour
     for q in (mat.node_tree.nodes if mat and mat.node_tree else []):
