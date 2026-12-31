@@ -17,6 +17,14 @@
     if ('cards' in s.dataset) one('main').classList.toggle('show-was', b.dataset.when === 'was');
   }));
 
+  // One seat, several years
+  all('.seat').forEach(s => {
+    const views = all('.big', s), mark = one('.mark', s);
+    const go = i => { views.forEach((v, n) => { v.classList.toggle('on', n === i); v.tabIndex = n === i ? 0 : -1; }); mark.textContent = views[i].dataset.mark; };
+    all('[data-seat]', s).forEach(b => b.addEventListener('click', () => go(+b.dataset.seat)));
+    go(views.findIndex(v => v.classList.contains('on')));
+  });
+
   // One picture over another. The guide writes some of them as two plain pictures.
   all('.before').forEach(f => {
     const [a, b] = all('img', f), frame = document.createElement('div'), range = document.createElement('input');

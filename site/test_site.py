@@ -15,7 +15,7 @@ ids = {k: set(re.findall(r'\bid="([^"]+)"', v)) for k, v in pages.items()}
 
 MAPDATA = json.loads((out / "data/map-data.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip(";\n"))
 KEYS = "|".join([p["key"] for p in MAPDATA["places"]] + [r for p in MAPDATA["places"] for r in p["model"]] + list(MAPDATA["notes"]))
-MAP = rf"(3d|leros)(-({KEYS}))?|(1912|193\d|1940|End-of-1943|21-April-1938|October-1938|Today)(-({KEYS}))?"
+MAP = rf"(3d|leros|walk)(-({KEYS}))?|(1912|193\d|1940|End-of-1943|21-April-1938|October-1938|Today)(-({KEYS}))?"
 
 
 def words(t):

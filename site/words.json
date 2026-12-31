@@ -36,6 +36,10 @@
  },
  "foot": [
   [
+   "2038.html",
+   "2038"
+  ],
+  [
    "market.html",
    "The market essay"
   ],
@@ -767,7 +771,8 @@
   "model": "In 3D",
   "plan": "See the whole town plan",
   "map38": "The town on 21 April 1938",
-  "today": "Find it today"
+  "today": "Find it today",
+  "walk": "Walk round it"
  },
  "near": {
   "label": "Related pages",
@@ -853,5 +858,16 @@
   "out": "Zoom out",
   "in": "Zoom in",
   "close": "Close"
+ },
+ "vision": {
+  "about": "Portolago in 2038, a hundred years after it opened: one place at a time, as it was, as it is and as it could be.",
+  "photo": "Photograph",
+  "years": "Choose a year",
+  "waits": "The picture for 2038 is coming.",
+  "use": "In 2038",
+  "from": "It rests on",
+  "sum": "What it costs",
+  "nosum": "Being worked out",
+  "flag": "A first look. The words are still to come, and every use is being tested against what Leros needs."
  }
 }

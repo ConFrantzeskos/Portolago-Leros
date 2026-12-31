@@ -10,7 +10,8 @@
     "build": "npm run bundle && npm run ground && npm run sites && python3 credit.py && cp ../../work/web/leros-3d.json ../../docs/leros-3d.json"
   },
   "dependencies": {
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.10.1"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
