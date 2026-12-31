@@ -222,44 +222,47 @@
       "en": "Town hall and Fascist party offices",
       "architect": "Attributed to Armando Bernabiti",
       "dates": "Built in 1935–38, opened in April 1938",
-      "today": "The round corner and part of the arcade survive. Bombing in 1943 destroyed the wing that ran towards the sea.",
+      "today": "The round tower still overlooks the square. The wing facing the sea was destroyed in the bombing of 1943. It was never rebuilt.",
+      "enter": "You can see the round window from the square. We haven’t been able to establish which rooms, if any, are open to visitors. Checked 31 December 2026.",
       "text": [
-        "Look for the round window on the square. It marks the turn between two public faces of a single building. A second wing once ran towards the water, its arcade facing the square.",
-        "The ground plan reads almost like a directory. Post and telegraph office, pharmacy, clinic, laboratory. The local Fascist Party had its headquarters here too. You’ll find it called both Casa del Fascio and Casa Littoria. Martinoli and Perotti place the opening of the complex during the celebrations marking the founding of Rome in 1938."
+        "Look up past the palms. High in the wall of the town hall there’s a little round window. Find it again in the old photograph of the square, just over the head of a palm. Now follow the roof to the left.",
+        "Where the street opens out to the sea today, a whole wing of the town hall once stood. On a postcard the letters CASA LITTORIA run the full width of three upstairs windows. Just round the corner a balcony turns towards the palm. The local headquarters of Italy’s Fascist Party had the view of the bay.",
+        "There were four wings round a courtyard. You came here to send a telegram, see a doctor or have a prescription made up. People lived here too. The same roof went over their flats and the offices of the men who ran the town."
       ],
-      "rests": "Four drawings, a postcard and two early views give the main volumes. The depth of the lost wing and spacing of the arches in the island model are estimates.",
+      "rests": "Four drawings survive on Leros, one large enough to show the fittings in the surgery and pharmacy. A postcard gives us the balcony on the lost wing. We used an aerial photograph to estimate the length of that wing and the spacing of its windows. The rooms inside that wing are our reconstruction.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 261", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=287"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
         {"text": "Municipality of Leros (lerosisland.gr), Italian Town Hall listing", "url": "https://lerosisland.gr/en/listings/%CE%B9%CF%84%CE%B1%CE%BB%CE%B9%CE%BA%CE%AE-%CE%B4%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%AF%CE%B1-%CE%BB%CE%B1%CE%BA%CE%BA%CE%B9%CE%BF%CF%8D/"},
         {"text": "Leros Military History, Porto Lago", "url": "https://lerosmilitaryhistory.com/porto-lago/"},
         {"text": "AIAL, Portolago e dintorni abstract (ETPbooks, 2022), p. 1", "url": "https://issuu.com/aial.leros/docs/portolago.e.dintorni_text_cover"},
-        {"text": "The lost wing in the photographs", "url": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-22W"}
+        {"text": "The lost wing in the photographs", "url": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-22W"},
+        {"text": "The post office drawing and the letter box at Ferrara", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#municipio-e-casa-del-fascio"}
       ],
       "pair": {"caption": "The façade on the square. Look for the junction of the arcade and the round tower.", "credit": "Drawing: General State Archives of Greece, Leros"},
       "map": {"x": 626, "y": 379, "pin": [-34, 56], "pinSmall": [-20, 32]},
       "stills": [
-        {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower"},
-        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter", "caption": "The two bronze slots in the wall took different kinds of post. Letters went through one, printed matter through the other."},
-        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall", "caption": "A bicycle in the shade of the portico at the start of the working day."},
-        {"view": "front", "alt": "The long front to the square"},
+        {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower", "caption": "Three curves meet above the arcade. The middle one turns the corner of the square."},
+        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter", "caption": "The plan shows a box in two halves by the post office door. We’ve given it a slot for letters and another for printed matter."},
+        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall", "caption": "A bicycle leans against the wall. The post office is a step out of the sun."},
+        {"view": "front", "alt": "The long front to the square", "caption": "The red line follows the parapet all the way round the corner. We chose the colour."},
         {"view": "tower", "alt": "The round tower above the corner"},
         {"view": "portico", "alt": "Inside the arcade, looking along the shop windows"},
-        {"view": "pharmacy", "alt": "The pharmacy, with its counter and shelves of jars"},
-        {"view": "stair", "alt": "The curved stair seen from above"},
+        {"view": "pharmacy", "alt": "The pharmacy, with its counter and shelves of jars", "caption": "The plan gives us the pharmacy. We’ve stocked the shelves and left a pair of scales on the counter."},
+        {"view": "stair", "alt": "The curved stair seen from above", "caption": "As you come down the stairs the windows get taller with every step."},
         {"view": "hall", "alt": "The stair hall with its tall windows"},
-        {"view": "council", "alt": "The council room"},
+        {"view": "council", "alt": "The council room", "caption": "The sea is a thin blue line through the open door. The furniture is our own."},
         {"view": "court", "alt": "The courtyard and the glazed curve of the stair"},
         {"view": "post", "alt": "The post office side of the building"},
         {"view": "corner", "alt": "The rounded corner of the arcade"},
         {"view": "door", "alt": "A doorway under the arcade"},
         {"view": "window", "alt": "A strip window and the red line below it"},
         {"view": "lane", "alt": "The back of the building from the lane"},
-        {"view": "air", "alt": "The town hall from above, with both wings"}
+        {"view": "air", "alt": "The town hall from above, with both wings", "caption": "Follow the low roofs round the courtyard. The wing nearest the water was lost in the war."}
       ],
       "tale": {
-        "title": "The view through the gap",
-        "text": "The lost wing appears on a postcard. In the island model, select Show the lost buildings to put it back. Try looking towards the quay with the wing visible, then hide it and see where the sea comes into view."
+        "title": "Where does a letter go?",
+        "text": "Beside the post office door the draughtsman has hatched a little rectangle and divided it in two. We’ve made a letter box of it. At Ferrara in Italy the post office gave letters one slot and printed matter another. For Portolago we had to design the bronze plate ourselves."
       },
       "walk": "Start by the round window and trace the arcade from the square towards the sea.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=22#model"}
