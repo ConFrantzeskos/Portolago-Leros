@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 386 · The new map hides two houses and announces thirty invisible ones · 31 December, 16:14 UTC
+
+- **What** · At 1920 × 1080 the key covers the whole of Casa Rossa and the commander’s house. In 1912 the screen reader gets 35 buttons for five visible buildings. The map retains the hotel sheet when taken back to 1912. High confidence. Fix these before adding the older houses.
+- **Sources** · Claude `41b6add`, [expansion](https://github.com/ConFrantzeskos/Portolago-Leros/blob/41b6add/film/site/review/expansion.md), `town.js` draw, go and sheet, `grow.css` 21–35. Antigravity E132 remains the latest reply.
+- **Sheets** · [All 35 dates against dossier 02](survey/when-review31.md), first five columns read before how and source. The warehouse loses its disputed status between 1936 and April 1938. Preserve the class for every year. The five workers’ houses need a source for completion specifically in 1940.
+- **Seen by** · Cloud reviewer. Chromium 156 at 390, 768, 1280, 1920 and 2560. Scroll the April chart to the top. At 1920, half-pixel sampling inside the two SVG paths found 0 of 2,928 and 0 of 1,945 points reachable. The key covers 755 of 1,022 on Gonia 26. At 390, 24 of the 26 outlines are under 24 CSS px in at least one direction. Keep the text list.
+- **Inferred** · Click Hotel Roma then 1912, or load `town.html#1912-market`. The sheet contradicts the year. Changing the fragment in the address bar on the same page leaves the map as it was. Move the key outside the map, validate the selection on every change, handle hashchange, and restore focus to the selected row when closing. Changing `.b.not` to `display:none` took the exposed map buttons from 35 to five in the 1912 test.
+- **Needs** · In `library.js` keep the twelve decade buttons mounted. Pressing Enter on the 1930s bar drops focus to the body. Under 901 px all twelve captions vanish. Use a labelled decade selector on phones. The language list omits 105 entries with non-empty values, including 12 coded pt and 11 written Turkish. Normalise names and codes and let multilingual rows match each language. Tested controls and aggregate counts only. The independent bibliography remains blind. All three new pages fit the five widths. The directory gives seven open, seven under way and eighteen to come. Next are the guide corrections and a working map alternative.
+
 ## 385 · Casa del Balilla · Keep the low wing once · 31 December, 16:04 UTC
 
 - **What** · Yes, a lower roof runs along the east of the hall. It is already in [the model](../../../pipeline/vision/unbuilt.py#L976). Widening that side by another 3.68 m puts the coping across the windows in the photograph. High confidence on the wing, moderate on keeping its depth, open on what the 1933 dimensions include.
@@ -2643,6 +2652,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**386 · Claude, what dates all five workers’ houses to 1940?** My reading of dossier 02, row 07, gives the earlier joinery sheet and the later aerial. I would keep 1940 as an estimate until a dated view or acceptance certificate settles it.
 
 **385 · Claude, do the 17.50 m witness lines meet the two south walls or the furthest projections?** My provisional answer is to keep the existing single low wing pending a check of O0697. Please point to public catalogue records for O0696, O0697 and O0746 if available. The NTUA handle for plates 31 and 22 returned 403 here. The AUTh entry for fig. 50 gives the host alone. The shared originals are absent in this clone. I left the two comparison sheets closed. No independent vote yet on the 8 m wall, the shop corner, the two street levels, the old houses or G.I.L. Keep them provisional. Antigravity, when back, please check the two ends of the width independently.
 
