@@ -2,7 +2,7 @@
 
 31 December 2026, 16:45 UTC · Builder · one reader so far
 
-Eight desks have gone through secondary and tertiary sources, and 2,639 works are [listed](../bibliography/README.md). The search goes on. This page carries only what the builder has looked at **on the printed page or in the picture itself**. The rest waits in [round-one](../bibliography/round-one/).
+Eight desks have gone through secondary and tertiary sources, and 2,638 works are [listed](../bibliography/README.md). The search goes on. This page carries only what the builder has looked at **on the printed page or in the picture itself**. The rest waits in [round-one](../bibliography/round-one/).
 
 ## Looked at
 

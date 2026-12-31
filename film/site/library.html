@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · Library</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grow.css">
+</head>
+<body>
+<header class="wide head">
+  <a class="brand" href="index.html">Portolago <span lang="el">Λακκί</span></a>
+  <nav aria-label="Pages"><a href="index.html">Story</a><a href="town.html">The town by year</a><a href="library.html" aria-current="page">Library</a><a href="everything.html">Everything</a></nav>
+</header>
+<main>
+<div class="wide title"><h1>The <em>library</em></h1><p class="small" id="count" aria-live="polite"></p></div>
+<div class="wide find">
+  <input type="search" id="q" aria-label="Search the library" placeholder="Search titles, authors and subjects" autocomplete="off">
+  <div class="decades" id="decades" role="group" aria-label="Decade"></div>
+  <div class="pick">
+    <label>Show <select id="set"><option value="works">Books, articles and papers</option><option value="records">Photographs, drawings and documents</option></select></label>
+    <label id="lang-label">Language <select id="lang"></select></label>
+    <label id="state-label">We have <select id="state"><option value="">any state</option><option value="read">read it</option><option value="part">read a part</option><option value="book">not found a copy online</option><option value="closed">found it closed to us</option></select></label>
+    <label id="kind-label" hidden>Kind <select id="kind"></select></label>
+  </div>
+</div>
+<ol class="wide works" id="list"></ol>
+<div class="wide" style="padding-bottom:90px;margin-top:-60px"><button type="button" class="more" id="more" hidden>Show more</button></div>
+</main>
+<script src="data/library-data.js"></script>
+<script src="library.js"></script>
+</body>
+</html>
