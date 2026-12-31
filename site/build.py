@@ -568,6 +568,7 @@ class Site:
     def leros(self):
         part = self.dress(self.section("island"), "")
         part = re.sub(r"^<section [^>]*>|</section>\s*$", "", self.main_title(part))
+        part = re.sub(r"</h1>(.*?</p>)", lambda m: f'</h1>{m[1]}<p class="mark first-mark"><a href="making.html">{W["mark"]["model"]}</a></p>', part, count=1, flags=re.S)
         body = self.head("The rest of Italian Leros · Portolago", W["about"]["leros"], here="leros.html")
         body += f'<main id="content" class="sheet isle">{part}<div class="turns"><a class="turn" href="model.html"><span>{W["next"]}</span>{W["title"]["model"]}</a></div></main>'
         self.save("leros.html", body + self.foot())
