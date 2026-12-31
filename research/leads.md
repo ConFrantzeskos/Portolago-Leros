@@ -4,14 +4,14 @@ What we know of and haven't read. The rule is in [mission.md](mission.md#how-to-
 
 | Lead | Why it matters | Who | State |
 |---|---|---|---|
-| Kostopoulos 2015, all 363 pages, not only the buildings chapter (O0697 to O0713 come from it) | Series numbers in the State Archives, contractors, expropriations plot by plot, every plan | builder | reading |
-| Six other Greek theses held here: Bonis and Mitta, Gega, Papageorgiou, Kilafi, three short papers from Chania | Listing decrees, plans, today's state, their own footnotes | builder | reading |
+| Kostopoulos 2015, all 363 pages, not only the buildings chapter (O0697 to O0713 come from it) | Series numbers in the State Archives, contractors, expropriations plot by plot, every plan | builder | read whole; its footnotes are below |
+| Six other Greek theses held here: Bonis and Mitta, Gega, Papageorgiou, Kilafi, three short papers from Chania | Listing decrees, plans, today's state, their own footnotes | builder | read whole; their footnotes are below |
 | The AIAL's documents on Issuu that no record cites yet | About thirty, only skimmed | builder those already held; Codex the rest of the shelf | reading |
-| Gazette Β 503/1995 (hotel and cinema) and Β 856/1997 (market); every other listing decree for Leros | What the state says of each building, sometimes with a plan | builder | reading |
+| Gazette Β 503/1995 (hotel and cinema) and Β 856/1997 (market); every other listing decree for Leros | What the state says of each building, sometimes with a plan | builder | both read (O0747, O0748), also Δ 451/2023; Β 462/1995 for two houses at Agia Marina is a scan, to read |
 | Ministry of Culture's land register of monuments: market, hotel, cinema, barracks | Boundaries and photographs | builder | reading |
-| Diavgeia: contracts and studies for the market, hotel, cinema, tower | Measured drawings and materials found during the works | builder | reading |
-| *Missioni*, 1/1941, p. 21 (cser.it) | The church and its people in wartime | builder | reading |
-| BauNetzWoche 540 | An architect's walk through the town | builder | reading |
+| Diavgeia: contracts and studies for the market, hotel, cinema, tower | Measured drawings and materials found during the works | builder | 28 read; the drawings themselves aren't online |
+| *Missioni*, 1/1941, p. 21 (cser.it) | The church and its people in wartime | builder | read (O0752); other years of the magazine open |
+| BauNetzWoche 540 | An architect's walk through the town | builder | read (O0753); its drawings to compare |
 | Kogiopoulos's own posts on Leros | A Lerian photographer and collector | builder | reading |
 | Bundesarchiv, digital reading room | War diaries and maps of November 1943 | builder | reading |
 | Martelli, "Una sigaretta sotto il temporale" | A family's account of the 1930s | builder | reading |
@@ -23,3 +23,13 @@ What we know of and haven't read. The rule is in [mission.md](mission.md#how-to-
 | *Λεριακά* 3 and 4; Isichos 2014; *Portolago e dintorni* 2022; Kolonas 2002 | Local memory and a list of works | owner | waits: to buy or borrow |
 | *Il Messaggero di Rodi* 1938, Padua | The opening week, day by day | owner | waits: a request |
 | General State Archives at Platanos, works of the 1930s | The drawings themselves | owner | waits: a letter |
+| **Every secondary and tertiary source in every language** (the owner, 31 December: "Exhaustive. Go until you literally cannot find anything else") | One bibliography of all that was ever written on the town | builder: Italian, Greek, the rest of the world, reference works, makers, war, voices. Codex: see his order | reading; a desk closes only after two whole rounds of 25 searches bring nothing new |
+| The land registry's sheet (O0746): who holds it, title, date, scale | [Thirty older houses, kerbs, plots, the Balilla's depth](../film/site/review/survey/cadastre-1938.md) | open | Colville-Andersen's essay refused by its host on 31 December; the State Archives at Platanos likely |
+| Survey of the sea front by Th. Soulos, 2015, with dated air photographs (contract O0751) | Coordinates of the buildings on the front | owner | waits: a request to the municipality |
+| Isychos, *Το Πανόραμα της Λέρου*, 1989 | Fill, piles, reservoir: the source behind the others | open | not online so far |
+| Kostopoulos, "Η «νέα πόλη» του Porto Lago", *Λεριακά Νέα* 390–394 (2009); "Η βιομηχανική ζώνη", *Λεριακά* 2 (2009) | The town street by street | open | |
+| Christofylakis, *Λεριακά Νέα* 148–154 (1988) and *Δωδεκανησιακά Χρονικά* ΙΗ΄ (2004); Belogianni-Argyropoulou, *Corpus* 37 (2002); Antoniadis, *Δελτίο Συλλόγου Αρχιτεκτόνων* 4/5 (1985) | Cited by the theses, never seen by us | open | |
+| Reconstruction Ministry (Doxiadis), *Δωδεκάνησος*, four volumes, 1947 | State of the towns after the war | open | |
+| State Archives Leros: ΑΒΕ 1.3, 29, 119, 237, 277, 280, 283; Rhodes: folder 801/1936; Foreign Ministry, Dodecaneso b. 16 fasc. 11 (list of Italian firms, 1945) | Drawings, the hospital's reports, who built and traded | owner | waits: letters |
+| *Messaggero di Rodi*, 28 Nov. 1933, 28 Oct. 1934, 28 Oct. 1936, 7 Feb. 1938, 30 Oct. 1939 | Named issues with news of the works | owner | waits, with the request to Padua |
+| Gratsou 2013, whole paper; Heirhanteri, NTUA 2014 (power companies) | Wall and planting at Lepida; the power station | open | |

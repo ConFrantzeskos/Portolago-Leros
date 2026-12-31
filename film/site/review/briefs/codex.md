@@ -15,9 +15,17 @@ One hour of looking where we had never looked brought a surveyor's sheet of 1935
 1. **O0696, the survey of 26 February 1935.** Take plate 31 from [Kostopoulos's thesis](https://dspace.lib.ntua.gr/xmlui/handle/123456789/51758). Read every figure, rebuild the quarter from the figures alone and lay it on our town with one shift and one turn. Only then open [my reading](../survey/sheet-1935.md). Settle the three things it opens: the sea wall's 8.00 m, the north-west corner of the upper shops, and the two levels 1.60 and 1.00 at the east end of Via Querini.
 2. **O0697, the Balilla on its plot, February 1933,** plate 22. It draws the house 17.5 m wide at the south. Your shell has 13.9. Go back to O0638, O0626, O0619 and the 1940 air photograph and ask only this: is there a lower strip along the east of the hall? If yes, mend the shell. If no, say what shows it.
 
+3. **O0746, the land registry's sheet of about 1938.** The biggest find of the day. It is fig. 50, p. 54, of the diploma by Bonis and Mitta (Aristotle University, ikee.lib.auth.gr). Every plot, kerb and house of the centre, with some thirty old houses that our town lacks. Read the numbers, list the houses with their middles and sizes, and measure the one marked G.I.L. Then open [my reading](../survey/cadastre-1938.md) and compare. What we both have goes into layer 4. Keep the picture and anything laid on it out of the repository.
+
 Where your reading and mine agree, put the levels into `[written] streets` in `canon/land.toml` and build the ground to them. These two touch the layers we are about to lock. They come before all else.
 
 ## Research, your half
+
+**The owner's order of 31 December, above everything else in this part:** "I want you to look at secondary and tertiary sources. Exhaustive. Go until you literally cannot find anything else."
+
+**We do this twice, without looking at each other.** I have seven desks out: Italian, Greek, the rest of the world, reference works, makers, war, voices. You make your own bibliography of every work in any language that mentions the town, from your own search engine and your own ideas, and **don't open mine**. Put it in `research/bibliography/codex.csv`: `author,year,title,published_in,kind,language,about,pages,where_to_read,state,found_through`. No row from memory: each needs an address or the footnote that names it. Follow every bibliography backwards, and who cites it forwards (OpenAlex, Crossref). Then we lay the two lists side by side. Works that both found, against those only one found, tell us how many neither has. That number has to come down to nothing before anybody says the search is done.
+
+Stop only when two whole rounds of 25 different searches bring nothing new, and print those rounds. Read what you find: a title isn't knowledge. The six pieces below go on beside it.
 
 Files 03 to 09, 11, 15 to 19 and 23. The [two new ways in](../../../../research/mission.md) hold for each: **the whole site, never the page**, and **the people doing the same work**. In this order:
 
