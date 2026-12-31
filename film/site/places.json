@@ -69,12 +69,14 @@
       "en": "Cinema and theatre",
       "architect": "Attributed to Armando Bernabiti",
       "dates": "Built in 1936–38, inaugurated in October 1938",
-      "today": "Restoration work ended in 2008. By 2009 people were watching films here again. The curve of the entrance survives. Inside, the colours and the seating have changed.",
+      "today": "The cinema lost its roof and side arcade in the war. Restoration work ended in 2008. By 2009 people were coming here to see films again.",
+      "enter": "The steps face the square. We haven’t found a current programme to tell you when the doors open. Checked 31 December 2026.",
       "text": [
-        "From the harbour the first thing you notice is the breadth of the bend. Come closer and you see how little holds up the canopy. Two slender columns, a narrow edge of concrete and a dark line where the roof draws away from the wall.",
-        "The foyer takes the turn indoors. A stair follows it up towards the balcony. Once you reach the auditorium the lines straighten, the seats face the stage and the bay is quite out of sight."
+        "Three people are waiting under the canopy of the cinema. Two more are walking past. All five are still there on the architect’s drawing. It’s the two who have other places to go that make it feel like a town.",
+        "The door takes you into a round foyer. Go upstairs and the curve of the building comes with you, all the way to the landing. Turn to take your seat and the long straight walls lead your eye to the screen.",
+        "Up here you shared the balcony with the projectionist. Down below, between the front row and the stage, there was room for an orchestra. And when the lights came up you could slip out of a side door into the same arcade that took you to the hotel."
       ],
-      "rests": "The floor plan fixes the foyer, stage and seating. Photographs guide the canopy and entrance. Restorers found traces of exterior paint, but the colours inside remain uncertain.",
+      "rests": "The ground plan shows the stairs, the blocks of seats, the orchestra pit and the stage. The drawing of the entrance gives the steps and the canopy. For the film we chose the wood of the handrail, the stone of the stairs and the colours of the curtains and seats.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 250–251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=276"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
@@ -85,24 +87,24 @@
       "pair": {"caption": "Follow the route from the square to the auditorium on both ground plans.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 251"},
       "map": {"x": 710, "y": 382, "pin": [26, 56], "pinSmall": [19, 36]},
       "stills": [
-        {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
-        {"view": "hero", "alt": "The walnut rail curling up beside the marble stairs of the foyer", "caption": "In the cinema foyer the walnut handrail curves up the marble stair to the landing."},
+        {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on", "caption": "The curve of the steps repeats the curve of the roof."},
+        {"view": "hero", "alt": "The walnut rail curling up beside the marble stairs of the foyer", "caption": "The plan shows the turn of the stair. For the film we’ve made the handrail in walnut and the steps in marble."},
         {"view": "corner", "alt": "The drum of the cinema turning the corner of the square"},
         {"view": "postcard", "alt": "The cinema from the angle of a postcard of about 1938"},
-        {"view": "steps", "alt": "Curved steps and round columns below the canopy"},
+        {"view": "steps", "alt": "Curved steps and round columns below the canopy", "caption": "The canopy rests on two slim columns and a broader pier at either end."},
         {"view": "portal", "alt": "The tall narrow portal above the canopy"},
         {"view": "foyer", "alt": "The round foyer, with glazed doors to the square and a curved stair"},
-        {"view": "hall", "alt": "The auditorium from the back row, looking to the screen"},
+        {"view": "hall", "alt": "The auditorium from the back row, looking to the screen", "caption": "From the back row the balcony cuts off the top of the curtain."},
         {"view": "balcony", "alt": "The auditorium from the balcony"},
-        {"view": "stage", "alt": "The rows of seats seen from the stage"},
-        {"view": "walk", "alt": "The side portico with its chequered floor"},
-        {"view": "grille", "alt": "A honeycomb grille beside the entrance"},
+        {"view": "stage", "alt": "The rows of seats seen from the stage", "caption": "From the stage you can see daylight through the doors at the back of the stalls."},
+        {"view": "walk", "alt": "The side portico with its chequered floor", "caption": "Walk out of a side door and the arcade takes you on to the hotel."},
+        {"view": "grille", "alt": "A honeycomb grille beside the entrance", "caption": "Daylight gets through the wall a few inches at a time."},
         {"view": "exits", "alt": "The side of the cinema with its exit doors"},
-        {"view": "air", "alt": "The cinema from above, with its rounded end to the bay"}
+        {"view": "air", "alt": "The cinema from above, with its rounded end to the bay", "caption": "From the air it’s a long straight building with one end bent round to meet the square."}
       ],
       "tale": {
-        "title": "The speech next door",
-        "text": "The adjoining hotel opened on 21 April 1938. When the cinema opened in October, Governor Cesare Maria De Vecchi gave his speech from the balcony of the hotel."
+        "title": "Look the other way",
+        "text": "The paper in Rhodes was already announcing the cinema in February 1938. According to Martinoli and Perotti, the opening came in October. The governor, Cesare Maria De Vecchi, made his speech out in the square, from the balcony of the hotel next door."
       },
       "walk": "Climb the curved front steps, cross the foyer and look back from the auditorium.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=17#model"}
