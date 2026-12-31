@@ -1,0 +1,400 @@
+--- a/film/site/town.html
++++ b/film/site/town.html
+@@ -7,6 +7,71 @@
+ <meta name="robots" content="noindex">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="grow.css">
++<style>
++/* Keep the key out of the bay. These styles belong to the date map alone. */
++.town {overflow:visible;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:clamp(25px,3vw,60px);border:0}
++.town .chart {top:6px;min-width:0}
++.town .chart svg {max-height:calc(100svh - 204px);aspect-ratio:900/655}
++.town .chart .key {padding:12px 0;gap:6px 18px;border-block:1px solid var(--line);width:100%;columns:auto}
++.town .leaf {padding:0 0 36px;overflow-wrap:anywhere}
++.town .leaf h2 {font-size:clamp(31px,3vw,54px)}
++.leaf .all {margin-top:10px}
++.leaf .all button {min-height:48px;padding:12px 2px;align-items:baseline}
++.leaf .all small {max-width:48%;font-size:14px;line-height:1.45}
++.leaf h3 {margin-top:29px}
++.leaf .all button:hover,.leaf .all button:focus-visible {background:#eee9de}
++.leaf .facts {grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:9px 16px}
++.leaf .return {color:var(--red);min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-bottom:10px}
++.leaf .lead-date {font:400 clamp(19px,1.4vw,24px)/1.38 var(--serif);color:var(--ink);margin-top:14px;max-width:38em}
++.leaf .state-date {margin-top:12px;color:var(--red);font-size:15px}
++#year-head,.step,.map-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
++#year-head {padding-block:clamp(18px,2.25vw,42px)}
++#year-head h1 {font:400 clamp(38px,4.5vw,78px)/1.08 var(--serif);letter-spacing:-.045em}
++#year-head em {color:var(--red)}
++.step {border-block:1px solid var(--line);gap:0;flex-wrap:nowrap}
++.step select {background:var(--paper);font:17px var(--sans);color:var(--ink);min-height:48px;min-width:11em;text-align:center;border:0;padding:0 10px;cursor:pointer}
++.step button {font-size:24px;width:50px;min-height:48px}
++.step button:disabled {opacity:.35;cursor:default}
++.map-tools {gap:0 14px;font-size:14px}
++.map-tools label {display:flex;align-items:center;gap:7px;min-height:44px}
++.map-tools input {height:18px;width:18px;accent-color:var(--red);margin:0}
++.map-tools button {min-height:44px;text-decoration:underline;text-underline-offset:4px}
++.map-tools button:disabled {display:none}
++#count {font-size:14px;display:block;margin:10px 0}
++#older,.foot {color:var(--muted);font-size:14px}
++#older {margin:4px 0 16px}
++.foot {padding-block:22px 38px;border-top:1px solid var(--line)}
++#map {--m-water:#cddcd7}
++#map .bay {font:italic 400 31px var(--serif);fill:#244946}
++#map .b {fill:#294945;stroke-width:.75}
++#map .b.new {fill:var(--red)}
++#map .b.open {fill:url(#hatch);stroke:#645a47;stroke-width:1.45}
++#map .b.rising {fill:#a3392b16;stroke:var(--red);stroke-width:2.3;stroke-dasharray:5 3}
++#map .b.gone {fill:transparent;stroke:var(--red);stroke-width:1.7;stroke-dasharray:2 3}
++#map .b.under {fill:transparent;stroke:var(--ink);stroke-width:2;stroke-dasharray:1 2}
++#map .b.on {stroke:#102d33;stroke-width:2}
++#map .b:hover,#map .b:focus-visible {fill:#dfa437;stroke:#152f32;stroke-width:2.5}
++#map .marks {pointer-events:none;fill:#244946;font:20px var(--sans)}
++#map .ring {fill:none;stroke:#a5690b;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
++.key .k-early {background:#294945}
++.key .k-open {background:repeating-linear-gradient(135deg,#645a47 0 2px,#eee7d6 2px 5px);outline:1px solid #645a47}
++.key .k-rising {border:1px dashed var(--red)}
++.key .k-gone {border:1px dotted var(--red)}
++:focus-visible {outline-offset:1px;outline:3px solid #125b82}
++@media(max-width:1100px){.leaf .all button{display:grid;gap:4px}.leaf .all small{max-width:none;text-align:left}}
++@media(max-width:900px){
++  .town {display:block}
++  .town .chart svg {max-height:none}
++  .town .leaf {padding:12px 0 32px}
++  .town .chart .key {font-size:13px;gap:5px 14px}
++  .head {gap:8px;padding-block:10px}
++  .head nav {gap:4px 14px;font-size:14px}
++  .leaf .facts {font-size:14px}
++}
++@media(max-width:580px){.step{flex:1 0 100%}.step select{flex:1;min-width:0}.leaf .stages li{flex-wrap:wrap;gap:3px 12px}}
++@media(max-height:550px){.town .chart{position:static}.town .chart svg{max-height:none}}
++@media(prefers-reduced-motion:reduce){#map .b{transition:none}}
++</style>
+ </head>
+ <body>
+ <header class="wide head">
+@@ -14,16 +79,44 @@
+   <nav aria-label="Pages"><a href="index.html">Story</a><a href="town.html" aria-current="page">The town by year</a><a href="library.html">Library</a><a href="everything.html">Everything</a></nav>
+ </header>
+ <main>
+-<div class="wide title"><h1>The town <em id="when"></em></h1><p class="small" id="count" aria-live="polite"></p></div>
+-<div class="wide dates"><ol id="years" aria-label="Year"></ol></div>
+-<div class="town">
+-  <div class="chart">
+-    <svg id="map" viewBox="85 20 900 650" preserveAspectRatio="xMidYMin meet" role="group" aria-label="Map of the north shore of Lakki Bay"></svg>
+-  <div class="key"><span><i class="k-new"></i>New since the date before</span><span><i></i>Already standing</span><span><i class="k-open"></i>Standing, its year uncertain</span><span><i class="k-rising"></i>Being built</span><span><i class="k-gone"></i>Lost</span><span><i class="k-under"></i>Underground</span><label><input type="checkbox" id="now"> Today’s streets and houses</label><span id="older">About thirty older houses: coming soon</span></div>
++  <div id="year-head" class="wide">
++    <h1>The town <em>by year</em></h1>
++    <div class="step">
++      <button type="button" id="prev" aria-label="Previous date">←</button>
++      <select id="years" aria-label="Date shown on the plan"></select>
++      <button type="button" id="next" aria-label="Next date">→</button>
++    </div>
+   </div>
+-  <section class="leaf" id="sheet" aria-live="polite"></section>
+-</div>
+-<p class="wide small" style="padding-top:18px;padding-bottom:40px">Coast, streets and today’s houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, and Microsoft, CDLA Permissive 2.0. Before today the shore is drawn as in 1938.</p>
++  <div class="town wide">
++    <figure class="chart" id="plan">
++      <svg id="map" viewBox="75 35 900 655" role="group" aria-label="Map of the north shore of Lakki Bay">
++        <defs>
++          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
++            <rect width="6" height="6" fill="#f2ecdf"/>
++            <path d="M0 6L6 0M-3 3L3 -3M3 9L9 3" stroke="#645a47" stroke-width="2.5"/>
++          </pattern>
++        </defs>
++      </svg>
++      <figcaption>
++        <p id="count" class="small" role="status"></p>
++        <div class="key">
++          <span data-state="new"><i class="k-new"></i>Newly shown</span>
++          <span data-state="early"><i class="k-early"></i>Earlier</span>
++          <span data-state="open"><i class="k-open"></i>Date uncertain</span>
++          <span data-state="rising"><i class="k-rising"></i>Under construction</span>
++          <span data-state="gone"><i class="k-gone"></i>Lost</span>
++          <span data-state="under"><i class="k-under"></i>Underground</span>
++        </div>
++        <div class="map-tools">
++          <label><input type="checkbox" id="now"> Today’s streets and houses</label>
++          <button id="zoom" type="button" aria-pressed="false" aria-controls="map">Closer view</button>
++        </div>
++        <p id="older">About thirty older houses are still to come. The shore follows the 1938 plan until today’s view.</p>
++      </figcaption>
++    </figure>
++    <section class="leaf" id="sheet" aria-label="Buildings and sources"></section>
++  </div>
++  <p class="wide foot">Coast, streets and today’s houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, and Microsoft, CDLA Permissive 2.0.</p>
+ </main>
+ <script src="data/town-data.js"></script>
+ <script src="town.js"></script>
+--- a/film/site/town.js
++++ b/film/site/town.js
+@@ -17,69 +17,166 @@
+   const now = group(`<g class="m-streets">${T.base.streets}</g><g class="m-roofs">${T.base.roofs}</g>`, '');
+   const kerbs = svg('g', {}); T.kerbs.forEach(d => kerbs.append(svg('path', { d, class: 'kerb' }))); map.append(kerbs);
+   const wall = svg('g', {}); T.wall.forEach(d => wall.append(svg('path', { d, class: 'wall' }))); map.append(wall);
+-  const parts = T.parts.map(p => {
+-    const e = svg('path', { d: p.d, class: 'b', tabindex: 0, role: 'button', 'aria-label': `${p.label || place[p.site].en}. ${p.how}` });
+-    e.append(Object.assign(svg('title', {}), { textContent: p.label || place[p.site].en }));
+-    e.addEventListener('click', () => go(year, p.site));
+-    e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); go(year, p.site); } });
+-    map.append(e); return { ...p, e };
++  const NOTES = [
++    'Four houses stood near the western quay. Farther east, a villa would become the Italian naval officers’ club.',
++    'The sailors’ barracks stretch along the western quay. The new town will grow farther round the bay.',
++    'On 28 November the customs house and the Fascist youth headquarters opened side by side.',
++    'The first shops line Via Querini. Beyond the sailors on parade at Gonia, the warehouse walls have reached the eaves.',
++    'The market, school and infantry barracks were finished in 1936. The infirmary was already seeing patients in January.',
++    'The hotel and the town hall opened on the same day. The cinema next door would open six months later.',
++    'The cinema opened in October. Work continued on the church of San Francesco.',
++    'San Francesco was finished in May. Three bells hang one above another in a single opening.',
++    'British aircraft bombed Portolago in October. The Italian war bulletin reported 34 dead in the raid.',
++    'The officers’ club had been bombed and the town hall had lost its seaward wing. The youth headquarters still stood.',
++    'A bank took the place of the youth headquarters. The clock tower still marks the way from the quay to the market.'
++  ];
++  const STATES = { new: 'Newly shown', early: 'Earlier buildings', open: 'Date uncertain', rising: 'Under construction', gone: 'Lost', under: 'Underground' };
++  const slug = i => YEARS[i][1].replaceAll(' ', '-');
++  const name = p => p.label || place[p.site].en;
++  // Via Querini shares one key between the shops and the later eastern houses.
++  const partId = p => p.key === 'querini' && p.label ? 'querini-east' : p.key;
++  const tag = p => /^(villa|workers|palazzina)-[0-9]+$/.test(p.key) ? name(p) + ' · ' + p.key.split('-')[1] : name(p);
++  const state = (p, i) => {
++    const y = YEARS[i][0];
++    if (p.to && p.to < y) return 'gone';
++    if (p.from > y) return p.begun != null && p.begun <= y ? 'rising' : null;
++    if (p.sure === 'underground') return 'under';
++    if (p.sure !== 'dated') return 'open';
++    return i && p.from > YEARS[i - 1][0] ? 'new' : 'early';
++  };
++  const parts = T.parts.map((p, j) => {
++    const e = svg('path', { d: p.d, role: 'button', tabindex: 0, 'aria-controls': 'sheet' });
++    const title = svg('title', {}); title.textContent = tag(p); e.append(title);
++    const show = () => go(year, p.site, j, 'map');
++    e.addEventListener('click', show);
++    e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); show(); } });
++    map.append(e);
++    return { ...p, e, j };
+   });
+-  const bay = svg('text', { x: 690, y: 540, class: 'bay', 'text-anchor': 'middle' }); bay.textContent = 'Lakki Bay'; map.append(bay);
+-
+-  YEARS.forEach(([, name], i) => {
+-    const li = el('li'), b = el('button', { type: 'button' }, name);
+-    b.addEventListener('click', () => go(i, open)); li.append(b); $('years').append(li);
+-  });
+-  $('now').addEventListener('change', draw);
+-
+-  const stands = (p, y) => p.from <= y && !(p.to && p.to < y);
+-  const rising = (p, y) => p.begun <= y && p.from > y;
+-  const lost = (p, y) => p.to && p.to < y;
+-  const seen = (p, y) => stands(p, y) || rising(p, y) || lost(p, y);
+   const never = T.places.filter(p => !parts.some(q => q.site === p.key));
++  const marks = group('<text class="bay" x="625" y="564" text-anchor="middle">Lakki Bay</text>' +
++    '<text x="927" y="86" text-anchor="middle">N</text><path d="M927 97L918 130 927 124 936 130Z"/>' +
++    '<path d="M705 625v9h100v-9" fill="none" stroke="currentColor" stroke-width="2"/>' +
++    '<text x="755" y="662" text-anchor="middle">100 m</text>', 'marks');
++  marks.setAttribute('aria-hidden', 'true');
++  const ring = svg('circle', { class: 'ring', r: 0, 'aria-hidden': 'true' }); map.append(ring);
++
++  let selected = null, close = false, overlay = false;
++  YEARS.forEach(([, date], i) => $('years').add(new Option(date, i)));
++  $('years').addEventListener('change', () => go(Number($('years').value), open, selected, 'date'));
++  $('prev').onclick = () => go(year - 1, open, selected, 'date');
++  $('next').onclick = () => go(year + 1, open, selected, 'date');
++  $('now').onchange = () => { overlay = $('now').checked; background(); };
++  $('zoom').onclick = () => { close = !close; frame(); };
++
++  function background() {
++    const y = YEARS[year][0], today = y === 2026;
++    $('now').checked = overlay || today;
++    $('now').disabled = today;
++    now.style.display = today || overlay ? '' : 'none';
++    old.style.display = today ? 'none' : ''; after.style.display = today ? '' : 'none';
++    kerbs.style.display = y >= 1935 && !today ? '' : 'none';
++    wall.style.display = y >= 1935 ? '' : 'none';
++  }
++
++  function frame() {
++    const active = parts[selected];
++    if (!active) close = false;
++    const box = active?.e.getBBox();
++    const cx = box ? box.x + box.width / 2 : 0, cy = box ? box.y + box.height / 2 : 0;
++    const w = box ? Math.max(360, box.width + 50, (box.height + 50) * 900 / 655) : 900;
++    const h = w * 655 / 900;
++    map.setAttribute('viewBox', close ? [cx-w/2, cy-h/2, w, h].join(' ') : '75 35 900 655');
++    marks.style.display = close ? 'none' : '';
++    ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
++    ring.setAttribute('r', box ? Math.hypot(box.width, box.height) / 2 + 9 : 0);
++    $('zoom').disabled = !active;
++    $('zoom').textContent = close ? 'Whole bay' : 'Closer view';
++    $('zoom').setAttribute('aria-pressed', close);
++    // A cropped chart must not send the keyboard to off-screen paths.
++    parts.forEach(p => {
++      let outside = !state(p, year);
++      if (close && !outside) {
++        const b = p.e.getBBox();
++        outside = b.x + b.width < cx-w/2 || b.x > cx+w/2 || b.y + b.height < cy-h/2 || b.y > cy+h/2;
++      }
++      p.e.setAttribute('tabindex', outside ? -1 : 0);
++      p.e.setAttribute('aria-hidden', outside);
++    });
++  }
+
+   function draw() {
+-    const y = YEARS[year][0], before = year ? YEARS[year - 1][0] : 0;
+-    document.querySelectorAll('#years button').forEach((b, i) => b.setAttribute('aria-pressed', i === year));
+-    $('when').textContent = y === 2026 ? 'today' : (y === 1938 ? 'on ' : year === 9 ? 'at the ' : 'in ') + YEARS[year][1].replace('End', 'end');
+-    now.style.display = y === 2026 || $('now').checked ? '' : 'none';
+-    old.style.display = y === 2026 ? 'none' : ''; after.style.display = y === 2026 ? '' : 'none';
+-    kerbs.style.display = y >= 1935 && y !== 2026 ? '' : 'none';
+-    wall.style.display = y >= 1935 ? '' : 'none';
++    $('years').value = year;
++    $('prev').disabled = !year; $('next').disabled = year === YEARS.length - 1;
++    background();
++    const counts = {};
+     parts.forEach(p => {
+-      const c = p.sure === 'underground' ? ' under' : lost(p, y) ? ' gone' : rising(p, y) ? ' rising' : p.sure !== 'dated' ? ' open' : p.from > before && year ? ' new' : '';
+-      p.e.setAttribute('class', 'b' + c + (p.site === open ? ' on' : ''));
+-      p.e.style.display = seen(p, y) ? '' : 'none';
++      const kind = state(p, year);
++      p.e.style.display = kind ? '' : 'none';
++      if (!kind) return;
++      counts[kind] = (counts[kind] || 0) + 1;
++      p.e.setAttribute('class', 'b ' + kind + (p.j === selected ? ' on' : ''));
++      p.e.setAttribute('aria-pressed', p.j === selected);
++      p.e.setAttribute('aria-label', tag(p) + '. ' + STATES[kind] + '. ' + p.how);
+     });
+-    const n = parts.filter(p => stands(p, y) && p.sure !== 'underground').length, r = parts.filter(p => rising(p, y)).length;
+-    $('count').textContent = `${n} buildings shown${r ? `, ${r} being built` : ''}` + (y < 1932 ? '. Other houses stood here too' : '');
+-    sheet(y);
+-  }
+-
+-  function sheet(y) {
++    document.querySelectorAll('[data-state]').forEach(s => { s.hidden = !counts[s.dataset.state]; });
++    const n = (counts.early || 0) + (counts.new || 0) + (counts.open || 0);
++    let count = n + ' building outlines';
++    if (counts.open) count += ' (' + counts.open + ' with uncertain dates)';
++    if (counts.rising) count += ' · ' + counts.rising + ' under construction';
++    if (counts.gone) count += ' · ' + counts.gone + ' lost';
++    if (counts.under) count += ' · ' + counts.under + ' underground';
++    $('count').textContent = YEARS[year][1] + ' · ' + count;
++    frame();
++    sheet();
++  }
++
++  function sheet() {
+     const s = $('sheet'); s.replaceChildren();
+     if (!open) {
++      s.append(el('h2', { id: 'when' }, YEARS[year][1]), el('p', { class: 'lead-date' }, NOTES[year]));
+       const list = (title, items) => {
+         if (!items.length) return;
+         const ul = el('ul', { class: 'all' });
+-        items.forEach(([key, name, note]) => { const li = el('li'), b = el('button', { type: 'button', 'data-key': key }, name); b.append(el('small', {}, note)); b.addEventListener('click', () => go(year, key)); li.append(b); ul.append(li); });
+-        s.append(title.level === 2 ? el('h2', {}, title.text) : el('h3', {}, title), ul);
++        items.forEach(([key, label, note, j]) => {
++          const li = el('li'), b = el('button', { type: 'button', 'data-key': key, 'data-part': j ?? '' }, label);
++          b.append(el('small', {}, note));
++          b.addEventListener('click', () => go(year, key, j, 'list'));
++          li.append(b); ul.append(li);
++        });
++        s.append(el('h3', {}, title), ul);
+       };
+-      // One line for each building, or one for each house where a group is known by the names of its houses.
+-      const rows = want => { const done = new Set(); return parts.filter(want).sort((a, b) => b.from - a.from)
+-        .map(p => [p.site, p.label || place[p.site].en, p.how.split(/[;.]/)[0]]).filter(r => !done.has(r[1]) && done.add(r[1])); };
+-      list({ level: 2, text: y === 2026 ? 'Standing today' : 'Standing' }, rows(p => stands(p, y)));
+-      list('Being built', rows(p => rising(p, y)));
+-      list('Lost', rows(p => lost(p, y)));
+-      list('Drawn and never built', never.map(p => [p.key, p.en, p.dates]));
++      for (const [kind, title] of Object.entries(STATES)) {
++        const rows = parts.filter(p => state(p, year) === kind).sort((a, b) => b.from - a.from);
++        list(title, rows.map(p => [p.site, tag(p), p.how.split(/[;.]/)[0], p.j]));
++      }
++      list('Drawn and never built', never.map(p => [p.key, p.en, p.dates, null]));
+       return;
+     }
+     const p = place[open], q = parts.filter(r => r.site === open);
+-    const back = el('button', { type: 'button', class: 'small' }, '← All buildings'); back.addEventListener('click', () => go(year, null));
+-    s.append(back, el('h2', { lang: 'it' }, p.it), el('p', {}, p.en));
++    const back = el('button', { type: 'button', class: 'return' }, '← All buildings');
++    back.addEventListener('click', () => go(year, null, null, 'back'));
++    const heading = el('h2', { lang: 'it', tabindex: -1 }, p.it);
++    s.append(back, heading, el('p', {}, p.en));
++    const chosen = parts[selected];
++    const status = chosen ? (tag(chosen) === p.en ? '' : tag(chosen) + ' · ') + STATES[state(chosen, year)] : 'Drawn and never built';
++    s.append(el('p', { class: 'state-date' }, YEARS[year][1] + ' · ' + status));
++    if (chosen) {
++      const locate = el('button', { type: 'button', class: 'return' }, 'Locate on the plan');
++      locate.onclick = () => {
++        close = true; frame(); $('zoom').focus({ preventScroll: true });
++        $('plan').scrollIntoView({ block: 'start' });
++      };
++      s.append(locate);
++    }
+     const f = el('dl', { class: 'facts' }), row = (a, b) => b && f.append(el('dt', {}, a), el('dd', {}, b));
+     row('Architect', p.architect); row('Dates', p.dates);
+-    [...new Map(q.map(r => [r.how, r.label])).entries()].forEach(([h, l]) => row(l || 'Built', h));
++    const dates = new Map();
++    for (const part of q) {
++      if (!dates.has(part.how)) dates.set(part.how, []);
++      if (part.label || q.some(r => r.how !== part.how)) dates.get(part.how).push(tag(part));
++    }
++    dates.forEach((names, note) => row(names.join(', ') || 'Built', note));
+     row('Rests on', p.rests); row('Today', p.today); s.append(f);
+     const t = el('div', { class: 'prose' }); p.text.forEach(x => t.append(el('p', {}, x))); s.append(t);
+     p.pictures.forEach(([file, cap, src]) => { const g = el('figure'), i = el('img', { src: `archive/${file}`, alt: cap, loading: 'lazy' }); g.append(i, el('figcaption', {}, `${cap.replace(/\.$/, '')}. ${src}`)); s.append(g); });
+@@ -90,22 +187,40 @@
+     if (p.sources && p.sources.length) { s.append(el('h3', {}, 'Sources')); const u = el('ul'); p.sources.forEach(x => { const li = el('li'); li.append(x.url ? el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.text) : x.text); u.append(li); }); s.append(u); }
+   }
+
+-  function go(y, b) {
+-    if (b && !never.some(p => p.key === b) && !parts.some(p => p.site === b && seen(p, YEARS[y][0]))) b = null;
+-    const moved = b !== open, left = open; year = y; open = b;
+-    history.replaceState(null, '', '#' + YEARS[y][1].replace(/ /g, '-') + (b ? '-' + b : ''));
++  function go(i, key, j, cause) {
++    const previous = selected, left = open;
++    year = i;
++    const candidates = parts.filter(p => p.site === key && state(p, year));
++    const chosen = Number.isInteger(j) && j >= 0 ? candidates.find(p => p.j === j) : candidates[0];
++    selected = chosen?.j ?? null;
++    open = chosen || never.some(p => p.key === key) ? key : null;
++    if (cause !== 'date') close = false;
++
++    const hash = '#' + slug(i) + (open ? '-' + open : '') +
++      (chosen && candidates.length > 1 ? '~' + partId(chosen) : '');
++    if (hash !== location.hash) history.replaceState(null, '', hash);
+     draw();
+-    if (!moved || !left && !b) return;
+-    const to = b ? $('sheet').querySelector('button') : $('sheet').querySelector(`[data-key="${left}"]`);
+-    if (to && started) to.focus({ preventScroll: true });
+-    if (b && innerWidth <= 900) $('sheet').scrollIntoView({ block: 'start' });
+-  }
+-  let started = false;
++    if ((cause === 'map' || cause === 'list' || cause === 'link') && open) {
++      const heading = $('sheet').querySelector('h2');
++      heading.focus({ preventScroll: true });
++      $('sheet').scrollIntoView({ block: innerWidth <= 900 ? 'start' : 'nearest' });
++    } else if (cause === 'back') {
++      const target = [...$('sheet').querySelectorAll('[data-key]')].find(b =>
++        b.dataset.key === left && b.dataset.part === String(previous ?? ''));
++      target?.focus();
++    } else if (cause === 'date' && document.activeElement.tagName === 'BODY') {
++      $('years').focus({ preventScroll: true });
++    }
++  }
++
+   function read() {
+-    let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken address opens the first view */ }
+-    const b = T.places.map(p => p.key).find(k => h.endsWith('-' + k)) || null;
+-    const i = YEARS.findIndex(y => y[1].replace(/ /g, '-') === (b ? h.slice(0, -b.length - 1) : h));
+-    go(i < 0 ? 5 : i, b);
+-  }
+-  addEventListener('hashchange', read); read(); started = true;
++    let h = '';
++    try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* use the default year */ }
++    const i = YEARS.findIndex((_, n) => h === slug(n) || h.startsWith(slug(n) + '-'));
++    const [key, sub] = i < 0 ? [] : h.slice(slug(i).length + 1).split('~');
++    const j = parts.findIndex(p => p.site === key && partId(p) === sub);
++    go(i < 0 ? 5 : i, sub && j < 0 ? null : key || null, j, 'link');
++  }
++  addEventListener('hashchange', read);
++  read();
+ })();

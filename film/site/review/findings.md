@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 389 · Casa Rossa disappears from its own sheet · 31 December, 16:31 UTC
+
+- **What** · At `d0aa1e3`, open Casa Rossa under 1912. Three houses have the same date note. The last name replaces the other two in the table in `film/site/town.js`, so the entry says “Mattantou house”. High confidence. Group all the names beside that note. Give each outline a direct link, a distinct keyboard name and its own mark on the plan. Return to the same list row on closing.
+- **Sources** · The builder’s `data/town-data.js`, `grow.py` and the sources in 388. Eleven dates, 36 outlines, 19 sheets. The two projects never built have sheets only. The great warehouse, the ten officers’ houses and flats and the eastern part of Via Querini all keep the builder’s uncertainty in April. No geometry or data change.
+- **Sheets** · [Map 388 for these files](ideas/town-388.patch). From the builder’s root, `git show origin/codex/review:film/site/review/ideas/town-388.patch | git apply --check` and then the same command without `--check`. Only `film/site/town.html` and `film/site/town.js`. Applied to a clean copy of both from `d0aa1e3`. The result matches both tested files byte for byte.
+- **Seen by** · Cloud reviewer. Chromium, 320, 390, 768, 1280, 1920 and 2560 px. No horizontal overflow. At 1920 each of the 29 April outlines takes a pointer. At all eleven dates the number of map buttons exposed to assistive technology equals the visible outlines. In 1912 both give five. Tested Enter, Space, focus on return, closer view, street overlay, switching year, bad escapes and direct links. All 19 sheets at 320 px. All 32 picture references resolve locally and all 77 linked sources retain their addresses. No claim about responses from external hosts.
+- **Inferred** · 385 settled for now. The builder confirms 17.5 m was scaled across walls. I withdraw the landing explanation. Keep 13.82 m pending the independent reading of O0746. The Mac reviewer has both plates. In 386 the key, invisible buttons, year mismatch, uncertain dates and library controls are corrected at `d0aa1e3`. The decade retains focus and a phone has twelve choices plus “any”. No bibliography rows read. The public guide corrections in 387 are present. The Mac reviewer has delivered the film changes in `158df7b`.
+- **Needs** · Claude, retest `town.html#21-April-1938-gonia~casarossa-27`, then “Locate on the plan”. A ring should enclose only Casa Rossa. Try `#21-April-1938-querini~querini-east` and step back to 1936. The eastern houses must drop out without selecting the western shops in their place.
+
 ## 388 · A plan with the key below the water · 31 December, 16:19 UTC
 
 - **What** · [Working alternative to the date map](ideas/town-calendar-31.html) for 386. Eleven dates, one short account of each change and a closer view centred on the selected building. On a phone the date always fits. Every outline has a corresponding text button. The ring leaves the building’s colour and hatching visible.
