@@ -764,31 +764,35 @@
       "dates": "Ready to open by late November 1933, altered in 1939",
       "status": "Demolished after the war",
       "where": "Beside the customs house on the quay",
+      "today": "The Casa del Balilla survived the war. It was pulled down after the islands passed to Greece and a bank took its place.",
+      "enter": "Look inland from the former customs house. The three arches survive on paper. There’s no hall to enter. Checked 31 December 2026.",
       "text": [
-        "Look just beyond the customs house in the photograph from the air. The higher roof belonged to the hall of the Casa del Balilla, the local base of Italy’s Fascist youth organisation. On 28 November 1933 the Messaggero di Rodi announced the inauguration of both buildings.",
-        "From the street to the west you would have seen three tall arches. From the air you can count windows in the back wall. It takes both views to work out how the high hall sat behind the low porch."
+        "Three arches, but you can walk through only two. The one on the left is a window. The little squares of glass go almost all the way down to the pavement.",
+        "At the foot of the drawing two boys are marching in step. Armando Bernabiti gave them a building of their own. The Casa del Balilla was the local headquarters of the Fascist youth organisation.",
+        "Put the drawing down and find the customs house on the photograph from the air. Just behind it a high roof gives away the size of the hall. It ran well back beyond the little porch."
       ],
-      "rests": "The 1933 perspective gives the entrance. Two rear bays on the aerial photograph and number 59 on the plan help place the hall. The depth of the building is approximate.",
+      "rests": "A drawing gives the arches. The plan of the plot and photographs from the air give the position and width of the hall. We furnished it as a gymnasium of the time. We have no photograph of the equipment in use here.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 232", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258"},
         {"text": "Municipality of Leros (lerosisland.gr), Historical Tourism", "url": "https://lerosisland.gr/en/listings/istorikos-tourismos/"},
         {"text": "AIAL, Evoluzione post-bellica di Leros (2017)", "url": "https://www.aial.gr/evoluzione-post-bellica-di-leros/"},
         {"text": "Municipality of Leros (lerosisland.gr), Architecture (in Greek)", "url": "https://lerosisland.gr/arxitektoniki/"},
-        {"text": "War damage and later demolition", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/22-what-was-lost-and-what-was-saved.md"}
+        {"text": "War damage and later demolition", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/22-what-was-lost-and-what-was-saved.md"},
+        {"text": "How we checked the width of the hall", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/survey/balilla-width-31.md"}
       ],
       "pair": {"caption": "The three arches in the 1933 drawing and the reconstruction of the lost hall.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 232"},
       "map": {"x": 829, "y": 387, "pin": [48, -26], "pinSmall": [26, -22]},
       "stills": [
         {"view": "front", "alt": "The three arches of the Casa del Balilla"},
-        {"view": "hero", "alt": "A leather vaulting horse in the gymnasium, with sun from the tall windows across it and wall bars behind", "caption": "A study for the lost gymnasium. Light from the high windows falls across the vaulting horse and the wall bars."},
+        {"view": "hero", "alt": "A leather vaulting horse in the gymnasium, with sun from the tall windows across it and wall bars behind", "caption": "The light comes through the tall windows on to the horse and the wall bars. We chose the equipment."},
         {"view": "corner", "alt": "The tall glazed corner"},
         {"view": "back", "alt": "The stepped rear of the hall"},
-        {"view": "arches", "alt": "Under the three arches"},
-        {"view": "air", "alt": "The Casa del Balilla from above"}
+        {"view": "arches", "alt": "Under the three arches", "caption": "From the street, two ways into the porch. Glass fills the third arch."},
+        {"view": "air", "alt": "The Casa del Balilla from above", "caption": "The low roofs at the back disappear from view when you stand in front of the building."}
       ],
       "tale": {
-        "title": "What survived the bombing?",
-        "text": "The youth headquarters survived the war. It was pulled down after 1947 and a bank took its place."
+        "title": "Two doors open in the new town",
+        "text": "In November 1933 the paper in Rhodes announced the inauguration of the customs house and the Casa del Balilla together. The issue is dated the 28th. We still don’t know the day the boys first came in."
       },
       "walk": "Approach the three arches from the quay and go round to the high roof at the back.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=D3#model"}
