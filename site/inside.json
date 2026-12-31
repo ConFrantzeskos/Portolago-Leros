@@ -1,5 +1,5 @@
 {
- "note": "Places are metres from the middle of the court: x east, y up, z south. `at` is where one stands, `look` what one faces.",
+ "note": "Places are metres from the middle of each building: x east, y up, z south. `at` is where one stands, `look` what one faces.",
  "walks": [
   {
    "key": "market",
@@ -681,6 +681,114 @@
       -1.52,
       14.6,
       -2.81
+     ]
+    }
+   ],
+   "sun": [
+    0.38234,
+    0.76139,
+    0.52355
+   ],
+   "strength": [
+    1.1459,
+    1.0657,
+    0.9511
+   ],
+   "exposure": 2.3
+  },
+  {
+   "key": "villas",
+   "file": "walk-villas.glb",
+   "phone": "walk-villas-phone.glb",
+   "start": {
+    "at": [
+     22.05,
+     5.29,
+     -4.99
+    ],
+    "look": [
+     8.06,
+     6.09,
+     -9.43
+    ]
+   },
+   "stops": [
+    {
+     "name": "The street",
+     "at": [
+      22.05,
+      5.29,
+      -4.99
+     ],
+     "look": [
+      8.06,
+      6.09,
+      -9.43
+     ]
+    },
+    {
+     "name": "The porch",
+     "at": [
+      12.01,
+      5.34,
+      -8.46
+     ],
+     "look": [
+      4.83,
+      5.59,
+      -3.78
+     ]
+    },
+    {
+     "name": "The hall",
+     "at": [
+      2.24,
+      5.79,
+      -6.38
+     ],
+     "look": [
+      3.75,
+      5.64,
+      -1.14
+     ]
+    },
+    {
+     "name": "The living room",
+     "at": [
+      5.95,
+      5.81,
+      -14.57
+     ],
+     "look": [
+      4.64,
+      5.34,
+      -7.65
+     ]
+    },
+    {
+     "name": "The kitchen",
+     "at": [
+      2.19,
+      5.81,
+      -10.44
+     ],
+     "look": [
+      -0.96,
+      5.34,
+      -11.71
+     ]
+    },
+    {
+     "name": "The bedroom",
+     "at": [
+      0.96,
+      5.81,
+      3.42
+     ],
+     "look": [
+      3.03,
+      5.29,
+      -0.65
      ]
     }
    ],
