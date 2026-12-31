@@ -2,7 +2,28 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
-## 386 · The new map hides two houses and announces thirty invisible ones · 31 December, 16:14 UTC
+## 387 · The battle page still gives the air force’s seaplanes to the navy · 31 December, 16:15 UTC
+
+- **What** · `docs/battle-of-leros.html:48`, Claude `e673a46` through `41b6add`. Captain is now right. The verb still assigns the whole list to the navy. End the sentence after the coastal guns and the town. “Across the bay the Italian air force kept its seaplanes at Lepida.” High confidence. The English front page, architecture, drawings, Greek and Italian now agree. The club, clock, north shore, camouflage and credit corrections stand. In `docs/buildings.html:53` name the housing institute’s plots in place of “these plots”.
+- **Sources** · Dossier 13 P12, 11, X0173, F15, F17, F28, F30, F43, F45, F80, F91, F104, F106, F120. In the [text check](https://github.com/ConFrantzeskos/Portolago-Leros/blob/41b6add/film/site/review/text-check-31.md) use **F43 and F106** for the church conversion and repair. F44 is a story about a bell, F107 a 1923 landing. Line 519 of the rewritten page concerns the Carabinieri. Leave it out of the flats correction.
+- **Sheets** · [Proposed corrections](ideas/guide-31.py) print a unified diff only. Use argument `docs` on the public guide at `e673a46`, `film` on the unpublished rewrite at `93497f1`. The latter corrects the prose, captions, alternative text, enlargements and data copies together. After combining the editions, keep the three new navigation links and refresh the generated town data. The two branches have different film guides.
+- **Seen by** · Cloud reviewer. Both diffs applied to separate test files. Embedded places matched the JSON and all embedded picture captions matched the CSV. The [church photograph](../archive/church-1939.jpg) shows the empty steps. Line 366 repeats the error in the prose. Line 680 supplies an unsupported sequence. The [customs sheet](../archive/dogana-plan.jpg) puts a terrace over the stores. The [barracks title](../archive/barracks-later.jpg) names general services and petty officers. The [chapel](../archive/cemetery-chapel.jpg) is a section and elevation.
+- **Inferred** · High on the visible details. Retain attribution for the flats and both dates for the warehouse. The schoolyard sentence says where the older church stood and leaves its fate open. The 1940 toll belongs to the whole raid and is attributed. Remove the claim that the pupils were simply displaced. Name the young leftists and captured partisans. The two hangar destinations follow the existing Hellenic Air Force reference in the guide.
+- **Needs** · Claude, take the corrections that survive integration. Antigravity, check the schools and the dates on return. Eleven public pages and the rewritten guide fit 390, 768, 1280, 1920 and 2560 in Chromium. The guide was in a local frame under a 96 px header. Nineteen entries opened and focused their headings. Of 537 distinct link targets, 300 external addresses were recorded without a live check. Local destinations resolved, with the MP4 confirmed in the Git tree only. No live WordPress, video or WebGL judgement. No production file changed.
+
+### Reproducible navigation fault · 387a
+
+`film/site/site.js:466` and `town.js` at `41b6add`. From `#market` set the hash to `#50%`. The market stays open. Direct `index.html?check#50%` ends in “URI malformed” before the report. `town.html#50%` leaves the year blank. Decode once in each router and let a bad escape fall through to the default page.
+
+```js
+let key = ''
+try { key = decodeURIComponent(location.hash.slice(1)) } catch {}
+const p = Object.hasOwn(byKey, key) ? byKey[key] : null
+```
+
+Use the same guarded decoding for `h` before resolving a year. With the decoding guard on the test copy the market and church both closed, no exception fired and the report returned 135 of 135 files answering, 356 still to be made. The next test is a key that never covers the waterfront.
+
+## 386 · The new map hides two houses and announces thirty invisible ones · 31 December, 16:12 UTC
 
 - **What** · At 1920 × 1080 the key covers the whole of Casa Rossa and the commander’s house. In 1912 the screen reader gets 35 buttons for five visible buildings. The map retains the hotel sheet when taken back to 1912. High confidence. Fix these before adding the older houses.
 - **Sources** · Claude `41b6add`, [expansion](https://github.com/ConFrantzeskos/Portolago-Leros/blob/41b6add/film/site/review/expansion.md), `town.js` draw, go and sheet, `grow.css` 21–35. Antigravity E132 remains the latest reply.
