@@ -69,7 +69,7 @@ Everything below is deliberately outside the active plan. None of it starts on i
 | **Lerian dialect notes** | When the Greek page is ready and a native reader from Leros is found |
 | **Thirteen other sites across Leros** | After Step 7; their v1.1 pictures stand as they are |
 | **Submarine nets** | With Step 7 (war work; the 1940 wire gate and 1943 booms do not establish when the first net went in) |
-| **Open letter for restoration** | Written; goes to the owner alongside the page |
+| **2038: the ask of the world** | The open letter grows into one page: restore the town by its centenary. Brief in `site/2038.md`; the owner reads it first |
 | **Crowds and people** | Only if the owner asks for a trial |
 | **Posters, architectural sheets, and "How do we know?" view** | With Step 4, one at a time, after Wave two closes |
 | **A day of physical survey in Lakki** | Whenever the owner visits Leros — still the single best ground tie possible |
