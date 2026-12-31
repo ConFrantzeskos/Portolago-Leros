@@ -20,6 +20,6 @@ The published `Leros.blend` (v1.1.0) has no ground in one patch of about 2.8 kmÂ
 
 `inside.js` opens one building as `docs/inside-3d.js`, for the page `walk.html`. Its file comes from `pipeline/vision/walk/bake.py`, which holds two colours for every corner: the paint, and the soft light of sky and sunlit walls. The sun itself is drawn in the browser, so shadows stay sharp up close.
 
-1. Bake: `python pipeline/vision/walk/bake.py <town or module>.blend out.glb --at <east> <north> --rays 48`. The last lines give the sun for `site/inside.json`.
+1. Bake: `python pipeline/vision/walk/bake.py <town or module>.blend out.glb --at <east> <north> --rays 48`. The last lines give the sun for `site/inside.json`. Parts named Scar, which show a building's ruins, are left out. `--thin name=share` lightens heavy planting, for example `--thin tamarisk=0.03`.
 2. Pack for a computer: `gltfpack -i out.glb -o site/walks/walk-<key>.glb -cc -kn -kv -vp 16 -vc 8 -vn 8 -si 0.4 -se 0.0006`. For a phone: `-vp 15 -si 0.15 -se 0.0015`, named `walk-<key>-phone.glb`. Without `-se`, brickwork melts into smooth arches.
 3. Add the building and its stops to `site/inside.json`. The site then grows its own "Go inside" on the building's page and on the map.

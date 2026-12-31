@@ -30,7 +30,8 @@ p.add_argument("blend"); p.add_argument("out")
 p.add_argument("--at", type=float, nargs=2, required=True)
 p.add_argument("--near", type=float, default=19); p.add_argument("--fine", type=float, default=0.5); p.add_argument("--wide", type=float, default=1.4)
 p.add_argument("--rays", type=int, default=64); p.add_argument("--hour", type=float, default=10.5); p.add_argument("--leaves", type=float, default=0.12)
-p.add_argument("--ground", type=float, default=0.8); p.add_argument("--save"); p.add_argument("--cards", help="a file that keeps the light measured, to be used again"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="", help="names to leave out, a regular expression")
+p.add_argument("--ground", type=float, default=0.8); p.add_argument("--save"); p.add_argument("--cards", help="a file that keeps the light measured, to be used again"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="^Scar", help="names to leave out, a regular expression")
+p.add_argument("--thin", action="append", default=[], help="name=share: keep this share of the triangles of every part with the name, for example tamarisk=0.03")
 a = p.parse_args([x for x in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else sys.argv[1:])
 t0 = time.time()
 say = lambda *x: print(f"{time.time() - t0:6.1f} s", *x, flush=True)
@@ -86,9 +87,10 @@ def corners(me, m):
 paints, soup, looks, rows = [], [], [], []
 for name, me, m in parts:
     low = name.lower(); leafy = any(w in low for w in LEAFY); sheet = False
-    if leafy and sum(len(f.vertices) - 2 for f in me.polygons) > 4000:
+    share = next((float(t.rsplit("=", 1)[1]) for t in a.thin if re.search(t.rsplit("=", 1)[0], name)), a.leaves)
+    if (leafy or share != a.leaves) and sum(len(f.vertices) - 2 for f in me.polygons) > 4000:
         ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob)
-        ob.modifiers.new("thin", "DECIMATE").ratio = a.leaves
+        ob.modifiers.new("thin", "DECIMATE").ratio = share
         me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         bpy.data.objects.remove(ob)
     else:                                                                # every solid shows its outer face
