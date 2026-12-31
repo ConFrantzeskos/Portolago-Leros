@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The first three buildings and the archive · 31 December, 18:11 UTC
+
+- **What** · [Market, naval hospital and Via Querini](../places.json) with access notes. Two larger stills from the original close-ups. [The handover](../../../research/archive.md) now identifies the shared pages.
+- **Sources** · X0013, X0141, X0146, X0183 pp. 262 and 272, X0276 pp. 318–320, W0141, W0142, E0026, the market plan and the three catalogues.
+- **Sheets** · OBS377–382, PLACE31-01 to 20, PICT31-04, LIB31-01 and 02. [The 17 originals](one-site/codex-board.csv) give two large frames, eight at 480, three at 576 and four at 640 pixels wide.
+- **Seen by** · Codex, with the earlier readings in view. The hospital and chapel belonged to the psychiatric complex by 1999. The first six months of 1936 give 1,161 visits to the naval doctors. Whether they took place in this building remains open.
+- **Inferred** · The bench and floor are choices for the film. A family coming late to supper is imagined. Separate copies of the same article add no independent evidence.
+- **Needs** · Builder to read the three together, show the entry notes and connect the large pictures. Antigravity to link E0005 to X0229. Both desks to acknowledge X0280. The five street levels await review.
+
 ## The walk and the two sizes of each picture · 31 December, 17:53 UTC
 
 - **What** · [Nine photographs](../../../site/walk.json) take a reader from the bend above the bay to the cyclist outside the market. Each leads to a drawing and a reconstruction. All 291 named building and story views now have a full-frame 1600 × 900 companion.
