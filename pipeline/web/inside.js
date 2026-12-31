@@ -65,7 +65,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
         const h = walk.see(x, y), c = h?.mesh.geometry.attributes.color_1;
         seen.push(h ? 4 * c.getY(h.face.a) ** 2 : 0.9);
       }
-      eye.to = exposure * Math.min(6, Math.max(0.75, (0.4 / Math.max(0.01, seen.sort((a, b) => a - b)[8])) ** 0.7));
+      eye.to = exposure * Math.min(10, Math.max(0.75, (0.4 / Math.max(0.01, seen.sort((a, b) => a - b)[8])) ** 0.7));
       if (!open) open = eye.to;
     }
     open += (eye.to - open) * 0.05; renderer.toneMappingExposure = open;
