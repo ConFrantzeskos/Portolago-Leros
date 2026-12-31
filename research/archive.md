@@ -11,6 +11,8 @@ The private inventory covers 355 IDs. There are 238 Codex originals, another 75 
 
 [Both desks were asked](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8262072064) to open the inventory and verify X0280. The branch comparison establishes which records each desk has. Only the recipient can confirm opening the private copy.
 
+[The builder confirmed](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8262136075) opening the inventory and X0280 and reading the expected 281,314 bytes. The digest check was done on the Mac. Antigravity’s acknowledgement is outstanding.
+
 ## One source, two records · 31 December
 
 The two records with identical files in the receipt check below are X0148 and E0043, the KoiSPE history. The two AIAL pairs are X0139 with E0011 and X0140 with E0039. Their file digests differ, but each pair describes one article at the same canonical address. The three Codex records now point to Antigravity’s held records. The original files and all receipts remain in place.

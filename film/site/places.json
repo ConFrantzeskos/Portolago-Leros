@@ -390,11 +390,11 @@
       "today": "The navy’s hospital was rebuilt after the war. By 1999 the building and its chapel were part of the psychiatric hospital at Gonia. The chapel had been adapted for Orthodox worship. The tall windows over the entrance still look out into the trees.",
       "enter": "Public access is unknown. The hospital history describes the building and gives no arrangements for visitors. Checked 31 December 2026.",
       "text": [
-        "There’s a wooden bench in the entrance hall. Sit down for a minute. A dark line runs across the floor at your feet, turns in on itself, comes out and does it all over again. A Greek key, all the way across the terrazzo.",
-        "By the time the sun reaches the benches it’s come the whole width of the hall. Follow the handrail up to the landing and you can see why. Almost the whole wall is glass. Behind the entrance the four wings of the hospital enclose a garden.",
-        "The Italian navy built its new infirmary up the hill from the parade ground at Gonia. In the first six months of 1936 civilians made 1,161 visits to the navy’s doctors. We don’t know how many of them came up these steps. The old infirmary may still have been seeing patients."
+        "Someone has gone to the trouble of edging the beds of agaves with little white stones. You can follow the line of them across the garden in a photograph of the Italian naval infirmary at Gonia, taken in 1936.",
+        "There are two people standing together at the top of the steps on the left. Above their heads almost the whole wall is glass. You can pick out that bank of windows again in a photograph taken nearly ninety years later. Cars now stand where the garden was.",
+        "In the first six months of 1936 civilians made 1,161 visits to the navy’s doctors. We don’t know how many came up the hill from the parade ground to this building. The old infirmary may still have been seeing patients."
       ],
-      "rests": "The entrance and the little agaves in the garden appear in a photograph dated 1936. A plan of the naval base and photographs taken after the war give us the four sides of the court. We’ve furnished the waiting hall for the film. The bench and the pattern in the floor are our choices.",
+      "rests": "Two views of the entrance, dated 1936 and 2024, show what changed. In a close photograph of a passage floor, a Greek key runs across the threshold, one turn to a tile. The photograph belongs to a group associated with the health centre. It gives us the pattern. We chose the stair hall as its setting and put in the benches.",
       "sources": [
         {"text": "The Leros Way, “Leros Then & Now”, card 49, the entrance in 1936 and 2024", "url": "https://the-leros-way.com/wp-content/uploads/2024/10/49.webp"},
         {"text": "Municipality of Leros, on the builder, Impresa Urban, and the civilian visits", "url": "https://lerosisland.gr/en/listings/κτήριο-ναυτικού-νοσοκομείου/"},
@@ -405,12 +405,13 @@
         {"text": "The Leros Way, Leros’ underground hospital", "url": "https://the-leros-way.com/about_leros/leros-underground-hospital-a-wartime-secret-yet-to-be-fully-revealed-2/"},
         {"text": "AIAL, Il cimitero di Portolago", "url": "https://www.aial.gr/il-cimitero-di-portolago/"},
         {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
-        {"text": "The wartime hospital and shelter", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/19-damage.md"}
+        {"text": "The wartime hospital and shelter", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/19-damage.md"},
+        {"text": "The passage floor and where we put it in the film", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#infermeria-autonoma-r-marina"}
       ],
       "map": {"x": 175, "y": 203, "pin": [46, -34], "pinSmall": [22, -18]},
       "stills": [
         {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees", "caption": "The trees are still small enough to see the length of the building from the garden."},
-        {"view": "hero", "alt": "Sunlight crosses the Greek key border of the waiting hall floor between wooden benches", "caption": "A wheel at the edge of the picture, a bench against the wall and a strip of sun right across the terrazzo."},
+        {"view": "hero", "alt": "Sunlight crosses the Greek key border of the waiting hall floor between wooden benches", "caption": "The long benches and the strip of light are ours. A photograph gives us the black and cream pattern in the floor."},
         {"view": "card", "alt": "The front seen from where the photographer stood in 1936", "caption": "Look for the rows of little white stones round the beds of agaves in the 1936 photograph."},
         {"view": "court", "alt": "Flowerbeds edged with low hedges in the enclosed court", "caption": "A path runs round the flowerbeds. Behind them the middle bay comes forward into the garden."},
         {"view": "door", "alt": "The steps and the green door under the shield with its cross", "caption": "One white globe above the green doors. Higher up, a white cross on a red shield."},
@@ -420,7 +421,7 @@
         {"view": "hall", "alt": "The stair hall behind the right-hand porch, looking back to the doors", "caption": "The two flights of stairs meet above the doors. From the benches you can see out into the garden."},
         {"view": "west", "alt": "The stepped blocks of the west side", "caption": "Follow the line of the shutters until it breaks at the tall window of the stair."},
         {"view": "corner", "alt": "A glazed corner over a doorway on the west side", "caption": "At the corner the glass comes out over the door, giving it a little shelter."},
-        {"view": "floor", "alt": "A key pattern in the terrazzo floor", "caption": "The border turns back on itself again and again. Follow a single line past the end of the bench."},
+        {"view": "floor", "alt": "A key pattern in the terrazzo floor", "caption": "One turn of the Greek key to each tile. In the film the border runs across the foot of the stairs."},
         {"view": "window", "alt": "A tall window with a low rail", "caption": "Open the shutters and there’s just a thin rail between the window and the garden."},
         {"view": "rail", "alt": "Four thin bars of a balcony rail", "caption": "Four bars across the window. The uprights are almost lost against the frames behind them."},
         {"view": "bay", "alt": "Windows and narrow rails on the projecting bay facing the hospital garden", "caption": "The tall windows turn the two corners of the bay. Both look down on the flowerbeds."}
