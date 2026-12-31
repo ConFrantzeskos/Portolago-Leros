@@ -515,29 +515,32 @@
       "en": "The naval waterfront",
       "architect": "Not named in the sources used here",
       "dates": "Older houses, naval works from the 1920s to 1939",
-      "today": "The long warehouse, listed in 2023, retains only part of its roof.",
+      "today": "The long warehouse and the sailors’ barracks beside it were listed together in 2023. Only part of the warehouse roof survives.",
+      "enter": "You can pick out the warehouse across the bay. We haven’t verified a public route through the former base. Checked 31 December 2026.",
       "text": [
-        "At the western end of the bay, some houses predate the naval base. A waterside villa became headquarters. A second house probably accommodated unmarried officers. The commander lived higher up the hill.",
-        "The warehouse stands at right angles to the quay. A photograph dated 4 November 1935 shows the walls without a roof. The Ministry of Culture gives 1939 for the building. Farther along the waterfront, an old people’s home now stands on the site of the ice works."
+        "Start at the water’s edge with the house that has a row of arches downstairs. Somebody was living here before the Italian navy put a wall round Gonia.",
+        "The navy took the house for its headquarters. The commander lived up the slope. In an early drawing you can follow the roads from gate to gate and find a number for everything, down to the men’s mess. There’s no number for the family that used to live in the house.",
+        "One great building is still to come. In a photograph of a parade in 1935 you can see the walls of the port warehouse going up beside the sailors’ barracks. The Ministry of Culture gives 1939 for the building. We don’t know when the roof went on."
       ],
-      "rests": "The early numbered view identifies the houses. The parade photograph dates the warehouse walls. A 2021 survey gives the corners of the building. The truss spacing is estimated.",
+      "rests": "The early drawing gives the houses their uses. A Greek survey fixes the four corners of the warehouse. We had to decide how often the steel trusses repeat along its length. Of the ice works we know little more than the size.",
       "sources": [
-        {"text": "Martinoli and Perotti 1999, pp. 228–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
+        {"text": "Martinoli and Perotti 1999, pp. 230–231", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=256"},
         {"text": "AIAL, the parade of 4 November 1935", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
         {"text": "Italian Navy (Marina Militare), Luigi Mascherpa Gold Medal biography", "url": "https://www.marina.difesa.it/cosa-facciamo/storia/la-nostra-storia/medaglie/Pagine/MascherpaLuigi.aspx"},
         {"text": "Ufficio Storico della Marina Militare, Uomini della Marina 1861–1946, p. 478", "url": "https://musei.difesa.it/allegati/Uomini%20della%20Marina%201861-1946/files/basic-html/page478.html"},
         {"text": "Atheati Leros, Casa Rossa (in Greek)", "url": "https://atheatileros.com/ksenonas-axiomatikon-casa-rossa"},
-        {"text": "Records of the hospital and its buildings", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/21-after-the-war.md"}
+        {"text": "Records of the hospital and its buildings", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/21-after-the-war.md"},
+        {"text": "The two plots on the survey of July 2021, Greek Government Gazette, 25 May 2023, pp. 4646–47", "url": "https://ia37rg02wpsa01.blob.core.windows.net/fek/04/2023/20230400433.pdf#page=4"}
       ],
       "map": {"x": 258, "y": 503, "pin": [-34, -40], "pinSmall": [-16, -24]},
       "stills": [
-        {"view": "store", "alt": "The great store from the quay"},
+        {"view": "store", "alt": "The great store from the quay", "caption": "The loading doors are in the short end of the warehouse, facing the quay."},
         {"view": "glasses", "alt": "Naval field glasses standing on the terrace rail of the Casa Rossa", "caption": "The view across the bay from the terrace of the Casa Rossa, just above the eyepieces of a pair of field glasses."},
         {"view": "nave", "alt": "Inside the store, under its steel trusses"},
-        {"view": "mansion", "alt": "The Casa Rossa and its arched terrace"},
+        {"view": "mansion", "alt": "The Casa Rossa and its arched terrace", "caption": "The navy turned a house on the water into its headquarters."},
         {"view": "customs", "alt": "The probable officers’ house with its bracketed balcony", "caption": "Look under the balcony for the brackets that carry it out over the wall of the officers’ house."},
         {"view": "house", "alt": "The Mattantou house and its many-sided stair tower"},
-        {"view": "commander", "alt": "The commander’s villa on its terrace, early on a June morning"},
+        {"view": "commander", "alt": "The commander’s villa on its terrace, early on a June morning", "caption": "The commander could look down from his terrace to the water."},
         {"view": "mansion-front", "alt": "The Casa Rossa head on, with its flat roof behind a red band", "caption": "The red band across the front of the Casa Rossa hides the edge of the roof."},
         {"view": "arcade", "alt": "Under the arches of the Casa Rossa"},
         {"view": "porch", "alt": "The four arches of the Casa Rossa porch"},
@@ -545,13 +548,13 @@
         {"view": "corbel", "alt": "A half-round corbel beside the store gate"},
         {"view": "flank", "alt": "The buttressed side of the store"},
         {"view": "commander-terrace", "alt": "The commander’s terrace, with its scrolled iron rail"},
-        {"view": "ice-dock", "alt": "The loading platform of the ice works"},
+        {"view": "ice-dock", "alt": "The loading platform of the ice works", "caption": "We’ve given the ice works a platform and a short flight of steps. The arrangement is ours."},
         {"view": "shutter", "alt": "Louvred shutters on the house thought to have lodged unmarried officers", "caption": "The slats of the shutters let air through while the sun is on the wall."},
         {"view": "commander-east", "alt": "The harbour side of the commander’s villa"}
       ],
       "tale": {
         "title": "After the navy",
-        "text": "The first patients arrived at the state psychiatric institution in 1958. Accounts differ over the day and how many people landed. The buildings available to the institution at Gonia included the sailors’ barracks, the command building and the commander’s house."
+        "text": "In 1958 the first patients came by sea to the new psychiatric institution on Leros. Accounts differ about the day and how many people landed. At Gonia the institution took over the sailors’ barracks, the headquarters and the commander’s house."
       },
       "walk": "Follow the quay past the Casa Rossa and the ice works to the open roof of the warehouse.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=25#model"}
@@ -564,29 +567,33 @@
       "en": "Officers’ villas",
       "architect": "Rodolfo Petracco, by attribution",
       "dates": "Drawn in August 1935, building began in 1936",
+      "today": "From the street the easiest way to tell the houses apart is to follow the garden walls. Count the gates, then look for the doors behind them.",
+      "enter": "The walk stays on the pavement. The rooms and gardens on this page are reconstructions. Checked 31 December 2026.",
       "text": [
-        "Four villas, eight homes. Follow the fences and paths on the site plan. A garden may look like a single plot from the street, but the paths divide and there is a second front door round the side.",
-        "A corner window gives a view in two directions. A low wall lets the breeze in. Where money was tight the state housing institute saved on wallpaper, marble and decorative plaster. Each household kept its own entrance."
+        "Four villas. Eight front doors. If you can find only one, follow the garden wall round the corner.",
+        "The Italian state housing institute had a long list of things it was prepared to do without. Marble, wallpaper, decorative plaster. One thing it kept for every household was a way in and out of its own.",
+        "In one of the houses a curtain does the work of a wall. Pull it back and the sitting room and dining room become one long room. Even the position of that curtain is on the architect’s drawing."
       ],
-      "rests": "The August drawings show the entrances and gardens. Some of the ten villas and blocks of flats were still unfinished in August 1938. We cannot say which were ready in April.",
+      "rests": "The plans mark the beds, the bath and the kitchen range in the northern half of the first villa. We chose the fabrics, the planting and the breakfast on the table. Some of the ten villas and blocks of flats were unfinished in August 1938. We can’t say which were ready in April.",
       "sources": [
-        {"text": "Martinoli and Perotti 1999, pp. 234–235", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=260"}
+        {"text": "Martinoli and Perotti 1999, pp. 234–235", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=260"},
+        {"text": "The curtain, the furniture and the height of the rooms", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#ville-per-ufficiali"}
       ],
       "pair": {"caption": "Villa A in 1935 and in the model. Trace the two paths to the front doors.", "credit": "INCIS drawing, reproduced in Martinoli and Perotti 1999, p. 235"},
       "map": {"x": 591, "y": 233, "pin": [-48, -16], "pinSmall": [-26, -6]},
       "stills": [
         {"view": "a-front", "alt": "Villa type A from the street, with its round window"},
-        {"view": "coffee", "alt": "Coffee for two in the morning sun on the dining table of an officers’ villa: an aluminium flip pot, honey, croissants and a blue bowl of oranges", "caption": "Coffee for two in an officer’s villa. An aluminium flip pot, honey and oranges on the breakfast table."},
-        {"view": "a-corner", "alt": "Villa type A and its curved end"},
+        {"view": "coffee", "alt": "Coffee for two in the morning sun on the dining table of an officers’ villa: an aluminium flip pot, honey, croissants and a blue bowl of oranges", "caption": "Coffee for two. The aluminium pot has been turned over to let the water run through."},
+        {"view": "a-corner", "alt": "Villa type A and its curved end", "caption": "The window goes round the corner, so you can see along both sides of the garden."},
         {"view": "a1-corner", "alt": "Villa type A.1 turning the corner of the square"},
         {"view": "b-front", "alt": "Villa type B and its rounded returns"},
         {"view": "b1-front", "alt": "Villa type B.1, long and low, from the street"},
         {"view": "a-loggia", "alt": "The loggia of villa type A"},
-        {"view": "a-living", "alt": "A living room in villa type A"},
-        {"view": "a-dining", "alt": "A dining room in villa type A"},
+        {"view": "a-living", "alt": "A living room in villa type A", "caption": "The curtain is open. From the dining table you can see the armchair in the next room."},
+        {"view": "a-dining", "alt": "A dining room in villa type A", "caption": "Look back from the armchair. The high window throws its light on the table."},
         {"view": "a-oculus", "alt": "The round window of villa type A"},
         {"view": "a1-front", "alt": "The hollow curve of villa type A.1"},
-        {"view": "a1-door", "alt": "The front door of villa type A.1"},
+        {"view": "a1-door", "alt": "The front door of villa type A.1", "caption": "The pots on the steps are ours. The drawing gave us the two approaches to the house."},
         {"view": "b-square", "alt": "Villa type B head on"},
         {"view": "b-door", "alt": "A front door on villa type B"},
         {"view": "b-curve", "alt": "A deep rounded corner on villa type B"},
@@ -597,8 +604,8 @@
       ],
       "walk": "Follow the garden wall from one gate to the next and step into a living room.",
       "tale": {
-        "title": "The villa with the round room",
-        "text": "There is a particularly beautiful drawing for a dining room with a curved wall on the garden side. So far no address ties it to these four plots. We keep the design beside the houses so that you can compare them."
+        "title": "A room in search of a house",
+        "text": "Another drawing gives an officer a dining room that curves out into the garden. We’d like to be able to take you to the gate. So far we can’t put that drawing on any of the four plots."
       },
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=03#model"}
     },
@@ -610,11 +617,18 @@
       "en": "Flats for non-commissioned officers",
       "architect": "Attributed to Armando Bernabiti by Martinoli and Perotti",
       "dates": "Drawn in 1935–36, building began in 1936",
+      "today": "The six blocks are easiest to recognise from their stairs and balconies. Doors and windows have changed since the first photographs.",
+      "enter": "Follow the row from the street. The stairs lead to people’s front doors. We show the rooms in the model. Checked 31 December 2026.",
+      "tale": {
+        "title": "The place to write a letter",
+        "text": "In the film we’ve put a round table by the window. Even with a letter spread out in front of you, you can see who’s coming up the street."
+      },
       "text": [
-        "Six blocks on Viale Impero housed the families of non-commissioned officers, including naval petty officers and army sergeants. Each had two flats at street level and two above. The stair to an upstairs flat begins outside, almost at the pavement.",
-        "Walk up one of those stairs and look back. A rounded bay projects past the landing. The strip of windows lights the rooms at the centre of the building. Across the street the architects used the same ingredients in a different order."
+        "You’ve hardly left the pavement before you’re on the stairs to someone’s flat. Halfway up, turn round. The garden has dropped away below you and the street is on the other side of the rail.",
+        "On Viale Impero the Italian state built six blocks for the families of petty officers and sergeants. Two flats down, two up. Room for twenty-four households.",
+        "Try finding two frontages alike. A window that turns a right angle on one block runs round a curve on the next. Sometimes it’s the room that comes out to meet the street, sometimes just the balcony."
       ],
-      "rests": "The housing plan locates the blocks. Three sets of elevations help us distinguish the designs. At block 09 the evidence still leaves a choice about the direction of the entrance.",
+      "rests": "One plan places all six blocks. We have detailed drawings for three designs. For two others we borrowed room arrangements and heights from a neighbour. At the ninth plot we’re still unsure which way the entrance faced.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 236–237", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=262"},
         {"text": "Amalie Elfallah, Society of Architectural Historians, 5 November 2025, fig. 25", "url": "https://sah.org/2025/11/05/italy-across-the-aegean-somewhat-of-a-rationalist-affair/"}
@@ -627,18 +641,18 @@
         {"view": "12-front", "alt": "A type 1.2 block from the street"},
         {"view": "13-front", "alt": "A type 1.3 block in early light"},
         {"view": "1-front", "alt": "A type 1 block with rounded corners"},
-        {"view": "3-stair", "alt": "The outside stair of a type 3 block"},
+        {"view": "3-stair", "alt": "The outside stair of a type 3 block", "caption": "The top landing turns into a balcony. The lower flat has a window tucked underneath."},
         {"view": "3-passage", "alt": "The passage of a flat, with a closed door and daylight at the end"},
         {"view": "3-square", "alt": "Type 3 head on, with its two outside stairs"},
-        {"view": "3-living", "alt": "A living room on the upper floor"},
+        {"view": "3-living", "alt": "A living room on the upper floor", "caption": "The windows run almost the full width of the bay behind the table."},
         {"view": "12-balcony", "alt": "A balcony on type 1.2"},
         {"view": "13-ribbon", "alt": "The band of windows on type 1.3"},
         {"view": "12-square", "alt": "Type 1.2 head on"},
         {"view": "13-square", "alt": "Type 1.3 head on"},
-        {"view": "13-balcony", "alt": "A balcony on type 1.3"},
+        {"view": "13-balcony", "alt": "A balcony on type 1.3", "caption": "See how the bars of the railing follow the curved edge of the concrete."},
         {"view": "11-front", "alt": "A type 1.1 block from the street"},
         {"view": "31-front", "alt": "The type 3.1 block turned to follow the junction"},
-        {"view": "12-back", "alt": "The back of a type 1.2 block"}
+        {"view": "12-back", "alt": "The back of a type 1.2 block", "caption": "At the back, separate stairs take the two households upstairs."}
       ],
       "walk": "Follow the street past the six blocks and take the outside stair to a first-floor landing.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=06#model"}
@@ -651,11 +665,14 @@
       "en": "Workers’ houses",
       "architect": "Public works office, individual designer unknown",
       "dates": "Joinery drawn in December 1939, all five blocks visible by August 1943",
+      "today": "The five blocks stand at the western end of the town. Look for the outside stairs and the deep front porches.",
+      "enter": "Stay on the street to see the porches. The kitchen here belongs to the film. Checked 31 December 2026.",
       "text": [
-        "On the western edge of town five compact blocks provided flats for civilian workers. The deep porch is a small room in itself. It gives someone coming home a place to set down a bag and find a key in the shade.",
-        "Look into the kitchen and compare its windows with those in an officer’s villa. The difference in the amount of space each household had is easier to grasp from the sink than from the street."
+        "Put the shopping down in the porch. There’s room to open the door, shake out an umbrella and get everybody in out of the rain.",
+        "These were the flats for civilian workers. At the officers’ houses you can see the garden through the metal rails of a balcony. Here you’d have to stand up and look over a solid wall. The builders saved the cost of the metal.",
+        "Stand by the kitchen table and look from the window to the range. Almost everything you need to make supper is within a step or two."
       ],
-      "rests": "The joinery drawings tell us how the flats were fitted out. An air photograph shows all five blocks by August 1943. Identifying each design with a particular plot is harder.",
+      "rests": "All five blocks show up on an air photograph by August 1943. The drawings give us two types in detail. Part of a third plan is missing. The walls were described as reddish. We chose the shade, the kitchen fittings and the washing on the line.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 233", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=259"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
@@ -665,24 +682,24 @@
       "map": {"x": 428, "y": 385, "pin": [-42, -22], "pinSmall": [-18, -18]},
       "stills": [
         {"view": "a-front", "alt": "A workers’ block near the water, in reddish render"},
-        {"view": "hero", "alt": "A kitchen table laid with an enamel jug and lemons, in late sun", "caption": "Late sun on a kitchen table at the western end of town. An enamel jug and a few lemons."},
+        {"view": "hero", "alt": "A kitchen table laid with an enamel jug and lemons, in late sun", "caption": "A jug, a few lemons and a blue stripe in the cloth. We set the table for the film."},
         {"view": "1-front", "alt": "A type 1 block with its outside stair", "caption": "You can follow the outside stair up the front of the block to the flats on the first floor."},
         {"view": "2-front", "alt": "A type 2 block at the bend in the road"},
-        {"view": "a-door", "alt": "A panelled front door under a barred light"},
+        {"view": "a-door", "alt": "A panelled front door under a barred light", "caption": "A deep reveal keeps the light off the front door."},
         {"view": "1-stair", "alt": "The outside stair with its ribbed guard", "caption": "As the stair climbs, the ribs along the parapet stay vertical."},
         {"view": "2-kitchen", "alt": "A kitchen in a type 2 flat"},
-        {"view": "2-range", "alt": "The kitchen range"},
+        {"view": "2-range", "alt": "The kitchen range", "caption": "The strip of terrazzo behind the cooker is our guess at how they kept the wall clean."},
         {"view": "a-square", "alt": "Type A head on"},
         {"view": "1-square", "alt": "Type 1 head on"},
         {"view": "2-square", "alt": "Type 2 head on"},
-        {"view": "a-back", "alt": "The back of a type A block"},
+        {"view": "a-back", "alt": "The back of a type A block", "caption": "Behind the building the flight of steps makes a patch of shade of its own."},
         {"view": "a2-front", "alt": "The second type A block"},
         {"view": "2b-front", "alt": "The second type 2 block"}
       ],
       "walk": "Compare the five porches, then step through one of the front doors into the kitchen.",
       "tale": {
         "title": "A street that came later",
-        "text": "Look at this street on the April 1938 map and you’ll see the ground before the houses went up. The date often given for two of the blocks is 1940. We cannot yet identify the pair."
+        "text": "Go back to the town in April 1938 and the houses disappear. A drawing for the joinery bears the date December 1939. Two blocks are said to date from 1940. We haven’t been able to tell which two."
       },
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=11#model"}
     },
@@ -747,31 +764,35 @@
       "dates": "Ready to open by late November 1933, altered in 1939",
       "status": "Demolished after the war",
       "where": "Beside the customs house on the quay",
+      "today": "The Casa del Balilla survived the war. It was pulled down after the islands passed to Greece and a bank took its place.",
+      "enter": "Look inland from the former customs house. The three arches survive on paper. There’s no hall to enter. Checked 31 December 2026.",
       "text": [
-        "Look just beyond the customs house in the photograph from the air. The higher roof belonged to the hall of the Casa del Balilla, the local base of Italy’s Fascist youth organisation. On 28 November 1933 the Messaggero di Rodi announced the inauguration of both buildings.",
-        "From the street to the west you would have seen three tall arches. From the air you can count windows in the back wall. It takes both views to work out how the high hall sat behind the low porch."
+        "Three arches, but you can walk through only two. The one on the left is a window. The little squares of glass go almost all the way down to the pavement.",
+        "At the foot of the drawing two boys are marching in step. Armando Bernabiti gave them a building of their own. The Casa del Balilla was the local headquarters of the Fascist youth organisation.",
+        "Put the drawing down and find the customs house on the photograph from the air. Just behind it a high roof gives away the size of the hall. It ran well back beyond the little porch."
       ],
-      "rests": "The 1933 perspective gives the entrance. Two rear bays on the aerial photograph and number 59 on the plan help place the hall. The depth of the building is approximate.",
+      "rests": "A drawing gives the arches. The plan of the plot and photographs from the air give the position and width of the hall. We furnished it as a gymnasium of the time. We have no photograph of the equipment in use here.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 232", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=258"},
         {"text": "Municipality of Leros (lerosisland.gr), Historical Tourism", "url": "https://lerosisland.gr/en/listings/istorikos-tourismos/"},
         {"text": "AIAL, Evoluzione post-bellica di Leros (2017)", "url": "https://www.aial.gr/evoluzione-post-bellica-di-leros/"},
         {"text": "Municipality of Leros (lerosisland.gr), Architecture (in Greek)", "url": "https://lerosisland.gr/arxitektoniki/"},
-        {"text": "War damage and later demolition", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/22-what-was-lost-and-what-was-saved.md"}
+        {"text": "War damage and later demolition", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/22-what-was-lost-and-what-was-saved.md"},
+        {"text": "How we checked the width of the hall", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/survey/balilla-width-31.md"}
       ],
       "pair": {"caption": "The three arches in the 1933 drawing and the reconstruction of the lost hall.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 232"},
       "map": {"x": 829, "y": 387, "pin": [48, -26], "pinSmall": [26, -22]},
       "stills": [
         {"view": "front", "alt": "The three arches of the Casa del Balilla"},
-        {"view": "hero", "alt": "A leather vaulting horse in the gymnasium, with sun from the tall windows across it and wall bars behind", "caption": "A study for the lost gymnasium. Light from the high windows falls across the vaulting horse and the wall bars."},
+        {"view": "hero", "alt": "A leather vaulting horse in the gymnasium, with sun from the tall windows across it and wall bars behind", "caption": "The light comes through the tall windows on to the horse and the wall bars. We chose the equipment."},
         {"view": "corner", "alt": "The tall glazed corner"},
         {"view": "back", "alt": "The stepped rear of the hall"},
-        {"view": "arches", "alt": "Under the three arches"},
-        {"view": "air", "alt": "The Casa del Balilla from above"}
+        {"view": "arches", "alt": "Under the three arches", "caption": "From the street, two ways into the porch. Glass fills the third arch."},
+        {"view": "air", "alt": "The Casa del Balilla from above", "caption": "The low roofs at the back disappear from view when you stand in front of the building."}
       ],
       "tale": {
-        "title": "What survived the bombing?",
-        "text": "The youth headquarters survived the war. It was pulled down after 1947 and a bank took its place."
+        "title": "Two doors open in the new town",
+        "text": "In November 1933 the paper in Rhodes announced the inauguration of the customs house and the Casa del Balilla together. The issue is dated the 28th. We still don’t know the day the boys first came in."
       },
       "walk": "Approach the three arches from the quay and go round to the high roof at the back.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=D3#model"}
@@ -786,11 +807,14 @@
       "dates": "Villa built before 1912, in the naval grounds by 1934",
       "status": "Destroyed in the war",
       "where": "Near the curved landing on the shore",
+      "today": "The house was lost in the war. The curve of the old landing is still there, by the memorial to the crew of the Vasilissa Olga.",
+      "enter": "You can follow the waterfront round the landing. The officers’ club in the former customs house is a different place. Checked 31 December 2026.",
       "text": [
-        "Villa Apostolidi was a Greek house before it became a club for Italian naval officers. A guest could arrive by boat, step ashore at a round landing and walk through the garden to the house.",
-        "Look along the shore for the curve of the landing. The building has gone, but the stonework at the water’s edge helps us place it. Today the garrison officers’ club occupies the former customs house."
+        "Come by boat and you could step straight into the garden. The landing curved out into the bay and paths ran between beds laid out with a ruler.",
+        "Behind the garden stood Villa Apostolidi, a Greek house with a tiled roof. Three floors and a different balcony on each. The Italian navy made a club of it. In 1934 the grounds came inside the boundary of the base.",
+        "There’s a tennis court in the description of the garden. In the film the game has just finished. One of the players has put his racket back in its wooden press and gone in without it."
       ],
-      "rests": "A drawing shows a proposed hall. A description of the grounds and the old landing help us place the villa. We do not know whether the hall went up.",
+      "rests": "The landing helps us place the house. For the proposed addition we have a drawing of one side. We had to choose its depth and draw the other three. The clay, the net and the forgotten racket are ours.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 252", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=278"},
         {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"},
@@ -801,17 +825,17 @@
       "pair": {"caption": "The officers’ club with the proposed hall, in elevation and in the model.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 252"},
       "map": {"x": 428, "y": 511, "pin": [34, 30], "pinSmall": [24, 16]},
       "stills": [
-        {"view": "drawn", "alt": "The officers’ club from the side in the drawing, with a different loggia on every floor"},
+        {"view": "drawn", "alt": "The officers’ club from the side in the drawing, with a different loggia on every floor", "caption": "On the right is the low wing the architect proposed for the club."},
         {"view": "racket", "alt": "A racket in its press on the bench beside the club’s tennis court, with evening light through the net", "caption": "Evening at the officers’ club. Someone has put a wooden racket back in its press and left it on the bench."},
         {"view": "evening", "alt": "The club from the round landing in evening light"},
-        {"view": "doors", "alt": "The proposed low wing with five fanlit doors"},
+        {"view": "doors", "alt": "The proposed low wing with five fanlit doors", "caption": "A fanlight above each pair of doors. This is the side the architect drew."},
         {"view": "corner", "alt": "The club from the corner, under its tiled roof"},
         {"view": "stair", "alt": "The outside stair at the end of the house"},
-        {"view": "court", "alt": "The club across its garden"}
+        {"view": "court", "alt": "The club across its garden", "caption": "The grounds included a tennis court. We chose the colour of the surface and the place for the net."}
       ],
       "tale": {
-        "title": "An extension in ink",
-        "text": "An architect drew an addition for the club. We show the proposal separately from the evidence for the villa itself. It is still unclear whether the new hall was ever built."
+        "title": "Room for a dance",
+        "text": "Look along the five tall doors in the drawing for a new wing. Martinoli and Perotti thought the architect might have been providing a ballroom. We can put the doors back on the screen. We can’t yet say if anyone danced behind them."
       },
       "walk": "Start at the round landing and follow the garden path to the arched doors.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=X4#model"}
@@ -826,23 +850,30 @@
       "dates": "Proposal dated 1938",
       "status": "Never built",
       "where": "Intended for Portolago. The plot is unknown.",
+      "today": "The secondary school on this drawing was never built. The pupils had lessons above the market shops.",
+      "enter": "There’s no known address for the design. You can see the upper floor of the market from the square. Checked 31 December 2026.",
+      "tale": {
+        "title": "A place at the table",
+        "text": "The architect left us the shape of the dining room. For the film we’ve set the places for lunch. It’s as close as we can get to the sound of a class coming in."
+      },
       "text": [
-        "A dining room with a curved wall gives this secondary school its most distinctive feature. Move along the elevation and a row of little round windows takes you from the curve back to the straight line of the classrooms.",
-        "Three classrooms and a pergola appear in the design. The primary school by the waterfront was already open when the architect drew this one."
+        "At lunchtime the children would have had the one room in the school with a round end. You can find it even on the smallest copy of the plan. Look for the curve sticking out on the right.",
+        "Three classrooms run along the straight side. A short pergola joins two corners on the garden side. High up in the front wall the architect has put a single porthole.",
+        "The children went to school above the market shops instead. On the way to class they passed people on their way to buy fish."
       ],
-      "rests": "We followed the plans and elevations on the 1938 sheet. The drawing gives no basis for a street address or a finished interior.",
+      "rests": "The plan and four elevations are drawn at the same scale. We read the heights from the elevations. No street or plot is named, so even the ground you see around the model is a guess.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 256–257", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=282"}
       ],
       "pair": {"caption": "The 1938 proposal beside a study of the outside of the unbuilt school.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, pp. 256–257"},
       "stills": [
-        {"view": "front", "alt": "The street front of the unbuilt secondary school"},
-        {"view": "refectory", "alt": "The table laid for soup in the round refectory of the secondary school", "caption": "We’ve laid the tables for lunch in the round dining room of the unbuilt school."},
+        {"view": "front", "alt": "The street front of the unbuilt secondary school", "caption": "Find the round window above the flat roof of the classrooms."},
+        {"view": "refectory", "alt": "The table laid for soup in the round refectory of the secondary school", "caption": "Soup plates in the curve of the dining room. We chose the furniture and set the tables."},
         {"view": "pergola", "alt": "The shadow of the pergola falling across the school’s garden wall", "caption": "The pergola in the school proposal would have cast a striped shadow on the garden wall."},
         {"view": "prow", "alt": "The prow with its porthole"},
         {"view": "garden", "alt": "The pergola and round refectory from the garden"},
         {"view": "gallery", "alt": "The upper gallery"},
-        {"view": "air", "alt": "The school from above"}
+        {"view": "air", "alt": "The school from above", "caption": "This plot is ours. We don’t know where the architect meant the school to stand."}
       ],
       "walk": "Follow the curve of the proposed dining room back to the straight classroom wing."
     },
