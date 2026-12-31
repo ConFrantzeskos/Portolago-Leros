@@ -1,0 +1,70 @@
+source,group,mark,value,unit,reading
+O0696,legend,date,1935-02-26,date,Rilievo at bottom right
+O0696,legend,scale,500,denominator,original only
+O0696,legend,zones,1 2 3,indices,first below second in centre third above
+O0696,legend,hatching,1 2 3 5 6 9,indices,numbers within areas
+O0696,frame,AB,114.00,m,northern line
+O0696,frame,BC,106.70,m,eastern line
+O0696,frame,CD,67.10,m,southern baseline
+O0696,frame,DA,80.80,m,western line
+O0696,frame,A north leg,15.00,m,possible 15.40
+O0696,frame,A west leg,15.30,m,possible 15.40
+O0696,frame,A chord,18.50?,m,leading digits obscured
+O0696,frame,B north leg,15.00,m,towards A
+O0696,frame,B east leg,15.00,m,towards C
+O0696,frame,B chord,17.60,m,also test 17.40
+O0696,frame,C south leg,15.00,m,towards D
+O0696,frame,C east leg,15.00,m,towards B
+O0696,frame,C chord,21.??,m,last figures faint
+O0696,frame,D west leg,7.10?,m,overlapping
+O0696,frame,D south leg,7.6?,m,overlapping
+O0696,frame,D chord,12.??,m,overlapping
+O0696,water,D to outer line,8.00,m,west
+O0696,water,C to outer line,8.00,m,east
+O0696,south,D to J,26.60,m,station on DC
+O0696,south,D to P,15.32,m,last digit uncertain
+O0696,south,J to P,17.30,m,west triangle
+O0696,south,J to Q,18.70,m,east triangle
+O0696,south,C to Q,32.90,m,east triangle
+O0696,south,PQ,26.50,m,front
+O0696,south,at Q,7.80,m,depth
+O0696,south,curve 3,34.00,m,along bend
+O0696,east,B to first station,28.10,m,check station
+O0696,east,between stations,31.80,m,second station south
+O0696,east,offset U,7.00,m,at 9
+O0696,east,first station to U,9.90,m,diagonal north
+O0696,east,first station to V,9.05,m,diagonal south
+O0696,east,depth at V,7.20,m,rectangle below 9
+O0696,east,gap VR,20.70,m,open part
+O0696,east,offset R,7.10,m,upper limit of southern block
+O0696,east,second station to R,9.00,m,diagonal north
+O0696,east,second station to T,10.95,m,diagonal south
+O0696,east,RT,13.60?,m,tenths uncertain
+O0696,east,extended head at R,14.30,m,to dashed line
+O0696,east,solid head at R,11.40,m,inset
+O0696,east,return at R,4.50?,m,decimal uncertain
+O0696,east,depth at T,7.65,m,bottom of rectangle
+O0696,east,across to Balilla,11.00,m,from eastern line
+O0696,east,across to Dogana,11.00,m,from eastern line
+O0696,north,9 length,30.40,m,north bend
+O0696,north,9 depth,6.30?,m,appears to read 6.30
+O0696,north,at 2,7.00,m,assumed in one trial as setback
+O0696,north,6 front,12.00,m,northern length
+O0696,north,6 return,9.60,m,eastern end
+O0696,west,beside 2,32.30?,m,station unclear
+O0696,west,outer 2,30.25?,m,test length
+O0696,west,end of 2,6.60,m,transverse
+O0696,west,5 front,10.00,m,crosswise
+O0696,west,5 side,8.60?,m,obscured
+O0696,west,lower station,25.04?,m,first pair may read 22
+O0696,middle,between arrows,8.50?,m,unclear
+O0696,level,A,1.70,m,near NW ring
+O0696,level,B,2.10,m,near NE ring heavy rule
+O0696,level,C,0.80,m,near SE ring
+O0696,level,D,0.80,m,near SW ring heavy rule
+O0696,level,near 6,1.70,m,within hatching
+O0696,level,near 9,1.20,m,thin rule
+O0696,level,south of 2,1.20,m,heavy rule
+O0696,level,across 5,0.90?,m,ink over boundary
+O0696,level,near east street north,1.60,m,heavier rule
+O0696,level,near east street south,1.00,m,finer rule or leader
