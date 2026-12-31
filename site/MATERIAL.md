@@ -11,7 +11,7 @@ Counted on 31 December 2026 from the files. The owner's words: *"there just so m
 | Drawings made from the model | 4 sheets | 0 | 2, market and hospital | Cinema and town plan must be redrawn first |
 | Old picture against the model from the same spot | 32 cameras | 2 | 2 | More when the measured model has colour |
 | Storyboard of the main film | 84 shots | 0 | 65 with a picture, `films.html` | Coming soon |
-| Pictures of the imagined August night | 10 | 0 | 7, `films.html`, marked | Trial pictures |
+| Pictures of the imagined August night | 10 | 0 | 7, `story/august.html`, each marked as imagined | Trial pictures |
 | The measured grey town | one model | 0 | 2 views, `making.html` | More after its tests |
 | Town by year | eleven dates | separate page | `map.html`, linked from every building | About thirty older houses to come |
 | Island in 3D | 46 places | separate site | `model.html`, same menu | First model |

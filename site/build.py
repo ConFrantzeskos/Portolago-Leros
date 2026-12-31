@@ -356,9 +356,9 @@ class Site:
         if prints:
             add("photographs", W["block"]["photographs"], '<div class="hang">' + "".join(self.archive(f, up) for f in prints) + "</div>")
         if outside:
-            add("outside", W["block"]["outside"] if key not in ("ginnasio", "airmen") else W["block"]["paper"], self.wall(outside, up))
+            add("outside", W["block"]["outside"] if key not in ("ginnasio", "airmen") else W["block"]["paper"], self.wall(outside, up, word))
         if rooms:
-            add("rooms", W["block"]["rooms"], self.wall(rooms, up))
+            add("rooms", W["block"]["rooms"], self.wall(rooms, up, word))
         ours = W["ours"].get(key)
         if ink or ours or (first in W["ink"] and not ink and ours):
             body = '<div class="hang">' + "".join(self.archive(f, up) for f in ink)
@@ -400,9 +400,9 @@ class Site:
             n, row = n - take, 5 - row
         return out
 
-    def wall(self, views, up):
+    def wall(self, views, up, mark):
         cells = zip(views, self.spread(len(views)))
-        return '<div class="wall">' + "".join(self.figure("model", self.render(name), alt, E(cap), up, cls=cls, wide="50vw") for (name, cap, alt), cls in cells) + "</div>"
+        return f'<p class="mark first-mark"><a href="{up}making.html">{mark}</a></p><div class="wall">' + "".join(self.figure("model", self.render(name), alt, E(cap), up, cls=cls, wide="50vw") for (name, cap, alt), cls in cells) + "</div>"
 
     def buildings(self):
         out = []
@@ -475,18 +475,24 @@ class Site:
     def main_title(part):
         return re.sub(r"<h2\b(.*?)</h2>", r"<h1\1</h1>", part, count=1, flags=re.S)
 
+    def dream(self, up="", some=99):
+        """The imagined night. Every picture of it says that it is imagined."""
+        return '<div class="wall">' + "".join(self.figure("dream", self.put(REVIEW / "films" / "board" / f, "board", f.replace("/", "-")), t, E(t) + ".", up, cls=c) for f, t, c in W["august"][:some]) + "</div>"
+
     def story(self):
         pages = [*CHAPTERS]
         for i, c in enumerate(pages):
             part = self.dress(self.section(c), "../")
             part = re.sub(r"^<section [^>]*>", "", part)
             part = self.main_title(re.sub(r"</section>\s*$", "", part))
+            if c == "august":
+                part += f'<section class="wide">{self.dream("../")}</section>'
             nxt = pages[i + 1] if i + 1 < len(pages) else None
             on = f'<a class="turn" href="{nxt}.html"><span>{W["chapter"]} {i + 2}</span>{self.chapter_title(nxt)}</a>' if nxt else f'<a class="turn" href="../films.html"><span>{W["next"]}</span>{W["title"]["films"]}</a>'
             if c == "war":
                 on = f'<a class="turn" href="../battle.html"><span>{W["longer"]}</span>{W["title"]["battle"]}</a>' + on
             title = re.sub("<[^>]+>", "", self.chapter_title(c))
-            body = self.head(f"{title} · Portolago", W["about"]["story"], "../", "story.html", cls="read" + (" night" if c == "war" else ""))
+            body = self.head(f"{title} · Portolago", W["about"]["story"], "../", "story.html", cls="read" + (" night" if c in ("war", "august") else ""))
             body += f'<main id="content"><p class="count"><a href="../story.html">{W["title"]["storyplain"]}</a> <span>{i + 1} / {len(pages)}</span></p>{part}<div class="turns">{on}</div></main>'
             self.save(f"story/{c}.html", body + self.foot("../"))
         cards = ""
@@ -536,13 +542,12 @@ class Site:
             board += f'<section class="act"><h3>{a["numeral"]} · {E(a["title"])}</h3><p>{E(a["period"])}</p><ol class="reel" tabindex="0" aria-label="{E(a["title"], True)}">{shots}</ol></section>'
         play = f'<section class="now"><a class="poster" href="market.html#play">{self.img(self.put(self.live / "Poster.jpg", "live"), "The market from the west square, in the film", eager=True)}<span><b lang="it">Mercato di Portolago</b>02:00</span></a></section>'
         cards = "".join(self.film_card(f) for f in W["films"][1:])
-        dream = "".join(self.figure("dream", self.put(REVIEW / "films" / "board" / f, "board", f.replace("/", "-")), t, E(t) + ".", cls=c) for f, t, c in W["august"])
         walks = "".join(f'<li><a href="buildings/{k}.html#film"><b lang="it">{E(PLACES[k]["it"])}</b><span>{E(PLACES[k]["walk"])}</span></a></li>' for k in ORDER if PLACES[k].get("walk"))
         body = self.head("The films · Portolago", W["about"]["films"], here="films.html")
         body += f"""<main id="content" class="sheet dark"><div class="title"><h1>{W["title"]["films"]}</h1></div>{play}
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section>
 <section class="block" id="board"><h2>{W["block"]["board"]}</h2>{board}</section>
-<section class="block" id="august"><h2>{W["block"]["august"]}</h2><div class="wall">{dream}</div></section>
+<section class="block" id="august"><h2><a href="story/august.html">{W["block"]["august"]}</a></h2>{self.dream(some=2)}</section>
 <section class="block" id="walks"><h2>{W["block"]["walks"]}</h2><ol class="walks">{walks}</ol></section></main>"""
         self.save("films.html", body + self.foot())
 

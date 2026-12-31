@@ -78,6 +78,10 @@ for p in places:
             if p.get(k) and re.sub(r"\s+", " ", p[k]) not in t:
                 bad.append(f"{p['key']}: {k} is missing from {where}")
 for name, text in pages.items():
+    for fig in re.findall(r'<figure class="(?:model|dream)[^"]*".*?</figure>', text, re.S):
+        wall = name.startswith("buildings/") and 'class="mark first-mark"' in text
+        if 'class="mark"' not in fig and not wall and name != "films.html":
+            bad.append(f"{name}: a picture from the model without its mark: {words(fig)[:60]}")
     n = len(places)
     for m in re.findall(r"\b(eight|nine|ten) chapters", words(text)):
         if m != "nine":
