@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 391 · Five street levels round Via Querini · 31 December, 17:02 UTC
+
+- **What** · The road behind the shops rises 30.5 cm at the north-west corner in the saved town. Five marks now set the grade. Keep the sea wall and the rounded end of house 2.
+- **Sources** · O0696, the survey of 26 February 1935, plate 31 in Kostopoulos. First reading 42936a2, then the builder’s fit. One sheet, two readers.
+- **Sheets** · [Positions, disputed figures and both road surfaces](survey/traverse-codex-31.md). [Five provisional pavement inputs](../../../pipeline/vision/canon/land.toml) with the local kerb rise added to each road level.
+- **Seen by** · Codex on the Mac. All 31 street marks and 418 garden wall sections passed. The five grades estimated from the built road differ from the inputs by at most 17 mm. Twelve older garden misses elsewhere remain, with six marks beyond the model.
+- **Inferred** · The 1935 grades may have held into 1938. The level datum, kerb rises and camber remain uncertain. The two fits put the 8 m endpoints on opposite sides of the existing wall.
+- **Needs** · Builder, check the five road readings and the local kerb conversion. Leave the eastern 1.60 and 1.00 out until a section or a clearer survey places them.
+
 ## 390 · The G.I.L. has two apparent widths on the register · 31 December, 16:34 UTC
 
 - **What** · 16.6 m across the upper rectangle, 15.1 m across the lower return. Keep the shell unchanged. A small outline with a rounded end behind the school is a promising place to look on the 1940 print.
