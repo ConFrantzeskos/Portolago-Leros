@@ -350,6 +350,7 @@ img.ink{mix-blend-mode:multiply;background:none}
 .copy{padding:8px 0;border-bottom:1px solid transparent;text-align:right;overflow-wrap:anywhere;user-select:text}
 .copy:hover{border-color:currentColor}
 .reel{background:linear-gradient(var(--night) 50%,var(--paper) 50%)}
+.reel:has(.frame[hidden]){background:var(--paper);padding-top:16px}
 .reel .frame{position:relative;aspect-ratio:16/9;margin:0 auto;background:#0e1914;color:var(--ivory);overflow:hidden;display:block;width:min(100%,92svh*16/9);
   --m-water:#112527;--m-land:#223c3d;--m-streets:#3c5958;--m-roofs:#324d4a;--m-on:#e2a582}
 .reel img,.reel svg.locator{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -479,7 +480,7 @@ dialog svg{width:24px;height:24px}
   .key{columns:2;column-gap:14px;padding:0 var(--edge);font-size:14px}
   .cover .top{flex-direction:column;gap:12px}
   .top nav{font-size:14px;gap:0 17px}
-  .top .menu{margin-left:0}
+  .top .menu{margin-left:0;display:grid;grid-template-columns:repeat(3,auto);width:100%;justify-content:space-between}
   .top .tongues{gap:0 14px;padding:0;border:0}
   .cover .top .tongues{order:-1;align-self:flex-end}
   .cover h1{font-size:22.4vw}
@@ -513,6 +514,7 @@ dialog svg{width:24px;height:24px}
   .m-scale path{stroke-width:2.4}
   .era dl>div{grid-template-columns:62px 1fr;gap:4px 14px}
   .reel{padding:0}
+  .reel .note{padding-inline:var(--edge)}
   .reel .frame.low{aspect-ratio:2/1}
   .reel .nowhere{padding-bottom:48px}
   .row.n3{grid-template-columns:1fr 1fr}

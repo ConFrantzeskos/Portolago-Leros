@@ -78,6 +78,17 @@ Eight ways in, for every subject. Try them all before you write "not known".
 
 **How we know that we have come to the end.** (The owner, 31 December: "Go until you literally cannot find anything else.") Two searchers who don't see each other's lists look for the same thing. If one finds *a* works, the other *b*, and *c* are in both, then about *a × b ÷ c* exist and can be found by such means. The difference from what we hold is what is still out there. We go on, with new words and new places, until that difference is nothing, and until two whole rounds of 25 different searches bring no new title. The two lists stand in `research/bibliography/`.
 
+**What "relentless" means here.** (The owner, 31 December: everybody at it, obsessively, without letting go.)
+
+- **Each of us has a search running at all times,** beside whatever is being built or judged. Helpers count.
+- **Every round changes something:** the language, the spelling, the holder, the kind of paper, the decade, the person. A round that repeats the last one with other words is no round.
+- **Every find is pulled until it comes apart:** its footnotes, its picture credits, the author's other work, the same shelf, whoever cites it.
+- **Every claim that carries weight is attacked,** by somebody who hopes to break it. Look for the paper that says the opposite, not for the next one that agrees.
+- **What we couldn't open is worked at,** and not only listed: another edition, another library's scan, the author's thesis, the review that quotes the page. By lawful doors.
+- **Every six hours it is written down** in [the check-in](../PLAN.md#the-rhythm), with numbers: searched, read, refused, waiting. The empty rounds too.
+
+More rows are no merit. What counts is a question answered that the best book on Leros leaves open.
+
 "Two searches brought nothing new" closes no lead. It means the ways in are used up, so change them: another language, another spelling, another holder, the footnotes, the firm, the regiment, the ship. **Every source that is read adds the sources it cites to the list,** and whoever closes a lead opens the next one before the push.
 
 ## The two of you check each other
