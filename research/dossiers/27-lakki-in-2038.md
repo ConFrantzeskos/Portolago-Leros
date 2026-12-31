@@ -12,7 +12,7 @@ Leros needs people who stay more than it needs rooms. Doctors come first, then w
 | Shop streets | More of the traders' own evenings without cars | Imposing it | Three Saturdays |
 | Cinema | Full in winter. It shows films every month already | A thin audience and one contractor | Ten Tuesdays, with the count published |
 | Hotel | Artists and doctors in winter, visitors in summer | No operator named | Six rooms, January to March |
-| Naval hospital | A school of island medicine, with community mental health as its first department | Leros can't fill the posts it has: 11 of 15 found nobody. If the State won't staff what exists, don't announce this | One agreement with a medical school, a few flats, one nurse-run room |
+| Naval hospital | A school of island medicine, with community mental health as its first department | Leros can't fill the posts it has: the hospital's governor says 11 of 15 advertised went unfilled, June 2023 to June 2026 (one source; no number of applicants, no reason given). If the State won't staff what exists, don't announce this | One agreement with a medical school, a few flats, one nurse-run room |
 | Villas and flats | Homes for doctors, teachers and crews | Most are privately owned. Leros isn't on the ministry's list that we found | Apply for the next round; lease four flats |
 | Warehouse and barracks at Gonia | A summer school for mending the concrete of the 1930s, then a workshop | Nobody pays after year three | Survey and cores; three weeks in 2028 |
 | Lepida | One empty building for teaching, a civil school of rescue in the Ministry's planned academy. The care and the farm stay | It is a hospital and people's home beside a closed centre. A rescue school may repeat Piraeus, Souda and Larnaca | A two-week course in rooms already open |
@@ -29,13 +29,13 @@ Leros needs people who stay more than it needs rooms. Doctors come first, then w
 
 | | |
 | --- | --- |
-| Hotel, second phase, final sum | €2,165,055.92 |
-| Hotel, both phases | about €3.2 million |
-| Market, scheme of 2019 | €2,014,800, granted, then withdrawn on 9 February 2024 when no works contract had been signed. A study of the restoration was funded on 14 September 2026 |
+| Hotel, second phase, revised budget of 15 July 2026 | €2,165,055.92, of which €2,012,955.92 works and €152,100 equipment ([Ψ5ΞΝΗ-4ΛΞ](https://diavgeia.gov.gr/doc/Ψ5ΞΝΗ-4ΛΞ), [9Δ1ΣΩΛΓ-ΩΨΠ](https://diavgeia.gov.gr/doc/9Δ1ΣΩΛΓ-ΩΨΠ), read by Codex) |
+| Hotel, both phases | about €3.2 million by the funding decision. **No final account of what was paid has been found** |
+| Market, scheme of 2019 | €2,014,800, granted, then withdrawn on 9 February 2024 when the award of the works had not advanced ([9Μ76Η-ΣΥΞ](https://diavgeia.gov.gr/doc/9Μ76Η-ΣΥΞ), read by the builder's researcher and by Codex). A study of the restoration was funded on 14 September 2026 |
 | Cinema | withheld: one source |
 | Restored concrete of the period elsewhere | about €1,100 to €4,500 a square metre, mostly from extracts |
 
-The hotel's floor area would give the one finished price per square metre in Lakki. **We can measure it from our own model, and should, before anybody asks for it.**
+The hotel's floor area would give the one finished price per square metre in Lakki. We can measure it from our own model, and should, taking the equipment out first.
 
 What came back elsewhere: Kaunas spent small grants on many owners first and had its title after. Matera's visitors more than doubled, and about a quarter of the homes in its centre became holiday lets. Asmara has the title and no money. Mértola grew its tourism and still lost people. ([precedents](../2038/precedents.md))
 

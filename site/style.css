@@ -597,7 +597,7 @@ main:not(.one-building) .masonry.short>figure:nth-of-type(n+13),.one-building .m
 .walking canvas{cursor:crosshair!important}
 .walk-bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:stretch;justify-content:flex-end;pointer-events:none}
 .walk-bar p{margin:0 auto 0 0;background:#172e30d9;color:#fffaf0;padding:12px 18px;font-size:16px;line-height:1.4;max-width:60ch;align-self:end}
-.walk-bar button{pointer-events:auto;min-height:46px;padding:0 20px;background:var(--ink);color:var(--ivory);font-size:17px;border-left:1px solid #fffaf02e}
+.walk-bar button{pointer-events:auto;min-height:46px;padding:0 20px;background:#202e2c;color:#fffaf0;font-size:17px;border-left:1px solid #fffaf02e}
 .walk-bar button:hover{background:var(--red)}
 .walk-stick{position:absolute;left:22px;bottom:92px;width:124px;height:124px;border-radius:50%;background:#172e3073;border:1px solid #fffaf073;touch-action:none;z-index:3}
 .walk-stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fffaf0d9;pointer-events:none}

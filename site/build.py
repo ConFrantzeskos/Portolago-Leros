@@ -706,7 +706,7 @@ class Site:
 <div class="stop-words"><p class="no">{i}</p><h2>{E(s["title"])}</h2><div class="prose">{extra}</div>{f'<p class="note">{E(s["year"])}</p>' if s.get("year") else ""}
 {self.figure("model", room, alt, E(s["inside"]), wide="30vw")}<p class="go"><a class="main" lang="it" href="buildings/{s["shop"]}.html">{E(PLACES[s["shop"]]["it"])}</a><a href="map.html#Today-{s["shop"]}">{W["ways"]["today"]}</a></p><p class="then">{E(s["next"])}</p></div></section>"""
         base = town["base"]
-        plan = f'<svg class="walk-map" viewBox="380 120 600 440" role="img" aria-label="The nine stops of the walk on the map of Lakki"><rect x="-400" y="-400" width="2000" height="1700" class="m-water"/><g class="m-land">{base["land"]}<rect x="-400" y="-900" width="2000" height="950"/></g><g class="m-streets">{base["streets"]}</g>{shapes}{numbers}</svg>'
+        plan = f'<svg class="walk-map" viewBox="380 40 600 520" role="img" aria-label="The nine stops of the walk on the map of Lakki"><rect x="-400" y="-400" width="2000" height="1700" class="m-water"/><g class="m-land">{base["land"]}<rect x="-400" y="-900" width="2000" height="950"/></g><g class="m-streets">{base["streets"]}</g>{shapes}{numbers}</svg>'
         left = rest = ""
         for k in ORDER:
             if SITES[k]["state"] in ("stands", "part"):
@@ -821,6 +821,7 @@ class Site:
         intro = re.search(r'<h1>.*?</h1><p class="lede">(.*?)</p>', h, re.S)[1]
         text = h[h.index('<div class="article">') + 21:h.index('<div class="links">')]
         text = re.sub(r'href="((?:maps|island|film|drawings|buildings)\.html[^"]*)"', lambda m: f'href="{inside(OLD + html.unescape(m[1]))}"', text)
+        text = re.sub(r"(<h2[^>]*>)([^<]*?) · ", r"\1\2<br>", text)
         parts = re.split(r"(?=<h2)", text)
         hang = {1: ["bay-chart.jpg", "battery-227.jpg"], 2: ["olga.jpg", "aerial.jpg"], 3: ["partheni-air.jpg", "sub-base.jpg"], 5: ["church-bombed.jpg", "church-inside.jpg"]}
         out = parts[0]
@@ -859,7 +860,7 @@ class Site:
         data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")
         body = self.head("On foot · Portolago", w["about"], here="walk.html", cls="onfoot")
         body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a href="map.html#3d">{w["map"]}</a></div></main>
-<script type="application/json" id="inside">{data}</script>"""
+<script type="application/json" id="walks">{data}</script>"""
         self.save("walk.html", body + self.foot(js=["inside.js"]))
         shutil.copy2(HERE / "inside.js", self.out / "inside.js")
 
@@ -897,7 +898,7 @@ class Site:
             pics += pair if pair.count("<figure") > 1 else pair.replace('class="model ', 'class="model full ')
             if not p.get("dream"):
                 pics += f'<p class="waits">{w["waits"]}</p>'
-            facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in ((w["use"], E(p["use"])), (w["from"], E(p["from"])), (w["sum"], E(p["sum"]) or w["nosum"])))
+            facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in ((w["use"], E(p["use"])), (w["from"], E(p["from"])), (w["sum"], E(p["sum"]))) if b)
             rows += f'<section class="seen{" done" if p.get("done") else ""}" id="{k}"><div class="seen-pics">{pics}</div><div class="seen-words"><h2><a href="buildings/{k}.html" lang="it">{E(place["it"])}</a></h2><p class="en">{E(place["en"])}</p><dl>{facts}</dl></div></section>'
         body = self.head("2038 · Portolago", w["about"], here="2038.html", cls="future")
         body += f"""<main id="content" class="sheet dark vision"><section class="seat"><div class="seat-frame">{shows}</div>
