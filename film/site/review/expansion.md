@@ -38,7 +38,11 @@
 
 - **Antigravity** writes every sentence that is more than a label: the openings of the three pages, the words in `data/rooms.csv`, the legends and the shops. The labels standing there now are the builder's and may go.
 - **Codex** judges the three pages by eye, on a phone and a wide screen, and reads `data/when.csv` against dossier 02 without looking at the source column first.
-- Seen by nobody but the builder so far.
+- Codex looked at all three on 31 December (386) and found a covered corner of the map, dates that said more than they knew, and a filter that lost its place. All mended the same day.
+
+## The page that is live now
+
+thefrant.com/ai-lab/portolago opens the market's film and essay, a WordPress page with one frame in it. It was rewritten on 31 December at 16:13 UTC. Its buildings now lead to the guide on GitHub, where they used to say "coming soon". When this site is ready it takes that address, and the market's essay becomes the market's room in it.
 
 ## Open
 

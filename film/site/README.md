@@ -52,3 +52,7 @@ Use the lowercase building key and the view names in [places.json](places.json).
 The archive credits identify the owners of the original photographs, plans and drawings. Some images have been cropped and the tint of the paper reduced. The project licence excludes these originals. The `island/` folder holds colour reconstructions and the matched historic views. See [the island scenes](../../pipeline/vision/isole/) and [map generator](../../pipeline/web/leros_map.py).
 
 Retain the credits for OpenStreetMap contributors (ODbL), Microsoft building footprints (CDLA Permissive 2.0) and Copernicus elevation data. The bundled fonts use the SIL Open Font License. See [Baskervville](fonts/OFL.txt) and [GFS Didot](fonts/OFL-gfs-didot.txt).
+
+## The map, the library and the list of everything
+
+`town.html`, `library.html` and `everything.html` read three files in `data/` that `python film/site/grow.py` writes from the project's records. Change `data/when.csv`, `data/pictures.csv`, `data/rooms.csv`, the bibliography or the catalogue, then run it again.

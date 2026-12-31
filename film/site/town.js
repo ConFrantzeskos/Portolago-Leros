@@ -18,8 +18,8 @@
   const kerbs = svg('g', {}); T.kerbs.forEach(d => kerbs.append(svg('path', { d, class: 'kerb' }))); map.append(kerbs);
   const wall = svg('g', {}); T.wall.forEach(d => wall.append(svg('path', { d, class: 'wall' }))); map.append(wall);
   const parts = T.parts.map(p => {
-    const e = svg('path', { d: p.d, class: 'b', tabindex: 0, role: 'button', 'aria-label': `${place[p.site].en}. ${p.how}` });
-    e.append(Object.assign(svg('title', {}), { textContent: place[p.site].en }));
+    const e = svg('path', { d: p.d, class: 'b', tabindex: 0, role: 'button', 'aria-label': `${p.label || place[p.site].en}. ${p.how}` });
+    e.append(Object.assign(svg('title', {}), { textContent: p.label || place[p.site].en }));
     e.addEventListener('click', () => go(year, p.site));
     e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); go(year, p.site); } });
     map.append(e); return { ...p, e };
@@ -33,6 +33,10 @@
   $('now').addEventListener('change', draw);
 
   const stands = (p, y) => p.from <= y && !(p.to && p.to < y);
+  const rising = (p, y) => p.begun <= y && p.from > y;
+  const lost = (p, y) => p.to && p.to < y;
+  const seen = (p, y) => stands(p, y) || rising(p, y) || lost(p, y);
+  const never = T.places.filter(p => !parts.some(q => q.site === p.key));
 
   function draw() {
     const y = YEARS[year][0], before = year ? YEARS[year - 1][0] : 0;
@@ -42,31 +46,32 @@
     old.style.display = y === 2026 ? 'none' : ''; after.style.display = y === 2026 ? '' : 'none';
     kerbs.style.display = y >= 1935 && y !== 2026 ? '' : 'none';
     wall.style.display = y >= 1935 ? '' : 'none';
-    let n = 0;
     parts.forEach(p => {
-      const s = stands(p, y), gone = p.to && p.to < y;
-      if (s) n++;
-      p.e.setAttribute('class', 'b' + (gone ? ' gone' : !s ? ' not' : p.from > before && year ? (p.sure === 'dated' ? ' new' : ' open') : p.sure === 'year open' ? ' open' : '') + (p.site === open ? ' on' : ''));
-      p.e.setAttribute('tabindex', s || gone ? 0 : -1);
+      const c = p.sure === 'underground' ? ' under' : lost(p, y) ? ' gone' : rising(p, y) ? ' rising' : p.sure !== 'dated' ? ' open' : p.from > before && year ? ' new' : '';
+      p.e.setAttribute('class', 'b' + c + (p.site === open ? ' on' : ''));
+      p.e.style.display = seen(p, y) ? '' : 'none';
     });
-    $('count').textContent = `${n} of the ${parts.length} buildings in the model are standing`;
+    const n = parts.filter(p => stands(p, y) && p.sure !== 'underground').length, r = parts.filter(p => rising(p, y)).length;
+    $('count').textContent = `${n} buildings shown${r ? `, ${r} being built` : ''}` + (y < 1932 ? '. Other houses stood here too' : '');
     sheet(y);
   }
 
   function sheet(y) {
     const s = $('sheet'); s.replaceChildren();
     if (!open) {
-      s.append(el('h2', {}, y === 2026 ? 'Every building' : 'Standing now'));
-      const ul = el('ul', { class: 'all' });
-      T.places.map(p => [p, parts.filter(q => q.site === p.key)]).filter(([, q]) => q.some(r => stands(r, y)))
-        .sort((a, b) => Math.max(...b[1].filter(r => r.from <= y).map(r => r.from)) - Math.max(...a[1].filter(r => r.from <= y).map(r => r.from)))
-        .forEach(([p, q]) => { const li = el('li'), b = el('button', { type: 'button' }, p.en); b.append(el('small', {}, q[0].how.split(';')[0])); b.addEventListener('click', () => go(year, p.key)); li.append(b); ul.append(li); });
-      s.append(ul);
-      const never = T.places.filter(p => !parts.some(q => q.site === p.key));
-      s.append(el('h3', {}, 'Drawn and never built'));
-      const nl = el('ul', { class: 'all' });
-      never.forEach(p => { const li = el('li'), b = el('button', { type: 'button' }, p.en); b.append(el('small', {}, p.dates)); b.addEventListener('click', () => go(year, p.key)); li.append(b); nl.append(li); });
-      s.append(nl);
+      const list = (title, items) => {
+        if (!items.length) return;
+        const ul = el('ul', { class: 'all' });
+        items.forEach(([key, name, note]) => { const li = el('li'), b = el('button', { type: 'button', 'data-key': key }, name); b.append(el('small', {}, note)); b.addEventListener('click', () => go(year, key)); li.append(b); ul.append(li); });
+        s.append(title.level === 2 ? el('h2', {}, title.text) : el('h3', {}, title), ul);
+      };
+      // One line for each building, or one for each house where a group is known by the names of its houses.
+      const rows = want => { const done = new Set(); return parts.filter(want).sort((a, b) => b.from - a.from)
+        .map(p => [p.site, p.label || place[p.site].en, p.how.split(/[;.]/)[0]]).filter(r => !done.has(r[1]) && done.add(r[1])); };
+      list({ level: 2, text: y === 2026 ? 'Standing today' : 'Standing' }, rows(p => stands(p, y)));
+      list('Being built', rows(p => rising(p, y)));
+      list('Lost', rows(p => lost(p, y)));
+      list('Drawn and never built', never.map(p => [p.key, p.en, p.dates]));
       return;
     }
     const p = place[open], q = parts.filter(r => r.site === open);
@@ -74,7 +79,7 @@
     s.append(back, el('h2', { lang: 'it' }, p.it), el('p', {}, p.en));
     const f = el('dl', { class: 'facts' }), row = (a, b) => b && f.append(el('dt', {}, a), el('dd', {}, b));
     row('Architect', p.architect); row('Dates', p.dates);
-    [...new Set(q.map(r => r.how))].forEach((h, i) => row(i ? '' : 'Built', h));
+    [...new Map(q.map(r => [r.how, r.label])).entries()].forEach(([h, l]) => row(l || 'Built', h));
     row('Rests on', p.rests); row('Today', p.today); s.append(f);
     const t = el('div', { class: 'prose' }); p.text.forEach(x => t.append(el('p', {}, x))); s.append(t);
     p.pictures.forEach(([file, cap, src]) => { const g = el('figure'), i = el('img', { src: `archive/${file}`, alt: cap, loading: 'lazy' }); g.append(i, el('figcaption', {}, `${cap.replace(/\.$/, '')}. ${src}`)); s.append(g); });
@@ -86,12 +91,21 @@
   }
 
   function go(y, b) {
-    const moved = b !== open; year = y; open = b;
+    if (b && !never.some(p => p.key === b) && !parts.some(p => p.site === b && seen(p, YEARS[y][0]))) b = null;
+    const moved = b !== open, left = open; year = y; open = b;
     history.replaceState(null, '', '#' + YEARS[y][1].replace(/ /g, '-') + (b ? '-' + b : ''));
     draw();
-    if (moved && b && innerWidth <= 900) $('sheet').scrollIntoView({ block: 'start' });
+    if (!moved || !left && !b) return;
+    const to = b ? $('sheet').querySelector('button') : $('sheet').querySelector(`[data-key="${left}"]`);
+    if (to && started) to.focus({ preventScroll: true });
+    if (b && innerWidth <= 900) $('sheet').scrollIntoView({ block: 'start' });
   }
-  const h = decodeURIComponent(location.hash.slice(1)), b = T.places.map(p => p.key).find(k => h.endsWith('-' + k)) || null;
-  const i = YEARS.findIndex(y => y[1].replace(/ /g, '-') === (b ? h.slice(0, -b.length - 1) : h));
-  go(i < 0 ? 5 : i, b);
+  let started = false;
+  function read() {
+    let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken address opens the first view */ }
+    const b = T.places.map(p => p.key).find(k => h.endsWith('-' + k)) || null;
+    const i = YEARS.findIndex(y => y[1].replace(/ /g, '-') === (b ? h.slice(0, -b.length - 1) : h));
+    go(i < 0 ? 5 : i, b);
+  }
+  addEventListener('hashchange', read); read(); started = true;
 })();
