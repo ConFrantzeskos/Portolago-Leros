@@ -67,8 +67,11 @@ SINGLE, GROUP = 0.465, 0.375               # radii of the openings
 STRING = 6.27
 ROOF_STAFF = (0.0, 2.35, 17.2, 23.05)       # place of the staff on the roof, foot of its free part, head
 
+# Carry the open yard level out to the ends. A former fixed grade of
+# 2.42 stood 1.32 m above the building's own datum on either side.
+YARD = canon.place("barracks")["level"]
 SITES = {"barracks": dict(site="21", **canon.place("barracks"),
-                          plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], grade=[(-54, -7.5, 54, 30, 2.42, 2.42)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
+                          plot=[(-38, -7.5), (38, -7.5), (38, 24), (-38, 24)], grade=[(-54, -7.5, 54, 30, YARD, YARD)], street=[(-60, -15.5), (60, -15.5), (60, -7.5), (-60, -7.5)])}
 
 # The bed drawn beside the front in the navy's bird's-eye view. Its twin on the west made way for the store.
 GARDENS = {"barracks": [[(36.0, -7.0), (54.0, -7.0), (54.0, 3.0), (36.0, 3.0)], [(-46.0, -7.0), (-36.0, -7.0), (-36.0, 1.0), (-46.0, 1.0)]]}

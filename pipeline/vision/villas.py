@@ -1550,9 +1550,64 @@ def furnish_a(h, T):
         h.pot(x, y, Z - 0.004, r)
 
 
+@kit.one_part
+def garden_slab_a(yard, shape, bottom, top, mat, high=True, bed=False):
+    """One solid across the two changes of fall. A bed has a raised rim
+    with a short inner face down to the soil, all on the same underside."""
+    if bed:
+        # The planting outline has sub-millimetre offsets where the
+        # clearance arcs merge. Keep them out of the bevel of the rim.
+        shape = shape.simplify(0.002)
+    else:
+        # Collinear vertices in the walk must agree on the two faces.
+        shape = shape.simplify(1e-6)
+    height = upper_garden if high else lower_garden
+
+    def point(x, y, z):
+        return x, y, z + height("villa-03", x, y)
+
+    def cap(plan, level, surface, up=True):
+        # Break the faces at the changes of slope without closing each
+        # strip with a wall down to the bottom of the slab.
+        pieces = [plan.intersection(box(a, -50, b, 50)) for a, b in ((-100, 0), (0, 16), (16, 100))] if high else [plan]
+        for part in pieces:
+            for q in kit.pieces(part):
+                for tri in kit.triangles(q):
+                    yard.face([point(x, y, level) for x, y in (tri if up else reversed(tri))], surface)
+
+    def sides(plan, low, upper, surface, inward=False):
+        for q in kit.pieces(plan):
+            for n, ring in enumerate([q.exterior, *q.interiors]):
+                pts = kit.ring(ring)
+                if ring.is_ccw != ((n == 0) != inward):
+                    pts.reverse()
+                for (x, y), (u, v) in zip(pts, pts[1:] + pts[:1]):
+                    cuts = [a for a in (0, 16) if high and min(x, u) < a < max(x, u)]
+                    line = [(x, y)] + [(a, y + (a - x) * (v - y) / (u - x)) for a in sorted(cuts, reverse=u < x)] + [(u, v)]
+                    for a, b in zip(line, line[1:]):
+                        yard.face([point(*a, low), point(*b, low), point(*b, upper), point(*a, upper)], surface)
+
+    start = len(yard.f)
+    cap(shape, bottom, mat, False)
+    sides(shape, bottom, top, "plinth" if high else mat)
+    if bed:
+        core = shape.buffer(-0.06, join_style=2)
+        cap(shape.difference(core), top, mat)
+        cap(core, 0.035, "soil")
+        sides(core, 0.035, top, "plinth" if high else mat, inward=True)
+    else:
+        cap(shape, top, mat)
+    if bed:
+        # Preserve each triangular patch over the changing ground.
+        # Dissolving across the arc can turn a slender strip inside out.
+        yard.bowed.update(range(start, len(yard.f)))
+
+
 def garden_a(h):
     """The garden of type A falls towards the south corner. Behind the house
     it is lower again, down the stair beside the north wall."""
+    # The short arcs and narrow fence slots need a smaller bevel.
+    h.yard.bevel = 0.003
     g, low = LAND["villa-03"], LOW_A
     plot, house = Polygon(g["plot"]), area(OUT_A)
     foot, upper = g["foot"](), plot.intersection(Polygon(UPPER_A))
@@ -1569,12 +1624,7 @@ def garden_a(h):
     path_n = box(path_n.bounds[0], -5.45, path_n.bounds[2], 0.02)
     path_s = path_s.intersection(upper)
     def slope(shape, bottom, top, mat):
-        # Cut the slab at the two changes of grade before triangulating.
-        for a, b in ((-100, 0), (0, 16), (16, 100)):
-            cut = box(a, -50, b, 50)
-            n = len(h.yard.v)
-            h.yard.slab(shape.intersection(cut), bottom, top, mat, side="plinth")
-            h.yard.v[n:] = [(x, y, z + upper_garden("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
+        garden_slab_a(h.yard, shape, bottom, top, mat)
 
     slope(upper.difference(house.buffer(-0.2)).difference(path_s), low - 0.5, -0.004, "path")
     for w in g["walls"]:
@@ -1590,23 +1640,26 @@ def garden_a(h):
     lead = box(26.72, -0.98, 27.82, 0.05)
     paving = walk.difference(foot.buffer(-0.02)).intersection(upper).difference(path_n.union(path_s))
     slope(paving.difference(stairs).difference(lead), -0.10, 0.035, "pave")
-    h.yard.slab(path_n.intersection(box(-99, -99, 99, -4.1)), low - 0.5, front, "path", side="plinth")
-    n = len(h.yard.v)
-    h.yard.slab(path_n.intersection(box(-99, -4.1, 99, 0.02)), -0.16, 0.01, "path", side="plinth")
-    h.yard.v[n:] = [(x, y, z + (front - 0.01) * (0.02 - y) / 4.12 if z > 0 else z) for x, y, z in h.yard.v[n:]]
-    # At the side, keep the uncertain garden spot separate from the
-    # threshold on the street and the four written house risers. The
-    # extra two steps just before the porch are inferred, as is the fall.
+    # Build each approach in section. Two independent slabs at every
+    # change of gradient would leave two buried walls sharing one edge.
+    x0, y0, x1, y1 = path_n.bounds
+    north = Path.poly([(x0, y0), (x0, y1)])
+    section = Polygon([(0, low - 0.5), (-4.1 - y0, low - 0.5), (-4.1 - y0, -0.16),
+                       (y1 - y0, -0.16), (y1 - y0, 0.01), (-4.1 - y0, front), (0, front)])
+    h.yard.panel(north, section, x1 - x0, 0, "plinth", "plinth", "plinth", "path", step=99)
+    # The two extra steps at the side and the fall are inferred. The
+    # four written house risers and the sill on the street stay fixed.
     side = A_S + 0.035
-    for x0, x1, z0, z1 in ((-9, -5.0, side_sill, side_sill),
-                           (-5.0, -3.40, side_sill, side),
-                           (-3.40, -0.96, side, side + 0.015),
-                           (-0.96, -0.62, (side + 0.015) / 2, (side + 0.015) / 2),
-                           (-0.62, 0.31, 0, 0)):
-        start = len(h.yard.v)
-        h.yard.slab(path_s.intersection(box(x0, -9, x1, 45)), low - 0.5, z0, "path", side="plinth")
-        h.yard.v[start:] = [(x, y, z + (z1 - z0) * (x - x0) / (x1 - x0))
-                            for x, y, z in h.yard.v[start:]]
+    x0, y0, x1, y1 = path_s.bounds
+    section = Polygon([(0, low - 0.5), (x1 - x0, low - 0.5), (x1 - x0, 0), (-0.62 - x0, 0),
+                       (-0.62 - x0, (side + 0.015) / 2), (-0.96 - x0, (side + 0.015) / 2),
+                       (-0.96 - x0, side + 0.015), (-3.40 - x0, side), (-5.0 - x0, side_sill), (0, side_sill)])
+    n = len(h.yard.v)
+    h.yard.panel(Path.poly([(x0, y0), (x1, y0)]), section, 0, y0 - y1, "plinth", "plinth", "plinth", "path", step=99)
+    # The end at the gate follows the oblique enclosure.
+    corner = {round(y, 5): x for x, y in path_s.exterior.coords if x < -5}
+    h.yard.v[n:] = [(corner[round(y, 5)] if abs(x - x0) < 1e-6 else x, y, z) for x, y, z in h.yard.v[n:]]
+
     under = unary_union([house, box(22.2, 8.6, 26.7, 11.0), box(9.4, 10.6, 10.65, 14.7), box(5.5, 16.8, 9.9, 18.0)])
     apron = under.buffer(1.12, join_style=2).difference(under.buffer(-0.02)).intersection(lower).difference(unary_union(beds_of("villa-03")).buffer(-0.03))
     # The old last tread lay below the sloping soil. Hold the eight
@@ -1618,23 +1671,15 @@ def garden_a(h):
     h.flight(27.27, 0.05, 90, 1.10, 7, top, 0.30, rise=(top - landing) / 8, mat="chip", side="wall", foot=low - 0.4, solid=True)
     edge = box(26.70, 0.05, 27.84, 8.7)
     h.yard.slab(apron.difference(stairs).difference(edge), low - 0.50, low + 0.045, "pave", side="plinth")
-    h.yard.slab(box(26.70, 2.15, 27.84, 3.15), low - 0.50, landing, "pave", side="plinth")
-    n = len(h.yard.v)
-    h.yard.slab(box(26.70, 3.15, 27.84, 8.7), low - 0.50, landing, "pave", side="plinth")
-    h.yard.v[n:] = [(x, y, z + (low + 0.045 - landing) * (y - 3.15) / 5.55)
-                    for x, y, z in h.yard.v[n:]]
+    # Let each return meet the apron 2 mm below its lip. Otherwise
+    # their top edges weld together across two independently cast slabs.
+    run = Path.poly([(26.70, 2.15), (26.70, 8.7)])
+    section = Polygon([(0, low - 0.47), (run.length, low - 0.47), (run.length, low + 0.043), (1, landing), (0, landing)])
+    h.yard.panel(run, section, 1.14, 0, "plinth", "plinth", "plinth", "pave", step=99)
     side = Path.poly([(27.84, 0.02), (27.84, 2.50)])
     h.trim.panel(side, Polygon([(0, low - 0.4), (2.48, low - 0.4), (2.48, low + 0.14), (0, 0.14)]), 0.0, -0.12, "coping", "coping", "coping", "coping", step=99)
     for q in beds_of("villa-03"):
-        n = len(h.yard.v)
-        if upper.covers(q.representative_point()):
-            # Split the two surfaces without adding kerbs at the seams.
-            core = q.buffer(-0.06, join_style=2)
-            slope(q.difference(core), -0.10, 0.07, "coping")
-            slope(core, -0.10, 0.035, "soil")
-        else:
-            h.beds([q])
-            h.yard.v[n:] = [(x, y, z + lower_garden("villa-03", x, y)) for x, y, z in h.yard.v[n:]]
+        garden_slab_a(h.yard, q, -0.10, 0.07, "coping", high=upper.covers(q.representative_point()), bed=True)
     # Monday's line behind the kitchen
     marks = [(b, len(b.v)) for b in (h.iron, h.soft, h.fit)]
     h.washing((14.6, 14.4), (21.0, 14.9), [(0.4, 1.5, 1.35, "sheet"), (0.8, 0.6, 0.8, "check"), (2.1, 0.6, 0.75, "sheet"), (1.7, 1.45, 1.3, "sheet"), (2.9, 1.4, 1.3, "sheet"), (3.7, 0.5, 0.7, "check"), (4.7, 0.62, 0.8, "sheet")])
@@ -1851,13 +1896,16 @@ ROOF_B = [(9.62, 0.12), (5.9, 0.12)] + curve((5.9, 5.9), 5.78, 270, 180, 24) + [
 
 def type_b(h):
     """Type B: two flats of 165 square metres side by side, with a roof that oversails the rounded terraces."""
-    P, t, ceiling, plate, low = OUT_B, 0.40, 4.60, 4.86, 4.05
+    # Fig. 55. High room 4.00 in the clear, on a floor 0.60 up. The
+    # last parapet digit reads 0.40 or 0.50. Adopt 5.25 ±0.05 overall.
+    P, t, ceiling, low = OUT_B, 0.40, Z + 4.00, 4.05
+    top, crown = ceiling + 0.20, 5.25
     whole = area(P)
     MIRROR = lambda x, y: (34.0 - x, y)
     tops, sides = [], (Side(h), Side(h, MIRROR))
     marks = sorted(at(P, *q) for q in ((10.1, 7.75), (4.45, 11.15), (29.55, 11.15), (23.9, 7.75)))
     # The path starts on the rear axis: main, low kitchen strip, main, low strip, main
-    for a, b, z in zip([0] + marks, marks + [P.length], (plate, low, plate, low, plate)):
+    for a, b, z in zip([0] + marks, marks + [P.length], (ceiling, low, ceiling, low, ceiling)):
         tops.append((a, b, z))
     r = h.run(P, t, -0.6, tops)
     for k, side in enumerate(sides):
@@ -1902,12 +1950,12 @@ def type_b(h):
         side.rail([(11.27, 8.95 + run, bottom), (11.27, 8.89, Z), (12.42, 8.89, Z)], bars=3)
         # Low kitchen wing with its own thin roof
         strip = side.box(4.45, 7.75, 10.1, 11.15)
-        side.wall([(9.70, 7.75), (4.45, 7.75), (4.45, 10.75)], 0.40, 3.42, plate, face="wall", back="inside")
+        side.wall([(9.70, 7.75), (4.45, 7.75), (4.45, 10.75)], 0.40, 3.42, ceiling, face="wall", back="inside")
         h.floors.slab(strip.buffer(-0.2, join_style=2), 3.60, 3.75, "inside")
         h.trim.slab(strip.buffer(0.16, join_style=2).difference(side.box(-1, 6, 4.46, 12)).difference(side.box(4, 6, 10.2, 7.76)), low, low + 0.17, "roof", side="coping", under="wall")
         h.chimney(*side.map(9.2, 10.2), low + 0.17, 0.62, 0.42, 0.9)
         h.downpipe(*side.map(4.75, 11.15), low, (0, 1))
-        h.downpipe(*side.map(12.75, 8.95), plate, (0, 1))
+        h.downpipe(*side.map(12.75, 8.95), top, (0, 1))
         # Partitions and rooms
         L, l = ceiling, 3.60
         door = lambda s, turn=0, wide=0.86, high=2.44: (s, wide, high, turn)
@@ -1960,11 +2008,15 @@ def type_b(h):
     h.inner.wall(Path.poly([(17.2, 0.3), (17.2, 8.62)]), 0.40, Z - 0.3, ceiling, face="inside_a", back="inside_a")
     main = Polygon(ROOF_B)
     main = unary_union([main, affinity.scale(main, -1, 1, origin=(17.0, 0))])
-    h.floors.slab(main.buffer(0.10, join_style=2), plate, plate + 0.16, "roof", side="coping", under="wall")
-    h.trim.slab(main.buffer(0.125, join_style=2).difference(main.buffer(-0.12, join_style=2)), plate + 0.16, plate + 0.215, "coping")
+    # In section the slab over the round terrace is one step above
+    # the room roof. The 0.24 m width of the upstand is inferred.
     inner = whole.buffer(-0.2, join_style=2)
-    strips = unary_union([q.box(4.25, 7.55, 10.3, 11.5) for q in sides])
-    h.floors.slab(inner.difference(strips), ceiling, ceiling + 0.12, "inside")
+    room = main.intersection(whole)
+    well = room.buffer(-0.24, join_style=2)
+    h.floors.slab(room, ceiling, top, "roof", side="wall", under="inside")
+    h.walls.slab(room.difference(well), top, crown - 0.20, "wall")
+    h.trim.slab(main.buffer(0.125, join_style=2).difference(well), crown - 0.20, crown,
+                "roof", side="coping", under="wall")
     h.floors.slab(inner, 0.30, Z - 0.031, "tile")
     h.chair(7.05, 0.80, Z, 20, "joinery", "joinery")
     h.chair(26.4, 0.85, Z, -30, "joinery", "joinery")
@@ -1976,7 +2028,9 @@ OUT_B1 = mirrored([(16.5, 10.9), (7.1, 10.9), (7.1, 10.1), (2.63, 10.1), (2.63, 
 
 def type_b1(h):
     """Type B.1: two flats of 165 square metres. A high centre with low wings that end in rounded dining rooms."""
-    P, t, hi, lo = OUT_B1, 0.40, 5.50, 4.12
+    # Fig. 56 measures to the upper edge of the coping, from the floor.
+    cap = 0.10
+    P, t, hi, lo = OUT_B1, 0.40, Z + 4.90 - cap, 4.12
     whole = area(P)
     sides = (Side(h), Side(h, lambda x, y: (33.0 - x, y)))
     marks = sorted(at(P, *q) for q in ((7.1, 10.5), (7.0, 2.29), (26.0, 2.29), (25.9, 10.5)))
@@ -2067,7 +2121,7 @@ def type_b1(h):
     inner = whole.buffer(-0.2, join_style=2)
     high = box(7.0, -1, 26.0, 11).intersection(whole)
     h.roof(inner.intersection(high.buffer(-0.15)), 4.40, 4.86)
-    h.cap(high, hi, out=0.07, high=0.10)
+    h.cap(high, hi, out=0.07, high=cap)
     f.slab(inner, 0.30, Z - 0.031, "tile")
 
 
@@ -2163,15 +2217,12 @@ def garden_stairs(h, key):
         h.yard.slab(high, low - 0.30, top, "pave", side="plinth")
         if key == "villa-03":
             # Keep the bottom landing level across the whole last tread.
-            pad = foot.intersection(box(-99, -99, x + width / 2, 99))
-            h.yard.slab(pad, low - 0.30, low, "pave", side="plinth")
-            start = len(h.yard.v)
-            h.yard.slab(foot.difference(pad), low - 0.30, low, "pave", side="plinth")
-            # Rise to the apron at the foot of A's round kitchen end.
-            for i in range(start, len(h.yard.v)):
-                a, b, z = h.yard.v[i]
-                t = min(1, max(0, (a - x - width / 2) / (3.65 - width / 2)))
-                h.yard.v[i] = (a, b, z + t * (LOW_A + 0.045 - low))
+            x0, y0, x1, y1 = foot.bounds
+            end = LOW_A + 0.043
+            section = Polygon([(0, low - 0.29), (x1 - x0, end - 0.29), (x1 - x0, end),
+                               (x + width / 2 - x0, low), (0, low)])
+            h.yard.panel(Path.poly([(x0, y0), (x1, y0)]), section, 0, y0 - y1,
+                         "plinth", "plinth", "plinth", "pave", step=99)
         else:
             h.yard.slab(foot, low - 0.30, low, "pave", side="plinth")
         clear.extend((high, step, foot))

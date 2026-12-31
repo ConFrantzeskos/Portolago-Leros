@@ -44,3 +44,32 @@ Remove the drawing and there is no section to measure. A clear view along the po
 The drawing shows the porch pair together. The 20 mm adjustment and termination of the stone and [inside fittings](../../../../pipeline/vision/incis.py) are inferred construction details. The stone at the porch reaches x15.1008 on the saved mesh, within a millimetre of the nominal joint, against the frame. The kitchen sill stops at x24.195 and the inside board at x24.185 before the door at x24.20. Of 57 rows only door 1.08 changed. No two apertures overlap.
 
 I inspected the six paired details, the hall and kitchen, all four sides, a closer view from the avenue and the roof. The mesh audit against ten surfaces of 375 checked 58 objects. No contact flags or thin sheets, 35 objects high above the ground excluded from the contact test. **Still open** are 21 objects with topology findings, 1,717 non-manifold edges and 133 tiny faces. The garden mesh alone has 1,112 of the edges. The opal lamp material reads 0.965. The surface test reports 21 overlapping pairs outside and 1,391 inside, down from 31 and 1,408. No borrowed light. The shell needs an independent verdict.
+
+## Is there a third support at the foot of a separate cover?
+
+**I find no positive evidence for a separate slab over the approach or for a third post at the outer corner of the landing.** Keep the present two supports. The plan gives stronger grounds for leaving out that post than for judging how far the roof projects.
+
+A new reader looked at the drawings without the model. I checked the entrance on both plans, the elevations and the earlier camera tests.
+
+- **X0002 p. 86, fig. 52.** On the 1160 × 837 image the heavy marks near (383,446) and (420,446) flank the hall opening. Follow the approach between x382 and 419 down to the treads at y491–509. The thin cheek at x381–384 turns round at y504–508. There is no square like the one on the porch line at (383,491) or (383,506).
+- In elevation the line near y703 continues towards x419. It could cover the door. That view gives no depth. The dark patch at x389–396 stays down at the stair. The projecting slab at x760–823 in the lower right view belongs to the other entrance, matching y249–313 in plan.
+- **Sheet 28**, upside down on the 952 × 748 reproduction, gives two dark points near (366,545) and (409,545). There is no corresponding point at x366, y522–527. X0041 p. 38 and O0077 repeat the same record. No section through the stair found.
+- None of the [seven projected views](villa-03-porch-30.csv) resolves the outer corner. Even the better avenue views have fewer than two pixels across 300 mm, or intervening trees. The shared index search under *pensilina*, *villini*, *INCIS* and *Viale* yielded no independent view that could settle this.
+
+For a blind check, locate the end of the curved cheek in plan first. Then see whether any mark at that station can be followed up to a soffit in either elevation.
+
+## The garden walls, gates and paths
+
+The flat slabs used to end against one another at the two changes of gradient. A buried side wall from each slab occupied the same place. The beds added another set of walls through the soil. I made each surface of the walk follow the grade in one solid. Each bed has one underside with a short inner face from the raised edge down to the soil. Both approaches and the lower returns are drawn in section. The number of risers and position of the gates have stayed fixed.
+
+The 2 mm relief where castings met, the 3 mm rounding on this garden in place of 6 mm and the simplification of the bed edge within 2 mm are construction choices. I looked at the two gates, both returns, the rear flight, the steps to the porch, the yard from above and the house on all sides. The door clearances from 380 stand.
+
+| Saved garden mesh | At 380 | At 383 |
+|---|---:|---:|
+| Edges shared by more than two faces | 1,112 | 0 |
+| Faces below the audit area threshold | 4 | 0 |
+| Edges with only one face | 2,683 | 370 |
+
+The last row is a separate count on the evaluated Blender mesh. The shared audit does not flag these open edges. Of the 370, there are 298 on the coping, 36 on the precast fence, 16 on the walk, 14 on the plinth and six in the beds. These still need inspection. Six single edges were already present just before the rounding repair, at a join near x18.41 y0.02. The remaining increase follows the recut of folded faces.
+
+**Whole villa.** Against ten meshes from the new town, 58 objects, 35 aloft, no ground alerts or thin sheets, one bright lamp. Objects with topology flags fell from 21 to 20. The other meshes still have 605 multiply shared edges and 129 tiny faces. Overlapping pairs fell from 21 to 12 outside and 1,391 to 1,382 indoors. Check the coping against the beds first on return.
