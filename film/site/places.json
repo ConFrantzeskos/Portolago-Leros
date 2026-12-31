@@ -267,12 +267,12 @@
       "part": "town",
       "it": "Chiesa di San Francesco",
       "en": "Church of St Francis, now St Nicholas",
-      "architect": "Attributed to Armando Bernabiti",
+      "architect": "Attributed to Armando Bernabiti by Martinoli and Perotti",
       "dates": "Begun in 1937, completed in May 1939",
       "today": "The Orthodox parish of Agios Nikolaos, St Nicholas, worships here.",
       "text": [
-        "The church sits on the rise behind the square. Each of the three bells has an opening of its own, one above the next. From the street you can see sky right through the tower.",
-        "In one early proposal Bernabiti gave the church the walls of a fortress. The stone church that went up was still under construction on the day the hotel opened. The photograph of the congregation on the steps belongs to a later view of the town."
+        "From the street you can see sky between the three bells. They hang one above the other in a single tall opening.",
+        "Bernabiti’s drawing of 1930 gave the church the towers of a fortress. Work on the stone church began in 1937 and ended in May 1939."
       ],
       "rests": "Compare the two designs with the early photograph of the steps. The repair photographs show the inside of the stone walls. The smaller rooms beside the church are less certain.",
       "sources": [
@@ -298,7 +298,7 @@
       ],
       "tale": {
         "title": "A roof open to the sky",
-        "text": "The church suffered bomb damage during the war. In photographs from 1950 the roof is open and timber scaffolding stands inside the nave. After repairs, San Francesco took its Greek name and became an Orthodox church."
+        "text": "The church suffered bomb damage during the war. In photographs from 1950 the roof is open and timber scaffolding stands inside the nave. Repairs followed in 1951. Today this is the Orthodox church of Agios Nikolaos."
       },
       "walk": "Look up the bell tower from the steps, then walk the length of the nave.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=19#model"}
@@ -571,7 +571,7 @@
       "part": "town",
       "it": "Palazzine per sottufficiali",
       "en": "Flats for non-commissioned officers",
-      "architect": "Petracco and Bernabiti, by attribution",
+      "architect": "Attributed to Armando Bernabiti by Martinoli and Perotti",
       "dates": "Drawings of 1935–36, built in 1936–38",
       "text": [
         "Along Viale Impero, six blocks accommodated the families of petty officers and sergeants. Each had two flats at street level and two above. The stair to an upstairs flat begins outside, almost at the pavement.",
@@ -717,7 +717,7 @@
       ],
       "tale": {
         "title": "What survived the bombing?",
-        "text": "The youth headquarters survived the war. It was demolished afterwards and a bank took its place. The nearby tobacco warehouse was hit during the fighting. They disappeared from the same street for different reasons."
+        "text": "The youth headquarters survived the war. It was pulled down after 1947 and a bank took its place."
       },
       "walk": "Approach the three arches from the quay and go round to the high roof at the back.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=D3#model"}

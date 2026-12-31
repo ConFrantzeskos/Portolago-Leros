@@ -460,10 +460,13 @@ document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="#"]')
   if (!a) return
   clicked = true
-  if (!town.hidden && byKey[a.hash.slice(1)]) left = { y: scrollY, link: a }
+  if (!town.hidden && Object.hasOwn(byKey, a.hash.slice(1))) left = { y: scrollY, link: a }
 })
 function route() {
-  const key = decodeURIComponent(location.hash.slice(1)), p = byKey[key]
+  // A partly escaped fragment should still open the main page.
+  let key = ''
+  try { key = decodeURIComponent(location.hash.slice(1)) } catch {}
+  const p = Object.hasOwn(byKey, key) ? byKey[key] : null
   const wasEntry = !entry.hidden, byClick = clicked
   clicked = false
   for (const d of [viewer, cinema]) if (d.open) d.close()
