@@ -6,7 +6,9 @@
 
 **What counts is a question answered,** not a record added. The catalogue holds 1,362 records already. A hundred more that settle nothing are worth less than one shelf mark that leads to a dated plan.
 
-## Twenty-four files
+**31 December: the test failed.** The owner knew a whole site about this town that we didn't. We had looked for archives and never for people doing the same work, and we had read one page of a site that keeps twelve original drawings on its other pages. Two rules follow, and a file 25. **The builder and Codex now lead half of the files each** ([who leads what](../PLAN.md#who-does-what)).
+
+## Twenty-five files
 
 Each subject gets one file, `research/dossiers/<number>-<name>.md`. One desk leads it. The other checks it.
 
@@ -41,6 +43,8 @@ Each subject gets one file, `research/dossiers/<number>-<name>.md`. One desk lea
 | 23 | **What everybody repeats:** the only Rationalist town abroad, the stopped clock, the Malta of the Aegean. Find who printed it first, and on what evidence | Both. Codex traces, Antigravity judges |
 | 24 | **What has been written:** every book, thesis, paper and exhibition in Italian, Greek, English, German, French and Turkish; what each added, what each copied, and where they contradict one another | Antigravity |
 
+| 25 | **Who else has rebuilt it:** every model, walk, game, film, thesis project, exhibition and site about the town, what each one shows, on what evidence, and where it differs from us | Builder |
+
 **Order:** the first group first, and in it the building that is next in [the plan](../PLAN.md). The rest from the top. One file in hand and one next. A find for somebody else's file is logged and passed on the same day.
 
 ## What a file looks like
@@ -55,7 +59,7 @@ Two pages at most. Tables go into a `.csv` beside it.
 
 ## How to go deep
 
-Six ways in, for every subject. Try them all before you write "not known".
+Eight ways in, for every subject. Try them all before you write "not known".
 
 1. **Our own shelves.** `python3 research/catalogue.py find …`, then ask the builder, who holds material that isn't in the public lists and will look.
 2. **Down through the footnotes,** until you hold the paper itself or its shelf mark. A book that cites a book is one step, not an end. Most of what is in print about Portolago goes back to a handful of writers.
@@ -63,6 +67,8 @@ Six ways in, for every subject. Try them all before you write "not known".
 4. **The holder's own catalogue, in the holder's language.** Portolago is also Porto Lago, Porto-Lago, Lakki, Laki, Λακκί, Λακκίον, Πόρτο Λάγκο; Leros is Lero, Λέρος, İleryoz. Then the bay's parts: Gonia, Lepida, San Giorgio, Temenia, Merikia, Serocampo. Ships, units, firms and people are often filed where the town isn't.
 5. **Beside the thing.** The next frame on the roll, the sheet before and after, the other side of the card, the same photographer's day on Kalymnos, the same contractor's file on Kos.
 6. **What isn't about Leros at all:** trade catalogues, railway and steamer timetables, law gazettes, manuals of the navy's engineers, radio programmes, seed lists, insurance registers, auction sales.
+7. **The whole site, not the page.** When a page of a site is good, read its site map, its sister pages and its picture list before you leave. Write in `searches.csv` how much of the site you saw: one page, a section, all.
+8. **The people doing the same work.** Search as a visitor would, in Greek, Italian and English: the plain name with .gr, .it, .com, "3D", "virtual tour", "περιήγηση", "ricostruzione". Read what they cite. Repeat it every month.
 
 **Stop** when two ways in a row bring only what we have. Write that down too.
 
