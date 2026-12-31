@@ -1,79 +1,79 @@
-source,id,mark,u_px,v_px,long_px,short_px,east_m,north_m,long_m,short_m,note
-O0746,W01,F135?,41,24,15,12,2569,-3698,9.5,7.6,NW roadside on 145
-O0746,W02,F134?,75,77,10,6,2589,-3732,6.3,3.8,oblique on 145/146 boundary
-O0746,W03,F13? + F132?,133,42,11,17,2627,-3711,7.0,10.8,adjoining marks on 118 measured together
-O0746,W04,704,165,108,41,19,2646,-3754,26.0,12.0,stepped long block with small west return close to 119
-O0746,W05,F11?,62,234,13,8,2578,-3831,8.2,5.1,faint outline cut by path at west
-O0746,W06,F112?,96,211,19,10,2600,-3817,12.0,6.3,south of 125
-O0746,W07,F11?,91,229,23,12,2597,-3829,14.6,7.6,north side of 117
-O0746,W08,no clear F,130,208,14,9,2622,-3816,8.9,5.7,small return at lane
-O0746,W09,F109?,158,193,38,18,2640,-3807,24.1,11.4,L foot angled to lane outline uncertain
-O0746,W10,F108,179,213,26,22,2653,-3820,16.5,13.9,adjoining diagonal block by 117A
-O0746,W11,F11?,186,275,14,10,2656,-3860,8.9,6.3,small block immediately north of Fascio
-O0746,W12,no clear F,185,290,21,14,2655,-3869,13.3,8.9,angled pair or court at NW of Fascio
-O0746,W13,F110?,122,331,32,10,2615,-3894,20.3,6.3,long thin mark against western limit of plot abutting Fascio
-O0746,W14,F113?,81,410,37,19,2587,-3943,23.4,12.0,shore rectangle west of Fascio
-O0746,W15,no clear F,57,413,27,10,2572,-3945,17.1,6.3,slim neighbour of W14
-O0746,W16,cross,17,297,21,9,2549,-3870,13.3,5.7,crossed mark at west boundary not counted as house
-O0746,N01,702?,216,30,42,24,2680,-3705,26.6,15.2,bent block at top edge of 120
-O0746,N02,703,222,93,51,18,2682,-3745,32.3,11.4,oblong with rounded south end on 120A
-O0746,N03,F105?,296,110,27,10,2729,-3757,17.1,6.3,crosses street on sheet uncertain state
-O0746,N04,F10?,330,96,16,10,2750,-3749,10.1,6.3,faint beside N03
-O0746,N05,709,243,178,51,14,2694,-3799,32.3,8.9,oblong in 61A
-O0746,N06,F10?,277,140,17,10,2716,-3776,10.8,6.3,at north of triangular notch
-O0746,N07,F104,328,136,17,13,2749,-3774,10.8,8.2,west of 67
-O0746,N08,F6?,372,132,22,13,2776,-3772,13.9,8.2,stepped northern edge of 67
-O0746,N09,F60,345,170,19,9,2759,-3796,12.0,5.7,south edge of 67
-O0746,N10,F59?,362,174,12,14,2769,-3799,7.6,8.9,middle of three to south of 67
-O0746,N11,F58?,377,178,17,13,2779,-3802,10.8,8.2,last of three to south of 67
-O0746,N12,F6?,386,158,18,8,2785,-3789,11.4,5.1,thin bent side mark west of 63
-O0746,N13,F6?,401,118,29,8,2795,-3764,18.4,5.1,thin band to north of 63 uncertain
-O0746,N14,F6?,449,164,12,6,2825,-3794,7.6,3.8,SE corner of 63
-O0746,N15,no clear F,352,188,12,6,2763,-3808,7.6,3.8,small detached rectangle south of N09
-O0746,N16,F69?,374,41,22,11,2779,-3715,13.9,7.0,oblique west of F70
-O0746,N17,F70,396,34,15,12,2793,-3711,9.5,7.6,northern edge of 65
-O0746,N18,66?,420,72,25,14,2808,-3735,15.8,8.9,possible parcel at bend
-O0746,N19,F7?,494,44,17,14,2855,-3719,10.8,8.9,faint touching western side of 707
-O0746,N20,707,533,41,28,15,2880,-3718,17.7,9.5,long axis tilted
-O0746,N21,F7?,560,20,16,9,2897,-3705,10.1,5.7,crosses north lane uncertain state
-O0746,N22,no clear F,588,34,26,14,2915,-3714,16.5,8.9,north of 706
-O0746,N23,no clear F,591,6,,,2917,-3697,,,clipped at top
-O0746,N24,706,584,92,34,13,2911,-3751,21.5,8.2,oblique block below road
-O0746,E01,F22?,740,58,20,8,3011,-3732,12.7,5.1,small slanting strip north of lane
-O0746,E02,F24?,746,75,19,10,3014,-3743,12.0,6.3,slanting block on island in lane
-O0746,E03,F25?,722,90,25,13,2999,-3752,15.8,8.2,oblique pair at 27
-O0746,E04,F35?,769,150,19,15,3027,-3791,12.0,9.5,inner rectangle on 30
-O0746,E05,F41?,646,217,21,14,2948,-3831,13.3,8.9,small oblique pair at 37
-O0746,E06,F42?,677,240,18,10,2968,-3846,11.4,6.3,inner shape above 33
-O0746,E07,F28,708,237,16,8,2987,-3845,10.1,5.1,upright against lane
-O0746,E08,F27,738,256,24,21,3006,-3858,15.2,13.3,stepped east building
-O0746,E09,F30?,826,262,22,17,3061,-3863,13.9,10.8,rounded or chamfered corner at edge of 39
-O0746,E10,F29?,811,287,16,12,3052,-3879,10.1,7.6,inner block on 39
-O0746,E11,F31,826,309,23,16,3061,-3893,14.6,10.1,south of E09
-O0746,E12,F32,835,337,22,12,3066,-3911,13.9,7.6,above 34
-O0746,E13,F36,771,342,24,25,3025,-3913,15.2,15.8,inner building beside long boundary
-O0746,E14,F3?,783,456,32,28,3031,-3985,20.3,17.7,oblique mark on 32 outer shape may be plot
-O0746,E15,F43,682,340,17,12,2969,-3910,10.8,7.6,north of Scuole
-O0746,E16,F42?,694,394,13,11,2976,-3944,8.2,7.0,east of school arm
-O0746,E17,no clear F,669,391,19,14,2960,-3942,12.0,8.9,small rounded outline beside school
-O0746,E18,cross,564,280,30,15,2895,-3870,19.0,9.5,crossed mark on 40A possible absent building
-O0746,E19,F45,544,225,13,6,2884,-3835,8.2,3.8,small mark beside lane
-O0746,Q01,F57,364,248,16,12,2769,-3846,10.1,7.6,upper shops west
-O0746,Q02,F5? + 1,400,244,46,27,2792,-3844,29.1,17.1,continuous run with returns
-O0746,Q03,F48?,455,244,20,9,2827,-3845,12.7,5.7,short stepped end against plot 46
-O0746,Q04,no clear F,483,237,26,12,2845,-3841,16.5,7.6,angled shape against curve
-O0746,Q05,F63?,377,299,44,12,2777,-3878,27.9,7.6,west side above arc
-O0746,Q06,F5?,397,287,16,14,2789,-3871,10.1,8.9,adjoining band
-O0746,Q07,F6? + F6?,430,281,39,11,2810,-3868,24.7,7.0,two labels measured together
-O0746,Q08,F5?,493,294,17,12,2850,-3877,10.8,7.6,east end above arc
-O0746,Q09,F5?,393,348,23,13,2786,-3910,14.6,8.2,west end below arc
-O0746,Q10,F5?,425,372,29,10,2806,-3925,18.4,6.3,lower run south west
-O0746,Q11,F54,461,371,25,10,2828,-3925,15.8,6.3,lower run south east
-O0746,Q12,F53,485,346,22,15,2844,-3910,13.9,9.5,east end below arc
-O0746,C01,G.I.L.,533.5,336,36,25,2875,-3905,22.8,15.8,separate transects in note
-O0746,C02,Dogana,532,388,35,29,2873,-3937,22.2,18.4,chamfered south-west corner
-O0746,C03,Scuole,627,425,106,58,2933,-3963,67.1,36.7,bounding envelope only
-O0746,C04,Mercato 61,296,247,62,48,2726,-3844,39.3,30.4,court at 308 246
-O0746,C05,Albergo,292,314,65,45,2722,-3886,41.2,28.5,bounding envelope only
-O0746,C06,Teatro,344,327,88,28,2755,-3895,55.7,17.7,outline includes long northern part under same perimeter
-O0746,C07,Fascio,206,339,79,64,2668,-3901,50.0,40.5,bounding envelope only
+source,id,mark,u_px,v_px,long_px,short_px,east_m,north_m,long_m,short_m,note,projective_e_m,projective_n_m,difference_m
+O0746,W01,F135?,41,24,15,12,2569,-3698,9.5,7.6,NW roadside on 145,2543,-3678,32.4
+O0746,W02,F134?,75,77,10,6,2589,-3732,6.3,3.8,oblique on 145/146 boundary,2570,-3719,23.0
+O0746,W03,F13? + F132?,133,42,17,11,2627,-3711,10.8,7.0,adjoining marks on 118 measured together,2608,-3693,26.1
+O0746,W04,704,165,108,41,19,2646,-3754,26.0,12.0,stepped long block with small west return close to 119,2633,-3744,16.1
+O0746,W05,F11?,62,234,13,8,2578,-3831,8.2,5.1,faint outline cut by path at west,2573,-3830,5.8
+O0746,W06,F112?,96,211,19,10,2600,-3817,12.0,6.3,south of 125,2593,-3815,7.6
+O0746,W07,F11?,91,229,23,12,2597,-3829,14.6,7.6,north side of 117,2591,-3827,6.1
+O0746,W08,no clear F,130,208,14,9,2622,-3816,8.9,5.7,small return at lane,2615,-3814,7.4
+O0746,W09,F109?,158,193,38,18,2640,-3807,24.1,11.4,L foot angled to lane outline uncertain,2632,-3804,8.2
+O0746,W10,F108,179,213,26,22,2653,-3820,16.5,13.9,adjoining diagonal block by 117A,2647,-3818,6.3
+O0746,W11,F11?,186,275,14,10,2656,-3860,8.9,6.3,small block immediately north of Fascio,2654,-3859,2.5
+O0746,W12,no clear F,185,290,21,14,2655,-3869,13.3,8.9,angled pair or court at NW of Fascio,2654,-3869,1.7
+O0746,W13,F110?,122,331,32,10,2615,-3894,20.3,6.3,west strip only of F110 group with yard centred near pixel 151 342,2616,-3894,1.3
+O0746,W14,F113?,81,410,37,19,2587,-3943,23.4,12.0,shore rectangle west of Fascio,2595,-3940,8.4
+O0746,W15,no clear F,57,413,27,10,2572,-3945,17.1,6.3,slim neighbour of W14,2581,-3941,9.6
+O0746,W16,cross,17,297,21,9,2549,-3870,13.3,5.7,crossed mark at west boundary not counted as house,2549,-3870,0.5
+O0746,N01,702?,216,30,42,24,2680,-3705,26.6,15.2,bent block at top edge of 120,2665,-3685,25.0
+O0746,N02,703,222,93,51,18,2682,-3745,32.3,11.4,oblong with rounded south end on 120A,2671,-3733,16.1
+O0746,N03,F105?,296,110,27,10,2729,-3757,17.1,6.3,crosses street on sheet uncertain state,2723,-3747,12.0
+O0746,N04,F10?,330,96,16,10,2750,-3749,10.1,6.3,faint beside N03,2746,-3737,12.9
+O0746,N05,709,243,178,51,14,2694,-3799,32.3,8.9,oblong in 61A,2688,-3795,7.3
+O0746,N06,F10?,277,140,17,10,2716,-3776,10.8,6.3,at north of triangular notch,2710,-3769,9.5
+O0746,N07,F104,328,136,17,13,2749,-3774,10.8,8.2,west of 67,2745,-3766,8.6
+O0746,N08,F6?,372,132,22,13,2776,-3772,13.9,8.2,stepped northern edge of 67,2775,-3764,8.5
+O0746,N09,F60,345,170,19,9,2759,-3796,12.0,5.7,south edge of 67,2756,-3791,5.4
+O0746,N10,F59?,362,174,14,12,2769,-3799,8.9,7.6,middle of three to south of 67,2768,-3794,4.9
+O0746,N11,F58?,377,178,17,13,2779,-3802,10.8,8.2,last of three to south of 67,2778,-3797,4.4
+O0746,N12,F6?,386,158,18,8,2785,-3789,11.4,5.1,thin bent side mark west of 63,2784,-3783,6.0
+O0746,N13,F6?,401,118,29,8,2795,-3764,18.4,5.1,thin band to north of 63 uncertain,2796,-3754,10.0
+O0746,N14,F6?,449,164,12,6,2825,-3794,7.6,3.8,SE corner of 63,2828,-3789,6.4
+O0746,N15,no clear F,352,188,12,6,2763,-3808,7.6,3.8,small detached rectangle south of N09,2761,-3804,4.0
+O0746,N16,F69?,374,41,22,11,2779,-3715,13.9,7.0,oblique west of F70,2778,-3695,20.2
+O0746,N17,F70,396,34,15,12,2793,-3711,9.5,7.6,northern edge of 65,2794,-3689,21.4
+O0746,N18,66?,420,72,25,14,2808,-3735,15.8,8.9,possible parcel at bend,2810,-3720,16.0
+O0746,N19,F7?,494,44,17,14,2855,-3719,10.8,8.9,faint touching western side of 707,2865,-3698,22.6
+O0746,N20,707,533,41,28,15,2880,-3718,17.7,9.5,long axis tilted,2893,-3696,25.3
+O0746,N21,F7?,560,20,16,9,2897,-3705,10.1,5.7,crosses north lane uncertain state,2915,-3680,30.7
+O0746,N22,no clear F,588,34,26,14,2915,-3714,16.5,8.9,north of 706,2935,-3691,30.4
+O0746,N23,no clear F,591,6,,,2917,-3697,,,clipped at top,2939,-3668,35.8
+O0746,N24,706,584,92,34,13,2911,-3751,21.5,8.2,oblique block below road,2927,-3737,21.1
+O0746,E01,F22?,740,58,20,8,3011,-3732,12.7,5.1,small slanting strip north of lane,3046,-3712,40.8
+O0746,E02,F24?,746,75,19,10,3014,-3743,12.0,6.3,slanting block on island in lane,3049,-3726,38.5
+O0746,E03,F25?,722,90,25,13,2999,-3752,15.8,8.2,oblique pair at 27,3029,-3737,33.6
+O0746,E04,F35?,769,150,19,15,3027,-3791,12.0,9.5,inner rectangle on 30,3056,-3784,29.5
+O0746,E05,F41?,646,217,21,14,2948,-3831,13.3,8.9,small oblique pair at 37,2961,-3830,12.9
+O0746,E06,F42?,677,240,18,10,2968,-3846,11.4,6.3,inner shape above 33,2981,-3846,13.1
+O0746,E07,F28,708,237,16,8,2987,-3845,10.1,5.1,upright against lane,3002,-3845,15.2
+O0746,E08,F27,738,256,24,21,3006,-3858,15.2,13.3,stepped east building,3021,-3858,15.5
+O0746,E09,F30?,826,262,22,17,3061,-3863,13.9,10.8,rounded or chamfered corner at edge of 39,3082,-3864,20.6
+O0746,E10,F29?,811,287,16,12,3052,-3879,10.1,7.6,inner block on 39,3068,-3881,16.9
+O0746,E11,F31?,826,309,23,16,3061,-3893,14.6,10.1,south of E09,3076,-3896,15.5
+O0746,E12,F32,835,337,22,12,3066,-3911,13.9,7.6,above 34,3078,-3914,13.1
+O0746,E13,F36,771,342,25,24,3025,-3913,15.8,15.2,inner building beside long boundary,3034,-3916,9.7
+O0746,E14,F3?,783,456,32,28,3031,-3985,20.3,17.7,oblique mark on 32 outer shape may be plot,3030,-3986,0.8
+O0746,E15,F43,682,340,17,12,2969,-3910,10.8,7.6,north of Scuole,2975,-3912,6.6
+O0746,E16,F42?,694,394,13,11,2976,-3944,8.2,7.0,east of school arm,2978,-3946,3.3
+O0746,E17,no clear F,669,391,19,14,2960,-3942,12.0,8.9,small rounded outline beside school,2962,-3944,3.0
+O0746,E18,cross,564,280,30,15,2895,-3870,19.0,9.5,crossed mark on 40A possible absent building,2901,-3871,5.4
+O0746,E19,F45,544,225,13,6,2884,-3835,8.2,3.8,small mark beside lane,2890,-3833,6.7
+O0746,Q01,F57,364,248,16,12,2769,-3846,10.1,7.6,upper shops west,2769,-3845,0.8
+O0746,Q02,F5? + 1,400,244,46,27,2792,-3844,29.1,17.1,continuous run with returns,2793,-3843,0.7
+O0746,Q03,F48?,455,244,20,9,2827,-3845,12.7,5.7,short stepped end against plot 46,2829,-3844,2.3
+O0746,Q04,no clear F,483,237,26,12,2845,-3841,16.5,7.6,angled shape against curve,2848,-3840,3.6
+O0746,Q05,F63?,377,299,44,12,2777,-3878,27.9,7.6,west side above arc,2777,-3879,0.7
+O0746,Q06,F5?,397,287,16,14,2789,-3871,10.1,8.9,adjoining band,2790,-3872,0.7
+O0746,Q07,F6? + F6?,430,281,39,11,2810,-3868,24.7,7.0,two labels measured together,2812,-3868,1.2
+O0746,Q08,F5?,493,294,17,12,2850,-3877,10.8,7.6,east end above arc,2853,-3878,2.7
+O0746,Q09,F5?,393,348,23,13,2786,-3910,14.6,8.2,west end below arc,2786,-3910,0.8
+O0746,Q10,F5?,425,372,29,10,2806,-3925,18.4,6.3,lower run south west,2806,-3926,0.7
+O0746,Q11,F54,461,371,25,10,2828,-3925,15.8,6.3,lower run south east,2829,-3926,1.0
+O0746,Q12,F53,485,346,22,15,2844,-3910,13.9,9.5,east end below arc,2845,-3911,1.8
+O0746,C01,G.I.L.,533.5,336,36,25,2875,-3905,22.8,15.8,separate transects in note,2877,-3906,2.8
+O0746,C02,Dogana,532,388,35,29,2873,-3937,22.2,18.4,chamfered south-west corner,2874,-3938,1.1
+O0746,C03,Scuole,627,425,106,58,2933,-3963,67.1,36.7,bounding envelope only,2932,-3963,0.3
+O0746,C04,Mercato 61,296,247,62,48,2726,-3844,39.3,30.4,court at 308 246,2724,-3843,2.4
+O0746,C05,Albergo,292,314,65,45,2722,-3886,41.2,28.5,bounding envelope only,2722,-3887,0.6
+O0746,C06,Teatro,344,327,88,28,2755,-3895,55.7,17.7,outline includes long northern part under same perimeter,2755,-3896,0.6
+O0746,C07,Fascio,206,339,79,64,2668,-3901,50.0,40.5,bounding envelope only,2668,-3900,0.7

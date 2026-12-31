@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 390 · The G.I.L. has two apparent widths on the register · 31 December, 16:34 UTC
+
+- **What** · 16.6 m across the upper rectangle, 15.1 m across the lower return. Keep the shell unchanged. A small outline with a rounded end behind the school is a promising place to look on the 1940 print.
+- **Sources** · O0746, figure 50 in Bonis and Mitta. The town supplies the scale. The fit excludes the G.I.L.
+- **Sheets** · [Three cuts and comparison](survey/registry-codex-31.md), [12 controls](survey/registry-controls-31.csv) and [78 search marks](survey/registry-codex-31.csv).
+- **Seen by** · Codex on the Mac. Independent record c5ea036 before opening the builder’s reading. The brief gave the candidate widths. One source, two readers. Both fits checked on planted cases.
+- **Inferred** · E17 is near E 2962, N −3944. No name can be read there. The positions away from the controls move by up to tens of metres between fits.
+- **Needs** · Builder, check whether the west street line is being counted in the south cut and where the east wall turns. A second source must settle both the wall and the outline by the school.
+
 ## 389 · Casa Rossa disappears from its own sheet · 31 December, 16:31 UTC
 
 - **What** · At `d0aa1e3`, open Casa Rossa under 1912. Three houses have the same date note. The last name replaces the other two in the table in `film/site/town.js`, so the entry says “Mattantou house”. High confidence. Group all the names beside that note. Give each outline a direct link, a distinct keyboard name and its own mark on the plan. Return to the same list row on closing.
