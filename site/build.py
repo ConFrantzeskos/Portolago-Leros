@@ -846,6 +846,23 @@ class Site:
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section></main>"""
         self.save("films.html", body + self.foot())
 
+    def inside(self):
+        """The buildings that can be walked inside, each a file with its light baked in. One page, the building in the address."""
+        walks = [w for w in json.loads((HERE / "inside.json").read_text(encoding="utf-8"))["walks"] if (HERE / "walks" / w["file"]).exists()]
+        if not walks:
+            return
+        w = W["inside"]
+        for x in walks:
+            shutil.copy2(HERE / "walks" / x["file"], self.out / x["file"])
+            x["name"], x["en"] = PLACES[x["key"]]["it"], PLACES[x["key"]]["en"]
+        shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
+        data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")
+        body = self.head("On foot · Portolago", w["about"], here="walk.html", cls="onfoot")
+        body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a href="map.html#3d">{w["map"]}</a></div></main>
+<script type="application/json" id="inside">{data}</script>"""
+        self.save("walk.html", body + self.foot(js=["inside.js"]))
+        shutil.copy2(HERE / "inside.js", self.out / "inside.js")
+
     def vision(self):
         """2038: one spot four times, then the places. Uses are proposals and the page says so."""
         v = json.loads((HERE / "2038.json").read_text(encoding="utf-8"))
@@ -1037,6 +1054,7 @@ class Site:
         self.battle()
         self.films()
         self.vision()
+        self.inside()
         self.map()
         self.archive_page()
         self.books()

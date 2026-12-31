@@ -869,5 +869,13 @@
   "sum": "What it costs",
   "nosum": "Being worked out",
   "flag": "A first look. The words are still to come, and every use is being tested against what Leros needs."
+ },
+ "inside": {
+  "about": "Walk through the buildings of Portolago, inside and out, in your browser.",
+  "wait": "Opening the doors",
+  "map": "The whole town in 3D",
+  "label": "The building in three dimensions. W A S D or the arrow keys to move, the mouse to look.",
+  "failed": "The building couldn’t be opened here. The pictures are on its page.",
+  "leave": "Building page"
  }
 }
