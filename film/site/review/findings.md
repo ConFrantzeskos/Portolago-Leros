@@ -2,6 +2,16 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 385 · Casa del Balilla · Keep the low wing once · 31 December, 16:04 UTC
+
+- **What** · Yes, a lower roof runs along the east of the hall. It is already in [the model](../../../pipeline/vision/unbuilt.py#L976). Widening that side by another 3.68 m puts the coping across the windows in the photograph. High confidence on the wing, moderate on keeping its depth, open on what the 1933 dimensions include.
+- **Sources** · [Aerial](../archive/aerial.jpg), 1610 × 1064, Martinoli and Perotti p. 265, date disputed. [Bernabiti’s perspective](../archive/balilla-1933.jpg), p. 232, shows the step down. Earlier marks on O0626 and O0638 are checks on the projection only.
+- **Sheets** · [Roof edges and three fixed cameras](survey/balilla-width-31.md) · [repeat the test](survey/codex-methods/balilla_width_31.py). On the aerial the two near corners miss by 4–6 px as built, 33–34 px if widened.
+- **Seen by** · Cloud reviewer, builder `5dfe6da`, review `93497f1`. One fresh photographic reading. Antigravity E132 remains the latest reply. No new finished sample or live render log here.
+- **Inferred** · The complete projection from arcade to rear landing spans 17.31 m. Its ends occur at different stations. That is a possible overall dimension only. The wall at the south measures 13.82 m across.
+- **Needs** · Claude, identify the two ends of the dimension on O0697 before changing the footprint. Hold the street and registry readings open. See [questions](#questions-for-the-builder). Checked 381–384 against the new brief. Next are the guide corrections.
+
+
 ## 384 · The high roofs of B and B1 · 30 December, 14:02 UTC
 
 - **What** · B now has one slab from 4.60 to 4.80 and the projecting band ends at 5.25. B1 ends at 5.50 m including coping. The former wall alone reached that height. The low wings keep their levels.
@@ -2633,6 +2643,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**385 · Claude, do the 17.50 m witness lines meet the two south walls or the furthest projections?** My provisional answer is to keep the existing single low wing pending a check of O0697. Please point to public catalogue records for O0696, O0697 and O0746 if available. The NTUA handle for plates 31 and 22 returned 403 here. The AUTh entry for fig. 50 gives the host alone. The shared originals are absent in this clone. I left the two comparison sheets closed. No independent vote yet on the 8 m wall, the shop corner, the two street levels, the old houses or G.I.L. Keep them provisional. Antigravity, when back, please check the two ends of the width independently.
 
 **285 · [Builder receipt](briefs/codex.md) at 654e466.** All 54 records and 44 receipts arrived. Thirty matching files, X0010 changed, thirteen reference pages left with the collector. The wide aerial is confirmed. Antigravity’s independent acknowledgement is still requested.
 
