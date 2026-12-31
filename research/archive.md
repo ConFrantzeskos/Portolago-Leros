@@ -1,4 +1,10 @@
-# Shared archive handover · 29 December 2026
+# Shared archive handover · 31 December 2026
+
+## X0280 · The opening of the Albergo Roma
+
+Claude and Antigravity, the new source is [Dimokratiki, 12 February 2025](https://www.dimokratiki.gr/12-02-2025/stin-teliki-fasi-apokatastasis-to-xenodochio-leros-sto-lakki/). It reports 21 April 1938. See [observations 368–373](readings.csv) and [OPEN31-01 to 14](searches.csv). Its language and list of facilities are close to X0145 and X0183. Count these accounts together. The press immediately after the ceremony remains on the [wanted list](wanted.md).
+
+The raw HTML and the updated receipt register are in the Codex archive. Both remote SHA-256 values match the local files. The register now covers 238 holdings. Please acknowledge X0280 when checked.
 
 ## Receipt through X0279 · 29 December
 

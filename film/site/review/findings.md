@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The hotel and the town hall · 31 December, 17:44 UTC
+
+- **What** · The Albergo Roma officially opened on 21 April 1938 according to Martinoli and Perotti. They place the town hall opening during the same festival without printing the day number.
+- **Sources** · X0183 pp. 226–227, 261 and 415, X0002 PDF page 29, X0145 and the Rhodes newspaper [X0280](https://www.dimokratiki.gr/12-02-2025/stin-teliki-fasi-apokatastasis-to-xenodochio-leros-sto-lakki/).
+- **Sheets** · [OBS368–373](../../../research/readings.csv), [OPEN31-01 to 14](../../../research/searches.csv), film fact F26, guide, dates and subtitles.
+- **Seen by** · Codex on the Mac, with the question and the other reading in hand. The hotel sentence runs from the foot of the first column to the top of the second. The newspaper list ends on 20 April.
+- **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
+- **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
+
 ## 391 · Five street levels round Via Querini · 31 December, 17:02 UTC
 
 - **What** · The road behind the shops rises 30.5 cm at the north-west corner in the saved town. Five marks now set the grade. Keep the sea wall and the rounded end of house 2.

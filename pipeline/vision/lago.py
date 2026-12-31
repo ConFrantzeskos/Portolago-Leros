@@ -139,7 +139,7 @@ FILM = [
     # The town ----------------------------------------------------------------------------------------------------------
     dict(shot="lago-08", join=1.0, site="hotel", seconds=10, keys=[(0, (34.4, 2.9, 1.30), (20.0, 2.4, 1.75), 26), (10, (22.4, 2.9, 1.30), (8.0, 2.4, 1.75), 26)], hour=9.4, sky="high", count=6, floor=1.75,
          cast=[dict(who="she", take="16_31", rate=0.86, path=[(30.0, 2.45), (16.0, 2.45)])],
-         text=[(1.5, 9.5, "The hotel was due to open on 21 April 1938, the anniversary of Rome’s founding. It had nineteen rooms and a billiard room.", "F26")]),
+         text=[(1.5, 9.5, "The hotel opened on 21 April 1938, the anniversary of Rome’s founding. It had nineteen rooms and a billiard room.", "F26")]),
     dict(shot="lago-09", site="grid", seconds=7, keys=[(0, (2689, -3931.5, 1.75), (2735, -3893, 5), 27)], hour=9.7, sky="high", count=1,
          cast=[dict(who="officer_dark", take=W3, path=[(2706, -3919), (2714.5, -3915.5)]), dict(who="officer_navy", take=W1, path=[(2706.4, -3919.8), (2714.9, -3916.3)], start=.5), dict(who="sailor_navy", take=W2, path=[(2722, -3912), (2713, -3907.5)]), dict(who="sailor_blue", take=W4, path=[(2723, -3911.4), (2714, -3906.9)], start=.3), dict(who="wife_print", take=W3, path=[(2716, -3904.9), (2724.5, -3903.0)], start=.2), dict(who="carabiniere", take="40_10", hold=True, face=215, path=[(2712.5, -3905.4)]), dict(prop="balilla black", path=[(2752, -3931), (2697, -3927)])],
          text=[(0.6, 6.6, "This film shows the town when it was new, along with buildings that were planned but never built.", "F28 F58")]),
