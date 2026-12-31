@@ -47,3 +47,15 @@ Nothing found on Sketchfab, 3D Warehouse, Behance, Minecraft or the flight simul
 - Codex walks portolago.gr with a real graphics chip and lists the differences building by building, each with the source that decides it.
 - The full set of Bari's plates. Plate 17 gives the ground floors, plate 14 the dated changes to hotel and cinema, plate 20 the war damage.
 - Writing to Manolis Makris or to the authors in Bari waits for the owner.
+
+## His sources, one by one
+
+*Added 31 December, 18:00 UTC.* The site credits 86 sources by name. [All are listed](../portolago-gr-sources.csv) with what became of each.
+
+- **Already in our library:** 47, among them all the drawings, the Gazette, Pitsinos, Mangione, the Bari exhibition's photographs of Lakki and the two films.
+- **Read on 31 December:** eight pages, among them the Ministry's announcement of 2023 (its seven pictures were held already) and the monument in front of the Caserma Regina. Kogiopoulos 2002 was opened again: the pages on Lakki are read, and its view of the bay in 1912 is held.
+- **New to us:** two works, both behind a sign-in at academia.edu. Giorgos Dellas on Lakki and Lepida is the weightier one.
+- **Closed to this machine:** seven pages, among them six views of a corner block of flats and an old air photograph at Greekscapes.
+- **Not about the town:** 14 parallels and props, such as film posters, statues and uniforms.
+
+His church interior rests on the article in *Missioni* of 1941 that we read as well (O0752). The statues and tiles are stand-ins from Austria, Spain and Munich, and he says so.

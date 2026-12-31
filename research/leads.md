@@ -16,7 +16,9 @@ What we know of and haven't read. The rule is in [mission.md](mission.md#how-to-
 | Bundesarchiv, digital reading room | War diaries and maps of November 1943 | builder | reading |
 | Martelli, "Una sigaretta sotto il temporale" | A family's account of the 1930s | builder | reading |
 | Italian technical press and official bulletins, 1923 to 1943: *Annali dei lavori pubblici*, *L'Industria italiana del cemento*, *Le Vie d'Italia*, *L'Ala d'Italia*, *Rivista aeronautica*, *Gazzetta Ufficiale*, chamber papers | Contracts, techniques and dates, printed at the time | builder | reading |
-| portolago.gr, every place note and the sources it gives | He may hold sheets we have never seen | Codex | ordered |
+| portolago.gr, every place note and the sources it gives | He may hold sheets we have never seen | builder | all 86 credits followed on 31 December, [one by one](portolago-gr-sources.csv). No sheet that we lack; two works that we had never heard of, below, and seven pages closed to this machine |
+| **Giorgos Dellas, "Το Λακκί και τα Λέπιδα της Λέρου"**, 20th Cultural Symposium of the Dodecanese, pp. 880-888 at least (academia.edu/61910973) | The architect in charge of modern monuments in the islands, with figures | owner | waits: the site wants a sign-in; or the printed proceedings |
+| Cultural magazine of Crevalcore, with a study of Portolago (academia.edu/40213654) | Bernabiti's home town writes on its architect | owner | waits: the same sign-in |
 | the-leros-way.com, lerosmilitaryhistory.com, gd15.it, whole | Pictures in the corners of pages | Codex | ordered |
 | Politecnico di Bari 2005 to 2006, twenty plates | Heights in profile, ground floors, war damage | Codex | ordered; the full plates wait for a letter |
 | Kostopoulos Dimitris, diploma on the barracks at San Giorgio, University of Thessaly | Measured drawings of the barracks | open | refused by the host on 31 December; another copy? |
