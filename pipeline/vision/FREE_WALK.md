@@ -1,6 +1,16 @@
 # A town to walk through freely
 
-A planned output, after the page, the photographs and the film: the visitor steers, on foot or in the air. Nothing of it is built yet. On 26 December 2026 the owner gave the word for a trial with one place, the market, in Unreal on the M5: `film/site/review/unreal.md` is the brief. This note says what has to stay true until then, so that the work done now can be used for it.
+A planned output, after the page, the photographs and the film: the visitor steers, on foot or in the air. The part in Unreal isn't built yet. On 26 December 2026 the owner gave the word for a trial with one place, the market, in Unreal on the M5: `film/site/review/unreal.md` is the brief. This note says what has to stay true until then, so that the work done now can be used for it.
+
+## The walk in the browser, since 31 December 2026
+
+The owner found the 3D town hard to steer and asked for keys, for buildings that can be entered, and for something that runs in a browser. **It is done in the site's own viewer (three.js), not in Unreal:** a page opens on any telephone, where Unreal would have to be streamed from a rented graphics card.
+
+1. **The streets:** `pipeline/web/walker.js` in the island map. W A S D or the arrows, the mouse, F to fly, a thumb stick on a telephone. Walls stop you, steps lift you.
+2. **Inside:** `walk/bake.py` takes a finished building out of its `.blend`, lets Cycles work out the light at every corner and writes one `.glb`; `pipeline/web/inside.js` opens it in `walk.html`. A door opens where a real room lies behind it. Others stay shut.
+3. **Order:** market, cinema, hotel, school, then the town hall, hospital, church, customs house, villas and flats, barracks, shops.
+
+It leaves out the sheen of polished floors, glass and anything finer than the cut. Unreal stays the way to the showpiece below.
 
 ## Why the same model will serve
 

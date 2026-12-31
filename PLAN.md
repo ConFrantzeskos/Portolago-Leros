@@ -158,7 +158,7 @@ Needs:     from whom
 | 2038, the ask of the world | No longer parked: with 4b, from [one brief](site/2038.md). The open letter goes into it. The owner reads it first |
 | Lerian | When the Greek page is ready and a reader from Leros is found |
 | Submarine nets | With 7. They belong to the war, not to 1938 |
-| The free walk | After 6. The pilot's export to Unreal keeps the way open |
+| The free walk in Unreal, as a download | After 6. **The walk in the browser is parked no longer: the owner asked for it on 31 December,** and it belongs to step 4. Streets first (done), then inside the market, then every building that has rooms: `pipeline/vision/walk/bake.py` and `pipeline/web/inside.js` |
 | The thirteen places on the rest of the island | After 7. Their pictures stand as they are |
 | Future Lakki beyond Act V's three places | After 6 |
 | Posters, titles, architectural sheets, "How do we know?" view | With 4, one at a time, once wave two is closed |
