@@ -130,6 +130,9 @@ class Site:
 
     def render(self, name):
         """A picture from the model: its address, or None if it hasn't been drawn."""
+        if name in W["stills"]:
+            f = Path(W["stills"][name][0])
+            return self.put(REVIEW / f, "board" if "board" in f.parts else "pictures", "-".join(f.parts[-2:]) if "board" in f.parts else f.name)
         small, large = EARLY / f"{name}-800.jpg", LARGE / f"{name}.jpg"
         if not small.exists():
             return None
@@ -150,11 +153,11 @@ class Site:
         load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
         return f'<img src="{up}{address}"{many} width="{w}" height="{h}" alt="{E(alt, True)}"{load}{extra}>'
 
-    def figure(self, kind, address, alt, caption, up="", credit="", cls="", wide="100vw"):
+    def figure(self, kind, address, alt, caption, up="", credit="", cls="", wide="100vw", mark=None):
         """kind: today, old, model or dream. The four never look alike."""
         big = address.replace("-800.jpg", "-1600.jpg")
         big = big if (self.out / big).exists() else address
-        lead = {"model": f'<a class="mark" href="{up}making.html">{W["mark"]["model"]}</a> ', "dream": f'<span class="mark">{W["mark"]["dream"]}</span> '}.get(kind, "")
+        lead = {"model": f'<a class="mark" href="{up}making.html">{mark or W["mark"]["model"]}</a> ', "dream": f'<span class="mark">{W["mark"]["dream"]}</span> '}.get(kind, "")
         body = f"{lead}{caption}" + (f' <span class="credit">{credit}</span>' if credit else "")
         return (f'<figure class="{kind} {cls}"><button type="button" class="big" data-big="{up}{big}" aria-label="Enlarge: {E(alt, True)}">'
                 f"{self.img(address, alt, up, wide)}</button><figcaption>{body}</figcaption></figure>")
@@ -315,6 +318,9 @@ class Site:
         outside, rooms = [v for v in views if v[0] not in INDOORS], [v for v in views if v[0] in INDOORS]
         lead = next((v for v in outside if v[0] == W["lead"].get(key)), outside[0])
         outside.remove(lead)
+        more = {s: (m, self.stills(n)) for s, m, n in W["more"].get(key, [])}
+        outside += more.get("outside", ("", []))[1]
+        rooms += more.get("rooms", ("", []))[1]
         held = [f for f in HELD.get(key, [])]
         today = W["today"].get(key)
         faces = []
@@ -336,7 +342,7 @@ class Site:
         parts, jump = [], []
 
         def add(id_, name, body, cls=""):
-            jump.append((id_, name))
+            jump.append((id_, re.sub("<[^>]+>", "", name)))
             parts.append(f'<section id="{id_}" class="block {cls}"><h2>{name}</h2>{body}</section>')
 
         tale = p.get("tale")
@@ -359,6 +365,10 @@ class Site:
             add("outside", W["block"]["outside"] if key not in ("ginnasio", "airmen") else W["block"]["paper"], self.wall(outside, up, word))
         if rooms:
             add("rooms", W["block"]["rooms"], self.wall(rooms, up, word))
+        for s, kind in (("shelter", "model"), ("august", "dream")):
+            if s in more:
+                name = W["block"][s] if s == "shelter" else f'<a href="../story/august.html">{W["block"][s]}</a>'
+                add(s, name, self.wall(more[s][1], up, W["mark"][more[s][0]], kind))
         ours = W["ours"].get(key)
         if ink or ours or (first in W["ink"] and not ink and ours):
             body = '<div class="hang">' + "".join(self.archive(f, up) for f in ink)
@@ -400,9 +410,31 @@ class Site:
             n, row = n - take, 5 - row
         return out
 
-    def wall(self, views, up, mark):
+    def wall(self, views, up, mark, kind="model", first=True):
         cells = zip(views, self.spread(len(views)))
-        return f'<p class="mark first-mark"><a href="{up}making.html">{mark}</a></p><div class="wall">' + "".join(self.figure("model", self.render(name), alt, E(cap), up, cls=cls, wide="50vw") for (name, cap, alt), cls in cells) + "</div>"
+        head = f'<p class="mark first-mark"><a href="{up}making.html">{mark}</a></p>' if first else ""
+        return f'{head}<div class="wall">' + "".join(self.figure(kind, self.render(name), alt, E(cap), up, cls=cls, wide="50vw", mark=mark) for (name, cap, alt), cls in cells) + "</div>"
+
+    @staticmethod
+    def stills(names):
+        return [(n, W["stills"][n][1] + ".", W["stills"][n][1]) for n in names]
+
+    def hang(self, chapter, part):
+        """Hang the rows of pictures in a chapter, each after the block of text it belongs to."""
+        for words, mark, names in W["hang"].get(chapter, []):
+            at = part.index(words)
+            end = part.index("</div>", at) + 6
+            # to the end of the block that holds the words
+            start = part.rindex('<div class="telling', 0, at)
+            depth = 0
+            for m in re.finditer(r"<div\b|</div>", part[start:]):
+                depth += 1 if m[0] != "</div>" else -1
+                if depth == 0:
+                    end = start + m.end()
+                    break
+            row = self.wall(self.stills(names), "../", W["mark"][mark], first=False)
+            part = part[:end] + row.replace('<div class="wall">', '<div class="wall wide row">', 1) + part[end:]
+        return part
 
     def buildings(self):
         out = []
@@ -441,14 +473,15 @@ class Site:
         """Give a part of the guide this site's pictures, links and marks."""
         def figure(m):
             f = m[0]
-            if "media/film/" in f or re.search(r"stills/(raid|story-loaf)", f):
+            if "media/film/" in f or re.search(r"stills/raid", f):
                 return ""
             names = re.findall(r'src="media/stills/([\w-]+?)(?:-1600|-800)?\.jpg"', f)
             if names and any(self.render(n) is None for n in names):
                 return ""
             if names:
                 f = f.replace("<figure", "<figure data-kind=model", 1)
-                mark = f'<a class="mark" href="{up}making.html">{W["mark"]["dream" if "story-climb" in f and "2040" in f else "model"]}</a> '
+                when = "dream" if "story-climb" in f and "2040" in f else next((k for k, v in W["when"].items() if names[0] in v), "model")
+                mark = f'<a class="mark" href="{up}making.html">{W["mark"][when]}</a> '
                 f = f.replace("<figcaption>", "<figcaption>" + mark, 1)
             return f
         part = re.sub(r"<figure\b.*?</figure>", figure, part, flags=re.S)
@@ -485,6 +518,7 @@ class Site:
             part = self.dress(self.section(c), "../")
             part = re.sub(r"^<section [^>]*>", "", part)
             part = self.main_title(re.sub(r"</section>\s*$", "", part))
+            part = self.hang(c, part)
             if c == "august":
                 part += f'<section class="wide">{self.dream("../")}</section>'
             nxt = pages[i + 1] if i + 1 < len(pages) else None
@@ -528,27 +562,15 @@ class Site:
     def film_card(self, f):
         pic = self.render(f["pic"]) if not f["pic"].startswith("board/") else self.put(REVIEW / "films" / f["pic"], "board", f["pic"][6:].replace("/", "-"))
         state = "" if f.get("open") else f'<span class="soon">{W["soon"]}</span>'
-        return f'<a class="card" href="{f["to"]}"><span class="pic model">{self.img(pic, "")}</span><b>{f["title"]}</b><span>{E(f["line"])}</span>{state}</a>'
+        inner = f'<span class="pic model">{self.img(pic, "")}</span><b>{f["title"]}</b><span>{E(f["line"])}</span>{state}'
+        return f'<a class="card" href="{f["to"]}">{inner}</a>' if f["to"] else f'<div class="card">{inner}</div>'
 
     def films(self):
-        acts = json.loads((HERE / "storyboard.json").read_text(encoding="utf-8"))
-        board = ""
-        for a in acts:
-            shots = ""
-            for s in a["shots"]:
-                src = REVIEW / s["picture"]
-                addr = self.render(src.stem[:-4]) if "/early/" in s["picture"] else self.put(src, "board", "-".join(Path(s["picture"]).parts[-2:]))
-                shots += f'<li><figure class="model"><button type="button" class="big" data-big="{addr}" aria-label="Enlarge: {E(s["title"], True)}">{self.img(addr, s["title"])}</button><figcaption><b>{s["n"]}</b> {E(s["title"])}<span>{E(s["sound"])}</span></figcaption></figure></li>'
-            board += f'<section class="act"><h3>{a["numeral"]} · {E(a["title"])}</h3><p>{E(a["period"])}</p><ol class="reel" tabindex="0" aria-label="{E(a["title"], True)}">{shots}</ol></section>'
         play = f'<section class="now"><a class="poster" href="market.html#play">{self.img(self.put(self.live / "Poster.jpg", "live"), "The market from the west square, in the film", eager=True)}<span><b lang="it">Mercato di Portolago</b>02:00</span></a></section>'
         cards = "".join(self.film_card(f) for f in W["films"][1:])
-        walks = "".join(f'<li><a href="buildings/{k}.html#film"><b lang="it">{E(PLACES[k]["it"])}</b><span>{E(PLACES[k]["walk"])}</span></a></li>' for k in ORDER if PLACES[k].get("walk"))
         body = self.head("The films · Portolago", W["about"]["films"], here="films.html")
         body += f"""<main id="content" class="sheet dark"><div class="title"><h1>{W["title"]["films"]}</h1></div>{play}
-<section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section>
-<section class="block" id="board"><h2>{W["block"]["board"]}</h2>{board}</section>
-<section class="block" id="august"><h2><a href="story/august.html">{W["block"]["august"]}</a></h2>{self.dream(some=2)}</section>
-<section class="block" id="walks"><h2>{W["block"]["walks"]}</h2><ol class="walks">{walks}</ol></section></main>"""
+<section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section></main>"""
         self.save("films.html", body + self.foot())
 
     # Map, island, archive, books, making

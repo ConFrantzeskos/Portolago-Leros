@@ -13,64 +13,721 @@
   "making": "How the reconstructions of Portolago are made."
  },
  "title": {
-  "buildings": "The <em>buildings</em>", "story": "The <em>story</em>", "storyplain": "The story", "films": "The <em>films</em>",
-  "archive": "The <em>archive</em>", "books": "Books and <em>papers</em>", "booksplain": "Books and papers", "makingplain": "How it’s made",
-  "battle": "The Battle of <em>Leros</em>, 1943", "model": "Leros in <em>3D</em>"
+  "buildings": "The <em>buildings</em>",
+  "story": "The <em>story</em>",
+  "storyplain": "The story",
+  "films": "The <em>films</em>",
+  "archive": "The <em>archive</em>",
+  "books": "Books and <em>papers</em>",
+  "booksplain": "Books and papers",
+  "makingplain": "How it’s made",
+  "battle": "The Battle of <em>Leros</em>, 1943",
+  "model": "Leros in <em>3D</em>"
  },
- "foot": [["market.html", "The market essay"], ["battle.html", "The Battle of Leros"], ["model.html", "Leros in 3D"], ["books.html", "Books and papers"], ["making.html", "How it’s made"]],
+ "foot": [
+  [
+   "market.html",
+   "The market essay"
+  ],
+  [
+   "battle.html",
+   "The Battle of Leros"
+  ],
+  [
+   "model.html",
+   "Leros in 3D"
+  ],
+  [
+   "books.html",
+   "Books and papers"
+  ],
+  [
+   "making.html",
+   "How it’s made"
+  ]
+ ],
  "licence": "© <a href=\"https://thefrant.com/about-con-frantzeskos/\" target=\"_top\">Constantine Frantzeskos</a> and contributors. Text and reconstructions may be reused with credit, <a href=\"https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/LICENSE.md\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>. Archive pictures belong to the sources named beside them. Map data © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a>.",
- "switch": {"label": "Which picture", "now": "Lakki", "then": "Portolago, 1938", "old": "Archive", "paper": "As designed", "all": "All 19 buildings"},
- "mark": {"model": "Reconstruction, 1938 · first version", "paper": "Reconstruction of the design · first version", "dream": "Imagined", "drawn": "Drawn from the model"},
- "front": {"story": "The <em>story</em>", "films": "The <em>films</em>"},
+ "switch": {
+  "label": "Which picture",
+  "now": "Lakki",
+  "then": "Portolago, 1938",
+  "old": "Archive",
+  "paper": "As designed",
+  "all": "All 19 buildings"
+ },
+ "mark": {
+  "model": "Reconstruction, 1938 · first version",
+  "paper": "Reconstruction of the design · first version",
+  "dream": "Imagined",
+  "drawn": "Drawn from the model",
+  "plain": "Reconstruction · first version",
+  "war": "Reconstruction, 1943 · first version"
+ },
+ "front": {
+  "story": "The <em>story</em>",
+  "films": "The <em>films</em>"
+ },
  "block": {
-  "photographs": "From the archives", "spot": "Then and in the model", "slide": "How much of the old picture is uncovered, in per cent", "outside": "Outside", "rooms": "Inside", "paper": "The design in colour",
-  "plans": "Plans and drawings", "know": "How we know", "film": "The walk", "sources": "Sources", "open": "sources",
-  "making": "In the making", "board": "The storyboard", "august": "An August night", "walks": "The walks",
-  "prints": "Old photographs", "drawings": "Plans and drawings", "lakki": "Photographs of Lakki", "files": "Research files", "first": "The first version"
+  "photographs": "From the archives",
+  "spot": "Then and in the model",
+  "slide": "How much of the old picture is uncovered, in per cent",
+  "outside": "Outside",
+  "rooms": "Inside",
+  "paper": "The design in colour",
+  "plans": "Plans and drawings",
+  "know": "How we know",
+  "film": "The walk",
+  "sources": "Sources",
+  "open": "sources",
+  "making": "In the making",
+  "august": "An August night",
+  "prints": "Old photographs",
+  "drawings": "Plans and drawings",
+  "lakki": "Photographs of Lakki",
+  "files": "Research files",
+  "first": "The first version",
+  "shelter": "Under the hill, 1943"
  },
  "soon": "Coming soon",
  "firstnote": "The colour pictures on these pages are the first version, finished in December 2026. The town underneath them has since been measured again from the ground up. New pictures follow from the grey model below, building by building.",
- "grey": [["front.jpg", "The sea front in the measured model"], ["east.jpg", "The market and the shops from the south-east in the measured model"]],
+ "grey": [
+  [
+   "front.jpg",
+   "The sea front in the measured model"
+  ],
+  [
+   "east.jpg",
+   "The market and the shops from the south-east in the measured model"
+  ]
+ ],
  "essay": "Read the market essay and watch the film",
  "onmap": "Find it on the map",
  "next": "Next",
  "longer": "Read on",
  "chapter": "Chapter",
  "turn": [
-  ["lakki-80-cinema-teatro.jpg", "cinema", "cinema-front"], ["lakki-57-a-porthole-between-two-arches.jpg", "townhall", "townhall-piazza"], ["lakki-08-bay.jpg", "hotel", "cover"],
-  ["lakki-55-the-school-portico.jpg", "school", "school-sea"], ["lakki-82-church-and-pine.jpg", "church", "church-front"], ["lakki-81-poseidonio-across-the-bay.jpg", "barracks", "barracks-quarter"]
+  [
+   "lakki-80-cinema-teatro.jpg",
+   "cinema",
+   "cinema-front"
+  ],
+  [
+   "lakki-57-a-porthole-between-two-arches.jpg",
+   "townhall",
+   "townhall-piazza"
+  ],
+  [
+   "lakki-08-bay.jpg",
+   "hotel",
+   "cover"
+  ],
+  [
+   "lakki-55-the-school-portico.jpg",
+   "school",
+   "school-sea"
+  ],
+  [
+   "lakki-82-church-and-pine.jpg",
+   "church",
+   "church-front"
+  ],
+  [
+   "lakki-81-poseidonio-across-the-bay.jpg",
+   "barracks",
+   "barracks-quarter"
+  ]
  ],
  "today": {
-  "market": ["lakki-02-street.jpg", "The market tower"], "cinema": ["lakki-80-cinema-teatro.jpg", "The entrance to the cinema"], "hotel": ["lakki-40-the-hotel-and-the-cinema.jpg", "The hotel, in brick, beside the cinema"],
-  "school": ["lakki-55-the-school-portico.jpg", "The school portico"], "townhall": ["lakki-57-a-porthole-between-two-arches.jpg", "The round tower of the town hall"], "church": ["lakki-82-church-and-pine.jpg", "Agios Nikolaos, once San Francesco"],
-  "barracks": ["lakki-81-poseidonio-across-the-bay.jpg", "The Poseidonio across the bay"], "hospital": ["lakki-71-an-entrance-in-the-trees.jpg", "The hospital entrance in the trees"], "querini": ["lakki-16-approach.jpg", "The shopping street and the market tower"]
+  "market": [
+   "lakki-02-street.jpg",
+   "The market tower"
+  ],
+  "cinema": [
+   "lakki-80-cinema-teatro.jpg",
+   "The entrance to the cinema"
+  ],
+  "hotel": [
+   "lakki-40-the-hotel-and-the-cinema.jpg",
+   "The hotel, in brick, beside the cinema"
+  ],
+  "school": [
+   "lakki-55-the-school-portico.jpg",
+   "The school portico"
+  ],
+  "townhall": [
+   "lakki-57-a-porthole-between-two-arches.jpg",
+   "The round tower of the town hall"
+  ],
+  "church": [
+   "lakki-82-church-and-pine.jpg",
+   "Agios Nikolaos, once San Francesco"
+  ],
+  "barracks": [
+   "lakki-81-poseidonio-across-the-bay.jpg",
+   "The Poseidonio across the bay"
+  ],
+  "hospital": [
+   "lakki-71-an-entrance-in-the-trees.jpg",
+   "The hospital entrance in the trees"
+  ],
+  "querini": [
+   "lakki-16-approach.jpg",
+   "The shopping street and the market tower"
+  ]
  },
- "lead": {"market": "market-square", "cinema": "cinema-front", "hotel": "hotel-square", "school": "school-sea", "townhall": "townhall-piazza", "church": "church-front", "customs": "customs-corner", "barracks": "barracks-front", "hospital": "hospital-front",
-  "regina": "regina-front", "gonia": "gonia-store", "villas": "villas-a-front", "palazzine": "palazzine-3-front", "workers": "workers-a2-porch", "querini": "querini-canopy", "balilla": "balilla-front", "club": "club-evening", "ginnasio": "ginnasio-front", "airmen": "airmen-officers"},
- "first": {"querini": "querini.jpg", "church": "church-1939.jpg", "regina": "regina-card.jpg", "gonia": "base-view.jpg", "hotel": "albergo-roma.jpg"},
- "ink": ["lepida-plan.jpg", "customs-front.jpg", "balilla-1933.jpg", "plan-1933.jpg", "plan-1934.jpg", "school-front.jpg", "lepida-officers.jpg", "barracks-1929.jpg", "market-side.jpg", "market-plan.jpg", "cinema-door.jpg", "church-other.jpg", "church-drawn.jpg",
-  "nursery.jpg", "ginnasio.jpg", "villa.jpg", "flats.jpg", "officers-plan.jpg", "base-view.jpg", "regina.jpg", "chapel-chair.jpg", "bay-chart.jpg", "barracks-later.jpg", "base-plan.jpg", "dogana-plan.jpg", "cemetery-gate.jpg", "cemetery-chapel.jpg", "merikia-plan.jpg",
-  "partheni-plan.jpg", "listening-section.jpg"],
- "ours": {"market": ["mercato", "Section through the tower and the court of the market"], "hospital": ["infermeria", "Section through the stair hall of the naval hospital"]},
- "sheets": [["mercato", "Section through the tower and the court of the market"], ["infermeria", "Section through the stair hall of the naval hospital"]],
- "leave": ["barracks-back", "barracks-parade", "workers-2-threshold", "querini-corner"],
- "views": {
-  "villas-north-front": "An officers’ villa of type A from the street", "villas-north-porch": "The steps and the shaded porch of the north flat", "villas-north-yard": "The kitchen stair at the back of the north flat", "villas-north-hall": "The entrance hall of the north flat", "villas-north-living": "The dining table, with the sitting room beyond the curtain", "villas-north-kitchen": "The kitchen and the door to the back stair", "villas-north-bedroom": "A bedroom with a chequered tile floor", "villas-north-bath": "The bathroom and its round window", "villas-coffee": "Breakfast on the dining table", "balilla-horse": "A vaulting horse in the gymnasium", "barracks-ward": "A ward in the sailors’ barracks", "church-tabernacle": "The tabernacle and candlesticks", "cinema-balcony": "The screen from the balcony", "cinema-hall": "The stalls, with the balcony overhead", "customs-arms": "The tile panel on the customs house", "hotel-rain": "The hotel after rain", "gonia-mansion": "A villa at Gonia", "hospital-floor": "The terrazzo floor of the hospital", "hotel-dusk": "The hotel at dusk", "hotel-salone": "The sitting room of the hotel", "querini-coffee": "The coffee machine on a bar counter", "school-copybook": "Copybooks open on the desks", "school-dusk": "The school from the hillside road", "cinema-dusk": "The cinema at dusk", "townhall-bicycle": "The arcade of the town hall", "townhall-council": "A meeting room in the town hall", "townhall-hall": "The stair inside the round tower", "townhall-letters": "The letter boxes under the arcade",
-  "airmen-officers": "The officers’ house at Lepida, with its long balcony over the arches", "airmen-square": "Two houses of the airmen’s quarter side by side", "balilla-porch": "The tall arches of the youth headquarters at the corner", "balilla-rear": "The back of the youth headquarters",
-  "balilla-words": "The lettering beside the tall window", "barracks-quarter": "The sailors’ barracks from the quay", "barracks-window": "The barracks and its yard", "church-porch": "The stone porch of San Francesco", "cinema-portico": "Under the arcade beside the cinema",
-  "customs-corner": "The customs house at the corner of two streets", "ginnasio-entrance": "The entrance of the secondary school", "ginnasio-street": "The secondary school from the street", "gonia-gate": "The gate of the great warehouse", "gonia-ice": "The loading door of the ice works",
-  "gonia-tower": "The tower of a villa at Gonia", "hospital-bay": "The round-cornered stair of the naval hospital in its garden", "palazzine-1-curve": "The curved balconies of a block of four flats", "palazzine-1-side": "The outside stair of a block of flats",
-  "palazzine-11-square": "A block of flats behind its garden wall", "querini-air": "The curved shops of Via Querini Stampalia from the air", "querini-cafe": "Café tables below the yellow balcony", "querini-east": "Awnings along the eastern row", "querini-front": "A car outside the long shopfront",
-  "querini-lane": "The lane towards the square", "querini-turret": "The corner shop under its flag", "querini-via": "The shops where the road meets the sea front", "querini-west": "The western end of the row", "querini-zigzag": "The patterned balcony over the grocer’s window",
-  "regina-back": "The back of the Caserma Regina", "regina-pier": "The round piers of the entrance", "townhall-archive": "The town hall across the square, with the hotel on the right", "townhall-sea": "The town hall from the water, with the wing that was lost",
-  "villas-a1-threshold": "The front door of an officers’ villa", "villas-b1-door": "An officers’ villa behind its fence, with the market clock beyond", "workers-2-door": "A green front door in the workers’ houses", "workers-a2-porch": "Washing on the line in front of the workers’ houses"
+ "lead": {
+  "market": "market-square",
+  "cinema": "cinema-front",
+  "hotel": "hotel-square",
+  "school": "school-sea",
+  "townhall": "townhall-piazza",
+  "church": "church-front",
+  "customs": "customs-corner",
+  "barracks": "barracks-front",
+  "hospital": "hospital-front",
+  "regina": "regina-front",
+  "gonia": "gonia-store",
+  "villas": "villas-a-front",
+  "palazzine": "palazzine-3-front",
+  "workers": "workers-a2-porch",
+  "querini": "querini-canopy",
+  "balilla": "balilla-front",
+  "club": "club-evening",
+  "ginnasio": "ginnasio-front",
+  "airmen": "airmen-officers"
  },
- "chapterpic": {"lake": "story-reeds", "lire": "plan-1933.jpg", "curve": "querini-canopy", "paper": "story-window", "rank": "villas-a-front", "day": "cover", "war": "olga.jpg", "lakki": "san-giorgio.jpg", "august": "story-front"},
- "films": [
-  {"title": "Mercato di Portolago", "line": "02:00", "pic": "market-square", "to": "market.html#play", "open": true},
-  {"title": "Portolago", "line": "The main film, in five acts", "pic": "cover", "to": "films.html#board"},
-  {"title": "26 September 1943", "line": "The raid and the Battle of Leros", "pic": "board/sunday/water.jpg", "to": "battle.html"},
-  {"title": "The walks", "line": "Building by building, 01 – 19", "pic": "querini-via", "to": "films.html#walks"}
+ "first": {
+  "querini": "querini.jpg",
+  "church": "church-1939.jpg",
+  "regina": "regina-card.jpg",
+  "gonia": "base-view.jpg",
+  "hotel": "albergo-roma.jpg"
+ },
+ "ink": [
+  "lepida-plan.jpg",
+  "customs-front.jpg",
+  "balilla-1933.jpg",
+  "plan-1933.jpg",
+  "plan-1934.jpg",
+  "school-front.jpg",
+  "lepida-officers.jpg",
+  "barracks-1929.jpg",
+  "market-side.jpg",
+  "market-plan.jpg",
+  "cinema-door.jpg",
+  "church-other.jpg",
+  "church-drawn.jpg",
+  "nursery.jpg",
+  "ginnasio.jpg",
+  "villa.jpg",
+  "flats.jpg",
+  "officers-plan.jpg",
+  "base-view.jpg",
+  "regina.jpg",
+  "chapel-chair.jpg",
+  "bay-chart.jpg",
+  "barracks-later.jpg",
+  "base-plan.jpg",
+  "dogana-plan.jpg",
+  "cemetery-gate.jpg",
+  "cemetery-chapel.jpg",
+  "merikia-plan.jpg",
+  "partheni-plan.jpg",
+  "listening-section.jpg"
  ],
- "august": [["first-night.jpg", "The court of the market", "half"], ["august/nine.jpg", "The bar under the palms", "half"], ["centre/seated.jpg", "A seat at the bar", "third"], ["centre/querini-night.jpg", "Via Querini Stampalia", "third"], ["via/crossing.jpg", "The bend of the street", "third"], ["august/opening.jpg", "The market from above", "half"], ["august/noon.jpg", "The court at noon", "half"]]
+ "ours": {
+  "market": [
+   "mercato",
+   "Section through the tower and the court of the market"
+  ],
+  "hospital": [
+   "infermeria",
+   "Section through the stair hall of the naval hospital"
+  ]
+ },
+ "sheets": [
+  [
+   "mercato",
+   "Section through the tower and the court of the market"
+  ],
+  [
+   "infermeria",
+   "Section through the stair hall of the naval hospital"
+  ]
+ ],
+ "leave": [
+  "barracks-back",
+  "barracks-parade",
+  "workers-2-threshold",
+  "querini-corner"
+ ],
+ "views": {
+  "villas-north-front": "An officers’ villa of type A from the street",
+  "villas-north-porch": "The steps and the shaded porch of the north flat",
+  "villas-north-yard": "The kitchen stair at the back of the north flat",
+  "villas-north-hall": "The entrance hall of the north flat",
+  "villas-north-living": "The dining table, with the sitting room beyond the curtain",
+  "villas-north-kitchen": "The kitchen and the door to the back stair",
+  "villas-north-bedroom": "A bedroom with a chequered tile floor",
+  "villas-north-bath": "The bathroom and its round window",
+  "villas-coffee": "Breakfast on the dining table",
+  "balilla-horse": "A vaulting horse in the gymnasium",
+  "barracks-ward": "A ward in the sailors’ barracks",
+  "church-tabernacle": "The tabernacle and candlesticks",
+  "cinema-balcony": "The screen from the balcony",
+  "cinema-hall": "The stalls, with the balcony overhead",
+  "customs-arms": "The tile panel on the customs house",
+  "hotel-rain": "The hotel after rain",
+  "gonia-mansion": "A villa at Gonia",
+  "hospital-floor": "The terrazzo floor of the hospital",
+  "hotel-dusk": "The hotel at dusk",
+  "hotel-salone": "The sitting room of the hotel",
+  "querini-coffee": "The coffee machine on a bar counter",
+  "school-copybook": "Copybooks open on the desks",
+  "school-dusk": "The school from the hillside road",
+  "cinema-dusk": "The cinema at dusk",
+  "townhall-bicycle": "The arcade of the town hall",
+  "townhall-council": "A meeting room in the town hall",
+  "townhall-hall": "The stair inside the round tower",
+  "townhall-letters": "The letter boxes under the arcade",
+  "airmen-officers": "The officers’ house at Lepida, with its long balcony over the arches",
+  "airmen-square": "Two houses of the airmen’s quarter side by side",
+  "balilla-porch": "The tall arches of the youth headquarters at the corner",
+  "balilla-rear": "The back of the youth headquarters",
+  "balilla-words": "The lettering beside the tall window",
+  "barracks-quarter": "The sailors’ barracks from the quay",
+  "barracks-window": "The barracks and its yard",
+  "church-porch": "The stone porch of San Francesco",
+  "cinema-portico": "Under the arcade beside the cinema",
+  "customs-corner": "The customs house at the corner of two streets",
+  "ginnasio-entrance": "The entrance of the secondary school",
+  "ginnasio-street": "The secondary school from the street",
+  "gonia-gate": "The gate of the great warehouse",
+  "gonia-ice": "The loading door of the ice works",
+  "gonia-tower": "The tower of a villa at Gonia",
+  "hospital-bay": "The round-cornered stair of the naval hospital in its garden",
+  "palazzine-1-curve": "The curved balconies of a block of four flats",
+  "palazzine-1-side": "The outside stair of a block of flats",
+  "palazzine-11-square": "A block of flats behind its garden wall",
+  "querini-air": "The curved shops of Via Querini Stampalia from the air",
+  "querini-cafe": "Café tables below the yellow balcony",
+  "querini-east": "Awnings along the eastern row",
+  "querini-front": "A car outside the long shopfront",
+  "querini-lane": "The lane towards the square",
+  "querini-turret": "The corner shop under its flag",
+  "querini-via": "The shops where the road meets the sea front",
+  "querini-west": "The western end of the row",
+  "querini-zigzag": "The patterned balcony over the grocer’s window",
+  "regina-back": "The back of the Caserma Regina",
+  "regina-pier": "The round piers of the entrance",
+  "townhall-archive": "The town hall across the square, with the hotel on the right",
+  "townhall-sea": "The town hall from the water, with the wing that was lost",
+  "villas-a1-threshold": "The front door of an officers’ villa",
+  "villas-b1-door": "An officers’ villa behind its fence, with the market clock beyond",
+  "workers-2-door": "A green front door in the workers’ houses",
+  "workers-a2-porch": "Washing on the line in front of the workers’ houses"
+ },
+ "chapterpic": {
+  "lake": "story-reeds",
+  "lire": "plan-1933.jpg",
+  "curve": "querini-canopy",
+  "paper": "story-window",
+  "rank": "villas-a-front",
+  "day": "cover",
+  "war": "olga.jpg",
+  "lakki": "san-giorgio.jpg",
+  "august": "story-front"
+ },
+ "films": [
+  {
+   "title": "Mercato di Portolago",
+   "line": "02:00",
+   "pic": "market-square",
+   "to": "market.html#play",
+   "open": true
+  },
+  {
+   "title": "Portolago",
+   "line": "The main film, in five acts",
+   "pic": "cover",
+   "to": null
+  },
+  {
+   "title": "26 September 1943",
+   "line": "The raid and the Battle of Leros",
+   "pic": "board/sunday/water.jpg",
+   "to": null
+  },
+  {
+   "title": "The walks",
+   "line": "Building by building, 01 – 19",
+   "pic": "querini-via",
+   "to": null
+  }
+ ],
+ "august": [
+  [
+   "first-night.jpg",
+   "The court of the market",
+   "half"
+  ],
+  [
+   "august/nine.jpg",
+   "The bar under the palms",
+   "half"
+  ],
+  [
+   "august/enter.jpg",
+   "The market from the east gate",
+   "third"
+  ],
+  [
+   "centre/seated.jpg",
+   "A seat at the bar",
+   "third"
+  ],
+  [
+   "centre/querini-night.jpg",
+   "Via Querini Stampalia",
+   "third"
+  ],
+  [
+   "via/crossing.jpg",
+   "The bend of the street",
+   "third"
+  ],
+  [
+   "august/opening.jpg",
+   "The market from above",
+   "half"
+  ],
+  [
+   "august/noon.jpg",
+   "The court at noon",
+   "half"
+  ]
+ ],
+ "when": {
+  "plain": [
+   "story-reeds",
+   "story-gum"
+  ],
+  "war": [
+   "story-wireless",
+   "story-flag",
+   "story-loaf"
+  ]
+ },
+ "stills": {
+  "shallows": [
+   "films/board/centre/shallows.jpg",
+   "Low sun on the marsh"
+  ],
+  "jaws": [
+   "films/board/sunday/jaws.jpg",
+   "The mouth of the bay"
+  ],
+  "inlet": [
+   "films/board/sunday/inlet.jpg",
+   "Lepida from the water"
+  ],
+  "ledge": [
+   "films/board/sunday/ledge.jpg",
+   "The bend of the sea wall below the town hall"
+  ],
+  "canopies": [
+   "films/board/centre/curve.jpg",
+   "The two canopies of Via Querini Stampalia"
+  ],
+  "banister": [
+   "films/board/thursday/follow.jpg",
+   "The stair of the cinema, with a poster for the next show"
+  ],
+  "spring": [
+   "films/board/august/spring.jpg",
+   "The court of the market, with its two palms"
+  ],
+  "sky": [
+   "films/board/thursday/roof.jpg",
+   "The open ring of the market roof"
+  ],
+  "plumb": [
+   "films/board/raising/shadow.jpg",
+   "A plumb line against a new wall"
+  ],
+  "scaffold": [
+   "films/board/raising/rungs.jpg",
+   "Scaffolding along the wall of the great warehouse"
+  ],
+  "tailor": [
+   "films/board/centre/tailor.jpg",
+   "Jackets on the rail in a tailor’s shop"
+  ],
+  "coffee": [
+   "films/board/thursday/nickel.jpg",
+   "The coffee machine and cups on a bar counter"
+  ],
+  "lemons": [
+   "films/board/thursday/tipping.jpg",
+   "Lemons on the scales at a market counter"
+  ],
+  "letter": [
+   "films/board/thursday/letter.jpg",
+   "A letter, half written"
+  ],
+  "terrazzo": [
+   "films/board/thursday/heel.jpg",
+   "The key pattern in the hospital floor, close to the ground"
+  ],
+  "basil": [
+   "films/board/basil.jpg",
+   "Basil on the quay wall"
+  ],
+  "quiet": [
+   "films/board/sunday/quiet.jpg",
+   "The bay before the raid"
+  ],
+  "water": [
+   "films/board/sunday/water.jpg",
+   "The first bombs in the water"
+  ],
+  "smoke": [
+   "films/board/sunday/magazine.jpg",
+   "Smoke over the anchorage"
+  ],
+  "bow": [
+   "films/board/sunday/last.jpg",
+   "The bow of the Olga above the water"
+  ],
+  "monday": [
+   "films/board/sunday/monday.jpg",
+   "The bay at first light"
+  ],
+  "ward": [
+   "pictures/story/shelter-ward.jpg",
+   "Bunks in the hospital shelter under the hill"
+  ],
+  "taps": [
+   "pictures/story/shelter-taps.jpg",
+   "The washroom of the shelter"
+  ],
+  "theatre": [
+   "pictures/story/shelter-table.jpg",
+   "The operating room of the shelter"
+  ],
+  "sangiorgio": [
+   "pictures/island/sangiorgio-quay.jpg",
+   "San Giorgio, with submarines at the quay"
+  ],
+  "partheni": [
+   "pictures/island/parteni-hill.jpg",
+   "The stores at Partheni above the bay"
+  ],
+  "enter": [
+   "films/board/august/enter.jpg",
+   "The market from the east gate"
+  ],
+  "nine": [
+   "films/board/august/nine.jpg",
+   "The bar under the palms"
+  ],
+  "above": [
+   "films/board/august/opening.jpg",
+   "The market from above"
+  ],
+  "night": [
+   "films/board/centre/querini-night.jpg",
+   "Via Querini Stampalia after dark"
+  ],
+  "crossing": [
+   "films/board/via/crossing.jpg",
+   "The bend of the street"
+  ],
+  "story-loaf": [
+   "films/board/sunday/loaf.jpg",
+   "A loaf in a cloth on a wall above the water"
+  ]
+ },
+ "hang": {
+  "lake": [
+   [
+    "Italy seized Leros",
+    "plain",
+    [
+     "jaws",
+     "inlet",
+     "shallows"
+    ]
+   ]
+  ],
+  "curve": [
+   [
+    "Italian Rationalism came to Leros",
+    "model",
+    [
+     "ledge",
+     "canopies",
+     "banister"
+    ]
+   ],
+   [
+    "sixteen columns stand in a circle",
+    "model",
+    [
+     "spring",
+     "sky"
+    ]
+   ]
+  ],
+  "paper": [
+   [
+    "Bernabiti’s first design for San Francesco",
+    "plain",
+    [
+     "plumb",
+     "scaffold"
+    ]
+   ]
+  ],
+  "day": [
+   [
+    "Before you reach the square",
+    "model",
+    [
+     "tailor",
+     "lemons"
+    ]
+   ],
+   [
+    "Guests could play billiards",
+    "model",
+    [
+     "coffee",
+     "letter"
+    ]
+   ]
+  ],
+  "war": [
+   [
+    "One of the visitors to the",
+    "war",
+    [
+     "basil",
+     "quiet",
+     "water",
+     "smoke",
+     "bow",
+     "monday"
+    ]
+   ],
+   [
+    "For weeks the air raids continued",
+    "war",
+    [
+     "ward",
+     "theatre"
+    ]
+   ]
+  ],
+  "lakki": [
+   [
+    "Royal Technical Schools opened",
+    "model",
+    [
+     "sangiorgio",
+     "partheni"
+    ]
+   ]
+  ]
+ },
+ "more": {
+  "market": [
+   [
+    "outside",
+    "model",
+    [
+     "spring",
+     "sky"
+    ]
+   ],
+   [
+    "rooms",
+    "model",
+    [
+     "lemons"
+    ]
+   ],
+   [
+    "august",
+    "dream",
+    [
+     "enter",
+     "nine",
+     "above"
+    ]
+   ]
+  ],
+  "querini": [
+   [
+    "outside",
+    "model",
+    [
+     "canopies"
+    ]
+   ],
+   [
+    "rooms",
+    "model",
+    [
+     "tailor"
+    ]
+   ],
+   [
+    "august",
+    "dream",
+    [
+     "night",
+     "crossing"
+    ]
+   ]
+  ],
+  "cinema": [
+   [
+    "rooms",
+    "model",
+    [
+     "banister"
+    ]
+   ]
+  ],
+  "townhall": [
+   [
+    "outside",
+    "model",
+    [
+     "ledge"
+    ]
+   ]
+  ],
+  "hospital": [
+   [
+    "shelter",
+    "war",
+    [
+     "ward",
+     "taps",
+     "theatre"
+    ]
+   ]
+  ],
+  "gonia": [
+   [
+    "outside",
+    "model",
+    [
+     "scaffold"
+    ]
+   ]
+  ]
+ }
 }

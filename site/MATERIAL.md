@@ -10,7 +10,7 @@ Counted on 31 December 2026 from the files. The owner's words: *"there just so m
 | Photographs of Lakki | 91 | 91, in a gallery inside the market essay | 91, `archive.html`, nine of them leading a building | Bundled from the live page |
 | Drawings made from the model | 4 sheets | 0 | 2, market and hospital | Cinema and town plan must be redrawn first |
 | Old picture against the model from the same spot | 32 cameras | 2 | 2 | More when the measured model has colour |
-| Storyboard of the main film | 84 shots | 0 | 65 with a picture, `films.html` | Coming soon |
+| Storyboard of the main film | 84 shots, 65 with a picture | 0 | The pictures hang in the chapters and on the building pages. The board itself stays off the site | The films page says "coming soon" |
 | Pictures of the imagined August night | 10 | 0 | 7, `story/august.html`, each marked as imagined | Trial pictures |
 | The measured grey town | one model | 0 | 2 views, `making.html` | More after its tests |
 | Town by year | eleven dates | separate page | `map.html`, linked from every building | About thirty older houses to come |

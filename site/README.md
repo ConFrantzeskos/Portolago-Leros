@@ -16,7 +16,7 @@ python3 site/test_site.py <live> <out>   # links, pictures, menu, front page's w
 | Captions and credits of old pictures | `film/site/archive/list.csv` | Codex on the Mac |
 | What stood in which year | `film/site/data/when.csv` | Codex on the Mac |
 | Books and papers | `film/site/data/library-data.js` | Codex in the cloud |
-| Storyboard | `site/storyboard.json` | Codex on the Mac |
+| Pictures from the storyboards, and where each hangs | `site/words.json` (`stills`, `hang`, `more`) | Builder |
 | Labels, picture choices, alt texts | `site/words.json` | builder |
 | Design and behaviour | `site/style.css`, `site/site.js` | builder |
 
