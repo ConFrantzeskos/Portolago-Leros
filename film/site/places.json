@@ -887,11 +887,14 @@
       "dates": "Proposals of 1923–24",
       "status": "Never built",
       "where": "Lepida, on the south shore of the bay",
+      "today": "These two designs stayed on paper. A different headquarters went up at Lepida, across the bay from Lakki.",
+      "enter": "The island model places the actual seaplane station. The views here are of the unbuilt proposals. Checked 31 December 2026.",
       "text": [
-        "A decade before Portolago, Florestano Di Fausto drew quarters for airmen on the far side of the bay. In one view five arches mark the entrance to a command building. In another, a long balcony shades the lower floor of an officer’s house.",
-        "The proposals show how different the station could have looked. Compare the arches with the small balcony over the door of the headquarters that actually went up at Lepida."
+        "Five arches at ground level in the drawing. Three tall arches upstairs in the photograph. Try as you might, you won’t get the two buildings to agree.",
+        "At Lepida in 1923 the seaplanes had shelters made of canvas. Florestano Di Fausto was already drawing a village for the men who flew them. A long balcony would have shaded the rooms below. He even worked out a pattern of small holes to cut through the wood.",
+        "The village stayed in the drawings. By the end of 1932 the commander of the base was writing to the governor about the shortage of places for his men to live."
       ],
-      "rests": "Two elevations and the plans establish the proportions. Colours and the views round the corners are interpretations of the designs.",
+      "rests": "The two elevations and their plans give us the arches, the balcony and the lanterns. We had to work out the backs of the buildings, the roofs and the colours. The photograph is variously dated 1932 and 1933.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 228–229", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=254"},
         {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
@@ -900,16 +903,16 @@
       ],
       "pair": {"caption": "Di Fausto’s elevation beside a study of the unbuilt design.", "credit": "Drawing by Florestano Di Fausto, reproduced in Martinoli and Perotti 1999, p. 229"},
       "stills": [
-        {"view": "front", "alt": "The officers’ house designed for Lepida, with three low arches"},
+        {"view": "front", "alt": "The officers’ house designed for Lepida, with three low arches", "caption": "An unbuilt pair at Lepida. The space between them in the film is our choice."},
         {"view": "wood", "alt": "The wooden balcony of the command building, pierced with rows of round holes, over stone arches", "caption": "On Di Fausto’s 1923 drawing, rows of round holes let the light through the timber above the arches."},
-        {"view": "command", "alt": "The command building with its five arches"},
+        {"view": "command", "alt": "The command building with its five arches", "caption": "Count the five arches along the bottom of the proposed headquarters."},
         {"view": "balcony", "alt": "The long balcony of the officers’ house"},
-        {"view": "stair", "alt": "The recessed stair of the command building"},
-        {"view": "air", "alt": "Both buildings from above"}
+        {"view": "stair", "alt": "The recessed stair of the command building", "caption": "The stairs rise under the middle arch. At the top you’re in shade."},
+        {"view": "air", "alt": "Both buildings from above", "caption": "Two designs on a stretch of ground we chose for the film."}
       ],
       "tale": {
-        "title": "Which building is in the photograph?",
-        "text": "The photograph shows a real air station. The two designs here belong to a village for the airmen that stayed on paper. You can visit the headquarters that was built in the island model."
+        "title": "On the real steps",
+        "text": "In the photograph the schoolchildren are lined up on either side of the steps. The officers are in white. Look above them for the small balcony that belongs to the headquarters the Italians actually built."
       },
       "walk": "Compare the five arches of the proposed headquarters with the balcony on the house."
     }
