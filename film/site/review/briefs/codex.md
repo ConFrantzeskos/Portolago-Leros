@@ -15,7 +15,7 @@ One hour of looking where we had never looked brought a surveyor's sheet of 1935
 1. **O0696, the survey of 26 February 1935.** Take plate 31 from [Kostopoulos's thesis](https://dspace.lib.ntua.gr/xmlui/handle/123456789/51758). Read every figure, rebuild the quarter from the figures alone and lay it on our town with one shift and one turn. Only then open [my reading](../survey/sheet-1935.md). Settle the three things it opens: the sea wall's 8.00 m, the north-west corner of the upper shops, and the two levels 1.60 and 1.00 at the east end of Via Querini.
 2. **O0697, the Balilla on its plot, February 1933,** plate 22. It draws the house 17.5 m wide at the south. Your shell has 13.9. Go back to O0638, O0626, O0619 and the 1940 air photograph and ask only this: is there a lower strip along the east of the hall? If yes, mend the shell. If no, say what shows it.
 
-These two touch the layers we are about to lock. They come before all else.
+Where your reading and mine agree, put the levels into `[written] streets` in `canon/land.toml` and build the ground to them. These two touch the layers we are about to lock. They come before all else.
 
 ## Research, your half
 

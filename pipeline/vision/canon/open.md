@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 31 December, 13:40 UTC | 1, 3 | [The street behind the upper shops](../../../film/site/review/survey/sheet-1935.md#levels) lies 0.33 m too low at its west corner and 0.17 at its east one, against the levels written in 1935. | Builder, sheet O0696 | Open. Waits for Codex's own reading, then into `[written] streets` |
 | 31 December, 13:10 UTC | 5 | [The Balilla](../../../film/site/review/survey/sheet-1935.md#the-siting-plan-of-february-1933-o0697) is 13.9 m wide at the south. The siting plan of February 1933 draws 17.5, and 23.65 m of length against our 22.8. | Builder, sheet O0697 | Open. Built narrower, or a strip missing along the east? |
 | 31 December, 13:10 UTC | 4, 5 | [North-west corner of the upper shops](../../../film/site/review/survey/sheet-1935.md#what-it-opens): the front of 1935 runs straight, about 1.3 m west of ours at its end. | Builder, sheet O0696 | Open |
 | 31 December, 13:10 UTC | 2 | [The sea wall](../../../film/site/review/survey/sheet-1935.md#what-it-opens) before the shops: 8.00 m from both street corners in 1935. Ours 8.2 to 9.3 in the west, 6.9 to 7.0 in the east. | Builder, sheet O0696 | Open. The line on the sheet is freehand |

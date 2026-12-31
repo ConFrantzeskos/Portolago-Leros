@@ -28,16 +28,19 @@ The fit was made on the first ten, so they show how well the two shapes agree an
 
 ## Levels
 
-The sheet writes the street below the pavement at seven points. Ours is `canon.ground`, the ground before the streets, so the last column waits for the built town.
+The sheet writes the level of the street below the pavement at seven points. Ours is `canon.pavement` less 0.15 m for the kerb, the street as it is built in the model.
 
-| Place | Sheet | Our ground |
-| --- | --- | --- |
-| Sea front, west corner | 0.80 | 0.79 |
-| Sea front, east corner | 0.80 | 0.79 |
-| Via Querini, west end | 1.20 | 1.07 |
-| Via Querini, east end | 1.00 and 1.60 | 1.34 |
-| North street, west corner | 1.70 | 1.32 |
-| North street, east corner | 2.10 | 1.90 |
+| Place | Sheet | Ours | Difference |
+| --- | --- | --- | --- |
+| Sea front, west corner | 0.80 | 0.91 | +0.11 |
+| Sea front, east corner | 0.80 | 0.80 | 0.00 |
+| Via Querini, west end | 1.20 | 1.23 | +0.03 |
+| Via Querini, east end, north side | 1.60 | 1.28 | -0.32 |
+| Via Querini, east end, south side | 1.00 | 1.25 | +0.25 |
+| **North street, west corner** | **1.70** | **1.37** | **-0.33** |
+| North street, east corner | 2.10 | 1.93 | -0.17 |
+
+**So the quay's 0.80 has a second, unrelated witness, and the street behind the upper shops lies too low in our town,** by a third of a metre at its west corner. When Codex has read the same figures, they go into `[written] streets` in `canon/land.toml`, where the ground is drawn to them.
 
 At the east end of Via Querini two underlined figures stand side by side, 1.60 to the north of the street and 1.00 to the south. I don't know which is the street and which the step beside it.
 
