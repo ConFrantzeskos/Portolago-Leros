@@ -807,11 +807,14 @@
       "dates": "Villa built before 1912, in the naval grounds by 1934",
       "status": "Destroyed in the war",
       "where": "Near the curved landing on the shore",
+      "today": "The house was lost in the war. The curve of the old landing is still there, by the memorial to the crew of the Vasilissa Olga.",
+      "enter": "You can follow the waterfront round the landing. The officers’ club in the former customs house is a different place. Checked 31 December 2026.",
       "text": [
-        "Villa Apostolidi was a Greek house before it became a club for Italian naval officers. A guest could arrive by boat, step ashore at a round landing and walk through the garden to the house.",
-        "Look along the shore for the curve of the landing. The building has gone, but the stonework at the water’s edge helps us place it. Today the garrison officers’ club occupies the former customs house."
+        "Come by boat and you could step straight into the garden. The landing curved out into the bay and paths ran between beds laid out with a ruler.",
+        "Behind the garden stood Villa Apostolidi, a Greek house with a tiled roof. Three floors and a different balcony on each. The Italian navy made a club of it. In 1934 the grounds came inside the boundary of the base.",
+        "There’s a tennis court in the description of the garden. In the film the game has just finished. One of the players has put his racket back in its wooden press and gone in without it."
       ],
-      "rests": "A drawing shows a proposed hall. A description of the grounds and the old landing help us place the villa. We do not know whether the hall went up.",
+      "rests": "The landing helps us place the house. For the proposed addition we have a drawing of one side. We had to choose its depth and draw the other three. The clay, the net and the forgotten racket are ours.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 252", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=278"},
         {"text": "Αθέατη Λέρος", "url": "https://atheatileros.com/italike-leskhe-axiomatikon"},
@@ -822,17 +825,17 @@
       "pair": {"caption": "The officers’ club with the proposed hall, in elevation and in the model.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 252"},
       "map": {"x": 428, "y": 511, "pin": [34, 30], "pinSmall": [24, 16]},
       "stills": [
-        {"view": "drawn", "alt": "The officers’ club from the side in the drawing, with a different loggia on every floor"},
+        {"view": "drawn", "alt": "The officers’ club from the side in the drawing, with a different loggia on every floor", "caption": "On the right is the low wing the architect proposed for the club."},
         {"view": "racket", "alt": "A racket in its press on the bench beside the club’s tennis court, with evening light through the net", "caption": "Evening at the officers’ club. Someone has put a wooden racket back in its press and left it on the bench."},
         {"view": "evening", "alt": "The club from the round landing in evening light"},
-        {"view": "doors", "alt": "The proposed low wing with five fanlit doors"},
+        {"view": "doors", "alt": "The proposed low wing with five fanlit doors", "caption": "A fanlight above each pair of doors. This is the side the architect drew."},
         {"view": "corner", "alt": "The club from the corner, under its tiled roof"},
         {"view": "stair", "alt": "The outside stair at the end of the house"},
-        {"view": "court", "alt": "The club across its garden"}
+        {"view": "court", "alt": "The club across its garden", "caption": "The grounds included a tennis court. We chose the colour of the surface and the place for the net."}
       ],
       "tale": {
-        "title": "An extension in ink",
-        "text": "An architect drew an addition for the club. We show the proposal separately from the evidence for the villa itself. It is still unclear whether the new hall was ever built."
+        "title": "Room for a dance",
+        "text": "Look along the five tall doors in the drawing for a new wing. Martinoli and Perotti thought the architect might have been providing a ballroom. We can put the doors back on the screen. We can’t yet say if anyone danced behind them."
       },
       "walk": "Start at the round landing and follow the garden path to the arched doors.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=X4#model"}
