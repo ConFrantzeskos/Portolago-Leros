@@ -75,7 +75,9 @@ SHOTS = [
 FRONT, BACK = -6.99, 7.01
 F, G = 0.50, 5.30                       # floors
 D, R = 1.75, 1.75                       # depth of the recess, radius of the corners that lead into it
-END, IN, HIGH = 33.80, 10.45, 28.90     # the ends, where the corners begin, the ends of the upper volume
+END, IN = 33.80, 10.45                  # the ends, where the corners begin
+LEFT, RIGHT = -28.90, 29.90             # the ends of the upper volume, from two photographs; the right one is good to 0.4 m
+HEAD = 8.32                             # the underside of the upper hood, and so the head of the upper windows
 WALL, SKIN = 0.46, 0.28                 # thickness, and how deep the reveals run
 CORNICE, COPING, CAP = 9.50, 11.35, 12.17
 FACE, JAMB, FRAME = FRONT + 1.53, 5.14, 5.62       # the portal: its front, inner and outer edge
@@ -154,10 +156,10 @@ def shell(o):
 
     def strip(s, w, leaves):
         """One light of the upper strip: a raised kerb with the sashes on it, set back from the face."""
-        both(rect(s, 6.98, w, 1.19))
+        both(rect(s, 6.98, w, HEAD - 6.98))
         o.trims.profile(path, [(-0.33, 6.965), (-0.045, 6.965), (-0.045, 7.085), (-0.055, 7.10), (-0.33, 7.115)], "trim", s - w / 2 + 0.004, s + w / 2 - 0.004)
         way = rnd.random()
-        lights(o, path, s, 7.10, w, 1.07, leaves, -SKIN, curtain=0.42 if way < 0.35 else None, blind=0.36 if way > 0.86 else None)
+        lights(o, path, s, 7.10, w, HEAD - 7.10, leaves, -SKIN, curtain=0.42 if way < 0.35 else None, blind=0.36 if way > 0.86 else None)
 
     def low(s, w=WIDE):
         """One window of the ground floor in its splayed recess."""
@@ -173,18 +175,18 @@ def shell(o):
         for a, b in spans:
             strip(f((a + b) / 2), b - a, 4)
             low(f((a + b) / 2))
-        a, b = f(spans[0][0]) - 0.12, f(spans[-1][1]) + 0.12
+        a, b = f(spans[0][0]) - 0.19, f(spans[-1][1]) + 0.19
         band(o, path, a, b, 6.85, 0.13, 0.13)
-        band(o, path, a, b, 8.17, 0.13, 0.12)
+        band(o, path, a, b, HEAD, 0.15, 0.13)
         band(o, path, a, b, 1.88, 0.13, 0.13)
     # The end walls: a long window near the front, seen in the postcard, and a narrow one further back.
     for f in (west, east):
-        for y0, y1, n in ((1.05, 3.75, 4), (4.01, 6.71, 4), (9.9, 11.2, 2)):
+        for y0, y1, n in ((0.97, 3.71, 4), (3.97, 6.71, 4), (9.9, 11.2, 2)):
             strip(f(FRONT + (y0 + y1) / 2), y1 - y0, n)
             low(f(FRONT + (y0 + y1) / 2), y1 - y0)
         for y0, y1 in ((0.43, 7.30), (9.3, 11.8)):
             a, b = sorted((f(FRONT + y0), f(FRONT + y1)))
-            for z, h, d in ((6.85, 0.13, 0.13), (8.17, 0.13, 0.12), (1.88, 0.13, 0.13)):
+            for z, h, d in ((6.85, 0.13, 0.13), (HEAD, 0.15, 0.13), (1.88, 0.13, 0.13)):
                 band(o, path, a, b, z, h, d)
     # Three windows over the portal, their splayed sides running down to the lintel.
     for a, b, p, q, n in ((-4.78, -2.37, -4.34, -3.02, 2), (-1.86, 1.86, -1.32, 1.32, 4), (2.37, 4.78, 3.02, 4.34, 2)):
@@ -233,9 +235,9 @@ def attic(o):
     """The upper volume. Over the two blocks it is set back 30 cm. The rounded corners and the middle rise sheer from the pavement to the parapet."""
     y = FRONT + 0.30
     corner = lambda k, r: ("arc", (-IN, FRONT + R), r, -90, 0) if k < 0 else ("arc", (IN, FRONT + R), r, 180, 270)
-    ring = Path(("line", (-HIGH, BACK - 0.3), (-HIGH, y)), ("line", (-HIGH, y), (-IN, y)), ("line", (-IN, y), (-IN, FRONT)), corner(-1, R),
+    ring = Path(("line", (LEFT, BACK - 0.3), (LEFT, y)), ("line", (LEFT, y), (-IN, y)), ("line", (-IN, y), (-IN, FRONT)), corner(-1, R),
                 ("line", (-IN + R, FRONT + D), (IN - R, FRONT + D)), corner(1, R), ("line", (IN, FRONT), (IN, y)),
-                ("line", (IN, y), (HIGH, y)), ("line", (HIGH, y), (HIGH, BACK - 0.3)), ("line", (HIGH, BACK - 0.3), (-HIGH, BACK - 0.3)), closed=True)
+                ("line", (IN, y), (RIGHT, y)), ("line", (RIGHT, y), (RIGHT, BACK - 0.3)), ("line", (RIGHT, BACK - 0.3), (LEFT, BACK - 0.3)), closed=True)
     o.walls.wall(ring, 0.30, CORNICE - 0.04, COPING - 0.16, back="wall", step=3)
     c = lambda z, h, out, t=0.30: [(-t - 0.05, z - h), (0.004, z - h), (out - 0.05, z - h + 0.012), (out - 0.05, z - h + 0.03), (out - 0.025, z - h + 0.03), (out - 0.025, z - h), (out, z - h), (out, z - 0.025), (-t - 0.05, z)]
     o.trims.profile(ring, c(COPING, 0.20, 0.17), "trim", step=3)
@@ -250,16 +252,15 @@ def attic(o):
         o.trims.slab(box(x0, FRONT + 0.40, x1, far + 0.02), CAP - 0.16, CAP - 0.10, "trim")
     inside = Polygon(outline(ring)).buffer(-0.28, join_style=2)
     o.floors.slab(inside, 10.10, 10.62, "roof", under="inside")
-    for x0, x1 in ((-END + 0.40, -HIGH + 0.02), (HIGH - 0.02, END - 0.40)):
+    for x0, x1 in ((-END + 0.40, LEFT + 0.02), (RIGHT - 0.02, END - 0.40)):
         o.floors.slab(box(x0, FRONT + 0.40, x1, BACK - 0.40), 9.10, 9.32, "roof", under="inside")
-    # Chimneys along both ends of the upper roof.
-    for x in (-HIGH + 0.62, HIGH - 0.62):
-        for py in (FRONT + 1.05, 0.0, BACK - 1.05):
-            o.walls.slab(box(x - 0.27, py - 0.27, x + 0.27, py + 0.27), 10.55, 12.30, "wall")
-            o.trims.slab(box(x - 0.34, py - 0.34, x + 0.34, py + 0.34), 12.30, 12.38, "trim")
-            for u, v in ((-0.22, -0.22), (0.22, -0.22), (0.22, 0.22), (-0.22, 0.22)):
-                o.walls.slab(box(x + u - 0.05, py + v - 0.05, x + u + 0.05, py + v + 0.05), 12.38, 12.54, "wall")
-            o.trims.slab(box(x - 0.31, py - 0.31, x + 0.31, py + 0.31), 12.54, 12.61, "trim")
+    # Two chimneys at each end of the upper roof, a small one near each corner: the postcard and the photograph from the square. The rear pair on the right is (inferred).
+    for x, front in ((LEFT + 0.50, FRONT + 1.35), (RIGHT - 0.50, FRONT + 1.10)):
+        for py in (front, BACK - 1.50):
+            o.walls.slab(box(x - 0.24, py - 0.24, x + 0.24, py + 0.24), 10.55, 11.92, "wall")
+            for u, v in ((-0.19, -0.19), (0.19, -0.19), (0.19, 0.19), (-0.19, 0.19)):
+                o.walls.slab(box(x + u - 0.05, py + v - 0.05, x + u + 0.05, py + v + 0.05), 11.92, 12.08, "wall")
+            o.trims.slab(box(x - 0.29, py - 0.29, x + 0.29, py + 0.29), 12.08, 12.16, "trim")
 
 
 def portal(o):
@@ -434,13 +435,13 @@ def rooms(o, path):
     plan = Polygon(outline(path)).buffer(-WALL + 0.02, join_style=2)
     o.floors.slab(plan, F - 0.30, F - 0.032, "hall", under="inside")
     o.floors.slab(plan, G - 0.30, G, "hall", under="inside")
-    o.floors.slab(plan, 9.80, 10.10, "inside", under="inside")
+    o.floors.slab(plan.intersection(box(LEFT, -99, RIGHT, 99)), 9.80, 10.10, "inside", under="inside")        # the end strips have their own roof, below the cornice
     y0, y1 = HALL
     p0, p1 = PASS
     c = G - 0.30
     side = 5.30
     tiles(o, -side + 0.01, DOORS + 0.08, side - 0.01, y1 + 0.16)
-    tiles(o, -HIGH + 0.4, p0 + 0.005, HIGH - 0.4, p1 - 0.005)
+    tiles(o, LEFT + 0.4, p0 + 0.005, RIGHT - 0.4, p1 - 0.005)
     # Hall: side walls, and the screen towards the passage with a glazed door on the axis and an opening on each side.
     for k in (-1, 1):
         x = k * side
@@ -460,7 +461,7 @@ def rooms(o, path):
     # Passage: deep doorways on both sides, flat beams, a rail at the height of their heads, a light at each end.
     doors = [9.0, 13.4, 15.6, 19.8, 22.0, 26.2]
     ajar = {(1, 13.4), (1, 19.8), (1, 26.2), (-1, 9.0), (-1, 15.6), (-1, 22.0)}   # doors on the street side that stand open and let the morning in
-    lo, hi = -HIGH + 0.35, HIGH - 0.35
+    lo, hi = LEFT + 0.35, RIGHT - 0.35
     for y, flip in ((p0, 1), (p1, -1)):
         # Each wall is drawn with its face to the passage, so that its thickness runs away from it.
         face = Path.poly([(lo, y), (hi, y)]) if flip < 0 else Path.poly([(hi, y), (lo, y)])
@@ -492,7 +493,7 @@ def rooms(o, path):
         # Keep the last three shades. The unlit bulbs leave the fanlight visible from the east end.
         lamp(o, x, (p0 + p1) / 2, c, bulb="off" if x < -17 else "milk")
     for k in (-1, 1):
-        x = k * (HIGH - 0.35)
+        x = (LEFT if k < 0 else RIGHT) - k * 0.35
         line = Path.poly([(x, p0 - 0.1), (x, p1 + 0.1)] if k < 0 else [(x, p1 + 0.1), (x, p0 - 0.1)])
         mid = line.length / 2
         way, over = rect(mid, F, 1.20, 2.40), rect(mid, F + 2.95, 1.50, 0.62)
@@ -514,7 +515,7 @@ def rooms(o, path):
             o.globe(x, -3.2, hi_, 0.9, 0.17)
             o.globe(x, 5.0, hi_, 0.9, 0.17)
     for y in (p0 - 0.15, p1 + 0.15):
-        o.inner.wall(Path.poly([(-HIGH + 0.4, y), (HIGH - 0.4, y)]), 0.12, G, 9.80, face="inside", back="inside")
+        o.inner.wall(Path.poly([(LEFT + 0.4, y), (RIGHT - 0.4, y)]), 0.12, G, 9.80, face="inside", back="inside")
     for x in (-3.2, 3.2):
         o.globe(x, -2.6, 9.80, 0.9, 0.17)
 

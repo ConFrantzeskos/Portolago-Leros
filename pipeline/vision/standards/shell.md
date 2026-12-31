@@ -1,6 +1,6 @@
 # A shell, from start to finish
 
-For whoever builds one. The owner's order of 29 December: nearly all of the work goes through Codex and Antigravity. **Both build, both search, both write, and each checks the other.** The builder writes the orders, merges, and looks last.
+For whoever builds one. The owner's order of 31 December: the builder and Codex carry half each, and Antigravity joins them when it is here. **Both build, both search, both write, and each checks the other.** The builder writes the orders, merges, and looks last.
 
 This page is the way that the Mercato, the hotel, the cinema, the town hall, Via Querini and the customs house went, without the detours. Why each step is there stands in [layers.md](layers.md).
 

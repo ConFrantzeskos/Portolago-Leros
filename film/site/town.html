@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portolago · The town by year</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grow.css">
+</head>
+<body>
+<header class="wide head">
+  <a class="brand" href="index.html">Portolago <span lang="el">Λακκί</span></a>
+  <nav aria-label="Pages"><a href="index.html">Story</a><a href="town.html" aria-current="page">The town by year</a><a href="library.html">Library</a><a href="everything.html">Everything</a></nav>
+</header>
+<main>
+<div class="wide title"><h1>The town <em id="when"></em></h1><p class="small" id="count" aria-live="polite"></p></div>
+<div class="wide dates"><ol id="years" aria-label="Year"></ol></div>
+<div class="town">
+  <div class="chart">
+    <svg id="map" viewBox="85 20 900 650" preserveAspectRatio="xMidYMin meet" role="group" aria-label="Map of the north shore of Lakki Bay"></svg>
+    <div class="key"><span><i class="k-new"></i>New since the date before</span><span><i></i>Already standing</span><span><i class="k-open"></i>Standing, exact year not known</span><span><i class="k-gone"></i>Gone</span><span id="older">About thirty older houses: coming soon</span><label><input type="checkbox" id="now"> Today’s streets and houses</label></div>
+  </div>
+  <section class="leaf" id="sheet" aria-live="polite"></section>
+</div>
+<p class="wide small" style="padding-top:18px;padding-bottom:40px">Coast, streets and today’s houses © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, and Microsoft, CDLA Permissive 2.0. Before today the shore is drawn as in 1938.</p>
+</main>
+<script src="data/town-data.js"></script>
+<script src="town.js"></script>
+</body>
+</html>

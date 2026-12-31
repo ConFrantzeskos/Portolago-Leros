@@ -23,7 +23,7 @@
 
 E113 to E118 are read and merged, and your passes stand on their cards, Via Querini's round corner among them. File 23 with its twenty rows and your blind sheet on the ground are in. **One pass was too kind:** on the print of 1940 the customs house lies 0.35 to 0.45 m too far south, all three little windows alike. Codex found it on two rows, and it is so. (The house itself stays: the Balilla beside it is off by as much on that print, his 318.) A whole row that is off by the same amount looks calm to the eye, so read three numbers on every sheet before you give a verdict. **E118 does just that, and it is the best verdict you have given:** five prints, the scale beside each, a number for every edge.
 
-**The owner has changed how we work.** About 95 per cent of the work now goes through you and Codex. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
+**The owner has changed how we work.** Since 31 December the builder and Codex carry half each, and you judge, search and build beside them from 3 January. Both of you build, search and write, and each checks the other. I write orders, merge and look last. [PLAN.md](../../../../PLAN.md#who-does-what) has the rows, [shell.md](../../../../pipeline/vision/standards/shell.md) the way a building is made. Read both first.
 
 You have two lanes, one for building and one for research and words, with one job in hand and one next in each. You have room for many helpers: use them in both.
 

@@ -33,7 +33,7 @@ from looks import everybody, sent_back
 from pictures import ALIVE, COMPARE, FILM, SINCE, STORY, WALKS, called, drawn, first
 
 # What goes to the server besides media/.
-PAGE = ("index.html", "index.??.html", "style.css", "site.js", "places.json", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
+PAGE = ("index.html", "index.??.html", "style.css", "site.js", "places.json", "town.html", "library.html", "everything.html", "grow.css", "town.js", "library.js", "everything.js", "data/*.js", "fonts/*", "captions/*.vtt", "archive/*.jpg", "archive/list.csv", "island/*.jpg")
 FAILED = []
 SIZES = ((2880, "", 90), (1600, "-1600", 88), (800, "-800", 86))
 

@@ -36,7 +36,7 @@ Ranked by how much each would change in the reconstruction.
 ## Greece
 
 ### General State Archives, Local Archive of Leros, Platanos
-Catalogue: http://arxeiomnimon.gak.gr/browse/index.html?code=GRGSA-LER . The archive closed in the autumn of 2013; whether it is open today is not known. Drawings were digitised in 2009 to 2012. Sheet counts are in brackets.
+Catalogue: http://arxeiomnimon.gak.gr/browse/index.html?code=GRGSA-LER . The archive closed in the autumn of 2013. A post of July 2025 by its head on [iloveleros.com](https://iloveleros.com) describes it at work in Platanos. Drawings were digitised in 2009 to 2012. Sheet counts are in brackets.
 
 | Reference | What it is | What it would settle | Sure | Letter | From |
 |---|---|---|---|---|---|
@@ -301,7 +301,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
 - Martelli, *Una sigaretta sotto il temporale*, 1988; Spigai, *Lero*; Gander, *Long Road to Leros*, 1945: memoirs (r5).
 - Rogers, *Churchill's Folly*, pp.102-103; Evans, *Destroyer Down*: the loss of *Intrepid* (raid). Taghon, history of LG 1, vol. 2: the unit of the raid (reviewer).
-- Theses needing a free account at didaktorika.gr: 10442/36285 (Kostopoulos), 50847, 13336 (Koutsi), 50824. Refused or failing: ir.lib.uth.gr 11615/42062 and 11615/46547; Gratsou 2013 on the seaplane base, greekarchitects.gr (r3).
+- Kostopoulos's thesis is open at [NTUA](https://dspace.lib.ntua.gr/xmlui/handle/123456789/51758) and held since 31 December 2026 (O0696 to O0705). Theses needing a free account at didaktorika.gr: 50847, 13336 (Koutsi), 50824. Refused or failing: ir.lib.uth.gr 11615/42062 and 11615/46547; Gratsou 2013 on the seaplane base, greekarchitects.gr (r3).
 - Articles: Antoniadis, A+X 20 (1983) and JAE 38 (1984); Cholevas, *Leriaka Nea* 177 (1991); Colonas, ATRIUM 2013 (r3).
 - ww2wrecks.com, interview on the listening wall: the best place left for its year. The site shows a visitor check, so a person must open it (r8).
 - lerosmilitaryhistory.com, folders 2022/10, 2022/11, 2022/12 and 2023/08: some forty photographs of the batteries, listed in `r6_base/ORDER.md` s.E. Same check (r6).

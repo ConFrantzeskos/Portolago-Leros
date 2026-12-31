@@ -10,7 +10,7 @@ Portolago was the Italian name for **Lakki (Λακκί)**, a harbour town on the
 
 ## A walk through Lakki
 
-From the quay, the bay looks like a lake. Its narrow entrance gave the Italian navy a sheltered harbour in the eastern Aegean. In the 1930s, Fascist Italy drained marshland at the head of the bay and built Portolago for the men stationed there and their families.
+From the quay, the bay looks like a lake. Its narrow entrance gave the Italian navy a sheltered harbour in the eastern Aegean. In the 1930s, Fascist Italy drained marshland on the north side of the bay and built Portolago for the men stationed there and their families.
 
 The waterfront [cinema](https://confrantzeskos.github.io/Portolago-Leros/architecture.html) sweeps round a corner. Even the slender canopy above the doors makes the turn. A block inland, four passages lead through the market to a courtyard. Sixteen columns frame a circle of sky twelve metres across.
 

@@ -1,30 +1,37 @@
-# Open leads and exclusions · 28 December 2026 UTC
+# Open leads
 
-For Claude and Antigravity. These links complement [the catalogue](catalogue/codex.csv) and [search log](searches.csv). They preserve useful routes, uncertain identifications and false matches from this pass. The [receipts](receipts.csv) identify which copies are held here. Treat unexamined material as a lead. Q04–10 remain parked.
+What we know of and haven't read. The rule is in [mission.md](mission.md#how-to-go-deep): a lead closes as **read**, **refused** or **waits**, and never as "enough". Take the top one that has no name, write yours, push. Add what its footnotes open.
 
-## First checks in existing holdings
-
-- **Q01.** Seek the originals behind the three [inventory references](review-01.md#exact-files-for-the-builder-to-check). Follow X0001 and X0002 through Samarkos, 1974, pp. 30–35 and 40, *Το Πανόραμα της Λέρου*, 1989, pp. 143 and 145–146, and the 2001 Faccioli edition. Do the captions distinguish the low ground itself from the cultivated district surrounding it? Check [Antigravity’s C002](https://github.com/ConFrantzeskos/Portolago-Leros/blob/876edd9/film/site/review/evidence/claims.csv) with the original passage and map.
-- **Q02.** X0017 and X0018 return the published prints used earlier. Trace the archive credit beneath X0017 fig. 9 to the full GAK print and verso. The outstanding question is a numbered stall with a known trade, separate from the already examined entrances. [Earlier print readings](../film/site/review/survey/market-prints.md)
-- **Q03.** Check [Bari plate 15](https://issuu.com/aial.leros/docs/uniba_ve) and [Giglio pp. 37–40](https://issuu.com/aial.leros/docs/sabudia_28.10.23-2_giglio) from Claude alongside [E89](https://github.com/ConFrantzeskos/Portolago-Leros/blob/b901edd/film/site/review/evidence/querini-south-bays.md). For X0006 figs. 62–64 see [the comparison with the 1996 pages](../film/site/review/evidence/mangione-codex.md). Check whether drawings are signed, dated and revised. Distinguish the north from the south frontage.
-- **War material.** The [illustration list in Julie Peakman’s book](https://api.pageplace.de/preview/DT0400.9781786732996_A31989787/preview-9781786732996_A31989787.pdf#page=14), pp. xi–xii, points to IWM E 26465 for plate 41 and E 4296 for plate 26. [IWM lookup](https://www.iwm.org.uk/collections/search?query=E%2026465) unresolved. Request both original catalogue records, uncropped frames and neighbours if already held. No location or exposure date inferred.
-- **Moving images.** Use [AIAL](https://www.aial.gr/624audiovisivi/) for the route to [AKH 766](https://archiv-akh.de/filme/766), X0011, where only a viewer page was captured. The separate *Idroscalo di Leros* entry points to Luce MDVD001. Check the described late 1930 to early 1931 material against the broader 1924–31 heading. The seaplane base at Lepida is a distinct subject. No film viewed.
-- **Hospital.** The [AIAL page](https://www.aial.gr/ledilizia-militare-a-leros/) supplies context for X0014. The date must be established separately. See [review 280](../film/site/review/survey/hospital-views-28.md).
-
-## Routes that stopped short
-
-| Route | Why it stops here |
-|---|---|
-| [Italian state archive accessions, PDF 28](https://acs.cultura.gov.it/wp-content/uploads/2016/04/BOLLETTINO-nuove-acc.-Gen-mar-2016.pdf#page=28) | Manzella 2013, MIS08 I0018, inventory 114811. Accession only. Seek the work itself. |
-| [Italian foreign ministry inventory, PDF 1182](https://www.esteri.it/wp-content/uploads/2024/01/Mancini_RSI_2023.pdf#page=1182) | Egeo 1.5, July 1943. No usable customs figures recovered. |
-| [Ca’ Foscari paper, PDF 80](https://iris.unive.it/bitstream/10278/3689044/1/2013%20PeP88_13%20-%20cinema%20libano.pdf#page=80) | Trace the reproduced plan to Antoniades 1984, p. 23 before using it. |
-| [IGM catalogue](https://igmi.org/carte-antiche/colori_a1?b_start%3Aint=15800&set_language=it) and [topographical bibliography](https://www.borneo.name/cartografia/appunti/lavori-topografici-egeo) | Access unresolved. Look for B0019760. No measurement or dating from a search snippet. |
-| [Bundesarchiv 101I-527-2350-09](https://www.bild.bundesarchiv.de/dba/de/search/?query=Bild+101I-527-2350-09) and [101I-527-2348](https://www.bild.bundesarchiv.de/dba/en/search/?query=Bild+101I-527-2348&yearfrom=&yearto=) | Headings did not identify a Portolago frontage. Original sequence needed. |
-| [Polish archive lead](https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/5892685/obiekty/364017) | Failed access and a Samos attribution. Island unresolved for this purpose. |
-
-## False matches for a wartime view of Lakki
-
-- IWM [8721](https://film.iwmcollections.org.uk/record/8721), [18099](https://film.iwmcollections.org.uk/record/18099), [18562](https://film.iwmcollections.org.uk/record/18562) and [memorial 40977](https://memorials.iwm.org.uk/memorial/40977) led respectively to Kastelorizo, Valletta, a map and a roll. Do not substitute them for X0008 or X0009.
-- Australian War Memorial [C382363](https://www.awm.gov.au/collection/C382363) and [the second URL](https://collection.awm.gov.au/C382363) lead to the same Crete record.
-- SearchCulture [chart](https://www.searchculture.gr/aggregator/edm/DigDounis/000205-41250) and [location index](https://www.searchculture.gr/aggregator/portal/ekt-places/geonames-places-earth/258672) led to a 1990s item and an index.
-- ERT [93819](https://archive.ert.gr/93819/) and [24554](https://archive.ert.gr/24554/) describe a 1993 documentary and earlier cinema. A retrospective could reuse historical footage. Individual inserts remain unexamined.
+| Lead | Why it matters | Who | State |
+|---|---|---|---|
+| Kostopoulos 2015, all 363 pages, not only the buildings chapter (O0697 to O0713 come from it) | Series numbers in the State Archives, contractors, expropriations plot by plot, every plan | builder | read whole; its footnotes are below |
+| Six other Greek theses held here: Bonis and Mitta, Gega, Papageorgiou, Kilafi, three short papers from Chania | Listing decrees, plans, today's state, their own footnotes | builder | read whole; their footnotes are below |
+| The AIAL's documents on Issuu that no record cites yet | About thirty, only skimmed | builder those already held; Codex the rest of the shelf | reading |
+| Gazette Β 503/1995 (hotel and cinema) and Β 856/1997 (market); every other listing decree for Leros | What the state says of each building, sometimes with a plan | builder | both read (O0747, O0748), also Δ 451/2023; Β 462/1995 for two houses at Agia Marina is a scan, to read |
+| Ministry of Culture's land register of monuments: market, hotel, cinema, barracks | Boundaries and photographs | builder | reading |
+| Diavgeia: contracts and studies for the market, hotel, cinema, tower | Measured drawings and materials found during the works | builder | 28 read; the drawings themselves aren't online |
+| *Missioni*, 1/1941, p. 21 (cser.it) | The church and its people in wartime | builder | read (O0752); other years of the magazine open |
+| BauNetzWoche 540 | An architect's walk through the town | builder | read (O0753); its drawings to compare |
+| Kogiopoulos's own posts on Leros | A Lerian photographer and collector | builder | reading |
+| Bundesarchiv, digital reading room | War diaries and maps of November 1943 | builder | reading |
+| Martelli, "Una sigaretta sotto il temporale" | A family's account of the 1930s | builder | reading |
+| Italian technical press and official bulletins, 1923 to 1943: *Annali dei lavori pubblici*, *L'Industria italiana del cemento*, *Le Vie d'Italia*, *L'Ala d'Italia*, *Rivista aeronautica*, *Gazzetta Ufficiale*, chamber papers | Contracts, techniques and dates, printed at the time | builder | reading |
+| portolago.gr, every place note and the sources it gives | He may hold sheets we have never seen | builder | all 86 credits followed on 31 December, [one by one](portolago-gr-sources.csv). No sheet that we lack; two works that we had never heard of, below, and seven pages closed to this machine |
+| **Giorgos Dellas, "Το Λακκί και τα Λέπιδα της Λέρου"**, 20th Cultural Symposium of the Dodecanese, pp. 880-888 at least (academia.edu/61910973) | The architect in charge of modern monuments in the islands, with figures | owner | waits: the site wants a sign-in; or the printed proceedings |
+| Cultural magazine of Crevalcore, with a study of Portolago (academia.edu/40213654) | Bernabiti's home town writes on its architect | owner | waits: the same sign-in |
+| the-leros-way.com, lerosmilitaryhistory.com, gd15.it, whole | Pictures in the corners of pages | Codex | ordered |
+| Politecnico di Bari 2005 to 2006, twenty plates | Heights in profile, ground floors, war damage | Codex | ordered; the full plates wait for a letter |
+| Kostopoulos Dimitris, diploma on the barracks at San Giorgio, University of Thessaly | Measured drawings of the barracks | open | refused by the host on 31 December; another copy? |
+| *Λεριακά* 3 and 4; Isichos 2014; *Portolago e dintorni* 2022; Kolonas 2002 | Local memory and a list of works | owner | waits: to buy or borrow |
+| *Il Messaggero di Rodi* 1938, Padua | The opening week, day by day | owner | waits: a request |
+| General State Archives at Platanos, works of the 1930s | The drawings themselves | owner | waits: a letter |
+| **Every secondary and tertiary source in every language** (the owner, 31 December: "Exhaustive. Go until you literally cannot find anything else") | One bibliography of all that was ever written on the town | builder: Italian, Greek, the rest of the world, reference works, makers, war, voices. Codex: see his order | reading; a desk closes only after two whole rounds of 25 searches bring nothing new |
+| The land registry's sheet (O0746): who holds it, title, date, scale | [Thirty older houses, kerbs, plots, the Balilla's depth](../film/site/review/survey/cadastre-1938.md) | open | Colville-Andersen's essay refused by its host on 31 December; the State Archives at Platanos likely |
+| Survey of the sea front by Th. Soulos, 2015, with dated air photographs (contract O0751) | Coordinates of the buildings on the front | owner | waits: a request to the municipality |
+| Isychos, *Το Πανόραμα της Λέρου*, 1989 | Fill, piles, reservoir: the source behind the others | open | not online so far |
+| Kostopoulos, "Η «νέα πόλη» του Porto Lago", *Λεριακά Νέα* 390–394 (2009); "Η βιομηχανική ζώνη", *Λεριακά* 2 (2009) | The town street by street | open | |
+| Christofylakis, *Λεριακά Νέα* 148–154 (1988) and *Δωδεκανησιακά Χρονικά* ΙΗ΄ (2004); Belogianni-Argyropoulou, *Corpus* 37 (2002); Antoniadis, *Δελτίο Συλλόγου Αρχιτεκτόνων* 4/5 (1985) | Cited by the theses, never seen by us | open | |
+| Reconstruction Ministry (Doxiadis), *Δωδεκάνησος*, four volumes, 1947 | State of the towns after the war | open | |
+| State Archives Leros: ΑΒΕ 1.3, 29, 119, 237, 277, 280, 283; Rhodes: folder 801/1936; Foreign Ministry, Dodecaneso b. 16 fasc. 11 (list of Italian firms, 1945) | Drawings, the hospital's reports, who built and traded | owner | waits: letters |
+| *Messaggero di Rodi*, 28 Nov. 1933, 28 Oct. 1934, 28 Oct. 1936, 7 Feb. 1938, 30 Oct. 1939 | Named issues with news of the works | owner | waits, with the request to Padua |
+| Gratsou 2013, whole paper; Heirhanteri, NTUA 2014 (power companies) | Wall and planting at Lepida; the power station | open | |

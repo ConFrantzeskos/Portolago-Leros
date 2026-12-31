@@ -72,13 +72,23 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 ## Who does what
 
-**The owner's order of 29 December: about 95 per cent of the work goes through Codex and Antigravity, without a strict division between them. Both build, both search, both write, and each checks the other, so that the quality is the highest we can reach.**
+**The owner's order of 31 December: our research wasn't good enough, and from now on the builder and Codex carry half each.** It replaces the 95 per cent of 29 December. What showed it: [portolago.gr](https://www.portolago.gr/), a walk through the Lakki of 1939 by Manolis Makris, had been open to anybody and none of us knew it ([what we learnt](research/dossiers/25-who-else-has-rebuilt-it.md)). Antigravity judges and builds as before when it is here.
 
-- **The builder** writes the orders, merges, keeps the shared files, and looks last. The builder doesn't start new buildings.
+- **The builder** writes the orders, merges, keeps the shared files, and looks last. Since 31 December the builder also leads half of the research files and builds the shells in the first column below.
 - **Whoever builds a house, the other one judges it,** blind, on their own prints. [shell.md](pipeline/vision/standards/shell.md) is the way, [bench.py](pipeline/vision/bench.py) the workbench.
 - **Whoever builds a house writes its first draft for the page,** by [style.md](film/site/review/style.md). The other one corrects it. Antigravity keeps the voice of the whole.
 - **Research goes both ways too.** Who led a file is asked by the other one, blind, and a claim is confirmed only then.
 - **Nobody waits.** Each of you has a lane for building and a lane for research and words, with one job in hand and one next in each. Helpers of your own are welcome in both, and each gets [AGENTS.md](AGENTS.md) in its brief.
+
+**Since 31 December, 12:58 UTC, this table comes before the older one under it:**
+
+| | Builder | Codex |
+| --- | --- | --- |
+| **Building** | Caserma Regina · workers' houses · Gonia · officers' club | Officers' villas · hospital · sailors' barracks · petty officers' flats |
+| **Research, leads** | 01, 02, 10, 12, 13, 14, 20, 21, 22, 24 and the new 25: Greek sources, theses, tenders, State Archives, today's works, other people's reconstructions | 03 to 09, 11, 15 to 19, 23: Italian, German and British archives, picture markets, films, air photographs, trade papers |
+| **Judges** | What Codex built | What the builder built |
+
+The school's shell stays with Antigravity, who judges the rest blind from 3 January.
 
 29 December, 05:10 UTC.
 
