@@ -2,15 +2,18 @@
  "about": {
   "front": "Explore Lakki, the town Italy built on Leros in the 1930s.",
   "market": "Mercato di Portolago, the municipal market of Lakki: its story, plans, photographs and film.",
-  "buildings": "Nineteen buildings of Portolago, in photographs, drawings and reconstructions.",
-  "map": "Portolago by year, from 1912 to today.",
+  "buildings": "Thirty-two Italian buildings and places of Lakki and Leros, in photographs, drawings and reconstructions.",
+  "map": "Lakki from 1912 to today, the Italian buildings of Leros and the whole island in 3D, on one map.",
   "story": "The story of Portolago in nine chapters.",
   "films": "Mercato di Portolago, and the films in the making.",
   "leros": "Thirteen Italian places on the rest of Leros.",
   "model": "Leros in 3D: turn, zoom and select buildings.",
   "archive": "Photographs, plans and drawings of Portolago, each with its source.",
   "books": "Books, articles and papers on Portolago and Leros.",
-  "making": "How the reconstructions of Portolago are made."
+  "making": "How the reconstructions of Portolago are made.",
+  "visit": "A walk through Lakki in nine old photographs, what still stands and the rest of Italian Leros.",
+  "architects": "Rodolfo Petracco, Armando Bernabiti, Florestano Di Fausto and their buildings on Leros.",
+  "townplan": "The plans of Portolago of 1933 and 1934 beside the town from the air."
  },
  "title": {
   "buildings": "The <em>buildings</em>",
@@ -22,7 +25,14 @@
   "booksplain": "Books and papers",
   "makingplain": "How it’s made",
   "battle": "The Battle of <em>Leros</em>, 1943",
-  "model": "Leros in <em>3D</em>"
+  "model": "Leros in <em>3D</em>",
+  "map": "The <em>map</em>",
+  "visit": "Visit <em>Lakki</em>",
+  "plan": "The <em>town plan</em>",
+  "planplain": "The town plan",
+  "architects": "The <em>architects</em>",
+  "architectsplain": "The architects",
+  "buildingsplain": "The buildings"
  },
  "foot": [
   [
@@ -34,8 +44,12 @@
    "The Battle of Leros"
   ],
   [
-   "model.html",
-   "Leros in 3D"
+   "townplan.html",
+   "The town plan"
+  ],
+  [
+   "architects.html",
+   "The architects"
   ],
   [
    "books.html",
@@ -53,7 +67,8 @@
   "then": "Portolago, 1938",
   "old": "Archive",
   "paper": "As designed",
-  "all": "All 19 buildings"
+  "all": "All 32 buildings",
+  "model": "Our model"
  },
  "mark": {
   "model": "Reconstruction, 1938 · first version",
@@ -86,7 +101,11 @@
   "lakki": "Photographs of Lakki",
   "files": "Research files",
   "first": "The first version",
-  "shelter": "Under the hill, 1943"
+  "shelter": "Under the hill, 1943",
+  "walk": "A walk in nine photographs",
+  "stands": "What stands today",
+  "getting": "Getting there",
+  "now": "In photographs today"
  },
  "soon": "Coming soon",
  "firstnote": "The colour pictures on these pages are the first version, finished in December 2026. The town underneath them has since been measured again from the ground up. New pictures follow from the grey model below, building by building.",
@@ -729,5 +748,110 @@
     ]
    ]
   ]
+ },
+ "architects": {
+  "petracco": "Rodolfo Petracco",
+  "bernabiti": "Armando Bernabiti",
+  "difausto": "Florestano Di Fausto"
+ },
+ "state": {
+  "stands": "Standing",
+  "part": "Partly standing",
+  "lost": "Lost",
+  "never": "Never built",
+  "": ""
+ },
+ "leros": "Elsewhere on Leros",
+ "ways": {
+  "map": "On the map",
+  "model": "In 3D",
+  "plan": "See the whole town plan",
+  "map38": "The town on 21 April 1938",
+  "today": "Find it today"
+ },
+ "near": {
+  "label": "Related pages",
+  "story": "In the story"
+ },
+ "rest": "All {} pictures",
+ "life": "A short life is coming soon",
+ "pick": {
+  "where": "Where",
+  "by": "Architect",
+  "state": "What is left",
+  "all": "All",
+  "building": "Building"
+ },
+ "onplan": [
+  "market",
+  "hotel",
+  "cinema",
+  "townhall",
+  "querini",
+  "villas",
+  "palazzine",
+  "school",
+  "church"
+ ],
+ "maplabels": {
+  "scope": "How much of the island",
+  "mode": "Kind of map",
+  "whole": "All of Leros",
+  "flat": "Flat",
+  "guns": "Gun batteries on the Italian naval map",
+  "lost": "Show the lost buildings",
+  "when": "Today’s streets and plain houses, with the Italian buildings in detail",
+  "credit": "Coast, streets and today’s houses © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a>, ODbL, and Microsoft, CDLA Permissive 2.0. Heights from Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018. Before today the shore is drawn as in 1938."
+ },
+ "spots": {
+  "Agia Marina": [
+   603,
+   455,
+   "start"
+  ],
+  "Lepida": [
+   631,
+   740,
+   "start",
+   10
+  ],
+  "Temenia": [
+   644,
+   690,
+   "start"
+  ],
+  "San Giorgio": [
+   573,
+   781,
+   "middle"
+  ],
+  "Merikia": [
+   520,
+   675,
+   "middle"
+  ],
+  "Partheni": [
+   325,
+   222,
+   "middle"
+  ],
+  "Monte Patella": [
+   402,
+   684,
+   "end"
+  ],
+  "Katsouni": [
+   426,
+   786,
+   "end"
+  ]
+ },
+ "look": {
+  "label": "A picture at full size",
+  "back": "Previous picture",
+  "on": "Next picture",
+  "out": "Zoom out",
+  "in": "Zoom in",
+  "close": "Close"
  }
 }
