@@ -45,7 +45,7 @@ jobs:
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python .venv/bin/python -e ".[analysis,dev]"
-      - name: Run canon.py 53 planted-fault tests and layer audit
+      - name: Run canon.py planted-fault tests and layer audit
         run: .venv/bin/python pipeline/vision/canon.py
       - name: Run engine & research pytest suite
         run: .venv/bin/pytest tests/

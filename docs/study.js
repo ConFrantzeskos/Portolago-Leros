@@ -34,7 +34,7 @@ if (filter) {
     document.querySelectorAll('#results section').forEach(section => {
       section.hidden = !section.querySelector('li:not([hidden])');
     });
-    document.getElementById('total').textContent = count ? count + ' of ' + items.length + ' entries' : 'No matches. Try a place, building or author.';
+    document.getElementById('total').textContent = count ? count + ' of ' + items.length + ' entries' : 'No matches. Try a shorter name, a year or a different spelling.';
   };
   filter.addEventListener('input',update);
   update();

@@ -7,7 +7,7 @@ optionally invokes pipeline/vision/canon.py when --canon is passed.
 
 Usage:
     python3 scripts/check_repo.py              # core checks (stdlib only, ~1 s)
-    python3 scripts/check_repo.py --canon      # also run canon.py 53 planted-fault tests
+    python3 scripts/check_repo.py --canon      # also run the planted-fault tests in canon.py
     python3 scripts/check_repo.py --strict-media  # also check git-tracked images
 """
 from __future__ import annotations

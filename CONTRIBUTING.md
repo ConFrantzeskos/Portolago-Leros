@@ -28,12 +28,11 @@ You do not need Blender, Python, or Git to contribute.
 ### Environment setup
 
 ```bash
-# Until the 1938 reconstruction is integrated into main, clone an active working branch
-git clone --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git
+git clone https://github.com/ConFrantzeskos/Portolago-Leros.git
 cd Portolago-Leros
 
 # Python tooling, photogrammetry, GIS, research index, and tests
-uv venv .venv && source .venv/bin/activate
+uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -e ".[analysis,dev]"
 
 # Optional: install the zero-cost local pre-push check hook
