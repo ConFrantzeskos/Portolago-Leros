@@ -772,7 +772,8 @@
   "plan": "See the whole town plan",
   "map38": "The town on 21 April 1938",
   "today": "Find it today",
-  "walk": "Walk round it"
+  "walk": "Walk round it",
+  "inside": "Go inside"
  },
  "near": {
   "label": "Related pages",

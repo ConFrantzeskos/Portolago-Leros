@@ -179,6 +179,7 @@
     const go2 = el('p', { class: 'go' }); go2.append(el('a', { href: p.url, class: 'main' }, 'Open the building'));
     if (at.mode === 'flat' && p.model.length) go2.append(button('See it in 3D', () => go({ mode: '3d' })));
     if (at.mode === '3d' && p.model.length) go2.append(button('Walk here', () => walk(p.model[0])));
+    if ((M.inside || []).includes(p.key)) go2.append(el('a', { href: `walk.html#${p.key}` }, 'Go inside'));
     if (at.mode === '3d' && !(p.state === 'never')) go2.append(button('See it on the flat map', () => go({ mode: 'flat', scope: p.where === 'Lakki' ? 'lakki' : 'leros' })));
     s.append(go2);
   }

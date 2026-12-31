@@ -38,6 +38,9 @@ for name, text in pages.items():
         to = (here / path.split("?")[0]).resolve() if path else out.resolve() / name
         if not to.exists():
             bad.append(f"{name}: nothing at {a}")
+        elif at and path and to.name == "walk.html":
+            if at not in {w["key"] for w in json.loads((ROOT / "site" / "inside.json").read_text(encoding="utf-8"))["walks"]}:
+                bad.append(f"{name}: no walk through {at}")
         elif at and path and to.name == "map.html":
             if not re.fullmatch(MAP, at):
                 bad.append(f"{name}: the map has no place {at}")

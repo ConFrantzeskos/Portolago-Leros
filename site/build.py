@@ -55,6 +55,7 @@ INDOORS = set("""villas-north-hall villas-north-living villas-north-kitchen vill
 # Where an address of the old guide lives now.
 PLACE = {"16": "market", "17": "hotel", "18": "school", "19": "church", "20": "hospital", "21": "barracks", "22": "townhall", "22W": "townhall", "23": "customs", "24": "regina",
          "25": "gonia", "03": "villas", "06": "palazzine", "11": "workers", "X4": "club", "D3": "balilla", "F1": "dogana", "F2": "lepida", "F3": "merikia", "F4": "ascolto", "D6": "cimitero", "D7": "cappella"}
+INSIDE = {w["key"] for w in json.loads((HERE / "inside.json").read_text(encoding="utf-8"))["walks"] if (HERE / "walks" / w["file"]).exists()}       # buildings with a baked inside
 OLD_PAGES = {"": "index.html", "#town1938": "films.html", "architecture.html": "market.html", "architecture.html#ground-plan": "buildings/market.html#plans", "battle-of-leros.html": "battle.html",
              "buildings.html": "buildings.html", "buildings.html#officers": "buildings/villas.html", "drawings.html": "archive.html#drawings", "drawings.html#survey": "map.html",
              "buildings.html#plate-17": "buildings/cinema.html", "drawings.html#listening": "buildings/ascolto.html", "film.html": "films.html", "maps.html": "map.html", "maps.html#bay": "map.html",
@@ -419,6 +420,8 @@ class Site:
             out += f'<a href="{up}map.html#{"leros" if key in ISLAND else "21-April-1938"}-{key}">{W["ways"]["map"]}</a>'
         if s["model"]:
             out += f'<a href="{up}map.html#3d-{key}">{W["ways"]["model"]}</a><a href="{up}map.html#walk-{key}">{W["ways"]["walk"]}</a>'
+        if key in INSIDE:
+            out += f'<a href="{up}walk.html#{key}">{W["ways"]["inside"]}</a>'
         return f'<p class="go">{out}</p>' if out else ""
 
     def near(self, key, up):
@@ -854,7 +857,8 @@ class Site:
             return
         w = W["inside"]
         for x in walks:
-            shutil.copy2(HERE / "walks" / x["file"], self.out / x["file"])
+            for f in (x["file"], x["phone"]):
+                shutil.copy2(HERE / "walks" / f, self.out / f)
             x["name"], x["en"] = PLACES[x["key"]]["it"], PLACES[x["key"]]["en"]
         shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
         data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")
@@ -926,6 +930,7 @@ class Site:
         own = {r for s in SITES.values() for r in s["model"]}
         notes = {k: v for k, v in re.findall(r"'?(\w+)'?: '([^']*)'", js[a:js.index("};", a)]) if k not in own}
         data = {k: town[k] for k in ("base", "wall", "kerbs", "parts")} | {"places": places, "notes": notes, "state": W["state"], "spots": W["spots"]}
+        data["inside"] = sorted(INSIDE)
         (self.out / "data" / "map-data.js").write_text("window.MAP=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         shutil.copy(HERE / "map.js", self.out / "map.js")
         for f in ("leros-3d.js", "leros-3d.json", "leros-ground.glb", "leros-sites.glb", "island.geojson", "CDLA-Permissive-2.0.txt"):

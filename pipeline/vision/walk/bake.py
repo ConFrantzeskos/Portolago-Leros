@@ -30,7 +30,7 @@ p.add_argument("blend"); p.add_argument("out")
 p.add_argument("--at", type=float, nargs=2, required=True)
 p.add_argument("--near", type=float, default=19); p.add_argument("--fine", type=float, default=0.5); p.add_argument("--wide", type=float, default=1.4)
 p.add_argument("--rays", type=int, default=64); p.add_argument("--hour", type=float, default=10.5); p.add_argument("--leaves", type=float, default=0.12)
-p.add_argument("--ground", type=float, default=0.8); p.add_argument("--save"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="", help="names to leave out, a regular expression")
+p.add_argument("--ground", type=float, default=0.8); p.add_argument("--save"); p.add_argument("--cards", help="a file that keeps the light measured, to be used again"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="", help="names to leave out, a regular expression")
 a = p.parse_args([x for x in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else sys.argv[1:])
 t0 = time.time()
 say = lambda *x: print(f"{time.time() - t0:6.1f} s", *x, flush=True)
@@ -63,7 +63,7 @@ def cut(v, look, fine, wide):
         limit = np.where(far < a.near, fine, wide)
         # A sliver, such as the edge of a brick, needs no fine cut: the light hardly changes across it.
         thin = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) / side.max(1) < 0.02
-        long = side.max(1) > np.where(thin, limit * 5, limit)
+        long = side.max(1) > np.where(thin, limit * 2, limit)
         done.append(v[~long]); marks.append(look[~long])
         v, look, k = v[long], look[long], k[long]
         r = np.arange(len(v)); p0, p1, p2 = v[r, k], v[r, (k + 1) % 3], v[r, (k + 2) % 3]
@@ -85,30 +85,37 @@ def corners(me, m):
 
 paints, soup, looks, rows = [], [], [], []
 for name, me, m in parts:
-    low = name.lower(); leafy = any(w in low for w in LEAFY)
+    low = name.lower(); leafy = any(w in low for w in LEAFY); sheet = False
     if leafy and sum(len(f.vertices) - 2 for f in me.polygons) > 4000:
         ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob)
         ob.modifiers.new("thin", "DECIMATE").ratio = a.leaves
         me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         bpy.data.objects.remove(ob)
+    else:                                                                # every solid shows its outer face
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); sheet = any(e.is_boundary for e in bm.edges)
+        bm.to_mesh(me); bm.free()
     v, k = corners(me, m)
+    if m.determinant() < 0: v = v[:, ::-1]
     keep = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) > 1e-8
     v, k = v[keep], k[keep]
     if not leafy: v, k = cut(v, k, a.fine, a.wide)
     base = {}
+    pane = [i for i, mat in enumerate(me.materials) if mat and re.fullmatch(r"Glass(\.\d+)?", mat.name)]                # clear panes: seen through, so left out
+    if pane: v, k = v[~np.isin(k, pane)], k[~np.isin(k, pane)]
+    if not len(v): continue
     for i, mat in enumerate(me.materials or [None]):
         if mat not in paints: paints.append(mat)
         base[i] = paints.index(mat)
     look = np.array([base.get(i, base[0]) for i in range(max(base) + 1)])[np.clip(k, 0, max(base))]
-    soup.append(v); looks.append(look); rows.append((len(v), name))
-v, look = np.concatenate(soup), np.concatenate(looks)
+    soup.append(v); looks.append(look + 1000 * sheet)          # an open sheet, such as a street, has no outer face; rows.append((len(v), name))
+v, look = np.concatenate(soup), np.concatenate(looks); sheet, look = look >= 1000, look % 1000
 say(len(v), "triangles"); [print("   ", *r) for r in sorted(rows, reverse=True)[:12]]
 # Corners at one place that face much the same way share their light. A crisp edge keeps its own on each side.
 face = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); face /= np.linalg.norm(face, axis=1)[:, None] + 1e-12
 key = np.concatenate([np.round(v.reshape(-1, 3) / 0.001).astype(np.int64), np.round(np.repeat(face, 3, 0) * 3).astype(np.int64), np.repeat(look, 3)[:, None]], 1)
 _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
 at, back = v.reshape(-1, 3)[first], back.reshape(-1, 3)
-good = (back[:, 0] != back[:, 1]) & (back[:, 1] != back[:, 2]) & (back[:, 0] != back[:, 2]); back, look = back[good], look[good]
+good = (back[:, 0] != back[:, 1]) & (back[:, 1] != back[:, 2]) & (back[:, 0] != back[:, 2]); back, look, sheet = back[good], look[good], sheet[good]
 me = bpy.data.meshes.new("walk"); me.vertices.add(len(at)); me.vertices.foreach_set("co", at.astype(np.float32).ravel())
 me.loops.add(len(back) * 3); me.loops.foreach_set("vertex_index", back.astype(np.int32).ravel())
 me.polygons.add(len(back)); me.polygons.foreach_set("loop_start", np.arange(0, len(back) * 3, 3, dtype=np.int32)); me.update(calc_edges=True)
@@ -120,7 +127,8 @@ say(len(at), "corners")
 # The street and the land outside, so that a gate doesn't open on nothing.
 earth = bpy.data.materials.new("earth"); earth.use_nodes = True
 earth.node_tree.nodes["Principled BSDF"].inputs[0].default_value = (0.42, 0.36, 0.27, 1)
-bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=90, y_segments=90, size=60); bmesh.ops.triangulate(bm, faces=bm.faces[:]); g = bpy.data.meshes.new("earth")
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=90, y_segments=90, size=60); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+bm.normal_update(); bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.normal.z < 0]); g = bpy.data.meshes.new("earth")
 bm.to_mesh(g); bm.free(); g.materials.append(earth)
 e = bpy.data.objects.new("earth", g); e.location.z = a.ground; scene.collection.objects.link(e); made.append(e)
 
@@ -164,7 +172,26 @@ def bake(o, rays, **passes):
     return c.reshape(-1, 4)[:, :3].copy()
 
 
-paint = bake(one, 2, color=True); say("paint", np.median(paint, 0).round(2))
+def plain(mats):
+    """Metal, leaves and cloth give no diffuse colour of their own. For the paint alone they count as painted. Returns what sets them right again."""
+    undo = []
+    for mat in filter(None, mats):
+        t = mat.node_tree
+        for q in list(t.nodes) if t else []:
+            if q.type == "BSDF_PRINCIPLED":
+                m = q.inputs["Metallic"]
+                for l in list(m.links): undo.append((t.links.new, l.from_socket, m)); t.links.remove(l)
+                undo.append((setattr, m, "default_value", m.default_value)); m.default_value = 0
+            elif q.type in ("BSDF_TRANSLUCENT", "BSDF_GLOSSY", "BSDF_METALLIC"):
+                d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = q.inputs[0].default_value
+                for l in list(q.inputs[0].links): t.links.new(l.from_socket, d.inputs[0])
+                for l in list(q.outputs[0].links): undo.append((t.links.new, q.outputs[0], l.to_socket)); t.links.new(d.outputs[0], l.to_socket)
+    return undo
+
+
+undo = plain(me.materials); paint = bake(one, 2, color=True)
+for f, *x in undo: f(*x)
+say("paint", np.median(paint, 0).round(2))
 
 
 def cell(p, d, side, slip):
@@ -172,6 +199,15 @@ def cell(p, d, side, slip):
     q = np.concatenate([np.floor(p / side + slip[:3]), np.round(d * 1.4 + slip[3:] * 0.4)], 1).astype(np.int64)
     return (q * np.array([73856093, 19349663, 83492791, 2654435761, 1640531513, 961748927])).sum(1)
 
+
+# Where the corners lie far apart, a speckled floor or wall would smear its grain from one to the next: there each takes the mean of its half metre.
+what = np.empty(len(tri), np.int32); me.polygons.foreach_get("material_index", what)
+broad = np.zeros(n, bool); broad[tri[np.linalg.norm(at[tri] - at[np.roll(tri, 1, 1)], axis=2).max(1) > 0.3]] = True; kind = np.zeros(n, np.int64); kind[tri] = what[:, None]
+even, turns = np.zeros((n, 3)), 6
+for _ in range(turns):
+    _, back = np.unique(cell(at, nor * 0, 0.5, np.concatenate([np.random.default_rng(_).random(3), np.zeros(3)])) * 1000 + kind, return_inverse=True)
+    count = np.bincount(back); even += (np.stack([np.bincount(back, paint[:, k]) for k in range(3)], 1) / count[:, None])[back] / turns
+paint[broad] = even[broad]
 
 # The cards: about one for every quarter of a metre of every surface, in the middle of a triangle, half a centimetre in front of it
 rng = np.random.default_rng(1938)
@@ -204,14 +240,18 @@ def light_on(spot, aside, over, rays):
 
 
 # A first look with few rays finds the half that lie buried; the rays are then spent on the rest.
-lit = light_on(spot, aside, over, 3).max(1) > 1e-4; spot, sides, aside, over = spot[lit], sides[lit], aside[lit], over[lit]
-soft = light_on(spot, aside, over, a.rays)
+if a.cards and Path(a.cards).exists():
+    kept = np.load(a.cards); spot, sides, soft = kept["spot"], kept["sides"], kept["soft"]; aside = None; say(len(spot), "cards read again")
+else:
+    lit = light_on(spot, aside, over, 3).max(1) > 1e-4; spot, sides, aside, over = spot[lit], sides[lit], aside[lit], over[lit]
+    soft = light_on(spot, aside, over, a.rays)
+    if a.cards: np.savez(a.cards, spot=spot, sides=sides, soft=soft)
 
 # Every corner takes the mean of the cards about it that face its way, over boxes laid in many ways, so that no box shows.
-def gather(face):
-    c, hits = np.zeros((n, 3)), np.zeros(n)
-    for side, turns in ((0.45, 10), (1.1, 5)):
-        left = np.flatnonzero(hits == 0) if side > 1 else np.arange(n)
+def gather(face, at=at):
+    c, hits = np.zeros((len(at), 3)), np.zeros(len(at))
+    for side, turns in ((0.45, 24), (0.8, 12), (1.4, 6)):
+        left = np.flatnonzero(hits == 0) if side > 0.5 else np.arange(len(at))
         for _ in range(turns):
             slip = np.concatenate([rng.random(3), rng.random(3) - 0.5])
             names, back = np.unique(cell(spot, sides, side, slip), return_inverse=True)
@@ -222,11 +262,32 @@ def gather(face):
 
 
 c, hits = gather(nor)
-c2, hits2 = gather(-nor)
-other = c2.sum(1) > c.sum(1) * 1.05                                      # the lit side is the outer one
-c[other], hits[other], nor[other] = c2[other], hits2[other], -nor[other]
-say(round(100 * other.mean()), "per cent of the corners faced inward")
+blind = hits == 0                                                       # an open sheet that is lit from behind only
+c2, hits2 = gather(-nor); blind &= hits2 > 0
+open_ = np.zeros(n, bool); open_[tri[:len(sheet)][sheet]] = True
+blind |= open_ & (at[:, 2] < a.ground + 1.5) & (nor[:, 2] < -0.7) & (hits2 > 0) & (c.mean(1) < 0.06 * c2.mean(1))   # the street, looking down into the dark
+c[blind], hits[blind], nor[blind] = c2[blind], hits2[blind], -nor[blind]
+for i, mat in enumerate(me.materials):                                  # what shines shows its own colour
+    for q in (mat.node_tree.nodes if mat and mat.node_tree else []):
+        if q.type not in ("BSDF_PRINCIPLED", "EMISSION"): continue
+        name = "Emission Strength" if q.type == "BSDF_PRINCIPLED" else "Strength"; force = q.inputs[name].default_value
+        if force <= 0: continue
+        mine = np.unique(tri[what == i]); paint[mine] = np.array(q.inputs["Emission Color" if q.type == "BSDF_PRINCIPLED" else "Color"].default_value[:3])
+        c[mine], hits[mine] = min(3.9, max(1.2, force)), 1
+say(round(100 * blind.mean()), "per cent of the corners are lit from behind only")
 print("soft light: median", np.median(c[hits > 0], 0).round(3), "high", np.percentile(c[hits > 0], 99, 0).round(3))
+# Where the light changes across one triangle, as where a wall runs on above a ceiling, it is halved until the change is sharp.
+for _ in range(5):
+    side = np.linalg.norm(at[tri] - at[np.roll(tri, -1, 1)], axis=2); k = side.argmax(1); bright = c[tri].mean(2)
+    split = (np.ptp(bright, axis=1) > 0.14 + 0.35 * bright.min(1)) & (side.max(1) > 0.13) & (hits[tri] > 0).any(1) & (np.abs(at[tri]).max(2).max(1) < a.near + 6)
+    if not split.any(): break
+    t, k = tri[split], k[split]; r = np.arange(len(t)); p0, p1, p2 = t[r, k], t[r, (k + 1) % 3], t[r, (k + 2) % 3]
+    pair = np.sort(np.stack([p0, p1], 1), 1).astype(np.int64); _, first, back = np.unique(pair[:, 0] * n + pair[:, 1], return_index=True, return_inverse=True)
+    p, q = p0[first], p1[first]; new = (at[p] + at[q]) / 2; way = nor[p] + nor[q]; way /= np.linalg.norm(way, axis=1)[:, None] + 1e-12
+    cn, hn = gather(way, new); lost = hn == 0; cn[lost] = (c[p] + c[q])[lost] / 2; hn[lost] = np.minimum(hits[p], hits[q])[lost]
+    at, nor, c, hits, paint = (np.concatenate(x) for x in ((at, new), (nor, way), (c, cn), (hits, hn), (paint, (paint[p] + paint[q]) / 2)))
+    m = (n + back).astype(tri.dtype); tri = np.concatenate([tri[~split], np.stack([p0, m, p2], 1), np.stack([m, p1, p2], 1)]); n = len(at)
+say("after halving:", len(tri), "triangles")
 seen = (hits[tri] > 0).any(1)                                           # what no light has found is buried in a wall
 say(int((~seen).sum()), "triangles lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, paint, n = at[used], nor[used], c[used], paint[used], len(used); tri = tri.reshape(-1).astype(np.uint32)

@@ -4,6 +4,16 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {walker} from './walker.js';
 
+// The grain of plaster and stone, finer than the corners can carry. It fades before it would shimmer.
+const GRAIN = `
+float dot3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float drift(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3.0 - 2.0 * f);
+  return mix(mix(mix(dot3(i), dot3(i + vec3(1,0,0)), f.x), mix(dot3(i + vec3(0,1,0)), dot3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(dot3(i + vec3(0,0,1)), dot3(i + vec3(1,0,1)), f.x), mix(dot3(i + vec3(0,1,1)), dot3(i + vec3(1,1,1)), f.x), f.y), f.z) - 0.5; }
+float grain(vec3 p, float far) {
+  return 1.0 + 0.10 * drift(p * 2.3) + 0.10 * drift(p * 17.0) * smoothstep(22.0, 8.0, far) + 0.16 * drift(p * 110.0) * smoothstep(6.0, 1.5, far); }
+`;
+
 export async function open({stage, file, start, stops = [], onProgress = () => {}, onLeave, words, sun, strength, exposure = 1.7, reach = 34}) {
   const answer = await fetch(file);
   if (!answer.ok) throw new Error(file + ' ' + answer.status);
@@ -27,9 +37,9 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   const lit = new MeshLambertMaterial({vertexColors: true, side: DoubleSide, shadowSide: DoubleSide});
   lit.onBeforeCompile = s => {
     s.uniforms.sunlight = {value: new Color(...strength)};
-    s.vertexShader = 'attribute vec4 color_1; varying vec3 vSoft;\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0;');
-    s.fragmentShader = 'varying vec3 vSoft; uniform vec3 sunlight;\n' + s.fragmentShader
-      .replace('#include <color_fragment>', 'diffuseColor.rgb = vColor.rgb * vColor.rgb;')
+    s.vertexShader = 'attribute vec4 color_1; varying vec3 vSoft, vAt;\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0; vAt = (modelMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = 'varying vec3 vSoft, vAt; uniform vec3 sunlight;\n' + GRAIN + s.fragmentShader
+      .replace('#include <color_fragment>', 'diffuseColor.rgb = vColor.rgb * vColor.rgb * grain(vAt, length(vViewPosition));')
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
       .replace('#include <opaque_fragment>', `float shade = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
         outgoingLight = diffuseColor.rgb * (vSoft + sunlight * shade * max(dot(normal, directionalLights[0].direction), 0.0));
@@ -46,12 +56,27 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   let queued = false;
   const invalidate = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
   const walk = walker({camera, canvas, stage, solids: () => solids, words, onChange: invalidate, onLeave});
+  // The eye gets used to a dark room. Twenty looks into the picture say how much soft light there is.
+  let open = 0, due = 0;
+  function eye(time) {
+    if (time > due) {
+      due = time + 300; const seen = [];
+      for (const x of [-0.8, -0.4, 0, 0.4, 0.8]) for (const y of [-0.6, -0.2, 0.2, 0.6]) {
+        const h = walk.see(x, y), c = h?.mesh.geometry.attributes.color_1;
+        seen.push(h ? 4 * c.getY(h.face.a) ** 2 : 0.9);
+      }
+      eye.to = exposure * Math.min(6, Math.max(0.75, (0.4 / Math.max(0.01, seen.sort((a, b) => a - b)[8])) ** 0.7));
+      if (!open) open = eye.to;
+    }
+    open += (eye.to - open) * 0.05; renderer.toneMappingExposure = open;
+    return Math.abs(eye.to - open) > 0.02;
+  }
   function render(time) {
     queued = false;
-    const moving = walk.step(time);
+    const moving = walk.step(time), adapting = eye(time);
     sky.position.copy(camera.position);
     renderer.render(scene, camera);
-    if (moving) invalidate();
+    if (moving || adapting) invalidate();
   }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -59,7 +84,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
     camera.aspect = w / h; walk.wide(); invalidate();
   }
-  const go = (n = 0) => walk.enter({...(n ? stops[n - 1] : start), here: true});
+  const go = (n = 0) => (open = due = 0) || walk.enter({...(n ? stops[n - 1] : start), here: true});
   new ResizeObserver(resize).observe(stage); resize(); go();
-  return {go, walker: walk, info: () => ({...renderer.info.render})};
+  return {go, walker: walk, info: () => ({...renderer.info.render, exposure: open})};
 }

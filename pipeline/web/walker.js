@@ -72,7 +72,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
   }
   function step(time) {
     if (!on) return false;
-    const dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016);
+    const dt = Math.max(0, Math.min(0.05, last ? (time - last) / 1000 : 0.016));
     last = time;
     const k = (...names) => names.some(n => keys.has(n)) ? 1 : 0;
     let ahead = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), side = k('KeyD') - k('KeyA');
@@ -156,14 +156,20 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
   });
   // A click or a tap that isn't a drag: walk to that spot of the floor.
   const sight = new Ray(), spot = new Vector3();
-  function send(x, y) {
-    const b = canvas.getBoundingClientRect();
-    spot.set((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2, 0.5).unproject(camera);
+  function see(x, y) {                                                     // what stands at this point of the picture, -1 to 1 each way
+    camera.updateMatrixWorld(); spot.set(x, y, 0.5).unproject(camera);
     sight.origin.copy(camera.position); sight.direction.copy(spot).sub(camera.position).normalize();
     let hit = null;
-    for (const c of near(60)) { const h = c.tree.raycastFirst(sight, 2); if (h && (!hit || h.distance < hit.distance)) hit = h; }
-    if (!hit || hit.distance > 60 || Math.abs(hit.face.normal.y) < 0.7 || hit.point.y > feet.y + 6) return;
-    goal = {x: hit.point.x, z: hit.point.z, near: Infinity, since: 0}; onChange();
+    for (const c of near(60)) { const h = c.tree.raycastFirst(sight, 2); if (h && (!hit || h.distance < hit.distance)) hit = h, hit.mesh = c.mesh; }
+    return hit;
+  }
+  function send(x, y) {
+    const b = canvas.getBoundingClientRect(), hit = see((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2);
+    if (!hit || hit.distance > 60) return;
+    const flat = Math.hypot(hit.point.x - feet.x, hit.point.z - feet.z), short = Math.abs(hit.face.normal.y) < 0.7 ? 0.8 : 0;   // a wall: walk up to it
+    if (flat < 0.3 + short) return;
+    const part = (flat - short) / flat;
+    goal = {x: feet.x + (hit.point.x - feet.x) * part, z: feet.z + (hit.point.z - feet.z) * part, near: Infinity, since: 0}; onChange();
   }
   canvas.addEventListener('pointerup', e => {
     if (on && !flying && drag?.id === e.pointerId && drag.way < 7 && e.timeStamp - drag.at < 450) send(e.clientX, e.clientY);
@@ -228,5 +234,5 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     if (locked()) document.exitPointerLock();
     camera.fov = angle; onLeave?.(); onChange();
   }
-  return {enter, leave, step, toggle, wide, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }};
+  return {enter, leave, step, toggle, wide, see, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }};
 }
