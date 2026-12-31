@@ -123,7 +123,7 @@ def light(which):
     """Both faces' light at these corners. Each is judged a hand's breadth inside the triangles that use it, so that a cut's two sides differ."""
     mask = np.zeros(len(at), bool); mask[which] = True; own = tri[mask[tri].any(1)]; mid = at[own].mean(1); lean, many = np.zeros((len(at), 3)), np.zeros(len(at))
     for k in range(3): np.add.at(lean, own[:, k], mid - at[own[:, k]]); np.add.at(many, own[:, k], 1)
-    lean = lean[which] / np.maximum(many[which], 1)[:, None]; far = np.linalg.norm(lean, axis=1)[:, None]; pos = at[which] + lean * np.minimum(0.3, 0.05 / np.maximum(far, 1e-9))
+    lean = lean[which] / np.maximum(many[which], 1)[:, None]; far = np.linalg.norm(lean, axis=1)[:, None]; pos = at[which] + lean * np.minimum(0.5, 0.05 / np.maximum(far, 1e-9))
     out = [np.zeros((len(which), 3)), np.zeros(len(which), bool), np.zeros((len(which), 3)), np.zeros(len(which), bool)]
     for i in range(0, len(which), 400000):
         s = slice(i, i + 400000); _, found = tree.query(pos[s], k=MANY, distance_upper_bound=FAR, workers=4)
@@ -193,7 +193,10 @@ for turn in range(7):
     if not len(want): break
     t = tri[want]; way = np.where(u1[want][:, None], 1, -1) * nor[t].mean(1); way /= np.linalg.norm(way, axis=1)[:, None] + 1e-12
     cut = np.stack([crossings(at[t[:, k]], at[t[:, (k + 1) % 3]], way, A, U, V, box) for k in range(3)], 1)
-    cut[(cut * long[want] < 0.012) | ((1 - cut) * long[want] < 0.012)] = 2                                          # no slivers
+    # A line that passes within a finger of a corner makes no sliver: the triangle gets that corner for itself, and so the light of its own side.
+    size = long[want]; first_, last_ = cut * size < 0.012, (cut < 1.5) & ((1 - cut) * size < 0.012); mine = first_ | np.roll(last_, 1, 1); cut[first_ | last_] = 2
+    alone = tri[want][mine]; tri[np.repeat(want, 3).reshape(-1, 3)[mine], np.tile(np.arange(3), (len(want), 1))[mine]] = len(at) + np.arange(len(alone))
+    at, nor, paint, shine, place, c, c2, hits, hits2 = (np.concatenate([x, x[alone]]) for x in (at, nor, paint, shine, place, c, c2, hits, hits2)); alone = np.arange(len(at) - len(alone), len(at))
     met = cut < 1.5; clean = met.sum(1) == 2
     # Every edge has one point at most where it is cut, and every triangle that has the edge is cut there. A line that runs right through cuts two edges
     # and parts the light on its two sides; elsewhere the longest edge is halved.
@@ -201,20 +204,23 @@ for turn in range(7):
     rough = want[~clean]; where[edge[rough, long[rough].argmax(1)]] = 0.5
     e, v, w = edge[want][clean], np.where(turned[want][clean], 1 - cut[clean], cut[clean]), met[clean]; where[e[w]] = v[w]
     fresh = divide(edge, turned, where)
-    which = np.unique(fresh); f, a, g, b = light(which); old = len(c)
+    which = np.unique(np.concatenate([fresh.ravel(), alone])); f, a, g, b = light(which); old = len(c)
     c, c2 = (np.concatenate([x, np.zeros((len(at) - old, 3))]) for x in (c, c2)); hits, hits2 = (np.concatenate([x, np.zeros(len(at) - old, bool)]) for x in (hits, hits2))
     c[which], hits[which], c2[which], hits2[which] = f, a, g, b; say("line cuts", int(clean.sum()), "halved", len(rough))
-# A corner that no card can see borrows from the nearest that has light and faces the same way: a strip behind a frame isn't a hole.
-for face, f, a in ((nor, c, hits), (-nor, c2, hits2)):
-    known, lost = np.flatnonzero(a), np.flatnonzero(~a); d, i = cKDTree(np.concatenate([at[known], face[known]], 1)).query(np.concatenate([at[lost], face[lost]], 1), distance_upper_bound=0.6, workers=4)
-    ok = d < 1; f[lost[ok]] = f[known[i[ok]]]; a[lost[ok]] = True
-# A corner three times darker than most of what lies about it on the same face is lifted: a lone card in a pocket behind a lamp says nothing of the wall.
-# None is ever lowered, for at an edge the corners buried in the wall outnumber those in the room.
-for face, f, a in ((nor, c, hits), (-nor, c2, hits2)):
-    known = np.flatnonzero(a & (shine <= 0)); q = np.concatenate([at[known], face[known]], 1); lum = f[known].mean(1); about = cKDTree(q)
-    for i in range(0, len(known), 300000):
-        _, j = about.query(q[i:i + 300000], k=24, distance_upper_bound=0.35, workers=4); vals = np.sort(np.append(lum, np.inf)[j], 1); there = (j < len(known)).sum(1)
-        mid = vals[np.arange(len(j)), (there - 1) * 6 // 10]; f[known[i:i + 300000]] *= (np.maximum(lum[i:i + 300000], mid / 3) / np.maximum(lum[i:i + 300000], 1e-6))[:, None]
+# A corner that no card can see takes the light of the corners it is joined to, step by step along its own surface, which ends at every line that was cut. So a strip behind
+# a frame isn't a hole, and nothing is borrowed through a ceiling or from the other side of a wall. Then a corner far darker than those it is joined to is lifted:
+# a lone card in a pocket behind a lamp says nothing of the wall.
+for f, a in ((c, hits), (c2, hits2)):
+    for turn in range(16):
+        have = a[tri]; todo = tri[have.any(1) & ~have.all(1)]
+        if not len(todo): break
+        give = a[todo]; total = (f[todo] * give[:, :, None]).sum(1); n = give.sum(1); u, back = np.unique(todo, return_inverse=True); back = back.reshape(-1, 3)
+        many = np.bincount(back.ravel(), np.repeat(n, 3), len(u)); got = np.stack([np.bincount(back.ravel(), np.repeat(total[:, k], 3), len(u)) for k in range(3)], 1) / many[:, None]
+        new = ~a[u]; f[u[new]] = got[new]; a[u[new]] = True
+    for turn in range(4):
+        lum = f.mean(1); have = a & (shine <= 0); t = tri[have[tri].all(1)]; rest = lum[t].sum(1)[:, None] - lum[t]
+        about = np.bincount(t.ravel(), rest.ravel(), len(f)) / np.maximum(2 * np.bincount(t.ravel(), minlength=len(f)), 1); low = have & (lum < 0.5 * about)
+        f[low] *= (0.5 * about[low] / np.maximum(lum[low], 1e-6))[:, None]
 say("evened"); f, g = c.copy(), c2.copy(); c[~hits], c2[~hits2] = g[~hits], f[~hits2]
 seen = (hits | hits2)[tri].any(1); say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1)

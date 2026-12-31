@@ -1026,6 +1026,10 @@ class Site:
             if w[5].startswith("Full-text hit") or w[0].startswith("["):
                 continue
             w[5] = re.sub(r"^(names the town|mention)\b.*", "Names the town", w[5], flags=re.S)
+            if re.search(r"\bIndia\b|Lakhi", w[5]) and "entry on" in w[5]:                # an index line about Lakki in India
+                continue
+            if '"' in w[5] and re.search(r"[«»<>|~^{}\\=]|//|\d[a-z]\d|[a-z]\W[a-z]\W[a-z]\W", w[5]):          # a scanner's raw text, with its misreadings
+                w[5] = "Names the town"
             if w[6] in ("not known", "search inside", "search view", "web", "?", "not given by the search", "web page"):
                 w[6] = ""
             keep.append(w)
