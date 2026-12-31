@@ -405,3 +405,4 @@ img.paper{mix-blend-mode:multiply}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top nav,.end,.switch,#view{display:none}}
+.isle .first-mark{font:500 14px/1.5 var(--sans,Inter,sans-serif)!important;margin:14px 0 0!important}

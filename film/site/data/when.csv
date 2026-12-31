@@ -4,18 +4,18 @@ casarossa-27,gonia,,Casa Rossa,,1900,,year open,"An older house, standing before
 mattantou-29,gonia,,Mattantou house,,1900,,year open,"An older house, standing before 1912","dossier 02, 15b; I0008, I0022"
 comandante-16,gonia,,The commander’s house,,1900,,year open,"An older house, taken over by the navy","dossier 02, 15b; base-plan.jpg"
 club,club,,,,1900,1943,dated,"An older villa, bombed in 1943 and cleared later","dossier 02, 16; dossier 22"
-barracks,barracks,,,,1932,,dated,"Drawn 1929 and 1930, built by 1932","dossier 01; I0001, I0143, I0009"
+barracks,barracks,,,,1932,,year open,Plans of 1929–30. The exact completion year is uncertain. Sailors were here by November 1935.,"dossier 01; I0001, I0143, I0009"
 customs,customs,,,,1933,,dated,Ready to open by late November 1933,X0183 p. 253
 balilla,balilla,,,,1933,1947,dated,"Ready to open by late November 1933, pulled down after 1947",X0183 p. 232
-querini,querini,0 1 2 3 5 6,,,1935,,dated,"The first shops, 1935","X0183 p. 272; dossier 02, 11a to 11c"
-querini,querini,4 7,The eastern houses,,1938,,year open,"The eastern houses of the block, standing on an air photograph of about 1940","dossier 02, 11c"
-market,market,,,,1936,,dated,"Drawn 1934, finished 1936",X0183 pp. 258-259; X0038 p. 351
-hospital,hospital,,,,1936,,dated,Working by January 1936,X0039 p. 354
+querini,querini,0 1 2 3 5 6,,,1935,,dated,First shops marked on the survey of 26 February 1935,O0696 plate 31 and X0183 p. 272
+querini,querini,4 7,The eastern houses,,1938,,year open,"Visible in an air photograph published with two dates, 1938 and 1940","dossier 02, 11c"
+market,market,,,,1936,,year open,"Drawn in 1934, probably finished in 1936",X0183 pp. 258-259; X0038 p. 351
+hospital,hospital,,,1935,1936,,dated,The new naval infirmary was built in 1935–36. Visits recorded early in 1936 may have been to the older building.,X0183 p. 262 and X0039 p. 354
 regina,regina,,,,1936,,dated,"Drawn 1934, finished 1936",X0183 pp. 243-244
-school,school,,,,1936,,dated,"Drawn November 1934, finished 1936",X0183 p. 269
-warehouse-25,gonia,,The great warehouse,1935,1936,,disputed,Its walls stood without a roof on 4 November 1935; the Ministry of Culture says 1939,I0009; facts.csv F120
-hotel,hotel,,,,1938,,dated,Opened 21 April 1938,X0183 pp. 226-227
-townhall,townhall,,,,1938,,dated,Opened 21 April 1938; its seaward wing was destroyed in 1943,X0183 p. 261; dossier 22
+school,school,,,1936,1937,,year open,"Drawn in November 1934. Accounts put completion between 1936 and 1938, probably around 1937.",X0183 pp. 269–270 and dossier 01
+warehouse-25,gonia,,The great warehouse,1935,1936,,disputed,The walls stood without a roof on 4 November 1935. The Ministry of Culture dates the building to 1939. The year the roof went on is uncertain.,I0009; facts.csv F120
+hotel,hotel,,,,1938,,dated,Due to open on 21 April 1938,X0183 pp. 226-227
+townhall,townhall,,,,1938,,dated,Due to open on 21 April 1938. The wing towards the sea was destroyed in 1943.,X0183 p. 261; dossier 22
 villa-01,villas,,,1936,1938,,year open,"Drawn August 1935, begun 1936. The last of the villas and flats was finished after August 1938",X0183 pp. 234-237; Kostopoulos 2015 p. 282
 villa-02,villas,,,1936,1938,,year open,"Drawn August 1935, begun 1936. The last of the villas and flats was finished after August 1938",X0183 pp. 234-237; Kostopoulos 2015 p. 282
 villa-03,villas,,,1936,1938,,year open,"Drawn August 1935, begun 1936. The last of the villas and flats was finished after August 1938",X0183 pp. 234-237; Kostopoulos 2015 p. 282
@@ -27,11 +27,11 @@ palazzina-08,palazzine,,,1936,1938,,year open,"Drawn October 1935, begun 1936. T
 palazzina-09,palazzine,,,1936,1938,,year open,"Drawn October 1935, begun 1936. The first were finished that year, the last after August 1938",X0183 pp. 234-237; Kostopoulos 2015 p. 282
 palazzina-10,palazzine,,,1936,1938,,year open,"Drawn October 1935, begun 1936. The first were finished that year, the last after August 1938",X0183 pp. 234-237; Kostopoulos 2015 p. 282
 cinema,cinema,,,1938,1938.8,,dated,Opened October 1938,X0183 p. 250
-church,church,,,1937,1939,,dated,"Begun 1937, finished May 1939",X0183 p. 246
-workers-11,workers,,,,1940,,year open,Joinery drawn in December 1939; all five stand on the air photograph of August 1943,"dossier 02, 07; dossier 01 says 1940"
-workers-12,workers,,,,1940,,year open,Joinery drawn in December 1939; all five stand on the air photograph of August 1943. Half lost since,"dossier 02, 07; dossier 01 says 1940"
-workers-13,workers,,,,1940,,year open,Joinery drawn in December 1939; all five stand on the air photograph of August 1943,"dossier 02, 07; dossier 01 says 1940"
-workers-14,workers,,,,1940,,year open,Joinery drawn in December 1939; all five stand on the air photograph of August 1943,"dossier 02, 07; dossier 01 says 1940"
-workers-15,workers,,,,1940,,year open,Joinery drawn in December 1939; all five stand on the air photograph of August 1943,"dossier 02, 07; dossier 01 says 1940"
-iceworks-28,gonia,,The ice works,,1943,,year open,"First shown here in 1943, probably standing by 1938 with one floor; two more were added from 1975 to 1978","dossier 02, 15c; I0006"
+church,church,,,1937,1939,,year open,The starting year is disputed. The church was under construction in April 1938 and finished in May 1939.,X0183 pp. 246 and 267
+workers-11,workers,,,,1940,,year open,Joinery drawn in December 1939. All five blocks appear in the August 1943 air photograph. The completion year is uncertain.,"dossier 02, 07; dossier 01 says 1940"
+workers-12,workers,,,,1940,,year open,Joinery drawn in December 1939. All five blocks appear in the August 1943 air photograph. The completion year is uncertain. Half this block has since been lost.,"dossier 02, 07; dossier 01 says 1940"
+workers-13,workers,,,,1940,,year open,Joinery drawn in December 1939. All five blocks appear in the August 1943 air photograph. The completion year is uncertain.,"dossier 02, 07; dossier 01 says 1940"
+workers-14,workers,,,,1940,,year open,Joinery drawn in December 1939. All five blocks appear in the August 1943 air photograph. The completion year is uncertain.,"dossier 02, 07; dossier 01 says 1940"
+workers-15,workers,,,,1940,,year open,Joinery drawn in December 1939. All five blocks appear in the August 1943 air photograph. The completion year is uncertain.,"dossier 02, 07; dossier 01 says 1940"
+iceworks-28,gonia,,The ice works,,1943,,year open,Possibly standing by 1938. Later the site became an old people’s home.,"dossier 02, 15c; I0006"
 rifugio,hospital,,The hospital’s tunnels,,1943,,underground,"The hospital’s tunnels, dug during the war","dossier 02, 08b"
