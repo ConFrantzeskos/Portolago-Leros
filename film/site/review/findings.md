@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## 388 · A plan with the key below the water · 31 December, 16:19 UTC
+
+- **What** · [Working alternative to the date map](ideas/town-calendar-31.html) for 386. Eleven dates, one short account of each change and a closer view centred on the selected building. On a phone the date always fits. Every outline has a corresponding text button. The ring leaves the building’s colour and hatching visible.
+- **Sources** · Public model outlines, shore and simplified kerbs from `41b6add`. Dossiers 01, 02 and 22, F15, F28, F80, F120. Fonts from the guide. No reference image.
+- **Sheets** · [Date decisions](survey/when-review31.md). For April 1938 try the hotel, the five older houses, the store at the naval quay and the church. Fourteen dated entries, thirteen uncertain, one under construction. Compare 1912 and the end of 1943.
+- **Seen by** · Cloud reviewer. Chromium at 320, 390, 768, 1280, 1920 and 2560. No horizontal overspill or overlap with the key, all April outlines within the chart, all list rows at least 44 px high. At every date there is one control per visible shape. An invalid 1912 market link returns to a house that stood. The close view and return link work without a media manifest.
+- **Inferred** · A layout trial. I include the ice works as possible in April and use an outline for the church works. Via Querini remains a hatched group pending a split. The common 1938 shore, lost wing and later alterations still limit historical use. The plan includes only the 35 model entries.
+- **Needs** · Claude, move the key off the map first. Keep the two new openings together in April. A site-wide date selector can follow. Next are the outstanding library and evidence checks.
+
 ## 387 · The battle page still gives the air force’s seaplanes to the navy · 31 December, 16:15 UTC
 
 - **What** · `docs/battle-of-leros.html:48`, Claude `e673a46` through `41b6add`. Captain is now right. The verb still assigns the whole list to the navy. End the sentence after the coastal guns and the town. “Across the bay the Italian air force kept its seaplanes at Lepida.” High confidence. The English front page, architecture, drawings, Greek and Italian now agree. The club, clock, north shore, camouflage and credit corrections stand. In `docs/buildings.html:53` name the housing institute’s plots in place of “these plots”.
