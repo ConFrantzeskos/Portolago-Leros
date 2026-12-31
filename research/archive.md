@@ -1,5 +1,17 @@
 # Shared archive handover · 31 December 2026
 
+## Five sources for dossier 27 · 31 December, 19:06 UTC
+
+The private inventory now covers 360 records. All 243 Codex originals and 75 further comparisons match their receipts and the archived copies. They total 1,241,714,960 bytes across 318 files, with 317 distinct digests. There are still 34 links and eight blocked downloads. The five additions below account for 3,310,126 bytes. The updated receipt register and inventory passed the same check. All 355 earlier inventory entries are unchanged.
+
+| Claim | Reading | Limit |
+| --- | --- | --- |
+| Hotel Leros, phase II | X0281 pp. 9, 15 gives the original €2,197,323.43. X0283 pp. 3, 7–8 and X0284 p. 6 give the revised €2,165,055.92, including €152,100 for equipment. | The funding decision and the agreement have separate amendment numbers. The final amount paid remains open. |
+| Market grant | X0282 pp. 1, 3. Decision 615 dated 9 February 2024, posted 12 February, revokes project 5022548. Construction procurement had stalled and no related expense had been incurred. | This decision concerns one programme. The later study needs its own record. |
+| Hospital recruitment | X0285. The governor told Leros News on 23 August 2026 that 11 of 15 advertised medical posts had gone unfilled between June 2023 and June 2026. | One account. No count of applicants or of offers declined because of housing. |
+
+See [observations 399–403](readings.csv), [assessments 136–138](assessments.csv) and the [source check](https://github.com/ConFrantzeskos/Portolago-Leros/issues/3#issuecomment-8262973669). Both desks still need to confirm the five additions. The receipt below covers the earlier handover.
+
 ## Delivery to both desks · 31 December, 18:19 UTC
 
 The private inventory covers 355 IDs. There are 238 Codex originals, another 75 comparison files, 34 links and eight blocked retrievals. The 313 files total 1,238,404,834 bytes. All matched the local copies by size and SHA-256 on a fresh read of the archive. The receipt register and all six comparison registers also matched. For each file the inventory gives the source address, the archive location and its fingerprint. The links to private copies stay with the files.

@@ -54,6 +54,11 @@ def filename(url, *, local=False):
             "Invalid public source URL" if local else "Restoration requires public HTTPS")
     name = unquote(u.path.split("/")[-1]) or "index.html"
     require(name not in (".", "..") and not set(name).intersection("/\\\0"), "Invalid filename")
+    # Diavgeia serves /doc/<ADA> as <ADA>.pdf in Content-Disposition.
+    # Match only this endpoint and a single decision code, never a supplied path.
+    if (u.hostname == "diavgeia.gov.gr" and u.path.startswith("/doc/") and
+            u.path.count("/") == 2 and re.fullmatch(r"[Α-ΩA-Z0-9]+-[Α-ΩA-Z0-9]+", name)):
+        return name + ".pdf"
     return name
 
 

@@ -116,6 +116,18 @@ class ReviewTests(unittest.TestCase):
                 run.assert_called_once()
                 self.assertEqual(run.call_args[0][0][2], str(base/"X0001"/"content"))
 
+    def test_decision_filename(self):
+        from urllib.parse import quote
+        code = "9Μ76Η-ΣΥΞ"
+        url = "https://diavgeia.gov.gr/doc/" + quote(code)
+        self.assertEqual(review.filename(url), code + ".pdf")
+        self.assertEqual(review.filename(url, local=True), code + ".pdf")
+        self.assertEqual(review.filename(url + ".pdf"), code + ".pdf")
+        self.assertEqual(review.filename(url.replace("/doc/", "/decision/view/")), code)
+        self.assertEqual(review.filename(url.replace(".gov.gr", ".invalid")), code)
+        with self.assertRaises(ValueError):
+            review.filename(url + "%2Fa")
+
     def test_no_overwrite(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
