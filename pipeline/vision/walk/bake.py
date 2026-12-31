@@ -10,6 +10,7 @@ What this leaves out: the sheen of polished floors, glass, and any detail finer 
 """
 
 import argparse
+import re
 import sys
 import time
 from math import radians
@@ -27,7 +28,7 @@ p.add_argument("blend"); p.add_argument("out")
 p.add_argument("--at", type=float, nargs=2, required=True)
 p.add_argument("--near", type=float, default=19); p.add_argument("--fine", type=float, default=0.2); p.add_argument("--wide", type=float, default=0.7)
 p.add_argument("--rays", type=int, default=64); p.add_argument("--hour", type=float, default=10.5); p.add_argument("--leaves", type=float, default=0.12)
-p.add_argument("--save")
+p.add_argument("--save"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="", help="names to leave out, a regular expression")
 a = p.parse_args([x for x in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else sys.argv[1:])
 t0 = time.time()
 say = lambda *x: print(f"{time.time() - t0:6.1f} s", *x, flush=True)
@@ -40,7 +41,10 @@ graph = bpy.context.evaluated_depsgraph_get()
 parts = []
 for i in graph.object_instances:
     o = i.object
-    if o.type != "MESH" or o.original.hide_render or not o.data.polygons:
+    if o.type != "MESH" or o.original.hide_render or not o.data.polygons or (a.without and re.search(a.without, o.original.name)):
+        continue
+    box = np.array([home @ i.matrix_world @ Vector(c) for c in o.bound_box])[:, :2]
+    if np.linalg.norm(np.clip(0, box.min(0), box.max(0))) > a.reach:
         continue
     me = bpy.data.meshes.new_from_object(o, preserve_all_data_layers=False, depsgraph=graph)
     parts.append((o.original.name, me, home @ i.matrix_world.copy()))
@@ -114,7 +118,7 @@ say(len(at), "corners")
 # The street and the land outside, so that a gate doesn't open on nothing.
 earth = bpy.data.materials.new("earth"); earth.use_nodes = True
 earth.node_tree.nodes["Principled BSDF"].inputs[0].default_value = (0.42, 0.36, 0.27, 1)
-bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=90, y_segments=90, size=60); g = bpy.data.meshes.new("earth")
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=90, y_segments=90, size=60); bmesh.ops.triangulate(bm, faces=bm.faces[:]); g = bpy.data.meshes.new("earth")
 bm.to_mesh(g); bm.free(); g.materials.append(earth)
 e = bpy.data.objects.new("earth", g); e.location.z = 0.86; scene.collection.objects.link(e); made.append(e)
 
@@ -147,9 +151,11 @@ say("baked")
 me = one.data; n = len(me.vertices)
 at = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", at); at = at.reshape(-1, 3)
 c = np.empty(n * 4, np.float32); me.color_attributes["light"].data.foreach_get("color", c); c = c.reshape(-1, 4)[:, :3]
-tri = np.empty(len(me.polygons) * 3, np.uint32); me.loops.foreach_get("vertex_index", tri)
+tri = np.empty(len(me.loops), np.int32); assert len(tri) == 3 * len(me.polygons); me.loops.foreach_get("vertex_index", tri)
 print("light: median", np.median(c, 0).round(3), "high", np.percentile(c, 99, 0).round(3))
-mean = me.materials
+tri = tri.reshape(-1, 3); seen = c[tri].max((1, 2)) > 0                 # what no ray of light has found is buried in a wall
+say(int((~seen).sum()), "triangles lie buried and are left out"); tri = tri[seen]
+used, tri = np.unique(tri, return_inverse=True); at, c, n, tri = at[used], c[used], len(used), tri.reshape(-1).astype(np.uint32)
 code = (np.sqrt(np.clip(c / 4, 0, 1)) * 255 + 0.5).astype(np.uint8)
 at = np.stack([at[:, 0], at[:, 2], -at[:, 1]], 1)
 
