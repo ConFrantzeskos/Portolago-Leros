@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The walk and the two sizes of each picture · 31 December, 17:53 UTC
+
+- **What** · [Nine photographs](../../../site/walk.json) take a reader from the bend above the bay to the cyclist outside the market. Each leads to a drawing and a reconstruction. All 291 named building and story views now have a full-frame 1600 × 900 companion.
+- **Sources** · [Archive credits](../archive/list.csv), X0002 figures 16, 31 and 59, the sources named at each stop and the three render sets in [the transfer list](one-site/codex-pictures.csv). Rows marked “earlier still” match the small copy byte for byte. The paired Gonia views use the current terrace and front. Eight “A North” originals correspond to the names beginning with `villas-north-`.
+- **Sheets** · WALK31-01 to 11, PICT31-01 to 03 and OBS374–376. The 272 new JPEGs use quality 82 and contain no embedded source metadata. Nineteen existing 1600 px pictures kept their encoding.
+- **Seen by** · Codex on the Mac. Every stop links back to the start. The 40-page preview uses 286 early names and four separate small comparison pictures. All 286 have both widths. The 291 pairs differ by at most two dHash bits. Seven pairs of large files repeat exactly under different names.
+- **Inferred** · The plans turn to help a reader follow the street. Angles are approximate. No camera registration is implied. A matching digest cannot establish historical accuracy.
+- **Needs** · The builder’s walk page, independent picture review and larger targets for the 19 building switches and 17 storyboard enlargements still pointing at small copies.
+
 ## The hotel and the town hall · 31 December, 17:44 UTC
 
 - **What** · The Albergo Roma officially opened on 21 April 1938 according to Martinoli and Perotti. They place the town hall opening during the same festival without printing the day number.
