@@ -102,7 +102,8 @@
   }
   let started = false;
   function read() {
-    const h = decodeURIComponent(location.hash.slice(1)), b = T.places.map(p => p.key).find(k => h.endsWith('-' + k)) || null;
+    let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken address opens the first view */ }
+    const b = T.places.map(p => p.key).find(k => h.endsWith('-' + k)) || null;
     const i = YEARS.findIndex(y => y[1].replace(/ /g, '-') === (b ? h.slice(0, -b.length - 1) : h));
     go(i < 0 ? 5 : i, b);
   }
