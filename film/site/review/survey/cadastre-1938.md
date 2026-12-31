@@ -49,7 +49,7 @@
 | F.134 | 2582 | −3728 |
 | F.139 | 2560 | −3694 |
 
-   The building with the apse should be the chapel of Panagia Limniotissa, which Kostopoulos puts beside the school (p. 275). Inferred.
+   The building with the apse may be the church of Panagia Limniotissa, Our Lady of the Lake. Three books disagree about its end: pulled down for the school (Martinoli and Perotti, p. 269), taken into the school's upper floor (Aslanidi, p. 71), or simply near it (Kostopoulos, p. 275). The sheet has it standing behind the finished school. That speaks for the third. **Not settled:** a sheet can carry an old outline along, and the letters beside it can't be read here. To check: the 1940 air photograph and O0626 at this spot, and today's church of that name.
    A line crossed through may mean a building taken down, a shed or a cistern. **Not known.**
 3. **The older house beside the town hall** is part of F.110.
 4. **Yards behind the hotel:** the sheet draws a walled court and two or three low rooms between hotel and north street, and one behind the stage.

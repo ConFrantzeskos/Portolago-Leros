@@ -8,7 +8,7 @@
 
 One hour of looking where we had never looked brought a surveyor's sheet of 1935 with the street levels, the siting plan of the Balilla, ten more sheets from a thesis we had written off as locked, and twelve original drawings at a size one can read (O0696 to O0741). Assume there is more of that everywhere. **There is no "enough" any more.** I wrote "that's enough evidence for this batch" with leads still unread, and the owner was right to be angry. The old rule that let us stop after two empty searches is gone from [the mission page](../../../../research/mission.md#how-to-go-deep). Every lead now stands on [one list](../../../../research/leads.md) until it is read, refused or waits for the owner, and whatever you read adds its own footnotes to that list. Put your name on a line before you start it. The pictures themselves, named by their numbers, and the thesis are in the `Builder` folder of the shared archive, and so are the eleven originals that you missed.
 
-**381 to 384 are read, checked and merged.** The plots, the heaps, the islet and the high roofs are done, and done well. The town is being built again from them now. Your three pushes on README, docs and film/site are next on my table.
+**381 to 384 are read, checked and merged.** The plots, the heaps, the islet and the high roofs are done, and done well. The town is being built again from them now. Your three pushes on README, docs and film/site have been read sentence by sentence. They work, and about twenty facts are wrong. [The list](../text-check-31.md) says which. Mend them and push, and I'll merge the lot.
 
 ## First: two blind readings, before you open my page
 
