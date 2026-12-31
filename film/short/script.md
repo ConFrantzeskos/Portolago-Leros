@@ -102,7 +102,7 @@ Facts: F14 F77
 The hotel's arcade, walked through, into the light and out of it.  
 Hour: 9:24. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 1:20 to 1:28: *The hotel opened on 21 April 1938, the day when Fascist Italy celebrated the founding of Rome. It had nineteen rooms and a billiard room.*  
+Caption, 1:20 to 1:28: *The hotel was due to open on 21 April 1938, the anniversary of Rome’s founding. It had nineteen rooms and a billiard room.*\
 Facts: F26
 
 ### 09 · 1:29 · 7 s
@@ -131,7 +131,7 @@ Hour: 16:24. Lens: 75 mm.
 The clock and water tower, from the ground.  
 Hour: 10:18. Lens: 24 mm.
   
-Caption, 1:56 to 2:01: *The market was finished in 1936. Its clock tower also holds a water tank.*  
+Caption, 1:56 to 2:01: *The market dates from about 1936. The clock tower also holds a water tank.*\
 Facts: F22
 
 ### 13 · 2:03 · 12 s
@@ -154,7 +154,7 @@ Caption, 2:15 to 2:21: *1938*
 The round court of the school, and up to the sky.  
 Hour: 9:24. Lens: 20 mm.
   
-Caption, 2:23 to 2:31: *The school was built where an older Greek church, Our Lady of the Lake, had stood.*  
+Caption, 2:23 to 2:31: *An older Greek church, Our Lady of the Lake, stood on or beside the site of the school.*\
 Facts: F30
 
 ### 16 · 2:33 · 8 s
@@ -201,7 +201,7 @@ Hour: 9:36. Lens: 24 mm.
 The evening walk. The camera goes along the promenade, lamps and palms passing in front of the sea.  
 Hour: 17:36. Lens: 62 mm. Dissolve, 1.0 s.
   
-Caption, 3:12 to 3:20: *Before the Italians came, there was only a small village here and no road along the shore. This promenade was part of the new town.*  
+Caption, 3:12 to 3:20: *There was a village here before the Italians arrived, with villas along the bay. The promenade came with the new town.*\
 Facts: F97
 
 ### 23 · 3:28 · 6 s
@@ -214,7 +214,7 @@ Hour: 17:42. Lens: 85 mm.
 The cinema with its lamps on.  
 Hour: 18:45. Lens: 25 mm.
   
-Caption, 3:35 to 3:41: *The cinema opened in October 1938, with a speech by the governor from the balcony of the hotel.*  
+Caption, 3:35 to 3:41: *The cinema opened in October 1938. Governor De Vecchi spoke from the hotel balcony.*\
 Facts: F29
 
 ### 25 · 3:42 · 7 s
@@ -339,7 +339,7 @@ Facts: F41 F42
 The tiled passage of the Caserma Regina, with the morning coming in through the open doors.  
 Hour: 8:18. Lens: 26 mm. Dissolve, 1.0 s.
   
-Caption, 5:48 to 5:55: *The Caserma Regina was built as a barracks and finished in 1936. People have lived in it ever since.*  
+Caption, 5:48 to 5:55: *The army finished the Caserma Regina in 1936. Years later the barracks became a home for children.*\
 Facts: F119
 
 ### 39 · 5:57 · 9 s
