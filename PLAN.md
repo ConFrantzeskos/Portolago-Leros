@@ -155,7 +155,7 @@ Needs:     from whom
 | | Comes back |
 | --- | --- |
 | Three plans for the platform | When the owner has chosen one: then it is the design of 4 |
-| Open letter for the restoration | Written. Goes to the owner with the page |
+| 2038, the ask of the world | No longer parked: with 4b, from [one brief](site/2038.md). The open letter goes into it. The owner reads it first |
 | Lerian | When the Greek page is ready and a reader from Leros is found |
 | Submarine nets | With 7. They belong to the war, not to 1938 |
 | The free walk | After 6. The pilot's export to Unreal keeps the way open |

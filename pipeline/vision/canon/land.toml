@@ -62,6 +62,15 @@ streets = [
   ["pavement side street N (4.65 or 4.95)", 2874, -3656, 4.65, 0.30, "incis-29"],
   ["Town hall, pavement on the quay front", 2690, -3925, 1.00, 0.35, "quay-photographs"],
   ["Town hall, pavement at the inner corner", 2675, -3904, 1.30, 0.40, "quay-photographs"],
+  # O0696, survey of 26 February 1935, plate 31. The figures are road grades below the pavement.
+  # This table holds pavement equivalents. Add the local rise in streets.Network.stone at the axis,
+  # rounded to a centimetre. The rings are placed to about 2 m. See survey/traverse-codex-31.md.
+  # The two eastern Via Querini figures have no reliable station or surface yet.
+  ["Shops NW, road 1.70 plus kerb 0.13", 2758.0, -3860.7, 1.83, 0.10, "O0696"],
+  ["Shops NE, road 2.10 plus kerb 0.08", 2871.8, -3854.4, 2.18, 0.10, "O0696"],
+  ["Shops SW, road 0.80 plus kerb 0.13", 2781.7, -3937.9, 0.93, 0.10, "O0696"],
+  ["Shops SE, road 0.80 plus kerb 0.13", 2845.8, -3957.9, 0.93, 0.10, "O0696"],
+  ["Via Querini west, road 1.20 plus kerb 0.13", 2776.4, -3902.1, 1.33, 0.10, "O0696"],
 ]
 gardens = [
   ["A1 plot NE corner", 2701, -3685, 3.73, 0.03, "incis-28"],
