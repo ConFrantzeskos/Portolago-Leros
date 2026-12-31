@@ -52,7 +52,7 @@ Nothing found on Sketchfab, 3D Warehouse, Behance, Minecraft or the flight simul
 
 *Added 31 December, 18:00 UTC.* The site credits 86 sources by name. [All are listed](../portolago-gr-sources.csv) with what became of each.
 
-- **Already in our library:** 47, among them all the drawings, the Gazette, Pitsinos, Mangione, the Bari exhibition's photographs of Lakki and the two films.
+- **Already in our library:** 47, among them all the drawings and Pitsinos's thesis. The two films he links are in the catalogue as well.
 - **Read on 31 December:** eight pages, among them the Ministry's announcement of 2023 (its seven pictures were held already) and the monument in front of the Caserma Regina. Kogiopoulos 2002 was opened again: the pages on Lakki are read, and its view of the bay in 1912 is held.
 - **New to us:** two works, both behind a sign-in at academia.edu. Giorgos Dellas on Lakki and Lepida is the weightier one.
 - **Closed to this machine:** seven pages, among them six views of a corner block of flats and an old air photograph at Greekscapes.
