@@ -567,29 +567,33 @@
       "en": "Officers’ villas",
       "architect": "Rodolfo Petracco, by attribution",
       "dates": "Drawn in August 1935, building began in 1936",
+      "today": "From the street the easiest way to tell the houses apart is to follow the garden walls. Count the gates, then look for the doors behind them.",
+      "enter": "The walk stays on the pavement. The rooms and gardens on this page are reconstructions. Checked 31 December 2026.",
       "text": [
-        "Four villas, eight homes. Follow the fences and paths on the site plan. A garden may look like a single plot from the street, but the paths divide and there is a second front door round the side.",
-        "A corner window gives a view in two directions. A low wall lets the breeze in. Where money was tight the state housing institute saved on wallpaper, marble and decorative plaster. Each household kept its own entrance."
+        "Four villas. Eight front doors. If you can find only one, follow the garden wall round the corner.",
+        "The Italian state housing institute had a long list of things it was prepared to do without. Marble, wallpaper, decorative plaster. One thing it kept for every household was a way in and out of its own.",
+        "In one of the houses a curtain does the work of a wall. Pull it back and the sitting room and dining room become one long room. Even the position of that curtain is on the architect’s drawing."
       ],
-      "rests": "The August drawings show the entrances and gardens. Some of the ten villas and blocks of flats were still unfinished in August 1938. We cannot say which were ready in April.",
+      "rests": "The plans mark the beds, the bath and the kitchen range in the northern half of the first villa. We chose the fabrics, the planting and the breakfast on the table. Some of the ten villas and blocks of flats were unfinished in August 1938. We can’t say which were ready in April.",
       "sources": [
-        {"text": "Martinoli and Perotti 1999, pp. 234–235", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=260"}
+        {"text": "Martinoli and Perotti 1999, pp. 234–235", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=260"},
+        {"text": "The curtain, the furniture and the height of the rooms", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#ville-per-ufficiali"}
       ],
       "pair": {"caption": "Villa A in 1935 and in the model. Trace the two paths to the front doors.", "credit": "INCIS drawing, reproduced in Martinoli and Perotti 1999, p. 235"},
       "map": {"x": 591, "y": 233, "pin": [-48, -16], "pinSmall": [-26, -6]},
       "stills": [
         {"view": "a-front", "alt": "Villa type A from the street, with its round window"},
-        {"view": "coffee", "alt": "Coffee for two in the morning sun on the dining table of an officers’ villa: an aluminium flip pot, honey, croissants and a blue bowl of oranges", "caption": "Coffee for two in an officer’s villa. An aluminium flip pot, honey and oranges on the breakfast table."},
-        {"view": "a-corner", "alt": "Villa type A and its curved end"},
+        {"view": "coffee", "alt": "Coffee for two in the morning sun on the dining table of an officers’ villa: an aluminium flip pot, honey, croissants and a blue bowl of oranges", "caption": "Coffee for two. The aluminium pot has been turned over to let the water run through."},
+        {"view": "a-corner", "alt": "Villa type A and its curved end", "caption": "The window goes round the corner, so you can see along both sides of the garden."},
         {"view": "a1-corner", "alt": "Villa type A.1 turning the corner of the square"},
         {"view": "b-front", "alt": "Villa type B and its rounded returns"},
         {"view": "b1-front", "alt": "Villa type B.1, long and low, from the street"},
         {"view": "a-loggia", "alt": "The loggia of villa type A"},
-        {"view": "a-living", "alt": "A living room in villa type A"},
-        {"view": "a-dining", "alt": "A dining room in villa type A"},
+        {"view": "a-living", "alt": "A living room in villa type A", "caption": "The curtain is open. From the dining table you can see the armchair in the next room."},
+        {"view": "a-dining", "alt": "A dining room in villa type A", "caption": "Look back from the armchair. The high window throws its light on the table."},
         {"view": "a-oculus", "alt": "The round window of villa type A"},
         {"view": "a1-front", "alt": "The hollow curve of villa type A.1"},
-        {"view": "a1-door", "alt": "The front door of villa type A.1"},
+        {"view": "a1-door", "alt": "The front door of villa type A.1", "caption": "The pots on the steps are ours. The drawing gave us the two approaches to the house."},
         {"view": "b-square", "alt": "Villa type B head on"},
         {"view": "b-door", "alt": "A front door on villa type B"},
         {"view": "b-curve", "alt": "A deep rounded corner on villa type B"},
@@ -600,8 +604,8 @@
       ],
       "walk": "Follow the garden wall from one gate to the next and step into a living room.",
       "tale": {
-        "title": "The villa with the round room",
-        "text": "There is a particularly beautiful drawing for a dining room with a curved wall on the garden side. So far no address ties it to these four plots. We keep the design beside the houses so that you can compare them."
+        "title": "A room in search of a house",
+        "text": "Another drawing gives an officer a dining room that curves out into the garden. We’d like to be able to take you to the gate. So far we can’t put that drawing on any of the four plots."
       },
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=03#model"}
     },
