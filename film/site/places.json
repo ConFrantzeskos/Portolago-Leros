@@ -69,12 +69,14 @@
       "en": "Cinema and theatre",
       "architect": "Attributed to Armando Bernabiti",
       "dates": "Built in 1936–38, inaugurated in October 1938",
-      "today": "Restoration work ended in 2008. By 2009 people were watching films here again. The curve of the entrance survives. Inside, the colours and the seating have changed.",
+      "today": "The cinema lost its roof and side arcade in the war. Restoration work ended in 2008. By 2009 people were coming here to see films again.",
+      "enter": "The steps face the square. We haven’t found a current programme to tell you when the doors open. Checked 31 December 2026.",
       "text": [
-        "From the harbour the first thing you notice is the breadth of the bend. Come closer and you see how little holds up the canopy. Two slender columns, a narrow edge of concrete and a dark line where the roof draws away from the wall.",
-        "The foyer takes the turn indoors. A stair follows it up towards the balcony. Once you reach the auditorium the lines straighten, the seats face the stage and the bay is quite out of sight."
+        "Three people are waiting under the canopy of the cinema. Two more are walking past. All five are still there on the architect’s drawing. It’s the two who have other places to go that make it feel like a town.",
+        "The door takes you into a round foyer. Go upstairs and the curve of the building comes with you, all the way to the landing. Turn to take your seat and the long straight walls lead your eye to the screen.",
+        "Up here you shared the balcony with the projectionist. Down below, between the front row and the stage, there was room for an orchestra. And when the lights came up you could slip out of a side door into the same arcade that took you to the hotel."
       ],
-      "rests": "The floor plan fixes the foyer, stage and seating. Photographs guide the canopy and entrance. Restorers found traces of exterior paint, but the colours inside remain uncertain.",
+      "rests": "The ground plan shows the stairs, the blocks of seats, the orchestra pit and the stage. The drawing of the entrance gives the steps and the canopy. For the film we chose the wood of the handrail, the stone of the stairs and the colours of the curtains and seats.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 250–251", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=276"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
@@ -85,24 +87,24 @@
       "pair": {"caption": "Follow the route from the square to the auditorium on both ground plans.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 251"},
       "map": {"x": 710, "y": 382, "pin": [26, 56], "pinSmall": [19, 36]},
       "stills": [
-        {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on"},
-        {"view": "hero", "alt": "The walnut rail curling up beside the marble stairs of the foyer", "caption": "In the cinema foyer the walnut handrail curves up the marble stair to the landing."},
+        {"view": "front", "alt": "The curved front of the cinema and its canopy, seen head on", "caption": "The curve of the steps repeats the curve of the roof."},
+        {"view": "hero", "alt": "The walnut rail curling up beside the marble stairs of the foyer", "caption": "The plan shows the turn of the stair. For the film we’ve made the handrail in walnut and the steps in marble."},
         {"view": "corner", "alt": "The drum of the cinema turning the corner of the square"},
         {"view": "postcard", "alt": "The cinema from the angle of a postcard of about 1938"},
-        {"view": "steps", "alt": "Curved steps and round columns below the canopy"},
+        {"view": "steps", "alt": "Curved steps and round columns below the canopy", "caption": "The canopy rests on two slim columns and a broader pier at either end."},
         {"view": "portal", "alt": "The tall narrow portal above the canopy"},
         {"view": "foyer", "alt": "The round foyer, with glazed doors to the square and a curved stair"},
-        {"view": "hall", "alt": "The auditorium from the back row, looking to the screen"},
+        {"view": "hall", "alt": "The auditorium from the back row, looking to the screen", "caption": "From the back row the balcony cuts off the top of the curtain."},
         {"view": "balcony", "alt": "The auditorium from the balcony"},
-        {"view": "stage", "alt": "The rows of seats seen from the stage"},
-        {"view": "walk", "alt": "The side portico with its chequered floor"},
-        {"view": "grille", "alt": "A honeycomb grille beside the entrance"},
+        {"view": "stage", "alt": "The rows of seats seen from the stage", "caption": "From the stage you can see daylight through the doors at the back of the stalls."},
+        {"view": "walk", "alt": "The side portico with its chequered floor", "caption": "Walk out of a side door and the arcade takes you on to the hotel."},
+        {"view": "grille", "alt": "A honeycomb grille beside the entrance", "caption": "Daylight gets through the wall a few inches at a time."},
         {"view": "exits", "alt": "The side of the cinema with its exit doors"},
-        {"view": "air", "alt": "The cinema from above, with its rounded end to the bay"}
+        {"view": "air", "alt": "The cinema from above, with its rounded end to the bay", "caption": "From the air it’s a long straight building with one end bent round to meet the square."}
       ],
       "tale": {
-        "title": "The speech next door",
-        "text": "The adjoining hotel opened on 21 April 1938. When the cinema opened in October, Governor Cesare Maria De Vecchi gave his speech from the balcony of the hotel."
+        "title": "Look the other way",
+        "text": "The paper in Rhodes was already announcing the cinema in February 1938. According to Martinoli and Perotti, the opening came in October. The governor, Cesare Maria De Vecchi, made his speech out in the square, from the balcony of the hotel next door."
       },
       "walk": "Climb the curved front steps, cross the foyer and look back from the auditorium.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=17#model"}
@@ -115,12 +117,14 @@
       "en": "Hotel Roma",
       "architect": "Attributed to Armando Bernabiti",
       "dates": "Designed in 1935–37, opened on 21 April 1938",
-      "today": "Local newspapers reported in July 2026 that the Greek Ministry of Culture had handed the restored Hotel Leros to the municipality.",
+      "today": "The hotel took the name Leros Palace after the war. In July 2026 the local press reported that the Ministry of Culture had handed the restored Hotel Leros over to the municipality.",
+      "enter": "The square and the quay give you both faces of the hotel. The handover report gives no opening hours and we haven’t established whether you can stay here. Checked 31 December 2026.",
       "text": [
-        "A visitor arriving by sea could find the Albergo Roma before the ship berthed. It stands between the quay and the market, with the cinema at the end of the block. The balcony above the entrance looks on to the square.",
-        "The hotel could sleep twenty-nine guests in nineteen rooms. It had six bathrooms. There was a bar, a billiard room and a room where guests could sit down to read or write. Look at the pencil plan of the rooms in the tower. Even up there the walls turn with the street."
+        "From a ship in the bay you could pick out the tower of the Albergo Roma. Standing in the square with your suitcase you might have had more trouble finding the front door.",
+        "Martinoli and Perotti put it in the shade under the arcade beside the tower. Upstairs a reception room took up the height of two floors. Step out on its little balcony and the whole square was yours.",
+        "The Albergo Roma had nineteen bedrooms for twenty-nine guests, six bathrooms and a billiard room. And a room set aside for reading and writing letters. On the side facing the ships, between one balcony and the next, the architect put a porthole."
       ],
-      "rests": "Martinoli and Perotti give the date of the hotel’s official opening. We don’t know when the first guest checked in. The plans show how the hotel and cinema shared the block. A period photograph gives the entrance and balconies. We have less evidence for the furnishings in the guest rooms.",
+      "rests": "Martinoli and Perotti give 21 April 1938 as the date of the ceremony. We don’t know when the first guest signed in. A pencil drawing survives of the rooms in the tower. The ground plan puts the hotel and cinema on a single sheet. We designed the furniture, right down to the bell on the desk.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 226–227", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=252"},
         {"text": "Dimokratiki, Rhodes, 12 February 2025", "url": "https://www.dimokratiki.gr/12-02-2025/stin-teliki-fasi-apokatastasis-to-xenodochio-leros-sto-lakki/"},
@@ -135,29 +139,29 @@
       "pair": {"caption": "The rooms in the tower, first in pencil and then in the model.", "credit": "Drawing: General State Archives of Greece"},
       "map": {"x": 677, "y": 372, "pin": [-6, 62], "pinSmall": [-5, 38]},
       "stills": [
-        {"view": "square", "alt": "The corner tower of the hotel, white with two ochre fields, from the square"},
-        {"view": "hero", "alt": "The reception desk, with the guest book open under the key rack", "caption": "The guest book lies open on the counter. There’s a place on the rack behind it for each of the hotel’s nineteen keys."},
+        {"view": "square", "alt": "The corner tower of the hotel, white with two ochre fields, from the square", "caption": "The arcade turns the corner under the tower. We’ve set a door diagonally across that corner."},
+        {"view": "hero", "alt": "The reception desk, with the guest book open under the key rack", "caption": "There are gaps among the keys behind the desk. Some of our guests are still out."},
         {"view": "dusk", "alt": "The hotel from the quay at dusk, with its lamps lit"},
         {"view": "sea", "alt": "The long front of the hotel facing the bay"},
         {"view": "west", "alt": "The west side of the hotel, with open bays below and paired windows above"},
         {"view": "tower", "alt": "The two round-fronted balconies on the corner tower"},
-        {"view": "salone", "alt": "The first-floor drawing room in the tower"},
-        {"view": "portico", "alt": "The covered walk along the sea front of the hotel"},
+        {"view": "salone", "alt": "The first-floor drawing room in the tower", "caption": "The mirror picks up the window behind us. We furnished the room for the film."},
+        {"view": "portico", "alt": "The covered walk along the sea front of the hotel", "caption": "The depth of the arcade is easiest to see in the long triangles of sun on the floor."},
         {"view": "porch", "alt": "The entrance door set across the corner"},
         {"view": "lobby", "alt": "The lobby, with the stair and the reception desk"},
         {"view": "restaurant", "alt": "The dining room laid for a meal"},
         {"view": "hearth", "alt": "The fireplace in the drawing room"},
-        {"view": "bedroom", "alt": "A bedroom with a door to the balcony"},
+        {"view": "bedroom", "alt": "A bedroom with a door to the balcony", "caption": "The shutters are open and the light runs across the tiles to the foot of the bed. The tiles and furniture are our choices."},
         {"view": "portal", "alt": "The sandstone frame of the tower door"},
         {"view": "balcony", "alt": "One of the rounded balconies"},
-        {"view": "eye", "alt": "A round window between two balcony doors"},
-        {"view": "desk", "alt": "The reception desk"},
+        {"view": "eye", "alt": "A round window between two balcony doors", "caption": "Along the side facing the sea the balcony rails bow out. A porthole fits in the space between."},
+        {"view": "desk", "alt": "The reception desk", "caption": "The bar is only a few steps from the desk. We chose the lamp, the bell and the bottles."},
         {"view": "air", "alt": "The hotel from above"},
-        {"view": "back", "alt": "The plain rear of the hotel"}
+        {"view": "back", "alt": "The plain rear of the hotel", "caption": "The drawings tell us much less about this side of the hotel. We had to decide where to put the windows."}
       ],
       "tale": {
-        "title": "Who would stay here?",
-        "text": "Governor Mario Lago had officers’ visiting families in mind when he wrote to Rome in 1932. The restaurant and café would have a second clientele, the residents of his new town."
+        "title": "Who pays for the coffee?",
+        "text": "In November 1932 the governor, Mario Lago, wrote to Mussolini about the little hotel he wanted for the new town. The café and restaurant would get men from the different services mixing with civilians. He expected the hotel and the cinema next door to turn a profit straight away."
       },
       "walk": "Cross the arcade into the lobby and follow the rooms towards the dining tables.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=17#model"}
@@ -170,15 +174,17 @@
       "en": "School and nursery",
       "architect": "Attributed to Rodolfo Petracco, with Armando Bernabiti",
       "dates": "Drawn in November 1934, completed around 1937",
-      "today": "Children in Lakki still go to school here.",
+      "today": "Children in Lakki still come to school here. The palm in front has grown high enough to hide the top of the first arch.",
+      "enter": "You can see the arches from the street. The school is in use. We haven’t found any arrangements for visitors. Checked 31 December 2026.",
       "text": [
-        "Five arches mark the edge of the school courtyard. From a child’s height the gallery is a long, shady walk past the classroom doors. The nursery and the primary school shared the site.",
-        "Turn the little wooden chair in the chapel drawing round. The kneeler at the back belongs to the pupil in the next row. The joiner has a clover leaf to cut out above it. We have yet to find a photograph of the chapel furniture in use."
+        "The child who sat on this little chair had to share it with the child behind.",
+        "Look at the drawing for the school chapel. The seat on the left is just deep enough for a child. Behind the backrest, almost down on the floor, is a second little shelf. That’s where the next child knelt. The joiner even had a four-leaf clover to cut out of the wood between them.",
+        "Go outside and count the five arches facing the bay. One of them would have made quite an entrance to a school. The architect used all five to give the children a long walk in the shade."
       ],
-      "rests": "Petracco’s November drawings give the arches and plan. Photographs help with the railings. The courtyard levels and the colours of the furniture are estimates.",
+      "rests": "The drawings give us the school down to the shape of a kneeler. We don’t know whether the joiner made it. For the desks, inkwells and exercise books we followed other Italian classrooms of the time. The early photographs tell us how light the window frames were. We chose the colour.",
       "sources": [
-        {"text": "Martinoli and Perotti 1999, pp. 268–270", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=294"},
-        {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
+        {"text": "Martinoli and Perotti 1999, pp. 269–270", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=295"},
+        {"text": "The chapel chair, Eleni Raspollini, Turin, 2020, p. 67, fig. 31", "url": "https://webthesis.biblio.polito.it/16504/"},
         {"text": "Hughes and Issaias 2023, p. 1250", "url": "https://doi.org/10.1080/13602365.2024.2309902"},
         {"text": "Memoir published on I Love Leros, 30 October 2022 (in Greek)", "url": "https://iloveleros.com/2022/10/30/%CE%AE%CE%BC%CE%BF%CF%85%CE%BD-%CE%BA%CE%B9-%CE%B5%CE%B3%CF%8E-%CE%BC%CE%B1%CE%B8%CE%AE%CF%84%CF%81%CE%B9%CE%B1-%CF%83%CF%84%CE%BF-%CE%B4%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CF%8C-%CF%83%CF%87/"},
         {"text": "Lakki Elementary School official history page", "url": "https://lakkischool.weebly.com/"},
@@ -187,29 +193,29 @@
       "pair": {"caption": "The five arches in the November 1934 elevation and in the model.", "credit": "Drawing dated Rodi, November 1934"},
       "map": {"x": 885, "y": 441, "pin": [34, 38], "pinSmall": [10, 26]},
       "stills": [
-        {"view": "sea", "alt": "The five arches and the curved nursery from the sea front"},
+        {"view": "sea", "alt": "The five arches and the curved nursery from the sea front", "caption": "The five arches carry on above the upper floor. Beside them the low wall of the court has round windows."},
         {"view": "hero", "alt": "The five arches of the school gallery and their thin iron rails in morning light", "caption": "Morning light between the five arches picks out the fine iron rails of the gallery."},
-        {"view": "classroom", "alt": "A classroom in the afternoon, sun across the benches, the five vowels on the blackboard and an abacus beside it", "caption": "Afternoon sun across the desks. On the board, the five vowels."},
-        {"view": "copybook", "alt": "A child’s first pen strokes in an open copybook on a black school bench", "caption": "The first exercise in the copybook is a row of pen strokes."},
+        {"view": "classroom", "alt": "A classroom in the afternoon, sun across the benches, the five vowels on the blackboard and an abacus beside it", "caption": "Five vowels on the board. There’s a groove for a pen in the top of each desk."},
+        {"view": "copybook", "alt": "A child’s first pen strokes in an open copybook on a black school bench", "caption": "Before the first letter of the alphabet, a page of sloping strokes. We’ve left room for one more line."},
         {"view": "dusk", "alt": "The school at dusk, with light in its windows"},
         {"view": "street", "alt": "The school from the street corner"},
         {"view": "portico", "alt": "Under the five tall arches, looking to the entrance"},
         {"view": "arcade", "alt": "The row of tall arches and their round vault ends, seen from the lower end", "caption": "One arch at a time, the vaults carry the gallery round the edge of the court."},
-        {"view": "court", "alt": "The ring-shaped court, open to the sky"},
+        {"view": "court", "alt": "The ring-shaped court, open to the sky", "caption": "Light comes in through the portholes beyond the benches."},
         {"view": "ring", "alt": "The covered walk round the court"},
-        {"view": "row", "alt": "The long classroom front with its bands of windows"},
+        {"view": "row", "alt": "The long classroom front with its bands of windows", "caption": "From the street, follow the strip of windows to the round end of the chapel."},
         {"view": "hall", "alt": "The entrance hall"},
-        {"view": "stair", "alt": "The stair from the entrance hall"},
+        {"view": "stair", "alt": "The stair from the entrance hall", "caption": "A column meets the floor just where the stairs begin to turn."},
         {"view": "oratory", "alt": "The chapel on the upper floor"},
-        {"view": "chairs", "alt": "Benches in the upper chapel"},
+        {"view": "chairs", "alt": "Benches in the upper chapel", "caption": "In the chapel the back of one bench serves the children in the next row. We have the drawing for the joiner."},
         {"view": "fan", "alt": "Floor tiles fanning out under the portico"},
         {"view": "close", "alt": "A window frame and its stone sill"},
-        {"view": "door", "alt": "The chapel door, seen from the upper landing"},
+        {"view": "door", "alt": "The chapel door, seen from the upper landing", "caption": "The door is open just far enough to see the backs of the benches."},
         {"view": "air", "alt": "The school from above, with its round court"}
       ],
       "tale": {
-        "title": "A classroom in the market",
-        "text": "Before the war, secondary school pupils had lessons above the market shops. The separate nursery on the earlier drawing never went up. Greek families on Leros also maintained schools with support from islanders living abroad."
+        "title": "Three schools on one drawing",
+        "text": "The Italian administration meant to put the boys, the girls and the nursery in three separate buildings. By November 1934 the nursery and the primary school shared a plan. Greek families on Leros already had schools of their own, helped by money sent home by islanders who had emigrated."
       },
       "walk": "Pass under the five arches and follow the gallery round to the classrooms.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=18#model"}
@@ -222,44 +228,47 @@
       "en": "Town hall and Fascist party offices",
       "architect": "Attributed to Armando Bernabiti",
       "dates": "Built in 1935–38, opened in April 1938",
-      "today": "The round corner and part of the arcade survive. Bombing in 1943 destroyed the wing that ran towards the sea.",
+      "today": "The round tower still overlooks the square. The wing facing the sea was destroyed in the bombing of 1943. It was never rebuilt.",
+      "enter": "You can see the round window from the square. We haven’t been able to establish which rooms, if any, are open to visitors. Checked 31 December 2026.",
       "text": [
-        "Look for the round window on the square. It marks the turn between two public faces of a single building. A second wing once ran towards the water, its arcade facing the square.",
-        "The ground plan reads almost like a directory. Post and telegraph office, pharmacy, clinic, laboratory. The local Fascist Party had its headquarters here too. You’ll find it called both Casa del Fascio and Casa Littoria. Martinoli and Perotti place the opening of the complex during the celebrations marking the founding of Rome in 1938."
+        "Look up past the palms. High in the wall of the town hall there’s a little round window. Find it again in the old photograph of the square, just over the head of a palm. Now follow the roof to the left.",
+        "Where the street opens out to the sea today, a whole wing of the town hall once stood. On a postcard the letters CASA LITTORIA run the full width of three upstairs windows. Just round the corner a balcony turns towards the palm. The local headquarters of Italy’s Fascist Party had the view of the bay.",
+        "There were four wings round a courtyard. You came here to send a telegram, see a doctor or have a prescription made up. People lived here too. The same roof went over their flats and the offices of the men who ran the town."
       ],
-      "rests": "Four drawings, a postcard and two early views give the main volumes. The depth of the lost wing and spacing of the arches in the island model are estimates.",
+      "rests": "Four drawings survive on Leros, one large enough to show the fittings in the surgery and pharmacy. A postcard gives us the balcony on the lost wing. We used an aerial photograph to estimate the length of that wing and the spacing of its windows. The rooms inside that wing are our reconstruction.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, p. 261", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=287"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
         {"text": "Municipality of Leros (lerosisland.gr), Italian Town Hall listing", "url": "https://lerosisland.gr/en/listings/%CE%B9%CF%84%CE%B1%CE%BB%CE%B9%CE%BA%CE%AE-%CE%B4%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%AF%CE%B1-%CE%BB%CE%B1%CE%BA%CE%BA%CE%B9%CE%BF%CF%8D/"},
         {"text": "Leros Military History, Porto Lago", "url": "https://lerosmilitaryhistory.com/porto-lago/"},
         {"text": "AIAL, Portolago e dintorni abstract (ETPbooks, 2022), p. 1", "url": "https://issuu.com/aial.leros/docs/portolago.e.dintorni_text_cover"},
-        {"text": "The lost wing in the photographs", "url": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-22W"}
+        {"text": "The lost wing in the photographs", "url": "https://confrantzeskos.github.io/Portolago-Leros/drawings.html#site-22W"},
+        {"text": "The post office drawing and the letter box at Ferrara", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#municipio-e-casa-del-fascio"}
       ],
       "pair": {"caption": "The façade on the square. Look for the junction of the arcade and the round tower.", "credit": "Drawing: General State Archives of Greece, Leros"},
       "map": {"x": 626, "y": 379, "pin": [-34, 56], "pinSmall": [-20, 32]},
       "stills": [
-        {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower"},
-        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter", "caption": "The two bronze slots in the wall took different kinds of post. Letters went through one, printed matter through the other."},
-        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall", "caption": "A bicycle in the shade of the portico at the start of the working day."},
-        {"view": "front", "alt": "The long front to the square"},
+        {"view": "piazza", "alt": "The town hall from the square, with its arcade and round tower", "caption": "Three curves meet above the arcade. The middle one turns the corner of the square."},
+        {"view": "letters", "alt": "The bronze letter box in the wall of the portico, one half for letters and one for printed matter", "caption": "The plan shows a box in two halves by the post office door. We’ve given it a slot for letters and another for printed matter."},
+        {"view": "bicycle", "alt": "Early sun under the portico, with a bicycle left against the wall", "caption": "A bicycle leans against the wall. The post office is a step out of the sun."},
+        {"view": "front", "alt": "The long front to the square", "caption": "The red line follows the parapet all the way round the corner. We chose the colour."},
         {"view": "tower", "alt": "The round tower above the corner"},
         {"view": "portico", "alt": "Inside the arcade, looking along the shop windows"},
-        {"view": "pharmacy", "alt": "The pharmacy, with its counter and shelves of jars"},
-        {"view": "stair", "alt": "The curved stair seen from above"},
+        {"view": "pharmacy", "alt": "The pharmacy, with its counter and shelves of jars", "caption": "The plan gives us the pharmacy. We’ve stocked the shelves and left a pair of scales on the counter."},
+        {"view": "stair", "alt": "The curved stair seen from above", "caption": "As you come down the stairs the windows get taller with every step."},
         {"view": "hall", "alt": "The stair hall with its tall windows"},
-        {"view": "council", "alt": "The council room"},
+        {"view": "council", "alt": "The council room", "caption": "The sea is a thin blue line through the open door. The furniture is our own."},
         {"view": "court", "alt": "The courtyard and the glazed curve of the stair"},
         {"view": "post", "alt": "The post office side of the building"},
         {"view": "corner", "alt": "The rounded corner of the arcade"},
         {"view": "door", "alt": "A doorway under the arcade"},
         {"view": "window", "alt": "A strip window and the red line below it"},
         {"view": "lane", "alt": "The back of the building from the lane"},
-        {"view": "air", "alt": "The town hall from above, with both wings"}
+        {"view": "air", "alt": "The town hall from above, with both wings", "caption": "Follow the low roofs round the courtyard. The wing nearest the water was lost in the war."}
       ],
       "tale": {
-        "title": "The view through the gap",
-        "text": "The lost wing appears on a postcard. In the island model, select Show the lost buildings to put it back. Try looking towards the quay with the wing visible, then hide it and see where the sea comes into view."
+        "title": "Where does a letter go?",
+        "text": "Beside the post office door the draughtsman has hatched a little rectangle and divided it in two. We’ve made a letter box of it. At Ferrara in Italy the post office gave letters one slot and printed matter another. For Portolago we had to design the bronze plate ourselves."
       },
       "walk": "Start by the round window and trace the arcade from the square towards the sea.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=22#model"}
@@ -272,36 +281,39 @@
       "en": "Church of St Francis, now St Nicholas",
       "architect": "Attributed to Armando Bernabiti by Martinoli and Perotti",
       "dates": "Completed in May 1939",
-      "today": "The Orthodox parish of Agios Nikolaos, St Nicholas, worships here.",
+      "today": "This is now the Orthodox church of Agios Nikolaos, St Nicholas. The stone is plastered over. Three doors open on to the forecourt.",
+      "enter": "You can see the belfry from the street. We haven’t verified visiting hours for the church. Checked 31 December 2026.",
       "text": [
-        "From the street you can see sky between the three bells. They hang one above the other in a single tall opening.",
-        "In 1930 Bernabiti drew a church with two towers. Accounts differ on when work began on the single tower we know today. The church was finished in May 1939."
+        "Somebody has climbed up inside the bell tower. Look just below the lowest bell in the old photograph. A second head is peeping over the edge of the roof on the left.",
+        "Count the bells. Three, one above another, with a slice of sky between them. In a photograph taken from the street in 2010 there are six in the same opening. Two at the top, one in the middle and three across the bottom.",
+        "In 1930 Armando Bernabiti drew a church for Leros with a tower on either side of the door. The one the Italians built at Portolago had just the one. To get into San Francesco you walked through the foot of it. The church was finished in May 1939."
       ],
-      "rests": "Compare the two designs with the early photograph of the steps. The repair photographs show the inside of the stone walls. The smaller rooms beside the church are less certain.",
+      "rests": "We have both designs and photographs of the church before and after the bombing. A drawing for the altar even gives the little cup and wafer on the door of the tabernacle. The gilt finish, the linen, the candlesticks and the benches are our choices.",
       "sources": [
         {"text": "Martinoli and Perotti 1999, pp. 246–247", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=272"},
         {"text": "Raspollini 2019/20, Politecnico di Torino", "url": "https://webthesis.biblio.polito.it/16504/"},
         {"text": "George Trampoulis, I Love Leros, 3 August 2025, citing GAK Leros ABE 434 and 461 (in Greek)", "url": "https://iloveleros.com/2025/08/03/chiesa-di-san-francesco-a-lero-%CE%BF-%CE%B2%CE%BF%CE%BC%CE%B2%CE%B1%CF%81%CE%B4%CE%B9%CF%83%CE%BC%CF%8C%CF%82-%CE%BF%CE%B9-%CE%B5%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AD%CF%82-%CE%BF-%CE%BA/"},
-        {"text": "Italian Wikipedia, Igino Lega (quoting Presidential Gold Medal for Military Valour citation)", "url": "https://it.wikipedia.org/wiki/Igino_Lega"}
+        {"text": "Italian Wikipedia, Igino Lega (quoting Presidential Gold Medal for Military Valour citation)", "url": "https://it.wikipedia.org/wiki/Igino_Lega"},
+        {"text": "The altar drawing and the fittings chosen for the film", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#chiesa-di-san-francesco"}
       ],
       "pair": {"caption": "The front in elevation and the model of the completed church.", "credit": "Drawing: “Chiesa a Lero”, General State Archives of Greece, Leros"},
       "map": {"x": 801, "y": 247, "pin": [-46, -14], "pinSmall": [-24, -13]},
       "stills": [
         {"view": "quarter", "alt": "The stone bell tower and nave of San Francesco from the south-west"},
-        {"view": "hero", "alt": "The altar on a May afternoon, with the shadow of a candlestick across the marble tabernacle and its gilt door", "caption": "A candlestick casts a narrow shadow across the marble beside the gilt door of the tabernacle."},
+        {"view": "hero", "alt": "The altar on a May afternoon, with the shadow of a candlestick across the marble tabernacle and its gilt door", "caption": "On the little door behind the altar, a chalice and a host. We took the design from the drawing and chose the gilt finish."},
         {"view": "front", "alt": "The front of the church, with three bells over the door"},
-        {"view": "house", "alt": "The church with the priest’s house beside it"},
-        {"view": "nave", "alt": "The plain plastered nave, looking to the altar"},
+        {"view": "house", "alt": "The church with the priest’s house beside it", "caption": "The priest’s house turns away from the church to follow the line of the street."},
+        {"view": "nave", "alt": "The plain plastered nave, looking to the altar", "caption": "The light comes through two tall slits on either side of the altar. We chose the glass and the benches."},
         {"view": "altar", "alt": "The altar and communion rail"},
-        {"view": "bells", "alt": "The three bells in the open tower"},
-        {"view": "entrance", "alt": "The nave seen from the altar, looking back to the door"},
-        {"view": "apse", "alt": "The rounded apse from behind"},
+        {"view": "bells", "alt": "The three bells in the open tower", "caption": "Three bells in the Italian church. In the photograph from 2010 there’s a whole row where the lowest one hung."},
+        {"view": "entrance", "alt": "The nave seen from the altar, looking back to the door", "caption": "By the time you reach the top step you’re standing inside the tower."},
+        {"view": "apse", "alt": "The rounded apse from behind", "caption": "One narrow window lights the rounded end of the church on this side."},
         {"view": "canonica", "alt": "The door of the priest’s house"},
         {"view": "rail", "alt": "The marble communion rail"}
       ],
       "tale": {
-        "title": "A roof open to the sky",
-        "text": "An Italian bulletin reported a hit in October 1940. The church suffered further damage during the German air raids of 1943. In photographs from 1950 the roof is open and timber scaffolding stands inside the nave. Repairs followed in 1951. Today this is the Orthodox church of Agios Nikolaos."
+        "title": "The view from the scaffold",
+        "text": "The church was hit in 1940 and again in 1943. In a photograph taken in 1950 two priests stand among the boys and men in the nave. There’s timber all over the floor and daylight coming in through the roof. High on the left, almost out of sight, a man is at work on the scaffold."
       },
       "walk": "Look up the bell tower from the steps, then walk the length of the nave.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=19#model"}
@@ -314,29 +326,36 @@
       "en": "Customs house",
       "architect": "Rodolfo Petracco",
       "dates": "Drawn in February 1933, ready to open by late November",
-      "today": "The former customs house now accommodates the Leros Garrison Officers’ Club.",
+      "today": "The Leros Garrison Officers’ Club occupies the old customs house. The club’s history remembers another tenant after the war, the island’s police station.",
+      "enter": "Look for the corner from the quay. The club describes facilities for members and guests. We haven’t established public visiting hours. Checked 31 December 2026.",
+      "tale": {
+        "title": "A change of mind",
+        "text": "The draughtsman put shutters on the windows. In a photograph of the finished building there’s bare brick between them and no shutters to close. For the film we followed the photograph."
+      },
       "text": [
-        "Petracco put the front door at the point where two streets meet. On his elevation, three walls sit side by side on a single line. Fold the drawing at either side of the door and the entrance turns to face the corner.",
-        "On the water side a platform took goods from the quay. Two tile panels on the avenue side named the customs service and the financial guard. On the far side of the island you can still find a customs house at the older port of Agia Marina."
+        "There’s a trick to reading the drawing of the customs house. Put a finger either side of the front door and fold back the paper. You’ve just turned the corner from the quay into the avenue.",
+        "Rodolfo Petracco drew the three walls in a single straight line. He gave the corner a terrace, two short columns and a little roof of red tiles. Down on the quay he put a loading platform.",
+        "Follow a crate indoors and round the back. Here the windows shrink to a handful of small openings high up in the wall. All the stores needed from the street was a little air."
       ],
-      "rests": "The 1933 elevation gives the openings. The drawings show the tile panels. We cannot place each one above a particular door.",
+      "rests": "The drawing of 1933 gives us the doors and windows. A photograph preserves the painted tiles with the arms of the House of Savoy. Where the panels hung is uncertain. We chose the colours of the woodwork and the arrangement of the rooms.",
       "sources": [
-        {"text": "Martinoli and Perotti 1999, p. 253", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=279"}
+        {"text": "Martinoli and Perotti 1999, p. 253", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=279"},
+        {"text": "Leros Garrison Officers’ Club, history of the building (in Greek)", "url": "https://leth-leros.gr/"}
       ],
       "pair": {"caption": "On the 1933 sheet the architect lines up three adjoining walls. The model shows how the entrance turns between them.", "credit": "Drawing reproduced in Martinoli and Perotti 1999, p. 253"},
       "map": {"x": 825, "y": 418, "pin": [-24, 48], "pinSmall": [4, 36]},
       "stills": [
         {"view": "front", "alt": "The cut-off corner and the main door, head on"},
-        {"view": "arms", "alt": "The maiolica panel with the Savoy arms", "caption": "The arms of the House of Savoy in painted maiolica. We have placed the panel over the entrance."},
+        {"view": "arms", "alt": "The maiolica panel with the Savoy arms", "caption": "The shield of Savoy, painted on tiles. Our version leaves out the Fascist emblems."},
         {"view": "sea", "alt": "The side facing the sea, with the loading platform"},
         {"view": "avenue", "alt": "The brick and white side along the avenue"},
-        {"view": "canopy", "alt": "The tiled canopy over the first-floor terrace"},
+        {"view": "canopy", "alt": "The tiled canopy over the first-floor terrace", "caption": "Two short columns take the weight of the tiled roof over the terrace."},
         {"view": "entrance", "alt": "The entrance vestibule, with a bench and a chequered floor"},
-        {"view": "landing", "alt": "The first-floor room that opens on the terrace"},
+        {"view": "landing", "alt": "The first-floor room that opens on the terrace", "caption": "The model takes you through the open doors to the terrace. We chose the chequered floor."},
         {"view": "hall", "alt": "The stair and the scales in the hall"},
-        {"view": "dock", "alt": "Barrels and crates on the loading platform"},
-        {"view": "brick", "alt": "A green window frame set in brick"},
-        {"view": "rear", "alt": "The back of the customs house, with two ship’s boats"},
+        {"view": "dock", "alt": "Barrels and crates on the loading platform", "caption": "The loading platform faces the water. The crates and barrels are ours."},
+        {"view": "brick", "alt": "A green window frame set in brick", "caption": "Look between the frames. The brickwork is visible in an early photograph."},
+        {"view": "rear", "alt": "The back of the customs house, with two ship’s boats", "caption": "High windows let air into the stores."},
         {"view": "air", "alt": "The customs house from above"}
       ],
       "walk": "Round the brick corner from the tile panel to the loading platform.",
@@ -390,11 +409,11 @@
       "today": "The navy’s hospital was rebuilt after the war. By 1999 the building and its chapel were part of the psychiatric hospital at Gonia. The chapel had been adapted for Orthodox worship. The tall windows over the entrance still look out into the trees.",
       "enter": "Public access is unknown. The hospital history describes the building and gives no arrangements for visitors. Checked 31 December 2026.",
       "text": [
-        "There’s a wooden bench in the entrance hall. Sit down for a minute. A dark line runs across the floor at your feet, turns in on itself, comes out and does it all over again. A Greek key, all the way across the terrazzo.",
-        "By the time the sun reaches the benches it’s come the whole width of the hall. Follow the handrail up to the landing and you can see why. Almost the whole wall is glass. Behind the entrance the four wings of the hospital enclose a garden.",
-        "The Italian navy built its new infirmary up the hill from the parade ground at Gonia. In the first six months of 1936 civilians made 1,161 visits to the navy’s doctors. We don’t know how many of them came up these steps. The old infirmary may still have been seeing patients."
+        "Someone has gone to the trouble of edging the beds of agaves with little white stones. You can follow the line of them across the garden in a photograph of the Italian naval infirmary at Gonia, taken in 1936.",
+        "There are two people standing together at the top of the steps on the left. Above their heads almost the whole wall is glass. You can pick out that bank of windows again in a photograph taken nearly ninety years later. Cars now stand where the garden was.",
+        "In the first six months of 1936 civilians made 1,161 visits to the navy’s doctors. We don’t know how many came up the hill from the parade ground to this building. The old infirmary may still have been seeing patients."
       ],
-      "rests": "The entrance and the little agaves in the garden appear in a photograph dated 1936. A plan of the naval base and photographs taken after the war give us the four sides of the court. We’ve furnished the waiting hall for the film. The bench and the pattern in the floor are our choices.",
+      "rests": "Two views of the entrance, dated 1936 and 2024, show what changed. In a close photograph of a passage floor, a Greek key runs across the threshold, one turn to a tile. The photograph belongs to a group associated with the health centre. It gives us the pattern. We chose the stair hall as its setting and put in the benches.",
       "sources": [
         {"text": "The Leros Way, “Leros Then & Now”, card 49, the entrance in 1936 and 2024", "url": "https://the-leros-way.com/wp-content/uploads/2024/10/49.webp"},
         {"text": "Municipality of Leros, on the builder, Impresa Urban, and the civilian visits", "url": "https://lerosisland.gr/en/listings/κτήριο-ναυτικού-νοσοκομείου/"},
@@ -405,12 +424,13 @@
         {"text": "The Leros Way, Leros’ underground hospital", "url": "https://the-leros-way.com/about_leros/leros-underground-hospital-a-wartime-secret-yet-to-be-fully-revealed-2/"},
         {"text": "AIAL, Il cimitero di Portolago", "url": "https://www.aial.gr/il-cimitero-di-portolago/"},
         {"text": "AIAL, L’edilizia militare a Leros (2022)", "url": "https://www.aial.gr/ledilizia-militare-a-leros/"},
-        {"text": "The wartime hospital and shelter", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/19-damage.md"}
+        {"text": "The wartime hospital and shelter", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/19-damage.md"},
+        {"text": "The passage floor and where we put it in the film", "url": "https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/film/site/review/inferred.md#infermeria-autonoma-r-marina"}
       ],
       "map": {"x": 175, "y": 203, "pin": [46, -34], "pinSmall": [22, -18]},
       "stills": [
         {"view": "front", "alt": "The front of 1936, with its garden of agaves and young trees", "caption": "The trees are still small enough to see the length of the building from the garden."},
-        {"view": "hero", "alt": "Sunlight crosses the Greek key border of the waiting hall floor between wooden benches", "caption": "A wheel at the edge of the picture, a bench against the wall and a strip of sun right across the terrazzo."},
+        {"view": "hero", "alt": "Sunlight crosses the Greek key border of the waiting hall floor between wooden benches", "caption": "The long benches and the strip of light are ours. A photograph gives us the black and cream pattern in the floor."},
         {"view": "card", "alt": "The front seen from where the photographer stood in 1936", "caption": "Look for the rows of little white stones round the beds of agaves in the 1936 photograph."},
         {"view": "court", "alt": "Flowerbeds edged with low hedges in the enclosed court", "caption": "A path runs round the flowerbeds. Behind them the middle bay comes forward into the garden."},
         {"view": "door", "alt": "The steps and the green door under the shield with its cross", "caption": "One white globe above the green doors. Higher up, a white cross on a red shield."},
@@ -420,7 +440,7 @@
         {"view": "hall", "alt": "The stair hall behind the right-hand porch, looking back to the doors", "caption": "The two flights of stairs meet above the doors. From the benches you can see out into the garden."},
         {"view": "west", "alt": "The stepped blocks of the west side", "caption": "Follow the line of the shutters until it breaks at the tall window of the stair."},
         {"view": "corner", "alt": "A glazed corner over a doorway on the west side", "caption": "At the corner the glass comes out over the door, giving it a little shelter."},
-        {"view": "floor", "alt": "A key pattern in the terrazzo floor", "caption": "The border turns back on itself again and again. Follow a single line past the end of the bench."},
+        {"view": "floor", "alt": "A key pattern in the terrazzo floor", "caption": "One turn of the Greek key to each tile. In the film the border runs across the foot of the stairs."},
         {"view": "window", "alt": "A tall window with a low rail", "caption": "Open the shutters and there’s just a thin rail between the window and the garden."},
         {"view": "rail", "alt": "Four thin bars of a balcony rail", "caption": "Four bars across the window. The uprights are almost lost against the frames behind them."},
         {"view": "bay", "alt": "Windows and narrow rails on the projecting bay facing the hospital garden", "caption": "The tall windows turn the two corners of the bay. Both look down on the flowerbeds."}

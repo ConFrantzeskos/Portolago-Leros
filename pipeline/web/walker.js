@@ -123,6 +123,8 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     flying = !flying; fall = 0; label();
     if (!flying) { const f = below(feet.x, feet.y + 1.5, feet.z, near(1e5)); if (f !== null && f >= water) feet.y = f; else flying = true; label(); }
     else feet.y += 0.6;
+    // Leave flight momentum behind when the ground takes our weight.
+    if (!flying) speed.set(0, 0, 0);
     pose(); onChange();
   }
   flyKey.addEventListener('click', () => { toggle(); canvas.focus({preventScroll: true}); });
