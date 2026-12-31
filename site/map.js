@@ -92,6 +92,11 @@
   document.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => model && moves[b.dataset.move]()));
   $('lost').addEventListener('change', e => model && model.lost(e.target.checked));
   $('stage').addEventListener('lostchange', e => { $('lost').checked = e.detail; });
+  // On foot: from the bar, from a building's card, or by an address such as #walk-market
+  const FROM = { hotel: [2695.8, 3924.2, 2715.1, 3906.6], cinema: [2751.2, 3945.1, 2768.9, 3927.2] };
+  function walk(k) { return load().then(() => { if (model) { model.walk(k || (at.open ? (place[at.open] ? place[at.open].model[0] : at.open) : null), false, FROM[at.open]); box.scrollIntoView({ block: 'nearest' }); } }); }
+  $('model-walk').addEventListener('click', () => walk());
+  $('stage').addEventListener('walkchange', e => { bar.hidden = e.detail; });
   const full = $('model-full'), box = $('model'); full.hidden = !box.requestFullscreen;
   full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen());
 
@@ -173,6 +178,7 @@
     row('What is left', M.state[p.state]); row('Today', p.today); if (f.children.length) s.append(f);
     const go2 = el('p', { class: 'go' }); go2.append(el('a', { href: p.url, class: 'main' }, 'Open the building'));
     if (at.mode === 'flat' && p.model.length) go2.append(button('See it in 3D', () => go({ mode: '3d' })));
+    if (at.mode === '3d' && p.model.length) go2.append(button('Walk here', () => walk(p.model[0])));
     if (at.mode === '3d' && !(p.state === 'never')) go2.append(button('See it on the flat map', () => go({ mode: 'flat', scope: p.where === 'Lakki' ? 'lakki' : 'leros' })));
     s.append(go2);
   }
@@ -195,7 +201,7 @@
     if (at.mode === '3d') load().then(() => {
       if (!model) return;
       if (at.open) { const k = ref || (p ? p.model[0] : at.open); if (k) model.show(k); document.querySelectorAll('.model-labels button').forEach(b => { if (!b.classList.contains('active')) b.blur(); }); }
-      else if (to.mode || to.scope) model.view(at.scope === 'leros' ? 'leros' : 'lakki');
+      else if (to.mode || to.scope) model.view(at.scope === 'leros' ? 'leros' : 'centre');
       if (!at.open) draw();
     });
     if (started && was !== at.open) { const f = at.open ? $('leaf').querySelector('button') : $('leaf').querySelector(`[data-key="${was}"]`); f?.focus({ preventScroll: true }); if (at.open && innerWidth <= 900) { const l = $('leaf'); l.style.scrollMarginTop = document.querySelector('.atlas-stage').offsetHeight - 4 + 'px'; l.scrollIntoView({ block: 'start', behavior: 'smooth' }); }; }
@@ -207,6 +213,7 @@
   let started = false;
   function read() {
     let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken address opens the first view */ }
+    const w = h.match(/^walk-(.+)$/); if (w) { go({ mode: '3d', scope: 'lakki', open: owner[w[1]] || w[1], group: null }); return walk(/^[A-Z\d]/.test(w[1]) ? w[1] : undefined); }
     const m = h.match(/^(3d|leros)(?:-(.+))?$/);
     if (m) return go({ mode: m[1] === '3d' ? '3d' : 'flat', scope: m[1] === 'leros' || isle.some(p => p.key === m[2]) ? 'leros' : 'lakki', open: m[2] ? owner[m[2]] || m[2] : null, group: null }, /^[A-Z\d]/.test(m[2] || '') ? m[2] : undefined);
     const key = M.places.map(p => p.key).filter(k => h.endsWith('-' + k)).sort((a, b) => b.length - a.length)[0] || null;

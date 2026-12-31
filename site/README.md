@@ -35,6 +35,8 @@ Settled on 31 December from three cold readings: an architect's, a historian's a
 | The town plan | The 1933 plan, the 1934 plan and what was built | |
 | The architects | Petracco, Bernabiti, Di Fausto: a short life each and their work on Leros in order | |
 | Map | One map. Lakki or the whole island, flat or in 3D, 1912 to today. A place opens a small card that leads to its page | the town by year, the 3D island, the map of thirteen places |
+| On foot in the model | `map.html#walk-market`, from the map, a card or a building's page. W A S D or arrows, mouse, Shift to hurry, F to fly; a stick under the thumb on a phone. Walls stop you. Code: `pipeline/web/walker.js` | |
+| 2038 | The town a hundred years after it opened: one seat in the market four times, then a use for each place, what it rests on and what it costs. Data in `2038.json`, brief in `2038.md` | |
 | Visit | A walk through Lakki in nine stops, what stands and what you can enter, the rest of the island, getting there | new |
 | Films | The market film. The others say "coming soon" | |
 | Archive | Photographs, drawings, books, research files. Choose by building and kind. A sheet opens at full size and can be moved about | how it's made |

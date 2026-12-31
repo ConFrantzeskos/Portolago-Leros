@@ -290,7 +290,7 @@ class Site:
             main = main.replace(f'<a data-plate href="{file}', f'<a data-plate class="turns" href="{file}', 1)
         heading = main.index("</div>", main.index('id="pc-buildings"'))
         main = main[:heading] + f'<div class="switch" role="group" aria-label="{W["switch"]["label"]}" data-new><button type="button" aria-pressed="true" data-when="now">{W["switch"]["now"]}</button><button type="button" aria-pressed="false" data-when="then">{W["switch"]["then"]}</button><a href="buildings.html">{W["switch"]["all"]}</a></div>' + main[heading:]
-        main = main.replace('<section class="pc-future"', self.front_story() + self.front_films() + '<section class="pc-future"', 1)
+        main = main.replace('<section class="pc-future"', self.front_story() + self.front_films() + self.front_vision() + '<section class="pc-future"', 1)
         body = self.head("Portolago, Leros | Inside the market at Lakki", W["about"]["front"], over=True, css=("live/mercato-essay.css", "live/collection.css"), cls="front")
         body += f'<div id="collection" tabindex="-1"><div class="pc-cover">{cover}{display}{main.replace(chr(60) + "div role=" + chr(34) + "main" + chr(34), chr(60) + "div id=" + chr(34) + "content" + chr(34) + " role=" + chr(34) + "main" + chr(34), 1)}</div>'
         body = self.localise(body)
@@ -303,6 +303,10 @@ class Site:
     def front_films(self):
         cards = "".join(self.film_card(f) for f in W["films"][1:4])
         return f'<section class="new dark" data-new><div class="pc-wide pc-chapter"><h2>{W["front"]["films"]}</h2><div class="three">{cards}</div></div></section>'
+
+    def front_vision(self):
+        a = self.put(REVIEW / "films/board/august/nine.jpg", "board", "august-nine.jpg")
+        return f'<section class="new ahead" data-new><a href="2038.html">{self.img(a, "The court of the market on a summer evening to come")}<span>2038</span></a></section>'
 
     def localise(self, text):
         """Point the live page's own files at the copies in live/."""
@@ -414,7 +418,7 @@ class Site:
         if s["state"] != "never":
             out += f'<a href="{up}map.html#{"leros" if key in ISLAND else "21-April-1938"}-{key}">{W["ways"]["map"]}</a>'
         if s["model"]:
-            out += f'<a href="{up}map.html#3d-{key}">{W["ways"]["model"]}</a>'
+            out += f'<a href="{up}map.html#3d-{key}">{W["ways"]["model"]}</a><a href="{up}map.html#walk-{key}">{W["ways"]["walk"]}</a>'
         return f'<p class="go">{out}</p>' if out else ""
 
     def near(self, key, up):
@@ -842,6 +846,48 @@ class Site:
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section></main>"""
         self.save("films.html", body + self.foot())
 
+    def vision(self):
+        """2038: one spot four times, then the places. Uses are proposals and the page says so."""
+        v = json.loads((HERE / "2038.json").read_text(encoding="utf-8"))
+        w = W["vision"]
+
+        def pic(kind, f):
+            if kind == "today":
+                return self.photo(f)
+            f = Path(f)
+            return self.put(REVIEW / f, "board", "-".join(f.parts[-2:]))
+        seat, tabs, shows = v["seat"], "", ""
+        for i, f in enumerate(seat["faces"]):
+            on = i == len(seat["faces"]) - 1
+            a = pic(f["kind"], f["picture"])
+            mark = {"model": W["mark"]["model"].replace("1938", "1939"), "today": w["photo"], "dream": W["mark"]["dream"]}[f["kind"]]
+            tabs += f'<button type="button" aria-pressed="{"true" if on else "false"}" data-seat="{i}">{f["year"]}</button>'
+            shows += f'<button type="button" class="big{" on" if on else ""}" data-big="{a}" data-mark="{mark}" aria-label="Enlarge: {E(f["alt"], True)}"{"" if on else " tabindex=-1"}>{self.img(a, f["alt"], eager=True)}</button>'
+        rows = ""
+        for p in v["places"]:
+            k = p["key"]
+            place = PLACES.get(k) or ISLAND[k]
+            pics, pair = "", ""
+            if p.get("dream"):
+                pics = self.figure("dream", pic("dream", p["dream"]), p["alt"], "", cls="full")
+            if p.get("then"):
+                name = self.render(p["then"])
+                alt = next((x[2] for x in self.views(k) if x[0] == p["then"]), None) or W["views"].get(p["then"], place["it"]) if k in PLACES else p["alt"]
+                pair += self.figure("model", name, alt, "", mark=W["mark"]["plain"] if k not in PLACES else None)
+            if p.get("now"):
+                year = next((i.get("year") for i in self.gallery() if i["src"].startswith(p["now"])), None)
+                pair += self.figure("today", self.photo(p["now"]), f'{place["en"]}, a photograph', f'{w["photo"]}, {year}' if year else w["photo"])
+            pics += pair if pair.count("<figure") > 1 else pair.replace('class="model ', 'class="model full ')
+            if not p.get("dream"):
+                pics += f'<p class="waits">{w["waits"]}</p>'
+            facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in ((w["use"], E(p["use"])), (w["from"], E(p["from"])), (w["sum"], E(p["sum"]) or w["nosum"])))
+            rows += f'<section class="seen{" done" if p.get("done") else ""}" id="{k}"><div class="seen-pics">{pics}</div><div class="seen-words"><h2><a href="buildings/{k}.html" lang="it">{E(place["it"])}</a></h2><p class="en">{E(place["en"])}</p><dl>{facts}</dl></div></section>'
+        body = self.head("2038 · Portolago", w["about"], here="2038.html", cls="future")
+        body += f"""<main id="content" class="sheet dark vision"><section class="seat"><div class="seat-frame">{shows}</div>
+<div class="seat-bar"><h1>2038</h1><div class="switch" role="group" aria-label="{w["years"]}">{tabs}</div><p><span class="mark"></span> {E(seat["caption"])}</p></div></section>
+<p class="flag">{w["flag"]}</p>{rows}</main>"""
+        self.save("2038.html", body + self.foot())
+
     # Map, island, archive, books, making
 
     def map(self):
@@ -883,7 +929,7 @@ class Site:
 <svg id="town-map" viewBox="85 20 900 650" preserveAspectRatio="xMidYMin meet" role="group" aria-label="Map of the north shore of Lakki Bay"></svg>
 <div class="zoom" id="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button></div>
 <div id="isle-box" hidden>{isle}</div>
-<div id="model" hidden><div id="stage"></div><p id="model-wait"></p><div id="model-bar" hidden><button type="button" data-move="left" aria-label="Turn left">↺</button><button type="button" data-move="right" aria-label="Turn right">↻</button><button type="button" data-move="in" aria-label="Zoom in">+</button><button type="button" data-move="out" aria-label="Zoom out">−</button><button type="button" id="model-full" aria-label="Full screen">⛶</button></div></div>
+<div id="model" hidden><div id="stage"></div><p id="model-wait"></p><div id="model-bar" hidden><button type="button" id="model-walk">Walk here</button><button type="button" data-move="left" aria-label="Turn left">↺</button><button type="button" data-move="right" aria-label="Turn right">↻</button><button type="button" data-move="in" aria-label="Zoom in">+</button><button type="button" data-move="out" aria-label="Zoom out">−</button><button type="button" id="model-full" aria-label="Full screen">⛶</button></div></div>
 <div class="legend" id="key-town"><span><i class="k-new"></i>New since the date before</span><span><i></i>Already standing</span><span><i class="k-open"></i>Standing, its year uncertain</span><span><i class="k-rising"></i>Being built</span><span><i class="k-gone"></i>Lost</span><span><i class="k-under"></i>Underground</span><label><input type="checkbox" id="now"> Today’s streets and houses</label></div>
 <div class="legend" id="key-isle" hidden><span><b>▲</b> {L["guns"]}</span></div>
 <div class="legend" id="key-model" hidden><label><input type="checkbox" id="lost"> {L["lost"]}</label><span>{L["when"]}</span></div>
@@ -895,7 +941,8 @@ class Site:
         """The photographs and plates of the live page's own gallery."""
         t = (self.live / "collection-catalogue.js").read_text(encoding="utf-8")
         items = json.loads(t[t.index("{"):t.rindex("}") + 1])["items"]
-        return [i for i in items if i.get("src")]
+        ours = json.loads((HERE / "today.json").read_text(encoding="utf-8")) if (HERE / "today.json").exists() else {}
+        return [{**i, **ours.get(re.sub(r"\?.*", "", i["src"]), {})} for i in items if i.get("src")]
 
     def now(self, key):
         """Today's photographs of one building, by the words in the live page's own catalogue."""
@@ -989,6 +1036,7 @@ class Site:
         self.visit()
         self.battle()
         self.films()
+        self.vision()
         self.map()
         self.archive_page()
         self.books()

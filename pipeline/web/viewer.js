@@ -1,12 +1,13 @@
 // Interactive view of the island model. Y is up, X runs east and Z south, in metres.
 // island.js imports the bundled copy of this file when a visitor opens the model.
 import {
-  BufferAttribute, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshLambertMaterial,
+  Box3, BufferAttribute, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshLambertMaterial,
   NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {walker} from './walker.js';
 
 const SKY = 0xcfdfe0;
 const CELL = 15;
@@ -61,7 +62,7 @@ async function download(url, report) {
   return data.buffer;
 }
 
-export async function open({stage, places, onPick, onProgress, base = ''}) {
+export async function open({stage, places, onPick, onProgress, base = '', words}) {
   const sizes = new Map();
   const load = name => download(base + name, n => {
     sizes.set(name, n);
@@ -182,7 +183,7 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
       point.copy(at).project(camera);
       const x = (point.x + 1) * w / 2, y = (1 - point.y) * h / 2;
       const active = p.key === current;
-      const show = (!model || model.node.visible) && point.z < 1 && x > 14 && x < w - 14 && y > 14 && y < h - 8 &&
+      const show = (!model || model.node.visible) && point.z < 1 && (!walk.on || d < 260) && x > 14 && x < w - 14 && y > 14 && y < h - 8 &&
         (active || d < 2600) && taken.every(t => Math.abs(t[0] - x) > 36 || Math.abs(t[1] - y) > 28);
       tag.hidden = !show;
       if (!show) continue;
@@ -192,7 +193,8 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
     }
   }
   function castShadows(force) {
-    const t = controls.target, r = Math.min(1300, Math.max(45, camera.position.distanceTo(t) * 0.75));
+    const t = walk.on ? camera.position : controls.target;
+    const r = walk.on ? Math.min(900, Math.max(80, (t.y - height(t.x, t.z)) * 2)) : Math.min(1300, Math.max(45, camera.position.distanceTo(t) * 0.75));
     const moved = Math.hypot(t.x - shadow.x, t.z - shadow.z);
     if (!force && moved < shadow.r * 0.3 && r / shadow.r < 1.4 && shadow.r / r < 1.7) return;
     shadow = {x: t.x, z: t.z, r};
@@ -207,6 +209,14 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
   function render(time) {
     queued = false;
     let moving = false;
+    if (walk.on) {
+      moving = walk.step(time);
+      castShadows(false);
+      renderer.render(scene, camera);
+      placeLabels(stage.clientWidth, stage.clientHeight);
+      if (moving) invalidate();
+      return;
+    }
     if (flight) {
       flight.start ??= time;
       const t = Math.min(1, (time - flight.start) / flight.duration), s = t * t * (3 - 2 * t);
@@ -236,10 +246,37 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
     if (!queued) { queued = true; requestAnimationFrame(render); }
   }
   let free = false;
+  const solids = [ground.scene, ...[...models.values()].map(m => m.node)].flatMap(meshes);
+  const walk = walker({camera, canvas, stage, solids: () => solids, earth: () => solids.filter(m => m.material === land || m.material === road), water: 0.05, words, onChange: invalidate, onLeave() {
+    controls.enabled = true;
+    const ahead = new Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+    controls.target.copy(camera.position).addScaledVector(ahead.setY(Math.min(ahead.y, -0.25)).normalize(), 60);
+    camera.position.y += 25;
+    stage.dispatchEvent(new CustomEvent('walkchange', {detail: false}));
+  }});
+  // Stand before the chosen building, on the side from which its first view looks.
+  // `from` is [x, z, look x, look z] for a building that shares its model with a neighbour.
+  function step(key, fly, from) {
+    const p = places.find(item => item.key === key), model = p && models.get(key), v = p ? viewOf(p) : {eye: camera.position.toArray(), target: controls.target.toArray()};
+    let look = v.target, away = 0;
+    if (model) {
+      const box = new Box3().setFromObject(model.node), size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
+      look = [mid.x, height(mid.x, mid.z) + Math.min(6, size.y * 0.45), mid.z];
+      away = Math.hypot(size.x, size.z) / 2 + Math.max(7, Math.min(24, size.y * 1.4));
+    } else if (!p) look = [v.target[0], v.target[1], v.target[2]];
+    let at = v.eye;
+    if (from) { at = [from[0], height(from[0], from[1]) + 3, from[1]]; look = [from[2], height(from[2], from[3]) + 5, from[3]]; away = 0; }
+    flight = null; controls.enabled = false;
+    const done = walk.enter({at, look, away: from ? 0 : away || 30, fly});
+    stage.dispatchEvent(new CustomEvent('walkchange', {detail: true}));
+    castShadows(true);
+    return done;
+  }
   controls.addEventListener('start', () => { flight = null; free = true; });
   controls.addEventListener('change', invalidate);
 
   function fly(view, instant) {
+    walk.leave();
     const eye = new Vector3(...view.eye), target = new Vector3(...view.target);
     // Portrait screens need a little more distance to hold the same width.
     const wide = Math.max(1, 1.45 / Math.max(camera.aspect, 0.4));
@@ -283,7 +320,7 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
   let down;
   canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, e.timeStamp]; });
   canvas.addEventListener('pointerup', e => {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || e.timeStamp - down[2] > 600) return;
+    if (walk.on || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || e.timeStamp - down[2] > 600) return;
     const box = canvas.getBoundingClientRect();
     mouse.set((e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2);
     ray.setFromCamera(mouse, camera);
@@ -304,6 +341,7 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
     invalidate();
   }
   canvas.addEventListener('keydown', e => {
+    if (walk.on) return;
     const action = {'+': () => zoom(0.8), '=': () => zoom(0.8), '-': () => zoom(1.25), ',': () => orbit(-0.2), '.': () => orbit(0.2)}[e.key];
     if (action) { e.preventDefault(); action(); }
   });
@@ -314,9 +352,10 @@ export async function open({stage, places, onPick, onProgress, base = ''}) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    if (walk.on) walk.wide(); else camera.updateProjectionMatrix();
     invalidate();
   }
   new ResizeObserver(resize).observe(stage);
   resize();
-  return {show, lost, orbit, zoom, view: key => fly(views[key]), info: () => ({...renderer.info.render, eye: camera.position.toArray(), target: controls.target.toArray(), models: models.size})};
+  return {show, lost, orbit, zoom, walk: step, walker: walk, view: key => fly(views[key]), info: () => ({...renderer.info.render, eye: camera.position.toArray(), target: controls.target.toArray(), models: models.size})};
 }
