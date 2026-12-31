@@ -54,6 +54,7 @@ split = source.index('<div id="market-edition"')
 front = source[source.index('<div class="pc-display">'):source.index('<div class="pc-footer')]
 essay = source[source.index('<section id="film"'):source.index('<script src=', split)]
 essay = re.sub(r"<header>.*?</header>", " ", essay, count=1, flags=re.S)
+essay = re.sub(r"<footer>.*?</footer>|<a class=\"lab-back\".*?</a>", " ", essay, flags=re.S)
 for name, want in (("index.html", front), ("market.html", essay)):
     have = words(pages[name])
     at = 0
