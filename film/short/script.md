@@ -94,7 +94,7 @@ Facts: F112
 Straight down on the market in the morning, the shadows longer than the walls are high.  
 Hour: 7:42. Lens: 35 mm.
   
-Caption, 1:10 to 1:18: *Two architects, Rodolfo Petracco and Armando Bernabiti, designed most of the town. Its first buildings opened in November 1933.*  
+Caption, 1:10 to 1:18: *Rodolfo Petracco and Armando Bernabiti designed most of the town. Its first two buildings were ready to open by late November 1933.*\
 Facts: F14 F77
 
 ### 08 · 1:19 · 10 s
@@ -118,7 +118,7 @@ Facts: F28 F58
 Via Querini Stampalia, along the curved shopfronts.  
 Hour: 10:06. Lens: 30 mm.
   
-Caption, 1:37 to 1:45: *This was the main shopping street. Greeks owned all of its seven buildings except one, which housed the Fascist club.*  
+Caption, 1:37 to 1:45: *Greeks owned six of the seven buildings along the seafront. The Fascist club occupied the corner on Viale Impero.*\
 Facts: F21
 
 ### 11 · 1:49 · 6 s
