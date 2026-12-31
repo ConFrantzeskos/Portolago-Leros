@@ -4,7 +4,7 @@ python bake.py <building.blend> <out.glb> --at 2732 -3843.2 --near 19 --fine 0.5
 
 Takes the finished building from a file, thins what is too rich for a telephone and cuts large faces into smaller ones. Then it sets a small white card every
 hand's breadth in front of every surface and lets Cycles work out what light falls on each from the sky and from sunlit walls. The sun itself is left out:
-the page draws it live, so its shadows stay sharp (pipeline/web/inside.js). The file holds, for every corner, place, direction, paint and soft light.
+the page draws it live, so its shadows stay sharp (pipeline/web/inside.js). The file holds, for every corner, place, direction, paint and the soft light on either face.
 x east, y up, z south, in metres from `--at`, so that pipeline/web/walker.js can walk it. Shape and place are the building's own: only leaves are thinned,
 and only the mesh is cut, never moved.
 Paint is stored as its square root, light as the square root of a quarter of it, so that eight bits hold shade and brightness. The page turns them back.
@@ -84,9 +84,9 @@ def corners(me, m):
     return at[t].reshape(-1, 3, 3), look
 
 
-paints, soup, looks, rows = [], [], [], []
+paints, soup, looks, rows, frames = [], [], [], [], {}
 for name, me, m in parts:
-    low = name.lower(); leafy = any(w in low for w in LEAFY); sheet = False
+    low = name.lower(); leafy = any(w in low for w in LEAFY)
     share = next((float(t.rsplit("=", 1)[1]) for t in a.thin if re.search(t.rsplit("=", 1)[0], name)), a.leaves)
     if (leafy or share != a.leaves) and sum(len(f.vertices) - 2 for f in me.polygons) > 4000:
         ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob)
@@ -94,7 +94,7 @@ for name, me, m in parts:
         me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         bpy.data.objects.remove(ob)
     else:                                                                # every solid shows its outer face
-        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); sheet = any(e.is_boundary for e in bm.edges)
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         bm.to_mesh(me); bm.free()
     v, k = corners(me, m)
     if m.determinant() < 0: v = v[:, ::-1]
@@ -108,16 +108,17 @@ for name, me, m in parts:
     for i, mat in enumerate(me.materials or [None]):
         if mat not in paints: paints.append(mat)
         base[i] = paints.index(mat)
+        if mat: frames.setdefault(mat, []).append((len(v), m.copy()))
     look = np.array([base.get(i, base[0]) for i in range(max(base) + 1)])[np.clip(k, 0, max(base))]
-    soup.append(v); looks.append(look + 1000 * sheet)          # an open sheet, such as a street, has no outer face; rows.append((len(v), name))
-v, look = np.concatenate(soup), np.concatenate(looks); sheet, look = look >= 1000, look % 1000
+    soup.append(v); looks.append(look); rows.append((len(v), name))
+v, look = np.concatenate(soup), np.concatenate(looks)
 say(len(v), "triangles"); [print("   ", *r) for r in sorted(rows, reverse=True)[:12]]
 # Corners at one place that face much the same way share their light. A crisp edge keeps its own on each side.
 face = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); face /= np.linalg.norm(face, axis=1)[:, None] + 1e-12
 key = np.concatenate([np.round(v.reshape(-1, 3) / 0.001).astype(np.int64), np.round(np.repeat(face, 3, 0) * 3).astype(np.int64), np.repeat(look, 3)[:, None]], 1)
 _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
 at, back = v.reshape(-1, 3)[first], back.reshape(-1, 3)
-good = (back[:, 0] != back[:, 1]) & (back[:, 1] != back[:, 2]) & (back[:, 0] != back[:, 2]); back, look, sheet = back[good], look[good], sheet[good]
+good = (back[:, 0] != back[:, 1]) & (back[:, 1] != back[:, 2]) & (back[:, 0] != back[:, 2]); back, look = back[good], look[good]
 me = bpy.data.meshes.new("walk"); me.vertices.add(len(at)); me.vertices.foreach_set("co", at.astype(np.float32).ravel())
 me.loops.add(len(back) * 3); me.loops.foreach_set("vertex_index", back.astype(np.int32).ravel())
 me.polygons.add(len(back)); me.polygons.foreach_set("loop_start", np.arange(0, len(back) * 3, 3, dtype=np.int32)); me.update(calc_edges=True)
@@ -191,15 +192,30 @@ def plain(mats):
     return undo
 
 
+# Paint that is laid out in a part's own metres, such as courses and bands, keeps that part's frame though all parts are now one.
+held, done = [], set()
+for mat, use in frames.items():
+    m = max(use, key=lambda x: x[0])[1]; hook = next((h for h, n in held if n == m), None)
+    if hook is None: hook = bpy.data.objects.new("frame", None); scene.collection.objects.link(hook); hook.matrix_world = m; held.append((hook, m))
+    trees = [mat.node_tree] if mat.node_tree else []
+    while trees:
+        t = trees.pop()
+        for q in t.nodes:
+            if q.type == "TEX_COORD" and not q.object: q.object = hook
+            if q.type == "GROUP" and q.node_tree and q.node_tree not in done: done.add(q.node_tree); trees.append(q.node_tree)
+bpy.context.view_layer.update(); say(len(held), "frames of paint")
 undo = plain(me.materials); paint = bake(one, 2, color=True)
 for f, *x in undo: f(*x)
 say("paint", np.median(paint, 0).round(2))
 
 
-def cell(p, d, side, slip):
-    """One number for the box that a point lies in and the way it faces."""
+def cell(p, d, side, slip, deep=0):
+    """One number for the box that a point lies in and the way it faces. With `deep`, also for how far forward it lies, in slices of that many
+    metres: the outer face of a wall and the back of the lining behind it then stay apart."""
     q = np.concatenate([np.floor(p / side + slip[:3]), np.round(d * 1.4 + slip[3:] * 0.4)], 1).astype(np.int64)
-    return (q * np.array([73856093, 19349663, 83492791, 2654435761, 1640531513, 961748927])).sum(1)
+    name = (q * np.array([73856093, 19349663, 83492791, 2654435761, 1640531513, 961748927])).sum(1)
+    if deep: name += np.floor(((p - (q[:, :3] + 0.5 - slip[:3]) * side) * d).sum(1) / deep + slip[3] + 0.5).astype(np.int64) * 7368787
+    return name
 
 
 # Where the corners lie far apart, a speckled floor or wall would smear its grain from one to the next: there each takes the mean of its half metre.
@@ -252,65 +268,67 @@ else:
 # Every corner takes the mean of the cards about it that face its way, over boxes laid in many ways, so that no box shows.
 def gather(face, at=at):
     c, hits = np.zeros((len(at), 3)), np.zeros(len(at))
-    for side, turns in ((0.45, 24), (0.8, 12), (1.4, 6)):
+    for side, turns, deep in ((0.45, 24, 0.16), (0.8, 16, 0.16), (1.4, 12, 0.16), (0.8, 6, 0), (1.4, 6, 0)):
         left = np.flatnonzero(hits == 0) if side > 0.5 else np.arange(len(at))
+        if not len(left): break
         for _ in range(turns):
             slip = np.concatenate([rng.random(3), rng.random(3) - 0.5])
-            names, back = np.unique(cell(spot, sides, side, slip), return_inverse=True)
+            names, back = np.unique(cell(spot, sides, side, slip, deep), return_inverse=True)
             count = np.bincount(back); mean = np.stack([np.bincount(back, soft[:, k]) for k in range(3)], 1) / count[:, None]
-            mine = cell(at[left], face[left], side, slip); where = np.searchsorted(names, mine).clip(0, len(names) - 1); ok = names[where] == mine
+            mine = cell(at[left], face[left], side, slip, deep); where = np.searchsorted(names, mine).clip(0, len(names) - 1); ok = names[where] == mine
             c[left[ok]] += mean[where[ok]]; hits[left[ok]] += 1
     return c / np.maximum(hits, 1)[:, None], hits
 
 
 c, hits = gather(nor)
-blind = hits == 0                                                       # an open sheet that is lit from behind only
-c2, hits2 = gather(-nor); blind &= hits2 > 0
-open_ = np.zeros(n, bool); open_[tri[:len(sheet)][sheet]] = True
-blind |= open_ & (at[:, 2] < a.ground + 1.5) & (nor[:, 2] < -0.7) & (hits2 > 0) & (c.mean(1) < 0.4 * c2.mean(1))   # the street, looking down into the dark
-c[blind], hits[blind], nor[blind] = c2[blind], hits2[blind], -nor[blind]
+# Both faces are kept, and the page shows the one that is looked at: a building's file doesn't always say which is the outer.
+c2, hits2 = gather(-nor)
+c[hits == 0], c2[hits2 == 0] = c2[hits == 0], c[hits2 == 0]
 for i, mat in enumerate(me.materials):                                  # what shines shows its own colour
     for q in (mat.node_tree.nodes if mat and mat.node_tree else []):
         if q.type not in ("BSDF_PRINCIPLED", "EMISSION"): continue
         name = "Emission Strength" if q.type == "BSDF_PRINCIPLED" else "Strength"; force = q.inputs[name].default_value
         if force <= 0: continue
         mine = np.unique(tri[what == i]); paint[mine] = np.array(q.inputs["Emission Color" if q.type == "BSDF_PRINCIPLED" else "Color"].default_value[:3])
-        c[mine], hits[mine] = min(3.9, max(1.2, force)), 1
-say(round(100 * blind.mean()), "per cent of the corners are lit from behind only")
+        c[mine] = c2[mine] = min(3.9, max(1.2, force)); hits[mine] = hits2[mine] = 1
 print("soft light: median", np.median(c[hits > 0], 0).round(3), "high", np.percentile(c[hits > 0], 99, 0).round(3))
 # Where the light changes across one triangle, as where a wall runs on above a ceiling, it is halved until the change is sharp.
 for _ in range(5):
-    side = np.linalg.norm(at[tri] - at[np.roll(tri, -1, 1)], axis=2); k = side.argmax(1); bright = c[tri].mean(2)
-    split = (np.ptp(bright, axis=1) > 0.14 + 0.35 * bright.min(1)) & (side.max(1) > 0.13) & (hits[tri] > 0).any(1) & (np.abs(at[tri]).max(2).max(1) < a.near + 6)
+    side = np.linalg.norm(at[tri] - at[np.roll(tri, -1, 1)], axis=2); k = side.argmax(1); uneven = np.zeros(len(tri), bool)
+    for soft_, found in ((c, hits), (c2, hits2)):
+        bright = soft_[tri].mean(2); uneven |= (np.ptp(bright, axis=1) > 0.14 + 0.35 * bright.min(1)) & (found[tri] > 0).any(1)
+    split = uneven & (side.max(1) > 0.13) & (np.abs(at[tri]).max(2).max(1) < a.near + 6)
     if not split.any(): break
     t, k = tri[split], k[split]; r = np.arange(len(t)); p0, p1, p2 = t[r, k], t[r, (k + 1) % 3], t[r, (k + 2) % 3]
     pair = np.sort(np.stack([p0, p1], 1), 1).astype(np.int64); _, first, back = np.unique(pair[:, 0] * n + pair[:, 1], return_index=True, return_inverse=True)
     p, q = p0[first], p1[first]; new = (at[p] + at[q]) / 2; way = nor[p] + nor[q]; way /= np.linalg.norm(way, axis=1)[:, None] + 1e-12
     cn, hn = gather(way, new); lost = hn == 0; cn[lost] = (c[p] + c[q])[lost] / 2; hn[lost] = np.minimum(hits[p], hits[q])[lost]
-    at, nor, c, hits, paint = (np.concatenate(x) for x in ((at, new), (nor, way), (c, cn), (hits, hn), (paint, (paint[p] + paint[q]) / 2)))
+    cb, hb = gather(-way, new); lost = hb == 0; cb[lost] = (c2[p] + c2[q])[lost] / 2; hb[lost] = np.minimum(hits2[p], hits2[q])[lost]
+    at, nor, c, hits, c2, hits2, paint = (np.concatenate(x) for x in ((at, new), (nor, way), (c, cn), (hits, hn), (c2, cb), (hits2, hb), (paint, (paint[p] + paint[q]) / 2)))
     m = (n + back).astype(tri.dtype); tri = np.concatenate([tri[~split], np.stack([p0, m, p2], 1), np.stack([m, p1, p2], 1)]); n = len(at)
 say("after halving:", len(tri), "triangles")
-seen = (hits[tri] > 0).any(1)                                           # what no light has found is buried in a wall
+seen = ((hits + hits2)[tri] > 0).any(1)                                           # what no light has found is buried in a wall
 say(int((~seen).sum()), "triangles lie buried and are left out")
-used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, paint, n = at[used], nor[used], c[used], paint[used], len(used); tri = tri.reshape(-1).astype(np.uint32)
+used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1).astype(np.uint32)
 eight = lambda x: np.concatenate([(np.sqrt(np.clip(x, 0, 1)) * 255 + 0.5).astype(np.uint8), np.full((n, 1), 255, np.uint8)], 1).tobytes()
 up3 = lambda x: np.stack([x[:, 0], x[:, 2], -x[:, 1]], 1).astype("<f4")
 at = up3(at)
 
 import json
 import struct
-blob = [at.tobytes(), up3(nor).tobytes(), eight(paint), eight(c / 4), tri.astype("<u4").tobytes()]
+blob = [at.tobytes(), up3(nor).tobytes(), eight(paint), eight(c / 4), eight(c2 / 4), tri.astype("<u4").tobytes()]
 views, off = [], 0
 for i, x in enumerate(blob):
-    views.append({"buffer": 0, "byteOffset": off, "byteLength": len(x), "target": 34963 if i == 4 else 34962}); off += len(x)
+    views.append({"buffer": 0, "byteOffset": off, "byteLength": len(x), "target": 34963 if i == 5 else 34962}); off += len(x)
 doc = {"asset": {"version": "2.0", "generator": "Portolago walk/bake.py", "copyright": "Portolago contributors, CC BY-SA 4.0"}, "scene": 0, "scenes": [{"nodes": [0]}],
-       "nodes": [{"mesh": 0, "name": "walk"}], "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "COLOR_0": 2, "COLOR_1": 3}, "indices": 4, "material": 0}]}],
+       "nodes": [{"mesh": 0, "name": "walk"}], "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "COLOR_0": 2, "COLOR_1": 3, "COLOR_2": 4}, "indices": 5, "material": 0}]}],
        "materials": [{"doubleSided": True}], "buffers": [{"byteLength": off}], "bufferViews": views,
        "accessors": [{"bufferView": 0, "componentType": 5126, "count": n, "type": "VEC3", "min": at.min(0).tolist(), "max": at.max(0).tolist()},
                      {"bufferView": 1, "componentType": 5126, "count": n, "type": "VEC3"},
                      {"bufferView": 2, "componentType": 5121, "normalized": True, "count": n, "type": "VEC4"},
                      {"bufferView": 3, "componentType": 5121, "normalized": True, "count": n, "type": "VEC4"},
-                     {"bufferView": 4, "componentType": 5125, "count": len(tri), "type": "SCALAR"}],
+                     {"bufferView": 4, "componentType": 5121, "normalized": True, "count": n, "type": "VEC4"},
+                     {"bufferView": 5, "componentType": 5125, "count": len(tri), "type": "SCALAR"}],
        "extras": {"sun": [round(float(x), 5) for x in (sin(b) * cos(h), sin(h), -cos(b) * cos(h))], "strength": [round(3.6 / 3.14159 * x, 4) for x in (1, 0.93, 0.83)]}}
 j = json.dumps(doc).encode(); j += b" " * (-len(j) % 4); data = b"".join(blob); data += b"\0" * (-len(data) % 4)
 Path(a.out).write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(data)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(data), b"BIN\0") + data)

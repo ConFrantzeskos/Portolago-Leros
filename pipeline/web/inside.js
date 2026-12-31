@@ -35,14 +35,16 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   scene.add(lamp);
   const lit = new MeshLambertMaterial({vertexColors: true, side: DoubleSide, shadowSide: DoubleSide});
+  // A file that holds the light of both faces shows the one that is looked at.
+  gltf.scene.traverse(o => { if (o.isMesh && o.geometry.attributes.color_2) lit.defines = {BOTH: 1}; });
   lit.onBeforeCompile = s => {
     s.uniforms.sunlight = {value: new Color(...strength)};
-    s.vertexShader = 'attribute vec4 color_1; varying vec3 vSoft, vAt;\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0; vAt = (modelMatrix * vec4(position, 1.0)).xyz;');
-    s.fragmentShader = 'varying vec3 vSoft, vAt; uniform vec3 sunlight;\n' + GRAIN + s.fragmentShader
+    s.vertexShader = 'attribute vec4 color_1; varying vec3 vSoft, vAt;\n#ifdef BOTH\nattribute vec4 color_2; varying vec3 vBack;\n#endif\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0;\n#ifdef BOTH\nvBack = color_2.rgb * color_2.rgb * 4.0;\n#endif\nvAt = (modelMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = 'varying vec3 vSoft, vAt; uniform vec3 sunlight;\n#ifdef BOTH\nvarying vec3 vBack;\n#endif\n' + GRAIN + s.fragmentShader
       .replace('#include <color_fragment>', 'diffuseColor.rgb = vColor.rgb * vColor.rgb * grain(vAt, length(vViewPosition));')
-      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
+      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal), soft = vSoft;\n#ifdef BOTH\nif (!gl_FrontFacing) { normal = -normal; soft = vBack; }\n#endif\nvec3 nonPerturbedNormal = normal;')
       .replace('#include <opaque_fragment>', `float shade = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
-        outgoingLight = diffuseColor.rgb * (vSoft + sunlight * shade * max(dot(normal, directionalLights[0].direction), 0.0));
+        outgoingLight = diffuseColor.rgb * (soft + sunlight * shade * max(dot(normal, directionalLights[0].direction), 0.0));
         #include <opaque_fragment>`);
   };
   const solids = [];
@@ -62,7 +64,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
     if (time > due) {
       due = time + 300; const seen = [];
       for (const x of [-0.8, -0.4, 0, 0.4, 0.8]) for (const y of [-0.6, -0.2, 0.2, 0.6]) {
-        const h = walk.see(x, y), c = h?.mesh.geometry.attributes.color_1;
+        const h = walk.see(x, y), g = h?.mesh.geometry.attributes, c = g && (h.back && g.color_2 || g.color_1);
         seen.push(h ? 4 * c.getY(h.face.a) ** 2 : 0.9);
       }
       eye.to = exposure * Math.min(10, Math.max(0.75, (0.4 / Math.max(0.01, seen.sort((a, b) => a - b)[8])) ** 0.7));

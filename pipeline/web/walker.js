@@ -161,6 +161,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     sight.origin.copy(camera.position); sight.direction.copy(spot).sub(camera.position).normalize();
     let hit = null;
     for (const c of near(60)) { const h = c.tree.raycastFirst(sight, 2); if (h && (!hit || h.distance < hit.distance)) hit = h, hit.mesh = c.mesh; }
+    if (hit) hit.back = hit.face.normal.dot(sight.direction) > 0;
     return hit;
   }
   function send(x, y) {
