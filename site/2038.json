@@ -1,7 +1,7 @@
 {
  "seat": {
   "it": "Mercato di Portolago",
-  "caption": "The court of the market, seen between two columns.",
+  "caption": "Between the columns of the market. The 2010 photograph shows the court from a similar angle.",
   "faces": [
    {
     "year": "1939",
@@ -32,18 +32,25 @@
  "places": [
   {
    "key": "market",
-   "use": "Market stalls in the morning, one long supper a month to begin with, a restaurant in time",
-   "from": "It was built as the market. Lakki’s shops still trade round it",
-   "sum": "€2,014,800 was granted in 2019 and withdrawn in 2024. A new study of its restoration was funded in 2026",
+   "use": "You bought her fish this morning. Now you pass her the bread.",
+   "from": "The shops still trade. We imagine a monthly supper under the palms, then a restaurant.",
+   "sum": "The old grant was withdrawn in February 2024. Funding for a restoration study followed in 2026.",
    "now": "lakki-10-court.jpg",
    "dream": "films/board/august/enter.jpg",
    "alt": "Coming into the court of the market on a summer evening to come",
    "then": "market-court"
   },
   {
+   "key": "palazzine",
+   "use": "Term ends. The teacher leaves her books on the shelf.",
+   "from": "Our idea is a home all year, August included, for teachers, doctors and nurses.",
+   "sum": "",
+   "then": "palazzine-12-square"
+  },
+  {
    "key": "querini",
-   "use": "The street without cars in the evening",
-   "from": "The shopkeepers asked for car-free evenings in December, and the council agreed",
+   "use": "Under the pharmacy cross a boy cycles with both hands in the air.",
+   "from": "Lakki’s traders asked to close the street to cars for three days in December 2026.",
    "sum": "",
    "now": "lakki-17-lane.jpg",
    "dream": "films/board/centre/querini-night.jpg",
@@ -52,48 +59,40 @@
   },
   {
    "key": "hospital",
-   "use": "A school of island medicine, with community mental health as its first department",
-   "from": "Doctors and nurses train for small islands on a small island. Leros led the reform of mental health care after 1989",
+   "use": "The first lesson in island medicine is a house call.",
+   "from": "Our proposed school begins with what Leros can teach about mental health care at home.",
    "sum": "",
-   "now": "lakki-73-light-on-the-landing.jpg",
    "then": "hospital-stair"
   },
   {
-   "key": "palazzine",
-   "use": "Homes for the doctors, nurses and teachers that the island needs",
-   "from": "Built as flats for the men who ran the base",
-   "sum": "",
-   "then": "palazzine-12-square"
-  },
-  {
    "key": "gonia",
-   "use": "A summer school for mending the concrete of the 1930s, then a workshop all year",
-   "from": "The long warehouse has been a listed monument since 2023",
+   "use": "The mould comes off. A thumb follows the new curve.",
+   "from": "We imagine a summer school in concrete repair and a workshop open all year.",
    "sum": "",
    "then": "gonia-store"
   },
   {
    "key": "cinema",
-   "use": "Full on a wet Tuesday in February",
-   "from": "Restored, and showing films in every month of 2026",
-   "sum": "Spent. The sum is being checked",
+   "use": "Two seats left, rows apart. Half a row moves along.",
+   "from": "Lakki hired films every month in 2026. We imagine an October festival of films about towns.",
+   "sum": "Restored. The final cost is still being checked.",
    "done": true,
    "now": "lakki-80-cinema-teatro.jpg",
    "then": "cinema-dusk"
   },
   {
    "key": "hotel",
-   "use": "Rooms for artists and visitors, twenty of them",
-   "from": "Restored and handed to the municipality in 2026",
-   "sum": "About €3.2 million in two phases, spent",
+   "use": "A violinist draws the new doctor a map of Lakki on a napkin.",
+   "from": "The plans include rooms for artists. We would keep a few for hospital staff.",
+   "sum": "Phase two had a revised budget of €2,165,055.92, including €152,100 for equipment. See the fourth amendment to agreement 98/2023, page 6.",
    "done": true,
    "now": "lakki-40-the-hotel-and-the-cinema.jpg",
    "then": "hotel-dusk"
   },
   {
    "key": "lepida",
-   "use": "A Mediterranean school of rescue: at sea, on islands, in disasters. Civil, and open to every shore",
-   "from": "The Ministry of Culture’s plan of 2025 has a Mediterranean Academy and a modern Asklepieion here",
+   "use": "Twelve wet lifejackets drip where the hangars stood.",
+   "from": "The Ministry of Culture proposed a Mediterranean Academy. A civilian rescue school is our idea.",
    "sum": "",
    "then": "inlet",
    "alt": "Lepida from the water, about 1938"
