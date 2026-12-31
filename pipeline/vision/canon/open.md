@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 31 December, 15:30 UTC | 4 | [Six older houses still standing](../../../film/site/review/survey/nikiforos-2016.md#six-older-houses-that-our-town-hasnt-got) are missing from our town. Two of them are on the registry's sheet of about 1938 as well. | Builder, thesis O0754 | Open. Codex looks for them on the prints of 1940. |
 | 31 December, 14:20 UTC | 4 | [Some thirty older houses](../../../film/site/review/survey/cadastre-1938.md#what-it-opens), a chapel behind the school, sheds and yards stood among the new streets about 1938. Our town has almost none. | Builder, sheet O0746 | Open. Blind second reading by Codex first. |
 | 31 December, 14:20 UTC | 5 | [The Balilla](../../../film/site/review/survey/cadastre-1938.md#what-it-opens): a second sheet makes it about 16.7 m wide, the plan of 1933 has 17.5, ours is 13.9. | Builder, sheets O0697 and O0746 | Open. Back to the bench. |
 | 31 December, 13:40 UTC | 1, 3 | [The street behind the upper shops](../../../film/site/review/survey/sheet-1935.md#levels) lies 0.33 m too low at its west corner and 0.17 at its east one, against the levels written in 1935. | Builder, sheet O0696 | Open. Waits for Codex's own reading, then into `[written] streets` |
