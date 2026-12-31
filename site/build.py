@@ -45,7 +45,8 @@ GROUPS = [
 ORDER = [k for g in GROUPS for k in g[2]]
 MENU = [("buildings.html", "Buildings"), ("map.html", "Map"), ("story.html", "Story"), ("films.html", "Films"), ("leros.html", "Leros"), ("archive.html", "Archive")]
 CHAPTERS = ["lake", "lire", "curve", "paper", "rank", "day", "war", "lakki", "august"]
-INDOORS = set("""cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-salone hotel-lobby hotel-restaurant school-hall
+INDOORS = set("""villas-north-hall villas-north-living villas-north-kitchen villas-north-bedroom villas-north-bath villas-coffee balilla-horse barracks-ward church-tabernacle querini-coffee school-copybook
+    cinema-hall cinema-balcony cinema-stage cinema-foyer hotel-hearth hotel-bedroom hotel-desk hotel-salone hotel-lobby hotel-restaurant school-hall
     school-stair school-chairs school-oratory school-ring school-door school-court townhall-stair townhall-hall townhall-council townhall-pharmacy church-altar church-apse
     church-rail church-nave customs-hall customs-landing barracks-dormitory barracks-corridor barracks-beds hospital-hall hospital-stair hospital-floor hospital-rail
     regina-hall regina-passage gonia-nave villas-a-living villas-a-dining palazzine-3-living palazzine-3-passage workers-2-kitchen market-ring market-stalls market-court
@@ -244,7 +245,7 @@ class Site:
 
     def front_story(self):
         li = "".join(f'<li><a href="story/{i}.html"><span>{self.chapter_title(i)}</span></a></li>' for i in CHAPTERS)
-        return f'<section class="new pc-wide pc-chapter tale" data-new><div>{self.archive("officers-1912.jpg")}</div><div><h2>{W["front"]["story"]}</h2><ol>{li}</ol></div></section>'
+        return f'<section class="new pc-wide pc-chapter start" data-new><div>{self.archive("officers-1912.jpg")}</div><div><h2>{W["front"]["story"]}</h2><ol>{li}</ol></div></section>'
 
     def front_films(self):
         cards = "".join(self.film_card(f) for f in W["films"][1:4])
@@ -275,6 +276,9 @@ class Site:
         part = part.replace("<main>", '<main id="content">', 1)
         brand = part.index("<header>")
         part = part[:brand] + '<header class="within">' + part[part.index("<nav", brand):]
+        # The essay's own foot and its way back to another site give way to the foot that every page has.
+        part = re.sub(r"<footer>.*?</footer>", "", part, flags=re.S)
+        part = re.sub(r'<a class="lab-back"[^>]*>.*?</a>', "", part, flags=re.S)
         body = self.head("Mercato di Portolago · Municipal Market of Lakki", W["about"]["market"], over=True, css=("live/mercato-essay.css", "live/research-archive.css", "live/collection.css"), cls="essay")
         symbols = self.page[self.page.index('<svg style="display:none"'):self.page.index('<div id="collection"')]
         body = body.replace(CLOCK, symbols)
@@ -315,13 +319,16 @@ class Site:
         today = W["today"].get(key)
         faces = []
         if today:
-            faces.append(("today", W["switch"]["now"], self.photo(today[0]), today[1], E(today[1]) + "."))
+            year = next((i.get("year") for i in self.gallery() if i["src"].startswith(today[0])), None)
+            faces.append(("today", f'{W["switch"]["now"]}, {year}' if year else W["switch"]["now"], self.photo(today[0]), today[1], E(today[1]) + "."))
         first = W["first"].get(key) or next((f for f in held), None)
         if first:
             r = CAPTIONS[first]
             faces.append(("old", W["switch"]["old"], self.old(first), r["caption"], E(r["caption"]) + f' <span class="credit">{E(r["source"])}</span>'))
         word = W["mark"]["paper"] if p["part"] == "lost" and key in ("ginnasio", "airmen") else W["mark"]["model"]
         faces.append(("model", W["switch"]["then"] if key not in ("ginnasio", "airmen") else W["switch"]["paper"], self.render(lead[0]), lead[2], f'<a class="mark" href="../making.html">{word}</a> {E(lead[1])}'))
+        if not today:
+            faces.sort(key=lambda f: f[0] != "model")
         tabs = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-face="{i}">{f[1]}</button>' for i, f in enumerate(faces))
         shows = "".join(f'<figure class="{f[0]}"{"" if i == 0 else " hidden"}><button type="button" class="big" data-big="{up}{f[2]}" aria-label="Enlarge: {E(f[3], True)}">{self.img(f[2], f[3], up, eager=i == 0)}</button><figcaption>{f[4]}</figcaption></figure>' for i, f in enumerate(faces))
         facts = [("Architect", p.get("architect")), ("Dates", p.get("dates")), ("Where", p.get("where")), ("What happened", p.get("status")), ("Today", p.get("today"))]
@@ -349,9 +356,9 @@ class Site:
         if prints:
             add("photographs", W["block"]["photographs"], '<div class="hang">' + "".join(self.archive(f, up) for f in prints) + "</div>")
         if outside:
-            add("outside", W["block"]["outside"] if key not in ("ginnasio", "airmen") else W["block"]["paper"], self.wall(outside, up))
+            add("outside", W["block"]["outside"] if key not in ("ginnasio", "airmen") else W["block"]["paper"], self.wall(outside, up, word))
         if rooms:
-            add("rooms", W["block"]["rooms"], self.wall(rooms, up))
+            add("rooms", W["block"]["rooms"], self.wall(rooms, up, word))
         ours = W["ours"].get(key)
         if ink or ours or (first in W["ink"] and not ink and ours):
             body = '<div class="hang">' + "".join(self.archive(f, up) for f in ink)
@@ -365,7 +372,7 @@ class Site:
             add("film", W["block"]["film"], f'<p class="lead">{E(p["walk"])}</p><p class="soon">{W["soon"]}</p>')
         src = "".join(f'<li><a href="{E(s["url"], True)}" target="_blank" rel="noopener">{E(s["text"])}</a></li>' if s.get("url") and not s["url"].startswith(OLD) else
                       f'<li>{E(s["text"])}</li>' if not s.get("url") else f'<li><a href="../{E(inside(s["url"]), True)}">{E(s["text"])}</a></li>' for s in p["sources"])
-        add("sources", W["block"]["sources"], f'<details><summary>{len(p["sources"])} {W["block"]["open"]}</summary><ol>{src}</ol></details>')
+        add("sources", W["block"]["sources"], f'<details><summary>{len(p["sources"])} {W["block"]["open"] if len(p["sources"]) > 1 else "source"}</summary><ol>{src}</ol></details>')
         nxt = PLACES[ORDER[(ORDER.index(key) + 1) % len(ORDER)]]
         nv = next(v for v in self.views(nxt["key"]) if v[0] == (W["lead"].get(nxt["key"]) or v[0]))
         nextup = f'<a class="next" href="{nxt["key"]}.html">{self.img(self.render(nv[0]), nv[2], up)}<span>{W["next"]}<b lang="it">{E(nxt["it"])}</b></span></a>'
@@ -393,9 +400,9 @@ class Site:
             n, row = n - take, 5 - row
         return out
 
-    def wall(self, views, up):
+    def wall(self, views, up, mark):
         cells = zip(views, self.spread(len(views)))
-        return '<div class="wall">' + "".join(self.figure("model", self.render(name), alt, E(cap), up, cls=cls, wide="50vw") for (name, cap, alt), cls in cells) + "</div>"
+        return f'<p class="mark first-mark"><a href="{up}making.html">{mark}</a></p><div class="wall">' + "".join(self.figure("model", self.render(name), alt, E(cap), up, cls=cls, wide="50vw") for (name, cap, alt), cls in cells) + "</div>"
 
     def buildings(self):
         out = []
@@ -468,18 +475,24 @@ class Site:
     def main_title(part):
         return re.sub(r"<h2\b(.*?)</h2>", r"<h1\1</h1>", part, count=1, flags=re.S)
 
+    def dream(self, up="", some=99):
+        """The imagined night. Every picture of it says that it is imagined."""
+        return '<div class="wall">' + "".join(self.figure("dream", self.put(REVIEW / "films" / "board" / f, "board", f.replace("/", "-")), t, E(t) + ".", up, cls=c) for f, t, c in W["august"][:some]) + "</div>"
+
     def story(self):
         pages = [*CHAPTERS]
         for i, c in enumerate(pages):
             part = self.dress(self.section(c), "../")
             part = re.sub(r"^<section [^>]*>", "", part)
             part = self.main_title(re.sub(r"</section>\s*$", "", part))
+            if c == "august":
+                part += f'<section class="wide">{self.dream("../")}</section>'
             nxt = pages[i + 1] if i + 1 < len(pages) else None
             on = f'<a class="turn" href="{nxt}.html"><span>{W["chapter"]} {i + 2}</span>{self.chapter_title(nxt)}</a>' if nxt else f'<a class="turn" href="../films.html"><span>{W["next"]}</span>{W["title"]["films"]}</a>'
             if c == "war":
                 on = f'<a class="turn" href="../battle.html"><span>{W["longer"]}</span>{W["title"]["battle"]}</a>' + on
             title = re.sub("<[^>]+>", "", self.chapter_title(c))
-            body = self.head(f"{title} · Portolago", W["about"]["story"], "../", "story.html", cls="read" + (" night" if c == "war" else ""))
+            body = self.head(f"{title} · Portolago", W["about"]["story"], "../", "story.html", cls="read" + (" night" if c in ("war", "august") else ""))
             body += f'<main id="content"><p class="count"><a href="../story.html">{W["title"]["storyplain"]}</a> <span>{i + 1} / {len(pages)}</span></p>{part}<div class="turns">{on}</div></main>'
             self.save(f"story/{c}.html", body + self.foot("../"))
         cards = ""
@@ -529,13 +542,12 @@ class Site:
             board += f'<section class="act"><h3>{a["numeral"]} · {E(a["title"])}</h3><p>{E(a["period"])}</p><ol class="reel" tabindex="0" aria-label="{E(a["title"], True)}">{shots}</ol></section>'
         play = f'<section class="now"><a class="poster" href="market.html#play">{self.img(self.put(self.live / "Poster.jpg", "live"), "The market from the west square, in the film", eager=True)}<span><b lang="it">Mercato di Portolago</b>02:00</span></a></section>'
         cards = "".join(self.film_card(f) for f in W["films"][1:])
-        dream = "".join(self.figure("dream", self.put(REVIEW / "films" / "board" / f, "board", f.replace("/", "-")), t, E(t) + ".", cls=c) for f, t, c in W["august"])
         walks = "".join(f'<li><a href="buildings/{k}.html#film"><b lang="it">{E(PLACES[k]["it"])}</b><span>{E(PLACES[k]["walk"])}</span></a></li>' for k in ORDER if PLACES[k].get("walk"))
         body = self.head("The films · Portolago", W["about"]["films"], here="films.html")
         body += f"""<main id="content" class="sheet dark"><div class="title"><h1>{W["title"]["films"]}</h1></div>{play}
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section>
 <section class="block" id="board"><h2>{W["block"]["board"]}</h2>{board}</section>
-<section class="block" id="august"><h2>{W["block"]["august"]}</h2><div class="wall">{dream}</div></section>
+<section class="block" id="august"><h2><a href="story/august.html">{W["block"]["august"]}</a></h2>{self.dream(some=2)}</section>
 <section class="block" id="walks"><h2>{W["block"]["walks"]}</h2><ol class="walks">{walks}</ol></section></main>"""
         self.save("films.html", body + self.foot())
 
@@ -614,8 +626,20 @@ class Site:
         self.save("archive.html", body + self.foot())
 
     def books(self):
-        for f in ("library.js", "data/library-data.js"):
-            shutil.copy(GUIDE / f, self.out / f)
+        shutil.copy(GUIDE / "library.js", self.out / "library.js")
+        data = (GUIDE / "data/library-data.js").read_text(encoding="utf-8")
+        head, data = data[:data.index("{")], json.loads(data[data.index("{"):data.rindex("}") + 1])
+        # A line of a search engine is a lead, not a description. The full list stays in the repository.
+        keep = []
+        for w in data["works"]:
+            if w[5].startswith("Full-text hit") or w[0].startswith("["):
+                continue
+            w[5] = re.sub(r"^(names the town|mention)\b.*", "Names the town", w[5], flags=re.S)
+            if w[6] in ("not known", "search inside", "search view", "web", "?", "not given by the search", "web page"):
+                w[6] = ""
+            keep.append(w)
+        data["works"] = keep
+        (self.out / "data/library-data.js").write_text(head + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         shutil.copy(GUIDE / "grow.css", self.out / "grow.css")
         h = (GUIDE / "library.html").read_text(encoding="utf-8")
         inner = h[h.index("<main>") + 6:h.index("</main>")].replace("<h1>The <em>library</em></h1>", f"<h1>{W['title']['books']}</h1>")

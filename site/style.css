@@ -8,7 +8,7 @@
   --serif:Baskerville,Baskervville,"GFS Didot","Iowan Old Style",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   --g:clamp(22px,5.2vw,110px);--edge:max(var(--g),calc((100vw - 1500px)/2));--gap:clamp(18px,2.4vw,44px);
-  --turn:clamp(44px,6vw,110px);
+  --turn:clamp(44px,6vw,110px);--brick:var(--red);--white:var(--ivory);--dim:var(--muted);
   --m-water:#dfe2d8;--m-land:#ebe6d9;--m-streets:#fbf9f3;--m-roofs:#d2ccbc;--m-on:#903625
 }
 *{box-sizing:border-box}
@@ -38,6 +38,8 @@ symbol,.name svg{fill:none;stroke:currentColor;stroke-width:1.6}
 .top nav{display:flex;gap:4px clamp(16px,2.2vw,38px);font-size:16px}
 .top nav a{text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a[aria-current]{border-color:currentColor}
+/* The essay's sheet hides links by their number. These two lists are always whole. */
+#menu a[href],.end nav a[href]{display:inline-block}
 .top .menu{display:none;padding:12px 0;font-size:16px}
 body:not(.front,.essay) .top{border-bottom:1px solid var(--line)}
 .end{background:var(--water);color:var(--ivory);padding:clamp(40px,4.6vw,76px) var(--edge) 40px;display:grid;grid-template-columns:auto 1fr;gap:26px clamp(40px,7vw,130px);font:400 15px/1.55 var(--sans)}
@@ -48,12 +50,19 @@ body:not(.front,.essay) .top{border-bottom:1px solid var(--line)}
 .end .lab{grid-column:1;grid-row:2;text-decoration:none;align-self:start}
 .end .lab:hover{text-decoration:underline}
 
+/* Maps */
+.m-water{fill:var(--m-water)}
+.m-land{fill:var(--m-land)}
+.m-streets{fill:none;stroke:var(--m-streets);stroke-linejoin:round;stroke-linecap:round}
+.m-roofs,.m-named{fill:var(--m-roofs)}
+.m-on{fill:var(--m-on)}
+
 /* Titles */
 .sheet>.title{padding:clamp(40px,5vw,92px) var(--edge) clamp(26px,3vw,54px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 40px}
 .title>*{grid-column:1}
 .title h1{font-size:clamp(50px,7.4vw,132px);line-height:.98;letter-spacing:-.045em}
 .title .switch{grid-column:2;grid-row:1/9}
-h1 em,h2 em{color:var(--red)}
+body:not(.essay,.front) :is(h1,h2) em,.front .new h2 em{color:var(--red)}
 .also{font:400 clamp(20px,1.7vw,30px)/1.4 var(--serif);color:var(--muted);max-width:36em}
 .over{font-size:15px}
 p.over a{color:var(--red);text-decoration:none}
@@ -81,8 +90,10 @@ a.mark:hover{text-decoration:underline}
 .wall>*{grid-column:span 2;--turn:clamp(34px,3.4vw,64px)}
 .wall>.half{grid-column:span 3}
 .wall>.most{grid-column:span 4}
-.wall figcaption .mark{display:none}
-.wall::before{content:none}
+.wall .model figcaption .mark{display:none}
+.first-mark{margin:-10px 0 20px!important}
+.first-mark a{text-decoration:none}
+.block>h2>a{text-decoration:none}
 .hang{display:flex;flex-wrap:wrap;gap:clamp(26px,2.8vw,48px) var(--gap);align-items:flex-start}
 .hang>*{flex:1 1 380px;max-width:900px}
 .masonry{columns:3 330px;column-gap:var(--gap)}
@@ -141,7 +152,12 @@ details li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line)}
 .cards a:hover b,.card:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
 .cards li span:not(.pic),.card>span:not(.pic){display:block;color:var(--muted);margin-top:5px;line-height:1.45}
 .cards small{display:block;font-size:15px;color:var(--red);margin-top:5px}
+.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.cards:has(>:nth-child(5):last-child)>*{grid-column:span 2}
+.cards:has(>:nth-child(5):last-child)>:nth-child(-n+2){grid-column:span 3}
 .chapters{padding:0 var(--edge)!important}
+.title+.chapters{margin-top:6px!important}
 .chapters small{margin-top:14px}
 .chapters b{margin-top:2px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gap)}
@@ -164,16 +180,16 @@ main.sheet:has(>.next){padding-bottom:0}
 #collection .is-then .turns .then{opacity:1}
 .front .pc-heading .switch{grid-column:1/-1}
 .new{margin-top:0}
-.tale{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(34px,6vw,110px);align-items:center}
-.tale .old .big img{max-height:64svh}
-.tale figure{margin:0}
-.tale ol{padding:0;margin:34px 0 0;counter-reset:c}
-.tale li{border-top:1px solid var(--line);counter-increment:c}
-.tale li:last-child{border-bottom:1px solid var(--line)}
-.tale li a{display:grid;grid-template-columns:2em 1fr;align-items:baseline;padding:11px 0;font:400 clamp(21px,1.9vw,34px)/1.2 var(--serif);letter-spacing:-.016em}
-.tale li a::before{content:counter(c);font:400 15px/1 var(--sans);color:var(--red);letter-spacing:0}
-.tale li a:hover{color:var(--red)}
-.tale li em{font-style:italic}
+.start{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(34px,6vw,110px);align-items:center}
+.start .old .big img{max-height:64svh}
+.start figure{margin:0}
+.start ol{padding:0;margin:34px 0 0;counter-reset:c}
+.start li{border-top:1px solid var(--line);counter-increment:c}
+.start li:last-child{border-bottom:1px solid var(--line)}
+.start li a{display:grid;grid-template-columns:2em 1fr;align-items:baseline;padding:11px 0;font:400 clamp(21px,1.9vw,34px)/1.2 var(--serif);letter-spacing:-.016em}
+.start li a::before{content:counter(c);font:400 15px/1 var(--sans);color:var(--red);letter-spacing:0}
+.start li a:hover{color:var(--red)}
+.start li em{font-style:italic}
 .new.dark{background:var(--water);color:var(--ivory)}
 .new.dark h2{margin-bottom:clamp(28px,3vw,54px)!important}
 .dark{--muted:#c3cbc3;--red:#ecc4a5;--line:#f6f3eb43;--mount:#223b3d}
@@ -292,11 +308,15 @@ img.paper{mix-blend-mode:multiply}
 .spot .still+.still,.spot .pair-frame+.still{margin-top:var(--gap)}
 .spot .still,.spot .pair-frame{border-top-right-radius:clamp(34px,4vw,72px);overflow:hidden}
 .spot figcaption{font-size:16px;line-height:1.55;max-width:none}
-.spot.broad figcaption{display:grid;grid-template-columns:1fr 2fr 1.3fr;column-gap:var(--gap)}
-.spot.broad figcaption>.state{grid-column:1/-1}
+.spot.broad figcaption{columns:3 300px;column-gap:var(--gap)}
+.spot.broad figcaption>*{break-inside:avoid}
 .state{font-size:15px;color:var(--red)}
 .spot h3{font-size:clamp(26px,2vw,38px);line-height:1.1;color:var(--ink);margin:4px 0!important}
 .spot h3 i{font:400 15px/1 var(--sans);color:var(--red);vertical-align:.45em;margin-right:.5em}
+.aside{font-size:15px;margin-top:12px!important;padding-top:12px!important;border-top:1px solid var(--line);color:var(--ink)}
+.spot .tale{margin-top:12px;color:var(--ink)}
+.aside b{display:block;font:400 20px/1.25 var(--serif)}
+.spot.broad figcaption>*{min-width:0}
 .proof{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin-top:16px;font-size:14px;line-height:1.45}
 .proof button{cursor:zoom-in}
 .proof img{width:84px;height:63px;object-fit:cover}
@@ -338,6 +358,7 @@ img.paper{mix-blend-mode:multiply}
 .block .lead+.wall{margin-top:34px}
 
 /* The island model */
+.modelled :is(p,h3)+p,.modelled p+h3{margin-top:.9em!important}
 .modelled .container{padding-left:var(--edge)!important;padding-right:var(--edge)!important;max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
 
 /* A picture by itself */
@@ -352,11 +373,14 @@ img.paper{mix-blend-mode:multiply}
   .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--water);color:var(--ivory);flex-direction:column;gap:0;padding:8px var(--edge) 20px}
   .top.open nav{display:flex}
   .top.open{background:var(--water);color:var(--ivory)}
+  #menu a[href]{display:block;text-align:left}
+  .top nav{align-items:stretch}
   .top nav a{font:400 26px/1.3 var(--serif);border-bottom:1px solid #f6f3eb43;padding:12px 0}
   .sheet>.title{grid-template-columns:1fr}
   .title .switch{grid-column:1;grid-row:auto}
-  .cards,.three{grid-template-columns:1fr 1fr}
-  .words,.tale,.telling,.long,.made-grid,.where,.isle .heading,.dates .heading,.read .heading{grid-template-columns:minmax(0,1fr)}
+  .cards.cards.cards,.three{grid-template-columns:1fr 1fr}
+  .cards.cards>*{grid-column:auto!important}
+  .words,.start,.telling,.long,.made-grid,.where,.isle .heading,.dates .heading,.read .heading{grid-template-columns:minmax(0,1fr)}
   .telling .prose,.long>*,.long>h2,.long>.hang{grid-column:1}
   .long>h2+*{margin-top:.4em!important}
   .faces figcaption{padding-right:0;min-height:0}
@@ -364,14 +388,14 @@ img.paper{mix-blend-mode:multiply}
   .faces .big{height:62vw}
   .wall>*,.wall>.half{grid-column:span 3}
   .spot,.spot.half{grid-column:span 3}
-  .spot.broad figcaption{display:block}
+  .spot.broad figcaption{columns:auto}
   .era{grid-template-columns:1fr}
   .end{grid-template-columns:1fr}
   .end>*,.end p,.end .lab{grid-column:1;grid-row:auto}
-  .tale>div:first-child{order:2}
+  .start>div:first-child{order:2}
 }
 @media(max-width:560px){
-  .cards,.three,.two-up,.two-up.old{grid-template-columns:minmax(0,1fr)}
+  .cards.cards.cards,.three,.two-up,.two-up.old{grid-template-columns:minmax(0,1fr)}
   .wall>*,.wall>.half,.spot,.spot.half{grid-column:1/-1}
   .walks a,.where li{grid-template-columns:auto 1fr}
   .walks a{grid-template-columns:1fr}
