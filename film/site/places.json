@@ -468,12 +468,14 @@
       "en": "Infantry barracks",
       "architect": "Rodolfo Petracco",
       "dates": "Designed in 1934, completed by 1936",
-      "today": "The long two-storey range still stands above Lakki.",
+      "today": "The long front of the Caserma Regina still stands on the slope above Lakki.",
+      "enter": "The postcard gives you a good place to start on the street, opposite the round tower. We haven’t established public access to the grounds. Checked 31 December 2026.",
       "text": [
-        "Put the drawing beside the postcard. The letters spelling out CASERMA REGINA have gone. A round white tower stands to one side of the entrance and each window on the ground floor has its own deep patch of shade.",
-        "These were the quarters of the Italian army. The navy had its own barracks down by the water. From the street above town the line of the windows makes it easy to see how far the site falls away."
+        "There are two men on the pavement outside the barracks. Stand beside the one on the left and look along the wall. Every window has a wedge of darkness to itself.",
+        "Now put the architect’s drawing beside the postcard. The great doorway is there in both. The name CASERMA REGINA above it has gone. And somebody has added a round white tower on the right.",
+        "The navy had its own quarters down by the water. Here the Italian army had enough ground behind the building for a football pitch. The plan even makes room for the men who shod the horses."
       ],
-      "rests": "The 1934 drawing records a proposal. The postcard and a later photograph guide the front we show. The rear is less well documented.",
+      "rests": "Rodolfo Petracco signed the design in 1934. The postcard shows which parts changed before the photographer came. A later photograph takes us into the corridor. The rooms behind the front and the trees in the square are our reconstruction.",
       "sources": [
         {"text": "Postcard, “Porto Lago (Egeo), Caserma 10° R.to Fanteria”, about 1936, in AIAL’s booklet for the eightieth anniversary of the battle, 2023", "url": "https://www.gd15.it/wp-content/uploads/2023/06/80.of_.leros_.battle_opuscolo-ITA.3-1.pdf"},
         {"text": "Martinoli and Perotti 1999, pp. 242–244", "url": "https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=268"},
@@ -486,21 +488,21 @@
       "pair": {"was": "postcard", "caption": "The barracks on a postcard from about 1936, beside a view from the model.", "credit": "Postcard reproduced by AIAL, 2023"},
       "map": {"x": 528, "y": 88, "pin": [-46, -8], "pinSmall": [-28, 2]},
       "stills": [
-        {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky"},
+        {"view": "front", "alt": "The barracks from the open cement across the street, its two flag masts against the sky", "caption": "The two rows of windows keep level while the street runs downhill."},
         {"view": "hero", "alt": "The orderly’s desk in the hall, with the day’s timetable in the typewriter, a telephone and a lamp", "caption": "On the orderly’s desk, the day’s timetable is still in the typewriter."},
-        {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood"},
+        {"view": "card", "alt": "The barracks seen from where the postcard’s photographer stood", "caption": "Use the two men on the postcard to judge the height of the entrance."},
         {"view": "frontal", "alt": "The recess head on, three doors under three windows between rounded corners"},
-        {"view": "portal", "alt": "Half-round piers and iron doors with bent bars"},
-        {"view": "corner", "alt": "A rounded corner rising from the pavement to the parapet"},
+        {"view": "portal", "alt": "Half-round piers and iron doors with bent bars", "caption": "The bars in the doors bend out of the plane of the ironwork."},
+        {"view": "corner", "alt": "A rounded corner rising from the pavement to the parapet", "caption": "The round tower on the postcard rises straight from the pavement."},
         {"view": "ribbon", "alt": "Two rows of windows between thin white bands"},
         {"view": "niche", "alt": "A small window at the bottom of a deep splayed opening"},
         {"view": "hall", "alt": "The hall behind the doors, tiled in red, cream and black"},
-        {"view": "passage", "alt": "The long passage, its tiles set cornerwise between black borders"},
+        {"view": "passage", "alt": "The long passage, its tiles set cornerwise between black borders", "caption": "Two lines of black tiles run the length of the passage. Between them the squares stand on a corner."},
         {"view": "end", "alt": "The south end, a storey lower at the edge"}
       ],
       "tale": {
-        "title": "The children’s home",
-        "text": "The Greek state later used the barracks to house children with disabilities. The rooms and the long corridors had been laid out for an infantry regiment."
+        "title": "The long corridor",
+        "text": "After the war the Greek state used the former barracks as a home for children with disabilities. The children inherited the long corridors and the high windows of a building designed for soldiers."
       },
       "walk": "Approach the three glazed doors and follow the slope to the end of the range.",
       "more": {"text": "See the location in the island model", "url": "https://confrantzeskos.github.io/Portolago-Leros/island.html?place=24#model"}
