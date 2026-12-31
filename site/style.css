@@ -603,3 +603,11 @@ main:not(.one-building) .masonry.short>figure:nth-of-type(n+13),.one-building .m
 .walk-stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fffaf0d9;pointer-events:none}
 .walk-stick[hidden]{display:none}
 @media(max-width:820px){.walk-bar{left:10px;right:10px;bottom:10px;flex-wrap:wrap}.walk-bar p{display:none}.walk-stick{left:16px;bottom:18px;width:112px;height:112px}}
+
+/* On foot in one building */
+.onfoot main{padding:0;position:relative}
+.onfoot #stage{height:calc(100svh - 150px);min-height:440px;background:#9fb3b0}
+.onfoot #model-wait{bottom:72px;color:#fffaf0;background:var(--water)}
+.onfoot-bar{display:flex;align-items:center;gap:10px clamp(18px,3vw,52px);padding:14px var(--edge);min-height:72px;flex-wrap:wrap;font-size:17px}
+.onfoot-bar h1{font:400 clamp(24px,2vw,34px)/1.1 var(--serif);letter-spacing:-.02em}.onfoot-bar h1 a{text-decoration:none}
+.onfoot-bar .stops{display:flex;gap:6px 22px;flex-wrap:wrap;margin-right:auto}.onfoot-bar .stops button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:inherit;padding:8px 0}
