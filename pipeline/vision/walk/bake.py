@@ -13,6 +13,7 @@ What this leaves out: the sheen of polished floors, glass, and the grain of plas
 """
 
 import argparse
+import hashlib
 import re
 import sys
 import time
@@ -204,8 +205,8 @@ def plain(mats):
                 for m in (q.inputs[x] for x in ("Metallic", "Subsurface Weight", "Transmission Weight")):
                     for l in list(m.links): undo.append((t.links.new, l.from_socket, m)); t.links.remove(l)
                     undo.append((setattr, m, "default_value", m.default_value)); m.default_value = 0
-            elif q.type in ("BSDF_TRANSLUCENT", "BSDF_GLOSSY", "BSDF_METALLIC"):
-                d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = q.inputs[0].default_value
+            elif q.type in ("BSDF_TRANSLUCENT", "BSDF_GLOSSY", "BSDF_METALLIC", "BSDF_GLASS"):
+                d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = (0.46, 0.53, 0.49, 1) if q.type == "BSDF_GLASS" else q.inputs[0].default_value        # a tumbler is a pale green grey
                 for l in list(q.inputs[0].links): t.links.new(l.from_socket, d.inputs[0])
                 for l in list(q.outputs[0].links): undo.append((t.links.new, q.outputs[0], l.to_socket)); t.links.new(d.outputs[0], l.to_socket)
     return undo
@@ -278,20 +279,24 @@ def light_on(spot, aside, over, rays):
 
 
 # A first look with few rays finds the half that lie buried; the rays are then spent on the rest.
-if a.cards and Path(a.cards).exists():
-    kept = np.load(a.cards); spot, sides, soft = kept["spot"], kept["sides"], kept["soft"]; aside = None; say(len(spot), "cards read again")
+# Kept light belongs to one shape on one ground: on another it tears the walls, so it carries a mark and is measured again when the mark differs.
+mark = hashlib.sha256(np.round(at, 3).astype(np.float32).tobytes() + np.round([a.ground, *a.at], 3).tobytes()).hexdigest()
+kept = np.load(a.cards) if a.cards and Path(a.cards).exists() else {}
+if "mark" in kept and str(kept["mark"]) == mark:
+    spot, sides, soft = kept["spot"], kept["sides"], kept["soft"]; aside = None; say(len(spot), "cards read again")
 else:
     lit = light_on(spot, aside, over, 3).max(1) > 1e-4; spot, sides, aside, over = spot[lit], sides[lit], aside[lit], over[lit]
     soft = light_on(spot, aside, over, a.rays)
-    if a.cards: np.savez(a.cards, spot=spot, sides=sides, soft=soft)
+    if a.cards: np.savez(a.cards, spot=spot, sides=sides, soft=soft, mark=mark)
 
 shine = np.zeros(n)
 for i, mat in enumerate(me.materials):                                  # what shines shows its own colour
     for q in (mat.node_tree.nodes if mat and mat.node_tree else []):
         if q.type not in ("BSDF_PRINCIPLED", "EMISSION"): continue
         name = "Emission Strength" if q.type == "BSDF_PRINCIPLED" else "Strength"; force = q.inputs[name].default_value
-        if force <= 0: continue
-        mine = np.unique(tri[what == i]); paint[mine] = np.array(q.inputs["Emission Color" if q.type == "BSDF_PRINCIPLED" else "Color"].default_value[:3])
+        glow = q.inputs["Emission Color" if q.type == "BSDF_PRINCIPLED" else "Color"]
+        if force <= 0 or (not glow.links and max(glow.default_value[:3]) <= 0): continue        # scanned fruit comes with a lamp of full strength and no colour
+        mine = np.unique(tri[what == i]); paint[mine] = np.array(glow.default_value[:3])
         shine[mine] = min(3.9, max(1.2, force))
 np.savez(a.out, at=at.astype(np.float32), tri=tri.astype(np.int32), nor=nor.astype(np.float32), paint=paint.astype(np.float32), shine=shine, spot=spot, sides=sides, soft=soft, near=a.near)
 print("for site/inside.json:", {"sun": [round(float(x), 5) for x in (sin(b) * cos(h), sin(h), -cos(b) * cos(h))], "strength": [round(3.6 / 3.14159 * x, 4) for x in (1, 0.93, 0.83)]})

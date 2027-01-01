@@ -114,6 +114,19 @@ def crossings(p, q, way, A, U, V, box):
     return t
 
 
+@njit(parallel=True, cache=True)
+def open_at(P, Q, R, way, A, U, V, box, tries, free):
+    """A point of each triangle from which one can look straight out for `free` metres, or nan: the bottom of a joint is seen, what lies behind plaster is not."""
+    out = np.full((len(P), 3), np.nan)
+    for i in prange(len(P)):
+        for k in range(tries):
+            u, v = (0.5 + k * 0.7548776662466927) % 1.0, (0.5 + k * 0.5698402909980532) % 1.0
+            if u + v > 1: u, v = 1 - u, 1 - v
+            o = P[i] + (Q[i] - P[i]) * u + (R[i] - P[i]) * v
+            if meets(o + way[i] * 0.002, way[i] * free, A, U, V, box, 1e-3, 1.0, False) == 2: out[i] = o; break
+    return out
+
+
 one, two, three = at[tri[:, 0]], at[tri[:, 1]], at[tri[:, 2]]; all_ = np.stack([one, two, three]); A, U, V = one.copy(), two - one, three - one
 box = grow(all_.min(0), all_.max(0), all_.mean(0)); say(len(tri), "triangles in", len(box[0]), "boxes"); del all_, one, two, three
 tree = cKDTree(spot)
@@ -219,6 +232,20 @@ for side in (1, -1):
     tri[leap[r], k] = n + np.arange(len(alone)); at, nor, paint, shine, place, c, c2, hits, hits2 = (np.concatenate([y, y[alone]]) for y in (at, nor, paint, shine, place, c, c2, hits, hits2))
     (c if side == 1 else c2)[n:] = g[r]; fixed += len(alone)
 say("leaps mended", fixed)
+# No card lies in a joint two centimetres wide, yet the eye looks into it. Where a face has corners that no card saw on one side, and one can look straight out from some
+# point of it on that side, it gets the light that falls there. Without that it would borrow the light of its other side, or be dropped: a black line in the wall.
+kept = 0
+for side in (1, -1):
+    f, a = (c, hits) if side == 1 else (c2, hits2); lost = np.flatnonzero(~a[tri].all(1) & (np.abs(at[tri]).max(2).max(1) < near + 6) & (shine[tri] <= 0).all(1)); t = tri[lost]
+    P, Q, R = at[t[:, 0]].astype(np.float64), at[t[:, 1]].astype(np.float64), at[t[:, 2]].astype(np.float64); way = np.cross(Q - P, R - P); way /= np.linalg.norm(way, axis=1)[:, None] + 1e-15
+    way *= np.where((way * nor[t].mean(1)).sum(1) < 0, -side, side)[:, None]; spot_ = open_at(P, Q, R, way, A, U, V, box, 48, 0.3); good = np.flatnonzero(~np.isnan(spot_[:, 0]) & (np.linalg.norm(way, axis=1) > 0.5))
+    g, lit = np.zeros((len(good), 3)), np.zeros(len(good), bool)
+    for i in range(0, len(good), 400000):
+        s = slice(i, i + 400000); pos = spot_[good[s]] + way[good[s]] * 0.03; _, found = tree.query(pos, k=MANY, distance_upper_bound=FAR, workers=4); g[s], lit[s] = carry(pos, way[good[s]], found, spot, sides, soft, A, U, V, box)
+    own = lost[good][lit]; n = len(at); alone = tri[own].ravel(); tri[own] = n + np.arange(len(alone)).reshape(-1, 3); was, had = f[alone], a[alone]; joint = np.repeat(g[lit], 3, 0)
+    at, nor, paint, shine, place, c, c2, hits, hits2 = (np.concatenate([y, y[alone]]) for y in (at, nor, paint, shine, place, c, c2, hits, hits2))
+    (c if side == 1 else c2)[n:] = np.where(had[:, None], np.maximum(was, 0.4 * joint), 0.7 * joint); (hits if side == 1 else hits2)[n:] = True; kept += len(own)        # a joint takes about seven tenths of the wall's light
+say("joints kept", kept)
 # A corner that no card can see takes the light of the corners it is joined to, step by step along its own surface, which ends at every line that was cut. So a strip behind
 # a frame isn't a hole, and nothing is borrowed through a ceiling or from the other side of a wall. Then a corner far darker than those it is joined to is lifted:
 # a lone card in a pocket behind a lamp says nothing of the wall.

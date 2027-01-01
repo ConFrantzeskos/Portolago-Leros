@@ -113,7 +113,7 @@ for i in graph.object_instances:
         spare = []
         for b in np.unique(body):
             own = cut[body == b]; rings, loose = loops(own); spare += loose; whole = filled(rings)
-            merged = linemerge([LineString(q) for q in own if (q[0] != q[1]).any()] or [LineString()])         # the same again without closing any gap: what either finds is there
+            run = [LineString(q) for q in own if (q[0] != q[1]).any()]; merged = linemerge(run) if run else LineString()         # the same again without closing any gap: what either finds is there
             whole = whole.union(filled([g.coords for g in getattr(merged, "geoms", [merged]) if len(g.coords) > 3 and g.coords[0] == g.coords[-1]]))
             if not whole.is_empty: bricks[z].append(whole)
         rings, loose = loops(spare, 0.006)                               # a wall whose faces share no corner: its lines close only when all are put together
