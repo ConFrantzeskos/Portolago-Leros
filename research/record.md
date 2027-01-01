@@ -43,7 +43,7 @@ python3 research/record.py write           # the whole of it as open tables, in 
 
 ## Where it stands on its first day
 
-`gaps` prints it afresh. On 1 January, 16:00 UTC: about 800 claims on about 200 things. Fewer than one in ten has come to 3. A third still name their source in words only, mostly the ground. The places of the buildings are the strongest part.
+`gaps` prints it afresh. On 1 January, 15:40 UTC: about 800 claims on about 200 things. Fewer than one in ten has come to 3. A third still name their source in words only, mostly the ground. The places of the buildings are the strongest part.
 
 **Rooms and surfaces are the weakest.** What we built there was explained in a page of prose, [inferred.md](../film/site/review/inferred.md), which could be read and not asked. It is now [record/rooms-and-surfaces.csv](record/rooms-and-surfaces.csv), one row for each statement: 94 of them, more than half ours and not the architects'. In the table an `i` marks what is inferred and a `?` what nobody knows. One statement about the hotel had no source to give, so it stands there as not known until somebody finds one.
 

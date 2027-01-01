@@ -197,7 +197,7 @@ def parts(rec):
             if key not in rec.things:
                 rec.thing(key, r["name"], "part", int(r["layer"]), r["state"] or "built", path.stem)
             rec.claim(key, r["asks"], r["says"], [r["words"]], unit=r["unit"], out_by=r["out_by"], period=r["period"], grade=r["grade"], basis=r["basis"],
-                      judged=[r["judged"]] if r["judged"] else [], kept_in=f"research/record/{path.name}", part=r["n"])
+                      judged=[r["judged"]] if r["judged"] else [], roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()], kept_in=f"research/record/{path.name}", part=r["n"])
 
 
 def gather():
@@ -306,4 +306,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except BrokenPipeError:                      # somebody piped it into head
+        sys.stderr.close()
