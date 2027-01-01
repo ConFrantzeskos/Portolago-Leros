@@ -161,14 +161,14 @@ def shell(o):
         way = rnd.random()
         lights(o, path, s, 7.10, w, HEAD - 7.10, leaves, -SKIN, curtain=0.42 if way < 0.35 else None, blind=0.36 if way > 0.86 else None)
 
-    def low(s, w=WIDE):
+    def low(s, w=WIDE, glass=1.95, foot=2.31, head=3.28, leaves=3):
         """One window of the ground floor in its splayed recess."""
-        a, b, n = s - w / 2, s + w / 2, 0.975 * w / WIDE
+        a, b, n, t = s - w / 2, s + w / 2, glass / 2, foot - 2.31
         outer.append(box(a, 2.01, b, 3.83))
-        inner.append(rect(s, 2.31, 2 * n, 0.97))
-        niche(o, path, (a, b, 2.01, 3.83), (s - n, s + n, 2.31, 3.28), SKIN)
-        o.trims.profile(path, [(-SKIN - 0.10, 2.215), (-SKIN + 0.165, 2.215), (-SKIN + 0.165, 2.225), (-SKIN + 0.18, 2.215), (-SKIN + 0.18, 2.29), (-SKIN - 0.10, 2.315)], "trim", s - n - 0.045, s + n + 0.045)
-        lights(o, path, s, 2.31, 2 * n, 0.97, 3, -SKIN - 0.06, curtain=0.40 if rnd.random() < 0.5 else None)
+        inner.append(rect(s, foot, 2 * n, head - foot))
+        niche(o, path, (a, b, 2.01, 3.83), (s - n, s + n, foot, head), SKIN)
+        o.trims.profile(path, [(-SKIN - 0.10, 2.215 + t), (-SKIN + 0.165, 2.215 + t), (-SKIN + 0.165, 2.225 + t), (-SKIN + 0.18, 2.215 + t), (-SKIN + 0.18, 2.29 + t), (-SKIN - 0.10, 2.315 + t)], "trim", s - n - 0.045, s + n + 0.045)
+        lights(o, path, s, foot, 2 * n, head - foot, leaves, -SKIN - 0.06, curtain=0.40 if rnd.random() < 0.5 else None)
 
     for side, f in ((-1, left), (1, right)):
         spans = bays(side)
@@ -179,15 +179,18 @@ def shell(o):
         band(o, path, a, b, 6.85, 0.13, 0.13)
         band(o, path, a, b, HEAD, 0.15, 0.13)
         band(o, path, a, b, 1.88, 0.13, 0.13)
-    # The end walls: a long window near the front, seen in the postcard, and a narrow one further back.
+    # The end walls: one long window near the front, whose near edge the postcard has too, and a narrow one behind it on the same bands, as the
+    # street picture shows them once its station is solved with the building 14 m deep. The other end is taken to be alike (inferred).
     for f in (west, east):
-        for y0, y1, n in ((0.97, 3.71, 4), (3.97, 6.71, 4), (9.9, 11.2, 2)):
+        for y0, y1, n in ((0.97, 5.30, 6), (6.47, 7.70, 2)):
             strip(f(FRONT + (y0 + y1) / 2), y1 - y0, n)
-            low(f(FRONT + (y0 + y1) / 2), y1 - y0)
-        for y0, y1 in ((0.43, 7.30), (9.3, 11.8)):
-            a, b = sorted((f(FRONT + y0), f(FRONT + y1)))
-            for z, h, d in ((6.85, 0.13, 0.13), (HEAD, 0.15, 0.13), (1.88, 0.13, 0.13)):
-                band(o, path, a, b, z, h, d)
+        # Below, the glass is nearly as wide and the splay beside it the same 0.61 m as on the front: near edge, head and foot from the postcard.
+        for y0, y1, n in ((1.13, 5.30, 6), (6.98, 7.66, 1)):
+            low(f(FRONT + (y0 + y1) / 2), y1 - y0 + 1.22, y1 - y0, 2.10, 3.34, n)
+        for y1, rows in ((7.95, ((6.85, 0.13), (HEAD, 0.15))), (8.50, ((1.88, 0.13),))):
+            a, b = sorted((f(FRONT + 0.43), f(FRONT + y1)))
+            for z, h in rows:
+                band(o, path, a, b, z, h, 0.13)
     # Three windows over the portal, their splayed sides running down to the lintel.
     for a, b, p, q, n in ((-4.78, -2.37, -4.34, -3.02, 2), (-1.86, 1.86, -1.32, 1.32, 4), (2.37, 4.78, 3.02, 4.34, 2)):
         outer.append(box(mid(a), LINTEL - 0.005, mid(b), 8.50))
@@ -254,13 +257,13 @@ def attic(o):
     o.floors.slab(inside, 10.10, 10.62, "roof", under="inside")
     for x0, x1 in ((-END + 0.40, LEFT + 0.02), (RIGHT - 0.02, END - 0.40)):
         o.floors.slab(box(x0, FRONT + 0.40, x1, BACK - 0.40), 9.10, 9.32, "roof", under="inside")
-    # Two chimneys at each end of the upper roof, a small one near each corner: the postcard and the photograph from the square. The rear pair on the right is (inferred).
-    for x, front in ((LEFT + 0.50, FRONT + 1.35), (RIGHT - 0.50, FRONT + 1.10)):
-        for py in (front, BACK - 1.50):
-            o.walls.slab(box(x - 0.24, py - 0.24, x + 0.24, py + 0.24), 10.55, 11.92, "wall")
+    # Two chimneys at each end of the upper roof, the front one in both photographs, the second in the street picture. The second on the right is (inferred).
+    for x, front in ((LEFT + 0.62, FRONT + 1.42), (RIGHT - 0.62, FRONT + 1.10)):
+        for py in (front, FRONT + 8.46):
+            o.walls.slab(box(x - 0.24, py - 0.24, x + 0.24, py + 0.24), 10.55, 11.98, "wall")
             for u, v in ((-0.19, -0.19), (0.19, -0.19), (0.19, 0.19), (-0.19, 0.19)):
-                o.walls.slab(box(x + u - 0.05, py + v - 0.05, x + u + 0.05, py + v + 0.05), 11.92, 12.08, "wall")
-            o.trims.slab(box(x - 0.29, py - 0.29, x + 0.29, py + 0.29), 12.08, 12.16, "trim")
+                o.walls.slab(box(x + u - 0.05, py + v - 0.05, x + u + 0.05, py + v + 0.05), 11.98, 12.16, "wall")
+            o.trims.slab(box(x - 0.29, py - 0.29, x + 0.29, py + 0.29), 12.16, 12.24, "trim")
 
 
 def portal(o):
