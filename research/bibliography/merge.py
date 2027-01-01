@@ -4,7 +4,9 @@
     python3 research/bibliography/merge.py compare builder.csv codex.csv
 
 Two rows are one work when their titles agree, whatever the accents, points and capitals, and their years don't
-quarrel, or when they give the same web address. The fuller row wins; the best state of reading is kept.
+quarrel; a title of a word or two needs its author and year to agree as well. Two rows with the same web address are one
+work too, unless their titles and their authors have no word in common: then one page speaks of two works.
+The fuller row wins; the best state of reading is kept. A list given twice counts as it does once.
 `compare` says how many works each of two lists has, how many both have, and from that how many both may be missing
 (a times b, divided by c). That holds only for lists made without sight of each other, and it counts what can be found
 by searching the way we both search. What nobody has catalogued stays outside it.
@@ -57,17 +59,29 @@ def rows(path):
                 yield r
 
 
+def akin(a, b):
+    """Whether two rows on one web page may be the same work: a word of four letters or more in common, or nothing to tell them apart by."""
+    for c in ("title", "author"):
+        one, two = ({w for w in plain(x[c]).split() if len(w) > 3} for x in (a, b))
+        if one & two or c == "title" and not (one and two):
+            return True
+    return False
+
+
 def merge(lists):
     works, by_title, by_address = [], {}, {}
     for r in lists:
         title, web, when = plain(r["title"])[:70], address(r["where_to_read"]), year(r["year"])
         hit = None
-        for n in by_title.get(title, []) if len(title) > 11 else []:
+        for n in by_title.get(title, []):
             other = year(works[n]["year"])
+            if len(title) <= 11 and (when != other or plain(r["author"]) != plain(works[n]["author"])):
+                continue
             if not when or not other or abs(int(when) - int(other)) <= 1:
                 hit = n
+                break
         if hit is None and web:
-            hit = by_address.get(web)
+            hit = next((n for n in by_address.get(web, []) if akin(r, works[n])), None)
         if hit is None:
             hit = len(works)
             works.append(dict(r))
@@ -82,7 +96,7 @@ def merge(lists):
             w["state"] = best
         by_title.setdefault(title, []).append(hit)
         if web:
-            by_address.setdefault(web, hit)
+            by_address.setdefault(web, []).append(hit)
     return works
 
 
