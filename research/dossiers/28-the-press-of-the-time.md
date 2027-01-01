@@ -127,7 +127,7 @@ A newspaper's claim stays a newspaper's claim here. One agency message in twenty
 
 | Date | What it says | Where | Read |
 |---|---|---|---|
-| 1940 | Lero 71.5 km², 13,657 people. Chief place "Porto Lago 3.300". | [Dizionario di politica II](https://archive.org/details/aa.-vv.-dizionario-di-politica.-a-cura-del-pnf.-volume-2-e-l-ocr-1940), table | in part |
+| 1940 | Lero 71.5 km², 13,657 people. Chief place "Porto Lago 3.300", which is Santa Marina's figure of 1922 ([29](29-what-the-census-counted.md)). | [Dizionario di politica II](https://archive.org/details/aa.-vv.-dizionario-di-politica.-a-cura-del-pnf.-volume-2-e-l-ocr-1940), table | in part |
 | 21 to 23 April 1940 | The feast of work and of the birth of Rome draws great numbers at Lero and Calino. | [Il Piccolo, 23 April](https://archive.org/details/Piccolo_1940-04-23) | full text |
 | 20 to 21 Sept. 1940 | British message: "Hangars, barracks and a harbour jetty were hit in Portolago Bay." | North China Daily News and China Mail, 21 Sept. | extract; one message |
 | 14 Oct. 1940 | War bulletin 129: aircraft attacked Porto Lago, "centrando la chiesa cattolica e altri edifici civili", 34 dead and 20 wounded. | [Collected bulletins](https://archive.org/details/bollettini-di-guerra-del-comando-supermo-1940-43) | full text; every print is this one bulletin |
@@ -163,7 +163,7 @@ Each line has two roots that do not lean on each other. Nobody has yet read them
 
 ## What stands on one print alone
 
-The Milan firm. The Governor as INCIS's organ. Naples as the air force's building office. The hotel being built in October 1930. The goats. Forty workmen. The pink and red houses. "Porto Lago 3.300". Use none of them without its source beside it.
+The Milan firm. The Governor as INCIS's organ. Naples as the air force's building office. The hotel being built in October 1930. The goats. Forty workmen. The pink and red houses. Use none of them without its source beside it.
 
 ## False friends
 
@@ -232,7 +232,7 @@ Some seven hundred and fifty searches by word, one row for each round in [search
 
 Nothing below has been changed yet. Each is for the file's own desk.
 
-- **[13](13-the-people.md), lines 7 and 19, and [26](26-what-the-books-add.md), line 16. People in 1936.** The island's 13,657 stands printed again in 1940. The same table gives "Porto Lago 3.300", which would be the first printed figure for the town. Be careful: 3,300 is also the figure for S. Marina in the [atlas of 1928](https://archive.org/details/atlantedellecolo00bara), so the table may have carried it over. That is our inference. The census's 8,764 is the municipality.
+- **[13](13-the-people.md), lines 7 and 19, and [26](26-what-the-books-add.md), line 16. People in 1936.** The island's 13,657 stands printed again in 1940. The same table gives "Porto Lago 3.300". That is the count of Santa Marina in 1922 under the wrong name ([29](29-what-the-census-counted.md)). The census's 8,764 is the municipality.
 - **13, line 38. The census.** The file says ISTAT's site refuses. On 31 December its volumes of 1931 and 1936 opened, and agree with the scan we use.
 - **13, line 27. The church.** A parish of Portolago is paid by the state from 1 July 1927. The file begins with services in 1933.
 - **[11](11-how-the-town-came-to-be.md), line 7. Who planned the town.** The press names nobody. It does show how the error about De Vecchi began: Africa Italiana in 1939 credits the "Quadrumviro" with the whole. That is praise of a governor in office, no proof against the file.

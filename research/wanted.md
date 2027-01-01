@@ -295,7 +295,6 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Alberghini, *Storia Militare* nos. 149 (2006) and 278 (2016) (r2). *L'Italia a Rodi*, 1946 (r2).
 - Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
 - *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
-- ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
 - ~~Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).~~ **Identified (File 24, E0011):** Dimitris Isichos, *Η πόλη του Λακκιού της Λέρου – La città di Portolago* and *Η νήσος Λέρος, το απόρθητο νησί του Μεσογείου* (Athens, 2014); physical volumes still needed.
 - Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
@@ -356,7 +355,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 ### The people (File 13) · 28 December follow-up
 
 [File 13](dossiers/13-the-people.md) and [register](dossiers/13-the-people.csv). Offline population, garrison, club, school, and parish archives needed:
-- **ISTAT *VII* (1931) & *VIII* (21 April 1936) *Censimento della Popolazione*, Vol. V (pp. 126–131):** Both `ebiblio.istat.it` PDFs returned `HTTP 403` (`refused`) to automated access and AIAL's Issuu excerpt (`censimento.1936_dodecaneso`) blocks automated reading; open manually in a browser or library copy to recover Leros *frazioni* (Portolago town vs old villages), military vs civil split, sex, nationality, and religious community counts (Orthodox, Catholic, Jewish, Muslim).
+- **ISTAT censuses of 1931 and 1936, vol. V:** read, see [dossier 29](dossiers/29-what-the-census-counted.md). Still wanted: the town of Portolago alone in 1936, and soldiers apart from workmen, from the registers at GAK Leros.
 - **1938 peacetime garrison muster & family rolls:** **USMM / USAM / AUSSME** (Rome) and **GAK Rhodes** for exact 1938 Navy, Air Force, Army, Guardia di Finanza, and Carabinieri strengths, I.N.C.I.S. household lists, mixed-marriage counts, and exact 1922 Asia Minor refugee settlement numbers on Leros.
 - **1930s football, sports ground (*campo sportivo*), & *Dopolavoro* / *Balilla* clubs:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files) — zero 1930s Leros football club names, match fixtures, or club membership rolls survive online.
 - **Pre-1942 Catholic parish priests (*parroci*) & Portolago Italian school rolls:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) for priests serving *Casa del Balilla* and *San Francesco* before Jesuit Don Igino Lega (Feb 1942), and the **Suore Apostole del Sacro Cuore** general archive (Rome) for the ~10 pre-war sisters and pupil counts at Portolago's *Scuola Elementare e Asilo*.

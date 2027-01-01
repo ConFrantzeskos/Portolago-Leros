@@ -16,7 +16,7 @@
 - **Census & population series (island-wide vs town):**
   - **1931 (ISTAT *VII Censimento*):** **6,158** present inhabitants on Leros (`questions.md` Q4) — **checked**.
   - **15 July 1933 (Lago programme to Rome):** Planned Portolago for **just over 1,200 Italians** (over half civilians; `X0183` / `C014`) — **checked**.
-  - **21 April 1936 (ISTAT *VIII Censimento*, Vol. V):** **13,657** present inhabitants on Leros (`+7,499` / `+121.8%` over 1931; `16,711` Italians across the entire Dodecanese out of ~`120,000`–`140,848`; `questions.md` Q4; `E0029`) — **checked** (island total; `frazioni` sub-table offline).
+  - **21 April 1936 (ISTAT *VIII Censimento*, Vol. V):** **13,657** present inhabitants on Leros (`+7,499` / `+121.8%` over 1931; `16,711` Italians across the entire Dodecanese out of ~`120,000`–`140,848`; `questions.md` Q4; `E0029`) — **checked**. The split by municipality, nationality and home is now read on the page: [29](29-what-the-census-counted.md).
   - **June 1940 (outbreak of war):** AIAL (`E0028`) cites **`~12,000` Italians (military & civilian) + `~6,000` Dodecanesians** across Leros — **checked** (single institutional estimate).
   - **8 September 1943 (Armistice):** USMM Vol. XVI records **`7,603` uniformed servicemen + `~700` militarised civilians = `~8,320` Italian military personnel** (~75% Regia Marina; `C036`) — **checked**.
   - **2021 Greek ELSTAT census:** **7,992** on Leros; **2,093** in Lakki (`C054`) — **checked**.
@@ -29,13 +29,13 @@
 
 ## Disputed
 
-- **1936–1939 Portolago town population:** Unsourced secondary articles claim `"7,500"` (1936, misreading the `+7,499` island delta), `"over 8,000"`, or `"30,000"` (`protothema.gr`), while Lago's 1933 programme planned `~1,200` Italians and architectural summaries estimate `~2,000`–`4,000` inside the planned town. Unresolved without the ISTAT 1936 *frazioni* table.
+- **1936–1939 Portolago town population:** Unsourced secondary articles claim `"7,500"` (1936, misreading the `+7,499` island delta), `"over 8,000"`, or `"30,000"` (`protothema.gr`), while Lago's 1933 programme planned `~1,200` Italians and architectural summaries estimate `~2,000`–`4,000` inside the planned town. The 1936 tables go down to municipalities only: Portolago 8,764 present, of them about 2,500 with a home there ([29](29-what-the-census-counted.md)). The town alone is still not known.
 - **Panagia Limniotissa chapel on the School site (`C028`):** Sources disagree on whether the pre-existing Orthodox chapel was demolished when the 1934–36 Portolago school was built or incorporated upstairs.
 - **A.N.M.I. supervision of the School (`building-school.check.md`):** `lakkischool.weebly.com` states Italian schools *operated* under A.N.M.I. oversight, not that A.N.M.I. supervised building construction.
 
 ## Not known
 
-- **ISTAT 1931 & 1936 Leros sub-tables (*frazioni*, military vs civil, religion, sex, nationality):** Both `ebiblio.istat.it` PDFs returned `HTTP 403` (`refused`), and AIAL's Issuu excerpt (`censimento.1936_dodecaneso`) blocks automated reading. **Where it lies:** ISTAT *VII* (1931) & *VIII* (1936) *Censimento* Vol. V (pp. 126–131, manual browser check or library copy), plus **GAK Leros** civil/population registers.
+- **ISTAT 1931 & 1936:** read on 1 January 2027, see [29](29-what-the-census-counted.md). **Still open:** the town of Portolago by itself in 1936, and soldiers apart from workmen. **Where it lies:** civil and population registers, **GAK Leros**.
 - **1938 garrison muster & family rolls:** Exact 1938 headcount of Navy, Air Force, Army, and resident Italian families, plus counts of Asia Minor refugees, Jewish, Muslim, or foreign residents on Leros. **Where it lies:** **USMM / USAM / AUSSME** (Rome) and **GAK Rhodes**.
 - **1930s football clubs, sports grounds (*campo sportivo*), & *Dopolavoro* / *Balilla* membership:** Zero club names, match fixtures, or sports-ground plans found online. **Where it lies:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files).
 - **1935–1941 Catholic parish priests (*parroci*) & school rolls:** Names of Portolago's pre-1942 priests and exact pupil counts at *Scuola Elementare e Asilo*. **Where it lies:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) and **Apostole del Sacro Cuore** general archive (Rome).
