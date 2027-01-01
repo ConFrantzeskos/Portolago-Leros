@@ -49,4 +49,4 @@ Settled on 31 December from three cold readings: an architect's, a historian's a
 
 **What stays off.** The photographs of today belong to the live page and are bundled only when it is built, never kept here. Pictures that we may read but not show are listed with their rights in `research/catalogue/`. `MATERIAL.md` says what we hold and where each kind of thing went.
 
-Nothing here goes live until the owner has seen the preview and said yes.
+Live since 1 January 2027, on the owner's yes: https://confrantzeskos.github.io/Portolago-Leros/ . Only the builder puts a change there, after `test_site.py` and a look at every page it touches. A page of a new kind goes to the owner first.
