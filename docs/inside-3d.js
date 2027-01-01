@@ -4229,7 +4229,9 @@ float drift(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3.0 - 2.0 * f);
              mix(mix(dot3(i + vec3(0,0,1)), dot3(i + vec3(1,0,1)), f.x), mix(dot3(i + vec3(0,1,1)), dot3(i + vec3(1,1,1)), f.x), f.y), f.z) - 0.5; }
 float grain(vec3 p, float far) {
   return 1.0 + 0.10 * drift(p * 2.3) + 0.10 * drift(p * 17.0) * smoothstep(22.0, 8.0, far) + 0.16 * drift(p * 110.0) * smoothstep(6.0, 1.5, far); }
-`;async function Gw({stage:i,file:e,start:t,stops:n=[],onProgress:s=()=>{},onMove:r,onLeave:a,words:o,sun:c,strength:l,exposure:h=1.7}){let u=await fetch(e);if(!u.ok)throw new Error(e+" "+u.status);let f=[],d=0;if(u.body)for(let se=u.body.getReader();;){let{done:re,value:Te}=await se.read();if(re)break;f.push(Te),s(d+=Te.length)}let g=f.length?await new Blob(f).arrayBuffer():await u.arrayBuffer(),y=document.createElement("canvas");y.tabIndex=0,y.setAttribute("role","img"),y.setAttribute("aria-label",o.label);let m=new _c({canvas:y,antialias:!0,powerPreference:"high-performance"});m.toneMapping=ea,m.toneMappingExposure=h;let p=new Ir,x=new Lt(62,1,.1,400),v=await new Mc().setMeshoptDecoder($d).parseAsync(g,""),_=new Qi(16777215,1);_.position.set(...c).multiplyScalar(60),_.castShadow=!0;let S=matchMedia("(pointer: coarse)").matches,T=_.shadow.camera;_.shadow.mapSize.setScalar(S?2048:4096),_.shadow.bias=-4e-4,_.shadow.normalBias=.03,m.shadowMap.enabled=!0,m.shadowMap.type=wo,m.shadowMap.autoUpdate=!1,m.shadowMap.needsUpdate=!0,p.add(_);let b=new qr({vertexColors:!0,side:Xt,shadowSide:Xt});v.scene.traverse(se=>{se.isMesh&&se.geometry.attributes.color_2&&(b.defines={BOTH:1})}),b.onBeforeCompile=se=>{se.uniforms.sunlight={value:new Ue(...l)},se.vertexShader=`attribute vec4 color_1; varying vec3 vSoft, vAt;
+`;async function Gw({stage:i,file:e,start:t,stops:n=[],onProgress:s=()=>{},onMove:r,onLeave:a,words:o,sun:c,strength:l,exposure:h=1.7}){let u=await fetch(e);if(!u.ok)throw new Error(e+" "+u.status);let f=[],d=0;if(u.body)for(let se=u.body.getReader();;){let{done:re,value:Te}=await se.read();if(re)break;f.push(Te),s(d+=Te.length)}let g=f.length?await new Blob(f).arrayBuffer():await u.arrayBuffer(),y=document.createElement("canvas");y.tabIndex=0,y.setAttribute("role","img"),y.setAttribute("aria-label",o.label);let m=new _c({canvas:y,antialias:!0,powerPreference:"high-performance"});m.toneMapping=ea,m.toneMappingExposure=h;let p=new Ir,x=new Lt(62,1,.1,400),v=await new Mc().setMeshoptDecoder($d).parseAsync(g,""),_=new Qi(16777215,1);_.position.set(...c).multiplyScalar(60),_.castShadow=!0;let S=matchMedia("(pointer: coarse)").matches,T=_.shadow.camera;_.shadow.mapSize.setScalar(S?2048:4096),_.shadow.bias=-4e-4,_.shadow.normalBias=.03,m.shadowMap.enabled=!0,m.shadowMap.type=wo,m.shadowMap.autoUpdate=!1,m.shadowMap.needsUpdate=!0,p.add(_);let b=new qr({vertexColors:!0,side:Xt,shadowSide:Xt});v.scene.traverse(se=>{se.isMesh&&se.geometry.attributes.color_2&&(b.defines={BOTH:1})}),b.onBeforeCompile=se=>{se.uniforms.sunlight={value:new Ue(...l)},se.vertexShader=`#undef varying
+#define varying centroid out
+attribute vec4 color_1; varying vec3 vSoft, vAt;
 #ifdef BOTH
 attribute vec4 color_2; varying vec3 vBack;
 #endif
@@ -4238,7 +4240,9 @@ vSoft = color_1.rgb * color_1.rgb * 4.0;
 #ifdef BOTH
 vBack = color_2.rgb * color_2.rgb * 4.0;
 #endif
-vAt = (modelMatrix * vec4(position, 1.0)).xyz;`),se.fragmentShader=`varying vec3 vSoft, vAt; uniform vec3 sunlight;
+vAt = (modelMatrix * vec4(position, 1.0)).xyz;`),se.fragmentShader=`#undef varying
+#define varying centroid in
+varying vec3 vSoft, vAt; uniform vec3 sunlight;
 #ifdef BOTH
 varying vec3 vBack;
 #endif
