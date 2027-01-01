@@ -885,7 +885,9 @@ class Site:
         w = W["inside"]
         for x in walks:
             for f in (x["file"], x["phone"]):
-                shutil.copy2(HERE / "walks" / f, self.out / f)
+                (self.out / f).unlink(missing_ok=True)
+                try: os.link(HERE / "walks" / f, self.out / f)              # half a gigabyte: no second copy where the disk can share it
+                except OSError: shutil.copy2(HERE / "walks" / f, self.out / f)
             x["plans"] = self.plans(x["key"])
             x["name"], x["en"] = PLACES[x["key"]]["it"], PLACES[x["key"]]["en"]
         shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
