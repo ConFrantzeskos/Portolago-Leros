@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions about Portolago</title>
+<style>
+@font-face{font-family:Baskervville;src:url(../../fonts/baskervville-latin-400-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{--ink:#1e2828;--paper:#f8f6ef;--accent:#8b3720;--line:#b7b6a9;background:var(--paper);color:var(--ink);margin:auto;padding:0 clamp(1rem,5vw,6rem) 4rem;max-width:108rem;font:1rem/1.5 system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #065f89;outline-offset:4px}
+header,nav,.slip,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:1.1rem 0;border-bottom:2px solid}
+.brand{font:1.6rem Baskervville,Georgia,serif}
+nav a,footer a,summary{display:inline-flex;min-height:44px;align-items:center}
+label,.slip,#count{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.choose{display:flex;align-items:center;gap:1rem;padding:1rem 0;max-width:24rem}
+select{font:inherit;background:transparent;color:inherit;border:1px solid var(--line);padding:.45em;width:100%;min-width:0;min-height:44px}
+main{display:grid;grid-template-rows:min-content 1fr;grid-template-columns:minmax(20rem,4fr) minmax(0,6fr);column-gap:clamp(2rem,5vw,6rem);padding:.5rem 0 2rem;align-items:start}
+.slip{padding:.45rem 0;border-block:1px solid var(--line)}
+#state{color:var(--accent)}
+h1,p{margin:0}
+h1{font:400 clamp(2.2rem,3.85vw,4.4rem)/1.06 Baskervville,Georgia,serif;letter-spacing:-.025em;margin:.5em 0;text-wrap:balance}
+#answer{font:clamp(1.23rem,1.6vw,1.7rem)/1.45 Baskervville,Georgia,serif}
+#proof{margin:1.6rem 0 0;padding:1rem 0;border-top:1px solid var(--line)}
+#source{overflow-wrap:anywhere;font-size:.92rem}
+details{margin-top:.45rem}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:.23em}
+summary::before{content:'+';margin-right:.5em;display:inline-block;text-decoration:none}
+details[open] summary::before{content:'−'}
+figure{margin:0;grid-column:2;grid-row:1/3}
+#zoom{display:flex;justify-content:center;background:#edeae1}
+img{display:block;width:100%;object-fit:contain;height:auto;max-height:64vh}
+figcaption{font-size:.9rem;margin-top:.8rem}
+#look{font-weight:550}
+#credit{display:inline-block;margin-top:.7rem;color:#4c5556;font-size:.83rem}
+footer{border-top:1px solid var(--line);padding-top:.5rem}
+footer #next{max-width:76%;text-align:right}
+[hidden]{display:none}
+@media(max-width:850px){
+main{display:flex;flex-direction:column;gap:1.2rem;padding:.35rem 0 1.3rem}
+article,aside,figure{width:100%}
+header{padding:.4rem 0}.brand{font-size:1.35rem}.choose{padding:.55rem 0}
+h1{font-size:clamp(2rem,6vw,3rem)}#answer{font-size:1.19rem}
+#proof{margin:0;padding:.7rem 0 0}
+img{max-height:49vh}
+}
+@media(max-width:459px){.choose label{position:absolute;clip-path:inset(100%)}nav{gap:.85rem}}
+@media(max-width:354px){header{flex-wrap:wrap;gap:0}nav{width:100%}}
+</style>
+<header>
+<span class="brand">Portolago</span>
+<nav aria-label="Questions"><a id="prev">Previous</a><span id="count"></span><a id="forward">Next</a></nav>
+</header>
+<p id="loading" role="status">Loading the archive…</p>
+<div class="choose" hidden>
+<label for="picker">Questions</label><select id="picker"><option value="" disabled>Browse all questions</option></select>
+</div>
+<main hidden>
+<article>
+<div class="slip"><span id="number"></span><span id="state"></span></div>
+<h1 tabindex="-1" id="q"></h1>
+<p id="answer"></p>
+</article>
+<figure>
+<a id="zoom"><img id="picture" alt=""></a>
+<figcaption><p id="look"></p><a id="full">Full size</a><br><a id="credit"></a></figcaption>
+</figure>
+<aside>
+<p id="proof"></p>
+<details><summary>Read the evidence</summary><p id="source"></p><a id="paper">Open the research file</a></details>
+</aside>
+</main>
+<footer hidden><a href="#01">First</a><a id="next"></a></footer>
+<noscript>JavaScript is required for this preview. <a href="questions.json">Read the questions as text</a>.</noscript>
+<script type="module">
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=value};
+const root='../../archive/';
+async function read(path){
+  const r=await fetch(path);
+  if(!r.ok) throw new Error(path);
+  return path.endsWith('.json')?r.json():r.text();
+}
+// The same archive credit and link as the building page.
+function credits(csv){
+  const map=new Map();
+  for(const line of csv.trim().split(/\r?\n/).slice(1)){
+    const fields=Array.from(line.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g),
+      m=>m[1].replace(/^"|"$/g,'').replaceAll('""','"'));
+    if(fields.length!==4)throw new Error('archive row');
+    map.set(fields[0],fields.slice(2));
+  }
+  return map;
+}
+try{
+  const [first,more,list]=await Promise.all([read('questions.json'),read('questions-more.json'),read(root+'list.csv')]);
+  const cards=first.concat(more), credit=credits(list), size=cards.length;
+  const number=c=>c.file.slice(0,2);
+  for(const c of cards)$('picker').add(new Option(number(c)+'   '+c.question,number(c)));
+  function draw(move){
+    const i=Math.max(0,cards.findIndex(c=>'#'+number(c)===location.hash));
+    const c=cards[i], previous=cards[(i+size-1)%size], next=cards[(i+1)%size];
+    const [who,address]=credit.get(c.picture);
+    text('q',c.question);document.title=c.question+' · Portolago';
+    $('picker').value='';text('count',number(c)+' / '+size);
+    text('number','Research file '+number(c));text('state',c.state);
+    text('answer',c.answer);text('source',c.source);
+    text('proof',c.settle);text('look',c.look);
+    $('paper').href='../../../../research/dossiers/'+c.file+'.md';
+    document.querySelector('details').open=false;
+    $('prev').href='#'+number(previous);
+    $('forward').href=$('next').href='#'+number(next);text('next',next.question+' →');
+    $('full').href=$('zoom').href=root+c.picture;
+    $('zoom').setAttribute('aria-label','Enlarge image. '+c.alt);
+    $('picture').alt=c.alt;
+    $('picture').src=root+(['square.jpg','flying-boats.jpg'].includes(c.picture)?c.picture:c.picture.replace('.jpg','-900.jpg'));
+    text('credit',who);$('credit').href=address;
+    if(move){
+      $('q').focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+  $('loading').hidden=true;
+  document.querySelectorAll('.choose,main,footer').forEach(e=>e.hidden=false);
+  draw(false);
+  $('picker').onchange=e=>location.hash=e.target.value;
+  addEventListener('hashchange',()=>draw(true));
+}catch(e){$('loading').hidden=false;text('loading','The archive could not load. Serve this preview from the repository root over HTTP.')}
+</script>
+</html>

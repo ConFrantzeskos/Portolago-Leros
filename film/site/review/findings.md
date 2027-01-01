@@ -38,6 +38,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 395 · Let the reader test a date against a picture
+
+- **What** · [Questions 01–26](ideas/questions.json) and a [working reading view](ideas/questions.html#10). Each question has a two-sentence answer, a judgement, an archive picture with alternative text, one detail to look for, a source and what to check next. Start at the bend in Via Querini. The sign can be read. What the shop sold needs its own evidence.
+- **Sources** · [The research files](../../../research/dossiers/) at `5a6ca40`, [the archive](../archive/list.csv) and [the separate census reading](evidence/istat-codex.md). The pictures are links to existing files. The preview takes the credits from the archive. [Three later questions](ideas/questions-more.json) keep the 2038 proposal, the British press and the census separate from the requested 26.
+- **Sheets** · 13 settled, four likely and nine open in the first 26. A judgement applies to the particular question. A settled design detail can still lack a delivery note. In 15 the early Italian planting is at the base. The age of any one street tree is open. In 29 the 8,764 are people present across the municipality. There is no estimate of the number living in the planned town.
+- **Seen by** · Cloud reviewer. Served the clone locally over HTTP. Chromium opened all 29 cards at 320, 390, 768, 1280, 1920 and 2560 CSS pixels. 174 checks of image decoding, credit and address, local destinations and page width. No horizontal overflow or missing requests. Keyboard next, last to first, previous, Back, focus and disclosure checked. No test of external hosts, physical phones or a screen reader.
+- **Inferred** · The cards edit the recorded readings. They add no independent historical witness. Check 05 against both full prints, 06 against the reel and 26 against the dispatch before strengthening those answers.
+- **Needs** · Builder to judge the copy and place the selected JSON in `site/`. Use `file` for the stem of the built page in `files/`, `picture` for the archive key and `settle` for the next test. The preview opens the working Markdown files instead. No production or live change.
+
 ## 394 · Five books go in, one comes out
 
 - **What** · `research/bibliography/merge.py`, `akin` and the web address fallback at `5a6ca40`. Five different books from 2015 to 2024 become one. They share the word *Leros* and a catalogue address. The same mistake joins a television programme to a magazine article. High confidence.
@@ -56,6 +65,8 @@ python3 merge.py compare codex.csv builder.csv
 ```
 
 ## 393 · The chart dates its compass correction. The market has one long way in.
+
+> **Credit check closed on the review branch at `f2c62de`.** Mac Codex removed the repeats. I read all 50 credits through the revised index and put back each repeat separately. Each raised a line 52 error. The five caption changes below still await the builder.
 
 - **What** · [Archive captions](../archive/list.csv) at `c109675`. Two changes with high confidence. The printing date of the chart is unknown. Three of the four ways into the market are doorways. A further three changes below separate what we can see from what we infer.
 - **Sources** · [Chart](../archive/bay-chart.jpg), [W10](../../../research/dossiers/03-ground.csv#L11), OBS56, [market plan](../archive/market-plan.jpg), Martinoli and Perotti pp. 259 and 269. [The walk](../../../site/walk.json#L130) already distinguishes the clothes from the season.
