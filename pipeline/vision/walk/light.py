@@ -260,8 +260,9 @@ for f, a in ((c, hits), (c2, hits2)):
         lum = f.mean(1); have = a & (shine <= 0); t = tri[have[tri].all(1)]; rest = lum[t].sum(1)[:, None] - lum[t]
         about = np.bincount(t.ravel(), rest.ravel(), len(f)) / np.maximum(2 * np.bincount(t.ravel(), minlength=len(f)), 1); low = have & (lum < 0.5 * about)
         f[low] *= (0.5 * about[low] / np.maximum(lum[low], 1e-6))[:, None]
-say("evened"); f, g = c.copy(), c2.copy(); c[~hits], c2[~hits2] = g[~hits], f[~hits2]
-seen = (hits | hits2)[tri].any(1); say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
+say("evened"); own, had = c[~hits2], ~hits2; c[~hits] = c2[~hits]; c2[had] = own
+seen = (hits | hits2)[tri].any(1); del f, g, a, t, own, had, A, U, V, box, tree, spot, sides, soft, place, home, hits, hits2       # a street of shops fills the memory here
+say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1)
 eight = lambda x: np.concatenate([(np.sqrt(np.clip(x, 0, 1)) * 255 + 0.5).astype(np.uint8), np.full((n, 1), 255, np.uint8)], 1).tobytes()
 up3 = lambda x: np.stack([x[:, 0], x[:, 2], -x[:, 1]], 1).astype("<f4")

@@ -4244,7 +4244,7 @@ varying vec3 vBack;
 #endif
 `+Sy+se.fragmentShader.replace("#include <color_fragment>","diffuseColor.rgb = vColor.rgb * vColor.rgb * grain(vAt, length(vViewPosition));").replace("#include <normal_fragment_begin>",`vec3 normal = normalize(vNormal), soft = vSoft;
 #ifdef BOTH
-if (!gl_FrontFacing) { normal = -normal; soft = vBack; }
+if (!gl_FrontFacing && (dot(vBack, vec3(0.3333)) > 0.006 || dot(vSoft, vec3(0.3333)) < 0.05)) { normal = -normal; soft = vBack; }
 #endif
 vec3 nonPerturbedNormal = normal;`).replace("#include <opaque_fragment>",`float shade = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
         outgoingLight = diffuseColor.rgb * (soft + sunlight * shade * max(dot(normal, directionalLights[0].direction), 0.0));
