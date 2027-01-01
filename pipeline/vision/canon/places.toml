@@ -20,7 +20,7 @@
 # `turned` says how far a house is turned by each source, with its margin in degrees: walls24 is the commonest direction of the wall lines on the picture of
 # 2024, found with no outline laid on it. A turn is wrong when it puts the ends of the house more than 0.6 m out.
 # `allowed` is 0.8 m where nothing is said, not 0.5: two readers of the same picture differ by up to 0.7 m, and no source we have can decide between them.
-# A building with `stands = false` was never built. It has ground under it for its own pictures and is no part of the town.
+# stands = false excludes both unbuilt designs and proposed identifications. A proposed roof is a search area, never a wall in 1938.
 # `drawn_on`: the shops of Via Querini were drawn from surveyed points of the town, counted from this one. It is part of their drawing and never moves.
 # `garden` is the ground round the house where a sheet writes it: up to a metre lower than the pavement.
 
@@ -240,6 +240,7 @@ fit = [["middle", 2408.51, -3960.65]]
 microsoft = [["middle", 2408.65, -3959.94]]
 
 [mattantou-29]
+review = "O0754 plot near 2408, -3936 is inside this outline. See older-01.md, case 6. Do not add another house."
 name = "House behind the ice works"
 state = "built"
 grade = "B"
@@ -888,3 +889,149 @@ walls24 = [10.0, 0.3]
 fit = [["middle", 2529.37, -3974.39]]
 c_fit = [["middle", 2529.38, -3974.54], ["one end", 2519.39, -3975.89], ["other end", 2539.36, -3973.2]]
 microsoft = [["middle", 2529.38, -3974.4], ["one end", 2519.35, -3975.44], ["other end", 2539.4, -3973.37]]
+
+# Surveys of 1 January. See film/site/review/survey/older-01.md and older-roofs-01.csv.
+# For proposed identifications roof_grid is the apparent top before lean correction.
+# The year of a roof or a survey is independent of the spring 1938 question.
+
+[plot-118]
+name = "The two marks by plot 118"
+state = "proposed"
+stands = false
+grade = "D"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97", "O0746 registry sheet, figure 50 on page 54"]
+roof_period = "2024"
+roof_grid = [[2621.4, -3698.2]]
+roof_edges = [[[2613.0, -3695.9], [2628.8, -3693.2], [2629.9, -3700.5], [2613.7, -3703.1]]]
+roof_turn = [9.25]
+roof_out_by = 3
+turn_out_by = 10
+ms_lines = [30046, 40850]
+storeys_2015 = 2
+in_1938 = "Probable older structure on the southern patch. The 1938 wall and its continuity into the larger northern roof are unknown."
+
+[plot-145]
+name = "Roadside house on plot 145"
+state = "proposed"
+stands = false
+grade = "D"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97", "O0746 registry sheet, figure 50 on page 54"]
+roof_period = "2024"
+roof_grid = [[2557.8, -3690.4]]
+roof_edges = [[[2553.3, -3686.4], [2560.2, -3684.7], [2562.8, -3694.0], [2554.7, -3696.1]]]
+roof_turn = [-75.51]
+roof_out_by = 3
+turn_out_by = 14
+ms_lines = [17324]
+storeys_2015 = 2
+in_1938 = "Probable house. W01 and the modern top are close under one registration. The west end of the sheet shifts under another."
+
+[plot-40a]
+name = "Rounded return near the former Balilla"
+state = "proposed"
+stands = false
+grade = "D"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97", "O0746 registry sheet, figure 50 on page 54", "O0638 street corner from the hill", "Air photograph of 1940"]
+roof_period = "2024"
+roof_grid = [[2878.1, -3873.0]]
+roof_edges = [[[2873.9, -3867.5], [2883.8, -3869.5], [2881.9, -3878.6], [2872.6, -3876.5]]]
+roof_turn = [-11.92]
+roof_out_by = 3
+turn_out_by = 12
+ms_lines = [47535]
+storeys_2015 = 1
+in_1938 = "Leave open ground here in 1938. The early aerial and O0638 show the verge. The crossed building is farther east."
+
+[plot-north]
+name = "House north of the market"
+state = "proposed"
+stands = false
+grade = "D"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97"]
+roof_period = "2024"
+roof_grid = [[2735.0, -3658.1]]
+roof_edges = [[[2728.2, -3654.1], [2739.4, -3651.1], [2742.0, -3661.7], [2730.5, -3665.4]]]
+roof_turn = [15.02]
+roof_out_by = 3
+turn_out_by = 12
+ms_lines = [39017]
+storeys_2015 = 2
+in_1938 = "Unknown. A pre-1943 parcel and a modern roof cannot establish an April 1938 wall."
+
+[plot-west]
+name = "Two roofs west of the officers’ villas"
+state = "proposed"
+stands = false
+grade = "D"
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97"]
+roof_period = "2024"
+roof_grid = [[2448.3, -3799.1], [2462.8, -3799.2]]
+roof_edges = [[[2442.4, -3796.4], [2450.2, -3792.5], [2454.6, -3802.3], [2445.7, -3805.2]], [[2454.6, -3797.5], [2468.3, -3792.9], [2470.5, -3801.8], [2457.1, -3805.0]]]
+roof_turn = [-65.6, 13.76]
+roof_out_by = 4
+turn_out_by = 15
+ms_lines = [9471, 34833]
+storeys_2015 = 2
+in_1938 = "Unknown. The coloured parcel spans two roofs. We cannot tell which if either stood here in April 1938."
+
+[regina-low]
+name = "Caserma Regina, low corner range"
+state = "built"
+grade = "C"
+sheet = [0, 0]
+grid = [2582.12, -3655.39]
+turn = 20
+allowed = 2.5
+turn_out_by = 5
+level = 4.4
+level_may_be_out = 1.2
+level_from = "Inferred. Natural ground below the roof centre in land.toml"
+foot = [[-13.89, 4.57], [14.0, 4.79], [13.3, -4.8], [-13.78, -4.65]]
+high = 6
+high_out_by = 2.5
+storeys_2015 = 1
+ms_lines = [7266]
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97", "O0616 and X0016, one panorama from the hill", "O0365 vertical photograph on slide 97", "O0698 drawing 25, design only"]
+in_1938 = "Drawn in 1934, standing by 1943. Completion year unknown. The 2015 age map puts the present building in 1943–90. Whether the two are the same fabric remains open."
+roof_period = "2024"
+not_known = "The roof gives an approximate outline. The feet of the walls, changes since the war and the completion date of this range remain uncertain."
+points = { middle = [0, 0] }
+
+[regina-low.turned]
+regina24 = [20.47, 5.0]
+roofs21 = [19.38, 5.0]
+
+[regina-low.measured]
+regina24 = [["middle", 2582.12, -3655.39, 6.0]]
+microsoft = [["middle", 2582.83, -3655.8]]
+
+[regina-long]
+name = "Caserma Regina, long south range"
+state = "built"
+grade = "C"
+sheet = [0, 0]
+grid = [2523.69, -3672.89]
+turn = 19.5
+allowed = 2.5
+turn_out_by = 3
+level = 4.6
+level_may_be_out = 1.2
+level_from = "Inferred. Natural ground below the roof centre in land.toml"
+foot = [[-32.69, 5.88], [-29.21, 5.97], [-28.87, 9.17], [-9.02, 9.43], [-9.5, 5.09], [7.65, 4.85], [8.38, 9.9], [29.06, 9.87], [28.99, 6.32], [32.67, 6.21], [33.24, -7.52], [-32.37, -8.95]]
+high = 11.5
+high_out_by = 2.5
+storeys_2015 = 2
+ms_lines = [22325]
+sources = ["Esri picture of 10 August 2024", "Microsoft footprints", "O0754 maps A2 and A3, pages 95 and 97", "O0616 and X0016, one panorama from the hill", "O0365 vertical photograph on slide 97", "O0698 drawing 25, design only"]
+in_1938 = "Drawn in 1934, standing by 1943. Completion year unknown. The 2015 age map puts the present building in 1943–90. Whether the two are the same fabric remains open."
+roof_period = "2024"
+not_known = "The roof gives an approximate outline. The feet of the walls, changes since the war and the completion date of this range remain uncertain."
+points = { middle = [0, 0] }
+
+[regina-long.turned]
+regina24 = [20.75, 3.0]
+roofs21 = [20.25, 3.0]
+
+[regina-long.measured]
+regina24 = [["middle", 2523.69, -3672.89, 11.5]]
+microsoft = [["middle", 2525.03, -3671.48]]

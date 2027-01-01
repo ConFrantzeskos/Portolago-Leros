@@ -1,0 +1,15 @@
+target,view,ax,ay,bx,by,cx,cy,dx,dy,reading
+1,2024,176,197,350,167,362,247,184,276,west and blue contiguous cores. far east low white ledge omitted
+1,2021,176,189,354,153,366,243,188,280,roof with blue end. south under tree very uncertain
+2,2024,223,202,299,184,328,286,239,309,top rectangle only. west wall obscured
+2,2021,226,165,311,146,336,236,244,255,apparent top rectangle with light north edge. darker strip beyond
+3,2024,142,203,251,226,230,326,128,302,low rounded return only. long north part separate
+3,2021,149,183,269,209,236,313,133,293,low rounded return only. seam unclear
+4,2024,200,232,323,199,352,316,226,356,west pale block to street. centre mixed. corner near street weak
+4,2021,210,183,342,153,370,275,233,310,pale block against street. occlusion
+5w,2024,103,191,189,148,238,256,140,288,west of cleft. east edge broken
+5w,2021,108,173,203,119,248,237,144,277,west of cleft
+5e,2024,238,204,388,153,412,251,265,286,east rectangle. excludes narrow northern return
+5e,2021,243,166,391,125,413,226,271,255,east rectangle. south boundary uncertain
+6,2024,151,218,218,72,360,135,298,280,diagonal white block. east boundary and south corner weak
+6,2021,155,184,222,36,353,91,299,250,diagonal white block. east boundary uncertain

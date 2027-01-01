@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CANON = ROOT / "pipeline" / "vision" / "canon"
 OUT = ROOT / "work" / "record"
-FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "part", "kept_in"]
+FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "part", "item", "chain", "in_chain", "kept_in"]
 ASKS = ["was it there", "where", "how high", "what shape", "what surface", "what room", "when", "who made it", "what for", "what happened"]
 BASIS = ["source", "inferred", "not known"]
 NUMBER = re.compile(r"\b[A-Z]\d{4}\b")
@@ -115,6 +115,19 @@ def places(rec):
     for key, p in toml("places").items():
         rec.thing(key, p["name"], "building", 4, p["state"])
         about = dict(grade=p.get("grade", ""), period="1938", kept_in="canon/places.toml")
+        # A surviving roof and a coloured parcel do not date a wall.
+        if "in_1938" in p:
+            rec.claim(key, "was it there", p["in_1938"], p["sources"], basis="inferred", **about)
+            rec.claim(key, "how high", p["storeys_2015"], ["O0754 map A2, p. 95"], unit="storeys",
+                      period="2015", part="survey", limits="For the property as surveyed, not an elevation in metres.", kept_in=about["kept_in"])
+            about["period"] = p["roof_period"]
+            if p["state"] == "proposed":
+                rec.claim(key, "where", p["roof_grid"], p["sources"], unit="m east, m north",
+                          part="roof", basis="inferred", limits="Apparent roof centres only. No position at street level.",
+                          out_by=p["roof_out_by"], **about)
+                continue
+            rec.claim(key, "how high", p["high"], ["O0616 hill view"], part="roof", basis="inferred",
+                      period="hill panorama, undated", unit="m above local grade", out_by=p["high_out_by"], kept_in=about["kept_in"])
         if p["state"] == "never built":
             if p["sources"] == ["None for the place"]:
                 # Dossier 02 carries the separate evidence for unbuilt designs.
@@ -123,7 +136,7 @@ def places(rec):
                 rec.claim(key, "was it there", "never built", p["sources"], **about)
             continue
         seen = sorted({roots.get(k, "") for k in p.get("measured", {})} - {""})
-        rec.claim(key, "where", [*p["grid"], p["turn"]], p["sources"], unit="m east, m north, degrees", out_by=p.get("allowed", ""), roots=seen, **about)
+        rec.claim(key, "where", [*p["grid"], p["turn"]], p["sources"], unit="m east, m north, degrees", out_by=p.get("allowed", ""), roots=seen, basis="inferred" if "roof_period" in p else "source", **about)
         said = p.get("level_from", "")
         rec.claim(key, "how high", p["level"], [said], unit="m above the sea", out_by=p.get("level_may_be_out", ""), basis="inferred" if said.startswith("Inferred") or "Not measured" in said else "source", **about)
         if p.get("not_known"):
@@ -191,7 +204,7 @@ def dossiers(rec):
         rec.thing(k, name, "part", 5, "built", "querini")
     for r in rows(HERE / "dossiers" / "01-the-nineteen-buildings.csv"):
         for asks, field in (("when", "dates"), ("who made it", "architect_contractor"), ("how high", "written_heights_m")):
-            if r[field]:
+            if r[field] and not r[field].startswith("See "):               # a pointer to another page is no claim
                 rec.claim(key(r["board_id"]), asks, r[field], [r["primary_drawings"], r["evidence_file"]], kept_in="dossiers/01", part="dossier-01")
     for r in rows(HERE / "dossiers" / "02-what-stood-on-21-april-1938.csv"):
         rec.claim(key(r["group_id"]), "was it there", r["verdict_1938_04_21"], [r["earliest_finished_proof"], r["latest_missing_or_unfinished_proof"]], period="21 April 1938",
@@ -217,7 +230,9 @@ def parts(rec):
     for path in sorted((HERE / "record").glob("*.csv")):
         for n, r in enumerate(rows(path) if path.stem != "links" else []):
             if "about" in r:                                                 # claims about whole buildings, several to a file
-                rec.claim(r["about"], r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()])
+                for about in r["about"].split("; "):
+                    rec.claim(about, r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()],
+                              item=r.get("item", ""), unit=r.get("unit", ""), chain=r.get("chain", ""), in_chain=r.get("in_chain", ""), out_by="as written, the building may differ" if "item" in r else "")
                 continue
             key = f"{path.stem}.{r['part']}"
             if key not in rec.things:
@@ -317,7 +332,7 @@ def write(rec):
 
 def show(claims):
     for c in claims:
-        says = str(c["says"])
+        says = f"{c['item']}: {c['says']} {c['unit']}" if c["item"] else str(c["says"])
         print(f"{c['id']}\n   {says[:160]}{'…' if len(says) > 160 else ''}\n   {c['basis']} · {c['grade'] or 'no grade'} · out by {str(c['out_by'])[:40] or '?'} · {' '.join(c['sources']) or '; '.join(c['words'])[:110] or 'no source'}")
 
 

@@ -528,3 +528,38 @@ cameras.json,avenue-north-1950s,"the avenue looking north, 1950s: corner house, 
 cameras.json,corner-house-1950s,"the corner house of Via Querini from the south-east, 1950s",O0629,corner-house-1950s.,yes
 cameras.json,regina-card,"Caserma Regina from the street corner, postcard, posted in January 1940",I0150,"Battle 80 booklet · Caserma Regina, regina-card.jpg.",yes
 cameras.json,regina-street,Caserma Regina from the far side of the street with its trees: front and one end. Depth of 14 m from above was given to the fit,O0720,regina-street · picture 4597.,yes
+places.toml,plot-118.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,plot-118.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,plot-118.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,plot-118.sources,"O0746 registry sheet, figure 50 on page 54",O0746,"O0746 registry sheet, figure 50 on page 54",yes
+places.toml,plot-145.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,plot-145.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,plot-145.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,plot-145.sources,"O0746 registry sheet, figure 50 on page 54",O0746,"O0746 registry sheet, figure 50 on page 54",yes
+places.toml,plot-40a.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,plot-40a.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,plot-40a.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,plot-40a.sources,"O0746 registry sheet, figure 50 on page 54",O0746,"O0746 registry sheet, figure 50 on page 54",yes
+places.toml,plot-40a.sources,O0638 street corner from the hill,O0638,O0638 street corner from the hill,yes
+places.toml,plot-40a.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,plot-north.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,plot-north.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,plot-north.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,plot-west.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,plot-west.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,plot-west.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,regina-low.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,regina-low.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,regina-low.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,regina-low.sources,"O0616 and X0016, one panorama from the hill",O0616 X0016,"O0616 and X0016, one panorama from the hill",yes
+places.toml,regina-low.sources,O0365 vertical photograph on slide 97,O0365,O0365 vertical photograph on slide 97,yes
+places.toml,regina-low.sources,"O0698 drawing 25, design only",O0698,"O0698 drawing 25, design only",yes
+places.toml,regina-low.level_from,Inferred. Natural ground below the roof centre in land.toml,,"Derived at roof centre, no written level.",no
+places.toml,regina-long.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,regina-long.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,regina-long.sources,"O0754 maps A2 and A3, pages 95 and 97",O0754,"O0754 maps A2 and A3, pages 95 and 97",yes
+places.toml,regina-long.sources,"O0616 and X0016, one panorama from the hill",O0616 X0016,"O0616 and X0016, one panorama from the hill",yes
+places.toml,regina-long.sources,O0365 vertical photograph on slide 97,O0365,O0365 vertical photograph on slide 97,yes
+places.toml,regina-long.sources,"O0698 drawing 25, design only",O0698,"O0698 drawing 25, design only",yes
+places.toml,regina-long.level_from,Inferred. Natural ground below the roof centre in land.toml,,"Derived at roof centre, no written level.",no
+frame.toml,surveys.regina24.name,"Codex roof edges at the two Regina ranges on GeoEye-1 of 10 August 2024, with the roof lean removed. See older-01.md",,World Imagery z18 x150623–150625. See older-01.md for the two reads.,no

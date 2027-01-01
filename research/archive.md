@@ -1,4 +1,9 @@
 # Shared archive handover · 1 January 2027
+## The two maps of properties in Lakki
+
+O0754, Nikiforos’s 166-page thesis, matched the builder’s digest. The [university catalogue](http://ir.lib.uth.gr/xmlui/handle/11615/46547) also offers X0287, the 48-slide presentation in the original supplement. Slides 27 and 28 repeat A2 and A3. Count them once. The survey describes parcels and cannot settle the state of the barracks in 1938. See [the comparison](../film/site/review/survey/older-01.md).
+
+The private inventory now covers 362 identifiers, with 245 originals and 75 comparisons totalling 1,260,255,556 bytes. There are 34 links and eight blocked retrievals. O0754 has a separate backup under its existing number. The new copies, amended receipts and inventory have been read back by size and SHA-256. The university supplied the files over HTTP. The restore command requires HTTPS, so use the checked archive copies for these two items.
 
 ## The census and the school on the quay
 

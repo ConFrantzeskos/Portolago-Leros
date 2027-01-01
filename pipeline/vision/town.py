@@ -53,7 +53,7 @@ from kit import Body, Path as Route
 
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "work" / "vision" / "assets"
-ALL = ["school", "townhall", "cinema", "hotel", "querini", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "gonia", "unbuilt"]
+ALL = ["school", "townhall", "cinema", "hotel", "querini", "church", "customs", "barracks", "villas", "palazzine", "workers", "hospital", "regina", "ranges", "gonia", "unbuilt"]
 # Groups traced from present-day maps, superseded studies and old cameras. The buildings have two spaces after their number.
 LATER = re.compile(r"(05|09|12|14|15|16|19|20|21|22) \S|Previous |Ring |D \| |T  |P  |H  |G \| ")
 X0, Y0, X1, Y1, STEP = 2170.0, -4330.0, 3020.0, -3550.0, 1.25

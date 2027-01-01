@@ -18,6 +18,23 @@ class Planted(unittest.TestCase):
     def test_the_record_as_it_stands_has_no_fault(self):
         self.assertEqual(record.faults(self.whole), [])
 
+    def test_a_chain_of_written_figures_comes_to_its_total(self):
+        sums = {}
+        for c in self.whole.claims:
+            if c["chain"]:
+                sums.setdefault((c["about"], c["words"][0], c["chain"]), {"total": [], "part": []})[c["in_chain"]].append(float(c["says"]))
+        off = {k[0]: round(s["total"][0] - sum(s["part"]), 2) for k, s in sums.items() if s["total"] and abs(s["total"][0] - sum(s["part"])) > 0.004}
+        self.assertEqual(off, {"school": 0.05})                              # the sheet's own slip, November 1934
+        self.assertGreater(len(sums), 30)
+
+    def test_surviving_roof_does_not_prove_a_building_in_1938(self):
+        for key in ("plot-118", "plot-145", "plot-40a", "plot-north", "plot-west", "regina-low", "regina-long"):
+            claims = [c for c in self.whole.claims if c["about"] == key]
+            self.assertTrue(any(c["period"] == "2024" and c["asks"] == "where" for c in claims))
+            self.assertTrue(any(c["period"] == "2015" and c["unit"] == "storeys" for c in claims))
+            early = [c for c in claims if c["period"] == "1938"]
+            self.assertEqual([(c["asks"], c["basis"]) for c in early], [("was it there", "inferred")])
+
     def test_a_claim_without_a_source_is_refused(self):
         r = self.fresh()
         r.claim("market", "where", [0, 0])
