@@ -31,6 +31,8 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 ## 392 · The proceedings swallow the paper on Lepida · 1 January 2027, 15:01 UTC
 
+> **Retested at `c109675`.** [88 numbered references](survey/bibliography-392-ids.csv) now give 87 entries in [all four tests](survey/bibliography-392.md#what-changed-on-1-january). Close the conference and club cases. Keep CB0083 and CB0084 separate pending a comparison of the journals.
+
 - **What** · `research/bibliography/merge.py:60` gives 86 entries for 88 records and 87 if fed the same file twice. The whole conference and a contribution share a URL. Two journals have the same title and year. The short Greek title of the club’s page slips through twice. High confidence in all three failures.
 - **Sources** · [Independent first list](../../../research/bibliography/codex.csv), prepared on 31 December before looking at the builder’s list. The Codex catalogue, film citations and earlier footnotes. No private material. Only public author credits. Unknown years and unresolved bylines left blank.
 - **Sheets** · [Three cases, sources and tree evidence](survey/bibliography-392.md) and [trial patch](ideas/bibliography-392.patch). Require a compatible publication as well as the title. Send shared addresses to a reader.
