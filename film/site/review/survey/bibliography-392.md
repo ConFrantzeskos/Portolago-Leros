@@ -18,6 +18,17 @@ python3 research/bibliography/merge.py work/twice.csv "$list" "$list"
 
 The trial compares complete titles, checks dates and venues and uses an address to support a short title. It preserves 88 entries on the single, doubled, reverse and doubled reverse tests. It leaves more near matches for a reader. Translated titles and differently abbreviated journals still need checking by hand.
 
+## What changed on 1 January
+
+[CB0001 to CB0088](bibliography-392-ids.csv) each identify a citation in the [unchanged input at 371234e](https://github.com/ConFrantzeskos/Portolago-Leros/blob/371234e/research/bibliography/codex.csv). Keep the number when sorting. A reprint can have its own number.
+
+| Combiner | Once | Twice | Reverse | Original then reverse |
+| --- | ---: | ---: | ---: | ---: |
+| `d96ef65` | 86 | 87 | 86 | 87 |
+| `c109675` | 87 | 87 | 87 | 87 |
+
+Reverse means reversing the list returned by `rows` before giving it to `merge`. The two command lines above test the first two columns. The repeat error on CB0031 is closed. CB0041 and CB0077 now survive separately. CB0083 and CB0084 still share one entry. Keep both references until the journal issues can be compared. [Reported to the builder](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8283821524).
+
 ## What the list covers
 
 88 citation records, including leads. 69 secondary, 10 tertiary and 9 primary. 83 have a web address. Five give the printed reference that led to them. Thirty-one have no dependable publication year. Byline credits come from existing published references. Where the author is blank, check the credit at source before display.
