@@ -4,7 +4,7 @@
     python3 research/bibliography/merge.py compare builder.csv codex.csv
 
 Two rows are one work when their titles agree, whatever the accents, points and capitals, and their years don't
-quarrel; a title of a word or two needs its author and year to agree as well. Two rows with the same web address are one
+quarrel, nor the numbers of the two issues they were printed in; a title of a word or two needs its author and year to agree as well. Two rows with the same web address are one
 work too, unless their titles and their authors have no word in common: then one page speaks of two works.
 The fuller row wins; the best state of reading is kept. A list given twice counts as it does once.
 `compare` says how many works each of two lists has, how many both have, and from that how many both may be missing
@@ -59,6 +59,11 @@ def rows(path):
                 yield r
 
 
+def issue(text):
+    """The numbers of a volume or an issue, without years."""
+    return set(re.findall(r"(?<!\d)\d{1,3}(?!\d)", text or ""))
+
+
 def akin(a, b):
     """Whether two rows on one web page may be the same work: a word of four letters or more in common, or nothing to tell them apart by."""
     for c in ("title", "author"):
@@ -76,6 +81,9 @@ def merge(lists):
         for n in by_title.get(title, []):
             other = year(works[n]["year"])
             if len(title) <= 11 and (when != other or plain(r["author"]) != plain(works[n]["author"])):
+                continue
+            one, two = issue(r["published_in"]), issue(works[n]["published_in"])
+            if one and two and not one & two:
                 continue
             if not when or not other or abs(int(when) - int(other)) <= 1:
                 hit = n
