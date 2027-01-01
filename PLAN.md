@@ -1,17 +1,21 @@
 # The plan: one list, in order
 
-**In force since 27 December 2026.** It was argued out by the builder, Codex and Antigravity in two rounds. What was taken from whom, and why some points were turned down, stands at [the foot of the page](#what-was-argued-and-what-became-of-it). This page overrules every other list in the repository.
+**In force since 27 December 2026, and put in a new order by the owner on 1 January 2027.** It was argued out by the builder, Codex and Antigravity in two rounds. What was taken from whom, and why some points were turned down, stands at [the foot of the page](#what-was-argued-and-what-became-of-it). This page overrules every other list in the repository.
 
-The owner's words today: too many side projects; keep to the main game; think it over from first principles; finish the whole thing as accurately and as well as it can be done.
+## What we are building
+
+**The record comes first, and everything else is drawn from it.** The owner, 1 January 2027: the drafts on the website aren't the point. The point is the best research and development platform that can be made, with perfect, accurate, layered buildings on it, so that anything can be done with it later: the web platform with the whole story of Portolago, a walk in 3D, a game, an app or a flight in Unreal, a dataset for others to use, or all of them.
+
+**The record** is one set of data about one town. Every thing in it has a name that never changes, its place and shape, its dates, the sources for each of these, how far each may be out, who has read it and who has checked it. A wall, a photograph, a sentence and a date are kept the same way. From it come the model, the page, the map, the walk, the film and the download, and none of them holds a fact of its own.
+
+**The test of every job:** does it make the record truer, fuller or easier to use? If it only makes one of the things drawn from it prettier, it waits.
 
 ## What "finished" means
 
-Four things. Whatever serves none of them is parked.
-
-1. **A true town.** Portolago about 1938, every building in its measured place and built as it was built, with every claim graded by how well we know it.
-2. **Nineteen buildings, each complete:** outside, rooms, furniture, light, its photographs, its walk. The four that are lost or were never built get their outside and their drawings, and only those rooms that a drawing shows.
-3. **The page:** the story, the archive, the nineteen buildings, in English, Italian and Greek.
-4. **Two films:** the main film in five acts, and the raid with the Battle of Leros round it.
+1. **The record.** Every claim has its source, its margin and its second reader. A stranger can take any wall of any building and get back to the page or the picture it rests on. It comes as open files that other programs read, with numbered editions.
+2. **A true town.** Portolago about 1938, layer on layer, every building in its measured place and built as it was built.
+3. **Nineteen buildings, each complete:** outside, rooms, furniture, materials, photographs, documents. The four that are lost or were never built get their outside and their drawings, and only those rooms that a drawing shows.
+4. **What is drawn from it:** the site in English, Italian and Greek, the walks, the films, the Unreal town, the dataset. As many as anybody wants, since none of them has to be researched again.
 
 ## What has gone wrong so far
 
@@ -57,16 +61,16 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 
 | | Work | Leads | Done when |
 | --- | --- | --- | --- |
-| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | Codex draws the proof, Antigravity judges it, the builder settles and seals | The differences are settled by a further source; the grey town falls on four old photographs with the whole square held back from the fit; a planted shift of 0.9 m is caught; the owner has seen it |
-| **2** | **The pilot: the Mercato, from shell to page,** starting from the model we have. Its shell against sheets and photographs, light, two photographs, its entry on the page. The same ten seconds in Blender and in Unreal: the camera `market-3-ring` in `moves.py`, which exists, 240 frames in each | Codex, the half in Unreal and the Blender file for the M5; Antigravity the evidence and the words | Every stage passed by somebody other than its maker; the engine chosen, the faster one only if both pass; minutes per picture and per second of film measured from loading to delivery; the owner says yes |
-| **3** | **The other eighteen, in waves,** by the pilot's checklist. Wave one also tests what the Mercato can't: an enclosed room, and the sea wall in the picture | Codex and Antigravity, each their own row under [Who does what](#who-does-what), each the other's judge | Each building passes its stages, its walk in grey among them. **Shells don't wait for the waves:** they are built in the order of the rows, now. The stages after the shell go wave by wave |
-| **4a** | **The page's words, beside 1 and 2.** English once through, history, archive captions, and [facts.csv](film/short/facts.csv) graded like the model: source, root, state. Numbers of town and buildings stay marked until 1 is locked | Antigravity; Codex the second reader | Every fact has its grade, and the second reader has gone through it |
-| **4b** | **The page, ready to open,** with the story, the Mercato and wave one, the rest marked "coming soon". The locked figures go in, then Italian and Greek follow the approved English | Antigravity the words, Codex the design and the page, each reading the other | A real Greek heading and the Italian menu fit the narrowest phone; a stranger has read it through on a phone; the owner decides when it goes live |
-| **5** | **The walks in full quality.** Each is drawn at night as soon as its building and everything seen on the way have passed. One arrival, one discovery, one way out | M5; Codex the boards | Two people who didn't make it have watched it at full size |
-| **6** | **The main film.** Story, script and a grey version cut to the spoken words and the sound go to the owner during 2 and 3, since they cost no graphics chip. Act V keeps to three places, the Mercato first. Shots that share a building and a light with a walk are drawn in the same nights | Codex the boards, Antigravity the script | The owner approves the grey version, then the film |
-| **7** | **The raid,** after Act III of the main film, from the same record of the damage of 1943 | As 6 | As 6 |
+| **1** | **The ground, locked.** Frame, land, water's edge, streets, places | The builder finishes the last looks and seals; Codex measures and judges | The differences are settled by a further source; the grey town falls on four old photographs with the whole square held back from the fit; a planted shift of 0.9 m is caught; the owner has seen it |
+| **2** | **The record, one form for everything.** What now lies apart (the layers in `canon/`, the library's catalogue, the readings, the facts, the building code) gets one set of names and one set of rules, and a program that says what is missing. **No new research is thrown at it and nothing is rebuilt: it joins what we have** | The builder drafts, Codex tries to break it | From any wall of the Mercato one gets to its source and its second reader, and from any source to everything that rests on it. A planted claim without a source is refused |
+| **3** | **The Mercato, complete in the record:** shell, rooms, fittings, materials, documents. The pilot for everything after it | The builder; Codex the blind judge; Antigravity the evidence, from 3 January | Nothing in it stands without a source or the word "inferred"; its files open unchanged in Blender, in Unreal and in a browser |
+| **4** | **The other eighteen, shells first, then rooms, then the rest,** in the waves below and by the Mercato's checklist | As under [Who does what](#who-does-what) | Each layer of each building is passed by somebody other than its maker |
+| **5** | **Editions of the record,** from the day the ground is sealed: data, models and documents as open files, with a licence, a change list and a number | The builder; Codex tests each as a stranger would | Somebody who has never seen the repository rebuilds the town from the download |
+| **6** | **What is drawn from it.** The site is live and stays right: mistakes are mended the same day, and it is drawn again when a layer is locked. The walks in the browser stay as they are, drafts. Then the finished walks, the Unreal town, the main film in five acts, the raid. Italian and Greek follow the English | Whoever has room, after 1 to 4 | The things they are drawn from are locked. Story, script and a grey version of each film go to the owner first. Two people who didn't make it have watched it at full size |
 
-**The waves of 3.** *One:* cinema, hotel, town hall, which make the square. *Two:* officers' villas (with A North, which the owner is waiting for), flats, workers' houses. *Three:* hospital, Caserma Regina, school. *Four:* the shops of Via Querini, customs house, church. *Five:* sailors' barracks, Gonia. *Six:* the four that are lost or were never built, outside and drawings only. The names that never change are in [board.md](pipeline/vision/canon/board.md).
+**Research runs beside all six, always** ([mission.md](research/mission.md)), and goes straight into the record.
+
+**The waves of 4.** *One:* cinema, hotel, town hall, which make the square. *Two:* officers' villas (with A North, which the owner is waiting for), flats, workers' houses. *Three:* hospital, Caserma Regina, school. *Four:* the shops of Via Querini, customs house, church. *Five:* sailors' barracks, Gonia. *Six:* the four that are lost or were never built, outside and drawings only. The names that never change are in [board.md](pipeline/vision/canon/board.md).
 
 **The stages of a building:** place, shell, rooms, light, photographs, words, walk. [One table](pipeline/vision/canon/board.md) shows nineteen rows and seven stages. **A stage counts only when somebody other than its maker has passed it, and nothing else counts as progress.**
 
@@ -154,14 +158,14 @@ Needs:     from whom
 
 | | Comes back |
 | --- | --- |
-| Three plans for the platform | When the owner has chosen one: then it is the design of 4 |
-| 2038, the ask of the world | No longer parked: with 4b, from [one brief](site/2038.md). The open letter goes into it. The owner reads it first |
+| Three plans for the look of the site | When the owner has chosen one |
+| 2038, the ask of the world | The page stands, from [one brief](site/2038.md). The open letter goes into it. The owner reads it first |
 | Lerian | When the Greek page is ready and a reader from Leros is found |
-| Submarine nets | With 7. They belong to the war, not to 1938 |
-| The free walk in Unreal, as a download | After 6. **The walk in the browser is parked no longer: the owner asked for it on 31 December,** and it belongs to step 4. Streets first (done), then inside the market, then every building that has rooms: `pipeline/vision/walk/bake.py` and `pipeline/web/inside.js` |
-| The thirteen places on the rest of the island | After 7. Their pictures stand as they are |
-| Future Lakki beyond Act V's three places | After 6 |
-| Posters, titles, architectural sheets, "How do we know?" view | With 4, one at a time, once wave two is closed |
+| Submarine nets | With the raid. They belong to the war, not to 1938 |
+| The free walk in Unreal, as a download | With 6. **The walk in the browser is parked no longer: the owner asked for it on 31 December,** and all eighteen with rooms have one. They are drafts and get no more work until their layers are locked: `pipeline/vision/walk/bake.py` and `pipeline/web/inside.js` |
+| The thirteen places on the rest of the island | After 4. Their pictures stand as they are |
+| Future Lakki beyond Act V's three places | After the main film |
+| Posters, titles, architectural sheets, "How do we know?" view | With 6. “How do we know?” comes out of 2 |
 | Crowds and people | When the owner asks for a trial |
 | Cliffs at the mouth of the bay | With the first film shot that shows them |
 | Letters to archives | With the owner |

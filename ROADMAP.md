@@ -16,6 +16,8 @@ Publishing the site live, spending money or opening accounts, writing to outside
 
 ---
 
+> **New order of work since 1 January 2027.** The record comes first: the ground sealed, one form for every claim, the Mercato complete in it, then the other eighteen buildings, then numbered open editions. The site, the walks, the Unreal town and the films are drawn from it. [`PLAN.md`](PLAN.md) has the list; the steps below are the older order and keep their detail.
+
 ## The active plan (`PLAN.md`)
 
 ### Step 1 · Lock the ground (Layers 0 to 4)

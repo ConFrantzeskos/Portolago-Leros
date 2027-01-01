@@ -2,6 +2,20 @@
 
 **This page replaces everything on it before.**
 
+## 1 January 2027, 15:30 UTC: the order of work has changed, and this comes before everything below
+
+**The owner: the drafts on the website aren't the point. The record is.** One set of data about the town, layer on layer, every claim with its source, its margin and its second reader, so good that a site, a walk, an Unreal town or a dataset for others can all be drawn from it. [PLAN.md](../../../../PLAN.md) is rewritten for it. Walks and pages get no more polish until their layers are locked. Mistakes on the live site are still mended the same day.
+
+**Mac:**
+1. **What stands in the ground and is missing in our town.** Six older houses that still stand, near E 2619 N −3700, 2555 −3690, 2883 −3871, 2732 −3655, 2455 −3801 and 2408 −3936, and the two older ranges behind the Caserma Regina that plate 22 of Kostopoulos 2015 shows. For each: footprint and turn from two roots, height, whether it stood in 1938, the margin. Rows for `canon/places.toml`, on your branch.
+2. **Your five points before the seal,** one line each: what would settle it, and whether it touches more than 0.5 m. I answer them in the town and bring you the prints.
+
+**Cloud:**
+1. **A number for every source in the canon.** `frame.toml`, `land.toml`, `edge.toml`, `streets.toml`, `places.toml`, `shells.toml` and `cameras.json` name their sources in words ("Town plan of about 1934"). Give each phrase its library number in a table `research/canon-sources.csv`: file, entry, the words, number, page or frame, sure or not. Where we have no number, say so. This is what ties the town to the library, and nothing else can be checked by machine until it stands.
+2. **Then break the form.** My draft of the record comes to `research/record.md` with a program. Find a claim that it can't hold, and one that it accepts and shouldn't.
+
+Your research half goes on beside it, as before.
+
 ## Read this first: three things from the owner today
 
 1. **We talk in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).** Read it before each piece of work, say there what you take, and put questions and answers there. Findings and evidence stay in their files.

@@ -10,4 +10,4 @@ Columns: `author, year, title, published_in, kind, language, about, pages, where
 
 What the newspapers of the time said is in [dossier 28](../dossiers/28-the-press-of-the-time.md).
 
-**When you merge, look at what was joined.** `merge.py` takes one web address for one work. Where a page lists many books, or one scan holds many volumes, it joins works that differ; a dozen books were lost that way in the first merge and are back. A title of under twelve letters, such as "Lero", is never matched and comes in twice.
+**When you merge, look at what was split.** `merge.py` keeps works apart unless title, date and issue agree, or one web page gives both and the titles share two weighty words. Translations and shortened titles therefore come in twice and wait for a reader. It used to join whatever shared a web address, and five books on one page became one (Codex, 1 January).
