@@ -504,12 +504,13 @@ class Site:
         essay = f'<p class="on"><a href="../market.html">{W["essay"]}</a></p>' if key == "market" else ""
         parts.append(f'<section class="words"><div class="prose">{text}{essay}</div>{aside}</section>')
         ours = W["ours"].get(key)
-        if ink or ours:
+        floors = self.floors(key)
+        if ink or ours or floors:
             body = "".join(self.archive(f, up) for f in ink)
             if ours:
                 addr = self.put(REVIEW / "drawings" / f"{ours[0]}.png", "drawn")
                 body += self.figure("old", addr, ours[1], f'<span class="mark">{W["mark"]["drawn"]}</span> {E(ours[1])}.', up)
-            add("plans", W["block"]["plans"], f'<div class="hang">{body}</div>' + (f'<p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>' if key in W["onplan"] else ""))
+            add("plans", W["block"]["plans"], f'<div class="hang">{body}</div>{floors}' + (f'<p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>' if key in W["onplan"] else ""))
         elif key in W["onplan"]:
             add("plans", W["block"]["plans"], f'<div class="hang">{self.archive("plan-1934.jpg", up)}</div><p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>')
         spot = {"market": ("market-1936", "market-1936.jpg"), "regina": ("regina", "regina-card.jpg")}.get(key)
@@ -853,6 +854,29 @@ class Site:
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section></main>"""
         self.save("films.html", body + self.foot())
 
+    def plans(self, key):
+        """The floors of a building, cut from its model by pipeline/vision/walk/plan.py."""
+        f = HERE / "plans" / f"{key}.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+    def floors(self, key):
+        """The same floors as drawings for the building's page, all at one scale: north is up, the bar gives the metres."""
+        out, all_ = "", self.plans(key)
+        if not all_:
+            return ""
+        x0, y0, x1, y1 = [f(p["box"][i] for p in all_) * 100 for i, f in enumerate((min, min, max, max))]
+        long = 5 if x1 - x0 < 2400 else 10 if x1 - x0 < 6000 else 20
+        k = max(x1 - x0, (y1 - y0) * 0.8) / 3200                                # lettering and margins keep their size on the page
+        m, low = 110 * k, y1 + 230 * k
+        for name, p in zip(W["floors"], all_):
+            name = p.get("name", name)
+            say = f'{PLACES[key]["en"]}: {name[0].lower() + name[1:]}'
+            bar = (f'<g class="bar" transform="translate({x0:.0f} {low:.0f})" stroke-width="{11 * k:.1f}" font-size="{105 * k:.0f}"><path d="M0{-28 * k:.0f}V0H{long * 100}V{-28 * k:.0f}"/><text x="{long * 100 + 60 * k:.0f}" y="{12 * k:.0f}">{long} m</text>'
+                   f'<path transform="translate({x1 - x0:.0f} 0) scale({k:.3f})" stroke-width="11" d="M0 0V-170M-42-112L0-170L42-112"/><text x="{x1 - x0 - 85 * k:.0f}" y="{12 * k:.0f}" text-anchor="end">N</text></g>')
+            w, h = x1 - x0 + 2 * m, low + 60 * k - y0 + m
+            out += f'<figure class="floor" style="--a:{w / h:.3f}"><svg role="img" aria-label="{E(say, True)}" viewBox="{x0 - m:.0f} {y0 - m:.0f} {w:.0f} {h:.0f}"><path class="mass" d="{p["mass"]}" fill-rule="evenodd"/><path class="wall" d="{p["d"]}" fill-rule="evenodd"/>{bar}</svg><figcaption><span class="mark">{W["mark"]["drawn"]}</span> {E(name)}</figcaption></figure>'
+        return f'<div class="floors">{out}</div>'
+
     def inside(self):
         """The buildings that can be walked inside, each a file with its light baked in. One page, the building in the address."""
         walks = [w for w in json.loads((HERE / "inside.json").read_text(encoding="utf-8"))["walks"] if (HERE / "walks" / w["file"]).exists()]
@@ -862,6 +886,7 @@ class Site:
         for x in walks:
             for f in (x["file"], x["phone"]):
                 shutil.copy2(HERE / "walks" / f, self.out / f)
+            x["plans"] = self.plans(x["key"])
             x["name"], x["en"] = PLACES[x["key"]]["it"], PLACES[x["key"]]["en"]
         shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
         data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")

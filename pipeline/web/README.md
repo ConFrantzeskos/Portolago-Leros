@@ -21,5 +21,27 @@ The published `Leros.blend` (v1.1.0) has no ground in one patch of about 2.8 kmÂ
 `inside.js` opens one building as `docs/inside-3d.js`, for the page `walk.html`. Its file comes from `pipeline/vision/walk/bake.py` and `light.py`, and holds three colours for every corner: the paint, and the soft light of sky and sunlit walls on either face. The page shows the light of the face that is looked at, so it doesn't matter which way a wall was modelled. The sun itself is drawn in the browser, so shadows stay sharp up close.
 
 1. Bake: `python pipeline/vision/walk/bake.py <town or module>.blend raw.npz --at <east> <north> --rays 160 --cards cards.npz`, with Blender's Python, then `python pipeline/vision/walk/light.py raw.npz out.glb`, with numpy, scipy and numba. With the cards kept, a second run takes a few minutes. The last lines give the sun for `site/inside.json`. Parts named Scar, which show a building's ruins, are left out. `--thin name=share` lightens heavy planting, for example `--thin tamarisk=0.03`.
-2. Pack for a computer: `gltfpack -i out.glb -o site/walks/walk-<key>.glb -cc -kn -kv -vp 16 -vc 8 -vn 8 -si 0.4 -se 0.0006`. For a phone: `-vp 15 -si 0.15 -se 0.0015`, named `walk-<key>-phone.glb`. Without `-se`, brickwork melts into smooth arches.
+2. Pack both files: `bash pipeline/vision/walk/pack.sh <key> <absolute path of out.glb>`. The thinning may move nothing by more than 1 cm on a computer and 2.5 cm on a phone, and the phone file is held to about a million triangles.
 3. Add the building and its stops to `site/inside.json`. The site then grows its own "Go inside" on the building's page and on the map.
+
+## The floor plans
+
+`pipeline/vision/walk/plan.py` cuts a model at the heights given and writes each floor as two paths, the walls and the solid ground. They stand in `site/plans/<key>.json` and serve twice: as the small map in the walk, and as drawings on the building's page.
+
+| Building | Model | `--at` | `--cut` |
+| --- | --- | --- | --- |
+| market | m53 | 2732 -3843.2 | 2.05 |
+| cinema | c18 | 2755 -3903 | 2.05 6.3 |
+| hotel | h23 | 2722 -3885 | 1.4 6.19 |
+| church | ch1 | 2852 -3762 | 3.85 |
+| school | sch30 | 2936 -3961 | 2.05 7.4, `--only=7.4=-20,4.1,-3.3,23.5` |
+| town hall | `townhall:townhall` | 2670 -3902 | 1.72 6.1 |
+| customs house | `customs:customs` | 2874 -3937 | 1.76 5.51 |
+| hospital | `hospital:hospital` | 2230 -3732 | 2.1 7.2, `--reach 58` |
+| villas | villas | 2636.65 -3750.98 | 5.45, `--reach 24` |
+| flats | `palazzine:palazzina-08` | 2917.67 -3745.49 | 1.7 5.3, `--reach 24` |
+| workers' houses | `workers:workers-11` | | 1.7 5, `--reach 30` |
+| Via Querini | `querini:querini` | | 1.7 6, `--reach 70` |
+| officers' club, secondary school, Casa del Balilla | `unbuilt:club`, `unbuilt:ginnasio`, `unbuilt:balilla` | | 1.7 6, `--reach 50` |
+
+Where the model is given as `module:key` the building is made afresh on its plot, nothing is saved, and the cuts are heights above the building's own ground; otherwise they are heights in the town. `name` is added by hand where one of several blocks is drawn.

@@ -50,21 +50,21 @@ for i in graph.object_instances:
     box = np.array([home @ i.matrix_world @ Vector(c) for c in o.bound_box])[:, :2]
     if np.linalg.norm(np.clip(0, box.min(0), box.max(0))) > a.reach:
         continue
-    me = bpy.data.meshes.new_from_object(o, preserve_all_data_layers=False, depsgraph=graph)
+    me = bpy.data.meshes.new_from_object(o, preserve_all_data_layers=True, depsgraph=graph)
     parts.append((o.original.name, me, home @ i.matrix_world.copy()))
 bpy.data.batch_remove([o for o in bpy.data.objects])
 say(len(parts), "parts")
 
 
 def cut(v, look, fine, wide):
-    """Halve every triangle at its longest edge until none is longer than its place allows. v: n x 3 corners x 3."""
+    """Halve every triangle at its longest edge until none is longer than its place allows. v: n x 3 corners x 5, place and pattern."""
     done, marks = [], []
     while len(v):
-        side = np.linalg.norm(v - np.roll(v, -1, 1), axis=2)          # corner k to corner k + 1
+        side = np.linalg.norm((v - np.roll(v, -1, 1))[..., :3], axis=2)          # corner k to corner k + 1
         k, far = side.argmax(1), np.hypot(v[..., 0], v[..., 1]).min(1)
         limit = np.where(far < a.near, fine, wide)
         # A sliver, such as the edge of a brick, needs no fine cut: the light hardly changes across it.
-        thin = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) / side.max(1) < 0.02
+        thin = np.linalg.norm(np.cross((v[:, 1] - v[:, 0])[:, :3], (v[:, 2] - v[:, 0])[:, :3]), axis=1) / side.max(1) < 0.02
         long = side.max(1) > np.where(thin, limit * 2, limit)
         done.append(v[~long]); marks.append(look[~long])
         v, look, k = v[long], look[long], k[long]
@@ -74,9 +74,10 @@ def cut(v, look, fine, wide):
     return np.concatenate(done), np.concatenate(marks)
 
 
-def rise(v, least=0.003, to=0.006):
-    """A line inlaid in a floor one millimetre proud sinks into it when the file is packed. Here it stands six proud."""
-    low, high = v[..., 2].min(1), v[..., 2].max(1); side = (high - low > 0.0003) & (high - low < least)
+def rise(v, least=0.0125, to=0.009):
+    """A tile or an inlaid line that stands a hair proud of its floor sinks into it when the file is packed. Here it stands nine more."""
+    low, high = v[..., 2].min(1), v[..., 2].max(1); face = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); upright = np.abs(face[:, 2]) < 0.05 * np.linalg.norm(face, axis=1)
+    side = (high - low > 0.0003) & (high - low < least) & upright
     if not side.any(): return v
     name = lambda p: np.round(p / 0.0002).astype(np.int64) @ np.array([1, 2000003, 4000037000])
     top = v[side][v[side][..., 2] > (low[side] + high[side])[:, None] / 2]; v = v.copy()
@@ -92,7 +93,10 @@ def corners(me, m):
     at = at.reshape(-1, 3) @ np.array(m.to_3x3()).T + np.array(m.translation)
     t = np.empty(n * 3, np.int32); me.loop_triangles.foreach_get("vertices", t)
     look = np.empty(n, np.int32); me.loop_triangles.foreach_get("material_index", look)
-    return at[t].reshape(-1, 3, 3), look
+    uv = np.zeros((len(me.loops), 2), np.float32)                        # where the corner lies on a photograph or a print, for the paint that is taken from one
+    if me.uv_layers.active: me.uv_layers.active.data.foreach_get("uv", uv.ravel())
+    o = np.empty(n * 3, np.int32); me.loop_triangles.foreach_get("loops", o)
+    return at[t].reshape(-1, 3, 3), look, uv[o].reshape(-1, 3, 2)
 
 
 paints, soup, looks, rows, frames = [], [], [], [], {}
@@ -107,11 +111,12 @@ for name, me, m in parts:
     else:                                                                # every solid shows its outer face
         bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         bm.to_mesh(me); bm.free()
-    v, k = corners(me, m)
-    if m.determinant() < 0: v = v[:, ::-1]
+    v, k, uv = corners(me, m)
+    if m.determinant() < 0: v, uv = v[:, ::-1], uv[:, ::-1]
     keep = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) > 1e-8
-    v, k = v[keep], k[keep]
-    if not leafy: v, k = cut(rise(v), k, a.fine, a.wide)
+    v, k, uv = v[keep], k[keep], uv[keep]
+    v = np.concatenate([v if leafy else rise(v), uv], 2)
+    if not leafy: v, k = cut(v, k, a.fine, a.wide)
     base = {}
     pane = [i for i, mat in enumerate(me.materials) if mat and re.fullmatch(r"(Town hall g|G)lass(\.\d+)?", mat.name)]                # clear panes: seen through, so left out
     if pane: v, k = v[~np.isin(k, pane)], k[~np.isin(k, pane)]
@@ -122,18 +127,21 @@ for name, me, m in parts:
         if mat: frames.setdefault(mat, []).append((len(v), m.copy()))
     look = np.array([base.get(i, base[0]) for i in range(max(base) + 1)])[np.clip(k, 0, max(base))]
     soup.append(v); looks.append(look); rows.append((len(v), name))
-v, look = np.concatenate(soup), np.concatenate(looks)
+v, look = np.concatenate(soup), np.concatenate(looks); v, uv = v[..., :3], v[..., 3:]
 say(len(v), "triangles"); [print("   ", *r) for r in sorted(rows, reverse=True)[:12]]
 # Corners at one place that face much the same way share their light. A crisp edge keeps its own on each side.
 face = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); face /= np.linalg.norm(face, axis=1)[:, None] + 1e-12
 key = np.concatenate([np.round(v.reshape(-1, 3) / 0.001).astype(np.int64), np.round(np.repeat(face, 3, 0) * 3).astype(np.int64), np.repeat(look, 3)[:, None]], 1)
 _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
-at, back = v.reshape(-1, 3)[first], back.reshape(-1, 3)
+at, uv, back = v.reshape(-1, 3)[first], uv.reshape(-1, 2)[first], back.reshape(-1, 3)
 good = (back[:, 0] != back[:, 1]) & (back[:, 1] != back[:, 2]) & (back[:, 0] != back[:, 2]); back, look = back[good], look[good]
 me = bpy.data.meshes.new("walk"); me.vertices.add(len(at)); me.vertices.foreach_set("co", at.astype(np.float32).ravel())
 me.loops.add(len(back) * 3); me.loops.foreach_set("vertex_index", back.astype(np.int32).ravel())
 me.polygons.add(len(back)); me.polygons.foreach_set("loop_start", np.arange(0, len(back) * 3, 3, dtype=np.int32)); me.update(calc_edges=True)
 for mat in paints: me.materials.append(mat)
+for name in dict.fromkeys(["UVMap", *(q.uv_map for mat in paints if mat and mat.node_tree for t in [mat.node_tree, *(g.node_tree for g in mat.node_tree.nodes if g.type == "GROUP" and g.node_tree)] for q in t.nodes if q.type == "UVMAP" and q.uv_map)]):
+    if len(me.uv_layers) < 8: me.uv_layers.new(name=name, do_init=False).data.foreach_set("uv", uv[back.ravel()].astype(np.float32).ravel())
+me.uv_layers[0].active_render = True
 me.polygons.foreach_set("material_index", look.astype(np.int32)); me.update()
 one = bpy.data.objects.new("walk", me); scene.collection.objects.link(one); made = [one]
 say(len(at), "corners")
@@ -187,15 +195,15 @@ def bake(o, rays, **passes):
 
 
 def plain(mats):
-    """Metal, leaves and cloth give no diffuse colour of their own. For the paint alone they count as painted. Returns what sets them right again."""
+    """Metal, leaves, cloth, fruit and glazes give no diffuse colour of their own. For the paint alone they count as painted. Returns what sets them right again."""
     undo = []
     for mat in filter(None, mats):
         t = mat.node_tree
         for q in list(t.nodes) if t else []:
             if q.type == "BSDF_PRINCIPLED":
-                m = q.inputs["Metallic"]
-                for l in list(m.links): undo.append((t.links.new, l.from_socket, m)); t.links.remove(l)
-                undo.append((setattr, m, "default_value", m.default_value)); m.default_value = 0
+                for m in (q.inputs[x] for x in ("Metallic", "Subsurface Weight", "Transmission Weight")):
+                    for l in list(m.links): undo.append((t.links.new, l.from_socket, m)); t.links.remove(l)
+                    undo.append((setattr, m, "default_value", m.default_value)); m.default_value = 0
             elif q.type in ("BSDF_TRANSLUCENT", "BSDF_GLOSSY", "BSDF_METALLIC"):
                 d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = q.inputs[0].default_value
                 for l in list(q.inputs[0].links): t.links.new(l.from_socket, d.inputs[0])

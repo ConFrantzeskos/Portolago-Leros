@@ -14,7 +14,7 @@ float grain(vec3 p, float far) {
   return 1.0 + 0.10 * drift(p * 2.3) + 0.10 * drift(p * 17.0) * smoothstep(22.0, 8.0, far) + 0.16 * drift(p * 110.0) * smoothstep(6.0, 1.5, far); }
 `;
 
-export async function open({stage, file, start, stops = [], onProgress = () => {}, onLeave, words, sun, strength, exposure = 1.7, reach = 34}) {
+export async function open({stage, file, start, stops = [], onProgress = () => {}, onMove, onLeave, words, sun, strength, exposure = 1.7, reach = 34}) {
   const answer = await fetch(file);
   if (!answer.ok) throw new Error(file + ' ' + answer.status);
   const parts = []; let size = 0;
@@ -78,6 +78,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
     const moving = walk.step(time), adapting = eye(time);
     sky.position.copy(camera.position);
     renderer.render(scene, camera);
+    onMove?.({feet: walk.feet, yaw: walk.yaw});
     if (moving || adapting) invalidate();
   }
   function resize() {
@@ -88,5 +89,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   }
   const go = (n = 0) => (open = due = 0) || walk.enter({...(n ? stops[n - 1] : start), here: true});
   new ResizeObserver(resize).observe(stage); resize(); go();
-  return {go, walker: walk, info: () => ({...renderer.info.render, exposure: open})};
+  // To a spot on the map, still facing the same way.
+  const jump = (x, floor, z) => { const y = floor + 1.62, t = walk.yaw; open = due = 0; return walk.enter({at: [x, y, z], look: [x - Math.sin(t), y, z - Math.cos(t)], here: true}); };
+  return {go, jump, walker: walk, info: () => ({...renderer.info.render, exposure: open})};
 }

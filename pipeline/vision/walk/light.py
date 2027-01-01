@@ -207,6 +207,18 @@ for turn in range(7):
     which = np.unique(np.concatenate([fresh.ravel(), alone])); f, a, g, b = light(which); old = len(c)
     c, c2 = (np.concatenate([x, np.zeros((len(at) - old, 3))]) for x in (c, c2)); hits, hits2 = (np.concatenate([x, np.zeros(len(at) - old, bool)]) for x in (hits, hits2))
     c[which], hits[which], c2[which], hits2[which] = f, a, g, b; say("line cuts", int(clean.sum()), "halved", len(rough))
+# Where the light still leaps from one end of a triangle to the other, as behind an altar that stands a finger off its wall, no line was met and the leap would
+# smear along it. What is seen in the triangle's middle decides: a corner far from that gets a copy for this triangle alone, with the middle's light.
+ends = at[tri]; long = np.linalg.norm(ends - np.roll(ends, -1, 1), axis=2).max(1); inside = np.abs(ends).max(2).max(1) < near + 6; fixed = 0
+for side in (1, -1):
+    f, a = (c, hits) if side == 1 else (c2, hits2); x = f[tri].mean(2); leap = np.flatnonzero(inside & (long > 0.05) & a[tri].all(1) & (shine[tri] <= 0).all(1) & (np.ptp(x, axis=1) > 0.03 + 0.45 * x.max(1)))
+    if not len(leap): continue
+    t = tri[leap]; mid = at[t].mean(1).astype(at.dtype); way = nor[t].mean(1); way = (side * way / (np.linalg.norm(way, axis=1)[:, None] + 1e-12)).astype(nor.dtype)
+    _, found = tree.query(mid, k=MANY, distance_upper_bound=FAR, workers=4); g, seen = carry(mid, way, found, spot, sides, soft, A, U, V, box)
+    wrong = seen[:, None] & (np.abs(x[leap] - g.mean(1)[:, None]) > 0.35 * np.maximum(x[leap], g.mean(1)[:, None])); r, k = np.nonzero(wrong); alone = t[r, k]; n = len(at)
+    tri[leap[r], k] = n + np.arange(len(alone)); at, nor, paint, shine, place, c, c2, hits, hits2 = (np.concatenate([y, y[alone]]) for y in (at, nor, paint, shine, place, c, c2, hits, hits2))
+    (c if side == 1 else c2)[n:] = g[r]; fixed += len(alone)
+say("leaps mended", fixed)
 # A corner that no card can see takes the light of the corners it is joined to, step by step along its own surface, which ends at every line that was cut. So a strip behind
 # a frame isn't a hole, and nothing is borrowed through a ceiling or from the other side of a wall. Then a corner far darker than those it is joined to is lifted:
 # a lone card in a pocket behind a lamp says nothing of the wall.

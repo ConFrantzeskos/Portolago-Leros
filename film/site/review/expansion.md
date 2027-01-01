@@ -16,7 +16,7 @@
 | Page | What it does | Where its facts come from |
 |---|---|---|
 | [town.html](../town.html) | Eleven dates from 1912 to today on one map. Each building opens on its sheet: architect, dates, drawings, sources, how far the model is proved | `canon`, `data/when.csv`, `places.json`, the board |
-| [library.html](../library.html) | 2,638 works and 1,780 records, searched by word, decade, language and kind | `research/bibliography`, `research/catalogue` |
+| [library.html](../library.html) | 2,992 works and 1,780 records, searched by word, decade, language and kind | `research/bibliography`, `research/catalogue` |
 | [everything.html](../everything.html) | All 32 parts, open, in progress or coming soon | `data/rooms.csv` |
 
 `python film/site/grow.py` writes all three again from the records. Run it after any change to them.
