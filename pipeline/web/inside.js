@@ -91,5 +91,28 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   new ResizeObserver(resize).observe(stage); resize(); go();
   // To a spot on the map, still facing the same way.
   const jump = (x, floor, z) => { const y = floor + 1.62, t = walk.yaw; open = due = 0; return walk.enter({at: [x, y, z], look: [x - Math.sin(t), y, z - Math.cos(t)], here: true}); };
-  return {go, jump, walker: walk, info: () => ({...renderer.info.render, exposure: open})};
+  // Shown round: every stop in turn, a few slow steps and a turn of the head, and a fade to the next. A key, a click or a finger stops it where it is.
+  let round = null;
+  const veil = document.createElement('div'); veil.className = 'veil'; stage.append(veil);
+  function tour(onStop, each = 8000) {
+    endTour();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, me = round = {n: 0, onStop}, quit = e => { if (!(e.target instanceof Element && e.target.closest('[data-tour]'))) endTour(); };
+    me.off = () => { ['keydown', 'pointerdown', 'wheel'].forEach(t => removeEventListener(t, quit, true)); clearTimeout(me.wait); cancelAnimationFrame(me.frame); walk.stroll(0); veil.style.opacity = 0; };
+    ['keydown', 'pointerdown', 'wheel'].forEach(t => addEventListener(t, quit, true));
+    const next = () => {
+      if (me !== round) return;
+      if (me.n >= stops.length) return endTour();
+      veil.style.opacity = 0; go(++me.n); onStop?.(me.n);
+      const from = walk.yaw, tilt = walk.pitch, began = performance.now(), turn = (me.n % 2 ? 1 : -1) * 0.34;
+      if (!still) {
+        walk.stroll(0.2);
+        const swing = now => { if (me !== round) return; const t = Math.min(1, (now - began) / each); walk.face(from + turn * (0.5 - 0.5 * Math.cos(Math.PI * t) - 0.5 * t), tilt); me.frame = requestAnimationFrame(swing); };
+        me.frame = requestAnimationFrame(swing);
+      }
+      me.wait = setTimeout(() => { veil.style.opacity = 1; me.wait = setTimeout(() => { cancelAnimationFrame(me.frame); next(); }, 450); }, each);
+    };
+    next();
+  }
+  function endTour() { const me = round; round = null; me?.off(); me?.onStop?.(0); }
+  return {go, jump, tour, endTour, get touring() { return !!round; }, walker: walk, info: () => ({...renderer.info.render, exposure: open})};
 }

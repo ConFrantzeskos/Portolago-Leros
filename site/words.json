@@ -879,6 +879,8 @@
   "wait": "Opening the doors",
   "map": "Out to the street",
   "others": "Other doors",
+  "round": "Show me round",
+  "stop": "Stop here",
   "label": "The building in three dimensions. W A S D or the arrow keys to move, the mouse to look.",
   "failed": "The building couldn’t be opened here. The pictures are on its page.",
   "leave": "Building page"

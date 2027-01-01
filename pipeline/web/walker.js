@@ -22,7 +22,7 @@ function collider(mesh) {
 
 export function walker({camera, canvas, stage, solids, earth = solids, water = -Infinity, words, onChange, onLeave}) {
   const made = new Map(), keys = new Set(), feet = new Vector3(), speed = new Vector3(), wish = new Vector3();
-  let goal = null, on = false, flying = false, yaw = 0, pitch = 0, last = 0, stick = null, drag = null, fall = 0, angle = 0;
+  let goal = null, on = false, flying = false, yaw = 0, pitch = 0, last = 0, stick = null, drag = null, fall = 0, angle = 0, slow = 0;
   const say = {walk: 'Walk', fly: 'Fly', leave: 'Leave', stick: 'Move', keys: 'W A S D or arrows to move. Drag to look, or press M for the mouse. Click the floor to go there. F to fly.', touch: 'Tap the floor to go there, or move with the left thumb. Drag to look.', ...words};
 
   const seen = m => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
@@ -78,6 +78,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     let ahead = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), side = k('KeyD') - k('KeyA');
     yaw += (k('ArrowLeft') - k('ArrowRight')) * 1.7 * dt;
     if (stick) { ahead -= stick.y; side += stick.x; }
+    if (slow && !ahead && !side && !goal) ahead = slow;
     const hurry = k('ShiftLeft', 'ShiftRight') || (stick && Math.hypot(stick.x, stick.y) > 0.97);
     const list = near(flying ? 60 : 4);
     if (flying) {
@@ -114,7 +115,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
       else { fall += 9.8 * dt / n; feet.y = Math.max(f, feet.y - Math.max(fall * dt / n, (feet.y - f) * 14 * dt / n)); }
     }
     pose();
-    return keys.size > 0 || !!stick || !!goal || speed.lengthSq() > 0;
+    return keys.size > 0 || !!stick || !!goal || slow > 0 || speed.lengthSq() > 0;
   }
 
   /* The controls that a visitor sees */
@@ -218,7 +219,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
       const free = feet.clone(); clear(free, near(4));
       if (free.distanceTo(feet) < 0.05 && !roofed(low)) best = feet.clone();
     }
-    on = true; goal = null; flying = fly; fall = 0; last = 0; speed.set(0, 0, 0); keys.clear();
+    slow = 0; on = true; goal = null; flying = fly; fall = 0; last = 0; speed.set(0, 0, 0); keys.clear();
     if (best) feet.copy(best); else { feet.copy(p); flying = true; }
     yaw = Math.atan2(feet.x - to.x, feet.z - to.z);
     pitch = Math.max(-0.5, Math.min(0.6, Math.atan2(to.y - feet.y - EYE, Math.hypot(feet.x - to.x, feet.z - to.z))));
@@ -235,5 +236,5 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     if (locked()) document.exitPointerLock();
     camera.fov = angle; onLeave?.(); onChange();
   }
-  return {enter, leave, step, toggle, wide, see, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }};
+  return {stroll(v) { slow = v; onChange(); }, enter, leave, step, toggle, wide, see, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }, get pitch() { return pitch; }};
 }
