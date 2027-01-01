@@ -167,6 +167,25 @@ class MergeTests(unittest.TestCase):
                  row(title="Leros: Island of Exile", year="2018", published_in="Issue 19"), row(title="Leros: Island of Exile", year="2018", published_in="Movements 4.2")]
         self.assertEqual([len(merge.merge(map(dict, x))) for x in (works, works * 2)], [6, 6])
 
+    def test_one_shelf_is_not_one_book(self):
+        page = "https://example.org/reading-list/"
+        def entry(title, date="", address=page, issue=""):
+            return dict.fromkeys(merge.COLUMNS, "") | {
+                "title": title, "year": date, "where_to_read": address,
+                "published_in": issue, "state": "not said"}
+        books = [entry("A Leros story of culture and education", "2019"),
+                 entry("Leros, il mio viaggio", "2024"),
+                 entry("Leros, il mio viaggio", "2024", issue="Issue 2")]
+        self.assertEqual(len(merge.merge(books)), 2)
+        different = [entry("Island of exile", "2018", issue=f"Issue {n}") for n in (2, 19)]
+        self.assertEqual(len(merge.merge(different)), 2)
+        variants = [entry("Lakki, a 1930's model town", "2023", page + "one"),
+                    entry("Lakki, a 1930s model town"),
+                    entry("Lakki, a 1930’s model town", "2023")]
+        from itertools import permutations
+        for order in permutations(variants):
+            self.assertEqual(len(merge.merge(order)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
