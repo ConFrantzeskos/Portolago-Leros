@@ -20,8 +20,8 @@ The photograph of a soldier on a mule cart before the barracks (I0029, also I005
 
 * The wreck stands between the bearings of 75.4° and at least 80.3°, where the print ends. Its foot line puts it about 185 m away.
 * That is the club. Both plans have the club there and nothing else. We had no picture of it after the bombs.
-* **Our club stands too far north.** Its outline ends at pixel 877 and the walls in the photograph go on to the print's edge at 929. The navy's plan has the middle at about E 2477, N −4031, four to five metres east and three south of ours. Laid there the outline ends at about 911, which is nearer and still not enough. So the place is good to 4 m and the next step is southwards.
-* The level top of the wall is about 11.3 m above the barracks' floor, give or take 0.7. That is a first check on the height of the elevation drawn at 1:100.
+* **Our club is too small, and stands about 3 m from its place.** Its outline ends at pixel 877 and the walls in the photograph go on to the print's edge at 929. This page first laid all of that on its place. [The colour slide of 1944](slide-1944.md), a second photograph with the same wreck, shows that most of it is size: the elevation is to be read 1.3 times larger than we read it. The middle of the house is about E 2480, N −4037.
+* The level top of the wall is about 11.3 m above the barracks' floor, give or take 0.7, and the highest stump 14.1. The slide gives 10.9 and 14.7. They are the main cornice and the eaves of the top storey.
 * The north end is a heap of stones. The south end stands two storeys high.
 
 ## To be read blind
