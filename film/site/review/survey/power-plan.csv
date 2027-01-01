@@ -1,0 +1,58 @@
+kind,what,order,east,north,east_on_the_registry,north_on_the_registry
+line,9,1,2325,-3541,,
+line,9,2,2382,-3634,,
+line,9,3,2563,-3585,,
+line,6,1,2575,-3583,,
+line,6,2,2603,-3571,,
+line,6,3,2642,-3555,,
+line,6,4,2687,-3539,,
+line,6,5,2741,-3522,,
+line,6,6,2787,-3705,,
+line,6,7,2779,-3766,,
+line,6,8,2787,-3799,,
+line,"6, branch",1,2646,-3555,,
+line,"6, branch",2,2635,-3598,,
+line,7,1,2787,-3705,,
+line,7,2,2825,-3708,,
+line,7,3,2856,-3710,,
+line,7,4,2879,-3699,,
+line,7,5,2926,-3712,,
+line,1 and 2,1,2787,-3799,,
+line,1 and 2,2,2796,-3862,,
+line,"number not read, west to the town hall",1,2796,-3862,,
+line,"number not read, west to the town hall",2,2784,-3889,,
+line,"number not read, west to the town hall",3,2774,-3890,,
+line,"number not read, west to the town hall",4,2761,-3878,,
+line,"number not read, west to the town hall",5,2716,-3871,,
+line,"number not read, west to the town hall",6,2654,-3877,,
+line,8,1,2707,-3871,,
+line,8,2,2709,-3858,,
+line,8,3,2702,-3831,,
+line,8,4,2701,-3810,,
+line,8,5,2679,-3706,,
+line,"8, branch to villa A",1,2680,-3749,,
+line,"8, branch to villa A",2,2649,-3757,,
+line,"number not read, east to the Balilla",1,2796,-3862,,
+line,"number not read, east to the Balilla",2,2836,-3895,,
+line,"number not read, east to the Balilla",3,2869,-3899,,
+line,"number not read, branch into the lower shops",1,2836,-3895,,
+line,"number not read, branch into the lower shops",2,2830,-3922,,
+line,3,1,2780,-3876,,
+line,3,2,2848,-3878,,
+line,4,1,2791,-3904,,
+line,4,2,2836,-3902,,
+older house on both sheets,"F.118, north-west of the town hall",,2660,-3860,2656,-3864
+older house on both sheets,"F.108, west of villa 4",,2654,-3820,2648,-3820
+older house on both sheets,small group further west,,2603,-3820,2599,-3820
+older house on both sheets,F.104,,2746,-3769,2743,-3770
+older house on both sheets,F.65 to F.68,,2772,-3766,2770,-3769
+older house on both sheets,F.70,,2791,-3704,2790,-3700
+older house on both sheets,F.47,,2858,-3710,2862,-3712
+older house on both sheets,F.27,,3010,-3857,3016,-3857
+older house on both sheets,F.43,,2966,-3911,2973,-3911
+older house on both sheets,F.24,,3023,-3732,3033,-3730
+older house on both sheets,F.36,,3024,-3917,3035,-3915
+older house on both sheets,F.31,,3033,-3986,3037,-3991
+older house on both sheets,F.100 and F.101,,2618,-3703,2617,-3707
+older house on both sheets,F.134,,2582,-3725,2582,-3728
+older house on both sheets,F.139,,2557,-3693,2560,-3694
