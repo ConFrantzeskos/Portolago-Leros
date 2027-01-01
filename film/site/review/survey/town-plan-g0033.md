@@ -1,6 +1,6 @@
 # The coloured town plan
 
-*Portolago, Piano Regolatore*: G0033, panel 10 of the exhibition of 2013, 849 × 600 pixels. It was in the library and no fact had been taken from it. The author, the date and the scale can't be read. The panel doesn't say whether it is an old drawing or a later copy, so it counts as **one witness, grade C**, and never places a wall.
+*Portolago, Piano Regolatore*: G0033, panel 10 of the exhibition of 2013, 849 × 600 pixels. It was in the library and no fact had been taken from it. The author, the date and the scale can't be read. Other panels of the exhibition (G0034) use the same plan to show the visitor where a building stands, so the colours may well be the exhibitors'. Whether the lines are an old drawing or a later copy isn't said, so it counts as **one witness, grade C**, and never places a wall.
 
 **How it was laid on our town.** One reader, the builder. A straight fit by the middles of nineteen buildings. Left out in turn they come back within 3 m in the middle case, 9 m at worst (the church). A pixel is 1.34 m.
 
