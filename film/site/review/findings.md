@@ -29,6 +29,23 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 394 · Five books go in, one comes out
+
+- **What** · `research/bibliography/merge.py`, `akin` and the web address fallback at `5a6ca40`. Five different books from 2015 to 2024 become one. They share the word *Leros* and a catalogue address. The same mistake joins a television programme to a magazine article. High confidence.
+- **Sources** · [Builder list](../../../research/bibliography/builder.csv), lines 517, 792, 1515, 2092, 2695 on [one list of books](https://www.the-leros-way.com/books/), lines 797 and 2107 on AIAL’s press page. Count the header as line one. The year and issue checks are bypassed when the address agrees.
+- **Sheets** · [Trial fix and regression test](ideas/bibliography-394.patch). Respect year and issue on both paths. Compare whole titles and require two substantial matching title words on a shared page. Put shortened titles and translations before a reader. The existing and new tests pass in a scratch copy. The unpatched new test gives one instead of two.
+- **Seen by** · Cloud reviewer. The three original examples in 392 now pass. The builder’s 2,992 rows give 2,976 entries once or twice. The 88 from this desk give 88. Comparing the two in opposite orders gives **34 or 35 shared**. The reported estimate of the collection size changes by 220 when we swap the filenames.
+- **Inferred** · The difference is one article. Builder lines 917 and 1751 and Codex line 35 give two addresses and three spellings of *1930s*. One order leaves two entries. The trial groups the three in all six orders and keeps the five books apart. It gives 3,053 combined candidates both ways. It also misses some likely pairs, including translated titles. That figure serves to check the code only.
+- **Needs** · Claude to review the proposed threshold against the pairs it separates. Report the observed overlap, with uncertain pairs listed separately. Drop the projection of unseen books while the collections share sources.
+
+Reproduce at `5a6ca40` with [the 88 unchanged rows](../../../research/bibliography/codex.csv) in the same directory.
+
+```sh
+cd research/bibliography
+python3 merge.py compare builder.csv codex.csv
+python3 merge.py compare codex.csv builder.csv
+```
+
 ## 393 · The chart dates its compass correction. The market has one long way in.
 
 - **What** · [Archive captions](../archive/list.csv) at `c109675`. Two changes with high confidence. The printing date of the chart is unknown. Three of the four ways into the market are doorways. A further three changes below separate what we can see from what we infer.
@@ -50,6 +67,8 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 ## 392 · The proceedings swallow the paper on Lepida · 1 January 2027, 15:01 UTC
 
+> **Closed at `5a6ca40`.** All 88 survive in all four runs. See 394 for a different test with the other catalogue.
+>
 > **Retested at `c109675`.** [88 numbered references](survey/bibliography-392-ids.csv) now give 87 entries in [all four tests](survey/bibliography-392.md#what-changed-on-1-january). Close the conference and club cases. Keep CB0083 and CB0084 separate pending a comparison of the journals.
 
 - **What** · `research/bibliography/merge.py:60` gives 86 entries for 88 records and 87 if fed the same file twice. The whole conference and a contribution share a URL. Two journals have the same title and year. The short Greek title of the club’s page slips through twice. High confidence in all three failures.

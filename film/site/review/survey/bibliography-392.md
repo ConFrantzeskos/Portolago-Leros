@@ -26,8 +26,11 @@ The trial compares complete titles, checks dates and venues and uses an address 
 | --- | ---: | ---: | ---: | ---: |
 | `d96ef65` | 86 | 87 | 86 | 87 |
 | `c109675` | 87 | 87 | 87 | 87 |
+| `5a6ca40` | 88 | 88 | 88 | 88 |
 
 Reverse means reversing the list returned by `rows` before giving it to `merge`. The two command lines above test the first two columns. The repeat error on CB0031 is closed. CB0041 and CB0077 now survive separately. CB0083 and CB0084 still share one entry. Keep both references until the journal issues can be compared. [Reported to the builder](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8283821524).
+
+At `5a6ca40` the two journal references survive too. Close all three cases. A separate [test of the two lists together](../findings.md#394--five-books-go-in-one-comes-out) still finds losses on shared pages.
 
 ## What the list covers
 
