@@ -1,14 +1,14 @@
 """The light on a wall beside a lamp, made even.
 
 The baker measures light at points half a metre apart. Right beside a burning lamp it changes within a hand's breadth, and the wall came out torn. Here each flat
-surface near a lamp is taken by itself, and every corner gets the mean light of all those that stand as far from the glass, never more than those that stand nearer.
+surface near a lamp is taken by itself: its light close to the glass and its light further off are measured, and between them it falls on one smooth curve.
 """
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-NEAR = 1.1                                   # metres from the glass within which a wall is evened
+NEAR, FALL = 1.7, 0.25                       # metres: how far from the glass a wall is evened, and how fast the glow falls off
 
 
 def lamps(v1, v2):
@@ -26,13 +26,18 @@ def even(at, nor, lamp, *lights):
         burn = at[glass[one == k]]; low, high = burn.min(0), burn.max(0)
         if (high - low).max() > 1.5: continue                              # a whole lit ceiling or cove isn't a lamp
         mine = np.array(tree.query_ball_point((low + high) / 2, NEAR + np.linalg.norm(high - low) / 2)); mine = mine[~lamp[mine]]; far = cKDTree(burn).query(at[mine])[0]; mine, far = mine[far < NEAR], far[far < NEAR]
-        face = np.round(nor[mine] * 4).astype(int); face = np.c_[face, np.round((at[mine] * face / 4).sum(1) / 0.04)]; _, face = np.unique(face, axis=0, return_inverse=True); face = face.ravel()
+        face = np.full(len(mine), -1); left = np.arange(len(mine)); n, place = nor[mine], at[mine]
+        while len(left) >= 24:                                             # a surface: what lies within 3 cm of one plane and faces its way. The nearest corner to the glass names the next
+            first = left[far[left].argmin()]; for_ = left[(n[left] @ n[first] > 0.97)]; here = for_[np.abs((place[for_] - place[first]) @ n[first]) < 0.03]
+            if far[first] > 0.22: break
+            face[here] = face.max() + 1; left = np.setdiff1d(left, here)
+        mine, far, face = (x[face >= 0] for x in (mine, far, face))
         for f in np.flatnonzero(np.bincount(face) >= 24):                 # one flat surface at a time
-            m = np.flatnonzero(face == f); d = far[m]; bins = np.arange(0, NEAR + 0.05, 0.05); b = np.digitize(d, bins) - 1; keep = np.clip((NEAR - d) / 0.4, 0, 1)[:, None]
-            got = np.flatnonzero(np.bincount(b, minlength=len(bins)) >= 3)
-            if len(got) < 2: continue
+            m = np.flatnonzero(face == f); d = far[m]; close, wide = d < 0.22, d > 0.8; back = np.clip((NEAR - d) / 0.3, 0, 1)[:, None]; out = np.clip((d - 0.6) / 0.4, 0, 1)[:, None]
+            if close.sum() < 6: continue
             for x, y in zip(lights, new):
-                ring = np.stack([np.sqrt(np.maximum(x[mine[m[b == g]]], 0)).mean(0) for g in got]); ring = np.minimum.accumulate(ring); mid = bins[got] + 0.025      # never brighter further off
-                y[mine[m]] = x[mine[m]] * (1 - keep) + keep * np.stack([np.interp(d, mid, ring[:, c]) for c in range(3)], 1) ** 2
+                v = x[mine[m]]; rest = np.percentile(v[wide] if wide.sum() > 23 else v, 30, axis=0); top = np.maximum(np.sqrt(np.maximum(v[close], 0)).mean(0) ** 2, rest)
+                glow = rest + (top - rest) * (1 + (d[:, None] / FALL) ** 2) ** -1.5; held = np.minimum(v, glow * 1.06)       # further off the wall keeps its own light, but no patch brighter than the lamp could make
+                y[mine[m]] = v * (1 - back) + back * (glow * (1 - out) + held * out)
             many += len(m)
     return new, many
