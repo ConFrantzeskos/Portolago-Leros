@@ -1,0 +1,530 @@
+file,entry,words,number,page,sure
+frame.toml,reference.name,"Esri World Imagery over Leros, GeoEye-1 of 10 August 2024, 0.46 m to the pixel",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.c.name,"Surveyor C: roof edges on the picture of 2024, the lean taken off with the height of our own roofs",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.c_fit.name,"Surveyor C's outlines again, with the whole outline of our own roof laid on each",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.fit.name,The edges of our own roofs laid on the picture of 2024 by a program. Proved on planted shifts: 0.3 m at the worst. Not blind,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.microsoft.name,"Footprints drawn by Microsoft's machine from another picture, with our own outline laid on each",,Microsoft building footprints. No tile or release in the catalogue.,no
+frame.toml,surveys.site_sheet.name,"The architects' site sheets, I.N.C.I.S. 28 and 29 at 1:200, each laid on our places with one shift, turn and scale. It tests a house against its neighbours",O0713 O0712,"INCIS 28 · IT.-ARCH.144a and 29 · IT.-ARCH.167a. Shared datum, drawing dates separate.",yes
+frame.toml,surveys.a.name,Surveyor A: corners on the picture of 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.own.name,"The builder's readings of hotel, cinema, town hall, hospital and warehouse on the picture of 2024. Not blind",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.oblique.name,"Corners in the photograph of 1940, by surveyor A's camera. That camera was fitted on points of the picture of 2024: it shows shape, turn and mistakes, not the last metre",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+frame.toml,surveys.photo40.name,"The photograph of 1940 as a surveyor: its camera is fitted on the sea wall, on kerbs that still stand and on roof corners with their heights left free",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+frame.toml,surveys.survey94.name,"The hotel's end wall as the restorers' plan of 1994 draws it beside the cinema (Pitsinos 2015), hung on the middle of the cinema's drum where the picture of 2024 shows it. The plan gives the one to the other within 0.1 m",,Pitsinos 2015 fig. 17 and GeoEye-1. Leaf and matching tile not identified.,no
+frame.toml,surveys.solved.name,"Hotel and cinema solved together on the restorers' two large air pictures of 2024 (KAAF), seven other photographs and the survey of 1994: places, turns, lengths, heights and cameras. The two pictures' cameras were settled first, without the two buildings, by some fifty points both show and by the height, tilt and place the aircraft itself recorded. Leaving the satellite picture out moves nothing by more than 0.02 m",X0147,CICLOS project page. Two images at 4564 × 3000 and supporting views lack separate verified numbers.,partial
+frame.toml,surveys.copings24.name,"Four walls of the town hall by the copings along their heads, on the restorers' two large air pictures of 2024 (KAAF). Their cameras were settled without it, on points both pictures show and on hotel and cinema. A coping's 9 cm of overhang is taken off",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+frame.toml,surveys.photo40_near.name,"The same, for the foot of a wall that stands on pavement of known height. There it reads both ways",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+frame.toml,surveys.roofs21.name,"Roof corners on the picture of 2021, read blind by Codex and brought down to the ground by the lean measured along the sea wall",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+frame.toml,surveys.roofs21_near.name,"The north corners of two houses on the picture of 2021, read by Codex, against the same corners of nine like houses round them. The picture's shift and lean drop out, and the nine scatter by 0.7 m east and west and 1.4 m north and south",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+frame.toml,surveys.walls24.name,"The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.eaves24.name,"Codex: the long south eave of the town hall on the picture of 2024, three passes",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+frame.toml,surveys.eaves21.name,"Codex: the same eave on the picture of 2021, three passes",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+frame.toml,surveys.square.name,"Seven photographs of the square, 1935 to 1949, in one solution. Two programs, three readers, each photograph left out in turn (film/site/review/survey/square.md)",X0002 X0183 I0148 G0046 O0665,"Square views in canon/photographs.md · fig. 16, p. 226, booklet p. 11, panels 23 and 24. Car postcard and seventh view need confirmation.",partial
+frame.toml,surveys.customs.name,"Two photographs from the avenue today, the air picture of 2024 from the south, the air photograph of 1940 and two photographs of the late 1940s from the east, with the size of the house. Afterwards a photograph of the 1930s that had no part in it met the walls to half a pixel",X0183 O0626 O0638,Aerial p. 265 and two views from the east. Missing exact modern frames and held-out print.,partial
+frame.toml,surveys.school.name,"O0693, E0051 and O0626 read by three of us, without the satellite picture. The uncertainty belongs to the whole fit (film/site/review/survey/school-last-30.md)",O0693 E0051 O0626,"Travel 17, Lakki 2005 10, centre-north-east. See survey/school-last-30.md.",yes
+frame.toml,surveys.air43.name,"Roofs and their morning shadows on the vertical air photograph of 1943 (AIAL's talk of 21 June 2023, p. 97, the sharpest of four prints; 1.9 m to a pixel). Nine flats and workers' houses of known place, each read by its neighbours, come out 1.9 m out in the east and 2.1 m in the north",O0365,"AIAL lecture · 21 June 2023, p. 97. Distinguish this print from the August mosaic.",yes
+frame.toml,surveys.gazette.name,"The State's ground survey of July 2021, warehouse and barracks: Government Gazette D 433, 25 May 2023, p. 4648. The step from the Greek grid is good to 1 m: the barracks come out 0.86 m east and 0.59 m north of ours and right in length and turn, so that much is taken off and the warehouse is the test",X0127,"Gazette D 433 · p. 4648, survey of July 2021.",yes
+frame.toml,surveys.plan.name,"Corners on the town plan of about 1934, laid on the picture by 16 points",O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+frame.toml,surveys.base_plan.name,"The plan of the naval base, after 1935 (film/site/archive/base-plan.jpg), laid on barracks, ice works, provision store and round landing. A regulation tennis court beside the club comes out right to 0.2 m",X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
+frame.toml,surveys.plan33.name,"The town plan of 16 September 1933 (film/site/archive/plan-1933.jpg), laid on the barracks and the round landing",X0183,p. 263 · plan-1933.jpg. The sheet is undated. Do not transfer the date of the letter to it.,yes
+frame.toml,sources.microsoft.name,"Building footprints drawn by Microsoft's machine, data/island/microsoft",,Microsoft building footprints. No tile or release in the catalogue.,no
+frame.toml,sources.esri_2021.name,"Esri World Imagery, release 12457: WorldView-3, 2 July 2021. Read by Codex, blind, at 192 places along the wall",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+frame.toml,sources.openstreetmap.name,"OpenStreetMap, data/island/osm",,OpenStreetMap. Extract date and version missing.,no
+frame.toml,sources.plan_1934.name,"The town plan at 1:1000, about 1934, from the Rhodes archive, as shown in the AIAL lecture of June 2023, p. 5",O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+frame.toml,sources.oblique_1940.name,"The air photograph of 1940 looking west (film/site/archive/aerial.jpg, 1610 x 1064)",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+frame.toml,sources.oblique_1933.name,"The air photograph from the south-west, of the mid-1930s (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+frame.toml,sources.square_front.name,"The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)",X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+frame.toml,sources.hotel_front.name,"The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)",X0183,"p. 226 · albergo-roma.jpg, after L’Italia a Rodi p. 93.",yes
+frame.toml,sources.mosaic_1943.name,"The vertical air photographs of August 1943, joined",I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+frame.toml,steps.east_end.name,"The houses of Via Querini on the picture of 10 August 2024. Microsoft's outlines of the same houses, from another picture, lie 1.0 to 2.0 m west as well",,GeoEye-1 and Microsoft. No complete town tile set for either.,no
+frame.toml,steps.school.name,"The customs house, and the houses of Via Querini beyond it, on the same picture. At the customs house and at the school it errs alike: 1.72 and 1.78 m west",,GeoEye-1 and Microsoft. No complete town tile set for either.,no
+land.toml,zero.name,the zero of the I.N.C.I.S. sheets of 1934,O0713 O0712,"INCIS 28 · IT.-ARCH.144a and 29 · IT.-ARCH.167a. Shared datum, drawing dates separate.",yes
+land.toml,zero.why,"The quay stood 0.85 m above the water in photographs of 1935 and 1936 and 0.55 to 0.7 m in 1944 to 1949. The drawings alone, carried on to the shore, put the ground there at 0.61 to 0.67 m. Antigravity: the sewer in the avenue lies at 0.60 a hundred metres from the bay and runs to it by its own fall, so the sea cannot stand much above the zero",O0375 O0665 O0713 O0712,"Fig. 213 and panel 24, INCIS sheets 28 and 29. The zero is an estimate. No period bench mark.",partial
+land.toml,ground.satellite,"Copernicus reads 2.0 m too high in the town, 0.9 m scatter. It is used on the slopes only, corrected for roofs and trees",,"Copernicus terrain estimate. No tile, release or height adjustment record in the library.",no
+land.toml,ground.west_hill_test,"The commander's house stands on it. The photograph of 4 November 1935 puts its terrace 8.9 m above the ground of the barracks, 10.0 on this zero, on a wall 3.3 m high. The hill now runs from 5.7 at the foot of that wall to 10.0 behind the house. The photograph had no part in making it",I0009,AIAL 10 · sailors’ barracks. Date from filename. Independent image check of the terrace only.,yes
+land.toml,quay.sources,"photograph of the town hall from the water, 1935 or 1936",O0375,"Fig. 213 · printed p. 354, X0039. Dating provisional.",yes
+land.toml,quay.sources,"photograph from the timber jetty, 1944 to 1949",O0665,AIAL panel 24 · same print as G0047. Catalogue dates conflict.,yes
+land.toml,written.streets.1,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.2,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.3,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.4,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.5,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.6,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.7,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.8,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.9,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.10,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.11,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.12,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.13,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.streets.14,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.15,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.16,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.17,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.18,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.19,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.20,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.21,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.22,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.23,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.24,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.streets.25,quay-photographs,O0375 O0665,"Fig. 213 and AIAL panel 24. Derived level, not a 1934 inscription.",yes
+land.toml,written.streets.26,quay-photographs,O0375 O0665,"Fig. 213 and AIAL panel 24. Derived level, not a 1934 inscription.",yes
+land.toml,written.streets.27,O0696,O0696,"Sheet 31 · Rilievo del 26-2-1935, 1:500.",yes
+land.toml,written.streets.28,O0696,O0696,"Sheet 31 · Rilievo del 26-2-1935, 1:500.",yes
+land.toml,written.streets.29,O0696,O0696,"Sheet 31 · Rilievo del 26-2-1935, 1:500.",yes
+land.toml,written.streets.30,O0696,O0696,"Sheet 31 · Rilievo del 26-2-1935, 1:500.",yes
+land.toml,written.streets.31,O0696,O0696,"Sheet 31 · Rilievo del 26-2-1935, 1:500.",yes
+land.toml,written.gardens.1,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.2,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.3,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.4,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.5,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.6,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.7,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.8,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.9,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.10,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.11,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.12,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.13,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.14,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.15,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.16,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.17,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.18,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.19,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.20,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.21,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.22,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.23,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.24,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.25,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.26,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.27,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.28,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.29,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.30,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.gardens.31,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.32,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.33,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.34,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.35,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.36,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.37,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.38,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.39,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.40,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.41,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.42,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.43,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.44,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.45,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.46,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.47,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.48,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.49,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.50,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.51,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.52,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.53,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.54,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.55,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.56,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.57,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.gardens.58,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.59,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.60,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.61,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.62,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.63,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.64,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.65,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.66,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.67,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.68,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.69,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.70,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.71,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.72,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.73,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.74,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.75,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.76,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.77,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.78,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.79,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.gardens.80,plan-1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+land.toml,written.floors.1,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.floors.2,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.floors.3,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.floors.4,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.floors.5,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.floors.6,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.floors.7,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.floors.8,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.floors.9,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.floors.10,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.sewers.1,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.sewers.2,incis-28,O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+land.toml,written.sewers.3,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.sewers.4,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.sewers.5,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,written.sewers.6,incis-29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,shore.punta_cazzuni_to_merikia_rock.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.punta_cazzuni_to_merikia_rock.checked_with,"naval chart 372, surveyed 1924; air mosaic Aug 1943",X0133 I0006,"p. 16 · Italian 372, survey 1924, issue 1925. MEIU G 6106/D1, Aug 1943.",yes
+land.toml,shore.merikia_beach_and_rocks.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.merikia_beach_and_rocks.checked_with,"naval chart 372, surveyed 1924 (median 10 m inland); air mosaic Aug 1943 (median 3 m)",X0133 I0006,"p. 16 · Italian 372, survey 1924, issue 1925. MEIU G 6106/D1, Aug 1943.",yes
+land.toml,shore.merikia_to_gonia_rock.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.merikia_to_gonia_rock.checked_with,"naval chart 372, surveyed 1924; air mosaic Aug 1943",X0133 I0006,"p. 16 · Italian 372, survey 1924, issue 1925. MEIU G 6106/D1, Aug 1943.",yes
+land.toml,shore.gonia_west_quay.taken_from,"today's coast (OpenStreetMap), without today's quay arm",,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.gonia_west_quay.checked_with,"air mosaic Aug 1943; Greek chart, about 1955. 1924 shore up to 30 m further west",I0006 O0255 X0133,"G 6106/D1, Image00211 and p. 16 chart 372. 1955 dates the magnetic variation only.",yes
+land.toml,shore.gonia_north_quay.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.gonia_north_quay.checked_with,"air mosaic Aug 1943; Greek chart, about 1955",I0006 O0255,G 6106/D1 and Image00211. The chart gives the magnetic variation for 1955.,yes
+land.toml,shore.town_mole_on_the_east_horn.taken_from,today's coast (OpenStreetMap) (ferry quay),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.town_mole_on_the_east_horn.checked_with,"a mole is there on air mosaic Aug 1943 and Greek chart, about 1955, spit already on naval chart 372, surveyed 1924",I0006 O0255 X0133,"G 6106/D1, Image00211 and p. 16 chart 372. 1955 dates the magnetic variation only.",yes
+land.toml,shore.temenia_bight.taken_from,"naval chart 372, surveyed 1924",X0133,"p. 16 · Italian chart 372, surveyed 1924, published Aug 1925. See dossier 03 W03–05.",yes
+land.toml,shore.temenia_bight.checked_with,"Greek chart, about 1955: median 3 m apart, but possibly copied from the Italian chart; air mosaic Aug 1943: no marina, no fill",I0006 O0255 X0133,"G 6106/D1, Image00211 and p. 16 chart 372. 1955 dates the magnetic variation only.",yes
+land.toml,shore.east_shore_rock.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.east_shore_rock.checked_with,"naval chart 372, surveyed 1924; US vertical 27 Nov 1942; air mosaic Aug 1943",X0133 I0006,Chart 372 p. 16 and G 6106/D1. US frame unspecified among X0057–59.,partial
+land.toml,shore.lepida_head_of_the_bay.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.lepida_head_of_the_bay.checked_with,"naval chart 372, surveyed 1924",X0133,"p. 16 · Italian chart 372, surveyed 1924, published Aug 1925. See dossier 03 W03–05.",yes
+land.toml,shore.lepida_north_quay.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.lepida_north_quay.checked_with,US vertical 27 Nov 1942; air mosaic Aug 1943. 1924 shore 25 to 35 m further inland,X0133 I0006,Chart 372 p. 16 and G 6106/D1. US frame unspecified among X0057–59.,partial
+land.toml,shore.lepida_point_to_san_giorgio.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.lepida_point_to_san_giorgio.checked_with,US vertical 27 Nov 1942; air mosaic Aug 1943,I0006,G 6106/D1. US frame unspecified among X0057–59.,partial
+land.toml,shore.san_giorgio_quays.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.san_giorgio_quays.checked_with,US vertical 27 Nov 1942 (2 to 7 m). 1924 shore 30 to 75 m further inland,X0133,Chart 372 p. 16. US frame unspecified among X0057–59.,partial
+land.toml,shore.san_giorgio_to_punta_angistro_rock.taken_from,today's coast (OpenStreetMap),,OpenStreetMap. Extract date and version missing.,no
+land.toml,shore.san_giorgio_to_punta_angistro_rock.checked_with,"naval chart 372, surveyed 1924",X0133,"p. 16 · Italian chart 372, surveyed 1924, published Aug 1925. See dossier 03 W03–05.",yes
+land.toml,flat_gardens.palazzina-05,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,flat_gardens.palazzina-06,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,flat_gardens.palazzina-07,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,flat_gardens.palazzina-08,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,flat_gardens.palazzina-09,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,flat_gardens.palazzina-10,INCIS 29,O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+land.toml,later.square_pier,"OSM, across the roots of today's E2707 pier.",,OpenStreetMap. Extract date and version missing.,no
+edge.toml,lines.town_wall.sources,"air photograph from the south-west, mid-1930s",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+edge.toml,lines.town_wall.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+edge.toml,lines.town_wall.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,lines.town_wall.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+edge.toml,lines.town_wall.sources,O0693,O0693,Travel 17 · school bend seen from the air.,yes
+edge.toml,lines.town_wall.sources,E0050,E0050,Lakki 2005 02 · along the coping.,yes
+edge.toml,lines.town_wall.sources,E0051,E0051,Lakki 2005 10 · from south of the school.,yes
+edge.toml,lines.mole_end.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,lines.mole_end.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+edge.toml,lines.mole_end.sources,"street plan, Strade, I lotto",,"Strade, I lotto. No numbered sheet securely identified. Do not substitute the general plan.",no
+edge.toml,lines.mole_end.sources,plan of 1933,X0183,p. 263 · plan-1933.jpg. The sheet is undated. Do not transfer the date of the letter to it.,yes
+edge.toml,lines.naval_quay.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,lines.naval_quay.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+edge.toml,lines.naval_quay.sources,"general plan of after 1934, Martinoli and Perotti 1999, p. 231",X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
+edge.toml,lines.naval_quay.sources,"navy's bird's-eye view, p. 230",X0183,p. 230 · perspective of the naval base.,yes
+edge.toml,piers.main.sources,"air photograph from the south-west, mid-1930s",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+edge.toml,piers.main.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+edge.toml,piers.main.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,piers.short.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+edge.toml,piers.thin.sources,"air photograph from the south-west, mid-1930s",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+edge.toml,piers.mooring.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,piers.mooring.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+edge.toml,piers.mooring.sources,general plan of after 1934,X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
+edge.toml,piers.mooring.sources,colour slide of 1944,,1944 colour slide. Frame unidentified.,no
+edge.toml,piers.stub.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,piers.south.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,piers.south.sources,general plan of after 1934,X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
+edge.toml,piers.north.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
+edge.toml,rock.sources,"air photograph from the south-west, mid-1930s",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+edge.toml,rock.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+edge.toml,rock.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+edge.toml,promenade.east_widths,O0693 supplies the shape of the eastern walk.,O0693,Travel 17 · school bend seen from the air.,yes
+streets.toml,lines.north_block.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.north_block.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.north_block.sources,"photograph of the T.E.M.I. house along the north street, 1930s (Patras thesis 2016, fig. 104)",O0300,"Patras thesis · leaf 72, fig. 104. Same leaf as the parade, different photograph.",yes
+streets.toml,lines.north_block.sources,"photograph of the market past the T.E.M.I. corner, 1930s (AIAL booklet, p. 11)",I0147,Battle 80 booklet · market and tower. Compare the camera on X0048 p. 353.,yes
+streets.toml,lines.upper_shops.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.upper_shops.sources,"Via Querini about 1938, film/site/archive/querini.jpg",X0183,"p. 272 · querini.jpg, after L’Italia a Rodi p. 90.",yes
+streets.toml,lines.upper_shops.sources,"postcard Una via, about 1936 (exhibition panel 17)",G0040,AIAL exhibition · panel 17.,yes
+streets.toml,lines.upper_shops.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.upper_shops.sources,two photographs of today along the street to the north,,Pair of modern north street views. Missing individual frames.,no
+streets.toml,lines.lower_shops.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.lower_shops.sources,"Via Querini about 1938, film/site/archive/querini.jpg",X0183,"p. 272 · querini.jpg, after L’Italia a Rodi p. 90.",yes
+streets.toml,lines.lower_shops.sources,"postcard Una via, about 1936 (exhibition panel 17)",G0040,AIAL exhibition · panel 17.,yes
+streets.toml,lines.lower_shops.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.market.sources,"KAAF's survey, its two drawings of the ground floor",,KAAF survey. X0147 identifies the project page only. Two floor drawings need separate numbers.,no
+streets.toml,lines.market.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.market.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.market.sources,Three prints of the 1930s,O0082 X0017,Pellicciari leaf 108 and fig. 9. Flag print and remaining views require identification.,partial
+streets.toml,lines.hotel_and_cinema.sources,"Six photographs from the ground and the air, about 1938 to 2024 (see the note)",X0002 G0042 W0115,"Fig. 16, panel 19 and the damaged front. Two later ground views and the exact air frame still needed.",partial
+streets.toml,lines.hotel_and_cinema.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.hotel_and_cinema.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.post_office.sources,"air photograph of 1940: a line of pale stone along the bay, round the corner and up the square's side",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.post_office.sources,"postcard Casa Littoria: the same line from the ground. The two cross at one level only, 0.81 to 0.88 m, and there they lie within 0.35 m of each other",,casa-littoria.jpg · Leros Military History. No unique postcard record. Keep apart from fig. 213.,no
+streets.toml,lines.post_office.sources,"picture of 2024: the rounded corner of the paving still lies there, within a metre",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.customs_north.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.customs_north.sources,"air photograph from the south-west, mid-1930s: the pale street gives way to darker plot 0.3 to 0.7 m from this line, over 19 m of it (N -3938 to -3919)",O0338,"AIAL lecture · 21 June 2023, p. 6. Same print as X0119. Exposure date uncertain.",yes
+streets.toml,lines.side_street_south.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.side_street_south.sources,"picture of 2024: street edge before the corner house, within 1.5 m",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.side_street_north.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.side_street_north.sources,picture of 2024: the curved foot of the corner house follows it within a metre,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.customs_sea.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.customs_sea.sources,"picture of 2024: the edge of the pale paving before the customs house runs along this line, within half a metre",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.planted_island.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.planted_island.sources,"picture of 2024: the tip of the planting lies inside it, within 1.5 m",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.north_street.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.north_street.sources,"picture of 2024: the same direction; today's asphalt runs 2 m further out, up to the walls, where the footpath lay",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,lines.north_street_west.sources,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+streets.toml,lines.north_street_west.sources,"picture of 2024: the same direction; today's asphalt runs 2 to 2.7 m further out, up to the walls, where the footpath lay",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+streets.toml,shore_road.source,air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,market.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,market.sources,Town plan of about 1934,O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+places.toml,market.sources,Two photographs of the 1930s,,Two period prints. Pair not specified.,no
+places.toml,market.sources,KAAF's survey,,KAAF survey. X0147 identifies the project page only. Two floor drawings need separate numbers.,no
+places.toml,market.level_from,"The road lies 0.17 to 0.65 below the floor round the shops, by the three prints of 1935 to about 1940, and falls to 0.86 at the loggia's corner, by three photographs of today and one of the 1930s. Set against the levels written on the plans for the pavements of the avenue, the two side streets and the town hall, thirteen places give 1.92, with a spread of 0.11. The eye heights of the photographers give nothing better than that: 1.5 to 2.2 above the pavement",O0082 X0017,Pellicciari leaf 108 and fig. 9. Flag print and remaining views require identification.,partial
+places.toml,barracks.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,barracks.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,barracks.sources,"Official survey of July 2021, Government Gazette D 433, 25 May 2023, p. 4648 (length, depth and turn)",X0127,"Gazette D 433 · p. 4648, survey of July 2021.",yes
+places.toml,barracks.level_from,The quay at 0.80 and a rise of a hand or two behind it. Not measured,,Quay plus estimated rise. No independent reading of the floor.,no
+places.toml,church.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,church.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,church.level_from,Written levels carried on; its floor lies 0.90 higher by the section,,Carried heights and church section. X0050 identifies the design. The precise section is unconfirmed.,no
+places.toml,cinema.sources,Survey of 1994 by the restorers (Pitsinos 2015),,Pitsinos 2015 fig. 17 · plan measured in 1994. Verify the leaf before assigning its number.,no
+places.toml,cinema.sources,"The square from the sea front, late 1930s",X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+places.toml,cinema.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,cinema.sources,Photograph from the hotel's side after the raids (The Leros Way),W0115,Cinema · front along the street after the raids.,yes
+places.toml,cinema.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,cinema.sources,"Photographs of today, for the walls that still stand as built",,Modern wall photographs. Frames unspecified.,no
+places.toml,cinema.sources,"Plan of 1936, Martinoli and Perotti p. 251",X0183,p. 251 · cinema design of 1936.,yes
+places.toml,cinema.sources,"Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+places.toml,cinema.level_from,"The foot of the drum in the photograph of the square and in that of 1940, each with the hotel and the quay in it. The street round it is read at the foot of the wall itself, on five photographs from the ground, each under its own camera: about 1938 across the square (1.37 at the south-east), about 1938 up the side street (1.50 to 1.56 along the east wall), 1944 to 1949 (1.25 at the west, 1.45 in front), about 2002 and 2012 (1.13 to 1.32, and 1.41 to 1.48). The pavement therefore lies at the drawing's zero, and up to 0.4 m higher than the smooth ground had it",X0002 X0183 G0042 W0115,"Fig. 16, p. 265, panel 19 and the damaged front. Later street frames unnumbered.",partial
+places.toml,customs.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,customs.sources,Photograph from the avenue today (the-leros-way.com) and one of the plaque,,Avenue and plaque. Neither frame uniquely identified.,no
+places.toml,customs.sources,"Air picture of 2024 from the south (KAAF, https://www.kaaf.gr/work/ciclos)",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+places.toml,customs.sources,"Petracco's ground plan, 1933 (Livadiotti and Rocco 1996, p. 357)",X0051,"p. 357 · Issuu leaf 34, customs plan.",yes
+places.toml,customs.sources,"Photograph of the Casa del Balilla with this house behind it, 1930s (the same, p. 351)",X0038,p. 351 fig. 202 · Issuu leaf 28.,yes
+places.toml,customs.sources,"Two photographs over the centre from the east, late 1940s (lerosisland.gr; the first also in Pitsinos 2015, fig. 7)",O0626 O0638,centre-north-east and centre-east. Compare Pitsinos fig. 7 on O0326.,yes
+places.toml,customs.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,customs.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,customs.level_from,"The foot of the avenue's front, in one solution of three photographs of today with the air photograph of 1940. The pavement towards the sea reads the same within 0.1",X0183,p. 265 · aerial. Three modern photographs lack individual numbers.,partial
+places.toml,warehouse-25.sources,"Official survey of July 2021, Government Gazette D 433, 25 May 2023, p. 4648",X0127,"Gazette D 433 · p. 4648, survey of July 2021.",yes
+places.toml,warehouse-25.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,warehouse-25.level_from,The yard behind the quay. Not measured,,Yard estimate. No measured level.,no
+places.toml,gonia-26.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,gonia-26.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,gonia-26.level_from,The yard behind the quay. Not measured,,Yard estimate. No measured level.,no
+places.toml,casarossa-27.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,casarossa-27.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,casarossa-27.level_from,The yard behind the quay. Not measured,,Yard estimate. No measured level.,no
+places.toml,iceworks-28.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,iceworks-28.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,iceworks-28.level_from,"Satellite, corrected",,"Copernicus terrain estimate. No tile, release or height adjustment record in the library.",no
+places.toml,mattantou-29.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,mattantou-29.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,mattantou-29.level_from,"Satellite, corrected",,"Copernicus terrain estimate. No tile, release or height adjustment record in the library.",no
+places.toml,comandante-16.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,comandante-16.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,comandante-16.level_from,The photograph of 4 November 1935 puts its terrace 8.9 above the ground of the barracks; the satellite says 10.5,I0009,AIAL 10 · sailors’ barracks. Date from filename. Independent image check of the terrace only.,yes
+places.toml,hospital.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,hospital.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,hospital.level_from,Between the 10 and 15 m contours of the town plan. The satellite's 15 is its roof,O0337,AIAL lecture p. 5 · contours. Height interpolated.,yes
+places.toml,hotel.sources,"Two photographs of the finished hotel from the south-west, about 1938 (L'Italia a Rodi 1946, p. 93; AIAL, exhibition panel 23)",X0183 G0046,p. 226 and AIAL panel 23. Check whether these are independent exposures.,yes
+places.toml,hotel.sources,"The square from the sea front, late 1930s",X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+places.toml,hotel.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,hotel.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,hotel.sources,"Survey of the cinema of 1994, which draws the hotel's end wall (Pitsinos 2015)",,Pitsinos 2015 fig. 17 · plan measured in 1994. Verify the leaf before assigning its number.,no
+places.toml,hotel.sources,"Two air pictures of 2024 by the market's restorers (KAAF, https://www.kaaf.gr/work/ciclos)",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+places.toml,hotel.sources,"The sea front from the jetty, 1944 to 1949 (AIAL, exhibition panel 24)",O0665,AIAL panel 24 · same print as G0047. Catalogue dates conflict.,yes
+places.toml,hotel.level_from,"The feet of the pillars on the photograph of the finished hotel, about 1938: 1.04 to 1.11 along the sea wing, 1.00 at the tower, 0.9 to 1.04 under the west front. The street door on the north side lies near 1.5, from the levels round the Mercato",X0183,p. 226 · feet of the hotel pillars. North door interpolated from neighbouring levels.,partial
+places.toml,palazzina-05.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-05.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,palazzina-05.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-05.level_from,"The sheet writes the floor at +5.59; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +5.29 there too",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-06.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-06.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,palazzina-06.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-06.level_from,"The sheet writes the floor at +5.19; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +4.89 there too",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-07.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-07.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-07.level_from,"The sheet writes the floor at +4.79; the drawing's zero is the pavement, 0.30 below it, and the sheet writes +4.49 there too",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-08.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-08.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-08.level_from,"The sheet writes the floor at +4.14; the drawing's zero is the pavement, 0.30 below it. The figure could be read 4.44, but +3.84 is written on the pavement",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-09.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-09.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-09.sources,"Esri picture of 2 July 2021, read blind",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+places.toml,palazzina-09.level_from,"The sheet writes the floor at +5.51; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +5.48 to +4.84 along it",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-10.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,palazzina-10.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,palazzina-10.sources,"I.N.C.I.S. sheet 29, 1:200",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,palazzina-10.level_from,"The sheet writes the floor at +4.64; the drawing's zero is the pavement, 0.30 below it. The pavement runs from +4.43 to +3.88 along it",O0712,"INCIS 29 · IT.-ARCH.167a, 1:200. See also O0079, crop.",yes
+places.toml,querini.sources,"Air photograph of 1940, the whole print under one camera",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,querini.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,querini.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,querini.sources,Four street photographs of about 1935 to 1938,,Four views not individually specified. Do not infer a subset from the shell list.,no
+places.toml,querini.level_from,"Via Querini: two street photographs of about 1938 (1.44 to 1.48). From there the ground climbs 1.25 m in every hundred northwards; the feet of five houses on the photograph of 1940 and of today say so, and the levels written by the architects farther up lie on the same slope to 0.25 m. Along the north street it also falls towards the Mercato, by about 0.4 m from the turret house to the T.E.M.I. corner: two street photographs of the 1930s, solved apart, the feet of six houses and the height of today's cameras agree to 0.1 m",X0183,"pp. 265, 272 · aerial and street. Other views and the provenance of the transferred levels remain open.",partial
+places.toml,regina.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,regina.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,regina.level_from,"Written levels round it, carried on",,Interpolated from neighbouring levels. No specific mark.,no
+places.toml,regina-1934.sources,Its site is the one on which the Caserma Regina was built,,Reference to the site of regina. No independent evidence for the 1934 scheme here.,no
+places.toml,rifugio.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,rifugio.level_from,"The hospital's, less what its own drawing says",,Hospital datum carried to the shelter. Section and offset not identified.,no
+places.toml,school.sources,O0693,O0693,Travel 17 · school bend seen from the air.,yes
+places.toml,school.sources,E0051,E0051,Lakki 2005 10 · from south of the school.,yes
+places.toml,school.sources,O0626,O0626,centre-north-east · high view over the bombed houses.,yes
+places.toml,school.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,school.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,school.level_from,Between the written levels and the quay; its floor lies 0.75 higher by the section,,Interpolated from quay and written levels. Section for the school floor unconfirmed.,no
+places.toml,townhall.sources,"Seven photographs of the square, 1935 to 1949, in one solution",X0002 X0183 I0148 G0046 O0665,"Square views in canon/photographs.md · fig. 16, p. 226, booklet p. 11, panels 23 and 24. Car postcard and seventh view need confirmation.",partial
+places.toml,townhall.sources,"Three of them again with the air picture of 1940, the postcard of the sea front and two air pictures of today, in one solution",X0183,"p. 265 · aerial. Three ground views, seafront postcard and exact modern frames unidentified.",partial
+places.toml,townhall.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,townhall.sources,"Esri picture of 2 July 2021, read blind",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+places.toml,townhall.level_from,"The pavement before the main front, in one solution of ten pictures with hotel, cinema, jetty and railing in the same views. The photograph from the quay of 1935 to 1936 gives 1.30, give or take 0.40",O0375,Fig. 213 from the bay. Full list of the ten contributing frames unavailable.,partial
+places.toml,club.sources,"Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone",X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
+places.toml,club.sources,"Town plan of 16 September 1933, read by Antigravity",X0183,p. 263 · plan-1933.jpg. The sheet is undated. Do not transfer the date of the letter to it.,yes
+places.toml,club.level_from,Inferred. No sheet of the house writes a height. The natural ground of land.toml reads 1.16 here,,Inferred from land.toml. No measured building level.,no
+places.toml,ginnasio.sources,None for the place,,No evidence cited for the location.,no
+places.toml,balilla.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+places.toml,balilla.sources,"Town plan of about 1934, where it is named",O0337,"AIAL lecture · 21 June 2023, p. 5, Piano Regolatore 1:1000. Approximate date.",yes
+places.toml,balilla.sources,"Bernabiti's perspective, Martinoli and Perotti p. 232",X0183,p. 232 · view of the Balilla.,yes
+places.toml,balilla.level_from,Inferred. The natural ground of land.toml reads 1.35 here. Codex reckoned the ground between 0.05 below this zero and 0.16 above it (survey/balilla-ground-29.csv),,Inferred from land.toml. No measured building level.,no
+places.toml,airmen.sources,None for the place,,No evidence cited for the location.,no
+places.toml,villa-01.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,villa-01.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,villa-01.sources,"I.N.C.I.S. sheet 28, 1:200",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-01.level_from,"The sheet writes the floor at +5.38; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +4.78 there too",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-02.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,villa-02.sources,"I.N.C.I.S. sheet 28, 1:200",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-02.level_from,"The sheet writes the floor at +4.70; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +4.10 there too",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-03.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,villa-03.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,villa-03.sources,"I.N.C.I.S. sheet 28, 1:200",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-03.level_from,"The sheet writes the floor at +4.29; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +3.70 there too",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-04.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,villa-04.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,villa-04.sources,"I.N.C.I.S. sheet 28, 1:200",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,villa-04.level_from,"The sheet writes the floor at +3.29; the drawing's zero is the pavement, 0.60 below it, and the sheet writes +2.69 there too",O0713,"INCIS 28 · IT.-ARCH.144a, 1:200. See also O0077, crop.",yes
+places.toml,workers-11.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,workers-11.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,workers-11.level_from,Written levels carried on; the floor lies 0.90 higher by the drawings,,Carried level. Workers’ drawings for the floor offset unspecified.,no
+places.toml,workers-12.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,workers-12.sources,"Esri picture of 2 July 2021, read blind",,"WorldView-3 · 2 July 2021, Esri release 12457. No scene number in the library.",no
+places.toml,workers-12.level_from,Written levels carried on; the floor lies 0.90 higher by the drawings,,Carried level. Workers’ drawings for the floor offset unspecified.,no
+places.toml,workers-13.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,workers-13.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,workers-13.level_from,Written levels carried on; the floor lies 0.90 higher by the drawings,,Carried level. Workers’ drawings for the floor offset unspecified.,no
+places.toml,workers-14.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,workers-14.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,workers-14.level_from,Written levels carried on; the floor lies 0.90 higher by the drawings,,Carried level. Workers’ drawings for the floor offset unspecified.,no
+places.toml,workers-15.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+places.toml,workers-15.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
+places.toml,workers-15.level_from,Written levels carried on; the floor lies 0.90 higher by the drawings,,Carried level. Workers’ drawings for the floor offset unspecified.,no
+shells.toml,market.pictures,market-1936.jpg,X0017,Fig. 9 · market-1936.jpg.,yes
+shells.toml,market.pictures,1935 print,O0082,Pellicciari · leaf 108. Exposure date approximate.,yes
+shells.toml,market.pictures,print with the flag,,Market flag print. No unique item.,no
+shells.toml,market.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,market.pictures,albergo-roma.jpg,X0183,"p. 226 · albergo-roma.jpg, after L’Italia a Rodi p. 93.",yes
+shells.toml,market.pictures,"AIAL panels 12, 23 and 24",G0035 G0046 O0665,"AIAL exhibition panels 12, 23, 24. Last also G0047.",yes
+shells.toml,market.pictures,two postcards of 1940 (Delcampe 1905010590 and 2660943842),O0757 O0756,Delcampe lots 1905010590 and 2660943842.,yes
+shells.toml,market.pictures,"Travel.gr, two air photographs",P0005 O0695,Travel · aerial from the clock side and lakki_lerou-12. Check repeated exposures before counting roots.,yes
+shells.toml,market.pictures,"iefimerida.gr, one from the air and one from below",P0006 P0003,iefimerida · aerial from the ring side and clock detail.,yes
+shells.toml,market.pictures,"the-leros-way.com, the tower from below",W0159,Lakki-Spanos-3 · present tower from the courtyard.,yes
+shells.toml,market.pictures,"KAAF, the town from the south-west",X0147,CICLOS project page only. South-west frame in cameras.json.,partial
+shells.toml,market.pictures,seven private photographs of today,,Private reference. No public record or file link.,no
+shells.toml,hotel.pictures,albergo-roma.jpg,X0183,"p. 226 · albergo-roma.jpg, after L’Italia a Rodi p. 93.",yes
+shells.toml,hotel.pictures,exhibition panel 23,G0046,AIAL exhibition · panel 23.,yes
+shells.toml,hotel.pictures,square.jpg,X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+shells.toml,hotel.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,hotel.pictures,exhibition panel 24,O0665,AIAL panel 24 · same print as G0047. Catalogue dates conflict.,yes
+shells.toml,hotel.pictures,"Greek News Agenda, the tower's sea side, about 1938 to 1940",G0132,Greek News Agenda · municipality and hotel. Two fits of one photograph.,yes
+shells.toml,hotel.pictures,"Battle 80 booklet, the whole print behind panel 23",I0149,Battle 80 booklet · Albergo Roma. Panel 23 reproduces part of the image.,yes
+shells.toml,hotel.pictures,"a private photograph of the tower, 2022",,Private reference. No public record or file link.,no
+shells.toml,hotel.pictures,"exhibition catalogue, table 14: hotel and cinema on one ground plan",,Table 14 · joint plan. Edition and leaf unconfirmed.,no
+shells.toml,hotel.pictures,a private photograph of today from the water,,Private reference. No public record or file link.,no
+shells.toml,hotel.pictures,"the restorers' air picture from the south-east, 2024 (KAAF)",X0147,CICLOS project page only. South-east frame in cameras.json.,partial
+shells.toml,hotel.pictures,"the restorers' air picture from the south-west, 2024 (KAAF)",X0147,CICLOS project page only. South-west frame in cameras.json.,partial
+shells.toml,hotel.pictures,"Battle 80 booklet p. 11, the square",I0148,"Battle 80 booklet · p. 11, Piazza Littoria.",yes
+shells.toml,hotel.pictures,casa-littoria.jpg,,casa-littoria.jpg · Leros Military History. No unique postcard record. Keep apart from fig. 213.,no
+shells.toml,hotel.pictures,"iefimerida.gr, the town from the north",,Northern air view. P0006 is a close view of the market. Exact town view unknown.,no
+shells.toml,cinema.pictures,square.jpg,X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+shells.toml,cinema.pictures,"exhibition panel 19, the side street about 1937",G0042,AIAL exhibition · panel 19.,yes
+shells.toml,cinema.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,cinema.pictures,"The Leros Way, the front from the hotel's side",W0115,Cinema · front along the street after the raids.,yes
+shells.toml,cinema.pictures,exhibition panel 24,O0665,AIAL panel 24 · same print as G0047. Catalogue dates conflict.,yes
+shells.toml,cinema.pictures,three private photographs of today,,Private reference. No public record or file link.,no
+shells.toml,cinema.pictures,"the restorers' air picture from the south-east, 2024 (KAAF)",X0147,CICLOS project page only. South-east frame in cameras.json.,partial
+shells.toml,cinema.pictures,"the restorers' air picture from the south-west, 2024 (KAAF)",X0147,CICLOS project page only. South-west frame in cameras.json.,partial
+shells.toml,querini.pictures,querini.jpg,X0183,"p. 272 · querini.jpg, after L’Italia a Rodi p. 90.",yes
+shells.toml,querini.pictures,"exhibition panel 17, the same street some years earlier",G0040,AIAL exhibition · panel 17.,yes
+shells.toml,querini.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,querini.pictures,a card of about 1936 with the castle behind,O0636,"Una via, nel fondo il Castello di Lero. Date approximate.",yes
+shells.toml,querini.pictures,"exhibition panel 19, the side street about 1937",G0042,AIAL exhibition · panel 19.,yes
+shells.toml,querini.pictures,"the street looking east in 1938, The Leros Way",W0145,Via Querini looking east · 19.jpg.,yes
+shells.toml,querini.pictures,"a parade on the promenade, Patras 2016 fig. 102",O0300,"Patras thesis · leaf 72, fig. 102. Same leaf as the T.E.M.I. view.",yes
+shells.toml,querini.pictures,"the T.E.M.I. house from the street, Patras 2016 fig. 104",O0300,"Patras thesis · leaf 72, fig. 104. Same leaf as the parade, different photograph.",yes
+shells.toml,querini.pictures,"the Mercato with the T.E.M.I. balcony, Battle 80 booklet",I0147,Battle 80 booklet · market and tower. Compare the camera on X0048 p. 353.,yes
+shells.toml,querini.pictures,"the two air pictures of the restorers, 2024",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+shells.toml,querini.pictures,"two photographs of the avenue from the street, 1950s, lerosisland.gr (research/catalogue, O0624 and O0629)",O0624 O0629,avenue-north-1950s and corner-house-1950s.,yes
+shells.toml,querini.pictures,"three views over the centre on lerosisland.gr: one from the north-east while all the houses still stand, two from the east with the bombed ones empty (research/catalogue, E0005)",O0619 O0626 O0638,"centre-before-the-raids, centre-north-east, centre-east. E0005 is a web page.",yes
+shells.toml,townhall.pictures,casa-littoria.jpg,,casa-littoria.jpg · Leros Military History. No unique postcard record. Keep apart from fig. 213.,no
+shells.toml,townhall.pictures,square.jpg,X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+shells.toml,townhall.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,townhall.pictures,"the square with a parked car, about 1938 to 1940",,A car in the square does not uniquely identify the print. Confirm against the fit.,no
+shells.toml,townhall.pictures,"Battle 80 booklet p. 11, the square",I0148,"Battle 80 booklet · p. 11, Piazza Littoria.",yes
+shells.toml,townhall.pictures,"the town hall from the water, about 1938 to 1940",,Multiple bay views. O0375 carries an earlier date. Confirm against the fit.,no
+shells.toml,townhall.pictures,"the restorers' two air pictures, 2024",X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+shells.toml,customs.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,customs.pictures,customs-front.jpg,X0183,p. 253 · customs-front.jpg.,yes
+shells.toml,customs.pictures,"Livadiotti and Rocco 1996 fig. 202, the Casa Balilla with the customs house behind it",X0038,p. 351 fig. 202 · Issuu leaf 28.,yes
+shells.toml,customs.pictures,the Casa Balilla on a postcard of about 1936 (AIAL),X0015,AIAL 18 · Balilla postcard. Also I0025.,yes
+shells.toml,customs.pictures,the restorers' air picture of 2024 from the south,X0147,CICLOS project page only. See air-2024-south-east and air-2024-south-west. Confirm individual assets.,partial
+shells.toml,customs.pictures,"The Leros Way, the taxi rank today",,Present taxi rank. C0063 is a period image.,no
+shells.toml,customs.pictures,"two views of the centre from the east, late 1940s (lerosisland.gr)",O0626 O0638,centre-north-east and centre-east. Compare Pitsinos fig. 7 on O0326.,yes
+shells.toml,balilla.pictures,"aerial.jpg, air-1940",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+shells.toml,balilla.pictures,O0626 from the north-east,O0626,centre-north-east · high view over the bombed houses.,yes
+shells.toml,balilla.pictures,O0638 from the east,O0638,centre-east · high view with church.,yes
+shells.toml,balilla.pictures,O0619 before the raids,O0619,centre-before-the-raids. Camera link and SHA-256 agree.,yes
+shells.toml,balilla.pictures,W0145 looking east along the street,W0145,Via Querini looking east · 19.jpg.,yes
+shells.toml,balilla.pictures,"X0038, Livadiotti and Rocco 1996 fig. 202, Customs beyond the arches",X0038,p. 351 fig. 202 · Issuu leaf 28.,yes
+shells.toml,balilla.pictures,"X0015, AIAL 18, the postcard of about 1936",X0015,AIAL 18 · Balilla postcard. Also I0025.,yes
+shells.toml,church.pictures,"church-1939.jpg, W0126",W0126,church-1939.jpg.,yes
+shells.toml,church.pictures,"O0616 from the hill, same exposure as X0016",O0616 X0016,Hill panorama. Same exposure in two copies.,yes
+shells.toml,church.pictures,"church-bombed.jpg, W0123, 1950",W0123,church-bombed.jpg.,yes
+shells.toml,church.pictures,"O0624, avenue-north-1950s",O0624,avenue-north-1950s.,yes
+shells.toml,church.pictures,"O0638, centre-east",O0638,centre-east · high view with church.,yes
+shells.toml,villa-03.pictures,"O0638, centre-east",O0638,centre-east · high view with church.,yes
+shells.toml,villa-03.pictures,"O0619, centre-before-the-raids",O0619,centre-before-the-raids. Camera link and SHA-256 agree.,yes
+shells.toml,villa-03.pictures,"O0616, the hill, also X0016",O0616 X0016,Hill panorama. Same exposure in two copies.,yes
+shells.toml,regina.pictures,regina-card,I0150,"Battle 80 booklet · Caserma Regina, regina-card.jpg.",yes
+shells.toml,regina.pictures,regina-street,O0720,regina-street · picture 4597.,yes
+shells.toml,regina.pictures,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
+cameras.json,querini-1938,"Via Querini from the avenue, looking west, 1938",X0183,"p. 272 · querini.jpg, after L’Italia a Rodi p. 90.",yes
+cameras.json,querini-1936,"the same street a few years earlier, about 1936",G0040,AIAL exhibition · panel 17.,yes
+cameras.json,side-street-castle,"the side street with the castle behind it, about 1937: corner house, west house, T.E.M.I. balcony",O0636,"Una via, nel fondo il Castello di Lero. Date approximate.",yes
+cameras.json,side-street-1937,"the side street, about 1937, exhibition panel 19",G0042,AIAL exhibition · panel 19.,yes
+cameras.json,street-looking-east,"Via Querini looking east, about 1938: the Balilla's west front closes the street",W0145,Via Querini looking east · 19.jpg.,yes
+cameras.json,parade,a parade on the promenade before the sea front of Via Querini,O0300,"Patras thesis · leaf 72, fig. 102. Same leaf as the T.E.M.I. view.",yes
+cameras.json,temi,the T.E.M.I. house from the street,O0300,"Patras thesis · leaf 72, fig. 104. Same leaf as the parade, different photograph.",yes
+cameras.json,sea-road-today,"the sea front of Via Querini today, in colour",G0039,AIAL exhibition · panel 16.,yes
+cameras.json,mercato-balcony,"the Mercato seen past the T.E.M.I. balcony, 1996 volume p. 354",X0048,p. 353 · Issuu leaf 30. See also O0384.,yes
+cameras.json,air-1940,"the centre from the air, 1940, looking west. THE camera of 1940",X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
+cameras.json,air-2024-south-east,"the centre from the south-east, 2024, the restorers' drone. Sharp; walls that still stand",X0147,CICLOS project page only. South-east frame in cameras.json.,partial
+cameras.json,air-2024-south-west,"the centre from the south-west, 2024, the restorers' drone",X0147,CICLOS project page only. South-west frame in cameras.json.,partial
+cameras.json,hotel-1938,"Albergo Roma and cinema, about 1938",X0183,"p. 226 · albergo-roma.jpg, after L’Italia a Rodi p. 93.",yes
+cameras.json,hotel-panel-23,"hotel and cinema, exhibition panel 23",G0046,AIAL exhibition · panel 23.,yes
+cameras.json,hotel-cinema-1940s,"cinema and hotel from the water's edge, 1940s, exhibition panel 24",O0665,AIAL panel 24 · same print as G0047. Catalogue dates conflict.,yes
+cameras.json,square,"the square from the east, about 1938: hotel, town hall, cinema",X0002,"p. 52 fig. 16 · PDF p. 27, square.jpg.",yes
+cameras.json,square-from-hotel,town hall and hotel from the square: right for the TOWN HALL,G0132,Greek News Agenda · municipality and hotel. Two fits of one photograph.,yes
+cameras.json,square-from-hotel-h,"the same print, right for the HOTEL",G0132,Greek News Agenda · municipality and hotel. Two fits of one photograph.,yes
+cameras.json,town-hall-postcard,"CASA LITTORIA, postcard: the town hall's sea wing, lost in 1943",,casa-littoria.jpg · Leros Military History. No unique postcard record. Keep apart from fig. 213.,no
+cameras.json,town-hall-from-sea,"the town hall's sea front, 1996 volume p. 355",X0039,"p. 354 fig. 213 · Issuu leaf 31, also O0375. The camera caption gives p. 355 in error.",yes
+cameras.json,town-hall-booklet,"the square, from the school's book of 2015",O0460,School booklet · leaf 8.,yes
+cameras.json,balilla-side,"the Balilla from the pavement with Customs behind, fig. 202. The fit uses the high hall and cannot verify it.",X0038,p. 351 fig. 202 · Issuu leaf 28.,yes
+cameras.json,mercato-1936,"the Mercato from the hill, 1936",X0017,Fig. 9 · market-1936.jpg.,yes
+cameras.json,mercato-1935,"the Mercato from the avenue, about 1935, Pellicciari 2014 p. 108",O0082,Pellicciari · leaf 108. Exposure date approximate.,yes
+cameras.json,mercato-panel-12,"the Mercato from the west, exhibition panel 12",G0035,AIAL exhibition · panel 12.,yes
+cameras.json,mercato-tower,"the clock tower from the west, postcard, about 1940",O0756,Delcampe lot 2660943842. The camera named the wrong file until 1 January 2027.,yes
+cameras.json,mercato-inside,"the Mercato's court, The Leros Way",W0159,Lakki-Spanos-3 · present tower from the courtyard.,yes
+cameras.json,centre-north-east,"over the centre from the east, late 1940s, bombed houses empty",O0626,centre-north-east · high view over the bombed houses.,yes
+cameras.json,centre-east,"over the centre from the east, late 1940s; church at the right edge, whole rear of the Balilla",O0638,centre-east · high view with church.,yes
+cameras.json,centre-before-the-raids,"over the centre from the north-east, all houses standing, before 1943; the Balilla's drum and porch",O0619,centre-before-the-raids. Camera link and SHA-256 agree.,yes
+cameras.json,avenue-north-1950s,"the avenue looking north, 1950s: corner house, church",O0624,avenue-north-1950s.,yes
+cameras.json,corner-house-1950s,"the corner house of Via Querini from the south-east, 1950s",O0629,corner-house-1950s.,yes
+cameras.json,regina-card,"Caserma Regina from the street corner, postcard, posted in January 1940",I0150,"Battle 80 booklet · Caserma Regina, regina-card.jpg.",yes
+cameras.json,regina-street,Caserma Regina from the far side of the street with its trees: front and one end. Depth of 14 m from above was given to the fit,O0720,regina-street · picture 4597.,yes

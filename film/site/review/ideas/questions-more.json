@@ -1,0 +1,35 @@
+[
+  {
+    "file": "27-lakki-in-2038",
+    "question": "Could the hotel house visiting doctors in winter?",
+    "answer": "One proposal would set aside six rooms from January to March. The hotel would need an operator willing to let them on those terms.",
+    "state": "open",
+    "picture": "albergo-roma.jpg",
+    "alt": "A palm in the square overlaps the tall glazed corner of the hotel.",
+    "look": "Find the small balconies above the arcade.",
+    "settle": "Ask an operator for a winter price and the hospital for a list of rooms it could use.",
+    "source": "File 27, proposals for the hotel and staff housing"
+  },
+  {
+    "file": "28-the-press-of-the-time",
+    "question": "Why did a British magazine deny that Leros had a naval base?",
+    "answer": "In April 1927 the National Review described a small seaplane station and denied the existence of a naval base. An Italian decree had already created a base command at Portolago in May 1925.",
+    "state": "open",
+    "picture": "lepida-plan.jpg",
+    "alt": "A plan showing a football pitch and the buildings on the seaplane base waterfront.",
+    "look": "The seaplane station at Lepida occupied just one part of the bay.",
+    "settle": "Find the correspondent’s sources and the command’s returns for 1927 to see what was operating on the ground.",
+    "source": "National Review April 1927 in file 28, X0256 p. 2471 articles 1–4"
+  },
+  {
+    "file": "29-what-the-census-counted",
+    "question": "What did the census count in 1936?",
+    "answer": "On 21 April the census counted 8,764 people present across the municipality, including temporary visitors. Only for the group classed as Italian does it say how many usually lived there.",
+    "state": "settled",
+    "picture": "aerial.jpg",
+    "alt": "Open yards behind the curved shopfronts, the bay to the left and the circular market roof beyond.",
+    "look": "The blocks in the photograph cover only part of the municipality.",
+    "settle": "A register of usual residents in the streets of the new town would answer the narrower question.",
+    "source": "ISTAT census of 1936, tables II and III in file 29"
+  }
+]
