@@ -4,4 +4,7 @@ roof,The roof,5,built,built,what shape,"tiled, hipped, with a smaller hip over t
 hall,The hall beside the house,5,built,built,was it there,drawn with five arched doors. One book calls it a proposal; the recollections say it stood,,,as built,C,source,"X0183 p. 252, the side front at 1:100; atheatileros.com",,
 garden,The garden,8,built,built,what shape,"geometric paths and beds, and a tennis court",,,as built,C,source,X0183 p. 252,,
 landing,The landing stage,2,built,built,what shape,"round, in the sea before the house",,,as built,C,source,atheatileros.com; the navy's plan drawn after 1934,,
-place,Where exactly it stood,5,built,built,where,"the spot of the register, not surveyed",,,as built,D4,inferred,,,
+place,Where it stood,4,built,built,where,"[2477, -4031]","m on the town grid, the middle",4.0,as built,C,source,"X0183 p. 231, the navy's plan drawn after 1934; film/site/review/survey/base-plan.md",,
+wreck,The wreck of the club,4,built,built,where,"between the bearings of 75.4 and at least 80.3 degrees from a camera at [2291, -4081], about 185 m away by its foot",,,1944,A,source,"I0029, the cart before the barracks, 1944 by its file name; film/site/review/survey/base-plan.md",,
+wreck,The wreck of the club,5,built,built,what happened,"the south end stands two storeys high and torn open, the north end is a heap of stones",,,1944,A,source,"I0029, the cart before the barracks, 1944 by its file name",,
+eaves,The top of the walls,5,built,built,how high,11.3,m above the floor of the barracks,0.7,as built,A,source,"I0029, the cart before the barracks, 1944 by its file name; film/site/review/survey/base-plan.md",,
