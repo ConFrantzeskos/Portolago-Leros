@@ -239,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     errors += run_script([args.python, "research/catalogue.py"], "research/catalogue.py")
     errors += run_script([args.python, "research/test_review.py"], "research/test_review.py")
     errors += run_script([args.python, "research/test_record.py"], "research/test_record.py")
+    errors += run_script([args.python, "research/test_record_review.py"], "research/test_record_review.py")
     errors += run_script([args.python, "film/site/review/ideas/check-canon-sources.py"], "check-canon-sources.py")
     if args.canon:
         errors += run_script([args.python, "pipeline/vision/canon.py"], "pipeline/vision/canon.py")

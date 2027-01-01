@@ -59,11 +59,19 @@ class Record:
         """The library's numbers behind a source given in words, by number, by web address or by canon-sources.csv."""
         out = []
         for w in words:
-            found = list(self.named.get(w, []))                 # the table first: a phrase may name a web page and mean the frames on it
-            found += [n for n in NUMBER.findall(w) if n not in found]
-            for u in re.findall(r"https?://[^\s,)]+", w):
-                found = found or self.at(u)
-            out += [n for n in found if n not in out]
+            # An explicit item in one clause must not swallow the next photograph.
+            # A reviewed entry can also withhold a known bad number.
+            for part in ([w] if w in self.named else re.split(r";\s+", w)):
+                if part in self.named:
+                    found = self.named[part]
+                else:
+                    found = NUMBER.findall(part)
+                    if not found:
+                        for u in re.findall(r"https?://[^\s,)]+", part):
+                            found.extend(self.at(u))
+                for n in found:
+                    if n not in out:
+                        out.append(n)
         return out
 
     def at(self, url):
@@ -94,7 +102,9 @@ def library(rec):
             rec.by_address.setdefault(a, []).append(r["id"])
     named = HERE / "canon-sources.csv"
     for r in rows(named) if named.exists() else []:
-        rec.named[r["words"]] = NUMBER.findall(r["number"])
+        numbers = NUMBER.findall(r["number"])
+        if rec.named.setdefault(r["words"], numbers) != numbers:
+            raise ValueError(f"canon-sources.csv: conflicting identifiers for {r['words']}")
         if r["sure"] == "partial":
             rec.partly.add(r["words"])
 
@@ -106,12 +116,16 @@ def places(rec):
         rec.thing(key, p["name"], "building", 4, p["state"])
         about = dict(grade=p.get("grade", ""), period="1938", kept_in="canon/places.toml")
         if p["state"] == "never built":
-            rec.claim(key, "was it there", "never built", p["sources"], **about)
+            if p["sources"] == ["None for the place"]:
+                # Dossier 02 carries the separate evidence for unbuilt designs.
+                rec.claim(key, "where", "No location established", basis="not known", **about)
+            else:
+                rec.claim(key, "was it there", "never built", p["sources"], **about)
             continue
         seen = sorted({roots.get(k, "") for k in p.get("measured", {})} - {""})
         rec.claim(key, "where", [*p["grid"], p["turn"]], p["sources"], unit="m east, m north, degrees", out_by=p.get("allowed", ""), roots=seen, **about)
         said = p.get("level_from", "")
-        rec.claim(key, "how high", p["level"], [said], unit="m above the sea", out_by=p.get("level_may_be_out", ""), basis="inferred" if said.startswith("Inferred") else "source", **about)
+        rec.claim(key, "how high", p["level"], [said], unit="m above the sea", out_by=p.get("level_may_be_out", ""), basis="inferred" if said.startswith("Inferred") or "Not measured" in said else "source", **about)
         if p.get("not_known"):
             rec.claim(key, "where", p["not_known"], part="not-known", basis="not known", **about)
         s = shells.get(key)
@@ -143,7 +157,12 @@ def levels(rec):
                 continue
             key = f"land.{group}.{n}"
             rec.thing(key, m[0], "level", 1)
-            rec.claim(key, "how high", m[3], [m[5]], unit="m above the sea", out_by=m[4], period=next((rec.sources[n]["date"] for n in rec.numbers([m[5]]) if n in rec.sources and rec.sources[n]["date"]), ""), grade="C", kept_in="canon/land.toml")
+            # Keep the observation separate from the level constructed from it.
+            period = {"plan-1934": "about 1934", "O0696": "26 February 1935"}.get(m[5], "") or next((rec.sources[n]["date"] for n in rec.numbers([m[5]])), "")
+            derived = m[5] in ("O0696", "quay-photographs")
+            rec.claim(key, "how high", m[3], [m[5]], unit="m above the sea", out_by=m[4],
+                      period=period, grade="C", kept_in="canon/land.toml",
+                      basis="inferred" if derived else "source", limits=m[0] if derived else "")
 
 
 def facts(rec):
@@ -177,14 +196,17 @@ def dossiers(rec):
     for r in rows(HERE / "dossiers" / "02-what-stood-on-21-april-1938.csv"):
         rec.claim(key(r["group_id"]), "was it there", r["verdict_1938_04_21"], [r["earliest_finished_proof"], r["latest_missing_or_unfinished_proof"]], period="21 April 1938",
                   grade=r["state"], kept_in="dossiers/02", part="dossier-02")
-    files = {"readings": {r["id"]: r for r in rows(HERE / "readings.csv")}}
+    files = {"readings": {r["id"]: [r] for r in rows(HERE / "readings.csv")}}
     for link in rows(HERE / "record" / "links.csv"):
         if link["file"] not in files:
             path = next((HERE / "dossiers").glob(link["file"] + "-*.csv"))
-            files[link["file"]] = {next(iter(r.values())): r for r in rows(path)}
-        r = files[link["file"]].get(link["row"])
-        if r is None:
-            raise ValueError(f"links.csv: {link['file']} has no row {link['row']}")
+            files[link["file"]] = {}
+            for r in rows(path):
+                files[link["file"]].setdefault(next(iter(r.values())), []).append(r)
+        found = files[link["file"]].get(link["row"], [])
+        if len(found) != 1:
+            raise ValueError(f"links.csv: {link['file']} has {len(found)} rows called {link['row']}")
+        r = found[0]
         words = [" ".join(r.get(f, "") for f in ("item", "source", "primary_source", "library_id", "page_or_detail", "locator", "source_link") if r.get(f))]
         rec.claim(link["thing"], link["asks"], next(r[f] for f in SAYS if r.get(f)), words, period=r.get("period") or r.get("date_or_period") or r.get("date_window") or r.get("refers_to", ""),
                   limits=r.get("limit") or r.get("limits") or r.get("notes", ""), kept_in=f"{link['file']}/{link['row']}", part=f"{link['file']}-{link['row']}")
@@ -230,7 +252,9 @@ def faults(rec):
             out.append(f"{k}: '{c['basis']}' isn't a basis")
         if c["says"] in ("", None, []):
             out.append(f"{k}: says nothing")
-        if c["basis"] == "source" and not c["words"] and not c["sources"]:
+        if c["basis"] == "source" and not c["sources"] and not any(
+                w.strip().casefold() not in {"none for the place", "none", "unknown", "not known"}
+                for w in c["words"]):
             out.append(f"{k}: no source, and doesn't say that it is inferred")
         out += [f"{k}: the library has no {n}" for n in c["sources"] if n not in rec.sources]
     out += [f"{t['id']}: part of {t['part_of']}, which doesn't exist" for t in rec.things.values() if t["part_of"] and t["part_of"] not in rec.things]
@@ -238,18 +262,22 @@ def faults(rec):
 
 
 def standing(c):
-    """How far one claim has come: 0 nothing, 1 words only, 2 tied to the library, 3 two unrelated roots or a judge."""
+    """How far one claim has come: 0 nothing, 1 words only, 2 tied to the library, 3 candidate for blind confirmation, never a seal."""
     if c["basis"] != "source" or not (c["words"] or c["sources"]):
         return 0
-    said = " ".join(c["judged"])
-    if "hold" not in said and (len(c["roots"]) > 1 or "pass" in said):        # one reader who holds it back is enough
-        return 3
-    return 2 if c["sources"] and not c["part"] else 1
+    # Candidate count only. A note on a whole shell has no verdict on its parts.
+    # An outstanding hold defeats either route. Independent blind confirmation
+    # still has to be recorded before a candidate can support another claim.
+    votes = [s.strip().casefold() for s in c["judged"]]
+    held = any(re.search(r"\b(hold|held|reject|rejected|fails)\b", s) for s in votes)
+    passed = any(re.fullmatch(r"(?!builder )\S+ passes", s) for s in votes)
+    roots = {s.strip().casefold() for s in c["roots"] if s.strip()}
+    return 3 if not held and (len(roots) > 1 or passed) else 2 if c["sources"] and not c["part"] else 1
 
 
 def gaps(rec):
     real = [k for k, t in rec.things.items() if t["kind"] == "building" and t["state"]]
-    print("3 = two unrelated roots or a blind judge, 2 = tied to a number of the library, 1 = source in words only, i = some of it is inferred, ? = some of it is said to be not known, . = nothing\n")
+    print("3 = candidate for independent confirmation, 2 = tied to a number of the library, 1 = source in words only, i = some of it is inferred, ? = some of it is said to be not known, . = nothing\n")
     print(f"{'':15}" + "".join(f"{a:>13}" for a in ASKS))
     for k in real:
         group = rec.things[k]["part_of"]
@@ -267,7 +295,7 @@ def summary(rec):
     at = Counter(standing(c) for c in based)
     words = {w for c in based for w in c["words"] if not rec.numbers([w])}
     print(f"{len(rec.things)} things, {len(rec.claims)} claims: {len(based)} from sources, {sum(c['basis'] == 'inferred' for c in rec.claims)} inferred, {sum(c['basis'] == 'not known' for c in rec.claims)} said to be not known")
-    print(f"of those from sources: {at[3]} on two roots or judged, {at[2]} tied to the library, {at[1]} in words only ({len(words)} different phrases without a number)")
+    print(f"of those from sources: {at[3]} candidates for independent confirmation, {at[2]} tied to the library, {at[1]} in words only ({len(words)} different phrases without a number)")
     print(f"{sum(c['asks'] in ('where', 'how high', 'what shape') and c['out_by'] == '' for c in based)} measured claims don't say how far they may be out")
     used = {n for c in rec.claims for n in c["sources"]}
     print(f"{len(used)} of the library's {len(rec.sources)} sources carry a claim")
