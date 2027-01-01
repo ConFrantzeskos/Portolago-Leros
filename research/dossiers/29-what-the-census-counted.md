@@ -65,6 +65,8 @@ Census of 21 April 1936, vol. V, pp. 126 to 130 and 138, tables I to IV and X.
 
 **The island.** Lero grew by 121.8 per cent in five years while Simi lost a third of its people. With 191 people to the square kilometre it was the most crowded island after tiny Castelrosso.
 
+**The garrison of the crisis.** Foreign papers put it at anything from 5,000 to 20,000 men between September 1935 and March 1936 ([28](28-the-press-of-the-time.md)). The count of 21 April 1936 finds 6,267 Italians on Lero for a time, seven of them women. Unless men had left before April, or ships' crews were counted elsewhere, the higher numbers of the press are too high. From 1 September 1935 the army had a colonel in command on the island.
+
 ## Two riddles that this settles
 
 - **"Porto Lago 3.300"** in the *Dizionario di politica* of 1940 ([28](28-the-press-of-the-time.md)) is the figure for **Santa Marina in 1922**, set against the wrong name. It isn't a count of our town and must not be used.
