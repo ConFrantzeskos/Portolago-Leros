@@ -421,7 +421,7 @@ shells.toml,market.pictures,print with the flag,,Market flag print. No unique it
 shells.toml,market.pictures,aerial.jpg,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
 shells.toml,market.pictures,albergo-roma.jpg,X0183,"p. 226 · albergo-roma.jpg, after L’Italia a Rodi p. 93.",yes
 shells.toml,market.pictures,"AIAL panels 12, 23 and 24",G0035 G0046 O0665,"AIAL exhibition panels 12, 23, 24. Last also G0047.",yes
-shells.toml,market.pictures,two postcards of 1940 (Delcampe 1905010590 and 2660943842),,Delcampe lots 1905010590 and 2660943842. See survey/mercato-cards-28.md. Neither is C0085.,no
+shells.toml,market.pictures,two postcards of 1940 (Delcampe 1905010590 and 2660943842),O0757 O0756,Delcampe lots 1905010590 and 2660943842.,yes
 shells.toml,market.pictures,"Travel.gr, two air photographs",P0005 O0695,Travel · aerial from the clock side and lakki_lerou-12. Check repeated exposures before counting roots.,yes
 shells.toml,market.pictures,"iefimerida.gr, one from the air and one from below",P0006 P0003,iefimerida · aerial from the ring side and clock detail.,yes
 shells.toml,market.pictures,"the-leros-way.com, the tower from below",W0159,Lakki-Spanos-3 · present tower from the courtyard.,yes
@@ -519,7 +519,7 @@ cameras.json,balilla-side,"the Balilla from the pavement with Customs behind, fi
 cameras.json,mercato-1936,"the Mercato from the hill, 1936",X0017,Fig. 9 · market-1936.jpg.,yes
 cameras.json,mercato-1935,"the Mercato from the avenue, about 1935, Pellicciari 2014 p. 108",O0082,Pellicciari · leaf 108. Exposure date approximate.,yes
 cameras.json,mercato-panel-12,"the Mercato from the west, exhibition panel 12",G0035,AIAL exhibition · panel 12.,yes
-cameras.json,mercato-tower,"the clock tower from the west, postcard, about 1940",,"Conflict. C0085 is an aircraft illustration, lot 2694113915. Check west tower lot 2660943842 before fitting.",no
+cameras.json,mercato-tower,"the clock tower from the west, postcard, about 1940",O0756,Delcampe lot 2660943842. The camera named the wrong file until 1 January 2027.,yes
 cameras.json,mercato-inside,"the Mercato's court, The Leros Way",W0159,Lakki-Spanos-3 · present tower from the courtyard.,yes
 cameras.json,centre-north-east,"over the centre from the east, late 1940s, bombed houses empty",O0626,centre-north-east · high view over the bombed houses.,yes
 cameras.json,centre-east,"over the centre from the east, late 1940s; church at the right edge, whole rear of the Balilla",O0638,centre-east · high view with church.,yes

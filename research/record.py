@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CANON = ROOT / "pipeline" / "vision" / "canon"
 OUT = ROOT / "work" / "record"
-FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "kept_in"]
+FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "part", "kept_in"]
 ASKS = ["was it there", "where", "how high", "what shape", "what surface", "what room", "when", "who made it", "what for", "what happened"]
 BASIS = ["source", "inferred", "not known"]
 NUMBER = re.compile(r"\b[A-Z]\d{4}\b")
@@ -50,7 +50,7 @@ def address(url):
 class Record:
     def __init__(self):
         self.things, self.claims, self.sources = {}, [], {}
-        self.by_address, self.named = {}, {}
+        self.by_address, self.named, self.partly = {}, {}, set()
 
     def thing(self, key, name, kind, layer, state="built", part_of=""):
         self.things[key] = dict(id=key, name=name, kind=kind, layer=layer, state=state, part_of=part_of)
@@ -59,7 +59,8 @@ class Record:
         """The library's numbers behind a source given in words, by number, by web address or by canon-sources.csv."""
         out = []
         for w in words:
-            found = NUMBER.findall(w) or self.named.get(w, [])
+            found = list(self.named.get(w, []))                 # the table first: a phrase may name a web page and mean the frames on it
+            found += [n for n in NUMBER.findall(w) if n not in found]
             for u in re.findall(r"https?://[^\s,)]+", w):
                 found = found or self.at(u)
             out += [n for n in found if n not in out]
@@ -81,6 +82,7 @@ class Record:
         words = [str(w) for w in words if str(w).strip()]
         row = dict.fromkeys(FIELDS, "") | {"about": about, "asks": asks, "says": says, "basis": "source", "words": words, "kept_in": kept_in, "roots": [], "judged": []} | more
         row["sources"] = list(dict.fromkeys([*sources, *self.numbers(words)]))
+        row["part"] = "yes" if row["sources"] and words and all(w in self.partly or not self.numbers([w]) for w in words) else ""
         row["id"] = more.get("id") or f"{about}:{asks.replace(' ', '-')}" + (f":{part}" if part else "")
         self.claims.append(row)
 
@@ -93,6 +95,8 @@ def library(rec):
     named = HERE / "canon-sources.csv"
     for r in rows(named) if named.exists() else []:
         rec.named[r["words"]] = NUMBER.findall(r["number"])
+        if r["sure"] == "partial":
+            rec.partly.add(r["words"])
 
 
 def places(rec):
@@ -139,7 +143,7 @@ def levels(rec):
                 continue
             key = f"land.{group}.{n}"
             rec.thing(key, m[0], "level", 1)
-            rec.claim(key, "how high", m[3], [m[5]], unit="m above the sea", out_by=m[4], period="1934", grade="C", kept_in="canon/land.toml")
+            rec.claim(key, "how high", m[3], [m[5]], unit="m above the sea", out_by=m[4], period=next((rec.sources[n]["date"] for n in rec.numbers([m[5]]) if n in rec.sources and rec.sources[n]["date"]), ""), grade="C", kept_in="canon/land.toml")
 
 
 def facts(rec):
@@ -237,7 +241,10 @@ def standing(c):
     """How far one claim has come: 0 nothing, 1 words only, 2 tied to the library, 3 two unrelated roots or a judge."""
     if c["basis"] != "source" or not (c["words"] or c["sources"]):
         return 0
-    return 3 if len(c["roots"]) > 1 or c["judged"] else 2 if c["sources"] else 1
+    said = " ".join(c["judged"])
+    if "hold" not in said and (len(c["roots"]) > 1 or "pass" in said):        # one reader who holds it back is enough
+        return 3
+    return 2 if c["sources"] and not c["part"] else 1
 
 
 def gaps(rec):

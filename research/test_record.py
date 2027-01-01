@@ -44,6 +44,19 @@ class Planted(unittest.TestCase):
             r.claim("market", "where", [0, 0], ["X0001"])
         self.assertIn("taken", record.faults(r)[0])
 
+    def test_one_reader_who_holds_it_back_is_enough(self):
+        c = dict(basis="source", words=["a print"], sources=["X0002"], roots=["a", "b"], part="", judged=["codex hold", "antigravity passes"])
+        self.assertEqual(record.standing(c), 2)
+        self.assertEqual(record.standing(c | {"judged": ["antigravity passes"]}), 3)
+
+    def test_half_a_number_is_still_words_only(self):
+        c = dict(basis="source", words=["seven photographs"], sources=["X0002"], roots=[], part="yes", judged=[])
+        self.assertEqual(record.standing(c), 1)
+
+    def test_a_level_has_the_date_of_its_own_sheet(self):
+        marks = [c for c in self.whole.claims if c["about"].startswith("land.") and "O0696" in c["words"]]
+        self.assertEqual({c["period"] for c in marks}, {"26 February 1935"})
+
     def test_two_readings_of_one_picture_are_one_root(self):
         here = {c["about"]: c for c in self.whole.claims if c["id"].endswith(":where")}
         self.assertEqual(here["barracks"]["roots"], ["esri-2024", "microsoft"])            # fit and c_fit both read the picture of 2024
