@@ -1,0 +1,10 @@
+part,name,layer,state,n,asks,says,unit,out_by,period,grade,basis,words,judged,roots
+front,"The blocks with rounded corners, types 1 and 1.1",5,built,built,what shape,"rounded front corners, a wide projecting centre and a recessed back",,,as built,C,source,"O0712, the site plan; O0694, from the street",,
+front.window,Their middle window,5,built,built,what shape,"a pair on the centre line, in half-round frames",,,as built,B,source,"O0694, from the street",,
+balcony,Their balcony,5,built,built,what shape,a roof slab over it and a rail of two tubes,,,as built,B,source,"O0694, from the street; X0183 pp. 236-237",,
+stair,Their outside stair,5,built,built,what shape,"straight from the back up to the balcony, with the upper flat's glazed door at its head",,,as built,B,source,"X0275 fig. 25, from the side",,
+rounds,Their side wall,5,built,built,what shape,a round window on each floor,,,as built,B,source,"X0275 fig. 25, from the side",,
+frames,The window frames,5,built,built,what surface,as white as the walls. The ochre of today is a later coat,,,as built,A,source,"X0183 pp. 236-237; X0275 fig. 25, from the side",,
+fence,The street fence,4,built,built,what shape,precast slats between square piers on a low wall,,,as built,A,source,"X0183 pp. 236-237; O0694, from the street",,
+heights,The heights and rooms of types 1 and 1.1,5,built,built,how high,as type 1.3,,,as built,D4,inferred,both types survive only as outlines on the site plan,,
+front.3,The front of types 3 and 3.1,5,built,built,what shape,after the plan and one photograph,,,as built,D4,inferred,no front elevation is known,,

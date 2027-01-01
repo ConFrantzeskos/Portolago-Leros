@@ -1,0 +1,11 @@
+part,name,layer,state,n,asks,says,unit,out_by,period,grade,basis,words,judged,roots
+windows,The windows,5,built,built,what shape,"1.00 by 1.60, sills 0.97 above the floor",m,,as built,C,source,"X0002 fig. 50, details for types 1, 2 and A",,
+doors,The doors,5,built,built,what shape,"1.30 wide with a barred light above; panelled at the entrances, glazed at the balconies",m,,as built,C,source,X0002 fig. 50,,
+parapets,The balcony parapets,5,built,built,what shape,0.10 thick,m,,as built,C,source,X0002 fig. 50,,
+stair.guard,The guard of the stair,5,built,built,what shape,sunk panels between pale posts over a pale border. The sheets draw it plain,,,as built,A,source,"X0183 p. 233, the photograph",,
+rounds,The side wall of a type 1 block,5,built,built,what shape,two round windows; the sheet draws it plainer,,,as built,A,source,"X0183 p. 233, the photograph",,
+cornice,A block not yet painted,5,built,built,what surface,dark under a pale cornice,,,as built,A,source,"X0183 p. 233, the photograph",,
+guard.others,The stair guards of types 2 and A,5,built,built,what shape,as on type 1,,,as built,D4,inferred,,,
+front.1,The front rooms and steps of type 1,5,built,built,what shape,after its elevation and section,,,as built,D4,inferred,the plan is cut off at the front,,
+colour,"The exact red, the trim and the joinery",5,built,built,what surface,a brick red with pale trim,,,as built,D4,inferred,,,
+yards,"Fences, paths and beds",4,built,built,what shape,"plain, after the officers' houses",,,as built,D4,inferred,,,
