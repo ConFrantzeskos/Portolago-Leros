@@ -38,6 +38,23 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 397 · A hold on the cinema reads as a pass
+
+- **What** · **High confidence, reproduced** at `878eb0b` and `19a314a`. `research/record.py`, `standing`, treats any review text as confirmation. The cinema carries both “codex hold” and “antigravity passes”. It gets 3. The [shell test](../../../pipeline/vision/canon.py#L510) stops at the hold. The west dial of the market also gets 3 on one postcard and a note about the entire building. A second copy of one root, even with trailing space, has the same effect.
+- **Sources** · [Verified layers](../../../pipeline/vision/standards/verified.md), [the cinema](../../../pipeline/vision/canon/shells.toml), the 1935 sheet O0696, and the market part records. On this branch apply [the trial patch](ideas/record-397.patch) in a copy of the builder’s checkout with [396](../../../research/canon-sources.csv) present.
+- **Sheets** · 12 of 13 new tests fail before the patch. One positive control passes. Afterwards all 13 and all eight of the builder’s tests pass. With the later changes to the hotel and T.E.M.I., the export still contains 828 claims on 219 things. The 73 highest ratings fall to 66 **candidates**. The data do not establish that 66 independent blind checks were made.
+- **Seen by** · Cloud reviewer. Hold wins. Count distinct non-empty roots. Require a verdict on the actual part. Before promoting a candidate, record the reader, what evidence they saw blind, the unrelated source that confirmed it, the margin and the decision. The trial only screens candidates. A pair of strings cannot prove independence.
+- **Inferred** · `places` accepts “None for the place” as the sole source for two assertions of non-construction. Reproduce with Ginnasio and Airmen. Keep the location unknown and the evidence about construction in dossier 02. The four entries that say “Not measured” are estimates. `levels` makes all 127 heights observations of 1934. Marks 27–31 in the street list add a kerb to the road grade on the survey of **26 February 1935**. Marks 25 and 26 come from photographs. Preserve the calculation, date the survey and leave uncertain dates open.
+- **Needs** · Claude to check the seven promotions removed, particularly the dial. For the opposite error run `record.py on X0017`. The shops’ bay and the tower cite the market photograph but disappear from the result if it shares a field with a sheet or another photograph. Match the full phrase first, then its separate clauses. Preserve the three views behind E0005 in 396.
+
+**One claim the form cannot carry.** Try attaching mount 401 to `04,1942-11-27 13:30`. Mounts 401, 400 and 402 all have that key. The dictionary in `dossiers` keeps only the last, X0059. The nine rows headed “unknown” collapse too. File 06 has 35 catalogue passages and five titles. Even a unique W01 in file 03 has no field that `SAYS` reads. The next test gives each record its own key and preserves the difference between a film catalogue and a frame.
+
+```sh
+git apply film/site/review/ideas/record-397.patch
+python3 -m unittest discover -s research -p 'test_record*.py'
+python3 research/record.py write
+```
+
 ## 396 · The market tower camera points to an aircraft card
 
 - **What** · **Hold** `mercato-tower` in `canon/cameras.json:27` at `878eb0b`. The file, link, digest and number all agree. The subject does not. C0085 is catalogued as a flying boat, Delcampe 2694113915. The west tower [measured here](survey/mercato-cards-28.md) is lot 2660943842. Its 700 × 1131 pixels match the camera’s output dimensions. Its digest begins `1d6bfc666b3a`. The camera’s begins `fb6f892a` and agrees with [originals.csv, row 247](../../../research/originals.csv#L247).
