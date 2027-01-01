@@ -15,7 +15,7 @@
 
 - **Italian family evacuation & early war (June 1940 – Aug 1943):**
   - On **10 June 1940**, wives/families of servicemen began evacuating to Italy (`E0035` Moscatelli); the **last Italian families left Leros in 1941** aboard the hospital ship ***Toscana***, summarily converted inside the Leros Naval Arsenal (`E0039` n. 2) — **checked**.
-  - On **13–14 Oct 1940**, British night bombing hit *San Francesco* and the Italian sailors' band barracks (Italian war bulletin no. 129: `34` dead, `20` wounded, `C035`; Lerian witnesses `Yànnis K.` & `Pòpi G.` recall ~30–40 band sailors killed, `O0267` p. 38) — **checked**.
+  - On **13–14 Oct 1940**, British night bombing hit *San Francesco* and the Italian sailors' band barracks (Italian war bulletin no. 129: `34` dead, `20` wounded, `C035`; Lerian witnesses `Yànnis K.` & `Pòpi G.` recall ~30–40 band sailors killed, `O0267` p. 38) — **checked**. **Found, one reader** ([28](28-the-press-of-the-time.md)): the bulletin names no church. The High Command's own diary gives 36 sailors dead and 80 wounded where the bulletin gives 34 and 20. Why they differ isn't known.
   - Unlike Rhodes (which suffered severe wartime famine), Leros civilians recalled avoiding extreme starvation in 1940–43 thanks to the Navy's stockpiles at **Merikia** and Santa Marina's mechanical flour mill (*alevromilo*), though wider Dodecanese rationing fell to `120 g` per staple per fortnight (`O0267`–`O0268` pp. 38–39; `Mavroleon`) — **checked**.
 - **Armistice, 52-day siege, shelters, & wounded (8 Sep – 16 Nov 1943):**
   - On **8 Sep 1943**, Greek church bells rang until late; British liaison arrived **12 Sep** and troops from 15 Sep (`C037`) — **checked**.

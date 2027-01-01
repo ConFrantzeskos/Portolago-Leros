@@ -40,7 +40,7 @@ The published `Leros.blend` (v1.1.0) has no ground in one patch of about 2.8 kmÂ
 | hospital | `hospital:hospital` | 2230 -3732 | 2.1 7.2, `--reach 58` |
 | villas | villas | 2636.65 -3750.98 | 5.45, `--reach 24` |
 | flats | `palazzine:palazzina-08` | 2917.67 -3745.49 | 1.7 5.3, `--reach 24` |
-| workers' houses | `workers:workers-11` | | 1.7 5, `--reach 30` |
+| workers' houses | `workers:workers-13` | | 2.45 6.1, `--reach 30` |
 | Via Querini | `querini:querini` | | 1.7 6, `--reach 70` |
 | officers' club, secondary school, Casa del Balilla | `unbuilt:club`, `unbuilt:ginnasio`, `unbuilt:balilla` | | 1.7 6, `--reach 50` |
 

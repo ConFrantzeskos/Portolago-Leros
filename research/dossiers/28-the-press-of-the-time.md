@@ -230,7 +230,7 @@ Some seven hundred and fifty searches by word, one row for each round in [search
 
 ## What this changes in our other files
 
-Nothing below has been changed yet. Each is for the file's own desk.
+Carried into the files on 1 January 2027, each marked as found by one reader. None of it may be built on until a second has read it.
 
 - **[13](13-the-people.md), lines 7 and 19, and [26](26-what-the-books-add.md), line 16. People in 1936.** The island's 13,657 stands printed again in 1940. The same table gives "Porto Lago 3.300". That is the count of Santa Marina in 1922 under the wrong name ([29](29-what-the-census-counted.md)). The census's 8,764 is the municipality.
 - **13, line 38. The census.** The file says ISTAT's site refuses. On 31 December its volumes of 1931 and 1936 opened, and agree with the scan we use.

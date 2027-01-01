@@ -17,7 +17,7 @@ Counted on 31 December 2026 from the files. The owner's words: *"there just so m
 | Island in 3D | 46 places | separate site | `map.html#3d`, part of the one map | First model |
 | Market film | 1 | 1 | 1, `market.html` | Finished |
 | Battle of Leros | 1 essay | separate site | `battle.html`, with archive pictures | |
-| Books and papers | 2,638 titles | separate page | 2,222, `books.html` | 416 are bare search hits and stay out until somebody reads them |
+| Books and papers | 2,992 titles | separate page | 2,222, `books.html` | 416 are bare search hits and stay out until somebody reads them |
 | Research files | 26 | 0 | 26, linked from `archive.html` | English pages to come |
 | Catalogue of sources | 1,780 records | 0 | Questions page | In the making, Codex |
 | A walk through one photograph after another | | 0 | `site/walk.json` | In the making, Codex |
