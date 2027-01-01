@@ -12,6 +12,7 @@ from kit import Path
 
 KEYS = ("regina-low", "regina-long")
 SITES = {k: dict(site=k, **canon.place(k)) for k in KEYS}
+VIEWS = {}                                    # no portrait of a bare volume
 
 
 def build(key="regina-low"):

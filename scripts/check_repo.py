@@ -208,6 +208,21 @@ def check_media() -> list[str]:
     return errors
 
 
+def check_town_modules() -> list[str]:
+    """Every part of the town has what town.py asks of it. A build of half an hour once stopped at a name that wasn't there."""
+    import ast
+    vision, errors = ROOT / "pipeline" / "vision", []
+    town = ast.parse((vision / "town.py").read_text(encoding="utf-8"))
+    parts = next(ast.literal_eval(n.value) for n in town.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "ALL")
+    for part in parts:
+        names = set()
+        for n in ast.parse((vision / f"{part}.py").read_text(encoding="utf-8")).body:
+            names |= {n.name} if isinstance(n, ast.FunctionDef) else {getattr(t, "id", "") for t in n.targets} if isinstance(n, ast.Assign) else {a.asname or a.name for a in n.names} if isinstance(n, ast.ImportFrom) else set()
+        errors += [f"pipeline/vision/{part}.py has no {want}, and town.py asks for it" for want in ("SITES", "VIEWS", "build") if want not in names]
+    print(f"[check_repo] Town parts check: {len(parts)} modules, {len(errors)} error(s)")
+    return errors
+
+
 def run_script(cmd: list[str], label: str) -> list[str]:
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if proc.returncode != 0:
@@ -233,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     errors += check_csvs()
     errors += check_structured_configs()
+    errors += check_town_modules()
     errors += check_privacy_and_paths()
     if args.strict_media:
         errors += check_media()
