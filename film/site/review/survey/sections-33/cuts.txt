@@ -1,0 +1,50 @@
+1 school yard end | 2966 -3944 west-east: holes 0, steps 7, of them inside one surface 1
+      at -37.75 m: 5.15 to 7.60, Copings, sills and hoods
+1 school yard end | 2966 -3944 south-north: holes 0, steps 0, of them inside one surface 0
+1 school yard end | 2960 -3980 west-east: holes 0, steps 8, of them inside one surface 2
+      at -28.75 m: 10.54 to 12.30, Copings, sills and hoods
+      at -23.00 m: 6.95 to 7.95, Copings, sills and hoods
+1 school yard end | 2960 -3980 south-north: holes 0, steps 0, of them inside one surface 0
+2 store and parade | 2290 -3966 west-east: holes 0, steps 2, of them inside one surface 0
+2 store and parade | 2290 -3966 south-north: holes 0, steps 2, of them inside one surface 0
+2 store and parade | 2280 -3942 west-east: holes 0, steps 0, of them inside one surface 0
+2 store and parade | 2280 -3942 south-north: holes 0, steps 0, of them inside one surface 0
+2 store and parade | 2330 -3935 west-east: holes 0, steps 0, of them inside one surface 0
+2 store and parade | 2330 -3935 south-north: holes 0, steps 0, of them inside one surface 0
+3 Casa Rossa | 2199 -4105 west-east: holes 0, steps 6, of them inside one surface 2
+      at +6.00 m: 8.05 to 8.82, Copings, sills and hoods.005
+      at +30.25 m: 8.82 to 7.42, Copings, sills and hoods.005
+3 Casa Rossa | 2199 -4105 south-north: holes 0, steps 0, of them inside one surface 0
+3 Casa Rossa | 2219 -4130 west-east: holes 0, steps 4, of them inside one surface 1
+      at +23.75 m: 0.21 to 0.82, Naval quay • wall
+3 Casa Rossa | 2219 -4130 south-north: holes 0, steps 11, of them inside one surface 2
+      at +15.25 m: 8.05 to 8.82, Copings, sills and hoods.005
+      at +33.00 m: 8.82 to 8.05, Copings, sills and hoods.005
+4 Regina and the survey margin | 2588 -3562 west-east: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2588 -3562 south-north: holes 0, steps 4, of them inside one surface 0
+4 Regina and the survey margin | 2760 -3560 west-east: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2760 -3560 south-north: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2910 -3556 west-east: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2910 -3556 south-north: holes 0, steps 1, of them inside one surface 0
+4 Regina and the survey margin | 2179 -4021 west-east: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2179 -4021 south-north: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2600 -3550 west-east: holes 0, steps 0, of them inside one surface 0
+4 Regina and the survey margin | 2600 -3550 south-north: holes 0, steps 7, of them inside one surface 4
+      at -26.50 m: 8.65 to 7.95, Piazza • tamarisk.008
+      at -26.00 m: 7.90 to 8.49, Piazza • tamarisk.008
+      at -25.25 m: 8.63 to 7.67, Piazza • tamarisk.008
+      at -25.00 m: 7.67 to 8.75, Piazza • tamarisk.008
+5 Gonia and Temenia shore | 2269 -4262 west-east: holes 0, steps 4, of them inside one surface 1
+      at +1.25 m: 0.21 to 0.82, Naval quay • wall
+5 Gonia and Temenia shore | 2269 -4262 south-north: holes 0, steps 2, of them inside one surface 1
+      at +5.50 m: 0.21 to 0.82, Naval quay • wall
+5 Gonia and Temenia shore | 2235 -4309 west-east: holes 0, steps 1, of them inside one surface 0
+5 Gonia and Temenia shore | 2235 -4309 south-north: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 2210 -4304 west-east: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 2210 -4304 south-north: holes 0, steps 1, of them inside one surface 0
+5 Gonia and Temenia shore | 3015 -4076 west-east: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 3015 -4076 south-north: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 2960 -4090 west-east: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 2960 -4090 south-north: holes 0, steps 1, of them inside one surface 0
+5 Gonia and Temenia shore | 2989 -4088 west-east: holes 0, steps 0, of them inside one surface 0
+5 Gonia and Temenia shore | 2989 -4088 south-north: holes 0, steps 1, of them inside one surface 0

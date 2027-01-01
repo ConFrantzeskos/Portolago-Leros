@@ -4,6 +4,7 @@ Every layer, until it says LOCKED in `python canon.py`. The newest at the top. W
 
 | Found | Layer | What is wrong | Found by | State |
 |---|---|---|---|---|
+| 1 January, 17:35 UTC | 1 | [The bank behind the school](../../../film/site/review/survey/sections-33.md#the-bank-behind-the-school). The level yard runs 27 m into the hill and leaves a straight bank nine metres high with a toothed foot. No placed photograph sees it, the line is our own plot margin. **Holds the seal** | builder, at the place Codex named | Codex to find how far the yard went, then mend |
 | 1 January, 17:20 UTC | 4 | [The square held back from four cameras](../../../film/site/review/survey/square-out.md). A planted 0.9 m comes back whole. North and height hold to half a metre. East and west: four pictures lean 2.2 ± 1.1 m one way, the restorers' air picture 1.0 ± 0.3 m the other. Nothing moved | builder | Codex to read three corners blind and judge |
 | 31 December, 15:30 UTC | 4 | [Six older houses still standing](../../../film/site/review/survey/nikiforos-2016.md#six-older-houses-that-our-town-hasnt-got) are missing from our town. Two of them are on the registry's sheet of about 1938 as well. | Builder, thesis O0754 | Open. Codex looks for them on the prints of 1940. |
 | 31 December, 14:20 UTC | 4 | [Some thirty older houses](../../../film/site/review/survey/cadastre-1938.md#what-it-opens), a chapel behind the school, sheds and yards stood among the new streets about 1938. Our town has almost none. | Builder, sheet O0746 | Open. Blind second reading by Codex first. |
