@@ -1,0 +1,55 @@
+--- a/research/bibliography/merge.py
++++ b/research/bibliography/merge.py
+@@ -3,8 +3,8 @@
+     python3 research/bibliography/merge.py out.csv one.csv two.csv ...
+     python3 research/bibliography/merge.py compare builder.csv codex.csv
+
+-Two rows are one work when their titles agree, whatever the accents, points and capitals, and their years don't
+-quarrel, or when they give the same web address. The fuller row wins; the best state of reading is kept.
++Group matching titles with compatible dates and venues. Review shared addresses and conflicting venues by hand.
++Short titles also need a matching venue or address. The fuller row wins; the best state of reading is kept.
+ `compare` says how many works each of two lists has, how many both have, and from that how many both may be missing
+ (a times b, divided by c). That holds only for lists made without sight of each other, and it counts what can be found
+ by searching the way we both search. What nobody has catalogued stays outside it.
+@@ -58,16 +58,25 @@
+
+
+ def merge(lists):
+-    works, by_title, by_address = [], {}, {}
++    works, by_title = [], {}
+     for r in lists:
+-        title, web, when = plain(r["title"])[:70], address(r["where_to_read"]), year(r["year"])
+-        hit = None
+-        for n in by_title.get(title, []) if len(title) > 11 else []:
+-            other = year(works[n]["year"])
+-            if not when or not other or abs(int(when) - int(other)) <= 1:
+-                hit = n
+-        if hit is None and web:
+-            hit = by_address.get(web)
++        title, web, when = plain(r["title"]), address(r["where_to_read"]), year(r["year"])
++        venue = plain(r["published_in"])
++        matches = set()
++        for n in by_title.get(title, []) if title else []:
++            w = works[n]
++            other = year(w["year"])
++            if when and other and abs(int(when) - int(other)) > 1:
++                continue
++            # A conference index can hold many papers. The same title can
++            # appear in different journals in the same year.
++            there = plain(w["published_in"])
++            if venue and there and venue != there:
++                continue
++            if len(title) <= 11 and not (venue and venue == there or web and web == address(w["where_to_read"])):
++                continue
++            matches.add(n)
++        hit = next(iter(matches)) if len(matches) == 1 else None
+         if hit is None:
+             hit = len(works)
+             works.append(dict(r))
+@@ -81,6 +90,4 @@
+                     w[c] = r[c]
+             w["state"] = best
+         by_title.setdefault(title, []).append(hit)
+-        if web:
+-            by_address.setdefault(web, hit)
+     return works
