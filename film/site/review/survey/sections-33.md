@@ -21,7 +21,7 @@ Asked for in [older-01.md](older-01.md) before the ground is signed. Eighteen po
 On the line through N −3943.75 the yard lies level at 1.30 m as far as E 2966.25. Then the ground climbs to 10.4 m in the next twelve metres, straight and even, about 38 degrees ([heights](sections-33/school.csv)). Two things are wrong.
 
 - **Nothing supports it.** None of the photographs whose camera we have placed sees this ground. Two have it inside their frame, and in one the school's own wall stands before it, in the other a printed page. The yard's end is the margin of our plot, not a reading.
-- **The foot has teeth.** A row of small spikes where the cut crosses the grid, one about every six metres. It shows from the sea front.
+- **The foot has teeth.** A row of small spikes where the cut crosses the grid. It shows from the air over the bay.
 
 I looked at four wide views before I saw it, as a ragged pale wedge at the edge of one of them.
 
