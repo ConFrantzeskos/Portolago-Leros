@@ -31,7 +31,7 @@ p = argparse.ArgumentParser()
 p.add_argument("blend"); p.add_argument("out")
 p.add_argument("--at", type=float, nargs=2, required=True)
 p.add_argument("--near", type=float, default=19); p.add_argument("--fine", type=float, default=0.5); p.add_argument("--wide", type=float, default=1.4)
-p.add_argument("--bulbs", type=float, default=0, help="watts for every small lit bulb under a shade: for a passage that has no daylight of its own")
+p.add_argument("--bulbs", type=float, default=0, help="watts for every bulb and globe that hangs where daylight hardly comes")
 p.add_argument("--rays", type=int, default=64); p.add_argument("--hour", type=float, default=10.5); p.add_argument("--leaves", type=float, default=0.12)
 p.add_argument("--ground", type=float, default=0.8); p.add_argument("--save"); p.add_argument("--cards", help="a file that keeps the light measured, to be used again"); p.add_argument("--reach", type=float, default=70); p.add_argument("--without", default="^Scar", help="names to leave out, a regular expression")
 p.add_argument("--thin", action="append", default=[], help="name=share: keep this share of the triangles of every part with the name, for example tamarisk=0.03")
@@ -266,20 +266,20 @@ air = w.node_tree.nodes["Background"].inputs[1]; bright = air.default_value
 
 
 def bulbs(watts):
-    """A point of light just under every bulb smaller than 16 cm. The bulb itself then shines on the page too. Opal globes are left alone: they stand in daylight."""
-    mine = [i for i, m in enumerate(me.materials) if m and re.search("bulb|opal", m.name, re.I)]
-    group, lamps, hot = {}, [], []
+    """A point of light just under every bulb and globe; [light, its corners] for each. Those that hang in daylight are put out again after the first look."""
+    mine = [i for i, m in enumerate(me.materials) if m and re.search("bulb|opal", m.name, re.I)]; group, lamps = {}, []
     for v in np.unique(tri[np.isin(what, mine)]): group.setdefault(tuple(np.floor(at[v] / 0.4).astype(int)), []).append(v)
     for c in list(group):
         if c not in group: continue
         v = [x for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) for x in group.pop((c[0] + i, c[1] + j, c[2] + k), [])]; low, high = at[v].min(0), at[v].max(0)
-        if (high - low).max() > 0.16: continue
+        if (high - low).max() > 0.45: continue
         l = bpy.data.objects.new("bulb", bpy.data.lights.new("bulb", "POINT")); l.data.energy = watts; l.data.shadow_soft_size = 0.03; l.data.color = (1, 0.86, 0.68)
-        l.location = (*(low + high)[:2] / 2, low[2] - 0.05); scene.collection.objects.link(l); lamps.append(l); hot += v
-    say(len(lamps), "bulbs lit,", watts, "watts"); return lamps, np.array(hot, int)
+        l.location = (*(low + high)[:2] / 2, low[2] - 0.05); scene.collection.objects.link(l); lamps.append((l, v))
+    return lamps
 
 
-lamps, hot = bulbs(a.bulbs) if a.bulbs else ([], np.zeros(0, int))
+DARK = 0.018            # a hall with a glazed door has 0.026, a windowless passage 0.003 to 0.009
+lamps = bulbs(a.bulbs) if a.bulbs else []
 
 
 def light_on(spot, aside, over, rays):
@@ -291,9 +291,9 @@ def light_on(spot, aside, over, rays):
     cards = bpy.data.objects.new("cards", cm); scene.collection.objects.link(cards)
     for k in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_shadow", "visible_volume_scatter"): setattr(cards, k, False)
     sun.hide_render, air.default_value = True, bright; soft = bake(cards, rays, direct=True, indirect=True)
-    for l in lamps: l.hide_render = True
+    for l, _ in lamps: l.hide_render = True
     sun.hide_render, air.default_value = False, 0; soft += bake(cards, rays, indirect=True)
-    for l in lamps: l.hide_render = False
+    for l, _ in lamps: l.hide_render = False
     bpy.data.objects.remove(cards); say(len(card), "cards,", rays, "rays")
     return soft.reshape(-1, 3, 3).mean(1)
 
@@ -305,7 +305,16 @@ kept = np.load(a.cards) if a.cards and Path(a.cards).exists() else {}
 if "mark" in kept and str(kept["mark"]) == mark:
     spot, sides, soft = kept["spot"], kept["sides"], kept["soft"]; aside = None; say(len(spot), "cards read again")
 else:
-    lit = light_on(spot, aside, over, 3).max(1) > 1e-4; spot, sides, aside, over = spot[lit], sides[lit], aside[lit], over[lit]
+    look = light_on(spot, aside, over, 3)
+    if lamps:                                                           # which hang in the dark? the lamps burn in the first look too, so it is taken again without them
+        every, lamps = lamps, []
+        for l, _ in every: l.hide_render = True
+        day, open_ = np.minimum(light_on(spot, aside, over, 3).mean(1), 0.1), look.max(1) > 1e-4
+        for l, v in every:
+            way = np.array(l.location) - spot; far = np.linalg.norm(way, axis=1); here = day[open_ & (far < 3) & ((way * sides).sum(1) > 0.2 * far)]        # what faces the lamp, not the room behind the wall
+            if len(here) > 9 and here.mean() < DARK: lamps.append((l, v)); l.hide_render = False
+        say(len(lamps), "of", len(every), "lamps hang in the dark and burn,", a.bulbs, "watts")
+    lit = look.max(1) > 1e-4; spot, sides, aside, over = spot[lit], sides[lit], aside[lit], over[lit]
     soft = light_on(spot, aside, over, a.rays)
     if a.cards: np.savez(a.cards, spot=spot, sides=sides, soft=soft, mark=mark)
 
@@ -318,7 +327,7 @@ for i, mat in enumerate(me.materials):                                  # what s
         if force <= 0 or (not glow.links and max(glow.default_value[:3]) <= 0): continue        # scanned fruit comes with a lamp of full strength and no colour
         mine = np.unique(tri[what == i]); paint[mine] = np.array(glow.default_value[:3])
         shine[mine] = min(3.9, max(1.2, force))
-paint[hot] = (1, 0.93, 0.8); shine[hot] = 1.6
+for _, v in lamps: paint[v] = (1, 0.93, 0.8); shine[v] = 1.6
 np.savez(a.out, at=at.astype(np.float32), tri=tri.astype(np.int32), nor=nor.astype(np.float32), paint=paint.astype(np.float32), shine=shine, spot=spot, sides=sides, soft=soft, near=a.near)
 print("for site/inside.json:", {"sun": [round(float(x), 5) for x in (sin(b) * cos(h), sin(h), -cos(b) * cos(h))], "strength": [round(3.6 / 3.14159 * x, 4) for x in (1, 0.93, 0.83)]})
 if a.save: bpy.ops.wm.save_as_mainfile(filepath=a.save)
