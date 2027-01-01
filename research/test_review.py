@@ -163,8 +163,9 @@ class MergeTests(unittest.TestCase):
         page = "https://example.org/a/long/address/of/a/list"
         works = [row(title="Lero", author="Rossi", year="1933"), row(title="Lero", author="Bianchi", year="1933"),
                  row(title="Il porto militare", author="Neri", where_to_read=page), row(title="Carta nautica", author="Verdi", where_to_read=page),
-                 row(title="Porto militare di Lero", author="Neri", where_to_read=page)]
-        self.assertEqual([len(merge.merge(map(dict, x))) for x in (works, works * 2)], [4, 4])
+                 row(title="Porto militare di Lero", author="Neri", where_to_read=page),
+                 row(title="Leros: Island of Exile", year="2018", published_in="Issue 19"), row(title="Leros: Island of Exile", year="2018", published_in="Movements 4.2")]
+        self.assertEqual([len(merge.merge(map(dict, x))) for x in (works, works * 2)], [6, 6])
 
 
 if __name__ == "__main__":
