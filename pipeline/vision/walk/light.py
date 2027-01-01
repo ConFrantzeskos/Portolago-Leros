@@ -186,16 +186,20 @@ for side in (1, -1):
 say("leaps mended", fixed)
 # No card lies in a joint two centimetres wide, yet the eye looks into it. Where a face has corners that no card saw on one side, and one can look straight out from some
 # point of it on that side, it gets the light that falls there. Without that it would borrow the light of its other side, or be dropped: a black line in the wall.
-kept = 0
+kept = 0; seen, back = np.unique(tri, return_inverse=True); tri = back.reshape(-1, 3).astype(np.int32)        # from here on no more than is needed: a street of shops fills the memory
+at, nor, paint, c, c2, shine = (x[seen].astype(np.float32) for x in (at, nor, paint, c, c2, shine)); hits, hits2 = hits[seen], hits2[seen]
+for name in "place home names edge turned where ends long x u1 u2 want times lone owner found r t good order back seen f a g b which fresh alone mid way wrong far".split(): globals().pop(name, None)
 for side in (1, -1):
-    f, a = (c, hits) if side == 1 else (c2, hits2); lost = np.flatnonzero(~a[tri].all(1) & (np.abs(at[tri]).max(2).max(1) < near + 6) & (shine[tri] <= 0).all(1)); t = tri[lost]
-    P, Q, R = at[t[:, 0]].astype(np.float64), at[t[:, 1]].astype(np.float64), at[t[:, 2]].astype(np.float64); way = np.cross(Q - P, R - P); way /= np.linalg.norm(way, axis=1)[:, None] + 1e-15
-    way *= np.where((way * nor[t].mean(1)).sum(1) < 0, -side, side)[:, None]; spot_ = open_at(P, Q, R, way, A, U, V, box, 48, 0.3); good = np.flatnonzero(~np.isnan(spot_[:, 0]) & (np.linalg.norm(way, axis=1) > 0.5))
-    g, lit = np.zeros((len(good), 3)), np.zeros(len(good), bool)
-    for i in range(0, len(good), 400000):
-        s = slice(i, i + 400000); pos = spot_[good[s]] + way[good[s]] * 0.03; _, found = tree.query(pos, k=MANY, distance_upper_bound=FAR, workers=4); g[s], lit[s] = carry(pos, way[good[s]], found, spot, sides, soft, A, U, V, box)
-    own = lost[good][lit]; n = len(at); alone = tri[own].ravel(); tri[own] = n + np.arange(len(alone)).reshape(-1, 3); was, had = f[alone], a[alone]; joint = np.repeat(g[lit], 3, 0)
-    at, nor, paint, shine, place, c, c2, hits, hits2 = (np.concatenate([y, y[alone]]) for y in (at, nor, paint, shine, place, c, c2, hits, hits2))
+    f, a = (c, hits) if side == 1 else (c2, hits2); lost = np.flatnonzero(~a[tri].all(1) & (np.abs(at[tri]).max(2).max(1) < near + 6) & (shine[tri] <= 0).all(1)); own, g = [], []
+    for i in range(0, len(lost), 400000):
+        few = lost[i:i + 400000]; t = tri[few]; P, Q, R = (at[t[:, k]].astype(np.float64) for k in range(3)); way = np.cross(Q - P, R - P); way /= np.linalg.norm(way, axis=1)[:, None] + 1e-15
+        way *= np.where((way * nor[t].mean(1)).sum(1) < 0, -side, side)[:, None]; spot_ = open_at(P, Q, R, way, A, U, V, box, 48, 0.3); good = np.flatnonzero(~np.isnan(spot_[:, 0]) & (np.linalg.norm(way, axis=1) > 0.5))
+        if not len(good): continue
+        pos = spot_[good] + way[good] * 0.03; _, found = tree.query(pos, k=MANY, distance_upper_bound=FAR, workers=4); light_, lit = carry(pos, way[good], found, spot, sides, soft, A, U, V, box)
+        own.append(few[good[lit]]); g.append(light_[lit].astype(np.float32))
+    if not own: continue
+    own, g = np.concatenate(own), np.concatenate(g); n = len(at); alone = tri[own].ravel(); tri[own] = n + np.arange(len(alone)).reshape(-1, 3); was, had = f[alone], a[alone]; joint = np.repeat(g, 3, 0); del f, a
+    for name in ("at", "nor", "paint", "shine", "c", "c2", "hits", "hits2"): globals()[name] = np.concatenate([globals()[name], globals()[name][alone]])
     (c if side == 1 else c2)[n:] = np.where(had[:, None], np.maximum(was, 0.4 * joint), 0.7 * joint); (hits if side == 1 else hits2)[n:] = True; kept += len(own)        # a joint takes about seven tenths of the wall's light
 say("joints kept", kept)
 # A corner that no card can see takes the light of the corners it is joined to, step by step along its own surface, which ends at every line that was cut. So a strip behind
@@ -213,7 +217,7 @@ for f, a in ((c, hits), (c2, hits2)):
         about = np.bincount(t.ravel(), rest.ravel(), len(f)) / np.maximum(2 * np.bincount(t.ravel(), minlength=len(f)), 1); low = have & (lum < 0.5 * about)
         f[low] *= (0.5 * about[low] / np.maximum(lum[low], 1e-6))[:, None]
 say("evened"); own, had = c[~hits2], ~hits2; c[~hits] = c2[~hits]; c2[had] = own
-seen = (hits | hits2)[tri].any(1); del f, g, a, t, own, had, A, U, V, box, tree, spot, sides, soft, place, home, hits, hits2       # a street of shops fills the memory here
+seen = (hits | hits2)[tri].any(1); del f, g, a, t, own, had, A, U, V, box, tree, spot, sides, soft, hits, hits2
 say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1)
 (c, c2), many = even(at, nor, shine[used] > 0, c, c2); say("beside lamps evened", many)
