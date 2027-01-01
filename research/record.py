@@ -191,7 +191,7 @@ def parts(rec):
     for path in sorted((HERE / "record").glob("*.csv")):
         for n, r in enumerate(rows(path) if path.stem != "links" else []):
             if "about" in r:                                                 # claims about whole buildings, several to a file
-                rec.claim(r["about"], r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"r{n + 1}")
+                rec.claim(r["about"], r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()])
                 continue
             key = f"{path.stem}.{r['part']}"
             if key not in rec.things:
